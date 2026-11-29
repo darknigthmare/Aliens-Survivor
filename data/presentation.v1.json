@@ -1,0 +1,750 @@
+{
+  "schema_version": 1,
+  "status": "spec_only",
+  "vfx": [
+    {
+      "id": "muzzle_flash",
+      "priority": "P1",
+      "anchor": "event_world_or_socket",
+      "lowFxVariantRequired": true,
+      "collisionIndependent": true,
+      "status": "spec_only"
+    },
+    {
+      "id": "tracer",
+      "priority": "P0",
+      "anchor": "event_world_or_socket",
+      "lowFxVariantRequired": true,
+      "collisionIndependent": true,
+      "status": "spec_only"
+    },
+    {
+      "id": "casing",
+      "priority": "P1",
+      "anchor": "event_world_or_socket",
+      "lowFxVariantRequired": true,
+      "collisionIndependent": true,
+      "status": "spec_only"
+    },
+    {
+      "id": "impact_metal",
+      "priority": "P1",
+      "anchor": "event_world_or_socket",
+      "lowFxVariantRequired": true,
+      "collisionIndependent": true,
+      "status": "spec_only"
+    },
+    {
+      "id": "impact_resin",
+      "priority": "P1",
+      "anchor": "event_world_or_socket",
+      "lowFxVariantRequired": true,
+      "collisionIndependent": true,
+      "status": "spec_only"
+    },
+    {
+      "id": "impact_flesh",
+      "priority": "P1",
+      "anchor": "event_world_or_socket",
+      "lowFxVariantRequired": true,
+      "collisionIndependent": true,
+      "status": "spec_only"
+    },
+    {
+      "id": "acid_projectile",
+      "priority": "P0",
+      "anchor": "event_world_or_socket",
+      "lowFxVariantRequired": true,
+      "collisionIndependent": true,
+      "status": "spec_only"
+    },
+    {
+      "id": "acid_splash",
+      "priority": "P0",
+      "anchor": "event_world_or_socket",
+      "lowFxVariantRequired": true,
+      "collisionIndependent": true,
+      "status": "spec_only"
+    },
+    {
+      "id": "acid_pool",
+      "priority": "P0",
+      "anchor": "event_world_or_socket",
+      "lowFxVariantRequired": true,
+      "collisionIndependent": true,
+      "status": "spec_only"
+    },
+    {
+      "id": "acid_vapor",
+      "priority": "P1",
+      "anchor": "event_world_or_socket",
+      "lowFxVariantRequired": true,
+      "collisionIndependent": true,
+      "status": "spec_only"
+    },
+    {
+      "id": "flame_cone",
+      "priority": "P0",
+      "anchor": "event_world_or_socket",
+      "lowFxVariantRequired": true,
+      "collisionIndependent": true,
+      "status": "spec_only"
+    },
+    {
+      "id": "smoke",
+      "priority": "P1",
+      "anchor": "event_world_or_socket",
+      "lowFxVariantRequired": true,
+      "collisionIndependent": true,
+      "status": "spec_only"
+    },
+    {
+      "id": "sparks",
+      "priority": "P1",
+      "anchor": "event_world_or_socket",
+      "lowFxVariantRequired": true,
+      "collisionIndependent": true,
+      "status": "spec_only"
+    },
+    {
+      "id": "door_dust",
+      "priority": "P1",
+      "anchor": "event_world_or_socket",
+      "lowFxVariantRequired": true,
+      "collisionIndependent": true,
+      "status": "spec_only"
+    },
+    {
+      "id": "rain",
+      "priority": "P1",
+      "anchor": "event_world_or_socket",
+      "lowFxVariantRequired": true,
+      "collisionIndependent": true,
+      "status": "spec_only"
+    },
+    {
+      "id": "alarm",
+      "priority": "P0",
+      "anchor": "event_world_or_socket",
+      "lowFxVariantRequired": true,
+      "collisionIndependent": true,
+      "status": "spec_only"
+    },
+    {
+      "id": "radar_ping",
+      "priority": "P0",
+      "anchor": "event_world_or_socket",
+      "lowFxVariantRequired": true,
+      "collisionIndependent": true,
+      "status": "spec_only"
+    },
+    {
+      "id": "xp_pickup",
+      "priority": "P1",
+      "anchor": "event_world_or_socket",
+      "lowFxVariantRequired": true,
+      "collisionIndependent": true,
+      "status": "spec_only"
+    },
+    {
+      "id": "heal",
+      "priority": "P1",
+      "anchor": "event_world_or_socket",
+      "lowFxVariantRequired": true,
+      "collisionIndependent": true,
+      "status": "spec_only"
+    },
+    {
+      "id": "shield",
+      "priority": "P1",
+      "anchor": "event_world_or_socket",
+      "lowFxVariantRequired": true,
+      "collisionIndependent": true,
+      "status": "spec_only"
+    },
+    {
+      "id": "extraction_beacon",
+      "priority": "P0",
+      "anchor": "event_world_or_socket",
+      "lowFxVariantRequired": true,
+      "collisionIndependent": true,
+      "status": "spec_only"
+    },
+    {
+      "id": "boss_telegraph",
+      "priority": "P0",
+      "anchor": "event_world_or_socket",
+      "lowFxVariantRequired": true,
+      "collisionIndependent": true,
+      "status": "spec_only"
+    },
+    {
+      "id": "vent_warning",
+      "priority": "P0",
+      "anchor": "event_world_or_socket",
+      "lowFxVariantRequired": true,
+      "collisionIndependent": true,
+      "status": "spec_only"
+    },
+    {
+      "id": "synthetic_fluid",
+      "priority": "P1",
+      "anchor": "event_world_or_socket",
+      "lowFxVariantRequired": true,
+      "collisionIndependent": true,
+      "status": "spec_only"
+    },
+    {
+      "id": "human_blood",
+      "priority": "P1",
+      "anchor": "event_world_or_socket",
+      "lowFxVariantRequired": true,
+      "collisionIndependent": true,
+      "status": "spec_only"
+    },
+    {
+      "id": "egg_open",
+      "priority": "P1",
+      "anchor": "event_world_or_socket",
+      "lowFxVariantRequired": true,
+      "collisionIndependent": true,
+      "status": "spec_only"
+    },
+    {
+      "id": "facehugger_leap",
+      "priority": "P0",
+      "anchor": "event_world_or_socket",
+      "lowFxVariantRequired": true,
+      "collisionIndependent": true,
+      "status": "spec_only"
+    },
+    {
+      "id": "power_failure",
+      "priority": "P1",
+      "anchor": "event_world_or_socket",
+      "lowFxVariantRequired": true,
+      "collisionIndependent": true,
+      "status": "spec_only"
+    }
+  ],
+  "sfx": [
+    {
+      "id": "pulse_rifle",
+      "bus": "world",
+      "license": "review_required",
+      "status": "spec_only",
+      "captionRequired": false
+    },
+    {
+      "id": "smartgun",
+      "bus": "world",
+      "license": "review_required",
+      "status": "spec_only",
+      "captionRequired": false
+    },
+    {
+      "id": "incinerator",
+      "bus": "world",
+      "license": "review_required",
+      "status": "spec_only",
+      "captionRequired": false
+    },
+    {
+      "id": "reload",
+      "bus": "world",
+      "license": "review_required",
+      "status": "spec_only",
+      "captionRequired": false
+    },
+    {
+      "id": "casing",
+      "bus": "world",
+      "license": "review_required",
+      "status": "spec_only",
+      "captionRequired": false
+    },
+    {
+      "id": "metal_impact",
+      "bus": "world",
+      "license": "review_required",
+      "status": "spec_only",
+      "captionRequired": false
+    },
+    {
+      "id": "resin_impact",
+      "bus": "world",
+      "license": "review_required",
+      "status": "spec_only",
+      "captionRequired": false
+    },
+    {
+      "id": "acid_hiss",
+      "bus": "world",
+      "license": "review_required",
+      "status": "spec_only",
+      "captionRequired": false
+    },
+    {
+      "id": "warrior_call",
+      "bus": "world",
+      "license": "review_required",
+      "status": "spec_only",
+      "captionRequired": false
+    },
+    {
+      "id": "facehugger_leap",
+      "bus": "alerts",
+      "license": "review_required",
+      "status": "spec_only",
+      "captionRequired": true
+    },
+    {
+      "id": "queen_roar",
+      "bus": "world",
+      "license": "review_required",
+      "status": "spec_only",
+      "captionRequired": false
+    },
+    {
+      "id": "footsteps_metal",
+      "bus": "world",
+      "license": "review_required",
+      "status": "spec_only",
+      "captionRequired": false
+    },
+    {
+      "id": "footsteps_resin",
+      "bus": "world",
+      "license": "review_required",
+      "status": "spec_only",
+      "captionRequired": false
+    },
+    {
+      "id": "door",
+      "bus": "world",
+      "license": "review_required",
+      "status": "spec_only",
+      "captionRequired": false
+    },
+    {
+      "id": "vent",
+      "bus": "world",
+      "license": "review_required",
+      "status": "spec_only",
+      "captionRequired": false
+    },
+    {
+      "id": "radar_ping",
+      "bus": "alerts",
+      "license": "review_required",
+      "status": "spec_only",
+      "captionRequired": true
+    },
+    {
+      "id": "alarm",
+      "bus": "alerts",
+      "license": "review_required",
+      "status": "spec_only",
+      "captionRequired": true
+    },
+    {
+      "id": "extraction",
+      "bus": "alerts",
+      "license": "review_required",
+      "status": "spec_only",
+      "captionRequired": true
+    },
+    {
+      "id": "radio",
+      "bus": "world",
+      "license": "review_required",
+      "status": "spec_only",
+      "captionRequired": true
+    },
+    {
+      "id": "ui_select",
+      "bus": "ui",
+      "license": "review_required",
+      "status": "spec_only",
+      "captionRequired": false
+    },
+    {
+      "id": "ui_confirm",
+      "bus": "ui",
+      "license": "review_required",
+      "status": "spec_only",
+      "captionRequired": false
+    },
+    {
+      "id": "ui_error",
+      "bus": "ui",
+      "license": "review_required",
+      "status": "spec_only",
+      "captionRequired": false
+    },
+    {
+      "id": "xp",
+      "bus": "world",
+      "license": "review_required",
+      "status": "spec_only",
+      "captionRequired": false
+    },
+    {
+      "id": "heal",
+      "bus": "world",
+      "license": "review_required",
+      "status": "spec_only",
+      "captionRequired": false
+    },
+    {
+      "id": "generator",
+      "bus": "world",
+      "license": "review_required",
+      "status": "spec_only",
+      "captionRequired": false
+    },
+    {
+      "id": "rain",
+      "bus": "world",
+      "license": "review_required",
+      "status": "spec_only",
+      "captionRequired": false
+    },
+    {
+      "id": "steam",
+      "bus": "world",
+      "license": "review_required",
+      "status": "spec_only",
+      "captionRequired": false
+    },
+    {
+      "id": "ambient_hum",
+      "bus": "world",
+      "license": "review_required",
+      "status": "spec_only",
+      "captionRequired": false
+    }
+  ],
+  "screens": [
+    {
+      "id": "title",
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "disabled",
+        "focus"
+      ],
+      "input": [
+        "keyboard",
+        "gamepad",
+        "touch"
+      ],
+      "status": "spec_only"
+    },
+    {
+      "id": "profile",
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "disabled",
+        "focus"
+      ],
+      "input": [
+        "keyboard",
+        "gamepad",
+        "touch"
+      ],
+      "status": "spec_only"
+    },
+    {
+      "id": "hero_select",
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "disabled",
+        "focus"
+      ],
+      "input": [
+        "keyboard",
+        "gamepad",
+        "touch"
+      ],
+      "status": "spec_only"
+    },
+    {
+      "id": "operation_select",
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "disabled",
+        "focus"
+      ],
+      "input": [
+        "keyboard",
+        "gamepad",
+        "touch"
+      ],
+      "status": "spec_only"
+    },
+    {
+      "id": "briefing",
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "disabled",
+        "focus"
+      ],
+      "input": [
+        "keyboard",
+        "gamepad",
+        "touch"
+      ],
+      "status": "spec_only"
+    },
+    {
+      "id": "loading",
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "disabled",
+        "focus"
+      ],
+      "input": [
+        "keyboard",
+        "gamepad",
+        "touch"
+      ],
+      "status": "spec_only"
+    },
+    {
+      "id": "hud",
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "disabled",
+        "focus"
+      ],
+      "input": [
+        "keyboard",
+        "gamepad",
+        "touch"
+      ],
+      "status": "spec_only"
+    },
+    {
+      "id": "level_up",
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "disabled",
+        "focus"
+      ],
+      "input": [
+        "keyboard",
+        "gamepad",
+        "touch"
+      ],
+      "status": "spec_only"
+    },
+    {
+      "id": "pause",
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "disabled",
+        "focus"
+      ],
+      "input": [
+        "keyboard",
+        "gamepad",
+        "touch"
+      ],
+      "status": "spec_only"
+    },
+    {
+      "id": "options",
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "disabled",
+        "focus"
+      ],
+      "input": [
+        "keyboard",
+        "gamepad",
+        "touch"
+      ],
+      "status": "spec_only"
+    },
+    {
+      "id": "accessibility",
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "disabled",
+        "focus"
+      ],
+      "input": [
+        "keyboard",
+        "gamepad",
+        "touch"
+      ],
+      "status": "spec_only"
+    },
+    {
+      "id": "debrief",
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "disabled",
+        "focus"
+      ],
+      "input": [
+        "keyboard",
+        "gamepad",
+        "touch"
+      ],
+      "status": "spec_only"
+    },
+    {
+      "id": "death",
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "disabled",
+        "focus"
+      ],
+      "input": [
+        "keyboard",
+        "gamepad",
+        "touch"
+      ],
+      "status": "spec_only"
+    },
+    {
+      "id": "codex",
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "disabled",
+        "focus"
+      ],
+      "input": [
+        "keyboard",
+        "gamepad",
+        "touch"
+      ],
+      "status": "spec_only"
+    },
+    {
+      "id": "gallery",
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "disabled",
+        "focus"
+      ],
+      "input": [
+        "keyboard",
+        "gamepad",
+        "touch"
+      ],
+      "status": "spec_only"
+    },
+    {
+      "id": "unlock",
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "disabled",
+        "focus"
+      ],
+      "input": [
+        "keyboard",
+        "gamepad",
+        "touch"
+      ],
+      "status": "spec_only"
+    },
+    {
+      "id": "save_recovery",
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "disabled",
+        "focus"
+      ],
+      "input": [
+        "keyboard",
+        "gamepad",
+        "touch"
+      ],
+      "status": "spec_only"
+    },
+    {
+      "id": "training",
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "disabled",
+        "focus"
+      ],
+      "input": [
+        "keyboard",
+        "gamepad",
+        "touch"
+      ],
+      "status": "spec_only"
+    },
+    {
+      "id": "daily_challenge",
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "disabled",
+        "focus"
+      ],
+      "input": [
+        "keyboard",
+        "gamepad",
+        "touch"
+      ],
+      "status": "spec_only"
+    },
+    {
+      "id": "credits",
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "disabled",
+        "focus"
+      ],
+      "input": [
+        "keyboard",
+        "gamepad",
+        "touch"
+      ],
+      "status": "spec_only"
+    }
+  ]
+}
