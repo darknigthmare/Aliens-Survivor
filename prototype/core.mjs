@@ -57,7 +57,7 @@ export function rebuildNav(s){
   s.nav=field(s.grid,origin);
   // The elite is wider than a tile. Find its nearest traversable goal in the player's connected component.
   let goal=-1,best=Infinity;
-  for(let i=0;i<s.grid.length;i++){if(s.nav[i]<0)continue;const c=center(i%COLS,Math.floor(i/COLS));if(!fits(s.grid,c.x,c.y,17))continue;const score=dist(c,s.p);if(score<best){best=score;goal=i;}}
+  for(let i=0;i<s.grid.length;i++){if(s.nav[i]<0)continue;const c=center(i%COLS,Math.floor(i/COLS));if(!fits(s.grid,c.x,c.y,17))continue;const score=dist(c,center(origin%COLS,Math.floor(origin/COLS)));if(score<best){best=score;goal=i;}}
   s.navLarge=field(s.grid,goal,17);
   s.navOrigin=origin;
 }
@@ -161,9 +161,10 @@ export function step(s,input={}){
       const valid=adjacent(i).filter(n=>n>=0&&nav[n]>=0&&(nav[i]<0||nav[n]<nav[i]));
       valid.sort((a,b)=>nav[a]-nav[b]);
       dest=e;
-      // Move toward a safe tile centre before turning a corner; avoid cutting diagonally through walls.
-      if(nav[i]>=0&&dist(e,here)>2&&pathClear(s.grid,e,here,e.r))dest=here;
-      else for(const n of valid){const c=center(n%COLS,Math.floor(n/COLS));if(pathClear(s.grid,e,c,e.r)){dest=c;break;}}
+      // Prefer a forward traversable waypoint; only recenter if no forward step is safe.
+      // Recentering unconditionally would oscillate before the actor crosses a tile boundary.
+      for(const n of valid){const c=center(n%COLS,Math.floor(n/COLS));if(pathClear(s.grid,e,c,e.r)){dest=c;break;}}
+      if(dest===e&&nav[i]>=0&&dist(e,here)>2&&pathClear(s.grid,e,here,e.r))dest=here;
     }
     const l=dist(e,dest);
     if(l>2){const amount=Math.min(l,e.speed/TICK);move(s.grid,e,(dest.x-e.x)/l*amount,(dest.y-e.y)/l*amount);}
