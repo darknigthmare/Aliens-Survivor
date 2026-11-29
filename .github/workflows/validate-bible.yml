@@ -15,5 +15,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: Validate bible docs, local references, IDs and planned content statuses
+      - name: Validate initial bible and AI skills
         run: python3 scripts/validate_bible.py
+      - name: Validate Alien_base bridge, expanded registries and KESTREL concepts
+        run: python3 scripts/validate_expansion.py

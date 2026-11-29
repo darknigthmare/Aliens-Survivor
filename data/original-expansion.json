@@ -1,0 +1,1285 @@
+{
+  "schema_version": 1,
+  "title": "PROTOCOLE KESTREL — extension originale non canonique",
+  "origin": "original_lore_friendly_design",
+  "production_status": "planned",
+  "gameplay_status": "spec_only",
+  "world": "An unnamed industrial moon with KESTREL-9 colony and orbital freight",
+  "counts": {
+    "characters": 10,
+    "stages": 20,
+    "enemies": 20,
+    "bosses": 20
+  },
+  "characters": [
+    {
+      "id": "ori_nora_vey",
+      "name": "Nora Vey",
+      "continuity": "ORI",
+      "origin": "new_survivor_character_not_official",
+      "role": "mechanic",
+      "startingWeaponId": "weapon_m41a",
+      "activeAbility": "Restore a powered door or sentry under pressure",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_imani_ross",
+      "name": "Imani Ross",
+      "continuity": "ORI",
+      "origin": "new_survivor_character_not_official",
+      "role": "medic",
+      "startingWeaponId": "weapon_pistol",
+      "activeAbility": "Short-range treatment with limited consumable",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_dane_torres",
+      "name": "Dane Torres",
+      "continuity": "ORI",
+      "origin": "new_survivor_character_not_official",
+      "role": "security",
+      "startingWeaponId": "weapon_m56",
+      "activeAbility": "Sector suppression with limited arc",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_hale_sato",
+      "name": "Hale Sato",
+      "continuity": "ORI",
+      "origin": "new_survivor_character_not_official",
+      "role": "engineer",
+      "startingWeaponId": "weapon_sentry",
+      "activeAbility": "Boost an already deployed sentry briefly",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_miriam_quill",
+      "name": "Miriam Quill",
+      "continuity": "ORI",
+      "origin": "new_survivor_character_not_official",
+      "role": "radar_operator",
+      "startingWeaponId": "weapon_motion_tracker",
+      "activeAbility": "Expose connected ventilation paths",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_marcus_vell",
+      "name": "Marcus Vell",
+      "continuity": "ORI",
+      "origin": "new_survivor_character_not_official",
+      "role": "synthetic_support",
+      "startingWeaponId": "weapon_m41a",
+      "activeAbility": "Mark a machine or weak point in archive simulation",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_aster_komatsu",
+      "name": "Aster Komatsu",
+      "continuity": "ORI",
+      "origin": "new_survivor_character_not_official",
+      "role": "pilot",
+      "startingWeaponId": "weapon_grenades",
+      "activeAbility": "Call a limited evacuation resupply beacon",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_selma_rhee",
+      "name": "Selma Rhee",
+      "continuity": "ORI",
+      "origin": "new_survivor_character_not_official",
+      "role": "demolition",
+      "startingWeaponId": "weapon_grenades",
+      "activeAbility": "Remove a destructible obstacle safely",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_dario_keene",
+      "name": "Dario Keene",
+      "continuity": "ORI",
+      "origin": "new_survivor_character_not_official",
+      "role": "scout",
+      "startingWeaponId": "weapon_pistol",
+      "activeAbility": "Mark a safe corridor for a short period",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_eva_morrow",
+      "name": "Eva Morrow",
+      "continuity": "ORI",
+      "origin": "new_survivor_character_not_official",
+      "role": "evacuation",
+      "startingWeaponId": "weapon_flare",
+      "activeAbility": "Protect evacuees with a temporary flare",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    }
+  ],
+  "stages": [
+    {
+      "id": "ori_kestrel_docking",
+      "name": "Quai KESTREL-9",
+      "continuity": "ORI",
+      "act": "I",
+      "layoutIntent": "open_dock",
+      "missionType": "secure_entry",
+      "minimumWorldPlanMeters": {
+        "width": 190,
+        "height": 160
+      },
+      "roomsAndCorridors": true,
+      "designNote": "Hypothetical gameplay scale; NOT a canonical film floor plan.",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "floorplan_status": "original_to_design"
+    },
+    {
+      "id": "ori_ore_sorting",
+      "name": "Tri du minerai",
+      "continuity": "ORI",
+      "act": "I",
+      "layoutIntent": "conveyor_hall",
+      "missionType": "redirect_freight",
+      "minimumWorldPlanMeters": {
+        "width": 180,
+        "height": 140
+      },
+      "roomsAndCorridors": true,
+      "designNote": "Hypothetical gameplay scale; NOT a canonical film floor plan.",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "floorplan_status": "original_to_design"
+    },
+    {
+      "id": "ori_waste_treatment",
+      "name": "Usine des eaux",
+      "continuity": "ORI",
+      "act": "I",
+      "layoutIntent": "filtration_block",
+      "missionType": "close_valves",
+      "minimumWorldPlanMeters": {
+        "width": 170,
+        "height": 140
+      },
+      "roomsAndCorridors": true,
+      "designNote": "Hypothetical gameplay scale; NOT a canonical film floor plan.",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "floorplan_status": "original_to_design"
+    },
+    {
+      "id": "ori_worker_quarters",
+      "name": "Logements des ouvriers",
+      "continuity": "ORI",
+      "act": "I",
+      "layoutIntent": "multi_room_habitation",
+      "missionType": "rescue_workers",
+      "minimumWorldPlanMeters": {
+        "width": 155,
+        "height": 150
+      },
+      "roomsAndCorridors": true,
+      "designNote": "Hypothetical gameplay scale; NOT a canonical film floor plan.",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "floorplan_status": "original_to_design"
+    },
+    {
+      "id": "ori_pump_gallery",
+      "name": "Galerie des pompes",
+      "continuity": "ORI",
+      "act": "I",
+      "layoutIntent": "pump_and_corridor",
+      "missionType": "restore_flow",
+      "minimumWorldPlanMeters": {
+        "width": 180,
+        "height": 130
+      },
+      "roomsAndCorridors": true,
+      "designNote": "Hypothetical gameplay scale; NOT a canonical film floor plan.",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "floorplan_status": "original_to_design"
+    },
+    {
+      "id": "ori_power_spine",
+      "name": "Colonne d'énergie",
+      "continuity": "ORI",
+      "act": "II",
+      "layoutIntent": "reactor_complex",
+      "missionType": "reroute_power",
+      "minimumWorldPlanMeters": {
+        "width": 210,
+        "height": 160
+      },
+      "roomsAndCorridors": true,
+      "designNote": "Hypothetical gameplay scale; NOT a canonical film floor plan.",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "floorplan_status": "original_to_design"
+    },
+    {
+      "id": "ori_med_bay",
+      "name": "Infirmerie KESTREL",
+      "continuity": "ORI",
+      "act": "II",
+      "layoutIntent": "hospital_rooms",
+      "missionType": "extract_patients",
+      "minimumWorldPlanMeters": {
+        "width": 160,
+        "height": 145
+      },
+      "roomsAndCorridors": true,
+      "designNote": "Hypothetical gameplay scale; NOT a canonical film floor plan.",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "floorplan_status": "original_to_design"
+    },
+    {
+      "id": "ori_hydroponic_dome",
+      "name": "Serre hydroponique",
+      "continuity": "ORI",
+      "act": "II",
+      "layoutIntent": "large_dome",
+      "missionType": "seal_growth",
+      "minimumWorldPlanMeters": {
+        "width": 190,
+        "height": 180
+      },
+      "roomsAndCorridors": true,
+      "designNote": "Hypothetical gameplay scale; NOT a canonical film floor plan.",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "floorplan_status": "original_to_design"
+    },
+    {
+      "id": "ori_minehead",
+      "name": "Tête de mine",
+      "continuity": "ORI",
+      "act": "II",
+      "layoutIntent": "industrial_lift",
+      "missionType": "access_mine",
+      "minimumWorldPlanMeters": {
+        "width": 220,
+        "height": 160
+      },
+      "roomsAndCorridors": true,
+      "designNote": "Hypothetical gameplay scale; NOT a canonical film floor plan.",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "floorplan_status": "original_to_design"
+    },
+    {
+      "id": "ori_subsurface_rail",
+      "name": "Rail souterrain",
+      "continuity": "ORI",
+      "act": "II",
+      "layoutIntent": "linear_platform",
+      "missionType": "escort_vehicle",
+      "minimumWorldPlanMeters": {
+        "width": 230,
+        "height": 130
+      },
+      "roomsAndCorridors": true,
+      "designNote": "Hypothetical gameplay scale; NOT a canonical film floor plan.",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "floorplan_status": "original_to_design"
+    },
+    {
+      "id": "ori_wet_nest",
+      "name": "Nid immergé",
+      "continuity": "ORI",
+      "act": "III",
+      "layoutIntent": "resin_caverns",
+      "missionType": "retrieve_transponder",
+      "minimumWorldPlanMeters": {
+        "width": 215,
+        "height": 170
+      },
+      "roomsAndCorridors": true,
+      "designNote": "Hypothetical gameplay scale; NOT a canonical film floor plan.",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "floorplan_status": "original_to_design"
+    },
+    {
+      "id": "ori_refinery_stack",
+      "name": "Tour de raffinage",
+      "continuity": "ORI",
+      "act": "III",
+      "layoutIntent": "vertical_catwalks",
+      "missionType": "disable_tower",
+      "minimumWorldPlanMeters": {
+        "width": 185,
+        "height": 200
+      },
+      "roomsAndCorridors": true,
+      "designNote": "Hypothetical gameplay scale; NOT a canonical film floor plan.",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "floorplan_status": "original_to_design"
+    },
+    {
+      "id": "ori_air_scrubber",
+      "name": "Épurateur d'air",
+      "continuity": "ORI",
+      "act": "III",
+      "layoutIntent": "duct_plant",
+      "missionType": "purge_filters",
+      "minimumWorldPlanMeters": {
+        "width": 180,
+        "height": 150
+      },
+      "roomsAndCorridors": true,
+      "designNote": "Hypothetical gameplay scale; NOT a canonical film floor plan.",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "floorplan_status": "original_to_design"
+    },
+    {
+      "id": "ori_south_reservoir",
+      "name": "Réservoir sud",
+      "continuity": "ORI",
+      "act": "III",
+      "layoutIntent": "water_tank",
+      "missionType": "drain_sector",
+      "minimumWorldPlanMeters": {
+        "width": 205,
+        "height": 175
+      },
+      "roomsAndCorridors": true,
+      "designNote": "Hypothetical gameplay scale; NOT a canonical film floor plan.",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "floorplan_status": "original_to_design"
+    },
+    {
+      "id": "ori_rain_corridor",
+      "name": "Galerie de pluie",
+      "continuity": "ORI",
+      "act": "III",
+      "layoutIntent": "outdoor_tunnel",
+      "missionType": "cross_storm",
+      "minimumWorldPlanMeters": {
+        "width": 200,
+        "height": 170
+      },
+      "roomsAndCorridors": true,
+      "designNote": "Hypothetical gameplay scale; NOT a canonical film floor plan.",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "floorplan_status": "original_to_design"
+    },
+    {
+      "id": "ori_silent_transit",
+      "name": "Transit silencieux",
+      "continuity": "ORI",
+      "act": "IV",
+      "layoutIntent": "transfer_stations",
+      "missionType": "call_transport",
+      "minimumWorldPlanMeters": {
+        "width": 220,
+        "height": 160
+      },
+      "roomsAndCorridors": true,
+      "designNote": "Hypothetical gameplay scale; NOT a canonical film floor plan.",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "floorplan_status": "original_to_design"
+    },
+    {
+      "id": "ori_orbital_tether",
+      "name": "Attache orbitale",
+      "continuity": "ORI",
+      "act": "IV",
+      "layoutIntent": "elevator_complex",
+      "missionType": "stabilize_tether",
+      "minimumWorldPlanMeters": {
+        "width": 225,
+        "height": 180
+      },
+      "roomsAndCorridors": true,
+      "designNote": "Hypothetical gameplay scale; NOT a canonical film floor plan.",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "floorplan_status": "original_to_design"
+    },
+    {
+      "id": "ori_cargo_ring",
+      "name": "Anneau cargo",
+      "continuity": "ORI",
+      "act": "IV",
+      "layoutIntent": "circular_cargo",
+      "missionType": "load_shuttle",
+      "minimumWorldPlanMeters": {
+        "width": 240,
+        "height": 190
+      },
+      "roomsAndCorridors": true,
+      "designNote": "Hypothetical gameplay scale; NOT a canonical film floor plan.",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "floorplan_status": "original_to_design"
+    },
+    {
+      "id": "ori_command_archive",
+      "name": "Archives de commandement",
+      "continuity": "ORI",
+      "act": "IV",
+      "layoutIntent": "operations_rooms",
+      "missionType": "decode_relay",
+      "minimumWorldPlanMeters": {
+        "width": 180,
+        "height": 155
+      },
+      "roomsAndCorridors": true,
+      "designNote": "Hypothetical gameplay scale; NOT a canonical film floor plan.",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "floorplan_status": "original_to_design"
+    },
+    {
+      "id": "ori_last_landing",
+      "name": "Aire d'embarquement finale",
+      "continuity": "ORI",
+      "act": "IV",
+      "layoutIntent": "giant_hangar",
+      "missionType": "defeat_or_evac",
+      "minimumWorldPlanMeters": {
+        "width": 250,
+        "height": 210
+      },
+      "roomsAndCorridors": true,
+      "designNote": "Hypothetical gameplay scale; NOT a canonical film floor plan.",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "floorplan_status": "original_to_design"
+    }
+  ],
+  "enemies": [
+    {
+      "id": "ori_duct_stalker",
+      "name": "Rôdeur de conduit",
+      "continuity": "ORI",
+      "designStatus": "original_role_not_new_franchise_caste",
+      "derivedFromEnemyId": "xeno_drone_generic",
+      "role": "ambush_from_connected_vent",
+      "counterplay": "noise_and_vent_marker",
+      "visualConstraints": "Maintain film-era xenomorph anatomy logic; do not claim new canonical caste.",
+      "projectileParts": [],
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_resin_worker",
+      "name": "Ouvrier de résine",
+      "continuity": "ORI",
+      "designStatus": "original_role_not_new_franchise_caste",
+      "derivedFromEnemyId": "xeno_warrior_1986",
+      "role": "occupy_nest_obstacle",
+      "counterplay": "expose_resin_sockets",
+      "visualConstraints": "Maintain film-era xenomorph anatomy logic; do not claim new canonical caste.",
+      "projectileParts": [],
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_brine_runner",
+      "name": "Coureur de saumure",
+      "continuity": "ORI",
+      "designStatus": "original_role_not_new_franchise_caste",
+      "derivedFromEnemyId": "xeno_drone_generic",
+      "role": "flank_wet_floor",
+      "counterplay": "slow_on_dry_route",
+      "visualConstraints": "Maintain film-era xenomorph anatomy logic; do not claim new canonical caste.",
+      "projectileParts": [],
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_ash_guard",
+      "name": "Garde des cendres",
+      "continuity": "ORI",
+      "designStatus": "original_role_not_new_franchise_caste",
+      "derivedFromEnemyId": "xeno_warrior_1986",
+      "role": "hold_heated_lane",
+      "counterplay": "bait_out_of_heat",
+      "visualConstraints": "Maintain film-era xenomorph anatomy logic; do not claim new canonical caste.",
+      "projectileParts": [],
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_tunnel_burster",
+      "name": "Juvénile de tunnel",
+      "continuity": "ORI",
+      "designStatus": "original_role_not_new_franchise_caste",
+      "derivedFromEnemyId": "xeno_chestburster",
+      "role": "run_between_holes",
+      "counterplay": "intercept_at_safe_exit",
+      "visualConstraints": "Maintain film-era xenomorph anatomy logic; do not claim new canonical caste.",
+      "projectileParts": [],
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_scaffold_crawler",
+      "name": "Grimpeur d'échafaudage",
+      "continuity": "ORI",
+      "designStatus": "original_role_not_new_franchise_caste",
+      "derivedFromEnemyId": "xeno_drone_generic",
+      "role": "vertical_flank",
+      "counterplay": "cut_access_ladder",
+      "visualConstraints": "Maintain film-era xenomorph anatomy logic; do not claim new canonical caste.",
+      "projectileParts": [],
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_slag_bulwark",
+      "name": "Rempart de laitier",
+      "continuity": "ORI",
+      "designStatus": "original_role_not_new_franchise_caste",
+      "derivedFromEnemyId": "xeno_warrior_1986",
+      "role": "slow_push_with_debris",
+      "counterplay": "avoid_charge_then_flank",
+      "visualConstraints": "Maintain film-era xenomorph anatomy logic; do not claim new canonical caste.",
+      "projectileParts": [],
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_hatchling_cluster",
+      "name": "Groupe de petites proies",
+      "continuity": "ORI",
+      "designStatus": "original_role_not_new_franchise_caste",
+      "derivedFromEnemyId": "xeno_facehugger",
+      "role": "clustered_small_rush",
+      "counterplay": "flare_and_dodge",
+      "visualConstraints": "Maintain film-era xenomorph anatomy logic; do not claim new canonical caste.",
+      "projectileParts": [],
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_acid_ambusher",
+      "name": "Embusqué corrosif",
+      "continuity": "ORI",
+      "designStatus": "original_role_not_new_franchise_caste",
+      "derivedFromEnemyId": "xeno_warrior_1986",
+      "role": "leave_acid_only_when_hit",
+      "counterplay": "avoid_corrosion_path",
+      "visualConstraints": "Maintain film-era xenomorph anatomy logic; do not claim new canonical caste.",
+      "projectileParts": [
+        "acid_splash",
+        "acid_pool"
+      ],
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_coolant_stalker",
+      "name": "Rôdeur des refroidisseurs",
+      "continuity": "ORI",
+      "designStatus": "original_role_not_new_franchise_caste",
+      "derivedFromEnemyId": "xeno_drone_generic",
+      "role": "hide_in_vapor",
+      "counterplay": "use_motion_tracker",
+      "visualConstraints": "Maintain film-era xenomorph anatomy logic; do not claim new canonical caste.",
+      "projectileParts": [],
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_rail_climber",
+      "name": "Grimpeur du rail",
+      "continuity": "ORI",
+      "designStatus": "original_role_not_new_franchise_caste",
+      "derivedFromEnemyId": "xeno_drone_generic",
+      "role": "ceiling_to_rail_jump",
+      "counterplay": "telegraphed_shadow",
+      "visualConstraints": "Maintain film-era xenomorph anatomy logic; do not claim new canonical caste.",
+      "projectileParts": [],
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_drain_skimmer",
+      "name": "Écumeur d'égout",
+      "continuity": "ORI",
+      "designStatus": "original_role_not_new_franchise_caste",
+      "derivedFromEnemyId": "xeno_drone_generic",
+      "role": "waterline_chase",
+      "counterplay": "seal_drain",
+      "visualConstraints": "Maintain film-era xenomorph anatomy logic; do not claim new canonical caste.",
+      "projectileParts": [],
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_pressure_hunter",
+      "name": "Chasseur de pression",
+      "continuity": "ORI",
+      "designStatus": "original_role_not_new_franchise_caste",
+      "derivedFromEnemyId": "xeno_warrior_1986",
+      "role": "rush_on_pressure_cycle",
+      "counterplay": "evade_surge",
+      "visualConstraints": "Maintain film-era xenomorph anatomy logic; do not claim new canonical caste.",
+      "projectileParts": [],
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_conduit_lurker",
+      "name": "Guetteur de gaines",
+      "continuity": "ORI",
+      "designStatus": "original_role_not_new_franchise_caste",
+      "derivedFromEnemyId": "xeno_drone_generic",
+      "role": "hold_vent_exit",
+      "counterplay": "break_line_of_sight",
+      "visualConstraints": "Maintain film-era xenomorph anatomy logic; do not claim new canonical caste.",
+      "projectileParts": [],
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_flood_warrior",
+      "name": "Warrior des bassins",
+      "continuity": "ORI",
+      "designStatus": "original_role_not_new_franchise_caste",
+      "derivedFromEnemyId": "xeno_warrior_1986",
+      "role": "attack_at_water_edge",
+      "counterplay": "retreat_to_platform",
+      "visualConstraints": "Maintain film-era xenomorph anatomy logic; do not claim new canonical caste.",
+      "projectileParts": [],
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_thermal_scout",
+      "name": "Éclaireur des machines",
+      "continuity": "ORI",
+      "designStatus": "original_role_not_new_franchise_caste",
+      "derivedFromEnemyId": "xeno_drone_generic",
+      "role": "track_hot_zones",
+      "counterplay": "cut_power_temporarily",
+      "visualConstraints": "Maintain film-era xenomorph anatomy logic; do not claim new canonical caste.",
+      "projectileParts": [],
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_chamber_guardian",
+      "name": "Gardien de chambre",
+      "continuity": "ORI",
+      "designStatus": "original_role_not_new_franchise_caste",
+      "derivedFromEnemyId": "xeno_warrior_1986",
+      "role": "defend_egg_sockets",
+      "counterplay": "disable_egg_sources",
+      "visualConstraints": "Maintain film-era xenomorph anatomy logic; do not claim new canonical caste.",
+      "projectileParts": [],
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_vacuum_stowaway",
+      "name": "Intrus de soute",
+      "continuity": "ORI",
+      "designStatus": "original_role_not_new_franchise_caste",
+      "derivedFromEnemyId": "xeno_drone_generic",
+      "role": "stealth_beyond_airlock",
+      "counterplay": "close_bulkhead",
+      "visualConstraints": "Maintain film-era xenomorph anatomy logic; do not claim new canonical caste.",
+      "projectileParts": [],
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_freight_runner",
+      "name": "Coureur de fret",
+      "continuity": "ORI",
+      "designStatus": "original_role_not_new_franchise_caste",
+      "derivedFromEnemyId": "xeno_drone_generic",
+      "role": "dash_between_containers",
+      "counterplay": "use_timing_windows",
+      "visualConstraints": "Maintain film-era xenomorph anatomy logic; do not claim new canonical caste.",
+      "projectileParts": [],
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_hive_sentinel",
+      "name": "Sentinelle du nid",
+      "continuity": "ORI",
+      "designStatus": "original_role_not_new_franchise_caste",
+      "derivedFromEnemyId": "xeno_warrior_1986",
+      "role": "hold_final_approach",
+      "counterplay": "open_flank_by_objective",
+      "visualConstraints": "Maintain film-era xenomorph anatomy logic; do not claim new canonical caste.",
+      "projectileParts": [],
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    }
+  ],
+  "bosses": [
+    {
+      "id": "ori_boss_dock_sentry",
+      "name": "Tourelle de quai",
+      "continuity": "ORI",
+      "kind": "security_machine",
+      "stageId": "ori_kestrel_docking",
+      "encounterTier": "major_or_environmental",
+      "phases": [
+        {
+          "id": "phase_1",
+          "pattern": "visible_servo_spin",
+          "telegraph": "audio_and_visible_pose",
+          "counterplay": "disable_power"
+        },
+        {
+          "id": "phase_2",
+          "pattern": "arena_objective_and_telegraphed_pursuit",
+          "telegraph": "environment_marker",
+          "counterplay": "disable_power"
+        }
+      ],
+      "bossIdentityNote": "Original encounter; one original queen at final stage. Other bosses may be hazards/machines/adults, not 20 queen castes.",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_boss_sorting_bulwark",
+      "name": "Gardien du tri",
+      "continuity": "ORI",
+      "kind": "xenomorph_adult",
+      "stageId": "ori_ore_sorting",
+      "encounterTier": "major_or_environmental",
+      "phases": [
+        {
+          "id": "phase_1",
+          "pattern": "conveyor_charge",
+          "telegraph": "audio_and_visible_pose",
+          "counterplay": "bait_onto_idle_conveyor"
+        },
+        {
+          "id": "phase_2",
+          "pattern": "arena_objective_and_telegraphed_pursuit",
+          "telegraph": "environment_marker",
+          "counterplay": "bait_onto_idle_conveyor"
+        }
+      ],
+      "bossIdentityNote": "Original encounter; one original queen at final stage. Other bosses may be hazards/machines/adults, not 20 queen castes.",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_boss_filter_lurker",
+      "name": "Rôdeur des filtres",
+      "continuity": "ORI",
+      "kind": "xenomorph_adult",
+      "stageId": "ori_waste_treatment",
+      "encounterTier": "major_or_environmental",
+      "phases": [
+        {
+          "id": "phase_1",
+          "pattern": "burst_from_vents",
+          "telegraph": "audio_and_visible_pose",
+          "counterplay": "close_filter_gate"
+        },
+        {
+          "id": "phase_2",
+          "pattern": "arena_objective_and_telegraphed_pursuit",
+          "telegraph": "environment_marker",
+          "counterplay": "close_filter_gate"
+        }
+      ],
+      "bossIdentityNote": "Original encounter; one original queen at final stage. Other bosses may be hazards/machines/adults, not 20 queen castes.",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_boss_quarters_stalker",
+      "name": "Chasseur des quartiers",
+      "continuity": "ORI",
+      "kind": "xenomorph_adult",
+      "stageId": "ori_worker_quarters",
+      "encounterTier": "major_or_environmental",
+      "phases": [
+        {
+          "id": "phase_1",
+          "pattern": "break_closed_door",
+          "telegraph": "audio_and_visible_pose",
+          "counterplay": "rescue_then_relocate"
+        },
+        {
+          "id": "phase_2",
+          "pattern": "arena_objective_and_telegraphed_pursuit",
+          "telegraph": "environment_marker",
+          "counterplay": "rescue_then_relocate"
+        }
+      ],
+      "bossIdentityNote": "Original encounter; one original queen at final stage. Other bosses may be hazards/machines/adults, not 20 queen castes.",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_boss_pump_guardian",
+      "name": "Gardien des pompes",
+      "continuity": "ORI",
+      "kind": "xenomorph_adult",
+      "stageId": "ori_pump_gallery",
+      "encounterTier": "act_climax",
+      "phases": [
+        {
+          "id": "phase_1",
+          "pattern": "waterline_lunge",
+          "telegraph": "audio_and_visible_pose",
+          "counterplay": "redirect_pressure"
+        },
+        {
+          "id": "phase_2",
+          "pattern": "arena_objective_and_telegraphed_pursuit",
+          "telegraph": "environment_marker",
+          "counterplay": "redirect_pressure"
+        }
+      ],
+      "bossIdentityNote": "Original encounter; one original queen at final stage. Other bosses may be hazards/machines/adults, not 20 queen castes.",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_boss_spine_breaker",
+      "name": "Briseur de colonne",
+      "continuity": "ORI",
+      "kind": "xenomorph_adult",
+      "stageId": "ori_power_spine",
+      "encounterTier": "major_or_environmental",
+      "phases": [
+        {
+          "id": "phase_1",
+          "pattern": "smash_power_cover",
+          "telegraph": "audio_and_visible_pose",
+          "counterplay": "switch_circuit"
+        },
+        {
+          "id": "phase_2",
+          "pattern": "arena_objective_and_telegraphed_pursuit",
+          "telegraph": "environment_marker",
+          "counterplay": "switch_circuit"
+        }
+      ],
+      "bossIdentityNote": "Original encounter; one original queen at final stage. Other bosses may be hazards/machines/adults, not 20 queen castes.",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_boss_medbay_containment",
+      "name": "Confinement de l'infirmerie",
+      "continuity": "ORI",
+      "kind": "event_hazard",
+      "stageId": "ori_med_bay",
+      "encounterTier": "major_or_environmental",
+      "phases": [
+        {
+          "id": "phase_1",
+          "pattern": "biohazard_alarm",
+          "telegraph": "audio_and_visible_pose",
+          "counterplay": "unseal_medic_path"
+        },
+        {
+          "id": "phase_2",
+          "pattern": "arena_objective_and_telegraphed_pursuit",
+          "telegraph": "environment_marker",
+          "counterplay": "unseal_medic_path"
+        }
+      ],
+      "bossIdentityNote": "Original encounter; one original queen at final stage. Other bosses may be hazards/machines/adults, not 20 queen castes.",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_boss_hydroponic_canopy",
+      "name": "Chasseur de serre",
+      "continuity": "ORI",
+      "kind": "xenomorph_adult",
+      "stageId": "ori_hydroponic_dome",
+      "encounterTier": "major_or_environmental",
+      "phases": [
+        {
+          "id": "phase_1",
+          "pattern": "canopy_ambush",
+          "telegraph": "audio_and_visible_pose",
+          "counterplay": "activate_light"
+        },
+        {
+          "id": "phase_2",
+          "pattern": "arena_objective_and_telegraphed_pursuit",
+          "telegraph": "environment_marker",
+          "counterplay": "activate_light"
+        }
+      ],
+      "bossIdentityNote": "Original encounter; one original queen at final stage. Other bosses may be hazards/machines/adults, not 20 queen castes.",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_boss_minehead_runner",
+      "name": "Runner de la tête de mine",
+      "continuity": "ORI",
+      "kind": "xenomorph_adult",
+      "stageId": "ori_minehead",
+      "encounterTier": "major_or_environmental",
+      "phases": [
+        {
+          "id": "phase_1",
+          "pattern": "long_shaft_charge",
+          "telegraph": "audio_and_visible_pose",
+          "counterplay": "use_rail_diversion"
+        },
+        {
+          "id": "phase_2",
+          "pattern": "arena_objective_and_telegraphed_pursuit",
+          "telegraph": "environment_marker",
+          "counterplay": "use_rail_diversion"
+        }
+      ],
+      "bossIdentityNote": "Original encounter; one original queen at final stage. Other bosses may be hazards/machines/adults, not 20 queen castes.",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_boss_rail_pack_leader",
+      "name": "Meneur des rails",
+      "continuity": "ORI",
+      "kind": "xenomorph_adult",
+      "stageId": "ori_subsurface_rail",
+      "encounterTier": "act_climax",
+      "phases": [
+        {
+          "id": "phase_1",
+          "pattern": "pack_signal",
+          "telegraph": "audio_and_visible_pose",
+          "counterplay": "detach_trailer"
+        },
+        {
+          "id": "phase_2",
+          "pattern": "arena_objective_and_telegraphed_pursuit",
+          "telegraph": "environment_marker",
+          "counterplay": "detach_trailer"
+        }
+      ],
+      "bossIdentityNote": "Original encounter; one original queen at final stage. Other bosses may be hazards/machines/adults, not 20 queen castes.",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_boss_wet_nest_guard",
+      "name": "Garde du nid immergé",
+      "continuity": "ORI",
+      "kind": "xenomorph_adult",
+      "stageId": "ori_wet_nest",
+      "encounterTier": "major_or_environmental",
+      "phases": [
+        {
+          "id": "phase_1",
+          "pattern": "egg_defense",
+          "telegraph": "audio_and_visible_pose",
+          "counterplay": "seal_sluice"
+        },
+        {
+          "id": "phase_2",
+          "pattern": "arena_objective_and_telegraphed_pursuit",
+          "telegraph": "environment_marker",
+          "counterplay": "seal_sluice"
+        }
+      ],
+      "bossIdentityNote": "Original encounter; one original queen at final stage. Other bosses may be hazards/machines/adults, not 20 queen castes.",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_boss_refinery_warden",
+      "name": "Défenseur du raffinage",
+      "continuity": "ORI",
+      "kind": "security_synthetic",
+      "stageId": "ori_refinery_stack",
+      "encounterTier": "major_or_environmental",
+      "phases": [
+        {
+          "id": "phase_1",
+          "pattern": "sentry_warning",
+          "telegraph": "audio_and_visible_pose",
+          "counterplay": "cut_control_link"
+        },
+        {
+          "id": "phase_2",
+          "pattern": "arena_objective_and_telegraphed_pursuit",
+          "telegraph": "environment_marker",
+          "counterplay": "cut_control_link"
+        }
+      ],
+      "bossIdentityNote": "Original encounter; one original queen at final stage. Other bosses may be hazards/machines/adults, not 20 queen castes.",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_boss_scrubber_ambusher",
+      "name": "Embusqué de l'épurateur",
+      "continuity": "ORI",
+      "kind": "xenomorph_adult",
+      "stageId": "ori_air_scrubber",
+      "encounterTier": "major_or_environmental",
+      "phases": [
+        {
+          "id": "phase_1",
+          "pattern": "vent_swap",
+          "telegraph": "audio_and_visible_pose",
+          "counterplay": "restore_airflow"
+        },
+        {
+          "id": "phase_2",
+          "pattern": "arena_objective_and_telegraphed_pursuit",
+          "telegraph": "environment_marker",
+          "counterplay": "restore_airflow"
+        }
+      ],
+      "bossIdentityNote": "Original encounter; one original queen at final stage. Other bosses may be hazards/machines/adults, not 20 queen castes.",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_boss_reservoir_hunter",
+      "name": "Chasseur du réservoir",
+      "continuity": "ORI",
+      "kind": "xenomorph_adult",
+      "stageId": "ori_south_reservoir",
+      "encounterTier": "major_or_environmental",
+      "phases": [
+        {
+          "id": "phase_1",
+          "pattern": "pier_edge_attack",
+          "telegraph": "audio_and_visible_pose",
+          "counterplay": "drain_tank"
+        },
+        {
+          "id": "phase_2",
+          "pattern": "arena_objective_and_telegraphed_pursuit",
+          "telegraph": "environment_marker",
+          "counterplay": "drain_tank"
+        }
+      ],
+      "bossIdentityNote": "Original encounter; one original queen at final stage. Other bosses may be hazards/machines/adults, not 20 queen castes.",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_boss_storm_breaker",
+      "name": "Briseur de tempête",
+      "continuity": "ORI",
+      "kind": "xenomorph_adult",
+      "stageId": "ori_rain_corridor",
+      "encounterTier": "act_climax",
+      "phases": [
+        {
+          "id": "phase_1",
+          "pattern": "gust_charge",
+          "telegraph": "audio_and_visible_pose",
+          "counterplay": "activate_shield"
+        },
+        {
+          "id": "phase_2",
+          "pattern": "arena_objective_and_telegraphed_pursuit",
+          "telegraph": "environment_marker",
+          "counterplay": "activate_shield"
+        }
+      ],
+      "bossIdentityNote": "Original encounter; one original queen at final stage. Other bosses may be hazards/machines/adults, not 20 queen castes.",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_boss_transit_ghost",
+      "name": "Prédateur du transit",
+      "continuity": "ORI",
+      "kind": "xenomorph_adult",
+      "stageId": "ori_silent_transit",
+      "encounterTier": "major_or_environmental",
+      "phases": [
+        {
+          "id": "phase_1",
+          "pattern": "false_sound_route",
+          "telegraph": "audio_and_visible_pose",
+          "counterplay": "reopen_route"
+        },
+        {
+          "id": "phase_2",
+          "pattern": "arena_objective_and_telegraphed_pursuit",
+          "telegraph": "environment_marker",
+          "counterplay": "reopen_route"
+        }
+      ],
+      "bossIdentityNote": "Original encounter; one original queen at final stage. Other bosses may be hazards/machines/adults, not 20 queen castes.",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_boss_tether_sentinel",
+      "name": "Sentinelle d'attache",
+      "continuity": "ORI",
+      "kind": "security_machine",
+      "stageId": "ori_orbital_tether",
+      "encounterTier": "major_or_environmental",
+      "phases": [
+        {
+          "id": "phase_1",
+          "pattern": "heavy_lockdown",
+          "telegraph": "audio_and_visible_pose",
+          "counterplay": "reroute_elevator"
+        },
+        {
+          "id": "phase_2",
+          "pattern": "arena_objective_and_telegraphed_pursuit",
+          "telegraph": "environment_marker",
+          "counterplay": "reroute_elevator"
+        }
+      ],
+      "bossIdentityNote": "Original encounter; one original queen at final stage. Other bosses may be hazards/machines/adults, not 20 queen castes.",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_boss_ring_defender",
+      "name": "Défenseur de l'anneau",
+      "continuity": "ORI",
+      "kind": "xenomorph_adult",
+      "stageId": "ori_cargo_ring",
+      "encounterTier": "major_or_environmental",
+      "phases": [
+        {
+          "id": "phase_1",
+          "pattern": "container_ram",
+          "telegraph": "audio_and_visible_pose",
+          "counterplay": "release_cargo"
+        },
+        {
+          "id": "phase_2",
+          "pattern": "arena_objective_and_telegraphed_pursuit",
+          "telegraph": "environment_marker",
+          "counterplay": "release_cargo"
+        }
+      ],
+      "bossIdentityNote": "Original encounter; one original queen at final stage. Other bosses may be hazards/machines/adults, not 20 queen castes.",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_boss_archive_lockdown",
+      "name": "Verrouillage des archives",
+      "continuity": "ORI",
+      "kind": "event_hazard",
+      "stageId": "ori_command_archive",
+      "encounterTier": "major_or_environmental",
+      "phases": [
+        {
+          "id": "phase_1",
+          "pattern": "countdown_collapse",
+          "telegraph": "audio_and_visible_pose",
+          "counterplay": "unlock_data_core"
+        },
+        {
+          "id": "phase_2",
+          "pattern": "arena_objective_and_telegraphed_pursuit",
+          "telegraph": "environment_marker",
+          "counterplay": "unlock_data_core"
+        }
+      ],
+      "bossIdentityNote": "Original encounter; one original queen at final stage. Other bosses may be hazards/machines/adults, not 20 queen castes.",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "ori_boss_last_queen",
+      "name": "Reine de KESTREL-9",
+      "continuity": "ORI",
+      "kind": "original_queen",
+      "stageId": "ori_last_landing",
+      "encounterTier": "final",
+      "phases": [
+        {
+          "id": "phase_1",
+          "pattern": "eggs_and_multilimb_charge",
+          "telegraph": "audio_and_visible_pose",
+          "counterplay": "evacuate_from_hangar"
+        },
+        {
+          "id": "phase_2",
+          "pattern": "arena_objective_and_telegraphed_pursuit",
+          "telegraph": "environment_marker",
+          "counterplay": "evacuate_from_hangar"
+        }
+      ],
+      "bossIdentityNote": "Original encounter; one original queen at final stage. Other bosses may be hazards/machines/adults, not 20 queen castes.",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    }
+  ]
+}
