@@ -1,0 +1,179 @@
+{
+  "source": "https://www.spriters-resource.com/arcade/alienvspredator/",
+  "indexReviewed": "2026-11-29",
+  "records": [
+    {
+      "name": "Dutch Schaefer",
+      "category": "playable",
+      "indexVerified": true,
+      "visualInspection": false,
+      "productionAllowed": false
+    },
+    {
+      "name": "Lt. Linn Kurosawa",
+      "category": "playable",
+      "indexVerified": true,
+      "visualInspection": false,
+      "productionAllowed": false
+    },
+    {
+      "name": "Predator Warrior",
+      "category": "playable",
+      "indexVerified": true,
+      "visualInspection": false,
+      "productionAllowed": false
+    },
+    {
+      "name": "Alien",
+      "category": "enemy_or_boss",
+      "indexVerified": true,
+      "visualInspection": false,
+      "productionAllowed": false
+    },
+    {
+      "name": "Alien Defender",
+      "category": "enemy_or_boss",
+      "indexVerified": true,
+      "visualInspection": false,
+      "productionAllowed": false
+    },
+    {
+      "name": "Alien Queen",
+      "category": "enemy_or_boss",
+      "indexVerified": true,
+      "visualInspection": false,
+      "productionAllowed": false
+    },
+    {
+      "name": "Alien Smasher",
+      "category": "enemy_or_boss",
+      "indexVerified": true,
+      "visualInspection": false,
+      "productionAllowed": false
+    },
+    {
+      "name": "Alien Stalker",
+      "category": "enemy_or_boss",
+      "indexVerified": true,
+      "visualInspection": false,
+      "productionAllowed": false
+    },
+    {
+      "name": "Alien Warrior",
+      "category": "enemy_or_boss",
+      "indexVerified": true,
+      "visualInspection": false,
+      "productionAllowed": false
+    },
+    {
+      "name": "Chestburster",
+      "category": "enemy_or_boss",
+      "indexVerified": true,
+      "visualInspection": false,
+      "productionAllowed": false
+    },
+    {
+      "name": "Chrysalis",
+      "category": "enemy_or_boss",
+      "indexVerified": true,
+      "visualInspection": false,
+      "productionAllowed": false
+    },
+    {
+      "name": "Corporal",
+      "category": "enemy_or_boss",
+      "indexVerified": true,
+      "visualInspection": false,
+      "productionAllowed": false
+    },
+    {
+      "name": "Egg Chamber",
+      "category": "enemy_or_boss",
+      "indexVerified": true,
+      "visualInspection": false,
+      "productionAllowed": false
+    },
+    {
+      "name": "Face Hugger",
+      "category": "enemy_or_boss",
+      "indexVerified": true,
+      "visualInspection": false,
+      "productionAllowed": false
+    },
+    {
+      "name": "General Bush",
+      "category": "enemy_or_boss",
+      "indexVerified": true,
+      "visualInspection": false,
+      "productionAllowed": false
+    },
+    {
+      "name": "Mad Predator",
+      "category": "enemy_or_boss",
+      "indexVerified": true,
+      "visualInspection": false,
+      "productionAllowed": false
+    },
+    {
+      "name": "Power Loader",
+      "category": "enemy_or_boss",
+      "indexVerified": true,
+      "visualInspection": false,
+      "productionAllowed": false
+    },
+    {
+      "name": "Private",
+      "category": "enemy_or_boss",
+      "indexVerified": true,
+      "visualInspection": false,
+      "productionAllowed": false
+    },
+    {
+      "name": "Razor Claws",
+      "category": "enemy_or_boss",
+      "indexVerified": true,
+      "visualInspection": false,
+      "productionAllowed": false
+    },
+    {
+      "name": "Royal Guard",
+      "category": "enemy_or_boss",
+      "indexVerified": true,
+      "visualInspection": false,
+      "productionAllowed": false
+    },
+    {
+      "name": "Sergeant",
+      "category": "enemy_or_boss",
+      "indexVerified": true,
+      "visualInspection": false,
+      "productionAllowed": false
+    },
+    {
+      "name": "Zombies",
+      "category": "enemy_or_boss",
+      "indexVerified": true,
+      "visualInspection": false,
+      "productionAllowed": false
+    },
+    {
+      "name": "APC",
+      "category": "misc",
+      "indexVerified": true,
+      "visualInspection": false,
+      "productionAllowed": false
+    },
+    {
+      "name": "Character Select",
+      "category": "misc",
+      "indexVerified": true,
+      "visualInspection": false,
+      "productionAllowed": false
+    }
+  ],
+  "absentFromIndex": [
+    "Predator Hunter",
+    "Arachnoid"
+  ],
+  "individualMetadataRegistry": "data/franchise/capcom-exact-assets.v1.json"
+}
