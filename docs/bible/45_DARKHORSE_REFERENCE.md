@@ -1,0 +1,2 @@
+# 45 — Dark Horse, passe v0.15
+32 dossiers et 38 numéros confirmés bibliographiquement. Defiance : éditeur, index des numéros 6 et 7, galerie secondaire, figurine SKU 51635. Distinguer le design imprimé et la sculpture. Fire and Stone : Elden avant/après mutation et Ahab, identités secondaires. Life and Death : Paget, Hanlock, Engineer et Queen. Apocalypse reste sans source individuelle nouvelle. Aucun angle inspecté, aucun média copié. Les numéros ne sont pas déclarés lus.
