@@ -1,0 +1,105 @@
+{
+  "sheets": [
+    {
+      "work": "Aliens Konami",
+      "name": "Xenomorph Type 1",
+      "id": 121367,
+      "url": "https://www.spriters-resource.com/arcade/aliens/asset/121367/",
+      "width": 1070,
+      "height": 1394,
+      "metadataReviewed": true,
+      "visualInspection": false,
+      "productionAllowed": false
+    },
+    {
+      "work": "Aliens Konami",
+      "name": "Xenomorph Type 3",
+      "id": 121374,
+      "url": "https://www.spriters-resource.com/arcade/aliens/asset/121374/",
+      "width": 540,
+      "height": 1307,
+      "metadataReviewed": true,
+      "visualInspection": false,
+      "productionAllowed": false
+    },
+    {
+      "work": "Aliens Konami",
+      "name": "Intro Sprites",
+      "id": 30452,
+      "url": "https://www.spriters-resource.com/arcade/aliens/asset/30452/",
+      "width": 881,
+      "height": 334,
+      "metadataReviewed": true,
+      "visualInspection": false,
+      "productionAllowed": false
+    },
+    {
+      "work": "Alien 3 SNES",
+      "name": "Aliens",
+      "id": 40934,
+      "url": "https://www.spriters-resource.com/snes/alien3/asset/40934/",
+      "width": 948,
+      "height": 298,
+      "metadataReviewed": true,
+      "visualInspection": false,
+      "productionAllowed": false
+    },
+    {
+      "work": "Alien 3 SNES",
+      "name": "Alien Mother",
+      "id": 40940,
+      "url": "https://www.spriters-resource.com/snes/alien3/asset/40940/",
+      "width": 573,
+      "height": 250,
+      "metadataReviewed": true,
+      "visualInspection": false,
+      "productionAllowed": false
+    }
+  ],
+  "archives": [
+    {
+      "work": "Alien 3 Game Boy",
+      "url": "https://www.spriters-resource.com/game_boy_gbc/alien3/",
+      "kind": "graphics",
+      "entries": [
+        "Ripley",
+        "Aliens",
+        "Inventory Screen",
+        "Map Screen",
+        "Map Tiles",
+        "Ending",
+        "Title Screen",
+        "Fonts",
+        "Miscellaneous Tiles",
+        "Portraits",
+        "Prisoners",
+        "Startup Screen"
+      ],
+      "indexReviewed": true,
+      "individualInspection": false,
+      "productionAllowed": false
+    },
+    {
+      "work": "Aliens Infestation DS",
+      "url": "https://sounds.spriters-resource.com/ds_dsi/aliensinfestation/",
+      "kind": "audio",
+      "entries": [
+        "Interface",
+        "Marines",
+        "Miscellaneous",
+        "Weapons",
+        "Xenomorphs"
+      ],
+      "indexReviewed": true,
+      "individualInspection": false,
+      "productionAllowed": false
+    }
+  ],
+  "rights": "not_cleared",
+  "capcom": {
+    "index": "https://www.spriters-resource.com/arcade/alienvspredator/",
+    "entries": 24,
+    "characterSelect": "listed but individual URL not retrieved"
+  },
+  "policy": "retain authentic alternate concepts and cut content; no guessed identities"
+}

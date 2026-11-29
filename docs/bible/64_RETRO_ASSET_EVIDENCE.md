@@ -1,0 +1,2 @@
+# 64 — Références rétro et audio
+Cinq pages individuelles consultées textuellement : trois Konami, deux SNES. Deux index : Alien 3 Game Boy (12 entrées) et Infestation DS audio (5 catégories). Aucun pixel inspecté, aucun son écouté, aucun média copié. Capcom Character Select reste sans URL individuelle. Les catégories d'archive ne constituent pas des identités distinctes; conserver les concepts authentiques séparément. Métadonnées vérifiées le 29 novembre 2026.
