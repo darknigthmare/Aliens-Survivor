@@ -28,3 +28,13 @@ jobs:
 
       - name: Validate federated franchise catalog
         run: python3 scripts/validate_franchise_catalog.py
+
+      - name: Execute reference consolidation
+        run: |
+          python3 scripts/consolidate_reference_audit.py > /tmp/reference-index.json
+          python3 -c 'import json; d=json.load(open("/tmp/reference-index.json")); print({k:v for k,v in d.items() if isinstance(v,int)}); assert d["sourceRows"] >= d["groups"] > 0; assert not d["unresolvedReferences"]'
+      - name: Upload reference index
+        uses: actions/upload-artifact@v4
+        with:
+          name: consolidated-reference-index
+          path: /tmp/reference-index.json
