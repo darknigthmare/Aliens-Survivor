@@ -1,0 +1,478 @@
+{
+  "sources": {
+    "developer": "https://www.avpgalaxy.net/website/interviews/wayforward-technologies/",
+    "roster": "https://www.avpgalaxy.net/games/aliens-infestation/developing-unique-marines/",
+    "making": "https://www.timeextension.com/features/the-making-of-aliens-infestation-the-nintendo-ds-metroidvania-classic",
+    "wiki": "https://avp.fandom.com/wiki/Aliens%3A_Infestation",
+    "arm": "https://avp.fandom.com/wiki/Aliens%3A_Armageddon",
+    "boss": "https://www.youtube.com/watch?v=DjO3YklzzOk",
+    "credits": "https://www.mobygames.com/game/53230/aliens-infestation/credits/nintendo-ds/",
+    "timeline": "https://www.youtube.com/watch?v=N8j2ezEI1NQ"
+  },
+  "records": [
+    {
+      "id": "v28-1",
+      "work": "Infestation",
+      "kind": "character",
+      "name": "John Duke Cameron",
+      "sourceIds": [
+        "making",
+        "roster"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v28-2",
+      "work": "Infestation",
+      "kind": "character",
+      "name": "Zoe Cutter Kennedy",
+      "sourceIds": [
+        "making",
+        "roster"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v28-3",
+      "work": "Infestation",
+      "kind": "enemy",
+      "name": "Drone",
+      "sourceIds": [
+        "wiki",
+        "developer"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v28-4",
+      "work": "Infestation",
+      "kind": "enemy",
+      "name": "Warrior",
+      "sourceIds": [
+        "wiki",
+        "developer"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v28-5",
+      "work": "Infestation",
+      "kind": "enemy",
+      "name": "Facehugger",
+      "sourceIds": [
+        "wiki",
+        "developer"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v28-6",
+      "work": "Infestation",
+      "kind": "enemy",
+      "name": "Chestburster",
+      "sourceIds": [
+        "wiki",
+        "developer"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v28-7",
+      "work": "Infestation",
+      "kind": "enemy",
+      "name": "Gorilla Alien",
+      "sourceIds": [
+        "wiki",
+        "developer"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v28-8",
+      "work": "Infestation",
+      "kind": "enemy",
+      "name": "Synthetic",
+      "sourceIds": [
+        "wiki",
+        "developer"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v28-9",
+      "work": "Infestation",
+      "kind": "enemy",
+      "name": "UPP soldier",
+      "sourceIds": [
+        "wiki",
+        "developer"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v28-10",
+      "work": "Infestation",
+      "kind": "boss",
+      "name": "Queen encounter 1",
+      "sourceIds": [
+        "wiki",
+        "boss"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v28-11",
+      "work": "Infestation",
+      "kind": "boss",
+      "name": "Jockey-Xenomorph",
+      "sourceIds": [
+        "wiki",
+        "boss"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v28-12",
+      "work": "Infestation",
+      "kind": "boss",
+      "name": "Queen encounter 2",
+      "sourceIds": [
+        "wiki",
+        "boss"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v28-13",
+      "work": "Infestation",
+      "kind": "boss",
+      "name": "Gorilla Alien Praetorian",
+      "sourceIds": [
+        "wiki",
+        "boss"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v28-14",
+      "work": "Infestation",
+      "kind": "boss",
+      "name": "Unidentified final giant Xenomorph",
+      "sourceIds": [
+        "wiki",
+        "boss"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v28-15",
+      "work": "Infestation",
+      "kind": "cut_content",
+      "name": "Coolerbot",
+      "sourceIds": [
+        "wiki"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v28-16",
+      "work": "Infestation",
+      "kind": "cut_content",
+      "name": "Flooded rooms",
+      "sourceIds": [
+        "wiki"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v28-17",
+      "work": "Infestation",
+      "kind": "cut_content",
+      "name": "Swimming",
+      "sourceIds": [
+        "wiki"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v28-18",
+      "work": "Infestation",
+      "kind": "cut_content",
+      "name": "Diving",
+      "sourceIds": [
+        "wiki"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v28-19",
+      "work": "Infestation",
+      "kind": "concept",
+      "name": "Chris Bachalo marine portrait development",
+      "sourceIds": [
+        "making",
+        "roster"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v28-20",
+      "work": "Infestation",
+      "kind": "mechanic",
+      "name": "Captured marine rescue",
+      "sourceIds": [
+        "developer",
+        "roster",
+        "making"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v28-21",
+      "work": "Infestation",
+      "kind": "mechanic",
+      "name": "Permadeath",
+      "sourceIds": [
+        "developer",
+        "roster",
+        "making"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v28-22",
+      "work": "Infestation",
+      "kind": "mechanic",
+      "name": "Recruit replacement",
+      "sourceIds": [
+        "developer",
+        "roster",
+        "making"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v28-23",
+      "work": "Infestation",
+      "kind": "mechanic",
+      "name": "Individual idle animation",
+      "sourceIds": [
+        "developer",
+        "roster",
+        "making"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v28-24",
+      "work": "Infestation",
+      "kind": "mechanic",
+      "name": "Individual dialogue",
+      "sourceIds": [
+        "developer",
+        "roster",
+        "making"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v28-25",
+      "work": "Armageddon",
+      "kind": "enemy",
+      "name": "Royal Facehugger",
+      "sourceIds": [
+        "arm"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v28-26",
+      "work": "Armageddon",
+      "kind": "enemy",
+      "name": "Flying Facehugger",
+      "sourceIds": [
+        "arm"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v28-27",
+      "work": "Armageddon",
+      "kind": "enemy",
+      "name": "Chestburster",
+      "sourceIds": [
+        "arm"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v28-28",
+      "work": "Armageddon",
+      "kind": "enemy",
+      "name": "Giant Chestburster",
+      "sourceIds": [
+        "arm"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v28-29",
+      "work": "Armageddon",
+      "kind": "enemy",
+      "name": "Drone",
+      "sourceIds": [
+        "arm"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v28-30",
+      "work": "Armageddon",
+      "kind": "enemy",
+      "name": "Brown Drone",
+      "sourceIds": [
+        "arm"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v28-31",
+      "work": "Armageddon",
+      "kind": "enemy",
+      "name": "Hexapodal Flying Drone",
+      "sourceIds": [
+        "arm"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v28-32",
+      "work": "Armageddon",
+      "kind": "enemy",
+      "name": "Hexapedal Xenomorph",
+      "sourceIds": [
+        "arm"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v28-33",
+      "work": "Armageddon",
+      "kind": "enemy",
+      "name": "Quadrupedal spine-launching Xenomorph",
+      "sourceIds": [
+        "arm"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v28-34",
+      "work": "Armageddon",
+      "kind": "boss",
+      "name": "Giant crested Xenomorph",
+      "sourceIds": [
+        "arm"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v28-35",
+      "work": "Armageddon",
+      "kind": "boss",
+      "name": "Giant Flying Queen",
+      "sourceIds": [
+        "arm"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v28-36",
+      "work": "Crucible",
+      "kind": "cancelled_game",
+      "name": "Prototype inventory pending",
+      "sourceIds": [
+        "timeline"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    }
+  ],
+  "review": "Search excerpts actually reviewed; no direct visual inspection; secondary identities provisional",
+  "pending": [
+    "17 other playable Marines by name",
+    "20th portrait design versus 19 playable count",
+    "Crucible primary concept references",
+    "Armageddon stage inventory"
+  ]
+}
