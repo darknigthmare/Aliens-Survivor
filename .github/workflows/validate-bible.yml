@@ -79,6 +79,18 @@ jobs:
           path: |
             /tmp/caste-weapon-queue.json
             /tmp/caste-weapon-queue.csv
+      - name: Validate game multireference research queue
+        run: |
+          python3 scripts/validate_game_reference_gaps.py
+          python3 scripts/export_game_reference_queue.py > /tmp/game-reference-queue.json
+          python3 scripts/export_game_reference_queue.py --csv > /tmp/game-reference-queue.csv
+      - name: Upload game reference queue
+        uses: actions/upload-artifact@v4
+        with:
+          name: game-caste-weapon-research
+          path: |
+            /tmp/game-reference-queue.json
+            /tmp/game-reference-queue.csv
       - name: Setup Node for isolated simulation spike
         uses: actions/setup-node@v4
         with:
