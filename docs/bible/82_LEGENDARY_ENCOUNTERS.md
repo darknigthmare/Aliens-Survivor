@@ -1,0 +1,2 @@
+# 82 — Legendary Encounters
+49 dossiers candidats. 1200 cartes physiques pour les trois produits, pas 1200 illustrations uniques. Deux scénarios originaux dans extension 2016 selon règles; Incursion/The Aviary identifié, second à rechercher. Queen Mother et David : états de cartes, pas morphotypes présumés. Galerie communautaire identifiée via noms de fichiers, aucune inspection visuelle. Checklist secondaire à comparer aux cartes. Aucun sprite produit.

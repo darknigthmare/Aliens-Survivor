@@ -1,0 +1,615 @@
+{
+  "sources": {
+    "base": "https://boardgamegeek.com/thing/146652",
+    "exp": "https://boardgamegeek.com/boardgame/200090",
+    "cov": "https://boardgamegeek.com/thing/285158",
+    "queen": "https://upperdeck.com/legendary-encounters-alien-expansion-preview-all-hail-the-queen/",
+    "david": "https://upperdeck.com/legendary-encounters-alien-covenant-card-preview-3/",
+    "gallery": "https://www.legendarycardgame.com/alien",
+    "rules": "https://tesera.ru/images/items/917404/Legendary-Alien-Expansion-Rules.pdf",
+    "checklist": "https://www.scribd.com/document/918555722/Alien-Covenant-Expansion-Card-List"
+  },
+  "records": [
+    {
+      "id": "v52-1",
+      "work": "Legendary Alien 2016",
+      "kind": "character",
+      "name": "Gorman",
+      "sourceIds": [
+        "exp"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-2",
+      "work": "Legendary Alien 2016",
+      "kind": "character",
+      "name": "Andrews",
+      "sourceIds": [
+        "exp"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-3",
+      "work": "Legendary Alien 2016",
+      "kind": "character",
+      "name": "Elgyn",
+      "sourceIds": [
+        "exp"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-4",
+      "work": "Legendary Alien 2016",
+      "kind": "character",
+      "name": "Kane",
+      "sourceIds": [
+        "exp"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-5",
+      "work": "Legendary Alien 2016",
+      "kind": "character_family",
+      "name": "Ripley four films",
+      "sourceIds": [
+        "rules"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-6",
+      "work": "Legendary Alien 2016",
+      "kind": "alien_deck",
+      "name": "Perfect Organism",
+      "sourceIds": [
+        "queen"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-7",
+      "work": "Legendary Alien 2016",
+      "kind": "alien_deck",
+      "name": "Beast",
+      "sourceIds": [
+        "queen"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-8",
+      "work": "Legendary Alien 2016",
+      "kind": "alien_deck",
+      "name": "Newborn",
+      "sourceIds": [
+        "queen"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-9",
+      "work": "Legendary Alien 2016",
+      "kind": "alien_deck",
+      "name": "Life Cycle",
+      "sourceIds": [
+        "queen"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-10",
+      "work": "Legendary Alien 2016",
+      "kind": "enemy_card",
+      "name": "Queen Mother Adaptable",
+      "sourceIds": [
+        "queen",
+        "gallery"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-11",
+      "work": "Legendary Alien 2016",
+      "kind": "enemy_card",
+      "name": "Queen Mother Berserk",
+      "sourceIds": [
+        "queen",
+        "gallery"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-12",
+      "work": "Legendary Alien 2016",
+      "kind": "enemy_card",
+      "name": "Queen Mother Cunning",
+      "sourceIds": [
+        "queen",
+        "gallery"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-13",
+      "work": "Legendary Alien 2016",
+      "kind": "enemy_card",
+      "name": "Queen Mother Defensive",
+      "sourceIds": [
+        "queen",
+        "gallery"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-14",
+      "work": "Legendary Covenant",
+      "kind": "character",
+      "name": "Karine",
+      "sourceIds": [
+        "cov"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-15",
+      "work": "Legendary Covenant",
+      "kind": "character",
+      "name": "Oram",
+      "sourceIds": [
+        "cov"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-16",
+      "work": "Legendary Covenant",
+      "kind": "character",
+      "name": "Daniels",
+      "sourceIds": [
+        "cov"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-17",
+      "work": "Legendary Covenant",
+      "kind": "character",
+      "name": "Tennessee",
+      "sourceIds": [
+        "cov"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-18",
+      "work": "Legendary Covenant",
+      "kind": "character",
+      "name": "Lope",
+      "sourceIds": [
+        "cov"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-19",
+      "work": "Legendary Covenant",
+      "kind": "character",
+      "name": "Walter 1",
+      "sourceIds": [
+        "cov"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-20",
+      "work": "Legendary Covenant",
+      "kind": "role",
+      "name": "Navigator",
+      "sourceIds": [
+        "david"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-21",
+      "work": "Legendary Covenant",
+      "kind": "role",
+      "name": "Pilot",
+      "sourceIds": [
+        "david"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-22",
+      "work": "Legendary Covenant",
+      "kind": "role",
+      "name": "Communications Officer",
+      "sourceIds": [
+        "david"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-23",
+      "work": "Legendary Covenant",
+      "kind": "role",
+      "name": "Biologist",
+      "sourceIds": [
+        "david"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-24",
+      "work": "Legendary Covenant",
+      "kind": "role",
+      "name": "Terraformist",
+      "sourceIds": [
+        "david"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-25",
+      "work": "Legendary Covenant",
+      "kind": "enemy_card",
+      "name": "Protomorph Infant",
+      "sourceIds": [
+        "checklist"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-26",
+      "work": "Legendary Covenant",
+      "kind": "enemy_card",
+      "name": "Neomorph Adolescent",
+      "sourceIds": [
+        "checklist"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-27",
+      "work": "Legendary Covenant",
+      "kind": "enemy_card",
+      "name": "Climbing Neomorph",
+      "sourceIds": [
+        "checklist"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-28",
+      "work": "Legendary Covenant",
+      "kind": "enemy_card",
+      "name": "Neomorph Speartail",
+      "sourceIds": [
+        "checklist"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-29",
+      "work": "Legendary Covenant",
+      "kind": "enemy_card",
+      "name": "Shrieking Soldier",
+      "sourceIds": [
+        "checklist"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-30",
+      "work": "Legendary Covenant",
+      "kind": "enemy_card",
+      "name": "Petrifying Soldier",
+      "sourceIds": [
+        "checklist"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-31",
+      "work": "Legendary Covenant",
+      "kind": "enemy_card",
+      "name": "Mauling Soldier",
+      "sourceIds": [
+        "checklist"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-32",
+      "work": "Legendary Covenant",
+      "kind": "enemy_card",
+      "name": "Bloodburster Neomorph",
+      "sourceIds": [
+        "checklist"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-33",
+      "work": "Legendary Covenant",
+      "kind": "enemy_card",
+      "name": "David Creative",
+      "sourceIds": [
+        "gallery"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-34",
+      "work": "Legendary Covenant",
+      "kind": "enemy_card",
+      "name": "David Deceitful",
+      "sourceIds": [
+        "gallery"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-35",
+      "work": "Legendary Covenant",
+      "kind": "enemy_card",
+      "name": "David Fatherly",
+      "sourceIds": [
+        "gallery"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-36",
+      "work": "Legendary Covenant",
+      "kind": "enemy_card",
+      "name": "David Murderous",
+      "sourceIds": [
+        "gallery"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-37",
+      "work": "Legendary Covenant",
+      "kind": "enemy_card",
+      "name": "Skittering Neomorph",
+      "sourceIds": [
+        "gallery"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-38",
+      "work": "Legendary Covenant",
+      "kind": "enemy_card",
+      "name": "Hunting Neomorph",
+      "sourceIds": [
+        "gallery"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-39",
+      "work": "Legendary Covenant",
+      "kind": "enemy_card",
+      "name": "Acid Blood Facehugger",
+      "sourceIds": [
+        "gallery"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-40",
+      "work": "Legendary Covenant",
+      "kind": "enemy_card",
+      "name": "Neomorph Razormaw",
+      "sourceIds": [
+        "gallery"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-41",
+      "work": "Legendary Covenant",
+      "kind": "enemy_card",
+      "name": "Perfect Organism Terraforming Bay",
+      "sourceIds": [
+        "gallery"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-42",
+      "work": "Legendary Covenant",
+      "kind": "enemy_card",
+      "name": "Perfect Organism Lander",
+      "sourceIds": [
+        "gallery"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-43",
+      "work": "Legendary Covenant",
+      "kind": "environment",
+      "name": "Planet 4",
+      "sourceIds": [
+        "gallery"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-44",
+      "work": "Legendary Covenant",
+      "kind": "environment",
+      "name": "Necropolis",
+      "sourceIds": [
+        "gallery"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-45",
+      "work": "Legendary Covenant",
+      "kind": "environment",
+      "name": "Terraforming Bay",
+      "sourceIds": [
+        "gallery"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-46",
+      "work": "Legendary Covenant",
+      "kind": "environment",
+      "name": "Lander",
+      "sourceIds": [
+        "gallery"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-47",
+      "work": "Legendary Alien Incursion",
+      "kind": "environment",
+      "name": "The Aviary",
+      "sourceIds": [
+        "gallery"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-48",
+      "work": "Legendary Covenant",
+      "kind": "hazard",
+      "name": "Pathogen Spores",
+      "sourceIds": [
+        "gallery",
+        "checklist"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v52-49",
+      "work": "Legendary Covenant",
+      "kind": "hazard",
+      "name": "Egg Sacks",
+      "sourceIds": [
+        "gallery",
+        "checklist"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    }
+  ],
+  "physicalCards": {
+    "base": 600,
+    "expansion": 400,
+    "covenant": 200
+  },
+  "review": "Search excerpts retrieved; gallery filenames only, no images viewed. Card labels are not automatically distinct visual designs.",
+  "rights": "not_cleared"
+}
