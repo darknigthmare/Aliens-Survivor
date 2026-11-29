@@ -1,0 +1,927 @@
+{
+  "sources": {
+    "dev": "https://www.avpgalaxy.net/website/interviews/angry-mob-games/",
+    "evolution": "https://www.avpgalaxy.net/games/avp-evolution/",
+    "roster": "https://avp.fandom.com/wiki/AVP%3A_Evolution",
+    "missions": "https://www.avpunknown.com/games/2010/avpevolution",
+    "review": "https://www.avpgalaxy.net/games/avp-evolution/review/",
+    "mobiledev": "https://www.avpgalaxy.net/website/interviews/greg-herboek-2/",
+    "mobile": "https://www.avpgalaxy.net/2007/12/20/avp-requiem-mobile-game/",
+    "psp": "https://www.avpgalaxy.net/games/avp-requiem/enemies/"
+  },
+  "records": [
+    {
+      "id": "v39-1",
+      "work": "AVP Evolution",
+      "kind": "bioform",
+      "name": "Facehugger",
+      "sourceIds": [
+        "roster",
+        "dev",
+        "evolution"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-2",
+      "work": "AVP Evolution",
+      "kind": "bioform",
+      "name": "Chestburster",
+      "sourceIds": [
+        "roster",
+        "dev",
+        "evolution"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-3",
+      "work": "AVP Evolution",
+      "kind": "bioform",
+      "name": "Drone",
+      "sourceIds": [
+        "roster",
+        "dev",
+        "evolution"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-4",
+      "work": "AVP Evolution",
+      "kind": "bioform",
+      "name": "Runner",
+      "sourceIds": [
+        "roster",
+        "dev",
+        "evolution"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-5",
+      "work": "AVP Evolution",
+      "kind": "bioform",
+      "name": "Warrior",
+      "sourceIds": [
+        "roster",
+        "dev",
+        "evolution"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-6",
+      "work": "AVP Evolution",
+      "kind": "bioform",
+      "name": "Warrior Carved",
+      "sourceIds": [
+        "roster",
+        "dev",
+        "evolution"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-7",
+      "work": "AVP Evolution",
+      "kind": "bioform",
+      "name": "Resurrection Warrior",
+      "sourceIds": [
+        "roster",
+        "dev",
+        "evolution"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-8",
+      "work": "AVP Evolution",
+      "kind": "bioform",
+      "name": "Praetorian",
+      "sourceIds": [
+        "roster",
+        "dev",
+        "evolution"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-9",
+      "work": "AVP Evolution",
+      "kind": "bioform",
+      "name": "Berserker-Alien",
+      "sourceIds": [
+        "roster",
+        "dev",
+        "evolution"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-10",
+      "work": "AVP Evolution",
+      "kind": "bioform",
+      "name": "Predalien",
+      "sourceIds": [
+        "roster",
+        "dev",
+        "evolution"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-11",
+      "work": "AVP Evolution",
+      "kind": "bioform",
+      "name": "Queen",
+      "sourceIds": [
+        "roster",
+        "dev",
+        "evolution"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-12",
+      "work": "AVP Evolution",
+      "kind": "controlled_variant",
+      "name": "Controlled Drone",
+      "sourceIds": [
+        "roster"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-13",
+      "work": "AVP Evolution",
+      "kind": "controlled_variant",
+      "name": "Controlled Runner",
+      "sourceIds": [
+        "roster"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-14",
+      "work": "AVP Evolution",
+      "kind": "controlled_variant",
+      "name": "Controlled Warrior",
+      "sourceIds": [
+        "roster"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-15",
+      "work": "AVP Evolution",
+      "kind": "controlled_variant",
+      "name": "Controlled Praetorian",
+      "sourceIds": [
+        "roster"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-16",
+      "work": "AVP Evolution",
+      "kind": "character",
+      "name": "Jungle Hunter captive",
+      "sourceIds": [
+        "roster",
+        "evolution"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-17",
+      "work": "AVP Evolution",
+      "kind": "character",
+      "name": "Warrior Yautja",
+      "sourceIds": [
+        "roster",
+        "evolution"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-18",
+      "work": "AVP Evolution",
+      "kind": "character",
+      "name": "Berserker",
+      "sourceIds": [
+        "roster",
+        "evolution"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-19",
+      "work": "AVP Evolution",
+      "kind": "character",
+      "name": "Tracker",
+      "sourceIds": [
+        "roster",
+        "evolution"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-20",
+      "work": "AVP Evolution",
+      "kind": "character",
+      "name": "Falconer",
+      "sourceIds": [
+        "roster",
+        "evolution"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-21",
+      "work": "AVP Evolution",
+      "kind": "character",
+      "name": "Chopper",
+      "sourceIds": [
+        "roster",
+        "evolution"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-22",
+      "work": "AVP Evolution",
+      "kind": "enemy",
+      "name": "Marine",
+      "sourceIds": [
+        "roster"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-23",
+      "work": "AVP Evolution",
+      "kind": "enemy",
+      "name": "Shotgunner",
+      "sourceIds": [
+        "roster"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-24",
+      "work": "AVP Evolution",
+      "kind": "enemy",
+      "name": "Flamer",
+      "sourceIds": [
+        "roster"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-25",
+      "work": "AVP Evolution",
+      "kind": "enemy",
+      "name": "Smartgunner",
+      "sourceIds": [
+        "roster"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-26",
+      "work": "AVP Evolution",
+      "kind": "enemy",
+      "name": "Power Loader",
+      "sourceIds": [
+        "roster"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-27",
+      "work": "AVP Evolution",
+      "kind": "enemy",
+      "name": "Synth Security Guard",
+      "sourceIds": [
+        "roster"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-28",
+      "work": "AVP Evolution",
+      "kind": "enemy",
+      "name": "Synth Riot Guard",
+      "sourceIds": [
+        "roster"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-29",
+      "work": "AVP Evolution",
+      "kind": "enemy",
+      "name": "Specialist",
+      "sourceIds": [
+        "roster"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-30",
+      "work": "AVP Evolution",
+      "kind": "enemy",
+      "name": "Scientist",
+      "sourceIds": [
+        "roster"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-31",
+      "work": "AVP Evolution",
+      "kind": "mission",
+      "name": "P1 Proving Ground",
+      "sourceIds": [
+        "missions"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-32",
+      "work": "AVP Evolution",
+      "kind": "mission",
+      "name": "P2 Predator Ship",
+      "sourceIds": [
+        "missions"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-33",
+      "work": "AVP Evolution",
+      "kind": "mission",
+      "name": "P3 Crash Landing",
+      "sourceIds": [
+        "missions"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-34",
+      "work": "AVP Evolution",
+      "kind": "mission",
+      "name": "A1 Queen's Chamber",
+      "sourceIds": [
+        "missions"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-35",
+      "work": "AVP Evolution",
+      "kind": "mission",
+      "name": "A2 Facehugger at Large",
+      "sourceIds": [
+        "missions"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-36",
+      "work": "AVP Evolution",
+      "kind": "mission",
+      "name": "A3 The Living Weapon",
+      "sourceIds": [
+        "missions"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-37",
+      "work": "AVP Evolution",
+      "kind": "mission",
+      "name": "P4 Weapons Research",
+      "sourceIds": [
+        "missions"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-38",
+      "work": "AVP Evolution",
+      "kind": "mission",
+      "name": "A4 Alien Instincts",
+      "sourceIds": [
+        "missions"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-39",
+      "work": "AVP Evolution",
+      "kind": "mission",
+      "name": "P5 Restricted Facility",
+      "sourceIds": [
+        "missions"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-40",
+      "work": "AVP Evolution",
+      "kind": "mission",
+      "name": "A5 Sewers",
+      "sourceIds": [
+        "missions"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-41",
+      "work": "AVP Evolution",
+      "kind": "mission",
+      "name": "P6 Power Out",
+      "sourceIds": [
+        "missions"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-42",
+      "work": "AVP Evolution",
+      "kind": "mission",
+      "name": "A6 APC Pursuit",
+      "sourceIds": [
+        "missions"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-43",
+      "work": "AVP Evolution",
+      "kind": "mission",
+      "name": "A7 Stalkers",
+      "sourceIds": [
+        "missions"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-44",
+      "work": "AVP Evolution",
+      "kind": "mission",
+      "name": "P7 Crash Site",
+      "sourceIds": [
+        "missions"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-45",
+      "work": "AVP Evolution",
+      "kind": "mission",
+      "name": "A8 Loading Facility",
+      "sourceIds": [
+        "missions"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-46",
+      "work": "AVP Evolution",
+      "kind": "mission",
+      "name": "P8 Temple Descent",
+      "sourceIds": [
+        "missions"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-47",
+      "work": "AVP Evolution",
+      "kind": "mission",
+      "name": "A9 Temple Wars",
+      "sourceIds": [
+        "missions"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-48",
+      "work": "AVP Evolution",
+      "kind": "mission",
+      "name": "A10 Berserker Arena",
+      "sourceIds": [
+        "missions"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-49",
+      "work": "AVP Evolution",
+      "kind": "mission",
+      "name": "P9 The Hive",
+      "sourceIds": [
+        "missions"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-50",
+      "work": "AVP Evolution",
+      "kind": "update_equipment",
+      "name": "Shuriken",
+      "sourceIds": [
+        "evolution"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-51",
+      "work": "AVP Evolution",
+      "kind": "update_equipment",
+      "name": "Plasma Railgun",
+      "sourceIds": [
+        "evolution"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-52",
+      "work": "AVP Evolution",
+      "kind": "mechanic",
+      "name": "Modular alien anatomy",
+      "sourceIds": [
+        "dev",
+        "review"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-53",
+      "work": "AVP Evolution",
+      "kind": "mechanic",
+      "name": "Matching gear set bonuses",
+      "sourceIds": [
+        "dev",
+        "review"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-54",
+      "work": "AVP Evolution",
+      "kind": "mechanic",
+      "name": "Xeno Points",
+      "sourceIds": [
+        "dev",
+        "review"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-55",
+      "work": "AVP Evolution",
+      "kind": "mechanic",
+      "name": "Honor Points",
+      "sourceIds": [
+        "dev",
+        "review"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-56",
+      "work": "AVP Evolution",
+      "kind": "mechanic",
+      "name": "Procedural side missions",
+      "sourceIds": [
+        "dev",
+        "review"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-57",
+      "work": "AVP Requiem mobile 2007",
+      "kind": "character_or_enemy",
+      "name": "Alien playable",
+      "sourceIds": [
+        "mobiledev",
+        "mobile"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-58",
+      "work": "AVP Requiem mobile 2007",
+      "kind": "character_or_enemy",
+      "name": "Predator playable",
+      "sourceIds": [
+        "mobiledev",
+        "mobile"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-59",
+      "work": "AVP Requiem mobile 2007",
+      "kind": "character_or_enemy",
+      "name": "Praetorian",
+      "sourceIds": [
+        "mobiledev",
+        "mobile"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-60",
+      "work": "AVP Requiem mobile 2007",
+      "kind": "mechanic",
+      "name": "Alien campaign",
+      "sourceIds": [
+        "mobiledev",
+        "mobile"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-61",
+      "work": "AVP Requiem mobile 2007",
+      "kind": "mechanic",
+      "name": "Predator campaign",
+      "sourceIds": [
+        "mobiledev",
+        "mobile"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-62",
+      "work": "AVP Requiem mobile 2007",
+      "kind": "mechanic",
+      "name": "Faction score tournament",
+      "sourceIds": [
+        "mobiledev",
+        "mobile"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-63",
+      "work": "AVP Requiem mobile 2007",
+      "kind": "mechanic",
+      "name": "Stealth missions",
+      "sourceIds": [
+        "mobiledev",
+        "mobile"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-64",
+      "work": "AVP Requiem mobile 2007",
+      "kind": "mechanic",
+      "name": "Labyrinth missions",
+      "sourceIds": [
+        "mobiledev",
+        "mobile"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-65",
+      "work": "AVP Requiem PSP",
+      "kind": "enemy",
+      "name": "Warrior",
+      "sourceIds": [
+        "psp"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v39-66",
+      "work": "AVP Requiem PSP",
+      "kind": "enemy",
+      "name": "Crested Praetorian candidate",
+      "sourceIds": [
+        "psp"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    }
+  ],
+  "review": "actual web search excerpts reviewed; no image or video inspection",
+  "rights": "not_cleared",
+  "discrepancies": [
+    "Mission list contains 19 entries including prologue; launch review counts 18 main missions.",
+    "PSP crested enemy designation tentative.",
+    "Mobile developer reports 10 enemy types; only named verified lead entered."
+  ],
+  "platforms": [
+    "iOS",
+    "Android",
+    "OUYA (secondary report)",
+    "2007 mobile",
+    "PSP"
+  ]
+}
