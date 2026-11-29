@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "stages": [
+    {
+      "id": "hadleys_hope_exterior",
+      "name": "Hadley's Hope exterior",
+      "continuity": "F86",
+      "mission_type": "evacuate",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "floorplan_status": "unverified"
+    },
+    {
+      "id": "hadleys_hope_interior",
+      "name": "Hadley's Hope interior",
+      "continuity": "F86",
+      "mission_type": "restore_power",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "floorplan_status": "unverified"
+    },
+    {
+      "id": "atmospheric_processor",
+      "name": "Atmosphere processor",
+      "continuity": "F86",
+      "mission_type": "hold_line",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "floorplan_status": "unverified"
+    },
+    {
+      "id": "queen_hive_lv426",
+      "name": "Queen hive LV-426",
+      "continuity": "F86",
+      "mission_type": "boss_and_extract",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "floorplan_status": "unverified"
+    },
+    {
+      "id": "sulaco_hangar",
+      "name": "USS Sulaco hangar",
+      "continuity": "F86",
+      "mission_type": "boss",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "floorplan_status": "unverified"
+    },
+    {
+      "id": "nostromo_corridors",
+      "name": "USCSS Nostromo corridors",
+      "continuity": "F79",
+      "mission_type": "escape",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "floorplan_status": "unverified"
+    },
+    {
+      "id": "fiorina_foundry",
+      "name": "Fiorina 161 foundry",
+      "continuity": "F92",
+      "mission_type": "chase",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "floorplan_status": "unverified"
+    },
+    {
+      "id": "auriga_labs",
+      "name": "USM Auriga labs",
+      "continuity": "F97",
+      "mission_type": "containment",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "floorplan_status": "unverified"
+    },
+    {
+      "id": "covenant_interior",
+      "name": "Covenant interior",
+      "continuity": "C17",
+      "mission_type": "escape",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "floorplan_status": "unverified"
+    },
+    {
+      "id": "romulus_station",
+      "name": "Renaissance/Romulus sector",
+      "continuity": "F24",
+      "mission_type": "salvage_and_escape",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "floorplan_status": "unverified"
+    },
+    {
+      "id": "original_outpost",
+      "name": "Original CMC outpost",
+      "continuity": "ORI",
+      "mission_type": "survive",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "floorplan_status": "unverified"
+    }
+  ]
+}

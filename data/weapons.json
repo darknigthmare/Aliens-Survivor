@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "notes": "Evolution titles and recipes are original gameplay designs, not canonical weapons. Exact film props pending art audit.",
+  "weapons": [
+    {
+      "id": "weapon_m41a",
+      "name": "M41A Pulse Rifle",
+      "continuity": "F86",
+      "passive": "passive_cadence",
+      "base_max_level": 8,
+      "evolution": {
+        "name": "Salve de suppression",
+        "weapon_level": 8,
+        "passive_level": 3,
+        "chest": "elite",
+        "canon_status": "gameplay_adaptation"
+      },
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "weapon_m56",
+      "name": "M56 Smartgun",
+      "continuity": "F86",
+      "passive": "passive_stabilizer",
+      "base_max_level": 8,
+      "evolution": {
+        "name": "Tissage balistique",
+        "weapon_level": 8,
+        "passive_level": 3,
+        "chest": "elite",
+        "canon_status": "gameplay_adaptation"
+      },
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "weapon_m240",
+      "name": "M240 Incinerator",
+      "continuity": "F86",
+      "passive": "passive_fuel",
+      "base_max_level": 8,
+      "evolution": {
+        "name": "Rideau incendiaire",
+        "weapon_level": 8,
+        "passive_level": 3,
+        "chest": "elite",
+        "canon_status": "gameplay_adaptation"
+      },
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "weapon_sentry",
+      "name": "Sentry gun",
+      "continuity": "F86",
+      "passive": "passive_circuits",
+      "base_max_level": 8,
+      "evolution": {
+        "name": "Réseau de sentinelles",
+        "weapon_level": 8,
+        "passive_level": 3,
+        "chest": "elite",
+        "canon_status": "gameplay_adaptation"
+      },
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "weapon_grenades",
+      "name": "Grenades",
+      "continuity": "F86",
+      "passive": "passive_magazine",
+      "base_max_level": 8,
+      "evolution": {
+        "name": "Salve de fragmentation",
+        "weapon_level": 8,
+        "passive_level": 3,
+        "chest": "elite",
+        "canon_status": "gameplay_adaptation"
+      },
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "weapon_pistol",
+      "name": "Service pistol (model TBC)",
+      "continuity": "EXT",
+      "passive": "passive_precision",
+      "base_max_level": 8,
+      "evolution": {
+        "name": "Tir de couverture",
+        "weapon_level": 8,
+        "passive_level": 3,
+        "chest": "elite",
+        "canon_status": "gameplay_adaptation"
+      },
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "weapon_motion_tracker",
+      "name": "Motion tracker",
+      "continuity": "F86",
+      "passive": "passive_processor",
+      "base_max_level": 8,
+      "evolution": {
+        "name": "Cartographie active",
+        "weapon_level": 8,
+        "passive_level": 3,
+        "chest": "elite",
+        "canon_status": "gameplay_adaptation"
+      },
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "weapon_flare",
+      "name": "Flare",
+      "continuity": "EXT",
+      "passive": "passive_phosphor",
+      "base_max_level": 8,
+      "evolution": {
+        "name": "Halo défensif",
+        "weapon_level": 8,
+        "passive_level": 3,
+        "chest": "elite",
+        "canon_status": "gameplay_adaptation"
+      },
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "weapon_mines",
+      "name": "Proximity mine",
+      "continuity": "EXT",
+      "passive": "passive_magazine",
+      "base_max_level": 8,
+      "evolution": {
+        "name": "Maillage de mines",
+        "weapon_level": 8,
+        "passive_level": 3,
+        "chest": "elite",
+        "canon_status": "gameplay_adaptation"
+      },
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "weapon_apc_support",
+      "name": "APC fire support",
+      "continuity": "F86",
+      "passive": "passive_logistics",
+      "base_max_level": 8,
+      "evolution": {
+        "name": "Tir de barrage",
+        "weapon_level": 8,
+        "passive_level": 3,
+        "chest": "elite",
+        "canon_status": "gameplay_adaptation"
+      },
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "weapon_em_pulse",
+      "name": "EMP tactical pulse",
+      "continuity": "ORI",
+      "passive": "passive_processor",
+      "base_max_level": 8,
+      "evolution": {
+        "name": "Réseau perturbateur",
+        "weapon_level": 8,
+        "passive_level": 3,
+        "chest": "elite",
+        "canon_status": "gameplay_adaptation"
+      },
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "weapon_acid_neutralizer",
+      "name": "Acid neutralizer",
+      "continuity": "ORI",
+      "passive": "passive_filter",
+      "base_max_level": 8,
+      "evolution": {
+        "name": "Voile anti-corrosion",
+        "weapon_level": 8,
+        "passive_level": 3,
+        "chest": "elite",
+        "canon_status": "gameplay_adaptation"
+      },
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    }
+  ]
+}
