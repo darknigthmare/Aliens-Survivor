@@ -1,0 +1,2 @@
+# 58 — Infestation et Armageddon
+36 dossiers, huit sources. Entretiens WayForward : 19 Marines jouables, 20 designs mentionnés dans le journal artistique; réconcilier sans inventer le vingtième. Coolerbot et zones inondées coupés, à conserver comme variantes planifiées; nage et plongée optionnelles. Armageddon : neuf familles ennemies et deux boss issus d'un index secondaire, à vérifier sur captures. Crucible : piste vidéo uniquement, pas de modèle identifié. Aucun angle certifié, aucune vidéo visionnée, aucun sprite produit.
