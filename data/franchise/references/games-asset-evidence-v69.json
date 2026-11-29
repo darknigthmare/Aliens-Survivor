@@ -503,7 +503,7 @@
       "gameCode": "AVP10",
       "name": "Number 6",
       "kind": "skin",
-      "parentV68Id": null,
+      "parentV68Id": "v68-avp10-006",
       "sourceIds": [
         "AVP10_GUIDE",
         "AVP10_VIDEO",
@@ -746,7 +746,7 @@
       "gameCode": "AVP10",
       "name": "Dark",
       "kind": "skin",
-      "parentV68Id": null,
+      "parentV68Id": "v68-avp10-007",
       "sourceIds": [
         "AVP10_GUIDE",
         "AVP10_VIDEO",
@@ -773,7 +773,7 @@
       "gameCode": "AVP10",
       "name": "Claw",
       "kind": "skin",
-      "parentV68Id": null,
+      "parentV68Id": "v68-avp10-008",
       "sourceIds": [
         "AVP10_GUIDE",
         "AVP10_VIDEO",
@@ -800,7 +800,7 @@
       "gameCode": "AVP10",
       "name": "Stalker",
       "kind": "skin",
-      "parentV68Id": null,
+      "parentV68Id": "v68-avp10-009",
       "sourceIds": [
         "AVP10_GUIDE",
         "AVP10_VIDEO",
@@ -827,7 +827,7 @@
       "gameCode": "AVP10",
       "name": "Hunter",
       "kind": "skin",
-      "parentV68Id": null,
+      "parentV68Id": "v68-avp10-010",
       "sourceIds": [
         "AVP10_GUIDE",
         "AVP10_VIDEO",
@@ -854,7 +854,7 @@
       "gameCode": "AVP10",
       "name": "Wolf",
       "kind": "skin",
-      "parentV68Id": null,
+      "parentV68Id": "v68-avp10-011",
       "sourceIds": [
         "AVP10_GUIDE",
         "AVP10_VIDEO",
@@ -881,7 +881,7 @@
       "gameCode": "AVP10",
       "name": "Spartan",
       "kind": "skin",
-      "parentV68Id": null,
+      "parentV68Id": "v68-avp10-012",
       "sourceIds": [
         "AVP10_GUIDE",
         "AVP10_VIDEO",
@@ -908,7 +908,7 @@
       "gameCode": "AVP10",
       "name": "Lord",
       "kind": "skin",
-      "parentV68Id": null,
+      "parentV68Id": "v68-avp10-013",
       "sourceIds": [
         "AVP10_GUIDE",
         "AVP10_VIDEO",
@@ -3100,7 +3100,7 @@
     "sourcePages": 51,
     "itemPages": 15,
     "imageObservations": 7,
-    "linkedPriorV68": 18,
+    "linkedPriorV68": 26,
     "newGameBranches": [
       "GEN92",
       "SNES93",
@@ -3144,7 +3144,7 @@
       "reason": "Official interview lists Stalkers participating in the expansion, but does not establish a mutated Pathogen Stalker class."
     },
     {
-      "targetId": "v68-avp10-008",
+      "targetId": "v68-avp10-009",
       "previousName": null,
       "newName": null,
       "reason": "Do not assign the AVP 2010 Stalker unlock rank from a single secondary source: AVPG lists rank 9, other guides/video lists rank 7.",
@@ -3157,6 +3157,27 @@
     {
       "targetId": null,
       "reason": "Extinction Predator Vanguard class with Killscreen generator and K-Series/Predalien Queen missed from v68 targets."
+    },
+    {
+      "targetId": "v68-avp10-009",
+      "field": "unlock_rank",
+      "status": "disputed_source_claims",
+      "reports": [
+        {
+          "rank": 7,
+          "sources": [
+            "AVP10_VIDEO",
+            "AVP10_RANK"
+          ]
+        },
+        {
+          "rank": 9,
+          "sources": [
+            "AVP10_GUIDE"
+          ]
+        }
+      ],
+      "resolution": "Unverified until retail game build checked"
     }
   ],
   "policies": {
