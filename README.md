@@ -123,3 +123,7 @@ Tous les éléments de contenu de la bible sont **PLANIFIÉS**, sauf preuve expl
 ## v0.66 — Grande recherche multiréférence des films
 
 [Chapitre 96](docs/bible/96_FILM_MULTIVIEW_AUDIT.md) et [registre vérifiable](data/franchise/references/films-multireference-v66.json) : **129 fiches d'audit** issues de neuf films Alien/AVP, 58 sources externes, 11 observations visuelles limitées (PDF inspectés/vignettes), pas de sprite ni d'angle 1:1 certifié. Distinction stricte film/concept/cut/mécanisme de plateau/stade biologique.
+
+## v0.67 — Castes, armes et références cinéma manquantes
+
+[Chapitre 97](docs/bible/97_CASTES_ARMES_REFERENCES.md) : 60 dossiers créatures/armes/props cinéma revus, 57 enrichis par sources ciblées, 3 encore sans nouvelles sources spécifiques ; 34 dossiers d'armes/variantes supplémentaires et 367 lignes héritées inventoriées sans certification. [Registre](data/franchise/references/caste-weapon-multiref-v67.json) et file priorisée générée en CI. Aucune image ni sprite final 1:1, aucune source ou droit de diffusion implicitement approuvé.
