@@ -1,0 +1,411 @@
+{
+  "sources": {
+    "official": "https://store.steampowered.com/app/219444/",
+    "catalog": "https://store.steampowered.com/dlc/49540/Aliens_Colonial_Marines_Collection/",
+    "wiki": "https://avp.fandom.com/wiki/Aliens%3A_Colonial_Marines_downloadable_content",
+    "review": "https://gamesthatiplay.wordpress.com/2014/11/27/aliens-colonial-marines-limited-edition-pack-dlc-steam-review/",
+    "easter": "https://www.youtube.com/watch?v=ThyX0wAwbG8",
+    "history": "https://en.wikipedia.org/wiki/Aliens%3A_Colonial_Marines"
+  },
+  "records": [
+    {
+      "id": "v43-1",
+      "work": "Colonial Marines",
+      "pack": "Limited",
+      "kind": "skin",
+      "name": "Apone",
+      "sourceIds": [
+        "official",
+        "review"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v43-2",
+      "work": "Colonial Marines",
+      "pack": "Limited",
+      "kind": "skin",
+      "name": "Hicks",
+      "sourceIds": [
+        "official",
+        "review"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v43-3",
+      "work": "Colonial Marines",
+      "pack": "Limited",
+      "kind": "skin",
+      "name": "Hudson",
+      "sourceIds": [
+        "official",
+        "review"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v43-4",
+      "work": "Colonial Marines",
+      "pack": "Limited",
+      "kind": "skin",
+      "name": "Drake",
+      "sourceIds": [
+        "official",
+        "review"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v43-5",
+      "work": "Colonial Marines",
+      "pack": "Limited",
+      "kind": "weapon",
+      "name": "Ripley flamethrower combo",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v43-6",
+      "work": "Colonial Marines",
+      "pack": "Collector",
+      "kind": "weapon",
+      "name": "XM99A phased plasma pulse rifle",
+      "sourceIds": [
+        "catalog",
+        "wiki"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v43-7",
+      "work": "Colonial Marines",
+      "pack": "Collector",
+      "kind": "weapon",
+      "name": "G2 electroshock grenade",
+      "sourceIds": [
+        "catalog",
+        "wiki"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v43-8",
+      "work": "Colonial Marines",
+      "pack": "Collector",
+      "kind": "stage",
+      "name": "USCM Academy firing range",
+      "sourceIds": [
+        "wiki"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v43-9",
+      "work": "Colonial Marines",
+      "pack": "Standalone DLC",
+      "kind": "weapon",
+      "name": "Sawed-off double barrel shotgun",
+      "sourceIds": [
+        "catalog"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v43-10",
+      "work": "Colonial Marines",
+      "pack": "Standalone DLC",
+      "kind": "weapon",
+      "name": "SHARP Sticks",
+      "sourceIds": [
+        "catalog"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v43-11",
+      "work": "Colonial Marines",
+      "pack": "Movie Map Pack",
+      "kind": "stage_family",
+      "name": "Four film-inspired multiplayer maps",
+      "sourceIds": [
+        "history",
+        "catalog"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v43-12",
+      "work": "Colonial Marines",
+      "pack": "Stasis Interrupted",
+      "kind": "campaign_family",
+      "name": "Four interlocking missions",
+      "sourceIds": [
+        "history",
+        "catalog"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v43-13",
+      "work": "Colonial Marines",
+      "pack": "Stasis Interrupted",
+      "kind": "campaign_family",
+      "name": "Three playable characters",
+      "sourceIds": [
+        "history",
+        "catalog"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v43-14",
+      "work": "Colonial Marines",
+      "pack": "Reconnaissance",
+      "kind": "variant_family",
+      "name": "Soldier head skin fatality",
+      "sourceIds": [
+        "wiki",
+        "catalog"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v43-15",
+      "work": "Colonial Marines",
+      "pack": "Reconnaissance",
+      "kind": "variant_family",
+      "name": "Lurker head skin fatality",
+      "sourceIds": [
+        "wiki",
+        "catalog"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v43-16",
+      "work": "Colonial Marines",
+      "pack": "Reconnaissance",
+      "kind": "variant_family",
+      "name": "Spitter head skin fatality",
+      "sourceIds": [
+        "wiki",
+        "catalog"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v43-17",
+      "work": "Colonial Marines",
+      "pack": "Base campaign",
+      "kind": "easter_egg_lead",
+      "name": "Original crew lockers",
+      "sourceIds": [
+        "easter"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v43-18",
+      "work": "Colonial Marines",
+      "pack": "Base campaign",
+      "kind": "easter_egg_lead",
+      "name": "Painted eggs",
+      "sourceIds": [
+        "easter"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v43-19",
+      "work": "Colonial Marines",
+      "pack": "Base campaign",
+      "kind": "easter_egg_lead",
+      "name": "Crayons",
+      "sourceIds": [
+        "easter"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v43-20",
+      "work": "Colonial Marines",
+      "pack": "Base campaign",
+      "kind": "easter_egg_lead",
+      "name": "Child drawings",
+      "sourceIds": [
+        "easter"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v43-21",
+      "work": "Colonial Marines",
+      "pack": "Base campaign",
+      "kind": "easter_egg_lead",
+      "name": "Tricycle",
+      "sourceIds": [
+        "easter"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v43-22",
+      "work": "Colonial Marines",
+      "pack": "Base campaign",
+      "kind": "easter_egg_lead",
+      "name": "Newt blanket",
+      "sourceIds": [
+        "easter"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v43-23",
+      "work": "Colonial Marines",
+      "pack": "Base campaign",
+      "kind": "easter_egg_lead",
+      "name": "Sentry turret readouts",
+      "sourceIds": [
+        "easter"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v43-24",
+      "work": "Colonial Marines",
+      "pack": "Base campaign",
+      "kind": "easter_egg_lead",
+      "name": "Newt doll head",
+      "sourceIds": [
+        "easter"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v43-25",
+      "work": "Colonial Marines",
+      "pack": "Base campaign",
+      "kind": "easter_egg_lead",
+      "name": "Boater and cane",
+      "sourceIds": [
+        "easter"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v43-26",
+      "work": "Colonial Marines",
+      "pack": "Base campaign",
+      "kind": "easter_egg_lead",
+      "name": "Derelict battle hologram",
+      "sourceIds": [
+        "easter"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v43-27",
+      "work": "Colonial Marines",
+      "pack": "Cancelled port",
+      "kind": "platform",
+      "name": "Wii U",
+      "sourceIds": [
+        "history"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    }
+  ],
+  "review": "web search excerpts actually checked; no images inspected; video description only",
+  "rights": "not_cleared",
+  "pending": [
+    "Reconnaissance exact skin names",
+    "Movie Map Pack exact map names",
+    "Stasis Interrupted individual characters",
+    "Wii U distinct assets",
+    "Easter egg direct frames"
+  ]
+}
