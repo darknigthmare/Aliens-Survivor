@@ -1,0 +1,554 @@
+{
+  "sources": {
+    "making": "https://www.gamesradar.com/the-making-of-alien-resurrection-why-did-the-high-profile-movie-tie-in-arrive-three-years-late/",
+    "piper": "https://www.gamesthatwerent.com/2020/08/alien-resurrection-screens-playstation/",
+    "producer": "https://www.gamespot.com/articles/alien-resurrection-update/1100-2452148/",
+    "oct": "https://hiddenpalace.org/Alien_Resurrection_%28Oct_19%2C_1998_prototype%29",
+    "may": "https://hiddenpalace.org/Alien_Resurrection_%28May_12%2C_1999_prototype%29",
+    "nov": "https://hiddenpalace.org/Alien_Resurrection_%28Nov_26%2C_1999_Prototype%29",
+    "history": "https://www.avpgalaxy.net/games/alien-resurrection/"
+  },
+  "records": [
+    {
+      "id": "v38-1",
+      "work": "Resurrection PS1 final",
+      "kind": "character",
+      "name": "Ripley 8",
+      "sourceIds": [
+        "making"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v38-2",
+      "work": "Resurrection PS1 final",
+      "kind": "character",
+      "name": "Call",
+      "sourceIds": [
+        "making"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v38-3",
+      "work": "Resurrection PS1 final",
+      "kind": "character",
+      "name": "Christie",
+      "sourceIds": [
+        "making"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v38-4",
+      "work": "Resurrection PS1 final",
+      "kind": "character",
+      "name": "DiStephano",
+      "sourceIds": [
+        "making"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v38-5",
+      "work": "Resurrection PS1 final",
+      "kind": "enemy_or_boss",
+      "name": "Facehugger",
+      "sourceIds": [
+        "making"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v38-6",
+      "work": "Resurrection PS1 final",
+      "kind": "enemy_or_boss",
+      "name": "Warrior",
+      "sourceIds": [
+        "making"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v38-7",
+      "work": "Resurrection PS1 final",
+      "kind": "enemy_or_boss",
+      "name": "Military soldier",
+      "sourceIds": [
+        "making"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v38-8",
+      "work": "Resurrection PS1 final",
+      "kind": "enemy_or_boss",
+      "name": "Queen",
+      "sourceIds": [
+        "making"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v38-9",
+      "work": "Resurrection PS1 final",
+      "kind": "enemy_or_boss",
+      "name": "Newborn",
+      "sourceIds": [
+        "making"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v38-10",
+      "work": "Resurrection PS1 final",
+      "kind": "enemy_or_boss",
+      "name": "Failed Ripley clones",
+      "sourceIds": [
+        "making"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v38-11",
+      "work": "Resurrection PS1 final",
+      "kind": "environment_or_prop",
+      "name": "USM Auriga",
+      "sourceIds": [
+        "making"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v38-12",
+      "work": "Resurrection PS1 final",
+      "kind": "environment_or_prop",
+      "name": "Betty",
+      "sourceIds": [
+        "making"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v38-13",
+      "work": "Resurrection PS1 final",
+      "kind": "environment_or_prop",
+      "name": "Atom Zone cabinet",
+      "sourceIds": [
+        "making"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v38-14",
+      "work": "Resurrection PS1 final",
+      "kind": "environment_or_prop",
+      "name": "Portable autodoc",
+      "sourceIds": [
+        "making"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v38-15",
+      "work": "Resurrection PS1 final",
+      "kind": "environment_or_prop",
+      "name": "Escape pods",
+      "sourceIds": [
+        "making"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v38-16",
+      "work": "Resurrection development",
+      "kind": "cancelled_phase",
+      "name": "Side scrolling platformer",
+      "sourceIds": [
+        "piper",
+        "making"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v38-17",
+      "work": "Resurrection development",
+      "kind": "cancelled_phase",
+      "name": "Top down parallax shooter",
+      "sourceIds": [
+        "piper",
+        "making"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v38-18",
+      "work": "Resurrection development",
+      "kind": "cancelled_phase",
+      "name": "Third person action adventure",
+      "sourceIds": [
+        "piper",
+        "making"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v38-19",
+      "work": "Resurrection development",
+      "kind": "cut_content",
+      "name": "Hydroponics",
+      "sourceIds": [
+        "making",
+        "producer",
+        "piper"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v38-20",
+      "work": "Resurrection development",
+      "kind": "cut_content",
+      "name": "Hospital",
+      "sourceIds": [
+        "making",
+        "producer",
+        "piper"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v38-21",
+      "work": "Resurrection development",
+      "kind": "cut_content",
+      "name": "Medical bay embryo removal",
+      "sourceIds": [
+        "making",
+        "producer",
+        "piper"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v38-22",
+      "work": "Resurrection development",
+      "kind": "cut_content",
+      "name": "Atom Zone playable bonus",
+      "sourceIds": [
+        "making",
+        "producer",
+        "piper"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v38-23",
+      "work": "Resurrection development",
+      "kind": "cut_content",
+      "name": "Johner playable candidate",
+      "sourceIds": [
+        "making",
+        "producer",
+        "piper"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v38-24",
+      "work": "Resurrection development",
+      "kind": "cut_content",
+      "name": "Ripley high polygon model and animation",
+      "sourceIds": [
+        "making",
+        "producer",
+        "piper"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v38-25",
+      "work": "Resurrection development",
+      "kind": "prototype_mechanic",
+      "name": "Acid passing through floors",
+      "sourceIds": [
+        "producer",
+        "oct"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v38-26",
+      "work": "Resurrection development",
+      "kind": "prototype_mechanic",
+      "name": "Swimming test",
+      "sourceIds": [
+        "producer",
+        "oct"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v38-27",
+      "work": "Resurrection development",
+      "kind": "prototype_mechanic",
+      "name": "Backward shooting",
+      "sourceIds": [
+        "producer",
+        "oct"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v38-28",
+      "work": "Resurrection development",
+      "kind": "prototype_mechanic",
+      "name": "Camera lock",
+      "sourceIds": [
+        "producer",
+        "oct"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v38-29",
+      "work": "Resurrection 1998-10-19",
+      "kind": "prototype_asset",
+      "name": "Title screen",
+      "sourceIds": [
+        "oct"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v38-30",
+      "work": "Resurrection 1998-10-19",
+      "kind": "prototype_asset",
+      "name": "Unused E3 screen in VRAM",
+      "sourceIds": [
+        "oct"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v38-31",
+      "work": "Resurrection 1998-10-19",
+      "kind": "prototype_asset",
+      "name": "HUD",
+      "sourceIds": [
+        "oct"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v38-32",
+      "work": "Resurrection 1998-10-19",
+      "kind": "prototype_asset",
+      "name": "Level 7",
+      "sourceIds": [
+        "oct"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v38-33",
+      "work": "Resurrection 1998-10-19",
+      "kind": "prototype_asset",
+      "name": "Level 8 swimming test",
+      "sourceIds": [
+        "oct"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v38-34",
+      "work": "Resurrection 1998-10-19",
+      "kind": "prototype_asset",
+      "name": "Level 6 inaccessible",
+      "sourceIds": [
+        "oct"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v38-35",
+      "work": "Resurrection 1999-05-12 E3 v14",
+      "kind": "prototype_asset",
+      "name": "Title screen",
+      "sourceIds": [
+        "may"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v38-36",
+      "work": "Resurrection 1999-05-12 E3 v14",
+      "kind": "prototype_asset",
+      "name": "Third person demo mode",
+      "sourceIds": [
+        "may"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v38-37",
+      "work": "Resurrection 1999-11-26 A4V110899",
+      "kind": "prototype_asset",
+      "name": "Title screen",
+      "sourceIds": [
+        "nov"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v38-38",
+      "work": "Resurrection 1999-11-26 A4V110899",
+      "kind": "prototype_asset",
+      "name": "Early first person build",
+      "sourceIds": [
+        "nov"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v38-39",
+      "work": "Resurrection cancelled ports",
+      "kind": "platform",
+      "name": "Windows 95/98",
+      "sourceIds": [
+        "making"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v38-40",
+      "work": "Resurrection cancelled ports",
+      "kind": "platform",
+      "name": "Sega Saturn",
+      "sourceIds": [
+        "making"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "retainConceptAndCut": true
+    }
+  ],
+  "review": "web search excerpts reviewed; no screenshots inspected or builds executed",
+  "rights": "not_cleared"
+}
