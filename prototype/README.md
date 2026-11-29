@@ -2,3 +2,6 @@
 Lancer depuis la racine du dépôt avec `python3 -m http.server 8000`, puis ouvrir http://localhost:8000/prototype/. Sans dépendance ni réseau externe. Tests : `node --test prototype/core.test.mjs`.
 
 Ce spike est distinct de la production finale : carte originale à six salles reliées, géométrie temporaire, simulation 60 ticks/s, déplacement clavier/tactile, M41A de test, trois archétypes de menace, XP et choix, acide, radar schématique, élite de test et extraction à six minutes. Aucun asset Alien commercial n'est embarqué. Les valeurs ne sont pas équilibrées. La carte ne représente pas le plan canonique de Hadley's Hope; l'élite n'est pas une Reine. Pas de sauvegarde, gamepad, son, IA avancée, door interactions, évolution de recette, benchmark 500/1500, sprites 1:1 ou intégration des autres modes. Tests de logique automatisés; le navigateur, la lisibilité et le parcours complet restent à tester manuellement.
+
+## v0.60
+Relais obligatoire avant extraction (E), sentinelle tactique F (45 tirs, durée 30 s et recharge 40 s, valeurs de test), coffre d'élite et évolution M41A au rang 8 avec Cadence 3. Les projectiles de l'évolution sont distincts. Tests supplémentaires ciblés. Aucun nouveau sprite ni son. Aucun playtest de l'interface ou équilibrage réel certifié.

@@ -95,3 +95,7 @@ Tous les éléments de contenu de la bible sont **PLANIFIÉS**, sauf preuve expl
 ## v0.59 — Audit ciblé et prototype technique
 
 [Chapitre 89](docs/bible/89_TARGETED_GAPS_AND_SPIKE.md) : 31 lignes de vérification et compléments. [Lancer le prototype](prototype/README.md). Ce spike n'est pas le jeu final ni une validation 1:1.
+
+## v0.60 — Galerie ILM et prototype tactique
+
+[Chapitre 90](docs/bible/90_ILM_TACTICAL_SPIKE.md) : 27 références visuelles ILM (22 examinées, 5 inaccessibles), 4 compléments documentaires et nouvelles mécaniques isolées du prototype. Les références et tests ne certifient pas les assets 1:1.
