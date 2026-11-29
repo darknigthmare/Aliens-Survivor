@@ -1,0 +1,32 @@
+{
+  "default": "pending_visual_review",
+  "production_allowed": false,
+  "required": [
+    "exact_identity",
+    "exact_work_and_version",
+    "direct_image_or_frame_locator",
+    "provenance",
+    "visual_inspection",
+    "angle",
+    "anatomy_comparison",
+    "rights_review"
+  ],
+  "statuses": [
+    "pending_visual_review",
+    "wrong_identity",
+    "wrong_version",
+    "unrelated_image",
+    "fan_interpretation",
+    "authentic_concept",
+    "authentic_cut_content",
+    "verified_final",
+    "insufficient_evidence"
+  ],
+  "rules": [
+    "Search thumbnails never certify identity",
+    "A gallery URL alone is not an image locator",
+    "Concept and cut content require independent evidence",
+    "No automatic certification from URL or CI",
+    "Do not overwrite authentic variants"
+  ]
+}
