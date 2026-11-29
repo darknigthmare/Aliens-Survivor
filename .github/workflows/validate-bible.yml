@@ -38,3 +38,14 @@ jobs:
         with:
           name: consolidated-reference-index
           path: /tmp/reference-index.json
+
+      - name: Audit all franchise registries and visual evidence
+        run: |
+          python3 scripts/build_global_media_review.py > /tmp/global-media-review.json
+          python3 -c 'import json; d=json.load(open("/tmp/global-media-review.json")); print({k:v for k,v in d.items() if isinstance(v,int)}); assert d["rowCount"] > 0 and d["productionAllowedCount"] == 0; assert all(not x["productionAllowed"] for x in d["rows"])'
+          python3 scripts/validate_global_batch.py
+      - name: Upload global media audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: global-media-review
+          path: /tmp/global-media-review.json

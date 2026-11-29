@@ -1,0 +1,974 @@
+{
+  "schema_version": 1,
+  "asOf": "2026-11-29",
+  "sources": {
+    "dbd": "https://deadbydaylight.com/game/characters/the-xenomorph/",
+    "dbdripley": "https://deadbydaylight.com/game/characters/ellen-ripley/",
+    "dbdskins": "https://deadbydaylight.com/fr/nouvelles/alien-collection/",
+    "dbdrain": "https://deadbydaylight.com/news/alien-collection-adds-rain-from-alien-romulus/",
+    "dbdmap": "https://deadbydaylight.com/news/alien-iconic-nostromo-map/",
+    "dbdchapter": "https://deadbydaylight.com/fr/jeu/chapitres/alien/",
+    "mk": "https://mortalkombat.fandom.com/wiki/Character_Variations",
+    "mkguide": "https://www.mksecrets.net/index.php?contentID=47327&section=mkx&title=Mortal-Kombat-X-Alien-Moves-and-Finishers-Guide",
+    "fortnite": "https://www.fortnite.com/news/from-lv-426-to-fortnite-ripley-and-xenomorph-arrive?lang=en-US",
+    "fortbundle": "https://www.fortnite.com/item-shop/offers/ripley-xenomorph-bundle-35449a93?assetType=Offer&itemNotAvailable=true&title=Guardians+of+the+Globe+Gear+Bundle",
+    "fortearth": "https://www.fortnite.com/item-shop/offers/xenomorph-alien-earth-bundle-38b05565?assetType=Outfit+-+Fortnite+Style&itemNotAvailable=true&title=Tug+of+War+Titan",
+    "fortpred": "https://www.fortnite.com/news/predator-joins-the-fortnite-chapter-2-season-5-battle-pass%3Flang%3Den-US",
+    "raid": "https://company.plarium.com/en/articles/alien-and-predator-invade-raid-shadow-legends/",
+    "raidfr": "https://plarium.com/fr/news/alien-predator-raid/",
+    "pinball": "https://zenstudios.com/news/aliens-vs-pinball-launches-today/",
+    "pinballfx": "https://zenstudios.com/games/pfx3-aliens-vs-pinball/"
+  },
+  "records": [
+    {
+      "id": "mega-crossovers-001",
+      "work": "Dead by Daylight Alien",
+      "kind": "character",
+      "name": "Xenomorph",
+      "sourceIds": [
+        "dbd",
+        "dbdripley"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-002",
+      "work": "Dead by Daylight Alien",
+      "kind": "character",
+      "name": "Ellen Ripley",
+      "sourceIds": [
+        "dbd",
+        "dbdripley"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-003",
+      "work": "Dead by Daylight Alien",
+      "kind": "outfit",
+      "name": "Xenomorph Queen",
+      "sourceIds": [
+        "dbdskins"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-004",
+      "work": "Dead by Daylight Alien",
+      "kind": "outfit",
+      "name": "Scarred Xenomorph",
+      "sourceIds": [
+        "dbdskins"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-005",
+      "work": "Dead by Daylight Alien",
+      "kind": "outfit",
+      "name": "Xenomorph Clone",
+      "sourceIds": [
+        "dbdskins"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-006",
+      "work": "Dead by Daylight Alien",
+      "kind": "outfit",
+      "name": "Ripley Back in Action",
+      "sourceIds": [
+        "dbdskins"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-007",
+      "work": "Dead by Daylight Alien",
+      "kind": "outfit",
+      "name": "Ripley 8",
+      "sourceIds": [
+        "dbdskins"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-008",
+      "work": "Dead by Daylight Alien",
+      "kind": "outfit",
+      "name": "Rain legendary outfit",
+      "sourceIds": [
+        "dbdrain"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-009",
+      "work": "Dead by Daylight Alien",
+      "kind": "environment",
+      "name": "Nostromo Wreckage exterior",
+      "sourceIds": [
+        "dbdmap"
+      ],
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "observedViews": [
+        {
+          "url": "https://assets.deadbydaylight.com/DBD_CH_29_Screenshot_Exterior_FINAL_38fc49d009.png",
+          "angle": "ground-level exterior",
+          "observations": "Wrecked hull and industrial debris, orange fires, dark blue night lighting; official game screenshot.",
+          "inspectedOn": "2026-11-29"
+        }
+      ]
+    },
+    {
+      "id": "mega-crossovers-010",
+      "work": "Dead by Daylight Alien",
+      "kind": "environment",
+      "name": "Nostromo Wreckage hypersleep chamber",
+      "sourceIds": [
+        "dbdmap"
+      ],
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "observedViews": [
+        {
+          "url": "https://assets.deadbydaylight.com/DBD_CH_29_Screenshot_Pods_FINAL_a86397b6e4.png",
+          "angle": "interior ground-level",
+          "observations": "Tipped capsules and broken equipment, geometric ribbed walls and overhead fixture; official game screenshot.",
+          "inspectedOn": "2026-11-29"
+        }
+      ]
+    },
+    {
+      "id": "mega-crossovers-011",
+      "work": "Dead by Daylight Alien",
+      "kind": "environment",
+      "name": "Nostromo Wreckage medbay",
+      "sourceIds": [
+        "dbdmap",
+        "dbd"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-012",
+      "work": "Dead by Daylight Alien",
+      "kind": "environment",
+      "name": "Nostromo Wreckage mess hall",
+      "sourceIds": [
+        "dbdmap",
+        "dbd"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-013",
+      "work": "Dead by Daylight Alien",
+      "kind": "environment",
+      "name": "Subterranean tunnels",
+      "sourceIds": [
+        "dbdmap",
+        "dbd"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-014",
+      "work": "Dead by Daylight Alien",
+      "kind": "prop",
+      "name": "Remote Flame Turret",
+      "sourceIds": [
+        "dbd",
+        "dbdchapter"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-015",
+      "work": "Dead by Daylight Alien",
+      "kind": "prop",
+      "name": "Control Station",
+      "sourceIds": [
+        "dbd",
+        "dbdchapter"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-016",
+      "work": "Dead by Daylight Alien",
+      "kind": "prop",
+      "name": "Motion Tracker Charm",
+      "sourceIds": [
+        "dbd",
+        "dbdchapter"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-017",
+      "work": "Dead by Daylight Alien",
+      "kind": "ability",
+      "name": "Hidden Pursuit",
+      "sourceIds": [
+        "dbd"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-018",
+      "work": "Dead by Daylight Alien",
+      "kind": "ability",
+      "name": "Tail Attack",
+      "sourceIds": [
+        "dbd"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-019",
+      "work": "Dead by Daylight Alien",
+      "kind": "ability",
+      "name": "Ultimate Weapon",
+      "sourceIds": [
+        "dbd"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-020",
+      "work": "Dead by Daylight Alien",
+      "kind": "ability",
+      "name": "Rapid Brutality",
+      "sourceIds": [
+        "dbd"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-021",
+      "work": "Dead by Daylight Alien",
+      "kind": "ability",
+      "name": "Alien Instinct",
+      "sourceIds": [
+        "dbd"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-022",
+      "work": "Dead by Daylight Alien",
+      "kind": "ability",
+      "name": "Lucky Star",
+      "sourceIds": [
+        "dbdripley"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-023",
+      "work": "Dead by Daylight Alien",
+      "kind": "ability",
+      "name": "Chemical Trap",
+      "sourceIds": [
+        "dbdripley"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-024",
+      "work": "Dead by Daylight Alien",
+      "kind": "ability",
+      "name": "Light-Footed",
+      "sourceIds": [
+        "dbdripley"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-025",
+      "work": "Mortal Kombat X Alien",
+      "kind": "fighting_variant",
+      "name": "Acidic",
+      "sourceIds": [
+        "mk",
+        "mkguide"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "note": "Smooth head with acid tail / broad jagged crest / ridged head with blades reported; direct renders pending."
+    },
+    {
+      "id": "mega-crossovers-026",
+      "work": "Mortal Kombat X Alien",
+      "kind": "fighting_variant",
+      "name": "Konjurer",
+      "sourceIds": [
+        "mk",
+        "mkguide"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "note": "Smooth head with acid tail / broad jagged crest / ridged head with blades reported; direct renders pending."
+    },
+    {
+      "id": "mega-crossovers-027",
+      "work": "Mortal Kombat X Alien",
+      "kind": "fighting_variant",
+      "name": "Tarkatan",
+      "sourceIds": [
+        "mk",
+        "mkguide"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "note": "Smooth head with acid tail / broad jagged crest / ridged head with blades reported; direct renders pending."
+    },
+    {
+      "id": "mega-crossovers-028",
+      "work": "Mortal Kombat X Alien",
+      "kind": "summon",
+      "name": "Ovomorph",
+      "sourceIds": [
+        "mkguide"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-029",
+      "work": "Mortal Kombat X Alien",
+      "kind": "summon",
+      "name": "Facehugger",
+      "sourceIds": [
+        "mkguide"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-030",
+      "work": "Mortal Kombat X Alien",
+      "kind": "summon",
+      "name": "Drone",
+      "sourceIds": [
+        "mkguide"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-031",
+      "work": "Fortnite Alien 2021",
+      "kind": "outfit",
+      "name": "Xenomorph",
+      "sourceIds": [
+        "fortnite"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-032",
+      "work": "Fortnite Alien 2021",
+      "kind": "outfit",
+      "name": "Ellen Ripley",
+      "sourceIds": [
+        "fortnite"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-033",
+      "work": "Fortnite Alien 2021",
+      "kind": "outfit",
+      "name": "Nostromo Crew Outfit",
+      "sourceIds": [
+        "fortnite"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-034",
+      "work": "Fortnite Alien 2021",
+      "kind": "cosmetic",
+      "name": "Xenomorph Tail",
+      "sourceIds": [
+        "fortnite",
+        "fortbundle"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-035",
+      "work": "Fortnite Alien 2021",
+      "kind": "cosmetic",
+      "name": "Xeno Menace",
+      "sourceIds": [
+        "fortnite",
+        "fortbundle"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-036",
+      "work": "Fortnite Alien 2021",
+      "kind": "cosmetic",
+      "name": "Weyland-Yutani Cat Carrier with Jonesy",
+      "sourceIds": [
+        "fortnite",
+        "fortbundle"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-037",
+      "work": "Fortnite Alien 2021",
+      "kind": "cosmetic",
+      "name": "Power Loader Arm",
+      "sourceIds": [
+        "fortnite",
+        "fortbundle"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-038",
+      "work": "Fortnite Alien 2021",
+      "kind": "cosmetic",
+      "name": "Cheyenne Dropship",
+      "sourceIds": [
+        "fortnite",
+        "fortbundle"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-039",
+      "work": "Fortnite Alien 2021",
+      "kind": "cosmetic",
+      "name": "XenoSlurp",
+      "sourceIds": [
+        "fortnite",
+        "fortbundle"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-040",
+      "work": "Fortnite Alien Earth",
+      "kind": "cosmetic",
+      "name": "Xenomorph (Alien Earth)",
+      "sourceIds": [
+        "fortearth"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-041",
+      "work": "Fortnite Alien Earth",
+      "kind": "cosmetic",
+      "name": "Xenotail Slasher",
+      "sourceIds": [
+        "fortearth"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-042",
+      "work": "Fortnite Alien Earth",
+      "kind": "cosmetic",
+      "name": "Facehugger Sample",
+      "sourceIds": [
+        "fortearth"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-043",
+      "work": "Fortnite Alien Earth",
+      "kind": "cosmetic",
+      "name": "Llamamorphs",
+      "sourceIds": [
+        "fortearth"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-044",
+      "work": "Fortnite Predator",
+      "kind": "cosmetic",
+      "name": "Predator",
+      "sourceIds": [
+        "fortpred"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-045",
+      "work": "Fortnite Predator",
+      "kind": "cosmetic",
+      "name": "Bio-helmet Online",
+      "sourceIds": [
+        "fortpred"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-046",
+      "work": "Fortnite Predator",
+      "kind": "cosmetic",
+      "name": "Heat Vision Hunter Spray",
+      "sourceIds": [
+        "fortpred"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-047",
+      "work": "Fortnite Predator",
+      "kind": "cosmetic",
+      "name": "Predator banner",
+      "sourceIds": [
+        "fortpred"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-048",
+      "work": "Fortnite Predator",
+      "kind": "cosmetic",
+      "name": "Predator emoticon",
+      "sourceIds": [
+        "fortpred"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-049",
+      "work": "RAID Shadow Legends",
+      "kind": "champion",
+      "name": "Xenomorph (Alien Earth)",
+      "sourceIds": [
+        "raid"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-050",
+      "work": "RAID Shadow Legends",
+      "kind": "champion",
+      "name": "Predator (Dek)",
+      "sourceIds": [
+        "raid"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-051",
+      "work": "RAID Shadow Legends",
+      "kind": "variant_lead",
+      "name": "Awakened Xenomorph",
+      "sourceIds": [
+        "raid",
+        "raidfr"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "note": "Awakened artwork versus distinct mesh unverified."
+    },
+    {
+      "id": "mega-crossovers-052",
+      "work": "RAID Shadow Legends",
+      "kind": "variant_lead",
+      "name": "Xenomorph avatar",
+      "sourceIds": [
+        "raid",
+        "raidfr"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "note": "Awakened artwork versus distinct mesh unverified."
+    },
+    {
+      "id": "mega-crossovers-053",
+      "work": "RAID Shadow Legends",
+      "kind": "variant_lead",
+      "name": "Predator avatar",
+      "sourceIds": [
+        "raid",
+        "raidfr"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "note": "Awakened artwork versus distinct mesh unverified."
+    },
+    {
+      "id": "mega-crossovers-054",
+      "work": "Aliens vs Pinball",
+      "kind": "table",
+      "name": "Aliens",
+      "sourceIds": [
+        "pinball",
+        "pinballfx"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-055",
+      "work": "Aliens vs Pinball",
+      "kind": "table",
+      "name": "Alien Isolation",
+      "sourceIds": [
+        "pinball",
+        "pinballfx"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-056",
+      "work": "Aliens vs Pinball",
+      "kind": "table",
+      "name": "Alien vs Predator",
+      "sourceIds": [
+        "pinball",
+        "pinballfx"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-057",
+      "work": "Aliens vs Pinball",
+      "kind": "character",
+      "name": "Ellen Ripley",
+      "sourceIds": [
+        "pinball",
+        "pinballfx"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-058",
+      "work": "Aliens vs Pinball",
+      "kind": "character",
+      "name": "Alien Queen",
+      "sourceIds": [
+        "pinball",
+        "pinballfx"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-059",
+      "work": "Aliens vs Pinball",
+      "kind": "character",
+      "name": "Amanda Ripley",
+      "sourceIds": [
+        "pinball",
+        "pinballfx"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-crossovers-060",
+      "work": "Aliens vs Pinball",
+      "kind": "character",
+      "name": "Young Predator",
+      "sourceIds": [
+        "pinball",
+        "pinballfx"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    }
+  ],
+  "review": "Sources retrieved textually in this pass; only explicit observedViews were visually inspected. No production permission inferred."
+}

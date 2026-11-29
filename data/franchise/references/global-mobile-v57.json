@@ -1,0 +1,712 @@
+{
+  "schema_version": 1,
+  "asOf": "2026-11-29",
+  "sources": {
+    "unleashed": "https://www.mobygames.com/game/45263/aliens-unleashed/",
+    "unleashedwiki": "https://avp.fandom.com/wiki/Aliens%3A_Unleashed",
+    "unleashedshots": "https://www.mobygames.com/game/45263/aliens-unleashed/screenshots/",
+    "avp2d": "https://www.mobygames.com/game/183031/avp-alien-vs-predator/",
+    "avp2darchive": "https://www.avpunknown.com/games/2000/alienvspredator",
+    "avpfight": "https://www.mobygames.com/game/183076/avp-alien-vs-predator/",
+    "avpfightshots": "https://www.mobygames.com/game/183076/avp-alien-vs-predator/screenshots/",
+    "avp3d": "https://www.mobygames.com/game/183038/avp-alien-vs-predator/",
+    "brew": "https://wakkatobakka.github.io/qualcomm-brew-archive/games/aliens-vs-predator-3d--avp/index.html",
+    "requiem": "https://www.mobygames.com/game/53286/avp-requiem/",
+    "requiemarchive": "https://avpunknown.com/games/2000/avpr2d",
+    "predmobile": "https://www.mobygames.com/game/182766/predator/"
+  },
+  "records": [
+    {
+      "id": "mega-mobile-001",
+      "work": "Aliens Unleashed J2ME 2003",
+      "kind": "character",
+      "name": "USCM recruit",
+      "sourceIds": [
+        "unleashed",
+        "unleashedwiki"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-mobile-002",
+      "work": "Aliens Unleashed J2ME 2003",
+      "kind": "character",
+      "name": "Synth Advisor",
+      "sourceIds": [
+        "unleashed",
+        "unleashedwiki"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-mobile-003",
+      "work": "Aliens Unleashed J2ME 2003",
+      "kind": "enemy",
+      "name": "Synth Hugger",
+      "sourceIds": [
+        "unleashedwiki",
+        "unleashedshots"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-mobile-004",
+      "work": "Aliens Unleashed J2ME 2003",
+      "kind": "enemy",
+      "name": "Synth Drone",
+      "sourceIds": [
+        "unleashedwiki",
+        "unleashedshots"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-mobile-005",
+      "work": "Aliens Unleashed J2ME 2003",
+      "kind": "enemy_lead",
+      "name": "Primate-like creature screenshot",
+      "sourceIds": [
+        "unleashedshots"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "note": "Screenshot captions only; identity unresolved."
+    },
+    {
+      "id": "mega-mobile-006",
+      "work": "Aliens Unleashed J2ME 2003",
+      "kind": "enemy_lead",
+      "name": "Guard screenshot",
+      "sourceIds": [
+        "unleashedshots"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "note": "Screenshot captions only; identity unresolved."
+    },
+    {
+      "id": "mega-mobile-007",
+      "work": "Aliens Unleashed J2ME 2003",
+      "kind": "weapon",
+      "name": "Pulse Rifle",
+      "sourceIds": [
+        "unleashedwiki"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-mobile-008",
+      "work": "Aliens Unleashed J2ME 2003",
+      "kind": "weapon",
+      "name": "M56 Smartgun",
+      "sourceIds": [
+        "unleashedwiki"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-mobile-009",
+      "work": "Aliens Unleashed J2ME 2003",
+      "kind": "weapon",
+      "name": "Shotgun",
+      "sourceIds": [
+        "unleashedwiki"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-mobile-010",
+      "work": "Aliens Unleashed J2ME 2003",
+      "kind": "weapon",
+      "name": "Scope Rifle",
+      "sourceIds": [
+        "unleashedwiki"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-mobile-011",
+      "work": "Aliens Unleashed J2ME 2003",
+      "kind": "weapon",
+      "name": "Bazooka",
+      "sourceIds": [
+        "unleashedwiki"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-mobile-012",
+      "work": "Aliens Unleashed J2ME 2003",
+      "kind": "weapon",
+      "name": "RPG",
+      "sourceIds": [
+        "unleashedwiki"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-mobile-013",
+      "work": "Aliens Unleashed J2ME 2003",
+      "kind": "equipment",
+      "name": "Carbide Boots",
+      "sourceIds": [
+        "unleashed",
+        "unleashedwiki"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-mobile-014",
+      "work": "Aliens Unleashed J2ME 2003",
+      "kind": "equipment",
+      "name": "Helmet family",
+      "sourceIds": [
+        "unleashed",
+        "unleashedwiki"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-mobile-015",
+      "work": "Aliens Unleashed J2ME 2003",
+      "kind": "equipment",
+      "name": "Backpack",
+      "sourceIds": [
+        "unleashed",
+        "unleashedwiki"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-mobile-016",
+      "work": "Aliens Unleashed J2ME 2003",
+      "kind": "equipment",
+      "name": "Loot boxes",
+      "sourceIds": [
+        "unleashed",
+        "unleashedwiki"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-mobile-017",
+      "work": "Aliens Unleashed J2ME 2003",
+      "kind": "location",
+      "name": "New Quantico training facility",
+      "sourceIds": [
+        "unleashed"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-mobile-018",
+      "work": "Aliens Unleashed J2ME 2003",
+      "kind": "location",
+      "name": "Hixxo 53 system",
+      "sourceIds": [
+        "unleashed"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-mobile-019",
+      "work": "Aliens Unleashed BREW 2004",
+      "kind": "platform_version",
+      "name": "BREW port",
+      "sourceIds": [
+        "unleashed"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "note": "No BREW screenshots in consulted archive; do not assume equivalence."
+    },
+    {
+      "id": "mega-mobile-020",
+      "work": "AVP Superscape 2D J2ME 2004",
+      "kind": "character",
+      "name": "Human expedition member",
+      "sourceIds": [
+        "avp2d"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-mobile-021",
+      "work": "AVP Superscape 2D J2ME 2004",
+      "kind": "character",
+      "name": "Alien playable",
+      "sourceIds": [
+        "avp2d"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-mobile-022",
+      "work": "AVP Superscape 2D J2ME 2004",
+      "kind": "character",
+      "name": "Predator playable",
+      "sourceIds": [
+        "avp2d"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-mobile-023",
+      "work": "AVP Superscape 2D J2ME 2004",
+      "kind": "equipment",
+      "name": "Ice pick",
+      "sourceIds": [
+        "avp2d"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-mobile-024",
+      "work": "AVP Superscape 2D J2ME 2004",
+      "kind": "equipment",
+      "name": "Throwing disc",
+      "sourceIds": [
+        "avp2d"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-mobile-025",
+      "work": "AVP Superscape 2D J2ME 2004",
+      "kind": "equipment",
+      "name": "Plasma gun",
+      "sourceIds": [
+        "avp2d"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-mobile-026",
+      "work": "AVP Superscape 2D J2ME 2004",
+      "kind": "equipment",
+      "name": "Net",
+      "sourceIds": [
+        "avp2d"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-mobile-027",
+      "work": "AVP Superscape 2D J2ME 2004",
+      "kind": "environment",
+      "name": "Antarctic pyramid",
+      "sourceIds": [
+        "avp2darchive"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-mobile-028",
+      "work": "AVP Superscape 2D J2ME 2004",
+      "kind": "environment",
+      "name": "Whaling station",
+      "sourceIds": [
+        "avp2darchive"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-mobile-029",
+      "work": "AVP Superscape 2D J2ME 2004",
+      "kind": "environment",
+      "name": "Trap room",
+      "sourceIds": [
+        "avp2darchive"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-mobile-030",
+      "work": "AVP Superscape 2D J2ME 2004",
+      "kind": "environment",
+      "name": "Sacrificial chamber",
+      "sourceIds": [
+        "avp2darchive"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-mobile-031",
+      "work": "AVP Wicked Witch J2ME 2004",
+      "kind": "character",
+      "name": "Alien fighter",
+      "sourceIds": [
+        "avpfight"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-mobile-032",
+      "work": "AVP Wicked Witch J2ME 2004",
+      "kind": "character",
+      "name": "Predator fighter",
+      "sourceIds": [
+        "avpfight"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-mobile-033",
+      "work": "AVP Wicked Witch J2ME 2004",
+      "kind": "regional_version",
+      "name": "Spanish version",
+      "sourceIds": [
+        "avpfightshots"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-mobile-034",
+      "work": "AVP Superscape 3D BREW 2006",
+      "kind": "environment",
+      "name": "Antarctic pyramid entrance",
+      "sourceIds": [
+        "avp3d"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-mobile-035",
+      "work": "AVP Superscape 3D BREW 2006",
+      "kind": "environment",
+      "name": "Ice grotto",
+      "sourceIds": [
+        "avp3d"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-mobile-036",
+      "work": "AVP Superscape 3D BREW 2006",
+      "kind": "environment",
+      "name": "Queen lair",
+      "sourceIds": [
+        "avp3d"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-mobile-037",
+      "work": "AVP Superscape 3D BREW 2006",
+      "kind": "enemy",
+      "name": "Alien Warrior",
+      "sourceIds": [
+        "avp3d",
+        "brew"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-mobile-038",
+      "work": "AVP Superscape 3D BREW 2006",
+      "kind": "enemy",
+      "name": "Alien Queen",
+      "sourceIds": [
+        "avp3d",
+        "brew"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-mobile-039",
+      "work": "AVP Superscape 3D BREW 2006",
+      "kind": "enemy",
+      "name": "Predator enemy",
+      "sourceIds": [
+        "avp3d",
+        "brew"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-mobile-040",
+      "work": "AVP Superscape 3D BREW 2006",
+      "kind": "mode",
+      "name": "Story",
+      "sourceIds": [
+        "avp3d"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-mobile-041",
+      "work": "AVP Superscape 3D BREW 2006",
+      "kind": "mode",
+      "name": "Timed",
+      "sourceIds": [
+        "avp3d"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-mobile-042",
+      "work": "AVP Superscape 3D BREW 2006",
+      "kind": "mode",
+      "name": "Survival",
+      "sourceIds": [
+        "avp3d"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-mobile-043",
+      "work": "AVP Requiem J2ME/BREW 2007",
+      "kind": "version_issue",
+      "name": "Top-down versus side-view description",
+      "sourceIds": [
+        "requiem",
+        "requiemarchive"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "note": "Five Alien and six Predator levels per MobyGames; secondary archive describes side-scrolling. Need build-level verification."
+    },
+    {
+      "id": "mega-mobile-044",
+      "work": "Predator Indiagames 2004",
+      "kind": "environment",
+      "name": "South American jungle",
+      "sourceIds": [
+        "predmobile"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-mobile-045",
+      "work": "Predator Indiagames 2004",
+      "kind": "environment",
+      "name": "Secret military base",
+      "sourceIds": [
+        "predmobile"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    }
+  ],
+  "review": "Sources retrieved textually in this pass; only explicit observedViews were visually inspected. No production permission inferred."
+}

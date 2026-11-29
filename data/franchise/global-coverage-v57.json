@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "asOf": "2026-11-29",
+  "baseline": "b6ab36bf1021236fda5b25d2bd2593a562972f2b",
+  "sectionCounts": {
+    "collectibles": 137,
+    "mobile": 45,
+    "multiplayer": 28,
+    "crossovers": 60,
+    "attractions": 33,
+    "cancelled": 5,
+    "modern": 28
+  },
+  "totalNewReferenceRows": 336,
+  "coverage": [
+    {
+      "id": "films-series",
+      "scope": "Film final cuts / alternate cuts / Earth / Predator / AVP",
+      "state": "existing_registers",
+      "remaining": "Scene-by-scene frame coverage, costumes and cut designs",
+      "complete": false
+    },
+    {
+      "id": "concepts",
+      "scope": "Concept art, scripts, storyboards, alternate costume designs, game builds",
+      "state": "partial",
+      "remaining": "Proof of actual discarded status; retrospective audit across every work",
+      "complete": false
+    },
+    {
+      "id": "retro",
+      "scope": "All consoles, computer ports and arcade",
+      "state": "existing_registers",
+      "remaining": "Per-port sprite, palette, level and sound differences",
+      "complete": false
+    },
+    {
+      "id": "mobile",
+      "scope": "J2ME/BREW/iOS/Android and versions",
+      "state": "expanded",
+      "remaining": "Device-specific builds, BREW captures, all levels and animation frames",
+      "complete": false
+    },
+    {
+      "id": "multiplayer",
+      "scope": "AVP 1999/2001/2010, ACM, Fireteam 1/2, Primal Hunt",
+      "state": "expanded",
+      "remaining": "Primal Hunt exact roster, ACM Recon named skins, individual cosmetics and map versions",
+      "complete": false
+    },
+    {
+      "id": "comics",
+      "scope": "Dark Horse / Marvel / crossovers / promotional issues",
+      "state": "existing_registers",
+      "remaining": "Per-issue character, creature, prop, panel and artist audit",
+      "complete": false
+    },
+    {
+      "id": "novels-audio",
+      "scope": "Novels, novelizations, short stories, audio dramas",
+      "state": "existing_registers",
+      "remaining": "Per-work names and textual descriptions; never fabricate visual canon",
+      "complete": false
+    },
+    {
+      "id": "tabletop",
+      "scope": "Free League, Prodos, GF9, Leading Edge, HorrorClix",
+      "state": "existing_registers",
+      "remaining": "Individual character sheets, sculpt comparisons, maps and card sets",
+      "complete": false
+    },
+    {
+      "id": "cards",
+      "scope": "Legendary Encounters and AVP CCG",
+      "state": "existing_registers",
+      "remaining": "Individual illustration IDs, promotional cards, disputed releases",
+      "complete": false
+    },
+    {
+      "id": "collectibles",
+      "scope": "Eaglemoss, Hiya, Mondo, Super7, NECA, Kenner, Hot Toys, Sideshow, Prime 1, CoolProps, McFarlane, Palisades",
+      "state": "expanded",
+      "remaining": "Product-level completeness, variant SKU/paint, original molds, every photo angle",
+      "complete": false
+    },
+    {
+      "id": "conventions",
+      "scope": "SDCC, NYCC, Alien Day, exclusives and prototypes",
+      "state": "partial",
+      "remaining": "Maker-specific announcements, packaging IDs, exact photographs",
+      "complete": false
+    },
+    {
+      "id": "crossovers",
+      "scope": "DBD, MKX, Fortnite, RAID, pinball and other licensed collaborations",
+      "state": "expanded",
+      "remaining": "All editions, rewards, moves, renders; secondary leads only for unverified titles",
+      "complete": false
+    },
+    {
+      "id": "attractions",
+      "scope": "Alien War, Escape, Descent, VR attractions",
+      "state": "expanded",
+      "remaining": "Separate licensed and unlicensed productions; full sets and creatures",
+      "complete": false
+    },
+    {
+      "id": "cancelled",
+      "scope": "Crucible, Check Six ACM, GBA AVP, Atari Lynx, Wii U, NES prototypes",
+      "state": "expanded",
+      "remaining": "Build-specific inventories, identify missing original evidence",
+      "complete": false
+    },
+    {
+      "id": "modern",
+      "scope": "Fireteam Elite 2, Rogue Incursion editions, upcoming official releases",
+      "state": "expanded",
+      "remaining": "Current patch/DLC inventories and direct model views; roadmap separate",
+      "complete": false
+    },
+    {
+      "id": "art-audio",
+      "scope": "Original art books, production art, sound libraries, music",
+      "state": "partial",
+      "remaining": "Track and asset locator plus rights clearance",
+      "complete": false
+    },
+    {
+      "id": "production",
+      "scope": "Characters, stages, enemy/boss, props, projectiles, vehicles, VFX, animations, SFX, gameplay",
+      "state": "planned",
+      "remaining": "Sprite pipeline, actual implementation, tests and rights",
+      "complete": false
+    },
+    {
+      "id": "original",
+      "scope": "KESTREL-9 original expansion",
+      "state": "existing_registers",
+      "remaining": "Separate lore-friendly original design and implementation",
+      "complete": false
+    },
+    {
+      "id": "skills",
+      "scope": "Agent skills and shared Alien_base bridge",
+      "state": "existing_registers",
+      "remaining": "Verify revision and sync when actual skill changes required",
+      "complete": false
+    }
+  ],
+  "rule": "A reference row is not a unique identity, a complete media audit, an approved image or a finished asset. No area marked complete."
+}

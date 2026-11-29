@@ -1,0 +1,521 @@
+{
+  "schema_version": 1,
+  "asOf": "2026-11-29",
+  "sources": {
+    "war": "https://www.avpgalaxy.net/alien-movies/alien-war/",
+    "warlicence": "https://www.scaretour.co.uk/alien-wars---26-years-of-extraterrestrial-terror.html",
+    "escape": "https://www.avpgalaxy.net/website/articles/alien-escape-madam-tussauds-exhibit/",
+    "descent": "https://www.pistudios.com/portfolio/alien-descent-vr/",
+    "descentreview": "https://www.uploadvr.com/alien-descent-hands-on/",
+    "rogue": "https://www.playstation.com/fr-fr/games/alien-rogue-incursion/"
+  },
+  "records": [
+    {
+      "id": "mega-attractions-001",
+      "work": "Alien War 1992-2000",
+      "kind": "environment",
+      "name": "Briefing room",
+      "sourceIds": [
+        "war"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-attractions-002",
+      "work": "Alien War 1992-2000",
+      "kind": "environment",
+      "name": "Xenomorph containment",
+      "sourceIds": [
+        "war"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-attractions-003",
+      "work": "Alien War 1992-2000",
+      "kind": "environment",
+      "name": "Colony maze corridors",
+      "sourceIds": [
+        "war"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-attractions-004",
+      "work": "Alien War 1992-2000",
+      "kind": "character_family",
+      "name": "Colonial Marine actors",
+      "sourceIds": [
+        "war"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-attractions-005",
+      "work": "Alien War 1992-2000",
+      "kind": "character_family",
+      "name": "Xenomorph suits",
+      "sourceIds": [
+        "war"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-attractions-006",
+      "work": "Alien War",
+      "kind": "concept_lead",
+      "name": "Proposed AVP War",
+      "sourceIds": [
+        "war"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "note": "Six concept images reported; licensing and release of proposed AVP War unconfirmed."
+    },
+    {
+      "id": "mega-attractions-007",
+      "work": "Alien War",
+      "kind": "concept_lead",
+      "name": "2007 revival concept art set",
+      "sourceIds": [
+        "war"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "note": "Six concept images reported; licensing and release of proposed AVP War unconfirmed."
+    },
+    {
+      "id": "mega-attractions-008",
+      "work": "Alien Wars revival 2008-2013",
+      "kind": "nonlicensed_reference",
+      "name": "Glasgow revival",
+      "sourceIds": [
+        "warlicence"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "publicationState": "unofficial or disputed licensing; exclude official canon and production until verified"
+    },
+    {
+      "id": "mega-attractions-009",
+      "work": "Alien Wars revival 2008-2013",
+      "kind": "nonlicensed_reference",
+      "name": "Wirral Spaceport",
+      "sourceIds": [
+        "warlicence"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "publicationState": "unofficial or disputed licensing; exclude official canon and production until verified"
+    },
+    {
+      "id": "mega-attractions-010",
+      "work": "Alien Wars revival 2008-2013",
+      "kind": "nonlicensed_reference",
+      "name": "2012 revival",
+      "sourceIds": [
+        "warlicence"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "publicationState": "unofficial or disputed licensing; exclude official canon and production until verified"
+    },
+    {
+      "id": "mega-attractions-011",
+      "work": "Alien Wars revival 2008-2013",
+      "kind": "nonlicensed_reference",
+      "name": "Alien Apocalypse rebrand",
+      "sourceIds": [
+        "warlicence"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "publicationState": "unofficial or disputed licensing; exclude official canon and production until verified"
+    },
+    {
+      "id": "mega-attractions-012",
+      "work": "Alien Escape 2017",
+      "kind": "character",
+      "name": "Walter waxwork",
+      "sourceIds": [
+        "escape"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-attractions-013",
+      "work": "Alien Escape 2017",
+      "kind": "character",
+      "name": "Covenant captain actor",
+      "sourceIds": [
+        "escape"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-attractions-014",
+      "work": "Alien Escape 2017",
+      "kind": "character",
+      "name": "Infected crew actor",
+      "sourceIds": [
+        "escape"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-attractions-015",
+      "work": "Alien Escape 2017",
+      "kind": "character",
+      "name": "Back-ruptured crewmember waxwork",
+      "sourceIds": [
+        "escape"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-attractions-016",
+      "work": "Alien Escape 2017",
+      "kind": "character",
+      "name": "Facehugged crewmember waxwork",
+      "sourceIds": [
+        "escape"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-attractions-017",
+      "work": "Alien Escape 2017",
+      "kind": "creature",
+      "name": "Baby Neomorph",
+      "sourceIds": [
+        "escape"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-attractions-018",
+      "work": "Alien Escape 2017",
+      "kind": "creature",
+      "name": "Door-mounted animatronic Alien",
+      "sourceIds": [
+        "escape"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-attractions-019",
+      "work": "Alien Escape 2017",
+      "kind": "creature",
+      "name": "Static Alien waxwork",
+      "sourceIds": [
+        "escape"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-attractions-020",
+      "work": "Alien Escape 2017",
+      "kind": "environment",
+      "name": "Cryotube display",
+      "sourceIds": [
+        "escape"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-attractions-021",
+      "work": "Alien Escape 2017",
+      "kind": "environment",
+      "name": "Security retina scanner",
+      "sourceIds": [
+        "escape"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-attractions-022",
+      "work": "Alien Escape 2017",
+      "kind": "environment",
+      "name": "Covenant medbay",
+      "sourceIds": [
+        "escape"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-attractions-023",
+      "work": "Alien Escape 2017",
+      "kind": "environment",
+      "name": "Locked-door corridor",
+      "sourceIds": [
+        "escape"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-attractions-024",
+      "work": "Alien Escape 2017",
+      "kind": "environment",
+      "name": "Necropolis cavern",
+      "sourceIds": [
+        "escape"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-attractions-025",
+      "work": "Alien Escape 2017",
+      "kind": "environment",
+      "name": "Egg display",
+      "sourceIds": [
+        "escape"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-attractions-026",
+      "work": "Alien Escape 2017",
+      "kind": "environment",
+      "name": "David artwork room",
+      "sourceIds": [
+        "escape"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-attractions-027",
+      "work": "Alien Descent VR 2018",
+      "kind": "environment",
+      "name": "Weyland-Yutani mining outpost",
+      "sourceIds": [
+        "descent",
+        "descentreview"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-attractions-028",
+      "work": "Alien Descent VR 2018",
+      "kind": "environment",
+      "name": "Ship-themed lobby",
+      "sourceIds": [
+        "descent",
+        "descentreview"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-attractions-029",
+      "work": "Alien Descent VR 2018",
+      "kind": "environment",
+      "name": "Cryosleep preparation",
+      "sourceIds": [
+        "descent",
+        "descentreview"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-attractions-030",
+      "work": "Alien Descent VR 2018",
+      "kind": "equipment",
+      "name": "Striker themed controller weapon",
+      "sourceIds": [
+        "descentreview"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-attractions-031",
+      "work": "Alien Descent VR 2018",
+      "kind": "character_family",
+      "name": "Colonial Marines",
+      "sourceIds": [
+        "descent",
+        "descentreview"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-attractions-032",
+      "work": "Alien Descent VR 2018",
+      "kind": "character_family",
+      "name": "Xenomorphs",
+      "sourceIds": [
+        "descent",
+        "descentreview"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-attractions-033",
+      "work": "Alien Rogue Incursion VR",
+      "kind": "platform_version",
+      "name": "PS VR2 reference version",
+      "sourceIds": [
+        "rogue"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    }
+  ],
+  "review": "Sources retrieved textually in this pass; only explicit observedViews were visually inspected. No production permission inferred."
+}
