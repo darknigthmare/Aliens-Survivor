@@ -1,0 +1,1187 @@
+{
+  "sources": [
+    {
+      "id": "marvel",
+      "url": "https://www.marvel.com/comics/issue/89565/ALIEN_1",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "preview",
+      "url": "https://www.syfy.com/syfy-wire/preview-marvel-comics-alien-1",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "gcd",
+      "url": "https://my.comics.org/issue/2212548/",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "annual",
+      "url": "https://prhcomics.com/wp-content/uploads/2022/03/PREVIEWS2021007_JUNE_2022_FINAL.pdf",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "synth",
+      "url": "https://media.dcbservice.com/downloads/Marvel%20Previews%2006-2022.pdf",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "epic",
+      "url": "https://prhcomics.com/wp-content/uploads/2024/04/PREVIEWS2021032_JULY_2024_FINAL.pdf",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "omnibus",
+      "url": "https://alternateworlds.com.au/wp-content/uploads/2021/02/0221_Marvel_PREVIEWS.pdf",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "rogue",
+      "url": "https://www.keycollectorcomics.com/NinjaActionFigure/",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "neca",
+      "url": "https://store.necaonline.com/blogs/behind-the-scenes/172394311-closer-look-aliens-genocide-red-queen-mother-ultra-deluxe-action-figure",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "toyark",
+      "url": "https://www.toyark.com/2015/12/20/neca-alien-genocide-red-queen-mother-toyark-photo-shoot-185719",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "warrior",
+      "url": "https://www.mephitsu.co.uk/neca/genocide-alien-red/aliens/2015/58911129-da44-42a5-af49-07e4382d53a8",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "defiance",
+      "url": "https://www.comics.org/feature/1007/overview/?page=5",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "index",
+      "url": "https://www.mycomicshop.com/search?PubRng=&pubid=8651&q=Aliens",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    }
+  ],
+  "records": [
+    {
+      "id": "v14-1",
+      "work": "Alien 2021 #1",
+      "name": "Gabriel Cruz",
+      "sourceIds": [
+        "marvel",
+        "preview",
+        "gcd"
+      ],
+      "kind": "issue_character_index",
+      "views": {
+        "front": "unverified",
+        "rear": "unverified",
+        "left": "unverified",
+        "right": "unverified",
+        "three_quarter": "unverified",
+        "detail": "unverified",
+        "scale": "unverified",
+        "motion": "unverified"
+      },
+      "status": "research_only"
+    },
+    {
+      "id": "v14-2",
+      "work": "Alien 2021 #1",
+      "name": "Bishop Epsilon synth",
+      "sourceIds": [
+        "marvel",
+        "preview",
+        "gcd"
+      ],
+      "kind": "issue_character_index",
+      "views": {
+        "front": "unverified",
+        "rear": "unverified",
+        "left": "unverified",
+        "right": "unverified",
+        "three_quarter": "unverified",
+        "detail": "unverified",
+        "scale": "unverified",
+        "motion": "unverified"
+      },
+      "status": "research_only"
+    },
+    {
+      "id": "v14-3",
+      "work": "Alien 2021 #1",
+      "name": "Bishop Earth synth",
+      "sourceIds": [
+        "marvel",
+        "preview",
+        "gcd"
+      ],
+      "kind": "issue_character_index",
+      "views": {
+        "front": "unverified",
+        "rear": "unverified",
+        "left": "unverified",
+        "right": "unverified",
+        "three_quarter": "unverified",
+        "detail": "unverified",
+        "scale": "unverified",
+        "motion": "unverified"
+      },
+      "status": "research_only"
+    },
+    {
+      "id": "v14-4",
+      "work": "Alien 2021 #1",
+      "name": "Danny Cruz",
+      "sourceIds": [
+        "marvel",
+        "preview",
+        "gcd"
+      ],
+      "kind": "issue_character_index",
+      "views": {
+        "front": "unverified",
+        "rear": "unverified",
+        "left": "unverified",
+        "right": "unverified",
+        "three_quarter": "unverified",
+        "detail": "unverified",
+        "scale": "unverified",
+        "motion": "unverified"
+      },
+      "status": "research_only"
+    },
+    {
+      "id": "v14-5",
+      "work": "Alien 2021 #1",
+      "name": "Ted",
+      "sourceIds": [
+        "marvel",
+        "preview",
+        "gcd"
+      ],
+      "kind": "issue_character_index",
+      "views": {
+        "front": "unverified",
+        "rear": "unverified",
+        "left": "unverified",
+        "right": "unverified",
+        "three_quarter": "unverified",
+        "detail": "unverified",
+        "scale": "unverified",
+        "motion": "unverified"
+      },
+      "status": "research_only"
+    },
+    {
+      "id": "v14-6",
+      "work": "Alien 2021 #1",
+      "name": "Iris",
+      "sourceIds": [
+        "marvel",
+        "preview",
+        "gcd"
+      ],
+      "kind": "issue_character_index",
+      "views": {
+        "front": "unverified",
+        "rear": "unverified",
+        "left": "unverified",
+        "right": "unverified",
+        "three_quarter": "unverified",
+        "detail": "unverified",
+        "scale": "unverified",
+        "motion": "unverified"
+      },
+      "status": "research_only"
+    },
+    {
+      "id": "v14-7",
+      "work": "Alien 2021 #1",
+      "name": "Stubs",
+      "sourceIds": [
+        "marvel",
+        "preview",
+        "gcd"
+      ],
+      "kind": "issue_character_index",
+      "views": {
+        "front": "unverified",
+        "rear": "unverified",
+        "left": "unverified",
+        "right": "unverified",
+        "three_quarter": "unverified",
+        "detail": "unverified",
+        "scale": "unverified",
+        "motion": "unverified"
+      },
+      "status": "research_only"
+    },
+    {
+      "id": "v14-8",
+      "work": "Alien 2021 #1",
+      "name": "Dorsey",
+      "sourceIds": [
+        "marvel",
+        "preview",
+        "gcd"
+      ],
+      "kind": "issue_character_index",
+      "views": {
+        "front": "unverified",
+        "rear": "unverified",
+        "left": "unverified",
+        "right": "unverified",
+        "three_quarter": "unverified",
+        "detail": "unverified",
+        "scale": "unverified",
+        "motion": "unverified"
+      },
+      "status": "research_only"
+    },
+    {
+      "id": "v14-9",
+      "work": "Alien 2021 #1",
+      "name": "Jackie",
+      "sourceIds": [
+        "marvel",
+        "preview",
+        "gcd"
+      ],
+      "kind": "issue_character_index",
+      "views": {
+        "front": "unverified",
+        "rear": "unverified",
+        "left": "unverified",
+        "right": "unverified",
+        "three_quarter": "unverified",
+        "detail": "unverified",
+        "scale": "unverified",
+        "motion": "unverified"
+      },
+      "status": "research_only"
+    },
+    {
+      "id": "v14-10",
+      "work": "Alien 2021 #1",
+      "name": "Jake",
+      "sourceIds": [
+        "marvel",
+        "preview",
+        "gcd"
+      ],
+      "kind": "issue_character_index",
+      "views": {
+        "front": "unverified",
+        "rear": "unverified",
+        "left": "unverified",
+        "right": "unverified",
+        "three_quarter": "unverified",
+        "detail": "unverified",
+        "scale": "unverified",
+        "motion": "unverified"
+      },
+      "status": "research_only"
+    },
+    {
+      "id": "v14-11",
+      "work": "Alien 2021",
+      "name": "Alpha",
+      "sourceIds": [
+        "preview",
+        "marvel"
+      ],
+      "kind": "writer_confirmed_identity_visual_pending",
+      "views": {
+        "front": "unverified",
+        "rear": "unverified",
+        "left": "unverified",
+        "right": "unverified",
+        "three_quarter": "unverified",
+        "detail": "unverified",
+        "scale": "unverified",
+        "motion": "unverified"
+      },
+      "status": "research_only"
+    },
+    {
+      "id": "v14-12",
+      "work": "Alien Annual 2022",
+      "name": "Gabriel Cruz security uniform",
+      "sourceIds": [
+        "annual"
+      ],
+      "kind": "solicitation_cover_only",
+      "views": {
+        "front": "unverified",
+        "rear": "unverified",
+        "left": "unverified",
+        "right": "unverified",
+        "three_quarter": "unverified",
+        "detail": "unverified",
+        "scale": "unverified",
+        "motion": "unverified"
+      },
+      "status": "research_only"
+    },
+    {
+      "id": "v14-13",
+      "work": "Alien Annual 2022",
+      "name": "Experimental Xenomorph",
+      "sourceIds": [
+        "annual"
+      ],
+      "kind": "solicitation_cover_only",
+      "views": {
+        "front": "unverified",
+        "rear": "unverified",
+        "left": "unverified",
+        "right": "unverified",
+        "three_quarter": "unverified",
+        "detail": "unverified",
+        "scale": "unverified",
+        "motion": "unverified"
+      },
+      "status": "research_only"
+    },
+    {
+      "id": "v14-14",
+      "work": "Alien 2022",
+      "name": "Synthetic colony",
+      "sourceIds": [
+        "synth"
+      ],
+      "kind": "solicitation_family",
+      "views": {
+        "front": "unverified",
+        "rear": "unverified",
+        "left": "unverified",
+        "right": "unverified",
+        "three_quarter": "unverified",
+        "detail": "unverified",
+        "scale": "unverified",
+        "motion": "unverified"
+      },
+      "status": "research_only"
+    },
+    {
+      "id": "v14-15",
+      "work": "Alien 2022",
+      "name": "United Systems soldiers",
+      "sourceIds": [
+        "synth"
+      ],
+      "kind": "solicitation_family",
+      "views": {
+        "front": "unverified",
+        "rear": "unverified",
+        "left": "unverified",
+        "right": "unverified",
+        "three_quarter": "unverified",
+        "detail": "unverified",
+        "scale": "unverified",
+        "motion": "unverified"
+      },
+      "status": "research_only"
+    },
+    {
+      "id": "v14-16",
+      "work": "Aliens Genocide",
+      "name": "Red Queen Mother",
+      "sourceIds": [
+        "epic",
+        "neca",
+        "toyark"
+      ],
+      "kind": "comic_and_distinct_licensed_sculpt",
+      "views": {
+        "front": "unverified",
+        "rear": "unverified",
+        "left": "unverified",
+        "right": "unverified",
+        "three_quarter": "unverified",
+        "detail": "unverified",
+        "scale": "unverified",
+        "motion": "unverified"
+      },
+      "status": "research_only"
+    },
+    {
+      "id": "v14-17",
+      "work": "NECA Genocide",
+      "name": "Red Warrior",
+      "sourceIds": [
+        "warrior"
+      ],
+      "kind": "licensed_color_variant",
+      "views": {
+        "front": "unverified",
+        "rear": "unverified",
+        "left": "unverified",
+        "right": "unverified",
+        "three_quarter": "unverified",
+        "detail": "unverified",
+        "scale": "unverified",
+        "motion": "unverified"
+      },
+      "status": "research_only"
+    },
+    {
+      "id": "v14-18",
+      "work": "NECA Genocide",
+      "name": "Black Warrior",
+      "sourceIds": [
+        "warrior"
+      ],
+      "kind": "licensed_color_variant",
+      "views": {
+        "front": "unverified",
+        "rear": "unverified",
+        "left": "unverified",
+        "right": "unverified",
+        "three_quarter": "unverified",
+        "detail": "unverified",
+        "scale": "unverified",
+        "motion": "unverified"
+      },
+      "status": "research_only"
+    },
+    {
+      "id": "v14-19",
+      "work": "Aliens Genocide",
+      "name": "Daniel Grant",
+      "sourceIds": [
+        "epic"
+      ],
+      "kind": "publisher_synopsis",
+      "views": {
+        "front": "unverified",
+        "rear": "unverified",
+        "left": "unverified",
+        "right": "unverified",
+        "three_quarter": "unverified",
+        "detail": "unverified",
+        "scale": "unverified",
+        "motion": "unverified"
+      },
+      "status": "research_only"
+    },
+    {
+      "id": "v14-20",
+      "work": "Aliens Genocide",
+      "name": "Queen Mother rival",
+      "sourceIds": [
+        "epic"
+      ],
+      "kind": "publisher_synopsis",
+      "views": {
+        "front": "unverified",
+        "rear": "unverified",
+        "left": "unverified",
+        "right": "unverified",
+        "three_quarter": "unverified",
+        "detail": "unverified",
+        "scale": "unverified",
+        "motion": "unverified"
+      },
+      "status": "research_only"
+    },
+    {
+      "id": "v14-21",
+      "work": "Aliens Hive",
+      "name": "Stanislaw Mayakovsky",
+      "sourceIds": [
+        "epic"
+      ],
+      "kind": "publisher_synopsis",
+      "views": {
+        "front": "unverified",
+        "rear": "unverified",
+        "left": "unverified",
+        "right": "unverified",
+        "three_quarter": "unverified",
+        "detail": "unverified",
+        "scale": "unverified",
+        "motion": "unverified"
+      },
+      "status": "research_only"
+    },
+    {
+      "id": "v14-22",
+      "work": "Aliens Hive",
+      "name": "Gill",
+      "sourceIds": [
+        "epic"
+      ],
+      "kind": "publisher_synopsis",
+      "views": {
+        "front": "unverified",
+        "rear": "unverified",
+        "left": "unverified",
+        "right": "unverified",
+        "three_quarter": "unverified",
+        "detail": "unverified",
+        "scale": "unverified",
+        "motion": "unverified"
+      },
+      "status": "research_only"
+    },
+    {
+      "id": "v14-23",
+      "work": "Aliens Hive",
+      "name": "Cybernetic Alien",
+      "sourceIds": [
+        "epic"
+      ],
+      "kind": "publisher_synopsis",
+      "views": {
+        "front": "unverified",
+        "rear": "unverified",
+        "left": "unverified",
+        "right": "unverified",
+        "three_quarter": "unverified",
+        "detail": "unverified",
+        "scale": "unverified",
+        "motion": "unverified"
+      },
+      "status": "research_only"
+    },
+    {
+      "id": "v14-24",
+      "work": "Aliens Rogue",
+      "name": "Alien King",
+      "sourceIds": [
+        "rogue",
+        "omnibus"
+      ],
+      "kind": "secondary_issue_summary",
+      "views": {
+        "front": "unverified",
+        "rear": "unverified",
+        "left": "unverified",
+        "right": "unverified",
+        "three_quarter": "unverified",
+        "detail": "unverified",
+        "scale": "unverified",
+        "motion": "unverified"
+      },
+      "status": "research_only"
+    },
+    {
+      "id": "v14-25",
+      "work": "Aliens Rogue",
+      "name": "Professor Kleist",
+      "sourceIds": [
+        "rogue",
+        "omnibus"
+      ],
+      "kind": "secondary_issue_summary",
+      "views": {
+        "front": "unverified",
+        "rear": "unverified",
+        "left": "unverified",
+        "right": "unverified",
+        "three_quarter": "unverified",
+        "detail": "unverified",
+        "scale": "unverified",
+        "motion": "unverified"
+      },
+      "status": "research_only"
+    },
+    {
+      "id": "v14-26",
+      "work": "Aliens Rogue",
+      "name": "Kray",
+      "sourceIds": [
+        "rogue",
+        "omnibus"
+      ],
+      "kind": "secondary_issue_summary",
+      "views": {
+        "front": "unverified",
+        "rear": "unverified",
+        "left": "unverified",
+        "right": "unverified",
+        "three_quarter": "unverified",
+        "detail": "unverified",
+        "scale": "unverified",
+        "motion": "unverified"
+      },
+      "status": "research_only"
+    },
+    {
+      "id": "v14-27",
+      "work": "Aliens Rogue",
+      "name": "Palmer",
+      "sourceIds": [
+        "rogue",
+        "omnibus"
+      ],
+      "kind": "secondary_issue_summary",
+      "views": {
+        "front": "unverified",
+        "rear": "unverified",
+        "left": "unverified",
+        "right": "unverified",
+        "three_quarter": "unverified",
+        "detail": "unverified",
+        "scale": "unverified",
+        "motion": "unverified"
+      },
+      "status": "research_only"
+    },
+    {
+      "id": "v14-28",
+      "work": "Aliens Rogue",
+      "name": "Deegan",
+      "sourceIds": [
+        "rogue",
+        "omnibus"
+      ],
+      "kind": "secondary_issue_summary",
+      "views": {
+        "front": "unverified",
+        "rear": "unverified",
+        "left": "unverified",
+        "right": "unverified",
+        "three_quarter": "unverified",
+        "detail": "unverified",
+        "scale": "unverified",
+        "motion": "unverified"
+      },
+      "status": "research_only"
+    },
+    {
+      "id": "v14-29",
+      "work": "Aliens Rogue",
+      "name": "Charon base",
+      "sourceIds": [
+        "rogue",
+        "omnibus"
+      ],
+      "kind": "secondary_issue_summary",
+      "views": {
+        "front": "unverified",
+        "rear": "unverified",
+        "left": "unverified",
+        "right": "unverified",
+        "three_quarter": "unverified",
+        "detail": "unverified",
+        "scale": "unverified",
+        "motion": "unverified"
+      },
+      "status": "research_only"
+    },
+    {
+      "id": "v14-30",
+      "work": "Aliens Colonial Marines comic",
+      "name": "Experimental hybrids",
+      "sourceIds": [
+        "omnibus"
+      ],
+      "kind": "family_only",
+      "views": {
+        "front": "unverified",
+        "rear": "unverified",
+        "left": "unverified",
+        "right": "unverified",
+        "three_quarter": "unverified",
+        "detail": "unverified",
+        "scale": "unverified",
+        "motion": "unverified"
+      },
+      "status": "research_only"
+    },
+    {
+      "id": "v14-31",
+      "work": "Aliens Stronghold",
+      "name": "Synthetic Xenomorph",
+      "sourceIds": [
+        "omnibus"
+      ],
+      "kind": "publisher_synopsis",
+      "views": {
+        "front": "unverified",
+        "rear": "unverified",
+        "left": "unverified",
+        "right": "unverified",
+        "three_quarter": "unverified",
+        "detail": "unverified",
+        "scale": "unverified",
+        "motion": "unverified"
+      },
+      "status": "research_only"
+    },
+    {
+      "id": "v14-32",
+      "work": "Aliens Defiance",
+      "name": "Issue 4 cover and interior art",
+      "sourceIds": [
+        "defiance"
+      ],
+      "kind": "issue_index",
+      "views": {
+        "front": "unverified",
+        "rear": "unverified",
+        "left": "unverified",
+        "right": "unverified",
+        "three_quarter": "unverified",
+        "detail": "unverified",
+        "scale": "unverified",
+        "motion": "unverified"
+      },
+      "status": "research_only"
+    }
+  ],
+  "issues": [
+    {
+      "title": "Genocide",
+      "number": 1,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "epic"
+      ]
+    },
+    {
+      "title": "Genocide",
+      "number": 2,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "epic"
+      ]
+    },
+    {
+      "title": "Genocide",
+      "number": 3,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "epic"
+      ]
+    },
+    {
+      "title": "Genocide",
+      "number": 4,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "epic"
+      ]
+    },
+    {
+      "title": "Hive",
+      "number": 1,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "epic"
+      ]
+    },
+    {
+      "title": "Hive",
+      "number": 2,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "epic"
+      ]
+    },
+    {
+      "title": "Hive",
+      "number": 3,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "epic"
+      ]
+    },
+    {
+      "title": "Hive",
+      "number": 4,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "epic"
+      ]
+    },
+    {
+      "title": "Rogue",
+      "number": 1,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Rogue",
+      "number": 2,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Rogue",
+      "number": 3,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Rogue",
+      "number": 4,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Labyrinth",
+      "number": 1,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Labyrinth",
+      "number": 2,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Labyrinth",
+      "number": 3,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Labyrinth",
+      "number": 4,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Colonial Marines",
+      "number": 1,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Colonial Marines",
+      "number": 2,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Colonial Marines",
+      "number": 3,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Colonial Marines",
+      "number": 4,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Colonial Marines",
+      "number": 5,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Colonial Marines",
+      "number": 6,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Colonial Marines",
+      "number": 7,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Colonial Marines",
+      "number": 8,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Colonial Marines",
+      "number": 9,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Colonial Marines",
+      "number": 10,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Stronghold",
+      "number": 1,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Stronghold",
+      "number": 2,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Stronghold",
+      "number": 3,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Stronghold",
+      "number": 4,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Music of the Spears",
+      "number": 1,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Music of the Spears",
+      "number": 2,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Music of the Spears",
+      "number": 3,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Music of the Spears",
+      "number": 4,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Newt's Tale",
+      "number": 1,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "epic"
+      ]
+    },
+    {
+      "title": "Newt's Tale",
+      "number": 2,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "epic"
+      ]
+    },
+    {
+      "title": "Space Marines",
+      "number": 1,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Space Marines",
+      "number": 2,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Space Marines",
+      "number": 3,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Space Marines",
+      "number": 4,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Space Marines",
+      "number": 5,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Space Marines",
+      "number": 6,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Space Marines",
+      "number": 7,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Space Marines",
+      "number": 8,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Space Marines",
+      "number": 9,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Space Marines",
+      "number": 10,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Space Marines",
+      "number": 11,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Space Marines",
+      "number": 12,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "index",
+        "omnibus"
+      ]
+    }
+  ]
+}
