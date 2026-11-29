@@ -1,28 +1,58 @@
 {
-  "schema_version": 1,
-  "imported_at": "2026-11-29",
-  "agent_skills_imported": 27,
-  "agent_skill_files_imported": 28,
-  "project_specific_skills": [
+  "schema_version": 2,
+  "verified_at": "2026-11-29",
+  "source_repos": [
+    {
+      "repository": "darknigthmare/aliens-tantalus-frontier",
+      "source_revision": "0a8deacfe73daafa932a4b42e4ddb7c65071a65e",
+      "import_scopes": [
+        ".agents/skills/speckit-*",
+        ".claude/skills"
+      ]
+    },
+    {
+      "repository": "darknigthmare/yautja-la-longue-chasse",
+      "source_revision": "63b49bdaa840fafdef2d7b9f717f3d1170eb277b",
+      "import_scopes": [
+        ".agents/skills",
+        ".claude/skills",
+        ".claude/agents",
+        ".claude/docs",
+        ".claude/hooks",
+        ".claude/scripts",
+        ".claude/CCGS-LICENSE"
+      ]
+    }
+  ],
+  "results": {
+    "unique_agent_skill_names": 32,
+    "agent_skills_imported": 27,
+    "project_specific_skills": 5,
+    "unique_claude_skill_names": 106,
+    "claude_external_skill_names": 101,
+    "claude_project_specific_mirrors": 5,
+    "claude_skills_files_before_mirror": 214,
+    "claude_agents_files": 49,
+    "claude_docs_files": 130,
+    "claude_hooks_files": 18,
+    "claude_scripts_files": 35,
+    "github_actions_added_files": 446,
+    "source_file_collisions": 0,
+    "source_sync_action": "https://github.com/darknigthmare/Aliens-Survivor/actions/runs/46269165363",
+    "source_sync_action_conclusion": "success",
+    "metadata_validation": "passed"
+  },
+  "project_specific_skill_names": [
     "aliens-survivor-design",
     "aliens-survivor-visual-fidelity",
     "aliens-survivor-gameplay",
     "aliens-survivor-content-audit",
     "aliens-survivor-qa"
   ],
-  "sources": [
-    {
-      "repository": "darknigthmare/yautja-la-longue-chasse",
-      "revision": "63b49bdaa840fafdef2d7b9f717f3d1170eb277b",
-      "directory": ".agents/skills",
-      "imported_files": 19
-    },
-    {
-      "repository": "darknigthmare/aliens-tantalus-frontier",
-      "revision": "0a8deacfe73daafa932a4b42e4ddb7c65071a65e",
-      "directory": ".agents/skills/speckit-*",
-      "imported_files": 9
-    }
+  "license_notes": [
+    ".agents/skills/obscura/LICENSE (Apache-2.0) retained",
+    ".claude/CCGS-LICENSE (MIT) retained",
+    "External plugin adapters are references, not installed binaries"
   ],
-  "note": "All files from these source scopes were copied including the Obscura LICENSE. They are skill documents, not installations of any optional external plugin. Claude Code skills/support copy tracked separately."
+  "notes": "No executable game, verified 1:1 visual assets or permission to redistribute Alien proprietary media was produced as part of this import."
 }

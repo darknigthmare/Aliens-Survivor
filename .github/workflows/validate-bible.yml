@@ -1,0 +1,19 @@
+name: Validate Aliens Survivor bible metadata
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate bible docs, local references, IDs and planned content statuses
+        run: python3 scripts/validate_bible.py

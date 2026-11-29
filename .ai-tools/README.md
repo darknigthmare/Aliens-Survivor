@@ -1,28 +1,29 @@
-# Skills d'agents IA — portage entre dépôts
+# Skills d'agents IA — Aliens: Survivor
 
-**But** : Aliens: Survivor réutilise les méthodes de production des dépôts **Aliens: Tantalus Frontier** et **Yautja — La Longue Chasse**, sans présumer leur moteur ou leurs installations.
+## Import GitHub effectué (29/11/2026)
+- **32 skills dans .agents/skills** : 27 repris des dépôts frères et 5 créés pour Aliens: Survivor.
+- **106 skills dans .claude/skills** : 101 issus du rapprochement des dépôts frères et les 5 skills Aliens: Survivor répliqués pour Claude Code.
+- Supports importés : .claude/agents (49 fichiers), .claude/docs (130), .claude/hooks (18), .claude/scripts (35), .claude/CCGS-LICENSE (licence MIT).
+- Source : darknigthmare/aliens-tantalus-frontier et darknigthmare/yautja-la-longue-chasse, révisions dans sources.json et imported-skills-manifest.json.
 
-## Répertoires
-- `.agents/skills/` : guides compatibles avec des agents qui lisent des SKILL.md, incluant portages en provenance des dépôts frères et compétences Aliens: Survivor.
-- `.claude/skills/` : skills Claude Code **uniquement si réellement copiés et présents**.
-- `.ai-tools/sources.json` : références et révisions à lire avant mise à jour des outils externes.
-- `AGENTS.md` : règles du projet supérieures aux conventions génériques.
+**Attention** : les guides copiés ne sont pas des plugins installés. Les scripts d'origine peuvent supposer un moteur, un projet.yaml ou une configuration externe absents de ce dépôt. Les hooks sont copiés comme **sources**, mais aucun settings.json ou exécution automatique n'a été activé.
 
-## Choix d'un skill
-| Chantier | Priorité |
+## Choisir le bon skill
+| Chantier | Guides à lire |
 | --- | --- |
-| Documenter le jeu et l'adaptation Alien | aliens-survivor-design + art-bible |
-| Personnage ou créature en 8 directions | aliens-survivor-visual-fidelity + create-game-assets + spritecast si plugin installé |
-| Toutes animations et pièces séparées | aliens-survivor-visual-fidelity |
-| Boss/armes/passifs | aliens-survivor-gameplay + game-ai / game-feel |
-| Salles, portes et objectifs | level-design + aliens-survivor-gameplay |
-| QA / audit références | aliens-survivor-content-audit + asset-audit |
-| FPS/overdraw/hordes | performance-optimization |
-| Spécifications/roadmap | speckit-workflow et skills speckit-* présents |
+| Écrire la bible et tracer lore | aliens-survivor-design, art-bible, content-audit |
+| Personnages, costumes, sprites HD, 8 directions | aliens-survivor-visual-fidelity, create-game-assets, spritecast (adaptateur seulement) |
+| Armes / boss / vagues / évolutions | aliens-survivor-gameplay, team-combat, game-ai, game-feel |
+| Salles / portes / extraction | level-design, team-level |
+| Audit des manquants, sprites 1:1 | aliens-survivor-content-audit, asset-audit |
+| Tests / régression / performance | aliens-survivor-qa, team-qa, performance-optimization |
+| Spécifications et plans | speckit-*, sprint-plan, create-stories |
 
-## Portage sûr
-Les fichiers d'adaptation décrivent parfois des plugins externes, sans les fournir : SpriteCast, Sand3D, CodeGraph, Superpowers, Spec Kit, Claude Code Game Studios, Obscura, etc. Les instructions d'installation spécifiques à un autre projet et les chemins moteur doivent être vérifiés localement. Ne pas annoncer qu'un plugin ou des binaires fonctionnent sans test.
+## Reprise future
+- Lire AGENTS.md et les chapitres pertinents docs/bible/ ; la demande utilisateur et les contrats spécifiques au jeu priment.
+- Choisir **seulement** le minimum de skills, ne pas exécuter ceux d'un autre moteur sans adaptation.
+- Le script `python3 scripts/sync_shared_skills.py` est **lecture seule par défaut**. `--apply --with-support` ajoute les fichiers manquants, sans écraser les modifications locales. Il requiert git et internet.
+- Ne jamais copier médias propriétaires, clefs, secrets, caches ou exécutables externes sans permission/licence.
+- La fidélité 1:1 se démontre par audit sur références précises et par rendu en jeu, pas par une intention de prompt.
 
-**Import / synchronisation :** les scripts d'import éventuels doivent préserver les licences, les fichiers de support, la provenance et les changements locaux. Ne jamais synchroniser des clés/API, captures privées, caches, dépendances installées ou médias protégés. La simple copie de SKILL.md ne copie pas le plugin original.
-
-Les sections 01_GAMEPLAY et 07_ABILITIES décrivent les **skills dans le jeu**. Le présent dossier documente uniquement les **skills IA pour la réalisation du jeu**.
+Les « skills » de personnages **dans le jeu** sont dans docs/bible/07_ABILITIES.md.
