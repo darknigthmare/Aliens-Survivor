@@ -1,0 +1,405 @@
+{
+  "sources": [
+    {
+      "id": "dd-drone",
+      "url": "https://tomycurti.artstation.com/projects/aoqlJ0",
+      "type": "artist_model_turntable",
+      "review": "page_text_reviewed_2026-11-29",
+      "rights": "unknown"
+    },
+    {
+      "id": "dd-queen",
+      "url": "https://tomycurti.artstation.com/projects/49rKL1",
+      "type": "artist_model",
+      "review": "page_text_reviewed_2026-11-29",
+      "rights": "unknown"
+    },
+    {
+      "id": "dd-index",
+      "url": "https://tomycurti.artstation.com/",
+      "type": "artist_portfolio_index",
+      "review": "page_text_reviewed_2026-11-29",
+      "rights": "unknown"
+    },
+    {
+      "id": "dd-praetorian-motion",
+      "url": "https://www.youtube.com/watch?v=7WxjOdkhxj8",
+      "type": "artist_animation_test_not_gameplay",
+      "review": "page_text_reviewed_2026-11-29",
+      "rights": "unknown"
+    },
+    {
+      "id": "dd-titan",
+      "url": "https://sergeykritskiy.artstation.com/projects/8bPm2n",
+      "type": "final_concept_and_scale",
+      "review": "page_text_reviewed_2026-11-29",
+      "rights": "unknown"
+    },
+    {
+      "id": "dd-city",
+      "url": "https://odonne.artstation.com/projects/39avOY",
+      "type": "environment_artist_assets",
+      "review": "page_text_reviewed_2026-11-29",
+      "rights": "unknown"
+    },
+    {
+      "id": "afe-queen-vfx",
+      "url": "https://danaloud.artstation.com/projects/PePq33",
+      "type": "developer_vfx_and_cinematic",
+      "review": "page_text_reviewed_2026-11-29",
+      "rights": "unknown"
+    },
+    {
+      "id": "neca10",
+      "url": "https://www.toyark.com/2016/12/14/aliens-series-10-neca-toyark-photo-shoot-233238",
+      "type": "licensed_figure_photo_gallery",
+      "review": "page_text_reviewed_2026-11-29",
+      "rights": "unknown"
+    },
+    {
+      "id": "neca10-pack",
+      "url": "https://www.toyark.com/2016/11/12/neca-aliens-series-10-packaging-previews-230520",
+      "type": "packaging_preview",
+      "review": "page_text_reviewed_2026-11-29",
+      "rights": "unknown"
+    },
+    {
+      "id": "gorilla",
+      "url": "https://toynewsi.com/139-28059",
+      "type": "licensed_figure_photo_gallery",
+      "review": "page_text_reviewed_2026-11-29",
+      "rights": "unknown"
+    },
+    {
+      "id": "rhino",
+      "url": "https://toynewsi.com/139-35977",
+      "type": "licensed_figure_photo_gallery",
+      "review": "page_text_reviewed_2026-11-29",
+      "rights": "unknown"
+    },
+    {
+      "id": "rhino-v2",
+      "url": "https://www.toyark.com/2020/09/16/aliens-kenner-tribute-rhino-alien-variant-figure-by-neca-402111",
+      "type": "repaint_gallery",
+      "review": "page_text_reviewed_2026-11-29",
+      "rights": "unknown"
+    },
+    {
+      "id": "rhino-v2-pack",
+      "url": "https://www.toyark.com/2021/01/15/final-packaging-for-the-aliens-kenner-tribute-rhino-alien-variant-figure-by-neca-415514",
+      "type": "packaging_gallery",
+      "review": "page_text_reviewed_2026-11-29",
+      "rights": "unknown"
+    },
+    {
+      "id": "panther-cougar",
+      "url": "https://www.toyark.com/2021/08/27/aliens-kenner-tribute-panther-alien-and-night-cougar-alien-by-neca-441594",
+      "type": "licensed_figure_gallery",
+      "review": "page_text_reviewed_2026-11-29",
+      "rights": "unknown"
+    },
+    {
+      "id": "kenner-vintage",
+      "url": "https://comicon.com/2025/08/13/antons-toy-box-aliens/",
+      "type": "vintage_secondary",
+      "review": "page_text_reviewed_2026-11-29",
+      "rights": "unknown"
+    },
+    {
+      "id": "sdcc",
+      "url": "https://www.toyark.com/2019/07/17/sdcc-2019-neca-aliens-and-predators-352765",
+      "type": "event_gallery",
+      "review": "page_text_reviewed_2026-11-29",
+      "rights": "unknown"
+    }
+  ],
+  "dossiers": [
+    {
+      "id": "v08-1",
+      "work": "Dark Descent",
+      "name": "Drone",
+      "sourceIds": [
+        "dd-drone",
+        "dd-index"
+      ],
+      "verifiedViews": [],
+      "status": "pending_image_review",
+      "note": "Inspect precise images before angle certification"
+    },
+    {
+      "id": "v08-2",
+      "work": "Dark Descent",
+      "name": "Queen",
+      "sourceIds": [
+        "dd-queen",
+        "dd-index"
+      ],
+      "verifiedViews": [],
+      "status": "pending_image_review",
+      "note": "Inspect precise images before angle certification"
+    },
+    {
+      "id": "v08-3",
+      "work": "Dark Descent",
+      "name": "Praetorian",
+      "sourceIds": [
+        "dd-praetorian-motion",
+        "dd-index"
+      ],
+      "verifiedViews": [],
+      "status": "pending_image_review",
+      "note": "Inspect precise images before angle certification"
+    },
+    {
+      "id": "v08-4",
+      "work": "Dark Descent",
+      "name": "Titan",
+      "sourceIds": [
+        "dd-titan",
+        "dd-index"
+      ],
+      "verifiedViews": [],
+      "status": "pending_image_review",
+      "note": "Inspect precise images before angle certification"
+    },
+    {
+      "id": "v08-5",
+      "work": "Dark Descent",
+      "name": "Ancient Citizen",
+      "sourceIds": [
+        "dd-titan",
+        "dd-city"
+      ],
+      "verifiedViews": [],
+      "status": "pending_image_review",
+      "note": "Inspect precise images before angle certification"
+    },
+    {
+      "id": "v08-6",
+      "work": "Dark Descent",
+      "name": "Xenocity",
+      "sourceIds": [
+        "dd-city",
+        "dd-titan"
+      ],
+      "verifiedViews": [],
+      "status": "pending_image_review",
+      "note": "Inspect precise images before angle certification"
+    },
+    {
+      "id": "v08-7",
+      "work": "Dark Descent",
+      "name": "Titan ovomorph",
+      "sourceIds": [
+        "dd-index"
+      ],
+      "verifiedViews": [],
+      "status": "pending_image_review",
+      "note": "Portfolio index only; individual gallery pending"
+    },
+    {
+      "id": "v08-8",
+      "work": "Dark Descent",
+      "name": "Ovomorph",
+      "sourceIds": [
+        "dd-index"
+      ],
+      "verifiedViews": [],
+      "status": "pending_image_review",
+      "note": "Portfolio index only; individual gallery pending"
+    },
+    {
+      "id": "v08-9",
+      "work": "Dark Descent",
+      "name": "Guardian",
+      "sourceIds": [
+        "dd-index"
+      ],
+      "verifiedViews": [],
+      "status": "pending_image_review",
+      "note": "Portfolio index only; individual gallery pending"
+    },
+    {
+      "id": "v08-10",
+      "work": "Dark Descent",
+      "name": "Facehugger",
+      "sourceIds": [
+        "dd-index"
+      ],
+      "verifiedViews": [],
+      "status": "pending_image_review",
+      "note": "Portfolio index only; individual gallery pending"
+    },
+    {
+      "id": "v08-11",
+      "work": "Dark Descent",
+      "name": "Chestburster",
+      "sourceIds": [
+        "dd-index"
+      ],
+      "verifiedViews": [],
+      "status": "pending_image_review",
+      "note": "Portfolio index only; individual gallery pending"
+    },
+    {
+      "id": "v08-12",
+      "work": "Dark Descent",
+      "name": "Runner",
+      "sourceIds": [
+        "dd-index"
+      ],
+      "verifiedViews": [],
+      "status": "pending_image_review",
+      "note": "Portfolio index only; individual gallery pending"
+    },
+    {
+      "id": "v08-13",
+      "work": "Dark Descent",
+      "name": "Crusher",
+      "sourceIds": [
+        "dd-index"
+      ],
+      "verifiedViews": [],
+      "status": "pending_image_review",
+      "note": "Portfolio index only; individual gallery pending"
+    },
+    {
+      "id": "v08-14",
+      "work": "Dark Descent",
+      "name": "Warrior",
+      "sourceIds": [
+        "dd-index"
+      ],
+      "verifiedViews": [],
+      "status": "pending_image_review",
+      "note": "Portfolio index only; individual gallery pending"
+    },
+    {
+      "id": "v08-15",
+      "work": "Dark Descent",
+      "name": "Alien gate",
+      "sourceIds": [
+        "dd-index"
+      ],
+      "verifiedViews": [],
+      "status": "pending_image_review",
+      "note": "Portfolio index only; individual gallery pending"
+    },
+    {
+      "id": "v08-16",
+      "work": "Fireteam Elite Pathogen",
+      "name": "Pathogen Queen",
+      "sourceIds": [
+        "afe-queen-vfx"
+      ],
+      "verifiedViews": [],
+      "status": "pending_image_review",
+      "note": "VFX and cinematic, not standard queen"
+    },
+    {
+      "id": "v08-17",
+      "work": "NECA Series 10",
+      "name": "Gorilla Alien",
+      "sourceIds": [
+        "neca10",
+        "neca10-pack",
+        "gorilla"
+      ],
+      "verifiedViews": [],
+      "status": "pending_image_review",
+      "note": "Inspect precise images before angle certification"
+    },
+    {
+      "id": "v08-18",
+      "work": "NECA Series 10",
+      "name": "Mantis Alien",
+      "sourceIds": [
+        "neca10",
+        "neca10-pack"
+      ],
+      "verifiedViews": [],
+      "status": "pending_image_review",
+      "note": "Inspect precise images before angle certification"
+    },
+    {
+      "id": "v08-19",
+      "work": "NECA Series 10",
+      "name": "Queen Facehugger",
+      "sourceIds": [
+        "neca10",
+        "neca10-pack"
+      ],
+      "verifiedViews": [],
+      "status": "pending_image_review",
+      "note": "Inspect precise images before angle certification"
+    },
+    {
+      "id": "v08-20",
+      "work": "NECA",
+      "name": "Rhino Alien original",
+      "sourceIds": [
+        "rhino",
+        "sdcc"
+      ],
+      "verifiedViews": [],
+      "status": "pending_image_review",
+      "note": "Inspect precise images before angle certification"
+    },
+    {
+      "id": "v08-21",
+      "work": "NECA",
+      "name": "Rhino Alien V2",
+      "sourceIds": [
+        "rhino-v2",
+        "rhino-v2-pack"
+      ],
+      "verifiedViews": [],
+      "status": "pending_image_review",
+      "note": "Paint variant, not new caste"
+    },
+    {
+      "id": "v08-22",
+      "work": "NECA",
+      "name": "Panther Alien",
+      "sourceIds": [
+        "panther-cougar"
+      ],
+      "verifiedViews": [],
+      "status": "pending_image_review",
+      "note": "Inspect precise images before angle certification"
+    },
+    {
+      "id": "v08-23",
+      "work": "NECA",
+      "name": "Night Cougar Alien",
+      "sourceIds": [
+        "panther-cougar"
+      ],
+      "verifiedViews": [],
+      "status": "pending_image_review",
+      "note": "Inspect precise images before angle certification"
+    },
+    {
+      "id": "v08-24",
+      "work": "Kenner vintage",
+      "name": "Rhino Alien",
+      "sourceIds": [
+        "kenner-vintage"
+      ],
+      "verifiedViews": [],
+      "status": "pending_image_review",
+      "note": "Inspect precise images before angle certification"
+    },
+    {
+      "id": "v08-25",
+      "work": "Kenner vintage",
+      "name": "Mantis Alien",
+      "sourceIds": [
+        "kenner-vintage"
+      ],
+      "verifiedViews": [],
+      "status": "pending_image_review",
+      "note": "Inspect precise images before angle certification"
+    }
+  ]
+}
