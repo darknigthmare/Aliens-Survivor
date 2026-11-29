@@ -1,0 +1,2 @@
+# 37 — Références manquantes, passe v0.7
+Huit bioformes sans liens hérités examinées. Les galeries NECA et Toyark documentent Scorpion et Snake ; le site Survios documente le Facehugger ; le portfolio Kerti indexe les modèles Dark Descent. Les autres pistes sont textuelles uniquement. Aucun angle validé. Ne pas confondre Queen standard et mutante, ni modèles entre jeux. Le portfolio de Malte Resenberger-Loosmann ouvre une piste props Rogue Incursion. Les liens de cette passe complètent, sans écraser, les références v0.6.

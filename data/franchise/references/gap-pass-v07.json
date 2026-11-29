@@ -1,0 +1,155 @@
+{
+  "sources": [
+    {
+      "id": "neca",
+      "url": "https://store.necaonline.com/blogs/news/shipping-this-week-aliens-series-13-godzilla-1963",
+      "review": "search_result_text_reviewed",
+      "rights": "unknown"
+    },
+    {
+      "id": "toyark",
+      "url": "https://www.toyark.com/2019/02/20/aliens-series-13-kenner-tribute-assortment-by-neca-toyark-photo-shoot-337476",
+      "review": "search_result_text_reviewed",
+      "rights": "unknown"
+    },
+    {
+      "id": "fair",
+      "url": "https://www.toyark.com/2018/02/17/toy-fair-2018-gallery-neca-alien-predator-286793",
+      "review": "search_result_text_reviewed",
+      "rights": "unknown"
+    },
+    {
+      "id": "kenner",
+      "url": "https://figurinesalien.wordpress.com/2012/11/29/kenner/",
+      "review": "search_result_text_reviewed",
+      "rights": "unknown"
+    },
+    {
+      "id": "rogue",
+      "url": "https://alienrogueincursion.com/evolved/",
+      "review": "search_result_text_reviewed",
+      "rights": "unknown"
+    },
+    {
+      "id": "roguevr",
+      "url": "https://alienrogueincursion.com/vr/",
+      "review": "search_result_text_reviewed",
+      "rights": "unknown"
+    },
+    {
+      "id": "dark",
+      "url": "https://tomycurti.artstation.com/",
+      "review": "search_result_text_reviewed",
+      "rights": "unknown"
+    },
+    {
+      "id": "intel",
+      "url": "https://avp.fandom.com/wiki/Aliens%3A_Fireteam_Elite_intel_logs",
+      "review": "search_result_text_reviewed",
+      "rights": "unknown"
+    },
+    {
+      "id": "guide",
+      "url": "https://www.playstationtrophies.org/game/aliens-fireteam-elite/guide/",
+      "review": "search_result_text_reviewed",
+      "rights": "unknown"
+    },
+    {
+      "id": "props",
+      "url": "https://iammalte.artstation.com/projects/Ez1D1v",
+      "review": "search_result_text_reviewed",
+      "rights": "unknown"
+    }
+  ],
+  "records": [
+    {
+      "id": "kenner-scorpion",
+      "refs": [
+        "neca",
+        "toyark",
+        "fair",
+        "kenner"
+      ],
+      "note": "Separate vintage and modern sculpt; inspect dome spikes, stinger, limbs.",
+      "verifiedViews": [],
+      "status": "pending_image_review"
+    },
+    {
+      "id": "kenner-snake",
+      "refs": [
+        "neca",
+        "toyark",
+        "fair",
+        "kenner"
+      ],
+      "note": "Separate vintage and modern sculpt; inspect hood, jaw, tail and appendages.",
+      "verifiedViews": [],
+      "status": "pending_image_review"
+    },
+    {
+      "id": "ari-facehugger",
+      "refs": [
+        "rogue",
+        "roguevr"
+      ],
+      "note": "Same publisher, not independent; inspect underside and limbs.",
+      "verifiedViews": [],
+      "status": "pending_image_review"
+    },
+    {
+      "id": "dark-descent-praetorian",
+      "refs": [
+        "dark"
+      ],
+      "note": "Artist portfolio index; locate individual model gallery.",
+      "verifiedViews": [],
+      "status": "pending_image_review"
+    },
+    {
+      "id": "praetorian",
+      "refs": [
+        "guide"
+      ],
+      "note": "Identity lead only; Fireteam model views missing.",
+      "verifiedViews": [],
+      "status": "pending_image_review"
+    },
+    {
+      "id": "crusher",
+      "refs": [
+        "guide"
+      ],
+      "note": "Identity lead only; do not substitute Dark Descent model.",
+      "verifiedViews": [],
+      "status": "pending_image_review"
+    },
+    {
+      "id": "fireteam-queen",
+      "refs": [
+        "intel"
+      ],
+      "note": "Context only; mutant queen is not standard queen; exact visual source still missing.",
+      "verifiedViews": [],
+      "status": "pending_image_review"
+    },
+    {
+      "id": "pathogen-brute",
+      "refs": [
+        "intel",
+        "guide"
+      ],
+      "note": "Body and locomotion text leads; exact visual gallery missing.",
+      "verifiedViews": [],
+      "status": "pending_image_review"
+    }
+  ],
+  "additional": [
+    {
+      "name": "Rogue Incursion props",
+      "refs": [
+        "props"
+      ],
+      "status": "artist_portfolio_lead"
+    }
+  ]
+}
