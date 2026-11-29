@@ -13,3 +13,7 @@ Deux sas interactifs avec G (ou bouton tactile), réouverture locale, refus de f
 
 ## v0.62
 Choix d'une arme de départ parmi M41A, M56, M240 et pistolet de service. Quatre profils et recettes liés aux IDs de la bible. M240 utilise un cône de dégâts et un effet temporaire; le Spitter de l'univers étendu avertit avant un projectile autonome. Ce mélange appartient exclusivement au banc d'essai original (pas une campagne cinéma). Sauvegarde v2 avec migration v1 testée. Un seul emplacement d'arme principale; pas encore de build 6+6, de modèles finaux, de sons, de validation navigateur ni d'équilibrage.
+
+
+## v0.63
+Six profils : M41A, M56, M240, pistolet, grenades, fusée. Acquisition pendant la montée de niveau, six armes uniques simultanées et six passifs parmi sept disponibles; munitions/recharge indépendantes. Grenade projectile/zone d'explosion et fusée zone persistante. Une évolution par coffre, première arme admissible en priorité. Un seul coffre d'élite obtenu naturellement actuellement; plusieurs évolutions dans une partie ne sont donc pas encore garanties. Sauvegardes v3 avec migration v1/v2. Rendu debug, aucun sprite final, équilibrage et playtest navigateur non évalués.
