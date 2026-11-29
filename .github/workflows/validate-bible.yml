@@ -64,6 +64,8 @@ jobs:
             /tmp/production-workorders.json
             /tmp/production-workorders.csv
 
+      - name: Validate film multi-reference provenance and unverified views
+        run: python3 scripts/validate_film_multireferences.py
       - name: Setup Node for isolated simulation spike
         uses: actions/setup-node@v4
         with:

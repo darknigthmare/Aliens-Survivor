@@ -1,0 +1,6389 @@
+{
+  "schema_version": 1,
+  "version": "v0.66",
+  "scope": "7 Alien feature films plus 2 AVP feature films; no TV/games in this pass.",
+  "sources": {
+    "F79:of": "https://www.20thcenturystudios.com/movies/alien",
+    "F79:st": "https://www.avpgalaxy.net/alien-movies/alien/gallery/production-stills/",
+    "F79:bt": "https://www.avpgalaxy.net/alien-movies/alien/gallery/behind-the-scenes/",
+    "F79:museum": "https://www.academymuseum.org/collection/alien-headpiece",
+    "F79:kane": "https://propstore.com/the-prop-store-collection/alien/kanes-spacesuit/",
+    "F79:pdf": "https://content.propstore.com/brochure/psbrochure.pdf",
+    "F86:of": "https://www.20thcenturystudios.com/movies/aliens",
+    "F86:st": "https://www.avpgalaxy.net/alien-movies/aliens/gallery/production-stills/",
+    "F86:bt": "https://www.avpgalaxy.net/alien-movies/aliens/gallery/behind-the-scenes/",
+    "F86:queen": "https://www.stanwinstonschool.com/blog/aliens-alien-queen-full-size-puppet",
+    "F86:drone": "https://www.stanwinstonschool.com/blog/aliens-movie-the-making-of-a-xenomorph-drone",
+    "F86:chest": "https://www.stanwinstonschool.com/blog/aliens-chestburster-mechanism-behind-the-scenes",
+    "F86:arms": "https://propstore.com/product/aliens-1986/9-pair-of-full-size-alien-queen-arms/",
+    "F86:rifle": "https://propstore.com/product/aliens-1986/m41a-pulse-rifle/",
+    "F86:light": "https://propstore.com/product/aliens-1986/lot-10-lightweight-m-41a-pulse-rifle/",
+    "F86:smart": "https://propstore.com/product/aliens-1986/lot-9-m56-smartgun/",
+    "F86:pdf": "https://content.propstore.com/brochure/psbrochure.pdf",
+    "F92:of": "https://www.20thcenturystudios.com/movies/alien-3",
+    "F92:st": "https://www.avpgalaxy.net/alien-movies/alien-3/gallery/production-stills/",
+    "F92:bt": "https://www.avpgalaxy.net/alien-movies/alien-3/gallery/behind-the-scenes/",
+    "F92:gal": "https://www.avpgalaxy.net/alien-movies/alien-3/gallery/",
+    "F92:animal": "https://www.americanhumane.org/production/alien-3/",
+    "F97:of": "https://www.20thcenturystudios.com/movies/alien-resurrection",
+    "F97:st": "https://www.avpgalaxy.net/alien-movies/alien-resurrection/gallery/production-stills/",
+    "F97:co": "https://www.avpgalaxy.net/alien-movies/alien-resurrection/gallery/concept-art/",
+    "F97:gal": "https://www.avpgalaxy.net/alien-movies/alien-resurrection/gallery/",
+    "P12:of": "https://www.20thcenturystudios.com/movies/prometheus",
+    "P12:bt": "https://www.avpgalaxy.net/alien-movies/prometheus/gallery/behind-the-scenes/",
+    "P12:co": "https://www.avpgalaxy.net/alien-movies/prometheus/gallery/concept-art/",
+    "P12:helmet": "https://propstore.com/product/prometheus-2012/engineers-helmet/",
+    "P12:hammer": "https://www.zbrushcentral.com/t/hammerpede-from-prometheus/310565",
+    "C17:of": "https://www.20thcenturystudios.com/movies/alien-covenant",
+    "C17:bt": "https://www.avpgalaxy.net/alien-movies/alien-covenant/gallery/behind-the-scenes/",
+    "C17:gal": "https://www.avpgalaxy.net/alien-movies/alien-covenant/gallery/",
+    "C17:mpc": "https://www.mpcvfx.com/en/filmography/alien-covenant/",
+    "C17:odd": "https://vfxblog.com/2017/06/09/practical-creature-effects-alien-covenant/",
+    "C17:artist": "https://andrei_szasz.artstation.com/projects/nGnN4",
+    "C17:supervisor": "https://www.artofvfx.com/alien-covenant-ferran-domenech-vfx-supervisor-mpc/",
+    "C17:huante": "https://bloody-disgusting.com/news/3438444/tons-alien-covenant-concept-art-nightmarish-early-neomorph-design/",
+    "F24:of": "https://www.20thcenturystudios.com/movies/alien-romulus",
+    "F24:bt": "https://www.avpgalaxy.net/alien-movies/alien-romulus/gallery/behind/",
+    "F24:st": "https://www.avpgalaxy.net/alien-movies/alien-romulus/gallery/stills/",
+    "F24:gal": "https://www.avpgalaxy.net/alien-movies/alien-romulus/gallery/",
+    "F24:w": "https://www.wetaworkshop.com/projects/alien-romulus",
+    "F24:ilm": "https://www.ilm.com/art-department/alien-romulus-concept-art/",
+    "F24:vfx": "https://www.ilm.com/vfx/alien-romulus/",
+    "F24:legacy": "https://www.laweekly.com/building-nightmares-shane-mahan-gives-a-behind-the-scenes-dive-into-the-special-effects-of-alien-romulus/",
+    "AVP04:of": "https://www.20thcenturystudios.com/movies/alien-vs-predator",
+    "AVP04:bt": "https://www.avpgalaxy.net/avp-movies/avp-movie/gallery/behind/",
+    "AVP04:st": "https://www.avpgalaxy.net/avp-movies/avp-movie/gallery/production-stills/",
+    "AVP04:gal": "https://www.avpgalaxy.net/avp-movies/avp-movie/gallery/",
+    "AVP04:scar": "https://propstore.com/product/avp-alien-vs-predator-2004/scar-predator-ian-whyte-creature-costume/",
+    "AVP04:props": "https://propstore.com/movie/avp-alien-vs-predator-2004/",
+    "AVPR07:of": "https://www.20thcenturystudios.com/movies/aliens-vs-predator-requiem",
+    "AVPR07:bt": "https://www.avpgalaxy.net/avp-movies/avp-requiem/gallery/behind-the-scenes/",
+    "AVPR07:st": "https://www.avpgalaxy.net/avp-movies/avp-requiem/gallery/production-stills/",
+    "AVPR07:co": "https://www.avpgalaxy.net/avp-movies/avp-requiem/gallery/concept-art/",
+    "AVPR07:gal": "https://www.avpgalaxy.net/avp-movies/avp-requiem/gallery/"
+  },
+  "sourceMetadata": {
+    "F79:of": {
+      "kind": "studio_metadata",
+      "host": "20thcenturystudios.com"
+    },
+    "F79:st": {
+      "kind": "film_gallery",
+      "host": "avpgalaxy.net"
+    },
+    "F79:bt": {
+      "kind": "film_gallery",
+      "host": "avpgalaxy.net"
+    },
+    "F79:museum": {
+      "kind": "specific_source",
+      "host": "academymuseum.org"
+    },
+    "F79:kane": {
+      "kind": "specific_source",
+      "host": "propstore.com"
+    },
+    "F79:pdf": {
+      "kind": "photo_brochure",
+      "host": "content.propstore.com"
+    },
+    "F86:of": {
+      "kind": "studio_metadata",
+      "host": "20thcenturystudios.com"
+    },
+    "F86:st": {
+      "kind": "film_gallery",
+      "host": "avpgalaxy.net"
+    },
+    "F86:bt": {
+      "kind": "film_gallery",
+      "host": "avpgalaxy.net"
+    },
+    "F86:queen": {
+      "kind": "specific_source",
+      "host": "stanwinstonschool.com"
+    },
+    "F86:drone": {
+      "kind": "specific_source",
+      "host": "stanwinstonschool.com"
+    },
+    "F86:chest": {
+      "kind": "specific_source",
+      "host": "stanwinstonschool.com"
+    },
+    "F86:arms": {
+      "kind": "specific_source",
+      "host": "propstore.com"
+    },
+    "F86:rifle": {
+      "kind": "specific_source",
+      "host": "propstore.com"
+    },
+    "F86:light": {
+      "kind": "specific_source",
+      "host": "propstore.com"
+    },
+    "F86:smart": {
+      "kind": "specific_source",
+      "host": "propstore.com"
+    },
+    "F86:pdf": {
+      "kind": "photo_brochure",
+      "host": "content.propstore.com"
+    },
+    "F92:of": {
+      "kind": "studio_metadata",
+      "host": "20thcenturystudios.com"
+    },
+    "F92:st": {
+      "kind": "film_gallery",
+      "host": "avpgalaxy.net"
+    },
+    "F92:bt": {
+      "kind": "film_gallery",
+      "host": "avpgalaxy.net"
+    },
+    "F92:gal": {
+      "kind": "film_gallery",
+      "host": "avpgalaxy.net"
+    },
+    "F92:animal": {
+      "kind": "specific_source",
+      "host": "americanhumane.org"
+    },
+    "F97:of": {
+      "kind": "studio_metadata",
+      "host": "20thcenturystudios.com"
+    },
+    "F97:st": {
+      "kind": "film_gallery",
+      "host": "avpgalaxy.net"
+    },
+    "F97:co": {
+      "kind": "film_gallery",
+      "host": "avpgalaxy.net"
+    },
+    "F97:gal": {
+      "kind": "film_gallery",
+      "host": "avpgalaxy.net"
+    },
+    "P12:of": {
+      "kind": "studio_metadata",
+      "host": "20thcenturystudios.com"
+    },
+    "P12:bt": {
+      "kind": "film_gallery",
+      "host": "avpgalaxy.net"
+    },
+    "P12:co": {
+      "kind": "film_gallery",
+      "host": "avpgalaxy.net"
+    },
+    "P12:helmet": {
+      "kind": "specific_source",
+      "host": "propstore.com"
+    },
+    "P12:hammer": {
+      "kind": "specific_source",
+      "host": "zbrushcentral.com"
+    },
+    "C17:of": {
+      "kind": "studio_metadata",
+      "host": "20thcenturystudios.com"
+    },
+    "C17:bt": {
+      "kind": "film_gallery",
+      "host": "avpgalaxy.net"
+    },
+    "C17:gal": {
+      "kind": "film_gallery",
+      "host": "avpgalaxy.net"
+    },
+    "C17:mpc": {
+      "kind": "specific_source",
+      "host": "mpcvfx.com"
+    },
+    "C17:odd": {
+      "kind": "specific_source",
+      "host": "vfxblog.com"
+    },
+    "C17:artist": {
+      "kind": "specific_source",
+      "host": "andrei_szasz.artstation.com"
+    },
+    "C17:supervisor": {
+      "kind": "specific_source",
+      "host": "artofvfx.com"
+    },
+    "C17:huante": {
+      "kind": "specific_source",
+      "host": "bloody-disgusting.com"
+    },
+    "F24:of": {
+      "kind": "studio_metadata",
+      "host": "20thcenturystudios.com"
+    },
+    "F24:bt": {
+      "kind": "film_gallery",
+      "host": "avpgalaxy.net"
+    },
+    "F24:st": {
+      "kind": "film_gallery",
+      "host": "avpgalaxy.net"
+    },
+    "F24:gal": {
+      "kind": "film_gallery",
+      "host": "avpgalaxy.net"
+    },
+    "F24:w": {
+      "kind": "specific_source",
+      "host": "wetaworkshop.com"
+    },
+    "F24:ilm": {
+      "kind": "specific_source",
+      "host": "ilm.com"
+    },
+    "F24:vfx": {
+      "kind": "specific_source",
+      "host": "ilm.com"
+    },
+    "F24:legacy": {
+      "kind": "specific_source",
+      "host": "laweekly.com"
+    },
+    "AVP04:of": {
+      "kind": "studio_metadata",
+      "host": "20thcenturystudios.com"
+    },
+    "AVP04:bt": {
+      "kind": "film_gallery",
+      "host": "avpgalaxy.net"
+    },
+    "AVP04:st": {
+      "kind": "film_gallery",
+      "host": "avpgalaxy.net"
+    },
+    "AVP04:gal": {
+      "kind": "film_gallery",
+      "host": "avpgalaxy.net"
+    },
+    "AVP04:scar": {
+      "kind": "specific_source",
+      "host": "propstore.com"
+    },
+    "AVP04:props": {
+      "kind": "specific_source",
+      "host": "propstore.com"
+    },
+    "AVPR07:of": {
+      "kind": "studio_metadata",
+      "host": "20thcenturystudios.com"
+    },
+    "AVPR07:bt": {
+      "kind": "film_gallery",
+      "host": "avpgalaxy.net"
+    },
+    "AVPR07:st": {
+      "kind": "film_gallery",
+      "host": "avpgalaxy.net"
+    },
+    "AVPR07:co": {
+      "kind": "film_gallery",
+      "host": "avpgalaxy.net"
+    },
+    "AVPR07:gal": {
+      "kind": "film_gallery",
+      "host": "avpgalaxy.net"
+    }
+  },
+  "films": [
+    {
+      "code": "F79",
+      "title": "Alien",
+      "year": 1979,
+      "officialSourceId": "F79:of",
+      "records": 14,
+      "verifiedViews": 0
+    },
+    {
+      "code": "F86",
+      "title": "Aliens",
+      "year": 1986,
+      "officialSourceId": "F86:of",
+      "records": 18,
+      "verifiedViews": 0
+    },
+    {
+      "code": "F92",
+      "title": "Alien 3",
+      "year": 1992,
+      "officialSourceId": "F92:of",
+      "records": 13,
+      "verifiedViews": 0
+    },
+    {
+      "code": "F97",
+      "title": "Alien Resurrection",
+      "year": 1997,
+      "officialSourceId": "F97:of",
+      "records": 13,
+      "verifiedViews": 0
+    },
+    {
+      "code": "P12",
+      "title": "Prometheus",
+      "year": 2012,
+      "officialSourceId": "P12:of",
+      "records": 14,
+      "verifiedViews": 0
+    },
+    {
+      "code": "C17",
+      "title": "Alien: Covenant",
+      "year": 2017,
+      "officialSourceId": "C17:of",
+      "records": 15,
+      "verifiedViews": 0
+    },
+    {
+      "code": "F24",
+      "title": "Alien: Romulus",
+      "year": 2024,
+      "officialSourceId": "F24:of",
+      "records": 17,
+      "verifiedViews": 0
+    },
+    {
+      "code": "AVP04",
+      "title": "AVP: Alien vs. Predator",
+      "year": 2004,
+      "officialSourceId": "AVP04:of",
+      "records": 12,
+      "verifiedViews": 0
+    },
+    {
+      "code": "AVPR07",
+      "title": "Aliens vs. Predator: Requiem",
+      "year": 2007,
+      "officialSourceId": "AVPR07:of",
+      "records": 13,
+      "verifiedViews": 0
+    }
+  ],
+  "records": [
+    {
+      "id": "v66-f79-001",
+      "name": "Big Chap 1979 — adulte",
+      "kind": "creature",
+      "work": "Alien",
+      "continuity": "F79",
+      "releaseYear": 1979,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F79:st",
+        "F79:bt",
+        "F79:museum"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F79:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F79:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F79:museum",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "partial_thumbnail_or_pdf_visual_observed",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [
+        {
+          "sourceId": "F79:museum",
+          "method": "image_query_thumbnail",
+          "angle": "head_oblique",
+          "notes": "Atelier Giger : détail latéral de tête et mâchoires, corps non visible.",
+          "inspectedDate": "2026-11-29",
+          "certified": false,
+          "productionAllowed": false
+        }
+      ],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f79-002",
+      "name": "Big Chap — tête de plateau",
+      "kind": "creature",
+      "work": "Alien",
+      "continuity": "F79",
+      "releaseYear": 1979,
+      "variantStatus": "production_mechanism",
+      "sourceIds": [
+        "F79:museum",
+        "F79:bt",
+        "F79:st"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F79:museum",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F79:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F79:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Production mechanism, not a separate biological caste.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f79-003",
+      "name": "Facehugger de Kane",
+      "kind": "creature",
+      "work": "Alien",
+      "continuity": "F79",
+      "releaseYear": 1979,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F79:st",
+        "F79:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F79:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F79:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f79-004",
+      "name": "Chestburster 1979",
+      "kind": "creature",
+      "work": "Alien",
+      "continuity": "F79",
+      "releaseYear": 1979,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F79:st",
+        "F79:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F79:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F79:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f79-005",
+      "name": "Ovomorphe original",
+      "kind": "creature",
+      "work": "Alien",
+      "continuity": "F79",
+      "releaseYear": 1979,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F79:st",
+        "F79:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F79:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F79:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f79-006",
+      "name": "Space Jockey original",
+      "kind": "creature",
+      "work": "Alien",
+      "continuity": "F79",
+      "releaseYear": 1979,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F79:st",
+        "F79:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F79:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F79:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f79-007",
+      "name": "Ripley — uniforme Nostromo",
+      "kind": "character",
+      "work": "Alien",
+      "continuity": "F79",
+      "releaseYear": 1979,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F79:st",
+        "F79:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F79:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F79:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "side",
+        "back",
+        "costume_layer",
+        "equipment",
+        "pose"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f79-008",
+      "name": "Kane — scaphandre EVA",
+      "kind": "costume",
+      "work": "Alien",
+      "continuity": "F79",
+      "releaseYear": 1979,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F79:st",
+        "F79:kane"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F79:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F79:kane",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "attachments",
+        "material",
+        "scale"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f79-009",
+      "name": "Dallas et Lambert — scaphandres EVA",
+      "kind": "costume",
+      "work": "Alien",
+      "continuity": "F79",
+      "releaseYear": 1979,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F79:st",
+        "F79:kane",
+        "F79:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F79:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F79:kane",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F79:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "attachments",
+        "material",
+        "scale"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f79-010",
+      "name": "Ash — androïde et tête endommagée",
+      "kind": "character",
+      "work": "Alien",
+      "continuity": "F79",
+      "releaseYear": 1979,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F79:st",
+        "F79:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F79:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F79:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "side",
+        "back",
+        "costume_layer",
+        "equipment",
+        "pose"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f79-011",
+      "name": "Nostromo — maquette de tournage",
+      "kind": "vehicle",
+      "work": "Alien",
+      "continuity": "F79",
+      "releaseYear": 1979,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F79:st",
+        "F79:bt",
+        "F79:pdf"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F79:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F79:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F79:pdf",
+          "documentScope": "photo_brochure",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "partial_thumbnail_or_pdf_visual_observed",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "front",
+        "rear",
+        "left",
+        "right",
+        "top",
+        "underside",
+        "interior",
+        "doors"
+      ],
+      "verifiedViews": [],
+      "observedViews": [
+        {
+          "sourceId": "F79:pdf",
+          "method": "pdf_screenshot",
+          "angle": "end_on_unknown_fore_aft",
+          "notes": "Propstore page imprimée 18 : axe longitudinal, orientation exacte non confirmée.",
+          "inspectedDate": "2026-11-29",
+          "certified": false,
+          "productionAllowed": false,
+          "printedPage": 18,
+          "pdfIndex": 17
+        },
+        {
+          "sourceId": "F79:pdf",
+          "method": "pdf_screenshot",
+          "angle": "three_quarter_high",
+          "notes": "Propstore page imprimée 19 : maquette en légère plongée, socle et panneaux visibles.",
+          "inspectedDate": "2026-11-29",
+          "certified": false,
+          "productionAllowed": false,
+          "printedPage": 19,
+          "pdfIndex": 18
+        }
+      ],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f79-012",
+      "name": "Narcissus — navette",
+      "kind": "vehicle",
+      "work": "Alien",
+      "continuity": "F79",
+      "releaseYear": 1979,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F79:st",
+        "F79:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F79:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F79:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "front",
+        "rear",
+        "left",
+        "right",
+        "top",
+        "underside",
+        "interior",
+        "doors"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f79-013",
+      "name": "Derelict, salle des œufs et couloirs",
+      "kind": "environment",
+      "work": "Alien",
+      "continuity": "F79",
+      "releaseYear": 1979,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F79:st",
+        "F79:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F79:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F79:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "master",
+        "reverse",
+        "floorplan",
+        "doors",
+        "corridors",
+        "props",
+        "lighting"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f79-014",
+      "name": "Cocon humain supprimé — piste",
+      "kind": "concept",
+      "work": "Alien",
+      "continuity": "F79",
+      "releaseYear": 1979,
+      "variantStatus": "deleted_scene_candidate",
+      "sourceIds": [
+        "F79:st",
+        "F79:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F79:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F79:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "draft_and_author",
+        "version",
+        "multiview_if_available",
+        "compare_finished",
+        "proof_cut_if_claimed"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f86-001",
+      "name": "Reine LV-426 — silhouette",
+      "kind": "creature",
+      "work": "Aliens",
+      "continuity": "F86",
+      "releaseYear": 1986,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F86:st",
+        "F86:queen",
+        "F86:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F86:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F86:queen",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F86:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "partial_thumbnail_or_pdf_visual_observed",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [
+        {
+          "sourceId": "F86:queen",
+          "method": "image_query_thumbnail",
+          "angle": "head_profile",
+          "notes": "Atelier Stan Winston : tête profil, membre technique, pas turnaround.",
+          "inspectedDate": "2026-11-29",
+          "certified": false,
+          "productionAllowed": false
+        }
+      ],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f86-002",
+      "name": "Reine — deux têtes de plateau",
+      "kind": "creature",
+      "work": "Aliens",
+      "continuity": "F86",
+      "releaseYear": 1986,
+      "variantStatus": "production_mechanism",
+      "sourceIds": [
+        "F86:queen",
+        "F86:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F86:queen",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F86:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Production mechanism, not a separate biological caste.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f86-003",
+      "name": "Reine — bras animés détachés",
+      "kind": "prop",
+      "work": "Aliens",
+      "continuity": "F86",
+      "releaseYear": 1986,
+      "variantStatus": "production_mechanism",
+      "sourceIds": [
+        "F86:arms",
+        "F86:queen"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F86:arms",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F86:queen",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "front",
+        "rear",
+        "sides",
+        "top",
+        "underside",
+        "functional_states",
+        "scale"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Production mechanism, not a separate biological caste.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f86-004",
+      "name": "Warrior 1986 — costume et marionnette",
+      "kind": "creature",
+      "work": "Aliens",
+      "continuity": "F86",
+      "releaseYear": 1986,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F86:drone",
+        "F86:st",
+        "F86:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F86:drone",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F86:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F86:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f86-005",
+      "name": "Chestburster avec petits bras",
+      "kind": "creature",
+      "work": "Aliens",
+      "continuity": "F86",
+      "releaseYear": 1986,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F86:chest",
+        "F86:st"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F86:chest",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F86:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f86-006",
+      "name": "Facehugger 1986",
+      "kind": "creature",
+      "work": "Aliens",
+      "continuity": "F86",
+      "releaseYear": 1986,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F86:chest",
+        "F86:st",
+        "F86:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F86:chest",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F86:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F86:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f86-007",
+      "name": "Ovomorphes et résine de la ruche",
+      "kind": "environment",
+      "work": "Aliens",
+      "continuity": "F86",
+      "releaseYear": 1986,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F86:st",
+        "F86:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F86:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F86:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "master",
+        "reverse",
+        "floorplan",
+        "doors",
+        "corridors",
+        "props",
+        "lighting"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f86-008",
+      "name": "Ripley — tenue de combat",
+      "kind": "character",
+      "work": "Aliens",
+      "continuity": "F86",
+      "releaseYear": 1986,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F86:st",
+        "F86:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F86:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F86:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "side",
+        "back",
+        "costume_layer",
+        "equipment",
+        "pose"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f86-009",
+      "name": "Hicks — Marine colonial",
+      "kind": "character",
+      "work": "Aliens",
+      "continuity": "F86",
+      "releaseYear": 1986,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F86:st",
+        "F86:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F86:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F86:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "side",
+        "back",
+        "costume_layer",
+        "equipment",
+        "pose"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f86-010",
+      "name": "Vasquez/Drake — harnais Smartgun",
+      "kind": "costume",
+      "work": "Aliens",
+      "continuity": "F86",
+      "releaseYear": 1986,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F86:st",
+        "F86:smart"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F86:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F86:smart",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "attachments",
+        "material",
+        "scale"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f86-011",
+      "name": "Bishop — état intact et blessé",
+      "kind": "character",
+      "work": "Aliens",
+      "continuity": "F86",
+      "releaseYear": 1986,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F86:st",
+        "F86:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F86:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F86:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "side",
+        "back",
+        "costume_layer",
+        "equipment",
+        "pose"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f86-012",
+      "name": "Newt — tenue et refuge",
+      "kind": "character",
+      "work": "Aliens",
+      "continuity": "F86",
+      "releaseYear": 1986,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F86:st",
+        "F86:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F86:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F86:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "side",
+        "back",
+        "costume_layer",
+        "equipment",
+        "pose"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f86-013",
+      "name": "M41A Pulse Rifle — héros et léger",
+      "kind": "weapon",
+      "work": "Aliens",
+      "continuity": "F86",
+      "releaseYear": 1986,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F86:rifle",
+        "F86:light",
+        "F86:pdf",
+        "F86:st"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F86:rifle",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F86:light",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F86:pdf",
+          "documentScope": "photo_brochure",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F86:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "partial_thumbnail_or_pdf_visual_observed",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "top",
+        "under",
+        "magazine",
+        "hands"
+      ],
+      "verifiedViews": [],
+      "observedViews": [
+        {
+          "sourceId": "F86:pdf",
+          "method": "pdf_screenshot",
+          "angle": "side_A",
+          "notes": "Propstore p.20 : vue de profil orientée bouche gauche.",
+          "inspectedDate": "2026-11-29",
+          "certified": false,
+          "productionAllowed": false,
+          "printedPage": 20,
+          "pdfIndex": 19
+        },
+        {
+          "sourceId": "F86:pdf",
+          "method": "pdf_screenshot",
+          "angle": "muzzle_oblique",
+          "notes": "Propstore p.20 : cadrage frontal oblique de la bouche.",
+          "inspectedDate": "2026-11-29",
+          "certified": false,
+          "productionAllowed": false,
+          "printedPage": 20,
+          "pdfIndex": 19
+        },
+        {
+          "sourceId": "F86:pdf",
+          "method": "pdf_screenshot",
+          "angle": "side_B",
+          "notes": "Propstore p.20 : photographie de profil en orientation inverse, sens réel des côtés non prouvé.",
+          "inspectedDate": "2026-11-29",
+          "certified": false,
+          "productionAllowed": false,
+          "printedPage": 20,
+          "pdfIndex": 19
+        }
+      ],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f86-014",
+      "name": "M56 Smartgun — détails et marquages",
+      "kind": "weapon",
+      "work": "Aliens",
+      "continuity": "F86",
+      "releaseYear": 1986,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F86:smart",
+        "F86:st"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F86:smart",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F86:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "top",
+        "under",
+        "magazine",
+        "hands"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f86-015",
+      "name": "Motion Tracker — corps et écran",
+      "kind": "prop",
+      "work": "Aliens",
+      "continuity": "F86",
+      "releaseYear": 1986,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F86:st",
+        "F86:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F86:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F86:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "front",
+        "rear",
+        "sides",
+        "top",
+        "underside",
+        "functional_states",
+        "scale"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f86-016",
+      "name": "Power Loader — bras et pinces",
+      "kind": "vehicle",
+      "work": "Aliens",
+      "continuity": "F86",
+      "releaseYear": 1986,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F86:st",
+        "F86:bt",
+        "F86:queen"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F86:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F86:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F86:queen",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "front",
+        "rear",
+        "left",
+        "right",
+        "top",
+        "underside",
+        "interior",
+        "doors"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f86-017",
+      "name": "Dropship UD-4L et APC — séparer",
+      "kind": "vehicle",
+      "work": "Aliens",
+      "continuity": "F86",
+      "releaseYear": 1986,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F86:st",
+        "F86:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F86:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F86:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "front",
+        "rear",
+        "left",
+        "right",
+        "top",
+        "underside",
+        "interior",
+        "doors"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f86-018",
+      "name": "Hadley's Hope, Sulaco et Hive — séparer",
+      "kind": "environment",
+      "work": "Aliens",
+      "continuity": "F86",
+      "releaseYear": 1986,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F86:st",
+        "F86:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F86:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F86:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "master",
+        "reverse",
+        "floorplan",
+        "doors",
+        "corridors",
+        "props",
+        "lighting"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f92-001",
+      "name": "Runner — silhouette adulte",
+      "kind": "creature",
+      "work": "Alien 3",
+      "continuity": "F92",
+      "releaseYear": 1992,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F92:st",
+        "F92:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F92:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F92:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "partial_thumbnail_or_pdf_visual_observed",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [
+        {
+          "sourceId": "F92:bt",
+          "method": "image_query_thumbnail",
+          "angle": "puppet_side",
+          "notes": "Maquette pratique claire en atelier; palette finale non inférée.",
+          "inspectedDate": "2026-11-29",
+          "certified": false,
+          "productionAllowed": false
+        }
+      ],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f92-002",
+      "name": "Runner — maquette 1/3 de tournage",
+      "kind": "creature",
+      "work": "Alien 3",
+      "continuity": "F92",
+      "releaseYear": 1992,
+      "variantStatus": "production_mechanism",
+      "sourceIds": [
+        "F92:bt",
+        "F92:st"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F92:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F92:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Production mechanism, not a separate biological caste.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f92-003",
+      "name": "Naissance depuis chien — version cinéma",
+      "kind": "creature",
+      "work": "Alien 3",
+      "continuity": "F92",
+      "releaseYear": 1992,
+      "variantStatus": "film_release_variant",
+      "sourceIds": [
+        "F92:st",
+        "F92:bt",
+        "F92:animal"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F92:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F92:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F92:animal",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f92-004",
+      "name": "Naissance depuis bœuf — Assembly Cut",
+      "kind": "creature",
+      "work": "Alien 3",
+      "continuity": "F92",
+      "releaseYear": 1992,
+      "variantStatus": "film_release_variant",
+      "sourceIds": [
+        "F92:bt",
+        "F92:gal"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F92:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F92:gal",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f92-005",
+      "name": "Super Facehugger — accessoires et montage",
+      "kind": "creature",
+      "work": "Alien 3",
+      "continuity": "F92",
+      "releaseYear": 1992,
+      "variantStatus": "concept_or_deleted_candidate",
+      "sourceIds": [
+        "F92:bt",
+        "F92:st"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F92:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F92:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f92-006",
+      "name": "Bambi-burster — modèle miniature",
+      "kind": "creature",
+      "work": "Alien 3",
+      "continuity": "F92",
+      "releaseYear": 1992,
+      "variantStatus": "production_mechanism",
+      "sourceIds": [
+        "F92:bt",
+        "F92:gal"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F92:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F92:gal",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Production mechanism, not a separate biological caste.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f92-007",
+      "name": "Queen Chestburster de Ripley",
+      "kind": "creature",
+      "work": "Alien 3",
+      "continuity": "F92",
+      "releaseYear": 1992,
+      "variantStatus": "release_specific_scene",
+      "sourceIds": [
+        "F92:bt",
+        "F92:st"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F92:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F92:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f92-008",
+      "name": "Ripley — tête rasée et combinaison",
+      "kind": "character",
+      "work": "Alien 3",
+      "continuity": "F92",
+      "releaseYear": 1992,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F92:st",
+        "F92:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F92:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F92:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "side",
+        "back",
+        "costume_layer",
+        "equipment",
+        "pose"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f92-009",
+      "name": "Bishop endommagé / Bishop II — différencier",
+      "kind": "character",
+      "work": "Alien 3",
+      "continuity": "F92",
+      "releaseYear": 1992,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F92:st",
+        "F92:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F92:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F92:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "side",
+        "back",
+        "costume_layer",
+        "equipment",
+        "pose"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f92-010",
+      "name": "Dillon, Clemens, Golic, détenus — éclater",
+      "kind": "character",
+      "work": "Alien 3",
+      "continuity": "F92",
+      "releaseYear": 1992,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F92:st",
+        "F92:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F92:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F92:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "side",
+        "back",
+        "costume_layer",
+        "equipment",
+        "pose"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f92-011",
+      "name": "EEV et épave",
+      "kind": "vehicle",
+      "work": "Alien 3",
+      "continuity": "F92",
+      "releaseYear": 1992,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F92:bt",
+        "F92:st"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F92:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F92:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "front",
+        "rear",
+        "left",
+        "right",
+        "top",
+        "underside",
+        "interior",
+        "doors"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f92-012",
+      "name": "Fiorina 161 — tunnels, infirmerie, leadworks",
+      "kind": "environment",
+      "work": "Alien 3",
+      "continuity": "F92",
+      "releaseYear": 1992,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F92:st",
+        "F92:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F92:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F92:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "master",
+        "reverse",
+        "floorplan",
+        "doors",
+        "corridors",
+        "props",
+        "lighting"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f92-013",
+      "name": "Planète en bois de Vincent Ward — annulé",
+      "kind": "concept",
+      "work": "Alien 3",
+      "continuity": "F92",
+      "releaseYear": 1992,
+      "variantStatus": "unmade_iteration",
+      "sourceIds": [
+        "F92:gal",
+        "F92:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F92:gal",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F92:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "draft_and_author",
+        "version",
+        "multiview_if_available",
+        "compare_finished",
+        "proof_cut_if_claimed"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Concept separated from final on-screen design; cuts need dated proof.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f97-001",
+      "name": "Ripley 8 — clone",
+      "kind": "character",
+      "work": "Alien Resurrection",
+      "continuity": "F97",
+      "releaseYear": 1997,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F97:st",
+        "F97:of"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F97:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F97:of",
+          "documentScope": "studio_metadata",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "side",
+        "back",
+        "costume_layer",
+        "equipment",
+        "pose"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f97-002",
+      "name": "Call — synthétique",
+      "kind": "character",
+      "work": "Alien Resurrection",
+      "continuity": "F97",
+      "releaseYear": 1997,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F97:st",
+        "F97:of"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F97:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F97:of",
+          "documentScope": "studio_metadata",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "side",
+        "back",
+        "costume_layer",
+        "equipment",
+        "pose"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f97-003",
+      "name": "Johner et Christie — éclater",
+      "kind": "character",
+      "work": "Alien Resurrection",
+      "continuity": "F97",
+      "releaseYear": 1997,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F97:st",
+        "F97:gal"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F97:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F97:gal",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "side",
+        "back",
+        "costume_layer",
+        "equipment",
+        "pose"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f97-004",
+      "name": "Vriess et fauteuil roulant",
+      "kind": "character",
+      "work": "Alien Resurrection",
+      "continuity": "F97",
+      "releaseYear": 1997,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F97:st",
+        "F97:co"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F97:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F97:co",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "side",
+        "back",
+        "costume_layer",
+        "equipment",
+        "pose"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f97-005",
+      "name": "Elgyn et Hillard — éclater",
+      "kind": "character",
+      "work": "Alien Resurrection",
+      "continuity": "F97",
+      "releaseYear": 1997,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F97:st",
+        "F97:gal"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F97:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F97:gal",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "side",
+        "back",
+        "costume_layer",
+        "equipment",
+        "pose"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f97-006",
+      "name": "Gediman, Wren, Perez — éclater",
+      "kind": "character",
+      "work": "Alien Resurrection",
+      "continuity": "F97",
+      "releaseYear": 1997,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F97:st",
+        "F97:of"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F97:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F97:of",
+          "documentScope": "studio_metadata",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "side",
+        "back",
+        "costume_layer",
+        "equipment",
+        "pose"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f97-007",
+      "name": "Newborn — apparence filmée",
+      "kind": "creature",
+      "work": "Alien Resurrection",
+      "continuity": "F97",
+      "releaseYear": 1997,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F97:st",
+        "F97:co"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F97:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F97:co",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f97-008",
+      "name": "Newborn — concepts Chris Halls",
+      "kind": "concept",
+      "work": "Alien Resurrection",
+      "continuity": "F97",
+      "releaseYear": 1997,
+      "variantStatus": "concept_study",
+      "sourceIds": [
+        "F97:co",
+        "F97:st"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F97:co",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F97:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "draft_and_author",
+        "version",
+        "multiview_if_available",
+        "compare_finished",
+        "proof_cut_if_claimed"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Concept separated from final on-screen design; cuts need dated proof.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f97-009",
+      "name": "Reine d'Auriga",
+      "kind": "creature",
+      "work": "Alien Resurrection",
+      "continuity": "F97",
+      "releaseYear": 1997,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F97:st",
+        "F97:co"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F97:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F97:co",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f97-010",
+      "name": "Xénomorphes nageurs",
+      "kind": "creature",
+      "work": "Alien Resurrection",
+      "continuity": "F97",
+      "releaseYear": 1997,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F97:st",
+        "F97:co"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F97:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F97:co",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f97-011",
+      "name": "Chambres des clones de Ripley",
+      "kind": "environment",
+      "work": "Alien Resurrection",
+      "continuity": "F97",
+      "releaseYear": 1997,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F97:st",
+        "F97:co"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F97:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F97:co",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "master",
+        "reverse",
+        "floorplan",
+        "doors",
+        "corridors",
+        "props",
+        "lighting"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f97-012",
+      "name": "USM Auriga — laboratoire et zone submergée",
+      "kind": "environment",
+      "work": "Alien Resurrection",
+      "continuity": "F97",
+      "releaseYear": 1997,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F97:st",
+        "F97:gal"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F97:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F97:gal",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "master",
+        "reverse",
+        "floorplan",
+        "doors",
+        "corridors",
+        "props",
+        "lighting"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f97-013",
+      "name": "Betty — vaisseau et cabine",
+      "kind": "vehicle",
+      "work": "Alien Resurrection",
+      "continuity": "F97",
+      "releaseYear": 1997,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F97:st",
+        "F97:co"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F97:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F97:co",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "front",
+        "rear",
+        "left",
+        "right",
+        "top",
+        "underside",
+        "interior",
+        "doors"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-p12-001",
+      "name": "Ingénieur vivant — tête et corps",
+      "kind": "creature",
+      "work": "Prometheus",
+      "continuity": "P12",
+      "releaseYear": 2012,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "P12:bt",
+        "P12:co"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "P12:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "P12:co",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-p12-002",
+      "name": "Ingénieur — casque et armure biomécanique",
+      "kind": "costume",
+      "work": "Prometheus",
+      "continuity": "P12",
+      "releaseYear": 2012,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "P12:helmet",
+        "P12:bt",
+        "P12:co"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "P12:helmet",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "P12:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "P12:co",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "attachments",
+        "material",
+        "scale"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-p12-003",
+      "name": "Elder Engineer — études de production",
+      "kind": "concept",
+      "work": "Prometheus",
+      "continuity": "P12",
+      "releaseYear": 2012,
+      "variantStatus": "concept_study",
+      "sourceIds": [
+        "P12:bt",
+        "P12:co"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "P12:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "P12:co",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "draft_and_author",
+        "version",
+        "multiview_if_available",
+        "compare_finished",
+        "proof_cut_if_claimed"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Concept separated from final on-screen design; cuts need dated proof.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-p12-004",
+      "name": "Elizabeth Shaw — scaphandre et médicale",
+      "kind": "character",
+      "work": "Prometheus",
+      "continuity": "P12",
+      "releaseYear": 2012,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "P12:bt",
+        "P12:co"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "P12:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "P12:co",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "side",
+        "back",
+        "costume_layer",
+        "equipment",
+        "pose"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-p12-005",
+      "name": "David 8 — uniforme et dégâts",
+      "kind": "character",
+      "work": "Prometheus",
+      "continuity": "P12",
+      "releaseYear": 2012,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "P12:bt",
+        "P12:of"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "P12:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "P12:of",
+          "documentScope": "studio_metadata",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "side",
+        "back",
+        "costume_layer",
+        "equipment",
+        "pose"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-p12-006",
+      "name": "Fifield infecté — maquillage et CGI",
+      "kind": "creature",
+      "work": "Prometheus",
+      "continuity": "P12",
+      "releaseYear": 2012,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "P12:bt",
+        "P12:co"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "P12:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "P12:co",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-p12-007",
+      "name": "Hammerpede — tête déployée",
+      "kind": "creature",
+      "work": "Prometheus",
+      "continuity": "P12",
+      "releaseYear": 2012,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "P12:bt",
+        "P12:hammer",
+        "P12:co"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "P12:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "P12:hammer",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "P12:co",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "partial_thumbnail_or_pdf_visual_observed",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [
+        {
+          "sourceId": "P12:hammer",
+          "method": "image_query_thumbnail",
+          "angle": "sculpt_turnaround_partial",
+          "notes": "Sculpt non texturé multi-angle; statut auteur à authentifier.",
+          "inspectedDate": "2026-11-29",
+          "certified": false,
+          "productionAllowed": false
+        }
+      ],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-p12-008",
+      "name": "Trilobite — formes de croissance",
+      "kind": "creature",
+      "work": "Prometheus",
+      "continuity": "P12",
+      "releaseYear": 2012,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "P12:bt",
+        "P12:co"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "P12:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "P12:co",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-p12-009",
+      "name": "Deacon — naissance finale",
+      "kind": "creature",
+      "work": "Prometheus",
+      "continuity": "P12",
+      "releaseYear": 2012,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "P12:bt",
+        "P12:co"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "P12:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "P12:co",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-p12-010",
+      "name": "Urnes de pathogen — fermées et ouvertes",
+      "kind": "prop",
+      "work": "Prometheus",
+      "continuity": "P12",
+      "releaseYear": 2012,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "P12:bt",
+        "P12:co"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "P12:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "P12:co",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "front",
+        "rear",
+        "sides",
+        "top",
+        "underside",
+        "functional_states",
+        "scale"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-p12-011",
+      "name": "Juggernaut — navire Ingénieur",
+      "kind": "vehicle",
+      "work": "Prometheus",
+      "continuity": "P12",
+      "releaseYear": 2012,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "P12:bt",
+        "P12:co"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "P12:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "P12:co",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "front",
+        "rear",
+        "left",
+        "right",
+        "top",
+        "underside",
+        "interior",
+        "doors"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-p12-012",
+      "name": "USCSS Prometheus — vaisseau",
+      "kind": "vehicle",
+      "work": "Prometheus",
+      "continuity": "P12",
+      "releaseYear": 2012,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "P12:bt",
+        "P12:co"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "P12:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "P12:co",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "front",
+        "rear",
+        "left",
+        "right",
+        "top",
+        "underside",
+        "interior",
+        "doors"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-p12-013",
+      "name": "Rover et ATV — deux engins à vérifier",
+      "kind": "vehicle",
+      "work": "Prometheus",
+      "continuity": "P12",
+      "releaseYear": 2012,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "P12:bt",
+        "P12:co"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "P12:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "P12:co",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "front",
+        "rear",
+        "left",
+        "right",
+        "top",
+        "underside",
+        "interior",
+        "doors"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-p12-014",
+      "name": "Med-Pod et salle de pilotage Ingénieur",
+      "kind": "environment",
+      "work": "Prometheus",
+      "continuity": "P12",
+      "releaseYear": 2012,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "P12:bt",
+        "P12:co"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "P12:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "P12:co",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "master",
+        "reverse",
+        "floorplan",
+        "doors",
+        "corridors",
+        "props",
+        "lighting"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-c17-001",
+      "name": "Néomorphe bébé — première phase",
+      "kind": "creature",
+      "work": "Alien: Covenant",
+      "continuity": "C17",
+      "releaseYear": 2017,
+      "variantStatus": "life_stage",
+      "sourceIds": [
+        "C17:mpc",
+        "C17:odd",
+        "C17:artist",
+        "C17:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "C17:mpc",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "C17:odd",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "C17:artist",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "C17:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Development phase, not a distinct species.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-c17-002",
+      "name": "Néomorphe toddler — deuxième phase",
+      "kind": "creature",
+      "work": "Alien: Covenant",
+      "continuity": "C17",
+      "releaseYear": 2017,
+      "variantStatus": "life_stage",
+      "sourceIds": [
+        "C17:mpc",
+        "C17:artist",
+        "C17:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "C17:mpc",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "C17:artist",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "C17:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Development phase, not a distinct species.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-c17-003",
+      "name": "Néomorphe adolescent — troisième phase",
+      "kind": "creature",
+      "work": "Alien: Covenant",
+      "continuity": "C17",
+      "releaseYear": 2017,
+      "variantStatus": "life_stage",
+      "sourceIds": [
+        "C17:mpc",
+        "C17:odd",
+        "C17:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "C17:mpc",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "C17:odd",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "C17:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Development phase, not a distinct species.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-c17-004",
+      "name": "Néomorphe adulte — quatrième phase",
+      "kind": "creature",
+      "work": "Alien: Covenant",
+      "continuity": "C17",
+      "releaseYear": 2017,
+      "variantStatus": "life_stage",
+      "sourceIds": [
+        "C17:mpc",
+        "C17:odd",
+        "C17:supervisor",
+        "C17:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "C17:mpc",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "C17:odd",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "C17:supervisor",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "C17:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Development phase, not a distinct species.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-c17-005",
+      "name": "Xénomorphe Covenant — proportions CGI",
+      "kind": "creature",
+      "work": "Alien: Covenant",
+      "continuity": "C17",
+      "releaseYear": 2017,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "C17:mpc",
+        "C17:odd",
+        "C17:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "C17:mpc",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "C17:odd",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "C17:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-c17-006",
+      "name": "Facehugger Covenant — doigts et queue",
+      "kind": "creature",
+      "work": "Alien: Covenant",
+      "continuity": "C17",
+      "releaseYear": 2017,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "C17:odd",
+        "C17:bt",
+        "C17:of"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "C17:odd",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "C17:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "C17:of",
+          "documentScope": "studio_metadata",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-c17-007",
+      "name": "Ovomorphe Covenant — états",
+      "kind": "prop",
+      "work": "Alien: Covenant",
+      "continuity": "C17",
+      "releaseYear": 2017,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "C17:odd",
+        "C17:bt",
+        "C17:of"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "C17:odd",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "C17:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "C17:of",
+          "documentScope": "studio_metadata",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "front",
+        "rear",
+        "sides",
+        "top",
+        "underside",
+        "functional_states",
+        "scale"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-c17-008",
+      "name": "Chestburster Covenant — tige/manipulation",
+      "kind": "creature",
+      "work": "Alien: Covenant",
+      "continuity": "C17",
+      "releaseYear": 2017,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "C17:odd",
+        "C17:bt",
+        "C17:mpc"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "C17:odd",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "C17:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "C17:mpc",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-c17-009",
+      "name": "Backburster et Mouthburster — effets distincts",
+      "kind": "fx",
+      "work": "Alien: Covenant",
+      "continuity": "C17",
+      "releaseYear": 2017,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "C17:odd",
+        "C17:bt",
+        "C17:mpc"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "C17:odd",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "C17:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "C17:mpc",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "before",
+        "middle",
+        "after",
+        "separate_elements",
+        "scale"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-c17-010",
+      "name": "David et Walter — identités distinctes",
+      "kind": "character",
+      "work": "Alien: Covenant",
+      "continuity": "C17",
+      "releaseYear": 2017,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "C17:bt",
+        "C17:of",
+        "C17:mpc"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "C17:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "C17:of",
+          "documentScope": "studio_metadata",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "C17:mpc",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "side",
+        "back",
+        "costume_layer",
+        "equipment",
+        "pose"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-c17-011",
+      "name": "Daniels et Tennessee — tenues et armes",
+      "kind": "character",
+      "work": "Alien: Covenant",
+      "continuity": "C17",
+      "releaseYear": 2017,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "C17:bt",
+        "C17:of"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "C17:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "C17:of",
+          "documentScope": "studio_metadata",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "side",
+        "back",
+        "costume_layer",
+        "equipment",
+        "pose"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-c17-012",
+      "name": "Covenant et lander — séparer",
+      "kind": "vehicle",
+      "work": "Alien: Covenant",
+      "continuity": "C17",
+      "releaseYear": 2017,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "C17:bt",
+        "C17:mpc",
+        "C17:of"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "C17:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "C17:mpc",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "C17:of",
+          "documentScope": "studio_metadata",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "front",
+        "rear",
+        "left",
+        "right",
+        "top",
+        "underside",
+        "interior",
+        "doors"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-c17-013",
+      "name": "Place Ingénieur — avant/après pathogen",
+      "kind": "environment",
+      "work": "Alien: Covenant",
+      "continuity": "C17",
+      "releaseYear": 2017,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "C17:bt",
+        "C17:mpc"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "C17:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "C17:mpc",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "master",
+        "reverse",
+        "floorplan",
+        "doors",
+        "corridors",
+        "props",
+        "lighting"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-c17-014",
+      "name": "Expériences de David — hybride/props",
+      "kind": "concept",
+      "work": "Alien: Covenant",
+      "continuity": "C17",
+      "releaseYear": 2017,
+      "variantStatus": "concept_or_prop",
+      "sourceIds": [
+        "C17:odd",
+        "C17:bt",
+        "C17:huante"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "C17:odd",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "C17:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "C17:huante",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "draft_and_author",
+        "version",
+        "multiview_if_available",
+        "compare_finished",
+        "proof_cut_if_claimed"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-c17-015",
+      "name": "Abomination — concept alternatif Huante",
+      "kind": "concept",
+      "work": "Alien: Covenant",
+      "continuity": "C17",
+      "releaseYear": 2017,
+      "variantStatus": "reported_unmade",
+      "sourceIds": [
+        "C17:huante",
+        "C17:gal"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "C17:huante",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "C17:gal",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "draft_and_author",
+        "version",
+        "multiview_if_available",
+        "compare_finished",
+        "proof_cut_if_claimed"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Concept separated from final on-screen design; cuts need dated proof.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f24-001",
+      "name": "Scorched Xenomorph — silhouette marquée",
+      "kind": "creature",
+      "work": "Alien: Romulus",
+      "continuity": "F24",
+      "releaseYear": 2024,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F24:bt",
+        "F24:st",
+        "F24:legacy"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F24:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F24:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F24:legacy",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "partial_thumbnail_or_pdf_visual_observed",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [
+        {
+          "sourceId": "F24:legacy",
+          "method": "image_query_thumbnail",
+          "angle": "head_closeup_profile",
+          "notes": "Photo Legacy Effects : tête et mâchoire; corps complet non présenté.",
+          "inspectedDate": "2026-11-29",
+          "certified": false,
+          "productionAllowed": false
+        }
+      ],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f24-002",
+      "name": "Big Chap — corps récupéré de Romulus",
+      "kind": "creature",
+      "work": "Alien: Romulus",
+      "continuity": "F24",
+      "releaseYear": 2024,
+      "variantStatus": "film_specific_prop",
+      "sourceIds": [
+        "F24:bt",
+        "F24:ilm",
+        "F24:st"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F24:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F24:ilm",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F24:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f24-003",
+      "name": "Facehugger Romulus — morphologie écran",
+      "kind": "creature",
+      "work": "Alien: Romulus",
+      "continuity": "F24",
+      "releaseYear": 2024,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F24:w",
+        "F24:bt",
+        "F24:st"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F24:w",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F24:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F24:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f24-004",
+      "name": "Facehugger courant télécommandé",
+      "kind": "creature",
+      "work": "Alien: Romulus",
+      "continuity": "F24",
+      "releaseYear": 2024,
+      "variantStatus": "production_mechanism",
+      "sourceIds": [
+        "F24:w",
+        "F24:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F24:w",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F24:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Production mechanism, not a separate biological caste.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f24-005",
+      "name": "Facehugger attaquant — tige et ressort",
+      "kind": "creature",
+      "work": "Alien: Romulus",
+      "continuity": "F24",
+      "releaseYear": 2024,
+      "variantStatus": "production_mechanism",
+      "sourceIds": [
+        "F24:w",
+        "F24:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F24:w",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F24:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Production mechanism, not a separate biological caste.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f24-006",
+      "name": "Facehugger attaché — sac respiration",
+      "kind": "creature",
+      "work": "Alien: Romulus",
+      "continuity": "F24",
+      "releaseYear": 2024,
+      "variantStatus": "production_mechanism",
+      "sourceIds": [
+        "F24:w",
+        "F24:st"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F24:w",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F24:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Production mechanism, not a separate biological caste.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f24-007",
+      "name": "Facehugger dégradé / rotten",
+      "kind": "creature",
+      "work": "Alien: Romulus",
+      "continuity": "F24",
+      "releaseYear": 2024,
+      "variantStatus": "prop_state",
+      "sourceIds": [
+        "F24:w",
+        "F24:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F24:w",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F24:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f24-008",
+      "name": "Facehugger nageur — dispositif sous eau",
+      "kind": "creature",
+      "work": "Alien: Romulus",
+      "continuity": "F24",
+      "releaseYear": 2024,
+      "variantStatus": "production_mechanism",
+      "sourceIds": [
+        "F24:w",
+        "F24:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F24:w",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F24:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Production mechanism, not a separate biological caste.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f24-009",
+      "name": "Offspring — visage, profil, dos",
+      "kind": "creature",
+      "work": "Alien: Romulus",
+      "continuity": "F24",
+      "releaseYear": 2024,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F24:bt",
+        "F24:gal"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F24:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F24:gal",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f24-010",
+      "name": "Rain Carradine — tenue et arme",
+      "kind": "character",
+      "work": "Alien: Romulus",
+      "continuity": "F24",
+      "releaseYear": 2024,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F24:st",
+        "F24:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F24:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F24:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "side",
+        "back",
+        "costume_layer",
+        "equipment",
+        "pose"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f24-011",
+      "name": "Andy — synthétique et variations de dommages",
+      "kind": "character",
+      "work": "Alien: Romulus",
+      "continuity": "F24",
+      "releaseYear": 2024,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F24:st",
+        "F24:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F24:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F24:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "side",
+        "back",
+        "costume_layer",
+        "equipment",
+        "pose"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f24-012",
+      "name": "Kay, Tyler, Navarro, Bjorn — éclater",
+      "kind": "character",
+      "work": "Alien: Romulus",
+      "continuity": "F24",
+      "releaseYear": 2024,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F24:st",
+        "F24:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F24:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F24:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "side",
+        "back",
+        "costume_layer",
+        "equipment",
+        "pose"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f24-013",
+      "name": "F44AA Pulse Rifle — props Wētā",
+      "kind": "weapon",
+      "work": "Alien: Romulus",
+      "continuity": "F24",
+      "releaseYear": 2024,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F24:w",
+        "F24:st"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F24:w",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F24:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "top",
+        "under",
+        "magazine",
+        "hands"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f24-014",
+      "name": "Corbelan — navette",
+      "kind": "vehicle",
+      "work": "Alien: Romulus",
+      "continuity": "F24",
+      "releaseYear": 2024,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F24:ilm",
+        "F24:st"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F24:ilm",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F24:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "front",
+        "rear",
+        "left",
+        "right",
+        "top",
+        "underside",
+        "interior",
+        "doors"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f24-015",
+      "name": "Station Renaissance — Romulus/Remus",
+      "kind": "environment",
+      "work": "Alien: Romulus",
+      "continuity": "F24",
+      "releaseYear": 2024,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F24:ilm",
+        "F24:st",
+        "F24:vfx"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F24:ilm",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F24:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F24:vfx",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "master",
+        "reverse",
+        "floorplan",
+        "doors",
+        "corridors",
+        "props",
+        "lighting"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f24-016",
+      "name": "Cocon et résine de métamorphose",
+      "kind": "environment",
+      "work": "Alien: Romulus",
+      "continuity": "F24",
+      "releaseYear": 2024,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F24:ilm",
+        "F24:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F24:ilm",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F24:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "master",
+        "reverse",
+        "floorplan",
+        "doors",
+        "corridors",
+        "props",
+        "lighting"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-f24-017",
+      "name": "Jackson's Star — colonie",
+      "kind": "environment",
+      "work": "Alien: Romulus",
+      "continuity": "F24",
+      "releaseYear": 2024,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "F24:ilm",
+        "F24:st"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "F24:ilm",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "F24:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "master",
+        "reverse",
+        "floorplan",
+        "doors",
+        "corridors",
+        "props",
+        "lighting"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-avp04-001",
+      "name": "Scar Predator — masque enlevé et costume",
+      "kind": "character",
+      "work": "AVP: Alien vs. Predator",
+      "continuity": "AVP04",
+      "releaseYear": 2004,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "AVP04:scar",
+        "AVP04:st",
+        "AVP04:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "AVP04:scar",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "AVP04:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "AVP04:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "partial_thumbnail_or_pdf_visual_observed",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "side",
+        "back",
+        "costume_layer",
+        "equipment",
+        "pose"
+      ],
+      "verifiedViews": [],
+      "observedViews": [
+        {
+          "sourceId": "AVP04:scar",
+          "method": "image_query_thumbnail",
+          "angle": "front_full_suit_unmasked",
+          "notes": "Costume d'exposition face/3-4 avec tête sans masque.",
+          "inspectedDate": "2026-11-29",
+          "certified": false,
+          "productionAllowed": false
+        }
+      ],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-avp04-002",
+      "name": "Scar — biomask et plasma-caster",
+      "kind": "weapon",
+      "work": "AVP: Alien vs. Predator",
+      "continuity": "AVP04",
+      "releaseYear": 2004,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "AVP04:bt",
+        "AVP04:st",
+        "AVP04:scar"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "AVP04:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "AVP04:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "AVP04:scar",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "top",
+        "under",
+        "magazine",
+        "hands"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-avp04-003",
+      "name": "Celtic Predator — armure et masque",
+      "kind": "character",
+      "work": "AVP: Alien vs. Predator",
+      "continuity": "AVP04",
+      "releaseYear": 2004,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "AVP04:bt",
+        "AVP04:st",
+        "AVP04:props"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "AVP04:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "AVP04:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "AVP04:props",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "side",
+        "back",
+        "costume_layer",
+        "equipment",
+        "pose"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-avp04-004",
+      "name": "Chopper Predator — casque et cuirasse",
+      "kind": "character",
+      "work": "AVP: Alien vs. Predator",
+      "continuity": "AVP04",
+      "releaseYear": 2004,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "AVP04:bt",
+        "AVP04:st",
+        "AVP04:props"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "AVP04:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "AVP04:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "AVP04:props",
+          "documentScope": "specific_source",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "side",
+        "back",
+        "costume_layer",
+        "equipment",
+        "pose"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-avp04-005",
+      "name": "Grid Alien — blessure du filet",
+      "kind": "creature",
+      "work": "AVP: Alien vs. Predator",
+      "continuity": "AVP04",
+      "releaseYear": 2004,
+      "variantStatus": "film_character_variant",
+      "sourceIds": [
+        "AVP04:st",
+        "AVP04:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "AVP04:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "AVP04:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-avp04-006",
+      "name": "Xénomorphe Warrior AVP04",
+      "kind": "creature",
+      "work": "AVP: Alien vs. Predator",
+      "continuity": "AVP04",
+      "releaseYear": 2004,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "AVP04:st",
+        "AVP04:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "AVP04:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "AVP04:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-avp04-007",
+      "name": "Reine de la pyramide AVP04",
+      "kind": "creature",
+      "work": "AVP: Alien vs. Predator",
+      "continuity": "AVP04",
+      "releaseYear": 2004,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "AVP04:st",
+        "AVP04:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "AVP04:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "AVP04:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-avp04-008",
+      "name": "Facehugger AVP04",
+      "kind": "creature",
+      "work": "AVP: Alien vs. Predator",
+      "continuity": "AVP04",
+      "releaseYear": 2004,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "AVP04:st",
+        "AVP04:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "AVP04:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "AVP04:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-avp04-009",
+      "name": "Lex Woods — tenue d'exploratrice",
+      "kind": "character",
+      "work": "AVP: Alien vs. Predator",
+      "continuity": "AVP04",
+      "releaseYear": 2004,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "AVP04:st",
+        "AVP04:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "AVP04:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "AVP04:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "side",
+        "back",
+        "costume_layer",
+        "equipment",
+        "pose"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-avp04-010",
+      "name": "Charles Bishop Weyland — équipe",
+      "kind": "character",
+      "work": "AVP: Alien vs. Predator",
+      "continuity": "AVP04",
+      "releaseYear": 2004,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "AVP04:st",
+        "AVP04:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "AVP04:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "AVP04:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "side",
+        "back",
+        "costume_layer",
+        "equipment",
+        "pose"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-avp04-011",
+      "name": "Pyramide antarctique — mécanismes",
+      "kind": "environment",
+      "work": "AVP: Alien vs. Predator",
+      "continuity": "AVP04",
+      "releaseYear": 2004,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "AVP04:st",
+        "AVP04:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "AVP04:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "AVP04:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "master",
+        "reverse",
+        "floorplan",
+        "doors",
+        "corridors",
+        "props",
+        "lighting"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-avp04-012",
+      "name": "Icebreaker et navire Predator — séparer",
+      "kind": "vehicle",
+      "work": "AVP: Alien vs. Predator",
+      "continuity": "AVP04",
+      "releaseYear": 2004,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "AVP04:bt",
+        "AVP04:st"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "AVP04:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "AVP04:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "front",
+        "rear",
+        "left",
+        "right",
+        "top",
+        "underside",
+        "interior",
+        "doors"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-avpr07-001",
+      "name": "Wolf Predator — costume et peau",
+      "kind": "character",
+      "work": "Aliens vs. Predator: Requiem",
+      "continuity": "AVPR07",
+      "releaseYear": 2007,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "AVPR07:bt",
+        "AVPR07:st"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "AVPR07:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "AVPR07:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "side",
+        "back",
+        "costume_layer",
+        "equipment",
+        "pose"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-avpr07-002",
+      "name": "Wolf — casque de combat",
+      "kind": "prop",
+      "work": "Aliens vs. Predator: Requiem",
+      "continuity": "AVPR07",
+      "releaseYear": 2007,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "AVPR07:bt",
+        "AVPR07:co"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "AVPR07:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "AVPR07:co",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "front",
+        "rear",
+        "sides",
+        "top",
+        "underside",
+        "functional_states",
+        "scale"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-avpr07-003",
+      "name": "Wolf — fouet, mines et blasters",
+      "kind": "weapon",
+      "work": "Aliens vs. Predator: Requiem",
+      "continuity": "AVPR07",
+      "releaseYear": 2007,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "AVPR07:bt",
+        "AVPR07:co",
+        "AVPR07:st"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "AVPR07:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "AVPR07:co",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "AVPR07:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "top",
+        "under",
+        "magazine",
+        "hands"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-avpr07-004",
+      "name": "Predalien — apparence finale",
+      "kind": "creature",
+      "work": "Aliens vs. Predator: Requiem",
+      "continuity": "AVPR07",
+      "releaseYear": 2007,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "AVPR07:bt",
+        "AVPR07:st"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "AVPR07:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "AVPR07:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-avpr07-005",
+      "name": "Predalien — concepts Broom et Farzad",
+      "kind": "concept",
+      "work": "Aliens vs. Predator: Requiem",
+      "continuity": "AVPR07",
+      "releaseYear": 2007,
+      "variantStatus": "concept_study",
+      "sourceIds": [
+        "AVPR07:co",
+        "AVPR07:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "AVPR07:co",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "AVPR07:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "draft_and_author",
+        "version",
+        "multiview_if_available",
+        "compare_finished",
+        "proof_cut_if_claimed"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Concept separated from final on-screen design; cuts need dated proof.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-avpr07-006",
+      "name": "Xénomorphe 2007 — tête et costume",
+      "kind": "creature",
+      "work": "Aliens vs. Predator: Requiem",
+      "continuity": "AVPR07",
+      "releaseYear": 2007,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "AVPR07:bt",
+        "AVPR07:st"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "AVPR07:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "AVPR07:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-avpr07-007",
+      "name": "Facehugger et Chestburster — séparer",
+      "kind": "creature",
+      "work": "Aliens vs. Predator: Requiem",
+      "continuity": "AVPR07",
+      "releaseYear": 2007,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "AVPR07:bt",
+        "AVPR07:st"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "AVPR07:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "AVPR07:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "profiles_left_right",
+        "back",
+        "three_quarters",
+        "head_and_jaw",
+        "limbs_and_tail",
+        "motion_cycle"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-avpr07-008",
+      "name": "Scout Ship — plan et effets",
+      "kind": "vehicle",
+      "work": "Aliens vs. Predator: Requiem",
+      "continuity": "AVPR07",
+      "releaseYear": 2007,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "AVPR07:bt",
+        "AVPR07:co"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "AVPR07:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "AVPR07:co",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "front",
+        "rear",
+        "left",
+        "right",
+        "top",
+        "underside",
+        "interior",
+        "doors"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-avpr07-009",
+      "name": "Planète Predator — plans courts",
+      "kind": "environment",
+      "work": "Aliens vs. Predator: Requiem",
+      "continuity": "AVPR07",
+      "releaseYear": 2007,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "AVPR07:st",
+        "AVPR07:co"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "AVPR07:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "AVPR07:co",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "master",
+        "reverse",
+        "floorplan",
+        "doors",
+        "corridors",
+        "props",
+        "lighting"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-avpr07-010",
+      "name": "Égouts, eaux et hive de Gunnison",
+      "kind": "environment",
+      "work": "Aliens vs. Predator: Requiem",
+      "continuity": "AVPR07",
+      "releaseYear": 2007,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "AVPR07:st",
+        "AVPR07:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "AVPR07:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "AVPR07:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "master",
+        "reverse",
+        "floorplan",
+        "doors",
+        "corridors",
+        "props",
+        "lighting"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-avpr07-011",
+      "name": "Hôpital de Gunnison — maternité",
+      "kind": "environment",
+      "work": "Aliens vs. Predator: Requiem",
+      "continuity": "AVPR07",
+      "releaseYear": 2007,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "AVPR07:st",
+        "AVPR07:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "AVPR07:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "AVPR07:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "master",
+        "reverse",
+        "floorplan",
+        "doors",
+        "corridors",
+        "props",
+        "lighting"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-avpr07-012",
+      "name": "Cleaner Case / fioles Wolf",
+      "kind": "prop",
+      "work": "Aliens vs. Predator: Requiem",
+      "continuity": "AVPR07",
+      "releaseYear": 2007,
+      "variantStatus": "concept_study",
+      "sourceIds": [
+        "AVPR07:co",
+        "AVPR07:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "AVPR07:co",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "AVPR07:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "front",
+        "rear",
+        "sides",
+        "top",
+        "underside",
+        "functional_states",
+        "scale"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Concept separated from final on-screen design; cuts need dated proof.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    },
+    {
+      "id": "v66-avpr07-013",
+      "name": "Kelly et Molly — survivantes",
+      "kind": "character",
+      "work": "Aliens vs. Predator: Requiem",
+      "continuity": "AVPR07",
+      "releaseYear": 2007,
+      "variantStatus": "screen",
+      "sourceIds": [
+        "AVPR07:st",
+        "AVPR07:bt"
+      ],
+      "sourceLeads": [
+        {
+          "sourceId": "AVPR07:st",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        },
+        {
+          "sourceId": "AVPR07:bt",
+          "documentScope": "film_gallery",
+          "exactFrameChecked": false
+        }
+      ],
+      "evidenceStatus": "pages_identified",
+      "visualStatus": "needs_asset_specific_multi_view_comparison",
+      "requiredViews": [
+        "face",
+        "side",
+        "back",
+        "costume_layer",
+        "equipment",
+        "pose"
+      ],
+      "verifiedViews": [],
+      "observedViews": [],
+      "variantNotes": "Compare screen-still appearance, model and alternate versions before sprite approval.",
+      "assetMatch": "unresolved",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "missing",
+      "animationStatus": "missing"
+    }
+  ],
+  "review": {
+    "asOf": "2026-11-29",
+    "dossiers": 129,
+    "perFilm": {
+      "F79": 14,
+      "F86": 18,
+      "F92": 13,
+      "F97": 13,
+      "P12": 14,
+      "C17": 15,
+      "F24": 17,
+      "AVP04": 12,
+      "AVPR07": 13
+    },
+    "sourcePages": 58,
+    "hostCount": 16,
+    "partialVisualObservations": 11,
+    "verifiedViews": 0,
+    "finalSprites": 0,
+    "rightsCleared": 0,
+    "independentReferenceWarnings": "Two gallery pages from one host are not independent evidence. Source leads do not mean exact item/angle inspected."
+  },
+  "QA": {
+    "sourcePageIsNotFrame": true,
+    "needScreenToPropMatching": true,
+    "needMultipleAngles": true,
+    "requireSourceIndependenceWhenPossible": true,
+    "cutVsConcept": "Do not conflate unused design with verified removed scene.",
+    "puppetVsCaste": "Do not create additional creatures for different practical rigs.",
+    "canonicalVersusCrossover": "Keep each franchise and AVP-film continuity separate.",
+    "noThirdPartyFilesCopied": true
+  }
+}
