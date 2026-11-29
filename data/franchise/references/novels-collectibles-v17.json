@@ -1,0 +1,668 @@
+{
+  "sources": {
+    "titan": "https://titanbooks.com/71675-the-complete-alien-collection-symphony-of-death-the-cold-forge-prototype-into-charybdis/",
+    "catalog": "https://titanbooks.com/catalog/?series=alien",
+    "charybdis": "https://titanbooks.com/70386-alien-into-charybdis/",
+    "tieins": "https://titanbooks.com/blog/alien-titles/",
+    "cold": "https://www.avpcentral.com/alien-the-cold-forge",
+    "novels": "https://www.avpcentral.com/alien-merchandise",
+    "hiya": "https://www.figurerealm.com/actionfigure?action=seriesitemlist&figures=alienshiyatoys&id=187",
+    "hiya2": "https://avp.fandom.com/wiki/Aliens_%28Hiya_Toys%29",
+    "retail": "https://www.kowkistoy.com/collections/alien",
+    "sideshow": "https://www.sideshow.com/brands/alien/"
+  },
+  "records": [
+    {
+      "id": "v17-1",
+      "work": "Cold Forge",
+      "name": "Blue Marsalis",
+      "sourceIds": [
+        "titan",
+        "cold"
+      ],
+      "kind": "novel_description",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-2",
+      "work": "Cold Forge",
+      "name": "Dorian Sudler",
+      "sourceIds": [
+        "titan",
+        "cold"
+      ],
+      "kind": "novel_description",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-3",
+      "work": "Cold Forge",
+      "name": "Lucy Biltmore",
+      "sourceIds": [
+        "titan",
+        "cold"
+      ],
+      "kind": "novel_description",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-4",
+      "work": "Cold Forge",
+      "name": "RB-232",
+      "sourceIds": [
+        "titan",
+        "cold"
+      ],
+      "kind": "novel_description",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-5",
+      "work": "Cold Forge",
+      "name": "SCIF laboratory",
+      "sourceIds": [
+        "titan",
+        "cold"
+      ],
+      "kind": "novel_description",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-6",
+      "work": "Cold Forge",
+      "name": "Glitter Edifice",
+      "sourceIds": [
+        "titan",
+        "cold"
+      ],
+      "kind": "novel_description",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-7",
+      "work": "Cold Forge",
+      "name": "Silversmile",
+      "sourceIds": [
+        "titan",
+        "cold"
+      ],
+      "kind": "novel_description",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-8",
+      "work": "Cold Forge",
+      "name": "Rose Eagle",
+      "sourceIds": [
+        "titan",
+        "cold"
+      ],
+      "kind": "novel_description",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-9",
+      "work": "Prototype",
+      "name": "Tamar Prather",
+      "sourceIds": [
+        "titan",
+        "tieins",
+        "novels"
+      ],
+      "kind": "novel_description",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-10",
+      "work": "Prototype",
+      "name": "Zula Hendricks",
+      "sourceIds": [
+        "titan",
+        "tieins",
+        "novels"
+      ],
+      "kind": "novel_description",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-11",
+      "work": "Prototype",
+      "name": "Necromorph",
+      "sourceIds": [
+        "titan",
+        "tieins",
+        "novels"
+      ],
+      "kind": "novel_description",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-12",
+      "work": "Prototype",
+      "name": "V-22 Lodge",
+      "sourceIds": [
+        "titan",
+        "tieins",
+        "novels"
+      ],
+      "kind": "novel_description",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-13",
+      "work": "Prototype",
+      "name": "Jericho 3",
+      "sourceIds": [
+        "titan",
+        "tieins",
+        "novels"
+      ],
+      "kind": "novel_description",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-14",
+      "work": "Into Charybdis",
+      "name": "Shy Hunt",
+      "sourceIds": [
+        "titan",
+        "charybdis",
+        "novels"
+      ],
+      "kind": "novel_description",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-15",
+      "work": "Into Charybdis",
+      "name": "Hasanova colony",
+      "sourceIds": [
+        "titan",
+        "charybdis",
+        "novels"
+      ],
+      "kind": "novel_description",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-16",
+      "work": "Into Charybdis",
+      "name": "Charybdis caves",
+      "sourceIds": [
+        "titan",
+        "charybdis",
+        "novels"
+      ],
+      "kind": "novel_description",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-17",
+      "work": "Into Charybdis",
+      "name": "Taloned creature",
+      "sourceIds": [
+        "titan",
+        "charybdis",
+        "novels"
+      ],
+      "kind": "novel_description",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-18",
+      "work": "Infiltrator",
+      "name": "Timothy Hoenikker",
+      "sourceIds": [
+        "catalog",
+        "novels"
+      ],
+      "kind": "novel_description",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-19",
+      "work": "Infiltrator",
+      "name": "Pala Station",
+      "sourceIds": [
+        "catalog",
+        "novels"
+      ],
+      "kind": "novel_description",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-20",
+      "work": "Infiltrator",
+      "name": "Number Seven",
+      "sourceIds": [
+        "catalog",
+        "novels"
+      ],
+      "kind": "novel_description",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-21",
+      "work": "Infiltrator",
+      "name": "San Lorenzo",
+      "sourceIds": [
+        "catalog",
+        "novels"
+      ],
+      "kind": "novel_description",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-22",
+      "work": "Phalanx",
+      "name": "Ataegina",
+      "sourceIds": [
+        "tieins"
+      ],
+      "kind": "novel_location",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-23",
+      "work": "Hiya Colonial Marines",
+      "name": "Bella",
+      "sourceIds": [
+        "hiya",
+        "hiya2"
+      ],
+      "kind": "licensed_sculpt",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-24",
+      "work": "Hiya Colonial Marines",
+      "name": "Redding",
+      "sourceIds": [
+        "hiya",
+        "hiya2"
+      ],
+      "kind": "licensed_sculpt",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-25",
+      "work": "Hiya Colonial Marines",
+      "name": "Quintaro",
+      "sourceIds": [
+        "hiya",
+        "hiya2"
+      ],
+      "kind": "licensed_sculpt",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-26",
+      "work": "Hiya Colonial Marines",
+      "name": "Cruz",
+      "sourceIds": [
+        "hiya",
+        "hiya2"
+      ],
+      "kind": "licensed_sculpt",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-27",
+      "work": "Hiya Colonial Marines",
+      "name": "Hicks",
+      "sourceIds": [
+        "hiya",
+        "hiya2"
+      ],
+      "kind": "licensed_sculpt",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-28",
+      "work": "Hiya Colonial Marines",
+      "name": "Hudson",
+      "sourceIds": [
+        "hiya",
+        "hiya2"
+      ],
+      "kind": "licensed_sculpt",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-29",
+      "work": "Hiya Colonial Marines",
+      "name": "Soldier",
+      "sourceIds": [
+        "hiya",
+        "hiya2"
+      ],
+      "kind": "licensed_sculpt",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-30",
+      "work": "Hiya Colonial Marines",
+      "name": "Lurker",
+      "sourceIds": [
+        "hiya",
+        "hiya2"
+      ],
+      "kind": "licensed_sculpt",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-31",
+      "work": "Hiya Colonial Marines",
+      "name": "Boiler",
+      "sourceIds": [
+        "hiya",
+        "hiya2"
+      ],
+      "kind": "licensed_sculpt",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-32",
+      "work": "Hiya Colonial Marines",
+      "name": "Spitter",
+      "sourceIds": [
+        "hiya",
+        "hiya2"
+      ],
+      "kind": "licensed_sculpt",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-33",
+      "work": "Hiya Colonial Marines",
+      "name": "Crusher",
+      "sourceIds": [
+        "hiya",
+        "hiya2"
+      ],
+      "kind": "licensed_sculpt",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-34",
+      "work": "Hiya Colonial Marines",
+      "name": "Raven",
+      "sourceIds": [
+        "hiya",
+        "hiya2"
+      ],
+      "kind": "licensed_sculpt",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-35",
+      "work": "Hiya Colonial Marines",
+      "name": "APC",
+      "sourceIds": [
+        "hiya",
+        "hiya2"
+      ],
+      "kind": "licensed_sculpt",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-36",
+      "work": "Hiya Colonial Marines",
+      "name": "Power Loader",
+      "sourceIds": [
+        "hiya",
+        "hiya2"
+      ],
+      "kind": "licensed_sculpt",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-37",
+      "work": "Hiya Resurrection",
+      "name": "Cloned Queen",
+      "sourceIds": [
+        "hiya",
+        "retail"
+      ],
+      "kind": "licensed_sculpt",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-38",
+      "work": "Hiya Resurrection",
+      "name": "Lead Warrior",
+      "sourceIds": [
+        "hiya",
+        "retail"
+      ],
+      "kind": "licensed_sculpt",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-39",
+      "work": "Hiya Resurrection",
+      "name": "Newborn",
+      "sourceIds": [
+        "hiya",
+        "retail"
+      ],
+      "kind": "licensed_sculpt",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-40",
+      "work": "Hiya AVP",
+      "name": "Predalien",
+      "sourceIds": [
+        "hiya",
+        "retail"
+      ],
+      "kind": "licensed_variant",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-41",
+      "work": "Hiya AVP",
+      "name": "Predalien battle damage",
+      "sourceIds": [
+        "hiya",
+        "retail"
+      ],
+      "kind": "licensed_variant",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-42",
+      "work": "Hiya AVP",
+      "name": "Warrior",
+      "sourceIds": [
+        "hiya",
+        "retail"
+      ],
+      "kind": "licensed_variant",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-43",
+      "work": "Hiya AVP",
+      "name": "Thermal Vision Warrior",
+      "sourceIds": [
+        "hiya",
+        "retail"
+      ],
+      "kind": "licensed_variant",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-44",
+      "work": "Hiya AVP",
+      "name": "Battle Damage Queen",
+      "sourceIds": [
+        "hiya",
+        "retail"
+      ],
+      "kind": "licensed_variant",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-45",
+      "work": "Hiya Alien",
+      "name": "Kane spacesuit",
+      "sourceIds": [
+        "hiya",
+        "retail"
+      ],
+      "kind": "licensed_variant",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-46",
+      "work": "Hiya Alien",
+      "name": "Kane facehugger attack",
+      "sourceIds": [
+        "hiya",
+        "retail"
+      ],
+      "kind": "licensed_variant",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-47",
+      "work": "Hiya Alien",
+      "name": "Lambert spacesuit",
+      "sourceIds": [
+        "hiya",
+        "retail"
+      ],
+      "kind": "licensed_variant",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-48",
+      "work": "Hiya Alien",
+      "name": "Ripley spacesuit",
+      "sourceIds": [
+        "hiya",
+        "retail"
+      ],
+      "kind": "licensed_variant",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-49",
+      "work": "Hiya Alien",
+      "name": "Big Chap exclusive",
+      "sourceIds": [
+        "hiya",
+        "retail"
+      ],
+      "kind": "licensed_variant",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-50",
+      "work": "Hiya Alien",
+      "name": "Dog Alien look up",
+      "sourceIds": [
+        "hiya",
+        "retail"
+      ],
+      "kind": "licensed_variant",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-51",
+      "work": "Sideshow catalog",
+      "name": "Rogue Alien",
+      "sourceIds": [
+        "sideshow"
+      ],
+      "kind": "catalog_filter_only",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-52",
+      "work": "Sideshow catalog",
+      "name": "Scorpion Alien",
+      "sourceIds": [
+        "sideshow"
+      ],
+      "kind": "catalog_filter_only",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-53",
+      "work": "Sideshow catalog",
+      "name": "Rain Carradine",
+      "sourceIds": [
+        "sideshow"
+      ],
+      "kind": "catalog_filter_only",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v17-54",
+      "work": "Sideshow catalog",
+      "name": "Nostromo",
+      "sourceIds": [
+        "sideshow"
+      ],
+      "kind": "catalog_filter_only",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    }
+  ]
+}
