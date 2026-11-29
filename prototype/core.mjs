@@ -18,6 +18,10 @@ export const WEAPON_DEFS=Object.freeze({
 });
 export const ENEMY_CAP=180, SLOT_CAP=6;
 export const ELITE_TIMES=Object.freeze([75,120,165,210,255]);
+export const MISSION_DEFS=Object.freeze({
+  mission_extract:{label:"Extraction",requiredCaches:0},
+  mission_salvage:{label:"Récupération des archives",requiredCaches:2}
+});
 export const PASSIVE_IDS=Object.freeze([...new Set([...Object.values(WEAPON_DEFS).map(w=>w.passive),"passive_armor"])]);
 export const PASSIVE_LABELS=Object.freeze({...Object.fromEntries(Object.values(WEAPON_DEFS).map(w=>[w.passive,w.passiveLabel])),passive_armor:"Blindage"});
 export const ROOMS = [[2,13,18,17],[24,5,16,12],[24,23,11,10],[40,22,10,9],[53,11,8,18],[24,36,17,5]];
@@ -29,6 +33,11 @@ export function layout(){
   return grid;
 }
 export const center=(x,y)=>({x:(x+.5)*TILE,y:(y+.5)*TILE});
+export const CACHE_DEFS=Object.freeze([
+  Object.freeze({id:"cache_infirmary",...center(28,28)}),
+  Object.freeze({id:"cache_workshop",...center(45,26)}),
+  Object.freeze({id:"cache_technical",...center(30,38)})
+]);
 export const DOOR_DEFS=Object.freeze([
   {id:"hangar_bulkhead",x:22,y:19,w:1,h:4},
   {id:"operations_bulkhead",x:29,y:17,w:4,h:1}
@@ -97,12 +106,29 @@ export function interactDoor(s){
   const nearby=DOOR_DEFS.map(d=>({id:d.id,d:dist(s.p,doorCenter(d))})).filter(v=>v.d<=88).sort((a,b)=>a.d-b.d);
   return nearby.length>0&&toggleDoor(s,nearby[0].id);
 }
+export const cacheCount=s=>s.cacheTerminals.filter(c=>c.claimed).length;
+export function canExtract(s){
+  return s.tick>=DURATION*TICK&&s.bossDefeated&&s.terminal.activated&&
+    cacheCount(s)>=MISSION_DEFS[s.missionId].requiredCaches;
+}
+export function interactCache(s){
+  if(s.state!=="run"||s.paused)return false;
+  const c=s.cacheTerminals.find(c=>!c.claimed&&dist(s.p,c)<48&&clearLine(s.grid,s.p,c));
+  if(!c)return false;
+  c.claimed=true;s.p.xp+=6;
+  // The optional salvage contract calls the horde, not a new canonical creature.
+  s.alarmUntil=Math.max(s.alarmUntil,s.tick+600);
+  s.nextSpawn=Math.min(s.nextSpawn,s.tick+10);
+  event(s,"Archive sécurisée. Activité hostile en hausse.");
+  return true;
+}
 function random(s){let x=s.rng>>>0;x^=x<<13;x^=x>>>17;x^=x<<5;s.rng=x>>>0;return s.rng/4294967296;}
-export function create(seed=12345,weaponId="weapon_m41a"){
+export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extract"){
   if(!Object.hasOwn(WEAPON_DEFS,weaponId))throw new Error("Unknown prototype weapon");
+  if(!Object.hasOwn(MISSION_DEFS,missionId))throw new Error("Unknown prototype mission");
   const w=WEAPON_DEFS[weaponId];
   const grid=layout(),p={...center(7,21),r:10,hp:100,maxHp:100,ammo:w.mag,mag:w.mag,reload:0,cooldown:0,invuln:0,rank:1,cadence:0,armor:0,level:1,xp:0,angle:0,slow:0};
-  const s={grid,p,seed:seed>>>0,rng:(seed>>>0)||1,tick:0,nextId:1,enemies:[],bullets:[],drops:[],acid:[],state:"run",paused:false,offers:[],kills:0,bossSpawned:false,bossDefeated:false,exit:center(57,20),nextSpawn:60,events:[],shot:0,sentries:[],deployReady:0,chests:[],evolved:false,terminal:{...center(31,10),activated:false},doors:Object.fromEntries(DOOR_DEFS.map(d=>[d.id,true])),weaponId,specialization:0,enemyShots:[],effects:[],supportWeapons:[],extraPassives:{},zones:[],mines:[],strikes:[],radarUntil:0,radarRange:0,eliteMilestones:[]};
+  const s={grid,p,seed:seed>>>0,rng:(seed>>>0)||1,tick:0,nextId:1,enemies:[],bullets:[],drops:[],acid:[],state:"run",paused:false,offers:[],kills:0,bossSpawned:false,bossDefeated:false,exit:center(57,20),nextSpawn:60,events:[],shot:0,sentries:[],deployReady:0,chests:[],evolved:false,terminal:{...center(31,10),activated:false},doors:Object.fromEntries(DOOR_DEFS.map(d=>[d.id,true])),weaponId,specialization:0,enemyShots:[],effects:[],supportWeapons:[],extraPassives:{},zones:[],mines:[],strikes:[],radarUntil:0,radarRange:0,eliteMilestones:[],missionId,cacheTerminals:CACHE_DEFS.map(c=>({...c,claimed:false})),alarmUntil:0};
   rebuildNav(s);return s;
 }
 const stats={warrior:{hp:34,r:10,speed:70,damage:8,xp:3},hugger:{hp:10,r:6,speed:118,damage:4,xp:2},egg:{hp:18,r:12,speed:0,damage:0,xp:2},spitter:{hp:28,r:10,speed:55,damage:5,xp:4},security_synth:{hp:50,r:11,speed:45,damage:7,xp:5},elite:{hp:220,r:17,speed:55,damage:16,xp:15}};
@@ -256,8 +282,12 @@ export function step(s,input={}){
   if(input.door)interactDoor(s);
   const seconds=s.tick/TICK;
   if(s.tick>=s.nextSpawn){
-    const roll=random(s);const type=seconds>110&&roll<.09?"security_synth":seconds>90&&roll<.20?"spitter":seconds>60&&roll<.36?"hugger":seconds>20&&roll<.45?"egg":"warrior";
-    if(s.enemies.length<ENEMY_CAP-1)spawn(s,type);s.nextSpawn=s.tick+Math.max(22,100-Math.floor(seconds/4));
+    const alarm=s.tick<s.alarmUntil;
+    const roll=random(s);
+    const type=alarm&&roll<.45?"hugger":seconds>110&&roll<.09?"security_synth":seconds>90&&roll<.20?"spitter":seconds>60&&roll<.36?"hugger":seconds>20&&roll<.45?"egg":"warrior";
+    if(s.enemies.length<ENEMY_CAP-1)spawn(s,type);
+    const interval=Math.max(22,100-Math.floor(seconds/4));
+    s.nextSpawn=s.tick+(alarm?Math.max(14,Math.floor(interval*.65)):interval);
   }
   if(seconds>=300&&!s.bossSpawned&&spawn(s,"elite",{finalElite:true})){s.bossSpawned=true;event(s,"ALERTE : élite final détecté.");}
   else if(seconds<300){const due=ELITE_TIMES.find(t=>seconds>=t&&!s.eliteMilestones.includes(t));if(due!==undefined&&spawn(s,"elite",{finalElite:false,hp:100+due/3})){s.eliteMilestones.push(due);event(s,"ALERTE : élite intermédiaire détecté.");}}
@@ -310,10 +340,10 @@ export function step(s,input={}){
   if(s.acid.some(a=>dist(a,p)<a.r+p.r&&clearLine(s.grid,a,p))&&s.tick%20===0)damage(s,Math.max(1,3-Math.floor(passiveRank(s,"passive_filter")/2)));
   s.drops=s.drops.filter(o=>{const d=dist(o,p);if(d<48&&clearLine(s.grid,o,p)){p.xp+=o.xp;return false;}return true;});
   if(s.state==="dead")return;
-  if(input.interact){if(!s.terminal.activated&&dist(p,s.terminal)<48&&clearLine(s.grid,p,s.terminal)){s.terminal.activated=true;event(s,"Relais activé.");}else evolve(s);}
-  if(seconds>=DURATION&&s.bossDefeated&&s.terminal.activated&&dist(p,s.exit)<40&&input.interact){s.state="won";event(s,"Extraction réussie.");return;}
+  if(input.interact){if(!s.terminal.activated&&dist(p,s.terminal)<48&&clearLine(s.grid,p,s.terminal)){s.terminal.activated=true;event(s,"Relais activé.");}else if(!interactCache(s))evolve(s);}
+  if(canExtract(s)&&dist(p,s.exit)<40&&input.interact){s.state="won";event(s,"Extraction réussie.");return;}
   if(p.xp>=needed(p)){p.xp-=needed(p);p.level++;
     s.offers=upgradeOffers(s);
     s.state="upgrade";}
 }
-export function snapshot(s){return JSON.stringify({tick:s.tick,rng:s.rng,p:s.p,enemies:s.enemies,bullets:s.bullets,drops:s.drops,acid:s.acid,state:s.state,kills:s.kills,bossSpawned:s.bossSpawned,bossDefeated:s.bossDefeated,sentries:s.sentries,deployReady:s.deployReady,chests:s.chests,evolved:s.evolved,terminal:s.terminal,doors:s.doors,weaponId:s.weaponId,specialization:s.specialization,enemyShots:s.enemyShots,effects:s.effects,supportWeapons:s.supportWeapons,extraPassives:s.extraPassives,zones:s.zones,mines:s.mines,strikes:s.strikes,radarUntil:s.radarUntil,radarRange:s.radarRange,eliteMilestones:s.eliteMilestones});}
+export function snapshot(s){return JSON.stringify({tick:s.tick,rng:s.rng,p:s.p,enemies:s.enemies,bullets:s.bullets,drops:s.drops,acid:s.acid,state:s.state,kills:s.kills,bossSpawned:s.bossSpawned,bossDefeated:s.bossDefeated,sentries:s.sentries,deployReady:s.deployReady,chests:s.chests,evolved:s.evolved,terminal:s.terminal,doors:s.doors,weaponId:s.weaponId,specialization:s.specialization,enemyShots:s.enemyShots,effects:s.effects,supportWeapons:s.supportWeapons,extraPassives:s.extraPassives,zones:s.zones,mines:s.mines,strikes:s.strikes,radarUntil:s.radarUntil,radarRange:s.radarRange,eliteMilestones:s.eliteMilestones,missionId:s.missionId,cacheTerminals:s.cacheTerminals,alarmUntil:s.alarmUntil});}

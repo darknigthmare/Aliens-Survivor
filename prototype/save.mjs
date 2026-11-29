@@ -1,7 +1,7 @@
 // Versioned local save. Never stores API credentials or external assets.
-import {create,restoreGrid,fits,floor,DOOR_DEFS,WEAPON_DEFS,ENEMY_CAP,SLOT_CAP,PASSIVE_IDS,passiveSlots,ELITE_TIMES,TICK} from "./core.mjs";
+import {create,restoreGrid,fits,floor,DOOR_DEFS,WEAPON_DEFS,ENEMY_CAP,SLOT_CAP,PASSIVE_IDS,passiveSlots,ELITE_TIMES,TICK,MISSION_DEFS,CACHE_DEFS} from "./core.mjs";
 export const SAVE_KEY="aliens-survivor-prototype-v1";
-const VERSION=4,MAX_CHARS=2000000;
+const VERSION=5,MAX_CHARS=2000000;
 const omitted=new Set(["grid","nav","navLarge","navOrigin"]);
 function plain(s){return Object.fromEntries(Object.entries(s).filter(([k])=>!omitted.has(k)));}
 const record=v=>v!==null&&typeof v==="object"&&!Array.isArray(v);
@@ -16,20 +16,29 @@ export function serializeRun(s){
 export function restoreRun(raw){
   require(typeof raw==="string"&&raw.length<=MAX_CHARS,"taille");
   let doc;try{doc=JSON.parse(raw);}catch{throw new Error("Sauvegarde illisible.");}
-  require(record(doc)&&[1,2,3,VERSION].includes(doc.schemaVersion)&&record(doc.run),"version");
+  require(record(doc)&&[1,2,3,4,VERSION].includes(doc.schemaVersion)&&record(doc.run),"version");
   validateTree(doc);
   const d=doc.run;
   if(doc.schemaVersion===1){for(const k of ["weaponId","specialization","enemyShots","effects"])require(!Object.hasOwn(d,k),"version 1");Object.assign(d,{weaponId:"weapon_m41a",specialization:0,enemyShots:[],effects:[]});}
   if(doc.schemaVersion<3){for(const k of ["supportWeapons","extraPassives","zones"])require(!Object.hasOwn(d,k),"ancienne version");Object.assign(d,{supportWeapons:[],extraPassives:{},zones:[]});}
   if(doc.schemaVersion<4){for(const k of ["mines","strikes","radarUntil","radarRange","eliteMilestones"])require(!Object.hasOwn(d,k),"ancienne version");Object.assign(d,{mines:[],strikes:[],radarUntil:0,radarRange:0,eliteMilestones:ELITE_TIMES.filter(t=>t*TICK<=d.tick)});}
+  if(doc.schemaVersion<5){
+    for(const k of ["missionId","cacheTerminals","alarmUntil"])require(!Object.hasOwn(d,k),"ancienne mission");
+    Object.assign(d,{missionId:"mission_extract",cacheTerminals:CACHE_DEFS.map(c=>({...c,claimed:false})),alarmUntil:0});
+  }
   require(Object.hasOwn(WEAPON_DEFS,d.weaponId)&&integer(d.specialization)&&d.specialization<=5,"arme");
-  const base=create(1,d.weaponId),expected=Object.keys(plain(base));
+  require(typeof d.missionId==="string"&&Object.hasOwn(MISSION_DEFS,d.missionId),"contrat");
+  const base=create(1,d.weaponId,d.missionId),expected=Object.keys(plain(base));
   require(expected.every(k=>Object.hasOwn(d,k))&&Object.keys(d).length===expected.length,"champs");
-  for(const k of ["seed","rng","tick","nextId","nextSpawn","kills","shot","deployReady","radarUntil","radarRange"])require(integer(d[k]),k);
+  for(const k of ["seed","rng","tick","nextId","nextSpawn","kills","shot","deployReady","radarUntil","radarRange","alarmUntil"])require(integer(d[k]),k);
   require(d.seed<=0xffffffff&&d.rng>0&&d.rng<=0xffffffff&&d.nextId>0,"graine/identifiant");
   for(const k of ["paused","bossSpawned","bossDefeated","evolved"])require(typeof d[k]==="boolean",k);
   require(["run","upgrade","dead","won"].includes(d.state),"état");
   require(record(d.doors)&&Object.keys(d.doors).length===DOOR_DEFS.length&&DOOR_DEFS.every(def=>typeof d.doors[def.id]==="boolean"),"sas");
+  require(Array.isArray(d.cacheTerminals)&&d.cacheTerminals.length===CACHE_DEFS.length&&CACHE_DEFS.every((ref,i)=>{
+    const c=d.cacheTerminals[i];
+    return record(c)&&Object.keys(c).length===4&&c.id===ref.id&&c.x===ref.x&&c.y===ref.y&&typeof c.claimed==="boolean";
+  }),"archives");
   require(point(d.p)&&Object.keys(base.p).every(k=>finite(d.p[k])),"joueur");
   const p=d.p;
   require(p.r===base.p.r&&p.maxHp===base.p.maxHp&&p.mag===base.p.mag&&p.hp>=0&&p.hp<=p.maxHp&&integer(p.ammo)&&p.ammo<=p.mag&&integer(p.rank)&&p.rank>=1&&p.rank<=8&&integer(p.cadence)&&p.cadence<=5&&integer(p.armor)&&p.armor<=5&&integer(p.level)&&p.level>=1&&p.xp>=0&&["reload","cooldown","invuln","slow"].every(k=>integer(p[k])),"stats joueur");

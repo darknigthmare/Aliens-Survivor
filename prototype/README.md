@@ -21,3 +21,7 @@ Six profils : M41A, M56, M240, pistolet, grenades, fusée. Acquisition pendant l
 
 ## v0.64
 Les douze IDs d'armes de data/weapons.json possèdent un comportement prototype. Six slots simultanés, passifs partagés dédoublonnés. Sentinelle automatique, radar à impulsion, mine armée, barrage APC simulé, EMP contre synthétique original de test et neutralisation d'acide. Cinq élites intermédiaires planifiées à 75/120/165/210/255 s plus élite final à 300 s; apparition dépend de la place et de la navigation. Chaque élimination donne un coffre, seule l'élimination finale autorise l'extraction. Save v4 migrée des v1/v2/v3 (anciens jalons écoulés non rejoués). Pas de véhicule APC jouable ni de modèle canonique du synthétique; valeurs, parcours complet et interface à tester. Aucun sprite ou son final.
+
+
+## v0.65 — Contrats Extraction / Archives
+Deux contrats de la même carte de test. Le mode Archives ajoute trois caisses originales (infirmerie, atelier, local technique); au moins deux caisses doivent être récupérées avec E, à courte distance et avec ligne de vue, avant l'extraction. Chaque récupération donne 6 XP de test et déclenche 10 s d'alarme : apparitions plus fréquentes et davantage de Facehuggers. Le contrat Extraction conserve ses conditions v0.64. La sauvegarde v5 stocke le contrat, les trois états de caisses et l'alarme; migration des v1–v4. Tests Node supplémentaires. Ces caisses ne sont pas des objets canoniques, et ni sprite 1:1, ni campagne finale, ni playtest navigateur ne sont revendiqués.

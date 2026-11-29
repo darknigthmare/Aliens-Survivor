@@ -1,0 +1,381 @@
+{
+  "schema_version": 1,
+  "asOf": "2026-11-29",
+  "purpose": "Crosswalk of 15 source-check obligations; not new unique entities or 1:1 art approvals.",
+  "sources": {
+    "konami_gallery": "https://www.mobygames.com/game/63151/aliens/screenshots/arcade/",
+    "konami_multiplayer": "https://www.mobygames.com/game/63151/aliens/screenshots/arcade/1078585/",
+    "konami_boss": "https://www.mobygames.com/game/63151/aliens/screenshots/arcade/858763/",
+    "konami_corridor": "https://www.mobygames.com/game/63151/aliens/screenshots/arcade/653852/",
+    "sega_manualarchive": "https://www.arcade-history.com/game/58/",
+    "sega_mobygames": "https://www.mobygames.com/game/63213/alien3-the-gun/",
+    "capcom_flyer_eu": "https://flyers.arcade-museum.com/videogames/show/5025",
+    "capcom_flyer_us": "https://flyers.arcade-museum.com/videogames/show/4173",
+    "capcom_select": "https://www.mobygames.com/game/63136/alien-vs-predator/screenshots/arcade/653358/",
+    "capcom_schaefer": "https://www.mobygames.com/game/63136/alien-vs-predator/screenshots/arcade/654611/",
+    "capcom_boss": "https://www.mobygames.com/game/63136/alien-vs-predator/screenshots/arcade/654614/",
+    "jaguar_overview": "https://www.mobygames.com/game/6690/alien-vs-predator/",
+    "jaguar_acid": "https://www.mobygames.com/game/6690/alien-vs-predator/screenshots/jaguar/28550/",
+    "jaguar_vent": "https://www.mobygames.com/game/6690/alien-vs-predator/screenshots/jaguar/28551/",
+    "jaguar_marine": "https://www.mobygames.com/game/6690/alien-vs-predator/screenshots/jaguar/28560/",
+    "rebellion_classic": "https://store.steampowered.com/app/3730/Aliens_versus_Predator_Classic_2000/",
+    "sega_mp": "https://www.youtube.com/watch?v=NUjbIaymHPE"
+  },
+  "records": [
+    {
+      "id": "v65-crosswalk-01",
+      "work": "Aliens (Konami arcade 1990)",
+      "name": "Ripley/Hicks cooperative presentation",
+      "kind": "character_selection",
+      "sourceIds": [
+        "konami_gallery",
+        "konami_multiplayer"
+      ],
+      "evidenceStatus": "public_source_page_verified",
+      "visualStatus": "needs_direct_multi_view_matching",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "duplicatePolicy": "crosswalk_only_link_existing_identities",
+      "sourceComparisonRequired": [
+        "front_or_three_quarter",
+        "side",
+        "back_if_relevant",
+        "animation_or_gameplay_frame"
+      ],
+      "note": "Separate arcade presentation from the 1986 film actor/costume models."
+    },
+    {
+      "id": "v65-crosswalk-02",
+      "work": "Aliens (Konami arcade 1990)",
+      "name": "Alien end-boss silhouette",
+      "kind": "boss",
+      "sourceIds": [
+        "konami_boss",
+        "konami_gallery"
+      ],
+      "evidenceStatus": "public_source_page_verified",
+      "visualStatus": "needs_direct_multi_view_matching",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "duplicatePolicy": "crosswalk_only_link_existing_identities",
+      "sourceComparisonRequired": [
+        "front_or_three_quarter",
+        "side",
+        "back_if_relevant",
+        "animation_or_gameplay_frame"
+      ],
+      "note": "No attribution as film Queen without a frame-by-frame morphology comparison."
+    },
+    {
+      "id": "v65-crosswalk-03",
+      "work": "Aliens (Konami arcade 1990)",
+      "name": "Arcade corridor encounter",
+      "kind": "stage",
+      "sourceIds": [
+        "konami_corridor",
+        "konami_gallery"
+      ],
+      "evidenceStatus": "public_source_page_verified",
+      "visualStatus": "needs_direct_multi_view_matching",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "duplicatePolicy": "crosswalk_only_link_existing_identities",
+      "sourceComparisonRequired": [
+        "front_or_three_quarter",
+        "side",
+        "back_if_relevant",
+        "animation_or_gameplay_frame"
+      ],
+      "note": "Scene mechanics and pixel scale belong to Konami version only."
+    },
+    {
+      "id": "v65-crosswalk-04",
+      "work": "Alien 3: The Gun (Sega 1993)",
+      "name": "Cabinet and rifle controller",
+      "kind": "prop",
+      "sourceIds": [
+        "sega_manualarchive",
+        "sega_mobygames"
+      ],
+      "evidenceStatus": "public_source_page_verified",
+      "visualStatus": "needs_direct_multi_view_matching",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "duplicatePolicy": "crosswalk_only_link_existing_identities",
+      "sourceComparisonRequired": [
+        "front_or_three_quarter",
+        "side",
+        "back_if_relevant",
+        "animation_or_gameplay_frame"
+      ],
+      "note": "Cabinet controller does not equal canonical screen-used M41A prop."
+    },
+    {
+      "id": "v65-crosswalk-05",
+      "work": "Alien 3: The Gun (Sega 1993)",
+      "name": "Sulaco and Fiorina combat adaptation",
+      "kind": "stage",
+      "sourceIds": [
+        "sega_mobygames",
+        "sega_manualarchive"
+      ],
+      "evidenceStatus": "public_source_page_verified",
+      "visualStatus": "needs_direct_multi_view_matching",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "duplicatePolicy": "crosswalk_only_link_existing_identities",
+      "sourceComparisonRequired": [
+        "front_or_three_quarter",
+        "side",
+        "back_if_relevant",
+        "animation_or_gameplay_frame"
+      ],
+      "note": "Arcade campaign diverges from film; no transfer to cinema continuity."
+    },
+    {
+      "id": "v65-crosswalk-06",
+      "work": "Alien vs Predator (Capcom arcade 1994)",
+      "name": "Four playable portraits",
+      "kind": "character_selection",
+      "sourceIds": [
+        "capcom_flyer_eu",
+        "capcom_select",
+        "capcom_flyer_us"
+      ],
+      "evidenceStatus": "public_source_page_verified",
+      "visualStatus": "needs_direct_multi_view_matching",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "duplicatePolicy": "crosswalk_only_link_existing_identities",
+      "sourceComparisonRequired": [
+        "front_or_three_quarter",
+        "side",
+        "back_if_relevant",
+        "animation_or_gameplay_frame"
+      ],
+      "note": "Do not merge Schaefer or Linn Kurosawa with film characters."
+    },
+    {
+      "id": "v65-crosswalk-07",
+      "work": "Alien vs Predator (Capcom arcade 1994)",
+      "name": "Major Schaefer arcade silhouette",
+      "kind": "playable",
+      "sourceIds": [
+        "capcom_schaefer",
+        "capcom_flyer_eu"
+      ],
+      "evidenceStatus": "public_source_page_verified",
+      "visualStatus": "needs_direct_multi_view_matching",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "duplicatePolicy": "crosswalk_only_link_existing_identities",
+      "sourceComparisonRequired": [
+        "front_or_three_quarter",
+        "side",
+        "back_if_relevant",
+        "animation_or_gameplay_frame"
+      ],
+      "note": "Actor-like resemblance is not an identity link. Separate limb/weapon sheet needed."
+    },
+    {
+      "id": "v65-crosswalk-08",
+      "work": "Alien vs Predator (Capcom arcade 1994)",
+      "name": "Arcade boss encounter",
+      "kind": "boss",
+      "sourceIds": [
+        "capcom_boss",
+        "capcom_flyer_us"
+      ],
+      "evidenceStatus": "public_source_page_verified",
+      "visualStatus": "needs_direct_multi_view_matching",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "duplicatePolicy": "crosswalk_only_link_existing_identities",
+      "sourceComparisonRequired": [
+        "front_or_three_quarter",
+        "side",
+        "back_if_relevant",
+        "animation_or_gameplay_frame"
+      ],
+      "note": "Boss species and visual form must be confirmed from direct gameplay frames."
+    },
+    {
+      "id": "v65-crosswalk-09",
+      "work": "Alien vs Predator (Atari Jaguar 1994)",
+      "name": "Marine and Predator encounter",
+      "kind": "playable",
+      "sourceIds": [
+        "jaguar_marine",
+        "jaguar_overview"
+      ],
+      "evidenceStatus": "public_source_page_verified",
+      "visualStatus": "needs_direct_multi_view_matching",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "duplicatePolicy": "crosswalk_only_link_existing_identities",
+      "sourceComparisonRequired": [
+        "front_or_three_quarter",
+        "side",
+        "back_if_relevant",
+        "animation_or_gameplay_frame"
+      ],
+      "note": "Jaguar models are separate from Capcom 1994 sprites."
+    },
+    {
+      "id": "v65-crosswalk-10",
+      "work": "Alien vs Predator (Atari Jaguar 1994)",
+      "name": "Xenomorph acid residue",
+      "kind": "hazard",
+      "sourceIds": [
+        "jaguar_acid",
+        "jaguar_overview"
+      ],
+      "evidenceStatus": "public_source_page_verified",
+      "visualStatus": "needs_direct_multi_view_matching",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "duplicatePolicy": "crosswalk_only_link_existing_identities",
+      "sourceComparisonRequired": [
+        "front_or_three_quarter",
+        "side",
+        "back_if_relevant",
+        "animation_or_gameplay_frame"
+      ],
+      "note": "Hazard behavior reference only; no copying 3D textures into top-down sprite."
+    },
+    {
+      "id": "v65-crosswalk-11",
+      "work": "Alien vs Predator (Atari Jaguar 1994)",
+      "name": "Vent transit",
+      "kind": "stage",
+      "sourceIds": [
+        "jaguar_vent",
+        "jaguar_overview"
+      ],
+      "evidenceStatus": "public_source_page_verified",
+      "visualStatus": "needs_direct_multi_view_matching",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "duplicatePolicy": "crosswalk_only_link_existing_identities",
+      "sourceComparisonRequired": [
+        "front_or_three_quarter",
+        "side",
+        "back_if_relevant",
+        "animation_or_gameplay_frame"
+      ],
+      "note": "Extract route/blockout evidence, not canonical vessel geometry."
+    },
+    {
+      "id": "v65-crosswalk-12",
+      "work": "Aliens versus Predator Classic 2000 (Rebellion)",
+      "name": "Marine, Alien, Predator campaigns and Skirmish",
+      "kind": "game_mode",
+      "sourceIds": [
+        "rebellion_classic"
+      ],
+      "evidenceStatus": "public_source_page_verified",
+      "visualStatus": "needs_direct_multi_view_matching",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "duplicatePolicy": "crosswalk_only_link_existing_identities",
+      "sourceComparisonRequired": [
+        "front_or_three_quarter",
+        "side",
+        "back_if_relevant",
+        "animation_or_gameplay_frame"
+      ],
+      "note": "2000 Gold/re-release content distinguished from original 1999 title."
+    },
+    {
+      "id": "v65-crosswalk-13",
+      "work": "Aliens Colonial Marines (2013 multiplayer)",
+      "name": "Soldier class appearance",
+      "kind": "mp_variant",
+      "sourceIds": [
+        "sega_mp"
+      ],
+      "evidenceStatus": "public_source_page_verified",
+      "visualStatus": "needs_direct_multi_view_matching",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "duplicatePolicy": "crosswalk_only_link_existing_identities",
+      "sourceComparisonRequired": [
+        "front_or_three_quarter",
+        "side",
+        "back_if_relevant",
+        "animation_or_gameplay_frame"
+      ],
+      "note": "Class and selectable cosmetics need per-frame or gallery verification; no duplicate species."
+    },
+    {
+      "id": "v65-crosswalk-14",
+      "work": "Aliens Colonial Marines (2013 multiplayer)",
+      "name": "Lurker and Spitter class distinctions",
+      "kind": "mp_variant",
+      "sourceIds": [
+        "sega_mp"
+      ],
+      "evidenceStatus": "public_source_page_verified",
+      "visualStatus": "needs_direct_multi_view_matching",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "duplicatePolicy": "crosswalk_only_link_existing_identities",
+      "sourceComparisonRequired": [
+        "front_or_three_quarter",
+        "side",
+        "back_if_relevant",
+        "animation_or_gameplay_frame"
+      ],
+      "note": "Official trailer supports class names, not each skin. Store skins as variants when actually confirmed."
+    },
+    {
+      "id": "v65-crosswalk-15",
+      "work": "Aliens Colonial Marines (2013 multiplayer)",
+      "name": "Marine weapons and loadout cosmetics",
+      "kind": "mp_variant",
+      "sourceIds": [
+        "sega_mp"
+      ],
+      "evidenceStatus": "public_source_page_verified",
+      "visualStatus": "needs_direct_multi_view_matching",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "duplicatePolicy": "crosswalk_only_link_existing_identities",
+      "sourceComparisonRequired": [
+        "front_or_three_quarter",
+        "side",
+        "back_if_relevant",
+        "animation_or_gameplay_frame"
+      ],
+      "note": "Gameplay customisation is not proof of each unnamed cosmetic or cut asset."
+    }
+  ],
+  "review": {
+    "count": 15,
+    "sourcePagesOnly": true,
+    "inspectedPixels": 0,
+    "finalSprites": 0,
+    "rightsCleared": 0,
+    "regionVersionAndContinuityMustMatch": true,
+    "existingCatalogs": [
+      "arcade-v24.json",
+      "acm-multiplayer-v40.json",
+      "avp-v20.json"
+    ]
+  }
+}
