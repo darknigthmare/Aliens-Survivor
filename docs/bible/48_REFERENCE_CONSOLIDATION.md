@@ -1,0 +1,2 @@
+# 48 — Consolidation des références
+Outil reproductible pour indexer les dossiers existants, dédupliquer les URL exactes et les numéros de comics, regrouper uniquement les noms normalisés dans une même œuvre. Les dossiers sans œuvre restent séparés par fichier. Les liens non résolus sont signalés. Aucun rapprochement biologique automatique, aucune certification d'angle. Exécuter `python3 scripts/consolidate_reference_audit.py` pour obtenir le JSON. Le résultat n'est pas encore exécuté ni validé dans cette passe.
