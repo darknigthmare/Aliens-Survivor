@@ -79,3 +79,7 @@ Tous les éléments de contenu de la bible sont **PLANIFIÉS**, sauf preuve expl
 ## Légalité et attribution
 
 *Alien*, *Aliens*, ses personnages, marques, décors et designs appartiennent à leurs ayants droit. *Vampire Survivors* est une œuvre distincte de poncle. Cette documentation est un concept de fan-game, **pas une affiliation officielle ni une licence commerciale**. Avant distribution publique, vérifier les autorisations sur les œuvres et les ressources utilisées. Ne pas inclure dans Git des captures de films, extraits sonores, scans, sprites commerciaux ou modèles non autorisés.
+
+## Variantes alternatives et contenus coupés
+
+[Directive de production rétroactive](docs/bible/52_CONCEPT_CUT_VARIANTS.md) : conserver les designs distincts comme variantes planifiées, avec provenance et séparation des campagnes cinéma. [Registre initial](data/franchise/concept-cut-variants.v1.json).
