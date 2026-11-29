@@ -1,0 +1,2 @@
+# 39 — Couverture des références v0.9
+38 dossiers complémentaires, neuf sources indexées. Deux portfolios Dark Descent et une archive collective recensent des concepts et modèles ; le portfolio cinématique couvre vaisseau, salles et props. Kenner : identifier SKU, accessoires, variants et emballage, distinguer les cartes et sculptures. Les références sont textuellement vérifiées au niveau index, pas au niveau angle. Le mod Fireteam trouvé est exclu comme preuve du modèle original. Fireteam et armes restent ouverts. Aucun média redistribué.
