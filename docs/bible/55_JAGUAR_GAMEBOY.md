@@ -1,0 +1,2 @@
+# 55 — Jaguar et Game Boy
+52 dossiers candidats, six sources. Jaguar : manuel original transcrit, cinq sous-niveaux, trois campagnes, armes, accessoires, cocons et HUD. Beta : piste de capture, aucune variante distincte encore prouvée. Game Boy : identité, castes et équipements issus de la description MobyGames. Aucun sprite copié ou angle certifié. Alien Trilogy reporté faute de résultat pertinent. Concepts et contenus coupés distincts à conserver. Vidéo Jaguar non visionnée.
