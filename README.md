@@ -119,3 +119,7 @@ Tous les éléments de contenu de la bible sont **PLANIFIÉS**, sauf preuve expl
 
 ## v0.65 — Contrat Archives et audit des jeux historiques
 [Chapitre 95](docs/bible/95_SALVAGE_RETRO_VARIANTS.md) : deuxième contrat jouable (2 archives sur 3), alarme de récupération, sauvegarde v5, vérifications de conformité. [Passerelle de références](data/franchise/references/retro-mp-crosswalk-v65.json) : 15 obligations de preuves associées aux jeux Konami 1990, Sega 1993, Capcom/Jaguar 1994, Rebellion Classic 2000 et Colonial Marines MP. Ni les captures tierces, ni les sprites finaux ne sont intégrés.
+
+## v0.66 — Grande recherche multiréférence des films
+
+[Chapitre 96](docs/bible/96_FILM_MULTIVIEW_AUDIT.md) et [registre vérifiable](data/franchise/references/films-multireference-v66.json) : **129 fiches d'audit** issues de neuf films Alien/AVP, 58 sources externes, 11 observations visuelles limitées (PDF inspectés/vignettes), pas de sprite ni d'angle 1:1 certifié. Distinction stricte film/concept/cut/mécanisme de plateau/stade biologique.
