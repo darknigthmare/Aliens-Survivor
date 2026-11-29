@@ -8,10 +8,17 @@ export const WEAPON_DEFS=Object.freeze({
   weapon_m240:{label:"M240",mag:24,interval:18,reload:120,range:150,damage:10,bonus:3,passive:"passive_fuel",passiveLabel:"Réservoir",evolution:"Rideau incendiaire"},
   weapon_pistol:{label:"Pistolet de service",mag:12,interval:24,reload:60,range:310,damage:14,bonus:4,passive:"passive_precision",passiveLabel:"Précision",evolution:"Tir de couverture"},
   weapon_grenades:{label:"Grenades",mag:3,interval:105,reload:150,range:270,damage:22,bonus:5,passive:"passive_magazine",passiveLabel:"Chargeur tactique",evolution:"Salve de fragmentation"},
-  weapon_flare:{label:"Fusée éclairante",mag:4,interval:150,reload:120,range:240,damage:5,bonus:2,passive:"passive_phosphor",passiveLabel:"Phosphore",evolution:"Halo défensif"}
+  weapon_flare:{label:"Fusée éclairante",mag:4,interval:150,reload:120,range:240,damage:5,bonus:2,passive:"passive_phosphor",passiveLabel:"Phosphore",evolution:"Halo défensif"},
+  weapon_sentry:{label:"Sentinelle automatique",mag:1,interval:600,reload:900,range:300,damage:7,bonus:2,passive:"passive_circuits",passiveLabel:"Circuits",evolution:"Réseau de sentinelles"},
+  weapon_motion_tracker:{label:"Motion Tracker",mag:1,interval:300,reload:180,range:500,damage:0,bonus:0,passive:"passive_processor",passiveLabel:"Analyseur",evolution:"Cartographie active"},
+  weapon_mines:{label:"Mines",mag:2,interval:180,reload:240,range:200,damage:26,bonus:4,passive:"passive_magazine",passiveLabel:"Chargeur tactique",evolution:"Maillage de mines"},
+  weapon_apc_support:{label:"Soutien APC (simulé)",mag:1,interval:420,reload:480,range:340,damage:35,bonus:6,passive:"passive_logistics",passiveLabel:"Logistique",evolution:"Tir de barrage"},
+  weapon_em_pulse:{label:"Impulsion EMP",mag:2,interval:180,reload:240,range:250,damage:0,bonus:0,passive:"passive_processor",passiveLabel:"Analyseur",evolution:"Réseau perturbateur"},
+  weapon_acid_neutralizer:{label:"Neutralisant acide",mag:2,interval:180,reload:240,range:100,damage:0,bonus:0,passive:"passive_filter",passiveLabel:"Filtre anticorrosion",evolution:"Voile anti-corrosion"}
 });
 export const ENEMY_CAP=180, SLOT_CAP=6;
-export const PASSIVE_IDS=Object.freeze([...Object.values(WEAPON_DEFS).map(w=>w.passive),"passive_armor"]);
+export const ELITE_TIMES=Object.freeze([75,120,165,210,255]);
+export const PASSIVE_IDS=Object.freeze([...new Set([...Object.values(WEAPON_DEFS).map(w=>w.passive),"passive_armor"])]);
 export const PASSIVE_LABELS=Object.freeze({...Object.fromEntries(Object.values(WEAPON_DEFS).map(w=>[w.passive,w.passiveLabel])),passive_armor:"Blindage"});
 export const ROOMS = [[2,13,18,17],[24,5,16,12],[24,23,11,10],[40,22,10,9],[53,11,8,18],[24,36,17,5]];
 export function layout(){
@@ -95,21 +102,21 @@ export function create(seed=12345,weaponId="weapon_m41a"){
   if(!Object.hasOwn(WEAPON_DEFS,weaponId))throw new Error("Unknown prototype weapon");
   const w=WEAPON_DEFS[weaponId];
   const grid=layout(),p={...center(7,21),r:10,hp:100,maxHp:100,ammo:w.mag,mag:w.mag,reload:0,cooldown:0,invuln:0,rank:1,cadence:0,armor:0,level:1,xp:0,angle:0,slow:0};
-  const s={grid,p,seed:seed>>>0,rng:(seed>>>0)||1,tick:0,nextId:1,enemies:[],bullets:[],drops:[],acid:[],state:"run",paused:false,offers:[],kills:0,bossSpawned:false,bossDefeated:false,exit:center(57,20),nextSpawn:60,events:[],shot:0,sentries:[],deployReady:0,chests:[],evolved:false,terminal:{...center(31,10),activated:false},doors:Object.fromEntries(DOOR_DEFS.map(d=>[d.id,true])),weaponId,specialization:0,enemyShots:[],effects:[],supportWeapons:[],extraPassives:{},zones:[]};
+  const s={grid,p,seed:seed>>>0,rng:(seed>>>0)||1,tick:0,nextId:1,enemies:[],bullets:[],drops:[],acid:[],state:"run",paused:false,offers:[],kills:0,bossSpawned:false,bossDefeated:false,exit:center(57,20),nextSpawn:60,events:[],shot:0,sentries:[],deployReady:0,chests:[],evolved:false,terminal:{...center(31,10),activated:false},doors:Object.fromEntries(DOOR_DEFS.map(d=>[d.id,true])),weaponId,specialization:0,enemyShots:[],effects:[],supportWeapons:[],extraPassives:{},zones:[],mines:[],strikes:[],radarUntil:0,radarRange:0,eliteMilestones:[]};
   rebuildNav(s);return s;
 }
-const stats={warrior:{hp:34,r:10,speed:70,damage:8,xp:3},hugger:{hp:10,r:6,speed:118,damage:4,xp:2},egg:{hp:18,r:12,speed:0,damage:0,xp:2},spitter:{hp:28,r:10,speed:55,damage:5,xp:4},elite:{hp:220,r:17,speed:55,damage:16,xp:15}};
+const stats={warrior:{hp:34,r:10,speed:70,damage:8,xp:3},hugger:{hp:10,r:6,speed:118,damage:4,xp:2},egg:{hp:18,r:12,speed:0,damage:0,xp:2},spitter:{hp:28,r:10,speed:55,damage:5,xp:4},security_synth:{hp:50,r:11,speed:45,damage:7,xp:5},elite:{hp:220,r:17,speed:55,damage:16,xp:15}};
 export function addEnemy(s,type,x,y){
-  if(!stats[type]||!fits(s.grid,x,y,stats[type].r)||s.enemies.length>=ENEMY_CAP)return null;
-  const e={...stats[type],id:s.nextId++,type,x,y,nextHit:0,hatch:0,...(type==="spitter"?{windup:0,spitReady:0,aimAngle:0}:{})};s.enemies.push(e);return e;
+  if(!Object.hasOwn(stats,type)||!fits(s.grid,x,y,stats[type].r)||s.enemies.length>=ENEMY_CAP)return null;
+  const e={...stats[type],id:s.nextId++,type,x,y,nextHit:0,hatch:0,...(["spitter","security_synth"].includes(type)?{windup:0,spitReady:0,aimAngle:0}:{})};s.enemies.push(e);return e;
 }
 function event(s,text){s.events.push({tick:s.tick,text});if(s.events.length>8)s.events.shift();}
-function spawn(s,type){
+function spawn(s,type,extra={}){
   const candidates=ROOMS.flatMap(([x,y,w,h])=>[center(x+2,y+2),center(x+w-3,y+h-3),center(x+w-3,y+2)]);
   const safe=candidates.filter(v=>dist(v,s.p)>330&&fits(s.grid,v.x,v.y,stats[type].r)&&(type==="elite"?s.navLarge:s.nav)[cell(v.x,v.y)]>=0);
   if(!safe.length)return false;
   const v=safe[Math.floor(random(s)*safe.length)];
-  return !!addEnemy(s,type,v.x,v.y);
+  const e=addEnemy(s,type,v.x,v.y);if(!e)return false;Object.assign(e,extra);return true;
 }
 export const needed=p=>8+6*(p.level-1)+Math.max(0,p.level-3)*4;
 export function passiveRank(s,id){
@@ -185,8 +192,8 @@ export function evolve(s){
 }
 function kill(s,e){
   if(e.dead)return;e.dead=true;s.kills++;s.drops.push({x:e.x,y:e.y,xp:e.xp});
-  if(e.type!=="egg"&&e.type!=="hugger")s.acid.push({x:e.x,y:e.y,r:e.type==="elite"?35:23,until:s.tick+240});
-  if(e.type==="elite"){s.bossDefeated=true;s.chests.push({x:e.x,y:e.y});event(s,"Élite neutralisé. Coffre d’évolution disponible.");}
+  if(e.type!=="egg"&&e.type!=="hugger"&&e.type!=="security_synth")s.acid.push({x:e.x,y:e.y,r:e.type==="elite"?35:23,until:s.tick+240});
+  if(e.type==="elite"){if(e.finalElite!==false)s.bossDefeated=true;s.chests.push({x:e.x,y:e.y});event(s,e.finalElite===false?"Élite intermédiaire neutralisé. Coffre disponible.":"Élite final neutralisé. Coffre disponible.");}
 }
 function damage(s,amount){if(s.p.invuln>0)return;s.p.hp=Math.max(0,s.p.hp-amount);s.p.invuln=36;if(!s.p.hp){s.state="dead";event(s,"Signal perdu.");}}
 function fireWeapon(s,id,state,evolved,manualReload=false){
@@ -195,16 +202,31 @@ function fireWeapon(s,id,state,evolved,manualReload=false){
   if(state.reload>0&&--state.reload===0)state.ammo=state.mag;
   if(manualReload&&state.ammo<state.mag&&!state.reload)state.reload=w.reload;
   const range=w.range+(id==="weapon_m240"?rank*6+(evolved?50:0):id==="weapon_pistol"?rank*14:0);
+  if(!state.reload&&!state.cooldown&&state.ammo&&id==="weapon_motion_tracker"){s.radarUntil=s.tick+180+rank*30+(evolved?120:0);s.radarRange=range+rank*40+(evolved?160:0);state.ammo--;state.cooldown=w.interval;if(!state.ammo)state.reload=w.reload;return;}
+  if(!state.reload&&!state.cooldown&&state.ammo&&id==="weapon_acid_neutralizer"){const radius=range+rank*10+(evolved?50:0),before=s.acid.length;s.acid=s.acid.filter(a=>!(dist(p,a)<=radius&&clearLine(s.grid,p,a)));if(before!==s.acid.length){s.effects.push({x:p.x,y:p.y,angle:0,range:radius,half:Math.PI,until:s.tick+20,kind:"neutralize"});state.ammo--;state.cooldown=w.interval;if(!state.ammo)state.reload=w.reload;}return;}
   let target=null,score=Infinity;
   if(!state.reload&&!state.cooldown&&state.ammo)for(const e of s.enemies){
     const d=dist(p,e),priority=d-(e.type==="hugger"&&d<110?65:0);
-    if(!e.dead&&d<range&&priority<score&&clearLine(s.grid,p,e)){target=e;score=priority;}
+    if(!e.dead&&(id!=="weapon_em_pulse"||e.type==="security_synth")&&d<range&&priority<score&&clearLine(s.grid,p,e)){target=e;score=priority;}
   }
+  if(target&&id==="weapon_sentry"&&(s.sentries.length>=2||!fits(s.grid,p.x,p.y,12)))target=null;
+  if(target&&id==="weapon_mines"&&(s.mines.length>=12||!fits(s.grid,p.x,p.y,8)))target=null;
+  if(target&&id==="weapon_apc_support"&&s.strikes.length>=6)target=null;
   if(target){
     state.angle=Math.atan2(target.y-p.y,target.x-p.x);state.ammo--;
     state.cooldown=Math.max(5,w.interval-(id==="weapon_m41a"?rank:0));s.shot++;
     const power=w.damage+(state.rank-1)*w.bonus,a=state.angle;
-    if(id==="weapon_m240"){
+    if(id==="weapon_sentry"){
+      s.sentries.push({x:p.x,y:p.y,ammo:45,nextShot:s.tick,expires:s.tick+1800+rank*60,damage:power,interval:evolved?12:18,range:300+rank*10+(evolved?50:0)});
+    }else if(id==="weapon_mines"){
+      s.mines.push({x:p.x,y:p.y,armAt:s.tick+30,until:s.tick+1200,damage:power,blast:48+rank*3+(evolved?18:0)});
+    }else if(id==="weapon_apc_support"){
+      s.strikes.push({x:target.x,y:target.y,at:s.tick+90,damage:power,blast:55+rank*5+(evolved?25:0)});
+    }else if(id==="weapon_em_pulse"){
+      const radius=range+rank*12+(evolved?65:0);
+      for(const e of s.enemies)if(e.type==="security_synth"&&!e.dead&&dist(p,e)<=radius&&clearLine(s.grid,p,e)){e.stunUntil=s.tick+120+rank*20+(evolved?60:0);e.windup=0;}
+      s.effects.push({x:p.x,y:p.y,angle:0,range:radius,half:Math.PI,until:s.tick+20,kind:"emp"});
+    }else if(id==="weapon_m240"){
       const half=evolved?.75:.45;
       s.effects.push({x:p.x,y:p.y,angle:a,range,half,until:s.tick+12});
       for(const e of s.enemies){const delta=Math.atan2(Math.sin(Math.atan2(e.y-p.y,e.x-p.x)-a),Math.cos(Math.atan2(e.y-p.y,e.x-p.x)-a));if(!e.dead&&dist(p,e)<=range&&Math.abs(delta)<=half&&clearLine(s.grid,p,e)){e.hp-=power;if(e.hp<=0)kill(s,e);}}
@@ -234,28 +256,32 @@ export function step(s,input={}){
   if(input.door)interactDoor(s);
   const seconds=s.tick/TICK;
   if(s.tick>=s.nextSpawn){
-    const roll=random(s);const type=seconds>90&&roll<.16?"spitter":seconds>60&&roll<.36?"hugger":seconds>20&&roll<.45?"egg":"warrior";
-    spawn(s,type);s.nextSpawn=s.tick+Math.max(22,100-Math.floor(seconds/4));
+    const roll=random(s);const type=seconds>110&&roll<.09?"security_synth":seconds>90&&roll<.20?"spitter":seconds>60&&roll<.36?"hugger":seconds>20&&roll<.45?"egg":"warrior";
+    if(s.enemies.length<ENEMY_CAP-1)spawn(s,type);s.nextSpawn=s.tick+Math.max(22,100-Math.floor(seconds/4));
   }
-  if(seconds>=300&&!s.bossSpawned&&spawn(s,"elite")){s.bossSpawned=true;event(s,"ALERTE : unité élite détectée.");}
+  if(seconds>=300&&!s.bossSpawned&&spawn(s,"elite",{finalElite:true})){s.bossSpawned=true;event(s,"ALERTE : élite final détecté.");}
+  else if(seconds<300){const due=ELITE_TIMES.find(t=>seconds>=t&&!s.eliteMilestones.includes(t));if(due!==undefined&&spawn(s,"elite",{finalElite:false,hp:100+due/3})){s.eliteMilestones.push(due);event(s,"ALERTE : élite intermédiaire détecté.");}}
   fireWeapon(s,s.weaponId,p,s.evolved,!!input.reload);
   for(const item of s.supportWeapons)fireWeapon(s,item.weaponId,item,item.evolved);
   s.sentries=s.sentries.filter(t=>t.ammo>0&&t.expires>s.tick);
-  for(const t of s.sentries){if(s.tick<t.nextShot)continue;let target=null,range=300;for(const e of s.enemies){const d=dist(t,e);if(!e.dead&&d<range&&clearLine(s.grid,t,e)){target=e;range=d;}}if(target){const a=Math.atan2(target.y-t.y,target.x-t.x);s.bullets.push({x:t.x,y:t.y,vx:Math.cos(a)*480,vy:Math.sin(a)*480,damage:7,life:42});t.ammo--;t.nextShot=s.tick+18;}}
+  for(const t of s.sentries){if(s.tick<t.nextShot)continue;let target=null,range=t.range??300;for(const e of s.enemies){const d=dist(t,e);if(!e.dead&&d<range&&clearLine(s.grid,t,e)){target=e;range=d;}}if(target){const a=Math.atan2(target.y-t.y,target.x-t.x);s.bullets.push({x:t.x,y:t.y,vx:Math.cos(a)*480,vy:Math.sin(a)*480,damage:t.damage??7,life:Math.ceil((t.range??300)/8)});t.ammo--;t.nextShot=s.tick+(t.interval??18);}}
   for(const b of s.bullets){if(b.life<=0)continue;const px=b.x,py=b.y;b.x+=b.vx/TICK;b.y+=b.vy/TICK;b.life--;
     if(b.kind==="grenade"){if(!floor(s.grid,b.x,b.y)){b.x=px;b.y=py;b.life=0;}if(s.enemies.some(e=>!e.dead&&dist(b,e)<e.r+3))b.life=0;if(b.life<=0)explode(s,b);continue;}
     if(!floor(s.grid,b.x,b.y)){b.life=0;continue;}
     for(const e of s.enemies)if(!e.dead&&dist(b,e)<e.r+3&&!(b.hitIds||[]).includes(e.id)){e.hp-=b.damage;if(e.hp<=0)kill(s,e);if(b.pierce>0){b.pierce--;b.hitIds.push(e.id);}else b.life=0;break;}
   }
   s.bullets=s.bullets.filter(b=>b.life>0);
+  s.mines=s.mines.filter(m=>{if(s.tick>=m.until)return false;if(s.tick>=m.armAt&&s.enemies.some(e=>!e.dead&&dist(m,e)<35+e.r&&clearLine(s.grid,m,e))){if(floor(s.grid,m.x,m.y))explode(s,m);return false;}return true;});
+  s.strikes=s.strikes.filter(m=>{if(s.tick<m.at)return true;if(floor(s.grid,m.x,m.y))explode(s,m);return false;});
   s.zones=s.zones.filter(z=>z.until>s.tick);
   for(const z of s.zones)if(s.tick>=z.nextTick){z.nextTick=s.tick+30;for(const e of s.enemies)if(!e.dead&&dist(z,e)<=z.r+e.r&&clearLine(s.grid,z,e)){e.hp-=z.damage;if(e.hp<=0)kill(s,e);}}
   for(const e of [...s.enemies]){
     if(e.dead)continue;
     const d=dist(e,p);
     if(e.type==="egg"){if(d<100&&clearLine(s.grid,e,p)){e.hatch++;if(e.hatch>=75){const h=addEnemy(s,"hugger",e.x,e.y);if(h){e.dead=true;event(s,"Œuf ouvert.");}}}continue;}
-    if(e.type==="spitter"){
-      if(e.windup>0){e.windup--;if(e.windup===0&&clearLine(s.grid,e,p)){s.enemyShots.push({x:e.x,y:e.y,vx:Math.cos(e.aimAngle)*210,vy:Math.sin(e.aimAngle)*210,life:100,damage:9});e.spitReady=s.tick+150;}continue;}
+    if((e.stunUntil??0)>s.tick)continue;
+    if(e.type==="spitter"||e.type==="security_synth"){
+      if(e.windup>0){e.windup--;if(e.windup===0&&clearLine(s.grid,e,p)){const kinetic=e.type==="security_synth",speed=kinetic?270:210;s.enemyShots.push({x:e.x,y:e.y,vx:Math.cos(e.aimAngle)*speed,vy:Math.sin(e.aimAngle)*speed,life:100,damage:kinetic?7:9,...(kinetic?{kind:"kinetic"}:{})});e.spitReady=s.tick+150;}continue;}
       if(d<300&&d>65&&clearLine(s.grid,e,p)){if(s.tick>=e.spitReady){e.windup=36;e.aimAngle=Math.atan2(p.y-e.y,p.x-e.x);}continue;}
     }
     let dest=p;
@@ -277,11 +303,11 @@ export function step(s,input={}){
     }
   }
   s.enemies=s.enemies.filter(e=>!e.dead);
-  for(const b of s.enemyShots){b.x+=b.vx/TICK;b.y+=b.vy/TICK;b.life--;if(!floor(s.grid,b.x,b.y)){b.life=0;continue;}if(dist(p,b)<p.r+5){damage(s,b.damage);b.life=0;}if(b.life===0)s.acid.push({x:b.x,y:b.y,r:16,until:s.tick+120});}
+  for(const b of s.enemyShots){b.x+=b.vx/TICK;b.y+=b.vy/TICK;b.life--;if(!floor(s.grid,b.x,b.y)){b.life=0;continue;}if(dist(p,b)<p.r+5){damage(s,b.damage);b.life=0;}if(b.life===0&&b.kind!=="kinetic")s.acid.push({x:b.x,y:b.y,r:16,until:s.tick+120});}
   s.enemyShots=s.enemyShots.filter(b=>b.life>0);
   s.effects=s.effects.filter(e=>e.until>s.tick);
   s.acid=s.acid.filter(a=>a.until>s.tick);
-  if(s.acid.some(a=>dist(a,p)<a.r+p.r)&&s.tick%20===0)damage(s,3);
+  if(s.acid.some(a=>dist(a,p)<a.r+p.r&&clearLine(s.grid,a,p))&&s.tick%20===0)damage(s,Math.max(1,3-Math.floor(passiveRank(s,"passive_filter")/2)));
   s.drops=s.drops.filter(o=>{const d=dist(o,p);if(d<48&&clearLine(s.grid,o,p)){p.xp+=o.xp;return false;}return true;});
   if(s.state==="dead")return;
   if(input.interact){if(!s.terminal.activated&&dist(p,s.terminal)<48&&clearLine(s.grid,p,s.terminal)){s.terminal.activated=true;event(s,"Relais activé.");}else evolve(s);}
@@ -290,4 +316,4 @@ export function step(s,input={}){
     s.offers=upgradeOffers(s);
     s.state="upgrade";}
 }
-export function snapshot(s){return JSON.stringify({tick:s.tick,rng:s.rng,p:s.p,enemies:s.enemies,bullets:s.bullets,drops:s.drops,acid:s.acid,state:s.state,kills:s.kills,bossSpawned:s.bossSpawned,bossDefeated:s.bossDefeated,sentries:s.sentries,deployReady:s.deployReady,chests:s.chests,evolved:s.evolved,terminal:s.terminal,doors:s.doors,weaponId:s.weaponId,specialization:s.specialization,enemyShots:s.enemyShots,effects:s.effects,supportWeapons:s.supportWeapons,extraPassives:s.extraPassives,zones:s.zones});}
+export function snapshot(s){return JSON.stringify({tick:s.tick,rng:s.rng,p:s.p,enemies:s.enemies,bullets:s.bullets,drops:s.drops,acid:s.acid,state:s.state,kills:s.kills,bossSpawned:s.bossSpawned,bossDefeated:s.bossDefeated,sentries:s.sentries,deployReady:s.deployReady,chests:s.chests,evolved:s.evolved,terminal:s.terminal,doors:s.doors,weaponId:s.weaponId,specialization:s.specialization,enemyShots:s.enemyShots,effects:s.effects,supportWeapons:s.supportWeapons,extraPassives:s.extraPassives,zones:s.zones,mines:s.mines,strikes:s.strikes,radarUntil:s.radarUntil,radarRange:s.radarRange,eliteMilestones:s.eliteMilestones});}
