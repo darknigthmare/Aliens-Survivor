@@ -1,6 +1,14 @@
 // Technical spike only. Original debug primitives, no film assets. Values are unbalanced test hypotheses.
 export const TICK = 60, TILE = 32, COLS = 64, ROWS = 44, DURATION = 360;
 export const IDS = Object.freeze({hero:"colonial_marine_original",weapon:"weapon_m41a",stage:"original_outpost",warrior:"xeno_warrior_1986",hugger:"xeno_facehugger",egg:"xeno_ovomorph",passive:"passive_cadence"});
+// Weapon profiles are fictional balancing values, not real firearm specifications.
+export const WEAPON_DEFS=Object.freeze({
+  weapon_m41a:{label:"M41A",mag:30,interval:14,reload:90,range:380,damage:8,bonus:3,passive:"passive_cadence",passiveLabel:"Cadence",evolution:"Salve de suppression"},
+  weapon_m56:{label:"M56",mag:60,interval:10,reload:135,range:410,damage:6,bonus:2,passive:"passive_stabilizer",passiveLabel:"Stabilisateur",evolution:"Tissage balistique"},
+  weapon_m240:{label:"M240",mag:24,interval:18,reload:120,range:150,damage:10,bonus:3,passive:"passive_fuel",passiveLabel:"Réservoir",evolution:"Rideau incendiaire"},
+  weapon_pistol:{label:"Pistolet de service",mag:12,interval:24,reload:60,range:310,damage:14,bonus:4,passive:"passive_precision",passiveLabel:"Précision",evolution:"Tir de couverture"}
+});
+export const ENEMY_CAP=180;
 export const ROOMS = [[2,13,18,17],[24,5,16,12],[24,23,11,10],[40,22,10,9],[53,11,8,18],[24,36,17,5]];
 export function layout(){
   const grid = new Uint8Array(COLS*ROWS);
@@ -79,15 +87,17 @@ export function interactDoor(s){
   return nearby.length>0&&toggleDoor(s,nearby[0].id);
 }
 function random(s){let x=s.rng>>>0;x^=x<<13;x^=x>>>17;x^=x<<5;s.rng=x>>>0;return s.rng/4294967296;}
-export function create(seed=12345){
-  const grid=layout(),p={...center(7,21),r:10,hp:100,maxHp:100,ammo:30,mag:30,reload:0,cooldown:0,invuln:0,rank:1,cadence:0,armor:0,level:1,xp:0,angle:0,slow:0};
-  const s={grid,p,seed:seed>>>0,rng:(seed>>>0)||1,tick:0,nextId:1,enemies:[],bullets:[],drops:[],acid:[],state:"run",paused:false,offers:[],kills:0,bossSpawned:false,bossDefeated:false,exit:center(57,20),nextSpawn:60,events:[],shot:0,sentries:[],deployReady:0,chests:[],evolved:false,terminal:{...center(31,10),activated:false},doors:Object.fromEntries(DOOR_DEFS.map(d=>[d.id,true]))};
+export function create(seed=12345,weaponId="weapon_m41a"){
+  if(!Object.hasOwn(WEAPON_DEFS,weaponId))throw new Error("Unknown prototype weapon");
+  const w=WEAPON_DEFS[weaponId];
+  const grid=layout(),p={...center(7,21),r:10,hp:100,maxHp:100,ammo:w.mag,mag:w.mag,reload:0,cooldown:0,invuln:0,rank:1,cadence:0,armor:0,level:1,xp:0,angle:0,slow:0};
+  const s={grid,p,seed:seed>>>0,rng:(seed>>>0)||1,tick:0,nextId:1,enemies:[],bullets:[],drops:[],acid:[],state:"run",paused:false,offers:[],kills:0,bossSpawned:false,bossDefeated:false,exit:center(57,20),nextSpawn:60,events:[],shot:0,sentries:[],deployReady:0,chests:[],evolved:false,terminal:{...center(31,10),activated:false},doors:Object.fromEntries(DOOR_DEFS.map(d=>[d.id,true])),weaponId,specialization:0,enemyShots:[],effects:[]};
   rebuildNav(s);return s;
 }
-const stats={warrior:{hp:34,r:10,speed:70,damage:8,xp:3},hugger:{hp:10,r:6,speed:118,damage:4,xp:2},egg:{hp:18,r:12,speed:0,damage:0,xp:2},elite:{hp:220,r:17,speed:55,damage:16,xp:15}};
+const stats={warrior:{hp:34,r:10,speed:70,damage:8,xp:3},hugger:{hp:10,r:6,speed:118,damage:4,xp:2},egg:{hp:18,r:12,speed:0,damage:0,xp:2},spitter:{hp:28,r:10,speed:55,damage:5,xp:4},elite:{hp:220,r:17,speed:55,damage:16,xp:15}};
 export function addEnemy(s,type,x,y){
-  if(!stats[type]||!fits(s.grid,x,y,stats[type].r)||s.enemies.length>=180)return null;
-  const e={...stats[type],id:s.nextId++,type,x,y,nextHit:0,hatch:0};s.enemies.push(e);return e;
+  if(!stats[type]||!fits(s.grid,x,y,stats[type].r)||s.enemies.length>=ENEMY_CAP)return null;
+  const e={...stats[type],id:s.nextId++,type,x,y,nextHit:0,hatch:0,...(type==="spitter"?{windup:0,spitReady:0,aimAngle:0}:{})};s.enemies.push(e);return e;
 }
 function event(s,text){s.events.push({tick:s.tick,text});if(s.events.length>8)s.events.shift();}
 function spawn(s,type){
@@ -102,6 +112,7 @@ export function choose(s,id){
   if(s.state!=="upgrade"||!s.offers.includes(id))return false;
   if(id==="damage")s.p.rank=Math.min(8,s.p.rank+1);
   if(id==="cadence")s.p.cadence=Math.min(5,s.p.cadence+1);
+  if(id==="specialization")s.specialization=Math.min(5,s.specialization+1);
   if(id==="armor")s.p.armor=Math.min(5,s.p.armor+1);
   if(id==="heal")s.p.hp=Math.min(s.p.maxHp,s.p.hp+25);
   s.state="run";s.offers=[];return true;
@@ -111,9 +122,9 @@ export function deploy(s){
   s.sentries.push({x:s.p.x,y:s.p.y,ammo:45,nextShot:s.tick,expires:s.tick+1800});s.deployReady=s.tick+2400;event(s,"Sentinelle déployée.");return true;
 }
 export function evolve(s){
-  if(s.state!=="run"||s.paused||s.evolved||s.p.rank<8||s.p.cadence<3)return false;
+  if(s.state!=="run"||s.paused||s.evolved||s.p.rank<8||(s.weaponId==="weapon_m41a"?s.p.cadence:s.specialization)<3)return false;
   const i=s.chests.findIndex(c=>dist(s.p,c)<48&&clearLine(s.grid,s.p,c));if(i<0)return false;
-  s.chests.splice(i,1);s.evolved=true;event(s,"Évolution : Salve de suppression");return true;
+  s.chests.splice(i,1);s.evolved=true;event(s,"Évolution : "+WEAPON_DEFS[s.weaponId].evolution);return true;
 }
 function kill(s,e){
   if(e.dead)return;e.dead=true;s.kills++;s.drops.push({x:e.x,y:e.y,xp:e.xp});
@@ -123,37 +134,50 @@ function kill(s,e){
 function damage(s,amount){if(s.p.invuln>0)return;s.p.hp=Math.max(0,s.p.hp-amount);s.p.invuln=36;if(!s.p.hp){s.state="dead";event(s,"Signal perdu.");}}
 export function step(s,input={}){
   if(s.state!=="run"||s.paused)return;
-  const p=s.p;s.tick++;if(input.deploy)deploy(s);p.cooldown=Math.max(0,p.cooldown-1);p.invuln=Math.max(0,p.invuln-1);p.slow=Math.max(0,p.slow-1);
+  const p=s.p,w=WEAPON_DEFS[s.weaponId];s.tick++;if(input.deploy)deploy(s);p.cooldown=Math.max(0,p.cooldown-1);p.invuln=Math.max(0,p.invuln-1);p.slow=Math.max(0,p.slow-1);
   if(p.reload>0&&--p.reload===0)p.ammo=p.mag;
-  if(input.reload&&p.ammo<p.mag&&!p.reload)p.reload=90;
+  if(input.reload&&p.ammo<p.mag&&!p.reload)p.reload=w.reload;
   let dx=Number(input.x)||0,dy=Number(input.y)||0;let mag=Math.hypot(dx,dy);
   if(mag>0){const speed=(p.slow?105:180)/TICK;move(s.grid,p,dx/Math.max(1,mag)*speed,dy/Math.max(1,mag)*speed);}
   if(s.navOrigin!==cell(p.x,p.y)||s.tick%60===1)rebuildNav(s);
   if(input.door)interactDoor(s);
   const seconds=s.tick/TICK;
   if(s.tick>=s.nextSpawn){
-    const type=seconds>60&&random(s)<.24?"hugger":seconds>20&&random(s)<.12?"egg":"warrior";
+    const roll=random(s);const type=seconds>90&&roll<.16?"spitter":seconds>60&&roll<.36?"hugger":seconds>20&&roll<.45?"egg":"warrior";
     spawn(s,type);s.nextSpawn=s.tick+Math.max(22,100-Math.floor(seconds/4));
   }
   if(seconds>=300&&!s.bossSpawned&&spawn(s,"elite")){s.bossSpawned=true;event(s,"ALERTE : unité élite détectée.");}
   let target=null,score=Infinity;
-  for(const e of s.enemies){const d=dist(p,e);const priority=d-(e.type==="hugger"&&d<110?65:0);if(!e.dead&&d<380&&priority<score&&clearLine(s.grid,p,e)){target=e;score=priority;}}
+  for(const e of s.enemies){const d=dist(p,e);const priority=d-(e.type==="hugger"&&d<110?65:0);if(!e.dead&&d<(w.range+(s.weaponId==="weapon_m240"?s.specialization*6:s.weaponId==="weapon_pistol"?s.specialization*14:0))&&priority<score&&clearLine(s.grid,p,e)){target=e;score=priority;}}
   if(target&&!p.reload&&!p.cooldown&&p.ammo){
-    p.angle=Math.atan2(target.y-p.y,target.x-p.x);p.ammo--;p.cooldown=Math.max(5,14- p.cadence);s.shot++;
-    for(const offset of (s.evolved?[-.12,0,.12]:[0])){const a=p.angle+offset;s.bullets.push({x:p.x,y:p.y,vx:Math.cos(a)*480,vy:Math.sin(a)*480,damage:8+(p.rank-1)*3,life:48});}
+    p.angle=Math.atan2(target.y-p.y,target.x-p.x);p.ammo--;p.cooldown=Math.max(5,w.interval-(s.weaponId==="weapon_m41a"?p.cadence:0));s.shot++;
+    const power=w.damage+(p.rank-1)*w.bonus;
+    if(s.weaponId==="weapon_m240"){
+      const reach=w.range+s.specialization*6+(s.evolved?50:0),half=s.evolved?.75:.45;
+      s.effects.push({x:p.x,y:p.y,angle:p.angle,range:reach,half,until:s.tick+12});
+      for(const e of s.enemies){const a=Math.atan2(e.y-p.y,e.x-p.x)-p.angle,delta=Math.atan2(Math.sin(a),Math.cos(a));if(!e.dead&&dist(p,e)<=reach&&Math.abs(delta)<=half&&clearLine(s.grid,p,e)){e.hp-=power;if(e.hp<=0)kill(s,e);}}
+    }else{
+      const offsets=s.weaponId==="weapon_m41a"&&s.evolved?[-.12,0,.12]:s.weaponId==="weapon_m56"&&s.evolved?[-.04,.04]:[0];
+      const spread=s.weaponId==="weapon_m56"?(random(s)-.5)*.18/(1+s.specialization*.5):0;
+      for(const offset of offsets){const a=p.angle+offset+spread;s.bullets.push({x:p.x,y:p.y,vx:Math.cos(a)*480,vy:Math.sin(a)*480,damage:power,life:Math.ceil((w.range+(s.weaponId==="weapon_pistol"?s.specialization*14:0))/8),...(s.weaponId==="weapon_pistol"&&s.evolved?{pierce:1,hitIds:[]}:{})});}
+    }
   }
-  if(!p.ammo&&!p.reload)p.reload=90;
+  if(!p.ammo&&!p.reload)p.reload=w.reload;
   s.sentries=s.sentries.filter(t=>t.ammo>0&&t.expires>s.tick);
   for(const t of s.sentries){if(s.tick<t.nextShot)continue;let target=null,range=300;for(const e of s.enemies){const d=dist(t,e);if(!e.dead&&d<range&&clearLine(s.grid,t,e)){target=e;range=d;}}if(target){const a=Math.atan2(target.y-t.y,target.x-t.x);s.bullets.push({x:t.x,y:t.y,vx:Math.cos(a)*480,vy:Math.sin(a)*480,damage:7,life:42});t.ammo--;t.nextShot=s.tick+18;}}
   for(const b of s.bullets){if(b.life<=0)continue;b.x+=b.vx/TICK;b.y+=b.vy/TICK;b.life--;
     if(!floor(s.grid,b.x,b.y)){b.life=0;continue;}
-    for(const e of s.enemies)if(!e.dead&&dist(b,e)<e.r+3){e.hp-=b.damage;b.life=0;if(e.hp<=0)kill(s,e);break;}
+    for(const e of s.enemies)if(!e.dead&&dist(b,e)<e.r+3&&!(b.hitIds||[]).includes(e.id)){e.hp-=b.damage;if(e.hp<=0)kill(s,e);if(b.pierce>0){b.pierce--;b.hitIds.push(e.id);}else b.life=0;break;}
   }
   s.bullets=s.bullets.filter(b=>b.life>0);
   for(const e of [...s.enemies]){
     if(e.dead)continue;
     const d=dist(e,p);
     if(e.type==="egg"){if(d<100&&clearLine(s.grid,e,p)){e.hatch++;if(e.hatch>=75){const h=addEnemy(s,"hugger",e.x,e.y);if(h){e.dead=true;event(s,"Œuf ouvert.");}}}continue;}
+    if(e.type==="spitter"){
+      if(e.windup>0){e.windup--;if(e.windup===0&&clearLine(s.grid,e,p)){s.enemyShots.push({x:e.x,y:e.y,vx:Math.cos(e.aimAngle)*210,vy:Math.sin(e.aimAngle)*210,life:100,damage:9});e.spitReady=s.tick+150;}continue;}
+      if(d<300&&d>65&&clearLine(s.grid,e,p)){if(s.tick>=e.spitReady){e.windup=36;e.aimAngle=Math.atan2(p.y-e.y,p.x-e.x);}continue;}
+    }
     let dest=p;
     if(!pathClear(s.grid,e,p,e.r)){
       const i=cell(e.x,e.y),nav=e.r>16?s.navLarge:s.nav;
@@ -173,6 +197,9 @@ export function step(s,input={}){
     }
   }
   s.enemies=s.enemies.filter(e=>!e.dead);
+  for(const b of s.enemyShots){b.x+=b.vx/TICK;b.y+=b.vy/TICK;b.life--;if(!floor(s.grid,b.x,b.y)){b.life=0;continue;}if(dist(p,b)<p.r+5){damage(s,b.damage);b.life=0;}if(b.life===0)s.acid.push({x:b.x,y:b.y,r:16,until:s.tick+120});}
+  s.enemyShots=s.enemyShots.filter(b=>b.life>0);
+  s.effects=s.effects.filter(e=>e.until>s.tick);
   s.acid=s.acid.filter(a=>a.until>s.tick);
   if(s.acid.some(a=>dist(a,p)<a.r+p.r)&&s.tick%20===0)damage(s,3);
   s.drops=s.drops.filter(o=>{const d=dist(o,p);if(d<48&&clearLine(s.grid,o,p)){p.xp+=o.xp;return false;}return true;});
@@ -180,7 +207,7 @@ export function step(s,input={}){
   if(input.interact){if(!s.terminal.activated&&dist(p,s.terminal)<48&&clearLine(s.grid,p,s.terminal)){s.terminal.activated=true;event(s,"Relais activé.");}else evolve(s);}
   if(seconds>=DURATION&&s.bossDefeated&&s.terminal.activated&&dist(p,s.exit)<40&&input.interact){s.state="won";event(s,"Extraction réussie.");return;}
   if(p.xp>=needed(p)){p.xp-=needed(p);p.level++;
-    s.offers=[...(p.rank<8?["damage"]:[]),...(p.cadence<5?["cadence"]:[]),...(p.armor<5?["armor"]:[]),"heal"].slice(0,3);
+    s.offers=[...(p.rank<8?["damage"]:[]),...(s.weaponId==="weapon_m41a"?(p.cadence<5?["cadence"]:[]):(s.specialization<5?["specialization"]:[])),...(p.armor<5?["armor"]:[]),"heal"].slice(0,3);
     s.state="upgrade";}
 }
-export function snapshot(s){return JSON.stringify({tick:s.tick,rng:s.rng,p:s.p,enemies:s.enemies,bullets:s.bullets,drops:s.drops,acid:s.acid,state:s.state,kills:s.kills,bossSpawned:s.bossSpawned,bossDefeated:s.bossDefeated,sentries:s.sentries,deployReady:s.deployReady,chests:s.chests,evolved:s.evolved,terminal:s.terminal,doors:s.doors});}
+export function snapshot(s){return JSON.stringify({tick:s.tick,rng:s.rng,p:s.p,enemies:s.enemies,bullets:s.bullets,drops:s.drops,acid:s.acid,state:s.state,kills:s.kills,bossSpawned:s.bossSpawned,bossDefeated:s.bossDefeated,sentries:s.sentries,deployReady:s.deployReady,chests:s.chests,evolved:s.evolved,terminal:s.terminal,doors:s.doors,weaponId:s.weaponId,specialization:s.specialization,enemyShots:s.enemyShots,effects:s.effects});}

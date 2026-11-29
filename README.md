@@ -103,3 +103,7 @@ Tous les éléments de contenu de la bible sont **PLANIFIÉS**, sauf preuve expl
 ## v0.61 — Rogue Incursion, sas et sauvegarde
 
 [Chapitre 91](docs/bible/91_ROGUE_DOORS_SAVE.md) : neuf fichiers officiels examinés, variantes d'édition et pistes d'assets retirés/modifiés; prototype avec deux sas et reprise locale de partie. Aucun sprite final ni achèvement exhaustif présumé.
+
+## v0.62 — Isolation et arsenal prototype
+
+[Chapitre 92](docs/bible/92_ISOLATION_DLC_AND_ARSENAL.md) : identifiants de cartes et missions, pistes cut content et quatre profils d'armes de départ. Spitter, projectiles séparés et migration sauvegarde v1/v2. Aucun sprite final présumé.
