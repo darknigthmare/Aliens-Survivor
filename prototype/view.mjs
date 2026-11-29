@@ -1,19 +1,25 @@
-import {TICK,TILE,COLS,ROWS,ROOMS,DURATION,create,step,choose} from "./core.mjs";
+import {TICK,TILE,COLS,ROWS,ROOMS,DURATION,create,step,choose,DOOR_DEFS,doorCenter} from "./core.mjs";
+import {SAVE_KEY,serializeRun,restoreRun} from "./save.mjs";
 const canvas=document.querySelector("#game"),ctx=canvas.getContext("2d"),hud=document.querySelector("#hud"),status=document.querySelector("#status"),choices=document.querySelector("#choices");
-let s=create(),keys=new Set(),last=performance.now(),acc=0,previous="",reload=false,interact=false,deploy=false;
+let s=create(),keys=new Set(),last=performance.now(),acc=0,previous="",reload=false,interact=false,deploy=false,door=false;
 const keymap={w:"up",z:"up",arrowup:"up",a:"left",q:"left",arrowleft:"left",s:"down",arrowdown:"down",d:"right",arrowright:"right"};
-addEventListener("keydown",e=>{const k=e.key.toLowerCase();if(keymap[k]){keys.add(keymap[k]);e.preventDefault();}if(!e.repeat){if(k==="r")reload=true;if(k==="e")interact=true;if(k==="f")deploy=true;if(k==="p")toggle();}});
+addEventListener("keydown",e=>{const k=e.key.toLowerCase();if(keymap[k]){keys.add(keymap[k]);e.preventDefault();}if(!e.repeat){if(k==="r")reload=true;if(k==="e")interact=true;if(k==="f")deploy=true;if(k==="g")door=true;if(k==="p")toggle();}});
 addEventListener("keyup",e=>keys.delete(keymap[e.key.toLowerCase()]));
 addEventListener("blur",()=>{keys.clear();s.paused=true;});
 document.addEventListener("visibilitychange",()=>{if(document.hidden){keys.clear();s.paused=true;acc=0;}});
 for(const b of document.querySelectorAll("[data-key]")){b.addEventListener("pointerdown",e=>{b.setPointerCapture(e.pointerId);keys.add(b.dataset.key);});for(const ev of ["pointerup","pointercancel","lostpointercapture"])b.addEventListener(ev,()=>keys.delete(b.dataset.key));}
 function toggle(){if(s.state==="run"){s.paused=!s.paused;document.querySelector("#pause").textContent=s.paused?"Reprendre (P)":"Pause (P)";}}
-document.querySelector("#deploy").onclick=()=>deploy=true;document.querySelector("#pause").onclick=toggle;document.querySelector("#reload").onclick=()=>reload=true;document.querySelector("#interact").onclick=()=>interact=true;document.querySelector("#restart").onclick=()=>{s=create();keys.clear();previous="";acc=0;reload=false;interact=false;deploy=false;document.querySelector("#pause").textContent="Pause (P)";};
+document.querySelector("#door").onclick=()=>door=true;
+const saveStatus=document.querySelector("#save-status");
+document.querySelector("#save").onclick=()=>{try{localStorage.setItem(SAVE_KEY,serializeRun(s));saveStatus.textContent="Partie enregistrée sur cet appareil.";}catch(err){saveStatus.textContent="Enregistrement impossible : "+err.message;}};
+document.querySelector("#load").onclick=()=>{try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)throw new Error("Aucune partie enregistrée.");const restored=restoreRun(raw);s=restored;if(s.state==="run")s.paused=true;keys.clear();reload=interact=deploy=door=false;acc=0;previous="";saveStatus.textContent="Partie restaurée.";}catch(err){saveStatus.textContent="Reprise impossible : "+err.message;}};
+document.querySelector("#deploy").onclick=()=>deploy=true;document.querySelector("#pause").onclick=toggle;document.querySelector("#reload").onclick=()=>reload=true;document.querySelector("#interact").onclick=()=>interact=true;document.querySelector("#restart").onclick=()=>{s=create();keys.clear();previous="";acc=0;reload=false;interact=false;deploy=false;door=false;document.querySelector("#pause").textContent="Pause (P)";};
 const circle=(x,y,r,fill,stroke)=>{ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.stroke();}};
 function render(){
   const p=s.p,W=canvas.width,H=canvas.height,ox=Math.max(0,Math.min(COLS*TILE-W,p.x-W/2)),oy=Math.max(0,Math.min(ROWS*TILE-H,p.y-H/2));
   ctx.fillStyle="#0b1013";ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(-ox,-oy);
   for(let y=Math.floor(oy/TILE);y<Math.min(ROWS,Math.ceil((oy+H)/TILE));y++)for(let x=Math.floor(ox/TILE);x<Math.min(COLS,Math.ceil((ox+W)/TILE));x++){const f=s.grid[y*COLS+x];ctx.fillStyle=f?"#344145":"#151e23";ctx.fillRect(x*TILE,y*TILE,TILE,TILE);ctx.strokeStyle=f?"#3e4d50":"#1a242a";ctx.strokeRect(x*TILE,y*TILE,TILE,TILE);}
+  for(const def of DOOR_DEFS){const c=doorCenter(def);ctx.fillStyle=s.doors[def.id]?"#2f745c":"#9b6743";if(!s.doors[def.id])ctx.fillRect(def.x*TILE,def.y*TILE,def.w*TILE,def.h*TILE);circle(c.x,c.y,7,s.doors[def.id]?"#85d7ad":"#f5b46a","#dbe1d8");}
   ctx.font="13px monospace";ctx.fillStyle="#93aaa6";ROOMS.forEach(([x,y],i)=>ctx.fillText(["HANGAR","OPERATIONS","INFIRMERIE","ATELIER","EXTRACTION","LOCAL TECHNIQUE"][i],x*TILE+10,y*TILE+20));
   circle(s.exit.x,s.exit.y,32,s.tick/TICK>=DURATION&&s.bossDefeated&&s.terminal.activated?"#296d52":"#474f4c","#9ac1ae");
   circle(s.terminal.x,s.terminal.y,15,s.terminal.activated?"#3b8063":"#b78436","#d9e8dc");for(const c of s.chests){ctx.fillStyle="#d5ac4d";ctx.fillRect(c.x-8,c.y-6,16,12);}for(const t of s.sentries){circle(t.x,t.y,11,"#536762","#c3dacb");ctx.fillStyle="#a3d6b8";ctx.fillRect(t.x-12,t.y-18,24*t.ammo/45,3);}for(const a of s.acid)circle(a.x,a.y,a.r,"#6b8c306b","#afc958");
@@ -26,8 +32,9 @@ function render(){
   for(const e of s.enemies){const dx=(e.x-p.x)/10,dy=(e.y-p.y)/10;if(Math.hypot(dx,dy)<59)circle(rx+dx,ry+dy,2,e.type==="elite"?"#ff997a":"#9ecf9b");}
   const secs=Math.floor(s.tick/TICK),t=String(Math.floor(secs/60)).padStart(2,"0")+":"+String(secs%60).padStart(2,"0");
   const h=[t,"PV "+p.hp+"/"+p.maxHp,"Chargeur "+(p.reload?"RECHARGE":p.ammo+"/"+p.mag),"Niv. "+p.level,"XP "+p.xp,"Éliminations "+s.kills,"Menaces "+s.enemies.length,"Relais "+(s.terminal.activated?"OK":"À ACTIVER"),"Sentinelle "+Math.max(0,Math.ceil((s.deployReady-s.tick)/TICK))+"s",s.evolved?"ÉVOLUTION":"Arme "+p.rank+"/8"];const html=h.map(v=>"<span>"+v+"</span>").join("");if(hud.innerHTML!==html)hud.innerHTML=html;
+  document.querySelector("#pause").textContent=s.paused?"Reprendre (P)":"Pause (P)";
   const msg=s.state==="dead"?"Échec — relancer":s.state==="won"?"Extraction réussie":s.state==="upgrade"?"Choisir une amélioration":s.paused?"En pause":s.bossDefeated&&s.terminal.activated&&secs>=DURATION?"Extraction ouverte — rejoindre le cercle vert et appuyer E":s.events.at(-1)?.text||"Survivre à l'incident";
   if(status.textContent!==msg)status.textContent=msg;
   const sig=s.state+":"+s.offers.join(",")+":"+s.p.level;if(sig!==previous){previous=sig;choices.replaceChildren();if(s.state==="upgrade")for(const id of s.offers){const b=document.createElement("button");b.textContent={damage:"Puissance M41A",cadence:"Cadence",armor:"Blindage",heal:"Soins +25 PV"}[id];b.onclick=()=>choose(s,id);choices.append(b);}}
 }
-function frame(now){acc+=Math.min(.1,(now-last)/1000);last=now;let iterations=0;while(acc>=1/TICK&&iterations++<6){step(s,{x:Number(keys.has("right"))-Number(keys.has("left")),y:Number(keys.has("down"))-Number(keys.has("up")),reload,interact,deploy});reload=false;interact=false;deploy=false;acc-=1/TICK;}render();requestAnimationFrame(frame);}requestAnimationFrame(frame);
+function frame(now){acc+=Math.min(.1,(now-last)/1000);last=now;let iterations=0;while(acc>=1/TICK&&iterations++<6){step(s,{x:Number(keys.has("right"))-Number(keys.has("left")),y:Number(keys.has("down"))-Number(keys.has("up")),reload,interact,deploy,door});reload=false;interact=false;deploy=false;door=false;acc-=1/TICK;}render();requestAnimationFrame(frame);}requestAnimationFrame(frame);

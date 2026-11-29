@@ -1,0 +1,47 @@
+// Versioned local save. Never stores API credentials or external assets.
+import {create,restoreGrid,fits,floor,DOOR_DEFS} from "./core.mjs";
+export const SAVE_KEY="aliens-survivor-prototype-v1";
+const VERSION=1,MAX_CHARS=2000000;
+const omitted=new Set(["grid","nav","navLarge","navOrigin"]);
+function plain(s){return Object.fromEntries(Object.entries(s).filter(([k])=>!omitted.has(k)));}
+const record=v=>v!==null&&typeof v==="object"&&!Array.isArray(v);
+const finite=v=>typeof v==="number"&&Number.isFinite(v);
+const integer=v=>Number.isSafeInteger(v)&&v>=0;
+function require(ok,message){if(!ok)throw new Error("Sauvegarde invalide : "+message);}
+function point(v){return record(v)&&finite(v.x)&&finite(v.y);}
+function validateTree(v,depth=0){require(depth<10,"profondeur");if(typeof v==="number")require(finite(v),"nombre");else if(Array.isArray(v)){require(v.length<=12000,"tableau trop grand");for(const x of v)validateTree(x,depth+1);}else if(record(v)){for(const [k,x] of Object.entries(v)){require(!["__proto__","constructor","prototype"].includes(k),"clé interdite");validateTree(x,depth+1);}}else require(v===null||typeof v==="boolean"||typeof v==="string","type");}
+export function serializeRun(s){
+  return JSON.stringify({schemaVersion:VERSION,run:plain(s)});
+}
+export function restoreRun(raw){
+  require(typeof raw==="string"&&raw.length<=MAX_CHARS,"taille");
+  let doc;try{doc=JSON.parse(raw);}catch{throw new Error("Sauvegarde illisible.");}
+  require(record(doc)&&doc.schemaVersion===VERSION&&record(doc.run),"version");
+  validateTree(doc);
+  const d=doc.run,base=create(1),expected=Object.keys(plain(base));
+  require(expected.every(k=>Object.hasOwn(d,k))&&Object.keys(d).length===expected.length,"champs");
+  for(const k of ["seed","rng","tick","nextId","nextSpawn","kills","shot","deployReady"])require(integer(d[k]),k);
+  require(d.seed<=0xffffffff&&d.rng>0&&d.rng<=0xffffffff&&d.nextId>0,"graine/identifiant");
+  for(const k of ["paused","bossSpawned","bossDefeated","evolved"])require(typeof d[k]==="boolean",k);
+  require(["run","upgrade","dead","won"].includes(d.state),"état");
+  require(record(d.doors)&&Object.keys(d.doors).length===DOOR_DEFS.length&&DOOR_DEFS.every(def=>typeof d.doors[def.id]==="boolean"),"sas");
+  require(point(d.p)&&Object.keys(base.p).every(k=>finite(d.p[k])),"joueur");
+  const p=d.p;
+  require(p.r===base.p.r&&p.maxHp===base.p.maxHp&&p.mag===base.p.mag&&p.hp>=0&&p.hp<=p.maxHp&&integer(p.ammo)&&p.ammo<=p.mag&&integer(p.rank)&&p.rank>=1&&p.rank<=8&&integer(p.cadence)&&p.cadence<=5&&integer(p.armor)&&p.armor<=5&&integer(p.level)&&p.level>=1&&p.xp>=0&&["reload","cooldown","invuln","slow"].every(k=>integer(p[k])),"stats joueur");
+  require(point(d.exit)&&d.exit.x===base.exit.x&&d.exit.y===base.exit.y&&point(d.terminal)&&d.terminal.x===base.terminal.x&&d.terminal.y===base.terminal.y&&typeof d.terminal.activated==="boolean","objectifs");
+  const caps={enemies:180,bullets:1500,drops:12000,acid:12000,sentries:2,chests:100,events:8,offers:3};
+  for(const [k,cap] of Object.entries(caps))require(Array.isArray(d[k])&&d[k].length<=cap,k);
+  require(d.offers.every(v=>["damage","cadence","armor","heal"].includes(v))&&(d.state==="upgrade"?d.offers.length>0:d.offers.length===0),"choix");
+  const s={...base,...d};
+  restoreGrid(s);
+  require(fits(s.grid,p.x,p.y,p.r),"position joueur");
+  const enemyIds=new Set();
+  for(const e of d.enemies){require(point(e)&&["warrior","hugger","egg","elite"].includes(e.type)&&integer(e.id)&&e.id>0&&e.id<d.nextId&&!enemyIds.has(e.id)&&["hp","r","speed","damage","xp","nextHit","hatch"].every(k=>finite(e[k]))&&e.hp>0&&e.r>0&&e.r<=17&&e.speed>=0&&fits(s.grid,e.x,e.y,e.r),"ennemi");enemyIds.add(e.id);}
+  for(const b of d.bullets)require(point(b)&&["vx","vy","damage","life"].every(k=>finite(b[k]))&&b.life>0&&b.damage>=0,"projectile");
+  for(const o of d.drops)require(point(o)&&finite(o.xp)&&o.xp>0,"XP");
+  for(const a of d.acid)require(point(a)&&finite(a.r)&&a.r>0&&integer(a.until),"acide");
+  for(const t of d.sentries)require(point(t)&&integer(t.ammo)&&t.ammo<=45&&integer(t.nextShot)&&integer(t.expires)&&fits(s.grid,t.x,t.y,12),"sentinelle");
+  for(const c of d.chests)require(point(c),"coffre");
+  for(const ev of d.events)require(record(ev)&&integer(ev.tick)&&typeof ev.text==="string"&&ev.text.length<=200,"événement");
+  return s;
+}

@@ -5,3 +5,7 @@ Ce spike est distinct de la production finale : carte originale à six salles re
 
 ## v0.60
 Relais obligatoire avant extraction (E), sentinelle tactique F (45 tirs, durée 30 s et recharge 40 s, valeurs de test), coffre d'élite et évolution M41A au rang 8 avec Cadence 3. Les projectiles de l'évolution sont distincts. Tests supplémentaires ciblés. Aucun nouveau sprite ni son. Aucun playtest de l'interface ou équilibrage réel certifié.
+
+
+## v0.61
+Deux sas interactifs avec G (ou bouton tactile), réouverture locale, refus de fermer sur un acteur; la navigation recalcule les zones accessibles et utilise un champ spécifique pour l'élite de rayon supérieur à 16. Sauvegarde/reprise manuelle locale version 1, inclut objectifs, RNG, ennemis, projectiles, portes et choix d'amélioration. Reprise d'une partie active en pause. Pas de synchronisation cloud, ni migration d'une sauvegarde antérieure (aucune version précédente). Les valeurs, performances et l'interface restent à tester en jeu; aucun sprite final.

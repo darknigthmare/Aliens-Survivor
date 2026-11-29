@@ -10,6 +10,10 @@ export function layout(){
   return grid;
 }
 export const center=(x,y)=>({x:(x+.5)*TILE,y:(y+.5)*TILE});
+export const DOOR_DEFS=Object.freeze([
+  {id:"hangar_bulkhead",x:22,y:19,w:1,h:4},
+  {id:"operations_bulkhead",x:29,y:17,w:4,h:1}
+]);
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const cell=(x,y)=>Math.floor(y/TILE)*COLS+Math.floor(x/TILE);
 export function floor(grid,x,y){
@@ -28,17 +32,57 @@ export function clearLine(grid,a,b){
   return true;
 }
 const adjacent=i=>[i%COLS>0?i-1:-1,i%COLS<COLS-1?i+1:-1,i>=COLS?i-COLS:-1,i<COLS*(ROWS-1)?i+COLS:-1];
-export function field(grid,origin){
+export function field(grid,origin,radius=0){
   const d=new Int16Array(grid.length).fill(-1),q=[origin];
-  if(!grid[origin])return d;
+  const pass=i=>{if(!grid[i])return false;if(!radius)return true;const c=center(i%COLS,Math.floor(i/COLS));return fits(grid,c.x,c.y,radius);};
+  if(!pass(origin))return d;
   d[origin]=0;
-  for(let head=0;head<q.length;head++)for(const n of adjacent(q[head]))if(n>=0&&grid[n]&&d[n]<0){d[n]=d[q[head]]+1;q.push(n);}
+  for(let head=0;head<q.length;head++)for(const n of adjacent(q[head]))if(n>=0&&d[n]<0&&pass(n)){d[n]=d[q[head]]+1;q.push(n);}
   return d;
+}
+export function pathClear(grid,a,b,radius){
+  const steps=Math.max(1,Math.ceil(dist(a,b)/8));
+  for(let i=0;i<=steps;i++){const t=i/steps;if(!fits(grid,a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t,radius))return false;}
+  return true;
+}
+function doorTiles(def){const cells=[];for(let y=def.y;y<def.y+def.h;y++)for(let x=def.x;x<def.x+def.w;x++)cells.push(y*COLS+x);return cells;}
+export function doorCenter(def){return {x:(def.x+def.w/2)*TILE,y:(def.y+def.h/2)*TILE};}
+export function restoreGrid(s){
+  s.grid=layout();
+  for(const def of DOOR_DEFS)if(!s.doors[def.id])for(const i of doorTiles(def))s.grid[i]=0;
+  rebuildNav(s);
+}
+export function rebuildNav(s){
+  const origin=cell(s.p.x,s.p.y);
+  s.nav=field(s.grid,origin);
+  // The elite is wider than a tile. Find its nearest traversable goal in the player's connected component.
+  let goal=-1,best=Infinity;
+  for(let i=0;i<s.grid.length;i++){if(s.nav[i]<0)continue;const c=center(i%COLS,Math.floor(i/COLS));if(!fits(s.grid,c.x,c.y,17))continue;const score=dist(c,center(origin%COLS,Math.floor(origin/COLS)));if(score<best){best=score;goal=i;}}
+  s.navLarge=field(s.grid,goal,17);
+  s.navOrigin=origin;
+}
+function overlapsDoor(e,def){
+  const r=e.r??12;return e.x+r>def.x*TILE&&e.x-r<(def.x+def.w)*TILE&&e.y+r>def.y*TILE&&e.y-r<(def.y+def.h)*TILE;
+}
+export function toggleDoor(s,id){
+  const def=DOOR_DEFS.find(d=>d.id===id);
+  if(!def||s.state!=="run"||s.paused||dist(s.p,doorCenter(def))>88)return false;
+  // A closed bulkhead always remains locally reopenable from either side.
+  if(s.doors[id]&&[s.p,...s.enemies,...s.sentries].some(e=>!e.dead&&overlapsDoor(e,def)))return false;
+  s.doors[id]=!s.doors[id];
+  restoreGrid(s);
+  event(s,s.doors[id]?"Sas ouvert.":"Sas fermé.");
+  return true;
+}
+export function interactDoor(s){
+  const nearby=DOOR_DEFS.map(d=>({id:d.id,d:dist(s.p,doorCenter(d))})).filter(v=>v.d<=88).sort((a,b)=>a.d-b.d);
+  return nearby.length>0&&toggleDoor(s,nearby[0].id);
 }
 function random(s){let x=s.rng>>>0;x^=x<<13;x^=x>>>17;x^=x<<5;s.rng=x>>>0;return s.rng/4294967296;}
 export function create(seed=12345){
   const grid=layout(),p={...center(7,21),r:10,hp:100,maxHp:100,ammo:30,mag:30,reload:0,cooldown:0,invuln:0,rank:1,cadence:0,armor:0,level:1,xp:0,angle:0,slow:0};
-  return {grid,p,seed:seed>>>0,rng:(seed>>>0)||1,tick:0,nextId:1,enemies:[],bullets:[],drops:[],acid:[],state:"run",paused:false,offers:[],kills:0,bossSpawned:false,bossDefeated:false,exit:center(57,20),nav:field(grid,cell(p.x,p.y)),nextSpawn:60,events:[],shot:0,sentries:[],deployReady:0,chests:[],evolved:false,terminal:{...center(31,10),activated:false}};
+  const s={grid,p,seed:seed>>>0,rng:(seed>>>0)||1,tick:0,nextId:1,enemies:[],bullets:[],drops:[],acid:[],state:"run",paused:false,offers:[],kills:0,bossSpawned:false,bossDefeated:false,exit:center(57,20),nextSpawn:60,events:[],shot:0,sentries:[],deployReady:0,chests:[],evolved:false,terminal:{...center(31,10),activated:false},doors:Object.fromEntries(DOOR_DEFS.map(d=>[d.id,true]))};
+  rebuildNav(s);return s;
 }
 const stats={warrior:{hp:34,r:10,speed:70,damage:8,xp:3},hugger:{hp:10,r:6,speed:118,damage:4,xp:2},egg:{hp:18,r:12,speed:0,damage:0,xp:2},elite:{hp:220,r:17,speed:55,damage:16,xp:15}};
 export function addEnemy(s,type,x,y){
@@ -48,7 +92,7 @@ export function addEnemy(s,type,x,y){
 function event(s,text){s.events.push({tick:s.tick,text});if(s.events.length>8)s.events.shift();}
 function spawn(s,type){
   const candidates=ROOMS.flatMap(([x,y,w,h])=>[center(x+2,y+2),center(x+w-3,y+h-3),center(x+w-3,y+2)]);
-  const safe=candidates.filter(v=>dist(v,s.p)>330&&fits(s.grid,v.x,v.y,stats[type].r)&&s.nav[cell(v.x,v.y)]>=0);
+  const safe=candidates.filter(v=>dist(v,s.p)>330&&fits(s.grid,v.x,v.y,stats[type].r)&&(type==="elite"?s.navLarge:s.nav)[cell(v.x,v.y)]>=0);
   if(!safe.length)return false;
   const v=safe[Math.floor(random(s)*safe.length)];
   return !!addEnemy(s,type,v.x,v.y);
@@ -67,7 +111,7 @@ export function deploy(s){
   s.sentries.push({x:s.p.x,y:s.p.y,ammo:45,nextShot:s.tick,expires:s.tick+1800});s.deployReady=s.tick+2400;event(s,"Sentinelle déployée.");return true;
 }
 export function evolve(s){
-  if(s.evolved||s.p.rank<8||s.p.cadence<3)return false;
+  if(s.state!=="run"||s.paused||s.evolved||s.p.rank<8||s.p.cadence<3)return false;
   const i=s.chests.findIndex(c=>dist(s.p,c)<48&&clearLine(s.grid,s.p,c));if(i<0)return false;
   s.chests.splice(i,1);s.evolved=true;event(s,"Évolution : Salve de suppression");return true;
 }
@@ -84,7 +128,8 @@ export function step(s,input={}){
   if(input.reload&&p.ammo<p.mag&&!p.reload)p.reload=90;
   let dx=Number(input.x)||0,dy=Number(input.y)||0;let mag=Math.hypot(dx,dy);
   if(mag>0){const speed=(p.slow?105:180)/TICK;move(s.grid,p,dx/Math.max(1,mag)*speed,dy/Math.max(1,mag)*speed);}
-  if(s.tick%15===1)s.nav=field(s.grid,cell(p.x,p.y));
+  if(s.navOrigin!==cell(p.x,p.y)||s.tick%60===1)rebuildNav(s);
+  if(input.door)interactDoor(s);
   const seconds=s.tick/TICK;
   if(s.tick>=s.nextSpawn){
     const type=seconds>60&&random(s)<.24?"hugger":seconds>20&&random(s)<.12?"egg":"warrior";
@@ -108,16 +153,18 @@ export function step(s,input={}){
   for(const e of [...s.enemies]){
     if(e.dead)continue;
     const d=dist(e,p);
-    if(e.type==="egg"){if(d<100&&clearLine(s.grid,e,p)){e.hatch++;if(e.hatch>=75){e.dead=true;addEnemy(s,"hugger",e.x,e.y);event(s,"Œuf ouvert.");}}continue;}
+    if(e.type==="egg"){if(d<100&&clearLine(s.grid,e,p)){e.hatch++;if(e.hatch>=75){const h=addEnemy(s,"hugger",e.x,e.y);if(h){e.dead=true;event(s,"Œuf ouvert.");}}}continue;}
     let dest=p;
-    if(!clearLine(s.grid,e,p)){
-      const i=cell(e.x,e.y),valid=adjacent(i).filter(n=>n>=0&&s.nav[n]>=0&&(s.nav[i]<0||s.nav[n]<s.nav[i]));
-      valid.sort((a,b)=>s.nav[a]-s.nav[b]);const n=valid[0];
-      if(n!==undefined){const here=center(i%COLS,Math.floor(i/COLS));const there=center(n%COLS,Math.floor(n/COLS));dest=dist(e,here)>4?here:there;
-        // Align perpendicular to corridor, then walk through the shared tile edge.
-        if(n===i-1||n===i+1)dest=Math.abs(e.y-here.y)>2?{x:e.x,y:here.y}:there;
-        else dest=Math.abs(e.x-here.x)>2?{x:here.x,y:e.y}:there;
-      }else dest=e;
+    if(!pathClear(s.grid,e,p,e.r)){
+      const i=cell(e.x,e.y),nav=e.r>16?s.navLarge:s.nav;
+      const here=center(i%COLS,Math.floor(i/COLS));
+      const valid=adjacent(i).filter(n=>n>=0&&nav[n]>=0&&(nav[i]<0||nav[n]<nav[i]));
+      valid.sort((a,b)=>nav[a]-nav[b]);
+      dest=e;
+      // Prefer a forward traversable waypoint; only recenter if no forward step is safe.
+      // Recentering unconditionally would oscillate before the actor crosses a tile boundary.
+      for(const n of valid){const c=center(n%COLS,Math.floor(n/COLS));if(pathClear(s.grid,e,c,e.r)){dest=c;break;}}
+      if(dest===e&&nav[i]>=0&&dist(e,here)>2&&pathClear(s.grid,e,here,e.r))dest=here;
     }
     const l=dist(e,dest);
     if(l>2){const amount=Math.min(l,e.speed/TICK);move(s.grid,e,(dest.x-e.x)/l*amount,(dest.y-e.y)/l*amount);}
@@ -136,4 +183,4 @@ export function step(s,input={}){
     s.offers=[...(p.rank<8?["damage"]:[]),...(p.cadence<5?["cadence"]:[]),...(p.armor<5?["armor"]:[]),"heal"].slice(0,3);
     s.state="upgrade";}
 }
-export function snapshot(s){return JSON.stringify({tick:s.tick,rng:s.rng,p:s.p,enemies:s.enemies,bullets:s.bullets,drops:s.drops,acid:s.acid,state:s.state,kills:s.kills,bossSpawned:s.bossSpawned,bossDefeated:s.bossDefeated,sentries:s.sentries,deployReady:s.deployReady,chests:s.chests,evolved:s.evolved,terminal:s.terminal});}
+export function snapshot(s){return JSON.stringify({tick:s.tick,rng:s.rng,p:s.p,enemies:s.enemies,bullets:s.bullets,drops:s.drops,acid:s.acid,state:s.state,kills:s.kills,bossSpawned:s.bossSpawned,bossDefeated:s.bossDefeated,sentries:s.sentries,deployReady:s.deployReady,chests:s.chests,evolved:s.evolved,terminal:s.terminal,doors:s.doors});}

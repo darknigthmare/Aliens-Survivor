@@ -99,3 +99,7 @@ Tous les éléments de contenu de la bible sont **PLANIFIÉS**, sauf preuve expl
 ## v0.60 — Galerie ILM et prototype tactique
 
 [Chapitre 90](docs/bible/90_ILM_TACTICAL_SPIKE.md) : 27 références visuelles ILM (22 examinées, 5 inaccessibles), 4 compléments documentaires et nouvelles mécaniques isolées du prototype. Les références et tests ne certifient pas les assets 1:1.
+
+## v0.61 — Rogue Incursion, sas et sauvegarde
+
+[Chapitre 91](docs/bible/91_ROGUE_DOORS_SAVE.md) : neuf fichiers officiels examinés, variantes d'édition et pistes d'assets retirés/modifiés; prototype avec deux sas et reprise locale de partie. Aucun sprite final ni achèvement exhaustif présumé.
