@@ -1,0 +1,267 @@
+{
+  "sources": {
+    "archive": "https://aap.blackaris2001.org/TMP/TMP.html",
+    "queen": "https://www.sideshow.com/collectibles/aliens-alien-queen-hot-toys-915784",
+    "catalog": "https://www.sideshow.com/brands/alien/",
+    "aliens": "https://www.sideshow.com/brands/aliens/",
+    "auction": "https://am-s3-bucket-assets.s3.eu-west-2.amazonaws.com/vectis/prod/documents/b76b62f7-e4b5-ee11-a568-00224842dcb6/Catalogue.pdf",
+    "market": "https://www.ebay.fr/b/Figurines-et-statues-jouets-McFarlane-Toys-avec-alien/246/bn_7015498455"
+  },
+  "records": [
+    {
+      "id": "v55-1",
+      "work": "McFarlane MM5",
+      "name": "Big Chap",
+      "kind": "figure",
+      "sourceIds": [
+        "archive"
+      ],
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "status": "pending_media_review"
+    },
+    {
+      "id": "v55-2",
+      "work": "McFarlane MM5",
+      "name": "Predator 1987",
+      "kind": "figure",
+      "sourceIds": [
+        "archive"
+      ],
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "status": "pending_media_review"
+    },
+    {
+      "id": "v55-3",
+      "work": "McFarlane MM6",
+      "name": "Dog Alien",
+      "kind": "figure",
+      "sourceIds": [
+        "archive"
+      ],
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "status": "pending_media_review"
+    },
+    {
+      "id": "v55-4",
+      "work": "McFarlane MM6",
+      "name": "Resurrection Warrior",
+      "kind": "figure",
+      "sourceIds": [
+        "archive"
+      ],
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "status": "pending_media_review"
+    },
+    {
+      "id": "v55-5",
+      "work": "McFarlane MM6",
+      "name": "Predator 2",
+      "kind": "figure",
+      "sourceIds": [
+        "archive"
+      ],
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "status": "pending_media_review"
+    },
+    {
+      "id": "v55-6",
+      "work": "McFarlane MM6",
+      "name": "Predator the Hunter",
+      "kind": "figure",
+      "sourceIds": [
+        "archive"
+      ],
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "status": "pending_media_review"
+    },
+    {
+      "id": "v55-7",
+      "work": "McFarlane MM6",
+      "name": "Alien Queen",
+      "kind": "figure",
+      "sourceIds": [
+        "archive"
+      ],
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "status": "pending_media_review"
+    },
+    {
+      "id": "v55-8",
+      "work": "McFarlane MM6",
+      "name": "Cocooned terraformer base",
+      "kind": "prop",
+      "sourceIds": [
+        "archive"
+      ],
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "status": "pending_media_review"
+    },
+    {
+      "id": "v55-9",
+      "work": "McFarlane AVP",
+      "name": "Stealth Celtic Predator",
+      "kind": "exclusive_lead",
+      "sourceIds": [
+        "market"
+      ],
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "status": "pending_media_review"
+    },
+    {
+      "id": "v55-10",
+      "work": "Hot Toys MMS903",
+      "name": "Alien Queen",
+      "kind": "announced_prototype",
+      "sourceIds": [
+        "queen"
+      ],
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "status": "pending_media_review"
+    },
+    {
+      "id": "v55-11",
+      "work": "Hot Toys MMS903",
+      "name": "Gesture claws",
+      "kind": "modular_part",
+      "sourceIds": [
+        "queen"
+      ],
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "status": "pending_media_review"
+    },
+    {
+      "id": "v55-12",
+      "work": "Hot Toys MMS903",
+      "name": "Secondary chest arm claws",
+      "kind": "modular_part",
+      "sourceIds": [
+        "queen"
+      ],
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "status": "pending_media_review"
+    },
+    {
+      "id": "v55-13",
+      "work": "Hot Toys MMS903",
+      "name": "Xenomorph egg",
+      "kind": "prop",
+      "sourceIds": [
+        "queen"
+      ],
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "status": "pending_media_review"
+    },
+    {
+      "id": "v55-14",
+      "work": "Hot Toys MMS903",
+      "name": "Resin diorama base",
+      "kind": "prop",
+      "sourceIds": [
+        "queen"
+      ],
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "status": "pending_media_review"
+    },
+    {
+      "id": "v55-15",
+      "work": "Sideshow",
+      "name": "Alien 3 Diorama",
+      "kind": "collectible_lead",
+      "sourceIds": [
+        "auction"
+      ],
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "status": "pending_media_review"
+    },
+    {
+      "id": "v55-16",
+      "work": "Sideshow",
+      "name": "Fetal Queen Maquette",
+      "kind": "collectible_lead",
+      "sourceIds": [
+        "auction"
+      ],
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "status": "pending_media_review"
+    },
+    {
+      "id": "v55-17",
+      "work": "Sideshow",
+      "name": "Resurrection Alien Warrior",
+      "kind": "collectible_lead",
+      "sourceIds": [
+        "auction"
+      ],
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "status": "pending_media_review"
+    },
+    {
+      "id": "v55-18",
+      "work": "Sideshow",
+      "name": "Alien Pile Statue",
+      "kind": "collectible_lead",
+      "sourceIds": [
+        "auction"
+      ],
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "status": "pending_media_review"
+    },
+    {
+      "id": "v55-19",
+      "work": "Palisades",
+      "name": "Dog Alien mini bust",
+      "kind": "collectible_lead",
+      "sourceIds": [
+        "auction"
+      ],
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "status": "pending_media_review"
+    },
+    {
+      "id": "v55-20",
+      "work": "Sideshow catalog",
+      "name": "Rogue Alien",
+      "kind": "catalog_lead",
+      "sourceIds": [
+        "aliens"
+      ],
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "status": "pending_media_review"
+    },
+    {
+      "id": "v55-21",
+      "work": "Sideshow catalog",
+      "name": "Scorpion Alien",
+      "kind": "catalog_lead",
+      "sourceIds": [
+        "aliens"
+      ],
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "status": "pending_media_review"
+    }
+  ],
+  "review": "Search excerpts actually retrieved; no image pixels reviewed. Auction lots 177–181 are packaging descriptions, not figure inspection.",
+  "rights": "not_cleared",
+  "notes": "MMS903 SKU 915784 is announced prototype, not film cut content. Marketplace exclusivity is unverified. Sideshow catalog counts 100 Alien and 40 Aliens listings overlap, not unique models."
+}
