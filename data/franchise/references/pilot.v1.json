@@ -1,0 +1,146 @@
+{
+  "sources": [
+    {
+      "id": "romulus-effects",
+      "url": "https://www.stanwinstonschool.com/blog/alien-romulus-behind-the-scenes-practical-effects-with-fx-legends-creating-xenomorphs-facehuggers-chestbursters-rook-offspring-spaceships",
+      "kind": "production_photos_and_final_design",
+      "review": "page_text_reviewed_views_not_certified"
+    },
+    {
+      "id": "romulus-weta",
+      "url": "https://www.artofvfx.com/alien-romulus-dan-macarin-vfx-supervisor-ludovic-chailloleau-animation-supervisor-weta-fx/",
+      "kind": "production_interview_motion",
+      "review": "page_text_reviewed_views_not_certified"
+    },
+    {
+      "id": "romulus-framestore",
+      "url": "https://www.framestore.com/work/alien-romulus-art-department",
+      "kind": "early_concepts_not_final",
+      "review": "page_text_reviewed_views_not_certified"
+    },
+    {
+      "id": "offspring-concept",
+      "url": "https://www.artstation.com/artwork/x33Bz2",
+      "kind": "early_concept_not_final",
+      "review": "page_text_reviewed_views_not_certified"
+    },
+    {
+      "id": "covenant-mpc",
+      "url": "https://www.mpcvfx.com/en/filmography/alien-covenant/",
+      "kind": "production_breakdown",
+      "review": "page_text_reviewed_views_not_certified"
+    },
+    {
+      "id": "covenant-interview",
+      "url": "https://www.artofvfx.com/alien-covenant-ferran-domenech-vfx-supervisor-mpc/",
+      "kind": "production_interview",
+      "review": "page_text_reviewed_views_not_certified"
+    },
+    {
+      "id": "covenant-shulver",
+      "url": "https://www.avpgalaxy.net/website/interviews/colin-shulver/",
+      "kind": "artist_interview_concepts",
+      "review": "page_text_reviewed_views_not_certified"
+    },
+    {
+      "id": "covenant-johansen",
+      "url": "https://www.avpgalaxy.net/website/interviews/adam-johansen/",
+      "kind": "artist_interview_sculpt",
+      "review": "page_text_reviewed_views_not_certified"
+    },
+    {
+      "id": "romulus-milicevic",
+      "url": "https://www.avpgalaxy.net/website/interviews/adam-milicevic/",
+      "kind": "artist_interview_parts",
+      "review": "page_text_reviewed_views_not_certified"
+    }
+  ],
+  "dossiers": [
+    {
+      "id": "pilot-1",
+      "name": "Scorched Xenomorph",
+      "sourceIds": [
+        "romulus-effects",
+        "romulus-weta",
+        "romulus-framestore",
+        "romulus-milicevic"
+      ],
+      "verifiedViews": [],
+      "status": "research_pending_image_review"
+    },
+    {
+      "id": "pilot-2",
+      "name": "Offspring",
+      "sourceIds": [
+        "romulus-effects",
+        "romulus-weta",
+        "offspring-concept",
+        "romulus-framestore"
+      ],
+      "verifiedViews": [],
+      "status": "research_pending_image_review"
+    },
+    {
+      "id": "pilot-3",
+      "name": "Romulus Facehugger",
+      "sourceIds": [
+        "romulus-effects",
+        "romulus-framestore"
+      ],
+      "verifiedViews": [],
+      "status": "research_pending_image_review"
+    },
+    {
+      "id": "pilot-4",
+      "name": "Romulus Chestburster",
+      "sourceIds": [
+        "romulus-effects"
+      ],
+      "verifiedViews": [],
+      "status": "research_pending_image_review"
+    },
+    {
+      "id": "pilot-5",
+      "name": "Rook",
+      "sourceIds": [
+        "romulus-effects"
+      ],
+      "verifiedViews": [],
+      "status": "research_pending_image_review"
+    },
+    {
+      "id": "pilot-6",
+      "name": "Covenant Xenomorph",
+      "sourceIds": [
+        "covenant-mpc",
+        "covenant-interview",
+        "covenant-shulver"
+      ],
+      "verifiedViews": [],
+      "status": "research_pending_image_review"
+    },
+    {
+      "id": "pilot-7",
+      "name": "Neomorph adult",
+      "sourceIds": [
+        "covenant-mpc",
+        "covenant-interview",
+        "covenant-shulver",
+        "covenant-johansen"
+      ],
+      "verifiedViews": [],
+      "status": "research_pending_image_review"
+    },
+    {
+      "id": "pilot-8",
+      "name": "Neomorph juvenile",
+      "sourceIds": [
+        "covenant-mpc",
+        "covenant-interview",
+        "covenant-shulver"
+      ],
+      "verifiedViews": [],
+      "status": "research_pending_image_review"
+    }
+  ]
+}
