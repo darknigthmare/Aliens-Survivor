@@ -1,0 +1,2 @@
+# 51 — AVP2, Primal Hunt et Requiem
+34 pistes, dix sources examinées dans les résultats de recherche. Galeries individuelles Ancient Predator et Predalien LV-1201, distinguées des morphologies filmiques. Neuf missions Primal Hunt à auditer, trois par campagne. Concepts Requiem non assimilés au costume final. Aucun angle vérifié par inspection directe; aucun média copié. Les 66 entrées de l'index personnages AVP2 restent à réconcilier individuellement.
