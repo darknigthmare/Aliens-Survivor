@@ -1,0 +1,152 @@
+{
+  "sources": {
+    "neca": "https://store.necaonline.com/blogs/news/closer-look-aliens-7-scale-action-figures-series-7",
+    "quarter": "https://store.necaonline.com/blogs/news/shipping-ash-vs-evil-dead-series-1-clothed-bill-ted-2-pack-clothed-surgeon-freddy-krueger-1-4-scale-concept-alien-1",
+    "anniversary": "https://www.toyark.com/2020/06/18/neca-alien-40th-anniversary-series-1-figures-toyark-photo-shoot-391098",
+    "mezco": "https://bloody-disgusting.com/toys/3696946/mezcos-latest-alien-action-figure-brings-original-xenomorph-concept-suit-life/",
+    "auction": "https://content.propstore.com/auction/toyauction2-nov2019-london/catalogue/pdf/ToyFull_lq_PDF_1.pdf",
+    "gallery": "https://www.toyark.com/2016/10/27/neca-14-scale-concept-big-chap-alien-toyark-photo-shoot-228674"
+  },
+  "records": [
+    {
+      "id": "v54-1",
+      "work": "Alien 1979",
+      "kind": "concept",
+      "name": "Translucent flesh-tone suit",
+      "sourceIds": [
+        "neca"
+      ],
+      "conceptGroup": "big-chap-translucent",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "status": "pending_media_review"
+    },
+    {
+      "id": "v54-2",
+      "work": "NECA Series 7",
+      "kind": "reconstruction",
+      "name": "Concept Big Chap 2016",
+      "sourceIds": [
+        "neca"
+      ],
+      "conceptGroup": "big-chap-translucent",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "status": "pending_media_review"
+    },
+    {
+      "id": "v54-3",
+      "work": "NECA quarter scale",
+      "kind": "reconstruction",
+      "name": "Translucent Prototype Suit",
+      "sourceIds": [
+        "quarter",
+        "gallery"
+      ],
+      "conceptGroup": "big-chap-translucent",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "status": "pending_media_review"
+    },
+    {
+      "id": "v54-4",
+      "work": "NECA 40th",
+      "kind": "reconstruction",
+      "name": "Concept Prototype Big Chap 2020",
+      "sourceIds": [
+        "anniversary"
+      ],
+      "conceptGroup": "big-chap-translucent",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "status": "pending_media_review"
+    },
+    {
+      "id": "v54-5",
+      "work": "Mezco",
+      "kind": "reconstruction",
+      "name": "One:12 Concept Edition",
+      "sourceIds": [
+        "mezco"
+      ],
+      "conceptGroup": "big-chap-translucent",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "status": "pending_media_review"
+    },
+    {
+      "id": "v54-6",
+      "work": "NECA Series 7",
+      "kind": "figure",
+      "name": "Warrior Alien AVP",
+      "sourceIds": [
+        "neca"
+      ],
+      "conceptGroup": null,
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "status": "pending_media_review"
+    },
+    {
+      "id": "v54-7",
+      "work": "NECA Series 7",
+      "kind": "figure",
+      "name": "Grid Alien AVP",
+      "sourceIds": [
+        "neca"
+      ],
+      "conceptGroup": null,
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "status": "pending_media_review"
+    },
+    {
+      "id": "v54-8",
+      "work": "NECA Series 3",
+      "kind": "toy_prototype",
+      "name": "Kane 2UP hardcopy lot 396",
+      "sourceIds": [
+        "auction"
+      ],
+      "conceptGroup": null,
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "status": "pending_media_review"
+    },
+    {
+      "id": "v54-9",
+      "work": "Mezco",
+      "kind": "modular_part",
+      "name": "Interchangeable harpoon-pierced chest plate",
+      "sourceIds": [
+        "mezco"
+      ],
+      "conceptGroup": "big-chap-translucent",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "status": "pending_media_review"
+    },
+    {
+      "id": "v54-10",
+      "work": "Mezco",
+      "kind": "modular_part",
+      "name": "Interchangeable inner mouths",
+      "sourceIds": [
+        "mezco"
+      ],
+      "conceptGroup": "big-chap-translucent",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "status": "pending_media_review"
+    }
+  ],
+  "review": "Actual public web search excerpts retrieved; no direct pixel review. Auction catalogue lot 396 description only.",
+  "rights": "not_cleared",
+  "pending": [
+    "McFarlane",
+    "Hot Toys",
+    "Palisades",
+    "Sideshow"
+  ],
+  "notes": "Toy prototype is not film cut content. Reproductions are separate references, not additional biological castes."
+}
