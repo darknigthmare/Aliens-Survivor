@@ -1,0 +1,2 @@
+# 76 — Pathogen, Prestige et Wey-Yu
+68 entrées de suivi issues des notes officielles consultées. Deux familles Wey-Yu, équipements et récompenses Prestige, huit armes Pathogen, trois missions et sept compétences, huit récompenses hiver retirées de la table Ruptured Cistern, autres récompenses Restock Turrets. Distinguer événement passé de cut content prépublication. Aucun média inspecté, aucune certification. Concepts authentiques à conserver.
