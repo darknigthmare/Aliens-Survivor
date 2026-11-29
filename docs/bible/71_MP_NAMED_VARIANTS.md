@@ -1,0 +1,2 @@
+# 71 — Variantes MP nominatives
+41 options Colonial Marines (21 peaux, 20 têtes), cinq pistes AVP 2010. Noms transcrits de wiki secondaire; orthographe et apparence à vérifier dans menus. Le trailer SEGA confirme trois classes personnalisables mais ne certifie pas chaque nom. Colliers par classe conservés séparément. Aucun sprite produit ni image inspectée. Les concepts et contenus coupés authentiques restent éligibles.
