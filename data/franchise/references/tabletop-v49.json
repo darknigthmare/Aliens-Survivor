@@ -1,0 +1,424 @@
+{
+  "sources": {
+    "catalog": "https://freeleaguepublishing.com/shop/alien-rpg-2/",
+    "heart": "https://freeleaguepublishing.com/shop/alien-rpg-2/heart-of-darkness/",
+    "destroyer": "https://freeleaguepublishing.com/shop/alien-rpg-2/destroyer-of-worlds/",
+    "rapture": "https://freeleaguepublishing.com/wp-content/uploads/2023/09/ALIEN-Evolved-Edition-Miniatures-Set-Rapture-Protocol-rules-booklet.pdf",
+    "prodos": "https://deviramericas.com/wp-content/uploads/2016/10/AVP-SellSheet-FACEHUGGER-print.pdf",
+    "secondary": "https://www.avpcentral.com/alien-rpg",
+    "index": "https://en.wikipedia.org/wiki/List_of_Alien%2C_Predator%2C_and_Alien_vs._Predator_games"
+  },
+  "records": [
+    {
+      "id": "v49-1",
+      "work": "Alien RPG",
+      "kind": "publication",
+      "name": "Evolved Core Rulebook",
+      "sourceIds": [
+        "catalog"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v49-2",
+      "work": "Alien RPG",
+      "kind": "publication",
+      "name": "Evolved Starter Set",
+      "sourceIds": [
+        "catalog"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v49-3",
+      "work": "Alien RPG",
+      "kind": "publication",
+      "name": "Rapture Protocol",
+      "sourceIds": [
+        "catalog"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v49-4",
+      "work": "Alien RPG",
+      "kind": "publication",
+      "name": "Operation Leading Edge",
+      "sourceIds": [
+        "catalog"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v49-5",
+      "work": "Alien RPG",
+      "kind": "publication",
+      "name": "Chariot of the Angels Evolved",
+      "sourceIds": [
+        "catalog"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v49-6",
+      "work": "Alien RPG",
+      "kind": "publication",
+      "name": "Building Better Worlds Evolved",
+      "sourceIds": [
+        "catalog"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v49-7",
+      "work": "Alien RPG",
+      "kind": "publication",
+      "name": "Colonial Marines Operations Manual Evolved",
+      "sourceIds": [
+        "catalog"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v49-8",
+      "work": "Alien RPG",
+      "kind": "publication",
+      "name": "Hope's Last Day",
+      "sourceIds": [
+        "catalog"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v49-9",
+      "work": "Heart of Darkness",
+      "kind": "environment",
+      "name": "Erebos plasma station",
+      "sourceIds": [
+        "heart"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v49-10",
+      "work": "Heart of Darkness",
+      "kind": "character_family",
+      "name": "Seven pregenerated characters",
+      "sourceIds": [
+        "heart"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v49-11",
+      "work": "Destroyer of Worlds",
+      "kind": "environment",
+      "name": "Ariaricus colony",
+      "sourceIds": [
+        "destroyer"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v49-12",
+      "work": "Destroyer of Worlds",
+      "kind": "environment",
+      "name": "Fort Nebraska elevator base",
+      "sourceIds": [
+        "destroyer"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v49-13",
+      "work": "Destroyer of Worlds",
+      "kind": "character_family",
+      "name": "Seven pregenerated Marines",
+      "sourceIds": [
+        "destroyer"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v49-14",
+      "work": "Destroyer of Worlds",
+      "kind": "reference_family",
+      "name": "Weapon cards",
+      "sourceIds": [
+        "destroyer"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v49-15",
+      "work": "Destroyer of Worlds",
+      "kind": "reference_family",
+      "name": "Vehicle cards",
+      "sourceIds": [
+        "destroyer"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v49-16",
+      "work": "Rapture Protocol",
+      "kind": "miniature_family",
+      "name": "Space Truckers",
+      "sourceIds": [
+        "rapture"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v49-17",
+      "work": "Rapture Protocol",
+      "kind": "miniature_family",
+      "name": "Weyland-Yutani Commandos",
+      "sourceIds": [
+        "rapture"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v49-18",
+      "work": "Rapture Protocol",
+      "kind": "miniature_family",
+      "name": "Xenomorphs",
+      "sourceIds": [
+        "rapture"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v49-19",
+      "work": "Rapture Protocol",
+      "kind": "token_family",
+      "name": "Drone",
+      "sourceIds": [
+        "rapture"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v49-20",
+      "work": "Rapture Protocol",
+      "kind": "token_family",
+      "name": "Facehugger",
+      "sourceIds": [
+        "rapture"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v49-21",
+      "work": "Rapture Protocol",
+      "kind": "token_family",
+      "name": "Chestburster",
+      "sourceIds": [
+        "rapture"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v49-22",
+      "work": "Rapture Protocol",
+      "kind": "token_family",
+      "name": "Cat",
+      "sourceIds": [
+        "rapture"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v49-23",
+      "work": "Alien RPG",
+      "kind": "creature_lead",
+      "name": "Tartarus Harvester",
+      "sourceIds": [
+        "secondary"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v49-24",
+      "work": "Alien RPG",
+      "kind": "creature_lead",
+      "name": "Lion Worm",
+      "sourceIds": [
+        "secondary"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v49-25",
+      "work": "Alien RPG",
+      "kind": "creature_lead",
+      "name": "Neomorph",
+      "sourceIds": [
+        "secondary"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v49-26",
+      "work": "Prodos Hunt Begins",
+      "kind": "miniature_family",
+      "name": "Facehuggers NJD410314",
+      "sourceIds": [
+        "prodos"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v49-27",
+      "work": "Prodos Hunt Begins",
+      "kind": "environment",
+      "name": "USCSS Theseus",
+      "sourceIds": [
+        "prodos"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v49-28",
+      "work": "Tabletop",
+      "kind": "publication",
+      "name": "Alien Warriors Expansion",
+      "sourceIds": [
+        "index"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v49-29",
+      "work": "Tabletop",
+      "kind": "publication",
+      "name": "AVP Unleashed",
+      "sourceIds": [
+        "index"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v49-30",
+      "work": "Tabletop",
+      "kind": "publication",
+      "name": "AVP Hot Landing Zone",
+      "sourceIds": [
+        "index"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v49-31",
+      "work": "Tabletop",
+      "kind": "publication",
+      "name": "Another Glorious Day in the Corps",
+      "sourceIds": [
+        "index"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v49-32",
+      "work": "Tabletop",
+      "kind": "publication",
+      "name": "Fate of the Nostromo",
+      "sourceIds": [
+        "index"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v49-33",
+      "work": "Tabletop",
+      "kind": "publication",
+      "name": "Aliens Adventure Game 1991",
+      "sourceIds": [
+        "index"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v49-34",
+      "work": "Tabletop",
+      "kind": "publication",
+      "name": "HorrorClix",
+      "sourceIds": [
+        "index"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    }
+  ],
+  "review": "Actual web search excerpts reviewed; no visual inspection",
+  "rights": "not_cleared",
+  "notes": "Rapture tokens counts 4 drones,4 facehuggers,3 chestbursters,1 cat; not unique sculptures. Prodos pack includes five miniatures, poses unverified. Leading Edge and Evolved expansions listed as preorder by catalog; no assumed contents."
+}
