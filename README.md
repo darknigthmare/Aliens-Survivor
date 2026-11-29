@@ -1,6 +1,6 @@
 # ALIENS: SURVIVOR
 
-**BIBLE DE JEU — préproduction v0.2, 29 novembre 2026**
+**BIBLE DE JEU — préproduction v0.3, 29 novembre 2026**
 
 Fan-project non officiel : un **survivor-like de survie horrifique dans l'univers Alien**, avec la boucle de progression et les hordes de Vampire Survivors, mais une direction artistique 2D cinématographique fidèle aux références, et une identité de gameplay propre (détecteur de mouvements, acide, munitions, escouade, extraction et reines).
 
@@ -27,6 +27,19 @@ Fan-project non officiel : un **survivor-like de survie horrifique dans l'univer
 17. [HUD, audio et accessibilité](docs/bible/16_UI_AUDIO_ACCESSIBILITE.md).
 18. [Registres structurés](data/README.md) : armes, ennemis, boss, passifs, stages, art et provenance.
 19. [Skills **d'agents IA**](.ai-tools/README.md) : provenance et usage local. Voir [AGENTS.md](AGENTS.md).
+
+## Approfondissement v0.3
+
+- [Combat et builds](docs/bible/17_COMBAT_BUILD.md)
+- [Génération hybride et blocs fixes](docs/bible/18_PROCEDURAL_LEVEL_DESIGN.md)
+- [UI/UX](docs/bible/19_UI_UX_FLOW.md)
+- [VFX/SFX et musique](docs/bible/20_VFX_SFX_MUSIC.md)
+- [Catalogue de production](docs/bible/21_CONTENT_PRODUCTION.md)
+- [Modes et économie](docs/bible/22_MODES_META_ECONOMY.md)
+- [IA et missions](docs/bible/23_AI_DIRECTOR_MISSIONS.md)
+- [Technique et QA](docs/bible/24_TECH_QA_RELEASE.md)
+
+Registres : [worldgen](data/worldgen.v1.json), [présentation](data/presentation.v1.json), [événements](data/dynamic-events.v1.json). Toutes les valeurs sont des hypothèses de conception.
 
 ## Direction
 

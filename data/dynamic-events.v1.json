@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "status": "spec_only",
+  "events": [
+    {
+      "id": "power_failure",
+      "status": "spec_only",
+      "requires": [
+        "reachable_target",
+        "telegraph",
+        "resolution",
+        "fallback"
+      ],
+      "mayBlockCriticalPath": false
+    },
+    {
+      "id": "alarm",
+      "status": "spec_only",
+      "requires": [
+        "reachable_target",
+        "telegraph",
+        "resolution",
+        "fallback"
+      ],
+      "mayBlockCriticalPath": false
+    },
+    {
+      "id": "steam_leak",
+      "status": "spec_only",
+      "requires": [
+        "reachable_target",
+        "telegraph",
+        "resolution",
+        "fallback"
+      ],
+      "mayBlockCriticalPath": false
+    },
+    {
+      "id": "blocked_door",
+      "status": "spec_only",
+      "requires": [
+        "reachable_target",
+        "telegraph",
+        "resolution",
+        "fallback"
+      ],
+      "mayBlockCriticalPath": false
+    },
+    {
+      "id": "nest_discovery",
+      "status": "spec_only",
+      "requires": [
+        "reachable_target",
+        "telegraph",
+        "resolution",
+        "fallback"
+      ],
+      "mayBlockCriticalPath": false
+    },
+    {
+      "id": "isolated_civilian",
+      "status": "spec_only",
+      "requires": [
+        "reachable_target",
+        "telegraph",
+        "resolution",
+        "fallback"
+      ],
+      "mayBlockCriticalPath": false
+    },
+    {
+      "id": "supply_drop",
+      "status": "spec_only",
+      "requires": [
+        "reachable_target",
+        "telegraph",
+        "resolution",
+        "fallback"
+      ],
+      "mayBlockCriticalPath": false
+    },
+    {
+      "id": "relay_repair",
+      "status": "spec_only",
+      "requires": [
+        "reachable_target",
+        "telegraph",
+        "resolution",
+        "fallback"
+      ],
+      "mayBlockCriticalPath": false
+    },
+    {
+      "id": "contamination",
+      "status": "spec_only",
+      "requires": [
+        "reachable_target",
+        "telegraph",
+        "resolution",
+        "fallback"
+      ],
+      "mayBlockCriticalPath": false
+    },
+    {
+      "id": "extraction_relocation",
+      "status": "spec_only",
+      "requires": [
+        "reachable_target",
+        "telegraph",
+        "resolution",
+        "fallback"
+      ],
+      "mayBlockCriticalPath": false
+    },
+    {
+      "id": "vent_breach",
+      "status": "spec_only",
+      "requires": [
+        "reachable_target",
+        "telegraph",
+        "resolution",
+        "fallback"
+      ],
+      "mayBlockCriticalPath": false
+    },
+    {
+      "id": "sentry_failure",
+      "status": "spec_only",
+      "requires": [
+        "reachable_target",
+        "telegraph",
+        "resolution",
+        "fallback"
+      ],
+      "mayBlockCriticalPath": false
+    }
+  ]
+}

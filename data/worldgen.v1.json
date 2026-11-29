@@ -1,0 +1,930 @@
+{
+  "schema_version": 1,
+  "status": "spec_only",
+  "modes": [
+    "cinema",
+    "hybrid",
+    "expedition"
+  ],
+  "modules": [
+    {
+      "id": "bedroom",
+      "width": 10,
+      "height": 12,
+      "biome": "habitation",
+      "units": "simulation_meters",
+      "status": "spec_only",
+      "sockets": [
+        {
+          "id": "west",
+          "x": 0,
+          "y": 6,
+          "normal": "west",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        },
+        {
+          "id": "east",
+          "x": 10,
+          "y": 6,
+          "normal": "east",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        }
+      ],
+      "allowRotation": true,
+      "clearance": "validate_per_actor",
+      "decorPolicy": "preserve_walkable_routes"
+    },
+    {
+      "id": "office",
+      "width": 12,
+      "height": 16,
+      "biome": "administration",
+      "units": "simulation_meters",
+      "status": "spec_only",
+      "sockets": [
+        {
+          "id": "west",
+          "x": 0,
+          "y": 8,
+          "normal": "west",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        },
+        {
+          "id": "east",
+          "x": 12,
+          "y": 8,
+          "normal": "east",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        }
+      ],
+      "allowRotation": true,
+      "clearance": "validate_per_actor",
+      "decorPolicy": "preserve_walkable_routes"
+    },
+    {
+      "id": "medical",
+      "width": 24,
+      "height": 32,
+      "biome": "medical",
+      "units": "simulation_meters",
+      "status": "spec_only",
+      "sockets": [
+        {
+          "id": "west",
+          "x": 0,
+          "y": 16,
+          "normal": "west",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        },
+        {
+          "id": "east",
+          "x": 24,
+          "y": 16,
+          "normal": "east",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        }
+      ],
+      "allowRotation": true,
+      "clearance": "validate_per_actor",
+      "decorPolicy": "preserve_walkable_routes"
+    },
+    {
+      "id": "restaurant",
+      "width": 40,
+      "height": 55,
+      "biome": "habitation",
+      "units": "simulation_meters",
+      "status": "spec_only",
+      "sockets": [
+        {
+          "id": "west",
+          "x": 0,
+          "y": 27.5,
+          "normal": "west",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        },
+        {
+          "id": "east",
+          "x": 40,
+          "y": 27.5,
+          "normal": "east",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        }
+      ],
+      "allowRotation": true,
+      "clearance": "validate_per_actor",
+      "decorPolicy": "preserve_walkable_routes"
+    },
+    {
+      "id": "hangar",
+      "width": 80,
+      "height": 120,
+      "biome": "industrial",
+      "units": "simulation_meters",
+      "status": "spec_only",
+      "sockets": [
+        {
+          "id": "west",
+          "x": 0,
+          "y": 60,
+          "normal": "west",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        },
+        {
+          "id": "east",
+          "x": 80,
+          "y": 60,
+          "normal": "east",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        }
+      ],
+      "allowRotation": true,
+      "clearance": "validate_per_actor",
+      "decorPolicy": "preserve_walkable_routes"
+    },
+    {
+      "id": "warehouse",
+      "width": 55,
+      "height": 70,
+      "biome": "industrial",
+      "units": "simulation_meters",
+      "status": "spec_only",
+      "sockets": [
+        {
+          "id": "west",
+          "x": 0,
+          "y": 35,
+          "normal": "west",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        },
+        {
+          "id": "east",
+          "x": 55,
+          "y": 35,
+          "normal": "east",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        }
+      ],
+      "allowRotation": true,
+      "clearance": "validate_per_actor",
+      "decorPolicy": "preserve_walkable_routes"
+    },
+    {
+      "id": "generator",
+      "width": 30,
+      "height": 40,
+      "biome": "industrial",
+      "units": "simulation_meters",
+      "status": "spec_only",
+      "sockets": [
+        {
+          "id": "west",
+          "x": 0,
+          "y": 20,
+          "normal": "west",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        },
+        {
+          "id": "east",
+          "x": 30,
+          "y": 20,
+          "normal": "east",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        }
+      ],
+      "allowRotation": true,
+      "clearance": "validate_per_actor",
+      "decorPolicy": "preserve_walkable_routes"
+    },
+    {
+      "id": "laboratory",
+      "width": 28,
+      "height": 36,
+      "biome": "research",
+      "units": "simulation_meters",
+      "status": "spec_only",
+      "sockets": [
+        {
+          "id": "west",
+          "x": 0,
+          "y": 18,
+          "normal": "west",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        },
+        {
+          "id": "east",
+          "x": 28,
+          "y": 18,
+          "normal": "east",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        }
+      ],
+      "allowRotation": true,
+      "clearance": "validate_per_actor",
+      "decorPolicy": "preserve_walkable_routes"
+    },
+    {
+      "id": "security",
+      "width": 18,
+      "height": 24,
+      "biome": "security",
+      "units": "simulation_meters",
+      "status": "spec_only",
+      "sockets": [
+        {
+          "id": "west",
+          "x": 0,
+          "y": 12,
+          "normal": "west",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        },
+        {
+          "id": "east",
+          "x": 18,
+          "y": 12,
+          "normal": "east",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        }
+      ],
+      "allowRotation": true,
+      "clearance": "validate_per_actor",
+      "decorPolicy": "preserve_walkable_routes"
+    },
+    {
+      "id": "locker",
+      "width": 12,
+      "height": 18,
+      "biome": "habitation",
+      "units": "simulation_meters",
+      "status": "spec_only",
+      "sockets": [
+        {
+          "id": "west",
+          "x": 0,
+          "y": 9,
+          "normal": "west",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        },
+        {
+          "id": "east",
+          "x": 12,
+          "y": 9,
+          "normal": "east",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        }
+      ],
+      "allowRotation": true,
+      "clearance": "validate_per_actor",
+      "decorPolicy": "preserve_walkable_routes"
+    },
+    {
+      "id": "workshop",
+      "width": 25,
+      "height": 35,
+      "biome": "industrial",
+      "units": "simulation_meters",
+      "status": "spec_only",
+      "sockets": [
+        {
+          "id": "west",
+          "x": 0,
+          "y": 17.5,
+          "normal": "west",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        },
+        {
+          "id": "east",
+          "x": 25,
+          "y": 17.5,
+          "normal": "east",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        }
+      ],
+      "allowRotation": true,
+      "clearance": "validate_per_actor",
+      "decorPolicy": "preserve_walkable_routes"
+    },
+    {
+      "id": "pump",
+      "width": 30,
+      "height": 45,
+      "biome": "industrial",
+      "units": "simulation_meters",
+      "status": "spec_only",
+      "sockets": [
+        {
+          "id": "west",
+          "x": 0,
+          "y": 22.5,
+          "normal": "west",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        },
+        {
+          "id": "east",
+          "x": 30,
+          "y": 22.5,
+          "normal": "east",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        }
+      ],
+      "allowRotation": true,
+      "clearance": "validate_per_actor",
+      "decorPolicy": "preserve_walkable_routes"
+    },
+    {
+      "id": "greenhouse",
+      "width": 50,
+      "height": 65,
+      "biome": "agriculture",
+      "units": "simulation_meters",
+      "status": "spec_only",
+      "sockets": [
+        {
+          "id": "west",
+          "x": 0,
+          "y": 32.5,
+          "normal": "west",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        },
+        {
+          "id": "east",
+          "x": 50,
+          "y": 32.5,
+          "normal": "east",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        }
+      ],
+      "allowRotation": true,
+      "clearance": "validate_per_actor",
+      "decorPolicy": "preserve_walkable_routes"
+    },
+    {
+      "id": "control",
+      "width": 24,
+      "height": 30,
+      "biome": "administration",
+      "units": "simulation_meters",
+      "status": "spec_only",
+      "sockets": [
+        {
+          "id": "west",
+          "x": 0,
+          "y": 15,
+          "normal": "west",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        },
+        {
+          "id": "east",
+          "x": 24,
+          "y": 15,
+          "normal": "east",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        }
+      ],
+      "allowRotation": true,
+      "clearance": "validate_per_actor",
+      "decorPolicy": "preserve_walkable_routes"
+    },
+    {
+      "id": "airlock",
+      "width": 8,
+      "height": 12,
+      "biome": "transit",
+      "units": "simulation_meters",
+      "status": "spec_only",
+      "sockets": [
+        {
+          "id": "west",
+          "x": 0,
+          "y": 6,
+          "normal": "west",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        },
+        {
+          "id": "east",
+          "x": 8,
+          "y": 6,
+          "normal": "east",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        }
+      ],
+      "allowRotation": true,
+      "clearance": "validate_per_actor",
+      "decorPolicy": "preserve_walkable_routes"
+    },
+    {
+      "id": "corridor",
+      "width": 6,
+      "height": 24,
+      "biome": "transit",
+      "units": "simulation_meters",
+      "status": "spec_only",
+      "sockets": [
+        {
+          "id": "west",
+          "x": 0,
+          "y": 12,
+          "normal": "west",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        },
+        {
+          "id": "east",
+          "x": 6,
+          "y": 12,
+          "normal": "east",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        }
+      ],
+      "allowRotation": true,
+      "clearance": "validate_per_actor",
+      "decorPolicy": "preserve_walkable_routes"
+    },
+    {
+      "id": "intersection",
+      "width": 12,
+      "height": 12,
+      "biome": "transit",
+      "units": "simulation_meters",
+      "status": "spec_only",
+      "sockets": [
+        {
+          "id": "west",
+          "x": 0,
+          "y": 6,
+          "normal": "west",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        },
+        {
+          "id": "east",
+          "x": 12,
+          "y": 6,
+          "normal": "east",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        }
+      ],
+      "allowRotation": true,
+      "clearance": "validate_per_actor",
+      "decorPolicy": "preserve_walkable_routes"
+    },
+    {
+      "id": "stairwell",
+      "width": 10,
+      "height": 14,
+      "biome": "transit",
+      "units": "simulation_meters",
+      "status": "spec_only",
+      "sockets": [
+        {
+          "id": "west",
+          "x": 0,
+          "y": 7,
+          "normal": "west",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        },
+        {
+          "id": "east",
+          "x": 10,
+          "y": 7,
+          "normal": "east",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        }
+      ],
+      "allowRotation": true,
+      "clearance": "validate_per_actor",
+      "decorPolicy": "preserve_walkable_routes"
+    },
+    {
+      "id": "elevator",
+      "width": 8,
+      "height": 10,
+      "biome": "transit",
+      "units": "simulation_meters",
+      "status": "spec_only",
+      "sockets": [
+        {
+          "id": "west",
+          "x": 0,
+          "y": 5,
+          "normal": "west",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        },
+        {
+          "id": "east",
+          "x": 8,
+          "y": 5,
+          "normal": "east",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        }
+      ],
+      "allowRotation": true,
+      "clearance": "validate_per_actor",
+      "decorPolicy": "preserve_walkable_routes"
+    },
+    {
+      "id": "outdoor",
+      "width": 160,
+      "height": 160,
+      "biome": "exterior",
+      "units": "simulation_meters",
+      "status": "spec_only",
+      "sockets": [
+        {
+          "id": "west",
+          "x": 0,
+          "y": 80,
+          "normal": "west",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        },
+        {
+          "id": "east",
+          "x": 160,
+          "y": 80,
+          "normal": "east",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        }
+      ],
+      "allowRotation": true,
+      "clearance": "validate_per_actor",
+      "decorPolicy": "preserve_walkable_routes"
+    },
+    {
+      "id": "nest",
+      "width": 65,
+      "height": 80,
+      "biome": "hive",
+      "units": "simulation_meters",
+      "status": "spec_only",
+      "sockets": [
+        {
+          "id": "west",
+          "x": 0,
+          "y": 40,
+          "normal": "west",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        },
+        {
+          "id": "east",
+          "x": 65,
+          "y": 40,
+          "normal": "east",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        }
+      ],
+      "allowRotation": true,
+      "clearance": "validate_per_actor",
+      "decorPolicy": "preserve_walkable_routes"
+    },
+    {
+      "id": "refinery",
+      "width": 90,
+      "height": 110,
+      "biome": "industrial",
+      "units": "simulation_meters",
+      "status": "spec_only",
+      "sockets": [
+        {
+          "id": "west",
+          "x": 0,
+          "y": 55,
+          "normal": "west",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        },
+        {
+          "id": "east",
+          "x": 90,
+          "y": 55,
+          "normal": "east",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        }
+      ],
+      "allowRotation": true,
+      "clearance": "validate_per_actor",
+      "decorPolicy": "preserve_walkable_routes"
+    },
+    {
+      "id": "cargo",
+      "width": 60,
+      "height": 80,
+      "biome": "industrial",
+      "units": "simulation_meters",
+      "status": "spec_only",
+      "sockets": [
+        {
+          "id": "west",
+          "x": 0,
+          "y": 40,
+          "normal": "west",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        },
+        {
+          "id": "east",
+          "x": 60,
+          "y": 40,
+          "normal": "east",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        }
+      ],
+      "allowRotation": true,
+      "clearance": "validate_per_actor",
+      "decorPolicy": "preserve_walkable_routes"
+    },
+    {
+      "id": "quarantine",
+      "width": 20,
+      "height": 30,
+      "biome": "research",
+      "units": "simulation_meters",
+      "status": "spec_only",
+      "sockets": [
+        {
+          "id": "west",
+          "x": 0,
+          "y": 15,
+          "normal": "west",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        },
+        {
+          "id": "east",
+          "x": 20,
+          "y": 15,
+          "normal": "east",
+          "width": 4,
+          "type": "door",
+          "level": 0
+        }
+      ],
+      "allowRotation": true,
+      "clearance": "validate_per_actor",
+      "decorPolicy": "preserve_walkable_routes"
+    }
+  ],
+  "anchors": [
+    {
+      "id": "hadleys_operations",
+      "continuity": "F86",
+      "stageId": "hadleys_hope_interior",
+      "moduleId": "control",
+      "locked": [
+        "geometry",
+        "orientation",
+        "structural_props",
+        "exits"
+      ],
+      "referenceStatus": "film_plan_unverified",
+      "status": "spec_only"
+    },
+    {
+      "id": "hadleys_medical",
+      "continuity": "F86",
+      "stageId": "hadleys_hope_interior",
+      "moduleId": "medical",
+      "locked": [
+        "geometry",
+        "orientation",
+        "structural_props",
+        "exits"
+      ],
+      "referenceStatus": "film_plan_unverified",
+      "status": "spec_only"
+    },
+    {
+      "id": "processor_hall",
+      "continuity": "F86",
+      "stageId": "atmospheric_processor",
+      "moduleId": "refinery",
+      "locked": [
+        "geometry",
+        "orientation",
+        "structural_props",
+        "exits"
+      ],
+      "referenceStatus": "film_plan_unverified",
+      "status": "spec_only"
+    },
+    {
+      "id": "queen_chamber",
+      "continuity": "F86",
+      "stageId": "queen_hive_lv426",
+      "moduleId": "nest",
+      "locked": [
+        "geometry",
+        "orientation",
+        "structural_props",
+        "exits"
+      ],
+      "referenceStatus": "film_plan_unverified",
+      "status": "spec_only"
+    },
+    {
+      "id": "sulaco_hangar_anchor",
+      "continuity": "F86",
+      "stageId": "sulaco_hangar",
+      "moduleId": "hangar",
+      "locked": [
+        "geometry",
+        "orientation",
+        "structural_props",
+        "exits"
+      ],
+      "referenceStatus": "film_plan_unverified",
+      "status": "spec_only"
+    },
+    {
+      "id": "nostromo_corridor_anchor",
+      "continuity": "F79",
+      "stageId": "nostromo_corridors",
+      "moduleId": "corridor",
+      "locked": [
+        "geometry",
+        "orientation",
+        "structural_props",
+        "exits"
+      ],
+      "referenceStatus": "film_plan_unverified",
+      "status": "spec_only"
+    },
+    {
+      "id": "fiorina_furnace",
+      "continuity": "F92",
+      "stageId": "fiorina_foundry",
+      "moduleId": "refinery",
+      "locked": [
+        "geometry",
+        "orientation",
+        "structural_props",
+        "exits"
+      ],
+      "referenceStatus": "film_plan_unverified",
+      "status": "spec_only"
+    },
+    {
+      "id": "auriga_lab_anchor",
+      "continuity": "F97",
+      "stageId": "auriga_labs",
+      "moduleId": "laboratory",
+      "locked": [
+        "geometry",
+        "orientation",
+        "structural_props",
+        "exits"
+      ],
+      "referenceStatus": "film_plan_unverified",
+      "status": "spec_only"
+    },
+    {
+      "id": "covenant_medical_anchor",
+      "continuity": "C17",
+      "stageId": "covenant_interior",
+      "moduleId": "medical",
+      "locked": [
+        "geometry",
+        "orientation",
+        "structural_props",
+        "exits"
+      ],
+      "referenceStatus": "film_plan_unverified",
+      "status": "spec_only"
+    },
+    {
+      "id": "romulus_airlock_anchor",
+      "continuity": "F24",
+      "stageId": "romulus_station",
+      "moduleId": "airlock",
+      "locked": [
+        "geometry",
+        "orientation",
+        "structural_props",
+        "exits"
+      ],
+      "referenceStatus": "film_plan_unverified",
+      "status": "spec_only"
+    },
+    {
+      "id": "kestrel_final_hangar",
+      "continuity": "ORI",
+      "stageId": "ori_last_landing",
+      "moduleId": "hangar",
+      "locked": [
+        "geometry",
+        "orientation",
+        "structural_props",
+        "exits"
+      ],
+      "referenceStatus": "original_design_pending",
+      "status": "spec_only"
+    }
+  ],
+  "maxPlacementAttempts": 64,
+  "seedStreams": [
+    "topology",
+    "decor",
+    "loot",
+    "threat"
+  ],
+  "fallback": "authored_validated_layout",
+  "tests": {
+    "seedCountTarget": 1000,
+    "checks": [
+      "connectivity",
+      "key_before_lock",
+      "clearance",
+      "extraction",
+      "no_overlap",
+      "determinism"
+    ]
+  }
+}
