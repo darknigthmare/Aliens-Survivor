@@ -1,0 +1,744 @@
+{
+  "sources": {
+    "postmortem": "https://media.gdcvault.com/GD_Mag_Archives/GDM_May_1998.pdf",
+    "moby": "https://www.mobygames.com/game/1006/aliens-online/",
+    "strategy": "https://strategywiki.org/wiki/Aliens_Online/Gameplay",
+    "galaxy": "https://www.avpgalaxy.net/games/aliens-online/",
+    "walkthrough": "https://www.justadventure.com/walkthrough/alien/",
+    "pcwiki": "https://www.pcgamingwiki.com/wiki/Aliens%3A_A_Comic_Book_Adventure",
+    "frames": "https://www.speedrun.com/Aliens_A_Comic_Book_Adventure/guides/0260l",
+    "plot": "https://en.wikipedia.org/wiki/Aliens%3A_A_Comic_Book_Adventure"
+  },
+  "records": [
+    {
+      "id": "v48-1",
+      "work": "Aliens Online",
+      "kind": "class",
+      "name": "Medic",
+      "sourceIds": [
+        "strategy",
+        "galaxy"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v48-2",
+      "work": "Aliens Online",
+      "kind": "class",
+      "name": "Scout",
+      "sourceIds": [
+        "strategy",
+        "galaxy"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v48-3",
+      "work": "Aliens Online",
+      "kind": "class",
+      "name": "Soldier",
+      "sourceIds": [
+        "strategy",
+        "galaxy"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v48-4",
+      "work": "Aliens Online",
+      "kind": "class",
+      "name": "Heavy Weapons",
+      "sourceIds": [
+        "strategy",
+        "galaxy"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v48-5",
+      "work": "Aliens Online",
+      "kind": "class",
+      "name": "Facehugger",
+      "sourceIds": [
+        "strategy",
+        "galaxy"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v48-6",
+      "work": "Aliens Online",
+      "kind": "class",
+      "name": "Drone",
+      "sourceIds": [
+        "strategy",
+        "galaxy"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v48-7",
+      "work": "Aliens Online",
+      "kind": "class",
+      "name": "Queen",
+      "sourceIds": [
+        "strategy",
+        "galaxy"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v48-8",
+      "work": "Aliens Online",
+      "kind": "class",
+      "name": "Empress",
+      "sourceIds": [
+        "strategy",
+        "galaxy"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v48-9",
+      "work": "Aliens Online",
+      "kind": "equipment",
+      "name": "Pulse rifle",
+      "sourceIds": [
+        "galaxy"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v48-10",
+      "work": "Aliens Online",
+      "kind": "equipment",
+      "name": "Pistol",
+      "sourceIds": [
+        "galaxy"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v48-11",
+      "work": "Aliens Online",
+      "kind": "equipment",
+      "name": "Shotgun",
+      "sourceIds": [
+        "galaxy"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v48-12",
+      "work": "Aliens Online",
+      "kind": "equipment",
+      "name": "Motion tracker",
+      "sourceIds": [
+        "galaxy"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v48-13",
+      "work": "Aliens Online",
+      "kind": "equipment",
+      "name": "Flamethrower",
+      "sourceIds": [
+        "galaxy"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v48-14",
+      "work": "Aliens Online",
+      "kind": "equipment",
+      "name": "Smartgun",
+      "sourceIds": [
+        "galaxy"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v48-15",
+      "work": "Aliens Online",
+      "kind": "equipment",
+      "name": "Proximity mines",
+      "sourceIds": [
+        "galaxy"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v48-16",
+      "work": "Aliens Online",
+      "kind": "equipment",
+      "name": "Helmet camera",
+      "sourceIds": [
+        "galaxy"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v48-17",
+      "work": "Aliens Online",
+      "kind": "environment",
+      "name": "Colony",
+      "sourceIds": [
+        "moby"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v48-18",
+      "work": "Aliens Online",
+      "kind": "environment",
+      "name": "Derelict spacecraft",
+      "sourceIds": [
+        "moby"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v48-19",
+      "work": "Aliens Online",
+      "kind": "environment",
+      "name": "Hive",
+      "sourceIds": [
+        "moby"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v48-20",
+      "work": "Aliens Online",
+      "kind": "environment",
+      "name": "Air ducts",
+      "sourceIds": [
+        "moby"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v48-21",
+      "work": "Aliens Online",
+      "kind": "environment",
+      "name": "Sewer pipes",
+      "sourceIds": [
+        "moby"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v48-22",
+      "work": "Aliens Online",
+      "kind": "mode",
+      "name": "Eradication",
+      "sourceIds": [
+        "moby"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v48-23",
+      "work": "Aliens Online",
+      "kind": "mode",
+      "name": "Egg retrieval",
+      "sourceIds": [
+        "moby"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v48-24",
+      "work": "Aliens Online",
+      "kind": "mode",
+      "name": "Barrel delivery",
+      "sourceIds": [
+        "moby"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v48-25",
+      "work": "Aliens Online",
+      "kind": "mode",
+      "name": "Evacuation",
+      "sourceIds": [
+        "moby"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v48-26",
+      "work": "Aliens Online",
+      "kind": "mode",
+      "name": "Drone body switching",
+      "sourceIds": [
+        "moby"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v48-27",
+      "work": "Aliens Online",
+      "kind": "cut_content",
+      "name": "Artificial persons",
+      "sourceIds": [
+        "postmortem"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v48-28",
+      "work": "Aliens Online",
+      "kind": "cut_content",
+      "name": "Colonists",
+      "sourceIds": [
+        "postmortem"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v48-29",
+      "work": "Aliens Online",
+      "kind": "cut_mechanic",
+      "name": "Facehugger to Drone to Queen initial progression",
+      "sourceIds": [
+        "moby"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v48-30",
+      "work": "Comic Book Adventure",
+      "kind": "character",
+      "name": "Henry Hericksen",
+      "sourceIds": [
+        "pcwiki",
+        "walkthrough"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v48-31",
+      "work": "Comic Book Adventure",
+      "kind": "character",
+      "name": "Lora",
+      "sourceIds": [
+        "pcwiki",
+        "walkthrough"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v48-32",
+      "work": "Comic Book Adventure",
+      "kind": "character",
+      "name": "Williams",
+      "sourceIds": [
+        "pcwiki",
+        "walkthrough"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v48-33",
+      "work": "Comic Book Adventure",
+      "kind": "character",
+      "name": "MOM computer",
+      "sourceIds": [
+        "pcwiki",
+        "walkthrough"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v48-34",
+      "work": "Comic Book Adventure",
+      "kind": "environment",
+      "name": "USS Sheridan",
+      "sourceIds": [
+        "plot"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v48-35",
+      "work": "Comic Book Adventure",
+      "kind": "environment",
+      "name": "B54C outpost",
+      "sourceIds": [
+        "plot"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v48-36",
+      "work": "Comic Book Adventure",
+      "kind": "prop",
+      "name": "Food tray",
+      "sourceIds": [
+        "walkthrough"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v48-37",
+      "work": "Comic Book Adventure",
+      "kind": "prop",
+      "name": "Coffee cup",
+      "sourceIds": [
+        "walkthrough"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v48-38",
+      "work": "Comic Book Adventure",
+      "kind": "prop",
+      "name": "Yellow pass key",
+      "sourceIds": [
+        "walkthrough"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v48-39",
+      "work": "Comic Book Adventure",
+      "kind": "prop",
+      "name": "Green pass key",
+      "sourceIds": [
+        "walkthrough"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v48-40",
+      "work": "Comic Book Adventure",
+      "kind": "prop",
+      "name": "Keyboard",
+      "sourceIds": [
+        "walkthrough"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v48-41",
+      "work": "Comic Book Adventure",
+      "kind": "prop",
+      "name": "Laser gun",
+      "sourceIds": [
+        "walkthrough"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v48-42",
+      "work": "Comic Book Adventure",
+      "kind": "animation_reference",
+      "name": "Circular airlock opening",
+      "sourceIds": [
+        "frames"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "locator": "BBSAS1",
+      "locatorType": "reported HNM filename"
+    },
+    {
+      "id": "v48-43",
+      "work": "Comic Book Adventure",
+      "kind": "animation_reference",
+      "name": "Circular airlock closing",
+      "sourceIds": [
+        "frames"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "locator": "BBSAS1X",
+      "locatorType": "reported HNM filename"
+    },
+    {
+      "id": "v48-44",
+      "work": "Comic Book Adventure",
+      "kind": "animation_reference",
+      "name": "Exoskeleton fitting",
+      "sourceIds": [
+        "frames"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "locator": "ECRAN",
+      "locatorType": "reported HNM filename"
+    },
+    {
+      "id": "v48-45",
+      "work": "Comic Book Adventure",
+      "kind": "animation_reference",
+      "name": "Exoskeleton removal",
+      "sourceIds": [
+        "frames"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "locator": "ECRANX",
+      "locatorType": "reported HNM filename"
+    },
+    {
+      "id": "v48-46",
+      "work": "Comic Book Adventure",
+      "kind": "animation_reference",
+      "name": "Robot movement",
+      "sourceIds": [
+        "frames"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "locator": "FIRST3",
+      "locatorType": "reported HNM filename"
+    },
+    {
+      "id": "v48-47",
+      "work": "Comic Book Adventure",
+      "kind": "animation_reference",
+      "name": "Robot defeated",
+      "sourceIds": [
+        "frames"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "locator": "FIRST7",
+      "locatorType": "reported HNM filename"
+    },
+    {
+      "id": "v48-48",
+      "work": "Comic Book Adventure",
+      "kind": "animation_reference",
+      "name": "APC entry",
+      "sourceIds": [
+        "frames"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "locator": "HALF_01",
+      "locatorType": "reported HNM filename"
+    },
+    {
+      "id": "v48-49",
+      "work": "Comic Book Adventure",
+      "kind": "animation_reference",
+      "name": "APC idle",
+      "sourceIds": [
+        "frames"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "locator": "HALF_02",
+      "locatorType": "reported HNM filename"
+    },
+    {
+      "id": "v48-50",
+      "work": "Comic Book Adventure",
+      "kind": "animation_reference",
+      "name": "Laser box opening",
+      "sourceIds": [
+        "frames"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "locator": "HANGFIN",
+      "locatorType": "reported HNM filename"
+    },
+    {
+      "id": "v48-51",
+      "work": "Comic Book Adventure",
+      "kind": "animation_reference",
+      "name": "Crane panel",
+      "sourceIds": [
+        "frames"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "locator": "COMHAND",
+      "locatorType": "reported HNM filename"
+    },
+    {
+      "id": "v48-52",
+      "work": "Comic Book Adventure",
+      "kind": "animation_reference",
+      "name": "Spy robot terminal",
+      "sourceIds": [
+        "frames"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "locator": "BARATIN2",
+      "locatorType": "reported HNM filename"
+    },
+    {
+      "id": "v48-53",
+      "work": "Comic Book Adventure",
+      "kind": "animation_reference",
+      "name": "Outpost airlock",
+      "sourceIds": [
+        "frames"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "locator": "A1VSA2",
+      "locatorType": "reported HNM filename"
+    }
+  ],
+  "review": "Web search excerpts retrieved, no frames or binaries inspected.",
+  "rights": "not_cleared",
+  "discrepancies": [
+    "Five initial maps per MobyGames versus six terrain sets per StrategyWiki; no final map count asserted."
+  ]
+}
