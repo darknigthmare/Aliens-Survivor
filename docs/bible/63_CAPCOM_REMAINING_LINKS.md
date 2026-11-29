@@ -1,0 +1,2 @@
+# 63 — Capcom liens restants
+Neuf liens suivis depuis index. Cinq pages accessibles dont trois dimensions relevées; quatre HTTP 403. Cumul avec registres précédents: 23 liens sur 24, 16 pages avec titre ou métadonnées confirmés, sept bloquées. Character Select reste sans lien individuel. Aucun pixel inspecté. Ne pas substituer des miniatures. Predator Hunter et Arachnoid restent hors index. Concepts et cut content à rechercher.
