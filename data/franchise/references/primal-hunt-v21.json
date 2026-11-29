@@ -1,0 +1,439 @@
+{
+  "sources": {
+    "review": "https://www.avpgalaxy.net/games/avp2/primal-hunt-review/",
+    "features": "https://strategywiki.org/wiki/Aliens_versus_Predator_2%3A_Primal_Hunt/New_features",
+    "ancient": "https://avp.fandom.com/wiki/Ancient_Predator_%28LV-1201%29",
+    "predalien": "https://avp.fandom.com/wiki/Predalien_%28LV-1201%29",
+    "cast": "https://avp.fandom.com/wiki/Category%3AAliens_versus_Predator_2_characters",
+    "gallery": "https://www.moddb.com/games/aliens-vs-predator-2-primal-hunt/images",
+    "timeline": "https://www.avpgalaxy.net/games/avp2/timeline/",
+    "preview": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/07/200109-nextgen.pdf",
+    "expansion": "https://avp.fandom.com/wiki/Aliens_versus_Predator_2%3A_Primal_Hunt",
+    "requiem": "https://www.avpgalaxy.net/avp-movies/avp-requiem/gallery/concept-art/"
+  },
+  "records": [
+    {
+      "id": "v21-1",
+      "work": "Primal Hunt",
+      "name": "Ancient Predator masked",
+      "sourceIds": [
+        "ancient",
+        "review",
+        "gallery"
+      ],
+      "kind": "named_gallery",
+      "status": "text_review_only",
+      "verifiedViews": []
+    },
+    {
+      "id": "v21-2",
+      "work": "Primal Hunt",
+      "name": "Ancient Predator unmasked",
+      "sourceIds": [
+        "ancient",
+        "review",
+        "gallery"
+      ],
+      "kind": "named_gallery",
+      "status": "text_review_only",
+      "verifiedViews": []
+    },
+    {
+      "id": "v21-3",
+      "work": "Primal Hunt",
+      "name": "LV-1201 Predalien adult",
+      "sourceIds": [
+        "predalien",
+        "expansion",
+        "gallery"
+      ],
+      "kind": "named_gallery",
+      "status": "text_review_only",
+      "verifiedViews": []
+    },
+    {
+      "id": "v21-4",
+      "work": "Primal Hunt",
+      "name": "Facehugger",
+      "sourceIds": [
+        "expansion",
+        "review"
+      ],
+      "kind": "life_stage",
+      "status": "text_review_only",
+      "verifiedViews": []
+    },
+    {
+      "id": "v21-5",
+      "work": "Primal Hunt",
+      "name": "Predalien Chestburster",
+      "sourceIds": [
+        "expansion",
+        "review"
+      ],
+      "kind": "life_stage",
+      "status": "text_review_only",
+      "verifiedViews": []
+    },
+    {
+      "id": "v21-6",
+      "work": "Primal Hunt",
+      "name": "Major Dunya",
+      "sourceIds": [
+        "features",
+        "cast",
+        "expansion"
+      ],
+      "kind": "character",
+      "status": "text_review_only",
+      "verifiedViews": []
+    },
+    {
+      "id": "v21-7",
+      "work": "Primal Hunt",
+      "name": "Dimitri",
+      "sourceIds": [
+        "features",
+        "cast",
+        "expansion"
+      ],
+      "kind": "character",
+      "status": "text_review_only",
+      "verifiedViews": []
+    },
+    {
+      "id": "v21-8",
+      "work": "Primal Hunt",
+      "name": "General Rykov",
+      "sourceIds": [
+        "features",
+        "cast",
+        "expansion"
+      ],
+      "kind": "character",
+      "status": "text_review_only",
+      "verifiedViews": []
+    },
+    {
+      "id": "v21-9",
+      "work": "Primal Hunt",
+      "name": "Pod 5",
+      "sourceIds": [
+        "features",
+        "timeline",
+        "review",
+        "gallery"
+      ],
+      "kind": "environment",
+      "status": "text_review_only",
+      "verifiedViews": []
+    },
+    {
+      "id": "v21-10",
+      "work": "Primal Hunt",
+      "name": "Zeta Site",
+      "sourceIds": [
+        "features",
+        "timeline",
+        "review",
+        "gallery"
+      ],
+      "kind": "environment",
+      "status": "text_review_only",
+      "verifiedViews": []
+    },
+    {
+      "id": "v21-11",
+      "work": "Primal Hunt",
+      "name": "Predator Lair",
+      "sourceIds": [
+        "features",
+        "timeline",
+        "review",
+        "gallery"
+      ],
+      "kind": "environment",
+      "status": "text_review_only",
+      "verifiedViews": []
+    },
+    {
+      "id": "v21-12",
+      "work": "Primal Hunt",
+      "name": "Stasis chamber",
+      "sourceIds": [
+        "features",
+        "timeline",
+        "review",
+        "gallery"
+      ],
+      "kind": "environment",
+      "status": "text_review_only",
+      "verifiedViews": []
+    },
+    {
+      "id": "v21-13",
+      "work": "Primal Hunt",
+      "name": "Artifact chamber",
+      "sourceIds": [
+        "features",
+        "timeline",
+        "review",
+        "gallery"
+      ],
+      "kind": "environment",
+      "status": "text_review_only",
+      "verifiedViews": []
+    },
+    {
+      "id": "v21-14",
+      "work": "Primal Hunt",
+      "name": "LV-1201 surface",
+      "sourceIds": [
+        "features",
+        "timeline",
+        "review",
+        "gallery"
+      ],
+      "kind": "environment",
+      "status": "text_review_only",
+      "verifiedViews": []
+    },
+    {
+      "id": "v21-15",
+      "work": "Primal Hunt",
+      "name": "Pilot artifact",
+      "sourceIds": [
+        "review",
+        "features",
+        "timeline"
+      ],
+      "kind": "fictional_equipment_or_ui",
+      "status": "text_review_only",
+      "verifiedViews": []
+    },
+    {
+      "id": "v21-16",
+      "work": "Primal Hunt",
+      "name": "Stasis generator",
+      "sourceIds": [
+        "review",
+        "features",
+        "timeline"
+      ],
+      "kind": "fictional_equipment_or_ui",
+      "status": "text_review_only",
+      "verifiedViews": []
+    },
+    {
+      "id": "v21-17",
+      "work": "Primal Hunt",
+      "name": "Motion tracker",
+      "sourceIds": [
+        "review",
+        "features",
+        "timeline"
+      ],
+      "kind": "fictional_equipment_or_ui",
+      "status": "text_review_only",
+      "verifiedViews": []
+    },
+    {
+      "id": "v21-18",
+      "work": "Primal Hunt",
+      "name": "Sentry gun",
+      "sourceIds": [
+        "review",
+        "features",
+        "timeline"
+      ],
+      "kind": "fictional_equipment_or_ui",
+      "status": "text_review_only",
+      "verifiedViews": []
+    },
+    {
+      "id": "v21-19",
+      "work": "Primal Hunt",
+      "name": "Turret",
+      "sourceIds": [
+        "review",
+        "features",
+        "timeline"
+      ],
+      "kind": "fictional_equipment_or_ui",
+      "status": "text_review_only",
+      "verifiedViews": []
+    },
+    {
+      "id": "v21-20",
+      "work": "Primal Hunt",
+      "name": "Energy Flechette",
+      "sourceIds": [
+        "review",
+        "features",
+        "timeline"
+      ],
+      "kind": "fictional_equipment_or_ui",
+      "status": "text_review_only",
+      "verifiedViews": []
+    },
+    {
+      "id": "v21-21",
+      "work": "Primal Hunt",
+      "name": "Ancient cloak interface",
+      "sourceIds": [
+        "review",
+        "features",
+        "timeline"
+      ],
+      "kind": "fictional_equipment_or_ui",
+      "status": "text_review_only",
+      "verifiedViews": []
+    },
+    {
+      "id": "v21-22",
+      "work": "AVP2 2001",
+      "name": "Iron Bears",
+      "sourceIds": [
+        "preview",
+        "cast"
+      ],
+      "kind": "faction_or_location",
+      "status": "text_review_only",
+      "verifiedViews": []
+    },
+    {
+      "id": "v21-23",
+      "work": "AVP2 2001",
+      "name": "Weyland-Yutani research facility",
+      "sourceIds": [
+        "preview",
+        "cast"
+      ],
+      "kind": "faction_or_location",
+      "status": "text_review_only",
+      "verifiedViews": []
+    },
+    {
+      "id": "v21-24",
+      "work": "AVP2 2001",
+      "name": "Colonial Marines",
+      "sourceIds": [
+        "preview",
+        "cast"
+      ],
+      "kind": "faction_or_location",
+      "status": "text_review_only",
+      "verifiedViews": []
+    },
+    {
+      "id": "v21-25",
+      "work": "AVP Requiem",
+      "name": "Predalien head studies",
+      "sourceIds": [
+        "requiem"
+      ],
+      "kind": "concept_not_final",
+      "status": "text_review_only",
+      "verifiedViews": []
+    },
+    {
+      "id": "v21-26",
+      "work": "AVP Requiem",
+      "name": "Predalien torso studies",
+      "sourceIds": [
+        "requiem"
+      ],
+      "kind": "concept_not_final",
+      "status": "text_review_only",
+      "verifiedViews": []
+    },
+    {
+      "id": "v21-27",
+      "work": "AVP Requiem",
+      "name": "Predalien dorsal spine concepts",
+      "sourceIds": [
+        "requiem"
+      ],
+      "kind": "concept_not_final",
+      "status": "text_review_only",
+      "verifiedViews": []
+    },
+    {
+      "id": "v21-28",
+      "work": "AVP Requiem",
+      "name": "Wolf face variations",
+      "sourceIds": [
+        "requiem"
+      ],
+      "kind": "concept_not_final",
+      "status": "text_review_only",
+      "verifiedViews": []
+    },
+    {
+      "id": "v21-29",
+      "work": "AVP Requiem",
+      "name": "Cleaner case",
+      "sourceIds": [
+        "requiem"
+      ],
+      "kind": "concept_not_final",
+      "status": "text_review_only",
+      "verifiedViews": []
+    },
+    {
+      "id": "v21-30",
+      "work": "AVP Requiem",
+      "name": "Scout ship",
+      "sourceIds": [
+        "requiem"
+      ],
+      "kind": "concept_not_final",
+      "status": "text_review_only",
+      "verifiedViews": []
+    },
+    {
+      "id": "v21-31",
+      "work": "AVP Requiem",
+      "name": "Sewer section",
+      "sourceIds": [
+        "requiem"
+      ],
+      "kind": "concept_not_final",
+      "status": "text_review_only",
+      "verifiedViews": []
+    },
+    {
+      "id": "v21-32",
+      "work": "AVP Requiem",
+      "name": "Hive",
+      "sourceIds": [
+        "requiem"
+      ],
+      "kind": "concept_not_final",
+      "status": "text_review_only",
+      "verifiedViews": []
+    },
+    {
+      "id": "v21-33",
+      "work": "AVP Requiem",
+      "name": "Facehuggers in stasis",
+      "sourceIds": [
+        "requiem"
+      ],
+      "kind": "concept_not_final",
+      "status": "text_review_only",
+      "verifiedViews": []
+    },
+    {
+      "id": "v21-34",
+      "work": "AVP Requiem",
+      "name": "Yautja homeworld",
+      "sourceIds": [
+        "requiem"
+      ],
+      "kind": "concept_not_final",
+      "status": "text_review_only",
+      "verifiedViews": []
+    }
+  ]
+}
