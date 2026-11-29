@@ -1,0 +1,686 @@
+{
+  "sources": {
+    "manual": "https://static.atariage.com/manual_html_page.php?SoftwareID=2538",
+    "wiki": "https://en.wikipedia.org/wiki/Alien_vs_Predator_%28Atari_Jaguar_video_game%29",
+    "screens": "https://www.atarimania.com/games/atari-jaguar-games-alien-vs-predator-30098/print?print=1",
+    "guide": "https://strategywiki.org/wiki/Alien_vs_Predator_%28Atari_Jaguar%29/Walkthrough",
+    "video": "https://www.youtube.com/watch?v=PlhrLC4cL2Y",
+    "gb": "https://www.mobygames.com/game/24743/alien-vs-predator-the-last-of-his-clan/"
+  },
+  "records": [
+    {
+      "id": "v25-1",
+      "work": "AVP Jaguar",
+      "kind": "character",
+      "name": "Lance J. Lewis",
+      "sourceIds": [
+        "manual",
+        "wiki",
+        "screens"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-2",
+      "work": "AVP Jaguar",
+      "kind": "character",
+      "name": "Alien Warrior",
+      "sourceIds": [
+        "manual",
+        "wiki",
+        "screens"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-3",
+      "work": "AVP Jaguar",
+      "kind": "character",
+      "name": "Predator",
+      "sourceIds": [
+        "manual",
+        "wiki",
+        "screens"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-4",
+      "work": "AVP Jaguar",
+      "kind": "character",
+      "name": "Queen",
+      "sourceIds": [
+        "manual",
+        "wiki",
+        "screens"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-5",
+      "work": "AVP Jaguar",
+      "kind": "character",
+      "name": "Marine enemy",
+      "sourceIds": [
+        "manual",
+        "wiki",
+        "screens"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-6",
+      "work": "AVP Jaguar",
+      "kind": "character",
+      "name": "Facehugger",
+      "sourceIds": [
+        "manual",
+        "wiki",
+        "screens"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-7",
+      "work": "AVP Jaguar",
+      "kind": "character",
+      "name": "Egg",
+      "sourceIds": [
+        "manual",
+        "wiki",
+        "screens"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-8",
+      "work": "AVP Jaguar",
+      "kind": "equipment",
+      "name": "Shotgun",
+      "sourceIds": [
+        "manual",
+        "wiki"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-9",
+      "work": "AVP Jaguar",
+      "kind": "equipment",
+      "name": "Pulse rifle",
+      "sourceIds": [
+        "manual",
+        "wiki"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-10",
+      "work": "AVP Jaguar",
+      "kind": "equipment",
+      "name": "Flamethrower",
+      "sourceIds": [
+        "manual",
+        "wiki"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-11",
+      "work": "AVP Jaguar",
+      "kind": "equipment",
+      "name": "Smart gun",
+      "sourceIds": [
+        "manual",
+        "wiki"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-12",
+      "work": "AVP Jaguar",
+      "kind": "equipment",
+      "name": "Wrist blades",
+      "sourceIds": [
+        "manual",
+        "wiki"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-13",
+      "work": "AVP Jaguar",
+      "kind": "equipment",
+      "name": "Combi-stick",
+      "sourceIds": [
+        "manual",
+        "wiki"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-14",
+      "work": "AVP Jaguar",
+      "kind": "equipment",
+      "name": "Smart disk",
+      "sourceIds": [
+        "manual",
+        "wiki"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-15",
+      "work": "AVP Jaguar",
+      "kind": "equipment",
+      "name": "Shoulder cannon",
+      "sourceIds": [
+        "manual",
+        "wiki"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-16",
+      "work": "AVP Jaguar",
+      "kind": "equipment",
+      "name": "Motion tracker",
+      "sourceIds": [
+        "manual",
+        "wiki"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-17",
+      "work": "AVP Jaguar",
+      "kind": "equipment",
+      "name": "Security card",
+      "sourceIds": [
+        "manual",
+        "wiki"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-18",
+      "work": "AVP Jaguar",
+      "kind": "equipment",
+      "name": "Medkit",
+      "sourceIds": [
+        "manual",
+        "wiki"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-19",
+      "work": "AVP Jaguar",
+      "kind": "equipment",
+      "name": "Food",
+      "sourceIds": [
+        "manual",
+        "wiki"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-20",
+      "work": "AVP Jaguar",
+      "kind": "equipment",
+      "name": "Yellow drum",
+      "sourceIds": [
+        "manual",
+        "wiki"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-21",
+      "work": "AVP Jaguar",
+      "kind": "environment",
+      "name": "Sublevel 1",
+      "sourceIds": [
+        "wiki",
+        "guide"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-22",
+      "work": "AVP Jaguar",
+      "kind": "environment",
+      "name": "Sublevel 2",
+      "sourceIds": [
+        "wiki",
+        "guide"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-23",
+      "work": "AVP Jaguar",
+      "kind": "environment",
+      "name": "Sublevel 3",
+      "sourceIds": [
+        "wiki",
+        "guide"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-24",
+      "work": "AVP Jaguar",
+      "kind": "environment",
+      "name": "Sublevel 4",
+      "sourceIds": [
+        "wiki",
+        "guide"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-25",
+      "work": "AVP Jaguar",
+      "kind": "environment",
+      "name": "Sublevel 5",
+      "sourceIds": [
+        "wiki",
+        "guide"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-26",
+      "work": "AVP Jaguar",
+      "kind": "environment",
+      "name": "Brig",
+      "sourceIds": [
+        "wiki",
+        "guide"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-27",
+      "work": "AVP Jaguar",
+      "kind": "environment",
+      "name": "Command center",
+      "sourceIds": [
+        "wiki",
+        "guide"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-28",
+      "work": "AVP Jaguar",
+      "kind": "environment",
+      "name": "Air ducts",
+      "sourceIds": [
+        "wiki",
+        "guide"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-29",
+      "work": "AVP Jaguar",
+      "kind": "environment",
+      "name": "Elevator",
+      "sourceIds": [
+        "wiki",
+        "guide"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-30",
+      "work": "AVP Jaguar",
+      "kind": "environment",
+      "name": "Escape pod",
+      "sourceIds": [
+        "wiki",
+        "guide"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-31",
+      "work": "AVP Jaguar",
+      "kind": "mechanic_or_vfx",
+      "name": "Cocoon",
+      "sourceIds": [
+        "manual",
+        "wiki"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-32",
+      "work": "AVP Jaguar",
+      "kind": "mechanic_or_vfx",
+      "name": "Embryo growth indicator",
+      "sourceIds": [
+        "manual",
+        "wiki"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-33",
+      "work": "AVP Jaguar",
+      "kind": "mechanic_or_vfx",
+      "name": "Acid pool",
+      "sourceIds": [
+        "manual",
+        "wiki"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-34",
+      "work": "AVP Jaguar",
+      "kind": "mechanic_or_vfx",
+      "name": "Cloak",
+      "sourceIds": [
+        "manual",
+        "wiki"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-35",
+      "work": "AVP Jaguar",
+      "kind": "mechanic_or_vfx",
+      "name": "Infrared filters",
+      "sourceIds": [
+        "manual",
+        "wiki"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-36",
+      "work": "AVP Jaguar",
+      "kind": "mechanic_or_vfx",
+      "name": "Honor system",
+      "sourceIds": [
+        "manual",
+        "wiki"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-37",
+      "work": "AVP Jaguar",
+      "kind": "mechanic_or_vfx",
+      "name": "Alien attack strength meter",
+      "sourceIds": [
+        "manual",
+        "wiki"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-38",
+      "work": "AVP Jaguar beta",
+      "kind": "prototype",
+      "name": "Beta screenshot design audit",
+      "sourceIds": [
+        "guide"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-39",
+      "work": "AVP Last of His Clan",
+      "kind": "character",
+      "name": "Last Predator",
+      "sourceIds": [
+        "gb"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-40",
+      "work": "AVP Last of His Clan",
+      "kind": "character",
+      "name": "Facehugger",
+      "sourceIds": [
+        "gb"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-41",
+      "work": "AVP Last of His Clan",
+      "kind": "character",
+      "name": "Chestburster",
+      "sourceIds": [
+        "gb"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-42",
+      "work": "AVP Last of His Clan",
+      "kind": "character",
+      "name": "Warrior",
+      "sourceIds": [
+        "gb"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-43",
+      "work": "AVP Last of His Clan",
+      "kind": "character",
+      "name": "Queen",
+      "sourceIds": [
+        "gb"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-44",
+      "work": "AVP Last of His Clan",
+      "kind": "character",
+      "name": "Egg",
+      "sourceIds": [
+        "gb"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-45",
+      "work": "AVP Last of His Clan",
+      "kind": "equipment",
+      "name": "Wrist blades",
+      "sourceIds": [
+        "gb"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-46",
+      "work": "AVP Last of His Clan",
+      "kind": "equipment",
+      "name": "Shoulder cannon",
+      "sourceIds": [
+        "gb"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-47",
+      "work": "AVP Last of His Clan",
+      "kind": "equipment",
+      "name": "Cutting disk",
+      "sourceIds": [
+        "gb"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-48",
+      "work": "AVP Last of His Clan",
+      "kind": "equipment",
+      "name": "Bomb",
+      "sourceIds": [
+        "gb"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-49",
+      "work": "AVP Last of His Clan",
+      "kind": "equipment",
+      "name": "Energy pickup",
+      "sourceIds": [
+        "gb"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-50",
+      "work": "AVP Last of His Clan",
+      "kind": "equipment",
+      "name": "Key",
+      "sourceIds": [
+        "gb"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-51",
+      "work": "AVP Last of His Clan",
+      "kind": "equipment",
+      "name": "Radar map",
+      "sourceIds": [
+        "gb"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v25-52",
+      "work": "AVP Last of His Clan",
+      "kind": "equipment",
+      "name": "Destructible barrier",
+      "sourceIds": [
+        "gb"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    }
+  ],
+  "review": "search excerpts reviewed; video not watched; screenshots not individually inspected",
+  "pending": [
+    "Alien Trilogy",
+    "Game Boy stage-by-stage inventory",
+    "Jaguar beta visual comparison"
+  ]
+}
