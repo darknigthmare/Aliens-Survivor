@@ -1,0 +1,2 @@
+# 74 — Cartes MP et Stasis Interrupted
+24 dossiers, six sources. Neuf cartes du jeu de base, quatre Movie Map Pack, quatre missions Stasis, cinq personnages et deux vaisseaux. Les trois noms de cartes sont confirmés par SEGA; Processor par index secondaires concordants. Stone et Rick Levy restent des pistes de critique utilisateur. Les cartes doivent être distinguées des décors filmiques. Aucun plan ou pixel inspecté. Concepts et cut content distincts à conserver après preuve. Reconnaissance skins exacts restent manquants.

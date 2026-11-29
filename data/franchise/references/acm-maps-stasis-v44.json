@@ -1,0 +1,357 @@
+{
+  "sources": {
+    "movie": "https://store.steampowered.com/app/219442/Aliens_Colonial_Marines_Movie_Map_Pack/",
+    "stasis": "https://store.steampowered.com/app/219443/",
+    "index": "https://weyland.fandom.com/wiki/Aliens%3A_Colonial_Marines",
+    "dlc": "https://avp.fandom.com/wiki/Aliens%3A_Colonial_Marines_downloadable_content",
+    "announcement": "https://www.avpgalaxy.net/2013/07/17/acm-stasis-interrupted-dlc-announced/",
+    "review": "https://store.steampowered.com/app/219443/Aliens_Colonial_Marines_Stasis_Interrupted/"
+  },
+  "records": [
+    {
+      "id": "v44-1",
+      "work": "Colonial Marines",
+      "pack": "Base MP",
+      "kind": "stage",
+      "name": "Adrift",
+      "sourceIds": [
+        "index"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v44-2",
+      "work": "Colonial Marines",
+      "pack": "Base MP",
+      "kind": "stage",
+      "name": "Origin",
+      "sourceIds": [
+        "index"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v44-3",
+      "work": "Colonial Marines",
+      "pack": "Base MP",
+      "kind": "stage",
+      "name": "Last Hope",
+      "sourceIds": [
+        "index"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v44-4",
+      "work": "Colonial Marines",
+      "pack": "Base MP",
+      "kind": "stage",
+      "name": "The Hive",
+      "sourceIds": [
+        "index"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v44-5",
+      "work": "Colonial Marines",
+      "pack": "Base MP",
+      "kind": "stage",
+      "name": "Excavation",
+      "sourceIds": [
+        "index"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v44-6",
+      "work": "Colonial Marines",
+      "pack": "Base MP",
+      "kind": "stage",
+      "name": "Condemned",
+      "sourceIds": [
+        "index"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v44-7",
+      "work": "Colonial Marines",
+      "pack": "Base MP",
+      "kind": "stage",
+      "name": "Overrun",
+      "sourceIds": [
+        "index"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v44-8",
+      "work": "Colonial Marines",
+      "pack": "Base MP",
+      "kind": "stage",
+      "name": "Emergency Evac",
+      "sourceIds": [
+        "index"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v44-9",
+      "work": "Colonial Marines",
+      "pack": "Base MP",
+      "kind": "stage",
+      "name": "Flushed Out",
+      "sourceIds": [
+        "index"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v44-10",
+      "work": "Colonial Marines",
+      "pack": "Movie Map Pack",
+      "kind": "stage",
+      "name": "Nostromo",
+      "sourceIds": [
+        "movie",
+        "dlc"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v44-11",
+      "work": "Colonial Marines",
+      "pack": "Movie Map Pack",
+      "kind": "stage",
+      "name": "Exodus",
+      "sourceIds": [
+        "movie",
+        "dlc"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v44-12",
+      "work": "Colonial Marines",
+      "pack": "Movie Map Pack",
+      "kind": "stage",
+      "name": "Fury 161",
+      "sourceIds": [
+        "movie",
+        "dlc"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v44-13",
+      "work": "Colonial Marines",
+      "pack": "Movie Map Pack",
+      "kind": "stage",
+      "name": "Processor",
+      "sourceIds": [
+        "index",
+        "dlc"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v44-14",
+      "work": "Colonial Marines",
+      "pack": "Stasis Interrupted",
+      "kind": "mission",
+      "name": "Asylum",
+      "sourceIds": [
+        "index"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v44-15",
+      "work": "Colonial Marines",
+      "pack": "Stasis Interrupted",
+      "kind": "mission",
+      "name": "Awakening",
+      "sourceIds": [
+        "index"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v44-16",
+      "work": "Colonial Marines",
+      "pack": "Stasis Interrupted",
+      "kind": "mission",
+      "name": "Deliverance",
+      "sourceIds": [
+        "index"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v44-17",
+      "work": "Colonial Marines",
+      "pack": "Stasis Interrupted",
+      "kind": "mission",
+      "name": "Redemption",
+      "sourceIds": [
+        "index"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v44-18",
+      "work": "Colonial Marines",
+      "pack": "Stasis Interrupted",
+      "kind": "character",
+      "name": "Lisbeth Hutchins",
+      "sourceIds": [
+        "announcement",
+        "stasis"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v44-19",
+      "work": "Colonial Marines",
+      "pack": "Stasis Interrupted",
+      "kind": "character",
+      "name": "Stone",
+      "sourceIds": [
+        "review"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v44-20",
+      "work": "Colonial Marines",
+      "pack": "Stasis Interrupted",
+      "kind": "character",
+      "name": "Rick Levy",
+      "sourceIds": [
+        "review"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v44-21",
+      "work": "Colonial Marines",
+      "pack": "Stasis Interrupted",
+      "kind": "character",
+      "name": "Michael Weyland",
+      "sourceIds": [
+        "stasis"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v44-22",
+      "work": "Colonial Marines",
+      "pack": "Stasis Interrupted",
+      "kind": "character",
+      "name": "Hicks",
+      "sourceIds": [
+        "stasis"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v44-23",
+      "work": "Colonial Marines",
+      "pack": "Stasis Interrupted",
+      "kind": "vessel",
+      "name": "Legato",
+      "sourceIds": [
+        "stasis",
+        "announcement"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "v44-24",
+      "work": "Colonial Marines",
+      "pack": "Stasis Interrupted",
+      "kind": "vessel",
+      "name": "Sulaco",
+      "sourceIds": [
+        "stasis",
+        "announcement"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    }
+  ],
+  "review": "Web search excerpts reviewed in this turn. Steam review used only as secondary lead for Stone and Rick Levy. No images inspected.",
+  "rights": "not_cleared"
+}
