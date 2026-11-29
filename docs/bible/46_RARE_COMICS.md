@@ -1,0 +1,2 @@
+# 46 — Comics rares et romans
+31 pistes, 27 numéros candidats (dédupliquer avec inventaires antérieurs). Apocalypse : Space Jockey vivant et mort distincts, ne pas assimiler à Engineer filmique. Purge : Eloise hybride androïde-xénomorphe. Labyrinth : expériences et station, identités et familles séparées. Les romans ne fournissent pas de vues par eux-mêmes. Sept sources consultées via extraits textuels ; aucune planche inspectée, aucun angle certifié. Consolidation des doublons encore à effectuer.
