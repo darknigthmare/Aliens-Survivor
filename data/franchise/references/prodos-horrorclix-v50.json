@@ -1,0 +1,685 @@
+{
+  "sources": {
+    "v2": "https://avp.prodosgames.com/sites/avp.prodosgames.com/files/files/avp_english_rulebook_2_0.pdf",
+    "base": "https://avp.prodosgames.com/sites/avp.prodosgames.com/files/files/avprulebook.pdf",
+    "alpha": "https://prodosgames.com/sites/prodosgames.com/files/files/AvP_Hot_Landing_Zone_prealpha_English.pdf",
+    "hlz": "https://prodosgames.com/sites/prodosgames.com/files/files/AvP_HLZ_rulebook_v1.pdf",
+    "clix": "https://horrorclix.fandom.com/wiki/Alien_vs._Predator",
+    "preview": "https://www.avpgalaxy.net/website/articles/avp-miniature-game-open-day-preview/",
+    "crusher": "https://alkony.enerla.net/english/the-nexus/miniatures-nexus/miniature-related/miniature-set/alien-crusher-set-alien-vs-predator-ed1-the-hunt-begins-prodos-games-2015-miniature-set-review"
+  },
+  "records": [
+    {
+      "id": "v50-1",
+      "work": "Prodos THB v2",
+      "kind": "unit",
+      "name": "Queen",
+      "sourceIds": [
+        "v2"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-2",
+      "work": "Prodos THB v2",
+      "kind": "unit",
+      "name": "Praetorian",
+      "sourceIds": [
+        "v2"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-3",
+      "work": "Prodos THB v2",
+      "kind": "unit",
+      "name": "Predalien",
+      "sourceIds": [
+        "v2"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-4",
+      "work": "Prodos THB v2",
+      "kind": "unit",
+      "name": "Evolved Warrior",
+      "sourceIds": [
+        "v2"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-5",
+      "work": "Prodos THB v2",
+      "kind": "unit",
+      "name": "Infant Warrior",
+      "sourceIds": [
+        "v2"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-6",
+      "work": "Prodos THB v2",
+      "kind": "unit",
+      "name": "Stalker",
+      "sourceIds": [
+        "v2"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-7",
+      "work": "Prodos THB v2",
+      "kind": "unit",
+      "name": "Facehugger",
+      "sourceIds": [
+        "v2"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-8",
+      "work": "Prodos THB v2",
+      "kind": "unit",
+      "name": "Warrior",
+      "sourceIds": [
+        "v2"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-9",
+      "work": "Prodos THB v2",
+      "kind": "unit",
+      "name": "Royal Guard",
+      "sourceIds": [
+        "v2"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-10",
+      "work": "Prodos THB v2",
+      "kind": "unit",
+      "name": "Crusher",
+      "sourceIds": [
+        "v2"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-11",
+      "work": "Prodos HLZ",
+      "kind": "unit",
+      "name": "Evolved Warrior 6",
+      "sourceIds": [
+        "hlz"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-12",
+      "work": "Prodos HLZ",
+      "kind": "unit",
+      "name": "Egg Cluster",
+      "sourceIds": [
+        "hlz"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-13",
+      "work": "Prodos HLZ",
+      "kind": "unit",
+      "name": "Spitter",
+      "sourceIds": [
+        "hlz"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-14",
+      "work": "Prodos HLZ",
+      "kind": "rule_variant",
+      "name": "Birthing Imperative",
+      "sourceIds": [
+        "hlz",
+        "alpha"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-15",
+      "work": "Prodos HLZ",
+      "kind": "rule_variant",
+      "name": "Expansion Imperative",
+      "sourceIds": [
+        "hlz",
+        "alpha"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-16",
+      "work": "Prodos HLZ",
+      "kind": "rule_variant",
+      "name": "Silent Hunters",
+      "sourceIds": [
+        "hlz",
+        "alpha"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-17",
+      "work": "Prodos HLZ",
+      "kind": "rule_variant",
+      "name": "Thick Carapace",
+      "sourceIds": [
+        "hlz",
+        "alpha"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-18",
+      "work": "Prodos HLZ",
+      "kind": "rule_variant",
+      "name": "Elite Hive",
+      "sourceIds": [
+        "hlz",
+        "alpha"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-19",
+      "work": "Prodos THB",
+      "kind": "room",
+      "name": "Laboratory",
+      "sourceIds": [
+        "base"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-20",
+      "work": "Prodos THB",
+      "kind": "room",
+      "name": "Escape Capsule",
+      "sourceIds": [
+        "base"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-21",
+      "work": "Prodos THB",
+      "kind": "room",
+      "name": "Armoury",
+      "sourceIds": [
+        "base"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-22",
+      "work": "Prodos THB",
+      "kind": "room",
+      "name": "Bridge",
+      "sourceIds": [
+        "base"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-23",
+      "work": "Prodos THB",
+      "kind": "room",
+      "name": "Hibernation Room",
+      "sourceIds": [
+        "base"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-24",
+      "work": "Prodos THB",
+      "kind": "room",
+      "name": "Engine Room",
+      "sourceIds": [
+        "base"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-25",
+      "work": "Prodos THB",
+      "kind": "room",
+      "name": "Predator Pod",
+      "sourceIds": [
+        "base"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-26",
+      "work": "Prodos THB",
+      "kind": "module",
+      "name": "Straight corridor",
+      "sourceIds": [
+        "base"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-27",
+      "work": "Prodos THB",
+      "kind": "module",
+      "name": "Crossroads",
+      "sourceIds": [
+        "base"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-28",
+      "work": "Prodos THB",
+      "kind": "module",
+      "name": "T junction",
+      "sourceIds": [
+        "base"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-29",
+      "work": "Prodos THB",
+      "kind": "module",
+      "name": "L junction",
+      "sourceIds": [
+        "base"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-30",
+      "work": "Prodos THB",
+      "kind": "module",
+      "name": "Dead end",
+      "sourceIds": [
+        "base"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-31",
+      "work": "Prodos THB",
+      "kind": "module",
+      "name": "Air vent",
+      "sourceIds": [
+        "base"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-32",
+      "work": "Prodos THB",
+      "kind": "module",
+      "name": "Door",
+      "sourceIds": [
+        "base"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-33",
+      "work": "Prodos THB",
+      "kind": "unit",
+      "name": "Power Loader",
+      "sourceIds": [
+        "v2"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-34",
+      "work": "Prodos THB",
+      "kind": "unit",
+      "name": "Sentry Gun",
+      "sourceIds": [
+        "v2"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-35",
+      "work": "Prodos THB",
+      "kind": "unit",
+      "name": "Predator Warrior Elder",
+      "sourceIds": [
+        "v2"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-36",
+      "work": "Prodos THB",
+      "kind": "unit",
+      "name": "Predator Hunter Elder",
+      "sourceIds": [
+        "v2"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-37",
+      "work": "Prodos THB",
+      "kind": "unit",
+      "name": "Predator Berserker Elder",
+      "sourceIds": [
+        "v2"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-38",
+      "work": "Prodos HLZ prealpha",
+      "kind": "unit_lead",
+      "name": "WY Commando Captain",
+      "sourceIds": [
+        "alpha"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-39",
+      "work": "Prodos HLZ prealpha",
+      "kind": "unit_lead",
+      "name": "Rob Yourstand",
+      "sourceIds": [
+        "alpha"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-40",
+      "work": "Prodos HLZ prealpha",
+      "kind": "unit_lead",
+      "name": "WY Commandos",
+      "sourceIds": [
+        "alpha"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-41",
+      "work": "Prodos HLZ prealpha",
+      "kind": "unit_lead",
+      "name": "Prisoners",
+      "sourceIds": [
+        "alpha"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-42",
+      "work": "Prodos HLZ prealpha",
+      "kind": "unit_lead",
+      "name": "Colonists",
+      "sourceIds": [
+        "alpha"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-43",
+      "work": "Prodos HLZ prealpha",
+      "kind": "unit_lead",
+      "name": "WY Exosuits",
+      "sourceIds": [
+        "alpha"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v50-44",
+      "work": "HorrorClix AVP",
+      "kind": "sculpture",
+      "name": "Grid Alien",
+      "sourceIds": [
+        "clix"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "catalogId": "AvP-001"
+    },
+    {
+      "id": "v50-45",
+      "work": "HorrorClix AVP",
+      "kind": "sculpture",
+      "name": "Acid-Tail Alien",
+      "sourceIds": [
+        "clix"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "catalogId": "AvP-002"
+    },
+    {
+      "id": "v50-46",
+      "work": "HorrorClix AVP",
+      "kind": "sculpture",
+      "name": "Leaping Alien",
+      "sourceIds": [
+        "clix"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "catalogId": "AvP-003"
+    },
+    {
+      "id": "v50-47",
+      "work": "HorrorClix AVP",
+      "kind": "sculpture",
+      "name": "Long-Tail Alien",
+      "sourceIds": [
+        "clix"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "catalogId": "AvP-004"
+    },
+    {
+      "id": "v50-48",
+      "work": "HorrorClix AVP",
+      "kind": "sculpture",
+      "name": "Running Alien",
+      "sourceIds": [
+        "clix"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "catalogId": "AvP-005"
+    },
+    {
+      "id": "v50-49",
+      "work": "HorrorClix AVP",
+      "kind": "sculpture",
+      "name": "Wall-Leaping Alien",
+      "sourceIds": [
+        "clix"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "catalogId": "AvP-006"
+    },
+    {
+      "id": "v50-50",
+      "work": "HorrorClix AVP",
+      "kind": "sculpture",
+      "name": "Stalking Alien",
+      "sourceIds": [
+        "clix"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "catalogId": "AvP-007"
+    },
+    {
+      "id": "v50-51",
+      "work": "HorrorClix AVP",
+      "kind": "sculpture",
+      "name": "Queen with egg sac",
+      "sourceIds": [
+        "clix"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "catalogId": "AvP-008"
+    },
+    {
+      "id": "v50-52",
+      "work": "HorrorClix AVP",
+      "kind": "sculpture",
+      "name": "Queen without egg sac",
+      "sourceIds": [
+        "clix"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "catalogId": "AvP-009"
+    },
+    {
+      "id": "v50-53",
+      "work": "HorrorClix AVP",
+      "kind": "sculpture",
+      "name": "Alien",
+      "sourceIds": [
+        "clix"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "catalogId": "AvP-010"
+    },
+    {
+      "id": "v50-54",
+      "work": "HorrorClix AVP",
+      "kind": "sculpture",
+      "name": "Predator",
+      "sourceIds": [
+        "clix"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "catalogId": "AvP-011"
+    }
+  ],
+  "review": "Retrieved web text excerpts; no direct image inspection",
+  "rights": "not_cleared",
+  "notes": [
+    "Prealpha units are leads not proven cut content",
+    "HorrorClix poses not automatically biological castes",
+    "AvP-010 and 011 image identification flagged by source",
+    "Compare alpha/final before classifying removed rules"
+  ]
+}
