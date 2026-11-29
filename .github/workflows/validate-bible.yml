@@ -25,3 +25,6 @@ jobs:
 
       - name: Validate v0.4 systems
         run: python3 scripts/validate_production_systems.py
+
+      - name: Validate federated franchise catalog
+        run: python3 scripts/validate_franchise_catalog.py
