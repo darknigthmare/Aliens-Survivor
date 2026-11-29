@@ -1,0 +1,1303 @@
+{
+  "sources": {
+    "sega": "https://www.youtube.com/watch?v=NUjbIaymHPE",
+    "guide": "https://www.trueachievements.com/game/aliens-colonial-marines/walkthrough/3",
+    "achievement": "https://www.xboxachievements.com/game/aliens-colonial-marines/guide/",
+    "classes": "https://avp.fandom.com/wiki/Aliens%3A_Colonial_Marines_%282013_video_game%29",
+    "dlc": "https://avp.fandom.com/wiki/Aliens%3A_Colonial_Marines_downloadable_content",
+    "beta": "https://www.avpgalaxy.net/forum/index.php?topic=68845.0",
+    "promo": "https://alienanthology.fandom.com/wiki/List_of_Aliens%3A_Colonial_Marines_DLC"
+  },
+  "records": [
+    {
+      "id": "acm-mp-1",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Soldier",
+      "kind": "class",
+      "parent": null,
+      "sourceIds": [
+        "sega",
+        "classes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-2",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Head",
+      "kind": "appearance_slot",
+      "parent": "Soldier",
+      "sourceIds": [
+        "guide",
+        "achievement"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-3",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Skin",
+      "kind": "appearance_slot",
+      "parent": "Soldier",
+      "sourceIds": [
+        "guide",
+        "achievement"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-4",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Blunt Force",
+      "kind": "unlock_bundle",
+      "parent": "Soldier",
+      "sourceIds": [
+        "achievement"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-5",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Reconnaissance head",
+      "kind": "dlc_slot",
+      "parent": "Soldier",
+      "sourceIds": [
+        "dlc"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-6",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Reconnaissance skin",
+      "kind": "dlc_slot",
+      "parent": "Soldier",
+      "sourceIds": [
+        "dlc"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-7",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Reconnaissance fatality",
+      "kind": "dlc_slot",
+      "parent": "Soldier",
+      "sourceIds": [
+        "dlc"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-8",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Primary attack",
+      "kind": "loadout_slot",
+      "parent": "Soldier",
+      "sourceIds": [
+        "achievement",
+        "classes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-9",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Secondary attack",
+      "kind": "loadout_slot",
+      "parent": "Soldier",
+      "sourceIds": [
+        "achievement",
+        "classes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-10",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Ability",
+      "kind": "loadout_slot",
+      "parent": "Soldier",
+      "sourceIds": [
+        "achievement",
+        "classes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-11",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Carapace",
+      "kind": "loadout_slot",
+      "parent": "Soldier",
+      "sourceIds": [
+        "achievement",
+        "classes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-12",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Trait",
+      "kind": "loadout_slot",
+      "parent": "Soldier",
+      "sourceIds": [
+        "achievement",
+        "classes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-13",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Fatality",
+      "kind": "loadout_slot",
+      "parent": "Soldier",
+      "sourceIds": [
+        "achievement",
+        "classes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-14",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Lurker",
+      "kind": "class",
+      "parent": null,
+      "sourceIds": [
+        "sega",
+        "classes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-15",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Head",
+      "kind": "appearance_slot",
+      "parent": "Lurker",
+      "sourceIds": [
+        "guide",
+        "achievement"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-16",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Skin",
+      "kind": "appearance_slot",
+      "parent": "Lurker",
+      "sourceIds": [
+        "guide",
+        "achievement"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-17",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Cat-Like Reflexes",
+      "kind": "unlock_bundle",
+      "parent": "Lurker",
+      "sourceIds": [
+        "achievement"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-18",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Reconnaissance head",
+      "kind": "dlc_slot",
+      "parent": "Lurker",
+      "sourceIds": [
+        "dlc"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-19",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Reconnaissance skin",
+      "kind": "dlc_slot",
+      "parent": "Lurker",
+      "sourceIds": [
+        "dlc"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-20",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Reconnaissance fatality",
+      "kind": "dlc_slot",
+      "parent": "Lurker",
+      "sourceIds": [
+        "dlc"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-21",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Primary attack",
+      "kind": "loadout_slot",
+      "parent": "Lurker",
+      "sourceIds": [
+        "achievement",
+        "classes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-22",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Secondary attack",
+      "kind": "loadout_slot",
+      "parent": "Lurker",
+      "sourceIds": [
+        "achievement",
+        "classes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-23",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Ability",
+      "kind": "loadout_slot",
+      "parent": "Lurker",
+      "sourceIds": [
+        "achievement",
+        "classes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-24",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Carapace",
+      "kind": "loadout_slot",
+      "parent": "Lurker",
+      "sourceIds": [
+        "achievement",
+        "classes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-25",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Trait",
+      "kind": "loadout_slot",
+      "parent": "Lurker",
+      "sourceIds": [
+        "achievement",
+        "classes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-26",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Fatality",
+      "kind": "loadout_slot",
+      "parent": "Lurker",
+      "sourceIds": [
+        "achievement",
+        "classes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-27",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Spitter",
+      "kind": "class",
+      "parent": null,
+      "sourceIds": [
+        "sega",
+        "classes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-28",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Head",
+      "kind": "appearance_slot",
+      "parent": "Spitter",
+      "sourceIds": [
+        "guide",
+        "achievement"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-29",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Skin",
+      "kind": "appearance_slot",
+      "parent": "Spitter",
+      "sourceIds": [
+        "guide",
+        "achievement"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-30",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Spit in Your Eye",
+      "kind": "unlock_bundle",
+      "parent": "Spitter",
+      "sourceIds": [
+        "achievement"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-31",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Reconnaissance head",
+      "kind": "dlc_slot",
+      "parent": "Spitter",
+      "sourceIds": [
+        "dlc"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-32",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Reconnaissance skin",
+      "kind": "dlc_slot",
+      "parent": "Spitter",
+      "sourceIds": [
+        "dlc"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-33",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Reconnaissance fatality",
+      "kind": "dlc_slot",
+      "parent": "Spitter",
+      "sourceIds": [
+        "dlc"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-34",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Primary attack",
+      "kind": "loadout_slot",
+      "parent": "Spitter",
+      "sourceIds": [
+        "achievement",
+        "classes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-35",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Secondary attack",
+      "kind": "loadout_slot",
+      "parent": "Spitter",
+      "sourceIds": [
+        "achievement",
+        "classes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-36",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Ability",
+      "kind": "loadout_slot",
+      "parent": "Spitter",
+      "sourceIds": [
+        "achievement",
+        "classes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-37",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Carapace",
+      "kind": "loadout_slot",
+      "parent": "Spitter",
+      "sourceIds": [
+        "achievement",
+        "classes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-38",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Trait",
+      "kind": "loadout_slot",
+      "parent": "Spitter",
+      "sourceIds": [
+        "achievement",
+        "classes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-39",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Fatality",
+      "kind": "loadout_slot",
+      "parent": "Spitter",
+      "sourceIds": [
+        "achievement",
+        "classes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-40",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Crusher",
+      "kind": "special_map_class",
+      "parent": null,
+      "sourceIds": [
+        "classes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-41",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Boiler",
+      "kind": "special_map_class",
+      "parent": null,
+      "sourceIds": [
+        "classes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-42",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Heavy Strike",
+      "kind": "ability",
+      "parent": "Lurker",
+      "sourceIds": [
+        "achievement"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-43",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Enraged Pounce",
+      "kind": "ability",
+      "parent": "Lurker",
+      "sourceIds": [
+        "achievement"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-44",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Adrenaline Rush",
+      "kind": "ability",
+      "parent": "Lurker",
+      "sourceIds": [
+        "achievement"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-45",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Hollow Exoskeleton",
+      "kind": "ability",
+      "parent": "Lurker",
+      "sourceIds": [
+        "achievement"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-46",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Hyper Metabolism",
+      "kind": "ability",
+      "parent": "Lurker",
+      "sourceIds": [
+        "achievement"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-47",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Breathless",
+      "kind": "ability",
+      "parent": "Lurker",
+      "sourceIds": [
+        "achievement"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-48",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Acid Trap",
+      "kind": "ability",
+      "parent": "Spitter",
+      "sourceIds": [
+        "achievement"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-49",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Flurry",
+      "kind": "ability",
+      "parent": "Spitter",
+      "sourceIds": [
+        "achievement"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-50",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Adrenaline Rush",
+      "kind": "ability",
+      "parent": "Spitter",
+      "sourceIds": [
+        "achievement"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-51",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Hollow Exoskeleton",
+      "kind": "ability",
+      "parent": "Spitter",
+      "sourceIds": [
+        "achievement"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-52",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Quick Climbing",
+      "kind": "ability",
+      "parent": "Spitter",
+      "sourceIds": [
+        "achievement"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-53",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Heartburn",
+      "kind": "ability",
+      "parent": "Spitter",
+      "sourceIds": [
+        "achievement"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-54",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Head",
+      "kind": "marine_slot",
+      "parent": null,
+      "sourceIds": [
+        "guide"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-55",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Skin tint",
+      "kind": "marine_slot",
+      "parent": null,
+      "sourceIds": [
+        "guide"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-56",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Cloth pattern",
+      "kind": "marine_slot",
+      "parent": null,
+      "sourceIds": [
+        "guide"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-57",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Armor pattern",
+      "kind": "marine_slot",
+      "parent": null,
+      "sourceIds": [
+        "guide"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-58",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Helmet",
+      "kind": "marine_slot",
+      "parent": null,
+      "sourceIds": [
+        "guide"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-59",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Left chest",
+      "kind": "marine_slot",
+      "parent": null,
+      "sourceIds": [
+        "guide"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-60",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Right chest",
+      "kind": "marine_slot",
+      "parent": null,
+      "sourceIds": [
+        "guide"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-61",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Belt",
+      "kind": "marine_slot",
+      "parent": null,
+      "sourceIds": [
+        "guide"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-62",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Left leg",
+      "kind": "marine_slot",
+      "parent": null,
+      "sourceIds": [
+        "guide"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-63",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Face paint",
+      "kind": "marine_slot",
+      "parent": null,
+      "sourceIds": [
+        "guide"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-64",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Helmet emblem",
+      "kind": "marine_slot",
+      "parent": null,
+      "sourceIds": [
+        "guide"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-65",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Chest emblem",
+      "kind": "marine_slot",
+      "parent": null,
+      "sourceIds": [
+        "guide"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-66",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Shoulders",
+      "kind": "marine_slot",
+      "parent": null,
+      "sourceIds": [
+        "guide"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-67",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Left shoulder emblem",
+      "kind": "marine_slot",
+      "parent": null,
+      "sourceIds": [
+        "guide"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-68",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Right shoulder emblem",
+      "kind": "marine_slot",
+      "parent": null,
+      "sourceIds": [
+        "guide"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-69",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Left arm tattoo",
+      "kind": "marine_slot",
+      "parent": null,
+      "sourceIds": [
+        "guide"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-70",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Right arm tattoo",
+      "kind": "marine_slot",
+      "parent": null,
+      "sourceIds": [
+        "guide"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-71",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Voice",
+      "kind": "marine_slot",
+      "parent": null,
+      "sourceIds": [
+        "guide"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-72",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Digital 1",
+      "kind": "marine_cosmetic",
+      "parent": null,
+      "sourceIds": [
+        "guide"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-73",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Red rock camo",
+      "kind": "marine_cosmetic",
+      "parent": null,
+      "sourceIds": [
+        "guide"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-74",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Smartgun headset",
+      "kind": "marine_cosmetic",
+      "parent": null,
+      "sourceIds": [
+        "guide"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-75",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Survival knife",
+      "kind": "marine_cosmetic",
+      "parent": null,
+      "sourceIds": [
+        "guide"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-76",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Grenades",
+      "kind": "marine_cosmetic",
+      "parent": null,
+      "sourceIds": [
+        "guide"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-77",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Belt 2",
+      "kind": "marine_cosmetic",
+      "parent": null,
+      "sourceIds": [
+        "guide"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-78",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Eye of the tiger",
+      "kind": "marine_cosmetic",
+      "parent": null,
+      "sourceIds": [
+        "guide"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-79",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Tallied up",
+      "kind": "marine_cosmetic",
+      "parent": null,
+      "sourceIds": [
+        "guide"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-80",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "When pigs fly",
+      "kind": "marine_cosmetic",
+      "parent": null,
+      "sourceIds": [
+        "guide"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-81",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Mom",
+      "kind": "marine_cosmetic",
+      "parent": null,
+      "sourceIds": [
+        "guide"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-82",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "She-devil",
+      "kind": "marine_cosmetic",
+      "parent": null,
+      "sourceIds": [
+        "guide"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-83",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Striped",
+      "kind": "marine_cosmetic",
+      "parent": null,
+      "sourceIds": [
+        "guide"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-84",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Broadside",
+      "kind": "map",
+      "parent": null,
+      "sourceIds": [
+        "dlc"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-85",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Mercenary",
+      "kind": "map",
+      "parent": null,
+      "sourceIds": [
+        "dlc"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-86",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Tribute",
+      "kind": "map",
+      "parent": null,
+      "sourceIds": [
+        "dlc"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-87",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Grief",
+      "kind": "map",
+      "parent": null,
+      "sourceIds": [
+        "dlc"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-88",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Shipwreck",
+      "kind": "map",
+      "parent": null,
+      "sourceIds": [
+        "dlc"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-89",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Autopsy",
+      "kind": "map",
+      "parent": null,
+      "sourceIds": [
+        "dlc"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-90",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Off the Grid",
+      "kind": "map",
+      "parent": null,
+      "sourceIds": [
+        "dlc"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-91",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Monster Energy emblems",
+      "kind": "promotional",
+      "parent": null,
+      "sourceIds": [
+        "promo"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-92",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Xbox avatar Queen pet",
+      "kind": "promotional",
+      "parent": null,
+      "sourceIds": [
+        "promo"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-93",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Xbox avatar Soldier pet",
+      "kind": "promotional",
+      "parent": null,
+      "sourceIds": [
+        "promo"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-94",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "Xbox avatar Facehugger prop",
+      "kind": "promotional",
+      "parent": null,
+      "sourceIds": [
+        "promo"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-95",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "2011 Barracks waist slot",
+      "kind": "cut_candidate",
+      "parent": null,
+      "sourceIds": [
+        "beta"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-96",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "2011 shins slot",
+      "kind": "cut_candidate",
+      "parent": null,
+      "sourceIds": [
+        "beta"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "acm-mp-97",
+      "work": "Aliens Colonial Marines multiplayer",
+      "name": "2011 cloth tint",
+      "kind": "cut_candidate",
+      "parent": null,
+      "sourceIds": [
+        "beta"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    }
+  ],
+  "policy": "Slots are not individual skins; exact names and visuals still required. Pre-release differences provisional. Preserve authentic cut variants.",
+  "rights": "not_cleared"
+}
