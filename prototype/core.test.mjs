@@ -1,0 +1,15 @@
+import test from "node:test";import assert from "node:assert/strict";import fs from "node:fs";
+import {create,step,choose,layout,field,center,COLS,TILE,move,fits,clearLine,addEnemy,snapshot,IDS,TICK,DURATION} from "./core.mjs";
+const at=(x,y)=>y*COLS+x;
+const read=f=>JSON.parse(fs.readFileSync(new URL("../data/"+f+".json",import.meta.url),"utf8"));
+test("prototype IDs resolve to Bible definitions",()=>{for(const [file,id] of [["characters",IDS.hero],["weapons",IDS.weapon],["stages",IDS.stage],["enemies",IDS.warrior],["enemies",IDS.hugger],["enemies",IDS.egg]])assert(read(file)[file].some(r=>r.id===id));assert(read("skills").passives.some(r=>r.id===IDS.passive));});
+test("all six rooms connected and extraction reachable",()=>{const g=layout(),d=field(g,at(7,21));for(const [x,y] of [[7,21],[25,7],[25,25],[42,25],[57,20],[25,38]])assert(d[at(x,y)]>=0);});
+test("wall collision and line of sight",()=>{const g=layout(),e={...center(2,14),r:10};move(g,e,-20,0);assert(fits(g,e.x,e.y,e.r));assert(!clearLine(g,center(7,14),center(25,7)));});
+test("fixed tick seed determinism",()=>{const a=create(13),b=create(13);for(let i=0;i<800;i++){const input={x:i<100?1:0,y:0};step(a,input);step(b,input);if(a.state==="upgrade"){choose(a,a.offers[0]);choose(b,b.offers[0]);}}assert.equal(snapshot(a),snapshot(b));});
+test("pause freezes all simulation",()=>{const s=create();s.paused=true;const before=snapshot(s);for(let i=0;i<60;i++)step(s,{x:1});assert.equal(snapshot(s),before);});
+test("automatic shot and reload",()=>{const s=create();s.nextSpawn=99999;addEnemy(s,"warrior",s.p.x+80,s.p.y);step(s);assert.equal(s.p.ammo,29);assert(s.bullets.length>0);step(s,{reload:true});assert(s.p.reload>0);for(let i=0;i<90;i++)step(s);assert(s.p.reload===0);assert(s.p.ammo>=29);});
+test("XP choice pauses and applies upgrade",()=>{const s=create();s.nextSpawn=99999;s.drops.push({x:s.p.x,y:s.p.y,xp:8});step(s);assert.equal(s.state,"upgrade");assert.equal(s.p.level,2);const t=s.tick;step(s);assert.equal(s.tick,t);assert(choose(s,"damage"));assert.equal(s.p.rank,2);assert.equal(s.state,"run");});
+test("egg opens after sustained nearby trigger",()=>{const s=create();s.nextSpawn=99999;s.p.reload=999;const e=addEnemy(s,"egg",s.p.x+60,s.p.y);assert(e);for(let i=0;i<75;i++)step(s);assert(s.enemies.some(e=>e.type==="hugger"));assert(!s.enemies.some(e=>e.type==="egg"));});
+test("acid causes damage with cooldown",()=>{const s=create();s.nextSpawn=99999;s.acid.push({x:s.p.x,y:s.p.y,r:25,until:120});for(let i=0;i<40;i++)step(s);assert.equal(s.p.hp,97);});
+test("extraction requires time, elite and proximity",()=>{const s=create();s.nextSpawn=999999;s.bossSpawned=true;s.bossDefeated=false;s.tick=DURATION*TICK;s.p.x=s.exit.x;s.p.y=s.exit.y;step(s,{interact:true});assert.equal(s.state,"run");s.bossDefeated=true;step(s,{interact:true});assert.equal(s.state,"won");});
+test("director spawns away from player and within navigable map",()=>{const s=create(19);for(let i=0;i<60;i++)step(s);assert(s.enemies.length);for(const e of s.enemies){assert(fits(s.grid,e.x,e.y,e.r));assert(Math.hypot(e.x-s.p.x,e.y-s.p.y)>320);}});

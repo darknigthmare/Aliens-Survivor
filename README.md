@@ -4,7 +4,7 @@
 
 Fan-project non officiel : un **survivor-like de survie horrifique dans l'univers Alien**, avec la boucle de progression et les hordes de Vampire Survivors, mais une direction artistique 2D cinématographique fidèle aux références, et une identité de gameplay propre (détecteur de mouvements, acide, munitions, escouade, extraction et reines).
 
-> État du dépôt : **documentation et préparation uniquement**. Aucun jeu jouable, sprite terminé, gameplay codé ou droit d'exploitation de la licence n'est présumé livré par cette bible.
+> État du dépôt : **bible et prototype technique isolé**. Le dossier prototype/ teste une boucle de survie avec des primitives originales. Aucun sprite final, jeu complet ni droit d'exploitation de la licence n'est présumé livré.
 
 ## Parcours de lecture
 
@@ -91,3 +91,7 @@ Tous les éléments de contenu de la bible sont **PLANIFIÉS**, sauf preuve expl
 ## Audit de preuves et ordres de production v0.58
 
 [Chapitre 88](docs/bible/88_EVIDENCE_AND_WORKORDERS.md) : 158 lignes de relecture et compléments, 20 pages de sprites rétro localisées, 3 images directement inspectées, et génération vérifiée des ordres de production locaux. Aucune certification 1:1 finale. Les rapports JSON et CSV sont publiés par CI.
+
+## v0.59 — Audit ciblé et prototype technique
+
+[Chapitre 89](docs/bible/89_TARGETED_GAPS_AND_SPIKE.md) : 31 lignes de vérification et compléments. [Lancer le prototype](prototype/README.md). Ce spike n'est pas le jeu final ni une validation 1:1.
