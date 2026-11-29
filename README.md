@@ -1,6 +1,6 @@
 # ALIENS: SURVIVOR
 
-**BIBLE DE JEU — préproduction v0.3, 29 novembre 2026**
+**BIBLE DE JEU — préproduction v0.4, 29 novembre 2026**
 
 Fan-project non officiel : un **survivor-like de survie horrifique dans l'univers Alien**, avec la boucle de progression et les hordes de Vampire Survivors, mais une direction artistique 2D cinématographique fidèle aux références, et une identité de gameplay propre (détecteur de mouvements, acide, munitions, escouade, extraction et reines).
 
@@ -40,6 +40,21 @@ Fan-project non officiel : un **survivor-like de survie horrifique dans l'univer
 - [Technique et QA](docs/bible/24_TECH_QA_RELEASE.md)
 
 Registres : [worldgen](data/worldgen.v1.json), [présentation](data/presentation.v1.json), [événements](data/dynamic-events.v1.json). Toutes les valeurs sont des hypothèses de conception.
+
+## Approfondissement v0.4
+
+- [25 ARSENAL EQUIPMENT](docs/bible/25_ARSENAL_EQUIPMENT.md)
+- [26 SQUADS COMPANIONS](docs/bible/26_SQUADS_COMPANIONS.md)
+- [27 VEHICLES DEPLOYABLES](docs/bible/27_VEHICLES_DEPLOYABLES.md)
+- [28 HIVE ECOLOGY](docs/bible/28_HIVE_ECOLOGY.md)
+- [29 BIOMES PROPS INTERACTION](docs/bible/29_BIOMES_PROPS_INTERACTION.md)
+- [30 NARRATIVE CAMPAIGN](docs/bible/30_NARRATIVE_CAMPAIGN.md)
+- [31 ANIMATION CAMERA ART](docs/bible/31_ANIMATION_CAMERA_ART.md)
+- [32 EDITOR MODDING](docs/bible/32_EDITOR_MODDING.md)
+- [33 BALANCE ACCESSIBILITY PLATFORM](docs/bible/33_BALANCE_ACCESSIBILITY_PLATFORM.md)
+- [34 PRODUCTION MATRIX](docs/bible/34_PRODUCTION_MATRIX.md)
+
+[Registre des systèmes candidats](data/production-systems.v1.json).
 
 ## Direction
 

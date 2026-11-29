@@ -1,0 +1,578 @@
+{
+  "schema_version": 1,
+  "status": "spec_only",
+  "groups": {
+    "equipment": [
+      {
+        "id": "optic",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "magazine",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "cooler",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "stabilizer",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "battery",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "sensor",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "armor",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "helmet",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "acid_protection",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "medkit",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "repair_tool",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "cutter",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      }
+    ],
+    "companions": [
+      {
+        "id": "marine",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "medic",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "engineer",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "scout",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "synthetic",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "technical_drone",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      }
+    ],
+    "orders": [
+      {
+        "id": "follow",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "hold",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "cover",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "repair",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "evacuate",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "retreat",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      }
+    ],
+    "vehicles": [
+      {
+        "id": "apc",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "dropship",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "cargo_cart",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "rover",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "maintenance_platform",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      }
+    ],
+    "deployables": [
+      {
+        "id": "sentry",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "barricade",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "beacon",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "mine",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "relay",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "medical_station",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "floodlight",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      }
+    ],
+    "biomes": [
+      {
+        "id": "residential",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "administration",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "industrial",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "reactor",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "laboratory",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "ship",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "prison",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "hive",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "desert",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "original_forest",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "rocky_surface",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "storm_exterior",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      }
+    ],
+    "props": [
+      {
+        "id": "airlock",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "terminal",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "generator",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "valve",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "elevator",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "grille",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "light",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "crate",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "extinguisher",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "medical_post",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "furniture",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "cable",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "pipe",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "locker",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "signage",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "resin",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "debris",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      }
+    ],
+    "animations": [
+      {
+        "id": "idle",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "walk",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "run",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "strafe",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "fire",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "reload",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "interact",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "hurt",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "fall",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "death",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "ability",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "embark",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "extract",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      }
+    ],
+    "editor_tools": [
+      {
+        "id": "room_canvas",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "socket_editor",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "anchor_lock",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "seed_preview",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "mission_graph",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "wave_simulator",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "sprite_inspector",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "audio_inspector",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "nav_overlay",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "heatmap",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "replay",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "report_export",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      }
+    ],
+    "mission_types": [
+      {
+        "id": "insertion",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "rescue",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "defense",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "repair",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "investigation",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "containment",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "escort",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "extraction",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "boss_hunt",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "evacuation",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      }
+    ],
+    "accessibility": [
+      {
+        "id": "aim_assist",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "speed",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "flash",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "shake",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "gore",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "text_size",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "contrast",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "captions",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "pause",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      },
+      {
+        "id": "remap",
+        "status": "spec_only",
+        "provenance": "candidate_requires_review"
+      }
+    ]
+  }
+}
