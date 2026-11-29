@@ -91,6 +91,19 @@ jobs:
           path: |
             /tmp/game-reference-queue.json
             /tmp/game-reference-queue.csv
+      - name: Validate v0.69 per-asset research and retro/cut continuity
+        run: |
+          python3 scripts/validate_game_asset_evidence_v69.py
+          python3 scripts/build_game_asset_orders_v69.py > /tmp/game-asset-orders-v69.json
+          python3 scripts/build_game_asset_orders_v69.py --csv > /tmp/game-asset-orders-v69.csv
+          python3 -c 'import json; d=json.load(open("/tmp/game-asset-orders-v69.json")); assert d["count"] >= 95 and d["assetsCertified"] == 0'
+      - name: Upload game asset research workorders
+        uses: actions/upload-artifact@v4
+        with:
+          name: game-assets-multireference-v69
+          path: |
+            /tmp/game-asset-orders-v69.json
+            /tmp/game-asset-orders-v69.csv
       - name: Setup Node for isolated simulation spike
         uses: actions/setup-node@v4
         with:
