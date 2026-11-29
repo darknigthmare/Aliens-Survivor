@@ -23,3 +23,9 @@ Ce dépôt est un jeu **en préproduction**, dont la source de vérité est docs
 
 ## Règle de diffusion
 Le nom et les assets de la franchise nécessitent une revue de droits avant toute exploitation commerciale. Ne pas packager d'œuvre audiovisuelle protégée en guise de référence.
+
+## Synchronisation Alien_base (v0.2)
+- Lire [docs/bible/08_ALIEN_BASE.md](docs/bible/08_ALIEN_BASE.md) et [data/alien-base-links.v1.json](data/alien-base-links.v1.json) avant toute fusion de lore, caste, arme ou identité.
+- La PR Alien_base #32 est le parent documentaire ; **ne pas** importer directement les statistiques d'un autre moteur, les cartes TCG comme canon, ni les visuels protégés.
+- Après ajout de contenu, lancer les deux validations : `python3 scripts/validate_bible.py` et `python3 scripts/validate_expansion.py`. Les nouveaux objets doivent rester `planned/spec_only` tant que le jeu et les assets ne sont pas audités.
+

@@ -5,5 +5,14 @@ Les JSON de ce dossier sont des **brouillons de données éditoriales**, non une
 - `characters.json` : personnages, provenance et phase de production.
 - `weapons.json` : armes et évolutions spéculatives.
 - `stages.json` : lieux, continuités et objectifs.
+- `enemies.json` : 12 fiches d'ennemis par œuvre, comportement et source.
+- `bosses.json` : 8 rencontres de boss film/extension (toutes théoriques).
+- `skills.json` : 24 passifs, 11 capacités de personnages et 12 évolutions de gameplay.
+- `wave-director.v1.json` : 6 phases de vagues et slice 6 min comme hypothèses de test.
+- `original-expansion.json` : extension KESTREL-9 originale, 10 héros / 20 stages / 20 ennemis / 20 boss.
+- `alien-base-links.v1.json` : snapshot public minimal des 19 liens d'identité vers Alien_base, sans token/asset privé.
+- `art-backlog.v1.json` : 125 exigences d'art, **toutes manquantes et non certifiées**.
 
 Règles : IDs uniques snake_case, source/continuity, production_status=planned par défaut, gameplay_status=spec_only, aucun chemin vers sprite inexistant. Lorsqu'un asset existe, conserver son ID et renseigner ses versions et sa validation. Les champs de calcul seront normalisés après le premier vertical slice.
+
+Contrôler le tout avec `python3 scripts/validate_bible.py && python3 scripts/validate_expansion.py`. La validation confirme uniquement les métadonnées et relations, jamais un jeu jouable, un sprite livré ni une ressemblance « 1:1 ».

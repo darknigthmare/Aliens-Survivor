@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "notes": "Enemy pools limited to this game bible; quantities are TEST HYPOTHESES, not validated balance.",
+  "tickRateTarget": 60,
+  "targetRunSeconds": 1500,
+  "standard": [
+    {
+      "id": "recon",
+      "startSecond": 0,
+      "endSecondExclusive": 180,
+      "enemyIds": [
+        "xeno_warrior_1986"
+      ],
+      "objective": "first XP and radar",
+      "pressureBudgetHint": 10,
+      "spawnsAllowed": [
+        "connected_vent",
+        "doorway",
+        "marked_world_boundary"
+      ],
+      "spawnInsidePlayer": false
+    },
+    {
+      "id": "advance",
+      "startSecond": 180,
+      "endSecondExclusive": 360,
+      "enemyIds": [
+        "xeno_warrior_1986",
+        "xeno_facehugger"
+      ],
+      "objective": "close vent entrances; elite at 330s",
+      "pressureBudgetHint": 20,
+      "spawnsAllowed": [
+        "connected_vent",
+        "doorway",
+        "marked_world_boundary"
+      ],
+      "spawnInsidePlayer": false
+    },
+    {
+      "id": "contamination",
+      "startSecond": 360,
+      "endSecondExclusive": 600,
+      "enemyIds": [
+        "xeno_warrior_1986",
+        "xeno_facehugger"
+      ],
+      "objective": "acid and timed mission objective",
+      "pressureBudgetHint": 30,
+      "spawnsAllowed": [
+        "connected_vent",
+        "doorway",
+        "marked_world_boundary"
+      ],
+      "spawnInsidePlayer": false
+    },
+    {
+      "id": "lockdown",
+      "startSecond": 600,
+      "endSecondExclusive": 900,
+      "enemyIds": [
+        "xeno_warrior_1986",
+        "xeno_facehugger"
+      ],
+      "objective": "secure doors and defend",
+      "pressureBudgetHint": 40,
+      "spawnsAllowed": [
+        "connected_vent",
+        "doorway",
+        "marked_world_boundary"
+      ],
+      "spawnInsidePlayer": false
+    },
+    {
+      "id": "invasion",
+      "startSecond": 900,
+      "endSecondExclusive": 1200,
+      "enemyIds": [
+        "xeno_warrior_1986",
+        "xeno_facehugger"
+      ],
+      "objective": "pressure peak, capped grabbers",
+      "pressureBudgetHint": 50,
+      "spawnsAllowed": [
+        "connected_vent",
+        "doorway",
+        "marked_world_boundary"
+      ],
+      "spawnInsidePlayer": false
+    },
+    {
+      "id": "evacuation",
+      "startSecond": 1200,
+      "endSecondExclusive": 1500,
+      "enemyIds": [
+        "xeno_warrior_1986",
+        "xeno_facehugger"
+      ],
+      "objective": "evacuation objective and scripted queen boss",
+      "pressureBudgetHint": 60,
+      "spawnsAllowed": [
+        "connected_vent",
+        "doorway",
+        "marked_world_boundary"
+      ],
+      "spawnInsidePlayer": false
+    }
+  ],
+  "verticalSlice": {
+    "durationSeconds": 360,
+    "stageId": "hadleys_hope_interior",
+    "enemyIds": [
+      "xeno_warrior_1986",
+      "xeno_facehugger",
+      "xeno_ovomorph"
+    ],
+    "bossId": "boss_queen_lv426",
+    "bossMode": "placeholder_small_scripted_boss_until_correct_scale; queen requires separate full-sized arena",
+    "extractionAtSecond": 360,
+    "qa": "planned_only"
+  }
+}

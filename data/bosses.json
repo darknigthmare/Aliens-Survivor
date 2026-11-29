@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "description": "Boss designs and encounter phase specifications only.",
+  "bosses": [
+    {
+      "id": "boss_queen_lv426",
+      "name": "Reine du nid LV-426",
+      "continuity": "F86",
+      "sourceStatus": "visual_work_specific_unverified",
+      "derivedFromEnemyId": "xeno_queen_1986",
+      "phases": [
+        {
+          "phase": 1,
+          "goal": "guard eggs and approach",
+          "telegraph": "visible_audio_and_silhouette",
+          "exitCondition": "scripted_or_objective_condition_pending"
+        },
+        {
+          "phase": 2,
+          "goal": "release from rooted pose and charge",
+          "telegraph": "visible_audio_and_silhouette",
+          "exitCondition": "scripted_or_objective_condition_pending"
+        },
+        {
+          "phase": 3,
+          "goal": "nest rupture with visible hazards",
+          "telegraph": "visible_audio_and_silhouette",
+          "exitCondition": "scripted_or_objective_condition_pending"
+        },
+        {
+          "phase": 4,
+          "goal": "escape through actual airlock",
+          "telegraph": "visible_audio_and_silhouette",
+          "exitCondition": "scripted_or_objective_condition_pending"
+        }
+      ],
+      "arenaRequirement": "queen-scale hall; room escape route",
+      "spawnPolicy": "scripted_boss_only",
+      "winModes": [
+        "defeat",
+        "extract"
+      ],
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "boss_big_chap_1979",
+      "name": "Big Chap — confrontation Nostromo",
+      "continuity": "F79",
+      "sourceStatus": "visual_work_specific_unverified",
+      "derivedFromEnemyId": "xeno_big_chap_1979",
+      "phases": [
+        {
+          "phase": 1,
+          "goal": "trace and avoid",
+          "telegraph": "visible_audio_and_silhouette",
+          "exitCondition": "scripted_or_objective_condition_pending"
+        },
+        {
+          "phase": 2,
+          "goal": "ventual stalking with doors",
+          "telegraph": "visible_audio_and_silhouette",
+          "exitCondition": "scripted_or_objective_condition_pending"
+        },
+        {
+          "phase": 3,
+          "goal": "escape or eject",
+          "telegraph": "visible_audio_and_silhouette",
+          "exitCondition": "scripted_or_objective_condition_pending"
+        }
+      ],
+      "arenaRequirement": "narrow service corridors with real connected vents",
+      "spawnPolicy": "scripted_boss_only",
+      "winModes": [
+        "objective_or_escape"
+      ],
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "boss_runner_fiorina",
+      "name": "Runner — poursuite Fiorina",
+      "continuity": "F92",
+      "sourceStatus": "visual_work_specific_unverified",
+      "derivedFromEnemyId": "xeno_runner_1992",
+      "phases": [
+        {
+          "phase": 1,
+          "goal": "bait into chase lane",
+          "telegraph": "visible_audio_and_silhouette",
+          "exitCondition": "scripted_or_objective_condition_pending"
+        },
+        {
+          "phase": 2,
+          "goal": "unlock next heavy door",
+          "telegraph": "visible_audio_and_silhouette",
+          "exitCondition": "scripted_or_objective_condition_pending"
+        },
+        {
+          "phase": 3,
+          "goal": "final pursuit",
+          "telegraph": "visible_audio_and_silhouette",
+          "exitCondition": "scripted_or_objective_condition_pending"
+        }
+      ],
+      "arenaRequirement": "connected foundry loops and staging alcoves",
+      "spawnPolicy": "scripted_boss_only",
+      "winModes": [
+        "objective_or_escape"
+      ],
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "boss_newborn_1997",
+      "name": "Newborn",
+      "continuity": "F97",
+      "sourceStatus": "visual_work_specific_unverified",
+      "derivedFromEnemyId": null,
+      "phases": [
+        {
+          "phase": 1,
+          "goal": "presence and retreat",
+          "telegraph": "visible_audio_and_silhouette",
+          "exitCondition": "scripted_or_objective_condition_pending"
+        },
+        {
+          "phase": 2,
+          "goal": "environmental escape",
+          "telegraph": "visible_audio_and_silhouette",
+          "exitCondition": "scripted_or_objective_condition_pending"
+        }
+      ],
+      "arenaRequirement": "Auriga-specific room; morphology independent",
+      "spawnPolicy": "scripted_boss_only",
+      "winModes": [
+        "objective_or_escape"
+      ],
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "boss_neomorph_covenant",
+      "name": "Neomorph de Covenant",
+      "continuity": "C17",
+      "sourceStatus": "visual_work_specific_unverified",
+      "derivedFromEnemyId": "xeno_neomorph_2017",
+      "phases": [
+        {
+          "phase": 1,
+          "goal": "concealed approach",
+          "telegraph": "visible_audio_and_silhouette",
+          "exitCondition": "scripted_or_objective_condition_pending"
+        },
+        {
+          "phase": 2,
+          "goal": "revealed leap and escape",
+          "telegraph": "visible_audio_and_silhouette",
+          "exitCondition": "scripted_or_objective_condition_pending"
+        }
+      ],
+      "arenaRequirement": "forest/ship scene specific; film source pending",
+      "spawnPolicy": "scripted_boss_only",
+      "winModes": [
+        "objective_or_escape"
+      ],
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "boss_offspring_2024",
+      "name": "Offspring de Romulus",
+      "continuity": "F24",
+      "sourceStatus": "visual_work_specific_unverified",
+      "derivedFromEnemyId": null,
+      "phases": [
+        {
+          "phase": 1,
+          "goal": "reveal and flight",
+          "telegraph": "visible_audio_and_silhouette",
+          "exitCondition": "scripted_or_objective_condition_pending"
+        },
+        {
+          "phase": 2,
+          "goal": "airlock objective",
+          "telegraph": "visible_audio_and_silhouette",
+          "exitCondition": "scripted_or_objective_condition_pending"
+        }
+      ],
+      "arenaRequirement": "Romulus-specific space and gravity cues",
+      "spawnPolicy": "scripted_boss_only",
+      "winModes": [
+        "objective_or_escape"
+      ],
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "boss_praetorian_extended",
+      "name": "Garde Praetorian étendu",
+      "continuity": "EXT",
+      "sourceStatus": "visual_work_specific_unverified",
+      "derivedFromEnemyId": "xeno_praetorian_extended",
+      "phases": [
+        {
+          "phase": 1,
+          "goal": "frontal push",
+          "telegraph": "visible_audio_and_silhouette",
+          "exitCondition": "scripted_or_objective_condition_pending"
+        },
+        {
+          "phase": 2,
+          "goal": "exposed flank",
+          "telegraph": "visible_audio_and_silhouette",
+          "exitCondition": "scripted_or_objective_condition_pending"
+        }
+      ],
+      "arenaRequirement": "wide room, not a film-1986 queen",
+      "spawnPolicy": "scripted_boss_only",
+      "winModes": [
+        "objective_or_escape"
+      ],
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "boss_original_station_queen",
+      "name": "Reine de station inconnue (concept)",
+      "continuity": "ORI",
+      "sourceStatus": "original_game_concept",
+      "derivedFromEnemyId": "xeno_queen_1986",
+      "phases": [
+        {
+          "phase": 1,
+          "goal": "nest management",
+          "telegraph": "visible_audio_and_silhouette",
+          "exitCondition": "scripted_or_objective_condition_pending"
+        },
+        {
+          "phase": 2,
+          "goal": "charge",
+          "telegraph": "visible_audio_and_silhouette",
+          "exitCondition": "scripted_or_objective_condition_pending"
+        },
+        {
+          "phase": 3,
+          "goal": "evacuation",
+          "telegraph": "visible_audio_and_silhouette",
+          "exitCondition": "scripted_or_objective_condition_pending"
+        }
+      ],
+      "arenaRequirement": "original continuity and verified gameplay only",
+      "spawnPolicy": "scripted_boss_only",
+      "winModes": [
+        "objective_or_escape"
+      ],
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    }
+  ]
+}

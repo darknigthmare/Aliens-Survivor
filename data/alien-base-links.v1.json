@@ -1,0 +1,378 @@
+{
+  "schemaVersion": "1.0.0",
+  "source": "darknigthmare/alien_base",
+  "sourceRegistryBlobSha": "393e88526dd16cd67c730761f23f68c4d8b97145",
+  "consumer": "darknigthmare/Aliens-Survivor",
+  "observedOn": "2026-11-29",
+  "policy": "explicit documentary identity links only; local balancing, save IDs, variants and media-specific art stay local",
+  "groups": {
+    "characters": {
+      "ellen_ripley": {
+        "id": "character.reference.ellen-ripley",
+        "qualifier": "documentary visual intent, not verified face or costume",
+        "matchStatus": "documentary_link"
+      }
+    },
+    "weapons": {
+      "weapon_m41a": {
+        "id": "item.m41a-pulse-rifle",
+        "qualifier": "reference identity only; no certification of film likeness, sprites or gameplay",
+        "matchStatus": "documentary_link"
+      },
+      "weapon_m56": {
+        "id": "item.m56-smartgun",
+        "qualifier": "reference identity only; no certification of film likeness, sprites or gameplay",
+        "matchStatus": "documentary_link"
+      },
+      "weapon_m240": {
+        "id": "item.m240-incinerator-unit",
+        "qualifier": "reference identity only; no certification of film likeness, sprites or gameplay",
+        "matchStatus": "documentary_link"
+      },
+      "weapon_sentry": {
+        "id": "item.ua-571-c-sentry-gun",
+        "qualifier": "sentry product family only; film mount and placement unverified",
+        "matchStatus": "documentary_link"
+      },
+      "weapon_motion_tracker": {
+        "id": "item.motion-tracker",
+        "qualifier": "reference identity only; no certification of film likeness, sprites or gameplay",
+        "matchStatus": "documentary_link"
+      }
+    },
+    "enemies": {
+      "xeno_ovomorph": {
+        "id": "bio.xenomorph.ovomorph",
+        "qualifier": "reference identity only; no certification of film likeness, sprites or gameplay",
+        "matchStatus": "documentary_link"
+      },
+      "xeno_facehugger": {
+        "id": "bio.xenomorph.facehugger",
+        "qualifier": "reference identity only; no certification of film likeness, sprites or gameplay",
+        "matchStatus": "documentary_link"
+      },
+      "xeno_chestburster": {
+        "id": "bio.xenomorph.chestburster",
+        "qualifier": "reference identity only; no certification of film likeness, sprites or gameplay",
+        "matchStatus": "documentary_link"
+      },
+      "xeno_drone_generic": {
+        "id": "bio.xenomorph.drone",
+        "qualifier": "generic drone index; keep Alien 1979 Big Chap phenotype separate",
+        "matchStatus": "documentary_link"
+      },
+      "xeno_warrior_1986": {
+        "id": "bio.xenomorph.warrior",
+        "qualifier": "1986-specific silhouette must be reviewed separately",
+        "matchStatus": "documentary_link"
+      },
+      "xeno_runner_1992": {
+        "id": "bio.xenomorph.runner",
+        "qualifier": "Alien 3 film phenotype requires distinct visual approval",
+        "matchStatus": "documentary_link"
+      },
+      "xeno_praetorian_extended": {
+        "id": "bio.xenomorph.praetorian",
+        "qualifier": "licensed expanded-universe concept, not film Aliens",
+        "matchStatus": "documentary_link"
+      },
+      "xeno_queen_1986": {
+        "id": "bio.xenomorph.queen",
+        "qualifier": "queen identity only, not a shared mesh",
+        "matchStatus": "documentary_link"
+      },
+      "xeno_neomorph_2017": {
+        "id": "bio.pathogen.neomorph",
+        "qualifier": "Covenant continuity distinct from xenomorph warrior",
+        "matchStatus": "documentary_link"
+      }
+    },
+    "bosses": {
+      "boss_queen_lv426": {
+        "id": "bio.xenomorph.queen",
+        "qualifier": "boss design and phase data remain Aliens-Survivor-specific",
+        "matchStatus": "documentary_link"
+      }
+    },
+    "stages": {
+      "nostromo_corridors": {
+        "id": "place.uscss-nostromo",
+        "qualifier": "vessel identity, not a verified deck plan",
+        "matchStatus": "documentary_link"
+      },
+      "fiorina_foundry": {
+        "id": "place.fiorina-161",
+        "qualifier": "location identity, not foundry floor plan",
+        "matchStatus": "documentary_link"
+      },
+      "auriga_labs": {
+        "id": "place.usm-auriga",
+        "qualifier": "vessel identity, not lab floor plan",
+        "matchStatus": "documentary_link"
+      }
+    }
+  },
+  "unresolved": [
+    {
+      "group": "characters",
+      "localId": "dwayne_hicks",
+      "reason": "no unequivocal non-card entity in the current 652-identity registry; research primary sources"
+    },
+    {
+      "group": "characters",
+      "localId": "jenette_vasquez",
+      "reason": "no unequivocal non-card entity in the current 652-identity registry; research primary sources"
+    },
+    {
+      "group": "characters",
+      "localId": "william_hudson",
+      "reason": "no unequivocal non-card entity in the current 652-identity registry; research primary sources"
+    },
+    {
+      "group": "characters",
+      "localId": "sergeant_apone",
+      "reason": "no unequivocal non-card entity in the current 652-identity registry; research primary sources"
+    },
+    {
+      "group": "characters",
+      "localId": "mark_drake",
+      "reason": "no unequivocal non-card entity in the current 652-identity registry; research primary sources"
+    },
+    {
+      "group": "characters",
+      "localId": "robert_frost",
+      "reason": "no unequivocal non-card entity in the current 652-identity registry; research primary sources"
+    },
+    {
+      "group": "characters",
+      "localId": "cpl_dietrich",
+      "reason": "no unequivocal non-card entity in the current 652-identity registry; research primary sources"
+    },
+    {
+      "group": "characters",
+      "localId": "bishop",
+      "reason": "no unequivocal non-card entity in the current 652-identity registry; research primary sources"
+    },
+    {
+      "group": "characters",
+      "localId": "lieutenant_gorman",
+      "reason": "no unequivocal non-card entity in the current 652-identity registry; research primary sources"
+    },
+    {
+      "group": "characters",
+      "localId": "newt",
+      "reason": "no unequivocal non-card entity in the current 652-identity registry; research primary sources"
+    },
+    {
+      "group": "characters",
+      "localId": "colonial_marine_original",
+      "reason": "local original/gameplay content; cannot be promoted to franchise identity"
+    },
+    {
+      "group": "weapons",
+      "localId": "weapon_grenades",
+      "reason": "no unequivocal non-card entity in the current 652-identity registry; research primary sources"
+    },
+    {
+      "group": "weapons",
+      "localId": "weapon_pistol",
+      "reason": "no unequivocal non-card entity in the current 652-identity registry; research primary sources"
+    },
+    {
+      "group": "weapons",
+      "localId": "weapon_flare",
+      "reason": "no unequivocal non-card entity in the current 652-identity registry; research primary sources"
+    },
+    {
+      "group": "weapons",
+      "localId": "weapon_mines",
+      "reason": "no unequivocal non-card entity in the current 652-identity registry; research primary sources"
+    },
+    {
+      "group": "weapons",
+      "localId": "weapon_apc_support",
+      "reason": "no unequivocal non-card entity in the current 652-identity registry; research primary sources"
+    },
+    {
+      "group": "weapons",
+      "localId": "weapon_em_pulse",
+      "reason": "local original/gameplay content; cannot be promoted to franchise identity"
+    },
+    {
+      "group": "weapons",
+      "localId": "weapon_acid_neutralizer",
+      "reason": "local original/gameplay content; cannot be promoted to franchise identity"
+    },
+    {
+      "group": "stages",
+      "localId": "hadleys_hope_exterior",
+      "reason": "no unequivocal non-card entity in the current 652-identity registry; research primary sources"
+    },
+    {
+      "group": "stages",
+      "localId": "hadleys_hope_interior",
+      "reason": "no unequivocal non-card entity in the current 652-identity registry; research primary sources"
+    },
+    {
+      "group": "stages",
+      "localId": "atmospheric_processor",
+      "reason": "no unequivocal non-card entity in the current 652-identity registry; research primary sources"
+    },
+    {
+      "group": "stages",
+      "localId": "queen_hive_lv426",
+      "reason": "no unequivocal non-card entity in the current 652-identity registry; research primary sources"
+    },
+    {
+      "group": "stages",
+      "localId": "sulaco_hangar",
+      "reason": "no unequivocal non-card entity in the current 652-identity registry; research primary sources"
+    },
+    {
+      "group": "stages",
+      "localId": "covenant_interior",
+      "reason": "no unequivocal non-card entity in the current 652-identity registry; research primary sources"
+    },
+    {
+      "group": "stages",
+      "localId": "romulus_station",
+      "reason": "no unequivocal non-card entity in the current 652-identity registry; research primary sources"
+    },
+    {
+      "group": "stages",
+      "localId": "original_outpost",
+      "reason": "local original/gameplay content; cannot be promoted to franchise identity"
+    },
+    {
+      "group": "enemies",
+      "localId": "xeno_big_chap_1979",
+      "reason": "1979 Big Chap phenotype must not be silently merged with generic drone/combined Tantalus seed"
+    },
+    {
+      "group": "bosses",
+      "localId": "boss_newborn_1997",
+      "reason": "needs separate verified identity, not a queen variant"
+    },
+    {
+      "group": "bosses",
+      "localId": "boss_offspring_2024",
+      "reason": "needs separate verified identity, not a xenomorph queen variant"
+    },
+    {
+      "group": "stages",
+      "localId": "sulaco_hangar",
+      "reason": "Sulaco Drift is not equivalent to the specific film hangar deck plan"
+    }
+  ],
+  "entityIndex": [
+    {
+      "id": "bio.pathogen.neomorph",
+      "name": "Neomorph",
+      "category": "organism",
+      "classification": "project-source"
+    },
+    {
+      "id": "bio.xenomorph.chestburster",
+      "name": "Chestburster",
+      "category": "organism",
+      "classification": "project-source"
+    },
+    {
+      "id": "bio.xenomorph.drone",
+      "name": "Drone",
+      "category": "organism",
+      "classification": "project-source"
+    },
+    {
+      "id": "bio.xenomorph.facehugger",
+      "name": "Facehugger",
+      "category": "organism",
+      "classification": "project-source"
+    },
+    {
+      "id": "bio.xenomorph.ovomorph",
+      "name": "Ovomorphe",
+      "category": "organism",
+      "classification": "project-source"
+    },
+    {
+      "id": "bio.xenomorph.praetorian",
+      "name": "Prétorien",
+      "category": "organism",
+      "classification": "project-source"
+    },
+    {
+      "id": "bio.xenomorph.queen",
+      "name": "Reine Xénomorphe",
+      "category": "organism",
+      "classification": "project-source"
+    },
+    {
+      "id": "bio.xenomorph.runner",
+      "name": "Runner",
+      "category": "organism",
+      "classification": "project-source"
+    },
+    {
+      "id": "bio.xenomorph.warrior",
+      "name": "Warrior",
+      "category": "organism",
+      "classification": "project-source"
+    },
+    {
+      "id": "character.reference.ellen-ripley",
+      "name": "Ellen Ripley",
+      "category": "character",
+      "classification": "documentary-visual-intent-not-likeness-verified"
+    },
+    {
+      "id": "item.m240-incinerator-unit",
+      "name": "M240 Incinerator Unit",
+      "category": "equipment",
+      "classification": "project-source"
+    },
+    {
+      "id": "item.m41a-pulse-rifle",
+      "name": "M41A Pulse Rifle",
+      "category": "equipment",
+      "classification": "project-source"
+    },
+    {
+      "id": "item.m56-smartgun",
+      "name": "M56 Smartgun",
+      "category": "equipment",
+      "classification": "project-source"
+    },
+    {
+      "id": "item.motion-tracker",
+      "name": "Motion Tracker",
+      "category": "equipment",
+      "classification": "project-source"
+    },
+    {
+      "id": "item.ua-571-c-sentry-gun",
+      "name": "UA 571-C Sentry Gun",
+      "category": "equipment",
+      "classification": "project-source"
+    },
+    {
+      "id": "place.fiorina-161",
+      "name": "Fiorina 161",
+      "category": "place",
+      "classification": "project-source"
+    },
+    {
+      "id": "place.uscss-nostromo",
+      "name": "USCSS Nostromo",
+      "category": "place",
+      "classification": "project-source"
+    },
+    {
+      "id": "place.usm-auriga",
+      "name": "USM Auriga",
+      "category": "place",
+      "classification": "project-source"
+    }
+  ],
+  "qa": "DOCUMENTARY_ONLY_NOT_VISUAL_OR_GAMEPLAY_VALIDATION"
+}

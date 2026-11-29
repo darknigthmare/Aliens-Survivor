@@ -1,6 +1,6 @@
 # ALIENS: SURVIVOR
 
-**BIBLE DE JEU — préproduction v0.1, 29 novembre 2026**
+**BIBLE DE JEU — préproduction v0.2, 29 novembre 2026**
 
 Fan-project non officiel : un **survivor-like de survie horrifique dans l'univers Alien**, avec la boucle de progression et les hordes de Vampire Survivors, mais une direction artistique 2D cinématographique fidèle aux références, et une identité de gameplay propre (détecteur de mouvements, acide, munitions, escouade, extraction et reines).
 
@@ -16,8 +16,17 @@ Fan-project non officiel : un **survivor-like de survie horrifique dans l'univer
 6. [Roadmap, audits et critères de livraison](docs/bible/05_ROADMAP.md)
 7. [Matrice de références et continuités](docs/bible/06_CANON.md)
 8. [Skills **en jeu**, évolutions et équilibrage](docs/bible/07_ABILITIES.md)
-9. [Registres structurés](data/README.md) : personnage, équipement et niveaux.
-10. [Skills **d'agents IA**](.ai-tools/README.md) : provenance et usage local. Voir [AGENTS.md](AGENTS.md).
+9. [Liaison documentée Alien_base](docs/bible/08_ALIEN_BASE.md) — identités partagées, aucun gameplay transféré.
+10. [Bestiaire, comportements et boss](docs/bible/09_ENEMIES_BOSSES.md) — machines d'état, phases, télémétrie.
+11. [Architecture des niveaux](docs/bible/10_STAGES_MISSIONS.md) — vraies salles, portes, couloirs et zones vastes.
+12. [Directeur de vagues et équilibrage](docs/bible/11_SYSTEMES_EQUILIBRAGE.md) — règles et hypothèses de test.
+13. [Pipeline sprite UHD 1:1](docs/bible/12_PIPELINE_VISUEL_1_1.md) — export atomique, QA et conformité des références.
+14. [Extension originale KESTREL-9](docs/bible/13_EXTENSION_ORIGINALE.md) — 10 héros, 20 stages, 20 ennemis, 20 rencontres boss.
+15. [Backlog et critères de livraison](docs/bible/14_BACKLOG_EXECUTION.md) — moteur, combats, progression, extraction.
+16. [Plan des chapitres et DLC](docs/bible/15_CONTINUITES_DLC.md) — œuvres séparées et contenus coupés vérifiables.
+17. [HUD, audio et accessibilité](docs/bible/16_UI_AUDIO_ACCESSIBILITE.md).
+18. [Registres structurés](data/README.md) : armes, ennemis, boss, passifs, stages, art et provenance.
+19. [Skills **d'agents IA**](.ai-tools/README.md) : provenance et usage local. Voir [AGENTS.md](AGENTS.md).
 
 ## Direction
 
@@ -26,6 +35,10 @@ Fan-project non officiel : un **survivor-like de survie horrifique dans l'univer
 - **Priorité initiale** : le film *Aliens* (1986), ses Marines coloniaux, Hadley's Hope et LV-426 ; les autres films sont des chapitres distincts, sans fusionner artificiellement les continuités.
 - **Fidélité 1:1** signifie une **cible de conformité vérifiée au modèle filmique**, pas une étiquette automatiquement acquise en générant un PNG. Une transformation en vue 3/4 reste une adaptation cadrée ; toute exception est documentée.
 - **Séparation** : les adaptations de gameplay ne deviennent pas automatiquement canoniques ; les contenus originaux sont marqués « original / lore-friendly ».
+
+## Synchronisation transversale
+
+Le dépôt public utilise [un snapshot hors ligne des références Alien_base](data/alien-base-links.v1.json), dérivé du [pont dans le registre privé](https://github.com/darknigthmare/alien_base/pull/32) : **19 correspondances documentaires**, **30 cas à vérifier**, aucune requête à un dépôt privé depuis le navigateur. Les autres projets Alien/AVP sont inventoriés dans Alien_base. L’identité ne certifie pas l’apparence d’un sprite, une capacité en jeu ou un droit de distribution.
 
 ## Statut
 

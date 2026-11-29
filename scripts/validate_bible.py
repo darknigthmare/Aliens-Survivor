@@ -10,6 +10,10 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 docs = [f"docs/bible/{n}" for n in [
     "00_VISION.md", "01_GAMEPLAY.md", "02_CONTENT.md", "03_ART_AUDIO.md",
     "04_TECH.md", "05_ROADMAP.md", "06_CANON.md", "07_ABILITIES.md",
+    "08_ALIEN_BASE.md", "09_ENEMIES_BOSSES.md", "10_STAGES_MISSIONS.md",
+    "11_SYSTEMES_EQUILIBRAGE.md", "12_PIPELINE_VISUEL_1_1.md",
+    "13_EXTENSION_ORIGINALE.md", "14_BACKLOG_EXECUTION.md",
+    "15_CONTINUITES_DLC.md", "16_UI_AUDIO_ACCESSIBILITE.md",
 ]]
 skills = [
     "aliens-survivor-design", "aliens-survivor-visual-fidelity",

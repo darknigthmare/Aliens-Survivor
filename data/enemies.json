@@ -1,0 +1,356 @@
+{
+  "schema_version": 1,
+  "description": "Core/adaptation enemy bible, not a runtime roster.",
+  "enemies": [
+    {
+      "id": "xeno_ovomorph",
+      "name": "Ovomorphe",
+      "continuity": "F86",
+      "sourceStatus": "unverified_visual_reference",
+      "role": "nest_hazard",
+      "behavior": "egg opens only on local interaction/trigger",
+      "counterplay": "burn or bypass; breaking egg may expose danger",
+      "attacks": [
+        "egg_open",
+        "facehugger_emerge"
+      ],
+      "spawnPolicy": "static_placed",
+      "geometryNeeds": [
+        "body_hurtbox",
+        "feet_pivot",
+        "occlusion",
+        "wall_nav"
+      ],
+      "assetSeparation": [
+        "body",
+        "limb_or_tail_if_mobile",
+        "corpse",
+        "shadow"
+      ],
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "xeno_facehugger",
+      "name": "Facehugger",
+      "continuity": "F86",
+      "sourceStatus": "unverified_visual_reference",
+      "role": "grappler",
+      "behavior": "telegraphed leap; possible temporary attachment",
+      "counterplay": "dodge leap or break free",
+      "attacks": [
+        "leap",
+        "tail_grab"
+      ],
+      "spawnPolicy": "wave_limited",
+      "geometryNeeds": [
+        "body_hurtbox",
+        "feet_pivot",
+        "occlusion",
+        "wall_nav"
+      ],
+      "assetSeparation": [
+        "body",
+        "limb_or_tail_if_mobile",
+        "corpse",
+        "shadow"
+      ],
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "xeno_chestburster",
+      "name": "Chestburster",
+      "continuity": "F86",
+      "sourceStatus": "unverified_visual_reference",
+      "role": "scripted_larva",
+      "behavior": "narrative emergence and escape",
+      "counterplay": "protect host / intercept short escape",
+      "attacks": [
+        "emergence",
+        "escape"
+      ],
+      "spawnPolicy": "event_only",
+      "geometryNeeds": [
+        "body_hurtbox",
+        "feet_pivot",
+        "occlusion",
+        "wall_nav"
+      ],
+      "assetSeparation": [
+        "body",
+        "limb_or_tail_if_mobile",
+        "corpse",
+        "shadow"
+      ],
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "xeno_drone_generic",
+      "name": "Drone generic documenté",
+      "continuity": "EXT",
+      "sourceStatus": "unverified_visual_reference",
+      "role": "ambusher",
+      "behavior": "flank via connected ventilation",
+      "counterplay": "mark vent, avoid narrow ambush",
+      "attacks": [
+        "claw",
+        "tail_strike"
+      ],
+      "spawnPolicy": "archive_only",
+      "geometryNeeds": [
+        "body_hurtbox",
+        "feet_pivot",
+        "occlusion",
+        "wall_nav"
+      ],
+      "assetSeparation": [
+        "body",
+        "limb_or_tail_if_mobile",
+        "corpse",
+        "shadow"
+      ],
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "xeno_warrior_1986",
+      "name": "Warrior LV-426",
+      "continuity": "F86",
+      "sourceStatus": "unverified_visual_reference",
+      "role": "mass_melee",
+      "behavior": "swarm from connected routes, claw and tail",
+      "counterplay": "cover chokepoints and sidestep",
+      "attacks": [
+        "claw",
+        "tail_strike",
+        "acid_splash"
+      ],
+      "spawnPolicy": "wave_allowed",
+      "geometryNeeds": [
+        "body_hurtbox",
+        "feet_pivot",
+        "occlusion",
+        "wall_nav"
+      ],
+      "assetSeparation": [
+        "projectile_if_any",
+        "acid_pool",
+        "tail_or_mouth_socket",
+        "corpse"
+      ],
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "xeno_big_chap_1979",
+      "name": "Big Chap — Nostromo",
+      "continuity": "F79",
+      "sourceStatus": "unverified_visual_reference",
+      "role": "singular_stalker",
+      "behavior": "slow pursuit and vent transfer in 1979 chapter",
+      "counterplay": "close door, reroute, evacuate",
+      "attacks": [
+        "ambush",
+        "grab"
+      ],
+      "spawnPolicy": "boss_scene_only",
+      "geometryNeeds": [
+        "body_hurtbox",
+        "feet_pivot",
+        "occlusion",
+        "wall_nav"
+      ],
+      "assetSeparation": [
+        "body",
+        "limb_or_tail_if_mobile",
+        "corpse",
+        "shadow"
+      ],
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "xeno_runner_1992",
+      "name": "Runner — Fiorina 161",
+      "continuity": "F92",
+      "sourceStatus": "unverified_visual_reference",
+      "role": "quadruped_chaser",
+      "behavior": "long charge in foundry lanes",
+      "counterplay": "sidestep and use doors",
+      "attacks": [
+        "charge",
+        "claw"
+      ],
+      "spawnPolicy": "chapter_only",
+      "geometryNeeds": [
+        "body_hurtbox",
+        "feet_pivot",
+        "occlusion",
+        "wall_nav"
+      ],
+      "assetSeparation": [
+        "body",
+        "limb_or_tail_if_mobile",
+        "corpse",
+        "shadow"
+      ],
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "xeno_praetorian_extended",
+      "name": "Praetorian (étendu)",
+      "continuity": "EXT",
+      "sourceStatus": "unverified_visual_reference",
+      "role": "armored_guard",
+      "behavior": "shield front then heavy charge",
+      "counterplay": "expose flank after committed lunge",
+      "attacks": [
+        "charge",
+        "tail_sweep"
+      ],
+      "spawnPolicy": "expanded_chapters_only",
+      "geometryNeeds": [
+        "body_hurtbox",
+        "feet_pivot",
+        "occlusion",
+        "wall_nav"
+      ],
+      "assetSeparation": [
+        "body",
+        "limb_or_tail_if_mobile",
+        "corpse",
+        "shadow"
+      ],
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "xeno_spitter_extended",
+      "name": "Spitter (étendu)",
+      "continuity": "EXT",
+      "sourceStatus": "unverified_visual_reference",
+      "role": "area_denial",
+      "behavior": "aim, spit physical projectile and acid pool",
+      "counterplay": "break aim, leave marked floor",
+      "attacks": [
+        "acid_spit",
+        "acid_pool"
+      ],
+      "spawnPolicy": "expanded_chapters_only",
+      "geometryNeeds": [
+        "body_hurtbox",
+        "feet_pivot",
+        "occlusion",
+        "wall_nav"
+      ],
+      "assetSeparation": [
+        "projectile_if_any",
+        "acid_pool",
+        "tail_or_mouth_socket",
+        "corpse"
+      ],
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "xeno_crusher_extended",
+      "name": "Crusher (étendu)",
+      "continuity": "EXT",
+      "sourceStatus": "unverified_visual_reference",
+      "role": "breacher",
+      "behavior": "break eligible doors with windup",
+      "counterplay": "escape projected impact lane",
+      "attacks": [
+        "door_crush",
+        "charge"
+      ],
+      "spawnPolicy": "expanded_chapters_only",
+      "geometryNeeds": [
+        "body_hurtbox",
+        "feet_pivot",
+        "occlusion",
+        "wall_nav"
+      ],
+      "assetSeparation": [
+        "body",
+        "limb_or_tail_if_mobile",
+        "corpse",
+        "shadow"
+      ],
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "xeno_queen_1986",
+      "name": "Reine LV-426",
+      "continuity": "F86",
+      "sourceStatus": "unverified_visual_reference",
+      "role": "boss_only",
+      "behavior": "large-body multi-stage objective fight",
+      "counterplay": "move via queen-sized paths and extract",
+      "attacks": [
+        "tail_sweep",
+        "claw",
+        "egg"
+      ],
+      "spawnPolicy": "boss_only",
+      "geometryNeeds": [
+        "body_hurtbox",
+        "feet_pivot",
+        "occlusion",
+        "wall_nav"
+      ],
+      "assetSeparation": [
+        "body",
+        "limb_or_tail_if_mobile",
+        "corpse",
+        "shadow"
+      ],
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "xeno_neomorph_2017",
+      "name": "Neomorph — Covenant",
+      "continuity": "C17",
+      "sourceStatus": "unverified_visual_reference",
+      "role": "pathogen_predator",
+      "behavior": "rapid chapter-specific hunt, no queen relation",
+      "counterplay": "learn distinct attack silhouette",
+      "attacks": [
+        "lunge",
+        "claw"
+      ],
+      "spawnPolicy": "covenant_only",
+      "geometryNeeds": [
+        "body_hurtbox",
+        "feet_pivot",
+        "occlusion",
+        "wall_nav"
+      ],
+      "assetSeparation": [
+        "body",
+        "limb_or_tail_if_mobile",
+        "corpse",
+        "shadow"
+      ],
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    }
+  ]
+}
