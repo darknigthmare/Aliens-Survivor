@@ -1,0 +1,463 @@
+{
+  "sources": {
+    "concept": "https://www.avpgalaxy.net/games/aliens-vs-predator-2010/gallery/concept-art/",
+    "gallery": "https://www.avpgalaxy.net/games/aliens-vs-predator-2010/gallery/",
+    "interview": "https://www.avpgalaxy.net/website/interviews/alex-moore/",
+    "motion": "https://www.theguardian.com/technology/gamesblog/2010/feb/04/games-sony",
+    "classic": "https://www.avpgalaxy.net/games/aliens-versus-predator-1999/",
+    "arcade": "https://www.avpgalaxy.net/games/alien-vs-predator-arcade/",
+    "arcadecast": "https://capcom.fandom.com/wiki/Alien_vs._Predator",
+    "flyer": "https://gngseries.retrogames.com/avp/avpmultimedia.htm",
+    "film": "https://www.avpgalaxy.net/avp-movies/avp-movie/gallery/concept-art/"
+  },
+  "records": [
+    {
+      "id": "v20-1",
+      "work": "AVP 2010",
+      "name": "Warrior",
+      "sourceIds": [
+        "concept",
+        "gallery",
+        "motion"
+      ],
+      "kind": "gallery_or_developer_description",
+      "status": "research_lead",
+      "verifiedViews": []
+    },
+    {
+      "id": "v20-2",
+      "work": "AVP 2010",
+      "name": "Alien locomotion rig",
+      "sourceIds": [
+        "concept",
+        "gallery",
+        "motion"
+      ],
+      "kind": "gallery_or_developer_description",
+      "status": "research_lead",
+      "verifiedViews": []
+    },
+    {
+      "id": "v20-3",
+      "work": "AVP 2010",
+      "name": "Marine",
+      "sourceIds": [
+        "concept",
+        "gallery",
+        "motion"
+      ],
+      "kind": "gallery_or_developer_description",
+      "status": "research_lead",
+      "verifiedViews": []
+    },
+    {
+      "id": "v20-4",
+      "work": "AVP 2010",
+      "name": "Predator",
+      "sourceIds": [
+        "concept",
+        "gallery",
+        "motion"
+      ],
+      "kind": "gallery_or_developer_description",
+      "status": "research_lead",
+      "verifiedViews": []
+    },
+    {
+      "id": "v20-5",
+      "work": "AVP 2010",
+      "name": "Multiplayer skins",
+      "sourceIds": [
+        "concept",
+        "gallery",
+        "motion"
+      ],
+      "kind": "gallery_or_developer_description",
+      "status": "research_lead",
+      "verifiedViews": []
+    },
+    {
+      "id": "v20-6",
+      "work": "AVP 2010",
+      "name": "Shared campaign geometry",
+      "sourceIds": [
+        "concept",
+        "gallery",
+        "interview"
+      ],
+      "kind": "environment_lead",
+      "status": "research_lead",
+      "verifiedViews": []
+    },
+    {
+      "id": "v20-7",
+      "work": "AVP 2010",
+      "name": "Hive",
+      "sourceIds": [
+        "concept",
+        "gallery",
+        "interview"
+      ],
+      "kind": "environment_lead",
+      "status": "research_lead",
+      "verifiedViews": []
+    },
+    {
+      "id": "v20-8",
+      "work": "AVP 2010",
+      "name": "Industrial environments",
+      "sourceIds": [
+        "concept",
+        "gallery",
+        "interview"
+      ],
+      "kind": "environment_lead",
+      "status": "research_lead",
+      "verifiedViews": []
+    },
+    {
+      "id": "v20-9",
+      "work": "AVP 2010",
+      "name": "Cinematics",
+      "sourceIds": [
+        "concept",
+        "gallery",
+        "interview"
+      ],
+      "kind": "environment_lead",
+      "status": "research_lead",
+      "verifiedViews": []
+    },
+    {
+      "id": "v20-10",
+      "work": "AVP 1999",
+      "name": "Alien",
+      "sourceIds": [
+        "classic"
+      ],
+      "kind": "gameplay_archive",
+      "status": "research_lead",
+      "verifiedViews": []
+    },
+    {
+      "id": "v20-11",
+      "work": "AVP 1999",
+      "name": "Marine",
+      "sourceIds": [
+        "classic"
+      ],
+      "kind": "gameplay_archive",
+      "status": "research_lead",
+      "verifiedViews": []
+    },
+    {
+      "id": "v20-12",
+      "work": "AVP 1999",
+      "name": "Predator",
+      "sourceIds": [
+        "classic"
+      ],
+      "kind": "gameplay_archive",
+      "status": "research_lead",
+      "verifiedViews": []
+    },
+    {
+      "id": "v20-13",
+      "work": "AVP 1999",
+      "name": "Hive",
+      "sourceIds": [
+        "classic"
+      ],
+      "kind": "gameplay_archive",
+      "status": "research_lead",
+      "verifiedViews": []
+    },
+    {
+      "id": "v20-14",
+      "work": "AVP 1999",
+      "name": "Space station",
+      "sourceIds": [
+        "classic"
+      ],
+      "kind": "gameplay_archive",
+      "status": "research_lead",
+      "verifiedViews": []
+    },
+    {
+      "id": "v20-15",
+      "work": "AVP 1999",
+      "name": "Outdoor sector",
+      "sourceIds": [
+        "classic"
+      ],
+      "kind": "gameplay_archive",
+      "status": "research_lead",
+      "verifiedViews": []
+    },
+    {
+      "id": "v20-16",
+      "work": "AVP 1999",
+      "name": "Briefing monitor",
+      "sourceIds": [
+        "classic"
+      ],
+      "kind": "gameplay_archive",
+      "status": "research_lead",
+      "verifiedViews": []
+    },
+    {
+      "id": "v20-17",
+      "work": "AVP 1999",
+      "name": "Dynamic lighting",
+      "sourceIds": [
+        "classic"
+      ],
+      "kind": "gameplay_archive",
+      "status": "research_lead",
+      "verifiedViews": []
+    },
+    {
+      "id": "v20-18",
+      "work": "AVP 1999 cancelled console",
+      "name": "PS1 prototype",
+      "sourceIds": [
+        "classic"
+      ],
+      "kind": "cancelled_version",
+      "status": "research_lead",
+      "verifiedViews": []
+    },
+    {
+      "id": "v20-19",
+      "work": "AVP 1999 cancelled console",
+      "name": "Saturn port",
+      "sourceIds": [
+        "classic"
+      ],
+      "kind": "cancelled_version",
+      "status": "research_lead",
+      "verifiedViews": []
+    },
+    {
+      "id": "v20-20",
+      "work": "AVP Capcom 1994",
+      "name": "Linn Kurosawa",
+      "sourceIds": [
+        "arcade",
+        "arcadecast",
+        "flyer"
+      ],
+      "kind": "character_specific_index",
+      "status": "research_lead",
+      "verifiedViews": []
+    },
+    {
+      "id": "v20-21",
+      "work": "AVP Capcom 1994",
+      "name": "Dutch Schaefer",
+      "sourceIds": [
+        "arcade",
+        "arcadecast",
+        "flyer"
+      ],
+      "kind": "character_specific_index",
+      "status": "research_lead",
+      "verifiedViews": []
+    },
+    {
+      "id": "v20-22",
+      "work": "AVP Capcom 1994",
+      "name": "Predator Hunter",
+      "sourceIds": [
+        "arcade",
+        "arcadecast",
+        "flyer"
+      ],
+      "kind": "character_specific_index",
+      "status": "research_lead",
+      "verifiedViews": []
+    },
+    {
+      "id": "v20-23",
+      "work": "AVP Capcom 1994",
+      "name": "Predator Warrior",
+      "sourceIds": [
+        "arcade",
+        "arcadecast",
+        "flyer"
+      ],
+      "kind": "character_specific_index",
+      "status": "research_lead",
+      "verifiedViews": []
+    },
+    {
+      "id": "v20-24",
+      "work": "AVP Capcom 1994",
+      "name": "Arcade stages",
+      "sourceIds": [
+        "arcade",
+        "flyer"
+      ],
+      "kind": "gallery_lead",
+      "status": "research_lead",
+      "verifiedViews": []
+    },
+    {
+      "id": "v20-25",
+      "work": "AVP Capcom 1994",
+      "name": "Enemy sprites",
+      "sourceIds": [
+        "arcade",
+        "flyer"
+      ],
+      "kind": "gallery_lead",
+      "status": "research_lead",
+      "verifiedViews": []
+    },
+    {
+      "id": "v20-26",
+      "work": "AVP Capcom 1994",
+      "name": "Boss sprites",
+      "sourceIds": [
+        "arcade",
+        "flyer"
+      ],
+      "kind": "gallery_lead",
+      "status": "research_lead",
+      "verifiedViews": []
+    },
+    {
+      "id": "v20-27",
+      "work": "AVP Capcom 1994",
+      "name": "HUD",
+      "sourceIds": [
+        "arcade",
+        "flyer"
+      ],
+      "kind": "gallery_lead",
+      "status": "research_lead",
+      "verifiedViews": []
+    },
+    {
+      "id": "v20-28",
+      "work": "AVP 2004",
+      "name": "Grid Alien",
+      "sourceIds": [
+        "film"
+      ],
+      "kind": "named_concept_lead",
+      "status": "research_lead",
+      "verifiedViews": []
+    },
+    {
+      "id": "v20-29",
+      "work": "AVP 2004",
+      "name": "Queen",
+      "sourceIds": [
+        "film"
+      ],
+      "kind": "named_concept_lead",
+      "status": "research_lead",
+      "verifiedViews": []
+    },
+    {
+      "id": "v20-30",
+      "work": "AVP 2004",
+      "name": "Predalien chestburster",
+      "sourceIds": [
+        "film"
+      ],
+      "kind": "named_concept_lead",
+      "status": "research_lead",
+      "verifiedViews": []
+    },
+    {
+      "id": "v20-31",
+      "work": "AVP 2004",
+      "name": "Predator masks",
+      "sourceIds": [
+        "film"
+      ],
+      "kind": "named_concept_lead",
+      "status": "research_lead",
+      "verifiedViews": []
+    },
+    {
+      "id": "v20-32",
+      "work": "AVP 2004",
+      "name": "Pyramid",
+      "sourceIds": [
+        "film"
+      ],
+      "kind": "named_concept_lead",
+      "status": "research_lead",
+      "verifiedViews": []
+    },
+    {
+      "id": "v20-33",
+      "work": "AVP 2004",
+      "name": "Sarcophagus",
+      "sourceIds": [
+        "film"
+      ],
+      "kind": "named_concept_lead",
+      "status": "research_lead",
+      "verifiedViews": []
+    },
+    {
+      "id": "v20-34",
+      "work": "AVP 2004",
+      "name": "Whaling station",
+      "sourceIds": [
+        "film"
+      ],
+      "kind": "named_concept_lead",
+      "status": "research_lead",
+      "verifiedViews": []
+    },
+    {
+      "id": "v20-35",
+      "work": "AVP 2004",
+      "name": "Ice cavern",
+      "sourceIds": [
+        "film"
+      ],
+      "kind": "named_concept_lead",
+      "status": "research_lead",
+      "verifiedViews": []
+    },
+    {
+      "id": "v20-36",
+      "work": "AVP 2004 unused",
+      "name": "Edge FX Warrior",
+      "sourceIds": [
+        "film"
+      ],
+      "kind": "unused_concept",
+      "status": "research_lead",
+      "verifiedViews": []
+    },
+    {
+      "id": "v20-37",
+      "work": "AVP 2004 unused",
+      "name": "Edge FX Queen",
+      "sourceIds": [
+        "film"
+      ],
+      "kind": "unused_concept",
+      "status": "research_lead",
+      "verifiedViews": []
+    },
+    {
+      "id": "v20-38",
+      "work": "AVP 2004 unused",
+      "name": "Edge FX Facehugger",
+      "sourceIds": [
+        "film"
+      ],
+      "kind": "unused_concept",
+      "status": "research_lead",
+      "verifiedViews": []
+    }
+  ]
+}
