@@ -1,0 +1,2 @@
+# 72 — AVP 2010 multijoueur
+22 apparences recensées (6 Alien, 8 Marine, 8 Predator), dont trois précommandes confirmées par coupon Xbox 360. 17 entrées complémentaires aux cinq de v0.41; Praetorian MP à distinguer du modèle campagne. Stalker rang 7 ou 9 selon sources, à vérifier. Deux captures par apparence annoncées dans galerie AVPGalaxy, non inspectées. Abomination DLC non attesté, ne pas classer cut content. Colonial Marines DLC individuels restent à traiter. Aucun média copié ni sprite généré.
