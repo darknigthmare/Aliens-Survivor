@@ -115,3 +115,7 @@ Tous les éléments de contenu de la bible sont **PLANIFIÉS**, sauf preuve expl
 ## v0.64 — Weta, outils tactiques et élites multiples
 
 [Chapitre 94](docs/bible/94_EARTH_TACTICAL_ELITES.md) : 18 liens Weta restants traités, douze profils locaux d'armes/outils, six emplacements simultanés, élites intermédiaires, sauvegarde v4. Prototype isolé, pas de sprites définitifs.
+
+
+## v0.65 — Contrat Archives et audit des jeux historiques
+[Chapitre 95](docs/bible/95_SALVAGE_RETRO_VARIANTS.md) : deuxième contrat jouable (2 archives sur 3), alarme de récupération, sauvegarde v5, vérifications de conformité. [Passerelle de références](data/franchise/references/retro-mp-crosswalk-v65.json) : 15 obligations de preuves associées aux jeux Konami 1990, Sega 1993, Capcom/Jaguar 1994, Rebellion Classic 2000 et Colonial Marines MP. Ni les captures tierces, ni les sprites finaux ne sont intégrés.
