@@ -1,0 +1,2 @@
+# 56 — Alien Trilogy et Alien 3
+65 pistes, 8 sources, 8 portages Alien 3. Trilogy : trois rencontres Queen, pas trois morphologies prouvées; Bambi preview et Lead Mold gameplay variant à distinguer. Comptage des niveaux divergent selon bonus et transitions. Game Boy en vue du dessus, SNES missions, Genesis 15 stages, Amiga 14, C64 15. Les chiffres sont rapportés, non testés. Vidéo non visionnée; aucun angle certifié, aucun sprite produit. Thanatos reporté faute de source ciblée dans cette passe. Conserver concepts distincts et contenus coupés attestés.

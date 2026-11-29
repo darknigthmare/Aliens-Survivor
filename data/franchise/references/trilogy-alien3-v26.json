@@ -1,0 +1,913 @@
+{
+  "sources": {
+    "trilogy": "https://aliensencyclopedia.com/media/video-games/alien-trilogy/",
+    "saturn": "https://gamefaqs.gamespot.com/saturn/196580-alien-trilogy/faqs/14358",
+    "preview": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/07/199603-psplus.pdf",
+    "video": "https://www.youtube.com/watch?v=FKrUEqdtR94",
+    "ports": "https://en.wikipedia.org/wiki/Alien_3_%28video_game%29",
+    "snes": "https://gamefaqs.gamespot.com/snes/563510-alien-3/faqs/72419",
+    "gb": "https://gamefaqs.gamespot.com/gameboy/585604-alien-3/faqs/74729",
+    "genesis": "https://gamefaqs.gamespot.com/genesis/586019-alien-3/reviews/167885"
+  },
+  "records": [
+    {
+      "id": "v26-1",
+      "work": "Alien Trilogy",
+      "kind": "character_or_enemy",
+      "name": "Lieutenant Ripley",
+      "sourceIds": [
+        "trilogy",
+        "saturn"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-2",
+      "work": "Alien Trilogy",
+      "kind": "character_or_enemy",
+      "name": "Bishop",
+      "sourceIds": [
+        "trilogy",
+        "saturn"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-3",
+      "work": "Alien Trilogy",
+      "kind": "character_or_enemy",
+      "name": "Warrior",
+      "sourceIds": [
+        "trilogy",
+        "saturn"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-4",
+      "work": "Alien Trilogy",
+      "kind": "character_or_enemy",
+      "name": "Adult Dog Alien",
+      "sourceIds": [
+        "trilogy",
+        "saturn"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-5",
+      "work": "Alien Trilogy",
+      "kind": "character_or_enemy",
+      "name": "Juvenile Dog Alien",
+      "sourceIds": [
+        "trilogy",
+        "saturn"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-6",
+      "work": "Alien Trilogy",
+      "kind": "character_or_enemy",
+      "name": "Lead Mold Dog Alien gameplay variant",
+      "sourceIds": [
+        "trilogy",
+        "saturn"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-7",
+      "work": "Alien Trilogy",
+      "kind": "character_or_enemy",
+      "name": "Facehugger",
+      "sourceIds": [
+        "trilogy",
+        "saturn"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-8",
+      "work": "Alien Trilogy",
+      "kind": "character_or_enemy",
+      "name": "Chestburster",
+      "sourceIds": [
+        "trilogy",
+        "saturn"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-9",
+      "work": "Alien Trilogy",
+      "kind": "character_or_enemy",
+      "name": "Egg",
+      "sourceIds": [
+        "trilogy",
+        "saturn"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-10",
+      "work": "Alien Trilogy",
+      "kind": "character_or_enemy",
+      "name": "Infected colonist",
+      "sourceIds": [
+        "trilogy",
+        "saturn"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-11",
+      "work": "Alien Trilogy",
+      "kind": "character_or_enemy",
+      "name": "Hostile synthetic",
+      "sourceIds": [
+        "trilogy",
+        "saturn"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-12",
+      "work": "Alien Trilogy",
+      "kind": "character_or_enemy",
+      "name": "Company soldier",
+      "sourceIds": [
+        "trilogy",
+        "saturn"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-13",
+      "work": "Alien Trilogy",
+      "kind": "boss_encounter",
+      "name": "Colony Queen",
+      "sourceIds": [
+        "trilogy",
+        "preview"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-14",
+      "work": "Alien Trilogy",
+      "kind": "boss_encounter",
+      "name": "Prison Queen",
+      "sourceIds": [
+        "trilogy",
+        "preview"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-15",
+      "work": "Alien Trilogy",
+      "kind": "boss_encounter",
+      "name": "Boneship Queen",
+      "sourceIds": [
+        "trilogy",
+        "preview"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-16",
+      "work": "Alien Trilogy",
+      "kind": "concept_lead",
+      "name": "Bambi Alien development preview",
+      "sourceIds": [
+        "trilogy",
+        "preview"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-17",
+      "work": "Alien Trilogy",
+      "kind": "environment",
+      "name": "Entrance",
+      "sourceIds": [
+        "trilogy",
+        "video"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-18",
+      "work": "Alien Trilogy",
+      "kind": "environment",
+      "name": "Outer Complex",
+      "sourceIds": [
+        "trilogy",
+        "video"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-19",
+      "work": "Alien Trilogy",
+      "kind": "environment",
+      "name": "Recreation Rooms",
+      "sourceIds": [
+        "trilogy",
+        "video"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-20",
+      "work": "Alien Trilogy",
+      "kind": "environment",
+      "name": "Medical Laboratory",
+      "sourceIds": [
+        "trilogy",
+        "video"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-21",
+      "work": "Alien Trilogy",
+      "kind": "environment",
+      "name": "Garage",
+      "sourceIds": [
+        "trilogy",
+        "video"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-22",
+      "work": "Alien Trilogy",
+      "kind": "environment",
+      "name": "Atmosphere Sub-level",
+      "sourceIds": [
+        "trilogy",
+        "video"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-23",
+      "work": "Alien Trilogy",
+      "kind": "environment",
+      "name": "Atmosphere Sub-Basement",
+      "sourceIds": [
+        "trilogy",
+        "video"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-24",
+      "work": "Alien Trilogy",
+      "kind": "environment",
+      "name": "Security Catwalks",
+      "sourceIds": [
+        "trilogy",
+        "video"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-25",
+      "work": "Alien Trilogy",
+      "kind": "environment",
+      "name": "Living Area",
+      "sourceIds": [
+        "trilogy",
+        "video"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-26",
+      "work": "Alien Trilogy",
+      "kind": "environment",
+      "name": "Canteen",
+      "sourceIds": [
+        "trilogy",
+        "video"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-27",
+      "work": "Alien Trilogy",
+      "kind": "environment",
+      "name": "Meeting Tower",
+      "sourceIds": [
+        "trilogy",
+        "video"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-28",
+      "work": "Alien Trilogy",
+      "kind": "environment",
+      "name": "Leadworks",
+      "sourceIds": [
+        "trilogy",
+        "video"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-29",
+      "work": "Alien Trilogy",
+      "kind": "environment",
+      "name": "Mining and Smelting",
+      "sourceIds": [
+        "trilogy",
+        "video"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-30",
+      "work": "Alien Trilogy",
+      "kind": "environment",
+      "name": "Furnace Controls",
+      "sourceIds": [
+        "trilogy",
+        "video"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-31",
+      "work": "Alien Trilogy",
+      "kind": "environment",
+      "name": "Lead Mould",
+      "sourceIds": [
+        "trilogy",
+        "video"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-32",
+      "work": "Alien Trilogy",
+      "kind": "environment",
+      "name": "Boneship Entryway",
+      "sourceIds": [
+        "trilogy",
+        "video"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-33",
+      "work": "Alien Trilogy",
+      "kind": "environment",
+      "name": "Core",
+      "sourceIds": [
+        "trilogy",
+        "video"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-34",
+      "work": "Alien Trilogy",
+      "kind": "environment",
+      "name": "Channels",
+      "sourceIds": [
+        "trilogy",
+        "video"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-35",
+      "work": "Alien Trilogy",
+      "kind": "environment",
+      "name": "Corridor",
+      "sourceIds": [
+        "trilogy",
+        "video"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-36",
+      "work": "Alien Trilogy",
+      "kind": "environment",
+      "name": "Gauntlet",
+      "sourceIds": [
+        "trilogy",
+        "video"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-37",
+      "work": "Alien Trilogy",
+      "kind": "environment",
+      "name": "Hold",
+      "sourceIds": [
+        "trilogy",
+        "video"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-38",
+      "work": "Alien Trilogy",
+      "kind": "equipment",
+      "name": "Shoulder light",
+      "sourceIds": [
+        "trilogy",
+        "saturn"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-39",
+      "work": "Alien Trilogy",
+      "kind": "equipment",
+      "name": "Night vision goggles",
+      "sourceIds": [
+        "trilogy",
+        "saturn"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-40",
+      "work": "Alien Trilogy",
+      "kind": "equipment",
+      "name": "Motion tracker",
+      "sourceIds": [
+        "trilogy",
+        "saturn"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-41",
+      "work": "Alien Trilogy",
+      "kind": "equipment",
+      "name": "Automapper",
+      "sourceIds": [
+        "trilogy",
+        "saturn"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-42",
+      "work": "Alien Trilogy",
+      "kind": "equipment",
+      "name": "Dermpatch",
+      "sourceIds": [
+        "trilogy",
+        "saturn"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-43",
+      "work": "Alien Trilogy",
+      "kind": "equipment",
+      "name": "Pulse rifle",
+      "sourceIds": [
+        "trilogy",
+        "saturn"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-44",
+      "work": "Alien Trilogy",
+      "kind": "equipment",
+      "name": "Smartgun",
+      "sourceIds": [
+        "trilogy",
+        "saturn"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-45",
+      "work": "Alien Trilogy",
+      "kind": "equipment",
+      "name": "Flamethrower",
+      "sourceIds": [
+        "trilogy",
+        "saturn"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-46",
+      "work": "Alien Trilogy",
+      "kind": "equipment",
+      "name": "Shotgun",
+      "sourceIds": [
+        "trilogy",
+        "saturn"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-47",
+      "work": "Alien Trilogy",
+      "kind": "equipment",
+      "name": "Pistol",
+      "sourceIds": [
+        "trilogy",
+        "saturn"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-48",
+      "work": "Alien 3 SNES",
+      "kind": "enemy_or_prop",
+      "name": "Alien pod",
+      "sourceIds": [
+        "snes"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-49",
+      "work": "Alien 3 SNES",
+      "kind": "enemy_or_prop",
+      "name": "Hatchling",
+      "sourceIds": [
+        "snes"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-50",
+      "work": "Alien 3 SNES",
+      "kind": "enemy_or_prop",
+      "name": "Regular Alien",
+      "sourceIds": [
+        "snes"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-51",
+      "work": "Alien 3 SNES",
+      "kind": "enemy_or_prop",
+      "name": "Projectile Alien gameplay variant",
+      "sourceIds": [
+        "snes"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-52",
+      "work": "Alien 3 SNES",
+      "kind": "enemy_or_prop",
+      "name": "Mission terminal",
+      "sourceIds": [
+        "snes"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-53",
+      "work": "Alien 3 Game Boy",
+      "kind": "enemy_or_stage",
+      "name": "Surface Alien",
+      "sourceIds": [
+        "gb"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-54",
+      "work": "Alien 3 Game Boy",
+      "kind": "enemy_or_stage",
+      "name": "Facehugger",
+      "sourceIds": [
+        "gb"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-55",
+      "work": "Alien 3 Game Boy",
+      "kind": "enemy_or_stage",
+      "name": "Warrior",
+      "sourceIds": [
+        "gb"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-56",
+      "work": "Alien 3 Game Boy",
+      "kind": "enemy_or_stage",
+      "name": "Queen",
+      "sourceIds": [
+        "gb"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-57",
+      "work": "Alien 3 Game Boy",
+      "kind": "enemy_or_stage",
+      "name": "Surface level",
+      "sourceIds": [
+        "gb"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-58",
+      "work": "Alien 3 Game Boy",
+      "kind": "enemy_or_stage",
+      "name": "Level 1",
+      "sourceIds": [
+        "gb"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-59",
+      "work": "Alien 3 Game Boy",
+      "kind": "enemy_or_stage",
+      "name": "Level 2",
+      "sourceIds": [
+        "gb"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-60",
+      "work": "Alien 3 Game Boy",
+      "kind": "enemy_or_stage",
+      "name": "Level 3",
+      "sourceIds": [
+        "gb"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-61",
+      "work": "Alien 3 Genesis",
+      "kind": "environment",
+      "name": "Prison",
+      "sourceIds": [
+        "genesis"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-62",
+      "work": "Alien 3 Genesis",
+      "kind": "environment",
+      "name": "Hive",
+      "sourceIds": [
+        "genesis"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-63",
+      "work": "Alien 3 Genesis",
+      "kind": "environment",
+      "name": "Steelworks",
+      "sourceIds": [
+        "genesis"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-64",
+      "work": "Alien 3 Genesis",
+      "kind": "environment",
+      "name": "Conveyor",
+      "sourceIds": [
+        "genesis"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v26-65",
+      "work": "Alien 3 Genesis",
+      "kind": "environment",
+      "name": "Molten metal",
+      "sourceIds": [
+        "genesis"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    }
+  ],
+  "ports": [
+    {
+      "platform": "Genesis",
+      "levels": 15,
+      "sourceIds": [
+        "ports"
+      ],
+      "status": "reported_not_playtested"
+    },
+    {
+      "platform": "Amiga",
+      "levels": 14,
+      "sourceIds": [
+        "ports"
+      ],
+      "status": "reported_not_playtested"
+    },
+    {
+      "platform": "C64",
+      "levels": 15,
+      "sourceIds": [
+        "ports"
+      ],
+      "status": "reported_not_playtested"
+    },
+    {
+      "platform": "Master System",
+      "levels": 15,
+      "sourceIds": [
+        "ports"
+      ],
+      "status": "reported_not_playtested"
+    },
+    {
+      "platform": "SNES",
+      "levels": 6,
+      "sourceIds": [
+        "ports"
+      ],
+      "status": "reported_not_playtested"
+    },
+    {
+      "platform": "Game Boy",
+      "levels": 4,
+      "sourceIds": [
+        "gb"
+      ],
+      "status": "reported_not_playtested"
+    },
+    {
+      "platform": "NES",
+      "levels": null,
+      "sourceIds": [
+        "ports"
+      ],
+      "status": "reported_not_playtested"
+    },
+    {
+      "platform": "Game Gear",
+      "levels": null,
+      "sourceIds": [
+        "ports"
+      ],
+      "status": "reported_not_playtested"
+    }
+  ],
+  "review": "search excerpts reviewed; video metadata only; no visual inspection",
+  "pending": [
+    "Thanatos Encounter",
+    "platform sprite comparison",
+    "DOS multiplayer assets"
+  ]
+}
