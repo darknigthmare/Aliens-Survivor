@@ -63,3 +63,12 @@ jobs:
           path: |
             /tmp/production-workorders.json
             /tmp/production-workorders.csv
+
+      - name: Setup Node for isolated simulation spike
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test simulation spike
+        run: |
+          node --check prototype/view.mjs
+          node --test prototype/core.test.mjs

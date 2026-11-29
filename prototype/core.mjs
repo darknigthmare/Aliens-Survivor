@@ -1,0 +1,127 @@
+// Technical spike only. Original debug primitives, no film assets. Values are unbalanced test hypotheses.
+export const TICK = 60, TILE = 32, COLS = 64, ROWS = 44, DURATION = 360;
+export const IDS = Object.freeze({hero:"colonial_marine_original",weapon:"weapon_m41a",stage:"original_outpost",warrior:"xeno_warrior_1986",hugger:"xeno_facehugger",egg:"xeno_ovomorph",passive:"passive_cadence"});
+export const ROOMS = [[2,13,18,17],[24,5,16,12],[24,23,11,10],[40,22,10,9],[53,11,8,18],[24,36,17,5]];
+export function layout(){
+  const grid = new Uint8Array(COLS*ROWS);
+  const carve = (x,y,w,h)=>{for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)grid[j*COLS+i]=1;};
+  ROOMS.forEach(r=>carve(...r));
+  [[18,19,37,4],[29,16,4,21],[38,10,17,4],[35,25,6,4]].forEach(r=>carve(...r));
+  return grid;
+}
+export const center=(x,y)=>({x:(x+.5)*TILE,y:(y+.5)*TILE});
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const cell=(x,y)=>Math.floor(y/TILE)*COLS+Math.floor(x/TILE);
+export function floor(grid,x,y){
+  return x>=0&&y>=0&&x<COLS*TILE&&y<ROWS*TILE&&grid[cell(x,y)]===1;
+}
+export function fits(grid,x,y,r=9){
+  return floor(grid,x,y)&&floor(grid,x-r,y-r)&&floor(grid,x+r,y-r)&&floor(grid,x-r,y+r)&&floor(grid,x+r,y+r);
+}
+export function move(grid,e,dx,dy){
+  if(fits(grid,e.x+dx,e.y,e.r))e.x+=dx;
+  if(fits(grid,e.x,e.y+dy,e.r))e.y+=dy;
+}
+export function clearLine(grid,a,b){
+  const n=Math.max(1,Math.ceil(dist(a,b)/8));
+  for(let i=0;i<=n;i++)if(!floor(grid,a.x+(b.x-a.x)*i/n,a.y+(b.y-a.y)*i/n))return false;
+  return true;
+}
+const adjacent=i=>[i%COLS>0?i-1:-1,i%COLS<COLS-1?i+1:-1,i>=COLS?i-COLS:-1,i<COLS*(ROWS-1)?i+COLS:-1];
+export function field(grid,origin){
+  const d=new Int16Array(grid.length).fill(-1),q=[origin];
+  if(!grid[origin])return d;
+  d[origin]=0;
+  for(let head=0;head<q.length;head++)for(const n of adjacent(q[head]))if(n>=0&&grid[n]&&d[n]<0){d[n]=d[q[head]]+1;q.push(n);}
+  return d;
+}
+function random(s){let x=s.rng>>>0;x^=x<<13;x^=x>>>17;x^=x<<5;s.rng=x>>>0;return s.rng/4294967296;}
+export function create(seed=12345){
+  const grid=layout(),p={...center(7,21),r:10,hp:100,maxHp:100,ammo:30,mag:30,reload:0,cooldown:0,invuln:0,rank:1,cadence:0,armor:0,level:1,xp:0,angle:0,slow:0};
+  return {grid,p,seed:seed>>>0,rng:(seed>>>0)||1,tick:0,nextId:1,enemies:[],bullets:[],drops:[],acid:[],state:"run",paused:false,offers:[],kills:0,bossSpawned:false,bossDefeated:false,exit:center(57,20),nav:field(grid,cell(p.x,p.y)),nextSpawn:60,events:[],shot:0};
+}
+const stats={warrior:{hp:34,r:10,speed:70,damage:8,xp:3},hugger:{hp:10,r:6,speed:118,damage:4,xp:2},egg:{hp:18,r:12,speed:0,damage:0,xp:2},elite:{hp:220,r:17,speed:55,damage:16,xp:15}};
+export function addEnemy(s,type,x,y){
+  if(!stats[type]||!fits(s.grid,x,y,stats[type].r)||s.enemies.length>=180)return null;
+  const e={...stats[type],id:s.nextId++,type,x,y,nextHit:0,hatch:0};s.enemies.push(e);return e;
+}
+function event(s,text){s.events.push({tick:s.tick,text});if(s.events.length>8)s.events.shift();}
+function spawn(s,type){
+  const candidates=ROOMS.flatMap(([x,y,w,h])=>[center(x+2,y+2),center(x+w-3,y+h-3),center(x+w-3,y+2)]);
+  const safe=candidates.filter(v=>dist(v,s.p)>330&&fits(s.grid,v.x,v.y,stats[type].r)&&s.nav[cell(v.x,v.y)]>=0);
+  if(!safe.length)return false;
+  const v=safe[Math.floor(random(s)*safe.length)];
+  return !!addEnemy(s,type,v.x,v.y);
+}
+export const needed=p=>8+6*(p.level-1)+Math.max(0,p.level-3)*4;
+export function choose(s,id){
+  if(s.state!=="upgrade"||!s.offers.includes(id))return false;
+  if(id==="damage")s.p.rank=Math.min(8,s.p.rank+1);
+  if(id==="cadence")s.p.cadence=Math.min(5,s.p.cadence+1);
+  if(id==="armor")s.p.armor=Math.min(5,s.p.armor+1);
+  if(id==="heal")s.p.hp=Math.min(s.p.maxHp,s.p.hp+25);
+  s.state="run";s.offers=[];return true;
+}
+function kill(s,e){
+  if(e.dead)return;e.dead=true;s.kills++;s.drops.push({x:e.x,y:e.y,xp:e.xp});
+  if(e.type!=="egg"&&e.type!=="hugger")s.acid.push({x:e.x,y:e.y,r:e.type==="elite"?35:23,until:s.tick+240});
+  if(e.type==="elite"){s.bossDefeated=true;event(s,"Élite neutralisé. Extraction à 06:00.");}
+}
+function damage(s,amount){if(s.p.invuln>0)return;s.p.hp=Math.max(0,s.p.hp-amount);s.p.invuln=36;if(!s.p.hp){s.state="dead";event(s,"Signal perdu.");}}
+export function step(s,input={}){
+  if(s.state!=="run"||s.paused)return;
+  const p=s.p;s.tick++;p.cooldown=Math.max(0,p.cooldown-1);p.invuln=Math.max(0,p.invuln-1);p.slow=Math.max(0,p.slow-1);
+  if(p.reload>0&&--p.reload===0)p.ammo=p.mag;
+  if(input.reload&&p.ammo<p.mag&&!p.reload)p.reload=90;
+  let dx=Number(input.x)||0,dy=Number(input.y)||0;let mag=Math.hypot(dx,dy);
+  if(mag>0){const speed=(p.slow?105:180)/TICK;move(s.grid,p,dx/Math.max(1,mag)*speed,dy/Math.max(1,mag)*speed);}
+  if(s.tick%15===1)s.nav=field(s.grid,cell(p.x,p.y));
+  const seconds=s.tick/TICK;
+  if(s.tick>=s.nextSpawn){
+    const type=seconds>60&&random(s)<.24?"hugger":seconds>20&&random(s)<.12?"egg":"warrior";
+    spawn(s,type);s.nextSpawn=s.tick+Math.max(22,100-Math.floor(seconds/4));
+  }
+  if(seconds>=300&&!s.bossSpawned&&spawn(s,"elite")){s.bossSpawned=true;event(s,"ALERTE : unité élite détectée.");}
+  let target=null,score=Infinity;
+  for(const e of s.enemies){const d=dist(p,e);const priority=d-(e.type==="hugger"&&d<110?65:0);if(!e.dead&&d<380&&priority<score&&clearLine(s.grid,p,e)){target=e;score=priority;}}
+  if(target&&!p.reload&&!p.cooldown&&p.ammo){
+    p.angle=Math.atan2(target.y-p.y,target.x-p.x);p.ammo--;p.cooldown=Math.max(5,14- p.cadence);s.shot++;
+    s.bullets.push({x:p.x,y:p.y,vx:Math.cos(p.angle)*480,vy:Math.sin(p.angle)*480,damage:8+(p.rank-1)*3,life:48});
+  }
+  if(!p.ammo&&!p.reload)p.reload=90;
+  for(const b of s.bullets){if(b.life<=0)continue;b.x+=b.vx/TICK;b.y+=b.vy/TICK;b.life--;
+    if(!floor(s.grid,b.x,b.y)){b.life=0;continue;}
+    for(const e of s.enemies)if(!e.dead&&dist(b,e)<e.r+3){e.hp-=b.damage;b.life=0;if(e.hp<=0)kill(s,e);break;}
+  }
+  s.bullets=s.bullets.filter(b=>b.life>0);
+  for(const e of [...s.enemies]){
+    if(e.dead)continue;
+    const d=dist(e,p);
+    if(e.type==="egg"){if(d<100&&clearLine(s.grid,e,p)){e.hatch++;if(e.hatch>=75){e.dead=true;addEnemy(s,"hugger",e.x,e.y);event(s,"Œuf ouvert.");}}continue;}
+    let dest=p;
+    if(!clearLine(s.grid,e,p)){
+      const i=cell(e.x,e.y),valid=adjacent(i).filter(n=>n>=0&&s.nav[n]>=0&&(s.nav[i]<0||s.nav[n]<s.nav[i]));
+      valid.sort((a,b)=>s.nav[a]-s.nav[b]);const n=valid[0];
+      if(n!==undefined){const here=center(i%COLS,Math.floor(i/COLS));const there=center(n%COLS,Math.floor(n/COLS));dest=dist(e,here)>4?here:there;
+        // Align perpendicular to corridor, then walk through the shared tile edge.
+        if(n===i-1||n===i+1)dest=Math.abs(e.y-here.y)>2?{x:e.x,y:here.y}:there;
+        else dest=Math.abs(e.x-here.x)>2?{x:here.x,y:e.y}:there;
+      }else dest=e;
+    }
+    const l=dist(e,dest);
+    if(l>2){const amount=Math.min(l,e.speed/TICK);move(s.grid,e,(dest.x-e.x)/l*amount,(dest.y-e.y)/l*amount);}
+    if(dist(e,p)<e.r+p.r+3&&s.tick>=e.nextHit&&clearLine(s.grid,e,p)){
+      damage(s,Math.max(1,e.damage-p.armor));e.nextHit=s.tick+50;if(e.type==="hugger")p.slow=60;
+    }
+  }
+  s.enemies=s.enemies.filter(e=>!e.dead);
+  s.acid=s.acid.filter(a=>a.until>s.tick);
+  if(s.acid.some(a=>dist(a,p)<a.r+p.r)&&s.tick%20===0)damage(s,3);
+  s.drops=s.drops.filter(o=>{const d=dist(o,p);if(d<48&&clearLine(s.grid,o,p)){p.xp+=o.xp;return false;}return true;});
+  if(s.state==="dead")return;
+  if(seconds>=DURATION&&s.bossDefeated&&dist(p,s.exit)<40&&input.interact){s.state="won";event(s,"Extraction réussie.");return;}
+  if(p.xp>=needed(p)){p.xp-=needed(p);p.level++;
+    s.offers=[...(p.rank<8?["damage"]:[]),...(p.cadence<5?["cadence"]:[]),...(p.armor<5?["armor"]:[]),"heal"].slice(0,3);
+    s.state="upgrade";}
+}
+export function snapshot(s){return JSON.stringify({tick:s.tick,rng:s.rng,p:s.p,enemies:s.enemies,bullets:s.bullets,drops:s.drops,acid:s.acid,state:s.state,kills:s.kills,bossSpawned:s.bossSpawned,bossDefeated:s.bossDefeated});}

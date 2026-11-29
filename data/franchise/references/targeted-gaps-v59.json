@@ -1,0 +1,519 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "maps": "https://www.gamefront.com/games/aliens-vs-predator-2/file/ultimate-mappack-2",
+    "review": "https://www.avpgalaxy.net/games/avp2/primal-hunt-review/",
+    "lynx": "https://raw.githubusercontent.com/mamedev/mame/master/hash/lynx.xml",
+    "hampton": "https://www.arcadeattack.co.uk/james-hampton/",
+    "auction": "https://comics.ha.com/itm/video-games/other/lynx-demo-eprom-prototype-board-for-unreleased-alien-vs-predator-condition-vf-lynx-image-software-1994-usa/a/312524-68003.s",
+    "forum": "https://thecodelair.com/assemblergames/threads/8017/",
+    "jaguar": "https://www.mobygames.com/game/6690/alien-vs-predator/trivia/",
+    "lynxvideo": "https://www.youtube.com/watch?v=N0_Q16GSzkA",
+    "recon": "https://store.steampowered.com/app/219441/Aliens_Colonial_Marines_Reconnaissance_Pack/",
+    "dlc": "https://avp.fandom.com/wiki/Aliens%3A_Colonial_Marines_downloadable_content",
+    "steamdb": "https://steamdb.info/app/219441/screenshots/"
+  },
+  "records": [
+    {
+      "id": "v59-001",
+      "work": "AVP2 Primal Hunt PC 2002",
+      "kind": "multiplayer_map",
+      "name": "Aizin",
+      "sourceIds": [
+        "maps",
+        "review"
+      ],
+      "evidenceStatus": "text_checked",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "visualStatus": "pending_visual_review",
+      "internalMapId": "dm_aizin",
+      "provenance": "2006 community archive explicitly tags original expansion maps; contemporary review confirms four; original game files not inspected"
+    },
+    {
+      "id": "v59-002",
+      "work": "AVP2 Primal Hunt PC 2002",
+      "kind": "multiplayer_map",
+      "name": "Dropzone",
+      "sourceIds": [
+        "maps",
+        "review"
+      ],
+      "evidenceStatus": "text_checked",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "visualStatus": "pending_visual_review",
+      "internalMapId": "dm_dropzone",
+      "provenance": "2006 community archive explicitly tags original expansion maps; contemporary review confirms four; original game files not inspected"
+    },
+    {
+      "id": "v59-003",
+      "work": "AVP2 Primal Hunt PC 2002",
+      "kind": "multiplayer_map",
+      "name": "Predator",
+      "sourceIds": [
+        "maps",
+        "review"
+      ],
+      "evidenceStatus": "text_checked",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "visualStatus": "pending_visual_review",
+      "internalMapId": "dm_predator",
+      "provenance": "2006 community archive explicitly tags original expansion maps; contemporary review confirms four; original game files not inspected"
+    },
+    {
+      "id": "v59-004",
+      "work": "AVP2 Primal Hunt PC 2002",
+      "kind": "multiplayer_map",
+      "name": "Uvajed",
+      "sourceIds": [
+        "maps",
+        "review"
+      ],
+      "evidenceStatus": "text_checked",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "visualStatus": "pending_visual_review",
+      "internalMapId": "dm_uvajed",
+      "provenance": "2006 community archive explicitly tags original expansion maps; contemporary review confirms four; original game files not inspected"
+    },
+    {
+      "id": "v59-005",
+      "work": "AVP2 PC official multiplayer update",
+      "kind": "multiplayer_map",
+      "name": "Alley",
+      "sourceIds": [
+        "maps"
+      ],
+      "evidenceStatus": "text_checked",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "visualStatus": "pending_visual_review",
+      "internalMapId": "dm_alley",
+      "provenance": "Separate official update label in community archive; not Primal Hunt"
+    },
+    {
+      "id": "v59-006",
+      "work": "AVP2 PC official multiplayer update",
+      "kind": "multiplayer_map",
+      "name": "Fury151",
+      "sourceIds": [
+        "maps"
+      ],
+      "evidenceStatus": "text_checked",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "visualStatus": "pending_visual_review",
+      "internalMapId": "dm_fury151",
+      "provenance": "Separate official update label in community archive; not Primal Hunt"
+    },
+    {
+      "id": "v59-007",
+      "work": "AVP2 PC official multiplayer update",
+      "kind": "multiplayer_map",
+      "name": "Hanger",
+      "sourceIds": [
+        "maps"
+      ],
+      "evidenceStatus": "text_checked",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "visualStatus": "pending_visual_review",
+      "internalMapId": "dm_hanger",
+      "provenance": "Separate official update label in community archive; not Primal Hunt"
+    },
+    {
+      "id": "v59-008",
+      "work": "AVP2 PC official multiplayer update",
+      "kind": "multiplayer_map",
+      "name": "Stronghold",
+      "sourceIds": [
+        "maps"
+      ],
+      "evidenceStatus": "text_checked",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "visualStatus": "pending_visual_review",
+      "internalMapId": "dm_stronghold",
+      "provenance": "Separate official update label in community archive; not Primal Hunt"
+    },
+    {
+      "id": "v59-009",
+      "work": "AVP Atari Lynx",
+      "kind": "build",
+      "name": "USA prototype",
+      "sourceIds": [
+        "lynx",
+        "hampton"
+      ],
+      "evidenceStatus": "text_checked",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "visualStatus": "pending_visual_review",
+      "softwareListId": "lynx:avsp",
+      "byteSize": 262144,
+      "crc32": "540e9bb7",
+      "sha1": "27427ed186d034d71e100cbff5d0072a717af9e0",
+      "note": "MAME catalogue metadata only; no ROM downloaded or run."
+    },
+    {
+      "id": "v59-010",
+      "work": "AVP Atari Lynx",
+      "kind": "physical_prototype",
+      "name": "Demo EPROM board",
+      "sourceIds": [
+        "auction"
+      ],
+      "evidenceStatus": "text_checked",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "visualStatus": "pending_visual_review",
+      "lot": "312524-68003",
+      "date": "2025-06-17",
+      "note": "Untested auction board; exact dump relation unknown."
+    },
+    {
+      "id": "v59-011",
+      "work": "AVP Atari Lynx",
+      "kind": "character",
+      "name": "Colonial Marine playable",
+      "sourceIds": [
+        "hampton",
+        "auction"
+      ],
+      "evidenceStatus": "text_checked",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "visualStatus": "pending_visual_review",
+      "note": "Producer testimony and auction description support two playable roles; no art inspected."
+    },
+    {
+      "id": "v59-012",
+      "work": "AVP Atari Lynx",
+      "kind": "character",
+      "name": "Predator playable",
+      "sourceIds": [
+        "hampton",
+        "auction"
+      ],
+      "evidenceStatus": "text_checked",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "visualStatus": "pending_visual_review",
+      "note": "Producer testimony and auction description support two playable roles; no art inspected."
+    },
+    {
+      "id": "v59-013",
+      "work": "AVP Atari Lynx",
+      "kind": "disputed_build_lead",
+      "name": "Alien playable on claimed alternate prototype",
+      "sourceIds": [
+        "forum",
+        "hampton"
+      ],
+      "evidenceStatus": "conflicting_testimony",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "visualStatus": "pending_visual_review",
+      "note": "Collector statement (2006) vs producer account; no playable Alien confirmed for MAME dump. Retain separate, not authenticated cut content."
+    },
+    {
+      "id": "v59-014",
+      "work": "AVP Atari Lynx",
+      "kind": "video_reference",
+      "name": "Prototype gameplay footage",
+      "sourceIds": [
+        "lynxvideo"
+      ],
+      "evidenceStatus": "text_checked",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "visualStatus": "pending_visual_review",
+      "note": "Video description only; footage not viewed."
+    },
+    {
+      "id": "v59-015",
+      "work": "AVP Atari Jaguar early prototype",
+      "kind": "prototype_variant_lead",
+      "name": "Alternate HUD layout",
+      "sourceIds": [
+        "jaguar"
+      ],
+      "evidenceStatus": "text_checked",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "visualStatus": "pending_visual_review",
+      "note": "Secondary report, exact build and frames pending."
+    },
+    {
+      "id": "v59-016",
+      "work": "AVP Atari Jaguar early prototype",
+      "kind": "prototype_variant_lead",
+      "name": "Alternate Alien sprite family",
+      "sourceIds": [
+        "jaguar"
+      ],
+      "evidenceStatus": "text_checked",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "visualStatus": "pending_visual_review",
+      "note": "Secondary report, exact build and frames pending."
+    },
+    {
+      "id": "v59-017",
+      "work": "AVP Atari Jaguar early prototype",
+      "kind": "prototype_variant_lead",
+      "name": "Incomplete wall textures",
+      "sourceIds": [
+        "jaguar"
+      ],
+      "evidenceStatus": "text_checked",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "visualStatus": "pending_visual_review",
+      "note": "Secondary report, exact build and frames pending."
+    },
+    {
+      "id": "v59-018",
+      "work": "Colonial Marines Reconnaissance 2013",
+      "kind": "map_recheck",
+      "name": "Shipwreck",
+      "sourceIds": [
+        "recon",
+        "dlc"
+      ],
+      "evidenceStatus": "text_checked",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "visualStatus": "pending_visual_review",
+      "mode": "Team Deathmatch / Extermination"
+    },
+    {
+      "id": "v59-019",
+      "work": "Colonial Marines Reconnaissance 2013",
+      "kind": "map_recheck",
+      "name": "Off the Grid",
+      "sourceIds": [
+        "recon",
+        "dlc"
+      ],
+      "evidenceStatus": "text_checked",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "visualStatus": "pending_visual_review",
+      "mode": "Survivor"
+    },
+    {
+      "id": "v59-020",
+      "work": "Colonial Marines Reconnaissance 2013",
+      "kind": "map_recheck",
+      "name": "Grief",
+      "sourceIds": [
+        "dlc"
+      ],
+      "evidenceStatus": "text_checked",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "visualStatus": "pending_visual_review",
+      "mode": "Team Deathmatch / Extermination"
+    },
+    {
+      "id": "v59-021",
+      "work": "Colonial Marines Reconnaissance 2013",
+      "kind": "map_recheck",
+      "name": "Autopsy",
+      "sourceIds": [
+        "dlc"
+      ],
+      "evidenceStatus": "text_checked",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "visualStatus": "pending_visual_review",
+      "mode": "Team Deathmatch / Extermination"
+    },
+    {
+      "id": "v59-022",
+      "work": "Colonial Marines Reconnaissance 2013",
+      "kind": "unresolved_customization_family",
+      "name": "Soldier skin",
+      "sourceIds": [
+        "recon",
+        "dlc"
+      ],
+      "evidenceStatus": "text_checked",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "visualStatus": "pending_visual_review",
+      "note": "Class-specific family only; exact option name/count and DLC attribution unknown."
+    },
+    {
+      "id": "v59-023",
+      "work": "Colonial Marines Reconnaissance 2013",
+      "kind": "unresolved_customization_family",
+      "name": "Soldier head",
+      "sourceIds": [
+        "recon",
+        "dlc"
+      ],
+      "evidenceStatus": "text_checked",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "visualStatus": "pending_visual_review",
+      "note": "Class-specific family only; exact option name/count and DLC attribution unknown."
+    },
+    {
+      "id": "v59-024",
+      "work": "Colonial Marines Reconnaissance 2013",
+      "kind": "unresolved_customization_family",
+      "name": "Soldier fatality",
+      "sourceIds": [
+        "recon",
+        "dlc"
+      ],
+      "evidenceStatus": "text_checked",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "visualStatus": "pending_visual_review",
+      "note": "Class-specific family only; exact option name/count and DLC attribution unknown."
+    },
+    {
+      "id": "v59-025",
+      "work": "Colonial Marines Reconnaissance 2013",
+      "kind": "unresolved_customization_family",
+      "name": "Lurker skin",
+      "sourceIds": [
+        "recon",
+        "dlc"
+      ],
+      "evidenceStatus": "text_checked",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "visualStatus": "pending_visual_review",
+      "note": "Class-specific family only; exact option name/count and DLC attribution unknown."
+    },
+    {
+      "id": "v59-026",
+      "work": "Colonial Marines Reconnaissance 2013",
+      "kind": "unresolved_customization_family",
+      "name": "Lurker head",
+      "sourceIds": [
+        "recon",
+        "dlc"
+      ],
+      "evidenceStatus": "text_checked",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "visualStatus": "pending_visual_review",
+      "note": "Class-specific family only; exact option name/count and DLC attribution unknown."
+    },
+    {
+      "id": "v59-027",
+      "work": "Colonial Marines Reconnaissance 2013",
+      "kind": "unresolved_customization_family",
+      "name": "Lurker fatality",
+      "sourceIds": [
+        "recon",
+        "dlc"
+      ],
+      "evidenceStatus": "text_checked",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "visualStatus": "pending_visual_review",
+      "note": "Class-specific family only; exact option name/count and DLC attribution unknown."
+    },
+    {
+      "id": "v59-028",
+      "work": "Colonial Marines Reconnaissance 2013",
+      "kind": "unresolved_customization_family",
+      "name": "Spitter skin",
+      "sourceIds": [
+        "recon",
+        "dlc"
+      ],
+      "evidenceStatus": "text_checked",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "visualStatus": "pending_visual_review",
+      "note": "Class-specific family only; exact option name/count and DLC attribution unknown."
+    },
+    {
+      "id": "v59-029",
+      "work": "Colonial Marines Reconnaissance 2013",
+      "kind": "unresolved_customization_family",
+      "name": "Spitter head",
+      "sourceIds": [
+        "recon",
+        "dlc"
+      ],
+      "evidenceStatus": "text_checked",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "visualStatus": "pending_visual_review",
+      "note": "Class-specific family only; exact option name/count and DLC attribution unknown."
+    },
+    {
+      "id": "v59-030",
+      "work": "Colonial Marines Reconnaissance 2013",
+      "kind": "unresolved_customization_family",
+      "name": "Spitter fatality",
+      "sourceIds": [
+        "recon",
+        "dlc"
+      ],
+      "evidenceStatus": "text_checked",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "visualStatus": "pending_visual_review",
+      "note": "Class-specific family only; exact option name/count and DLC attribution unknown."
+    },
+    {
+      "id": "v59-031",
+      "work": "Colonial Marines Reconnaissance 2013",
+      "kind": "screenshot_locator",
+      "name": "Store screenshot ss_1666412927390d180466bdd1766a7f4368668385.jpg",
+      "sourceIds": [
+        "steamdb"
+      ],
+      "evidenceStatus": "metadata_only",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "visualStatus": "pending_visual_review",
+      "assetUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/219441/ss_1666412927390d180466bdd1766a7f4368668385.jpg",
+      "access": "fetch_failed",
+      "note": "No pixels inspected; no specific costume inferred."
+    }
+  ],
+  "review": "Retrieved web text during this pass. Rechecks and new leads mixed; no images or ROMs inspected. All entries remain blocked for art."
+}
