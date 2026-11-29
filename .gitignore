@@ -1,0 +1,18 @@
+# Local dependencies and build
+node_modules/
+dist/
+build/
+coverage/
+.env
+.env.*
+!.env.example
+*.local
+*.log
+.DS_Store
+__pycache__/
+.pytest_cache/
+# External tool checkouts and runtime caches
+.ai-tools/**/upstream/
+.ai-tools/**/.venv/
+# Large media and references require explicit approved storage/LFS rules
+references/private/

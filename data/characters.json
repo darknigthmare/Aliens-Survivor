@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "notes": "Design proposals. Exact visual/weapon references require verification; no in-game implementation.",
+  "characters": [
+    {
+      "id": "ellen_ripley",
+      "name": "Ellen Ripley",
+      "continuity": "F86",
+      "role": "survivor",
+      "starting_weapon": "weapon_m240",
+      "canon_status": "film_character_gameplay_adaptation",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "dwayne_hicks",
+      "name": "Dwayne Hicks",
+      "continuity": "F86",
+      "role": "leader",
+      "starting_weapon": "weapon_m41a",
+      "canon_status": "film_character_gameplay_adaptation",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "jenette_vasquez",
+      "name": "Jenette Vasquez",
+      "continuity": "F86",
+      "role": "heavy",
+      "starting_weapon": "weapon_m56",
+      "canon_status": "film_character_gameplay_adaptation",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "william_hudson",
+      "name": "William Hudson",
+      "continuity": "F86",
+      "role": "tracker",
+      "starting_weapon": "weapon_m41a",
+      "canon_status": "film_character_gameplay_adaptation",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "sergeant_apone",
+      "name": "Sergeant Apone",
+      "continuity": "F86",
+      "role": "leader",
+      "starting_weapon": "weapon_m41a",
+      "canon_status": "film_character_gameplay_adaptation",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "mark_drake",
+      "name": "Mark Drake",
+      "continuity": "F86",
+      "role": "heavy",
+      "starting_weapon": "weapon_m56",
+      "canon_status": "film_character_gameplay_adaptation",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "robert_frost",
+      "name": "Robert Frost",
+      "continuity": "F86",
+      "role": "demolition",
+      "starting_weapon": "weapon_m41a",
+      "canon_status": "film_character_gameplay_adaptation",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "cpl_dietrich",
+      "name": "Cpl. Dietrich",
+      "continuity": "F86",
+      "role": "medic",
+      "starting_weapon": "weapon_m41a",
+      "canon_status": "film_character_gameplay_adaptation",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "bishop",
+      "name": "Bishop",
+      "continuity": "F86",
+      "role": "support",
+      "starting_weapon": "weapon_motion_tracker",
+      "canon_status": "film_character_gameplay_adaptation",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "lieutenant_gorman",
+      "name": "Lt. Gorman",
+      "continuity": "F86",
+      "role": "logistics",
+      "starting_weapon": "weapon_pistol",
+      "canon_status": "film_character_gameplay_adaptation",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "newt",
+      "name": "Rebecca Newt Jorden",
+      "continuity": "F86",
+      "role": "narrative",
+      "starting_weapon": "none",
+      "canon_status": "film_character_gameplay_adaptation",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    },
+    {
+      "id": "colonial_marine_original",
+      "name": "Marine original configurable",
+      "continuity": "ORI",
+      "role": "general",
+      "starting_weapon": "weapon_m41a",
+      "canon_status": "original",
+      "production_status": "planned",
+      "gameplay_status": "spec_only",
+      "visual_reference_status": "unverified"
+    }
+  ]
+}

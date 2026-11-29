@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-11-29",
+  "source_repositories": [
+    {
+      "repository": "darknigthmare/aliens-tantalus-frontier",
+      "uses": [
+        "spec kit skills",
+        "Claude Code Game Studios project guidance",
+        "Alien franchise content conventions"
+      ],
+      "branch": "main"
+    },
+    {
+      "repository": "darknigthmare/yautja-la-longue-chasse",
+      "uses": [
+        "gamedev skill adapters",
+        "SpriteCast adapter",
+        "3D visualization adapter",
+        "game development guidance"
+      ],
+      "branch": "main"
+    }
+  ],
+  "upstream_catalogs": [
+    {
+      "name": "Spec Kit",
+      "url": "https://github.com/github/spec-kit",
+      "reference_commit": "34a0d388eac671d656eb05b125ad3ed6056168ed",
+      "license": "MIT",
+      "status": "reference_only_until_installed"
+    },
+    {
+      "name": "Superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "reference_commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "license": "MIT",
+      "status": "reference_only_until_installed"
+    },
+    {
+      "name": "Claude Code Game Studios",
+      "url": "https://github.com/Donchitos/Claude-Code-Game-Studios",
+      "reference_commit": "05ad7c8a5b8aa2aa86bbd3439ae7cf7295cac418",
+      "license": "MIT",
+      "status": "reference_or_imported_files_only"
+    },
+    {
+      "name": "GameDev Agent Skills",
+      "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+      "reference_commit": "c6ca6c41c839b68319ffc08430b99ab768debc32",
+      "license": "Apache-2.0",
+      "status": "adapter_only_until_installed"
+    },
+    {
+      "name": "SpriteCast",
+      "url": "https://github.com/Sunghwan0112/spritecast",
+      "license": "MIT",
+      "status": "adapter_only_until_installed"
+    }
+  ],
+  "policy": "Never treat an adapter or documentation import as a working installation of an external plugin."
+}
