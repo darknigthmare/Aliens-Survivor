@@ -66,6 +66,19 @@ jobs:
 
       - name: Validate film multi-reference provenance and unverified views
         run: python3 scripts/validate_film_multireferences.py
+      - name: Validate targeted film caste / weapon references and inherited gaps
+        run: |
+          python3 scripts/validate_caste_weapon_references.py
+          python3 scripts/export_caste_weapon_queue.py > /tmp/caste-weapon-queue.json
+          python3 scripts/export_caste_weapon_queue.py --csv > /tmp/caste-weapon-queue.csv
+          python3 -c 'import json; d=json.load(open("/tmp/caste-weapon-queue.json")); assert d["count"] > 350 and d["ready"] == 0'
+      - name: Upload targeted film caste / weapon audit queue
+        uses: actions/upload-artifact@v4
+        with:
+          name: caste-weapon-reference-queue
+          path: |
+            /tmp/caste-weapon-queue.json
+            /tmp/caste-weapon-queue.csv
       - name: Setup Node for isolated simulation spike
         uses: actions/setup-node@v4
         with:
