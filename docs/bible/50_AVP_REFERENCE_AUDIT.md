@@ -1,0 +1,2 @@
+# 50 — AVP classiques et cinéma
+38 dossiers candidats, neuf pages recherchées. AVP 2010 : galerie de 267 concepts et 91 captures, interview sur géométrie partagée et animation. AVP 1999 : versions PC et consoles annulées séparées. Capcom : quatre personnages identifiés, captures et flyers. AVP 2004 : concepts nommés, propositions Edge FX non retenues distinctes. Aucun angle inspecté directement. AVP2 2001 reste à rechercher. CI précédente : 911 lignes, 895 groupes, 456 URL, 113 numéros, zéro référence interne non résolue. Ces mesures ne certifient pas les médias.
