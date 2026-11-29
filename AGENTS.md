@@ -1,0 +1,25 @@
+# Instructions de travail — Aliens: Survivor
+
+Ce dépôt est un jeu **en préproduction**, dont la source de vérité est docs/bible/. Les demandes utilisateur priment dans le cadre des contraintes techniques, légales et de sécurité.
+
+## Avant toute tâche
+1. Identifier branche, commit, arbre et fichiers existants. Ne jamais écraser un travail local ou déclarer « terminé » ce qui n'est que spécifié.
+2. Lire README, docs/bible/00_VISION.md, 03_ART_AUDIO.md, 05_ROADMAP.md et seulement la bible spécialisée utile au changement.
+3. Séparer : **référence vérifiée**, **interprétation mécanique**, **création originale**, **à vérifier**. Chaque nouveau contenu a une source, un statut et un audit visuel.
+4. Éviter les faux visuels 1:1 : vérifier proportion, accessoires, vues, cohérence entre frames, transparence, animation, effets et scale. Une image générée ne prouve rien à elle seule.
+5. Conserver les données traçables par IDs stables. Pas de réutilisation d'assets de Tantalus ou Yautja sans vérifier droits, format, projection, compatibilité et autorisation.
+
+## Skills d'agents
+- Lire .ai-tools/README.md, sélectionner seulement les skills pertinents dans .agents/skills/ et, si présents, .claude/skills/.
+- Les guides de projets sources peuvent renvoyer vers des **installations externes non vendorizées**. Ne pas prétendre qu'un plugin est installé. Ne jamais copier des clés, secrets, données privées, cache ou commandes destructrices.
+- Priorité aux skills spécifiques aliens-survivor-* puis aux guides génériques; les commandes d'un autre moteur ne s'appliquent pas ici sans adaptation.
+- Le catalogue d'agents ne remplace ni le code ni les tests.
+
+## Gameplay et production
+- Priorité : fun et lisibilité du survival + tension d'Alien. Une partie jouable doit passer parcours HUD, contrôles, collisions, hitboxes, perf, sauvegarde, extraction, boss et QA.
+- Livrables distingués : document, sprite source, sprite export, metadata, code intégré, test manuel/automatisé.
+- Les contenus des autres continuités restent rangés dans leur propre chapitre jusqu'à validation de leur mélange.
+- Pour toute PR : récapituler les ajouts, les contrôles réellement effectués, les tâches restantes et les limites. Ne jamais présenter un test non exécuté comme réussi.
+
+## Règle de diffusion
+Le nom et les assets de la franchise nécessitent une revue de droits avant toute exploitation commerciale. Ne pas packager d'œuvre audiovisuelle protégée en guise de référence.
