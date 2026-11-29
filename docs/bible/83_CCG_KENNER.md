@@ -1,0 +1,2 @@
+# 83 — CCG historique et Kenner
+60 dossiers candidats. CCG Premiere 370 et Resurrection 122 cartes rapportées; promos 16 à dédoublonner. Atmosphere : sources contradictoires, statut non résolu. Les extensions virtuelles communautaires ne sont pas du cut content officiel par défaut. Kenner : numéros UK 14 et 15 partagés, concepts Gorilla/Scorpion du diorama à vérifier, variantes KB et véhicules. Aucun pixel inspecté ni sprite généré. Sources textuelles consultées dans cette passe.
