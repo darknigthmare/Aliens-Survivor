@@ -1,0 +1,337 @@
+{
+  "sources": {
+    "giger": "https://www.sideshow.com/collectibles/alien-gigers-alien-coolprops-903213/",
+    "doghead": "https://www.sideshow.com/collectibles/alien-3-dog-alien-life-size-head-coolprops-902731",
+    "warrior": "https://www.sideshow.com/collectibles/aliens-alien-warrior-life-size-head-coolprops-902729",
+    "blue": "https://www.sideshow.com/collectibles/aliens-alien-warrior-blue-edition-life-size-head-coolprops-902728",
+    "newwarrior": "https://www.sideshow.com/collectibles/alien-alien-new-warrior-life-size-head-coolprops-903158",
+    "scan": "https://www.sideshow.com/collectibles/aliens-alien-warrior-coolprops-907310?var=904970",
+    "dog": "https://www.sideshow.com/collectibles/alien-3-dog-alien-coolprops-903227",
+    "deluxe": "https://www.sideshow.com/collectibles/alien-3-dog-alien-deluxe-coolprops-9032271",
+    "rogue": "https://www.prime1studio.com/dhal-rogue-alien-battle-diorama/PMDHAL-04.html",
+    "prime": "https://www.prime1studio.com/characters/alien",
+    "series": "https://www.prime1studio.com/series/alien",
+    "grid": "https://www.prime1studio.com/on/demandware.store/Sites-Prime1StudioEc-Site/default/Search-UpdateGrid?cgid=characters-alien&prefn1=Visibility&prefv1=1%7C3&srule=product-name-descending&start=0&sz=12",
+    "catalog": "https://www.sideshow.com/brands/alien/"
+  },
+  "records": [
+    {
+      "id": "v56-1",
+      "work": "CoolProps",
+      "name": "Giger exhibition Big Chap",
+      "sourceIds": [
+        "giger"
+      ],
+      "sku": "903213",
+      "provenance": "screen-used suit derived museum statue",
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v56-2",
+      "work": "CoolProps",
+      "name": "Dog Alien head",
+      "sourceIds": [
+        "doghead"
+      ],
+      "sku": "902731",
+      "provenance": "original mold",
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v56-3",
+      "work": "CoolProps",
+      "name": "Warrior head lipless",
+      "sourceIds": [
+        "warrior"
+      ],
+      "sku": "902729",
+      "provenance": "original mold",
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v56-4",
+      "work": "CoolProps",
+      "name": "Warrior Blue Edition",
+      "sourceIds": [
+        "blue"
+      ],
+      "sku": "902728",
+      "provenance": "lighting-inspired paint, not biological morph",
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v56-5",
+      "work": "CoolProps",
+      "name": "Resurrection New Warrior head",
+      "sourceIds": [
+        "newwarrior"
+      ],
+      "sku": "903158",
+      "provenance": "film prop derived",
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v56-6",
+      "work": "CoolProps",
+      "name": "Warrior proto-stunt closed mouth",
+      "sourceIds": [
+        "scan"
+      ],
+      "sku": "907310",
+      "provenance": "costume scan and proto-stunt head",
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v56-7",
+      "work": "CoolProps",
+      "name": "Dog Alien running puppet maquette",
+      "sourceIds": [
+        "dog"
+      ],
+      "sku": "903227",
+      "provenance": "puppet mold and 3D data",
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v56-8",
+      "work": "CoolProps",
+      "name": "Dog Alien inner mouth short",
+      "sourceIds": [
+        "dog"
+      ],
+      "sku": "903227",
+      "provenance": "modular part",
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v56-9",
+      "work": "CoolProps",
+      "name": "Dog Alien inner mouth long",
+      "sourceIds": [
+        "dog"
+      ],
+      "sku": "903227",
+      "provenance": "modular part",
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v56-10",
+      "work": "CoolProps",
+      "name": "Dog Alien growl head",
+      "sourceIds": [
+        "deluxe"
+      ],
+      "sku": "9032271",
+      "provenance": "additional head",
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v56-11",
+      "work": "Prime 1 Studio",
+      "name": "Rogue Alien Battle Diorama",
+      "sourceIds": [
+        "rogue"
+      ],
+      "sku": "PMDHAL-04",
+      "provenance": "licensed collectible prototype",
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v56-12",
+      "work": "Prime 1 Studio",
+      "name": "Queen Alien Battle Diorama",
+      "sourceIds": [
+        "rogue"
+      ],
+      "sku": "PMDHAL-03",
+      "provenance": "companion collectible",
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v56-13",
+      "work": "Prime 1 Studio",
+      "name": "Ovomorph diorama base",
+      "sourceIds": [
+        "rogue"
+      ],
+      "sku": null,
+      "provenance": "prop",
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v56-14",
+      "work": "Prime 1 Studio",
+      "name": "Tusked Alien",
+      "sourceIds": [
+        "grid"
+      ],
+      "sku": null,
+      "provenance": "catalog lead",
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v56-15",
+      "work": "Prime 1 Studio",
+      "name": "Scorpion Alien",
+      "sourceIds": [
+        "grid"
+      ],
+      "sku": null,
+      "provenance": "catalog lead",
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v56-16",
+      "work": "Prime 1 Studio",
+      "name": "Alien Soldier",
+      "sourceIds": [
+        "grid"
+      ],
+      "sku": null,
+      "provenance": "catalog lead",
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v56-17",
+      "work": "Prime 1 Studio",
+      "name": "Machiko & Broken Tusk",
+      "sourceIds": [
+        "series"
+      ],
+      "sku": null,
+      "provenance": "catalog lead",
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v56-18",
+      "work": "Prime 1 Studio",
+      "name": "Scorched Xenomorph",
+      "sourceIds": [
+        "series"
+      ],
+      "sku": null,
+      "provenance": "catalog lead",
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v56-19",
+      "work": "Prime 1 Studio",
+      "name": "Runner Xenomorph",
+      "sourceIds": [
+        "series"
+      ],
+      "sku": null,
+      "provenance": "catalog lead",
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v56-20",
+      "work": "Prime 1 Studio",
+      "name": "Wolf Predator",
+      "sourceIds": [
+        "series"
+      ],
+      "sku": null,
+      "provenance": "catalog lead",
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v56-21",
+      "work": "Prime 1 Studio",
+      "name": "Chopper Predator",
+      "sourceIds": [
+        "series"
+      ],
+      "sku": null,
+      "provenance": "catalog lead",
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v56-22",
+      "work": "Prime 1 Studio",
+      "name": "Celtic Predator",
+      "sourceIds": [
+        "series"
+      ],
+      "sku": null,
+      "provenance": "catalog lead",
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v56-23",
+      "work": "Prime 1 Studio",
+      "name": "Scar Predator",
+      "sourceIds": [
+        "series"
+      ],
+      "sku": null,
+      "provenance": "catalog lead",
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v56-24",
+      "work": "Prime 1 Studio",
+      "name": "Xenomorph Egg",
+      "sourceIds": [
+        "series"
+      ],
+      "sku": null,
+      "provenance": "catalog lead",
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    }
+  ],
+  "review": "Public search excerpts retrieved in this turn; manufacturer claims recorded as claims, not independent authentication. No image inspection.",
+  "pending": [
+    "Hiya Toys individual SKU audit",
+    "Mondo individual SKU audit"
+  ],
+  "rights": "not_cleared"
+}
