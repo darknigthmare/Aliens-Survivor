@@ -1,0 +1,3170 @@
+{
+  "schema_version": 1,
+  "version": "v0.69",
+  "asOf": "2026-11-29",
+  "scope": "Item-level source matching with game-platform boundaries and a documented v68 erratum.",
+  "sources": {
+    "EXT_MAN": {
+      "url": "https://gamingalexandria.com/ps2/Aliens%20Versus%20Predator%20Extinction/Aliens%20Versus%20Predator%20Extinction%20-%20Manual.pdf",
+      "kind": "publisher_manual",
+      "scope": "Named units, text extracted; screenshot attempted but blocked by 36MB resource",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "EXT_REVIEW": {
+      "url": "https://www.avpcentral.com/aliens-vs-predator-extinction",
+      "kind": "secondary_film_game_archive",
+      "scope": "Named units K-Series Predalien Queen and images",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "EXT_CARRIER": {
+      "url": "https://www.avpcentral.com/images/xenomorph-dorsal-tubes/carrier-xenomorph.webp",
+      "kind": "cropped_game_screenshot",
+      "scope": "Alien upgrade screen, Carrier front approximate; not an orthographic",
+      "individualPixelsObserved": true,
+      "rights": "not_cleared"
+    },
+    "EXT_DISCM": {
+      "url": "https://www.avpcentral.com/images/predator-smart-disc/predator-disc-master.webp",
+      "kind": "cropped_game_screenshot",
+      "scope": "Disc Master forward view, held equipment; not rear",
+      "individualPixelsObserved": true,
+      "rights": "not_cleared"
+    },
+    "EXT_KSERIES": {
+      "url": "https://www.avpcentral.com/images/xenomorph-hybrids/k-series-xenomorph.webp",
+      "kind": "promotional_composition",
+      "scope": "K-series family in promotional composite, not in-game model turnaround",
+      "individualPixelsObserved": true,
+      "rights": "not_cleared"
+    },
+    "EXT_PQ": {
+      "url": "https://www.avpcentral.com/images/predaliens/predalien-queen.webp",
+      "kind": "cropped_game_screenshot",
+      "scope": "Creature angled in game-style scene, identity and scale need independent match",
+      "individualPixelsObserved": true,
+      "rights": "not_cleared"
+    },
+    "AVP10_GUIDE": {
+      "url": "https://www.avpgalaxy.net/games/aliens-vs-predator-2010/multiplayer-skins/",
+      "kind": "named_skin_guide",
+      "scope": "22 entries with named two in-game screenshots per entry; links/screens not individually validated",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "AVP10_VIDEO": {
+      "url": "https://www.youtube.com/watch?v=j1PTSeKUhGU",
+      "kind": "gameplay_skin_video",
+      "scope": "2010 multiplayer all skins and unlock order; no per-frame inspection",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "AVP10_FANDOM": {
+      "url": "https://avp.fandom.com/wiki/Aliens_vs._Predator_multiplayer_skins",
+      "kind": "secondary_roster",
+      "scope": "Second list; beware interdependent copying",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "AVP10_RANK": {
+      "url": "https://www.3djuegos.com/juegos/aliens-vs-predator/guias-y-trucos/desbloquea-skins-multijugador-y-todos-los-logros-100215-1803",
+      "kind": "independent_unlock_list",
+      "scope": "Stalker Predator rank 7 (guide AVPG lists 9), evidence conflict",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "FTE_OFF": {
+      "url": "https://www.aliensfireteamelite.com/en/community/pathogen-deep-dive-an-exhilarating-new-story/",
+      "kind": "studio_annotated_guide",
+      "scope": "Pathogen four enemies and four named DLC weapons",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "FTE_PATCH": {
+      "url": "https://www.aliensfireteamelite.com/en/releasenotes/",
+      "kind": "studio_update_notes",
+      "scope": "Names affected by DLC and patches",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "FTE_XBOX": {
+      "url": "https://news.xbox.com/en-us/2022/08/30/the-aliens-fireteam-elite-pathogen-expansion-is-available-now/amp/",
+      "kind": "developer_interview",
+      "scope": "Ashley Stegon art approach; asymmetry of Pathogen Queen",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "FTE_QUEEN": {
+      "url": "https://www.aliensfireteamelite.com/images/uploads/746bcc8d8ec4478b41ede93c4e7c2205.jpg",
+      "kind": "official_recon_image",
+      "scope": "Schematics, Queen front and close-up plate, not in-game turnaround",
+      "individualPixelsObserved": true,
+      "rights": "not_cleared"
+    },
+    "FTE_QUEEN_VFX": {
+      "url": "https://danaloud.artstation.com/projects/PePq33",
+      "kind": "artist_vfx_portfolio",
+      "scope": "Queen ground pound VFX, NoAI/rights inspect before any generation",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "FTE_WEAPON_PORT": {
+      "url": "https://bryanflynn.artstation.com/",
+      "kind": "studio_artist_portfolio",
+      "scope": "Several weapon concepts. Concepts != final game mesh.",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "CAP_DIR": {
+      "url": "https://www.spriters-resource.com/arcade/alienvspredator/",
+      "kind": "sprite_index",
+      "scope": "24 posted sets, incomplete coverage and rights not granted",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "CAP_CHRYS": {
+      "url": "https://www.spriters-resource.com/arcade/alienvspredator/asset/55354/",
+      "kind": "named_sprite_sheet",
+      "scope": "Chrysalis individual sheet: lateral 2D frames on blue background",
+      "individualPixelsObserved": true,
+      "rights": "not_cleared"
+    },
+    "CAP_RAZOR": {
+      "url": "https://www.spriters-resource.com/arcade/alienvspredator/asset/102110/",
+      "kind": "named_sprite_sheet",
+      "scope": "Razor Claws individual sheet, unreviewed full sheet",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "CAP_QUEEN": {
+      "url": "https://www.spriters-resource.com/arcade/alienvspredator/asset/102122/",
+      "kind": "named_sprite_sheet",
+      "scope": "Queen individual sheet, unreviewed full sheet",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "CAP_ALIEN": {
+      "url": "https://www.spriters-resource.com/arcade/alienvspredator/asset/21042/",
+      "kind": "named_sprite_sheet",
+      "scope": "Generic Alien sheet; not every xenomorph unit",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "CAP_CAST": {
+      "url": "https://avp.fandom.com/wiki/Alien_vs._Predator_%281994_arcade_game%29",
+      "kind": "secondary_roster",
+      "scope": "Arachnoid etc; fact of name != matching exact retail pixels",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "CAP_WALK": {
+      "url": "https://www.youtube.com/watch?v=NVyv_4CWA94",
+      "kind": "complete_gameplay_video",
+      "scope": "Timed boss encounters 3:14 Chrysalis, 8:00 Razor Claws, 10:17 Arachnoid, 29:42 Mad Predator",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "KON_DIR": {
+      "url": "https://www.spriters-resource.com/arcade/aliens/",
+      "kind": "sprite_index",
+      "scope": "Konami 1990 not Capcom 1994",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "KON_TYPE1": {
+      "url": "https://www.spriters-resource.com/arcade/aliens/asset/121367/",
+      "kind": "named_sprite_sheet",
+      "scope": "Xenomorph Type 1 sheet; type number is rippers label not biological caste",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "KON_TYPE3": {
+      "url": "https://www.spriters-resource.com/arcade/aliens/asset/121374/",
+      "kind": "named_sprite_sheet",
+      "scope": "Xenomorph Type 3 sheet; ensure game not type 1 variant",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "KON_TYPE8": {
+      "url": "https://www.spriters-resource.com/arcade/aliens/asset/121412/",
+      "kind": "named_sprite_sheet",
+      "scope": "Xenomorph Type 8, wings marked by tags; game-specific",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "KON_GAME": {
+      "url": "https://thekingofgrabs.com/2022/08/09/aliens-arcade/",
+      "kind": "captured_gameplay",
+      "scope": "Screenshot Ripley vs purple enemies with pipes; not specific type label",
+      "individualPixelsObserved": true,
+      "rights": "not_cleared"
+    },
+    "GEN_DIR": {
+      "url": "https://www.spriters-resource.com/sega_genesis/alien3/",
+      "kind": "sprite_index",
+      "scope": "8 listed sheets, Mega Drive/Genesis not SNES/GB",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "GEN_UP": {
+      "url": "https://www.spriters-resource.com/sega_genesis/alien3/asset/30172/",
+      "kind": "named_sprite_sheet",
+      "scope": "Xenomorph Upright",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "GEN_CROUCH": {
+      "url": "https://www.spriters-resource.com/sega_genesis/alien3/asset/30173/",
+      "kind": "named_sprite_sheet",
+      "scope": "Xenomorph Crouched",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "GEN_GUARD": {
+      "url": "https://www.spriters-resource.com/sega_genesis/alien3/asset/30174/",
+      "kind": "named_sprite_sheet",
+      "scope": "Xenomorph Guardian",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "SNES_ALIENS": {
+      "url": "https://www.spriters-resource.com/snes/alien3/asset/40934/",
+      "kind": "named_sprite_sheet",
+      "scope": "Aliens SNES sheet distinct platform",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "SNES_MOTHER": {
+      "url": "https://www.spriters-resource.com/snes/alien3/asset/40940/",
+      "kind": "named_sprite_sheet",
+      "scope": "Alien Mother SNES sprite sheet, not Alien 3 movie queen",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "GB_DIR": {
+      "url": "https://www.spriters-resource.com/game_boy_gbc/alien3/",
+      "kind": "sprite_index",
+      "scope": "Overhead GB game enemies unlike side-view Genesis",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "NES_XENO": {
+      "url": "https://www.spriters-resource.com/nes/aliensprototype/asset/80839/",
+      "kind": "named_prototype_sheet",
+      "scope": "Unreleased NES prototype sheet; not retail",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "NES_CHEST": {
+      "url": "https://www.spriters-resource.com/nes/aliensprototype/asset/91554/",
+      "kind": "named_prototype_sheet",
+      "scope": "Chestburster sprite from unreleased NES game",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "OLD1984": {
+      "url": "https://www.mobygames.com/game/30151/alien/releases/",
+      "kind": "release_archive",
+      "scope": "1984 Concept Software / Argus Press not Aliens 1986",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "ED86": {
+      "url": "https://www.computinghistory.org.uk/det/37365/Aliens/",
+      "kind": "museum_catalogue",
+      "scope": "1986 Electric Dreams UK Spectrum route, first-person combat",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "ED86_C64": {
+      "url": "https://www.c64-wiki.com/wiki/Aliens_%28Electric_Dreams_Software%29",
+      "kind": "game_history",
+      "scope": "1986 European version separate from Activision",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "ACT86": {
+      "url": "https://www.c64-wiki.com/wiki/Aliens_%28Activision%29",
+      "kind": "game_history",
+      "scope": "1986 US Activision six action scenes, UK 'US Version'",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "ACT86_MOBY": {
+      "url": "https://www.mobygames.com/game/10463/aliens-the-computer-game/",
+      "kind": "game_archive",
+      "scope": "Various mini-game sequences and differences",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "MSX87": {
+      "url": "https://strategywiki.org/wiki/Aliens",
+      "kind": "game_guide",
+      "scope": "Square MSX Japan 1987, original alien/snake enemies and gun upgrades",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "GBC01": {
+      "url": "https://www.mobygames.com/game/52553/aliens-thanatos-encounter/screenshots/gameboy-color/522098/",
+      "kind": "single_screenshot",
+      "scope": "160x144 image named Encounter with an Alien",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "GBC01_VIDEO": {
+      "url": "https://gamefaqs.gamespot.com/gbc/577831-aliens-thanatos-encounter/media",
+      "kind": "screenshot_listing",
+      "scope": "GBC media collection and videos",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "INF11": {
+      "url": "https://www.nintendo.com/fr-fr/Jeux/Nintendo-DS/Aliens-Infestation-270000.html",
+      "kind": "publisher_overview",
+      "scope": "20 marines, DS platform",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "INF11_SS": {
+      "url": "https://www.mobygames.com/game/53230/aliens-infestation/screenshots/",
+      "kind": "screenshots_index",
+      "scope": "DS original capture; no per-enemy orthos",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "ISO_JOE": {
+      "url": "https://www.artstation.com/artwork/zlvVD",
+      "kind": "creator_model_portfolio",
+      "scope": "Working Joe artist Jack Perry, published previous iterations",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "ISO_GAME": {
+      "url": "https://store.steampowered.com/app/214490/Alien_Isolation/",
+      "kind": "publisher_store",
+      "scope": "Retail visual context",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "ACM_MP": {
+      "url": "https://www.youtube.com/watch?v=NUjbIaymHPE",
+      "kind": "publisher_game_trailer",
+      "scope": "Alien Soldier Lurker Spitter classes, not specific cosmetic",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    },
+    "ACM_REG": {
+      "url": "https://github.com/darknigthmare/Aliens-Survivor/blob/main/data/franchise/references/acm-multiplayer-v40.json",
+      "kind": "existing_repo_registry",
+      "scope": "Old MP registry 97 rows, no automatic 1:1 certification",
+      "individualPixelsObserved": false,
+      "rights": "not_cleared"
+    }
+  },
+  "records": [
+    {
+      "id": "v69-avp10-001",
+      "gameCode": "AVP10",
+      "name": "Warrior",
+      "kind": "skin",
+      "parentV68Id": "v68-avp10-001",
+      "sourceIds": [
+        "AVP10_GUIDE",
+        "AVP10_VIDEO",
+        "AVP10_FANDOM"
+      ],
+      "independentHosts": 3,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Multiplayer Alien selectable skin; never create a new biological caste from cosmetic name. Two screenshots listed per skin on guide, angles and pixels not yet matched.",
+      "unlock": 0,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ],
+      "faction": "Alien"
+    },
+    {
+      "id": "v69-avp10-002",
+      "gameCode": "AVP10",
+      "name": "Warrior Dome",
+      "kind": "skin",
+      "parentV68Id": "v68-avp10-002",
+      "sourceIds": [
+        "AVP10_GUIDE",
+        "AVP10_VIDEO",
+        "AVP10_FANDOM"
+      ],
+      "independentHosts": 3,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Multiplayer Alien selectable skin; never create a new biological caste from cosmetic name. Two screenshots listed per skin on guide, angles and pixels not yet matched.",
+      "unlock": 4,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ],
+      "faction": "Alien"
+    },
+    {
+      "id": "v69-avp10-003",
+      "gameCode": "AVP10",
+      "name": "Warrior Ridged",
+      "kind": "skin",
+      "parentV68Id": "v68-avp10-003",
+      "sourceIds": [
+        "AVP10_GUIDE",
+        "AVP10_VIDEO",
+        "AVP10_FANDOM"
+      ],
+      "independentHosts": 3,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Multiplayer Alien selectable skin; never create a new biological caste from cosmetic name. Two screenshots listed per skin on guide, angles and pixels not yet matched.",
+      "unlock": 10,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ],
+      "faction": "Alien"
+    },
+    {
+      "id": "v69-avp10-004",
+      "gameCode": "AVP10",
+      "name": "Praetorian multiplayer",
+      "kind": "skin",
+      "parentV68Id": "v68-avp10-004",
+      "sourceIds": [
+        "AVP10_GUIDE",
+        "AVP10_VIDEO",
+        "AVP10_FANDOM"
+      ],
+      "independentHosts": 3,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Multiplayer Alien selectable skin; never create a new biological caste from cosmetic name. Two screenshots listed per skin on guide, angles and pixels not yet matched.",
+      "unlock": 19,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ],
+      "faction": "Alien"
+    },
+    {
+      "id": "v69-avp10-005",
+      "gameCode": "AVP10",
+      "name": "Nethead",
+      "kind": "skin",
+      "parentV68Id": "v68-avp10-005",
+      "sourceIds": [
+        "AVP10_GUIDE",
+        "AVP10_VIDEO",
+        "AVP10_FANDOM"
+      ],
+      "independentHosts": 3,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Multiplayer Alien selectable skin; never create a new biological caste from cosmetic name. Two screenshots listed per skin on guide, angles and pixels not yet matched.",
+      "unlock": 34,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ],
+      "faction": "Alien"
+    },
+    {
+      "id": "v69-avp10-006",
+      "gameCode": "AVP10",
+      "name": "Number 6",
+      "kind": "skin",
+      "parentV68Id": null,
+      "sourceIds": [
+        "AVP10_GUIDE",
+        "AVP10_VIDEO",
+        "AVP10_FANDOM"
+      ],
+      "independentHosts": 3,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Multiplayer Alien selectable skin; never create a new biological caste from cosmetic name. Two screenshots listed per skin on guide, angles and pixels not yet matched.",
+      "unlock": "preorder",
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ],
+      "faction": "Alien"
+    },
+    {
+      "id": "v69-avp10-007",
+      "gameCode": "AVP10",
+      "name": "Franco",
+      "kind": "skin",
+      "parentV68Id": null,
+      "sourceIds": [
+        "AVP10_GUIDE",
+        "AVP10_VIDEO",
+        "AVP10_FANDOM"
+      ],
+      "independentHosts": 3,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Multiplayer Marine selectable skin; never create a new biological caste from cosmetic name. Two screenshots listed per skin on guide, angles and pixels not yet matched.",
+      "unlock": 0,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ],
+      "faction": "Marine"
+    },
+    {
+      "id": "v69-avp10-008",
+      "gameCode": "AVP10",
+      "name": "Gibson",
+      "kind": "skin",
+      "parentV68Id": null,
+      "sourceIds": [
+        "AVP10_GUIDE",
+        "AVP10_VIDEO",
+        "AVP10_FANDOM"
+      ],
+      "independentHosts": 3,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Multiplayer Marine selectable skin; never create a new biological caste from cosmetic name. Two screenshots listed per skin on guide, angles and pixels not yet matched.",
+      "unlock": 2,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ],
+      "faction": "Marine"
+    },
+    {
+      "id": "v69-avp10-009",
+      "gameCode": "AVP10",
+      "name": "Connor",
+      "kind": "skin",
+      "parentV68Id": null,
+      "sourceIds": [
+        "AVP10_GUIDE",
+        "AVP10_VIDEO",
+        "AVP10_FANDOM"
+      ],
+      "independentHosts": 3,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Multiplayer Marine selectable skin; never create a new biological caste from cosmetic name. Two screenshots listed per skin on guide, angles and pixels not yet matched.",
+      "unlock": 5,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ],
+      "faction": "Marine"
+    },
+    {
+      "id": "v69-avp10-010",
+      "gameCode": "AVP10",
+      "name": "Moss",
+      "kind": "skin",
+      "parentV68Id": null,
+      "sourceIds": [
+        "AVP10_GUIDE",
+        "AVP10_VIDEO",
+        "AVP10_FANDOM"
+      ],
+      "independentHosts": 3,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Multiplayer Marine selectable skin; never create a new biological caste from cosmetic name. Two screenshots listed per skin on guide, angles and pixels not yet matched.",
+      "unlock": 13,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ],
+      "faction": "Marine"
+    },
+    {
+      "id": "v69-avp10-011",
+      "gameCode": "AVP10",
+      "name": "Johnson",
+      "kind": "skin",
+      "parentV68Id": null,
+      "sourceIds": [
+        "AVP10_GUIDE",
+        "AVP10_VIDEO",
+        "AVP10_FANDOM"
+      ],
+      "independentHosts": 3,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Multiplayer Marine selectable skin; never create a new biological caste from cosmetic name. Two screenshots listed per skin on guide, angles and pixels not yet matched.",
+      "unlock": 22,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ],
+      "faction": "Marine"
+    },
+    {
+      "id": "v69-avp10-012",
+      "gameCode": "AVP10",
+      "name": "Rookie",
+      "kind": "skin",
+      "parentV68Id": null,
+      "sourceIds": [
+        "AVP10_GUIDE",
+        "AVP10_VIDEO",
+        "AVP10_FANDOM"
+      ],
+      "independentHosts": 3,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Multiplayer Marine selectable skin; never create a new biological caste from cosmetic name. Two screenshots listed per skin on guide, angles and pixels not yet matched.",
+      "unlock": 28,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ],
+      "faction": "Marine"
+    },
+    {
+      "id": "v69-avp10-013",
+      "gameCode": "AVP10",
+      "name": "Van Zandt",
+      "kind": "skin",
+      "parentV68Id": null,
+      "sourceIds": [
+        "AVP10_GUIDE",
+        "AVP10_VIDEO",
+        "AVP10_FANDOM"
+      ],
+      "independentHosts": 3,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Multiplayer Marine selectable skin; never create a new biological caste from cosmetic name. Two screenshots listed per skin on guide, angles and pixels not yet matched.",
+      "unlock": 40,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ],
+      "faction": "Marine"
+    },
+    {
+      "id": "v69-avp10-014",
+      "gameCode": "AVP10",
+      "name": "Kaneko",
+      "kind": "skin",
+      "parentV68Id": null,
+      "sourceIds": [
+        "AVP10_GUIDE",
+        "AVP10_VIDEO",
+        "AVP10_FANDOM"
+      ],
+      "independentHosts": 3,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Multiplayer Marine selectable skin; never create a new biological caste from cosmetic name. Two screenshots listed per skin on guide, angles and pixels not yet matched.",
+      "unlock": "preorder",
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ],
+      "faction": "Marine"
+    },
+    {
+      "id": "v69-avp10-015",
+      "gameCode": "AVP10",
+      "name": "Dark",
+      "kind": "skin",
+      "parentV68Id": null,
+      "sourceIds": [
+        "AVP10_GUIDE",
+        "AVP10_VIDEO",
+        "AVP10_FANDOM"
+      ],
+      "independentHosts": 3,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Multiplayer Predator selectable skin; never create a new biological caste from cosmetic name. Two screenshots listed per skin on guide, angles and pixels not yet matched.",
+      "unlock": 0,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ],
+      "faction": "Predator"
+    },
+    {
+      "id": "v69-avp10-016",
+      "gameCode": "AVP10",
+      "name": "Claw",
+      "kind": "skin",
+      "parentV68Id": null,
+      "sourceIds": [
+        "AVP10_GUIDE",
+        "AVP10_VIDEO",
+        "AVP10_FANDOM"
+      ],
+      "independentHosts": 3,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Multiplayer Predator selectable skin; never create a new biological caste from cosmetic name. Two screenshots listed per skin on guide, angles and pixels not yet matched.",
+      "unlock": 3,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ],
+      "faction": "Predator"
+    },
+    {
+      "id": "v69-avp10-017",
+      "gameCode": "AVP10",
+      "name": "Stalker",
+      "kind": "skin",
+      "parentV68Id": null,
+      "sourceIds": [
+        "AVP10_GUIDE",
+        "AVP10_VIDEO",
+        "AVP10_FANDOM"
+      ],
+      "independentHosts": 3,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Multiplayer Predator selectable skin; never create a new biological caste from cosmetic name. Two screenshots listed per skin on guide, angles and pixels not yet matched.",
+      "unlock": "7_vs_9_disputed",
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ],
+      "faction": "Predator"
+    },
+    {
+      "id": "v69-avp10-018",
+      "gameCode": "AVP10",
+      "name": "Hunter",
+      "kind": "skin",
+      "parentV68Id": null,
+      "sourceIds": [
+        "AVP10_GUIDE",
+        "AVP10_VIDEO",
+        "AVP10_FANDOM"
+      ],
+      "independentHosts": 3,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Multiplayer Predator selectable skin; never create a new biological caste from cosmetic name. Two screenshots listed per skin on guide, angles and pixels not yet matched.",
+      "unlock": 16,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ],
+      "faction": "Predator"
+    },
+    {
+      "id": "v69-avp10-019",
+      "gameCode": "AVP10",
+      "name": "Wolf",
+      "kind": "skin",
+      "parentV68Id": null,
+      "sourceIds": [
+        "AVP10_GUIDE",
+        "AVP10_VIDEO",
+        "AVP10_FANDOM"
+      ],
+      "independentHosts": 3,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Multiplayer Predator selectable skin; never create a new biological caste from cosmetic name. Two screenshots listed per skin on guide, angles and pixels not yet matched.",
+      "unlock": 25,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ],
+      "faction": "Predator"
+    },
+    {
+      "id": "v69-avp10-020",
+      "gameCode": "AVP10",
+      "name": "Spartan",
+      "kind": "skin",
+      "parentV68Id": null,
+      "sourceIds": [
+        "AVP10_GUIDE",
+        "AVP10_VIDEO",
+        "AVP10_FANDOM"
+      ],
+      "independentHosts": 3,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Multiplayer Predator selectable skin; never create a new biological caste from cosmetic name. Two screenshots listed per skin on guide, angles and pixels not yet matched.",
+      "unlock": 31,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ],
+      "faction": "Predator"
+    },
+    {
+      "id": "v69-avp10-021",
+      "gameCode": "AVP10",
+      "name": "Lord",
+      "kind": "skin",
+      "parentV68Id": null,
+      "sourceIds": [
+        "AVP10_GUIDE",
+        "AVP10_VIDEO",
+        "AVP10_FANDOM"
+      ],
+      "independentHosts": 3,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Multiplayer Predator selectable skin; never create a new biological caste from cosmetic name. Two screenshots listed per skin on guide, angles and pixels not yet matched.",
+      "unlock": 37,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ],
+      "faction": "Predator"
+    },
+    {
+      "id": "v69-avp10-022",
+      "gameCode": "AVP10",
+      "name": "Alien",
+      "kind": "skin",
+      "parentV68Id": null,
+      "sourceIds": [
+        "AVP10_GUIDE",
+        "AVP10_VIDEO",
+        "AVP10_FANDOM"
+      ],
+      "independentHosts": 3,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Multiplayer Predator selectable skin; never create a new biological caste from cosmetic name. Two screenshots listed per skin on guide, angles and pixels not yet matched.",
+      "unlock": "preorder",
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ],
+      "faction": "Predator"
+    },
+    {
+      "id": "v69-ext03-001",
+      "gameCode": "EXT03",
+      "name": "Queen",
+      "kind": "creature",
+      "parentV68Id": "v68-ext03-001",
+      "sourceIds": [
+        "EXT_MAN",
+        "EXT_REVIEW"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "RTS production class, not Aliens 1986 model.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-ext03-002",
+      "gameCode": "EXT03",
+      "name": "Praetorian",
+      "kind": "creature",
+      "parentV68Id": "v68-ext03-002",
+      "sourceIds": [
+        "EXT_MAN",
+        "EXT_REVIEW"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Upgraded Praetorian can transform to Carrier or Ravager; keep unit transformation.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-ext03-003",
+      "gameCode": "EXT03",
+      "name": "Facehugger",
+      "kind": "creature",
+      "parentV68Id": "v68-ext03-003",
+      "sourceIds": [
+        "EXT_MAN",
+        "EXT_REVIEW"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Host impregnation, sometimes carried by Carrier.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-ext03-004",
+      "gameCode": "EXT03",
+      "name": "Drone",
+      "kind": "creature",
+      "parentV68Id": "v68-ext03-004",
+      "sourceIds": [
+        "EXT_MAN",
+        "EXT_REVIEW"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Hive node and host-capture unit; distinct RTS gameplay morph.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-ext03-005",
+      "gameCode": "EXT03",
+      "name": "Runner",
+      "kind": "creature",
+      "parentV68Id": "v68-ext03-006",
+      "sourceIds": [
+        "EXT_MAN",
+        "EXT_REVIEW"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Fast scout unit with spore attack upgrade.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-ext03-006",
+      "gameCode": "EXT03",
+      "name": "Warrior",
+      "kind": "creature",
+      "parentV68Id": "v68-ext03-005",
+      "sourceIds": [
+        "EXT_MAN",
+        "EXT_REVIEW"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Armor/acid upgrade belongs to RTS.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-ext03-007",
+      "gameCode": "EXT03",
+      "name": "Predalien",
+      "kind": "creature",
+      "parentV68Id": "v68-ext03-009",
+      "sourceIds": [
+        "EXT_MAN",
+        "EXT_REVIEW"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Normal unit vs genetically spliced Predalien Queen different.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-ext03-008",
+      "gameCode": "EXT03",
+      "name": "Carrier",
+      "kind": "creature",
+      "parentV68Id": "v68-ext03-007",
+      "sourceIds": [
+        "EXT_MAN",
+        "EXT_REVIEW",
+        "EXT_CARRIER"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Praetorian metamorphosis, facehugger carrier; upgrade menu screenshot observed.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-ext03-009",
+      "gameCode": "EXT03",
+      "name": "Ravager",
+      "kind": "creature",
+      "parentV68Id": "v68-ext03-008",
+      "sourceIds": [
+        "EXT_MAN",
+        "EXT_REVIEW"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Praetorian metamorphosis with blade limbs and rebuild state.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-ext03-010",
+      "gameCode": "EXT03",
+      "name": "K-Series strain",
+      "kind": "creature",
+      "parentV68Id": null,
+      "sourceIds": [
+        "EXT_REVIEW",
+        "EXT_KSERIES"
+      ],
+      "independentHosts": 1,
+      "sourcePrecision": "general_or_context",
+      "variantOrPlatformBoundary": "Gene-altered faction not common film caste; promotional visual not game model.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-ext03-011",
+      "gameCode": "EXT03",
+      "name": "K-Series Praetorian",
+      "kind": "creature",
+      "parentV68Id": null,
+      "sourceIds": [
+        "EXT_REVIEW",
+        "EXT_KSERIES"
+      ],
+      "independentHosts": 1,
+      "sourcePrecision": "general_or_context",
+      "variantOrPlatformBoundary": "Exact independent image per K-Series unit missing.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-ext03-012",
+      "gameCode": "EXT03",
+      "name": "K-Series Queen",
+      "kind": "boss",
+      "parentV68Id": null,
+      "sourceIds": [
+        "EXT_REVIEW",
+        "EXT_KSERIES"
+      ],
+      "independentHosts": 1,
+      "sourcePrecision": "general_or_context",
+      "variantOrPlatformBoundary": "Not the natural pure Queen; screen identity not independently matched.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-ext03-013",
+      "gameCode": "EXT03",
+      "name": "Predalien Queen",
+      "kind": "boss",
+      "parentV68Id": null,
+      "sourceIds": [
+        "EXT_REVIEW",
+        "EXT_PQ"
+      ],
+      "independentHosts": 1,
+      "sourcePrecision": "general_or_context",
+      "variantOrPlatformBoundary": "Spliced Queen separate from Predalien unit; visual oblique from image only.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-ext03-014",
+      "gameCode": "EXT03",
+      "name": "Brawler",
+      "kind": "character",
+      "parentV68Id": null,
+      "sourceIds": [
+        "EXT_MAN",
+        "EXT_REVIEW"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Predator class wristblades + Glory Strike upgrade.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ]
+    },
+    {
+      "id": "v69-ext03-015",
+      "gameCode": "EXT03",
+      "name": "Hunter",
+      "kind": "character",
+      "parentV68Id": null,
+      "sourceIds": [
+        "EXT_MAN",
+        "EXT_REVIEW"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Predator plasma hunter class; not AVP2010 Hunter skin.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ]
+    },
+    {
+      "id": "v69-ext03-016",
+      "gameCode": "EXT03",
+      "name": "Spear Master",
+      "kind": "character",
+      "parentV68Id": null,
+      "sourceIds": [
+        "EXT_MAN",
+        "EXT_REVIEW"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Spear parry and glowing dual staff upgrade.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ]
+    },
+    {
+      "id": "v69-ext03-017",
+      "gameCode": "EXT03",
+      "name": "Stalker",
+      "kind": "character",
+      "parentV68Id": null,
+      "sourceIds": [
+        "EXT_MAN",
+        "EXT_REVIEW"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Predator stealth unit, not AVP2010 Stalker skin.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ]
+    },
+    {
+      "id": "v69-ext03-018",
+      "gameCode": "EXT03",
+      "name": "Disc Master",
+      "kind": "character",
+      "parentV68Id": null,
+      "sourceIds": [
+        "EXT_MAN",
+        "EXT_DISCM",
+        "EXT_REVIEW"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Three discs upgraded to nine; separate disc projectile and return trajectory.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ]
+    },
+    {
+      "id": "v69-ext03-019",
+      "gameCode": "EXT03",
+      "name": "Vanguard",
+      "kind": "character",
+      "parentV68Id": null,
+      "sourceIds": [
+        "EXT_MAN",
+        "EXT_REVIEW"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Scythe and Killscreen projectile defense, manual named.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ]
+    },
+    {
+      "id": "v69-ext03-020",
+      "gameCode": "EXT03",
+      "name": "Hydra",
+      "kind": "character",
+      "parentV68Id": null,
+      "sourceIds": [
+        "EXT_MAN",
+        "EXT_REVIEW"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Guided missiles, multiwarhead upgrade.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ]
+    },
+    {
+      "id": "v69-ext03-021",
+      "gameCode": "EXT03",
+      "name": "Blazer",
+      "kind": "character",
+      "parentV68Id": null,
+      "sourceIds": [
+        "EXT_MAN",
+        "EXT_REVIEW"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Heavy fire weapon and dual blazer upgrade.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ]
+    },
+    {
+      "id": "v69-ext03-022",
+      "gameCode": "EXT03",
+      "name": "Predgun",
+      "kind": "gear",
+      "parentV68Id": null,
+      "sourceIds": [
+        "EXT_MAN",
+        "EXT_REVIEW"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Deployable heavy weapon, packed/unpacked states.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ]
+    },
+    {
+      "id": "v69-ext03-023",
+      "gameCode": "EXT03",
+      "name": "Shrine",
+      "kind": "gear",
+      "parentV68Id": null,
+      "sourceIds": [
+        "EXT_MAN",
+        "EXT_REVIEW"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Mobile faction upgrade structure; multi-target weapon.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ]
+    },
+    {
+      "id": "v69-fte21-001",
+      "gameCode": "FTE21",
+      "name": "Pathogen Runner",
+      "kind": "creature",
+      "parentV68Id": null,
+      "sourceIds": [
+        "FTE_OFF",
+        "FTE_PATCH"
+      ],
+      "independentHosts": 1,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Game mutation of Runner, NOT independent Pathogen Stalker.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-fte21-002",
+      "gameCode": "FTE21",
+      "name": "Pathogen Blight",
+      "kind": "creature",
+      "parentV68Id": "v68-fte21-014",
+      "sourceIds": [
+        "FTE_OFF",
+        "FTE_PATCH"
+      ],
+      "independentHosts": 1,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Corrosive globs destructible before arrival; area acid pools.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-fte21-003",
+      "gameCode": "FTE21",
+      "name": "Pathogen Brute",
+      "kind": "creature",
+      "parentV68Id": "v68-fte21-010",
+      "sourceIds": [
+        "FTE_OFF",
+        "FTE_XBOX"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Fist growths and ground shockwave, distinct effect entity.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-fte21-004",
+      "gameCode": "FTE21",
+      "name": "Pathogen Queen",
+      "kind": "boss",
+      "parentV68Id": null,
+      "sourceIds": [
+        "FTE_OFF",
+        "FTE_XBOX",
+        "FTE_QUEEN",
+        "FTE_QUEEN_VFX"
+      ],
+      "independentHosts": 3,
+      "sourcePrecision": "asset_page_or_image",
+      "variantOrPlatformBoundary": "Armor breakable with separate fragments, acid clusters and ground strike. Official recon is schematic.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-fte21-005",
+      "gameCode": "FTE21",
+      "name": "Stalker in Pathogen encounters",
+      "kind": "creature",
+      "parentV68Id": null,
+      "sourceIds": [
+        "FTE_OFF",
+        "FTE_PATCH"
+      ],
+      "independentHosts": 1,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Returning Stalker in Pathogen mission not independently mutated into a new 'Pathogen Stalker' caste.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-fte21-006",
+      "gameCode": "FTE21",
+      "name": "Poppers in Pathogen encounters",
+      "kind": "creature",
+      "parentV68Id": null,
+      "sourceIds": [
+        "FTE_OFF",
+        "FTE_PATCH"
+      ],
+      "independentHosts": 1,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Returning Poppers in the expansion, not four more confirmed mutant designs.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-fte21-007",
+      "gameCode": "FTE21",
+      "name": "Blight timed acid projectile",
+      "kind": "projectile",
+      "parentV68Id": null,
+      "sourceIds": [
+        "FTE_OFF",
+        "FTE_PATCH"
+      ],
+      "independentHosts": 1,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Separate acid bomb with hit, burst and persistent zone, projectile interceptible.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ]
+    },
+    {
+      "id": "v69-fte21-008",
+      "gameCode": "FTE21",
+      "name": "Queen acid cluster",
+      "kind": "projectile",
+      "parentV68Id": null,
+      "sourceIds": [
+        "FTE_OFF",
+        "FTE_XBOX"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Independent projectiles, distinct from armor shards.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ]
+    },
+    {
+      "id": "v69-fte21-009",
+      "gameCode": "FTE21",
+      "name": "Queen armor fragments",
+      "kind": "fx",
+      "parentV68Id": null,
+      "sourceIds": [
+        "FTE_OFF",
+        "FTE_QUEEN"
+      ],
+      "independentHosts": 1,
+      "sourcePrecision": "asset_page_or_image",
+      "variantOrPlatformBoundary": "Breakable detachable plate and enemy hitbox separate.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ]
+    },
+    {
+      "id": "v69-fte21-010",
+      "gameCode": "FTE21",
+      "name": "4C2 Astra",
+      "kind": "weapon",
+      "parentV68Id": null,
+      "sourceIds": [
+        "FTE_OFF",
+        "FTE_WEAPON_PORT"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Rifle firing repeated three-round bursts.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "weapon_body",
+        "muzzle_flash",
+        "projectile",
+        "reload",
+        "shell_if_visible",
+        "hand_mount"
+      ]
+    },
+    {
+      "id": "v69-fte21-011",
+      "gameCode": "FTE21",
+      "name": "2N1 Vajra",
+      "kind": "weapon",
+      "parentV68Id": null,
+      "sourceIds": [
+        "FTE_OFF",
+        "FTE_PATCH"
+      ],
+      "independentHosts": 1,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Heavy launcher rapid fire small-area grenades.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "weapon_body",
+        "muzzle_flash",
+        "projectile",
+        "reload",
+        "shell_if_visible",
+        "hand_mount"
+      ]
+    },
+    {
+      "id": "v69-fte21-012",
+      "gameCode": "FTE21",
+      "name": "6A Jaipur",
+      "kind": "weapon",
+      "parentV68Id": null,
+      "sourceIds": [
+        "FTE_OFF",
+        "FTE_PATCH"
+      ],
+      "independentHosts": 1,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "SMG sabot round fragments into four; 4 projectile visuals after split.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "weapon_body",
+        "muzzle_flash",
+        "projectile",
+        "reload",
+        "shell_if_visible",
+        "hand_mount"
+      ]
+    },
+    {
+      "id": "v69-fte21-013",
+      "gameCode": "FTE21",
+      "name": "8A7 Dambulla",
+      "kind": "weapon",
+      "parentV68Id": null,
+      "sourceIds": [
+        "FTE_OFF",
+        "FTE_PATCH"
+      ],
+      "independentHosts": 1,
+      "sourcePrecision": "named_manual_or_guide",
+      "variantOrPlatformBoundary": "Machine pistol, not a generic SMG skin.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "weapon_body",
+        "muzzle_flash",
+        "projectile",
+        "reload",
+        "shell_if_visible",
+        "hand_mount"
+      ]
+    },
+    {
+      "id": "v69-cap94-001",
+      "gameCode": "CAP94",
+      "name": "Chrysalis",
+      "kind": "boss",
+      "parentV68Id": null,
+      "sourceIds": [
+        "CAP_CHRYS",
+        "CAP_WALK",
+        "CAP_DIR"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "asset_page_or_image",
+      "variantOrPlatformBoundary": "Individual sprite sheet observed in search preview, game boss 03:14. Lateral poses, no orthographic rear.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-cap94-002",
+      "gameCode": "CAP94",
+      "name": "Razor Claws",
+      "kind": "boss",
+      "parentV68Id": null,
+      "sourceIds": [
+        "CAP_RAZOR",
+        "CAP_WALK",
+        "CAP_DIR"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "asset_page_or_image",
+      "variantOrPlatformBoundary": "Sheet indexed and boss at 08:00. Do not substitute NECA figure.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-cap94-003",
+      "gameCode": "CAP94",
+      "name": "Alien Queen",
+      "kind": "boss",
+      "parentV68Id": null,
+      "sourceIds": [
+        "CAP_QUEEN",
+        "CAP_WALK",
+        "CAP_DIR"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "asset_page_or_image",
+      "variantOrPlatformBoundary": "Sheet exists, game two boss encounters, different from film Queen sprite.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-cap94-004",
+      "gameCode": "CAP94",
+      "name": "Alien base sheet",
+      "kind": "creature",
+      "parentV68Id": null,
+      "sourceIds": [
+        "CAP_ALIEN",
+        "CAP_DIR"
+      ],
+      "independentHosts": 1,
+      "sourcePrecision": "asset_page_or_image",
+      "variantOrPlatformBoundary": "Generic Alien sheet cannot certify other named Xenos.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-cap94-005",
+      "gameCode": "CAP94",
+      "name": "Alien Defender",
+      "kind": "creature",
+      "parentV68Id": null,
+      "sourceIds": [
+        "CAP_DIR",
+        "CAP_CAST"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "general_or_context",
+      "variantOrPlatformBoundary": "Listed in sprite archive, exact individual sheet URL not traced.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-cap94-006",
+      "gameCode": "CAP94",
+      "name": "Alien Smasher",
+      "kind": "creature",
+      "parentV68Id": null,
+      "sourceIds": [
+        "CAP_DIR",
+        "CAP_CAST"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "general_or_context",
+      "variantOrPlatformBoundary": "Listed in sprite archive, exact individual sheet URL not traced.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-cap94-007",
+      "gameCode": "CAP94",
+      "name": "Alien Stalker",
+      "kind": "creature",
+      "parentV68Id": null,
+      "sourceIds": [
+        "CAP_DIR",
+        "CAP_CAST"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "general_or_context",
+      "variantOrPlatformBoundary": "Listed in sprite archive, not AvP Extinction Stalker.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-cap94-008",
+      "gameCode": "CAP94",
+      "name": "Royal Guard",
+      "kind": "creature",
+      "parentV68Id": "v68-cap94-009",
+      "sourceIds": [
+        "CAP_DIR",
+        "CAP_CAST"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "general_or_context",
+      "variantOrPlatformBoundary": "Listed in sprite archive, character vs boss unresolved.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-cap94-009",
+      "gameCode": "CAP94",
+      "name": "Arachnoid",
+      "kind": "boss",
+      "parentV68Id": null,
+      "sourceIds": [
+        "CAP_CAST",
+        "CAP_WALK"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "general_or_context",
+      "variantOrPlatformBoundary": "Boss at 10:17, no exact sprite sheet URL verified.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-cap94-010",
+      "gameCode": "CAP94",
+      "name": "Mad Predator",
+      "kind": "boss",
+      "parentV68Id": null,
+      "sourceIds": [
+        "CAP_DIR",
+        "CAP_WALK"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "general_or_context",
+      "variantOrPlatformBoundary": "Boss at 29:42; not a player skin.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-cap94-011",
+      "gameCode": "CAP94",
+      "name": "Power Loader",
+      "kind": "boss",
+      "parentV68Id": null,
+      "sourceIds": [
+        "CAP_DIR",
+        "CAP_WALK"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "general_or_context",
+      "variantOrPlatformBoundary": "Boss at 21:50, mechanical vehicle, not biological caste.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-cap94-012",
+      "gameCode": "CAP94",
+      "name": "Royal Facehugger",
+      "kind": "creature",
+      "parentV68Id": null,
+      "sourceIds": [
+        "CAP_CAST",
+        "CAP_DIR"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "general_or_context",
+      "variantOrPlatformBoundary": "Screen vs concept matching required.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-cap94-013",
+      "gameCode": "CAP94",
+      "name": "Predator Hunter",
+      "kind": "character",
+      "parentV68Id": "v68-cap94-003",
+      "sourceIds": [
+        "CAP_CAST",
+        "CAP_DIR"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "general_or_context",
+      "variantOrPlatformBoundary": "Playable character, independent of Predator Warrior sheet.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ]
+    },
+    {
+      "id": "v69-cap94-014",
+      "gameCode": "CAP94",
+      "name": "Corporal/Private/Sergeant",
+      "kind": "character",
+      "parentV68Id": null,
+      "sourceIds": [
+        "CAP_DIR",
+        "CAP_WALK"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "general_or_context",
+      "variantOrPlatformBoundary": "Game enemy ranks cannot be merged with actual Colonial Marines movie characters.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ]
+    },
+    {
+      "id": "v69-kon90-001",
+      "gameCode": "KON90",
+      "name": "Xenomorph Type 1 sheet",
+      "kind": "creature",
+      "parentV68Id": null,
+      "sourceIds": [
+        "KON_TYPE1",
+        "KON_DIR"
+      ],
+      "independentHosts": 1,
+      "sourcePrecision": "asset_page_or_image",
+      "variantOrPlatformBoundary": "Archiver numbering, not verified as canonical species.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-kon90-002",
+      "gameCode": "KON90",
+      "name": "Xenomorph Type 3 sheet",
+      "kind": "creature",
+      "parentV68Id": null,
+      "sourceIds": [
+        "KON_TYPE3",
+        "KON_DIR"
+      ],
+      "independentHosts": 1,
+      "sourcePrecision": "asset_page_or_image",
+      "variantOrPlatformBoundary": "Distinct named asset sheet, investigate game role.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-kon90-003",
+      "gameCode": "KON90",
+      "name": "Xenomorph Type 8 sheet",
+      "kind": "creature",
+      "parentV68Id": null,
+      "sourceIds": [
+        "KON_TYPE8",
+        "KON_DIR"
+      ],
+      "independentHosts": 1,
+      "sourcePrecision": "asset_page_or_image",
+      "variantOrPlatformBoundary": "Tagged with wings; game-variant silhouette, no film tie.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-kon90-004",
+      "gameCode": "KON90",
+      "name": "Ripley and purple Alien screenshot",
+      "kind": "character",
+      "parentV68Id": null,
+      "sourceIds": [
+        "KON_GAME",
+        "KON_DIR"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "general_or_context",
+      "variantOrPlatformBoundary": "Observed gameplay frame, not matched to numbered sheet.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ]
+    },
+    {
+      "id": "v69-gen92-001",
+      "gameCode": "GEN92",
+      "name": "Xenomorph (Upright)",
+      "kind": "creature",
+      "parentV68Id": null,
+      "sourceIds": [
+        "GEN_UP",
+        "GEN_DIR"
+      ],
+      "independentHosts": 1,
+      "sourcePrecision": "asset_page_or_image",
+      "variantOrPlatformBoundary": "Upright sprite sheet, cannot assume separate caste from crouching.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-gen92-002",
+      "gameCode": "GEN92",
+      "name": "Xenomorph (Crouched)",
+      "kind": "creature",
+      "parentV68Id": null,
+      "sourceIds": [
+        "GEN_CROUCH",
+        "GEN_DIR"
+      ],
+      "independentHosts": 1,
+      "sourcePrecision": "asset_page_or_image",
+      "variantOrPlatformBoundary": "Crouched animation or game unit, verify transformation before separating enemy IDs.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-gen92-003",
+      "gameCode": "GEN92",
+      "name": "Xenomorph Guardian",
+      "kind": "boss",
+      "parentV68Id": null,
+      "sourceIds": [
+        "GEN_GUARD",
+        "GEN_DIR"
+      ],
+      "independentHosts": 1,
+      "sourcePrecision": "asset_page_or_image",
+      "variantOrPlatformBoundary": "Guardian named sheet, game-specific design.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-gen92-004",
+      "gameCode": "GEN92",
+      "name": "Facehugger & Egg",
+      "kind": "creature",
+      "parentV68Id": null,
+      "sourceIds": [
+        "GEN_DIR",
+        "SNES_ALIENS"
+      ],
+      "independentHosts": 1,
+      "sourcePrecision": "asset_page_or_image",
+      "variantOrPlatformBoundary": "Genesis named entry; SNES page only for comparison, not Genesis asset proof.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-snes93-001",
+      "gameCode": "SNES93",
+      "name": "Aliens sheet",
+      "kind": "creature",
+      "parentV68Id": null,
+      "sourceIds": [
+        "SNES_ALIENS",
+        "GEN_DIR"
+      ],
+      "independentHosts": 1,
+      "sourcePrecision": "asset_page_or_image",
+      "variantOrPlatformBoundary": "SNES separate pixels; Genesis directory used only for contrast.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-snes93-002",
+      "gameCode": "SNES93",
+      "name": "Alien Mother",
+      "kind": "boss",
+      "parentV68Id": null,
+      "sourceIds": [
+        "SNES_MOTHER",
+        "SNES_ALIENS"
+      ],
+      "independentHosts": 1,
+      "sourcePrecision": "asset_page_or_image",
+      "variantOrPlatformBoundary": "SNES boss sheet named Alien Mother, not a film queen model.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-gb93-001",
+      "gameCode": "GB93",
+      "name": "Aliens GB overhead",
+      "kind": "creature",
+      "parentV68Id": null,
+      "sourceIds": [
+        "GB_DIR",
+        "GEN_DIR"
+      ],
+      "independentHosts": 1,
+      "sourcePrecision": "general_or_context",
+      "variantOrPlatformBoundary": "Game Boy overhead tiles, not Genesis side-view animation.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-gb93-002",
+      "gameCode": "GB93",
+      "name": "Ripley GB overhead",
+      "kind": "character",
+      "parentV68Id": null,
+      "sourceIds": [
+        "GB_DIR",
+        "GEN_DIR"
+      ],
+      "independentHosts": 1,
+      "sourcePrecision": "general_or_context",
+      "variantOrPlatformBoundary": "GB avatar separate from other ports.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ]
+    },
+    {
+      "id": "v69-nesprot-001",
+      "gameCode": "NESPROT",
+      "name": "Xenomorphs unreleased",
+      "kind": "creature",
+      "parentV68Id": null,
+      "sourceIds": [
+        "NES_XENO",
+        "KON_DIR"
+      ],
+      "independentHosts": 1,
+      "sourcePrecision": "asset_page_or_image",
+      "variantOrPlatformBoundary": "NES prototype is cancelled build, not retail release.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-nesprot-002",
+      "gameCode": "NESPROT",
+      "name": "Chestburster unreleased",
+      "kind": "creature",
+      "parentV68Id": null,
+      "sourceIds": [
+        "NES_CHEST",
+        "NES_XENO"
+      ],
+      "independentHosts": 1,
+      "sourcePrecision": "asset_page_or_image",
+      "variantOrPlatformBoundary": "NES prototype sprite, do not call final NES retail.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-retro84-001",
+      "gameCode": "RETRO84",
+      "name": "Alien 1984 crew survival",
+      "kind": "mode",
+      "parentV68Id": null,
+      "sourceIds": [
+        "OLD1984",
+        "ED86"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "general_or_context",
+      "variantOrPlatformBoundary": "Argus Press 1984; not 1986 game, castes not demonstrated by this listing.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ]
+    },
+    {
+      "id": "v69-ed86-001",
+      "gameCode": "ED86",
+      "name": "Electric Dreams corridor Alien",
+      "kind": "creature",
+      "parentV68Id": null,
+      "sourceIds": [
+        "ED86",
+        "ED86_C64"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "general_or_context",
+      "variantOrPlatformBoundary": "Separate 1986 UK game; six personnel and motion sensor gameplay.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-ed86-002",
+      "gameCode": "ED86",
+      "name": "Electric Dreams tracker/weapons",
+      "kind": "gear",
+      "parentV68Id": null,
+      "sourceIds": [
+        "ED86",
+        "ED86_C64"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "general_or_context",
+      "variantOrPlatformBoundary": "Weapon representation needs authentic gameplay screenshot, no HD asset.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ]
+    },
+    {
+      "id": "v69-act86-001",
+      "gameCode": "ACT86",
+      "name": "Activision Aliens 1986 minigame Xenos",
+      "kind": "creature",
+      "parentV68Id": null,
+      "sourceIds": [
+        "ACT86",
+        "ACT86_MOBY"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "general_or_context",
+      "variantOrPlatformBoundary": "US version has 6 separate action sequences; not Electric Dreams sprites.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-act86-002",
+      "gameCode": "ACT86",
+      "name": "Activision Aliens 1986 scene weapons",
+      "kind": "weapon",
+      "parentV68Id": null,
+      "sourceIds": [
+        "ACT86",
+        "ACT86_MOBY"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "general_or_context",
+      "variantOrPlatformBoundary": "Mixed mechanics, each scene must be checked for individual weapon art.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "weapon_body",
+        "muzzle_flash",
+        "projectile",
+        "reload",
+        "shell_if_visible",
+        "hand_mount"
+      ]
+    },
+    {
+      "id": "v69-msx87-001",
+      "gameCode": "MSX87",
+      "name": "Square MSX Ripley and gun upgrades",
+      "kind": "weapon",
+      "parentV68Id": null,
+      "sourceIds": [
+        "MSX87",
+        "ED86_C64"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "general_or_context",
+      "variantOrPlatformBoundary": "Square MSX is unrelated to Electric Dreams; second source comparison only.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "weapon_body",
+        "muzzle_flash",
+        "projectile",
+        "reload",
+        "shell_if_visible",
+        "hand_mount"
+      ]
+    },
+    {
+      "id": "v69-msx87-002",
+      "gameCode": "MSX87",
+      "name": "Square MSX Alien and snake foes",
+      "kind": "creature",
+      "parentV68Id": null,
+      "sourceIds": [
+        "MSX87",
+        "OLD1984"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "general_or_context",
+      "variantOrPlatformBoundary": "Snake is unique game enemy, not an official Xenomorph caste.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-gbc01-001",
+      "gameCode": "GBC01",
+      "name": "Thanatos Encounter Alien encounter",
+      "kind": "creature",
+      "parentV68Id": null,
+      "sourceIds": [
+        "GBC01",
+        "GBC01_VIDEO"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "general_or_context",
+      "variantOrPlatformBoundary": "160x144 screenshot plus GBC footage, check attack sprites.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-gbc01-002",
+      "gameCode": "GBC01",
+      "name": "Thanatos Encounter marine arsenal",
+      "kind": "weapon",
+      "parentV68Id": null,
+      "sourceIds": [
+        "GBC01_VIDEO",
+        "GBC01"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "general_or_context",
+      "variantOrPlatformBoundary": "GBC top-down not DS Infestation.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "weapon_body",
+        "muzzle_flash",
+        "projectile",
+        "reload",
+        "shell_if_visible",
+        "hand_mount"
+      ]
+    },
+    {
+      "id": "v69-inf11-001",
+      "gameCode": "INF11",
+      "name": "Infestation DS facehugger",
+      "kind": "creature",
+      "parentV68Id": null,
+      "sourceIds": [
+        "INF11",
+        "INF11_SS"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "general_or_context",
+      "variantOrPlatformBoundary": "No exact sprite sheet located; avoid claiming 1:1.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms_legs",
+        "attack",
+        "hurt_death",
+        "emitted_projectile_if_any"
+      ]
+    },
+    {
+      "id": "v69-iso14-001",
+      "gameCode": "ISO14",
+      "name": "Working Joe production model",
+      "kind": "character",
+      "parentV68Id": null,
+      "sourceIds": [
+        "ISO_JOE",
+        "ISO_GAME"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "general_or_context",
+      "variantOrPlatformBoundary": "Artist-made 3D model with prior iterations; retail final design vs study comparison.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ]
+    },
+    {
+      "id": "v69-acm13-001",
+      "gameCode": "ACM13",
+      "name": "Lurker and Spitter MP cosmetics",
+      "kind": "skin",
+      "parentV68Id": null,
+      "sourceIds": [
+        "ACM_MP",
+        "ACM_REG"
+      ],
+      "independentHosts": 2,
+      "sourcePrecision": "general_or_context",
+      "variantOrPlatformBoundary": "Class skins without exact screenshot proof; not automatic new castes.",
+      "unlock": null,
+      "verifiedViews": [],
+      "visualEvidenceStatus": "identified_source_not_asset_approved",
+      "rights": "not_cleared",
+      "productionAllowed": false,
+      "atomicNeeds": [
+        "body",
+        "mask_or_head_if_applicable",
+        "accessories",
+        "idle_walk_attack"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "id": "EXT_CARRIER",
+      "gameCode": "EXT03",
+      "target": "Carrier",
+      "observation": "Visible upgrade menu with selected Carrier option and frontal-ish creature render; rear and side unknown.",
+      "angle": "menu_front_oblique",
+      "inspectedOn": "2026-11-29",
+      "rights": "not_cleared",
+      "productionApproved": false
+    },
+    {
+      "id": "EXT_DISCM",
+      "gameCode": "EXT03",
+      "target": "Disc Master",
+      "observation": "Single forward render of armored Predator wielding a disk, with cranial trophies; back missing.",
+      "angle": "front_standing",
+      "inspectedOn": "2026-11-29",
+      "rights": "not_cleared",
+      "productionApproved": false
+    },
+    {
+      "id": "EXT_KSERIES",
+      "gameCode": "EXT03",
+      "target": "K-Series strain",
+      "observation": "Promotional composite of pale green and black Xenos, not source for an individual game's topology.",
+      "angle": "group_composite",
+      "inspectedOn": "2026-11-29",
+      "rights": "not_cleared",
+      "productionApproved": false
+    },
+    {
+      "id": "EXT_PQ",
+      "gameCode": "EXT03",
+      "target": "Predalien Queen",
+      "observation": "Game-like view of long-limbed alien, behind/oblique composition; identity still needs second-source match.",
+      "angle": "oblique_gameplay",
+      "inspectedOn": "2026-11-29",
+      "rights": "not_cleared",
+      "productionApproved": false
+    },
+    {
+      "id": "FTE_QUEEN",
+      "gameCode": "FTE21",
+      "target": "Pathogen Queen",
+      "observation": "Developer's recon holographic schematic with forward stance, shell detail, tail and small notes; not 360 geometry.",
+      "angle": "concept_frontal_schematic",
+      "inspectedOn": "2026-11-29",
+      "rights": "not_cleared",
+      "productionApproved": false
+    },
+    {
+      "id": "CAP_CHRYS",
+      "gameCode": "CAP94",
+      "target": "Chrysalis",
+      "observation": "Sheet preview of small crawling creature in lateral movement/roll/attack frames on bright blue BG; no orthographic back.",
+      "angle": "2d_sheet_lateral_frames",
+      "inspectedOn": "2026-11-29",
+      "rights": "not_cleared",
+      "productionApproved": false
+    },
+    {
+      "id": "KON_GAME",
+      "gameCode": "KON90",
+      "target": "Ripley and purple Alien screenshot",
+      "observation": "Arcade screenshot with crouched armed human and purple enemies in corridor; not evidence for any named 'Type' identity.",
+      "angle": "gameplay_side_frame",
+      "inspectedOn": "2026-11-29",
+      "rights": "not_cleared",
+      "productionApproved": false
+    }
+  ],
+  "review": {
+    "items": 98,
+    "sourcePages": 51,
+    "itemPages": 15,
+    "imageObservations": 7,
+    "linkedPriorV68": 18,
+    "newGameBranches": [
+      "GEN92",
+      "SNES93",
+      "GB93",
+      "NESPROT",
+      "RETRO84",
+      "ED86",
+      "ACT86",
+      "MSX87",
+      "GBC01"
+    ],
+    "perGame": {
+      "AVP10": 22,
+      "EXT03": 23,
+      "FTE21": 13,
+      "CAP94": 14,
+      "KON90": 4,
+      "GEN92": 4,
+      "SNES93": 2,
+      "GB93": 2,
+      "NESPROT": 2,
+      "RETRO84": 1,
+      "ED86": 2,
+      "ACT86": 2,
+      "MSX87": 2,
+      "GBC01": 2,
+      "INF11": 1,
+      "ISO14": 1,
+      "ACM13": 1
+    },
+    "rightsCleared": 0,
+    "verifiedViews": 0,
+    "finalSprites": 0,
+    "certifiedTurnarounds": 0
+  },
+  "corrections": [
+    {
+      "targetId": "v68-fte21-011",
+      "previousName": "Pathogen Stalker",
+      "newName": "Stalker (encountered in Pathogen; mutation unconfirmed)",
+      "reason": "Official interview lists Stalkers participating in the expansion, but does not establish a mutated Pathogen Stalker class."
+    },
+    {
+      "targetId": "v68-avp10-008",
+      "previousName": null,
+      "newName": null,
+      "reason": "Do not assign the AVP 2010 Stalker unlock rank from a single secondary source: AVPG lists rank 9, other guides/video lists rank 7.",
+      "status": "disputed_rank_7_vs_9"
+    },
+    {
+      "targetId": null,
+      "reason": "AVP 2010 Praetorian multiplayer cosmetic is scaled to ordinary playable Alien; distinct from campaign Praetorian size."
+    },
+    {
+      "targetId": null,
+      "reason": "Extinction Predator Vanguard class with Killscreen generator and K-Series/Predalien Queen missed from v68 targets."
+    }
+  ],
+  "policies": {
+    "noGamesAsFilm": true,
+    "noSkinsAsSpecies": true,
+    "secondaryRankConflictsNotSilentlyResolved": true,
+    "noImagesDownloadedOrStored": true,
+    "nonApprovedReferenceArtistsNoAI": true,
+    "retailVsPrototypeVsPort": true
+  }
+}
