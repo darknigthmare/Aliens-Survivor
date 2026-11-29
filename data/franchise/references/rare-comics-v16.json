@@ -1,0 +1,664 @@
+{
+  "sources": [
+    {
+      "id": "guide",
+      "url": "https://www.avpgalaxy.net/literature/aliens-comics/",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "jockey",
+      "url": "https://alienseries.wordpress.com/2015/02/11/comic-jockey-warfaring-terraforming/",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "apocalypse",
+      "url": "https://aliens30anni.wordpress.com/2017/08/17/1999-01-aliens-apocalisse/",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "book",
+      "url": "https://books.google.com/books/about/Aliens_Apocalypse_the_Destroying_Angels.html?id=ibyFRQAACAAJ",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "publisher",
+      "url": "https://prhcomics.com/wp-content/uploads/2021/08/September_PREVIEWS2020015_FINAL.pdf",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "novels",
+      "url": "https://en.wikipedia.org/wiki/List_of_Alien_%28franchise%29_novels",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "index",
+      "url": "https://www.avpcentral.com/alien-comics",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    }
+  ],
+  "records": [
+    {
+      "id": "v16-1",
+      "work": "Apocalypse",
+      "name": "Alecto Throop",
+      "sourceIds": [
+        "guide",
+        "apocalypse"
+      ],
+      "kind": "character",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v16-2",
+      "work": "Apocalypse",
+      "name": "Dr Keitel",
+      "sourceIds": [
+        "guide",
+        "apocalypse"
+      ],
+      "kind": "character",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v16-3",
+      "work": "Apocalypse",
+      "name": "Living Space Jockey",
+      "sourceIds": [
+        "jockey",
+        "apocalypse"
+      ],
+      "kind": "distinct_state",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v16-4",
+      "work": "Apocalypse",
+      "name": "Dead Space Jockey",
+      "sourceIds": [
+        "jockey",
+        "apocalypse"
+      ],
+      "kind": "distinct_state",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v16-5",
+      "work": "Apocalypse",
+      "name": "Derelict",
+      "sourceIds": [
+        "jockey",
+        "apocalypse",
+        "publisher"
+      ],
+      "kind": "environment_or_prop",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v16-6",
+      "work": "Apocalypse",
+      "name": "Ancient necropolis",
+      "sourceIds": [
+        "jockey",
+        "apocalypse",
+        "publisher"
+      ],
+      "kind": "environment_or_prop",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v16-7",
+      "work": "Apocalypse",
+      "name": "Rhodes vaccine",
+      "sourceIds": [
+        "jockey",
+        "apocalypse",
+        "publisher"
+      ],
+      "kind": "environment_or_prop",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v16-8",
+      "work": "Labyrinth",
+      "name": "Paul Church",
+      "sourceIds": [
+        "guide",
+        "novels"
+      ],
+      "kind": "identity_or_family",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v16-9",
+      "work": "Labyrinth",
+      "name": "Tony Crespi",
+      "sourceIds": [
+        "guide",
+        "novels"
+      ],
+      "kind": "identity_or_family",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v16-10",
+      "work": "Labyrinth",
+      "name": "Innominata",
+      "sourceIds": [
+        "guide",
+        "novels"
+      ],
+      "kind": "identity_or_family",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v16-11",
+      "work": "Labyrinth",
+      "name": "Human Alien experimental subjects",
+      "sourceIds": [
+        "guide",
+        "novels"
+      ],
+      "kind": "identity_or_family",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v16-12",
+      "work": "Purge",
+      "name": "Eloise",
+      "sourceIds": [
+        "guide",
+        "index"
+      ],
+      "kind": "identity_or_family",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v16-13",
+      "work": "Purge",
+      "name": "Captive Queen",
+      "sourceIds": [
+        "guide",
+        "index"
+      ],
+      "kind": "identity_or_family",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v16-14",
+      "work": "Purge",
+      "name": "Lichtner",
+      "sourceIds": [
+        "guide",
+        "index"
+      ],
+      "kind": "identity_or_family",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v16-15",
+      "work": "Purge",
+      "name": "Gautier",
+      "sourceIds": [
+        "guide",
+        "index"
+      ],
+      "kind": "identity_or_family",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v16-16",
+      "work": "Purge",
+      "name": "Adullam",
+      "sourceIds": [
+        "guide",
+        "index"
+      ],
+      "kind": "identity_or_family",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v16-17",
+      "work": "Purge",
+      "name": "Sybaris 503",
+      "sourceIds": [
+        "guide",
+        "index"
+      ],
+      "kind": "identity_or_family",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v16-18",
+      "work": "Purge",
+      "name": "Infected hosts",
+      "sourceIds": [
+        "guide",
+        "index"
+      ],
+      "kind": "identity_or_family",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v16-19",
+      "work": "Elder Gods",
+      "name": "Father Lumley",
+      "sourceIds": [
+        "guide",
+        "index"
+      ],
+      "kind": "identity_or_environment",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v16-20",
+      "work": "Elder Gods",
+      "name": "Mira Ceti 4",
+      "sourceIds": [
+        "guide",
+        "index"
+      ],
+      "kind": "identity_or_environment",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v16-21",
+      "work": "Elder Gods",
+      "name": "Buried alien structure",
+      "sourceIds": [
+        "guide",
+        "index"
+      ],
+      "kind": "identity_or_environment",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v16-22",
+      "work": "Elder Gods",
+      "name": "Preserved eggs",
+      "sourceIds": [
+        "guide",
+        "index"
+      ],
+      "kind": "identity_or_environment",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v16-23",
+      "work": "Wraith",
+      "name": "Tirgu-Mires",
+      "sourceIds": [
+        "jockey",
+        "guide"
+      ],
+      "kind": "environment_or_prop",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v16-24",
+      "work": "Wraith",
+      "name": "Buried derelict",
+      "sourceIds": [
+        "jockey",
+        "guide"
+      ],
+      "kind": "environment_or_prop",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v16-25",
+      "work": "Wraith",
+      "name": "Space Jockey corpse",
+      "sourceIds": [
+        "jockey",
+        "guide"
+      ],
+      "kind": "environment_or_prop",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v16-26",
+      "work": "Alchemy",
+      "name": "Toch",
+      "sourceIds": [
+        "guide",
+        "publisher"
+      ],
+      "kind": "identity_or_environment",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v16-27",
+      "work": "Alchemy",
+      "name": "Crashed transport",
+      "sourceIds": [
+        "guide",
+        "publisher"
+      ],
+      "kind": "identity_or_environment",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v16-28",
+      "work": "Aliens Rogue novel",
+      "name": "Ernst Kleist",
+      "sourceIds": [
+        "novels"
+      ],
+      "kind": "novel_adaptation_not_visual",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v16-29",
+      "work": "Aliens Rogue novel",
+      "name": "Joyce Palmer",
+      "sourceIds": [
+        "novels"
+      ],
+      "kind": "novel_adaptation_not_visual",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v16-30",
+      "work": "Aliens Rogue novel",
+      "name": "Rogue",
+      "sourceIds": [
+        "novels"
+      ],
+      "kind": "novel_adaptation_not_visual",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v16-31",
+      "work": "Aliens Rogue novel",
+      "name": "Charon",
+      "sourceIds": [
+        "novels"
+      ],
+      "kind": "novel_adaptation_not_visual",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    }
+  ],
+  "issues": [
+    {
+      "title": "Apocalypse",
+      "number": 1,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "publisher",
+        "guide"
+      ]
+    },
+    {
+      "title": "Apocalypse",
+      "number": 2,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "publisher",
+        "guide"
+      ]
+    },
+    {
+      "title": "Apocalypse",
+      "number": 3,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "publisher",
+        "guide"
+      ]
+    },
+    {
+      "title": "Apocalypse",
+      "number": 4,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "publisher",
+        "guide"
+      ]
+    },
+    {
+      "title": "Purge",
+      "number": 1,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "publisher",
+        "guide"
+      ]
+    },
+    {
+      "title": "Alchemy",
+      "number": 1,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "publisher",
+        "guide"
+      ]
+    },
+    {
+      "title": "Alchemy",
+      "number": 2,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "publisher",
+        "guide"
+      ]
+    },
+    {
+      "title": "Alchemy",
+      "number": 3,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "publisher",
+        "guide"
+      ]
+    },
+    {
+      "title": "Kidnapped",
+      "number": 1,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "publisher",
+        "guide"
+      ]
+    },
+    {
+      "title": "Kidnapped",
+      "number": 2,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "publisher",
+        "guide"
+      ]
+    },
+    {
+      "title": "Kidnapped",
+      "number": 3,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "publisher",
+        "guide"
+      ]
+    },
+    {
+      "title": "Survival",
+      "number": 1,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "publisher",
+        "guide"
+      ]
+    },
+    {
+      "title": "Survival",
+      "number": 2,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "publisher",
+        "guide"
+      ]
+    },
+    {
+      "title": "Survival",
+      "number": 3,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "publisher",
+        "guide"
+      ]
+    },
+    {
+      "title": "Xenogenesis",
+      "number": 1,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "publisher",
+        "guide"
+      ]
+    },
+    {
+      "title": "Xenogenesis",
+      "number": 2,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "publisher",
+        "guide"
+      ]
+    },
+    {
+      "title": "Xenogenesis",
+      "number": 3,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "publisher",
+        "guide"
+      ]
+    },
+    {
+      "title": "Xenogenesis",
+      "number": 4,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "publisher",
+        "guide"
+      ]
+    },
+    {
+      "title": "Berserker",
+      "number": 1,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "publisher",
+        "guide"
+      ]
+    },
+    {
+      "title": "Berserker",
+      "number": 2,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "publisher",
+        "guide"
+      ]
+    },
+    {
+      "title": "Berserker",
+      "number": 3,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "publisher",
+        "guide"
+      ]
+    },
+    {
+      "title": "Berserker",
+      "number": 4,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "publisher",
+        "guide"
+      ]
+    },
+    {
+      "title": "Havoc",
+      "number": 1,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "publisher",
+        "guide"
+      ]
+    },
+    {
+      "title": "Havoc",
+      "number": 2,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "publisher",
+        "guide"
+      ]
+    },
+    {
+      "title": "Wraith",
+      "number": 1,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "publisher",
+        "guide"
+      ]
+    },
+    {
+      "title": "Stalker",
+      "number": 1,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "publisher",
+        "guide"
+      ]
+    },
+    {
+      "title": "Glass Corridor",
+      "number": 1,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "publisher",
+        "guide"
+      ]
+    }
+  ]
+}
