@@ -127,3 +127,7 @@ Tous les éléments de contenu de la bible sont **PLANIFIÉS**, sauf preuve expl
 ## v0.67 — Castes, armes et références cinéma manquantes
 
 [Chapitre 97](docs/bible/97_CASTES_ARMES_REFERENCES.md) : 60 dossiers créatures/armes/props cinéma revus, 52 enrichis par sources ciblées, 8 encore sans nouvelles sources spécifiques ; 34 dossiers d'armes/variantes supplémentaires et 367 lignes héritées inventoriées sans certification. [Registre](data/franchise/references/caste-weapon-multiref-v67.json) et file priorisée générée en CI. Aucune image ni sprite final 1:1, aucune source ou droit de diffusion implicitement approuvé.
+
+## v0.68 — Jeux vidéo : castes, skins, armes et variantes
+
+[Chapitre 98](docs/bible/98_GAMES_CASTES_WEAPONS_MULTIREF.md) : 17 jeux/éditions et 228 fiches de recherche, [registre](data/franchise/references/games-castes-weapons-multiref-v68.json), file CSV/JSON dans la CI. Aucun sprite ou angle visuel 1:1 certifié, les classes MP, les skins et les contenus coupés demeurent distincts.
