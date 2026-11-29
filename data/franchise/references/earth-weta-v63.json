@@ -1,0 +1,807 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "weta": "https://www.wetaworkshop.com/projects/alien-earth",
+    "fx": "https://www.fxnetworks.com/shows/alien-earth/characters",
+    "flanagan": "https://vflanagan.artstation.com/projects/Aoq4Ee",
+    "walker": "https://adamwalker.artstation.com/projects/GvyZWW",
+    "orchid": "https://www.linkedin.com/posts/weta-workshop-ltd_wetaworkshop-alien-alienearthfx-activity-7402195640723628032-H8at",
+    "life": "https://weylanduplink.com/news/baby-adolescent-adult-xenomorph-designs-from-alien-earth-shared-weta-workshop",
+    "gallery": "https://www.avpgalaxy.net/tv/alien-earth/gallery/concept-art/",
+    "vehicles": "https://www.avpgalaxy.net/2025/08/21/new-alien-earth-concept-art-storyboards-and-design-plans/"
+  },
+  "records": [
+    {
+      "id": "v63-earth-001",
+      "work": "Alien Earth",
+      "kind": "production_art",
+      "name": "Xenomorph adult — head study",
+      "sourceIds": [
+        "weta"
+      ],
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "observedViews": [
+        {
+          "url": "https://www.wetaworkshop.com/web/image/132235-49741a24/557_MO_Xenomorph_Suit_TonalPass_B_01_LH%2CWW.webp",
+          "angle": "close side view",
+          "observations": "Glossy dark smooth dome, ribbed cheek, teeth, extended inner jaw and saliva.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "note": "Production reference; exact on-screen correspondence and cut status not inferred."
+    },
+    {
+      "id": "v63-earth-002",
+      "work": "Alien Earth",
+      "kind": "production_art",
+      "name": "Xenomorph adult — crouched pose",
+      "sourceIds": [
+        "weta"
+      ],
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "observedViews": [
+        {
+          "url": "https://www.wetaworkshop.com/web/image/132214-1000a8ea/4%20-%20MR%20O%20FX%20SELECTS_2.webp",
+          "angle": "full body oblique",
+          "observations": "Crouched dark body, bent knees, long fingers, raised segmented tail; dark lighting obscures details.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "note": "Production reference; exact on-screen correspondence and cut status not inferred."
+    },
+    {
+      "id": "v63-earth-003",
+      "work": "Alien Earth",
+      "kind": "production_art",
+      "name": "Xenomorph adult — torso study",
+      "sourceIds": [
+        "weta"
+      ],
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "observedViews": [
+        {
+          "url": "https://www.wetaworkshop.com/web/image/132233-5b5e1c88/559_MO_Xenomorph_Suit_TonalPass_D_01_LH%2CWW.webp",
+          "angle": "torso close-up",
+          "observations": "Paired rounded plates, central fibrous texture, ribbed arm, tail visible in background.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "note": "Production reference; exact on-screen correspondence and cut status not inferred."
+    },
+    {
+      "id": "v63-earth-004",
+      "work": "Alien Earth",
+      "kind": "production_art",
+      "name": "Tick — nymph",
+      "sourceIds": [
+        "weta"
+      ],
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "observedViews": [
+        {
+          "url": "https://www.wetaworkshop.com/web/image/132218-6f9da3c1/697_MO_TICK_TickLifeCycle_Nymph_01_VF%2CWW.webp",
+          "angle": "multi-view sheet",
+          "observations": "Two side/oblique views and dorsal view, tapered translucent abdomen and short legs, label NYMPH.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "note": "Production reference; exact on-screen correspondence and cut status not inferred."
+    },
+    {
+      "id": "v63-earth-005",
+      "work": "Alien Earth",
+      "kind": "production_art",
+      "name": "Tick — life cycle sheet",
+      "sourceIds": [
+        "weta"
+      ],
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "observedViews": [
+        {
+          "url": "https://www.wetaworkshop.com/web/image/132221-65406052/695_MO_TICK_TickLifeCycle_01_VF%2CWW.webp",
+          "angle": "dorsal life-cycle chart",
+          "observations": "Five labeled stages EGGS, TADPOLE, NYMPH, BABY, ADULT; appendages develop and abdomen enlarges.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "note": "Production reference; exact on-screen correspondence and cut status not inferred."
+    },
+    {
+      "id": "v63-earth-006",
+      "work": "Alien Earth",
+      "kind": "production_art",
+      "name": "Fly — development sheet",
+      "sourceIds": [
+        "weta"
+      ],
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "observedViews": [
+        {
+          "url": "https://www.wetaworkshop.com/web/image/132216-4199ee07/692_MO_FLY_EGGS_LARVAE_VF.webp",
+          "angle": "five dorsal forms",
+          "observations": "Five progressively larger segmented forms from pale ovoid to dark elongated body; individual stage names not labeled.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "note": "Production reference; exact on-screen correspondence and cut status not inferred."
+    },
+    {
+      "id": "v63-earth-007",
+      "work": "Alien Earth",
+      "kind": "production_art",
+      "name": "Prodigy basement eggs",
+      "sourceIds": [
+        "weta"
+      ],
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "observedViews": [
+        {
+          "url": "https://www.wetaworkshop.com/web/image/132217-b40e8f9a/257_MO_PRO_Env_Prodigy_Basement_Eggs_V4_TTH%2BJM.webp",
+          "angle": "environment concept",
+          "observations": "Industrial basement, stairs, vertical pipes, mist, egg forms and two lit figures; not a floor plan.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "note": "Production reference; exact on-screen correspondence and cut status not inferred."
+    },
+    {
+      "id": "v63-earth-008",
+      "work": "Alien Earth",
+      "kind": "production_art",
+      "name": "Fly — hanging nest",
+      "sourceIds": [
+        "weta"
+      ],
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "observedViews": [
+        {
+          "url": "https://www.wetaworkshop.com/web/image/132232-9a5b19a7/678_MO_FLY_01_A_VF.webp",
+          "angle": "room concept",
+          "observations": "Irregular brown stalactite-like cluster attached to ceiling grid, light panels and wall vent.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "note": "Production reference; exact on-screen correspondence and cut status not inferred."
+    },
+    {
+      "id": "v63-earth-009",
+      "work": "Alien Earth",
+      "kind": "production_art",
+      "name": "Eye Midge V2",
+      "sourceIds": [
+        "weta"
+      ],
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "observedViews": [
+        {
+          "url": "https://www.wetaworkshop.com/web/image/132237-7cf6f3f7/598_MO_EyeMidge_V2_01_VF%2CWW.webp",
+          "angle": "four composition sheet",
+          "observations": "Pale translucent multi-eyed sphere, pink fleshy tentacles, long thin extensions and close-up of circular openings; multiple spread and hanging poses.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "note": "Production reference; exact on-screen correspondence and cut status not inferred."
+    },
+    {
+      "id": "v63-earth-010",
+      "work": "Alien Earth",
+      "kind": "development_stage",
+      "name": "Tick — Eggs",
+      "sourceIds": [
+        "weta"
+      ],
+      "evidenceStatus": "label_on_inspected_sheet",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "referenceGroup": "Tick lifecycle sheet",
+      "locator": "https://www.wetaworkshop.com/web/image/132221-65406052/695_MO_TICK_TickLifeCycle_01_VF%2CWW.webp",
+      "note": "Same image referenced by all five stage records; don't count as five separately inspected files."
+    },
+    {
+      "id": "v63-earth-011",
+      "work": "Alien Earth",
+      "kind": "development_stage",
+      "name": "Tick — Tadpole",
+      "sourceIds": [
+        "weta"
+      ],
+      "evidenceStatus": "label_on_inspected_sheet",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "referenceGroup": "Tick lifecycle sheet",
+      "locator": "https://www.wetaworkshop.com/web/image/132221-65406052/695_MO_TICK_TickLifeCycle_01_VF%2CWW.webp",
+      "note": "Same image referenced by all five stage records; don't count as five separately inspected files."
+    },
+    {
+      "id": "v63-earth-012",
+      "work": "Alien Earth",
+      "kind": "development_stage",
+      "name": "Tick — Nymph",
+      "sourceIds": [
+        "weta"
+      ],
+      "evidenceStatus": "label_on_inspected_sheet",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "referenceGroup": "Tick lifecycle sheet",
+      "locator": "https://www.wetaworkshop.com/web/image/132221-65406052/695_MO_TICK_TickLifeCycle_01_VF%2CWW.webp",
+      "note": "Same image referenced by all five stage records; don't count as five separately inspected files."
+    },
+    {
+      "id": "v63-earth-013",
+      "work": "Alien Earth",
+      "kind": "development_stage",
+      "name": "Tick — Baby",
+      "sourceIds": [
+        "weta"
+      ],
+      "evidenceStatus": "label_on_inspected_sheet",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "referenceGroup": "Tick lifecycle sheet",
+      "locator": "https://www.wetaworkshop.com/web/image/132221-65406052/695_MO_TICK_TickLifeCycle_01_VF%2CWW.webp",
+      "note": "Same image referenced by all five stage records; don't count as five separately inspected files."
+    },
+    {
+      "id": "v63-earth-014",
+      "work": "Alien Earth",
+      "kind": "development_stage",
+      "name": "Tick — Adult",
+      "sourceIds": [
+        "weta"
+      ],
+      "evidenceStatus": "label_on_inspected_sheet",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "referenceGroup": "Tick lifecycle sheet",
+      "locator": "https://www.wetaworkshop.com/web/image/132221-65406052/695_MO_TICK_TickLifeCycle_01_VF%2CWW.webp",
+      "note": "Same image referenced by all five stage records; don't count as five separately inspected files."
+    },
+    {
+      "id": "v63-earth-015",
+      "work": "Alien Earth",
+      "kind": "early_concept",
+      "name": "Orchid — more airborne initial design",
+      "sourceIds": [
+        "orchid"
+      ],
+      "evidenceStatus": "studio_testimony",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "note": "Earlier direction described by art director; specific visual not inspected."
+    },
+    {
+      "id": "v63-earth-016",
+      "work": "Alien Earth",
+      "kind": "final_design_reference",
+      "name": "Orchid — final plant form",
+      "sourceIds": [
+        "orchid",
+        "flanagan"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v63-earth-017",
+      "work": "Alien Earth",
+      "kind": "preproduction_rig",
+      "name": "Eye Midge iris transformation and tentacle rig",
+      "sourceIds": [
+        "walker"
+      ],
+      "evidenceStatus": "artist_text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "note": "Artist describes iris morph rig and look development, not a new caste; animation test videos not watched."
+    },
+    {
+      "id": "v63-earth-018",
+      "work": "Alien Earth",
+      "kind": "production_design_lead",
+      "name": "Baby Xenomorph",
+      "sourceIds": [
+        "life"
+      ],
+      "evidenceStatus": "secondary_report_of_studio_art",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "note": "Published article reports Weta designs; images not inspected in this source."
+    },
+    {
+      "id": "v63-earth-019",
+      "work": "Alien Earth",
+      "kind": "production_design_lead",
+      "name": "Adolescent Xenomorph",
+      "sourceIds": [
+        "life"
+      ],
+      "evidenceStatus": "secondary_report_of_studio_art",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "note": "Published article reports Weta designs; images not inspected in this source."
+    },
+    {
+      "id": "v63-earth-020",
+      "work": "Alien Earth",
+      "kind": "production_design_lead",
+      "name": "Adult Xenomorph",
+      "sourceIds": [
+        "life"
+      ],
+      "evidenceStatus": "secondary_report_of_studio_art",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "note": "Published article reports Weta designs; images not inspected in this source."
+    },
+    {
+      "id": "v63-earth-021",
+      "work": "Alien Earth",
+      "kind": "production_design_lead",
+      "name": "Lab-grown lung development",
+      "sourceIds": [
+        "life"
+      ],
+      "evidenceStatus": "secondary_report_of_studio_art",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "note": "Published article reports Weta designs; images not inspected in this source."
+    },
+    {
+      "id": "v63-earth-022",
+      "work": "Alien Earth",
+      "kind": "character_recheck",
+      "name": "Wendy",
+      "sourceIds": [
+        "fx"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "sourceTier": "network cast page; recheck, not new character"
+    },
+    {
+      "id": "v63-earth-023",
+      "work": "Alien Earth",
+      "kind": "character_recheck",
+      "name": "Hermit",
+      "sourceIds": [
+        "fx"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "sourceTier": "network cast page; recheck, not new character"
+    },
+    {
+      "id": "v63-earth-024",
+      "work": "Alien Earth",
+      "kind": "character_recheck",
+      "name": "Kirsh",
+      "sourceIds": [
+        "fx"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "sourceTier": "network cast page; recheck, not new character"
+    },
+    {
+      "id": "v63-earth-025",
+      "work": "Alien Earth",
+      "kind": "character_recheck",
+      "name": "Dame Sylvia",
+      "sourceIds": [
+        "fx"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "sourceTier": "network cast page; recheck, not new character"
+    },
+    {
+      "id": "v63-earth-026",
+      "work": "Alien Earth",
+      "kind": "character_recheck",
+      "name": "Morrow",
+      "sourceIds": [
+        "fx"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "sourceTier": "network cast page; recheck, not new character"
+    },
+    {
+      "id": "v63-earth-027",
+      "work": "Alien Earth",
+      "kind": "character_recheck",
+      "name": "Boy Kavalier",
+      "sourceIds": [
+        "fx"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "sourceTier": "network cast page; recheck, not new character"
+    },
+    {
+      "id": "v63-earth-028",
+      "work": "Alien Earth",
+      "kind": "character_recheck",
+      "name": "Slightly",
+      "sourceIds": [
+        "fx"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "sourceTier": "network cast page; recheck, not new character"
+    },
+    {
+      "id": "v63-earth-029",
+      "work": "Alien Earth",
+      "kind": "character_recheck",
+      "name": "Smee",
+      "sourceIds": [
+        "fx"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "sourceTier": "network cast page; recheck, not new character"
+    },
+    {
+      "id": "v63-earth-030",
+      "work": "Alien Earth",
+      "kind": "character_recheck",
+      "name": "Curly",
+      "sourceIds": [
+        "fx"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "sourceTier": "network cast page; recheck, not new character"
+    },
+    {
+      "id": "v63-earth-031",
+      "work": "Alien Earth",
+      "kind": "character_recheck",
+      "name": "Nibs",
+      "sourceIds": [
+        "fx"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "sourceTier": "network cast page; recheck, not new character"
+    },
+    {
+      "id": "v63-earth-032",
+      "work": "Alien Earth",
+      "kind": "character_recheck",
+      "name": "Siberian",
+      "sourceIds": [
+        "fx"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "sourceTier": "network cast page; recheck, not new character"
+    },
+    {
+      "id": "v63-earth-033",
+      "work": "Alien Earth",
+      "kind": "character_recheck",
+      "name": "Atom Eins",
+      "sourceIds": [
+        "fx"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "sourceTier": "network cast page; recheck, not new character"
+    },
+    {
+      "id": "v63-earth-034",
+      "work": "Alien Earth",
+      "kind": "character_recheck",
+      "name": "Arthur Sylvia",
+      "sourceIds": [
+        "fx"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "sourceTier": "network cast page; recheck, not new character"
+    },
+    {
+      "id": "v63-earth-035",
+      "work": "Alien Earth",
+      "kind": "character_recheck",
+      "name": "Tootles",
+      "sourceIds": [
+        "fx"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "sourceTier": "network cast page; recheck, not new character"
+    },
+    {
+      "id": "v63-earth-036",
+      "work": "Alien Earth",
+      "kind": "character_recheck",
+      "name": "Rashidi",
+      "sourceIds": [
+        "fx"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "sourceTier": "network cast page; recheck, not new character"
+    },
+    {
+      "id": "v63-earth-037",
+      "work": "Alien Earth",
+      "kind": "character_recheck",
+      "name": "Yutani",
+      "sourceIds": [
+        "fx"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "sourceTier": "network cast page; recheck, not new character"
+    },
+    {
+      "id": "v63-earth-038",
+      "work": "Alien Earth",
+      "kind": "design_lead",
+      "name": "Consciousness transfer bed",
+      "sourceIds": [
+        "vehicles"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "sourceTier": "secondary report of production art; original images pending"
+    },
+    {
+      "id": "v63-earth-039",
+      "work": "Alien Earth",
+      "kind": "design_lead",
+      "name": "Maginot bridge lighting",
+      "sourceIds": [
+        "vehicles"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "sourceTier": "secondary report of production art; original images pending"
+    },
+    {
+      "id": "v63-earth-040",
+      "work": "Alien Earth",
+      "kind": "design_lead",
+      "name": "Prodigy facility",
+      "sourceIds": [
+        "vehicles"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "sourceTier": "secondary report of production art; original images pending"
+    },
+    {
+      "id": "v63-earth-041",
+      "work": "Alien Earth",
+      "kind": "design_lead",
+      "name": "Maginot crash composition",
+      "sourceIds": [
+        "vehicles"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "sourceTier": "secondary report of production art; original images pending"
+    },
+    {
+      "id": "v63-earth-042",
+      "work": "Alien Earth",
+      "kind": "design_lead",
+      "name": "Tactical Flying Vehicle",
+      "sourceIds": [
+        "vehicles"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "sourceTier": "secondary report of production art; original images pending"
+    },
+    {
+      "id": "v63-earth-043",
+      "work": "Alien Earth",
+      "kind": "design_lead",
+      "name": "Tactical Rover",
+      "sourceIds": [
+        "vehicles"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "sourceTier": "secondary report of production art; original images pending"
+    },
+    {
+      "id": "v63-earth-044",
+      "work": "Alien Earth",
+      "kind": "blocked_image",
+      "name": "Tick containment",
+      "sourceIds": [
+        "weta"
+      ],
+      "evidenceStatus": "fetch_failed",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "url": "https://www.wetaworkshop.com/web/image/132228-5e0df65f/651_MO_TICK_Containment_C_01_VF%2CWW.webp",
+      "note": "No pixels observed."
+    },
+    {
+      "id": "v63-earth-045",
+      "work": "Alien Earth",
+      "kind": "blocked_image",
+      "name": "FX selects 3",
+      "sourceIds": [
+        "weta"
+      ],
+      "evidenceStatus": "fetch_failed",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "url": "https://www.wetaworkshop.com/web/image/132222-02e6c572/3%20-%20MR%20O%20FX%20SELECTS_2.webp",
+      "note": "No pixels observed."
+    },
+    {
+      "id": "v63-earth-046",
+      "work": "Alien Earth",
+      "kind": "blocked_image",
+      "name": "Tick concept 03",
+      "sourceIds": [
+        "weta"
+      ],
+      "evidenceStatus": "fetch_failed",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "url": "https://www.wetaworkshop.com/web/image/132215-2ace25ae/573_MO_Tick_03_WW.webp",
+      "note": "No pixels observed."
+    }
+  ],
+  "review": {
+    "galleryLinks": 30,
+    "attempted": 12,
+    "observed": 9,
+    "failed": 3,
+    "notAttempted": 18,
+    "method": "Individual web links 7–18 opened and inspected when returned. No images copied. Only nine direct files counted."
+  }
+}

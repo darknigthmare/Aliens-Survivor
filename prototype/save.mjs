@@ -1,7 +1,7 @@
 // Versioned local save. Never stores API credentials or external assets.
-import {create,restoreGrid,fits,floor,DOOR_DEFS,WEAPON_DEFS,ENEMY_CAP} from "./core.mjs";
+import {create,restoreGrid,fits,floor,DOOR_DEFS,WEAPON_DEFS,ENEMY_CAP,SLOT_CAP,PASSIVE_IDS,passiveSlots} from "./core.mjs";
 export const SAVE_KEY="aliens-survivor-prototype-v1";
-const VERSION=2,MAX_CHARS=2000000;
+const VERSION=3,MAX_CHARS=2000000;
 const omitted=new Set(["grid","nav","navLarge","navOrigin"]);
 function plain(s){return Object.fromEntries(Object.entries(s).filter(([k])=>!omitted.has(k)));}
 const record=v=>v!==null&&typeof v==="object"&&!Array.isArray(v);
@@ -16,10 +16,11 @@ export function serializeRun(s){
 export function restoreRun(raw){
   require(typeof raw==="string"&&raw.length<=MAX_CHARS,"taille");
   let doc;try{doc=JSON.parse(raw);}catch{throw new Error("Sauvegarde illisible.");}
-  require(record(doc)&&[1,VERSION].includes(doc.schemaVersion)&&record(doc.run),"version");
+  require(record(doc)&&[1,2,VERSION].includes(doc.schemaVersion)&&record(doc.run),"version");
   validateTree(doc);
   const d=doc.run;
   if(doc.schemaVersion===1){for(const k of ["weaponId","specialization","enemyShots","effects"])require(!Object.hasOwn(d,k),"version 1");Object.assign(d,{weaponId:"weapon_m41a",specialization:0,enemyShots:[],effects:[]});}
+  if(doc.schemaVersion<3){for(const k of ["supportWeapons","extraPassives","zones"])require(!Object.hasOwn(d,k),"ancienne version");Object.assign(d,{supportWeapons:[],extraPassives:{},zones:[]});}
   require(Object.hasOwn(WEAPON_DEFS,d.weaponId)&&integer(d.specialization)&&d.specialization<=5,"arme");
   const base=create(1,d.weaponId),expected=Object.keys(plain(base));
   require(expected.every(k=>Object.hasOwn(d,k))&&Object.keys(d).length===expected.length,"champs");
@@ -32,15 +33,18 @@ export function restoreRun(raw){
   const p=d.p;
   require(p.r===base.p.r&&p.maxHp===base.p.maxHp&&p.mag===base.p.mag&&p.hp>=0&&p.hp<=p.maxHp&&integer(p.ammo)&&p.ammo<=p.mag&&integer(p.rank)&&p.rank>=1&&p.rank<=8&&integer(p.cadence)&&p.cadence<=5&&integer(p.armor)&&p.armor<=5&&integer(p.level)&&p.level>=1&&p.xp>=0&&["reload","cooldown","invuln","slow"].every(k=>integer(p[k])),"stats joueur");
   require(point(d.exit)&&d.exit.x===base.exit.x&&d.exit.y===base.exit.y&&point(d.terminal)&&d.terminal.x===base.terminal.x&&d.terminal.y===base.terminal.y&&typeof d.terminal.activated==="boolean","objectifs");
-  const caps={enemies:ENEMY_CAP,bullets:1500,enemyShots:1500,effects:300,drops:12000,acid:12000,sentries:2,chests:100,events:8,offers:3};
+  const caps={enemies:ENEMY_CAP,bullets:1500,enemyShots:1500,effects:300,supportWeapons:SLOT_CAP-1,zones:300,drops:12000,acid:12000,sentries:2,chests:100,events:8,offers:3};
   for(const [k,cap] of Object.entries(caps))require(Array.isArray(d[k])&&d[k].length<=cap,k);
-  require(d.offers.every(v=>["damage","cadence","specialization","armor","heal"].includes(v))&&(d.state==="upgrade"?d.offers.length>0:d.offers.length===0),"choix");
-  const s={...base,...d};
+  require(d.offers.every(v=>typeof v==="string"&&(["damage","cadence","specialization","armor","heal"].includes(v)||["equip:","rank:"].some(prefix=>v.startsWith(prefix)&&Object.hasOwn(WEAPON_DEFS,v.slice(prefix.length)))||(v.startsWith("passive:")&&PASSIVE_IDS.includes(v.slice(8)))))&&(d.state==="upgrade"?d.offers.length>0:d.offers.length===0),"choix");
+  require(record(d.extraPassives)&&Object.entries(d.extraPassives).every(([id,n])=>PASSIVE_IDS.includes(id)&&id!=="passive_armor"&&id!==WEAPON_DEFS[d.weaponId].passive&&integer(n)&&n>=1&&n<=5),"passifs");
+  const equipped=new Set([d.weaponId]);for(const w of d.supportWeapons){require(record(w)&&Object.hasOwn(WEAPON_DEFS,w.weaponId)&&!equipped.has(w.weaponId),"arme secondaire");equipped.add(w.weaponId);require(w.mag===WEAPON_DEFS[w.weaponId].mag&&integer(w.ammo)&&w.ammo<=w.mag&&integer(w.rank)&&w.rank>=1&&w.rank<=8&&integer(w.reload)&&integer(w.cooldown)&&finite(w.angle)&&typeof w.evolved==="boolean","stats arme secondaire");}
+  const s={...base,...d};require(passiveSlots(s)<=SLOT_CAP,"limite passifs");
   restoreGrid(s);
   require(fits(s.grid,p.x,p.y,p.r),"position joueur");
   const enemyIds=new Set();
   for(const e of d.enemies){require(point(e)&&["warrior","hugger","egg","elite","spitter"].includes(e.type)&&integer(e.id)&&e.id>0&&e.id<d.nextId&&!enemyIds.has(e.id)&&["hp","r","speed","damage","xp","nextHit","hatch"].every(k=>finite(e[k]))&&e.hp>0&&e.r>0&&e.r<=17&&e.speed>=0&&fits(s.grid,e.x,e.y,e.r),"ennemi");if(e.type==="spitter")require(integer(e.windup)&&e.windup<=36&&integer(e.spitReady)&&finite(e.aimAngle),"attaque spitter");enemyIds.add(e.id);}
-  for(const b of d.bullets)require(point(b)&&["vx","vy","damage","life"].every(k=>finite(b[k]))&&b.life>0&&b.damage>=0,"projectile");
+  for(const b of d.bullets){require(point(b)&&["vx","vy","damage","life"].every(k=>finite(b[k]))&&b.life>0&&b.damage>=0,"projectile");if(b.kind!==undefined)require(b.kind==="grenade"&&finite(b.blast)&&b.blast>0&&b.blast<=100,"grenade");if(b.pierce!==undefined)require(integer(b.pierce)&&b.pierce<=1&&Array.isArray(b.hitIds)&&b.hitIds.every(integer),"pénétration");}
+  for(const z of d.zones)require(point(z)&&finite(z.r)&&z.r>0&&finite(z.damage)&&z.damage>=0&&integer(z.until)&&integer(z.nextTick),"zone");
   for(const b of d.enemyShots)require(point(b)&&["vx","vy","damage","life"].every(k=>finite(b[k]))&&b.life>0&&b.damage>=0,"projectile ennemi");
   for(const e of d.effects)require(point(e)&&["angle","range","half","until"].every(k=>finite(e[k]))&&e.range>0&&e.half>0,"effet");
   for(const o of d.drops)require(point(o)&&finite(o.xp)&&o.xp>0,"XP");

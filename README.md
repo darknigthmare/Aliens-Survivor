@@ -107,3 +107,7 @@ Tous les éléments de contenu de la bible sont **PLANIFIÉS**, sauf preuve expl
 ## v0.62 — Isolation et arsenal prototype
 
 [Chapitre 92](docs/bible/92_ISOLATION_DLC_AND_ARSENAL.md) : identifiants de cartes et missions, pistes cut content et quatre profils d'armes de départ. Spitter, projectiles séparés et migration sauvegarde v1/v2. Aucun sprite final présumé.
+
+## v0.63 — Earth, Fireteam et builds 6+6
+
+[Chapitre 93](docs/bible/93_EARTH_FIRETEAM_BUILDS.md) : références Weta et notes de version officielles, six armes simultanées, six passifs maximum, sauvegarde v3. Les visuels du prototype restent des primitives de test.
