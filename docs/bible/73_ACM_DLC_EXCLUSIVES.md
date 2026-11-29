@@ -1,0 +1,2 @@
+# 73 — DLC et exclusivités Colonial Marines
+27 entrées de suivi, six sources. Steam confirme quatre skins Limited et les armes bonus. Les descriptions d'apparence du blog restent secondaires. Easter eggs issus uniquement de la description vidéo, non visionnée. Wii U annulé : aucun actif exclusif présumé. Les familles DLC ne sont pas des identités individuelles. Aucun pixel inspecté ni sprite produit. Conserver concepts et cut content authentiques, avec droits et provenance.
