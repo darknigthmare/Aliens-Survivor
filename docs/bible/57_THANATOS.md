@@ -1,0 +1,2 @@
+# 57 — Thanatos Encounter et Extermination
+41 dossiers candidats, six sources. Thanatos : cinq Marines nommés par wiki secondaire, douze missions, cycle biologique, équipements et sauvetage de Marine capturé (200 secondes dans le jeu source). Les hybrides annoncés sur la boîte restent à identifier. Extermination : manuel opérateur 2006 confirme modes cinq et trois niveaux; aucune différence graphique présumée. Vidéo non visionnée. Infestation et Armageddon reportés. Aucun angle certifié, aucun sprite produit.

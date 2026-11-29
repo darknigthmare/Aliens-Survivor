@@ -1,0 +1,550 @@
+{
+  "sources": {
+    "guide": "https://strategywiki.org/wiki/Aliens%3A_Thanatos_Encounter",
+    "mob": "https://www.mobygames.com/game/52553/aliens-thanatos-encounter/",
+    "cast": "https://weyland.fandom.com/wiki/Aliens%3A_Thanatos_Encounter",
+    "box": "https://www.gamesdatabase.org/game/nintendo-game-boy-color/aliens-thanatos-encounter",
+    "video": "https://www.youtube.com/watch?v=FI6ZhRNYOZ0",
+    "manual": "https://www.aurcade.com/games/manuals/00000405.pdf"
+  },
+  "records": [
+    {
+      "id": "v27-1",
+      "work": "Thanatos Encounter",
+      "kind": "character",
+      "name": "Jorell",
+      "sourceIds": [
+        "cast",
+        "mob"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v27-2",
+      "work": "Thanatos Encounter",
+      "kind": "character",
+      "name": "Brooke",
+      "sourceIds": [
+        "cast",
+        "mob"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v27-3",
+      "work": "Thanatos Encounter",
+      "kind": "character",
+      "name": "Shiro",
+      "sourceIds": [
+        "cast",
+        "mob"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v27-4",
+      "work": "Thanatos Encounter",
+      "kind": "character",
+      "name": "Vanora",
+      "sourceIds": [
+        "cast",
+        "mob"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v27-5",
+      "work": "Thanatos Encounter",
+      "kind": "character",
+      "name": "Chayton",
+      "sourceIds": [
+        "cast",
+        "mob"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v27-6",
+      "work": "Thanatos Encounter",
+      "kind": "enemy",
+      "name": "Facehugger",
+      "sourceIds": [
+        "cast",
+        "mob"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v27-7",
+      "work": "Thanatos Encounter",
+      "kind": "enemy",
+      "name": "Chestburster",
+      "sourceIds": [
+        "cast",
+        "mob"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v27-8",
+      "work": "Thanatos Encounter",
+      "kind": "enemy",
+      "name": "Warrior",
+      "sourceIds": [
+        "cast",
+        "mob"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v27-9",
+      "work": "Thanatos Encounter",
+      "kind": "enemy",
+      "name": "Drone",
+      "sourceIds": [
+        "cast",
+        "mob"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v27-10",
+      "work": "Thanatos Encounter",
+      "kind": "enemy",
+      "name": "Soldier",
+      "sourceIds": [
+        "cast",
+        "mob"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v27-11",
+      "work": "Thanatos Encounter",
+      "kind": "enemy",
+      "name": "Queen",
+      "sourceIds": [
+        "cast",
+        "mob"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v27-12",
+      "work": "Thanatos Encounter",
+      "kind": "enemy",
+      "name": "Acid-spitting adult",
+      "sourceIds": [
+        "cast",
+        "mob"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v27-13",
+      "work": "Thanatos Encounter",
+      "kind": "equipment",
+      "name": "Pistol",
+      "sourceIds": [
+        "mob",
+        "cast"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v27-14",
+      "work": "Thanatos Encounter",
+      "kind": "equipment",
+      "name": "Shotgun",
+      "sourceIds": [
+        "mob",
+        "cast"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v27-15",
+      "work": "Thanatos Encounter",
+      "kind": "equipment",
+      "name": "Pulse rifle",
+      "sourceIds": [
+        "mob",
+        "cast"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v27-16",
+      "work": "Thanatos Encounter",
+      "kind": "equipment",
+      "name": "Flamethrower",
+      "sourceIds": [
+        "mob",
+        "cast"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v27-17",
+      "work": "Thanatos Encounter",
+      "kind": "equipment",
+      "name": "Grenade launcher",
+      "sourceIds": [
+        "mob",
+        "cast"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v27-18",
+      "work": "Thanatos Encounter",
+      "kind": "equipment",
+      "name": "Smartgun",
+      "sourceIds": [
+        "mob",
+        "cast"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v27-19",
+      "work": "Thanatos Encounter",
+      "kind": "equipment",
+      "name": "Motion tracker",
+      "sourceIds": [
+        "mob",
+        "cast"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v27-20",
+      "work": "Thanatos Encounter",
+      "kind": "equipment",
+      "name": "Power loader",
+      "sourceIds": [
+        "mob",
+        "cast"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v27-21",
+      "work": "Thanatos Encounter",
+      "kind": "equipment",
+      "name": "First aid kit",
+      "sourceIds": [
+        "mob",
+        "cast"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v27-22",
+      "work": "Thanatos Encounter",
+      "kind": "equipment",
+      "name": "Keycard",
+      "sourceIds": [
+        "mob",
+        "cast"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v27-23",
+      "work": "Thanatos Encounter",
+      "kind": "stage",
+      "name": "1 Docking Bay",
+      "sourceIds": [
+        "cast",
+        "video"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v27-24",
+      "work": "Thanatos Encounter",
+      "kind": "stage",
+      "name": "2 Docking Bay",
+      "sourceIds": [
+        "cast",
+        "video"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v27-25",
+      "work": "Thanatos Encounter",
+      "kind": "stage",
+      "name": "3 Docking Bay",
+      "sourceIds": [
+        "cast",
+        "video"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v27-26",
+      "work": "Thanatos Encounter",
+      "kind": "stage",
+      "name": "4 Cargo Bay",
+      "sourceIds": [
+        "cast",
+        "video"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v27-27",
+      "work": "Thanatos Encounter",
+      "kind": "stage",
+      "name": "5 Cargo Bay",
+      "sourceIds": [
+        "cast",
+        "video"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v27-28",
+      "work": "Thanatos Encounter",
+      "kind": "stage",
+      "name": "6 Cargo Bay",
+      "sourceIds": [
+        "cast",
+        "video"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v27-29",
+      "work": "Thanatos Encounter",
+      "kind": "stage",
+      "name": "7 Main Body",
+      "sourceIds": [
+        "cast",
+        "video"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v27-30",
+      "work": "Thanatos Encounter",
+      "kind": "stage",
+      "name": "8 Main Body",
+      "sourceIds": [
+        "cast",
+        "video"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v27-31",
+      "work": "Thanatos Encounter",
+      "kind": "stage",
+      "name": "9 Main Body",
+      "sourceIds": [
+        "cast",
+        "video"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v27-32",
+      "work": "Thanatos Encounter",
+      "kind": "stage",
+      "name": "10 Main Body",
+      "sourceIds": [
+        "cast",
+        "video"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v27-33",
+      "work": "Thanatos Encounter",
+      "kind": "stage",
+      "name": "11 Living Quarters",
+      "sourceIds": [
+        "cast",
+        "video"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v27-34",
+      "work": "Thanatos Encounter",
+      "kind": "stage",
+      "name": "12 Living Quarters",
+      "sourceIds": [
+        "cast",
+        "video"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v27-35",
+      "work": "Thanatos Encounter",
+      "kind": "mechanic",
+      "name": "Captured marine rescue",
+      "sourceIds": [
+        "mob",
+        "guide"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v27-36",
+      "work": "Thanatos Encounter",
+      "kind": "mechanic",
+      "name": "Dual wield or tracker tradeoff",
+      "sourceIds": [
+        "mob",
+        "guide"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v27-37",
+      "work": "Thanatos Encounter",
+      "kind": "mechanic",
+      "name": "Moving backward firing",
+      "sourceIds": [
+        "mob",
+        "guide"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v27-38",
+      "work": "Thanatos Encounter",
+      "kind": "mechanic",
+      "name": "Stationary aiming",
+      "sourceIds": [
+        "mob",
+        "guide"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v27-39",
+      "work": "Thanatos Encounter",
+      "kind": "mechanic",
+      "name": "Survivor evacuation",
+      "sourceIds": [
+        "mob",
+        "guide"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v27-40",
+      "work": "Extermination",
+      "kind": "configuration",
+      "name": "Full five levels",
+      "sourceIds": [
+        "manual"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v27-41",
+      "work": "Extermination",
+      "kind": "configuration",
+      "name": "Lite three levels",
+      "sourceIds": [
+        "manual"
+      ],
+      "status": "research_lead",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    }
+  ],
+  "review": "search excerpts reviewed; video chapter metadata only",
+  "pending": [
+    "Infestation",
+    "Armageddon",
+    "Extermination individual enemies",
+    "Thanatos hybrid identification"
+  ]
+}
