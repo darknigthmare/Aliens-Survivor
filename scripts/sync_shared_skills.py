@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Optional read-first migration of shared skills from two PUBLIC sister repos.
+"""Migrate shared source-repo skills safely; this is not plugin installation.
 
-Runs in dry-run mode by default. It NEVER overwrites a local file; --apply adds
-only absent files and stops on content collisions. Clones into a temporary
-directory with sparse checkout; external network and git are required.
+Default mode prints missing files. --apply copies only absent files, never
+overwrites a local file, does not remove anything and never executes a plugin.
+External network and git are required; cloned sources live in a temporary dir.
 """
 from __future__ import annotations
+
 import argparse
 import pathlib
 import shutil
@@ -25,44 +26,53 @@ SOURCES = {
                    ".claude/CCGS-LICENSE"],
     },
 }
+
 def git(*args: str) -> str:
-    return subprocess.check_output(["git", *args], text=True, stderr=subprocess.PIPE).strip()
+    return subprocess.check_output(
+        ["git", *args], text=True, stderr=subprocess.PIPE
+    ).strip()
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--apply", action="store_true", help="Copy only missing files; default is dry-run")
-    p.add_argument("--with-support", action="store_true", help="Also copy Claude Code agents/docs/hooks/scripts; no settings.json")
+    p.add_argument("--apply", action="store_true", help="Copy missing files (otherwise dry-run)")
+    p.add_argument("--with-support", action="store_true", help="Include Claude Code agents/docs/hooks/scripts and MIT license")
     opts = p.parse_args()
+    added = collisions = 0
     with tempfile.TemporaryDirectory(prefix="aliens-survivor-skills-") as td:
         for name, info in SOURCES.items():
-            dst = pathlib.Path(td) / name
-            url = "https://github.com/darknigthmare/" + name + ".git"
-            git("clone", "--filter=blob:none", "--sparse", "--depth=1", url, str(dst))
-            current = git("-C", str(dst), "rev-parse", "HEAD")
-            if current != info["revision"]:
-                git("-C", str(dst), "fetch", "--depth=1", "origin", info["revision"])
-                git("-C", str(dst), "checkout", "--detach", info["revision"])
+            checkout = pathlib.Path(td) / name
+            git("clone", "--filter=blob:none", "--sparse", "--depth=1",
+                "https://github.com/darknigthmare/" + name + ".git", str(checkout))
+            revision = info["revision"]
+            if git("-C", str(checkout), "rev-parse", "HEAD") != revision:
+                git("-C", str(checkout), "fetch", "--depth=1", "origin", revision)
+                git("-C", str(checkout), "checkout", "--detach", revision)
             scopes = info["scopes"]
             if not opts.with_support:
-                scopes = [x for x in scopes if x.startswith(".agents/skills") or x.startswith(".claude/skills")]
-            git("-C", str(dst), "sparse-checkout", "set", "--no-cone", *scopes)
+                scopes = [s for s in scopes if s in (".agents/skills", ".claude/skills")]
+            # Cone mode accepts directories; root files of ancestor dirs are included.
+            sparse_dirs = [s for s in scopes if s != ".claude/CCGS-LICENSE"]
+            git("-C", str(checkout), "sparse-checkout", "set", *sparse_dirs)
             for scope in scopes:
-                path = dst / scope
-                paths = list(path.rglob("*")) if path.is_dir() else [path]
-                for src in paths:
+                source = checkout / scope
+                candidates = sorted(source.rglob("*")) if source.is_dir() else [source]
+                for src in candidates:
                     if not src.is_file() or src.is_symlink():
                         continue
-                    rel = src.relative_to(dst)
-                    # Preserve project-specific skills and avoid destructive overwrites.
-                    out = ROOT / rel
-                    if out.exists():
-                        if out.is_file() and out.read_bytes() != src.read_bytes():
-                            print("SKIP collision:", rel, "from", name)
+                    rel = src.relative_to(checkout)
+                    target = ROOT / rel
+                    if target.exists():
+                        if target.is_file() and target.read_bytes() != src.read_bytes():
+                            print("COLLISION (untouched):", rel, "source:", name)
+                            collisions += 1
                         continue
-                    print("ADD", rel, "from", name, "(dry-run)" if not opts.apply else "")
+                    print("ADD:", rel, "source:", name, "DRY-RUN" if not opts.apply else "")
+                    added += 1
                     if opts.apply:
-                        out.parent.mkdir(parents=True, exist_ok=True)
-                        shutil.copy2(src, out)
-    print("Done. Guides copied are not equivalent to installed tools/plugins.")
+                        target.parent.mkdir(parents=True, exist_ok=True)
+                        shutil.copy2(src, target)
+    print(f"Missing files found={added}; local conflicts={collisions}; mode={'apply' if opts.apply else 'dry-run'}")
+    print("Guides on disk do not imply installed plugins or a playable build.")
+
 if __name__ == "__main__":
     main()
