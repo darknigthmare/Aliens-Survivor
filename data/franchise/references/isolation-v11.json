@@ -1,0 +1,580 @@
+{
+  "sources": [
+    {
+      "id": "joe",
+      "url": "https://www.artstation.com/artwork/zlvVD",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "amanda",
+      "url": "https://www.artstation.com/artwork/Z5lqbX",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "studio",
+      "url": "https://creativeassembly.artstation.com/albums/842094",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "brad",
+      "url": "https://bradwright.artstation.com/albums/9915924",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "glover",
+      "url": "https://tunde_glover.artstation.com/projects/obooow",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "scrap",
+      "url": "https://tunde_glover.artstation.com/projects/n0qqPo",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "lights",
+      "url": "https://doku.artstation.com/projects/mxBNZ",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "env",
+      "url": "https://www.artstation.com/artwork/4LvQ8",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "talk",
+      "url": "https://www.youtube.com/watch?v=YpjK7mVw9Zg",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "design",
+      "url": "https://www.youtube.com/watch?v=tBnKR-lAkv0",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "credits",
+      "url": "https://www.igdb.com/games/alien-isolation/credits",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    }
+  ],
+  "records": [
+    {
+      "id": "iso-1",
+      "name": "Working Joe",
+      "work": "Alien: Isolation",
+      "sourceIds": [
+        "joe",
+        "studio"
+      ],
+      "note": "Artist model and earlier iterations; distinguish final",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "iso-2",
+      "name": "Amanda Ripley",
+      "work": "Alien: Isolation",
+      "sourceIds": [
+        "amanda",
+        "studio"
+      ],
+      "note": "Artist explicitly says model is not final, missing hair and outdated textures",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "iso-3",
+      "name": "Waits",
+      "work": "Alien: Isolation",
+      "sourceIds": [
+        "studio"
+      ],
+      "note": "Studio album entry; locate individual image",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "iso-4",
+      "name": "Seegson synthetic propaganda",
+      "work": "Alien: Isolation",
+      "sourceIds": [
+        "studio"
+      ],
+      "note": "Studio album entry; locate individual image",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "iso-5",
+      "name": "Android decapitation",
+      "work": "Alien: Isolation",
+      "sourceIds": [
+        "studio"
+      ],
+      "note": "Studio album entry; locate individual image",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "iso-6",
+      "name": "Character cast",
+      "work": "Alien: Isolation",
+      "sourceIds": [
+        "studio"
+      ],
+      "note": "Studio album entry; locate individual image",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "iso-7",
+      "name": "Xenomorph",
+      "work": "Alien: Isolation",
+      "sourceIds": [
+        "brad",
+        "studio",
+        "design"
+      ],
+      "note": "Concepts and developer context, final model pending",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "iso-8",
+      "name": "Sevastopol",
+      "work": "Alien: Isolation",
+      "sourceIds": [
+        "brad",
+        "studio"
+      ],
+      "note": "Concept and orthographic leads; final geometry pending",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "iso-9",
+      "name": "Torrens",
+      "work": "Alien: Isolation",
+      "sourceIds": [
+        "brad",
+        "studio"
+      ],
+      "note": "Concept and orthographic leads; final geometry pending",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "iso-10",
+      "name": "Anesidora",
+      "work": "Alien: Isolation",
+      "sourceIds": [
+        "brad",
+        "studio"
+      ],
+      "note": "Concept and orthographic leads; final geometry pending",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "iso-11",
+      "name": "Patna",
+      "work": "Alien: Isolation",
+      "sourceIds": [
+        "brad",
+        "studio"
+      ],
+      "note": "Concept and orthographic leads; final geometry pending",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "iso-12",
+      "name": "Transit train",
+      "work": "Alien: Isolation",
+      "sourceIds": [
+        "brad",
+        "studio"
+      ],
+      "note": "Concept and orthographic leads; final geometry pending",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "iso-13",
+      "name": "Spaceport",
+      "work": "Alien: Isolation",
+      "sourceIds": [
+        "brad",
+        "studio"
+      ],
+      "note": "Concept art not final floorplan",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "iso-14",
+      "name": "Transit station",
+      "work": "Alien: Isolation",
+      "sourceIds": [
+        "brad",
+        "studio"
+      ],
+      "note": "Concept art not final floorplan",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "iso-15",
+      "name": "Android storage",
+      "work": "Alien: Isolation",
+      "sourceIds": [
+        "brad",
+        "studio"
+      ],
+      "note": "Concept art not final floorplan",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "iso-16",
+      "name": "Derelict beacon",
+      "work": "Alien: Isolation",
+      "sourceIds": [
+        "brad",
+        "studio"
+      ],
+      "note": "Concept art not final floorplan",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "iso-17",
+      "name": "Communications",
+      "work": "Alien: Isolation",
+      "sourceIds": [
+        "brad",
+        "studio"
+      ],
+      "note": "Concept art not final floorplan",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "iso-18",
+      "name": "Memorial wall",
+      "work": "Alien: Isolation",
+      "sourceIds": [
+        "brad",
+        "studio"
+      ],
+      "note": "Concept art not final floorplan",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "iso-19",
+      "name": "Android autopsy",
+      "work": "Alien: Isolation",
+      "sourceIds": [
+        "brad",
+        "studio"
+      ],
+      "note": "Concept art not final floorplan",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "iso-20",
+      "name": "Android R&D",
+      "work": "Alien: Isolation",
+      "sourceIds": [
+        "brad",
+        "studio"
+      ],
+      "note": "Concept art not final floorplan",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "iso-21",
+      "name": "Hive",
+      "work": "Alien: Isolation",
+      "sourceIds": [
+        "brad",
+        "studio"
+      ],
+      "note": "Concept art not final floorplan",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "iso-22",
+      "name": "Psych ward",
+      "work": "Alien: Isolation",
+      "sourceIds": [
+        "brad",
+        "studio"
+      ],
+      "note": "Concept art not final floorplan",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "iso-23",
+      "name": "Shopping centre",
+      "work": "Alien: Isolation",
+      "sourceIds": [
+        "brad",
+        "studio"
+      ],
+      "note": "Concept art not final floorplan",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "iso-24",
+      "name": "Gravity anchor",
+      "work": "Alien: Isolation",
+      "sourceIds": [
+        "brad",
+        "studio"
+      ],
+      "note": "Concept art not final floorplan",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "iso-25",
+      "name": "Towing platform",
+      "work": "Alien: Isolation",
+      "sourceIds": [
+        "brad",
+        "studio"
+      ],
+      "note": "Concept art not final floorplan",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "iso-26",
+      "name": "Engineering corridor",
+      "work": "Alien: Isolation",
+      "sourceIds": [
+        "glover",
+        "scrap",
+        "lights"
+      ],
+      "note": "Artist production kits; prison cut content reused in Torrens",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "iso-27",
+      "name": "Tech corridor",
+      "work": "Alien: Isolation",
+      "sourceIds": [
+        "glover",
+        "scrap",
+        "lights"
+      ],
+      "note": "Artist production kits; prison cut content reused in Torrens",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "iso-28",
+      "name": "Marshal HQ",
+      "work": "Alien: Isolation",
+      "sourceIds": [
+        "glover",
+        "scrap",
+        "lights"
+      ],
+      "note": "Artist production kits; prison cut content reused in Torrens",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "iso-29",
+      "name": "Modular seating",
+      "work": "Alien: Isolation",
+      "sourceIds": [
+        "glover",
+        "scrap",
+        "lights"
+      ],
+      "note": "Artist production kits; prison cut content reused in Torrens",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "iso-30",
+      "name": "Living quarters",
+      "work": "Alien: Isolation",
+      "sourceIds": [
+        "glover",
+        "scrap",
+        "lights"
+      ],
+      "note": "Artist production kits; prison cut content reused in Torrens",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "iso-31",
+      "name": "Gemini light",
+      "work": "Alien: Isolation",
+      "sourceIds": [
+        "glover",
+        "scrap",
+        "lights"
+      ],
+      "note": "Artist production kits; prison cut content reused in Torrens",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "iso-32",
+      "name": "Prison modules",
+      "work": "Alien: Isolation",
+      "sourceIds": [
+        "glover",
+        "scrap",
+        "lights"
+      ],
+      "note": "Artist production kits; prison cut content reused in Torrens",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "iso-33",
+      "name": "Motion tracker",
+      "work": "Alien: Isolation",
+      "sourceIds": [
+        "studio"
+      ],
+      "note": "Named artwork in studio album; individual angles pending",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "iso-34",
+      "name": "Hacking tool",
+      "work": "Alien: Isolation",
+      "sourceIds": [
+        "studio"
+      ],
+      "note": "Named artwork in studio album; individual angles pending",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "iso-35",
+      "name": "Shotgun",
+      "work": "Alien: Isolation",
+      "sourceIds": [
+        "studio"
+      ],
+      "note": "Named artwork in studio album; individual angles pending",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "iso-36",
+      "name": "Posters",
+      "work": "Alien: Isolation",
+      "sourceIds": [
+        "studio"
+      ],
+      "note": "Named artwork in studio album; individual angles pending",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "iso-37",
+      "name": "Signage",
+      "work": "Alien: Isolation",
+      "sourceIds": [
+        "studio"
+      ],
+      "note": "Named artwork in studio album; individual angles pending",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "iso-38",
+      "name": "Lighting fixtures",
+      "work": "Alien: Isolation",
+      "sourceIds": [
+        "lights",
+        "env",
+        "glover"
+      ],
+      "note": "Production props and concept designs",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "iso-39",
+      "name": "Interior dressing",
+      "work": "Alien: Isolation",
+      "sourceIds": [
+        "lights",
+        "env",
+        "glover"
+      ],
+      "note": "Production props and concept designs",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "iso-40",
+      "name": "UI",
+      "work": "Alien: Isolation",
+      "sourceIds": [
+        "talk",
+        "design",
+        "credits"
+      ],
+      "note": "Developer talks and credits, video not watched",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "iso-41",
+      "name": "Audio",
+      "work": "Alien: Isolation",
+      "sourceIds": [
+        "talk",
+        "design",
+        "credits"
+      ],
+      "note": "Developer talks and credits, video not watched",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "iso-42",
+      "name": "Art direction",
+      "work": "Alien: Isolation",
+      "sourceIds": [
+        "talk",
+        "design",
+        "credits"
+      ],
+      "note": "Developer talks and credits, video not watched",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    }
+  ]
+}

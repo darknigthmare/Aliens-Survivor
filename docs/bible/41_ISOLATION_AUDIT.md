@@ -1,0 +1,2 @@
+# 41 — Alien Isolation : références v0.11
+42 dossiers, 11 sources. Working Joe : modèle de Jack Perry et itérations. Amanda : modèle ancien explicitement non final de Ranulf Busby. Studio et Brad Wright : concepts de personnages, vaisseaux et décors. Tunde Glover : kits et props, prison coupée et réutilisation Torrens. Éclairage : Busby. UI/audio : conférences indexées mais non visionnées. Les images précises, angles, droits et correspondances au jeu final restent à vérifier. Aucun média copié.
