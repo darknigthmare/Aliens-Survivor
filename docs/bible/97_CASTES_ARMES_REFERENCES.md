@@ -3,19 +3,19 @@
 Date : 29 novembre 2026 — film et AVP cinéma uniquement pour les nouveaux dossiers; les autres médias sont inventoriés en **file de vérification séparée**. La bible précédente [96](96_FILM_MULTIVIEW_AUDIT.md) a 129 fiches et **aucun asset 1:1 certifié**.
 
 ## Couverture exhaustive des trous de référence
-- [Registre structuré v0.67](../../data/franchise/references/caste-weapon-multiref-v67.json) : **60 dossiers cinéma castes/créatures/armes/props**, dont **57** disposent de nouvelles pistes plus précises et **3** attendent toujours une source spécifique supplémentaire.
+- [Registre structuré v0.67](../../data/franchise/references/caste-weapon-multiref-v67.json) : **60 dossiers cinéma castes/créatures/armes/props**, dont **52** disposent de nouvelles pistes plus précises et **8** attendent toujours une source spécifique supplémentaire.
 - Relecture de **367 lignes de catalogues héritées** (26 bioformes, 200 lignes d'arsenal, 129 lignes de recherche armes, 12 profils du jeu), toutes non certifiées 1:1, sans prétendre que ces identités sont uniques ni canoniques au film.
 - **34 dossiers additionnels d'identification d'armes/variantes de fabrication** recensés, pas 34 armes fictives inédites.
-- **59 pages/sources externes ciblées**; 0 vue certifiée, 0 final sprite, 0 autorisation d'exploitation. Les pages communes n'équivalent pas à autant de photographies uniques.
+- **58 pages/sources externes ciblées**; 0 vue certifiée, 0 final sprite, 0 autorisation d'exploitation. Les pages communes n'équivalent pas à autant de photographies uniques.
 - [Exporter la file JSON/CSV](../../scripts/export_caste_weapon_queue.py), [validateur](../../scripts/validate_caste_weapon_references.py). La CI vérifie l'alignement exact des identifiants avec les registres existants.
 
 | Œuvre | Castes/créatures/armes/props | Enrichies | Restent sans nouvelle preuve précise | Armes candidates |
 |---|---:|---:|---:|---:|
 | F79 | 6 | 4 | 2 | 3 |
-| F86 | 9 | 9 | 0 | 5 |
+| F86 | 9 | 8 | 1 | 5 |
 | F92 | 7 | 7 | 0 | 1 |
 | F97 | 3 | 3 | 0 | 2 |
-| P12 | 6 | 5 | 1 | 2 |
+| P12 | 6 | 1 | 5 | 2 |
 | C17 | 8 | 8 | 0 | 4 |
 | F24 | 10 | 10 | 0 | 1 |
 | AVP04 | 5 | 5 | 0 | 8 |
@@ -50,4 +50,4 @@ Date : 29 novembre 2026 — film et AVP cinéma uniquement pour les nouveaux dos
 - Tous les fichiers tiers restent à leurs sources et ne sont pas publiés dans GitHub. Droits non validés.
 
 ## Limites actuelles
-L'audit **n'est pas exhaustif** en matière de vues, costumes ou objets uniques. 3 dossiers films cibles n'ont pas de nouvelle source spécifique et nécessitent une recherche de prop ou d'artiste supplémentaire. Aucun sprite 1:1 généré, aucune certification visuelle, pas de playtest de gameplay dans cette passe documentaire. Une galerie film entière ne prouve pas qu'elle contient le bon objet. La CI certifie exclusivement les identités, les liens déclarés et les règles de non-certification.
+L'audit **n'est pas exhaustif** en matière de vues, costumes ou objets uniques. 8 dossiers films cibles n'ont pas de nouvelle source spécifique et nécessitent une recherche de prop ou d'artiste supplémentaire. Aucun sprite 1:1 généré, aucune certification visuelle, pas de playtest de gameplay dans cette passe documentaire. Une galerie film entière ne prouve pas qu'elle contient le bon objet. La CI certifie exclusivement les identités, les liens déclarés et les règles de non-certification.

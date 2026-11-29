@@ -461,14 +461,6 @@
       "individualImageVerified": false,
       "licenseRights": "unverified"
     },
-    "avprADI": {
-      "url": "https://www.avpgalaxy.net/website/interviews/alec-gillis-tom-woodruff-2/",
-      "tier": "firsthand_creator_interview",
-      "scope": "Predalien animatronic not filmed; stunt suit vs painted concepts",
-      "pageChecked": "search_result_or_page_text",
-      "individualImageVerified": false,
-      "licenseRights": "unverified"
-    },
     "avprStills": {
       "url": "https://www.avpgalaxy.net/avp-movies/avp-requiem/gallery/production-stills/",
       "tier": "secondary_stills",
@@ -801,17 +793,16 @@
       "name": "Facehugger 1986",
       "kind": "creature",
       "variantStatus": "screen",
-      "referenceLeads": [
-        "queenAnniv"
-      ],
+      "referenceLeads": [],
       "priorGeneralPages": 3,
       "priorDomains": 2,
       "hostCountAfter": 2,
-      "subjectSpecificPrimaryLeads": 1,
+      "subjectSpecificPrimaryLeads": 0,
       "evidenceGapCodes": [
         "no_multi_view_approved",
         "no_direct_screen_to_prop_match",
         "no_asset_rights",
+        "no_subject_specific_primary_evidence",
         "anatomy_morphology_and_motion_pending"
       ],
       "productionReady": false,
@@ -819,7 +810,7 @@
       "verifiedViews": 0,
       "finalSprites": 0,
       "visualMatchingStatus": "not_certified",
-      "triage": "P1_review_exact_item_and_angles"
+      "triage": "P0_find_specific_primary"
     },
     {
       "id": "v66-f86-013",
@@ -1231,9 +1222,7 @@
       "name": "Fifield infecté — maquillage et CGI",
       "kind": "creature",
       "variantStatus": "screen",
-      "referenceLeads": [
-        "promGallery"
-      ],
+      "referenceLeads": [],
       "priorGeneralPages": 2,
       "priorDomains": 1,
       "hostCountAfter": 1,
@@ -1260,9 +1249,7 @@
       "name": "Hammerpede — tête déployée",
       "kind": "creature",
       "variantStatus": "screen",
-      "referenceLeads": [
-        "promGallery"
-      ],
+      "referenceLeads": [],
       "priorGeneralPages": 3,
       "priorDomains": 2,
       "hostCountAfter": 2,
@@ -1288,9 +1275,7 @@
       "name": "Trilobite — formes de croissance",
       "kind": "creature",
       "variantStatus": "screen",
-      "referenceLeads": [
-        "promGallery"
-      ],
+      "referenceLeads": [],
       "priorGeneralPages": 2,
       "priorDomains": 1,
       "hostCountAfter": 1,
@@ -1317,9 +1302,7 @@
       "name": "Deacon — naissance finale",
       "kind": "creature",
       "variantStatus": "screen",
-      "referenceLeads": [
-        "promGallery"
-      ],
+      "referenceLeads": [],
       "priorGeneralPages": 2,
       "priorDomains": 1,
       "hostCountAfter": 1,
@@ -2047,7 +2030,7 @@
       "variantStatus": "screen",
       "referenceLeads": [
         "avprConcept",
-        "avprADI",
+        "adiInterview",
         "avprStills"
       ],
       "priorGeneralPages": 3,
@@ -2076,7 +2059,7 @@
       "kind": "creature",
       "variantStatus": "screen",
       "referenceLeads": [
-        "avprADI",
+        "adiInterview",
         "avprConcept",
         "avprStills"
       ],
@@ -2106,7 +2089,7 @@
       "kind": "creature",
       "variantStatus": "screen",
       "referenceLeads": [
-        "avprADI",
+        "adiInterview",
         "avprStills"
       ],
       "priorGeneralPages": 2,
@@ -7598,10 +7581,10 @@
     }
   ],
   "review": {
-    "subjectSpecificEnrichments": 57,
-    "stillMissingSubjectSpecific": 3,
+    "subjectSpecificEnrichments": 52,
+    "stillMissingSubjectSpecific": 8,
     "newFilmWeaponOrProductionVariants": 34,
-    "sourcePagesIdentified": 59,
+    "sourcePagesIdentified": 58,
     "byFilm": {
       "F79": {
         "filmTargets": 6,
@@ -7611,8 +7594,8 @@
       },
       "F86": {
         "filmTargets": 9,
-        "enriched": 9,
-        "remainingWithoutNewSpecificEvidence": 0,
+        "enriched": 8,
+        "remainingWithoutNewSpecificEvidence": 1,
         "newWeaponTargets": 5
       },
       "F92": {
@@ -7629,8 +7612,8 @@
       },
       "P12": {
         "filmTargets": 6,
-        "enriched": 5,
-        "remainingWithoutNewSpecificEvidence": 1,
+        "enriched": 1,
+        "remainingWithoutNewSpecificEvidence": 5,
         "newWeaponTargets": 2
       },
       "C17": {
