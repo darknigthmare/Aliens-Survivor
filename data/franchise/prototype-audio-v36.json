@@ -1,0 +1,46 @@
+{
+  "records": [
+    {
+      "work": "Aliens NES prototype",
+      "name": "Chestburster",
+      "url": "https://www.spriters-resource.com/nes/aliensprototype/asset/91554/",
+      "width": 352,
+      "height": 371,
+      "kind": "prototype",
+      "retainDistinctVariants": true,
+      "metadataReviewed": true,
+      "mediaInspected": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "work": "Infestation DS",
+      "name": "Marines",
+      "kind": "audio",
+      "indexOnly": true,
+      "mediaInspected": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "work": "Infestation DS",
+      "name": "Weapons",
+      "kind": "audio",
+      "indexOnly": true,
+      "mediaInspected": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "work": "Infestation DS",
+      "name": "Xenomorphs",
+      "kind": "audio",
+      "indexOnly": true,
+      "mediaInspected": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    }
+  ],
+  "audioIndex": "https://sounds.spriters-resource.com/ds_dsi/aliensinfestation/",
+  "review": "2026-11-29 web search results; individual Chestburster metadata and audio index only"
+}
