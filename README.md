@@ -1,6 +1,6 @@
 # ALIENS: SURVIVOR
 
-**BIBLE DE JEU — préproduction v0.4, 29 novembre 2026**
+**BIBLE DE JEU — préproduction v0.5, 29 novembre 2026**
 
 Fan-project non officiel : un **survivor-like de survie horrifique dans l'univers Alien**, avec la boucle de progression et les hordes de Vampire Survivors, mais une direction artistique 2D cinématographique fidèle aux références, et une identité de gameplay propre (détecteur de mouvements, acide, munitions, escouade, extraction et reines).
 
@@ -55,6 +55,10 @@ Registres : [worldgen](data/worldgen.v1.json), [présentation](data/presentation
 - [34 PRODUCTION MATRIX](docs/bible/34_PRODUCTION_MATRIX.md)
 
 [Registre des systèmes candidats](data/production-systems.v1.json).
+
+## Fédération v0.5 — univers étendu
+
+[Catalogue fédéré Alien / AVP](docs/bible/35_FRANCHISE_CATALOG.md) : 3419 lignes sources (dont 652 identités centrales Alien Base), 233 œuvres/gammes candidates et 320 pistes documentaires externes. Ne pas additionner ces chiffres comme des entités uniques. Voir [index](data/franchise/base/index.v1.json) et [recherche externe](data/franchise/external-research.v1.json).
 
 ## Direction
 

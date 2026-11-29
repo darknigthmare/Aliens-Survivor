@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "source": "alien_base",
+  "revision": "67c4de6bef6c6b2d7148c0547684f274f3454fc0",
+  "scope": "identity_projection_of_selected_primary_and_research_registries",
+  "totalRows": 3419,
+  "files": [
+    {
+      "path": "data/franchise/base/central.json",
+      "count": 652
+    },
+    {
+      "path": "data/franchise/base/arsenal-master.json",
+      "count": 200
+    },
+    {
+      "path": "data/franchise/base/weapon-research.json",
+      "count": 129
+    },
+    {
+      "path": "data/franchise/base/bioforms.json",
+      "count": 26
+    },
+    {
+      "path": "data/franchise/base/screen-equipment.json",
+      "count": 68
+    },
+    {
+      "path": "data/franchise/base/enemy-families.json",
+      "count": 52
+    },
+    {
+      "path": "data/franchise/base/enemy-variants.json",
+      "count": 571
+    },
+    {
+      "path": "data/franchise/base/profiles.json",
+      "count": 115
+    },
+    {
+      "path": "data/franchise/base/legacy-catalog.json",
+      "count": 68
+    },
+    {
+      "path": "data/franchise/base/personnel.json",
+      "count": 46
+    },
+    {
+      "path": "data/franchise/base/locations.json",
+      "count": 59
+    },
+    {
+      "path": "data/franchise/base/vehicles.json",
+      "count": 36
+    },
+    {
+      "path": "data/franchise/base/factions.json",
+      "count": 12
+    },
+    {
+      "path": "data/franchise/base/equipment-seeds.json",
+      "count": 30
+    },
+    {
+      "path": "data/franchise/base/yautja-armory.json",
+      "count": 36
+    },
+    {
+      "path": "data/franchise/base/apex.json",
+      "count": 732
+    },
+    {
+      "path": "data/franchise/base/media.json",
+      "count": 29
+    },
+    {
+      "path": "data/franchise/base/afe2.json",
+      "count": 35
+    },
+    {
+      "path": "data/franchise/base/xeno-trace.json",
+      "count": 10
+    },
+    {
+      "path": "data/franchise/base/hive-ascension.json",
+      "count": 104
+    },
+    {
+      "path": "data/franchise/base/morphology.json",
+      "count": 18
+    },
+    {
+      "path": "data/franchise/base/legacy-morphology.json",
+      "count": 58
+    },
+    {
+      "path": "data/franchise/base/long-hunt.json",
+      "count": 53
+    },
+    {
+      "path": "data/franchise/base/musou.json",
+      "count": 100
+    },
+    {
+      "path": "data/franchise/base/companions.json",
+      "count": 11
+    },
+    {
+      "path": "data/franchise/base/tcg.json",
+      "count": 158
+    },
+    {
+      "path": "data/franchise/base/whw-equipment.json",
+      "count": 11
+    }
+  ],
+  "identityPolicy": "source-scoped rows overlap; only central IDs are registry identities; candidate links are not confirmed",
+  "excluded": "Raw private files, proprietary artwork, other-game stats, secrets; redundant archived revisions and additional research not yet mapped."
+}
