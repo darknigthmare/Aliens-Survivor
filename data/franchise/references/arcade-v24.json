@@ -1,0 +1,800 @@
+{
+  "sources": {
+    "cap": "https://avp.fandom.com/wiki/Alien_vs._Predator_%281994_arcade_game%29",
+    "sprite": "https://www.spriters-resource.com/arcade/alienvspredator/",
+    "overview": "https://www.avpcentral.com/alien-vs-predator-arcade",
+    "video": "https://www.youtube.com/watch?v=DEoq2HbmRLs",
+    "guide": "https://gamefaqs.gamespot.com/arcade/583716-alien-vs-predator/faqs/41975",
+    "konami": "https://www.avpcentral.com/aliens-the-arcade-game",
+    "sega": "https://en.wikipedia.org/wiki/Alien_3%3A_The_Gun",
+    "snes": "https://strategywiki.org/wiki/Alien_vs_Predator/Walkthrough"
+  },
+  "records": [
+    {
+      "id": "v24-1",
+      "work": "AVP Capcom",
+      "kind": "playable",
+      "name": "Linn Kurosawa",
+      "sourceIds": [
+        "cap",
+        "overview"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-2",
+      "work": "AVP Capcom",
+      "kind": "playable",
+      "name": "Dutch Schaefer",
+      "sourceIds": [
+        "cap",
+        "overview"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-3",
+      "work": "AVP Capcom",
+      "kind": "playable",
+      "name": "Predator Hunter",
+      "sourceIds": [
+        "cap",
+        "overview"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-4",
+      "work": "AVP Capcom",
+      "kind": "playable",
+      "name": "Predator Warrior",
+      "sourceIds": [
+        "cap",
+        "overview"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-5",
+      "work": "AVP Capcom",
+      "kind": "enemy",
+      "name": "Facehugger",
+      "sourceIds": [
+        "cap",
+        "sprite"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-6",
+      "work": "AVP Capcom",
+      "kind": "enemy",
+      "name": "Chestburster",
+      "sourceIds": [
+        "cap",
+        "sprite"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-7",
+      "work": "AVP Capcom",
+      "kind": "enemy",
+      "name": "Predalien Chestburster",
+      "sourceIds": [
+        "cap",
+        "sprite"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-8",
+      "work": "AVP Capcom",
+      "kind": "enemy",
+      "name": "Stalker (Drone)",
+      "sourceIds": [
+        "cap",
+        "sprite"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-9",
+      "work": "AVP Capcom",
+      "kind": "enemy",
+      "name": "Defender",
+      "sourceIds": [
+        "cap",
+        "sprite"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-10",
+      "work": "AVP Capcom",
+      "kind": "enemy",
+      "name": "Runner",
+      "sourceIds": [
+        "cap",
+        "sprite"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-11",
+      "work": "AVP Capcom",
+      "kind": "enemy",
+      "name": "Warrior",
+      "sourceIds": [
+        "cap",
+        "sprite"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-12",
+      "work": "AVP Capcom",
+      "kind": "enemy",
+      "name": "Smasher",
+      "sourceIds": [
+        "cap",
+        "sprite"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-13",
+      "work": "AVP Capcom",
+      "kind": "enemy",
+      "name": "Royal Guard",
+      "sourceIds": [
+        "cap",
+        "sprite"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-14",
+      "work": "AVP Capcom",
+      "kind": "enemy",
+      "name": "Private",
+      "sourceIds": [
+        "cap",
+        "sprite"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-15",
+      "work": "AVP Capcom",
+      "kind": "enemy",
+      "name": "Corporal",
+      "sourceIds": [
+        "cap",
+        "sprite"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-16",
+      "work": "AVP Capcom",
+      "kind": "enemy",
+      "name": "Sergeant",
+      "sourceIds": [
+        "cap",
+        "sprite"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-17",
+      "work": "AVP Capcom",
+      "kind": "enemy",
+      "name": "Zombies",
+      "sourceIds": [
+        "cap",
+        "sprite"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-18",
+      "work": "AVP Capcom",
+      "kind": "boss",
+      "name": "Chrysalis",
+      "sourceIds": [
+        "cap",
+        "overview",
+        "video"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-19",
+      "work": "AVP Capcom",
+      "kind": "boss",
+      "name": "Razor Claws",
+      "sourceIds": [
+        "cap",
+        "overview",
+        "video"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-20",
+      "work": "AVP Capcom",
+      "kind": "boss",
+      "name": "Arachnoid",
+      "sourceIds": [
+        "cap",
+        "overview",
+        "video"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-21",
+      "work": "AVP Capcom",
+      "kind": "boss",
+      "name": "Queen",
+      "sourceIds": [
+        "cap",
+        "overview",
+        "video"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-22",
+      "work": "AVP Capcom",
+      "kind": "boss",
+      "name": "Power Loader",
+      "sourceIds": [
+        "cap",
+        "overview",
+        "video"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-23",
+      "work": "AVP Capcom",
+      "kind": "boss",
+      "name": "Mad Predator",
+      "sourceIds": [
+        "cap",
+        "overview",
+        "video"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-24",
+      "work": "AVP Capcom",
+      "kind": "boss",
+      "name": "General Bush",
+      "sourceIds": [
+        "cap",
+        "overview",
+        "video"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-25",
+      "work": "AVP Capcom",
+      "kind": "stage",
+      "name": "City of Despair",
+      "sourceIds": [
+        "overview",
+        "video"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-26",
+      "work": "AVP Capcom",
+      "kind": "stage",
+      "name": "War in the Underpass",
+      "sourceIds": [
+        "overview",
+        "video"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-27",
+      "work": "AVP Capcom",
+      "kind": "stage",
+      "name": "Forced Assault",
+      "sourceIds": [
+        "overview",
+        "video"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-28",
+      "work": "AVP Capcom",
+      "kind": "stage",
+      "name": "Assault on a Queen",
+      "sourceIds": [
+        "overview",
+        "video"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-29",
+      "work": "AVP Capcom",
+      "kind": "stage",
+      "name": "Secrets",
+      "sourceIds": [
+        "overview",
+        "video"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-30",
+      "work": "AVP Capcom",
+      "kind": "stage",
+      "name": "Nightmare in the Lab",
+      "sourceIds": [
+        "overview",
+        "video"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-31",
+      "work": "AVP Capcom",
+      "kind": "stage",
+      "name": "Hunt's End",
+      "sourceIds": [
+        "overview",
+        "video"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-32",
+      "work": "AVP Capcom",
+      "kind": "prop",
+      "name": "Egg Chamber",
+      "sourceIds": [
+        "sprite"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-33",
+      "work": "AVP Capcom",
+      "kind": "prop",
+      "name": "APC",
+      "sourceIds": [
+        "sprite"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-34",
+      "work": "AVP Capcom",
+      "kind": "prop",
+      "name": "Character Select",
+      "sourceIds": [
+        "sprite"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-35",
+      "work": "Aliens Konami",
+      "kind": "character",
+      "name": "Ripley",
+      "sourceIds": [
+        "konami"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-36",
+      "work": "Aliens Konami",
+      "kind": "character",
+      "name": "Hicks",
+      "sourceIds": [
+        "konami"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-37",
+      "work": "Aliens Konami",
+      "kind": "character",
+      "name": "Newt",
+      "sourceIds": [
+        "konami"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-38",
+      "work": "Aliens Konami",
+      "kind": "enemy_variant",
+      "name": "Pink adult",
+      "sourceIds": [
+        "konami"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-39",
+      "work": "Aliens Konami",
+      "kind": "enemy_variant",
+      "name": "Green Facehugger",
+      "sourceIds": [
+        "konami"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-40",
+      "work": "Aliens Konami",
+      "kind": "enemy_variant",
+      "name": "Purple Runner",
+      "sourceIds": [
+        "konami"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-41",
+      "work": "Aliens Konami",
+      "kind": "enemy_variant",
+      "name": "Orange jumper",
+      "sourceIds": [
+        "konami"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-42",
+      "work": "Aliens Konami",
+      "kind": "enemy_variant",
+      "name": "Wall host Chestburster",
+      "sourceIds": [
+        "konami"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-43",
+      "work": "Aliens Konami",
+      "kind": "enemy_variant",
+      "name": "Queen",
+      "sourceIds": [
+        "konami"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-44",
+      "work": "Aliens Konami",
+      "kind": "stage",
+      "name": "Colony",
+      "sourceIds": [
+        "konami"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-45",
+      "work": "Aliens Konami",
+      "kind": "stage",
+      "name": "Factory",
+      "sourceIds": [
+        "konami"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-46",
+      "work": "Aliens Konami",
+      "kind": "stage",
+      "name": "Queen den",
+      "sourceIds": [
+        "konami"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-47",
+      "work": "Aliens Konami",
+      "kind": "stage",
+      "name": "Escape Route",
+      "sourceIds": [
+        "konami"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-48",
+      "work": "Aliens Konami",
+      "kind": "stage",
+      "name": "Sulaco",
+      "sourceIds": [
+        "konami"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-49",
+      "work": "Aliens Konami",
+      "kind": "stage",
+      "name": "APC sequence",
+      "sourceIds": [
+        "konami"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-50",
+      "work": "Alien 3 The Gun",
+      "kind": "enemy",
+      "name": "Giant Facehugger",
+      "sourceIds": [
+        "sega"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-51",
+      "work": "Alien 3 The Gun",
+      "kind": "enemy",
+      "name": "Weyland-Yutani troops",
+      "sourceIds": [
+        "sega"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-52",
+      "work": "Alien 3 The Gun",
+      "kind": "enemy",
+      "name": "Unidentified man",
+      "sourceIds": [
+        "sega"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-53",
+      "work": "Alien 3 The Gun",
+      "kind": "stage",
+      "name": "Sulaco",
+      "sourceIds": [
+        "sega"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-54",
+      "work": "Alien 3 The Gun",
+      "kind": "stage",
+      "name": "Mess Hall",
+      "sourceIds": [
+        "sega"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-55",
+      "work": "Alien 3 The Gun",
+      "kind": "stage",
+      "name": "Infirmary",
+      "sourceIds": [
+        "sega"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-56",
+      "work": "Alien 3 The Gun",
+      "kind": "stage",
+      "name": "Lead Works",
+      "sourceIds": [
+        "sega"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-57",
+      "work": "AVP SNES 1993",
+      "kind": "boss",
+      "name": "Aquatic Alien",
+      "sourceIds": [
+        "snes"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-58",
+      "work": "AVP SNES 1993",
+      "kind": "boss",
+      "name": "Gorilla Alien",
+      "sourceIds": [
+        "snes"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-59",
+      "work": "AVP SNES 1993",
+      "kind": "boss",
+      "name": "Chestburster group",
+      "sourceIds": [
+        "snes"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-60",
+      "work": "AVP SNES 1993",
+      "kind": "boss",
+      "name": "Bat Alien",
+      "sourceIds": [
+        "snes"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-61",
+      "work": "AVP SNES 1993",
+      "kind": "boss",
+      "name": "Snake Alien",
+      "sourceIds": [
+        "snes"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    },
+    {
+      "id": "v24-62",
+      "work": "AVP SNES 1993",
+      "kind": "boss",
+      "name": "Queen",
+      "sourceIds": [
+        "snes"
+      ],
+      "status": "planned_pending_visual_review",
+      "verifiedViews": [],
+      "retainConceptAndCut": true
+    }
+  ],
+  "regionNotes": [
+    "Konami Japanese release omits APC sequences and Newt according to secondary source"
+  ],
+  "review": "search excerpts only; sprite sheets and videos not inspected"
+}

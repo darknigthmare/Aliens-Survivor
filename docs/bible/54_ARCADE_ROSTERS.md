@@ -1,0 +1,2 @@
+# 54 — Inventaire arcade et SNES
+62 dossiers candidats, huit sources. Capcom : sept stages et sept identités boss (rencontres Queen distinctes à documenter). Archive Spriters Resource : 24 entrées, pas exhaustives. Konami : variantes régionales à séparer. Sega : inventaire partiel. SNES : six rencontres boss séparées de Capcom. Tout concept ou contenu coupé distinct est conservé dès preuve. Aucun sprite extrait ni angle certifié.
