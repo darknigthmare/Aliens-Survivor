@@ -1,0 +1,2 @@
+# 75 — Fireteam Elite cosmétiques
+61 entrées de suivi. Notes officielles : 40 déclinaisons de tenues sur trois packs; 12 accessoires de tête, six éléments Hardened, trois accessoires Veteran selon source secondaire. Répartition par classe Nostromo déduite, à contrôler; les déclinaisons peuvent partager les mêmes sprites. Reconnaissance ACM confirmé par SEGA mais noms encore absents. Aucun pixel inspecté. Conserver concepts et contenus coupés attestés.

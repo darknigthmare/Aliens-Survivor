@@ -1,0 +1,805 @@
+{
+  "sources": {
+    "notes": "https://www.aliensfireteamelite.com/en/releasenotes/",
+    "hardened": "https://store.steampowered.com/app/1643355/",
+    "recon": "https://store.steampowered.com/app/219441/",
+    "veteran": "https://www.wepc.com/news/aliens-fireteam-elite-cosmetics-list/0/"
+  },
+  "records": [
+    {
+      "id": "v45-1",
+      "work": "Fireteam Elite",
+      "pack": "Frontier Freelancer",
+      "kind": "kit_skin",
+      "name": "APEsuit Mk.3 / Gunner",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-2",
+      "work": "Fireteam Elite",
+      "pack": "Frontier Freelancer",
+      "kind": "kit_skin",
+      "name": "APEsuit Mk.3 / Demolisher",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-3",
+      "work": "Fireteam Elite",
+      "pack": "Frontier Freelancer",
+      "kind": "kit_skin",
+      "name": "APEsuit Mk.3 / Technician",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-4",
+      "work": "Fireteam Elite",
+      "pack": "Frontier Freelancer",
+      "kind": "kit_skin",
+      "name": "APEsuit Mk.3 / Doc",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-5",
+      "work": "Fireteam Elite",
+      "pack": "Frontier Freelancer",
+      "kind": "kit_skin",
+      "name": "APEsuit Mk.3 / Recon",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-6",
+      "work": "Fireteam Elite",
+      "pack": "Frontier Freelancer",
+      "kind": "kit_skin",
+      "name": "APEsuit Mk.3 / Phalanx",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-7",
+      "work": "Fireteam Elite",
+      "pack": "Frontier Freelancer",
+      "kind": "kit_skin",
+      "name": "APEsuit Mk.3 / Lancer",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-8",
+      "work": "Fireteam Elite",
+      "pack": "Frontier Freelancer",
+      "kind": "kit_skin",
+      "name": "Seegson Maintenance / Gunner",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-9",
+      "work": "Fireteam Elite",
+      "pack": "Frontier Freelancer",
+      "kind": "kit_skin",
+      "name": "Seegson Maintenance / Demolisher",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-10",
+      "work": "Fireteam Elite",
+      "pack": "Frontier Freelancer",
+      "kind": "kit_skin",
+      "name": "Seegson Maintenance / Technician",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-11",
+      "work": "Fireteam Elite",
+      "pack": "Frontier Freelancer",
+      "kind": "kit_skin",
+      "name": "Seegson Maintenance / Doc",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-12",
+      "work": "Fireteam Elite",
+      "pack": "Frontier Freelancer",
+      "kind": "kit_skin",
+      "name": "Seegson Maintenance / Recon",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-13",
+      "work": "Fireteam Elite",
+      "pack": "Frontier Freelancer",
+      "kind": "kit_skin",
+      "name": "Seegson Maintenance / Phalanx",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-14",
+      "work": "Fireteam Elite",
+      "pack": "Frontier Freelancer",
+      "kind": "kit_skin",
+      "name": "Seegson Maintenance / Lancer",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-15",
+      "work": "Fireteam Elite",
+      "pack": "UACM Frontline",
+      "kind": "kit_skin",
+      "name": "MK.57 Compression Suit / Gunner",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-16",
+      "work": "Fireteam Elite",
+      "pack": "UACM Frontline",
+      "kind": "kit_skin",
+      "name": "MK.57 Compression Suit / Demolisher",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-17",
+      "work": "Fireteam Elite",
+      "pack": "UACM Frontline",
+      "kind": "kit_skin",
+      "name": "MK.57 Compression Suit / Technician",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-18",
+      "work": "Fireteam Elite",
+      "pack": "UACM Frontline",
+      "kind": "kit_skin",
+      "name": "MK.57 Compression Suit / Doc",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-19",
+      "work": "Fireteam Elite",
+      "pack": "UACM Frontline",
+      "kind": "kit_skin",
+      "name": "MK.57 Compression Suit / Recon",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-20",
+      "work": "Fireteam Elite",
+      "pack": "UACM Frontline",
+      "kind": "kit_skin",
+      "name": "MK.57 Compression Suit / Phalanx",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-21",
+      "work": "Fireteam Elite",
+      "pack": "UACM Frontline",
+      "kind": "kit_skin",
+      "name": "MK.57 Compression Suit / Lancer",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-22",
+      "work": "Fireteam Elite",
+      "pack": "UACM Frontline",
+      "kind": "kit_skin",
+      "name": "Marine Utility Jumpsuit / Gunner",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-23",
+      "work": "Fireteam Elite",
+      "pack": "UACM Frontline",
+      "kind": "kit_skin",
+      "name": "Marine Utility Jumpsuit / Demolisher",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-24",
+      "work": "Fireteam Elite",
+      "pack": "UACM Frontline",
+      "kind": "kit_skin",
+      "name": "Marine Utility Jumpsuit / Technician",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-25",
+      "work": "Fireteam Elite",
+      "pack": "UACM Frontline",
+      "kind": "kit_skin",
+      "name": "Marine Utility Jumpsuit / Doc",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-26",
+      "work": "Fireteam Elite",
+      "pack": "UACM Frontline",
+      "kind": "kit_skin",
+      "name": "Marine Utility Jumpsuit / Recon",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-27",
+      "work": "Fireteam Elite",
+      "pack": "UACM Frontline",
+      "kind": "kit_skin",
+      "name": "Marine Utility Jumpsuit / Phalanx",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-28",
+      "work": "Fireteam Elite",
+      "pack": "UACM Frontline",
+      "kind": "kit_skin",
+      "name": "Marine Utility Jumpsuit / Lancer",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-29",
+      "work": "Fireteam Elite",
+      "pack": "Nostromo Salvage",
+      "kind": "kit_skin",
+      "name": "Nostromo Crew Jacket / Gunner",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-30",
+      "work": "Fireteam Elite",
+      "pack": "Nostromo Salvage",
+      "kind": "kit_skin",
+      "name": "Nostromo Crew Jacket / Demolisher",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-31",
+      "work": "Fireteam Elite",
+      "pack": "Nostromo Salvage",
+      "kind": "kit_skin",
+      "name": "Nostromo Crew Jacket / Technician",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-32",
+      "work": "Fireteam Elite",
+      "pack": "Nostromo Salvage",
+      "kind": "kit_skin",
+      "name": "Nostromo Crew Jacket / Doc",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-33",
+      "work": "Fireteam Elite",
+      "pack": "Nostromo Salvage",
+      "kind": "kit_skin",
+      "name": "Nostromo Crew Jacket / Recon",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-34",
+      "work": "Fireteam Elite",
+      "pack": "Nostromo Salvage",
+      "kind": "kit_skin",
+      "name": "Nostromo Crew Jacket / Phalanx",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-35",
+      "work": "Fireteam Elite",
+      "pack": "Nostromo Salvage",
+      "kind": "kit_skin",
+      "name": "Nostromo Flightsuit / Gunner",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-36",
+      "work": "Fireteam Elite",
+      "pack": "Nostromo Salvage",
+      "kind": "kit_skin",
+      "name": "Nostromo Flightsuit / Demolisher",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-37",
+      "work": "Fireteam Elite",
+      "pack": "Nostromo Salvage",
+      "kind": "kit_skin",
+      "name": "Nostromo Flightsuit / Technician",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-38",
+      "work": "Fireteam Elite",
+      "pack": "Nostromo Salvage",
+      "kind": "kit_skin",
+      "name": "Nostromo Flightsuit / Doc",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-39",
+      "work": "Fireteam Elite",
+      "pack": "Nostromo Salvage",
+      "kind": "kit_skin",
+      "name": "Nostromo Flightsuit / Recon",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-40",
+      "work": "Fireteam Elite",
+      "pack": "Nostromo Salvage",
+      "kind": "kit_skin",
+      "name": "Nostromo Flightsuit / Phalanx",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-41",
+      "work": "Fireteam Elite",
+      "pack": "Frontier Freelancer",
+      "kind": "head",
+      "name": "APEsuit Helmet Mk.3",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-42",
+      "work": "Fireteam Elite",
+      "pack": "Frontier Freelancer",
+      "kind": "head",
+      "name": "Mask - Skull",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-43",
+      "work": "Fireteam Elite",
+      "pack": "Frontier Freelancer",
+      "kind": "head",
+      "name": "Pilot Helmet",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-44",
+      "work": "Fireteam Elite",
+      "pack": "Frontier Freelancer",
+      "kind": "head",
+      "name": "Night Vision Goggles",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-45",
+      "work": "Fireteam Elite",
+      "pack": "UACM Frontline",
+      "kind": "head",
+      "name": "Bucket Hat",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-46",
+      "work": "Fireteam Elite",
+      "pack": "UACM Frontline",
+      "kind": "head",
+      "name": "Mk.57 Compression Helmet",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-47",
+      "work": "Fireteam Elite",
+      "pack": "UACM Frontline",
+      "kind": "head",
+      "name": "Tactical Helmet",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-48",
+      "work": "Fireteam Elite",
+      "pack": "UACM Frontline",
+      "kind": "head",
+      "name": "Anti-Glare Goggles",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-49",
+      "work": "Fireteam Elite",
+      "pack": "Nostromo Salvage",
+      "kind": "head",
+      "name": "Parade Dress Beret",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-50",
+      "work": "Fireteam Elite",
+      "pack": "Nostromo Salvage",
+      "kind": "head",
+      "name": "Vintage Aviator",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-51",
+      "work": "Fireteam Elite",
+      "pack": "Nostromo Salvage",
+      "kind": "head",
+      "name": "Gas Mask",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-52",
+      "work": "Fireteam Elite",
+      "pack": "Nostromo Salvage",
+      "kind": "head",
+      "name": "Durag",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-53",
+      "work": "Fireteam Elite",
+      "pack": "Hardened Marine",
+      "kind": "head",
+      "name": "Bandana",
+      "sourceIds": [
+        "hardened"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-54",
+      "work": "Fireteam Elite",
+      "pack": "Hardened Marine",
+      "kind": "weapon_color",
+      "name": "Digital Red Camo",
+      "sourceIds": [
+        "hardened"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-55",
+      "work": "Fireteam Elite",
+      "pack": "Hardened Marine",
+      "kind": "decal",
+      "name": "Adios",
+      "sourceIds": [
+        "hardened"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-56",
+      "work": "Fireteam Elite",
+      "pack": "Hardened Marine",
+      "kind": "decal",
+      "name": "Endeavor",
+      "sourceIds": [
+        "hardened"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-57",
+      "work": "Fireteam Elite",
+      "pack": "Hardened Marine",
+      "kind": "decal",
+      "name": "Flames",
+      "sourceIds": [
+        "hardened"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-58",
+      "work": "Fireteam Elite",
+      "pack": "Hardened Marine",
+      "kind": "emote",
+      "name": "Chestburster",
+      "sourceIds": [
+        "hardened"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-59",
+      "work": "Fireteam Elite",
+      "pack": "Endeavor Veteran",
+      "kind": "head",
+      "name": "Headset Helmet",
+      "sourceIds": [
+        "veteran"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-60",
+      "work": "Fireteam Elite",
+      "pack": "Endeavor Veteran",
+      "kind": "head",
+      "name": "Ballistic Helmet",
+      "sourceIds": [
+        "veteran"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v45-61",
+      "work": "Fireteam Elite",
+      "pack": "Endeavor Veteran",
+      "kind": "head",
+      "name": "Vintage Sulaco Cap",
+      "sourceIds": [
+        "veteran"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    }
+  ],
+  "notes": "Class mappings on Nostromo use launch order assumption; verify in game. Reconnaissance official listing confirms customization categories, not names. No images inspected.",
+  "rights": "not_cleared"
+}
