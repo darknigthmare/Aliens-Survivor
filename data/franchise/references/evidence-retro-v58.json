@@ -1,0 +1,496 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "gb": "https://www.spriters-resource.com/game_boy_gbc/alien3/",
+    "sheet122654": "https://www.spriters-resource.com/game_boy_gbc/alien3/asset/122654/",
+    "sheet122653": "https://www.spriters-resource.com/game_boy_gbc/alien3/asset/122653/",
+    "sheet122652": "https://www.spriters-resource.com/game_boy_gbc/alien3/asset/122652/",
+    "sheet122647": "https://www.spriters-resource.com/game_boy_gbc/alien3/asset/122647/",
+    "sheet122648": "https://www.spriters-resource.com/game_boy_gbc/alien3/asset/122648/",
+    "sheet122650": "https://www.spriters-resource.com/game_boy_gbc/alien3/asset/122650/",
+    "sheet122649": "https://www.spriters-resource.com/game_boy_gbc/alien3/asset/122649/",
+    "sheet122651": "https://www.spriters-resource.com/game_boy_gbc/alien3/asset/122651/",
+    "sheet122657": "https://www.spriters-resource.com/game_boy_gbc/alien3/asset/122657/",
+    "sheet218142": "https://www.spriters-resource.com/game_boy_gbc/alien3/asset/218142/",
+    "md": "https://www.spriters-resource.com/sega_genesis/alien3/",
+    "sheet30170": "https://www.spriters-resource.com/sega_genesis/alien3/asset/30170/",
+    "sheet30172": "https://www.spriters-resource.com/sega_genesis/alien3/asset/30172/",
+    "sheet30174": "https://www.spriters-resource.com/sega_genesis/alien3/asset/30174/",
+    "sheet86428": "https://www.spriters-resource.com/sega_genesis/alien3/asset/86428/",
+    "sheet86357": "https://www.spriters-resource.com/sega_genesis/alien3/asset/86357/",
+    "nes": "https://www.spriters-resource.com/nes/alien/asset/471699/page-1/",
+    "snes": "https://www.spriters-resource.com/snes/alien3/asset/40934/?source=genre",
+    "thanatos": "https://www.spriters-resource.com/game_boy_gbc/aliensthanatosencounter/asset/193287/"
+  },
+  "records": [
+    {
+      "id": "v58-retro-001",
+      "work": "Alien 3 Game Boy",
+      "kind": "sprite_sheet",
+      "name": "Ripley",
+      "sourceIds": [
+        "gb"
+      ],
+      "evidenceStatus": "index_only_page_blocked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "assetId": "122656",
+      "assetPage": "https://www.spriters-resource.com/game_boy_gbc/alien3/asset/122656/",
+      "access": "403_forbidden"
+    },
+    {
+      "id": "v58-retro-002",
+      "work": "Alien 3 Game Boy",
+      "kind": "sprite_sheet",
+      "name": "Aliens",
+      "sourceIds": [
+        "gb"
+      ],
+      "evidenceStatus": "index_only_page_blocked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "assetId": "122655",
+      "assetPage": "https://www.spriters-resource.com/game_boy_gbc/alien3/asset/122655/",
+      "access": "403_forbidden"
+    },
+    {
+      "id": "v58-retro-003",
+      "work": "Alien 3 Game Boy",
+      "kind": "sprite_sheet",
+      "name": "Inventory Screen",
+      "sourceIds": [
+        "gb",
+        "sheet122654"
+      ],
+      "evidenceStatus": "direct_image_inspected",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "partial_view_reviewed",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "assetId": "122654",
+      "assetPage": "https://www.spriters-resource.com/game_boy_gbc/alien3/asset/122654/",
+      "access": "metadata_page_opened",
+      "observedViews": [
+        {
+          "url": "https://www.spriters-resource.com/media/assets/120/122654.png?updated=1755479416",
+          "width": 176,
+          "height": 288,
+          "angle": "UI atlas",
+          "observations": "Monochrome inventory panel labelled WPN, USE, EXIT, INVENTORY, WEAPONS, SEE; slots and three rows of small weapon/item icons. Icon identities need separate review.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ]
+    },
+    {
+      "id": "v58-retro-004",
+      "work": "Alien 3 Game Boy",
+      "kind": "sprite_sheet",
+      "name": "Map Screen",
+      "sourceIds": [
+        "gb",
+        "sheet122653"
+      ],
+      "evidenceStatus": "metadata_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "assetId": "122653",
+      "assetPage": "https://www.spriters-resource.com/game_boy_gbc/alien3/asset/122653/",
+      "access": "metadata_page_opened"
+    },
+    {
+      "id": "v58-retro-005",
+      "work": "Alien 3 Game Boy",
+      "kind": "sprite_sheet",
+      "name": "Map Tiles",
+      "sourceIds": [
+        "gb",
+        "sheet122652"
+      ],
+      "evidenceStatus": "direct_image_inspected",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "partial_view_reviewed",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "assetId": "122652",
+      "assetPage": "https://www.spriters-resource.com/game_boy_gbc/alien3/asset/122652/",
+      "access": "metadata_page_opened",
+      "observedViews": [
+        {
+          "url": "https://www.spriters-resource.com/media/assets/119/122652.png?updated=1755479416",
+          "width": 280,
+          "height": 496,
+          "angle": "tile atlas",
+          "observations": "Six labelled groups: surface, level 1, level 2, level 3, alien nest, air ducts. Monochrome patterned top-down architectural tiles on blue sheet background; grid and author credit separate from tiles.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ]
+    },
+    {
+      "id": "v58-retro-006",
+      "work": "Alien 3 Game Boy",
+      "kind": "sprite_sheet",
+      "name": "Ending",
+      "sourceIds": [
+        "gb",
+        "sheet122647"
+      ],
+      "evidenceStatus": "metadata_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "assetId": "122647",
+      "assetPage": "https://www.spriters-resource.com/game_boy_gbc/alien3/asset/122647/",
+      "access": "metadata_page_opened"
+    },
+    {
+      "id": "v58-retro-007",
+      "work": "Alien 3 Game Boy",
+      "kind": "sprite_sheet",
+      "name": "Title Screen",
+      "sourceIds": [
+        "gb",
+        "sheet122648"
+      ],
+      "evidenceStatus": "metadata_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "assetId": "122648",
+      "assetPage": "https://www.spriters-resource.com/game_boy_gbc/alien3/asset/122648/",
+      "access": "metadata_page_opened"
+    },
+    {
+      "id": "v58-retro-008",
+      "work": "Alien 3 Game Boy",
+      "kind": "sprite_sheet",
+      "name": "Fonts",
+      "sourceIds": [
+        "gb",
+        "sheet122650"
+      ],
+      "evidenceStatus": "metadata_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "assetId": "122650",
+      "assetPage": "https://www.spriters-resource.com/game_boy_gbc/alien3/asset/122650/",
+      "access": "metadata_page_opened"
+    },
+    {
+      "id": "v58-retro-009",
+      "work": "Alien 3 Game Boy",
+      "kind": "sprite_sheet",
+      "name": "Miscellaneous Tiles",
+      "sourceIds": [
+        "gb",
+        "sheet122649"
+      ],
+      "evidenceStatus": "metadata_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "assetId": "122649",
+      "assetPage": "https://www.spriters-resource.com/game_boy_gbc/alien3/asset/122649/",
+      "access": "metadata_page_opened"
+    },
+    {
+      "id": "v58-retro-010",
+      "work": "Alien 3 Game Boy",
+      "kind": "sprite_sheet",
+      "name": "Portraits",
+      "sourceIds": [
+        "gb",
+        "sheet122651"
+      ],
+      "evidenceStatus": "metadata_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "assetId": "122651",
+      "assetPage": "https://www.spriters-resource.com/game_boy_gbc/alien3/asset/122651/",
+      "access": "metadata_page_opened"
+    },
+    {
+      "id": "v58-retro-011",
+      "work": "Alien 3 Game Boy",
+      "kind": "sprite_sheet",
+      "name": "Prisoners",
+      "sourceIds": [
+        "gb",
+        "sheet122657"
+      ],
+      "evidenceStatus": "direct_image_inspected",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "partial_view_reviewed",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "assetId": "122657",
+      "assetPage": "https://www.spriters-resource.com/game_boy_gbc/alien3/asset/122657/",
+      "access": "metadata_page_opened",
+      "observedViews": [
+        {
+          "url": "https://www.spriters-resource.com/media/assets/120/122657.png?updated=1755479416",
+          "width": 168,
+          "height": 160,
+          "angle": "sprite atlas",
+          "observations": "Small monochrome human silhouettes arranged in pairs with changes of orientation and pose; labelled dying sequence. Not a verified eight-direction animation.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ]
+    },
+    {
+      "id": "v58-retro-012",
+      "work": "Alien 3 Game Boy",
+      "kind": "sprite_sheet",
+      "name": "Startup Screen",
+      "sourceIds": [
+        "gb",
+        "sheet218142"
+      ],
+      "evidenceStatus": "metadata_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "assetId": "218142",
+      "assetPage": "https://www.spriters-resource.com/game_boy_gbc/alien3/asset/218142/",
+      "access": "metadata_page_opened"
+    },
+    {
+      "id": "v58-retro-013",
+      "work": "Alien 3 Mega Drive",
+      "kind": "sprite_sheet",
+      "name": "Ellen Ripley",
+      "sourceIds": [
+        "md",
+        "sheet30170"
+      ],
+      "evidenceStatus": "metadata_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "assetId": "30170",
+      "assetPage": "https://www.spriters-resource.com/sega_genesis/alien3/asset/30170/",
+      "access": "metadata_page_opened"
+    },
+    {
+      "id": "v58-retro-014",
+      "work": "Alien 3 Mega Drive",
+      "kind": "sprite_sheet",
+      "name": "Facehugger & Egg",
+      "sourceIds": [
+        "md"
+      ],
+      "evidenceStatus": "index_only_page_blocked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "assetId": "8624",
+      "assetPage": "https://www.spriters-resource.com/sega_genesis/alien3/asset/8624/",
+      "access": "403_forbidden"
+    },
+    {
+      "id": "v58-retro-015",
+      "work": "Alien 3 Mega Drive",
+      "kind": "sprite_sheet",
+      "name": "Xenomorph (Crouched)",
+      "sourceIds": [
+        "md"
+      ],
+      "evidenceStatus": "index_only_page_blocked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "assetId": "30173",
+      "assetPage": "https://www.spriters-resource.com/sega_genesis/alien3/asset/30173/",
+      "access": "403_forbidden"
+    },
+    {
+      "id": "v58-retro-016",
+      "work": "Alien 3 Mega Drive",
+      "kind": "sprite_sheet",
+      "name": "Xenomorph (Upright)",
+      "sourceIds": [
+        "md",
+        "sheet30172"
+      ],
+      "evidenceStatus": "metadata_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "assetId": "30172",
+      "assetPage": "https://www.spriters-resource.com/sega_genesis/alien3/asset/30172/",
+      "access": "metadata_page_opened"
+    },
+    {
+      "id": "v58-retro-017",
+      "work": "Alien 3 Mega Drive",
+      "kind": "sprite_sheet",
+      "name": "Xenomorph Guardian",
+      "sourceIds": [
+        "md",
+        "sheet30174"
+      ],
+      "evidenceStatus": "metadata_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "assetId": "30174",
+      "assetPage": "https://www.spriters-resource.com/sega_genesis/alien3/asset/30174/",
+      "access": "metadata_page_opened"
+    },
+    {
+      "id": "v58-retro-018",
+      "work": "Alien 3 Mega Drive",
+      "kind": "sprite_sheet",
+      "name": "Stage 01",
+      "sourceIds": [
+        "md"
+      ],
+      "evidenceStatus": "index_only_page_blocked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "assetId": "86427",
+      "assetPage": "https://www.spriters-resource.com/sega_genesis/alien3/asset/86427/",
+      "access": "403_forbidden"
+    },
+    {
+      "id": "v58-retro-019",
+      "work": "Alien 3 Mega Drive",
+      "kind": "sprite_sheet",
+      "name": "Stage 02",
+      "sourceIds": [
+        "md",
+        "sheet86428"
+      ],
+      "evidenceStatus": "metadata_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "assetId": "86428",
+      "assetPage": "https://www.spriters-resource.com/sega_genesis/alien3/asset/86428/",
+      "access": "metadata_page_opened"
+    },
+    {
+      "id": "v58-retro-020",
+      "work": "Alien 3 Mega Drive",
+      "kind": "sprite_sheet",
+      "name": "Items & Objects",
+      "sourceIds": [
+        "md",
+        "sheet86357"
+      ],
+      "evidenceStatus": "metadata_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "assetId": "86357",
+      "assetPage": "https://www.spriters-resource.com/sega_genesis/alien3/asset/86357/",
+      "access": "metadata_page_opened"
+    },
+    {
+      "id": "v58-retro-021",
+      "work": "Alien 3 NES prototype",
+      "kind": "sprite_sheet",
+      "name": "Ripley",
+      "sourceIds": [
+        "nes"
+      ],
+      "evidenceStatus": "metadata_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "assetId": "471699",
+      "dimensions": [
+        256,
+        384
+      ]
+    },
+    {
+      "id": "v58-retro-022",
+      "work": "Alien 3 SNES",
+      "kind": "sprite_sheet",
+      "name": "Aliens",
+      "sourceIds": [
+        "snes"
+      ],
+      "evidenceStatus": "metadata_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "assetId": "40934",
+      "dimensions": [
+        948,
+        298
+      ]
+    },
+    {
+      "id": "v58-retro-023",
+      "work": "Aliens Thanatos Encounter GBC",
+      "kind": "sprite_sheet",
+      "name": "Opening Sequence",
+      "sourceIds": [
+        "thanatos"
+      ],
+      "evidenceStatus": "metadata_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "assetId": "193287",
+      "dimensions": [
+        1136,
+        340
+      ]
+    }
+  ],
+  "review": "Source pages/search extracts checked on 2026-11-29; only explicit observedViews were directly inspected. Some rows revalidate previous entries rather than introduce new identities."
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "baseline": "6a6d71656b36ae440ace14a062e6260bf2f5afa3",
+  "counts": {
+    "concepts": 13,
+    "multiplayer": 65,
+    "retro": 23,
+    "collectibles": 20,
+    "comics": 18,
+    "novels": 8,
+    "audio": 5,
+    "tabletop": 6
+  },
+  "totalReferenceRows": 158,
+  "sourceCount": 46,
+  "retro": {
+    "individualPagesAttempted": 20,
+    "metadataPagesOpened": 15,
+    "blockedPages": 5,
+    "imagesInspected": 3
+  },
+  "observations": [
+    {
+      "recordId": "v58-retro-003",
+      "work": "Alien 3 Game Boy",
+      "identity": "Inventory Screen",
+      "url": "https://www.spriters-resource.com/media/assets/120/122654.png?updated=1755479416",
+      "width": 176,
+      "height": 288,
+      "angle": "UI atlas",
+      "observations": "Monochrome inventory panel labelled WPN, USE, EXIT, INVENTORY, WEAPONS, SEE; slots and three rows of small weapon/item icons. Icon identities need separate review.",
+      "inspectedOn": "2026-11-29",
+      "productionAllowed": false
+    },
+    {
+      "recordId": "v58-retro-005",
+      "work": "Alien 3 Game Boy",
+      "identity": "Map Tiles",
+      "url": "https://www.spriters-resource.com/media/assets/119/122652.png?updated=1755479416",
+      "width": 280,
+      "height": 496,
+      "angle": "tile atlas",
+      "observations": "Six labelled groups: surface, level 1, level 2, level 3, alien nest, air ducts. Monochrome patterned top-down architectural tiles on blue sheet background; grid and author credit separate from tiles.",
+      "inspectedOn": "2026-11-29",
+      "productionAllowed": false
+    },
+    {
+      "recordId": "v58-retro-011",
+      "work": "Alien 3 Game Boy",
+      "identity": "Prisoners",
+      "url": "https://www.spriters-resource.com/media/assets/120/122657.png?updated=1755479416",
+      "width": 168,
+      "height": 160,
+      "angle": "sprite atlas",
+      "observations": "Small monochrome human silhouettes arranged in pairs with changes of orientation and pose; labelled dying sequence. Not a verified eight-direction animation.",
+      "inspectedOn": "2026-11-29",
+      "productionAllowed": false
+    }
+  ],
+  "notes": "Rechecks and new leads mixed; do not interpret as newly discovered unique identities or production assets. Source counts include archive index and asset metadata pages.",
+  "remaining": [
+    "All scene-by-scene and issue-by-issue audits",
+    "Exact Reconnaissance skins and Primal Hunt MP map names",
+    "Blocked retro sheets; direct image and frame comparison",
+    "Complete RPG actor lists and artwork; legal access",
+    "Mobile builds and exclusive releases",
+    "Latest game and crossover cosmetic revisions",
+    "Rights, final sprites, playable code, integration and gameplay QA"
+  ]
+}

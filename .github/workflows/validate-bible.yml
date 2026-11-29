@@ -49,3 +49,17 @@ jobs:
         with:
           name: global-media-review
           path: /tmp/global-media-review.json
+
+      - name: Validate new evidence and build production workorders
+        run: |
+          python3 scripts/validate_evidence_batch_v58.py
+          python3 scripts/build_production_workorders.py > /tmp/production-workorders.json
+          python3 scripts/build_production_workorders.py --csv > /tmp/production-workorders.csv
+          python3 -c 'import json; d=json.load(open("/tmp/production-workorders.json")); print({k:v for k,v in d.items() if isinstance(v,int)}); assert d["artEntityCount"] > 0 and d["skillDefinitionCount"] > 0; assert all(not r["productionAllowed"] for r in d["workorders"])'
+      - name: Upload production workorders
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-workorders
+          path: |
+            /tmp/production-workorders.json
+            /tmp/production-workorders.csv
