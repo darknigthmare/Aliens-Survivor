@@ -1,0 +1,754 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "ilm": "https://www.ilm.com/art-department/alien-romulus-concept-art/",
+    "green": "https://www.artstation.com/artwork/x33Bz2",
+    "hallett": "https://www.avpgalaxy.net/website/interviews/dane-hallett/",
+    "recon": "https://store.steampowered.com/app/219441/Aliens_Colonial_Marines_Reconnaissance_Pack/",
+    "mobydlc": "https://www.mobygames.com/game/61055/aliens-colonial-marines-reconnaissance-pack/",
+    "primal": "https://strategywiki.org/wiki/Aliens_versus_Predator_2%3A_Primal_Hunt/New_features"
+  },
+  "records": [
+    {
+      "id": "v60-ilm-01",
+      "work": "Alien Romulus ILM concept gallery",
+      "kind": "production_art_reference",
+      "name": "paysage",
+      "referenceGroup": "landscape",
+      "sourceIds": [
+        "ilm"
+      ],
+      "url": "https://www.ilm.com/wp-content/uploads/2024/12/01.ROM_JSC3400_concept_istaritsin.jpg",
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "observedViews": [
+        {
+          "url": "https://www.ilm.com/wp-content/uploads/2024/12/01.ROM_JSC3400_concept_istaritsin.jpg",
+          "angle": "published composition",
+          "observations": "Panorama de reliefs rocheux, nappe de brume au sol, lumière dorée basse, ciel bleu-vert.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "classification": "production art; final/cut status not established from image alone"
+    },
+    {
+      "id": "v60-ilm-02",
+      "work": "Alien Romulus ILM concept gallery",
+      "kind": "production_art_reference",
+      "name": "passerelle infestée",
+      "referenceGroup": "infested-catwalk",
+      "sourceIds": [
+        "ilm"
+      ],
+      "url": "https://www.ilm.com/wp-content/uploads/2024/12/02.ROM_ZAA0000_concept_istaritsin-scaled.jpg",
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "observedViews": [
+        {
+          "url": "https://www.ilm.com/wp-content/uploads/2024/12/02.ROM_ZAA0000_concept_istaritsin-scaled.jpg",
+          "angle": "published composition",
+          "observations": "Passerelle métallique, rambarde, résine filamenteuse sur parois et éclairages verticaux orange.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "classification": "production art; final/cut status not established from image alone"
+    },
+    {
+      "id": "v60-ilm-03",
+      "work": "Alien Romulus ILM concept gallery",
+      "kind": "production_art_reference",
+      "name": "Corbelan, contre-jour",
+      "referenceGroup": "corbelan",
+      "sourceIds": [
+        "ilm"
+      ],
+      "url": "https://www.ilm.com/wp-content/uploads/2024/12/04.ROM_CCR6100_concept_istaritsin-scaled.jpg",
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "observedViews": [
+        {
+          "url": "https://www.ilm.com/wp-content/uploads/2024/12/04.ROM_CCR6100_concept_istaritsin-scaled.jpg",
+          "angle": "published composition",
+          "observations": "Vaisseau compact incliné dans une structure industrielle, phares blancs et balises orange; texte de direction artistique sur le contre-jour Corbelan.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "classification": "production art; final/cut status not established from image alone"
+    },
+    {
+      "id": "v60-ilm-04",
+      "work": "Alien Romulus ILM concept gallery",
+      "kind": "production_art_reference",
+      "name": "coque de station",
+      "referenceGroup": "station-hull",
+      "sourceIds": [
+        "ilm"
+      ],
+      "url": "https://www.ilm.com/wp-content/uploads/2024/12/05.ROM_EEV7400_concept_istaritsin-scaled.jpg",
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "observedViews": [
+        {
+          "url": "https://www.ilm.com/wp-content/uploads/2024/12/05.ROM_EEV7400_concept_istaritsin-scaled.jpg",
+          "angle": "published composition",
+          "observations": "Vue extérieure en perspective, éclairages ponctuels blancs et orange autour d'une ouverture, structures métalliques massives.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "classification": "production art; final/cut status not established from image alone"
+    },
+    {
+      "id": "v60-ilm-05",
+      "work": "Alien Romulus ILM concept gallery",
+      "kind": "production_art_reference",
+      "name": "tête xénomorphe, étude endommagée",
+      "referenceGroup": "damaged-dome",
+      "sourceIds": [
+        "ilm"
+      ],
+      "url": "https://www.ilm.com/wp-content/uploads/2024/12/07.ROM_ESS3100_concept_istaritsin-scaled.jpg",
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "observedViews": [
+        {
+          "url": "https://www.ilm.com/wp-content/uploads/2024/12/07.ROM_ESS3100_concept_istaritsin-scaled.jpg",
+          "angle": "published composition",
+          "observations": "Vue frontale sombre du dôme et de la bouche, fissure éclairée, cristaux et orbite sous-jacente explicitement mentionnés dans la légende.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "classification": "production art; final/cut status not established from image alone"
+    },
+    {
+      "id": "v60-ilm-06",
+      "work": "Alien Romulus ILM concept gallery",
+      "kind": "production_art_reference",
+      "name": "effet lumineux thoracique",
+      "referenceGroup": "chest-scan",
+      "sourceIds": [
+        "ilm"
+      ],
+      "url": "https://www.ilm.com/wp-content/uploads/2024/12/08.ROM_CCR1800_concept_istaritsin-scaled.jpg",
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "observedViews": [
+        {
+          "url": "https://www.ilm.com/wp-content/uploads/2024/12/08.ROM_CCR1800_concept_istaritsin-scaled.jpg",
+          "angle": "published composition",
+          "observations": "Gros plan d'un torse vêtu, ouverture du vêtement, côtes éclairées orange, main et montre. Identité non confirmée.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "classification": "production art; final/cut status not established from image alone"
+    },
+    {
+      "id": "v60-ilm-07",
+      "work": "Alien Romulus ILM concept gallery",
+      "kind": "production_art_reference",
+      "name": "composition intérieure sombre",
+      "referenceGroup": "dark-interior",
+      "sourceIds": [
+        "ilm"
+      ],
+      "url": "https://www.ilm.com/wp-content/uploads/2024/12/10.ROM_FGL4800_concept_istaritsin-scaled.jpg",
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "observedViews": [
+        {
+          "url": "https://www.ilm.com/wp-content/uploads/2024/12/10.ROM_FGL4800_concept_istaritsin-scaled.jpg",
+          "angle": "published composition",
+          "observations": "Ouverture irrégulière dans une surface industrielle, structure grillagée éclairée en bleu, silhouette humaine partielle; mécanisme précis non identifié.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "classification": "production art; final/cut status not established from image alone"
+    },
+    {
+      "id": "v60-ilm-08",
+      "work": "Alien Romulus ILM concept gallery",
+      "kind": "production_art_reference",
+      "name": "station, vue spatiale",
+      "referenceGroup": "station-hull",
+      "sourceIds": [
+        "ilm"
+      ],
+      "url": "https://www.ilm.com/wp-content/uploads/2024/12/ROM_BIR3000_ILM_artDirection_fpalacio-scaled.jpg",
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "observedViews": [
+        {
+          "url": "https://www.ilm.com/wp-content/uploads/2024/12/ROM_BIR3000_ILM_artDirection_fpalacio-scaled.jpg",
+          "angle": "published composition",
+          "observations": "Grande structure circulaire au-dessus d'anneaux planétaires, petits éclairages orange.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "classification": "production art; final/cut status not established from image alone"
+    },
+    {
+      "id": "v60-ilm-09",
+      "work": "Alien Romulus ILM concept gallery",
+      "kind": "production_art_reference",
+      "name": "Corbelan, composition alternative",
+      "referenceGroup": "corbelan",
+      "sourceIds": [
+        "ilm"
+      ],
+      "url": "https://www.ilm.com/wp-content/uploads/2024/12/ROM_CCR6100_ILM_artDirection_fpalacio-scaled.jpg",
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "observedViews": [
+        {
+          "url": "https://www.ilm.com/wp-content/uploads/2024/12/ROM_CCR6100_ILM_artDirection_fpalacio-scaled.jpg",
+          "angle": "published composition",
+          "observations": "Vaisseau incliné et silhouette en contre-jour, éclairages blancs et petites étincelles orange près d'une ouverture.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "classification": "production art; final/cut status not established from image alone"
+    },
+    {
+      "id": "v60-ilm-10",
+      "work": "Alien Romulus ILM concept gallery",
+      "kind": "production_art_reference",
+      "name": "passerelle, composition sombre 00",
+      "referenceGroup": "catwalk-swarm",
+      "sourceIds": [
+        "ilm"
+      ],
+      "url": "https://www.ilm.com/wp-content/uploads/2024/12/rom_comp_ZAA_1750_00Dark_amcb.jpg",
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "observedViews": [
+        {
+          "url": "https://www.ilm.com/wp-content/uploads/2024/12/rom_comp_ZAA_1750_00Dark_amcb.jpg",
+          "angle": "published composition",
+          "observations": "Passerelle inclinée en perspective, silhouettes de petites créatures suspendues ou en mouvement, fumée et tubes orange.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "classification": "production art; final/cut status not established from image alone"
+    },
+    {
+      "id": "v60-ilm-11",
+      "work": "Alien Romulus ILM concept gallery",
+      "kind": "production_art_reference",
+      "name": "passerelle, composition claire 01",
+      "referenceGroup": "catwalk-swarm",
+      "sourceIds": [
+        "ilm"
+      ],
+      "url": "https://www.ilm.com/wp-content/uploads/2024/12/rom_comp_ZAA_1750_01Light_amcb.jpg",
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "observedViews": [
+        {
+          "url": "https://www.ilm.com/wp-content/uploads/2024/12/rom_comp_ZAA_1750_01Light_amcb.jpg",
+          "angle": "published composition",
+          "observations": "Même contexte architectural, plusieurs créatures à appendices étalés, lumière froide diagonale et éclairage orange.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "classification": "production art; final/cut status not established from image alone"
+    },
+    {
+      "id": "v60-ilm-12",
+      "work": "Alien Romulus ILM concept gallery",
+      "kind": "production_art_reference",
+      "name": "passerelle, composition sombre 02",
+      "referenceGroup": "catwalk-swarm",
+      "sourceIds": [
+        "ilm"
+      ],
+      "url": "https://www.ilm.com/wp-content/uploads/2024/12/rom_comp_ZAA_1750_02Dark_amcb.jpg",
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "observedViews": [
+        {
+          "url": "https://www.ilm.com/wp-content/uploads/2024/12/rom_comp_ZAA_1750_02Dark_amcb.jpg",
+          "angle": "published composition",
+          "observations": "Créatures à longues pattes visibles à plusieurs profondeurs, fumée orange et tubes lumineux; anatomie non entièrement lisible.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "classification": "production art; final/cut status not established from image alone"
+    },
+    {
+      "id": "v60-ilm-13",
+      "work": "Alien Romulus ILM concept gallery",
+      "kind": "production_art_reference",
+      "name": "passerelle, composition claire 03",
+      "referenceGroup": "catwalk-swarm",
+      "sourceIds": [
+        "ilm"
+      ],
+      "url": "https://www.ilm.com/wp-content/uploads/2024/12/rom_comp_ZAA_1750_03Light_amcb.jpg",
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "observedViews": [
+        {
+          "url": "https://www.ilm.com/wp-content/uploads/2024/12/rom_comp_ZAA_1750_03Light_amcb.jpg",
+          "angle": "published composition",
+          "observations": "Créatures au premier plan flou, lumière froide en haut à droite, passerelle et rambarde dans la fumée.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "classification": "production art; final/cut status not established from image alone"
+    },
+    {
+      "id": "v60-ilm-14",
+      "work": "Alien Romulus ILM concept gallery",
+      "kind": "production_art_reference",
+      "name": "illustration non chargée 01",
+      "referenceGroup": "unresolved-zaa4800",
+      "sourceIds": [
+        "ilm"
+      ],
+      "url": "https://www.ilm.com/wp-content/uploads/2024/12/rom_comp_zaa_4800_01Dark_amcb-scaled.jpg",
+      "evidenceStatus": "fetch_failed",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "classification": "production art; final/cut status not established from image alone"
+    },
+    {
+      "id": "v60-ilm-15",
+      "work": "Alien Romulus ILM concept gallery",
+      "kind": "production_art_reference",
+      "name": "illustration non chargée 02",
+      "referenceGroup": "unresolved-zaa4800",
+      "sourceIds": [
+        "ilm"
+      ],
+      "url": "https://www.ilm.com/wp-content/uploads/2024/12/rom_comp_zaa_4800_02Light_amcb-scaled.jpg",
+      "evidenceStatus": "fetch_failed",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "classification": "production art; final/cut status not established from image alone"
+    },
+    {
+      "id": "v60-ilm-16",
+      "work": "Alien Romulus ILM concept gallery",
+      "kind": "production_art_reference",
+      "name": "puits industriel",
+      "referenceGroup": "elevator-shaft",
+      "sourceIds": [
+        "ilm"
+      ],
+      "url": "https://www.ilm.com/wp-content/uploads/2024/12/ROM_EESS4650_ILM_artDirection_fpalacio-scaled.jpg",
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "observedViews": [
+        {
+          "url": "https://www.ilm.com/wp-content/uploads/2024/12/ROM_EESS4650_ILM_artDirection_fpalacio-scaled.jpg",
+          "angle": "published composition",
+          "observations": "Vue en contre-plongée d'une créature sombre à longue queue, structure verticale et lumières régulières, personnage sur une échelle.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "classification": "production art; final/cut status not established from image alone"
+    },
+    {
+      "id": "v60-ilm-17",
+      "work": "Alien Romulus ILM concept gallery",
+      "kind": "production_art_reference",
+      "name": "coque, étude 1001",
+      "referenceGroup": "station-hull",
+      "sourceIds": [
+        "ilm"
+      ],
+      "url": "https://www.ilm.com/wp-content/uploads/2024/12/ROM_eev7400_concept_alx_v001.1001-scaled.jpg",
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "observedViews": [
+        {
+          "url": "https://www.ilm.com/wp-content/uploads/2024/12/ROM_eev7400_concept_alx_v001.1001-scaled.jpg",
+          "angle": "published composition",
+          "observations": "Vue oblique extérieure, panneaux et nervures, câbles et ouverture angulaire dans une coque sombre.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "classification": "production art; final/cut status not established from image alone"
+    },
+    {
+      "id": "v60-ilm-18",
+      "work": "Alien Romulus ILM concept gallery",
+      "kind": "production_art_reference",
+      "name": "coque, étude 1005",
+      "referenceGroup": "station-hull",
+      "sourceIds": [
+        "ilm"
+      ],
+      "url": "https://www.ilm.com/wp-content/uploads/2024/12/ROM_eev7400_concept_alx_v001.1005-scaled.jpg",
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "observedViews": [
+        {
+          "url": "https://www.ilm.com/wp-content/uploads/2024/12/ROM_eev7400_concept_alx_v001.1005-scaled.jpg",
+          "angle": "published composition",
+          "observations": "Même groupe de séquence, structures mécaniques plus éclairées, conduites, pièces cylindriques et détails métalliques.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "classification": "production art; final/cut status not established from image alone"
+    },
+    {
+      "id": "v60-ilm-19",
+      "work": "Alien Romulus ILM concept gallery",
+      "kind": "production_art_reference",
+      "name": "intérieur de nid",
+      "referenceGroup": "hive-interior",
+      "sourceIds": [
+        "ilm"
+      ],
+      "url": "https://www.ilm.com/wp-content/uploads/2024/12/ROM_etx3600_paintover_mmarion_final.1001-scaled.jpg",
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "observedViews": [
+        {
+          "url": "https://www.ilm.com/wp-content/uploads/2024/12/ROM_etx3600_paintover_mmarion_final.1001-scaled.jpg",
+          "angle": "published composition",
+          "observations": "Couloir recouvert de résine sombre bleutée, arcs organiques nervurés, ouvertures rondes lumineuses et éléments de sol industriels.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "classification": "production art; final/cut status not established from image alone"
+    },
+    {
+      "id": "v60-ilm-20",
+      "work": "Alien Romulus ILM concept gallery",
+      "kind": "production_art_reference",
+      "name": "station Renaissance",
+      "referenceGroup": "renaissance",
+      "sourceIds": [
+        "ilm"
+      ],
+      "url": "https://www.ilm.com/wp-content/uploads/2024/12/ROM_renaissanceStation_mmarion_final.1001-scaled.jpg",
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "observedViews": [
+        {
+          "url": "https://www.ilm.com/wp-content/uploads/2024/12/ROM_renaissanceStation_mmarion_final.1001-scaled.jpg",
+          "angle": "published composition",
+          "observations": "Vue extérieure centrée, plateforme circulaire, tour supérieure et appendice inférieur vertical.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "classification": "production art; final/cut status not established from image alone"
+    },
+    {
+      "id": "v60-ilm-21",
+      "work": "Alien Romulus ILM concept gallery",
+      "kind": "production_art_reference",
+      "name": "extérieur industriel",
+      "referenceGroup": "industrial-exterior",
+      "sourceIds": [
+        "ilm"
+      ],
+      "url": "https://www.ilm.com/wp-content/uploads/2024/12/ROM_ttr3800_ILM_artDirection_fpalacio-scaled.jpg",
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "observedViews": [
+        {
+          "url": "https://www.ilm.com/wp-content/uploads/2024/12/ROM_ttr3800_ILM_artDirection_fpalacio-scaled.jpg",
+          "angle": "published composition",
+          "observations": "Structures monumentales, antennes et feux ponctuels, vaisseau en vol dans atmosphère nuageuse brune.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "classification": "production art; final/cut status not established from image alone"
+    },
+    {
+      "id": "v60-ilm-22",
+      "work": "Alien Romulus ILM concept gallery",
+      "kind": "production_art_reference",
+      "name": "planète et anneaux",
+      "referenceGroup": "planet-ring",
+      "sourceIds": [
+        "ilm"
+      ],
+      "url": "https://www.ilm.com/wp-content/uploads/2024/12/ROM_TTR5500_concept_planetAndRing_fpalacio-scaled.jpg",
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "observedViews": [
+        {
+          "url": "https://www.ilm.com/wp-content/uploads/2024/12/ROM_TTR5500_concept_planetAndRing_fpalacio-scaled.jpg",
+          "angle": "published composition",
+          "observations": "Horizon planétaire, anneaux diagonaux, lumière rasante du soleil, points lumineux orangés au sol et petit vaisseau.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "classification": "production art; final/cut status not established from image alone"
+    },
+    {
+      "id": "v60-ilm-23",
+      "work": "Alien Romulus ILM concept gallery",
+      "kind": "production_art_reference",
+      "name": "illustration non chargée 001",
+      "referenceGroup": "unresolved-abcs",
+      "sourceIds": [
+        "ilm"
+      ],
+      "url": "https://www.ilm.com/wp-content/uploads/2024/12/romulus_image001_ABCS.jpg",
+      "evidenceStatus": "fetch_failed",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "classification": "production art; final/cut status not established from image alone"
+    },
+    {
+      "id": "v60-ilm-24",
+      "work": "Alien Romulus ILM concept gallery",
+      "kind": "production_art_reference",
+      "name": "illustration non chargée 002",
+      "referenceGroup": "unresolved-abcs",
+      "sourceIds": [
+        "ilm"
+      ],
+      "url": "https://www.ilm.com/wp-content/uploads/2024/12/romulus_image002_ABCS.jpg",
+      "evidenceStatus": "fetch_failed",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "classification": "production art; final/cut status not established from image alone"
+    },
+    {
+      "id": "v60-ilm-25",
+      "work": "Alien Romulus ILM concept gallery",
+      "kind": "production_art_reference",
+      "name": "illustration non chargée 003",
+      "referenceGroup": "unresolved-abcs",
+      "sourceIds": [
+        "ilm"
+      ],
+      "url": "https://www.ilm.com/wp-content/uploads/2024/12/romulus_image003_ABCS.jpg",
+      "evidenceStatus": "fetch_failed",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "classification": "production art; final/cut status not established from image alone"
+    },
+    {
+      "id": "v60-ilm-26",
+      "work": "Alien Romulus ILM concept gallery",
+      "kind": "production_art_reference",
+      "name": "passerelle et vapeur, étude 004",
+      "referenceGroup": "catwalk-swarm",
+      "sourceIds": [
+        "ilm"
+      ],
+      "url": "https://www.ilm.com/wp-content/uploads/2024/12/romulus_image004_ABCS.jpg",
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "observedViews": [
+        {
+          "url": "https://www.ilm.com/wp-content/uploads/2024/12/romulus_image004_ABCS.jpg",
+          "angle": "published composition",
+          "observations": "Rambarde et tubes verticaux rouges/orange, importante vapeur froide; aucune créature nettement identifiable.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "classification": "production art; final/cut status not established from image alone"
+    },
+    {
+      "id": "v60-ilm-27",
+      "work": "Alien Romulus ILM concept gallery",
+      "kind": "production_art_reference",
+      "name": "passerelle et créatures, étude 005",
+      "referenceGroup": "catwalk-swarm",
+      "sourceIds": [
+        "ilm"
+      ],
+      "url": "https://www.ilm.com/wp-content/uploads/2024/12/romulus_image005_ABCS.jpg",
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "observedViews": [
+        {
+          "url": "https://www.ilm.com/wp-content/uploads/2024/12/romulus_image005_ABCS.jpg",
+          "angle": "published composition",
+          "observations": "Silhouettes de créatures à corps ovale et pattes longues, plusieurs orientations le long de la passerelle, tubes orange.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "classification": "production art; final/cut status not established from image alone"
+    },
+    {
+      "id": "v60-offspring-green",
+      "work": "Alien Romulus",
+      "name": "Simon Green early Offspring exploration",
+      "kind": "concept_reference",
+      "sourceIds": [
+        "green"
+      ],
+      "evidenceStatus": "artist_description_in_search; image page not accessible",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v60-offspring-hallett",
+      "work": "Alien Romulus",
+      "name": "Dane Hallett scrapped further transformation",
+      "kind": "cut_concept_recheck",
+      "sourceIds": [
+        "hallett"
+      ],
+      "evidenceStatus": "artist_interview_text",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v60-recon-platforms",
+      "work": "Colonial Marines Reconnaissance",
+      "name": "Platform attribution and customization unresolved",
+      "kind": "release_recheck",
+      "sourceIds": [
+        "recon",
+        "mobydlc"
+      ],
+      "platforms": [
+        "Windows",
+        "Xbox 360",
+        "PlayStation 3"
+      ],
+      "releaseDate": "2013-05-07",
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared",
+      "note": "No individual skin/fatality name confirmed."
+    },
+    {
+      "id": "v60-primal-roles",
+      "work": "AVP2 Primal Hunt",
+      "name": "Three campaign perspectives rechecked",
+      "kind": "roster_recheck",
+      "sourceIds": [
+        "primal"
+      ],
+      "roles": [
+        "Major Dunya",
+        "Ancient Predator",
+        "Predalien"
+      ],
+      "evidenceStatus": "secondary_text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "rights": "not_cleared"
+    }
+  ],
+  "review": {
+    "galleryLinks": 27,
+    "imagesInspected": 22,
+    "failed": 5,
+    "method": "Opened each individual gallery link in this session. Descriptions of observed pixels only. No assets downloaded/copied into repository.",
+    "credits": [
+      "Aaron McBride",
+      "Amy Beth Christenson",
+      "Alexander Jaeger",
+      "Fred Palacio",
+      "Igor Staritsin",
+      "Mathilde Marion"
+    ],
+    "rights": "not_cleared"
+  }
+}
