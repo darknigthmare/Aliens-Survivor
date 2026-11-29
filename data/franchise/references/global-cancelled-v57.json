@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "asOf": "2026-11-29",
+  "sources": {
+    "games": "https://www.avpgalaxy.net/games/",
+    "cancelacm": "https://www.avpgalaxy.net/games/aliens-colonial-marines-ps2/"
+  },
+  "records": [
+    {
+      "id": "mega-cancelled-001",
+      "work": "AVP GBA Ubisoft 2002",
+      "kind": "cancelled_title",
+      "name": "Unreleased Game Boy Advance game",
+      "sourceIds": [
+        "games"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-cancelled-002",
+      "work": "Aliens Colonial Marines EA Check Six 2002",
+      "kind": "cancelled_title",
+      "name": "Unreleased PS2 game",
+      "sourceIds": [
+        "cancelacm"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-cancelled-003",
+      "work": "Aliens Colonial Marines EA Check Six 2002",
+      "kind": "concept_lead",
+      "name": "New Xenomorph designs",
+      "sourceIds": [
+        "cancelacm"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "note": "Individual anatomy and build contents not confirmed."
+    },
+    {
+      "id": "mega-cancelled-004",
+      "work": "Aliens Colonial Marines EA Check Six 2002",
+      "kind": "concept_lead",
+      "name": "Egg room",
+      "sourceIds": [
+        "cancelacm"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "note": "Individual anatomy and build contents not confirmed."
+    },
+    {
+      "id": "mega-cancelled-005",
+      "work": "Aliens Colonial Marines EA Check Six 2002",
+      "kind": "concept_lead",
+      "name": "Unreleased animatic trailer",
+      "sourceIds": [
+        "cancelacm"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "note": "Individual anatomy and build contents not confirmed."
+    }
+  ],
+  "review": "Sources retrieved textually in this pass; only explicit observedViews were visually inspected. No production permission inferred."
+}

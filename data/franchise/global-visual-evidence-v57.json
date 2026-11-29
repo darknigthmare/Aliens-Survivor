@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "observations": [
+    {
+      "recordId": "mega-collectibles-132",
+      "work": "Mondo Mantis Acid Blood 2025",
+      "identity": "Mantis Alien",
+      "url": "https://mondoshop.com/cdn/shop/files/Aliens.MantisPP001_3.jpg?v=1745957179",
+      "angle": "front",
+      "observations": "Translucent green body, silver-gray carapace and ribbing, oversized serrated foreclaws, gold accents; front image explicitly marked prototype, final may vary.",
+      "inspectedOn": "2026-11-29",
+      "rights": "not_cleared",
+      "productionAllowed": false
+    },
+    {
+      "recordId": "mega-crossovers-009",
+      "work": "Dead by Daylight Alien",
+      "identity": "Nostromo Wreckage exterior",
+      "url": "https://assets.deadbydaylight.com/DBD_CH_29_Screenshot_Exterior_FINAL_38fc49d009.png",
+      "angle": "ground-level exterior",
+      "observations": "Wrecked hull and industrial debris, orange fires, dark blue night lighting; official game screenshot.",
+      "inspectedOn": "2026-11-29",
+      "rights": "not_cleared",
+      "productionAllowed": false
+    },
+    {
+      "recordId": "mega-crossovers-010",
+      "work": "Dead by Daylight Alien",
+      "identity": "Nostromo Wreckage hypersleep chamber",
+      "url": "https://assets.deadbydaylight.com/DBD_CH_29_Screenshot_Pods_FINAL_a86397b6e4.png",
+      "angle": "interior ground-level",
+      "observations": "Tipped capsules and broken equipment, geometric ribbed walls and overhead fixture; official game screenshot.",
+      "inspectedOn": "2026-11-29",
+      "rights": "not_cleared",
+      "productionAllowed": false
+    }
+  ],
+  "blocked": [
+    {
+      "url": "https://www.mobygames.com/game/45263/aliens-unleashed/screenshots/j2me/421581/",
+      "reason": "HTTP 403"
+    },
+    {
+      "url": "https://www.mobygames.com/game/45263/aliens-unleashed/screenshots/j2me/421584/",
+      "reason": "HTTP 403"
+    },
+    {
+      "url": "https://assets.deadbydaylight.com/The_Xenomorph_Power_Hidden_Pursuit_3f316e8fd1.gif",
+      "reason": "Image GIF not supported"
+    }
+  ],
+  "policy": "Only observed pixels may be described as inspected. The Mondo image is a promotional prototype; no authorization or final-figure certification. No images copied to repository."
+}

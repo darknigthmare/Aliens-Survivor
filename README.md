@@ -83,3 +83,7 @@ Tous les éléments de contenu de la bible sont **PLANIFIÉS**, sauf preuve expl
 ## Variantes alternatives et contenus coupés
 
 [Directive de production rétroactive](docs/bible/52_CONCEPT_CUT_VARIANTS.md) : conserver les designs distincts comme variantes planifiées, avec provenance et séparation des campagnes cinéma. [Registre initial](data/franchise/concept-cut-variants.v1.json).
+
+## Passe groupée v0.57
+
+[Chapitre 87 — audit des manquants](docs/bible/87_GLOBAL_REMAINDER.md) : 336 lignes de référence supplémentaires réparties dans 7 registres, [couverture globale](data/franchise/global-coverage-v57.json), [observations visuelles directes](data/franchise/global-visual-evidence-v57.json). Aucun achèvement exhaustif, sprite ou droit présumé. Les deux index de CI sont disponibles en artefacts GitHub Actions.
