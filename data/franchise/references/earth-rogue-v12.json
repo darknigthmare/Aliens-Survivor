@@ -1,0 +1,421 @@
+{
+  "sources": [
+    {
+      "id": "weta",
+      "url": "https://www.wetaworkshop.com/projects/alien-earth",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "fx",
+      "url": "https://www.fxnetworks.com/shows/alien-earth/inside-alien-earth",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "flanagan",
+      "url": "https://vflanagan.artstation.com/projects/Aoq4Ee",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "definition",
+      "url": "https://definitionmagazine.com/features/vfx-creatures-in-alien-earth/",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "vfx",
+      "url": "https://www.fxnetworks.com/shows/alien-earth/sfx-vfx",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "gallery",
+      "url": "https://www.avpgalaxy.net/tv/alien-earth/gallery/behind/",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "asc",
+      "url": "https://theasc.com/article/building-the-world-of-alien-earth/",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "fly",
+      "url": "https://www.avpcentral.com/the-fly-alien-earth",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "facehugger",
+      "url": "https://www.youtube.com/watch?v=hGHYuB8dakI",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "after",
+      "url": "https://beforesandafters.com/2026/06/04/the-practical-and-digital-creatures-of-alien-earth/",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "props",
+      "url": "https://iammalte.artstation.com/projects/Ez1D1v",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "paper",
+      "url": "https://frits.artstation.com/projects/4NmG2n",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "reader",
+      "url": "https://www.artstation.com/artwork/DLPwoA",
+      "review": "search_result_text_reviewed",
+      "rights": "NoAI_documentary_only"
+    },
+    {
+      "id": "level",
+      "url": "https://www.jeffreykung.com/portfolio/survios",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    }
+  ],
+  "records": [
+    {
+      "id": "v12-1",
+      "work": "Alien: Earth",
+      "name": "Adult Xenomorph",
+      "sourceIds": [
+        "weta",
+        "fx",
+        "gallery",
+        "asc",
+        "vfx"
+      ],
+      "note": "Practical suit and digital limb replacements; individual drones unresolved",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "v12-2",
+      "work": "Alien: Earth",
+      "name": "Tick",
+      "sourceIds": [
+        "weta",
+        "gallery",
+        "vfx"
+      ],
+      "note": "Specific species design; inspect exact images",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "v12-3",
+      "work": "Alien: Earth",
+      "name": "Eye Midge",
+      "sourceIds": [
+        "weta",
+        "gallery",
+        "vfx"
+      ],
+      "note": "Specific species design; inspect exact images",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "v12-4",
+      "work": "Alien: Earth",
+      "name": "Fly",
+      "sourceIds": [
+        "weta",
+        "flanagan",
+        "fly"
+      ],
+      "note": "Concept versus practical versus digital; distinguish nest",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "v12-5",
+      "work": "Alien: Earth",
+      "name": "Fly nest",
+      "sourceIds": [
+        "weta",
+        "flanagan",
+        "fly"
+      ],
+      "note": "Concept versus practical versus digital; distinguish nest",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "v12-6",
+      "work": "Alien: Earth",
+      "name": "Orchid",
+      "sourceIds": [
+        "weta",
+        "definition",
+        "vfx"
+      ],
+      "note": "Movement and muscle rig documented",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "v12-7",
+      "work": "Alien: Earth",
+      "name": "Facehugger",
+      "sourceIds": [
+        "weta",
+        "gallery",
+        "facehugger"
+      ],
+      "note": "Official video indexed not watched",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "v12-8",
+      "work": "Alien: Earth",
+      "name": "Ovomorph",
+      "sourceIds": [
+        "gallery",
+        "weta"
+      ],
+      "note": "Specific behind-scenes labels; individual images pending",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "v12-9",
+      "work": "Alien: Earth",
+      "name": "Embryo",
+      "sourceIds": [
+        "gallery",
+        "weta"
+      ],
+      "note": "Specific behind-scenes labels; individual images pending",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "v12-10",
+      "work": "Alien: Earth",
+      "name": "Lung Chestburster",
+      "sourceIds": [
+        "gallery",
+        "weta"
+      ],
+      "note": "Specific behind-scenes labels; individual images pending",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "v12-11",
+      "work": "Alien: Earth",
+      "name": "Maginot cryochamber",
+      "sourceIds": [
+        "gallery",
+        "fx"
+      ],
+      "note": "Named set photographs",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "v12-12",
+      "work": "Alien: Earth",
+      "name": "Maginot containment containers",
+      "sourceIds": [
+        "gallery",
+        "fx"
+      ],
+      "note": "Named set photographs",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "v12-13",
+      "work": "Alien: Earth",
+      "name": "Hybrid dormitory",
+      "sourceIds": [
+        "gallery",
+        "fx"
+      ],
+      "note": "Named set photographs",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "v12-14",
+      "work": "Alien: Earth",
+      "name": "Maginot interiors",
+      "sourceIds": [
+        "fx",
+        "asc",
+        "after"
+      ],
+      "note": "Production documentary leads",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "v12-15",
+      "work": "Alien: Earth",
+      "name": "Crash sequence",
+      "sourceIds": [
+        "fx",
+        "asc",
+        "after"
+      ],
+      "note": "Production documentary leads",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "v12-16",
+      "work": "Alien: Earth",
+      "name": "Research laboratories",
+      "sourceIds": [
+        "fx",
+        "asc",
+        "after"
+      ],
+      "note": "Production documentary leads",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "v12-17",
+      "work": "Alien: Earth",
+      "name": "Costumes",
+      "sourceIds": [
+        "fx",
+        "asc",
+        "after"
+      ],
+      "note": "Production documentary leads",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "v12-18",
+      "work": "Alien: Earth",
+      "name": "Stunt choreography",
+      "sourceIds": [
+        "fx",
+        "asc",
+        "after"
+      ],
+      "note": "Production documentary leads",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "v12-19",
+      "work": "Alien: Earth",
+      "name": "Prodigy City",
+      "sourceIds": [
+        "definition",
+        "fx"
+      ],
+      "note": "VFX production details",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "v12-20",
+      "work": "Alien: Earth",
+      "name": "Wendy CRT interface",
+      "sourceIds": [
+        "definition",
+        "fx"
+      ],
+      "note": "VFX production details",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "v12-21",
+      "work": "Alien: Rogue Incursion",
+      "name": "Industrial props",
+      "sourceIds": [
+        "props"
+      ],
+      "note": "Artist production meshes and textures; inherited source",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "v12-22",
+      "work": "Alien: Rogue Incursion",
+      "name": "Paper towels",
+      "sourceIds": [
+        "paper"
+      ],
+      "note": "Specific artist prop gallery",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "v12-23",
+      "work": "Alien: Rogue Incursion",
+      "name": "Sample Reader D",
+      "sourceIds": [
+        "reader"
+      ],
+      "note": "NoAI tag; documentary only, exclude generation inputs absent permission",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "v12-24",
+      "work": "Alien: Rogue Incursion",
+      "name": "Level layouts",
+      "sourceIds": [
+        "level"
+      ],
+      "note": "Designer documentation; crafting cut, not released feature",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "v12-25",
+      "work": "Alien: Rogue Incursion",
+      "name": "Pickup distribution",
+      "sourceIds": [
+        "level"
+      ],
+      "note": "Designer documentation; crafting cut, not released feature",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "v12-26",
+      "work": "Alien: Rogue Incursion",
+      "name": "Interactable props",
+      "sourceIds": [
+        "level"
+      ],
+      "note": "Designer documentation; crafting cut, not released feature",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "v12-27",
+      "work": "Alien: Rogue Incursion",
+      "name": "Cut crafting system",
+      "sourceIds": [
+        "level"
+      ],
+      "note": "Designer documentation; crafting cut, not released feature",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    }
+  ]
+}

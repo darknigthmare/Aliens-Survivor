@@ -1,0 +1,2 @@
+# 42 — Earth et Rogue Incursion
+27 dossiers, 14 sources dont une héritée. Weta et FX : créatures pratiques et numériques, costumes, décors. Fly, Tick, Eye Midge et Orchid distincts des Xénomorphes. La galerie Second Skin indexe œufs, embryons et chestburster pulmonaire. Rogue Incursion : accessoires de production et documents de distribution des pickups, crafting coupé. Sample Reader D marqué NoAI. Aucun média copié, aucun angle certifié, aucune vidéo visionnée. Les personnages individuels et modèles exacts Rogue restent à rechercher.
