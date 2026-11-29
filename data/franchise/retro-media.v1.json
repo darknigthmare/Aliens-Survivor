@@ -1,0 +1,1097 @@
+{
+  "sources": {
+    "chronology": "https://avp.fandom.com/wiki/List_of_Alien_and_Predator_media",
+    "games": "https://en.wikipedia.org/wiki/List_of_Alien%2C_Predator%2C_and_Alien_vs._Predator_games",
+    "platforms": "https://games.gabrielmcs.pt/franchise/alien",
+    "footage": "https://www.youtube.com/watch?v=N8j2ezEI1NQ"
+  },
+  "records": [
+    {
+      "id": "retro-0-atari-2600",
+      "title": "Alien",
+      "year": 1982,
+      "platform": "Atari 2600",
+      "status": "catalogued_pending_version_audit",
+      "sourceIds": [
+        "chronology",
+        "games"
+      ],
+      "audit": [
+        "characters",
+        "enemies",
+        "bosses",
+        "weapons",
+        "projectiles",
+        "stages",
+        "props",
+        "vehicles",
+        "ui",
+        "animation",
+        "concept",
+        "cut_content"
+      ],
+      "variantPolicy": "retain_distinct_designs",
+      "verifiedViews": []
+    },
+    {
+      "id": "retro-1-c64",
+      "title": "Alien",
+      "year": 1984,
+      "platform": "C64",
+      "status": "catalogued_pending_version_audit",
+      "sourceIds": [
+        "chronology",
+        "games"
+      ],
+      "audit": [
+        "characters",
+        "enemies",
+        "bosses",
+        "weapons",
+        "projectiles",
+        "stages",
+        "props",
+        "vehicles",
+        "ui",
+        "animation",
+        "concept",
+        "cut_content"
+      ],
+      "variantPolicy": "retain_distinct_designs",
+      "verifiedViews": []
+    },
+    {
+      "id": "retro-1-zx-spectrum",
+      "title": "Alien",
+      "year": 1984,
+      "platform": "ZX Spectrum",
+      "status": "catalogued_pending_version_audit",
+      "sourceIds": [
+        "chronology",
+        "games"
+      ],
+      "audit": [
+        "characters",
+        "enemies",
+        "bosses",
+        "weapons",
+        "projectiles",
+        "stages",
+        "props",
+        "vehicles",
+        "ui",
+        "animation",
+        "concept",
+        "cut_content"
+      ],
+      "variantPolicy": "retain_distinct_designs",
+      "verifiedViews": []
+    },
+    {
+      "id": "retro-1-amstrad-cpc",
+      "title": "Alien",
+      "year": 1984,
+      "platform": "Amstrad CPC",
+      "status": "catalogued_pending_version_audit",
+      "sourceIds": [
+        "chronology",
+        "games"
+      ],
+      "audit": [
+        "characters",
+        "enemies",
+        "bosses",
+        "weapons",
+        "projectiles",
+        "stages",
+        "props",
+        "vehicles",
+        "ui",
+        "animation",
+        "concept",
+        "cut_content"
+      ],
+      "variantPolicy": "retain_distinct_designs",
+      "verifiedViews": []
+    },
+    {
+      "id": "retro-2-c64",
+      "title": "Aliens Activision",
+      "year": 1986,
+      "platform": "C64",
+      "status": "catalogued_pending_version_audit",
+      "sourceIds": [
+        "chronology",
+        "games"
+      ],
+      "audit": [
+        "characters",
+        "enemies",
+        "bosses",
+        "weapons",
+        "projectiles",
+        "stages",
+        "props",
+        "vehicles",
+        "ui",
+        "animation",
+        "concept",
+        "cut_content"
+      ],
+      "variantPolicy": "retain_distinct_designs",
+      "verifiedViews": []
+    },
+    {
+      "id": "retro-2-apple-ii",
+      "title": "Aliens Activision",
+      "year": 1986,
+      "platform": "Apple II",
+      "status": "catalogued_pending_version_audit",
+      "sourceIds": [
+        "chronology",
+        "games"
+      ],
+      "audit": [
+        "characters",
+        "enemies",
+        "bosses",
+        "weapons",
+        "projectiles",
+        "stages",
+        "props",
+        "vehicles",
+        "ui",
+        "animation",
+        "concept",
+        "cut_content"
+      ],
+      "variantPolicy": "retain_distinct_designs",
+      "verifiedViews": []
+    },
+    {
+      "id": "retro-2-zx-spectrum",
+      "title": "Aliens Activision",
+      "year": 1986,
+      "platform": "ZX Spectrum",
+      "status": "catalogued_pending_version_audit",
+      "sourceIds": [
+        "chronology",
+        "games"
+      ],
+      "audit": [
+        "characters",
+        "enemies",
+        "bosses",
+        "weapons",
+        "projectiles",
+        "stages",
+        "props",
+        "vehicles",
+        "ui",
+        "animation",
+        "concept",
+        "cut_content"
+      ],
+      "variantPolicy": "retain_distinct_designs",
+      "verifiedViews": []
+    },
+    {
+      "id": "retro-2-amstrad-cpc",
+      "title": "Aliens Activision",
+      "year": 1986,
+      "platform": "Amstrad CPC",
+      "status": "catalogued_pending_version_audit",
+      "sourceIds": [
+        "chronology",
+        "games"
+      ],
+      "audit": [
+        "characters",
+        "enemies",
+        "bosses",
+        "weapons",
+        "projectiles",
+        "stages",
+        "props",
+        "vehicles",
+        "ui",
+        "animation",
+        "concept",
+        "cut_content"
+      ],
+      "variantPolicy": "retain_distinct_designs",
+      "verifiedViews": []
+    },
+    {
+      "id": "retro-3-c64",
+      "title": "Aliens Software Studios",
+      "year": 1986,
+      "platform": "C64",
+      "status": "catalogued_pending_version_audit",
+      "sourceIds": [
+        "chronology",
+        "games"
+      ],
+      "audit": [
+        "characters",
+        "enemies",
+        "bosses",
+        "weapons",
+        "projectiles",
+        "stages",
+        "props",
+        "vehicles",
+        "ui",
+        "animation",
+        "concept",
+        "cut_content"
+      ],
+      "variantPolicy": "retain_distinct_designs",
+      "verifiedViews": []
+    },
+    {
+      "id": "retro-3-zx-spectrum",
+      "title": "Aliens Software Studios",
+      "year": 1986,
+      "platform": "ZX Spectrum",
+      "status": "catalogued_pending_version_audit",
+      "sourceIds": [
+        "chronology",
+        "games"
+      ],
+      "audit": [
+        "characters",
+        "enemies",
+        "bosses",
+        "weapons",
+        "projectiles",
+        "stages",
+        "props",
+        "vehicles",
+        "ui",
+        "animation",
+        "concept",
+        "cut_content"
+      ],
+      "variantPolicy": "retain_distinct_designs",
+      "verifiedViews": []
+    },
+    {
+      "id": "retro-3-amstrad-cpc",
+      "title": "Aliens Software Studios",
+      "year": 1986,
+      "platform": "Amstrad CPC",
+      "status": "catalogued_pending_version_audit",
+      "sourceIds": [
+        "chronology",
+        "games"
+      ],
+      "audit": [
+        "characters",
+        "enemies",
+        "bosses",
+        "weapons",
+        "projectiles",
+        "stages",
+        "props",
+        "vehicles",
+        "ui",
+        "animation",
+        "concept",
+        "cut_content"
+      ],
+      "variantPolicy": "retain_distinct_designs",
+      "verifiedViews": []
+    },
+    {
+      "id": "retro-3-msx",
+      "title": "Aliens Software Studios",
+      "year": 1986,
+      "platform": "MSX",
+      "status": "catalogued_pending_version_audit",
+      "sourceIds": [
+        "chronology",
+        "games"
+      ],
+      "audit": [
+        "characters",
+        "enemies",
+        "bosses",
+        "weapons",
+        "projectiles",
+        "stages",
+        "props",
+        "vehicles",
+        "ui",
+        "animation",
+        "concept",
+        "cut_content"
+      ],
+      "variantPolicy": "retain_distinct_designs",
+      "verifiedViews": []
+    },
+    {
+      "id": "retro-4-msx",
+      "title": "Aliens Alien 2",
+      "year": 1987,
+      "platform": "MSX",
+      "status": "catalogued_pending_version_audit",
+      "sourceIds": [
+        "chronology",
+        "games"
+      ],
+      "audit": [
+        "characters",
+        "enemies",
+        "bosses",
+        "weapons",
+        "projectiles",
+        "stages",
+        "props",
+        "vehicles",
+        "ui",
+        "animation",
+        "concept",
+        "cut_content"
+      ],
+      "variantPolicy": "retain_distinct_designs",
+      "verifiedViews": []
+    },
+    {
+      "id": "retro-5-arcade",
+      "title": "Aliens Konami",
+      "year": 1990,
+      "platform": "Arcade",
+      "status": "catalogued_pending_version_audit",
+      "sourceIds": [
+        "chronology",
+        "games"
+      ],
+      "audit": [
+        "characters",
+        "enemies",
+        "bosses",
+        "weapons",
+        "projectiles",
+        "stages",
+        "props",
+        "vehicles",
+        "ui",
+        "animation",
+        "concept",
+        "cut_content"
+      ],
+      "variantPolicy": "retain_distinct_designs",
+      "verifiedViews": []
+    },
+    {
+      "id": "retro-6-mega-drive",
+      "title": "Alien 3",
+      "year": 1992,
+      "platform": "Mega Drive",
+      "status": "catalogued_pending_version_audit",
+      "sourceIds": [
+        "chronology",
+        "games"
+      ],
+      "audit": [
+        "characters",
+        "enemies",
+        "bosses",
+        "weapons",
+        "projectiles",
+        "stages",
+        "props",
+        "vehicles",
+        "ui",
+        "animation",
+        "concept",
+        "cut_content"
+      ],
+      "variantPolicy": "retain_distinct_designs",
+      "verifiedViews": []
+    },
+    {
+      "id": "retro-6-amiga",
+      "title": "Alien 3",
+      "year": 1992,
+      "platform": "Amiga",
+      "status": "catalogued_pending_version_audit",
+      "sourceIds": [
+        "chronology",
+        "games"
+      ],
+      "audit": [
+        "characters",
+        "enemies",
+        "bosses",
+        "weapons",
+        "projectiles",
+        "stages",
+        "props",
+        "vehicles",
+        "ui",
+        "animation",
+        "concept",
+        "cut_content"
+      ],
+      "variantPolicy": "retain_distinct_designs",
+      "verifiedViews": []
+    },
+    {
+      "id": "retro-6-c64",
+      "title": "Alien 3",
+      "year": 1992,
+      "platform": "C64",
+      "status": "catalogued_pending_version_audit",
+      "sourceIds": [
+        "chronology",
+        "games"
+      ],
+      "audit": [
+        "characters",
+        "enemies",
+        "bosses",
+        "weapons",
+        "projectiles",
+        "stages",
+        "props",
+        "vehicles",
+        "ui",
+        "animation",
+        "concept",
+        "cut_content"
+      ],
+      "variantPolicy": "retain_distinct_designs",
+      "verifiedViews": []
+    },
+    {
+      "id": "retro-6-master-system",
+      "title": "Alien 3",
+      "year": 1992,
+      "platform": "Master System",
+      "status": "catalogued_pending_version_audit",
+      "sourceIds": [
+        "chronology",
+        "games"
+      ],
+      "audit": [
+        "characters",
+        "enemies",
+        "bosses",
+        "weapons",
+        "projectiles",
+        "stages",
+        "props",
+        "vehicles",
+        "ui",
+        "animation",
+        "concept",
+        "cut_content"
+      ],
+      "variantPolicy": "retain_distinct_designs",
+      "verifiedViews": []
+    },
+    {
+      "id": "retro-6-game-gear",
+      "title": "Alien 3",
+      "year": 1992,
+      "platform": "Game Gear",
+      "status": "catalogued_pending_version_audit",
+      "sourceIds": [
+        "chronology",
+        "games"
+      ],
+      "audit": [
+        "characters",
+        "enemies",
+        "bosses",
+        "weapons",
+        "projectiles",
+        "stages",
+        "props",
+        "vehicles",
+        "ui",
+        "animation",
+        "concept",
+        "cut_content"
+      ],
+      "variantPolicy": "retain_distinct_designs",
+      "verifiedViews": []
+    },
+    {
+      "id": "retro-6-nes",
+      "title": "Alien 3",
+      "year": 1992,
+      "platform": "NES",
+      "status": "catalogued_pending_version_audit",
+      "sourceIds": [
+        "chronology",
+        "games"
+      ],
+      "audit": [
+        "characters",
+        "enemies",
+        "bosses",
+        "weapons",
+        "projectiles",
+        "stages",
+        "props",
+        "vehicles",
+        "ui",
+        "animation",
+        "concept",
+        "cut_content"
+      ],
+      "variantPolicy": "retain_distinct_designs",
+      "verifiedViews": []
+    },
+    {
+      "id": "retro-6-game-boy",
+      "title": "Alien 3",
+      "year": 1992,
+      "platform": "Game Boy",
+      "status": "catalogued_pending_version_audit",
+      "sourceIds": [
+        "chronology",
+        "games"
+      ],
+      "audit": [
+        "characters",
+        "enemies",
+        "bosses",
+        "weapons",
+        "projectiles",
+        "stages",
+        "props",
+        "vehicles",
+        "ui",
+        "animation",
+        "concept",
+        "cut_content"
+      ],
+      "variantPolicy": "retain_distinct_designs",
+      "verifiedViews": []
+    },
+    {
+      "id": "retro-6-snes",
+      "title": "Alien 3",
+      "year": 1992,
+      "platform": "SNES",
+      "status": "catalogued_pending_version_audit",
+      "sourceIds": [
+        "chronology",
+        "games"
+      ],
+      "audit": [
+        "characters",
+        "enemies",
+        "bosses",
+        "weapons",
+        "projectiles",
+        "stages",
+        "props",
+        "vehicles",
+        "ui",
+        "animation",
+        "concept",
+        "cut_content"
+      ],
+      "variantPolicy": "retain_distinct_designs",
+      "verifiedViews": []
+    },
+    {
+      "id": "retro-7-snes",
+      "title": "Alien vs Predator Jorudan",
+      "year": 1993,
+      "platform": "SNES",
+      "status": "catalogued_pending_version_audit",
+      "sourceIds": [
+        "chronology",
+        "games"
+      ],
+      "audit": [
+        "characters",
+        "enemies",
+        "bosses",
+        "weapons",
+        "projectiles",
+        "stages",
+        "props",
+        "vehicles",
+        "ui",
+        "animation",
+        "concept",
+        "cut_content"
+      ],
+      "variantPolicy": "retain_distinct_designs",
+      "verifiedViews": []
+    },
+    {
+      "id": "retro-8-game-boy",
+      "title": "Alien vs Predator Last of His Clan",
+      "year": 1993,
+      "platform": "Game Boy",
+      "status": "catalogued_pending_version_audit",
+      "sourceIds": [
+        "chronology",
+        "games"
+      ],
+      "audit": [
+        "characters",
+        "enemies",
+        "bosses",
+        "weapons",
+        "projectiles",
+        "stages",
+        "props",
+        "vehicles",
+        "ui",
+        "animation",
+        "concept",
+        "cut_content"
+      ],
+      "variantPolicy": "retain_distinct_designs",
+      "verifiedViews": []
+    },
+    {
+      "id": "retro-9-arcade",
+      "title": "Alien 3 The Gun",
+      "year": 1993,
+      "platform": "Arcade",
+      "status": "catalogued_pending_version_audit",
+      "sourceIds": [
+        "chronology",
+        "games"
+      ],
+      "audit": [
+        "characters",
+        "enemies",
+        "bosses",
+        "weapons",
+        "projectiles",
+        "stages",
+        "props",
+        "vehicles",
+        "ui",
+        "animation",
+        "concept",
+        "cut_content"
+      ],
+      "variantPolicy": "retain_distinct_designs",
+      "verifiedViews": []
+    },
+    {
+      "id": "retro-10-arcade",
+      "title": "Alien vs Predator Capcom",
+      "year": 1994,
+      "platform": "Arcade",
+      "status": "catalogued_pending_version_audit",
+      "sourceIds": [
+        "chronology",
+        "games"
+      ],
+      "audit": [
+        "characters",
+        "enemies",
+        "bosses",
+        "weapons",
+        "projectiles",
+        "stages",
+        "props",
+        "vehicles",
+        "ui",
+        "animation",
+        "concept",
+        "cut_content"
+      ],
+      "variantPolicy": "retain_distinct_designs",
+      "verifiedViews": []
+    },
+    {
+      "id": "retro-11-atari-jaguar",
+      "title": "Alien vs Predator Rebellion",
+      "year": 1994,
+      "platform": "Atari Jaguar",
+      "status": "catalogued_pending_version_audit",
+      "sourceIds": [
+        "chronology",
+        "games"
+      ],
+      "audit": [
+        "characters",
+        "enemies",
+        "bosses",
+        "weapons",
+        "projectiles",
+        "stages",
+        "props",
+        "vehicles",
+        "ui",
+        "animation",
+        "concept",
+        "cut_content"
+      ],
+      "variantPolicy": "retain_distinct_designs",
+      "verifiedViews": []
+    },
+    {
+      "id": "retro-12-handheld",
+      "title": "Operation Aliens",
+      "year": 1994,
+      "platform": "Handheld",
+      "status": "catalogued_pending_version_audit",
+      "sourceIds": [
+        "chronology",
+        "games"
+      ],
+      "audit": [
+        "characters",
+        "enemies",
+        "bosses",
+        "weapons",
+        "projectiles",
+        "stages",
+        "props",
+        "vehicles",
+        "ui",
+        "animation",
+        "concept",
+        "cut_content"
+      ],
+      "variantPolicy": "retain_distinct_designs",
+      "verifiedViews": []
+    },
+    {
+      "id": "retro-13-dos",
+      "title": "Aliens A Comic Book Adventure",
+      "year": 1995,
+      "platform": "DOS",
+      "status": "catalogued_pending_version_audit",
+      "sourceIds": [
+        "chronology",
+        "games"
+      ],
+      "audit": [
+        "characters",
+        "enemies",
+        "bosses",
+        "weapons",
+        "projectiles",
+        "stages",
+        "props",
+        "vehicles",
+        "ui",
+        "animation",
+        "concept",
+        "cut_content"
+      ],
+      "variantPolicy": "retain_distinct_designs",
+      "verifiedViews": []
+    },
+    {
+      "id": "retro-14-dos",
+      "title": "Alien Trilogy",
+      "year": 1996,
+      "platform": "DOS",
+      "status": "catalogued_pending_version_audit",
+      "sourceIds": [
+        "chronology",
+        "games"
+      ],
+      "audit": [
+        "characters",
+        "enemies",
+        "bosses",
+        "weapons",
+        "projectiles",
+        "stages",
+        "props",
+        "vehicles",
+        "ui",
+        "animation",
+        "concept",
+        "cut_content"
+      ],
+      "variantPolicy": "retain_distinct_designs",
+      "verifiedViews": []
+    },
+    {
+      "id": "retro-14-playstation",
+      "title": "Alien Trilogy",
+      "year": 1996,
+      "platform": "PlayStation",
+      "status": "catalogued_pending_version_audit",
+      "sourceIds": [
+        "chronology",
+        "games"
+      ],
+      "audit": [
+        "characters",
+        "enemies",
+        "bosses",
+        "weapons",
+        "projectiles",
+        "stages",
+        "props",
+        "vehicles",
+        "ui",
+        "animation",
+        "concept",
+        "cut_content"
+      ],
+      "variantPolicy": "retain_distinct_designs",
+      "verifiedViews": []
+    },
+    {
+      "id": "retro-14-saturn",
+      "title": "Alien Trilogy",
+      "year": 1996,
+      "platform": "Saturn",
+      "status": "catalogued_pending_version_audit",
+      "sourceIds": [
+        "chronology",
+        "games"
+      ],
+      "audit": [
+        "characters",
+        "enemies",
+        "bosses",
+        "weapons",
+        "projectiles",
+        "stages",
+        "props",
+        "vehicles",
+        "ui",
+        "animation",
+        "concept",
+        "cut_content"
+      ],
+      "variantPolicy": "retain_distinct_designs",
+      "verifiedViews": []
+    },
+    {
+      "id": "retro-15-windows",
+      "title": "Aliens Online",
+      "year": 1998,
+      "platform": "Windows",
+      "status": "catalogued_pending_version_audit",
+      "sourceIds": [
+        "chronology",
+        "games"
+      ],
+      "audit": [
+        "characters",
+        "enemies",
+        "bosses",
+        "weapons",
+        "projectiles",
+        "stages",
+        "props",
+        "vehicles",
+        "ui",
+        "animation",
+        "concept",
+        "cut_content"
+      ],
+      "variantPolicy": "retain_distinct_designs",
+      "verifiedViews": []
+    },
+    {
+      "id": "retro-16-pc",
+      "title": "Sci-Fi Pinball",
+      "year": 1999,
+      "platform": "PC",
+      "status": "catalogued_pending_version_audit",
+      "sourceIds": [
+        "chronology",
+        "games"
+      ],
+      "audit": [
+        "characters",
+        "enemies",
+        "bosses",
+        "weapons",
+        "projectiles",
+        "stages",
+        "props",
+        "vehicles",
+        "ui",
+        "animation",
+        "concept",
+        "cut_content"
+      ],
+      "variantPolicy": "retain_distinct_designs",
+      "verifiedViews": []
+    },
+    {
+      "id": "retro-17-pc",
+      "title": "Aliens versus Predator",
+      "year": 1999,
+      "platform": "PC",
+      "status": "catalogued_pending_version_audit",
+      "sourceIds": [
+        "chronology",
+        "games"
+      ],
+      "audit": [
+        "characters",
+        "enemies",
+        "bosses",
+        "weapons",
+        "projectiles",
+        "stages",
+        "props",
+        "vehicles",
+        "ui",
+        "animation",
+        "concept",
+        "cut_content"
+      ],
+      "variantPolicy": "retain_distinct_designs",
+      "verifiedViews": []
+    },
+    {
+      "id": "retro-17-mac",
+      "title": "Aliens versus Predator",
+      "year": 1999,
+      "platform": "Mac",
+      "status": "catalogued_pending_version_audit",
+      "sourceIds": [
+        "chronology",
+        "games"
+      ],
+      "audit": [
+        "characters",
+        "enemies",
+        "bosses",
+        "weapons",
+        "projectiles",
+        "stages",
+        "props",
+        "vehicles",
+        "ui",
+        "animation",
+        "concept",
+        "cut_content"
+      ],
+      "variantPolicy": "retain_distinct_designs",
+      "verifiedViews": []
+    },
+    {
+      "id": "retro-18-atari-lynx",
+      "title": "Alien vs Predator cancelled",
+      "year": null,
+      "platform": "Atari Lynx",
+      "status": "cancelled_lead",
+      "sourceIds": [
+        "chronology",
+        "games"
+      ],
+      "audit": [
+        "characters",
+        "enemies",
+        "bosses",
+        "weapons",
+        "projectiles",
+        "stages",
+        "props",
+        "vehicles",
+        "ui",
+        "animation",
+        "concept",
+        "cut_content"
+      ],
+      "variantPolicy": "retain_distinct_designs",
+      "verifiedViews": []
+    },
+    {
+      "id": "retro-19-ps1",
+      "title": "Aliens versus Predator cancelled ports",
+      "year": null,
+      "platform": "PS1",
+      "status": "cancelled_lead",
+      "sourceIds": [
+        "chronology",
+        "games"
+      ],
+      "audit": [
+        "characters",
+        "enemies",
+        "bosses",
+        "weapons",
+        "projectiles",
+        "stages",
+        "props",
+        "vehicles",
+        "ui",
+        "animation",
+        "concept",
+        "cut_content"
+      ],
+      "variantPolicy": "retain_distinct_designs",
+      "verifiedViews": []
+    },
+    {
+      "id": "retro-19-saturn",
+      "title": "Aliens versus Predator cancelled ports",
+      "year": null,
+      "platform": "Saturn",
+      "status": "cancelled_lead",
+      "sourceIds": [
+        "chronology",
+        "games"
+      ],
+      "audit": [
+        "characters",
+        "enemies",
+        "bosses",
+        "weapons",
+        "projectiles",
+        "stages",
+        "props",
+        "vehicles",
+        "ui",
+        "animation",
+        "concept",
+        "cut_content"
+      ],
+      "variantPolicy": "retain_distinct_designs",
+      "verifiedViews": []
+    }
+  ],
+  "priority": [
+    {
+      "title": "Alien vs Predator Capcom",
+      "candidates": [
+        "Linn Kurosawa",
+        "Dutch Schaefer",
+        "Predator Hunter",
+        "Predator Warrior",
+        "Alien enemies and bosses per stage",
+        "human enemies",
+        "pickup objects"
+      ],
+      "status": "individual sprite audit pending"
+    },
+    {
+      "title": "Aliens Konami",
+      "candidates": [
+        "Ripley",
+        "Hicks",
+        "non-film alien morphotypes",
+        "bosses per stage"
+      ],
+      "status": "individual sprite audit pending"
+    },
+    {
+      "title": "Alien 3 The Gun",
+      "candidates": [
+        "enemy forms",
+        "bosses",
+        "stage backgrounds"
+      ],
+      "status": "individual sprite audit pending"
+    }
+  ]
+}
