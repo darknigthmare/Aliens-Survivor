@@ -1,0 +1,944 @@
+{
+  "sources": [
+    {
+      "id": "acm",
+      "url": "https://www.avpgalaxy.net/games/aliens-colonial-marines-sega/gallery/concept-art/",
+      "review": "web_search_text_reviewed",
+      "rights": "unknown"
+    },
+    {
+      "id": "raven",
+      "url": "https://avp.fandom.com/wiki/Raven",
+      "review": "web_search_text_reviewed",
+      "rights": "unknown"
+    },
+    {
+      "id": "acmindex",
+      "url": "https://avp.fandom.com/wiki/Aliens%3A_Colonial_Marines_%282013_video_game%29",
+      "review": "web_search_text_reviewed",
+      "rights": "unknown"
+    },
+    {
+      "id": "afe2",
+      "url": "https://www.aliensfireteamelite2.com/",
+      "review": "web_search_text_reviewed",
+      "rights": "unknown"
+    },
+    {
+      "id": "launch",
+      "url": "https://www.daybreakgames.com/press/afe2/article/dbg-afe2-now-live",
+      "review": "web_search_text_reviewed",
+      "rights": "unknown"
+    },
+    {
+      "id": "screens",
+      "url": "https://www.playstation.com/en-us/games/aliens-fireteam-elite-2/",
+      "review": "web_search_text_reviewed",
+      "rights": "unknown"
+    },
+    {
+      "id": "steam",
+      "url": "https://store.steampowered.com/app/3448650/Aliens_Fireteam_Elite_2/",
+      "review": "web_search_text_reviewed",
+      "rights": "unknown"
+    },
+    {
+      "id": "community",
+      "url": "https://www.avpcentral.com/aliens-fireteam-elite-2",
+      "review": "web_search_text_reviewed",
+      "rights": "unknown"
+    },
+    {
+      "id": "extinction",
+      "url": "https://gamingalexandria.com/ps2/Aliens%20Versus%20Predator%20Extinction/Aliens%20Versus%20Predator%20Extinction%20-%20Manual.pdf",
+      "review": "inherited_not_reopened",
+      "rights": "unknown"
+    }
+  ],
+  "records": [
+    {
+      "id": "v13-1",
+      "work": "Colonial Marines",
+      "name": "Raven",
+      "sourceIds": [
+        "raven",
+        "acm",
+        "acmindex"
+      ],
+      "kind": "creature",
+      "review": "specific_concept_gallery_text",
+      "views": {
+        "front": "missing_verified_image",
+        "rear": "missing_verified_image",
+        "left": "missing_verified_image",
+        "right": "missing_verified_image",
+        "three_quarter": "missing_verified_image",
+        "detail": "missing_verified_image",
+        "scale": "missing_verified_image",
+        "motion": "missing_verified_image"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "v13-2",
+      "work": "Colonial Marines",
+      "name": "Soldier",
+      "sourceIds": [
+        "acm",
+        "acmindex"
+      ],
+      "kind": "creature",
+      "review": "gallery_index",
+      "views": {
+        "front": "missing_verified_image",
+        "rear": "missing_verified_image",
+        "left": "missing_verified_image",
+        "right": "missing_verified_image",
+        "three_quarter": "missing_verified_image",
+        "detail": "missing_verified_image",
+        "scale": "missing_verified_image",
+        "motion": "missing_verified_image"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "v13-3",
+      "work": "Colonial Marines",
+      "name": "Lurker",
+      "sourceIds": [
+        "acm",
+        "acmindex"
+      ],
+      "kind": "creature",
+      "review": "gallery_index",
+      "views": {
+        "front": "missing_verified_image",
+        "rear": "missing_verified_image",
+        "left": "missing_verified_image",
+        "right": "missing_verified_image",
+        "three_quarter": "missing_verified_image",
+        "detail": "missing_verified_image",
+        "scale": "missing_verified_image",
+        "motion": "missing_verified_image"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "v13-4",
+      "work": "Colonial Marines",
+      "name": "Ranger",
+      "sourceIds": [
+        "acm",
+        "acmindex"
+      ],
+      "kind": "creature",
+      "review": "gallery_index",
+      "views": {
+        "front": "missing_verified_image",
+        "rear": "missing_verified_image",
+        "left": "missing_verified_image",
+        "right": "missing_verified_image",
+        "three_quarter": "missing_verified_image",
+        "detail": "missing_verified_image",
+        "scale": "missing_verified_image",
+        "motion": "missing_verified_image"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "v13-5",
+      "work": "Colonial Marines",
+      "name": "Boiler",
+      "sourceIds": [
+        "acm",
+        "acmindex"
+      ],
+      "kind": "creature",
+      "review": "gallery_index",
+      "views": {
+        "front": "missing_verified_image",
+        "rear": "missing_verified_image",
+        "left": "missing_verified_image",
+        "right": "missing_verified_image",
+        "three_quarter": "missing_verified_image",
+        "detail": "missing_verified_image",
+        "scale": "missing_verified_image",
+        "motion": "missing_verified_image"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "v13-6",
+      "work": "Colonial Marines",
+      "name": "Crusher",
+      "sourceIds": [
+        "acm",
+        "acmindex"
+      ],
+      "kind": "creature",
+      "review": "gallery_index",
+      "views": {
+        "front": "missing_verified_image",
+        "rear": "missing_verified_image",
+        "left": "missing_verified_image",
+        "right": "missing_verified_image",
+        "three_quarter": "missing_verified_image",
+        "detail": "missing_verified_image",
+        "scale": "missing_verified_image",
+        "motion": "missing_verified_image"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "v13-7",
+      "work": "Colonial Marines",
+      "name": "Queen",
+      "sourceIds": [
+        "acm",
+        "acmindex"
+      ],
+      "kind": "creature",
+      "review": "gallery_index",
+      "views": {
+        "front": "missing_verified_image",
+        "rear": "missing_verified_image",
+        "left": "missing_verified_image",
+        "right": "missing_verified_image",
+        "three_quarter": "missing_verified_image",
+        "detail": "missing_verified_image",
+        "scale": "missing_verified_image",
+        "motion": "missing_verified_image"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "v13-8",
+      "work": "Colonial Marines",
+      "name": "Winter",
+      "sourceIds": [
+        "acm",
+        "acmindex"
+      ],
+      "kind": "character",
+      "review": "gallery_index",
+      "views": {
+        "front": "missing_verified_image",
+        "rear": "missing_verified_image",
+        "left": "missing_verified_image",
+        "right": "missing_verified_image",
+        "three_quarter": "missing_verified_image",
+        "detail": "missing_verified_image",
+        "scale": "missing_verified_image",
+        "motion": "missing_verified_image"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "v13-9",
+      "work": "Colonial Marines",
+      "name": "O'Neal",
+      "sourceIds": [
+        "acm",
+        "acmindex"
+      ],
+      "kind": "character",
+      "review": "gallery_index",
+      "views": {
+        "front": "missing_verified_image",
+        "rear": "missing_verified_image",
+        "left": "missing_verified_image",
+        "right": "missing_verified_image",
+        "three_quarter": "missing_verified_image",
+        "detail": "missing_verified_image",
+        "scale": "missing_verified_image",
+        "motion": "missing_verified_image"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "v13-10",
+      "work": "Colonial Marines",
+      "name": "Reid",
+      "sourceIds": [
+        "acm",
+        "acmindex"
+      ],
+      "kind": "character",
+      "review": "gallery_index",
+      "views": {
+        "front": "missing_verified_image",
+        "rear": "missing_verified_image",
+        "left": "missing_verified_image",
+        "right": "missing_verified_image",
+        "three_quarter": "missing_verified_image",
+        "detail": "missing_verified_image",
+        "scale": "missing_verified_image",
+        "motion": "missing_verified_image"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "v13-11",
+      "work": "Colonial Marines",
+      "name": "Bella",
+      "sourceIds": [
+        "acm",
+        "acmindex"
+      ],
+      "kind": "character",
+      "review": "gallery_index",
+      "views": {
+        "front": "missing_verified_image",
+        "rear": "missing_verified_image",
+        "left": "missing_verified_image",
+        "right": "missing_verified_image",
+        "three_quarter": "missing_verified_image",
+        "detail": "missing_verified_image",
+        "scale": "missing_verified_image",
+        "motion": "missing_verified_image"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "v13-12",
+      "work": "Colonial Marines",
+      "name": "Monday",
+      "sourceIds": [
+        "acm",
+        "acmindex"
+      ],
+      "kind": "character",
+      "review": "gallery_index",
+      "views": {
+        "front": "missing_verified_image",
+        "rear": "missing_verified_image",
+        "left": "missing_verified_image",
+        "right": "missing_verified_image",
+        "three_quarter": "missing_verified_image",
+        "detail": "missing_verified_image",
+        "scale": "missing_verified_image",
+        "motion": "missing_verified_image"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "v13-13",
+      "work": "Colonial Marines",
+      "name": "Weyland-Yutani PMC",
+      "sourceIds": [
+        "acm",
+        "acmindex"
+      ],
+      "kind": "character",
+      "review": "gallery_index",
+      "views": {
+        "front": "missing_verified_image",
+        "rear": "missing_verified_image",
+        "left": "missing_verified_image",
+        "right": "missing_verified_image",
+        "three_quarter": "missing_verified_image",
+        "detail": "missing_verified_image",
+        "scale": "missing_verified_image",
+        "motion": "missing_verified_image"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "v13-14",
+      "work": "Colonial Marines",
+      "name": "Hazmat personnel",
+      "sourceIds": [
+        "acm",
+        "acmindex"
+      ],
+      "kind": "character",
+      "review": "gallery_index",
+      "views": {
+        "front": "missing_verified_image",
+        "rear": "missing_verified_image",
+        "left": "missing_verified_image",
+        "right": "missing_verified_image",
+        "three_quarter": "missing_verified_image",
+        "detail": "missing_verified_image",
+        "scale": "missing_verified_image",
+        "motion": "missing_verified_image"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "v13-15",
+      "work": "Colonial Marines",
+      "name": "Power Loader",
+      "sourceIds": [
+        "acm",
+        "acmindex"
+      ],
+      "kind": "vehicle",
+      "review": "gallery_index",
+      "views": {
+        "front": "missing_verified_image",
+        "rear": "missing_verified_image",
+        "left": "missing_verified_image",
+        "right": "missing_verified_image",
+        "three_quarter": "missing_verified_image",
+        "detail": "missing_verified_image",
+        "scale": "missing_verified_image",
+        "motion": "missing_verified_image"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "v13-16",
+      "work": "Colonial Marines",
+      "name": "Weyland-Yutani mech",
+      "sourceIds": [
+        "acm",
+        "acmindex"
+      ],
+      "kind": "vehicle",
+      "review": "gallery_index",
+      "views": {
+        "front": "missing_verified_image",
+        "rear": "missing_verified_image",
+        "left": "missing_verified_image",
+        "right": "missing_verified_image",
+        "three_quarter": "missing_verified_image",
+        "detail": "missing_verified_image",
+        "scale": "missing_verified_image",
+        "motion": "missing_verified_image"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "v13-17",
+      "work": "Colonial Marines",
+      "name": "Hadley's Hope",
+      "sourceIds": [
+        "acm"
+      ],
+      "kind": "environment",
+      "review": "gallery_index",
+      "views": {
+        "plan": "missing_verified_image",
+        "interior": "missing_verified_image",
+        "exterior": "missing_verified_image",
+        "materials": "missing_verified_image",
+        "scale": "missing_verified_image"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "v13-18",
+      "work": "Colonial Marines",
+      "name": "Queen module",
+      "sourceIds": [
+        "acm"
+      ],
+      "kind": "environment",
+      "review": "gallery_index",
+      "views": {
+        "plan": "missing_verified_image",
+        "interior": "missing_verified_image",
+        "exterior": "missing_verified_image",
+        "materials": "missing_verified_image",
+        "scale": "missing_verified_image"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "v13-19",
+      "work": "Colonial Marines",
+      "name": "Sulaco interiors",
+      "sourceIds": [
+        "acm"
+      ],
+      "kind": "environment",
+      "review": "gallery_index",
+      "views": {
+        "plan": "missing_verified_image",
+        "interior": "missing_verified_image",
+        "exterior": "missing_verified_image",
+        "materials": "missing_verified_image",
+        "scale": "missing_verified_image"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "v13-20",
+      "work": "Fireteam Elite 2",
+      "name": "Drone",
+      "sourceIds": [
+        "launch",
+        "screens",
+        "steam"
+      ],
+      "kind": "creature",
+      "review": "official_family_not_exact_model",
+      "views": {
+        "front": "missing_verified_image",
+        "rear": "missing_verified_image",
+        "left": "missing_verified_image",
+        "right": "missing_verified_image",
+        "three_quarter": "missing_verified_image",
+        "detail": "missing_verified_image",
+        "scale": "missing_verified_image",
+        "motion": "missing_verified_image"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "v13-21",
+      "work": "Fireteam Elite 2",
+      "name": "Armored Xenomorph",
+      "sourceIds": [
+        "launch",
+        "screens",
+        "steam"
+      ],
+      "kind": "creature",
+      "review": "official_family_not_exact_model",
+      "views": {
+        "front": "missing_verified_image",
+        "rear": "missing_verified_image",
+        "left": "missing_verified_image",
+        "right": "missing_verified_image",
+        "three_quarter": "missing_verified_image",
+        "detail": "missing_verified_image",
+        "scale": "missing_verified_image",
+        "motion": "missing_verified_image"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "v13-22",
+      "work": "Fireteam Elite 2",
+      "name": "Synthetic enemy",
+      "sourceIds": [
+        "launch",
+        "screens",
+        "steam"
+      ],
+      "kind": "creature",
+      "review": "official_family_not_exact_model",
+      "views": {
+        "front": "missing_verified_image",
+        "rear": "missing_verified_image",
+        "left": "missing_verified_image",
+        "right": "missing_verified_image",
+        "three_quarter": "missing_verified_image",
+        "detail": "missing_verified_image",
+        "scale": "missing_verified_image",
+        "motion": "missing_verified_image"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "v13-23",
+      "work": "Fireteam Elite 2",
+      "name": "Mechanized threat",
+      "sourceIds": [
+        "launch",
+        "screens",
+        "steam"
+      ],
+      "kind": "creature",
+      "review": "official_family_not_exact_model",
+      "views": {
+        "front": "missing_verified_image",
+        "rear": "missing_verified_image",
+        "left": "missing_verified_image",
+        "right": "missing_verified_image",
+        "three_quarter": "missing_verified_image",
+        "detail": "missing_verified_image",
+        "scale": "missing_verified_image",
+        "motion": "missing_verified_image"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "v13-24",
+      "work": "Fireteam Elite 2",
+      "name": "Experimental bioweapon",
+      "sourceIds": [
+        "launch",
+        "screens",
+        "steam"
+      ],
+      "kind": "creature",
+      "review": "official_family_not_exact_model",
+      "views": {
+        "front": "missing_verified_image",
+        "rear": "missing_verified_image",
+        "left": "missing_verified_image",
+        "right": "missing_verified_image",
+        "three_quarter": "missing_verified_image",
+        "detail": "missing_verified_image",
+        "scale": "missing_verified_image",
+        "motion": "missing_verified_image"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "v13-25",
+      "work": "Fireteam Elite 2",
+      "name": "Warden",
+      "sourceIds": [
+        "community",
+        "screens"
+      ],
+      "kind": "creature",
+      "review": "secondary_named_lead",
+      "views": {
+        "front": "missing_verified_image",
+        "rear": "missing_verified_image",
+        "left": "missing_verified_image",
+        "right": "missing_verified_image",
+        "three_quarter": "missing_verified_image",
+        "detail": "missing_verified_image",
+        "scale": "missing_verified_image",
+        "motion": "missing_verified_image"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "v13-26",
+      "work": "Fireteam Elite 2",
+      "name": "Specialist",
+      "sourceIds": [
+        "afe2",
+        "steam",
+        "community"
+      ],
+      "kind": "character",
+      "review": "official_or_secondary_feature_lead",
+      "views": {
+        "front": "missing_verified_image",
+        "rear": "missing_verified_image",
+        "left": "missing_verified_image",
+        "right": "missing_verified_image",
+        "three_quarter": "missing_verified_image",
+        "detail": "missing_verified_image",
+        "scale": "missing_verified_image",
+        "motion": "missing_verified_image"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "v13-27",
+      "work": "Fireteam Elite 2",
+      "name": "Colonial Marine classes",
+      "sourceIds": [
+        "afe2",
+        "steam",
+        "community"
+      ],
+      "kind": "character",
+      "review": "official_or_secondary_feature_lead",
+      "views": {
+        "front": "missing_verified_image",
+        "rear": "missing_verified_image",
+        "left": "missing_verified_image",
+        "right": "missing_verified_image",
+        "three_quarter": "missing_verified_image",
+        "detail": "missing_verified_image",
+        "scale": "missing_verified_image",
+        "motion": "missing_verified_image"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "v13-28",
+      "work": "Fireteam Elite 2",
+      "name": "Romulus cosmetic pack",
+      "sourceIds": [
+        "afe2",
+        "steam",
+        "community"
+      ],
+      "kind": "character",
+      "review": "official_or_secondary_feature_lead",
+      "views": {
+        "front": "missing_verified_image",
+        "rear": "missing_verified_image",
+        "left": "missing_verified_image",
+        "right": "missing_verified_image",
+        "three_quarter": "missing_verified_image",
+        "detail": "missing_verified_image",
+        "scale": "missing_verified_image",
+        "motion": "missing_verified_image"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "v13-29",
+      "work": "Fireteam Elite 2",
+      "name": "Horde maps",
+      "sourceIds": [
+        "afe2",
+        "screens",
+        "steam"
+      ],
+      "kind": "environment",
+      "review": "official_gallery",
+      "views": {
+        "plan": "missing_verified_image",
+        "interior": "missing_verified_image",
+        "exterior": "missing_verified_image",
+        "materials": "missing_verified_image",
+        "scale": "missing_verified_image"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "v13-30",
+      "work": "Fireteam Elite 2",
+      "name": "Campaign corridors",
+      "sourceIds": [
+        "afe2",
+        "screens",
+        "steam"
+      ],
+      "kind": "environment",
+      "review": "official_gallery",
+      "views": {
+        "plan": "missing_verified_image",
+        "interior": "missing_verified_image",
+        "exterior": "missing_verified_image",
+        "materials": "missing_verified_image",
+        "scale": "missing_verified_image"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "v13-31",
+      "work": "AVP Extinction",
+      "name": "Ovomorph",
+      "sourceIds": [
+        "extinction"
+      ],
+      "kind": "creature",
+      "review": "inherited_manual_not_reopened",
+      "views": {
+        "front": "missing_verified_image",
+        "rear": "missing_verified_image",
+        "left": "missing_verified_image",
+        "right": "missing_verified_image",
+        "three_quarter": "missing_verified_image",
+        "detail": "missing_verified_image",
+        "scale": "missing_verified_image",
+        "motion": "missing_verified_image"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "v13-32",
+      "work": "AVP Extinction",
+      "name": "Facehugger",
+      "sourceIds": [
+        "extinction"
+      ],
+      "kind": "creature",
+      "review": "inherited_manual_not_reopened",
+      "views": {
+        "front": "missing_verified_image",
+        "rear": "missing_verified_image",
+        "left": "missing_verified_image",
+        "right": "missing_verified_image",
+        "three_quarter": "missing_verified_image",
+        "detail": "missing_verified_image",
+        "scale": "missing_verified_image",
+        "motion": "missing_verified_image"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "v13-33",
+      "work": "AVP Extinction",
+      "name": "Chestburster",
+      "sourceIds": [
+        "extinction"
+      ],
+      "kind": "creature",
+      "review": "inherited_manual_not_reopened",
+      "views": {
+        "front": "missing_verified_image",
+        "rear": "missing_verified_image",
+        "left": "missing_verified_image",
+        "right": "missing_verified_image",
+        "three_quarter": "missing_verified_image",
+        "detail": "missing_verified_image",
+        "scale": "missing_verified_image",
+        "motion": "missing_verified_image"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "v13-34",
+      "work": "AVP Extinction",
+      "name": "Drone",
+      "sourceIds": [
+        "extinction"
+      ],
+      "kind": "creature",
+      "review": "inherited_manual_not_reopened",
+      "views": {
+        "front": "missing_verified_image",
+        "rear": "missing_verified_image",
+        "left": "missing_verified_image",
+        "right": "missing_verified_image",
+        "three_quarter": "missing_verified_image",
+        "detail": "missing_verified_image",
+        "scale": "missing_verified_image",
+        "motion": "missing_verified_image"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "v13-35",
+      "work": "AVP Extinction",
+      "name": "Warrior",
+      "sourceIds": [
+        "extinction"
+      ],
+      "kind": "creature",
+      "review": "inherited_manual_not_reopened",
+      "views": {
+        "front": "missing_verified_image",
+        "rear": "missing_verified_image",
+        "left": "missing_verified_image",
+        "right": "missing_verified_image",
+        "three_quarter": "missing_verified_image",
+        "detail": "missing_verified_image",
+        "scale": "missing_verified_image",
+        "motion": "missing_verified_image"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "v13-36",
+      "work": "AVP Extinction",
+      "name": "Runner",
+      "sourceIds": [
+        "extinction"
+      ],
+      "kind": "creature",
+      "review": "inherited_manual_not_reopened",
+      "views": {
+        "front": "missing_verified_image",
+        "rear": "missing_verified_image",
+        "left": "missing_verified_image",
+        "right": "missing_verified_image",
+        "three_quarter": "missing_verified_image",
+        "detail": "missing_verified_image",
+        "scale": "missing_verified_image",
+        "motion": "missing_verified_image"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "v13-37",
+      "work": "AVP Extinction",
+      "name": "Praetorian",
+      "sourceIds": [
+        "extinction"
+      ],
+      "kind": "creature",
+      "review": "inherited_manual_not_reopened",
+      "views": {
+        "front": "missing_verified_image",
+        "rear": "missing_verified_image",
+        "left": "missing_verified_image",
+        "right": "missing_verified_image",
+        "three_quarter": "missing_verified_image",
+        "detail": "missing_verified_image",
+        "scale": "missing_verified_image",
+        "motion": "missing_verified_image"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "v13-38",
+      "work": "AVP Extinction",
+      "name": "Queen",
+      "sourceIds": [
+        "extinction"
+      ],
+      "kind": "creature",
+      "review": "inherited_manual_not_reopened",
+      "views": {
+        "front": "missing_verified_image",
+        "rear": "missing_verified_image",
+        "left": "missing_verified_image",
+        "right": "missing_verified_image",
+        "three_quarter": "missing_verified_image",
+        "detail": "missing_verified_image",
+        "scale": "missing_verified_image",
+        "motion": "missing_verified_image"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "v13-39",
+      "work": "AVP Extinction",
+      "name": "Predalien",
+      "sourceIds": [
+        "extinction"
+      ],
+      "kind": "creature",
+      "review": "inherited_manual_not_reopened",
+      "views": {
+        "front": "missing_verified_image",
+        "rear": "missing_verified_image",
+        "left": "missing_verified_image",
+        "right": "missing_verified_image",
+        "three_quarter": "missing_verified_image",
+        "detail": "missing_verified_image",
+        "scale": "missing_verified_image",
+        "motion": "missing_verified_image"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "v13-40",
+      "work": "AVP Extinction",
+      "name": "Carrier",
+      "sourceIds": [
+        "extinction"
+      ],
+      "kind": "creature",
+      "review": "inherited_manual_not_reopened",
+      "views": {
+        "front": "missing_verified_image",
+        "rear": "missing_verified_image",
+        "left": "missing_verified_image",
+        "right": "missing_verified_image",
+        "three_quarter": "missing_verified_image",
+        "detail": "missing_verified_image",
+        "scale": "missing_verified_image",
+        "motion": "missing_verified_image"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "v13-41",
+      "work": "AVP Extinction",
+      "name": "Ravager",
+      "sourceIds": [
+        "extinction"
+      ],
+      "kind": "creature",
+      "review": "inherited_manual_not_reopened",
+      "views": {
+        "front": "missing_verified_image",
+        "rear": "missing_verified_image",
+        "left": "missing_verified_image",
+        "right": "missing_verified_image",
+        "three_quarter": "missing_verified_image",
+        "detail": "missing_verified_image",
+        "scale": "missing_verified_image",
+        "motion": "missing_verified_image"
+      },
+      "status": "pending"
+    }
+  ]
+}

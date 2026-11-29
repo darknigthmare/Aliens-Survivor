@@ -1,0 +1,2 @@
+# 43 — Colonial Marines, Fireteam Elite 2 et Extinction
+41 dossiers avec lacunes par angle explicites. Colonial Marines : Raven dispose d'une galerie spécifique (concepts non assimilés au modèle final), autres fiches via index. Fireteam Elite 2 : sortie confirmée par éditeur, captures officielles et Warden en piste secondaire ; familles non assimilées à des identités exactes. Extinction : manuel hérité non rouvert, liste candidate à vérifier. Aucun angle visuellement contrôlé, aucun média copié.
