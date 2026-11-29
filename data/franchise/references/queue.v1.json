@@ -1,0 +1,158 @@
+{
+  "scope": "one task per source record; overlaps retained",
+  "sources": [
+    {
+      "path": "data/franchise/base/central.json",
+      "count": 652,
+      "status": "pending_individual_view_review"
+    },
+    {
+      "path": "data/franchise/base/arsenal-master.json",
+      "count": 200,
+      "status": "pending_individual_view_review"
+    },
+    {
+      "path": "data/franchise/base/weapon-research.json",
+      "count": 129,
+      "status": "pending_individual_view_review"
+    },
+    {
+      "path": "data/franchise/base/bioforms.json",
+      "count": 26,
+      "status": "pending_individual_view_review"
+    },
+    {
+      "path": "data/franchise/base/screen-equipment.json",
+      "count": 68,
+      "status": "pending_individual_view_review"
+    },
+    {
+      "path": "data/franchise/base/enemy-families.json",
+      "count": 52,
+      "status": "pending_individual_view_review"
+    },
+    {
+      "path": "data/franchise/base/enemy-variants.json",
+      "count": 571,
+      "status": "pending_individual_view_review"
+    },
+    {
+      "path": "data/franchise/base/profiles.json",
+      "count": 115,
+      "status": "pending_individual_view_review"
+    },
+    {
+      "path": "data/franchise/base/legacy-catalog.json",
+      "count": 68,
+      "status": "pending_individual_view_review"
+    },
+    {
+      "path": "data/franchise/base/personnel.json",
+      "count": 46,
+      "status": "pending_individual_view_review"
+    },
+    {
+      "path": "data/franchise/base/locations.json",
+      "count": 59,
+      "status": "pending_individual_view_review"
+    },
+    {
+      "path": "data/franchise/base/vehicles.json",
+      "count": 36,
+      "status": "pending_individual_view_review"
+    },
+    {
+      "path": "data/franchise/base/factions.json",
+      "count": 12,
+      "status": "pending_individual_view_review"
+    },
+    {
+      "path": "data/franchise/base/equipment-seeds.json",
+      "count": 30,
+      "status": "pending_individual_view_review"
+    },
+    {
+      "path": "data/franchise/base/yautja-armory.json",
+      "count": 36,
+      "status": "pending_individual_view_review"
+    },
+    {
+      "path": "data/franchise/base/apex.json",
+      "count": 732,
+      "status": "pending_individual_view_review"
+    },
+    {
+      "path": "data/franchise/base/media.json",
+      "count": 29,
+      "status": "pending_individual_view_review"
+    },
+    {
+      "path": "data/franchise/base/afe2.json",
+      "count": 35,
+      "status": "pending_individual_view_review"
+    },
+    {
+      "path": "data/franchise/base/xeno-trace.json",
+      "count": 10,
+      "status": "pending_individual_view_review"
+    },
+    {
+      "path": "data/franchise/base/hive-ascension.json",
+      "count": 104,
+      "status": "pending_individual_view_review"
+    },
+    {
+      "path": "data/franchise/base/morphology.json",
+      "count": 18,
+      "status": "pending_individual_view_review"
+    },
+    {
+      "path": "data/franchise/base/legacy-morphology.json",
+      "count": 58,
+      "status": "pending_individual_view_review"
+    },
+    {
+      "path": "data/franchise/base/long-hunt.json",
+      "count": 53,
+      "status": "pending_individual_view_review"
+    },
+    {
+      "path": "data/franchise/base/musou.json",
+      "count": 100,
+      "status": "pending_individual_view_review"
+    },
+    {
+      "path": "data/franchise/base/companions.json",
+      "count": 11,
+      "status": "pending_individual_view_review"
+    },
+    {
+      "path": "data/franchise/base/tcg.json",
+      "count": 158,
+      "status": "pending_individual_view_review"
+    },
+    {
+      "path": "data/franchise/base/whw-equipment.json",
+      "count": 11,
+      "status": "pending_individual_view_review"
+    }
+  ],
+  "external": {
+    "path": "data/franchise/external-research.v1.json",
+    "count": 320,
+    "status": "pending_individual_view_review"
+  },
+  "requiredViews": [
+    "front",
+    "rear",
+    "left",
+    "right",
+    "three_quarter_front",
+    "three_quarter_rear",
+    "top_if_applicable",
+    "details",
+    "scale",
+    "motion_if_applicable"
+  ],
+  "verifiedViews": 0
+}
