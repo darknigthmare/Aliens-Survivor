@@ -131,3 +131,7 @@ Tous les éléments de contenu de la bible sont **PLANIFIÉS**, sauf preuve expl
 ## v0.68 — Jeux vidéo : castes, skins, armes et variantes
 
 [Chapitre 98](docs/bible/98_GAMES_CASTES_WEAPONS_MULTIREF.md) : 17 jeux/éditions et 228 fiches de recherche, [registre](data/franchise/references/games-castes-weapons-multiref-v68.json), file CSV/JSON dans la CI. Aucun sprite ou angle visuel 1:1 certifié, les classes MP, les skins et les contenus coupés demeurent distincts.
+
+## v0.69 — Références précises, variantes MP et jeux anciens
+
+[Chapitre 99](docs/bible/99_GAME_ASSET_EVIDENCE.md) : 98 dossiers ciblés, 51 URLs de référence, 15 pages d'assets nommés et 7 observations d'image partielles. 9 familles/versions complémentaires (Genesis/SNES/GB, NES prototype, micro-ordinateurs, MSX Square, Thanatos GBC). [Dossiers v0.69](data/franchise/references/games-asset-evidence-v69.json) et ordre de production JSON/CSV en CI ; correction de l'étiquette Pathogen Stalker. Aucune certification visuelle 1:1 ni copie d'images tierces.

@@ -2669,7 +2669,7 @@
       "work": "Aliens Fireteam Elite (2021)",
       "platform": "PC/console",
       "kind": "creature",
-      "name": "Pathogen Stalker",
+      "name": "Stalker (encountered in Pathogen; mutation unconfirmed)",
       "sourceIds": [
         "fte",
         "ftepatch",
@@ -2692,7 +2692,9 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "previousName": "Pathogen Stalker",
+      "auditNote": "Studio Pathogen article lists Stalkers as joining swarms without calling this distinct entity a 'Pathogen Stalker'. See chapter 99."
     },
     {
       "id": "v68-fte21-012",
