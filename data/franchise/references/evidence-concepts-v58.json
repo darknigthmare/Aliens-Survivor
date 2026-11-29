@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "romulus": "https://www.avpgalaxy.net/website/interviews/dane-hallett/",
+    "covenant": "https://www.avpgalaxy.net/website/interviews/colin-shulver/",
+    "facehugger": "https://www.avpgalaxy.net/alien-movies/alien-life-cycle/facehugger/",
+    "cuts": "https://www.avpgalaxy.net/alien-movies/alien-3/deleted-scenes/",
+    "adi": "https://www.avpgalaxy.net/website/interviews/alec-gillis-tom-woodruff-2/"
+  },
+  "records": [
+    {
+      "id": "v58-concepts-001",
+      "work": "Alien Romulus",
+      "kind": "unused_concept",
+      "name": "Offspring winged concept",
+      "sourceIds": [
+        "romulus"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "provenance": "Artist interview; variations are development concepts, not released creature castes."
+    },
+    {
+      "id": "v58-concepts-002",
+      "work": "Alien Romulus",
+      "kind": "unused_concept",
+      "name": "Offspring transformation into Xenomorph",
+      "sourceIds": [
+        "romulus"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "provenance": "Artist interview; variations are development concepts, not released creature castes."
+    },
+    {
+      "id": "v58-concepts-003",
+      "work": "Alien Romulus",
+      "kind": "unused_concept",
+      "name": "Offspring dragon-like design",
+      "sourceIds": [
+        "romulus"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "provenance": "Artist interview; variations are development concepts, not released creature castes."
+    },
+    {
+      "id": "v58-concepts-004",
+      "work": "Alien Romulus",
+      "kind": "unused_concept",
+      "name": "Chestburster with hands cradling legs",
+      "sourceIds": [
+        "romulus"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "provenance": "Artist interview; variations are development concepts, not released creature castes."
+    },
+    {
+      "id": "v58-concepts-005",
+      "work": "Alien Covenant",
+      "kind": "replaced_screen_prop",
+      "name": "Protomorph embryo",
+      "sourceIds": [
+        "covenant"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "provenance": "Colin Shulver describes a practical embryo model filmed then apparently replaced digitally by a facehugger; retain as artist testimony."
+    },
+    {
+      "id": "v58-concepts-006",
+      "work": "Alien 3",
+      "kind": "preproduction_design",
+      "name": "Aquatic Facehugger webbed digits",
+      "sourceIds": [
+        "facehugger"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "provenance": "Giger concept, not a final film creature."
+    },
+    {
+      "id": "v58-concepts-007",
+      "work": "Alien 3 Assembly Cut",
+      "kind": "alternate_scene",
+      "name": "Babe the ox",
+      "sourceIds": [
+        "cuts"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "provenance": "Filmed and retained in alternate cut, distinguish from theatrical dog host."
+    },
+    {
+      "id": "v58-concepts-008",
+      "work": "Alien 3 Assembly Cut",
+      "kind": "alternate_scene",
+      "name": "Slaughterhouse set",
+      "sourceIds": [
+        "cuts"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "provenance": "Filmed and retained in alternate cut, distinguish from theatrical dog host."
+    },
+    {
+      "id": "v58-concepts-009",
+      "work": "Alien 3 Assembly Cut",
+      "kind": "alternate_scene",
+      "name": "Ox chestburster birth",
+      "sourceIds": [
+        "cuts"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "provenance": "Filmed and retained in alternate cut, distinguish from theatrical dog host."
+    },
+    {
+      "id": "v58-concepts-010",
+      "work": "Alien 3",
+      "kind": "filmed_prop",
+      "name": "Super Facehugger inert prop",
+      "sourceIds": [
+        "cuts",
+        "adi"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "provenance": "Effects team explicitly confirms dead prop, no mechanical Super Facehugger built. Any game motion original adaptation."
+    },
+    {
+      "id": "v58-concepts-011",
+      "work": "Alien 3",
+      "kind": "deleted_or_promotional_image",
+      "name": "Ripley in broken cryotube",
+      "sourceIds": [
+        "cuts"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "provenance": "Production stills reported; individual image locator pending."
+    },
+    {
+      "id": "v58-concepts-012",
+      "work": "Alien 3",
+      "kind": "deleted_or_promotional_image",
+      "name": "Murphy holding Super Facehugger",
+      "sourceIds": [
+        "cuts"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "provenance": "Production stills reported; individual image locator pending."
+    },
+    {
+      "id": "v58-concepts-013",
+      "work": "Alien 3 comic adaptation",
+      "kind": "alternate_script_scene",
+      "name": "Embryo transfer Newt to Ripley",
+      "sourceIds": [
+        "cuts"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "provenance": "Comic adaptation of earlier script, not confirmed filmed."
+    }
+  ],
+  "review": "Source pages/search extracts checked on 2026-11-29; only explicit observedViews were directly inspected. Some rows revalidate previous entries rather than introduce new identities."
+}

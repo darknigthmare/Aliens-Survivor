@@ -87,3 +87,7 @@ Tous les éléments de contenu de la bible sont **PLANIFIÉS**, sauf preuve expl
 ## Passe groupée v0.57
 
 [Chapitre 87 — audit des manquants](docs/bible/87_GLOBAL_REMAINDER.md) : 336 lignes de référence supplémentaires réparties dans 7 registres, [couverture globale](data/franchise/global-coverage-v57.json), [observations visuelles directes](data/franchise/global-visual-evidence-v57.json). Aucun achèvement exhaustif, sprite ou droit présumé. Les deux index de CI sont disponibles en artefacts GitHub Actions.
+
+## Audit de preuves et ordres de production v0.58
+
+[Chapitre 88](docs/bible/88_EVIDENCE_AND_WORKORDERS.md) : 158 lignes de relecture et compléments, 20 pages de sprites rétro localisées, 3 images directement inspectées, et génération vérifiée des ordres de production locaux. Aucune certification 1:1 finale. Les rapports JSON et CSV sont publiés par CI.
