@@ -1,0 +1,2 @@
+# 60 — Capcom : références individuelles
+Huit pages individuelles identifiées avec dimensions PNG et titre exact. Métadonnées vérifiées, pixels non inspectés. Archive communautaire de 24 entrées; Predator Hunter et Arachnoid absents de cet index, à rechercher ailleurs. Aucune autorisation de production et aucune copie de sprites. Les 16 autres pages restent à indexer. Ne pas confondre Alien générique et un morphotype nommé sans preuve.
