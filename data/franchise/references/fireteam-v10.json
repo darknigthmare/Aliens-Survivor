@@ -1,0 +1,451 @@
+{
+  "sources": [
+    {
+      "id": "drone",
+      "url": "https://www.artstation.com/artwork/04zdXV",
+      "type": "original_artist_model",
+      "note": "NoAI tag; exclude from AI generation inputs unless permission obtained",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "pathogen",
+      "url": "https://www.aliensfireteamelite.com/en/community/pathogen-deep-dive-an-exhilarating-new-story/",
+      "type": "official_creature_description",
+      "note": "illustrations not individually inspected",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "queen",
+      "url": "https://news.xbox.com/en-us/2022/08/30/the-aliens-fireteam-elite-pathogen-expansion-is-available-now/amp/",
+      "type": "developer_interview",
+      "note": "asymmetry and infected skin",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "vfx",
+      "url": "https://danaloud.artstation.com/projects/PePq33",
+      "type": "artist_vfx",
+      "note": "previously indexed",
+      "review": "previous_pass",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "env",
+      "url": "https://www.eriksaulietis.com/cold-iron-studios--aliens-fireteam.html",
+      "type": "lead_environment_artist",
+      "note": "campaign galleries",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "katanga",
+      "url": "https://dmgmil.artstation.com/projects/NG8owP",
+      "type": "level_designer",
+      "note": "not floorplan",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "modular",
+      "url": "https://rogeliod.artstation.com/projects/xYdJ84",
+      "type": "artist_modular_kit",
+      "note": "industrial kit",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "ophion",
+      "url": "https://www.artstation.com/artwork/G8dXdd",
+      "type": "environment_vendor",
+      "note": "gallery",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "suit",
+      "url": "https://www.artstation.com/artwork/1x3Y1e?album_id=643757",
+      "type": "character_vendor",
+      "note": "game costume not film",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "bully",
+      "url": "https://www.artbully.co/aliens-fireteam-elite",
+      "type": "asset_vendor",
+      "note": "individual names pending",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "props",
+      "url": "https://artbullyproductions.artstation.com/projects/ZaoVrZ",
+      "type": "asset_vendor",
+      "note": "individual names pending",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "materials",
+      "url": "https://quack.artstation.com/",
+      "type": "artist_index",
+      "note": "material and weapon workflow",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "concept",
+      "url": "https://jason-felix-efwe.squarespace.com/newportfolio/elite",
+      "type": "concept_artist",
+      "note": "early designs not final",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "intro",
+      "url": "https://danaloud.artstation.com/projects/b5L6dg",
+      "type": "cinematic_artist",
+      "note": "ship and title sequence",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "patch",
+      "url": "https://www.aliensfireteamelite.com/en/releasenotes/",
+      "type": "official_patch_notes",
+      "note": "text only",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    }
+  ],
+  "records": [
+    {
+      "id": "afe-v10-1",
+      "name": "Drone",
+      "work": "Aliens: Fireteam Elite",
+      "sourceIds": [
+        "drone"
+      ],
+      "kind": "specific_model_rights_restricted",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "afe-v10-2",
+      "name": "Warrior",
+      "work": "Aliens: Fireteam Elite",
+      "sourceIds": [
+        "drone"
+      ],
+      "kind": "specific_model_rights_restricted",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "afe-v10-3",
+      "name": "Pathogen Runner",
+      "work": "Aliens: Fireteam Elite",
+      "sourceIds": [
+        "pathogen"
+      ],
+      "kind": "specific_official_description",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "afe-v10-4",
+      "name": "Pathogen Blight",
+      "work": "Aliens: Fireteam Elite",
+      "sourceIds": [
+        "pathogen"
+      ],
+      "kind": "specific_official_description",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "afe-v10-5",
+      "name": "Pathogen Brute",
+      "work": "Aliens: Fireteam Elite",
+      "sourceIds": [
+        "pathogen"
+      ],
+      "kind": "specific_official_description",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "afe-v10-6",
+      "name": "Pathogen Queen",
+      "work": "Aliens: Fireteam Elite",
+      "sourceIds": [
+        "queen",
+        "vfx"
+      ],
+      "kind": "specific_design_and_motion_leads",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "afe-v10-7",
+      "name": "Katanga refinery",
+      "work": "Aliens: Fireteam Elite",
+      "sourceIds": [
+        "env",
+        "katanga",
+        "modular"
+      ],
+      "kind": "environment",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "afe-v10-8",
+      "name": "Engineer ruins",
+      "work": "Aliens: Fireteam Elite",
+      "sourceIds": [
+        "env",
+        "materials",
+        "concept"
+      ],
+      "kind": "environment_family_leads",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "afe-v10-9",
+      "name": "Biomech",
+      "work": "Aliens: Fireteam Elite",
+      "sourceIds": [
+        "env",
+        "materials",
+        "concept"
+      ],
+      "kind": "environment_family_leads",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "afe-v10-10",
+      "name": "Hive",
+      "work": "Aliens: Fireteam Elite",
+      "sourceIds": [
+        "env",
+        "materials",
+        "concept"
+      ],
+      "kind": "environment_family_leads",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "afe-v10-11",
+      "name": "Pathogen campaign",
+      "work": "Aliens: Fireteam Elite",
+      "sourceIds": [
+        "env",
+        "materials",
+        "concept"
+      ],
+      "kind": "environment_family_leads",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "afe-v10-12",
+      "name": "Point Defense",
+      "work": "Aliens: Fireteam Elite",
+      "sourceIds": [
+        "env",
+        "materials",
+        "concept"
+      ],
+      "kind": "environment_family_leads",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "afe-v10-13",
+      "name": "Industrial wall modules",
+      "work": "Aliens: Fireteam Elite",
+      "sourceIds": [
+        "modular",
+        "env"
+      ],
+      "kind": "modular_kit_lead",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "afe-v10-14",
+      "name": "Industrial flooring",
+      "work": "Aliens: Fireteam Elite",
+      "sourceIds": [
+        "modular",
+        "env"
+      ],
+      "kind": "modular_kit_lead",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "afe-v10-15",
+      "name": "Industrial doors",
+      "work": "Aliens: Fireteam Elite",
+      "sourceIds": [
+        "modular",
+        "env"
+      ],
+      "kind": "modular_kit_lead",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "afe-v10-16",
+      "name": "Industrial pipes",
+      "work": "Aliens: Fireteam Elite",
+      "sourceIds": [
+        "modular",
+        "env"
+      ],
+      "kind": "modular_kit_lead",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "afe-v10-17",
+      "name": "Prometheus suit and accessories",
+      "work": "Aliens: Fireteam Elite",
+      "sourceIds": [
+        "suit"
+      ],
+      "kind": "specific_game_costume",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "afe-v10-18",
+      "name": "Weapon models",
+      "work": "Aliens: Fireteam Elite",
+      "sourceIds": [
+        "bully",
+        "props",
+        "materials"
+      ],
+      "kind": "vendor_gallery_unresolved_items",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "afe-v10-19",
+      "name": "Weapon attachments",
+      "work": "Aliens: Fireteam Elite",
+      "sourceIds": [
+        "bully",
+        "props",
+        "materials"
+      ],
+      "kind": "vendor_gallery_unresolved_items",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "afe-v10-20",
+      "name": "Character gear",
+      "work": "Aliens: Fireteam Elite",
+      "sourceIds": [
+        "bully",
+        "props",
+        "materials"
+      ],
+      "kind": "vendor_gallery_unresolved_items",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "afe-v10-21",
+      "name": "Industrial props",
+      "work": "Aliens: Fireteam Elite",
+      "sourceIds": [
+        "bully",
+        "props",
+        "materials"
+      ],
+      "kind": "vendor_gallery_unresolved_items",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "afe-v10-22",
+      "name": "Endeavor",
+      "work": "Aliens: Fireteam Elite",
+      "sourceIds": [
+        "intro",
+        "env"
+      ],
+      "kind": "cinematic",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "afe-v10-23",
+      "name": "Katanga exterior",
+      "work": "Aliens: Fireteam Elite",
+      "sourceIds": [
+        "intro",
+        "env"
+      ],
+      "kind": "cinematic",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "afe-v10-24",
+      "name": "Title screen",
+      "work": "Aliens: Fireteam Elite",
+      "sourceIds": [
+        "intro",
+        "env"
+      ],
+      "kind": "cinematic",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "afe-v10-25",
+      "name": "Praetorian",
+      "work": "Aliens: Fireteam Elite",
+      "sourceIds": [
+        "patch"
+      ],
+      "kind": "unresolved_exact_model",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "afe-v10-26",
+      "name": "Crusher",
+      "work": "Aliens: Fireteam Elite",
+      "sourceIds": [
+        "patch"
+      ],
+      "kind": "unresolved_exact_model",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    },
+    {
+      "id": "afe-v10-27",
+      "name": "Standard Queen",
+      "work": "Aliens: Fireteam Elite",
+      "sourceIds": [
+        "patch"
+      ],
+      "kind": "unresolved_exact_model",
+      "verifiedViews": [],
+      "status": "image_review_pending"
+    }
+  ]
+}
