@@ -1,0 +1,1712 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "levels": "https://opencage.co.uk/docs/level-names/",
+    "missions": "https://opencage.co.uk/docs/mission-ids/",
+    "maps": "https://steamcommunity.com/sharedfiles/filedetails/?id=371906352",
+    "cut": "https://avp.fandom.com/wiki/Alien%3A_Isolation_maps",
+    "pre": "https://www.avpgalaxy.net/2014/10/12/alien-isolation-post-launch-dlc-details-revealed/",
+    "corporate": "https://store.steampowered.com/app/282512/",
+    "trauma": "https://store.steampowered.com/app/282513/Alien_Isolation__Trauma/",
+    "safe": "https://store.steampowered.com/app/282514/Alien_Isolation_Safe_Haven/",
+    "lost": "https://store.steampowered.com/app/282515/",
+    "trigger": "https://store.steampowered.com/app/282516/Alien_Isolation_The_Trigger/",
+    "catalog": "https://store.steampowered.com/dlc/214490/Alien_Isolation/?l=english",
+    "survivor": "https://alienisolation.fandom.com/wiki/Survivor_Mode",
+    "maplocators": "https://www.speedrun.com/ai/forums/ocr70"
+  },
+  "records": [
+    {
+      "id": "v62-isolation-001",
+      "work": "Alien Isolation campaign",
+      "kind": "shipped_map",
+      "name": "LV-426 approach and Anesidora hangar",
+      "sourceIds": [
+        "levels"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "BSP_LV426_Pt01",
+      "pathPrefix": "DATA/ENV/PRODUCTION/",
+      "sourceTier": "community modding documentation; actual game files not inspected"
+    },
+    {
+      "id": "v62-isolation-002",
+      "work": "Alien Isolation campaign",
+      "kind": "shipped_map",
+      "name": "Derelict interior",
+      "sourceIds": [
+        "levels"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "BSP_LV426_Pt02",
+      "pathPrefix": "DATA/ENV/PRODUCTION/",
+      "sourceTier": "community modding documentation; actual game files not inspected"
+    },
+    {
+      "id": "v62-isolation-003",
+      "work": "Alien Isolation campaign",
+      "kind": "shipped_map",
+      "name": "Torrens",
+      "sourceIds": [
+        "levels"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "BSP_Torrens",
+      "pathPrefix": "DATA/ENV/PRODUCTION/",
+      "sourceTier": "community modding documentation; actual game files not inspected"
+    },
+    {
+      "id": "v62-isolation-004",
+      "work": "Alien Isolation campaign",
+      "kind": "shipped_map",
+      "name": "Anesidora",
+      "sourceIds": [
+        "levels"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "Solace",
+      "pathPrefix": "DATA/ENV/PRODUCTION/",
+      "sourceTier": "community modding documentation; actual game files not inspected"
+    },
+    {
+      "id": "v62-isolation-005",
+      "work": "Alien Isolation campaign",
+      "kind": "shipped_map",
+      "name": "Seegson Communications",
+      "sourceIds": [
+        "levels"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "TECH_Comms",
+      "pathPrefix": "DATA/ENV/PRODUCTION/",
+      "sourceTier": "community modding documentation; actual game files not inspected"
+    },
+    {
+      "id": "v62-isolation-006",
+      "work": "Alien Isolation campaign",
+      "kind": "shipped_map",
+      "name": "Lorenz SysTech Spire",
+      "sourceIds": [
+        "levels"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "TECH_Hub",
+      "pathPrefix": "DATA/ENV/PRODUCTION/",
+      "sourceTier": "community modding documentation; actual game files not inspected"
+    },
+    {
+      "id": "v62-isolation-007",
+      "work": "Alien Isolation campaign",
+      "kind": "shipped_map",
+      "name": "APOLLO core",
+      "sourceIds": [
+        "levels"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "TECH_MuthrCore",
+      "pathPrefix": "DATA/ENV/PRODUCTION/",
+      "sourceTier": "community modding documentation; actual game files not inspected"
+    },
+    {
+      "id": "v62-isolation-008",
+      "work": "Alien Isolation campaign",
+      "kind": "shipped_map",
+      "name": "Gemini Exoplanet Solutions",
+      "sourceIds": [
+        "levels"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "TECH_RnD",
+      "pathPrefix": "DATA/ENV/PRODUCTION/",
+      "sourceTier": "community modding documentation; actual game files not inspected"
+    },
+    {
+      "id": "v62-isolation-009",
+      "work": "Alien Isolation campaign",
+      "kind": "shipped_map",
+      "name": "Project KG-348",
+      "sourceIds": [
+        "levels"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "TECH_RnD_HzdLab",
+      "pathPrefix": "DATA/ENV/PRODUCTION/",
+      "sourceTier": "community modding documentation; actual game files not inspected"
+    },
+    {
+      "id": "v62-isolation-010",
+      "work": "Alien Isolation campaign",
+      "kind": "shipped_map",
+      "name": "Seegson Synthetics",
+      "sourceIds": [
+        "levels"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "SCI_AndroidLab",
+      "pathPrefix": "DATA/ENV/PRODUCTION/",
+      "sourceTier": "community modding documentation; actual game files not inspected"
+    },
+    {
+      "id": "v62-isolation-011",
+      "work": "Alien Isolation campaign",
+      "kind": "shipped_map",
+      "name": "San Cristobal lower floors",
+      "sourceIds": [
+        "levels"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "SCI_HospitalLower",
+      "pathPrefix": "DATA/ENV/PRODUCTION/",
+      "sourceTier": "community modding documentation; actual game files not inspected"
+    },
+    {
+      "id": "v62-isolation-012",
+      "work": "Alien Isolation campaign",
+      "kind": "shipped_map",
+      "name": "San Cristobal upper floors",
+      "sourceIds": [
+        "levels"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "SCI_HospitalUpper",
+      "pathPrefix": "DATA/ENV/PRODUCTION/",
+      "sourceTier": "community modding documentation; actual game files not inspected"
+    },
+    {
+      "id": "v62-isolation-013",
+      "work": "Alien Isolation campaign",
+      "kind": "shipped_map",
+      "name": "SciMed transit hub",
+      "sourceIds": [
+        "levels"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "SCI_Hub",
+      "pathPrefix": "DATA/ENV/PRODUCTION/",
+      "sourceTier": "community modding documentation; actual game files not inspected"
+    },
+    {
+      "id": "v62-isolation-014",
+      "work": "Alien Isolation campaign",
+      "kind": "shipped_map",
+      "name": "Spaceflight Terminal",
+      "sourceIds": [
+        "levels"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "HAB_Airport",
+      "pathPrefix": "DATA/ENV/PRODUCTION/",
+      "sourceTier": "community modding documentation; actual game files not inspected"
+    },
+    {
+      "id": "v62-isolation-015",
+      "work": "Alien Isolation campaign",
+      "kind": "shipped_map",
+      "name": "Corporate Penthouses",
+      "sourceIds": [
+        "levels"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "HAB_CorporatePent",
+      "pathPrefix": "DATA/ENV/PRODUCTION/",
+      "sourceTier": "community modding documentation; actual game files not inspected"
+    },
+    {
+      "id": "v62-isolation-016",
+      "work": "Alien Isolation campaign",
+      "kind": "shipped_map",
+      "name": "Solomons Galleria",
+      "sourceIds": [
+        "levels"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "HAB_ShoppingCentre",
+      "pathPrefix": "DATA/ENV/PRODUCTION/",
+      "sourceTier": "community modding documentation; actual game files not inspected"
+    },
+    {
+      "id": "v62-isolation-017",
+      "work": "Alien Isolation campaign",
+      "kind": "shipped_map",
+      "name": "Hive below Reactor Core",
+      "sourceIds": [
+        "levels"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "ENG_Alien_Nest",
+      "pathPrefix": "DATA/ENV/PRODUCTION/",
+      "sourceTier": "community modding documentation; actual game files not inspected"
+    },
+    {
+      "id": "v62-isolation-018",
+      "work": "Alien Isolation campaign",
+      "kind": "shipped_map",
+      "name": "Reactor Core",
+      "sourceIds": [
+        "levels"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "ENG_ReactorCore",
+      "pathPrefix": "DATA/ENV/PRODUCTION/",
+      "sourceTier": "community modding documentation; actual game files not inspected"
+    },
+    {
+      "id": "v62-isolation-019",
+      "work": "Alien Isolation campaign",
+      "kind": "shipped_map",
+      "name": "Tow Platform and second hive",
+      "sourceIds": [
+        "levels"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "ENG_TowPlatform",
+      "pathPrefix": "DATA/ENV/PRODUCTION/",
+      "sourceTier": "community modding documentation; actual game files not inspected"
+    },
+    {
+      "id": "v62-isolation-020",
+      "work": "Alien Isolation Corporate Lockdown",
+      "kind": "shipped_map",
+      "name": "Severance",
+      "sourceIds": [
+        "levels",
+        "corporate"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "ChallengeMap4",
+      "pathPrefix": "DATA/ENV/PRODUCTION/DLC/",
+      "sourceTier": "publisher pack and modding documentation"
+    },
+    {
+      "id": "v62-isolation-021",
+      "work": "Alien Isolation Corporate Lockdown",
+      "kind": "shipped_map",
+      "name": "Scorched Earth",
+      "sourceIds": [
+        "levels",
+        "corporate"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "ChallengeMap5",
+      "pathPrefix": "DATA/ENV/PRODUCTION/DLC/",
+      "sourceTier": "publisher pack and modding documentation"
+    },
+    {
+      "id": "v62-isolation-022",
+      "work": "Alien Isolation Corporate Lockdown",
+      "kind": "shipped_map",
+      "name": "Loose Ends",
+      "sourceIds": [
+        "levels",
+        "corporate"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "ChallengeMap11",
+      "pathPrefix": "DATA/ENV/PRODUCTION/DLC/",
+      "sourceTier": "publisher pack and modding documentation"
+    },
+    {
+      "id": "v62-isolation-023",
+      "work": "Alien Isolation Corporate Lockdown",
+      "kind": "playable_character",
+      "name": "Ransome",
+      "sourceIds": [
+        "corporate"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "sourceTier": "publisher"
+    },
+    {
+      "id": "v62-isolation-024",
+      "work": "Alien Isolation Trauma",
+      "kind": "shipped_map",
+      "name": "Reoperation",
+      "sourceIds": [
+        "levels",
+        "trauma"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "ChallengeMap7",
+      "pathPrefix": "DATA/ENV/PRODUCTION/DLC/",
+      "sourceTier": "publisher pack and modding documentation"
+    },
+    {
+      "id": "v62-isolation-025",
+      "work": "Alien Isolation Trauma",
+      "kind": "shipped_map",
+      "name": "Crawl Space",
+      "sourceIds": [
+        "levels",
+        "trauma"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "ChallengeMap9",
+      "pathPrefix": "DATA/ENV/PRODUCTION/DLC/",
+      "sourceTier": "publisher pack and modding documentation"
+    },
+    {
+      "id": "v62-isolation-026",
+      "work": "Alien Isolation Trauma",
+      "kind": "shipped_map",
+      "name": "Overrun",
+      "sourceIds": [
+        "levels",
+        "trauma"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "ChallengeMap3",
+      "pathPrefix": "DATA/ENV/PRODUCTION/DLC/",
+      "sourceTier": "publisher pack and modding documentation"
+    },
+    {
+      "id": "v62-isolation-027",
+      "work": "Alien Isolation Trauma",
+      "kind": "playable_character",
+      "name": "Lingard",
+      "sourceIds": [
+        "trauma"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "sourceTier": "publisher"
+    },
+    {
+      "id": "v62-isolation-028",
+      "work": "Alien Isolation The Trigger",
+      "kind": "shipped_map",
+      "name": "Damage Control",
+      "sourceIds": [
+        "levels",
+        "trigger"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "ChallengeMap12",
+      "pathPrefix": "DATA/ENV/PRODUCTION/DLC/",
+      "sourceTier": "publisher pack and modding documentation"
+    },
+    {
+      "id": "v62-isolation-029",
+      "work": "Alien Isolation The Trigger",
+      "kind": "shipped_map",
+      "name": "The Package",
+      "sourceIds": [
+        "levels",
+        "trigger"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "ChallengeMap14",
+      "pathPrefix": "DATA/ENV/PRODUCTION/DLC/",
+      "sourceTier": "publisher pack and modding documentation"
+    },
+    {
+      "id": "v62-isolation-030",
+      "work": "Alien Isolation The Trigger",
+      "kind": "shipped_map",
+      "name": "Blast Seat",
+      "sourceIds": [
+        "levels",
+        "trigger"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "ChallengeMap1",
+      "pathPrefix": "DATA/ENV/PRODUCTION/DLC/",
+      "sourceTier": "publisher pack and modding documentation"
+    },
+    {
+      "id": "v62-isolation-031",
+      "work": "Alien Isolation The Trigger",
+      "kind": "playable_character",
+      "name": "Ricardo",
+      "sourceIds": [
+        "trigger"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "sourceTier": "publisher"
+    },
+    {
+      "id": "v62-isolation-032",
+      "work": "Alien Isolation Safe Haven",
+      "kind": "shipped_map",
+      "name": "Safe Haven",
+      "sourceIds": [
+        "levels",
+        "safe"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "SalvageMode1",
+      "pathPrefix": "DATA/ENV/PRODUCTION/DLC/",
+      "sourceTier": "publisher pack and modding documentation"
+    },
+    {
+      "id": "v62-isolation-033",
+      "work": "Alien Isolation Safe Haven",
+      "kind": "playable_character",
+      "name": "Hughes",
+      "sourceIds": [
+        "safe"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "sourceTier": "publisher"
+    },
+    {
+      "id": "v62-isolation-034",
+      "work": "Alien Isolation Lost Contact",
+      "kind": "shipped_map",
+      "name": "Lost Contact",
+      "sourceIds": [
+        "levels",
+        "lost"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "SalvageMode2",
+      "pathPrefix": "DATA/ENV/PRODUCTION/DLC/",
+      "sourceTier": "publisher pack and modding documentation"
+    },
+    {
+      "id": "v62-isolation-035",
+      "work": "Alien Isolation Lost Contact",
+      "kind": "playable_character",
+      "name": "Axel",
+      "sourceIds": [
+        "lost"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "sourceTier": "publisher"
+    },
+    {
+      "id": "v62-isolation-036",
+      "work": "Alien Isolation Base Survivor",
+      "kind": "shipped_map",
+      "name": "The Basement",
+      "sourceIds": [
+        "levels",
+        "catalog"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "ChallengeMap16",
+      "pathPrefix": "DATA/ENV/PRODUCTION/DLC/",
+      "sourceTier": "publisher pack and modding documentation"
+    },
+    {
+      "id": "v62-isolation-037",
+      "work": "Alien Isolation Crew Expendable",
+      "kind": "shipped_map",
+      "name": "Crew Expendable Nostromo",
+      "sourceIds": [
+        "levels",
+        "catalog"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "BSPNostromo_TwoTeams",
+      "pathPrefix": "DATA/ENV/PRODUCTION/DLC/",
+      "sourceTier": "publisher pack and modding documentation"
+    },
+    {
+      "id": "v62-isolation-038",
+      "work": "Alien Isolation Last Survivor",
+      "kind": "shipped_map",
+      "name": "Last Survivor Nostromo",
+      "sourceIds": [
+        "levels",
+        "catalog"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "BSPNostromo_Ripley",
+      "pathPrefix": "DATA/ENV/PRODUCTION/DLC/",
+      "sourceTier": "publisher pack and modding documentation"
+    },
+    {
+      "id": "v62-isolation-039",
+      "work": "Alien Isolation Crew Expendable",
+      "kind": "playable_character",
+      "name": "Ellen Ripley",
+      "sourceIds": [
+        "catalog"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "sourceTier": "publisher"
+    },
+    {
+      "id": "v62-isolation-040",
+      "work": "Alien Isolation Crew Expendable",
+      "kind": "playable_character",
+      "name": "Dallas",
+      "sourceIds": [
+        "catalog"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "sourceTier": "publisher"
+    },
+    {
+      "id": "v62-isolation-041",
+      "work": "Alien Isolation Crew Expendable",
+      "kind": "playable_character",
+      "name": "Parker",
+      "sourceIds": [
+        "catalog"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "sourceTier": "publisher"
+    },
+    {
+      "id": "v62-isolation-042",
+      "work": "Alien Isolation Last Survivor",
+      "kind": "playable_character",
+      "name": "Ellen Ripley",
+      "sourceIds": [
+        "catalog"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "sourceTier": "publisher"
+    },
+    {
+      "id": "v62-isolation-043",
+      "work": "Alien Isolation Safe Haven",
+      "kind": "sector",
+      "name": "Gemini Secondary Systems",
+      "sourceIds": [
+        "safe",
+        "levels"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "note": "Sector of a single Salvage map, not an independent map."
+    },
+    {
+      "id": "v62-isolation-044",
+      "work": "Alien Isolation Safe Haven",
+      "kind": "sector",
+      "name": "Bacchus Apartments",
+      "sourceIds": [
+        "safe",
+        "levels"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "note": "Sector of a single Salvage map, not an independent map."
+    },
+    {
+      "id": "v62-isolation-045",
+      "work": "Alien Isolation Lost Contact",
+      "kind": "sector",
+      "name": "Lorenz Private Wards",
+      "sourceIds": [
+        "lost",
+        "levels"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "note": "Sector of a single Salvage map, not an independent map."
+    },
+    {
+      "id": "v62-isolation-046",
+      "work": "Alien Isolation Lost Contact",
+      "kind": "sector",
+      "name": "S6 Emergency Power Plant",
+      "sourceIds": [
+        "lost",
+        "levels"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "note": "Sector of a single Salvage map, not an independent map."
+    },
+    {
+      "id": "v62-isolation-047",
+      "work": "Alien Isolation Crew Expendable",
+      "kind": "sector",
+      "name": "A Deck",
+      "sourceIds": [
+        "maps"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "sourceTier": "community mapping guide"
+    },
+    {
+      "id": "v62-isolation-048",
+      "work": "Alien Isolation Crew Expendable",
+      "kind": "sector",
+      "name": "B Deck",
+      "sourceIds": [
+        "maps"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "sourceTier": "community mapping guide"
+    },
+    {
+      "id": "v62-isolation-049",
+      "work": "Alien Isolation Crew Expendable",
+      "kind": "sector",
+      "name": "C Deck",
+      "sourceIds": [
+        "maps"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "sourceTier": "community mapping guide"
+    },
+    {
+      "id": "v62-isolation-050",
+      "work": "Alien Isolation Crew Expendable",
+      "kind": "sector",
+      "name": "Primary Air Shafts",
+      "sourceIds": [
+        "maps"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "sourceTier": "community mapping guide"
+    },
+    {
+      "id": "v62-isolation-051",
+      "work": "Alien Isolation Last Survivor",
+      "kind": "sector",
+      "name": "Shuttle Docking Bay",
+      "sourceIds": [
+        "maps"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "sourceTier": "community mapping guide"
+    },
+    {
+      "id": "v62-isolation-052",
+      "work": "Alien Isolation Last Survivor",
+      "kind": "sector",
+      "name": "C Deck",
+      "sourceIds": [
+        "maps"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "sourceTier": "community mapping guide"
+    },
+    {
+      "id": "v62-isolation-053",
+      "work": "Alien Isolation prerelease DLC",
+      "kind": "cut_map_lead",
+      "name": "ChallengeMap2",
+      "sourceIds": [
+        "cut"
+      ],
+      "evidenceStatus": "secondary_report_only",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "ChallengeMap2",
+      "reportedRework": "Bacchus Apartments",
+      "note": "No binary or original image inspected. Numbering gap is not proof of a separate playable stage or sixth DLC."
+    },
+    {
+      "id": "v62-isolation-054",
+      "work": "Alien Isolation prerelease DLC",
+      "kind": "cut_map_lead",
+      "name": "ChallengeMap6",
+      "sourceIds": [
+        "cut"
+      ],
+      "evidenceStatus": "secondary_report_only",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "ChallengeMap6",
+      "reportedRework": "Lorenz Private Wards",
+      "note": "No binary or original image inspected. Numbering gap is not proof of a separate playable stage or sixth DLC."
+    },
+    {
+      "id": "v62-isolation-055",
+      "work": "Alien Isolation prerelease DLC",
+      "kind": "cut_map_lead",
+      "name": "ChallengeMap8",
+      "sourceIds": [
+        "cut"
+      ],
+      "evidenceStatus": "secondary_report_only",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "ChallengeMap8",
+      "reportedRework": null,
+      "note": "No binary or original image inspected. Numbering gap is not proof of a separate playable stage or sixth DLC."
+    },
+    {
+      "id": "v62-isolation-056",
+      "work": "Alien Isolation prerelease DLC",
+      "kind": "cut_map_lead",
+      "name": "ChallengeMap10",
+      "sourceIds": [
+        "cut"
+      ],
+      "evidenceStatus": "secondary_report_only",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "ChallengeMap10",
+      "reportedRework": "Gemini Secondary Systems",
+      "note": "No binary or original image inspected. Numbering gap is not proof of a separate playable stage or sixth DLC."
+    },
+    {
+      "id": "v62-isolation-057",
+      "work": "Alien Isolation prerelease DLC",
+      "kind": "cut_map_lead",
+      "name": "ChallengeMap13",
+      "sourceIds": [
+        "cut"
+      ],
+      "evidenceStatus": "secondary_report_only",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "ChallengeMap13",
+      "reportedRework": "S6 Emergency Power Plant",
+      "note": "No binary or original image inspected. Numbering gap is not proof of a separate playable stage or sixth DLC."
+    },
+    {
+      "id": "v62-isolation-058",
+      "work": "Alien Isolation prerelease DLC",
+      "kind": "cut_map_lead",
+      "name": "ChallengeMap15",
+      "sourceIds": [
+        "cut"
+      ],
+      "evidenceStatus": "secondary_report_only",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "ChallengeMap15",
+      "reportedRework": null,
+      "note": "No binary or original image inspected. Numbering gap is not proof of a separate playable stage or sixth DLC."
+    },
+    {
+      "id": "v62-isolation-059",
+      "work": "Alien Isolation prerelease DLC",
+      "kind": "early_dlc_map_lead",
+      "name": "TECH Comms",
+      "sourceIds": [
+        "pre",
+        "cut"
+      ],
+      "evidenceStatus": "studio_confirmed_preliminary_files_secondary_id",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "DLC1_TECH_Comms",
+      "note": "Studio confirmed preliminary files; exact original geometry and final differences not inspected."
+    },
+    {
+      "id": "v62-isolation-060",
+      "work": "Alien Isolation prerelease DLC",
+      "kind": "early_dlc_map_lead",
+      "name": "SCI Hospital",
+      "sourceIds": [
+        "pre",
+        "cut"
+      ],
+      "evidenceStatus": "studio_confirmed_preliminary_files_secondary_id",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "DLC2_SCI_Hospital",
+      "note": "Studio confirmed preliminary files; exact original geometry and final differences not inspected."
+    },
+    {
+      "id": "v62-isolation-061",
+      "work": "Alien Isolation prerelease DLC",
+      "kind": "early_dlc_map_lead",
+      "name": "HAB Airport",
+      "sourceIds": [
+        "pre",
+        "cut"
+      ],
+      "evidenceStatus": "studio_confirmed_preliminary_files_secondary_id",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "DLC3_HAB_AIRPORT",
+      "note": "Studio confirmed preliminary files; exact original geometry and final differences not inspected."
+    },
+    {
+      "id": "v62-isolation-062",
+      "work": "Alien Isolation prerelease DLC",
+      "kind": "early_dlc_map_lead",
+      "name": "HAB Shopping Centre",
+      "sourceIds": [
+        "pre",
+        "cut"
+      ],
+      "evidenceStatus": "studio_confirmed_preliminary_files_secondary_id",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "DLC4_HAB_ShoppingCentre",
+      "note": "Studio confirmed preliminary files; exact original geometry and final differences not inspected."
+    },
+    {
+      "id": "v62-isolation-063",
+      "work": "Alien Isolation prerelease DLC",
+      "kind": "early_dlc_map_lead",
+      "name": "Penthouse",
+      "sourceIds": [
+        "pre",
+        "cut"
+      ],
+      "evidenceStatus": "studio_confirmed_preliminary_files_secondary_id",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "DLC5_Penthouse",
+      "note": "Studio confirmed preliminary files; exact original geometry and final differences not inspected."
+    },
+    {
+      "id": "v62-isolation-064",
+      "work": "Alien Isolation unreleased map data",
+      "kind": "cut_map_lead",
+      "name": "BSP_LV426_Pt03",
+      "sourceIds": [
+        "cut"
+      ],
+      "evidenceStatus": "secondary_report_only",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "BSP_LV426_Pt03"
+    },
+    {
+      "id": "v62-isolation-065",
+      "work": "Alien Isolation unreleased map data",
+      "kind": "cut_map_lead",
+      "name": "BSP_P01_TwoTeams",
+      "sourceIds": [
+        "cut"
+      ],
+      "evidenceStatus": "secondary_report_only",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "BSP_P01_TwoTeams"
+    },
+    {
+      "id": "v62-isolation-066",
+      "work": "Alien Isolation unreleased map data",
+      "kind": "cut_map_lead",
+      "name": "BSP_Patna",
+      "sourceIds": [
+        "cut"
+      ],
+      "evidenceStatus": "secondary_report_only",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "BSP_Patna"
+    },
+    {
+      "id": "v62-isolation-067",
+      "work": "Alien Isolation unreleased map data",
+      "kind": "cut_map_lead",
+      "name": "DLC_03",
+      "sourceIds": [
+        "cut"
+      ],
+      "evidenceStatus": "secondary_report_only",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "DLC_03"
+    },
+    {
+      "id": "v62-isolation-068",
+      "work": "Alien Isolation unreleased map data",
+      "kind": "cut_map_lead",
+      "name": "BSP_DLC_04",
+      "sourceIds": [
+        "cut"
+      ],
+      "evidenceStatus": "secondary_report_only",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "BSP_DLC_04"
+    },
+    {
+      "id": "v62-isolation-069",
+      "work": "Alien Isolation campaign",
+      "kind": "mission",
+      "name": "Closing the Book",
+      "sourceIds": [
+        "missions"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "M01",
+      "codename": "TORRENS / M01_INTRO_TORRENS"
+    },
+    {
+      "id": "v62-isolation-070",
+      "work": "Alien Isolation campaign",
+      "kind": "mission",
+      "name": "Welcome to Sevastopol",
+      "sourceIds": [
+        "missions"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "M04",
+      "codename": "M04_WELCOME_TO_THE_SEVASTOPOL"
+    },
+    {
+      "id": "v62-isolation-071",
+      "work": "Alien Isolation campaign",
+      "kind": "mission",
+      "name": "Encounters",
+      "sourceIds": [
+        "missions"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "M06",
+      "codename": "M06_TRAVEL_TO_COMMS"
+    },
+    {
+      "id": "v62-isolation-072",
+      "work": "Alien Isolation campaign",
+      "kind": "mission",
+      "name": "Seegson Communications",
+      "sourceIds": [
+        "missions"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "M07",
+      "codename": "M07_INSIDE_COMMS"
+    },
+    {
+      "id": "v62-isolation-073",
+      "work": "Alien Isolation campaign",
+      "kind": "mission",
+      "name": "The Quarantine",
+      "sourceIds": [
+        "missions"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "M09",
+      "codename": "M09_GET_INTO_HOSPITAL"
+    },
+    {
+      "id": "v62-isolation-074",
+      "work": "Alien Isolation campaign",
+      "kind": "mission",
+      "name": "The Outbreak",
+      "sourceIds": [
+        "missions"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "M10",
+      "codename": "M10_HOSPITAL_PLAYABLE"
+    },
+    {
+      "id": "v62-isolation-075",
+      "work": "Alien Isolation campaign",
+      "kind": "mission",
+      "name": "Seegson Synthetics",
+      "sourceIds": [
+        "missions"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "M11",
+      "codename": "M11_SAVING_KANE"
+    },
+    {
+      "id": "v62-isolation-076",
+      "work": "Alien Isolation campaign",
+      "kind": "mission",
+      "name": "Haven",
+      "sourceIds": [
+        "missions"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "M12",
+      "codename": "M12_TASK_FOR_WAIT"
+    },
+    {
+      "id": "v62-isolation-077",
+      "work": "Alien Isolation campaign",
+      "kind": "mission",
+      "name": "Beacon",
+      "sourceIds": [
+        "missions"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "M13",
+      "codename": "M13_LV426"
+    },
+    {
+      "id": "v62-isolation-078",
+      "work": "Alien Isolation campaign",
+      "kind": "mission",
+      "name": "The Trap",
+      "sourceIds": [
+        "missions"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "M14",
+      "codename": "M14_MARLOW_INVESTIGATION"
+    },
+    {
+      "id": "v62-isolation-079",
+      "work": "Alien Isolation campaign",
+      "kind": "mission",
+      "name": "Hazard Containment",
+      "sourceIds": [
+        "missions"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "M16",
+      "codename": "M16_RETURN_TO_MHQ"
+    },
+    {
+      "id": "v62-isolation-080",
+      "work": "Alien Isolation campaign",
+      "kind": "mission",
+      "name": "Synthetic Solution",
+      "sourceIds": [
+        "missions"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "M21",
+      "codename": "M21_GET_ACROSS_TO_MUTHER"
+    },
+    {
+      "id": "v62-isolation-081",
+      "work": "Alien Isolation campaign",
+      "kind": "mission",
+      "name": "Consultation",
+      "sourceIds": [
+        "missions"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "M22",
+      "codename": "M22_ALL_FATHER_CORE"
+    },
+    {
+      "id": "v62-isolation-082",
+      "work": "Alien Isolation campaign",
+      "kind": "mission",
+      "name": "The Descent",
+      "sourceIds": [
+        "missions"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "M25",
+      "codename": "M25_ROCK_BOTTOM"
+    },
+    {
+      "id": "v62-isolation-083",
+      "work": "Alien Isolation campaign",
+      "kind": "mission",
+      "name": "The Message",
+      "sourceIds": [
+        "missions"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "M27",
+      "codename": "M27_ANESIDORA / M27_Solace"
+    },
+    {
+      "id": "v62-isolation-084",
+      "work": "Alien Isolation campaign",
+      "kind": "mission",
+      "name": "Transmission",
+      "sourceIds": [
+        "missions"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "M30",
+      "codename": "M30_CALLING_ALL_TORRENS"
+    },
+    {
+      "id": "v62-isolation-085",
+      "work": "Alien Isolation campaign",
+      "kind": "mission",
+      "name": "Desolation",
+      "sourceIds": [
+        "missions"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "M32",
+      "codename": "M32_RACE_TO_FREE_THE_TORRENS"
+    },
+    {
+      "id": "v62-isolation-086",
+      "work": "Alien Isolation campaign",
+      "kind": "mission",
+      "name": "Tomorrow, Together",
+      "sourceIds": [
+        "missions"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "M33",
+      "codename": "M33_SHOWDOWN"
+    },
+    {
+      "id": "v62-isolation-087",
+      "work": "Alien Isolation campaign",
+      "kind": "mission",
+      "name": "Isolation",
+      "sourceIds": [
+        "missions"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "M34",
+      "codename": "M34_EPILOGUE"
+    },
+    {
+      "id": "v62-isolation-088",
+      "work": "Alien Isolation prerelease campaign",
+      "kind": "unused_mission_id",
+      "name": "M02",
+      "sourceIds": [
+        "missions"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "M02",
+      "codename": "M02_Patna",
+      "note": "Residual ID documented by OpenCAGE; no plot, full mission or design inferred."
+    },
+    {
+      "id": "v62-isolation-089",
+      "work": "Alien Isolation prerelease campaign",
+      "kind": "unused_mission_id",
+      "name": "M03",
+      "sourceIds": [
+        "missions"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "M03",
+      "codename": null,
+      "note": "Residual ID documented by OpenCAGE; no plot, full mission or design inferred."
+    },
+    {
+      "id": "v62-isolation-090",
+      "work": "Alien Isolation prerelease campaign",
+      "kind": "unused_mission_id",
+      "name": "M05",
+      "sourceIds": [
+        "missions"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "M05",
+      "codename": null,
+      "note": "Residual ID documented by OpenCAGE; no plot, full mission or design inferred."
+    },
+    {
+      "id": "v62-isolation-091",
+      "work": "Alien Isolation prerelease campaign",
+      "kind": "unused_mission_id",
+      "name": "M08",
+      "sourceIds": [
+        "missions"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "M08",
+      "codename": null,
+      "note": "Residual ID documented by OpenCAGE; no plot, full mission or design inferred."
+    },
+    {
+      "id": "v62-isolation-092",
+      "work": "Alien Isolation prerelease campaign",
+      "kind": "unused_mission_id",
+      "name": "M15",
+      "sourceIds": [
+        "missions"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "M15",
+      "codename": "M15_JUST_A_NAME / M15_Justa_Name",
+      "note": "Residual ID documented by OpenCAGE; no plot, full mission or design inferred."
+    },
+    {
+      "id": "v62-isolation-093",
+      "work": "Alien Isolation prerelease campaign",
+      "kind": "unused_mission_id",
+      "name": "M17",
+      "sourceIds": [
+        "missions"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "M17",
+      "codename": null,
+      "note": "Residual ID documented by OpenCAGE; no plot, full mission or design inferred."
+    },
+    {
+      "id": "v62-isolation-094",
+      "work": "Alien Isolation prerelease campaign",
+      "kind": "unused_mission_id",
+      "name": "M26",
+      "sourceIds": [
+        "missions"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "M26",
+      "codename": null,
+      "note": "Residual ID documented by OpenCAGE; no plot, full mission or design inferred."
+    },
+    {
+      "id": "v62-isolation-095",
+      "work": "Alien Isolation prerelease campaign",
+      "kind": "unused_mission_id",
+      "name": "M29",
+      "sourceIds": [
+        "missions"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "internalId": "M29",
+      "codename": "M29_PLAN_B",
+      "note": "Residual ID documented by OpenCAGE; no plot, full mission or design inferred."
+    },
+    {
+      "id": "v62-isolation-096",
+      "work": "Alien Isolation Safe Haven",
+      "kind": "equipment_reference",
+      "name": "Bolt Gun",
+      "sourceIds": [
+        "safe"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "note": "Pack-specific access mentioned in publisher text, not an exclusive equipment model."
+    },
+    {
+      "id": "v62-isolation-097",
+      "work": "Alien Isolation Safe Haven",
+      "kind": "equipment_reference",
+      "name": "Shotgun",
+      "sourceIds": [
+        "safe"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "note": "Pack-specific access mentioned in publisher text, not an exclusive equipment model."
+    },
+    {
+      "id": "v62-isolation-098",
+      "work": "Alien Isolation Safe Haven",
+      "kind": "equipment_reference",
+      "name": "EMP Mine",
+      "sourceIds": [
+        "safe"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "note": "Pack-specific access mentioned in publisher text, not an exclusive equipment model."
+    },
+    {
+      "id": "v62-isolation-099",
+      "work": "Alien Isolation Lost Contact",
+      "kind": "equipment_reference",
+      "name": "Revolver",
+      "sourceIds": [
+        "lost"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "note": "Pack-specific access mentioned in publisher text, not an exclusive equipment model."
+    },
+    {
+      "id": "v62-isolation-100",
+      "work": "Alien Isolation Lost Contact",
+      "kind": "equipment_reference",
+      "name": "Bolt Gun",
+      "sourceIds": [
+        "lost"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "note": "Pack-specific access mentioned in publisher text, not an exclusive equipment model."
+    },
+    {
+      "id": "v62-isolation-101",
+      "work": "Alien Isolation Trauma",
+      "kind": "equipment_reference",
+      "name": "Medikit",
+      "sourceIds": [
+        "trauma"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "note": "Pack-specific access mentioned in publisher text, not an exclusive equipment model."
+    },
+    {
+      "id": "v62-isolation-102",
+      "work": "Alien Isolation Trauma",
+      "kind": "equipment_reference",
+      "name": "Distraction IED",
+      "sourceIds": [
+        "trauma"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "note": "Pack-specific access mentioned in publisher text, not an exclusive equipment model."
+    }
+  ],
+  "failedImageAttempts": [
+    {
+      "name": "Severance",
+      "url": "https://i.imgur.com/J6GwgUC.gif",
+      "reason": "Fetch redirected to inaccessible Imgur page; no pixels inspected",
+      "sourceId": "maplocators"
+    },
+    {
+      "name": "Reoperation",
+      "url": "https://i.imgur.com/O6Bc0Rz.png",
+      "reason": "Fetch redirected to inaccessible Imgur page; no pixels inspected",
+      "sourceId": "maplocators"
+    },
+    {
+      "name": "Safe Haven",
+      "url": "https://i.imgur.com/6nuo96a.png",
+      "reason": "Fetch redirected to inaccessible Imgur page; no pixels inspected",
+      "sourceId": "maplocators"
+    }
+  ],
+  "review": "Publisher pages and OpenCAGE level/mission documentation retrieved; other secondary references labeled. No original game binary or image successfully inspected; maps and mission IDs are distinct record types. Some entries revalidate existing identities."
+}

@@ -9,3 +9,7 @@ Relais obligatoire avant extraction (E), sentinelle tactique F (45 tirs, durée 
 
 ## v0.61
 Deux sas interactifs avec G (ou bouton tactile), réouverture locale, refus de fermer sur un acteur; la navigation recalcule les zones accessibles et utilise un champ spécifique pour l'élite de rayon supérieur à 16. Sauvegarde/reprise manuelle locale version 1, inclut objectifs, RNG, ennemis, projectiles, portes et choix d'amélioration. Reprise d'une partie active en pause. Pas de synchronisation cloud, ni migration d'une sauvegarde antérieure (aucune version précédente). Les valeurs, performances et l'interface restent à tester en jeu; aucun sprite final.
+
+
+## v0.62
+Choix d'une arme de départ parmi M41A, M56, M240 et pistolet de service. Quatre profils et recettes liés aux IDs de la bible. M240 utilise un cône de dégâts et un effet temporaire; le Spitter de l'univers étendu avertit avant un projectile autonome. Ce mélange appartient exclusivement au banc d'essai original (pas une campagne cinéma). Sauvegarde v2 avec migration v1 testée. Un seul emplacement d'arme principale; pas encore de build 6+6, de modèles finaux, de sons, de validation navigateur ni d'équilibrage.
