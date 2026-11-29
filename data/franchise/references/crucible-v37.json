@@ -1,0 +1,240 @@
+{
+  "sources": {
+    "gallery": "https://www.avpgalaxy.net/games/aliens-crucible/gallery/concept-art/",
+    "artist": "https://www.digitolwonder.com/pfolio-game-alncrcbl/",
+    "developer": "https://www.videogameschronicle.com/news/obsidians-josh-sawyer-shares-more-info-on-the-studios-scrapped-aliens-rpg/",
+    "history": "https://www.avpgalaxy.net/games/aliens-crucible/",
+    "survival": "https://www.pcgamer.com/cancelled-aliens-rpg-hoped-to-be-mass-effect-but-more-terrifying/",
+    "demo": "https://www.digitaltrends.com/gaming/obsidians-canceled-aliens-rpg-for-xbox-360-and-playstation-3-emerges-online/"
+  },
+  "records": [
+    {
+      "name": "Caldera",
+      "kind": "planet",
+      "work": "Aliens Crucible cancelled",
+      "sourceIds": [
+        "history"
+      ],
+      "status": "planned_pending_evidence",
+      "visualInspection": false,
+      "productionAllowed": false,
+      "retainDistinctVariants": true
+    },
+    {
+      "name": "Meridian Refinery exterior",
+      "kind": "environment",
+      "work": "Aliens Crucible cancelled",
+      "sourceIds": [
+        "artist"
+      ],
+      "status": "planned_pending_evidence",
+      "visualInspection": false,
+      "productionAllowed": false,
+      "retainDistinctVariants": true
+    },
+    {
+      "name": "Meridian approach",
+      "kind": "environment",
+      "work": "Aliens Crucible cancelled",
+      "sourceIds": [
+        "artist"
+      ],
+      "status": "planned_pending_evidence",
+      "visualInspection": false,
+      "productionAllowed": false,
+      "retainDistinctVariants": true
+    },
+    {
+      "name": "Refinery interior spaces",
+      "kind": "environment_family",
+      "work": "Aliens Crucible cancelled",
+      "sourceIds": [
+        "artist"
+      ],
+      "status": "planned_pending_evidence",
+      "visualInspection": false,
+      "productionAllowed": false,
+      "retainDistinctVariants": true
+    },
+    {
+      "name": "Environment and prop texture atlases",
+      "kind": "texture_reference",
+      "work": "Aliens Crucible cancelled",
+      "sourceIds": [
+        "artist"
+      ],
+      "status": "planned_pending_evidence",
+      "visualInspection": false,
+      "productionAllowed": false,
+      "retainDistinctVariants": true
+    },
+    {
+      "name": "Squad members",
+      "kind": "character_family",
+      "work": "Aliens Crucible cancelled",
+      "sourceIds": [
+        "developer"
+      ],
+      "status": "planned_pending_evidence",
+      "visualInspection": false,
+      "productionAllowed": false,
+      "retainDistinctVariants": true
+    },
+    {
+      "name": "Deployables",
+      "kind": "mechanic_family",
+      "work": "Aliens Crucible cancelled",
+      "sourceIds": [
+        "developer"
+      ],
+      "status": "planned_pending_evidence",
+      "visualInspection": false,
+      "productionAllowed": false,
+      "retainDistinctVariants": true
+    },
+    {
+      "name": "Support actions",
+      "kind": "mechanic_family",
+      "work": "Aliens Crucible cancelled",
+      "sourceIds": [
+        "developer"
+      ],
+      "status": "planned_pending_evidence",
+      "visualInspection": false,
+      "productionAllowed": false,
+      "retainDistinctVariants": true
+    },
+    {
+      "name": "Base construction",
+      "kind": "mechanic",
+      "work": "Aliens Crucible cancelled",
+      "sourceIds": [
+        "survival"
+      ],
+      "status": "planned_pending_evidence",
+      "visualInspection": false,
+      "productionAllowed": false,
+      "retainDistinctVariants": true
+    },
+    {
+      "name": "Supply recovery",
+      "kind": "mechanic",
+      "work": "Aliens Crucible cancelled",
+      "sourceIds": [
+        "survival"
+      ],
+      "status": "planned_pending_evidence",
+      "visualInspection": false,
+      "productionAllowed": false,
+      "retainDistinctVariants": true
+    },
+    {
+      "name": "Computer hacking",
+      "kind": "mechanic",
+      "work": "Aliens Crucible cancelled",
+      "sourceIds": [
+        "demo"
+      ],
+      "status": "planned_pending_evidence",
+      "visualInspection": false,
+      "productionAllowed": false,
+      "retainDistinctVariants": true
+    },
+    {
+      "name": "Healing",
+      "kind": "mechanic",
+      "work": "Aliens Crucible cancelled",
+      "sourceIds": [
+        "demo"
+      ],
+      "status": "planned_pending_evidence",
+      "visualInspection": false,
+      "productionAllowed": false,
+      "retainDistinctVariants": true
+    },
+    {
+      "name": "Character customization",
+      "kind": "mechanic",
+      "work": "Aliens Crucible cancelled",
+      "sourceIds": [
+        "demo"
+      ],
+      "status": "planned_pending_evidence",
+      "visualInspection": false,
+      "productionAllowed": false,
+      "retainDistinctVariants": true
+    },
+    {
+      "name": "Sentry protection",
+      "kind": "mission",
+      "work": "Aliens Crucible cancelled",
+      "sourceIds": [
+        "history"
+      ],
+      "status": "planned_pending_evidence",
+      "visualInspection": false,
+      "productionAllowed": false,
+      "retainDistinctVariants": true
+    }
+  ],
+  "collections": [
+    {
+      "artist": "Andy Chung",
+      "count": 10,
+      "sourceId": "gallery",
+      "individualInspection": false
+    },
+    {
+      "artist": "Charles Lee",
+      "count": 20,
+      "sourceId": "gallery",
+      "individualInspection": false
+    },
+    {
+      "artist": "Joe Simanello",
+      "count": 21,
+      "sourceId": "gallery",
+      "individualInspection": false
+    },
+    {
+      "artist": "Jojo Aguilar",
+      "count": 33,
+      "sourceId": "gallery",
+      "individualInspection": false
+    },
+    {
+      "artist": "Kye Wan Sung",
+      "count": 16,
+      "sourceId": "gallery",
+      "individualInspection": false
+    },
+    {
+      "artist": "Michael Zimmerman",
+      "count": 15,
+      "sourceId": "gallery",
+      "individualInspection": false
+    },
+    {
+      "artist": "Miscellaneous",
+      "count": 5,
+      "sourceId": "gallery",
+      "individualInspection": false
+    }
+  ],
+  "videos": [
+    {
+      "url": "https://www.avpgalaxy.net/files/games/aliens-crucible/aliensc_footage_01.mp4",
+      "watched": false
+    },
+    {
+      "url": "https://www.avpgalaxy.net/files/games/aliens-crucible/aliensc_footage_02.mp4",
+      "watched": false
+    },
+    {
+      "url": "https://www.avpgalaxy.net/files/games/aliens-crucible/aliensc_footage_03-animation-reel.mp4",
+      "watched": false
+    }
+  ],
+  "review": "web search excerpts reviewed 2026-11-29; no images inspected",
+  "rights": "not_cleared"
+}

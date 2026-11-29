@@ -1,0 +1,2 @@
+# 67 — Aliens: Crucible
+14 dossiers candidats, six sources, sept collections totalisant 120 images rapportées, trois vidéos non visionnées. Portfolio de David Espinoza : Meridian Refinery, extérieur, espaces intérieurs et atlas. Josh Sawyer : escouade et soutien. Caldera, récupération et construction de base documentés. Conserver les concepts distincts comme variantes, sans supposer qu'ils étaient achevés. Aucun visuel inspecté ou copié. Les identités individuelles de l'escouade restent à déterminer. Extension envisagée, non implémentée.
