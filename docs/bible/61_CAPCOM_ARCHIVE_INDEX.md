@@ -1,0 +1,2 @@
+# 61 — Index Capcom vérifié
+Les 24 intitulés ont été relevés directement sur https://www.spriters-resource.com/arcade/alienvspredator/ le 29 novembre 2026. Trois héros, 19 ennemis/boss, deux divers. Predator Hunter et Arachnoid absents de cet index uniquement. Les 8 pages individuelles antérieures restent dans leur registre séparé; les 16 autres ne sont pas individuellement ouvertes. Aucun pixel inspecté, aucune certification visuelle, aucune copie. Les concepts et contenus coupés restent à rechercher séparément.
