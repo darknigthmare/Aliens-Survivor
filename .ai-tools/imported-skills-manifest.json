@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "imported_at": "2026-11-29",
+  "agent_skills_imported": 27,
+  "agent_skill_files_imported": 28,
+  "project_specific_skills": [
+    "aliens-survivor-design",
+    "aliens-survivor-visual-fidelity",
+    "aliens-survivor-gameplay",
+    "aliens-survivor-content-audit",
+    "aliens-survivor-qa"
+  ],
+  "sources": [
+    {
+      "repository": "darknigthmare/yautja-la-longue-chasse",
+      "revision": "63b49bdaa840fafdef2d7b9f717f3d1170eb277b",
+      "directory": ".agents/skills",
+      "imported_files": 19
+    },
+    {
+      "repository": "darknigthmare/aliens-tantalus-frontier",
+      "revision": "0a8deacfe73daafa932a4b42e4ddb7c65071a65e",
+      "directory": ".agents/skills/speckit-*",
+      "imported_files": 9
+    }
+  ],
+  "note": "All files from these source scopes were copied including the Obscura LICENSE. They are skill documents, not installations of any optional external plugin. Claude Code skills/support copy tracked separately."
+}
