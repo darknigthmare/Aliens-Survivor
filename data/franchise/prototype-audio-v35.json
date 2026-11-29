@@ -1,0 +1,52 @@
+{
+  "records": [
+    {
+      "work": "Aliens NES prototype",
+      "name": "Xenomorphs",
+      "url": "https://www.spriters-resource.com/nes/aliensprototype/asset/80839/",
+      "width": 319,
+      "height": 458,
+      "kind": "prototype",
+      "retainDistinctVariants": true,
+      "metadataReviewed": true,
+      "visualOrAudioInspected": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "work": "Infestation DS",
+      "name": "Interface",
+      "url": "https://sounds.spriters-resource.com/ds_dsi/aliensinfestation/asset/425370/",
+      "reportedItems": 19,
+      "kind": "audio",
+      "metadataReviewed": true,
+      "visualOrAudioInspected": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "work": "Infestation DS",
+      "name": "Miscellaneous",
+      "url": "https://sounds.spriters-resource.com/ds_dsi/aliensinfestation/asset/425372/",
+      "reportedItems": 92,
+      "kind": "audio",
+      "families": [
+        "APC",
+        "dropship",
+        "doors",
+        "elevators",
+        "footsteps",
+        "motion tracker",
+        "radio",
+        "loader",
+        "steam",
+        "industrial ambience",
+        "heartbeat"
+      ],
+      "metadataReviewed": true,
+      "visualOrAudioInspected": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    }
+  ]
+}

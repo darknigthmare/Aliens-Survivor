@@ -1,0 +1,2 @@
+# 65 — Prototype NES et audio Infestation
+Trois pages individuelles confirmées via résultats web : prototype NES Xenomorphs 319×458, Interface 19 éléments et Miscellaneous 92 éléments rapportés. Conserver les designs distincts du prototype sans présumer de leur différence visuelle. Les 111 éléments audio rapportés ne sont pas des sons uniques vérifiés. Aucun pixel inspecté ni son écouté. Aucun média copié. Rechercher les autres planches NES et les trois catégories audio restantes.
