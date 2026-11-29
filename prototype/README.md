@@ -17,3 +17,7 @@ Choix d'une arme de départ parmi M41A, M56, M240 et pistolet de service. Quatre
 
 ## v0.63
 Six profils : M41A, M56, M240, pistolet, grenades, fusée. Acquisition pendant la montée de niveau, six armes uniques simultanées et six passifs parmi sept disponibles; munitions/recharge indépendantes. Grenade projectile/zone d'explosion et fusée zone persistante. Une évolution par coffre, première arme admissible en priorité. Un seul coffre d'élite obtenu naturellement actuellement; plusieurs évolutions dans une partie ne sont donc pas encore garanties. Sauvegardes v3 avec migration v1/v2. Rendu debug, aucun sprite final, équilibrage et playtest navigateur non évalués.
+
+
+## v0.64
+Les douze IDs d'armes de data/weapons.json possèdent un comportement prototype. Six slots simultanés, passifs partagés dédoublonnés. Sentinelle automatique, radar à impulsion, mine armée, barrage APC simulé, EMP contre synthétique original de test et neutralisation d'acide. Cinq élites intermédiaires planifiées à 75/120/165/210/255 s plus élite final à 300 s; apparition dépend de la place et de la navigation. Chaque élimination donne un coffre, seule l'élimination finale autorise l'extraction. Save v4 migrée des v1/v2/v3 (anciens jalons écoulés non rejoués). Pas de véhicule APC jouable ni de modèle canonique du synthétique; valeurs, parcours complet et interface à tester. Aucun sprite ou son final.

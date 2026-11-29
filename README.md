@@ -111,3 +111,7 @@ Tous les éléments de contenu de la bible sont **PLANIFIÉS**, sauf preuve expl
 ## v0.63 — Earth, Fireteam et builds 6+6
 
 [Chapitre 93](docs/bible/93_EARTH_FIRETEAM_BUILDS.md) : références Weta et notes de version officielles, six armes simultanées, six passifs maximum, sauvegarde v3. Les visuels du prototype restent des primitives de test.
+
+## v0.64 — Weta, outils tactiques et élites multiples
+
+[Chapitre 94](docs/bible/94_EARTH_TACTICAL_ELITES.md) : 18 liens Weta restants traités, douze profils locaux d'armes/outils, six emplacements simultanés, élites intermédiaires, sauvegarde v4. Prototype isolé, pas de sprites définitifs.
