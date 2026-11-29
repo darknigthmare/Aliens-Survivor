@@ -1,0 +1,762 @@
+{
+  "sources": [
+    {
+      "id": "publisher",
+      "url": "https://digital.darkhorse.com/books/4bcbe4264bdb4a0e8d2359f17d1c8721/aliens-defiance-library-edition",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "defiance",
+      "url": "https://www.avpcentral.com/aliens-defiance",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "figure",
+      "url": "https://wertoys.com/aliens-defiance-xenomorph-action-figure-2017-neca-51635/",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "issue6",
+      "url": "https://www.comics.org/issue/1641086/",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "issue7",
+      "url": "https://www.comics.org/issue/1657574/?display=list",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "solicit",
+      "url": "https://www.avpgalaxy.net/2016/04/14/comics-update-aliens-defiance-4-prometheus-life-death-2/",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "cycle",
+      "url": "https://www.avpcentral.com/alien-comics",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "characters",
+      "url": "https://en.wikipedia.org/wiki/List_of_Alien_%28franchise%29_characters",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "omnibus",
+      "url": "https://alternateworlds.com.au/wp-content/uploads/2022/03/Apr22-Marvel-Previews.pdf",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    },
+    {
+      "id": "other",
+      "url": "https://www.avpcentral.com/alien-merchandise",
+      "review": "search_result_text_reviewed",
+      "rights": "not_cleared"
+    }
+  ],
+  "records": [
+    {
+      "id": "v15-1",
+      "work": "Defiance",
+      "name": "Zula Hendricks",
+      "sourceIds": [
+        "publisher",
+        "defiance",
+        "issue6",
+        "issue7",
+        "solicit"
+      ],
+      "kind": "character",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v15-2",
+      "work": "Defiance",
+      "name": "Davis One",
+      "sourceIds": [
+        "publisher",
+        "defiance",
+        "issue6",
+        "issue7",
+        "solicit"
+      ],
+      "kind": "character",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v15-3",
+      "work": "Defiance",
+      "name": "Dr Hollis",
+      "sourceIds": [
+        "defiance",
+        "issue6",
+        "issue7"
+      ],
+      "kind": "character",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v15-4",
+      "work": "Defiance",
+      "name": "Europa",
+      "sourceIds": [
+        "defiance"
+      ],
+      "kind": "location_or_vessel",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v15-5",
+      "work": "Defiance",
+      "name": "Wright-Aberra depot",
+      "sourceIds": [
+        "defiance"
+      ],
+      "kind": "location_or_vessel",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v15-6",
+      "work": "Defiance",
+      "name": "Europa cargo bay",
+      "sourceIds": [
+        "defiance"
+      ],
+      "kind": "location_or_vessel",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v15-7",
+      "work": "Defiance",
+      "name": "Europa cryochamber",
+      "sourceIds": [
+        "defiance"
+      ],
+      "kind": "location_or_vessel",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v15-8",
+      "work": "Defiance",
+      "name": "Europa exterior hull",
+      "sourceIds": [
+        "defiance"
+      ],
+      "kind": "location_or_vessel",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v15-9",
+      "work": "Defiance",
+      "name": "Adult Xenomorph",
+      "sourceIds": [
+        "defiance"
+      ],
+      "kind": "creature_identity_review",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v15-10",
+      "work": "Defiance",
+      "name": "Red crested specimen",
+      "sourceIds": [
+        "defiance"
+      ],
+      "kind": "creature_identity_review",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v15-11",
+      "work": "NECA Defiance",
+      "name": "Defiance Xenomorph SKU 51635",
+      "sourceIds": [
+        "figure",
+        "defiance"
+      ],
+      "kind": "licensed_sculpt_not_comic_equivalent",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v15-12",
+      "work": "Fire and Stone",
+      "name": "Galgo Helder",
+      "sourceIds": [
+        "characters",
+        "cycle"
+      ],
+      "kind": "secondary_identity_lead",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v15-13",
+      "work": "Fire and Stone",
+      "name": "Angela Foster",
+      "sourceIds": [
+        "characters",
+        "cycle"
+      ],
+      "kind": "secondary_identity_lead",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v15-14",
+      "work": "Fire and Stone",
+      "name": "Frances Lane",
+      "sourceIds": [
+        "characters",
+        "cycle"
+      ],
+      "kind": "secondary_identity_lead",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v15-15",
+      "work": "Fire and Stone",
+      "name": "Derrick Russell",
+      "sourceIds": [
+        "characters",
+        "cycle"
+      ],
+      "kind": "secondary_identity_lead",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v15-16",
+      "work": "Fire and Stone",
+      "name": "Nolan Cale",
+      "sourceIds": [
+        "characters",
+        "cycle"
+      ],
+      "kind": "secondary_identity_lead",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v15-17",
+      "work": "Fire and Stone",
+      "name": "Ahab",
+      "sourceIds": [
+        "characters",
+        "cycle"
+      ],
+      "kind": "secondary_identity_lead",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v15-18",
+      "work": "Fire and Stone",
+      "name": "Elden pre-mutation",
+      "sourceIds": [
+        "characters",
+        "cycle"
+      ],
+      "kind": "secondary_identity_lead",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v15-19",
+      "work": "Fire and Stone",
+      "name": "Elden mutated",
+      "sourceIds": [
+        "characters",
+        "cycle"
+      ],
+      "kind": "secondary_identity_lead",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v15-20",
+      "work": "Life and Death",
+      "name": "Captain Paget",
+      "sourceIds": [
+        "cycle",
+        "solicit"
+      ],
+      "kind": "secondary_identity_lead",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v15-21",
+      "work": "Life and Death",
+      "name": "Chris Hanlock",
+      "sourceIds": [
+        "cycle",
+        "solicit"
+      ],
+      "kind": "secondary_identity_lead",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v15-22",
+      "work": "Life and Death",
+      "name": "Engineer",
+      "sourceIds": [
+        "cycle",
+        "solicit"
+      ],
+      "kind": "secondary_identity_lead",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v15-23",
+      "work": "Life and Death",
+      "name": "Queen",
+      "sourceIds": [
+        "cycle",
+        "solicit"
+      ],
+      "kind": "secondary_identity_lead",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v15-24",
+      "work": "Dead Orbit",
+      "name": "Wasylewski",
+      "sourceIds": [
+        "other",
+        "omnibus"
+      ],
+      "kind": "identity_lead",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v15-25",
+      "work": "Dead Orbit",
+      "name": "Sphacteria station",
+      "sourceIds": [
+        "other",
+        "omnibus"
+      ],
+      "kind": "identity_lead",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v15-26",
+      "work": "Dust to Dust",
+      "name": "Maxon",
+      "sourceIds": [
+        "other",
+        "omnibus"
+      ],
+      "kind": "identity_lead",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v15-27",
+      "work": "Dust to Dust",
+      "name": "Trono colony",
+      "sourceIds": [
+        "other",
+        "omnibus"
+      ],
+      "kind": "identity_lead",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v15-28",
+      "work": "Dust to Dust",
+      "name": "Evac Shuttle Seven",
+      "sourceIds": [
+        "other",
+        "omnibus"
+      ],
+      "kind": "identity_lead",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v15-29",
+      "work": "Rescue",
+      "name": "Alec Brand",
+      "sourceIds": [
+        "other",
+        "omnibus"
+      ],
+      "kind": "identity_lead",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v15-30",
+      "work": "Rescue",
+      "name": "Amanda Ripley",
+      "sourceIds": [
+        "other",
+        "omnibus"
+      ],
+      "kind": "identity_lead",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v15-31",
+      "work": "Rescue",
+      "name": "Zula Hendricks",
+      "sourceIds": [
+        "other",
+        "omnibus"
+      ],
+      "kind": "identity_lead",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    },
+    {
+      "id": "v15-32",
+      "work": "Rescue",
+      "name": "Hive egg vault",
+      "sourceIds": [
+        "other",
+        "omnibus"
+      ],
+      "kind": "identity_lead",
+      "verifiedViews": [],
+      "status": "text_review_only"
+    }
+  ],
+  "issues": [
+    {
+      "title": "Defiance",
+      "number": 1,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Defiance",
+      "number": 2,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Defiance",
+      "number": 3,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Defiance",
+      "number": 4,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Defiance",
+      "number": 5,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Defiance",
+      "number": 6,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Defiance",
+      "number": 7,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Defiance",
+      "number": 8,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Defiance",
+      "number": 9,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Defiance",
+      "number": 10,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Defiance",
+      "number": 11,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Defiance",
+      "number": 12,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Dead Orbit",
+      "number": 1,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Dead Orbit",
+      "number": 2,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Dead Orbit",
+      "number": 3,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Dead Orbit",
+      "number": 4,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Dust to Dust",
+      "number": 1,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Dust to Dust",
+      "number": 2,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Dust to Dust",
+      "number": 3,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Dust to Dust",
+      "number": 4,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Resistance",
+      "number": 1,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Resistance",
+      "number": 2,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Resistance",
+      "number": 3,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Resistance",
+      "number": 4,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Rescue",
+      "number": 1,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Rescue",
+      "number": 2,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Rescue",
+      "number": 3,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Rescue",
+      "number": 4,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Alien 3 The Unproduced Screenplay",
+      "number": 1,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Alien 3 The Unproduced Screenplay",
+      "number": 2,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Alien 3 The Unproduced Screenplay",
+      "number": 3,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Alien 3 The Unproduced Screenplay",
+      "number": 4,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Alien 3 The Unproduced Screenplay",
+      "number": 5,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Alien The Original Screenplay",
+      "number": 1,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Alien The Original Screenplay",
+      "number": 2,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Alien The Original Screenplay",
+      "number": 3,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Alien The Original Screenplay",
+      "number": 4,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "omnibus"
+      ]
+    },
+    {
+      "title": "Alien The Original Screenplay",
+      "number": 5,
+      "status": "interior_not_reviewed",
+      "sourceIds": [
+        "omnibus"
+      ]
+    }
+  ],
+  "unresolved": [
+    "Apocalypse individual creature gallery",
+    "Fire and Stone precise issue panels",
+    "Life and Death precise issue panels",
+    "Elden sculpt multi-view"
+  ]
+}
