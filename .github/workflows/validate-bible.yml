@@ -385,6 +385,20 @@ jobs:
             /tmp/alien-p2-v98-summary.json
             /tmp/alien-p2-v98-qa.csv
             data/franchise/references/fandom-p2-media-edition-triage-v98.json
+      - name: Validate v0.99 Fandom P2 source crosswalk and 44 category repairs
+        run: |
+          python3 scripts/validate_fandom_p2_source_v99.py
+          python3 scripts/export_fandom_p2_source_v99.py --summary > /tmp/alien-p2-source-v99-summary.json
+          python3 -c 'import json; d=json.load(open("/tmp/alien-p2-source-v99-summary.json")); assert d["rows"]==96 and d["falseVideoGameLinks"]==44 and d["subjectSpecific"]==25 and d["unknownMedia"]==71 and d["existingQATasksReferenced"]==576 and d["approvedSprites"]==0'
+          python3 scripts/export_fandom_p2_source_v99.py --csv > /tmp/alien-p2-source-v99-crosswalk.csv
+      - name: Archive 96 source-fidelity corrections for existing v98 QA tasks
+        uses: actions/upload-artifact@v4
+        with:
+          name: aliens-fandom-p2-96-source-crosswalk-v99
+          path: |
+            /tmp/alien-p2-source-v99-summary.json
+            /tmp/alien-p2-source-v99-crosswalk.csv
+            data/franchise/references/fandom-p2-source-differential-v99.json
       - name: Setup Node for isolated simulation spike
         uses: actions/setup-node@v4
         with:
