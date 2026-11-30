@@ -675,7 +675,18 @@
       "rights": "not_cleared",
       "verifiedViews": [],
       "retainDistinctVariants": true,
-      "note": "Five Alien and six Predator levels per MobyGames; secondary archive describes side-scrolling. Need build-level verification."
+      "note": "Five Alien and six Predator levels per MobyGames; secondary archive describes side-scrolling. Need build-level verification.",
+      "resolutionV72": {
+        "status": "resolved_for_2007_Superscape_version",
+        "evidenceSourceUrls": [
+          "https://www.mobygames.com/game/53286/avp-requiem/",
+          "https://www.avpgalaxy.net/website/interviews/greg-herboek-2/",
+          "https://www.avpgalaxy.net/2007/12/20/avp-requiem-mobile-game/",
+          "https://www.mobygames.com/game/53286/avp-requiem/screenshots/j2me/529464/"
+        ],
+        "result": "2007 mobile Requiem is top-down J2ME/BREW; PSP Requiem is different third-person 3D game. Some unrelated 2004 AVP mobile versions are side-scrolling.",
+        "visualCertification": false
+      }
     },
     {
       "id": "mega-mobile-044",
