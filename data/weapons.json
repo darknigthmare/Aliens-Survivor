@@ -17,7 +17,31 @@
       },
       "production_status": "planned",
       "gameplay_status": "spec_only",
-      "visual_reference_status": "unverified"
+      "visual_reference_status": "unverified",
+      "evidenceStatusV75": "some_documentary_source_leads_no_sprite",
+      "productionReady": false,
+      "refs": [
+        {
+          "url": "https://royalarmouries.org/objects-and-stories/stories/m-41a-aliens-pulse-rifle",
+          "kind": "documentary_source_lead",
+          "scope": "original_film_prop",
+          "notes": "M41A hero prop; launcher components, not 2021 M41A2",
+          "review": "page_text_not_original_sprite_verified",
+          "rights": "not_cleared",
+          "views": [],
+          "productionAllowed": false
+        },
+        {
+          "url": "https://propstore.com/the-prop-store-collection/aliens/pulse-rifle/",
+          "kind": "documentary_source_lead",
+          "scope": "film_prop_photos",
+          "notes": "M41A version 1986, ported gameplay evolution is original",
+          "review": "page_text_not_original_sprite_verified",
+          "rights": "not_cleared",
+          "views": [],
+          "productionAllowed": false
+        }
+      ]
     },
     {
       "id": "weapon_m56",
@@ -34,7 +58,21 @@
       },
       "production_status": "planned",
       "gameplay_status": "spec_only",
-      "visual_reference_status": "unverified"
+      "visual_reference_status": "unverified",
+      "evidenceStatusV75": "some_documentary_source_leads_no_sprite",
+      "productionReady": false,
+      "refs": [
+        {
+          "url": "https://propstore.com/product/aliens-1986/lot-9-m56-smartgun/",
+          "kind": "documentary_source_lead",
+          "scope": "original_film_prop",
+          "notes": "Smartgun held and harness separately, prop subject",
+          "review": "page_text_not_original_sprite_verified",
+          "rights": "not_cleared",
+          "views": [],
+          "productionAllowed": false
+        }
+      ]
     },
     {
       "id": "weapon_m240",
@@ -51,7 +89,21 @@
       },
       "production_status": "planned",
       "gameplay_status": "spec_only",
-      "visual_reference_status": "unverified"
+      "visual_reference_status": "unverified",
+      "evidenceStatusV75": "some_documentary_source_leads_no_sprite",
+      "productionReady": false,
+      "refs": [
+        {
+          "url": "https://propstore.com/product/aliens-1986/19-ellen-ripleys-sigourney-weaver-practical-special-effects-m240-flamethrower/",
+          "kind": "documentary_source_lead",
+          "scope": "original_film_prop",
+          "notes": "Special FX flamethrower, physical hero variant",
+          "review": "page_text_not_original_sprite_verified",
+          "rights": "not_cleared",
+          "views": [],
+          "productionAllowed": false
+        }
+      ]
     },
     {
       "id": "weapon_sentry",
@@ -68,7 +120,21 @@
       },
       "production_status": "planned",
       "gameplay_status": "spec_only",
-      "visual_reference_status": "unverified"
+      "visual_reference_status": "unverified",
+      "evidenceStatusV75": "some_documentary_source_leads_no_sprite",
+      "productionReady": false,
+      "refs": [
+        {
+          "url": "https://propstore.com/the-prop-store-collection/aliens/sentry-gun/",
+          "kind": "documentary_source_lead",
+          "scope": "original_film_prop",
+          "notes": "1986 Aliens Special Edition sentry, not theatrical cut",
+          "review": "page_text_not_original_sprite_verified",
+          "rights": "not_cleared",
+          "views": [],
+          "productionAllowed": false
+        }
+      ]
     },
     {
       "id": "weapon_grenades",
@@ -85,7 +151,21 @@
       },
       "production_status": "planned",
       "gameplay_status": "spec_only",
-      "visual_reference_status": "unverified"
+      "visual_reference_status": "unverified",
+      "evidenceStatusV75": "some_documentary_source_leads_no_sprite",
+      "productionReady": false,
+      "refs": [
+        {
+          "url": "https://propstore.com/the-prop-store-collection/aliens/pulse-rifle/",
+          "kind": "documentary_source_lead",
+          "scope": "film_weapon_component",
+          "notes": "M41A underbarrel grenade launcher prop; standalone grenades still need item photos",
+          "review": "page_text_not_original_sprite_verified",
+          "rights": "not_cleared",
+          "views": [],
+          "productionAllowed": false
+        }
+      ]
     },
     {
       "id": "weapon_pistol",
@@ -102,7 +182,11 @@
       },
       "production_status": "planned",
       "gameplay_status": "spec_only",
-      "visual_reference_status": "unverified"
+      "visual_reference_status": "unverified",
+      "evidenceStatusV75": "no_multiview_approved",
+      "productionReady": false,
+      "refs": [],
+      "evidenceBlockerV75": "specific_model_unselected"
     },
     {
       "id": "weapon_motion_tracker",
@@ -119,7 +203,21 @@
       },
       "production_status": "planned",
       "gameplay_status": "spec_only",
-      "visual_reference_status": "unverified"
+      "visual_reference_status": "unverified",
+      "evidenceStatusV75": "some_documentary_source_leads_no_sprite",
+      "productionReady": false,
+      "refs": [
+        {
+          "url": "https://propstore.com/product/aliens-1986/lot-13-uscm-m314-motion-tracker-screen/",
+          "kind": "documentary_source_lead",
+          "scope": "film_component_only",
+          "notes": "M314 tracker screen component, not full body, back and sides missing",
+          "review": "page_text_not_original_sprite_verified",
+          "rights": "not_cleared",
+          "views": [],
+          "productionAllowed": false
+        }
+      ]
     },
     {
       "id": "weapon_flare",
@@ -136,7 +234,21 @@
       },
       "production_status": "planned",
       "gameplay_status": "spec_only",
-      "visual_reference_status": "unverified"
+      "visual_reference_status": "unverified",
+      "evidenceStatusV75": "some_documentary_source_leads_no_sprite",
+      "productionReady": false,
+      "refs": [
+        {
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3730/manuals/Aliens%20Versus%20Predator%20Classic%202000%20Manual.pdf?t=1579791217",
+          "kind": "documentary_source_lead",
+          "scope": "gameplay_inspiration_only",
+          "notes": "1999 AVP Marine flare item, not a 1986 film prop nor an approved game sprite",
+          "review": "page_text_not_original_sprite_verified",
+          "rights": "not_cleared",
+          "views": [],
+          "productionAllowed": false
+        }
+      ]
     },
     {
       "id": "weapon_mines",
@@ -153,7 +265,21 @@
       },
       "production_status": "planned",
       "gameplay_status": "spec_only",
-      "visual_reference_status": "unverified"
+      "visual_reference_status": "unverified",
+      "evidenceStatusV75": "some_documentary_source_leads_no_sprite",
+      "productionReady": false,
+      "refs": [
+        {
+          "url": "https://www.avpgalaxy.net/games/aliens-vs-predator-2010/predator-weapons-equipment/",
+          "kind": "documentary_source_lead",
+          "scope": "gameplay_inspiration_only",
+          "notes": "2010 Predator Proximity Mines differ from original generic survivor tactical mines",
+          "review": "page_text_not_original_sprite_verified",
+          "rights": "not_cleared",
+          "views": [],
+          "productionAllowed": false
+        }
+      ]
     },
     {
       "id": "weapon_apc_support",
@@ -170,7 +296,21 @@
       },
       "production_status": "planned",
       "gameplay_status": "spec_only",
-      "visual_reference_status": "unverified"
+      "visual_reference_status": "unverified",
+      "evidenceStatusV75": "some_documentary_source_leads_no_sprite",
+      "productionReady": false,
+      "refs": [
+        {
+          "url": "https://www.20thcenturystudios.com/movies/aliens",
+          "kind": "documentary_source_lead",
+          "scope": "official_film_metadata",
+          "notes": "1986 film APC appearance, but attack evolution is an original game power",
+          "review": "page_text_not_original_sprite_verified",
+          "rights": "not_cleared",
+          "views": [],
+          "productionAllowed": false
+        }
+      ]
     },
     {
       "id": "weapon_em_pulse",
@@ -187,7 +327,11 @@
       },
       "production_status": "planned",
       "gameplay_status": "spec_only",
-      "visual_reference_status": "unverified"
+      "visual_reference_status": "unverified",
+      "evidenceStatusV75": "no_multiview_approved",
+      "productionReady": false,
+      "refs": [],
+      "evidenceBlockerV75": "original_gameplay_weapon_not_official_franchise"
     },
     {
       "id": "weapon_acid_neutralizer",
@@ -204,7 +348,17 @@
       },
       "production_status": "planned",
       "gameplay_status": "spec_only",
-      "visual_reference_status": "unverified"
+      "visual_reference_status": "unverified",
+      "evidenceStatusV75": "no_multiview_approved",
+      "productionReady": false,
+      "refs": [],
+      "evidenceBlockerV75": "original_gameplay_weapon_not_official_franchise"
     }
-  ]
+  ],
+  "evidencePolicyV75": {
+    "gameplayEvolutionRecipesOriginal": true,
+    "linkedPageNotVisualApproval": true,
+    "filmObjectSeparateFromGameplayAdaptation": true,
+    "scopeRequiresVersionCheck": true
+  }
 }
