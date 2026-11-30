@@ -444,20 +444,70 @@
       "rights": "not_cleared",
       "productionAllowed": false
     },
-    "AVP99_MANUAL": {
-      "url": "https://cdn.cloudflare.steamstatic.com/steam/apps/3730/manuals/AvP%20Classic%20Manual.pdf",
-      "kind": "manual_lead_unverified_url",
-      "scope": "Steam-hosted manual path candidate MUST independently verify URL before claiming authoritative; leave reference quarantined",
+    "AVP10_OFFICIAL": {
+      "url": "https://www.avpgalaxy.net/games/aliens-vs-predator-2010/predator-weapons-equipment/",
+      "kind": "game_specific_predator_equipment",
+      "scope": "2010 Rebellion predator weapons; manual and gameplay comparison required",
       "downloadedMedia": false,
       "videoFramesWatched": false,
       "approvedArtViews": [],
       "rights": "not_cleared",
       "productionAllowed": false
     },
-    "AVP10_OFFICIAL": {
-      "url": "https://www.avpgalaxy.net/games/aliens-vs-predator-2010/predator-weapons-equipment/",
-      "kind": "game_specific_predator_equipment",
-      "scope": "2010 Rebellion predator weapons; manual and gameplay comparison required",
+    "AVP99_LONG": {
+      "url": "https://www.youtube.com/watch?v=jKiaeJ1VK6Y",
+      "kind": "classic2000_longplay_all_three_campaings",
+      "scope": "Recorded PC Gold Edition / Classic 2000 full Alien/Predator/Marine story. Bonus missions omitted from this video; 1999 base/2000 reissue separate editions.",
+      "downloadedMedia": false,
+      "videoFramesWatched": false,
+      "approvedArtViews": [],
+      "rights": "not_cleared",
+      "productionAllowed": false
+    },
+    "AVP99_MANUAL_DOC": {
+      "url": "https://files.replacementdocs.com/Aliens_Versus_Predator_-_Classic_2000_-_Manual_-_PC.pdf",
+      "kind": "textual_manual_link_uninspected_pdf_v77",
+      "scope": "Potential official manual archive indexed by web; manual not opened/screenshot in this pass",
+      "downloadedMedia": false,
+      "videoFramesWatched": false,
+      "approvedArtViews": [],
+      "rights": "not_cleared",
+      "productionAllowed": false
+    },
+    "EVOL13_IOS15": {
+      "url": "https://www.youtube.com/watch?v=O2pv55_oZ8E",
+      "kind": "ios_gameplay_walkthrough_part_1",
+      "scope": "Footage of iOS 3.0 REMASTERED circa 2015 Alien missions 1-3; not necessarily 2013 launch game pixels",
+      "downloadedMedia": false,
+      "videoFramesWatched": false,
+      "approvedArtViews": [],
+      "rights": "not_cleared",
+      "productionAllowed": false
+    },
+    "EVOL13_GAMEFAQS": {
+      "url": "https://gamefaqs.gamespot.com/iphone/691261-avp-evolution/videos",
+      "kind": "historical_gameplay_index",
+      "scope": "GameFAQs iOS footage category with gameplay videos; 2013 launch edition support",
+      "downloadedMedia": false,
+      "videoFramesWatched": false,
+      "approvedArtViews": [],
+      "rights": "not_cleared",
+      "productionAllowed": false
+    },
+    "AFE2_PATCH4": {
+      "url": "https://www.daybreakgames.com/press/afe2/article/afe2-112426-patchnotes",
+      "kind": "publisher_dated_release_patch_2026_11_24",
+      "scope": "Developer Patch 4 names five new weapons, enemy behaviors, changes and unlock criteria. Text, NOT inspected retail game frames.",
+      "downloadedMedia": false,
+      "videoFramesWatched": false,
+      "approvedArtViews": [],
+      "rights": "not_cleared",
+      "productionAllowed": false
+    },
+    "AFE2_RETAIL": {
+      "url": "https://www.daybreakgames.com/press/afe2/article/dbg-afe2-now-live",
+      "kind": "publisher_retail_release_2026_08_25",
+      "scope": "Confirms 2026 sequel retail launch; May 2026 preview separately marked WIP.",
       "downloadedMedia": false,
       "videoFramesWatched": false,
       "approvedArtViews": [],
@@ -1040,6 +1090,12 @@
       "sourceId": "ISO14_FULL",
       "at": "5:06:25",
       "label": "Mission 14 Descent",
+      "provenance": "uploader_chapter_marker_NOT_frame_verified"
+    },
+    "EVOL13_IOS15_alien_1to3": {
+      "sourceId": "EVOL13_IOS15",
+      "at": "0:00",
+      "label": "2015 iOS remastered Alien missions 1–3 start only",
       "provenance": "uploader_chapter_marker_NOT_frame_verified"
     }
   },
@@ -10914,11 +10970,11 @@
         "AVP_EVOL_GAME"
       ],
       "videoAnchor": null,
-      "anchorConfidence": "video_url_no_reliable_item_timestamp",
+      "anchorConfidence": "written_preview_only",
       "documentarySupport": [
         "AVP_EVOL_GAME"
       ],
-      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "evidenceTier": "gameplay_text_only_no_video_identified_for_original_2013_build",
       "gameplayVisualStillIds": [],
       "classification": "existing_name_missing_gameplay_state_or_weapon_part",
       "requiredViews": [
@@ -10937,9 +10993,9 @@
         "recovery",
         "status_indicator"
       ],
-      "specificCheck": "Source is written launch gameplay preview, NOT video footage. Mark explicitly as missing gameplay capture.",
+      "specificCheck": "Source is written launch gameplay preview, NOT video footage. Mark explicitly as missing gameplay capture. A 2015 remastered iOS video has since been located; do not use remaster pixels to certify 2013 launch model.",
       "continuityFlags": [
-        "NO_VIDEO_CAPTURE_FOUND"
+        "NO_ORIGINAL_2013_BUILD_VIDEO_MATCHED"
       ],
       "spriteApproved": false,
       "productionReady": false,
@@ -10961,11 +11017,11 @@
         "AVP_EVOL_GAME"
       ],
       "videoAnchor": null,
-      "anchorConfidence": "video_url_no_reliable_item_timestamp",
+      "anchorConfidence": "written_preview_only",
       "documentarySupport": [
         "AVP_EVOL_GAME"
       ],
-      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "evidenceTier": "gameplay_text_only_no_video_identified_for_original_2013_build",
       "gameplayVisualStillIds": [],
       "classification": "existing_name_missing_gameplay_state_or_weapon_part",
       "requiredViews": [
@@ -10984,9 +11040,9 @@
         "recovery",
         "status_indicator"
       ],
-      "specificCheck": "Source is written launch gameplay preview, NOT video footage. Mark explicitly as missing gameplay capture.",
+      "specificCheck": "Source is written launch gameplay preview, NOT video footage. Mark explicitly as missing gameplay capture. A 2015 remastered iOS video has since been located; do not use remaster pixels to certify 2013 launch model.",
       "continuityFlags": [
-        "NO_VIDEO_CAPTURE_FOUND"
+        "NO_ORIGINAL_2013_BUILD_VIDEO_MATCHED"
       ],
       "spriteApproved": false,
       "productionReady": false,
@@ -11008,11 +11064,11 @@
         "AVP_EVOL_GAME"
       ],
       "videoAnchor": null,
-      "anchorConfidence": "video_url_no_reliable_item_timestamp",
+      "anchorConfidence": "written_preview_only",
       "documentarySupport": [
         "AVP_EVOL_GAME"
       ],
-      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "evidenceTier": "gameplay_text_only_no_video_identified_for_original_2013_build",
       "gameplayVisualStillIds": [],
       "classification": "existing_name_missing_gameplay_state_or_weapon_part",
       "requiredViews": [
@@ -11032,9 +11088,9 @@
         "impact",
         "reload_or_return"
       ],
-      "specificCheck": "Source is written launch gameplay preview, NOT video footage. Mark explicitly as missing gameplay capture.",
+      "specificCheck": "Source is written launch gameplay preview, NOT video footage. Mark explicitly as missing gameplay capture. A 2015 remastered iOS video has since been located; do not use remaster pixels to certify 2013 launch model.",
       "continuityFlags": [
-        "NO_VIDEO_CAPTURE_FOUND"
+        "NO_ORIGINAL_2013_BUILD_VIDEO_MATCHED"
       ],
       "spriteApproved": false,
       "productionReady": false,
@@ -11056,11 +11112,11 @@
         "AVP_EVOL_GAME"
       ],
       "videoAnchor": null,
-      "anchorConfidence": "video_url_no_reliable_item_timestamp",
+      "anchorConfidence": "written_preview_only",
       "documentarySupport": [
         "AVP_EVOL_GAME"
       ],
-      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "evidenceTier": "gameplay_text_only_no_video_identified_for_original_2013_build",
       "gameplayVisualStillIds": [],
       "classification": "existing_name_missing_gameplay_state_or_weapon_part",
       "requiredViews": [
@@ -11080,9 +11136,9 @@
         "impact",
         "reload_or_return"
       ],
-      "specificCheck": "Source is written launch gameplay preview, NOT video footage. Mark explicitly as missing gameplay capture.",
+      "specificCheck": "Source is written launch gameplay preview, NOT video footage. Mark explicitly as missing gameplay capture. A 2015 remastered iOS video has since been located; do not use remaster pixels to certify 2013 launch model.",
       "continuityFlags": [
-        "NO_VIDEO_CAPTURE_FOUND"
+        "NO_ORIGINAL_2013_BUILD_VIDEO_MATCHED"
       ],
       "spriteApproved": false,
       "productionReady": false,
@@ -11104,11 +11160,11 @@
         "AVP_EVOL_GAME"
       ],
       "videoAnchor": null,
-      "anchorConfidence": "video_url_no_reliable_item_timestamp",
+      "anchorConfidence": "written_preview_only",
       "documentarySupport": [
         "AVP_EVOL_GAME"
       ],
-      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "evidenceTier": "gameplay_text_only_no_video_identified_for_original_2013_build",
       "gameplayVisualStillIds": [],
       "classification": "existing_name_missing_gameplay_state_or_weapon_part",
       "requiredViews": [
@@ -11127,9 +11183,9 @@
         "trigger_fx",
         "destroyed_state"
       ],
-      "specificCheck": "Source is written launch gameplay preview, NOT video footage. Mark explicitly as missing gameplay capture.",
+      "specificCheck": "Source is written launch gameplay preview, NOT video footage. Mark explicitly as missing gameplay capture. A 2015 remastered iOS video has since been located; do not use remaster pixels to certify 2013 launch model.",
       "continuityFlags": [
-        "NO_VIDEO_CAPTURE_FOUND"
+        "NO_ORIGINAL_2013_BUILD_VIDEO_MATCHED"
       ],
       "spriteApproved": false,
       "productionReady": false,
@@ -11151,11 +11207,11 @@
         "AVP_EVOL_GAME"
       ],
       "videoAnchor": null,
-      "anchorConfidence": "video_url_no_reliable_item_timestamp",
+      "anchorConfidence": "written_preview_only",
       "documentarySupport": [
         "AVP_EVOL_GAME"
       ],
-      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "evidenceTier": "gameplay_text_only_no_video_identified_for_original_2013_build",
       "gameplayVisualStillIds": [],
       "classification": "existing_name_missing_gameplay_state_or_weapon_part",
       "requiredViews": [
@@ -11175,9 +11231,1548 @@
         "impact",
         "reload_or_return"
       ],
-      "specificCheck": "Source is written launch gameplay preview, NOT video footage. Mark explicitly as missing gameplay capture.",
+      "specificCheck": "Source is written launch gameplay preview, NOT video footage. Mark explicitly as missing gameplay capture. A 2015 remastered iOS video has since been located; do not use remaster pixels to certify 2013 launch model.",
       "continuityFlags": [
-        "NO_VIDEO_CAPTURE_FOUND"
+        "NO_ORIGINAL_2013_BUILD_VIDEO_MATCHED"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-221",
+      "gameCode": "AVP99",
+      "group": "classic2000_specific_mechanics",
+      "gameEdition": "Rebellion AVP Gold 1999 / Classic 2000 edition, exact video build subject to metadata verification",
+      "name": "Marine Pulse Rifle grenade alternate fire",
+      "kind": "weapon_secondary",
+      "parentName": "Pulse Rifle",
+      "detail": "Grenade from underslung launcher distinct bullet projectile",
+      "sourceIds": [
+        "AVP99_LONG",
+        "AVP99_MANUAL_DOC"
+      ],
+      "videoAnchor": null,
+      "anchorConfidence": "video_url_no_reliable_item_timestamp",
+      "documentarySupport": [
+        "AVP99_MANUAL_DOC"
+      ],
+      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "weapon_body",
+        "held_pose",
+        "muzzle_fx",
+        "projectile",
+        "impact_fx",
+        "reload"
+      ],
+      "specificCheck": "1999 Gold vs 2010 Classic re-release edition; video has no confirmed per-item timecodes. Gold bonus missions excluded by uploader.",
+      "continuityFlags": [
+        "NOT_AVP2_2001"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-222",
+      "gameCode": "AVP99",
+      "group": "classic2000_specific_mechanics",
+      "gameEdition": "Rebellion AVP Gold 1999 / Classic 2000 edition, exact video build subject to metadata verification",
+      "name": "Marine Smartgun lock reticle",
+      "kind": "weapon_targeting",
+      "parentName": "Smartgun",
+      "detail": "Auto or manual aim, lock reticle and rotor effect",
+      "sourceIds": [
+        "AVP99_LONG",
+        "AVP99_MANUAL_DOC"
+      ],
+      "videoAnchor": null,
+      "anchorConfidence": "video_url_no_reliable_item_timestamp",
+      "documentarySupport": [
+        "AVP99_MANUAL_DOC"
+      ],
+      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "weapon_body",
+        "held_pose",
+        "muzzle_fx",
+        "projectile",
+        "impact_fx",
+        "reload"
+      ],
+      "specificCheck": "1999 Gold vs 2010 Classic re-release edition; video has no confirmed per-item timecodes. Gold bonus missions excluded by uploader.",
+      "continuityFlags": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-223",
+      "gameCode": "AVP99",
+      "group": "classic2000_specific_mechanics",
+      "gameEdition": "Rebellion AVP Gold 1999 / Classic 2000 edition, exact video build subject to metadata verification",
+      "name": "Marine Flamethrower flame hazard",
+      "kind": "weapon_ranged",
+      "parentName": "Flamethrower",
+      "detail": "Flame stream and close-range self-burn risk",
+      "sourceIds": [
+        "AVP99_LONG",
+        "AVP99_MANUAL_DOC"
+      ],
+      "videoAnchor": null,
+      "anchorConfidence": "video_url_no_reliable_item_timestamp",
+      "documentarySupport": [
+        "AVP99_MANUAL_DOC"
+      ],
+      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "weapon_body",
+        "held_pose",
+        "muzzle_fx",
+        "projectile",
+        "impact_fx",
+        "reload"
+      ],
+      "specificCheck": "1999 Gold vs 2010 Classic re-release edition; video has no confirmed per-item timecodes. Gold bonus missions excluded by uploader.",
+      "continuityFlags": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-224",
+      "gameCode": "AVP99",
+      "group": "classic2000_specific_mechanics",
+      "gameEdition": "Rebellion AVP Gold 1999 / Classic 2000 edition, exact video build subject to metadata verification",
+      "name": "Marine SADAR heavy rocket",
+      "kind": "weapon_ranged",
+      "parentName": "SADAR",
+      "detail": "Single rocket sprite and blast/area event",
+      "sourceIds": [
+        "AVP99_LONG",
+        "AVP99_MANUAL_DOC"
+      ],
+      "videoAnchor": null,
+      "anchorConfidence": "video_url_no_reliable_item_timestamp",
+      "documentarySupport": [
+        "AVP99_MANUAL_DOC"
+      ],
+      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "weapon_body",
+        "held_pose",
+        "muzzle_fx",
+        "projectile",
+        "impact_fx",
+        "reload"
+      ],
+      "specificCheck": "1999 Gold vs 2010 Classic re-release edition; video has no confirmed per-item timecodes. Gold bonus missions excluded by uploader.",
+      "continuityFlags": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-225",
+      "gameCode": "AVP99",
+      "group": "classic2000_specific_mechanics",
+      "gameEdition": "Rebellion AVP Gold 1999 / Classic 2000 edition, exact video build subject to metadata verification",
+      "name": "Marine twin pistols bonus mode",
+      "kind": "weapon_variant",
+      "parentName": "Dual pistols",
+      "detail": "Check Gold/Classic bonus mode edition; not films",
+      "sourceIds": [
+        "AVP99_LONG",
+        "AVP99_MANUAL_DOC"
+      ],
+      "videoAnchor": null,
+      "anchorConfidence": "video_url_no_reliable_item_timestamp",
+      "documentarySupport": [
+        "AVP99_MANUAL_DOC"
+      ],
+      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "weapon_body",
+        "held_pose",
+        "muzzle_fx",
+        "projectile",
+        "impact_fx",
+        "reload"
+      ],
+      "specificCheck": "1999 Gold vs 2010 Classic re-release edition; video has no confirmed per-item timecodes. Gold bonus missions excluded by uploader.",
+      "continuityFlags": [
+        "BONUS_EPISODE_NOT_IN_SOURCE_LONGPLAY"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-226",
+      "gameCode": "AVP99",
+      "group": "classic2000_specific_mechanics",
+      "gameEdition": "Rebellion AVP Gold 1999 / Classic 2000 edition, exact video build subject to metadata verification",
+      "name": "Predator Skeeter ricochet disc",
+      "kind": "weapon_behavior",
+      "parentName": "Skeeter",
+      "detail": "Ricochet/energy bolts versus returning smart disc; edition check required",
+      "sourceIds": [
+        "AVP99_LONG",
+        "AVP99_MANUAL_DOC"
+      ],
+      "videoAnchor": null,
+      "anchorConfidence": "video_url_no_reliable_item_timestamp",
+      "documentarySupport": [
+        "AVP99_MANUAL_DOC"
+      ],
+      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "weapon_body",
+        "held_pose",
+        "muzzle_fx",
+        "projectile",
+        "impact_fx",
+        "reload"
+      ],
+      "specificCheck": "1999 Gold vs 2010 Classic re-release edition; video has no confirmed per-item timecodes. Gold bonus missions excluded by uploader.",
+      "continuityFlags": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-227",
+      "gameCode": "AVP99",
+      "group": "classic2000_specific_mechanics",
+      "gameEdition": "Rebellion AVP Gold 1999 / Classic 2000 edition, exact video build subject to metadata verification",
+      "name": "Predator disc recall behavior",
+      "kind": "weapon_behavior",
+      "parentName": "Smart Disc",
+      "detail": "Separate flight outward and recall; no AVP2 2001 sprite reuse",
+      "sourceIds": [
+        "AVP99_LONG",
+        "AVP99_MANUAL_DOC"
+      ],
+      "videoAnchor": null,
+      "anchorConfidence": "video_url_no_reliable_item_timestamp",
+      "documentarySupport": [
+        "AVP99_MANUAL_DOC"
+      ],
+      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "weapon_body",
+        "held_pose",
+        "muzzle_fx",
+        "projectile",
+        "impact_fx",
+        "reload"
+      ],
+      "specificCheck": "1999 Gold vs 2010 Classic re-release edition; video has no confirmed per-item timecodes. Gold bonus missions excluded by uploader.",
+      "continuityFlags": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-228",
+      "gameCode": "AVP99",
+      "group": "classic2000_specific_mechanics",
+      "gameEdition": "Rebellion AVP Gold 1999 / Classic 2000 edition, exact video build subject to metadata verification",
+      "name": "Predator Shoulder Cannon charge",
+      "kind": "weapon_secondary",
+      "parentName": "Shoulder Cannon",
+      "detail": "Charging and bolts as separate effects",
+      "sourceIds": [
+        "AVP99_LONG",
+        "AVP99_MANUAL_DOC"
+      ],
+      "videoAnchor": null,
+      "anchorConfidence": "video_url_no_reliable_item_timestamp",
+      "documentarySupport": [
+        "AVP99_MANUAL_DOC"
+      ],
+      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "weapon_body",
+        "held_pose",
+        "muzzle_fx",
+        "projectile",
+        "impact_fx",
+        "reload"
+      ],
+      "specificCheck": "1999 Gold vs 2010 Classic re-release edition; video has no confirmed per-item timecodes. Gold bonus missions excluded by uploader.",
+      "continuityFlags": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-229",
+      "gameCode": "AVP99",
+      "group": "classic2000_specific_mechanics",
+      "gameEdition": "Rebellion AVP Gold 1999 / Classic 2000 edition, exact video build subject to metadata verification",
+      "name": "Praetorian enemy sprint/bite",
+      "kind": "enemy_attack",
+      "parentName": "Praetorian",
+      "detail": "First-person enemy mesh version distinct from 2001/2010",
+      "sourceIds": [
+        "AVP99_LONG",
+        "AVP99_MANUAL_DOC"
+      ],
+      "videoAnchor": null,
+      "anchorConfidence": "video_url_no_reliable_item_timestamp",
+      "documentarySupport": [
+        "AVP99_MANUAL_DOC"
+      ],
+      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "head_or_crest",
+        "body",
+        "limbs",
+        "tail",
+        "attack",
+        "death"
+      ],
+      "specificCheck": "1999 Gold vs 2010 Classic re-release edition; video has no confirmed per-item timecodes. Gold bonus missions excluded by uploader.",
+      "continuityFlags": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-230",
+      "gameCode": "AVP99",
+      "group": "classic2000_specific_mechanics",
+      "gameEdition": "Rebellion AVP Gold 1999 / Classic 2000 edition, exact video build subject to metadata verification",
+      "name": "Xenoborg robotic host variant",
+      "kind": "synthetic_enemy",
+      "parentName": "Xenoborg",
+      "detail": "Composite bio/synthetic enemy, not xeno reproduction caste",
+      "sourceIds": [
+        "AVP99_LONG",
+        "AVP99_MANUAL_DOC"
+      ],
+      "videoAnchor": null,
+      "anchorConfidence": "video_url_no_reliable_item_timestamp",
+      "documentarySupport": [
+        "AVP99_MANUAL_DOC"
+      ],
+      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "limbs",
+        "telegraph",
+        "phase_fx",
+        "damage_fx",
+        "death"
+      ],
+      "specificCheck": "1999 Gold vs 2010 Classic re-release edition; video has no confirmed per-item timecodes. Gold bonus missions excluded by uploader.",
+      "continuityFlags": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-231",
+      "gameCode": "AVP99",
+      "group": "classic2000_specific_mechanics",
+      "gameEdition": "Rebellion AVP Gold 1999 / Classic 2000 edition, exact video build subject to metadata verification",
+      "name": "Predalien enemy variant",
+      "kind": "hybrid_enemy",
+      "parentName": "Predalien",
+      "detail": "1999 game's hybrid model, distinct 2001/AVPR film",
+      "sourceIds": [
+        "AVP99_LONG",
+        "AVP99_MANUAL_DOC"
+      ],
+      "videoAnchor": null,
+      "anchorConfidence": "video_url_no_reliable_item_timestamp",
+      "documentarySupport": [
+        "AVP99_MANUAL_DOC"
+      ],
+      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "head_or_crest",
+        "body",
+        "limbs",
+        "tail",
+        "attack",
+        "death"
+      ],
+      "specificCheck": "1999 Gold vs 2010 Classic re-release edition; video has no confirmed per-item timecodes. Gold bonus missions excluded by uploader.",
+      "continuityFlags": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-232",
+      "gameCode": "AVP99",
+      "group": "classic2000_specific_mechanics",
+      "gameEdition": "Rebellion AVP Gold 1999 / Classic 2000 edition, exact video build subject to metadata verification",
+      "name": "Queen encounter",
+      "kind": "boss_phase",
+      "parentName": "Queen",
+      "detail": "Capture first-person enemy boss tail/jaw separately",
+      "sourceIds": [
+        "AVP99_LONG",
+        "AVP99_MANUAL_DOC"
+      ],
+      "videoAnchor": null,
+      "anchorConfidence": "video_url_no_reliable_item_timestamp",
+      "documentarySupport": [
+        "AVP99_MANUAL_DOC"
+      ],
+      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "limbs",
+        "telegraph",
+        "phase_fx",
+        "damage_fx",
+        "death"
+      ],
+      "specificCheck": "1999 Gold vs 2010 Classic re-release edition; video has no confirmed per-item timecodes. Gold bonus missions excluded by uploader.",
+      "continuityFlags": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-233",
+      "gameCode": "EVOL13",
+      "group": "ios_2015_remaster_playable_forms",
+      "gameEdition": "AVP Evolution iOS 3.0 remaster shown in 2015 walkthrough Part1 (not necessarily 2013 launch edition)",
+      "name": "Playable Alien mission 1 claw/tail",
+      "kind": "player_attack",
+      "parentName": "Alien",
+      "detail": "Playable Alien mission 1 attacks within iOS remastered camera",
+      "sourceIds": [
+        "EVOL13_IOS15",
+        "AVP_EVOL_INFO",
+        "EVOL13_GAMEFAQS"
+      ],
+      "videoAnchor": "EVOL13_IOS15_alien_1to3",
+      "anchorConfidence": "uploader_timestamp_only_unwatched",
+      "documentarySupport": [
+        "AVP_EVOL_INFO",
+        "EVOL13_GAMEFAQS"
+      ],
+      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "windup",
+        "active",
+        "moving_part",
+        "impact_fx",
+        "cooldown"
+      ],
+      "specificCheck": "Only alien missions 1-3 from linked video; no frames individually watched; versions 2013 vs 3.0 remaster MUST compare.",
+      "continuityFlags": [
+        "IOS2015_REMASTER_NOT_LAUNCH"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-234",
+      "gameCode": "EVOL13",
+      "group": "ios_2015_remaster_playable_forms",
+      "gameEdition": "AVP Evolution iOS 3.0 remaster shown in 2015 walkthrough Part1 (not necessarily 2013 launch edition)",
+      "name": "Facehugger Call 2015 remaster",
+      "kind": "summon_ability",
+      "parentName": "Alien",
+      "detail": "Ability name in period game feature, compare actual HUD use in Part1 before certifying model",
+      "sourceIds": [
+        "EVOL13_IOS15",
+        "AVP_EVOL_INFO",
+        "EVOL13_GAMEFAQS"
+      ],
+      "videoAnchor": "EVOL13_IOS15_alien_1to3",
+      "anchorConfidence": "uploader_timestamp_only_unwatched",
+      "documentarySupport": [
+        "AVP_EVOL_INFO",
+        "EVOL13_GAMEFAQS"
+      ],
+      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "windup",
+        "active",
+        "moving_part",
+        "impact_fx",
+        "cooldown"
+      ],
+      "specificCheck": "Only alien missions 1-3 from linked video; no frames individually watched; versions 2013 vs 3.0 remaster MUST compare.",
+      "continuityFlags": [
+        "IOS2015_REMASTER_NOT_LAUNCH"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-235",
+      "gameCode": "EVOL13",
+      "group": "ios_2015_remaster_playable_forms",
+      "gameEdition": "AVP Evolution iOS 3.0 remaster shown in 2015 walkthrough Part1 (not necessarily 2013 launch edition)",
+      "name": "Alien combat finish execution",
+      "kind": "finisher",
+      "parentName": "Alien",
+      "detail": "Fatality pose should detach victim and blood FX",
+      "sourceIds": [
+        "EVOL13_IOS15",
+        "AVP_EVOL_INFO",
+        "EVOL13_GAMEFAQS"
+      ],
+      "videoAnchor": "EVOL13_IOS15_alien_1to3",
+      "anchorConfidence": "uploader_timestamp_only_unwatched",
+      "documentarySupport": [
+        "AVP_EVOL_INFO",
+        "EVOL13_GAMEFAQS"
+      ],
+      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "windup",
+        "active",
+        "moving_part",
+        "impact_fx",
+        "cooldown"
+      ],
+      "specificCheck": "Only alien missions 1-3 from linked video; no frames individually watched; versions 2013 vs 3.0 remaster MUST compare.",
+      "continuityFlags": [
+        "IOS2015_REMASTER_NOT_LAUNCH"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-236",
+      "gameCode": "EVOL13",
+      "group": "ios_2015_remaster_playable_forms",
+      "gameEdition": "AVP Evolution iOS 3.0 remaster shown in 2015 walkthrough Part1 (not necessarily 2013 launch edition)",
+      "name": "Alien armor upgrade visual",
+      "kind": "upgrade_visual",
+      "parentName": "Alien",
+      "detail": "Check whether cosmetic model physically changes with purchased upgrade",
+      "sourceIds": [
+        "EVOL13_IOS15",
+        "AVP_EVOL_INFO",
+        "EVOL13_GAMEFAQS"
+      ],
+      "videoAnchor": "EVOL13_IOS15_alien_1to3",
+      "anchorConfidence": "uploader_timestamp_only_unwatched",
+      "documentarySupport": [
+        "AVP_EVOL_INFO",
+        "EVOL13_GAMEFAQS"
+      ],
+      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "head_or_crest",
+        "body",
+        "limbs",
+        "tail",
+        "attack",
+        "death"
+      ],
+      "specificCheck": "Only alien missions 1-3 from linked video; no frames individually watched; versions 2013 vs 3.0 remaster MUST compare.",
+      "continuityFlags": [
+        "UPGRADE_MESH_UNCONFIRMED"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-237",
+      "gameCode": "EVOL13",
+      "group": "ios_2015_remaster_playable_forms",
+      "gameEdition": "AVP Evolution iOS 3.0 remaster shown in 2015 walkthrough Part1 (not necessarily 2013 launch edition)",
+      "name": "Alien HUD facehugger summon icon",
+      "kind": "ability_icon",
+      "parentName": "Alien",
+      "detail": "Icon and spawned creature separate rights/assets",
+      "sourceIds": [
+        "EVOL13_IOS15",
+        "AVP_EVOL_INFO",
+        "EVOL13_GAMEFAQS"
+      ],
+      "videoAnchor": "EVOL13_IOS15_alien_1to3",
+      "anchorConfidence": "uploader_timestamp_only_unwatched",
+      "documentarySupport": [
+        "AVP_EVOL_INFO",
+        "EVOL13_GAMEFAQS"
+      ],
+      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "placed",
+        "armed",
+        "trigger",
+        "destroyed"
+      ],
+      "specificCheck": "Only alien missions 1-3 from linked video; no frames individually watched; versions 2013 vs 3.0 remaster MUST compare.",
+      "continuityFlags": [
+        "IOS2015_REMASTER_NOT_LAUNCH"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-238",
+      "gameCode": "AFE226",
+      "group": "retail_patch4_weapons_and_enemy_variants",
+      "gameEdition": "Fireteam Elite 2 retail Patch 4 dated 2026-11-24; publisher notes, NO gameplay video for this patch reviewed",
+      "name": "M41A3 Pulse Burst 4-round mode",
+      "kind": "patch_added_weapon",
+      "parentName": "M41A3",
+      "detail": "Returned AFE weapon on Mission 3.1, four-burst; 2026 mesh must be revalidated",
+      "sourceIds": [
+        "AFE2_PATCH4",
+        "AFE2_RETAIL"
+      ],
+      "videoAnchor": null,
+      "anchorConfidence": "developer_patch_text_only",
+      "documentarySupport": [
+        "AFE2_RETAIL"
+      ],
+      "evidenceTier": "publisher_patch_official_text_only_NO_footage",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "weapon_body",
+        "held_pose",
+        "muzzle_fx",
+        "projectile",
+        "impact_fx",
+        "reload"
+      ],
+      "specificCheck": "Texts from official Patch4; no item footage verified; 2026 retail distinct 2021 originals and May prelaunch preview. Pending full-gameplay 2026 patch build comparison.",
+      "continuityFlags": [
+        "OFFICIAL_PATCH_TEXT_ONLY"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-239",
+      "gameCode": "AFE226",
+      "group": "retail_patch4_weapons_and_enemy_variants",
+      "gameEdition": "Fireteam Elite 2 retail Patch 4 dated 2026-11-24; publisher notes, NO gameplay video for this patch reviewed",
+      "name": "N79 EVA Laser II heat charge",
+      "kind": "patch_added_weapon",
+      "parentName": "N79 EVA Laser II",
+      "detail": "Heat-system sidearm, charged incendiary burst; not original FTE N79 mesh",
+      "sourceIds": [
+        "AFE2_PATCH4",
+        "AFE2_RETAIL"
+      ],
+      "videoAnchor": null,
+      "anchorConfidence": "developer_patch_text_only",
+      "documentarySupport": [
+        "AFE2_RETAIL"
+      ],
+      "evidenceTier": "publisher_patch_official_text_only_NO_footage",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "weapon_body",
+        "held_pose",
+        "muzzle_fx",
+        "projectile",
+        "impact_fx",
+        "reload"
+      ],
+      "specificCheck": "Texts from official Patch4; no item footage verified; 2026 retail distinct 2021 originals and May prelaunch preview. Pending full-gameplay 2026 patch build comparison.",
+      "continuityFlags": [
+        "OFFICIAL_PATCH_TEXT_ONLY"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-240",
+      "gameCode": "AFE226",
+      "group": "retail_patch4_weapons_and_enemy_variants",
+      "gameEdition": "Fireteam Elite 2 retail Patch 4 dated 2026-11-24; publisher notes, NO gameplay video for this patch reviewed",
+      "name": "Thunderbolt Mk.3 high-recoil autocannon",
+      "kind": "patch_added_weapon",
+      "parentName": "Thunderbolt Mk.3",
+      "detail": "Larger explosive impacts, crouch/semi-auto recoil changes; distinct Mk.2 original",
+      "sourceIds": [
+        "AFE2_PATCH4",
+        "AFE2_RETAIL"
+      ],
+      "videoAnchor": null,
+      "anchorConfidence": "developer_patch_text_only",
+      "documentarySupport": [
+        "AFE2_RETAIL"
+      ],
+      "evidenceTier": "publisher_patch_official_text_only_NO_footage",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "weapon_body",
+        "held_pose",
+        "muzzle_fx",
+        "projectile",
+        "impact_fx",
+        "reload"
+      ],
+      "specificCheck": "Texts from official Patch4; no item footage verified; 2026 retail distinct 2021 originals and May prelaunch preview. Pending full-gameplay 2026 patch build comparison.",
+      "continuityFlags": [
+        "OFFICIAL_PATCH_TEXT_ONLY"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-241",
+      "gameCode": "AFE226",
+      "group": "retail_patch4_weapons_and_enemy_variants",
+      "gameEdition": "Fireteam Elite 2 retail Patch 4 dated 2026-11-24; publisher notes, NO gameplay video for this patch reviewed",
+      "name": "CMP-1 Compass Cryo Disperser",
+      "kind": "patch_added_weapon",
+      "parentName": "CMP-1",
+      "detail": "Cryo slow damage-over-time spray, primary 2026 new gun",
+      "sourceIds": [
+        "AFE2_PATCH4",
+        "AFE2_RETAIL"
+      ],
+      "videoAnchor": null,
+      "anchorConfidence": "developer_patch_text_only",
+      "documentarySupport": [
+        "AFE2_RETAIL"
+      ],
+      "evidenceTier": "publisher_patch_official_text_only_NO_footage",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "weapon_body",
+        "held_pose",
+        "muzzle_fx",
+        "projectile",
+        "impact_fx",
+        "reload"
+      ],
+      "specificCheck": "Texts from official Patch4; no item footage verified; 2026 retail distinct 2021 originals and May prelaunch preview. Pending full-gameplay 2026 patch build comparison.",
+      "continuityFlags": [
+        "OFFICIAL_PATCH_TEXT_ONLY"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-242",
+      "gameCode": "AFE226",
+      "group": "retail_patch4_weapons_and_enemy_variants",
+      "gameEdition": "Fireteam Elite 2 retail Patch 4 dated 2026-11-24; publisher notes, NO gameplay video for this patch reviewed",
+      "name": "M240A2 Incinerator Unit",
+      "kind": "patch_added_weapon",
+      "parentName": "M240A2",
+      "detail": "Longer range, bigger mag, narrower flame cone than Type99; distinct film M240",
+      "sourceIds": [
+        "AFE2_PATCH4",
+        "AFE2_RETAIL"
+      ],
+      "videoAnchor": null,
+      "anchorConfidence": "developer_patch_text_only",
+      "documentarySupport": [
+        "AFE2_RETAIL"
+      ],
+      "evidenceTier": "publisher_patch_official_text_only_NO_footage",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "weapon_body",
+        "held_pose",
+        "muzzle_fx",
+        "projectile",
+        "impact_fx",
+        "reload"
+      ],
+      "specificCheck": "Texts from official Patch4; no item footage verified; 2026 retail distinct 2021 originals and May prelaunch preview. Pending full-gameplay 2026 patch build comparison.",
+      "continuityFlags": [
+        "OFFICIAL_PATCH_TEXT_ONLY"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-243",
+      "gameCode": "AFE226",
+      "group": "retail_patch4_weapons_and_enemy_variants",
+      "gameEdition": "Fireteam Elite 2 retail Patch 4 dated 2026-11-24; publisher notes, NO gameplay video for this patch reviewed",
+      "name": "Warden spit DOT",
+      "kind": "xeno_projectile_variant",
+      "parentName": "Warden",
+      "detail": "Projectile acid DOT adjusted in patch, named enemy class",
+      "sourceIds": [
+        "AFE2_PATCH4",
+        "AFE2_RETAIL"
+      ],
+      "videoAnchor": null,
+      "anchorConfidence": "developer_patch_text_only",
+      "documentarySupport": [
+        "AFE2_RETAIL"
+      ],
+      "evidenceTier": "publisher_patch_official_text_only_NO_footage",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "windup",
+        "active",
+        "moving_part",
+        "impact_fx",
+        "cooldown"
+      ],
+      "specificCheck": "Texts from official Patch4; no item footage verified; 2026 retail distinct 2021 originals and May prelaunch preview. Pending full-gameplay 2026 patch build comparison.",
+      "continuityFlags": [
+        "OFFICIAL_PATCH_TEXT_ONLY",
+        "CASTE_VS_SPECIAL_ENEMY_TO_CONFIRM"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-244",
+      "gameCode": "AFE226",
+      "group": "retail_patch4_weapons_and_enemy_variants",
+      "gameEdition": "Fireteam Elite 2 retail Patch 4 dated 2026-11-24; publisher notes, NO gameplay video for this patch reviewed",
+      "name": "Gasbag death spores",
+      "kind": "enemy_death_state",
+      "parentName": "Gasbag",
+      "detail": "Spore clouds remain until removed on client death; separate plume FX",
+      "sourceIds": [
+        "AFE2_PATCH4",
+        "AFE2_RETAIL"
+      ],
+      "videoAnchor": null,
+      "anchorConfidence": "developer_patch_text_only",
+      "documentarySupport": [
+        "AFE2_RETAIL"
+      ],
+      "evidenceTier": "publisher_patch_official_text_only_NO_footage",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "windup",
+        "active",
+        "moving_part",
+        "impact_fx",
+        "cooldown"
+      ],
+      "specificCheck": "Texts from official Patch4; no item footage verified; 2026 retail distinct 2021 originals and May prelaunch preview. Pending full-gameplay 2026 patch build comparison.",
+      "continuityFlags": [
+        "OFFICIAL_PATCH_TEXT_ONLY",
+        "CASTE_VS_SPECIAL_ENEMY_TO_CONFIRM"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-245",
+      "gameCode": "AFE226",
+      "group": "retail_patch4_weapons_and_enemy_variants",
+      "gameEdition": "Fireteam Elite 2 retail Patch 4 dated 2026-11-24; publisher notes, NO gameplay video for this patch reviewed",
+      "name": "Engineer Husk weakpoint headshot",
+      "kind": "hybrid_enemy_state",
+      "parentName": "Engineer Husk",
+      "detail": "Headshot registration fixed; classify as hybrid/experiment not automatically Xeno caste",
+      "sourceIds": [
+        "AFE2_PATCH4",
+        "AFE2_RETAIL"
+      ],
+      "videoAnchor": null,
+      "anchorConfidence": "developer_patch_text_only",
+      "documentarySupport": [
+        "AFE2_RETAIL"
+      ],
+      "evidenceTier": "publisher_patch_official_text_only_NO_footage",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "limbs",
+        "telegraph",
+        "phase_fx",
+        "damage_fx",
+        "death"
+      ],
+      "specificCheck": "Texts from official Patch4; no item footage verified; 2026 retail distinct 2021 originals and May prelaunch preview. Pending full-gameplay 2026 patch build comparison.",
+      "continuityFlags": [
+        "OFFICIAL_PATCH_TEXT_ONLY",
+        "NOT_AUTOMATIC_XENO_CASTE"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-246",
+      "gameCode": "AFE226",
+      "group": "retail_patch4_weapons_and_enemy_variants",
+      "gameEdition": "Fireteam Elite 2 retail Patch 4 dated 2026-11-24; publisher notes, NO gameplay video for this patch reviewed",
+      "name": "Bulwark block reaction",
+      "kind": "enemy_defensive_state",
+      "parentName": "Bulwark",
+      "detail": "Blocking stance and interrupt reaction; exact faction check",
+      "sourceIds": [
+        "AFE2_PATCH4",
+        "AFE2_RETAIL"
+      ],
+      "videoAnchor": null,
+      "anchorConfidence": "developer_patch_text_only",
+      "documentarySupport": [
+        "AFE2_RETAIL"
+      ],
+      "evidenceTier": "publisher_patch_official_text_only_NO_footage",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "limbs",
+        "telegraph",
+        "phase_fx",
+        "damage_fx",
+        "death"
+      ],
+      "specificCheck": "Texts from official Patch4; no item footage verified; 2026 retail distinct 2021 originals and May prelaunch preview. Pending full-gameplay 2026 patch build comparison.",
+      "continuityFlags": [
+        "OFFICIAL_PATCH_TEXT_ONLY",
+        "FACTION_PENDING"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-247",
+      "gameCode": "AFE226",
+      "group": "retail_patch4_weapons_and_enemy_variants",
+      "gameEdition": "Fireteam Elite 2 retail Patch 4 dated 2026-11-24; publisher notes, NO gameplay video for this patch reviewed",
+      "name": "Igniter headbutt",
+      "kind": "enemy_attack",
+      "parentName": "Igniter",
+      "detail": "Headbutt dedicated windup and impact; exact faction check",
+      "sourceIds": [
+        "AFE2_PATCH4",
+        "AFE2_RETAIL"
+      ],
+      "videoAnchor": null,
+      "anchorConfidence": "developer_patch_text_only",
+      "documentarySupport": [
+        "AFE2_RETAIL"
+      ],
+      "evidenceTier": "publisher_patch_official_text_only_NO_footage",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "windup",
+        "active",
+        "moving_part",
+        "impact_fx",
+        "cooldown"
+      ],
+      "specificCheck": "Texts from official Patch4; no item footage verified; 2026 retail distinct 2021 originals and May prelaunch preview. Pending full-gameplay 2026 patch build comparison.",
+      "continuityFlags": [
+        "OFFICIAL_PATCH_TEXT_ONLY",
+        "FACTION_PENDING"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-248",
+      "gameCode": "AFE226",
+      "group": "retail_patch4_weapons_and_enemy_variants",
+      "gameEdition": "Fireteam Elite 2 retail Patch 4 dated 2026-11-24; publisher notes, NO gameplay video for this patch reviewed",
+      "name": "Bombadier headbutt",
+      "kind": "enemy_attack",
+      "parentName": "Bombadier",
+      "detail": "Named patch spelling; headbutt impact needs comparison",
+      "sourceIds": [
+        "AFE2_PATCH4",
+        "AFE2_RETAIL"
+      ],
+      "videoAnchor": null,
+      "anchorConfidence": "developer_patch_text_only",
+      "documentarySupport": [
+        "AFE2_RETAIL"
+      ],
+      "evidenceTier": "publisher_patch_official_text_only_NO_footage",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "windup",
+        "active",
+        "moving_part",
+        "impact_fx",
+        "cooldown"
+      ],
+      "specificCheck": "Texts from official Patch4; no item footage verified; 2026 retail distinct 2021 originals and May prelaunch preview. Pending full-gameplay 2026 patch build comparison.",
+      "continuityFlags": [
+        "OFFICIAL_PATCH_TEXT_ONLY",
+        "FACTION_PENDING"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-249",
+      "gameCode": "AFE226",
+      "group": "retail_patch4_weapons_and_enemy_variants",
+      "gameEdition": "Fireteam Elite 2 retail Patch 4 dated 2026-11-24; publisher notes, NO gameplay video for this patch reviewed",
+      "name": "Enforcer leg death",
+      "kind": "enemy_death_state",
+      "parentName": "Enforcer",
+      "detail": "Leg UV death animation fixed, not an independent caste",
+      "sourceIds": [
+        "AFE2_PATCH4",
+        "AFE2_RETAIL"
+      ],
+      "videoAnchor": null,
+      "anchorConfidence": "developer_patch_text_only",
+      "documentarySupport": [
+        "AFE2_RETAIL"
+      ],
+      "evidenceTier": "publisher_patch_official_text_only_NO_footage",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "head_or_crest",
+        "body",
+        "limbs",
+        "tail",
+        "attack",
+        "death"
+      ],
+      "specificCheck": "Texts from official Patch4; no item footage verified; 2026 retail distinct 2021 originals and May prelaunch preview. Pending full-gameplay 2026 patch build comparison.",
+      "continuityFlags": [
+        "OFFICIAL_PATCH_TEXT_ONLY",
+        "FACTION_PENDING"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-250",
+      "gameCode": "AFE226",
+      "group": "retail_patch4_weapons_and_enemy_variants",
+      "gameEdition": "Fireteam Elite 2 retail Patch 4 dated 2026-11-24; publisher notes, NO gameplay video for this patch reviewed",
+      "name": "Containment stun baton",
+      "kind": "enemy_weapon",
+      "parentName": "Containment",
+      "detail": "Stun baton VFX removed on enemy death, likely nonxeno gear",
+      "sourceIds": [
+        "AFE2_PATCH4",
+        "AFE2_RETAIL"
+      ],
+      "videoAnchor": null,
+      "anchorConfidence": "developer_patch_text_only",
+      "documentarySupport": [
+        "AFE2_RETAIL"
+      ],
+      "evidenceTier": "publisher_patch_official_text_only_NO_footage",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "weapon_body",
+        "held_pose",
+        "muzzle_fx",
+        "projectile",
+        "impact_fx",
+        "reload"
+      ],
+      "specificCheck": "Texts from official Patch4; no item footage verified; 2026 retail distinct 2021 originals and May prelaunch preview. Pending full-gameplay 2026 patch build comparison.",
+      "continuityFlags": [
+        "OFFICIAL_PATCH_TEXT_ONLY",
+        "FACTION_PENDING"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-251",
+      "gameCode": "AFE226",
+      "group": "retail_patch4_weapons_and_enemy_variants",
+      "gameEdition": "Fireteam Elite 2 retail Patch 4 dated 2026-11-24; publisher notes, NO gameplay video for this patch reviewed",
+      "name": "Enemy turret targeting laser",
+      "kind": "synthetic_weapon",
+      "parentName": "Turret",
+      "detail": "Weapon tracks target and projectile; machine enemy not xeno caste",
+      "sourceIds": [
+        "AFE2_PATCH4",
+        "AFE2_RETAIL"
+      ],
+      "videoAnchor": null,
+      "anchorConfidence": "developer_patch_text_only",
+      "documentarySupport": [
+        "AFE2_RETAIL"
+      ],
+      "evidenceTier": "publisher_patch_official_text_only_NO_footage",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "placed",
+        "armed",
+        "trigger",
+        "destroyed"
+      ],
+      "specificCheck": "Texts from official Patch4; no item footage verified; 2026 retail distinct 2021 originals and May prelaunch preview. Pending full-gameplay 2026 patch build comparison.",
+      "continuityFlags": [
+        "OFFICIAL_PATCH_TEXT_ONLY"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-252",
+      "gameCode": "AFE226",
+      "group": "retail_patch4_weapons_and_enemy_variants",
+      "gameEdition": "Fireteam Elite 2 retail Patch 4 dated 2026-11-24; publisher notes, NO gameplay video for this patch reviewed",
+      "name": "Cryo and EMP mine pickups",
+      "kind": "deployable_weapon",
+      "parentName": "Cryo/EMP Mines",
+      "detail": "Now armory/hidden cache reward; primary and mine states separate",
+      "sourceIds": [
+        "AFE2_PATCH4",
+        "AFE2_RETAIL"
+      ],
+      "videoAnchor": null,
+      "anchorConfidence": "developer_patch_text_only",
+      "documentarySupport": [
+        "AFE2_RETAIL"
+      ],
+      "evidenceTier": "publisher_patch_official_text_only_NO_footage",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "placed",
+        "armed",
+        "trigger",
+        "destroyed"
+      ],
+      "specificCheck": "Texts from official Patch4; no item footage verified; 2026 retail distinct 2021 originals and May prelaunch preview. Pending full-gameplay 2026 patch build comparison.",
+      "continuityFlags": [
+        "OFFICIAL_PATCH_TEXT_ONLY"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-253",
+      "gameCode": "AFE226",
+      "group": "retail_patch4_weapons_and_enemy_variants",
+      "gameEdition": "Fireteam Elite 2 retail Patch 4 dated 2026-11-24; publisher notes, NO gameplay video for this patch reviewed",
+      "name": "Incendiary Electro-shock Piercing rounds",
+      "kind": "ammo_type",
+      "parentName": "Ammunition",
+      "detail": "Different ammo VFX and damage types, not different gun model",
+      "sourceIds": [
+        "AFE2_PATCH4",
+        "AFE2_RETAIL"
+      ],
+      "videoAnchor": null,
+      "anchorConfidence": "developer_patch_text_only",
+      "documentarySupport": [
+        "AFE2_RETAIL"
+      ],
+      "evidenceTier": "publisher_patch_official_text_only_NO_footage",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "weapon_body",
+        "held_pose",
+        "muzzle_fx",
+        "projectile",
+        "impact_fx",
+        "reload"
+      ],
+      "specificCheck": "Texts from official Patch4; no item footage verified; 2026 retail distinct 2021 originals and May prelaunch preview. Pending full-gameplay 2026 patch build comparison.",
+      "continuityFlags": [
+        "OFFICIAL_PATCH_TEXT_ONLY"
       ],
       "spriteApproved": false,
       "productionReady": false,
@@ -11198,14 +12793,15 @@
     "baseCatalogsPreserved": true,
     "recordMeaning": "Unresolved gameplay detail or asset production obligation, NOT new canon caste by default.",
     "allCountClaim": "Records are targeted production gaps/behaviors/versions, not unique newly discovered official species or an exhaustive visual audit of every game.",
-    "manualQuarantinedCandidates": [
-      "AVP99_MANUAL"
-    ],
+    "manualQuarantinedCandidates": [],
     "correctionsV77": [
       "EXT_CYSTIC_STILL no longer cross-referenced to 15 unrelated Extinction rows",
       "KON_SHOT no longer cross-referenced to 16 unrelated Konami rows",
-      "2013 AVP Evolution flagged NO_VIDEO_CAPTURE_FOUND rather than falsely claiming viewed gameplay"
-    ]
+      "2013 AVP Evolution flagged NO_VIDEO_CAPTURE_FOUND rather than falsely claiming viewed gameplay",
+      "AVP Evolution 2013 preview records remain text-only; separate 2015 iOS 3.0 gameplay identified",
+      "Fireteam Elite 2 2026 Patch4 enemy names and five new guns are publisher-text-only; no video of patch was inspected"
+    ],
+    "totalScope": "253 candidate gameplay/patch obligations (including uninspected videos and text only records), not unique official castes."
   },
   "explicitExclusions": [
     {
