@@ -131,10 +131,24 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
   const s={grid,p,seed:seed>>>0,rng:(seed>>>0)||1,tick:0,nextId:1,enemies:[],bullets:[],drops:[],acid:[],state:"run",paused:false,offers:[],kills:0,bossSpawned:false,bossDefeated:false,exit:center(57,20),nextSpawn:60,events:[],shot:0,sentries:[],deployReady:0,chests:[],evolved:false,terminal:{...center(31,10),activated:false},doors:Object.fromEntries(DOOR_DEFS.map(d=>[d.id,true])),weaponId,specialization:0,enemyShots:[],effects:[],supportWeapons:[],extraPassives:{},zones:[],mines:[],strikes:[],radarUntil:0,radarRange:0,eliteMilestones:[],missionId,cacheTerminals:CACHE_DEFS.map(c=>({...c,claimed:false})),alarmUntil:0};
   rebuildNav(s);return s;
 }
-const stats={warrior:{hp:34,r:10,speed:70,damage:8,xp:3},hugger:{hp:10,r:6,speed:118,damage:4,xp:2},egg:{hp:18,r:12,speed:0,damage:0,xp:2},spitter:{hp:28,r:10,speed:55,damage:5,xp:4},security_synth:{hp:50,r:11,speed:45,damage:7,xp:5},elite:{hp:220,r:17,speed:55,damage:16,xp:15}};
+const stats={warrior:{hp:34,r:10,speed:70,damage:8,xp:3},hugger:{hp:10,r:6,speed:118,damage:4,xp:2},egg:{hp:18,r:12,speed:0,damage:0,xp:2},spitter:{hp:28,r:10,speed:55,damage:5,xp:4},security_synth:{hp:50,r:11,speed:45,damage:7,xp:5},ori_hatchling_cluster:{hp:9,r:5,speed:105,damage:3,xp:1},ori_pressure_hunter:{hp:45,r:11,speed:65,damage:12,xp:5},ori_hive_sentinel:{hp:80,r:14,speed:42,damage:10,xp:8},elite:{hp:220,r:17,speed:55,damage:16,xp:15}};
 export function addEnemy(s,type,x,y){
   if(!Object.hasOwn(stats,type)||!fits(s.grid,x,y,stats[type].r)||s.enemies.length>=ENEMY_CAP)return null;
-  const e={...stats[type],id:s.nextId++,type,x,y,nextHit:0,hatch:0,...(["spitter","security_synth"].includes(type)?{windup:0,spitReady:0,aimAngle:0}:{})};s.enemies.push(e);return e;
+  const e={...stats[type],id:s.nextId++,type,x,y,nextHit:0,hatch:0,...(["spitter","security_synth"].includes(type)?{windup:0,spitReady:0,aimAngle:0}:{}),
+    ...(type==="ori_pressure_hunter"?{chargeWindup:0,chargeTicks:0,chargeAngle:0,chargeReady:0,staggerUntil:0}:{}),
+    ...(type==="ori_hatchling_cluster"?{groupId:0}:{})};
+  if(type==="ori_hatchling_cluster")e.groupId=e.id;
+  s.enemies.push(e);return e;
+}
+// A cluster is a group of individually collidable juveniles, NOT a single new caste.
+export function addHatchlingCluster(s,x,y){
+  const offsets=[[-17,0],[17,0],[0,17]];
+  if(s.enemies.length+offsets.length>ENEMY_CAP||
+     !offsets.every(([dx,dy])=>fits(s.grid,x+dx,y+dy,stats.ori_hatchling_cluster.r)))return [];
+  const members=offsets.map(([dx,dy])=>addEnemy(s,"ori_hatchling_cluster",x+dx,y+dy));
+  if(members.some(e=>!e))throw new Error("Cluster transaction broken");
+  for(const member of members)member.groupId=members[0].id;
+  return members;
 }
 function event(s,text){s.events.push({tick:s.tick,text});if(s.events.length>8)s.events.shift();}
 function spawn(s,type,extra={}){
@@ -142,6 +156,7 @@ function spawn(s,type,extra={}){
   const safe=candidates.filter(v=>dist(v,s.p)>330&&fits(s.grid,v.x,v.y,stats[type].r)&&(type==="elite"?s.navLarge:s.nav)[cell(v.x,v.y)]>=0);
   if(!safe.length)return false;
   const v=safe[Math.floor(random(s)*safe.length)];
+  if(type==="ori_hatchling_cluster")return addHatchlingCluster(s,v.x,v.y).length===3;
   const e=addEnemy(s,type,v.x,v.y);if(!e)return false;Object.assign(e,extra);return true;
 }
 export const needed=p=>8+6*(p.level-1)+Math.max(0,p.level-3)*4;
@@ -284,7 +299,13 @@ export function step(s,input={}){
   if(s.tick>=s.nextSpawn){
     const alarm=s.tick<s.alarmUntil;
     const roll=random(s);
-    const type=alarm&&roll<.45?"hugger":seconds>110&&roll<.09?"security_synth":seconds>90&&roll<.20?"spitter":seconds>60&&roll<.36?"hugger":seconds>20&&roll<.45?"egg":"warrior";
+    const hasEgg=s.enemies.some(e=>e.type==="egg"&&!e.dead);
+    const type=alarm&&roll<.18?"ori_pressure_hunter":alarm&&roll<.45?"hugger":
+      seconds>80&&hasEgg&&roll<.08?"ori_hive_sentinel":
+      seconds>110&&roll<.09?"security_synth":
+      seconds>90&&roll<.20?"spitter":
+      seconds>65&&roll<.28?"ori_hatchling_cluster":
+      seconds>60&&roll<.36?"hugger":seconds>20&&roll<.45?"egg":"warrior";
     if(s.enemies.length<ENEMY_CAP-1)spawn(s,type);
     const interval=Math.max(22,100-Math.floor(seconds/4));
     s.nextSpawn=s.tick+(alarm?Math.max(14,Math.floor(interval*.65)):interval);
@@ -310,12 +331,40 @@ export function step(s,input={}){
     const d=dist(e,p);
     if(e.type==="egg"){if(d<100&&clearLine(s.grid,e,p)){e.hatch++;if(e.hatch>=75){const h=addEnemy(s,"hugger",e.x,e.y);if(h){e.dead=true;event(s,"Œuf ouvert.");}}}continue;}
     if((e.stunUntil??0)>s.tick)continue;
+    if(e.type==="ori_pressure_hunter"){
+      // A fixed-vector charge ONLY begins during a real salvage alarm.
+      if(e.staggerUntil>s.tick)continue;
+      if(e.chargeTicks>0){
+        e.chargeTicks--;
+        const ox=e.x,oy=e.y,amount=255/TICK;
+        move(s.grid,e,Math.cos(e.chargeAngle)*amount,Math.sin(e.chargeAngle)*amount);
+        if(Math.hypot(e.x-ox,e.y-oy)<amount*.3){e.chargeTicks=0;e.staggerUntil=s.tick+45;}
+        if(dist(e,p)<e.r+p.r+3&&s.tick>=e.nextHit&&clearLine(s.grid,e,p)){
+          damage(s,Math.max(1,e.damage-p.armor));e.nextHit=s.tick+50;e.chargeTicks=0;e.staggerUntil=s.tick+45;
+        }
+        continue;
+      }
+      if(e.chargeWindup>0){if(--e.chargeWindup===0)e.chargeTicks=28;continue;}
+      if(s.tick<s.alarmUntil&&d>80&&d<340&&s.tick>=e.chargeReady&&clearLine(s.grid,e,p)){
+        e.chargeAngle=Math.atan2(p.y-e.y,p.x-e.x);e.chargeWindup=30;e.chargeReady=s.tick+180;
+        continue;
+      }
+    }
     if(e.type==="spitter"||e.type==="security_synth"){
       if(e.windup>0){e.windup--;if(e.windup===0&&clearLine(s.grid,e,p)){const kinetic=e.type==="security_synth",speed=kinetic?270:210;s.enemyShots.push({x:e.x,y:e.y,vx:Math.cos(e.aimAngle)*speed,vy:Math.sin(e.aimAngle)*speed,life:100,damage:kinetic?7:9,...(kinetic?{kind:"kinetic"}:{})});e.spitReady=s.tick+150;}continue;}
       if(d<300&&d>65&&clearLine(s.grid,e,p)){if(s.tick>=e.spitReady){e.windup=36;e.aimAngle=Math.atan2(p.y-e.y,p.x-e.x);}continue;}
     }
     let dest=p;
-    if(!pathClear(s.grid,e,p,e.r)){
+    // This original sentinel protects a live egg while the Marine remains outside its defensive range.
+    if(e.type==="ori_hive_sentinel"){
+      const eggs=s.enemies.filter(x=>x.type==="egg"&&!x.dead);
+      if(eggs.length){
+        eggs.sort((a,b)=>dist(e,a)-dist(e,b));
+        const egg=eggs[0];
+        if(dist(e,egg)>46&&dist(p,egg)>100&&pathClear(s.grid,e,egg,e.r))dest=egg;
+      }
+    }
+    if(!pathClear(s.grid,e,dest,e.r)){
       const i=cell(e.x,e.y),nav=e.r>16?s.navLarge:s.nav;
       const here=center(i%COLS,Math.floor(i/COLS));
       const valid=adjacent(i).filter(n=>n>=0&&nav[n]>=0&&(nav[i]<0||nav[n]<nav[i]));
