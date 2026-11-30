@@ -185,6 +185,21 @@ jobs:
             /tmp/castes-weapons-coverage-v75-summary.json
             /tmp/castes-weapons-coverage-v75.csv
             /tmp/castes-weapons-coverage-v75.json
+      - name: Validate v0.76 game-specific castes, weapons and collectible boundaries
+        run: |
+          python3 scripts/export_underreferenced_v76.py --validate
+          python3 scripts/export_underreferenced_v76.py --summary > /tmp/underreferenced-v76-summary.json
+          python3 scripts/export_underreferenced_v76.py --csv > /tmp/underreferenced-v76.csv
+          python3 scripts/export_underreferenced_v76.py > /tmp/underreferenced-v76.json
+          python3 -c 'import json; d=json.load(open("/tmp/underreferenced-v76.json")); assert d["summary"]["dossiers"] == 65 and d["summary"]["approvedSprites"] == 0'
+      - name: Upload v0.76 media-bound caste and armory workorders
+        uses: actions/upload-artifact@v4
+        with:
+          name: underreferenced-castes-weapons-v76
+          path: |
+            /tmp/underreferenced-v76-summary.json
+            /tmp/underreferenced-v76.json
+            /tmp/underreferenced-v76.csv
       - name: Setup Node for isolated simulation spike
         uses: actions/setup-node@v4
         with:
