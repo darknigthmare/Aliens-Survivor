@@ -54,6 +54,18 @@ def validate():
     assert dby["The Matriarch"]["identityKind"]=="NAMED_QUEEN_BOSS_AVP2010"
     assert all(v is True for v in d["guards"].values())
     assert all(d["summary"][key]==0 for key in ("newGameSprites","approvedViews","gameplayImplemented","confirmedNewOfficialXenoCastes"))
+    mismatched_path=ROOT/"data/franchise/references/avp2-image-title-collision-v98.json"
+    mismatch_raw=mismatched_path.read_bytes()
+    assert blob(mismatch_raw)=="32741b152f4f31372937c28f70c162f0985607e8", "alien_base visual quarantine mirror drift"
+    mismatch=json.loads(mismatch_raw)
+    assert mismatch["version"]=="v0.98" and len(mismatch["records"])==1
+    bad=mismatch["records"][0]
+    assert bad["mediaExpected"]["year"]==2001
+    assert bad["mismatchedCandidate"]["actualYear"]==2007
+    assert bad["mismatchedCandidate"]["actualMedia"]=="Aliens vs. Predator: Requiem"
+    assert bad["conclusion"]=="REJECTED_AS_2001_GAME_VISUAL"
+    assert not bad["currentImageIdentityCertified"] and not bad["visual1to1Certified"]
+    assert not bad["licensedImageImported"] and mismatch["imagesCopied"]==0 and mismatch["gameSpriteApprovals"]==0
     return {"ok":True,"version":"v0.98","P2Leads":128,"focused":21,"bookTocMatches":11,"categoryOnly":96,"vehiclesCorrected":2,"approvedSprites":0,"GitBlob":SHA}
 
 if __name__=="__main__":
