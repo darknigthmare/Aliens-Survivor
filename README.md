@@ -139,3 +139,7 @@ Tous les éléments de contenu de la bible sont **PLANIFIÉS**, sauf preuve expl
 ## v0.70 — Intégration du jeu sorti en 2026 et nouvelles références jeux
 
 [Chapitre 100](docs/bible/100_GAMES_UPDATED_2026_AFE2.md) : 83 dossiers complémentaires et 26 sources, dont **Aliens: Fireteam Elite 2 sorti le 25 août 2026**, ses ennemis, DLC et cinq nouvelles armes du Patch 4 (24 novembre 2026). [Registre v0.70](data/franchise/references/games-release-assets-v70.json), outils d'export CI ; correctif documentaire 2B1 Vajra et statut Switch 2 reporté en 2027. Aucun sprite final ni certification visuelle 1:1 présumé.
+
+## v0.71 — Rogue Evolved, Infestation DS, Colonial Marines MP
+
+[Chapitre 101](docs/bible/101_ROGUE_INFESTATION_ACM_AUDIT.md) : **87 fiches** de preuves documentaires sur cinq jeux/éditions, **28 sources**, **14 repères vidéo à inspecter**, et six corrections de nomenclature/continuité. Le [registre v0.71](data/franchise/references/games-specific-audit-v71.json) sépare Rogue Incursion VR (2024) d'Evolved Edition (2025), décrit les cinq boss de Infestation et précise les cosmétiques Alien: Colonial Marines. Export de tâches JSON/CSV en CI. Aucun sprite ni angle 1:1 certifié.

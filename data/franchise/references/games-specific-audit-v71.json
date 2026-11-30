@@ -1,0 +1,3803 @@
+{
+  "schema_version": 1,
+  "version": "v0.71",
+  "asOf": "2026-11-30",
+  "scope": "Targeted game asset identity and source evidence. 2025 Evolved Edition, 2011 DS bosses, 2013 ACM MP cosmetics, Dark Descent artist/game match, Primal Hunt.",
+  "sources": {
+    "rogue_official": {
+      "url": "https://alienrogueincursion.com/evolved/",
+      "role": "creator_official_character_and_edition_page",
+      "prec": "named_item_text_and_images"
+    },
+    "rogue_store": {
+      "url": "https://store.steampowered.com/app/3655390/Alien_Rogue_Incursion_Evolved_Edition/",
+      "role": "official_store_release_and_editions",
+      "prec": "edition_text"
+    },
+    "rogue_dev": {
+      "url": "https://www.avpgalaxy.net/website/interviews/survios/",
+      "role": "firsthand_developer_interview",
+      "prec": "named_weapon_statement"
+    },
+    "rogue_anim": {
+      "url": "https://www.youtube.com/watch?v=18I_NoeSx94",
+      "role": "third_party_gameplay_equipment_video",
+      "prec": "timestamp_from_description_not_inspected"
+    },
+    "rogue_news": {
+      "url": "https://www.avpgalaxy.net/2025/07/26/new-alien-rogue-incursion-evolved-edition-gameplay-reveal-trailer/",
+      "role": "release_comparison",
+      "prec": "edition_description"
+    },
+    "inf_nintendo": {
+      "url": "https://www.nintendo.com/fr-fr/Jeux/Nintendo-DS/Aliens-Infestation-270000.html",
+      "role": "publisher_game_and_20_marine_description",
+      "prec": "game_text_and_publicity"
+    },
+    "inf_review": {
+      "url": "https://www.avpgalaxy.net/games/aliens-infestation/review/",
+      "role": "gameplay_review_specific_bosses_weapons",
+      "prec": "named_encounters"
+    },
+    "inf_video": {
+      "url": "https://www.youtube.com/watch?v=deZMyVTMW6M",
+      "role": "full_gameplay_with_chapters",
+      "prec": "timestamp_from_video_description_not_frame_inspected"
+    },
+    "inf_wiki": {
+      "url": "https://weyland.fandom.com/wiki/Aliens%3A_Infestation",
+      "role": "community_walkthrough",
+      "prec": "named_boss_and_weapon_list"
+    },
+    "inf_screens": {
+      "url": "https://www.mobygames.com/game/53230/aliens-infestation/screenshots/",
+      "role": "platform_specific_screenshot_gallery",
+      "prec": "game_screenshots_album"
+    },
+    "inf_reviewpic": {
+      "url": "https://www.gamesradar.com/aliens-infestation-review/",
+      "role": "review_screen_and_hud",
+      "prec": "screenshot_shows_queen_and_loader"
+    },
+    "inf_promo": {
+      "url": "https://www.nintendolife.com/news/2011/07/sega_finally_makes_aliens_infestation_official",
+      "role": "publisher_statement_reprint",
+      "prec": "game_announcement"
+    },
+    "acm_challenges": {
+      "url": "https://www.avpgalaxy.net/games/aliens-colonial-marines-sega/challenges/",
+      "role": "specific_game_challenge_unlock_guide",
+      "prec": "exact_skin_or_ability_and_unlock"
+    },
+    "acm_tactical": {
+      "url": "https://www.youtube.com/watch?v=NUjbIaymHPE",
+      "role": "official_sega_multiplayer_trailer",
+      "prec": "three_classes_not_named_skin_images"
+    },
+    "acm_dev": {
+      "url": "https://blog.playstation.com/2012/05/09/aliens-colonial-marines-your-multiplayer-questions-answered/",
+      "role": "publisher_developer_QA",
+      "prec": "gameplay_feature"
+    },
+    "acm_builds": {
+      "url": "https://www.avpgalaxy.net/forum/index.php?topic=68845.0",
+      "role": "community_prerelease_build_reconstruction",
+      "prec": "may_2011_menu_claim_not_retail_confirmed"
+    },
+    "acm_achievements": {
+      "url": "https://www.trueachievements.com/game/Aliens-Colonial-Marines/walkthrough/3",
+      "role": "independent_achievement_guide",
+      "prec": "appearance_slots_and_class_customization"
+    },
+    "acm_history": {
+      "url": "https://www.avpgalaxy.net/games/aliens-colonial-marines-sega/",
+      "role": "game_release_and_removed_features_summary",
+      "prec": "version_scope"
+    },
+    "dark_art": {
+      "url": "https://tomycurti.artstation.com/",
+      "role": "credited_game_model_artist_index",
+      "prec": "named_model_thumbnails_not_retail"
+    },
+    "dark_queen": {
+      "url": "https://tomycurti.artstation.com/projects/49rKL1",
+      "role": "artist_specific_queen_model",
+      "prec": "production_render_not_gameplay"
+    },
+    "dark_drone": {
+      "url": "https://tomycurti.artstation.com/projects/aoqlJ0",
+      "role": "artist_specific_drone_model",
+      "prec": "artist_render_not_gameplay"
+    },
+    "dark_titan": {
+      "url": "https://www.artstation.com/artwork/BXPZEz",
+      "role": "artist_specific_titan_model",
+      "prec": "artist_render_not_gameplay"
+    },
+    "dark_concepts": {
+      "url": "https://sergeykritskiy.artstation.com/projects/8bPm2n",
+      "role": "credited_concept_artist",
+      "prec": "concept_studies_not_retail"
+    },
+    "dark_enemies": {
+      "url": "https://strategywiki.org/wiki/Aliens%3A_Dark_Descent/Enemies",
+      "role": "game_specific_enemy_guide",
+      "prec": "named_enemy"
+    },
+    "dark_store": {
+      "url": "https://store.steampowered.com/app/1150440/Aliens_Dark_Descent/",
+      "role": "publisher_release_listing",
+      "prec": "game_only"
+    },
+    "primal_screens": {
+      "url": "https://www.mobygames.com/game/8449/aliens-versus-predator-2-primal-hunt/screenshots/",
+      "role": "game_screenshots_index",
+      "prec": "captioned_game_specific_frames"
+    },
+    "primal_review": {
+      "url": "https://www.avpgalaxy.net/games/avp2/primal-hunt-review/",
+      "role": "contemporary_expansion_review",
+      "prec": "narrative_and_enemy_notes"
+    },
+    "primal_game": {
+      "url": "https://avp.fandom.com/wiki/Aliens_versus_Predator_2%3A_Primal_Hunt",
+      "role": "game_campaign_description",
+      "prec": "game_modes_and_stages"
+    }
+  },
+  "records": [
+    {
+      "id": "v71-rogue25-zula",
+      "game": "ROGUE25",
+      "work": "ROGUE25",
+      "name": "Zula Hendricks",
+      "kind": "character",
+      "sourceIds": [
+        "rogue_official",
+        "rogue_store"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "Playable former Colonial Marine; distinct from generic USCM 1986.",
+      "releaseScope": "evolved_pc_2025",
+      "variantOf": null,
+      "context": "2025_nonVR_separate_from_2024_VR",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "scene",
+        "front_if_actor",
+        "back_if_actor",
+        "animation_if_movable"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "model_or_sprite",
+        "costume_details",
+        "animation_states"
+      ],
+      "risk": "edition_split_required"
+    },
+    {
+      "id": "v71-rogue25-davis",
+      "game": "ROGUE25",
+      "work": "ROGUE25",
+      "name": "Davis 01",
+      "kind": "character",
+      "sourceIds": [
+        "rogue_official",
+        "rogue_store"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "Companion synthetic, not Amanda Ripley's Working Joe.",
+      "releaseScope": "evolved_pc_2025",
+      "variantOf": null,
+      "context": "2025_nonVR_separate_from_2024_VR",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "scene",
+        "front_if_actor",
+        "back_if_actor",
+        "animation_if_movable"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "model_or_sprite",
+        "costume_details",
+        "animation_states"
+      ],
+      "risk": "edition_split_required"
+    },
+    {
+      "id": "v71-rogue25-carver",
+      "game": "ROGUE25",
+      "work": "ROGUE25",
+      "name": "Benjamin Carver",
+      "kind": "character",
+      "sourceIds": [
+        "rogue_official",
+        "rogue_store"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "Survios site story character; on-screen appearance needs matching.",
+      "releaseScope": "evolved_pc_2025",
+      "variantOf": null,
+      "context": "2025_nonVR_separate_from_2024_VR",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "scene",
+        "front_if_actor",
+        "back_if_actor",
+        "animation_if_movable"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "model_or_sprite",
+        "costume_details",
+        "animation_states"
+      ],
+      "risk": "edition_split_required"
+    },
+    {
+      "id": "v71-rogue25-warrior",
+      "game": "ROGUE25",
+      "work": "ROGUE25",
+      "name": "Xenomorph Warrior",
+      "kind": "creature",
+      "sourceIds": [
+        "rogue_official",
+        "rogue_store"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "Named official page. Tail, claws and wall ceiling pose separate.",
+      "releaseScope": "evolved_pc_2025",
+      "variantOf": null,
+      "context": "2025_nonVR_separate_from_2024_VR",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "front",
+        "side_left",
+        "side_right",
+        "back",
+        "movement",
+        "attack",
+        "death",
+        "projectile_if_any"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "body",
+        "tail",
+        "secondary_jaw",
+        "acid_or_other_projectile",
+        "hit_and_death_fx"
+      ],
+      "risk": "edition_split_required"
+    },
+    {
+      "id": "v71-rogue25-praetorian",
+      "game": "ROGUE25",
+      "work": "ROGUE25",
+      "name": "Xenomorph Praetorian",
+      "kind": "creature",
+      "sourceIds": [
+        "rogue_official",
+        "rogue_store"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "Named on Evolved Edition developer page; not same as Fireteam 2021 Praetorian.",
+      "releaseScope": "evolved_pc_2025",
+      "variantOf": null,
+      "context": "2025_nonVR_separate_from_2024_VR",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "front",
+        "side_left",
+        "side_right",
+        "back",
+        "movement",
+        "attack",
+        "death",
+        "projectile_if_any"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "body",
+        "tail",
+        "secondary_jaw",
+        "acid_or_other_projectile",
+        "hit_and_death_fx"
+      ],
+      "risk": "edition_split_required"
+    },
+    {
+      "id": "v71-rogue25-facehugger",
+      "game": "ROGUE25",
+      "work": "ROGUE25",
+      "name": "Facehugger",
+      "kind": "creature",
+      "sourceIds": [
+        "rogue_official",
+        "rogue_store"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "Official game type; jump and face attachment distinct states.",
+      "releaseScope": "evolved_pc_2025",
+      "variantOf": null,
+      "context": "2025_nonVR_separate_from_2024_VR",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "front",
+        "side_left",
+        "side_right",
+        "back",
+        "movement",
+        "attack",
+        "death",
+        "projectile_if_any"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "body",
+        "tail",
+        "secondary_jaw",
+        "acid_or_other_projectile",
+        "hit_and_death_fx"
+      ],
+      "risk": "edition_split_required"
+    },
+    {
+      "id": "v71-rogue25-ovomorph",
+      "game": "ROGUE25",
+      "work": "ROGUE25",
+      "name": "Ovomorph",
+      "kind": "creature",
+      "sourceIds": [
+        "rogue_official",
+        "rogue_store"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "Official game type; opening is separate animation and Facehugger spawn.",
+      "releaseScope": "evolved_pc_2025",
+      "variantOf": null,
+      "context": "2025_nonVR_separate_from_2024_VR",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "front",
+        "side_left",
+        "side_right",
+        "back",
+        "movement",
+        "attack",
+        "death",
+        "projectile_if_any"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "body",
+        "tail",
+        "secondary_jaw",
+        "acid_or_other_projectile",
+        "hit_and_death_fx"
+      ],
+      "risk": "edition_split_required"
+    },
+    {
+      "id": "v71-rogue25-purdan",
+      "game": "ROGUE25",
+      "work": "ROGUE25",
+      "name": "LV-354 Purdan",
+      "kind": "environment",
+      "sourceIds": [
+        "rogue_official",
+        "rogue_store"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "Surface planet and scattered structures distinct from Castor's Cradle interior.",
+      "releaseScope": "evolved_pc_2025",
+      "variantOf": null,
+      "context": "2025_nonVR_separate_from_2024_VR",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "scene",
+        "front_if_actor",
+        "back_if_actor",
+        "animation_if_movable"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "model_or_sprite",
+        "costume_details",
+        "animation_states"
+      ],
+      "risk": "edition_split_required"
+    },
+    {
+      "id": "v71-rogue25-castor",
+      "game": "ROGUE25",
+      "work": "ROGUE25",
+      "name": "GES Castor's Cradle blacksite",
+      "kind": "environment",
+      "sourceIds": [
+        "rogue_official",
+        "rogue_store"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "GES research and prosthetic labs; blockout floors required.",
+      "releaseScope": "evolved_pc_2025",
+      "variantOf": null,
+      "context": "2025_nonVR_separate_from_2024_VR",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "scene",
+        "front_if_actor",
+        "back_if_actor",
+        "animation_if_movable"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "model_or_sprite",
+        "costume_details",
+        "animation_states"
+      ],
+      "risk": "edition_split_required"
+    },
+    {
+      "id": "v71-rogue25-camoarmor",
+      "game": "ROGUE25",
+      "work": "ROGUE25",
+      "name": "Blue Camo Armor Skin",
+      "kind": "cosmetic",
+      "sourceIds": [
+        "rogue_official",
+        "rogue_store"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "Evolved Deluxe visual, not separate playable person.",
+      "releaseScope": "evolved_deluxe_2025",
+      "variantOf": null,
+      "context": "2025_nonVR_separate_from_2024_VR",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "selected_game_model_front",
+        "back",
+        "side",
+        "base_skin_comparison"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "model_or_sprite",
+        "costume_details",
+        "animation_states"
+      ],
+      "risk": "edition_split_required"
+    },
+    {
+      "id": "v71-rogue25-camoweapon",
+      "game": "ROGUE25",
+      "work": "ROGUE25",
+      "name": "Blue Camo Weapon Skin",
+      "kind": "cosmetic",
+      "sourceIds": [
+        "rogue_official",
+        "rogue_store"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "Evolved Deluxe weapon recolor only, not new gun model.",
+      "releaseScope": "evolved_deluxe_2025",
+      "variantOf": null,
+      "context": "2025_nonVR_separate_from_2024_VR",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "selected_game_model_front",
+        "back",
+        "side",
+        "base_skin_comparison"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "model_or_sprite",
+        "costume_details",
+        "animation_states"
+      ],
+      "risk": "edition_split_required"
+    },
+    {
+      "id": "v71-rogue25-switch2armor",
+      "game": "ROGUE25",
+      "work": "ROGUE25",
+      "name": "Romulus Inspired Armor Skin",
+      "kind": "cosmetic",
+      "sourceIds": [
+        "rogue_official",
+        "rogue_store"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "Switch 2 timed exclusive offer; confirm edition availability before importing.",
+      "releaseScope": "Switch2_offer_requires_release_confirmation",
+      "variantOf": null,
+      "context": "2025_nonVR_separate_from_2024_VR",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "selected_game_model_front",
+        "back",
+        "side",
+        "base_skin_comparison"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "model_or_sprite",
+        "costume_details",
+        "animation_states"
+      ],
+      "risk": "edition_split_required"
+    },
+    {
+      "id": "v71-rogue25-switch2weapon",
+      "game": "ROGUE25",
+      "work": "ROGUE25",
+      "name": "Romulus Inspired Weapon Skin",
+      "kind": "cosmetic",
+      "sourceIds": [
+        "rogue_official",
+        "rogue_store"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "Switch 2 timed exclusive offer; do not presume same weapon mesh as film.",
+      "releaseScope": "Switch2_offer_requires_release_confirmation",
+      "variantOf": null,
+      "context": "2025_nonVR_separate_from_2024_VR",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "selected_game_model_front",
+        "back",
+        "side",
+        "base_skin_comparison"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "model_or_sprite",
+        "costume_details",
+        "animation_states"
+      ],
+      "risk": "edition_split_required"
+    },
+    {
+      "id": "v71-rogue25-m41",
+      "game": "ROGUE25",
+      "work": "ROGUE25",
+      "name": "M41 Pulse Rifle",
+      "kind": "weapon",
+      "sourceIds": [
+        "rogue_anim",
+        "rogue_dev"
+      ],
+      "sourcePrecision": "timestamp_chapter_only",
+      "sourceClaim": "Developer specifically rejects M41A nomenclature due to pre-Aliens timeline.",
+      "releaseScope": "evolved_pc_2025",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": "00:02",
+      "chapterTimeReview": "video_description_only_not_frame_inspected",
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "weapon_left",
+        "weapon_right",
+        "muzzle",
+        "reload",
+        "separate_projectile",
+        "held_pose"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "M41_body",
+        "muzzle_bullet",
+        "magazine",
+        "reload"
+      ],
+      "risk": "timestamp_only_uninspected_no_turnaround"
+    },
+    {
+      "id": "v71-rogue25-riot",
+      "game": "ROGUE25",
+      "work": "ROGUE25",
+      "name": "Spearhead 12 Gauge Riot Shotgun",
+      "kind": "weapon",
+      "sourceIds": [
+        "rogue_anim",
+        "rogue_dev"
+      ],
+      "sourcePrecision": "timestamp_chapter_only",
+      "sourceClaim": "Named in full gameplay equipment video, check original HUD.",
+      "releaseScope": "evolved_pc_2025",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": "00:42",
+      "chapterTimeReview": "video_description_only_not_frame_inspected",
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "weapon_left",
+        "weapon_right",
+        "muzzle",
+        "reload",
+        "separate_projectile",
+        "held_pose"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "shotgun",
+        "pellets",
+        "pump",
+        "shell"
+      ],
+      "risk": "timestamp_only_uninspected_no_turnaround"
+    },
+    {
+      "id": "v71-rogue25-revolver",
+      "game": "ROGUE25",
+      "work": "ROGUE25",
+      "name": "Spearhead .357 Heavy Bore Revolver",
+      "kind": "weapon",
+      "sourceIds": [
+        "rogue_anim",
+        "rogue_dev"
+      ],
+      "sourcePrecision": "timestamp_chapter_only",
+      "sourceClaim": "Six-shot heavy revolver, no film model copied automatically.",
+      "releaseScope": "evolved_pc_2025",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": "01:20",
+      "chapterTimeReview": "video_description_only_not_frame_inspected",
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "weapon_left",
+        "weapon_right",
+        "muzzle",
+        "reload",
+        "separate_projectile",
+        "held_pose"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "revolver",
+        "cylinder",
+        "bullet",
+        "reload"
+      ],
+      "risk": "timestamp_only_uninspected_no_turnaround"
+    },
+    {
+      "id": "v71-rogue25-hedp",
+      "game": "ROGUE25",
+      "work": "ROGUE25",
+      "name": "HEDP Grenade sticky/proximity",
+      "kind": "weapon",
+      "sourceIds": [
+        "rogue_anim",
+        "rogue_dev"
+      ],
+      "sourcePrecision": "timestamp_chapter_only",
+      "sourceClaim": "Grenade is distinct projectile and triggered object, verify fuse.",
+      "releaseScope": "evolved_pc_2025",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": "01:52",
+      "chapterTimeReview": "video_description_only_not_frame_inspected",
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "weapon_left",
+        "weapon_right",
+        "muzzle",
+        "reload",
+        "separate_projectile",
+        "held_pose"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "grenade",
+        "throw_arc",
+        "armed_state",
+        "explosion"
+      ],
+      "risk": "timestamp_only_uninspected_no_turnaround"
+    },
+    {
+      "id": "v71-rogue25-torch",
+      "game": "ROGUE25",
+      "work": "ROGUE25",
+      "name": "ME2 Hand Torch",
+      "kind": "equipment",
+      "sourceIds": [
+        "rogue_anim",
+        "rogue_dev"
+      ],
+      "sourcePrecision": "timestamp_chapter_only",
+      "sourceClaim": "Welding/cutting tool; doors separate interactive props.",
+      "releaseScope": "evolved_pc_2025",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": "02:02",
+      "chapterTimeReview": "video_description_only_not_frame_inspected",
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "scene",
+        "front_if_actor",
+        "back_if_actor",
+        "animation_if_movable"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "handtorch",
+        "beam",
+        "door_sparks"
+      ],
+      "risk": "timestamp_only_uninspected_no_turnaround"
+    },
+    {
+      "id": "v71-rogue25-stim",
+      "game": "ROGUE25",
+      "work": "ROGUE25",
+      "name": "X-Stim Injector",
+      "kind": "equipment",
+      "sourceIds": [
+        "rogue_anim",
+        "rogue_dev"
+      ],
+      "sourcePrecision": "timestamp_chapter_only",
+      "sourceClaim": "Healing injector as held consumable, not firearm.",
+      "releaseScope": "evolved_pc_2025",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": "02:45",
+      "chapterTimeReview": "video_description_only_not_frame_inspected",
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "scene",
+        "front_if_actor",
+        "back_if_actor",
+        "animation_if_movable"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "injector",
+        "hand",
+        "heal_fx"
+      ],
+      "risk": "timestamp_only_uninspected_no_turnaround"
+    },
+    {
+      "id": "v71-rogue25-tracker",
+      "game": "ROGUE25",
+      "work": "ROGUE25",
+      "name": "ARMAT M314S Motion Tracker",
+      "kind": "equipment",
+      "sourceIds": [
+        "rogue_anim",
+        "rogue_dev"
+      ],
+      "sourcePrecision": "timestamp_chapter_only",
+      "sourceClaim": "Rogue title-specific M314S designation, not automatically film M314 mesh.",
+      "releaseScope": "evolved_pc_2025",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": "02:51",
+      "chapterTimeReview": "video_description_only_not_frame_inspected",
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "scene",
+        "front_if_actor",
+        "back_if_actor",
+        "animation_if_movable"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "tracker_body",
+        "radar_ui",
+        "blips"
+      ],
+      "risk": "timestamp_only_uninspected_no_turnaround"
+    },
+    {
+      "id": "v71-rogue25-datapad",
+      "game": "ROGUE25",
+      "work": "ROGUE25",
+      "name": "Datapad",
+      "kind": "equipment",
+      "sourceIds": [
+        "rogue_anim",
+        "rogue_dev"
+      ],
+      "sourcePrecision": "timestamp_chapter_only",
+      "sourceClaim": "Objectives/map/inventory prop and interactive HUD.",
+      "releaseScope": "evolved_pc_2025",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": "03:00",
+      "chapterTimeReview": "video_description_only_not_frame_inspected",
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "scene",
+        "front_if_actor",
+        "back_if_actor",
+        "animation_if_movable"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "pad",
+        "map_ui"
+      ],
+      "risk": "timestamp_only_uninspected_no_turnaround"
+    },
+    {
+      "id": "v71-rogue25-flash",
+      "game": "ROGUE25",
+      "work": "ROGUE25",
+      "name": "Flashlight",
+      "kind": "equipment",
+      "sourceIds": [
+        "rogue_anim",
+        "rogue_dev"
+      ],
+      "sourcePrecision": "timestamp_chapter_only",
+      "sourceClaim": "Flashlight cone lighting and handheld item states.",
+      "releaseScope": "evolved_pc_2025",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": "03:17",
+      "chapterTimeReview": "video_description_only_not_frame_inspected",
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "scene",
+        "front_if_actor",
+        "back_if_actor",
+        "animation_if_movable"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "light_body",
+        "light_cone"
+      ],
+      "risk": "timestamp_only_uninspected_no_turnaround"
+    },
+    {
+      "id": "v71-inf11-queen1",
+      "game": "INF11",
+      "work": "INF11",
+      "name": "Queen encounter 1 — Sulaco",
+      "kind": "boss",
+      "sourceIds": [
+        "inf_review",
+        "inf_video",
+        "inf_wiki"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "First boss; a Queen encounter not necessarily a unique caste.",
+      "releaseScope": "NintendoDS_2011",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": "41:42",
+      "chapterTimeReview": "video_description_only_not_frame_inspected",
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "front",
+        "side_left",
+        "side_right",
+        "back",
+        "movement",
+        "attack",
+        "death",
+        "projectile_if_any"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "body",
+        "tail",
+        "secondary_jaw",
+        "acid_or_other_projectile",
+        "hit_and_death_fx"
+      ],
+      "risk": "chapter_description_not_sprite_orthos"
+    },
+    {
+      "id": "v71-inf11-jockey",
+      "game": "INF11",
+      "work": "INF11",
+      "name": "Space Jockey Alien — LV-426",
+      "kind": "boss",
+      "sourceIds": [
+        "inf_review",
+        "inf_video",
+        "inf_wiki"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "Boss associated with LV-426; no film Space Jockey 1:1 model implied.",
+      "releaseScope": "NintendoDS_2011",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": "1:36:38",
+      "chapterTimeReview": "video_description_only_not_frame_inspected",
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "front",
+        "side_left",
+        "side_right",
+        "back",
+        "movement",
+        "attack",
+        "death",
+        "projectile_if_any"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "body",
+        "tail",
+        "secondary_jaw",
+        "acid_or_other_projectile",
+        "hit_and_death_fx"
+      ],
+      "risk": "chapter_description_not_sprite_orthos"
+    },
+    {
+      "id": "v71-inf11-queen2",
+      "game": "INF11",
+      "work": "INF11",
+      "name": "Queen encounter 2 — Sulaco airlock",
+      "kind": "boss",
+      "sourceIds": [
+        "inf_review",
+        "inf_video",
+        "inf_wiki"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "Airlock ejection battle with terminals; separate encounter phases.",
+      "releaseScope": "NintendoDS_2011",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": "2:22:11",
+      "chapterTimeReview": "video_description_only_not_frame_inspected",
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "front",
+        "side_left",
+        "side_right",
+        "back",
+        "movement",
+        "attack",
+        "death",
+        "projectile_if_any"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "body",
+        "tail",
+        "secondary_jaw",
+        "acid_or_other_projectile",
+        "hit_and_death_fx"
+      ],
+      "risk": "chapter_description_not_sprite_orthos"
+    },
+    {
+      "id": "v71-inf11-gorilla",
+      "game": "INF11",
+      "work": "INF11",
+      "name": "Gorilla hybrid — Phobos",
+      "kind": "boss",
+      "sourceIds": [
+        "inf_review",
+        "inf_video",
+        "inf_wiki"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "Reported as Gorilla/Rhino; alias contested, use one encounter ID.",
+      "releaseScope": "NintendoDS_2011",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": "3:05:51",
+      "chapterTimeReview": "video_description_only_not_frame_inspected",
+      "alternateName": "Rhino Alien / Gorilla King",
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "front",
+        "side_left",
+        "side_right",
+        "back",
+        "movement",
+        "attack",
+        "death",
+        "projectile_if_any"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "body",
+        "tail",
+        "secondary_jaw",
+        "acid_or_other_projectile",
+        "hit_and_death_fx"
+      ],
+      "risk": "chapter_description_not_sprite_orthos"
+    },
+    {
+      "id": "v71-inf11-empress",
+      "game": "INF11",
+      "work": "INF11",
+      "name": "Final Queen / Empress — Sulaco",
+      "kind": "boss",
+      "sourceIds": [
+        "inf_review",
+        "inf_video",
+        "inf_wiki"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "Third Queen encounter; 'Empress' label occurs in fan achievements, exact retail title pending.",
+      "releaseScope": "NintendoDS_2011",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": "4:56:52",
+      "chapterTimeReview": "video_description_only_not_frame_inspected",
+      "alternateName": "Empress (unverified in-game epithet)",
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "front",
+        "side_left",
+        "side_right",
+        "back",
+        "movement",
+        "attack",
+        "death",
+        "projectile_if_any"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "body",
+        "tail",
+        "secondary_jaw",
+        "acid_or_other_projectile",
+        "hit_and_death_fx"
+      ],
+      "risk": "chapter_description_not_sprite_orthos"
+    },
+    {
+      "id": "v71-inf11-egg",
+      "game": "INF11",
+      "work": "INF11",
+      "name": "Ovomorph",
+      "kind": "creature",
+      "sourceIds": [
+        "inf_wiki",
+        "inf_screens"
+      ],
+      "sourcePrecision": "game_context",
+      "sourceClaim": "Egg hatch, spawn and rupture frames.",
+      "releaseScope": "NintendoDS_2011",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "front",
+        "side_left",
+        "side_right",
+        "back",
+        "movement",
+        "attack",
+        "death",
+        "projectile_if_any"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "body",
+        "tail",
+        "secondary_jaw",
+        "acid_or_other_projectile",
+        "hit_and_death_fx"
+      ],
+      "risk": "per_asset_gameplay_and_reverse_views_missing"
+    },
+    {
+      "id": "v71-inf11-hugger",
+      "game": "INF11",
+      "work": "INF11",
+      "name": "Facehugger",
+      "kind": "creature",
+      "sourceIds": [
+        "inf_wiki",
+        "inf_screens"
+      ],
+      "sourcePrecision": "game_context",
+      "sourceClaim": "Small grounded/leaping enemy, separate from Queen boss.",
+      "releaseScope": "NintendoDS_2011",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "front",
+        "side_left",
+        "side_right",
+        "back",
+        "movement",
+        "attack",
+        "death",
+        "projectile_if_any"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "body",
+        "tail",
+        "secondary_jaw",
+        "acid_or_other_projectile",
+        "hit_and_death_fx"
+      ],
+      "risk": "per_asset_gameplay_and_reverse_views_missing"
+    },
+    {
+      "id": "v71-inf11-warrior",
+      "game": "INF11",
+      "work": "INF11",
+      "name": "Xenomorph Warrior",
+      "kind": "creature",
+      "sourceIds": [
+        "inf_wiki",
+        "inf_screens"
+      ],
+      "sourcePrecision": "game_context",
+      "sourceClaim": "Infestation DS pixel sprite not same as Genesis or film.",
+      "releaseScope": "NintendoDS_2011",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "front",
+        "side_left",
+        "side_right",
+        "back",
+        "movement",
+        "attack",
+        "death",
+        "projectile_if_any"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "body",
+        "tail",
+        "secondary_jaw",
+        "acid_or_other_projectile",
+        "hit_and_death_fx"
+      ],
+      "risk": "per_asset_gameplay_and_reverse_views_missing"
+    },
+    {
+      "id": "v71-inf11-runner",
+      "game": "INF11",
+      "work": "INF11",
+      "name": "Runner",
+      "kind": "creature",
+      "sourceIds": [
+        "inf_wiki",
+        "inf_screens"
+      ],
+      "sourcePrecision": "game_context",
+      "sourceClaim": "Needs individual gameplay screen; secondary guide list only.",
+      "releaseScope": "NintendoDS_2011",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "front",
+        "side_left",
+        "side_right",
+        "back",
+        "movement",
+        "attack",
+        "death",
+        "projectile_if_any"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "body",
+        "tail",
+        "secondary_jaw",
+        "acid_or_other_projectile",
+        "hit_and_death_fx"
+      ],
+      "risk": "secondary_name_no_individual_screenshot"
+    },
+    {
+      "id": "v71-inf11-praetorian",
+      "game": "INF11",
+      "work": "INF11",
+      "name": "Praetorian",
+      "kind": "creature",
+      "sourceIds": [
+        "inf_wiki",
+        "inf_screens"
+      ],
+      "sourcePrecision": "game_context",
+      "sourceClaim": "Guide-list appearance; retail boss vs standard enemy validation pending.",
+      "releaseScope": "NintendoDS_2011",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "front",
+        "side_left",
+        "side_right",
+        "back",
+        "movement",
+        "attack",
+        "death",
+        "projectile_if_any"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "body",
+        "tail",
+        "secondary_jaw",
+        "acid_or_other_projectile",
+        "hit_and_death_fx"
+      ],
+      "risk": "secondary_name_no_individual_screenshot"
+    },
+    {
+      "id": "v71-inf11-chest",
+      "game": "INF11",
+      "work": "INF11",
+      "name": "Chestburster",
+      "kind": "creature",
+      "sourceIds": [
+        "inf_wiki",
+        "inf_screens"
+      ],
+      "sourcePrecision": "game_context",
+      "sourceClaim": "Small life-stage sprite distinct from all adult aliens.",
+      "releaseScope": "NintendoDS_2011",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "front",
+        "side_left",
+        "side_right",
+        "back",
+        "movement",
+        "attack",
+        "death",
+        "projectile_if_any"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "body",
+        "tail",
+        "secondary_jaw",
+        "acid_or_other_projectile",
+        "hit_and_death_fx"
+      ],
+      "risk": "per_asset_gameplay_and_reverse_views_missing"
+    },
+    {
+      "id": "v71-inf11-android",
+      "game": "INF11",
+      "work": "INF11",
+      "name": "Combat Android",
+      "kind": "enemy",
+      "sourceIds": [
+        "inf_wiki",
+        "inf_screens"
+      ],
+      "sourcePrecision": "game_context",
+      "sourceClaim": "Synthetic enemy reported on walkthrough; not Working Joe.",
+      "releaseScope": "NintendoDS_2011",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "scene",
+        "front_if_actor",
+        "back_if_actor",
+        "animation_if_movable"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "model_or_sprite",
+        "costume_details",
+        "animation_states"
+      ],
+      "risk": "secondary_name_no_individual_screenshot"
+    },
+    {
+      "id": "v71-inf11-upp",
+      "game": "INF11",
+      "work": "INF11",
+      "name": "UPP Soldier",
+      "kind": "enemy",
+      "sourceIds": [
+        "inf_wiki",
+        "inf_screens"
+      ],
+      "sourcePrecision": "game_context",
+      "sourceClaim": "Human opponents, separate hostile faction.",
+      "releaseScope": "NintendoDS_2011",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "scene",
+        "front_if_actor",
+        "back_if_actor",
+        "animation_if_movable"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "model_or_sprite",
+        "costume_details",
+        "animation_states"
+      ],
+      "risk": "secondary_name_no_individual_screenshot"
+    },
+    {
+      "id": "v71-inf11-sentry",
+      "game": "INF11",
+      "work": "INF11",
+      "name": "Sentry Gun",
+      "kind": "equipment",
+      "sourceIds": [
+        "inf_wiki",
+        "inf_screens"
+      ],
+      "sourcePrecision": "game_context",
+      "sourceClaim": "Turret/rotation/projectile need different sprites.",
+      "releaseScope": "NintendoDS_2011",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "scene",
+        "front_if_actor",
+        "back_if_actor",
+        "animation_if_movable"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "model_or_sprite",
+        "costume_details",
+        "animation_states"
+      ],
+      "risk": "per_asset_gameplay_and_reverse_views_missing"
+    },
+    {
+      "id": "v71-inf11-loader",
+      "game": "INF11",
+      "work": "INF11",
+      "name": "Power Loader",
+      "kind": "vehicle",
+      "sourceIds": [
+        "inf_wiki",
+        "inf_screens"
+      ],
+      "sourcePrecision": "game_context",
+      "sourceClaim": "Playable encounter/use mechanics (final Sulaco), arms/pincers as movable parts.",
+      "releaseScope": "NintendoDS_2011",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "scene",
+        "front_if_actor",
+        "back_if_actor",
+        "animation_if_movable"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "model_or_sprite",
+        "costume_details",
+        "animation_states"
+      ],
+      "risk": "per_asset_gameplay_and_reverse_views_missing"
+    },
+    {
+      "id": "v71-inf11-apc",
+      "game": "INF11",
+      "work": "INF11",
+      "name": "APC — LV-426",
+      "kind": "vehicle",
+      "sourceIds": [
+        "inf_wiki",
+        "inf_screens"
+      ],
+      "sourcePrecision": "game_context",
+      "sourceClaim": "APC is stage/vehicle, not weapon pickup.",
+      "releaseScope": "NintendoDS_2011",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "scene",
+        "front_if_actor",
+        "back_if_actor",
+        "animation_if_movable"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "model_or_sprite",
+        "costume_details",
+        "animation_states"
+      ],
+      "risk": "per_asset_gameplay_and_reverse_views_missing"
+    },
+    {
+      "id": "v71-inf11-m41a",
+      "game": "INF11",
+      "work": "INF11",
+      "name": "M41A Pulse Rifle",
+      "kind": "weapon",
+      "sourceIds": [
+        "inf_wiki",
+        "inf_screens"
+      ],
+      "sourcePrecision": "game_context",
+      "sourceClaim": "Review identifies M41A; in-game graphic must be verified.",
+      "releaseScope": "NintendoDS_2011",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "weapon_left",
+        "weapon_right",
+        "muzzle",
+        "reload",
+        "separate_projectile",
+        "held_pose"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "weapon_body",
+        "projectile",
+        "muzzle_flash",
+        "reload_part"
+      ],
+      "risk": "per_asset_gameplay_and_reverse_views_missing"
+    },
+    {
+      "id": "v71-inf11-vp70",
+      "game": "INF11",
+      "work": "INF11",
+      "name": "VP70 Pistol",
+      "kind": "weapon",
+      "sourceIds": [
+        "inf_wiki",
+        "inf_screens"
+      ],
+      "sourcePrecision": "game_context",
+      "sourceClaim": "Pistol separate from sidearm of other games.",
+      "releaseScope": "NintendoDS_2011",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "weapon_left",
+        "weapon_right",
+        "muzzle",
+        "reload",
+        "separate_projectile",
+        "held_pose"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "weapon_body",
+        "projectile",
+        "muzzle_flash",
+        "reload_part"
+      ],
+      "risk": "per_asset_gameplay_and_reverse_views_missing"
+    },
+    {
+      "id": "v71-inf11-shotgun",
+      "game": "INF11",
+      "work": "INF11",
+      "name": "M37A2 Shotgun",
+      "kind": "weapon",
+      "sourceIds": [
+        "inf_wiki",
+        "inf_screens"
+      ],
+      "sourcePrecision": "game_context",
+      "sourceClaim": "Exact M37A2 designation from secondary guide; verify DS screen.",
+      "releaseScope": "NintendoDS_2011",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "weapon_left",
+        "weapon_right",
+        "muzzle",
+        "reload",
+        "separate_projectile",
+        "held_pose"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "weapon_body",
+        "projectile",
+        "muzzle_flash",
+        "reload_part"
+      ],
+      "risk": "per_asset_gameplay_and_reverse_views_missing"
+    },
+    {
+      "id": "v71-inf11-flamer",
+      "game": "INF11",
+      "work": "INF11",
+      "name": "M240 Flamethrower",
+      "kind": "weapon",
+      "sourceIds": [
+        "inf_wiki",
+        "inf_screens"
+      ],
+      "sourcePrecision": "game_context",
+      "sourceClaim": "A fire stream and tank status need separate FX.",
+      "releaseScope": "NintendoDS_2011",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "weapon_left",
+        "weapon_right",
+        "muzzle",
+        "reload",
+        "separate_projectile",
+        "held_pose"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "weapon_body",
+        "projectile",
+        "muzzle_flash",
+        "reload_part"
+      ],
+      "risk": "per_asset_gameplay_and_reverse_views_missing"
+    },
+    {
+      "id": "v71-inf11-smartgun",
+      "game": "INF11",
+      "work": "INF11",
+      "name": "M56 Smartgun",
+      "kind": "weapon",
+      "sourceIds": [
+        "inf_wiki",
+        "inf_screens"
+      ],
+      "sourcePrecision": "game_context",
+      "sourceClaim": "Game magazine/hud and model distinct from film M56.",
+      "releaseScope": "NintendoDS_2011",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "weapon_left",
+        "weapon_right",
+        "muzzle",
+        "reload",
+        "separate_projectile",
+        "held_pose"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "weapon_body",
+        "projectile",
+        "muzzle_flash",
+        "reload_part"
+      ],
+      "risk": "per_asset_gameplay_and_reverse_views_missing"
+    },
+    {
+      "id": "v71-inf11-grenade",
+      "game": "INF11",
+      "work": "INF11",
+      "name": "M235 Offensive Grenade",
+      "kind": "weapon",
+      "sourceIds": [
+        "inf_wiki",
+        "inf_screens"
+      ],
+      "sourcePrecision": "game_context",
+      "sourceClaim": "Grenade name from community list; exact UI name unverified.",
+      "releaseScope": "NintendoDS_2011",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "weapon_left",
+        "weapon_right",
+        "muzzle",
+        "reload",
+        "separate_projectile",
+        "held_pose"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "weapon_body",
+        "projectile",
+        "muzzle_flash",
+        "reload_part"
+      ],
+      "risk": "secondary_name_no_individual_screenshot"
+    },
+    {
+      "id": "v71-inf11-laser",
+      "game": "INF11",
+      "work": "INF11",
+      "name": "Laser Gun",
+      "kind": "weapon",
+      "sourceIds": [
+        "inf_wiki",
+        "inf_screens"
+      ],
+      "sourcePrecision": "game_context",
+      "sourceClaim": "Listed by community walkthrough; search in-game confirmation.",
+      "releaseScope": "NintendoDS_2011",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "weapon_left",
+        "weapon_right",
+        "muzzle",
+        "reload",
+        "separate_projectile",
+        "held_pose"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "weapon_body",
+        "projectile",
+        "muzzle_flash",
+        "reload_part"
+      ],
+      "risk": "secondary_name_no_individual_screenshot"
+    },
+    {
+      "id": "v71-inf11-cameron",
+      "game": "INF11",
+      "work": "INF11",
+      "name": "Cameron",
+      "kind": "character",
+      "sourceIds": [
+        "inf_reviewpic",
+        "inf_nintendo"
+      ],
+      "sourcePrecision": "game_context",
+      "sourceClaim": "Selectable Marine portrait in published review screenshots.",
+      "releaseScope": "NintendoDS_2011",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "scene",
+        "front_if_actor",
+        "back_if_actor",
+        "animation_if_movable"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "model_or_sprite",
+        "costume_details",
+        "animation_states"
+      ],
+      "risk": "per_asset_gameplay_and_reverse_views_missing"
+    },
+    {
+      "id": "v71-inf11-whistler",
+      "game": "INF11",
+      "work": "INF11",
+      "name": "Whistler",
+      "kind": "character",
+      "sourceIds": [
+        "inf_reviewpic",
+        "inf_nintendo"
+      ],
+      "sourcePrecision": "game_context",
+      "sourceClaim": "Selectable Marine portrait in published review screenshots.",
+      "releaseScope": "NintendoDS_2011",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "scene",
+        "front_if_actor",
+        "back_if_actor",
+        "animation_if_movable"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "model_or_sprite",
+        "costume_details",
+        "animation_states"
+      ],
+      "risk": "per_asset_gameplay_and_reverse_views_missing"
+    },
+    {
+      "id": "v71-inf11-johnston",
+      "game": "INF11",
+      "work": "INF11",
+      "name": "Johnston",
+      "kind": "character",
+      "sourceIds": [
+        "inf_reviewpic",
+        "inf_nintendo"
+      ],
+      "sourcePrecision": "game_context",
+      "sourceClaim": "Selectable Marine portrait in published review screenshots.",
+      "releaseScope": "NintendoDS_2011",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "scene",
+        "front_if_actor",
+        "back_if_actor",
+        "animation_if_movable"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "model_or_sprite",
+        "costume_details",
+        "animation_states"
+      ],
+      "risk": "per_asset_gameplay_and_reverse_views_missing"
+    },
+    {
+      "id": "v71-inf11-paulson",
+      "game": "INF11",
+      "work": "INF11",
+      "name": "Paulson",
+      "kind": "character",
+      "sourceIds": [
+        "inf_reviewpic",
+        "inf_nintendo"
+      ],
+      "sourcePrecision": "game_context",
+      "sourceClaim": "Selectable Marine portrait in published review screenshots.",
+      "releaseScope": "NintendoDS_2011",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "scene",
+        "front_if_actor",
+        "back_if_actor",
+        "animation_if_movable"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "model_or_sprite",
+        "costume_details",
+        "animation_states"
+      ],
+      "risk": "per_asset_gameplay_and_reverse_views_missing"
+    },
+    {
+      "id": "v71-acm13-sold-ceratos",
+      "game": "ACM13",
+      "work": "ACM13",
+      "name": "Ceratos",
+      "kind": "cosmetic",
+      "sourceIds": [
+        "acm_challenges",
+        "acm_achievements"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "Retail MP Soldier head unlock from multiplayer challenge #2 \"Eggstermination\". One class cosmetic, not new Xeno species.",
+      "releaseScope": "2013_retail_mp",
+      "variantOf": "ACM13_Soldier_retail",
+      "context": "unlock_verified_by_game_guide",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "selected_game_model_front",
+        "back",
+        "side",
+        "base_skin_comparison"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "head_or_skin_material",
+        "base_model_comparison",
+        "front",
+        "back"
+      ],
+      "risk": "unlock_name_verified_visual_not_checked"
+    },
+    {
+      "id": "v71-acm13-sold-diabolus",
+      "game": "ACM13",
+      "work": "ACM13",
+      "name": "Diabolus",
+      "kind": "cosmetic",
+      "sourceIds": [
+        "acm_challenges",
+        "acm_achievements"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "Retail MP Soldier head unlock from multiplayer challenge #3 \"Survivalist\". One class cosmetic, not new Xeno species.",
+      "releaseScope": "2013_retail_mp",
+      "variantOf": "ACM13_Soldier_retail",
+      "context": "unlock_verified_by_game_guide",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "selected_game_model_front",
+        "back",
+        "side",
+        "base_skin_comparison"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "head_or_skin_material",
+        "base_model_comparison",
+        "front",
+        "back"
+      ],
+      "risk": "unlock_name_verified_visual_not_checked"
+    },
+    {
+      "id": "v71-acm13-sold-stegos",
+      "game": "ACM13",
+      "work": "ACM13",
+      "name": "Stegos",
+      "kind": "cosmetic",
+      "sourceIds": [
+        "acm_challenges",
+        "acm_achievements"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "Retail MP Soldier head unlock from multiplayer challenge #6 \"Raking Claws\". One class cosmetic, not new Xeno species.",
+      "releaseScope": "2013_retail_mp",
+      "variantOf": "ACM13_Soldier_retail",
+      "context": "unlock_verified_by_game_guide",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "selected_game_model_front",
+        "back",
+        "side",
+        "base_skin_comparison"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "head_or_skin_material",
+        "base_model_comparison",
+        "front",
+        "back"
+      ],
+      "risk": "unlock_name_verified_visual_not_checked"
+    },
+    {
+      "id": "v71-acm13-lurk-cristatus",
+      "game": "ACM13",
+      "work": "ACM13",
+      "name": "Cristatus",
+      "kind": "cosmetic",
+      "sourceIds": [
+        "acm_challenges",
+        "acm_achievements"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "Retail MP Lurker head unlock from multiplayer challenge #2 \"Eggstermination\". One class cosmetic, not new Xeno species.",
+      "releaseScope": "2013_retail_mp",
+      "variantOf": "ACM13_Lurker_retail",
+      "context": "unlock_verified_by_game_guide",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "selected_game_model_front",
+        "back",
+        "side",
+        "base_skin_comparison"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "head_or_skin_material",
+        "base_model_comparison",
+        "front",
+        "back"
+      ],
+      "risk": "unlock_name_verified_visual_not_checked"
+    },
+    {
+      "id": "v71-acm13-lurk-cataphractus",
+      "game": "ACM13",
+      "work": "ACM13",
+      "name": "Cataphractus",
+      "kind": "cosmetic",
+      "sourceIds": [
+        "acm_challenges",
+        "acm_achievements"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "Retail MP Lurker head unlock from multiplayer challenge #3 \"Survivalist\". One class cosmetic, not new Xeno species.",
+      "releaseScope": "2013_retail_mp",
+      "variantOf": "ACM13_Lurker_retail",
+      "context": "unlock_verified_by_game_guide",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "selected_game_model_front",
+        "back",
+        "side",
+        "base_skin_comparison"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "head_or_skin_material",
+        "base_model_comparison",
+        "front",
+        "back"
+      ],
+      "risk": "unlock_name_verified_visual_not_checked"
+    },
+    {
+      "id": "v71-acm13-spit-nexus",
+      "game": "ACM13",
+      "work": "ACM13",
+      "name": "Nexus",
+      "kind": "cosmetic",
+      "sourceIds": [
+        "acm_challenges",
+        "acm_achievements"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "Retail MP Spitter head unlock from multiplayer challenge #3 \"Survivalist\". One class cosmetic, not new Xeno species.",
+      "releaseScope": "2013_retail_mp",
+      "variantOf": "ACM13_Spitter_retail",
+      "context": "unlock_verified_by_game_guide",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "selected_game_model_front",
+        "back",
+        "side",
+        "base_skin_comparison"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "head_or_skin_material",
+        "base_model_comparison",
+        "front",
+        "back"
+      ],
+      "risk": "unlock_name_verified_visual_not_checked"
+    },
+    {
+      "id": "v71-acm13-spit-spicalus",
+      "game": "ACM13",
+      "work": "ACM13",
+      "name": "Spicalus",
+      "kind": "cosmetic",
+      "sourceIds": [
+        "acm_challenges",
+        "acm_achievements"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "Retail MP Spitter head unlock from multiplayer challenge #4 \"Escape Artist\". One class cosmetic, not new Xeno species.",
+      "releaseScope": "2013_retail_mp",
+      "variantOf": "ACM13_Spitter_retail",
+      "context": "unlock_verified_by_game_guide",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "selected_game_model_front",
+        "back",
+        "side",
+        "base_skin_comparison"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "head_or_skin_material",
+        "base_model_comparison",
+        "front",
+        "back"
+      ],
+      "risk": "unlock_name_verified_visual_not_checked"
+    },
+    {
+      "id": "v71-acm13-spit-hibernus",
+      "game": "ACM13",
+      "work": "ACM13",
+      "name": "Hibernus",
+      "kind": "cosmetic",
+      "sourceIds": [
+        "acm_challenges",
+        "acm_achievements"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "Retail MP Spitter skin unlock from multiplayer challenge #7 \"Spit in Your Eye\". One class cosmetic, not new Xeno species.",
+      "releaseScope": "2013_retail_mp",
+      "variantOf": "ACM13_Spitter_retail",
+      "context": "unlock_verified_by_game_guide",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "selected_game_model_front",
+        "back",
+        "side",
+        "base_skin_comparison"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "head_or_skin_material",
+        "base_model_comparison",
+        "front",
+        "back"
+      ],
+      "risk": "unlock_name_verified_visual_not_checked"
+    },
+    {
+      "id": "v71-acm13-lurk-wasp",
+      "game": "ACM13",
+      "work": "ACM13",
+      "name": "Wasp",
+      "kind": "cosmetic",
+      "sourceIds": [
+        "acm_challenges",
+        "acm_achievements"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "Retail MP Lurker skin unlock from multiplayer challenge #8 \"Cat-Like Reflexes\". One class cosmetic, not new Xeno species.",
+      "releaseScope": "2013_retail_mp",
+      "variantOf": "ACM13_Lurker_retail",
+      "context": "unlock_verified_by_game_guide",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "selected_game_model_front",
+        "back",
+        "side",
+        "base_skin_comparison"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "head_or_skin_material",
+        "base_model_comparison",
+        "front",
+        "back"
+      ],
+      "risk": "unlock_name_verified_visual_not_checked"
+    },
+    {
+      "id": "v71-acm13-spit-acid",
+      "game": "ACM13",
+      "work": "ACM13",
+      "name": "Spitter Acid Spit",
+      "kind": "attack",
+      "sourceIds": [
+        "acm_challenges",
+        "acm_tactical"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "Retail challenge #7: Spit projectile, independent of class skin.",
+      "releaseScope": "2013_retail_mp",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "scene",
+        "front_if_actor",
+        "back_if_actor",
+        "animation_if_movable"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "head_attack",
+        "acid_projectile",
+        "splash"
+      ],
+      "risk": "gameplay_named_but_sprite_frames_missing"
+    },
+    {
+      "id": "v71-acm13-spit-trap",
+      "game": "ACM13",
+      "work": "ACM13",
+      "name": "Spitter Acid Trap",
+      "kind": "attack",
+      "sourceIds": [
+        "acm_challenges",
+        "acm_tactical"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "Retail challenge #19: Placed acidic area, not another gun.",
+      "releaseScope": "2013_retail_mp",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "scene",
+        "front_if_actor",
+        "back_if_actor",
+        "animation_if_movable"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "trap_indicator",
+        "acid_pool",
+        "tick_vfx"
+      ],
+      "risk": "gameplay_named_but_sprite_frames_missing"
+    },
+    {
+      "id": "v71-acm13-spit-rebound",
+      "game": "ACM13",
+      "work": "ACM13",
+      "name": "Spitter Acid Rebound",
+      "kind": "attack",
+      "sourceIds": [
+        "acm_challenges",
+        "acm_tactical"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "Retail challenge #15: Ricochet attack, separate ballistics.",
+      "releaseScope": "2013_retail_mp",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "scene",
+        "front_if_actor",
+        "back_if_actor",
+        "animation_if_movable"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "acid_projectile",
+        "bounce",
+        "impact"
+      ],
+      "risk": "gameplay_named_but_sprite_frames_missing"
+    },
+    {
+      "id": "v71-acm13-spit-rupture",
+      "game": "ACM13",
+      "work": "ACM13",
+      "name": "Spitter Rupture Mutation",
+      "kind": "attack",
+      "sourceIds": [
+        "acm_challenges",
+        "acm_tactical"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "Retail challenge #30: Explosion/death plus acid pool; not necessarily a skin.",
+      "releaseScope": "2013_retail_mp",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "scene",
+        "front_if_actor",
+        "back_if_actor",
+        "animation_if_movable"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "explosion",
+        "acid_pool",
+        "body_death"
+      ],
+      "risk": "gameplay_named_but_sprite_frames_missing"
+    },
+    {
+      "id": "v71-acm13-sold-flurry",
+      "game": "ACM13",
+      "work": "ACM13",
+      "name": "Soldier Flurry",
+      "kind": "attack",
+      "sourceIds": [
+        "acm_challenges",
+        "acm_tactical"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "Retail challenge #18: Multi-hit melee animation distinct from normal claw.",
+      "releaseScope": "2013_retail_mp",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "scene",
+        "front_if_actor",
+        "back_if_actor",
+        "animation_if_movable"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "claw",
+        "multi_swing",
+        "hit_fx"
+      ],
+      "risk": "gameplay_named_but_sprite_frames_missing"
+    },
+    {
+      "id": "v71-acm13-sold-whirl",
+      "game": "ACM13",
+      "work": "ACM13",
+      "name": "Soldier Whirlwind",
+      "kind": "attack",
+      "sourceIds": [
+        "acm_challenges",
+        "acm_tactical"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "Retail challenge #28: Wide melee slash; do not label projectile as bullet.",
+      "releaseScope": "2013_retail_mp",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "scene",
+        "front_if_actor",
+        "back_if_actor",
+        "animation_if_movable"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "swing_trail",
+        "hit_fx"
+      ],
+      "risk": "gameplay_named_but_sprite_frames_missing"
+    },
+    {
+      "id": "v71-acm13-lurk-speed",
+      "game": "ACM13",
+      "work": "ACM13",
+      "name": "Lurker Speed Pounce",
+      "kind": "attack",
+      "sourceIds": [
+        "acm_challenges",
+        "acm_tactical"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "Retail challenge #16: High-speed lunge including airtime and grapple.",
+      "releaseScope": "2013_retail_mp",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "scene",
+        "front_if_actor",
+        "back_if_actor",
+        "animation_if_movable"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "launch_pose",
+        "airborne",
+        "impact"
+      ],
+      "risk": "gameplay_named_but_sprite_frames_missing"
+    },
+    {
+      "id": "v71-acm13-lurk-shock",
+      "game": "ACM13",
+      "work": "ACM13",
+      "name": "Lurker Shockwave Pounce",
+      "kind": "attack",
+      "sourceIds": [
+        "acm_challenges",
+        "acm_tactical"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "Retail challenge #20: Shockwave VFX distinct from actor silhouette.",
+      "releaseScope": "2013_retail_mp",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "scene",
+        "front_if_actor",
+        "back_if_actor",
+        "animation_if_movable"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "shockwave",
+        "leap",
+        "impact"
+      ],
+      "risk": "gameplay_named_but_sprite_frames_missing"
+    },
+    {
+      "id": "v71-acm13-head-smart",
+      "game": "ACM13",
+      "work": "ACM13",
+      "name": "Smartgun Headset",
+      "kind": "cosmetic",
+      "sourceIds": [
+        "acm_challenges",
+        "acm_tactical"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "Retail challenge #4: Marine helmet accessory not standalone character.",
+      "releaseScope": "2013_retail_mp",
+      "variantOf": "ACM13_weapon_or_helmet_base",
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "selected_game_model_front",
+        "back",
+        "side",
+        "base_skin_comparison"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "helmet",
+        "headset"
+      ],
+      "risk": "gameplay_named_but_sprite_frames_missing"
+    },
+    {
+      "id": "v71-acm13-pulse-old",
+      "game": "ACM13",
+      "work": "ACM13",
+      "name": "Pulse Rifle Skin: Old Glory",
+      "kind": "cosmetic",
+      "sourceIds": [
+        "acm_challenges",
+        "acm_tactical"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "Retail challenge: Challenge gun paint, not separate M41A canonical weapon.",
+      "releaseScope": "2013_retail_mp",
+      "variantOf": "ACM13_weapon_or_helmet_base",
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "selected_game_model_front",
+        "back",
+        "side",
+        "base_skin_comparison"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "albedo_material",
+        "weapon_shell"
+      ],
+      "risk": "gameplay_named_but_sprite_frames_missing"
+    },
+    {
+      "id": "v71-acm13-shot-hot",
+      "game": "ACM13",
+      "work": "ACM13",
+      "name": "Pump Shotgun Skin: Hot Rod",
+      "kind": "cosmetic",
+      "sourceIds": [
+        "acm_challenges",
+        "acm_tactical"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "Retail challenge: Challenge gun paint, no new ballistics.",
+      "releaseScope": "2013_retail_mp",
+      "variantOf": "ACM13_weapon_or_helmet_base",
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "selected_game_model_front",
+        "back",
+        "side",
+        "base_skin_comparison"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "albedo_material",
+        "weapon_shell"
+      ],
+      "risk": "gameplay_named_but_sprite_frames_missing"
+    },
+    {
+      "id": "v71-acm13-combat-gold",
+      "game": "ACM13",
+      "work": "ACM13",
+      "name": "Combat Pistol Skin: Gold Rush",
+      "kind": "cosmetic",
+      "sourceIds": [
+        "acm_challenges",
+        "acm_tactical"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "Retail challenge: Challenge gun finish, not new handgun model.",
+      "releaseScope": "2013_retail_mp",
+      "variantOf": "ACM13_weapon_or_helmet_base",
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "selected_game_model_front",
+        "back",
+        "side",
+        "base_skin_comparison"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "albedo_material",
+        "weapon_shell"
+      ],
+      "risk": "gameplay_named_but_sprite_frames_missing"
+    },
+    {
+      "id": "v71-acm13-beta2011",
+      "game": "ACM13",
+      "work": "ACM13",
+      "name": "May 2011 beta Xenomorph appearance menu",
+      "kind": "production_variant",
+      "sourceIds": [
+        "acm_builds",
+        "acm_history"
+      ],
+      "sourcePrecision": "game_context",
+      "sourceClaim": "Prerelase menu reportedly disabled for Xenomorph at the time; final retail includes customizable heads and skins. A menu state is not proof of cancelled Xeno skin.",
+      "releaseScope": "may_2011_prerelease_only",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "scene",
+        "front_if_actor",
+        "back_if_actor",
+        "animation_if_movable"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "beta_menu",
+        "final_retail_menu",
+        "version_stamps"
+      ],
+      "risk": "community_build_report_not_cut_content"
+    },
+    {
+      "id": "v71-dark23-queen",
+      "game": "DARK23",
+      "work": "DARK23",
+      "name": "Queen model — artist presentation",
+      "kind": "boss",
+      "sourceIds": [
+        "dark_queen",
+        "dark_enemies"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "Artist states animations and presentation screenshots are NOT retail captures, LOD model design.",
+      "releaseScope": "dark_descent_2023",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "front",
+        "side_left",
+        "side_right",
+        "back",
+        "movement",
+        "attack",
+        "death",
+        "projectile_if_any"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "body",
+        "tail",
+        "secondary_jaw",
+        "acid_or_other_projectile",
+        "hit_and_death_fx"
+      ],
+      "risk": "artist_presentation_not_certified_retail"
+    },
+    {
+      "id": "v71-dark23-drone",
+      "game": "DARK23",
+      "work": "DARK23",
+      "name": "Drone model — artist presentation",
+      "kind": "creature",
+      "sourceIds": [
+        "dark_drone",
+        "dark_enemies"
+      ],
+      "sourcePrecision": "game_context",
+      "sourceClaim": "Creator portfolio may include testing animations not in game.",
+      "releaseScope": "dark_descent_2023",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "front",
+        "side_left",
+        "side_right",
+        "back",
+        "movement",
+        "attack",
+        "death",
+        "projectile_if_any"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "body",
+        "tail",
+        "secondary_jaw",
+        "acid_or_other_projectile",
+        "hit_and_death_fx"
+      ],
+      "risk": "artist_presentation_not_certified_retail"
+    },
+    {
+      "id": "v71-dark23-titan",
+      "game": "DARK23",
+      "work": "DARK23",
+      "name": "Titan — specific model and concepts",
+      "kind": "boss",
+      "sourceIds": [
+        "dark_titan",
+        "dark_concepts"
+      ],
+      "sourcePrecision": "game_context",
+      "sourceClaim": "Art concept is a separate evidence layer from final gameplay boss.",
+      "releaseScope": "dark_descent_2023",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "front",
+        "side_left",
+        "side_right",
+        "back",
+        "movement",
+        "attack",
+        "death",
+        "projectile_if_any"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "body",
+        "tail",
+        "secondary_jaw",
+        "acid_or_other_projectile",
+        "hit_and_death_fx"
+      ],
+      "risk": "artist_presentation_not_certified_retail"
+    },
+    {
+      "id": "v71-dark23-guardian",
+      "game": "DARK23",
+      "work": "DARK23",
+      "name": "Guardian of Darwin Era — enemy label",
+      "kind": "enemy",
+      "sourceIds": [
+        "dark_enemies",
+        "dark_store"
+      ],
+      "sourcePrecision": "game_context",
+      "sourceClaim": "Guide calls Guardians human Darwin Era members; model artist 'alien Guardian' title must NOT automatically be same identity.",
+      "releaseScope": "dark_descent_2023",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "scene",
+        "front_if_actor",
+        "back_if_actor",
+        "animation_if_movable"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "model_or_sprite",
+        "costume_details",
+        "animation_states"
+      ],
+      "risk": "artist_presentation_not_certified_retail"
+    },
+    {
+      "id": "v71-dark23-praetorian",
+      "game": "DARK23",
+      "work": "DARK23",
+      "name": "Praetorian — enemy guide",
+      "kind": "creature",
+      "sourceIds": [
+        "dark_art",
+        "dark_enemies"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "Named portfolio study and enemy guide; actual asset/model item pending.",
+      "releaseScope": "dark_descent_2023",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "front",
+        "side_left",
+        "side_right",
+        "back",
+        "movement",
+        "attack",
+        "death",
+        "projectile_if_any"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "body",
+        "tail",
+        "secondary_jaw",
+        "acid_or_other_projectile",
+        "hit_and_death_fx"
+      ],
+      "risk": "artist_presentation_not_certified_retail"
+    },
+    {
+      "id": "v71-dark23-runner",
+      "game": "DARK23",
+      "work": "DARK23",
+      "name": "Runner — enemy guide",
+      "kind": "creature",
+      "sourceIds": [
+        "dark_art",
+        "dark_enemies"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "Artist index names Runner, still need unique model page and game capture.",
+      "releaseScope": "dark_descent_2023",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "front",
+        "side_left",
+        "side_right",
+        "back",
+        "movement",
+        "attack",
+        "death",
+        "projectile_if_any"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "body",
+        "tail",
+        "secondary_jaw",
+        "acid_or_other_projectile",
+        "hit_and_death_fx"
+      ],
+      "risk": "artist_presentation_not_certified_retail"
+    },
+    {
+      "id": "v71-dark23-crusher",
+      "game": "DARK23",
+      "work": "DARK23",
+      "name": "Crusher — enemy guide",
+      "kind": "creature",
+      "sourceIds": [
+        "dark_art",
+        "dark_enemies"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "Artist index names Crusher, not identical to Fireteam Elite's.",
+      "releaseScope": "dark_descent_2023",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "front",
+        "side_left",
+        "side_right",
+        "back",
+        "movement",
+        "attack",
+        "death",
+        "projectile_if_any"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "body",
+        "tail",
+        "secondary_jaw",
+        "acid_or_other_projectile",
+        "hit_and_death_fx"
+      ],
+      "risk": "artist_presentation_not_certified_retail"
+    },
+    {
+      "id": "v71-dark23-ovomorph",
+      "game": "DARK23",
+      "work": "DARK23",
+      "name": "Ovomorph — artist asset index",
+      "kind": "creature",
+      "sourceIds": [
+        "dark_art",
+        "dark_enemies"
+      ],
+      "sourcePrecision": "subject_named",
+      "sourceClaim": "Egg model may have cinematic LOD, needs retail source.",
+      "releaseScope": "dark_descent_2023",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "front",
+        "side_left",
+        "side_right",
+        "back",
+        "movement",
+        "attack",
+        "death",
+        "projectile_if_any"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "body",
+        "tail",
+        "secondary_jaw",
+        "acid_or_other_projectile",
+        "hit_and_death_fx"
+      ],
+      "risk": "artist_presentation_not_certified_retail"
+    },
+    {
+      "id": "v71-primal02-predalien",
+      "game": "PRIMAL02",
+      "work": "PRIMAL02",
+      "name": "Predalien adult game model",
+      "kind": "creature",
+      "sourceIds": [
+        "primal_screens",
+        "primal_game"
+      ],
+      "sourcePrecision": "game_context",
+      "sourceClaim": "Fandom notes game Predalien differs from cover image; do not use cover as sprite.",
+      "releaseScope": "primal_hunt_2002",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "front",
+        "side_left",
+        "side_right",
+        "back",
+        "movement",
+        "attack",
+        "death",
+        "projectile_if_any"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "body",
+        "tail",
+        "secondary_jaw",
+        "acid_or_other_projectile",
+        "hit_and_death_fx"
+      ],
+      "risk": "image_caption_or_lore_not_full_sprite"
+    },
+    {
+      "id": "v71-primal02-ancient",
+      "game": "PRIMAL02",
+      "work": "PRIMAL02",
+      "name": "Ancient Predator",
+      "kind": "character",
+      "sourceIds": [
+        "primal_screens",
+        "primal_game"
+      ],
+      "sourcePrecision": "game_context",
+      "sourceClaim": "Two early missions 500 years prior to main timeline, skin and equipment separate.",
+      "releaseScope": "primal_hunt_2002",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "scene",
+        "front_if_actor",
+        "back_if_actor",
+        "animation_if_movable"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "model_or_sprite",
+        "costume_details",
+        "animation_states"
+      ],
+      "risk": "image_caption_or_lore_not_full_sprite"
+    },
+    {
+      "id": "v71-primal02-dunya",
+      "game": "PRIMAL02",
+      "work": "PRIMAL02",
+      "name": "Major Dunya",
+      "kind": "character",
+      "sourceIds": [
+        "primal_screens",
+        "primal_game"
+      ],
+      "sourcePrecision": "game_context",
+      "sourceClaim": "Corporate character not the same as Marine in 2001 base.",
+      "releaseScope": "primal_hunt_2002",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "scene",
+        "front_if_actor",
+        "back_if_actor",
+        "animation_if_movable"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "model_or_sprite",
+        "costume_details",
+        "animation_states"
+      ],
+      "risk": "image_caption_or_lore_not_full_sprite"
+    },
+    {
+      "id": "v71-primal02-flechette",
+      "game": "PRIMAL02",
+      "work": "PRIMAL02",
+      "name": "Predator Energy Flechette",
+      "kind": "weapon",
+      "sourceIds": [
+        "primal_screens",
+        "primal_game"
+      ],
+      "sourcePrecision": "game_context",
+      "sourceClaim": "Screenshot caption identifies energy flechette; projectile/heat FX.",
+      "releaseScope": "primal_hunt_2002",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "weapon_left",
+        "weapon_right",
+        "muzzle",
+        "reload",
+        "separate_projectile",
+        "held_pose"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "weapon_body",
+        "projectile",
+        "muzzle_flash",
+        "reload_part"
+      ],
+      "risk": "image_caption_or_lore_not_full_sprite"
+    },
+    {
+      "id": "v71-primal02-twopistols",
+      "game": "PRIMAL02",
+      "work": "PRIMAL02",
+      "name": "Dual pistols — corporate",
+      "kind": "weapon",
+      "sourceIds": [
+        "primal_screens",
+        "primal_game"
+      ],
+      "sourcePrecision": "game_context",
+      "sourceClaim": "Screenshot title identifies Dunya dual pistols.",
+      "releaseScope": "primal_hunt_2002",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "weapon_left",
+        "weapon_right",
+        "muzzle",
+        "reload",
+        "separate_projectile",
+        "held_pose"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "weapon_body",
+        "projectile",
+        "muzzle_flash",
+        "reload_part"
+      ],
+      "risk": "image_caption_or_lore_not_full_sprite"
+    },
+    {
+      "id": "v71-primal02-native",
+      "game": "PRIMAL02",
+      "work": "PRIMAL02",
+      "name": "LV-1201 native hostile fauna",
+      "kind": "creature",
+      "sourceIds": [
+        "primal_screens",
+        "primal_game"
+      ],
+      "sourcePrecision": "game_context",
+      "sourceClaim": "Non-Xenomorph indigenous lifeforms, do not label them alien caste.",
+      "releaseScope": "primal_hunt_2002",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "front",
+        "side_left",
+        "side_right",
+        "back",
+        "movement",
+        "attack",
+        "death",
+        "projectile_if_any"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "body",
+        "tail",
+        "secondary_jaw",
+        "acid_or_other_projectile",
+        "hit_and_death_fx"
+      ],
+      "risk": "image_caption_or_lore_not_full_sprite"
+    },
+    {
+      "id": "v71-primal02-chestbite",
+      "game": "PRIMAL02",
+      "work": "PRIMAL02",
+      "name": "Chestburster grate biting",
+      "kind": "attack",
+      "sourceIds": [
+        "primal_screens",
+        "primal_game"
+      ],
+      "sourcePrecision": "game_context",
+      "sourceClaim": "Screenshot caption confirms grate-cutting stealth sequence; hatchling state not adult.",
+      "releaseScope": "primal_hunt_2002",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "scene",
+        "front_if_actor",
+        "back_if_actor",
+        "animation_if_movable"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "model_or_sprite",
+        "costume_details",
+        "animation_states"
+      ],
+      "risk": "image_caption_or_lore_not_full_sprite"
+    },
+    {
+      "id": "v71-primal02-stasis",
+      "game": "PRIMAL02",
+      "work": "PRIMAL02",
+      "name": "Predator stasis artifact",
+      "kind": "prop",
+      "sourceIds": [
+        "primal_screens",
+        "primal_game"
+      ],
+      "sourcePrecision": "game_context",
+      "sourceClaim": "Early chronology and later stasis release; standalone interactive environment object.",
+      "releaseScope": "primal_hunt_2002",
+      "variantOf": null,
+      "context": "gameplay_or_documented_customization",
+      "chapterTime": null,
+      "chapterTimeReview": null,
+      "alternateName": null,
+      "possibleExistingId": null,
+      "verificationState": "documentary_reference_not_screen_matched",
+      "observedViews": [],
+      "verifiedViews": [],
+      "missingViews": [
+        "scene",
+        "front_if_actor",
+        "back_if_actor",
+        "animation_if_movable"
+      ],
+      "productionReady": false,
+      "assetPresentInRepo": false,
+      "spriteAndAnimationStatus": "not_generated",
+      "rights": "not_cleared",
+      "actionables": [
+        "model_or_sprite",
+        "costume_details",
+        "animation_states"
+      ],
+      "risk": "image_caption_or_lore_not_full_sprite"
+    }
+  ],
+  "corrections": [
+    {
+      "code": "v71-rogue-edition",
+      "severity": "material",
+      "target": "v68-rogue24",
+      "finding": "2024 Rogue Incursion VR vs 2025 Evolved Edition non-VR are different retail editions; developer official Evolved roster includes Praetorian",
+      "required": "separate_edition_asset_entries"
+    },
+    {
+      "code": "v71-m41",
+      "severity": "material",
+      "target": "Rogue weapon naming",
+      "finding": "Developer interview explicitly M41 (not M41A) due earlier setting; equipment video labels M41",
+      "required": "do_not_inherit_m41a_1986_mesh"
+    },
+    {
+      "code": "v71-infestation",
+      "severity": "material",
+      "target": "five_boss_encounters",
+      "finding": "Three Queen battles, Jockey-Alien, Phobos Gorilla/Rhino hybrid; 'Empress' encounter label requires retail UI confirmation",
+      "required": "encounter_vs_species_split"
+    },
+    {
+      "code": "v71-acm",
+      "severity": "material",
+      "target": "MP_customization",
+      "finding": "Retail xenomorph head/skin unlocks exist; a disabled pre-release 2011 menu does not prove cut Xenomorph cosmetics",
+      "required": "versioned_beta_and_retail_status"
+    },
+    {
+      "code": "v71-art",
+      "severity": "scope_warning",
+      "target": "DarkDescent",
+      "finding": "Artist model presentation and test animation may not be retail assets; Guardian name may refer to different in-game role",
+      "required": "artist_vs_game_screen_comparison"
+    },
+    {
+      "code": "v71-skins",
+      "severity": "scope_warning",
+      "target": "ACM_MP",
+      "finding": "Named Soldier, Lurker, Spitter heads and skins are cosmetics, not unique Xenomorph castes",
+      "required": "parent_class_and_slot"
+    }
+  ],
+  "editionPolicies": {
+    "ROGUE24": "2024 VR game separate from 2025 Evolved Edition",
+    "ROGUE25": "2025 non-VR edition",
+    "INF11": "2011 Nintendo DS pixel art",
+    "ACM13": "2013 retail vs 2011 beta",
+    "DARK23": "2023 strategy top down vs artist model render",
+    "PRIMAL02": "2002 expansion; not base AVP2"
+  },
+  "review": {
+    "recordCount": 87,
+    "perGame": {
+      "ROGUE25": 22,
+      "INF11": 27,
+      "ACM13": 22,
+      "DARK23": 8,
+      "PRIMAL02": 8
+    },
+    "sources": 28,
+    "sourceUrlsUnique": 28,
+    "videoChapterAnchors": 14,
+    "individualSpriteAssetsCertified": 0,
+    "approvedViews": 0,
+    "productionReadyCount": 0,
+    "rightsCleared": 0,
+    "visualPreviewObservations": 0
+  }
+}
