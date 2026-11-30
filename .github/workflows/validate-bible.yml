@@ -218,6 +218,9 @@ jobs:
       - name: Validate Alien_base reference federation v0.78
         run: |
           python3 scripts/validate_alien_base_federation_v78.py
+      - name: Validate v0.79 original caste and variant snapshot
+        run: |
+          python3 scripts/validate_original_castes_v79.py
       - name: Setup Node for isolated simulation spike
         uses: actions/setup-node@v4
         with:

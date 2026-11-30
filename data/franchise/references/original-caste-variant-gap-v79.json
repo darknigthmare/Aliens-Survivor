@@ -1,0 +1,1130 @@
+{
+  "schemaVersion": "1.0.0",
+  "version": "v0.79",
+  "asOf": "2026-11-30",
+  "scope": "Audit of franchise-media original Xenomorph designs and KESTREL-9 game-original roles; intentionally not a canon promotion. Source research leads can be unverified or fan-labeled.",
+  "sourceOfTruth": "darknigthmare/alien_base",
+  "sourceCatalogs": {
+    "centralEntities": "data/entities.v1.json",
+    "survivorOriginal": "https://github.com/darknigthmare/Aliens-Survivor/blob/main/data/original-expansion.json",
+    "survivorReferences": "data/research/aliens-survivor/2026-11-30/source/"
+  },
+  "mediaOriginals": [
+    {
+      "id": "missing-v79-001",
+      "name": "Royal Facehugger",
+      "work": "Aliens: Armageddon arcade",
+      "group": "game_original_morphology",
+      "identityGapStatus": "reference_indexed_missing_central_identity",
+      "referenceAlreadyIndexed": true,
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/infestation-armageddon-v28.json"
+      ],
+      "sourceUrls": [
+        "https://avp.fandom.com/wiki/Aliens%3A_Armageddon"
+      ],
+      "priority": "P0",
+      "requiredAction": "Create media-scoped species/variant profile and explicit unique silhouette/attack/hitbox",
+      "notes": "Original for this licensed arcade continuity; rights/meshes unverified",
+      "approvedVisualViews": [],
+      "productionReady": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "missing-v79-002",
+      "name": "Flying Facehugger",
+      "work": "Aliens: Armageddon arcade",
+      "group": "game_original_morphology",
+      "identityGapStatus": "reference_indexed_missing_central_identity",
+      "referenceAlreadyIndexed": true,
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/infestation-armageddon-v28.json"
+      ],
+      "sourceUrls": [
+        "https://avp.fandom.com/wiki/Aliens%3A_Armageddon"
+      ],
+      "priority": "P0",
+      "requiredAction": "Create media-scoped species/variant profile and explicit unique silhouette/attack/hitbox",
+      "notes": "Original for this licensed arcade continuity; rights/meshes unverified",
+      "approvedVisualViews": [],
+      "productionReady": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "missing-v79-003",
+      "name": "Giant Chestburster",
+      "work": "Aliens: Armageddon arcade",
+      "group": "game_original_morphology",
+      "identityGapStatus": "reference_indexed_missing_central_identity",
+      "referenceAlreadyIndexed": true,
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/infestation-armageddon-v28.json"
+      ],
+      "sourceUrls": [
+        "https://avp.fandom.com/wiki/Aliens%3A_Armageddon"
+      ],
+      "priority": "P0",
+      "requiredAction": "Create media-scoped species/variant profile and explicit unique silhouette/attack/hitbox",
+      "notes": "Original for this licensed arcade continuity; rights/meshes unverified",
+      "approvedVisualViews": [],
+      "productionReady": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "missing-v79-004",
+      "name": "Brown Drone",
+      "work": "Aliens: Armageddon arcade",
+      "group": "game_original_morphology",
+      "identityGapStatus": "reference_indexed_missing_central_identity",
+      "referenceAlreadyIndexed": true,
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/infestation-armageddon-v28.json"
+      ],
+      "sourceUrls": [
+        "https://avp.fandom.com/wiki/Aliens%3A_Armageddon"
+      ],
+      "priority": "P0",
+      "requiredAction": "Create media-scoped species/variant profile and explicit unique silhouette/attack/hitbox",
+      "notes": "Original for this licensed arcade continuity; rights/meshes unverified",
+      "approvedVisualViews": [],
+      "productionReady": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "missing-v79-005",
+      "name": "Hexapodal Flying Drone",
+      "work": "Aliens: Armageddon arcade",
+      "group": "game_original_morphology",
+      "identityGapStatus": "reference_indexed_missing_central_identity",
+      "referenceAlreadyIndexed": true,
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/infestation-armageddon-v28.json"
+      ],
+      "sourceUrls": [
+        "https://avp.fandom.com/wiki/Aliens%3A_Armageddon"
+      ],
+      "priority": "P0",
+      "requiredAction": "Create media-scoped species/variant profile and explicit unique silhouette/attack/hitbox",
+      "notes": "Original for this licensed arcade continuity; rights/meshes unverified",
+      "approvedVisualViews": [],
+      "productionReady": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "missing-v79-006",
+      "name": "Hexapedal Xenomorph",
+      "work": "Aliens: Armageddon arcade",
+      "group": "game_original_morphology",
+      "identityGapStatus": "reference_indexed_missing_central_identity",
+      "referenceAlreadyIndexed": true,
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/infestation-armageddon-v28.json"
+      ],
+      "sourceUrls": [
+        "https://avp.fandom.com/wiki/Aliens%3A_Armageddon"
+      ],
+      "priority": "P0",
+      "requiredAction": "Create media-scoped species/variant profile and explicit unique silhouette/attack/hitbox",
+      "notes": "Original for this licensed arcade continuity; rights/meshes unverified",
+      "approvedVisualViews": [],
+      "productionReady": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "missing-v79-007",
+      "name": "Quadrupedal spine-launching Xenomorph",
+      "work": "Aliens: Armageddon arcade",
+      "group": "game_original_morphology",
+      "identityGapStatus": "reference_indexed_missing_central_identity",
+      "referenceAlreadyIndexed": true,
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/infestation-armageddon-v28.json"
+      ],
+      "sourceUrls": [
+        "https://avp.fandom.com/wiki/Aliens%3A_Armageddon"
+      ],
+      "priority": "P0",
+      "requiredAction": "Create media-scoped species/variant profile and explicit unique silhouette/attack/hitbox",
+      "notes": "Original for this licensed arcade continuity; rights/meshes unverified",
+      "approvedVisualViews": [],
+      "productionReady": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "missing-v79-008",
+      "name": "Giant crested Xenomorph",
+      "work": "Aliens: Armageddon arcade",
+      "group": "game_original_morphology",
+      "identityGapStatus": "reference_indexed_missing_central_identity",
+      "referenceAlreadyIndexed": true,
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/infestation-armageddon-v28.json"
+      ],
+      "sourceUrls": [
+        "https://avp.fandom.com/wiki/Aliens%3A_Armageddon"
+      ],
+      "priority": "P0",
+      "requiredAction": "Create media-scoped species/variant profile and explicit unique silhouette/attack/hitbox",
+      "notes": "Original for this licensed arcade continuity; rights/meshes unverified",
+      "approvedVisualViews": [],
+      "productionReady": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "missing-v79-009",
+      "name": "Giant Flying Queen",
+      "work": "Aliens: Armageddon arcade",
+      "group": "game_original_morphology",
+      "identityGapStatus": "reference_indexed_missing_central_identity",
+      "referenceAlreadyIndexed": true,
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/infestation-armageddon-v28.json"
+      ],
+      "sourceUrls": [
+        "https://avp.fandom.com/wiki/Aliens%3A_Armageddon"
+      ],
+      "priority": "P0",
+      "requiredAction": "Create media-scoped species/variant profile and explicit unique silhouette/attack/hitbox",
+      "notes": "Original for this licensed arcade continuity; rights/meshes unverified",
+      "approvedVisualViews": [],
+      "productionReady": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "missing-v79-010",
+      "name": "Chrysalis",
+      "work": "Alien vs Predator Capcom CPS2 1994",
+      "group": "game_original_enemy",
+      "identityGapStatus": "reference_indexed_missing_central_identity",
+      "referenceAlreadyIndexed": true,
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/arcade-v24.json",
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/games-asset-evidence-v69.json"
+      ],
+      "sourceUrls": [
+        "https://avp.fandom.com/wiki/Alien_vs._Predator_%281994_arcade_game%29"
+      ],
+      "priority": "P0",
+      "requiredAction": "One media-scoped identity + animation/attack set, separate from film and NECA remakes",
+      "notes": "Rerelease or palette variants should link to parent, not new species",
+      "approvedVisualViews": [],
+      "productionReady": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "missing-v79-011",
+      "name": "Razor Claws",
+      "work": "Alien vs Predator Capcom CPS2 1994",
+      "group": "game_original_enemy",
+      "identityGapStatus": "reference_indexed_missing_central_identity",
+      "referenceAlreadyIndexed": true,
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/arcade-v24.json",
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/games-asset-evidence-v69.json"
+      ],
+      "sourceUrls": [
+        "https://avp.fandom.com/wiki/Alien_vs._Predator_%281994_arcade_game%29"
+      ],
+      "priority": "P0",
+      "requiredAction": "One media-scoped identity + animation/attack set, separate from film and NECA remakes",
+      "notes": "Rerelease or palette variants should link to parent, not new species",
+      "approvedVisualViews": [],
+      "productionReady": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "missing-v79-012",
+      "name": "Arachnoid",
+      "work": "Alien vs Predator Capcom CPS2 1994",
+      "group": "game_original_enemy",
+      "identityGapStatus": "reference_indexed_missing_central_identity",
+      "referenceAlreadyIndexed": true,
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/arcade-v24.json",
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/games-asset-evidence-v69.json"
+      ],
+      "sourceUrls": [
+        "https://avp.fandom.com/wiki/Alien_vs._Predator_%281994_arcade_game%29"
+      ],
+      "priority": "P0",
+      "requiredAction": "One media-scoped identity + animation/attack set, separate from film and NECA remakes",
+      "notes": "Rerelease or palette variants should link to parent, not new species",
+      "approvedVisualViews": [],
+      "productionReady": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "missing-v79-013",
+      "name": "Defender",
+      "work": "Alien vs Predator Capcom CPS2 1994",
+      "group": "game_original_enemy",
+      "identityGapStatus": "reference_indexed_missing_central_identity",
+      "referenceAlreadyIndexed": true,
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/arcade-v24.json",
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/games-asset-evidence-v69.json"
+      ],
+      "sourceUrls": [
+        "https://avp.fandom.com/wiki/Alien_vs._Predator_%281994_arcade_game%29"
+      ],
+      "priority": "P0",
+      "requiredAction": "One media-scoped identity + animation/attack set, separate from film and NECA remakes",
+      "notes": "Rerelease or palette variants should link to parent, not new species",
+      "approvedVisualViews": [],
+      "productionReady": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "missing-v79-014",
+      "name": "Smasher",
+      "work": "Alien vs Predator Capcom CPS2 1994",
+      "group": "game_original_enemy",
+      "identityGapStatus": "reference_indexed_missing_central_identity",
+      "referenceAlreadyIndexed": true,
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/arcade-v24.json",
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/games-asset-evidence-v69.json"
+      ],
+      "sourceUrls": [
+        "https://avp.fandom.com/wiki/Alien_vs._Predator_%281994_arcade_game%29"
+      ],
+      "priority": "P0",
+      "requiredAction": "One media-scoped identity + animation/attack set, separate from film and NECA remakes",
+      "notes": "Rerelease or palette variants should link to parent, not new species",
+      "approvedVisualViews": [],
+      "productionReady": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "missing-v79-015",
+      "name": "Royal Guard",
+      "work": "Alien vs Predator Capcom CPS2 1994",
+      "group": "game_original_enemy",
+      "identityGapStatus": "reference_indexed_missing_central_identity",
+      "referenceAlreadyIndexed": true,
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/arcade-v24.json",
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/games-asset-evidence-v69.json"
+      ],
+      "sourceUrls": [
+        "https://avp.fandom.com/wiki/Alien_vs._Predator_%281994_arcade_game%29"
+      ],
+      "priority": "P0",
+      "requiredAction": "One media-scoped identity + animation/attack set, separate from film and NECA remakes",
+      "notes": "Rerelease or palette variants should link to parent, not new species",
+      "approvedVisualViews": [],
+      "productionReady": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "missing-v79-016",
+      "name": "Shrinky-Dink Alien Quartet",
+      "work": "Aliens Konami arcade 1990",
+      "group": "game_original_enemy_or_regional_state",
+      "identityGapStatus": "new_specific_encounter_entry_missing",
+      "referenceAlreadyIndexed": true,
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/gameplay-gap-frames-v77.json"
+      ],
+      "sourceUrls": [
+        "https://www.arcade-history.com/game/63/aliens-model-gx875"
+      ],
+      "priority": "P0",
+      "requiredAction": "Verify JP/world revision with exact game frame and release-only behavior",
+      "notes": "Growth/swelling midboss; uploader nickname requires checking in-game art",
+      "approvedVisualViews": [],
+      "productionReady": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "missing-v79-017",
+      "name": "Shielded miniature Shrinky-Dink (Japanese version)",
+      "work": "Aliens Konami arcade 1990",
+      "group": "game_original_enemy_or_regional_state",
+      "identityGapStatus": "new_region_specific_visual_state_missing",
+      "referenceAlreadyIndexed": true,
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/gameplay-gap-frames-v77.json"
+      ],
+      "sourceUrls": [
+        "https://www.arcade-history.com/game/63/aliens-model-gx875"
+      ],
+      "priority": "P0",
+      "requiredAction": "Verify JP/world revision with exact game frame and release-only behavior",
+      "notes": "Smaller shielded version in JP release; not a separate canonical caste",
+      "approvedVisualViews": [],
+      "productionReady": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "missing-v79-018",
+      "name": "Flying Alien (Konami 1990)",
+      "work": "Aliens Konami arcade 1990",
+      "group": "game_original_enemy_or_regional_state",
+      "identityGapStatus": "reference_indexed_missing_central_identity",
+      "referenceAlreadyIndexed": true,
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/gameplay-gap-frames-v77.json"
+      ],
+      "sourceUrls": [
+        "https://www.arcade-history.com/game/63/aliens-model-gx875"
+      ],
+      "priority": "P0",
+      "requiredAction": "Verify JP/world revision with exact game frame and release-only behavior",
+      "notes": "Game-only airborne Alien, wings/motion; not SNES Bat",
+      "approvedVisualViews": [],
+      "productionReady": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "missing-v79-019",
+      "name": "Mutated humans / zombies (Konami)",
+      "work": "Aliens Konami arcade 1990",
+      "group": "game_original_enemy_or_regional_state",
+      "identityGapStatus": "non_xenomorph_enemy_classification_gap",
+      "referenceAlreadyIndexed": true,
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/gameplay-gap-frames-v77.json"
+      ],
+      "sourceUrls": [
+        "https://www.arcade-history.com/game/63/aliens-model-gx875"
+      ],
+      "priority": "P0",
+      "requiredAction": "Verify JP/world revision with exact game frame and release-only behavior",
+      "notes": "Mutated human enemy; should not appear as xenomorph caste",
+      "approvedVisualViews": [],
+      "productionReady": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "missing-v79-020",
+      "name": "K-Series Praetorian",
+      "work": "Aliens vs Predator: Extinction PS2/Xbox 2003",
+      "group": "licensed_experimental_bioform",
+      "identityGapStatus": "reference_indexed_missing_central_identity",
+      "referenceAlreadyIndexed": true,
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/games-asset-evidence-v69.json"
+      ],
+      "sourceUrls": [
+        "https://www.avpgalaxy.net/games/avp-extinction/aliens/"
+      ],
+      "priority": "P0",
+      "requiredAction": "Promote media-specific variant link below original lineage, do not create universal species",
+      "notes": "yellow-engineered lineage boss/royal form",
+      "approvedVisualViews": [],
+      "productionReady": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "missing-v79-021",
+      "name": "K-Series Queen",
+      "work": "Aliens vs Predator: Extinction PS2/Xbox 2003",
+      "group": "licensed_experimental_bioform",
+      "identityGapStatus": "reference_indexed_missing_central_identity",
+      "referenceAlreadyIndexed": true,
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/games-asset-evidence-v69.json"
+      ],
+      "sourceUrls": [
+        "https://www.avpgalaxy.net/games/avp-extinction/aliens/"
+      ],
+      "priority": "P0",
+      "requiredAction": "Promote media-specific variant link below original lineage, do not create universal species",
+      "notes": "engineered strain Queen, not generic LV-426 Queen",
+      "approvedVisualViews": [],
+      "productionReady": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "missing-v79-022",
+      "name": "Predalien Queen",
+      "work": "Aliens vs Predator: Extinction PS2/Xbox 2003",
+      "group": "licensed_experimental_bioform",
+      "identityGapStatus": "reference_indexed_missing_central_identity",
+      "referenceAlreadyIndexed": true,
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/games-asset-evidence-v69.json"
+      ],
+      "sourceUrls": [
+        "https://www.avpgalaxy.net/games/avp-extinction/aliens/"
+      ],
+      "priority": "P0",
+      "requiredAction": "Promote media-specific variant link below original lineage, do not create universal species",
+      "notes": "experiment-created hybrid; do not merge with generic Predalien",
+      "approvedVisualViews": [],
+      "productionReady": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "missing-v79-023",
+      "name": "Berserker Alien / Super-Predator-born hybrid",
+      "work": "AVP: Evolution 2013 mobile",
+      "group": "game_original_host_hybrid",
+      "identityGapStatus": "new_named_candidate_source_only",
+      "referenceAlreadyIndexed": false,
+      "referencePaths": [],
+      "sourceUrls": [
+        "https://www.avpcentral.com/predalien-xenomorphs-born-from-predators"
+      ],
+      "priority": "P0",
+      "requiredAction": "Find original iOS/Android retail gameplay and HUD/model proof before approving name",
+      "notes": "Third-party name and interpretation; keep as candidate, not verified official in-game label",
+      "approvedVisualViews": [],
+      "productionReady": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "missing-v79-024",
+      "name": "Jockey-Xenomorph",
+      "work": "Aliens: Infestation Nintendo DS 2011",
+      "group": "game_host_and_boss_morph",
+      "identityGapStatus": "reference_indexed_missing_central_identity",
+      "referenceAlreadyIndexed": true,
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/infestation-armageddon-v28.json"
+      ],
+      "sourceUrls": [
+        "https://www.nintendo.com/fr-fr/Jeux/Nintendo-DS/Aliens-Infestation-270000.html"
+      ],
+      "priority": "P0",
+      "requiredAction": "Verify boss visual separately from other Gorilla/Jockey references and add scoped boss identity",
+      "notes": "host-based DS boss not automatically established as a new global caste",
+      "approvedVisualViews": [],
+      "productionReady": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "missing-v79-025",
+      "name": "Gorilla Alien Praetorian",
+      "work": "Aliens: Infestation Nintendo DS 2011",
+      "group": "game_host_and_boss_morph",
+      "identityGapStatus": "reference_indexed_missing_central_identity",
+      "referenceAlreadyIndexed": true,
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/infestation-armageddon-v28.json"
+      ],
+      "sourceUrls": [
+        "https://www.nintendo.com/fr-fr/Jeux/Nintendo-DS/Aliens-Infestation-270000.html"
+      ],
+      "priority": "P0",
+      "requiredAction": "Verify boss visual separately from other Gorilla/Jockey references and add scoped boss identity",
+      "notes": "DS boss version not equivalent to Kenner/NECA Gorilla morphology",
+      "approvedVisualViews": [],
+      "productionReady": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "missing-v79-026",
+      "name": "Aquatic Alien",
+      "work": "Alien vs Predator SNES 1993",
+      "group": "game_original_boss",
+      "identityGapStatus": "reference_indexed_missing_central_identity",
+      "referenceAlreadyIndexed": true,
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/arcade-v24.json",
+        "data/research/aliens-survivor/2026-11-30/gameplay-remainders-v78.json"
+      ],
+      "sourceUrls": [
+        "https://strategywiki.org/wiki/Alien_vs_Predator/Walkthrough"
+      ],
+      "priority": "P0",
+      "requiredAction": "Use version-specific boss profile, sprite and movement evidence; link but never share toy mesh",
+      "notes": "SNES aquatic boss, uploader calls Croc",
+      "approvedVisualViews": [],
+      "productionReady": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "missing-v79-027",
+      "name": "Bat Alien",
+      "work": "Alien vs Predator SNES 1993",
+      "group": "game_original_boss",
+      "identityGapStatus": "reference_indexed_missing_central_identity",
+      "referenceAlreadyIndexed": true,
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/arcade-v24.json",
+        "data/research/aliens-survivor/2026-11-30/gameplay-remainders-v78.json"
+      ],
+      "sourceUrls": [
+        "https://strategywiki.org/wiki/Alien_vs_Predator/Walkthrough"
+      ],
+      "priority": "P0",
+      "requiredAction": "Use version-specific boss profile, sprite and movement evidence; link but never share toy mesh",
+      "notes": "SNES flying boss, uploader calls Gargoyle",
+      "approvedVisualViews": [],
+      "productionReady": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "missing-v79-028",
+      "name": "Snake Alien (SNES)",
+      "work": "Alien vs Predator SNES 1993",
+      "group": "game_original_boss",
+      "identityGapStatus": "reference_indexed_missing_central_identity",
+      "referenceAlreadyIndexed": true,
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/arcade-v24.json",
+        "data/research/aliens-survivor/2026-11-30/gameplay-remainders-v78.json"
+      ],
+      "sourceUrls": [
+        "https://strategywiki.org/wiki/Alien_vs_Predator/Walkthrough"
+      ],
+      "priority": "P0",
+      "requiredAction": "Use version-specific boss profile, sprite and movement evidence; link but never share toy mesh",
+      "notes": "SNES game model distinct from Kenner Snake figure",
+      "approvedVisualViews": [],
+      "productionReady": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "missing-v79-029",
+      "name": "King Alien (Kenner)",
+      "work": "Kenner/Hasbro Aliens toy line 1992–1998",
+      "group": "collector_original_variant",
+      "identityGapStatus": "collector_design_without_central_bio_identity",
+      "referenceAlreadyIndexed": false,
+      "referencePaths": [],
+      "sourceUrls": [
+        "https://www.figurerealm.com/actionfigure?action=seriesitemlist&id=189&mode=1&series=alienskenner&ssid=-1"
+      ],
+      "priority": "P1",
+      "requiredAction": "Create licensed-collectible-only identity with catalog, sculpt/mold/palette and pose evidence",
+      "notes": "figure exclusive, not universally accepted biological king caste",
+      "approvedVisualViews": [],
+      "productionReady": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "missing-v79-030",
+      "name": "Flying Queen (Kenner)",
+      "work": "Kenner/Hasbro Aliens toy line 1992–1998",
+      "group": "collector_original_variant",
+      "identityGapStatus": "collector_design_without_central_bio_identity",
+      "referenceAlreadyIndexed": true,
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/global-collectibles-v57.json"
+      ],
+      "sourceUrls": [
+        "https://www.figurerealm.com/actionfigure?action=seriesitemlist&id=189&mode=1&series=alienskenner&ssid=-1"
+      ],
+      "priority": "P1",
+      "requiredAction": "Create licensed-collectible-only identity with catalog, sculpt/mold/palette and pose evidence",
+      "notes": "independent toy design, not Armageddon boss",
+      "approvedVisualViews": [],
+      "productionReady": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "missing-v79-031",
+      "name": "Queen Facehugger (Kenner)",
+      "work": "Kenner/Hasbro Aliens toy line 1992–1998",
+      "group": "collector_original_variant",
+      "identityGapStatus": "collector_design_without_central_bio_identity",
+      "referenceAlreadyIndexed": true,
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/global-collectibles-v57.json"
+      ],
+      "sourceUrls": [
+        "https://www.figurerealm.com/actionfigure?action=seriesitemlist&id=189&mode=1&series=alienskenner&ssid=-1"
+      ],
+      "priority": "P1",
+      "requiredAction": "Create licensed-collectible-only identity with catalog, sculpt/mold/palette and pose evidence",
+      "notes": "toy life stage different from Armageddon Royal Facehugger",
+      "approvedVisualViews": [],
+      "productionReady": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "missing-v79-032",
+      "name": "Rhino Alien (Kenner)",
+      "work": "Kenner/Hasbro Aliens toy line 1992–1998",
+      "group": "collector_original_variant",
+      "identityGapStatus": "collector_design_without_central_bio_identity",
+      "referenceAlreadyIndexed": true,
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/global-collectibles-v57.json"
+      ],
+      "sourceUrls": [
+        "https://www.figurerealm.com/actionfigure?action=seriesitemlist&id=189&mode=1&series=alienskenner&ssid=-1"
+      ],
+      "priority": "P1",
+      "requiredAction": "Create licensed-collectible-only identity with catalog, sculpt/mold/palette and pose evidence",
+      "notes": "toy/host archetype, not Infestation Rhino/Gorilla",
+      "approvedVisualViews": [],
+      "productionReady": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "missing-v79-033",
+      "name": "Killer Crab Alien (Kenner)",
+      "work": "Kenner/Hasbro Aliens toy line 1992–1998",
+      "group": "collector_original_variant",
+      "identityGapStatus": "collector_design_without_central_bio_identity",
+      "referenceAlreadyIndexed": true,
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/ccg-kenner-v53.json"
+      ],
+      "sourceUrls": [
+        "https://www.figurerealm.com/actionfigure?action=seriesitemlist&id=189&mode=1&series=alienskenner&ssid=-1"
+      ],
+      "priority": "P1",
+      "requiredAction": "Create licensed-collectible-only identity with catalog, sculpt/mold/palette and pose evidence",
+      "notes": "original toy variant",
+      "approvedVisualViews": [],
+      "productionReady": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "missing-v79-034",
+      "name": "Wild Boar Alien (Kenner)",
+      "work": "Kenner/Hasbro Aliens toy line 1992–1998",
+      "group": "collector_original_variant",
+      "identityGapStatus": "collector_design_without_central_bio_identity",
+      "referenceAlreadyIndexed": true,
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/ccg-kenner-v53.json"
+      ],
+      "sourceUrls": [
+        "https://www.figurerealm.com/actionfigure?action=seriesitemlist&id=189&mode=1&series=alienskenner&ssid=-1"
+      ],
+      "priority": "P1",
+      "requiredAction": "Create licensed-collectible-only identity with catalog, sculpt/mold/palette and pose evidence",
+      "notes": "original toy variant",
+      "approvedVisualViews": [],
+      "productionReady": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "missing-v79-035",
+      "name": "Night Cougar Alien (Kenner)",
+      "work": "Kenner/Hasbro Aliens toy line 1992–1998",
+      "group": "collector_original_variant",
+      "identityGapStatus": "collector_repaint_not_new_caste",
+      "referenceAlreadyIndexed": true,
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/ccg-kenner-v53.json"
+      ],
+      "sourceUrls": [
+        "https://www.figurerealm.com/actionfigure?action=seriesitemlist&id=189&mode=1&series=alienskenner&ssid=-1"
+      ],
+      "priority": "P1",
+      "requiredAction": "Create licensed-collectible-only identity with catalog, sculpt/mold/palette and pose evidence",
+      "notes": "related Panther sculpt / repaint variants: confirm mold and edition",
+      "approvedVisualViews": [],
+      "productionReady": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "missing-v79-036",
+      "name": "Swarm Alien (Kenner)",
+      "work": "Kenner/Hasbro Aliens toy line 1992–1998",
+      "group": "collector_original_variant",
+      "identityGapStatus": "collector_design_without_central_bio_identity",
+      "referenceAlreadyIndexed": false,
+      "referencePaths": [],
+      "sourceUrls": [
+        "https://www.figurerealm.com/actionfigure?action=seriesitemlist&id=189&mode=1&series=alienskenner&ssid=-1"
+      ],
+      "priority": "P1",
+      "requiredAction": "Create licensed-collectible-only identity with catalog, sculpt/mold/palette and pose evidence",
+      "notes": "electronic toy, do not attribute its action to a film",
+      "approvedVisualViews": [],
+      "productionReady": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "missing-v79-037",
+      "name": "Acid Alien (Kenner Hive Wars)",
+      "work": "Kenner/Hasbro Aliens toy line 1992–1998",
+      "group": "collector_original_variant",
+      "identityGapStatus": "collector_design_without_central_bio_identity",
+      "referenceAlreadyIndexed": false,
+      "referencePaths": [],
+      "sourceUrls": [
+        "https://www.figurerealm.com/actionfigure?action=seriesitemlist&id=189&mode=1&series=alienskenner&ssid=-1"
+      ],
+      "priority": "P1",
+      "requiredAction": "Create licensed-collectible-only identity with catalog, sculpt/mold/palette and pose evidence",
+      "notes": "1998 toy/release edition only",
+      "approvedVisualViews": [],
+      "productionReady": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "rights": "not_cleared"
+    }
+  ],
+  "kestrelOriginalRoles": [
+    {
+      "id": "ori_duct_stalker",
+      "name": "Rôdeur de conduit",
+      "derivedFromEnemyId": "xeno_drone_generic",
+      "role": "ambush_from_connected_vent",
+      "continuity": "ORI_KESTREL_9",
+      "status": "existing_original_gameplay_role_NOT_distinct_biological_caste",
+      "reference": "darknigthmare/Aliens-Survivor/data/original-expansion.json",
+      "gameplayStatus": "spec_only",
+      "visualStatus": "unverified",
+      "priority": "P1",
+      "distinctSpeciesEvidence": false,
+      "need": "Separate morphologic model/host/reproductive role proof before advancing from specialized role to new original caste."
+    },
+    {
+      "id": "ori_resin_worker",
+      "name": "Ouvrier de résine",
+      "derivedFromEnemyId": "xeno_warrior_1986",
+      "role": "occupy_nest_obstacle",
+      "continuity": "ORI_KESTREL_9",
+      "status": "existing_original_gameplay_role_NOT_distinct_biological_caste",
+      "reference": "darknigthmare/Aliens-Survivor/data/original-expansion.json",
+      "gameplayStatus": "spec_only",
+      "visualStatus": "unverified",
+      "priority": "P1",
+      "distinctSpeciesEvidence": false,
+      "need": "Separate morphologic model/host/reproductive role proof before advancing from specialized role to new original caste."
+    },
+    {
+      "id": "ori_brine_runner",
+      "name": "Coureur de saumure",
+      "derivedFromEnemyId": "xeno_drone_generic",
+      "role": "flank_wet_floor",
+      "continuity": "ORI_KESTREL_9",
+      "status": "existing_original_gameplay_role_NOT_distinct_biological_caste",
+      "reference": "darknigthmare/Aliens-Survivor/data/original-expansion.json",
+      "gameplayStatus": "spec_only",
+      "visualStatus": "unverified",
+      "priority": "P1",
+      "distinctSpeciesEvidence": false,
+      "need": "Separate morphologic model/host/reproductive role proof before advancing from specialized role to new original caste."
+    },
+    {
+      "id": "ori_ash_guard",
+      "name": "Garde des cendres",
+      "derivedFromEnemyId": "xeno_warrior_1986",
+      "role": "hold_heated_lane",
+      "continuity": "ORI_KESTREL_9",
+      "status": "existing_original_gameplay_role_NOT_distinct_biological_caste",
+      "reference": "darknigthmare/Aliens-Survivor/data/original-expansion.json",
+      "gameplayStatus": "spec_only",
+      "visualStatus": "unverified",
+      "priority": "P1",
+      "distinctSpeciesEvidence": false,
+      "need": "Separate morphologic model/host/reproductive role proof before advancing from specialized role to new original caste."
+    },
+    {
+      "id": "ori_tunnel_burster",
+      "name": "Juvénile de tunnel",
+      "derivedFromEnemyId": "xeno_chestburster",
+      "role": "run_between_holes",
+      "continuity": "ORI_KESTREL_9",
+      "status": "existing_original_gameplay_role_NOT_distinct_biological_caste",
+      "reference": "darknigthmare/Aliens-Survivor/data/original-expansion.json",
+      "gameplayStatus": "spec_only",
+      "visualStatus": "unverified",
+      "priority": "P1",
+      "distinctSpeciesEvidence": false,
+      "need": "Separate morphologic model/host/reproductive role proof before advancing from specialized role to new original caste."
+    },
+    {
+      "id": "ori_scaffold_crawler",
+      "name": "Grimpeur d'échafaudage",
+      "derivedFromEnemyId": "xeno_drone_generic",
+      "role": "vertical_flank",
+      "continuity": "ORI_KESTREL_9",
+      "status": "existing_original_gameplay_role_NOT_distinct_biological_caste",
+      "reference": "darknigthmare/Aliens-Survivor/data/original-expansion.json",
+      "gameplayStatus": "spec_only",
+      "visualStatus": "unverified",
+      "priority": "P1",
+      "distinctSpeciesEvidence": false,
+      "need": "Separate morphologic model/host/reproductive role proof before advancing from specialized role to new original caste."
+    },
+    {
+      "id": "ori_slag_bulwark",
+      "name": "Rempart de laitier",
+      "derivedFromEnemyId": "xeno_warrior_1986",
+      "role": "slow_push_with_debris",
+      "continuity": "ORI_KESTREL_9",
+      "status": "existing_original_gameplay_role_NOT_distinct_biological_caste",
+      "reference": "darknigthmare/Aliens-Survivor/data/original-expansion.json",
+      "gameplayStatus": "spec_only",
+      "visualStatus": "unverified",
+      "priority": "P1",
+      "distinctSpeciesEvidence": false,
+      "need": "Separate morphologic model/host/reproductive role proof before advancing from specialized role to new original caste."
+    },
+    {
+      "id": "ori_hatchling_cluster",
+      "name": "Groupe de petites proies",
+      "derivedFromEnemyId": "xeno_facehugger",
+      "role": "clustered_small_rush",
+      "continuity": "ORI_KESTREL_9",
+      "status": "existing_original_gameplay_role_NOT_distinct_biological_caste",
+      "reference": "darknigthmare/Aliens-Survivor/data/original-expansion.json",
+      "gameplayStatus": "spec_only",
+      "visualStatus": "unverified",
+      "priority": "P1",
+      "distinctSpeciesEvidence": false,
+      "need": "Separate morphologic model/host/reproductive role proof before advancing from specialized role to new original caste."
+    },
+    {
+      "id": "ori_acid_ambusher",
+      "name": "Embusqué corrosif",
+      "derivedFromEnemyId": "xeno_warrior_1986",
+      "role": "leave_acid_only_when_hit",
+      "continuity": "ORI_KESTREL_9",
+      "status": "existing_original_gameplay_role_NOT_distinct_biological_caste",
+      "reference": "darknigthmare/Aliens-Survivor/data/original-expansion.json",
+      "gameplayStatus": "spec_only",
+      "visualStatus": "unverified",
+      "priority": "P1",
+      "distinctSpeciesEvidence": false,
+      "need": "Separate morphologic model/host/reproductive role proof before advancing from specialized role to new original caste."
+    },
+    {
+      "id": "ori_coolant_stalker",
+      "name": "Rôdeur des refroidisseurs",
+      "derivedFromEnemyId": "xeno_drone_generic",
+      "role": "hide_in_vapor",
+      "continuity": "ORI_KESTREL_9",
+      "status": "existing_original_gameplay_role_NOT_distinct_biological_caste",
+      "reference": "darknigthmare/Aliens-Survivor/data/original-expansion.json",
+      "gameplayStatus": "spec_only",
+      "visualStatus": "unverified",
+      "priority": "P1",
+      "distinctSpeciesEvidence": false,
+      "need": "Separate morphologic model/host/reproductive role proof before advancing from specialized role to new original caste."
+    },
+    {
+      "id": "ori_rail_climber",
+      "name": "Grimpeur du rail",
+      "derivedFromEnemyId": "xeno_drone_generic",
+      "role": "ceiling_to_rail_jump",
+      "continuity": "ORI_KESTREL_9",
+      "status": "existing_original_gameplay_role_NOT_distinct_biological_caste",
+      "reference": "darknigthmare/Aliens-Survivor/data/original-expansion.json",
+      "gameplayStatus": "spec_only",
+      "visualStatus": "unverified",
+      "priority": "P1",
+      "distinctSpeciesEvidence": false,
+      "need": "Separate morphologic model/host/reproductive role proof before advancing from specialized role to new original caste."
+    },
+    {
+      "id": "ori_drain_skimmer",
+      "name": "Écumeur d'égout",
+      "derivedFromEnemyId": "xeno_drone_generic",
+      "role": "waterline_chase",
+      "continuity": "ORI_KESTREL_9",
+      "status": "existing_original_gameplay_role_NOT_distinct_biological_caste",
+      "reference": "darknigthmare/Aliens-Survivor/data/original-expansion.json",
+      "gameplayStatus": "spec_only",
+      "visualStatus": "unverified",
+      "priority": "P1",
+      "distinctSpeciesEvidence": false,
+      "need": "Separate morphologic model/host/reproductive role proof before advancing from specialized role to new original caste."
+    },
+    {
+      "id": "ori_pressure_hunter",
+      "name": "Chasseur de pression",
+      "derivedFromEnemyId": "xeno_warrior_1986",
+      "role": "rush_on_pressure_cycle",
+      "continuity": "ORI_KESTREL_9",
+      "status": "existing_original_gameplay_role_NOT_distinct_biological_caste",
+      "reference": "darknigthmare/Aliens-Survivor/data/original-expansion.json",
+      "gameplayStatus": "spec_only",
+      "visualStatus": "unverified",
+      "priority": "P1",
+      "distinctSpeciesEvidence": false,
+      "need": "Separate morphologic model/host/reproductive role proof before advancing from specialized role to new original caste."
+    },
+    {
+      "id": "ori_conduit_lurker",
+      "name": "Guetteur de gaines",
+      "derivedFromEnemyId": "xeno_drone_generic",
+      "role": "hold_vent_exit",
+      "continuity": "ORI_KESTREL_9",
+      "status": "existing_original_gameplay_role_NOT_distinct_biological_caste",
+      "reference": "darknigthmare/Aliens-Survivor/data/original-expansion.json",
+      "gameplayStatus": "spec_only",
+      "visualStatus": "unverified",
+      "priority": "P1",
+      "distinctSpeciesEvidence": false,
+      "need": "Separate morphologic model/host/reproductive role proof before advancing from specialized role to new original caste."
+    },
+    {
+      "id": "ori_flood_warrior",
+      "name": "Warrior des bassins",
+      "derivedFromEnemyId": "xeno_warrior_1986",
+      "role": "attack_at_water_edge",
+      "continuity": "ORI_KESTREL_9",
+      "status": "existing_original_gameplay_role_NOT_distinct_biological_caste",
+      "reference": "darknigthmare/Aliens-Survivor/data/original-expansion.json",
+      "gameplayStatus": "spec_only",
+      "visualStatus": "unverified",
+      "priority": "P1",
+      "distinctSpeciesEvidence": false,
+      "need": "Separate morphologic model/host/reproductive role proof before advancing from specialized role to new original caste."
+    },
+    {
+      "id": "ori_thermal_scout",
+      "name": "Éclaireur des machines",
+      "derivedFromEnemyId": "xeno_drone_generic",
+      "role": "track_hot_zones",
+      "continuity": "ORI_KESTREL_9",
+      "status": "existing_original_gameplay_role_NOT_distinct_biological_caste",
+      "reference": "darknigthmare/Aliens-Survivor/data/original-expansion.json",
+      "gameplayStatus": "spec_only",
+      "visualStatus": "unverified",
+      "priority": "P1",
+      "distinctSpeciesEvidence": false,
+      "need": "Separate morphologic model/host/reproductive role proof before advancing from specialized role to new original caste."
+    },
+    {
+      "id": "ori_chamber_guardian",
+      "name": "Gardien de chambre",
+      "derivedFromEnemyId": "xeno_warrior_1986",
+      "role": "defend_egg_sockets",
+      "continuity": "ORI_KESTREL_9",
+      "status": "existing_original_gameplay_role_NOT_distinct_biological_caste",
+      "reference": "darknigthmare/Aliens-Survivor/data/original-expansion.json",
+      "gameplayStatus": "spec_only",
+      "visualStatus": "unverified",
+      "priority": "P1",
+      "distinctSpeciesEvidence": false,
+      "need": "Separate morphologic model/host/reproductive role proof before advancing from specialized role to new original caste."
+    },
+    {
+      "id": "ori_vacuum_stowaway",
+      "name": "Intrus de soute",
+      "derivedFromEnemyId": "xeno_drone_generic",
+      "role": "stealth_beyond_airlock",
+      "continuity": "ORI_KESTREL_9",
+      "status": "existing_original_gameplay_role_NOT_distinct_biological_caste",
+      "reference": "darknigthmare/Aliens-Survivor/data/original-expansion.json",
+      "gameplayStatus": "spec_only",
+      "visualStatus": "unverified",
+      "priority": "P1",
+      "distinctSpeciesEvidence": false,
+      "need": "Separate morphologic model/host/reproductive role proof before advancing from specialized role to new original caste."
+    },
+    {
+      "id": "ori_freight_runner",
+      "name": "Coureur de fret",
+      "derivedFromEnemyId": "xeno_drone_generic",
+      "role": "dash_between_containers",
+      "continuity": "ORI_KESTREL_9",
+      "status": "existing_original_gameplay_role_NOT_distinct_biological_caste",
+      "reference": "darknigthmare/Aliens-Survivor/data/original-expansion.json",
+      "gameplayStatus": "spec_only",
+      "visualStatus": "unverified",
+      "priority": "P1",
+      "distinctSpeciesEvidence": false,
+      "need": "Separate morphologic model/host/reproductive role proof before advancing from specialized role to new original caste."
+    },
+    {
+      "id": "ori_hive_sentinel",
+      "name": "Sentinelle du nid",
+      "derivedFromEnemyId": "xeno_warrior_1986",
+      "role": "hold_final_approach",
+      "continuity": "ORI_KESTREL_9",
+      "status": "existing_original_gameplay_role_NOT_distinct_biological_caste",
+      "reference": "darknigthmare/Aliens-Survivor/data/original-expansion.json",
+      "gameplayStatus": "spec_only",
+      "visualStatus": "unverified",
+      "priority": "P1",
+      "distinctSpeciesEvidence": false,
+      "need": "Separate morphologic model/host/reproductive role proof before advancing from specialized role to new original caste."
+    }
+  ],
+  "summary": {
+    "mediaOriginalVariantCandidates": 37,
+    "gameOriginalRolesAlreadyPlanned": 20,
+    "kestrelTrueDistinctNewCasteDefinitionsConfirmed": 0,
+    "sourceUniqueCastePromotionsApproved": 0,
+    "uniqueCentralNameMatches": 0,
+    "visualViewsApproved": 0,
+    "spritesProduced": 0,
+    "rightsCleared": 0
+  },
+  "taxonomy": {
+    "formalCastes": "Requires in-universe biological reproductive/hive role, not a new skin or gameplay attack.",
+    "gameUniqueMorph": "Distinct model from a particular shipped licensed game, NOT universally canon.",
+    "hostMorph": "Morphology caused by host or experiment, should retain ancestry and continuity.",
+    "regionalVariant": "Only if the platform/build demonstrably has a different sprite/model or mechanic.",
+    "collectorDesign": "Licensed toy/figure can have its own source line, not automatically film or shipped game design.",
+    "gameOriginalRole": "Survivor KESTREL original enemy may be a specialization of existing Alien and should not be auto-promoted.",
+    "workingNames": "Uploader names, wiki labels and early concepts remain unverified unless primary/retail evidence is inspected."
+  }
+}
