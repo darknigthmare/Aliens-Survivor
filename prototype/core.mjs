@@ -341,6 +341,22 @@ function hurtEnemy(s,e,amount,source=null){
   e.hp-=amount;if(e.hp<=0)kill(s,e);
 }
 function damage(s,amount){if(s.p.invuln>0)return;s.p.hp=Math.max(0,s.p.hp-amount);s.p.invuln=36;if(!s.p.hp){s.state="dead";event(s,"Signal perdu.");}}
+// Anchored leaps always move through the real nav grid and stop at solid geometry.
+function advanceAnchoredRush(s,e,p,countField,angleField,speed){
+  const ox=e.x,oy=e.y,amount=speed/TICK;
+  e[countField]--;
+  move(s.grid,e,Math.cos(e[angleField])*amount,Math.sin(e[angleField])*amount);
+  if(Math.hypot(e.x-ox,e.y-oy)<amount*.3)e[countField]=0;
+  if(dist(e,p)<e.r+p.r+3&&s.tick>=e.nextHit&&clearLine(s.grid,e,p)){
+    damage(s,Math.max(1,e.damage-p.armor));
+    e.nextHit=s.tick+50;e[countField]=0;
+  }
+}
+function anchorPulse(s,e,kind,radius){
+  if(s.effects.length<300)s.effects.push({
+    x:e.x,y:e.y,angle:0,range:radius,half:Math.PI,until:s.tick+12,kind
+  });
+}
 function fireWeapon(s,id,state,evolved,manualReload=false){
   const p=s.p,w=WEAPON_DEFS[id],rank=passiveRank(s,w.passive);
   state.cooldown=Math.max(0,state.cooldown-1);
@@ -405,8 +421,15 @@ export function step(s,input={}){
     const alarm=s.tick<s.alarmUntil;
     const roll=random(s);
     const biomeRoll=seconds>95?random(s):1;
+    const anchorRoll=seconds>110?random(s):1;
     const hasEgg=s.enemies.some(e=>e.type==="egg"&&!e.dead);
-    const type=seconds>165&&biomeRoll<.06?"ori_thermal_scout":
+    const type=seconds>190&&anchorRoll<.03?"ori_vacuum_stowaway":
+      seconds>180&&anchorRoll<.06?"ori_rail_climber":
+      seconds>155&&anchorRoll<.09?"ori_scaffold_crawler":
+      seconds>145&&anchorRoll<.12?"ori_tunnel_burster":
+      seconds>130&&anchorRoll<.15?"ori_conduit_lurker":
+      seconds>110&&anchorRoll<.18?"ori_duct_stalker":
+      seconds>165&&biomeRoll<.06?"ori_thermal_scout":
       seconds>145&&biomeRoll<.12?"ori_freight_runner":
       seconds>135&&biomeRoll<.18?"ori_ash_guard":
       seconds>120&&biomeRoll<.24?"ori_flood_warrior":
@@ -574,6 +597,69 @@ export function step(s,input={}){
       if(e.freightWindup>0){if(--e.freightWindup===0)e.freightTicks=19;continue;}
       if(nearFreight(e.x,e.y)&&d>70&&d<255&&s.tick>=e.freightReady&&clearLine(s.grid,e,p)){
         e.freightAngle=Math.atan2(p.y-e.y,p.x-e.x);e.freightWindup=25;e.freightReady=s.tick+170;continue;
+      }
+    }
+    if(e.type==="ori_duct_stalker"){
+      if(e.ventTicks>0){advanceAnchoredRush(s,e,p,"ventTicks","ventAngle",165);continue;}
+      if(e.ventWindup>0){
+        if(--e.ventWindup===0){anchorPulse(s,e,"vent_debris",24);e.ventTicks=17;}
+        continue;
+      }
+      if(nearAnchors(e,VENT_NODES,38)&&d>60&&d<245&&s.tick>=e.ventReady&&clearLine(s.grid,e,p)){
+        e.ventAngle=Math.atan2(p.y-e.y,p.x-e.x);e.ventWindup=28;e.ventReady=s.tick+175;continue;
+      }
+    }
+    if(e.type==="ori_conduit_lurker"){
+      if(e.foldTicks>0){advanceAnchoredRush(s,e,p,"foldTicks","foldAngle",168);continue;}
+      if(e.foldWindup>0){
+        if(--e.foldWindup===0){anchorPulse(s,e,"vent_unfold",25);e.foldTicks=14;}
+        continue;
+      }
+      if(nearAnchors(e,VENT_NODES,29)&&d>30&&d<140&&s.tick>=e.foldReady&&clearLine(s.grid,e,p)){
+        e.foldAngle=Math.atan2(p.y-e.y,p.x-e.x);e.foldWindup=31;e.foldReady=s.tick+190;continue;
+      }
+    }
+    if(e.type==="ori_tunnel_burster"){
+      if(e.tremorTicks>0){advanceAnchoredRush(s,e,p,"tremorTicks","tremorAngle",188);continue;}
+      if(e.tremorWindup>0){
+        if(--e.tremorWindup===0){anchorPulse(s,e,"tunnel_debris",30);e.tremorTicks=20;}
+        continue;
+      }
+      if(nearAnchors(e,TUNNEL_NODES,34)&&d>55&&d<205&&s.tick>=e.tremorReady&&clearLine(s.grid,e,p)){
+        e.tremorAngle=Math.atan2(p.y-e.y,p.x-e.x);e.tremorWindup=35;e.tremorReady=s.tick+190;continue;
+      }
+    }
+    if(e.type==="ori_scaffold_crawler"){
+      if(e.scaffoldTicks>0){advanceAnchoredRush(s,e,p,"scaffoldTicks","scaffoldAngle",176);continue;}
+      if(e.scaffoldWindup>0){
+        if(--e.scaffoldWindup===0){anchorPulse(s,e,"scaffold_dust",26);e.scaffoldTicks=14;}
+        continue;
+      }
+      if(nearAnchors(e,SCAFFOLD_POSTS,39)&&d>55&&d<200&&s.tick>=e.scaffoldReady&&clearLine(s.grid,e,p)){
+        e.scaffoldAngle=Math.atan2(p.y-e.y,p.x-e.x);e.scaffoldWindup=29;e.scaffoldReady=s.tick+165;continue;
+      }
+    }
+    if(e.type==="ori_rail_climber"){
+      if(e.railTicks>0){advanceAnchoredRush(s,e,p,"railTicks","railAngle",170);continue;}
+      if(e.railWindup>0){
+        if(--e.railWindup===0){anchorPulse(s,e,"rail_drop",28);e.railTicks=15;}
+        continue;
+      }
+      if(distanceToRail(e,RAIL_TRACKS[e.railIndex])<35&&d>45&&d<172&&
+         s.tick>=e.railReady&&clearLine(s.grid,e,p)){
+        e.railAngle=Math.atan2(p.y-e.y,p.x-e.x);e.railWindup=23;e.railReady=s.tick+200;continue;
+      }
+    }
+    if(e.type==="ori_vacuum_stowaway"){
+      if(e.hatchTicks>0){advanceAnchoredRush(s,e,p,"hatchTicks","hatchAngle",180);continue;}
+      if(e.hatchWindup>0){
+        if(--e.hatchWindup===0){anchorPulse(s,e,"hatch_breach",36);e.hatchTicks=20;}
+        continue;
+      }
+      if(dist(e,HULL_HATCH)<45&&dist(p,HULL_HATCH)<225&&d>50&&
+         s.tick<s.alarmUntil&&s.tick>=e.hatchReady&&clearLine(s.grid,e,p)){
+        e.hatchAngle=Math.atan2(p.y-e.y,p.x-e.x);
+        e.hatchWindup=40;e.hatchReady=s.tick+240;continue;
       }
     }
     if(e.type==="ori_thermal_scout"&&inHeatZone(p.x,p.y)){
