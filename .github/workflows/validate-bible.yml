@@ -227,6 +227,16 @@ jobs:
       - name: Validate v0.81 media-original sprite production queue
         run: |
           python3 scripts/validate_media_originals_v81.py
+      - name: Validate v0.82 additional media-original morphology and attack workorders
+        run: |
+          python3 scripts/validate_media_originals_v82.py
+          python3 scripts/build_production_workorders.py > /tmp/media-asset-workorders-v82.json
+          python3 -c 'import json; d=json.load(open("/tmp/media-asset-workorders-v82.json")); assert d["mediaV82ResearchEntityCount"] == 21 and d["mediaV82EffectsCount"] == 6 and d["artEntityCount"] == 125 and d["mediaResearchEntityCount"] == 18'
+      - name: Upload v0.82 216 research-only sprite and FX workorders
+        uses: actions/upload-artifact@v4
+        with:
+          name: remaining-media-morphs-v82
+          path: /tmp/media-asset-workorders-v82.json
       - name: Setup Node for isolated simulation spike
         uses: actions/setup-node@v4
         with:

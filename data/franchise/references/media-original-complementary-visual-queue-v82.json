@@ -1,0 +1,1663 @@
+{
+  "schemaVersion": "1.0.0",
+  "version": "v0.82",
+  "asOf": "2026-11-30",
+  "purpose": "Exact complement of v79 37 candidate morphologies not already in v81 16 game-original visual queue; research workorders, NOT finished sprites or proof of distinct canon castes.",
+  "authoritativeRepository": "darknigthmare/alien_base",
+  "consumerRepository": "darknigthmare/Aliens-Survivor",
+  "priorCandidateRegistry": "data/research/aliens-survivor/2026-11-30/original-caste-variant-gap-v79.json",
+  "alreadyCoveredRegistry": "data/research/aliens-survivor/2026-11-30/game-original-visual-queue-v81.json",
+  "sources": {
+    "KON_REG": {
+      "url": "https://www.avpgalaxy.net/games/aliens-arcade/",
+      "type": "specialist-regional-comparison",
+      "scope": "1990 JP versus international, palette and mechanics not new biology"
+    },
+    "KON_GUIDE": {
+      "url": "https://gamefaqs.gamespot.com/arcade/583941-aliens/faqs/10271",
+      "type": "player-guide",
+      "scope": "Konami enemy/gameplay inventory; game-guide evidence not original ROM frames"
+    },
+    "EXT_MANUAL": {
+      "url": "https://gamingalexandria.com/ps2/Aliens%20Versus%20Predator%20Extinction/Aliens%20Versus%20Predator%20Extinction%20-%20Manual.pdf",
+      "type": "licensed-game-manual-scan",
+      "scope": "Confirms Praetorian=>Queen/Carrier/Ravager, purebreed vs host, NOT K-series named identity"
+    },
+    "EXT_ALIENS": {
+      "url": "https://www.avpgalaxy.net/games/avp-extinction/aliens/",
+      "type": "specialist-game-unit-roster",
+      "scope": "K-Series and media-specific strains; precise mesh still pending"
+    },
+    "EXT_STORY": {
+      "url": "https://strategywiki.org/wiki/Aliens_versus_Predator%3A_Extinction/Walkthrough",
+      "type": "walkthrough-third-party",
+      "scope": "Separately documents engineered yellow K-Series and experimental Predalien Queen"
+    },
+    "INF_NINTENDO": {
+      "url": "https://www.nintendo.com/fr-fr/Jeux/Nintendo-DS/Aliens-Infestation-270000.html",
+      "type": "publisher-game-page",
+      "scope": "Game, licensed 2011 DS edition; does NOT confirm boss names"
+    },
+    "INF_VIDEO": {
+      "url": "https://www.youtube.com/watch?v=deZMyVTMW6M",
+      "type": "uploader-longplay-chapters",
+      "scope": "Uploader marks Space Jockey Xeno 1:36:38 and Gorilla boss 3:05:51; frames not checked"
+    },
+    "INF_GALLERY": {
+      "url": "https://www.mobygames.com/game/53230/aliens-infestation/screenshots/",
+      "type": "screen-collection",
+      "scope": "Select screens to inspect; not character-specific confirmation"
+    },
+    "SN_GUIDE": {
+      "url": "https://strategywiki.org/wiki/Alien_vs_Predator/Walkthrough",
+      "type": "community-game-walkthrough",
+      "scope": "Boss forms Aquatic, Bat, Snake distinct from other media"
+    },
+    "SN_VIDEO": {
+      "url": "https://www.youtube.com/watch?v=CV_cFeq3Vtg",
+      "type": "uploader-longplay-chapters",
+      "scope": "Uploader calls Aquatic Croc at 14:00, Bat Gargoyle at 50:18 and Snake 1:17:32; frames not checked"
+    },
+    "SN_FAQ": {
+      "url": "https://gamefaqs.gamespot.com/snes/563511-alien-vs-predator/faqs/32566",
+      "type": "fan-walkthrough",
+      "scope": "Enemy lists, attack patterns, SNES boss names and moves"
+    },
+    "KEN_CHECK": {
+      "url": "https://www.figurerealm.com/actionfigure?action=seriesitemlist&id=189&ssid=-1",
+      "type": "collector-itemized-checklist",
+      "scope": "Kenner release names and plastic sculpt listings, NOT game/film biology"
+    },
+    "KEN_CATALOG": {
+      "url": "https://backintoys.forumgaming.fr/t66-aliens-et-predator-kenner-1992-98",
+      "type": "independent-collector-roster",
+      "scope": "Kenner 1992-98 variations and Hive Wars; verify via packaged/dated photos"
+    },
+    "KEN_TOY": {
+      "url": "https://www.lulu-berlu.com/aliens-kenner-hive-wars-hive-warrior-alien-a2348.html",
+      "type": "individual-collectible-photo",
+      "scope": "1998 Hive Wars line context; NOT proof of acid alien specific silhouette"
+    }
+  },
+  "remainingMorphologyLeads": [
+    {
+      "id": "v82-001",
+      "priorCandidateId": "missing-v79-016",
+      "name": "Shrinky-Dink Alien Quartet",
+      "medium": "Aliens Konami arcade 1990",
+      "sourceGroup": "KON90_JP_WORLD",
+      "classification": "regional_gameplay_variant",
+      "action": "shrinky_growth_boss_state",
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/gameplay-gap-frames-v77.json"
+      ],
+      "sourceIds": [
+        "KON_REG",
+        "KON_GUIDE"
+      ],
+      "sourceUrlLeads": [
+        "https://www.arcade-history.com/game/63/aliens-model-gx875"
+      ],
+      "subjectNotes": "One group of four, growth/exit behavior requires JP versus international capture; do not multiply caste count",
+      "sourceIdentityStatus": "media-scoped name/alias requires edition-and-frame QA",
+      "regionOrEditionGate": "1990 Konami JP vs international",
+      "gameplayReferenceLead": null,
+      "spritePlan": {
+        "oneEntityPerFile": true,
+        "requiredViews": [
+          "front",
+          "rear",
+          "left",
+          "right",
+          "three_quarter_front",
+          "three_quarter_rear",
+          "top_if_visible"
+        ],
+        "requiredActionStates": [
+          "idle",
+          "locomotion",
+          "attack_telegraph",
+          "attack",
+          "damage",
+          "death_or_inert"
+        ],
+        "separateParts": [
+          "small_body",
+          "growth_frames",
+          "head",
+          "legs",
+          "ring_fx",
+          "hit_fx",
+          "death_fx"
+        ],
+        "approvedFrames": [],
+        "approvedViews": [],
+        "status": "RESEARCH_ONLY_MISSING",
+        "rightsCleared": false
+      },
+      "combat": {
+        "mechanicOrDesignLead": "shrinky_growth_boss_state",
+        "gameplayImplemented": false,
+        "playableRosterApproved": false
+      },
+      "canonicalPromotion": false,
+      "sourceImagesCopied": false,
+      "mediaFrameInspected": false,
+      "boundaryFlags": [
+        "REGIONAL_STATE_NOT_CASTE",
+        "NO_CROSS_MEDIA_MESH_EQUIVALENCE"
+      ]
+    },
+    {
+      "id": "v82-002",
+      "priorCandidateId": "missing-v79-017",
+      "name": "Shielded miniature Shrinky-Dink (Japanese version)",
+      "medium": "Aliens Konami arcade 1990",
+      "sourceGroup": "KON90_JP_WORLD",
+      "classification": "regional_gameplay_variant",
+      "action": "miniature_shield_state",
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/gameplay-gap-frames-v77.json"
+      ],
+      "sourceIds": [
+        "KON_REG",
+        "KON_GUIDE"
+      ],
+      "sourceUrlLeads": [
+        "https://www.arcade-history.com/game/63/aliens-model-gx875"
+      ],
+      "subjectNotes": "Japanese shielded small enemy, separate ring and body; not a new genome",
+      "sourceIdentityStatus": "media-scoped name/alias requires edition-and-frame QA",
+      "regionOrEditionGate": "1990 Konami JP vs international",
+      "gameplayReferenceLead": null,
+      "spritePlan": {
+        "oneEntityPerFile": true,
+        "requiredViews": [
+          "front",
+          "rear",
+          "left",
+          "right",
+          "three_quarter_front",
+          "three_quarter_rear",
+          "top_if_visible"
+        ],
+        "requiredActionStates": [
+          "idle",
+          "locomotion",
+          "attack_telegraph",
+          "attack",
+          "damage",
+          "death_or_inert"
+        ],
+        "separateParts": [
+          "mini_body",
+          "ring_shield",
+          "shield_hit_fx",
+          "pop_fx",
+          "movement_frames"
+        ],
+        "approvedFrames": [],
+        "approvedViews": [],
+        "status": "RESEARCH_ONLY_MISSING",
+        "rightsCleared": false
+      },
+      "combat": {
+        "mechanicOrDesignLead": "miniature_shield_state",
+        "gameplayImplemented": false,
+        "playableRosterApproved": false
+      },
+      "canonicalPromotion": false,
+      "sourceImagesCopied": false,
+      "mediaFrameInspected": false,
+      "boundaryFlags": [
+        "REGIONAL_STATE_NOT_CASTE",
+        "NO_CROSS_MEDIA_MESH_EQUIVALENCE"
+      ]
+    },
+    {
+      "id": "v82-003",
+      "priorCandidateId": "missing-v79-018",
+      "name": "Flying Alien (Konami 1990)",
+      "medium": "Aliens Konami arcade 1990",
+      "sourceGroup": "KON90_JP_WORLD",
+      "classification": "game_scoped_enemy",
+      "action": "flying_enemy",
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/gameplay-gap-frames-v77.json"
+      ],
+      "sourceIds": [
+        "KON_REG",
+        "KON_GUIDE"
+      ],
+      "sourceUrlLeads": [
+        "https://www.arcade-history.com/game/63/aliens-model-gx875"
+      ],
+      "subjectNotes": "Konami airborne creature only; never substitute SNES Bat Alien",
+      "sourceIdentityStatus": "media-scoped name/alias requires edition-and-frame QA",
+      "regionOrEditionGate": "1990 Konami JP vs international",
+      "gameplayReferenceLead": null,
+      "spritePlan": {
+        "oneEntityPerFile": true,
+        "requiredViews": [
+          "front",
+          "rear",
+          "left",
+          "right",
+          "three_quarter_front",
+          "three_quarter_rear",
+          "top_if_visible"
+        ],
+        "requiredActionStates": [
+          "idle",
+          "locomotion",
+          "attack_telegraph",
+          "attack",
+          "damage",
+          "death_or_inert"
+        ],
+        "separateParts": [
+          "flying_body",
+          "wings_left",
+          "wings_right",
+          "flap_frames",
+          "flight_shadow",
+          "strike_fx"
+        ],
+        "approvedFrames": [],
+        "approvedViews": [],
+        "status": "RESEARCH_ONLY_MISSING",
+        "rightsCleared": false
+      },
+      "combat": {
+        "mechanicOrDesignLead": "flying_enemy",
+        "gameplayImplemented": false,
+        "playableRosterApproved": false
+      },
+      "canonicalPromotion": false,
+      "sourceImagesCopied": false,
+      "mediaFrameInspected": false,
+      "boundaryFlags": [
+        "MEDIA_SCOPED_NOT_UNIVERSAL_CASTE",
+        "NO_CROSS_MEDIA_MESH_EQUIVALENCE"
+      ]
+    },
+    {
+      "id": "v82-004",
+      "priorCandidateId": "missing-v79-019",
+      "name": "Mutated humans / zombies (Konami)",
+      "medium": "Aliens Konami arcade 1990",
+      "sourceGroup": "KON90_JP_WORLD",
+      "classification": "non_xenomorph_enemy",
+      "action": "mutated_humans",
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/gameplay-gap-frames-v77.json"
+      ],
+      "sourceIds": [
+        "KON_REG",
+        "KON_GUIDE"
+      ],
+      "sourceUrlLeads": [
+        "https://www.arcade-history.com/game/63/aliens-model-gx875"
+      ],
+      "subjectNotes": "Mutated humans are not Xenomorph castes. Verify sprite against corresponding region",
+      "sourceIdentityStatus": "media-scoped name/alias requires edition-and-frame QA",
+      "regionOrEditionGate": "1990 Konami JP vs international",
+      "gameplayReferenceLead": null,
+      "spritePlan": {
+        "oneEntityPerFile": true,
+        "requiredViews": [
+          "front",
+          "rear",
+          "left",
+          "right",
+          "three_quarter_front",
+          "three_quarter_rear",
+          "top_if_visible"
+        ],
+        "requiredActionStates": [
+          "idle",
+          "locomotion",
+          "attack_telegraph",
+          "attack",
+          "damage",
+          "death_or_inert"
+        ],
+        "separateParts": [
+          "human_torso",
+          "arms",
+          "head",
+          "lower_body",
+          "stagger_attack",
+          "death_fx"
+        ],
+        "approvedFrames": [],
+        "approvedViews": [],
+        "status": "RESEARCH_ONLY_MISSING",
+        "rightsCleared": false
+      },
+      "combat": {
+        "mechanicOrDesignLead": "mutated_humans",
+        "gameplayImplemented": false,
+        "playableRosterApproved": false
+      },
+      "canonicalPromotion": false,
+      "sourceImagesCopied": false,
+      "mediaFrameInspected": false,
+      "boundaryFlags": [
+        "NOT_XENOMORPH_CASTE",
+        "NO_CROSS_MEDIA_MESH_EQUIVALENCE"
+      ]
+    },
+    {
+      "id": "v82-005",
+      "priorCandidateId": "missing-v79-020",
+      "name": "K-Series Praetorian",
+      "medium": "Aliens vs Predator: Extinction PS2/Xbox 2003",
+      "sourceGroup": "EXT03_K_SERIES",
+      "classification": "engineered_strain",
+      "action": "k_series_praetorian",
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/games-asset-evidence-v69.json"
+      ],
+      "sourceIds": [
+        "EXT_ALIENS",
+        "EXT_STORY",
+        "EXT_MANUAL"
+      ],
+      "sourceUrlLeads": [
+        "https://www.avpgalaxy.net/games/avp-extinction/aliens/"
+      ],
+      "subjectNotes": "K-series yellow-engineered strain; do not infer standard Praetorian's exact mesh",
+      "sourceIdentityStatus": "media-scoped name/alias requires edition-and-frame QA",
+      "regionOrEditionGate": "2003 PS2/Xbox retail",
+      "gameplayReferenceLead": null,
+      "spritePlan": {
+        "oneEntityPerFile": true,
+        "requiredViews": [
+          "front",
+          "rear",
+          "left",
+          "right",
+          "three_quarter_front",
+          "three_quarter_rear",
+          "top_if_visible"
+        ],
+        "requiredActionStates": [
+          "idle",
+          "locomotion",
+          "attack_telegraph",
+          "attack",
+          "damage",
+          "death_or_inert"
+        ],
+        "separateParts": [
+          "praetorian_body",
+          "crest",
+          "claws",
+          "tail",
+          "acid_blood",
+          "hit_fx"
+        ],
+        "approvedFrames": [],
+        "approvedViews": [],
+        "status": "RESEARCH_ONLY_MISSING",
+        "rightsCleared": false
+      },
+      "combat": {
+        "mechanicOrDesignLead": "k_series_praetorian",
+        "gameplayImplemented": false,
+        "playableRosterApproved": false
+      },
+      "canonicalPromotion": false,
+      "sourceImagesCopied": false,
+      "mediaFrameInspected": false,
+      "boundaryFlags": [
+        "MEDIA_SCOPED_NOT_UNIVERSAL_CASTE",
+        "NO_CROSS_MEDIA_MESH_EQUIVALENCE"
+      ]
+    },
+    {
+      "id": "v82-006",
+      "priorCandidateId": "missing-v79-021",
+      "name": "K-Series Queen",
+      "medium": "Aliens vs Predator: Extinction PS2/Xbox 2003",
+      "sourceGroup": "EXT03_K_SERIES",
+      "classification": "engineered_strain",
+      "action": "k_series_queen",
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/games-asset-evidence-v69.json"
+      ],
+      "sourceIds": [
+        "EXT_ALIENS",
+        "EXT_STORY",
+        "EXT_MANUAL"
+      ],
+      "sourceUrlLeads": [
+        "https://www.avpgalaxy.net/games/avp-extinction/aliens/"
+      ],
+      "subjectNotes": "K-series Queen is not an independent universal queen caste; edition-scoped morphology",
+      "sourceIdentityStatus": "media-scoped name/alias requires edition-and-frame QA",
+      "regionOrEditionGate": "2003 PS2/Xbox retail",
+      "gameplayReferenceLead": null,
+      "spritePlan": {
+        "oneEntityPerFile": true,
+        "requiredViews": [
+          "front",
+          "rear",
+          "left",
+          "right",
+          "three_quarter_front",
+          "three_quarter_rear",
+          "top_if_visible"
+        ],
+        "requiredActionStates": [
+          "idle",
+          "locomotion",
+          "attack_telegraph",
+          "attack",
+          "damage",
+          "death_or_inert"
+        ],
+        "separateParts": [
+          "queen_body",
+          "crest",
+          "egg_sac_if_seen",
+          "tail",
+          "claws",
+          "stomp_fx"
+        ],
+        "approvedFrames": [],
+        "approvedViews": [],
+        "status": "RESEARCH_ONLY_MISSING",
+        "rightsCleared": false
+      },
+      "combat": {
+        "mechanicOrDesignLead": "k_series_queen",
+        "gameplayImplemented": false,
+        "playableRosterApproved": false
+      },
+      "canonicalPromotion": false,
+      "sourceImagesCopied": false,
+      "mediaFrameInspected": false,
+      "boundaryFlags": [
+        "MEDIA_SCOPED_NOT_UNIVERSAL_CASTE",
+        "NO_CROSS_MEDIA_MESH_EQUIVALENCE"
+      ]
+    },
+    {
+      "id": "v82-007",
+      "priorCandidateId": "missing-v79-022",
+      "name": "Predalien Queen",
+      "medium": "Aliens vs Predator: Extinction PS2/Xbox 2003",
+      "sourceGroup": "EXT03_K_SERIES",
+      "classification": "experimental_hybrid",
+      "action": "predalien_queen",
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/games-asset-evidence-v69.json"
+      ],
+      "sourceIds": [
+        "EXT_ALIENS",
+        "EXT_STORY",
+        "EXT_MANUAL"
+      ],
+      "sourceUrlLeads": [
+        "https://www.avpgalaxy.net/games/avp-extinction/aliens/"
+      ],
+      "subjectNotes": "Predalien Queen from Extinction experiment is not the Aliens vs Predator Requiem Predalien",
+      "sourceIdentityStatus": "media-scoped name/alias requires edition-and-frame QA",
+      "regionOrEditionGate": "2003 PS2/Xbox retail",
+      "gameplayReferenceLead": null,
+      "spritePlan": {
+        "oneEntityPerFile": true,
+        "requiredViews": [
+          "front",
+          "rear",
+          "left",
+          "right",
+          "three_quarter_front",
+          "three_quarter_rear",
+          "top_if_visible"
+        ],
+        "requiredActionStates": [
+          "idle",
+          "locomotion",
+          "attack_telegraph",
+          "attack",
+          "damage",
+          "death_or_inert"
+        ],
+        "separateParts": [
+          "hybrid_body",
+          "crown",
+          "mandible_if_seen",
+          "tail",
+          "claws",
+          "attack_fx"
+        ],
+        "approvedFrames": [],
+        "approvedViews": [],
+        "status": "RESEARCH_ONLY_MISSING",
+        "rightsCleared": false
+      },
+      "combat": {
+        "mechanicOrDesignLead": "predalien_queen",
+        "gameplayImplemented": false,
+        "playableRosterApproved": false
+      },
+      "canonicalPromotion": false,
+      "sourceImagesCopied": false,
+      "mediaFrameInspected": false,
+      "boundaryFlags": [
+        "MEDIA_SCOPED_NOT_UNIVERSAL_CASTE",
+        "NO_CROSS_MEDIA_MESH_EQUIVALENCE"
+      ]
+    },
+    {
+      "id": "v82-008",
+      "priorCandidateId": "missing-v79-024",
+      "name": "Jockey-Xenomorph",
+      "medium": "Aliens: Infestation Nintendo DS 2011",
+      "sourceGroup": "INF11_NDS",
+      "classification": "host_boss_morph",
+      "action": "space_jockey_boss",
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/infestation-armageddon-v28.json"
+      ],
+      "sourceIds": [
+        "INF_NINTENDO",
+        "INF_VIDEO",
+        "INF_GALLERY"
+      ],
+      "sourceUrlLeads": [
+        "https://www.nintendo.com/fr-fr/Jeux/Nintendo-DS/Aliens-Infestation-270000.html"
+      ],
+      "subjectNotes": "Jockey-Xeno DS boss; no canonical life-cycle claim; host/species inference to be reviewed",
+      "sourceIdentityStatus": "media-scoped name/alias requires edition-and-frame QA",
+      "regionOrEditionGate": "2011 Nintendo DS retail",
+      "gameplayReferenceLead": {
+        "time": "1:36:38",
+        "timeType": "uploader_chapter_timestamp_unwatched",
+        "sourceId": "INF_VIDEO"
+      },
+      "spritePlan": {
+        "oneEntityPerFile": true,
+        "requiredViews": [
+          "front",
+          "rear",
+          "left",
+          "right",
+          "three_quarter_front",
+          "three_quarter_rear",
+          "top_if_visible"
+        ],
+        "requiredActionStates": [
+          "idle",
+          "locomotion",
+          "attack_telegraph",
+          "attack",
+          "damage",
+          "death_or_inert"
+        ],
+        "separateParts": [
+          "body",
+          "head",
+          "upper_limbs",
+          "lower_limbs",
+          "tail",
+          "boss_attack_fx"
+        ],
+        "approvedFrames": [],
+        "approvedViews": [],
+        "status": "RESEARCH_ONLY_MISSING",
+        "rightsCleared": false
+      },
+      "combat": {
+        "mechanicOrDesignLead": "space_jockey_boss",
+        "gameplayImplemented": false,
+        "playableRosterApproved": false
+      },
+      "canonicalPromotion": false,
+      "sourceImagesCopied": false,
+      "mediaFrameInspected": false,
+      "boundaryFlags": [
+        "MEDIA_SCOPED_NOT_UNIVERSAL_CASTE",
+        "NO_CROSS_MEDIA_MESH_EQUIVALENCE"
+      ]
+    },
+    {
+      "id": "v82-009",
+      "priorCandidateId": "missing-v79-025",
+      "name": "Gorilla Alien Praetorian",
+      "medium": "Aliens: Infestation Nintendo DS 2011",
+      "sourceGroup": "INF11_NDS",
+      "classification": "host_boss_morph",
+      "action": "gorilla_praetorian_boss",
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/infestation-armageddon-v28.json"
+      ],
+      "sourceIds": [
+        "INF_NINTENDO",
+        "INF_VIDEO",
+        "INF_GALLERY"
+      ],
+      "sourceUrlLeads": [
+        "https://www.nintendo.com/fr-fr/Jeux/Nintendo-DS/Aliens-Infestation-270000.html"
+      ],
+      "subjectNotes": "Gorilla-boss DS model distinct from Kenner Gorilla and SNES ape boss",
+      "sourceIdentityStatus": "media-scoped name/alias requires edition-and-frame QA",
+      "regionOrEditionGate": "2011 Nintendo DS retail",
+      "gameplayReferenceLead": {
+        "time": "3:05:51",
+        "timeType": "uploader_chapter_timestamp_unwatched",
+        "sourceId": "INF_VIDEO"
+      },
+      "spritePlan": {
+        "oneEntityPerFile": true,
+        "requiredViews": [
+          "front",
+          "rear",
+          "left",
+          "right",
+          "three_quarter_front",
+          "three_quarter_rear",
+          "top_if_visible"
+        ],
+        "requiredActionStates": [
+          "idle",
+          "locomotion",
+          "attack_telegraph",
+          "attack",
+          "damage",
+          "death_or_inert"
+        ],
+        "separateParts": [
+          "heavy_body",
+          "crest",
+          "arms",
+          "legs",
+          "tail",
+          "lunge_fx"
+        ],
+        "approvedFrames": [],
+        "approvedViews": [],
+        "status": "RESEARCH_ONLY_MISSING",
+        "rightsCleared": false
+      },
+      "combat": {
+        "mechanicOrDesignLead": "gorilla_praetorian_boss",
+        "gameplayImplemented": false,
+        "playableRosterApproved": false
+      },
+      "canonicalPromotion": false,
+      "sourceImagesCopied": false,
+      "mediaFrameInspected": false,
+      "boundaryFlags": [
+        "MEDIA_SCOPED_NOT_UNIVERSAL_CASTE",
+        "NO_CROSS_MEDIA_MESH_EQUIVALENCE"
+      ]
+    },
+    {
+      "id": "v82-010",
+      "priorCandidateId": "missing-v79-026",
+      "name": "Aquatic Alien",
+      "medium": "Alien vs Predator SNES 1993",
+      "sourceGroup": "SNES93",
+      "classification": "game_host_boss",
+      "action": "aquatic_dolphin",
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/arcade-v24.json",
+        "data/research/aliens-survivor/2026-11-30/gameplay-remainders-v78.json"
+      ],
+      "sourceIds": [
+        "SN_GUIDE",
+        "SN_VIDEO",
+        "SN_FAQ"
+      ],
+      "sourceUrlLeads": [
+        "https://strategywiki.org/wiki/Alien_vs_Predator/Walkthrough"
+      ],
+      "subjectNotes": "Aquatic boss called Croc by uploader; StrategyWiki says dolphin-derived; verify visuals",
+      "sourceIdentityStatus": "media-scoped name/alias requires edition-and-frame QA",
+      "regionOrEditionGate": "1993 SNES retail",
+      "gameplayReferenceLead": {
+        "time": "14:00",
+        "timeType": "uploader_chapter_timestamp_unwatched",
+        "sourceId": "SN_VIDEO"
+      },
+      "spritePlan": {
+        "oneEntityPerFile": true,
+        "requiredViews": [
+          "front",
+          "rear",
+          "left",
+          "right",
+          "three_quarter_front",
+          "three_quarter_rear",
+          "top_if_visible"
+        ],
+        "requiredActionStates": [
+          "idle",
+          "locomotion",
+          "attack_telegraph",
+          "attack",
+          "damage",
+          "death_or_inert"
+        ],
+        "separateParts": [
+          "aquatic_body",
+          "tail",
+          "fins_if_seen",
+          "water_splash",
+          "submerge_shadow",
+          "strike_fx"
+        ],
+        "approvedFrames": [],
+        "approvedViews": [],
+        "status": "RESEARCH_ONLY_MISSING",
+        "rightsCleared": false
+      },
+      "combat": {
+        "mechanicOrDesignLead": "aquatic_dolphin",
+        "gameplayImplemented": false,
+        "playableRosterApproved": false
+      },
+      "canonicalPromotion": false,
+      "sourceImagesCopied": false,
+      "mediaFrameInspected": false,
+      "boundaryFlags": [
+        "MEDIA_SCOPED_NOT_UNIVERSAL_CASTE",
+        "NO_CROSS_MEDIA_MESH_EQUIVALENCE"
+      ]
+    },
+    {
+      "id": "v82-011",
+      "priorCandidateId": "missing-v79-027",
+      "name": "Bat Alien",
+      "medium": "Alien vs Predator SNES 1993",
+      "sourceGroup": "SNES93",
+      "classification": "game_host_boss",
+      "action": "bat_winged",
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/arcade-v24.json",
+        "data/research/aliens-survivor/2026-11-30/gameplay-remainders-v78.json"
+      ],
+      "sourceIds": [
+        "SN_GUIDE",
+        "SN_VIDEO",
+        "SN_FAQ"
+      ],
+      "sourceUrlLeads": [
+        "https://strategywiki.org/wiki/Alien_vs_Predator/Walkthrough"
+      ],
+      "subjectNotes": "Bat boss called Gargoyle by uploader; SNES-only model and flying motion",
+      "sourceIdentityStatus": "media-scoped name/alias requires edition-and-frame QA",
+      "regionOrEditionGate": "1993 SNES retail",
+      "gameplayReferenceLead": {
+        "time": "50:18",
+        "timeType": "uploader_chapter_timestamp_unwatched",
+        "sourceId": "SN_VIDEO"
+      },
+      "spritePlan": {
+        "oneEntityPerFile": true,
+        "requiredViews": [
+          "front",
+          "rear",
+          "left",
+          "right",
+          "three_quarter_front",
+          "three_quarter_rear",
+          "top_if_visible"
+        ],
+        "requiredActionStates": [
+          "idle",
+          "locomotion",
+          "attack_telegraph",
+          "attack",
+          "damage",
+          "death_or_inert"
+        ],
+        "separateParts": [
+          "winged_body",
+          "wing_L",
+          "wing_R",
+          "flight_shadow",
+          "dive_attack_fx"
+        ],
+        "approvedFrames": [],
+        "approvedViews": [],
+        "status": "RESEARCH_ONLY_MISSING",
+        "rightsCleared": false
+      },
+      "combat": {
+        "mechanicOrDesignLead": "bat_winged",
+        "gameplayImplemented": false,
+        "playableRosterApproved": false
+      },
+      "canonicalPromotion": false,
+      "sourceImagesCopied": false,
+      "mediaFrameInspected": false,
+      "boundaryFlags": [
+        "MEDIA_SCOPED_NOT_UNIVERSAL_CASTE",
+        "NO_CROSS_MEDIA_MESH_EQUIVALENCE"
+      ]
+    },
+    {
+      "id": "v82-012",
+      "priorCandidateId": "missing-v79-028",
+      "name": "Snake Alien (SNES)",
+      "medium": "Alien vs Predator SNES 1993",
+      "sourceGroup": "SNES93",
+      "classification": "game_host_boss",
+      "action": "snake_hybrid",
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/arcade-v24.json",
+        "data/research/aliens-survivor/2026-11-30/gameplay-remainders-v78.json"
+      ],
+      "sourceIds": [
+        "SN_GUIDE",
+        "SN_VIDEO",
+        "SN_FAQ"
+      ],
+      "sourceUrlLeads": [
+        "https://strategywiki.org/wiki/Alien_vs_Predator/Walkthrough"
+      ],
+      "subjectNotes": "SNES Snake boss, not Kenner Snake or generic Runner",
+      "sourceIdentityStatus": "media-scoped name/alias requires edition-and-frame QA",
+      "regionOrEditionGate": "1993 SNES retail",
+      "gameplayReferenceLead": {
+        "time": "1:17:32",
+        "timeType": "uploader_chapter_timestamp_unwatched",
+        "sourceId": "SN_VIDEO"
+      },
+      "spritePlan": {
+        "oneEntityPerFile": true,
+        "requiredViews": [
+          "front",
+          "rear",
+          "left",
+          "right",
+          "three_quarter_front",
+          "three_quarter_rear",
+          "top_if_visible"
+        ],
+        "requiredActionStates": [
+          "idle",
+          "locomotion",
+          "attack_telegraph",
+          "attack",
+          "damage",
+          "death_or_inert"
+        ],
+        "separateParts": [
+          "serpentine_body",
+          "head",
+          "tail",
+          "coil",
+          "grab_attack_fx",
+          "death_fx"
+        ],
+        "approvedFrames": [],
+        "approvedViews": [],
+        "status": "RESEARCH_ONLY_MISSING",
+        "rightsCleared": false
+      },
+      "combat": {
+        "mechanicOrDesignLead": "snake_hybrid",
+        "gameplayImplemented": false,
+        "playableRosterApproved": false
+      },
+      "canonicalPromotion": false,
+      "sourceImagesCopied": false,
+      "mediaFrameInspected": false,
+      "boundaryFlags": [
+        "MEDIA_SCOPED_NOT_UNIVERSAL_CASTE",
+        "NO_CROSS_MEDIA_MESH_EQUIVALENCE"
+      ]
+    },
+    {
+      "id": "v82-013",
+      "priorCandidateId": "missing-v79-029",
+      "name": "King Alien (Kenner)",
+      "medium": "Kenner/Hasbro Aliens toy line 1992–1998",
+      "sourceGroup": "KEN92_98",
+      "classification": "collector_design",
+      "action": "king_figure",
+      "referencePaths": [],
+      "sourceIds": [
+        "KEN_CHECK",
+        "KEN_CATALOG"
+      ],
+      "sourceUrlLeads": [
+        "https://www.figurerealm.com/actionfigure?action=seriesitemlist&id=189&mode=1&series=alienskenner&ssid=-1"
+      ],
+      "subjectNotes": "King is Kenner toy design only, not automatic reproductive caste",
+      "sourceIdentityStatus": "media-scoped name/alias requires edition-and-frame QA",
+      "regionOrEditionGate": "Kenner physical toy series; inspect package/variant year",
+      "gameplayReferenceLead": null,
+      "spritePlan": {
+        "oneEntityPerFile": true,
+        "requiredViews": [
+          "front",
+          "rear",
+          "left",
+          "right",
+          "three_quarter_front",
+          "three_quarter_rear",
+          "top_if_visible"
+        ],
+        "requiredActionStates": [
+          "idle",
+          "locomotion",
+          "attack_telegraph",
+          "attack",
+          "damage",
+          "death_or_inert"
+        ],
+        "separateParts": [
+          "toy_body",
+          "head",
+          "tail",
+          "claws",
+          "accessory_if_documented"
+        ],
+        "approvedFrames": [],
+        "approvedViews": [],
+        "status": "RESEARCH_ONLY_MISSING",
+        "rightsCleared": false
+      },
+      "combat": {
+        "mechanicOrDesignLead": "king_figure",
+        "gameplayImplemented": false,
+        "playableRosterApproved": false
+      },
+      "canonicalPromotion": false,
+      "sourceImagesCopied": false,
+      "mediaFrameInspected": false,
+      "boundaryFlags": [
+        "COLLECTIBLE_NOT_GAME_CANON",
+        "NO_CROSS_MEDIA_MESH_EQUIVALENCE"
+      ]
+    },
+    {
+      "id": "v82-014",
+      "priorCandidateId": "missing-v79-030",
+      "name": "Flying Queen (Kenner)",
+      "medium": "Kenner/Hasbro Aliens toy line 1992–1998",
+      "sourceGroup": "KEN92_98",
+      "classification": "collector_design",
+      "action": "flying_queen_figure",
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/global-collectibles-v57.json"
+      ],
+      "sourceIds": [
+        "KEN_CHECK",
+        "KEN_CATALOG"
+      ],
+      "sourceUrlLeads": [
+        "https://www.figurerealm.com/actionfigure?action=seriesitemlist&id=189&mode=1&series=alienskenner&ssid=-1"
+      ],
+      "subjectNotes": "1992s Kenner Flying Queen not Armageddon Giant Flying Queen",
+      "sourceIdentityStatus": "media-scoped name/alias requires edition-and-frame QA",
+      "regionOrEditionGate": "Kenner physical toy series; inspect package/variant year",
+      "gameplayReferenceLead": null,
+      "spritePlan": {
+        "oneEntityPerFile": true,
+        "requiredViews": [
+          "front",
+          "rear",
+          "left",
+          "right",
+          "three_quarter_front",
+          "three_quarter_rear",
+          "top_if_visible"
+        ],
+        "requiredActionStates": [
+          "idle",
+          "locomotion",
+          "attack_telegraph",
+          "attack",
+          "damage",
+          "death_or_inert"
+        ],
+        "separateParts": [
+          "toy_body",
+          "wings_left",
+          "wings_right",
+          "tail",
+          "grabbing_claw"
+        ],
+        "approvedFrames": [],
+        "approvedViews": [],
+        "status": "RESEARCH_ONLY_MISSING",
+        "rightsCleared": false
+      },
+      "combat": {
+        "mechanicOrDesignLead": "flying_queen_figure",
+        "gameplayImplemented": false,
+        "playableRosterApproved": false
+      },
+      "canonicalPromotion": false,
+      "sourceImagesCopied": false,
+      "mediaFrameInspected": false,
+      "boundaryFlags": [
+        "COLLECTIBLE_NOT_GAME_CANON",
+        "NO_CROSS_MEDIA_MESH_EQUIVALENCE"
+      ]
+    },
+    {
+      "id": "v82-015",
+      "priorCandidateId": "missing-v79-031",
+      "name": "Queen Facehugger (Kenner)",
+      "medium": "Kenner/Hasbro Aliens toy line 1992–1998",
+      "sourceGroup": "KEN92_98",
+      "classification": "collector_design",
+      "action": "queen_facehugger_figure",
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/global-collectibles-v57.json"
+      ],
+      "sourceIds": [
+        "KEN_CHECK",
+        "KEN_CATALOG"
+      ],
+      "sourceUrlLeads": [
+        "https://www.figurerealm.com/actionfigure?action=seriesitemlist&id=189&mode=1&series=alienskenner&ssid=-1"
+      ],
+      "subjectNotes": "Kenner Queen Face Hugger not Armageddon Royal Facehugger",
+      "sourceIdentityStatus": "media-scoped name/alias requires edition-and-frame QA",
+      "regionOrEditionGate": "Kenner physical toy series; inspect package/variant year",
+      "gameplayReferenceLead": null,
+      "spritePlan": {
+        "oneEntityPerFile": true,
+        "requiredViews": [
+          "front",
+          "rear",
+          "left",
+          "right",
+          "three_quarter_front",
+          "three_quarter_rear",
+          "top_if_visible"
+        ],
+        "requiredActionStates": [
+          "idle",
+          "locomotion",
+          "attack_telegraph",
+          "attack",
+          "damage",
+          "death_or_inert"
+        ],
+        "separateParts": [
+          "toy_body",
+          "legs",
+          "grabbing_tail",
+          "underside"
+        ],
+        "approvedFrames": [],
+        "approvedViews": [],
+        "status": "RESEARCH_ONLY_MISSING",
+        "rightsCleared": false
+      },
+      "combat": {
+        "mechanicOrDesignLead": "queen_facehugger_figure",
+        "gameplayImplemented": false,
+        "playableRosterApproved": false
+      },
+      "canonicalPromotion": false,
+      "sourceImagesCopied": false,
+      "mediaFrameInspected": false,
+      "boundaryFlags": [
+        "COLLECTIBLE_NOT_GAME_CANON",
+        "NO_CROSS_MEDIA_MESH_EQUIVALENCE"
+      ]
+    },
+    {
+      "id": "v82-016",
+      "priorCandidateId": "missing-v79-032",
+      "name": "Rhino Alien (Kenner)",
+      "medium": "Kenner/Hasbro Aliens toy line 1992–1998",
+      "sourceGroup": "KEN92_98",
+      "classification": "collector_design",
+      "action": "rhino_figure",
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/global-collectibles-v57.json"
+      ],
+      "sourceIds": [
+        "KEN_CHECK",
+        "KEN_CATALOG"
+      ],
+      "sourceUrlLeads": [
+        "https://www.figurerealm.com/actionfigure?action=seriesitemlist&id=189&mode=1&series=alienskenner&ssid=-1"
+      ],
+      "subjectNotes": "Kenner Rhino animal-inspired sculpt; verify paint variant and packaging",
+      "sourceIdentityStatus": "media-scoped name/alias requires edition-and-frame QA",
+      "regionOrEditionGate": "Kenner physical toy series; inspect package/variant year",
+      "gameplayReferenceLead": null,
+      "spritePlan": {
+        "oneEntityPerFile": true,
+        "requiredViews": [
+          "front",
+          "rear",
+          "left",
+          "right",
+          "three_quarter_front",
+          "three_quarter_rear",
+          "top_if_visible"
+        ],
+        "requiredActionStates": [
+          "idle",
+          "locomotion",
+          "attack_telegraph",
+          "attack",
+          "damage",
+          "death_or_inert"
+        ],
+        "separateParts": [
+          "toy_body",
+          "head",
+          "horn_if_seen",
+          "tail",
+          "attack_feature"
+        ],
+        "approvedFrames": [],
+        "approvedViews": [],
+        "status": "RESEARCH_ONLY_MISSING",
+        "rightsCleared": false
+      },
+      "combat": {
+        "mechanicOrDesignLead": "rhino_figure",
+        "gameplayImplemented": false,
+        "playableRosterApproved": false
+      },
+      "canonicalPromotion": false,
+      "sourceImagesCopied": false,
+      "mediaFrameInspected": false,
+      "boundaryFlags": [
+        "COLLECTIBLE_NOT_GAME_CANON",
+        "NO_CROSS_MEDIA_MESH_EQUIVALENCE"
+      ]
+    },
+    {
+      "id": "v82-017",
+      "priorCandidateId": "missing-v79-033",
+      "name": "Killer Crab Alien (Kenner)",
+      "medium": "Kenner/Hasbro Aliens toy line 1992–1998",
+      "sourceGroup": "KEN92_98",
+      "classification": "collector_design",
+      "action": "killer_crab_figure",
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/ccg-kenner-v53.json"
+      ],
+      "sourceIds": [
+        "KEN_CHECK",
+        "KEN_CATALOG"
+      ],
+      "sourceUrlLeads": [
+        "https://www.figurerealm.com/actionfigure?action=seriesitemlist&id=189&mode=1&series=alienskenner&ssid=-1"
+      ],
+      "subjectNotes": "Kenner crab-inspired figure; do not treat as playable game",
+      "sourceIdentityStatus": "media-scoped name/alias requires edition-and-frame QA",
+      "regionOrEditionGate": "Kenner physical toy series; inspect package/variant year",
+      "gameplayReferenceLead": null,
+      "spritePlan": {
+        "oneEntityPerFile": true,
+        "requiredViews": [
+          "front",
+          "rear",
+          "left",
+          "right",
+          "three_quarter_front",
+          "three_quarter_rear",
+          "top_if_visible"
+        ],
+        "requiredActionStates": [
+          "idle",
+          "locomotion",
+          "attack_telegraph",
+          "attack",
+          "damage",
+          "death_or_inert"
+        ],
+        "separateParts": [
+          "toy_body",
+          "claws_left",
+          "claws_right",
+          "head",
+          "tail",
+          "action_feature"
+        ],
+        "approvedFrames": [],
+        "approvedViews": [],
+        "status": "RESEARCH_ONLY_MISSING",
+        "rightsCleared": false
+      },
+      "combat": {
+        "mechanicOrDesignLead": "killer_crab_figure",
+        "gameplayImplemented": false,
+        "playableRosterApproved": false
+      },
+      "canonicalPromotion": false,
+      "sourceImagesCopied": false,
+      "mediaFrameInspected": false,
+      "boundaryFlags": [
+        "COLLECTIBLE_NOT_GAME_CANON",
+        "NO_CROSS_MEDIA_MESH_EQUIVALENCE"
+      ]
+    },
+    {
+      "id": "v82-018",
+      "priorCandidateId": "missing-v79-034",
+      "name": "Wild Boar Alien (Kenner)",
+      "medium": "Kenner/Hasbro Aliens toy line 1992–1998",
+      "sourceGroup": "KEN92_98",
+      "classification": "collector_design",
+      "action": "wild_boar_figure",
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/ccg-kenner-v53.json"
+      ],
+      "sourceIds": [
+        "KEN_CHECK",
+        "KEN_CATALOG"
+      ],
+      "sourceUrlLeads": [
+        "https://www.figurerealm.com/actionfigure?action=seriesitemlist&id=189&mode=1&series=alienskenner&ssid=-1"
+      ],
+      "subjectNotes": "Kenner Wild Boar toy variant, spelling from packaging to verify",
+      "sourceIdentityStatus": "media-scoped name/alias requires edition-and-frame QA",
+      "regionOrEditionGate": "Kenner physical toy series; inspect package/variant year",
+      "gameplayReferenceLead": null,
+      "spritePlan": {
+        "oneEntityPerFile": true,
+        "requiredViews": [
+          "front",
+          "rear",
+          "left",
+          "right",
+          "three_quarter_front",
+          "three_quarter_rear",
+          "top_if_visible"
+        ],
+        "requiredActionStates": [
+          "idle",
+          "locomotion",
+          "attack_telegraph",
+          "attack",
+          "damage",
+          "death_or_inert"
+        ],
+        "separateParts": [
+          "toy_body",
+          "tusks_if_seen",
+          "head",
+          "tail",
+          "action_feature"
+        ],
+        "approvedFrames": [],
+        "approvedViews": [],
+        "status": "RESEARCH_ONLY_MISSING",
+        "rightsCleared": false
+      },
+      "combat": {
+        "mechanicOrDesignLead": "wild_boar_figure",
+        "gameplayImplemented": false,
+        "playableRosterApproved": false
+      },
+      "canonicalPromotion": false,
+      "sourceImagesCopied": false,
+      "mediaFrameInspected": false,
+      "boundaryFlags": [
+        "COLLECTIBLE_NOT_GAME_CANON",
+        "NO_CROSS_MEDIA_MESH_EQUIVALENCE"
+      ]
+    },
+    {
+      "id": "v82-019",
+      "priorCandidateId": "missing-v79-035",
+      "name": "Night Cougar Alien (Kenner)",
+      "medium": "Kenner/Hasbro Aliens toy line 1992–1998",
+      "sourceGroup": "KEN92_98",
+      "classification": "collector_variant_repaint_possible",
+      "action": "night_cougar_figure",
+      "referencePaths": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/ccg-kenner-v53.json"
+      ],
+      "sourceIds": [
+        "KEN_CHECK",
+        "KEN_CATALOG"
+      ],
+      "sourceUrlLeads": [
+        "https://www.figurerealm.com/actionfigure?action=seriesitemlist&id=189&mode=1&series=alienskenner&ssid=-1"
+      ],
+      "subjectNotes": "Potential relation to Panther repaint; compare molds before making distinct anatomy",
+      "sourceIdentityStatus": "media-scoped name/alias requires edition-and-frame QA",
+      "regionOrEditionGate": "Kenner physical toy series; inspect package/variant year",
+      "gameplayReferenceLead": null,
+      "spritePlan": {
+        "oneEntityPerFile": true,
+        "requiredViews": [
+          "front",
+          "rear",
+          "left",
+          "right",
+          "three_quarter_front",
+          "three_quarter_rear",
+          "top_if_visible"
+        ],
+        "requiredActionStates": [
+          "idle",
+          "locomotion",
+          "attack_telegraph",
+          "attack",
+          "damage",
+          "death_or_inert"
+        ],
+        "separateParts": [
+          "toy_body",
+          "head",
+          "tail",
+          "finish_variant",
+          "packaging_label"
+        ],
+        "approvedFrames": [],
+        "approvedViews": [],
+        "status": "RESEARCH_ONLY_MISSING",
+        "rightsCleared": false
+      },
+      "combat": {
+        "mechanicOrDesignLead": "night_cougar_figure",
+        "gameplayImplemented": false,
+        "playableRosterApproved": false
+      },
+      "canonicalPromotion": false,
+      "sourceImagesCopied": false,
+      "mediaFrameInspected": false,
+      "boundaryFlags": [
+        "COLLECTIBLE_NOT_GAME_CANON",
+        "NO_CROSS_MEDIA_MESH_EQUIVALENCE"
+      ]
+    },
+    {
+      "id": "v82-020",
+      "priorCandidateId": "missing-v79-036",
+      "name": "Swarm Alien (Kenner)",
+      "medium": "Kenner/Hasbro Aliens toy line 1992–1998",
+      "sourceGroup": "KEN92_98",
+      "classification": "collector_design",
+      "action": "swarm_electronic_figure",
+      "referencePaths": [],
+      "sourceIds": [
+        "KEN_CHECK",
+        "KEN_CATALOG"
+      ],
+      "sourceUrlLeads": [
+        "https://www.figurerealm.com/actionfigure?action=seriesitemlist&id=189&mode=1&series=alienskenner&ssid=-1"
+      ],
+      "subjectNotes": "Electronic Swarm toy mechanics not game bioweapon",
+      "sourceIdentityStatus": "media-scoped name/alias requires edition-and-frame QA",
+      "regionOrEditionGate": "Kenner physical toy series; inspect package/variant year",
+      "gameplayReferenceLead": null,
+      "spritePlan": {
+        "oneEntityPerFile": true,
+        "requiredViews": [
+          "front",
+          "rear",
+          "left",
+          "right",
+          "three_quarter_front",
+          "three_quarter_rear",
+          "top_if_visible"
+        ],
+        "requiredActionStates": [
+          "idle",
+          "locomotion",
+          "attack_telegraph",
+          "attack",
+          "damage",
+          "death_or_inert"
+        ],
+        "separateParts": [
+          "toy_body",
+          "electronic_feature",
+          "accessory_if_documented",
+          "head",
+          "tail"
+        ],
+        "approvedFrames": [],
+        "approvedViews": [],
+        "status": "RESEARCH_ONLY_MISSING",
+        "rightsCleared": false
+      },
+      "combat": {
+        "mechanicOrDesignLead": "swarm_electronic_figure",
+        "gameplayImplemented": false,
+        "playableRosterApproved": false
+      },
+      "canonicalPromotion": false,
+      "sourceImagesCopied": false,
+      "mediaFrameInspected": false,
+      "boundaryFlags": [
+        "COLLECTIBLE_NOT_GAME_CANON",
+        "NO_CROSS_MEDIA_MESH_EQUIVALENCE"
+      ]
+    },
+    {
+      "id": "v82-021",
+      "priorCandidateId": "missing-v79-037",
+      "name": "Acid Alien (Kenner Hive Wars)",
+      "medium": "Kenner/Hasbro Aliens toy line 1992–1998",
+      "sourceGroup": "KEN92_98",
+      "classification": "collector_design",
+      "action": "acid_alien_hive_wars_figure",
+      "referencePaths": [],
+      "sourceIds": [
+        "KEN_CHECK",
+        "KEN_CATALOG"
+      ],
+      "sourceUrlLeads": [
+        "https://www.figurerealm.com/actionfigure?action=seriesitemlist&id=189&mode=1&series=alienskenner&ssid=-1"
+      ],
+      "subjectNotes": "1998 Hive Wars Acid Alien, toy identity not screen-used alien",
+      "sourceIdentityStatus": "media-scoped name/alias requires edition-and-frame QA",
+      "regionOrEditionGate": "Kenner physical toy series; inspect package/variant year",
+      "gameplayReferenceLead": null,
+      "spritePlan": {
+        "oneEntityPerFile": true,
+        "requiredViews": [
+          "front",
+          "rear",
+          "left",
+          "right",
+          "three_quarter_front",
+          "three_quarter_rear",
+          "top_if_visible"
+        ],
+        "requiredActionStates": [
+          "idle",
+          "locomotion",
+          "attack_telegraph",
+          "attack",
+          "damage",
+          "death_or_inert"
+        ],
+        "separateParts": [
+          "toy_body",
+          "head",
+          "tail",
+          "acid_action_if_documented",
+          "packaging_label"
+        ],
+        "approvedFrames": [],
+        "approvedViews": [],
+        "status": "RESEARCH_ONLY_MISSING",
+        "rightsCleared": false
+      },
+      "combat": {
+        "mechanicOrDesignLead": "acid_alien_hive_wars_figure",
+        "gameplayImplemented": false,
+        "playableRosterApproved": false
+      },
+      "canonicalPromotion": false,
+      "sourceImagesCopied": false,
+      "mediaFrameInspected": false,
+      "boundaryFlags": [
+        "COLLECTIBLE_NOT_GAME_CANON",
+        "NO_CROSS_MEDIA_MESH_EQUIVALENCE"
+      ]
+    }
+  ],
+  "atomicAttackAndEquipmentEffects": [
+    {
+      "id": "v82-fx-01",
+      "name": "Konami JP — Queen mirror silhouettes",
+      "legacySource": "v80-konami-queen-mirror",
+      "parts": [
+        "queen_flash",
+        "queen_silhouette_projectile",
+        "projectile_trail",
+        "impact_fx"
+      ],
+      "class": "REGIONAL_PROJECTILE_NOT_NEW_CREATURE",
+      "sourceIds": [
+        "KON_REG",
+        "KON_GUIDE"
+      ],
+      "visualReferenceApproved": false,
+      "licensedAssetCopied": false,
+      "spriteProduced": false,
+      "gameplayIntegrated": false
+    },
+    {
+      "id": "v82-fx-02",
+      "name": "Konami JP — 3-Way Laser orange beams",
+      "legacySource": "v80-konami-3-way",
+      "parts": [
+        "weapon_pickup",
+        "beam_center",
+        "beam_left",
+        "beam_right",
+        "hit_spark"
+      ],
+      "class": "PALETTE_AND_VFX_NOT_NEW_WEAPON_CLASS",
+      "sourceIds": [
+        "KON_REG",
+        "KON_GUIDE"
+      ],
+      "visualReferenceApproved": false,
+      "licensedAssetCopied": false,
+      "spriteProduced": false,
+      "gameplayIntegrated": false
+    },
+    {
+      "id": "v82-fx-03",
+      "name": "Extinction — Facehugger twin upgrade",
+      "legacySource": "v77-007",
+      "parts": [
+        "facehugger_parent",
+        "twin_spawn_fx",
+        "chestburster_A",
+        "chestburster_B"
+      ],
+      "class": "UPGRADE_STATE_NOT_CASTE",
+      "sourceIds": [
+        "EXT_MANUAL",
+        "EXT_ALIENS"
+      ],
+      "visualReferenceApproved": false,
+      "licensedAssetCopied": false,
+      "spriteProduced": false,
+      "gameplayIntegrated": false
+    },
+    {
+      "id": "v82-fx-04",
+      "name": "Extinction — Praetorian metamorphosis branches",
+      "legacySource": "v77-008-v77-010",
+      "parts": [
+        "praetorian",
+        "metamorphosis_fx",
+        "queen_branch",
+        "carrier_branch",
+        "ravager_branch"
+      ],
+      "class": "EXPLICIT_GAMEPLAY_BRANCH_NOT_NEW_UNIVERSAL_BIOLOGY",
+      "sourceIds": [
+        "EXT_MANUAL",
+        "EXT_ALIENS"
+      ],
+      "visualReferenceApproved": false,
+      "licensedAssetCopied": false,
+      "spriteProduced": false,
+      "gameplayIntegrated": false
+    },
+    {
+      "id": "v82-fx-05",
+      "name": "Extinction — Queen egg and hive",
+      "legacySource": "v77-015",
+      "parts": [
+        "mobile_queen",
+        "egg_sac",
+        "egg",
+        "facehugger_exit",
+        "hive_resin"
+      ],
+      "class": "QUEEN_GAMEPLAY_STATES",
+      "sourceIds": [
+        "EXT_MANUAL",
+        "EXT_ALIENS"
+      ],
+      "visualReferenceApproved": false,
+      "licensedAssetCopied": false,
+      "spriteProduced": false,
+      "gameplayIntegrated": false
+    },
+    {
+      "id": "v82-fx-06",
+      "name": "SNES — Snake boss close grab",
+      "legacySource": "missing-v79-028",
+      "parts": [
+        "grab_pose",
+        "jaw_attack",
+        "claw_fx",
+        "player_grab_fx",
+        "release_pose"
+      ],
+      "class": "BOSS_MOVE_NOT_WEAPON_ITEM",
+      "sourceIds": [
+        "SN_FAQ",
+        "SN_VIDEO"
+      ],
+      "visualReferenceApproved": false,
+      "licensedAssetCopied": false,
+      "spriteProduced": false,
+      "gameplayIntegrated": false
+    }
+  ],
+  "checks": {
+    "priorCandidates": 37,
+    "coveredInV81": 16,
+    "newComplementLeads": 21,
+    "allCandidatesIndexedAfterV82": 37,
+    "notPreviouslyCataloguedAsCaste": 0,
+    "newCanonicalCasteClaims": 0,
+    "newFinalSprites": 0,
+    "checkedFrameCount": 0,
+    "approvedModelViews": 0,
+    "rightsCleared": 0,
+    "distinctResearchSources": 14,
+    "mediaScopedGroups": {
+      "KON90_JP_WORLD": 4,
+      "EXT03_K_SERIES": 3,
+      "INF11_NDS": 2,
+      "SNES93": 3,
+      "KEN92_98": 9
+    },
+    "atomicEffectBundles": 6
+  },
+  "policy": {
+    "oneImagePerEntityViewFrame": true,
+    "thirdPartyArtIsReferenceOnly": true,
+    "requireTwoIndependentSourceLeads": true,
+    "originalToyScansNeedRightsClearance": true,
+    "doNotCountRecolorsOrNonXenoAsCastes": true,
+    "doNotTreatUploaderAliasesAsOfficialNames": true,
+    "multimediaNamesRequireVersionSpecificIdentity": true,
+    "originalSurvivorMorphsRequireSeparateContinuityTag": true
+  }
+}

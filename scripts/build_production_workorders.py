@@ -94,11 +94,51 @@ def build():
                 "referenceStatus": task["referenceStatus"], "productionAllowed": False,
                 "completionEvidence": []
             })
+    # v82 media-specific evidence queue: COMPLEMENTS v81, NOT gameplay roster or sprites.
+    # Keep the v81 144 workorders / 18 research entities intact for reproducibility.
+    comp = read("franchise/references/media-original-complementary-visual-queue-v82.json")
+    assert comp["version"] == "v0.82"
+    assert len(comp["remainingMorphologyLeads"]) == 21
+    assert len(comp["atomicAttackAndEquipmentEffects"]) == 6
+    v82_stages = [
+        "edition_identity_and_source", "exact_source_frame_review",
+        "silhouette_turnaround", "atomic_part_separation",
+        "animation_state_reference", "detached_attack_and_effect",
+        "rights_and_provenance_review", "visual_qa_handoff"
+    ]
+    v82_entities = []
+    for x in comp["remainingMorphologyLeads"]:
+        v82_entities.append((
+            "media-v82:" + x["id"], x["name"],
+            "reference_collectible" if x["classification"].startswith("collector")
+            else "reference_nonxeno_enemy" if x["classification"] == "non_xenomorph_enemy"
+            else "reference_media_morph",
+            x["sourceGroup"], x["spritePlan"]["separateParts"], 6
+        ))
+    for x in comp["atomicAttackAndEquipmentEffects"]:
+        v82_entities.append((
+            "media-v82:" + x["id"], x["name"], "reference_atomic_effects",
+            "MEDIA_SCOPED_EFFECT", x["parts"], 0
+        ))
+    assert len(v82_entities) == 27 and len({r[0] for r in v82_entities}) == 27
+    for eid, name, category, continuity, parts, directions in v82_entities:
+        for stage in v82_stages:
+            workorders.append({
+                "taskId": eid + ":" + stage, "entityId": eid,
+                "entityName": name, "category": category,
+                "continuity": continuity,
+                "definitionFile": "data/franchise/references/media-original-complementary-visual-queue-v82.json",
+                "origin": "media_v82_research_only_not_playable", "deliverable": stage,
+                "status": "MISSING", "directionCountTarget": directions,
+                "partSeparation": parts, "requiresRightsReview": True,
+                "referenceStatus": "edition_scoped_not_frame_approved",
+                "productionAllowed": False, "completionEvidence": []
+            })
     ids = [r["taskId"] for r in workorders]
     assert len(ids) == len(set(ids))
     assert all(not r["productionAllowed"] and not r["completionEvidence"] for r in workorders)
-    return {"scope": "Local 125-entity gameplay roster + 18 licensed-media visual research assets (not playable entities). Workorders are checklists, not sprites or completion claims.",
-            "artEntityCount": len(entities), "mediaResearchEntityCount": media["count"], "skillDefinitionCount": sum(len(skills[k]) for k in ("passives", "actives", "evolutions")),
+    return {"scope": "Local 125-entity roster + 18 v81 media items + 21 v82 media leads + 6 v82 FX research bundles; no v82 item in playable roster; workorders are not sprites.",
+            "artEntityCount": len(entities), "mediaResearchEntityCount": media["count"], "mediaV82ResearchEntityCount": 21, "mediaV82EffectsCount": 6, "skillDefinitionCount": sum(len(skills[k]) for k in ("passives", "actives", "evolutions")),
             "workorderCount": len(workorders), "byCategory": dict(Counter(r["category"] for r in workorders)),
             "originalEntityCount": sum(source == "original-expansion.json" for _, source, _ in entities.values()),
             "workorders": workorders}
