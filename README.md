@@ -192,3 +192,7 @@ La [bible 111](docs/bible/111_GAME_ORIGINAL_VISUAL_QA.md) et [l'audit Alien_base
 ## v0.96 — Fandom P0 et identité inter-médias
 
 [Chapitre 128](docs/bible/128_FANDOM_P0_IDENTITY_GATES_V96.md) : **11 dossiers Fandom prioritaires** réexaminés par édition, **8 collisions d'identité** (M42A/M42C/M4RA, props vs RPG, Scorched/NECA, Titan concepts/retail, Maginot, etc.). [Manifeste](data/franchise/references/fandom-p0-identity-gates-v96.json) identique à Alien_base ; aucun sprite, frame 1:1, caste ni gameplay certifié. CI `validate_fandom_p0_v96.py`.
+
+## v0.97 — Fandom P1 : manuel, arcade, scénarios et récits
+
+[Chapitre 129](docs/bible/129_FANDOM_P1_PRIMARY_MEDIA_V97.md) : **26 dossiers P1 existants** enrichis de sources plus précises ; **4 comportements** confirmés par le manuel *AVP: Extinction* 2003 ; **4 fiches nommées** de sprites Capcom CPS2 cataloguées par un tiers, sans copier leurs images. Identités distinctes : Alien Beetle (*Resurrection*, ouverture alternative), Alien Chameleon (scénario *Alien III* non tourné), Blue Moon Centipede (*Aliens: Bug Hunt*). [Registre v97](data/franchise/references/fandom-p1-manual-arcade-source-audit-v97.json) identique à `alien_base`, test `python3 scripts/validate_fandom_p1_v97.py`. Aucun sprite 1:1, droit de réutilisation, gameplay ou caste nouvelle certifiés.
