@@ -5,7 +5,7 @@
 ## Livrables réellement ajoutés
 
 - [Registre v0.76](../../data/franchise/references/underreferenced-castes-arms-v76.json) : **65 dossiers** liés à **14 pages sources** contextualisées. Dossiers = obligations de recherche/production, pas 65 castes nouvelles.
-- [Armes candidates](../../data/franchise/references/weapon-research.json) : **34 lignes retouchées**, dont **32 liens actifs ajoutés ou corrigés** et **3 erreurs AVP2 corrigées**. Les pages de provenance retirées restent consignées en quarantaine, jamais effacées sans trace. Nombre d'armes avec **une seule référence** : **94 sur 129** après mise à jour, contre 120 dans la passe précédente. Plusieurs nouveaux liens restent purement documentaires.
+- [Armes candidates](../../data/franchise/references/weapon-research.json) : **33 lignes retouchées**, dont **32 liens actifs ajoutés ou corrigés** et **3 erreurs AVP2 corrigées**. Les pages de provenance retirées restent consignées en quarantaine, jamais effacées sans trace. Nombre d'armes avec **une seule référence** : **94 sur 129** après mise à jour, contre 120 dans la passe précédente. Plusieurs nouveaux liens restent purement documentaires.
 - [Générateur/validateur](../../scripts/export_underreferenced_v76.py) : commandes d'assets individuels JSON/CSV et contrôles de continuité ; aucune promotion automatique d'une photo ou page de manuel au statut sprite homologué.
 - **Zéro sprite final, zéro angle 1:1 approuvé, zéro clearance obtenue.** Aucun média tiers n'a été copié dans le dépôt.
 
