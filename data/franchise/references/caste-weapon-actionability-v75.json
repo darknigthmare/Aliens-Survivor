@@ -1,0 +1,2201 @@
+{
+  "schema_version": 1,
+  "version": "v0.75",
+  "asOf": "2026-11-30",
+  "scope": "Creator/manufacturer/developer source dossiers for low-coverage creatures and weapons. URLs only, zero approved 1:1 sprites.",
+  "sources": {
+    "FTE_ENEMIES": {
+      "url": "https://www.avpgalaxy.net/games/aliens-fireteam/xenomorphs/",
+      "type": "game_specific_source_lead",
+      "assetPixelCompared": false,
+      "viewsApproved": [],
+      "rights": "not_cleared",
+      "usageNote": "Page source identified, no licensed media copied."
+    },
+    "FTE_OFFICIAL": {
+      "url": "https://www.aliensfireteamelite.com/en/",
+      "type": "game_specific_source_lead",
+      "assetPixelCompared": false,
+      "viewsApproved": [],
+      "rights": "not_cleared",
+      "usageNote": "Page source identified, no licensed media copied."
+    },
+    "FTE_PATCH": {
+      "url": "https://www.aliensfireteamelite.com/en/releasenotes/",
+      "type": "publisher_developer_text",
+      "assetPixelCompared": false,
+      "viewsApproved": [],
+      "rights": "not_cleared",
+      "usageNote": "Page source identified, no licensed media copied."
+    },
+    "FTE_PATHOGEN": {
+      "url": "https://www.aliensfireteamelite.com/en/community/pathogen-deep-dive-an-exhilarating-new-story/",
+      "type": "publisher_developer_text",
+      "assetPixelCompared": false,
+      "viewsApproved": [],
+      "rights": "not_cleared",
+      "usageNote": "Page source identified, no licensed media copied."
+    },
+    "FTE_ARMOURY": {
+      "url": "https://www.avpgalaxy.net/2021/03/18/ign-show-off-aliens-fireteams-colonial-marine-armoury/",
+      "type": "named_game_weapon_previews",
+      "assetPixelCompared": false,
+      "viewsApproved": [],
+      "rights": "not_cleared",
+      "usageNote": "Page source identified, no licensed media copied."
+    },
+    "DARK_ENEMIES": {
+      "url": "https://www.avpgalaxy.net/games/aliens-dark-descent/enemies/",
+      "type": "game_specific_source_lead",
+      "assetPixelCompared": false,
+      "viewsApproved": [],
+      "rights": "not_cleared",
+      "usageNote": "Page source identified, no licensed media copied."
+    },
+    "DARK_WEAPONS": {
+      "url": "https://www.avpgalaxy.net/games/aliens-dark-descent/weapons/",
+      "type": "game_specific_source_lead",
+      "assetPixelCompared": false,
+      "viewsApproved": [],
+      "rights": "not_cleared",
+      "usageNote": "Page source identified, no licensed media copied."
+    },
+    "DARK_WEAPON_CONCEPTS": {
+      "url": "https://sergeykritskiy.artstation.com/projects/dKGa4X",
+      "type": "creator_concept_not_game_asset",
+      "assetPixelCompared": false,
+      "viewsApproved": [],
+      "rights": "not_cleared",
+      "usageNote": "Page source identified, no licensed media copied."
+    },
+    "DARK_MODEL_PRAETORIAN": {
+      "url": "https://tomycurti.artstation.com/projects/39GyG2",
+      "type": "creator_model_presentation",
+      "assetPixelCompared": false,
+      "viewsApproved": [],
+      "rights": "not_cleared",
+      "usageNote": "Artist turntables/anim tests advertised, but NOT ingame animation or screenshot; content for reference only."
+    },
+    "DARK_MODEL_CRUSHER": {
+      "url": "https://tomycurti.artstation.com/projects/Xg6rLa",
+      "type": "creator_model_presentation",
+      "assetPixelCompared": false,
+      "viewsApproved": [],
+      "rights": "not_cleared",
+      "usageNote": "Artist turntables/anim tests advertised, but NOT ingame animation or screenshot; content for reference only."
+    },
+    "DARK_MODEL_RUNNER": {
+      "url": "https://tomycurti.artstation.com/projects/5vw3Vg",
+      "type": "creator_model_presentation",
+      "assetPixelCompared": false,
+      "viewsApproved": [],
+      "rights": "not_cleared",
+      "usageNote": "Artist turntables/anim tests advertised, but NOT ingame animation or screenshot; content for reference only."
+    },
+    "DARK_MODEL_FACEHUGGER": {
+      "url": "https://tomycurti.artstation.com/projects/rJrm3O",
+      "type": "creator_model_presentation",
+      "assetPixelCompared": false,
+      "viewsApproved": [],
+      "rights": "not_cleared",
+      "usageNote": "Artist turntables/anim tests advertised, but NOT ingame animation or screenshot; content for reference only."
+    },
+    "DARK_MODEL_OVOMORPH": {
+      "url": "https://tomycurti.artstation.com/projects/VJxeqb",
+      "type": "creator_model_presentation",
+      "assetPixelCompared": false,
+      "viewsApproved": [],
+      "rights": "not_cleared",
+      "usageNote": "Artist turntables/anim tests advertised, but NOT ingame animation or screenshot; content for reference only."
+    },
+    "DARK_MODEL_CHESTBURSTER": {
+      "url": "https://tomycurti.artstation.com/projects/zPLvr6",
+      "type": "creator_model_presentation",
+      "assetPixelCompared": false,
+      "viewsApproved": [],
+      "rights": "not_cleared",
+      "usageNote": "Artist turntables/anim tests advertised, but NOT ingame animation or screenshot; content for reference only."
+    },
+    "DARK_MODEL_WARRIOR": {
+      "url": "https://tomycurti.artstation.com/projects/9EKqaN",
+      "type": "creator_model_presentation",
+      "assetPixelCompared": false,
+      "viewsApproved": [],
+      "rights": "not_cleared",
+      "usageNote": "Artist turntables/anim tests advertised, but NOT ingame animation or screenshot; content for reference only."
+    },
+    "DARK_MODEL_DRONE": {
+      "url": "https://tomycurti.artstation.com/projects/aoqlJ0",
+      "type": "creator_model_presentation",
+      "assetPixelCompared": false,
+      "viewsApproved": [],
+      "rights": "not_cleared",
+      "usageNote": "Artist turntables/anim tests advertised, but NOT ingame animation or screenshot; content for reference only."
+    },
+    "DARK_MODEL_QUEEN": {
+      "url": "https://tomycurti.artstation.com/projects/49rKL1",
+      "type": "creator_model_presentation",
+      "assetPixelCompared": false,
+      "viewsApproved": [],
+      "rights": "not_cleared",
+      "usageNote": "Artist turntables/anim tests advertised, but NOT ingame animation or screenshot; content for reference only."
+    },
+    "DARK_MODEL_TITAN": {
+      "url": "https://tomycurti.artstation.com/projects/BXPZEz",
+      "type": "creator_model_presentation",
+      "assetPixelCompared": false,
+      "viewsApproved": [],
+      "rights": "not_cleared",
+      "usageNote": "Artist turntables/anim tests advertised, but NOT ingame animation or screenshot; content for reference only."
+    },
+    "DARK_MODEL_TITAN_OVOMORPH": {
+      "url": "https://tomycurti.artstation.com/projects/RyG8AD",
+      "type": "creator_model_presentation",
+      "assetPixelCompared": false,
+      "viewsApproved": [],
+      "rights": "not_cleared",
+      "usageNote": "Artist turntables/anim tests advertised, but NOT ingame animation or screenshot; content for reference only."
+    },
+    "DARK_MODEL_GUARDIAN": {
+      "url": "https://tomycurti.artstation.com/projects/PXvWG8",
+      "type": "creator_model_presentation",
+      "assetPixelCompared": false,
+      "viewsApproved": [],
+      "rights": "not_cleared",
+      "usageNote": "Artist turntables/anim tests advertised, but NOT ingame animation or screenshot; content for reference only."
+    },
+    "DARK_CONCEPT_TITAN": {
+      "url": "https://sergeykritskiy.artstation.com/projects/8bPm2n",
+      "type": "creator_concept_not_game_asset",
+      "assetPixelCompared": false,
+      "viewsApproved": [],
+      "rights": "not_cleared",
+      "usageNote": "Page source identified, no licensed media copied."
+    },
+    "NECA_SERIES13": {
+      "url": "https://store.necaonline.com/blogs/news/shipping-this-week-aliens-series-13-godzilla-1963",
+      "type": "licensed_figure_not_movie_or_game",
+      "assetPixelCompared": false,
+      "viewsApproved": [],
+      "rights": "not_cleared",
+      "usageNote": "Licensed Kenner NECA toy photos, not biological canon movie/retail mesh."
+    },
+    "NECA_MULTIVIEW": {
+      "url": "https://www.toyark.com/2019/02/20/aliens-series-13-kenner-tribute-assortment-by-neca-toyark-photo-shoot-337476",
+      "type": "licensed_figure_not_movie_or_game",
+      "assetPixelCompared": false,
+      "viewsApproved": [],
+      "rights": "not_cleared",
+      "usageNote": "Licensed Kenner NECA toy photos, not biological canon movie/retail mesh."
+    },
+    "RIPLEY_PROPS": {
+      "url": "https://www.avpgalaxy.net/alien-movies/alien-resurrection/gallery/production-stills/",
+      "type": "game_specific_source_lead",
+      "assetPixelCompared": false,
+      "viewsApproved": [],
+      "rights": "not_cleared",
+      "usageNote": "Page source identified, no licensed media copied."
+    },
+    "F86_SMARTGUN": {
+      "url": "https://propstore.com/product/aliens-1986/lot-9-m56-smartgun/",
+      "type": "original_film_prop_or_museum",
+      "assetPixelCompared": false,
+      "viewsApproved": [],
+      "rights": "not_cleared",
+      "usageNote": "Page source identified, no licensed media copied."
+    },
+    "F86_M41": {
+      "url": "https://royalarmouries.org/objects-and-stories/stories/m-41a-aliens-pulse-rifle",
+      "type": "original_film_prop_or_museum",
+      "assetPixelCompared": false,
+      "viewsApproved": [],
+      "rights": "not_cleared",
+      "usageNote": "Page source identified, no licensed media copied."
+    },
+    "ROMULUS_F44AA": {
+      "url": "https://www.wetaworkshop.com/projects/alien-romulus",
+      "type": "game_specific_source_lead",
+      "assetPixelCompared": false,
+      "viewsApproved": [],
+      "rights": "not_cleared",
+      "usageNote": "Page source identified, no licensed media copied."
+    },
+    "ROGUE_2024": {
+      "url": "https://www.playstation.com/en-us/games/alien-rogue-incursion/",
+      "type": "game_specific_source_lead",
+      "assetPixelCompared": false,
+      "viewsApproved": [],
+      "rights": "not_cleared",
+      "usageNote": "Page source identified, no licensed media copied."
+    },
+    "ROGUE_2025": {
+      "url": "https://alienrogueincursion.com/evolved/",
+      "type": "game_specific_source_lead",
+      "assetPixelCompared": false,
+      "viewsApproved": [],
+      "rights": "not_cleared",
+      "usageNote": "Page source identified, no licensed media copied."
+    },
+    "AVP10_PREDATOR": {
+      "url": "https://www.avpgalaxy.net/games/aliens-vs-predator-2010/predator-weapons-equipment/",
+      "type": "game_specific_source_lead",
+      "assetPixelCompared": false,
+      "viewsApproved": [],
+      "rights": "not_cleared",
+      "usageNote": "Page source identified, no licensed media copied."
+    },
+    "AVP99_MANUAL": {
+      "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3730/manuals/Aliens%20Versus%20Predator%20Classic%202000%20Manual.pdf?t=1579791217",
+      "type": "publisher_game_manual",
+      "assetPixelCompared": false,
+      "viewsApproved": [],
+      "rights": "not_cleared",
+      "usageNote": "Page source identified, no licensed media copied."
+    },
+    "ACM_ARCHIVE": {
+      "url": "https://www.avpgalaxy.net/games/aliens-colonial-marines-sega/",
+      "type": "game_specific_source_lead",
+      "assetPixelCompared": false,
+      "viewsApproved": [],
+      "rights": "not_cleared",
+      "usageNote": "Page source identified, no licensed media copied."
+    },
+    "FTE2_GAME": {
+      "url": "https://www.aliensfireteamelite2.com/home",
+      "type": "game_specific_source_lead",
+      "assetPixelCompared": false,
+      "viewsApproved": [],
+      "rights": "not_cleared",
+      "usageNote": "Page source identified, no licensed media copied."
+    }
+  },
+  "assetDossiers": [
+    {
+      "id": "v75-001",
+      "targetType": "bioforms",
+      "targetId": "praetorian",
+      "name": "Prétorien Fireteam 2021",
+      "work": "mixed-franchise:praetorian",
+      "sourceIds": [
+        "FTE_ENEMIES",
+        "FTE_PATCH"
+      ],
+      "sourceClassification": "creature",
+      "importantDistinction": "Large armoured enemy, not AVP2010 multiplayer cosmetic",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "three_quarters",
+        "head_detail",
+        "tail_or_weapon",
+        "idle_move_attack_death"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms",
+        "legs",
+        "attack_vfx",
+        "death"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-002",
+      "targetType": "bioforms",
+      "targetId": "crusher",
+      "name": "Crusher Fireteam 2021",
+      "work": "mixed-franchise:crusher",
+      "sourceIds": [
+        "FTE_ENEMIES",
+        "FTE_PATCH"
+      ],
+      "sourceClassification": "creature",
+      "importantDistinction": "Head crest blocks frontal fire, flanks and rear exposed; different from ACM Crusher mesh",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "three_quarters",
+        "head_detail",
+        "tail_or_weapon",
+        "idle_move_attack_death"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms",
+        "legs",
+        "attack_vfx",
+        "death"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-003",
+      "targetType": "bioforms",
+      "targetId": "fireteam-queen",
+      "name": "Queen Fireteam base campaign",
+      "work": "mixed-franchise:fireteam-queen",
+      "sourceIds": [
+        "FTE_ENEMIES",
+        "FTE_OFFICIAL"
+      ],
+      "sourceClassification": "creature",
+      "importantDistinction": "Invulnerable escape/chase in base game, NOT the Pathogen DLC Queen boss",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "three_quarters",
+        "head_detail",
+        "tail_or_weapon",
+        "idle_move_attack_death"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms",
+        "legs",
+        "attack_vfx",
+        "death"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-004",
+      "targetType": "bioforms",
+      "targetId": "ari-facehugger",
+      "name": "Facehugger Rogue Incursion VR 2024",
+      "work": "mixed-franchise:ari-facehugger",
+      "sourceIds": [
+        "ROGUE_2024",
+        "ROGUE_2025"
+      ],
+      "sourceClassification": "creature",
+      "importantDistinction": "2024 VR reference vs 2025 Evolved only comparison, not direct identical model evidence",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "three_quarters",
+        "head_detail",
+        "tail_or_weapon",
+        "idle_move_attack_death"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms",
+        "legs",
+        "attack_vfx",
+        "death"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-005",
+      "targetType": "bioforms",
+      "targetId": "dark-descent-praetorian",
+      "name": "Praetorian Dark Descent 2023",
+      "work": "mixed-franchise:dark-descent-praetorian",
+      "sourceIds": [
+        "DARK_MODEL_PRAETORIAN",
+        "DARK_ENEMIES"
+      ],
+      "sourceClassification": "creature",
+      "importantDistinction": "Artist model turntable preview NOT captured ingame footage",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "three_quarters",
+        "head_detail",
+        "tail_or_weapon",
+        "idle_move_attack_death"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms",
+        "legs",
+        "attack_vfx",
+        "death"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-006",
+      "targetType": "bioforms",
+      "targetId": "pathogen-brute",
+      "name": "Pathogen Brute Fireteam Elite",
+      "work": "mixed-franchise:pathogen-brute",
+      "sourceIds": [
+        "FTE_PATHOGEN",
+        "FTE_PATCH"
+      ],
+      "sourceClassification": "creature",
+      "importantDistinction": "Fist-like growths and shockwave; projectile/effect independent",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "three_quarters",
+        "head_detail",
+        "tail_or_weapon",
+        "idle_move_attack_death"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms",
+        "legs",
+        "attack_vfx",
+        "death"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-007",
+      "targetType": "bioforms",
+      "targetId": "kenner-scorpion",
+      "name": "Scorpion Alien Kenner/NECA",
+      "work": "mixed-franchise:kenner-scorpion",
+      "sourceIds": [
+        "NECA_SERIES13",
+        "NECA_MULTIVIEW"
+      ],
+      "sourceClassification": "creature",
+      "importantDistinction": "Toy-only mould, stinger, spines, no film species",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "three_quarters",
+        "head_detail",
+        "tail_or_weapon",
+        "idle_move_attack_death"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms",
+        "legs",
+        "attack_vfx",
+        "death"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-008",
+      "targetType": "bioforms",
+      "targetId": "kenner-snake",
+      "name": "Snake Alien Kenner/NECA",
+      "work": "mixed-franchise:kenner-snake",
+      "sourceIds": [
+        "NECA_SERIES13",
+        "NECA_MULTIVIEW"
+      ],
+      "sourceClassification": "creature",
+      "importantDistinction": "Toy-only hood, double jaw and flexible tail, not film",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "three_quarters",
+        "head_detail",
+        "tail_or_weapon",
+        "idle_move_attack_death"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms",
+        "legs",
+        "attack_vfx",
+        "death"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-009",
+      "targetType": "bioforms",
+      "targetId": "pathogen-runner",
+      "name": "Pathogen Runner FTE2021",
+      "work": "mixed-franchise:pathogen-runner",
+      "sourceIds": [
+        "FTE_PATHOGEN",
+        "FTE_PATCH"
+      ],
+      "sourceClassification": "creature",
+      "importantDistinction": "Mutated Runner larger, not original normal Runner model",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "three_quarters",
+        "head_detail",
+        "tail_or_weapon",
+        "idle_move_attack_death"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms",
+        "legs",
+        "attack_vfx",
+        "death"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-010",
+      "targetType": "bioforms",
+      "targetId": "fireteam-runner",
+      "name": "Runner FTE2021",
+      "work": "mixed-franchise:fireteam-runner",
+      "sourceIds": [
+        "FTE_ENEMIES",
+        "FTE_OFFICIAL"
+      ],
+      "sourceClassification": "creature",
+      "importantDistinction": "FTE 2021 runner distinct from film Alien 3 Runner",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "three_quarters",
+        "head_detail",
+        "tail_or_weapon",
+        "idle_move_attack_death"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms",
+        "legs",
+        "attack_vfx",
+        "death"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-011",
+      "targetType": "bioforms",
+      "targetId": "acm-boiler",
+      "name": "ACM Boiler 2013",
+      "work": "mixed-franchise:acm-boiler",
+      "sourceIds": [
+        "ACM_ARCHIVE",
+        "FTE_ENEMIES"
+      ],
+      "sourceClassification": "creature",
+      "importantDistinction": "Fireteam Burster is a separate reinterpretation; FTE source only comparison",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "three_quarters",
+        "head_detail",
+        "tail_or_weapon",
+        "idle_move_attack_death"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms",
+        "legs",
+        "attack_vfx",
+        "death"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-012",
+      "targetType": "bioforms",
+      "targetId": "acm-crusher",
+      "name": "ACM Crusher 2013",
+      "work": "mixed-franchise:acm-crusher",
+      "sourceIds": [
+        "ACM_ARCHIVE",
+        "FTE_ENEMIES"
+      ],
+      "sourceClassification": "creature",
+      "importantDistinction": "FTE Crusher 2021 not a screenshot of 2013 game",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "three_quarters",
+        "head_detail",
+        "tail_or_weapon",
+        "idle_move_attack_death"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms",
+        "legs",
+        "attack_vfx",
+        "death"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-013",
+      "targetType": "bioforms",
+      "targetId": "acm-raven",
+      "name": "ACM Raven 2013",
+      "work": "mixed-franchise:acm-raven",
+      "sourceIds": [
+        "ACM_ARCHIVE"
+      ],
+      "sourceClassification": "creature",
+      "importantDistinction": "Campaign boss from ACM, not game source from other title",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "three_quarters",
+        "head_detail",
+        "tail_or_weapon",
+        "idle_move_attack_death"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms",
+        "legs",
+        "attack_vfx",
+        "death"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-014",
+      "targetType": "bioforms",
+      "targetId": "acm-lurker",
+      "name": "ACM Lurker 2013",
+      "work": "mixed-franchise:acm-lurker",
+      "sourceIds": [
+        "ACM_ARCHIVE",
+        "FTE_ENEMIES"
+      ],
+      "sourceClassification": "creature",
+      "importantDistinction": "Fireteam Prowler is not a Lurker skin",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "three_quarters",
+        "head_detail",
+        "tail_or_weapon",
+        "idle_move_attack_death"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms",
+        "legs",
+        "attack_vfx",
+        "death"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-015",
+      "targetType": "new_game_reference",
+      "targetId": "dark-descent-praetorian",
+      "name": "Praetorian — modèle Dark Descent",
+      "work": "DARK23",
+      "sourceIds": [
+        "DARK_MODEL_PRAETORIAN",
+        "DARK_ENEMIES"
+      ],
+      "sourceClassification": "creature",
+      "importantDistinction": "same named model as zero bioform, do not count as new caste",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "three_quarters",
+        "head_detail",
+        "tail_or_weapon",
+        "idle_move_attack_death"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms",
+        "legs",
+        "attack_vfx",
+        "death"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-016",
+      "targetType": "new_game_reference",
+      "targetId": "dark-descent-crusher",
+      "name": "Crusher — modèle Dark Descent",
+      "work": "DARK23",
+      "sourceIds": [
+        "DARK_MODEL_CRUSHER",
+        "DARK_ENEMIES"
+      ],
+      "sourceClassification": "creature",
+      "importantDistinction": "quadruped armoured Crusher, separate from FTE",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "three_quarters",
+        "head_detail",
+        "tail_or_weapon",
+        "idle_move_attack_death"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms",
+        "legs",
+        "attack_vfx",
+        "death"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-017",
+      "targetType": "new_game_reference",
+      "targetId": "dark-descent-runner",
+      "name": "Runner — modèle Dark Descent",
+      "work": "DARK23",
+      "sourceIds": [
+        "DARK_MODEL_RUNNER",
+        "DARK_ENEMIES"
+      ],
+      "sourceClassification": "creature",
+      "importantDistinction": "runner art render and test animation, not retail animation",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "three_quarters",
+        "head_detail",
+        "tail_or_weapon",
+        "idle_move_attack_death"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms",
+        "legs",
+        "attack_vfx",
+        "death"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-018",
+      "targetType": "new_game_reference",
+      "targetId": "dark-descent-facehugger",
+      "name": "Facehugger — modèle Dark Descent",
+      "work": "DARK23",
+      "sourceIds": [
+        "DARK_MODEL_FACEHUGGER",
+        "DARK_ENEMIES"
+      ],
+      "sourceClassification": "creature",
+      "importantDistinction": "facehugger print/turntable still needs matching retail hatch",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "three_quarters",
+        "head_detail",
+        "tail_or_weapon",
+        "idle_move_attack_death"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms",
+        "legs",
+        "attack_vfx",
+        "death"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-019",
+      "targetType": "new_game_reference",
+      "targetId": "dark-descent-ovomorph",
+      "name": "Ovomorph — modèle Dark Descent",
+      "work": "DARK23",
+      "sourceIds": [
+        "DARK_MODEL_OVOMORPH",
+        "DARK_ENEMIES"
+      ],
+      "sourceClassification": "creature",
+      "importantDistinction": "egg body, opening states, embryo/hugger separated",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "three_quarters",
+        "head_detail",
+        "tail_or_weapon",
+        "idle_move_attack_death"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms",
+        "legs",
+        "attack_vfx",
+        "death"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-020",
+      "targetType": "new_game_reference",
+      "targetId": "dark-descent-chestburster",
+      "name": "Chestburster — modèle Dark Descent",
+      "work": "DARK23",
+      "sourceIds": [
+        "DARK_MODEL_CHESTBURSTER",
+        "DARK_ENEMIES"
+      ],
+      "sourceClassification": "creature",
+      "importantDistinction": "life-stage larva and blood FX separate",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "three_quarters",
+        "head_detail",
+        "tail_or_weapon",
+        "idle_move_attack_death"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms",
+        "legs",
+        "attack_vfx",
+        "death"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-021",
+      "targetType": "new_game_reference",
+      "targetId": "dark-descent-warrior",
+      "name": "Warrior — modèle Dark Descent",
+      "work": "DARK23",
+      "sourceIds": [
+        "DARK_MODEL_WARRIOR",
+        "DARK_ENEMIES"
+      ],
+      "sourceClassification": "creature",
+      "importantDistinction": "armoured adult model proportions distorted for RTS camera",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "three_quarters",
+        "head_detail",
+        "tail_or_weapon",
+        "idle_move_attack_death"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms",
+        "legs",
+        "attack_vfx",
+        "death"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-022",
+      "targetType": "new_game_reference",
+      "targetId": "dark-descent-drone",
+      "name": "Drone — modèle Dark Descent",
+      "work": "DARK23",
+      "sourceIds": [
+        "DARK_MODEL_DRONE",
+        "DARK_ENEMIES"
+      ],
+      "sourceClassification": "creature",
+      "importantDistinction": "cinematic/game LOD, render not gameplay",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "three_quarters",
+        "head_detail",
+        "tail_or_weapon",
+        "idle_move_attack_death"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms",
+        "legs",
+        "attack_vfx",
+        "death"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-023",
+      "targetType": "new_game_reference",
+      "targetId": "dark-descent-queen",
+      "name": "Queen — modèle Dark Descent",
+      "work": "DARK23",
+      "sourceIds": [
+        "DARK_MODEL_QUEEN",
+        "DARK_ENEMIES"
+      ],
+      "sourceClassification": "creature",
+      "importantDistinction": "Queen body and cocoon, note multiple version/LODs",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "three_quarters",
+        "head_detail",
+        "tail_or_weapon",
+        "idle_move_attack_death"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms",
+        "legs",
+        "attack_vfx",
+        "death"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-024",
+      "targetType": "new_game_reference",
+      "targetId": "dark-descent-titan",
+      "name": "Titan — modèle Dark Descent",
+      "work": "DARK23",
+      "sourceIds": [
+        "DARK_MODEL_TITAN",
+        "DARK_ENEMIES"
+      ],
+      "sourceClassification": "creature",
+      "importantDistinction": "Titan original boss distinct from Queen; monster concept should be compared",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "three_quarters",
+        "head_detail",
+        "tail_or_weapon",
+        "idle_move_attack_death"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms",
+        "legs",
+        "attack_vfx",
+        "death"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-025",
+      "targetType": "new_game_reference",
+      "targetId": "dark-descent-titan-ovomorph",
+      "name": "Titan Ovomorph — modèle Dark Descent",
+      "work": "DARK23",
+      "sourceIds": [
+        "DARK_MODEL_TITAN_OVOMORPH",
+        "DARK_ENEMIES"
+      ],
+      "sourceClassification": "creature",
+      "importantDistinction": "biomechanical titan ovo environment prop not standard egg",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "three_quarters",
+        "head_detail",
+        "tail_or_weapon",
+        "idle_move_attack_death"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms",
+        "legs",
+        "attack_vfx",
+        "death"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-026",
+      "targetType": "new_game_reference",
+      "targetId": "dark-descent-guardian",
+      "name": "Guardian — modèle Dark Descent",
+      "work": "DARK23",
+      "sourceIds": [
+        "DARK_MODEL_GUARDIAN",
+        "DARK_ENEMIES"
+      ],
+      "sourceClassification": "creature",
+      "importantDistinction": "artist's alien Guardian model is not automatically Darwin Era human Guardian",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "three_quarters",
+        "head_detail",
+        "tail_or_weapon",
+        "idle_move_attack_death"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "head_jaw",
+        "tail",
+        "arms",
+        "legs",
+        "attack_vfx",
+        "death"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-027",
+      "targetType": "arsenal-master",
+      "targetId": "weapon-001-m41a-pulse-rifle",
+      "name": "M41A 1986",
+      "work": "mixed-game-weapon",
+      "sourceIds": [
+        "F86_M41"
+      ],
+      "sourceClassification": "weapon",
+      "importantDistinction": "Royal Armouries film original with physical modifications Alien3; not game M41A2",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "top",
+        "underside",
+        "in_use",
+        "projectile",
+        "reload"
+      ],
+      "atomicProductionParts": [
+        "weapon_body",
+        "muzzle_fx",
+        "projectile",
+        "reload_states",
+        "ejected_parts_if_real"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-028",
+      "targetType": "arsenal-master",
+      "targetId": "weapon-005-m56-smartgun",
+      "name": "M56 1986",
+      "work": "mixed-game-weapon",
+      "sourceIds": [
+        "F86_SMARTGUN"
+      ],
+      "sourceClassification": "weapon",
+      "importantDistinction": "Film M56 prop and markings, exclude later game smartguns",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "top",
+        "underside",
+        "in_use",
+        "projectile",
+        "reload"
+      ],
+      "atomicProductionParts": [
+        "weapon_body",
+        "muzzle_fx",
+        "projectile",
+        "reload_states",
+        "ejected_parts_if_real"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-029",
+      "targetType": "arsenal-master",
+      "targetId": "weapon-017-f44aa-pulse-rifle",
+      "name": "F44AA Romulus",
+      "work": "mixed-game-weapon",
+      "sourceIds": [
+        "ROMULUS_F44AA"
+      ],
+      "sourceClassification": "weapon",
+      "importantDistinction": "Weta film physical prop and parts; not Rogue M41",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "top",
+        "underside",
+        "in_use",
+        "projectile",
+        "reload"
+      ],
+      "atomicProductionParts": [
+        "weapon_body",
+        "muzzle_fx",
+        "projectile",
+        "reload_states",
+        "ejected_parts_if_real"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-030",
+      "targetType": "arsenal-master",
+      "targetId": "weapon-027-smart-disc",
+      "name": "Smart Disc AVP10",
+      "work": "mixed-game-weapon",
+      "sourceIds": [
+        "AVP10_PREDATOR",
+        "AVP99_MANUAL"
+      ],
+      "sourceClassification": "weapon",
+      "importantDistinction": "2010 smart disc versus 1999 retro, not identical model",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "top",
+        "underside",
+        "in_use",
+        "projectile",
+        "reload"
+      ],
+      "atomicProductionParts": [
+        "weapon_body",
+        "muzzle_fx",
+        "projectile",
+        "reload_states",
+        "ejected_parts_if_real"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-031",
+      "targetType": "arsenal-master",
+      "targetId": "weapon-015-ua-571-c-sentry-gun",
+      "name": "UA 571-C Sentry",
+      "work": "mixed-game-weapon",
+      "sourceIds": [
+        "DARK_WEAPONS"
+      ],
+      "sourceClassification": "weapon",
+      "importantDistinction": "Dark Descent in-game turret vs film 1986 special edition prop, avoid merge",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "top",
+        "underside",
+        "in_use",
+        "projectile",
+        "reload"
+      ],
+      "atomicProductionParts": [
+        "weapon_body",
+        "muzzle_fx",
+        "projectile",
+        "reload_states",
+        "ejected_parts_if_real"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-032",
+      "targetType": "arsenal-master",
+      "targetId": "weapon-016-heavy-pulse-rifle",
+      "name": "Heavy Pulse Rifle identity",
+      "work": "mixed-game-weapon",
+      "sourceIds": [
+        "DARK_WEAPONS",
+        "FTE_PATCH"
+      ],
+      "sourceClassification": "weapon",
+      "importantDistinction": "Ambiguous: Dark Descent M41AE3 vs Fireteam M41E4; separate entities, do not approve",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "top",
+        "underside",
+        "in_use",
+        "projectile",
+        "reload"
+      ],
+      "atomicProductionParts": [
+        "weapon_body",
+        "muzzle_fx",
+        "projectile",
+        "reload_states",
+        "ejected_parts_if_real"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-033",
+      "targetType": "arsenal-master",
+      "targetId": "weapon-020-es-4-electroshock-pistol",
+      "name": "ES-4 Electroshock Pistol",
+      "work": "mixed-game-weapon",
+      "sourceIds": [
+        "FTE_ARMOURY"
+      ],
+      "sourceClassification": "weapon",
+      "importantDistinction": "Not confirmed in Prometheus, this source does NOT name ES-4; unresolved, do not produce",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "top",
+        "underside",
+        "in_use",
+        "projectile",
+        "reload"
+      ],
+      "atomicProductionParts": [
+        "weapon_body",
+        "muzzle_fx",
+        "projectile",
+        "reload_states",
+        "ejected_parts_if_real"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-034",
+      "targetType": "arsenal-master",
+      "targetId": "weapon-023-compound-bow",
+      "name": "Compound Bow original",
+      "work": "mixed-game-weapon",
+      "sourceIds": [
+        "FTE_ARMOURY"
+      ],
+      "sourceClassification": "weapon",
+      "importantDistinction": "Local original adaptation not an authentic franchise rifle; no primary franchise identity",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "top",
+        "underside",
+        "in_use",
+        "projectile",
+        "reload"
+      ],
+      "atomicProductionParts": [
+        "weapon_body",
+        "muzzle_fx",
+        "projectile",
+        "reload_states",
+        "ejected_parts_if_real"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-035",
+      "targetType": "arsenal-master",
+      "targetId": "weapon-025-plasma-rifle",
+      "name": "Plasma Rifle ambiguous",
+      "work": "mixed-game-weapon",
+      "sourceIds": [
+        "AVP99_MANUAL"
+      ],
+      "sourceClassification": "weapon",
+      "importantDistinction": "1999 game manual documents Predator Plasma Pistol, not generic Plasma Rifle; source not exact",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "top",
+        "underside",
+        "in_use",
+        "projectile",
+        "reload"
+      ],
+      "atomicProductionParts": [
+        "weapon_body",
+        "muzzle_fx",
+        "projectile",
+        "reload_states",
+        "ejected_parts_if_real"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-036",
+      "targetType": "arsenal-master",
+      "targetId": "weapon-147-ocap-91-volcan",
+      "name": "OCAP-91 Volcan FTE",
+      "work": "mixed-game-weapon",
+      "sourceIds": [
+        "FTE_ARMOURY",
+        "FTE_PATCH"
+      ],
+      "sourceClassification": "weapon",
+      "importantDistinction": "Officially named 2021 game weapon",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "top",
+        "underside",
+        "in_use",
+        "projectile",
+        "reload"
+      ],
+      "atomicProductionParts": [
+        "weapon_body",
+        "muzzle_fx",
+        "projectile",
+        "reload_states",
+        "ejected_parts_if_real"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-037",
+      "targetType": "arsenal-master",
+      "targetId": "weapon-150-l59-minigun",
+      "name": "L59 Minigun FTE",
+      "work": "mixed-game-weapon",
+      "sourceIds": [
+        "FTE_PATCH"
+      ],
+      "sourceClassification": "weapon",
+      "importantDistinction": "Fireteam 2021 Season update gun, no exact model angles",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "top",
+        "underside",
+        "in_use",
+        "projectile",
+        "reload"
+      ],
+      "atomicProductionParts": [
+        "weapon_body",
+        "muzzle_fx",
+        "projectile",
+        "reload_states",
+        "ejected_parts_if_real"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-038",
+      "targetType": "arsenal-master",
+      "targetId": "weapon-158-n79-eva-laser",
+      "name": "N79 EVA Laser FTE",
+      "work": "mixed-game-weapon",
+      "sourceIds": [
+        "FTE_PATCH"
+      ],
+      "sourceClassification": "weapon",
+      "importantDistinction": "First FTE 2021 heat weapon, NOT Fireteam2 N79 II",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "top",
+        "underside",
+        "in_use",
+        "projectile",
+        "reload"
+      ],
+      "atomicProductionParts": [
+        "weapon_body",
+        "muzzle_fx",
+        "projectile",
+        "reload_states",
+        "ejected_parts_if_real"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-039",
+      "targetType": "arsenal-master",
+      "targetId": "weapon-159-l33-pike",
+      "name": "L33 Pike FTE",
+      "work": "mixed-game-weapon",
+      "sourceIds": [
+        "FTE_PATCH"
+      ],
+      "sourceClassification": "weapon",
+      "importantDistinction": "FTE 2021 weapon, not film rifle",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "top",
+        "underside",
+        "in_use",
+        "projectile",
+        "reload"
+      ],
+      "atomicProductionParts": [
+        "weapon_body",
+        "muzzle_fx",
+        "projectile",
+        "reload_states",
+        "ejected_parts_if_real"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-040",
+      "targetType": "arsenal-master",
+      "targetId": "weapon-160-eds-93-zadak",
+      "name": "EDS-93 Zadak",
+      "work": "mixed-game-weapon",
+      "sourceIds": [
+        "FTE_PATCH",
+        "FTE_PATHOGEN"
+      ],
+      "sourceClassification": "weapon",
+      "importantDistinction": "Pathogen 2022 Plasma Discharger",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "top",
+        "underside",
+        "in_use",
+        "projectile",
+        "reload"
+      ],
+      "atomicProductionParts": [
+        "weapon_body",
+        "muzzle_fx",
+        "projectile",
+        "reload_states",
+        "ejected_parts_if_real"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-041",
+      "targetType": "arsenal-master",
+      "targetId": "weapon-161-thunderbolt-mk2",
+      "name": "Thunderbolt Mk2 FTE",
+      "work": "mixed-game-weapon",
+      "sourceIds": [
+        "FTE_PATCH",
+        "FTE_PATHOGEN"
+      ],
+      "sourceClassification": "weapon",
+      "importantDistinction": "2021/2022 Mk2 not sequel Mk3",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "top",
+        "underside",
+        "in_use",
+        "projectile",
+        "reload"
+      ],
+      "atomicProductionParts": [
+        "weapon_body",
+        "muzzle_fx",
+        "projectile",
+        "reload_states",
+        "ejected_parts_if_real"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-042",
+      "targetType": "arsenal-master",
+      "targetId": "weapon-166-p649-hel",
+      "name": "P.649 HEL FTE",
+      "work": "mixed-game-weapon",
+      "sourceIds": [
+        "FTE_PATCH"
+      ],
+      "sourceClassification": "weapon",
+      "importantDistinction": "2021 original not sequel MKII",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "top",
+        "underside",
+        "in_use",
+        "projectile",
+        "reload"
+      ],
+      "atomicProductionParts": [
+        "weapon_body",
+        "muzzle_fx",
+        "projectile",
+        "reload_states",
+        "ejected_parts_if_real"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-043",
+      "targetType": "arsenal-master",
+      "targetId": "weapon-172-lem-stg24-storm-rifle",
+      "name": "LEM StG24 Storm",
+      "work": "mixed-game-weapon",
+      "sourceIds": [
+        "FTE_PATCH",
+        "FTE_PATHOGEN"
+      ],
+      "sourceClassification": "weapon",
+      "importantDistinction": "Pathogen 2022 reward",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "top",
+        "underside",
+        "in_use",
+        "projectile",
+        "reload"
+      ],
+      "atomicProductionParts": [
+        "weapon_body",
+        "muzzle_fx",
+        "projectile",
+        "reload_states",
+        "ejected_parts_if_real"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-044",
+      "targetType": "arsenal-master",
+      "targetId": "weapon-173-u1a2-gl-conversion",
+      "name": "U1A2 GL Conversion",
+      "work": "mixed-game-weapon",
+      "sourceIds": [
+        "FTE_PATCH",
+        "FTE_PATHOGEN"
+      ],
+      "sourceClassification": "weapon",
+      "importantDistinction": "Pathogen 2022 launcher",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "top",
+        "underside",
+        "in_use",
+        "projectile",
+        "reload"
+      ],
+      "atomicProductionParts": [
+        "weapon_body",
+        "muzzle_fx",
+        "projectile",
+        "reload_states",
+        "ejected_parts_if_real"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-045",
+      "targetType": "arsenal-master",
+      "targetId": "weapon-174-4c2-astra",
+      "name": "4C2 Astra",
+      "work": "mixed-game-weapon",
+      "sourceIds": [
+        "FTE_PATHOGEN",
+        "FTE_PATCH"
+      ],
+      "sourceClassification": "weapon",
+      "importantDistinction": "Three-shot burst weapon",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "top",
+        "underside",
+        "in_use",
+        "projectile",
+        "reload"
+      ],
+      "atomicProductionParts": [
+        "weapon_body",
+        "muzzle_fx",
+        "projectile",
+        "reload_states",
+        "ejected_parts_if_real"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-046",
+      "targetType": "arsenal-master",
+      "targetId": "weapon-175-2b1-vajra",
+      "name": "2B1 Vajra",
+      "work": "mixed-game-weapon",
+      "sourceIds": [
+        "FTE_PATHOGEN",
+        "FTE_PATCH"
+      ],
+      "sourceClassification": "weapon",
+      "importantDistinction": "2N1 developer blog typo, 2B1 patch name; one weapon",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "top",
+        "underside",
+        "in_use",
+        "projectile",
+        "reload"
+      ],
+      "atomicProductionParts": [
+        "weapon_body",
+        "muzzle_fx",
+        "projectile",
+        "reload_states",
+        "ejected_parts_if_real"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-047",
+      "targetType": "arsenal-master",
+      "targetId": "weapon-176-6a-jaipur-smg",
+      "name": "6A Jaipur",
+      "work": "mixed-game-weapon",
+      "sourceIds": [
+        "FTE_PATHOGEN",
+        "FTE_PATCH"
+      ],
+      "sourceClassification": "weapon",
+      "importantDistinction": "Sabot splits four subprojectiles",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "top",
+        "underside",
+        "in_use",
+        "projectile",
+        "reload"
+      ],
+      "atomicProductionParts": [
+        "weapon_body",
+        "muzzle_fx",
+        "projectile",
+        "reload_states",
+        "ejected_parts_if_real"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-048",
+      "targetType": "arsenal-master",
+      "targetId": "weapon-177-8a7-dambulla-machine-pistol",
+      "name": "8A7 Dambulla",
+      "work": "mixed-game-weapon",
+      "sourceIds": [
+        "FTE_PATHOGEN",
+        "FTE_PATCH"
+      ],
+      "sourceClassification": "weapon",
+      "importantDistinction": "Pathogen pistol, no approved turnaround",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "top",
+        "underside",
+        "in_use",
+        "projectile",
+        "reload"
+      ],
+      "atomicProductionParts": [
+        "weapon_body",
+        "muzzle_fx",
+        "projectile",
+        "reload_states",
+        "ejected_parts_if_real"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-049",
+      "targetType": "new_game_reference",
+      "targetId": "dark-descent-lacrima-a20",
+      "name": "Lacrima A20",
+      "work": "DARK23",
+      "sourceIds": [
+        "DARK_WEAPON_CONCEPTS",
+        "DARK_WEAPONS"
+      ],
+      "sourceClassification": "weapon",
+      "importantDistinction": "Cased security rifle, design by Kritskiy, in-game model credited Axel Martin",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "top",
+        "underside",
+        "in_use",
+        "projectile",
+        "reload"
+      ],
+      "atomicProductionParts": [
+        "weapon_body",
+        "muzzle_fx",
+        "projectile",
+        "reload_states",
+        "ejected_parts_if_real"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-050",
+      "targetType": "new_game_reference",
+      "targetId": "dark-descent-gem-80-mine",
+      "name": "GEM-80 Mine",
+      "work": "DARK23",
+      "sourceIds": [
+        "DARK_WEAPON_CONCEPTS",
+        "DARK_WEAPONS"
+      ],
+      "sourceClassification": "weapon",
+      "importantDistinction": "Ground Emplaced Mine System Type 80, design by Kritskiy, model credited Noé Violas",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "top",
+        "underside",
+        "in_use",
+        "projectile",
+        "reload"
+      ],
+      "atomicProductionParts": [
+        "weapon_body",
+        "muzzle_fx",
+        "projectile",
+        "reload_states",
+        "ejected_parts_if_real"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-051",
+      "targetType": "new_game_reference",
+      "targetId": "dark-descent-particle-beam-turret",
+      "name": "Particle Beam Turret",
+      "work": "DARK23",
+      "sourceIds": [
+        "DARK_WEAPON_CONCEPTS",
+        "DARK_WEAPONS"
+      ],
+      "sourceClassification": "weapon",
+      "importantDistinction": "Foldable turret concept, in-game model credited Raphael Chevalier",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "top",
+        "underside",
+        "in_use",
+        "projectile",
+        "reload"
+      ],
+      "atomicProductionParts": [
+        "weapon_body",
+        "muzzle_fx",
+        "projectile",
+        "reload_states",
+        "ejected_parts_if_real"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    }
+  ],
+  "variantPolicies": [
+    {
+      "name": "Fireteam Queen base vs Pathogen Queen DLC",
+      "equivalent": false,
+      "stage": "gameplay_encounter",
+      "sources": [
+        "FTE_ENEMIES",
+        "FTE_PATHOGEN"
+      ]
+    },
+    {
+      "name": "Kenner/NECA Snake and Scorpion vs movie castes",
+      "equivalent": false,
+      "stage": "licensed_figurine_continuity",
+      "sources": [
+        "NECA_SERIES13",
+        "NECA_MULTIVIEW"
+      ]
+    },
+    {
+      "name": "Dark Descent Kerti test animations vs shipped animations",
+      "equivalent": false,
+      "stage": "model_presentation_only",
+      "sources": [
+        "DARK_MODEL_PRAETORIAN",
+        "DARK_ENEMIES"
+      ]
+    },
+    {
+      "name": "Fireteam 2021 Praetorian vs 2010 Praetorian MP skin",
+      "equivalent": false,
+      "stage": "game_and_cosmetic",
+      "sources": [
+        "FTE_ENEMIES"
+      ]
+    },
+    {
+      "name": "Dark Descent Lacrima A20 vs generic M41 Pulse Rifle",
+      "equivalent": false,
+      "stage": "weapon_model",
+      "sources": [
+        "DARK_WEAPON_CONCEPTS",
+        "DARK_WEAPONS"
+      ]
+    },
+    {
+      "name": "AVP Classic Skeeter vs Predator Smart Disc",
+      "equivalent": false,
+      "stage": "projectile",
+      "sources": [
+        "AVP99_MANUAL",
+        "AVP10_PREDATOR"
+      ]
+    },
+    {
+      "name": "M41 2024 Rogue VR vs M41A 1986 and F44AA Romulus",
+      "equivalent": false,
+      "stage": "weapon_lineage",
+      "sources": [
+        "ROGUE_2024",
+        "F86_M41",
+        "ROMULUS_F44AA"
+      ]
+    }
+  ],
+  "review": {
+    "dossiers": 51,
+    "creatureOrBioform": 26,
+    "weapon": 25,
+    "bioformSourceTargets": 14,
+    "originalArtistModelTargets": 12,
+    "originalVideoTurntablesActuallyWatched": 0,
+    "sourcePages": 33,
+    "approvedAngles": 0,
+    "spritesApproved": 0,
+    "clearanceConfirmed": 0
+  }
+}
