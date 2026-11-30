@@ -264,3 +264,22 @@ test("v86 save rejects unknown enemy projectile types and malformed ambush state
   badShot.run.enemyShots=[{x:s.p.x,y:s.p.y,vx:10,vy:0,damage:1,life:10,kind:"unknown"}];
   assert.throws(()=>restoreRun(JSON.stringify(badShot)));
 });
+
+test("v86 coverage register enumerates exactly nine available original prototype roles",()=>{
+  const roster=read("original-expansion").enemies;
+  const coverage=read("prototype-kestrel-coverage.v86");
+  assert.equal(coverage.quality.roles,20);
+  assert.equal(coverage.roles.length,roster.length);
+  assert.equal(coverage.quality.prototypePartial,9);
+  assert.equal(coverage.quality.specOnly,11);
+  assert.equal(coverage.quality.certifiedSprites,0);
+  assert.deepEqual(new Set(coverage.roles.map(x=>x.id)),new Set(roster.map(x=>x.id)));
+  const s=create(71);s.nextSpawn=999999;
+  for(const entry of coverage.roles){
+    assert.equal(entry.fullGameIntegration,false);
+    assert.equal(entry.spriteStatus,"missing_not_1to1");
+    assert.equal(entry.licensedAssetsCopied,false);
+    const e=addEnemy(s,entry.id,s.p.x+120,s.p.y);
+    assert.equal(Boolean(e),entry.gameplayStatus==="prototype_partial",entry.id);
+  }
+});
