@@ -273,6 +273,21 @@ jobs:
           path: |
             /tmp/alien-media-v90-summary.json
             /tmp/alien-media-v90-workorders.csv
+      - name: Validate v0.91 source-specific 1200 media asset QA leads
+        run: |
+          python3 scripts/validate_media_asset_evidence_v91.py
+          python3 scripts/export_media_asset_evidence_v91.py --summary > /tmp/alien-media-v91-summary.json
+          python3 -c 'import json; d=json.load(open("/tmp/alien-media-v91-summary.json")); assert d["sourceShards"] == 13 and d["sourceSpecificQAOrders"] == 1200 and d["completedNewSprites"] == 0'
+          python3 scripts/export_media_asset_evidence_v91.py --csv > /tmp/alien-media-v91-workorders.csv
+          python3 scripts/export_media_asset_evidence_v91.py --prompt v91:crossovers-outfits:003 > /tmp/alien-media-v91-example-prompt.txt
+      - name: Upload source-specific asset evidence v0.91
+        uses: actions/upload-artifact@v4
+        with:
+          name: aliens-survivor-asset-evidence-v91
+          path: |
+            /tmp/alien-media-v91-summary.json
+            /tmp/alien-media-v91-workorders.csv
+            /tmp/alien-media-v91-example-prompt.txt
       - name: Setup Node for isolated simulation spike
         uses: actions/setup-node@v4
         with:
