@@ -247,6 +247,19 @@ jobs:
         with:
           name: survivor-atomic-combat-research-v83
           path: /tmp/v83-atomic-workorders.json
+      - name: Validate v0.89 canonical original-Kestrel sprite workorders
+        run: |
+          python3 scripts/validate_kestrel_art_v89.py
+          python3 scripts/export_kestrel_sprite_workorders_v89.py --summary > /tmp/kestrel-art-v89-summary.json
+          python3 -c 'import json; d=json.load(open("/tmp/kestrel-art-v89-summary.json")); assert d["totalCandidateSlots"] == 15555 and d["completedPngFiles"] == 0 and d["roleCount"] == 20'
+          python3 scripts/export_kestrel_sprite_workorders_v89.py --csv > /tmp/kestrel-art-v89-slots.csv
+      - name: Upload original KESTREL sprite candidate workorders v0.89
+        uses: actions/upload-artifact@v4
+        with:
+          name: kestrel9-original-sprite-workorders-v89
+          path: |
+            /tmp/kestrel-art-v89-summary.json
+            /tmp/kestrel-art-v89-slots.csv
       - name: Setup Node for isolated simulation spike
         uses: actions/setup-node@v4
         with:
