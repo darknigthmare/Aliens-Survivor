@@ -1,0 +1,5357 @@
+{
+  "schema_version": 1,
+  "version": "v0.73",
+  "asOf": "2026-11-30",
+  "scope": "Reference crosswalk for AVP Classic 2000, AVP2 retail vs demo, Alien 3 exact-console sprites/manuals, Sega gun and synthetic Unleashed. Documentary only.",
+  "sources": {
+    "manual00": {
+      "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3730/manuals/Aliens%20Versus%20Predator%20Classic%202000%20Manual.pdf?t=1579791217",
+      "role": "official_game_manual_pdf",
+      "scope": "pdf_manual_pages_5-10_17-18_examined",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "classicStore": {
+      "url": "https://store.steampowered.com/app/3730/Aliens_versus_Predator_Classic_2000/",
+      "role": "official_game_listing",
+      "scope": "game_identity",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "avp99Gallery": {
+      "url": "https://www.mobygames.com/game/1127/aliens-versus-predator/screenshots/",
+      "role": "screenshot_index",
+      "scope": "screenshots_not_item_approved",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "avp99Guide": {
+      "url": "https://gamefaqs.gamespot.com/pc/941739-aliens-versus-predator-gold-edition/faqs/47126",
+      "role": "community_detailed_guide",
+      "scope": "game_enemy_names",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "avp2Retail": {
+      "url": "https://www.mobygames.com/game/5493/aliens-versus-predator-2/",
+      "role": "game_release_archive",
+      "scope": "2001_base_game",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "avp2Screens": {
+      "url": "https://www.mobygames.com/game/5493/aliens-versus-predator-2/screenshots/",
+      "role": "screenshot_index",
+      "scope": "windows2001",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "avp2Classes": {
+      "url": "https://avp.fandom.com/wiki/Aliens_versus_Predator_2",
+      "role": "secondary_class_roster",
+      "scope": "16_classes",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "avp2ClassGuide": {
+      "url": "https://strategywiki.org/wiki/Aliens_versus_Predator_2/Multiplayer",
+      "role": "community_modes_guide",
+      "scope": "modes_and_lifecycle",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "avp2Giant": {
+      "url": "https://wiki-origin.giantbomb.com/wiki/Games/Aliens_Versus_Predator_2",
+      "role": "secondary_class_loadouts",
+      "scope": "faction_names",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "demoShack": {
+      "url": "https://www.shacknews.com/article/16609/avp2-multiplayer-demo",
+      "role": "contemporary_2001_demo_announcement",
+      "scope": "demo_only",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "demoFront": {
+      "url": "https://www.gamefront.com/games/aliens-vs-predator-2/file/aliens-vs-predator-2-multiplayer-demo",
+      "role": "archived_demo_release_notes",
+      "scope": "updated_demo_1.0.9.2",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "avp2Predalien": {
+      "url": "https://www.mobygames.com/game/5493/aliens-versus-predator-2/screenshots/windows/25438/",
+      "role": "individual_screenshot_caption",
+      "scope": "predalien",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "avp2WYSuit": {
+      "url": "https://www.mobygames.com/game/5493/aliens-versus-predator-2/screenshots/windows/25439/",
+      "role": "individual_screenshot_caption",
+      "scope": "WY_boss_suit",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "avp2Praet": {
+      "url": "https://www.mobygames.com/game/5493/aliens-versus-predator-2/screenshots/windows/25440/",
+      "role": "individual_screenshot_caption",
+      "scope": "praetorian",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "avp2ALICE": {
+      "url": "https://www.mobygames.com/game/5493/aliens-versus-predator-2/screenshots/windows/25445/",
+      "role": "individual_screenshot_caption",
+      "scope": "USCM_player_suit",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "genesisIndex": {
+      "url": "https://www.spriters-resource.com/sega_genesis/alien3/",
+      "role": "sprite_asset_catalog",
+      "scope": "genesis_8_sheets",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "genesisRipley": {
+      "url": "https://www.spriters-resource.com/sega_genesis/alien3/asset/30170/",
+      "role": "named_sprite_asset_page",
+      "scope": "Ripley_genesis",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "genesisHugger": {
+      "url": "https://www.spriters-resource.com/sega_genesis/alien3/asset/8624/",
+      "role": "named_sprite_asset_page",
+      "scope": "Facehugger_egg_genesis",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "genesisUpright": {
+      "url": "https://www.spriters-resource.com/sega_genesis/alien3/asset/30172/",
+      "role": "named_sprite_asset_page",
+      "scope": "Xeno_upright_genesis",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "genesisCrouch": {
+      "url": "https://www.spriters-resource.com/sega_genesis/alien3/asset/30173/",
+      "role": "named_sprite_asset_page",
+      "scope": "Xeno_crouch_genesis",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "genesisGuardian": {
+      "url": "https://www.spriters-resource.com/sega_genesis/alien3/asset/30174/",
+      "role": "named_sprite_asset_page",
+      "scope": "guardian_genesis",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "smsGame": {
+      "url": "https://www.smspower.org/Games/Alien3-SMS",
+      "role": "platform_release_database",
+      "scope": "SMS_1992_15_stages_2players_alternating",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "smsSprites": {
+      "url": "https://www.smspower.org/Sprites/Alien3-SMS",
+      "role": "named_sprite_catalog",
+      "scope": "Master_System_1992_named_frames",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "ggGame": {
+      "url": "https://www.smspower.org/Games/Alien3-GG",
+      "role": "platform_release_database",
+      "scope": "Game_Gear_JP_1994",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "ggCompare": {
+      "url": "https://retroarchives.fr/alien%C2%B3-probe-software/",
+      "role": "independent_platform_comparison",
+      "scope": "SMS_GG_different_viewport",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "snesManual": {
+      "url": "https://www.retrogames.cz/manualy/SNES/Alien_3_-_Manual_-_SNS.pdf",
+      "role": "official_platform_manual_pdf",
+      "scope": "SNES_PAL_text_extracted_screenshot_blocked",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "snesAliens": {
+      "url": "https://www.spriters-resource.com/snes/alien3/asset/40934/",
+      "role": "named_sprite_asset_page",
+      "scope": "SNES_mixed_Alien_egg_facehugger",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "snesMother": {
+      "url": "https://www.spriters-resource.com/snes/alien3/asset/40940/",
+      "role": "named_sprite_asset_page",
+      "scope": "SNES_Alien_Mother",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "gbIndex": {
+      "url": "https://www.spriters-resource.com/game_boy_gbc/alien3/",
+      "role": "sprite_asset_catalog",
+      "scope": "GB_overhead_12_sheets",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "gbRipley": {
+      "url": "https://www.spriters-resource.com/game_boy_gbc/alien3/asset/122656/",
+      "role": "named_sprite_asset_page",
+      "scope": "GB_Ripley_overhead",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "gbAliens": {
+      "url": "https://www.spriters-resource.com/game_boy_gbc/alien3/asset/122655/",
+      "role": "named_sprite_asset_page",
+      "scope": "GB_aliens_combined_sheet",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "gbInventory": {
+      "url": "https://www.spriters-resource.com/game_boy_gbc/alien3/asset/122654/",
+      "role": "named_sprite_asset_page",
+      "scope": "GB_inventory",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "gbMap": {
+      "url": "https://www.spriters-resource.com/game_boy_gbc/alien3/asset/122653/",
+      "role": "named_sprite_asset_page",
+      "scope": "GB_map",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "gbPrisoners": {
+      "url": "https://www.spriters-resource.com/game_boy_gbc/alien3/asset/122657/",
+      "role": "named_sprite_asset_page",
+      "scope": "GB_prisoners",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "nesRipley": {
+      "url": "https://www.spriters-resource.com/nes/alien/asset/471699/page-1/",
+      "role": "named_sprite_asset_page",
+      "scope": "NES_1993_Ripley",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "alien3Overview": {
+      "url": "https://www.mobygames.com/game/7278/alien3/",
+      "role": "platform_difference_archive",
+      "scope": "Alien3_multi_ports",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "gameGearArticle": {
+      "url": "https://www.gamesasylum.com/2013/02/13/the-many-facehuggers-of-alien-3/",
+      "role": "platform_comparison_article",
+      "scope": "NES_SMS_GG",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "segaArcadeManual": {
+      "url": "https://www.gamesdatabase.org/Media/SYSTEM/Arcade/Manual/formated/Alien3-_The_Gun_-_1993_-_Sega.pdf",
+      "role": "manufacturer_service_manual_pdf",
+      "scope": "UK_cabinet_hud_boss_weapon",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "segaArcadeHtml": {
+      "url": "https://manuals.plus/m/22ab08a6f51da90d9325b125b0f18b4a859b1a513699fc03a6df8d05745dcfc8",
+      "role": "ocr_text_replica",
+      "scope": "Sega_arcade_manual_not_independent",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "segaArcadeListing": {
+      "url": "https://www.mobygames.com/game/63213/alien3-the-gun/",
+      "role": "game_release_archive",
+      "scope": "railshooter_arcade",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "synthShots": {
+      "url": "https://www.mobygames.com/game/45263/aliens-unleashed/screenshots/",
+      "role": "gameplay_screenshot_captions",
+      "scope": "mobile_2003_synthetic",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "synthGame": {
+      "url": "https://www.mobygames.com/game/45263/aliens-unleashed/",
+      "role": "game_release_archive",
+      "scope": "J2ME_2003_BREW",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "synthHistory": {
+      "url": "https://perdudansla5edimension.com/aliens-unleashed-2003/",
+      "role": "secondary_game_analysis",
+      "scope": "synthetic_robots_not_organic",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "synthArchive": {
+      "url": "https://www.avpunknown.com/games/2000/aliensunleashed",
+      "role": "game_history_article",
+      "scope": "training_NewQuantico_synthetic",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    },
+    "synthEmulator": {
+      "url": "https://j2me.one/game/aliens",
+      "role": "emulator_unverified_listing",
+      "scope": "240x320_display_not_retail_verified",
+      "confirmedExternalPage": true,
+      "assetPixelsCompared": false,
+      "licensedForRedistribution": false
+    }
+  },
+  "records": [
+    {
+      "id": "v73-avp99-001",
+      "game": "AVP99",
+      "name": "Pulse Rifle — 99 shot and underbarrel grenades",
+      "kind": "weapon",
+      "sourceIds": [
+        "manual00",
+        "classicStore",
+        "avp99Guide"
+      ],
+      "documentedClaim": "Manual 5–6: 99-round magazine; grenade underbarrel and ammo pickups separate.",
+      "visualRisk": "Not 1986 film's weapon stats",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 3,
+      "releaseScope": "Classic2000_manual_doc_for_1999_family",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "profile_left",
+        "profile_right",
+        "muzzle",
+        "underside",
+        "held",
+        "reload",
+        "projectile_or_fx"
+      ],
+      "atomicArtParts": [
+        "gun_body",
+        "bullet",
+        "grenade",
+        "reload"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp99-002",
+      "game": "AVP99",
+      "name": "Smartgun — 300 drum and lock-on",
+      "kind": "weapon",
+      "sourceIds": [
+        "manual00",
+        "classicStore",
+        "avp99Guide"
+      ],
+      "documentedClaim": "Manual 6: auto/manual aim toggled, red vs green reticle, 300-round drum.",
+      "visualRisk": "1999 auto-targeting effect distinct from FTE21",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 3,
+      "releaseScope": "Classic2000_manual_doc_for_1999_family",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "profile_left",
+        "profile_right",
+        "muzzle",
+        "underside",
+        "held",
+        "reload",
+        "projectile_or_fx"
+      ],
+      "atomicArtParts": [
+        "gun_body",
+        "bullet",
+        "target_reticle",
+        "reload"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp99-003",
+      "game": "AVP99",
+      "name": "Flamethrower",
+      "kind": "weapon",
+      "sourceIds": [
+        "manual00",
+        "classicStore",
+        "avp99Guide"
+      ],
+      "documentedClaim": "Manual 6: short-range fuel stream and self-ignition hazard.",
+      "visualRisk": "Physical jet vs damage status separate",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 3,
+      "releaseScope": "Classic2000_manual_doc_for_1999_family",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "profile_left",
+        "profile_right",
+        "muzzle",
+        "underside",
+        "held",
+        "reload",
+        "projectile_or_fx"
+      ],
+      "atomicArtParts": [
+        "gun_body",
+        "flame_cone",
+        "self_burn_fx"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp99-004",
+      "game": "AVP99",
+      "name": "Grenade Launcher",
+      "kind": "weapon",
+      "sourceIds": [
+        "manual00",
+        "classicStore",
+        "avp99Guide"
+      ],
+      "documentedClaim": "Manual 6: 6-round cylinder, selectable grenade payloads.",
+      "visualRisk": "Three modes share one launcher",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 3,
+      "releaseScope": "Classic2000_manual_doc_for_1999_family",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "profile_left",
+        "profile_right",
+        "muzzle",
+        "underside",
+        "held",
+        "reload",
+        "projectile_or_fx"
+      ],
+      "atomicArtParts": [
+        "launcher",
+        "round",
+        "reload"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp99-005",
+      "game": "AVP99",
+      "name": "Standard grenade",
+      "kind": "projectile",
+      "sourceIds": [
+        "manual00",
+        "classicStore",
+        "avp99Guide"
+      ],
+      "documentedClaim": "Manual 6: impact or timed blast.",
+      "visualRisk": "Primary ammo mode not whole gun",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 3,
+      "releaseScope": "Classic2000_manual_doc_for_1999_family",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "grenade",
+        "detonation_fx"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp99-006",
+      "game": "AVP99",
+      "name": "Fragmentation grenade",
+      "kind": "projectile",
+      "sourceIds": [
+        "manual00",
+        "classicStore",
+        "avp99Guide"
+      ],
+      "documentedClaim": "Manual 6: shrapnel beyond base explosion.",
+      "visualRisk": "Shrapnel pieces independent",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 3,
+      "releaseScope": "Classic2000_manual_doc_for_1999_family",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "grenade",
+        "shrapnel",
+        "explosion"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp99-007",
+      "game": "AVP99",
+      "name": "Proximity grenade",
+      "kind": "projectile",
+      "sourceIds": [
+        "manual00",
+        "classicStore",
+        "avp99Guide"
+      ],
+      "documentedClaim": "Manual 6: sticks to surface, proximity trigger/failsafe.",
+      "visualRisk": "Mine state from same grenade family",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 3,
+      "releaseScope": "Classic2000_manual_doc_for_1999_family",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "grenade",
+        "armed_surface",
+        "trigger_fx"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp99-008",
+      "game": "AVP99",
+      "name": "SADAR rocket launcher",
+      "kind": "weapon",
+      "sourceIds": [
+        "manual00",
+        "classicStore",
+        "avp99Guide"
+      ],
+      "documentedClaim": "Manual 7: single-use launcher, danger close range.",
+      "visualRisk": "No invented reload animation",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 3,
+      "releaseScope": "Classic2000_manual_doc_for_1999_family",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "profile_left",
+        "profile_right",
+        "muzzle",
+        "underside",
+        "held",
+        "reload",
+        "projectile_or_fx"
+      ],
+      "atomicArtParts": [
+        "tube",
+        "rocket",
+        "exhaust",
+        "explosion"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp99-009",
+      "game": "AVP99",
+      "name": "Minigun",
+      "kind": "weapon",
+      "sourceIds": [
+        "manual00",
+        "classicStore",
+        "avp99Guide"
+      ],
+      "documentedClaim": "Manual 7: six barrels and heavy recoil, stationary for accuracy.",
+      "visualRisk": "Animation multiple barrels",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 3,
+      "releaseScope": "Classic2000_manual_doc_for_1999_family",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "profile_left",
+        "profile_right",
+        "muzzle",
+        "underside",
+        "held",
+        "reload",
+        "projectile_or_fx"
+      ],
+      "atomicArtParts": [
+        "gun",
+        "spinning_barrels",
+        "cases",
+        "bullet"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp99-010",
+      "game": "AVP99",
+      "name": "Skeeter weapon",
+      "kind": "weapon",
+      "sourceIds": [
+        "manual00",
+        "classicStore",
+        "avp99Guide"
+      ],
+      "documentedClaim": "Manual 7: one-shot disc ricochets and independently fires destructive bolts at targets.",
+      "visualRisk": "NOT same as Predator Smart Disc",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 3,
+      "releaseScope": "Classic2000_manual_doc_for_1999_family",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "profile_left",
+        "profile_right",
+        "muzzle",
+        "underside",
+        "held",
+        "reload",
+        "projectile_or_fx"
+      ],
+      "atomicArtParts": [
+        "launcher",
+        "ricochet_disc",
+        "disc_bolt",
+        "return_or_expire"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp99-011",
+      "game": "AVP99",
+      "name": "Pistol / Dual Pistols",
+      "kind": "weapon",
+      "sourceIds": [
+        "manual00",
+        "classicStore",
+        "avp99Guide"
+      ],
+      "documentedClaim": "Manual 7: optional second pistol, firing cadence and accuracy difference.",
+      "visualRisk": "Two hands, no additional weapon species",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 3,
+      "releaseScope": "Classic2000_manual_doc_for_1999_family",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "profile_left",
+        "profile_right",
+        "muzzle",
+        "underside",
+        "held",
+        "reload",
+        "projectile_or_fx"
+      ],
+      "atomicArtParts": [
+        "left_pistol",
+        "right_pistol",
+        "muzzle_fx"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp99-012",
+      "game": "AVP99",
+      "name": "Marine flare",
+      "kind": "equipment",
+      "sourceIds": [
+        "manual00",
+        "classicStore",
+        "avp99Guide"
+      ],
+      "documentedClaim": "Manual 8: four active surface-adhesive flares maximum.",
+      "visualRisk": "Throwing/effect not gun projectile",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 3,
+      "releaseScope": "Classic2000_manual_doc_for_1999_family",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "flare",
+        "stuck_flare",
+        "light"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp99-013",
+      "game": "AVP99",
+      "name": "Marine Motion Tracker 30m 180-degree",
+      "kind": "equipment",
+      "sourceIds": [
+        "manual00",
+        "classicStore",
+        "avp99Guide"
+      ],
+      "documentedClaim": "Manual 8: 180° arc and beeps, disabled in Image Intensifier mode.",
+      "visualRisk": "Distinct from later M314S",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 3,
+      "releaseScope": "Classic2000_manual_doc_for_1999_family",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "tracker",
+        "half_arc",
+        "blip"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp99-014",
+      "game": "AVP99",
+      "name": "Marine Image Intensifier",
+      "kind": "equipment",
+      "sourceIds": [
+        "manual00",
+        "classicStore",
+        "avp99Guide"
+      ],
+      "documentedClaim": "Manual 8: brightens dark, motion tracker disabled.",
+      "visualRisk": "Not a nightvision scope mesh",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 3,
+      "releaseScope": "Classic2000_manual_doc_for_1999_family",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "overlay",
+        "amplification"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp99-015",
+      "game": "AVP99",
+      "name": "Marine jet pack bonus-only",
+      "kind": "equipment",
+      "sourceIds": [
+        "manual00",
+        "classicStore",
+        "avp99Guide"
+      ],
+      "documentedClaim": "Manual 8: only certain bonus missions, traversal aid.",
+      "visualRisk": "Bonus-only not ubiquitous Marine loadout",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 3,
+      "releaseScope": "Classic2000_manual_doc_for_1999_family",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "jetpack",
+        "thruster_fx"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp99-016",
+      "game": "AVP99",
+      "name": "Predator Wristblades",
+      "kind": "weapon",
+      "sourceIds": [
+        "manual00",
+        "classicStore",
+        "avp99Guide"
+      ],
+      "documentedClaim": "Manual 9: powered punch and trophy taking.",
+      "visualRisk": "Blade extends from gauntlet",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 3,
+      "releaseScope": "Classic2000_manual_doc_for_1999_family",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "profile_left",
+        "profile_right",
+        "muzzle",
+        "underside",
+        "held",
+        "reload",
+        "projectile_or_fx"
+      ],
+      "atomicArtParts": [
+        "gauntlet",
+        "blades",
+        "slash_fx"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp99-017",
+      "game": "AVP99",
+      "name": "Predator Plasma Pistol",
+      "kind": "weapon",
+      "sourceIds": [
+        "manual00",
+        "classicStore",
+        "avp99Guide"
+      ],
+      "documentedClaim": "Manual 10: handheld electric weapon.",
+      "visualRisk": "Do not merge with plasmacaster",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 3,
+      "releaseScope": "Classic2000_manual_doc_for_1999_family",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "profile_left",
+        "profile_right",
+        "muzzle",
+        "underside",
+        "held",
+        "reload",
+        "projectile_or_fx"
+      ],
+      "atomicArtParts": [
+        "handgun",
+        "plasma_bolt"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp99-018",
+      "game": "AVP99",
+      "name": "Predator Speargun",
+      "kind": "weapon",
+      "sourceIds": [
+        "manual00",
+        "classicStore",
+        "avp99Guide"
+      ],
+      "documentedClaim": "Manual 10: metal spear projectile pins enemies.",
+      "visualRisk": "Not combistick/throwing spear",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 3,
+      "releaseScope": "Classic2000_manual_doc_for_1999_family",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "profile_left",
+        "profile_right",
+        "muzzle",
+        "underside",
+        "held",
+        "reload",
+        "projectile_or_fx"
+      ],
+      "atomicArtParts": [
+        "gun",
+        "spear",
+        "pin_state"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp99-019",
+      "game": "AVP99",
+      "name": "Predator Plasmacaster",
+      "kind": "weapon",
+      "sourceIds": [
+        "manual00",
+        "classicStore",
+        "avp99Guide"
+      ],
+      "documentedClaim": "Manual 10: shoulder mount, targeting/charge via vision.",
+      "visualRisk": "Independent tracking and charging",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 3,
+      "releaseScope": "Classic2000_manual_doc_for_1999_family",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "profile_left",
+        "profile_right",
+        "muzzle",
+        "underside",
+        "held",
+        "reload",
+        "projectile_or_fx"
+      ],
+      "atomicArtParts": [
+        "caster",
+        "bolt",
+        "lockon",
+        "charge"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp99-020",
+      "game": "AVP99",
+      "name": "Predator Smart Disc",
+      "kind": "weapon",
+      "sourceIds": [
+        "manual00",
+        "classicStore",
+        "avp99Guide"
+      ],
+      "documentedClaim": "Manual 10: tracks, flies, can embed in wall, recall costs Field Energy.",
+      "visualRisk": "Recall consumes energy; return trajectory",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 3,
+      "releaseScope": "Classic2000_manual_doc_for_1999_family",
+      "parentId": "v72-avp99pc-005",
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "profile_left",
+        "profile_right",
+        "muzzle",
+        "underside",
+        "held",
+        "reload",
+        "projectile_or_fx"
+      ],
+      "atomicArtParts": [
+        "held_disc",
+        "flying_disc",
+        "embedded_disc",
+        "recall"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp99-021",
+      "game": "AVP99",
+      "name": "Predator Cloak / weapon break",
+      "kind": "rule",
+      "sourceIds": [
+        "manual00",
+        "classicStore",
+        "avp99Guide"
+      ],
+      "documentedClaim": "Manual 9–10: Speargun/Pistol/Disc disrupt cloak; wristblades/caster may work cloaked.",
+      "visualRisk": "Not all Predator weapons fire while cloaked",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 3,
+      "releaseScope": "Classic2000_manual_doc_for_1999_family",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "retail_build_menu",
+        "version_scoped_state"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp99-022",
+      "game": "AVP99",
+      "name": "Predator MediComp",
+      "kind": "equipment",
+      "sourceIds": [
+        "manual00",
+        "classicStore",
+        "avp99Guide"
+      ],
+      "documentedClaim": "Manual: heals and extinguishes fire; spends Field Energy.",
+      "visualRisk": "Separate med device and anti-fire state",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 3,
+      "releaseScope": "Classic2000_manual_doc_for_1999_family",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp99-023",
+      "game": "AVP99",
+      "name": "Predator grapple bonus-only",
+      "kind": "equipment",
+      "sourceIds": [
+        "manual00",
+        "classicStore",
+        "avp99Guide"
+      ],
+      "documentedClaim": "Manual: bonus-level grappling hook cannot be generalized.",
+      "visualRisk": "Bonus mission only",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 3,
+      "releaseScope": "Classic2000_manual_doc_for_1999_family",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "hook",
+        "rope"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp99-024",
+      "game": "AVP99",
+      "name": "Alien wall / ceiling crawl",
+      "kind": "rule",
+      "sourceIds": [
+        "manual00",
+        "classicStore",
+        "avp99Guide"
+      ],
+      "documentedClaim": "Manual alien abilities: surface adhesion and pounce charging.",
+      "visualRisk": "Locomotion is a mechanic, not a new caste",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 3,
+      "releaseScope": "Classic2000_manual_doc_for_1999_family",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "retail_build_menu",
+        "version_scoped_state"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp99-025",
+      "game": "AVP99",
+      "name": "Xenoborg",
+      "kind": "enemy",
+      "sourceIds": [
+        "manual00",
+        "classicStore",
+        "avp99Guide"
+      ],
+      "documentedClaim": "Manual 17: cybernetic Xenomorph with grafted weapons.",
+      "visualRisk": "Never merge with Working Joe or pure Drone",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 3,
+      "releaseScope": "Classic2000_manual_doc_for_1999_family",
+      "parentId": "v72-avp99pc-001",
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front",
+        "back",
+        "side_left",
+        "side_right",
+        "attack",
+        "damage",
+        "death"
+      ],
+      "atomicArtParts": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "death_fx",
+        "emitted_projectile_if_any"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp99-026",
+      "game": "AVP99",
+      "name": "Predalien 1999",
+      "kind": "enemy",
+      "sourceIds": [
+        "manual00",
+        "classicStore",
+        "avp99Guide"
+      ],
+      "documentedClaim": "Manual enemy list includes PredAlien.",
+      "visualRisk": "Not AVP2 or AVPR Predalien",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 3,
+      "releaseScope": "Classic2000_manual_doc_for_1999_family",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front",
+        "back",
+        "side_left",
+        "side_right",
+        "attack",
+        "damage",
+        "death"
+      ],
+      "atomicArtParts": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "death_fx",
+        "emitted_projectile_if_any"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp99-027",
+      "game": "AVP99",
+      "name": "Praetorian 1999",
+      "kind": "enemy",
+      "sourceIds": [
+        "manual00",
+        "classicStore",
+        "avp99Guide"
+      ],
+      "documentedClaim": "Manual 18: guard near Queen and egg chamber.",
+      "visualRisk": "1999 identity, not 2010 MP cosmetic",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 3,
+      "releaseScope": "Classic2000_manual_doc_for_1999_family",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front",
+        "back",
+        "side_left",
+        "side_right",
+        "attack",
+        "damage",
+        "death"
+      ],
+      "atomicArtParts": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "death_fx",
+        "emitted_projectile_if_any"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp99-028",
+      "game": "AVP99",
+      "name": "Alien Queen 1999",
+      "kind": "boss",
+      "sourceIds": [
+        "manual00",
+        "classicStore",
+        "avp99Guide"
+      ],
+      "documentedClaim": "Manual 18: Queen, detachable ovipositor.",
+      "visualRisk": "Queen accessory rig distinct from 1986 film",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 3,
+      "releaseScope": "Classic2000_manual_doc_for_1999_family",
+      "parentId": "v72-avp99pc-004",
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front",
+        "back",
+        "side_left",
+        "side_right",
+        "attack",
+        "damage",
+        "death"
+      ],
+      "atomicArtParts": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "death_fx",
+        "emitted_projectile_if_any"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp99-029",
+      "game": "AVP99",
+      "name": "Android opponent",
+      "kind": "enemy",
+      "sourceIds": [
+        "manual00",
+        "classicStore",
+        "avp99Guide"
+      ],
+      "documentedClaim": "Manual 17: human-looking, more resilient and fearless.",
+      "visualRisk": "Different from 2003 synthetic xeno",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 3,
+      "releaseScope": "Classic2000_manual_doc_for_1999_family",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front",
+        "back",
+        "side_left",
+        "side_right",
+        "attack",
+        "damage",
+        "death"
+      ],
+      "atomicArtParts": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "death_fx",
+        "emitted_projectile_if_any"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp2mp-001",
+      "game": "AVP2MP",
+      "name": "Drone — Drone",
+      "kind": "class",
+      "sourceIds": [
+        "avp2Classes",
+        "avp2ClassGuide",
+        "avp2Giant"
+      ],
+      "documentedClaim": "Retail 2001 class faction Alien; class equipment may depend on server switch.",
+      "visualRisk": "Named multiplayer class, not unique character/caste across media",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 3,
+      "releaseScope": "retail_multiplayer_2001",
+      "parentId": null,
+      "sourceVariant": "faction_Alien_role_Drone",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp2mp-002",
+      "game": "AVP2MP",
+      "name": "Runner — Runner",
+      "kind": "class",
+      "sourceIds": [
+        "avp2Classes",
+        "avp2ClassGuide",
+        "avp2Giant"
+      ],
+      "documentedClaim": "Retail 2001 class faction Alien; class equipment may depend on server switch.",
+      "visualRisk": "Named multiplayer class, not unique character/caste across media",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 3,
+      "releaseScope": "retail_multiplayer_2001",
+      "parentId": null,
+      "sourceVariant": "faction_Alien_role_Runner",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp2mp-003",
+      "game": "AVP2MP",
+      "name": "Predalien — Predalien",
+      "kind": "class",
+      "sourceIds": [
+        "avp2Classes",
+        "avp2ClassGuide",
+        "avp2Giant"
+      ],
+      "documentedClaim": "Retail 2001 class faction Alien; class equipment may depend on server switch.",
+      "visualRisk": "Named multiplayer class, not unique character/caste across media",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 3,
+      "releaseScope": "retail_multiplayer_2001",
+      "parentId": null,
+      "sourceVariant": "faction_Alien_role_Predalien",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp2mp-004",
+      "game": "AVP2MP",
+      "name": "Praetorian — Praetorian",
+      "kind": "class",
+      "sourceIds": [
+        "avp2Classes",
+        "avp2ClassGuide",
+        "avp2Giant"
+      ],
+      "documentedClaim": "Retail 2001 class faction Alien; class equipment may depend on server switch.",
+      "visualRisk": "Named multiplayer class, not unique character/caste across media",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 3,
+      "releaseScope": "retail_multiplayer_2001",
+      "parentId": null,
+      "sourceVariant": "faction_Alien_role_Praetorian",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp2mp-005",
+      "game": "AVP2MP",
+      "name": "Harrison — Specialist",
+      "kind": "class",
+      "sourceIds": [
+        "avp2Classes",
+        "avp2ClassGuide",
+        "avp2Giant"
+      ],
+      "documentedClaim": "Retail 2001 class faction Marine; class equipment may depend on server switch.",
+      "visualRisk": "Named multiplayer class, not unique character/caste across media",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 3,
+      "releaseScope": "retail_multiplayer_2001",
+      "parentId": null,
+      "sourceVariant": "faction_Marine_role_Specialist",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp2mp-006",
+      "game": "AVP2MP",
+      "name": "Jones — Heavy Weapons",
+      "kind": "class",
+      "sourceIds": [
+        "avp2Classes",
+        "avp2ClassGuide",
+        "avp2Giant"
+      ],
+      "documentedClaim": "Retail 2001 class faction Marine; class equipment may depend on server switch.",
+      "visualRisk": "Named multiplayer class, not unique character/caste across media",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 3,
+      "releaseScope": "retail_multiplayer_2001",
+      "parentId": null,
+      "sourceVariant": "faction_Marine_role_Heavy Weapons",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp2mp-007",
+      "game": "AVP2MP",
+      "name": "Johnson — Demolitions",
+      "kind": "class",
+      "sourceIds": [
+        "avp2Classes",
+        "avp2ClassGuide",
+        "avp2Giant"
+      ],
+      "documentedClaim": "Retail 2001 class faction Marine; class equipment may depend on server switch.",
+      "visualRisk": "Named multiplayer class, not unique character/caste across media",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 3,
+      "releaseScope": "retail_multiplayer_2001",
+      "parentId": null,
+      "sourceVariant": "faction_Marine_role_Demolitions",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp2mp-008",
+      "game": "AVP2MP",
+      "name": "Ichiro — Sniper",
+      "kind": "class",
+      "sourceIds": [
+        "avp2Classes",
+        "avp2ClassGuide",
+        "avp2Giant"
+      ],
+      "documentedClaim": "Retail 2001 class faction Marine; class equipment may depend on server switch.",
+      "visualRisk": "Named multiplayer class, not unique character/caste across media",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 3,
+      "releaseScope": "retail_multiplayer_2001",
+      "parentId": null,
+      "sourceVariant": "faction_Marine_role_Sniper",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp2mp-009",
+      "game": "AVP2MP",
+      "name": "Rykov — Heavy Weapons",
+      "kind": "class",
+      "sourceIds": [
+        "avp2Classes",
+        "avp2ClassGuide",
+        "avp2Giant"
+      ],
+      "documentedClaim": "Retail 2001 class faction Corporate; class equipment may depend on server switch.",
+      "visualRisk": "Named multiplayer class, not unique character/caste across media",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 3,
+      "releaseScope": "retail_multiplayer_2001",
+      "parentId": null,
+      "sourceVariant": "faction_Corporate_role_Heavy Weapons",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp2mp-010",
+      "game": "AVP2MP",
+      "name": "Dimitri — AT Officer",
+      "kind": "class",
+      "sourceIds": [
+        "avp2Classes",
+        "avp2ClassGuide",
+        "avp2Giant"
+      ],
+      "documentedClaim": "Retail 2001 class faction Corporate; class equipment may depend on server switch.",
+      "visualRisk": "Named multiplayer class, not unique character/caste across media",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 3,
+      "releaseScope": "retail_multiplayer_2001",
+      "parentId": null,
+      "sourceVariant": "faction_Corporate_role_AT Officer",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp2mp-011",
+      "game": "AVP2MP",
+      "name": "Ivan — Specialist",
+      "kind": "class",
+      "sourceIds": [
+        "avp2Classes",
+        "avp2ClassGuide",
+        "avp2Giant"
+      ],
+      "documentedClaim": "Retail 2001 class faction Corporate; class equipment may depend on server switch.",
+      "visualRisk": "Named multiplayer class, not unique character/caste across media",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 3,
+      "releaseScope": "retail_multiplayer_2001",
+      "parentId": null,
+      "sourceVariant": "faction_Corporate_role_Specialist",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp2mp-012",
+      "game": "AVP2MP",
+      "name": "Dunya — Trooper",
+      "kind": "class",
+      "sourceIds": [
+        "avp2Classes",
+        "avp2ClassGuide",
+        "avp2Giant"
+      ],
+      "documentedClaim": "Retail 2001 class faction Corporate; class equipment may depend on server switch.",
+      "visualRisk": "Named multiplayer class, not unique character/caste across media",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 3,
+      "releaseScope": "retail_multiplayer_2001",
+      "parentId": null,
+      "sourceVariant": "faction_Corporate_role_Trooper",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp2mp-013",
+      "game": "AVP2MP",
+      "name": "Predator — Predator",
+      "kind": "class",
+      "sourceIds": [
+        "avp2Classes",
+        "avp2ClassGuide",
+        "avp2Giant"
+      ],
+      "documentedClaim": "Retail 2001 class faction Predator; class equipment may depend on server switch.",
+      "visualRisk": "Named multiplayer class, not unique character/caste across media",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 3,
+      "releaseScope": "retail_multiplayer_2001",
+      "parentId": null,
+      "sourceVariant": "faction_Predator_role_Predator",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp2mp-014",
+      "game": "AVP2MP",
+      "name": "Light Predator — Light",
+      "kind": "class",
+      "sourceIds": [
+        "avp2Classes",
+        "avp2ClassGuide",
+        "avp2Giant"
+      ],
+      "documentedClaim": "Retail 2001 class faction Predator; class equipment may depend on server switch.",
+      "visualRisk": "Named multiplayer class, not unique character/caste across media",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 3,
+      "releaseScope": "retail_multiplayer_2001",
+      "parentId": null,
+      "sourceVariant": "faction_Predator_role_Light",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp2mp-015",
+      "game": "AVP2MP",
+      "name": "Heavy Predator — Heavy",
+      "kind": "class",
+      "sourceIds": [
+        "avp2Classes",
+        "avp2ClassGuide",
+        "avp2Giant"
+      ],
+      "documentedClaim": "Retail 2001 class faction Predator; class equipment may depend on server switch.",
+      "visualRisk": "Named multiplayer class, not unique character/caste across media",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 3,
+      "releaseScope": "retail_multiplayer_2001",
+      "parentId": null,
+      "sourceVariant": "faction_Predator_role_Heavy",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp2mp-016",
+      "game": "AVP2MP",
+      "name": "Assault Predator — Assault",
+      "kind": "class",
+      "sourceIds": [
+        "avp2Classes",
+        "avp2ClassGuide",
+        "avp2Giant"
+      ],
+      "documentedClaim": "Retail 2001 class faction Predator; class equipment may depend on server switch.",
+      "visualRisk": "Named multiplayer class, not unique character/caste across media",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 3,
+      "releaseScope": "retail_multiplayer_2001",
+      "parentId": null,
+      "sourceVariant": "faction_Predator_role_Assault",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp2mp-017",
+      "game": "AVP2MP",
+      "name": "Deathmatch",
+      "kind": "mode",
+      "sourceIds": [
+        "avp2ClassGuide",
+        "avp2Retail"
+      ],
+      "documentedClaim": "Free-for-all mode",
+      "visualRisk": "Retail server setting, not a new character",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
+      "releaseScope": "retail_multiplayer_2001",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "retail_build_menu",
+        "version_scoped_state"
+      ],
+      "atomicArtParts": [
+        "ui_marker",
+        "mode_label"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp2mp-018",
+      "game": "AVP2MP",
+      "name": "Team Deathmatch",
+      "kind": "mode",
+      "sourceIds": [
+        "avp2ClassGuide",
+        "avp2Retail"
+      ],
+      "documentedClaim": "Team mode",
+      "visualRisk": "Retail server setting, not a new character",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
+      "releaseScope": "retail_multiplayer_2001",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "retail_build_menu",
+        "version_scoped_state"
+      ],
+      "atomicArtParts": [
+        "ui_marker",
+        "mode_label"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp2mp-019",
+      "game": "AVP2MP",
+      "name": "Hunt",
+      "kind": "mode",
+      "sourceIds": [
+        "avp2ClassGuide",
+        "avp2Retail"
+      ],
+      "documentedClaim": "Hunter/prey sides; kill hunter switches role",
+      "visualRisk": "Retail server setting, not a new character",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
+      "releaseScope": "retail_multiplayer_2001",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "retail_build_menu",
+        "version_scoped_state"
+      ],
+      "atomicArtParts": [
+        "ui_marker",
+        "mode_label"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp2mp-020",
+      "game": "AVP2MP",
+      "name": "Survivor",
+      "kind": "mode",
+      "sourceIds": [
+        "avp2ClassGuide",
+        "avp2Retail"
+      ],
+      "documentedClaim": "Defender vs mutant, survival timer",
+      "visualRisk": "Retail server setting, not a new character",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
+      "releaseScope": "retail_multiplayer_2001",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "retail_build_menu",
+        "version_scoped_state"
+      ],
+      "atomicArtParts": [
+        "ui_marker",
+        "mode_label"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp2mp-021",
+      "game": "AVP2MP",
+      "name": "Overrun",
+      "kind": "mode",
+      "sourceIds": [
+        "avp2ClassGuide",
+        "avp2Retail"
+      ],
+      "documentedClaim": "Lives and team elimination",
+      "visualRisk": "Retail server setting, not a new character",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
+      "releaseScope": "retail_multiplayer_2001",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "retail_build_menu",
+        "version_scoped_state"
+      ],
+      "atomicArtParts": [
+        "ui_marker",
+        "mode_label"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp2mp-022",
+      "game": "AVP2MP",
+      "name": "Evacuation",
+      "kind": "mode",
+      "sourceIds": [
+        "avp2ClassGuide",
+        "avp2Retail"
+      ],
+      "documentedClaim": "Attackers must hold escape point; not a normal deathmatch",
+      "visualRisk": "Retail server setting, not a new character",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
+      "releaseScope": "retail_multiplayer_2001",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "retail_build_menu",
+        "version_scoped_state"
+      ],
+      "atomicArtParts": [
+        "ui_marker",
+        "mode_label"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp2mp-023",
+      "game": "AVP2MP",
+      "name": "Alien life-cycle setting",
+      "kind": "mode",
+      "sourceIds": [
+        "avp2ClassGuide",
+        "avp2Retail"
+      ],
+      "documentedClaim": "Facehugger -> host implantation -> class depending on host; optional server",
+      "visualRisk": "Retail server setting, not a new character",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
+      "releaseScope": "retail_multiplayer_2001",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "retail_build_menu",
+        "version_scoped_state"
+      ],
+      "atomicArtParts": [
+        "ui_marker",
+        "mode_label"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp2mp-024",
+      "game": "AVP2MP",
+      "name": "Class weapon sets setting",
+      "kind": "mode",
+      "sourceIds": [
+        "avp2ClassGuide",
+        "avp2Retail"
+      ],
+      "documentedClaim": "When disabled, player can use any same-race technology; class slots change",
+      "visualRisk": "Retail server setting, not a new character",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
+      "releaseScope": "retail_multiplayer_2001",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "retail_build_menu",
+        "version_scoped_state"
+      ],
+      "atomicArtParts": [
+        "ui_marker",
+        "mode_label"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp2demo-001",
+      "game": "AVP2DEMO",
+      "name": "Alien Drone selectable",
+      "kind": "version",
+      "sourceIds": [
+        "demoShack",
+        "demoFront"
+      ],
+      "documentedClaim": "Demo alien class, not Runner/Predalien/Praetorian",
+      "visualRisk": "Demo-only, never infer retail classes or cosmetic animations",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
+      "releaseScope": "pre_release_mp_demo_2001",
+      "parentId": null,
+      "sourceVariant": "not_retail_verification",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "retail_build_menu",
+        "version_scoped_state"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp2demo-002",
+      "game": "AVP2DEMO",
+      "name": "Predator selectable",
+      "kind": "version",
+      "sourceIds": [
+        "demoShack",
+        "demoFront"
+      ],
+      "documentedClaim": "Demo generic Predator, not all four retail types",
+      "visualRisk": "Demo-only, never infer retail classes or cosmetic animations",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
+      "releaseScope": "pre_release_mp_demo_2001",
+      "parentId": null,
+      "sourceVariant": "not_retail_verification",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "retail_build_menu",
+        "version_scoped_state"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp2demo-003",
+      "game": "AVP2DEMO",
+      "name": "Harrison selectable",
+      "kind": "version",
+      "sourceIds": [
+        "demoShack",
+        "demoFront"
+      ],
+      "documentedClaim": "Demo marine specialist character",
+      "visualRisk": "Demo-only, never infer retail classes or cosmetic animations",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
+      "releaseScope": "pre_release_mp_demo_2001",
+      "parentId": null,
+      "sourceVariant": "not_retail_verification",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "retail_build_menu",
+        "version_scoped_state"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp2demo-004",
+      "game": "AVP2DEMO",
+      "name": "Dunya selectable",
+      "kind": "version",
+      "sourceIds": [
+        "demoShack",
+        "demoFront"
+      ],
+      "documentedClaim": "Demo corporate trooper character",
+      "visualRisk": "Demo-only, never infer retail classes or cosmetic animations",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
+      "releaseScope": "pre_release_mp_demo_2001",
+      "parentId": null,
+      "sourceVariant": "not_retail_verification",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "retail_build_menu",
+        "version_scoped_state"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp2demo-005",
+      "game": "AVP2DEMO",
+      "name": "Map A Lesser Fate",
+      "kind": "version",
+      "sourceIds": [
+        "demoShack",
+        "demoFront"
+      ],
+      "documentedClaim": "Demo's single map, not full retail map count",
+      "visualRisk": "Demo-only, never infer retail classes or cosmetic animations",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
+      "releaseScope": "pre_release_mp_demo_2001",
+      "parentId": null,
+      "sourceVariant": "not_retail_verification",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "retail_build_menu",
+        "version_scoped_state"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp2demo-006",
+      "game": "AVP2DEMO",
+      "name": "Demo Deathmatch/Team Deathmatch",
+      "kind": "version",
+      "sourceIds": [
+        "demoShack",
+        "demoFront"
+      ],
+      "documentedClaim": "Only two demo modes, not full six",
+      "visualRisk": "Demo-only, never infer retail classes or cosmetic animations",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
+      "releaseScope": "pre_release_mp_demo_2001",
+      "parentId": null,
+      "sourceVariant": "not_retail_verification",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "retail_build_menu",
+        "version_scoped_state"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp2demo-007",
+      "game": "AVP2DEMO",
+      "name": "Demo human weapons",
+      "kind": "version",
+      "sourceIds": [
+        "demoFront",
+        "demoShack"
+      ],
+      "documentedClaim": "Knife, pistol, shotgun, pulse rifle, smartgun; missing later retail choices",
+      "visualRisk": "Demo-only, never infer retail classes or cosmetic animations",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
+      "releaseScope": "pre_release_mp_demo_2001",
+      "parentId": null,
+      "sourceVariant": "not_retail_verification",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "retail_build_menu",
+        "version_scoped_state"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp2demo-008",
+      "game": "AVP2DEMO",
+      "name": "Demo Predator loadout",
+      "kind": "version",
+      "sourceIds": [
+        "demoFront",
+        "demoShack"
+      ],
+      "documentedClaim": "Wristblades, spear, caster, netgun, charger, medicomp, mask",
+      "visualRisk": "Demo-only, never infer retail classes or cosmetic animations",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
+      "releaseScope": "pre_release_mp_demo_2001",
+      "parentId": null,
+      "sourceVariant": "not_retail_verification",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "retail_build_menu",
+        "version_scoped_state"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp2demo-009",
+      "game": "AVP2DEMO",
+      "name": "Demo build 1.0.9.2",
+      "kind": "version",
+      "sourceIds": [
+        "demoFront",
+        "demoShack"
+      ],
+      "documentedClaim": "Updated demo patch release archived separately from initial beta",
+      "visualRisk": "Demo-only, never infer retail classes or cosmetic animations",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
+      "releaseScope": "pre_release_mp_demo_2001",
+      "parentId": null,
+      "sourceVariant": "not_retail_verification",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "retail_build_menu",
+        "version_scoped_state"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp2game-001",
+      "game": "AVP2GAME",
+      "name": "Predalien retail 3D",
+      "kind": "enemy",
+      "sourceIds": [
+        "avp2Predalien",
+        "avp2Screens"
+      ],
+      "documentedClaim": "Captioned 1024x768 still, not turnaround",
+      "visualRisk": "One frame/moment; still need opposite view and source model",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 1,
+      "releaseScope": "retail_pc2001",
+      "parentId": "v72-avp2pc01-001",
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front",
+        "back",
+        "side_left",
+        "side_right",
+        "attack",
+        "damage",
+        "death"
+      ],
+      "atomicArtParts": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "death_fx",
+        "emitted_projectile_if_any"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp2game-002",
+      "game": "AVP2GAME",
+      "name": "Weyland-Yutani A.P.E. Exosuit",
+      "kind": "boss",
+      "sourceIds": [
+        "avp2WYSuit",
+        "avp2Screens"
+      ],
+      "documentedClaim": "Hostile corporate exosuit; not ALICE USCM",
+      "visualRisk": "One frame/moment; still need opposite view and source model",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 1,
+      "releaseScope": "retail_pc2001",
+      "parentId": "v72-avp2pc01-004",
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front",
+        "back",
+        "side_left",
+        "side_right",
+        "attack",
+        "damage",
+        "death"
+      ],
+      "atomicArtParts": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "death_fx",
+        "emitted_projectile_if_any"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp2game-003",
+      "game": "AVP2GAME",
+      "name": "Praetorian flame encounter",
+      "kind": "enemy",
+      "sourceIds": [
+        "avp2Praet",
+        "avp2Screens"
+      ],
+      "documentedClaim": "Captioned flame hit; body shape through fire obscured",
+      "visualRisk": "One frame/moment; still need opposite view and source model",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 1,
+      "releaseScope": "retail_pc2001",
+      "parentId": "v72-avp2pc01-002",
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front",
+        "back",
+        "side_left",
+        "side_right",
+        "attack",
+        "damage",
+        "death"
+      ],
+      "atomicArtParts": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "death_fx",
+        "emitted_projectile_if_any"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-avp2game-004",
+      "game": "AVP2GAME",
+      "name": "Marine ALICE support exosuit",
+      "kind": "vehicle",
+      "sourceIds": [
+        "avp2ALICE",
+        "avp2Screens"
+      ],
+      "documentedClaim": "Player-operated USCM exosuit, not WY enemy suit",
+      "visualRisk": "One frame/moment; still need opposite view and source model",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 1,
+      "releaseScope": "retail_pc2001",
+      "parentId": "v72-avp2pc01-005",
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-alien3sms-001",
+      "game": "ALIEN3SMS",
+      "name": "Ripley standing",
+      "kind": "character",
+      "sourceIds": [
+        "smsGame",
+        "smsSprites"
+      ],
+      "documentedClaim": "Master System named sprite gallery, not NES/Genesis",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 1,
+      "releaseScope": "master_system_1992",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "platform_archive_only"
+    },
+    {
+      "id": "v73-alien3sms-002",
+      "game": "ALIEN3SMS",
+      "name": "Ripley running",
+      "kind": "animation",
+      "sourceIds": [
+        "smsGame",
+        "smsSprites"
+      ],
+      "documentedClaim": "Original SMS running frame set",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 1,
+      "releaseScope": "master_system_1992",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "platform_archive_only"
+    },
+    {
+      "id": "v73-alien3sms-003",
+      "game": "ALIEN3SMS",
+      "name": "Ripley crouching and crawling",
+      "kind": "animation",
+      "sourceIds": [
+        "smsGame",
+        "smsSprites"
+      ],
+      "documentedClaim": "Crouch/crawl states, don't label caste",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 1,
+      "releaseScope": "master_system_1992",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "platform_archive_only"
+    },
+    {
+      "id": "v73-alien3sms-004",
+      "game": "ALIEN3SMS",
+      "name": "Ripley with attached Facehugger",
+      "kind": "animation",
+      "sourceIds": [
+        "smsGame",
+        "smsSprites"
+      ],
+      "documentedClaim": "Infestation state not separate outfit",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 1,
+      "releaseScope": "master_system_1992",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "platform_archive_only"
+    },
+    {
+      "id": "v73-alien3sms-005",
+      "game": "ALIEN3SMS",
+      "name": "Ripley climbing",
+      "kind": "animation",
+      "sourceIds": [
+        "smsGame",
+        "smsSprites"
+      ],
+      "documentedClaim": "Chain/ladder sprite state",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 1,
+      "releaseScope": "master_system_1992",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "platform_archive_only"
+    },
+    {
+      "id": "v73-alien3sms-006",
+      "game": "ALIEN3SMS",
+      "name": "Hostage prisoner",
+      "kind": "character",
+      "sourceIds": [
+        "smsGame",
+        "smsSprites"
+      ],
+      "documentedClaim": "NPC prisoner 8-bit; not gameboy sprite",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 1,
+      "releaseScope": "master_system_1992",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "platform_archive_only"
+    },
+    {
+      "id": "v73-alien3sms-007",
+      "game": "ALIEN3SMS",
+      "name": "Alien upright",
+      "kind": "enemy",
+      "sourceIds": [
+        "smsGame",
+        "smsSprites"
+      ],
+      "documentedClaim": "SMS enemy sheet named Alien",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 1,
+      "releaseScope": "master_system_1992",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front",
+        "back",
+        "side_left",
+        "side_right",
+        "attack",
+        "damage",
+        "death"
+      ],
+      "atomicArtParts": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "death_fx",
+        "emitted_projectile_if_any"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "platform_archive_only"
+    },
+    {
+      "id": "v73-alien3sms-008",
+      "game": "ALIEN3SMS",
+      "name": "Alien jumping",
+      "kind": "animation",
+      "sourceIds": [
+        "smsGame",
+        "smsSprites"
+      ],
+      "documentedClaim": "Jump motion same enemy likely",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 1,
+      "releaseScope": "master_system_1992",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "platform_archive_only"
+    },
+    {
+      "id": "v73-alien3sms-009",
+      "game": "ALIEN3SMS",
+      "name": "Facehugger",
+      "kind": "enemy",
+      "sourceIds": [
+        "smsGame",
+        "smsSprites"
+      ],
+      "documentedClaim": "SMS distinct small enemy",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 1,
+      "releaseScope": "master_system_1992",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front",
+        "back",
+        "side_left",
+        "side_right",
+        "attack",
+        "damage",
+        "death"
+      ],
+      "atomicArtParts": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "death_fx",
+        "emitted_projectile_if_any"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "platform_archive_only"
+    },
+    {
+      "id": "v73-alien3sms-010",
+      "game": "ALIEN3SMS",
+      "name": "Egg closed",
+      "kind": "prop",
+      "sourceIds": [
+        "smsGame",
+        "smsSprites"
+      ],
+      "documentedClaim": "SMS closed egg stage",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 1,
+      "releaseScope": "master_system_1992",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "platform_archive_only"
+    },
+    {
+      "id": "v73-alien3sms-011",
+      "game": "ALIEN3SMS",
+      "name": "Egg open",
+      "kind": "prop",
+      "sourceIds": [
+        "smsGame",
+        "smsSprites"
+      ],
+      "documentedClaim": "SMS hatch animation stage",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 1,
+      "releaseScope": "master_system_1992",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "platform_archive_only"
+    },
+    {
+      "id": "v73-alien3sms-012",
+      "game": "ALIEN3SMS",
+      "name": "Mother Alien",
+      "kind": "boss",
+      "sourceIds": [
+        "smsGame",
+        "smsSprites"
+      ],
+      "documentedClaim": "Game-specific mother from named SMS sprites, not film Queen mesh",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 1,
+      "releaseScope": "master_system_1992",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front",
+        "back",
+        "side_left",
+        "side_right",
+        "attack",
+        "damage",
+        "death"
+      ],
+      "atomicArtParts": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "death_fx",
+        "emitted_projectile_if_any"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "platform_archive_only"
+    },
+    {
+      "id": "v73-alien3sms-013",
+      "game": "ALIEN3SMS",
+      "name": "Level count fifteen",
+      "kind": "mode",
+      "sourceIds": [
+        "smsGame",
+        "smsSprites"
+      ],
+      "documentedClaim": "15 stages and alternate 2-player capability",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 1,
+      "releaseScope": "master_system_1992",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "retail_build_menu",
+        "version_scoped_state"
+      ],
+      "atomicArtParts": [
+        "ui_marker",
+        "mode_label"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "platform_archive_only"
+    },
+    {
+      "id": "v73-alien3sms-014",
+      "game": "ALIEN3SMS",
+      "name": "Two-player alternating",
+      "kind": "mode",
+      "sourceIds": [
+        "smsGame",
+        "smsSprites"
+      ],
+      "documentedClaim": "Alternating players, not simultaneous coop",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 1,
+      "releaseScope": "master_system_1992",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "retail_build_menu",
+        "version_scoped_state"
+      ],
+      "atomicArtParts": [
+        "ui_marker",
+        "mode_label"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "platform_archive_only"
+    },
+    {
+      "id": "v73-alien3gg-001",
+      "game": "ALIEN3GG",
+      "name": "Ripley Game Gear sprite",
+      "kind": "character",
+      "sourceIds": [
+        "ggGame",
+        "ggCompare"
+      ],
+      "documentedClaim": "Handheld different viewport; do not inherit SMS screenshot",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
+      "releaseScope": "game_gear_retail",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "platform_archive_only"
+    },
+    {
+      "id": "v73-alien3gg-002",
+      "game": "ALIEN3GG",
+      "name": "Game Gear alien",
+      "kind": "enemy",
+      "sourceIds": [
+        "ggGame",
+        "ggCompare"
+      ],
+      "documentedClaim": "Similar master system source but no exact palette comparison",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
+      "releaseScope": "game_gear_retail",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front",
+        "back",
+        "side_left",
+        "side_right",
+        "attack",
+        "damage",
+        "death"
+      ],
+      "atomicArtParts": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "death_fx",
+        "emitted_projectile_if_any"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "platform_archive_only"
+    },
+    {
+      "id": "v73-alien3gg-003",
+      "game": "ALIEN3GG",
+      "name": "Game Gear Queen",
+      "kind": "boss",
+      "sourceIds": [
+        "ggGame",
+        "ggCompare"
+      ],
+      "documentedClaim": "Mother may carry similar mechanics; actual GG sheet not verified",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
+      "releaseScope": "game_gear_retail",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front",
+        "back",
+        "side_left",
+        "side_right",
+        "attack",
+        "damage",
+        "death"
+      ],
+      "atomicArtParts": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "death_fx",
+        "emitted_projectile_if_any"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "platform_archive_only"
+    },
+    {
+      "id": "v73-alien3gg-004",
+      "game": "ALIEN3GG",
+      "name": "Game Gear level stage",
+      "kind": "stage",
+      "sourceIds": [
+        "ggGame",
+        "ggCompare"
+      ],
+      "documentedClaim": "GameGear narrower viewport affects obstacle visibility",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
+      "releaseScope": "game_gear_retail",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "platform_archive_only"
+    },
+    {
+      "id": "v73-alien3gg-005",
+      "game": "ALIEN3GG",
+      "name": "Game Gear title and HUD",
+      "kind": "ui",
+      "sourceIds": [
+        "ggGame",
+        "ggCompare"
+      ],
+      "documentedClaim": "Regional Japan/US/EU differences must be verified",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
+      "releaseScope": "game_gear_retail",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "platform_archive_only"
+    },
+    {
+      "id": "v73-alien3nes-001",
+      "game": "ALIEN3NES",
+      "name": "Ripley NES sprite",
+      "kind": "character",
+      "sourceIds": [
+        "nesRipley",
+        "nesRipley",
+        "alien3Overview"
+      ],
+      "documentedClaim": "Named NES art page, published archive entry in 2025; retail 1993 sprite",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 2,
+      "releaseScope": "nes_retail_1993",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "named_asset_page"
+    },
+    {
+      "id": "v73-alien3nes-002",
+      "game": "ALIEN3NES",
+      "name": "NES enemy and effects",
+      "kind": "enemy",
+      "sourceIds": [
+        "nesRipley",
+        "alien3Overview"
+      ],
+      "documentedClaim": "No per-enemy sheet located in this pass",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 2,
+      "releaseScope": "nes_retail_1993",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front",
+        "back",
+        "side_left",
+        "side_right",
+        "attack",
+        "damage",
+        "death"
+      ],
+      "atomicArtParts": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "death_fx",
+        "emitted_projectile_if_any"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "platform_archive_only"
+    },
+    {
+      "id": "v73-alien3nes-003",
+      "game": "ALIEN3NES",
+      "name": "NES level layout",
+      "kind": "stage",
+      "sourceIds": [
+        "nesRipley",
+        "alien3Overview"
+      ],
+      "documentedClaim": "Separate NES port with different stage layout/ music",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 2,
+      "releaseScope": "nes_retail_1993",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "platform_archive_only"
+    },
+    {
+      "id": "v73-alien3nes-004",
+      "game": "ALIEN3NES",
+      "name": "NES weapon status",
+      "kind": "ui",
+      "sourceIds": [
+        "nesRipley",
+        "alien3Overview"
+      ],
+      "documentedClaim": "No exact NES original item image certified",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 2,
+      "releaseScope": "nes_retail_1993",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "platform_archive_only"
+    },
+    {
+      "id": "v73-alien3gen-001",
+      "game": "ALIEN3GEN",
+      "name": "Ripley Mega Drive",
+      "kind": "character",
+      "sourceIds": [
+        "genesisRipley",
+        "genesisIndex",
+        "genesisUpright",
+        "genesisCrouch",
+        "genesisGuardian",
+        "genesisRipley",
+        "genesisHugger"
+      ],
+      "documentedClaim": "Named 30170 Ripley sheet, NOT SNES",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 1,
+      "releaseScope": "genesis_retail",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "named_asset_page"
+    },
+    {
+      "id": "v73-alien3gen-002",
+      "game": "ALIEN3GEN",
+      "name": "Facehugger & Egg",
+      "kind": "enemy",
+      "sourceIds": [
+        "genesisHugger",
+        "genesisIndex",
+        "genesisUpright",
+        "genesisCrouch",
+        "genesisGuardian",
+        "genesisRipley",
+        "genesisHugger"
+      ],
+      "documentedClaim": "One sheet combines Egg and Facehugger, split only after inspection",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 1,
+      "releaseScope": "genesis_retail",
+      "parentId": "v69-gen92-004",
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front",
+        "back",
+        "side_left",
+        "side_right",
+        "attack",
+        "damage",
+        "death"
+      ],
+      "atomicArtParts": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "death_fx",
+        "emitted_projectile_if_any"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "named_asset_page"
+    },
+    {
+      "id": "v73-alien3gen-003",
+      "game": "ALIEN3GEN",
+      "name": "Xenomorph upright",
+      "kind": "enemy",
+      "sourceIds": [
+        "genesisUpright",
+        "genesisIndex",
+        "genesisUpright",
+        "genesisCrouch",
+        "genesisGuardian",
+        "genesisRipley",
+        "genesisHugger"
+      ],
+      "documentedClaim": "Posture or unit, not guaranteed separate caste",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 1,
+      "releaseScope": "genesis_retail",
+      "parentId": "v69-gen92-001",
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front",
+        "back",
+        "side_left",
+        "side_right",
+        "attack",
+        "damage",
+        "death"
+      ],
+      "atomicArtParts": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "death_fx",
+        "emitted_projectile_if_any"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "named_asset_page"
+    },
+    {
+      "id": "v73-alien3gen-004",
+      "game": "ALIEN3GEN",
+      "name": "Xenomorph crouched",
+      "kind": "animation",
+      "sourceIds": [
+        "genesisCrouch",
+        "genesisIndex",
+        "genesisUpright",
+        "genesisCrouch",
+        "genesisGuardian",
+        "genesisRipley",
+        "genesisHugger"
+      ],
+      "documentedClaim": "Crouching 30173 likely state; don't mark new caste",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 1,
+      "releaseScope": "genesis_retail",
+      "parentId": "v69-gen92-002",
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "named_asset_page"
+    },
+    {
+      "id": "v73-alien3gen-005",
+      "game": "ALIEN3GEN",
+      "name": "Xenomorph Guardian",
+      "kind": "boss",
+      "sourceIds": [
+        "genesisGuardian",
+        "genesisIndex",
+        "genesisUpright",
+        "genesisCrouch",
+        "genesisGuardian",
+        "genesisRipley",
+        "genesisHugger"
+      ],
+      "documentedClaim": "Named Guardian sheet 30174, cannot merge with Darwin Era Guardian",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 1,
+      "releaseScope": "genesis_retail",
+      "parentId": "v69-gen92-003",
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front",
+        "back",
+        "side_left",
+        "side_right",
+        "attack",
+        "damage",
+        "death"
+      ],
+      "atomicArtParts": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "death_fx",
+        "emitted_projectile_if_any"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "named_asset_page"
+    },
+    {
+      "id": "v73-alien3gen-006",
+      "game": "ALIEN3GEN",
+      "name": "Items & Objects",
+      "kind": "prop",
+      "sourceIds": [
+        "genesisIndex",
+        "genesisUpright",
+        "genesisCrouch",
+        "genesisGuardian",
+        "genesisRipley",
+        "genesisHugger"
+      ],
+      "documentedClaim": "Genesis archive 8 sheets incl items/stages; object page not separately verified",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 1,
+      "releaseScope": "genesis_retail",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "platform_archive_only"
+    },
+    {
+      "id": "v73-alien3snes-001",
+      "game": "ALIEN3SNES",
+      "name": "Aliens/eggs/facehuggers sheet",
+      "kind": "enemy",
+      "sourceIds": [
+        "snesAliens",
+        "snesAliens",
+        "snesMother",
+        "snesManual"
+      ],
+      "documentedClaim": "Mixed 948x298 sheet contains multiple forms; not each species certified",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 2,
+      "releaseScope": "snes_pal_1993",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front",
+        "back",
+        "side_left",
+        "side_right",
+        "attack",
+        "damage",
+        "death"
+      ],
+      "atomicArtParts": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "death_fx",
+        "emitted_projectile_if_any"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "named_asset_page"
+    },
+    {
+      "id": "v73-alien3snes-002",
+      "game": "ALIEN3SNES",
+      "name": "Alien Mother sheet",
+      "kind": "boss",
+      "sourceIds": [
+        "snesMother",
+        "snesAliens",
+        "snesMother",
+        "snesManual"
+      ],
+      "documentedClaim": "Named 573x250 single boss sheet, not movie appearance",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 2,
+      "releaseScope": "snes_pal_1993",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front",
+        "back",
+        "side_left",
+        "side_right",
+        "attack",
+        "damage",
+        "death"
+      ],
+      "atomicArtParts": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "death_fx",
+        "emitted_projectile_if_any"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "named_asset_page"
+    },
+    {
+      "id": "v73-alien3snes-003",
+      "game": "ALIEN3SNES",
+      "name": "SNES mission terminal",
+      "kind": "ui",
+      "sourceIds": [
+        "snesAliens",
+        "snesMother",
+        "snesManual"
+      ],
+      "documentedClaim": "SNES PAL manual lists selectable terminal missions",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 2,
+      "releaseScope": "snes_pal_1993",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "platform_archive_only"
+    },
+    {
+      "id": "v73-alien3snes-004",
+      "game": "ALIEN3SNES",
+      "name": "SNES blowtorch welding",
+      "kind": "equipment",
+      "sourceIds": [
+        "snesAliens",
+        "snesMother",
+        "snesManual"
+      ],
+      "documentedClaim": "Weldable props using torch, not default gun attack",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 2,
+      "releaseScope": "snes_pal_1993",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "platform_archive_only"
+    },
+    {
+      "id": "v73-alien3snes-005",
+      "game": "ALIEN3SNES",
+      "name": "SNES motion tracker HUD",
+      "kind": "ui",
+      "sourceIds": [
+        "snesAliens",
+        "snesMother",
+        "snesManual"
+      ],
+      "documentedClaim": "SNES tracker toggle on SELECT distinct from other game ports",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 2,
+      "releaseScope": "snes_pal_1993",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "platform_archive_only"
+    },
+    {
+      "id": "v73-alien3snes-006",
+      "game": "ALIEN3SNES",
+      "name": "SNES grenade launcher",
+      "kind": "weapon",
+      "sourceIds": [
+        "snesAliens",
+        "snesMother",
+        "snesManual"
+      ],
+      "documentedClaim": "X button; separate grenade fx",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 2,
+      "releaseScope": "snes_pal_1993",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "profile_left",
+        "profile_right",
+        "muzzle",
+        "underside",
+        "held",
+        "reload",
+        "projectile_or_fx"
+      ],
+      "atomicArtParts": [
+        "weapon_shell",
+        "magazine_or_reloading_part",
+        "projectile",
+        "muzzle_vfx"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "platform_archive_only"
+    },
+    {
+      "id": "v73-alien3snes-007",
+      "game": "ALIEN3SNES",
+      "name": "SNES pulse rifle",
+      "kind": "weapon",
+      "sourceIds": [
+        "snesAliens",
+        "snesMother",
+        "snesManual"
+      ],
+      "documentedClaim": "A button; ammo HUD",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 2,
+      "releaseScope": "snes_pal_1993",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "profile_left",
+        "profile_right",
+        "muzzle",
+        "underside",
+        "held",
+        "reload",
+        "projectile_or_fx"
+      ],
+      "atomicArtParts": [
+        "weapon_shell",
+        "magazine_or_reloading_part",
+        "projectile",
+        "muzzle_vfx"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "platform_archive_only"
+    },
+    {
+      "id": "v73-alien3snes-008",
+      "game": "ALIEN3SNES",
+      "name": "SNES flamethrower",
+      "kind": "weapon",
+      "sourceIds": [
+        "snesAliens",
+        "snesMother",
+        "snesManual"
+      ],
+      "documentedClaim": "Y button; fire FX and blowtorch control share key",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 2,
+      "releaseScope": "snes_pal_1993",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "profile_left",
+        "profile_right",
+        "muzzle",
+        "underside",
+        "held",
+        "reload",
+        "projectile_or_fx"
+      ],
+      "atomicArtParts": [
+        "weapon_shell",
+        "magazine_or_reloading_part",
+        "projectile",
+        "muzzle_vfx"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "platform_archive_only"
+    },
+    {
+      "id": "v73-alien3gb-001",
+      "game": "ALIEN3GB",
+      "name": "Ripley top-down sheet",
+      "kind": "character",
+      "sourceIds": [
+        "gbRipley",
+        "gbIndex",
+        "gbRipley",
+        "gbAliens",
+        "gbInventory",
+        "gbMap",
+        "gbPrisoners"
+      ],
+      "documentedClaim": "216x288 named sprite archive, 2D overhead",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 1,
+      "releaseScope": "gameboy_retial",
+      "parentId": "v69-gb93-002",
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "named_asset_page"
+    },
+    {
+      "id": "v73-alien3gb-002",
+      "game": "ALIEN3GB",
+      "name": "Aliens mixed enemy sheet",
+      "kind": "enemy",
+      "sourceIds": [
+        "gbAliens",
+        "gbIndex",
+        "gbRipley",
+        "gbAliens",
+        "gbInventory",
+        "gbMap",
+        "gbPrisoners"
+      ],
+      "documentedClaim": "592x256 mixed group, not multiple discrete caste certifications",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 1,
+      "releaseScope": "gameboy_retial",
+      "parentId": "v69-gb93-001",
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front",
+        "back",
+        "side_left",
+        "side_right",
+        "attack",
+        "damage",
+        "death"
+      ],
+      "atomicArtParts": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "death_fx",
+        "emitted_projectile_if_any"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "named_asset_page"
+    },
+    {
+      "id": "v73-alien3gb-003",
+      "game": "ALIEN3GB",
+      "name": "Prisoners sheet",
+      "kind": "character",
+      "sourceIds": [
+        "gbPrisoners",
+        "gbIndex",
+        "gbRipley",
+        "gbAliens",
+        "gbInventory",
+        "gbMap",
+        "gbPrisoners"
+      ],
+      "documentedClaim": "NPC sprites on a different named asset sheet",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 1,
+      "releaseScope": "gameboy_retial",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "named_asset_page"
+    },
+    {
+      "id": "v73-alien3gb-004",
+      "game": "ALIEN3GB",
+      "name": "Inventory Screen",
+      "kind": "ui",
+      "sourceIds": [
+        "gbInventory",
+        "gbIndex",
+        "gbRipley",
+        "gbAliens",
+        "gbInventory",
+        "gbMap",
+        "gbPrisoners"
+      ],
+      "documentedClaim": "Inventory UI separate from map and sprites",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 1,
+      "releaseScope": "gameboy_retial",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "named_asset_page"
+    },
+    {
+      "id": "v73-alien3gb-005",
+      "game": "ALIEN3GB",
+      "name": "Map Screen",
+      "kind": "ui",
+      "sourceIds": [
+        "gbMap",
+        "gbIndex",
+        "gbRipley",
+        "gbAliens",
+        "gbInventory",
+        "gbMap",
+        "gbPrisoners"
+      ],
+      "documentedClaim": "Overhead GB map distinct from level geometry",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 1,
+      "releaseScope": "gameboy_retial",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "named_asset_page"
+    },
+    {
+      "id": "v73-alien3gb-006",
+      "game": "ALIEN3GB",
+      "name": "Map Tiles",
+      "kind": "stage",
+      "sourceIds": [
+        "gbIndex",
+        "gbRipley",
+        "gbAliens",
+        "gbInventory",
+        "gbMap",
+        "gbPrisoners"
+      ],
+      "documentedClaim": "Separate tile assets included in GB archive",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 1,
+      "releaseScope": "gameboy_retial",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "platform_archive_only"
+    },
+    {
+      "id": "v73-alien3gb-007",
+      "game": "ALIEN3GB",
+      "name": "12 archived sheets",
+      "kind": "version",
+      "sourceIds": [
+        "gbIndex",
+        "gbRipley",
+        "gbAliens",
+        "gbInventory",
+        "gbMap",
+        "gbPrisoners"
+      ],
+      "documentedClaim": "Index contains 12 sheets, not necessarily full game asset set",
+      "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
+      "sourcePrecision": "item_specific_or_manual",
+      "independentDomains": 1,
+      "releaseScope": "gameboy_retial",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "retail_build_menu",
+        "version_scoped_state"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "platform_archive_only"
+    },
+    {
+      "id": "v73-alien3gun93-001",
+      "game": "ALIEN3GUN93",
+      "name": "Arcade gun controller L/R",
+      "kind": "equipment",
+      "sourceIds": [
+        "segaArcadeManual",
+        "segaArcadeListing"
+      ],
+      "documentedClaim": "Physical two-player railshooter controller is a cabinet component, not screen M41A",
+      "visualRisk": "UK arcade cabinet manual; visual PDF capture blocked",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
+      "releaseScope": "1993_arcade_service_manual",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-alien3gun93-002",
+      "game": "ALIEN3GUN93",
+      "name": "Gun Power Gauge",
+      "kind": "ui",
+      "sourceIds": [
+        "segaArcadeManual",
+        "segaArcadeHtml"
+      ],
+      "documentedClaim": "Manual states depleted gauge slows automatic shots",
+      "visualRisk": "UK arcade cabinet manual; visual PDF capture blocked",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
+      "releaseScope": "1993_arcade_service_manual",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-alien3gun93-003",
+      "game": "ALIEN3GUN93",
+      "name": "Flamethrower power gauge",
+      "kind": "ui",
+      "sourceIds": [
+        "segaArcadeManual",
+        "segaArcadeHtml"
+      ],
+      "documentedClaim": "When used, gauge changes colour to show fuel",
+      "visualRisk": "UK arcade cabinet manual; visual PDF capture blocked",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
+      "releaseScope": "1993_arcade_service_manual",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-alien3gun93-004",
+      "game": "ALIEN3GUN93",
+      "name": "Gun firepower enhancement item",
+      "kind": "pickup",
+      "sourceIds": [
+        "segaArcadeManual",
+        "segaArcadeHtml"
+      ],
+      "documentedClaim": "Items shot to collect strengthen weapons, not gun model variants",
+      "visualRisk": "UK arcade cabinet manual; visual PDF capture blocked",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
+      "releaseScope": "1993_arcade_service_manual",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-alien3gun93-005",
+      "game": "ALIEN3GUN93",
+      "name": "Grenade supply pickup",
+      "kind": "pickup",
+      "sourceIds": [
+        "segaArcadeManual",
+        "segaArcadeHtml"
+      ],
+      "documentedClaim": "Manual supply replenish hand grenades",
+      "visualRisk": "UK arcade cabinet manual; visual PDF capture blocked",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
+      "releaseScope": "1993_arcade_service_manual",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-alien3gun93-006",
+      "game": "ALIEN3GUN93",
+      "name": "Life 25 percent pickup",
+      "kind": "pickup",
+      "sourceIds": [
+        "segaArcadeManual",
+        "segaArcadeHtml"
+      ],
+      "documentedClaim": "Manual health item gives 25 percent",
+      "visualRisk": "UK arcade cabinet manual; visual PDF capture blocked",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
+      "releaseScope": "1993_arcade_service_manual",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-alien3gun93-007",
+      "game": "ALIEN3GUN93",
+      "name": "Life 100 percent pickup",
+      "kind": "pickup",
+      "sourceIds": [
+        "segaArcadeManual",
+        "segaArcadeHtml"
+      ],
+      "documentedClaim": "Manual health item full restore",
+      "visualRisk": "UK arcade cabinet manual; visual PDF capture blocked",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
+      "releaseScope": "1993_arcade_service_manual",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-alien3gun93-008",
+      "game": "ALIEN3GUN93",
+      "name": "End of stage boss requirement",
+      "kind": "mode",
+      "sourceIds": [
+        "segaArcadeManual",
+        "segaArcadeListing"
+      ],
+      "documentedClaim": "Manual boss elimination clears stage; name/visual requires gameplay",
+      "visualRisk": "UK arcade cabinet manual; visual PDF capture blocked",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
+      "releaseScope": "1993_arcade_service_manual",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "retail_build_menu",
+        "version_scoped_state"
+      ],
+      "atomicArtParts": [
+        "ui_marker",
+        "mode_label"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-alien3gun93-009",
+      "game": "ALIEN3GUN93",
+      "name": "Two-player cabinet HUD",
+      "kind": "ui",
+      "sourceIds": [
+        "segaArcadeManual",
+        "segaArcadeHtml"
+      ],
+      "documentedClaim": "Separate energy and power gauges for each physical player",
+      "visualRisk": "UK arcade cabinet manual; visual PDF capture blocked",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
+      "releaseScope": "1993_arcade_service_manual",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-unleash03-001",
+      "game": "UNLEASH03",
+      "name": "Synth Hugger",
+      "kind": "enemy",
+      "sourceIds": [
+        "synthShots",
+        "synthHistory"
+      ],
+      "documentedClaim": "Synthetic training opponent, not organic Facehugger",
+      "visualRisk": "Distinguish 128x128 archived screenshots vs untested 240x320 emulator metadata; never promote synth training unit to organic caste",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
+      "releaseScope": "J2ME_2003_evidence_build_unspecified",
+      "parentId": "v72-unleash03-001",
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front",
+        "back",
+        "side_left",
+        "side_right",
+        "attack",
+        "damage",
+        "death"
+      ],
+      "atomicArtParts": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "death_fx",
+        "emitted_projectile_if_any"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-unleash03-002",
+      "game": "UNLEASH03",
+      "name": "Synth Drone",
+      "kind": "enemy",
+      "sourceIds": [
+        "synthShots",
+        "synthHistory"
+      ],
+      "documentedClaim": "Robotic training stand-in, not another biological Xenomorph",
+      "visualRisk": "Distinguish 128x128 archived screenshots vs untested 240x320 emulator metadata; never promote synth training unit to organic caste",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
+      "releaseScope": "J2ME_2003_evidence_build_unspecified",
+      "parentId": "v72-unleash03-003",
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front",
+        "back",
+        "side_left",
+        "side_right",
+        "attack",
+        "damage",
+        "death"
+      ],
+      "atomicArtParts": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "death_fx",
+        "emitted_projectile_if_any"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-unleash03-003",
+      "game": "UNLEASH03",
+      "name": "Synthetic Chestburster",
+      "kind": "enemy",
+      "sourceIds": [
+        "synthHistory",
+        "synthArchive"
+      ],
+      "documentedClaim": "Archived game analysis reports synthetic training chestbursters, exact sprite not located",
+      "visualRisk": "Distinguish 128x128 archived screenshots vs untested 240x320 emulator metadata; never promote synth training unit to organic caste",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
+      "releaseScope": "J2ME_2003_evidence_build_unspecified",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front",
+        "back",
+        "side_left",
+        "side_right",
+        "attack",
+        "damage",
+        "death"
+      ],
+      "atomicArtParts": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "death_fx",
+        "emitted_projectile_if_any"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-unleash03-004",
+      "game": "UNLEASH03",
+      "name": "Synthetic Runner",
+      "kind": "enemy",
+      "sourceIds": [
+        "synthHistory",
+        "synthArchive"
+      ],
+      "documentedClaim": "Secondary report lists artificial Runner; needs J2ME in-game image",
+      "visualRisk": "Distinguish 128x128 archived screenshots vs untested 240x320 emulator metadata; never promote synth training unit to organic caste",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
+      "releaseScope": "J2ME_2003_evidence_build_unspecified",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front",
+        "back",
+        "side_left",
+        "side_right",
+        "attack",
+        "damage",
+        "death"
+      ],
+      "atomicArtParts": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "death_fx",
+        "emitted_projectile_if_any"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-unleash03-005",
+      "game": "UNLEASH03",
+      "name": "Primate-like opponent",
+      "kind": "enemy",
+      "sourceIds": [
+        "synthShots",
+        "synthArchive"
+      ],
+      "documentedClaim": "Screenshot caption looks like monkey; taxonomic name unknown",
+      "visualRisk": "Distinguish 128x128 archived screenshots vs untested 240x320 emulator metadata; never promote synth training unit to organic caste",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
+      "releaseScope": "J2ME_2003_evidence_build_unspecified",
+      "parentId": "v72-unleash03-004",
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front",
+        "back",
+        "side_left",
+        "side_right",
+        "attack",
+        "damage",
+        "death"
+      ],
+      "atomicArtParts": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "death_fx",
+        "emitted_projectile_if_any"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-unleash03-006",
+      "game": "UNLEASH03",
+      "name": "USCM trainee",
+      "kind": "character",
+      "sourceIds": [
+        "synthGame",
+        "synthArchive"
+      ],
+      "documentedClaim": "Training recruit, no established name",
+      "visualRisk": "Distinguish 128x128 archived screenshots vs untested 240x320 emulator metadata; never promote synth training unit to organic caste",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
+      "releaseScope": "J2ME_2003_evidence_build_unspecified",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-unleash03-007",
+      "game": "UNLEASH03",
+      "name": "New Quantico training base",
+      "kind": "stage",
+      "sourceIds": [
+        "synthHistory",
+        "synthArchive"
+      ],
+      "documentedClaim": "Training facility in Hixxo 53, synthetic machinery",
+      "visualRisk": "Distinguish 128x128 archived screenshots vs untested 240x320 emulator metadata; never promote synth training unit to organic caste",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
+      "releaseScope": "J2ME_2003_evidence_build_unspecified",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-unleash03-008",
+      "game": "UNLEASH03",
+      "name": "Battle directional keypad",
+      "kind": "ui",
+      "sourceIds": [
+        "synthArchive",
+        "synthEmulator"
+      ],
+      "documentedClaim": "J2ME first-person hits left/high/right or number press",
+      "visualRisk": "Distinguish 128x128 archived screenshots vs untested 240x320 emulator metadata; never promote synth training unit to organic caste",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
+      "releaseScope": "J2ME_2003_evidence_build_unspecified",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-unleash03-009",
+      "game": "UNLEASH03",
+      "name": "128x128 screenshot set",
+      "kind": "version",
+      "sourceIds": [
+        "synthShots",
+        "synthEmulator"
+      ],
+      "documentedClaim": "MobyGames archived screenshot set, not necessarily only retail resolution",
+      "visualRisk": "Distinguish 128x128 archived screenshots vs untested 240x320 emulator metadata; never promote synth training unit to organic caste",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
+      "releaseScope": "J2ME_2003_evidence_build_unspecified",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "retail_build_menu",
+        "version_scoped_state"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-unleash03-010",
+      "game": "UNLEASH03",
+      "name": "240x320 emulator metadata",
+      "kind": "version",
+      "sourceIds": [
+        "synthEmulator",
+        "synthGame"
+      ],
+      "documentedClaim": "Emulator page lists 240x320 and untested, NOT verified retail build resolution",
+      "visualRisk": "Distinguish 128x128 archived screenshots vs untested 240x320 emulator metadata; never promote synth training unit to organic caste",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
+      "releaseScope": "J2ME_2003_evidence_build_unspecified",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "retail_build_menu",
+        "version_scoped_state"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    },
+    {
+      "id": "v73-unleash03-011",
+      "game": "UNLEASH03",
+      "name": "Loot and gear after encounter",
+      "kind": "ui",
+      "sourceIds": [
+        "synthShots",
+        "synthGame"
+      ],
+      "documentedClaim": "Turn-based loot after combat, not free-roam 2D shooter",
+      "visualRisk": "Distinguish 128x128 archived screenshots vs untested 240x320 emulator metadata; never promote synth training unit to organic caste",
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 1,
+      "releaseScope": "J2ME_2003_evidence_build_unspecified",
+      "parentId": null,
+      "sourceVariant": "not_distinct_species_by_default",
+      "visualReviewStatus": "named_source_located_needs_image_comparison",
+      "directlyInspectedPixelViews": [],
+      "approvedViews": [],
+      "requiredViews": [
+        "front_if_actor",
+        "back_if_actor",
+        "states",
+        "scale_in_game"
+      ],
+      "atomicArtParts": [
+        "sprite_or_ui",
+        "state_or_equipment"
+      ],
+      "exactVersionMatched": false,
+      "rights": "not_cleared",
+      "spriteImplemented": false,
+      "productionReady": false,
+      "confidence": "documentary_name_not_sprite"
+    }
+  ],
+  "review": {
+    "sourcePageCount": 45,
+    "records": 130,
+    "perGame": {
+      "AVP99": 29,
+      "AVP2MP": 24,
+      "AVP2DEMO": 9,
+      "AVP2GAME": 4,
+      "ALIEN3SMS": 14,
+      "ALIEN3GG": 5,
+      "ALIEN3NES": 4,
+      "ALIEN3GEN": 6,
+      "ALIEN3SNES": 8,
+      "ALIEN3GB": 7,
+      "ALIEN3GUN93": 9,
+      "UNLEASH03": 11
+    },
+    "namedAssetOrManualRows": 58,
+    "linkedLegacy": 16,
+    "pdfManualPagesInspected": [
+      {
+        "sourceId": "manual00",
+        "pagesZeroBased": [
+          2,
+          3,
+          4,
+          8
+        ],
+        "printedPages": [
+          "5-6",
+          "7-8",
+          "9-10",
+          "17-18"
+        ],
+        "scope": "manual illustrations/text, not 3D model views"
+      }
+    ],
+    "sourceFamilies": 45,
+    "approvedAssetViews": 0,
+    "exportedSprites": 0,
+    "rightsCleared": 0
+  },
+  "corpusWarnings": [
+    {
+      "id": "classic-skeeter",
+      "finding": "Skeeter ricocheting disc with independent energy shot differs from Predator Smart Disc",
+      "sourceIds": [
+        "manual00"
+      ]
+    },
+    {
+      "id": "avp2-demo",
+      "finding": "2001 demo: 4 selectable characters, 1 map, 2 modes; full retail: 4 factions and 6 modes",
+      "sourceIds": [
+        "demoShack",
+        "demoFront",
+        "avp2Classes",
+        "avp2ClassGuide"
+      ]
+    },
+    {
+      "id": "sms-alt",
+      "finding": "SMS multiplayer is alternating (not simultaneous coop)",
+      "sourceIds": [
+        "smsGame"
+      ]
+    },
+    {
+      "id": "caste-pose",
+      "finding": "Genesis Xenomorph (Upright)/(Crouched) sheets do not prove two biological castes",
+      "sourceIds": [
+        "genesisUpright",
+        "genesisCrouch"
+      ]
+    },
+    {
+      "id": "gameboy-sheet",
+      "finding": "Game Boy Aliens sheet combines multiple creature sprites; item name is not multiple unique models",
+      "sourceIds": [
+        "gbAliens",
+        "gbIndex"
+      ]
+    },
+    {
+      "id": "unleashed-synthetic",
+      "finding": "Unleashed synthetic opponents are robots in training, not canon organic XX121 variants",
+      "sourceIds": [
+        "synthHistory",
+        "synthArchive"
+      ]
+    },
+    {
+      "id": "resolution-discrepancy",
+      "finding": "J2ME screenshot archive and emulator metadata report different sizes; port/build remains unverified",
+      "sourceIds": [
+        "synthShots",
+        "synthEmulator"
+      ]
+    },
+    {
+      "id": "manual-image-failure",
+      "finding": "Sega Arcade and SNES manual screenshots blocked on web; rely on their text, mark no visual approval",
+      "sourceIds": [
+        "segaArcadeManual",
+        "snesManual"
+      ]
+    }
+  ],
+  "policies": {
+    "noThirdPartyImageCopied": true,
+    "manualTextDoesNotProveSprite": true,
+    "noOfficialRightToDistribution": true,
+    "oneModelPerPlatformUnlessConfirmed": true,
+    "demoAndModsNotRetailByDefault": true,
+    "gameplayStateNotBiologicalCaste": true,
+    "observedPdfScreensNotSprites": true
+  }
+}
