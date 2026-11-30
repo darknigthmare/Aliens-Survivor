@@ -208,3 +208,7 @@ La [bible 111](docs/bible/111_GAME_ORIGINAL_VISUAL_QA.md) et [l'audit Alien_base
 ## v1.00 — Recherche P2 : origines vérifiables
 
 [Chapitre 132](docs/bible/132_FANDOM_P2_SOURCES_V100.md) : **11 dossiers parmi les 71 P2 restant peu sourcés**, dont Back Biter, Karna, Kurn, Lion-worm Alien, Three/Monica, Salmacis et les systèmes DNA Reflex/Plagiarus. **60 restent** à relier précisément à leur première source de sujet. [Manifeste](data/franchise/references/fandom-p2-source-identity-v100.json) identique à alien_base, validé par `scripts/validate_fandom_p2_v100.py`. Pas d'images sous licence copiées ni de sprite 1:1 terminé.
+
+## v1.01 — 60 dossiers P2 et extension cosmétique Alien 2026
+
+[Chapitre 133](docs/bible/133_FANDOM_P2_MEDIA_GAPS_V101.md) : **60 dossiers P2 revus**, **34 pistes de référence propres au sujet**, **26 sans source précise** et **8 liens de contexte éditeur/artiste/fabricant/plateforme**. Deux registres [crosswalk des 60](data/franchise/references/fandom-p2-remaining-crosswalk-v101.json) et [Dead by Daylight Alien 2023–2026](data/franchise/references/dbd-alien-costume-2026-identity-v101.json) sont copiés à l'identique depuis `alien_base`. Quatre tenues, dont Xenomorph King du 08/09/2026, et un événement 2v8 temporaire. Test `scripts/validate_fandom_p2_v101.py` et tableau CSV `scripts/export_fandom_p2_v101.py --csv` ; **aucun sprite 1:1, caste officielle, gameplay ou droit de copie approuvés**.
