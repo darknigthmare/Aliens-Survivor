@@ -4,7 +4,7 @@
 
 ## A. Migration complète des références
 
-La PR de fédération `alien_base` **#33** déplace une copie contrôlée de **175 fichiers de recherche** (96 JSON de `data/franchise/`, 77 docs/bible et 2 fichiers de liaison) vers :
+La PR de fédération `alien_base` **#33 est fusionnée** dans `main` au commit `7f707120e1849b399172b7e19a9fd84f9f557378` ; elle a importé une copie contrôlée de **175 fichiers de recherche** (96 JSON de `data/franchise/`, 77 docs/bible et 2 fichiers de liaison) vers :
 
 `alien_base/data/research/aliens-survivor/2026-11-30/source/`
 
