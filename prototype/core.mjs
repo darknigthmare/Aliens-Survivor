@@ -68,6 +68,36 @@ export function layout(){
   return grid;
 }
 export const center=(x,y)=>({x:(x+.5)*TILE,y:(y+.5)*TILE});
+// Physical, traversable anchor sites in the ORIGINAL debug outpost, not cinematic assets.
+export const VENT_NODES=Object.freeze([
+  Object.freeze({id:"vent_hangar",...center(17,18)}),
+  Object.freeze({id:"vent_operations",...center(30,10)}),
+  Object.freeze({id:"vent_workshop",...center(45,28)})
+]);
+export const TUNNEL_NODES=Object.freeze([
+  Object.freeze({id:"tunnel_cargo",...center(11,28)}),
+  Object.freeze({id:"tunnel_infirmary",...center(28,30)}),
+  Object.freeze({id:"tunnel_workshop",...center(47,29)})
+]);
+export const SCAFFOLD_POSTS=Object.freeze([
+  Object.freeze({id:"scaffold_hangar",...center(6,27)}),
+  Object.freeze({id:"scaffold_operations",...center(35,12)}),
+  Object.freeze({id:"scaffold_workshop",...center(45,25)})
+]);
+export const RAIL_TRACKS=Object.freeze([
+  Object.freeze({id:"rail_hangar",from:center(4,20),to:center(18,20)}),
+  Object.freeze({id:"rail_operations",from:center(26,7),to:center(37,7)})
+]);
+export const HULL_HATCH=Object.freeze({id:"hull_service_hatch",...center(56,16)});
+const nearAnchors=(e,anchors,radius)=>anchors.some(a=>dist(e,a)<=radius);
+const nearestOpenAnchor=(s,e,anchors)=>anchors
+  .filter(a=>pathClear(s.grid,e,a,e.r))
+  .sort((a,b)=>dist(e,a)-dist(e,b))[0]??null;
+const distanceToRail=(p,t)=>{
+  const dx=t.to.x-t.from.x,dy=t.to.y-t.from.y,len2=dx*dx+dy*dy;
+  const u=Math.max(0,Math.min(1,((p.x-t.from.x)*dx+(p.y-t.from.y)*dy)/len2));
+  return Math.hypot(p.x-(t.from.x+u*dx),p.y-(t.from.y+u*dy));
+};
 export const CACHE_DEFS=Object.freeze([
   Object.freeze({id:"cache_infirmary",...center(28,28)}),
   Object.freeze({id:"cache_workshop",...center(45,26)}),
@@ -166,7 +196,7 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
   const s={grid,p,seed:seed>>>0,rng:(seed>>>0)||1,tick:0,nextId:1,enemies:[],bullets:[],drops:[],acid:[],state:"run",paused:false,offers:[],kills:0,bossSpawned:false,bossDefeated:false,exit:center(57,20),nextSpawn:60,events:[],shot:0,sentries:[],deployReady:0,chests:[],evolved:false,terminal:{...center(31,10),activated:false},doors:Object.fromEntries(DOOR_DEFS.map(d=>[d.id,true])),weaponId,specialization:0,enemyShots:[],effects:[],supportWeapons:[],extraPassives:{},zones:[],mines:[],strikes:[],radarUntil:0,radarRange:0,eliteMilestones:[],missionId,cacheTerminals:CACHE_DEFS.map(c=>({...c,claimed:false})),alarmUntil:0};
   rebuildNav(s);return s;
 }
-const stats={warrior:{hp:34,r:10,speed:70,damage:8,xp:3},hugger:{hp:10,r:6,speed:118,damage:4,xp:2},egg:{hp:18,r:12,speed:0,damage:0,xp:2},spitter:{hp:28,r:10,speed:55,damage:5,xp:4},security_synth:{hp:50,r:11,speed:45,damage:7,xp:5},ori_hatchling_cluster:{hp:9,r:5,speed:105,damage:3,xp:1},ori_pressure_hunter:{hp:45,r:11,speed:65,damage:12,xp:5},ori_hive_sentinel:{hp:80,r:14,speed:42,damage:10,xp:8},ori_resin_worker:{hp:38,r:10,speed:46,damage:5,xp:4},ori_acid_ambusher:{hp:32,r:10,speed:48,damage:6,xp:4},ori_brine_runner:{hp:29,r:9,speed:55,damage:7,xp:4},ori_slag_bulwark:{hp:105,r:16,speed:32,damage:14,xp:10},ori_coolant_stalker:{hp:32,r:10,speed:62,damage:8,xp:5},ori_chamber_guardian:{hp:83,r:15,speed:42,damage:11,xp:9},ori_ash_guard:{hp:64,r:12,speed:43,damage:10,xp:6},ori_flood_warrior:{hp:72,r:15,speed:47,damage:11,xp:7},ori_drain_skimmer:{hp:27,r:9,speed:72,damage:7,xp:4},ori_thermal_scout:{hp:26,r:9,speed:68,damage:5,xp:4},ori_freight_runner:{hp:35,r:10,speed:91,damage:9,xp:5},elite:{hp:220,r:17,speed:55,damage:16,xp:15}};
+const stats={warrior:{hp:34,r:10,speed:70,damage:8,xp:3},hugger:{hp:10,r:6,speed:118,damage:4,xp:2},egg:{hp:18,r:12,speed:0,damage:0,xp:2},spitter:{hp:28,r:10,speed:55,damage:5,xp:4},security_synth:{hp:50,r:11,speed:45,damage:7,xp:5},ori_hatchling_cluster:{hp:9,r:5,speed:105,damage:3,xp:1},ori_pressure_hunter:{hp:45,r:11,speed:65,damage:12,xp:5},ori_hive_sentinel:{hp:80,r:14,speed:42,damage:10,xp:8},ori_resin_worker:{hp:38,r:10,speed:46,damage:5,xp:4},ori_acid_ambusher:{hp:32,r:10,speed:48,damage:6,xp:4},ori_brine_runner:{hp:29,r:9,speed:55,damage:7,xp:4},ori_slag_bulwark:{hp:105,r:16,speed:32,damage:14,xp:10},ori_coolant_stalker:{hp:32,r:10,speed:62,damage:8,xp:5},ori_chamber_guardian:{hp:83,r:15,speed:42,damage:11,xp:9},ori_ash_guard:{hp:64,r:12,speed:43,damage:10,xp:6},ori_flood_warrior:{hp:72,r:15,speed:47,damage:11,xp:7},ori_drain_skimmer:{hp:27,r:9,speed:72,damage:7,xp:4},ori_thermal_scout:{hp:26,r:9,speed:68,damage:5,xp:4},ori_freight_runner:{hp:35,r:10,speed:91,damage:9,xp:5},ori_duct_stalker:{hp:34,r:9,speed:65,damage:7,xp:5},ori_conduit_lurker:{hp:31,r:9,speed:48,damage:8,xp:5},ori_tunnel_burster:{hp:17,r:7,speed:75,damage:5,xp:3},ori_scaffold_crawler:{hp:37,r:10,speed:62,damage:9,xp:5},ori_rail_climber:{hp:37,r:10,speed:61,damage:9,xp:5},ori_vacuum_stowaway:{hp:44,r:10,speed:52,damage:10,xp:6},elite:{hp:220,r:17,speed:55,damage:16,xp:15}};
 export function addEnemy(s,type,x,y){
   if(!Object.hasOwn(stats,type)||!fits(s.grid,x,y,stats[type].r)||s.enemies.length>=ENEMY_CAP)return null;
   const e={...stats[type],id:s.nextId++,type,x,y,nextHit:0,hatch:0,...(["spitter","security_synth","ori_acid_ambusher"].includes(type)?{windup:0,spitReady:0,aimAngle:0}:{}),
@@ -180,8 +210,19 @@ export function addEnemy(s,type,x,y){
     ...(type==="ori_flood_warrior"?{floodWindup:0,floodReady:0,floodAngle:0}:{}),
     ...(type==="ori_drain_skimmer"?{shoreWindup:0,shoreTicks:0,shoreAngle:0,shoreReady:0}:{}),
     ...(type==="ori_thermal_scout"?{thermalMarkUntil:0,thermalAlertReady:0}:{}),
-    ...(type==="ori_freight_runner"?{freightWindup:0,freightTicks:0,freightAngle:0,freightReady:0}:{})};
+    ...(type==="ori_freight_runner"?{freightWindup:0,freightTicks:0,freightAngle:0,freightReady:0}:{}),
+    ...(type==="ori_duct_stalker"?{ventWindup:0,ventTicks:0,ventAngle:0,ventReady:0}:{}),
+    ...(type==="ori_conduit_lurker"?{foldWindup:0,foldTicks:0,foldAngle:0,foldReady:0}:{}),
+    ...(type==="ori_tunnel_burster"?{tremorWindup:0,tremorTicks:0,tremorAngle:0,tremorReady:0}:{}),
+    ...(type==="ori_scaffold_crawler"?{scaffoldWindup:0,scaffoldTicks:0,scaffoldAngle:0,scaffoldReady:0}:{}),
+    ...(type==="ori_rail_climber"?{railIndex:0,railTarget:0,railWindup:0,railTicks:0,railAngle:0,railReady:0}:{}),
+    ...(type==="ori_vacuum_stowaway"?{hatchWindup:0,hatchTicks:0,hatchAngle:0,hatchReady:0}:{})};
   if(type==="ori_hatchling_cluster")e.groupId=e.id;
+  if(type==="ori_rail_climber"){
+    const proximity=RAIL_TRACKS.map((t,i)=>({i,d:distanceToRail(e,t)})).sort((a,b)=>a.d-b.d);
+    e.railIndex=proximity[0].i;
+    e.railTarget=dist(e,RAIL_TRACKS[e.railIndex].from)<dist(e,RAIL_TRACKS[e.railIndex].to)?0:1;
+  }
   s.enemies.push(e);return e;
 }
 // A cluster is a group of individually collidable juveniles, NOT a single new caste.
@@ -300,6 +341,22 @@ function hurtEnemy(s,e,amount,source=null){
   e.hp-=amount;if(e.hp<=0)kill(s,e);
 }
 function damage(s,amount){if(s.p.invuln>0)return;s.p.hp=Math.max(0,s.p.hp-amount);s.p.invuln=36;if(!s.p.hp){s.state="dead";event(s,"Signal perdu.");}}
+// Anchored leaps always move through the real nav grid and stop at solid geometry.
+function advanceAnchoredRush(s,e,p,countField,angleField,speed){
+  const ox=e.x,oy=e.y,amount=speed/TICK;
+  e[countField]--;
+  move(s.grid,e,Math.cos(e[angleField])*amount,Math.sin(e[angleField])*amount);
+  if(Math.hypot(e.x-ox,e.y-oy)<amount*.3)e[countField]=0;
+  if(dist(e,p)<e.r+p.r+3&&s.tick>=e.nextHit&&clearLine(s.grid,e,p)){
+    damage(s,Math.max(1,e.damage-p.armor));
+    e.nextHit=s.tick+50;e[countField]=0;
+  }
+}
+function anchorPulse(s,e,kind,radius){
+  if(s.effects.length<300)s.effects.push({
+    x:e.x,y:e.y,angle:0,range:radius,half:Math.PI,until:s.tick+12,kind
+  });
+}
 function fireWeapon(s,id,state,evolved,manualReload=false){
   const p=s.p,w=WEAPON_DEFS[id],rank=passiveRank(s,w.passive);
   state.cooldown=Math.max(0,state.cooldown-1);
@@ -364,8 +421,15 @@ export function step(s,input={}){
     const alarm=s.tick<s.alarmUntil;
     const roll=random(s);
     const biomeRoll=seconds>95?random(s):1;
+    const anchorRoll=seconds>110?random(s):1;
     const hasEgg=s.enemies.some(e=>e.type==="egg"&&!e.dead);
-    const type=seconds>165&&biomeRoll<.06?"ori_thermal_scout":
+    const type=seconds>190&&anchorRoll<.03?"ori_vacuum_stowaway":
+      seconds>180&&anchorRoll<.06?"ori_rail_climber":
+      seconds>155&&anchorRoll<.09?"ori_scaffold_crawler":
+      seconds>145&&anchorRoll<.12?"ori_tunnel_burster":
+      seconds>130&&anchorRoll<.15?"ori_conduit_lurker":
+      seconds>110&&anchorRoll<.18?"ori_duct_stalker":
+      seconds>165&&biomeRoll<.06?"ori_thermal_scout":
       seconds>145&&biomeRoll<.12?"ori_freight_runner":
       seconds>135&&biomeRoll<.18?"ori_ash_guard":
       seconds>120&&biomeRoll<.24?"ori_flood_warrior":
@@ -535,6 +599,69 @@ export function step(s,input={}){
         e.freightAngle=Math.atan2(p.y-e.y,p.x-e.x);e.freightWindup=25;e.freightReady=s.tick+170;continue;
       }
     }
+    if(e.type==="ori_duct_stalker"){
+      if(e.ventTicks>0){advanceAnchoredRush(s,e,p,"ventTicks","ventAngle",165);continue;}
+      if(e.ventWindup>0){
+        if(--e.ventWindup===0){anchorPulse(s,e,"vent_debris",24);e.ventTicks=17;}
+        continue;
+      }
+      if(nearAnchors(e,VENT_NODES,38)&&d>60&&d<245&&s.tick>=e.ventReady&&clearLine(s.grid,e,p)){
+        e.ventAngle=Math.atan2(p.y-e.y,p.x-e.x);e.ventWindup=28;e.ventReady=s.tick+175;continue;
+      }
+    }
+    if(e.type==="ori_conduit_lurker"){
+      if(e.foldTicks>0){advanceAnchoredRush(s,e,p,"foldTicks","foldAngle",168);continue;}
+      if(e.foldWindup>0){
+        if(--e.foldWindup===0){anchorPulse(s,e,"vent_unfold",25);e.foldTicks=14;}
+        continue;
+      }
+      if(nearAnchors(e,VENT_NODES,29)&&d>30&&d<140&&s.tick>=e.foldReady&&clearLine(s.grid,e,p)){
+        e.foldAngle=Math.atan2(p.y-e.y,p.x-e.x);e.foldWindup=31;e.foldReady=s.tick+190;continue;
+      }
+    }
+    if(e.type==="ori_tunnel_burster"){
+      if(e.tremorTicks>0){advanceAnchoredRush(s,e,p,"tremorTicks","tremorAngle",188);continue;}
+      if(e.tremorWindup>0){
+        if(--e.tremorWindup===0){anchorPulse(s,e,"tunnel_debris",30);e.tremorTicks=20;}
+        continue;
+      }
+      if(nearAnchors(e,TUNNEL_NODES,34)&&d>55&&d<205&&s.tick>=e.tremorReady&&clearLine(s.grid,e,p)){
+        e.tremorAngle=Math.atan2(p.y-e.y,p.x-e.x);e.tremorWindup=35;e.tremorReady=s.tick+190;continue;
+      }
+    }
+    if(e.type==="ori_scaffold_crawler"){
+      if(e.scaffoldTicks>0){advanceAnchoredRush(s,e,p,"scaffoldTicks","scaffoldAngle",176);continue;}
+      if(e.scaffoldWindup>0){
+        if(--e.scaffoldWindup===0){anchorPulse(s,e,"scaffold_dust",26);e.scaffoldTicks=14;}
+        continue;
+      }
+      if(nearAnchors(e,SCAFFOLD_POSTS,39)&&d>55&&d<200&&s.tick>=e.scaffoldReady&&clearLine(s.grid,e,p)){
+        e.scaffoldAngle=Math.atan2(p.y-e.y,p.x-e.x);e.scaffoldWindup=29;e.scaffoldReady=s.tick+165;continue;
+      }
+    }
+    if(e.type==="ori_rail_climber"){
+      if(e.railTicks>0){advanceAnchoredRush(s,e,p,"railTicks","railAngle",170);continue;}
+      if(e.railWindup>0){
+        if(--e.railWindup===0){anchorPulse(s,e,"rail_drop",28);e.railTicks=15;}
+        continue;
+      }
+      if(distanceToRail(e,RAIL_TRACKS[e.railIndex])<35&&d>45&&d<172&&
+         s.tick>=e.railReady&&clearLine(s.grid,e,p)){
+        e.railAngle=Math.atan2(p.y-e.y,p.x-e.x);e.railWindup=23;e.railReady=s.tick+200;continue;
+      }
+    }
+    if(e.type==="ori_vacuum_stowaway"){
+      if(e.hatchTicks>0){advanceAnchoredRush(s,e,p,"hatchTicks","hatchAngle",180);continue;}
+      if(e.hatchWindup>0){
+        if(--e.hatchWindup===0){anchorPulse(s,e,"hatch_breach",36);e.hatchTicks=20;}
+        continue;
+      }
+      if(dist(e,HULL_HATCH)<45&&dist(p,HULL_HATCH)<225&&d>50&&
+         s.tick<s.alarmUntil&&s.tick>=e.hatchReady&&clearLine(s.grid,e,p)){
+        e.hatchAngle=Math.atan2(p.y-e.y,p.x-e.x);
+        e.hatchWindup=40;e.hatchReady=s.tick+240;continue;
+      }
+    }
     if(e.type==="ori_thermal_scout"&&inHeatZone(p.x,p.y)){
       e.thermalMarkUntil=s.tick+100;
       if(s.tick>=e.thermalAlertReady){event(s,"Éclaireur attiré par les machines chaudes.");e.thermalAlertReady=s.tick+240;}
@@ -567,6 +694,45 @@ export function step(s,input={}){
       if(d<300&&d>65&&clearLine(s.grid,e,p)){if(s.tick>=e.spitReady){e.windup=36;e.aimAngle=Math.atan2(p.y-e.y,p.x-e.x);}continue;}
     }
     let dest=p;
+    // Six anchored roles use actual traversable locations and never teleport.
+    if(e.type==="ori_duct_stalker"&&d>75){
+      if(nearAnchors(e,VENT_NODES,30)&&d>250)dest=e;
+      else if(!nearAnchors(e,VENT_NODES,30)){
+        const node=nearestOpenAnchor(s,e,VENT_NODES);
+        if(node)dest=node;
+      }
+    }
+    if(e.type==="ori_conduit_lurker"&&d>50){
+      if(nearAnchors(e,VENT_NODES,25)){if(d>145)dest=e;}
+      else{
+        const node=nearestOpenAnchor(s,e,VENT_NODES);
+        if(node)dest=node;
+      }
+    }
+    if(e.type==="ori_tunnel_burster"&&d>75){
+      if(nearAnchors(e,TUNNEL_NODES,30)&&d>205)dest=e;
+      else if(!nearAnchors(e,TUNNEL_NODES,30)){
+        const node=nearestOpenAnchor(s,e,TUNNEL_NODES);
+        if(node)dest=node;
+      }
+    }
+    if(e.type==="ori_scaffold_crawler"&&d>70){
+      if(nearAnchors(e,SCAFFOLD_POSTS,32)&&d>200)dest=e;
+      else if(!nearAnchors(e,SCAFFOLD_POSTS,32)){
+        const node=nearestOpenAnchor(s,e,SCAFFOLD_POSTS);
+        if(node)dest=node;
+      }
+    }
+    if(e.type==="ori_rail_climber"){
+      const track=RAIL_TRACKS[e.railIndex];
+      let target=e.railTarget===0?track.from:track.to;
+      if(dist(e,target)<18){e.railTarget=1-e.railTarget;target=e.railTarget===0?track.from:track.to;}
+      if(pathClear(s.grid,e,target,e.r))dest=target;
+    }
+    if(e.type==="ori_vacuum_stowaway"&&d>85){
+      if(dist(e,HULL_HATCH)<33&&s.tick>=s.alarmUntil)dest=e;
+      else if(dist(e,HULL_HATCH)>=33&&pathClear(s.grid,e,HULL_HATCH,e.r))dest=HULL_HATCH;
+    }
     // Avoid fabricated thermal sensors: the scout responds to known plant heat zones.
     if(e.type==="ori_thermal_scout"&&e.thermalMarkUntil<=s.tick&&d>180){
       const sites=HEAT_ZONES.map(centerArea).filter(z=>pathClear(s.grid,e,z,e.r));

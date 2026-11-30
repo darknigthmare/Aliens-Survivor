@@ -1,9 +1,9 @@
 # Prototype technique P0 — original outpost
 Lancer depuis la racine du dépôt avec `python3 -m http.server 8000`, puis ouvrir http://localhost:8000/prototype/. Sans dépendance ni réseau externe. Tests : `node --test prototype/core.test.mjs`.
 
-## État actuel (v0.87, 30 novembre 2026)
+## État actuel (v0.88, 30 novembre 2026)
 
-Le prototype reste un banc d'essai **top-down debug sans sprites 1:1**, mais inclut désormais 12 équipements de test, deux contrats, sas, six salles connectées, élites intermédiaires, sauvegardes locales et **14 rôles ennemis KESTREL originaux partiellement implémentés sur 20 rôles définis**. Les deux zones inondées, deux banques de vapeur, deux secteurs chauds et deux empilements de fret collidables alimentent des comportements réellement distincts. La migration `layoutRevision: 2` préserve les anciennes sauvegardes v5 pour les acteurs couverts par de nouveaux conteneurs. Voir [chapitre 117](../docs/bible/117_KESTREL_INDUSTRIAL_ECOSYSTEM.md) et [registre de couverture](../data/prototype-kestrel-coverage.v87.json). Aucun PNG de nouvelle caste n'est certifié.
+Le prototype reste un banc d'essai **top-down debug sans sprites 1:1**, mais inclut désormais 12 équipements de test, deux contrats, sas, six salles connectées, élites intermédiaires, sauvegardes locales et **20 rôles ennemis KESTREL originaux dotés chacun d’au moins un comportement de prototype sur 20 rôles définis**. Les deux zones inondées, deux banques de vapeur, deux secteurs chauds et deux empilements de fret collidables alimentent des comportements réellement distincts. La migration `layoutRevision: 2` préserve les anciennes sauvegardes v5 pour les acteurs couverts par de nouveaux conteneurs. Voir [chapitre 118](../docs/bible/118_KESTREL_ALL_ORIGINAL_ROLES_PROTOTYPED.md) et [registre de couverture v0.88](../data/prototype-kestrel-coverage.v88.json). Les 3 entrées de conduit, 3 sorties de tunnel, 3 échafaudages, 2 rails et la trappe de maintenance restent des décors de debug — le gameplay de production et les sprites ne sont pas certifiés. Aucun PNG de nouvelle caste n'est certifié.
 
 ## Banc d'essai initial (historique : avant les améliorations ci-dessous)
 
