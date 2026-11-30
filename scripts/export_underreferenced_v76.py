@@ -88,7 +88,7 @@ def audit() -> tuple[dict, list[dict]]:
 
     by_id = {r["id"]: r for r in RESEARCH["records"]}
     amended = [r for r in RESEARCH["records"] if r.get("sourceAdditionV76")]
-    assert len(amended) == 34, len(amended)
+    assert len(amended) == 33, len(amended)
     assert all(r["visualApprovalV76"] is False and
                r["productionReadyV76"] is False for r in amended)
     assert len([r for r in RESEARCH["records"]
