@@ -1,6 +1,6 @@
 # ALIENS: SURVIVOR
 
-**BIBLE DE JEU — documentation v0.76 (30 novembre 2026), prototype technique v0.65**
+**BIBLE DE JEU — documentation v0.77 (30 novembre 2026), prototype technique v0.65**
 
 Fan-project non officiel : un **survivor-like de survie horrifique dans l'univers Alien**, avec la boucle de progression et les hordes de Vampire Survivors, mais une direction artistique 2D cinématographique fidèle aux références, et une identité de gameplay propre (détecteur de mouvements, acide, munitions, escouade, extraction et reines).
 
@@ -166,3 +166,7 @@ Tous les éléments de contenu de la bible sont **PLANIFIÉS**, sauf preuve expl
 ## v0.76 — Castes et armes encore sous-documentées
 
 [Chapitre 106](docs/bible/106_UNDERREFERENCED_CASTES_ARMS.md), [registre de 65 dossiers](data/franchise/references/underreferenced-castes-arms-v76.json) et [export/contrôle automatisé](scripts/export_underreferenced_v76.py) : **9 bioformes/variantes et 56 objets d’arsenal ou d’équipement étudiés**, sur **14 pages sources contextualisées**. Périmètres séparés : Kenner/NECA, AVP2 retail/Primal Hunt, AVP 2010, Alien: Isolation, Fireteam Elite 2021/Pathogen. Les **129 recherches d’armes** existantes restent traçables : **33 lignes enrichies/corrigées**, **32 références documentaires actives supplémentaires**, **3 armes Predator AVP2 précédemment attribuées aux Marines réparées** et **94 fiches encore à source unique**. Les illustrations du manuel 2010 (pages PDF index 9 et 15) ne certifient pas les modèles en jeu. La CI exporte les obligations d'assets 2D atomiques et refuse tout statut 1:1 présumé. **Aucun sprite final certifié ni média tiers redistribué.**
+
+## v0.77 — Audit des castes, variantes et armes par gameplay
+
+[Chapitre 107](docs/bible/107_GAMEPLAY_GAPS_CASTES_WEAPONS.md), [277 fiches détaillées](data/franchise/references/gameplay-gap-frames-v77.json), [matrice des 17 jeux de la base](data/franchise/gameplay-coverage-v77.json) et [validateur de sources/éditions](scripts/validate_gameplay_gap_v77.py) : **277 tâches de recherche/production sur 19 familles de jeux**, **58 pistes** et **105 repères de vidéos**. Les **17 jeux du catalogue v0.68** possèdent désormais au moins une piste de vidéo ; **12 autres familles de ports/régions/mobiles** sont dans la file d'examen. Les sous-formes Cystic Warrior, Carrier/Ravager, palettes de boss, attaques des Xénomorphes MP et armes/FX des titres classiques sont séparées en **états/évolutions/projectiles**, sans être transformées par défaut en castes inédites. Les versions *Primal Hunt* 2002, *Rogue Incursion* VR 2024 / Evolved 2025, *Evolution* iOS 2013/2015 et *Fireteam Elite* 2021/2026 sont dissociées. La mise à jour officielle de *Fireteam Elite 2* (24 novembre 2026) nomme cinq armes à comparer au gameplay. Les timestamps viennent des auteurs de vidéos, **pas** d'un visionnage vérifié image par image. **0 vidéo entière auditée, 0 sprite certifié, 0 licence acquise**. La CI exporte les ordres d'enquête JSON/CSV.
