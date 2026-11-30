@@ -25,6 +25,23 @@ export const MISSION_DEFS=Object.freeze({
 export const PASSIVE_IDS=Object.freeze([...new Set([...Object.values(WEAPON_DEFS).map(w=>w.passive),"passive_armor"])]);
 export const PASSIVE_LABELS=Object.freeze({...Object.fromEntries(Object.values(WEAPON_DEFS).map(w=>[w.passive,w.passiveLabel])),passive_armor:"Blindage"});
 export const ROOMS = [[2,13,18,17],[24,5,16,12],[24,23,11,10],[40,22,10,9],[53,11,8,18],[24,36,17,5]];
+// Static industrial ecology; game-original layout metadata, not imported film set geometry.
+export const FLOODED_ZONES = Object.freeze([
+  Object.freeze({id:"runoff_hangar",x:9,y:23,w:9,h:4}),
+  Object.freeze({id:"pump_gallery",x:25,y:26,w:9,h:5})
+]);
+export const COOLANT_BANKS = Object.freeze([
+  Object.freeze({id:"compressor_hangar",x:13,y:18,w:6,h:6}),
+  Object.freeze({id:"coolant_operations",x:30,y:7,w:7,h:6})
+]);
+const insideArea=(a,x,y)=>x>=a.x*TILE&&y>=a.y*TILE&&x<(a.x+a.w)*TILE&&y<(a.y+a.h)*TILE;
+export const inFloodZone=(x,y)=>FLOODED_ZONES.some(z=>insideArea(z,x,y));
+export const inCoolantBank=(x,y)=>COOLANT_BANKS.some(z=>insideArea(z,x,y));
+const centerArea=a=>({x:(a.x+a.w/2)*TILE,y:(a.y+a.h/2)*TILE});
+export function isEnemyConcealed(s,e,observer=s.p){
+  return e.type==="ori_coolant_stalker"&&inCoolantBank(e.x,e.y)&&
+    dist(e,observer)>90&&s.tick>=s.radarUntil;
+}
 export function layout(){
   const grid = new Uint8Array(COLS*ROWS);
   const carve = (x,y,w,h)=>{for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)grid[j*COLS+i]=1;};
@@ -131,13 +148,16 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
   const s={grid,p,seed:seed>>>0,rng:(seed>>>0)||1,tick:0,nextId:1,enemies:[],bullets:[],drops:[],acid:[],state:"run",paused:false,offers:[],kills:0,bossSpawned:false,bossDefeated:false,exit:center(57,20),nextSpawn:60,events:[],shot:0,sentries:[],deployReady:0,chests:[],evolved:false,terminal:{...center(31,10),activated:false},doors:Object.fromEntries(DOOR_DEFS.map(d=>[d.id,true])),weaponId,specialization:0,enemyShots:[],effects:[],supportWeapons:[],extraPassives:{},zones:[],mines:[],strikes:[],radarUntil:0,radarRange:0,eliteMilestones:[],missionId,cacheTerminals:CACHE_DEFS.map(c=>({...c,claimed:false})),alarmUntil:0};
   rebuildNav(s);return s;
 }
-const stats={warrior:{hp:34,r:10,speed:70,damage:8,xp:3},hugger:{hp:10,r:6,speed:118,damage:4,xp:2},egg:{hp:18,r:12,speed:0,damage:0,xp:2},spitter:{hp:28,r:10,speed:55,damage:5,xp:4},security_synth:{hp:50,r:11,speed:45,damage:7,xp:5},ori_hatchling_cluster:{hp:9,r:5,speed:105,damage:3,xp:1},ori_pressure_hunter:{hp:45,r:11,speed:65,damage:12,xp:5},ori_hive_sentinel:{hp:80,r:14,speed:42,damage:10,xp:8},ori_resin_worker:{hp:38,r:10,speed:46,damage:5,xp:4},ori_acid_ambusher:{hp:32,r:10,speed:48,damage:6,xp:4},elite:{hp:220,r:17,speed:55,damage:16,xp:15}};
+const stats={warrior:{hp:34,r:10,speed:70,damage:8,xp:3},hugger:{hp:10,r:6,speed:118,damage:4,xp:2},egg:{hp:18,r:12,speed:0,damage:0,xp:2},spitter:{hp:28,r:10,speed:55,damage:5,xp:4},security_synth:{hp:50,r:11,speed:45,damage:7,xp:5},ori_hatchling_cluster:{hp:9,r:5,speed:105,damage:3,xp:1},ori_pressure_hunter:{hp:45,r:11,speed:65,damage:12,xp:5},ori_hive_sentinel:{hp:80,r:14,speed:42,damage:10,xp:8},ori_resin_worker:{hp:38,r:10,speed:46,damage:5,xp:4},ori_acid_ambusher:{hp:32,r:10,speed:48,damage:6,xp:4},ori_brine_runner:{hp:29,r:9,speed:55,damage:7,xp:4},ori_slag_bulwark:{hp:105,r:16,speed:32,damage:14,xp:10},ori_coolant_stalker:{hp:32,r:10,speed:62,damage:8,xp:5},ori_chamber_guardian:{hp:83,r:15,speed:42,damage:11,xp:9},elite:{hp:220,r:17,speed:55,damage:16,xp:15}};
 export function addEnemy(s,type,x,y){
   if(!Object.hasOwn(stats,type)||!fits(s.grid,x,y,stats[type].r)||s.enemies.length>=ENEMY_CAP)return null;
   const e={...stats[type],id:s.nextId++,type,x,y,nextHit:0,hatch:0,...(["spitter","security_synth","ori_acid_ambusher"].includes(type)?{windup:0,spitReady:0,aimAngle:0}:{}),
     ...(type==="ori_pressure_hunter"?{chargeWindup:0,chargeTicks:0,chargeAngle:0,chargeReady:0,staggerUntil:0}:{}),
     ...(type==="ori_hatchling_cluster"?{groupId:0}:{}),
-    ...(type==="ori_resin_worker"?{resinWindup:0,resinReady:0}:{})};
+    ...(type==="ori_resin_worker"?{resinWindup:0,resinReady:0}:{}),
+    ...(type==="ori_slag_bulwark"?{facingAngle:0,guardBrokenUntil:0,debrisWindup:0,debrisReady:0,debrisAngle:0}:{}),
+    ...(type==="ori_coolant_stalker"?{ambushWindup:0,ambushTicks:0,ambushAngle:0,ambushReady:0}:{}),
+    ...(type==="ori_chamber_guardian"?{tailWindup:0,tailReady:0,tailAngle:0}:{})};
   if(type==="ori_hatchling_cluster")e.groupId=e.id;
   s.enemies.push(e);return e;
 }
@@ -238,12 +258,21 @@ function kill(s,e){
   if(e.type==="elite"){if(e.finalElite!==false)s.bossDefeated=true;s.chests.push({x:e.x,y:e.y});event(s,e.finalElite===false?"Élite intermédiaire neutralisé. Coffre disponible.":"Élite final neutralisé. Coffre disponible.");}
 }
 // The acid-gland reaction is triggered by DAMAGE DURING WINDUP, never by mere proximity.
-function hurtEnemy(s,e,amount){
+function hurtEnemy(s,e,amount,source=null){
   if(e.dead||amount<=0)return;
   if(e.type==="ori_acid_ambusher"&&e.windup>0){
     e.windup=0;e.spitReady=s.tick+120;
     if(s.acid.length<12000)s.acid.push({x:e.x,y:e.y,r:30,until:s.tick+150});
     event(s,"Glande acide perforée.");
+  }
+  if(e.type==="ori_slag_bulwark"&&source){
+    const from=Math.atan2(source.y-e.y,source.x-e.x);
+    const delta=Math.atan2(Math.sin(from-e.facingAngle),Math.cos(from-e.facingAngle));
+    if(Math.abs(delta)<1.15&&s.tick>=e.guardBrokenUntil){
+      amount=Math.max(1,Math.ceil(amount*.4));
+    }else if(Math.abs(delta)>1.9){
+      e.guardBrokenUntil=s.tick+90;
+    }
   }
   e.hp-=amount;if(e.hp<=0)kill(s,e);
 }
@@ -281,7 +310,7 @@ function fireWeapon(s,id,state,evolved,manualReload=false){
     }else if(id==="weapon_m240"){
       const half=evolved?.75:.45;
       s.effects.push({x:p.x,y:p.y,angle:a,range,half,until:s.tick+12});
-      for(const e of s.enemies){const delta=Math.atan2(Math.sin(Math.atan2(e.y-p.y,e.x-p.x)-a),Math.cos(Math.atan2(e.y-p.y,e.x-p.x)-a));if(!e.dead&&dist(p,e)<=range&&Math.abs(delta)<=half&&clearLine(s.grid,p,e)){hurtEnemy(s,e,power);}}
+      for(const e of s.enemies){const delta=Math.atan2(Math.sin(Math.atan2(e.y-p.y,e.x-p.x)-a),Math.cos(Math.atan2(e.y-p.y,e.x-p.x)-a));if(!e.dead&&dist(p,e)<=range&&Math.abs(delta)<=half&&clearLine(s.grid,p,e)){hurtEnemy(s,e,power,p);}}
     }else if(id==="weapon_grenades"){
       const d=dist(p,target),speed=240;
       s.bullets.push({x:p.x,y:p.y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,damage:power,life:Math.max(1,Math.ceil(d/(speed/TICK))),kind:"grenade",blast:42+rank*3+(evolved?20:0)});
@@ -297,7 +326,7 @@ function fireWeapon(s,id,state,evolved,manualReload=false){
 }
 function explode(s,b){
   s.effects.push({x:b.x,y:b.y,angle:0,range:b.blast,half:Math.PI,until:s.tick+12});
-  for(const e of s.enemies)if(!e.dead&&dist(b,e)<=b.blast+e.r&&clearLine(s.grid,b,e)){hurtEnemy(s,e,b.damage);}
+  for(const e of s.enemies)if(!e.dead&&dist(b,e)<=b.blast+e.r&&clearLine(s.grid,b,e)){hurtEnemy(s,e,b.damage,b);}
 }
 export function step(s,input={}){
   if(s.state!=="run"||s.paused)return;
@@ -333,13 +362,13 @@ export function step(s,input={}){
   for(const b of s.bullets){if(b.life<=0)continue;const px=b.x,py=b.y;b.x+=b.vx/TICK;b.y+=b.vy/TICK;b.life--;
     if(b.kind==="grenade"){if(!floor(s.grid,b.x,b.y)){b.x=px;b.y=py;b.life=0;}if(s.enemies.some(e=>!e.dead&&dist(b,e)<e.r+3))b.life=0;if(b.life<=0)explode(s,b);continue;}
     if(!floor(s.grid,b.x,b.y)){b.life=0;continue;}
-    for(const e of s.enemies)if(!e.dead&&dist(b,e)<e.r+3&&!(b.hitIds||[]).includes(e.id)){hurtEnemy(s,e,b.damage);if(b.pierce>0){b.pierce--;b.hitIds.push(e.id);}else b.life=0;break;}
+    for(const e of s.enemies)if(!e.dead&&dist(b,e)<e.r+3&&!(b.hitIds||[]).includes(e.id)){hurtEnemy(s,e,b.damage,{x:e.x-b.vx,y:e.y-b.vy});if(b.pierce>0){b.pierce--;b.hitIds.push(e.id);}else b.life=0;break;}
   }
   s.bullets=s.bullets.filter(b=>b.life>0);
   s.mines=s.mines.filter(m=>{if(s.tick>=m.until)return false;if(s.tick>=m.armAt&&s.enemies.some(e=>!e.dead&&dist(m,e)<35+e.r&&clearLine(s.grid,m,e))){if(floor(s.grid,m.x,m.y))explode(s,m);return false;}return true;});
   s.strikes=s.strikes.filter(m=>{if(s.tick<m.at)return true;if(floor(s.grid,m.x,m.y))explode(s,m);return false;});
   s.zones=s.zones.filter(z=>z.until>s.tick);
-  for(const z of s.zones)if(s.tick>=z.nextTick){z.nextTick=s.tick+30;for(const e of s.enemies)if(!e.dead&&dist(z,e)<=z.r+e.r&&clearLine(s.grid,z,e)){hurtEnemy(s,e,z.damage);}}
+  for(const z of s.zones)if(s.tick>=z.nextTick){z.nextTick=s.tick+30;for(const e of s.enemies)if(!e.dead&&dist(z,e)<=z.r+e.r&&clearLine(s.grid,z,e)){hurtEnemy(s,e,z.damage,z);}}
   for(const e of [...s.enemies]){
     if(e.dead)continue;
     const d=dist(e,p);
