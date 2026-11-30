@@ -1,7 +1,7 @@
 // Versioned local save. Never stores API credentials or external assets.
-import {create,restoreGrid,fits,floor,DOOR_DEFS,WEAPON_DEFS,ENEMY_CAP,SLOT_CAP,PASSIVE_IDS,passiveSlots,ELITE_TIMES,TICK,MISSION_DEFS,CACHE_DEFS} from "./core.mjs";
+import {create,restoreGrid,fits,floor,DOOR_DEFS,WEAPON_DEFS,ENEMY_CAP,SLOT_CAP,PASSIVE_IDS,passiveSlots,ELITE_TIMES,TICK,TILE,MISSION_DEFS,CACHE_DEFS,FREIGHT_STACKS,rebuildNav} from "./core.mjs";
 export const SAVE_KEY="aliens-survivor-prototype-v1";
-const VERSION=5,MAX_CHARS=2000000;
+const VERSION=5,LAYOUT_REVISION=2,MAX_CHARS=2000000;
 const omitted=new Set(["grid","nav","navLarge","navOrigin"]);
 function plain(s){return Object.fromEntries(Object.entries(s).filter(([k])=>!omitted.has(k)));}
 const record=v=>v!==null&&typeof v==="object"&&!Array.isArray(v);
@@ -9,15 +9,38 @@ const finite=v=>typeof v==="number"&&Number.isFinite(v);
 const integer=v=>Number.isSafeInteger(v)&&v>=0;
 function require(ok,message){if(!ok)throw new Error("Sauvegarde invalide : "+message);}
 function point(v){return record(v)&&finite(v.x)&&finite(v.y);}
+// Legacy saves can contain actors inside the two new cargo-blocker footprints.
+const overlapsFreight=(e,r)=>FREIGHT_STACKS.some(z=>
+  e.x+r>z.x*TILE&&e.x-r<(z.x+z.w)*TILE&&
+  e.y+r>z.y*TILE&&e.y-r<(z.y+z.h)*TILE);
+function migrateLegacyCargo(s,e,r){
+  if(!point(e)||!finite(r)||r<=0||fits(s.grid,e.x,e.y,r)||!overlapsFreight(e,r))return false;
+  const cx=Math.floor(e.x/TILE),cy=Math.floor(e.y/TILE);
+  let nearest=null,best=Infinity;
+  for(let ring=0;ring<=7;ring++){
+    for(let dx=-ring;dx<=ring;dx++)for(let dy=-ring;dy<=ring;dy++){
+      if(Math.max(Math.abs(dx),Math.abs(dy))!==ring)continue;
+      const x=(cx+dx+.5)*TILE,y=(cy+dy+.5)*TILE;
+      if(!fits(s.grid,x,y,r))continue;
+      const score=Math.hypot(x-e.x,y-e.y);
+      if(score<best){nearest={x,y};best=score;}
+    }
+    if(nearest)break;
+  }
+  require(Boolean(nearest),"nouveau conteneur sans position de reprise");
+  Object.assign(e,nearest);return true;
+}
 function validateTree(v,depth=0){require(depth<10,"profondeur");if(typeof v==="number")require(finite(v),"nombre");else if(Array.isArray(v)){require(v.length<=12000,"tableau trop grand");for(const x of v)validateTree(x,depth+1);}else if(record(v)){for(const [k,x] of Object.entries(v)){require(!["__proto__","constructor","prototype"].includes(k),"clé interdite");validateTree(x,depth+1);}}else require(v===null||typeof v==="boolean"||typeof v==="string","type");}
 export function serializeRun(s){
-  return JSON.stringify({schemaVersion:VERSION,run:plain(s)});
+  return JSON.stringify({schemaVersion:VERSION,layoutRevision:LAYOUT_REVISION,run:plain(s)});
 }
 export function restoreRun(raw){
   require(typeof raw==="string"&&raw.length<=MAX_CHARS,"taille");
   let doc;try{doc=JSON.parse(raw);}catch{throw new Error("Sauvegarde illisible.");}
   require(record(doc)&&[1,2,3,4,VERSION].includes(doc.schemaVersion)&&record(doc.run),"version");
   validateTree(doc);
+  const oldLayout=!Object.hasOwn(doc,"layoutRevision");
+  require(oldLayout||doc.layoutRevision===LAYOUT_REVISION,"version du plan");
   const d=doc.run;
   if(doc.schemaVersion===1){for(const k of ["weaponId","specialization","enemyShots","effects"])require(!Object.hasOwn(d,k),"version 1");Object.assign(d,{weaponId:"weapon_m41a",specialization:0,enemyShots:[],effects:[]});}
   if(doc.schemaVersion<3){for(const k of ["supportWeapons","extraPassives","zones"])require(!Object.hasOwn(d,k),"ancienne version");Object.assign(d,{supportWeapons:[],extraPassives:{},zones:[]});}
@@ -51,6 +74,12 @@ export function restoreRun(raw){
   const equipped=new Set([d.weaponId]);for(const w of d.supportWeapons){require(record(w)&&Object.hasOwn(WEAPON_DEFS,w.weaponId)&&!equipped.has(w.weaponId),"arme secondaire");equipped.add(w.weaponId);require(w.mag===WEAPON_DEFS[w.weaponId].mag&&integer(w.ammo)&&w.ammo<=w.mag&&integer(w.rank)&&w.rank>=1&&w.rank<=8&&integer(w.reload)&&integer(w.cooldown)&&finite(w.angle)&&typeof w.evolved==="boolean","stats arme secondaire");}
   const s={...base,...d};require(passiveSlots(s)<=SLOT_CAP,"limite passifs");
   restoreGrid(s);
+  if(oldLayout){
+    let moved=migrateLegacyCargo(s,p,p.r);
+    for(const e of d.enemies)if(point(e)&&finite(e.r))migrateLegacyCargo(s,e,e.r);
+    for(const t of d.sentries)if(point(t))migrateLegacyCargo(s,t,12);
+    if(moved)rebuildNav(s);
+  }
   require(fits(s.grid,p.x,p.y,p.r),"position joueur");
   const enemyIds=new Set();
   for(const e of d.enemies){require(point(e)&&["warrior","hugger","egg","elite","spitter","security_synth","ori_hatchling_cluster","ori_pressure_hunter","ori_hive_sentinel","ori_resin_worker","ori_acid_ambusher","ori_brine_runner","ori_slag_bulwark","ori_coolant_stalker","ori_chamber_guardian","ori_ash_guard","ori_flood_warrior","ori_drain_skimmer","ori_thermal_scout","ori_freight_runner"].includes(e.type)&&integer(e.id)&&e.id>0&&e.id<d.nextId&&!enemyIds.has(e.id)&&["hp","r","speed","damage","xp","nextHit","hatch"].every(k=>finite(e[k]))&&e.hp>0&&e.r>0&&e.r<=17&&e.speed>=0&&fits(s.grid,e.x,e.y,e.r),"ennemi");if(["spitter","security_synth","ori_acid_ambusher"].includes(e.type))require(integer(e.windup)&&e.windup<=(e.type==="ori_acid_ambusher"?42:36)&&integer(e.spitReady)&&finite(e.aimAngle),"attaque à distance");if(e.type==="ori_pressure_hunter")require(integer(e.chargeWindup)&&e.chargeWindup<=30&&integer(e.chargeTicks)&&e.chargeTicks<=28&&finite(e.chargeAngle)&&integer(e.chargeReady)&&integer(e.staggerUntil),"charge KESTREL");
