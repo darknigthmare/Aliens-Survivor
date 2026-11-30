@@ -10,7 +10,7 @@ Date : **30 novembre 2026**. Cette passe reprend les chapitres [96 (films)](96_F
 
 **3. Armes proposées** : [weapon-research](../../data/franchise/references/weapon-research.json) compte 129 fiches, **11 enrichies** avec 9 nouveaux liens externes distincts des liens existants. **120 restent avec une seule source externe**. Les autres sont mieux documentées mais ne possèdent pas encore de vues approuvées.
 
-**4. Armes du prototype** : les [12 profils de jeu](../../data/weapons.json) n'ont pas de sources image propres dans ce fichier et demeurent des **spécifications de gameplay**, non des sprites livrés. Les armes originales du projet sont à étiqueter comme `original_gameplay`, sans leur attribuer artificiellement un film ou un studio.
+**4. Armes du prototype** : les [12 profils de jeu](../../data/weapons.json) ont été audités : **9 profils possèdent maintenant des liens documentaires vers leur film ou vers une mécanique de jeu comparable**, explicitement séparés des évolutions créées pour *Survivor*. **3 restent sans lien : le pistolet générique (modèle non choisi), l'EMP tactique original et le neutralisateur d'acide original**. Aucun des 12 n'a de sprite certifié. Les armes originales restent `original_gameplay`, sans attribution frauduleuse à un studio.
 
 **5. Dossiers ciblés** : le [registre d'action v0.75](../../data/franchise/references/caste-weapon-actionability-v75.json) recense **55 dossiers**, dont **30 créatures/formes** et **25 armes/équipements**, avec **36 pages externes ou de provenance locale**. Chaque dossier spécifie la version, les vues nécessaires, les appendices mobiles, les projectiles et le niveau de preuve. **Zéro angle homologué / zéro sprite final / zéro droit acquis.**
 
@@ -27,7 +27,7 @@ La CI produit une **file globale JSON et CSV** pour choisir l'ordre de productio
 
 ## Résultats réels de la première exécution GitHub Actions
 
-L'audit transversal a **réussi** et confirme exactement **1 328 lignes**, dont **1 025 appartenant aux catégories focus** (ennemis, castes, armes, skins, armes du prototype et éléments associés) :
+La **première exécution CI** a réussi et confirme exactement **1 328 lignes**, dont **1 025 appartenant aux catégories focus** (ennemis, castes, armes, skins, armes du prototype et éléments associés) :
 
 | Statut | Nombre de lignes documentaires | Signification |
 |---|---:|---|
@@ -38,7 +38,13 @@ L'audit transversal a **réussi** et confirme exactement **1 328 lignes**, dont 
 
 Ventilation brute : **20 sans lien externe**, **282 à une seule page externe**, **258 à plusieurs pages issues d'un même domaine**, **768 à plusieurs domaines**. Toutes les lignes relues disposent actuellement de **0 vue explicitement approuvée** selon les champs de leurs registres.
 
-Les huit armes du projet **sans lien externe** sont : `Compound Bow`, `Sonic Harpoon`, `Neuro-Link Disruptor`, `Ripper Acid Projector`, `Reef Caster`, `Foundry Nailgun`, `Cryo Lance` et `Pathogen Containment Projector`. Les conserver comme **créations originales**, pas armes officielles présumées. Les 12 armes de prototype sont des *spécifications de gameplay* non rattachées à des preuves visuelles dans leur fichier, même quand une version filmique est documentée ailleurs.
+Les huit armes du projet **sans lien externe (toujours en P0)** sont : `Compound Bow`, `Sonic Harpoon`, `Neuro-Link Disruptor`, `Ripper Acid Projector`, `Reef Caster`, `Foundry Nailgun`, `Cryo Lance` et `Pathogen Containment Projector`. Les conserver comme **créations originales**, pas armes officielles présumées. Les 12 armes du prototype demeurent des *spécifications de gameplay* sans vues visuelles certifiées ; neuf ont ensuite reçu des **pistes documentaires correctement attribuées**, sans devenir des assets prêts à la production.
+
+### Deuxième passe : neuf armes du prototype reliées aux œuvres sources
+
+Après le premier audit qui a révélé **20 P0**, les fiches `weapon_m41a`, `weapon_m56`, `weapon_m240`, `weapon_sentry`, `weapon_grenades`, `weapon_motion_tracker`, `weapon_flare`, `weapon_mines` et `weapon_apc_support` disposent désormais de liens commentés, en distinguant référence cinématographique et **adaptation de gameplay**. Les pages de jeux utilisées pour les grenades de proximité ou les fusées éclairantes sont des **inspirations comparatives**, pas un modèle approuvé d'Aliens 1986.
+
+La nouvelle répartition attendue de l'audit est de **11 P0**, **548 P1** et **769 P2**, sous réserve de la nouvelle validation CI. Les P0 restants sont les huit armes originales Tantalus et les trois profils `weapon_pistol` (modèle non sélectionné), `weapon_em_pulse` et `weapon_acid_neutralizer`.
 
 Ce rapport est émis automatiquement par `scripts/audit_castes_weapons_v75.py`, avec les lignes individuelles exportées en JSON et CSV dans les artefacts de la CI.
 

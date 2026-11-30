@@ -19,6 +19,16 @@ assert all(not r.get("visualApprovalV75",True) for r in ars["records"])
 assert all(not r.get("visualApprovalV75",True) for r in res["records"] if r.get("sourceEnrichmentVersion")=="v0.75")
 assert len([r for r in ars["records"] if r.get("sourceEnrichmentVersion")=="v0.75"])==32
 assert len([r for r in res["records"] if r.get("sourceEnrichmentVersion")=="v0.75"])==11
+prototype=weapons["weapons"]
+assert len([r for r in prototype if r.get("refs")])==9
+assert {r["id"] for r in prototype if not r.get("refs")}=={
+    "weapon_pistol","weapon_em_pulse","weapon_acid_neutralizer"}
+assert all(not r.get("productionReady",True) and r["visual_reference_status"]=="unverified"
+           and r.get("evidenceStatusV75") for r in prototype)
+for r in prototype:
+    for ref in r.get("refs",[]):
+        assert ref["url"].startswith("https://") and ref["views"]==[]
+        assert ref["rights"]=="not_cleared" and ref["productionAllowed"] is False
 conflict={r["id"] for r in ars["records"] if r.get("identityConflictV75")}
 assert conflict=={
 "weapon-016-heavy-pulse-rifle","weapon-020-es-4-electroshock-pistol",

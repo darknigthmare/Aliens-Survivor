@@ -159,3 +159,6 @@ Tous les éléments de contenu de la bible sont **PLANIFIÉS**, sauf preuve expl
 ## v0.75 — Références et manques de toutes les castes et armes
 
 [Chapitre 105](docs/bible/105_CASTES_ARMES_COVERAGE.md), [55 fiches prioritaires](data/franchise/references/caste-weapon-actionability-v75.json) et [audit dynamique des 12 registres](scripts/audit_castes_weapons_v75.py) : **8 bioformes historiquement sans source enrichies**, **52 liens additionnels sur 26 bioformes**, **32 fiches d’arsenal** et **11 fiches d’armes proposées** renforcées, 36 pages de preuves/provenances ciblées. 4 identités d'armes ambiguës isolées, 12 modèles spécifiques de Dark Descent ajoutés à la recherche, figurines NECA séparées des modèles de films/jeux. La CI produit les **1 328 lignes d'audit non dédupliquées entre registres** en JSON/CSV avec priorités. Aucun sprite final 1:1, aucun droit de redistribution garanti.
+
+
+**Complément v0.75 :** 9 des 12 armes de prototype ont reçu des références documentaires vers l'objet de film ou une inspiration de jeu ; les trois autres restent explicitement non identifiées ou originales. Les vues/animations 1:1 restent non certifiées. Les résultats P0/P1/P2 sont recalculés automatiquement par CI.
