@@ -51,6 +51,20 @@ def validate():
     checks=data["checks"]
     assert (checks["priorCandidates"],checks["coveredInV81"],checks["newComplementLeads"],checks["allCandidatesIndexedAfterV82"])==(37,16,21,37)
     assert all(checks[z]==0 for z in ("newCanonicalCasteClaims","newFinalSprites","checkedFrameCount","approvedModelViews","rightsCleared"))
-    return {"ok":True,"version":"v0.82","prior":37,"v81":16,"v82":21,"effectBundles":6,"certifiedSprites":0,"blob":blob}
+    import sys, subprocess
+    proc=subprocess.run([sys.executable,str(ROOT/"scripts/build_production_workorders.py")],
+                        capture_output=True,text=True,check=True)
+    work=json.loads(proc.stdout)
+    extra=[x for x in work["workorders"] if x["origin"]=="media_v82_research_only_not_playable"]
+    older=[x for x in work["workorders"] if x["origin"]=="media_reference_only_not_playable_roster"]
+    assert work["artEntityCount"]==125 and work["mediaResearchEntityCount"]==18
+    assert work["mediaV82ResearchEntityCount"]==21 and work["mediaV82EffectsCount"]==6
+    assert len(extra)==216 and len(older)==144
+    assert len({x["taskId"] for x in extra})==216
+    assert len({x["entityId"] for x in extra})==27
+    assert all(x["status"]=="MISSING" and not x["completionEvidence"] and
+               not x["productionAllowed"] and x["requiresRightsReview"] for x in extra)
+    assert len([x for x in extra if x["category"]=="reference_atomic_effects"])==48
+    return {"ok":True,"version":"v0.82","prior":37,"v81":16,"v82":21,"effectBundles":6,"certifiedSprites":0,"blob":blob,"v82Workorders":len(extra)}
 if __name__=="__main__":
     print(json.dumps(validate(),ensure_ascii=False,indent=2))
