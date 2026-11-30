@@ -335,6 +335,19 @@ jobs:
           path: |
             /tmp/alien-isolation2-v94-summary.json
             /tmp/alien-isolation2-v94-workorders.csv
+      - name: Validate Fandom/Xenopedia source differential v0.92
+        run: |
+          python3 scripts/validate_fandom_v92.py
+          python3 scripts/export_fandom_v92.py --summary > /tmp/alien-fandom-v92-summary.json
+          python3 -c 'import json; d=json.load(open("/tmp/alien-fandom-v92-summary.json")); assert d["totalReviewOnlyWorkorders"] == 1284 and d["approvedSpritePNGs"] == 0 and d["sourceSelectedNames"] == 214'
+          python3 scripts/export_fandom_v92.py --csv > /tmp/alien-fandom-v92-review.csv
+      - name: Archive 1284 community-wiki research workorders, not sprite files
+        uses: actions/upload-artifact@v4
+        with:
+          name: aliens-fandom-xenopedia-v92-review
+          path: |
+            /tmp/alien-fandom-v92-summary.json
+            /tmp/alien-fandom-v92-review.csv
       - name: Setup Node for isolated simulation spike
         uses: actions/setup-node@v4
         with:
