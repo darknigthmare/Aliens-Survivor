@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "audible": "https://www.audible.com/series/Alien-The-Audible-Original-Dramas-Audiobooks/B071XT35PZ"
+  },
+  "records": [
+    {
+      "id": "v58-audio-001",
+      "work": "Audible Original Alien dramas",
+      "kind": "audio_adaptation",
+      "name": "Out of the Shadows",
+      "sourceIds": [
+        "audible"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "note": "Separate audio adaptation identity; no reuse of commercial voice or audio clips."
+    },
+    {
+      "id": "v58-audio-002",
+      "work": "Audible Original Alien dramas",
+      "kind": "audio_adaptation",
+      "name": "River of Pain",
+      "sourceIds": [
+        "audible"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "note": "Separate audio adaptation identity; no reuse of commercial voice or audio clips."
+    },
+    {
+      "id": "v58-audio-003",
+      "work": "Audible Original Alien dramas",
+      "kind": "audio_adaptation",
+      "name": "Sea of Sorrows",
+      "sourceIds": [
+        "audible"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "note": "Separate audio adaptation identity; no reuse of commercial voice or audio clips."
+    },
+    {
+      "id": "v58-audio-004",
+      "work": "Alien River of Pain audio drama",
+      "kind": "edition_metadata",
+      "name": "2017-04-26 English Original Recording",
+      "sourceIds": [
+        "audible"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "durationMinutes": 292
+    },
+    {
+      "id": "v58-audio-005",
+      "work": "Alien Sea of Sorrows audio drama",
+      "kind": "edition_metadata",
+      "name": "2018-04-26 English Original Recording",
+      "sourceIds": [
+        "audible"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "durationMinutes": 307
+    }
+  ],
+  "review": "Source pages/search extracts checked on 2026-11-29; only explicit observedViews were directly inspected. Some rows revalidate previous entries rather than introduce new identities."
+}

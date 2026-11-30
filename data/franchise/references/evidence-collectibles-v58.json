@@ -1,0 +1,323 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "necaripley": "https://store.necaonline.com/blogs/tru-exclusives/172397575-all-the-details-on-the-alien-day-exclusive-kenner-tribute-ripley-action-figure",
+    "necavasquez": "https://bloody-disgusting.com/news/3434143/neca-celebrates-alien-day-exclusive-new-aliens-action-figure/",
+    "necasdcc": "https://store.necaonline.com/blogs/san-diego-comic-con/174995271-sdcc-2016-exclusives-complete-roundup-and-pre-order-details",
+    "necadisplay": "https://www.toyark.com/2016/07/22/sdcc-2016-neca-aliens-update-kenner-style-214686",
+    "necaother": "https://www.avpgalaxy.net/merch/neca/aliens/other/"
+  },
+  "records": [
+    {
+      "id": "v58-collectibles-001",
+      "work": "NECA Alien Day 2016",
+      "kind": "exclusive",
+      "name": "Kenner tribute Ripley",
+      "sourceIds": [
+        "necaripley"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "note": "Official manufacturer announcement; 7-inch, bandolier, smartgun and mini-comic reprint."
+    },
+    {
+      "id": "v58-collectibles-002",
+      "work": "NECA Alien Day 2016",
+      "kind": "modular_accessory",
+      "name": "Bandolier",
+      "sourceIds": [
+        "necaripley"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v58-collectibles-003",
+      "work": "NECA Alien Day 2016",
+      "kind": "modular_accessory",
+      "name": "Smartgun",
+      "sourceIds": [
+        "necaripley"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v58-collectibles-004",
+      "work": "NECA Alien Day 2017",
+      "kind": "exclusive",
+      "name": "Kenner tribute Vasquez",
+      "sourceIds": [
+        "necavasquez"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "note": "Press reproduces manufacturer description."
+    },
+    {
+      "id": "v58-collectibles-005",
+      "work": "NECA Alien Day 2017",
+      "kind": "modular_accessory",
+      "name": "Knife and sheath",
+      "sourceIds": [
+        "necavasquez"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v58-collectibles-006",
+      "work": "NECA Alien Day 2017",
+      "kind": "modular_accessory",
+      "name": "Pulse rifle",
+      "sourceIds": [
+        "necavasquez"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v58-collectibles-007",
+      "work": "NECA SDCC 2016",
+      "kind": "exclusive",
+      "name": "30th Anniversary Newt",
+      "sourceIds": [
+        "necasdcc"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "note": "Confirmed event-exclusive at announcement, subsequent releases separate."
+    },
+    {
+      "id": "v58-collectibles-008",
+      "work": "NECA SDCC 2016",
+      "kind": "exclusive",
+      "name": "Cloaked Scar Predator",
+      "sourceIds": [
+        "necasdcc"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "note": "Confirmed event-exclusive at announcement, subsequent releases separate."
+    },
+    {
+      "id": "v58-collectibles-009",
+      "work": "NECA SDCC 2016 Newt",
+      "kind": "modular_accessory",
+      "name": "Hicks helmet",
+      "sourceIds": [
+        "necasdcc"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v58-collectibles-010",
+      "work": "NECA SDCC 2016 Newt",
+      "kind": "modular_accessory",
+      "name": "Flashlight",
+      "sourceIds": [
+        "necasdcc"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v58-collectibles-011",
+      "work": "NECA SDCC 2016 Newt",
+      "kind": "modular_accessory",
+      "name": "Doll head",
+      "sourceIds": [
+        "necasdcc"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v58-collectibles-012",
+      "work": "NECA SDCC 2016 Newt",
+      "kind": "modular_accessory",
+      "name": "Second-grader award",
+      "sourceIds": [
+        "necasdcc"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v58-collectibles-013",
+      "work": "NECA SDCC 2016 display",
+      "kind": "display_variant_lead",
+      "name": "Kenner Blue Warrior",
+      "sourceIds": [
+        "necadisplay"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "note": "Display identification partly speculative in original report; official final names and release not confirmed."
+    },
+    {
+      "id": "v58-collectibles-014",
+      "work": "NECA SDCC 2016 display",
+      "kind": "display_variant_lead",
+      "name": "Green Eggs",
+      "sourceIds": [
+        "necadisplay"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "note": "Display identification partly speculative in original report; official final names and release not confirmed."
+    },
+    {
+      "id": "v58-collectibles-015",
+      "work": "NECA SDCC 2016 display",
+      "kind": "display_variant_lead",
+      "name": "Magenta Warrior",
+      "sourceIds": [
+        "necadisplay"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "note": "Display identification partly speculative in original report; official final names and release not confirmed."
+    },
+    {
+      "id": "v58-collectibles-016",
+      "work": "NECA SDCC 2016 display",
+      "kind": "display_variant_lead",
+      "name": "Green Facehugger",
+      "sourceIds": [
+        "necadisplay"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "note": "Display identification partly speculative in original report; official final names and release not confirmed."
+    },
+    {
+      "id": "v58-collectibles-017",
+      "work": "NECA SDCC 2016 display",
+      "kind": "display_variant_lead",
+      "name": "Tan Warrior",
+      "sourceIds": [
+        "necadisplay"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "note": "Display identification partly speculative in original report; official final names and release not confirmed."
+    },
+    {
+      "id": "v58-collectibles-018",
+      "work": "NECA SDCC 2016 display",
+      "kind": "display_variant_lead",
+      "name": "Concept Alien Warrior",
+      "sourceIds": [
+        "necadisplay"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "note": "Display identification partly speculative in original report; official final names and release not confirmed."
+    },
+    {
+      "id": "v58-collectibles-019",
+      "work": "NECA Rescuing Newt 2-pack 2016",
+      "kind": "exclusive_variant",
+      "name": "Ripley exclusive head sculpt and deco",
+      "sourceIds": [
+        "necaother"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v58-collectibles-020",
+      "work": "NECA Rescuing Newt 2-pack 2016",
+      "kind": "exclusive_variant",
+      "name": "Attachable flamethrower flame",
+      "sourceIds": [
+        "necaother"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    }
+  ],
+  "review": "Source pages/search extracts checked on 2026-11-29; only explicit observedViews were directly inspected. Some rows revalidate previous entries rather than introduce new identities."
+}

@@ -1,0 +1,753 @@
+{
+  "sources": {
+    "ccg": "https://www.ccgtrader.net/games/aliens-vs-predator-ccg",
+    "list": "https://www.lastdodo.com/en/areas/826983-aliens-vs-predator-ccg",
+    "premiere": "https://cardguide.fandom.com/wiki/Premiere_(Aliens_vs_Predator_expansion)",
+    "sets": "https://cardguide.fandom.com/wiki/Aliens_vs_Predator_CCG",
+    "kenner": "https://avp.fandom.com/wiki/Aliens_(Kenner)",
+    "manufacturer": "https://www.hasbro.com/common/instruct/AliensPredator.PDF",
+    "blog": "https://kenneralienstoyblog.blogspot.com/2022/"
+  },
+  "records": [
+    {
+      "id": "v53-1",
+      "work": "AVP CCG Premiere",
+      "kind": "alien_card",
+      "name": "Alien Queen",
+      "sourceIds": [
+        "list"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-2",
+      "work": "AVP CCG Premiere",
+      "kind": "alien_card",
+      "name": "Alien Warrior",
+      "sourceIds": [
+        "list"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-3",
+      "work": "AVP CCG Premiere",
+      "kind": "alien_card",
+      "name": "Chest Burster",
+      "sourceIds": [
+        "list"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-4",
+      "work": "AVP CCG Premiere",
+      "kind": "alien_card",
+      "name": "Pet Hybrid",
+      "sourceIds": [
+        "list"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-5",
+      "work": "AVP CCG Premiere",
+      "kind": "alien_card",
+      "name": "Predator Hybrid",
+      "sourceIds": [
+        "list"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-6",
+      "work": "AVP CCG Premiere",
+      "kind": "alien_card",
+      "name": "Royal Guard",
+      "sourceIds": [
+        "list"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-7",
+      "work": "AVP CCG Premiere",
+      "kind": "alien_card",
+      "name": "Warrior Queen",
+      "sourceIds": [
+        "list"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-8",
+      "work": "AVP CCG Premiere",
+      "kind": "alien_card",
+      "name": "Young Queen",
+      "sourceIds": [
+        "list"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-9",
+      "work": "AVP CCG Premiere",
+      "kind": "predator_card",
+      "name": "Cunning Hunter",
+      "sourceIds": [
+        "list"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-10",
+      "work": "AVP CCG Premiere",
+      "kind": "predator_card",
+      "name": "Eager Youth",
+      "sourceIds": [
+        "list"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-11",
+      "work": "AVP CCG Premiere",
+      "kind": "predator_card",
+      "name": "Fast Claw",
+      "sourceIds": [
+        "list"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-12",
+      "work": "AVP CCG Premiere",
+      "kind": "predator_card",
+      "name": "Gray Stripe",
+      "sourceIds": [
+        "list"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-13",
+      "work": "AVP CCG Premiere",
+      "kind": "predator_card",
+      "name": "Honored Elder",
+      "sourceIds": [
+        "list"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-14",
+      "work": "AVP CCG Premiere",
+      "kind": "predator_card",
+      "name": "Huntmaster",
+      "sourceIds": [
+        "list"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-15",
+      "work": "AVP CCG Premiere",
+      "kind": "predator_card",
+      "name": "Outcast",
+      "sourceIds": [
+        "list"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-16",
+      "work": "AVP CCG Premiere",
+      "kind": "predator_card",
+      "name": "Sharp Eye",
+      "sourceIds": [
+        "list"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-17",
+      "work": "AVP CCG Premiere",
+      "kind": "predator_card",
+      "name": "Young Tusk",
+      "sourceIds": [
+        "list"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-18",
+      "work": "AVP CCG Premiere",
+      "kind": "human_card",
+      "name": "Cpl Ackels",
+      "sourceIds": [
+        "list"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-19",
+      "work": "AVP CCG Premiere",
+      "kind": "human_card",
+      "name": "Cpl Brown",
+      "sourceIds": [
+        "list"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-20",
+      "work": "AVP CCG Premiere",
+      "kind": "human_card",
+      "name": "Cpl Myler",
+      "sourceIds": [
+        "list"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-21",
+      "work": "AVP CCG Premiere",
+      "kind": "human_card",
+      "name": "Lt Campbell",
+      "sourceIds": [
+        "list"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-22",
+      "work": "AVP CCG Premiere",
+      "kind": "human_card",
+      "name": "Marine Private",
+      "sourceIds": [
+        "list"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-23",
+      "work": "AVP CCG Premiere",
+      "kind": "human_card",
+      "name": "Pvt Hewitt",
+      "sourceIds": [
+        "list"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-24",
+      "work": "AVP CCG Premiere",
+      "kind": "human_card",
+      "name": "Pvt Masters",
+      "sourceIds": [
+        "list"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-25",
+      "work": "AVP CCG Premiere",
+      "kind": "human_card",
+      "name": "Pvt McIntyre",
+      "sourceIds": [
+        "list"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-26",
+      "work": "AVP CCG Premiere",
+      "kind": "human_card",
+      "name": "Pvt Rogers",
+      "sourceIds": [
+        "list"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-27",
+      "work": "AVP CCG Premiere",
+      "kind": "human_card",
+      "name": "Pvt Von Gries",
+      "sourceIds": [
+        "list"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-28",
+      "work": "AVP CCG Premiere",
+      "kind": "human_card",
+      "name": "Sgt Bass",
+      "sourceIds": [
+        "list"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-29",
+      "work": "AVP CCG Premiere",
+      "kind": "human_card",
+      "name": "Sgt Hart",
+      "sourceIds": [
+        "list"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-30",
+      "work": "AVP CCG Premiere",
+      "kind": "human_card",
+      "name": "WO Kraver",
+      "sourceIds": [
+        "list"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-31",
+      "work": "AVP CCG Premiere",
+      "kind": "environment",
+      "name": "Hived Corridor",
+      "sourceIds": [
+        "premiere"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-32",
+      "work": "AVP CCG Premiere",
+      "kind": "environment",
+      "name": "Hived Cryonics",
+      "sourceIds": [
+        "premiere"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-33",
+      "work": "AVP CCG Premiere",
+      "kind": "environment",
+      "name": "Hived Engineering",
+      "sourceIds": [
+        "premiere"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-34",
+      "work": "AVP CCG Premiere",
+      "kind": "environment",
+      "name": "Hived Hall",
+      "sourceIds": [
+        "premiere"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-35",
+      "work": "AVP CCG Premiere",
+      "kind": "environment",
+      "name": "Hived Lounge",
+      "sourceIds": [
+        "premiere"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-36",
+      "work": "AVP CCG Premiere",
+      "kind": "environment",
+      "name": "Hived Main Corridor",
+      "sourceIds": [
+        "premiere"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-37",
+      "work": "AVP CCG Premiere",
+      "kind": "environment",
+      "name": "Hived Passage",
+      "sourceIds": [
+        "premiere"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-38",
+      "work": "AVP CCG Premiere",
+      "kind": "environment",
+      "name": "Hived Plant",
+      "sourceIds": [
+        "premiere"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-39",
+      "work": "AVP CCG Premiere",
+      "kind": "environment",
+      "name": "Hived Processor",
+      "sourceIds": [
+        "premiere"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-40",
+      "work": "AVP CCG Premiere",
+      "kind": "environment",
+      "name": "Hived Quarters",
+      "sourceIds": [
+        "premiere"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-41",
+      "work": "AVP CCG Premiere",
+      "kind": "environment",
+      "name": "Hived Shop",
+      "sourceIds": [
+        "premiere"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-42",
+      "work": "AVP CCG Premiere",
+      "kind": "environment",
+      "name": "Hived Storage",
+      "sourceIds": [
+        "premiere"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-43",
+      "work": "AVP CCG",
+      "kind": "release_lead",
+      "name": "Premiere",
+      "sourceIds": [
+        "ccg",
+        "sets"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-44",
+      "work": "AVP CCG",
+      "kind": "release_lead",
+      "name": "Resurrection",
+      "sourceIds": [
+        "ccg",
+        "sets"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-45",
+      "work": "AVP CCG",
+      "kind": "release_lead",
+      "name": "Promo",
+      "sourceIds": [
+        "ccg",
+        "sets"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-46",
+      "work": "AVP CCG",
+      "kind": "disputed_release",
+      "name": "Atmosphere",
+      "sourceIds": [
+        "ccg",
+        "sets"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "note": "Virtual per CCG Trader; listed 1998 per CardGuide; do not classify as released or cut until provenance checked"
+    },
+    {
+      "id": "v53-47",
+      "work": "Kenner",
+      "kind": "UK bio card",
+      "name": "Wild Boar Alien",
+      "sourceIds": [
+        "kenner"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "note": "duplicate card numbering 14 and 15 reported"
+    },
+    {
+      "id": "v53-48",
+      "work": "Kenner",
+      "kind": "UK bio card",
+      "name": "Panther Alien",
+      "sourceIds": [
+        "kenner"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "note": "duplicate card numbering 14 and 15 reported"
+    },
+    {
+      "id": "v53-49",
+      "work": "Kenner",
+      "kind": "UK bio card",
+      "name": "Night Cougar Alien / Puma Alien",
+      "sourceIds": [
+        "kenner"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "note": "duplicate card numbering 14 and 15 reported"
+    },
+    {
+      "id": "v53-50",
+      "work": "Kenner",
+      "kind": "UK bio card",
+      "name": "Killer Crab Alien",
+      "sourceIds": [
+        "kenner"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "note": "duplicate card numbering 14 and 15 reported"
+    },
+    {
+      "id": "v53-51",
+      "work": "Kenner",
+      "kind": "vehicle",
+      "name": "Evac Fighter",
+      "sourceIds": [
+        "manufacturer"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-52",
+      "work": "Kenner",
+      "kind": "vehicle",
+      "name": "Power Loader",
+      "sourceIds": [
+        "manufacturer"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-53",
+      "work": "Kenner",
+      "kind": "vehicle",
+      "name": "Mini Drop Ship",
+      "sourceIds": [
+        "manufacturer"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-54",
+      "work": "Kenner",
+      "kind": "concept_lead",
+      "name": "Early Gorilla Alien design",
+      "sourceIds": [
+        "kenner"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "note": "UK Space Base diorama, uninspected"
+    },
+    {
+      "id": "v53-55",
+      "work": "Kenner",
+      "kind": "concept_lead",
+      "name": "Early Scorpion Alien design",
+      "sourceIds": [
+        "kenner"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "note": "UK Space Base diorama, uninspected"
+    },
+    {
+      "id": "v53-56",
+      "work": "Kenner",
+      "kind": "repaint_lead",
+      "name": "KB Scavage",
+      "sourceIds": [
+        "blog"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-57",
+      "work": "Kenner",
+      "kind": "repaint_lead",
+      "name": "KB Stalker",
+      "sourceIds": [
+        "blog"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-58",
+      "work": "Kenner",
+      "kind": "repaint_lead",
+      "name": "KB Spiked Tail",
+      "sourceIds": [
+        "blog"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-59",
+      "work": "Kenner",
+      "kind": "repaint_lead",
+      "name": "KB Renegade",
+      "sourceIds": [
+        "blog"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v53-60",
+      "work": "Kenner",
+      "kind": "cancelled_line_lead",
+      "name": "1995 Hive Wars planned line",
+      "sourceIds": [
+        "blog"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "note": "distinguish later released Hive Wars products"
+    }
+  ],
+  "review": "Search excerpts retrieved in current turn; no original image inspected. Hasbro PDF parsed visual description is not direct inspection.",
+  "rights": "not_cleared",
+  "releaseCounts": {
+    "premiere": 370,
+    "resurrection": 122,
+    "promosReported": 16
+  },
+  "notes": "Fan virtual expansions excluded from official inventory pending provenance. Names are leads, not distinct verified models."
+}

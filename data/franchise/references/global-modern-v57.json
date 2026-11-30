@@ -1,0 +1,447 @@
+{
+  "schema_version": 1,
+  "asOf": "2026-11-29",
+  "sources": {
+    "afe2": "https://www.daybreakgames.com/press/afe2/article/dbg-afe2-now-live",
+    "afe2steam": "https://store.steampowered.com/app/3448650/2",
+    "afe2launch": "https://www.daybreakgames.com/press/daybreak/article/dbg-afe2-launch",
+    "afe2roadmap": "https://steamcommunity.com/app/3448650/announcements/detail/"
+  },
+  "records": [
+    {
+      "id": "mega-modern-001",
+      "work": "Fireteam Elite 2 2026",
+      "kind": "platform_version",
+      "name": "Steam",
+      "sourceIds": [
+        "afe2"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-modern-002",
+      "work": "Fireteam Elite 2 2026",
+      "kind": "platform_version",
+      "name": "Epic Games Store",
+      "sourceIds": [
+        "afe2"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-modern-003",
+      "work": "Fireteam Elite 2 2026",
+      "kind": "platform_version",
+      "name": "Xbox Series X/S",
+      "sourceIds": [
+        "afe2"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-modern-004",
+      "work": "Fireteam Elite 2 2026",
+      "kind": "platform_version",
+      "name": "PS5",
+      "sourceIds": [
+        "afe2"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-modern-005",
+      "work": "Fireteam Elite 2 2026",
+      "kind": "platform_version",
+      "name": "Switch 2 announced September 29",
+      "sourceIds": [
+        "afe2"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-modern-006",
+      "work": "Fireteam Elite 2 2026",
+      "kind": "class",
+      "name": "Specialist",
+      "sourceIds": [
+        "afe2steam"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-modern-007",
+      "work": "Fireteam Elite 2 2026",
+      "kind": "equipment",
+      "name": "Stun baton",
+      "sourceIds": [
+        "afe2steam"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-modern-008",
+      "work": "Fireteam Elite 2 2026",
+      "kind": "equipment",
+      "name": "Pyro ammo",
+      "sourceIds": [
+        "afe2steam"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-modern-009",
+      "work": "Fireteam Elite 2 2026",
+      "kind": "equipment",
+      "name": "Electric ammo",
+      "sourceIds": [
+        "afe2steam"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-modern-010",
+      "work": "Fireteam Elite 2 2026",
+      "kind": "enemy_family",
+      "name": "Swarming drones",
+      "sourceIds": [
+        "afe2launch"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-modern-011",
+      "work": "Fireteam Elite 2 2026",
+      "kind": "enemy_family",
+      "name": "New xenomorph variants",
+      "sourceIds": [
+        "afe2launch"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-modern-012",
+      "work": "Fireteam Elite 2 2026",
+      "kind": "enemy_family",
+      "name": "Rogue synthetics",
+      "sourceIds": [
+        "afe2launch"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-modern-013",
+      "work": "Fireteam Elite 2 2026",
+      "kind": "enemy_family",
+      "name": "Mechanized threats",
+      "sourceIds": [
+        "afe2launch"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-modern-014",
+      "work": "Fireteam Elite 2 2026",
+      "kind": "enemy_family",
+      "name": "Bioweapon experiments",
+      "sourceIds": [
+        "afe2launch"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-modern-015",
+      "work": "Fireteam Elite 2 2026",
+      "kind": "mode",
+      "name": "Dedicated Horde maps",
+      "sourceIds": [
+        "afe2steam",
+        "afe2"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-modern-016",
+      "work": "Fireteam Elite 2 2026",
+      "kind": "mode",
+      "name": "Four-player campaign",
+      "sourceIds": [
+        "afe2steam",
+        "afe2"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-modern-017",
+      "work": "Fireteam Elite 2 roadmap 2027",
+      "kind": "announced_content_family",
+      "name": "New game mode",
+      "sourceIds": [
+        "afe2roadmap"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "publicationState": "announced roadmap, not verified released"
+    },
+    {
+      "id": "mega-modern-018",
+      "work": "Fireteam Elite 2 roadmap 2027",
+      "kind": "announced_content_family",
+      "name": "Expanded perk board",
+      "sourceIds": [
+        "afe2roadmap"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "publicationState": "announced roadmap, not verified released"
+    },
+    {
+      "id": "mega-modern-019",
+      "work": "Fireteam Elite 2 roadmap 2027",
+      "kind": "announced_content_family",
+      "name": "Custom bot kits",
+      "sourceIds": [
+        "afe2roadmap"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "publicationState": "announced roadmap, not verified released"
+    },
+    {
+      "id": "mega-modern-020",
+      "work": "Fireteam Elite 2 roadmap 2027",
+      "kind": "announced_content_family",
+      "name": "Horde enemy selection",
+      "sourceIds": [
+        "afe2roadmap"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "publicationState": "announced roadmap, not verified released"
+    },
+    {
+      "id": "mega-modern-021",
+      "work": "Fireteam Elite 2 roadmap 2027",
+      "kind": "announced_content_family",
+      "name": "New maps",
+      "sourceIds": [
+        "afe2roadmap"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "publicationState": "announced roadmap, not verified released"
+    },
+    {
+      "id": "mega-modern-022",
+      "work": "Fireteam Elite 2 roadmap 2027",
+      "kind": "announced_content_family",
+      "name": "New challenge cards",
+      "sourceIds": [
+        "afe2roadmap"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "publicationState": "announced roadmap, not verified released"
+    },
+    {
+      "id": "mega-modern-023",
+      "work": "Fireteam Elite 2 roadmap 2027",
+      "kind": "announced_content_family",
+      "name": "New weapons",
+      "sourceIds": [
+        "afe2roadmap"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "publicationState": "announced roadmap, not verified released"
+    },
+    {
+      "id": "mega-modern-024",
+      "work": "Fireteam Elite 2 roadmap 2027",
+      "kind": "announced_content_family",
+      "name": "New traits",
+      "sourceIds": [
+        "afe2roadmap"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "publicationState": "announced roadmap, not verified released"
+    },
+    {
+      "id": "mega-modern-025",
+      "work": "Fireteam Elite 2 roadmap 2027",
+      "kind": "announced_content_family",
+      "name": "Armor sets",
+      "sourceIds": [
+        "afe2roadmap"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "publicationState": "announced roadmap, not verified released"
+    },
+    {
+      "id": "mega-modern-026",
+      "work": "Fireteam Elite 2 roadmap 2027",
+      "kind": "announced_content_family",
+      "name": "Holiday helmets",
+      "sourceIds": [
+        "afe2roadmap"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "publicationState": "announced roadmap, not verified released"
+    },
+    {
+      "id": "mega-modern-027",
+      "work": "Fireteam Elite 2 roadmap 2027",
+      "kind": "announced_content_family",
+      "name": "Eye and hair colors",
+      "sourceIds": [
+        "afe2roadmap"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "publicationState": "announced roadmap, not verified released"
+    },
+    {
+      "id": "mega-modern-028",
+      "work": "Fireteam Elite 2 roadmap 2027",
+      "kind": "announced_content_family",
+      "name": "Weapon and armor colorways",
+      "sourceIds": [
+        "afe2roadmap"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "publicationState": "announced roadmap, not verified released"
+    }
+  ],
+  "review": "Sources retrieved textually in this pass; only explicit observedViews were visually inspected. No production permission inferred."
+}

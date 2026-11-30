@@ -1,0 +1,2 @@
+# 79 — Jeux de plateau et RPG
+34 entrées de suivi, sept sources réellement recherchées. Cartes officielles Erebos, Ariaricus et Fort Nebraska (864 x 558 mm), deux groupes de sept personnages à identifier individuellement. Rapture : familles de figurines et jetons distinctes. Prodos NJD410314 : cinq figurines Facehugger 32 mm, poses à comparer. GF9 seulement identifié bibliographiquement. Concepts et cut content authentiques conservés. Aucun pixel inspecté, aucun sprite produit. Les ouvrages intégraux restent à consulter légalement.

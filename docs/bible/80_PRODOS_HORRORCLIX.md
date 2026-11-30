@@ -1,0 +1,2 @@
+# 80 — Prodos et HorrorClix
+54 dossiers. Règles Prodos v2 et Hot Landing Zone, pré-alpha conservée séparément. Sept salles et sept modules architecturaux. Onze identifiants HorrorClix AvP-001 à 011, deux états Queen et poses distinctes, pas de nouvelle caste supposée. Les images 010/011 sont signalées comme incorrectes ou manquantes par le wiki. Aucun pixel inspecté. Aucun sprite produit. GF9 et Leading Edge restent à approfondir. Sources textuelles réellement récupérées.

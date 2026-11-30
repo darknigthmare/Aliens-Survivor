@@ -38,3 +38,194 @@ jobs:
         with:
           name: consolidated-reference-index
           path: /tmp/reference-index.json
+
+      - name: Audit all franchise registries and visual evidence
+        run: |
+          python3 scripts/build_global_media_review.py > /tmp/global-media-review.json
+          python3 -c 'import json; d=json.load(open("/tmp/global-media-review.json")); print({k:v for k,v in d.items() if isinstance(v,int)}); assert d["rowCount"] > 0 and d["productionAllowedCount"] == 0; assert all(not x["productionAllowed"] for x in d["rows"])'
+          python3 scripts/validate_global_batch.py
+      - name: Upload global media audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: global-media-review
+          path: /tmp/global-media-review.json
+
+      - name: Validate new evidence and build production workorders
+        run: |
+          python3 scripts/validate_evidence_batch_v58.py
+          python3 scripts/build_production_workorders.py > /tmp/production-workorders.json
+          python3 scripts/build_production_workorders.py --csv > /tmp/production-workorders.csv
+          python3 -c 'import json; d=json.load(open("/tmp/production-workorders.json")); print({k:v for k,v in d.items() if isinstance(v,int)}); assert d["artEntityCount"] > 0 and d["skillDefinitionCount"] > 0; assert all(not r["productionAllowed"] for r in d["workorders"])'
+      - name: Upload production workorders
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-workorders
+          path: |
+            /tmp/production-workorders.json
+            /tmp/production-workorders.csv
+
+      - name: Validate film multi-reference provenance and unverified views
+        run: python3 scripts/validate_film_multireferences.py
+      - name: Validate targeted film caste / weapon references and inherited gaps
+        run: |
+          python3 scripts/validate_caste_weapon_references.py
+          python3 scripts/export_caste_weapon_queue.py > /tmp/caste-weapon-queue.json
+          python3 scripts/export_caste_weapon_queue.py --csv > /tmp/caste-weapon-queue.csv
+          python3 -c 'import json; d=json.load(open("/tmp/caste-weapon-queue.json")); assert d["count"] > 350 and d["ready"] == 0'
+      - name: Upload targeted film caste / weapon audit queue
+        uses: actions/upload-artifact@v4
+        with:
+          name: caste-weapon-reference-queue
+          path: |
+            /tmp/caste-weapon-queue.json
+            /tmp/caste-weapon-queue.csv
+      - name: Validate game multireference research queue
+        run: |
+          python3 scripts/validate_game_reference_gaps.py
+          python3 scripts/export_game_reference_queue.py > /tmp/game-reference-queue.json
+          python3 scripts/export_game_reference_queue.py --csv > /tmp/game-reference-queue.csv
+      - name: Upload game reference queue
+        uses: actions/upload-artifact@v4
+        with:
+          name: game-caste-weapon-research
+          path: |
+            /tmp/game-reference-queue.json
+            /tmp/game-reference-queue.csv
+      - name: Validate v0.69 per-asset research and retro/cut continuity
+        run: |
+          python3 scripts/validate_game_asset_evidence_v69.py
+          python3 scripts/build_game_asset_orders_v69.py > /tmp/game-asset-orders-v69.json
+          python3 scripts/build_game_asset_orders_v69.py --csv > /tmp/game-asset-orders-v69.csv
+          python3 -c 'import json; d=json.load(open("/tmp/game-asset-orders-v69.json")); assert d["count"] >= 95 and d["assetsCertified"] == 0'
+      - name: Upload game asset research workorders
+        uses: actions/upload-artifact@v4
+        with:
+          name: game-assets-multireference-v69
+          path: |
+            /tmp/game-asset-orders-v69.json
+            /tmp/game-asset-orders-v69.csv
+      - name: Validate v0.70 released-games provenance and asset corrections
+        run: |
+          python3 scripts/validate_game_release_v70.py
+          python3 scripts/build_game_reference_workorders_v70.py > /tmp/game-reference-workorders-v70.json
+          python3 scripts/build_game_reference_workorders_v70.py --csv > /tmp/game-reference-workorders-v70.csv
+          python3 -c 'import json; d=json.load(open("/tmp/game-reference-workorders-v70.json")); assert d["count"] >= 80 and d["certified"] == 0'
+      - name: Upload v0.70 game asset research queue
+        uses: actions/upload-artifact@v4
+        with:
+          name: game-release-asset-queue-v70
+          path: |
+            /tmp/game-reference-workorders-v70.json
+            /tmp/game-reference-workorders-v70.csv
+      - name: Validate v0.71 named game references and edition boundaries
+        run: |
+          python3 scripts/validate_game_specific_audit_v71.py
+          python3 scripts/build_game_specific_orders_v71.py > /tmp/game-specific-orders-v71.json
+          python3 scripts/build_game_specific_orders_v71.py --csv > /tmp/game-specific-orders-v71.csv
+          python3 -c 'import json; d=json.load(open("/tmp/game-specific-orders-v71.json")); assert d["count"] >= 85 and d["ready"] == 0'
+      - name: Upload v0.71 per-game asset audit workorders
+        uses: actions/upload-artifact@v4
+        with:
+          name: game-specific-multireference-v71
+          path: |
+            /tmp/game-specific-orders-v71.json
+            /tmp/game-specific-orders-v71.csv
+      - name: Validate PSP/mobile/PC game evidence v0.72
+        run: |
+          python3 scripts/validate_mobile_psp_references_v72.py
+          python3 scripts/build_mobile_psp_workorders_v72.py > /tmp/psp-mobile-orders-v72.json
+          python3 scripts/build_mobile_psp_workorders_v72.py --csv > /tmp/psp-mobile-orders-v72.csv
+          python3 -c 'import json; d=json.load(open("/tmp/psp-mobile-orders-v72.json")); assert d["count"] >= 120 and d["ready"] == 0 and d["hardGameplayExclusions"] == 4'
+      - name: Upload v0.72 multi-view workorders
+        uses: actions/upload-artifact@v4
+        with:
+          name: psp-mobile-game-references-v72
+          path: |
+            /tmp/psp-mobile-orders-v72.json
+            /tmp/psp-mobile-orders-v72.csv
+      - name: Validate classic game source crosswalk and asset metadata v0.73
+        run: |
+          python3 scripts/validate_classic_game_reference_v73.py
+          python3 scripts/build_classic_game_orders_v73.py > /tmp/classic-game-asset-orders-v73.json
+          python3 scripts/build_classic_game_orders_v73.py --csv > /tmp/classic-game-asset-orders-v73.csv
+          python3 -c 'import json; d=json.load(open("/tmp/classic-game-asset-orders-v73.json")); assert d["count"] >= 125 and d["ready"] == 0'
+      - name: Upload v0.73 classic game asset QA workorders
+        uses: actions/upload-artifact@v4
+        with:
+          name: classic-game-evidence-v73
+          path: |
+            /tmp/classic-game-asset-orders-v73.json
+            /tmp/classic-game-asset-orders-v73.csv
+      - name: Validate game-region evidence integrity v0.74
+        run: |
+          python3 scripts/validate_game_frame_evidence_v74.py
+          python3 scripts/build_game_frame_orders_v74.py > /tmp/asset-research-v74.json
+          python3 scripts/build_game_frame_orders_v74.py --csv > /tmp/asset-research-v74.csv
+          python3 -c 'import json; d=json.load(open("/tmp/asset-research-v74.json")); assert d["count"] == 79 and d["ready"] == 0'
+      - name: Upload corrected game source research v0.74
+        uses: actions/upload-artifact@v4
+        with:
+          name: game-asset-research-v74
+          path: |
+            /tmp/asset-research-v74.json
+            /tmp/asset-research-v74.csv
+      - name: Validate v0.75 missing caste and weapon sources across 12 registries
+        run: |
+          python3 scripts/validate_caste_weapon_sources_v75.py
+          python3 scripts/audit_castes_weapons_v75.py --validate
+          python3 scripts/audit_castes_weapons_v75.py --summary > /tmp/castes-weapons-coverage-v75-summary.json
+          python3 scripts/audit_castes_weapons_v75.py --csv > /tmp/castes-weapons-coverage-v75.csv
+          python3 scripts/audit_castes_weapons_v75.py > /tmp/castes-weapons-coverage-v75.json
+          python3 -c 'import json; d=json.load(open("/tmp/castes-weapons-coverage-v75.json")); assert d["summary"]["auditRecords"] >= 1300 and d["summary"]["productionReady"] == 0'
+      - name: Upload full caste and weapon gap workorders v0.75
+        uses: actions/upload-artifact@v4
+        with:
+          name: castes-weapons-all-registries-v75
+          path: |
+            /tmp/castes-weapons-coverage-v75-summary.json
+            /tmp/castes-weapons-coverage-v75.csv
+            /tmp/castes-weapons-coverage-v75.json
+      - name: Validate v0.76 game-specific castes, weapons and collectible boundaries
+        run: |
+          python3 scripts/export_underreferenced_v76.py --validate
+          python3 scripts/export_underreferenced_v76.py --summary > /tmp/underreferenced-v76-summary.json
+          python3 scripts/export_underreferenced_v76.py --csv > /tmp/underreferenced-v76.csv
+          python3 scripts/export_underreferenced_v76.py > /tmp/underreferenced-v76.json
+          python3 -c 'import json; d=json.load(open("/tmp/underreferenced-v76.json")); assert d["summary"]["dossiers"] == 65 and d["summary"]["approvedSprites"] == 0'
+      - name: Upload v0.76 media-bound caste and armory workorders
+        uses: actions/upload-artifact@v4
+        with:
+          name: underreferenced-castes-weapons-v76
+          path: |
+            /tmp/underreferenced-v76-summary.json
+            /tmp/underreferenced-v76.json
+            /tmp/underreferenced-v76.csv
+      - name: Validate v0.77 gameplay-first caste/weapon source provenance and edition coverage
+        run: |
+          python3 scripts/validate_gameplay_gap_v77.py --validate
+          python3 scripts/validate_gameplay_gap_v77.py --summary > /tmp/gameplay-gap-v77-summary.json
+          python3 scripts/validate_gameplay_gap_v77.py --csv > /tmp/gameplay-gap-v77.csv
+          python3 scripts/validate_gameplay_gap_v77.py > /tmp/gameplay-gap-v77.json
+          python3 -c 'import json; d=json.load(open("/tmp/gameplay-gap-v77.json")); assert d["summary"]["gameplayGapRecords"] == 277 and d["summary"]["verifiedVideoFrames"] == 0'
+      - name: Upload v0.77 277 gameplay-based missing caste and weapon workorders
+        uses: actions/upload-artifact@v4
+        with:
+          name: gameplay-caste-weapon-qa-v77
+          path: |
+            /tmp/gameplay-gap-v77-summary.json
+            /tmp/gameplay-gap-v77.json
+            /tmp/gameplay-gap-v77.csv
+      - name: Validate Alien_base reference federation v0.78
+        run: |
+          python3 scripts/validate_alien_base_federation_v78.py
+      - name: Validate v0.79 original caste and variant snapshot
+        run: |
+          python3 scripts/validate_original_castes_v79.py
+      - name: Setup Node for isolated simulation spike
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test simulation spike
+        run: |
+          node --check prototype/view.mjs
+          node --test prototype/core.test.mjs

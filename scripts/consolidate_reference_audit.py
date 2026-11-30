@@ -18,6 +18,9 @@ for p in sorted(folder.glob('*.json')):
         refs=[]
         for ref in r.get('sourceIds',r.get('refs',[])):
             u=ref.get('url') if isinstance(ref,dict) else lookup.get(ref)
+            # Newer evidence registries use source IDs whose metadata includes a URL.
+            # Resolve that URL, but never silently approve unknown aliases or non-HTTPS links.
+            if isinstance(u,dict): u=u.get('url')
             if isinstance(u,str) and u.startswith('https://'): refs.append(u); urls.add(u)
             else: unresolved.append({'file':p.name,'id':r.get('id'),'reference':ref})
         groups[key].append({'file':p.name,'id':r.get('id'),'name':name,'work':work,'urls':sorted(set(refs))})

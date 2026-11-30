@@ -1,0 +1,349 @@
+// Technical spike only. Original debug primitives, no film assets. Values are unbalanced test hypotheses.
+export const TICK = 60, TILE = 32, COLS = 64, ROWS = 44, DURATION = 360;
+export const IDS = Object.freeze({hero:"colonial_marine_original",weapon:"weapon_m41a",stage:"original_outpost",warrior:"xeno_warrior_1986",hugger:"xeno_facehugger",egg:"xeno_ovomorph",passive:"passive_cadence"});
+// Weapon profiles are fictional balancing values, not real firearm specifications.
+export const WEAPON_DEFS=Object.freeze({
+  weapon_m41a:{label:"M41A",mag:30,interval:14,reload:90,range:380,damage:8,bonus:3,passive:"passive_cadence",passiveLabel:"Cadence",evolution:"Salve de suppression"},
+  weapon_m56:{label:"M56",mag:60,interval:10,reload:135,range:410,damage:6,bonus:2,passive:"passive_stabilizer",passiveLabel:"Stabilisateur",evolution:"Tissage balistique"},
+  weapon_m240:{label:"M240",mag:24,interval:18,reload:120,range:150,damage:10,bonus:3,passive:"passive_fuel",passiveLabel:"Réservoir",evolution:"Rideau incendiaire"},
+  weapon_pistol:{label:"Pistolet de service",mag:12,interval:24,reload:60,range:310,damage:14,bonus:4,passive:"passive_precision",passiveLabel:"Précision",evolution:"Tir de couverture"},
+  weapon_grenades:{label:"Grenades",mag:3,interval:105,reload:150,range:270,damage:22,bonus:5,passive:"passive_magazine",passiveLabel:"Chargeur tactique",evolution:"Salve de fragmentation"},
+  weapon_flare:{label:"Fusée éclairante",mag:4,interval:150,reload:120,range:240,damage:5,bonus:2,passive:"passive_phosphor",passiveLabel:"Phosphore",evolution:"Halo défensif"},
+  weapon_sentry:{label:"Sentinelle automatique",mag:1,interval:600,reload:900,range:300,damage:7,bonus:2,passive:"passive_circuits",passiveLabel:"Circuits",evolution:"Réseau de sentinelles"},
+  weapon_motion_tracker:{label:"Motion Tracker",mag:1,interval:300,reload:180,range:500,damage:0,bonus:0,passive:"passive_processor",passiveLabel:"Analyseur",evolution:"Cartographie active"},
+  weapon_mines:{label:"Mines",mag:2,interval:180,reload:240,range:200,damage:26,bonus:4,passive:"passive_magazine",passiveLabel:"Chargeur tactique",evolution:"Maillage de mines"},
+  weapon_apc_support:{label:"Soutien APC (simulé)",mag:1,interval:420,reload:480,range:340,damage:35,bonus:6,passive:"passive_logistics",passiveLabel:"Logistique",evolution:"Tir de barrage"},
+  weapon_em_pulse:{label:"Impulsion EMP",mag:2,interval:180,reload:240,range:250,damage:0,bonus:0,passive:"passive_processor",passiveLabel:"Analyseur",evolution:"Réseau perturbateur"},
+  weapon_acid_neutralizer:{label:"Neutralisant acide",mag:2,interval:180,reload:240,range:100,damage:0,bonus:0,passive:"passive_filter",passiveLabel:"Filtre anticorrosion",evolution:"Voile anti-corrosion"}
+});
+export const ENEMY_CAP=180, SLOT_CAP=6;
+export const ELITE_TIMES=Object.freeze([75,120,165,210,255]);
+export const MISSION_DEFS=Object.freeze({
+  mission_extract:{label:"Extraction",requiredCaches:0},
+  mission_salvage:{label:"Récupération des archives",requiredCaches:2}
+});
+export const PASSIVE_IDS=Object.freeze([...new Set([...Object.values(WEAPON_DEFS).map(w=>w.passive),"passive_armor"])]);
+export const PASSIVE_LABELS=Object.freeze({...Object.fromEntries(Object.values(WEAPON_DEFS).map(w=>[w.passive,w.passiveLabel])),passive_armor:"Blindage"});
+export const ROOMS = [[2,13,18,17],[24,5,16,12],[24,23,11,10],[40,22,10,9],[53,11,8,18],[24,36,17,5]];
+export function layout(){
+  const grid = new Uint8Array(COLS*ROWS);
+  const carve = (x,y,w,h)=>{for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)grid[j*COLS+i]=1;};
+  ROOMS.forEach(r=>carve(...r));
+  [[18,19,37,4],[29,16,4,21],[38,10,17,4],[35,25,6,4]].forEach(r=>carve(...r));
+  return grid;
+}
+export const center=(x,y)=>({x:(x+.5)*TILE,y:(y+.5)*TILE});
+export const CACHE_DEFS=Object.freeze([
+  Object.freeze({id:"cache_infirmary",...center(28,28)}),
+  Object.freeze({id:"cache_workshop",...center(45,26)}),
+  Object.freeze({id:"cache_technical",...center(30,38)})
+]);
+export const DOOR_DEFS=Object.freeze([
+  {id:"hangar_bulkhead",x:22,y:19,w:1,h:4},
+  {id:"operations_bulkhead",x:29,y:17,w:4,h:1}
+]);
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const cell=(x,y)=>Math.floor(y/TILE)*COLS+Math.floor(x/TILE);
+export function floor(grid,x,y){
+  return x>=0&&y>=0&&x<COLS*TILE&&y<ROWS*TILE&&grid[cell(x,y)]===1;
+}
+export function fits(grid,x,y,r=9){
+  return floor(grid,x,y)&&floor(grid,x-r,y-r)&&floor(grid,x+r,y-r)&&floor(grid,x-r,y+r)&&floor(grid,x+r,y+r);
+}
+export function move(grid,e,dx,dy){
+  if(fits(grid,e.x+dx,e.y,e.r))e.x+=dx;
+  if(fits(grid,e.x,e.y+dy,e.r))e.y+=dy;
+}
+export function clearLine(grid,a,b){
+  const n=Math.max(1,Math.ceil(dist(a,b)/8));
+  for(let i=0;i<=n;i++)if(!floor(grid,a.x+(b.x-a.x)*i/n,a.y+(b.y-a.y)*i/n))return false;
+  return true;
+}
+const adjacent=i=>[i%COLS>0?i-1:-1,i%COLS<COLS-1?i+1:-1,i>=COLS?i-COLS:-1,i<COLS*(ROWS-1)?i+COLS:-1];
+export function field(grid,origin,radius=0){
+  const d=new Int16Array(grid.length).fill(-1),q=[origin];
+  const pass=i=>{if(!grid[i])return false;if(!radius)return true;const c=center(i%COLS,Math.floor(i/COLS));return fits(grid,c.x,c.y,radius);};
+  if(!pass(origin))return d;
+  d[origin]=0;
+  for(let head=0;head<q.length;head++)for(const n of adjacent(q[head]))if(n>=0&&d[n]<0&&pass(n)){d[n]=d[q[head]]+1;q.push(n);}
+  return d;
+}
+export function pathClear(grid,a,b,radius){
+  const steps=Math.max(1,Math.ceil(dist(a,b)/8));
+  for(let i=0;i<=steps;i++){const t=i/steps;if(!fits(grid,a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t,radius))return false;}
+  return true;
+}
+function doorTiles(def){const cells=[];for(let y=def.y;y<def.y+def.h;y++)for(let x=def.x;x<def.x+def.w;x++)cells.push(y*COLS+x);return cells;}
+export function doorCenter(def){return {x:(def.x+def.w/2)*TILE,y:(def.y+def.h/2)*TILE};}
+export function restoreGrid(s){
+  s.grid=layout();
+  for(const def of DOOR_DEFS)if(!s.doors[def.id])for(const i of doorTiles(def))s.grid[i]=0;
+  rebuildNav(s);
+}
+export function rebuildNav(s){
+  const origin=cell(s.p.x,s.p.y);
+  s.nav=field(s.grid,origin);
+  // The elite is wider than a tile. Find its nearest traversable goal in the player's connected component.
+  let goal=-1,best=Infinity;
+  for(let i=0;i<s.grid.length;i++){if(s.nav[i]<0)continue;const c=center(i%COLS,Math.floor(i/COLS));if(!fits(s.grid,c.x,c.y,17))continue;const score=dist(c,center(origin%COLS,Math.floor(origin/COLS)));if(score<best){best=score;goal=i;}}
+  s.navLarge=field(s.grid,goal,17);
+  s.navOrigin=origin;
+}
+function overlapsDoor(e,def){
+  const r=e.r??12;return e.x+r>def.x*TILE&&e.x-r<(def.x+def.w)*TILE&&e.y+r>def.y*TILE&&e.y-r<(def.y+def.h)*TILE;
+}
+export function toggleDoor(s,id){
+  const def=DOOR_DEFS.find(d=>d.id===id);
+  if(!def||s.state!=="run"||s.paused||dist(s.p,doorCenter(def))>88)return false;
+  // A closed bulkhead always remains locally reopenable from either side.
+  if(s.doors[id]&&[s.p,...s.enemies,...s.sentries].some(e=>!e.dead&&overlapsDoor(e,def)))return false;
+  s.doors[id]=!s.doors[id];
+  restoreGrid(s);
+  event(s,s.doors[id]?"Sas ouvert.":"Sas fermé.");
+  return true;
+}
+export function interactDoor(s){
+  const nearby=DOOR_DEFS.map(d=>({id:d.id,d:dist(s.p,doorCenter(d))})).filter(v=>v.d<=88).sort((a,b)=>a.d-b.d);
+  return nearby.length>0&&toggleDoor(s,nearby[0].id);
+}
+export const cacheCount=s=>s.cacheTerminals.filter(c=>c.claimed).length;
+export function canExtract(s){
+  return s.tick>=DURATION*TICK&&s.bossDefeated&&s.terminal.activated&&
+    cacheCount(s)>=MISSION_DEFS[s.missionId].requiredCaches;
+}
+export function interactCache(s){
+  if(s.state!=="run"||s.paused)return false;
+  const c=s.cacheTerminals.find(c=>!c.claimed&&dist(s.p,c)<48&&clearLine(s.grid,s.p,c));
+  if(!c)return false;
+  c.claimed=true;s.p.xp+=6;
+  // The optional salvage contract calls the horde, not a new canonical creature.
+  s.alarmUntil=Math.max(s.alarmUntil,s.tick+600);
+  s.nextSpawn=Math.min(s.nextSpawn,s.tick+10);
+  event(s,"Archive sécurisée. Activité hostile en hausse.");
+  return true;
+}
+function random(s){let x=s.rng>>>0;x^=x<<13;x^=x>>>17;x^=x<<5;s.rng=x>>>0;return s.rng/4294967296;}
+export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extract"){
+  if(!Object.hasOwn(WEAPON_DEFS,weaponId))throw new Error("Unknown prototype weapon");
+  if(!Object.hasOwn(MISSION_DEFS,missionId))throw new Error("Unknown prototype mission");
+  const w=WEAPON_DEFS[weaponId];
+  const grid=layout(),p={...center(7,21),r:10,hp:100,maxHp:100,ammo:w.mag,mag:w.mag,reload:0,cooldown:0,invuln:0,rank:1,cadence:0,armor:0,level:1,xp:0,angle:0,slow:0};
+  const s={grid,p,seed:seed>>>0,rng:(seed>>>0)||1,tick:0,nextId:1,enemies:[],bullets:[],drops:[],acid:[],state:"run",paused:false,offers:[],kills:0,bossSpawned:false,bossDefeated:false,exit:center(57,20),nextSpawn:60,events:[],shot:0,sentries:[],deployReady:0,chests:[],evolved:false,terminal:{...center(31,10),activated:false},doors:Object.fromEntries(DOOR_DEFS.map(d=>[d.id,true])),weaponId,specialization:0,enemyShots:[],effects:[],supportWeapons:[],extraPassives:{},zones:[],mines:[],strikes:[],radarUntil:0,radarRange:0,eliteMilestones:[],missionId,cacheTerminals:CACHE_DEFS.map(c=>({...c,claimed:false})),alarmUntil:0};
+  rebuildNav(s);return s;
+}
+const stats={warrior:{hp:34,r:10,speed:70,damage:8,xp:3},hugger:{hp:10,r:6,speed:118,damage:4,xp:2},egg:{hp:18,r:12,speed:0,damage:0,xp:2},spitter:{hp:28,r:10,speed:55,damage:5,xp:4},security_synth:{hp:50,r:11,speed:45,damage:7,xp:5},elite:{hp:220,r:17,speed:55,damage:16,xp:15}};
+export function addEnemy(s,type,x,y){
+  if(!Object.hasOwn(stats,type)||!fits(s.grid,x,y,stats[type].r)||s.enemies.length>=ENEMY_CAP)return null;
+  const e={...stats[type],id:s.nextId++,type,x,y,nextHit:0,hatch:0,...(["spitter","security_synth"].includes(type)?{windup:0,spitReady:0,aimAngle:0}:{})};s.enemies.push(e);return e;
+}
+function event(s,text){s.events.push({tick:s.tick,text});if(s.events.length>8)s.events.shift();}
+function spawn(s,type,extra={}){
+  const candidates=ROOMS.flatMap(([x,y,w,h])=>[center(x+2,y+2),center(x+w-3,y+h-3),center(x+w-3,y+2)]);
+  const safe=candidates.filter(v=>dist(v,s.p)>330&&fits(s.grid,v.x,v.y,stats[type].r)&&(type==="elite"?s.navLarge:s.nav)[cell(v.x,v.y)]>=0);
+  if(!safe.length)return false;
+  const v=safe[Math.floor(random(s)*safe.length)];
+  const e=addEnemy(s,type,v.x,v.y);if(!e)return false;Object.assign(e,extra);return true;
+}
+export const needed=p=>8+6*(p.level-1)+Math.max(0,p.level-3)*4;
+export function passiveRank(s,id){
+  if(id==="passive_armor")return s.p.armor;
+  if(id===WEAPON_DEFS[s.weaponId].passive)return s.weaponId==="weapon_m41a"?s.p.cadence:s.specialization;
+  return s.extraPassives[id]??0;
+}
+export function passiveSlots(s){return PASSIVE_IDS.filter(id=>passiveRank(s,id)>0).length;}
+export function equipWeapon(s,id){
+  if(s.state!=="run"&&s.state!=="upgrade")return false;
+  if(!Object.hasOwn(WEAPON_DEFS,id)||id===s.weaponId||s.supportWeapons.some(w=>w.weaponId===id)||1+s.supportWeapons.length>=SLOT_CAP)return false;
+  const w=WEAPON_DEFS[id];s.supportWeapons.push({weaponId:id,rank:1,mag:w.mag,ammo:w.mag,reload:0,cooldown:0,angle:0,evolved:false});return true;
+}
+export function raisePassive(s,id){
+  if(!PASSIVE_IDS.includes(id))return false;
+  const old=passiveRank(s,id);if(old>=5||(old===0&&passiveSlots(s)>=SLOT_CAP))return false;
+  if(id==="passive_armor")s.p.armor++;
+  else if(id===WEAPON_DEFS[s.weaponId].passive){if(s.weaponId==="weapon_m41a")s.p.cadence++;else s.specialization++;}
+  else s.extraPassives[id]=old+1;
+  return true;
+}
+export function upgradeOffers(s){
+  const primary=WEAPON_DEFS[s.weaponId].passive,others=[];
+  for(const id of Object.keys(WEAPON_DEFS))if(id!==s.weaponId){
+    const item=s.supportWeapons.find(w=>w.weaponId===id);
+    if(item){if(item.rank<8)others.push("rank:"+id);}
+    else if(s.supportWeapons.length+1<SLOT_CAP)others.push("equip:"+id);
+  }
+  for(const id of PASSIVE_IDS)if(id!==primary&&id!=="passive_armor"&&passiveRank(s,id)<5&&(passiveRank(s,id)>0||passiveSlots(s)<SLOT_CAP))others.push("passive:"+id);
+  if(passiveRank(s,primary)<5&&(passiveRank(s,primary)>0||passiveSlots(s)<SLOT_CAP))others.push(s.weaponId==="weapon_m41a"?"cadence":"specialization");
+  if(s.p.armor<5&&(s.p.armor>0||passiveSlots(s)<SLOT_CAP))others.push("armor");
+  others.push("heal");
+  const first=s.p.rank<8?["damage"]:[];
+  const offset=(s.p.level-2+others.length)%others.length;
+  return [...first,...others.slice(offset),...others.slice(0,offset)].slice(0,3);
+}
+export function offerLabel(s,id){
+  if(id==="damage")return "Améliorer "+WEAPON_DEFS[s.weaponId].label;
+  if(id==="cadence"||id==="specialization")return WEAPON_DEFS[s.weaponId].passiveLabel;
+  if(id==="armor")return "Blindage";
+  if(id==="heal")return "Soins +25 PV";
+  const [kind,key]=id.split(":");
+  if(kind==="equip")return "Équiper "+WEAPON_DEFS[key].label;
+  if(kind==="rank")return "Améliorer "+WEAPON_DEFS[key].label;
+  return PASSIVE_LABELS[key]??id;
+}
+export function choose(s,id){
+  if(s.state!=="upgrade"||!s.offers.includes(id))return false;
+  let ok=true;
+  if(id==="damage"){if(s.p.rank>=8)return false;s.p.rank++;}
+  else if(id==="cadence"||id==="specialization")ok=raisePassive(s,WEAPON_DEFS[s.weaponId].passive);
+  else if(id==="armor")ok=raisePassive(s,"passive_armor");
+  else if(id==="heal")s.p.hp=Math.min(s.p.maxHp,s.p.hp+25);
+  else if(id.startsWith("equip:"))ok=equipWeapon(s,id.slice(6));
+  else if(id.startsWith("passive:"))ok=raisePassive(s,id.slice(8));
+  else if(id.startsWith("rank:")){const w=s.supportWeapons.find(w=>w.weaponId===id.slice(5));if(!w||w.rank>=8)return false;w.rank++;}
+  else return false;
+  if(!ok)return false;
+  s.state="run";s.offers=[];return true;
+}
+export function deploy(s){
+  if(s.state!=="run"||s.paused||s.tick<s.deployReady||s.sentries.length>=2||!fits(s.grid,s.p.x,s.p.y,12))return false;
+  s.sentries.push({x:s.p.x,y:s.p.y,ammo:45,nextShot:s.tick,expires:s.tick+1800});s.deployReady=s.tick+2400;event(s,"Sentinelle déployée.");return true;
+}
+export function evolve(s){
+  if(s.state!=="run"||s.paused)return false;
+  const i=s.chests.findIndex(c=>dist(s.p,c)<48&&clearLine(s.grid,s.p,c));if(i<0)return false;
+  const eligible=(id,w)=>w.rank>=8&&passiveRank(s,WEAPON_DEFS[id].passive)>=3;
+  if(!s.evolved&&eligible(s.weaponId,s.p)){s.evolved=true;s.chests.splice(i,1);event(s,"Évolution : "+WEAPON_DEFS[s.weaponId].evolution);return true;}
+  const item=s.supportWeapons.find(w=>!w.evolved&&eligible(w.weaponId,w));
+  if(!item)return false;
+  item.evolved=true;s.chests.splice(i,1);event(s,"Évolution : "+WEAPON_DEFS[item.weaponId].evolution);return true;
+}
+function kill(s,e){
+  if(e.dead)return;e.dead=true;s.kills++;s.drops.push({x:e.x,y:e.y,xp:e.xp});
+  if(e.type!=="egg"&&e.type!=="hugger"&&e.type!=="security_synth")s.acid.push({x:e.x,y:e.y,r:e.type==="elite"?35:23,until:s.tick+240});
+  if(e.type==="elite"){if(e.finalElite!==false)s.bossDefeated=true;s.chests.push({x:e.x,y:e.y});event(s,e.finalElite===false?"Élite intermédiaire neutralisé. Coffre disponible.":"Élite final neutralisé. Coffre disponible.");}
+}
+function damage(s,amount){if(s.p.invuln>0)return;s.p.hp=Math.max(0,s.p.hp-amount);s.p.invuln=36;if(!s.p.hp){s.state="dead";event(s,"Signal perdu.");}}
+function fireWeapon(s,id,state,evolved,manualReload=false){
+  const p=s.p,w=WEAPON_DEFS[id],rank=passiveRank(s,w.passive);
+  state.cooldown=Math.max(0,state.cooldown-1);
+  if(state.reload>0&&--state.reload===0)state.ammo=state.mag;
+  if(manualReload&&state.ammo<state.mag&&!state.reload)state.reload=w.reload;
+  const range=w.range+(id==="weapon_m240"?rank*6+(evolved?50:0):id==="weapon_pistol"?rank*14:0);
+  if(!state.reload&&!state.cooldown&&state.ammo&&id==="weapon_motion_tracker"){s.radarUntil=s.tick+180+rank*30+(evolved?120:0);s.radarRange=range+rank*40+(evolved?160:0);state.ammo--;state.cooldown=w.interval;if(!state.ammo)state.reload=w.reload;return;}
+  if(!state.reload&&!state.cooldown&&state.ammo&&id==="weapon_acid_neutralizer"){const radius=range+rank*10+(evolved?50:0),before=s.acid.length;s.acid=s.acid.filter(a=>!(dist(p,a)<=radius&&clearLine(s.grid,p,a)));if(before!==s.acid.length){s.effects.push({x:p.x,y:p.y,angle:0,range:radius,half:Math.PI,until:s.tick+20,kind:"neutralize"});state.ammo--;state.cooldown=w.interval;if(!state.ammo)state.reload=w.reload;}return;}
+  let target=null,score=Infinity;
+  if(!state.reload&&!state.cooldown&&state.ammo)for(const e of s.enemies){
+    const d=dist(p,e),priority=d-(e.type==="hugger"&&d<110?65:0);
+    if(!e.dead&&(id!=="weapon_em_pulse"||e.type==="security_synth")&&d<range&&priority<score&&clearLine(s.grid,p,e)){target=e;score=priority;}
+  }
+  if(target&&id==="weapon_sentry"&&(s.sentries.length>=2||!fits(s.grid,p.x,p.y,12)))target=null;
+  if(target&&id==="weapon_mines"&&(s.mines.length>=12||!fits(s.grid,p.x,p.y,8)))target=null;
+  if(target&&id==="weapon_apc_support"&&s.strikes.length>=6)target=null;
+  if(target){
+    state.angle=Math.atan2(target.y-p.y,target.x-p.x);state.ammo--;
+    state.cooldown=Math.max(5,w.interval-(id==="weapon_m41a"?rank:0));s.shot++;
+    const power=w.damage+(state.rank-1)*w.bonus,a=state.angle;
+    if(id==="weapon_sentry"){
+      s.sentries.push({x:p.x,y:p.y,ammo:45,nextShot:s.tick,expires:s.tick+1800+rank*60,damage:power,interval:evolved?12:18,range:300+rank*10+(evolved?50:0)});
+    }else if(id==="weapon_mines"){
+      s.mines.push({x:p.x,y:p.y,armAt:s.tick+30,until:s.tick+1200,damage:power,blast:48+rank*3+(evolved?18:0)});
+    }else if(id==="weapon_apc_support"){
+      s.strikes.push({x:target.x,y:target.y,at:s.tick+90,damage:power,blast:55+rank*5+(evolved?25:0)});
+    }else if(id==="weapon_em_pulse"){
+      const radius=range+rank*12+(evolved?65:0);
+      for(const e of s.enemies)if(e.type==="security_synth"&&!e.dead&&dist(p,e)<=radius&&clearLine(s.grid,p,e)){e.stunUntil=s.tick+120+rank*20+(evolved?60:0);e.windup=0;}
+      s.effects.push({x:p.x,y:p.y,angle:0,range:radius,half:Math.PI,until:s.tick+20,kind:"emp"});
+    }else if(id==="weapon_m240"){
+      const half=evolved?.75:.45;
+      s.effects.push({x:p.x,y:p.y,angle:a,range,half,until:s.tick+12});
+      for(const e of s.enemies){const delta=Math.atan2(Math.sin(Math.atan2(e.y-p.y,e.x-p.x)-a),Math.cos(Math.atan2(e.y-p.y,e.x-p.x)-a));if(!e.dead&&dist(p,e)<=range&&Math.abs(delta)<=half&&clearLine(s.grid,p,e)){e.hp-=power;if(e.hp<=0)kill(s,e);}}
+    }else if(id==="weapon_grenades"){
+      const d=dist(p,target),speed=240;
+      s.bullets.push({x:p.x,y:p.y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,damage:power,life:Math.max(1,Math.ceil(d/(speed/TICK))),kind:"grenade",blast:42+rank*3+(evolved?20:0)});
+    }else if(id==="weapon_flare"){
+      s.zones.push({x:target.x,y:target.y,r:evolved?65:36,damage:power,until:s.tick+180+rank*30,nextTick:s.tick+1});
+    }else{
+      const offsets=id==="weapon_m41a"&&evolved?[-.12,0,.12]:id==="weapon_m56"&&evolved?[-.04,.04]:[0];
+      const spread=id==="weapon_m56"?(random(s)-.5)*.18/(1+rank*.5):0;
+      for(const offset of offsets){const q=a+offset+spread;s.bullets.push({x:p.x,y:p.y,vx:Math.cos(q)*480,vy:Math.sin(q)*480,damage:power,life:Math.ceil(range/8),...(id==="weapon_pistol"&&evolved?{pierce:1,hitIds:[]}:{})});}
+    }
+  }
+  if(!state.ammo&&!state.reload)state.reload=w.reload;
+}
+function explode(s,b){
+  s.effects.push({x:b.x,y:b.y,angle:0,range:b.blast,half:Math.PI,until:s.tick+12});
+  for(const e of s.enemies)if(!e.dead&&dist(b,e)<=b.blast+e.r&&clearLine(s.grid,b,e)){e.hp-=b.damage;if(e.hp<=0)kill(s,e);}
+}
+export function step(s,input={}){
+  if(s.state!=="run"||s.paused)return;
+  const p=s.p;s.tick++;if(input.deploy)deploy(s);p.invuln=Math.max(0,p.invuln-1);p.slow=Math.max(0,p.slow-1);
+  let dx=Number(input.x)||0,dy=Number(input.y)||0;let mag=Math.hypot(dx,dy);
+  if(mag>0){const speed=(p.slow?105:180)/TICK;move(s.grid,p,dx/Math.max(1,mag)*speed,dy/Math.max(1,mag)*speed);}
+  if(s.navOrigin!==cell(p.x,p.y)||s.tick%60===1)rebuildNav(s);
+  if(input.door)interactDoor(s);
+  const seconds=s.tick/TICK;
+  if(s.tick>=s.nextSpawn){
+    const alarm=s.tick<s.alarmUntil;
+    const roll=random(s);
+    const type=alarm&&roll<.45?"hugger":seconds>110&&roll<.09?"security_synth":seconds>90&&roll<.20?"spitter":seconds>60&&roll<.36?"hugger":seconds>20&&roll<.45?"egg":"warrior";
+    if(s.enemies.length<ENEMY_CAP-1)spawn(s,type);
+    const interval=Math.max(22,100-Math.floor(seconds/4));
+    s.nextSpawn=s.tick+(alarm?Math.max(14,Math.floor(interval*.65)):interval);
+  }
+  if(seconds>=300&&!s.bossSpawned&&spawn(s,"elite",{finalElite:true})){s.bossSpawned=true;event(s,"ALERTE : élite final détecté.");}
+  else if(seconds<300){const due=ELITE_TIMES.find(t=>seconds>=t&&!s.eliteMilestones.includes(t));if(due!==undefined&&spawn(s,"elite",{finalElite:false,hp:100+due/3})){s.eliteMilestones.push(due);event(s,"ALERTE : élite intermédiaire détecté.");}}
+  fireWeapon(s,s.weaponId,p,s.evolved,!!input.reload);
+  for(const item of s.supportWeapons)fireWeapon(s,item.weaponId,item,item.evolved);
+  s.sentries=s.sentries.filter(t=>t.ammo>0&&t.expires>s.tick);
+  for(const t of s.sentries){if(s.tick<t.nextShot)continue;let target=null,range=t.range??300;for(const e of s.enemies){const d=dist(t,e);if(!e.dead&&d<range&&clearLine(s.grid,t,e)){target=e;range=d;}}if(target){const a=Math.atan2(target.y-t.y,target.x-t.x);s.bullets.push({x:t.x,y:t.y,vx:Math.cos(a)*480,vy:Math.sin(a)*480,damage:t.damage??7,life:Math.ceil((t.range??300)/8)});t.ammo--;t.nextShot=s.tick+(t.interval??18);}}
+  for(const b of s.bullets){if(b.life<=0)continue;const px=b.x,py=b.y;b.x+=b.vx/TICK;b.y+=b.vy/TICK;b.life--;
+    if(b.kind==="grenade"){if(!floor(s.grid,b.x,b.y)){b.x=px;b.y=py;b.life=0;}if(s.enemies.some(e=>!e.dead&&dist(b,e)<e.r+3))b.life=0;if(b.life<=0)explode(s,b);continue;}
+    if(!floor(s.grid,b.x,b.y)){b.life=0;continue;}
+    for(const e of s.enemies)if(!e.dead&&dist(b,e)<e.r+3&&!(b.hitIds||[]).includes(e.id)){e.hp-=b.damage;if(e.hp<=0)kill(s,e);if(b.pierce>0){b.pierce--;b.hitIds.push(e.id);}else b.life=0;break;}
+  }
+  s.bullets=s.bullets.filter(b=>b.life>0);
+  s.mines=s.mines.filter(m=>{if(s.tick>=m.until)return false;if(s.tick>=m.armAt&&s.enemies.some(e=>!e.dead&&dist(m,e)<35+e.r&&clearLine(s.grid,m,e))){if(floor(s.grid,m.x,m.y))explode(s,m);return false;}return true;});
+  s.strikes=s.strikes.filter(m=>{if(s.tick<m.at)return true;if(floor(s.grid,m.x,m.y))explode(s,m);return false;});
+  s.zones=s.zones.filter(z=>z.until>s.tick);
+  for(const z of s.zones)if(s.tick>=z.nextTick){z.nextTick=s.tick+30;for(const e of s.enemies)if(!e.dead&&dist(z,e)<=z.r+e.r&&clearLine(s.grid,z,e)){e.hp-=z.damage;if(e.hp<=0)kill(s,e);}}
+  for(const e of [...s.enemies]){
+    if(e.dead)continue;
+    const d=dist(e,p);
+    if(e.type==="egg"){if(d<100&&clearLine(s.grid,e,p)){e.hatch++;if(e.hatch>=75){const h=addEnemy(s,"hugger",e.x,e.y);if(h){e.dead=true;event(s,"Œuf ouvert.");}}}continue;}
+    if((e.stunUntil??0)>s.tick)continue;
+    if(e.type==="spitter"||e.type==="security_synth"){
+      if(e.windup>0){e.windup--;if(e.windup===0&&clearLine(s.grid,e,p)){const kinetic=e.type==="security_synth",speed=kinetic?270:210;s.enemyShots.push({x:e.x,y:e.y,vx:Math.cos(e.aimAngle)*speed,vy:Math.sin(e.aimAngle)*speed,life:100,damage:kinetic?7:9,...(kinetic?{kind:"kinetic"}:{})});e.spitReady=s.tick+150;}continue;}
+      if(d<300&&d>65&&clearLine(s.grid,e,p)){if(s.tick>=e.spitReady){e.windup=36;e.aimAngle=Math.atan2(p.y-e.y,p.x-e.x);}continue;}
+    }
+    let dest=p;
+    if(!pathClear(s.grid,e,p,e.r)){
+      const i=cell(e.x,e.y),nav=e.r>16?s.navLarge:s.nav;
+      const here=center(i%COLS,Math.floor(i/COLS));
+      const valid=adjacent(i).filter(n=>n>=0&&nav[n]>=0&&(nav[i]<0||nav[n]<nav[i]));
+      valid.sort((a,b)=>nav[a]-nav[b]);
+      dest=e;
+      // Prefer a forward traversable waypoint; only recenter if no forward step is safe.
+      // Recentering unconditionally would oscillate before the actor crosses a tile boundary.
+      for(const n of valid){const c=center(n%COLS,Math.floor(n/COLS));if(pathClear(s.grid,e,c,e.r)){dest=c;break;}}
+      if(dest===e&&nav[i]>=0&&dist(e,here)>2&&pathClear(s.grid,e,here,e.r))dest=here;
+    }
+    const l=dist(e,dest);
+    if(l>2){const amount=Math.min(l,e.speed/TICK);move(s.grid,e,(dest.x-e.x)/l*amount,(dest.y-e.y)/l*amount);}
+    if(dist(e,p)<e.r+p.r+3&&s.tick>=e.nextHit&&clearLine(s.grid,e,p)){
+      damage(s,Math.max(1,e.damage-p.armor));e.nextHit=s.tick+50;if(e.type==="hugger")p.slow=60;
+    }
+  }
+  s.enemies=s.enemies.filter(e=>!e.dead);
+  for(const b of s.enemyShots){b.x+=b.vx/TICK;b.y+=b.vy/TICK;b.life--;if(!floor(s.grid,b.x,b.y)){b.life=0;continue;}if(dist(p,b)<p.r+5){damage(s,b.damage);b.life=0;}if(b.life===0&&b.kind!=="kinetic")s.acid.push({x:b.x,y:b.y,r:16,until:s.tick+120});}
+  s.enemyShots=s.enemyShots.filter(b=>b.life>0);
+  s.effects=s.effects.filter(e=>e.until>s.tick);
+  s.acid=s.acid.filter(a=>a.until>s.tick);
+  if(s.acid.some(a=>dist(a,p)<a.r+p.r&&clearLine(s.grid,a,p))&&s.tick%20===0)damage(s,Math.max(1,3-Math.floor(passiveRank(s,"passive_filter")/2)));
+  s.drops=s.drops.filter(o=>{const d=dist(o,p);if(d<48&&clearLine(s.grid,o,p)){p.xp+=o.xp;return false;}return true;});
+  if(s.state==="dead")return;
+  if(input.interact){if(!s.terminal.activated&&dist(p,s.terminal)<48&&clearLine(s.grid,p,s.terminal)){s.terminal.activated=true;event(s,"Relais activé.");}else if(!interactCache(s))evolve(s);}
+  if(canExtract(s)&&dist(p,s.exit)<40&&input.interact){s.state="won";event(s,"Extraction réussie.");return;}
+  if(p.xp>=needed(p)){p.xp-=needed(p);p.level++;
+    s.offers=upgradeOffers(s);
+    s.state="upgrade";}
+}
+export function snapshot(s){return JSON.stringify({tick:s.tick,rng:s.rng,p:s.p,enemies:s.enemies,bullets:s.bullets,drops:s.drops,acid:s.acid,state:s.state,kills:s.kills,bossSpawned:s.bossSpawned,bossDefeated:s.bossDefeated,sentries:s.sentries,deployReady:s.deployReady,chests:s.chests,evolved:s.evolved,terminal:s.terminal,doors:s.doors,weaponId:s.weaponId,specialization:s.specialization,enemyShots:s.enemyShots,effects:s.effects,supportWeapons:s.supportWeapons,extraPassives:s.extraPassives,zones:s.zones,mines:s.mines,strikes:s.strikes,radarUntil:s.radarUntil,radarRange:s.radarRange,eliteMilestones:s.eliteMilestones,missionId:s.missionId,cacheTerminals:s.cacheTerminals,alarmUntil:s.alarmUntil});}

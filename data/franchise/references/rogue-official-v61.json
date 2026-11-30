@@ -1,0 +1,452 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "official": "https://alienrogueincursion.com/evolved/",
+    "artist": "https://iammalte.artstation.com/projects/Ez1D1v",
+    "gallery": "https://www.avpgalaxy.net/games/alien-rogue-incursion/gallery/concept-art/",
+    "steam": "https://store.steampowered.com/app/219441/Aliens_Colonial_Marines_Reconnaissance_Pack/"
+  },
+  "records": [
+    {
+      "id": "v61-001",
+      "work": "Alien Rogue Incursion Evolved Edition",
+      "name": "Zula Hendricks",
+      "kind": "character",
+      "sourceIds": [
+        "official"
+      ],
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "observedViews": [
+        {
+          "url": "https://alienrogueincursion.com/evolved/img/zula-hendricks.webp",
+          "angle": "front three-quarter cropped promotional render",
+          "observations": "Weathered blue-green chest armor and shoulder plates, pale buckled shoulder straps, headset and dark gloves, long firearm. Lower legs and back not visible.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ]
+    },
+    {
+      "id": "v61-002",
+      "work": "Alien Rogue Incursion Evolved Edition",
+      "name": "Davis 01",
+      "kind": "character",
+      "sourceIds": [
+        "official"
+      ],
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "observedViews": [
+        {
+          "url": "https://alienrogueincursion.com/evolved/img/davis-01.webp",
+          "angle": "front cropped promotional render",
+          "observations": "Bald head, black rectangular glasses, olive sleeves, dark padded vest, gloves, shoulder light and long gun. Lower legs and rear missing.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ]
+    },
+    {
+      "id": "v61-003",
+      "work": "Alien Rogue Incursion Evolved Edition",
+      "name": "Benjamin Carver",
+      "kind": "character",
+      "sourceIds": [
+        "official"
+      ],
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "observedViews": [
+        {
+          "url": "https://alienrogueincursion.com/evolved/img/benjamin-carver-1200x1335.webp",
+          "angle": "front cropped promotional render",
+          "observations": "Green helmet cover, chin strap, head-mounted device, camouflaged armor marked CARVER, shoulder lamp and black groin protection. Rear and feet missing.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ]
+    },
+    {
+      "id": "v61-004",
+      "work": "Alien Rogue Incursion Evolved Edition",
+      "name": "Warrior Xenomorph",
+      "kind": "bioform",
+      "sourceIds": [
+        "official"
+      ],
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "observedViews": [
+        {
+          "url": "https://alienrogueincursion.com/evolved/img/warrior-xenomorph-1200x1335.webp",
+          "angle": "three-quarter front cropped promotional render",
+          "observations": "Glossy black dome with rear ridges, exposed ribbed facial tubing and thoracic ribs, long clawed hands and segmented bladed tail curling across foreground.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        },
+        {
+          "url": "https://alienrogueincursion.com/evolved/img/xenomorph-warrior-alt.webp",
+          "angle": "side three-quarter cropped promotional render",
+          "observations": "Blue-lit close-up shows dome, facial tubes, teeth, two prominent dorsal protrusions and ribbed forearm. Lighting variation is not evidence of a new caste.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ]
+    },
+    {
+      "id": "v61-005",
+      "work": "Alien Rogue Incursion Evolved Edition",
+      "name": "Praetorian Xenomorph",
+      "kind": "bioform",
+      "sourceIds": [
+        "official"
+      ],
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "observedViews": [
+        {
+          "url": "https://alienrogueincursion.com/evolved/img/praetorian-xenomorph-1200x1335.webp",
+          "angle": "frontal cropped promotional render",
+          "observations": "Broad layered crest with central raised ridge, slate blue-grey chitin, raised dorsal tubes, claws and curved segmented tail. Lower legs and back missing.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ]
+    },
+    {
+      "id": "v61-006",
+      "work": "Alien Rogue Incursion Evolved Edition",
+      "name": "Facehugger",
+      "kind": "bioform",
+      "sourceIds": [
+        "official"
+      ],
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "observedViews": [
+        {
+          "url": "https://alienrogueincursion.com/evolved/img/facehugger-1200x1335.webp",
+          "angle": "oblique underside/side promotional render",
+          "observations": "Pale ivory articulated fingers, reddish underside, segmented tail curved upward. Other orientations and animation absent.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ]
+    },
+    {
+      "id": "v61-007",
+      "work": "Alien Rogue Incursion Evolved Edition",
+      "name": "Ovomorph",
+      "kind": "bioform",
+      "sourceIds": [
+        "official"
+      ],
+      "evidenceStatus": "direct_fetch_failed",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "attemptedUrls": [
+        "https://alienrogueincursion.com/evolved/img/ovomorph-1200x1335.webp",
+        "https://alienrogueincursion.com/evolved/img/ovomorph-th.webp"
+      ],
+      "note": "Both official image links returned internal fetch errors; page confirms identity but not visual details."
+    },
+    {
+      "id": "v61-008",
+      "work": "Alien Rogue Incursion Evolved Edition",
+      "name": "LV-354 Purdan",
+      "kind": "planet",
+      "sourceIds": [
+        "official"
+      ],
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "observedViews": [
+        {
+          "url": "https://alienrogueincursion.com/evolved/img/purdan.webp",
+          "angle": "planetary promotional render",
+          "observations": "Pale rough surface with reddish branching fissures, dark shaded hemisphere. No geographic scale or complete map inferred.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ]
+    },
+    {
+      "id": "v61-009",
+      "work": "Alien Rogue Incursion Evolved Edition",
+      "name": "Castor's Cradle",
+      "kind": "environment",
+      "sourceIds": [
+        "official"
+      ],
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "observedViews": [
+        {
+          "url": "https://alienrogueincursion.com/evolved/img/castors-cradle-224-240-dual-image.webp",
+          "angle": "two exterior views in one image",
+          "observations": "GES-branded industrial structures, covered walkway, red warning lights, snow-covered ground, dish and fire-lit industrial vehicle; no canonical floor plan inferred.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ]
+    },
+    {
+      "id": "v61-010",
+      "work": "Alien Rogue Incursion Evolved Edition",
+      "name": "Blue Camo Armor Skin",
+      "kind": "edition_content",
+      "sourceIds": [
+        "official"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "edition": "Deluxe",
+      "note": "Official product page lists content; exact outfit/weapon imagery not inspected."
+    },
+    {
+      "id": "v61-011",
+      "work": "Alien Rogue Incursion Evolved Edition",
+      "name": "Blue Camo Weapon Skin",
+      "kind": "edition_content",
+      "sourceIds": [
+        "official"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "edition": "Deluxe",
+      "note": "Official product page lists content; exact outfit/weapon imagery not inspected."
+    },
+    {
+      "id": "v61-012",
+      "work": "Alien Rogue Incursion Evolved Edition",
+      "name": "Romulus Inspired Armor Skin",
+      "kind": "edition_content",
+      "sourceIds": [
+        "official"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "edition": "Switch 2 Standard/Deluxe timed exclusive",
+      "note": "Official product page lists content; exact outfit/weapon imagery not inspected."
+    },
+    {
+      "id": "v61-013",
+      "work": "Alien Rogue Incursion Evolved Edition",
+      "name": "Romulus Inspired Weapon Skin",
+      "kind": "edition_content",
+      "sourceIds": [
+        "official"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "edition": "Switch 2 Standard/Deluxe timed exclusive",
+      "note": "Official product page lists content; exact outfit/weapon imagery not inspected."
+    },
+    {
+      "id": "v61-014",
+      "work": "Alien Rogue Incursion Evolved Edition",
+      "name": "Digital in-game artbook",
+      "kind": "edition_content",
+      "sourceIds": [
+        "official"
+      ],
+      "evidenceStatus": "text_checked",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "edition": "Deluxe",
+      "note": "Official product page lists content; exact outfit/weapon imagery not inspected."
+    },
+    {
+      "id": "v61-015",
+      "work": "Alien Rogue Incursion production art",
+      "name": "Errol Stange concept gallery",
+      "kind": "artist_gallery_index",
+      "sourceIds": [
+        "gallery"
+      ],
+      "evidenceStatus": "index_text_checked",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "reportedImageCount": 13,
+      "note": "Archive index count, not unique designs; individual pictures not inspected in this pass."
+    },
+    {
+      "id": "v61-016",
+      "work": "Alien Rogue Incursion production art",
+      "name": "Francesco Puddu concept gallery",
+      "kind": "artist_gallery_index",
+      "sourceIds": [
+        "gallery"
+      ],
+      "evidenceStatus": "index_text_checked",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "reportedImageCount": 69,
+      "note": "Archive index count, not unique designs; individual pictures not inspected in this pass."
+    },
+    {
+      "id": "v61-017",
+      "work": "Alien Rogue Incursion production art",
+      "name": "Jason Lewis concept gallery",
+      "kind": "artist_gallery_index",
+      "sourceIds": [
+        "gallery"
+      ],
+      "evidenceStatus": "index_text_checked",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "reportedImageCount": 22,
+      "note": "Archive index count, not unique designs; individual pictures not inspected in this pass."
+    },
+    {
+      "id": "v61-018",
+      "work": "Alien Rogue Incursion production art",
+      "name": "Momo Koshu concept gallery",
+      "kind": "artist_gallery_index",
+      "sourceIds": [
+        "gallery"
+      ],
+      "evidenceStatus": "index_text_checked",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "reportedImageCount": 6,
+      "note": "Archive index count, not unique designs; individual pictures not inspected in this pass."
+    },
+    {
+      "id": "v61-019",
+      "work": "Alien Rogue Incursion production art",
+      "name": "Nestor Villegas II concept gallery",
+      "kind": "artist_gallery_index",
+      "sourceIds": [
+        "gallery"
+      ],
+      "evidenceStatus": "index_text_checked",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "reportedImageCount": 23,
+      "note": "Archive index count, not unique designs; individual pictures not inspected in this pass."
+    },
+    {
+      "id": "v61-020",
+      "work": "Alien Rogue Incursion production art",
+      "name": "Miscellaneous concept gallery",
+      "kind": "artist_gallery_index",
+      "sourceIds": [
+        "gallery"
+      ],
+      "evidenceStatus": "index_text_checked",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "reportedImageCount": 7,
+      "note": "Archive index count, not unique designs; individual pictures not inspected in this pass."
+    },
+    {
+      "id": "v61-021",
+      "work": "Alien Rogue Incursion production art",
+      "name": "Malte Resenberger-Loosmann early asset presentations",
+      "kind": "cut_content_candidate_family",
+      "sourceIds": [
+        "artist"
+      ],
+      "evidenceStatus": "artist_caption_checked",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "captionCount": 6,
+      "note": "Six caption occurrences explicitly describe early-stage assets absent from the final game. No image inspection or unique asset count claimed; exact names pending."
+    },
+    {
+      "id": "v61-022",
+      "work": "Alien Rogue Incursion production art",
+      "name": "Malte Resenberger-Loosmann altered asset presentations",
+      "kind": "concept_variant_family",
+      "sourceIds": [
+        "artist"
+      ],
+      "evidenceStatus": "artist_caption_checked",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "captionCount": 5,
+      "additionalMixedGroup": 1,
+      "note": "Five single-asset captions and one mixed-group caption report changes in the final version. Do not infer which meshes changed."
+    },
+    {
+      "id": "v61-023",
+      "work": "Aliens Colonial Marines",
+      "name": "Reconnaissance DLC skin name recheck",
+      "kind": "unresolved_customization_family",
+      "sourceIds": [
+        "steam"
+      ],
+      "evidenceStatus": "publisher_text_checked",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "note": "Publisher confirms class-specific skins, heads, fatalities but does not name each. No invented individual names."
+    }
+  ],
+  "review": {
+    "observedFiles": 9,
+    "failedFetches": 2,
+    "artistIndexReportedImages": 140,
+    "rights": "not_cleared",
+    "note": "Direct published renders opened by the web tool; promotional render not automatically exact in-game mesh. No third-party image copied."
+  }
+}

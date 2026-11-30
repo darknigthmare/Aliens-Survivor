@@ -1,0 +1,27 @@
+# Prototype technique P0 — original outpost
+Lancer depuis la racine du dépôt avec `python3 -m http.server 8000`, puis ouvrir http://localhost:8000/prototype/. Sans dépendance ni réseau externe. Tests : `node --test prototype/core.test.mjs`.
+
+Ce spike est distinct de la production finale : carte originale à six salles reliées, géométrie temporaire, simulation 60 ticks/s, déplacement clavier/tactile, M41A de test, trois archétypes de menace, XP et choix, acide, radar schématique, élite de test et extraction à six minutes. Aucun asset Alien commercial n'est embarqué. Les valeurs ne sont pas équilibrées. La carte ne représente pas le plan canonique de Hadley's Hope; l'élite n'est pas une Reine. Pas de sauvegarde, gamepad, son, IA avancée, door interactions, évolution de recette, benchmark 500/1500, sprites 1:1 ou intégration des autres modes. Tests de logique automatisés; le navigateur, la lisibilité et le parcours complet restent à tester manuellement.
+
+## v0.60
+Relais obligatoire avant extraction (E), sentinelle tactique F (45 tirs, durée 30 s et recharge 40 s, valeurs de test), coffre d'élite et évolution M41A au rang 8 avec Cadence 3. Les projectiles de l'évolution sont distincts. Tests supplémentaires ciblés. Aucun nouveau sprite ni son. Aucun playtest de l'interface ou équilibrage réel certifié.
+
+
+## v0.61
+Deux sas interactifs avec G (ou bouton tactile), réouverture locale, refus de fermer sur un acteur; la navigation recalcule les zones accessibles et utilise un champ spécifique pour l'élite de rayon supérieur à 16. Sauvegarde/reprise manuelle locale version 1, inclut objectifs, RNG, ennemis, projectiles, portes et choix d'amélioration. Reprise d'une partie active en pause. Pas de synchronisation cloud, ni migration d'une sauvegarde antérieure (aucune version précédente). Les valeurs, performances et l'interface restent à tester en jeu; aucun sprite final.
+
+
+## v0.62
+Choix d'une arme de départ parmi M41A, M56, M240 et pistolet de service. Quatre profils et recettes liés aux IDs de la bible. M240 utilise un cône de dégâts et un effet temporaire; le Spitter de l'univers étendu avertit avant un projectile autonome. Ce mélange appartient exclusivement au banc d'essai original (pas une campagne cinéma). Sauvegarde v2 avec migration v1 testée. Un seul emplacement d'arme principale; pas encore de build 6+6, de modèles finaux, de sons, de validation navigateur ni d'équilibrage.
+
+
+## v0.63
+Six profils : M41A, M56, M240, pistolet, grenades, fusée. Acquisition pendant la montée de niveau, six armes uniques simultanées et six passifs parmi sept disponibles; munitions/recharge indépendantes. Grenade projectile/zone d'explosion et fusée zone persistante. Une évolution par coffre, première arme admissible en priorité. Un seul coffre d'élite obtenu naturellement actuellement; plusieurs évolutions dans une partie ne sont donc pas encore garanties. Sauvegardes v3 avec migration v1/v2. Rendu debug, aucun sprite final, équilibrage et playtest navigateur non évalués.
+
+
+## v0.64
+Les douze IDs d'armes de data/weapons.json possèdent un comportement prototype. Six slots simultanés, passifs partagés dédoublonnés. Sentinelle automatique, radar à impulsion, mine armée, barrage APC simulé, EMP contre synthétique original de test et neutralisation d'acide. Cinq élites intermédiaires planifiées à 75/120/165/210/255 s plus élite final à 300 s; apparition dépend de la place et de la navigation. Chaque élimination donne un coffre, seule l'élimination finale autorise l'extraction. Save v4 migrée des v1/v2/v3 (anciens jalons écoulés non rejoués). Pas de véhicule APC jouable ni de modèle canonique du synthétique; valeurs, parcours complet et interface à tester. Aucun sprite ou son final.
+
+
+## v0.65 — Contrats Extraction / Archives
+Deux contrats de la même carte de test. Le mode Archives ajoute trois caisses originales (infirmerie, atelier, local technique); au moins deux caisses doivent être récupérées avec E, à courte distance et avec ligne de vue, avant l'extraction. Chaque récupération donne 6 XP de test et déclenche 10 s d'alarme : apparitions plus fréquentes et davantage de Facehuggers. Le contrat Extraction conserve ses conditions v0.64. La sauvegarde v5 stocke le contrat, les trois états de caisses et l'alarme; migration des v1–v4. Tests Node supplémentaires. Ces caisses ne sont pas des objets canoniques, et ni sprite 1:1, ni campagne finale, ni playtest navigateur ne sont revendiqués.

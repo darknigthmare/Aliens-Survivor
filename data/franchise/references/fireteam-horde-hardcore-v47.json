@@ -1,0 +1,659 @@
+{
+  "sources": {
+    "official": "https://www.aliensfireteamelite.com/en/releasenotes/"
+  },
+  "records": [
+    {
+      "id": "v47-1",
+      "work": "Fireteam Elite",
+      "group": "Ruptured Cistern",
+      "kind": "emote",
+      "name": "Respect",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-2",
+      "work": "Fireteam Elite",
+      "group": "Ruptured Cistern",
+      "kind": "emote",
+      "name": "Elaborate Bow",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-3",
+      "work": "Fireteam Elite",
+      "group": "Ruptured Cistern",
+      "kind": "emote",
+      "name": "Fist Pump High",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-4",
+      "work": "Fireteam Elite",
+      "group": "Ruptured Cistern",
+      "kind": "weapon_color",
+      "name": "Warped Mesh Assassin",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-5",
+      "work": "Fireteam Elite",
+      "group": "Ruptured Cistern",
+      "kind": "weapon_color",
+      "name": "Warped Mesh Ranger",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-6",
+      "work": "Fireteam Elite",
+      "group": "Ruptured Cistern",
+      "kind": "weapon_color",
+      "name": "Warped Mesh Freelancer",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-7",
+      "work": "Fireteam Elite",
+      "group": "Ruptured Cistern",
+      "kind": "decal",
+      "name": "Peace Through Superior Firepower",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-8",
+      "work": "Fireteam Elite",
+      "group": "Likasi Tower",
+      "kind": "emote",
+      "name": "Weapon Check",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-9",
+      "work": "Fireteam Elite",
+      "group": "Likasi Tower",
+      "kind": "decal",
+      "name": "Corpsman Up",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-10",
+      "work": "Fireteam Elite",
+      "group": "Restock Turrets",
+      "kind": "decal",
+      "name": "Little Buddy",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-11",
+      "work": "Fireteam Elite",
+      "group": "Restock Turrets",
+      "kind": "decal",
+      "name": "Substantial Value",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-12",
+      "work": "Fireteam Elite",
+      "group": "Horde",
+      "kind": "outfit",
+      "name": "Lancer Horde Slayer",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-13",
+      "work": "Fireteam Elite",
+      "group": "Hardcore update",
+      "kind": "weapon_color",
+      "name": "Strawberry",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-14",
+      "work": "Fireteam Elite",
+      "group": "Hardcore update",
+      "kind": "weapon_color",
+      "name": "Surplus",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-15",
+      "work": "Fireteam Elite",
+      "group": "Hardcore update",
+      "kind": "weapon_color",
+      "name": "Expanse Zenith",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-16",
+      "work": "Fireteam Elite",
+      "group": "Hardcore update",
+      "kind": "weapon_color",
+      "name": "Expanse Sunset",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-17",
+      "work": "Fireteam Elite",
+      "group": "Hardcore update",
+      "kind": "weapon_color",
+      "name": "Expanse Twilight",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-18",
+      "work": "Fireteam Elite",
+      "group": "Hardcore update",
+      "kind": "weapon_color",
+      "name": "Expanse Daybreak",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-19",
+      "work": "Fireteam Elite",
+      "group": "Hardcore update",
+      "kind": "decal",
+      "name": "Bug Sprayer",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-20",
+      "work": "Fireteam Elite",
+      "group": "Hardcore update",
+      "kind": "decal",
+      "name": "Harsh Language",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-21",
+      "work": "Fireteam Elite",
+      "group": "Hardcore update",
+      "kind": "decal",
+      "name": "Spirit of 2176",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-22",
+      "work": "Fireteam Elite",
+      "group": "Hardcore update",
+      "kind": "decal",
+      "name": "Nearfields",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-23",
+      "work": "Fireteam Elite",
+      "group": "Hardcore update",
+      "kind": "decal",
+      "name": "Goodbye Mousey",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-24",
+      "work": "Fireteam Elite",
+      "group": "Hardcore update",
+      "kind": "emote",
+      "name": "Pose - Confident",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-25",
+      "work": "Fireteam Elite",
+      "group": "Hardcore update",
+      "kind": "emote",
+      "name": "Dance - Chicken",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-26",
+      "work": "Fireteam Elite",
+      "group": "Hardcore update",
+      "kind": "emote",
+      "name": "Dust Off",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-27",
+      "work": "Fireteam Elite",
+      "group": "Hardcore update",
+      "kind": "emote",
+      "name": "Sneaky",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-28",
+      "work": "Fireteam Elite",
+      "group": "Hardcore update",
+      "kind": "emote",
+      "name": "Pump Iron",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-29",
+      "work": "Fireteam Elite",
+      "group": "Hardcore update",
+      "kind": "head",
+      "name": "Protective Headset",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-30",
+      "work": "Fireteam Elite",
+      "group": "Hardcore update",
+      "kind": "attachment",
+      "name": "Slanted Brake",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-31",
+      "work": "Fireteam Elite",
+      "group": "Hardcore update",
+      "kind": "attachment",
+      "name": "Slotted Bell Brake",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-32",
+      "work": "Fireteam Elite",
+      "group": "Hardcore update",
+      "kind": "attachment",
+      "name": "Alloy Muzzle Brake",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-33",
+      "work": "Fireteam Elite",
+      "group": "Hardcore update",
+      "kind": "attachment",
+      "name": "Riser Mount MDS",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-34",
+      "work": "Fireteam Elite",
+      "group": "Hardcore update",
+      "kind": "attachment",
+      "name": "Illuminated Reflex Sight",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-35",
+      "work": "Fireteam Elite",
+      "group": "Hardcore update",
+      "kind": "attachment",
+      "name": "T22E4 Sargodha N-HANCE",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-36",
+      "work": "Fireteam Elite",
+      "group": "Hardcore update",
+      "kind": "attachment",
+      "name": "Stabilizing Magazine",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-37",
+      "work": "Fireteam Elite",
+      "group": "Hardcore update",
+      "kind": "attachment",
+      "name": "Compound Magazine",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-38",
+      "work": "Fireteam Elite",
+      "group": "Hardcore update",
+      "kind": "attachment",
+      "name": "Scout Magazine",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-39",
+      "work": "Fireteam Elite",
+      "group": "Hardcore update",
+      "kind": "attachment",
+      "name": "Tempered Chamber",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-40",
+      "work": "Fireteam Elite",
+      "group": "Hardcore update",
+      "kind": "attachment",
+      "name": "Expanded Reserves",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-41",
+      "work": "Fireteam Elite",
+      "group": "Hardcore update",
+      "kind": "attachment",
+      "name": "Reinforced Barrel",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-42",
+      "work": "Fireteam Elite",
+      "group": "Hardcore update",
+      "kind": "attachment",
+      "name": "Servo-Assisted Armature",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-43",
+      "work": "Fireteam Elite",
+      "group": "Hardcore update",
+      "kind": "perk",
+      "name": "Extended Duration I",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-44",
+      "work": "Fireteam Elite",
+      "group": "Hardcore update",
+      "kind": "perk",
+      "name": "Extended Reach I",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-45",
+      "work": "Fireteam Elite",
+      "group": "Hardcore update",
+      "kind": "perk",
+      "name": "Force Multiplier I",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-46",
+      "work": "Fireteam Elite",
+      "group": "Hardcore update",
+      "kind": "perk",
+      "name": "Quick Charge I",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-47",
+      "work": "Fireteam Elite",
+      "group": "Survival modes",
+      "kind": "mechanic",
+      "name": "Persistent unlocks after permadeath",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-48",
+      "work": "Fireteam Elite",
+      "group": "Survival modes",
+      "kind": "mechanic",
+      "name": "Turret ammunition resupply",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-49",
+      "work": "Fireteam Elite",
+      "group": "Survival modes",
+      "kind": "mechanic",
+      "name": "Defense point protection",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v47-50",
+      "work": "Fireteam Elite",
+      "group": "Survival modes",
+      "kind": "mechanic",
+      "name": "Wave milestone rewards",
+      "sourceIds": [
+        "official"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    }
+  ],
+  "review": "Official release notes search text retrieved 2026-11-29; exact visual assets not inspected. Hardcore update items not necessarily exclusive to Hardcore mode.",
+  "rights": "not_cleared"
+}

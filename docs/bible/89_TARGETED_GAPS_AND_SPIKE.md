@@ -1,0 +1,6 @@
+# 89 — Lacunes ciblées et premier spike technique
+
+Base : 941e0b13581c34d2e55c9cc6466aba3ff3e067ac. 31 lignes documentaires (nouvelles pistes et relectures) dans [targeted-gaps-v59](../../data/franchise/references/targeted-gaps-v59.json). Les noms internes des quatre maps Primal Hunt sont établis par un readme communautaire et recoupés avec le nombre de maps de la critique contemporaine. Le même readme distingue quatre cartes du patch officiel. Les noms individuels Reconnaissance restent ouverts; une capture Steam référencée n'a pas pu être chargée. Lynx : build MAME précis, deux rôles documentés par le producteur et un témoignage contradictoire non authentifié sur un Alien jouable. Aucune ROM, texture ou image copiée/inspectée dans cette passe.
+
+## Prototype
+[Spike navigateur](../../prototype/README.md), sans bibliothèque et sans assets tiers. Carte originale non canonique. Choix technique réversible : modules JS natifs et Canvas 2D pour tester la logique avant validation TypeScript/Vite/PixiJS. Le cœur est séparé du rendu et testé avec Node. Aucun statut art local ou document de franchise n'est promu à « intégré » sur cette seule base. Périmètre et limites dans le README du spike. Les 19 domaines de couverture restent ouverts.

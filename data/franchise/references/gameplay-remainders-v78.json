@@ -1,0 +1,2449 @@
+{
+  "schemaVersion": "1.0.0",
+  "version": "v0.78-research",
+  "asOf": "2026-11-30",
+  "scope": "NEW research after Survivor v0.77, centralized first in Alien_base; targeted underrepresented game builds, no sprites or game implementation.",
+  "sources": {
+    "SNES_VIDEO": {
+      "url": "https://www.youtube.com/watch?v=CV_cFeq3Vtg",
+      "kind": "gameplay_full_campaign_upload_with_chapters",
+      "scope": "SNES 1993 uploader chapter labels, frames not watched",
+      "gameplayFramesDirectlyInspected": [],
+      "rights": "not_cleared",
+      "sourceReadStatus": "page_metadata_or_text_read_not_video_frames"
+    },
+    "SNES_WALK": {
+      "url": "https://strategywiki.org/wiki/Alien_vs_Predator/Walkthrough",
+      "kind": "strategy_guide",
+      "scope": "Detailed SNES six-stage and boss guide, not official manual",
+      "gameplayFramesDirectlyInspected": [],
+      "rights": "not_cleared",
+      "sourceReadStatus": "page_metadata_or_text_read_not_video_frames"
+    },
+    "SNES_SPRITE": {
+      "url": "https://www.spriters-resource.com/snes/alienvspredator/asset/36432/",
+      "kind": "third_party_named_spritesheet_page",
+      "scope": "Bat Alien sprite sheet, do not copy",
+      "gameplayFramesDirectlyInspected": [],
+      "rights": "not_cleared",
+      "sourceReadStatus": "page_metadata_or_text_read_not_video_frames"
+    },
+    "SNES_SHOTS": {
+      "url": "https://www.oldgames.sk/en/game/alien-vs-predator-snes/pictures/",
+      "kind": "game_specific_screenshot_page",
+      "scope": "Historic captured SNES gameplay; no approved multi-view",
+      "gameplayFramesDirectlyInspected": [],
+      "rights": "not_cleared",
+      "sourceReadStatus": "page_metadata_or_text_read_not_video_frames"
+    },
+    "SNES_REGIONAL": {
+      "url": "https://wikipedia.classicistranieri.com/en/articles/a/l/i/Alien_vs_Predator_%28SNES%29_fbff.html",
+      "kind": "unverified_encyclopedia_mirror",
+      "scope": "JP vs Western Predator speed palette and mode differences, independent primary confirmation required",
+      "gameplayFramesDirectlyInspected": [],
+      "rights": "not_cleared",
+      "sourceReadStatus": "page_metadata_or_text_read_not_video_frames"
+    },
+    "PSP_VIDEO": {
+      "url": "https://www.youtube.com/watch?v=5po3lZoIX3M",
+      "kind": "gameplay_full_campaign_chapters",
+      "scope": "PSP 2007 longplay with stages, no per-weapon frame review",
+      "gameplayFramesDirectlyInspected": [],
+      "rights": "not_cleared",
+      "sourceReadStatus": "page_metadata_or_text_read_not_video_frames"
+    },
+    "PSP_VIDEO2": {
+      "url": "https://www.youtube.com/watch?v=-qdjSgY75Jw",
+      "kind": "gameplay_alternate_routes_partial",
+      "scope": "PSP 2007 second longplay has reduced stage selection; do not conflate timecodes",
+      "gameplayFramesDirectlyInspected": [],
+      "rights": "not_cleared",
+      "sourceReadStatus": "page_metadata_or_text_read_not_video_frames"
+    },
+    "PSP_GEAR": {
+      "url": "https://www.avpgalaxy.net/games/avp-requiem/predator-weapons-equipment/",
+      "kind": "game_specific_weapon_guide",
+      "scope": "Game's alternating dual-shoulder cannon and full-charge bolt merge",
+      "gameplayFramesDirectlyInspected": [],
+      "rights": "not_cleared",
+      "sourceReadStatus": "page_metadata_or_text_read_not_video_frames"
+    },
+    "PSP_PREVIEW": {
+      "url": "https://www.gamespot.com/articles/alien-vs-predator-requiem-hands-on-impressions/1100-6182607/",
+      "kind": "period_preview",
+      "scope": "Thermal/Alien/Tech vision and over-shoulder camera, pre-release caveats",
+      "gameplayFramesDirectlyInspected": [],
+      "rights": "not_cleared",
+      "sourceReadStatus": "page_metadata_or_text_read_not_video_frames"
+    },
+    "PSP_ANNOUNCE": {
+      "url": "https://www.pocketgamer.com/aliens-vs-predator-requiem/aliens-vs-predator-psp-screenshots-and-details-tracked-down/",
+      "kind": "period_press_release_report",
+      "scope": "Ad-hoc coop announced and honor upgrades; preview not final gameplay proof",
+      "gameplayFramesDirectlyInspected": [],
+      "rights": "not_cleared",
+      "sourceReadStatus": "page_metadata_or_text_read_not_video_frames"
+    },
+    "GBC_VIDEO": {
+      "url": "https://www.youtube.com/watch?v=iORXTBVMwfo",
+      "kind": "gameplay_full_campaign_chapters",
+      "scope": "2001 GBC walkthrough with 12 levels and 3 escape scenes; video frames not inspected",
+      "gameplayFramesDirectlyInspected": [],
+      "rights": "not_cleared",
+      "sourceReadStatus": "page_metadata_or_text_read_not_video_frames"
+    },
+    "GBC_GUIDE": {
+      "url": "https://strategywiki.org/wiki/Aliens%3A_Thanatos_Encounter",
+      "kind": "game_specific_strategy_guide",
+      "scope": "Top-down Crawfish THQ GBC with enemies/weapons index; item-level proof pending",
+      "gameplayFramesDirectlyInspected": [],
+      "rights": "not_cleared",
+      "sourceReadStatus": "page_metadata_or_text_read_not_video_frames"
+    },
+    "JAG_ATARI": {
+      "url": "https://www.neperos.com/article/pwn9dx74bc80f880",
+      "kind": "contemporaneous_developer_interview",
+      "scope": "Atari 1994 staff explicitly say grenade launcher not in Jaguar retail; extra pulse rifles hidden",
+      "gameplayFramesDirectlyInspected": [],
+      "rights": "not_cleared",
+      "sourceReadStatus": "page_metadata_or_text_read_not_video_frames"
+    },
+    "ED86_MUSEUM": {
+      "url": "https://www.computinghistory.org.uk/det/12738/Aliens/",
+      "kind": "museum_catalogue_gameplay_report",
+      "scope": "Electric Dreams C64 strategy, 200+ rooms, motion tracker, character abilities",
+      "gameplayFramesDirectlyInspected": [],
+      "rights": "not_cleared",
+      "sourceReadStatus": "page_metadata_or_text_read_not_video_frames"
+    },
+    "ED86_GUIDE": {
+      "url": "https://www.c64-wiki.com/wiki/Aliens_%28Electric_Dreams_Software%29",
+      "kind": "game_specific_mechanics_guide",
+      "scope": "Individual characters and doors, fatigue, Queen breaches locks",
+      "gameplayFramesDirectlyInspected": [],
+      "rights": "not_cleared",
+      "sourceReadStatus": "page_metadata_or_text_read_not_video_frames"
+    },
+    "ACT86_WIKI": {
+      "url": "https://www.c64-wiki.com/wiki/Aliens_%28Activision%29",
+      "kind": "game_specific_mechanics_guide",
+      "scope": "Activision 1986 US edition six different minigame modes; not Electric Dreams",
+      "gameplayFramesDirectlyInspected": [],
+      "rights": "not_cleared",
+      "sourceReadStatus": "page_metadata_or_text_read_not_video_frames"
+    },
+    "ACT86_ARTICLE": {
+      "url": "https://www.jeuxvideo.com/dossier/477677/la-saga-alien-dans-le-jeu-video/477699.htm",
+      "kind": "historic_retro_analysis",
+      "scope": "Gameplay stages landing, APC, room defense, Newt and Queen loader",
+      "gameplayFramesDirectlyInspected": [],
+      "rights": "not_cleared",
+      "sourceReadStatus": "page_metadata_or_text_read_not_video_frames"
+    },
+    "ALIEN3_REVIEW": {
+      "url": "https://fr.wikipedia.org/wiki/Alien_3_%28jeu_vid%C3%A9o%29",
+      "kind": "secondary_gameplay_overview",
+      "scope": "SNES vs Sega/NES variants, cannot merge enemy palettes by release",
+      "gameplayFramesDirectlyInspected": [],
+      "rights": "not_cleared",
+      "sourceReadStatus": "page_metadata_or_text_read_not_video_frames"
+    },
+    "ALIEN3_GAMEFAQS": {
+      "url": "https://gamefaqs.gamespot.com/gamegear/586633-alien-3/videos",
+      "kind": "game_platform_video_index",
+      "scope": "Game Gear longplay + separate platform videos, not personally watched",
+      "gameplayFramesDirectlyInspected": [],
+      "rights": "not_cleared",
+      "sourceReadStatus": "page_metadata_or_text_read_not_video_frames"
+    },
+    "ALIEN84_C64": {
+      "url": "https://www.lemon64.com/game/alien-argus-press-software",
+      "kind": "retro_game_database",
+      "scope": "1984 C64 Concept Software top-down adaptation, separate from 1986 Aliens titles",
+      "gameplayFramesDirectlyInspected": [],
+      "rights": "not_cleared",
+      "sourceReadStatus": "page_metadata_or_text_read_not_video_frames"
+    }
+  },
+  "videoAnchors": {
+    "snes_city": {
+      "sourceId": "SNES_VIDEO",
+      "at": "2:57",
+      "label": "New Shanghai",
+      "confidence": "uploader_chapter_marker_not_frame_verified"
+    },
+    "snes_sewers": {
+      "sourceId": "SNES_VIDEO",
+      "at": "8:13",
+      "label": "Sewers",
+      "confidence": "uploader_chapter_marker_not_frame_verified"
+    },
+    "snes_aquatic": {
+      "sourceId": "SNES_VIDEO",
+      "at": "14:00",
+      "label": "Uploader Croc Xeno boss / guide Aquatic Alien",
+      "confidence": "uploader_chapter_marker_not_frame_verified"
+    },
+    "snes_woods": {
+      "sourceId": "SNES_VIDEO",
+      "at": "17:33",
+      "label": "Mountains / forest stage",
+      "confidence": "uploader_chapter_marker_not_frame_verified"
+    },
+    "snes_gorilla": {
+      "sourceId": "SNES_VIDEO",
+      "at": "27:18",
+      "label": "Gorilla Xeno boss",
+      "confidence": "uploader_chapter_marker_not_frame_verified"
+    },
+    "snes_hive": {
+      "sourceId": "SNES_VIDEO",
+      "at": "28:51",
+      "label": "Waterfall Hive",
+      "confidence": "uploader_chapter_marker_not_frame_verified"
+    },
+    "snes_chestburster": {
+      "sourceId": "SNES_VIDEO",
+      "at": "44:28",
+      "label": "Chestburster group boss",
+      "confidence": "uploader_chapter_marker_not_frame_verified"
+    },
+    "snes_spaceport": {
+      "sourceId": "SNES_VIDEO",
+      "at": "46:28",
+      "label": "Spaceport",
+      "confidence": "uploader_chapter_marker_not_frame_verified"
+    },
+    "snes_bat": {
+      "sourceId": "SNES_VIDEO",
+      "at": "50:18",
+      "label": "Uploader Gargoyle Xeno / guide Bat Alien",
+      "confidence": "uploader_chapter_marker_not_frame_verified"
+    },
+    "snes_ship": {
+      "sourceId": "SNES_VIDEO",
+      "at": "53:22",
+      "label": "Orion Nebula",
+      "confidence": "uploader_chapter_marker_not_frame_verified"
+    },
+    "snes_snake": {
+      "sourceId": "SNES_VIDEO",
+      "at": "1:17:32",
+      "label": "Snake boss",
+      "confidence": "uploader_chapter_marker_not_frame_verified"
+    },
+    "snes_queen": {
+      "sourceId": "SNES_VIDEO",
+      "at": "1:29:29",
+      "label": "Queen boss",
+      "confidence": "uploader_chapter_marker_not_frame_verified"
+    },
+    "psp_arrival": {
+      "sourceId": "PSP_VIDEO",
+      "at": "0:00",
+      "label": "Arrival",
+      "confidence": "uploader_chapter_marker_not_frame_verified"
+    },
+    "psp_crash": {
+      "sourceId": "PSP_VIDEO",
+      "at": "23:14",
+      "label": "Crash Site",
+      "confidence": "uploader_chapter_marker_not_frame_verified"
+    },
+    "psp_forest": {
+      "sourceId": "PSP_VIDEO",
+      "at": "39:42",
+      "label": "Forest",
+      "confidence": "uploader_chapter_marker_not_frame_verified"
+    },
+    "psp_cemetery": {
+      "sourceId": "PSP_VIDEO",
+      "at": "51:19",
+      "label": "Cemetery",
+      "confidence": "uploader_chapter_marker_not_frame_verified"
+    },
+    "psp_sewers": {
+      "sourceId": "PSP_VIDEO",
+      "at": "55:57",
+      "label": "Upper Sewers",
+      "confidence": "uploader_chapter_marker_not_frame_verified"
+    },
+    "psp_school": {
+      "sourceId": "PSP_VIDEO",
+      "at": "1:07:58",
+      "label": "High School",
+      "confidence": "uploader_chapter_marker_not_frame_verified"
+    },
+    "psp_street": {
+      "sourceId": "PSP_VIDEO",
+      "at": "1:28:00",
+      "label": "Back Streets",
+      "confidence": "uploader_chapter_marker_not_frame_verified"
+    },
+    "psp_deep": {
+      "sourceId": "PSP_VIDEO",
+      "at": "1:48:40",
+      "label": "Deep Sewers",
+      "confidence": "uploader_chapter_marker_not_frame_verified"
+    },
+    "psp_power": {
+      "sourceId": "PSP_VIDEO",
+      "at": "1:54:17",
+      "label": "Power Station Exterior",
+      "confidence": "uploader_chapter_marker_not_frame_verified"
+    },
+    "psp_store": {
+      "sourceId": "PSP_VIDEO",
+      "at": "2:08:12",
+      "label": "Store",
+      "confidence": "uploader_chapter_marker_not_frame_verified"
+    },
+    "psp_suburbs": {
+      "sourceId": "PSP_VIDEO",
+      "at": "2:15:36",
+      "label": "Suburbs",
+      "confidence": "uploader_chapter_marker_not_frame_verified"
+    },
+    "psp_power2": {
+      "sourceId": "PSP_VIDEO",
+      "at": "2:26:35",
+      "label": "Power Station",
+      "confidence": "uploader_chapter_marker_not_frame_verified"
+    },
+    "psp_main": {
+      "sourceId": "PSP_VIDEO",
+      "at": "2:40:20",
+      "label": "Main Street",
+      "confidence": "uploader_chapter_marker_not_frame_verified"
+    },
+    "psp_hospital": {
+      "sourceId": "PSP_VIDEO",
+      "at": "2:50:03",
+      "label": "Hospital Exterior",
+      "confidence": "uploader_chapter_marker_not_frame_verified"
+    },
+    "psp_hospital2": {
+      "sourceId": "PSP_VIDEO",
+      "at": "2:57:36",
+      "label": "Hospital Interior",
+      "confidence": "uploader_chapter_marker_not_frame_verified"
+    },
+    "gbc_dock1": {
+      "sourceId": "GBC_VIDEO",
+      "at": "2:33",
+      "label": "Docking Bay L1",
+      "confidence": "uploader_chapter_marker_not_frame_verified"
+    },
+    "gbc_dock2": {
+      "sourceId": "GBC_VIDEO",
+      "at": "10:17",
+      "label": "Docking Bay L2",
+      "confidence": "uploader_chapter_marker_not_frame_verified"
+    },
+    "gbc_dock3": {
+      "sourceId": "GBC_VIDEO",
+      "at": "20:45",
+      "label": "Docking Bay L3",
+      "confidence": "uploader_chapter_marker_not_frame_verified"
+    },
+    "gbc_cargo1": {
+      "sourceId": "GBC_VIDEO",
+      "at": "28:25",
+      "label": "Cargo Bay L4",
+      "confidence": "uploader_chapter_marker_not_frame_verified"
+    },
+    "gbc_cargo2": {
+      "sourceId": "GBC_VIDEO",
+      "at": "41:24",
+      "label": "Cargo Bay L5",
+      "confidence": "uploader_chapter_marker_not_frame_verified"
+    },
+    "gbc_cargo3": {
+      "sourceId": "GBC_VIDEO",
+      "at": "1:06:11",
+      "label": "Cargo Bay L6",
+      "confidence": "uploader_chapter_marker_not_frame_verified"
+    },
+    "gbc_main1": {
+      "sourceId": "GBC_VIDEO",
+      "at": "1:08:28",
+      "label": "Main Body L7",
+      "confidence": "uploader_chapter_marker_not_frame_verified"
+    },
+    "gbc_main2": {
+      "sourceId": "GBC_VIDEO",
+      "at": "1:20:09",
+      "label": "Main Body L8",
+      "confidence": "uploader_chapter_marker_not_frame_verified"
+    },
+    "gbc_main3": {
+      "sourceId": "GBC_VIDEO",
+      "at": "1:27:31",
+      "label": "Main Body L9",
+      "confidence": "uploader_chapter_marker_not_frame_verified"
+    },
+    "gbc_living1": {
+      "sourceId": "GBC_VIDEO",
+      "at": "1:30:10",
+      "label": "Living Quarters L10",
+      "confidence": "uploader_chapter_marker_not_frame_verified"
+    },
+    "gbc_living2": {
+      "sourceId": "GBC_VIDEO",
+      "at": "1:42:39",
+      "label": "Living Quarters L11",
+      "confidence": "uploader_chapter_marker_not_frame_verified"
+    },
+    "gbc_living3": {
+      "sourceId": "GBC_VIDEO",
+      "at": "1:53:05",
+      "label": "Living Quarters L12",
+      "confidence": "uploader_chapter_marker_not_frame_verified"
+    },
+    "gbc_escape1": {
+      "sourceId": "GBC_VIDEO",
+      "at": "1:55:05",
+      "label": "Escape segment 1",
+      "confidence": "uploader_chapter_marker_not_frame_verified"
+    },
+    "gbc_escape2": {
+      "sourceId": "GBC_VIDEO",
+      "at": "1:56:12",
+      "label": "Escape segment 2",
+      "confidence": "uploader_chapter_marker_not_frame_verified"
+    },
+    "gbc_escape3": {
+      "sourceId": "GBC_VIDEO",
+      "at": "1:57:36",
+      "label": "Escape segment 3",
+      "confidence": "uploader_chapter_marker_not_frame_verified"
+    }
+  },
+  "records": [
+    {
+      "id": "gpr78-001",
+      "game": "AVP_SN93",
+      "edition": "Alien vs Predator SNES 1993 western retail",
+      "kind": "boss",
+      "name": "Aquatic Alien",
+      "parent": "Aquatic Alien",
+      "sourceIds": [
+        "SNES_VIDEO",
+        "SNES_WALK"
+      ],
+      "videoChapterAnchor": "snes_aquatic",
+      "description": "Video calls it Croc Xeno; guide calls Aquatic Alien, origin dolphin noted in guide. Do not assign film biology.",
+      "continuityFlags": [
+        "UNCONFIRMED_ALIAS"
+      ],
+      "existingSurvivorRegistry": "data/franchise/references/arcade-v24.json",
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "body_base",
+        "body_phase",
+        "special_appendages",
+        "attack_telegraph",
+        "projectile",
+        "impact",
+        "death"
+      ],
+      "evidenceStatus": "source_chapter_located_frames_unwatched",
+      "officialNameApproved": false,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-002",
+      "game": "AVP_SN93",
+      "edition": "Alien vs Predator SNES 1993 western retail",
+      "kind": "boss",
+      "name": "Gorilla Alien",
+      "parent": "Gorilla Alien",
+      "sourceIds": [
+        "SNES_VIDEO",
+        "SNES_WALK"
+      ],
+      "videoChapterAnchor": "snes_gorilla",
+      "description": "Stage boss Gorilla Alien (ape host per guide), distinct from Kenner/Infestation versions.",
+      "continuityFlags": [],
+      "existingSurvivorRegistry": "data/franchise/references/arcade-v24.json",
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "body_base",
+        "body_phase",
+        "special_appendages",
+        "attack_telegraph",
+        "projectile",
+        "impact",
+        "death"
+      ],
+      "evidenceStatus": "source_chapter_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-003",
+      "game": "AVP_SN93",
+      "edition": "Alien vs Predator SNES 1993 western retail",
+      "kind": "boss_wave",
+      "name": "Chestburster swarm",
+      "parent": "Chestburster",
+      "sourceIds": [
+        "SNES_VIDEO",
+        "SNES_WALK"
+      ],
+      "videoChapterAnchor": "snes_chestburster",
+      "description": "Multiple small enemies in coordinated boss wave; reuse lifecycle identity only within this game.",
+      "continuityFlags": [],
+      "existingSurvivorRegistry": "data/franchise/references/arcade-v24.json",
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "body_front",
+        "body_side",
+        "body_back",
+        "tail",
+        "limbs",
+        "attack",
+        "death",
+        "projectile_if_any"
+      ],
+      "evidenceStatus": "source_chapter_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-004",
+      "game": "AVP_SN93",
+      "edition": "Alien vs Predator SNES 1993 western retail",
+      "kind": "boss",
+      "name": "Bat Alien",
+      "parent": "Bat Alien",
+      "sourceIds": [
+        "SNES_VIDEO",
+        "SNES_WALK",
+        "SNES_SPRITE"
+      ],
+      "videoChapterAnchor": "snes_bat",
+      "description": "Uploader Gargoyle vs guide Bat; wings/flight/downed sprites must remain separate and source-sheet not copied.",
+      "continuityFlags": [
+        "UNCONFIRMED_ALIAS"
+      ],
+      "existingSurvivorRegistry": "data/franchise/references/arcade-v24.json",
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "body_base",
+        "body_phase",
+        "special_appendages",
+        "attack_telegraph",
+        "projectile",
+        "impact",
+        "death"
+      ],
+      "evidenceStatus": "source_chapter_located_frames_unwatched",
+      "officialNameApproved": false,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-005",
+      "game": "AVP_SN93",
+      "edition": "Alien vs Predator SNES 1993 western retail",
+      "kind": "boss",
+      "name": "Snake Alien",
+      "parent": "Snake Alien",
+      "sourceIds": [
+        "SNES_VIDEO",
+        "SNES_WALK"
+      ],
+      "videoChapterAnchor": "snes_snake",
+      "description": "Snake boss attack/coil, unrelated to Kenner figure until specific equivalence proven.",
+      "continuityFlags": [],
+      "existingSurvivorRegistry": "data/franchise/references/arcade-v24.json",
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "body_base",
+        "body_phase",
+        "special_appendages",
+        "attack_telegraph",
+        "projectile",
+        "impact",
+        "death"
+      ],
+      "evidenceStatus": "source_chapter_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-006",
+      "game": "AVP_SN93",
+      "edition": "Alien vs Predator SNES 1993 western retail",
+      "kind": "boss",
+      "name": "Queen Alien",
+      "parent": "Queen",
+      "sourceIds": [
+        "SNES_VIDEO",
+        "SNES_WALK"
+      ],
+      "videoChapterAnchor": "snes_queen",
+      "description": "Final Queen stage boss, appendages/tail and acid separate.",
+      "continuityFlags": [],
+      "existingSurvivorRegistry": "data/franchise/references/arcade-v24.json",
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "body_base",
+        "body_phase",
+        "special_appendages",
+        "attack_telegraph",
+        "projectile",
+        "impact",
+        "death"
+      ],
+      "evidenceStatus": "source_chapter_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-007",
+      "game": "AVP_SN93",
+      "edition": "Alien vs Predator SNES 1993 western retail",
+      "kind": "enemy",
+      "name": "Orange-crest Worker/Warrior silhouette",
+      "parent": "Xenomorph",
+      "sourceIds": [
+        "SNES_SHOTS",
+        "SNES_VIDEO"
+      ],
+      "videoChapterAnchor": "snes_city",
+      "description": "Visible orange-spined bipedal xenomorphs are art style of SNES not new canonical caste.",
+      "continuityFlags": [
+        "DESCRIPTIVE_NAME_NOT_CANON"
+      ],
+      "existingSurvivorRegistry": "data/franchise/references/arcade-v24.json",
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "body_front",
+        "body_side",
+        "body_back",
+        "tail",
+        "limbs",
+        "attack",
+        "death",
+        "projectile_if_any"
+      ],
+      "evidenceStatus": "source_chapter_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-008",
+      "game": "AVP_SN93",
+      "edition": "Alien vs Predator SNES 1993 western retail",
+      "kind": "weapon",
+      "name": "Predator shoulder plasma cannon",
+      "parent": "Plasma Caster",
+      "sourceIds": [
+        "SNES_VIDEO",
+        "SNES_SHOTS"
+      ],
+      "videoChapterAnchor": "snes_city",
+      "description": "P.Pwr/A.Pwr HUD bars; charged shot vs normal beam and weapon recharge need separate FX.",
+      "continuityFlags": [],
+      "existingSurvivorRegistry": "data/franchise/references/arcade-v24.json",
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "weapon_held",
+        "weapon_inactive",
+        "muzzle_fx",
+        "projectile",
+        "impact",
+        "reload_or_charge"
+      ],
+      "evidenceStatus": "source_chapter_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-009",
+      "game": "AVP_SN93",
+      "edition": "Alien vs Predator SNES 1993 western retail",
+      "kind": "weapon",
+      "name": "Predator Smart Disc pickup",
+      "parent": "Smart Disc",
+      "sourceIds": [
+        "SNES_WALK"
+      ],
+      "videoChapterAnchor": null,
+      "description": "Pickup model plus outbound/return trajectory; whether disposable or renewable verify game HUD.",
+      "continuityFlags": [
+        "WEAPON_PICKUP_VERIFY"
+      ],
+      "existingSurvivorRegistry": "data/franchise/references/arcade-v24.json",
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "weapon_held",
+        "weapon_inactive",
+        "muzzle_fx",
+        "projectile",
+        "impact",
+        "reload_or_charge"
+      ],
+      "evidenceStatus": "item_text_or_still_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-010",
+      "game": "AVP_SN93",
+      "edition": "Alien vs Predator SNES 1993 western retail",
+      "kind": "weapon",
+      "name": "Predator Combistick pickup",
+      "parent": "Combi Stick",
+      "sourceIds": [
+        "SNES_WALK"
+      ],
+      "videoChapterAnchor": null,
+      "description": "Melee pickup and attack frames, not AVP2010 combistick.",
+      "continuityFlags": [
+        "WEAPON_PICKUP_VERIFY"
+      ],
+      "existingSurvivorRegistry": "data/franchise/references/arcade-v24.json",
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "weapon_held",
+        "weapon_inactive",
+        "muzzle_fx",
+        "projectile",
+        "impact",
+        "reload_or_charge"
+      ],
+      "evidenceStatus": "item_text_or_still_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-011",
+      "game": "AVP_SN93",
+      "edition": "Alien vs Predator SNES 1993 western retail",
+      "kind": "ability",
+      "name": "Predator slide / grab / jump",
+      "parent": "Predator",
+      "sourceIds": [
+        "SNES_VIDEO",
+        "SNES_WALK"
+      ],
+      "videoChapterAnchor": "snes_sewers",
+      "description": "Different moves than Jaguar FPS / Capcom CPS2 characters.",
+      "continuityFlags": [],
+      "existingSurvivorRegistry": "data/franchise/references/arcade-v24.json",
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "player_pose",
+        "windup",
+        "active_pose",
+        "hitbox_vfx",
+        "recovery",
+        "status"
+      ],
+      "evidenceStatus": "source_chapter_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-012",
+      "game": "AVP_SN93",
+      "edition": "Alien vs Predator SNES 1993 western retail",
+      "kind": "palette_region",
+      "name": "Japanese Predator orange palette and dash",
+      "parent": "Predator",
+      "sourceIds": [
+        "SNES_REGIONAL"
+      ],
+      "videoChapterAnchor": null,
+      "description": "JP vs Western palette/speed/dash differences reported by encyclopedia mirror; needs retail screenshot both.",
+      "continuityFlags": [
+        "REGIONAL_UNVERIFIED"
+      ],
+      "existingSurvivorRegistry": "data/franchise/references/arcade-v24.json",
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "player_pose",
+        "windup",
+        "active_pose",
+        "hitbox_vfx",
+        "recovery",
+        "status"
+      ],
+      "evidenceStatus": "item_text_or_still_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-013",
+      "game": "AVP_SN93",
+      "edition": "Alien vs Predator SNES 1993 western retail",
+      "kind": "mode_region",
+      "name": "Japanese 1v1 Predator-Alien duel",
+      "parent": "Predator",
+      "sourceIds": [
+        "SNES_REGIONAL"
+      ],
+      "videoChapterAnchor": null,
+      "description": "Reported JP-specific versus mode; not to project automatically to US/EU retail.",
+      "continuityFlags": [
+        "REGIONAL_UNVERIFIED"
+      ],
+      "existingSurvivorRegistry": "data/franchise/references/arcade-v24.json",
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "environment_layer",
+        "collision",
+        "spawn_pattern",
+        "hazard_fx",
+        "exit_or_transition"
+      ],
+      "evidenceStatus": "item_text_or_still_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-014",
+      "game": "REQU_PSP07",
+      "edition": "Aliens vs Predator Requiem PSP 2007 commercial",
+      "kind": "weapon",
+      "name": "Charged wristblades",
+      "parent": "Wristblades",
+      "sourceIds": [
+        "PSP_VIDEO",
+        "PSP_GEAR"
+      ],
+      "videoChapterAnchor": "psp_arrival",
+      "description": "Charge heavy blade attack, basic claws separate from AVPR film motion.",
+      "continuityFlags": [],
+      "existingSurvivorRegistry": null,
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "weapon_held",
+        "weapon_inactive",
+        "muzzle_fx",
+        "projectile",
+        "impact",
+        "reload_or_charge"
+      ],
+      "evidenceStatus": "source_chapter_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-015",
+      "game": "REQU_PSP07",
+      "edition": "Aliens vs Predator Requiem PSP 2007 commercial",
+      "kind": "weapon",
+      "name": "Dual shoulder caster alternation",
+      "parent": "Shoulder Cannon",
+      "sourceIds": [
+        "PSP_VIDEO",
+        "PSP_GEAR"
+      ],
+      "videoChapterAnchor": "psp_sewers",
+      "description": "Left/right alternating shots when dual-equipped, not simultaneous; two sockets and emitters.",
+      "continuityFlags": [],
+      "existingSurvivorRegistry": null,
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "weapon_held",
+        "weapon_inactive",
+        "muzzle_fx",
+        "projectile",
+        "impact",
+        "reload_or_charge"
+      ],
+      "evidenceStatus": "source_chapter_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-016",
+      "game": "REQU_PSP07",
+      "edition": "Aliens vs Predator Requiem PSP 2007 commercial",
+      "kind": "projectile",
+      "name": "Merged charged dual plasma bolts",
+      "parent": "Shoulder Cannon",
+      "sourceIds": [
+        "PSP_GEAR",
+        "PSP_VIDEO"
+      ],
+      "videoChapterAnchor": "psp_sewers",
+      "description": "Two charged plasma emissions merge into a single impact at full charge; separate effect stages.",
+      "continuityFlags": [],
+      "existingSurvivorRegistry": null,
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "weapon_held",
+        "weapon_inactive",
+        "muzzle_fx",
+        "projectile",
+        "impact",
+        "reload_or_charge"
+      ],
+      "evidenceStatus": "source_chapter_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-017",
+      "game": "REQU_PSP07",
+      "edition": "Aliens vs Predator Requiem PSP 2007 commercial",
+      "kind": "weapon",
+      "name": "Combistick charged spear strike",
+      "parent": "Spear",
+      "sourceIds": [
+        "PSP_VIDEO",
+        "PSP_GEAR"
+      ],
+      "videoChapterAnchor": "psp_forest",
+      "description": "Polearm collapse/extend charge, model from PSP build.",
+      "continuityFlags": [],
+      "existingSurvivorRegistry": null,
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "weapon_held",
+        "weapon_inactive",
+        "muzzle_fx",
+        "projectile",
+        "impact",
+        "reload_or_charge"
+      ],
+      "evidenceStatus": "source_chapter_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-018",
+      "game": "REQU_PSP07",
+      "edition": "Aliens vs Predator Requiem PSP 2007 commercial",
+      "kind": "weapon",
+      "name": "Smart Disc recall",
+      "parent": "Smart Disc",
+      "sourceIds": [
+        "PSP_VIDEO",
+        "PSP_GEAR"
+      ],
+      "videoChapterAnchor": "psp_school",
+      "description": "Outbound, impact, return separate sprite; avoid cloning 2010 disc.",
+      "continuityFlags": [],
+      "existingSurvivorRegistry": null,
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "weapon_held",
+        "weapon_inactive",
+        "muzzle_fx",
+        "projectile",
+        "impact",
+        "reload_or_charge"
+      ],
+      "evidenceStatus": "source_chapter_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-019",
+      "game": "REQU_PSP07",
+      "edition": "Aliens vs Predator Requiem PSP 2007 commercial",
+      "kind": "deployable",
+      "name": "Laser trip mine",
+      "parent": "Trip Mine",
+      "sourceIds": [
+        "PSP_PREVIEW",
+        "PSP_VIDEO"
+      ],
+      "videoChapterAnchor": "psp_power",
+      "description": "Aim lasers, armed trap, beam break, explosion; preview claim requires shipped review.",
+      "continuityFlags": [
+        "PREVIEW_VS_RETAIL_VERIFY"
+      ],
+      "existingSurvivorRegistry": null,
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "item_body",
+        "held",
+        "activated",
+        "impact_or_status",
+        "recovery"
+      ],
+      "evidenceStatus": "source_chapter_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-020",
+      "game": "REQU_PSP07",
+      "edition": "Aliens vs Predator Requiem PSP 2007 commercial",
+      "kind": "equipment",
+      "name": "Thermal / Alien / Tech vision filters",
+      "parent": "Bio-mask",
+      "sourceIds": [
+        "PSP_PREVIEW",
+        "PSP_VIDEO"
+      ],
+      "videoChapterAnchor": "psp_hospital",
+      "description": "Three vision filters distinct HUD overlays, not new masks.",
+      "continuityFlags": [],
+      "existingSurvivorRegistry": null,
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "item_body",
+        "held",
+        "activated",
+        "impact_or_status",
+        "recovery"
+      ],
+      "evidenceStatus": "source_chapter_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-021",
+      "game": "REQU_PSP07",
+      "edition": "Aliens vs Predator Requiem PSP 2007 commercial",
+      "kind": "equipment",
+      "name": "Predator cloak toggling",
+      "parent": "Cloak",
+      "sourceIds": [
+        "PSP_PREVIEW",
+        "PSP_VIDEO"
+      ],
+      "videoChapterAnchor": "psp_crash",
+      "description": "Active/inactive invisibility shaders and charge meter.",
+      "continuityFlags": [],
+      "existingSurvivorRegistry": null,
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "item_body",
+        "held",
+        "activated",
+        "impact_or_status",
+        "recovery"
+      ],
+      "evidenceStatus": "source_chapter_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-022",
+      "game": "REQU_PSP07",
+      "edition": "Aliens vs Predator Requiem PSP 2007 commercial",
+      "kind": "system",
+      "name": "Honor-point equipment unlock",
+      "parent": "Honor",
+      "sourceIds": [
+        "PSP_ANNOUNCE",
+        "PSP_VIDEO"
+      ],
+      "videoChapterAnchor": "psp_street",
+      "description": "Equipment availability progression via honor, not biological level.",
+      "continuityFlags": [],
+      "existingSurvivorRegistry": null,
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "player_pose",
+        "windup",
+        "active_pose",
+        "hitbox_vfx",
+        "recovery",
+        "status"
+      ],
+      "evidenceStatus": "source_chapter_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-023",
+      "game": "REQU_PSP07",
+      "edition": "Aliens vs Predator Requiem PSP 2007 commercial",
+      "kind": "boss",
+      "name": "Final helicopter encounter",
+      "parent": "Helicopter",
+      "sourceIds": [
+        "PSP_VIDEO",
+        "PSP_VIDEO2"
+      ],
+      "videoChapterAnchor": "psp_hospital2",
+      "description": "Boss mechanics external review mentions helicopter end target; verify exact stage and target; not xenomorph caste.",
+      "continuityFlags": [
+        "FINAL_BOSS_SCENE_VERIFY"
+      ],
+      "existingSurvivorRegistry": null,
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "body_base",
+        "body_phase",
+        "special_appendages",
+        "attack_telegraph",
+        "projectile",
+        "impact",
+        "death"
+      ],
+      "evidenceStatus": "source_chapter_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-024",
+      "game": "REQU_PSP07",
+      "edition": "Aliens vs Predator Requiem PSP 2007 commercial",
+      "kind": "exclusion",
+      "name": "No live Predalien/Runner/Facehugger level enemies",
+      "parent": "Xenomorph",
+      "sourceIds": [
+        "PSP_VIDEO",
+        "PSP_GEAR"
+      ],
+      "videoChapterAnchor": null,
+      "description": "Prior v0.72 exclusions apply; don't invent absent living enemies from cutscene.",
+      "continuityFlags": [
+        "GAMEPLAY_EXCLUSION"
+      ],
+      "existingSurvivorRegistry": null,
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "body_front",
+        "body_side",
+        "body_back",
+        "tail",
+        "limbs",
+        "attack",
+        "death",
+        "projectile_if_any"
+      ],
+      "evidenceStatus": "item_text_or_still_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-025",
+      "game": "THAN01",
+      "edition": "Aliens: Thanatos Encounter Game Boy Color 2001",
+      "kind": "stage",
+      "name": "Docking Bay first 3 levels",
+      "parent": null,
+      "sourceIds": [
+        "GBC_VIDEO",
+        "GBC_GUIDE"
+      ],
+      "videoChapterAnchor": "gbc_dock1",
+      "description": "Top-down marine and small alien gameplay; verify enemy silhouette frame on each level.",
+      "continuityFlags": [],
+      "existingSurvivorRegistry": null,
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "environment_layer",
+        "collision",
+        "spawn_pattern",
+        "hazard_fx",
+        "exit_or_transition"
+      ],
+      "evidenceStatus": "source_chapter_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-026",
+      "game": "THAN01",
+      "edition": "Aliens: Thanatos Encounter Game Boy Color 2001",
+      "kind": "stage",
+      "name": "Cargo Bay levels 4-6",
+      "parent": null,
+      "sourceIds": [
+        "GBC_VIDEO",
+        "GBC_GUIDE"
+      ],
+      "videoChapterAnchor": "gbc_cargo1",
+      "description": "Different cargo props and enemy spawns; don't alias to Docking Bay textures.",
+      "continuityFlags": [],
+      "existingSurvivorRegistry": null,
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "environment_layer",
+        "collision",
+        "spawn_pattern",
+        "hazard_fx",
+        "exit_or_transition"
+      ],
+      "evidenceStatus": "source_chapter_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-027",
+      "game": "THAN01",
+      "edition": "Aliens: Thanatos Encounter Game Boy Color 2001",
+      "kind": "stage",
+      "name": "Main Body levels 7-9",
+      "parent": null,
+      "sourceIds": [
+        "GBC_VIDEO",
+        "GBC_GUIDE"
+      ],
+      "videoChapterAnchor": "gbc_main1",
+      "description": "Ship interior stage group; extract weapons and enemy behavior after true frame check.",
+      "continuityFlags": [],
+      "existingSurvivorRegistry": null,
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "environment_layer",
+        "collision",
+        "spawn_pattern",
+        "hazard_fx",
+        "exit_or_transition"
+      ],
+      "evidenceStatus": "source_chapter_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-028",
+      "game": "THAN01",
+      "edition": "Aliens: Thanatos Encounter Game Boy Color 2001",
+      "kind": "stage",
+      "name": "Living Quarters levels 10-12",
+      "parent": null,
+      "sourceIds": [
+        "GBC_VIDEO",
+        "GBC_GUIDE"
+      ],
+      "videoChapterAnchor": "gbc_living1",
+      "description": "Close quarters encounter variants and player HP/ammo HUD.",
+      "continuityFlags": [],
+      "existingSurvivorRegistry": null,
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "environment_layer",
+        "collision",
+        "spawn_pattern",
+        "hazard_fx",
+        "exit_or_transition"
+      ],
+      "evidenceStatus": "source_chapter_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-029",
+      "game": "THAN01",
+      "edition": "Aliens: Thanatos Encounter Game Boy Color 2001",
+      "kind": "stage",
+      "name": "Escape 01",
+      "parent": null,
+      "sourceIds": [
+        "GBC_VIDEO"
+      ],
+      "videoChapterAnchor": "gbc_escape1",
+      "description": "Evacuation mode stage; may use different camera/props.",
+      "continuityFlags": [],
+      "existingSurvivorRegistry": null,
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "environment_layer",
+        "collision",
+        "spawn_pattern",
+        "hazard_fx",
+        "exit_or_transition"
+      ],
+      "evidenceStatus": "source_chapter_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-030",
+      "game": "THAN01",
+      "edition": "Aliens: Thanatos Encounter Game Boy Color 2001",
+      "kind": "stage",
+      "name": "Escape 02",
+      "parent": null,
+      "sourceIds": [
+        "GBC_VIDEO"
+      ],
+      "videoChapterAnchor": "gbc_escape2",
+      "description": "Second escape stage, not automatically separate enemy type.",
+      "continuityFlags": [],
+      "existingSurvivorRegistry": null,
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "environment_layer",
+        "collision",
+        "spawn_pattern",
+        "hazard_fx",
+        "exit_or_transition"
+      ],
+      "evidenceStatus": "source_chapter_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-031",
+      "game": "THAN01",
+      "edition": "Aliens: Thanatos Encounter Game Boy Color 2001",
+      "kind": "stage",
+      "name": "Escape 03",
+      "parent": null,
+      "sourceIds": [
+        "GBC_VIDEO"
+      ],
+      "videoChapterAnchor": "gbc_escape3",
+      "description": "Third escape stage, determine boss/exit type from footage.",
+      "continuityFlags": [],
+      "existingSurvivorRegistry": null,
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "environment_layer",
+        "collision",
+        "spawn_pattern",
+        "hazard_fx",
+        "exit_or_transition"
+      ],
+      "evidenceStatus": "source_chapter_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-032",
+      "game": "THAN01",
+      "edition": "Aliens: Thanatos Encounter Game Boy Color 2001",
+      "kind": "weapon_qa",
+      "name": "GBC marine weapon and explosive visual sheets",
+      "parent": "Marine",
+      "sourceIds": [
+        "GBC_VIDEO",
+        "GBC_GUIDE"
+      ],
+      "videoChapterAnchor": "gbc_cargo2",
+      "description": "No exact weapon names certified by this source excerpt; locate gameplay HUD before naming.",
+      "continuityFlags": [
+        "WEAPON_NAMES_PENDING"
+      ],
+      "existingSurvivorRegistry": null,
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "weapon_held",
+        "weapon_inactive",
+        "muzzle_fx",
+        "projectile",
+        "impact",
+        "reload_or_charge"
+      ],
+      "evidenceStatus": "source_chapter_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-033",
+      "game": "THAN01",
+      "edition": "Aliens: Thanatos Encounter Game Boy Color 2001",
+      "kind": "enemy_qa",
+      "name": "GBC xeno palette and lifecycle states",
+      "parent": "Xenomorph",
+      "sourceIds": [
+        "GBC_VIDEO",
+        "GBC_GUIDE"
+      ],
+      "videoChapterAnchor": "gbc_main2",
+      "description": "Colors and castes to identify on separate screenshots, no automatic movie mesh.",
+      "continuityFlags": [
+        "CASTE_NAMES_PENDING"
+      ],
+      "existingSurvivorRegistry": null,
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "body_front",
+        "body_side",
+        "body_back",
+        "tail",
+        "limbs",
+        "attack",
+        "death",
+        "projectile_if_any"
+      ],
+      "evidenceStatus": "source_chapter_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-034",
+      "game": "AVP_JAG94",
+      "edition": "Alien vs Predator Atari Jaguar 1994",
+      "kind": "excluded_weapon",
+      "name": "Grenade launcher absent from retail",
+      "parent": "Grenade Launcher",
+      "sourceIds": [
+        "JAG_ATARI"
+      ],
+      "videoChapterAnchor": null,
+      "description": "A contemporaneous Atari developer explicitly says grenade launcher was not implemented; mark cut only, not playable.",
+      "continuityFlags": [
+        "CUT_NOT_RETAIL"
+      ],
+      "existingSurvivorRegistry": null,
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "weapon_held",
+        "weapon_inactive",
+        "muzzle_fx",
+        "projectile",
+        "impact",
+        "reload_or_charge"
+      ],
+      "evidenceStatus": "item_text_or_still_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-035",
+      "game": "AVP_JAG94",
+      "edition": "Alien vs Predator Atari Jaguar 1994",
+      "kind": "weapon_pickup",
+      "name": "Extra pulse rifle pickup",
+      "parent": "Pulse Rifle",
+      "sourceIds": [
+        "JAG_ATARI"
+      ],
+      "videoChapterAnchor": null,
+      "description": "Atari staff confirms extra pulse rifle hidden; verify pickup sprite and map.",
+      "continuityFlags": [],
+      "existingSurvivorRegistry": null,
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "weapon_held",
+        "weapon_inactive",
+        "muzzle_fx",
+        "projectile",
+        "impact",
+        "reload_or_charge"
+      ],
+      "evidenceStatus": "item_text_or_still_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-036",
+      "game": "AVP_JAG94",
+      "edition": "Alien vs Predator Atari Jaguar 1994",
+      "kind": "stage",
+      "name": "Airduct-accessible blocked rooms",
+      "parent": null,
+      "sourceIds": [
+        "JAG_ATARI"
+      ],
+      "videoChapterAnchor": null,
+      "description": "Developer confirms rooms accessible through air ducts, not hidden additional rooms.",
+      "continuityFlags": [],
+      "existingSurvivorRegistry": null,
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "environment_layer",
+        "collision",
+        "spawn_pattern",
+        "hazard_fx",
+        "exit_or_transition"
+      ],
+      "evidenceStatus": "item_text_or_still_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-037",
+      "game": "ED86",
+      "edition": "Aliens Electric Dreams Commodore 64 1986",
+      "kind": "gameplay",
+      "name": "Six-person real-time control",
+      "parent": "Marines",
+      "sourceIds": [
+        "ED86_MUSEUM",
+        "ED86_GUIDE"
+      ],
+      "videoChapterAnchor": null,
+      "description": "Character-specific commands Ripley, Gorman, Hicks, Bishop, Vasquez, Burke; not Activision same game.",
+      "continuityFlags": [
+        "STATS_GAME_SPECIFIC"
+      ],
+      "existingSurvivorRegistry": null,
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "player_pose",
+        "windup",
+        "active_pose",
+        "hitbox_vfx",
+        "recovery",
+        "status"
+      ],
+      "evidenceStatus": "item_text_or_still_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-038",
+      "game": "ED86",
+      "edition": "Aliens Electric Dreams Commodore 64 1986",
+      "kind": "enemy_ability",
+      "name": "Xeno wall-moving ambush",
+      "parent": "Alien",
+      "sourceIds": [
+        "ED86_MUSEUM"
+      ],
+      "videoChapterAnchor": null,
+      "description": "First person alien accelerates toward camera, individual encounter not unique caste.",
+      "continuityFlags": [],
+      "existingSurvivorRegistry": null,
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "body_front",
+        "body_side",
+        "body_back",
+        "tail",
+        "limbs",
+        "attack",
+        "death",
+        "projectile_if_any"
+      ],
+      "evidenceStatus": "item_text_or_still_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-039",
+      "game": "ED86",
+      "edition": "Aliens Electric Dreams Commodore 64 1986",
+      "kind": "system",
+      "name": "Motion tracker escalating signal",
+      "parent": "Motion Tracker",
+      "sourceIds": [
+        "ED86_MUSEUM",
+        "ED86_GUIDE"
+      ],
+      "videoChapterAnchor": null,
+      "description": "Pulse warning timer/sound not gun projectile.",
+      "continuityFlags": [],
+      "existingSurvivorRegistry": null,
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "item_body",
+        "held",
+        "activated",
+        "impact_or_status",
+        "recovery"
+      ],
+      "evidenceStatus": "item_text_or_still_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-040",
+      "game": "ED86",
+      "edition": "Aliens Electric Dreams Commodore 64 1986",
+      "kind": "map",
+      "name": "Locked and welded doors",
+      "parent": "Security Door",
+      "sourceIds": [
+        "ED86_GUIDE"
+      ],
+      "videoChapterAnchor": null,
+      "description": "Shooting panel locks door once; aliens/Queen break it; separate interactive door states.",
+      "continuityFlags": [],
+      "existingSurvivorRegistry": null,
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "environment_layer",
+        "collision",
+        "spawn_pattern",
+        "hazard_fx",
+        "exit_or_transition"
+      ],
+      "evidenceStatus": "item_text_or_still_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-041",
+      "game": "ED86",
+      "edition": "Aliens Electric Dreams Commodore 64 1986",
+      "kind": "enemy_ability",
+      "name": "Queen breaks locked doors",
+      "parent": "Queen",
+      "sourceIds": [
+        "ED86_GUIDE"
+      ],
+      "videoChapterAnchor": null,
+      "description": "Door break animation, distinct from film Queen mesh.",
+      "continuityFlags": [],
+      "existingSurvivorRegistry": null,
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "body_base",
+        "body_phase",
+        "special_appendages",
+        "attack_telegraph",
+        "projectile",
+        "impact",
+        "death"
+      ],
+      "evidenceStatus": "item_text_or_still_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-042",
+      "game": "ACT86",
+      "edition": "Aliens Activision Commodore 64 1986 US version",
+      "kind": "phase",
+      "name": "Dropship landing piloting",
+      "parent": null,
+      "sourceIds": [
+        "ACT86_WIKI",
+        "ACT86_ARTICLE"
+      ],
+      "videoChapterAnchor": null,
+      "description": "Joystick rings landing minigame, no generic shooter interpretation.",
+      "continuityFlags": [],
+      "existingSurvivorRegistry": null,
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "environment_layer",
+        "collision",
+        "spawn_pattern",
+        "hazard_fx",
+        "exit_or_transition"
+      ],
+      "evidenceStatus": "item_text_or_still_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-043",
+      "game": "ACT86",
+      "edition": "Aliens Activision Commodore 64 1986 US version",
+      "kind": "phase",
+      "name": "APC convoy rescue",
+      "parent": null,
+      "sourceIds": [
+        "ACT86_ARTICLE"
+      ],
+      "videoChapterAnchor": null,
+      "description": "Protect marines reaching armored vehicle, separate vehicle and squad.",
+      "continuityFlags": [],
+      "existingSurvivorRegistry": null,
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "environment_layer",
+        "collision",
+        "spawn_pattern",
+        "hazard_fx",
+        "exit_or_transition"
+      ],
+      "evidenceStatus": "item_text_or_still_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-044",
+      "game": "ACT86",
+      "edition": "Aliens Activision Commodore 64 1986 US version",
+      "kind": "phase",
+      "name": "Operations room aliens defense",
+      "parent": null,
+      "sourceIds": [
+        "ACT86_WIKI",
+        "ACT86_ARTICLE"
+      ],
+      "videoChapterAnchor": null,
+      "description": "2D shooter Space Invaders like, each alien projectile separated.",
+      "continuityFlags": [],
+      "existingSurvivorRegistry": null,
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "environment_layer",
+        "collision",
+        "spawn_pattern",
+        "hazard_fx",
+        "exit_or_transition"
+      ],
+      "evidenceStatus": "item_text_or_still_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-045",
+      "game": "ACT86",
+      "edition": "Aliens Activision Commodore 64 1986 US version",
+      "kind": "phase",
+      "name": "Vent labyrinth xeno pursuit",
+      "parent": null,
+      "sourceIds": [
+        "ACT86_WIKI",
+        "ACT86_ARTICLE"
+      ],
+      "videoChapterAnchor": null,
+      "description": "Maze route not the Electric Dreams base-room map.",
+      "continuityFlags": [],
+      "existingSurvivorRegistry": null,
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "environment_layer",
+        "collision",
+        "spawn_pattern",
+        "hazard_fx",
+        "exit_or_transition"
+      ],
+      "evidenceStatus": "item_text_or_still_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-046",
+      "game": "ACT86",
+      "edition": "Aliens Activision Commodore 64 1986 US version",
+      "kind": "phase",
+      "name": "Newt rescue sequence",
+      "parent": null,
+      "sourceIds": [
+        "ACT86_ARTICLE"
+      ],
+      "videoChapterAnchor": null,
+      "description": "Character-specific playable Ripley and captive Newt sprite, no reusing shooter mode.",
+      "continuityFlags": [],
+      "existingSurvivorRegistry": null,
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "environment_layer",
+        "collision",
+        "spawn_pattern",
+        "hazard_fx",
+        "exit_or_transition"
+      ],
+      "evidenceStatus": "item_text_or_still_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-047",
+      "game": "ACT86",
+      "edition": "Aliens Activision Commodore 64 1986 US version",
+      "kind": "boss",
+      "name": "Queen vs power-loader finale",
+      "parent": "Queen",
+      "sourceIds": [
+        "ACT86_ARTICLE",
+        "ACT86_WIKI"
+      ],
+      "videoChapterAnchor": null,
+      "description": "Final first-person loader confrontation, Queen not playable caste.",
+      "continuityFlags": [],
+      "existingSurvivorRegistry": null,
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "body_base",
+        "body_phase",
+        "special_appendages",
+        "attack_telegraph",
+        "projectile",
+        "impact",
+        "death"
+      ],
+      "evidenceStatus": "item_text_or_still_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-048",
+      "game": "ALIEN3_PORTS",
+      "edition": "Alien 3 Multi-platform 1992–1994",
+      "kind": "palette",
+      "name": "Black/red/blue enemy difficulty swap",
+      "parent": "Xeno enemies",
+      "sourceIds": [
+        "ALIEN3_REVIEW"
+      ],
+      "videoChapterAnchor": null,
+      "description": "Colored palette may indicate level difficulty, not new biological species; verify each exact port.",
+      "continuityFlags": [
+        "PORT_SCOPE_UNVERIFIED"
+      ],
+      "existingSurvivorRegistry": null,
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "body_front",
+        "body_side",
+        "body_back",
+        "tail",
+        "limbs",
+        "attack",
+        "death",
+        "projectile_if_any"
+      ],
+      "evidenceStatus": "item_text_or_still_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-049",
+      "game": "ALIEN3_PORTS",
+      "edition": "Alien 3 Multi-platform 1992–1994",
+      "kind": "mission",
+      "name": "Rescue prisoners and weld pipes",
+      "parent": null,
+      "sourceIds": [
+        "ALIEN3_REVIEW"
+      ],
+      "videoChapterAnchor": null,
+      "description": "Task objectives platform-dependent, drill/torch props not automatically weapons.",
+      "continuityFlags": [
+        "PORT_SCOPE_UNVERIFIED"
+      ],
+      "existingSurvivorRegistry": null,
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "environment_layer",
+        "collision",
+        "spawn_pattern",
+        "hazard_fx",
+        "exit_or_transition"
+      ],
+      "evidenceStatus": "item_text_or_still_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-050",
+      "game": "ALIEN3_PORTS",
+      "edition": "Alien 3 Multi-platform 1992–1994",
+      "kind": "mission",
+      "name": "Facehugger airduct extermination",
+      "parent": "Facehugger",
+      "sourceIds": [
+        "ALIEN3_REVIEW"
+      ],
+      "videoChapterAnchor": null,
+      "description": "Duct encounters count/attack sprites per platform; do not confuse 3D arcade.",
+      "continuityFlags": [
+        "PORT_SCOPE_UNVERIFIED"
+      ],
+      "existingSurvivorRegistry": null,
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "body_front",
+        "body_side",
+        "body_back",
+        "tail",
+        "limbs",
+        "attack",
+        "death",
+        "projectile_if_any"
+      ],
+      "evidenceStatus": "item_text_or_still_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-051",
+      "game": "ALIEN3_GG94",
+      "edition": "Alien 3 Game Gear 1994",
+      "kind": "platform_capture",
+      "name": "Game Gear handheld weapon/map frames",
+      "parent": null,
+      "sourceIds": [
+        "ALIEN3_GAMEFAQS"
+      ],
+      "videoChapterAnchor": null,
+      "description": "Video index found; frame-level item names await exact gamegear longplay inspection.",
+      "continuityFlags": [
+        "VIDEO_INDEX_ONLY"
+      ],
+      "existingSurvivorRegistry": null,
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "environment_layer",
+        "collision",
+        "spawn_pattern",
+        "hazard_fx",
+        "exit_or_transition"
+      ],
+      "evidenceStatus": "item_text_or_still_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    },
+    {
+      "id": "gpr78-052",
+      "game": "ALIEN84",
+      "edition": "Alien Concept Software 1984 Commodore 64",
+      "kind": "media_identity",
+      "name": "1984 top-down survival/strategy",
+      "parent": null,
+      "sourceIds": [
+        "ALIEN84_C64"
+      ],
+      "videoChapterAnchor": null,
+      "description": "Independent earlier film adaptation. Keep distinct from 1986 Activision and Electric Dreams games.",
+      "continuityFlags": [
+        "GAMEPLAY_FOOTAGE_TO_CAPTURE"
+      ],
+      "existingSurvivorRegistry": null,
+      "requiredViews": [
+        "left",
+        "right",
+        "front",
+        "back",
+        "gameplay_attack",
+        "death_or_discharge"
+      ],
+      "atomicParts": [
+        "environment_layer",
+        "collision",
+        "spawn_pattern",
+        "hazard_fx",
+        "exit_or_transition"
+      ],
+      "evidenceStatus": "item_text_or_still_located_frames_unwatched",
+      "officialNameApproved": true,
+      "sourceVisualApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "copyPermitted": false
+    }
+  ],
+  "summary": {
+    "records": 52,
+    "sources": 20,
+    "uploaderTimeAnchors": 42,
+    "byGame": {
+      "AVP_SN93": 13,
+      "REQU_PSP07": 11,
+      "THAN01": 9,
+      "AVP_JAG94": 3,
+      "ED86": 5,
+      "ACT86": 6,
+      "ALIEN3_PORTS": 3,
+      "ALIEN3_GG94": 1,
+      "ALIEN84": 1
+    },
+    "verifiedVideoFrames": 0,
+    "approvedVisualAngles": 0,
+    "licensedSprites": 0,
+    "approvedCastes": 0,
+    "notes": "A task can be scene, ability, palette, weapon exclusion, environmental state or boss encounter. It is NOT necessarily a new official enemy."
+  },
+  "boundaries": {
+    "sourceTypeLabelsAreNotVisualApproval": true,
+    "cutContentExcludedFromRetail": true,
+    "figuresNotSameAsGameModels": true,
+    "crossGameSameNamesRequireSourceVersion": true,
+    "videoTimestampsUnwatched": true,
+    "copyright": "urls and original notes only; no commercial sprite sheet or image copied",
+    "collisionPolicy": "Do not collapse SNES Gorilla with NECA/GBC Infestation Gorilla, nor PSP weapons with film/AVP2010."
+  }
+}

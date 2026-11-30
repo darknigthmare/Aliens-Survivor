@@ -1,0 +1,448 @@
+{
+  "schema_version": 1,
+  "asOf": "2026-11-29",
+  "sources": {
+    "avp2mp": "https://avp.fandom.com/wiki/Aliens_versus_Predator_2"
+  },
+  "records": [
+    {
+      "id": "mega-multiplayer-001",
+      "work": "AVP 2 MP 2001",
+      "kind": "playable_class",
+      "name": "Drone (Warrior)",
+      "sourceIds": [
+        "avp2mp"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "faction": "Alien"
+    },
+    {
+      "id": "mega-multiplayer-002",
+      "work": "AVP 2 MP 2001",
+      "kind": "playable_class",
+      "name": "Runner",
+      "sourceIds": [
+        "avp2mp"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "faction": "Alien"
+    },
+    {
+      "id": "mega-multiplayer-003",
+      "work": "AVP 2 MP 2001",
+      "kind": "playable_class",
+      "name": "Predalien",
+      "sourceIds": [
+        "avp2mp"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "faction": "Alien"
+    },
+    {
+      "id": "mega-multiplayer-004",
+      "work": "AVP 2 MP 2001",
+      "kind": "playable_class",
+      "name": "Praetorian",
+      "sourceIds": [
+        "avp2mp"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "faction": "Alien"
+    },
+    {
+      "id": "mega-multiplayer-005",
+      "work": "AVP 2 MP 2001",
+      "kind": "playable_class",
+      "name": "Predator (Prince)",
+      "sourceIds": [
+        "avp2mp"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "faction": "Predator"
+    },
+    {
+      "id": "mega-multiplayer-006",
+      "work": "AVP 2 MP 2001",
+      "kind": "playable_class",
+      "name": "Light Predator",
+      "sourceIds": [
+        "avp2mp"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "faction": "Predator"
+    },
+    {
+      "id": "mega-multiplayer-007",
+      "work": "AVP 2 MP 2001",
+      "kind": "playable_class",
+      "name": "Heavy Predator",
+      "sourceIds": [
+        "avp2mp"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "faction": "Predator"
+    },
+    {
+      "id": "mega-multiplayer-008",
+      "work": "AVP 2 MP 2001",
+      "kind": "playable_class",
+      "name": "Assault Predator",
+      "sourceIds": [
+        "avp2mp"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "faction": "Predator"
+    },
+    {
+      "id": "mega-multiplayer-009",
+      "work": "AVP 2 MP 2001",
+      "kind": "playable_class",
+      "name": "Harrison",
+      "sourceIds": [
+        "avp2mp"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "faction": "Marine"
+    },
+    {
+      "id": "mega-multiplayer-010",
+      "work": "AVP 2 MP 2001",
+      "kind": "playable_class",
+      "name": "Jones",
+      "sourceIds": [
+        "avp2mp"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "faction": "Marine"
+    },
+    {
+      "id": "mega-multiplayer-011",
+      "work": "AVP 2 MP 2001",
+      "kind": "playable_class",
+      "name": "Johnson",
+      "sourceIds": [
+        "avp2mp"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "faction": "Marine"
+    },
+    {
+      "id": "mega-multiplayer-012",
+      "work": "AVP 2 MP 2001",
+      "kind": "playable_class",
+      "name": "Ichiro",
+      "sourceIds": [
+        "avp2mp"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "faction": "Marine"
+    },
+    {
+      "id": "mega-multiplayer-013",
+      "work": "AVP 2 MP 2001",
+      "kind": "playable_class",
+      "name": "Dimitri",
+      "sourceIds": [
+        "avp2mp"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "faction": "Corporate"
+    },
+    {
+      "id": "mega-multiplayer-014",
+      "work": "AVP 2 MP 2001",
+      "kind": "playable_class",
+      "name": "Rykov",
+      "sourceIds": [
+        "avp2mp"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "faction": "Corporate"
+    },
+    {
+      "id": "mega-multiplayer-015",
+      "work": "AVP 2 MP 2001",
+      "kind": "playable_class",
+      "name": "Ivan",
+      "sourceIds": [
+        "avp2mp"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "faction": "Corporate"
+    },
+    {
+      "id": "mega-multiplayer-016",
+      "work": "AVP 2 MP 2001",
+      "kind": "playable_class",
+      "name": "Dunya",
+      "sourceIds": [
+        "avp2mp"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "faction": "Corporate"
+    },
+    {
+      "id": "mega-multiplayer-017",
+      "work": "AVP 2 MP 2001",
+      "kind": "temporary_form",
+      "name": "Queen kill-streak evolution",
+      "sourceIds": [
+        "avp2mp"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-multiplayer-018",
+      "work": "AVP 2 MP 2001",
+      "kind": "life_cycle",
+      "name": "Facehugger",
+      "sourceIds": [
+        "avp2mp"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-multiplayer-019",
+      "work": "AVP 2 MP 2001",
+      "kind": "life_cycle",
+      "name": "Chestburster",
+      "sourceIds": [
+        "avp2mp"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-multiplayer-020",
+      "work": "AVP 2 MP 2001",
+      "kind": "life_cycle",
+      "name": "Marine host Warrior",
+      "sourceIds": [
+        "avp2mp"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-multiplayer-021",
+      "work": "AVP 2 MP 2001",
+      "kind": "life_cycle",
+      "name": "Corporate host Runner",
+      "sourceIds": [
+        "avp2mp"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-multiplayer-022",
+      "work": "AVP 2 MP 2001",
+      "kind": "life_cycle",
+      "name": "Predator host Predalien",
+      "sourceIds": [
+        "avp2mp"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-multiplayer-023",
+      "work": "AVP 2 MP 2001",
+      "kind": "environment",
+      "name": "USS Verloc",
+      "sourceIds": [
+        "avp2mp"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-multiplayer-024",
+      "work": "AVP 2 MP 2001",
+      "kind": "environment",
+      "name": "Korari compound",
+      "sourceIds": [
+        "avp2mp"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-multiplayer-025",
+      "work": "AVP 2 MP 2001",
+      "kind": "environment",
+      "name": "Fiorina 161",
+      "sourceIds": [
+        "avp2mp"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-multiplayer-026",
+      "work": "AVP 2 MP 2001",
+      "kind": "environment",
+      "name": "USM Auriga with Betty",
+      "sourceIds": [
+        "avp2mp"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true
+    },
+    {
+      "id": "mega-multiplayer-027",
+      "work": "AVP 2 MP 2001",
+      "kind": "vehicle",
+      "name": "Marine Exosuit",
+      "sourceIds": [
+        "avp2mp"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "note": "Access by both factions confirmed; distinct appearance not presumed."
+    },
+    {
+      "id": "mega-multiplayer-028",
+      "work": "AVP 2 MP 2001",
+      "kind": "vehicle",
+      "name": "Corporate Exosuit",
+      "sourceIds": [
+        "avp2mp"
+      ],
+      "evidenceStatus": "text_reference",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "retainDistinctVariants": true,
+      "note": "Access by both factions confirmed; distinct appearance not presumed."
+    }
+  ],
+  "review": "Sources retrieved textually in this pass; only explicit observedViews were visually inspected. No production permission inferred."
+}

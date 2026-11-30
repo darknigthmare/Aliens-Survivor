@@ -1,0 +1,2 @@
+# 77 — Horde et Hardcore
+50 entrées. Récompenses de modes et nouveautés de la mise à jour Hardcore séparées : ces dernières ne sont pas nécessairement exclusives à ce mode. Conserver récompenses historiques et variantes authentiques. Les accessoires d'armes nécessitent sprites modulaires et points d'attache, les emotes animations propres. Les quatre mécaniques sont des pistes de conception, non implémentées. Source officielle consultée textuellement, aucun visuel inspecté ni sprite généré.

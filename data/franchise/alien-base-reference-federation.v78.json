@@ -1,0 +1,625 @@
+{
+  "schema_version": 1,
+  "version": "v0.78",
+  "asOf": "2026-11-30",
+  "central": {
+    "repository": "darknigthmare/alien_base",
+    "visibility": "private",
+    "manifestPath": "data/research/aliens-survivor/2026-11-30/manifest.v1.json",
+    "hubPath": "data/research/aliens-survivor/2026-11-30/reference-hub.v1.json",
+    "sourceSnapshotCommit": "170e05ffb0458d9815d442b72489cb22287f7578",
+    "archivedFiles": 175,
+    "originalGitSHAIdentical": 175,
+    "referenceJSON": 96,
+    "bytes": 3807015,
+    "existingEntityIdsPreserved": true,
+    "centralCommitSha": "7f707120e1849b399172b7e19a9fd84f9f557378",
+    "mergePullRequest": 33
+  },
+  "consumer": {
+    "repository": "darknigthmare/Aliens-Survivor",
+    "role": "public_snapshot_compatibility_only",
+    "publicGameNeverFetchesPrivateRepo": true,
+    "gameplayDataRemainsLocal": true
+  },
+  "localMirroredFranchiseFiles": [
+    {
+      "path": "data/franchise/capcom-archive-index.v1.json",
+      "blobSha": "14e88f004857d757d0ad636794ff4d14d0824d08",
+      "bytes": 4369,
+      "kind": "reference-support"
+    },
+    {
+      "path": "data/franchise/capcom-exact-assets.v1.json",
+      "blobSha": "3b24797e81a4a68412ce43d1875af7311c8d9820",
+      "bytes": 3226,
+      "kind": "reference-support"
+    },
+    {
+      "path": "data/franchise/capcom-links-v32.json",
+      "blobSha": "8e86e4e7e432b718300c49e82e8aba5f58f63ade",
+      "bytes": 1892,
+      "kind": "reference-support"
+    },
+    {
+      "path": "data/franchise/capcom-links-v33.json",
+      "blobSha": "2a730b093f7c7da21ec3ae11fc3a7d4b6a717562",
+      "bytes": 2757,
+      "kind": "reference-support"
+    },
+    {
+      "path": "data/franchise/concept-cut-variants.v1.json",
+      "blobSha": "e33c38fa8d0bb146ebd7df73584f39cbcec3ca96",
+      "bytes": 9967,
+      "kind": "reference-support"
+    },
+    {
+      "path": "data/franchise/evidence-batch-v58.json",
+      "blobSha": "5fe0782ac02a7304ff1073dc54ba4a771090a619",
+      "bytes": 2720,
+      "kind": "reference-support"
+    },
+    {
+      "path": "data/franchise/external-research.v1.json",
+      "blobSha": "6c2fc7243cf5e18e1cd8e920dc8d97205b90596e",
+      "bytes": 206469,
+      "kind": "reference-support"
+    },
+    {
+      "path": "data/franchise/gameplay-coverage-v77.json",
+      "blobSha": "feb0383d48cc25d6d8c2703ce814775ac54a2a01",
+      "bytes": 15284,
+      "kind": "reference-support"
+    },
+    {
+      "path": "data/franchise/global-coverage-v57.json",
+      "blobSha": "55fbcb8776f0c2c41357e978770a5c9811d8c0cb",
+      "bytes": 5329,
+      "kind": "reference-support"
+    },
+    {
+      "path": "data/franchise/global-visual-evidence-v57.json",
+      "blobSha": "82fa1eeaaf6f3f8ed52bb2618c8c52cf04aacfcd",
+      "bytes": 2250,
+      "kind": "reference-support"
+    },
+    {
+      "path": "data/franchise/prototype-audio-v35.json",
+      "blobSha": "d05cd0352a10bc9a3ad8dd171148afec396417a8",
+      "bytes": 1378,
+      "kind": "reference-support"
+    },
+    {
+      "path": "data/franchise/prototype-audio-v36.json",
+      "blobSha": "0b067a94ae4a49f7c58e886f253d6fb3990ab40e",
+      "bytes": 1242,
+      "kind": "reference-support"
+    },
+    {
+      "path": "data/franchise/references/acm-dlc-v43.json",
+      "blobSha": "369ca35e6f5d0992b3ae88d8ba76be47fd58466f",
+      "bytes": 10547,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/acm-maps-stasis-v44.json",
+      "blobSha": "ce34f7ce904d0d75a37f6758aa59da2d1ac792b5",
+      "bytes": 8934,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/acm-multiplayer-v40.json",
+      "blobSha": "4f8f0d84b2172ad886e6ad51b82e970792b31532",
+      "bytes": 32616,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/arcade-v24.json",
+      "blobSha": "23026729c829c51f755fa1ebaaa5816a7a4993ca",
+      "bytes": 18441,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/arsenal-master.json",
+      "blobSha": "eba9fb7d3e17cab14467d65c3e7b88d4fa4890e6",
+      "bytes": 138048,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/artist-galleries-v08.json",
+      "blobSha": "88ff555922066ae2e0f3644ad2b56c4d82a1ab64",
+      "bytes": 10881,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/avp-mp-v42.json",
+      "blobSha": "88ba2b14697ce7fddf5eab3bd055a5d93ad9fa4e",
+      "bytes": 6689,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/avp-v20.json",
+      "blobSha": "829b68897c2431f32c83a05041946078622a9446",
+      "bytes": 10327,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/bioforms.json",
+      "blobSha": "23f9674259c68b716ee3f06fde5e783df6dd5835",
+      "bytes": 42827,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/caste-weapon-actionability-v75.json",
+      "blobSha": "0853524139cbe8adac9edb35823eb85f2b326f56",
+      "bytes": 68640,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/caste-weapon-multiref-v67.json",
+      "blobSha": "0c6c36b44c1ee2a9a576f95d60fff3f612fb0207",
+      "bytes": 228792,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/ccg-kenner-v53.json",
+      "blobSha": "9b9d34f19aeb47f0ba45cb44eb6c923db45e915c",
+      "bytes": 17894,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/classic-modern-v13.json",
+      "blobSha": "43037f424c64920d8ca9335e2b14dd8a7765b872",
+      "bytes": 27015,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/collectible-catalog-v55.json",
+      "blobSha": "64edfc10347ea9b116587849130ba92e429c7aaf",
+      "bytes": 6716,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/comics-v14.json",
+      "blobSha": "2ae1861421cb2346b25077f73311ec042b909502",
+      "bytes": 27089,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/concept-collectibles-v54.json",
+      "blobSha": "60bac67ca383f7b271cab763348a6e785e6d9ba2",
+      "bytes": 4426,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/coverage-v09.json",
+      "blobSha": "74f3b1fb20177290894b86438f3fc8cb9e418d92",
+      "bytes": 13537,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/crucible-v37.json",
+      "blobSha": "2836b76907a20a38389d7de167c58435b367d6bf",
+      "bytes": 6516,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/darkhorse-v15.json",
+      "blobSha": "ab529406b29dbd3b6cb6d3ee165d40782fb2e51f",
+      "bytes": 16335,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/earth-rogue-v12.json",
+      "blobSha": "e593260d89296e0eac11fb23bc7f471f41f43edd",
+      "bytes": 10492,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/earth-weta-followup-v64.json",
+      "blobSha": "daa9d19d4d17fe464ac3110d0c9ce9b4ed0cb95a",
+      "bytes": 18453,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/earth-weta-v63.json",
+      "blobSha": "255d724a3dbf7793a0d11f3f5a429e64b988f73e",
+      "bytes": 26616,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/evidence-audio-v58.json",
+      "blobSha": "db0687110c2897233943d7be7fce1a7141445256",
+      "bytes": 2848,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/evidence-collectibles-v58.json",
+      "blobSha": "c8033595f15a7cf4ce807ed7c853848e4b47ad60",
+      "bytes": 10362,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/evidence-comics-v58.json",
+      "blobSha": "0b817896d9bded82e10914411efab3445c04069c",
+      "bytes": 10657,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/evidence-concepts-v58.json",
+      "blobSha": "5f1f123ee0d418c7bd121178a9e5e86dee9c6116",
+      "bytes": 7429,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/evidence-multiplayer-v58.json",
+      "blobSha": "42fd1af21b42c2335421670bdf9b7a13bab70baa",
+      "bytes": 31959,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/evidence-novels-v58.json",
+      "blobSha": "4e9e2f784694dbc6f48d6e0fbcecdb85f9c543b4",
+      "bytes": 4303,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/evidence-retro-v58.json",
+      "blobSha": "41bab2bc8068bcf8aeaa6ffa0830cd26d06688bb",
+      "bytes": 16396,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/evidence-tabletop-v58.json",
+      "blobSha": "5532edceecb9ff7f50ea0c81fa77f543b662dc8e",
+      "bytes": 3992,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/films-multireference-v66.json",
+      "blobSha": "a6564eef961b9d3ddc8b97ee920f1877c97304d9",
+      "bytes": 179952,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/fireteam-challenges-v63.json",
+      "blobSha": "f0826ae56bb49e0de3ad54235fe541afd36ae216",
+      "bytes": 75797,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/fireteam-cosmetics-v45.json",
+      "blobSha": "e17052d1da1bc90cc527103d54058305bf91f6e7",
+      "bytes": 19728,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/fireteam-horde-hardcore-v47.json",
+      "blobSha": "3c35bacbb952e69344ca1b7684ab5a9f89c88982",
+      "bytes": 15793,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/fireteam-pathogen-prestige-v46.json",
+      "blobSha": "e9300dceeb9d0ff8162b755f0750bb841a66d98e",
+      "bytes": 22072,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/fireteam-v10.json",
+      "blobSha": "c7bf0f0437fdea4c3c59d41ce70c92fe60978add",
+      "bytes": 11568,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/game-classic-platforms-v73.json",
+      "blobSha": "ae9bca0d9497e134cacc529b39b1c9a4c9dde048",
+      "bytes": 167306,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/game-frame-evidence-v74.json",
+      "blobSha": "da8d64841d11edf627da683a97a09491dd765738",
+      "bytes": 75257,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/gameplay-gap-frames-v77.json",
+      "blobSha": "680a0f06216b12e273c42edd102c4647ffb7f91c",
+      "bytes": 467503,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/games-asset-evidence-v69.json",
+      "blobSha": "71928a980694b793c8dfb3beaf6a9a530d263f5c",
+      "bytes": 97129,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/games-castes-weapons-multiref-v68.json",
+      "blobSha": "016dd3c13fe9f1126c5efda5b692445c42d0c65b",
+      "bytes": 219906,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/games-mobile-psp-evidence-v72.json",
+      "blobSha": "21c0d73f6d4743360cd6e161bcdef88612f12767",
+      "bytes": 157062,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/games-release-assets-v70.json",
+      "blobSha": "83e27db2df2cb18d1ffe6100c07fcc9520e84e01",
+      "bytes": 95533,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/games-specific-audit-v71.json",
+      "blobSha": "8aa9f5639d17324e66c95b0b1232477aaa3e9535",
+      "bytes": 115502,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/gap-pass-v07.json",
+      "blobSha": "0563473ca5a248e3e7ffc17c2e29504b34a30790",
+      "bytes": 4052,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/gf9-leading-v51.json",
+      "blobSha": "bcfcb01ba4aab2c5e81a2b31e4f1cffd904ff2a4",
+      "bytes": 22431,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/global-attractions-v57.json",
+      "blobSha": "54f17660098c5ce6488216d09cece9c4bac0485a",
+      "bytes": 15352,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/global-cancelled-v57.json",
+      "blobSha": "524ac804f8146628316c29f598e257d3c1ae30ec",
+      "bytes": 2771,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/global-collectibles-v57.json",
+      "blobSha": "d05552fe63ada87501d92e6ad937f55ea3ef1296",
+      "bytes": 63362,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/global-crossovers-v57.json",
+      "blobSha": "d1e83c25a4ebd6ca62c95bfed8e3e5c3c8f3d396",
+      "bytes": 28351,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/global-mobile-v57.json",
+      "blobSha": "c3ac65afae0d8cc4e9f4199dceef64dff73f0ae8",
+      "bytes": 21121,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/global-modern-v57.json",
+      "blobSha": "66972f59baa50b69d7a48ff52044dda6d8c01356",
+      "bytes": 13259,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/global-multiplayer-v57.json",
+      "blobSha": "1392cdffd5959af78254db7365fc1212f75ebd0a",
+      "bytes": 12285,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/ilm-romulus-v60.json",
+      "blobSha": "b58759ecdf95e209687b6b82e95bf3ae1cf31a06",
+      "bytes": 29896,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/infestation-armageddon-v28.json",
+      "blobSha": "63a1369ac46df1d73dffed25b0e017748dfc283a",
+      "bytes": 10902,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/isolation-maps-dlc-v62.json",
+      "blobSha": "4717dcc9ec038f9150b9e815350529b2fb7dfbf4",
+      "bytes": 52672,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/isolation-v11.json",
+      "blobSha": "09f2d5c3b08343815c0edef5b2c53bc7ee50e906",
+      "bytes": 14315,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/jaguar-gameboy-v25.json",
+      "blobSha": "9b29df0caba0e47879c6c341a7490f631af458c0",
+      "bytes": 15980,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/legacy-sources.json",
+      "blobSha": "7c33d43fa0c27064d47e8a072bd616d3fb726f9a",
+      "bytes": 19850,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/legendary-v52.json",
+      "blobSha": "f8dbbe2346a9603f9a7c475e5b8c1a875ded83cd",
+      "bytes": 14594,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/long-hunt.json",
+      "blobSha": "f72306b623b4a51e58a8e028eb037e9ad6f66d9a",
+      "bytes": 21575,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/mobile-avp-v39.json",
+      "blobSha": "fc21c874ec247cb5995a1a0f012ad2f039521fe0",
+      "bytes": 21738,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/mold-provenance-v56.json",
+      "blobSha": "9a6cb74156b1f8360aa5e33dc1bc1c1b62574f27",
+      "bytes": 9093,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/mp-named-v41.json",
+      "blobSha": "2eac3af7f0cf8d6a4bfbe110fb4848c2b3293903",
+      "bytes": 13719,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/novels-collectibles-v17.json",
+      "blobSha": "b2dde24c6b7a714a576ad25e0b5f5794472ca3e7",
+      "bytes": 14669,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/online-comic-v48.json",
+      "blobSha": "b9737e2ce1360d3552b09f8669335d6bc9f72483",
+      "bytes": 18585,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/pilot.v1.json",
+      "blobSha": "f2231224c01fcce4583047d7fb15fb77a4eb531a",
+      "bytes": 4176,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/primal-hunt-v21.json",
+      "blobSha": "1498e4088b8bddf3cbeffdc4db57cac18d400f9f",
+      "bytes": 10036,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/prodos-horrorclix-v50.json",
+      "blobSha": "f98236f8e0fc9b71681ba494583b88bded9fa1ea",
+      "bytes": 15877,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/queue.v1.json",
+      "blobSha": "de457e7756cd2602d717e709d96a237efe25bbc5",
+      "bytes": 4087,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/rare-comics-v16.json",
+      "blobSha": "cf9c459a7222b3af75e155c044f0b521ed6ffcba",
+      "bytes": 13912,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/resurrection-v38.json",
+      "blobSha": "dd8aa6157cbb1437be65db6a8d55c310caf5e9eb",
+      "bytes": 13819,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/retro-mp-crosswalk-v65.json",
+      "blobSha": "c62010d0a16e5fa490a22ea56da0fb728d05fa94",
+      "bytes": 13608,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/rogue-official-v61.json",
+      "blobSha": "fa5310c873da62eb9fab974627c41b4d5bf3e575",
+      "bytes": 16260,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/screen-equipment.json",
+      "blobSha": "d34e6f01dffd2b32215c5a96af16c477b1fcd129",
+      "bytes": 18849,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/tabletop-v49.json",
+      "blobSha": "882393b83b19d43897eac267b6cd6082ccc54895",
+      "bytes": 10582,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/targeted-gaps-v59.json",
+      "blobSha": "62e9bfbb7fcc44a0b2139a9ef4d437a05c3421ac",
+      "bytes": 16805,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/thanatos-v27.json",
+      "blobSha": "82511199ec945d9fc0cb657d409007aeac2dc265",
+      "bytes": 12177,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/trilogy-alien3-v26.json",
+      "blobSha": "f241caeb3098540fe24253393aa673bffede914b",
+      "bytes": 20355,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/underreferenced-castes-arms-v76.json",
+      "blobSha": "e0fbc0ef46dbb394d91dd8cb7d62ccc31b1da298",
+      "bytes": 62738,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/references/weapon-research.json",
+      "blobSha": "e1e7afc9c69e8785acc445d01f54d7b99ddb2a99",
+      "bytes": 75745,
+      "kind": "reference-registry"
+    },
+    {
+      "path": "data/franchise/retro-asset-evidence-v34.json",
+      "blobSha": "032ac43488d16ff7c21bcdf58db38a4bd658528c",
+      "bytes": 2804,
+      "kind": "reference-support"
+    },
+    {
+      "path": "data/franchise/retro-media.v1.json",
+      "blobSha": "b2ff94bda6a57049c358d7c9934a4dfbdc09dee9",
+      "bytes": 23788,
+      "kind": "reference-support"
+    },
+    {
+      "path": "data/franchise/visual-review-policy.v1.json",
+      "blobSha": "3d156cc633927090733b2049006e7534521339ce",
+      "bytes": 797,
+      "kind": "reference-support"
+    }
+  ],
+  "additionalMirroredResearch": [
+    {
+      "path": "data/franchise/references/gameplay-remainders-v78.json",
+      "sourcePath": "data/research/aliens-survivor/2026-11-30/gameplay-remainders-v78.json",
+      "sourceRepository": "darknigthmare/alien_base",
+      "sourceBlobSha": "80e26f8a8c7612f986edc9208b1cb14e314b2bda",
+      "records": 52
+    }
+  ],
+  "exclusions": [
+    "data/franchise/base/ (old central snapshots not authoritative)",
+    "Sprites/licensed photos/movies and audio never copied",
+    "No automatic same-name weapon or caste aliasing",
+    "Gameplay controls/stats/saves remain local"
+  ],
+  "workflow": "Make future research changes in alien_base first; export a reviewed public snapshot; update pinned Git blob SHAs and validate with CI before merge. Until this is done, source files in Survivor stay compatible with scripts.",
+  "quality": {
+    "sourceIdentityValidated": 96,
+    "frameByFrameVideoChecks": 0,
+    "final1to1SpritesApproved": 0,
+    "rightsClearances": 0
+  }
+}

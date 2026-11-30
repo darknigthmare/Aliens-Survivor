@@ -1,0 +1,5 @@
+# 90 — Romulus ILM et prototype tactique
+
+Base aa26990db3a4845f59c350c2a1cdd07844a924a6. [Registre des 27 illustrations ILM](../../data/franchise/references/ilm-romulus-v60.json) : 22 compositions réellement examinées et 5 échecs d'accès, plus 4 relectures documentaires. Les groupes Corbelan, coque de station et passerelle sont des regroupements de références, pas des identités inédites. Les crédits sont collectifs; l'identité précise et le statut final/coupé ne sont pas présumés. Aucun fichier graphique tiers copié, aucun droit validé. Les 19 domaines de couverture restent ouverts, Reconnaissance individuel toujours non résolu.
+
+Prototype : relais Operations, extraction conditionnelle, sentinelle limitée, coffre élite, recette M41A/Cadence et salve de trois projectiles. Hypothèses de prototypage réversibles et non canoniques; ne pas mettre à jour les statuts art ou gameplay de la bible finale sur cette base. Carte originale et rendu debug. Tests Node de logique, sans inspection navigateur ni validation de performance.

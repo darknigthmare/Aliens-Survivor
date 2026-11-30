@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "foundryd": "https://freeleaguepublishing.com/shop/alien-rpg-2/foundry-vtt-module-destroyer-of-worlds/",
+    "foundryh": "https://freeleaguepublishing.com/shop/alien-rpg-2/foundry-vtt-module-heart-of-darkness/",
+    "rpgplatform": "https://freeleaguepublishing.com/online-roleplaying/"
+  },
+  "records": [
+    {
+      "id": "v58-tabletop-001",
+      "work": "Alien RPG Destroyer of Worlds Foundry VTT",
+      "kind": "licensed_module",
+      "name": "Foundry VTT module",
+      "sourceIds": [
+        "foundryd"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "publisherCounts": {
+        "pregeneratedCharacters": 7,
+        "journalEntries": 38,
+        "itemEntries": 38,
+        "actorEntries": 20,
+        "rollTables": 6,
+        "scenes": 14
+      },
+      "note": "Counts of module objects, not unique identities. Individual contents not purchased/opened."
+    },
+    {
+      "id": "v58-tabletop-002",
+      "work": "Alien RPG Heart of Darkness Foundry VTT",
+      "kind": "licensed_module",
+      "name": "Foundry VTT module",
+      "sourceIds": [
+        "foundryh"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "publisherCounts": {
+        "journalEntries": 155,
+        "itemEntries": 52,
+        "actorEntries": 28,
+        "rollTables": 7,
+        "scenes": 27
+      },
+      "note": "Counts of module objects, not unique identities. Individual contents not purchased/opened."
+    },
+    {
+      "id": "v58-tabletop-003",
+      "work": "Alien RPG",
+      "kind": "licensed_digital_platform",
+      "name": "Roll20",
+      "sourceIds": [
+        "rpgplatform"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "note": "Official distribution channels; specific scenario availability varies."
+    },
+    {
+      "id": "v58-tabletop-004",
+      "work": "Alien RPG",
+      "kind": "licensed_digital_platform",
+      "name": "Foundry VTT",
+      "sourceIds": [
+        "rpgplatform"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "note": "Official distribution channels; specific scenario availability varies."
+    },
+    {
+      "id": "v58-tabletop-005",
+      "work": "Alien RPG",
+      "kind": "licensed_digital_platform",
+      "name": "Fantasy Grounds",
+      "sourceIds": [
+        "rpgplatform"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "note": "Official distribution channels; specific scenario availability varies."
+    },
+    {
+      "id": "v58-tabletop-006",
+      "work": "Alien RPG",
+      "kind": "licensed_digital_platform",
+      "name": "Demiplane NEXUS",
+      "sourceIds": [
+        "rpgplatform"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "note": "Official distribution channels; specific scenario availability varies."
+    }
+  ],
+  "review": "Source pages/search extracts checked on 2026-11-29; only explicit observedViews were directly inspected. Some rows revalidate previous entries rather than introduce new identities."
+}

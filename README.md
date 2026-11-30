@@ -1,10 +1,10 @@
 # ALIENS: SURVIVOR
 
-**BIBLE DE JEU — préproduction v0.5, 29 novembre 2026**
+**BIBLE DE JEU — documentation v0.79 (30 novembre 2026), prototype technique v0.65**
 
 Fan-project non officiel : un **survivor-like de survie horrifique dans l'univers Alien**, avec la boucle de progression et les hordes de Vampire Survivors, mais une direction artistique 2D cinématographique fidèle aux références, et une identité de gameplay propre (détecteur de mouvements, acide, munitions, escouade, extraction et reines).
 
-> État du dépôt : **documentation et préparation uniquement**. Aucun jeu jouable, sprite terminé, gameplay codé ou droit d'exploitation de la licence n'est présumé livré par cette bible.
+> État du dépôt : **bible et prototype technique isolé**. Le dossier prototype/ teste une boucle de survie avec des primitives originales. Aucun sprite final, jeu complet ni droit d'exploitation de la licence n'est présumé livré.
 
 ## Parcours de lecture
 
@@ -83,3 +83,100 @@ Tous les éléments de contenu de la bible sont **PLANIFIÉS**, sauf preuve expl
 ## Variantes alternatives et contenus coupés
 
 [Directive de production rétroactive](docs/bible/52_CONCEPT_CUT_VARIANTS.md) : conserver les designs distincts comme variantes planifiées, avec provenance et séparation des campagnes cinéma. [Registre initial](data/franchise/concept-cut-variants.v1.json).
+
+## Passe groupée v0.57
+
+[Chapitre 87 — audit des manquants](docs/bible/87_GLOBAL_REMAINDER.md) : 336 lignes de référence supplémentaires réparties dans 7 registres, [couverture globale](data/franchise/global-coverage-v57.json), [observations visuelles directes](data/franchise/global-visual-evidence-v57.json). Aucun achèvement exhaustif, sprite ou droit présumé. Les deux index de CI sont disponibles en artefacts GitHub Actions.
+
+## Audit de preuves et ordres de production v0.58
+
+[Chapitre 88](docs/bible/88_EVIDENCE_AND_WORKORDERS.md) : 158 lignes de relecture et compléments, 20 pages de sprites rétro localisées, 3 images directement inspectées, et génération vérifiée des ordres de production locaux. Aucune certification 1:1 finale. Les rapports JSON et CSV sont publiés par CI.
+
+## v0.59 — Audit ciblé et prototype technique
+
+[Chapitre 89](docs/bible/89_TARGETED_GAPS_AND_SPIKE.md) : 31 lignes de vérification et compléments. [Lancer le prototype](prototype/README.md). Ce spike n'est pas le jeu final ni une validation 1:1.
+
+## v0.60 — Galerie ILM et prototype tactique
+
+[Chapitre 90](docs/bible/90_ILM_TACTICAL_SPIKE.md) : 27 références visuelles ILM (22 examinées, 5 inaccessibles), 4 compléments documentaires et nouvelles mécaniques isolées du prototype. Les références et tests ne certifient pas les assets 1:1.
+
+## v0.61 — Rogue Incursion, sas et sauvegarde
+
+[Chapitre 91](docs/bible/91_ROGUE_DOORS_SAVE.md) : neuf fichiers officiels examinés, variantes d'édition et pistes d'assets retirés/modifiés; prototype avec deux sas et reprise locale de partie. Aucun sprite final ni achèvement exhaustif présumé.
+
+## v0.62 — Isolation et arsenal prototype
+
+[Chapitre 92](docs/bible/92_ISOLATION_DLC_AND_ARSENAL.md) : identifiants de cartes et missions, pistes cut content et quatre profils d'armes de départ. Spitter, projectiles séparés et migration sauvegarde v1/v2. Aucun sprite final présumé.
+
+## v0.63 — Earth, Fireteam et builds 6+6
+
+[Chapitre 93](docs/bible/93_EARTH_FIRETEAM_BUILDS.md) : références Weta et notes de version officielles, six armes simultanées, six passifs maximum, sauvegarde v3. Les visuels du prototype restent des primitives de test.
+
+## v0.64 — Weta, outils tactiques et élites multiples
+
+[Chapitre 94](docs/bible/94_EARTH_TACTICAL_ELITES.md) : 18 liens Weta restants traités, douze profils locaux d'armes/outils, six emplacements simultanés, élites intermédiaires, sauvegarde v4. Prototype isolé, pas de sprites définitifs.
+
+
+## v0.65 — Contrat Archives et audit des jeux historiques
+[Chapitre 95](docs/bible/95_SALVAGE_RETRO_VARIANTS.md) : deuxième contrat jouable (2 archives sur 3), alarme de récupération, sauvegarde v5, vérifications de conformité. [Passerelle de références](data/franchise/references/retro-mp-crosswalk-v65.json) : 15 obligations de preuves associées aux jeux Konami 1990, Sega 1993, Capcom/Jaguar 1994, Rebellion Classic 2000 et Colonial Marines MP. Ni les captures tierces, ni les sprites finaux ne sont intégrés.
+
+## v0.66 — Grande recherche multiréférence des films
+
+[Chapitre 96](docs/bible/96_FILM_MULTIVIEW_AUDIT.md) et [registre vérifiable](data/franchise/references/films-multireference-v66.json) : **129 fiches d'audit** issues de neuf films Alien/AVP, 58 sources externes, 11 observations visuelles limitées (PDF inspectés/vignettes), pas de sprite ni d'angle 1:1 certifié. Distinction stricte film/concept/cut/mécanisme de plateau/stade biologique.
+
+## v0.67 — Castes, armes et références cinéma manquantes
+
+[Chapitre 97](docs/bible/97_CASTES_ARMES_REFERENCES.md) : 60 dossiers créatures/armes/props cinéma revus, 52 enrichis par sources ciblées, 8 encore sans nouvelles sources spécifiques ; 34 dossiers d'armes/variantes supplémentaires et 367 lignes héritées inventoriées sans certification. [Registre](data/franchise/references/caste-weapon-multiref-v67.json) et file priorisée générée en CI. Aucune image ni sprite final 1:1, aucune source ou droit de diffusion implicitement approuvé.
+
+## v0.68 — Jeux vidéo : castes, skins, armes et variantes
+
+[Chapitre 98](docs/bible/98_GAMES_CASTES_WEAPONS_MULTIREF.md) : 17 jeux/éditions et 228 fiches de recherche, [registre](data/franchise/references/games-castes-weapons-multiref-v68.json), file CSV/JSON dans la CI. Aucun sprite ou angle visuel 1:1 certifié, les classes MP, les skins et les contenus coupés demeurent distincts.
+
+## v0.69 — Références précises, variantes MP et jeux anciens
+
+[Chapitre 99](docs/bible/99_GAME_ASSET_EVIDENCE.md) : 98 dossiers ciblés, 51 URLs de référence, 15 pages d'assets nommés et 7 observations d'image partielles. 9 familles/versions complémentaires (Genesis/SNES/GB, NES prototype, micro-ordinateurs, MSX Square, Thanatos GBC). [Dossiers v0.69](data/franchise/references/games-asset-evidence-v69.json) et ordre de production JSON/CSV en CI ; correction de l'étiquette Pathogen Stalker. Aucune certification visuelle 1:1 ni copie d'images tierces.
+
+## v0.70 — Intégration du jeu sorti en 2026 et nouvelles références jeux
+
+[Chapitre 100](docs/bible/100_GAMES_UPDATED_2026_AFE2.md) : 83 dossiers complémentaires et 26 sources, dont **Aliens: Fireteam Elite 2 sorti le 25 août 2026**, ses ennemis, DLC et cinq nouvelles armes du Patch 4 (24 novembre 2026). [Registre v0.70](data/franchise/references/games-release-assets-v70.json), outils d'export CI ; correctif documentaire 2B1 Vajra et statut Switch 2 reporté en 2027. Aucun sprite final ni certification visuelle 1:1 présumé.
+
+## v0.71 — Rogue Evolved, Infestation DS, Colonial Marines MP
+
+[Chapitre 101](docs/bible/101_ROGUE_INFESTATION_ACM_AUDIT.md) : **87 fiches** de preuves documentaires sur cinq jeux/éditions, **28 sources**, **14 repères vidéo à inspecter**, et six corrections de nomenclature/continuité. Le [registre v0.71](data/franchise/references/games-specific-audit-v71.json) sépare Rogue Incursion VR (2024) d'Evolved Edition (2025), décrit les cinq boss de Infestation et précise les cosmétiques Alien: Colonial Marines. Export de tâches JSON/CSV en CI. Aucun sprite ni angle 1:1 certifié.
+
+## v0.72 — PSP, mobiles oubliés, Game Boy et AVP classiques
+
+[Chapitre 102](docs/bible/102_PSP_MOBILE_PC_GAME_GAPS.md) : **127 nouveaux dossiers ciblés** dans neuf familles de jeux, 47 pages de références (dont 21 pages de captures individuelles), 15 missions PSP et quatre exclusions de castes/rencontres non présentes. [Registre v0.72](data/franchise/references/games-mobile-psp-evidence-v72.json), générateur de workorders JSON/CSV et correction rétroactive de la perspective d'AVP Requiem mobile. Aucun asset 1:1 définitif ni droit présumé.
+
+## v0.73 — AVP Classic 2000, démo AVP2 et ports Alien 3 vérifiés documentairement
+
+[Chapitre 103](docs/bible/103_CLASSIC_GAMES_ASSET_QA.md) et [registre par plateforme](data/franchise/references/game-classic-platforms-v73.json) : **130 fiches de recherche** réparties sur 12 jeux/modes/ports, 45 pages sources, 49 entrées disposant de sources d'assets nommés ou d'un manuel. Quatre pages du manuel Classic 2000 consultées en capture PDF ; distinction démo/jeu final AVP2 (16 classes retail), armes Skeeter et variantes Sega/Nintendo d'Alien 3. Exports d'ordres de travail JSON/CSV. Aucun sprite 1:1 définitif ni droit acquis.
+
+## v0.74 — Réparer les mauvaises références de jeux
+
+[Chapitre 104](docs/bible/104_GAMES_SOURCE_ATTRIBUTION_QA.md), [registre v0.74](data/franchise/references/game-frame-evidence-v74.json) : **87 fiches v0.68 corrigées dans huit familles**, 79 dossiers d'audit ciblés et 29 sources documentaires, cinq vignettes examinées seulement en petit format. La vraie fiche Alien Trilogy MobyGames **1267** remplace l'ID incorrect 1960. Variantes Konami Japon/international, versions allemandes de Trilogy, jeux UK et US d'Aliens 1986 distincts. Tests automatisés et exports de tâches JSON/CSV ; aucun sprite 1:1 homologué ni droit acquis.
+
+## v0.75 — Références et manques de toutes les castes et armes
+
+[Chapitre 105](docs/bible/105_CASTES_ARMES_COVERAGE.md), [55 fiches prioritaires](data/franchise/references/caste-weapon-actionability-v75.json) et [audit dynamique des 12 registres](scripts/audit_castes_weapons_v75.py) : **8 bioformes historiquement sans source enrichies**, **52 liens additionnels sur 26 bioformes**, **32 fiches d’arsenal** et **11 fiches d’armes proposées** renforcées, 36 pages de preuves/provenances ciblées. 4 identités d'armes ambiguës isolées, 12 modèles spécifiques de Dark Descent ajoutés à la recherche, figurines NECA séparées des modèles de films/jeux. La CI produit les **1 328 lignes d'audit non dédupliquées entre registres** en JSON/CSV avec priorités. Aucun sprite final 1:1, aucun droit de redistribution garanti.
+
+
+**Complément v0.75 :** 9 des 12 armes de prototype ont reçu des références documentaires vers l'objet de film ou une inspiration de jeu ; les trois autres restent explicitement non identifiées ou originales. Les vues/animations 1:1 restent non certifiées. Les résultats P0/P1/P2 sont recalculés automatiquement par CI.
+
+## v0.76 — Castes et armes encore sous-documentées
+
+[Chapitre 106](docs/bible/106_UNDERREFERENCED_CASTES_ARMS.md), [registre de 65 dossiers](data/franchise/references/underreferenced-castes-arms-v76.json) et [export/contrôle automatisé](scripts/export_underreferenced_v76.py) : **9 bioformes/variantes et 56 objets d’arsenal ou d’équipement étudiés**, sur **14 pages sources contextualisées**. Périmètres séparés : Kenner/NECA, AVP2 retail/Primal Hunt, AVP 2010, Alien: Isolation, Fireteam Elite 2021/Pathogen. Les **129 recherches d’armes** existantes restent traçables : **33 lignes enrichies/corrigées**, **32 références documentaires actives supplémentaires**, **3 armes Predator AVP2 précédemment attribuées aux Marines réparées** et **94 fiches encore à source unique**. Les illustrations du manuel 2010 (pages PDF index 9 et 15) ne certifient pas les modèles en jeu. La CI exporte les obligations d'assets 2D atomiques et refuse tout statut 1:1 présumé. **Aucun sprite final certifié ni média tiers redistribué.**
+
+## v0.77 — Audit des castes, variantes et armes par gameplay
+
+[Chapitre 107](docs/bible/107_GAMEPLAY_GAPS_CASTES_WEAPONS.md), [277 fiches détaillées](data/franchise/references/gameplay-gap-frames-v77.json), [matrice des 17 jeux de la base](data/franchise/gameplay-coverage-v77.json) et [validateur de sources/éditions](scripts/validate_gameplay_gap_v77.py) : **277 tâches de recherche/production sur 19 familles de jeux**, **58 pistes** et **105 repères de vidéos**. Les **17 jeux du catalogue v0.68** possèdent désormais au moins une piste de vidéo ; **12 autres familles de ports/régions/mobiles** sont dans la file d'examen. Les sous-formes Cystic Warrior, Carrier/Ravager, palettes de boss, attaques des Xénomorphes MP et armes/FX des titres classiques sont séparées en **états/évolutions/projectiles**, sans être transformées par défaut en castes inédites. Les versions *Primal Hunt* 2002, *Rogue Incursion* VR 2024 / Evolved 2025, *Evolution* iOS 2013/2015 et *Fireteam Elite* 2021/2026 sont dissociées. La mise à jour officielle de *Fireteam Elite 2* (24 novembre 2026) nomme cinq armes à comparer au gameplay. Les timestamps viennent des auteurs de vidéos, **pas** d'un visionnage vérifié image par image. **0 vidéo entière auditée, 0 sprite certifié, 0 licence acquise**. La CI exporte les ordres d'enquête JSON/CSV.
+
+## v0.78 — Base de références unifiée et audit gameplay rétro
+
+Le dépôt privé **`darknigthmare/alien_base` est la source de vérité des références documentaires**. L’import initial conserve **175 fichiers bit-à-bit identiques** (96 catalogues JSON, 77 documents de bible, deux documents de liaison), avec SHA Git et provenance. Ici, les **96 JSON anciens restent des copies de compatibilité** validées par [le manifeste public](data/franchise/alien-base-reference-federation.v78.json), sans aucun accès à la base privée depuis le navigateur ou le jeu. [Chapitre 108](docs/bible/108_REFERENCE_FEDERATION_RETRO_GAMEPLAY.md) et [script de vérification des SHA](scripts/validate_alien_base_federation_v78.py).
+
+L’[addendum gameplay v0.78](data/franchise/references/gameplay-remainders-v78.json) contient **52 dossiers additionnels** initialement créés dans `alien_base`, sur **20 sources** et **42 marqueurs vidéo** : AVP SNES 1993, Requiem PSP 2007, Thanatos GBC, Jaguar, jeux Aliens 1986 distincts, Alien 3 multiplateforme et Alien 1984. Les noms divergents de boss et les versions japonaises restent à contrôler ; le **lance-grenades Atari Jaguar n’existe pas dans le retail** selon un entretien d'époque. L’addendum est une **recherche**, pas 52 nouveaux modèles homologués. **Aucun sprite 1:1 final, aucune vidéo intégralement inspectée et aucun droit accordé automatiquement.**
+
+## v0.79 — Castes et variantes originales mal individualisées
+
+[Chapitre 109](docs/bible/109_ORIGINAL_CASTES_AND_VARIANTS.md) et [copie publique de l'audit Alien_base](data/franchise/references/original-caste-variant-gap-v79.json) : **37 dossiers de formes originales à leurs médias** (Armageddon, Capcom, Konami, Extinction, Evolution, Infestation, SNES et Kenner) et **20 rôles de gameplay originaux KESTREL-9** qui ne doivent pas être considérés comme 20 espèces nouvelles. La version publique est épinglée au blob Git d’`alien_base`, PR #34 fusionnée, et contrôlée par `scripts/validate_original_castes_v79.py`. Identités/versions/figurines séparées, aucun sprite final 1:1 ni droit accordé.

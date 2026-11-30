@@ -1,0 +1,2 @@
+# 81 — Gale Force Nine et Leading Edge
+65 entrées, sept sources. Catalogue historique : 29 entrées dont Sulaco non confirmé et code partagé signalé. GF9 : localisateurs temporels de montage, non visionnés; les poses ne sont pas automatiquement de nouvelles castes. Quatre variantes Pipe, personnages et props. Aucun média copié ni certifié. Legendary Encounters reste à rechercher. Concepts et cut content authentiques conservés.

@@ -1,0 +1,936 @@
+{
+  "sources": {
+    "leading": "https://www.cs.cmu.edu/~tpope/sol/leading-edge/aliens.html",
+    "miniset": "https://miniset.net/sets/leading-edge-games/view-details",
+    "review": "https://www.tabletopgaming.co.uk/reviews/aliens-another-glorious-day-in-the-corps-expansions-reviews/",
+    "video": "https://www.youtube.com/watch?v=5ydqutmlZZw",
+    "pipe": "https://icv2.com/print/article/53675",
+    "badasses": "https://boardgamegeek.com/boardgame/313532/aliens-another-glorious-day-in-the-corps-ultimate",
+    "queen": "https://www.miniaturemarket.com/aliens-updated-edition-get-away-fom-her-you-b-h-expansion-gf9aliens13.html"
+  },
+  "records": [
+    {
+      "id": "v51-1",
+      "work": "Leading Edge",
+      "kind": "boxed_set",
+      "name": "Alien Warriors #1",
+      "sourceIds": [
+        "leading"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "catalogId": "20300"
+    },
+    {
+      "id": "v51-2",
+      "work": "Leading Edge",
+      "kind": "boxed_set",
+      "name": "Colonial Marines #1",
+      "sourceIds": [
+        "leading"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "catalogId": "20301"
+    },
+    {
+      "id": "v51-3",
+      "work": "Leading Edge",
+      "kind": "boxed_set",
+      "name": "Colonial Marines #2",
+      "sourceIds": [
+        "leading"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "catalogId": "20302"
+    },
+    {
+      "id": "v51-4",
+      "work": "Leading Edge",
+      "kind": "boxed_set",
+      "name": "Queen's Lair",
+      "sourceIds": [
+        "leading"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "catalogId": "20303"
+    },
+    {
+      "id": "v51-5",
+      "work": "Leading Edge",
+      "kind": "boxed_set",
+      "name": "Colonist's Last Stand",
+      "sourceIds": [
+        "leading"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "catalogId": "20304"
+    },
+    {
+      "id": "v51-6",
+      "work": "Leading Edge",
+      "kind": "boxed_set",
+      "name": "Alien Warriors #2",
+      "sourceIds": [
+        "leading"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "catalogId": "20305"
+    },
+    {
+      "id": "v51-7",
+      "work": "Leading Edge",
+      "kind": "boxed_set",
+      "name": "Power Loader",
+      "sourceIds": [
+        "leading"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "catalogId": "20306"
+    },
+    {
+      "id": "v51-8",
+      "work": "Leading Edge",
+      "kind": "boxed_set",
+      "name": "APC",
+      "sourceIds": [
+        "leading"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "catalogId": "20307"
+    },
+    {
+      "id": "v51-9",
+      "work": "Leading Edge",
+      "kind": "boxed_set",
+      "name": "Dropship",
+      "sourceIds": [
+        "leading"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "catalogId": "20308"
+    },
+    {
+      "id": "v51-10",
+      "work": "Leading Edge",
+      "kind": "unconfirmed_release",
+      "name": "Sulaco",
+      "sourceIds": [
+        "leading"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "catalogId": "20308",
+      "note": "shared reported code with Dropship; release not confirmed"
+    },
+    {
+      "id": "v51-11",
+      "work": "Leading Edge",
+      "kind": "blister",
+      "name": "Alien Warriors #1",
+      "sourceIds": [
+        "leading"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "catalogId": "24101"
+    },
+    {
+      "id": "v51-12",
+      "work": "Leading Edge",
+      "kind": "blister",
+      "name": "Alien Warriors #2",
+      "sourceIds": [
+        "leading"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "catalogId": "24102"
+    },
+    {
+      "id": "v51-13",
+      "work": "Leading Edge",
+      "kind": "blister",
+      "name": "Alien Warriors #3",
+      "sourceIds": [
+        "leading"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "catalogId": "24103"
+    },
+    {
+      "id": "v51-14",
+      "work": "Leading Edge",
+      "kind": "blister",
+      "name": "Alien Warriors #4",
+      "sourceIds": [
+        "leading"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "catalogId": "24104"
+    },
+    {
+      "id": "v51-15",
+      "work": "Leading Edge",
+      "kind": "blister",
+      "name": "Alien Warriors #5",
+      "sourceIds": [
+        "leading"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "catalogId": "24105"
+    },
+    {
+      "id": "v51-16",
+      "work": "Leading Edge",
+      "kind": "blister",
+      "name": "Alien Warriors #6",
+      "sourceIds": [
+        "leading"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "catalogId": "24106"
+    },
+    {
+      "id": "v51-17",
+      "work": "Leading Edge",
+      "kind": "blister",
+      "name": "Alien Warriors #7",
+      "sourceIds": [
+        "leading"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "catalogId": "24107"
+    },
+    {
+      "id": "v51-18",
+      "work": "Leading Edge",
+      "kind": "blister",
+      "name": "Alien Warriors #8",
+      "sourceIds": [
+        "leading"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "catalogId": "24108"
+    },
+    {
+      "id": "v51-19",
+      "work": "Leading Edge",
+      "kind": "blister",
+      "name": "Alien Warriors #9",
+      "sourceIds": [
+        "leading"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "catalogId": "24109"
+    },
+    {
+      "id": "v51-20",
+      "work": "Leading Edge",
+      "kind": "blister",
+      "name": "Ripley Hicks Newt Burke",
+      "sourceIds": [
+        "leading"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "catalogId": "24201"
+    },
+    {
+      "id": "v51-21",
+      "work": "Leading Edge",
+      "kind": "blister",
+      "name": "Ferro Spunkmeyer Frost",
+      "sourceIds": [
+        "leading"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "catalogId": "24202"
+    },
+    {
+      "id": "v51-22",
+      "work": "Leading Edge",
+      "kind": "blister",
+      "name": "Vasquez Drake Wierzbowski",
+      "sourceIds": [
+        "leading"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "catalogId": "24203"
+    },
+    {
+      "id": "v51-23",
+      "work": "Leading Edge",
+      "kind": "blister",
+      "name": "Hudson Bishop Crowe",
+      "sourceIds": [
+        "leading"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "catalogId": "24204"
+    },
+    {
+      "id": "v51-24",
+      "work": "Leading Edge",
+      "kind": "blister",
+      "name": "Apone Gorman Dietrich",
+      "sourceIds": [
+        "leading"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "catalogId": "24205"
+    },
+    {
+      "id": "v51-25",
+      "work": "Leading Edge",
+      "kind": "blister",
+      "name": "Sentry Guns",
+      "sourceIds": [
+        "leading"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "catalogId": "24301"
+    },
+    {
+      "id": "v51-26",
+      "work": "Leading Edge",
+      "kind": "blister",
+      "name": "Facehuggers",
+      "sourceIds": [
+        "leading"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "catalogId": "24302"
+    },
+    {
+      "id": "v51-27",
+      "work": "Leading Edge",
+      "kind": "blister",
+      "name": "Alien Eggs",
+      "sourceIds": [
+        "leading"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "catalogId": "24303"
+    },
+    {
+      "id": "v51-28",
+      "work": "Leading Edge",
+      "kind": "blister",
+      "name": "Colonists attacked by Facehugger",
+      "sourceIds": [
+        "leading"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "catalogId": "24305"
+    },
+    {
+      "id": "v51-29",
+      "work": "Leading Edge",
+      "kind": "blister",
+      "name": "Power Loader and Cat",
+      "sourceIds": [
+        "leading"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "catalogId": "24401"
+    },
+    {
+      "id": "v51-30",
+      "work": "Gale Force Nine",
+      "kind": "character",
+      "name": "Hicks",
+      "sourceIds": [
+        "video"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "pack": "Core",
+      "videoChapter": "3:29",
+      "frameInspected": false
+    },
+    {
+      "id": "v51-31",
+      "work": "Gale Force Nine",
+      "kind": "character",
+      "name": "Ripley",
+      "sourceIds": [
+        "video"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "pack": "Core",
+      "videoChapter": "5:35",
+      "frameInspected": false
+    },
+    {
+      "id": "v51-32",
+      "work": "Gale Force Nine",
+      "kind": "character",
+      "name": "Gorman",
+      "sourceIds": [
+        "video"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "pack": "Core",
+      "videoChapter": "6:05",
+      "frameInspected": false
+    },
+    {
+      "id": "v51-33",
+      "work": "Gale Force Nine",
+      "kind": "character",
+      "name": "Newt",
+      "sourceIds": [
+        "video"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "pack": "Core",
+      "videoChapter": "7:05",
+      "frameInspected": false
+    },
+    {
+      "id": "v51-34",
+      "work": "Gale Force Nine",
+      "kind": "character",
+      "name": "Hudson",
+      "sourceIds": [
+        "video"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "pack": "Core",
+      "videoChapter": "7:51",
+      "frameInspected": false
+    },
+    {
+      "id": "v51-35",
+      "work": "Gale Force Nine",
+      "kind": "character",
+      "name": "Vasquez",
+      "sourceIds": [
+        "video"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "pack": "Core",
+      "videoChapter": "8:28",
+      "frameInspected": false
+    },
+    {
+      "id": "v51-36",
+      "work": "Gale Force Nine",
+      "kind": "character",
+      "name": "Frost",
+      "sourceIds": [
+        "video"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "pack": "Core",
+      "videoChapter": "9:36",
+      "frameInspected": false
+    },
+    {
+      "id": "v51-37",
+      "work": "Gale Force Nine",
+      "kind": "sculpture",
+      "name": "Alien A",
+      "sourceIds": [
+        "video"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "pack": "Core",
+      "videoChapter": "11:44",
+      "frameInspected": false
+    },
+    {
+      "id": "v51-38",
+      "work": "Gale Force Nine",
+      "kind": "sculpture",
+      "name": "Alien B",
+      "sourceIds": [
+        "video"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "pack": "Core",
+      "videoChapter": "13:34",
+      "frameInspected": false
+    },
+    {
+      "id": "v51-39",
+      "work": "Gale Force Nine",
+      "kind": "sculpture",
+      "name": "Alien C",
+      "sourceIds": [
+        "video"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "pack": "Core",
+      "videoChapter": "15:10",
+      "frameInspected": false
+    },
+    {
+      "id": "v51-40",
+      "work": "Gale Force Nine",
+      "kind": "sculpture",
+      "name": "Alien D",
+      "sourceIds": [
+        "video"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "pack": "Core",
+      "videoChapter": "16:49",
+      "frameInspected": false
+    },
+    {
+      "id": "v51-41",
+      "work": "Gale Force Nine",
+      "kind": "prop",
+      "name": "Crates",
+      "sourceIds": [
+        "video"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "pack": "Assets and Hazards",
+      "videoChapter": "19:12",
+      "frameInspected": false
+    },
+    {
+      "id": "v51-42",
+      "work": "Gale Force Nine",
+      "kind": "prop",
+      "name": "Computers",
+      "sourceIds": [
+        "video"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "pack": "Assets and Hazards",
+      "videoChapter": "19:38",
+      "frameInspected": false
+    },
+    {
+      "id": "v51-43",
+      "work": "Gale Force Nine",
+      "kind": "prop",
+      "name": "Eggs",
+      "sourceIds": [
+        "video"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "pack": "Assets and Hazards",
+      "videoChapter": "21:06",
+      "frameInspected": false
+    },
+    {
+      "id": "v51-44",
+      "work": "Gale Force Nine",
+      "kind": "prop",
+      "name": "Facehuggers",
+      "sourceIds": [
+        "video"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "pack": "Assets and Hazards",
+      "videoChapter": "23:33",
+      "frameInspected": false
+    },
+    {
+      "id": "v51-45",
+      "work": "Gale Force Nine",
+      "kind": "prop",
+      "name": "Sentry guns",
+      "sourceIds": [
+        "video"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "pack": "Assets and Hazards",
+      "videoChapter": "24:16",
+      "frameInspected": false
+    },
+    {
+      "id": "v51-46",
+      "work": "Gale Force Nine",
+      "kind": "character",
+      "name": "Apone",
+      "sourceIds": [
+        "video",
+        "badasses"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "pack": "Ultimate Badasses",
+      "videoChapter": "26:00",
+      "frameInspected": false
+    },
+    {
+      "id": "v51-47",
+      "work": "Gale Force Nine",
+      "kind": "character",
+      "name": "Dietrich",
+      "sourceIds": [
+        "video",
+        "badasses"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "pack": "Ultimate Badasses",
+      "videoChapter": "26:41",
+      "frameInspected": false
+    },
+    {
+      "id": "v51-48",
+      "work": "Gale Force Nine",
+      "kind": "character",
+      "name": "Crowe",
+      "sourceIds": [
+        "video",
+        "badasses"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "pack": "Ultimate Badasses",
+      "videoChapter": "27:42",
+      "frameInspected": false
+    },
+    {
+      "id": "v51-49",
+      "work": "Gale Force Nine",
+      "kind": "character",
+      "name": "Drake",
+      "sourceIds": [
+        "video",
+        "badasses"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "pack": "Ultimate Badasses",
+      "videoChapter": "28:09",
+      "frameInspected": false
+    },
+    {
+      "id": "v51-50",
+      "work": "Gale Force Nine",
+      "kind": "character",
+      "name": "Wierzbowski",
+      "sourceIds": [
+        "video",
+        "badasses"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "pack": "Ultimate Badasses",
+      "videoChapter": "28:42",
+      "frameInspected": false
+    },
+    {
+      "id": "v51-51",
+      "work": "Gale Force Nine",
+      "kind": "character",
+      "name": "Burke",
+      "sourceIds": [
+        "video",
+        "badasses"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "pack": "Ultimate Badasses",
+      "videoChapter": "29:25",
+      "frameInspected": false
+    },
+    {
+      "id": "v51-52",
+      "work": "Gale Force Nine",
+      "kind": "unit",
+      "name": "Scout",
+      "sourceIds": [
+        "video",
+        "pipe"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "pack": "In the Pipe Five by Five",
+      "videoChapter": "31:42",
+      "frameInspected": false
+    },
+    {
+      "id": "v51-53",
+      "work": "Gale Force Nine",
+      "kind": "unit",
+      "name": "Skulker",
+      "sourceIds": [
+        "video",
+        "pipe"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "pack": "In the Pipe Five by Five",
+      "videoChapter": "32:25",
+      "frameInspected": false
+    },
+    {
+      "id": "v51-54",
+      "work": "Gale Force Nine",
+      "kind": "unit",
+      "name": "Guard",
+      "sourceIds": [
+        "video",
+        "pipe"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "pack": "In the Pipe Five by Five",
+      "videoChapter": "32:50",
+      "frameInspected": false
+    },
+    {
+      "id": "v51-55",
+      "work": "Gale Force Nine",
+      "kind": "unit",
+      "name": "Brute",
+      "sourceIds": [
+        "video",
+        "pipe"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "pack": "In the Pipe Five by Five",
+      "videoChapter": "33:15",
+      "frameInspected": false
+    },
+    {
+      "id": "v51-56",
+      "work": "Gale Force Nine",
+      "kind": "unit",
+      "name": "Ferro",
+      "sourceIds": [
+        "video",
+        "pipe"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "pack": "In the Pipe Five by Five",
+      "videoChapter": "34:11",
+      "frameInspected": false
+    },
+    {
+      "id": "v51-57",
+      "work": "Gale Force Nine",
+      "kind": "unit",
+      "name": "Spunkmeyer",
+      "sourceIds": [
+        "video",
+        "pipe"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "pack": "In the Pipe Five by Five",
+      "videoChapter": "34:48",
+      "frameInspected": false
+    },
+    {
+      "id": "v51-58",
+      "work": "Gale Force Nine",
+      "kind": "sculpture",
+      "name": "Queen",
+      "sourceIds": [
+        "video"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "pack": "Get Away From Her",
+      "videoChapter": "36:55",
+      "frameInspected": false
+    },
+    {
+      "id": "v51-59",
+      "work": "Gale Force Nine",
+      "kind": "sculpture",
+      "name": "Damaged Bishop",
+      "sourceIds": [
+        "video"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "pack": "Get Away From Her",
+      "videoChapter": "39:26",
+      "frameInspected": false
+    },
+    {
+      "id": "v51-60",
+      "work": "Gale Force Nine",
+      "kind": "sculpture",
+      "name": "Bishop",
+      "sourceIds": [
+        "video"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "pack": "Get Away From Her",
+      "videoChapter": "40:16",
+      "frameInspected": false
+    },
+    {
+      "id": "v51-61",
+      "work": "Gale Force Nine",
+      "kind": "sculpture",
+      "name": "Enraged Ripley",
+      "sourceIds": [
+        "video"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "pack": "Get Away From Her",
+      "videoChapter": "40:49",
+      "frameInspected": false
+    },
+    {
+      "id": "v51-62",
+      "work": "Gale Force Nine",
+      "kind": "sculpture",
+      "name": "Power Loader",
+      "sourceIds": [
+        "video"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": [],
+      "pack": "Get Away From Her",
+      "videoChapter": "41:23",
+      "frameInspected": false
+    },
+    {
+      "id": "v51-63",
+      "work": "Gale Force Nine",
+      "kind": "stage",
+      "name": "Queen's Lair",
+      "sourceIds": [
+        "queen"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v51-64",
+      "work": "Gale Force Nine",
+      "kind": "stage",
+      "name": "Landing Platform",
+      "sourceIds": [
+        "queen"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v51-65",
+      "work": "Gale Force Nine",
+      "kind": "stage",
+      "name": "USS Sulaco",
+      "sourceIds": [
+        "queen"
+      ],
+      "status": "pending_media_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    }
+  ],
+  "review": "Actual search results inspected; video chapters only; no pixels inspected",
+  "rights": "not_cleared"
+}

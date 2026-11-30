@@ -1,0 +1,3463 @@
+{
+  "schema_version": 1,
+  "version": "v0.70",
+  "asOf": "2026-11-30",
+  "scope": "Verified names and gameplay claims from source pages, NOT image fidelity certification. Includes newly released 2026 game and retrospective gap fills.",
+  "sources": {
+    "AFE2_LAUNCH": {
+      "url": "https://www.daybreakgames.com/press/afe2/article/dbg-afe2-now-live",
+      "classification": "publisher_press_release",
+      "scope": "Release 2026-08-25 PC/PS5/XS; DLC Ripley/Herk/Rain",
+      "visualAssetChecked": false,
+      "rights": "not_cleared"
+    },
+    "AFE2_SITE": {
+      "url": "https://www.aliensfireteamelite2.com/home",
+      "classification": "developer_official_site",
+      "scope": "5 classes + Specialist, systems and platform context",
+      "visualAssetChecked": false,
+      "rights": "not_cleared"
+    },
+    "AFE2_PATCH4": {
+      "url": "https://www.daybreakgames.com/press/afe2/article/afe2-112426-patchnotes",
+      "classification": "publisher_patch_notes",
+      "scope": "Patch #4 2026-11-24 all 5 added weapon names/unlocks, class abilities and balance",
+      "visualAssetChecked": false,
+      "rights": "not_cleared"
+    },
+    "AFE2_ROADMAP": {
+      "url": "https://www.daybreakgames.com/press/afe2/article/afe2-roadmap-2027",
+      "classification": "publisher_news",
+      "scope": "Upcoming 2027 promises are future plans, not currently shipped content",
+      "visualAssetChecked": false,
+      "rights": "not_cleared"
+    },
+    "AFE2_ENEMIES_IGN": {
+      "url": "https://tech.yahoo.com/articles/aliens-fireteam-elite-2-meet-160000731.html",
+      "classification": "licensed_ign_preview_reprint",
+      "scope": "9 specifically named enemies/roles, May 12 2026 pre-release",
+      "visualAssetChecked": false,
+      "rights": "not_cleared"
+    },
+    "AFE2_SHOWCASE": {
+      "url": "https://www.youtube.com/watch?v=Zsv6GCQLUvc",
+      "classification": "developer_gameplay_trailer",
+      "scope": "Xenomorph showcase Aug 20, 2026; footage requires frame specific check",
+      "visualAssetChecked": false,
+      "rights": "not_cleared"
+    },
+    "AFE2_GALLERY": {
+      "url": "https://www.playstation.com/en-us/games/aliens-fireteam-elite-2/",
+      "classification": "platform_official_screenshots",
+      "scope": "Game screenshots, asset by asset not identified here",
+      "visualAssetChecked": false,
+      "rights": "not_cleared"
+    },
+    "AFE2_SWITCH_DELAY": {
+      "url": "https://www.nintendolife.com/news/2026/09/aliens-fireteam-elite-2-switch-release-suffers-last-minute-delay",
+      "classification": "reported_developer_statement",
+      "scope": "Switch 2 delayed to early 2027; not a retail build as of Nov 30 2026",
+      "visualAssetChecked": false,
+      "rights": "not_cleared"
+    },
+    "AFE2_DLC_PAGE": {
+      "url": "https://store.playstation.com/fr-fr/product/UP0017-PPSA29920_00-0533005510215681",
+      "classification": "platform_store",
+      "scope": "Base PS5 store; edition and inclusions not exact screenshot proof",
+      "visualAssetChecked": false,
+      "rights": "not_cleared"
+    },
+    "FTE_PATCH": {
+      "url": "https://www.aliensfireteamelite.com/en/releasenotes/",
+      "classification": "publisher_release_notes",
+      "scope": "Pathogen 2022 all 8 weapons, season update names; 2B1 Vajra",
+      "visualAssetChecked": false,
+      "rights": "not_cleared"
+    },
+    "FTE_BLOG": {
+      "url": "https://www.aliensfireteamelite.com/en/community/pathogen-deep-dive-an-exhilarating-new-story/",
+      "classification": "developer_interview",
+      "scope": "Pathogen abilities; typo/conflicting text '2N1 Vajra' in blog",
+      "visualAssetChecked": false,
+      "rights": "not_cleared"
+    },
+    "FTE_VIDEO_ALL": {
+      "url": "https://www.youtube.com/watch?v=BDPjPiGj9Xs",
+      "classification": "full_gameplay_weapon_compilation",
+      "scope": "2022 all-weapon video timestamps, confirm 2B1 and segmented fire FX with game images",
+      "visualAssetChecked": false,
+      "rights": "not_cleared"
+    },
+    "AVP2010_MARINES": {
+      "url": "https://www.avpgalaxy.net/games/aliens-vs-predator-2010/marine-weapons-equipment/",
+      "classification": "named_game_equipment_guide",
+      "scope": "Marine weapons named and described with individual sections",
+      "visualAssetChecked": false,
+      "rights": "not_cleared"
+    },
+    "AVP2010_PREDATOR": {
+      "url": "https://www.avpgalaxy.net/games/aliens-vs-predator-2010/predator-weapons-equipment/",
+      "classification": "named_game_equipment_guide",
+      "scope": "Predator weapon states and energy FX",
+      "visualAssetChecked": false,
+      "rights": "not_cleared"
+    },
+    "AVP2010_VIDEO": {
+      "url": "https://www.youtube.com/watch?v=DcKeuJf8EVI",
+      "classification": "timed_gameplay_weapon_compilation",
+      "scope": "2024 video timestamps all game weapons/equip; not producer official",
+      "visualAssetChecked": false,
+      "rights": "not_cleared"
+    },
+    "AVP2010_SKINS": {
+      "url": "https://www.avpgalaxy.net/games/aliens-vs-predator-2010/multiplayer-skins/",
+      "classification": "named_game_cosmetic_guide",
+      "scope": "22 selectable multiplayer skins, not biological castes",
+      "visualAssetChecked": false,
+      "rights": "not_cleared"
+    },
+    "PRIMAL_REVIEW": {
+      "url": "https://www.avpgalaxy.net/games/avp2/primal-hunt-review/",
+      "classification": "contemporary_game_review",
+      "scope": "3 native fauna, dual pistols, sentry, turret, Energy Flechette, Predator stages",
+      "visualAssetChecked": false,
+      "rights": "not_cleared"
+    },
+    "PRIMAL_FEATURES": {
+      "url": "https://strategywiki.org/wiki/Aliens_versus_Predator_2%3A_Primal_Hunt/New_features",
+      "classification": "game_feature_guide",
+      "scope": "Expansion-specific mechanics contrasted with AVP2 original",
+      "visualAssetChecked": false,
+      "rights": "not_cleared"
+    },
+    "DARK_ENEMIES": {
+      "url": "https://www.avpgalaxy.net/games/aliens-dark-descent/enemies/",
+      "classification": "named_game_enemy_guide",
+      "scope": "Titan, cultist, Guardian, synth and other categories",
+      "visualAssetChecked": false,
+      "rights": "not_cleared"
+    },
+    "DARK_ARTIST": {
+      "url": "https://tomycurti.artstation.com/",
+      "classification": "credited_model_artist_portfolio",
+      "scope": "Game creature 3D model portfolio; includes animations not in shipped build",
+      "visualAssetChecked": false,
+      "rights": "not_cleared"
+    },
+    "DARK_DRONE": {
+      "url": "https://tomycurti.artstation.com/projects/aoqlJ0",
+      "classification": "credited_model_artist_specific",
+      "scope": "3D Drone model; preview renders and tests not game screenshots",
+      "visualAssetChecked": false,
+      "rights": "not_cleared"
+    },
+    "DARK_QUEEN": {
+      "url": "https://tomycurti.artstation.com/projects/49rKL1",
+      "classification": "credited_model_artist_specific",
+      "scope": "Queen model, marmoset turntable vs real gameplay",
+      "visualAssetChecked": false,
+      "rights": "not_cleared"
+    },
+    "DARK_TITAN": {
+      "url": "https://www.artstation.com/artwork/BXPZEz",
+      "classification": "credited_model_artist_specific",
+      "scope": "Titan 3D cinematic renders with platform caveat",
+      "visualAssetChecked": false,
+      "rights": "not_cleared"
+    },
+    "DARK_TITAN_CONCEPT": {
+      "url": "https://sergeykritskiy.artstation.com/projects/8bPm2n",
+      "classification": "credited_concept_artist",
+      "scope": "Ancient Citizen and Titan design studies; not final retail meshes",
+      "visualAssetChecked": false,
+      "rights": "not_cleared"
+    },
+    "DARK_EXPLAIN": {
+      "url": "https://www.avpgalaxy.net/2023/05/26/alien-dark-descents-enemy-type-and-squad-class-descriptions/",
+      "classification": "developer_description_reporting",
+      "scope": "Guardian Embryostasis and Praetorian contextual descriptions",
+      "visualAssetChecked": false,
+      "rights": "not_cleared"
+    },
+    "DARK_BOSS": {
+      "url": "https://www.gamepressure.com/aliens-dark-descent/final-boss/z410d87",
+      "classification": "gameplay_guide",
+      "scope": "Titan final mission sequence, not simply another Queen battle",
+      "visualAssetChecked": false,
+      "rights": "not_cleared"
+    }
+  },
+  "records": [
+    {
+      "id": "v70-afe226-001",
+      "game": "AFE226",
+      "name": "Drone",
+      "kind": "enemy",
+      "referenceIds": [
+        "AFE2_ENEMIES_IGN",
+        "AFE2_SHOWCASE"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "launch_2026_08_25",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "top_if_visible",
+        "attack_phases",
+        "death",
+        "damage"
+      ],
+      "separableComponents": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "distinct_attack_effect",
+        "corrosion_if_applicable"
+      ],
+      "priority": "P0",
+      "notes": "Xenomorph basic swarm"
+    },
+    {
+      "id": "v70-afe226-002",
+      "game": "AFE226",
+      "name": "Crusher",
+      "kind": "enemy",
+      "referenceIds": [
+        "AFE2_ENEMIES_IGN",
+        "AFE2_SHOWCASE"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "launch_2026_08_25",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "top_if_visible",
+        "attack_phases",
+        "death",
+        "damage"
+      ],
+      "separableComponents": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "distinct_attack_effect",
+        "corrosion_if_applicable"
+      ],
+      "priority": "P0",
+      "notes": "Xenomorph armored bruiser"
+    },
+    {
+      "id": "v70-afe226-003",
+      "game": "AFE226",
+      "name": "Exploder",
+      "kind": "enemy",
+      "referenceIds": [
+        "AFE2_ENEMIES_IGN",
+        "AFE2_SHOWCASE"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "launch_2026_08_25",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "top_if_visible",
+        "attack_phases",
+        "death",
+        "damage"
+      ],
+      "separableComponents": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "distinct_attack_effect",
+        "corrosion_if_applicable"
+      ],
+      "priority": "P0",
+      "notes": "Xenomorph suicide/volatile unit, detonation FX separate"
+    },
+    {
+      "id": "v70-afe226-004",
+      "game": "AFE226",
+      "name": "Harbinger",
+      "kind": "boss",
+      "referenceIds": [
+        "AFE2_ENEMIES_IGN",
+        "AFE2_SHOWCASE"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "launch_2026_08_25",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "top_if_visible",
+        "attack_phases",
+        "death",
+        "damage"
+      ],
+      "separableComponents": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "distinct_attack_effect",
+        "corrosion_if_applicable"
+      ],
+      "priority": "P0",
+      "notes": "Large Xenomorph variant / grappling body; verify wording and full phases"
+    },
+    {
+      "id": "v70-afe226-005",
+      "game": "AFE226",
+      "name": "Siren",
+      "kind": "enemy",
+      "referenceIds": [
+        "AFE2_ENEMIES_IGN",
+        "AFE2_SHOWCASE"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "launch_2026_08_25",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "top_if_visible",
+        "attack_phases",
+        "death",
+        "damage"
+      ],
+      "separableComponents": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "distinct_attack_effect",
+        "corrosion_if_applicable"
+      ],
+      "priority": "P0",
+      "notes": "Support/caller; calling cue and reinforcements must be separate"
+    },
+    {
+      "id": "v70-afe226-006",
+      "game": "AFE226",
+      "name": "Striker",
+      "kind": "enemy",
+      "referenceIds": [
+        "AFE2_ENEMIES_IGN",
+        "AFE2_SHOWCASE"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "launch_2026_08_25",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "top_if_visible",
+        "attack_phases",
+        "death",
+        "damage"
+      ],
+      "separableComponents": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "distinct_attack_effect",
+        "corrosion_if_applicable"
+      ],
+      "priority": "P0",
+      "notes": "Pathogen creature; not automatically same mesh as FTE21 Stalker"
+    },
+    {
+      "id": "v70-afe226-007",
+      "game": "AFE226",
+      "name": "Warden",
+      "kind": "enemy",
+      "referenceIds": [
+        "AFE2_ENEMIES_IGN",
+        "AFE2_SHOWCASE"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "launch_2026_08_25",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "top_if_visible",
+        "attack_phases",
+        "death",
+        "damage"
+      ],
+      "separableComponents": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "distinct_attack_effect",
+        "corrosion_if_applicable"
+      ],
+      "priority": "P0",
+      "notes": "Heavy territorial Xenomorph with acid zoning; separate projectile"
+    },
+    {
+      "id": "v70-afe226-008",
+      "game": "AFE226",
+      "name": "Bulwark",
+      "kind": "enemy",
+      "referenceIds": [
+        "AFE2_ENEMIES_IGN",
+        "AFE2_SHOWCASE"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "launch_2026_08_25",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "top_if_visible",
+        "attack_phases",
+        "death",
+        "damage"
+      ],
+      "separableComponents": [
+        "crawler_chassis",
+        "armored_legs",
+        "damage_states",
+        "attack_fx"
+      ],
+      "priority": "P0",
+      "notes": "Armored automaton crawler; NOT a biological Xenomorph"
+    },
+    {
+      "id": "v70-afe226-009",
+      "game": "AFE226",
+      "name": "Synth",
+      "kind": "enemy",
+      "referenceIds": [
+        "AFE2_ENEMIES_IGN",
+        "AFE2_SHOWCASE"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "launch_2026_08_25",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "top_if_visible",
+        "attack_phases",
+        "death",
+        "damage"
+      ],
+      "separableComponents": [
+        "synth_body",
+        "held_weapon",
+        "shots",
+        "hit_fx"
+      ],
+      "priority": "P0",
+      "notes": "Weyland-Yutani armed synth using cover; AI and weapon independent"
+    },
+    {
+      "id": "v70-afe226-010",
+      "game": "AFE226",
+      "name": "Facehugger",
+      "kind": "enemy",
+      "referenceIds": [
+        "AFE2_SHOWCASE",
+        "AFE2_ENEMIES_IGN"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "launch_candidate",
+      "confidence": "requires_exact_asset_confirmation",
+      "sourceGranularity": "context_not_individual_frame",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "top_if_visible",
+        "attack_phases",
+        "death",
+        "damage"
+      ],
+      "separableComponents": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "projectiles_if_any",
+        "corrosion_vfx"
+      ],
+      "priority": "P0",
+      "notes": "Named in several game discussions, game-specific exact launch mesh not inspected."
+    },
+    {
+      "id": "v70-afe226-011",
+      "game": "AFE226",
+      "name": "Praetorian",
+      "kind": "enemy",
+      "referenceIds": [
+        "AFE2_PATCH4",
+        "AFE2_ENEMIES_IGN"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "launch_candidate",
+      "confidence": "requires_exact_asset_confirmation",
+      "sourceGranularity": "context_not_individual_frame",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "top_if_visible",
+        "attack_phases",
+        "death",
+        "damage"
+      ],
+      "separableComponents": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "projectiles_if_any",
+        "corrosion_vfx"
+      ],
+      "priority": "P0",
+      "notes": "Named in official 2026 patch context; do not assume FTE21 model is 1:1 reused."
+    },
+    {
+      "id": "v70-afe226-012",
+      "game": "AFE226",
+      "name": "M41A3 Pulse Burst",
+      "kind": "weapon",
+      "referenceIds": [
+        "AFE2_PATCH4",
+        "AFE2_ROADMAP"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "patch4_2026_11_24",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "left",
+        "right",
+        "front_muzzle",
+        "back",
+        "top",
+        "under",
+        "reload",
+        "muzzle_flash",
+        "projectile"
+      ],
+      "separableComponents": [
+        "main",
+        "muzzle_fx",
+        "projectile",
+        "reload_part"
+      ],
+      "priority": "P0",
+      "notes": "Patch #4 (2026-11-24), unlock: 3.1 Bomb Squad. 4-round burst inherited name from FTE21, new AFE2 geometry and reload must be inspected."
+    },
+    {
+      "id": "v70-afe226-013",
+      "game": "AFE226",
+      "name": "N79 EVA Laser II",
+      "kind": "weapon",
+      "referenceIds": [
+        "AFE2_PATCH4",
+        "AFE2_ROADMAP"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "patch4_2026_11_24",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "left",
+        "right",
+        "front_muzzle",
+        "back",
+        "top",
+        "under",
+        "reload",
+        "muzzle_flash",
+        "projectile"
+      ],
+      "separableComponents": [
+        "main",
+        "muzzle_fx",
+        "projectile",
+        "reload_part"
+      ],
+      "priority": "P0",
+      "notes": "Patch #4 (2026-11-24), unlock: 6.1 Reckoning. Heat system, charged incendiary shot; different mode from earlier N79."
+    },
+    {
+      "id": "v70-afe226-014",
+      "game": "AFE226",
+      "name": "Thunderbolt Mk.3 Autocannon",
+      "kind": "weapon",
+      "referenceIds": [
+        "AFE2_PATCH4",
+        "AFE2_ROADMAP"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "patch4_2026_11_24",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "left",
+        "right",
+        "front_muzzle",
+        "back",
+        "top",
+        "under",
+        "reload",
+        "muzzle_flash",
+        "projectile"
+      ],
+      "separableComponents": [
+        "main",
+        "muzzle_fx",
+        "projectile",
+        "reload_part"
+      ],
+      "priority": "P0",
+      "notes": "Patch #4 (2026-11-24), unlock: Marauder rank 9. Larger explosions/greater recoil than Mk.2. Mk.3 is a new AFE2 revision."
+    },
+    {
+      "id": "v70-afe226-015",
+      "game": "AFE226",
+      "name": "CMP-1 Compass Cryo Disperser",
+      "kind": "weapon",
+      "referenceIds": [
+        "AFE2_PATCH4",
+        "AFE2_ROADMAP"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "patch4_2026_11_24",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "left",
+        "right",
+        "front_muzzle",
+        "back",
+        "top",
+        "under",
+        "reload",
+        "muzzle_flash",
+        "projectile"
+      ],
+      "separableComponents": [
+        "main",
+        "muzzle_fx",
+        "projectile",
+        "reload_part"
+      ],
+      "priority": "P0",
+      "notes": "Patch #4 (2026-11-24), unlock: 5.1 Canyon Crawlers. Cryo primary, fast reload compared to Type 200. Cryo damage effect separate."
+    },
+    {
+      "id": "v70-afe226-016",
+      "game": "AFE226",
+      "name": "M240A2 Incinerator Unit",
+      "kind": "weapon",
+      "referenceIds": [
+        "AFE2_PATCH4",
+        "AFE2_ROADMAP"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "patch4_2026_11_24",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "left",
+        "right",
+        "front_muzzle",
+        "back",
+        "top",
+        "under",
+        "reload",
+        "muzzle_flash",
+        "projectile"
+      ],
+      "separableComponents": [
+        "main",
+        "muzzle_fx",
+        "projectile",
+        "reload_part"
+      ],
+      "priority": "P0",
+      "notes": "Patch #4 (2026-11-24), unlock: Player rank 20. Longer-ranged, narrower cone than Type 99; distinct from film and FTE21 M240."
+    },
+    {
+      "id": "v70-afe226-017",
+      "game": "AFE226",
+      "name": "M41A Classic Pulse Rifle",
+      "kind": "weapon",
+      "referenceIds": [
+        "AFE2_PATCH4",
+        "AFE2_GALLERY"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "retail_patch4_referenced",
+      "confidence": "confirmed_patch_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "left",
+        "right",
+        "front_muzzle",
+        "back",
+        "top",
+        "under",
+        "reload",
+        "muzzle_flash",
+        "projectile"
+      ],
+      "separableComponents": [
+        "main",
+        "muzzle_fx",
+        "projectile",
+        "reload_part"
+      ],
+      "priority": "P1",
+      "notes": "Separate underbarrel projectile/muzzle mechanism and trigger state from primary bullets."
+    },
+    {
+      "id": "v70-afe226-018",
+      "game": "AFE226",
+      "name": "F44AA Pulse Rifle",
+      "kind": "weapon",
+      "referenceIds": [
+        "AFE2_PATCH4",
+        "AFE2_GALLERY"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "retail_patch4_referenced",
+      "confidence": "confirmed_patch_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "left",
+        "right",
+        "front_muzzle",
+        "back",
+        "top",
+        "under",
+        "reload",
+        "muzzle_flash",
+        "projectile"
+      ],
+      "separableComponents": [
+        "main",
+        "muzzle_fx",
+        "projectile",
+        "reload_part"
+      ],
+      "priority": "P1",
+      "notes": "Base AFE2 game weapon, not automatically 1:1 Romulus film prop or FTE21 unit."
+    },
+    {
+      "id": "v70-afe226-019",
+      "game": "AFE226",
+      "name": "Type 99 Incinerator",
+      "kind": "weapon",
+      "referenceIds": [
+        "AFE2_PATCH4",
+        "AFE2_GALLERY"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "retail_patch4_referenced",
+      "confidence": "confirmed_patch_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "left",
+        "right",
+        "front_muzzle",
+        "back",
+        "top",
+        "under",
+        "reload",
+        "muzzle_flash",
+        "projectile"
+      ],
+      "separableComponents": [
+        "main",
+        "muzzle_fx",
+        "projectile",
+        "reload_part"
+      ],
+      "priority": "P1",
+      "notes": "Baseline flamethrower; do not merge with M240A2 added in Patch4."
+    },
+    {
+      "id": "v70-afe226-020",
+      "game": "AFE226",
+      "name": "L56A3 Smartgun",
+      "kind": "weapon",
+      "referenceIds": [
+        "AFE2_PATCH4",
+        "AFE2_GALLERY"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "retail_patch4_referenced",
+      "confidence": "confirmed_patch_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "left",
+        "right",
+        "front_muzzle",
+        "back",
+        "top",
+        "under",
+        "reload",
+        "muzzle_flash",
+        "projectile"
+      ],
+      "separableComponents": [
+        "main",
+        "muzzle_fx",
+        "projectile",
+        "reload_part"
+      ],
+      "priority": "P1",
+      "notes": "Smart-aim signature weapon, not original film M56 visual."
+    },
+    {
+      "id": "v70-afe226-021",
+      "game": "AFE226",
+      "name": "EVI-87 Zvezda Plasma Rifle",
+      "kind": "weapon",
+      "referenceIds": [
+        "AFE2_PATCH4",
+        "AFE2_GALLERY"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "retail_patch4_referenced",
+      "confidence": "confirmed_patch_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "left",
+        "right",
+        "front_muzzle",
+        "back",
+        "top",
+        "under",
+        "reload",
+        "muzzle_flash",
+        "projectile"
+      ],
+      "separableComponents": [
+        "main",
+        "muzzle_fx",
+        "projectile",
+        "reload_part"
+      ],
+      "priority": "P1",
+      "notes": "Heat-type rifle with overheat distinct from ballistic rifles."
+    },
+    {
+      "id": "v70-afe226-022",
+      "game": "AFE226",
+      "name": "649 HEL Mk.II",
+      "kind": "weapon",
+      "referenceIds": [
+        "AFE2_PATCH4",
+        "AFE2_GALLERY"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "retail_patch4_referenced",
+      "confidence": "confirmed_patch_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "left",
+        "right",
+        "front_muzzle",
+        "back",
+        "top",
+        "under",
+        "reload",
+        "muzzle_flash",
+        "projectile"
+      ],
+      "separableComponents": [
+        "main",
+        "muzzle_fx",
+        "projectile",
+        "reload_part"
+      ],
+      "priority": "P1",
+      "notes": "Updated heat weapons behavior and charged explosion; do not merge P.649 HEL of FTE21."
+    },
+    {
+      "id": "v70-afe226-023",
+      "game": "AFE226",
+      "name": "HNT-1 El Alamein Revolver Rifle",
+      "kind": "weapon",
+      "referenceIds": [
+        "AFE2_PATCH4",
+        "AFE2_GALLERY"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "retail_patch4_referenced",
+      "confidence": "confirmed_patch_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "left",
+        "right",
+        "front_muzzle",
+        "back",
+        "top",
+        "under",
+        "reload",
+        "muzzle_flash",
+        "projectile"
+      ],
+      "separableComponents": [
+        "main",
+        "muzzle_fx",
+        "projectile",
+        "reload_part"
+      ],
+      "priority": "P1",
+      "notes": "Duelist weapon appears in patch reward changes; exact visual shape pending."
+    },
+    {
+      "id": "v70-afe226-024",
+      "game": "AFE226",
+      "name": "Ripley Hive Exterminator outfit",
+      "kind": "cosmetic",
+      "referenceIds": [
+        "AFE2_LAUNCH",
+        "AFE2_SITE"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "40th_anniversary_premium",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "equipment_states"
+      ],
+      "separableComponents": [
+        "body",
+        "equipment",
+        "vfx"
+      ],
+      "priority": "P1",
+      "notes": "Homage skin, no actual Ellen Ripley as a separate player ID; inspect rear costume."
+    },
+    {
+      "id": "v70-afe226-025",
+      "game": "AFE226",
+      "name": "Ripley modified pulse rifle",
+      "kind": "weapon",
+      "referenceIds": [
+        "AFE2_LAUNCH",
+        "AFE2_SITE"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "40th_anniversary_premium",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "left",
+        "right",
+        "front_muzzle",
+        "back",
+        "top",
+        "under",
+        "reload",
+        "muzzle_flash",
+        "projectile"
+      ],
+      "separableComponents": [
+        "main",
+        "muzzle_fx",
+        "projectile",
+        "reload_part"
+      ],
+      "priority": "P1",
+      "notes": "Modified rifle with incendiary surprise, separate movie Ripley combo and this sequel weapon."
+    },
+    {
+      "id": "v70-afe226-026",
+      "game": "AFE226",
+      "name": "Herk Mondo outfit",
+      "kind": "cosmetic",
+      "referenceIds": [
+        "AFE2_LAUNCH",
+        "AFE2_SITE"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "40th_anniversary_premium",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "equipment_states"
+      ],
+      "separableComponents": [
+        "body",
+        "equipment",
+        "vfx"
+      ],
+      "priority": "P1",
+      "notes": "Comic inspiration, playable outfit only, not new Marine story character."
+    },
+    {
+      "id": "v70-afe226-027",
+      "game": "AFE226",
+      "name": "Herk Mondo modified pulse rifle",
+      "kind": "weapon",
+      "referenceIds": [
+        "AFE2_LAUNCH",
+        "AFE2_SITE"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "40th_anniversary_premium",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "left",
+        "right",
+        "front_muzzle",
+        "back",
+        "top",
+        "under",
+        "reload",
+        "muzzle_flash",
+        "projectile"
+      ],
+      "separableComponents": [
+        "main",
+        "muzzle_fx",
+        "projectile",
+        "reload_part"
+      ],
+      "priority": "P1",
+      "notes": "Large modified pulse rifle; independent weapon prop from 2021."
+    },
+    {
+      "id": "v70-afe226-028",
+      "game": "AFE226",
+      "name": "Rain Jackson's Star outfit",
+      "kind": "cosmetic",
+      "referenceIds": [
+        "AFE2_LAUNCH",
+        "AFE2_SITE"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "rain_pack_2026_08_25",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "equipment_states"
+      ],
+      "separableComponents": [
+        "body",
+        "equipment",
+        "vfx"
+      ],
+      "priority": "P1",
+      "notes": "Alien Romulus homage, not licensed movie asset model equivalence."
+    },
+    {
+      "id": "v70-afe226-029",
+      "game": "AFE226",
+      "name": "Rain modified Cryo weapon",
+      "kind": "weapon",
+      "referenceIds": [
+        "AFE2_LAUNCH",
+        "AFE2_SITE"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "rain_pack_2026_08_25",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "left",
+        "right",
+        "front_muzzle",
+        "back",
+        "top",
+        "under",
+        "reload",
+        "muzzle_flash",
+        "projectile"
+      ],
+      "separableComponents": [
+        "main",
+        "muzzle_fx",
+        "projectile",
+        "reload_part"
+      ],
+      "priority": "P1",
+      "notes": "Cryogenic weapon tied to Rain cosmetic pack, projectile/freeze VFX separated."
+    },
+    {
+      "id": "v70-afe226-030",
+      "game": "AFE226",
+      "name": "Marauder",
+      "kind": "class",
+      "referenceIds": [
+        "AFE2_SITE",
+        "AFE2_PATCH4"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "launch_plus_patch4",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "equipment_states"
+      ],
+      "separableComponents": [
+        "player_kit",
+        "blast_fx",
+        "rocket",
+        "mine"
+      ],
+      "priority": "P1",
+      "notes": "Explosive-heavy class, thermal/cryo blast, Titan rockets, rocket mines"
+    },
+    {
+      "id": "v70-afe226-031",
+      "game": "AFE226",
+      "name": "Duelist",
+      "kind": "class",
+      "referenceIds": [
+        "AFE2_SITE",
+        "AFE2_PATCH4"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "launch_plus_patch4",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "equipment_states"
+      ],
+      "separableComponents": [
+        "player_kit",
+        "weapon_modes",
+        "grenade_fx"
+      ],
+      "priority": "P1",
+      "notes": "Burst/fragment/precision configurations and primary weapon access"
+    },
+    {
+      "id": "v70-afe226-032",
+      "game": "AFE226",
+      "name": "Machinist",
+      "kind": "class",
+      "referenceIds": [
+        "AFE2_SITE",
+        "AFE2_PATCH4"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "launch_plus_patch4",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "equipment_states"
+      ],
+      "separableComponents": [
+        "player_kit",
+        "deployable_turret",
+        "gas_fx",
+        "cryo_fx"
+      ],
+      "priority": "P1",
+      "notes": "Sentry, Rumble, Gas, Cryo turret and drone combat support"
+    },
+    {
+      "id": "v70-afe226-033",
+      "game": "AFE226",
+      "name": "Hunter",
+      "kind": "class",
+      "referenceIds": [
+        "AFE2_SITE",
+        "AFE2_PATCH4"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "launch_plus_patch4",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "equipment_states"
+      ],
+      "separableComponents": [
+        "player_kit",
+        "particle_fx",
+        "bolt",
+        "cryo_fx"
+      ],
+      "priority": "P1",
+      "notes": "Particle/cryo pulse, stasis, arc and VLAD bolts"
+    },
+    {
+      "id": "v70-afe226-034",
+      "game": "AFE226",
+      "name": "Medic",
+      "kind": "class",
+      "referenceIds": [
+        "AFE2_SITE",
+        "AFE2_PATCH4"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "launch_plus_patch4",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "equipment_states"
+      ],
+      "separableComponents": [
+        "player_kit",
+        "healing_station",
+        "cryo_station",
+        "buff_fx"
+      ],
+      "priority": "P1",
+      "notes": "Poison/Cryo/Buff Station and combat stim"
+    },
+    {
+      "id": "v70-afe226-035",
+      "game": "AFE226",
+      "name": "Specialist",
+      "kind": "class",
+      "referenceIds": [
+        "AFE2_SITE",
+        "AFE2_PATCH4"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "launch_plus_patch4",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "equipment_states"
+      ],
+      "separableComponents": [
+        "player_kit",
+        "perks",
+        "loadout"
+      ],
+      "priority": "P1",
+      "notes": "Custom kit built from other class skills, not a sixth biological class"
+    },
+    {
+      "id": "v70-fte21-001",
+      "game": "FTE21",
+      "name": "Blight corrosive glob",
+      "kind": "fx",
+      "referenceIds": [
+        "FTE_PATCH",
+        "FTE_BLOG",
+        "FTE_VIDEO_ALL"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "pathogen_2022",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "equipment_states"
+      ],
+      "separableComponents": [
+        "projectile",
+        "impact",
+        "acid_pool"
+      ],
+      "priority": "P0",
+      "notes": "Throwable destructible projectile and separate lingering acid pool"
+    },
+    {
+      "id": "v70-fte21-002",
+      "game": "FTE21",
+      "name": "Pathogen Queen carapace",
+      "kind": "boss",
+      "referenceIds": [
+        "FTE_PATCH",
+        "FTE_BLOG",
+        "FTE_VIDEO_ALL"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "pathogen_2022",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "top_if_visible",
+        "attack_phases",
+        "death",
+        "damage"
+      ],
+      "separableComponents": [
+        "boss_body",
+        "armor_piece",
+        "weakpoint",
+        "impact"
+      ],
+      "priority": "P0",
+      "notes": "Armor segment break and exposed weak point are two tracked states"
+    },
+    {
+      "id": "v70-fte21-003",
+      "game": "FTE21",
+      "name": "Pathogen Queen acid cluster",
+      "kind": "boss",
+      "referenceIds": [
+        "FTE_PATCH",
+        "FTE_BLOG",
+        "FTE_VIDEO_ALL"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "pathogen_2022",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "top_if_visible",
+        "attack_phases",
+        "death",
+        "damage"
+      ],
+      "separableComponents": [
+        "projectiles",
+        "impact_fx",
+        "acid_pool"
+      ],
+      "priority": "P0",
+      "notes": "Multiple independent acid projectiles, splash pools"
+    },
+    {
+      "id": "v70-fte21-004",
+      "game": "FTE21",
+      "name": "2B1 Vajra",
+      "kind": "weapon",
+      "referenceIds": [
+        "FTE_PATCH",
+        "FTE_BLOG",
+        "FTE_VIDEO_ALL"
+      ],
+      "parentLegacyId": "v69-fte21-011",
+      "releaseScope": "pathogen_2022",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "left",
+        "right",
+        "front_muzzle",
+        "back",
+        "top",
+        "under",
+        "reload",
+        "muzzle_flash",
+        "projectile"
+      ],
+      "separableComponents": [
+        "gun_body",
+        "grenade",
+        "muzzle_fx",
+        "explosion"
+      ],
+      "priority": "P0",
+      "notes": "Heavy grenade launcher; developer blog once prints 2N1, game video and release notes say 2B1"
+    },
+    {
+      "id": "v70-fte21-005",
+      "game": "FTE21",
+      "name": "4C2 Astra",
+      "kind": "weapon",
+      "referenceIds": [
+        "FTE_PATCH",
+        "FTE_BLOG",
+        "FTE_VIDEO_ALL"
+      ],
+      "parentLegacyId": "v69-fte21-010",
+      "releaseScope": "pathogen_2022",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "left",
+        "right",
+        "front_muzzle",
+        "back",
+        "top",
+        "under",
+        "reload",
+        "muzzle_flash",
+        "projectile"
+      ],
+      "separableComponents": [
+        "rifle_body",
+        "bullet",
+        "muzzle_fx"
+      ],
+      "priority": "P0",
+      "notes": "Three-round automatic burst rifle"
+    },
+    {
+      "id": "v70-fte21-006",
+      "game": "FTE21",
+      "name": "6A Jaipur",
+      "kind": "weapon",
+      "referenceIds": [
+        "FTE_PATCH",
+        "FTE_BLOG",
+        "FTE_VIDEO_ALL"
+      ],
+      "parentLegacyId": "v69-fte21-012",
+      "releaseScope": "pathogen_2022",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "left",
+        "right",
+        "front_muzzle",
+        "back",
+        "top",
+        "under",
+        "reload",
+        "muzzle_flash",
+        "projectile"
+      ],
+      "separableComponents": [
+        "smg_body",
+        "sabot",
+        "four_subprojectiles",
+        "hits"
+      ],
+      "priority": "P0",
+      "notes": "Sabot projectile splits into four after muzzle"
+    },
+    {
+      "id": "v70-fte21-007",
+      "game": "FTE21",
+      "name": "8A7 Dambulla",
+      "kind": "weapon",
+      "referenceIds": [
+        "FTE_PATCH",
+        "FTE_BLOG",
+        "FTE_VIDEO_ALL"
+      ],
+      "parentLegacyId": "v69-fte21-013",
+      "releaseScope": "pathogen_2022",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "left",
+        "right",
+        "front_muzzle",
+        "back",
+        "top",
+        "under",
+        "reload",
+        "muzzle_flash",
+        "projectile"
+      ],
+      "separableComponents": [
+        "pistol_body",
+        "bullet",
+        "muzzle_fx"
+      ],
+      "priority": "P0",
+      "notes": "Machine pistol not skin of 6A Jaipur"
+    },
+    {
+      "id": "v70-fte21-008",
+      "game": "FTE21",
+      "name": "LEM StG24 Storm Rifle",
+      "kind": "weapon",
+      "referenceIds": [
+        "FTE_PATCH",
+        "FTE_BLOG",
+        "FTE_VIDEO_ALL"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "pathogen_2022",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "left",
+        "right",
+        "front_muzzle",
+        "back",
+        "top",
+        "under",
+        "reload",
+        "muzzle_flash",
+        "projectile"
+      ],
+      "separableComponents": [
+        "rifle_body",
+        "bullet",
+        "muzzle_fx"
+      ],
+      "priority": "P0",
+      "notes": "Completion reward for mission Promise of a Flower: Scout"
+    },
+    {
+      "id": "v70-fte21-009",
+      "game": "FTE21",
+      "name": "Thunderbolt Mk.2 Autocannon",
+      "kind": "weapon",
+      "referenceIds": [
+        "FTE_PATCH",
+        "FTE_BLOG",
+        "FTE_VIDEO_ALL"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "pathogen_2022",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "left",
+        "right",
+        "front_muzzle",
+        "back",
+        "top",
+        "under",
+        "reload",
+        "muzzle_flash",
+        "projectile"
+      ],
+      "separableComponents": [
+        "weapon_body",
+        "projectile",
+        "explosion"
+      ],
+      "priority": "P0",
+      "notes": "Completion reward for mission Approach, not same weapon as Mk.3"
+    },
+    {
+      "id": "v70-fte21-010",
+      "game": "FTE21",
+      "name": "EDS-93 Zadak Plasma Discharger",
+      "kind": "weapon",
+      "referenceIds": [
+        "FTE_PATCH",
+        "FTE_BLOG",
+        "FTE_VIDEO_ALL"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "pathogen_2022",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "left",
+        "right",
+        "front_muzzle",
+        "back",
+        "top",
+        "under",
+        "reload",
+        "muzzle_flash",
+        "projectile"
+      ],
+      "separableComponents": [
+        "weapon_body",
+        "plasma_shot",
+        "impact"
+      ],
+      "priority": "P0",
+      "notes": "Completion reward for Strike, plasma projectile separate"
+    },
+    {
+      "id": "v70-fte21-011",
+      "game": "FTE21",
+      "name": "U1A2 GL Conversion",
+      "kind": "weapon",
+      "referenceIds": [
+        "FTE_PATCH",
+        "FTE_BLOG",
+        "FTE_VIDEO_ALL"
+      ],
+      "parentLegacyId": "v68-fte21-020",
+      "releaseScope": "pathogen_2022",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "left",
+        "right",
+        "front_muzzle",
+        "back",
+        "top",
+        "under",
+        "reload",
+        "muzzle_flash",
+        "projectile"
+      ],
+      "separableComponents": [
+        "conversion",
+        "grenade",
+        "explosion"
+      ],
+      "priority": "P0",
+      "notes": "Intense+ random mission reward, launcher round independent"
+    },
+    {
+      "id": "v70-primal02-001",
+      "game": "PRIMAL02",
+      "name": "Mutated Bull",
+      "kind": "enemy",
+      "referenceIds": [
+        "PRIMAL_REVIEW",
+        "PRIMAL_FEATURES"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "primal_hunt_2002_expansion",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "top_if_visible",
+        "attack_phases",
+        "death",
+        "damage"
+      ],
+      "separableComponents": [
+        "body",
+        "charge",
+        "hurt_death"
+      ],
+      "priority": "P0",
+      "notes": "Native LV-1201; not an Alien caste"
+    },
+    {
+      "id": "v70-primal02-002",
+      "game": "PRIMAL02",
+      "name": "Camouflage Creature",
+      "kind": "enemy",
+      "referenceIds": [
+        "PRIMAL_REVIEW",
+        "PRIMAL_FEATURES"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "primal_hunt_2002_expansion",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "top_if_visible",
+        "attack_phases",
+        "death",
+        "damage"
+      ],
+      "separableComponents": [
+        "body",
+        "stealth_phase",
+        "charge"
+      ],
+      "priority": "P0",
+      "notes": "Native LV-1201; stealth appearance separate from xenomorph cloaking"
+    },
+    {
+      "id": "v70-primal02-003",
+      "game": "PRIMAL02",
+      "name": "Ground Worm",
+      "kind": "enemy",
+      "referenceIds": [
+        "PRIMAL_REVIEW",
+        "PRIMAL_FEATURES"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "primal_hunt_2002_expansion",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "top_if_visible",
+        "attack_phases",
+        "death",
+        "damage"
+      ],
+      "separableComponents": [
+        "body",
+        "burrow",
+        "emerge"
+      ],
+      "priority": "P0",
+      "notes": "Native LV-1201; ground attack position and burrow FX"
+    },
+    {
+      "id": "v70-primal02-004",
+      "game": "PRIMAL02",
+      "name": "Energy Flechette",
+      "kind": "weapon",
+      "referenceIds": [
+        "PRIMAL_REVIEW",
+        "PRIMAL_FEATURES"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "primal_hunt_2002_expansion",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "left",
+        "right",
+        "front_muzzle",
+        "back",
+        "top",
+        "under",
+        "reload",
+        "muzzle_flash",
+        "projectile"
+      ],
+      "separableComponents": [
+        "emitter",
+        "flechette",
+        "impact"
+      ],
+      "priority": "P0",
+      "notes": "New Ancient Predator weapon, green beam; no film 1:1 equivalence"
+    },
+    {
+      "id": "v70-primal02-005",
+      "game": "PRIMAL02",
+      "name": "Dual Pistols",
+      "kind": "weapon",
+      "referenceIds": [
+        "PRIMAL_REVIEW",
+        "PRIMAL_FEATURES"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "primal_hunt_2002_expansion",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "left",
+        "right",
+        "front_muzzle",
+        "back",
+        "top",
+        "under",
+        "reload",
+        "muzzle_flash",
+        "projectile"
+      ],
+      "separableComponents": [
+        "left_pistol",
+        "right_pistol",
+        "projectile",
+        "reload"
+      ],
+      "priority": "P0",
+      "notes": "Dunya corporate dual sidearms, left and right weapon/ejection distinct"
+    },
+    {
+      "id": "v70-primal02-006",
+      "game": "PRIMAL02",
+      "name": "Sentry Gun",
+      "kind": "deployable",
+      "referenceIds": [
+        "PRIMAL_REVIEW",
+        "PRIMAL_FEATURES"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "primal_hunt_2002_expansion",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "equipment_states"
+      ],
+      "separableComponents": [
+        "mounted_body",
+        "rotating_turret",
+        "projectile"
+      ],
+      "priority": "P0",
+      "notes": "Sentry gun placement/firing distinct from Aliens film turret"
+    },
+    {
+      "id": "v70-primal02-007",
+      "game": "PRIMAL02",
+      "name": "Turret Gun",
+      "kind": "deployable",
+      "referenceIds": [
+        "PRIMAL_REVIEW",
+        "PRIMAL_FEATURES"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "primal_hunt_2002_expansion",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "equipment_states"
+      ],
+      "separableComponents": [
+        "base",
+        "turret_head",
+        "projectile"
+      ],
+      "priority": "P0",
+      "notes": "Ground-fixed manually aimable weapon, 360 degree coverage"
+    },
+    {
+      "id": "v70-primal02-008",
+      "game": "PRIMAL02",
+      "name": "Improved Motion Tracker",
+      "kind": "equipment",
+      "referenceIds": [
+        "PRIMAL_REVIEW",
+        "PRIMAL_FEATURES"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "primal_hunt_2002_expansion",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "equipment_states"
+      ],
+      "separableComponents": [
+        "device",
+        "radar_ping",
+        "ui"
+      ],
+      "priority": "P0",
+      "notes": "360-degree tracker upgraded display, not new weapon"
+    },
+    {
+      "id": "v70-primal02-009",
+      "game": "PRIMAL02",
+      "name": "Predalien Head-Bite",
+      "kind": "attack",
+      "referenceIds": [
+        "PRIMAL_REVIEW",
+        "PRIMAL_FEATURES"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "primal_hunt_2002_expansion",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "equipment_states"
+      ],
+      "separableComponents": [
+        "mouth",
+        "spikes",
+        "hit_fx"
+      ],
+      "priority": "P0",
+      "notes": "Predalien mouth spikes distinct from facehugger and chestburster"
+    },
+    {
+      "id": "v70-primal02-010",
+      "game": "PRIMAL02",
+      "name": "Predator Self-Destruct",
+      "kind": "ability",
+      "referenceIds": [
+        "PRIMAL_REVIEW",
+        "PRIMAL_FEATURES"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "primal_hunt_2002_expansion",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "equipment_states"
+      ],
+      "separableComponents": [
+        "device",
+        "countdown_fx",
+        "explosion"
+      ],
+      "priority": "P0",
+      "notes": "Multiplayer-specific, not default cinematic plot beat"
+    },
+    {
+      "id": "v70-primal02-011",
+      "game": "PRIMAL02",
+      "name": "Facehugger Panel Break",
+      "kind": "attack",
+      "referenceIds": [
+        "PRIMAL_REVIEW",
+        "PRIMAL_FEATURES"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "primal_hunt_2002_expansion",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "equipment_states"
+      ],
+      "separableComponents": [
+        "body",
+        "panel",
+        "break_fx"
+      ],
+      "priority": "P0",
+      "notes": "Development stage wall panel pounce/bite"
+    },
+    {
+      "id": "v70-avp10-001",
+      "game": "AVP10",
+      "name": "VP78 Pistol",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP2010_MARINES",
+        "AVP2010_VIDEO"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "retail",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "left",
+        "right",
+        "front_muzzle",
+        "back",
+        "top",
+        "under",
+        "reload",
+        "muzzle_flash",
+        "projectile"
+      ],
+      "separableComponents": [
+        "gun",
+        "round",
+        "muzzle_fx"
+      ],
+      "priority": "P0",
+      "notes": "Marine pistol with alternate fire; do not use generic VP70 film prop"
+    },
+    {
+      "id": "v70-avp10-002",
+      "game": "AVP10",
+      "name": "ZX-76 Shotgun",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP2010_MARINES",
+        "AVP2010_VIDEO"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "retail",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "left",
+        "right",
+        "front_muzzle",
+        "back",
+        "top",
+        "under",
+        "reload",
+        "muzzle_flash",
+        "projectile"
+      ],
+      "separableComponents": [
+        "gun",
+        "pellets",
+        "shell",
+        "reload"
+      ],
+      "priority": "P0",
+      "notes": "2010 specific pump action weapon, pellet/VFX separate"
+    },
+    {
+      "id": "v70-avp10-003",
+      "game": "AVP10",
+      "name": "M41A/2 Pulse Rifle",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP2010_MARINES",
+        "AVP2010_VIDEO"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "retail",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "left",
+        "right",
+        "front_muzzle",
+        "back",
+        "top",
+        "under",
+        "reload",
+        "muzzle_flash",
+        "projectile"
+      ],
+      "separableComponents": [
+        "gun",
+        "bullet",
+        "underbarrel",
+        "grenade"
+      ],
+      "priority": "P0",
+      "notes": "2010 rifle differs from M41A2 FTE21 and original film M41A"
+    },
+    {
+      "id": "v70-avp10-004",
+      "game": "AVP10",
+      "name": "M59/B Smartgun",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP2010_MARINES",
+        "AVP2010_VIDEO"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "retail",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "left",
+        "right",
+        "front_muzzle",
+        "back",
+        "top",
+        "under",
+        "reload",
+        "muzzle_flash",
+        "projectile"
+      ],
+      "separableComponents": [
+        "body",
+        "tracking_fx",
+        "bullet"
+      ],
+      "priority": "P0",
+      "notes": "2010 Smartgun model distinct from M56"
+    },
+    {
+      "id": "v70-avp10-005",
+      "game": "AVP10",
+      "name": "M260B Flamethrower",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP2010_MARINES",
+        "AVP2010_VIDEO"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "retail",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "left",
+        "right",
+        "front_muzzle",
+        "back",
+        "top",
+        "under",
+        "reload",
+        "muzzle_flash",
+        "projectile"
+      ],
+      "separableComponents": [
+        "weapon",
+        "flame_particle",
+        "fuel"
+      ],
+      "priority": "P0",
+      "notes": "2010 flame cone not 1986 M240 prop"
+    },
+    {
+      "id": "v70-avp10-006",
+      "game": "AVP10",
+      "name": "M42C Scoped Rifle",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP2010_MARINES",
+        "AVP2010_VIDEO"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "retail",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "left",
+        "right",
+        "front_muzzle",
+        "back",
+        "top",
+        "under",
+        "reload",
+        "muzzle_flash",
+        "projectile"
+      ],
+      "separableComponents": [
+        "rifle",
+        "scope",
+        "bullet"
+      ],
+      "priority": "P0",
+      "notes": "Scoped long rifle, scope overlay != physical model"
+    },
+    {
+      "id": "v70-avp10-007",
+      "game": "AVP10",
+      "name": "Wrist Blades",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP2010_PREDATOR",
+        "AVP2010_VIDEO"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "retail",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "left",
+        "right",
+        "front_muzzle",
+        "back",
+        "top",
+        "under",
+        "reload",
+        "muzzle_flash",
+        "projectile"
+      ],
+      "separableComponents": [
+        "gauntlet",
+        "left_right_blades",
+        "swing_fx"
+      ],
+      "priority": "P0",
+      "notes": "Predator wrist blades attached to arm; weapon state closed/open"
+    },
+    {
+      "id": "v70-avp10-008",
+      "game": "AVP10",
+      "name": "Throwing Spear",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP2010_PREDATOR",
+        "AVP2010_VIDEO"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "retail",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "left",
+        "right",
+        "front_muzzle",
+        "back",
+        "top",
+        "under",
+        "reload",
+        "muzzle_flash",
+        "projectile"
+      ],
+      "separableComponents": [
+        "spear",
+        "projectile",
+        "pickup"
+      ],
+      "priority": "P0",
+      "notes": "Spear ballistic travel and pickup separate"
+    },
+    {
+      "id": "v70-avp10-009",
+      "game": "AVP10",
+      "name": "Smart Disc",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP2010_PREDATOR",
+        "AVP2010_VIDEO"
+      ],
+      "parentLegacyId": "v68-avp10-016",
+      "releaseScope": "retail",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "left",
+        "right",
+        "front_muzzle",
+        "back",
+        "top",
+        "under",
+        "reload",
+        "muzzle_flash",
+        "projectile"
+      ],
+      "separableComponents": [
+        "held_disc",
+        "flying_disc",
+        "return_fx"
+      ],
+      "priority": "P0",
+      "notes": "Throw, trajectory, return, retrieve. Projectile autonomous"
+    },
+    {
+      "id": "v70-avp10-010",
+      "game": "AVP10",
+      "name": "Proximity Mines",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP2010_PREDATOR",
+        "AVP2010_VIDEO"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "retail",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "left",
+        "right",
+        "front_muzzle",
+        "back",
+        "top",
+        "under",
+        "reload",
+        "muzzle_flash",
+        "projectile"
+      ],
+      "separableComponents": [
+        "mine",
+        "arming",
+        "blast_fx"
+      ],
+      "priority": "P0",
+      "notes": "Placed mine vs flight/explosion state"
+    },
+    {
+      "id": "v70-avp10-011",
+      "game": "AVP10",
+      "name": "Shoulder Cannon",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP2010_PREDATOR",
+        "AVP2010_VIDEO"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "retail",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "left",
+        "right",
+        "front_muzzle",
+        "back",
+        "top",
+        "under",
+        "reload",
+        "muzzle_flash",
+        "projectile"
+      ],
+      "separableComponents": [
+        "caster",
+        "laser",
+        "plasma_bolt",
+        "impact"
+      ],
+      "priority": "P0",
+      "notes": "Charged shot, targeting, shoulder rotation and plasma bolt"
+    },
+    {
+      "id": "v70-avp10-012",
+      "game": "AVP10",
+      "name": "Motion Tracker",
+      "kind": "equipment",
+      "referenceIds": [
+        "AVP2010_MARINES",
+        "AVP2010_VIDEO"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "retail",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "equipment_states"
+      ],
+      "separableComponents": [
+        "device",
+        "radar_ui"
+      ],
+      "priority": "P0",
+      "notes": "Radar independent HUD/icon, not automatic hits"
+    },
+    {
+      "id": "v70-avp10-013",
+      "game": "AVP10",
+      "name": "Sentry Gun",
+      "kind": "deployable",
+      "referenceIds": [
+        "AVP2010_MARINES",
+        "AVP2010_VIDEO"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "retail",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "equipment_states"
+      ],
+      "separableComponents": [
+        "base",
+        "rotating_head",
+        "projectile"
+      ],
+      "priority": "P0",
+      "notes": "Automatic turret and barrel recoil, not spawned character"
+    },
+    {
+      "id": "v70-avp10-014",
+      "game": "AVP10",
+      "name": "Predator Cloaking Device",
+      "kind": "equipment",
+      "referenceIds": [
+        "AVP2010_PREDATOR",
+        "AVP2010_VIDEO"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "retail",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "equipment_states"
+      ],
+      "separableComponents": [
+        "predator_body",
+        "cloak_mask",
+        "sparks"
+      ],
+      "priority": "P0",
+      "notes": "Mesh visibility not simply transparent sprite; blue sparks observed"
+    },
+    {
+      "id": "v70-dark23-001",
+      "game": "DARK23",
+      "name": "Drone",
+      "kind": "enemy",
+      "referenceIds": [
+        "DARK_DRONE",
+        "DARK_ENEMIES"
+      ],
+      "parentLegacyId": "v68-dark23-001",
+      "releaseScope": "retail",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "top_if_visible",
+        "attack_phases",
+        "death",
+        "damage"
+      ],
+      "separableComponents": [
+        "head",
+        "arms",
+        "tail",
+        "jaw",
+        "feet"
+      ],
+      "priority": "P0",
+      "notes": "Artist explains his high-res demos/tests are not necessarily in game or cinematic; need gameplay match"
+    },
+    {
+      "id": "v70-dark23-002",
+      "game": "DARK23",
+      "name": "Queen",
+      "kind": "boss",
+      "referenceIds": [
+        "DARK_QUEEN",
+        "DARK_ENEMIES"
+      ],
+      "parentLegacyId": "v68-dark23-005",
+      "releaseScope": "retail",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "top_if_visible",
+        "attack_phases",
+        "death",
+        "damage"
+      ],
+      "separableComponents": [
+        "queen_body",
+        "crown",
+        "ovipositor_if_visible",
+        "screech_fx"
+      ],
+      "priority": "P0",
+      "notes": "Artist render + separate cinematic/game LOD context, not automatic film Queen"
+    },
+    {
+      "id": "v70-dark23-003",
+      "game": "DARK23",
+      "name": "Titan",
+      "kind": "boss",
+      "referenceIds": [
+        "DARK_TITAN",
+        "DARK_TITAN_CONCEPT",
+        "DARK_BOSS"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "retail",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "top_if_visible",
+        "attack_phases",
+        "death",
+        "damage"
+      ],
+      "separableComponents": [
+        "titan_body",
+        "jaws",
+        "long_tail",
+        "chase_fx"
+      ],
+      "priority": "P0",
+      "notes": "Final mission chase creature; not a new standard Queen, concepts vs final model"
+    },
+    {
+      "id": "v70-dark23-004",
+      "game": "DARK23",
+      "name": "Praetorian",
+      "kind": "enemy",
+      "referenceIds": [
+        "DARK_ARTIST",
+        "DARK_ENEMIES"
+      ],
+      "parentLegacyId": "v68-dark23-004",
+      "releaseScope": "retail",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "top_if_visible",
+        "attack_phases",
+        "death",
+        "damage"
+      ],
+      "separableComponents": [
+        "body",
+        "crest",
+        "tail"
+      ],
+      "priority": "P0",
+      "notes": "Model artist portfolio names Praetorian, item page still to find"
+    },
+    {
+      "id": "v70-dark23-005",
+      "game": "DARK23",
+      "name": "Facehugger",
+      "kind": "enemy",
+      "referenceIds": [
+        "DARK_ARTIST",
+        "DARK_ENEMIES"
+      ],
+      "parentLegacyId": "v68-dark23-006",
+      "releaseScope": "retail",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "top_if_visible",
+        "attack_phases",
+        "death",
+        "damage"
+      ],
+      "separableComponents": [
+        "body",
+        "legs",
+        "tail",
+        "leap"
+      ],
+      "priority": "P0",
+      "notes": "Model artist portfolio includes facehugger; animation stage distinct"
+    },
+    {
+      "id": "v70-dark23-006",
+      "game": "DARK23",
+      "name": "Runner",
+      "kind": "enemy",
+      "referenceIds": [
+        "DARK_ARTIST",
+        "DARK_ENEMIES"
+      ],
+      "parentLegacyId": "v68-dark23-003",
+      "releaseScope": "retail",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "top_if_visible",
+        "attack_phases",
+        "death",
+        "damage"
+      ],
+      "separableComponents": [
+        "body",
+        "tail",
+        "charge"
+      ],
+      "priority": "P0",
+      "notes": "Model artist gallery listing; render per screen orientation required"
+    },
+    {
+      "id": "v70-dark23-007",
+      "game": "DARK23",
+      "name": "Crusher",
+      "kind": "enemy",
+      "referenceIds": [
+        "DARK_ARTIST",
+        "DARK_ENEMIES"
+      ],
+      "parentLegacyId": "v68-dark23-007",
+      "releaseScope": "retail",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "top_if_visible",
+        "attack_phases",
+        "death",
+        "damage"
+      ],
+      "separableComponents": [
+        "body",
+        "helm",
+        "legs",
+        "charge"
+      ],
+      "priority": "P0",
+      "notes": "Model artist gallery, armored limbs and tail"
+    },
+    {
+      "id": "v70-dark23-008",
+      "game": "DARK23",
+      "name": "Guardian of Darwin Era",
+      "kind": "enemy",
+      "referenceIds": [
+        "DARK_EXPLAIN",
+        "DARK_ENEMIES"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "retail",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "top_if_visible",
+        "attack_phases",
+        "death",
+        "damage"
+      ],
+      "separableComponents": [
+        "human_body",
+        "embryostasis",
+        "weapons"
+      ],
+      "priority": "P0",
+      "notes": "Human cultist with Embryostasis; NOT the Xenomorph Guardian from Alien 3 Genesis"
+    },
+    {
+      "id": "v70-dark23-009",
+      "game": "DARK23",
+      "name": "Cultist",
+      "kind": "enemy",
+      "referenceIds": [
+        "DARK_ENEMIES",
+        "DARK_EXPLAIN"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "retail",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "top_if_visible",
+        "attack_phases",
+        "death",
+        "damage"
+      ],
+      "separableComponents": [
+        "body",
+        "weapon",
+        "hit"
+      ],
+      "priority": "P0",
+      "notes": "Darwin Era human cultist, melee/ranged variants"
+    },
+    {
+      "id": "v70-dark23-010",
+      "game": "DARK23",
+      "name": "Titan Ovomorph",
+      "kind": "environment",
+      "referenceIds": [
+        "DARK_ARTIST",
+        "DARK_TITAN_CONCEPT"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "retail",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "equipment_states"
+      ],
+      "separableComponents": [
+        "large_body",
+        "substrate"
+      ],
+      "priority": "P0",
+      "notes": "Giant fossil/body environment prop, not standard Alien egg"
+    },
+    {
+      "id": "v70-dark23-011",
+      "game": "DARK23",
+      "name": "Ancient Citizen",
+      "kind": "environment",
+      "referenceIds": [
+        "DARK_TITAN_CONCEPT",
+        "DARK_ENEMIES"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "retail",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "equipment_states"
+      ],
+      "separableComponents": [
+        "wall_body",
+        "growth",
+        "shading"
+      ],
+      "priority": "P0",
+      "notes": "Ancient city organic person-shaped structure; artwork only until game verified"
+    },
+    {
+      "id": "v70-dark23-012",
+      "game": "DARK23",
+      "name": "Weyland-Yutani Mercenary",
+      "kind": "enemy",
+      "referenceIds": [
+        "DARK_ENEMIES",
+        "DARK_EXPLAIN"
+      ],
+      "parentLegacyId": null,
+      "releaseScope": "retail",
+      "confidence": "confirmed_name",
+      "sourceGranularity": "named_description",
+      "appearanceStatus": "requires_frame_level_multiview_audit",
+      "observedViews": [],
+      "approvedViews": [],
+      "exactInGameModelApproved": false,
+      "spriteImplemented": false,
+      "rights": "not_cleared",
+      "requiredAngles": [
+        "front",
+        "profile_left",
+        "profile_right",
+        "back",
+        "top_if_visible",
+        "attack_phases",
+        "death",
+        "damage"
+      ],
+      "separableComponents": [
+        "body",
+        "held_weapon",
+        "bullet"
+      ],
+      "priority": "P0",
+      "notes": "Humanoid enemy type, weapons not Xenomorph physiology"
+    }
+  ],
+  "corrections": [
+    {
+      "id": "v70-corr-01",
+      "kind": "naming_conflict",
+      "targetLegacy": "v69-fte21-011",
+      "official": "2B1 Vajra",
+      "alternate": "2N1 Vajra",
+      "sourceIds": [
+        "FTE_PATCH",
+        "FTE_BLOG",
+        "FTE_VIDEO_ALL"
+      ],
+      "resolution": "Use 2B1 as official patch/gameplay label; preserve 2N1 as text discrepancy, never create second weapon"
+    },
+    {
+      "id": "v70-corr-02",
+      "kind": "release_date",
+      "targetLegacy": null,
+      "official": "Aliens: Fireteam Elite 2 launched 2026-08-25 PC/Xbox/PS5",
+      "alternate": "2027 unreleased game",
+      "sourceIds": [
+        "AFE2_LAUNCH",
+        "AFE2_SITE"
+      ],
+      "resolution": "Add separate 2026 release to registry; do not merge with FTE21"
+    },
+    {
+      "id": "v70-corr-03",
+      "kind": "platform_date",
+      "targetLegacy": null,
+      "official": "Switch 2 2027 planned",
+      "alternate": "2026-09-29 planned",
+      "sourceIds": [
+        "AFE2_LAUNCH",
+        "AFE2_SWITCH_DELAY",
+        "AFE2_ROADMAP"
+      ],
+      "resolution": "Delay supersedes initial dated plan; no retail Switch 2 assets certified as of 2026-11-30"
+    },
+    {
+      "id": "v70-corr-04",
+      "kind": "enemy_family",
+      "targetLegacy": null,
+      "official": "Bulwark is an automaton",
+      "alternate": "Bulwark xenomorph species",
+      "sourceIds": [
+        "AFE2_ENEMIES_IGN"
+      ],
+      "resolution": "Keep synthetics separate from biological Xenomorph list"
+    },
+    {
+      "id": "v70-corr-05",
+      "kind": "production_vs_game",
+      "targetLegacy": null,
+      "official": "Tamás Kerti artist render/animation may not be used in game",
+      "alternate": "all ArtStation animation shows retail gameplay",
+      "sourceIds": [
+        "DARK_DRONE",
+        "DARK_QUEEN"
+      ],
+      "resolution": "Separate studio model presentation from gameplay confirmation"
+    }
+  ],
+  "continuity": [
+    {
+      "game": "AFE226",
+      "title": "Aliens: Fireteam Elite 2",
+      "platformsConfirmed": [
+        "PC",
+        "PS5",
+        "Xbox Series X|S"
+      ],
+      "releasedOn": "2026-08-25",
+      "patch": "2026-11-24 Patch #4",
+      "switch2": {
+        "state": "delayed_not_released",
+        "target": "early 2027",
+        "previousTarget": "2026-09-29"
+      },
+      "sourceIds": [
+        "AFE2_LAUNCH",
+        "AFE2_PATCH4",
+        "AFE2_SWITCH_DELAY"
+      ]
+    },
+    {
+      "game": "FTE21",
+      "title": "Aliens: Fireteam Elite",
+      "platformsConfirmed": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "releasedOn": "2021",
+      "patch": "Pathogen 2022",
+      "sourceIds": [
+        "FTE_PATCH",
+        "FTE_BLOG"
+      ]
+    },
+    {
+      "game": "DARK23",
+      "title": "Aliens: Dark Descent",
+      "releasedOn": "2023",
+      "sourceIds": [
+        "DARK_ARTIST",
+        "DARK_ENEMIES"
+      ]
+    },
+    {
+      "game": "AVP10",
+      "title": "Aliens vs. Predator",
+      "releasedOn": "2010",
+      "sourceIds": [
+        "AVP2010_MARINES",
+        "AVP2010_PREDATOR"
+      ]
+    },
+    {
+      "game": "PRIMAL02",
+      "title": "Aliens versus Predator 2: Primal Hunt",
+      "releasedOn": "2002",
+      "sourceIds": [
+        "PRIMAL_REVIEW",
+        "PRIMAL_FEATURES"
+      ]
+    }
+  ],
+  "review": {
+    "records": 83,
+    "byGame": {
+      "AFE226": 35,
+      "FTE21": 11,
+      "PRIMAL02": 11,
+      "AVP10": 14,
+      "DARK23": 12
+    },
+    "sourcePages": 26,
+    "withPreviousID": 12,
+    "gameFamilies": 5,
+    "provenanceConflicts": 5,
+    "certifiedVisualViews": 0,
+    "finalSprites": 0,
+    "rightsCleared": 0,
+    "retailModelsInspected": 0
+  },
+  "policies": {
+    "studioPageConfirmsNameNotTurnaround": true,
+    "onlyVerifiedRightsAllowDistribution": true,
+    "gameFilmAndPortSeparate": true,
+    "retroactiveCorrectionsLinkedNotCollapsed": true,
+    "newWeaponNotEqualModelSameAsPriorGame": true,
+    "previewOnlyNotRetail": true,
+    "sourceImageNeverCopied": true,
+    "projectileAndDeployableSeparated": true
+  }
+}

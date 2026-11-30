@@ -1,0 +1,457 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "weta": "https://www.wetaworkshop.com/projects/alien-earth"
+  },
+  "records": [
+    {
+      "id": "v64-weta-19",
+      "work": "Alien Earth Weta Workshop",
+      "kind": "production_reference",
+      "name": "Eye Midge on floor",
+      "sourceIds": [
+        "weta"
+      ],
+      "url": "https://www.wetaworkshop.com/web/image/132227-cd0f2127/574_MO_EyeMidge_01_WW.webp",
+      "galleryLink": 19,
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "observedViews": [
+        {
+          "url": "https://www.wetaworkshop.com/web/image/132227-cd0f2127/574_MO_EyeMidge_01_WW.webp",
+          "angle": "creature study",
+          "observations": "Glossy grey translucent rounded eye, dark central pupil, reddish fleshy appendages spread across floor, dark ribbed throat area.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "note": "Production photograph/art; final screen matching, rights and cut-content status not established."
+    },
+    {
+      "id": "v64-weta-20",
+      "work": "Alien Earth Weta Workshop",
+      "kind": "production_reference",
+      "name": "Tick concept 01",
+      "sourceIds": [
+        "weta"
+      ],
+      "url": "https://www.wetaworkshop.com/web/image/132225-90bec55e/571_MO_Tick_01_WW.webp",
+      "galleryLink": 20,
+      "evidenceStatus": "fetch_failed",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "note": "Production photograph/art; final screen matching, rights and cut-content status not established."
+    },
+    {
+      "id": "v64-weta-21",
+      "work": "Alien Earth Weta Workshop",
+      "kind": "production_reference",
+      "name": "Orchid suspended closed",
+      "sourceIds": [
+        "weta"
+      ],
+      "url": "https://www.wetaworkshop.com/web/image/132331-00a61179/1---MR-O-FX-SELECTS.webp",
+      "galleryLink": 21,
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "observedViews": [
+        {
+          "url": "https://www.wetaworkshop.com/web/image/132331-00a61179/1---MR-O-FX-SELECTS.webp",
+          "angle": "environment composition",
+          "observations": "Green vertically ribbed closed pod suspended from ceiling grille in a damp metallic room, pink dangling stem and small branching tip.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "note": "Production photograph/art; final screen matching, rights and cut-content status not established."
+    },
+    {
+      "id": "v64-weta-22",
+      "work": "Alien Earth Weta Workshop",
+      "kind": "production_reference",
+      "name": "Orchid containment enclosure",
+      "sourceIds": [
+        "weta"
+      ],
+      "url": "https://www.wetaworkshop.com/web/image/132330-a272b99a/3%20-%20MR%20O%20FX%20SELECTS.webp",
+      "galleryLink": 22,
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "observedViews": [
+        {
+          "url": "https://www.wetaworkshop.com/web/image/132330-a272b99a/3%20-%20MR%20O%20FX%20SELECTS.webp",
+          "angle": "prop multi-view",
+          "observations": "Two rectangular metal containers with fogged panels, external control handles, interior ceiling grille; inset shows suspended pod and attachment to grating.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "note": "Production photograph/art; final screen matching, rights and cut-content status not established."
+    },
+    {
+      "id": "v64-weta-23",
+      "work": "Alien Earth Weta Workshop",
+      "kind": "production_reference",
+      "name": "Orchid lure close-up",
+      "sourceIds": [
+        "weta"
+      ],
+      "url": "https://www.wetaworkshop.com/web/image/132324-3c343998/592_MO_Orchid_Lure_F_01_VF%2CWW.webp",
+      "galleryLink": 23,
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "observedViews": [
+        {
+          "url": "https://www.wetaworkshop.com/web/image/132324-3c343998/592_MO_Orchid_Lure_F_01_VF%2CWW.webp",
+          "angle": "detail",
+          "observations": "Pink fleshy articulated branching lure at end of a long stalk; close-up green toothlike structures on surrounding surface.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "note": "Production photograph/art; final screen matching, rights and cut-content status not established."
+    },
+    {
+      "id": "v64-weta-24",
+      "work": "Alien Earth Weta Workshop",
+      "kind": "production_reference",
+      "name": "Orchid closed and open states",
+      "sourceIds": [
+        "weta"
+      ],
+      "url": "https://www.wetaworkshop.com/web/image/132325-fa4f3752/593_MO_Orchid_Lure_F_02_VF%2CWW.webp",
+      "galleryLink": 24,
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "observedViews": [
+        {
+          "url": "https://www.wetaworkshop.com/web/image/132325-fa4f3752/593_MO_Orchid_Lure_F_02_VF%2CWW.webp",
+          "angle": "two state renders",
+          "observations": "Closed pale green ribbed pod beside spread dark green textured lobes, pointed fringes, central pink stalk and branching lure. Same sheet, distinct animation states.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "note": "Production photograph/art; final screen matching, rights and cut-content status not established."
+    },
+    {
+      "id": "v64-weta-25",
+      "work": "Alien Earth Weta Workshop",
+      "kind": "production_reference",
+      "name": "Orchid tonal pass C",
+      "sourceIds": [
+        "weta"
+      ],
+      "url": "https://www.wetaworkshop.com/web/image/132329-1d84570c/601_MO_Orchid_TonalPass_C_01_VF%2CWW.webp",
+      "galleryLink": 25,
+      "evidenceStatus": "fetch_failed",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "note": "Production photograph/art; final screen matching, rights and cut-content status not established."
+    },
+    {
+      "id": "v64-weta-26",
+      "work": "Alien Earth Weta Workshop",
+      "kind": "production_reference",
+      "name": "Orchid tonal pass A",
+      "sourceIds": [
+        "weta"
+      ],
+      "url": "https://www.wetaworkshop.com/web/image/132327-bebc2f79/603_MO_Orchid_TonalPass_A_02_VF%2CWW.webp",
+      "galleryLink": 26,
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "observedViews": [
+        {
+          "url": "https://www.wetaworkshop.com/web/image/132327-bebc2f79/603_MO_Orchid_TonalPass_A_02_VF%2CWW.webp",
+          "angle": "composition",
+          "observations": "Huge open green textured lobes and pink lure behind a helmeted soldier; relative scale reference only, no identity attributed to soldier.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "note": "Production photograph/art; final screen matching, rights and cut-content status not established."
+    },
+    {
+      "id": "v64-weta-27",
+      "work": "Alien Earth Weta Workshop",
+      "kind": "production_reference",
+      "name": "Facehugger physical model profile",
+      "sourceIds": [
+        "weta"
+      ],
+      "url": "https://www.wetaworkshop.com/web/image/132639-9a39f3e7/_40I1085_040723.webp",
+      "galleryLink": 27,
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "observedViews": [
+        {
+          "url": "https://www.wetaworkshop.com/web/image/132639-9a39f3e7/_40I1085_040723.webp",
+          "angle": "physical prop side view",
+          "observations": "Ivory segmented tail, paired elongated articulated fingers, textured pale body, raised walking pose on dark cloth.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "note": "Production photograph/art; final screen matching, rights and cut-content status not established."
+    },
+    {
+      "id": "v64-weta-28",
+      "work": "Alien Earth Weta Workshop",
+      "kind": "production_reference",
+      "name": "Facehugger physical model underside",
+      "sourceIds": [
+        "weta"
+      ],
+      "url": "https://www.wetaworkshop.com/web/image/132644-f64df404/_40I8253_031023.webp",
+      "galleryLink": 28,
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "observedViews": [
+        {
+          "url": "https://www.wetaworkshop.com/web/image/132644-f64df404/_40I8253_031023.webp",
+          "angle": "physical prop ventral view",
+          "observations": "Pale fingers splayed, pink recessed underside, paired fleshy side lobes, long curved segmented tail. Opposite view useful for pivot and attachment planning.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "note": "Production photograph/art; final screen matching, rights and cut-content status not established."
+    },
+    {
+      "id": "v64-weta-29",
+      "work": "Alien Earth Weta Workshop",
+      "kind": "production_reference",
+      "name": "Xenomorph suit limb fabrication",
+      "sourceIds": [
+        "weta"
+      ],
+      "url": "https://www.wetaworkshop.com/web/image/132640-b6ba47c1/_MG_9713_190523.webp",
+      "galleryLink": 29,
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "observedViews": [
+        {
+          "url": "https://www.wetaworkshop.com/web/image/132640-b6ba47c1/_MG_9713_190523.webp",
+          "angle": "workshop photo",
+          "observations": "Monochrome photograph of elongated separately handled limb-shaped costume pieces and torso at edge. Not an alternate finished suit.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "note": "Production photograph/art; final screen matching, rights and cut-content status not established."
+    },
+    {
+      "id": "v64-weta-30",
+      "work": "Alien Earth Weta Workshop",
+      "kind": "production_reference",
+      "name": "Xenomorph sculpt components",
+      "sourceIds": [
+        "weta"
+      ],
+      "url": "https://www.wetaworkshop.com/web/image/132643-19c38617/_MG_8475_120523.webp",
+      "galleryLink": 30,
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "observedViews": [
+        {
+          "url": "https://www.wetaworkshop.com/web/image/132643-19c38617/_MG_8475_120523.webp",
+          "angle": "workshop photo",
+          "observations": "Unpainted grey contoured sculpt section with ribbed texture, sculpted elongated head form in background. Exact finished component identity uncertain.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "note": "Production photograph/art; final screen matching, rights and cut-content status not established."
+    },
+    {
+      "id": "v64-weta-31",
+      "work": "Alien Earth Weta Workshop",
+      "kind": "production_reference",
+      "name": "Xenomorph suit fitting",
+      "sourceIds": [
+        "weta"
+      ],
+      "url": "https://www.wetaworkshop.com/web/image/132645-9f157463/_40I0129_140623.webp",
+      "galleryLink": 31,
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "observedViews": [
+        {
+          "url": "https://www.wetaworkshop.com/web/image/132645-9f157463/_40I0129_140623.webp",
+          "angle": "workshop photo",
+          "observations": "Bronze-black glossy suit with seated wearer, separate elongated head held above body, dorsal structures, segmented chest and shin details.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "note": "Production photograph/art; final screen matching, rights and cut-content status not established."
+    },
+    {
+      "id": "v64-weta-32",
+      "work": "Alien Earth Weta Workshop",
+      "kind": "production_reference",
+      "name": "Xenomorph head finishing",
+      "sourceIds": [
+        "weta"
+      ],
+      "url": "https://www.wetaworkshop.com/web/image/132641-59ecc22f/_MG_8496_120523.webp",
+      "galleryLink": 32,
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "observedViews": [
+        {
+          "url": "https://www.wetaworkshop.com/web/image/132641-59ecc22f/_MG_8496_120523.webp",
+          "angle": "workshop photo",
+          "observations": "Airbrush application on textured olive-brown head component with ribbed side structures. In-progress finish, not a final palette.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "note": "Production photograph/art; final screen matching, rights and cut-content status not established."
+    },
+    {
+      "id": "v64-weta-33",
+      "work": "Alien Earth Weta Workshop",
+      "kind": "context_photo",
+      "name": "Workshop contextual photograph",
+      "sourceIds": [
+        "weta"
+      ],
+      "url": "https://www.wetaworkshop.com/web/image/132642-a2aa8faf/_N5A7521_090323.webp",
+      "galleryLink": 33,
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "observedViews": [
+        {
+          "url": "https://www.wetaworkshop.com/web/image/132642-a2aa8faf/_N5A7521_090323.webp",
+          "angle": "context photograph",
+          "observations": "Monochrome workshop portrait; large blurred sculpt sections at edges. No identifiable complete creature model; exclude as anatomy reference.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "note": "Production photograph/art; final screen matching, rights and cut-content status not established."
+    },
+    {
+      "id": "v64-weta-34",
+      "work": "Alien Earth Weta Workshop",
+      "kind": "production_reference",
+      "name": "Xenomorph torso and leg sculpt",
+      "sourceIds": [
+        "weta"
+      ],
+      "url": "https://www.wetaworkshop.com/web/image/132646-c4ef5a8a/_N5A7783_170323.webp",
+      "galleryLink": 34,
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "observedViews": [
+        {
+          "url": "https://www.wetaworkshop.com/web/image/132646-c4ef5a8a/_N5A7783_170323.webp",
+          "angle": "workshop photo",
+          "observations": "Unpainted grey body fitted to mannequin, prominent layered thoracic rib plates, separate shoulder and lower-leg sections, unfinished limbs and exposed mannequin head.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "note": "Production photograph/art; final screen matching, rights and cut-content status not established."
+    },
+    {
+      "id": "v64-weta-35",
+      "work": "Alien Earth Weta Workshop",
+      "kind": "production_reference",
+      "name": "Xenomorph tonal pass C",
+      "sourceIds": [
+        "weta"
+      ],
+      "url": "https://www.wetaworkshop.com/web/image/132230-77c90672/558_MO_Xenomorph_Suit_TonalPass_C_01_LH%2CWW.webp",
+      "galleryLink": 35,
+      "evidenceStatus": "fetch_failed",
+      "visualStatus": "pending_visual_review",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "note": "Production photograph/art; final screen matching, rights and cut-content status not established."
+    },
+    {
+      "id": "v64-weta-36",
+      "work": "Alien Earth Weta Workshop",
+      "kind": "production_reference",
+      "name": "Xenomorph frontal tonal pass",
+      "sourceIds": [
+        "weta"
+      ],
+      "url": "https://www.wetaworkshop.com/web/image/132219-b7aa718b/556_MO_Xenomorph_Suit_TonalPass_A_01_LH%2CWW.webp",
+      "galleryLink": 36,
+      "evidenceStatus": "direct_image_inspected",
+      "visualStatus": "partial_view_reviewed",
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "verifiedViews": [],
+      "observedViews": [
+        {
+          "url": "https://www.wetaworkshop.com/web/image/132219-b7aa718b/556_MO_Xenomorph_Suit_TonalPass_A_01_LH%2CWW.webp",
+          "angle": "head front close-up",
+          "observations": "Smooth glossy dark dome, exposed teeth, hanging saliva strands, raised shoulder/dorsal forms; dark lighting obscures body.",
+          "inspectedOn": "2026-11-29",
+          "productionAllowed": false
+        }
+      ],
+      "note": "Production photograph/art; final screen matching, rights and cut-content status not established."
+    }
+  ],
+  "review": {
+    "attempted": 18,
+    "inspected": 15,
+    "failed": 3,
+    "contextOnly": 1,
+    "priorRegistry": "earth-weta-v63.json",
+    "note": "All remaining link positions 19–36 opened. Six failed links across the two passes remain unresolved. No image copied."
+  }
+}

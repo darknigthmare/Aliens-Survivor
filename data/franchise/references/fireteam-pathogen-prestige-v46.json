@@ -1,0 +1,946 @@
+{
+  "sources": {
+    "notes": "https://www.aliensfireteamelite.com/en/releasenotes/"
+  },
+  "records": [
+    {
+      "id": "v46-1",
+      "work": "Fireteam Elite",
+      "pack": "Pathogen",
+      "kind": "outfit",
+      "name": "Expedition Suit Mk. 2",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-2",
+      "work": "Fireteam Elite",
+      "pack": "Pathogen",
+      "kind": "outfit",
+      "name": "Pala Lab Coat",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-3",
+      "work": "Fireteam Elite",
+      "pack": "Pathogen",
+      "kind": "weapon_color",
+      "name": "Forge",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-4",
+      "work": "Fireteam Elite",
+      "pack": "Pathogen",
+      "kind": "weapon_color",
+      "name": "Racer Drift Blue",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-5",
+      "work": "Fireteam Elite",
+      "pack": "Pathogen",
+      "kind": "weapon_color",
+      "name": "Racer Cherry Red",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-6",
+      "work": "Fireteam Elite",
+      "pack": "Pathogen",
+      "kind": "weapon_color",
+      "name": "Racer Gold Rush",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-7",
+      "work": "Fireteam Elite",
+      "pack": "Pathogen",
+      "kind": "weapon_color",
+      "name": "Racer Envy",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-8",
+      "work": "Fireteam Elite",
+      "pack": "Pathogen",
+      "kind": "weapon_color",
+      "name": "Floral Gothic",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-9",
+      "work": "Fireteam Elite",
+      "pack": "Pathogen",
+      "kind": "weapon_color",
+      "name": "Surfaced Olive",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-10",
+      "work": "Fireteam Elite",
+      "pack": "Pathogen",
+      "kind": "weapon_color",
+      "name": "Surfaced Sand",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-11",
+      "work": "Fireteam Elite",
+      "pack": "Pathogen",
+      "kind": "weapon_color",
+      "name": "Surfaced Shadow",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-12",
+      "work": "Fireteam Elite",
+      "pack": "Pathogen",
+      "kind": "decal",
+      "name": "Comic Bang",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-13",
+      "work": "Fireteam Elite",
+      "pack": "Pathogen",
+      "kind": "decal",
+      "name": "Elite Stripe",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-14",
+      "work": "Fireteam Elite",
+      "pack": "Pathogen",
+      "kind": "decal",
+      "name": "Great Wave",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-15",
+      "work": "Fireteam Elite",
+      "pack": "Pathogen",
+      "kind": "decal",
+      "name": "Friendly Fire",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-16",
+      "work": "Fireteam Elite",
+      "pack": "Pathogen",
+      "kind": "emote",
+      "name": "Dance - Robot",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-17",
+      "work": "Fireteam Elite",
+      "pack": "Pathogen",
+      "kind": "emote",
+      "name": "Fishing",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-18",
+      "work": "Fireteam Elite",
+      "pack": "Pathogen",
+      "kind": "emote",
+      "name": "Get Out",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-19",
+      "work": "Fireteam Elite",
+      "pack": "Pathogen",
+      "kind": "emote",
+      "name": "Headbang",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-20",
+      "work": "Fireteam Elite",
+      "pack": "Pathogen",
+      "kind": "head",
+      "name": "Gaiter Mask",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-21",
+      "work": "Fireteam Elite",
+      "pack": "Pathogen",
+      "kind": "head",
+      "name": "Earflap Beanie",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-22",
+      "work": "Fireteam Elite",
+      "pack": "Pathogen",
+      "kind": "head",
+      "name": "Shepherd Glasses - Clear",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-23",
+      "work": "Fireteam Elite",
+      "pack": "Pathogen",
+      "kind": "head",
+      "name": "Expedition Helmet Mk. 2",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-24",
+      "work": "Fireteam Elite",
+      "pack": "Pathogen",
+      "kind": "weapon",
+      "name": "LEM StG24 Storm Rifle",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-25",
+      "work": "Fireteam Elite",
+      "pack": "Pathogen",
+      "kind": "weapon",
+      "name": "Thunderbolt Mk.2 Autocannon",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-26",
+      "work": "Fireteam Elite",
+      "pack": "Pathogen",
+      "kind": "weapon",
+      "name": "EDS-93 Zadak Plasma Discharger",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-27",
+      "work": "Fireteam Elite",
+      "pack": "Pathogen",
+      "kind": "weapon",
+      "name": "U1A2 GL Conversion",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-28",
+      "work": "Fireteam Elite",
+      "pack": "Pathogen",
+      "kind": "mission",
+      "name": "Promise of a Flower: Scout",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-29",
+      "work": "Fireteam Elite",
+      "pack": "Pathogen",
+      "kind": "mission",
+      "name": "Promise of a Flower: Approach",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-30",
+      "work": "Fireteam Elite",
+      "pack": "Pathogen",
+      "kind": "mission",
+      "name": "Promise of a Flower: Strike",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-31",
+      "work": "Fireteam Elite",
+      "pack": "Wey-Yu Armoury",
+      "kind": "outfit",
+      "name": "Weyland-Yutani",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-32",
+      "work": "Fireteam Elite",
+      "pack": "Wey-Yu Armoury",
+      "kind": "outfit",
+      "name": "Weyland-Yutani Spec Ops",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-33",
+      "work": "Fireteam Elite",
+      "pack": "Wey-Yu Armoury",
+      "kind": "head",
+      "name": "Surface Expedition",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-34",
+      "work": "Fireteam Elite",
+      "pack": "Wey-Yu Armoury",
+      "kind": "head",
+      "name": "Weyland-Yutani Cap",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-35",
+      "work": "Fireteam Elite",
+      "pack": "Wey-Yu Armoury",
+      "kind": "head",
+      "name": "EVA Helmet",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-36",
+      "work": "Fireteam Elite",
+      "pack": "Wey-Yu Armoury",
+      "kind": "head",
+      "name": "EVA SpecOps Helmet",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-37",
+      "work": "Fireteam Elite",
+      "pack": "Wey-Yu Armoury",
+      "kind": "decal",
+      "name": "Nostromo Wings",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-38",
+      "work": "Fireteam Elite",
+      "pack": "Wey-Yu Armoury",
+      "kind": "decal",
+      "name": "There They Are",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-39",
+      "work": "Fireteam Elite",
+      "pack": "Wey-Yu Armoury",
+      "kind": "decal",
+      "name": "Wey Yu Sticker, Worn",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-40",
+      "work": "Fireteam Elite",
+      "pack": "Wey-Yu Armoury",
+      "kind": "decal",
+      "name": "Building Better Worlds",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-41",
+      "work": "Fireteam Elite",
+      "pack": "Wey-Yu Armoury",
+      "kind": "weapon_color",
+      "name": "Geode Blue",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-42",
+      "work": "Fireteam Elite",
+      "pack": "Wey-Yu Armoury",
+      "kind": "weapon_color",
+      "name": "Weyland-Yutani Operative",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-43",
+      "work": "Fireteam Elite",
+      "pack": "Wey-Yu Armoury",
+      "kind": "weapon_color",
+      "name": "Weyland-Yutani Executive",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-44",
+      "work": "Fireteam Elite",
+      "pack": "Wey-Yu Armoury",
+      "kind": "weapon_color",
+      "name": "Marble Black Gold",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-45",
+      "work": "Fireteam Elite",
+      "pack": "Wey-Yu Armoury",
+      "kind": "emote",
+      "name": "Air Guitar",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-46",
+      "work": "Fireteam Elite",
+      "pack": "Wey-Yu Armoury",
+      "kind": "emote",
+      "name": "Thumbs Up - Double",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-47",
+      "work": "Fireteam Elite",
+      "pack": "Wey-Yu Armoury",
+      "kind": "emote",
+      "name": "Metal",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-48",
+      "work": "Fireteam Elite",
+      "pack": "Wey-Yu Armoury",
+      "kind": "emote",
+      "name": "Finger Guns",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-49",
+      "work": "Fireteam Elite",
+      "pack": "Prestige",
+      "kind": "outfit",
+      "name": "Prestige Armor - Gold",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-50",
+      "work": "Fireteam Elite",
+      "pack": "Prestige",
+      "kind": "outfit",
+      "name": "Prestige Armor - Silver",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-51",
+      "work": "Fireteam Elite",
+      "pack": "Prestige",
+      "kind": "outfit",
+      "name": "Prestige Armor - Bronze",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-52",
+      "work": "Fireteam Elite",
+      "pack": "Prestige",
+      "kind": "head",
+      "name": "Enhanced Helmet - Gold",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-53",
+      "work": "Fireteam Elite",
+      "pack": "Prestige",
+      "kind": "head",
+      "name": "Enhanced Helmet - Silver",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-54",
+      "work": "Fireteam Elite",
+      "pack": "Prestige",
+      "kind": "head",
+      "name": "Enhanced Helmet - Bronze",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-55",
+      "work": "Fireteam Elite",
+      "pack": "Prestige",
+      "kind": "weapon_color",
+      "name": "Gold Matrix",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-56",
+      "work": "Fireteam Elite",
+      "pack": "Prestige",
+      "kind": "weapon_color",
+      "name": "Silver Matrix",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-57",
+      "work": "Fireteam Elite",
+      "pack": "Prestige",
+      "kind": "weapon_color",
+      "name": "Bronze Matrix",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-58",
+      "work": "Fireteam Elite",
+      "pack": "Prestige",
+      "kind": "weapon_color",
+      "name": "Gold Plated",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-59",
+      "work": "Fireteam Elite",
+      "pack": "Prestige",
+      "kind": "decal",
+      "name": "Bomb",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-60",
+      "work": "Fireteam Elite",
+      "pack": "Prestige",
+      "kind": "decal",
+      "name": "Enlisted",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-61",
+      "work": "Fireteam Elite",
+      "pack": "Prestige",
+      "kind": "decal",
+      "name": "Second Tour",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-62",
+      "work": "Fireteam Elite",
+      "pack": "Prestige",
+      "kind": "decal",
+      "name": "Officer",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-63",
+      "work": "Fireteam Elite",
+      "pack": "Prestige",
+      "kind": "decal",
+      "name": "We Endanger Species",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-64",
+      "work": "Fireteam Elite",
+      "pack": "Prestige",
+      "kind": "emote",
+      "name": "Prestigious",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-65",
+      "work": "Fireteam Elite",
+      "pack": "Winter event",
+      "kind": "limited_reward",
+      "name": "Winter Constellations",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-66",
+      "work": "Fireteam Elite",
+      "pack": "Winter event",
+      "kind": "limited_reward",
+      "name": "Deep Freeze",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-67",
+      "work": "Fireteam Elite",
+      "pack": "Winter event",
+      "kind": "limited_reward",
+      "name": "Stay Frosty",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-68",
+      "work": "Fireteam Elite",
+      "pack": "Winter event",
+      "kind": "limited_reward",
+      "name": "Xeno’s Greetings",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-69",
+      "work": "Fireteam Elite",
+      "pack": "Winter event",
+      "kind": "limited_reward",
+      "name": "Let It Snow",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-70",
+      "work": "Fireteam Elite",
+      "pack": "Winter event",
+      "kind": "limited_reward",
+      "name": "Holly Berries",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-71",
+      "work": "Fireteam Elite",
+      "pack": "Winter event",
+      "kind": "limited_reward",
+      "name": "Antarctica Traffic Control",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    },
+    {
+      "id": "v46-72",
+      "work": "Fireteam Elite",
+      "pack": "Winter event",
+      "kind": "limited_reward",
+      "name": "Icicles",
+      "sourceIds": [
+        "notes"
+      ],
+      "status": "pending_visual_review",
+      "productionAllowed": false,
+      "verifiedViews": []
+    }
+  ],
+  "review": "official release notes search excerpt inspected; no visual inspection",
+  "rights": "not_cleared",
+  "notes": "Winter rewards removed from Ruptured Cistern pool, not necessarily from player inventory. Wey-Yu class variants require individual comparison."
+}

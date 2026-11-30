@@ -1,0 +1,2427 @@
+{
+  "schema_version": 1,
+  "version": "v0.76",
+  "asOf": "2026-11-30",
+  "scope": "Targeted investigation of low-reference game castes, weapons and Kenner/NECA media-specific variants; evidence documents only.",
+  "sources": {
+    "NECA10": {
+      "url": "https://store.necaonline.com/blogs/news/shipping-this-week-aliens-series-10-freddy-s-revenge-1-4-scale-freddy-and-foam-space-jockey",
+      "type": "manufacturer_licensed_toy_series",
+      "scope": "Kenner tribute series 10 (Gorilla, Mantis, Queen Facehugger); photos of sculpture only",
+      "viewPixelsApproved": false,
+      "rights": "not_cleared",
+      "productionAllowed": false
+    },
+    "TOY10": {
+      "url": "https://www.toyark.com/2016/11/12/neca-aliens-series-10-packaging-previews-230520",
+      "type": "collector_packaging_preview",
+      "scope": "Independent packaging coverage; no film/game mesh authority",
+      "viewPixelsApproved": false,
+      "rights": "not_cleared",
+      "productionAllowed": false
+    },
+    "AVP2_CLASSES": {
+      "url": "https://www.avpgalaxy.net/games/avp2/alien-player-classes/",
+      "type": "game_specific_written_guide",
+      "scope": "Retail AVP2 multiplayer classes / Alien lifecycle gameplay",
+      "viewPixelsApproved": false,
+      "rights": "not_cleared",
+      "productionAllowed": false
+    },
+    "AVP2_JP": {
+      "url": "https://game.watch.impress.co.jp/docs/20011227/avp2.htm",
+      "type": "period_game_review",
+      "scope": "2001 Japanese game review confirms Alien lifecycle, Runner, Praetorian, Predalien; not model sheet",
+      "viewPixelsApproved": false,
+      "rights": "not_cleared",
+      "productionAllowed": false
+    },
+    "AVP2_MARINE": {
+      "url": "https://www.avpgalaxy.net/games/avp2/marine-weapons/",
+      "type": "game_specific_written_guide",
+      "scope": "2001 retail marine firearms and Primal Hunt-only deployables",
+      "viewPixelsApproved": false,
+      "rights": "not_cleared",
+      "productionAllowed": false
+    },
+    "AVP2_PRED": {
+      "url": "https://www.avpgalaxy.net/games/avp2/predator-weapons/",
+      "type": "game_specific_written_guide",
+      "scope": "2001 Predator weapons; Energy Flechette and Self-Destruct only in Primal Hunt as specified",
+      "viewPixelsApproved": false,
+      "rights": "not_cleared",
+      "productionAllowed": false
+    },
+    "AVP2_DEMO": {
+      "url": "https://www.shacknews.com/article/16609/avp2-multiplayer-demo",
+      "type": "period_demo_report",
+      "scope": "2001 MP demo contents only, not full retail roster or final inventory",
+      "viewPixelsApproved": false,
+      "rights": "not_cleared",
+      "productionAllowed": false
+    },
+    "AVP10_MARINE": {
+      "url": "https://www.avpgalaxy.net/games/aliens-vs-predator-2010/marine-weapons-equipment/",
+      "type": "game_specific_written_guide",
+      "scope": "Rebellion 2010 game marine equipment",
+      "viewPixelsApproved": false,
+      "rights": "not_cleared",
+      "productionAllowed": false
+    },
+    "AVP10_PRED": {
+      "url": "https://www.avpgalaxy.net/games/aliens-vs-predator-2010/predator-weapons-equipment/",
+      "type": "game_specific_written_guide",
+      "scope": "Rebellion 2010 game Predator equipment",
+      "viewPixelsApproved": false,
+      "rights": "not_cleared",
+      "productionAllowed": false
+    },
+    "AVP10_MANUAL": {
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/10680/manuals/AVP_G4W_MG_UK_DD.pdf?t=1763676764",
+      "type": "publisher_manual_pdf",
+      "scope": "Steam-hosted SEGA PC manual, PDF page indexes 9 and 15 visually inspected; line-art, not retail 3D multiview",
+      "viewPixelsApproved": false,
+      "rights": "not_cleared",
+      "productionAllowed": false
+    },
+    "ISOLATION_GUIDE": {
+      "url": "https://www.avpgalaxy.net/games/alien-isolation/weapons/",
+      "type": "game_specific_written_guide",
+      "scope": "2014 Sevastopol game weapons, craftables, traps and utility",
+      "viewPixelsApproved": false,
+      "rights": "not_cleared",
+      "productionAllowed": false
+    },
+    "ISOLATION_ITEMS": {
+      "url": "https://alienisolation.fandom.com/wiki/Items",
+      "type": "community_item_taxonomy",
+      "scope": "Cross-check name and category only; no approved item render",
+      "viewPixelsApproved": false,
+      "rights": "not_cleared",
+      "productionAllowed": false
+    },
+    "FTE_PATCH": {
+      "url": "https://www.aliensfireteamelite.com/en/releasenotes/",
+      "type": "developer_release_notes",
+      "scope": "Names and gameplay tuning, original 2021 Fireteam Elite / expansions; NOT 2026 sequel mesh",
+      "viewPixelsApproved": false,
+      "rights": "not_cleared",
+      "productionAllowed": false
+    },
+    "FTE_STRATEGY": {
+      "url": "https://strategywiki.org/wiki/Aliens:_Fireteam_Elite/Weapons",
+      "type": "game_specific_written_inventory",
+      "scope": "Cross-reference weapon names; fan wiki is not publisher model sheet",
+      "viewPixelsApproved": false,
+      "rights": "not_cleared",
+      "productionAllowed": false
+    }
+  },
+  "dossiers": [
+    {
+      "id": "v76-001",
+      "name": "Gorilla Alien",
+      "work": "Kenner expanded universe via NECA Series 10 (2016)",
+      "kind": "bioform",
+      "referenceIds": [
+        "NECA10",
+        "TOY10"
+      ],
+      "role": "collector_variant_not_film_caste",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "top",
+        "locomotion_keyframes"
+      ],
+      "atomicParts": [
+        "body",
+        "jaw",
+        "tail",
+        "detachable_facehugger"
+      ],
+      "flags": [
+        "FIGURINE_NOT_FILM_CANON",
+        "KENNER_ORIGINAL_VS_NECA_SCULPT_DISTINCT"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-002",
+      "name": "Mantis Alien",
+      "work": "Kenner expanded universe via NECA Series 10 (2016)",
+      "kind": "bioform",
+      "referenceIds": [
+        "NECA10",
+        "TOY10"
+      ],
+      "role": "collector_variant_translucent_green_not_film_caste",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "top",
+        "locomotion_keyframes"
+      ],
+      "atomicParts": [
+        "body",
+        "forearms",
+        "claws",
+        "tail"
+      ],
+      "flags": [
+        "FIGURINE_NOT_FILM_CANON",
+        "MATERIAL_TRANSLUCENCY_NEEDS_TEST"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-003",
+      "name": "Queen Facehugger",
+      "work": "Kenner expanded universe via NECA Series 10 (2016)",
+      "kind": "bioform",
+      "referenceIds": [
+        "NECA10",
+        "TOY10"
+      ],
+      "role": "collector_variant_not_regular_facehugger",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "top",
+        "locomotion_keyframes"
+      ],
+      "atomicParts": [
+        "body",
+        "legs_individual",
+        "tail",
+        "mouth_underside"
+      ],
+      "flags": [
+        "FIGURINE_NOT_FILM_CANON",
+        "NOT_QUEEN_ADULT"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-004",
+      "name": "Facehugger AVP2",
+      "work": "Aliens versus Predator 2 retail PC (2001)",
+      "kind": "bioform",
+      "referenceIds": [
+        "AVP2_CLASSES",
+        "AVP2_JP"
+      ],
+      "role": "playable_lifecycle_phase",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "top",
+        "locomotion_keyframes"
+      ],
+      "atomicParts": [
+        "hugger_body",
+        "eight_legs",
+        "tail",
+        "attachment_pose"
+      ],
+      "flags": [
+        "LIFECYCLE_NOT_SEPARATE_CASTE"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-005",
+      "name": "Chestburster AVP2",
+      "work": "Aliens versus Predator 2 retail PC (2001)",
+      "kind": "bioform",
+      "referenceIds": [
+        "AVP2_CLASSES",
+        "AVP2_JP"
+      ],
+      "role": "playable_lifecycle_phase",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "top",
+        "locomotion_keyframes"
+      ],
+      "atomicParts": [
+        "torso",
+        "jaw",
+        "tail",
+        "emergence_vfx"
+      ],
+      "flags": [
+        "LIFECYCLE_NOT_SEPARATE_CASTE"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-006",
+      "name": "Drone AVP2",
+      "work": "Aliens versus Predator 2 retail PC (2001)",
+      "kind": "bioform",
+      "referenceIds": [
+        "AVP2_CLASSES",
+        "AVP2_JP"
+      ],
+      "role": "playable_xenomorph_class",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "top",
+        "locomotion_keyframes"
+      ],
+      "atomicParts": [
+        "body",
+        "inner_jaw",
+        "tail",
+        "claws"
+      ],
+      "flags": [],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-007",
+      "name": "Runner AVP2",
+      "work": "Aliens versus Predator 2 retail PC (2001)",
+      "kind": "bioform",
+      "referenceIds": [
+        "AVP2_CLASSES",
+        "AVP2_JP"
+      ],
+      "role": "playable_quadrupedal_class",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "top",
+        "locomotion_keyframes"
+      ],
+      "atomicParts": [
+        "body",
+        "tail",
+        "limbs",
+        "wall_climb_pose"
+      ],
+      "flags": [
+        "DO_NOT_REUSE_ALIEN3_FILM_MODEL"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-008",
+      "name": "Predalien AVP2",
+      "work": "Aliens versus Predator 2 retail PC (2001)",
+      "kind": "bioform",
+      "referenceIds": [
+        "AVP2_CLASSES",
+        "AVP2_JP"
+      ],
+      "role": "playable_hybrid_class",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "top",
+        "locomotion_keyframes"
+      ],
+      "atomicParts": [
+        "body",
+        "mandibles",
+        "inner_jaw",
+        "tail"
+      ],
+      "flags": [
+        "DO_NOT_REUSE_AVPR_FILM_MODEL"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-009",
+      "name": "Praetorian AVP2",
+      "work": "Aliens versus Predator 2 retail PC (2001)",
+      "kind": "bioform",
+      "referenceIds": [
+        "AVP2_CLASSES",
+        "AVP2_JP"
+      ],
+      "role": "playable_large_guard_class",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "top",
+        "locomotion_keyframes"
+      ],
+      "atomicParts": [
+        "body",
+        "head_crest",
+        "tail",
+        "claws"
+      ],
+      "flags": [
+        "DO_NOT_REUSE_FTE_OR_DARK_DESCENT_MODEL"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-010",
+      "name": "M-4A4 Pistol",
+      "work": "Aliens versus Predator 2 retail PC (2001)",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP2_MARINE"
+      ],
+      "role": "marine_handgun",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "receiver",
+        "magazine",
+        "muzzle",
+        "muzzle_flash",
+        "dual_wield_primal_hunt"
+      ],
+      "flags": [
+        "DUAL_WIELD_PRIMAL_HUNT_ONLY"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-011",
+      "name": "M-37A2 Shotgun",
+      "work": "Aliens versus Predator 2 retail PC (2001)",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP2_MARINE"
+      ],
+      "role": "marine_close_quarters",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "receiver",
+        "pump",
+        "shell",
+        "shell_ejection",
+        "flash"
+      ],
+      "flags": [
+        "SHELL_AND_SLUG_AMMO_DISTINCT"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-012",
+      "name": "M-41A Pulse Rifle (AVP2)",
+      "work": "Aliens versus Predator 2 retail PC (2001)",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP2_MARINE"
+      ],
+      "role": "marine_assault",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "gun",
+        "magazine",
+        "grenade_launcher",
+        "bullet",
+        "grenade",
+        "explosion"
+      ],
+      "flags": [
+        "NOT_FILM_1986_MODEL"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-013",
+      "name": "M-240A1 Flamethrower",
+      "work": "Aliens versus Predator 2 retail PC (2001)",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP2_MARINE"
+      ],
+      "role": "marine_fire",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "weapon",
+        "fuel_jet",
+        "flame_stream",
+        "fire_hit_vfx"
+      ],
+      "flags": [
+        "NOT_M240_FILM_PROP"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-014",
+      "name": "M-56 Smartgun (AVP2)",
+      "work": "Aliens versus Predator 2 retail PC (2001)",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP2_MARINE"
+      ],
+      "role": "marine_support",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "smartgun",
+        "harness",
+        "barrel_flash",
+        "projectile"
+      ],
+      "flags": [
+        "NOT_FILM_1986_HARNESS"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-015",
+      "name": "WY-102 Sniper Rifle",
+      "work": "Aliens versus Predator 2 retail PC (2001)",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP2_MARINE"
+      ],
+      "role": "marine_long_range",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "rifle",
+        "scope",
+        "round",
+        "flash"
+      ],
+      "flags": [],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-016",
+      "name": "M-92 Grenade Launcher",
+      "work": "Aliens versus Predator 2 retail PC (2001)",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP2_MARINE"
+      ],
+      "role": "marine_explosive",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "launcher",
+        "timed_grenade",
+        "proximity_grenade",
+        "smart_grenade",
+        "emp_grenade",
+        "four_fx"
+      ],
+      "flags": [
+        "FOUR_AMMO_TYPES_NOT_ONE_SPRITE"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-017",
+      "name": "M-90 Minigun",
+      "work": "Aliens versus Predator 2 retail PC (2001)",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP2_MARINE"
+      ],
+      "role": "marine_rotary",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "body",
+        "rotating_barrels",
+        "spinup",
+        "flash",
+        "projectile"
+      ],
+      "flags": [],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-018",
+      "name": "M-6B Rocket Launcher",
+      "work": "Aliens versus Predator 2 retail PC (2001)",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP2_MARINE"
+      ],
+      "role": "marine_launcher",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "tube",
+        "rocket",
+        "backblast",
+        "explosion"
+      ],
+      "flags": [],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-019",
+      "name": "Sentry Gun (Primal Hunt)",
+      "work": "AVP2 Primal Hunt expansion (2002), not 2001 base",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP2_MARINE"
+      ],
+      "role": "expansion_only_deployable",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "turret_body",
+        "pivot",
+        "gun",
+        "muzzle_flash"
+      ],
+      "flags": [
+        "NOT_BASE_RETAIL"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-020",
+      "name": "Turret Gun (Primal Hunt)",
+      "work": "AVP2 Primal Hunt expansion (2002), not 2001 base",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP2_MARINE"
+      ],
+      "role": "expansion_only_deployable",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "mount",
+        "turret",
+        "barrels",
+        "flash"
+      ],
+      "flags": [
+        "NOT_BASE_RETAIL"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-021",
+      "name": "Wristblades AVP2",
+      "work": "Aliens versus Predator 2 PC (2001)",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP2_PRED"
+      ],
+      "role": "predator_melee",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "gauntlet",
+        "retractable_blades",
+        "strike_frames",
+        "hit_vfx"
+      ],
+      "flags": [],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-022",
+      "name": "Combstick AVP2",
+      "work": "Aliens versus Predator 2 PC (2001)",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP2_PRED"
+      ],
+      "role": "predator_melee",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "staff",
+        "extended_blades",
+        "hit_vfx"
+      ],
+      "flags": [],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-023",
+      "name": "Speargun AVP2",
+      "work": "Aliens versus Predator 2 PC (2001)",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP2_PRED"
+      ],
+      "role": "predator_projectile",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "speargun",
+        "single_spear",
+        "triple_spear",
+        "recoverable_projectile"
+      ],
+      "flags": [
+        "NOT_MARINE_WEAPON"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-024",
+      "name": "Netgun AVP2",
+      "work": "Aliens versus Predator 2 PC (2001)",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP2_PRED"
+      ],
+      "role": "predator_disabler",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "gun",
+        "flying_net",
+        "captured_net_state",
+        "release_animation"
+      ],
+      "flags": [
+        "NOT_MARINE_WEAPON"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-025",
+      "name": "Plasma Pistol AVP2",
+      "work": "Aliens versus Predator 2 PC (2001)",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP2_PRED"
+      ],
+      "role": "predator_energy_weapon",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "pistol",
+        "single_plasma_bolt",
+        "triple_blast",
+        "impact_fx"
+      ],
+      "flags": [
+        "NOT_MARINE_WEAPON"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-026",
+      "name": "Shoulder Cannon AVP2",
+      "work": "Aliens versus Predator 2 PC (2001)",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP2_PRED"
+      ],
+      "role": "predator_energy_weapon",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "caster",
+        "shoulder_mount",
+        "aiming_laser",
+        "quick_bolt",
+        "charged_bolt"
+      ],
+      "flags": [],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-027",
+      "name": "Smart Disc AVP2",
+      "work": "Aliens versus Predator 2 PC (2001)",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP2_PRED"
+      ],
+      "role": "predator_returning_weapon",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "disc",
+        "disc_in_flight",
+        "impact",
+        "recall_curve"
+      ],
+      "flags": [
+        "AUTO_TRACKING_GAME_SPECIFIC"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-028",
+      "name": "Remote Bomb AVP2",
+      "work": "Aliens versus Predator 2 PC (2001)",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP2_PRED"
+      ],
+      "role": "predator_remote_explosive",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "bomb",
+        "arming_state",
+        "detonator_fx",
+        "explosion"
+      ],
+      "flags": [],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-029",
+      "name": "Energy Flechette",
+      "work": "AVP2 Primal Hunt expansion (2002)",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP2_PRED"
+      ],
+      "role": "expansion_only_wrist_weapon",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "wrist_mount",
+        "repeated_beams",
+        "muzzle_fx",
+        "impact_fx"
+      ],
+      "flags": [
+        "PRIMAL_HUNT_ONLY"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-030",
+      "name": "Self Destruct",
+      "work": "AVP2 Primal Hunt expansion (2002)",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP2_PRED"
+      ],
+      "role": "expansion_mp_only_ability",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "wrist_bracer",
+        "countdown",
+        "explosion",
+        "after_fx"
+      ],
+      "flags": [
+        "MULTIPLAYER_PRIMAL_HUNT_ONLY",
+        "NOT_REGULAR_WEAPON"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-031",
+      "name": "VP78 Pistol",
+      "work": "Aliens vs Predator (Rebellion 2010) PC",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP10_MANUAL",
+        "AVP10_MARINE"
+      ],
+      "role": "marine_sidearm",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "pistol",
+        "slide",
+        "cartridge",
+        "muzzle_flash"
+      ],
+      "flags": [
+        "MANUAL_PAGE_INDEX_9"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-032",
+      "name": "ZX-76 Shotgun",
+      "work": "Aliens vs Predator (Rebellion 2010) PC",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP10_MANUAL",
+        "AVP10_MARINE"
+      ],
+      "role": "marine_cqw",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "double_barrel_weapon",
+        "flash",
+        "shells"
+      ],
+      "flags": [
+        "MANUAL_PAGE_INDEX_9"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-033",
+      "name": "M41A/2 Pulse Rifle",
+      "work": "Aliens vs Predator (Rebellion 2010) PC",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP10_MANUAL",
+        "AVP10_MARINE"
+      ],
+      "role": "marine_pulse",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "weapon",
+        "underslung_launcher",
+        "magazine",
+        "bullet",
+        "grenade"
+      ],
+      "flags": [
+        "MANUAL_PAGE_INDEX_9",
+        "NOT_M41A_1986"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-034",
+      "name": "M59/B Smartgun",
+      "work": "Aliens vs Predator (Rebellion 2010) PC",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP10_MANUAL",
+        "AVP10_MARINE"
+      ],
+      "role": "marine_heavy",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "weapon",
+        "gyroscopic_harness",
+        "targeting_vfx",
+        "flash"
+      ],
+      "flags": [
+        "MANUAL_PAGE_INDEX_9",
+        "NOT_M56_1986"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-035",
+      "name": "M260B Flamethrower",
+      "work": "Aliens vs Predator (Rebellion 2010) PC",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP10_MANUAL",
+        "AVP10_MARINE"
+      ],
+      "role": "marine_incinerator",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "weapon",
+        "fuel_spray",
+        "ignition",
+        "wall_of_flame"
+      ],
+      "flags": [
+        "MANUAL_PAGE_INDEX_9",
+        "SECONDARY_FIRE_FUEL_IGNITION"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-036",
+      "name": "M42C Scoped Rifle",
+      "work": "Aliens vs Predator (Rebellion 2010) PC",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP10_MANUAL",
+        "AVP10_MARINE"
+      ],
+      "role": "marine_precision",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "weapon",
+        "optic",
+        "barrel_flash",
+        "projectile"
+      ],
+      "flags": [
+        "MANUAL_PAGE_INDEX_9"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-037",
+      "name": "Wristblades AVP2010",
+      "work": "Aliens vs Predator (Rebellion 2010) PC",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP10_MANUAL",
+        "AVP10_PRED"
+      ],
+      "role": "predator_melee",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "gauntlet",
+        "blades",
+        "light_attack",
+        "heavy_attack"
+      ],
+      "flags": [
+        "MANUAL_PAGE_INDEX_15"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-038",
+      "name": "Plasma Caster AVP2010",
+      "work": "Aliens vs Predator (Rebellion 2010) PC",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP10_MANUAL",
+        "AVP10_PRED"
+      ],
+      "role": "predator_ranged",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "shoulder_mount",
+        "caster",
+        "charge_fx",
+        "plasma_bolt"
+      ],
+      "flags": [
+        "MANUAL_PAGE_INDEX_15"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-039",
+      "name": "Combi Stick AVP2010",
+      "work": "Aliens vs Predator (Rebellion 2010) PC",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP10_MANUAL",
+        "AVP10_PRED"
+      ],
+      "role": "predator_throwable",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "collapsed_stick",
+        "extended_stick",
+        "flight",
+        "impact"
+      ],
+      "flags": [
+        "MANUAL_PAGE_INDEX_15"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-040",
+      "name": "Proximity Mines AVP2010",
+      "work": "Aliens vs Predator (Rebellion 2010) PC",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP10_MANUAL",
+        "AVP10_PRED"
+      ],
+      "role": "predator_trap",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "deployable_mine",
+        "arming_fx",
+        "explosion"
+      ],
+      "flags": [
+        "MANUAL_PAGE_INDEX_15"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-041",
+      "name": "Smart Disc AVP2010",
+      "work": "Aliens vs Predator (Rebellion 2010) PC",
+      "kind": "weapon",
+      "referenceIds": [
+        "AVP10_MANUAL",
+        "AVP10_PRED"
+      ],
+      "role": "predator_guided_throwable",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "disc",
+        "flight",
+        "guided_motion",
+        "return_fx"
+      ],
+      "flags": [
+        "MANUAL_PAGE_INDEX_15",
+        "NOT_AVP2_AUTOLOCK_DISC"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-042",
+      "name": "Flamethrower (Sevastopol)",
+      "work": "Alien: Isolation (2014) Sevastopol retail",
+      "kind": "weapon",
+      "referenceIds": [
+        "ISOLATION_GUIDE",
+        "ISOLATION_ITEMS"
+      ],
+      "role": "alien_deterrent",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "weapon",
+        "fuel_canister",
+        "flame_arc",
+        "vent_retreat_fx"
+      ],
+      "flags": [
+        "DETERS_NOT_KILLS_XENOMORPH"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-043",
+      "name": "Bolt Gun (Sevastopol)",
+      "work": "Alien: Isolation (2014) Sevastopol retail",
+      "kind": "weapon",
+      "referenceIds": [
+        "ISOLATION_GUIDE",
+        "ISOLATION_ITEMS"
+      ],
+      "role": "industrial_anti_synthetic",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "weapon",
+        "charged_bolt",
+        "muzzle_flash",
+        "bolt_impact"
+      ],
+      "flags": [
+        "CHARGE_MECHANIC"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-044",
+      "name": "Pipe Bomb",
+      "work": "Alien: Isolation (2014) Sevastopol retail",
+      "kind": "weapon",
+      "referenceIds": [
+        "ISOLATION_GUIDE",
+        "ISOLATION_ITEMS"
+      ],
+      "role": "craftable_explosive",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "device",
+        "thrown_device",
+        "proximity_state",
+        "explosion"
+      ],
+      "flags": [
+        "THROWABLE_AND_PROXIMITY_VARIANTS"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-045",
+      "name": "Molotov",
+      "work": "Alien: Isolation (2014) Sevastopol retail",
+      "kind": "weapon",
+      "referenceIds": [
+        "ISOLATION_GUIDE",
+        "ISOLATION_ITEMS"
+      ],
+      "role": "craftable_incendiary",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "bottle",
+        "lit_fuse",
+        "throw_arc",
+        "fire_patch"
+      ],
+      "flags": [
+        "THROWABLE_AND_PROXIMITY_VARIANTS"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-046",
+      "name": "EMP Mine",
+      "work": "Alien: Isolation (2014) Sevastopol retail",
+      "kind": "weapon",
+      "referenceIds": [
+        "ISOLATION_GUIDE",
+        "ISOLATION_ITEMS"
+      ],
+      "role": "craftable_synthetic_disabler",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "mine",
+        "throw_arc",
+        "armed_state",
+        "emp_field"
+      ],
+      "flags": [
+        "INDUSTRIAL_SYNTHETIC_RESISTANCE"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-047",
+      "name": "Flashbang",
+      "work": "Alien: Isolation (2014) Sevastopol retail",
+      "kind": "weapon",
+      "referenceIds": [
+        "ISOLATION_GUIDE",
+        "ISOLATION_ITEMS"
+      ],
+      "role": "craftable_distraction",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "device",
+        "throw_arc",
+        "flash_fx",
+        "noise_fx"
+      ],
+      "flags": [
+        "CRAFTABLE_NOT_INDEPENDENT_FIREARM"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-048",
+      "name": "Noisemaker",
+      "work": "Alien: Isolation (2014) Sevastopol retail",
+      "kind": "weapon",
+      "referenceIds": [
+        "ISOLATION_GUIDE",
+        "ISOLATION_ITEMS"
+      ],
+      "role": "craftable_distraction",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "device",
+        "thrown_pose",
+        "activation_led",
+        "sound_radius_fx"
+      ],
+      "flags": [
+        "NO_DIRECT_DAMAGE"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-049",
+      "name": "Smoke Bomb",
+      "work": "Alien: Isolation (2014) Sevastopol retail",
+      "kind": "weapon",
+      "referenceIds": [
+        "ISOLATION_GUIDE",
+        "ISOLATION_ITEMS"
+      ],
+      "role": "craftable_vision_obscurer",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "device",
+        "throw_arc",
+        "smoke_volume"
+      ],
+      "flags": [
+        "NO_DIRECT_DAMAGE"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-050",
+      "name": "L36 Halberd",
+      "work": "Aliens: Fireteam Elite (2021) and 2022 Pathogen patch, NOT 2026 sequel",
+      "kind": "weapon",
+      "referenceIds": [
+        "FTE_PATCH",
+        "FTE_STRATEGY"
+      ],
+      "role": "rifle",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "weapon",
+        "magazine",
+        "flash",
+        "projectile"
+      ],
+      "flags": [
+        "PATCH_NOT_MODEL_SHEET",
+        "SEQUEL_ASSET_NOT_AUTOMATICALLY_SAME"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-051",
+      "name": "Kramer Assault Rifle",
+      "work": "Aliens: Fireteam Elite (2021) and 2022 Pathogen patch, NOT 2026 sequel",
+      "kind": "weapon",
+      "referenceIds": [
+        "FTE_PATCH",
+        "FTE_STRATEGY"
+      ],
+      "role": "assault",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "weapon",
+        "magazine",
+        "flash",
+        "projectile"
+      ],
+      "flags": [
+        "PATCH_NOT_MODEL_SHEET",
+        "SEQUEL_ASSET_NOT_AUTOMATICALLY_SAME"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-052",
+      "name": "M42A2 Scout Rifle",
+      "work": "Aliens: Fireteam Elite (2021) and 2022 Pathogen patch, NOT 2026 sequel",
+      "kind": "weapon",
+      "referenceIds": [
+        "FTE_PATCH",
+        "FTE_STRATEGY"
+      ],
+      "role": "precision",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "weapon",
+        "optic",
+        "flash",
+        "bullet"
+      ],
+      "flags": [
+        "PATCH_NOT_MODEL_SHEET",
+        "SEQUEL_ASSET_NOT_AUTOMATICALLY_SAME"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-053",
+      "name": "M42A3 Sniper Rifle",
+      "work": "Aliens: Fireteam Elite (2021) and 2022 Pathogen patch, NOT 2026 sequel",
+      "kind": "weapon",
+      "referenceIds": [
+        "FTE_PATCH",
+        "FTE_STRATEGY"
+      ],
+      "role": "precision",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "weapon",
+        "optic",
+        "flash",
+        "bullet"
+      ],
+      "flags": [
+        "PATCH_NOT_MODEL_SHEET",
+        "SEQUEL_ASSET_NOT_AUTOMATICALLY_SAME"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-054",
+      "name": "X46 Ballista Flechette Rifle",
+      "work": "Aliens: Fireteam Elite (2021) and 2022 Pathogen patch, NOT 2026 sequel",
+      "kind": "weapon",
+      "referenceIds": [
+        "FTE_PATCH",
+        "FTE_STRATEGY"
+      ],
+      "role": "flechette",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "weapon",
+        "flechette_projectile",
+        "impact"
+      ],
+      "flags": [
+        "PATCH_NOT_MODEL_SHEET",
+        "SEQUEL_ASSET_NOT_AUTOMATICALLY_SAME"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-055",
+      "name": "X43 Barrage Flechette SMG",
+      "work": "Aliens: Fireteam Elite (2021) and 2022 Pathogen patch, NOT 2026 sequel",
+      "kind": "weapon",
+      "referenceIds": [
+        "FTE_PATCH",
+        "FTE_STRATEGY"
+      ],
+      "role": "flechette",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "weapon",
+        "flechette_burst",
+        "impact"
+      ],
+      "flags": [
+        "PATCH_NOT_MODEL_SHEET",
+        "SEQUEL_ASSET_NOT_AUTOMATICALLY_SAME"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-056",
+      "name": "DT-57 Medved",
+      "work": "Aliens: Fireteam Elite (2021) and 2022 Pathogen patch, NOT 2026 sequel",
+      "kind": "weapon",
+      "referenceIds": [
+        "FTE_PATCH",
+        "FTE_STRATEGY"
+      ],
+      "role": "cqw",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "weapon",
+        "shells",
+        "muzzle_flash"
+      ],
+      "flags": [
+        "PATCH_NOT_MODEL_SHEET",
+        "SEQUEL_ASSET_NOT_AUTOMATICALLY_SAME"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-057",
+      "name": "Heirloom Standoff",
+      "work": "Aliens: Fireteam Elite (2021) and 2022 Pathogen patch, NOT 2026 sequel",
+      "kind": "weapon",
+      "referenceIds": [
+        "FTE_PATCH",
+        "FTE_STRATEGY"
+      ],
+      "role": "cqw",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "weapon",
+        "shell",
+        "reload_pose",
+        "flash"
+      ],
+      "flags": [
+        "PATCH_NOT_MODEL_SHEET",
+        "SEQUEL_ASSET_NOT_AUTOMATICALLY_SAME"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-058",
+      "name": "Kramer .50 Magnum",
+      "work": "Aliens: Fireteam Elite (2021) and 2022 Pathogen patch, NOT 2026 sequel",
+      "kind": "weapon",
+      "referenceIds": [
+        "FTE_PATCH",
+        "FTE_STRATEGY"
+      ],
+      "role": "pistol",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "weapon",
+        "cylinder_or_magazine_verify",
+        "flash"
+      ],
+      "flags": [
+        "PATCH_NOT_MODEL_SHEET",
+        "SEQUEL_ASSET_NOT_AUTOMATICALLY_SAME"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-059",
+      "name": "Twinhammer",
+      "work": "Aliens: Fireteam Elite (2021) and 2022 Pathogen patch, NOT 2026 sequel",
+      "kind": "weapon",
+      "referenceIds": [
+        "FTE_PATCH",
+        "FTE_STRATEGY"
+      ],
+      "role": "pistol",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "weapon",
+        "barrel_muzzle",
+        "dual_shot_vfx"
+      ],
+      "flags": [
+        "PATCH_NOT_MODEL_SHEET",
+        "SEQUEL_ASSET_NOT_AUTOMATICALLY_SAME"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-060",
+      "name": "L56A3 Smartgun",
+      "work": "Aliens: Fireteam Elite (2021) and 2022 Pathogen patch, NOT 2026 sequel",
+      "kind": "weapon",
+      "referenceIds": [
+        "FTE_PATCH",
+        "FTE_STRATEGY"
+      ],
+      "role": "heavy",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "weapon",
+        "targeting_vfx",
+        "harness_if_confirmed",
+        "flash"
+      ],
+      "flags": [
+        "PATCH_NOT_MODEL_SHEET",
+        "SEQUEL_ASSET_NOT_AUTOMATICALLY_SAME"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-061",
+      "name": "M12A1 Rocket Launcher",
+      "work": "Aliens: Fireteam Elite (2021) and 2022 Pathogen patch, NOT 2026 sequel",
+      "kind": "weapon",
+      "referenceIds": [
+        "FTE_PATCH",
+        "FTE_STRATEGY"
+      ],
+      "role": "launcher",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "weapon",
+        "rocket",
+        "backblast",
+        "explosion"
+      ],
+      "flags": [
+        "PATCH_NOT_MODEL_SHEET",
+        "SEQUEL_ASSET_NOT_AUTOMATICALLY_SAME"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-062",
+      "name": "M95 Grenade Launcher",
+      "work": "Aliens: Fireteam Elite (2021) and 2022 Pathogen patch, NOT 2026 sequel",
+      "kind": "weapon",
+      "referenceIds": [
+        "FTE_PATCH",
+        "FTE_STRATEGY"
+      ],
+      "role": "launcher",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "launcher",
+        "grenade",
+        "bounce",
+        "detonation"
+      ],
+      "flags": [
+        "PATCH_NOT_MODEL_SHEET",
+        "SEQUEL_ASSET_NOT_AUTOMATICALLY_SAME"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-063",
+      "name": "Type 21 Tactical Shotgun",
+      "work": "Aliens: Fireteam Elite (2021) and 2022 Pathogen patch, NOT 2026 sequel",
+      "kind": "weapon",
+      "referenceIds": [
+        "FTE_PATCH",
+        "FTE_STRATEGY"
+      ],
+      "role": "cqw",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "weapon",
+        "shell",
+        "muzzle_flash"
+      ],
+      "flags": [
+        "PATCH_NOT_MODEL_SHEET",
+        "SEQUEL_ASSET_NOT_AUTOMATICALLY_SAME"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-064",
+      "name": "PPZ-49 Vol",
+      "work": "Aliens: Fireteam Elite (2021) and 2022 Pathogen patch, NOT 2026 sequel",
+      "kind": "weapon",
+      "referenceIds": [
+        "FTE_PATCH",
+        "FTE_STRATEGY"
+      ],
+      "role": "smg",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "weapon",
+        "magazine",
+        "flash"
+      ],
+      "flags": [
+        "PATCH_NOT_MODEL_SHEET",
+        "SEQUEL_ASSET_NOT_AUTOMATICALLY_SAME"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    },
+    {
+      "id": "v76-065",
+      "name": "Microburst",
+      "work": "Aliens: Fireteam Elite (2021) and 2022 Pathogen patch, NOT 2026 sequel",
+      "kind": "weapon",
+      "referenceIds": [
+        "FTE_PATCH",
+        "FTE_STRATEGY"
+      ],
+      "role": "heavy",
+      "requiredViews": [
+        "left",
+        "right",
+        "rear",
+        "top",
+        "carried_pose",
+        "firing_pose"
+      ],
+      "atomicParts": [
+        "weapon",
+        "projectile",
+        "splash_fx"
+      ],
+      "flags": [
+        "PATCH_NOT_MODEL_SHEET",
+        "SEQUEL_ASSET_NOT_AUTOMATICALLY_SAME"
+      ],
+      "referenceConfidence": "named_specific_work_documentary_only",
+      "pixelVisualCompared": false,
+      "viewsApproved": [],
+      "spriteApproved": false,
+      "productionReady": false,
+      "rights": "not_cleared",
+      "redistributionAuthorized": false
+    }
+  ],
+  "qualityGate": {
+    "spriteApproved": 0,
+    "visuallyCertifiedAngles": 0,
+    "rightsCleared": 0,
+    "manualPdfPagesVisuallyInspected": [
+      9,
+      15
+    ],
+    "manualPdfPageIndexesZeroBased": true,
+    "noMediaCopied": true,
+    "sourcePages": 14,
+    "recordCount": 65,
+    "continuityRule": "Retain game/platform/edition and collectible rendition. Do not merge franchise names into identical meshes or canonical biological castes."
+  },
+  "openQuestions": [
+    {
+      "topic": "Kenner vs NECA Gorilla/Mantis/Queen Facehugger",
+      "action": "Photograph or obtain authorized front/rear/profile/underside views, verify 1990s sculpt versus NECA remake and comic pack-in; keep source continuity as toys",
+      "severity": "P1"
+    },
+    {
+      "topic": "AVP2 retail versus 2001 multiplayer demo",
+      "action": "Never apply 2001 demo loadout/classes/animations to complete release without direct retail evidence",
+      "severity": "P0"
+    },
+    {
+      "topic": "AVP2 Primal Hunt equipment",
+      "action": "Keep Energy Flechette, Self Destruct and sentry/turret expansion-only when building playable content",
+      "severity": "P0"
+    },
+    {
+      "topic": "AVP2010 manual versus actual retail mesh",
+      "action": "Compare Steam-hosted PC manual pages 9 and 15 with retail PC gameplay at front/profile/back; printed grayscale weapon illustrations are not approved turnarounds",
+      "severity": "P1"
+    },
+    {
+      "topic": "FTE1 vs Fireteam Elite 2",
+      "action": "Release-note references and shared names do not prove identical 2021 and 2026 meshes",
+      "severity": "P0"
+    },
+    {
+      "topic": "Sevastopol crafting",
+      "action": "Create individual thrown, placed, armed, projectile and explosion assets; never categorize Noisemaker/Smoke Bomb as damaging guns",
+      "severity": "P1"
+    }
+  ]
+}

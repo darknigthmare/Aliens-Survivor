@@ -1,0 +1,5349 @@
+{
+  "schema_version": 1,
+  "version": "v0.72",
+  "asOf": "2026-11-30",
+  "scope": "New high-priority under-referenced PSP, J2ME/BREW, GB and PC Alien/AVP asset evidence. References are item-specific document/caption leads, not 1:1 certifications.",
+  "sources": {
+    "pspEnemies": {
+      "url": "https://www.avpgalaxy.net/games/avp-requiem/enemies/",
+      "type": "game_desc",
+      "assetPixelsInspected": false,
+      "authority": "specific_documentary",
+      "rights": "not_cleared"
+    },
+    "pspWeapons": {
+      "url": "https://www.avpgalaxy.net/games/avp-requiem/predator-weapons-equipment/",
+      "type": "game_desc",
+      "assetPixelsInspected": false,
+      "authority": "specific_documentary",
+      "rights": "not_cleared"
+    },
+    "pspGame": {
+      "url": "https://www.avpgalaxy.net/games/avp-requiem/",
+      "type": "game_desc",
+      "assetPixelsInspected": false,
+      "authority": "caption_or_context",
+      "rights": "not_cleared"
+    },
+    "pspChapters": {
+      "url": "https://www.youtube.com/watch?v=rkQhiTiLQuI",
+      "type": "video_chapters",
+      "assetPixelsInspected": false,
+      "authority": "caption_or_context",
+      "rights": "not_cleared"
+    },
+    "pspChaptersAlt": {
+      "url": "https://www.youtube.com/watch?v=5po3lZoIX3M",
+      "type": "video_chapters",
+      "assetPixelsInspected": false,
+      "authority": "caption_or_context",
+      "rights": "not_cleared"
+    },
+    "pspPreview": {
+      "url": "https://www.pocketgamer.com/aliens-vs-predator-requiem/aliens-vs-predator-psp-screenshots-and-details-tracked-down/",
+      "type": "press_prerelease",
+      "assetPixelsInspected": false,
+      "authority": "caption_or_context",
+      "rights": "not_cleared"
+    },
+    "pspScreen": {
+      "url": "https://thegamehoard.com/2021/08/08/aliens-vs-predator-requiem-psp/",
+      "type": "review_screens",
+      "assetPixelsInspected": false,
+      "authority": "caption_or_context",
+      "rights": "not_cleared"
+    },
+    "mobileRequiem": {
+      "url": "https://www.mobygames.com/game/53286/avp-requiem/",
+      "type": "game_desc",
+      "assetPixelsInspected": false,
+      "authority": "specific_documentary",
+      "rights": "not_cleared"
+    },
+    "mobileHerboek": {
+      "url": "https://www.avpgalaxy.net/website/interviews/greg-herboek-2/",
+      "type": "game_desc",
+      "assetPixelsInspected": false,
+      "authority": "specific_documentary",
+      "rights": "not_cleared"
+    },
+    "mobilePress": {
+      "url": "https://www.avpgalaxy.net/2007/12/20/avp-requiem-mobile-game/",
+      "type": "game_desc",
+      "assetPixelsInspected": false,
+      "authority": "caption_or_context",
+      "rights": "not_cleared"
+    },
+    "mobileShotMarine": {
+      "url": "https://www.mobygames.com/game/53286/avp-requiem/screenshots/j2me/529460/",
+      "type": "screenshot_subject",
+      "assetPixelsInspected": false,
+      "authority": "caption_or_context",
+      "rights": "not_cleared"
+    },
+    "mobileShotPred": {
+      "url": "https://www.mobygames.com/game/53286/avp-requiem/screenshots/j2me/529464/",
+      "type": "screenshot_subject",
+      "assetPixelsInspected": false,
+      "authority": "caption_or_context",
+      "rights": "not_cleared"
+    },
+    "mobileShotAvP": {
+      "url": "https://www.mobygames.com/game/53286/avp-requiem/screenshots/j2me/529463/",
+      "type": "screenshot_subject",
+      "assetPixelsInspected": false,
+      "authority": "caption_or_context",
+      "rights": "not_cleared"
+    },
+    "mobileGameEmu": {
+      "url": "https://j2me.one/game/alien-vs-predator-requiem",
+      "type": "emulator_listing",
+      "assetPixelsInspected": false,
+      "authority": "caption_or_context",
+      "rights": "not_cleared"
+    },
+    "superscape2d": {
+      "url": "https://www.mobygames.com/game/183031/avp-alien-vs-predator/",
+      "type": "game_desc",
+      "assetPixelsInspected": false,
+      "authority": "caption_or_context",
+      "rights": "not_cleared"
+    },
+    "m2dScreens": {
+      "url": "https://www.mobygames.com/game/183031/avp-alien-vs-predator/screenshots/j2me/",
+      "type": "screenshot_album",
+      "assetPixelsInspected": false,
+      "authority": "caption_or_context",
+      "rights": "not_cleared"
+    },
+    "m2dRace": {
+      "url": "https://www.mobygames.com/game/183031/avp-alien-vs-predator/screenshots/j2me/1110824/",
+      "type": "screenshot_subject",
+      "assetPixelsInspected": false,
+      "authority": "caption_or_context",
+      "rights": "not_cleared"
+    },
+    "m2dLevel": {
+      "url": "https://www.mobygames.com/game/183031/avp-alien-vs-predator/screenshots/j2me/1110825/",
+      "type": "screenshot_subject",
+      "assetPixelsInspected": false,
+      "authority": "caption_or_context",
+      "rights": "not_cleared"
+    },
+    "m2dStart": {
+      "url": "https://www.mobygames.com/game/183031/avp-alien-vs-predator/screenshots/j2me/1110827/",
+      "type": "screenshot_subject",
+      "assetPixelsInspected": false,
+      "authority": "caption_or_context",
+      "rights": "not_cleared"
+    },
+    "wicked": {
+      "url": "https://www.mobygames.com/game/183076/avp-alien-vs-predator/",
+      "type": "game_desc",
+      "assetPixelsInspected": false,
+      "authority": "caption_or_context",
+      "rights": "not_cleared"
+    },
+    "wickedShots": {
+      "url": "https://www.mobygames.com/game/183076/avp-alien-vs-predator/screenshots/",
+      "type": "screenshot_album",
+      "assetPixelsInspected": false,
+      "authority": "caption_or_context",
+      "rights": "not_cleared"
+    },
+    "wickedFight": {
+      "url": "https://www.mobygames.com/game/183076/avp-alien-vs-predator/screenshots/j2me/1110822/",
+      "type": "screenshot_subject",
+      "assetPixelsInspected": false,
+      "authority": "caption_or_context",
+      "rights": "not_cleared"
+    },
+    "wickedRound": {
+      "url": "https://www.mobygames.com/game/183076/avp-alien-vs-predator/screenshots/j2me/1110818/",
+      "type": "screenshot_subject",
+      "assetPixelsInspected": false,
+      "authority": "caption_or_context",
+      "rights": "not_cleared"
+    },
+    "wickedReleases": {
+      "url": "https://www.mobygames.com/game/183076/avp-alien-vs-predator/releases/j2me/",
+      "type": "game_desc",
+      "assetPixelsInspected": false,
+      "authority": "caption_or_context",
+      "rights": "not_cleared"
+    },
+    "brewArchive": {
+      "url": "https://wakkatobakka.github.io/qualcomm-brew-archive/games/aliens-vs-predator-3d--avp/index.html",
+      "type": "game_desc",
+      "assetPixelsInspected": false,
+      "authority": "specific_documentary",
+      "rights": "not_cleared"
+    },
+    "brewGame": {
+      "url": "https://www.mobygames.com/game/183038/avp-alien-vs-predator/",
+      "type": "game_desc",
+      "assetPixelsInspected": false,
+      "authority": "caption_or_context",
+      "rights": "not_cleared"
+    },
+    "brewPreview": {
+      "url": "https://www.gamespot.com/articles/alien-vs-predator-3d-e3-2005-impressions/1100-6125815/",
+      "type": "game_desc",
+      "assetPixelsInspected": false,
+      "authority": "caption_or_context",
+      "rights": "not_cleared"
+    },
+    "unleashed": {
+      "url": "https://www.mobygames.com/game/45263/aliens-unleashed/",
+      "type": "game_desc",
+      "assetPixelsInspected": false,
+      "authority": "caption_or_context",
+      "rights": "not_cleared"
+    },
+    "unleashedShots": {
+      "url": "https://www.mobygames.com/game/45263/aliens-unleashed/screenshots/",
+      "type": "screenshot_album",
+      "assetPixelsInspected": false,
+      "authority": "caption_or_context",
+      "rights": "not_cleared"
+    },
+    "unleashedHugger": {
+      "url": "https://www.mobygames.com/game/45263/aliens-unleashed/screenshots/j2me/421581/",
+      "type": "screenshot_subject",
+      "assetPixelsInspected": false,
+      "authority": "caption_or_context",
+      "rights": "not_cleared"
+    },
+    "unleashedAttk": {
+      "url": "https://www.mobygames.com/game/45263/aliens-unleashed/screenshots/j2me/421574/",
+      "type": "screenshot_subject",
+      "assetPixelsInspected": false,
+      "authority": "caption_or_context",
+      "rights": "not_cleared"
+    },
+    "unleashedDrone": {
+      "url": "https://www.mobygames.com/game/45263/aliens-unleashed/screenshots/j2me/421584/",
+      "type": "screenshot_subject",
+      "assetPixelsInspected": false,
+      "authority": "caption_or_context",
+      "rights": "not_cleared"
+    },
+    "unleashedMonkey": {
+      "url": "https://www.mobygames.com/game/45263/aliens-unleashed/screenshots/j2me/421577/",
+      "type": "screenshot_subject",
+      "assetPixelsInspected": false,
+      "authority": "caption_or_context",
+      "rights": "not_cleared"
+    },
+    "unleashedLoot": {
+      "url": "https://www.mobygames.com/game/45263/aliens-unleashed/screenshots/j2me/421576/",
+      "type": "screenshot_subject",
+      "assetPixelsInspected": false,
+      "authority": "caption_or_context",
+      "rights": "not_cleared"
+    },
+    "unleashedAction": {
+      "url": "https://www.mobygames.com/game/45263/aliens-unleashed/screenshots/j2me/421582/",
+      "type": "screenshot_subject",
+      "assetPixelsInspected": false,
+      "authority": "caption_or_context",
+      "rights": "not_cleared"
+    },
+    "unleashedCrit": {
+      "url": "https://www.mobygames.com/game/45263/aliens-unleashed/screenshots/j2me/421583/",
+      "type": "screenshot_subject",
+      "assetPixelsInspected": false,
+      "authority": "caption_or_context",
+      "rights": "not_cleared"
+    },
+    "gbGame": {
+      "url": "https://www.mobygames.com/game/24743/alien-vs-predator-the-last-of-his-clan/",
+      "type": "game_desc",
+      "assetPixelsInspected": false,
+      "authority": "specific_documentary",
+      "rights": "not_cleared"
+    },
+    "gbSheetIndex": {
+      "url": "https://www.spriters-resource.com/game_boy_gbc/alienvspredatorthelastofhisclan/",
+      "type": "sprite_index",
+      "assetPixelsInspected": false,
+      "authority": "caption_or_context",
+      "rights": "not_cleared"
+    },
+    "avp2Game": {
+      "url": "https://www.mobygames.com/game/5493/aliens-versus-predator-2/",
+      "type": "game_desc",
+      "assetPixelsInspected": false,
+      "authority": "specific_documentary",
+      "rights": "not_cleared"
+    },
+    "avp2Screens": {
+      "url": "https://www.mobygames.com/game/5493/aliens-versus-predator-2/screenshots/",
+      "type": "screenshot_album",
+      "assetPixelsInspected": false,
+      "authority": "caption_or_context",
+      "rights": "not_cleared"
+    },
+    "avp2Pred": {
+      "url": "https://www.mobygames.com/game/5493/aliens-versus-predator-2/screenshots/windows/25438/",
+      "type": "screenshot_subject",
+      "assetPixelsInspected": false,
+      "authority": "caption_or_context",
+      "rights": "not_cleared"
+    },
+    "avp2WYSuit": {
+      "url": "https://www.mobygames.com/game/5493/aliens-versus-predator-2/screenshots/windows/25439/",
+      "type": "screenshot_subject",
+      "assetPixelsInspected": false,
+      "authority": "caption_or_context",
+      "rights": "not_cleared"
+    },
+    "avp2Praetorian": {
+      "url": "https://www.mobygames.com/game/5493/aliens-versus-predator-2/screenshots/windows/25440/",
+      "type": "screenshot_subject",
+      "assetPixelsInspected": false,
+      "authority": "caption_or_context",
+      "rights": "not_cleared"
+    },
+    "avp2DropPraetorian": {
+      "url": "https://www.mobygames.com/game/5493/aliens-versus-predator-2/screenshots/windows/25444/",
+      "type": "screenshot_subject",
+      "assetPixelsInspected": false,
+      "authority": "caption_or_context",
+      "rights": "not_cleared"
+    },
+    "avp2ALICE": {
+      "url": "https://www.mobygames.com/game/5493/aliens-versus-predator-2/screenshots/windows/25445/",
+      "type": "screenshot_subject",
+      "assetPixelsInspected": false,
+      "authority": "caption_or_context",
+      "rights": "not_cleared"
+    },
+    "avp99Screens": {
+      "url": "https://www.mobygames.com/game/1127/aliens-versus-predator/screenshots/",
+      "type": "screenshot_album",
+      "assetPixelsInspected": false,
+      "authority": "caption_or_context",
+      "rights": "not_cleared"
+    },
+    "avp99Android": {
+      "url": "https://www.mobygames.com/game/1127/aliens-versus-predator/screenshots/windows/6132/",
+      "type": "screenshot_subject",
+      "assetPixelsInspected": false,
+      "authority": "caption_or_context",
+      "rights": "not_cleared"
+    }
+  },
+  "records": [
+    {
+      "id": "v72-psp07-001",
+      "game": "PSP07",
+      "name": "Arrival",
+      "kind": "stage",
+      "sourceIds": [
+        "pspChapters",
+        "pspGame"
+      ],
+      "existingId": null,
+      "edition": "PSP_NTSC_2007",
+      "evidenceTier": "chapter_description",
+      "captionOrTextClaim": "15-mission PSP campaign; marker 0:01:14 from 2021 longplay description, frame uninspected.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": {
+        "sourceId": "pspChapters",
+        "timestamp": "0:01:14",
+        "provenance": "description_only"
+      },
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "master",
+        "reverse",
+        "entry_exit",
+        "interactive_props"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [
+        "blockout",
+        "doors",
+        "routes",
+        "destructible_objectives"
+      ],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-psp07-002",
+      "game": "PSP07",
+      "name": "The Crash Site",
+      "kind": "stage",
+      "sourceIds": [
+        "pspChapters",
+        "pspGame"
+      ],
+      "existingId": null,
+      "edition": "PSP_NTSC_2007",
+      "evidenceTier": "chapter_description",
+      "captionOrTextClaim": "15-mission PSP campaign; marker 0:08:28 from 2021 longplay description, frame uninspected.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": {
+        "sourceId": "pspChapters",
+        "timestamp": "0:08:28",
+        "provenance": "description_only"
+      },
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "master",
+        "reverse",
+        "entry_exit",
+        "interactive_props"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [
+        "blockout",
+        "doors",
+        "routes",
+        "destructible_objectives"
+      ],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-psp07-003",
+      "game": "PSP07",
+      "name": "Upper Sewers",
+      "kind": "stage",
+      "sourceIds": [
+        "pspChapters",
+        "pspGame"
+      ],
+      "existingId": null,
+      "edition": "PSP_NTSC_2007",
+      "evidenceTier": "chapter_description",
+      "captionOrTextClaim": "15-mission PSP campaign; marker 0:18:59 from 2021 longplay description, frame uninspected.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": {
+        "sourceId": "pspChapters",
+        "timestamp": "0:18:59",
+        "provenance": "description_only"
+      },
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "master",
+        "reverse",
+        "entry_exit",
+        "interactive_props"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [
+        "blockout",
+        "doors",
+        "routes",
+        "destructible_objectives"
+      ],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-psp07-004",
+      "game": "PSP07",
+      "name": "Deep Sewers",
+      "kind": "stage",
+      "sourceIds": [
+        "pspChapters",
+        "pspGame"
+      ],
+      "existingId": null,
+      "edition": "PSP_NTSC_2007",
+      "evidenceTier": "chapter_description",
+      "captionOrTextClaim": "15-mission PSP campaign; marker 0:27:57 from 2021 longplay description, frame uninspected.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": {
+        "sourceId": "pspChapters",
+        "timestamp": "0:27:57",
+        "provenance": "description_only"
+      },
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "master",
+        "reverse",
+        "entry_exit",
+        "interactive_props"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [
+        "blockout",
+        "doors",
+        "routes",
+        "destructible_objectives"
+      ],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-psp07-005",
+      "game": "PSP07",
+      "name": "Suburbs",
+      "kind": "stage",
+      "sourceIds": [
+        "pspChapters",
+        "pspGame"
+      ],
+      "existingId": null,
+      "edition": "PSP_NTSC_2007",
+      "evidenceTier": "chapter_description",
+      "captionOrTextClaim": "15-mission PSP campaign; marker 0:38:23 from 2021 longplay description, frame uninspected.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": {
+        "sourceId": "pspChapters",
+        "timestamp": "0:38:23",
+        "provenance": "description_only"
+      },
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "master",
+        "reverse",
+        "entry_exit",
+        "interactive_props"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [
+        "blockout",
+        "doors",
+        "routes",
+        "destructible_objectives"
+      ],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-psp07-006",
+      "game": "PSP07",
+      "name": "Forest",
+      "kind": "stage",
+      "sourceIds": [
+        "pspChapters",
+        "pspGame"
+      ],
+      "existingId": null,
+      "edition": "PSP_NTSC_2007",
+      "evidenceTier": "chapter_description",
+      "captionOrTextClaim": "15-mission PSP campaign; marker 0:48:56 from 2021 longplay description, frame uninspected.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": {
+        "sourceId": "pspChapters",
+        "timestamp": "0:48:56",
+        "provenance": "description_only"
+      },
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "master",
+        "reverse",
+        "entry_exit",
+        "interactive_props"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [
+        "blockout",
+        "doors",
+        "routes",
+        "destructible_objectives"
+      ],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-psp07-007",
+      "game": "PSP07",
+      "name": "High School",
+      "kind": "stage",
+      "sourceIds": [
+        "pspChapters",
+        "pspGame"
+      ],
+      "existingId": null,
+      "edition": "PSP_NTSC_2007",
+      "evidenceTier": "chapter_description",
+      "captionOrTextClaim": "15-mission PSP campaign; marker 0:52:42 from 2021 longplay description, frame uninspected.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": {
+        "sourceId": "pspChapters",
+        "timestamp": "0:52:42",
+        "provenance": "description_only"
+      },
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "master",
+        "reverse",
+        "entry_exit",
+        "interactive_props"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [
+        "blockout",
+        "doors",
+        "routes",
+        "destructible_objectives"
+      ],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-psp07-008",
+      "game": "PSP07",
+      "name": "Power Station Exterior",
+      "kind": "stage",
+      "sourceIds": [
+        "pspChapters",
+        "pspGame"
+      ],
+      "existingId": null,
+      "edition": "PSP_NTSC_2007",
+      "evidenceTier": "chapter_description",
+      "captionOrTextClaim": "15-mission PSP campaign; marker 1:05:20 from 2021 longplay description, frame uninspected.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": {
+        "sourceId": "pspChapters",
+        "timestamp": "1:05:20",
+        "provenance": "description_only"
+      },
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "master",
+        "reverse",
+        "entry_exit",
+        "interactive_props"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [
+        "blockout",
+        "doors",
+        "routes",
+        "destructible_objectives"
+      ],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-psp07-009",
+      "game": "PSP07",
+      "name": "The Power Station",
+      "kind": "stage",
+      "sourceIds": [
+        "pspChapters",
+        "pspGame"
+      ],
+      "existingId": null,
+      "edition": "PSP_NTSC_2007",
+      "evidenceTier": "chapter_description",
+      "captionOrTextClaim": "15-mission PSP campaign; marker 1:16:14 from 2021 longplay description, frame uninspected.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": {
+        "sourceId": "pspChapters",
+        "timestamp": "1:16:14",
+        "provenance": "description_only"
+      },
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "master",
+        "reverse",
+        "entry_exit",
+        "interactive_props"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [
+        "blockout",
+        "doors",
+        "routes",
+        "destructible_objectives"
+      ],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-psp07-010",
+      "game": "PSP07",
+      "name": "Cemetery",
+      "kind": "stage",
+      "sourceIds": [
+        "pspChapters",
+        "pspGame"
+      ],
+      "existingId": null,
+      "edition": "PSP_NTSC_2007",
+      "evidenceTier": "chapter_description",
+      "captionOrTextClaim": "15-mission PSP campaign; marker 1:29:59 from 2021 longplay description, frame uninspected.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": {
+        "sourceId": "pspChapters",
+        "timestamp": "1:29:59",
+        "provenance": "description_only"
+      },
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "master",
+        "reverse",
+        "entry_exit",
+        "interactive_props"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [
+        "blockout",
+        "doors",
+        "routes",
+        "destructible_objectives"
+      ],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-psp07-011",
+      "game": "PSP07",
+      "name": "Back Streets",
+      "kind": "stage",
+      "sourceIds": [
+        "pspChapters",
+        "pspGame"
+      ],
+      "existingId": null,
+      "edition": "PSP_NTSC_2007",
+      "evidenceTier": "chapter_description",
+      "captionOrTextClaim": "15-mission PSP campaign; marker 1:37:58 from 2021 longplay description, frame uninspected.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": {
+        "sourceId": "pspChapters",
+        "timestamp": "1:37:58",
+        "provenance": "description_only"
+      },
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "master",
+        "reverse",
+        "entry_exit",
+        "interactive_props"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [
+        "blockout",
+        "doors",
+        "routes",
+        "destructible_objectives"
+      ],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-psp07-012",
+      "game": "PSP07",
+      "name": "Store",
+      "kind": "stage",
+      "sourceIds": [
+        "pspChapters",
+        "pspGame"
+      ],
+      "existingId": null,
+      "edition": "PSP_NTSC_2007",
+      "evidenceTier": "chapter_description",
+      "captionOrTextClaim": "15-mission PSP campaign; marker 1:51:29 from 2021 longplay description, frame uninspected.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": {
+        "sourceId": "pspChapters",
+        "timestamp": "1:51:29",
+        "provenance": "description_only"
+      },
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "master",
+        "reverse",
+        "entry_exit",
+        "interactive_props"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [
+        "blockout",
+        "doors",
+        "routes",
+        "destructible_objectives"
+      ],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-psp07-013",
+      "game": "PSP07",
+      "name": "Main Street",
+      "kind": "stage",
+      "sourceIds": [
+        "pspChapters",
+        "pspGame"
+      ],
+      "existingId": null,
+      "edition": "PSP_NTSC_2007",
+      "evidenceTier": "chapter_description",
+      "captionOrTextClaim": "15-mission PSP campaign; marker 1:59:29 from 2021 longplay description, frame uninspected.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": {
+        "sourceId": "pspChapters",
+        "timestamp": "1:59:29",
+        "provenance": "description_only"
+      },
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "master",
+        "reverse",
+        "entry_exit",
+        "interactive_props"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [
+        "blockout",
+        "doors",
+        "routes",
+        "destructible_objectives"
+      ],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-psp07-014",
+      "game": "PSP07",
+      "name": "Hospital Exterior",
+      "kind": "stage",
+      "sourceIds": [
+        "pspChapters",
+        "pspGame"
+      ],
+      "existingId": null,
+      "edition": "PSP_NTSC_2007",
+      "evidenceTier": "chapter_description",
+      "captionOrTextClaim": "15-mission PSP campaign; marker 2:07:49 from 2021 longplay description, frame uninspected.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": {
+        "sourceId": "pspChapters",
+        "timestamp": "2:07:49",
+        "provenance": "description_only"
+      },
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "master",
+        "reverse",
+        "entry_exit",
+        "interactive_props"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [
+        "blockout",
+        "doors",
+        "routes",
+        "destructible_objectives"
+      ],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-psp07-015",
+      "game": "PSP07",
+      "name": "Hospital Interior",
+      "kind": "stage",
+      "sourceIds": [
+        "pspChapters",
+        "pspGame"
+      ],
+      "existingId": null,
+      "edition": "PSP_NTSC_2007",
+      "evidenceTier": "chapter_description",
+      "captionOrTextClaim": "15-mission PSP campaign; marker 2:15:57 from 2021 longplay description, frame uninspected.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": {
+        "sourceId": "pspChapters",
+        "timestamp": "2:15:57",
+        "provenance": "description_only"
+      },
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "master",
+        "reverse",
+        "entry_exit",
+        "interactive_props"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [
+        "blockout",
+        "doors",
+        "routes",
+        "destructible_objectives"
+      ],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-psp07-016",
+      "game": "PSP07",
+      "name": "Warrior",
+      "kind": "creature",
+      "sourceIds": [
+        "pspEnemies",
+        "pspScreen"
+      ],
+      "existingId": null,
+      "edition": "PSP_2007",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "PSP basic Alien; body resembles Resurrection, head Requiem; pounce. Variant not identical to film.",
+      "releaseStatus": "retail",
+      "visibility": "gameplay_or_stage",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-psp07-017",
+      "game": "PSP07",
+      "name": "Crested Praetorian",
+      "kind": "creature",
+      "sourceIds": [
+        "pspEnemies",
+        "pspGame"
+      ],
+      "existingId": "v39-66",
+      "edition": "PSP_2007",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Spiked crest, mace tail, tougher than Warrior. Identification described as probable in guide, not morphotype proof.",
+      "releaseStatus": "retail",
+      "visibility": "gameplay_or_stage",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-psp07-018",
+      "game": "PSP07",
+      "name": "National Guard infantry",
+      "kind": "character",
+      "sourceIds": [
+        "pspEnemies",
+        "pspGame"
+      ],
+      "existingId": null,
+      "edition": "PSP_2007",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Human military armed hostile soldiers, not separate Aliens.",
+      "releaseStatus": "retail",
+      "visibility": "gameplay_or_stage",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-psp07-019",
+      "game": "PSP07",
+      "name": "Police officers",
+      "kind": "character",
+      "sourceIds": [
+        "pspEnemies",
+        "pspGame"
+      ],
+      "existingId": null,
+      "edition": "PSP_2007",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Armed human civilians protecting groups, visually distinct from National Guard.",
+      "releaseStatus": "retail",
+      "visibility": "gameplay_or_stage",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-psp07-020",
+      "game": "PSP07",
+      "name": "Civilians and doctors",
+      "kind": "character",
+      "sourceIds": [
+        "pspEnemies",
+        "pspGame"
+      ],
+      "existingId": null,
+      "edition": "PSP_2007",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Protected unarmed NPC, different costumes for engineers, doctors.",
+      "releaseStatus": "retail",
+      "visibility": "gameplay_or_stage",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-psp07-021",
+      "game": "PSP07",
+      "name": "APC or tank — Main Street",
+      "kind": "vehicle",
+      "sourceIds": [
+        "pspEnemies",
+        "pspGame"
+      ],
+      "existingId": null,
+      "edition": "PSP_2007",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Human armored vehicle, invulnerable to Predator shots; gas-station setpiece.",
+      "releaseStatus": "retail",
+      "visibility": "gameplay_or_stage",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "side",
+        "back",
+        "top",
+        "damage_states"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-psp07-022",
+      "game": "PSP07",
+      "name": "Helicopter gunship — boss",
+      "kind": "boss",
+      "sourceIds": [
+        "pspEnemies",
+        "pspChapters"
+      ],
+      "existingId": null,
+      "edition": "PSP_2007",
+      "evidenceTier": "chapter_description",
+      "captionOrTextClaim": "Actual final boss, helicopter occurs also Power Station; avoid calling Queen final boss.",
+      "releaseStatus": "retail",
+      "visibility": "gameplay_or_stage",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-psp07-023",
+      "game": "PSP07",
+      "name": "Dead Facehugger husks",
+      "kind": "prop",
+      "sourceIds": [
+        "pspEnemies",
+        "pspGame"
+      ],
+      "existingId": null,
+      "edition": "PSP_2007",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Collection objective; dead hulls are not living Facehuggers attacking Wolf.",
+      "releaseStatus": "retail",
+      "visibility": "gameplay_or_stage",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "original_capture",
+        "state_sequence",
+        "game_version"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-psp07-024",
+      "game": "PSP07",
+      "name": "Queen in closing cutscene",
+      "kind": "cutscene_actor",
+      "sourceIds": [
+        "pspEnemies",
+        "pspGame"
+      ],
+      "existingId": null,
+      "edition": "PSP_2007",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Appears for seconds after Wolf destroys hive; not encounter/boss actor in retail missions.",
+      "releaseStatus": "retail",
+      "visibility": "cinematic_only",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "original_capture",
+        "state_sequence",
+        "game_version"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-psp07-025",
+      "game": "PSP07",
+      "name": "Wolf Predator playable",
+      "kind": "character",
+      "sourceIds": [
+        "pspGame",
+        "pspScreen"
+      ],
+      "existingId": null,
+      "edition": "PSP_2007",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Back-view on gameplay page and movie-inspired armor, platform PSP.",
+      "releaseStatus": "retail",
+      "visibility": "gameplay_or_stage",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-psp07-026",
+      "game": "PSP07",
+      "name": "Dead dog/cattle carcass",
+      "kind": "prop",
+      "sourceIds": [
+        "pspEnemies",
+        "pspGame"
+      ],
+      "existingId": null,
+      "edition": "PSP_2007",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Animal remains do not prove a playable Runner caste.",
+      "releaseStatus": "retail",
+      "visibility": "gameplay_or_stage",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "original_capture",
+        "state_sequence",
+        "game_version"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-psp07-027",
+      "game": "PSP07",
+      "name": "Dual wrist blades",
+      "kind": "weapon",
+      "sourceIds": [
+        "pspWeapons",
+        "pspPreview"
+      ],
+      "existingId": null,
+      "edition": "PSP_2007",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Two arm-mounted blades and charging arc; keep two arm swing states.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "reload",
+        "projectile_or_hit"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [
+        "left_blade",
+        "right_blade",
+        "charge_fx"
+      ],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-psp07-028",
+      "game": "PSP07",
+      "name": "Shoulder Cannon — single / dual",
+      "kind": "weapon",
+      "sourceIds": [
+        "pspWeapons",
+        "pspPreview"
+      ],
+      "existingId": null,
+      "edition": "PSP_2007",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Dual cannons acquired by honor. They alternate shots; fully charged bolts merge, not simultaneous double volley.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "reload",
+        "projectile_or_hit"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [
+        "caster_left",
+        "caster_right",
+        "charged_bolt",
+        "merge_fx"
+      ],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-psp07-029",
+      "game": "PSP07",
+      "name": "Combistick",
+      "kind": "weapon",
+      "sourceIds": [
+        "pspWeapons",
+        "pspPreview"
+      ],
+      "existingId": null,
+      "edition": "PSP_2007",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Collapsible spear and charged circular swing, not always thrown.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "reload",
+        "projectile_or_hit"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [
+        "collapsed_spear",
+        "extended_spear",
+        "swing_trail"
+      ],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-psp07-030",
+      "game": "PSP07",
+      "name": "Shuriken",
+      "kind": "weapon",
+      "sourceIds": [
+        "pspWeapons",
+        "pspPreview"
+      ],
+      "existingId": null,
+      "edition": "PSP_2007",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Throwing multi-blade disk; weaker/faster than Smart Disk.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "reload",
+        "projectile_or_hit"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [
+        "held_star",
+        "flying_star",
+        "hit_fx"
+      ],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-psp07-031",
+      "game": "PSP07",
+      "name": "Smart Disk",
+      "kind": "weapon",
+      "sourceIds": [
+        "pspWeapons",
+        "pspPreview"
+      ],
+      "existingId": null,
+      "edition": "PSP_2007",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Charge, launch, flight, hit and retrieval states.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "reload",
+        "projectile_or_hit"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [
+        "held_disc",
+        "flying_disc",
+        "return_arc"
+      ],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-psp07-032",
+      "game": "PSP07",
+      "name": "Hand-Held Cannon",
+      "kind": "weapon",
+      "sourceIds": [
+        "pspWeapons",
+        "pspPreview"
+      ],
+      "existingId": null,
+      "edition": "PSP_2007",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Separate pistol from shoulder plasma cannon; no charged shot.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "reload",
+        "projectile_or_hit"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [
+        "gun_body",
+        "projectile",
+        "muzzle_fx"
+      ],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-psp07-033",
+      "game": "PSP07",
+      "name": "Bio-Helmet vision modes",
+      "kind": "equipment",
+      "sourceIds": [
+        "pspWeapons",
+        "pspPreview"
+      ],
+      "existingId": null,
+      "edition": "PSP_2007",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Infrared, Alien and Predator-tech vision UI; target tagging.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "original_capture",
+        "state_sequence",
+        "game_version"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [
+        "helmet",
+        "visor",
+        "vision_UI",
+        "tag_indicator"
+      ],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-psp07-034",
+      "game": "PSP07",
+      "name": "Cloaking system",
+      "kind": "effect",
+      "sourceIds": [
+        "pspWeapons",
+        "pspPreview"
+      ],
+      "existingId": null,
+      "edition": "PSP_2007",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Hides from humans/tank/helicopter; not from aliens.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "original_capture",
+        "state_sequence",
+        "game_version"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [
+        "cloak_mask",
+        "energy_fx"
+      ],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-psp07-035",
+      "game": "PSP07",
+      "name": "Trip Mines — objective",
+      "kind": "deployable",
+      "sourceIds": [
+        "pspWeapons",
+        "pspPreview"
+      ],
+      "existingId": null,
+      "edition": "PSP_2007",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Used only to destroy ship debris/hospital props; not ordinary combat mine.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "original_capture",
+        "state_sequence",
+        "game_version"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [
+        "mine",
+        "placement",
+        "debris_blast"
+      ],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-psp07-036",
+      "game": "PSP07",
+      "name": "Radar map",
+      "kind": "ui",
+      "sourceIds": [
+        "pspWeapons",
+        "pspPreview"
+      ],
+      "existingId": null,
+      "edition": "PSP_2007",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Shows husks, aliens, technology; not a physical gun.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "original_capture",
+        "state_sequence",
+        "game_version"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [
+        "radar_frame",
+        "objective_blip"
+      ],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avprm07-001",
+      "game": "AVPRM07",
+      "name": "Playable Alien — top-down",
+      "kind": "character",
+      "sourceIds": [
+        "mobileRequiem",
+        "mobileHerboek"
+      ],
+      "existingId": "v39-57",
+      "edition": "Superscape_Russia_J2ME_BREW_2007",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Rage/melee combat and vent ambush; top-down perspective.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avprm07-002",
+      "game": "AVPRM07",
+      "name": "Playable Predator — top-down",
+      "kind": "character",
+      "sourceIds": [
+        "mobileRequiem",
+        "mobileHerboek"
+      ],
+      "existingId": "v39-58",
+      "edition": "Superscape_Russia_J2ME_BREW_2007",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Stealth, cloak, armor pickups and distance attack; top-down not PSP 3D.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avprm07-003",
+      "game": "AVPRM07",
+      "name": "Praetorian",
+      "kind": "creature",
+      "sourceIds": [
+        "mobileHerboek",
+        "mobilePress"
+      ],
+      "existingId": "v39-59",
+      "edition": "Superscape_Russia_J2ME_BREW_2007",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Designer mentions Praetorians among ten enemy types, exact screenshot pending.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avprm07-004",
+      "game": "AVPRM07",
+      "name": "Alien campaign — 5 levels",
+      "kind": "mode",
+      "sourceIds": [
+        "mobileRequiem",
+        "mobileHerboek"
+      ],
+      "existingId": null,
+      "edition": "Superscape_Russia_J2ME_BREW_2007",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "MobyGames describes five Alien levels; developer says Predator unlocks after third Alien stage; may differ by build.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "original_capture",
+        "state_sequence",
+        "game_version"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avprm07-005",
+      "game": "AVPRM07",
+      "name": "Predator campaign — 6 levels",
+      "kind": "mode",
+      "sourceIds": [
+        "mobileRequiem",
+        "mobileHerboek"
+      ],
+      "existingId": null,
+      "edition": "Superscape_Russia_J2ME_BREW_2007",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Six Predator levels according to MobyGames; unlock condition not necessarily campaign completion.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "original_capture",
+        "state_sequence",
+        "game_version"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avprm07-006",
+      "game": "AVPRM07",
+      "name": "Marine combat opponent",
+      "kind": "character",
+      "sourceIds": [
+        "mobileShotMarine",
+        "mobileRequiem"
+      ],
+      "existingId": null,
+      "edition": "Superscape_Russia_J2ME_BREW_2007",
+      "evidenceTier": "captioned_individual_screenshot_page",
+      "captionOrTextClaim": "240x320 screenshot caption specifically Predator fighting Marine.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avprm07-007",
+      "game": "AVPRM07",
+      "name": "Alien/Predator encounter",
+      "kind": "creature",
+      "sourceIds": [
+        "mobileShotAvP",
+        "mobileRequiem"
+      ],
+      "existingId": null,
+      "edition": "Superscape_Russia_J2ME_BREW_2007",
+      "evidenceTier": "captioned_individual_screenshot_page",
+      "captionOrTextClaim": "240x320 caption 'Alien vs. Predator'; not proof of precise caste.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avprm07-008",
+      "game": "AVPRM07",
+      "name": "Predator starting stance",
+      "kind": "character",
+      "sourceIds": [
+        "mobileShotPred",
+        "mobileHerboek"
+      ],
+      "existingId": null,
+      "edition": "Superscape_Russia_J2ME_BREW_2007",
+      "evidenceTier": "captioned_individual_screenshot_page",
+      "captionOrTextClaim": "240x320 caption beginning Predator campaign.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avprm07-009",
+      "game": "AVPRM07",
+      "name": "Vent traversal",
+      "kind": "mechanic",
+      "sourceIds": [
+        "mobileRequiem",
+        "mobilePress"
+      ],
+      "existingId": null,
+      "edition": "Superscape_Russia_J2ME_BREW_2007",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Alien can navigate vents and ambush humans; separate vent sprite and traversal.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "original_capture",
+        "state_sequence",
+        "game_version"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avprm07-010",
+      "game": "AVPRM07",
+      "name": "Predator cloak",
+      "kind": "mechanic",
+      "sourceIds": [
+        "mobileRequiem",
+        "mobileHerboek"
+      ],
+      "existingId": null,
+      "edition": "Superscape_Russia_J2ME_BREW_2007",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Stealth sprite / occlusion mask separate from Predator body.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "original_capture",
+        "state_sequence",
+        "game_version"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avprm07-011",
+      "game": "AVPRM07",
+      "name": "Alien health feeding",
+      "kind": "mechanic",
+      "sourceIds": [
+        "mobileRequiem",
+        "mobileHerboek"
+      ],
+      "existingId": null,
+      "edition": "Superscape_Russia_J2ME_BREW_2007",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Consume scientist NPC for healing; not generic attack-only damage.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "original_capture",
+        "state_sequence",
+        "game_version"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avprm07-012",
+      "game": "AVPRM07",
+      "name": "Predator armor pickup",
+      "kind": "equipment",
+      "sourceIds": [
+        "mobileRequiem",
+        "mobilePress"
+      ],
+      "existingId": null,
+      "edition": "Superscape_Russia_J2ME_BREW_2007",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Upgrade and pickup slots in mobile campaign.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "original_capture",
+        "state_sequence",
+        "game_version"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avprm07-013",
+      "game": "AVPRM07",
+      "name": "Dual plasma caster",
+      "kind": "weapon",
+      "sourceIds": [
+        "mobileHerboek",
+        "mobilePress"
+      ],
+      "existingId": null,
+      "edition": "Superscape_Russia_J2ME_BREW_2007",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Designer says directly inspired by AVP Requiem movie, not PSP model.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "reload",
+        "projectile_or_hit"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avprm07-014",
+      "game": "AVPRM07",
+      "name": "10 enemy types — unnamed remainder",
+      "kind": "research_gap",
+      "sourceIds": [
+        "mobileHerboek",
+        "mobileRequiem"
+      ],
+      "existingId": null,
+      "edition": "Superscape_Russia_J2ME_BREW_2007",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Designer gives count ten, not an itemized roster; do not invent unverified enemy names.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "original_capture",
+        "state_sequence",
+        "game_version"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avprm07-015",
+      "game": "AVPRM07",
+      "name": "Tournament — asynchronous score",
+      "kind": "mode",
+      "sourceIds": [
+        "mobileHerboek",
+        "mobilePress"
+      ],
+      "existingId": null,
+      "edition": "Superscape_Russia_J2ME_BREW_2007",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Asynchronous global ranking: scores uploaded to server, faction leaderboard refreshes every two weeks; NOT simultaneous online co-op/PvP.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "original_capture",
+        "state_sequence",
+        "game_version"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avprm07-016",
+      "game": "AVPRM07",
+      "name": "Alien-first unlock discrepancy",
+      "kind": "version_discrepancy",
+      "sourceIds": [
+        "mobileHerboek",
+        "mobileRequiem"
+      ],
+      "existingId": null,
+      "edition": "Superscape_Russia_J2ME_BREW_2007",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Developer: Predator opens after stage 3; archive: five Alien stages then six Predator. Requires build check.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "original_capture",
+        "state_sequence",
+        "game_version"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avprm07-017",
+      "game": "AVPRM07",
+      "name": "Mobile platform J2ME 240x320",
+      "kind": "platform",
+      "sourceIds": [
+        "mobileShotPred",
+        "mobileRequiem"
+      ],
+      "existingId": null,
+      "edition": "Superscape_Russia_J2ME_BREW_2007",
+      "evidenceTier": "captioned_individual_screenshot_page",
+      "captionOrTextClaim": "Source screenshot 240x320; no default high-res details.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "original_capture",
+        "state_sequence",
+        "game_version"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avprm07-018",
+      "game": "AVPRM07",
+      "name": "BREW port",
+      "kind": "platform",
+      "sourceIds": [
+        "mobileRequiem",
+        "mobilePress"
+      ],
+      "existingId": null,
+      "edition": "Superscape_Russia_J2ME_BREW_2007",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Publisher lists BREW and J2ME; builds/outputs may differ visually.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "original_capture",
+        "state_sequence",
+        "game_version"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-unleash03-001",
+      "game": "UNLEASH03",
+      "name": "Synth Hugger encounter",
+      "kind": "creature",
+      "sourceIds": [
+        "unleashedHugger",
+        "unleashedShots"
+      ],
+      "existingId": "mega-mobile-003",
+      "edition": "J2ME_128x128_2003",
+      "evidenceTier": "captioned_individual_screenshot_page",
+      "captionOrTextClaim": "Captioned J2ME screenshot with synthetic hugger; original 128x128, distinct from classic organic Facehugger.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "low_resolution",
+        "caption_only"
+      ]
+    },
+    {
+      "id": "v72-unleash03-002",
+      "game": "UNLEASH03",
+      "name": "Synth Hugger attack",
+      "kind": "animation",
+      "sourceIds": [
+        "unleashedAttk",
+        "unleashedHugger"
+      ],
+      "existingId": null,
+      "edition": "J2ME_128x128_2003",
+      "evidenceTier": "captioned_individual_screenshot_page",
+      "captionOrTextClaim": "Attack frame caption, must compare to idle screen before animation extraction.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "original_capture",
+        "state_sequence",
+        "game_version"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "low_resolution",
+        "caption_only"
+      ]
+    },
+    {
+      "id": "v72-unleash03-003",
+      "game": "UNLEASH03",
+      "name": "Synthetic Drone",
+      "kind": "creature",
+      "sourceIds": [
+        "unleashedDrone",
+        "unleashedShots"
+      ],
+      "existingId": "mega-mobile-004",
+      "edition": "J2ME_128x128_2003",
+      "evidenceTier": "captioned_individual_screenshot_page",
+      "captionOrTextClaim": "One 128x128 screenshot specifically captioned 'A drone', material / shape needs inspection.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "low_resolution",
+        "caption_only"
+      ]
+    },
+    {
+      "id": "v72-unleash03-004",
+      "game": "UNLEASH03",
+      "name": "Primate-like hostile creature",
+      "kind": "creature",
+      "sourceIds": [
+        "unleashedMonkey",
+        "unleashedShots"
+      ],
+      "existingId": "mega-mobile-005",
+      "edition": "J2ME_128x128_2003",
+      "evidenceTier": "captioned_individual_screenshot_page",
+      "captionOrTextClaim": "A screenshot caption says like a monkey; actual species not confirmed; not new Xenomorph caste.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "low_resolution",
+        "caption_only"
+      ]
+    },
+    {
+      "id": "v72-unleash03-005",
+      "game": "UNLEASH03",
+      "name": "Guard hostile",
+      "kind": "character",
+      "sourceIds": [
+        "unleashedShots",
+        "unleashedAction"
+      ],
+      "existingId": "mega-mobile-006",
+      "edition": "J2ME_128x128_2003",
+      "evidenceTier": "captioned_individual_screenshot_page",
+      "captionOrTextClaim": "Index caption fighting a guard, no exact silhouette match.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "low_resolution",
+        "caption_only"
+      ]
+    },
+    {
+      "id": "v72-unleash03-006",
+      "game": "UNLEASH03",
+      "name": "Marine / USCM recruit",
+      "kind": "character",
+      "sourceIds": [
+        "unleashed",
+        "unleashedShots"
+      ],
+      "existingId": "mega-mobile-001",
+      "edition": "J2ME_128x128_2003",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Turn-based fight and inventory, not an action shooter with animated run cycle.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "low_resolution",
+        "caption_only"
+      ]
+    },
+    {
+      "id": "v72-unleash03-007",
+      "game": "UNLEASH03",
+      "name": "Shooting a critical hit",
+      "kind": "effect",
+      "sourceIds": [
+        "unleashedCrit",
+        "unleashedAction"
+      ],
+      "existingId": null,
+      "edition": "J2ME_128x128_2003",
+      "evidenceTier": "captioned_individual_screenshot_page",
+      "captionOrTextClaim": "Original pixel hit indicator/screen, not canonical firearm shot FX.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "original_capture",
+        "state_sequence",
+        "game_version"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "low_resolution",
+        "caption_only"
+      ]
+    },
+    {
+      "id": "v72-unleash03-008",
+      "game": "UNLEASH03",
+      "name": "Post-combat loot",
+      "kind": "interface",
+      "sourceIds": [
+        "unleashedLoot",
+        "unleashed"
+      ],
+      "existingId": null,
+      "edition": "J2ME_128x128_2003",
+      "evidenceTier": "captioned_individual_screenshot_page",
+      "captionOrTextClaim": "Loot/equipment after combat; UI not physical chest sprite.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "original_capture",
+        "state_sequence",
+        "game_version"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "low_resolution",
+        "caption_only"
+      ]
+    },
+    {
+      "id": "v72-unleash03-009",
+      "game": "UNLEASH03",
+      "name": "Fight screen",
+      "kind": "ui",
+      "sourceIds": [
+        "unleashedAction",
+        "unleashedShots"
+      ],
+      "existingId": null,
+      "edition": "J2ME_128x128_2003",
+      "evidenceTier": "captioned_individual_screenshot_page",
+      "captionOrTextClaim": "Character silhouette UI at 128×128, no orthographic back.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "original_capture",
+        "state_sequence",
+        "game_version"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "low_resolution",
+        "caption_only"
+      ]
+    },
+    {
+      "id": "v72-unleash03-010",
+      "game": "UNLEASH03",
+      "name": "Environment background reused",
+      "kind": "stage",
+      "sourceIds": [
+        "unleashedShots",
+        "unleashedAction"
+      ],
+      "existingId": null,
+      "edition": "J2ME_128x128_2003",
+      "evidenceTier": "captioned_individual_screenshot_page",
+      "captionOrTextClaim": "Index says background changes across areas; not verified modular level design.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "master",
+        "reverse",
+        "entry_exit",
+        "interactive_props"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "low_resolution",
+        "caption_only"
+      ]
+    },
+    {
+      "id": "v72-unleash03-011",
+      "game": "UNLEASH03",
+      "name": "Pulse Rifle and Smartgun",
+      "kind": "weapon",
+      "sourceIds": [
+        "unleashed",
+        "unleashedShots"
+      ],
+      "existingId": null,
+      "edition": "J2ME_128x128_2003",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Legacy v57 listed both from wiki; no individual weapon screenshot confirmed.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "reload",
+        "projectile_or_hit"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "low_resolution",
+        "caption_only"
+      ]
+    },
+    {
+      "id": "v72-unleash03-012",
+      "game": "UNLEASH03",
+      "name": "Shotgun / Scope Rifle",
+      "kind": "weapon",
+      "sourceIds": [
+        "unleashed",
+        "unleashedShots"
+      ],
+      "existingId": null,
+      "edition": "J2ME_128x128_2003",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Legacy source names weapons; no 1:1 weapon model/photo.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "reload",
+        "projectile_or_hit"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "low_resolution",
+        "caption_only"
+      ]
+    },
+    {
+      "id": "v72-unleash03-013",
+      "game": "UNLEASH03",
+      "name": "Bazooka / RPG",
+      "kind": "weapon",
+      "sourceIds": [
+        "unleashed",
+        "unleashedShots"
+      ],
+      "existingId": null,
+      "edition": "J2ME_128x128_2003",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Legacy lists distinct arsenal names, each must match exact J2ME UI model.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "reload",
+        "projectile_or_hit"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "low_resolution",
+        "caption_only"
+      ]
+    },
+    {
+      "id": "v72-unleash03-014",
+      "game": "UNLEASH03",
+      "name": "Equipment boots/helmet/backpack",
+      "kind": "equipment",
+      "sourceIds": [
+        "unleashedLoot",
+        "unleashed"
+      ],
+      "existingId": null,
+      "edition": "J2ME_128x128_2003",
+      "evidenceTier": "captioned_individual_screenshot_page",
+      "captionOrTextClaim": "Legacy gear entries need actual on-screen image and item tooltip.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "original_capture",
+        "state_sequence",
+        "game_version"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "low_resolution",
+        "caption_only"
+      ]
+    },
+    {
+      "id": "v72-avp2dm04-001",
+      "game": "AVP2DM04",
+      "name": "Human expedition playable",
+      "kind": "character",
+      "sourceIds": [
+        "m2dScreens",
+        "m2dRace"
+      ],
+      "existingId": "mega-mobile-020",
+      "edition": "Superscape_J2ME_2004_176x208",
+      "evidenceTier": "captioned_individual_screenshot_page",
+      "captionOrTextClaim": "Superscape 2004 side-view campaign Human first; not separate Wicked Witch fighting roster.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avp2dm04-002",
+      "game": "AVP2DM04",
+      "name": "Alien playable",
+      "kind": "creature",
+      "sourceIds": [
+        "m2dRace",
+        "superscape2d"
+      ],
+      "existingId": "mega-mobile-021",
+      "edition": "Superscape_J2ME_2004_176x208",
+      "evidenceTier": "captioned_individual_screenshot_page",
+      "captionOrTextClaim": "Unlockable faction in 2004 Superscape platformer.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avp2dm04-003",
+      "game": "AVP2DM04",
+      "name": "Predator playable",
+      "kind": "character",
+      "sourceIds": [
+        "m2dRace",
+        "superscape2d"
+      ],
+      "existingId": "mega-mobile-022",
+      "edition": "Superscape_J2ME_2004_176x208",
+      "evidenceTier": "captioned_individual_screenshot_page",
+      "captionOrTextClaim": "Unlockable faction in Superscape side-scroll.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avp2dm04-004",
+      "game": "AVP2DM04",
+      "name": "Main menu 176x208",
+      "kind": "ui",
+      "sourceIds": [
+        "m2dScreens",
+        "superscape2d"
+      ],
+      "existingId": null,
+      "edition": "Superscape_J2ME_2004_176x208",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Main menu screenshot used to anchor exact version.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "original_capture",
+        "state_sequence",
+        "game_version"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avp2dm04-005",
+      "game": "AVP2DM04",
+      "name": "Species-select locked slots",
+      "kind": "ui",
+      "sourceIds": [
+        "m2dRace",
+        "superscape2d"
+      ],
+      "existingId": null,
+      "edition": "Superscape_J2ME_2004_176x208",
+      "evidenceTier": "captioned_individual_screenshot_page",
+      "captionOrTextClaim": "Named screenshot explicitly 2 locked races, not proof all three sprites from this view.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "original_capture",
+        "state_sequence",
+        "game_version"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avp2dm04-006",
+      "game": "AVP2DM04",
+      "name": "Level-selection screen",
+      "kind": "ui",
+      "sourceIds": [
+        "m2dLevel",
+        "superscape2d"
+      ],
+      "existingId": null,
+      "edition": "Superscape_J2ME_2004_176x208",
+      "evidenceTier": "captioned_individual_screenshot_page",
+      "captionOrTextClaim": "Named screenshot; map layout still to inspect.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "original_capture",
+        "state_sequence",
+        "game_version"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avp2dm04-007",
+      "game": "AVP2DM04",
+      "name": "First mission start",
+      "kind": "stage",
+      "sourceIds": [
+        "m2dStart",
+        "superscape2d"
+      ],
+      "existingId": null,
+      "edition": "Superscape_J2ME_2004_176x208",
+      "evidenceTier": "captioned_individual_screenshot_page",
+      "captionOrTextClaim": "Named capture 176×208; player sprites front/back not certified.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "master",
+        "reverse",
+        "entry_exit",
+        "interactive_props"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avp2dm04-008",
+      "game": "AVP2DM04",
+      "name": "Ice pick tool",
+      "kind": "weapon",
+      "sourceIds": [
+        "superscape2d",
+        "m2dScreens"
+      ],
+      "existingId": "mega-mobile-023",
+      "edition": "Superscape_J2ME_2004_176x208",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Legacy claims ice pick; exact weapon drawn in frame not confirmed.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "reload",
+        "projectile_or_hit"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avp2dm04-009",
+      "game": "AVP2DM04",
+      "name": "Predator disc / plasma / net",
+      "kind": "weapon",
+      "sourceIds": [
+        "superscape2d",
+        "m2dScreens"
+      ],
+      "existingId": "mega-mobile-024",
+      "edition": "Superscape_J2ME_2004_176x208",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Legacy list of gear needs matching sprite for disc, bolts, net.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "reload",
+        "projectile_or_hit"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avp2dm04-010",
+      "game": "AVP2DM04",
+      "name": "Antarctic pyramid and whaling station",
+      "kind": "stage",
+      "sourceIds": [
+        "superscape2d",
+        "m2dLevel"
+      ],
+      "existingId": null,
+      "edition": "Superscape_J2ME_2004_176x208",
+      "evidenceTier": "captioned_individual_screenshot_page",
+      "captionOrTextClaim": "Setting and trap rooms; treat background tiles separately.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "master",
+        "reverse",
+        "entry_exit",
+        "interactive_props"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avpfight04-001",
+      "game": "AVPFIGHT04",
+      "name": "Alien fighter — Wicked Witch",
+      "kind": "character",
+      "sourceIds": [
+        "wickedFight",
+        "wicked"
+      ],
+      "existingId": "mega-mobile-031",
+      "edition": "Wicked_Witch_Elite_Systems_J2ME_2004_176x208",
+      "evidenceTier": "captioned_individual_screenshot_page",
+      "captionOrTextClaim": "2004 fighter with combat animations, different game from Superscape 2004.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avpfight04-002",
+      "game": "AVPFIGHT04",
+      "name": "Predator fighter — Wicked Witch",
+      "kind": "character",
+      "sourceIds": [
+        "wickedFight",
+        "wicked"
+      ],
+      "existingId": "mega-mobile-032",
+      "edition": "Wicked_Witch_Elite_Systems_J2ME_2004_176x208",
+      "evidenceTier": "captioned_individual_screenshot_page",
+      "captionOrTextClaim": "2004 fighting frame, not top-down or 3D rail shooter.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avpfight04-003",
+      "game": "AVPFIGHT04",
+      "name": "Match-up screen",
+      "kind": "ui",
+      "sourceIds": [
+        "wickedShots",
+        "wicked"
+      ],
+      "existingId": null,
+      "edition": "Wicked_Witch_Elite_Systems_J2ME_2004_176x208",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "J2ME Spanish build screenshot, real in-game fighters not game campaign.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "original_capture",
+        "state_sequence",
+        "game_version"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avpfight04-004",
+      "game": "AVPFIGHT04",
+      "name": "Round start",
+      "kind": "mode",
+      "sourceIds": [
+        "wickedRound",
+        "wicked"
+      ],
+      "existingId": null,
+      "edition": "Wicked_Witch_Elite_Systems_J2ME_2004_176x208",
+      "evidenceTier": "captioned_individual_screenshot_page",
+      "captionOrTextClaim": "Single fighting round; not a three-faction campaign.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "original_capture",
+        "state_sequence",
+        "game_version"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avpfight04-005",
+      "game": "AVPFIGHT04",
+      "name": "Predator wins",
+      "kind": "animation",
+      "sourceIds": [
+        "wickedShots",
+        "wickedFight"
+      ],
+      "existingId": "mega-mobile-033",
+      "edition": "Wicked_Witch_Elite_Systems_J2ME_2004_176x208",
+      "evidenceTier": "captioned_individual_screenshot_page",
+      "captionOrTextClaim": "Victory screen needs exact sprite frame.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "original_capture",
+        "state_sequence",
+        "game_version"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avpfight04-006",
+      "game": "AVPFIGHT04",
+      "name": "Spanish regional capture",
+      "kind": "regional_variant",
+      "sourceIds": [
+        "wickedRound",
+        "wickedReleases"
+      ],
+      "existingId": "mega-mobile-033",
+      "edition": "Wicked_Witch_Elite_Systems_J2ME_2004_176x208",
+      "evidenceTier": "captioned_individual_screenshot_page",
+      "captionOrTextClaim": "Spanish-language captured build; not evidence of cosmetic sprite variant.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "original_capture",
+        "state_sequence",
+        "game_version"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avp3db06-001",
+      "game": "AVP3DB06",
+      "name": "Playable rail shooter",
+      "kind": "mode",
+      "sourceIds": [
+        "brewArchive",
+        "brewGame"
+      ],
+      "existingId": null,
+      "edition": "Superscape_BREW_2006",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Automatic forward movement, aiming by keypad; no free 3D movement.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "original_capture",
+        "state_sequence",
+        "game_version"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avp3db06-002",
+      "game": "AVP3DB06",
+      "name": "Story mode",
+      "kind": "mode",
+      "sourceIds": [
+        "brewGame",
+        "brewArchive"
+      ],
+      "existingId": null,
+      "edition": "Superscape_BREW_2006",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Five levels including Queen ending; BREW build.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "original_capture",
+        "state_sequence",
+        "game_version"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avp3db06-003",
+      "game": "AVP3DB06",
+      "name": "Timed mode",
+      "kind": "mode",
+      "sourceIds": [
+        "brewGame",
+        "brewArchive"
+      ],
+      "existingId": null,
+      "edition": "Superscape_BREW_2006",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Unlockable by story; distinct timed HUD.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "original_capture",
+        "state_sequence",
+        "game_version"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avp3db06-004",
+      "game": "AVP3DB06",
+      "name": "Survival mode",
+      "kind": "mode",
+      "sourceIds": [
+        "brewGame",
+        "brewArchive"
+      ],
+      "existingId": null,
+      "edition": "Superscape_BREW_2006",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Survival separate mode, endless waves not necessarily final.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "original_capture",
+        "state_sequence",
+        "game_version"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avp3db06-005",
+      "game": "AVP3DB06",
+      "name": "Alien Queen boss",
+      "kind": "boss",
+      "sourceIds": [
+        "brewArchive",
+        "brewGame"
+      ],
+      "existingId": "mega-mobile-038",
+      "edition": "Superscape_BREW_2006",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Final queen battle, 3D model in BREW 2006 not movie puppet.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avp3db06-006",
+      "game": "AVP3DB06",
+      "name": "Alien Warrior wall leap",
+      "kind": "creature",
+      "sourceIds": [
+        "brewArchive",
+        "brewGame"
+      ],
+      "existingId": "mega-mobile-037",
+      "edition": "Superscape_BREW_2006",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Crawler jumps from walls and ceilings in same rail shooter.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avp3db06-007",
+      "game": "AVP3DB06",
+      "name": "Predator ranged enemy",
+      "kind": "character",
+      "sourceIds": [
+        "brewArchive",
+        "brewGame"
+      ],
+      "existingId": "mega-mobile-039",
+      "edition": "Superscape_BREW_2006",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Predator opposing shooter; specific weapon model unverified.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avp3db06-008",
+      "game": "AVP3DB06",
+      "name": "Pyramid entrance / ice grotto",
+      "kind": "stage",
+      "sourceIds": [
+        "brewArchive",
+        "brewGame"
+      ],
+      "existingId": null,
+      "edition": "Superscape_BREW_2006",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Distinct level surroundings, five map slots total.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "master",
+        "reverse",
+        "entry_exit",
+        "interactive_props"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avp3db06-009",
+      "game": "AVP3DB06",
+      "name": "Story-mode armament (5 final)",
+      "kind": "weapon",
+      "sourceIds": [
+        "brewGame",
+        "brewArchive"
+      ],
+      "existingId": null,
+      "edition": "Superscape_BREW_2006",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Released promotional description lists five human/alien weapons, not names.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "reload",
+        "projectile_or_hit"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avp3db06-010",
+      "game": "AVP3DB06",
+      "name": "Early E3 demo (7 planned)",
+      "kind": "prototype",
+      "sourceIds": [
+        "brewPreview",
+        "brewArchive"
+      ],
+      "existingId": null,
+      "edition": "Superscape_BREW_2006",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "2005 early preview says seven unlockable guns; 2006 published blurb says five. Count is a build discrepancy.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "original_capture",
+        "state_sequence",
+        "game_version"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-lastgb93-001",
+      "game": "LASTGB93",
+      "name": "Last Predator — side scrolling",
+      "kind": "character",
+      "sourceIds": [
+        "gbGame",
+        "gbSheetIndex"
+      ],
+      "existingId": "v25-39",
+      "edition": "Game_Boy_1993",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Last of his clan lone protagonist, 1993 monochrome Game Boy.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-lastgb93-002",
+      "game": "LASTGB93",
+      "name": "Facehugger",
+      "kind": "creature",
+      "sourceIds": [
+        "gbGame",
+        "gbSheetIndex"
+      ],
+      "existingId": "v25-40",
+      "edition": "Game_Boy_1993",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Hatches from egg; not PSP Facehugger husk.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-lastgb93-003",
+      "game": "LASTGB93",
+      "name": "Chestburster",
+      "kind": "creature",
+      "sourceIds": [
+        "gbGame",
+        "gbSheetIndex"
+      ],
+      "existingId": "v25-41",
+      "edition": "Game_Boy_1993",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Larval enemy of this side-scrolling game.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-lastgb93-004",
+      "game": "LASTGB93",
+      "name": "Alien Warrior",
+      "kind": "creature",
+      "sourceIds": [
+        "gbGame",
+        "gbSheetIndex"
+      ],
+      "existingId": "v25-42",
+      "edition": "Game_Boy_1993",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Standard adult opponent, independent from AVP Jaguar.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-lastgb93-005",
+      "game": "LASTGB93",
+      "name": "Queen final boss",
+      "kind": "boss",
+      "sourceIds": [
+        "gbGame",
+        "gbSheetIndex"
+      ],
+      "existingId": "v25-43",
+      "edition": "Game_Boy_1993",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Queen on Alpha Centauri 3; only title sprite index presently available.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-lastgb93-006",
+      "game": "LASTGB93",
+      "name": "Egg",
+      "kind": "prop",
+      "sourceIds": [
+        "gbGame",
+        "gbSheetIndex"
+      ],
+      "existingId": "v25-44",
+      "edition": "Game_Boy_1993",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Distinct closed and opened eggs.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "original_capture",
+        "state_sequence",
+        "game_version"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-lastgb93-007",
+      "game": "LASTGB93",
+      "name": "Wrist blades",
+      "kind": "weapon",
+      "sourceIds": [
+        "gbGame",
+        "gbSheetIndex"
+      ],
+      "existingId": "v25-45",
+      "edition": "Game_Boy_1993",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Default melee weapon.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "reload",
+        "projectile_or_hit"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-lastgb93-008",
+      "game": "LASTGB93",
+      "name": "Shoulder Cannon",
+      "kind": "weapon",
+      "sourceIds": [
+        "gbGame",
+        "gbSheetIndex"
+      ],
+      "existingId": "v25-46",
+      "edition": "Game_Boy_1993",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Ammo pickup-limited ranged weapon.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "reload",
+        "projectile_or_hit"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-lastgb93-009",
+      "game": "LASTGB93",
+      "name": "Cutting disc",
+      "kind": "weapon",
+      "sourceIds": [
+        "gbGame",
+        "gbSheetIndex"
+      ],
+      "existingId": "v25-47",
+      "edition": "Game_Boy_1993",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Projectile pickup and collision, separate from hand pose.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "reload",
+        "projectile_or_hit"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-lastgb93-010",
+      "game": "LASTGB93",
+      "name": "Bomb / destructible barrier",
+      "kind": "weapon",
+      "sourceIds": [
+        "gbGame",
+        "gbSheetIndex"
+      ],
+      "existingId": "v25-48",
+      "edition": "Game_Boy_1993",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Bomb opens blocked walls, not just area attack.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "reload",
+        "projectile_or_hit"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-lastgb93-011",
+      "game": "LASTGB93",
+      "name": "Cloak energy",
+      "kind": "effect",
+      "sourceIds": [
+        "gbGame",
+        "gbSheetIndex"
+      ],
+      "existingId": "v25-49",
+      "edition": "Game_Boy_1993",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Invisibility drains energy; pickup recharges.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "original_capture",
+        "state_sequence",
+        "game_version"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-lastgb93-012",
+      "game": "LASTGB93",
+      "name": "Keys and radar map",
+      "kind": "ui",
+      "sourceIds": [
+        "gbGame",
+        "gbSheetIndex"
+      ],
+      "existingId": "v25-50",
+      "edition": "Game_Boy_1993",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Doors unlocked with keys and Alien radar; original low-res UI.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "original_capture",
+        "state_sequence",
+        "game_version"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avp2pc01-001",
+      "game": "AVP2PC01",
+      "name": "PredAlien encounter",
+      "kind": "creature",
+      "sourceIds": [
+        "avp2Pred",
+        "avp2Game"
+      ],
+      "existingId": null,
+      "edition": "Windows_2001_1024x768",
+      "evidenceTier": "captioned_individual_screenshot_page",
+      "captionOrTextClaim": "Specific 1024×768 screenshot caption identifies PredAlien, not AVP Requiem 2007.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avp2pc01-002",
+      "game": "AVP2PC01",
+      "name": "Praetorian guard — flame encounter",
+      "kind": "creature",
+      "sourceIds": [
+        "avp2Praetorian",
+        "avp2Game"
+      ],
+      "existingId": null,
+      "edition": "Windows_2001_1024x768",
+      "evidenceTier": "captioned_individual_screenshot_page",
+      "captionOrTextClaim": "Screenshot 25440, exact target character in frame, no backside.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avp2pc01-003",
+      "game": "AVP2PC01",
+      "name": "Praetorian drop attack",
+      "kind": "animation",
+      "sourceIds": [
+        "avp2DropPraetorian",
+        "avp2Game"
+      ],
+      "existingId": null,
+      "edition": "Windows_2001_1024x768",
+      "evidenceTier": "captioned_individual_screenshot_page",
+      "captionOrTextClaim": "Screenshot 25444 shows entry, distinct from a generic model portrait.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "original_capture",
+        "state_sequence",
+        "game_version"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avp2pc01-004",
+      "game": "AVP2PC01",
+      "name": "Weyland-Yutani Exosuit boss",
+      "kind": "boss",
+      "sourceIds": [
+        "avp2WYSuit",
+        "avp2Game"
+      ],
+      "existingId": null,
+      "edition": "Windows_2001_1024x768",
+      "evidenceTier": "captioned_individual_screenshot_page",
+      "captionOrTextClaim": "Enemy exosuit in Marine boss, NOT player-operated ALICE suit.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avp2pc01-005",
+      "game": "AVP2PC01",
+      "name": "ALICE USCM Exosuit — player",
+      "kind": "vehicle",
+      "sourceIds": [
+        "avp2ALICE",
+        "avp2Game"
+      ],
+      "existingId": null,
+      "edition": "Windows_2001_1024x768",
+      "evidenceTier": "captioned_individual_screenshot_page",
+      "captionOrTextClaim": "Marine-operated ALICE power exosuit, not hostile WY boss.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "side",
+        "back",
+        "top",
+        "damage_states"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avp2pc01-006",
+      "game": "AVP2PC01",
+      "name": "Xenomorph Empress — climax",
+      "kind": "boss",
+      "sourceIds": [
+        "avp2Screens",
+        "avp2Game"
+      ],
+      "existingId": null,
+      "edition": "Windows_2001_1024x768",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Gallery identifies 'Empress'; frame-specific URL and 3D model unverified.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avp2pc01-007",
+      "game": "AVP2PC01",
+      "name": "Alien Queen",
+      "kind": "creature",
+      "sourceIds": [
+        "avp2Screens",
+        "avp2Game"
+      ],
+      "existingId": null,
+      "edition": "Windows_2001_1024x768",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Also in gallery, do not merge with Empress automatically.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avp2pc01-008",
+      "game": "AVP2PC01",
+      "name": "Lt. Harrison Marine",
+      "kind": "character",
+      "sourceIds": [
+        "avp2Game",
+        "avp2Screens"
+      ],
+      "existingId": null,
+      "edition": "Windows_2001_1024x768",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Playable Marine campaign and welding torch, ComTech Hacking Device.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avp2pc01-009",
+      "game": "AVP2PC01",
+      "name": "Dr. Eisenberg synthetic reveal",
+      "kind": "character",
+      "sourceIds": [
+        "avp2Game",
+        "avp2Screens"
+      ],
+      "existingId": null,
+      "edition": "Windows_2001_1024x768",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Character synthetic twist from game, no generic Scientist clone model.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avp2pc01-010",
+      "game": "AVP2PC01",
+      "name": "General Rykov — human opponent",
+      "kind": "character",
+      "sourceIds": [
+        "avp2Game",
+        "avp2Screens"
+      ],
+      "existingId": null,
+      "edition": "Windows_2001_1024x768",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Predator arch-rival and dropship; separate from 1999 game.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avp2pc01-011",
+      "game": "AVP2PC01",
+      "name": "Predator net gun",
+      "kind": "weapon",
+      "sourceIds": [
+        "avp2Game",
+        "avp2Screens"
+      ],
+      "existingId": null,
+      "edition": "Windows_2001_1024x768",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Projectile/net trapping status, separate from 2010 model.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "reload",
+        "projectile_or_hit"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avp2pc01-012",
+      "game": "AVP2PC01",
+      "name": "Predator Charge Emitter",
+      "kind": "equipment",
+      "sourceIds": [
+        "avp2Game",
+        "avp2Screens"
+      ],
+      "existingId": null,
+      "edition": "Windows_2001_1024x768",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Predator hacking tool, not energy pistol or plasma bolt.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "original_capture",
+        "state_sequence",
+        "game_version"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avp2pc01-013",
+      "game": "AVP2PC01",
+      "name": "Marine Motion Tracker",
+      "kind": "equipment",
+      "sourceIds": [
+        "avp2Game",
+        "avp2Screens"
+      ],
+      "existingId": null,
+      "edition": "Windows_2001_1024x768",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "In-game 2001 UI tracker, not M314 film prop.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "original_capture",
+        "state_sequence",
+        "game_version"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avp2pc01-014",
+      "game": "AVP2PC01",
+      "name": "DM Auriga",
+      "kind": "stage",
+      "sourceIds": [
+        "avp2Screens",
+        "avp2Game"
+      ],
+      "existingId": null,
+      "edition": "Windows_2001_1024x768",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Multiplayer map based on Resurrection; not ship geometry film proof.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "master",
+        "reverse",
+        "entry_exit",
+        "interactive_props"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avp2pc01-015",
+      "game": "AVP2PC01",
+      "name": "DM Leadworks",
+      "kind": "stage",
+      "sourceIds": [
+        "avp2Screens",
+        "avp2Game"
+      ],
+      "existingId": null,
+      "edition": "Windows_2001_1024x768",
+      "evidenceTier": "game_specific_text",
+      "captionOrTextClaim": "Multiplayer map inspired by Alien3 prison, independent blockout.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "master",
+        "reverse",
+        "entry_exit",
+        "interactive_props"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avp99pc-001",
+      "game": "AVP99PC",
+      "name": "Xenoborg",
+      "kind": "creature",
+      "sourceIds": [
+        "avp99Screens",
+        "avp99Android"
+      ],
+      "existingId": null,
+      "edition": "PC_1999_original",
+      "evidenceTier": "captioned_individual_screenshot_page",
+      "captionOrTextClaim": "1999 cybernetic Alien enemy, do not confuse with synth in AVP2.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avp99pc-002",
+      "game": "AVP99PC",
+      "name": "Android vs Praetorian",
+      "kind": "creature",
+      "sourceIds": [
+        "avp99Android",
+        "avp99Screens"
+      ],
+      "existingId": null,
+      "edition": "PC_1999_original",
+      "evidenceTier": "captioned_individual_screenshot_page",
+      "captionOrTextClaim": "Screenshot 6132 includes both enemy species, not screen proof of attack animation.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avp99pc-003",
+      "game": "AVP99PC",
+      "name": "PredAlien",
+      "kind": "creature",
+      "sourceIds": [
+        "avp99Screens",
+        "avp99Android"
+      ],
+      "existingId": null,
+      "edition": "PC_1999_original",
+      "evidenceTier": "captioned_individual_screenshot_page",
+      "captionOrTextClaim": "1999 PredAlien independent from 2001/2007 species.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avp99pc-004",
+      "game": "AVP99PC",
+      "name": "Alien Queen",
+      "kind": "boss",
+      "sourceIds": [
+        "avp99Screens",
+        "avp99Android"
+      ],
+      "existingId": null,
+      "edition": "PC_1999_original",
+      "evidenceTier": "captioned_individual_screenshot_page",
+      "captionOrTextClaim": "Boss of 1999, don't substitute 2001 Empress.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "idle",
+        "attack",
+        "death"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avp99pc-005",
+      "game": "AVP99PC",
+      "name": "Predator Smart Disk targeting",
+      "kind": "weapon",
+      "sourceIds": [
+        "avp99Screens",
+        "avp99Android"
+      ],
+      "existingId": null,
+      "edition": "PC_1999_original",
+      "evidenceTier": "captioned_individual_screenshot_page",
+      "captionOrTextClaim": "Predator disc view from 1999 title; charged visual mode distinct.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "rear",
+        "reload",
+        "projectile_or_hit"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    },
+    {
+      "id": "v72-avp99pc-006",
+      "game": "AVP99PC",
+      "name": "Marine flare / night vision",
+      "kind": "equipment",
+      "sourceIds": [
+        "avp99Screens",
+        "avp99Android"
+      ],
+      "existingId": null,
+      "edition": "PC_1999_original",
+      "evidenceTier": "captioned_individual_screenshot_page",
+      "captionOrTextClaim": "UI states and effects, not separate firearm models.",
+      "releaseStatus": "retail",
+      "visibility": "expected_in_game_pending_pixel_match",
+      "locationInVideo": null,
+      "cutOrConcept": "not_claimed",
+      "requiredViews": [
+        "original_capture",
+        "state_sequence",
+        "game_version"
+      ],
+      "approvedViews": [],
+      "sourceImagesInspected": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "spriteStatus": "not_produced",
+      "liveAnimationStatus": "not_verified",
+      "missingTechnicalComponents": [],
+      "risks": [
+        "pixel_match_pending",
+        "not_a_full_turnaround"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "v72-excl-1",
+      "game": "PSP07",
+      "name": "Predalien boss",
+      "status": "not_retail_gameplay_enemy",
+      "reason": "PSP title has no Predalien, despite the film.",
+      "sourceIds": [
+        "pspGame",
+        "pspEnemies"
+      ],
+      "scope": "2007_retail_PSP_story",
+      "certifiedPixels": false
+    },
+    {
+      "id": "v72-excl-2",
+      "game": "PSP07",
+      "name": "Runner as live enemy",
+      "status": "not_retail_gameplay_enemy",
+      "reason": "Dead dogs/cattle do not correspond to in-game Runner type.",
+      "sourceIds": [
+        "pspEnemies"
+      ],
+      "scope": "2007_retail_PSP_story",
+      "certifiedPixels": false
+    },
+    {
+      "id": "v72-excl-3",
+      "game": "PSP07",
+      "name": "Live Facehugger encounter",
+      "status": "not_retail_gameplay_enemy",
+      "reason": "Dead husks collected; no walking huggers in levels outside intro video.",
+      "sourceIds": [
+        "pspEnemies"
+      ],
+      "scope": "2007_retail_PSP_story",
+      "certifiedPixels": false
+    },
+    {
+      "id": "v72-excl-4",
+      "game": "PSP07",
+      "name": "Alien Queen boss",
+      "status": "not_retail_gameplay_enemy",
+      "reason": "Queen is brief final cinematic creature; final played boss is helicopter.",
+      "sourceIds": [
+        "pspEnemies"
+      ],
+      "scope": "2007_retail_PSP_story",
+      "certifiedPixels": false
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "v72-cf-01",
+      "type": "edition_unlock",
+      "game": "AVPRM07",
+      "claimA": {
+        "sourceId": "mobileHerboek",
+        "value": "Predator unlock after three Alien levels"
+      },
+      "claimB": {
+        "sourceId": "mobileRequiem",
+        "value": "Five Alien campaign levels then six Predator levels"
+      },
+      "resolution": "Unresolved without J2ME/BREW retail build; store 5+6 structure and separate unlock milestone.",
+      "scope": "version_specific"
+    },
+    {
+      "id": "v72-cf-02",
+      "type": "game_mode",
+      "game": "AVPRM07",
+      "claimA": {
+        "sourceId": "mobilePress",
+        "value": "Massively multiplayer tournament wording"
+      },
+      "claimB": {
+        "sourceId": "mobileHerboek",
+        "value": "Asynchronous uploaded scores, every two weeks, no real-time matches"
+      },
+      "resolution": "Canonical game mode described as networked ranking, not real-time multiplayer."
+    },
+    {
+      "id": "v72-cf-03",
+      "type": "pre_release_vs_shipped_weapon_count",
+      "game": "AVP3DB06",
+      "claimA": {
+        "sourceId": "brewPreview",
+        "value": "2005 E3 early tech demo planned seven unlockable weapons"
+      },
+      "claimB": {
+        "sourceId": "brewGame",
+        "value": "2006 published game lists five human/alien weapons"
+      },
+      "resolution": "Keep 7 as early plan and 5 as shipped marketing count; do not invent 7 retail models."
+    },
+    {
+      "id": "v72-cf-04",
+      "type": "species_roster",
+      "game": "PSP07",
+      "claimA": {
+        "sourceId": "pspEnemies",
+        "value": "No in-level live Facehuggers, Runners, Predalien; Queen cinematic only"
+      },
+      "claimB": {
+        "sourceId": "pspGame",
+        "value": "Game based on movie with these larger franchise species"
+      },
+      "resolution": "Keep retail game's confirmed on-screen enemies separate from film bestiary and husk objectives."
+    }
+  ],
+  "observations": [
+    {
+      "sourceId": "pspScreen",
+      "game": "PSP07",
+      "method": "web_image_query_thumbnail",
+      "description": "Two visible PSP screenshots in search: Predator seen from behind near Emergency courtyard facing Aliens, and corridor melee with target interface. No orthographic front/side.",
+      "rights": "not_cleared",
+      "certifiedView": false
+    }
+  ],
+  "missionsPSP": [
+    {
+      "number": 1,
+      "name": "Arrival",
+      "chapterSourceId": "pspChapters",
+      "chapterTime": "0:01:14",
+      "frameInspected": false
+    },
+    {
+      "number": 2,
+      "name": "The Crash Site",
+      "chapterSourceId": "pspChapters",
+      "chapterTime": "0:08:28",
+      "frameInspected": false
+    },
+    {
+      "number": 3,
+      "name": "Upper Sewers",
+      "chapterSourceId": "pspChapters",
+      "chapterTime": "0:18:59",
+      "frameInspected": false
+    },
+    {
+      "number": 4,
+      "name": "Deep Sewers",
+      "chapterSourceId": "pspChapters",
+      "chapterTime": "0:27:57",
+      "frameInspected": false
+    },
+    {
+      "number": 5,
+      "name": "Suburbs",
+      "chapterSourceId": "pspChapters",
+      "chapterTime": "0:38:23",
+      "frameInspected": false
+    },
+    {
+      "number": 6,
+      "name": "Forest",
+      "chapterSourceId": "pspChapters",
+      "chapterTime": "0:48:56",
+      "frameInspected": false
+    },
+    {
+      "number": 7,
+      "name": "High School",
+      "chapterSourceId": "pspChapters",
+      "chapterTime": "0:52:42",
+      "frameInspected": false
+    },
+    {
+      "number": 8,
+      "name": "Power Station Exterior",
+      "chapterSourceId": "pspChapters",
+      "chapterTime": "1:05:20",
+      "frameInspected": false
+    },
+    {
+      "number": 9,
+      "name": "The Power Station",
+      "chapterSourceId": "pspChapters",
+      "chapterTime": "1:16:14",
+      "frameInspected": false
+    },
+    {
+      "number": 10,
+      "name": "Cemetery",
+      "chapterSourceId": "pspChapters",
+      "chapterTime": "1:29:59",
+      "frameInspected": false
+    },
+    {
+      "number": 11,
+      "name": "Back Streets",
+      "chapterSourceId": "pspChapters",
+      "chapterTime": "1:37:58",
+      "frameInspected": false
+    },
+    {
+      "number": 12,
+      "name": "Store",
+      "chapterSourceId": "pspChapters",
+      "chapterTime": "1:51:29",
+      "frameInspected": false
+    },
+    {
+      "number": 13,
+      "name": "Main Street",
+      "chapterSourceId": "pspChapters",
+      "chapterTime": "1:59:29",
+      "frameInspected": false
+    },
+    {
+      "number": 14,
+      "name": "Hospital Exterior",
+      "chapterSourceId": "pspChapters",
+      "chapterTime": "2:07:49",
+      "frameInspected": false
+    },
+    {
+      "number": 15,
+      "name": "Hospital Interior",
+      "chapterSourceId": "pspChapters",
+      "chapterTime": "2:15:57",
+      "frameInspected": false
+    }
+  ],
+  "review": {
+    "records": 127,
+    "byGame": {
+      "PSP07": 36,
+      "AVPRM07": 18,
+      "UNLEASH03": 14,
+      "AVP2DM04": 10,
+      "AVPFIGHT04": 6,
+      "AVP3DB06": 10,
+      "LASTGB93": 12,
+      "AVP2PC01": 15,
+      "AVP99PC": 6
+    },
+    "gameFamilies": 9,
+    "sourcePages": 47,
+    "sourceSpecificScreens": 21,
+    "linkedLegacyIds": 33,
+    "pspStages": 15,
+    "excludedPSPSpecies": 4,
+    "knownConflicts": 4,
+    "partialThumbnailObservations": 1,
+    "assetImagesCertified": 0,
+    "productionReady": 0,
+    "rightsCleared": 0,
+    "distinctNewSpeciesCertified": 0
+  },
+  "rules": {
+    "newGameVersionSameTitleNotSameSprite": true,
+    "captionPageNotPixelAudit": true,
+    "negativeEvidenceMustStayScoped": true,
+    "pspQueenCutsceneNotGameBoss": true,
+    "mobileTournamentScoresNotLivePvP": true,
+    "portSizesNotHighRes": true,
+    "cutContentRequiresVersionEvidence": true,
+    "originalImageFilesStored": false
+  }
+}

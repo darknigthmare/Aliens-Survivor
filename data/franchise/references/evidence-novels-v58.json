@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "gibson": "https://titanbooks.com/70649-alien-alien-3-the-unproduced-screenplay-by-william-gibson/",
+    "gibsonpb": "https://titanbooks.com/71047-alien-alien-3-the-unproduced-screenplay-by-william-gibson/"
+  },
+  "records": [
+    {
+      "id": "v58-novels-001",
+      "work": "Alien 3 Pat Cadigan adaptation of Gibson first draft",
+      "kind": "edition",
+      "name": "Hardback 2021 ISBN 9781789097528",
+      "sourceIds": [
+        "gibson",
+        "gibsonpb"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "note": "Novel based on unproduced first draft; not the 1992 film."
+    },
+    {
+      "id": "v58-novels-002",
+      "work": "Alien 3 Pat Cadigan adaptation of Gibson first draft",
+      "kind": "edition",
+      "name": "Paperback 2022 ISBN 9781803361130",
+      "sourceIds": [
+        "gibson",
+        "gibsonpb"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "note": "Novel based on unproduced first draft; not the 1992 film."
+    },
+    {
+      "id": "v58-novels-003",
+      "work": "Alien 3 Pat Cadigan adaptation of Gibson first draft",
+      "kind": "faction",
+      "name": "Union of Progressive Peoples",
+      "sourceIds": [
+        "gibson"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v58-novels-004",
+      "work": "Alien 3 Pat Cadigan adaptation of Gibson first draft",
+      "kind": "faction",
+      "name": "Weapons Division",
+      "sourceIds": [
+        "gibson"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v58-novels-005",
+      "work": "Alien 3 Pat Cadigan adaptation of Gibson first draft",
+      "kind": "location",
+      "name": "Anchorpoint station",
+      "sourceIds": [
+        "gibson"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v58-novels-006",
+      "work": "Alien 3 Pat Cadigan adaptation of Gibson first draft",
+      "kind": "location",
+      "name": "Gateway Station",
+      "sourceIds": [
+        "gibson"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v58-novels-007",
+      "work": "Alien 3 Pat Cadigan adaptation of Gibson first draft",
+      "kind": "location",
+      "name": "Sulaco UPP boarding",
+      "sourceIds": [
+        "gibson"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v58-novels-008",
+      "work": "Alien 3 Pat Cadigan adaptation of Gibson first draft",
+      "kind": "creature_lead",
+      "name": "Genetically modified xenomorph hybrid",
+      "sourceIds": [
+        "gibson"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "note": "Publisher description does not specify anatomy; original interpretation must not be marked 1:1."
+    }
+  ],
+  "review": "Source pages/search extracts checked on 2026-11-29; only explicit observedViews were directly inspected. Some rows revalidate previous entries rather than introduce new identities."
+}

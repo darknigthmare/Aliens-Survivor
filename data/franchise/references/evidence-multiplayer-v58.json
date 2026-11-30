@@ -1,0 +1,1106 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "recon": "https://store.steampowered.com/app/219441/Aliens_Colonial_Marines_Reconnaissance_Pack/",
+    "acmdlc": "https://avp.fandom.com/wiki/Aliens%3A_Colonial_Marines_downloadable_content",
+    "mobydlc": "https://www.mobygames.com/game/61055/aliens-colonial-marines-reconnaissance-pack/",
+    "avp2maps": "https://weyland.fandom.com/wiki/Aliens_v_Predator_2",
+    "primal": "https://www.avpgalaxy.net/games/avp2/primal-hunt-review/",
+    "patch": "https://avpunknown.com/avp2master/downloads.htm",
+    "avp2010": "https://www.avpgalaxy.net/games/aliens-vs-predator-2010/multiplayer-skins/"
+  },
+  "records": [
+    {
+      "id": "v58-multiplayer-001",
+      "work": "Colonial Marines Reconnaissance 2013",
+      "kind": "deathmatch_map",
+      "name": "Shipwreck",
+      "sourceIds": [
+        "recon",
+        "acmdlc",
+        "mobydlc"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v58-multiplayer-002",
+      "work": "Colonial Marines Reconnaissance 2013",
+      "kind": "survivor_map",
+      "name": "Off the Grid",
+      "sourceIds": [
+        "recon",
+        "acmdlc",
+        "mobydlc"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v58-multiplayer-003",
+      "work": "Colonial Marines Reconnaissance 2013",
+      "kind": "deathmatch_map",
+      "name": "Grief",
+      "sourceIds": [
+        "acmdlc"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "sourceTier": "secondary_named_map"
+    },
+    {
+      "id": "v58-multiplayer-004",
+      "work": "Colonial Marines Reconnaissance 2013",
+      "kind": "deathmatch_map",
+      "name": "Autopsy",
+      "sourceIds": [
+        "acmdlc"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "sourceTier": "secondary_named_map"
+    },
+    {
+      "id": "v58-multiplayer-005",
+      "work": "Colonial Marines Bug Hunt 2013",
+      "kind": "survival_map",
+      "name": "Broadside",
+      "sourceIds": [
+        "acmdlc"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "sourceTier": "secondary"
+    },
+    {
+      "id": "v58-multiplayer-006",
+      "work": "Colonial Marines Bug Hunt 2013",
+      "kind": "survival_map",
+      "name": "Mercenary",
+      "sourceIds": [
+        "acmdlc"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "sourceTier": "secondary"
+    },
+    {
+      "id": "v58-multiplayer-007",
+      "work": "Colonial Marines Bug Hunt 2013",
+      "kind": "survival_map",
+      "name": "Tribute",
+      "sourceIds": [
+        "acmdlc"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "sourceTier": "secondary"
+    },
+    {
+      "id": "v58-multiplayer-008",
+      "work": "Colonial Marines Reconnaissance 2013",
+      "kind": "unresolved_variant_family",
+      "name": "Xeno skins",
+      "sourceIds": [
+        "recon",
+        "mobydlc"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "note": "No official individual names found; do not invent a count per class."
+    },
+    {
+      "id": "v58-multiplayer-009",
+      "work": "Colonial Marines Reconnaissance 2013",
+      "kind": "unresolved_variant_family",
+      "name": "Xeno heads",
+      "sourceIds": [
+        "recon",
+        "mobydlc"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "note": "No official individual names found; do not invent a count per class."
+    },
+    {
+      "id": "v58-multiplayer-010",
+      "work": "Colonial Marines Reconnaissance 2013",
+      "kind": "unresolved_variant_family",
+      "name": "Xeno fatalities",
+      "sourceIds": [
+        "recon",
+        "mobydlc"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "note": "No official individual names found; do not invent a count per class."
+    },
+    {
+      "id": "v58-multiplayer-011",
+      "work": "AVP2 PC 2001",
+      "kind": "map_lead",
+      "name": "A Lesser Fate",
+      "sourceIds": [
+        "avp2maps"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "sourceTier": "secondary; map filename and patch attribution pending"
+    },
+    {
+      "id": "v58-multiplayer-012",
+      "work": "AVP2 PC 2001",
+      "kind": "map_lead",
+      "name": "Bunker",
+      "sourceIds": [
+        "avp2maps"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "sourceTier": "secondary; map filename and patch attribution pending"
+    },
+    {
+      "id": "v58-multiplayer-013",
+      "work": "AVP2 PC 2001",
+      "kind": "map_lead",
+      "name": "Colony",
+      "sourceIds": [
+        "avp2maps"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "sourceTier": "secondary; map filename and patch attribution pending"
+    },
+    {
+      "id": "v58-multiplayer-014",
+      "work": "AVP2 PC 2001",
+      "kind": "map_lead",
+      "name": "Compound",
+      "sourceIds": [
+        "avp2maps"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "sourceTier": "secondary; map filename and patch attribution pending"
+    },
+    {
+      "id": "v58-multiplayer-015",
+      "work": "AVP2 PC 2001",
+      "kind": "map_lead",
+      "name": "Depot",
+      "sourceIds": [
+        "avp2maps"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "sourceTier": "secondary; map filename and patch attribution pending"
+    },
+    {
+      "id": "v58-multiplayer-016",
+      "work": "AVP2 PC 2001",
+      "kind": "map_lead",
+      "name": "Lucifer's Fate",
+      "sourceIds": [
+        "avp2maps"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "sourceTier": "secondary; map filename and patch attribution pending"
+    },
+    {
+      "id": "v58-multiplayer-017",
+      "work": "AVP2 PC 2001",
+      "kind": "map_lead",
+      "name": "Outpost 4",
+      "sourceIds": [
+        "avp2maps"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "sourceTier": "secondary; map filename and patch attribution pending"
+    },
+    {
+      "id": "v58-multiplayer-018",
+      "work": "AVP2 PC 2001",
+      "kind": "map_lead",
+      "name": "Reservoir",
+      "sourceIds": [
+        "avp2maps"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "sourceTier": "secondary; map filename and patch attribution pending"
+    },
+    {
+      "id": "v58-multiplayer-019",
+      "work": "AVP2 PC 2001",
+      "kind": "map_lead",
+      "name": "Verloc",
+      "sourceIds": [
+        "avp2maps"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "sourceTier": "secondary; map filename and patch attribution pending"
+    },
+    {
+      "id": "v58-multiplayer-020",
+      "work": "AVP2 PC 2001",
+      "kind": "map_lead",
+      "name": "Auriga",
+      "sourceIds": [
+        "avp2maps"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "sourceTier": "secondary; map filename and patch attribution pending"
+    },
+    {
+      "id": "v58-multiplayer-021",
+      "work": "AVP2 PC 2001",
+      "kind": "map_lead",
+      "name": "Quarantine",
+      "sourceIds": [
+        "avp2maps"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "sourceTier": "secondary; map filename and patch attribution pending"
+    },
+    {
+      "id": "v58-multiplayer-022",
+      "work": "AVP2 PC 2001",
+      "kind": "map_lead",
+      "name": "Leadworks",
+      "sourceIds": [
+        "avp2maps"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "sourceTier": "secondary; map filename and patch attribution pending"
+    },
+    {
+      "id": "v58-multiplayer-023",
+      "work": "AVP2 Primal Hunt PC 2002",
+      "kind": "campaign_mission_lead",
+      "name": "New Hosts",
+      "sourceIds": [
+        "avp2maps"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "faction": "Predalien"
+    },
+    {
+      "id": "v58-multiplayer-024",
+      "work": "AVP2 Primal Hunt PC 2002",
+      "kind": "campaign_mission_lead",
+      "name": "Body Bags",
+      "sourceIds": [
+        "avp2maps"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "faction": "Predalien"
+    },
+    {
+      "id": "v58-multiplayer-025",
+      "work": "AVP2 Primal Hunt PC 2002",
+      "kind": "campaign_mission_lead",
+      "name": "Free Fall",
+      "sourceIds": [
+        "avp2maps"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "faction": "Predalien"
+    },
+    {
+      "id": "v58-multiplayer-026",
+      "work": "AVP2 Primal Hunt PC 2002",
+      "kind": "campaign_mission_lead",
+      "name": "Zeta Site",
+      "sourceIds": [
+        "avp2maps"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "faction": "Corporate Mercenary"
+    },
+    {
+      "id": "v58-multiplayer-027",
+      "work": "AVP2 Primal Hunt PC 2002",
+      "kind": "campaign_mission_lead",
+      "name": "Artifact",
+      "sourceIds": [
+        "avp2maps"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "faction": "Corporate Mercenary"
+    },
+    {
+      "id": "v58-multiplayer-028",
+      "work": "AVP2 Primal Hunt PC 2002",
+      "kind": "campaign_mission_lead",
+      "name": "Severance",
+      "sourceIds": [
+        "avp2maps"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "faction": "Corporate Mercenary"
+    },
+    {
+      "id": "v58-multiplayer-029",
+      "work": "AVP2 Primal Hunt PC 2002",
+      "kind": "campaign_mission_lead",
+      "name": "Legend",
+      "sourceIds": [
+        "avp2maps"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "faction": "Predator"
+    },
+    {
+      "id": "v58-multiplayer-030",
+      "work": "AVP2 Primal Hunt PC 2002",
+      "kind": "campaign_mission_lead",
+      "name": "Stasis",
+      "sourceIds": [
+        "avp2maps"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "faction": "Predator"
+    },
+    {
+      "id": "v58-multiplayer-031",
+      "work": "AVP2 Primal Hunt PC 2002",
+      "kind": "campaign_mission_lead",
+      "name": "Honor and Death",
+      "sourceIds": [
+        "avp2maps"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "faction": "Predator"
+    },
+    {
+      "id": "v58-multiplayer-032",
+      "work": "AVP2 Primal Hunt PC 2002",
+      "kind": "multiplayer_mechanic",
+      "name": "Predator self-destruct",
+      "sourceIds": [
+        "primal"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "note": "Mechanics and existing weapons; not new visual identities."
+    },
+    {
+      "id": "v58-multiplayer-033",
+      "work": "AVP2 Primal Hunt PC 2002",
+      "kind": "multiplayer_mechanic",
+      "name": "Energy Flechette",
+      "sourceIds": [
+        "primal"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "note": "Mechanics and existing weapons; not new visual identities."
+    },
+    {
+      "id": "v58-multiplayer-034",
+      "work": "AVP2 Primal Hunt PC 2002",
+      "kind": "multiplayer_mechanic",
+      "name": "Marine and Corporate sentry",
+      "sourceIds": [
+        "primal"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "note": "Mechanics and existing weapons; not new visual identities."
+    },
+    {
+      "id": "v58-multiplayer-035",
+      "work": "AVP2 Primal Hunt PC 2002",
+      "kind": "multiplayer_mechanic",
+      "name": "Marine and Corporate turret",
+      "sourceIds": [
+        "primal"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "note": "Mechanics and existing weapons; not new visual identities."
+    },
+    {
+      "id": "v58-multiplayer-036",
+      "work": "AVP2 Primal Hunt PC 2002",
+      "kind": "multiplayer_mechanic",
+      "name": "Movement under stun or EMP",
+      "sourceIds": [
+        "primal"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "note": "Mechanics and existing weapons; not new visual identities."
+    },
+    {
+      "id": "v58-multiplayer-037",
+      "work": "AVP2 Primal Hunt PC 2002",
+      "kind": "unresolved_map_family",
+      "name": "Four added multiplayer maps",
+      "sourceIds": [
+        "primal"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "note": "Four reported; names still unverified."
+    },
+    {
+      "id": "v58-multiplayer-038",
+      "work": "AVP2 1.0.9.6 PC",
+      "kind": "language_build",
+      "name": "English",
+      "sourceIds": [
+        "patch"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "note": "Archive lists official updates; language-specific art changes not established."
+    },
+    {
+      "id": "v58-multiplayer-039",
+      "work": "AVP2 1.0.9.6 PC",
+      "kind": "language_build",
+      "name": "German",
+      "sourceIds": [
+        "patch"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "note": "Archive lists official updates; language-specific art changes not established."
+    },
+    {
+      "id": "v58-multiplayer-040",
+      "work": "AVP2 1.0.9.6 PC",
+      "kind": "language_build",
+      "name": "French",
+      "sourceIds": [
+        "patch"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "note": "Archive lists official updates; language-specific art changes not established."
+    },
+    {
+      "id": "v58-multiplayer-041",
+      "work": "AVP2 1.0.9.6 PC",
+      "kind": "language_build",
+      "name": "Spanish",
+      "sourceIds": [
+        "patch"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "note": "Archive lists official updates; language-specific art changes not established."
+    },
+    {
+      "id": "v58-multiplayer-042",
+      "work": "AVP2 1.0.9.6 PC",
+      "kind": "language_build",
+      "name": "Italian",
+      "sourceIds": [
+        "patch"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "note": "Archive lists official updates; language-specific art changes not established."
+    },
+    {
+      "id": "v58-multiplayer-043",
+      "work": "AVP2 1.0.9.6 PC",
+      "kind": "language_build",
+      "name": "Korean",
+      "sourceIds": [
+        "patch"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "note": "Archive lists official updates; language-specific art changes not established."
+    },
+    {
+      "id": "v58-multiplayer-044",
+      "work": "AVP 2010 MP",
+      "kind": "skin_text_recheck",
+      "name": "Warrior",
+      "sourceIds": [
+        "avp2010"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "faction": "Alien",
+      "rankInAVPGalaxy": 0,
+      "unlock": "rank"
+    },
+    {
+      "id": "v58-multiplayer-045",
+      "work": "AVP 2010 MP",
+      "kind": "skin_text_recheck",
+      "name": "Warrior Dome",
+      "sourceIds": [
+        "avp2010"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "faction": "Alien",
+      "rankInAVPGalaxy": 4,
+      "unlock": "rank"
+    },
+    {
+      "id": "v58-multiplayer-046",
+      "work": "AVP 2010 MP",
+      "kind": "skin_text_recheck",
+      "name": "Warrior Ridged",
+      "sourceIds": [
+        "avp2010"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "faction": "Alien",
+      "rankInAVPGalaxy": 10,
+      "unlock": "rank"
+    },
+    {
+      "id": "v58-multiplayer-047",
+      "work": "AVP 2010 MP",
+      "kind": "skin_text_recheck",
+      "name": "Praetorian",
+      "sourceIds": [
+        "avp2010"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "faction": "Alien",
+      "rankInAVPGalaxy": 19,
+      "unlock": "rank",
+      "note": "Gallery describes multiplayer model smaller than campaign."
+    },
+    {
+      "id": "v58-multiplayer-048",
+      "work": "AVP 2010 MP",
+      "kind": "skin_text_recheck",
+      "name": "Nethead",
+      "sourceIds": [
+        "avp2010"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "faction": "Alien",
+      "rankInAVPGalaxy": 34,
+      "unlock": "rank"
+    },
+    {
+      "id": "v58-multiplayer-049",
+      "work": "AVP 2010 MP",
+      "kind": "skin_text_recheck",
+      "name": "Number Six",
+      "sourceIds": [
+        "avp2010"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "faction": "Alien",
+      "rankInAVPGalaxy": null,
+      "unlock": "preorder"
+    },
+    {
+      "id": "v58-multiplayer-050",
+      "work": "AVP 2010 MP",
+      "kind": "skin_text_recheck",
+      "name": "Franco",
+      "sourceIds": [
+        "avp2010"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "faction": "Marine",
+      "rankInAVPGalaxy": 0,
+      "unlock": "rank"
+    },
+    {
+      "id": "v58-multiplayer-051",
+      "work": "AVP 2010 MP",
+      "kind": "skin_text_recheck",
+      "name": "Gibson",
+      "sourceIds": [
+        "avp2010"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "faction": "Marine",
+      "rankInAVPGalaxy": 2,
+      "unlock": "rank"
+    },
+    {
+      "id": "v58-multiplayer-052",
+      "work": "AVP 2010 MP",
+      "kind": "skin_text_recheck",
+      "name": "Connor",
+      "sourceIds": [
+        "avp2010"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "faction": "Marine",
+      "rankInAVPGalaxy": 5,
+      "unlock": "rank"
+    },
+    {
+      "id": "v58-multiplayer-053",
+      "work": "AVP 2010 MP",
+      "kind": "skin_text_recheck",
+      "name": "Moss",
+      "sourceIds": [
+        "avp2010"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "faction": "Marine",
+      "rankInAVPGalaxy": 13,
+      "unlock": "rank"
+    },
+    {
+      "id": "v58-multiplayer-054",
+      "work": "AVP 2010 MP",
+      "kind": "skin_text_recheck",
+      "name": "Johnson",
+      "sourceIds": [
+        "avp2010"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "faction": "Marine",
+      "rankInAVPGalaxy": 22,
+      "unlock": "rank"
+    },
+    {
+      "id": "v58-multiplayer-055",
+      "work": "AVP 2010 MP",
+      "kind": "skin_text_recheck",
+      "name": "Rookie",
+      "sourceIds": [
+        "avp2010"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "faction": "Marine",
+      "rankInAVPGalaxy": 28,
+      "unlock": "rank"
+    },
+    {
+      "id": "v58-multiplayer-056",
+      "work": "AVP 2010 MP",
+      "kind": "skin_text_recheck",
+      "name": "Van Zandt",
+      "sourceIds": [
+        "avp2010"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "faction": "Marine",
+      "rankInAVPGalaxy": 40,
+      "unlock": "rank"
+    },
+    {
+      "id": "v58-multiplayer-057",
+      "work": "AVP 2010 MP",
+      "kind": "skin_text_recheck",
+      "name": "Kaneko",
+      "sourceIds": [
+        "avp2010"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "faction": "Marine",
+      "rankInAVPGalaxy": null,
+      "unlock": "preorder"
+    },
+    {
+      "id": "v58-multiplayer-058",
+      "work": "AVP 2010 MP",
+      "kind": "skin_text_recheck",
+      "name": "Dark",
+      "sourceIds": [
+        "avp2010"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "faction": "Predator",
+      "rankInAVPGalaxy": 0,
+      "unlock": "rank"
+    },
+    {
+      "id": "v58-multiplayer-059",
+      "work": "AVP 2010 MP",
+      "kind": "skin_text_recheck",
+      "name": "Claw",
+      "sourceIds": [
+        "avp2010"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "faction": "Predator",
+      "rankInAVPGalaxy": 3,
+      "unlock": "rank"
+    },
+    {
+      "id": "v58-multiplayer-060",
+      "work": "AVP 2010 MP",
+      "kind": "skin_text_recheck",
+      "name": "Stalker",
+      "sourceIds": [
+        "avp2010"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "faction": "Predator",
+      "rankInAVPGalaxy": 9,
+      "unlock": "rank",
+      "note": "AVPGalaxy explicitly 9; v42 conflict with reported rank 7 remains until in-game proof."
+    },
+    {
+      "id": "v58-multiplayer-061",
+      "work": "AVP 2010 MP",
+      "kind": "skin_text_recheck",
+      "name": "Hunter",
+      "sourceIds": [
+        "avp2010"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "faction": "Predator",
+      "rankInAVPGalaxy": 16,
+      "unlock": "rank"
+    },
+    {
+      "id": "v58-multiplayer-062",
+      "work": "AVP 2010 MP",
+      "kind": "skin_text_recheck",
+      "name": "Wolf",
+      "sourceIds": [
+        "avp2010"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "faction": "Predator",
+      "rankInAVPGalaxy": 25,
+      "unlock": "rank"
+    },
+    {
+      "id": "v58-multiplayer-063",
+      "work": "AVP 2010 MP",
+      "kind": "skin_text_recheck",
+      "name": "Spartan",
+      "sourceIds": [
+        "avp2010"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "faction": "Predator",
+      "rankInAVPGalaxy": 31,
+      "unlock": "rank"
+    },
+    {
+      "id": "v58-multiplayer-064",
+      "work": "AVP 2010 MP",
+      "kind": "skin_text_recheck",
+      "name": "Lord",
+      "sourceIds": [
+        "avp2010"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "faction": "Predator",
+      "rankInAVPGalaxy": 37,
+      "unlock": "rank"
+    },
+    {
+      "id": "v58-multiplayer-065",
+      "work": "AVP 2010 MP",
+      "kind": "skin_text_recheck",
+      "name": "Alien",
+      "sourceIds": [
+        "avp2010"
+      ],
+      "evidenceStatus": "text_checked",
+      "reviewDate": "2026-11-29",
+      "visualStatus": "pending_visual_review",
+      "verifiedViews": [],
+      "productionAllowed": false,
+      "rights": "not_cleared",
+      "faction": "Predator",
+      "rankInAVPGalaxy": null,
+      "unlock": "preorder"
+    }
+  ],
+  "review": "Source pages/search extracts checked on 2026-11-29; only explicit observedViews were directly inspected. Some rows revalidate previous entries rather than introduce new identities."
+}
