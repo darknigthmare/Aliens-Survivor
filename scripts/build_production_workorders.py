@@ -61,11 +61,44 @@ def build():
                     "status": "MISSING" if skill.get("gameplay_status") == "spec_only" else "UNASSESSED",
                     "directionCountTarget": 0, "partSeparation": [], "requiresRightsReview": True,
                     "referenceStatus": "design_spec_only", "productionAllowed": False, "completionEvidence": []})
+    # Supplementary licensed-game research assets are NOT playable-roster entity IDs.
+    # Keep 125 original art rows unchanged and never imply 1:1 sprite completion.
+    media = read("media-original-art-backlog-v81.json")
+    assert media["version"] == "v0.81"
+    assert len(media["tasks"]) == media["count"] == 18
+    assert len({t["entityId"] for t in media["tasks"]}) == 18
+    assert not set(t["entityId"] for t in media["tasks"]) & set(entities)
+    media_stages = {
+        "enemies": ["source_frame_review", "turnaround", "atomic_parts", "idle_and_locomotion",
+                    "attack_projectiles", "hit_death", "integration", "in_game_visual_qa"],
+        "bosses": ["source_frame_review", "turnaround", "atomic_parts", "boss_poses_phases",
+                   "attack_projectiles", "hit_death", "integration", "in_game_visual_qa"],
+        "weapons": ["source_frame_review", "held_turnaround", "atomic_parts", "weapon_poses",
+                    "fire_reload", "projectile_and_impact", "integration", "in_game_visual_qa"],
+    }
+    for task in media["tasks"]:
+        assert task["productionStatus"] == "MISSING" and task["visualQA"] == "not_assessed"
+        assert task["sourceManifestSha"] == media["sourceBlobSha"]
+        assert task["rights"] == "review_required" and not task["productionAllowed"]
+        assert task["assetPaths"] == [] and task["verifiedFrameIds"] == []
+        for stage in media_stages[task["category"]]:
+            workorders.append({
+                "taskId": task["taskId"] + ":" + stage,
+                "entityId": task["entityId"], "entityName": task["name"],
+                "category": "reference_" + task["category"],
+                "continuity": task["continuity"],
+                "definitionFile": "data/media-original-art-backlog-v81.json",
+                "origin": "media_reference_only_not_playable_roster", "deliverable": stage,
+                "status": "MISSING", "directionCountTarget": task["directionCountTarget"],
+                "partSeparation": task["partSeparation"], "requiresRightsReview": True,
+                "referenceStatus": task["referenceStatus"], "productionAllowed": False,
+                "completionEvidence": []
+            })
     ids = [r["taskId"] for r in workorders]
     assert len(ids) == len(set(ids))
     assert all(not r["productionAllowed"] and not r["completionEvidence"] for r in workorders)
-    return {"scope": "Local gameplay roster and art backlog only, not the whole franchise. Workorders are checklists, not assets or completed tasks.",
-            "artEntityCount": len(entities), "skillDefinitionCount": sum(len(skills[k]) for k in ("passives", "actives", "evolutions")),
+    return {"scope": "Local 125-entity gameplay roster + 18 licensed-media visual research assets (not playable entities). Workorders are checklists, not sprites or completion claims.",
+            "artEntityCount": len(entities), "mediaResearchEntityCount": media["count"], "skillDefinitionCount": sum(len(skills[k]) for k in ("passives", "actives", "evolutions")),
             "workorderCount": len(workorders), "byCategory": dict(Counter(r["category"] for r in workorders)),
             "originalEntityCount": sum(source == "original-expansion.json" for _, source, _ in entities.values()),
             "workorders": workorders}
