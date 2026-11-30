@@ -200,3 +200,7 @@ La [bible 111](docs/bible/111_GAME_ORIGINAL_VISUAL_QA.md) et [l'audit Alien_base
 ## v0.98 — Fandom/Xenopedia P2 : tous les médias
 
 [Chapitre 130](docs/bible/130_FANDOM_P2_MEDIA_EDITIONS_V98.md) : **128 dossiers P2** repris sans doublons de v0.92, **21 recherches par sujet**, **11 rapprochements de noms Alien RPG**, **96 pistes encore sans source spécifique**, correction du classement des véhicules **MX11A1 / XT-37** ; AVP2 Predalien, Matriarch, XL1, Winged Alien Head, Smart Shield coupé, Evolution et figurines restent séparés de la continuité cinéma. [Copie exacte de la base](data/franchise/references/fandom-p2-media-edition-triage-v98.json) ; le script `scripts/export_fandom_p2_v98.py` produit **768 tâches de vérification** (pas des sprites). CI `validate_fandom_p2_v98.py` ; aucun visuel 1:1, droit ou gameplay homologué.
+
+## v0.99 — P2 : recherche par sources originales
+
+[Chapitre 131](docs/bible/131_FANDOM_P2_SOURCE_DIFFERENTIAL_V99.md) : **96** pistes seulement catégorisées en v98, **44** liaisons génériques incorrectes « jeux vidéo », **25** dossiers approfondis (Goreburster/Kidnapped, Bone Bison et Bud/Kalisk, Blackout Mendel, Trixie, Reapers, Wraith, Batman/Aliens II, Snark, Badlands, etc.), **71** encore sans source spécifique. [Copie du registre central v99](data/franchise/references/fandom-p2-source-differential-v99.json) : zéro sprite homologué, export CSV **96 lignes** qui **réutilisent les 576 tâches de contrôle v98** sans doublons. Vérification `python3 scripts/validate_fandom_p2_source_v99.py`.
