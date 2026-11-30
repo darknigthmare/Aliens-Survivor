@@ -143,3 +143,7 @@ Tous les éléments de contenu de la bible sont **PLANIFIÉS**, sauf preuve expl
 ## v0.71 — Rogue Evolved, Infestation DS, Colonial Marines MP
 
 [Chapitre 101](docs/bible/101_ROGUE_INFESTATION_ACM_AUDIT.md) : **87 fiches** de preuves documentaires sur cinq jeux/éditions, **28 sources**, **14 repères vidéo à inspecter**, et six corrections de nomenclature/continuité. Le [registre v0.71](data/franchise/references/games-specific-audit-v71.json) sépare Rogue Incursion VR (2024) d'Evolved Edition (2025), décrit les cinq boss de Infestation et précise les cosmétiques Alien: Colonial Marines. Export de tâches JSON/CSV en CI. Aucun sprite ni angle 1:1 certifié.
+
+## v0.72 — PSP, mobiles oubliés, Game Boy et AVP classiques
+
+[Chapitre 102](docs/bible/102_PSP_MOBILE_PC_GAME_GAPS.md) : **127 nouveaux dossiers ciblés** dans neuf familles de jeux, 47 pages de références (dont 21 pages de captures individuelles), 15 missions PSP et quatre exclusions de castes/rencontres non présentes. [Registre v0.72](data/franchise/references/games-mobile-psp-evidence-v72.json), générateur de workorders JSON/CSV et correction rétroactive de la perspective d'AVP Requiem mobile. Aucun asset 1:1 définitif ni droit présumé.
