@@ -81,7 +81,7 @@
     },
     "tiger": {
       "url": "https://pexy.io/game/operation-aliens-tiger-handheld/",
-      "scope": "community emulator description of 1994 Tiger fixed LCD",
+      "scope": "Secondary emulation listing says 1994 Tiger Electronic LCD release; other historical collector sources call it cancelled/unreleased. Retail distribution status disputed; exact working prototype MAME set is not proof of wide retail shipping.",
       "verifiedFrameCount": 0,
       "artReusePermission": false
     },
@@ -771,7 +771,7 @@
       "gameplayImplemented": false,
       "thirdPartyArtCopied": false,
       "visualAccuracyStatus": "NOT_1_TO_1_APPROVED",
-      "note": "Foundry map tokens and boxed art are not automatically identical",
+      "note": "Foundry map tokens and boxed art are not automatically identical Free League spells vessel USS Fidanza.",
       "existingWorkFieldMatches": [],
       "indexDetectionScope": "only parsed `work`/`game`/`medium`/`media`/`title` fields, not every mention within 175 documents"
     },
@@ -854,7 +854,8 @@
       "visualAccuracyStatus": "NOT_1_TO_1_APPROVED",
       "note": "Foundry map tokens and boxed art are not automatically identical",
       "existingWorkFieldMatches": [],
-      "indexDetectionScope": "only parsed `work`/`game`/`medium`/`media`/`title` fields, not every mention within 175 documents"
+      "indexDetectionScope": "only parsed `work`/`game`/`medium`/`media`/`title` fields, not every mention within 175 documents",
+      "visualQARequirement": "Compare boxed edition, Foundry VTT and physical miniature set separately"
     },
     {
       "id": "v90-021",
@@ -881,7 +882,8 @@
       "visualAccuracyStatus": "NOT_1_TO_1_APPROVED",
       "note": "Foundry map tokens and boxed art are not automatically identical",
       "existingWorkFieldMatches": [],
-      "indexDetectionScope": "only parsed `work`/`game`/`medium`/`media`/`title` fields, not every mention within 175 documents"
+      "indexDetectionScope": "only parsed `work`/`game`/`medium`/`media`/`title` fields, not every mention within 175 documents",
+      "visualQARequirement": "Compare boxed edition, Foundry VTT and physical miniature set separately"
     },
     {
       "id": "v90-022",
@@ -1276,7 +1278,7 @@
       "gameplayImplemented": false,
       "thirdPartyArtCopied": false,
       "visualAccuracyStatus": "NOT_1_TO_1_APPROVED",
-      "note": "Do not mix multiple separate properties into one movie continuity",
+      "note": "Do not mix multiple separate properties into one movie continuity Contains separate stories; do not infer a three-way Alien/Predator/Apes unified campaign.",
       "existingWorkFieldMatches": [],
       "indexDetectionScope": "only parsed `work`/`game`/`medium`/`media`/`title` fields, not every mention within 175 documents"
     },
@@ -1419,11 +1421,12 @@
       "gameplayImplemented": false,
       "thirdPartyArtCopied": false,
       "visualAccuracyStatus": "NOT_1_TO_1_APPROVED",
-      "note": "Fixed LCD graphic segments not 16-bit sprites",
+      "note": "Fixed LCD graphic segments not 16-bit sprites Retail release vs surviving prototype disputed; do not describe as confirmed general distribution.",
       "existingWorkFieldMatches": [
         "data/franchise/retro-media.v1.json"
       ],
-      "indexDetectionScope": "only parsed `work`/`game`/`medium`/`media`/`title` fields, not every mention within 175 documents"
+      "indexDetectionScope": "only parsed `work`/`game`/`medium`/`media`/`title` fields, not every mention within 175 documents",
+      "editionReleaseConfidence": "DISPUTED_SECONDARY_SOURCES"
     },
     {
       "id": "v90-042",
@@ -1448,11 +1451,12 @@
       "gameplayImplemented": false,
       "thirdPartyArtCopied": false,
       "visualAccuracyStatus": "NOT_1_TO_1_APPROVED",
-      "note": "Fixed LCD graphic segments not 16-bit sprites",
+      "note": "Fixed LCD graphic segments not 16-bit sprites Retail release vs surviving prototype disputed; do not describe as confirmed general distribution.",
       "existingWorkFieldMatches": [
         "data/franchise/retro-media.v1.json"
       ],
-      "indexDetectionScope": "only parsed `work`/`game`/`medium`/`media`/`title` fields, not every mention within 175 documents"
+      "indexDetectionScope": "only parsed `work`/`game`/`medium`/`media`/`title` fields, not every mention within 175 documents",
+      "editionReleaseConfidence": "DISPUTED_SECONDARY_SOURCES"
     },
     {
       "id": "v90-043",
@@ -1983,5 +1987,39 @@
     "fixedLcdNotSpriteSheet": true,
     "cutContentNotRetail": true,
     "assetRightsReviewAlways": true
-  }
+  },
+  "reviewCorrections": [
+    {
+      "medium": "Operation: Aliens Tiger LCD",
+      "kind": "release_dispute",
+      "confidence": "CONFLICTING_SECONDARY_ACCOUNTS",
+      "statement": "Playable emulated set and pictured shell exist; 1994 retail release vs cancelled unit remains disputed",
+      "decisiveEvidenceNeeded": "1994 contemporaneous retail catalog, SKU/sales documentation, original factory logs or packaged retail example",
+      "canonicalFilmCasteCreated": false
+    },
+    {
+      "medium": "Alien, Predator & Planet of the Apes CGD 2026",
+      "kind": "independent_anthology",
+      "confidence": "PUBLISHER_CATALOG_SUPPORTED",
+      "statement": "Free one-shot consists of separate Alien, Predator and Planet of the Apes stories, not a three-franchise story universe",
+      "decisiveEvidenceNeeded": "Alien segment page by page and issue-specific names",
+      "canonicalFilmCasteCreated": false
+    },
+    {
+      "medium": "Alien RPG Rapture Protocol",
+      "kind": "edition_identity",
+      "confidence": "PUBLISHER_SUPPORTED",
+      "statement": "Starfreighter is named USS Fidanza; 20 miniatures are a separate box/product from Foundry assets",
+      "decisiveEvidenceNeeded": "authorised miniatures photos/sculpt list and names, edition-specific playmap and scene mappings",
+      "canonicalFilmCasteCreated": false
+    },
+    {
+      "medium": "Operation Leading Edge",
+      "kind": "retail_gate",
+      "confidence": "PUBLISHER_PREORDER",
+      "statement": "Publisher lists Q4 2026 pre-order; do not assert retail release on November 30 without receipt",
+      "decisiveEvidenceNeeded": "actual publisher release notice or retailer shipped product",
+      "canonicalFilmCasteCreated": false
+    }
+  ]
 }
