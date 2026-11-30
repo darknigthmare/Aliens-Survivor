@@ -1,0 +1,1267 @@
+{
+  "schemaVersion": 1,
+  "version": "v0.94",
+  "asOf": "2026-11-30",
+  "authority": "darknigthmare/alien_base",
+  "consumer": "darknigthmare/Aliens-Survivor",
+  "scope": "Alien Isolation 2 overlooked from v57/90/91 archived game catalog; full game NOT YET RELEASED as of 30 Nov 2026. Announced June, 2026 playable pre-alpha prologue, no direct 1:1 final sprite or full campaign model.",
+  "sourceIndex": {
+    "SEGA": {
+      "url": "https://www.sega.co.jp/en/release/260608_6.html",
+      "type": "publisher_announcement_2026_06_08",
+      "coverage": "Official new game + planet/outpost + platforms + release TBD; no specific item model sheets"
+    },
+    "XBOX": {
+      "url": "https://news.xbox.com/en-us/2026/06/10/alien-isolation-2-poised-to-deliver-another-bold-chapter/",
+      "type": "platform_publisher_firsthand_prologue_2026_06_10",
+      "coverage": "Blake, KG348 lab, rainstorm, hiding, rover, components, Xeno encounters; demo only"
+    },
+    "SONY": {
+      "url": "https://blog.fr.playstation.com/2026/06/11/summer-game-fest-2026-compte-rendu-et-plus-de-details-sur-6-titres-ps5-a-venir/",
+      "type": "platform_publisher_firsthand_prologue_2026_06_11",
+      "coverage": "Three expedition people, lab, emergency flares, crouch/peek, no motion tracker in prologue, creature unkillable"
+    },
+    "STEAM": {
+      "url": "https://store.steampowered.com/app/4665290/Alien_Isolation_2/",
+      "type": "publisher_storefront_prealpha_2026",
+      "coverage": "Unreleased game coming soon, six early screenshots, singleplayer, survey-team plot; tag words not confirmed mechanics"
+    },
+    "SEGA_PRESS": {
+      "url": "https://www.gamespress.com/en-US/CREATIVE-ASSEMBLY-ANNOUNCE-ALIEN-ISOLATION-2",
+      "type": "publisher_press_distribution_2026_06_05",
+      "coverage": "Announced at Summer Game Fest, storm colony and Kurosaki; not shipped"
+    },
+    "FRIGHT": {
+      "url": "https://www.gamespress.com/SEGA-AND-FRIGHTFEST-JOIN-FORCES-FOR-EXCLUSIVE-ALIEN-EXPERIENCE",
+      "type": "publisher_press_distribution_2026_07_22",
+      "coverage": "FrightFest prologue playable Aug 27-31, not full game release"
+    },
+    "IGN": {
+      "url": "https://tech.yahoo.com/gaming/articles/alien-isolation-2-devs-tease-192647818.html",
+      "type": "developer_interview_as_published_by_IGN_2026_11_02",
+      "coverage": "New protagonist Blake, LV-921 and KG348 ship lab backstory, Xeno fidelity; same creature model unverified"
+    },
+    "NOV_VIDEO": {
+      "url": "https://www.darkhorizons.com/new-details-about-alien-isolation-2/",
+      "type": "secondary_report_of_sega_2026_11_26_video",
+      "coverage": "Dynamic weather affects navigation/visibility/Alien AI; actual video not frame-reviewed"
+    },
+    "SEGA_JP": {
+      "url": "https://alien-survival.sega.jp/",
+      "type": "publisher_regional_official_site_2026",
+      "coverage": "Japanese title エイリアン:最後の生存者; marketing alias, same sequel listing not new game"
+    }
+  },
+  "media": {
+    "officialTitle": "Alien: Isolation 2",
+    "japaneseRegionalTitle": "エイリアン : 最後の生存者",
+    "developer": "Creative Assembly",
+    "publisher": "SEGA",
+    "license": "20th Century Studios",
+    "platforms": [
+      "PS5",
+      "Xbox Series X|S",
+      "Nintendo Switch 2",
+      "PC (Steam)"
+    ],
+    "releaseStatus": "UNRELEASED_DATE_TBD",
+    "premiere": "Summer Game Fest June 2026",
+    "otherPreview": "FrightFest London August 27-31 2026",
+    "protagonist": "Blake",
+    "mainLocation": "Kurosaki Station",
+    "colonyWorld": "LV-921 reported by developer interview",
+    "physicalEnvironment": "storm-ravaged colony world; exterior and enclosed WY facilities"
+  },
+  "records": [
+    {
+      "id": "iso2-v94-001",
+      "name": "Blake",
+      "kind": "named_player_protagonist",
+      "sourceIds": [
+        "XBOX",
+        "IGN"
+      ],
+      "note": "WY expedition employee; character appearance needs exact pre-alpha model and views; NOT Amanda playable.",
+      "evidenceStatus": "ANNOUNCED_NAMED_CHARACTER",
+      "canonicalScope": "ALIEN_ISOLATION_2_2026_PRE_ALPHA",
+      "editionOrVersion": "SEGA_2026_ANNOUNCED_RELEASE_DATE_TBD_PREALPHA_DEMO_NOT_RETAIL",
+      "mediaStatus": "ANNOUNCED_NOT_RETAIL_RELEASED",
+      "preliminaryModelQA": "NO_APPROVED_1_TO_1_ART",
+      "needsSourceWork": [
+        "capture_media_specific_screenshot_with_date_version",
+        "identify_exact_character_or_stage_object",
+        "verify_visual_anatomy_prop_parts",
+        "write_gameplay_scene_behavior_spec",
+        "rights_and_provenance_review",
+        "single_asset_per_frame_direction_part_if_art_created"
+      ],
+      "certifiedBiologicalNewCaste": false,
+      "productionAssetCreated": false,
+      "gameplayInSurvivorImplemented": false,
+      "approvedViews": [],
+      "verifiedSourceFrames": [],
+      "licensedArtPaths": [],
+      "rightsCleared": false
+    },
+    {
+      "id": "iso2-v94-002",
+      "name": "Two expedition companions",
+      "kind": "unnamed_character_group",
+      "sourceIds": [
+        "SONY",
+        "XBOX"
+      ],
+      "note": "Survey rover has two other people in demonstrated prologue; names/model IDs unknown.",
+      "evidenceStatus": "PREVIEW_OBSERVED_UNNAMED",
+      "canonicalScope": "ALIEN_ISOLATION_2_2026_PRE_ALPHA",
+      "editionOrVersion": "SEGA_2026_ANNOUNCED_RELEASE_DATE_TBD_PREALPHA_DEMO_NOT_RETAIL",
+      "mediaStatus": "ANNOUNCED_NOT_RETAIL_RELEASED",
+      "preliminaryModelQA": "NO_APPROVED_1_TO_1_ART",
+      "needsSourceWork": [
+        "capture_media_specific_screenshot_with_date_version",
+        "identify_exact_character_or_stage_object",
+        "verify_visual_anatomy_prop_parts",
+        "write_gameplay_scene_behavior_spec",
+        "rights_and_provenance_review",
+        "single_asset_per_frame_direction_part_if_art_created"
+      ],
+      "certifiedBiologicalNewCaste": false,
+      "productionAssetCreated": false,
+      "gameplayInSurvivorImplemented": false,
+      "approvedViews": [],
+      "verifiedSourceFrames": [],
+      "licensedArtPaths": [],
+      "rightsCleared": false
+    },
+    {
+      "id": "iso2-v94-003",
+      "name": "Amanda Ripley archive connection",
+      "kind": "legacy_story_link_not_new_character",
+      "sourceIds": [
+        "SONY",
+        "IGN"
+      ],
+      "note": "KG-348 debris ties to 2014 game; do not mark Amanda playable in demo.",
+      "evidenceStatus": "STORY_CONNECTION_ONLY",
+      "canonicalScope": "ALIEN_ISOLATION_2_2026_PRE_ALPHA",
+      "editionOrVersion": "SEGA_2026_ANNOUNCED_RELEASE_DATE_TBD_PREALPHA_DEMO_NOT_RETAIL",
+      "mediaStatus": "ANNOUNCED_NOT_RETAIL_RELEASED",
+      "preliminaryModelQA": "NO_APPROVED_1_TO_1_ART",
+      "needsSourceWork": [
+        "capture_media_specific_screenshot_with_date_version",
+        "identify_exact_character_or_stage_object",
+        "verify_visual_anatomy_prop_parts",
+        "write_gameplay_scene_behavior_spec",
+        "rights_and_provenance_review",
+        "single_asset_per_frame_direction_part_if_art_created"
+      ],
+      "certifiedBiologicalNewCaste": false,
+      "productionAssetCreated": false,
+      "gameplayInSurvivorImplemented": false,
+      "approvedViews": [],
+      "verifiedSourceFrames": [],
+      "licensedArtPaths": [],
+      "rightsCleared": false
+    },
+    {
+      "id": "iso2-v94-004",
+      "name": "Kurosaki Station",
+      "kind": "named_WY_outpost",
+      "sourceIds": [
+        "SEGA",
+        "XBOX"
+      ],
+      "note": "Planet-side WY station; exterior vs interior rooms require distinct build captures.",
+      "evidenceStatus": "PUBLISHER_CONFIRMED_NAME",
+      "canonicalScope": "ALIEN_ISOLATION_2_2026_PRE_ALPHA",
+      "editionOrVersion": "SEGA_2026_ANNOUNCED_RELEASE_DATE_TBD_PREALPHA_DEMO_NOT_RETAIL",
+      "mediaStatus": "ANNOUNCED_NOT_RETAIL_RELEASED",
+      "preliminaryModelQA": "NO_APPROVED_1_TO_1_ART",
+      "needsSourceWork": [
+        "capture_media_specific_screenshot_with_date_version",
+        "identify_exact_character_or_stage_object",
+        "verify_visual_anatomy_prop_parts",
+        "write_gameplay_scene_behavior_spec",
+        "rights_and_provenance_review",
+        "single_asset_per_frame_direction_part_if_art_created"
+      ],
+      "certifiedBiologicalNewCaste": false,
+      "productionAssetCreated": false,
+      "gameplayInSurvivorImplemented": false,
+      "approvedViews": [],
+      "verifiedSourceFrames": [],
+      "licensedArtPaths": [],
+      "rightsCleared": false
+    },
+    {
+      "id": "iso2-v94-005",
+      "name": "LV-921",
+      "kind": "named_planet",
+      "sourceIds": [
+        "IGN",
+        "SEGA"
+      ],
+      "note": "Planet designation from developer interview; publisher broadly calls storm colony-world.",
+      "evidenceStatus": "DEVELOPER_INTERVIEW_NAME",
+      "canonicalScope": "ALIEN_ISOLATION_2_2026_PRE_ALPHA",
+      "editionOrVersion": "SEGA_2026_ANNOUNCED_RELEASE_DATE_TBD_PREALPHA_DEMO_NOT_RETAIL",
+      "mediaStatus": "ANNOUNCED_NOT_RETAIL_RELEASED",
+      "preliminaryModelQA": "NO_APPROVED_1_TO_1_ART",
+      "needsSourceWork": [
+        "capture_media_specific_screenshot_with_date_version",
+        "identify_exact_character_or_stage_object",
+        "verify_visual_anatomy_prop_parts",
+        "write_gameplay_scene_behavior_spec",
+        "rights_and_provenance_review",
+        "single_asset_per_frame_direction_part_if_art_created"
+      ],
+      "certifiedBiologicalNewCaste": false,
+      "productionAssetCreated": false,
+      "gameplayInSurvivorImplemented": false,
+      "approvedViews": [],
+      "verifiedSourceFrames": [],
+      "licensedArtPaths": [],
+      "rightsCleared": false
+    },
+    {
+      "id": "iso2-v94-006",
+      "name": "Remote colony settlement",
+      "kind": "environment",
+      "sourceIds": [
+        "SEGA",
+        "STEAM"
+      ],
+      "note": "Surface colony/outpost, actual village street/structures not fully disclosed.",
+      "evidenceStatus": "PUBLISHER_GENERAL",
+      "canonicalScope": "ALIEN_ISOLATION_2_2026_PRE_ALPHA",
+      "editionOrVersion": "SEGA_2026_ANNOUNCED_RELEASE_DATE_TBD_PREALPHA_DEMO_NOT_RETAIL",
+      "mediaStatus": "ANNOUNCED_NOT_RETAIL_RELEASED",
+      "preliminaryModelQA": "NO_APPROVED_1_TO_1_ART",
+      "needsSourceWork": [
+        "capture_media_specific_screenshot_with_date_version",
+        "identify_exact_character_or_stage_object",
+        "verify_visual_anatomy_prop_parts",
+        "write_gameplay_scene_behavior_spec",
+        "rights_and_provenance_review",
+        "single_asset_per_frame_direction_part_if_art_created"
+      ],
+      "certifiedBiologicalNewCaste": false,
+      "productionAssetCreated": false,
+      "gameplayInSurvivorImplemented": false,
+      "approvedViews": [],
+      "verifiedSourceFrames": [],
+      "licensedArtPaths": [],
+      "rightsCleared": false
+    },
+    {
+      "id": "iso2-v94-007",
+      "name": "Storm-ravaged exterior",
+      "kind": "environment",
+      "sourceIds": [
+        "SEGA",
+        "XBOX",
+        "NOV_VIDEO"
+      ],
+      "note": "Weather state rain/wind/mud impacts stealth; individual biomes not catalogued.",
+      "evidenceStatus": "PREALPHA_ENVIRONMENT",
+      "canonicalScope": "ALIEN_ISOLATION_2_2026_PRE_ALPHA",
+      "editionOrVersion": "SEGA_2026_ANNOUNCED_RELEASE_DATE_TBD_PREALPHA_DEMO_NOT_RETAIL",
+      "mediaStatus": "ANNOUNCED_NOT_RETAIL_RELEASED",
+      "preliminaryModelQA": "NO_APPROVED_1_TO_1_ART",
+      "needsSourceWork": [
+        "capture_media_specific_screenshot_with_date_version",
+        "identify_exact_character_or_stage_object",
+        "verify_visual_anatomy_prop_parts",
+        "write_gameplay_scene_behavior_spec",
+        "rights_and_provenance_review",
+        "single_asset_per_frame_direction_part_if_art_created"
+      ],
+      "certifiedBiologicalNewCaste": false,
+      "productionAssetCreated": false,
+      "gameplayInSurvivorImplemented": false,
+      "approvedViews": [],
+      "verifiedSourceFrames": [],
+      "licensedArtPaths": [],
+      "rightsCleared": false
+    },
+    {
+      "id": "iso2-v94-008",
+      "name": "Forest approach and roots",
+      "kind": "stage_segment",
+      "sourceIds": [
+        "XBOX",
+        "SONY"
+      ],
+      "note": "Prologue woodland and exposed muddy path, not an entire standalone campaign stage.",
+      "evidenceStatus": "PLAYABLE_DEMO_SEGMENT",
+      "canonicalScope": "ALIEN_ISOLATION_2_2026_PRE_ALPHA",
+      "editionOrVersion": "SEGA_2026_ANNOUNCED_RELEASE_DATE_TBD_PREALPHA_DEMO_NOT_RETAIL",
+      "mediaStatus": "ANNOUNCED_NOT_RETAIL_RELEASED",
+      "preliminaryModelQA": "NO_APPROVED_1_TO_1_ART",
+      "needsSourceWork": [
+        "capture_media_specific_screenshot_with_date_version",
+        "identify_exact_character_or_stage_object",
+        "verify_visual_anatomy_prop_parts",
+        "write_gameplay_scene_behavior_spec",
+        "rights_and_provenance_review",
+        "single_asset_per_frame_direction_part_if_art_created"
+      ],
+      "certifiedBiologicalNewCaste": false,
+      "productionAssetCreated": false,
+      "gameplayInSurvivorImplemented": false,
+      "approvedViews": [],
+      "verifiedSourceFrames": [],
+      "licensedArtPaths": [],
+      "rightsCleared": false
+    },
+    {
+      "id": "iso2-v94-009",
+      "name": "KG-348 detached lab",
+      "kind": "named_environment_and_vessel_debris",
+      "sourceIds": [
+        "SONY",
+        "XBOX"
+      ],
+      "note": "Jettisoned lab from Sevastopol carried down to planet; do not count as new spacecraft species.",
+      "evidenceStatus": "PLAYABLE_DEMO_LOCATION",
+      "canonicalScope": "ALIEN_ISOLATION_2_2026_PRE_ALPHA",
+      "editionOrVersion": "SEGA_2026_ANNOUNCED_RELEASE_DATE_TBD_PREALPHA_DEMO_NOT_RETAIL",
+      "mediaStatus": "ANNOUNCED_NOT_RETAIL_RELEASED",
+      "preliminaryModelQA": "NO_APPROVED_1_TO_1_ART",
+      "needsSourceWork": [
+        "capture_media_specific_screenshot_with_date_version",
+        "identify_exact_character_or_stage_object",
+        "verify_visual_anatomy_prop_parts",
+        "write_gameplay_scene_behavior_spec",
+        "rights_and_provenance_review",
+        "single_asset_per_frame_direction_part_if_art_created"
+      ],
+      "certifiedBiologicalNewCaste": false,
+      "productionAssetCreated": false,
+      "gameplayInSurvivorImplemented": false,
+      "approvedViews": [],
+      "verifiedSourceFrames": [],
+      "licensedArtPaths": [],
+      "rightsCleared": false
+    },
+    {
+      "id": "iso2-v94-010",
+      "name": "KG-348 entry hatch",
+      "kind": "prop_interactable",
+      "sourceIds": [
+        "XBOX"
+      ],
+      "note": "Lab entrance hatch observed during prologue; one distinct prop/animation target.",
+      "evidenceStatus": "PLAYABLE_DEMO_INTERACTION",
+      "canonicalScope": "ALIEN_ISOLATION_2_2026_PRE_ALPHA",
+      "editionOrVersion": "SEGA_2026_ANNOUNCED_RELEASE_DATE_TBD_PREALPHA_DEMO_NOT_RETAIL",
+      "mediaStatus": "ANNOUNCED_NOT_RETAIL_RELEASED",
+      "preliminaryModelQA": "NO_APPROVED_1_TO_1_ART",
+      "needsSourceWork": [
+        "capture_media_specific_screenshot_with_date_version",
+        "identify_exact_character_or_stage_object",
+        "verify_visual_anatomy_prop_parts",
+        "write_gameplay_scene_behavior_spec",
+        "rights_and_provenance_review",
+        "single_asset_per_frame_direction_part_if_art_created"
+      ],
+      "certifiedBiologicalNewCaste": false,
+      "productionAssetCreated": false,
+      "gameplayInSurvivorImplemented": false,
+      "approvedViews": [],
+      "verifiedSourceFrames": [],
+      "licensedArtPaths": [],
+      "rightsCleared": false
+    },
+    {
+      "id": "iso2-v94-011",
+      "name": "Crash/impact site",
+      "kind": "environmental_event",
+      "sourceIds": [
+        "SONY",
+        "XBOX"
+      ],
+      "note": "Explosion and lab impact trigger prologue; single event not confirmed recurring weapon.",
+      "evidenceStatus": "PLAYABLE_DEMO_EVENT",
+      "canonicalScope": "ALIEN_ISOLATION_2_2026_PRE_ALPHA",
+      "editionOrVersion": "SEGA_2026_ANNOUNCED_RELEASE_DATE_TBD_PREALPHA_DEMO_NOT_RETAIL",
+      "mediaStatus": "ANNOUNCED_NOT_RETAIL_RELEASED",
+      "preliminaryModelQA": "NO_APPROVED_1_TO_1_ART",
+      "needsSourceWork": [
+        "capture_media_specific_screenshot_with_date_version",
+        "identify_exact_character_or_stage_object",
+        "verify_visual_anatomy_prop_parts",
+        "write_gameplay_scene_behavior_spec",
+        "rights_and_provenance_review",
+        "single_asset_per_frame_direction_part_if_art_created"
+      ],
+      "certifiedBiologicalNewCaste": false,
+      "productionAssetCreated": false,
+      "gameplayInSurvivorImplemented": false,
+      "approvedViews": [],
+      "verifiedSourceFrames": [],
+      "licensedArtPaths": [],
+      "rightsCleared": false
+    },
+    {
+      "id": "iso2-v94-012",
+      "name": "Expedition rover / large survey transport",
+      "kind": "vehicle",
+      "sourceIds": [
+        "SONY",
+        "XBOX"
+      ],
+      "note": "Three travelers in rover/transport; exact vehicle model, wheelbase and skins not confirmed.",
+      "evidenceStatus": "PLAYABLE_DEMO_PROP",
+      "canonicalScope": "ALIEN_ISOLATION_2_2026_PRE_ALPHA",
+      "editionOrVersion": "SEGA_2026_ANNOUNCED_RELEASE_DATE_TBD_PREALPHA_DEMO_NOT_RETAIL",
+      "mediaStatus": "ANNOUNCED_NOT_RETAIL_RELEASED",
+      "preliminaryModelQA": "NO_APPROVED_1_TO_1_ART",
+      "needsSourceWork": [
+        "capture_media_specific_screenshot_with_date_version",
+        "identify_exact_character_or_stage_object",
+        "verify_visual_anatomy_prop_parts",
+        "write_gameplay_scene_behavior_spec",
+        "rights_and_provenance_review",
+        "single_asset_per_frame_direction_part_if_art_created"
+      ],
+      "certifiedBiologicalNewCaste": false,
+      "productionAssetCreated": false,
+      "gameplayInSurvivorImplemented": false,
+      "approvedViews": [],
+      "verifiedSourceFrames": [],
+      "licensedArtPaths": [],
+      "rightsCleared": false
+    },
+    {
+      "id": "iso2-v94-013",
+      "name": "KG-348 control panels",
+      "kind": "electronic_interactable",
+      "sourceIds": [
+        "XBOX",
+        "SONY"
+      ],
+      "note": "Analog power control panels restore lab systems; parts and UI separate from other game.",
+      "evidenceStatus": "PLAYABLE_DEMO_PROP",
+      "canonicalScope": "ALIEN_ISOLATION_2_2026_PRE_ALPHA",
+      "editionOrVersion": "SEGA_2026_ANNOUNCED_RELEASE_DATE_TBD_PREALPHA_DEMO_NOT_RETAIL",
+      "mediaStatus": "ANNOUNCED_NOT_RETAIL_RELEASED",
+      "preliminaryModelQA": "NO_APPROVED_1_TO_1_ART",
+      "needsSourceWork": [
+        "capture_media_specific_screenshot_with_date_version",
+        "identify_exact_character_or_stage_object",
+        "verify_visual_anatomy_prop_parts",
+        "write_gameplay_scene_behavior_spec",
+        "rights_and_provenance_review",
+        "single_asset_per_frame_direction_part_if_art_created"
+      ],
+      "certifiedBiologicalNewCaste": false,
+      "productionAssetCreated": false,
+      "gameplayInSurvivorImplemented": false,
+      "approvedViews": [],
+      "verifiedSourceFrames": [],
+      "licensedArtPaths": [],
+      "rightsCleared": false
+    },
+    {
+      "id": "iso2-v94-014",
+      "name": "Recovered computer components",
+      "kind": "collectible_prop",
+      "sourceIds": [
+        "XBOX"
+      ],
+      "note": "Power-system restoration parts found and fitted; not combat ammo or RPG craft materials.",
+      "evidenceStatus": "PLAYABLE_DEMO_PROP",
+      "canonicalScope": "ALIEN_ISOLATION_2_2026_PRE_ALPHA",
+      "editionOrVersion": "SEGA_2026_ANNOUNCED_RELEASE_DATE_TBD_PREALPHA_DEMO_NOT_RETAIL",
+      "mediaStatus": "ANNOUNCED_NOT_RETAIL_RELEASED",
+      "preliminaryModelQA": "NO_APPROVED_1_TO_1_ART",
+      "needsSourceWork": [
+        "capture_media_specific_screenshot_with_date_version",
+        "identify_exact_character_or_stage_object",
+        "verify_visual_anatomy_prop_parts",
+        "write_gameplay_scene_behavior_spec",
+        "rights_and_provenance_review",
+        "single_asset_per_frame_direction_part_if_art_created"
+      ],
+      "certifiedBiologicalNewCaste": false,
+      "productionAssetCreated": false,
+      "gameplayInSurvivorImplemented": false,
+      "approvedViews": [],
+      "verifiedSourceFrames": [],
+      "licensedArtPaths": [],
+      "rightsCleared": false
+    },
+    {
+      "id": "iso2-v94-015",
+      "name": "Lighting & generator restoration",
+      "kind": "puzzle_state",
+      "sourceIds": [
+        "XBOX",
+        "SONY"
+      ],
+      "note": "Restore lab electricity, interaction animation and power FX; not stage boss.",
+      "evidenceStatus": "PLAYABLE_DEMO_MECHANIC",
+      "canonicalScope": "ALIEN_ISOLATION_2_2026_PRE_ALPHA",
+      "editionOrVersion": "SEGA_2026_ANNOUNCED_RELEASE_DATE_TBD_PREALPHA_DEMO_NOT_RETAIL",
+      "mediaStatus": "ANNOUNCED_NOT_RETAIL_RELEASED",
+      "preliminaryModelQA": "NO_APPROVED_1_TO_1_ART",
+      "needsSourceWork": [
+        "capture_media_specific_screenshot_with_date_version",
+        "identify_exact_character_or_stage_object",
+        "verify_visual_anatomy_prop_parts",
+        "write_gameplay_scene_behavior_spec",
+        "rights_and_provenance_review",
+        "single_asset_per_frame_direction_part_if_art_created"
+      ],
+      "certifiedBiologicalNewCaste": false,
+      "productionAssetCreated": false,
+      "gameplayInSurvivorImplemented": false,
+      "approvedViews": [],
+      "verifiedSourceFrames": [],
+      "licensedArtPaths": [],
+      "rightsCleared": false
+    },
+    {
+      "id": "iso2-v94-016",
+      "name": "Analog displays, fluorescent lights and rubber conduit",
+      "kind": "environment_props",
+      "sourceIds": [
+        "XBOX"
+      ],
+      "note": "Retro-futurist control scenery physically described, no exact individual item specs.",
+      "evidenceStatus": "PLAYABLE_DEMO_BACKGROUND",
+      "canonicalScope": "ALIEN_ISOLATION_2_2026_PRE_ALPHA",
+      "editionOrVersion": "SEGA_2026_ANNOUNCED_RELEASE_DATE_TBD_PREALPHA_DEMO_NOT_RETAIL",
+      "mediaStatus": "ANNOUNCED_NOT_RETAIL_RELEASED",
+      "preliminaryModelQA": "NO_APPROVED_1_TO_1_ART",
+      "needsSourceWork": [
+        "capture_media_specific_screenshot_with_date_version",
+        "identify_exact_character_or_stage_object",
+        "verify_visual_anatomy_prop_parts",
+        "write_gameplay_scene_behavior_spec",
+        "rights_and_provenance_review",
+        "single_asset_per_frame_direction_part_if_art_created"
+      ],
+      "certifiedBiologicalNewCaste": false,
+      "productionAssetCreated": false,
+      "gameplayInSurvivorImplemented": false,
+      "approvedViews": [],
+      "verifiedSourceFrames": [],
+      "licensedArtPaths": [],
+      "rightsCleared": false
+    },
+    {
+      "id": "iso2-v94-017",
+      "name": "Kurosaki interior corridors",
+      "kind": "stage_segment",
+      "sourceIds": [
+        "SEGA",
+        "XBOX"
+      ],
+      "note": "Claustrophobic corridors, some locations visited in prologue; full station blueprint unknown.",
+      "evidenceStatus": "PUBLISHER_AND_DEMO",
+      "canonicalScope": "ALIEN_ISOLATION_2_2026_PRE_ALPHA",
+      "editionOrVersion": "SEGA_2026_ANNOUNCED_RELEASE_DATE_TBD_PREALPHA_DEMO_NOT_RETAIL",
+      "mediaStatus": "ANNOUNCED_NOT_RETAIL_RELEASED",
+      "preliminaryModelQA": "NO_APPROVED_1_TO_1_ART",
+      "needsSourceWork": [
+        "capture_media_specific_screenshot_with_date_version",
+        "identify_exact_character_or_stage_object",
+        "verify_visual_anatomy_prop_parts",
+        "write_gameplay_scene_behavior_spec",
+        "rights_and_provenance_review",
+        "single_asset_per_frame_direction_part_if_art_created"
+      ],
+      "certifiedBiologicalNewCaste": false,
+      "productionAssetCreated": false,
+      "gameplayInSurvivorImplemented": false,
+      "approvedViews": [],
+      "verifiedSourceFrames": [],
+      "licensedArtPaths": [],
+      "rightsCleared": false
+    },
+    {
+      "id": "iso2-v94-018",
+      "name": "Ventilation routes",
+      "kind": "stage_interactable",
+      "sourceIds": [
+        "SONY",
+        "XBOX"
+      ],
+      "note": "Single Xeno emerges from vent/ceiling; map traversal network not verified.",
+      "evidenceStatus": "PLAYABLE_DEMO_MECHANIC",
+      "canonicalScope": "ALIEN_ISOLATION_2_2026_PRE_ALPHA",
+      "editionOrVersion": "SEGA_2026_ANNOUNCED_RELEASE_DATE_TBD_PREALPHA_DEMO_NOT_RETAIL",
+      "mediaStatus": "ANNOUNCED_NOT_RETAIL_RELEASED",
+      "preliminaryModelQA": "NO_APPROVED_1_TO_1_ART",
+      "needsSourceWork": [
+        "capture_media_specific_screenshot_with_date_version",
+        "identify_exact_character_or_stage_object",
+        "verify_visual_anatomy_prop_parts",
+        "write_gameplay_scene_behavior_spec",
+        "rights_and_provenance_review",
+        "single_asset_per_frame_direction_part_if_art_created"
+      ],
+      "certifiedBiologicalNewCaste": false,
+      "productionAssetCreated": false,
+      "gameplayInSurvivorImplemented": false,
+      "approvedViews": [],
+      "verifiedSourceFrames": [],
+      "licensedArtPaths": [],
+      "rightsCleared": false
+    },
+    {
+      "id": "iso2-v94-019",
+      "name": "Ladder near hiding spot",
+      "kind": "environment_interactable",
+      "sourceIds": [
+        "XBOX"
+      ],
+      "note": "Visible exit ladder in prologue; specific geometry pending screenshots.",
+      "evidenceStatus": "PLAYABLE_DEMO_PROP",
+      "canonicalScope": "ALIEN_ISOLATION_2_2026_PRE_ALPHA",
+      "editionOrVersion": "SEGA_2026_ANNOUNCED_RELEASE_DATE_TBD_PREALPHA_DEMO_NOT_RETAIL",
+      "mediaStatus": "ANNOUNCED_NOT_RETAIL_RELEASED",
+      "preliminaryModelQA": "NO_APPROVED_1_TO_1_ART",
+      "needsSourceWork": [
+        "capture_media_specific_screenshot_with_date_version",
+        "identify_exact_character_or_stage_object",
+        "verify_visual_anatomy_prop_parts",
+        "write_gameplay_scene_behavior_spec",
+        "rights_and_provenance_review",
+        "single_asset_per_frame_direction_part_if_art_created"
+      ],
+      "certifiedBiologicalNewCaste": false,
+      "productionAssetCreated": false,
+      "gameplayInSurvivorImplemented": false,
+      "approvedViews": [],
+      "verifiedSourceFrames": [],
+      "licensedArtPaths": [],
+      "rightsCleared": false
+    },
+    {
+      "id": "iso2-v94-020",
+      "name": "Hiding under a table",
+      "kind": "player_stealth_state",
+      "sourceIds": [
+        "SONY",
+        "XBOX"
+      ],
+      "note": "Use cover, crouch and peek; not a new alien trait or prop species.",
+      "evidenceStatus": "PLAYABLE_DEMO_MECHANIC",
+      "canonicalScope": "ALIEN_ISOLATION_2_2026_PRE_ALPHA",
+      "editionOrVersion": "SEGA_2026_ANNOUNCED_RELEASE_DATE_TBD_PREALPHA_DEMO_NOT_RETAIL",
+      "mediaStatus": "ANNOUNCED_NOT_RETAIL_RELEASED",
+      "preliminaryModelQA": "NO_APPROVED_1_TO_1_ART",
+      "needsSourceWork": [
+        "capture_media_specific_screenshot_with_date_version",
+        "identify_exact_character_or_stage_object",
+        "verify_visual_anatomy_prop_parts",
+        "write_gameplay_scene_behavior_spec",
+        "rights_and_provenance_review",
+        "single_asset_per_frame_direction_part_if_art_created"
+      ],
+      "certifiedBiologicalNewCaste": false,
+      "productionAssetCreated": false,
+      "gameplayInSurvivorImplemented": false,
+      "approvedViews": [],
+      "verifiedSourceFrames": [],
+      "licensedArtPaths": [],
+      "rightsCleared": false
+    },
+    {
+      "id": "iso2-v94-021",
+      "name": "Hiding in lockers",
+      "kind": "player_stealth_state",
+      "sourceIds": [
+        "SONY"
+      ],
+      "note": "Xeno may investigate hiding spots; don't assume all locker variants are seen.",
+      "evidenceStatus": "PLAYABLE_DEMO_MECHANIC",
+      "canonicalScope": "ALIEN_ISOLATION_2_2026_PRE_ALPHA",
+      "editionOrVersion": "SEGA_2026_ANNOUNCED_RELEASE_DATE_TBD_PREALPHA_DEMO_NOT_RETAIL",
+      "mediaStatus": "ANNOUNCED_NOT_RETAIL_RELEASED",
+      "preliminaryModelQA": "NO_APPROVED_1_TO_1_ART",
+      "needsSourceWork": [
+        "capture_media_specific_screenshot_with_date_version",
+        "identify_exact_character_or_stage_object",
+        "verify_visual_anatomy_prop_parts",
+        "write_gameplay_scene_behavior_spec",
+        "rights_and_provenance_review",
+        "single_asset_per_frame_direction_part_if_art_created"
+      ],
+      "certifiedBiologicalNewCaste": false,
+      "productionAssetCreated": false,
+      "gameplayInSurvivorImplemented": false,
+      "approvedViews": [],
+      "verifiedSourceFrames": [],
+      "licensedArtPaths": [],
+      "rightsCleared": false
+    },
+    {
+      "id": "iso2-v94-022",
+      "name": "Emergency flares",
+      "kind": "distraction_equipment",
+      "sourceIds": [
+        "SONY"
+      ],
+      "note": "Lit/throwable flares distract Xeno in prologue. Not a gun or proof of full crafting roster.",
+      "evidenceStatus": "PLAYABLE_DEMO_ITEM",
+      "canonicalScope": "ALIEN_ISOLATION_2_2026_PRE_ALPHA",
+      "editionOrVersion": "SEGA_2026_ANNOUNCED_RELEASE_DATE_TBD_PREALPHA_DEMO_NOT_RETAIL",
+      "mediaStatus": "ANNOUNCED_NOT_RETAIL_RELEASED",
+      "preliminaryModelQA": "NO_APPROVED_1_TO_1_ART",
+      "needsSourceWork": [
+        "capture_media_specific_screenshot_with_date_version",
+        "identify_exact_character_or_stage_object",
+        "verify_visual_anatomy_prop_parts",
+        "write_gameplay_scene_behavior_spec",
+        "rights_and_provenance_review",
+        "single_asset_per_frame_direction_part_if_art_created"
+      ],
+      "certifiedBiologicalNewCaste": false,
+      "productionAssetCreated": false,
+      "gameplayInSurvivorImplemented": false,
+      "approvedViews": [],
+      "verifiedSourceFrames": [],
+      "licensedArtPaths": [],
+      "rightsCleared": false
+    },
+    {
+      "id": "iso2-v94-023",
+      "name": "Motion tracker absent in prologue",
+      "kind": "temporary_loadout_constraint",
+      "sourceIds": [
+        "SONY"
+      ],
+      "note": "Absent during demonstration; don't claim removed from full game.",
+      "evidenceStatus": "PLAYABLE_DEMO_RESTRICTION",
+      "canonicalScope": "ALIEN_ISOLATION_2_2026_PRE_ALPHA",
+      "editionOrVersion": "SEGA_2026_ANNOUNCED_RELEASE_DATE_TBD_PREALPHA_DEMO_NOT_RETAIL",
+      "mediaStatus": "ANNOUNCED_NOT_RETAIL_RELEASED",
+      "preliminaryModelQA": "NO_APPROVED_1_TO_1_ART",
+      "needsSourceWork": [
+        "capture_media_specific_screenshot_with_date_version",
+        "identify_exact_character_or_stage_object",
+        "verify_visual_anatomy_prop_parts",
+        "write_gameplay_scene_behavior_spec",
+        "rights_and_provenance_review",
+        "single_asset_per_frame_direction_part_if_art_created"
+      ],
+      "certifiedBiologicalNewCaste": false,
+      "productionAssetCreated": false,
+      "gameplayInSurvivorImplemented": false,
+      "approvedViews": [],
+      "verifiedSourceFrames": [],
+      "licensedArtPaths": [],
+      "rightsCleared": false
+    },
+    {
+      "id": "iso2-v94-024",
+      "name": "The pursuing Xenomorph",
+      "kind": "creature_instance_not_new_caste",
+      "sourceIds": [
+        "SEGA",
+        "XBOX",
+        "SONY",
+        "IGN"
+      ],
+      "note": "Existing Xeno biology; improved model/behavior not evidence of new biological caste.",
+      "evidenceStatus": "PUBLISHER_CONFIRMED_CREATURE",
+      "canonicalScope": "ALIEN_ISOLATION_2_2026_PRE_ALPHA",
+      "editionOrVersion": "SEGA_2026_ANNOUNCED_RELEASE_DATE_TBD_PREALPHA_DEMO_NOT_RETAIL",
+      "mediaStatus": "ANNOUNCED_NOT_RETAIL_RELEASED",
+      "preliminaryModelQA": "NO_APPROVED_1_TO_1_ART",
+      "needsSourceWork": [
+        "capture_media_specific_screenshot_with_date_version",
+        "identify_exact_character_or_stage_object",
+        "verify_visual_anatomy_prop_parts",
+        "write_gameplay_scene_behavior_spec",
+        "rights_and_provenance_review",
+        "single_asset_per_frame_direction_part_if_art_created"
+      ],
+      "certifiedBiologicalNewCaste": false,
+      "productionAssetCreated": false,
+      "gameplayInSurvivorImplemented": false,
+      "approvedViews": [],
+      "verifiedSourceFrames": [],
+      "licensedArtPaths": [],
+      "rightsCleared": false
+    },
+    {
+      "id": "iso2-v94-025",
+      "name": "Unkillable threat in prologue",
+      "kind": "enemy_invulnerability_gameplay",
+      "sourceIds": [
+        "SONY"
+      ],
+      "note": "Firsthand demo reports cannot kill Xeno, full-game balance not known.",
+      "evidenceStatus": "PLAYABLE_DEMO_MECHANIC",
+      "canonicalScope": "ALIEN_ISOLATION_2_2026_PRE_ALPHA",
+      "editionOrVersion": "SEGA_2026_ANNOUNCED_RELEASE_DATE_TBD_PREALPHA_DEMO_NOT_RETAIL",
+      "mediaStatus": "ANNOUNCED_NOT_RETAIL_RELEASED",
+      "preliminaryModelQA": "NO_APPROVED_1_TO_1_ART",
+      "needsSourceWork": [
+        "capture_media_specific_screenshot_with_date_version",
+        "identify_exact_character_or_stage_object",
+        "verify_visual_anatomy_prop_parts",
+        "write_gameplay_scene_behavior_spec",
+        "rights_and_provenance_review",
+        "single_asset_per_frame_direction_part_if_art_created"
+      ],
+      "certifiedBiologicalNewCaste": false,
+      "productionAssetCreated": false,
+      "gameplayInSurvivorImplemented": false,
+      "approvedViews": [],
+      "verifiedSourceFrames": [],
+      "licensedArtPaths": [],
+      "rightsCleared": false
+    },
+    {
+      "id": "iso2-v94-026",
+      "name": "Adaptive hearing and search",
+      "kind": "xeno_AI_behavior",
+      "sourceIds": [
+        "SONY",
+        "XBOX",
+        "NOV_VIDEO"
+      ],
+      "note": "Sound-based search, looking under furniture and awareness; don't infer extra species.",
+      "evidenceStatus": "PLAYABLE_DEMO_AI",
+      "canonicalScope": "ALIEN_ISOLATION_2_2026_PRE_ALPHA",
+      "editionOrVersion": "SEGA_2026_ANNOUNCED_RELEASE_DATE_TBD_PREALPHA_DEMO_NOT_RETAIL",
+      "mediaStatus": "ANNOUNCED_NOT_RETAIL_RELEASED",
+      "preliminaryModelQA": "NO_APPROVED_1_TO_1_ART",
+      "needsSourceWork": [
+        "capture_media_specific_screenshot_with_date_version",
+        "identify_exact_character_or_stage_object",
+        "verify_visual_anatomy_prop_parts",
+        "write_gameplay_scene_behavior_spec",
+        "rights_and_provenance_review",
+        "single_asset_per_frame_direction_part_if_art_created"
+      ],
+      "certifiedBiologicalNewCaste": false,
+      "productionAssetCreated": false,
+      "gameplayInSurvivorImplemented": false,
+      "approvedViews": [],
+      "verifiedSourceFrames": [],
+      "licensedArtPaths": [],
+      "rightsCleared": false
+    },
+    {
+      "id": "iso2-v94-027",
+      "name": "Dynamic storm as cover",
+      "kind": "environmental_stealth_mechanic",
+      "sourceIds": [
+        "SEGA",
+        "XBOX",
+        "NOV_VIDEO"
+      ],
+      "note": "Weather changes vision, movement and sound; 2026 developer talk, not final balance.",
+      "evidenceStatus": "DEVELOPER_ADVERTISED_MECHANIC",
+      "canonicalScope": "ALIEN_ISOLATION_2_2026_PRE_ALPHA",
+      "editionOrVersion": "SEGA_2026_ANNOUNCED_RELEASE_DATE_TBD_PREALPHA_DEMO_NOT_RETAIL",
+      "mediaStatus": "ANNOUNCED_NOT_RETAIL_RELEASED",
+      "preliminaryModelQA": "NO_APPROVED_1_TO_1_ART",
+      "needsSourceWork": [
+        "capture_media_specific_screenshot_with_date_version",
+        "identify_exact_character_or_stage_object",
+        "verify_visual_anatomy_prop_parts",
+        "write_gameplay_scene_behavior_spec",
+        "rights_and_provenance_review",
+        "single_asset_per_frame_direction_part_if_art_created"
+      ],
+      "certifiedBiologicalNewCaste": false,
+      "productionAssetCreated": false,
+      "gameplayInSurvivorImplemented": false,
+      "approvedViews": [],
+      "verifiedSourceFrames": [],
+      "licensedArtPaths": [],
+      "rightsCleared": false
+    },
+    {
+      "id": "iso2-v94-028",
+      "name": "Weather audio and thunder",
+      "kind": "ambient_SFX_family",
+      "sourceIds": [
+        "XBOX"
+      ],
+      "note": "Audio masks and informs stealth state; no original licensed SFX exported.",
+      "evidenceStatus": "PLAYABLE_DEMO_AUDIO",
+      "canonicalScope": "ALIEN_ISOLATION_2_2026_PRE_ALPHA",
+      "editionOrVersion": "SEGA_2026_ANNOUNCED_RELEASE_DATE_TBD_PREALPHA_DEMO_NOT_RETAIL",
+      "mediaStatus": "ANNOUNCED_NOT_RETAIL_RELEASED",
+      "preliminaryModelQA": "NO_APPROVED_1_TO_1_ART",
+      "needsSourceWork": [
+        "capture_media_specific_screenshot_with_date_version",
+        "identify_exact_character_or_stage_object",
+        "verify_visual_anatomy_prop_parts",
+        "write_gameplay_scene_behavior_spec",
+        "rights_and_provenance_review",
+        "single_asset_per_frame_direction_part_if_art_created"
+      ],
+      "certifiedBiologicalNewCaste": false,
+      "productionAssetCreated": false,
+      "gameplayInSurvivorImplemented": false,
+      "approvedViews": [],
+      "verifiedSourceFrames": [],
+      "licensedArtPaths": [],
+      "rightsCleared": false
+    },
+    {
+      "id": "iso2-v94-029",
+      "name": "Window line-of-sight stalking",
+      "kind": "enemy_visual_AI_state",
+      "sourceIds": [
+        "XBOX"
+      ],
+      "note": "Xeno visible past windows and searches when protagonist moves; only demo behavior.",
+      "evidenceStatus": "PLAYABLE_DEMO_AI",
+      "canonicalScope": "ALIEN_ISOLATION_2_2026_PRE_ALPHA",
+      "editionOrVersion": "SEGA_2026_ANNOUNCED_RELEASE_DATE_TBD_PREALPHA_DEMO_NOT_RETAIL",
+      "mediaStatus": "ANNOUNCED_NOT_RETAIL_RELEASED",
+      "preliminaryModelQA": "NO_APPROVED_1_TO_1_ART",
+      "needsSourceWork": [
+        "capture_media_specific_screenshot_with_date_version",
+        "identify_exact_character_or_stage_object",
+        "verify_visual_anatomy_prop_parts",
+        "write_gameplay_scene_behavior_spec",
+        "rights_and_provenance_review",
+        "single_asset_per_frame_direction_part_if_art_created"
+      ],
+      "certifiedBiologicalNewCaste": false,
+      "productionAssetCreated": false,
+      "gameplayInSurvivorImplemented": false,
+      "approvedViews": [],
+      "verifiedSourceFrames": [],
+      "licensedArtPaths": [],
+      "rightsCleared": false
+    },
+    {
+      "id": "iso2-v94-030",
+      "name": "Peeking around cover",
+      "kind": "player_control_state",
+      "sourceIds": [
+        "SONY"
+      ],
+      "note": "Hold L1 and stick in PS demo; controls may be remapped in final.",
+      "evidenceStatus": "PLAYABLE_DEMO_CONTROL",
+      "canonicalScope": "ALIEN_ISOLATION_2_2026_PRE_ALPHA",
+      "editionOrVersion": "SEGA_2026_ANNOUNCED_RELEASE_DATE_TBD_PREALPHA_DEMO_NOT_RETAIL",
+      "mediaStatus": "ANNOUNCED_NOT_RETAIL_RELEASED",
+      "preliminaryModelQA": "NO_APPROVED_1_TO_1_ART",
+      "needsSourceWork": [
+        "capture_media_specific_screenshot_with_date_version",
+        "identify_exact_character_or_stage_object",
+        "verify_visual_anatomy_prop_parts",
+        "write_gameplay_scene_behavior_spec",
+        "rights_and_provenance_review",
+        "single_asset_per_frame_direction_part_if_art_created"
+      ],
+      "certifiedBiologicalNewCaste": false,
+      "productionAssetCreated": false,
+      "gameplayInSurvivorImplemented": false,
+      "approvedViews": [],
+      "verifiedSourceFrames": [],
+      "licensedArtPaths": [],
+      "rightsCleared": false
+    },
+    {
+      "id": "iso2-v94-031",
+      "name": "Crouch and cautious movement",
+      "kind": "player_control_state",
+      "sourceIds": [
+        "SONY"
+      ],
+      "note": "Crouch and movement noise, not confirmed exact movement values.",
+      "evidenceStatus": "PLAYABLE_DEMO_CONTROL",
+      "canonicalScope": "ALIEN_ISOLATION_2_2026_PRE_ALPHA",
+      "editionOrVersion": "SEGA_2026_ANNOUNCED_RELEASE_DATE_TBD_PREALPHA_DEMO_NOT_RETAIL",
+      "mediaStatus": "ANNOUNCED_NOT_RETAIL_RELEASED",
+      "preliminaryModelQA": "NO_APPROVED_1_TO_1_ART",
+      "needsSourceWork": [
+        "capture_media_specific_screenshot_with_date_version",
+        "identify_exact_character_or_stage_object",
+        "verify_visual_anatomy_prop_parts",
+        "write_gameplay_scene_behavior_spec",
+        "rights_and_provenance_review",
+        "single_asset_per_frame_direction_part_if_art_created"
+      ],
+      "certifiedBiologicalNewCaste": false,
+      "productionAssetCreated": false,
+      "gameplayInSurvivorImplemented": false,
+      "approvedViews": [],
+      "verifiedSourceFrames": [],
+      "licensedArtPaths": [],
+      "rightsCleared": false
+    },
+    {
+      "id": "iso2-v94-032",
+      "name": "KG-348 lab sequence mission",
+      "kind": "narrative_mission_segment",
+      "sourceIds": [
+        "SONY",
+        "XBOX"
+      ],
+      "note": "Only prologue sequence verified; no complete campaign chapter count confirmed.",
+      "evidenceStatus": "PLAYABLE_DEMO_SEGMENT",
+      "canonicalScope": "ALIEN_ISOLATION_2_2026_PRE_ALPHA",
+      "editionOrVersion": "SEGA_2026_ANNOUNCED_RELEASE_DATE_TBD_PREALPHA_DEMO_NOT_RETAIL",
+      "mediaStatus": "ANNOUNCED_NOT_RETAIL_RELEASED",
+      "preliminaryModelQA": "NO_APPROVED_1_TO_1_ART",
+      "needsSourceWork": [
+        "capture_media_specific_screenshot_with_date_version",
+        "identify_exact_character_or_stage_object",
+        "verify_visual_anatomy_prop_parts",
+        "write_gameplay_scene_behavior_spec",
+        "rights_and_provenance_review",
+        "single_asset_per_frame_direction_part_if_art_created"
+      ],
+      "certifiedBiologicalNewCaste": false,
+      "productionAssetCreated": false,
+      "gameplayInSurvivorImplemented": false,
+      "approvedViews": [],
+      "verifiedSourceFrames": [],
+      "licensedArtPaths": [],
+      "rightsCleared": false
+    },
+    {
+      "id": "iso2-v94-033",
+      "name": "Summer Game Fest 2026 playable prologue",
+      "kind": "preview_build",
+      "sourceIds": [
+        "SEGA_PRESS",
+        "XBOX",
+        "SONY"
+      ],
+      "note": "Playable press demo, not general retail release.",
+      "evidenceStatus": "2026_PREVIEW_ONLY",
+      "canonicalScope": "ALIEN_ISOLATION_2_2026_PRE_ALPHA",
+      "editionOrVersion": "SEGA_2026_ANNOUNCED_RELEASE_DATE_TBD_PREALPHA_DEMO_NOT_RETAIL",
+      "mediaStatus": "ANNOUNCED_NOT_RETAIL_RELEASED",
+      "preliminaryModelQA": "NO_APPROVED_1_TO_1_ART",
+      "needsSourceWork": [
+        "capture_media_specific_screenshot_with_date_version",
+        "identify_exact_character_or_stage_object",
+        "verify_visual_anatomy_prop_parts",
+        "write_gameplay_scene_behavior_spec",
+        "rights_and_provenance_review",
+        "single_asset_per_frame_direction_part_if_art_created"
+      ],
+      "certifiedBiologicalNewCaste": false,
+      "productionAssetCreated": false,
+      "gameplayInSurvivorImplemented": false,
+      "approvedViews": [],
+      "verifiedSourceFrames": [],
+      "licensedArtPaths": [],
+      "rightsCleared": false
+    },
+    {
+      "id": "iso2-v94-034",
+      "name": "FrightFest 2026 prologue showing",
+      "kind": "preview_event",
+      "sourceIds": [
+        "FRIGHT"
+      ],
+      "note": "UK prologue Aug 27-31, 2026; no final game-release claim.",
+      "evidenceStatus": "2026_PREVIEW_ONLY",
+      "canonicalScope": "ALIEN_ISOLATION_2_2026_PRE_ALPHA",
+      "editionOrVersion": "SEGA_2026_ANNOUNCED_RELEASE_DATE_TBD_PREALPHA_DEMO_NOT_RETAIL",
+      "mediaStatus": "ANNOUNCED_NOT_RETAIL_RELEASED",
+      "preliminaryModelQA": "NO_APPROVED_1_TO_1_ART",
+      "needsSourceWork": [
+        "capture_media_specific_screenshot_with_date_version",
+        "identify_exact_character_or_stage_object",
+        "verify_visual_anatomy_prop_parts",
+        "write_gameplay_scene_behavior_spec",
+        "rights_and_provenance_review",
+        "single_asset_per_frame_direction_part_if_art_created"
+      ],
+      "certifiedBiologicalNewCaste": false,
+      "productionAssetCreated": false,
+      "gameplayInSurvivorImplemented": false,
+      "approvedViews": [],
+      "verifiedSourceFrames": [],
+      "licensedArtPaths": [],
+      "rightsCleared": false
+    },
+    {
+      "id": "iso2-v94-035",
+      "name": "PlayStation / Xbox / Switch 2 / PC versions",
+      "kind": "platform_distribution",
+      "sourceIds": [
+        "SEGA"
+      ],
+      "note": "Platforms announced; no port-exclusive sprites or cut models validated.",
+      "evidenceStatus": "PUBLISHER_ANNOUNCEMENT",
+      "canonicalScope": "ALIEN_ISOLATION_2_2026_PRE_ALPHA",
+      "editionOrVersion": "SEGA_2026_ANNOUNCED_RELEASE_DATE_TBD_PREALPHA_DEMO_NOT_RETAIL",
+      "mediaStatus": "ANNOUNCED_NOT_RETAIL_RELEASED",
+      "preliminaryModelQA": "NO_APPROVED_1_TO_1_ART",
+      "needsSourceWork": [
+        "capture_media_specific_screenshot_with_date_version",
+        "identify_exact_character_or_stage_object",
+        "verify_visual_anatomy_prop_parts",
+        "write_gameplay_scene_behavior_spec",
+        "rights_and_provenance_review",
+        "single_asset_per_frame_direction_part_if_art_created"
+      ],
+      "certifiedBiologicalNewCaste": false,
+      "productionAssetCreated": false,
+      "gameplayInSurvivorImplemented": false,
+      "approvedViews": [],
+      "verifiedSourceFrames": [],
+      "licensedArtPaths": [],
+      "rightsCleared": false
+    },
+    {
+      "id": "iso2-v94-036",
+      "name": "Steam pre-alpha screenshots",
+      "kind": "screenshot_evidence_family",
+      "sourceIds": [
+        "STEAM"
+      ],
+      "note": "Six store screenshots pre-alpha, cannot claim direct on-screen production model without comparison.",
+      "evidenceStatus": "PREALPHA_MARKETING",
+      "canonicalScope": "ALIEN_ISOLATION_2_2026_PRE_ALPHA",
+      "editionOrVersion": "SEGA_2026_ANNOUNCED_RELEASE_DATE_TBD_PREALPHA_DEMO_NOT_RETAIL",
+      "mediaStatus": "ANNOUNCED_NOT_RETAIL_RELEASED",
+      "preliminaryModelQA": "NO_APPROVED_1_TO_1_ART",
+      "needsSourceWork": [
+        "capture_media_specific_screenshot_with_date_version",
+        "identify_exact_character_or_stage_object",
+        "verify_visual_anatomy_prop_parts",
+        "write_gameplay_scene_behavior_spec",
+        "rights_and_provenance_review",
+        "single_asset_per_frame_direction_part_if_art_created"
+      ],
+      "certifiedBiologicalNewCaste": false,
+      "productionAssetCreated": false,
+      "gameplayInSurvivorImplemented": false,
+      "approvedViews": [],
+      "verifiedSourceFrames": [],
+      "licensedArtPaths": [],
+      "rightsCleared": false
+    },
+    {
+      "id": "iso2-v94-037",
+      "name": "SEGA Japanese regional title",
+      "kind": "regional_marketing_alias",
+      "sourceIds": [
+        "SEGA_JP",
+        "SEGA"
+      ],
+      "note": "エイリアン : 最後の生存者 on Japanese product page; not an additional release or biological variant.",
+      "evidenceStatus": "PUBLISHER_MARKETING_ALIAS",
+      "canonicalScope": "ALIEN_ISOLATION_2_2026_PRE_ALPHA",
+      "editionOrVersion": "SEGA_2026_ANNOUNCED_RELEASE_DATE_TBD_PREALPHA_DEMO_NOT_RETAIL",
+      "mediaStatus": "ANNOUNCED_NOT_RETAIL_RELEASED",
+      "preliminaryModelQA": "NO_APPROVED_1_TO_1_ART",
+      "needsSourceWork": [
+        "capture_media_specific_screenshot_with_date_version",
+        "identify_exact_character_or_stage_object",
+        "verify_visual_anatomy_prop_parts",
+        "write_gameplay_scene_behavior_spec",
+        "rights_and_provenance_review",
+        "single_asset_per_frame_direction_part_if_art_created"
+      ],
+      "certifiedBiologicalNewCaste": false,
+      "productionAssetCreated": false,
+      "gameplayInSurvivorImplemented": false,
+      "approvedViews": [],
+      "verifiedSourceFrames": [],
+      "licensedArtPaths": [],
+      "rightsCleared": false
+    },
+    {
+      "id": "iso2-v94-038",
+      "name": "Release date still TBD",
+      "kind": "publication_status",
+      "sourceIds": [
+        "SEGA",
+        "STEAM"
+      ],
+      "note": "SEGA publisher June 8 and Steam store still list TBD/Coming soon; some press says 2027, but no confirmed day.",
+      "evidenceStatus": "PUBLISHER_NOT_RELEASED",
+      "canonicalScope": "ALIEN_ISOLATION_2_2026_PRE_ALPHA",
+      "editionOrVersion": "SEGA_2026_ANNOUNCED_RELEASE_DATE_TBD_PREALPHA_DEMO_NOT_RETAIL",
+      "mediaStatus": "ANNOUNCED_NOT_RETAIL_RELEASED",
+      "preliminaryModelQA": "NO_APPROVED_1_TO_1_ART",
+      "needsSourceWork": [
+        "capture_media_specific_screenshot_with_date_version",
+        "identify_exact_character_or_stage_object",
+        "verify_visual_anatomy_prop_parts",
+        "write_gameplay_scene_behavior_spec",
+        "rights_and_provenance_review",
+        "single_asset_per_frame_direction_part_if_art_created"
+      ],
+      "certifiedBiologicalNewCaste": false,
+      "productionAssetCreated": false,
+      "gameplayInSurvivorImplemented": false,
+      "approvedViews": [],
+      "verifiedSourceFrames": [],
+      "licensedArtPaths": [],
+      "rightsCleared": false
+    }
+  ],
+  "controls": {
+    "film1979DesignInspirationNotSame3DModel": true,
+    "KG348OriginalGameContinuityNotAutomaticallyNewPlanetSpecies": true,
+    "blakeNotAmandaPlayable": true,
+    "oneXenoAdaptiveDoesNotMeanNewCaste": true,
+    "prealphaPromoScreenshotsNotShippedGameplay": true,
+    "prologueLoadoutRestrictionsNotFullGameRemovedFeatures": true,
+    "storefrontTagsNotOfficialWeaponEvidence": true,
+    "reviewDate20261130NoExactRetailDate": true
+  },
+  "quality": {
+    "records": 38,
+    "sourceLeads": 9,
+    "releaseDateConfirmed": false,
+    "newBiologicalCastes": 0,
+    "approvedSprites": 0,
+    "filmModelViewsValidated": 0,
+    "fullGamePlaythroughAvailable": false,
+    "gameplayIntegratedIntoSurvivor": 0,
+    "kindBreakdown": {
+      "named_player_protagonist": 1,
+      "unnamed_character_group": 1,
+      "legacy_story_link_not_new_character": 1,
+      "named_WY_outpost": 1,
+      "named_planet": 1,
+      "environment": 2,
+      "stage_segment": 2,
+      "named_environment_and_vessel_debris": 1,
+      "prop_interactable": 1,
+      "environmental_event": 1,
+      "vehicle": 1,
+      "electronic_interactable": 1,
+      "collectible_prop": 1,
+      "puzzle_state": 1,
+      "environment_props": 1,
+      "stage_interactable": 1,
+      "environment_interactable": 1,
+      "player_stealth_state": 2,
+      "distraction_equipment": 1,
+      "temporary_loadout_constraint": 1,
+      "creature_instance_not_new_caste": 1,
+      "enemy_invulnerability_gameplay": 1,
+      "xeno_AI_behavior": 1,
+      "environmental_stealth_mechanic": 1,
+      "ambient_SFX_family": 1,
+      "enemy_visual_AI_state": 1,
+      "player_control_state": 2,
+      "narrative_mission_segment": 1,
+      "preview_build": 1,
+      "preview_event": 1,
+      "platform_distribution": 1,
+      "screenshot_evidence_family": 1,
+      "regional_marketing_alias": 1,
+      "publication_status": 1
+    },
+    "firstPartyOrPlatformSourcePages": 7,
+    "developerInterviewSourcePages": 1,
+    "secondaryReportSourcePages": 1
+  }
+}

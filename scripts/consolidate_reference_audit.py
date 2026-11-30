@@ -8,7 +8,9 @@ groups=defaultdict(list); urls=set(); issues=defaultdict(list); unresolved=[]
 for p in sorted(folder.glob('*.json')):
     if p.name in ('queue.v1.json','consolidated.v1.json'): continue
     d=json.loads(p.read_text())
-    s=d.get('sources',{})
+    # Current research registries may use sourceIndex instead of sources.
+    # Both carry URI-qualified evidence entries, never infer URLs from unknown IDs.
+    s=d.get('sources') or d.get('sourceIndex',{})
     lookup=s if isinstance(s,dict) else {x['id']:x['url'] for x in s}
     for r in d.get('records',d.get('dossiers',[])):
         name=r.get('name') or r.get('id')
