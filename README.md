@@ -1,6 +1,6 @@
 # ALIENS: SURVIVOR
 
-**BIBLE DE JEU — documentation v0.80 (30 novembre 2026), prototype technique v0.65**
+**BIBLE DE JEU — documentation v0.81 (30 novembre 2026), prototype technique v0.65**
 
 Fan-project non officiel : un **survivor-like de survie horrifique dans l'univers Alien**, avec la boucle de progression et les hordes de Vampire Survivors, mais une direction artistique 2D cinématographique fidèle aux références, et une identité de gameplay propre (détecteur de mouvements, acide, munitions, escouade, extraction et reines).
 
@@ -184,3 +184,7 @@ L’[addendum gameplay v0.78](data/franchise/references/gameplay-remainders-v78.
 ## v0.80 — Morphologies KESTREL et variantes de jeux/régions
 
 [Chapitre 110](docs/bible/110_ORIGINAL_MORPHS_MEDIA_QA.md) et [registre synchronisé depuis Alien_base](data/franchise/references/original-caste-deep-dive-v80.json) : **18 dossiers** d'authentification d'assets/variantes (Konami JP, Berserker-Alien Evolution, Kenner Hive Warrior/Arachnid, Capcom, Armageddon, Infestation) et **six morphologies originales KESTREL-9 documentées**. Les [six tâches d'ennemis déjà présentes](data/art-backlog.v1.json) ont été enrichies **sans doublons** (vues, anatomie, animations, parties mobiles, contre-jeu). [Prompts de production détaillés](docs/art/KESTREL_MORPHOLOGY_PROMPTS_V80.md). Le nouveau contrôle `python3 scripts/validate_original_castes_v80.py` vérifie les 125 tâches et l'empreinte d'Alien_base. **0 image générée, 0 sprite final 1:1 homologué, 0 espèce canonique nouvelle, prototype inchangé v0.65**.
+
+## v0.81 — Armageddon, Capcom, Berserker et production de sprites manquants
+
+La [bible 111](docs/bible/111_GAME_ORIGINAL_VISUAL_QA.md) et [l'audit Alien_base fusionné](data/franchise/references/game-original-visual-queue-v81.json) identifient **16 formes propres aux jeux** (9 *Armageddon*, 6 *AVP* Capcom, 1 Berserker-Alien de la mise à jour du **23 avril 2013**) et **2 armes Predator d’Evolution** (Shuriken et Plasma Railgun). La [file artistique complémentaire](data/media-original-art-backlog-v81.json) ajoute **18 tâches** et l'[export des ordres de production](scripts/build_production_workorders.py) contient désormais **144 étapes** supplémentaires ; les **125 entités artistiques historiques** et le gameplay sont conservés. [Prompts atomiques et directionnels](docs/art/GAME_ORIGINAL_SPRITE_PROMPTS_V81.md). Cinq planches de sprites Capcom identifiées, Arachnoid encore non listé dans l’index consulté, nom de chaque créature *Armageddon* toujours à corroborer visuellement. **0 frame de vidéo entière validée, 0 sprite 1:1 final, 0 droit concédé**. Validation : `python3 scripts/validate_media_originals_v81.py`.
