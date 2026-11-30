@@ -1,0 +1,3302 @@
+{
+  "schemaVersion": 1,
+  "version": "v0.90",
+  "asOf": "2026-11-30",
+  "canonicalRepo": "darknigthmare/alien_base",
+  "referenceHub": "data/research/aliens-survivor/2026-11-30/reference-hub.v1.json",
+  "historicalManifest": "data/research/aliens-survivor/2026-11-30/manifest.v1.json",
+  "scope": "98 non-bible archived files = 97 JSON registries and one README. All JSON read and blob-checked. The 77 archived documentary bible files remain covered by immutable historical manifest but not individually parsed in this scan.",
+  "numbers": {
+    "archivedFiles": 175,
+    "archivedMachineJSON": 97,
+    "archivedNonJSON": 78,
+    "jsonInspected": 97,
+    "jsonSHAExact": 97,
+    "missingArchiveJson": 0,
+    "readFailures": 0,
+    "nonidenticalSHAs": 0,
+    "sourceKeysTotal": 954,
+    "mainRowSlots": 4935,
+    "perTopic": {
+      "concepts-cut-prototypes": {
+        "files": 5,
+        "mainRows": 80,
+        "sourceLeads": 25
+      },
+      "gameplay-and-edition-distinctions": {
+        "files": 5,
+        "mainRows": 526,
+        "sourceLeads": 141
+      },
+      "visual-qa-and-review": {
+        "files": 5,
+        "mainRows": 326,
+        "sourceLeads": 87
+      },
+      "multiplayer-and-cosmetics": {
+        "files": 5,
+        "mainRows": 291,
+        "sourceLeads": 28
+      },
+      "arcade-retro-and-handheld": {
+        "files": 6,
+        "mainRows": 465,
+        "sourceLeads": 118
+      },
+      "weapons-and-equipment": {
+        "files": 5,
+        "mainRows": 517,
+        "sourceLeads": 50
+      },
+      "castes-creatures-and-morphologies": {
+        "files": 4,
+        "mainRows": 367,
+        "sourceLeads": 51
+      },
+      "collectibles-comics-tabletop": {
+        "files": 6,
+        "mainRows": 233,
+        "sourceLeads": 50
+      },
+      "films-screen-used": {
+        "files": 5,
+        "mainRows": 264,
+        "sourceLeads": 80
+      }
+    },
+    "addedPostArchiveResearchSets": 9
+  },
+  "singleNonJson": [
+    {
+      "path": "data/README.md",
+      "kind": "bridge-context"
+    },
+    {
+      "path": "docs/bible/06_CANON.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/08_ALIEN_BASE.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/100_GAMES_UPDATED_2026_AFE2.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/101_ROGUE_INFESTATION_ACM_AUDIT.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/102_PSP_MOBILE_PC_GAME_GAPS.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/103_CLASSIC_GAMES_ASSET_QA.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/104_GAMES_SOURCE_ATTRIBUTION_QA.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/105_CASTES_ARMES_COVERAGE.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/106_UNDERREFERENCED_CASTES_ARMS.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/107_GAMEPLAY_GAPS_CASTES_WEAPONS.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/12_PIPELINE_VISUEL_1_1.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/15_CONTINUITES_DLC.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/35_FRANCHISE_CATALOG.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/36_REFERENCE_AUDIT.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/37_REFERENCE_GAPS.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/38_ARTIST_GALLERIES.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/39_REFERENCE_COVERAGE.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/40_FIRETEAM_REFERENCE_AUDIT.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/41_ISOLATION_AUDIT.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/42_EARTH_ROGUE_AUDIT.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/43_CLASSIC_MODERN_REFERENCE.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/44_COMICS_REFERENCE_AUDIT.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/45_DARKHORSE_REFERENCE.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/46_RARE_COMICS.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/47_NOVELS_COLLECTIBLES.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/48_REFERENCE_CONSOLIDATION.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/49_REFERENCE_VALIDATION.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/50_AVP_REFERENCE_AUDIT.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/51_PRIMAL_HUNT_AUDIT.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/52_CONCEPT_CUT_VARIANTS.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/53_RETRO_MEDIA.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/54_ARCADE_ROSTERS.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/55_JAGUAR_GAMEBOY.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/56_TRILOGY_ALIEN3.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/57_THANATOS.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/58_INFESTATION_ARMAGEDDON.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/59_VISUAL_REFERENCE_GATE.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/60_CAPCOM_EXACT_ASSETS.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/61_CAPCOM_ARCHIVE_INDEX.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/62_CAPCOM_LINKS.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/63_CAPCOM_REMAINING_LINKS.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/64_RETRO_ASSET_EVIDENCE.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/65_PROTOTYPE_AUDIO.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/66_NES_AUDIO_FOLLOWUP.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/67_CRUCIBLE.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/68_RESURRECTION_PROTOTYPES.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/69_MOBILE_AVP.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/70_ACM_MULTIPLAYER.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/71_MP_NAMED_VARIANTS.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/72_AVP_MP_COMPLETE.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/73_ACM_DLC_EXCLUSIVES.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/74_ACM_MAPS_STASIS.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/75_FIRETEAM_COSMETICS.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/76_FIRETEAM_PATHOGEN_PRESTIGE.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/77_FIRETEAM_HORDE_HARDCORE.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/78_ONLINE_COMIC_ADVENTURE.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/79_TABLETOP.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/80_PRODOS_HORRORCLIX.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/81_GF9_LEADING_EDGE.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/82_LEGENDARY_ENCOUNTERS.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/83_CCG_KENNER.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/84_CONCEPT_COLLECTIBLES.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/85_COLLECTIBLE_CATALOG.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/86_MOLD_PROVENANCE.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/87_GLOBAL_REMAINDER.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/88_EVIDENCE_AND_WORKORDERS.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/89_TARGETED_GAPS_AND_SPIKE.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/90_ILM_TACTICAL_SPIKE.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/91_ROGUE_DOORS_SAVE.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/92_ISOLATION_DLC_AND_ARSENAL.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/93_EARTH_FIRETEAM_BUILDS.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/94_EARTH_TACTICAL_ELITES.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/95_SALVAGE_RETRO_VARIANTS.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/96_FILM_MULTIVIEW_AUDIT.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/97_CASTES_ARMES_REFERENCES.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/98_GAMES_CASTES_WEAPONS_MULTIREF.md",
+      "kind": "research-bible"
+    },
+    {
+      "path": "docs/bible/99_GAME_ASSET_EVIDENCE.md",
+      "kind": "research-bible"
+    }
+  ],
+  "errors": {
+    "unread": [],
+    "readFailures": [],
+    "nonIdentical": []
+  },
+  "topicCoverage": {
+    "concepts-cut-prototypes": {
+      "files": 5,
+      "mainRows": 80,
+      "sourceLeads": 25
+    },
+    "gameplay-and-edition-distinctions": {
+      "files": 5,
+      "mainRows": 526,
+      "sourceLeads": 141
+    },
+    "visual-qa-and-review": {
+      "files": 5,
+      "mainRows": 326,
+      "sourceLeads": 87
+    },
+    "multiplayer-and-cosmetics": {
+      "files": 5,
+      "mainRows": 291,
+      "sourceLeads": 28
+    },
+    "arcade-retro-and-handheld": {
+      "files": 6,
+      "mainRows": 465,
+      "sourceLeads": 118
+    },
+    "weapons-and-equipment": {
+      "files": 5,
+      "mainRows": 517,
+      "sourceLeads": 50
+    },
+    "castes-creatures-and-morphologies": {
+      "files": 4,
+      "mainRows": 367,
+      "sourceLeads": 51
+    },
+    "collectibles-comics-tabletop": {
+      "files": 6,
+      "mainRows": 233,
+      "sourceLeads": 50
+    },
+    "films-screen-used": {
+      "files": 5,
+      "mainRows": 264,
+      "sourceLeads": 80
+    }
+  },
+  "shards": [
+    {
+      "path": "data/research/aliens-survivor/2026-11-30/audit-v90/corpus-shard-01.json",
+      "fileCount": 16,
+      "allSHAsMatch": true
+    },
+    {
+      "path": "data/research/aliens-survivor/2026-11-30/audit-v90/corpus-shard-02.json",
+      "fileCount": 16,
+      "allSHAsMatch": true
+    },
+    {
+      "path": "data/research/aliens-survivor/2026-11-30/audit-v90/corpus-shard-03.json",
+      "fileCount": 16,
+      "allSHAsMatch": true
+    },
+    {
+      "path": "data/research/aliens-survivor/2026-11-30/audit-v90/corpus-shard-04.json",
+      "fileCount": 16,
+      "allSHAsMatch": true
+    },
+    {
+      "path": "data/research/aliens-survivor/2026-11-30/audit-v90/corpus-shard-05.json",
+      "fileCount": 16,
+      "allSHAsMatch": true
+    },
+    {
+      "path": "data/research/aliens-survivor/2026-11-30/audit-v90/corpus-shard-06.json",
+      "fileCount": 16,
+      "allSHAsMatch": true
+    },
+    {
+      "path": "data/research/aliens-survivor/2026-11-30/audit-v90/corpus-shard-07.json",
+      "fileCount": 1,
+      "allSHAsMatch": true
+    }
+  ],
+  "registries": [
+    {
+      "sourcePath": "data/alien-base-links.v1.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/alien-base-links.v1.json",
+      "kind": "bridge-context",
+      "blobSha": "57296ee58810adf1b3a9fc552e988630a74142de",
+      "shaVerified": true,
+      "bytes": 12674,
+      "topics": [],
+      "rootKeys": [
+        "schemaVersion",
+        "source",
+        "sourceRegistryBlobSha",
+        "consumer",
+        "observedOn",
+        "policy",
+        "groups",
+        "unresolved",
+        "entityIndex",
+        "qa"
+      ],
+      "rowCollections": {},
+      "mainRecords": 0,
+      "sourceLeads": 0,
+      "works": [],
+      "workTitleCount": 0
+    },
+    {
+      "sourcePath": "data/franchise/capcom-archive-index.v1.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/capcom-archive-index.v1.json",
+      "kind": "reference-support",
+      "blobSha": "14e88f004857d757d0ad636794ff4d14d0824d08",
+      "shaVerified": true,
+      "bytes": 4369,
+      "topics": [],
+      "rootKeys": [
+        "source",
+        "indexReviewed",
+        "records",
+        "absentFromIndex",
+        "individualMetadataRegistry"
+      ],
+      "rowCollections": {
+        "records": 24
+      },
+      "mainRecords": 24,
+      "sourceLeads": 0,
+      "works": [],
+      "workTitleCount": 0
+    },
+    {
+      "sourcePath": "data/franchise/capcom-exact-assets.v1.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/capcom-exact-assets.v1.json",
+      "kind": "reference-support",
+      "blobSha": "3b24797e81a4a68412ce43d1875af7311c8d9820",
+      "shaVerified": true,
+      "bytes": 3226,
+      "topics": [],
+      "rootKeys": [
+        "records",
+        "archive",
+        "archiveEntries",
+        "missingIndividualPages",
+        "notes"
+      ],
+      "rowCollections": {
+        "records": 8
+      },
+      "mainRecords": 8,
+      "sourceLeads": 0,
+      "works": [
+        "AVP Capcom 1994"
+      ],
+      "workTitleCount": 1
+    },
+    {
+      "sourcePath": "data/franchise/capcom-links-v32.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/capcom-links-v32.json",
+      "kind": "reference-support",
+      "blobSha": "8e86e4e7e432b718300c49e82e8aba5f58f63ade",
+      "shaVerified": true,
+      "bytes": 1892,
+      "topics": [],
+      "rootKeys": [
+        "records",
+        "source",
+        "reviewDate"
+      ],
+      "rowCollections": {
+        "records": 6
+      },
+      "mainRecords": 6,
+      "sourceLeads": 0,
+      "works": [],
+      "workTitleCount": 0
+    },
+    {
+      "sourcePath": "data/franchise/capcom-links-v33.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/capcom-links-v33.json",
+      "kind": "reference-support",
+      "blobSha": "2a730b093f7c7da21ec3ae11fc3a7d4b6a717562",
+      "shaVerified": true,
+      "bytes": 2757,
+      "topics": [],
+      "rootKeys": [
+        "records",
+        "source",
+        "reviewDate"
+      ],
+      "rowCollections": {
+        "records": 9
+      },
+      "mainRecords": 9,
+      "sourceLeads": 0,
+      "works": [],
+      "workTitleCount": 0
+    },
+    {
+      "sourcePath": "data/franchise/concept-cut-variants.v1.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/concept-cut-variants.v1.json",
+      "kind": "reference-support",
+      "blobSha": "e33c38fa8d0bb146ebd7df73584f39cbcec3ca96",
+      "shaVerified": true,
+      "bytes": 9967,
+      "topics": [
+        "concepts-cut-prototypes"
+      ],
+      "rootKeys": [
+        "schema_version",
+        "retain",
+        "rules",
+        "records"
+      ],
+      "rowCollections": {
+        "records": 20
+      },
+      "mainRecords": 20,
+      "sourceLeads": 0,
+      "works": [
+        "AVP 1999",
+        "AVP 2004",
+        "AVP Requiem",
+        "Alien Covenant",
+        "Alien Isolation",
+        "Alien Rogue Incursion",
+        "Alien Romulus",
+        "Dark Descent"
+      ],
+      "workTitleCount": 8
+    },
+    {
+      "sourcePath": "data/franchise/evidence-batch-v58.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/evidence-batch-v58.json",
+      "kind": "reference-support",
+      "blobSha": "5fe0782ac02a7304ff1073dc54ba4a771090a619",
+      "shaVerified": true,
+      "bytes": 2720,
+      "topics": [],
+      "rootKeys": [
+        "schema_version",
+        "baseline",
+        "counts",
+        "totalReferenceRows",
+        "sourceCount",
+        "retro",
+        "observations",
+        "notes",
+        "remaining"
+      ],
+      "rowCollections": {},
+      "mainRecords": 0,
+      "sourceLeads": 0,
+      "works": [],
+      "workTitleCount": 0
+    },
+    {
+      "sourcePath": "data/franchise/external-research.v1.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/external-research.v1.json",
+      "kind": "reference-support",
+      "blobSha": "6c2fc7243cf5e18e1cd8e920dc8d97205b90596e",
+      "shaVerified": true,
+      "bytes": 206469,
+      "topics": [],
+      "rootKeys": [
+        "schema_version",
+        "asOf",
+        "scope",
+        "sources",
+        "works",
+        "records"
+      ],
+      "rowCollections": {
+        "records": 320
+      },
+      "mainRecords": 320,
+      "sourceLeads": 19,
+      "works": [
+        "Alien (1979)",
+        "Alien 3 (1992) — theatrical",
+        "Alien 3 — Assembly Cut",
+        "Alien comics expanded universe",
+        "Alien vs. Predator (2004)",
+        "Alien vs. Predator (Capcom arcade)",
+        "Alien: Covenant (2017)",
+        "Alien: Earth — season 1",
+        "Alien: Isolation",
+        "Alien: Resurrection (1997)",
+        "Alien: Romulus (2024)",
+        "Aliens (1986)",
+        "Aliens versus Predator 2",
+        "Aliens versus Predator: Extinction",
+        "Aliens vs. Predator: Requiem (2007)",
+        "Aliens: Apocalypse — The Destroying Angels",
+        "Aliens: Colonial Marines (2013)",
+        "Aliens: Dark Descent",
+        "Aliens: Defiance",
+        "Aliens: Fireteam Elite",
+        "Aliens: Fireteam Elite — Pathogen",
+        "Aliens: Genocide",
+        "Aliens: Infestation",
+        "Aliens: Purge",
+        "Aliens: Rogue",
+        "Kenner Alien Resurrection",
+        "Kenner Aliens (1992–1995)",
+        "Kenner Aliens: Hive Wars",
+        "NECA Aliens Ultimate and exclusives",
+        "NECA Aliens series",
+        "NECA Kenner Tribute",
+        "Prometheus (2012)"
+      ],
+      "workTitleCount": 32
+    },
+    {
+      "sourcePath": "data/franchise/gameplay-coverage-v77.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/gameplay-coverage-v77.json",
+      "kind": "reference-support",
+      "blobSha": "feb0383d48cc25d6d8c2703ce814775ac54a2a01",
+      "shaVerified": true,
+      "bytes": 15284,
+      "topics": [
+        "gameplay-and-edition-distinctions"
+      ],
+      "rootKeys": [
+        "schema_version",
+        "version",
+        "asOf",
+        "objective",
+        "baseV68Records",
+        "baselineMediaCoverage",
+        "additionalMediaReviewed",
+        "platformMediaToCapture",
+        "policy"
+      ],
+      "rowCollections": {},
+      "mainRecords": 0,
+      "sourceLeads": 0,
+      "works": [],
+      "workTitleCount": 0
+    },
+    {
+      "sourcePath": "data/franchise/global-coverage-v57.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/global-coverage-v57.json",
+      "kind": "reference-support",
+      "blobSha": "55fbcb8776f0c2c41357e978770a5c9811d8c0cb",
+      "shaVerified": true,
+      "bytes": 5329,
+      "topics": [],
+      "rootKeys": [
+        "schema_version",
+        "asOf",
+        "baseline",
+        "sectionCounts",
+        "totalNewReferenceRows",
+        "coverage",
+        "rule"
+      ],
+      "rowCollections": {},
+      "mainRecords": 0,
+      "sourceLeads": 0,
+      "works": [],
+      "workTitleCount": 0
+    },
+    {
+      "sourcePath": "data/franchise/global-visual-evidence-v57.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/global-visual-evidence-v57.json",
+      "kind": "reference-support",
+      "blobSha": "82fa1eeaaf6f3f8ed52bb2618c8c52cf04aacfcd",
+      "shaVerified": true,
+      "bytes": 2250,
+      "topics": [
+        "visual-qa-and-review"
+      ],
+      "rootKeys": [
+        "schema_version",
+        "observations",
+        "blocked",
+        "policy"
+      ],
+      "rowCollections": {},
+      "mainRecords": 0,
+      "sourceLeads": 0,
+      "works": [],
+      "workTitleCount": 0
+    },
+    {
+      "sourcePath": "data/franchise/prototype-audio-v35.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/prototype-audio-v35.json",
+      "kind": "reference-support",
+      "blobSha": "d05cd0352a10bc9a3ad8dd171148afec396417a8",
+      "shaVerified": true,
+      "bytes": 1378,
+      "topics": [],
+      "rootKeys": [
+        "records"
+      ],
+      "rowCollections": {
+        "records": 3
+      },
+      "mainRecords": 3,
+      "sourceLeads": 0,
+      "works": [
+        "Aliens NES prototype",
+        "Infestation DS"
+      ],
+      "workTitleCount": 2
+    },
+    {
+      "sourcePath": "data/franchise/prototype-audio-v36.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/prototype-audio-v36.json",
+      "kind": "reference-support",
+      "blobSha": "0b067a94ae4a49f7c58e886f253d6fb3990ab40e",
+      "shaVerified": true,
+      "bytes": 1242,
+      "topics": [],
+      "rootKeys": [
+        "records",
+        "audioIndex",
+        "review"
+      ],
+      "rowCollections": {
+        "records": 4
+      },
+      "mainRecords": 4,
+      "sourceLeads": 0,
+      "works": [
+        "Aliens NES prototype",
+        "Infestation DS"
+      ],
+      "workTitleCount": 2
+    },
+    {
+      "sourcePath": "data/franchise/references/acm-dlc-v43.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/acm-dlc-v43.json",
+      "kind": "reference-registry",
+      "blobSha": "369ca35e6f5d0992b3ae88d8ba76be47fd58466f",
+      "shaVerified": true,
+      "bytes": 10547,
+      "topics": [],
+      "rootKeys": [
+        "sources",
+        "records",
+        "review",
+        "rights",
+        "pending"
+      ],
+      "rowCollections": {
+        "records": 27
+      },
+      "mainRecords": 27,
+      "sourceLeads": 6,
+      "works": [
+        "Colonial Marines"
+      ],
+      "workTitleCount": 1
+    },
+    {
+      "sourcePath": "data/franchise/references/acm-maps-stasis-v44.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/acm-maps-stasis-v44.json",
+      "kind": "reference-registry",
+      "blobSha": "ce34f7ce904d0d75a37f6758aa59da2d1ac792b5",
+      "shaVerified": true,
+      "bytes": 8934,
+      "topics": [],
+      "rootKeys": [
+        "sources",
+        "records",
+        "review",
+        "rights"
+      ],
+      "rowCollections": {
+        "records": 24
+      },
+      "mainRecords": 24,
+      "sourceLeads": 6,
+      "works": [
+        "Colonial Marines"
+      ],
+      "workTitleCount": 1
+    },
+    {
+      "sourcePath": "data/franchise/references/acm-multiplayer-v40.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/acm-multiplayer-v40.json",
+      "kind": "reference-registry",
+      "blobSha": "4f8f0d84b2172ad886e6ad51b82e970792b31532",
+      "shaVerified": true,
+      "bytes": 32616,
+      "topics": [
+        "multiplayer-and-cosmetics"
+      ],
+      "rootKeys": [
+        "sources",
+        "records",
+        "policy",
+        "rights"
+      ],
+      "rowCollections": {
+        "records": 97
+      },
+      "mainRecords": 97,
+      "sourceLeads": 7,
+      "works": [
+        "Aliens Colonial Marines multiplayer"
+      ],
+      "workTitleCount": 1
+    },
+    {
+      "sourcePath": "data/franchise/references/arcade-v24.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/arcade-v24.json",
+      "kind": "reference-registry",
+      "blobSha": "23026729c829c51f755fa1ebaaa5816a7a4993ca",
+      "shaVerified": true,
+      "bytes": 18441,
+      "topics": [
+        "arcade-retro-and-handheld"
+      ],
+      "rootKeys": [
+        "sources",
+        "records",
+        "regionNotes",
+        "review"
+      ],
+      "rowCollections": {
+        "records": 62
+      },
+      "mainRecords": 62,
+      "sourceLeads": 8,
+      "works": [
+        "AVP Capcom",
+        "AVP SNES 1993",
+        "Alien 3 The Gun",
+        "Aliens Konami"
+      ],
+      "workTitleCount": 4
+    },
+    {
+      "sourcePath": "data/franchise/references/arsenal-master.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/arsenal-master.json",
+      "kind": "reference-registry",
+      "blobSha": "eba9fb7d3e17cab14467d65c3e7b88d4fa4890e6",
+      "shaVerified": true,
+      "bytes": 138048,
+      "topics": [
+        "weapons-and-equipment"
+      ],
+      "rootKeys": [
+        "sourcePath",
+        "revision",
+        "records",
+        "evidencePolicyV75"
+      ],
+      "rowCollections": {
+        "records": 200
+      },
+      "mainRecords": 200,
+      "sourceLeads": 0,
+      "works": [],
+      "workTitleCount": 0
+    },
+    {
+      "sourcePath": "data/franchise/references/artist-galleries-v08.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/artist-galleries-v08.json",
+      "kind": "reference-registry",
+      "blobSha": "88ff555922066ae2e0f3644ad2b56c4d82a1ab64",
+      "shaVerified": true,
+      "bytes": 10881,
+      "topics": [
+        "visual-qa-and-review"
+      ],
+      "rootKeys": [
+        "sources",
+        "dossiers"
+      ],
+      "rowCollections": {
+        "dossiers": 25
+      },
+      "mainRecords": 25,
+      "sourceLeads": 16,
+      "works": [
+        "Dark Descent",
+        "Fireteam Elite Pathogen",
+        "Kenner vintage",
+        "NECA",
+        "NECA Series 10"
+      ],
+      "workTitleCount": 5
+    },
+    {
+      "sourcePath": "data/franchise/references/avp-mp-v42.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/avp-mp-v42.json",
+      "kind": "reference-registry",
+      "blobSha": "88ba2b14697ce7fddf5eab3bd055a5d93ad9fa4e",
+      "shaVerified": true,
+      "bytes": 6689,
+      "topics": [
+        "multiplayer-and-cosmetics"
+      ],
+      "rootKeys": [
+        "sources",
+        "records",
+        "discrepancies",
+        "excludedUnproven",
+        "review"
+      ],
+      "rowCollections": {
+        "records": 22
+      },
+      "mainRecords": 22,
+      "sourceLeads": 5,
+      "works": [
+        "AVP 2010 MP"
+      ],
+      "workTitleCount": 1
+    },
+    {
+      "sourcePath": "data/franchise/references/avp-v20.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/avp-v20.json",
+      "kind": "reference-registry",
+      "blobSha": "829b68897c2431f32c83a05041946078622a9446",
+      "shaVerified": true,
+      "bytes": 10327,
+      "topics": [],
+      "rootKeys": [
+        "sources",
+        "records"
+      ],
+      "rowCollections": {
+        "records": 38
+      },
+      "mainRecords": 38,
+      "sourceLeads": 9,
+      "works": [
+        "AVP 1999",
+        "AVP 1999 cancelled console",
+        "AVP 2004",
+        "AVP 2004 unused",
+        "AVP 2010",
+        "AVP Capcom 1994"
+      ],
+      "workTitleCount": 6
+    },
+    {
+      "sourcePath": "data/franchise/references/bioforms.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/bioforms.json",
+      "kind": "reference-registry",
+      "blobSha": "23f9674259c68b716ee3f06fde5e783df6dd5835",
+      "shaVerified": true,
+      "bytes": 42827,
+      "topics": [
+        "castes-creatures-and-morphologies"
+      ],
+      "rootKeys": [
+        "sourcePath",
+        "revision",
+        "records",
+        "evidencePolicyV75"
+      ],
+      "rowCollections": {
+        "records": 26
+      },
+      "mainRecords": 26,
+      "sourceLeads": 0,
+      "works": [],
+      "workTitleCount": 0
+    },
+    {
+      "sourcePath": "data/franchise/references/caste-weapon-actionability-v75.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/caste-weapon-actionability-v75.json",
+      "kind": "reference-registry",
+      "blobSha": "0853524139cbe8adac9edb35823eb85f2b326f56",
+      "shaVerified": true,
+      "bytes": 68640,
+      "topics": [
+        "weapons-and-equipment"
+      ],
+      "rootKeys": [
+        "schema_version",
+        "version",
+        "asOf",
+        "scope",
+        "sources",
+        "assetDossiers",
+        "variantPolicies",
+        "review"
+      ],
+      "rowCollections": {
+        "assetDossiers": 55
+      },
+      "mainRecords": 55,
+      "sourceLeads": 36,
+      "works": [
+        "DARK23",
+        "FTE21",
+        "mixed-franchise:acm-boiler",
+        "mixed-franchise:acm-crusher",
+        "mixed-franchise:acm-lurker",
+        "mixed-franchise:acm-raven",
+        "mixed-franchise:ari-facehugger",
+        "mixed-franchise:crusher",
+        "mixed-franchise:dark-descent-praetorian",
+        "mixed-franchise:fireteam-queen",
+        "mixed-franchise:fireteam-runner",
+        "mixed-franchise:kenner-scorpion",
+        "mixed-franchise:kenner-snake",
+        "mixed-franchise:pathogen-brute",
+        "mixed-franchise:pathogen-runner",
+        "mixed-franchise:praetorian",
+        "mixed-game-weapon"
+      ],
+      "workTitleCount": 17
+    },
+    {
+      "sourcePath": "data/franchise/references/caste-weapon-multiref-v67.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/caste-weapon-multiref-v67.json",
+      "kind": "reference-registry",
+      "blobSha": "0c6c36b44c1ee2a9a576f95d60fff3f612fb0207",
+      "shaVerified": true,
+      "bytes": 228792,
+      "topics": [
+        "castes-creatures-and-morphologies"
+      ],
+      "rootKeys": [
+        "schema_version",
+        "version",
+        "asOf",
+        "scope",
+        "baseline",
+        "sourceLibrary",
+        "filmTargets",
+        "legacyNeedsAudit",
+        "filmWeaponCandidates",
+        "review",
+        "qa"
+      ],
+      "rowCollections": {
+        "filmTargets": 60
+      },
+      "mainRecords": 60,
+      "sourceLeads": 0,
+      "works": [
+        "AVP: Alien vs. Predator",
+        "Alien",
+        "Alien 3",
+        "Alien Resurrection",
+        "Alien: Covenant",
+        "Alien: Romulus",
+        "Aliens",
+        "Aliens vs. Predator: Requiem",
+        "Prometheus"
+      ],
+      "workTitleCount": 9
+    },
+    {
+      "sourcePath": "data/franchise/references/ccg-kenner-v53.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/ccg-kenner-v53.json",
+      "kind": "reference-registry",
+      "blobSha": "9b9d34f19aeb47f0ba45cb44eb6c923db45e915c",
+      "shaVerified": true,
+      "bytes": 17894,
+      "topics": [
+        "collectibles-comics-tabletop"
+      ],
+      "rootKeys": [
+        "sources",
+        "records",
+        "review",
+        "rights",
+        "releaseCounts",
+        "notes"
+      ],
+      "rowCollections": {
+        "records": 60
+      },
+      "mainRecords": 60,
+      "sourceLeads": 7,
+      "works": [
+        "AVP CCG",
+        "AVP CCG Premiere",
+        "Kenner"
+      ],
+      "workTitleCount": 3
+    },
+    {
+      "sourcePath": "data/franchise/references/classic-modern-v13.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/classic-modern-v13.json",
+      "kind": "reference-registry",
+      "blobSha": "43037f424c64920d8ca9335e2b14dd8a7765b872",
+      "shaVerified": true,
+      "bytes": 27015,
+      "topics": [],
+      "rootKeys": [
+        "sources",
+        "records"
+      ],
+      "rowCollections": {
+        "records": 41
+      },
+      "mainRecords": 41,
+      "sourceLeads": 9,
+      "works": [
+        "AVP Extinction",
+        "Colonial Marines",
+        "Fireteam Elite 2"
+      ],
+      "workTitleCount": 3
+    },
+    {
+      "sourcePath": "data/franchise/references/collectible-catalog-v55.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/collectible-catalog-v55.json",
+      "kind": "reference-registry",
+      "blobSha": "64edfc10347ea9b116587849130ba92e429c7aaf",
+      "shaVerified": true,
+      "bytes": 6716,
+      "topics": [
+        "collectibles-comics-tabletop"
+      ],
+      "rootKeys": [
+        "sources",
+        "records",
+        "review",
+        "rights",
+        "notes"
+      ],
+      "rowCollections": {
+        "records": 21
+      },
+      "mainRecords": 21,
+      "sourceLeads": 6,
+      "works": [
+        "Hot Toys MMS903",
+        "McFarlane AVP",
+        "McFarlane MM5",
+        "McFarlane MM6",
+        "Palisades",
+        "Sideshow",
+        "Sideshow catalog"
+      ],
+      "workTitleCount": 7
+    },
+    {
+      "sourcePath": "data/franchise/references/comics-v14.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/comics-v14.json",
+      "kind": "reference-registry",
+      "blobSha": "2ae1861421cb2346b25077f73311ec042b909502",
+      "shaVerified": true,
+      "bytes": 27089,
+      "topics": [
+        "collectibles-comics-tabletop"
+      ],
+      "rootKeys": [
+        "sources",
+        "records",
+        "issues"
+      ],
+      "rowCollections": {
+        "records": 32,
+        "issues": 48
+      },
+      "mainRecords": 32,
+      "sourceLeads": 13,
+      "works": [
+        "Alien 2021",
+        "Alien 2021 #1",
+        "Alien 2022",
+        "Alien Annual 2022",
+        "Aliens Colonial Marines comic",
+        "Aliens Defiance",
+        "Aliens Genocide",
+        "Aliens Hive",
+        "Aliens Rogue",
+        "Aliens Stronghold",
+        "NECA Genocide"
+      ],
+      "workTitleCount": 11
+    },
+    {
+      "sourcePath": "data/franchise/references/concept-collectibles-v54.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/concept-collectibles-v54.json",
+      "kind": "reference-registry",
+      "blobSha": "60bac67ca383f7b271cab763348a6e785e6d9ba2",
+      "shaVerified": true,
+      "bytes": 4426,
+      "topics": [
+        "concepts-cut-prototypes"
+      ],
+      "rootKeys": [
+        "sources",
+        "records",
+        "review",
+        "rights",
+        "pending",
+        "notes"
+      ],
+      "rowCollections": {
+        "records": 10
+      },
+      "mainRecords": 10,
+      "sourceLeads": 6,
+      "works": [
+        "Alien 1979",
+        "Mezco",
+        "NECA 40th",
+        "NECA Series 3",
+        "NECA Series 7",
+        "NECA quarter scale"
+      ],
+      "workTitleCount": 6
+    },
+    {
+      "sourcePath": "data/franchise/references/coverage-v09.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/coverage-v09.json",
+      "kind": "reference-registry",
+      "blobSha": "74f3b1fb20177290894b86438f3fc8cb9e418d92",
+      "shaVerified": true,
+      "bytes": 13537,
+      "topics": [],
+      "rootKeys": [
+        "sources",
+        "records",
+        "rejected"
+      ],
+      "rowCollections": {
+        "records": 38
+      },
+      "mainRecords": 38,
+      "sourceLeads": 9,
+      "works": [
+        "Dark Descent",
+        "Kenner"
+      ],
+      "workTitleCount": 2
+    },
+    {
+      "sourcePath": "data/franchise/references/crucible-v37.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/crucible-v37.json",
+      "kind": "reference-registry",
+      "blobSha": "2836b76907a20a38389d7de167c58435b367d6bf",
+      "shaVerified": true,
+      "bytes": 6516,
+      "topics": [
+        "concepts-cut-prototypes"
+      ],
+      "rootKeys": [
+        "sources",
+        "records",
+        "collections",
+        "videos",
+        "review",
+        "rights"
+      ],
+      "rowCollections": {
+        "records": 14
+      },
+      "mainRecords": 14,
+      "sourceLeads": 6,
+      "works": [
+        "Aliens Crucible cancelled"
+      ],
+      "workTitleCount": 1
+    },
+    {
+      "sourcePath": "data/franchise/references/darkhorse-v15.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/darkhorse-v15.json",
+      "kind": "reference-registry",
+      "blobSha": "ab529406b29dbd3b6cb6d3ee165d40782fb2e51f",
+      "shaVerified": true,
+      "bytes": 16335,
+      "topics": [
+        "collectibles-comics-tabletop"
+      ],
+      "rootKeys": [
+        "sources",
+        "records",
+        "issues",
+        "unresolved"
+      ],
+      "rowCollections": {
+        "records": 32,
+        "issues": 38
+      },
+      "mainRecords": 32,
+      "sourceLeads": 10,
+      "works": [
+        "Dead Orbit",
+        "Defiance",
+        "Dust to Dust",
+        "Fire and Stone",
+        "Life and Death",
+        "NECA Defiance",
+        "Rescue"
+      ],
+      "workTitleCount": 7
+    },
+    {
+      "sourcePath": "data/franchise/references/earth-rogue-v12.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/earth-rogue-v12.json",
+      "kind": "reference-registry",
+      "blobSha": "e593260d89296e0eac11fb23bc7f471f41f43edd",
+      "shaVerified": true,
+      "bytes": 10492,
+      "topics": [],
+      "rootKeys": [
+        "sources",
+        "records"
+      ],
+      "rowCollections": {
+        "records": 27
+      },
+      "mainRecords": 27,
+      "sourceLeads": 14,
+      "works": [
+        "Alien: Earth",
+        "Alien: Rogue Incursion"
+      ],
+      "workTitleCount": 2
+    },
+    {
+      "sourcePath": "data/franchise/references/earth-weta-followup-v64.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/earth-weta-followup-v64.json",
+      "kind": "reference-registry",
+      "blobSha": "daa9d19d4d17fe464ac3110d0c9ce9b4ed0cb95a",
+      "shaVerified": true,
+      "bytes": 18453,
+      "topics": [
+        "films-screen-used"
+      ],
+      "rootKeys": [
+        "schema_version",
+        "sources",
+        "records",
+        "review"
+      ],
+      "rowCollections": {
+        "records": 18
+      },
+      "mainRecords": 18,
+      "sourceLeads": 1,
+      "works": [
+        "Alien Earth Weta Workshop"
+      ],
+      "workTitleCount": 1
+    },
+    {
+      "sourcePath": "data/franchise/references/earth-weta-v63.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/earth-weta-v63.json",
+      "kind": "reference-registry",
+      "blobSha": "255d724a3dbf7793a0d11f3f5a429e64b988f73e",
+      "shaVerified": true,
+      "bytes": 26616,
+      "topics": [
+        "films-screen-used"
+      ],
+      "rootKeys": [
+        "schema_version",
+        "sources",
+        "records",
+        "review"
+      ],
+      "rowCollections": {
+        "records": 46
+      },
+      "mainRecords": 46,
+      "sourceLeads": 8,
+      "works": [
+        "Alien Earth"
+      ],
+      "workTitleCount": 1
+    },
+    {
+      "sourcePath": "data/franchise/references/evidence-audio-v58.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/evidence-audio-v58.json",
+      "kind": "reference-registry",
+      "blobSha": "db0687110c2897233943d7be7fce1a7141445256",
+      "shaVerified": true,
+      "bytes": 2848,
+      "topics": [],
+      "rootKeys": [
+        "schema_version",
+        "sources",
+        "records",
+        "review"
+      ],
+      "rowCollections": {
+        "records": 5
+      },
+      "mainRecords": 5,
+      "sourceLeads": 1,
+      "works": [
+        "Alien River of Pain audio drama",
+        "Alien Sea of Sorrows audio drama",
+        "Audible Original Alien dramas"
+      ],
+      "workTitleCount": 3
+    },
+    {
+      "sourcePath": "data/franchise/references/evidence-collectibles-v58.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/evidence-collectibles-v58.json",
+      "kind": "reference-registry",
+      "blobSha": "c8033595f15a7cf4ce807ed7c853848e4b47ad60",
+      "shaVerified": true,
+      "bytes": 10362,
+      "topics": [],
+      "rootKeys": [
+        "schema_version",
+        "sources",
+        "records",
+        "review"
+      ],
+      "rowCollections": {
+        "records": 20
+      },
+      "mainRecords": 20,
+      "sourceLeads": 5,
+      "works": [
+        "NECA Alien Day 2016",
+        "NECA Alien Day 2017",
+        "NECA Rescuing Newt 2-pack 2016",
+        "NECA SDCC 2016",
+        "NECA SDCC 2016 Newt",
+        "NECA SDCC 2016 display"
+      ],
+      "workTitleCount": 6
+    },
+    {
+      "sourcePath": "data/franchise/references/evidence-comics-v58.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/evidence-comics-v58.json",
+      "kind": "reference-registry",
+      "blobSha": "0b817896d9bded82e10914411efab3445c04069c",
+      "shaVerified": true,
+      "bytes": 10657,
+      "topics": [],
+      "rootKeys": [
+        "schema_version",
+        "sources",
+        "records",
+        "review"
+      ],
+      "rowCollections": {
+        "records": 18
+      },
+      "mainRecords": 18,
+      "sourceLeads": 3,
+      "works": [
+        "Aliens What If 2024 #5",
+        "Marvel Alien catalogue"
+      ],
+      "workTitleCount": 2
+    },
+    {
+      "sourcePath": "data/franchise/references/evidence-concepts-v58.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/evidence-concepts-v58.json",
+      "kind": "reference-registry",
+      "blobSha": "5f1f123ee0d418c7bd121178a9e5e86dee9c6116",
+      "shaVerified": true,
+      "bytes": 7429,
+      "topics": [],
+      "rootKeys": [
+        "schema_version",
+        "sources",
+        "records",
+        "review"
+      ],
+      "rowCollections": {
+        "records": 13
+      },
+      "mainRecords": 13,
+      "sourceLeads": 5,
+      "works": [
+        "Alien 3",
+        "Alien 3 Assembly Cut",
+        "Alien 3 comic adaptation",
+        "Alien Covenant",
+        "Alien Romulus"
+      ],
+      "workTitleCount": 5
+    },
+    {
+      "sourcePath": "data/franchise/references/evidence-multiplayer-v58.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/evidence-multiplayer-v58.json",
+      "kind": "reference-registry",
+      "blobSha": "42fd1af21b42c2335421670bdf9b7a13bab70baa",
+      "shaVerified": true,
+      "bytes": 31959,
+      "topics": [
+        "multiplayer-and-cosmetics"
+      ],
+      "rootKeys": [
+        "schema_version",
+        "sources",
+        "records",
+        "review"
+      ],
+      "rowCollections": {
+        "records": 65
+      },
+      "mainRecords": 65,
+      "sourceLeads": 7,
+      "works": [
+        "AVP 2010 MP",
+        "AVP2 1.0.9.6 PC",
+        "AVP2 PC 2001",
+        "AVP2 Primal Hunt PC 2002",
+        "Colonial Marines Bug Hunt 2013",
+        "Colonial Marines Reconnaissance 2013"
+      ],
+      "workTitleCount": 6
+    },
+    {
+      "sourcePath": "data/franchise/references/evidence-novels-v58.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/evidence-novels-v58.json",
+      "kind": "reference-registry",
+      "blobSha": "4e9e2f784694dbc6f48d6e0fbcecdb85f9c543b4",
+      "shaVerified": true,
+      "bytes": 4303,
+      "topics": [],
+      "rootKeys": [
+        "schema_version",
+        "sources",
+        "records",
+        "review"
+      ],
+      "rowCollections": {
+        "records": 8
+      },
+      "mainRecords": 8,
+      "sourceLeads": 2,
+      "works": [
+        "Alien 3 Pat Cadigan adaptation of Gibson first draft"
+      ],
+      "workTitleCount": 1
+    },
+    {
+      "sourcePath": "data/franchise/references/evidence-retro-v58.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/evidence-retro-v58.json",
+      "kind": "reference-registry",
+      "blobSha": "41bab2bc8068bcf8aeaa6ffa0830cd26d06688bb",
+      "shaVerified": true,
+      "bytes": 16396,
+      "topics": [],
+      "rootKeys": [
+        "schema_version",
+        "sources",
+        "records",
+        "review"
+      ],
+      "rowCollections": {
+        "records": 23
+      },
+      "mainRecords": 23,
+      "sourceLeads": 20,
+      "works": [
+        "Alien 3 Game Boy",
+        "Alien 3 Mega Drive",
+        "Alien 3 NES prototype",
+        "Alien 3 SNES",
+        "Aliens Thanatos Encounter GBC"
+      ],
+      "workTitleCount": 5
+    },
+    {
+      "sourcePath": "data/franchise/references/evidence-tabletop-v58.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/evidence-tabletop-v58.json",
+      "kind": "reference-registry",
+      "blobSha": "5532edceecb9ff7f50ea0c81fa77f543b662dc8e",
+      "shaVerified": true,
+      "bytes": 3992,
+      "topics": [],
+      "rootKeys": [
+        "schema_version",
+        "sources",
+        "records",
+        "review"
+      ],
+      "rowCollections": {
+        "records": 6
+      },
+      "mainRecords": 6,
+      "sourceLeads": 3,
+      "works": [
+        "Alien RPG",
+        "Alien RPG Destroyer of Worlds Foundry VTT",
+        "Alien RPG Heart of Darkness Foundry VTT"
+      ],
+      "workTitleCount": 3
+    },
+    {
+      "sourcePath": "data/franchise/references/films-multireference-v66.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/films-multireference-v66.json",
+      "kind": "reference-registry",
+      "blobSha": "a6564eef961b9d3ddc8b97ee920f1877c97304d9",
+      "shaVerified": true,
+      "bytes": 179952,
+      "topics": [
+        "films-screen-used"
+      ],
+      "rootKeys": [
+        "schema_version",
+        "version",
+        "scope",
+        "sources",
+        "sourceMetadata",
+        "films",
+        "records",
+        "review",
+        "QA"
+      ],
+      "rowCollections": {
+        "records": 129
+      },
+      "mainRecords": 129,
+      "sourceLeads": 58,
+      "works": [
+        "AVP: Alien vs. Predator",
+        "Alien",
+        "Alien 3",
+        "Alien Resurrection",
+        "Alien: Covenant",
+        "Alien: Romulus",
+        "Aliens",
+        "Aliens vs. Predator: Requiem",
+        "Prometheus"
+      ],
+      "workTitleCount": 9
+    },
+    {
+      "sourcePath": "data/franchise/references/fireteam-challenges-v63.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/fireteam-challenges-v63.json",
+      "kind": "reference-registry",
+      "blobSha": "f0826ae56bb49e0de3ad54235fe541afd36ae216",
+      "shaVerified": true,
+      "bytes": 75797,
+      "topics": [],
+      "rootKeys": [
+        "schema_version",
+        "sources",
+        "records",
+        "review",
+        "notes"
+      ],
+      "rowCollections": {
+        "records": 179
+      },
+      "mainRecords": 179,
+      "sourceLeads": 1,
+      "works": [
+        "Aliens Fireteam Elite"
+      ],
+      "workTitleCount": 1
+    },
+    {
+      "sourcePath": "data/franchise/references/fireteam-cosmetics-v45.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/fireteam-cosmetics-v45.json",
+      "kind": "reference-registry",
+      "blobSha": "e17052d1da1bc90cc527103d54058305bf91f6e7",
+      "shaVerified": true,
+      "bytes": 19728,
+      "topics": [
+        "multiplayer-and-cosmetics"
+      ],
+      "rootKeys": [
+        "sources",
+        "records",
+        "notes",
+        "rights"
+      ],
+      "rowCollections": {
+        "records": 61
+      },
+      "mainRecords": 61,
+      "sourceLeads": 4,
+      "works": [
+        "Fireteam Elite"
+      ],
+      "workTitleCount": 1
+    },
+    {
+      "sourcePath": "data/franchise/references/fireteam-horde-hardcore-v47.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/fireteam-horde-hardcore-v47.json",
+      "kind": "reference-registry",
+      "blobSha": "3c35bacbb952e69344ca1b7684ab5a9f89c88982",
+      "shaVerified": true,
+      "bytes": 15793,
+      "topics": [],
+      "rootKeys": [
+        "sources",
+        "records",
+        "review",
+        "rights"
+      ],
+      "rowCollections": {
+        "records": 50
+      },
+      "mainRecords": 50,
+      "sourceLeads": 1,
+      "works": [
+        "Fireteam Elite"
+      ],
+      "workTitleCount": 1
+    },
+    {
+      "sourcePath": "data/franchise/references/fireteam-pathogen-prestige-v46.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/fireteam-pathogen-prestige-v46.json",
+      "kind": "reference-registry",
+      "blobSha": "e9300dceeb9d0ff8162b755f0750bb841a66d98e",
+      "shaVerified": true,
+      "bytes": 22072,
+      "topics": [],
+      "rootKeys": [
+        "sources",
+        "records",
+        "review",
+        "rights",
+        "notes"
+      ],
+      "rowCollections": {
+        "records": 72
+      },
+      "mainRecords": 72,
+      "sourceLeads": 1,
+      "works": [
+        "Fireteam Elite"
+      ],
+      "workTitleCount": 1
+    },
+    {
+      "sourcePath": "data/franchise/references/fireteam-v10.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/fireteam-v10.json",
+      "kind": "reference-registry",
+      "blobSha": "c7bf0f0437fdea4c3c59d41ce70c92fe60978add",
+      "shaVerified": true,
+      "bytes": 11568,
+      "topics": [],
+      "rootKeys": [
+        "sources",
+        "records"
+      ],
+      "rowCollections": {
+        "records": 27
+      },
+      "mainRecords": 27,
+      "sourceLeads": 15,
+      "works": [
+        "Aliens: Fireteam Elite"
+      ],
+      "workTitleCount": 1
+    },
+    {
+      "sourcePath": "data/franchise/references/game-classic-platforms-v73.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/game-classic-platforms-v73.json",
+      "kind": "reference-registry",
+      "blobSha": "ae9bca0d9497e134cacc529b39b1c9a4c9dde048",
+      "shaVerified": true,
+      "bytes": 167306,
+      "topics": [
+        "arcade-retro-and-handheld"
+      ],
+      "rootKeys": [
+        "schema_version",
+        "version",
+        "asOf",
+        "scope",
+        "sources",
+        "records",
+        "review",
+        "corpusWarnings",
+        "policies"
+      ],
+      "rowCollections": {
+        "records": 130
+      },
+      "mainRecords": 130,
+      "sourceLeads": 45,
+      "works": [
+        "ALIEN3GB",
+        "ALIEN3GEN",
+        "ALIEN3GG",
+        "ALIEN3GUN93",
+        "ALIEN3NES",
+        "ALIEN3SMS",
+        "ALIEN3SNES",
+        "AVP2DEMO",
+        "AVP2GAME",
+        "AVP2MP",
+        "AVP99",
+        "UNLEASH03"
+      ],
+      "workTitleCount": 12
+    },
+    {
+      "sourcePath": "data/franchise/references/game-frame-evidence-v74.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/game-frame-evidence-v74.json",
+      "kind": "reference-registry",
+      "blobSha": "da8d64841d11edf627da683a97a09491dd765738",
+      "shaVerified": true,
+      "bytes": 75257,
+      "topics": [
+        "gameplay-and-edition-distinctions"
+      ],
+      "rootKeys": [
+        "schema_version",
+        "version",
+        "asOf",
+        "sources",
+        "records",
+        "thumbnailObservations",
+        "discrepancies",
+        "review",
+        "policy"
+      ],
+      "rowCollections": {
+        "records": 79
+      },
+      "mainRecords": 79,
+      "sourceLeads": 29,
+      "works": [
+        "ACM02PS2",
+        "ACT86US",
+        "ED86",
+        "EXT03",
+        "KON90",
+        "MSX87",
+        "TRILOGY96"
+      ],
+      "workTitleCount": 7
+    },
+    {
+      "sourcePath": "data/franchise/references/gameplay-gap-frames-v77.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/gameplay-gap-frames-v77.json",
+      "kind": "reference-registry",
+      "blobSha": "680a0f06216b12e273c42edd102c4647ffb7f91c",
+      "shaVerified": true,
+      "bytes": 467503,
+      "topics": [
+        "gameplay-and-edition-distinctions",
+        "visual-qa-and-review"
+      ],
+      "rootKeys": [
+        "schema_version",
+        "version",
+        "asOf",
+        "scope",
+        "sources",
+        "anchors",
+        "records",
+        "policy",
+        "explicitExclusions"
+      ],
+      "rowCollections": {
+        "records": 277
+      },
+      "mainRecords": 277,
+      "sourceLeads": 58,
+      "works": [],
+      "workTitleCount": 0
+    },
+    {
+      "sourcePath": "data/franchise/references/games-asset-evidence-v69.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/games-asset-evidence-v69.json",
+      "kind": "reference-registry",
+      "blobSha": "71928a980694b793c8dfb3beaf6a9a530d263f5c",
+      "shaVerified": true,
+      "bytes": 97129,
+      "topics": [],
+      "rootKeys": [
+        "schema_version",
+        "version",
+        "asOf",
+        "scope",
+        "sources",
+        "records",
+        "observations",
+        "review",
+        "corrections",
+        "policies"
+      ],
+      "rowCollections": {
+        "records": 98
+      },
+      "mainRecords": 98,
+      "sourceLeads": 51,
+      "works": [],
+      "workTitleCount": 0
+    },
+    {
+      "sourcePath": "data/franchise/references/games-castes-weapons-multiref-v68.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/games-castes-weapons-multiref-v68.json",
+      "kind": "reference-registry",
+      "blobSha": "016dd3c13fe9f1126c5efda5b692445c42d0c65b",
+      "shaVerified": true,
+      "bytes": 219906,
+      "topics": [
+        "castes-creatures-and-morphologies"
+      ],
+      "rootKeys": [
+        "schema_version",
+        "version",
+        "asOf",
+        "scope",
+        "sources",
+        "games",
+        "targets",
+        "legacy",
+        "review",
+        "policy"
+      ],
+      "rowCollections": {
+        "games": 17,
+        "targets": 228
+      },
+      "mainRecords": 245,
+      "sourceLeads": 43,
+      "works": [
+        "AVP Evolution (2013)",
+        "AVP Extinction (2003)",
+        "AVP2 Primal Hunt (2002)",
+        "Alien 3 The Gun (1993)",
+        "Alien Isolation (2014)",
+        "Alien Rogue Incursion (2024)",
+        "Alien Trilogy (1996)",
+        "Alien vs Predator Capcom arcade (1994)",
+        "Alien vs Predator Jaguar (1994)",
+        "Aliens Colonial Marines (2013)",
+        "Aliens Dark Descent (2023)",
+        "Aliens Fireteam Elite (2021)",
+        "Aliens Infestation (2011)",
+        "Aliens Konami arcade (1990)",
+        "Aliens versus Predator Classic 2000",
+        "Aliens vs Predator (2010)",
+        "Aliens vs Predator 2 (2001)"
+      ],
+      "workTitleCount": 17
+    },
+    {
+      "sourcePath": "data/franchise/references/games-mobile-psp-evidence-v72.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/games-mobile-psp-evidence-v72.json",
+      "kind": "reference-registry",
+      "blobSha": "21c0d73f6d4743360cd6e161bcdef88612f12767",
+      "shaVerified": true,
+      "bytes": 157062,
+      "topics": [
+        "arcade-retro-and-handheld"
+      ],
+      "rootKeys": [
+        "schema_version",
+        "version",
+        "asOf",
+        "scope",
+        "sources",
+        "records",
+        "exclusions",
+        "conflicts",
+        "observations",
+        "missionsPSP",
+        "review",
+        "rules"
+      ],
+      "rowCollections": {
+        "records": 127
+      },
+      "mainRecords": 127,
+      "sourceLeads": 47,
+      "works": [
+        "AVP2DM04",
+        "AVP2PC01",
+        "AVP3DB06",
+        "AVP99PC",
+        "AVPFIGHT04",
+        "AVPRM07",
+        "LASTGB93",
+        "PSP07",
+        "UNLEASH03"
+      ],
+      "workTitleCount": 9
+    },
+    {
+      "sourcePath": "data/franchise/references/games-release-assets-v70.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/games-release-assets-v70.json",
+      "kind": "reference-registry",
+      "blobSha": "83e27db2df2cb18d1ffe6100c07fcc9520e84e01",
+      "shaVerified": true,
+      "bytes": 95533,
+      "topics": [
+        "gameplay-and-edition-distinctions"
+      ],
+      "rootKeys": [
+        "schema_version",
+        "version",
+        "asOf",
+        "scope",
+        "sources",
+        "records",
+        "corrections",
+        "continuity",
+        "review",
+        "policies"
+      ],
+      "rowCollections": {
+        "records": 83
+      },
+      "mainRecords": 83,
+      "sourceLeads": 26,
+      "works": [
+        "AFE226",
+        "AVP10",
+        "DARK23",
+        "FTE21",
+        "PRIMAL02"
+      ],
+      "workTitleCount": 5
+    },
+    {
+      "sourcePath": "data/franchise/references/games-specific-audit-v71.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/games-specific-audit-v71.json",
+      "kind": "reference-registry",
+      "blobSha": "8aa9f5639d17324e66c95b0b1232477aaa3e9535",
+      "shaVerified": true,
+      "bytes": 115502,
+      "topics": [
+        "gameplay-and-edition-distinctions"
+      ],
+      "rootKeys": [
+        "schema_version",
+        "version",
+        "asOf",
+        "scope",
+        "sources",
+        "records",
+        "corrections",
+        "editionPolicies",
+        "review"
+      ],
+      "rowCollections": {
+        "records": 87
+      },
+      "mainRecords": 87,
+      "sourceLeads": 28,
+      "works": [
+        "ACM13",
+        "DARK23",
+        "INF11",
+        "PRIMAL02",
+        "ROGUE25"
+      ],
+      "workTitleCount": 5
+    },
+    {
+      "sourcePath": "data/franchise/references/gap-pass-v07.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/gap-pass-v07.json",
+      "kind": "reference-registry",
+      "blobSha": "0563473ca5a248e3e7ffc17c2e29504b34a30790",
+      "shaVerified": true,
+      "bytes": 4052,
+      "topics": [],
+      "rootKeys": [
+        "sources",
+        "records",
+        "additional"
+      ],
+      "rowCollections": {
+        "records": 8
+      },
+      "mainRecords": 8,
+      "sourceLeads": 10,
+      "works": [],
+      "workTitleCount": 0
+    },
+    {
+      "sourcePath": "data/franchise/references/gf9-leading-v51.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/gf9-leading-v51.json",
+      "kind": "reference-registry",
+      "blobSha": "bcfcb01ba4aab2c5e81a2b31e4f1cffd904ff2a4",
+      "shaVerified": true,
+      "bytes": 22431,
+      "topics": [],
+      "rootKeys": [
+        "sources",
+        "records",
+        "review",
+        "rights"
+      ],
+      "rowCollections": {
+        "records": 65
+      },
+      "mainRecords": 65,
+      "sourceLeads": 7,
+      "works": [
+        "Gale Force Nine",
+        "Leading Edge"
+      ],
+      "workTitleCount": 2
+    },
+    {
+      "sourcePath": "data/franchise/references/global-attractions-v57.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/global-attractions-v57.json",
+      "kind": "reference-registry",
+      "blobSha": "54f17660098c5ce6488216d09cece9c4bac0485a",
+      "shaVerified": true,
+      "bytes": 15352,
+      "topics": [],
+      "rootKeys": [
+        "schema_version",
+        "asOf",
+        "sources",
+        "records",
+        "review"
+      ],
+      "rowCollections": {
+        "records": 33
+      },
+      "mainRecords": 33,
+      "sourceLeads": 6,
+      "works": [
+        "Alien Descent VR 2018",
+        "Alien Escape 2017",
+        "Alien Rogue Incursion VR",
+        "Alien War",
+        "Alien War 1992-2000",
+        "Alien Wars revival 2008-2013"
+      ],
+      "workTitleCount": 6
+    },
+    {
+      "sourcePath": "data/franchise/references/global-cancelled-v57.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/global-cancelled-v57.json",
+      "kind": "reference-registry",
+      "blobSha": "524ac804f8146628316c29f598e257d3c1ae30ec",
+      "shaVerified": true,
+      "bytes": 2771,
+      "topics": [
+        "concepts-cut-prototypes"
+      ],
+      "rootKeys": [
+        "schema_version",
+        "asOf",
+        "sources",
+        "records",
+        "review"
+      ],
+      "rowCollections": {
+        "records": 5
+      },
+      "mainRecords": 5,
+      "sourceLeads": 2,
+      "works": [
+        "AVP GBA Ubisoft 2002",
+        "Aliens Colonial Marines EA Check Six 2002"
+      ],
+      "workTitleCount": 2
+    },
+    {
+      "sourcePath": "data/franchise/references/global-collectibles-v57.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/global-collectibles-v57.json",
+      "kind": "reference-registry",
+      "blobSha": "d05552fe63ada87501d92e6ad937f55ea3ef1296",
+      "shaVerified": true,
+      "bytes": 63362,
+      "topics": [],
+      "rootKeys": [
+        "schema_version",
+        "asOf",
+        "sources",
+        "records",
+        "review"
+      ],
+      "rowCollections": {
+        "records": 137
+      },
+      "mainRecords": 137,
+      "sourceLeads": 8,
+      "works": [
+        "Eaglemoss 1:16",
+        "Eaglemoss Bonus / Online",
+        "Eaglemoss Kenner tribute",
+        "Eaglemoss Mega",
+        "Eaglemoss Ships",
+        "Eaglemoss Special",
+        "Hiya ACM",
+        "Hiya AVP",
+        "Hiya Alien 1979",
+        "Hiya Alien 3",
+        "Hiya Aliens",
+        "Hiya Covenant",
+        "Hiya Resurrection",
+        "Kenner 1979 / Super7 2013",
+        "Mondo Mantis Acid Blood 2025",
+        "Super7 Aliens"
+      ],
+      "workTitleCount": 16
+    },
+    {
+      "sourcePath": "data/franchise/references/global-crossovers-v57.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/global-crossovers-v57.json",
+      "kind": "reference-registry",
+      "blobSha": "d1e83c25a4ebd6ca62c95bfed8e3e5c3c8f3d396",
+      "shaVerified": true,
+      "bytes": 28351,
+      "topics": [],
+      "rootKeys": [
+        "schema_version",
+        "asOf",
+        "sources",
+        "records",
+        "review"
+      ],
+      "rowCollections": {
+        "records": 60
+      },
+      "mainRecords": 60,
+      "sourceLeads": 16,
+      "works": [
+        "Aliens vs Pinball",
+        "Dead by Daylight Alien",
+        "Fortnite Alien 2021",
+        "Fortnite Alien Earth",
+        "Fortnite Predator",
+        "Mortal Kombat X Alien",
+        "RAID Shadow Legends"
+      ],
+      "workTitleCount": 7
+    },
+    {
+      "sourcePath": "data/franchise/references/global-mobile-v57.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/global-mobile-v57.json",
+      "kind": "reference-registry",
+      "blobSha": "c3ac65afae0d8cc4e9f4199dceef64dff73f0ae8",
+      "shaVerified": true,
+      "bytes": 21121,
+      "topics": [],
+      "rootKeys": [
+        "schema_version",
+        "asOf",
+        "sources",
+        "records",
+        "review"
+      ],
+      "rowCollections": {
+        "records": 45
+      },
+      "mainRecords": 45,
+      "sourceLeads": 12,
+      "works": [
+        "AVP Requiem J2ME/BREW 2007",
+        "AVP Superscape 2D J2ME 2004",
+        "AVP Superscape 3D BREW 2006",
+        "AVP Wicked Witch J2ME 2004",
+        "Aliens Unleashed BREW 2004",
+        "Aliens Unleashed J2ME 2003",
+        "Predator Indiagames 2004"
+      ],
+      "workTitleCount": 7
+    },
+    {
+      "sourcePath": "data/franchise/references/global-modern-v57.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/global-modern-v57.json",
+      "kind": "reference-registry",
+      "blobSha": "66972f59baa50b69d7a48ff52044dda6d8c01356",
+      "shaVerified": true,
+      "bytes": 13259,
+      "topics": [],
+      "rootKeys": [
+        "schema_version",
+        "asOf",
+        "sources",
+        "records",
+        "review"
+      ],
+      "rowCollections": {
+        "records": 28
+      },
+      "mainRecords": 28,
+      "sourceLeads": 4,
+      "works": [
+        "Fireteam Elite 2 2026",
+        "Fireteam Elite 2 roadmap 2027"
+      ],
+      "workTitleCount": 2
+    },
+    {
+      "sourcePath": "data/franchise/references/global-multiplayer-v57.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/global-multiplayer-v57.json",
+      "kind": "reference-registry",
+      "blobSha": "1392cdffd5959af78254db7365fc1212f75ebd0a",
+      "shaVerified": true,
+      "bytes": 12285,
+      "topics": [],
+      "rootKeys": [
+        "schema_version",
+        "asOf",
+        "sources",
+        "records",
+        "review"
+      ],
+      "rowCollections": {
+        "records": 28
+      },
+      "mainRecords": 28,
+      "sourceLeads": 1,
+      "works": [
+        "AVP 2 MP 2001"
+      ],
+      "workTitleCount": 1
+    },
+    {
+      "sourcePath": "data/franchise/references/ilm-romulus-v60.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/ilm-romulus-v60.json",
+      "kind": "reference-registry",
+      "blobSha": "b58759ecdf95e209687b6b82e95bf3ae1cf31a06",
+      "shaVerified": true,
+      "bytes": 29896,
+      "topics": [
+        "films-screen-used"
+      ],
+      "rootKeys": [
+        "schema_version",
+        "sources",
+        "records",
+        "review"
+      ],
+      "rowCollections": {
+        "records": 31
+      },
+      "mainRecords": 31,
+      "sourceLeads": 6,
+      "works": [
+        "AVP2 Primal Hunt",
+        "Alien Romulus",
+        "Alien Romulus ILM concept gallery",
+        "Colonial Marines Reconnaissance"
+      ],
+      "workTitleCount": 4
+    },
+    {
+      "sourcePath": "data/franchise/references/infestation-armageddon-v28.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/infestation-armageddon-v28.json",
+      "kind": "reference-registry",
+      "blobSha": "63a1369ac46df1d73dffed25b0e017748dfc283a",
+      "shaVerified": true,
+      "bytes": 10902,
+      "topics": [
+        "castes-creatures-and-morphologies"
+      ],
+      "rootKeys": [
+        "sources",
+        "records",
+        "review",
+        "pending"
+      ],
+      "rowCollections": {
+        "records": 36
+      },
+      "mainRecords": 36,
+      "sourceLeads": 8,
+      "works": [
+        "Armageddon",
+        "Crucible",
+        "Infestation"
+      ],
+      "workTitleCount": 3
+    },
+    {
+      "sourcePath": "data/franchise/references/isolation-maps-dlc-v62.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/isolation-maps-dlc-v62.json",
+      "kind": "reference-registry",
+      "blobSha": "4717dcc9ec038f9150b9e815350529b2fb7dfbf4",
+      "shaVerified": true,
+      "bytes": 52672,
+      "topics": [],
+      "rootKeys": [
+        "schema_version",
+        "sources",
+        "records",
+        "failedImageAttempts",
+        "review"
+      ],
+      "rowCollections": {
+        "records": 102
+      },
+      "mainRecords": 102,
+      "sourceLeads": 13,
+      "works": [
+        "Alien Isolation Base Survivor",
+        "Alien Isolation Corporate Lockdown",
+        "Alien Isolation Crew Expendable",
+        "Alien Isolation Last Survivor",
+        "Alien Isolation Lost Contact",
+        "Alien Isolation Safe Haven",
+        "Alien Isolation The Trigger",
+        "Alien Isolation Trauma",
+        "Alien Isolation campaign",
+        "Alien Isolation prerelease DLC",
+        "Alien Isolation prerelease campaign",
+        "Alien Isolation unreleased map data"
+      ],
+      "workTitleCount": 12
+    },
+    {
+      "sourcePath": "data/franchise/references/isolation-v11.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/isolation-v11.json",
+      "kind": "reference-registry",
+      "blobSha": "09f2d5c3b08343815c0edef5b2c53bc7ee50e906",
+      "shaVerified": true,
+      "bytes": 14315,
+      "topics": [],
+      "rootKeys": [
+        "sources",
+        "records"
+      ],
+      "rowCollections": {
+        "records": 42
+      },
+      "mainRecords": 42,
+      "sourceLeads": 11,
+      "works": [
+        "Alien: Isolation"
+      ],
+      "workTitleCount": 1
+    },
+    {
+      "sourcePath": "data/franchise/references/jaguar-gameboy-v25.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/jaguar-gameboy-v25.json",
+      "kind": "reference-registry",
+      "blobSha": "9b29df0caba0e47879c6c341a7490f631af458c0",
+      "shaVerified": true,
+      "bytes": 15980,
+      "topics": [],
+      "rootKeys": [
+        "sources",
+        "records",
+        "review",
+        "pending"
+      ],
+      "rowCollections": {
+        "records": 52
+      },
+      "mainRecords": 52,
+      "sourceLeads": 6,
+      "works": [
+        "AVP Jaguar",
+        "AVP Jaguar beta",
+        "AVP Last of His Clan"
+      ],
+      "workTitleCount": 3
+    },
+    {
+      "sourcePath": "data/franchise/references/legacy-sources.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/legacy-sources.json",
+      "kind": "reference-registry",
+      "blobSha": "7c33d43fa0c27064d47e8a072bd616d3fb726f9a",
+      "shaVerified": true,
+      "bytes": 19850,
+      "topics": [],
+      "rootKeys": [
+        "sourcePath",
+        "revision",
+        "records"
+      ],
+      "rowCollections": {
+        "records": 70
+      },
+      "mainRecords": 70,
+      "sourceLeads": 0,
+      "works": [],
+      "workTitleCount": 0
+    },
+    {
+      "sourcePath": "data/franchise/references/legendary-v52.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/legendary-v52.json",
+      "kind": "reference-registry",
+      "blobSha": "f8dbbe2346a9603f9a7c475e5b8c1a875ded83cd",
+      "shaVerified": true,
+      "bytes": 14594,
+      "topics": [],
+      "rootKeys": [
+        "sources",
+        "records",
+        "physicalCards",
+        "review",
+        "rights"
+      ],
+      "rowCollections": {
+        "records": 49
+      },
+      "mainRecords": 49,
+      "sourceLeads": 8,
+      "works": [
+        "Legendary Alien 2016",
+        "Legendary Alien Incursion",
+        "Legendary Covenant"
+      ],
+      "workTitleCount": 3
+    },
+    {
+      "sourcePath": "data/franchise/references/long-hunt.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/long-hunt.json",
+      "kind": "reference-registry",
+      "blobSha": "f72306b623b4a51e58a8e028eb037e9ad6f66d9a",
+      "shaVerified": true,
+      "bytes": 21575,
+      "topics": [],
+      "rootKeys": [
+        "sourcePath",
+        "revision",
+        "records"
+      ],
+      "rowCollections": {
+        "records": 53
+      },
+      "mainRecords": 53,
+      "sourceLeads": 0,
+      "works": [],
+      "workTitleCount": 0
+    },
+    {
+      "sourcePath": "data/franchise/references/mobile-avp-v39.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/mobile-avp-v39.json",
+      "kind": "reference-registry",
+      "blobSha": "fc21c874ec247cb5995a1a0f012ad2f039521fe0",
+      "shaVerified": true,
+      "bytes": 21738,
+      "topics": [
+        "arcade-retro-and-handheld"
+      ],
+      "rootKeys": [
+        "sources",
+        "records",
+        "review",
+        "rights",
+        "discrepancies",
+        "platforms"
+      ],
+      "rowCollections": {
+        "records": 66
+      },
+      "mainRecords": 66,
+      "sourceLeads": 8,
+      "works": [
+        "AVP Evolution",
+        "AVP Requiem PSP",
+        "AVP Requiem mobile 2007"
+      ],
+      "workTitleCount": 3
+    },
+    {
+      "sourcePath": "data/franchise/references/mold-provenance-v56.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/mold-provenance-v56.json",
+      "kind": "reference-registry",
+      "blobSha": "9a6cb74156b1f8360aa5e33dc1bc1c1b62574f27",
+      "shaVerified": true,
+      "bytes": 9093,
+      "topics": [
+        "visual-qa-and-review"
+      ],
+      "rootKeys": [
+        "sources",
+        "records",
+        "review",
+        "pending",
+        "rights"
+      ],
+      "rowCollections": {
+        "records": 24
+      },
+      "mainRecords": 24,
+      "sourceLeads": 13,
+      "works": [
+        "CoolProps",
+        "Prime 1 Studio"
+      ],
+      "workTitleCount": 2
+    },
+    {
+      "sourcePath": "data/franchise/references/mp-named-v41.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/mp-named-v41.json",
+      "kind": "reference-registry",
+      "blobSha": "2eac3af7f0cf8d6a4bfbe110fb4848c2b3293903",
+      "shaVerified": true,
+      "bytes": 13719,
+      "topics": [
+        "multiplayer-and-cosmetics"
+      ],
+      "rootKeys": [
+        "sources",
+        "records",
+        "notes"
+      ],
+      "rowCollections": {
+        "records": 46
+      },
+      "mainRecords": 46,
+      "sourceLeads": 5,
+      "works": [
+        "AVP 2010 MP",
+        "Colonial Marines MP"
+      ],
+      "workTitleCount": 2
+    },
+    {
+      "sourcePath": "data/franchise/references/novels-collectibles-v17.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/novels-collectibles-v17.json",
+      "kind": "reference-registry",
+      "blobSha": "b2dde24c6b7a714a576ad25e0b5f5794472ca3e7",
+      "shaVerified": true,
+      "bytes": 14669,
+      "topics": [],
+      "rootKeys": [
+        "sources",
+        "records"
+      ],
+      "rowCollections": {
+        "records": 54
+      },
+      "mainRecords": 54,
+      "sourceLeads": 10,
+      "works": [
+        "Cold Forge",
+        "Hiya AVP",
+        "Hiya Alien",
+        "Hiya Colonial Marines",
+        "Hiya Resurrection",
+        "Infiltrator",
+        "Into Charybdis",
+        "Phalanx",
+        "Prototype",
+        "Sideshow catalog"
+      ],
+      "workTitleCount": 10
+    },
+    {
+      "sourcePath": "data/franchise/references/online-comic-v48.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/online-comic-v48.json",
+      "kind": "reference-registry",
+      "blobSha": "b9737e2ce1360d3552b09f8669335d6bc9f72483",
+      "shaVerified": true,
+      "bytes": 18585,
+      "topics": [],
+      "rootKeys": [
+        "sources",
+        "records",
+        "review",
+        "rights",
+        "discrepancies"
+      ],
+      "rowCollections": {
+        "records": 53
+      },
+      "mainRecords": 53,
+      "sourceLeads": 8,
+      "works": [
+        "Aliens Online",
+        "Comic Book Adventure"
+      ],
+      "workTitleCount": 2
+    },
+    {
+      "sourcePath": "data/franchise/references/pilot.v1.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/pilot.v1.json",
+      "kind": "reference-registry",
+      "blobSha": "f2231224c01fcce4583047d7fb15fb77a4eb531a",
+      "shaVerified": true,
+      "bytes": 4176,
+      "topics": [],
+      "rootKeys": [
+        "sources",
+        "dossiers"
+      ],
+      "rowCollections": {
+        "dossiers": 8
+      },
+      "mainRecords": 8,
+      "sourceLeads": 9,
+      "works": [],
+      "workTitleCount": 0
+    },
+    {
+      "sourcePath": "data/franchise/references/primal-hunt-v21.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/primal-hunt-v21.json",
+      "kind": "reference-registry",
+      "blobSha": "1498e4088b8bddf3cbeffdc4db57cac18d400f9f",
+      "shaVerified": true,
+      "bytes": 10036,
+      "topics": [],
+      "rootKeys": [
+        "sources",
+        "records"
+      ],
+      "rowCollections": {
+        "records": 34
+      },
+      "mainRecords": 34,
+      "sourceLeads": 10,
+      "works": [
+        "AVP Requiem",
+        "AVP2 2001",
+        "Primal Hunt"
+      ],
+      "workTitleCount": 3
+    },
+    {
+      "sourcePath": "data/franchise/references/prodos-horrorclix-v50.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/prodos-horrorclix-v50.json",
+      "kind": "reference-registry",
+      "blobSha": "f98236f8e0fc9b71681ba494583b88bded9fa1ea",
+      "shaVerified": true,
+      "bytes": 15877,
+      "topics": [
+        "collectibles-comics-tabletop"
+      ],
+      "rootKeys": [
+        "sources",
+        "records",
+        "review",
+        "rights",
+        "notes"
+      ],
+      "rowCollections": {
+        "records": 54
+      },
+      "mainRecords": 54,
+      "sourceLeads": 7,
+      "works": [
+        "HorrorClix AVP",
+        "Prodos HLZ",
+        "Prodos HLZ prealpha",
+        "Prodos THB",
+        "Prodos THB v2"
+      ],
+      "workTitleCount": 5
+    },
+    {
+      "sourcePath": "data/franchise/references/queue.v1.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/queue.v1.json",
+      "kind": "reference-registry",
+      "blobSha": "de457e7756cd2602d717e709d96a237efe25bbc5",
+      "shaVerified": true,
+      "bytes": 4087,
+      "topics": [],
+      "rootKeys": [
+        "scope",
+        "sources",
+        "external",
+        "requiredViews",
+        "verifiedViews"
+      ],
+      "rowCollections": {},
+      "mainRecords": 0,
+      "sourceLeads": 27,
+      "works": [],
+      "workTitleCount": 0
+    },
+    {
+      "sourcePath": "data/franchise/references/rare-comics-v16.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/rare-comics-v16.json",
+      "kind": "reference-registry",
+      "blobSha": "cf9c459a7222b3af75e155c044f0b521ed6ffcba",
+      "shaVerified": true,
+      "bytes": 13912,
+      "topics": [],
+      "rootKeys": [
+        "sources",
+        "records",
+        "issues"
+      ],
+      "rowCollections": {
+        "records": 31,
+        "issues": 27
+      },
+      "mainRecords": 31,
+      "sourceLeads": 7,
+      "works": [
+        "Alchemy",
+        "Aliens Rogue novel",
+        "Apocalypse",
+        "Elder Gods",
+        "Labyrinth",
+        "Purge",
+        "Wraith"
+      ],
+      "workTitleCount": 7
+    },
+    {
+      "sourcePath": "data/franchise/references/resurrection-v38.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/resurrection-v38.json",
+      "kind": "reference-registry",
+      "blobSha": "dd8aa6157cbb1437be65db6a8d55c310caf5e9eb",
+      "shaVerified": true,
+      "bytes": 13819,
+      "topics": [
+        "films-screen-used"
+      ],
+      "rootKeys": [
+        "sources",
+        "records",
+        "review",
+        "rights"
+      ],
+      "rowCollections": {
+        "records": 40
+      },
+      "mainRecords": 40,
+      "sourceLeads": 7,
+      "works": [
+        "Resurrection 1998-10-19",
+        "Resurrection 1999-05-12 E3 v14",
+        "Resurrection 1999-11-26 A4V110899",
+        "Resurrection PS1 final",
+        "Resurrection cancelled ports",
+        "Resurrection development"
+      ],
+      "workTitleCount": 6
+    },
+    {
+      "sourcePath": "data/franchise/references/retro-mp-crosswalk-v65.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/retro-mp-crosswalk-v65.json",
+      "kind": "reference-registry",
+      "blobSha": "c62010d0a16e5fa490a22ea56da0fb728d05fa94",
+      "shaVerified": true,
+      "bytes": 13608,
+      "topics": [],
+      "rootKeys": [
+        "schema_version",
+        "asOf",
+        "purpose",
+        "sources",
+        "records",
+        "review"
+      ],
+      "rowCollections": {
+        "records": 15
+      },
+      "mainRecords": 15,
+      "sourceLeads": 17,
+      "works": [
+        "Alien 3: The Gun (Sega 1993)",
+        "Alien vs Predator (Atari Jaguar 1994)",
+        "Alien vs Predator (Capcom arcade 1994)",
+        "Aliens (Konami arcade 1990)",
+        "Aliens Colonial Marines (2013 multiplayer)",
+        "Aliens versus Predator Classic 2000 (Rebellion)"
+      ],
+      "workTitleCount": 6
+    },
+    {
+      "sourcePath": "data/franchise/references/rogue-official-v61.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/rogue-official-v61.json",
+      "kind": "reference-registry",
+      "blobSha": "fa5310c873da62eb9fab974627c41b4d5bf3e575",
+      "shaVerified": true,
+      "bytes": 16260,
+      "topics": [],
+      "rootKeys": [
+        "schema_version",
+        "sources",
+        "records",
+        "review"
+      ],
+      "rowCollections": {
+        "records": 23
+      },
+      "mainRecords": 23,
+      "sourceLeads": 4,
+      "works": [
+        "Alien Rogue Incursion Evolved Edition",
+        "Alien Rogue Incursion production art",
+        "Aliens Colonial Marines"
+      ],
+      "workTitleCount": 3
+    },
+    {
+      "sourcePath": "data/franchise/references/screen-equipment.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/screen-equipment.json",
+      "kind": "reference-registry",
+      "blobSha": "d34e6f01dffd2b32215c5a96af16c477b1fcd129",
+      "shaVerified": true,
+      "bytes": 18849,
+      "topics": [
+        "weapons-and-equipment"
+      ],
+      "rootKeys": [
+        "sourcePath",
+        "revision",
+        "records"
+      ],
+      "rowCollections": {
+        "records": 68
+      },
+      "mainRecords": 68,
+      "sourceLeads": 0,
+      "works": [],
+      "workTitleCount": 0
+    },
+    {
+      "sourcePath": "data/franchise/references/tabletop-v49.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/tabletop-v49.json",
+      "kind": "reference-registry",
+      "blobSha": "882393b83b19d43897eac267b6cd6082ccc54895",
+      "shaVerified": true,
+      "bytes": 10582,
+      "topics": [
+        "collectibles-comics-tabletop"
+      ],
+      "rootKeys": [
+        "sources",
+        "records",
+        "review",
+        "rights",
+        "notes"
+      ],
+      "rowCollections": {
+        "records": 34
+      },
+      "mainRecords": 34,
+      "sourceLeads": 7,
+      "works": [
+        "Alien RPG",
+        "Destroyer of Worlds",
+        "Heart of Darkness",
+        "Prodos Hunt Begins",
+        "Rapture Protocol",
+        "Tabletop"
+      ],
+      "workTitleCount": 6
+    },
+    {
+      "sourcePath": "data/franchise/references/targeted-gaps-v59.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/targeted-gaps-v59.json",
+      "kind": "reference-registry",
+      "blobSha": "62e9bfbb7fcc44a0b2139a9ef4d437a05c3421ac",
+      "shaVerified": true,
+      "bytes": 16805,
+      "topics": [
+        "concepts-cut-prototypes"
+      ],
+      "rootKeys": [
+        "schema_version",
+        "sources",
+        "records",
+        "review"
+      ],
+      "rowCollections": {
+        "records": 31
+      },
+      "mainRecords": 31,
+      "sourceLeads": 11,
+      "works": [
+        "AVP Atari Jaguar early prototype",
+        "AVP Atari Lynx",
+        "AVP2 PC official multiplayer update",
+        "AVP2 Primal Hunt PC 2002",
+        "Colonial Marines Reconnaissance 2013"
+      ],
+      "workTitleCount": 5
+    },
+    {
+      "sourcePath": "data/franchise/references/thanatos-v27.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/thanatos-v27.json",
+      "kind": "reference-registry",
+      "blobSha": "82511199ec945d9fc0cb657d409007aeac2dc265",
+      "shaVerified": true,
+      "bytes": 12177,
+      "topics": [
+        "arcade-retro-and-handheld"
+      ],
+      "rootKeys": [
+        "sources",
+        "records",
+        "review",
+        "pending"
+      ],
+      "rowCollections": {
+        "records": 41
+      },
+      "mainRecords": 41,
+      "sourceLeads": 6,
+      "works": [
+        "Extermination",
+        "Thanatos Encounter"
+      ],
+      "workTitleCount": 2
+    },
+    {
+      "sourcePath": "data/franchise/references/trilogy-alien3-v26.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/trilogy-alien3-v26.json",
+      "kind": "reference-registry",
+      "blobSha": "f241caeb3098540fe24253393aa673bffede914b",
+      "shaVerified": true,
+      "bytes": 20355,
+      "topics": [],
+      "rootKeys": [
+        "sources",
+        "records",
+        "ports",
+        "review",
+        "pending"
+      ],
+      "rowCollections": {
+        "records": 65
+      },
+      "mainRecords": 65,
+      "sourceLeads": 8,
+      "works": [
+        "Alien 3 Game Boy",
+        "Alien 3 Genesis",
+        "Alien 3 SNES",
+        "Alien Trilogy"
+      ],
+      "workTitleCount": 4
+    },
+    {
+      "sourcePath": "data/franchise/references/underreferenced-castes-arms-v76.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/underreferenced-castes-arms-v76.json",
+      "kind": "reference-registry",
+      "blobSha": "e0fbc0ef46dbb394d91dd8cb7d62ccc31b1da298",
+      "shaVerified": true,
+      "bytes": 62738,
+      "topics": [
+        "weapons-and-equipment"
+      ],
+      "rootKeys": [
+        "schema_version",
+        "version",
+        "asOf",
+        "scope",
+        "sources",
+        "dossiers",
+        "qualityGate",
+        "openQuestions"
+      ],
+      "rowCollections": {
+        "dossiers": 65
+      },
+      "mainRecords": 65,
+      "sourceLeads": 14,
+      "works": [
+        "AVP2 Primal Hunt expansion (2002)",
+        "AVP2 Primal Hunt expansion (2002), not 2001 base",
+        "Alien: Isolation (2014) Sevastopol retail",
+        "Aliens versus Predator 2 PC (2001)",
+        "Aliens versus Predator 2 retail PC (2001)",
+        "Aliens vs Predator (Rebellion 2010) PC",
+        "Aliens: Fireteam Elite (2021) and 2022 Pathogen patch, NOT 2026 sequel",
+        "Kenner expanded universe via NECA Series 10 (2016)"
+      ],
+      "workTitleCount": 8
+    },
+    {
+      "sourcePath": "data/franchise/references/weapon-research.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/weapon-research.json",
+      "kind": "reference-registry",
+      "blobSha": "e1e7afc9c69e8785acc445d01f54d7b99ddb2a99",
+      "shaVerified": true,
+      "bytes": 75745,
+      "topics": [
+        "weapons-and-equipment"
+      ],
+      "rootKeys": [
+        "sourcePath",
+        "revision",
+        "records",
+        "evidencePolicyV75"
+      ],
+      "rowCollections": {
+        "records": 129
+      },
+      "mainRecords": 129,
+      "sourceLeads": 0,
+      "works": [],
+      "workTitleCount": 0
+    },
+    {
+      "sourcePath": "data/franchise/retro-asset-evidence-v34.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/retro-asset-evidence-v34.json",
+      "kind": "reference-support",
+      "blobSha": "032ac43488d16ff7c21bcdf58db38a4bd658528c",
+      "shaVerified": true,
+      "bytes": 2804,
+      "topics": [],
+      "rootKeys": [
+        "sheets",
+        "archives",
+        "rights",
+        "capcom",
+        "policy"
+      ],
+      "rowCollections": {},
+      "mainRecords": 0,
+      "sourceLeads": 0,
+      "works": [],
+      "workTitleCount": 0
+    },
+    {
+      "sourcePath": "data/franchise/retro-media.v1.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/retro-media.v1.json",
+      "kind": "reference-support",
+      "blobSha": "b2ff94bda6a57049c358d7c9934a4dfbdc09dee9",
+      "shaVerified": true,
+      "bytes": 23788,
+      "topics": [
+        "arcade-retro-and-handheld"
+      ],
+      "rootKeys": [
+        "sources",
+        "records",
+        "priority"
+      ],
+      "rowCollections": {
+        "records": 39
+      },
+      "mainRecords": 39,
+      "sourceLeads": 4,
+      "works": [
+        "Alien",
+        "Alien 3",
+        "Alien 3 The Gun",
+        "Alien Trilogy",
+        "Alien vs Predator Capcom",
+        "Alien vs Predator Jorudan",
+        "Alien vs Predator Last of His Clan",
+        "Alien vs Predator Rebellion",
+        "Alien vs Predator cancelled",
+        "Aliens A Comic Book Adventure",
+        "Aliens Activision",
+        "Aliens Alien 2",
+        "Aliens Konami",
+        "Aliens Online",
+        "Aliens Software Studios",
+        "Aliens versus Predator",
+        "Aliens versus Predator cancelled ports",
+        "Operation Aliens",
+        "Sci-Fi Pinball"
+      ],
+      "workTitleCount": 19
+    },
+    {
+      "sourcePath": "data/franchise/visual-review-policy.v1.json",
+      "archivePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/visual-review-policy.v1.json",
+      "kind": "reference-support",
+      "blobSha": "3d156cc633927090733b2049006e7534521339ce",
+      "shaVerified": true,
+      "bytes": 797,
+      "topics": [
+        "visual-qa-and-review"
+      ],
+      "rootKeys": [
+        "default",
+        "production_allowed",
+        "required",
+        "statuses",
+        "rules"
+      ],
+      "rowCollections": {},
+      "mainRecords": 0,
+      "sourceLeads": 0,
+      "works": [],
+      "workTitleCount": 0
+    }
+  ],
+  "postArchiveAddenda": [
+    {
+      "version": "v0.78-research",
+      "path": "data/research/aliens-survivor/2026-11-30/gameplay-remainders-v78.json",
+      "mediaResearchOnly": true
+    },
+    {
+      "version": "v0.79",
+      "path": "data/research/aliens-survivor/2026-11-30/original-caste-variant-gap-v79.json",
+      "mediaResearchOnly": true
+    },
+    {
+      "version": "v0.80",
+      "path": "data/research/aliens-survivor/2026-11-30/original-caste-deep-dive-v80.json",
+      "mediaResearchOnly": true
+    },
+    {
+      "version": "v0.81",
+      "path": "data/research/aliens-survivor/2026-11-30/game-original-visual-queue-v81.json",
+      "mediaResearchOnly": true
+    },
+    {
+      "version": "v0.82",
+      "path": "data/research/aliens-survivor/2026-11-30/media-original-complementary-visual-queue-v82.json",
+      "mediaResearchOnly": true
+    },
+    {
+      "version": "v0.83",
+      "path": "data/research/aliens-survivor/2026-11-30/kestrel-morphology-completion-v83.json",
+      "mediaResearchOnly": true
+    },
+    {
+      "version": "v0.83-atomic",
+      "path": "data/research/aliens-survivor/2026-11-30/gameplay-weapon-atomic-audit-v83.json",
+      "mediaResearchOnly": true
+    },
+    {
+      "version": "v0.88-prototype",
+      "path": "data/research/aliens-survivor/2026-11-30/prototype-kestrel-coverage-v88.json",
+      "mediaResearchOnly": true
+    },
+    {
+      "version": "v0.89",
+      "path": "data/research/aliens-survivor/2026-11-30/kestrel-sprite-production-v89.json",
+      "mediaResearchOnly": true
+    }
+  ],
+  "policy": {
+    "recordSlotCountsIncludeRepeatedEntriesAcrossFiles": true,
+    "sourceKeysAreReferencesNotIndependentVisualProof": true,
+    "mediaTitleInventoryNotExhaustiveInTheWorld": true,
+    "doesNotCertifyAnyImage": true,
+    "neverMergeFanGameCasteWithOfficialBiology": true,
+    "productionFilesRemainUnmodifiedByThisAudit": true
+  }
+}

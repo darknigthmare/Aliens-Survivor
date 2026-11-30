@@ -260,6 +260,19 @@ jobs:
           path: |
             /tmp/kestrel-art-v89-summary.json
             /tmp/kestrel-art-v89-slots.csv
+      - name: Validate v0.90 Alien-wide media gaps and source-only workorders
+        run: |
+          python3 scripts/validate_all_media_v90.py
+          python3 scripts/export_all_media_v90.py --summary > /tmp/alien-media-v90-summary.json
+          python3 -c 'import json; d=json.load(open("/tmp/alien-media-v90-summary.json")); assert d["mediaFamilies"] == 19 and d["detailedLeads"] == 59 and d["workorders"] == 472 and d["finishedSprites"] == 0'
+          python3 scripts/export_all_media_v90.py --csv > /tmp/alien-media-v90-workorders.csv
+      - name: Upload v0.90 all-media source proof queue
+        uses: actions/upload-artifact@v4
+        with:
+          name: aliens-survivor-all-media-source-gaps-v90
+          path: |
+            /tmp/alien-media-v90-summary.json
+            /tmp/alien-media-v90-workorders.csv
       - name: Setup Node for isolated simulation spike
         uses: actions/setup-node@v4
         with:
