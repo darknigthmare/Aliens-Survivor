@@ -348,6 +348,14 @@ jobs:
           path: |
             /tmp/alien-fandom-v92-summary.json
             /tmp/alien-fandom-v92-review.csv
+      - name: Validate Dark Descent credited creator sources v0.95
+        run: |
+          python3 scripts/validate_dark_descent_creators_v95.py
+      - name: Preserve the source-only artist provenance manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: aliens-dark-descent-creator-provenance-v95
+          path: data/franchise/references/dark-descent-creator-source-evidence-v95.json
       - name: Setup Node for isolated simulation spike
         uses: actions/setup-node@v4
         with:
