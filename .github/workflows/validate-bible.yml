@@ -143,6 +143,19 @@ jobs:
           path: |
             /tmp/psp-mobile-orders-v72.json
             /tmp/psp-mobile-orders-v72.csv
+      - name: Validate classic game source crosswalk and asset metadata v0.73
+        run: |
+          python3 scripts/validate_classic_game_reference_v73.py
+          python3 scripts/build_classic_game_orders_v73.py > /tmp/classic-game-asset-orders-v73.json
+          python3 scripts/build_classic_game_orders_v73.py --csv > /tmp/classic-game-asset-orders-v73.csv
+          python3 -c 'import json; d=json.load(open("/tmp/classic-game-asset-orders-v73.json")); assert d["count"] >= 125 and d["ready"] == 0'
+      - name: Upload v0.73 classic game asset QA workorders
+        uses: actions/upload-artifact@v4
+        with:
+          name: classic-game-evidence-v73
+          path: |
+            /tmp/classic-game-asset-orders-v73.json
+            /tmp/classic-game-asset-orders-v73.csv
       - name: Setup Node for isolated simulation spike
         uses: actions/setup-node@v4
         with:

@@ -147,3 +147,7 @@ Tous les éléments de contenu de la bible sont **PLANIFIÉS**, sauf preuve expl
 ## v0.72 — PSP, mobiles oubliés, Game Boy et AVP classiques
 
 [Chapitre 102](docs/bible/102_PSP_MOBILE_PC_GAME_GAPS.md) : **127 nouveaux dossiers ciblés** dans neuf familles de jeux, 47 pages de références (dont 21 pages de captures individuelles), 15 missions PSP et quatre exclusions de castes/rencontres non présentes. [Registre v0.72](data/franchise/references/games-mobile-psp-evidence-v72.json), générateur de workorders JSON/CSV et correction rétroactive de la perspective d'AVP Requiem mobile. Aucun asset 1:1 définitif ni droit présumé.
+
+## v0.73 — AVP Classic 2000, démo AVP2 et ports Alien 3 vérifiés documentairement
+
+[Chapitre 103](docs/bible/103_CLASSIC_GAMES_ASSET_QA.md) et [registre par plateforme](data/franchise/references/game-classic-platforms-v73.json) : **130 fiches de recherche** réparties sur 12 jeux/modes/ports, 45 pages sources, 58 entrées disposant de sources d'assets nommés ou d'un manuel. Quatre pages du manuel Classic 2000 consultées en capture PDF ; distinction démo/jeu final AVP2 (16 classes retail), armes Skeeter et variantes Sega/Nintendo d'Alien 3. Exports d'ordres de travail JSON/CSV. Aucun sprite 1:1 définitif ni droit acquis.
