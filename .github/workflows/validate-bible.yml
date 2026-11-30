@@ -288,6 +288,19 @@ jobs:
             /tmp/alien-media-v91-summary.json
             /tmp/alien-media-v91-workorders.csv
             /tmp/alien-media-v91-example-prompt.txt
+      - name: Validate v0.91 work-by-work all-media audit without 1:1 art claims
+        run: |
+          python3 scripts/validate_all_media_v91.py
+          python3 scripts/export_all_media_workorders_v91.py --summary > /tmp/alien-media-v91-workmatrix-summary.json
+          python3 -c 'import json; d=json.load(open("/tmp/alien-media-v91-workmatrix-summary.json")); assert d["workLabels"] == 354 and d["conditionalResearchWorkorders"] == 3571 and d["finishedSprites"] == 0'
+          python3 scripts/export_all_media_workorders_v91.py --csv > /tmp/alien-media-v91-research.csv
+      - name: Upload v0.91 3571 conditional cross-media research checks
+        uses: actions/upload-artifact@v4
+        with:
+          name: alien-media-354-works-v91
+          path: |
+            /tmp/alien-media-v91-workmatrix-summary.json
+            /tmp/alien-media-v91-research.csv
       - name: Setup Node for isolated simulation spike
         uses: actions/setup-node@v4
         with:
