@@ -162,11 +162,61 @@ def build():
                 "referenceStatus": "source_documented_no_model_frames",
                 "productionAllowed": False, "completionEvidence": []
             })
+    # v90 broad source audits are NOT gameplay entity IDs or PNG-delivery claims.
+    media90 = read("franchise/references/all-media-specific-gaps-v90.json")
+    assert media90["version"] == "v0.90" and len(media90["targets"]) == 59
+    media90_stages = [
+        "verify_release_and_exact_edition",
+        "confirm_primary_source_and_identity",
+        "collect_validated_views_or_text_only",
+        "inventory_pieces_projectiles_maps",
+        "plan_animations_and_hitboxes_if_supported",
+        "continuity_and_alias_duplicate_review",
+        "rights_and_redistribution_review",
+        "art_and_gameplay_qa_gate",
+    ]
+    text_media = {"NOVEL25", "AUDIBLE"}
+    for item in media90["targets"]:
+        assert not item["approvedViews"] and not item["approvedSprites"]
+        assert not item["rightsCleared"] and not item["gameplayImplemented"]
+        eid = "media-v90:" + item["id"]
+        kind = item["kind"].lower()
+        if item["mediaGroup"] in text_media:
+            parts = ["text_description", "named_entity_identity", "source_chapter_or_episode",
+                     "visual_adaptation_only_if_explicitly_labelled"]
+        elif any(k in kind for k in ("character","synthetic","miniature","sculpt","figure","roster")):
+            parts = ["source_silhouette_if_available", "body_if_approved",
+                     "costume_or_paint_if_approved", "head_or_appendages_if_approved",
+                     "shadow_if_game_adaptation"]
+        elif any(k in kind for k in ("stage","location","colony","city","ship","map","background","deck")):
+            parts = ["source_layout_if_available", "rooms_and_floor",
+                     "doors_and_props", "collision_and_path", "environment_vfx"]
+        elif any(k in kind for k in ("weapon","equipment","projectile","card","audio")):
+            parts = ["item_identity", "edition_specific_asset", "detached_fx_if_applicable",
+                     "animation_or_timing_if_applicable"]
+        else:
+            parts = ["exact_source_identity", "model_or_text_lead", "detached_parts_if_relevant",
+                     "state_and_continuity_audit"]
+        for stage in media90_stages:
+            workorders.append({
+                "taskId": eid + ":" + stage, "entityId": eid,
+                "entityName": item["name"], "category": "reference_media_v90_" + item["kind"],
+                "continuity": item["sourceContinuity"],
+                "definitionFile": "data/franchise/references/all-media-specific-gaps-v90.json",
+                "origin": "media_v90_crossmedia_research_only_not_playable",
+                "deliverable": stage, "status": "MISSING",
+                "directionCountTarget": 0,
+                "partSeparation": parts,
+                "requiresRightsReview": True,
+                "referenceStatus": item["coverageState"] + "_NO_VERIFIED_1TO1_MODEL",
+                "productionAllowed": False,
+                "completionEvidence": [],
+            })
     ids = [r["taskId"] for r in workorders]
     assert len(ids) == len(set(ids))
     assert all(not r["productionAllowed"] and not r["completionEvidence"] for r in workorders)
-    return {"scope": "Local 125-entity roster with 14 v83 KESTREL art enrichments + 18 v81 media items + 21 v82 media leads + 6 v82 FX bundles + 37 v83 atomic mechanics. No research-only media item is a playable roster entity.",
-            "artEntityCount": len(entities), "mediaResearchEntityCount": media["count"], "mediaV82ResearchEntityCount": 21, "mediaV82EffectsCount": 6, "mediaV83AtomicResearchCount": len(v83["records"]), "skillDefinitionCount": sum(len(skills[k]) for k in ("passives", "actives", "evolutions")),
+    return {"scope": "Local 125-entity roster with v83 KESTREL art concepts, v81/v82/v83 media research and 59 additional v90 cross-media evidence leads. NONE of the media v90 workorders is automatically a playable enemy or certified sprite.",
+            "artEntityCount": len(entities), "mediaResearchEntityCount": media["count"], "mediaV82ResearchEntityCount": 21, "mediaV82EffectsCount": 6, "mediaV83AtomicResearchCount": len(v83["records"]), "mediaV90ResearchLeads": len(media90["targets"]), "mediaV90ResearchWorkorders": len(media90["targets"]) * len(media90_stages), "skillDefinitionCount": sum(len(skills[k]) for k in ("passives", "actives", "evolutions")),
             "workorderCount": len(workorders), "byCategory": dict(Counter(r["category"] for r in workorders)),
             "originalEntityCount": sum(source == "original-expansion.json" for _, source, _ in entities.values()),
             "workorders": workorders}
