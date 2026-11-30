@@ -1,0 +1,1170 @@
+{
+  "schema_version": 1,
+  "version": "v0.81",
+  "asOf": "2026-11-30",
+  "sourceOfTruth": "darknigthmare/alien_base",
+  "sourceIndex": {
+    "ARM_OFFICIAL": {
+      "url": "https://rawthrills.com/games/aliens-armageddon/",
+      "type": "publisher",
+      "qualification": "Four chapters; original creatures exist but are NOT individually named",
+      "directFramesReviewed": [],
+      "approvedVisualViews": [],
+      "rightsCleared": false,
+      "mediaCopied": false
+    },
+    "ARM_NAMES": {
+      "url": "https://avp.fandom.com/wiki/Aliens%3A_Armageddon",
+      "type": "community_bestiary",
+      "qualification": "11 including ordinary Chestburster and Drone; nine specific morphs",
+      "directFramesReviewed": [],
+      "approvedVisualViews": [],
+      "rightsCleared": false,
+      "mediaCopied": false
+    },
+    "ARM_GAME": {
+      "url": "https://www.avpgalaxy.net/games/aliens-armageddon/",
+      "type": "specialist_game_profile",
+      "qualification": "Flying Queen, WY altered flying aliens, not named item frames",
+      "directFramesReviewed": [],
+      "approvedVisualViews": [],
+      "rightsCleared": false,
+      "mediaCopied": false
+    },
+    "ARM_VIDEO_1": {
+      "url": "https://www.youtube.com/watch?v=S-0CiSTaI3k",
+      "type": "complete_gameplay_chapter_index",
+      "qualification": "Uploader chapter starts; no named enemy frame checked",
+      "directFramesReviewed": [],
+      "approvedVisualViews": [],
+      "rightsCleared": false,
+      "mediaCopied": false
+    },
+    "ARM_VIDEO_2": {
+      "url": "https://www.youtube.com/watch?v=Ncju7gQB1UI",
+      "type": "independent_complete_gameplay",
+      "qualification": "Four alternate chapter starts; no named enemy frame checked",
+      "directFramesReviewed": [],
+      "approvedVisualViews": [],
+      "rightsCleared": false,
+      "mediaCopied": false
+    },
+    "CAP_SHEETS": {
+      "url": "https://www.spriters-resource.com/arcade/alienvspredator/",
+      "type": "third_party_sprite_catalog",
+      "qualification": "Five of six source-specific alien entries listed; no Arachnoid dedicated sheet indexed",
+      "directFramesReviewed": [],
+      "approvedVisualViews": [],
+      "rightsCleared": false,
+      "mediaCopied": false
+    },
+    "CAP_CHRYSALIS": {
+      "url": "https://www.spriters-resource.com/arcade/alienvspredator/asset/55354/",
+      "type": "third_party_sprite_sheet",
+      "qualification": "Game Chrysalis named sheet, not licensed for redistribution",
+      "directFramesReviewed": [],
+      "approvedVisualViews": [],
+      "rightsCleared": false,
+      "mediaCopied": false
+    },
+    "CAP_RAZOR": {
+      "url": "https://www.spriters-resource.com/arcade/alienvspredator/asset/102110/",
+      "type": "third_party_sprite_sheet_indexed",
+      "qualification": "Razor Claws listed, direct page returned 403 in this pass",
+      "directFramesReviewed": [],
+      "approvedVisualViews": [],
+      "rightsCleared": false,
+      "mediaCopied": false
+    },
+    "CAP_DEFENDER": {
+      "url": "https://www.spriters-resource.com/arcade/alienvspredator/asset/52866/",
+      "type": "third_party_sprite_sheet",
+      "qualification": "Named Alien Defender page verified",
+      "directFramesReviewed": [],
+      "approvedVisualViews": [],
+      "rightsCleared": false,
+      "mediaCopied": false
+    },
+    "CAP_SMASHER": {
+      "url": "https://www.spriters-resource.com/arcade/alienvspredator/asset/52835/",
+      "type": "third_party_sprite_sheet",
+      "qualification": "Named Alien Smasher page verified",
+      "directFramesReviewed": [],
+      "approvedVisualViews": [],
+      "rightsCleared": false,
+      "mediaCopied": false
+    },
+    "CAP_ROYAL": {
+      "url": "https://www.spriters-resource.com/arcade/alienvspredator/asset/55355/",
+      "type": "third_party_sprite_sheet",
+      "qualification": "Royal Guard named sheet",
+      "directFramesReviewed": [],
+      "approvedVisualViews": [],
+      "rightsCleared": false,
+      "mediaCopied": false
+    },
+    "CAP_NECA": {
+      "url": "https://toywiz.com/neca-alien-vs-predator-arcade-appearance-aliens-assortment-exclusive-7-inch-figure-razor-claws-chrysalis-arachnoid/",
+      "type": "licensed_neca_2018_figures",
+      "qualification": "Razor Claws/Chrysalis/Arachnoid three-sculpt set, game-themed but NOT 1994 sprite 1:1",
+      "directFramesReviewed": [],
+      "approvedVisualViews": [],
+      "rightsCleared": false,
+      "mediaCopied": false
+    },
+    "CAP_NECA_HISTORY": {
+      "url": "https://www.toyark.com/2017/07/21/sdcc-2017-neca-official-images-info-alien-vs-predator-arcade-figures-263208",
+      "type": "neca_release_solicitation",
+      "qualification": "Official preview Jan 2018, NOT 1994 model equivalence",
+      "directFramesReviewed": [],
+      "approvedVisualViews": [],
+      "rightsCleared": false,
+      "mediaCopied": false
+    },
+    "CAP_VIDEO": {
+      "url": "https://www.youtube.com/watch?v=NVyv_4CWA94",
+      "type": "arcade_1994_boss_gameplay_chapters",
+      "qualification": "Timecodes uploader: 3:14 / 8:00 / 10:17; no frames watched",
+      "directFramesReviewed": [],
+      "approvedVisualViews": [],
+      "rightsCleared": false,
+      "mediaCopied": false
+    },
+    "CAP_BOSSES": {
+      "url": "https://www.youtube.com/watch?v=UTdIpbs7BAY",
+      "type": "boss_compilation",
+      "qualification": "Timecodes: 00:27 / 01:29 / 02:34; no frames watched",
+      "directFramesReviewed": [],
+      "approvedVisualViews": [],
+      "rightsCleared": false,
+      "mediaCopied": false
+    },
+    "CAP_GUIDE": {
+      "url": "https://gamefaqs.gamespot.com/arcade/583716-alien-vs-predator/faqs/34476",
+      "type": "gameplay_guide",
+      "qualification": "Character moves and Round7 color distinctions",
+      "directFramesReviewed": [],
+      "approvedVisualViews": [],
+      "rightsCleared": false,
+      "mediaCopied": false
+    },
+    "EVOL_PRESS": {
+      "url": "https://toucharcade.com/2013/04/24/avp-evolution-updated-with-new-characters-weapons-missions-and-more/",
+      "type": "contemporary_patch_news",
+      "qualification": "24 April news confirms previous day update 23 April 2013 Berserker/Chopper/2 Predator weapons",
+      "directFramesReviewed": [],
+      "approvedVisualViews": [],
+      "rightsCleared": false,
+      "mediaCopied": false
+    },
+    "EVOL_PRESS_FR": {
+      "url": "https://www.pocketgamer.fr/articles/006849/une-grosse-mise-a-jour-pour-avp-evolution/",
+      "type": "independent_contemporary_patch_news",
+      "qualification": "25 April 2013 corroborates the newly playable fighters",
+      "directFramesReviewed": [],
+      "approvedVisualViews": [],
+      "rightsCleared": false,
+      "mediaCopied": false
+    },
+    "EVOL_ARCHIVE": {
+      "url": "https://www.avpgalaxy.net/games/avp-evolution/",
+      "type": "specialist_patch_history",
+      "qualification": "Explicit Apr 23 2013 patch with Berserker, Chopper, Shuriken and Plasma Railgun",
+      "directFramesReviewed": [],
+      "approvedVisualViews": [],
+      "rightsCleared": false,
+      "mediaCopied": false
+    },
+    "EVOL_BERSERKER": {
+      "url": "https://avp.fandom.com/wiki/Berserker-Alien",
+      "type": "community_model_claim",
+      "qualification": "Adult jaw differs from cinematic Chestburster; requires exact patch build screenshot",
+      "directFramesReviewed": [],
+      "approvedVisualViews": [],
+      "rightsCleared": false,
+      "mediaCopied": false
+    },
+    "ARM_SCREEN": {
+      "url": "https://www.playright.dk/arcade/titel/aliens-armageddon",
+      "type": "gameplay_still_lead",
+      "qualification": "Screenshots of 2014 game, not exact full roster",
+      "directFramesReviewed": [],
+      "approvedVisualViews": [],
+      "rightsCleared": false,
+      "mediaCopied": false
+    }
+  },
+  "videoChapterLeads": {
+    "ARM_VIDEO_1_1": {
+      "sourceId": "ARM_VIDEO_1",
+      "at": "03:01",
+      "chapter": "Chapter 1",
+      "provenance": "uploader_chapter_marker_not_actual_frame"
+    },
+    "ARM_VIDEO_1_2": {
+      "sourceId": "ARM_VIDEO_1",
+      "at": "09:39",
+      "chapter": "Chapter 2",
+      "provenance": "uploader_chapter_marker_not_actual_frame"
+    },
+    "ARM_VIDEO_1_3": {
+      "sourceId": "ARM_VIDEO_1",
+      "at": "16:50",
+      "chapter": "Chapter 3",
+      "provenance": "uploader_chapter_marker_not_actual_frame"
+    },
+    "ARM_VIDEO_1_4": {
+      "sourceId": "ARM_VIDEO_1",
+      "at": "23:14",
+      "chapter": "Chapter 4",
+      "provenance": "uploader_chapter_marker_not_actual_frame"
+    },
+    "ARM_VIDEO_2_1": {
+      "sourceId": "ARM_VIDEO_2",
+      "at": "01:37",
+      "chapter": "Chapter 1",
+      "provenance": "uploader_chapter_marker_not_actual_frame"
+    },
+    "ARM_VIDEO_2_2": {
+      "sourceId": "ARM_VIDEO_2",
+      "at": "09:10",
+      "chapter": "Chapter 2",
+      "provenance": "uploader_chapter_marker_not_actual_frame"
+    },
+    "ARM_VIDEO_2_3": {
+      "sourceId": "ARM_VIDEO_2",
+      "at": "17:12",
+      "chapter": "Chapter 3",
+      "provenance": "uploader_chapter_marker_not_actual_frame"
+    },
+    "ARM_VIDEO_2_4": {
+      "sourceId": "ARM_VIDEO_2",
+      "at": "23:36",
+      "chapter": "Chapter 4",
+      "provenance": "uploader_chapter_marker_not_actual_frame"
+    },
+    "CAP_VIDEO_1": {
+      "sourceId": "CAP_VIDEO",
+      "at": "03:14",
+      "chapter": "Chrysalis",
+      "provenance": "uploader_chapter_marker_not_actual_frame"
+    },
+    "CAP_VIDEO_2": {
+      "sourceId": "CAP_VIDEO",
+      "at": "08:00",
+      "chapter": "Razor Claws",
+      "provenance": "uploader_chapter_marker_not_actual_frame"
+    },
+    "CAP_VIDEO_3": {
+      "sourceId": "CAP_VIDEO",
+      "at": "10:17",
+      "chapter": "Arachnoid",
+      "provenance": "uploader_chapter_marker_not_actual_frame"
+    },
+    "CAP_BOSSES_1": {
+      "sourceId": "CAP_BOSSES",
+      "at": "00:27",
+      "chapter": "Chrysalis",
+      "provenance": "uploader_chapter_marker_not_actual_frame"
+    },
+    "CAP_BOSSES_2": {
+      "sourceId": "CAP_BOSSES",
+      "at": "01:29",
+      "chapter": "Razor Claws",
+      "provenance": "uploader_chapter_marker_not_actual_frame"
+    },
+    "CAP_BOSSES_3": {
+      "sourceId": "CAP_BOSSES",
+      "at": "02:34",
+      "chapter": "Arachnoid",
+      "provenance": "uploader_chapter_marker_not_actual_frame"
+    }
+  },
+  "organismTargets": [
+    {
+      "id": "v81-001",
+      "slug": "arm14_v28-25",
+      "name": "Royal Facehugger",
+      "legacyId": "v28-25",
+      "gameCode": "ARM14",
+      "edition": "Aliens: Armageddon 2014 original arcade 55in/42in",
+      "kind": "royal_larval_form",
+      "modelClaimToValidate": "royal_larva_vs_standard_facehugger",
+      "sourceIds": [
+        "ARM_OFFICIAL",
+        "ARM_NAMES",
+        "ARM_GAME",
+        "ARM_VIDEO_1",
+        "ARM_VIDEO_2",
+        "ARM_SCREEN"
+      ],
+      "sourcePrecision": "publisher_confirms_new_enemies_community_names_unverified_in_HUD",
+      "archivedSourcePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/infestation-armageddon-v28.json",
+      "videoChapterIds": [],
+      "assetParts": [
+        "larva_body",
+        "legs_individual",
+        "tail",
+        "mouth_underside",
+        "leap_fx"
+      ],
+      "views": [
+        "front",
+        "rear",
+        "left",
+        "right",
+        "three_quarter_front",
+        "three_quarter_rear",
+        "attack_frame",
+        "damage_frame",
+        "death_frame"
+      ],
+      "identityBoundary": "do_not_equate_Kenner_Queen_Facehugger",
+      "sourceEvidenceStatus": "named_bestiary_not_item_gameplay_frame",
+      "spriteStatus": "MISSING_REFERENCE_QA",
+      "gameplayIntegrated": false,
+      "licensingApproved": false,
+      "approvedFrames": [],
+      "isUniversalBiologicalCaste": false
+    },
+    {
+      "id": "v81-002",
+      "slug": "arm14_v28-26",
+      "name": "Flying Facehugger",
+      "legacyId": "v28-26",
+      "gameCode": "ARM14",
+      "edition": "Aliens: Armageddon 2014 original arcade 55in/42in",
+      "kind": "flight_larval_morph",
+      "modelClaimToValidate": "flight_appendage_geometry_unknown",
+      "sourceIds": [
+        "ARM_OFFICIAL",
+        "ARM_NAMES",
+        "ARM_GAME",
+        "ARM_VIDEO_1",
+        "ARM_VIDEO_2",
+        "ARM_SCREEN"
+      ],
+      "sourcePrecision": "publisher_confirms_new_enemies_community_names_unverified_in_HUD",
+      "archivedSourcePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/infestation-armageddon-v28.json",
+      "videoChapterIds": [],
+      "assetParts": [
+        "body",
+        "flight_appendages",
+        "legs",
+        "tail",
+        "shadow",
+        "attack_fx"
+      ],
+      "views": [
+        "front",
+        "rear",
+        "left",
+        "right",
+        "three_quarter_front",
+        "three_quarter_rear",
+        "attack_frame",
+        "damage_frame",
+        "death_frame"
+      ],
+      "identityBoundary": "wings_to_verify_in_retained_video",
+      "sourceEvidenceStatus": "named_bestiary_not_item_gameplay_frame",
+      "spriteStatus": "MISSING_REFERENCE_QA",
+      "gameplayIntegrated": false,
+      "licensingApproved": false,
+      "approvedFrames": [],
+      "isUniversalBiologicalCaste": false
+    },
+    {
+      "id": "v81-003",
+      "slug": "arm14_v28-28",
+      "name": "Giant Chestburster",
+      "legacyId": "v28-28",
+      "gameCode": "ARM14",
+      "edition": "Aliens: Armageddon 2014 original arcade 55in/42in",
+      "kind": "oversized_juvenile",
+      "modelClaimToValidate": "scale_and_juvenile_anatomy",
+      "sourceIds": [
+        "ARM_OFFICIAL",
+        "ARM_NAMES",
+        "ARM_GAME",
+        "ARM_VIDEO_1",
+        "ARM_VIDEO_2",
+        "ARM_SCREEN"
+      ],
+      "sourcePrecision": "publisher_confirms_new_enemies_community_names_unverified_in_HUD",
+      "archivedSourcePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/infestation-armageddon-v28.json",
+      "videoChapterIds": [],
+      "assetParts": [
+        "head",
+        "body",
+        "tail",
+        "attack_fx",
+        "corpse"
+      ],
+      "views": [
+        "front",
+        "rear",
+        "left",
+        "right",
+        "three_quarter_front",
+        "three_quarter_rear",
+        "attack_frame",
+        "damage_frame",
+        "death_frame"
+      ],
+      "identityBoundary": "oversize_not_reproductive_caste",
+      "sourceEvidenceStatus": "named_bestiary_not_item_gameplay_frame",
+      "spriteStatus": "MISSING_REFERENCE_QA",
+      "gameplayIntegrated": false,
+      "licensingApproved": false,
+      "approvedFrames": [],
+      "isUniversalBiologicalCaste": false
+    },
+    {
+      "id": "v81-004",
+      "slug": "arm14_v28-30",
+      "name": "Brown Drone",
+      "legacyId": "v28-30",
+      "gameCode": "ARM14",
+      "edition": "Aliens: Armageddon 2014 original arcade 55in/42in",
+      "kind": "palette_or_WY_modified_form",
+      "modelClaimToValidate": "brown_color_not_proof_new_anatomy",
+      "sourceIds": [
+        "ARM_OFFICIAL",
+        "ARM_NAMES",
+        "ARM_GAME",
+        "ARM_VIDEO_1",
+        "ARM_VIDEO_2",
+        "ARM_SCREEN"
+      ],
+      "sourcePrecision": "publisher_confirms_new_enemies_community_names_unverified_in_HUD",
+      "archivedSourcePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/infestation-armageddon-v28.json",
+      "videoChapterIds": [],
+      "assetParts": [
+        "body",
+        "head",
+        "tail",
+        "color_base",
+        "color_brown",
+        "hit_fx"
+      ],
+      "views": [
+        "front",
+        "rear",
+        "left",
+        "right",
+        "three_quarter_front",
+        "three_quarter_rear",
+        "attack_frame",
+        "damage_frame",
+        "death_frame"
+      ],
+      "identityBoundary": "do_not_count_as_distinct_caste_without_anatomy",
+      "sourceEvidenceStatus": "named_bestiary_not_item_gameplay_frame",
+      "spriteStatus": "MISSING_REFERENCE_QA",
+      "gameplayIntegrated": false,
+      "licensingApproved": false,
+      "approvedFrames": [],
+      "isUniversalBiologicalCaste": false
+    },
+    {
+      "id": "v81-005",
+      "slug": "arm14_v28-31",
+      "name": "Hexapodal Flying Drone",
+      "legacyId": "v28-31",
+      "gameCode": "ARM14",
+      "edition": "Aliens: Armageddon 2014 original arcade 55in/42in",
+      "kind": "flying_six_leg_morph",
+      "modelClaimToValidate": "count_six_limbs_and_flight_anatomy",
+      "sourceIds": [
+        "ARM_OFFICIAL",
+        "ARM_NAMES",
+        "ARM_GAME",
+        "ARM_VIDEO_1",
+        "ARM_VIDEO_2",
+        "ARM_SCREEN"
+      ],
+      "sourcePrecision": "publisher_confirms_new_enemies_community_names_unverified_in_HUD",
+      "archivedSourcePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/infestation-armageddon-v28.json",
+      "videoChapterIds": [],
+      "assetParts": [
+        "thorax",
+        "six_legs",
+        "head",
+        "tail",
+        "shadow",
+        "flight_fx"
+      ],
+      "views": [
+        "front",
+        "rear",
+        "left",
+        "right",
+        "three_quarter_front",
+        "three_quarter_rear",
+        "attack_frame",
+        "damage_frame",
+        "death_frame"
+      ],
+      "identityBoundary": "not_same_as_Hexapedal_ground",
+      "sourceEvidenceStatus": "named_bestiary_not_item_gameplay_frame",
+      "spriteStatus": "MISSING_REFERENCE_QA",
+      "gameplayIntegrated": false,
+      "licensingApproved": false,
+      "approvedFrames": [],
+      "isUniversalBiologicalCaste": false
+    },
+    {
+      "id": "v81-006",
+      "slug": "arm14_v28-32",
+      "name": "Hexapedal Xenomorph",
+      "legacyId": "v28-32",
+      "gameCode": "ARM14",
+      "edition": "Aliens: Armageddon 2014 original arcade 55in/42in",
+      "kind": "ground_six_limb_morph",
+      "modelClaimToValidate": "distinct_six_leg_gait",
+      "sourceIds": [
+        "ARM_OFFICIAL",
+        "ARM_NAMES",
+        "ARM_GAME",
+        "ARM_VIDEO_1",
+        "ARM_VIDEO_2",
+        "ARM_SCREEN"
+      ],
+      "sourcePrecision": "publisher_confirms_new_enemies_community_names_unverified_in_HUD",
+      "archivedSourcePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/infestation-armageddon-v28.json",
+      "videoChapterIds": [],
+      "assetParts": [
+        "thorax",
+        "six_limbs",
+        "head",
+        "tail",
+        "walk_fx",
+        "ground_shadow"
+      ],
+      "views": [
+        "front",
+        "rear",
+        "left",
+        "right",
+        "three_quarter_front",
+        "three_quarter_rear",
+        "attack_frame",
+        "damage_frame",
+        "death_frame"
+      ],
+      "identityBoundary": "not_same_as_Hexapodal_flying",
+      "sourceEvidenceStatus": "named_bestiary_not_item_gameplay_frame",
+      "spriteStatus": "MISSING_REFERENCE_QA",
+      "gameplayIntegrated": false,
+      "licensingApproved": false,
+      "approvedFrames": [],
+      "isUniversalBiologicalCaste": false
+    },
+    {
+      "id": "v81-007",
+      "slug": "arm14_v28-33",
+      "name": "Quadrupedal spine-launching Xenomorph",
+      "legacyId": "v28-33",
+      "gameCode": "ARM14",
+      "edition": "Aliens: Armageddon 2014 original arcade 55in/42in",
+      "kind": "biological_ranged_attack",
+      "modelClaimToValidate": "dorsal_spines_as_physical_projectiles",
+      "sourceIds": [
+        "ARM_OFFICIAL",
+        "ARM_NAMES",
+        "ARM_GAME",
+        "ARM_VIDEO_1",
+        "ARM_VIDEO_2",
+        "ARM_SCREEN"
+      ],
+      "sourcePrecision": "publisher_confirms_new_enemies_community_names_unverified_in_HUD",
+      "archivedSourcePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/infestation-armageddon-v28.json",
+      "videoChapterIds": [],
+      "assetParts": [
+        "quadruped",
+        "spine_magazine",
+        "detached_spines",
+        "recoil",
+        "trail",
+        "impact_fx"
+      ],
+      "views": [
+        "front",
+        "rear",
+        "left",
+        "right",
+        "three_quarter_front",
+        "three_quarter_rear",
+        "attack_frame",
+        "damage_frame",
+        "death_frame"
+      ],
+      "identityBoundary": "projectiles_separate_required",
+      "sourceEvidenceStatus": "named_bestiary_not_item_gameplay_frame",
+      "spriteStatus": "MISSING_REFERENCE_QA",
+      "gameplayIntegrated": false,
+      "licensingApproved": false,
+      "approvedFrames": [],
+      "isUniversalBiologicalCaste": false
+    },
+    {
+      "id": "v81-008",
+      "slug": "arm14_v28-34",
+      "name": "Giant crested Xenomorph",
+      "legacyId": "v28-34",
+      "gameCode": "ARM14",
+      "edition": "Aliens: Armageddon 2014 original arcade 55in/42in",
+      "kind": "boss_specific_form",
+      "modelClaimToValidate": "distinct_crest_and_hit_zone",
+      "sourceIds": [
+        "ARM_OFFICIAL",
+        "ARM_NAMES",
+        "ARM_GAME",
+        "ARM_VIDEO_1",
+        "ARM_VIDEO_2",
+        "ARM_SCREEN"
+      ],
+      "sourcePrecision": "publisher_confirms_new_enemies_community_names_unverified_in_HUD",
+      "archivedSourcePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/infestation-armageddon-v28.json",
+      "videoChapterIds": [],
+      "assetParts": [
+        "body",
+        "crest",
+        "claws",
+        "tail",
+        "weakpoint_fx",
+        "death_fx"
+      ],
+      "views": [
+        "front",
+        "rear",
+        "left",
+        "right",
+        "three_quarter_front",
+        "three_quarter_rear",
+        "attack_frame",
+        "damage_frame",
+        "death_frame"
+      ],
+      "identityBoundary": "not_automatically_Queen_or_Praetorian",
+      "sourceEvidenceStatus": "named_bestiary_not_item_gameplay_frame",
+      "spriteStatus": "MISSING_REFERENCE_QA",
+      "gameplayIntegrated": false,
+      "licensingApproved": false,
+      "approvedFrames": [],
+      "isUniversalBiologicalCaste": false
+    },
+    {
+      "id": "v81-009",
+      "slug": "arm14_v28-35",
+      "name": "Giant Flying Queen",
+      "legacyId": "v28-35",
+      "gameCode": "ARM14",
+      "edition": "Aliens: Armageddon 2014 original arcade 55in/42in",
+      "kind": "airborne_queen_boss",
+      "modelClaimToValidate": "flight_and_queen_crown_need_frame_evidence",
+      "sourceIds": [
+        "ARM_OFFICIAL",
+        "ARM_NAMES",
+        "ARM_GAME",
+        "ARM_VIDEO_1",
+        "ARM_VIDEO_2",
+        "ARM_SCREEN"
+      ],
+      "sourcePrecision": "publisher_confirms_new_enemies_community_names_unverified_in_HUD",
+      "archivedSourcePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/infestation-armageddon-v28.json",
+      "videoChapterIds": [],
+      "assetParts": [
+        "body",
+        "crest",
+        "wing_or_flight_structure",
+        "tail",
+        "claws",
+        "shadow",
+        "hit_fx"
+      ],
+      "views": [
+        "front",
+        "rear",
+        "left",
+        "right",
+        "three_quarter_front",
+        "three_quarter_rear",
+        "attack_frame",
+        "damage_frame",
+        "death_frame"
+      ],
+      "identityBoundary": "not_Kenner_Flying_Queen",
+      "sourceEvidenceStatus": "named_bestiary_not_item_gameplay_frame",
+      "spriteStatus": "MISSING_REFERENCE_QA",
+      "gameplayIntegrated": false,
+      "licensingApproved": false,
+      "approvedFrames": [],
+      "isUniversalBiologicalCaste": false
+    },
+    {
+      "id": "v81-010",
+      "slug": "cap94_v24-18",
+      "name": "Chrysalis",
+      "legacyId": "v24-18",
+      "gameCode": "CAP94",
+      "edition": "AVP Capcom CPS2 arcade 1994",
+      "kind": "boss",
+      "modelClaimToValidate": "tan_armored_head_and_forearm_plates",
+      "sourceIds": [
+        "CAP_SHEETS",
+        "CAP_GUIDE",
+        "CAP_VIDEO",
+        "CAP_CHRYSALIS",
+        "CAP_NECA",
+        "CAP_NECA_HISTORY",
+        "CAP_BOSSES"
+      ],
+      "sourcePrecision": "named_game_arcade_sprite_sheet_listed_not_rights_cleared",
+      "archivedSourcePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/arcade-v24.json",
+      "videoChapterIds": [
+        "CAP_VIDEO_1",
+        "CAP_BOSSES_1"
+      ],
+      "assetParts": [
+        "body",
+        "head_crest",
+        "forearm_plate",
+        "claws",
+        "tail",
+        "hit_fx",
+        "death"
+      ],
+      "views": [
+        "front",
+        "rear",
+        "left",
+        "right",
+        "three_quarter_front",
+        "three_quarter_rear",
+        "attack_frame",
+        "damage_frame",
+        "death_frame"
+      ],
+      "identityBoundary": "NECA_game_sculpt_distinct",
+      "spriteSheetSourceId": "CAP_CHRYSALIS",
+      "sourceEvidenceStatus": "sprite_asset_or_gameplay_chapter_not_1to1_verified",
+      "spriteStatus": "MISSING_REFERENCE_QA",
+      "gameplayIntegrated": false,
+      "licensingApproved": false,
+      "approvedFrames": [],
+      "isUniversalBiologicalCaste": false
+    },
+    {
+      "id": "v81-011",
+      "slug": "cap94_v24-19",
+      "name": "Razor Claws",
+      "legacyId": "v24-19",
+      "gameCode": "CAP94",
+      "edition": "AVP Capcom CPS2 arcade 1994",
+      "kind": "boss",
+      "modelClaimToValidate": "elongated_razor_like_arm_claws",
+      "sourceIds": [
+        "CAP_SHEETS",
+        "CAP_GUIDE",
+        "CAP_VIDEO",
+        "CAP_RAZOR",
+        "CAP_NECA",
+        "CAP_NECA_HISTORY",
+        "CAP_BOSSES"
+      ],
+      "sourcePrecision": "named_game_arcade_sprite_sheet_listed_not_rights_cleared",
+      "archivedSourcePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/arcade-v24.json",
+      "videoChapterIds": [
+        "CAP_VIDEO_2",
+        "CAP_BOSSES_2"
+      ],
+      "assetParts": [
+        "body",
+        "head",
+        "claws_detached",
+        "tail",
+        "slash_fx",
+        "dash_fx"
+      ],
+      "views": [
+        "front",
+        "rear",
+        "left",
+        "right",
+        "three_quarter_front",
+        "three_quarter_rear",
+        "attack_frame",
+        "damage_frame",
+        "death_frame"
+      ],
+      "identityBoundary": "NECA_game_sculpt_distinct",
+      "spriteSheetSourceId": "CAP_RAZOR",
+      "sourceEvidenceStatus": "sprite_asset_or_gameplay_chapter_not_1to1_verified",
+      "spriteStatus": "MISSING_REFERENCE_QA",
+      "gameplayIntegrated": false,
+      "licensingApproved": false,
+      "approvedFrames": [],
+      "isUniversalBiologicalCaste": false
+    },
+    {
+      "id": "v81-012",
+      "slug": "cap94_v24-20",
+      "name": "Arachnoid",
+      "legacyId": "v24-20",
+      "gameCode": "CAP94",
+      "edition": "AVP Capcom CPS2 arcade 1994",
+      "kind": "boss",
+      "modelClaimToValidate": "low_spiderlike_movement",
+      "sourceIds": [
+        "CAP_SHEETS",
+        "CAP_GUIDE",
+        "CAP_VIDEO",
+        "CAP_NECA",
+        "CAP_NECA_HISTORY",
+        "CAP_BOSSES"
+      ],
+      "sourcePrecision": "gameplay_boss_and_neca_sculpt_only_no_dedicated_sheet_in_index",
+      "archivedSourcePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/arcade-v24.json",
+      "videoChapterIds": [
+        "CAP_VIDEO_3",
+        "CAP_BOSSES_3"
+      ],
+      "assetParts": [
+        "body",
+        "limbs",
+        "head",
+        "tail",
+        "uppercut_fx",
+        "jump_shadow"
+      ],
+      "views": [
+        "front",
+        "rear",
+        "left",
+        "right",
+        "three_quarter_front",
+        "three_quarter_rear",
+        "attack_frame",
+        "damage_frame",
+        "death_frame"
+      ],
+      "identityBoundary": "no_dedicated_sprite_sheet_in_index",
+      "spriteSheetSourceId": null,
+      "sourceEvidenceStatus": "sprite_asset_or_gameplay_chapter_not_1to1_verified",
+      "spriteStatus": "MISSING_REFERENCE_QA",
+      "gameplayIntegrated": false,
+      "licensingApproved": false,
+      "approvedFrames": [],
+      "isUniversalBiologicalCaste": false
+    },
+    {
+      "id": "v81-013",
+      "slug": "cap94_v24-9",
+      "name": "Defender",
+      "legacyId": "v24-9",
+      "gameCode": "CAP94",
+      "edition": "AVP Capcom CPS2 arcade 1994",
+      "kind": "enemy",
+      "modelClaimToValidate": "defensive_pose_and_forelimbs",
+      "sourceIds": [
+        "CAP_SHEETS",
+        "CAP_GUIDE",
+        "CAP_VIDEO",
+        "CAP_DEFENDER"
+      ],
+      "sourcePrecision": "named_game_arcade_sprite_sheet_listed_not_rights_cleared",
+      "archivedSourcePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/arcade-v24.json",
+      "videoChapterIds": [],
+      "assetParts": [
+        "body",
+        "head",
+        "blocking_arms",
+        "tail",
+        "impact_fx",
+        "death"
+      ],
+      "views": [
+        "front",
+        "rear",
+        "left",
+        "right",
+        "three_quarter_front",
+        "three_quarter_rear",
+        "attack_frame",
+        "damage_frame",
+        "death_frame"
+      ],
+      "identityBoundary": "avoid_wrong_Neca_model",
+      "spriteSheetSourceId": "CAP_DEFENDER",
+      "sourceEvidenceStatus": "sprite_asset_or_gameplay_chapter_not_1to1_verified",
+      "spriteStatus": "MISSING_REFERENCE_QA",
+      "gameplayIntegrated": false,
+      "licensingApproved": false,
+      "approvedFrames": [],
+      "isUniversalBiologicalCaste": false
+    },
+    {
+      "id": "v81-014",
+      "slug": "cap94_v24-12",
+      "name": "Smasher",
+      "legacyId": "v24-12",
+      "gameCode": "CAP94",
+      "edition": "AVP Capcom CPS2 arcade 1994",
+      "kind": "enemy",
+      "modelClaimToValidate": "heavy_ram_charging",
+      "sourceIds": [
+        "CAP_SHEETS",
+        "CAP_GUIDE",
+        "CAP_VIDEO",
+        "CAP_SMASHER"
+      ],
+      "sourcePrecision": "named_game_arcade_sprite_sheet_listed_not_rights_cleared",
+      "archivedSourcePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/arcade-v24.json",
+      "videoChapterIds": [],
+      "assetParts": [
+        "body",
+        "head",
+        "shoulders",
+        "tail",
+        "impact_dust",
+        "death"
+      ],
+      "views": [
+        "front",
+        "rear",
+        "left",
+        "right",
+        "three_quarter_front",
+        "three_quarter_rear",
+        "attack_frame",
+        "damage_frame",
+        "death_frame"
+      ],
+      "identityBoundary": "not_Colonial_Marines_Crusher",
+      "spriteSheetSourceId": "CAP_SMASHER",
+      "sourceEvidenceStatus": "sprite_asset_or_gameplay_chapter_not_1to1_verified",
+      "spriteStatus": "MISSING_REFERENCE_QA",
+      "gameplayIntegrated": false,
+      "licensingApproved": false,
+      "approvedFrames": [],
+      "isUniversalBiologicalCaste": false
+    },
+    {
+      "id": "v81-015",
+      "slug": "cap94_v24-13",
+      "name": "Royal Guard",
+      "legacyId": "v24-13",
+      "gameCode": "CAP94",
+      "edition": "AVP Capcom CPS2 arcade 1994",
+      "kind": "enemy",
+      "modelClaimToValidate": "game_specific_royal_crest",
+      "sourceIds": [
+        "CAP_SHEETS",
+        "CAP_GUIDE",
+        "CAP_VIDEO",
+        "CAP_ROYAL"
+      ],
+      "sourcePrecision": "named_game_arcade_sprite_sheet_listed_not_rights_cleared",
+      "archivedSourcePath": "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/arcade-v24.json",
+      "videoChapterIds": [],
+      "assetParts": [
+        "body",
+        "crest",
+        "tail",
+        "jaw",
+        "claws",
+        "hit_fx",
+        "death"
+      ],
+      "views": [
+        "front",
+        "rear",
+        "left",
+        "right",
+        "three_quarter_front",
+        "three_quarter_rear",
+        "attack_frame",
+        "damage_frame",
+        "death_frame"
+      ],
+      "identityBoundary": "not_generic_Praetorian_mesh",
+      "spriteSheetSourceId": "CAP_ROYAL",
+      "sourceEvidenceStatus": "sprite_asset_or_gameplay_chapter_not_1to1_verified",
+      "spriteStatus": "MISSING_REFERENCE_QA",
+      "gameplayIntegrated": false,
+      "licensingApproved": false,
+      "approvedFrames": [],
+      "isUniversalBiologicalCaste": false
+    },
+    {
+      "id": "v81-016",
+      "slug": "evol13_20130423_berserker_alien",
+      "name": "Berserker-Alien",
+      "legacyId": "missing-v79-023",
+      "gameCode": "EVOL13",
+      "edition": "AVP: Evolution 2013 iOS/Android 2013-04-23 content update, NOT original launch 2013-02 or 2015 remaster",
+      "kind": "new_playable_2013_patch_host_hybrid",
+      "modelClaimToValidate": "Officially playable since 2013-04-23. Adult appears unlike quad-mandibled Chestburster in finale; require model review before accepting exact morphology.",
+      "sourceIds": [
+        "EVOL_PRESS",
+        "EVOL_PRESS_FR",
+        "EVOL_ARCHIVE",
+        "EVOL_BERSERKER"
+      ],
+      "sourcePrecision": "playability_update_date_confirmed_visual_model_not_compared",
+      "archivedSourcePath": "data/research/aliens-survivor/2026-11-30/original-caste-variant-gap-v79.json",
+      "videoChapterIds": [],
+      "assetParts": [
+        "adult_body",
+        "adult_skull",
+        "tail",
+        "claws",
+        "adult_attack_fx",
+        "chestburster_ending",
+        "chestburster_mandibles",
+        "host_blood_fx"
+      ],
+      "views": [
+        "front",
+        "rear",
+        "left",
+        "right",
+        "three_quarter_front",
+        "three_quarter_rear",
+        "attack_frame",
+        "damage_frame",
+        "death_frame",
+        "character_select",
+        "lifecycle_stage"
+      ],
+      "identityBoundary": "Berserker Super Predator host; adult and cinematic Chestburster are life stages, not two species. Post-patch 2013 not v3.0 remaster.",
+      "evidenceCorrection": {
+        "old": "game_candidate_name_unverified",
+        "new": "playable_character_in_update_2013_04_23_confirmed_by_contemporary_press"
+      },
+      "sourceEvidenceStatus": "named_patch_confirmed_model_frames_missing",
+      "spriteStatus": "MISSING_REFERENCE_QA",
+      "gameplayIntegrated": false,
+      "licensingApproved": false,
+      "approvedFrames": [],
+      "isUniversalBiologicalCaste": false
+    }
+  ],
+  "equipmentTargets": [
+    {
+      "id": "v81-weapon-01",
+      "name": "Shuriken",
+      "gameCode": "EVOL13",
+      "edition": "AVP: Evolution 2013 iOS/Android 2013-04-23 content update, NOT original launch 2013-02 or 2015 remaster",
+      "sourceIds": [
+        "EVOL_PRESS",
+        "EVOL_PRESS_FR",
+        "EVOL_ARCHIVE"
+      ],
+      "parts": [
+        "held_weapon",
+        "fired_or_thrown_projectile",
+        "spin_or_flight_fx",
+        "impact_fx",
+        "reload_or_return_if_seen"
+      ],
+      "spriteStatus": "MISSING",
+      "framesVerified": [],
+      "rightsCleared": false
+    },
+    {
+      "id": "v81-weapon-02",
+      "name": "Plasma Railgun",
+      "gameCode": "EVOL13",
+      "edition": "AVP: Evolution 2013 iOS/Android 2013-04-23 content update, NOT original launch 2013-02 or 2015 remaster",
+      "sourceIds": [
+        "EVOL_PRESS",
+        "EVOL_PRESS_FR",
+        "EVOL_ARCHIVE"
+      ],
+      "parts": [
+        "gun_or_caster_body",
+        "charged_pose",
+        "plasma_projectile",
+        "impact_fx",
+        "target_fx_if_shown"
+      ],
+      "spriteStatus": "MISSING",
+      "framesVerified": [],
+      "rightsCleared": false
+    }
+  ],
+  "otherPlayableConfirmed": [
+    {
+      "name": "Chopper Predator",
+      "gameCode": "EVOL13",
+      "edition": "AVP: Evolution 2013 iOS/Android 2013-04-23 content update, NOT original launch 2013-02 or 2015 remaster",
+      "sourceIds": [
+        "EVOL_PRESS",
+        "EVOL_PRESS_FR",
+        "EVOL_ARCHIVE"
+      ],
+      "classification": "predator_playable_2013_patch",
+      "includedInXenoCasteCount": false
+    }
+  ],
+  "priorArchives": [
+    "data/research/aliens-survivor/2026-11-30/original-caste-variant-gap-v79.json",
+    "data/research/aliens-survivor/2026-11-30/original-caste-deep-dive-v80.json"
+  ],
+  "corrections": [
+    {
+      "id": "evolution_playable_update",
+      "from": "named_candidate_only",
+      "to": "historically_documented_playable_on_2013_04_23",
+      "sourceIds": [
+        "EVOL_PRESS",
+        "EVOL_PRESS_FR",
+        "EVOL_ARCHIVE"
+      ]
+    },
+    {
+      "id": "capcom_sprites_coverage",
+      "from": "all_six_equally_illustrated",
+      "to": "5_named_sprite_sheet_leads_1_Arachnoid_not_in_checked_index",
+      "sourceIds": [
+        "CAP_SHEETS",
+        "CAP_NECA"
+      ]
+    },
+    {
+      "id": "armageddon_item_names",
+      "from": "all_nine_primary_publisher_confirmed",
+      "to": "publisher_confirms_new_enemies_not_individual_community_names",
+      "sourceIds": [
+        "ARM_OFFICIAL",
+        "ARM_NAMES"
+      ]
+    }
+  ],
+  "quality": {
+    "organismWorkorders": 16,
+    "armageddon": 9,
+    "capcom": 6,
+    "evolutionPostPatch": 1,
+    "evolutionWeapons": 2,
+    "sourceLeads": 21,
+    "uploaderChapterLeads": 14,
+    "capcomNamedSpriteSheetPages": 5,
+    "capcomArachnoidNamedSheetFound": false,
+    "armageddonFullLongplays": 2,
+    "gameplayFramesInspected": 0,
+    "approvedSpriteViews": 0,
+    "finalSprites": 0,
+    "reuseRights": 0,
+    "note": "No in-game 3D turnaround reviewed; uploader chapters not item timecodes. Third-party sprite sheets and NECA sculpts are research only, not assets for redistribution."
+  },
+  "policies": {
+    "reproductionRequiresRightsReview": true,
+    "doNotMergeToyGameFilm": true,
+    "doNotInventCasteForPalette": true,
+    "evolutionPatch2013SeparateFromRemaster2015": true
+  }
+}
