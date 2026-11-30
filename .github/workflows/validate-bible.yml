@@ -314,6 +314,14 @@ jobs:
           path: |
             /tmp/alien-visual-v92-summary.json
             /tmp/alien-visual-v92-quarantine.csv
+      - name: Validate v0.93 missing source URLs with publisher and creator evidence
+        run: |
+          python3 scripts/validate_cut_sources_v93.py
+      - name: Archive cut concept source links as review workorder artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: alien-cut-concept-source-locators-v93
+          path: data/franchise/references/cut-concepts-source-locator-v93.json
       - name: Setup Node for isolated simulation spike
         uses: actions/setup-node@v4
         with:
