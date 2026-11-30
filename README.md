@@ -151,3 +151,7 @@ Tous les éléments de contenu de la bible sont **PLANIFIÉS**, sauf preuve expl
 ## v0.73 — AVP Classic 2000, démo AVP2 et ports Alien 3 vérifiés documentairement
 
 [Chapitre 103](docs/bible/103_CLASSIC_GAMES_ASSET_QA.md) et [registre par plateforme](data/franchise/references/game-classic-platforms-v73.json) : **130 fiches de recherche** réparties sur 12 jeux/modes/ports, 45 pages sources, 49 entrées disposant de sources d'assets nommés ou d'un manuel. Quatre pages du manuel Classic 2000 consultées en capture PDF ; distinction démo/jeu final AVP2 (16 classes retail), armes Skeeter et variantes Sega/Nintendo d'Alien 3. Exports d'ordres de travail JSON/CSV. Aucun sprite 1:1 définitif ni droit acquis.
+
+## v0.74 — Réparer les mauvaises références de jeux
+
+[Chapitre 104](docs/bible/104_GAMES_SOURCE_ATTRIBUTION_QA.md), [registre v0.74](data/franchise/references/game-frame-evidence-v74.json) : **87 fiches v0.68 corrigées dans huit familles**, 79 dossiers d'audit ciblés et 29 sources documentaires, cinq vignettes examinées seulement en petit format. La vraie fiche Alien Trilogy MobyGames **1267** remplace l'ID incorrect 1960. Variantes Konami Japon/international, versions allemandes de Trilogy, jeux UK et US d'Aliens 1986 distincts. Tests automatisés et exports de tâches JSON/CSV ; aucun sprite 1:1 homologué ni droit acquis.

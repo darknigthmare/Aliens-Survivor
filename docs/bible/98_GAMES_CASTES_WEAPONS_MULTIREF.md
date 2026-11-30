@@ -42,3 +42,8 @@ Date : 29 novembre 2026. [Registre par version et plateforme](../../data/franchi
 
 ## Restant après cette passe
 Les **228 fiches** sont des cibles de recherche (leur dénomination n'est pas une identification visuelle finalisée) ; pour chacune, rechercher captures par angle, différence de build/platforme, variantes cut/concept, comparaison asset ↔ screenshot, droits, puis sprites atomiques. La file CSV/JSON est produite par [script](../../scripts/export_game_reference_queue.py) dans la CI. Les 367 dossiers hérités auparavant non validés restent distincts. Aucun gameplay modifié sur cette passe documentaire.
+
+
+## Rectificatif après audit v0.74
+
+Les 30 liens sources de la première passe sont devenus **43 URLs** après réparation. L'audit a identifié **87 fiches de huit jeux** contenant une référence d'un autre titre (notamment Konami/Capcom, AVP99/AVP2, Dark Descent/Fireteam et Alien Trilogy/AVP Classic). Les sources ont été corrigées sans modifier les IDs des fiches ; cela ne certifie aucune vue. Voir [chapitre 104](104_GAMES_SOURCE_ATTRIBUTION_QA.md).
