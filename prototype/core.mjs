@@ -131,12 +131,13 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
   const s={grid,p,seed:seed>>>0,rng:(seed>>>0)||1,tick:0,nextId:1,enemies:[],bullets:[],drops:[],acid:[],state:"run",paused:false,offers:[],kills:0,bossSpawned:false,bossDefeated:false,exit:center(57,20),nextSpawn:60,events:[],shot:0,sentries:[],deployReady:0,chests:[],evolved:false,terminal:{...center(31,10),activated:false},doors:Object.fromEntries(DOOR_DEFS.map(d=>[d.id,true])),weaponId,specialization:0,enemyShots:[],effects:[],supportWeapons:[],extraPassives:{},zones:[],mines:[],strikes:[],radarUntil:0,radarRange:0,eliteMilestones:[],missionId,cacheTerminals:CACHE_DEFS.map(c=>({...c,claimed:false})),alarmUntil:0};
   rebuildNav(s);return s;
 }
-const stats={warrior:{hp:34,r:10,speed:70,damage:8,xp:3},hugger:{hp:10,r:6,speed:118,damage:4,xp:2},egg:{hp:18,r:12,speed:0,damage:0,xp:2},spitter:{hp:28,r:10,speed:55,damage:5,xp:4},security_synth:{hp:50,r:11,speed:45,damage:7,xp:5},ori_hatchling_cluster:{hp:9,r:5,speed:105,damage:3,xp:1},ori_pressure_hunter:{hp:45,r:11,speed:65,damage:12,xp:5},ori_hive_sentinel:{hp:80,r:14,speed:42,damage:10,xp:8},elite:{hp:220,r:17,speed:55,damage:16,xp:15}};
+const stats={warrior:{hp:34,r:10,speed:70,damage:8,xp:3},hugger:{hp:10,r:6,speed:118,damage:4,xp:2},egg:{hp:18,r:12,speed:0,damage:0,xp:2},spitter:{hp:28,r:10,speed:55,damage:5,xp:4},security_synth:{hp:50,r:11,speed:45,damage:7,xp:5},ori_hatchling_cluster:{hp:9,r:5,speed:105,damage:3,xp:1},ori_pressure_hunter:{hp:45,r:11,speed:65,damage:12,xp:5},ori_hive_sentinel:{hp:80,r:14,speed:42,damage:10,xp:8},ori_resin_worker:{hp:38,r:10,speed:46,damage:5,xp:4},ori_acid_ambusher:{hp:32,r:10,speed:48,damage:6,xp:4},elite:{hp:220,r:17,speed:55,damage:16,xp:15}};
 export function addEnemy(s,type,x,y){
   if(!Object.hasOwn(stats,type)||!fits(s.grid,x,y,stats[type].r)||s.enemies.length>=ENEMY_CAP)return null;
-  const e={...stats[type],id:s.nextId++,type,x,y,nextHit:0,hatch:0,...(["spitter","security_synth"].includes(type)?{windup:0,spitReady:0,aimAngle:0}:{}),
+  const e={...stats[type],id:s.nextId++,type,x,y,nextHit:0,hatch:0,...(["spitter","security_synth","ori_acid_ambusher"].includes(type)?{windup:0,spitReady:0,aimAngle:0}:{}),
     ...(type==="ori_pressure_hunter"?{chargeWindup:0,chargeTicks:0,chargeAngle:0,chargeReady:0,staggerUntil:0}:{}),
-    ...(type==="ori_hatchling_cluster"?{groupId:0}:{})};
+    ...(type==="ori_hatchling_cluster"?{groupId:0}:{}),
+    ...(type==="ori_resin_worker"?{resinWindup:0,resinReady:0}:{})};
   if(type==="ori_hatchling_cluster")e.groupId=e.id;
   s.enemies.push(e);return e;
 }
@@ -236,6 +237,16 @@ function kill(s,e){
   if(e.type!=="egg"&&e.type!=="hugger"&&e.type!=="security_synth")s.acid.push({x:e.x,y:e.y,r:e.type==="elite"?35:23,until:s.tick+240});
   if(e.type==="elite"){if(e.finalElite!==false)s.bossDefeated=true;s.chests.push({x:e.x,y:e.y});event(s,e.finalElite===false?"Élite intermédiaire neutralisé. Coffre disponible.":"Élite final neutralisé. Coffre disponible.");}
 }
+// The acid-gland reaction is triggered by DAMAGE DURING WINDUP, never by mere proximity.
+function hurtEnemy(s,e,amount){
+  if(e.dead||amount<=0)return;
+  if(e.type==="ori_acid_ambusher"&&e.windup>0){
+    e.windup=0;e.spitReady=s.tick+120;
+    if(s.acid.length<12000)s.acid.push({x:e.x,y:e.y,r:30,until:s.tick+150});
+    event(s,"Glande acide perforée.");
+  }
+  e.hp-=amount;if(e.hp<=0)kill(s,e);
+}
 function damage(s,amount){if(s.p.invuln>0)return;s.p.hp=Math.max(0,s.p.hp-amount);s.p.invuln=36;if(!s.p.hp){s.state="dead";event(s,"Signal perdu.");}}
 function fireWeapon(s,id,state,evolved,manualReload=false){
   const p=s.p,w=WEAPON_DEFS[id],rank=passiveRank(s,w.passive);
@@ -270,7 +281,7 @@ function fireWeapon(s,id,state,evolved,manualReload=false){
     }else if(id==="weapon_m240"){
       const half=evolved?.75:.45;
       s.effects.push({x:p.x,y:p.y,angle:a,range,half,until:s.tick+12});
-      for(const e of s.enemies){const delta=Math.atan2(Math.sin(Math.atan2(e.y-p.y,e.x-p.x)-a),Math.cos(Math.atan2(e.y-p.y,e.x-p.x)-a));if(!e.dead&&dist(p,e)<=range&&Math.abs(delta)<=half&&clearLine(s.grid,p,e)){e.hp-=power;if(e.hp<=0)kill(s,e);}}
+      for(const e of s.enemies){const delta=Math.atan2(Math.sin(Math.atan2(e.y-p.y,e.x-p.x)-a),Math.cos(Math.atan2(e.y-p.y,e.x-p.x)-a));if(!e.dead&&dist(p,e)<=range&&Math.abs(delta)<=half&&clearLine(s.grid,p,e)){hurtEnemy(s,e,power);}}
     }else if(id==="weapon_grenades"){
       const d=dist(p,target),speed=240;
       s.bullets.push({x:p.x,y:p.y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,damage:power,life:Math.max(1,Math.ceil(d/(speed/TICK))),kind:"grenade",blast:42+rank*3+(evolved?20:0)});
@@ -286,11 +297,12 @@ function fireWeapon(s,id,state,evolved,manualReload=false){
 }
 function explode(s,b){
   s.effects.push({x:b.x,y:b.y,angle:0,range:b.blast,half:Math.PI,until:s.tick+12});
-  for(const e of s.enemies)if(!e.dead&&dist(b,e)<=b.blast+e.r&&clearLine(s.grid,b,e)){e.hp-=b.damage;if(e.hp<=0)kill(s,e);}
+  for(const e of s.enemies)if(!e.dead&&dist(b,e)<=b.blast+e.r&&clearLine(s.grid,b,e)){hurtEnemy(s,e,b.damage);}
 }
 export function step(s,input={}){
   if(s.state!=="run"||s.paused)return;
   const p=s.p;s.tick++;if(input.deploy)deploy(s);p.invuln=Math.max(0,p.invuln-1);p.slow=Math.max(0,p.slow-1);
+  if(s.zones.some(z=>z.kind==="resin"&&z.until>s.tick&&dist(z,p)<z.r+p.r&&clearLine(s.grid,z,p)))p.slow=Math.max(p.slow,25);
   let dx=Number(input.x)||0,dy=Number(input.y)||0;let mag=Math.hypot(dx,dy);
   if(mag>0){const speed=(p.slow?105:180)/TICK;move(s.grid,p,dx/Math.max(1,mag)*speed,dy/Math.max(1,mag)*speed);}
   if(s.navOrigin!==cell(p.x,p.y)||s.tick%60===1)rebuildNav(s);
@@ -302,6 +314,8 @@ export function step(s,input={}){
     const hasEgg=s.enemies.some(e=>e.type==="egg"&&!e.dead);
     const type=alarm&&roll<.18?"ori_pressure_hunter":alarm&&roll<.45?"hugger":
       seconds>80&&hasEgg&&roll<.08?"ori_hive_sentinel":
+      seconds>110&&roll<.13?"ori_acid_ambusher":
+      seconds>50&&hasEgg&&roll<.15?"ori_resin_worker":
       seconds>110&&roll<.09?"security_synth":
       seconds>90&&roll<.20?"spitter":
       seconds>65&&roll<.28?"ori_hatchling_cluster":
@@ -319,13 +333,13 @@ export function step(s,input={}){
   for(const b of s.bullets){if(b.life<=0)continue;const px=b.x,py=b.y;b.x+=b.vx/TICK;b.y+=b.vy/TICK;b.life--;
     if(b.kind==="grenade"){if(!floor(s.grid,b.x,b.y)){b.x=px;b.y=py;b.life=0;}if(s.enemies.some(e=>!e.dead&&dist(b,e)<e.r+3))b.life=0;if(b.life<=0)explode(s,b);continue;}
     if(!floor(s.grid,b.x,b.y)){b.life=0;continue;}
-    for(const e of s.enemies)if(!e.dead&&dist(b,e)<e.r+3&&!(b.hitIds||[]).includes(e.id)){e.hp-=b.damage;if(e.hp<=0)kill(s,e);if(b.pierce>0){b.pierce--;b.hitIds.push(e.id);}else b.life=0;break;}
+    for(const e of s.enemies)if(!e.dead&&dist(b,e)<e.r+3&&!(b.hitIds||[]).includes(e.id)){hurtEnemy(s,e,b.damage);if(b.pierce>0){b.pierce--;b.hitIds.push(e.id);}else b.life=0;break;}
   }
   s.bullets=s.bullets.filter(b=>b.life>0);
   s.mines=s.mines.filter(m=>{if(s.tick>=m.until)return false;if(s.tick>=m.armAt&&s.enemies.some(e=>!e.dead&&dist(m,e)<35+e.r&&clearLine(s.grid,m,e))){if(floor(s.grid,m.x,m.y))explode(s,m);return false;}return true;});
   s.strikes=s.strikes.filter(m=>{if(s.tick<m.at)return true;if(floor(s.grid,m.x,m.y))explode(s,m);return false;});
   s.zones=s.zones.filter(z=>z.until>s.tick);
-  for(const z of s.zones)if(s.tick>=z.nextTick){z.nextTick=s.tick+30;for(const e of s.enemies)if(!e.dead&&dist(z,e)<=z.r+e.r&&clearLine(s.grid,z,e)){e.hp-=z.damage;if(e.hp<=0)kill(s,e);}}
+  for(const z of s.zones)if(s.tick>=z.nextTick){z.nextTick=s.tick+30;for(const e of s.enemies)if(!e.dead&&dist(z,e)<=z.r+e.r&&clearLine(s.grid,z,e)){hurtEnemy(s,e,z.damage);}}
   for(const e of [...s.enemies]){
     if(e.dead)continue;
     const d=dist(e,p);
@@ -350,11 +364,44 @@ export function step(s,input={}){
         continue;
       }
     }
+    if(e.type==="ori_resin_worker"){
+      if(e.resinWindup>0){
+        if(--e.resinWindup===0){
+          if(s.zones.length<300)s.zones.push({x:e.x,y:e.y,r:43,damage:0,until:s.tick+360,nextTick:s.tick+30,kind:"resin"});
+          e.resinReady=s.tick+240;
+        }
+        continue;
+      }
+      if(d<190&&s.tick>=e.resinReady&&clearLine(s.grid,e,p)){e.resinWindup=35;continue;}
+    }
+    if(e.type==="ori_acid_ambusher"){
+      if(e.windup>0){
+        if(--e.windup===0&&clearLine(s.grid,e,p)&&s.enemyShots.length<1500){
+          const speed=185;
+          s.enemyShots.push({x:e.x,y:e.y,vx:Math.cos(e.aimAngle)*speed,vy:Math.sin(e.aimAngle)*speed,life:110,damage:7,kind:"gland_acid"});
+          e.spitReady=s.tick+170;
+        }
+        continue;
+      }
+      if(d>75&&d<290&&s.tick>=e.spitReady&&clearLine(s.grid,e,p)){
+        e.windup=42;e.aimAngle=Math.atan2(p.y-e.y,p.x-e.x);continue;
+      }
+    }
     if(e.type==="spitter"||e.type==="security_synth"){
       if(e.windup>0){e.windup--;if(e.windup===0&&clearLine(s.grid,e,p)){const kinetic=e.type==="security_synth",speed=kinetic?270:210;s.enemyShots.push({x:e.x,y:e.y,vx:Math.cos(e.aimAngle)*speed,vy:Math.sin(e.aimAngle)*speed,life:100,damage:kinetic?7:9,...(kinetic?{kind:"kinetic"}:{})});e.spitReady=s.tick+150;}continue;}
       if(d<300&&d>65&&clearLine(s.grid,e,p)){if(s.tick>=e.spitReady){e.windup=36;e.aimAngle=Math.atan2(p.y-e.y,p.x-e.x);}continue;}
     }
     let dest=p;
+    // Pack individuals try different approach lanes; each remains an independent hitbox.
+    if(e.type==="ori_hatchling_cluster"&&d>55&&d<200){
+      const siblings=s.enemies.filter(x=>x.type===e.type&&!x.dead&&x.groupId===e.groupId);
+      if(siblings.length>=2){
+        const flankSide=Math.max(-1,Math.min(1,e.id-e.groupId-1));
+        const dx=p.x-e.x,dy=p.y-e.y,len=Math.max(1,Math.hypot(dx,dy));
+        const sideDest={x:p.x-dy/len*flankSide*36,y:p.y+dx/len*flankSide*36};
+        if(pathClear(s.grid,e,sideDest,e.r))dest=sideDest;
+      }
+    }
     // This original sentinel protects a live egg while the Marine remains outside its defensive range.
     if(e.type==="ori_hive_sentinel"){
       const eggs=s.enemies.filter(x=>x.type==="egg"&&!x.dead);
