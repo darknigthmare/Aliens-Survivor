@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PINS = {
     "data/franchise/references/all-media-corpus-audit-v90.json": "103076c49886ae213febc4cbf077de24741f2d85",
-    "data/franchise/references/all-media-specific-gaps-v90.json": "801bd90b588f05731e4a7e81c3b39a9858224f76",
+    "data/franchise/references/all-media-specific-gaps-v90.json": "cf13c8ac1f01ea5f6c2d861c113608c3537da975",
 }
 
 def read(name):
@@ -39,6 +39,10 @@ def validate():
     assert len(gaps["targets"]) == gaps["counts"]["newDetailedTargetLeads"] == 59
     assert len(gaps["sourceIndex"]) == gaps["counts"]["sourceLeads"] == 25
     assert len({x["id"] for x in gaps["targets"]}) == 59
+    assert len(gaps["reviewCorrections"]) == 4
+    assert all(not x["canonicalFilmCasteCreated"] for x in gaps["reviewCorrections"])
+    assert all(x["editionReleaseConfidence"] == "DISPUTED_SECONDARY_SOURCES"
+               for x in gaps["targets"] if x["mediaGroup"] == "TIGER94")
     for src in gaps["sourceIndex"].values():
         assert src["url"].startswith("https://")
         assert src["verifiedFrameCount"] == 0 and not src["artReusePermission"]
