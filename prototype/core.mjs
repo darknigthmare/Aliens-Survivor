@@ -288,7 +288,7 @@ function fireWeapon(s,id,state,evolved,manualReload=false){
   let target=null,score=Infinity;
   if(!state.reload&&!state.cooldown&&state.ammo)for(const e of s.enemies){
     const d=dist(p,e),priority=d-(e.type==="hugger"&&d<110?65:0);
-    if(!e.dead&&(id!=="weapon_em_pulse"||e.type==="security_synth")&&d<range&&priority<score&&clearLine(s.grid,p,e)){target=e;score=priority;}
+    if(!e.dead&&!isEnemyConcealed(s,e,p)&&(id!=="weapon_em_pulse"||e.type==="security_synth")&&d<range&&priority<score&&clearLine(s.grid,p,e)){target=e;score=priority;}
   }
   if(target&&id==="weapon_sentry"&&(s.sentries.length>=2||!fits(s.grid,p.x,p.y,12)))target=null;
   if(target&&id==="weapon_mines"&&(s.mines.length>=12||!fits(s.grid,p.x,p.y,8)))target=null;
@@ -345,6 +345,10 @@ export function step(s,input={}){
       seconds>80&&hasEgg&&roll<.08?"ori_hive_sentinel":
       seconds>110&&roll<.13?"ori_acid_ambusher":
       seconds>50&&hasEgg&&roll<.15?"ori_resin_worker":
+      seconds>135&&hasEgg&&roll<.19?"ori_chamber_guardian":
+      seconds>140&&roll<.23?"ori_slag_bulwark":
+      seconds>105&&roll<.25?"ori_coolant_stalker":
+      seconds>65&&roll<.28?"ori_brine_runner":
       seconds>110&&roll<.09?"security_synth":
       seconds>90&&roll<.20?"spitter":
       seconds>65&&roll<.28?"ori_hatchling_cluster":
@@ -355,10 +359,13 @@ export function step(s,input={}){
   }
   if(seconds>=300&&!s.bossSpawned&&spawn(s,"elite",{finalElite:true})){s.bossSpawned=true;event(s,"ALERTE : élite final détecté.");}
   else if(seconds<300){const due=ELITE_TIMES.find(t=>seconds>=t&&!s.eliteMilestones.includes(t));if(due!==undefined&&spawn(s,"elite",{finalElite:false,hp:100+due/3})){s.eliteMilestones.push(due);event(s,"ALERTE : élite intermédiaire détecté.");}}
+  // Armored adults turn deliberately rather than instantly tracking every bullet.
+  for(const e of s.enemies)if(e.type==="ori_slag_bulwark"&&!e.debrisWindup&&s.tick%15===0)
+    e.facingAngle=Math.atan2(p.y-e.y,p.x-e.x);
   fireWeapon(s,s.weaponId,p,s.evolved,!!input.reload);
   for(const item of s.supportWeapons)fireWeapon(s,item.weaponId,item,item.evolved);
   s.sentries=s.sentries.filter(t=>t.ammo>0&&t.expires>s.tick);
-  for(const t of s.sentries){if(s.tick<t.nextShot)continue;let target=null,range=t.range??300;for(const e of s.enemies){const d=dist(t,e);if(!e.dead&&d<range&&clearLine(s.grid,t,e)){target=e;range=d;}}if(target){const a=Math.atan2(target.y-t.y,target.x-t.x);s.bullets.push({x:t.x,y:t.y,vx:Math.cos(a)*480,vy:Math.sin(a)*480,damage:t.damage??7,life:Math.ceil((t.range??300)/8)});t.ammo--;t.nextShot=s.tick+(t.interval??18);}}
+  for(const t of s.sentries){if(s.tick<t.nextShot)continue;let target=null,range=t.range??300;for(const e of s.enemies){const d=dist(t,e);if(!e.dead&&!isEnemyConcealed(s,e,t)&&d<range&&clearLine(s.grid,t,e)){target=e;range=d;}}if(target){const a=Math.atan2(target.y-t.y,target.x-t.x);s.bullets.push({x:t.x,y:t.y,vx:Math.cos(a)*480,vy:Math.sin(a)*480,damage:t.damage??7,life:Math.ceil((t.range??300)/8)});t.ammo--;t.nextShot=s.tick+(t.interval??18);}}
   for(const b of s.bullets){if(b.life<=0)continue;const px=b.x,py=b.y;b.x+=b.vx/TICK;b.y+=b.vy/TICK;b.life--;
     if(b.kind==="grenade"){if(!floor(s.grid,b.x,b.y)){b.x=px;b.y=py;b.life=0;}if(s.enemies.some(e=>!e.dead&&dist(b,e)<e.r+3))b.life=0;if(b.life<=0)explode(s,b);continue;}
     if(!floor(s.grid,b.x,b.y)){b.life=0;continue;}
@@ -393,6 +400,51 @@ export function step(s,input={}){
         continue;
       }
     }
+    if(e.type==="ori_slag_bulwark"){
+      if(e.debrisWindup>0){
+        if(--e.debrisWindup===0){
+          if(s.enemyShots.length<1500){
+            const speed=190;
+            s.enemyShots.push({x:e.x,y:e.y,vx:Math.cos(e.debrisAngle)*speed,vy:Math.sin(e.debrisAngle)*speed,life:80,damage:10,kind:"scrap"});
+          }
+          e.debrisReady=s.tick+180;
+        }
+        continue;
+      }
+      if(d>88&&d<250&&s.tick>=e.debrisReady&&clearLine(s.grid,e,p)){
+        e.debrisAngle=Math.atan2(p.y-e.y,p.x-e.x);e.debrisWindup=42;continue;
+      }
+    }
+    if(e.type==="ori_coolant_stalker"){
+      if(e.ambushTicks>0){
+        const ox=e.x,oy=e.y,amount=170/TICK;
+        e.ambushTicks--;move(s.grid,e,Math.cos(e.ambushAngle)*amount,Math.sin(e.ambushAngle)*amount);
+        if(Math.hypot(e.x-ox,e.y-oy)<amount*.3)e.ambushTicks=0;
+        if(dist(e,p)<e.r+p.r+3&&s.tick>=e.nextHit&&clearLine(s.grid,e,p)){
+          damage(s,Math.max(1,e.damage-p.armor));e.nextHit=s.tick+50;e.ambushTicks=0;
+        }
+        continue;
+      }
+      if(e.ambushWindup>0){if(--e.ambushWindup===0)e.ambushTicks=18;continue;}
+      if(inCoolantBank(e.x,e.y)&&d>60&&d<215&&s.tick>=e.ambushReady&&clearLine(s.grid,e,p)){
+        e.ambushAngle=Math.atan2(p.y-e.y,p.x-e.x);e.ambushWindup=24;e.ambushReady=s.tick+180;continue;
+      }
+    }
+    if(e.type==="ori_chamber_guardian"){
+      if(e.tailWindup>0){
+        if(--e.tailWindup===0){
+          const toward=Math.atan2(p.y-e.y,p.x-e.x);
+          const delta=Math.atan2(Math.sin(toward-e.tailAngle),Math.cos(toward-e.tailAngle));
+          if(d<80&&Math.abs(delta)<1.25&&clearLine(s.grid,e,p))
+            damage(s,Math.max(1,e.damage-p.armor));
+          if(s.effects.length<300)s.effects.push({x:e.x,y:e.y,angle:e.tailAngle,range:75,half:1.25,until:s.tick+12,kind:"tail_sweep"});
+        }
+        continue;
+      }
+      if(s.enemies.some(x=>x.type==="egg"&&!x.dead)&&d<78&&s.tick>=e.tailReady&&clearLine(s.grid,e,p)){
+        e.tailAngle=Math.atan2(p.y-e.y,p.x-e.x);e.tailWindup=26;e.tailReady=s.tick+165;continue;
+      }
+    }
     if(e.type==="ori_resin_worker"){
       if(e.resinWindup>0){
         if(--e.resinWindup===0){
@@ -421,6 +473,30 @@ export function step(s,input={}){
       if(d<300&&d>65&&clearLine(s.grid,e,p)){if(s.tick>=e.spitReady){e.windup=36;e.aimAngle=Math.atan2(p.y-e.y,p.x-e.x);}continue;}
     }
     let dest=p;
+    // Industrial ecology: wet pads favor brine locomotion, dry decks slow it.
+    if(e.type==="ori_brine_runner"&&inFloodZone(e.x,e.y)&&d>45&&d<195){
+      const vx=p.x-e.x,vy=p.y-e.y,len=Math.max(1,Math.hypot(vx,vy));
+      const side=e.id%2===0?37:-37;
+      const flanked={x:p.x-vy/len*side,y:p.y+vx/len*side};
+      if(pathClear(s.grid,e,flanked,e.r))dest=flanked;
+    }
+    // Vapor is an environmental line-of-sight obstacle for automatic targeting,
+    // never a permanent biological invisibility ability.
+    if(e.type==="ori_coolant_stalker"&&d>205&&!inCoolantBank(e.x,e.y)){
+      const banks=COOLANT_BANKS.map(centerArea).filter(z=>pathClear(s.grid,e,z,e.r));
+      banks.sort((a,b)=>dist(e,a)-dist(e,b));
+      if(banks.length)dest=banks[0];
+    }
+    // Guardian occupies the gap between a living egg and the approaching player.
+    if(e.type==="ori_chamber_guardian"){
+      const eggs=s.enemies.filter(x=>x.type==="egg"&&!x.dead);
+      eggs.sort((a,b)=>dist(e,a)-dist(e,b));
+      if(eggs.length&&dist(p,eggs[0])>90){
+        const egg=eggs[0],vx=p.x-egg.x,vy=p.y-egg.y,len=Math.max(1,Math.hypot(vx,vy));
+        const intercept={x:egg.x+vx/len*42,y:egg.y+vy/len*42};
+        if(pathClear(s.grid,e,intercept,e.r))dest=intercept;
+      }
+    }
     // Pack individuals try different approach lanes; each remains an independent hitbox.
     if(e.type==="ori_hatchling_cluster"&&d>55&&d<200){
       const siblings=s.enemies.filter(x=>x.type===e.type&&!x.dead&&x.groupId===e.groupId);
@@ -452,13 +528,14 @@ export function step(s,input={}){
       if(dest===e&&nav[i]>=0&&dist(e,here)>2&&pathClear(s.grid,e,here,e.r))dest=here;
     }
     const l=dist(e,dest);
-    if(l>2){const amount=Math.min(l,e.speed/TICK);move(s.grid,e,(dest.x-e.x)/l*amount,(dest.y-e.y)/l*amount);}
+    if(l>2){const rawSpeed=e.type==="ori_brine_runner"?(inFloodZone(e.x,e.y)?138:54):e.speed;
+      const amount=Math.min(l,rawSpeed/TICK);move(s.grid,e,(dest.x-e.x)/l*amount,(dest.y-e.y)/l*amount);}
     if(dist(e,p)<e.r+p.r+3&&s.tick>=e.nextHit&&clearLine(s.grid,e,p)){
       damage(s,Math.max(1,e.damage-p.armor));e.nextHit=s.tick+50;if(e.type==="hugger")p.slow=60;
     }
   }
   s.enemies=s.enemies.filter(e=>!e.dead);
-  for(const b of s.enemyShots){b.x+=b.vx/TICK;b.y+=b.vy/TICK;b.life--;if(!floor(s.grid,b.x,b.y)){b.life=0;continue;}if(dist(p,b)<p.r+5){damage(s,b.damage);b.life=0;}if(b.life===0&&b.kind!=="kinetic")s.acid.push({x:b.x,y:b.y,r:16,until:s.tick+120});}
+  for(const b of s.enemyShots){b.x+=b.vx/TICK;b.y+=b.vy/TICK;b.life--;if(!floor(s.grid,b.x,b.y)){b.life=0;continue;}if(dist(p,b)<p.r+5){damage(s,b.damage);b.life=0;}if(b.life===0&&(!b.kind||b.kind==="gland_acid")&&s.acid.length<12000)s.acid.push({x:b.x,y:b.y,r:16,until:s.tick+120});}
   s.enemyShots=s.enemyShots.filter(b=>b.life>0);
   s.effects=s.effects.filter(e=>e.until>s.tick);
   s.acid=s.acid.filter(a=>a.until>s.tick);
