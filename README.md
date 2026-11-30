@@ -1,6 +1,6 @@
 # ALIENS: SURVIVOR
 
-**BIBLE DE JEU — documentation v0.79 (30 novembre 2026), prototype technique v0.65**
+**BIBLE DE JEU — documentation v0.80 (30 novembre 2026), prototype technique v0.65**
 
 Fan-project non officiel : un **survivor-like de survie horrifique dans l'univers Alien**, avec la boucle de progression et les hordes de Vampire Survivors, mais une direction artistique 2D cinématographique fidèle aux références, et une identité de gameplay propre (détecteur de mouvements, acide, munitions, escouade, extraction et reines).
 
@@ -180,3 +180,7 @@ L’[addendum gameplay v0.78](data/franchise/references/gameplay-remainders-v78.
 ## v0.79 — Castes et variantes originales mal individualisées
 
 [Chapitre 109](docs/bible/109_ORIGINAL_CASTES_AND_VARIANTS.md) et [copie publique de l'audit Alien_base](data/franchise/references/original-caste-variant-gap-v79.json) : **37 dossiers de formes originales à leurs médias** (Armageddon, Capcom, Konami, Extinction, Evolution, Infestation, SNES et Kenner) et **20 rôles de gameplay originaux KESTREL-9** qui ne doivent pas être considérés comme 20 espèces nouvelles. La version publique est épinglée au blob Git d’`alien_base`, PR #34 fusionnée, et contrôlée par `scripts/validate_original_castes_v79.py`. Identités/versions/figurines séparées, aucun sprite final 1:1 ni droit accordé.
+
+## v0.80 — Morphologies KESTREL et variantes de jeux/régions
+
+[Chapitre 110](docs/bible/110_ORIGINAL_MORPHS_MEDIA_QA.md) et [registre synchronisé depuis Alien_base](data/franchise/references/original-caste-deep-dive-v80.json) : **18 dossiers** d'authentification d'assets/variantes (Konami JP, Berserker-Alien Evolution, Kenner Hive Warrior/Arachnid, Capcom, Armageddon, Infestation) et **six morphologies originales KESTREL-9 documentées**. Les [six tâches d'ennemis déjà présentes](data/art-backlog.v1.json) ont été enrichies **sans doublons** (vues, anatomie, animations, parties mobiles, contre-jeu). [Prompts de production détaillés](docs/art/KESTREL_MORPHOLOGY_PROMPTS_V80.md). Le nouveau contrôle `python3 scripts/validate_original_castes_v80.py` vérifie les 125 tâches et l'empreinte d'Alien_base. **0 image générée, 0 sprite final 1:1 homologué, 0 espèce canonique nouvelle, prototype inchangé v0.65**.

@@ -221,6 +221,9 @@ jobs:
       - name: Validate v0.79 original caste and variant snapshot
         run: |
           python3 scripts/validate_original_castes_v79.py
+      - name: Validate v0.80 original morphology and media-specific asset source
+        run: |
+          python3 scripts/validate_original_castes_v80.py
       - name: Setup Node for isolated simulation spike
         uses: actions/setup-node@v4
         with:
