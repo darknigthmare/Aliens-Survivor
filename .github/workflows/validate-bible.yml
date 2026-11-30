@@ -399,6 +399,13 @@ jobs:
             /tmp/alien-p2-source-v99-summary.json
             /tmp/alien-p2-source-v99-crosswalk.csv
             data/franchise/references/fandom-p2-source-differential-v99.json
+      - name: Validate v1.00 11 P2 original-media identifications
+        run: python3 scripts/validate_fandom_p2_v100.py
+      - name: Archive v1.00 media identity supplement
+        uses: actions/upload-artifact@v4
+        with:
+          name: aliens-fandom-v100-sources
+          path: data/franchise/references/fandom-p2-source-identity-v100.json
       - name: Setup Node for isolated simulation spike
         uses: actions/setup-node@v4
         with:
