@@ -216,3 +216,7 @@ La [bible 111](docs/bible/111_GAME_ORIGINAL_VISUAL_QA.md) et [l'audit Alien_base
 ## v1.02 — Attribution des 26 dernières œuvres ou gammes P2
 
 [Chapitre 134](docs/bible/134_FANDOM_P2_EDITION_SOURCES_V102.md) : les **26 dernières fiches P2 jusque-là sans lien de sujet** sont rattachées à leur origine (romans *Phalanx*/*Hunter's Planet*, BD *Duel*, RPG UD-4B/UD-4S/Snova Trakhnu, jeu Atari Jaguar, gammes Mattel/Hiya/Galoob/Diamond Select). [Registre v102](data/franchise/references/fandom-p2-edition-source-closure-v102.json) miroir identique au dépôt central ; test `scripts/validate_fandom_p2_v102.py`. **26/26 demandent encore la validation des vues, des pages exactes/SKU et des droits**. Aucun sprite ou caste homologué.
+
+## v1.03 — Consolidation des 214 pistes Fandom
+
+[Chapitre 135](docs/bible/135_FANDOM_ALL_214_ROLLUP_V103.md) : **11 P0, 26 P1, 128 P2, 49 P3 sans nouvelle entité justifiée**. [Registre v103 de provenance](data/franchise/references/fandom-214-evidence-rollup-v103.json) copie exacte `alien_base`, **1 284 tâches QA historiques préservées**, 0 sprite/caste/gameplay approuvé. `scripts/validate_fandom_rollup_v103.py`, export des **214 dossiers** avec `scripts/export_fandom_rollup_v103.py --csv` ; aucun code du prototype, aucun PNG ni droit n'est ajouté par cette passe.
