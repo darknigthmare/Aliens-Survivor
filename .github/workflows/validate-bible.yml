@@ -215,6 +215,9 @@ jobs:
             /tmp/gameplay-gap-v77-summary.json
             /tmp/gameplay-gap-v77.json
             /tmp/gameplay-gap-v77.csv
+      - name: Validate Alien_base reference federation v0.78
+        run: |
+          python3 scripts/validate_alien_base_federation_v78.py
       - name: Setup Node for isolated simulation spike
         uses: actions/setup-node@v4
         with:

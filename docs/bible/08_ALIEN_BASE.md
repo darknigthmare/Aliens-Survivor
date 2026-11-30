@@ -46,3 +46,7 @@ Priorité : scène/source primaire de l'œuvre concernée > source secondaire ex
 
 Aucune copie de captures, extraits sonores, personnages commerciaux ni textures protégées depuis les autres dépôts sans droits appropriés. Les méta-données d'identité restent séparées de la propriété intellectuelle des représentations graphiques.
 
+
+## Mise à niveau v0.78 : fédération des références
+
+Le dépôt `alien_base` est désormais la référence des recherches films/jeux/figurines/concepts. **175 fichiers** de références de ce dépôt ont été importés et vérifiés par SHA dans `alien_base` ; voir le [chapitre 108](108_REFERENCE_FEDERATION_RETRO_GAMEPLAY.md) et le [manifeste public](../../data/franchise/alien-base-reference-federation.v78.json). Le jeu garde les 96 catalogues JSON locaux comme **mirs épinglés** pour la compatibilité, sans accéder aux fichiers privés en runtime. Les mises à jour futures partent d'Alien_base, sont exportées en snapshots et vérifiées par CI. Les statistiques et sprites locaux ne sont pas fusionnés au registre des identités.

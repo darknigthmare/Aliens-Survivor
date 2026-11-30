@@ -1,6 +1,6 @@
 # ALIENS: SURVIVOR
 
-**BIBLE DE JEU — documentation v0.77 (30 novembre 2026), prototype technique v0.65**
+**BIBLE DE JEU — documentation v0.78 (30 novembre 2026), prototype technique v0.65**
 
 Fan-project non officiel : un **survivor-like de survie horrifique dans l'univers Alien**, avec la boucle de progression et les hordes de Vampire Survivors, mais une direction artistique 2D cinématographique fidèle aux références, et une identité de gameplay propre (détecteur de mouvements, acide, munitions, escouade, extraction et reines).
 
@@ -170,3 +170,9 @@ Tous les éléments de contenu de la bible sont **PLANIFIÉS**, sauf preuve expl
 ## v0.77 — Audit des castes, variantes et armes par gameplay
 
 [Chapitre 107](docs/bible/107_GAMEPLAY_GAPS_CASTES_WEAPONS.md), [277 fiches détaillées](data/franchise/references/gameplay-gap-frames-v77.json), [matrice des 17 jeux de la base](data/franchise/gameplay-coverage-v77.json) et [validateur de sources/éditions](scripts/validate_gameplay_gap_v77.py) : **277 tâches de recherche/production sur 19 familles de jeux**, **58 pistes** et **105 repères de vidéos**. Les **17 jeux du catalogue v0.68** possèdent désormais au moins une piste de vidéo ; **12 autres familles de ports/régions/mobiles** sont dans la file d'examen. Les sous-formes Cystic Warrior, Carrier/Ravager, palettes de boss, attaques des Xénomorphes MP et armes/FX des titres classiques sont séparées en **états/évolutions/projectiles**, sans être transformées par défaut en castes inédites. Les versions *Primal Hunt* 2002, *Rogue Incursion* VR 2024 / Evolved 2025, *Evolution* iOS 2013/2015 et *Fireteam Elite* 2021/2026 sont dissociées. La mise à jour officielle de *Fireteam Elite 2* (24 novembre 2026) nomme cinq armes à comparer au gameplay. Les timestamps viennent des auteurs de vidéos, **pas** d'un visionnage vérifié image par image. **0 vidéo entière auditée, 0 sprite certifié, 0 licence acquise**. La CI exporte les ordres d'enquête JSON/CSV.
+
+## v0.78 — Base de références unifiée et audit gameplay rétro
+
+Le dépôt privé **`darknigthmare/alien_base` est la source de vérité des références documentaires**. L’import initial conserve **175 fichiers bit-à-bit identiques** (96 catalogues JSON, 77 documents de bible, deux documents de liaison), avec SHA Git et provenance. Ici, les **96 JSON anciens restent des copies de compatibilité** validées par [le manifeste public](data/franchise/alien-base-reference-federation.v78.json), sans aucun accès à la base privée depuis le navigateur ou le jeu. [Chapitre 108](docs/bible/108_REFERENCE_FEDERATION_RETRO_GAMEPLAY.md) et [script de vérification des SHA](scripts/validate_alien_base_federation_v78.py).
+
+L’[addendum gameplay v0.78](data/franchise/references/gameplay-remainders-v78.json) contient **52 dossiers additionnels** initialement créés dans `alien_base`, sur **20 sources** et **42 marqueurs vidéo** : AVP SNES 1993, Requiem PSP 2007, Thanatos GBC, Jaguar, jeux Aliens 1986 distincts, Alien 3 multiplateforme et Alien 1984. Les noms divergents de boss et les versions japonaises restent à contrôler ; le **lance-grenades Atari Jaguar n’existe pas dans le retail** selon un entretien d'époque. L’addendum est une **recherche**, pas 52 nouveaux modèles homologués. **Aucun sprite 1:1 final, aucune vidéo intégralement inspectée et aucun droit accordé automatiquement.**
