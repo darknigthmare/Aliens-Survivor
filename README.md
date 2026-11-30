@@ -204,3 +204,7 @@ La [bible 111](docs/bible/111_GAME_ORIGINAL_VISUAL_QA.md) et [l'audit Alien_base
 ## v0.99 — P2 : recherche par sources originales
 
 [Chapitre 131](docs/bible/131_FANDOM_P2_SOURCE_DIFFERENTIAL_V99.md) : **96** pistes seulement catégorisées en v98, **44** liaisons génériques incorrectes « jeux vidéo », **25** dossiers approfondis (Goreburster/Kidnapped, Bone Bison et Bud/Kalisk, Blackout Mendel, Trixie, Reapers, Wraith, Batman/Aliens II, Snark, Badlands, etc.), **71** encore sans source spécifique. [Copie du registre central v99](data/franchise/references/fandom-p2-source-differential-v99.json) : zéro sprite homologué, export CSV **96 lignes** qui **réutilisent les 576 tâches de contrôle v98** sans doublons. Vérification `python3 scripts/validate_fandom_p2_source_v99.py`.
+
+## v1.00 — Recherche P2 : origines vérifiables
+
+[Chapitre 132](docs/bible/132_FANDOM_P2_SOURCES_V100.md) : **11 dossiers parmi les 71 P2 restant peu sourcés**, dont Back Biter, Karna, Kurn, Lion-worm Alien, Three/Monica, Salmacis et les systèmes DNA Reflex/Plagiarus. **60 restent** à relier précisément à leur première source de sujet. [Manifeste](data/franchise/references/fandom-p2-source-identity-v100.json) identique à alien_base, validé par `scripts/validate_fandom_p2_v100.py`. Pas d'images sous licence copiées ni de sprite 1:1 terminé.
