@@ -694,6 +694,45 @@ export function step(s,input={}){
       if(d<300&&d>65&&clearLine(s.grid,e,p)){if(s.tick>=e.spitReady){e.windup=36;e.aimAngle=Math.atan2(p.y-e.y,p.x-e.x);}continue;}
     }
     let dest=p;
+    // Six anchored roles use actual traversable locations and never teleport.
+    if(e.type==="ori_duct_stalker"&&d>75){
+      if(nearAnchors(e,VENT_NODES,30)&&d>250)dest=e;
+      else if(!nearAnchors(e,VENT_NODES,30)){
+        const node=nearestOpenAnchor(s,e,VENT_NODES);
+        if(node)dest=node;
+      }
+    }
+    if(e.type==="ori_conduit_lurker"&&d>50){
+      if(nearAnchors(e,VENT_NODES,25)){if(d>145)dest=e;}
+      else{
+        const node=nearestOpenAnchor(s,e,VENT_NODES);
+        if(node)dest=node;
+      }
+    }
+    if(e.type==="ori_tunnel_burster"&&d>75){
+      if(nearAnchors(e,TUNNEL_NODES,30)&&d>205)dest=e;
+      else if(!nearAnchors(e,TUNNEL_NODES,30)){
+        const node=nearestOpenAnchor(s,e,TUNNEL_NODES);
+        if(node)dest=node;
+      }
+    }
+    if(e.type==="ori_scaffold_crawler"&&d>70){
+      if(nearAnchors(e,SCAFFOLD_POSTS,32)&&d>200)dest=e;
+      else if(!nearAnchors(e,SCAFFOLD_POSTS,32)){
+        const node=nearestOpenAnchor(s,e,SCAFFOLD_POSTS);
+        if(node)dest=node;
+      }
+    }
+    if(e.type==="ori_rail_climber"){
+      const track=RAIL_TRACKS[e.railIndex];
+      let target=e.railTarget===0?track.from:track.to;
+      if(dist(e,target)<18){e.railTarget=1-e.railTarget;target=e.railTarget===0?track.from:track.to;}
+      if(pathClear(s.grid,e,target,e.r))dest=target;
+    }
+    if(e.type==="ori_vacuum_stowaway"&&d>85){
+      if(dist(e,HULL_HATCH)<33&&s.tick>=s.alarmUntil)dest=e;
+      else if(dist(e,HULL_HATCH)>=33&&pathClear(s.grid,e,HULL_HATCH,e.r))dest=HULL_HATCH;
+    }
     // Avoid fabricated thermal sensors: the scout responds to known plant heat zones.
     if(e.type==="ori_thermal_scout"&&e.thermalMarkUntil<=s.tick&&d>180){
       const sites=HEAT_ZONES.map(centerArea).filter(z=>pathClear(s.grid,e,z,e.r));
