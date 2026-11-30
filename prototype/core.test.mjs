@@ -125,3 +125,47 @@ test("KESTREL v84 sentinel approaches a protected egg instead of chasing a dista
   step(s);assert(e.x>x);assert.equal(e.type,"ori_hive_sentinel");
   assert.equal(serializeRun(restoreRun(serializeRun(s))),serializeRun(s));
 });
+
+test("KESTREL v85 resin worker telegraphs a nondamaging slow-field and save restores it",()=>{
+  const s=create(181);s.nextSpawn=999999;s.p.reload=99999;
+  const e=addEnemy(s,"ori_resin_worker",s.p.x+120,s.p.y);assert(e);
+  step(s);assert.equal(e.resinWindup,35);
+  for(let i=0;i<35;i++)step(s);
+  assert.equal(e.resinWindup,0);
+  const resin=s.zones.find(z=>z.kind==="resin");assert(resin);
+  assert.equal(resin.damage,0);assert.equal(resin.r,43);
+  Object.assign(s.p,{x:resin.x,y:resin.y});
+  step(s);assert(s.p.slow>0);
+  assert.equal(serializeRun(restoreRun(serializeRun(s))),serializeRun(s));
+});
+test("KESTREL v85 acid gland bursts only from damage while charging",()=>{
+  const s=create(182);s.nextSpawn=999999;s.p.reload=99999;
+  const e=addEnemy(s,"ori_acid_ambusher",s.p.x+135,s.p.y);assert(e);
+  e.windup=15;
+  s.bullets.push({x:e.x-7,y:e.y,vx:480,vy:0,damage:1,life:10});
+  step(s);
+  assert.equal(e.windup,0);assert.equal(e.hp,31);
+  assert(s.acid.some(a=>a.r===30));
+  const a=s.acid.length;
+  for(let i=0;i<4;i++)step(s);
+  assert.equal(s.acid.length,a);
+  assert.equal(serializeRun(restoreRun(serializeRun(s))),serializeRun(s));
+});
+test("KESTREL v85 acid ambusher emits separate gland projectile after a windup",()=>{
+  const s=create(183);s.nextSpawn=999999;s.p.reload=99999;
+  const e=addEnemy(s,"ori_acid_ambusher",s.p.x+145,s.p.y);assert(e);
+  step(s);assert.equal(e.windup,42);
+  for(let i=0;i<42;i++)step(s);
+  assert.equal(e.windup,0);
+  assert(s.enemyShots.some(b=>b.kind==="gland_acid"&&b.damage===7));
+  assert.equal(serializeRun(restoreRun(serializeRun(s))),serializeRun(s));
+});
+test("KESTREL v85 juveniles flank on separate sides, not a fused collider",()=>{
+  const s=create(184);s.nextSpawn=999999;s.p.reload=99999;
+  const h=addHatchlingCluster(s,s.p.x+125,s.p.y);assert.equal(h.length,3);
+  const start=h.map(e=>e.y);
+  for(let i=0;i<12;i++)step(s);
+  assert(h[0].y>start[0]);assert(h[2].y<start[2]);
+  assert.equal(new Set(h.map(e=>e.id)).size,3);
+  assert.equal(serializeRun(restoreRun(serializeRun(s))),serializeRun(s));
+});
