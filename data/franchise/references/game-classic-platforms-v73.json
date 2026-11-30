@@ -3651,11 +3651,7 @@
       "kind": "character",
       "sourceIds": [
         "genesisRipley",
-        "genesisIndex",
-        "genesisUpright",
-        "genesisCrouch",
-        "genesisGuardian",
-        "genesisHugger"
+        "genesisIndex"
       ],
       "documentedClaim": "Named 30170 Ripley sheet, NOT SNES",
       "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
@@ -3690,11 +3686,7 @@
       "kind": "enemy",
       "sourceIds": [
         "genesisHugger",
-        "genesisIndex",
-        "genesisUpright",
-        "genesisCrouch",
-        "genesisGuardian",
-        "genesisRipley"
+        "genesisIndex"
       ],
       "documentedClaim": "One sheet combines Egg and Facehugger, split only after inspection",
       "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
@@ -3736,11 +3728,7 @@
       "kind": "enemy",
       "sourceIds": [
         "genesisUpright",
-        "genesisIndex",
-        "genesisCrouch",
-        "genesisGuardian",
-        "genesisRipley",
-        "genesisHugger"
+        "genesisIndex"
       ],
       "documentedClaim": "Posture or unit, not guaranteed separate caste",
       "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
@@ -3782,11 +3770,7 @@
       "kind": "animation",
       "sourceIds": [
         "genesisCrouch",
-        "genesisIndex",
-        "genesisUpright",
-        "genesisGuardian",
-        "genesisRipley",
-        "genesisHugger"
+        "genesisIndex"
       ],
       "documentedClaim": "Crouching 30173 likely state; don't mark new caste",
       "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
@@ -3821,11 +3805,7 @@
       "kind": "boss",
       "sourceIds": [
         "genesisGuardian",
-        "genesisIndex",
-        "genesisUpright",
-        "genesisCrouch",
-        "genesisRipley",
-        "genesisHugger"
+        "genesisIndex"
       ],
       "documentedClaim": "Named Guardian sheet 30174, cannot merge with Darwin Era Guardian",
       "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
@@ -3867,16 +3847,12 @@
       "kind": "prop",
       "sourceIds": [
         "genesisIndex",
-        "genesisUpright",
-        "genesisCrouch",
-        "genesisGuardian",
-        "genesisRipley",
-        "genesisHugger"
+        "alien3Overview"
       ],
       "documentedClaim": "Genesis archive 8 sheets incl items/stages; object page not separately verified",
       "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
-      "sourcePrecision": "item_specific_or_manual",
-      "independentDomains": 1,
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
       "releaseScope": "genesis_retail",
       "parentId": null,
       "sourceVariant": "not_distinct_species_by_default",
@@ -3906,7 +3882,6 @@
       "kind": "enemy",
       "sourceIds": [
         "snesAliens",
-        "snesMother",
         "snesManual"
       ],
       "documentedClaim": "Mixed 948x298 sheet contains multiple forms; not each species certified",
@@ -3949,7 +3924,6 @@
       "kind": "boss",
       "sourceIds": [
         "snesMother",
-        "snesAliens",
         "snesManual"
       ],
       "documentedClaim": "Named 573x250 single boss sheet, not movie appearance",
@@ -3991,13 +3965,12 @@
       "name": "SNES mission terminal",
       "kind": "ui",
       "sourceIds": [
-        "snesAliens",
-        "snesMother",
-        "snesManual"
+        "snesManual",
+        "alien3Overview"
       ],
       "documentedClaim": "SNES PAL manual lists selectable terminal missions",
       "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
-      "sourcePrecision": "item_specific_or_manual",
+      "sourcePrecision": "context_or_roster",
       "independentDomains": 2,
       "releaseScope": "snes_pal_1993",
       "parentId": null,
@@ -4027,13 +4000,12 @@
       "name": "SNES blowtorch welding",
       "kind": "equipment",
       "sourceIds": [
-        "snesAliens",
-        "snesMother",
-        "snesManual"
+        "snesManual",
+        "alien3Overview"
       ],
       "documentedClaim": "Weldable props using torch, not default gun attack",
       "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
-      "sourcePrecision": "item_specific_or_manual",
+      "sourcePrecision": "context_or_roster",
       "independentDomains": 2,
       "releaseScope": "snes_pal_1993",
       "parentId": null,
@@ -4063,13 +4035,12 @@
       "name": "SNES motion tracker HUD",
       "kind": "ui",
       "sourceIds": [
-        "snesAliens",
-        "snesMother",
-        "snesManual"
+        "snesManual",
+        "alien3Overview"
       ],
       "documentedClaim": "SNES tracker toggle on SELECT distinct from other game ports",
       "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
-      "sourcePrecision": "item_specific_or_manual",
+      "sourcePrecision": "context_or_roster",
       "independentDomains": 2,
       "releaseScope": "snes_pal_1993",
       "parentId": null,
@@ -4099,13 +4070,12 @@
       "name": "SNES grenade launcher",
       "kind": "weapon",
       "sourceIds": [
-        "snesAliens",
-        "snesMother",
-        "snesManual"
+        "snesManual",
+        "alien3Overview"
       ],
       "documentedClaim": "X button; separate grenade fx",
       "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
-      "sourcePrecision": "item_specific_or_manual",
+      "sourcePrecision": "context_or_roster",
       "independentDomains": 2,
       "releaseScope": "snes_pal_1993",
       "parentId": null,
@@ -4140,13 +4110,12 @@
       "name": "SNES pulse rifle",
       "kind": "weapon",
       "sourceIds": [
-        "snesAliens",
-        "snesMother",
-        "snesManual"
+        "snesManual",
+        "alien3Overview"
       ],
       "documentedClaim": "A button; ammo HUD",
       "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
-      "sourcePrecision": "item_specific_or_manual",
+      "sourcePrecision": "context_or_roster",
       "independentDomains": 2,
       "releaseScope": "snes_pal_1993",
       "parentId": null,
@@ -4181,13 +4150,12 @@
       "name": "SNES flamethrower",
       "kind": "weapon",
       "sourceIds": [
-        "snesAliens",
-        "snesMother",
-        "snesManual"
+        "snesManual",
+        "alien3Overview"
       ],
       "documentedClaim": "Y button; fire FX and blowtorch control share key",
       "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
-      "sourcePrecision": "item_specific_or_manual",
+      "sourcePrecision": "context_or_roster",
       "independentDomains": 2,
       "releaseScope": "snes_pal_1993",
       "parentId": null,
@@ -4223,11 +4191,7 @@
       "kind": "character",
       "sourceIds": [
         "gbRipley",
-        "gbIndex",
-        "gbAliens",
-        "gbInventory",
-        "gbMap",
-        "gbPrisoners"
+        "gbIndex"
       ],
       "documentedClaim": "216x288 named sprite archive, 2D overhead",
       "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
@@ -4262,11 +4226,7 @@
       "kind": "enemy",
       "sourceIds": [
         "gbAliens",
-        "gbIndex",
-        "gbRipley",
-        "gbInventory",
-        "gbMap",
-        "gbPrisoners"
+        "gbIndex"
       ],
       "documentedClaim": "592x256 mixed group, not multiple discrete caste certifications",
       "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
@@ -4308,11 +4268,7 @@
       "kind": "character",
       "sourceIds": [
         "gbPrisoners",
-        "gbIndex",
-        "gbRipley",
-        "gbAliens",
-        "gbInventory",
-        "gbMap"
+        "gbIndex"
       ],
       "documentedClaim": "NPC sprites on a different named asset sheet",
       "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
@@ -4347,11 +4303,7 @@
       "kind": "ui",
       "sourceIds": [
         "gbInventory",
-        "gbIndex",
-        "gbRipley",
-        "gbAliens",
-        "gbMap",
-        "gbPrisoners"
+        "gbIndex"
       ],
       "documentedClaim": "Inventory UI separate from map and sprites",
       "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
@@ -4386,11 +4338,7 @@
       "kind": "ui",
       "sourceIds": [
         "gbMap",
-        "gbIndex",
-        "gbRipley",
-        "gbAliens",
-        "gbInventory",
-        "gbPrisoners"
+        "gbIndex"
       ],
       "documentedClaim": "Overhead GB map distinct from level geometry",
       "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
@@ -4425,16 +4373,12 @@
       "kind": "stage",
       "sourceIds": [
         "gbIndex",
-        "gbRipley",
-        "gbAliens",
-        "gbInventory",
-        "gbMap",
-        "gbPrisoners"
+        "alien3Overview"
       ],
       "documentedClaim": "Separate tile assets included in GB archive",
       "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
-      "sourcePrecision": "item_specific_or_manual",
-      "independentDomains": 1,
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
       "releaseScope": "gameboy_retial",
       "parentId": null,
       "sourceVariant": "not_distinct_species_by_default",
@@ -4464,16 +4408,12 @@
       "kind": "version",
       "sourceIds": [
         "gbIndex",
-        "gbRipley",
-        "gbAliens",
-        "gbInventory",
-        "gbMap",
-        "gbPrisoners"
+        "alien3Overview"
       ],
       "documentedClaim": "Index contains 12 sheets, not necessarily full game asset set",
       "visualRisk": "Do not use ports for absent angle, or count pose as a biological caste",
-      "sourcePrecision": "item_specific_or_manual",
-      "independentDomains": 1,
+      "sourcePrecision": "context_or_roster",
+      "independentDomains": 2,
       "releaseScope": "gameboy_retial",
       "parentId": null,
       "sourceVariant": "not_distinct_species_by_default",
@@ -5241,7 +5181,7 @@
       "ALIEN3GUN93": 9,
       "UNLEASH03": 11
     },
-    "namedAssetOrManualRows": 58,
+    "namedAssetOrManualRows": 49,
     "linkedLegacy": 16,
     "pdfManualPagesInspected": [
       {
