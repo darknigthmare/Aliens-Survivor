@@ -156,6 +156,19 @@ jobs:
           path: |
             /tmp/classic-game-asset-orders-v73.json
             /tmp/classic-game-asset-orders-v73.csv
+      - name: Validate game-region evidence integrity v0.74
+        run: |
+          python3 scripts/validate_game_frame_evidence_v74.py
+          python3 scripts/build_game_frame_orders_v74.py > /tmp/asset-research-v74.json
+          python3 scripts/build_game_frame_orders_v74.py --csv > /tmp/asset-research-v74.csv
+          python3 -c 'import json; d=json.load(open("/tmp/asset-research-v74.json")); assert d["count"] == 79 and d["ready"] == 0'
+      - name: Upload corrected game source research v0.74
+        uses: actions/upload-artifact@v4
+        with:
+          name: game-asset-research-v74
+          path: |
+            /tmp/asset-research-v74.json
+            /tmp/asset-research-v74.csv
       - name: Setup Node for isolated simulation spike
         uses: actions/setup-node@v4
         with:

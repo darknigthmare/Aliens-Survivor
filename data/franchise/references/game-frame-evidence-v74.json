@@ -1,0 +1,2928 @@
+{
+  "schema_version": 1,
+  "version": "v0.74",
+  "asOf": "2026-11-30",
+  "sources": {
+    "extManual": {
+      "url": "https://gamingalexandria.com/ps2/Aliens%20Versus%20Predator%20Extinction/Aliens%20Versus%20Predator%20Extinction%20-%20Manual.pdf",
+      "work": "EXT03",
+      "kind": "manual_text_only",
+      "exactPixelsInspected": false,
+      "rights": "not_cleared"
+    },
+    "extGuide": {
+      "url": "https://www.avpgalaxy.net/games/avp-extinction/aliens/",
+      "work": "EXT03",
+      "kind": "named_unit_guide",
+      "exactPixelsInspected": false,
+      "rights": "not_cleared"
+    },
+    "extDev": {
+      "url": "https://www.avpunknown.com/games/2000/avpextinction",
+      "work": "EXT03",
+      "kind": "original_developer_interview",
+      "exactPixelsInspected": false,
+      "rights": "not_cleared"
+    },
+    "extScreen": {
+      "url": "https://www.mobygames.com/game/10020/aliens-versus-predator-extinction/screenshots/",
+      "work": "EXT03",
+      "kind": "Xbox_screenshot_index",
+      "exactPixelsInspected": false,
+      "rights": "not_cleared"
+    },
+    "triBase": {
+      "url": "https://www.mobygames.com/game/1267/alien-trilogy/",
+      "work": "TRILOGY96",
+      "kind": "game_metadata",
+      "exactPixelsInspected": false,
+      "rights": "not_cleared"
+    },
+    "triScreens": {
+      "url": "https://www.mobygames.com/game/1267/alien-trilogy/screenshots/",
+      "work": "TRILOGY96",
+      "kind": "platform_capture_index",
+      "exactPixelsInspected": false,
+      "rights": "not_cleared"
+    },
+    "triSatDE": {
+      "url": "https://www.mobygames.com/game/1267/alien-trilogy/screenshots/sega-saturn/317107/",
+      "work": "TRILOGY96",
+      "kind": "single_caption_Saturn_DE",
+      "exactPixelsInspected": false,
+      "rights": "not_cleared"
+    },
+    "triPSDE": {
+      "url": "https://ogdb.eu/index.php?gameid=12688&section=game",
+      "work": "TRILOGY96",
+      "kind": "German_PS1_region_catalog",
+      "exactPixelsInspected": false,
+      "rights": "not_cleared"
+    },
+    "triDOSCyborg": {
+      "url": "https://www.mobygames.com/game/1267/alien-trilogy/screenshots/dos/34090/",
+      "work": "TRILOGY96",
+      "kind": "DOS_cyborg_single_frame",
+      "exactPixelsInspected": false,
+      "rights": "not_cleared"
+    },
+    "triDOSQueen": {
+      "url": "https://www.mobygames.com/game/1267/alien-trilogy/screenshots/dos/34102/",
+      "work": "TRILOGY96",
+      "kind": "DOS_queen_single_frame",
+      "exactPixelsInspected": false,
+      "rights": "not_cleared"
+    },
+    "triPSHugger": {
+      "url": "https://www.mobygames.com/game/1267/alien-trilogy/screenshots/playstation/193863/",
+      "work": "TRILOGY96",
+      "kind": "PS1_facehugger_frame_seen_thumbnail",
+      "exactPixelsInspected": false,
+      "rights": "not_cleared"
+    },
+    "konArcade": {
+      "url": "https://www.arcade-history.com/game/63/aliens-model-gx875",
+      "work": "KON90",
+      "kind": "hardware_region_archive",
+      "exactPixelsInspected": false,
+      "rights": "not_cleared"
+    },
+    "konGuide": {
+      "url": "https://www.avpcentral.com/aliens-the-arcade-game",
+      "work": "KON90",
+      "kind": "region_and_enemy_guide",
+      "exactPixelsInspected": false,
+      "rights": "not_cleared"
+    },
+    "konScreens": {
+      "url": "https://www.mobygames.com/game/63151/aliens/screenshots/arcade/",
+      "work": "KON90",
+      "kind": "Konami_arcade_game_screenshots",
+      "exactPixelsInspected": false,
+      "rights": "not_cleared"
+    },
+    "konQueen": {
+      "url": "https://www.mobygames.com/game/63151/aliens/screenshots/arcade/858763/",
+      "work": "KON90",
+      "kind": "Konami_boss_single_frame",
+      "exactPixelsInspected": false,
+      "rights": "not_cleared"
+    },
+    "konPoly": {
+      "url": "https://nosolobits.com/es/publicacion/1660/recordando/retro-review-de-aliens-arcade",
+      "work": "KON90",
+      "kind": "game_review_boss_thumbnails_seen",
+      "exactPixelsInspected": false,
+      "rights": "not_cleared"
+    },
+    "konLoader": {
+      "url": "https://thegamehoard.com/2020/03/30/aliens-arcade/",
+      "work": "KON90",
+      "kind": "game_review_loader_thumbnail_seen",
+      "exactPixelsInspected": false,
+      "rights": "not_cleared"
+    },
+    "konWing": {
+      "url": "https://www.avpcentral.com/pink-xenomorph-rarest-xenomorph-color",
+      "work": "KON90",
+      "kind": "game_review_pink_wing_thumbnail_seen",
+      "exactPixelsInspected": false,
+      "rights": "not_cleared"
+    },
+    "zxUK": {
+      "url": "https://www.zx-spectrum-archive.uk/titles/115-aliens",
+      "work": "ED86",
+      "kind": "archived_game_manual_magazine",
+      "exactPixelsInspected": false,
+      "rights": "not_cleared"
+    },
+    "zxMuseum": {
+      "url": "https://www.computinghistory.org.uk/det/37365/Aliens/",
+      "work": "ED86",
+      "kind": "museum_game_info",
+      "exactPixelsInspected": false,
+      "rights": "not_cleared"
+    },
+    "zxUKrights": {
+      "url": "https://worldofspectrum.org/archive/software/games/aliens-electric-dreams-software",
+      "work": "ED86",
+      "kind": "rights_restricted_archive",
+      "exactPixelsInspected": false,
+      "rights": "not_cleared"
+    },
+    "zxUS": {
+      "url": "https://www.zx-spectrum-archive.uk/titles/116-aliens-us-version",
+      "work": "ACT86US",
+      "kind": "1987_Spectrum_US_release",
+      "exactPixelsInspected": false,
+      "rights": "not_cleared"
+    },
+    "zxUSRights": {
+      "url": "https://worldofspectrum.net/item/0000163/",
+      "work": "ACT86US",
+      "kind": "rights_restricted_archive",
+      "exactPixelsInspected": false,
+      "rights": "not_cleared"
+    },
+    "zxUSHistory": {
+      "url": "https://en.wikipedia.org/wiki/Aliens%3A_The_Computer_Game_%28US_Version%29",
+      "work": "ACT86US",
+      "kind": "1986_Activision_C64_vs_1987_ZX",
+      "exactPixelsInspected": false,
+      "rights": "not_cleared"
+    },
+    "msxPress": {
+      "url": "https://files.techinfo.newmsx.nl/Magazines/JP/MSX%20Fan/MSXFAN198704.pdf",
+      "work": "MSX87",
+      "kind": "1987_magazine_text_PDF_not_looked_at",
+      "exactPixelsInspected": false,
+      "rights": "not_cleared"
+    },
+    "msxGuide": {
+      "url": "https://strategywiki.org/wiki/Aliens",
+      "work": "MSX87",
+      "kind": "game_secondary_guide",
+      "exactPixelsInspected": false,
+      "rights": "not_cleared"
+    },
+    "cutInfo": {
+      "url": "https://www.avpgalaxy.net/games/aliens-colonial-marines-ps2/",
+      "work": "ACM02PS2",
+      "kind": "cancelled_project_history",
+      "exactPixelsInspected": false,
+      "rights": "not_cleared"
+    },
+    "cutShots": {
+      "url": "https://www.avpgalaxy.net/2021/09/06/check-out-a-cinematic-trailer-screenshots-and-concept-art-for-the-cancelled-ps2-aliens-colonial-marines/",
+      "work": "ACM02PS2",
+      "kind": "recovered_2021_prototype_art",
+      "exactPixelsInspected": false,
+      "rights": "not_cleared"
+    },
+    "cutEA": {
+      "url": "https://www.gamespot.com/articles/aliens-colonial-marines-canceled/1100-2885319/",
+      "work": "ACM02PS2",
+      "kind": "contemporary_2002_EA_cancel_news",
+      "exactPixelsInspected": false,
+      "rights": "not_cleared"
+    }
+  },
+  "records": [
+    {
+      "id": "v74-ext03-001",
+      "work": "EXT03",
+      "kind": "creature",
+      "name": "Queen",
+      "edition": "PS2_2003",
+      "sourceIds": [
+        "extManual",
+        "extGuide",
+        "extDev"
+      ],
+      "priorId": "v69-ext03-001",
+      "claim": "One Queen, lays eggs and upgrades",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack",
+        "death"
+      ],
+      "separateSprites": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "attack_fx"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-ext03-002",
+      "work": "EXT03",
+      "kind": "creature",
+      "name": "Praetorian",
+      "edition": "PS2_2003",
+      "sourceIds": [
+        "extManual",
+        "extGuide",
+        "extDev"
+      ],
+      "priorId": "v69-ext03-002",
+      "claim": "Praetorian eggs and royal hugger, transforms into Queen Carrier or Ravager",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack",
+        "death"
+      ],
+      "separateSprites": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "attack_fx"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-ext03-003",
+      "work": "EXT03",
+      "kind": "prop",
+      "name": "Praetorian Egg",
+      "edition": "PS2_2003",
+      "sourceIds": [
+        "extManual",
+        "extGuide",
+        "extDev"
+      ],
+      "priorId": null,
+      "claim": "Different egg metamorphosis and upgrade state",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "exact_version",
+        "source_frame",
+        "opposite_view_if_applicable"
+      ],
+      "separateSprites": [
+        "main",
+        "states"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-ext03-004",
+      "work": "EXT03",
+      "kind": "creature",
+      "name": "Praetorian Facehugger",
+      "edition": "PS2_2003",
+      "sourceIds": [
+        "extManual",
+        "extGuide",
+        "extDev"
+      ],
+      "priorId": null,
+      "claim": "Distinct royal hatch route, no final turntable",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack",
+        "death"
+      ],
+      "separateSprites": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "attack_fx"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-ext03-005",
+      "work": "EXT03",
+      "kind": "creature",
+      "name": "Facehugger",
+      "edition": "PS2_2003",
+      "sourceIds": [
+        "extManual",
+        "extGuide",
+        "extDev"
+      ],
+      "priorId": "v69-ext03-003",
+      "claim": "Carrier riding and twin chestburster upgrade",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack",
+        "death"
+      ],
+      "separateSprites": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "attack_fx"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-ext03-006",
+      "work": "EXT03",
+      "kind": "creature",
+      "name": "Carrier",
+      "edition": "PS2_2003",
+      "sourceIds": [
+        "extManual",
+        "extGuide",
+        "extDev"
+      ],
+      "priorId": "v69-ext03-008",
+      "claim": "Six Facehuggers normal, twelve upgraded; special nonfire death",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack",
+        "death"
+      ],
+      "separateSprites": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "attack_fx"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-ext03-007",
+      "work": "EXT03",
+      "kind": "creature",
+      "name": "Ravager",
+      "edition": "PS2_2003",
+      "sourceIds": [
+        "extManual",
+        "extGuide",
+        "extDev"
+      ],
+      "priorId": "v69-ext03-009",
+      "claim": "Blade limbs and upgraded cataleptic recovery",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack",
+        "death"
+      ],
+      "separateSprites": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "attack_fx"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-ext03-008",
+      "work": "EXT03",
+      "kind": "creature",
+      "name": "Drone",
+      "edition": "PS2_2003",
+      "sourceIds": [
+        "extManual",
+        "extGuide",
+        "extDev"
+      ],
+      "priorId": "v69-ext03-004",
+      "claim": "Hive node and drag hosts to infestation",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack",
+        "death"
+      ],
+      "separateSprites": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "attack_fx"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-ext03-009",
+      "work": "EXT03",
+      "kind": "creature",
+      "name": "Runner",
+      "edition": "PS2_2003",
+      "sourceIds": [
+        "extManual",
+        "extGuide",
+        "extDev"
+      ],
+      "priorId": "v69-ext03-005",
+      "claim": "Poison spores and fiery death explosion",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack",
+        "death"
+      ],
+      "separateSprites": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "attack_fx"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-ext03-010",
+      "work": "EXT03",
+      "kind": "creature",
+      "name": "Warrior",
+      "edition": "PS2_2003",
+      "sourceIds": [
+        "extManual",
+        "extGuide",
+        "extDev"
+      ],
+      "priorId": "v69-ext03-006",
+      "claim": "Acid death and limb regeneration when upgraded",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack",
+        "death"
+      ],
+      "separateSprites": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "attack_fx"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-ext03-011",
+      "work": "EXT03",
+      "kind": "creature",
+      "name": "Predalien",
+      "edition": "PS2_2003",
+      "sourceIds": [
+        "extManual",
+        "extGuide",
+        "extDev"
+      ],
+      "priorId": "v69-ext03-007",
+      "claim": "Host transbreed morphology",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack",
+        "death"
+      ],
+      "separateSprites": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "attack_fx"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-ext03-012",
+      "work": "EXT03",
+      "kind": "prop",
+      "name": "Cocoon",
+      "edition": "PS2_2003",
+      "sourceIds": [
+        "extManual",
+        "extGuide",
+        "extDev"
+      ],
+      "priorId": null,
+      "claim": "Chestburster cocoon transition not new adult caste",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "exact_version",
+        "source_frame",
+        "opposite_view_if_applicable"
+      ],
+      "separateSprites": [
+        "main",
+        "states"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-ext03-013",
+      "work": "EXT03",
+      "kind": "prop",
+      "name": "Hive Node",
+      "edition": "PS2_2003",
+      "sourceIds": [
+        "extManual",
+        "extGuide",
+        "extDev"
+      ],
+      "priorId": null,
+      "claim": "Drone hive building, healing and attack",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "exact_version",
+        "source_frame",
+        "opposite_view_if_applicable"
+      ],
+      "separateSprites": [
+        "main",
+        "states"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-ext03-014",
+      "work": "EXT03",
+      "kind": "weapon",
+      "name": "Predgun",
+      "edition": "PS2_2003",
+      "sourceIds": [
+        "extManual",
+        "extGuide",
+        "extDev"
+      ],
+      "priorId": "v69-ext03-022",
+      "claim": "Packed vs unpacked plasma turret and shrapnel",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "reload",
+        "projectile"
+      ],
+      "separateSprites": [
+        "weapon",
+        "projectile",
+        "muzzle_fx",
+        "reload"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-ext03-015",
+      "work": "EXT03",
+      "kind": "weapon",
+      "name": "Shrine",
+      "edition": "PS2_2003",
+      "sourceIds": [
+        "extManual",
+        "extGuide",
+        "extDev"
+      ],
+      "priorId": "v69-ext03-023",
+      "claim": "Predator moving base energy recharge and multi beams",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "reload",
+        "projectile"
+      ],
+      "separateSprites": [
+        "weapon",
+        "projectile",
+        "muzzle_fx",
+        "reload"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-trilogy96-001",
+      "work": "TRILOGY96",
+      "kind": "creature",
+      "name": "Warrior",
+      "edition": "DOS_PS_Saturn_regions",
+      "sourceIds": [
+        "triBase",
+        "triScreens"
+      ],
+      "priorId": "v68-trilogy96-001",
+      "claim": "Adult game design separately verified per platform",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 1,
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack",
+        "death"
+      ],
+      "separateSprites": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "attack_fx"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-trilogy96-002",
+      "work": "TRILOGY96",
+      "kind": "creature",
+      "name": "Facehugger",
+      "edition": "DOS_PS_Saturn_regions",
+      "sourceIds": [
+        "triBase",
+        "triPSHugger"
+      ],
+      "priorId": "v68-trilogy96-002",
+      "claim": "PS1 pool screenshot, no reverse view",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 1,
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack",
+        "death"
+      ],
+      "separateSprites": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "attack_fx"
+      ],
+      "inspectedViews": [
+        {
+          "sourceId": "triPSHugger",
+          "scope": "thumbnail_only",
+          "certified": false
+        }
+      ],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-trilogy96-003",
+      "work": "TRILOGY96",
+      "kind": "boss",
+      "name": "Queen DOS",
+      "edition": "DOS_PS_Saturn_regions",
+      "sourceIds": [
+        "triBase",
+        "triDOSQueen"
+      ],
+      "priorId": null,
+      "claim": "DOS Queen source screenshot, not all three boss encounters",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 1,
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack",
+        "death"
+      ],
+      "separateSprites": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "attack_fx"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-trilogy96-004",
+      "work": "TRILOGY96",
+      "kind": "enemy",
+      "name": "Company cyborg DOS",
+      "edition": "DOS_PS_Saturn_regions",
+      "sourceIds": [
+        "triBase",
+        "triDOSCyborg"
+      ],
+      "priorId": null,
+      "claim": "DOS screenshot identified cyborg, not German replacement",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 1,
+      "requiredViews": [
+        "exact_version",
+        "source_frame",
+        "opposite_view_if_applicable"
+      ],
+      "separateSprites": [
+        "main",
+        "states"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-trilogy96-005",
+      "work": "TRILOGY96",
+      "kind": "version",
+      "name": "German DOS enemy replacement",
+      "edition": "DOS_PS_Saturn_regions",
+      "sourceIds": [
+        "triBase",
+        "triScreens"
+      ],
+      "priorId": null,
+      "claim": "German PC removes human and cyborg",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 1,
+      "requiredViews": [
+        "exact_version",
+        "source_frame",
+        "opposite_view_if_applicable"
+      ],
+      "separateSprites": [
+        "main",
+        "states"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-trilogy96-006",
+      "work": "TRILOGY96",
+      "kind": "version",
+      "name": "German PS1 Synthetics",
+      "edition": "DOS_PS_Saturn_regions",
+      "sourceIds": [
+        "triBase",
+        "triPSDE"
+      ],
+      "priorId": null,
+      "claim": "German PS1 retains some Synthetics at levels 17 and 18",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 2,
+      "requiredViews": [
+        "exact_version",
+        "source_frame",
+        "opposite_view_if_applicable"
+      ],
+      "separateSprites": [
+        "main",
+        "states"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-trilogy96-007",
+      "work": "TRILOGY96",
+      "kind": "version",
+      "name": "German PS1 Alien Handler",
+      "edition": "DOS_PS_Saturn_regions",
+      "sourceIds": [
+        "triBase",
+        "triPSDE"
+      ],
+      "priorId": null,
+      "claim": "German PS1 keeps Alien Handler at levels 17 and 18",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 2,
+      "requiredViews": [
+        "exact_version",
+        "source_frame",
+        "opposite_view_if_applicable"
+      ],
+      "separateSprites": [
+        "main",
+        "states"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-trilogy96-008",
+      "work": "TRILOGY96",
+      "kind": "version",
+      "name": "German PS1 removed soldiers",
+      "edition": "DOS_PS_Saturn_regions",
+      "sourceIds": [
+        "triBase",
+        "triPSDE"
+      ],
+      "priorId": null,
+      "claim": "Company Soldiers/Security Guards absent",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 2,
+      "requiredViews": [
+        "exact_version",
+        "source_frame",
+        "opposite_view_if_applicable"
+      ],
+      "separateSprites": [
+        "main",
+        "states"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-trilogy96-009",
+      "work": "TRILOGY96",
+      "kind": "version",
+      "name": "German Saturn censorship",
+      "edition": "DOS_PS_Saturn_regions",
+      "sourceIds": [
+        "triBase",
+        "triSatDE"
+      ],
+      "priorId": null,
+      "claim": "Saturn screenshot shows enemy replacement and strange loot",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 1,
+      "requiredViews": [
+        "exact_version",
+        "source_frame",
+        "opposite_view_if_applicable"
+      ],
+      "separateSprites": [
+        "main",
+        "states"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-trilogy96-010",
+      "work": "TRILOGY96",
+      "kind": "creature",
+      "name": "Juvenile Dog Alien",
+      "edition": "DOS_PS_Saturn_regions",
+      "sourceIds": [
+        "triBase",
+        "triScreens"
+      ],
+      "priorId": null,
+      "claim": "Prison dog aliens, frame-level capture needed",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 1,
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack",
+        "death"
+      ],
+      "separateSprites": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "attack_fx"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-trilogy96-011",
+      "work": "TRILOGY96",
+      "kind": "creature",
+      "name": "Chestburster",
+      "edition": "DOS_PS_Saturn_regions",
+      "sourceIds": [
+        "triBase",
+        "triScreens"
+      ],
+      "priorId": null,
+      "claim": "Hatchling separate life stage",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 1,
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack",
+        "death"
+      ],
+      "separateSprites": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "attack_fx"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-trilogy96-012",
+      "work": "TRILOGY96",
+      "kind": "prop",
+      "name": "Egg hidden in crate",
+      "edition": "DOS_PS_Saturn_regions",
+      "sourceIds": [
+        "triBase",
+        "triScreens"
+      ],
+      "priorId": null,
+      "claim": "Crate and egg/Facehugger are separate objects",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 1,
+      "requiredViews": [
+        "exact_version",
+        "source_frame",
+        "opposite_view_if_applicable"
+      ],
+      "separateSprites": [
+        "main",
+        "states"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-trilogy96-013",
+      "work": "TRILOGY96",
+      "kind": "weapon",
+      "name": "Pulse Rifle FPS",
+      "edition": "DOS_PS_Saturn_regions",
+      "sourceIds": [
+        "triBase",
+        "triScreens"
+      ],
+      "priorId": null,
+      "claim": "First person rifle and muzzle separate",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 1,
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "reload",
+        "projectile"
+      ],
+      "separateSprites": [
+        "weapon",
+        "projectile",
+        "muzzle_fx",
+        "reload"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-trilogy96-014",
+      "work": "TRILOGY96",
+      "kind": "weapon",
+      "name": "Flamethrower FPS",
+      "edition": "DOS_PS_Saturn_regions",
+      "sourceIds": [
+        "triBase",
+        "triScreens"
+      ],
+      "priorId": null,
+      "claim": "Separate cone and weapon model",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 1,
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "reload",
+        "projectile"
+      ],
+      "separateSprites": [
+        "weapon",
+        "projectile",
+        "muzzle_fx",
+        "reload"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-trilogy96-015",
+      "work": "TRILOGY96",
+      "kind": "weapon",
+      "name": "Seismic charges",
+      "edition": "DOS_PS_Saturn_regions",
+      "sourceIds": [
+        "triBase",
+        "triScreens"
+      ],
+      "priorId": null,
+      "claim": "Destroy walls, separate blast",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 1,
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "reload",
+        "projectile"
+      ],
+      "separateSprites": [
+        "weapon",
+        "projectile",
+        "muzzle_fx",
+        "reload"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-trilogy96-016",
+      "work": "TRILOGY96",
+      "kind": "boss",
+      "name": "Queen per campaign",
+      "edition": "DOS_PS_Saturn_regions",
+      "sourceIds": [
+        "triBase",
+        "triScreens"
+      ],
+      "priorId": null,
+      "claim": "Three episode bosses not necessarily three unique biological castes",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 1,
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack",
+        "death"
+      ],
+      "separateSprites": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "attack_fx"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-kon90-001",
+      "work": "KON90",
+      "kind": "character",
+      "name": "Ripley arcade",
+      "edition": "GX875_Japan_vs_World",
+      "sourceIds": [
+        "konArcade",
+        "konGuide",
+        "konScreens"
+      ],
+      "priorId": null,
+      "claim": "Distinct 1990 pixel protagonist",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "exact_version",
+        "source_frame",
+        "opposite_view_if_applicable"
+      ],
+      "separateSprites": [
+        "main",
+        "states"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-kon90-002",
+      "work": "KON90",
+      "kind": "character",
+      "name": "Hicks arcade",
+      "edition": "GX875_Japan_vs_World",
+      "sourceIds": [
+        "konArcade",
+        "konGuide",
+        "konScreens"
+      ],
+      "priorId": null,
+      "claim": "Second player co-op avatar",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "exact_version",
+        "source_frame",
+        "opposite_view_if_applicable"
+      ],
+      "separateSprites": [
+        "main",
+        "states"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-kon90-003",
+      "work": "KON90",
+      "kind": "creature",
+      "name": "Pink adult",
+      "edition": "GX875_Japan_vs_World",
+      "sourceIds": [
+        "konArcade",
+        "konGuide",
+        "konScreens"
+      ],
+      "priorId": null,
+      "claim": "Pink nonJapan vs purple Japan palette",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack",
+        "death"
+      ],
+      "separateSprites": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "attack_fx"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-kon90-004",
+      "work": "KON90",
+      "kind": "creature",
+      "name": "Green Facehugger",
+      "edition": "GX875_Japan_vs_World",
+      "sourceIds": [
+        "konArcade",
+        "konGuide",
+        "konScreens"
+      ],
+      "priorId": null,
+      "claim": "Flesh toned in Japan build",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack",
+        "death"
+      ],
+      "separateSprites": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "attack_fx"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-kon90-005",
+      "work": "KON90",
+      "kind": "creature",
+      "name": "Purple Runner",
+      "edition": "GX875_Japan_vs_World",
+      "sourceIds": [
+        "konArcade",
+        "konGuide",
+        "konScreens"
+      ],
+      "priorId": null,
+      "claim": "Arcade-specific runner designation",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack",
+        "death"
+      ],
+      "separateSprites": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "attack_fx"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-kon90-006",
+      "work": "KON90",
+      "kind": "creature",
+      "name": "Orange Jumper",
+      "edition": "GX875_Japan_vs_World",
+      "sourceIds": [
+        "konArcade",
+        "konGuide",
+        "konScreens"
+      ],
+      "priorId": null,
+      "claim": "Orange jumping creature",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack",
+        "death"
+      ],
+      "separateSprites": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "attack_fx"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-kon90-007",
+      "work": "KON90",
+      "kind": "creature",
+      "name": "Wall Chestburster",
+      "edition": "GX875_Japan_vs_World",
+      "sourceIds": [
+        "konArcade",
+        "konGuide",
+        "konScreens"
+      ],
+      "priorId": null,
+      "claim": "Chestburster bursts from human bound to wall",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack",
+        "death"
+      ],
+      "separateSprites": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "attack_fx"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-kon90-008",
+      "work": "KON90",
+      "kind": "creature",
+      "name": "Flying Alien",
+      "edition": "GX875_Japan_vs_World",
+      "sourceIds": [
+        "konArcade",
+        "konWing"
+      ],
+      "priorId": null,
+      "claim": "Winged game silhouette, not film caste",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 2,
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack",
+        "death"
+      ],
+      "separateSprites": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "attack_fx"
+      ],
+      "inspectedViews": [
+        {
+          "sourceId": "konWing",
+          "scope": "thumbnail_only",
+          "certified": false
+        }
+      ],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-kon90-009",
+      "work": "KON90",
+      "kind": "creature",
+      "name": "Ground Popper",
+      "edition": "GX875_Japan_vs_World",
+      "sourceIds": [
+        "konArcade",
+        "konGuide",
+        "konScreens"
+      ],
+      "priorId": null,
+      "claim": "Regional floor/wall emergence attack",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack",
+        "death"
+      ],
+      "separateSprites": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "attack_fx"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-kon90-010",
+      "work": "KON90",
+      "kind": "boss",
+      "name": "Pink polyp boss",
+      "edition": "GX875_Japan_vs_World",
+      "sourceIds": [
+        "konArcade",
+        "konPoly"
+      ],
+      "priorId": null,
+      "claim": "Segmented pink boss, identity cannot be certified from thumbnail",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 2,
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack",
+        "death"
+      ],
+      "separateSprites": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "attack_fx"
+      ],
+      "inspectedViews": [
+        {
+          "sourceId": "konPoly",
+          "scope": "thumbnail_only",
+          "certified": false
+        }
+      ],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-kon90-011",
+      "work": "KON90",
+      "kind": "boss",
+      "name": "Biomechanical boss",
+      "edition": "GX875_Japan_vs_World",
+      "sourceIds": [
+        "konArcade",
+        "konPoly"
+      ],
+      "priorId": null,
+      "claim": "Giant multiappendage boss, no species certified",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 2,
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack",
+        "death"
+      ],
+      "separateSprites": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "attack_fx"
+      ],
+      "inspectedViews": [
+        {
+          "sourceId": "konPoly",
+          "scope": "thumbnail_only",
+          "certified": false
+        }
+      ],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-kon90-012",
+      "work": "KON90",
+      "kind": "boss",
+      "name": "Queen Sulaco",
+      "edition": "GX875_Japan_vs_World",
+      "sourceIds": [
+        "konArcade",
+        "konQueen"
+      ],
+      "priorId": null,
+      "claim": "Final Queen uses echo image attack in Japanese build",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 2,
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack",
+        "death"
+      ],
+      "separateSprites": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "attack_fx"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-kon90-013",
+      "work": "KON90",
+      "kind": "vehicle",
+      "name": "Gold Power Loader",
+      "edition": "GX875_Japan_vs_World",
+      "sourceIds": [
+        "konArcade",
+        "konLoader"
+      ],
+      "priorId": null,
+      "claim": "Game stage machine distinct from film prop",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 2,
+      "requiredViews": [
+        "exact_version",
+        "source_frame",
+        "opposite_view_if_applicable"
+      ],
+      "separateSprites": [
+        "main",
+        "states"
+      ],
+      "inspectedViews": [
+        {
+          "sourceId": "konLoader",
+          "scope": "thumbnail_only",
+          "certified": false
+        }
+      ],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-kon90-014",
+      "work": "KON90",
+      "kind": "weapon",
+      "name": "M56 arcade gun",
+      "edition": "GX875_Japan_vs_World",
+      "sourceIds": [
+        "konArcade",
+        "konGuide",
+        "konScreens"
+      ],
+      "priorId": null,
+      "claim": "Bullet and pickup effects separate",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "reload",
+        "projectile"
+      ],
+      "separateSprites": [
+        "weapon",
+        "projectile",
+        "muzzle_fx",
+        "reload"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-kon90-015",
+      "work": "KON90",
+      "kind": "weapon",
+      "name": "Three-way gun",
+      "edition": "GX875_Japan_vs_World",
+      "sourceIds": [
+        "konArcade",
+        "konGuide",
+        "konScreens"
+      ],
+      "priorId": null,
+      "claim": "Japanese orange versus international purple laser beams",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "reload",
+        "projectile"
+      ],
+      "separateSprites": [
+        "weapon",
+        "projectile",
+        "muzzle_fx",
+        "reload"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-kon90-016",
+      "work": "KON90",
+      "kind": "weapon",
+      "name": "Missile pickup",
+      "edition": "GX875_Japan_vs_World",
+      "sourceIds": [
+        "konArcade",
+        "konGuide",
+        "konScreens"
+      ],
+      "priorId": null,
+      "claim": "Missile and blast separate",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "reload",
+        "projectile"
+      ],
+      "separateSprites": [
+        "weapon",
+        "projectile",
+        "muzzle_fx",
+        "reload"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-kon90-017",
+      "work": "KON90",
+      "kind": "stage",
+      "name": "NonJapan APC stages",
+      "edition": "GX875_Japan_vs_World",
+      "sourceIds": [
+        "konArcade",
+        "konGuide",
+        "konScreens"
+      ],
+      "priorId": null,
+      "claim": "Two APC stages and Newt rescue absent Japanese",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "exact_version",
+        "source_frame",
+        "opposite_view_if_applicable"
+      ],
+      "separateSprites": [
+        "main",
+        "states"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-kon90-018",
+      "work": "KON90",
+      "kind": "version",
+      "name": "Japan six stages",
+      "edition": "GX875_Japan_vs_World",
+      "sourceIds": [
+        "konArcade",
+        "konGuide",
+        "konScreens"
+      ],
+      "priorId": null,
+      "claim": "Named stages no APC or Newt",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "exact_version",
+        "source_frame",
+        "opposite_view_if_applicable"
+      ],
+      "separateSprites": [
+        "main",
+        "states"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-ed86-001",
+      "work": "ED86",
+      "kind": "character",
+      "name": "Ripley HUD",
+      "edition": "ZX_UK_1986",
+      "sourceIds": [
+        "zxUK",
+        "zxMuseum",
+        "zxUKrights"
+      ],
+      "priorId": null,
+      "claim": "One of six crew portraits, not walking sprite",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "exact_version",
+        "source_frame",
+        "opposite_view_if_applicable"
+      ],
+      "separateSprites": [
+        "main",
+        "states"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-ed86-002",
+      "work": "ED86",
+      "kind": "character",
+      "name": "Hicks HUD",
+      "edition": "ZX_UK_1986",
+      "sourceIds": [
+        "zxUK",
+        "zxMuseum",
+        "zxUKrights"
+      ],
+      "priorId": null,
+      "claim": "Crew HUD, distinct portrait",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "exact_version",
+        "source_frame",
+        "opposite_view_if_applicable"
+      ],
+      "separateSprites": [
+        "main",
+        "states"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-ed86-003",
+      "work": "ED86",
+      "kind": "character",
+      "name": "Gorman HUD",
+      "edition": "ZX_UK_1986",
+      "sourceIds": [
+        "zxUK",
+        "zxMuseum",
+        "zxUKrights"
+      ],
+      "priorId": null,
+      "claim": "Crew HUD, distinct portrait",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "exact_version",
+        "source_frame",
+        "opposite_view_if_applicable"
+      ],
+      "separateSprites": [
+        "main",
+        "states"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-ed86-004",
+      "work": "ED86",
+      "kind": "character",
+      "name": "Vasquez HUD",
+      "edition": "ZX_UK_1986",
+      "sourceIds": [
+        "zxUK",
+        "zxMuseum",
+        "zxUKrights"
+      ],
+      "priorId": null,
+      "claim": "Crew HUD, distinct portrait",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "exact_version",
+        "source_frame",
+        "opposite_view_if_applicable"
+      ],
+      "separateSprites": [
+        "main",
+        "states"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-ed86-005",
+      "work": "ED86",
+      "kind": "character",
+      "name": "Bishop HUD",
+      "edition": "ZX_UK_1986",
+      "sourceIds": [
+        "zxUK",
+        "zxMuseum",
+        "zxUKrights"
+      ],
+      "priorId": null,
+      "claim": "Allied android, not enemy synth",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "exact_version",
+        "source_frame",
+        "opposite_view_if_applicable"
+      ],
+      "separateSprites": [
+        "main",
+        "states"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-ed86-006",
+      "work": "ED86",
+      "kind": "character",
+      "name": "Burke HUD",
+      "edition": "ZX_UK_1986",
+      "sourceIds": [
+        "zxUK",
+        "zxMuseum",
+        "zxUKrights"
+      ],
+      "priorId": null,
+      "claim": "Company man in crew HUD",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "exact_version",
+        "source_frame",
+        "opposite_view_if_applicable"
+      ],
+      "separateSprites": [
+        "main",
+        "states"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-ed86-007",
+      "work": "ED86",
+      "kind": "creature",
+      "name": "Alien camera rush",
+      "edition": "ZX_UK_1986",
+      "sourceIds": [
+        "zxUK",
+        "zxMuseum",
+        "zxUKrights"
+      ],
+      "priorId": null,
+      "claim": "Alien rushes first-person helmet camera",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack",
+        "death"
+      ],
+      "separateSprites": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "attack_fx"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-ed86-008",
+      "work": "ED86",
+      "kind": "creature",
+      "name": "Facehugger in vents",
+      "edition": "ZX_UK_1986",
+      "sourceIds": [
+        "zxUK",
+        "zxMuseum",
+        "zxUKrights"
+      ],
+      "priorId": null,
+      "claim": "Vent parasite with egg lifecycle",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack",
+        "death"
+      ],
+      "separateSprites": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "attack_fx"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-ed86-009",
+      "work": "ED86",
+      "kind": "boss",
+      "name": "Queen room",
+      "edition": "ZX_UK_1986",
+      "sourceIds": [
+        "zxUK",
+        "zxMuseum",
+        "zxUKrights"
+      ],
+      "priorId": null,
+      "claim": "Hive Queen objective, model not proven",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack",
+        "death"
+      ],
+      "separateSprites": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "attack_fx"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-ed86-010",
+      "work": "ED86",
+      "kind": "prop",
+      "name": "Wall biomass",
+      "edition": "ZX_UK_1986",
+      "sourceIds": [
+        "zxUK",
+        "zxMuseum",
+        "zxUKrights"
+      ],
+      "priorId": null,
+      "claim": "Biomech infestation overlay state",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "exact_version",
+        "source_frame",
+        "opposite_view_if_applicable"
+      ],
+      "separateSprites": [
+        "main",
+        "states"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-ed86-011",
+      "work": "ED86",
+      "kind": "ui",
+      "name": "Motion warning",
+      "edition": "ZX_UK_1986",
+      "sourceIds": [
+        "zxUK",
+        "zxMuseum",
+        "zxUKrights"
+      ],
+      "priorId": null,
+      "claim": "Radar alarm and six crew camera monitoring",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "exact_version",
+        "source_frame",
+        "opposite_view_if_applicable"
+      ],
+      "separateSprites": [
+        "main",
+        "states"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-ed86-012",
+      "work": "ED86",
+      "kind": "prop",
+      "name": "Door lock and acid spill",
+      "edition": "ZX_UK_1986",
+      "sourceIds": [
+        "zxUK",
+        "zxMuseum",
+        "zxUKrights"
+      ],
+      "priorId": null,
+      "claim": "Acid blocks doors, door blasts",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "exact_version",
+        "source_frame",
+        "opposite_view_if_applicable"
+      ],
+      "separateSprites": [
+        "main",
+        "states"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-ed86-013",
+      "work": "ED86",
+      "kind": "discrepancy",
+      "name": "Room count 255 vs 248",
+      "edition": "ZX_UK_1986",
+      "sourceIds": [
+        "zxUK",
+        "zxMuseum",
+        "zxUKrights"
+      ],
+      "priorId": null,
+      "claim": "Contemporary reviews disagree, no exact map accepted",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "exact_version",
+        "source_frame",
+        "opposite_view_if_applicable"
+      ],
+      "separateSprites": [
+        "main",
+        "states"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-act86us-001",
+      "work": "ACT86US",
+      "kind": "version",
+      "name": "Spectrum US Version",
+      "edition": "1986_C64_vs_1987_ZX_port",
+      "sourceIds": [
+        "zxUS",
+        "zxUSRights",
+        "zxUSHistory"
+      ],
+      "priorId": null,
+      "claim": "Different ZX game sold in 1987, not UK game",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "exact_version",
+        "source_frame",
+        "opposite_view_if_applicable"
+      ],
+      "separateSprites": [
+        "main",
+        "states"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-act86us-002",
+      "work": "ACT86US",
+      "kind": "version",
+      "name": "Activision original C64",
+      "edition": "1986_C64_vs_1987_ZX_port",
+      "sourceIds": [
+        "zxUS",
+        "zxUSRights",
+        "zxUSHistory"
+      ],
+      "priorId": null,
+      "claim": "Original 1986 C64 visuals not identical to Spectrum",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "exact_version",
+        "source_frame",
+        "opposite_view_if_applicable"
+      ],
+      "separateSprites": [
+        "main",
+        "states"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-act86us-003",
+      "work": "ACT86US",
+      "kind": "mode",
+      "name": "Six gameplay sequences",
+      "edition": "1986_C64_vs_1987_ZX_port",
+      "sourceIds": [
+        "zxUS",
+        "zxUSRights",
+        "zxUSHistory"
+      ],
+      "priorId": null,
+      "claim": "Multi-minigame structure unlike UK maze",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "exact_version",
+        "source_frame",
+        "opposite_view_if_applicable"
+      ],
+      "separateSprites": [
+        "main",
+        "states"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-act86us-004",
+      "work": "ACT86US",
+      "kind": "stage",
+      "name": "Landing",
+      "edition": "1986_C64_vs_1987_ZX_port",
+      "sourceIds": [
+        "zxUS",
+        "zxUSRights",
+        "zxUSHistory"
+      ],
+      "priorId": null,
+      "claim": "First staged landing sequence, pixels not inspected",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "exact_version",
+        "source_frame",
+        "opposite_view_if_applicable"
+      ],
+      "separateSprites": [
+        "main",
+        "states"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-act86us-005",
+      "work": "ACT86US",
+      "kind": "stage",
+      "name": "APC approach",
+      "edition": "1986_C64_vs_1987_ZX_port",
+      "sourceIds": [
+        "zxUS",
+        "zxUSRights",
+        "zxUSHistory"
+      ],
+      "priorId": null,
+      "claim": "Action scene vehicle, pixels not inspected",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "exact_version",
+        "source_frame",
+        "opposite_view_if_applicable"
+      ],
+      "separateSprites": [
+        "main",
+        "states"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-act86us-006",
+      "work": "ACT86US",
+      "kind": "boss",
+      "name": "Queen encounter",
+      "edition": "1986_C64_vs_1987_ZX_port",
+      "sourceIds": [
+        "zxUS",
+        "zxUSRights",
+        "zxUSHistory"
+      ],
+      "priorId": null,
+      "claim": "Must verify exact platform and version",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 3,
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack",
+        "death"
+      ],
+      "separateSprites": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "attack_fx"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-msx87-001",
+      "work": "MSX87",
+      "kind": "character",
+      "name": "Ripley MSX",
+      "edition": "MSX_Japan_1987",
+      "sourceIds": [
+        "msxPress",
+        "msxGuide"
+      ],
+      "priorId": null,
+      "claim": "Square game Japanese port distinct from UK and US",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 2,
+      "requiredViews": [
+        "exact_version",
+        "source_frame",
+        "opposite_view_if_applicable"
+      ],
+      "separateSprites": [
+        "main",
+        "states"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-msx87-002",
+      "work": "MSX87",
+      "kind": "weapon",
+      "name": "Gun upgrades",
+      "edition": "MSX_Japan_1987",
+      "sourceIds": [
+        "msxPress",
+        "msxGuide"
+      ],
+      "priorId": null,
+      "claim": "Must inspect exact MSX icon or sprite",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 2,
+      "requiredViews": [
+        "left",
+        "right",
+        "muzzle",
+        "reload",
+        "projectile"
+      ],
+      "separateSprites": [
+        "weapon",
+        "projectile",
+        "muzzle_fx",
+        "reload"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-msx87-003",
+      "work": "MSX87",
+      "kind": "creature",
+      "name": "Snake-like foe",
+      "edition": "MSX_Japan_1987",
+      "sourceIds": [
+        "msxPress",
+        "msxGuide"
+      ],
+      "priorId": null,
+      "claim": "Not automatically Xenomorph caste",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 2,
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack",
+        "death"
+      ],
+      "separateSprites": [
+        "body",
+        "jaw",
+        "tail",
+        "limbs",
+        "attack_fx"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-acm02ps2-001",
+      "work": "ACM02PS2",
+      "kind": "prototype",
+      "name": "Unreleased PS2 game",
+      "edition": "CheckSix_Ps2_Cancelled2002",
+      "sourceIds": [
+        "cutInfo",
+        "cutShots",
+        "cutEA"
+      ],
+      "priorId": "mega-cancelled-002",
+      "claim": "EA cancelled Oct 2002, not Gearbox 2013",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 2,
+      "requiredViews": [
+        "exact_version",
+        "source_frame",
+        "opposite_view_if_applicable"
+      ],
+      "separateSprites": [
+        "main",
+        "states"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-acm02ps2-002",
+      "work": "ACM02PS2",
+      "kind": "stage",
+      "name": "Sulaco salvage scenario",
+      "edition": "CheckSix_Ps2_Cancelled2002",
+      "sourceIds": [
+        "cutInfo",
+        "cutShots",
+        "cutEA"
+      ],
+      "priorId": null,
+      "claim": "Planned recovery mission, no shipped scene",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 2,
+      "requiredViews": [
+        "exact_version",
+        "source_frame",
+        "opposite_view_if_applicable"
+      ],
+      "separateSprites": [
+        "main",
+        "states"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-acm02ps2-003",
+      "work": "ACM02PS2",
+      "kind": "stage",
+      "name": "Three planned acts",
+      "edition": "CheckSix_Ps2_Cancelled2002",
+      "sourceIds": [
+        "cutInfo",
+        "cutShots",
+        "cutEA"
+      ],
+      "priorId": null,
+      "claim": "Three acts of about seven, not released",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 2,
+      "requiredViews": [
+        "exact_version",
+        "source_frame",
+        "opposite_view_if_applicable"
+      ],
+      "separateSprites": [
+        "main",
+        "states"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-acm02ps2-004",
+      "work": "ACM02PS2",
+      "kind": "prototype",
+      "name": "Queen shader demo failure",
+      "edition": "CheckSix_Ps2_Cancelled2002",
+      "sourceIds": [
+        "cutInfo",
+        "cutShots",
+        "cutEA"
+      ],
+      "priorId": null,
+      "claim": "Developer described partly transparent render failure",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 2,
+      "requiredViews": [
+        "exact_version",
+        "source_frame",
+        "opposite_view_if_applicable"
+      ],
+      "separateSprites": [
+        "main",
+        "states"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-acm02ps2-005",
+      "work": "ACM02PS2",
+      "kind": "concept",
+      "name": "Unnamed Xenomorph designs",
+      "edition": "CheckSix_Ps2_Cancelled2002",
+      "sourceIds": [
+        "cutInfo",
+        "cutShots",
+        "cutEA"
+      ],
+      "priorId": null,
+      "claim": "Reported novel designs without identified finished units",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 2,
+      "requiredViews": [
+        "exact_version",
+        "source_frame",
+        "opposite_view_if_applicable"
+      ],
+      "separateSprites": [
+        "main",
+        "states"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-acm02ps2-006",
+      "work": "ACM02PS2",
+      "kind": "concept",
+      "name": "Egg room",
+      "edition": "CheckSix_Ps2_Cancelled2002",
+      "sourceIds": [
+        "cutInfo",
+        "cutShots",
+        "cutEA"
+      ],
+      "priorId": null,
+      "claim": "Archived planned environment, not shipped",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 2,
+      "requiredViews": [
+        "exact_version",
+        "source_frame",
+        "opposite_view_if_applicable"
+      ],
+      "separateSprites": [
+        "main",
+        "states"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-acm02ps2-007",
+      "work": "ACM02PS2",
+      "kind": "prototype",
+      "name": "Unreleased animatic",
+      "edition": "CheckSix_Ps2_Cancelled2002",
+      "sourceIds": [
+        "cutInfo",
+        "cutShots",
+        "cutEA"
+      ],
+      "priorId": null,
+      "claim": "2021 recovered cinematic animatic not game retail",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 2,
+      "requiredViews": [
+        "exact_version",
+        "source_frame",
+        "opposite_view_if_applicable"
+      ],
+      "separateSprites": [
+        "main",
+        "states"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v74-acm02ps2-008",
+      "work": "ACM02PS2",
+      "kind": "concept",
+      "name": "Praetorian planned",
+      "edition": "CheckSix_Ps2_Cancelled2002",
+      "sourceIds": [
+        "cutInfo",
+        "cutShots",
+        "cutEA"
+      ],
+      "priorId": null,
+      "claim": "Named familiar enemy with no final mesh",
+      "evidenceStatus": "named_item_or_edition_text_pending_pixel_match",
+      "independentHosts": 2,
+      "requiredViews": [
+        "exact_version",
+        "source_frame",
+        "opposite_view_if_applicable"
+      ],
+      "separateSprites": [
+        "main",
+        "states"
+      ],
+      "inspectedViews": [],
+      "approvedViews": [],
+      "spriteCreated": false,
+      "productionAllowed": false,
+      "rights": "not_cleared"
+    }
+  ],
+  "thumbnailObservations": [
+    {
+      "work": "KON90",
+      "name": "Pink polyp boss",
+      "sourceId": "konPoly",
+      "description": "Search thumbnail: pink segmented organic mass with legs, species unidentified",
+      "method": "web_image_query_thumbnail",
+      "inspectedOn": "2026-11-30",
+      "certified": false
+    },
+    {
+      "work": "KON90",
+      "name": "Biomechanical boss",
+      "sourceId": "konPoly",
+      "description": "Search thumbnail: enormous blue and orange-eyed biomechanical multiappendage boss",
+      "method": "web_image_query_thumbnail",
+      "inspectedOn": "2026-11-30",
+      "certified": false
+    },
+    {
+      "work": "KON90",
+      "name": "Gold Power Loader",
+      "sourceId": "konLoader",
+      "description": "Search thumbnail: yellow loader against orange Xenomorph",
+      "method": "web_image_query_thumbnail",
+      "inspectedOn": "2026-11-30",
+      "certified": false
+    },
+    {
+      "work": "KON90",
+      "name": "Flying Alien",
+      "sourceId": "konWing",
+      "description": "Search thumbnail: pink winged Alien and another crawling pink creature",
+      "method": "web_image_query_thumbnail",
+      "inspectedOn": "2026-11-30",
+      "certified": false
+    },
+    {
+      "work": "TRILOGY96",
+      "name": "Facehugger",
+      "sourceId": "triPSHugger",
+      "description": "PS1 320x240 screenshot thumbnail: facehuggers near player's gun, radar in HUD",
+      "method": "web_image_query_thumbnail",
+      "inspectedOn": "2026-11-30",
+      "certified": false
+    }
+  ],
+  "discrepancies": [
+    {
+      "id": "v74-gap-1",
+      "work": "TRILOGY96",
+      "issue": "German PC censorship vs German PS1 partial retains Synthetics/Alien Handler",
+      "needsBuildVerification": true
+    },
+    {
+      "id": "v74-gap-2",
+      "work": "KON90",
+      "issue": "Japanese GX875 omits APC/Newt, and differs palette/Queen attack from nonJapan",
+      "needsBuildVerification": true
+    },
+    {
+      "id": "v74-gap-3",
+      "work": "ED86",
+      "issue": "255 vs 248 room counts in period magazines",
+      "needsBuildVerification": true
+    },
+    {
+      "id": "v74-gap-4",
+      "work": "ACT86US",
+      "issue": "1986 UK Electric Dreams and 1987 Spectrum US Version have different engines",
+      "needsBuildVerification": true
+    },
+    {
+      "id": "v74-gap-5",
+      "work": "ACM02PS2",
+      "issue": "Check Six PS2 cancelled October 2002; unshipped concepts not finished game",
+      "needsBuildVerification": true
+    },
+    {
+      "id": "v74-gap-6",
+      "work": "EXT03",
+      "issue": "Official EA manual 36 MB image screenshot failed, text only",
+      "needsBuildVerification": true
+    },
+    {
+      "id": "v74-gap-7",
+      "work": "MSX87",
+      "issue": "Period Japanese MSX Fan PDF searchable but not directly pixel inspected",
+      "needsBuildVerification": true
+    }
+  ],
+  "review": {
+    "records": 79,
+    "byGame": {
+      "EXT03": 15,
+      "TRILOGY96": 16,
+      "KON90": 18,
+      "ED86": 13,
+      "ACT86US": 6,
+      "MSX87": 3,
+      "ACM02PS2": 8
+    },
+    "sources": 29,
+    "thumbnailsInspected": 5,
+    "linked": 14,
+    "versionDiscrepancies": 7,
+    "retroCrossgameRepairs": 87,
+    "certifiedViews": 0,
+    "finalSprites": 0,
+    "rightsCleared": 0
+  },
+  "policy": {
+    "screenshotsNotCertified": true,
+    "conceptsNotRetail": true,
+    "regionsSeparate": true,
+    "manualTextNotTurnaround": true,
+    "noThirdPartyMediaCopied": true
+  }
+}
