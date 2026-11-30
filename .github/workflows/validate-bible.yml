@@ -428,6 +428,20 @@ jobs:
         with:
           name: aliens-fandom-v102-last-26-editions
           path: data/franchise/references/fandom-p2-edition-source-closure-v102.json
+      - name: Validate v1.03 selected 214 Fandom identities and historical QA rollup
+        run: |
+          python3 scripts/validate_fandom_rollup_v103.py
+          python3 scripts/export_fandom_rollup_v103.py --summary > /tmp/alien-fandom-v103-summary.json
+          python3 -c 'import json; d=json.load(open("/tmp/alien-fandom-v103-summary.json")); assert d["selectedCommunityNames"] == 214 and d["originalQAReferences"] == 1284 and d["newQATasks"] == 0 and d["certifiedSprites"] == 0'
+          python3 scripts/export_fandom_rollup_v103.py --csv > /tmp/alien-fandom-v103-review.csv
+      - name: Archive 214 Fandom media identity/source QA report
+        uses: actions/upload-artifact@v4
+        with:
+          name: aliens-fandom-214-evidence-rollup-v103
+          path: |
+            /tmp/alien-fandom-v103-summary.json
+            /tmp/alien-fandom-v103-review.csv
+            data/franchise/references/fandom-214-evidence-rollup-v103.json
       - name: Setup Node for isolated simulation spike
         uses: actions/setup-node@v4
         with:
