@@ -9,7 +9,7 @@ PIN="69f59858301ad94eadb18c68d73483dc16c4dd41"
 def get(p): return json.loads((ROOT/p).read_text(encoding="utf-8"))
 def validate():
     raw=(ROOT/SRC).read_bytes()
-    blob=hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\\0"+raw).hexdigest()
+    blob=hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
     assert blob==PIN,("alien_base canonical blob mismatch",blob)
     data=json.loads(raw)
     v79=get("data/franchise/references/original-caste-variant-gap-v79.json")
