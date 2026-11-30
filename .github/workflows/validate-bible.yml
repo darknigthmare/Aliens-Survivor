@@ -130,6 +130,19 @@ jobs:
           path: |
             /tmp/game-specific-orders-v71.json
             /tmp/game-specific-orders-v71.csv
+      - name: Validate PSP/mobile/PC game evidence v0.72
+        run: |
+          python3 scripts/validate_mobile_psp_references_v72.py
+          python3 scripts/build_mobile_psp_workorders_v72.py > /tmp/psp-mobile-orders-v72.json
+          python3 scripts/build_mobile_psp_workorders_v72.py --csv > /tmp/psp-mobile-orders-v72.csv
+          python3 -c 'import json; d=json.load(open("/tmp/psp-mobile-orders-v72.json")); assert d["count"] >= 120 and d["ready"] == 0 and d["hardGameplayExclusions"] == 4'
+      - name: Upload v0.72 multi-view workorders
+        uses: actions/upload-artifact@v4
+        with:
+          name: psp-mobile-game-references-v72
+          path: |
+            /tmp/psp-mobile-orders-v72.json
+            /tmp/psp-mobile-orders-v72.csv
       - name: Setup Node for isolated simulation spike
         uses: actions/setup-node@v4
         with:
