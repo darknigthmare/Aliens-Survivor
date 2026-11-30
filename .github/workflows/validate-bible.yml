@@ -322,6 +322,19 @@ jobs:
         with:
           name: alien-cut-concept-source-locators-v93
           path: data/franchise/references/cut-concepts-source-locator-v93.json
+      - name: Validate v0.94 official Alien Isolation 2 pre-alpha media identity
+        run: |
+          python3 scripts/validate_isolation2_v94.py
+          python3 scripts/export_isolation2_research_v94.py --summary > /tmp/alien-isolation2-v94-summary.json
+          python3 -c 'import json; d=json.load(open("/tmp/alien-isolation2-v94-summary.json")); assert d["referenceSubjects"] == 38 and d["conditionalResearchTasks"] == 304 and d["approvedSprites"] == 0 and d["releaseStatus"] == "UNRELEASED_DATE_TBD"'
+          python3 scripts/export_isolation2_research_v94.py --csv > /tmp/alien-isolation2-v94-workorders.csv
+      - name: Upload official pre-alpha Isolation 2 reference workorders
+        uses: actions/upload-artifact@v4
+        with:
+          name: alien-isolation2-prealpha-2026-v94
+          path: |
+            /tmp/alien-isolation2-v94-summary.json
+            /tmp/alien-isolation2-v94-workorders.csv
       - name: Setup Node for isolated simulation spike
         uses: actions/setup-node@v4
         with:
