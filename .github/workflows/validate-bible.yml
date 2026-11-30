@@ -200,6 +200,21 @@ jobs:
             /tmp/underreferenced-v76-summary.json
             /tmp/underreferenced-v76.json
             /tmp/underreferenced-v76.csv
+      - name: Validate v0.77 gameplay-first caste/weapon source provenance and edition coverage
+        run: |
+          python3 scripts/validate_gameplay_gap_v77.py --validate
+          python3 scripts/validate_gameplay_gap_v77.py --summary > /tmp/gameplay-gap-v77-summary.json
+          python3 scripts/validate_gameplay_gap_v77.py --csv > /tmp/gameplay-gap-v77.csv
+          python3 scripts/validate_gameplay_gap_v77.py > /tmp/gameplay-gap-v77.json
+          python3 -c 'import json; d=json.load(open("/tmp/gameplay-gap-v77.json")); assert d["summary"]["gameplayGapRecords"] == 277 and d["summary"]["verifiedVideoFrames"] == 0'
+      - name: Upload v0.77 277 gameplay-based missing caste and weapon workorders
+        uses: actions/upload-artifact@v4
+        with:
+          name: gameplay-caste-weapon-qa-v77
+          path: |
+            /tmp/gameplay-gap-v77-summary.json
+            /tmp/gameplay-gap-v77.json
+            /tmp/gameplay-gap-v77.csv
       - name: Setup Node for isolated simulation spike
         uses: actions/setup-node@v4
         with:
