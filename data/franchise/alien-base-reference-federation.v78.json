@@ -12,7 +12,9 @@
     "originalGitSHAIdentical": 175,
     "referenceJSON": 96,
     "bytes": 3807015,
-    "existingEntityIdsPreserved": true
+    "existingEntityIdsPreserved": true,
+    "centralCommitSha": "7f707120e1849b399172b7e19a9fd84f9f557378",
+    "mergePullRequest": 33
   },
   "consumer": {
     "repository": "darknigthmare/Aliens-Survivor",
