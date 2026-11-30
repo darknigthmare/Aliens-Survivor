@@ -1,5 +1,5 @@
 import test from "node:test";import assert from "node:assert/strict";import fs from "node:fs";
-import {create,step,choose,layout,field,center,COLS,TILE,move,fits,clearLine,addEnemy,snapshot,IDS,TICK,DURATION,deploy,evolve,toggleDoor,DOOR_DEFS,doorCenter,rebuildNav,pathClear,WEAPON_DEFS,ELITE_TIMES,PASSIVE_IDS,passiveSlots,passiveRank,equipWeapon,raisePassive,upgradeOffers,MISSION_DEFS,CACHE_DEFS,interactCache,cacheCount,canExtract} from "./core.mjs";
+import {create,step,choose,layout,field,center,COLS,TILE,move,fits,clearLine,addEnemy,addHatchlingCluster,snapshot,IDS,TICK,DURATION,deploy,evolve,toggleDoor,DOOR_DEFS,doorCenter,rebuildNav,pathClear,WEAPON_DEFS,ELITE_TIMES,PASSIVE_IDS,passiveSlots,passiveRank,equipWeapon,raisePassive,upgradeOffers,MISSION_DEFS,CACHE_DEFS,interactCache,cacheCount,canExtract} from "./core.mjs";
 import {serializeRun,restoreRun} from "./save.mjs";
 const at=(x,y)=>y*COLS+x;
 const read=f=>JSON.parse(fs.readFileSync(new URL("../data/"+f+".json",import.meta.url),"utf8"));
@@ -88,4 +88,40 @@ test("v5 refuses tampered cache position, flag or invalid mission",()=>{
     const d=structuredClone(raw);edit(d);assert.throws(()=>restoreRun(JSON.stringify(d)));
   }
   assert.equal(CACHE_DEFS.length,3);
+});
+
+test("KESTREL v84 hatchling cluster has three separate colliders and is saveable",()=>{
+  const s=create(41);s.nextSpawn=999999;s.p.reload=9999;
+  const h=addHatchlingCluster(s,s.p.x+120,s.p.y);
+  assert.equal(h.length,3);assert.equal(s.enemies.length,3);
+  assert.equal(new Set(h.map(e=>e.id)).size,3);
+  assert.equal(new Set(h.map(e=>e.groupId)).size,1);
+  assert(h.every(e=>e.type==="ori_hatchling_cluster"&&e.r===5&&e.hp===9));
+  assert.equal(serializeRun(restoreRun(serializeRun(s))),serializeRun(s));
+});
+test("KESTREL v84 pressure hunter charges with telegraph only during salvage alarm",()=>{
+  const s=create(51,"weapon_m41a","mission_salvage");s.nextSpawn=999999;s.p.reload=9999;
+  const e=addEnemy(s,"ori_pressure_hunter",s.p.x+160,s.p.y);assert(e);
+  const start=e.x;s.alarmUntil=900;
+  step(s);assert.equal(e.chargeWindup,30);
+  for(let i=0;i<30;i++)step(s);
+  assert.equal(e.chargeWindup,0);assert.equal(e.chargeTicks,28);
+  step(s);assert(e.x<start);assert(e.chargeTicks<28);
+  const restored=restoreRun(serializeRun(s));
+  for(let i=0;i<35;i++){step(s);step(restored);}
+  assert.equal(snapshot(restored),snapshot(s));
+});
+test("KESTREL v84 pressure hunter does not arm charge without objective alarm",()=>{
+  const s=create(52);s.nextSpawn=999999;s.p.reload=9999;
+  const e=addEnemy(s,"ori_pressure_hunter",s.p.x+160,s.p.y);assert(e);
+  e.speed=0;for(let i=0;i<35;i++)step(s);
+  assert.equal(e.chargeWindup,0);assert.equal(e.chargeTicks,0);
+});
+test("KESTREL v84 sentinel approaches a protected egg instead of chasing a distant marine",()=>{
+  const s=create(67);s.nextSpawn=999999;s.p.reload=9999;
+  const e=addEnemy(s,"ori_hive_sentinel",s.p.x+110,s.p.y);
+  const egg=addEnemy(s,"egg",s.p.x+180,s.p.y);
+  assert(e&&egg);const x=e.x;
+  step(s);assert(e.x>x);assert.equal(e.type,"ori_hive_sentinel");
+  assert.equal(serializeRun(restoreRun(serializeRun(s))),serializeRun(s));
 });
