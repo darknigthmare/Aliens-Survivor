@@ -1,5 +1,5 @@
 import test from "node:test";import assert from "node:assert/strict";import fs from "node:fs";
-import {create,step,choose,layout,field,center,COLS,TILE,move,fits,clearLine,addEnemy,addHatchlingCluster,snapshot,IDS,TICK,DURATION,deploy,evolve,toggleDoor,DOOR_DEFS,doorCenter,rebuildNav,pathClear,WEAPON_DEFS,ELITE_TIMES,PASSIVE_IDS,passiveSlots,passiveRank,equipWeapon,raisePassive,upgradeOffers,MISSION_DEFS,CACHE_DEFS,interactCache,cacheCount,canExtract} from "./core.mjs";
+import {create,step,choose,layout,field,center,COLS,TILE,move,fits,clearLine,addEnemy,addHatchlingCluster,snapshot,IDS,TICK,DURATION,deploy,evolve,toggleDoor,DOOR_DEFS,doorCenter,rebuildNav,pathClear,WEAPON_DEFS,ELITE_TIMES,PASSIVE_IDS,passiveSlots,passiveRank,equipWeapon,raisePassive,upgradeOffers,MISSION_DEFS,CACHE_DEFS,interactCache,cacheCount,canExtract,FLOODED_ZONES,COOLANT_BANKS,inFloodZone,inCoolantBank,isEnemyConcealed} from "./core.mjs";
 import {serializeRun,restoreRun} from "./save.mjs";
 const at=(x,y)=>y*COLS+x;
 const read=f=>JSON.parse(fs.readFileSync(new URL("../data/"+f+".json",import.meta.url),"utf8"));
@@ -168,4 +168,118 @@ test("KESTREL v85 juveniles flank on separate sides, not a fused collider",()=>{
   assert(h[0].y>start[0]);assert(h[2].y<start[2]);
   assert.equal(new Set(h.map(e=>e.id)).size,3);
   assert.equal(serializeRun(restoreRun(serializeRun(s))),serializeRun(s));
+});
+
+test("v86 industrial flood and vapor footprints stay on traversable room floors",()=>{
+  const g=layout();
+  for(const z of [...FLOODED_ZONES,...COOLANT_BANKS]){
+    const x=(z.x+z.w/2)*TILE,y=(z.y+z.h/2)*TILE;
+    assert(fits(g,x,y,10),z.id);
+  }
+  assert.equal(FLOODED_ZONES.length,2);
+  assert.equal(COOLANT_BANKS.length,2);
+});
+test("v86 brine runner swims swiftly on flooded deck but slows on dry floor",()=>{
+  const s=create(61);s.nextSpawn=999999;s.p.reload=99999;
+  Object.assign(s.p,center(7,25));
+  const wp=center(13,25),dp=center(7,22);
+  const wet=addEnemy(s,"ori_brine_runner",wp.x,wp.y);
+  const dry=addEnemy(s,"ori_brine_runner",dp.x,dp.y);
+  assert(wet&&dry);assert(inFloodZone(wet.x,wet.y));assert(!inFloodZone(dry.x,dry.y));
+  const w={x:wet.x,y:wet.y},d={x:dry.x,y:dry.y};
+  step(s);
+  const wetDistance=Math.hypot(wet.x-w.x,wet.y-w.y);
+  const dryDistance=Math.hypot(dry.x-d.x,dry.y-d.y);
+  assert(wetDistance>dryDistance*1.6);
+  assert.equal(serializeRun(restoreRun(serializeRun(s))),serializeRun(s));
+});
+test("v86 vapor concealment stops automatic aim until a motion-tracker scan",()=>{
+  const s=create(62);s.nextSpawn=999999;
+  const p=center(14,21),e=addEnemy(s,"ori_coolant_stalker",p.x,p.y);
+  assert(e&&inCoolantBank(e.x,e.y));assert(isEnemyConcealed(s,e));
+  step(s);assert.equal(s.p.ammo,30);
+  s.radarUntil=s.tick+180;assert(!isEnemyConcealed(s,e));
+  step(s);assert.equal(s.p.ammo,29);
+  assert.equal(serializeRun(restoreRun(serializeRun(s))),serializeRun(s));
+});
+test("v86 coolant stalker telegraphs and lunges out of vapor without teleport",()=>{
+  const s=create(63);s.nextSpawn=999999;s.p.reload=99999;
+  const p=center(13,21),e=addEnemy(s,"ori_coolant_stalker",p.x,p.y);
+  assert(e&&inCoolantBank(e.x,e.y));
+  step(s);assert.equal(e.ambushWindup,24);
+  for(let i=0;i<24;i++)step(s);
+  assert.equal(e.ambushTicks,18);
+  const before=e.x;step(s);
+  assert(e.x<before);assert(before-e.x<5);
+  assert.equal(serializeRun(restoreRun(serializeRun(s))),serializeRun(s));
+});
+test("v86 slag bulwark blocks frontal shots and exposes joints to rear fire",()=>{
+  const s=create(64);s.nextSpawn=999999;s.p.reload=99999;
+  const e=addEnemy(s,"ori_slag_bulwark",s.p.x+150,s.p.y);
+  assert(e);e.debrisReady=99999;e.facingAngle=Math.PI;
+  const hp=e.hp;
+  s.bullets.push({x:e.x-7,y:e.y,vx:480,vy:0,damage:10,life:9});
+  step(s);assert.equal(e.hp,hp-4);
+  const afterFront=e.hp;
+  s.bullets.push({x:e.x+7,y:e.y,vx:-480,vy:0,damage:10,life:9});
+  step(s);assert.equal(e.hp,afterFront-10);
+  assert(e.guardBrokenUntil>s.tick);
+  assert.equal(serializeRun(restoreRun(serializeRun(s))),serializeRun(s));
+});
+test("v86 slag scrap is a discrete projectile and never creates an acid puddle",()=>{
+  const s=create(65);s.nextSpawn=999999;s.p.reload=99999;
+  const e=addEnemy(s,"ori_slag_bulwark",s.p.x+150,s.p.y);
+  assert(e);e.debrisWindup=2;e.debrisAngle=Math.PI;
+  step(s);step(s);
+  assert(s.enemyShots.some(x=>x.kind==="scrap"));
+  s.enemyShots.forEach(b=>b.life=1);
+  step(s);assert.equal(s.acid.length,0);
+  assert.equal(serializeRun(restoreRun(serializeRun(s))),serializeRun(s));
+});
+test("v86 chamber guardian sweeps a nearby player when eggs remain alive",()=>{
+  const s=create(66);s.nextSpawn=999999;s.p.reload=99999;
+  const egg=addEnemy(s,"egg",s.p.x+120,s.p.y);
+  const e=addEnemy(s,"ori_chamber_guardian",s.p.x+60,s.p.y);
+  assert(egg&&e);
+  step(s);assert.equal(e.tailWindup,26);
+  for(let i=0;i<26;i++)step(s);
+  assert(s.p.hp<100);assert(s.effects.some(x=>x.kind==="tail_sweep"));
+  assert.equal(serializeRun(restoreRun(serializeRun(s))),serializeRun(s));
+});
+test("v86 guardian uses a physical intercept point between the nest and Marine",()=>{
+  const s=create(67);s.nextSpawn=999999;s.p.reload=99999;
+  const egg=addEnemy(s,"egg",s.p.x+200,s.p.y);
+  const e=addEnemy(s,"ori_chamber_guardian",s.p.x+120,s.p.y);
+  assert(egg&&e);
+  const x=e.x;step(s);
+  assert(e.x>x);
+});
+test("v86 save rejects unknown enemy projectile types and malformed ambush state",()=>{
+  const s=create(68);s.nextSpawn=999999;
+  const e=addEnemy(s,"ori_coolant_stalker",center(14,21).x,center(14,21).y);assert(e);
+  const d=JSON.parse(serializeRun(s));
+  const broken=structuredClone(d);broken.run.enemies[0].ambushTicks=9999;
+  assert.throws(()=>restoreRun(JSON.stringify(broken)));
+  const badShot=structuredClone(d);
+  badShot.run.enemyShots=[{x:s.p.x,y:s.p.y,vx:10,vy:0,damage:1,life:10,kind:"unknown"}];
+  assert.throws(()=>restoreRun(JSON.stringify(badShot)));
+});
+
+test("v86 coverage register enumerates exactly nine available original prototype roles",()=>{
+  const roster=read("original-expansion").enemies;
+  const coverage=read("prototype-kestrel-coverage.v86");
+  assert.equal(coverage.quality.roles,20);
+  assert.equal(coverage.roles.length,roster.length);
+  assert.equal(coverage.quality.prototypePartial,9);
+  assert.equal(coverage.quality.specOnly,11);
+  assert.equal(coverage.quality.certifiedSprites,0);
+  assert.deepEqual(new Set(coverage.roles.map(x=>x.id)),new Set(roster.map(x=>x.id)));
+  const s=create(71);s.nextSpawn=999999;
+  for(const entry of coverage.roles){
+    assert.equal(entry.fullGameIntegration,false);
+    assert.equal(entry.spriteStatus,"missing_not_1to1");
+    assert.equal(entry.licensedAssetsCopied,false);
+    const e=addEnemy(s,entry.id,s.p.x+120,s.p.y);
+    assert.equal(Boolean(e),entry.gameplayStatus==="prototype_partial",entry.id);
+  }
 });
