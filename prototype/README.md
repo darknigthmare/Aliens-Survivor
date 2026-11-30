@@ -1,6 +1,12 @@
 # Prototype technique P0 — original outpost
 Lancer depuis la racine du dépôt avec `python3 -m http.server 8000`, puis ouvrir http://localhost:8000/prototype/. Sans dépendance ni réseau externe. Tests : `node --test prototype/core.test.mjs`.
 
+## État actuel (v0.87, 30 novembre 2026)
+
+Le prototype reste un banc d'essai **top-down debug sans sprites 1:1**, mais inclut désormais 12 équipements de test, deux contrats, sas, six salles connectées, élites intermédiaires, sauvegardes locales et **14 rôles ennemis KESTREL originaux partiellement implémentés sur 20 rôles définis**. Les deux zones inondées, deux banques de vapeur, deux secteurs chauds et deux empilements de fret collidables alimentent des comportements réellement distincts. La migration `layoutRevision: 2` préserve les anciennes sauvegardes v5 pour les acteurs couverts par de nouveaux conteneurs. Voir [chapitre 117](../docs/bible/117_KESTREL_INDUSTRIAL_ECOSYSTEM.md) et [registre de couverture](../data/prototype-kestrel-coverage.v87.json). Aucun PNG de nouvelle caste n'est certifié.
+
+## Banc d'essai initial (historique : avant les améliorations ci-dessous)
+
 Ce spike est distinct de la production finale : carte originale à six salles reliées, géométrie temporaire, simulation 60 ticks/s, déplacement clavier/tactile, M41A de test, trois archétypes de menace, XP et choix, acide, radar schématique, élite de test et extraction à six minutes. Aucun asset Alien commercial n'est embarqué. Les valeurs ne sont pas équilibrées. La carte ne représente pas le plan canonique de Hadley's Hope; l'élite n'est pas une Reine. Pas de sauvegarde, gamepad, son, IA avancée, door interactions, évolution de recette, benchmark 500/1500, sprites 1:1 ou intégration des autres modes. Tests de logique automatisés; le navigateur, la lisibilité et le parcours complet restent à tester manuellement.
 
 ## v0.60
