@@ -421,6 +421,13 @@ jobs:
             /tmp/alien-p2-v101-review.csv
             data/franchise/references/fandom-p2-remaining-crosswalk-v101.json
             data/franchise/references/dbd-alien-costume-2026-identity-v101.json
+      - name: Validate v1.02 original-media attribution for last 26 P2 leads
+        run: python3 scripts/validate_fandom_p2_v102.py
+      - name: Archive v1.02 original game, book, toy and RPG media leads
+        uses: actions/upload-artifact@v4
+        with:
+          name: aliens-fandom-v102-last-26-editions
+          path: data/franchise/references/fandom-p2-edition-source-closure-v102.json
       - name: Setup Node for isolated simulation spike
         uses: actions/setup-node@v4
         with:
