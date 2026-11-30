@@ -406,6 +406,21 @@ jobs:
         with:
           name: aliens-fandom-v100-sources
           path: data/franchise/references/fandom-p2-source-identity-v100.json
+      - name: Validate v1.01 60 P2 source/edition overlays and DBD Alien 2026 cosmetics
+        run: |
+          python3 scripts/validate_fandom_p2_v101.py
+          python3 scripts/export_fandom_p2_v101.py --summary > /tmp/alien-p2-v101-summary.json
+          python3 -c 'import json; d=json.load(open("/tmp/alien-p2-v101-summary.json")); assert d["remainingP2Examined"] == 60 and d["specificSourceLeads"] == 34 and d["stillCategoryOnly"] == 26 and d["priorWorkordersReused"] == 360 and d["newWorkordersCreated"] == 0'
+          python3 scripts/export_fandom_p2_v101.py --csv > /tmp/alien-p2-v101-review.csv
+      - name: Preserve source-only v1.01 Alien and Dead by Daylight QA
+        uses: actions/upload-artifact@v4
+        with:
+          name: aliens-p2-remainder-dbd-source-qa-v101
+          path: |
+            /tmp/alien-p2-v101-summary.json
+            /tmp/alien-p2-v101-review.csv
+            data/franchise/references/fandom-p2-remaining-crosswalk-v101.json
+            data/franchise/references/dbd-alien-costume-2026-identity-v101.json
       - name: Setup Node for isolated simulation spike
         uses: actions/setup-node@v4
         with:
