@@ -155,7 +155,7 @@ export function addEnemy(s,type,x,y){
     ...(type==="ori_pressure_hunter"?{chargeWindup:0,chargeTicks:0,chargeAngle:0,chargeReady:0,staggerUntil:0}:{}),
     ...(type==="ori_hatchling_cluster"?{groupId:0}:{}),
     ...(type==="ori_resin_worker"?{resinWindup:0,resinReady:0}:{}),
-    ...(type==="ori_slag_bulwark"?{facingAngle:0,guardBrokenUntil:0,debrisWindup:0,debrisReady:0,debrisAngle:0}:{}),
+    ...(type==="ori_slag_bulwark"?{facingAngle:Math.atan2(s.p.y-y,s.p.x-x),guardBrokenUntil:0,debrisWindup:0,debrisReady:0,debrisAngle:0}:{}),
     ...(type==="ori_coolant_stalker"?{ambushWindup:0,ambushTicks:0,ambushAngle:0,ambushReady:0}:{}),
     ...(type==="ori_chamber_guardian"?{tailWindup:0,tailReady:0,tailAngle:0}:{})};
   if(type==="ori_hatchling_cluster")e.groupId=e.id;
