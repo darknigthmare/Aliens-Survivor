@@ -513,6 +513,76 @@
       "approvedArtViews": [],
       "rights": "not_cleared",
       "productionAllowed": false
+    },
+    "PRIMAL_FULL": {
+      "url": "https://www.youtube.com/watch?v=BFL4u_7Yd0Q",
+      "kind": "retail_expansion_all_three_campaigns_longplay",
+      "scope": "Primal Hunt 2002 PC full Predalien/Predator/Corporate campaign; NOT AVP2 2001 retail",
+      "downloadedMedia": false,
+      "videoFramesWatched": false,
+      "approvedArtViews": [],
+      "rights": "not_cleared",
+      "productionAllowed": false
+    },
+    "PRIMAL_TIMED": {
+      "url": "https://www.youtube.com/watch?v=aHLIChEjr8M",
+      "kind": "mixed_game_full_chronological_cut_uploader_chapters",
+      "scope": "Fan edit mixing two separate games; explicit Primal Hunt timestamps, NEVER use non-Primal AVP2 scenes",
+      "downloadedMedia": false,
+      "videoFramesWatched": false,
+      "approvedArtViews": [],
+      "rights": "not_cleared",
+      "productionAllowed": false
+    },
+    "PRIMAL_GUIDE": {
+      "url": "https://www.avpgalaxy.net/games/avp2/predator-weapons/",
+      "kind": "game_specific_predator_primal_hunt_labels",
+      "scope": "Energy Flechette, Self Destruct Primal Hunt only",
+      "downloadedMedia": false,
+      "videoFramesWatched": false,
+      "approvedArtViews": [],
+      "rights": "not_cleared",
+      "productionAllowed": false
+    },
+    "ROGUE24_FULL": {
+      "url": "https://www.youtube.com/watch?v=6hz8E9lHGDY",
+      "kind": "psvr2_full_game_playthrough_video",
+      "scope": "2024 PSVR2 retail VR full-game recording, edited; original VR, NOT Evolved Edition 2025",
+      "downloadedMedia": false,
+      "videoFramesWatched": false,
+      "approvedArtViews": [],
+      "rights": "not_cleared",
+      "productionAllowed": false
+    },
+    "ROGUE24_DEV": {
+      "url": "https://blog.playstation.com/2024/11/18/alien-rogue-incursion-new-story-trailer-gameplay-details/",
+      "kind": "developer_weapon_inventory",
+      "scope": "2024 publisher-linked dev list M41 Prototype, Shotgun, Revolver, Tacticals; Motion Tracker Plasma Torch Health Stims Tablet",
+      "downloadedMedia": false,
+      "videoFramesWatched": false,
+      "approvedArtViews": [],
+      "rights": "not_cleared",
+      "productionAllowed": false
+    },
+    "ROGUE24_HANDS": {
+      "url": "https://blog.fr.playstation.com/2024/10/28/prise-en-main-dalien-rogue-incursion-sur-ps-vr2/",
+      "kind": "official_preview_hands_on_text",
+      "scope": "2024 PSVR2 preliminary hands-on with VR inventory, manually reload revolver, tracker placeable, no approved retail model",
+      "downloadedMedia": false,
+      "videoFramesWatched": false,
+      "approvedArtViews": [],
+      "rights": "not_cleared",
+      "productionAllowed": false
+    },
+    "ROGUE24_VR_SITE": {
+      "url": "https://alienrogueincursion.com/vr/",
+      "kind": "developer_original_vr_features",
+      "scope": "Full-body VR loadout differs from Evolved flat screen 2025",
+      "downloadedMedia": false,
+      "videoFramesWatched": false,
+      "approvedArtViews": [],
+      "rights": "not_cleared",
+      "productionAllowed": false
     }
   },
   "anchors": {
@@ -1096,6 +1166,54 @@
       "sourceId": "EVOL13_IOS15",
       "at": "0:00",
       "label": "2015 iOS remastered Alien missions 1–3 start only",
+      "provenance": "uploader_chapter_marker_NOT_frame_verified"
+    },
+    "PRIMAL_TIMED_pred1": {
+      "sourceId": "PRIMAL_TIMED",
+      "at": "1:09",
+      "label": "Primal Hunt Predator Mission 1",
+      "provenance": "uploader_chapter_marker_NOT_frame_verified"
+    },
+    "PRIMAL_TIMED_pred2a": {
+      "sourceId": "PRIMAL_TIMED",
+      "at": "21:04",
+      "label": "Primal Hunt Predator mission 2 part 1 + Predalien mission 1",
+      "provenance": "uploader_chapter_marker_NOT_frame_verified"
+    },
+    "PRIMAL_TIMED_corp1": {
+      "sourceId": "PRIMAL_TIMED",
+      "at": "47:10",
+      "label": "Primal Hunt Corporate mission 1",
+      "provenance": "uploader_chapter_marker_NOT_frame_verified"
+    },
+    "PRIMAL_TIMED_corp2": {
+      "sourceId": "PRIMAL_TIMED",
+      "at": "1:13:45",
+      "label": "Primal Hunt Corporate mission 2",
+      "provenance": "uploader_chapter_marker_NOT_frame_verified"
+    },
+    "PRIMAL_TIMED_pred3": {
+      "sourceId": "PRIMAL_TIMED",
+      "at": "1:22:21",
+      "label": "Primal Hunt Predator mission 3",
+      "provenance": "uploader_chapter_marker_NOT_frame_verified"
+    },
+    "PRIMAL_TIMED_corp3": {
+      "sourceId": "PRIMAL_TIMED",
+      "at": "1:32:04",
+      "label": "Primal Hunt Corporate mission 3",
+      "provenance": "uploader_chapter_marker_NOT_frame_verified"
+    },
+    "PRIMAL_TIMED_alien2": {
+      "sourceId": "PRIMAL_TIMED",
+      "at": "1:38:33",
+      "label": "Primal Hunt Predalien mission 2",
+      "provenance": "uploader_chapter_marker_NOT_frame_verified"
+    },
+    "PRIMAL_TIMED_alien3": {
+      "sourceId": "PRIMAL_TIMED",
+      "at": "1:52:45",
+      "label": "Primal Hunt Predalien mission 3",
       "provenance": "uploader_chapter_marker_NOT_frame_verified"
     }
   },
@@ -12779,6 +12897,1205 @@
       "gameplayFramesVerified": [],
       "rights": "not_cleared",
       "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-254",
+      "gameCode": "PRIMAL02",
+      "group": "primal_hunt_expansion_only_gameplay",
+      "gameEdition": "AVP2 Primal Hunt 2002 PC retail expansion, not AVP2 PC 2001",
+      "name": "Predator artifact activation",
+      "kind": "campaign_item",
+      "parentName": "Predator",
+      "detail": "Stasis artifact prop active state and aura; not franchise standard weapon",
+      "sourceIds": [
+        "PRIMAL_TIMED",
+        "PRIMAL_FULL",
+        "PRIMAL_GUIDE"
+      ],
+      "videoAnchor": "PRIMAL_TIMED_pred1",
+      "anchorConfidence": "uploader_timestamp_only_unwatched",
+      "documentarySupport": [
+        "PRIMAL_FULL",
+        "PRIMAL_GUIDE"
+      ],
+      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "idle",
+        "held",
+        "armed",
+        "used",
+        "broken"
+      ],
+      "specificCheck": "Chronological cut combines two games, every referenced chapter must explicitly say Primal Hunt; compare to standalone expansion.",
+      "continuityFlags": [
+        "EXPANSION_ONLY"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-255",
+      "gameCode": "PRIMAL02",
+      "group": "primal_hunt_expansion_only_gameplay",
+      "gameEdition": "AVP2 Primal Hunt 2002 PC retail expansion, not AVP2 PC 2001",
+      "name": "Predator Energy Flechette burst",
+      "kind": "expansion_weapon",
+      "parentName": "Predator",
+      "detail": "Wrist-mounted energy flechettes, bolts separate",
+      "sourceIds": [
+        "PRIMAL_TIMED",
+        "PRIMAL_FULL",
+        "PRIMAL_GUIDE"
+      ],
+      "videoAnchor": "PRIMAL_TIMED_pred2a",
+      "anchorConfidence": "uploader_timestamp_only_unwatched",
+      "documentarySupport": [
+        "PRIMAL_FULL",
+        "PRIMAL_GUIDE"
+      ],
+      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "gun_body",
+        "hold_pose",
+        "muzzle_fx",
+        "projectile",
+        "impact_fx",
+        "reload"
+      ],
+      "specificCheck": "Chronological cut combines two games, every referenced chapter must explicitly say Primal Hunt; compare to standalone expansion.",
+      "continuityFlags": [
+        "PRIMAL_HUNT_ONLY"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-256",
+      "gameCode": "PRIMAL02",
+      "group": "primal_hunt_expansion_only_gameplay",
+      "gameEdition": "AVP2 Primal Hunt 2002 PC retail expansion, not AVP2 PC 2001",
+      "name": "Predator Self Destruct countdown",
+      "kind": "expansion_multiplayer_ability",
+      "parentName": "Predator",
+      "detail": "Campaign does not prove multiplayer-only mechanic; external guide includes expansion feature",
+      "sourceIds": [
+        "PRIMAL_TIMED",
+        "PRIMAL_FULL",
+        "PRIMAL_GUIDE"
+      ],
+      "videoAnchor": "PRIMAL_TIMED_pred3",
+      "anchorConfidence": "uploader_timestamp_only_unwatched",
+      "documentarySupport": [
+        "PRIMAL_FULL",
+        "PRIMAL_GUIDE"
+      ],
+      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "telegraph",
+        "pose_attack",
+        "moving_part",
+        "impact_fx",
+        "recovery"
+      ],
+      "specificCheck": "Chronological cut combines two games, every referenced chapter must explicitly say Primal Hunt; compare to standalone expansion.",
+      "continuityFlags": [
+        "PRIMAL_HUNT_MP_ONLY",
+        "NOT_SEEN_IN_CAMPAIGN"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-257",
+      "gameCode": "PRIMAL02",
+      "group": "primal_hunt_expansion_only_gameplay",
+      "gameEdition": "AVP2 Primal Hunt 2002 PC retail expansion, not AVP2 PC 2001",
+      "name": "Corporate Dunya heavy sidearm",
+      "kind": "corporate_weapon",
+      "parentName": "Dunya",
+      "detail": "Corporate mercenary personal weapons should not be merged with Marine AVP2",
+      "sourceIds": [
+        "PRIMAL_TIMED",
+        "PRIMAL_FULL",
+        "PRIMAL_GUIDE"
+      ],
+      "videoAnchor": "PRIMAL_TIMED_corp1",
+      "anchorConfidence": "uploader_timestamp_only_unwatched",
+      "documentarySupport": [
+        "PRIMAL_FULL",
+        "PRIMAL_GUIDE"
+      ],
+      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "gun_body",
+        "hold_pose",
+        "muzzle_fx",
+        "projectile",
+        "impact_fx",
+        "reload"
+      ],
+      "specificCheck": "Chronological cut combines two games, every referenced chapter must explicitly say Primal Hunt; compare to standalone expansion.",
+      "continuityFlags": [
+        "CORPORATE_CAMPAIGN"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-258",
+      "gameCode": "PRIMAL02",
+      "group": "primal_hunt_expansion_only_gameplay",
+      "gameEdition": "AVP2 Primal Hunt 2002 PC retail expansion, not AVP2 PC 2001",
+      "name": "Corporate sentry deployable",
+      "kind": "expansion_equipment",
+      "parentName": "Corporate",
+      "detail": "Set or operated turret separate from standard 2001 marine",
+      "sourceIds": [
+        "PRIMAL_TIMED",
+        "PRIMAL_FULL",
+        "PRIMAL_GUIDE"
+      ],
+      "videoAnchor": "PRIMAL_TIMED_corp2",
+      "anchorConfidence": "uploader_timestamp_only_unwatched",
+      "documentarySupport": [
+        "PRIMAL_FULL",
+        "PRIMAL_GUIDE"
+      ],
+      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "idle",
+        "held",
+        "armed",
+        "used",
+        "broken"
+      ],
+      "specificCheck": "Chronological cut combines two games, every referenced chapter must explicitly say Primal Hunt; compare to standalone expansion.",
+      "continuityFlags": [
+        "EXPANSION_ONLY"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-259",
+      "gameCode": "PRIMAL02",
+      "group": "primal_hunt_expansion_only_gameplay",
+      "gameEdition": "AVP2 Primal Hunt 2002 PC retail expansion, not AVP2 PC 2001",
+      "name": "Corporate turret gun",
+      "kind": "expansion_equipment",
+      "parentName": "Corporate",
+      "detail": "Automated defense and muzzle FX; specific pickup verifying pending",
+      "sourceIds": [
+        "PRIMAL_TIMED",
+        "PRIMAL_FULL",
+        "PRIMAL_GUIDE"
+      ],
+      "videoAnchor": "PRIMAL_TIMED_corp3",
+      "anchorConfidence": "uploader_timestamp_only_unwatched",
+      "documentarySupport": [
+        "PRIMAL_FULL",
+        "PRIMAL_GUIDE"
+      ],
+      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "idle",
+        "held",
+        "armed",
+        "used",
+        "broken"
+      ],
+      "specificCheck": "Chronological cut combines two games, every referenced chapter must explicitly say Primal Hunt; compare to standalone expansion.",
+      "continuityFlags": [
+        "EXPANSION_ONLY"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-260",
+      "gameCode": "PRIMAL02",
+      "group": "primal_hunt_expansion_only_gameplay",
+      "gameEdition": "AVP2 Primal Hunt 2002 PC retail expansion, not AVP2 PC 2001",
+      "name": "Predalien lifecycle and wall crawl",
+      "kind": "xeno_lifecycle",
+      "parentName": "Predalien",
+      "detail": "Playable Predalien stages vs AVP2 retail alien protagonist, not AVPR model",
+      "sourceIds": [
+        "PRIMAL_TIMED",
+        "PRIMAL_FULL",
+        "PRIMAL_GUIDE"
+      ],
+      "videoAnchor": "PRIMAL_TIMED_alien2",
+      "anchorConfidence": "uploader_timestamp_only_unwatched",
+      "documentarySupport": [
+        "PRIMAL_FULL",
+        "PRIMAL_GUIDE"
+      ],
+      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "head",
+        "inner_jaw",
+        "tail",
+        "claws",
+        "spawn",
+        "death"
+      ],
+      "specificCheck": "Chronological cut combines two games, every referenced chapter must explicitly say Primal Hunt; compare to standalone expansion.",
+      "continuityFlags": [
+        "EXPANSION_ONLY"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-261",
+      "gameCode": "PRIMAL02",
+      "group": "primal_hunt_expansion_only_gameplay",
+      "gameEdition": "AVP2 Primal Hunt 2002 PC retail expansion, not AVP2 PC 2001",
+      "name": "Predalien tail heavy attack",
+      "kind": "alien_attack",
+      "parentName": "Predalien",
+      "detail": "Separate heavy tail swipe and inner jaw",
+      "sourceIds": [
+        "PRIMAL_TIMED",
+        "PRIMAL_FULL",
+        "PRIMAL_GUIDE"
+      ],
+      "videoAnchor": "PRIMAL_TIMED_alien3",
+      "anchorConfidence": "uploader_timestamp_only_unwatched",
+      "documentarySupport": [
+        "PRIMAL_FULL",
+        "PRIMAL_GUIDE"
+      ],
+      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "telegraph",
+        "pose_attack",
+        "moving_part",
+        "impact_fx",
+        "recovery"
+      ],
+      "specificCheck": "Chronological cut combines two games, every referenced chapter must explicitly say Primal Hunt; compare to standalone expansion.",
+      "continuityFlags": [
+        "EXPANSION_ONLY"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-262",
+      "gameCode": "PRIMAL02",
+      "group": "primal_hunt_expansion_only_gameplay",
+      "gameEdition": "AVP2 Primal Hunt 2002 PC retail expansion, not AVP2 PC 2001",
+      "name": "Primal Hunt Facehugger + host",
+      "kind": "hatching_event",
+      "parentName": "Facehugger",
+      "detail": "Attachment / burst transition sprite, not newly named adult caste",
+      "sourceIds": [
+        "PRIMAL_TIMED",
+        "PRIMAL_FULL",
+        "PRIMAL_GUIDE"
+      ],
+      "videoAnchor": "PRIMAL_TIMED_alien2",
+      "anchorConfidence": "uploader_timestamp_only_unwatched",
+      "documentarySupport": [
+        "PRIMAL_FULL",
+        "PRIMAL_GUIDE"
+      ],
+      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "head",
+        "inner_jaw",
+        "tail",
+        "claws",
+        "spawn",
+        "death"
+      ],
+      "specificCheck": "Chronological cut combines two games, every referenced chapter must explicitly say Primal Hunt; compare to standalone expansion.",
+      "continuityFlags": [
+        "EXPANSION_ONLY"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-263",
+      "gameCode": "PRIMAL02",
+      "group": "primal_hunt_expansion_only_gameplay",
+      "gameEdition": "AVP2 Primal Hunt 2002 PC retail expansion, not AVP2 PC 2001",
+      "name": "Primal Hunt artifact-controlled Alien",
+      "kind": "control_variant",
+      "parentName": "Drone",
+      "detail": "Stasis / control state shader and movement, not a new species",
+      "sourceIds": [
+        "PRIMAL_TIMED",
+        "PRIMAL_FULL",
+        "PRIMAL_GUIDE"
+      ],
+      "videoAnchor": "PRIMAL_TIMED_alien3",
+      "anchorConfidence": "uploader_timestamp_only_unwatched",
+      "documentarySupport": [
+        "PRIMAL_FULL",
+        "PRIMAL_GUIDE"
+      ],
+      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "head",
+        "inner_jaw",
+        "tail",
+        "claws",
+        "spawn",
+        "death"
+      ],
+      "specificCheck": "Chronological cut combines two games, every referenced chapter must explicitly say Primal Hunt; compare to standalone expansion.",
+      "continuityFlags": [
+        "ARTIFACT_CONTROL_STATE"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-264",
+      "gameCode": "PRIMAL02",
+      "group": "primal_hunt_expansion_only_gameplay",
+      "gameEdition": "AVP2 Primal Hunt 2002 PC retail expansion, not AVP2 PC 2001",
+      "name": "Corporate flamethrower muzzle cone",
+      "kind": "weapon_fire_mode",
+      "parentName": "Corporate flamethrower",
+      "detail": "Separate equipment and spread cone, verify source edition",
+      "sourceIds": [
+        "PRIMAL_TIMED",
+        "PRIMAL_FULL",
+        "PRIMAL_GUIDE"
+      ],
+      "videoAnchor": "PRIMAL_TIMED_corp1",
+      "anchorConfidence": "uploader_timestamp_only_unwatched",
+      "documentarySupport": [
+        "PRIMAL_FULL",
+        "PRIMAL_GUIDE"
+      ],
+      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "gun_body",
+        "hold_pose",
+        "muzzle_fx",
+        "projectile",
+        "impact_fx",
+        "reload"
+      ],
+      "specificCheck": "Chronological cut combines two games, every referenced chapter must explicitly say Primal Hunt; compare to standalone expansion.",
+      "continuityFlags": [
+        "EXPANSION_ONLY"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-265",
+      "gameCode": "ROGUE24",
+      "group": "original_vr_player_gear_and_xeno_behaviors",
+      "gameEdition": "Survios original PS VR2 retail 2024, different Evolved flat-screen 2025",
+      "name": "M41 Prototype Pulse Rifle VR grip/reload",
+      "kind": "vr_player_weapon",
+      "parentName": "M41 Prototype Pulse Rifle",
+      "detail": "Two-handed VR rifle reload and recoil; not plain M41 1986 or 2025 Evolved model",
+      "sourceIds": [
+        "ROGUE24_FULL",
+        "ROGUE24_DEV",
+        "ROGUE24_HANDS",
+        "ROGUE24_VR_SITE"
+      ],
+      "videoAnchor": null,
+      "anchorConfidence": "video_url_no_reliable_item_timestamp",
+      "documentarySupport": [
+        "ROGUE24_DEV",
+        "ROGUE24_HANDS",
+        "ROGUE24_VR_SITE"
+      ],
+      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "gun_body",
+        "hold_pose",
+        "muzzle_fx",
+        "projectile",
+        "impact_fx",
+        "reload"
+      ],
+      "specificCheck": "2024 retail footage available but frames not watched; 2024 PlayStation dev-preview wording may differ final HUD names.",
+      "continuityFlags": [
+        "VR_2024"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-266",
+      "gameCode": "ROGUE24",
+      "group": "original_vr_player_gear_and_xeno_behaviors",
+      "gameEdition": "Survios original PS VR2 retail 2024, different Evolved flat-screen 2025",
+      "name": "VR Shotgun shell-by-shell reload",
+      "kind": "vr_player_weapon",
+      "parentName": "Shotgun",
+      "detail": "Weapon pump and shell insert/receiver animations; manual grips",
+      "sourceIds": [
+        "ROGUE24_FULL",
+        "ROGUE24_DEV",
+        "ROGUE24_HANDS",
+        "ROGUE24_VR_SITE"
+      ],
+      "videoAnchor": null,
+      "anchorConfidence": "video_url_no_reliable_item_timestamp",
+      "documentarySupport": [
+        "ROGUE24_DEV",
+        "ROGUE24_HANDS",
+        "ROGUE24_VR_SITE"
+      ],
+      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "gun_body",
+        "hold_pose",
+        "muzzle_fx",
+        "projectile",
+        "impact_fx",
+        "reload"
+      ],
+      "specificCheck": "2024 retail footage available but frames not watched; 2024 PlayStation dev-preview wording may differ final HUD names.",
+      "continuityFlags": [
+        "VR_2024"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-267",
+      "gameCode": "ROGUE24",
+      "group": "original_vr_player_gear_and_xeno_behaviors",
+      "gameEdition": "Survios original PS VR2 retail 2024, different Evolved flat-screen 2025",
+      "name": "VR Revolver cylinder eject",
+      "kind": "vr_player_weapon",
+      "parentName": "Revolver",
+      "detail": "Eject cylinder then physically reload individual bullets",
+      "sourceIds": [
+        "ROGUE24_FULL",
+        "ROGUE24_DEV",
+        "ROGUE24_HANDS",
+        "ROGUE24_VR_SITE"
+      ],
+      "videoAnchor": null,
+      "anchorConfidence": "video_url_no_reliable_item_timestamp",
+      "documentarySupport": [
+        "ROGUE24_DEV",
+        "ROGUE24_HANDS",
+        "ROGUE24_VR_SITE"
+      ],
+      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "gun_body",
+        "hold_pose",
+        "muzzle_fx",
+        "projectile",
+        "impact_fx",
+        "reload"
+      ],
+      "specificCheck": "2024 retail footage available but frames not watched; 2024 PlayStation dev-preview wording may differ final HUD names.",
+      "continuityFlags": [
+        "VR_2024"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-268",
+      "gameCode": "ROGUE24",
+      "group": "original_vr_player_gear_and_xeno_behaviors",
+      "gameEdition": "Survios original PS VR2 retail 2024, different Evolved flat-screen 2025",
+      "name": "VR Tacticals throwable",
+      "kind": "vr_player_weapon",
+      "parentName": "Tacticals",
+      "detail": "Specific gadget names to verify on 2024 inventory; avoid invented equipment names",
+      "sourceIds": [
+        "ROGUE24_FULL",
+        "ROGUE24_DEV",
+        "ROGUE24_HANDS",
+        "ROGUE24_VR_SITE"
+      ],
+      "videoAnchor": null,
+      "anchorConfidence": "video_url_no_reliable_item_timestamp",
+      "documentarySupport": [
+        "ROGUE24_DEV",
+        "ROGUE24_HANDS",
+        "ROGUE24_VR_SITE"
+      ],
+      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "idle",
+        "held",
+        "armed",
+        "used",
+        "broken"
+      ],
+      "specificCheck": "2024 retail footage available but frames not watched; 2024 PlayStation dev-preview wording may differ final HUD names.",
+      "continuityFlags": [
+        "VR_2024",
+        "SPECIFIC_GADGET_NAME_PENDING"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-269",
+      "gameCode": "ROGUE24",
+      "group": "original_vr_player_gear_and_xeno_behaviors",
+      "gameEdition": "Survios original PS VR2 retail 2024, different Evolved flat-screen 2025",
+      "name": "Motion Tracker placeable sensor mode",
+      "kind": "vr_player_equipment",
+      "parentName": "Motion Tracker",
+      "detail": "Held from bicep, can be placed as remote sensor distinct held HUD",
+      "sourceIds": [
+        "ROGUE24_FULL",
+        "ROGUE24_DEV",
+        "ROGUE24_HANDS",
+        "ROGUE24_VR_SITE"
+      ],
+      "videoAnchor": null,
+      "anchorConfidence": "video_url_no_reliable_item_timestamp",
+      "documentarySupport": [
+        "ROGUE24_DEV",
+        "ROGUE24_HANDS",
+        "ROGUE24_VR_SITE"
+      ],
+      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "idle",
+        "held",
+        "armed",
+        "used",
+        "broken"
+      ],
+      "specificCheck": "2024 retail footage available but frames not watched; 2024 PlayStation dev-preview wording may differ final HUD names.",
+      "continuityFlags": [
+        "VR_2024"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-270",
+      "gameCode": "ROGUE24",
+      "group": "original_vr_player_gear_and_xeno_behaviors",
+      "gameEdition": "Survios original PS VR2 retail 2024, different Evolved flat-screen 2025",
+      "name": "Wrist Plasma Torch cutting",
+      "kind": "vr_player_equipment",
+      "parentName": "Plasma Torch",
+      "detail": "Torch activation and cutting light, not Predator plasma",
+      "sourceIds": [
+        "ROGUE24_FULL",
+        "ROGUE24_DEV",
+        "ROGUE24_HANDS",
+        "ROGUE24_VR_SITE"
+      ],
+      "videoAnchor": null,
+      "anchorConfidence": "video_url_no_reliable_item_timestamp",
+      "documentarySupport": [
+        "ROGUE24_DEV",
+        "ROGUE24_HANDS",
+        "ROGUE24_VR_SITE"
+      ],
+      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "telegraph",
+        "pose_attack",
+        "moving_part",
+        "impact_fx",
+        "recovery"
+      ],
+      "specificCheck": "2024 retail footage available but frames not watched; 2024 PlayStation dev-preview wording may differ final HUD names.",
+      "continuityFlags": [
+        "VR_2024"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-271",
+      "gameCode": "ROGUE24",
+      "group": "original_vr_player_gear_and_xeno_behaviors",
+      "gameEdition": "Survios original PS VR2 retail 2024, different Evolved flat-screen 2025",
+      "name": "Health stim wrist placement",
+      "kind": "vr_player_equipment",
+      "parentName": "Health Stims",
+      "detail": "Vial held, arm injected, empty state",
+      "sourceIds": [
+        "ROGUE24_FULL",
+        "ROGUE24_DEV",
+        "ROGUE24_HANDS",
+        "ROGUE24_VR_SITE"
+      ],
+      "videoAnchor": null,
+      "anchorConfidence": "video_url_no_reliable_item_timestamp",
+      "documentarySupport": [
+        "ROGUE24_DEV",
+        "ROGUE24_HANDS",
+        "ROGUE24_VR_SITE"
+      ],
+      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "idle",
+        "held",
+        "armed",
+        "used",
+        "broken"
+      ],
+      "specificCheck": "2024 retail footage available but frames not watched; 2024 PlayStation dev-preview wording may differ final HUD names.",
+      "continuityFlags": [
+        "VR_2024"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-272",
+      "gameCode": "ROGUE24",
+      "group": "original_vr_player_gear_and_xeno_behaviors",
+      "gameEdition": "Survios original PS VR2 retail 2024, different Evolved flat-screen 2025",
+      "name": "Tablet / PDA save and data transfer",
+      "kind": "vr_player_equipment",
+      "parentName": "Tablet",
+      "detail": "Fold open PDA, inserted into console, save UI separate from combat",
+      "sourceIds": [
+        "ROGUE24_FULL",
+        "ROGUE24_DEV",
+        "ROGUE24_HANDS",
+        "ROGUE24_VR_SITE"
+      ],
+      "videoAnchor": null,
+      "anchorConfidence": "video_url_no_reliable_item_timestamp",
+      "documentarySupport": [
+        "ROGUE24_DEV",
+        "ROGUE24_HANDS",
+        "ROGUE24_VR_SITE"
+      ],
+      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "idle",
+        "held",
+        "armed",
+        "used",
+        "broken"
+      ],
+      "specificCheck": "2024 retail footage available but frames not watched; 2024 PlayStation dev-preview wording may differ final HUD names.",
+      "continuityFlags": [
+        "VR_2024"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-273",
+      "gameCode": "ROGUE24",
+      "group": "original_vr_player_gear_and_xeno_behaviors",
+      "gameEdition": "Survios original PS VR2 retail 2024, different Evolved flat-screen 2025",
+      "name": "Warrior bipedal to quadrupedal gait",
+      "kind": "enemy_behavior",
+      "parentName": "Warrior",
+      "detail": "Rises to biped, crouch sprint and enter vent; version-specific rig",
+      "sourceIds": [
+        "ROGUE24_FULL",
+        "ROGUE24_DEV",
+        "ROGUE24_HANDS",
+        "ROGUE24_VR_SITE"
+      ],
+      "videoAnchor": null,
+      "anchorConfidence": "video_url_no_reliable_item_timestamp",
+      "documentarySupport": [
+        "ROGUE24_DEV",
+        "ROGUE24_HANDS",
+        "ROGUE24_VR_SITE"
+      ],
+      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "head",
+        "inner_jaw",
+        "tail",
+        "claws",
+        "spawn",
+        "death"
+      ],
+      "specificCheck": "2024 retail footage available but frames not watched; 2024 PlayStation dev-preview wording may differ final HUD names.",
+      "continuityFlags": [
+        "VR_2024"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-274",
+      "gameCode": "ROGUE24",
+      "group": "original_vr_player_gear_and_xeno_behaviors",
+      "gameEdition": "Survios original PS VR2 retail 2024, different Evolved flat-screen 2025",
+      "name": "Warrior vent drop wall/ceiling attack",
+      "kind": "enemy_behavior",
+      "parentName": "Warrior",
+      "detail": "Multiple dynamic attack entry vectors, not a new caste",
+      "sourceIds": [
+        "ROGUE24_FULL",
+        "ROGUE24_DEV",
+        "ROGUE24_HANDS",
+        "ROGUE24_VR_SITE"
+      ],
+      "videoAnchor": null,
+      "anchorConfidence": "video_url_no_reliable_item_timestamp",
+      "documentarySupport": [
+        "ROGUE24_DEV",
+        "ROGUE24_HANDS",
+        "ROGUE24_VR_SITE"
+      ],
+      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "head",
+        "inner_jaw",
+        "tail",
+        "claws",
+        "spawn",
+        "death"
+      ],
+      "specificCheck": "2024 retail footage available but frames not watched; 2024 PlayStation dev-preview wording may differ final HUD names.",
+      "continuityFlags": [
+        "VR_2024"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-275",
+      "gameCode": "ROGUE24",
+      "group": "original_vr_player_gear_and_xeno_behaviors",
+      "gameEdition": "Survios original PS VR2 retail 2024, different Evolved flat-screen 2025",
+      "name": "Facehugger VR latch and grab",
+      "kind": "enemy_lifecycle",
+      "parentName": "Facehugger",
+      "detail": "Grab/attach/peel-off states with VR hands",
+      "sourceIds": [
+        "ROGUE24_FULL",
+        "ROGUE24_DEV",
+        "ROGUE24_HANDS",
+        "ROGUE24_VR_SITE"
+      ],
+      "videoAnchor": null,
+      "anchorConfidence": "video_url_no_reliable_item_timestamp",
+      "documentarySupport": [
+        "ROGUE24_DEV",
+        "ROGUE24_HANDS",
+        "ROGUE24_VR_SITE"
+      ],
+      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "head",
+        "inner_jaw",
+        "tail",
+        "claws",
+        "spawn",
+        "death"
+      ],
+      "specificCheck": "2024 retail footage available but frames not watched; 2024 PlayStation dev-preview wording may differ final HUD names.",
+      "continuityFlags": [
+        "VR_2024"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-276",
+      "gameCode": "ROGUE24",
+      "group": "original_vr_player_gear_and_xeno_behaviors",
+      "gameEdition": "Survios original PS VR2 retail 2024, different Evolved flat-screen 2025",
+      "name": "Praetorian massive claw tail",
+      "kind": "enemy_attack",
+      "parentName": "Praetorian",
+      "detail": "Royal guard 2024 VR art, distinct 2025 evolved model until compared",
+      "sourceIds": [
+        "ROGUE24_FULL",
+        "ROGUE24_DEV",
+        "ROGUE24_HANDS",
+        "ROGUE24_VR_SITE"
+      ],
+      "videoAnchor": null,
+      "anchorConfidence": "video_url_no_reliable_item_timestamp",
+      "documentarySupport": [
+        "ROGUE24_DEV",
+        "ROGUE24_HANDS",
+        "ROGUE24_VR_SITE"
+      ],
+      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "appendages",
+        "attack_telegraph",
+        "phase_fx",
+        "impact_fx",
+        "death"
+      ],
+      "specificCheck": "2024 retail footage available but frames not watched; 2024 PlayStation dev-preview wording may differ final HUD names.",
+      "continuityFlags": [
+        "VR_2024"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
+    },
+    {
+      "id": "v77-277",
+      "gameCode": "ROGUE24",
+      "group": "original_vr_player_gear_and_xeno_behaviors",
+      "gameEdition": "Survios original PS VR2 retail 2024, different Evolved flat-screen 2025",
+      "name": "Ovomorph hatch surface angle",
+      "kind": "spawner",
+      "parentName": "Ovomorph",
+      "detail": "Egg on wall/floor, hatch facehugger; original VR equipment surroundings",
+      "sourceIds": [
+        "ROGUE24_FULL",
+        "ROGUE24_DEV",
+        "ROGUE24_HANDS",
+        "ROGUE24_VR_SITE"
+      ],
+      "videoAnchor": null,
+      "anchorConfidence": "video_url_no_reliable_item_timestamp",
+      "documentarySupport": [
+        "ROGUE24_DEV",
+        "ROGUE24_HANDS",
+        "ROGUE24_VR_SITE"
+      ],
+      "evidenceTier": "gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected",
+      "gameplayVisualStillIds": [],
+      "classification": "existing_name_missing_gameplay_state_or_weapon_part",
+      "requiredViews": [
+        "front",
+        "back",
+        "profile_left",
+        "profile_right",
+        "attack_pose",
+        "death_or_discharge"
+      ],
+      "atomicProductionParts": [
+        "idle",
+        "held",
+        "armed",
+        "used",
+        "broken"
+      ],
+      "specificCheck": "2024 retail footage available but frames not watched; 2024 PlayStation dev-preview wording may differ final HUD names.",
+      "continuityFlags": [
+        "VR_2024"
+      ],
+      "spriteApproved": false,
+      "productionReady": false,
+      "gameplayFramesVerified": [],
+      "rights": "not_cleared",
+      "assetCopyPermitted": false
     }
   ],
   "policy": {
@@ -12801,7 +14118,8 @@
       "AVP Evolution 2013 preview records remain text-only; separate 2015 iOS 3.0 gameplay identified",
       "Fireteam Elite 2 2026 Patch4 enemy names and five new guns are publisher-text-only; no video of patch was inspected"
     ],
-    "totalScope": "253 candidate gameplay/patch obligations (including uninspected videos and text only records), not unique official castes."
+    "totalScope": "277 candidate gameplay/patch obligations across 19 game families, not unique new castes, not finished assets.",
+    "allV68GamesHaveVideoLead": true
   },
   "explicitExclusions": [
     {
