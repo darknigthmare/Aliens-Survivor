@@ -1,0 +1,441 @@
+{
+  "schema_version": 1,
+  "version": "v0.77",
+  "asOf": "2026-11-30",
+  "objective": "Coverage of the complete 17-game v0.68 baseline via gameplay video leads (not verified frames); 12 additional retro/mobile/ports as next source finding tasks.",
+  "baseV68Records": 228,
+  "baselineMediaCoverage": [
+    {
+      "gameCode": "EXT03",
+      "game": "AVP Extinction (2003)",
+      "platform": "PS2/Xbox",
+      "baselineReferencesV68": 16,
+      "gameplayGapRecordsV77": 45,
+      "sourceVideoIds": [
+        "EXT_ALIEN",
+        "EXT_PRED",
+        "EXT_MARINE"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=Ll905Ds3pUY",
+        "https://www.youtube.com/watch?v=Gz_bXpglOjI",
+        "https://www.youtube.com/watch?v=Uh2BDj5nU5Y"
+      ],
+      "verifiedGameplayFrames": 0,
+      "certifiedVisualAngles": 0,
+      "productionSprites": 0,
+      "assessment": "gameplay_video_located_item_frames_not_inspected",
+      "exactEditionRisk": "Only uploader bestiary chapter markers; manual illustrations unavailable due PDF size; cystic still single-frame"
+    },
+    {
+      "gameCode": "AVP10",
+      "game": "Aliens vs Predator (2010)",
+      "platform": "PC/PS3/Xbox360",
+      "baselineReferencesV68": 18,
+      "gameplayGapRecordsV77": 15,
+      "sourceVideoIds": [
+        "AVP10_FULL"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=20Rb_PdyTHU"
+      ],
+      "verifiedGameplayFrames": 0,
+      "certifiedVisualAngles": 0,
+      "productionSprites": 0,
+      "assessment": "gameplay_video_located_item_frames_not_inspected",
+      "exactEditionRisk": "2010 Xbox 360 NTSC chapter times, not per-weapon frames"
+    },
+    {
+      "gameCode": "AVP2",
+      "game": "Aliens vs Predator 2 (2001)",
+      "platform": "PC",
+      "baselineReferencesV68": 12,
+      "gameplayGapRecordsV77": 13,
+      "sourceVideoIds": [
+        "AVP2_PRED_RUN",
+        "AVP2_FULL"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=S9mZQa7ZdIc",
+        "https://www.youtube.com/watch?v=VVNzbBOvPjw"
+      ],
+      "verifiedGameplayFrames": 0,
+      "certifiedVisualAngles": 0,
+      "productionSprites": 0,
+      "assessment": "gameplay_video_located_item_frames_not_inspected",
+      "exactEditionRisk": "2001 retail PC only; never mix Primal Hunt or 2001 demo"
+    },
+    {
+      "gameCode": "PRIMAL02",
+      "game": "AVP2 Primal Hunt (2002)",
+      "platform": "PC",
+      "baselineReferencesV68": 10,
+      "gameplayGapRecordsV77": 11,
+      "sourceVideoIds": [
+        "PRIMAL_FULL",
+        "PRIMAL_TIMED"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=BFL4u_7Yd0Q",
+        "https://www.youtube.com/watch?v=aHLIChEjr8M"
+      ],
+      "verifiedGameplayFrames": 0,
+      "certifiedVisualAngles": 0,
+      "productionSprites": 0,
+      "assessment": "gameplay_video_located_item_frames_not_inspected",
+      "exactEditionRisk": "Full expansion 2002 identified; chronological compilation mixes 2001 and 2002 missions"
+    },
+    {
+      "gameCode": "ACM13",
+      "game": "Aliens Colonial Marines (2013)",
+      "platform": "PC/PS3/Xbox360",
+      "baselineReferencesV68": 17,
+      "gameplayGapRecordsV77": 19,
+      "sourceVideoIds": [
+        "ACM_TRAILER"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=NUjbIaymHPE"
+      ],
+      "verifiedGameplayFrames": 0,
+      "certifiedVisualAngles": 0,
+      "productionSprites": 0,
+      "assessment": "gameplay_video_located_item_frames_not_inspected",
+      "exactEditionRisk": "Official 2013 curated MP trailer, challenge text and retail review; still need full match per ability"
+    },
+    {
+      "gameCode": "FTE21",
+      "game": "Aliens Fireteam Elite (2021)",
+      "platform": "PC/console",
+      "baselineReferencesV68": 26,
+      "gameplayGapRecordsV77": 10,
+      "sourceVideoIds": [
+        "FTE_GAMEPLAY"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=xiZ2Ny2kHUc"
+      ],
+      "verifiedGameplayFrames": 0,
+      "certifiedVisualAngles": 0,
+      "productionSprites": 0,
+      "assessment": "gameplay_video_located_item_frames_not_inspected",
+      "exactEditionRisk": "Pre-release enemy discussion, not complete 2021/Pathogen campaign footage"
+    },
+    {
+      "gameCode": "INF11",
+      "game": "Aliens Infestation (2011)",
+      "platform": "Nintendo DS",
+      "baselineReferencesV68": 12,
+      "gameplayGapRecordsV77": 8,
+      "sourceVideoIds": [
+        "INF_LONG",
+        "INF_ALT"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=deZMyVTMW6M",
+        "https://www.youtube.com/watch?v=hyLkPqTNeAg"
+      ],
+      "verifiedGameplayFrames": 0,
+      "certifiedVisualAngles": 0,
+      "productionSprites": 0,
+      "assessment": "gameplay_video_located_item_frames_not_inspected",
+      "exactEditionRisk": "Uploader labels Uber Queen unverified; bosses might reuse same queen model"
+    },
+    {
+      "gameCode": "CAP94",
+      "game": "Alien vs Predator Capcom arcade (1994)",
+      "platform": "CPS2",
+      "baselineReferencesV68": 16,
+      "gameplayGapRecordsV77": 20,
+      "sourceVideoIds": [
+        "CAP_LONG"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=UvtOs1B1Mrg"
+      ],
+      "verifiedGameplayFrames": 0,
+      "certifiedVisualAngles": 0,
+      "productionSprites": 0,
+      "assessment": "gameplay_video_located_item_frames_not_inspected",
+      "exactEditionRisk": "Sprite sheet and gameplay guide distinct; final boss palette must be pixel checked"
+    },
+    {
+      "gameCode": "KON90",
+      "game": "Aliens Konami arcade (1990)",
+      "platform": "Arcade",
+      "baselineReferencesV68": 10,
+      "gameplayGapRecordsV77": 19,
+      "sourceVideoIds": [
+        "KON_LONG"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=Ugh9Xhrrb7g"
+      ],
+      "verifiedGameplayFrames": 0,
+      "certifiedVisualAngles": 0,
+      "productionSprites": 0,
+      "assessment": "gameplay_video_located_item_frames_not_inspected",
+      "exactEditionRisk": "Video title real, but uploader timestamps placeholder; Japanese/world edition split"
+    },
+    {
+      "gameCode": "JAG94",
+      "game": "Alien vs Predator Jaguar (1994)",
+      "platform": "Jaguar",
+      "baselineReferencesV68": 12,
+      "gameplayGapRecordsV77": 8,
+      "sourceVideoIds": [
+        "JAG_LONG"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=PlhrLC4cL2Y"
+      ],
+      "verifiedGameplayFrames": 0,
+      "certifiedVisualAngles": 0,
+      "productionSprites": 0,
+      "assessment": "gameplay_video_located_item_frames_not_inspected",
+      "exactEditionRisk": "3 Jaguar campaigns timecoded; Atari Jaguar 1994 FPS not other AVP console ports"
+    },
+    {
+      "gameCode": "AVP99",
+      "game": "Aliens versus Predator Classic 2000",
+      "platform": "PC",
+      "baselineReferencesV68": 12,
+      "gameplayGapRecordsV77": 12,
+      "sourceVideoIds": [
+        "AVP99_LONG"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=jKiaeJ1VK6Y"
+      ],
+      "verifiedGameplayFrames": 0,
+      "certifiedVisualAngles": 0,
+      "productionSprites": 0,
+      "assessment": "gameplay_video_located_item_frames_not_inspected",
+      "exactEditionRisk": "Classic2000/Gold remaster video omits bonuses; edition-specific meshes unresolved"
+    },
+    {
+      "gameCode": "ISO14",
+      "game": "Alien Isolation (2014)",
+      "platform": "PC/console",
+      "baselineReferencesV68": 14,
+      "gameplayGapRecordsV77": 10,
+      "sourceVideoIds": [
+        "ISO14_FULL"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=4MBCalcTyko"
+      ],
+      "verifiedGameplayFrames": 0,
+      "certifiedVisualAngles": 0,
+      "productionSprites": 0,
+      "assessment": "gameplay_video_located_item_frames_not_inspected",
+      "exactEditionRisk": "Mission chapter markers not actual gadget timestamps; Sevastopol craftable vs lethal weapon distinction"
+    },
+    {
+      "gameCode": "DARK23",
+      "game": "Aliens Dark Descent (2023)",
+      "platform": "PC/console",
+      "baselineReferencesV68": 14,
+      "gameplayGapRecordsV77": 12,
+      "sourceVideoIds": [
+        "DARK_BOSSES"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=sq3mvlXHK5I"
+      ],
+      "verifiedGameplayFrames": 0,
+      "certifiedVisualAngles": 0,
+      "productionSprites": 0,
+      "assessment": "gameplay_video_located_item_frames_not_inspected",
+      "exactEditionRisk": "Boss-only compilation contains cutscenes, not full set of variants"
+    },
+    {
+      "gameCode": "ROGUE24",
+      "game": "Alien Rogue Incursion (2024)",
+      "platform": "VR",
+      "baselineReferencesV68": 10,
+      "gameplayGapRecordsV77": 13,
+      "sourceVideoIds": [
+        "ROGUE24_FULL"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=6hz8E9lHGDY"
+      ],
+      "verifiedGameplayFrames": 0,
+      "certifiedVisualAngles": 0,
+      "productionSprites": 0,
+      "assessment": "gameplay_video_located_item_frames_not_inspected",
+      "exactEditionRisk": "2024 original VR vs 2025 flat-screen Evolved; human-body VR interactions are edition-specific"
+    },
+    {
+      "gameCode": "ALIEN3GUN",
+      "game": "Alien 3 The Gun (1993)",
+      "platform": "Sega Arcade",
+      "baselineReferencesV68": 9,
+      "gameplayGapRecordsV77": 8,
+      "sourceVideoIds": [
+        "GUN_LONG"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=na330-MfSAg"
+      ],
+      "verifiedGameplayFrames": 0,
+      "certifiedVisualAngles": 0,
+      "productionSprites": 0,
+      "assessment": "gameplay_video_located_item_frames_not_inspected",
+      "exactEditionRisk": "Arcade two routes; manual gunpower text not visually verified full PDF"
+    },
+    {
+      "gameCode": "TRILOGY96",
+      "game": "Alien Trilogy (1996)",
+      "platform": "PS1/Saturn/PC",
+      "baselineReferencesV68": 12,
+      "gameplayGapRecordsV77": 12,
+      "sourceVideoIds": [
+        "TRI_LONG"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=FKrUEqdtR94"
+      ],
+      "verifiedGameplayFrames": 0,
+      "certifiedVisualAngles": 0,
+      "productionSprites": 0,
+      "assessment": "gameplay_video_located_item_frames_not_inspected",
+      "exactEditionRisk": "NTSC PS1 longplay cannot verify censored German Saturn/DOS versions"
+    },
+    {
+      "gameCode": "EVOL13",
+      "game": "AVP Evolution (2013)",
+      "platform": "Mobile",
+      "baselineReferencesV68": 8,
+      "gameplayGapRecordsV77": 11,
+      "sourceVideoIds": [
+        "EVOL13_IOS15"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=O2pv55_oZ8E"
+      ],
+      "verifiedGameplayFrames": 0,
+      "certifiedVisualAngles": 0,
+      "productionSprites": 0,
+      "assessment": "gameplay_video_located_item_frames_not_inspected",
+      "exactEditionRisk": "2015 iOS 3.0 REMASTERED video, NOT 2013 original/OUYA model"
+    }
+  ],
+  "additionalMediaReviewed": [
+    {
+      "gameCode": "AFE226",
+      "game": "Aliens: Fireteam Elite 2 (2026)",
+      "gapRows": 22,
+      "source": [
+        "FTE2_GAMEPLAY",
+        "AFE2_PATCH4"
+      ],
+      "risk": "May pre-release footage vs official November 2026 retail patch notes; full Patch4 gameplay uninspected"
+    },
+    {
+      "gameCode": "ROGUE25",
+      "game": "Alien: Rogue Incursion Evolved Edition 2025",
+      "gapRows": 9,
+      "source": [
+        "ROGUE25_FULL"
+      ],
+      "risk": "Non-VR edition not interchangeable with 2024 VR animation"
+    }
+  ],
+  "platformMediaToCapture": [
+    {
+      "medium": "AVP Requiem PSP 2007",
+      "existingRegister": "games-mobile-psp-evidence-v72.json",
+      "missingEvidence": "PSP 3D Predator equipment, helicopter final boss; exclude facehugger/Predalien as live enemies",
+      "priority": "P1",
+      "exactGameplayFramesApproved": 0
+    },
+    {
+      "medium": "AVP Requiem J2ME/BREW 2007",
+      "existingRegister": "games-mobile-psp-evidence-v72.json",
+      "missingEvidence": "top-down mobile, not PSP 3D",
+      "priority": "P1",
+      "exactGameplayFramesApproved": 0
+    },
+    {
+      "medium": "Aliens Unleashed J2ME 2003",
+      "existingRegister": "game-classic-platforms-v73.json",
+      "missingEvidence": "training synthetic facehugger/drone/runner must not become real biological castes",
+      "priority": "P1",
+      "exactGameplayFramesApproved": 0
+    },
+    {
+      "medium": "Alien: Thanatos Encounter GBC 2001",
+      "existingRegister": "thanatos-v27.json",
+      "missingEvidence": "handheld color sprites and boss attacks need recorded gameplay frames",
+      "priority": "P1",
+      "exactGameplayFramesApproved": 0
+    },
+    {
+      "medium": "Alien vs Predator Jaguar 1994 vs SNES 1993",
+      "existingRegister": "jaguar-gameboy-v25.json",
+      "missingEvidence": "SNES brawler unique creatures / weapons, Jaguar FPS separate",
+      "priority": "P1",
+      "exactGameplayFramesApproved": 0
+    },
+    {
+      "medium": "Aliens Konami arcade Japanese vs world",
+      "existingRegister": "arcade-v24.json",
+      "missingEvidence": "APC and stage counts/sequence depend edition",
+      "priority": "P1",
+      "exactGameplayFramesApproved": 0
+    },
+    {
+      "medium": "AVP Superscape/BREW/Wicked Witch mobile",
+      "existingRegister": "games-mobile-psp-evidence-v72.json",
+      "missingEvidence": "different 2004-2006 mobile builds and cuts",
+      "priority": "P1",
+      "exactGameplayFramesApproved": 0
+    },
+    {
+      "medium": "Alien 3 NES / Genesis / Master System / Game Gear / Game Boy",
+      "existingRegister": "game-classic-platforms-v73.json",
+      "missingEvidence": "platform-specific creatures, weapons, level mechanics",
+      "priority": "P1",
+      "exactGameplayFramesApproved": 0
+    },
+    {
+      "medium": "Aliens Activision 1986 vs Electric Dreams 1986",
+      "existingRegister": "game-frame-evidence-v74.json",
+      "missingEvidence": "not the same game, requires separate gameplay footage",
+      "priority": "P1",
+      "exactGameplayFramesApproved": 0
+    },
+    {
+      "medium": "Aliens Square MSX 1987",
+      "existingRegister": "game-frame-evidence-v74.json",
+      "missingEvidence": "snake-like enemy and gun power-ups names unverified",
+      "priority": "P1",
+      "exactGameplayFramesApproved": 0
+    },
+    {
+      "medium": "Aliens: Colonial Marines PS2 cancelled 2002",
+      "existingRegister": "game-frame-evidence-v74.json",
+      "missingEvidence": "unreleased: no published retail gameplay to validate; concept only",
+      "priority": "P1",
+      "exactGameplayFramesApproved": 0
+    },
+    {
+      "medium": "Aliens vs Predator SNES 1993",
+      "existingRegister": "arcade-v24.json",
+      "missingEvidence": "Bat/Aquatic/Gorilla/Snake Alien must be tied to SNES stages, not Kenner by appearance alone",
+      "priority": "P1",
+      "exactGameplayFramesApproved": 0
+    }
+  ],
+  "policy": {
+    "gameplayVideoLocatedV68": 17,
+    "gameplayPixelVerified": 0,
+    "approvedSpriteCount": 0,
+    "missingExactEditionVisualComparisons": true,
+    "noThirdPartyImageCopied": true,
+    "rights": "not_cleared",
+    "caveat": "Some videos show a later edition, preview, remaster or composite instead of exact original. Locator != observed frame != approved 1:1 art."
+  }
+}
