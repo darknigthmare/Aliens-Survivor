@@ -1,0 +1,1098 @@
+{
+  "schemaVersion": 1,
+  "version": "v0.97",
+  "asOf": "2026-11-30",
+  "centralRepository": "darknigthmare/alien_base",
+  "consumerRepository": "darknigthmare/Aliens-Survivor",
+  "sourceTriage": "data/research/aliens-survivor/2026-11-30/fandom-audit-triage-v92.json",
+  "scope": "26 P1 media-specific investigations, printed game manual unit facts, novel/cut boundaries, named sprite sheet leads and toy/catalog provenance; no production sprite",
+  "sources": {
+    "EXT_MANUAL_EN": {
+      "url": "https://gamingalexandria.com/ps2/Aliens%20Versus%20Predator%20Extinction/Aliens%20Versus%20Predator%20Extinction%20-%20Manual.pdf",
+      "type": "SCANNED_LICENSED_2003_MANUAL",
+      "note": "English source for printed unit gameplay features; French edition is not independent lore"
+    },
+    "EXT_MANUAL_FR": {
+      "url": "https://db.hfsplay.fr/files/2019/09/19/Aliens_Versus_Predator_-_Extinction_001_kgcGTen.pdf",
+      "type": "SCANNED_LICENSED_2003_MANUAL_TRANSLATION",
+      "note": "French PAL original printed pp18-20 screenshots inspected, not game model certification"
+    },
+    "EXT_PLAY": {
+      "url": "https://www.youtube.com/watch?v=Ll905Ds3pUY",
+      "type": "THIRD_PARTY_GAMEPLAY_INDEX",
+      "note": "Carrier 3:01:05; Ravager 3:04:58; K-Series mission 4 1:00:10; video frames not separately approved"
+    },
+    "EXT_CAMPAIGN": {
+      "url": "https://strategywiki.org/wiki/Aliens_versus_Predator%3A_Extinction/Walkthrough",
+      "type": "SECONDARY_WALKTHROUGH",
+      "note": "K-Series story and edition only"
+    },
+    "CAPCOM_INDEX": {
+      "url": "https://www.spriters-resource.com/arcade/alienvspredator/",
+      "type": "THIRD_PARTY_GAME_SPRITE_INDEX",
+      "note": "24 sheets in catalogue, not complete game and not redistribution license"
+    },
+    "CAPCOM_CHRYSALIS": {
+      "url": "https://www.spriters-resource.com/arcade/alienvspredator/asset/55354/",
+      "type": "THIRD_PARTY_SUBJECT_SPRITE_INDEX",
+      "note": "Chrysalis sheet, game asset provenance only"
+    },
+    "CAPCOM_DEFENDER": {
+      "url": "https://www.spriters-resource.com/arcade/alienvspredator/asset/52866/",
+      "type": "THIRD_PARTY_SUBJECT_SPRITE_INDEX",
+      "note": "Sheet title Alien Defender"
+    },
+    "CAPCOM_SMASHER": {
+      "url": "https://www.spriters-resource.com/arcade/alienvspredator/asset/52835/",
+      "type": "THIRD_PARTY_SUBJECT_SPRITE_INDEX",
+      "note": "Sheet title Alien Smasher"
+    },
+    "CAPCOM_RAZOR": {
+      "url": "https://www.spriters-resource.com/arcade/alienvspredator/asset/102110/",
+      "type": "THIRD_PARTY_SUBJECT_SPRITE_INDEX",
+      "note": "Razor Claws sheet"
+    },
+    "CAPCOM_PLAY": {
+      "url": "https://www.youtube.com/watch?v=NVyv_4CWA94",
+      "type": "THIRD_PARTY_GAMEPLAY_INDEX",
+      "note": "Chapter timestamps: Chrysalis 03:14, Razor 08:00, Arachnoid 10:17"
+    },
+    "NECA_ARCADE": {
+      "url": "https://www.toyark.com/2017/07/21/sdcc-2017-neca-official-images-info-alien-vs-predator-arcade-figures-263208",
+      "type": "SECONDARY_NECA_RELEASE_TEXT",
+      "note": "2017 NECA solicitation reproduced; arcade appearance toys 2018 differ from CPS2 sprite"
+    },
+    "NECA_KENNER": {
+      "url": "https://www.toyark.com/2016/11/12/neca-aliens-series-10-packaging-previews-230520",
+      "type": "SECONDARY_NECA_RELEASE_TEXT",
+      "note": "NECA Mantis tribute to 1990s Kenner toys, sculpt distinct"
+    },
+    "KENNER_CATALOG": {
+      "url": "https://figurinesalien.wordpress.com/2012/11/29/kenner/",
+      "type": "COLLECTOR_ARCHIVE",
+      "note": "Kenner names/packaging leads, not a publisher catalogue"
+    },
+    "KENNER_VS_ARACHNOID": {
+      "url": "https://www.avpcentral.com/xenomorph-types-and-subspecies",
+      "type": "SECONDARY_TOY_VARIANTS",
+      "note": "Kenner Arachnid figure distinct from Capcom arcade Arachnoid"
+    },
+    "MARVEL_AFTER": {
+      "url": "https://www.marvel.com/comics/issue/93626/aliens_aftermath_1_2021_1",
+      "type": "OFFICIAL_MARVEL_ISSUE_ENTRY",
+      "note": "Confirms Aliens Aftermath issue, not panel-by-panel radiated blood effects"
+    },
+    "AFTER_COMIC_LORE": {
+      "url": "https://www.avpcentral.com/irradiated-xenomorph",
+      "type": "SECONDARY_STORY_SUMMARY",
+      "note": "Bioluminescence/cryogenic blood claimed, original comic panels still need review"
+    },
+    "FIRE_CROSSOVER": {
+      "url": "https://comicvine.gamespot.com/fire-eater-alien/4005-91535/",
+      "type": "SECONDARY_COMIC_STORY",
+      "note": "WildC.A.T.s/Aliens 1998 Fire-Eater derived from Fahrenheit, not Alien films"
+    },
+    "RPG_M40": {
+      "url": "https://app.demiplane.com/nexus/alienrpg/gear/m40-e-ridgeway-heavy-tank",
+      "type": "LICENSED_RPG_DIGITAL_GEAR",
+      "note": "Exact RPG name M40-E Ridgeway, not verified movie tank"
+    },
+    "PALATINE_WIKI": {
+      "url": "https://avp.fandom.com/wiki/Palatine",
+      "type": "COMMUNITY_COMIC_RPG_ALIAS",
+      "note": "Comic Elite Guard vs later Palatine/Palantine RPG wording"
+    },
+    "CHARON_WIKI": {
+      "url": "https://avp.fandom.com/wiki/Queen_%28Charon_Base%29",
+      "type": "COMMUNITY_NAMED_QUEEN",
+      "note": "Aliens Rogue Charon Base Queen, individual"
+    },
+    "SALVATION_WIKI": {
+      "url": "https://avp.fandom.com/wiki/Queen_%28PCW9512%29",
+      "type": "COMMUNITY_NAMED_QUEEN",
+      "note": "Aliens Salvation Queen PCW9512, individual and 2 reported comic panels"
+    },
+    "INFECTOID_GUIDE": {
+      "url": "https://strategywiki.org/wiki/Alien_vs._Predator/Aliens",
+      "type": "THIRD_PARTY_GAMEPLAY_GUIDE",
+      "note": "Infectoids are infected hosts in Capcom 1994, not Xenomorph biological caste"
+    },
+    "INFECTOID_WIKI": {
+      "url": "https://avp.fandom.com/wiki/Infectoid",
+      "type": "COMMUNITY_MULTI_GAME_NAME",
+      "note": "Includes Konami 1990 and Capcom 1994; visual forms differ"
+    },
+    "XENOBORG_WIKI": {
+      "url": "https://avp.fandom.com/wiki/Xenoborg",
+      "type": "COMMUNITY_GAME_ENTITY",
+      "note": "1999 enemy vs AVP2 2001 set decoration need separate frames"
+    },
+    "FANDOM_SPECIES": {
+      "url": "https://avp.fandom.com/wiki/Category%3ASpecies",
+      "type": "COMMUNITY_CATEGORY",
+      "note": "Index lead, not original publication"
+    },
+    "FANDOM_TOYS": {
+      "url": "https://avp.fandom.com/wiki/Category%3AAlien_toys_and_collectibles",
+      "type": "COMMUNITY_CATEGORY",
+      "note": "Broad toys, not one exact SKU"
+    },
+    "FANDOM_GAME": {
+      "url": "https://avp.fandom.com/wiki/Category%3AAliens_featured_in_video_games",
+      "type": "COMMUNITY_CATEGORY",
+      "note": "Name only, edition still required"
+    },
+    "FANDOM_WEAPONS": {
+      "url": "https://avp.fandom.com/wiki/Category%3AAliens_versus_Predator%3A_Extinction_weapons",
+      "type": "COMMUNITY_CATEGORY",
+      "note": "Name and edition unverified without in-game sighting"
+    },
+    "TWOHY_SCRIPT": {
+      "url": "https://www.avpgalaxy.net/files/scripts/alien-3-twohy-1989-10.pdf",
+      "type": "UNPRODUCED_OCT1989_SCREENPLAY_SCAN",
+      "note": "First draft p77 describes silver/chameleon behind glass; NOT in 1992 theatrical Alien3"
+    },
+    "RESS_BEETLE": {
+      "url": "https://archive.thedigitalbits.com/articles/insidealien/part02.html",
+      "type": "PRODUCTION_INTERVIEW_TRANSCRIPT",
+      "note": "2003 alternate Resurrection opening, beetle jaw close-up, not a Xenomorph child"
+    },
+    "BUG_HUNT": {
+      "url": "https://www.avpcentral.com/aliens-bug-hunt",
+      "type": "SECONDARY_NOVEL_ANTHOLOGY_SUMMARY",
+      "note": "Darkness Falls Heather Graham Oleta centipede hosts; text not official visual"
+    },
+    "BUG_HUNT_INDEX": {
+      "url": "https://siglerpedia.scottsigler.com/index.php/Aliens%3A_Bug_Hunt",
+      "type": "THIRD_PARTY_PUBLICATION_BIBLIOGRAPHY",
+      "note": "2017 Darkness Falls anthology appearance confirmed, no character turnaround"
+    }
+  },
+  "records": [
+    {
+      "identityKind": "NON_XENO_CUT_EDITION_FAUNA",
+      "mediaEdition": "Alien Resurrection Special Edition opening (2003) / novelization",
+      "sourceIds": [
+        "RESS_BEETLE",
+        "FANDOM_SPECIES"
+      ],
+      "partsToCheck": [
+        "beetle_body",
+        "jaw_closeup",
+        "flight_or_crawl_unverified",
+        "tiny_scale_vs_ship"
+      ],
+      "sourceBoundary": "Insect in alternate opening, not Xenomorph larva; unnamed nickname, theatrical cut absent",
+      "documentedFacts": [
+        "2003 production interview describes completed alternate opening"
+      ],
+      "manualGameMechanicsConfirmed": false,
+      "id": "fandom-v92-006",
+      "name": "Alien Beetle",
+      "originPriority": "P1_MULTIREF_PARTS",
+      "originPresence": "NO_EXACT_LEAD_IN_CHECKED_JSON_NEEDS_ALIAS_AUDIT",
+      "originalStructuredLinks": 0,
+      "sourceRefsExisting": [],
+      "researchOnly": true,
+      "gameFramesCertified": false,
+      "visual1to1Certified": false,
+      "rightsCleared": false,
+      "approvedViews": [],
+      "licensedSpriteFiles": [],
+      "implementedGameplay": false,
+      "certifiedOfficialCaste": false
+    },
+    {
+      "identityKind": "UNPRODUCED_ALIEN3_SCRIPT_VARIANT",
+      "mediaEdition": "David Twohy Alien III first draft October 1989 p77",
+      "sourceIds": [
+        "TWOHY_SCRIPT",
+        "FANDOM_SPECIES"
+      ],
+      "partsToCheck": [
+        "silvery_silhouette_text_only",
+        "camouflage_material_text_only",
+        "unknown_limb_proportions",
+        "glass_tank_environment"
+      ],
+      "sourceBoundary": "Unproduced screenplay mutation, not Alien3 theatrical Runner or released model",
+      "documentedFacts": [
+        "Screenplay describes a silvery Xenomorph blending with its background, behind glass"
+      ],
+      "manualGameMechanicsConfirmed": false,
+      "id": "fandom-v92-007",
+      "name": "Alien Chameleon",
+      "originPriority": "P1_MULTIREF_PARTS",
+      "originPresence": "NO_EXACT_LEAD_IN_CHECKED_JSON_NEEDS_ALIAS_AUDIT",
+      "originalStructuredLinks": 0,
+      "sourceRefsExisting": [],
+      "researchOnly": true,
+      "gameFramesCertified": false,
+      "visual1to1Certified": false,
+      "rightsCleared": false,
+      "approvedViews": [],
+      "licensedSpriteFiles": [],
+      "implementedGameplay": false,
+      "certifiedOfficialCaste": false
+    },
+    {
+      "identityKind": "CAPCOM_ARCADE_AND_NECA_SCULPT",
+      "mediaEdition": "AVP Capcom arcade 1994 / NECA arcade appearance 2018",
+      "sourceIds": [
+        "CAPCOM_INDEX",
+        "CAPCOM_PLAY",
+        "NECA_ARCADE",
+        "KENNER_VS_ARACHNOID"
+      ],
+      "partsToCheck": [
+        "arcade_body",
+        "head",
+        "tail",
+        "jump_pose",
+        "neca_alternative_sculpt"
+      ],
+      "sourceBoundary": "Not the six-legged Kenner Arachnid; NECA toy appearance distinct from arcade original",
+      "documentedFacts": [
+        "Arcade encounter indexed at 10:17 in a third-party playthrough"
+      ],
+      "manualGameMechanicsConfirmed": false,
+      "id": "fandom-v92-015",
+      "name": "Arachnoid",
+      "originPriority": "P1_MULTIREF_PARTS",
+      "originPresence": "STRUCTURED_RESEARCH_IN_OLD_OR_NEW_FILE",
+      "originalStructuredLinks": 5,
+      "sourceRefsExisting": [
+        "data/franchise/external-research.v1.json",
+        "data/franchise/references/arcade-v24.json",
+        "data/franchise/references/games-asset-evidence-v69.json"
+      ],
+      "researchOnly": true,
+      "gameFramesCertified": false,
+      "visual1to1Certified": false,
+      "rightsCleared": false,
+      "approvedViews": [],
+      "licensedSpriteFiles": [],
+      "implementedGameplay": false,
+      "certifiedOfficialCaste": false
+    },
+    {
+      "identityKind": "PROSE_NON_XENO_HOST_AND_DERIVED_VARIANT",
+      "mediaEdition": "Aliens Bug Hunt anthology, Darkness Falls by Heather Graham (2017), Oleta",
+      "sourceIds": [
+        "BUG_HUNT",
+        "BUG_HUNT_INDEX"
+      ],
+      "partsToCheck": [
+        "giant_centipede_host_text_only",
+        "many_leg_segments",
+        "derived_xeno_hybrid_separate",
+        "host_vulnerability_unverified"
+      ],
+      "sourceBoundary": "Original centipede host and derivative Xenomorph must be two taxonomy records; text-based concept, no official sprite",
+      "documentedFacts": [
+        "Story summary identifies Blue Moon giant centipedes and centipede-host Xenomorphs"
+      ],
+      "manualGameMechanicsConfirmed": false,
+      "id": "fandom-v92-023",
+      "name": "Blue Moon Centipede",
+      "originPriority": "P1_MULTIREF_PARTS",
+      "originPresence": "NO_EXACT_LEAD_IN_CHECKED_JSON_NEEDS_ALIAS_AUDIT",
+      "originalStructuredLinks": 0,
+      "sourceRefsExisting": [],
+      "researchOnly": true,
+      "gameFramesCertified": false,
+      "visual1to1Certified": false,
+      "rightsCleared": false,
+      "approvedViews": [],
+      "licensedSpriteFiles": [],
+      "implementedGameplay": false,
+      "certifiedOfficialCaste": false
+    },
+    {
+      "identityKind": "KENNER_TOY_VARIANT",
+      "mediaEdition": "Kenner Aliens 1990s toy, identify exact series year and SKU",
+      "sourceIds": [
+        "KENNER_CATALOG",
+        "FANDOM_TOYS"
+      ],
+      "partsToCheck": [
+        "bull_head",
+        "front_horns_if_edition",
+        "body_by_mould",
+        "toy_ramming_joint"
+      ],
+      "sourceBoundary": "Toy mechanism and original production colour, not automatically a film bull-born Xenomorph",
+      "documentedFacts": [],
+      "manualGameMechanicsConfirmed": false,
+      "id": "fandom-v92-033",
+      "name": "Bull Alien",
+      "originPriority": "P1_MULTIREF_PARTS",
+      "originPresence": "EXACT_ENTITY_NAME_NOT_EQUIVALENCE",
+      "originalStructuredLinks": 5,
+      "sourceRefsExisting": [
+        "data/franchise/external-research.v1.json",
+        "data/franchise/references/coverage-v09.json",
+        "data/franchise/references/global-collectibles-v57.json"
+      ],
+      "researchOnly": true,
+      "gameFramesCertified": false,
+      "visual1to1Certified": false,
+      "rightsCleared": false,
+      "approvedViews": [],
+      "licensedSpriteFiles": [],
+      "implementedGameplay": false,
+      "certifiedOfficialCaste": false
+    },
+    {
+      "identityKind": "EXTINCTION_ALIEN_UNIT",
+      "mediaEdition": "AVP Extinction 2003 console",
+      "sourceIds": [
+        "EXT_MANUAL_EN",
+        "EXT_MANUAL_FR",
+        "EXT_PLAY"
+      ],
+      "partsToCheck": [
+        "carrier_body",
+        "facehugger_passengers_independent",
+        "acid_splash_fx",
+        "death_release_fx"
+      ],
+      "sourceBoundary": "Game unit, not an all-universe Xenomorph caste",
+      "documentedFacts": [
+        "base carries six Facehuggers",
+        "upgrade carries twelve Facehuggers",
+        "non-fire death releases Facehuggers and acid"
+      ],
+      "manualGameMechanicsConfirmed": true,
+      "id": "fandom-v92-035",
+      "name": "Carrier",
+      "originPriority": "P1_MULTIREF_PARTS",
+      "originPresence": "EXACT_ENTITY_NAME_NOT_EQUIVALENCE",
+      "originalStructuredLinks": 8,
+      "sourceRefsExisting": [
+        "data/franchise/external-research.v1.json",
+        "data/franchise/references/classic-modern-v13.json",
+        "data/franchise/references/game-frame-evidence-v74.json",
+        "data/franchise/references/gameplay-gap-frames-v77.json"
+      ],
+      "researchOnly": true,
+      "gameFramesCertified": false,
+      "visual1to1Certified": false,
+      "rightsCleared": false,
+      "approvedViews": [],
+      "licensedSpriteFiles": [],
+      "implementedGameplay": false,
+      "certifiedOfficialCaste": false
+    },
+    {
+      "identityKind": "CAPCOM_ARCADE_AND_NECA_SCULPT",
+      "mediaEdition": "AVP Capcom CPS2 1994 / NECA arcade appearance",
+      "sourceIds": [
+        "CAPCOM_CHRYSALIS",
+        "CAPCOM_INDEX",
+        "CAPCOM_PLAY",
+        "NECA_ARCADE"
+      ],
+      "partsToCheck": [
+        "cps2_body",
+        "carapace",
+        "legs",
+        "tail",
+        "damage_frames",
+        "neca_sculpt_separate"
+      ],
+      "sourceBoundary": "CPS2 sheet is a named reference; do not repackage unlicensed pixels as production art",
+      "documentedFacts": [],
+      "manualGameMechanicsConfirmed": false,
+      "id": "fandom-v92-037",
+      "name": "Chrysalis",
+      "originPriority": "P1_MULTIREF_PARTS",
+      "originPresence": "STRUCTURED_RESEARCH_IN_OLD_OR_NEW_FILE",
+      "originalStructuredLinks": 9,
+      "sourceRefsExisting": [
+        "data/franchise/capcom-archive-index.v1.json",
+        "data/franchise/capcom-exact-assets.v1.json",
+        "data/franchise/external-research.v1.json",
+        "data/franchise/references/arcade-v24.json"
+      ],
+      "researchOnly": true,
+      "gameFramesCertified": false,
+      "visual1to1Certified": false,
+      "rightsCleared": false,
+      "approvedViews": [],
+      "licensedSpriteFiles": [],
+      "implementedGameplay": false,
+      "certifiedOfficialCaste": false
+    },
+    {
+      "identityKind": "CAPCOM_ARCADE_ENEMY",
+      "mediaEdition": "AVP Capcom CPS2 1994",
+      "sourceIds": [
+        "CAPCOM_DEFENDER",
+        "CAPCOM_INDEX"
+      ],
+      "partsToCheck": [
+        "cps2_body",
+        "arm_guard",
+        "head",
+        "guard_fx",
+        "hurt_fx"
+      ],
+      "sourceBoundary": "Sheet indexed as Alien Defender; do not merge with unrelated Defender entities",
+      "documentedFacts": [],
+      "manualGameMechanicsConfirmed": false,
+      "id": "fandom-v92-043",
+      "name": "Defender",
+      "originPriority": "P1_MULTIREF_PARTS",
+      "originPresence": "STRUCTURED_RESEARCH_IN_OLD_OR_NEW_FILE",
+      "originalStructuredLinks": 4,
+      "sourceRefsExisting": [
+        "data/franchise/external-research.v1.json",
+        "data/franchise/references/arcade-v24.json"
+      ],
+      "researchOnly": true,
+      "gameFramesCertified": false,
+      "visual1to1Certified": false,
+      "rightsCleared": false,
+      "approvedViews": [],
+      "licensedSpriteFiles": [],
+      "implementedGameplay": false,
+      "certifiedOfficialCaste": false
+    },
+    {
+      "identityKind": "UNCONFIRMED_EXTINCTION_EQUIPMENT_NAME",
+      "mediaEdition": "AVP Extinction 2003 proposed item name",
+      "sourceIds": [
+        "FANDOM_WEAPONS",
+        "EXT_MANUAL_EN"
+      ],
+      "partsToCheck": [
+        "battery_body_unverified",
+        "missile_unverified",
+        "shock_fx_unverified",
+        "turret_mount_unverified"
+      ],
+      "sourceBoundary": "Name not found in inspected 2003 manual, needs game UI/frame proof",
+      "documentedFacts": [],
+      "manualGameMechanicsConfirmed": false,
+      "id": "fandom-v92-054",
+      "name": "Electroshock Missile Battery",
+      "originPriority": "P1_MULTIREF_PARTS",
+      "originPresence": "STRUCTURED_RESEARCH_IN_OLD_OR_NEW_FILE",
+      "originalStructuredLinks": 3,
+      "sourceRefsExisting": [
+        "data/franchise/references/arsenal-master.json",
+        "data/franchise/references/caste-weapon-multiref-v67.json",
+        "data/franchise/references/weapon-research.json"
+      ],
+      "researchOnly": true,
+      "gameFramesCertified": false,
+      "visual1to1Certified": false,
+      "rightsCleared": false,
+      "approvedViews": [],
+      "licensedSpriteFiles": [],
+      "implementedGameplay": false,
+      "certifiedOfficialCaste": false
+    },
+    {
+      "identityKind": "LICENSED_CROSSOVER_INDIVIDUAL",
+      "mediaEdition": "WildC.A.T.s/Aliens (1998) comic",
+      "sourceIds": [
+        "FIRE_CROSSOVER"
+      ],
+      "partsToCheck": [
+        "host_specific_body",
+        "flame_breath_projectile",
+        "impact_fire_fx",
+        "tail"
+      ],
+      "sourceBoundary": "Fahrenheit-derived crossover Xenomorph individual, not a standard movie caste",
+      "documentedFacts": [
+        "secondary character description attributes fire breath to host"
+      ],
+      "manualGameMechanicsConfirmed": false,
+      "id": "fandom-v92-061",
+      "name": "Fire-Eater Alien",
+      "originPriority": "P1_MULTIREF_PARTS",
+      "originPresence": "NO_EXACT_LEAD_IN_CHECKED_JSON_NEEDS_ALIAS_AUDIT",
+      "originalStructuredLinks": 0,
+      "sourceRefsExisting": [],
+      "researchOnly": true,
+      "gameFramesCertified": false,
+      "visual1to1Certified": false,
+      "rightsCleared": false,
+      "approvedViews": [],
+      "licensedSpriteFiles": [],
+      "implementedGameplay": false,
+      "certifiedOfficialCaste": false
+    },
+    {
+      "identityKind": "GAME_INFECTED_HOST",
+      "mediaEdition": "Aliens Konami 1990 / AVP Capcom 1994 separate",
+      "sourceIds": [
+        "INFECTOID_GUIDE",
+        "INFECTOID_WIKI",
+        "CAPCOM_INDEX"
+      ],
+      "partsToCheck": [
+        "host_body_by_game",
+        "human_clothes",
+        "weapon_if_shown",
+        "chestburster_separate"
+      ],
+      "sourceBoundary": "Infected humanoid/host, not new biological adult caste; Konami and Capcom models must be separate",
+      "documentedFacts": [],
+      "manualGameMechanicsConfirmed": false,
+      "id": "fandom-v92-076",
+      "name": "Infectoid",
+      "originPriority": "P1_MULTIREF_PARTS",
+      "originPresence": "TEXT_ONLY_NOT_STRUCTURED",
+      "originalStructuredLinks": 0,
+      "sourceRefsExisting": [],
+      "researchOnly": true,
+      "gameFramesCertified": false,
+      "visual1to1Certified": false,
+      "rightsCleared": false,
+      "approvedViews": [],
+      "licensedSpriteFiles": [],
+      "implementedGameplay": false,
+      "certifiedOfficialCaste": false
+    },
+    {
+      "identityKind": "MARVEL_COMIC_INDIVIDUAL",
+      "mediaEdition": "Aliens Aftermath #1 (2021)",
+      "sourceIds": [
+        "MARVEL_AFTER",
+        "AFTER_COMIC_LORE"
+      ],
+      "partsToCheck": [
+        "adult_body",
+        "luminescence_overlay",
+        "blood_fx_unverified",
+        "tail",
+        "cover_vs_panels"
+      ],
+      "sourceBoundary": "A named individual in Marvel comic, no universal radiation Xeno caste",
+      "documentedFacts": [
+        "official Marvel confirms issue and creators; other features require panel checks"
+      ],
+      "manualGameMechanicsConfirmed": false,
+      "id": "fandom-v92-078",
+      "name": "Irradiated Xenomorph",
+      "originPriority": "P1_MULTIREF_PARTS",
+      "originPresence": "NO_EXACT_LEAD_IN_CHECKED_JSON_NEEDS_ALIAS_AUDIT",
+      "originalStructuredLinks": 0,
+      "sourceRefsExisting": [],
+      "researchOnly": true,
+      "gameFramesCertified": false,
+      "visual1to1Certified": false,
+      "rightsCleared": false,
+      "approvedViews": [],
+      "licensedSpriteFiles": [],
+      "implementedGameplay": false,
+      "certifiedOfficialCaste": false
+    },
+    {
+      "identityKind": "EXTINCTION_ENGINEERED_STRAIN",
+      "mediaEdition": "AVP Extinction (2003), LV-742",
+      "sourceIds": [
+        "EXT_CAMPAIGN",
+        "EXT_PLAY"
+      ],
+      "partsToCheck": [
+        "engineered_drone",
+        "engineered_warrior",
+        "engineered_praetorian",
+        "engineered_queen",
+        "strain_palette"
+      ],
+      "sourceBoundary": "Genetically modified brood family, not a single new boss or film canon; each subtype needs own frame",
+      "documentedFacts": [],
+      "manualGameMechanicsConfirmed": false,
+      "id": "fandom-v92-082",
+      "name": "K-Series",
+      "originPriority": "P1_MULTIREF_PARTS",
+      "originPresence": "TEXT_ONLY_NOT_STRUCTURED",
+      "originalStructuredLinks": 0,
+      "sourceRefsExisting": [],
+      "researchOnly": true,
+      "gameFramesCertified": false,
+      "visual1to1Certified": false,
+      "rightsCleared": false,
+      "approvedViews": [],
+      "licensedSpriteFiles": [],
+      "implementedGameplay": false,
+      "certifiedOfficialCaste": false
+    },
+    {
+      "identityKind": "EXTINCTION_PREDATOR_UPGRADE",
+      "mediaEdition": "AVP Extinction 2003, Vanguard",
+      "sourceIds": [
+        "EXT_MANUAL_EN",
+        "EXT_MANUAL_FR",
+        "FANDOM_WEAPONS"
+      ],
+      "partsToCheck": [
+        "vanguard_unit",
+        "device_unverified",
+        "projectile_cancel_fx",
+        "shield_effect_unverified"
+      ],
+      "sourceBoundary": "Predator Vanguard upgrade, not Alien bio or automatically a free-standing turret",
+      "documentedFacts": [
+        "vaporizes incoming enemy projectiles"
+      ],
+      "manualGameMechanicsConfirmed": true,
+      "id": "fandom-v92-087",
+      "name": "Killscreen Generator",
+      "originPriority": "P1_MULTIREF_PARTS",
+      "originPresence": "TEXT_ONLY_NOT_STRUCTURED",
+      "originalStructuredLinks": 0,
+      "sourceRefsExisting": [],
+      "researchOnly": true,
+      "gameFramesCertified": false,
+      "visual1to1Certified": false,
+      "rightsCleared": false,
+      "approvedViews": [],
+      "licensedSpriteFiles": [],
+      "implementedGameplay": false,
+      "certifiedOfficialCaste": false
+    },
+    {
+      "identityKind": "LICENSED_RPG_VEHICLE",
+      "mediaEdition": "Alien RPG Colonial Marines Operations Manual",
+      "sourceIds": [
+        "RPG_M40"
+      ],
+      "partsToCheck": [
+        "tank_hull",
+        "tracks",
+        "turret",
+        "muzzle_fx_unverified"
+      ],
+      "sourceBoundary": "Licensed digital item named M40-E Ridgeway, not a film tank model or custom fan vehicle",
+      "documentedFacts": [],
+      "manualGameMechanicsConfirmed": false,
+      "id": "fandom-v92-102",
+      "name": "M40 Ridgeway Heavy Tank",
+      "originPriority": "P1_MULTIREF_PARTS",
+      "originPresence": "EXACT_ENTITY_NAME_NOT_EQUIVALENCE",
+      "originalStructuredLinks": 0,
+      "sourceRefsExisting": [],
+      "researchOnly": true,
+      "gameFramesCertified": false,
+      "visual1to1Certified": false,
+      "rightsCleared": false,
+      "approvedViews": [],
+      "licensedSpriteFiles": [],
+      "implementedGameplay": false,
+      "certifiedOfficialCaste": false
+    },
+    {
+      "identityKind": "UNCONFIRMED_EXTINCTION_WEAPON_NAME",
+      "mediaEdition": "AVP Extinction / AVP 2010 edition uncertain",
+      "sourceIds": [
+        "FANDOM_WEAPONS",
+        "EXT_MANUAL_EN"
+      ],
+      "partsToCheck": [
+        "rifle_body_unverified",
+        "scope_unverified",
+        "magazine_unverified",
+        "muzzle_fx_unverified"
+      ],
+      "sourceBoundary": "Manual did not expose exact M42C label; separate M42A and M4RA until gameplay screenshot confirms",
+      "documentedFacts": [],
+      "manualGameMechanicsConfirmed": false,
+      "id": "fandom-v92-104",
+      "name": "M42C Scoped Rifle",
+      "originPriority": "P1_MULTIREF_PARTS",
+      "originPresence": "STRUCTURED_RESEARCH_IN_OLD_OR_NEW_FILE",
+      "originalStructuredLinks": 5,
+      "sourceRefsExisting": [
+        "data/franchise/references/arsenal-master.json",
+        "data/franchise/references/caste-weapon-multiref-v67.json",
+        "data/franchise/references/games-release-assets-v70.json",
+        "data/franchise/references/underreferenced-castes-arms-v76.json"
+      ],
+      "researchOnly": true,
+      "gameFramesCertified": false,
+      "visual1to1Certified": false,
+      "rightsCleared": false,
+      "approvedViews": [],
+      "licensedSpriteFiles": [],
+      "implementedGameplay": false,
+      "certifiedOfficialCaste": false
+    },
+    {
+      "identityKind": "KENNER_NECA_TOY_VARIANT",
+      "mediaEdition": "Kenner Aliens 1990s / NECA Kenner Tribute Series 10",
+      "sourceIds": [
+        "NECA_KENNER",
+        "KENNER_CATALOG"
+      ],
+      "partsToCheck": [
+        "mantis_head",
+        "long_forelimbs",
+        "tail",
+        "plastic_paint",
+        "toy_joint"
+      ],
+      "sourceBoundary": "Original Kenner mould and later NECA translucent green tribute are different products",
+      "documentedFacts": [],
+      "manualGameMechanicsConfirmed": false,
+      "id": "fandom-v92-106",
+      "name": "Mantis Alien",
+      "originPriority": "P1_MULTIREF_PARTS",
+      "originPresence": "EXACT_ENTITY_NAME_NOT_EQUIVALENCE",
+      "originalStructuredLinks": 7,
+      "sourceRefsExisting": [
+        "data/franchise/external-research.v1.json",
+        "data/franchise/references/artist-galleries-v08.json",
+        "data/franchise/references/coverage-v09.json",
+        "data/franchise/references/global-collectibles-v57.json"
+      ],
+      "researchOnly": true,
+      "gameFramesCertified": false,
+      "visual1to1Certified": false,
+      "rightsCleared": false,
+      "approvedViews": [],
+      "licensedSpriteFiles": [],
+      "implementedGameplay": false,
+      "certifiedOfficialCaste": false
+    },
+    {
+      "identityKind": "COMIC_RPG_ALIAS",
+      "mediaEdition": "Aliens Female War / Genocide and Alien RPG",
+      "sourceIds": [
+        "PALATINE_WIKI"
+      ],
+      "partsToCheck": [
+        "elite_guard_body",
+        "crest_unverified",
+        "mandibles_unverified",
+        "guard_pod_scene"
+      ],
+      "sourceBoundary": "Community Palatine vs comics Elite Guard vs RPG Palantine misprint; no automatic triple-caste",
+      "documentedFacts": [],
+      "manualGameMechanicsConfirmed": false,
+      "id": "fandom-v92-122",
+      "name": "Palatine",
+      "originPriority": "P1_MULTIREF_PARTS",
+      "originPresence": "NO_EXACT_LEAD_IN_CHECKED_JSON_NEEDS_ALIAS_AUDIT",
+      "originalStructuredLinks": 0,
+      "sourceRefsExisting": [],
+      "researchOnly": true,
+      "gameFramesCertified": false,
+      "visual1to1Certified": false,
+      "rightsCleared": false,
+      "approvedViews": [],
+      "licensedSpriteFiles": [],
+      "implementedGameplay": false,
+      "certifiedOfficialCaste": false
+    },
+    {
+      "identityKind": "EXTINCTION_PREDATOR_TURRET",
+      "mediaEdition": "AVP Extinction 2003 console",
+      "sourceIds": [
+        "EXT_MANUAL_EN",
+        "EXT_MANUAL_FR",
+        "EXT_PLAY"
+      ],
+      "partsToCheck": [
+        "folded_mobility_unit",
+        "deployed_weapon",
+        "heavy_plasma_bolt",
+        "shrapnel_fx"
+      ],
+      "sourceBoundary": "Unit relocates and deploys; cannot fire while moving/packed; never Xeno projectile",
+      "documentedFacts": [
+        "plasma bolts and shrapnel",
+        "self-repair outside combat",
+        "deploys and relocates without firing while packed"
+      ],
+      "manualGameMechanicsConfirmed": true,
+      "id": "fandom-v92-128",
+      "name": "Pred-Gun",
+      "originPriority": "P1_MULTIREF_PARTS",
+      "originPresence": "STRUCTURED_RESEARCH_IN_OLD_OR_NEW_FILE",
+      "originalStructuredLinks": 3,
+      "sourceRefsExisting": [
+        "data/franchise/references/game-frame-evidence-v74.json",
+        "data/franchise/references/gameplay-gap-frames-v77.json",
+        "data/franchise/references/games-asset-evidence-v69.json"
+      ],
+      "researchOnly": true,
+      "gameFramesCertified": false,
+      "visual1to1Certified": false,
+      "rightsCleared": false,
+      "approvedViews": [],
+      "licensedSpriteFiles": [],
+      "implementedGameplay": false,
+      "certifiedOfficialCaste": false
+    },
+    {
+      "identityKind": "COMIC_NAMED_INDIVIDUAL",
+      "mediaEdition": "Aliens Rogue comic Charon Base",
+      "sourceIds": [
+        "CHARON_WIKI"
+      ],
+      "partsToCheck": [
+        "queen_body",
+        "head_crown",
+        "rogue_fight_pose",
+        "hive_backdrop"
+      ],
+      "sourceBoundary": "One comics Queen individual, not unique universal queen caste",
+      "documentedFacts": [],
+      "manualGameMechanicsConfirmed": false,
+      "id": "fandom-v92-134",
+      "name": "Queen (Charon Base)",
+      "originPriority": "P1_MULTIREF_PARTS",
+      "originPresence": "NO_EXACT_LEAD_IN_CHECKED_JSON_NEEDS_ALIAS_AUDIT",
+      "originalStructuredLinks": 0,
+      "sourceRefsExisting": [],
+      "researchOnly": true,
+      "gameFramesCertified": false,
+      "visual1to1Certified": false,
+      "rightsCleared": false,
+      "approvedViews": [],
+      "licensedSpriteFiles": [],
+      "implementedGameplay": false,
+      "certifiedOfficialCaste": false
+    },
+    {
+      "identityKind": "COMIC_NAMED_INDIVIDUAL",
+      "mediaEdition": "Aliens Salvation, Nova Maru / PCW9512",
+      "sourceIds": [
+        "SALVATION_WIKI"
+      ],
+      "partsToCheck": [
+        "queen_body",
+        "crown",
+        "resin_nest",
+        "ship_ruin_backdrop"
+      ],
+      "sourceBoundary": "Reported two comic panels; avoid fabricated official 360-degree sprite",
+      "documentedFacts": [],
+      "manualGameMechanicsConfirmed": false,
+      "id": "fandom-v92-142",
+      "name": "Queen (PCW9512)",
+      "originPriority": "P1_MULTIREF_PARTS",
+      "originPresence": "NO_EXACT_LEAD_IN_CHECKED_JSON_NEEDS_ALIAS_AUDIT",
+      "originalStructuredLinks": 0,
+      "sourceRefsExisting": [],
+      "researchOnly": true,
+      "gameFramesCertified": false,
+      "visual1to1Certified": false,
+      "rightsCleared": false,
+      "approvedViews": [],
+      "licensedSpriteFiles": [],
+      "implementedGameplay": false,
+      "certifiedOfficialCaste": false
+    },
+    {
+      "identityKind": "EXTINCTION_ALIEN_UNIT",
+      "mediaEdition": "AVP Extinction 2003 console",
+      "sourceIds": [
+        "EXT_MANUAL_EN",
+        "EXT_MANUAL_FR",
+        "EXT_PLAY"
+      ],
+      "partsToCheck": [
+        "ravager_body",
+        "blade_forearms",
+        "damage_pose",
+        "cataleptic_state",
+        "regeneration_fx"
+      ],
+      "sourceBoundary": "Game unit via Praetorian upgrade, not generic film warrior",
+      "documentedFacts": [
+        "Praetorian with Speciated Metamorphosis upgrade",
+        "bladed forearms",
+        "medium-caliber protection and cataleptic regeneration after near-death"
+      ],
+      "manualGameMechanicsConfirmed": true,
+      "id": "fandom-v92-148",
+      "name": "Ravager",
+      "originPriority": "P1_MULTIREF_PARTS",
+      "originPresence": "EXACT_ENTITY_NAME_NOT_EQUIVALENCE",
+      "originalStructuredLinks": 8,
+      "sourceRefsExisting": [
+        "data/franchise/external-research.v1.json",
+        "data/franchise/references/classic-modern-v13.json",
+        "data/franchise/references/game-frame-evidence-v74.json",
+        "data/franchise/references/gameplay-gap-frames-v77.json"
+      ],
+      "researchOnly": true,
+      "gameFramesCertified": false,
+      "visual1to1Certified": false,
+      "rightsCleared": false,
+      "approvedViews": [],
+      "licensedSpriteFiles": [],
+      "implementedGameplay": false,
+      "certifiedOfficialCaste": false
+    },
+    {
+      "identityKind": "CAPCOM_ARCADE_AND_NECA_SCULPT",
+      "mediaEdition": "AVP Capcom CPS2 1994 / NECA arcade appearance",
+      "sourceIds": [
+        "CAPCOM_RAZOR",
+        "CAPCOM_INDEX",
+        "CAPCOM_PLAY",
+        "NECA_ARCADE"
+      ],
+      "partsToCheck": [
+        "large_claws",
+        "forearms",
+        "tail",
+        "claw_trail_fx",
+        "toy_sculpt_SEPARATE"
+      ],
+      "sourceBoundary": "CPS2 named sheet vs articulated toy, not same image source",
+      "documentedFacts": [],
+      "manualGameMechanicsConfirmed": false,
+      "id": "fandom-v92-150",
+      "name": "Razor Claws",
+      "originPriority": "P1_MULTIREF_PARTS",
+      "originPresence": "STRUCTURED_RESEARCH_IN_OLD_OR_NEW_FILE",
+      "originalStructuredLinks": 7,
+      "sourceRefsExisting": [
+        "data/franchise/capcom-archive-index.v1.json",
+        "data/franchise/capcom-exact-assets.v1.json",
+        "data/franchise/external-research.v1.json",
+        "data/franchise/references/arcade-v24.json"
+      ],
+      "researchOnly": true,
+      "gameFramesCertified": false,
+      "visual1to1Certified": false,
+      "rightsCleared": false,
+      "approvedViews": [],
+      "licensedSpriteFiles": [],
+      "implementedGameplay": false,
+      "certifiedOfficialCaste": false
+    },
+    {
+      "identityKind": "AMBIGUOUS_TOY_AND_COMIC_COLOR_FAMILY",
+      "mediaEdition": "Kenner red toy paint / comics red brood / later NECA products",
+      "sourceIds": [
+        "KENNER_CATALOG",
+        "KENNER_VS_ARACHNOID",
+        "FANDOM_TOYS"
+      ],
+      "partsToCheck": [
+        "unknown_sku",
+        "mould_per_product",
+        "paint_per_edition",
+        "different_brood_profiles"
+      ],
+      "sourceBoundary": "Colour label alone is NOT a caste or an identical sculpt",
+      "documentedFacts": [],
+      "manualGameMechanicsConfirmed": false,
+      "id": "fandom-v92-154",
+      "name": "Red Xenomorph",
+      "originPriority": "P1_MULTIREF_PARTS",
+      "originPresence": "EXACT_ENTITY_NAME_NOT_EQUIVALENCE",
+      "originalStructuredLinks": 4,
+      "sourceRefsExisting": [
+        "data/franchise/external-research.v1.json",
+        "data/franchise/references/global-collectibles-v57.json"
+      ],
+      "researchOnly": true,
+      "gameFramesCertified": false,
+      "visual1to1Certified": false,
+      "rightsCleared": false,
+      "approvedViews": [],
+      "licensedSpriteFiles": [],
+      "implementedGameplay": false,
+      "certifiedOfficialCaste": false
+    },
+    {
+      "identityKind": "CAPCOM_ARCADE_ENEMY",
+      "mediaEdition": "AVP Capcom CPS2 1994",
+      "sourceIds": [
+        "CAPCOM_SMASHER",
+        "CAPCOM_INDEX"
+      ],
+      "partsToCheck": [
+        "cps2_body",
+        "head",
+        "attack_frames",
+        "impact_fx"
+      ],
+      "sourceBoundary": "Named Alien Smasher sheet, not unrelated games' Smasher enemies",
+      "documentedFacts": [],
+      "manualGameMechanicsConfirmed": false,
+      "id": "fandom-v92-172",
+      "name": "Smasher",
+      "originPriority": "P1_MULTIREF_PARTS",
+      "originPresence": "STRUCTURED_RESEARCH_IN_OLD_OR_NEW_FILE",
+      "originalStructuredLinks": 4,
+      "sourceRefsExisting": [
+        "data/franchise/external-research.v1.json",
+        "data/franchise/references/arcade-v24.json"
+      ],
+      "researchOnly": true,
+      "gameFramesCertified": false,
+      "visual1to1Certified": false,
+      "rightsCleared": false,
+      "approvedViews": [],
+      "licensedSpriteFiles": [],
+      "implementedGameplay": false,
+      "certifiedOfficialCaste": false
+    },
+    {
+      "identityKind": "CYBERNETIC_GAME_ENEMY",
+      "mediaEdition": "Aliens versus Predator PC 1999 / AVP2 2001 prop",
+      "sourceIds": [
+        "XENOBORG_WIKI"
+      ],
+      "partsToCheck": [
+        "biological_body",
+        "mechanical_attachments",
+        "laser_emitter",
+        "laser_projectile_separate",
+        "inactive_prop_SEPARATE"
+      ],
+      "sourceBoundary": "1999 combatant and 2001 environmental model must remain separate, not a new biological caste",
+      "documentedFacts": [],
+      "manualGameMechanicsConfirmed": false,
+      "id": "fandom-v92-208",
+      "name": "Xenoborg",
+      "originPriority": "P1_MULTIREF_PARTS",
+      "originPresence": "EXACT_ENTITY_NAME_NOT_EQUIVALENCE",
+      "originalStructuredLinks": 4,
+      "sourceRefsExisting": [
+        "data/franchise/references/game-classic-platforms-v73.json",
+        "data/franchise/references/games-mobile-psp-evidence-v72.json"
+      ],
+      "researchOnly": true,
+      "gameFramesCertified": false,
+      "visual1to1Certified": false,
+      "rightsCleared": false,
+      "approvedViews": [],
+      "licensedSpriteFiles": [],
+      "implementedGameplay": false,
+      "certifiedOfficialCaste": false
+    }
+  ],
+  "counts": {
+    "P1Historical": 26,
+    "manualConfirmedGameplaySubjects": 4,
+    "namedCapcomSpriteIndexes": 4,
+    "newNamedNonXenoFilmAltOpening": 1,
+    "newUnproducedScreenplayMorph": 1,
+    "newProseCentipedeHost": 1,
+    "approvedViews": 0,
+    "approvedSprites": 0,
+    "implementedCharacters": 0,
+    "officialNewCastes": 0
+  },
+  "prohibitions": {
+    "unlicensedImageDistribution": false,
+    "manualOriginalEditionsDoubleCount": false,
+    "crossMediaNameEqualsIdentity": false,
+    "conceptEqualsRetailModel": false,
+    "adaptedGameplayImplemented": false
+  }
+}
