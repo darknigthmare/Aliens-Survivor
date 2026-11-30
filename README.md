@@ -1,6 +1,6 @@
 # ALIENS: SURVIVOR
 
-**BIBLE DE JEU — documentation v0.75 (30 novembre 2026), prototype technique v0.65**
+**BIBLE DE JEU — documentation v0.76 (30 novembre 2026), prototype technique v0.65**
 
 Fan-project non officiel : un **survivor-like de survie horrifique dans l'univers Alien**, avec la boucle de progression et les hordes de Vampire Survivors, mais une direction artistique 2D cinématographique fidèle aux références, et une identité de gameplay propre (détecteur de mouvements, acide, munitions, escouade, extraction et reines).
 
@@ -162,3 +162,7 @@ Tous les éléments de contenu de la bible sont **PLANIFIÉS**, sauf preuve expl
 
 
 **Complément v0.75 :** 9 des 12 armes de prototype ont reçu des références documentaires vers l'objet de film ou une inspiration de jeu ; les trois autres restent explicitement non identifiées ou originales. Les vues/animations 1:1 restent non certifiées. Les résultats P0/P1/P2 sont recalculés automatiquement par CI.
+
+## v0.76 — Castes et armes encore sous-documentées
+
+[Chapitre 106](docs/bible/106_UNDERREFERENCED_CASTES_ARMS.md), [registre de 65 dossiers](data/franchise/references/underreferenced-castes-arms-v76.json) et [export/contrôle automatisé](scripts/export_underreferenced_v76.py) : **9 bioformes/variantes et 56 objets d’arsenal ou d’équipement étudiés**, sur **14 pages sources contextualisées**. Périmètres séparés : Kenner/NECA, AVP2 retail/Primal Hunt, AVP 2010, Alien: Isolation, Fireteam Elite 2021/Pathogen. Les **129 recherches d’armes** existantes restent traçables : **34 lignes enrichies/corrigées**, **32 références documentaires actives supplémentaires**, **3 armes Predator AVP2 précédemment attribuées aux Marines réparées** et **94 fiches encore à source unique**. Les illustrations du manuel 2010 (pages PDF index 9 et 15) ne certifient pas les modèles en jeu. La CI exporte les obligations d'assets 2D atomiques et refuse tout statut 1:1 présumé. **Aucun sprite final certifié ni média tiers redistribué.**
