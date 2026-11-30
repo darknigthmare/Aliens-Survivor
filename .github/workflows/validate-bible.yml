@@ -301,6 +301,19 @@ jobs:
           path: |
             /tmp/alien-media-v91-workmatrix-summary.json
             /tmp/alien-media-v91-research.csv
+      - name: Validate v0.92 source and 1-to-1 image identity quarantine
+        run: |
+          python3 scripts/validate_visual_provenance_v92.py
+          python3 scripts/export_visual_provenance_v92.py --summary > /tmp/alien-visual-v92-summary.json
+          python3 -c 'import json; d=json.load(open("/tmp/alien-visual-v92-summary.json")); assert d["quarantinedQA"] == 194 and d["missingURL"] == 20 and d["nameCollision"] == 166 and d["thumbnailOnly"] == 11 and d["completedPngFiles"] == 0'
+          python3 scripts/export_visual_provenance_v92.py --csv > /tmp/alien-visual-v92-quarantine.csv
+      - name: Upload 194 source-specific visual identity review orders
+        uses: actions/upload-artifact@v4
+        with:
+          name: aliens-visual-provenance-v92
+          path: |
+            /tmp/alien-visual-v92-summary.json
+            /tmp/alien-visual-v92-quarantine.csv
       - name: Setup Node for isolated simulation spike
         uses: actions/setup-node@v4
         with:
