@@ -5,7 +5,7 @@ import hashlib
 import importlib.util
 import json
 ROOT=Path(__file__).resolve().parents[1]
-PIN="2b1b4838b88f69142e60b8e173efbe46948b370b"
+PIN="3a7cdfd74cee431d4edfce5d2d3bdccb55a0e5b3"
 SRC=ROOT/"data/franchise/references/isolation2-prealpha-official-audit-v94.json"
 def git_blob(b):return hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()
 def validate():
