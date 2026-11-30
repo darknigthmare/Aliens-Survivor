@@ -25,6 +25,23 @@ Le script calcule :
 
 La CI produit une **file globale JSON et CSV** pour choisir l'ordre de production. Un pourcentage de couverture documentaire **ne représente jamais une fidélité graphique 1:1**.
 
+## Résultats réels de la première exécution GitHub Actions
+
+L'audit transversal a **réussi** et confirme exactement **1 328 lignes**, dont **1 025 appartenant aux catégories focus** (ennemis, castes, armes, skins, armes du prototype et éléments associés) :
+
+| Statut | Nombre de lignes documentaires | Signification |
+|---|---:|---|
+| **P0 — aucune source externe** | **20** | 12 armes du prototype sans URL dans `data/weapons.json` et 8 créations du projet Tantalus sans preuve externe |
+| **P1 — source unique ou un seul domaine** | **540** | L'identité demande une source indépendante ou une preuve individuelle plus précise |
+| **P2 — plusieurs domaines** | **768** | Références diverses, mais aucun état 1:1 ne peut être déduit de ce comptage |
+| **Total** | **1 328** | Lignes de sources, **pas** 1 328 assets différents |
+
+Ventilation brute : **20 sans lien externe**, **282 à une seule page externe**, **258 à plusieurs pages issues d'un même domaine**, **768 à plusieurs domaines**. Toutes les lignes relues disposent actuellement de **0 vue explicitement approuvée** selon les champs de leurs registres.
+
+Les huit armes du projet **sans lien externe** sont : `Compound Bow`, `Sonic Harpoon`, `Neuro-Link Disruptor`, `Ripper Acid Projector`, `Reef Caster`, `Foundry Nailgun`, `Cryo Lance` et `Pathogen Containment Projector`. Les conserver comme **créations originales**, pas armes officielles présumées. Les 12 armes de prototype sont des *spécifications de gameplay* non rattachées à des preuves visuelles dans leur fichier, même quand une version filmique est documentée ailleurs.
+
+Ce rapport est émis automatiquement par `scripts/audit_castes_weapons_v75.py`, avec les lignes individuelles exportées en JSON et CSV dans les artefacts de la CI.
+
 ## Sources multi-références : les modèles les plus importants à inspecter
 
 ### Fireteam Elite (2021), Pathogen (2022) et les castes proches
