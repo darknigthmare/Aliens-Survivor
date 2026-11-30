@@ -104,6 +104,19 @@ jobs:
           path: |
             /tmp/game-asset-orders-v69.json
             /tmp/game-asset-orders-v69.csv
+      - name: Validate v0.70 released-games provenance and asset corrections
+        run: |
+          python3 scripts/validate_game_release_v70.py
+          python3 scripts/build_game_reference_workorders_v70.py > /tmp/game-reference-workorders-v70.json
+          python3 scripts/build_game_reference_workorders_v70.py --csv > /tmp/game-reference-workorders-v70.csv
+          python3 -c 'import json; d=json.load(open("/tmp/game-reference-workorders-v70.json")); assert d["count"] >= 80 and d["certified"] == 0'
+      - name: Upload v0.70 game asset research queue
+        uses: actions/upload-artifact@v4
+        with:
+          name: game-release-asset-queue-v70
+          path: |
+            /tmp/game-reference-workorders-v70.json
+            /tmp/game-reference-workorders-v70.csv
       - name: Setup Node for isolated simulation spike
         uses: actions/setup-node@v4
         with:

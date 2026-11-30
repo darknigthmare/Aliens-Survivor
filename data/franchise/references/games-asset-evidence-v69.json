@@ -1848,7 +1848,7 @@
     {
       "id": "v69-fte21-011",
       "gameCode": "FTE21",
-      "name": "2N1 Vajra",
+      "name": "2B1 Vajra",
       "kind": "weapon",
       "parentV68Id": null,
       "sourceIds": [
@@ -1870,7 +1870,10 @@
         "reload",
         "shell_if_visible",
         "hand_mount"
-      ]
+      ],
+      "previousName": "2N1 Vajra",
+      "disputedPublishedSpelling": "2N1 Vajra (developer blog); 2B1 Vajra (official patch/release and gameplay roster)",
+      "identityEvidenceVersion": "v70 correction, 2026-11-30"
     },
     {
       "id": "v69-fte21-012",
@@ -3178,6 +3181,12 @@
         }
       ],
       "resolution": "Unverified until retail game build checked"
+    },
+    {
+      "targetId": "v69-fte21-011",
+      "previousName": "2N1 Vajra",
+      "newName": "2B1 Vajra",
+      "reason": "Official patch repeatedly lists 2B1, official blog contains 2N1; keep alias with source disagreement. No duplicate weapon identity."
     }
   ],
   "policies": {

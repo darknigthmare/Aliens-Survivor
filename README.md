@@ -135,3 +135,7 @@ Tous les éléments de contenu de la bible sont **PLANIFIÉS**, sauf preuve expl
 ## v0.69 — Références précises, variantes MP et jeux anciens
 
 [Chapitre 99](docs/bible/99_GAME_ASSET_EVIDENCE.md) : 98 dossiers ciblés, 51 URLs de référence, 15 pages d'assets nommés et 7 observations d'image partielles. 9 familles/versions complémentaires (Genesis/SNES/GB, NES prototype, micro-ordinateurs, MSX Square, Thanatos GBC). [Dossiers v0.69](data/franchise/references/games-asset-evidence-v69.json) et ordre de production JSON/CSV en CI ; correction de l'étiquette Pathogen Stalker. Aucune certification visuelle 1:1 ni copie d'images tierces.
+
+## v0.70 — Intégration du jeu sorti en 2026 et nouvelles références jeux
+
+[Chapitre 100](docs/bible/100_GAMES_UPDATED_2026_AFE2.md) : 83 dossiers complémentaires et 26 sources, dont **Aliens: Fireteam Elite 2 sorti le 25 août 2026**, ses ennemis, DLC et cinq nouvelles armes du Patch 4 (24 novembre 2026). [Registre v0.70](data/franchise/references/games-release-assets-v70.json), outils d'export CI ; correctif documentaire 2B1 Vajra et statut Switch 2 reporté en 2027. Aucun sprite final ni certification visuelle 1:1 présumé.
