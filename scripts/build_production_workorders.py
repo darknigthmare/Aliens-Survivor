@@ -134,11 +134,39 @@ def build():
                 "referenceStatus": "edition_scoped_not_frame_approved",
                 "productionAllowed": False, "completionEvidence": []
             })
+    # v83 catalogues 37 already-known licensed media mechanics as atomic asset QA.
+    # Do not register them as new gameplay entities or imply finished sprites.
+    v83 = read("franchise/references/gameplay-weapon-atomic-audit-v83.json")
+    assert v83["version"] == "v0.83"
+    assert len(v83["records"]) == 37
+    v83_stages = [
+        "source_and_edition_provenance", "retail_model_frame_review",
+        "silhouette_or_device_turnaround", "independent_parts",
+        "windup_and_active_frames", "projectile_status_and_impact",
+        "copyright_and_license_check", "in_game_behavior_qa"
+    ]
+    for row in v83["records"]:
+        assert row["productionStatus"] == "RESEARCH_ONLY_MISSING"
+        assert not row["spriteAssetPaths"] and not row["sourceCaptureFramesApproved"]
+        assert not row["rightsCleared"] and not row["gameplayIntegrated"]
+        for stage in v83_stages:
+            workorders.append({
+                "taskId": "media-v83:" + row["id"] + ":" + stage,
+                "entityId": "media-v83:" + row["id"], "entityName": row["name"],
+                "category": "media_v83_" + row["category"],
+                "continuity": row["group"], "definitionFile": "data/franchise/references/gameplay-weapon-atomic-audit-v83.json",
+                "origin": "media_v83_atomic_reference_not_roster", "deliverable": stage,
+                "status": "MISSING",
+                "directionCountTarget": 8 if row["group"] == "ACM13_MP" else 6,
+                "partSeparation": row["parts"], "requiresRightsReview": True,
+                "referenceStatus": "source_documented_no_model_frames",
+                "productionAllowed": False, "completionEvidence": []
+            })
     ids = [r["taskId"] for r in workorders]
     assert len(ids) == len(set(ids))
     assert all(not r["productionAllowed"] and not r["completionEvidence"] for r in workorders)
-    return {"scope": "Local 125-entity roster + 18 v81 media items + 21 v82 media leads + 6 v82 FX research bundles; no v82 item in playable roster; workorders are not sprites.",
-            "artEntityCount": len(entities), "mediaResearchEntityCount": media["count"], "mediaV82ResearchEntityCount": 21, "mediaV82EffectsCount": 6, "skillDefinitionCount": sum(len(skills[k]) for k in ("passives", "actives", "evolutions")),
+    return {"scope": "Local 125-entity roster with 14 v83 KESTREL art enrichments + 18 v81 media items + 21 v82 media leads + 6 v82 FX bundles + 37 v83 atomic mechanics. No research-only media item is a playable roster entity.",
+            "artEntityCount": len(entities), "mediaResearchEntityCount": media["count"], "mediaV82ResearchEntityCount": 21, "mediaV82EffectsCount": 6, "mediaV83AtomicResearchCount": len(v83["records"]), "skillDefinitionCount": sum(len(skills[k]) for k in ("passives", "actives", "evolutions")),
             "workorderCount": len(workorders), "byCategory": dict(Counter(r["category"] for r in workorders)),
             "originalEntityCount": sum(source == "original-expansion.json" for _, source, _ in entities.values()),
             "workorders": workorders}

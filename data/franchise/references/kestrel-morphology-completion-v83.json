@@ -1,0 +1,980 @@
+{
+  "schemaVersion": "1.0.0",
+  "version": "v0.83",
+  "date": "2026-11-30",
+  "authority": "alien_base",
+  "consumer": "Aliens-Survivor",
+  "scope": "Complete the remaining 14 KESTREL-9 original gameplay roles with anatomical visual proposals and separately animated effects. None is a confirmed biological caste.",
+  "sourcePaths": {
+    "roster": "darknigthmare/Aliens-Survivor/data/original-expansion.json",
+    "previous6": "data/research/aliens-survivor/2026-11-30/original-caste-deep-dive-v80.json"
+  },
+  "alreadySpecifiedOriginalRoles": [
+    {
+      "id": "ori_resin_worker",
+      "candidate": "kestrel-resin-mason"
+    },
+    {
+      "id": "ori_brine_runner",
+      "candidate": "kestrel-brine-strider"
+    },
+    {
+      "id": "ori_chamber_guardian",
+      "candidate": "kestrel-ovum-warden"
+    },
+    {
+      "id": "ori_slag_bulwark",
+      "candidate": "kestrel-slag-bulwark"
+    },
+    {
+      "id": "ori_conduit_lurker",
+      "candidate": "kestrel-vent-fold"
+    },
+    {
+      "id": "ori_acid_ambusher",
+      "candidate": "kestrel-acid-vault"
+    }
+  ],
+  "complementaryOriginalMorphologies": [
+    {
+      "id": "kestrel83-01",
+      "parentGameEnemyId": "ori_duct_stalker",
+      "name": "Rôdeur de conduit",
+      "proposedWorkingTitle": "Rôdeur des conduits actifs",
+      "continuity": "ORI_KESTREL_9",
+      "status": "proposed_role_morphology_not_certified_biological_caste",
+      "franchiseCanon": false,
+      "hostOrigin": "UNDETERMINED",
+      "originalRole": "ambush_from_connected_vent",
+      "derivedFromEnemyId": "xeno_drone_generic",
+      "distinctVisualAnatomy": "Low narrow cranial dome and compressed rib cage, extra-long gripping digits and a stabilizing hooked tail for horizontal ducts; must still fit a physical 2D collision body.",
+      "roleInHive": "Migrates through a documented vent graph to intercept noise, then emerges from a marked vent, never instantaneous teleportation.",
+      "mechanic": "vent_graph_route",
+      "counterplay": "Vent rattle and falling dust expose ambush; seal a duct temporarily to divert pursuit.",
+      "detachedArtParts": [
+        "vent_grille",
+        "vent_dust",
+        "vent_scratch_fx",
+        "body_exit_overlap"
+      ],
+      "animationInventory": [
+        "vent_crawl",
+        "vent_pause",
+        "grille_shudder",
+        "exit_telegraph",
+        "leap",
+        "recover",
+        "death"
+      ],
+      "requiredSpriteDirections": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "animationPhases": [
+        "telegraph",
+        "action",
+        "impact",
+        "recovery",
+        "death"
+      ],
+      "production": {
+        "conceptApproved": false,
+        "sourceTurnaroundApproved": false,
+        "spriteProduced": false,
+        "gameplayImplemented": false,
+        "qaPassed": false,
+        "licensedThirdPartyArtCopied": false
+      },
+      "requiresReview": [
+        "anatomy_silhouette",
+        "collision_height",
+        "host_origin_no_claim",
+        "role_vs_caste_tag",
+        "attack_telegraph",
+        "projectile_separation",
+        "eight_direction_sprite",
+        "in_game_qa"
+      ]
+    },
+    {
+      "id": "kestrel83-02",
+      "parentGameEnemyId": "ori_ash_guard",
+      "name": "Garde des cendres",
+      "proposedWorkingTitle": "Gardien des voies cendreuses",
+      "continuity": "ORI_KESTREL_9",
+      "status": "proposed_role_morphology_not_certified_biological_caste",
+      "franchiseCanon": false,
+      "hostOrigin": "UNDETERMINED",
+      "originalRole": "hold_heated_lane",
+      "derivedFromEnemyId": "xeno_warrior_1986",
+      "distinctVisualAnatomy": "Soot-coated dorsal rib plates and heat-scarred forearms; ash remains surface residue rather than a magically fireproof mineral species.",
+      "roleInHive": "Anchors one industrial-hot lane, angles armored forearms toward the Marine and retreats toward heat cover when pressured.",
+      "mechanic": "thermal_lane_hold",
+      "counterplay": "Coolant drops its stance; reposition behind unarmored knee joints.",
+      "detachedArtParts": [
+        "ash_fall",
+        "heat_shimmer",
+        "arm_guard_left",
+        "arm_guard_right"
+      ],
+      "animationInventory": [
+        "brace",
+        "guard_step",
+        "forearm_block",
+        "swipe",
+        "heat_recoil",
+        "stagger",
+        "death"
+      ],
+      "requiredSpriteDirections": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "animationPhases": [
+        "telegraph",
+        "action",
+        "impact",
+        "recovery",
+        "death"
+      ],
+      "production": {
+        "conceptApproved": false,
+        "sourceTurnaroundApproved": false,
+        "spriteProduced": false,
+        "gameplayImplemented": false,
+        "qaPassed": false,
+        "licensedThirdPartyArtCopied": false
+      },
+      "requiresReview": [
+        "anatomy_silhouette",
+        "collision_height",
+        "host_origin_no_claim",
+        "role_vs_caste_tag",
+        "attack_telegraph",
+        "projectile_separation",
+        "eight_direction_sprite",
+        "in_game_qa"
+      ]
+    },
+    {
+      "id": "kestrel83-03",
+      "parentGameEnemyId": "ori_tunnel_burster",
+      "name": "Juvénile de tunnel",
+      "proposedWorkingTitle": "Juvénile des passages creusés",
+      "continuity": "ORI_KESTREL_9",
+      "status": "proposed_role_morphology_not_certified_biological_caste",
+      "franchiseCanon": false,
+      "hostOrigin": "UNDETERMINED",
+      "originalRole": "run_between_holes",
+      "derivedFromEnemyId": "xeno_chestburster",
+      "distinctVisualAnatomy": "Small juvenile skull cap with dense shoulder pads and compact forelimbs; growth stage is visibly smaller than a standard adult, not a new chestburster reproductive stage.",
+      "roleInHive": "Cycles between pre-existing tunnel holes and makes short surface dashes; arrival point must be indicated before surfacing.",
+      "mechanic": "tunnel_hole_transition",
+      "counterplay": "Watch tremors on the floor; block exit grates or bait a surfacing strike.",
+      "detachedArtParts": [
+        "burrow_entrance",
+        "subsurface_ripple",
+        "earth_debris",
+        "juvenile_body"
+      ],
+      "animationInventory": [
+        "hidden",
+        "tremor",
+        "emerge",
+        "juvenile_dash",
+        "bite",
+        "retreat",
+        "death"
+      ],
+      "requiredSpriteDirections": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "animationPhases": [
+        "telegraph",
+        "action",
+        "impact",
+        "recovery",
+        "death"
+      ],
+      "production": {
+        "conceptApproved": false,
+        "sourceTurnaroundApproved": false,
+        "spriteProduced": false,
+        "gameplayImplemented": false,
+        "qaPassed": false,
+        "licensedThirdPartyArtCopied": false
+      },
+      "requiresReview": [
+        "anatomy_silhouette",
+        "collision_height",
+        "host_origin_no_claim",
+        "role_vs_caste_tag",
+        "attack_telegraph",
+        "projectile_separation",
+        "eight_direction_sprite",
+        "in_game_qa"
+      ]
+    },
+    {
+      "id": "kestrel83-04",
+      "parentGameEnemyId": "ori_scaffold_crawler",
+      "name": "Grimpeur d'échafaudage",
+      "proposedWorkingTitle": "Escaladeur des structures",
+      "continuity": "ORI_KESTREL_9",
+      "status": "proposed_role_morphology_not_certified_biological_caste",
+      "franchiseCanon": false,
+      "hostOrigin": "UNDETERMINED",
+      "originalRole": "vertical_flank",
+      "derivedFromEnemyId": "xeno_drone_generic",
+      "distinctVisualAnatomy": "Long hooked toe claws and elongated wrist articulation, narrow hips and a counterbalance tail; no wings or wall-phase ability.",
+      "roleInHive": "Uses rigged scaffold junctions and shifts height only on mapped vertical supports; drops onto flanks.",
+      "mechanic": "vertical_support_flank",
+      "counterplay": "Creaking rigging and falling bolts announce an attack; break the support or leave its landing footprint.",
+      "detachedArtParts": [
+        "scaffold_anchor",
+        "climb_dust",
+        "fall_marker",
+        "landing_spark"
+      ],
+      "animationInventory": [
+        "low_idle",
+        "climb",
+        "hang",
+        "drop_telegraph",
+        "strike",
+        "land",
+        "death"
+      ],
+      "requiredSpriteDirections": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "animationPhases": [
+        "telegraph",
+        "action",
+        "impact",
+        "recovery",
+        "death"
+      ],
+      "production": {
+        "conceptApproved": false,
+        "sourceTurnaroundApproved": false,
+        "spriteProduced": false,
+        "gameplayImplemented": false,
+        "qaPassed": false,
+        "licensedThirdPartyArtCopied": false
+      },
+      "requiresReview": [
+        "anatomy_silhouette",
+        "collision_height",
+        "host_origin_no_claim",
+        "role_vs_caste_tag",
+        "attack_telegraph",
+        "projectile_separation",
+        "eight_direction_sprite",
+        "in_game_qa"
+      ]
+    },
+    {
+      "id": "kestrel83-05",
+      "parentGameEnemyId": "ori_hatchling_cluster",
+      "name": "Groupe de petites proies",
+      "proposedWorkingTitle": "Essaim de juvéniles",
+      "continuity": "ORI_KESTREL_9",
+      "status": "proposed_role_morphology_not_certified_biological_caste",
+      "franchiseCanon": false,
+      "hostOrigin": "UNDETERMINED",
+      "originalRole": "clustered_small_rush",
+      "derivedFromEnemyId": "xeno_facehugger",
+      "distinctVisualAnatomy": "Each member is a small individually collidable juvenile with separate legs, head and tail; group silhouette is made from siblings, not a fused monster.",
+      "roleInHive": "Three to five tiny animals spread to flank and regroup after line-of-sight contact; no cloning or instant births.",
+      "mechanic": "multi_entity_pack",
+      "counterplay": "Narrow doorway prevents enveloping; each body can be hit independently.",
+      "detachedArtParts": [
+        "individual_hatchling",
+        "group_spawn_fx",
+        "claw_scrapes",
+        "tiny_acid_splash"
+      ],
+      "animationInventory": [
+        "crawl",
+        "group_scatter",
+        "group_reform",
+        "lunge",
+        "hit_react",
+        "death"
+      ],
+      "requiredSpriteDirections": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "animationPhases": [
+        "telegraph",
+        "action",
+        "impact",
+        "recovery",
+        "death"
+      ],
+      "production": {
+        "conceptApproved": false,
+        "sourceTurnaroundApproved": false,
+        "spriteProduced": false,
+        "gameplayImplemented": false,
+        "qaPassed": false,
+        "licensedThirdPartyArtCopied": false
+      },
+      "requiresReview": [
+        "anatomy_silhouette",
+        "collision_height",
+        "host_origin_no_claim",
+        "role_vs_caste_tag",
+        "attack_telegraph",
+        "projectile_separation",
+        "eight_direction_sprite",
+        "in_game_qa"
+      ]
+    },
+    {
+      "id": "kestrel83-06",
+      "parentGameEnemyId": "ori_coolant_stalker",
+      "name": "Rôdeur des refroidisseurs",
+      "proposedWorkingTitle": "Traqueur des refroidisseurs",
+      "continuity": "ORI_KESTREL_9",
+      "status": "proposed_role_morphology_not_certified_biological_caste",
+      "franchiseCanon": false,
+      "hostOrigin": "UNDETERMINED",
+      "originalRole": "hide_in_vapor",
+      "derivedFromEnemyId": "xeno_drone_generic",
+      "distinctVisualAnatomy": "Cold-condensate streaks over ridged cranial armor and damp thorax, elongated forearms; vapor occlusion belongs to the environment, not a chameleon cloak.",
+      "roleInHive": "Approaches through compressor vapor banks during pressure cycles and waits until sight lines shorten.",
+      "mechanic": "vapor_occlusion_ambush",
+      "counterplay": "Motion tracker and silhouettes through fans expose it; clear vapor vents.",
+      "detachedArtParts": [
+        "vapour_column",
+        "condensation_trail",
+        "fan_shadow",
+        "stalker_body"
+      ],
+      "animationInventory": [
+        "low_crawl",
+        "vapour_wait",
+        "vapour_cross",
+        "windup",
+        "short_strike",
+        "reveal",
+        "death"
+      ],
+      "requiredSpriteDirections": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "animationPhases": [
+        "telegraph",
+        "action",
+        "impact",
+        "recovery",
+        "death"
+      ],
+      "production": {
+        "conceptApproved": false,
+        "sourceTurnaroundApproved": false,
+        "spriteProduced": false,
+        "gameplayImplemented": false,
+        "qaPassed": false,
+        "licensedThirdPartyArtCopied": false
+      },
+      "requiresReview": [
+        "anatomy_silhouette",
+        "collision_height",
+        "host_origin_no_claim",
+        "role_vs_caste_tag",
+        "attack_telegraph",
+        "projectile_separation",
+        "eight_direction_sprite",
+        "in_game_qa"
+      ]
+    },
+    {
+      "id": "kestrel83-07",
+      "parentGameEnemyId": "ori_rail_climber",
+      "name": "Grimpeur du rail",
+      "proposedWorkingTitle": "Coupeur des rails supérieurs",
+      "continuity": "ORI_KESTREL_9",
+      "status": "proposed_role_morphology_not_certified_biological_caste",
+      "franchiseCanon": false,
+      "hostOrigin": "UNDETERMINED",
+      "originalRole": "ceiling_to_rail_jump",
+      "derivedFromEnemyId": "xeno_drone_generic",
+      "distinctVisualAnatomy": "Hooked gripping feet, mobile shoulder plates, thin load-bearing tail; stays physically tethered to overhead rails, not flying.",
+      "roleInHive": "Crawls over ceiling rail paths, changes tracks at junctions, then launches a forecasted vertical drop.",
+      "mechanic": "ceiling_rail_drop",
+      "counterplay": "Track vibration and moving rail shadow give away its path; stay out of the projected landing lane.",
+      "detachedArtParts": [
+        "rail_shadow",
+        "rail_contact_fx",
+        "drop_marker",
+        "drop_impact"
+      ],
+      "animationInventory": [
+        "overhead_crawl",
+        "junction_turn",
+        "hanging",
+        "drop_windup",
+        "drop_attack",
+        "recover",
+        "death"
+      ],
+      "requiredSpriteDirections": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "animationPhases": [
+        "telegraph",
+        "action",
+        "impact",
+        "recovery",
+        "death"
+      ],
+      "production": {
+        "conceptApproved": false,
+        "sourceTurnaroundApproved": false,
+        "spriteProduced": false,
+        "gameplayImplemented": false,
+        "qaPassed": false,
+        "licensedThirdPartyArtCopied": false
+      },
+      "requiresReview": [
+        "anatomy_silhouette",
+        "collision_height",
+        "host_origin_no_claim",
+        "role_vs_caste_tag",
+        "attack_telegraph",
+        "projectile_separation",
+        "eight_direction_sprite",
+        "in_game_qa"
+      ]
+    },
+    {
+      "id": "kestrel83-08",
+      "parentGameEnemyId": "ori_drain_skimmer",
+      "name": "Écumeur d'égout",
+      "proposedWorkingTitle": "Écumeur des canaux noirs",
+      "continuity": "ORI_KESTREL_9",
+      "status": "proposed_role_morphology_not_certified_biological_caste",
+      "franchiseCanon": false,
+      "hostOrigin": "UNDETERMINED",
+      "originalRole": "waterline_chase",
+      "derivedFromEnemyId": "xeno_drone_generic",
+      "distinctVisualAnatomy": "Flat ventral profile, broad claw pads and a long balancing tail, shallow wake; no gills are invented and it cannot swim endlessly underwater.",
+      "roleInHive": "Hugs flooded drain edges to flank a player along open water margins, then jumps to dry land briefly.",
+      "mechanic": "water_edge_flank",
+      "counterplay": "Close sluice gates and force it onto dry rough ground where its flank sprint slows.",
+      "detachedArtParts": [
+        "drain_ripple",
+        "surface_wake",
+        "splash_short",
+        "shore_transition"
+      ],
+      "animationInventory": [
+        "skim",
+        "surface_pause",
+        "waterline_turn",
+        "lateral_charge",
+        "shore_jump",
+        "recoil",
+        "death"
+      ],
+      "requiredSpriteDirections": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "animationPhases": [
+        "telegraph",
+        "action",
+        "impact",
+        "recovery",
+        "death"
+      ],
+      "production": {
+        "conceptApproved": false,
+        "sourceTurnaroundApproved": false,
+        "spriteProduced": false,
+        "gameplayImplemented": false,
+        "qaPassed": false,
+        "licensedThirdPartyArtCopied": false
+      },
+      "requiresReview": [
+        "anatomy_silhouette",
+        "collision_height",
+        "host_origin_no_claim",
+        "role_vs_caste_tag",
+        "attack_telegraph",
+        "projectile_separation",
+        "eight_direction_sprite",
+        "in_game_qa"
+      ]
+    },
+    {
+      "id": "kestrel83-09",
+      "parentGameEnemyId": "ori_pressure_hunter",
+      "name": "Chasseur de pression",
+      "proposedWorkingTitle": "Chasseur des sas pressurisés",
+      "continuity": "ORI_KESTREL_9",
+      "status": "proposed_role_morphology_not_certified_biological_caste",
+      "franchiseCanon": false,
+      "hostOrigin": "UNDETERMINED",
+      "originalRole": "rush_on_pressure_cycle",
+      "derivedFromEnemyId": "xeno_warrior_1986",
+      "distinctVisualAnatomy": "Powerful lower hindlimbs, thick neck bracing ridges and a flexible tail brace; high acceleration is an ability design, not a novel respiratory species.",
+      "roleInHive": "Rushes only while an airlock pressure-cycle warning is active; cannot pass a sealed door or ignore collisions.",
+      "mechanic": "pressure_cycle_charge",
+      "counterplay": "Watch the audible depressurization countdown; juke into a side passage after its charge line locks.",
+      "detachedArtParts": [
+        "pressure_warning",
+        "air_stream_fx",
+        "charge_lane",
+        "door_shudder"
+      ],
+      "animationInventory": [
+        "hold",
+        "listen_pressure",
+        "charge_tell",
+        "corridor_rush",
+        "wall_stagger",
+        "turn",
+        "death"
+      ],
+      "requiredSpriteDirections": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "animationPhases": [
+        "telegraph",
+        "action",
+        "impact",
+        "recovery",
+        "death"
+      ],
+      "production": {
+        "conceptApproved": false,
+        "sourceTurnaroundApproved": false,
+        "spriteProduced": false,
+        "gameplayImplemented": false,
+        "qaPassed": false,
+        "licensedThirdPartyArtCopied": false
+      },
+      "requiresReview": [
+        "anatomy_silhouette",
+        "collision_height",
+        "host_origin_no_claim",
+        "role_vs_caste_tag",
+        "attack_telegraph",
+        "projectile_separation",
+        "eight_direction_sprite",
+        "in_game_qa"
+      ]
+    },
+    {
+      "id": "kestrel83-10",
+      "parentGameEnemyId": "ori_flood_warrior",
+      "name": "Warrior des bassins",
+      "proposedWorkingTitle": "Guerrier des bassins",
+      "continuity": "ORI_KESTREL_9",
+      "status": "proposed_role_morphology_not_certified_biological_caste",
+      "franchiseCanon": false,
+      "hostOrigin": "UNDETERMINED",
+      "originalRole": "attack_at_water_edge",
+      "derivedFromEnemyId": "xeno_warrior_1986",
+      "distinctVisualAnatomy": "Wider shin guards and plated belly, lower center of gravity, raised back plates and a broad tail; retains recognizable Warrior skull and limbs.",
+      "roleInHive": "Occupies knee-deep basins to block passage and deliver sweeping water-edge tail attacks, unlike the fast Brine Runner.",
+      "mechanic": "heavy_waterline_guard",
+      "counterplay": "Drain the basin or lure onto a catwalk; flank against its reduced turn rate.",
+      "detachedArtParts": [
+        "water_shockwave",
+        "tail_sweep_fx",
+        "wet_step_splash",
+        "basin_foam"
+      ],
+      "animationInventory": [
+        "basin_idle",
+        "wade",
+        "edge_guard",
+        "tail_charge",
+        "sweep",
+        "recover",
+        "death"
+      ],
+      "requiredSpriteDirections": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "animationPhases": [
+        "telegraph",
+        "action",
+        "impact",
+        "recovery",
+        "death"
+      ],
+      "production": {
+        "conceptApproved": false,
+        "sourceTurnaroundApproved": false,
+        "spriteProduced": false,
+        "gameplayImplemented": false,
+        "qaPassed": false,
+        "licensedThirdPartyArtCopied": false
+      },
+      "requiresReview": [
+        "anatomy_silhouette",
+        "collision_height",
+        "host_origin_no_claim",
+        "role_vs_caste_tag",
+        "attack_telegraph",
+        "projectile_separation",
+        "eight_direction_sprite",
+        "in_game_qa"
+      ]
+    },
+    {
+      "id": "kestrel83-11",
+      "parentGameEnemyId": "ori_thermal_scout",
+      "name": "Éclaireur des machines",
+      "proposedWorkingTitle": "Éclaireur de lignes chaudes",
+      "continuity": "ORI_KESTREL_9",
+      "status": "proposed_role_morphology_not_certified_biological_caste",
+      "franchiseCanon": false,
+      "hostOrigin": "UNDETERMINED",
+      "originalRole": "track_hot_zones",
+      "derivedFromEnemyId": "xeno_drone_generic",
+      "distinctVisualAnatomy": "Narrow skull ridge and lighter shoulder shell with soot markings; thermal tracking is a gameplay inference based on steam/heat vents, not a confirmed Xenomorph eye or sensor organ.",
+      "roleInHive": "Circles machine rooms and responds to local player heat emissions and active industrial hazards; never acquires wallhack perception.",
+      "mechanic": "heat_source_patrol",
+      "counterplay": "Cool a vent or hide behind insulated bulkhead; sprint across overheated tiles only during its distraction phase.",
+      "detachedArtParts": [
+        "steam_marker",
+        "machine_heat_zone",
+        "scout_scrape",
+        "vent_glow"
+      ],
+      "animationInventory": [
+        "listen",
+        "low_patrol",
+        "heat_track",
+        "flank",
+        "claw",
+        "search",
+        "death"
+      ],
+      "requiredSpriteDirections": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "animationPhases": [
+        "telegraph",
+        "action",
+        "impact",
+        "recovery",
+        "death"
+      ],
+      "production": {
+        "conceptApproved": false,
+        "sourceTurnaroundApproved": false,
+        "spriteProduced": false,
+        "gameplayImplemented": false,
+        "qaPassed": false,
+        "licensedThirdPartyArtCopied": false
+      },
+      "requiresReview": [
+        "anatomy_silhouette",
+        "collision_height",
+        "host_origin_no_claim",
+        "role_vs_caste_tag",
+        "attack_telegraph",
+        "projectile_separation",
+        "eight_direction_sprite",
+        "in_game_qa"
+      ]
+    },
+    {
+      "id": "kestrel83-12",
+      "parentGameEnemyId": "ori_vacuum_stowaway",
+      "name": "Intrus de soute",
+      "proposedWorkingTitle": "Intrus des sas extérieurs",
+      "continuity": "ORI_KESTREL_9",
+      "status": "proposed_role_morphology_not_certified_biological_caste",
+      "franchiseCanon": false,
+      "hostOrigin": "UNDETERMINED",
+      "originalRole": "stealth_beyond_airlock",
+      "derivedFromEnemyId": "xeno_drone_generic",
+      "distinctVisualAnatomy": "Long grappling claws and clamped ribs optimized visually for hull gripping; do not assume unlimited vacuum tolerance or make a space-faring new species.",
+      "roleInHive": "Survives a short scripted decompression encounter at a reachable airlock, grips hull fixtures and re-enters through a physical hatch.",
+      "mechanic": "limited_airlock_stowaway",
+      "counterplay": "Shut the bulkhead and vent air at the right moment; prevent access to an exposed service latch.",
+      "detachedArtParts": [
+        "hatch_grip",
+        "decompression_particles",
+        "hull_shadow",
+        "return_hatch"
+      ],
+      "animationInventory": [
+        "hull_grip",
+        "pressure_hold",
+        "crawl_hull",
+        "hatch_telegraph",
+        "breach",
+        "stagger",
+        "death"
+      ],
+      "requiredSpriteDirections": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "animationPhases": [
+        "telegraph",
+        "action",
+        "impact",
+        "recovery",
+        "death"
+      ],
+      "production": {
+        "conceptApproved": false,
+        "sourceTurnaroundApproved": false,
+        "spriteProduced": false,
+        "gameplayImplemented": false,
+        "qaPassed": false,
+        "licensedThirdPartyArtCopied": false
+      },
+      "requiresReview": [
+        "anatomy_silhouette",
+        "collision_height",
+        "host_origin_no_claim",
+        "role_vs_caste_tag",
+        "attack_telegraph",
+        "projectile_separation",
+        "eight_direction_sprite",
+        "in_game_qa"
+      ]
+    },
+    {
+      "id": "kestrel83-13",
+      "parentGameEnemyId": "ori_freight_runner",
+      "name": "Coureur de fret",
+      "proposedWorkingTitle": "Coureur des containers",
+      "continuity": "ORI_KESTREL_9",
+      "status": "proposed_role_morphology_not_certified_biological_caste",
+      "franchiseCanon": false,
+      "hostOrigin": "UNDETERMINED",
+      "originalRole": "dash_between_containers",
+      "derivedFromEnemyId": "xeno_drone_generic",
+      "distinctVisualAnatomy": "Lean sprinter frame with counterbalancing tail and abrasion scars from cargo edges, no invented extra limbs.",
+      "roleInHive": "Dashes between genuine stacked-container corners, breaking line of sight but never clipping geometry.",
+      "mechanic": "container_occlusion_dash",
+      "counterplay": "Set mines at container exits and force it into a long exposed lane.",
+      "detachedArtParts": [
+        "freight_dust",
+        "corner_scrape",
+        "dash_afterimage",
+        "turn_marker"
+      ],
+      "animationInventory": [
+        "peek",
+        "windup",
+        "sprint",
+        "corner_slide",
+        "claw_strike",
+        "recover",
+        "death"
+      ],
+      "requiredSpriteDirections": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "animationPhases": [
+        "telegraph",
+        "action",
+        "impact",
+        "recovery",
+        "death"
+      ],
+      "production": {
+        "conceptApproved": false,
+        "sourceTurnaroundApproved": false,
+        "spriteProduced": false,
+        "gameplayImplemented": false,
+        "qaPassed": false,
+        "licensedThirdPartyArtCopied": false
+      },
+      "requiresReview": [
+        "anatomy_silhouette",
+        "collision_height",
+        "host_origin_no_claim",
+        "role_vs_caste_tag",
+        "attack_telegraph",
+        "projectile_separation",
+        "eight_direction_sprite",
+        "in_game_qa"
+      ]
+    },
+    {
+      "id": "kestrel83-14",
+      "parentGameEnemyId": "ori_hive_sentinel",
+      "name": "Sentinelle du nid",
+      "proposedWorkingTitle": "Sentinelle du front de ruche",
+      "continuity": "ORI_KESTREL_9",
+      "status": "proposed_role_morphology_not_certified_biological_caste",
+      "franchiseCanon": false,
+      "hostOrigin": "UNDETERMINED",
+      "originalRole": "hold_final_approach",
+      "derivedFromEnemyId": "xeno_warrior_1986",
+      "distinctVisualAnatomy": "Broad forearm plates and reinforced dorsal ridge with a recognizable adult head; not Praetorian or egg-layer by default.",
+      "roleInHive": "Holds final approach to the nest and coordinates two ordinary allies through positioning; no invented chemical hivemind broadcast is asserted.",
+      "mechanic": "hive_entry_sentinel",
+      "counterplay": "Distract allied Warriors, then attack exposed lateral joints when sentinel shifts to defend the nest.",
+      "detachedArtParts": [
+        "hive_guard_marker",
+        "ally_rally_fx",
+        "resin_floor",
+        "forearm_block"
+      ],
+      "animationInventory": [
+        "guard",
+        "warning_pose",
+        "ally_signal",
+        "brace",
+        "lunge",
+        "reposition",
+        "death"
+      ],
+      "requiredSpriteDirections": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "animationPhases": [
+        "telegraph",
+        "action",
+        "impact",
+        "recovery",
+        "death"
+      ],
+      "production": {
+        "conceptApproved": false,
+        "sourceTurnaroundApproved": false,
+        "spriteProduced": false,
+        "gameplayImplemented": false,
+        "qaPassed": false,
+        "licensedThirdPartyArtCopied": false
+      },
+      "requiresReview": [
+        "anatomy_silhouette",
+        "collision_height",
+        "host_origin_no_claim",
+        "role_vs_caste_tag",
+        "attack_telegraph",
+        "projectile_separation",
+        "eight_direction_sprite",
+        "in_game_qa"
+      ]
+    }
+  ],
+  "quality": {
+    "originalRolesInGameDesign": 20,
+    "previouslyMorphologySpecified": 6,
+    "newlySpecified": 14,
+    "totalMorphologyProposals": 20,
+    "confirmedNewBiologicalCastes": 0,
+    "approvedSprites": 0,
+    "gameplayIntegratedFromThisPass": 0,
+    "visualEvidenceVerified": 0
+  },
+  "crossMediaPolicy": [
+    "game-original proposals, not 20 licensed variants",
+    "not confirmed reproductive castes or life-stage mutations",
+    "do not introduce winged, magical or free space-faring biological abilities",
+    "one PNG per frame, direction and separated part",
+    "existing six v80 morphology briefs remain authoritative for those six"
+  ]
+}

@@ -237,6 +237,16 @@ jobs:
         with:
           name: remaining-media-morphs-v82
           path: /tmp/media-asset-workorders-v82.json
+      - name: Validate v0.83 original role coverage and atomic weapon/source QA
+        run: |
+          python3 scripts/validate_survivor_v83.py
+          python3 scripts/build_production_workorders.py > /tmp/v83-atomic-workorders.json
+          python3 -c 'import json; d=json.load(open("/tmp/v83-atomic-workorders.json")); assert d["artEntityCount"] == 125 and d["mediaResearchEntityCount"] == 18 and d["mediaV82ResearchEntityCount"] == 21 and d["mediaV82EffectsCount"] == 6 and d["mediaV83AtomicResearchCount"] == 37'
+      - name: Upload v0.83 296 source-specific attack and weapon tasks
+        uses: actions/upload-artifact@v4
+        with:
+          name: survivor-atomic-combat-research-v83
+          path: /tmp/v83-atomic-workorders.json
       - name: Setup Node for isolated simulation spike
         uses: actions/setup-node@v4
         with:

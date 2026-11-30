@@ -1597,12 +1597,51 @@
         "body",
         "mobile_tail",
         "acid_if_applicable",
-        "shadow"
+        "shadow",
+        "vent_grille",
+        "vent_dust",
+        "vent_scratch_fx",
+        "body_exit_overlap"
       ],
       "productionStatus": "MISSING",
       "visualQA": "not_assessed",
       "gameplayQA": "not_assessed",
-      "licenseStatus": "review_required"
+      "licenseStatus": "review_required",
+      "casteCandidateV83": {
+        "designId": "kestrel83-01",
+        "source": "data/franchise/references/kestrel-morphology-completion-v83.json",
+        "taxonomy": "original_role_morphology_proposal_not_verified_biological_caste",
+        "visualNotes": "Low narrow cranial dome and compressed rib cage, extra-long gripping digits and a stabilizing hooked tail for horizontal ducts; must still fit a physical 2D collision body.",
+        "biomeBehavior": "Migrates through a documented vent graph to intercept noise, then emerges from a marked vent, never instantaneous teleportation.",
+        "counterplay": "Vent rattle and falling dust expose ambush; seal a duct temporarily to divert pursuit.",
+        "animationInventory": [
+          "vent_crawl",
+          "vent_pause",
+          "grille_shudder",
+          "exit_telegraph",
+          "leap",
+          "recover",
+          "death"
+        ],
+        "requiredSpriteDirections": [
+          "north",
+          "north_east",
+          "east",
+          "south_east",
+          "south",
+          "south_west",
+          "west",
+          "north_west"
+        ],
+        "detachedArtParts": [
+          "vent_grille",
+          "vent_dust",
+          "vent_scratch_fx",
+          "body_exit_overlap"
+        ],
+        "approvalState": "pending_anatomy_collision_qa",
+        "gameplayIntegrated": false
+      }
     },
     {
       "taskId": "art_ori_resin_worker",
@@ -1745,12 +1784,51 @@
         "body",
         "mobile_tail",
         "acid_if_applicable",
-        "shadow"
+        "shadow",
+        "ash_fall",
+        "heat_shimmer",
+        "arm_guard_left",
+        "arm_guard_right"
       ],
       "productionStatus": "MISSING",
       "visualQA": "not_assessed",
       "gameplayQA": "not_assessed",
-      "licenseStatus": "review_required"
+      "licenseStatus": "review_required",
+      "casteCandidateV83": {
+        "designId": "kestrel83-02",
+        "source": "data/franchise/references/kestrel-morphology-completion-v83.json",
+        "taxonomy": "original_role_morphology_proposal_not_verified_biological_caste",
+        "visualNotes": "Soot-coated dorsal rib plates and heat-scarred forearms; ash remains surface residue rather than a magically fireproof mineral species.",
+        "biomeBehavior": "Anchors one industrial-hot lane, angles armored forearms toward the Marine and retreats toward heat cover when pressured.",
+        "counterplay": "Coolant drops its stance; reposition behind unarmored knee joints.",
+        "animationInventory": [
+          "brace",
+          "guard_step",
+          "forearm_block",
+          "swipe",
+          "heat_recoil",
+          "stagger",
+          "death"
+        ],
+        "requiredSpriteDirections": [
+          "north",
+          "north_east",
+          "east",
+          "south_east",
+          "south",
+          "south_west",
+          "west",
+          "north_west"
+        ],
+        "detachedArtParts": [
+          "ash_fall",
+          "heat_shimmer",
+          "arm_guard_left",
+          "arm_guard_right"
+        ],
+        "approvalState": "pending_anatomy_collision_qa",
+        "gameplayIntegrated": false
+      }
     },
     {
       "taskId": "art_ori_tunnel_burster",
@@ -1763,12 +1841,51 @@
         "body",
         "mobile_tail",
         "acid_if_applicable",
-        "shadow"
+        "shadow",
+        "burrow_entrance",
+        "subsurface_ripple",
+        "earth_debris",
+        "juvenile_body"
       ],
       "productionStatus": "MISSING",
       "visualQA": "not_assessed",
       "gameplayQA": "not_assessed",
-      "licenseStatus": "review_required"
+      "licenseStatus": "review_required",
+      "casteCandidateV83": {
+        "designId": "kestrel83-03",
+        "source": "data/franchise/references/kestrel-morphology-completion-v83.json",
+        "taxonomy": "original_role_morphology_proposal_not_verified_biological_caste",
+        "visualNotes": "Small juvenile skull cap with dense shoulder pads and compact forelimbs; growth stage is visibly smaller than a standard adult, not a new chestburster reproductive stage.",
+        "biomeBehavior": "Cycles between pre-existing tunnel holes and makes short surface dashes; arrival point must be indicated before surfacing.",
+        "counterplay": "Watch tremors on the floor; block exit grates or bait a surfacing strike.",
+        "animationInventory": [
+          "hidden",
+          "tremor",
+          "emerge",
+          "juvenile_dash",
+          "bite",
+          "retreat",
+          "death"
+        ],
+        "requiredSpriteDirections": [
+          "north",
+          "north_east",
+          "east",
+          "south_east",
+          "south",
+          "south_west",
+          "west",
+          "north_west"
+        ],
+        "detachedArtParts": [
+          "burrow_entrance",
+          "subsurface_ripple",
+          "earth_debris",
+          "juvenile_body"
+        ],
+        "approvalState": "pending_anatomy_collision_qa",
+        "gameplayIntegrated": false
+      }
     },
     {
       "taskId": "art_ori_scaffold_crawler",
@@ -1781,12 +1898,51 @@
         "body",
         "mobile_tail",
         "acid_if_applicable",
-        "shadow"
+        "shadow",
+        "scaffold_anchor",
+        "climb_dust",
+        "fall_marker",
+        "landing_spark"
       ],
       "productionStatus": "MISSING",
       "visualQA": "not_assessed",
       "gameplayQA": "not_assessed",
-      "licenseStatus": "review_required"
+      "licenseStatus": "review_required",
+      "casteCandidateV83": {
+        "designId": "kestrel83-04",
+        "source": "data/franchise/references/kestrel-morphology-completion-v83.json",
+        "taxonomy": "original_role_morphology_proposal_not_verified_biological_caste",
+        "visualNotes": "Long hooked toe claws and elongated wrist articulation, narrow hips and a counterbalance tail; no wings or wall-phase ability.",
+        "biomeBehavior": "Uses rigged scaffold junctions and shifts height only on mapped vertical supports; drops onto flanks.",
+        "counterplay": "Creaking rigging and falling bolts announce an attack; break the support or leave its landing footprint.",
+        "animationInventory": [
+          "low_idle",
+          "climb",
+          "hang",
+          "drop_telegraph",
+          "strike",
+          "land",
+          "death"
+        ],
+        "requiredSpriteDirections": [
+          "north",
+          "north_east",
+          "east",
+          "south_east",
+          "south",
+          "south_west",
+          "west",
+          "north_west"
+        ],
+        "detachedArtParts": [
+          "scaffold_anchor",
+          "climb_dust",
+          "fall_marker",
+          "landing_spark"
+        ],
+        "approvalState": "pending_anatomy_collision_qa",
+        "gameplayIntegrated": false
+      }
     },
     {
       "taskId": "art_ori_slag_bulwark",
@@ -1864,12 +2020,50 @@
         "body",
         "mobile_tail",
         "acid_if_applicable",
-        "shadow"
+        "shadow",
+        "individual_hatchling",
+        "group_spawn_fx",
+        "claw_scrapes",
+        "tiny_acid_splash"
       ],
       "productionStatus": "MISSING",
       "visualQA": "not_assessed",
       "gameplayQA": "not_assessed",
-      "licenseStatus": "review_required"
+      "licenseStatus": "review_required",
+      "casteCandidateV83": {
+        "designId": "kestrel83-05",
+        "source": "data/franchise/references/kestrel-morphology-completion-v83.json",
+        "taxonomy": "original_role_morphology_proposal_not_verified_biological_caste",
+        "visualNotes": "Each member is a small individually collidable juvenile with separate legs, head and tail; group silhouette is made from siblings, not a fused monster.",
+        "biomeBehavior": "Three to five tiny animals spread to flank and regroup after line-of-sight contact; no cloning or instant births.",
+        "counterplay": "Narrow doorway prevents enveloping; each body can be hit independently.",
+        "animationInventory": [
+          "crawl",
+          "group_scatter",
+          "group_reform",
+          "lunge",
+          "hit_react",
+          "death"
+        ],
+        "requiredSpriteDirections": [
+          "north",
+          "north_east",
+          "east",
+          "south_east",
+          "south",
+          "south_west",
+          "west",
+          "north_west"
+        ],
+        "detachedArtParts": [
+          "individual_hatchling",
+          "group_spawn_fx",
+          "claw_scrapes",
+          "tiny_acid_splash"
+        ],
+        "approvalState": "pending_anatomy_collision_qa",
+        "gameplayIntegrated": false
+      }
     },
     {
       "taskId": "art_ori_acid_ambusher",
@@ -1949,12 +2143,51 @@
         "body",
         "mobile_tail",
         "acid_if_applicable",
-        "shadow"
+        "shadow",
+        "vapour_column",
+        "condensation_trail",
+        "fan_shadow",
+        "stalker_body"
       ],
       "productionStatus": "MISSING",
       "visualQA": "not_assessed",
       "gameplayQA": "not_assessed",
-      "licenseStatus": "review_required"
+      "licenseStatus": "review_required",
+      "casteCandidateV83": {
+        "designId": "kestrel83-06",
+        "source": "data/franchise/references/kestrel-morphology-completion-v83.json",
+        "taxonomy": "original_role_morphology_proposal_not_verified_biological_caste",
+        "visualNotes": "Cold-condensate streaks over ridged cranial armor and damp thorax, elongated forearms; vapor occlusion belongs to the environment, not a chameleon cloak.",
+        "biomeBehavior": "Approaches through compressor vapor banks during pressure cycles and waits until sight lines shorten.",
+        "counterplay": "Motion tracker and silhouettes through fans expose it; clear vapor vents.",
+        "animationInventory": [
+          "low_crawl",
+          "vapour_wait",
+          "vapour_cross",
+          "windup",
+          "short_strike",
+          "reveal",
+          "death"
+        ],
+        "requiredSpriteDirections": [
+          "north",
+          "north_east",
+          "east",
+          "south_east",
+          "south",
+          "south_west",
+          "west",
+          "north_west"
+        ],
+        "detachedArtParts": [
+          "vapour_column",
+          "condensation_trail",
+          "fan_shadow",
+          "stalker_body"
+        ],
+        "approvalState": "pending_anatomy_collision_qa",
+        "gameplayIntegrated": false
+      }
     },
     {
       "taskId": "art_ori_rail_climber",
@@ -1967,12 +2200,51 @@
         "body",
         "mobile_tail",
         "acid_if_applicable",
-        "shadow"
+        "shadow",
+        "rail_shadow",
+        "rail_contact_fx",
+        "drop_marker",
+        "drop_impact"
       ],
       "productionStatus": "MISSING",
       "visualQA": "not_assessed",
       "gameplayQA": "not_assessed",
-      "licenseStatus": "review_required"
+      "licenseStatus": "review_required",
+      "casteCandidateV83": {
+        "designId": "kestrel83-07",
+        "source": "data/franchise/references/kestrel-morphology-completion-v83.json",
+        "taxonomy": "original_role_morphology_proposal_not_verified_biological_caste",
+        "visualNotes": "Hooked gripping feet, mobile shoulder plates, thin load-bearing tail; stays physically tethered to overhead rails, not flying.",
+        "biomeBehavior": "Crawls over ceiling rail paths, changes tracks at junctions, then launches a forecasted vertical drop.",
+        "counterplay": "Track vibration and moving rail shadow give away its path; stay out of the projected landing lane.",
+        "animationInventory": [
+          "overhead_crawl",
+          "junction_turn",
+          "hanging",
+          "drop_windup",
+          "drop_attack",
+          "recover",
+          "death"
+        ],
+        "requiredSpriteDirections": [
+          "north",
+          "north_east",
+          "east",
+          "south_east",
+          "south",
+          "south_west",
+          "west",
+          "north_west"
+        ],
+        "detachedArtParts": [
+          "rail_shadow",
+          "rail_contact_fx",
+          "drop_marker",
+          "drop_impact"
+        ],
+        "approvalState": "pending_anatomy_collision_qa",
+        "gameplayIntegrated": false
+      }
     },
     {
       "taskId": "art_ori_drain_skimmer",
@@ -1985,12 +2257,51 @@
         "body",
         "mobile_tail",
         "acid_if_applicable",
-        "shadow"
+        "shadow",
+        "drain_ripple",
+        "surface_wake",
+        "splash_short",
+        "shore_transition"
       ],
       "productionStatus": "MISSING",
       "visualQA": "not_assessed",
       "gameplayQA": "not_assessed",
-      "licenseStatus": "review_required"
+      "licenseStatus": "review_required",
+      "casteCandidateV83": {
+        "designId": "kestrel83-08",
+        "source": "data/franchise/references/kestrel-morphology-completion-v83.json",
+        "taxonomy": "original_role_morphology_proposal_not_verified_biological_caste",
+        "visualNotes": "Flat ventral profile, broad claw pads and a long balancing tail, shallow wake; no gills are invented and it cannot swim endlessly underwater.",
+        "biomeBehavior": "Hugs flooded drain edges to flank a player along open water margins, then jumps to dry land briefly.",
+        "counterplay": "Close sluice gates and force it onto dry rough ground where its flank sprint slows.",
+        "animationInventory": [
+          "skim",
+          "surface_pause",
+          "waterline_turn",
+          "lateral_charge",
+          "shore_jump",
+          "recoil",
+          "death"
+        ],
+        "requiredSpriteDirections": [
+          "north",
+          "north_east",
+          "east",
+          "south_east",
+          "south",
+          "south_west",
+          "west",
+          "north_west"
+        ],
+        "detachedArtParts": [
+          "drain_ripple",
+          "surface_wake",
+          "splash_short",
+          "shore_transition"
+        ],
+        "approvalState": "pending_anatomy_collision_qa",
+        "gameplayIntegrated": false
+      }
     },
     {
       "taskId": "art_ori_pressure_hunter",
@@ -2003,12 +2314,51 @@
         "body",
         "mobile_tail",
         "acid_if_applicable",
-        "shadow"
+        "shadow",
+        "pressure_warning",
+        "air_stream_fx",
+        "charge_lane",
+        "door_shudder"
       ],
       "productionStatus": "MISSING",
       "visualQA": "not_assessed",
       "gameplayQA": "not_assessed",
-      "licenseStatus": "review_required"
+      "licenseStatus": "review_required",
+      "casteCandidateV83": {
+        "designId": "kestrel83-09",
+        "source": "data/franchise/references/kestrel-morphology-completion-v83.json",
+        "taxonomy": "original_role_morphology_proposal_not_verified_biological_caste",
+        "visualNotes": "Powerful lower hindlimbs, thick neck bracing ridges and a flexible tail brace; high acceleration is an ability design, not a novel respiratory species.",
+        "biomeBehavior": "Rushes only while an airlock pressure-cycle warning is active; cannot pass a sealed door or ignore collisions.",
+        "counterplay": "Watch the audible depressurization countdown; juke into a side passage after its charge line locks.",
+        "animationInventory": [
+          "hold",
+          "listen_pressure",
+          "charge_tell",
+          "corridor_rush",
+          "wall_stagger",
+          "turn",
+          "death"
+        ],
+        "requiredSpriteDirections": [
+          "north",
+          "north_east",
+          "east",
+          "south_east",
+          "south",
+          "south_west",
+          "west",
+          "north_west"
+        ],
+        "detachedArtParts": [
+          "pressure_warning",
+          "air_stream_fx",
+          "charge_lane",
+          "door_shudder"
+        ],
+        "approvalState": "pending_anatomy_collision_qa",
+        "gameplayIntegrated": false
+      }
     },
     {
       "taskId": "art_ori_conduit_lurker",
@@ -2084,12 +2434,51 @@
         "body",
         "mobile_tail",
         "acid_if_applicable",
-        "shadow"
+        "shadow",
+        "water_shockwave",
+        "tail_sweep_fx",
+        "wet_step_splash",
+        "basin_foam"
       ],
       "productionStatus": "MISSING",
       "visualQA": "not_assessed",
       "gameplayQA": "not_assessed",
-      "licenseStatus": "review_required"
+      "licenseStatus": "review_required",
+      "casteCandidateV83": {
+        "designId": "kestrel83-10",
+        "source": "data/franchise/references/kestrel-morphology-completion-v83.json",
+        "taxonomy": "original_role_morphology_proposal_not_verified_biological_caste",
+        "visualNotes": "Wider shin guards and plated belly, lower center of gravity, raised back plates and a broad tail; retains recognizable Warrior skull and limbs.",
+        "biomeBehavior": "Occupies knee-deep basins to block passage and deliver sweeping water-edge tail attacks, unlike the fast Brine Runner.",
+        "counterplay": "Drain the basin or lure onto a catwalk; flank against its reduced turn rate.",
+        "animationInventory": [
+          "basin_idle",
+          "wade",
+          "edge_guard",
+          "tail_charge",
+          "sweep",
+          "recover",
+          "death"
+        ],
+        "requiredSpriteDirections": [
+          "north",
+          "north_east",
+          "east",
+          "south_east",
+          "south",
+          "south_west",
+          "west",
+          "north_west"
+        ],
+        "detachedArtParts": [
+          "water_shockwave",
+          "tail_sweep_fx",
+          "wet_step_splash",
+          "basin_foam"
+        ],
+        "approvalState": "pending_anatomy_collision_qa",
+        "gameplayIntegrated": false
+      }
     },
     {
       "taskId": "art_ori_thermal_scout",
@@ -2102,12 +2491,51 @@
         "body",
         "mobile_tail",
         "acid_if_applicable",
-        "shadow"
+        "shadow",
+        "steam_marker",
+        "machine_heat_zone",
+        "scout_scrape",
+        "vent_glow"
       ],
       "productionStatus": "MISSING",
       "visualQA": "not_assessed",
       "gameplayQA": "not_assessed",
-      "licenseStatus": "review_required"
+      "licenseStatus": "review_required",
+      "casteCandidateV83": {
+        "designId": "kestrel83-11",
+        "source": "data/franchise/references/kestrel-morphology-completion-v83.json",
+        "taxonomy": "original_role_morphology_proposal_not_verified_biological_caste",
+        "visualNotes": "Narrow skull ridge and lighter shoulder shell with soot markings; thermal tracking is a gameplay inference based on steam/heat vents, not a confirmed Xenomorph eye or sensor organ.",
+        "biomeBehavior": "Circles machine rooms and responds to local player heat emissions and active industrial hazards; never acquires wallhack perception.",
+        "counterplay": "Cool a vent or hide behind insulated bulkhead; sprint across overheated tiles only during its distraction phase.",
+        "animationInventory": [
+          "listen",
+          "low_patrol",
+          "heat_track",
+          "flank",
+          "claw",
+          "search",
+          "death"
+        ],
+        "requiredSpriteDirections": [
+          "north",
+          "north_east",
+          "east",
+          "south_east",
+          "south",
+          "south_west",
+          "west",
+          "north_west"
+        ],
+        "detachedArtParts": [
+          "steam_marker",
+          "machine_heat_zone",
+          "scout_scrape",
+          "vent_glow"
+        ],
+        "approvalState": "pending_anatomy_collision_qa",
+        "gameplayIntegrated": false
+      }
     },
     {
       "taskId": "art_ori_chamber_guardian",
@@ -2183,12 +2611,51 @@
         "body",
         "mobile_tail",
         "acid_if_applicable",
-        "shadow"
+        "shadow",
+        "hatch_grip",
+        "decompression_particles",
+        "hull_shadow",
+        "return_hatch"
       ],
       "productionStatus": "MISSING",
       "visualQA": "not_assessed",
       "gameplayQA": "not_assessed",
-      "licenseStatus": "review_required"
+      "licenseStatus": "review_required",
+      "casteCandidateV83": {
+        "designId": "kestrel83-12",
+        "source": "data/franchise/references/kestrel-morphology-completion-v83.json",
+        "taxonomy": "original_role_morphology_proposal_not_verified_biological_caste",
+        "visualNotes": "Long grappling claws and clamped ribs optimized visually for hull gripping; do not assume unlimited vacuum tolerance or make a space-faring new species.",
+        "biomeBehavior": "Survives a short scripted decompression encounter at a reachable airlock, grips hull fixtures and re-enters through a physical hatch.",
+        "counterplay": "Shut the bulkhead and vent air at the right moment; prevent access to an exposed service latch.",
+        "animationInventory": [
+          "hull_grip",
+          "pressure_hold",
+          "crawl_hull",
+          "hatch_telegraph",
+          "breach",
+          "stagger",
+          "death"
+        ],
+        "requiredSpriteDirections": [
+          "north",
+          "north_east",
+          "east",
+          "south_east",
+          "south",
+          "south_west",
+          "west",
+          "north_west"
+        ],
+        "detachedArtParts": [
+          "hatch_grip",
+          "decompression_particles",
+          "hull_shadow",
+          "return_hatch"
+        ],
+        "approvalState": "pending_anatomy_collision_qa",
+        "gameplayIntegrated": false
+      }
     },
     {
       "taskId": "art_ori_freight_runner",
@@ -2201,12 +2668,51 @@
         "body",
         "mobile_tail",
         "acid_if_applicable",
-        "shadow"
+        "shadow",
+        "freight_dust",
+        "corner_scrape",
+        "dash_afterimage",
+        "turn_marker"
       ],
       "productionStatus": "MISSING",
       "visualQA": "not_assessed",
       "gameplayQA": "not_assessed",
-      "licenseStatus": "review_required"
+      "licenseStatus": "review_required",
+      "casteCandidateV83": {
+        "designId": "kestrel83-13",
+        "source": "data/franchise/references/kestrel-morphology-completion-v83.json",
+        "taxonomy": "original_role_morphology_proposal_not_verified_biological_caste",
+        "visualNotes": "Lean sprinter frame with counterbalancing tail and abrasion scars from cargo edges, no invented extra limbs.",
+        "biomeBehavior": "Dashes between genuine stacked-container corners, breaking line of sight but never clipping geometry.",
+        "counterplay": "Set mines at container exits and force it into a long exposed lane.",
+        "animationInventory": [
+          "peek",
+          "windup",
+          "sprint",
+          "corner_slide",
+          "claw_strike",
+          "recover",
+          "death"
+        ],
+        "requiredSpriteDirections": [
+          "north",
+          "north_east",
+          "east",
+          "south_east",
+          "south",
+          "south_west",
+          "west",
+          "north_west"
+        ],
+        "detachedArtParts": [
+          "freight_dust",
+          "corner_scrape",
+          "dash_afterimage",
+          "turn_marker"
+        ],
+        "approvalState": "pending_anatomy_collision_qa",
+        "gameplayIntegrated": false
+      }
     },
     {
       "taskId": "art_ori_hive_sentinel",
@@ -2219,12 +2725,51 @@
         "body",
         "mobile_tail",
         "acid_if_applicable",
-        "shadow"
+        "shadow",
+        "hive_guard_marker",
+        "ally_rally_fx",
+        "resin_floor",
+        "forearm_block"
       ],
       "productionStatus": "MISSING",
       "visualQA": "not_assessed",
       "gameplayQA": "not_assessed",
-      "licenseStatus": "review_required"
+      "licenseStatus": "review_required",
+      "casteCandidateV83": {
+        "designId": "kestrel83-14",
+        "source": "data/franchise/references/kestrel-morphology-completion-v83.json",
+        "taxonomy": "original_role_morphology_proposal_not_verified_biological_caste",
+        "visualNotes": "Broad forearm plates and reinforced dorsal ridge with a recognizable adult head; not Praetorian or egg-layer by default.",
+        "biomeBehavior": "Holds final approach to the nest and coordinates two ordinary allies through positioning; no invented chemical hivemind broadcast is asserted.",
+        "counterplay": "Distract allied Warriors, then attack exposed lateral joints when sentinel shifts to defend the nest.",
+        "animationInventory": [
+          "guard",
+          "warning_pose",
+          "ally_signal",
+          "brace",
+          "lunge",
+          "reposition",
+          "death"
+        ],
+        "requiredSpriteDirections": [
+          "north",
+          "north_east",
+          "east",
+          "south_east",
+          "south",
+          "south_west",
+          "west",
+          "north_west"
+        ],
+        "detachedArtParts": [
+          "hive_guard_marker",
+          "ally_rally_fx",
+          "resin_floor",
+          "forearm_block"
+        ],
+        "approvalState": "pending_anatomy_collision_qa",
+        "gameplayIntegrated": false
+      }
     },
     {
       "taskId": "art_ori_boss_dock_sentry",
