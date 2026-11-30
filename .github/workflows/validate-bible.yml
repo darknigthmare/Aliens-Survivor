@@ -117,6 +117,19 @@ jobs:
           path: |
             /tmp/game-reference-workorders-v70.json
             /tmp/game-reference-workorders-v70.csv
+      - name: Validate v0.71 named game references and edition boundaries
+        run: |
+          python3 scripts/validate_game_specific_audit_v71.py
+          python3 scripts/build_game_specific_orders_v71.py > /tmp/game-specific-orders-v71.json
+          python3 scripts/build_game_specific_orders_v71.py --csv > /tmp/game-specific-orders-v71.csv
+          python3 -c 'import json; d=json.load(open("/tmp/game-specific-orders-v71.json")); assert d["count"] >= 85 and d["ready"] == 0'
+      - name: Upload v0.71 per-game asset audit workorders
+        uses: actions/upload-artifact@v4
+        with:
+          name: game-specific-multireference-v71
+          path: |
+            /tmp/game-specific-orders-v71.json
+            /tmp/game-specific-orders-v71.csv
       - name: Setup Node for isolated simulation spike
         uses: actions/setup-node@v4
         with:
