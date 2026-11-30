@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 2,
+  "version": "v0.91",
+  "date": "2026-11-30",
+  "sourceOfTruth": "darknigthmare/alien_base",
+  "consumer": "darknigthmare/Aliens-Survivor",
+  "sourceCorpus": "data/research/aliens-survivor/2026-11-30/all-media-corpus-audit-v90.json",
+  "sourceDetailedGaps": "data/research/aliens-survivor/2026-11-30/all-media-specific-gaps-v90.json",
+  "scope": "354 labels across 97 historical media data registries plus v90 work leads; labels may be codes, broad contexts or editions, NOT 354 distinct verified publications. Sharded to permit connector reading.",
+  "facets": [
+    "source_release_edition_and_legal_continuity",
+    "named_characters_and_npc_roster",
+    "xeno_bioforms_castes_hosts_and_life_cycles",
+    "human_predator_synthetic_and_other_enemy_roles",
+    "weapons_equipment_ammo_and_projectiles",
+    "stages_rooms_maps_planets_vehicles_and_spaceships",
+    "props_traps_environmental_hazards_and_interactables",
+    "variants_skins_palettes_region_dlc_cut_and_concept",
+    "animations_boss_phases_movesets_vfx_sfx_multiview",
+    "evidence_links_source_frame_or_panel_qa_and_rights"
+  ],
+  "metrics": {
+    "historicalWorkFieldLabels": 333,
+    "newWorkFieldLabelsFromV90": 21,
+    "totalWorkOrEditionLabels": 354,
+    "sourceAppearancesFromHistoricalRegisters": 396,
+    "workFacetCheckSlots": 3540,
+    "sourceRegistriesInspected": 97,
+    "mediaFamilyBaseline": 19,
+    "v90SpecificTargetsLinked": 59,
+    "completedFacets": 0,
+    "approvedSprites": 0,
+    "certifiedNewOfficialCastes": 0
+  },
+  "shards": [
+    {
+      "path": "data/research/aliens-survivor/2026-11-30/audit-v91/work-label-shard-01.json",
+      "labelCount": 59
+    },
+    {
+      "path": "data/research/aliens-survivor/2026-11-30/audit-v91/work-label-shard-02.json",
+      "labelCount": 59
+    },
+    {
+      "path": "data/research/aliens-survivor/2026-11-30/audit-v91/work-label-shard-03.json",
+      "labelCount": 59
+    },
+    {
+      "path": "data/research/aliens-survivor/2026-11-30/audit-v91/work-label-shard-04.json",
+      "labelCount": 59
+    },
+    {
+      "path": "data/research/aliens-survivor/2026-11-30/audit-v91/work-label-shard-05.json",
+      "labelCount": 59
+    },
+    {
+      "path": "data/research/aliens-survivor/2026-11-30/audit-v91/work-label-shard-06.json",
+      "labelCount": 59
+    }
+  ],
+  "safeguards": {
+    "aliasesAndEditsNotDistinctCasts": true,
+    "tenFacetsConditional": true,
+    "unverifiedFramesNotSprites": true,
+    "workLabelsNotBibliography": true,
+    "visualRightsClearanceRequired": true,
+    "cutAndToysSeparate": true
+  }
+}
