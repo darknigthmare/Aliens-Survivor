@@ -1,6 +1,6 @@
 # 103 — Preuves précises : AVP 1999, AVP2 démo/retail et Alien 3 multi-plateformes
 
-**30 novembre 2026 — passe v0.73.** [Registre v0.73](../../data/franchise/references/game-classic-platforms-v73.json) : **130 obligations documentaires** couvrant 12 familles/éditions de jeux, **45 pages originales et secondaires**, dont 58 dossiers orientés *source d'asset nommé ou manuel*. 16 liens pointent sur des identifiants plus anciens, sans les dupliquer comme personnages.
+**30 novembre 2026 — passe v0.73.** [Registre v0.73](../../data/franchise/references/game-classic-platforms-v73.json) : **130 obligations documentaires** couvrant 12 familles/éditions de jeux, **45 pages originales et secondaires**, dont 49 dossiers orientés *source d'asset nommé ou manuel*. 16 liens pointent sur des identifiants plus anciens, sans les dupliquer comme personnages.
 
 **Aucun sprite 1:1 certifié, aucune autorisation d'usage, aucun rendu réutilisé.** Les manuels prouvent des armes/règles et les pages de sprites prouvent les noms de feuilles et plateformes, mais les personnages ne possèdent pas tous des vues arrière ni des animations directement inspectées. Les nombres d'obligations ne sont pas des nombres d'espèces uniques.
 

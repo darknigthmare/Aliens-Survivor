@@ -49,5 +49,32 @@ assert next(r for r in subset("ALIEN3SMS") if r["name"]=="Two-player alternating
 assert len(subset("ALIEN3GB"))==7
 assert any(r["name"]=="Skeeter weapon" and r["game"]=="AVP99" and "ricochets" in r["documentedClaim"] for r in d["records"])
 assert any("Synth Hugger"==r["name"] and "robots" not in r["documentedClaim"].lower() for r in d["records"])
+
+# A sheet from one platform must never be attributed as evidence for another entity
+# simply because it appears in the same site's platform catalogue.
+boundaries={
+    "ALIEN3GEN":({
+        "Ripley Mega Drive":"genesisRipley",
+        "Facehugger & Egg":"genesisHugger",
+        "Xenomorph upright":"genesisUpright",
+        "Xenomorph crouched":"genesisCrouch",
+        "Xenomorph Guardian":"genesisGuardian",
+    },["genesisIndex","alien3Overview"]),
+    "ALIEN3SNES":({
+        "Aliens/eggs/facehuggers sheet":"snesAliens",
+        "Alien Mother sheet":"snesMother",
+    },["snesManual","alien3Overview"]),
+    "ALIEN3GB":({
+        "Ripley top-down sheet":"gbRipley",
+        "Aliens mixed enemy sheet":"gbAliens",
+        "Prisoners sheet":"gbPrisoners",
+        "Inventory Screen":"gbInventory",
+        "Map Screen":"gbMap",
+    },["gbIndex","alien3Overview"]),
+}
+for game,(assets,roots) in boundaries.items():
+    for r in (a for a in d["records"] if a["game"]==game):
+        expected=[assets[r["name"]],roots[0]] if r["name"] in assets else roots
+        assert r["sourceIds"]==expected, f"{r['id']} has unrelated sprite evidence"
 assert len(d["corpusWarnings"])>=8
 print(json.dumps({"total":len(ids),"sources":len(sources),"perGame":dict(counts),"linked":d["review"]["linkedLegacy"],"verifiedViews":0},ensure_ascii=False))
