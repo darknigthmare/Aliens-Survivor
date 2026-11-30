@@ -1,0 +1,1030 @@
+{
+  "schemaVersion": "1.0.0",
+  "version": "v0.80",
+  "asOf": "2026-11-30",
+  "target": "alien_base canonical research and Aliens: Survivor consumer snapshot",
+  "priorAudit": "data/research/aliens-survivor/2026-11-30/original-caste-variant-gap-v79.json",
+  "sourceCount": 14,
+  "sources": {
+    "KON_REGIONAL": {
+      "url": "https://www.avpgalaxy.net/games/aliens-arcade/",
+      "evidenceType": "secondary_detailed_game_region_comparison",
+      "scope": "Konami 1990 JP vs world changes; report derives from documented releases, frames not individually inspected",
+      "videoFramesIndividuallyReviewed": false,
+      "modelViewsApproved": [],
+      "reuseRights": "not_cleared",
+      "visualVerification": "pending"
+    },
+    "KON_HISTORY": {
+      "url": "https://www.arcade-history.com/game/63/aliens-model-gx875",
+      "evidenceType": "historical_technical_history",
+      "scope": "Konami 1990 regional differences, item-specific source lead; URL may redirect; do not claim screenshot",
+      "videoFramesIndividuallyReviewed": false,
+      "modelViewsApproved": [],
+      "reuseRights": "not_cleared",
+      "visualVerification": "pending"
+    },
+    "KON_VIDEO": {
+      "url": "https://www.youtube.com/watch?v=gLn5D9to1Wo",
+      "evidenceType": "video_description_longplay",
+      "scope": "Uploaded MAME/arcade clip includes historically sourced JP version notes; specific frames not independently watched",
+      "videoFramesIndividuallyReviewed": false,
+      "modelViewsApproved": [],
+      "reuseRights": "not_cleared",
+      "visualVerification": "pending"
+    },
+    "EVOL_BERSERKER": {
+      "url": "https://avp.fandom.com/wiki/Berserker-Alien",
+      "evidenceType": "community_game_encyclopedia",
+      "scope": "Article describes Berserker-Alien added with game update and adult form; secondary and patch build unverified",
+      "videoFramesIndividuallyReviewed": false,
+      "modelViewsApproved": [],
+      "reuseRights": "not_cleared",
+      "visualVerification": "pending"
+    },
+    "EVOL_GAME": {
+      "url": "https://avp.fandom.com/wiki/AVP%3A_Evolution",
+      "evidenceType": "community_game_summary",
+      "scope": "Ending chestburster born from Berserker Super Predator; no direct in-game comparison made",
+      "videoFramesIndividuallyReviewed": false,
+      "modelViewsApproved": [],
+      "reuseRights": "not_cleared",
+      "visualVerification": "pending"
+    },
+    "KENNER_CHECK": {
+      "url": "https://www.figurerealm.com/actionfigure?action=seriesitemlist&id=189&mode=1&series=alienskenner&ssid=-1",
+      "evidenceType": "collector_catalog_item_specific",
+      "scope": "Kenner 1996 Arachnid pack and Hive Wars 1998 Warrior, plus Queen Hive 1994",
+      "videoFramesIndividuallyReviewed": false,
+      "modelViewsApproved": [],
+      "reuseRights": "not_cleared",
+      "visualVerification": "pending"
+    },
+    "KENNER_1998": {
+      "url": "https://www.lulu-berlu.com/aliens-kenner-hive-wars-hive-warrior-alien-a2348.html",
+      "evidenceType": "individual_item_photo_listing",
+      "scope": "Hive Warrior Alien 1998 toy, provenance of figure, not film/game body mesh",
+      "videoFramesIndividuallyReviewed": false,
+      "modelViewsApproved": [],
+      "reuseRights": "not_cleared",
+      "visualVerification": "pending"
+    },
+    "KENNER_LINE": {
+      "url": "https://collectibles.wiki/brands/alien-aliens-series/",
+      "evidenceType": "collector_history",
+      "scope": "Kenner 1992-1998 line, item names and exclusives; release taxonomy only",
+      "videoFramesIndividuallyReviewed": false,
+      "modelViewsApproved": [],
+      "reuseRights": "not_cleared",
+      "visualVerification": "pending"
+    },
+    "CAP_GUIDE": {
+      "url": "https://gamefaqs.gamespot.com/arcade/583716-alien-vs-predator/faqs/34476",
+      "evidenceType": "gameplay_mechanics_community_guide",
+      "scope": "1994 CPS2 stage-specific Chrysalis/Royal Guard palettes, attack descriptions",
+      "videoFramesIndividuallyReviewed": false,
+      "modelViewsApproved": [],
+      "reuseRights": "not_cleared",
+      "visualVerification": "pending"
+    },
+    "CAP_ENEMIES": {
+      "url": "https://avp.fandom.com/wiki/Alien_vs._Predator_%281994_arcade_game%29",
+      "evidenceType": "community_game_encyclopedia",
+      "scope": "Royal Guard described as Praetorian, but identity equivalence and in-game names require checks",
+      "videoFramesIndividuallyReviewed": false,
+      "modelViewsApproved": [],
+      "reuseRights": "not_cleared",
+      "visualVerification": "pending"
+    },
+    "ARM_DEV": {
+      "url": "https://rawthrills.com/games/aliens-armageddon/",
+      "evidenceType": "developer_product",
+      "scope": "Raw Thrills 4 chapters new alien enemies; does not name each bestiary variant",
+      "videoFramesIndividuallyReviewed": false,
+      "modelViewsApproved": [],
+      "reuseRights": "not_cleared",
+      "visualVerification": "pending"
+    },
+    "ARM_CATALOG": {
+      "url": "https://avp.fandom.com/wiki/Aliens%3A_Armageddon",
+      "evidenceType": "community_bestiary",
+      "scope": "9 original named morphs in prior catalog; must corroborate exact mesh in game",
+      "videoFramesIndividuallyReviewed": false,
+      "modelViewsApproved": [],
+      "reuseRights": "not_cleared",
+      "visualVerification": "pending"
+    },
+    "INF_VIDEO": {
+      "url": "https://www.youtube.com/watch?v=deZMyVTMW6M",
+      "evidenceType": "uploaded_full_walkthrough_with_chapters",
+      "scope": "Infestation boss list: uploader calls final 'Uber Queen'; name should not be treated as official",
+      "videoFramesIndividuallyReviewed": false,
+      "modelViewsApproved": [],
+      "reuseRights": "not_cleared",
+      "visualVerification": "pending"
+    },
+    "INF_NINTENDO": {
+      "url": "https://www.nintendo.com/fr-fr/Jeux/Nintendo-DS/Aliens-Infestation-270000.html",
+      "evidenceType": "publisher_game_listing",
+      "scope": "Confirms game, not specific boss taxonomic identity",
+      "videoFramesIndividuallyReviewed": false,
+      "modelViewsApproved": [],
+      "reuseRights": "not_cleared",
+      "visualVerification": "pending"
+    }
+  },
+  "specificResearchDossiers": [
+    {
+      "id": "v80-konami-wall-burster",
+      "work": "Aliens 1990 JP",
+      "name": "Stage 5 wall-emerging adult",
+      "classification": "regional_attack_pose",
+      "sourceIds": [
+        "KON_REGIONAL",
+        "KON_HISTORY"
+      ],
+      "priorRegistries": [
+        "data/research/aliens-survivor/2026-11-30/original-caste-variant-gap-v79.json",
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/gameplay-gap-frames-v77.json"
+      ],
+      "gameAction": "Animated wall break and falling lunge; separate wall/resin/debris, creature body is standard adult until morphology confirmed",
+      "verifyInGameplay": "Inspect Stage 5 JP vent section and compare same scene international",
+      "independentParts": [
+        "wall_prop",
+        "erupt_pose",
+        "emerge_frames",
+        "wall_debris",
+        "attack_hitbox"
+      ],
+      "flags": [
+        "NOT_NEW_CASTE",
+        "JP_EXCLUSIVE_OBSERVED_IN_TEXT"
+      ],
+      "originality": "media_specific_no_universal_species_promotion",
+      "mediaVersionConfirmedByFrames": false,
+      "sourceNameApproved": false,
+      "approvedVisualViews": [],
+      "spriteProduced": false,
+      "rightsCleared": false
+    },
+    {
+      "id": "v80-konami-queen-projectile",
+      "work": "Aliens 1990 JP",
+      "name": "Queen mirror-silhouette projectile",
+      "classification": "boss_unique_projectile",
+      "sourceIds": [
+        "KON_REGIONAL",
+        "KON_VIDEO"
+      ],
+      "priorRegistries": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/gameplay-gap-frames-v77.json"
+      ],
+      "gameAction": "Queen flashes white; emits large clone-shaped projectiles rather than original release fire/acid pattern",
+      "verifyInGameplay": "Capture Japanese and international boss attack sequence separately",
+      "independentParts": [
+        "queen_idle",
+        "white_flash",
+        "clone_projectiles",
+        "projectile_motion",
+        "impact_fx"
+      ],
+      "flags": [
+        "NOT_NEW_QUEEN",
+        "REGIONAL_PROJECTILE"
+      ],
+      "originality": "media_specific_no_universal_species_promotion",
+      "mediaVersionConfirmedByFrames": false,
+      "sourceNameApproved": false,
+      "approvedVisualViews": [],
+      "spriteProduced": false,
+      "rightsCleared": false
+    },
+    {
+      "id": "v80-konami-shrinky-shield",
+      "work": "Aliens 1990 JP",
+      "name": "Shrinky-Dink miniature orange ring shield",
+      "classification": "regional_boss_state",
+      "sourceIds": [
+        "KON_REGIONAL",
+        "KON_HISTORY"
+      ],
+      "priorRegistries": [
+        "data/research/aliens-survivor/2026-11-30/original-caste-variant-gap-v79.json"
+      ],
+      "gameAction": "Miniature boss surrounded by moving orange energy ring when standing on Stage 7 catwalk",
+      "verifyInGameplay": "Confirm sprite of energy ring is detached and not another xeno",
+      "independentParts": [
+        "small_body",
+        "catwalk_idle",
+        "shield_ring",
+        "hit_flash",
+        "death"
+      ],
+      "flags": [
+        "NOT_NEW_CASTE"
+      ],
+      "originality": "media_specific_no_universal_species_promotion",
+      "mediaVersionConfirmedByFrames": false,
+      "sourceNameApproved": false,
+      "approvedVisualViews": [],
+      "spriteProduced": false,
+      "rightsCleared": false
+    },
+    {
+      "id": "v80-konami-quartet",
+      "work": "Aliens 1990 JP",
+      "name": "Shrinky quartet first grown enemy exits arena",
+      "classification": "regional_encounter_phase",
+      "sourceIds": [
+        "KON_REGIONAL"
+      ],
+      "priorRegistries": [
+        "data/research/aliens-survivor/2026-11-30/original-caste-variant-gap-v79.json"
+      ],
+      "gameAction": "First matured creature escapes fight: three remain. State/encounter change, not extra species",
+      "verifyInGameplay": "Contrast Japanese and world boss party and stage event",
+      "independentParts": [
+        "small_body",
+        "grow_pose",
+        "escape_move",
+        "arena_spawns",
+        "death"
+      ],
+      "flags": [
+        "NOT_NEW_CASTE"
+      ],
+      "originality": "media_specific_no_universal_species_promotion",
+      "mediaVersionConfirmedByFrames": false,
+      "sourceNameApproved": false,
+      "approvedVisualViews": [],
+      "spriteProduced": false,
+      "rightsCleared": false
+    },
+    {
+      "id": "v80-konami-adult-palette",
+      "work": "Aliens 1990 JP",
+      "name": "Maroon-to-purple adult body palette",
+      "classification": "palette_not_species",
+      "sourceIds": [
+        "KON_REGIONAL"
+      ],
+      "priorRegistries": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/gameplay-gap-frames-v77.json"
+      ],
+      "gameAction": "JP adult palette differs from international maroon, retain source regional ID",
+      "verifyInGameplay": "Capture flat palette from source PCB gameplay, not fan remaster",
+      "independentParts": [
+        "adult_base_palette",
+        "jp_palette",
+        "hit_palette",
+        "attack_palette",
+        "shadow"
+      ],
+      "flags": [
+        "DO_NOT_COUNT_CASTE"
+      ],
+      "originality": "media_specific_no_universal_species_promotion",
+      "mediaVersionConfirmedByFrames": false,
+      "sourceNameApproved": false,
+      "approvedVisualViews": [],
+      "spriteProduced": false,
+      "rightsCleared": false
+    },
+    {
+      "id": "v80-konami-facehugger-palette",
+      "work": "Aliens 1990 JP",
+      "name": "Green-to-flesh Facehugger palette",
+      "classification": "palette_not_species",
+      "sourceIds": [
+        "KON_REGIONAL"
+      ],
+      "priorRegistries": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/gameplay-gap-frames-v77.json"
+      ],
+      "gameAction": "JP flesh tones versus green international enemy; no new anatomy",
+      "verifyInGameplay": "Compare per exact arcade board revision",
+      "independentParts": [
+        "huggers_original",
+        "jp_palette",
+        "crawl_pose",
+        "leap_pose",
+        "death"
+      ],
+      "flags": [
+        "DO_NOT_COUNT_CASTE"
+      ],
+      "originality": "media_specific_no_universal_species_promotion",
+      "mediaVersionConfirmedByFrames": false,
+      "sourceNameApproved": false,
+      "approvedVisualViews": [],
+      "spriteProduced": false,
+      "rightsCleared": false
+    },
+    {
+      "id": "v80-konami-3way-weapon",
+      "work": "Aliens 1990 JP",
+      "name": "Orange versus purple 3-Way gun beams",
+      "classification": "weapon_fx_regional",
+      "sourceIds": [
+        "KON_HISTORY",
+        "KON_REGIONAL"
+      ],
+      "priorRegistries": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/gameplay-gap-frames-v77.json"
+      ],
+      "gameAction": "3-Way pickup's beams orange in JP, purple in world release",
+      "verifyInGameplay": "Check actual palette shot and split 3 independent projectiles",
+      "independentParts": [
+        "weapon_pickup",
+        "gun_body",
+        "beam_1",
+        "beam_2",
+        "beam_3",
+        "impact_fx"
+      ],
+      "flags": [
+        "WEAPON_EFFECT_NOT_BIOFORM"
+      ],
+      "originality": "media_specific_no_universal_species_promotion",
+      "mediaVersionConfirmedByFrames": false,
+      "sourceNameApproved": false,
+      "approvedVisualViews": [],
+      "spriteProduced": false,
+      "rightsCleared": false
+    },
+    {
+      "id": "v80-konami-elevator",
+      "work": "Aliens 1990 JP",
+      "name": "Cable-slasher replaced by flying enemy",
+      "classification": "encounter_regional",
+      "sourceIds": [
+        "KON_REGIONAL"
+      ],
+      "priorRegistries": [
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/gameplay-gap-frames-v77.json"
+      ],
+      "gameAction": "JP elevator attack roster changes; flyers cannot slice elevator cables",
+      "verifyInGameplay": "Video compare elevator section for two regions",
+      "independentParts": [
+        "elevator_cables",
+        "flying_enemy",
+        "slash_telegraph",
+        "fx",
+        "hit"
+      ],
+      "flags": [
+        "SPAWN_DIFFERENCE_NOT_CASTE"
+      ],
+      "originality": "media_specific_no_universal_species_promotion",
+      "mediaVersionConfirmedByFrames": false,
+      "sourceNameApproved": false,
+      "approvedVisualViews": [],
+      "spriteProduced": false,
+      "rightsCleared": false
+    },
+    {
+      "id": "v80-evol-adult",
+      "work": "AVP: Evolution 2013 (post-release update)",
+      "name": "Berserker-Alien adult hybrid",
+      "classification": "post_update_host_morph_candidate",
+      "sourceIds": [
+        "EVOL_BERSERKER",
+        "EVOL_GAME"
+      ],
+      "priorRegistries": [
+        "data/research/aliens-survivor/2026-11-30/original-caste-variant-gap-v79.json"
+      ],
+      "gameAction": "Adult Berserker-Alien: supposedly added by game update; check update version, giant skull and absence of quad mandibles vs ending chestburster",
+      "verifyInGameplay": "Original 2013 vs post-update footage and actual selectable model/attack set",
+      "independentParts": [
+        "head_enlarged",
+        "dorsal_tubes",
+        "inner_jaw",
+        "tail",
+        "claws",
+        "run_pose",
+        "death"
+      ],
+      "flags": [
+        "PATCH_BUILD_UNCONFIRMED",
+        "DO_NOT_MERGE_PREDALIEN_FILM"
+      ],
+      "originality": "media_specific_no_universal_species_promotion",
+      "mediaVersionConfirmedByFrames": false,
+      "sourceNameApproved": false,
+      "approvedVisualViews": [],
+      "spriteProduced": false,
+      "rightsCleared": false
+    },
+    {
+      "id": "v80-evol-burster",
+      "work": "AVP: Evolution 2013",
+      "name": "Berserker-born Chestburster ending",
+      "classification": "ending_life_stage",
+      "sourceIds": [
+        "EVOL_GAME",
+        "EVOL_BERSERKER"
+      ],
+      "priorRegistries": [
+        "data/research/aliens-survivor/2026-11-30/original-caste-variant-gap-v79.json"
+      ],
+      "gameAction": "End-scene chestburster apparently has quad mandibles unlike adult game model; retain visual discrepancy",
+      "verifyInGameplay": "Inspect exact ending scene and subsequent post-release gameplay separately",
+      "independentParts": [
+        "larva_body",
+        "mouth_mandibles",
+        "burst_animation",
+        "host_body",
+        "blood_fx"
+      ],
+      "flags": [
+        "END_CUTSCENE_NOT_SECOND_CASTE",
+        "QUAD_MANDIBLE_VISUAL_CONFLICT"
+      ],
+      "originality": "media_specific_no_universal_species_promotion",
+      "mediaVersionConfirmedByFrames": false,
+      "sourceNameApproved": false,
+      "approvedVisualViews": [],
+      "spriteProduced": false,
+      "rightsCleared": false
+    },
+    {
+      "id": "v80-kenner-hive-warrior",
+      "work": "Kenner Aliens Hive Wars 1998",
+      "name": "Hive Warrior Alien exclusive",
+      "classification": "collector_only_morph",
+      "sourceIds": [
+        "KENNER_CHECK",
+        "KENNER_1998"
+      ],
+      "priorRegistries": [
+        "data/research/aliens-survivor/2026-11-30/original-caste-variant-gap-v79.json"
+      ],
+      "gameAction": "Document 1998 KB Toys release and body/paint variant; no film biology assumed",
+      "verifyInGameplay": "Look for front/back/side figures and retail blister; compare classic Warrior mold",
+      "independentParts": [
+        "body",
+        "crest",
+        "arms",
+        "legs",
+        "tail",
+        "packaging"
+      ],
+      "flags": [
+        "NOT_GAME_CANON",
+        "SCULPT_DIFF_PENDING"
+      ],
+      "originality": "media_specific_no_universal_species_promotion",
+      "mediaVersionConfirmedByFrames": false,
+      "sourceNameApproved": false,
+      "approvedVisualViews": [],
+      "spriteProduced": false,
+      "rightsCleared": false
+    },
+    {
+      "id": "v80-kenner-arachnid",
+      "work": "Kenner Aliens vs Marine 1996",
+      "name": "Arachnid Alien",
+      "classification": "collector_only_morph",
+      "sourceIds": [
+        "KENNER_CHECK",
+        "KENNER_LINE"
+      ],
+      "priorRegistries": [
+        "data/research/aliens-survivor/2026-11-30/original-caste-variant-gap-v79.json"
+      ],
+      "gameAction": "Kenner Arachnid Alien in Drake versus figure set; not the CPS2 Arachnoid",
+      "verifyInGameplay": "Compare named packaging/figure separately from Capcom purple alien",
+      "independentParts": [
+        "body",
+        "limbs",
+        "head",
+        "tail",
+        "toy_feature",
+        "packaging"
+      ],
+      "flags": [
+        "NOT_CAPCOM_ARACHNOID"
+      ],
+      "originality": "media_specific_no_universal_species_promotion",
+      "mediaVersionConfirmedByFrames": false,
+      "sourceNameApproved": false,
+      "approvedVisualViews": [],
+      "spriteProduced": false,
+      "rightsCleared": false
+    },
+    {
+      "id": "v80-kenner-queen-playset",
+      "work": "Kenner Aliens 1994 Queen Hive",
+      "name": "Exclusive Queen in Hive Playset",
+      "classification": "collector_sculpt_only",
+      "sourceIds": [
+        "KENNER_CHECK"
+      ],
+      "priorRegistries": [
+        "data/research/aliens-survivor/2026-11-30/original-caste-variant-gap-v79.json"
+      ],
+      "gameAction": "Queen figure exclusive to hive playset distinct product mold/release; not new reproductive caste",
+      "verifyInGameplay": "Check retail product mold versus standalone Queen",
+      "independentParts": [
+        "figure_body",
+        "ovipositor_or_playset",
+        "face",
+        "articulation",
+        "hive_playset"
+      ],
+      "flags": [
+        "NOT_NEW_CASTE"
+      ],
+      "originality": "media_specific_no_universal_species_promotion",
+      "mediaVersionConfirmedByFrames": false,
+      "sourceNameApproved": false,
+      "approvedVisualViews": [],
+      "spriteProduced": false,
+      "rightsCleared": false
+    },
+    {
+      "id": "v80-kenner-lasershot",
+      "work": "Kenner toy attribution",
+      "name": "LaserShot Alien versus LaserShot Predator collision",
+      "classification": "false_positive_identity_quarantine",
+      "sourceIds": [
+        "KENNER_CHECK",
+        "KENNER_LINE"
+      ],
+      "priorRegistries": [
+        "data/research/aliens-survivor/2026-11-30/original-caste-variant-gap-v79.json"
+      ],
+      "gameAction": "Do NOT add as Alien caste from fan-made lists: Lasershot Predator is a documented separate toy; Alien identity unverified",
+      "verifyInGameplay": "Require original licensed package proof before creating Xeno record",
+      "independentParts": [
+        "identity_review_only",
+        "original_packaging",
+        "publisher_name",
+        "figure_sculpt",
+        "edition"
+      ],
+      "flags": [
+        "QUARANTINED_NAME",
+        "NOT_CONFIRMED_ALIEN"
+      ],
+      "originality": "media_specific_no_universal_species_promotion",
+      "mediaVersionConfirmedByFrames": false,
+      "sourceNameApproved": false,
+      "approvedVisualViews": [],
+      "spriteProduced": false,
+      "rightsCleared": false
+    },
+    {
+      "id": "v80-cap-royalguard",
+      "work": "AVP Capcom CPS2 1994",
+      "name": "Royal Guard (Praetorian-type alias)",
+      "classification": "game_specific_parent_alias_pending",
+      "sourceIds": [
+        "CAP_GUIDE",
+        "CAP_ENEMIES"
+      ],
+      "priorRegistries": [
+        "data/research/aliens-survivor/2026-11-30/original-caste-variant-gap-v79.json",
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/arcade-v24.json"
+      ],
+      "gameAction": "Game Royal Guard described as Praetorian-type in secondary bestiary; share ancestry not necessarily silhouette from other games",
+      "verifyInGameplay": "Check in-game label and crest, do not erase Capcom unique boss identity",
+      "independentParts": [
+        "body",
+        "crest",
+        "tail",
+        "jaw",
+        "acid_projectile"
+      ],
+      "flags": [
+        "GAME_ALIAS_NOT_UNIVERSAL_CASTE"
+      ],
+      "originality": "media_specific_no_universal_species_promotion",
+      "mediaVersionConfirmedByFrames": false,
+      "sourceNameApproved": false,
+      "approvedVisualViews": [],
+      "spriteProduced": false,
+      "rightsCleared": false
+    },
+    {
+      "id": "v80-cap-chrysalis-r7",
+      "work": "AVP Capcom CPS2 1994",
+      "name": "Chrysalis Stage 7 alternate palette / weak support",
+      "classification": "palette_and_encounter_state",
+      "sourceIds": [
+        "CAP_GUIDE"
+      ],
+      "priorRegistries": [
+        "data/research/aliens-survivor/2026-11-30/original-caste-variant-gap-v79.json",
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/arcade-v24.json"
+      ],
+      "gameAction": "Distinct palette, health and stage encounter of the same Chrysalis, not a second species",
+      "verifyInGameplay": "Compare Stage 1, Stage 7 miniboss and Queen support variants",
+      "independentParts": [
+        "base_body",
+        "palette_r1",
+        "palette_r7",
+        "attack_fx",
+        "hit_state"
+      ],
+      "flags": [
+        "DO_NOT_DUPLICATE_CASTE"
+      ],
+      "originality": "media_specific_no_universal_species_promotion",
+      "mediaVersionConfirmedByFrames": false,
+      "sourceNameApproved": false,
+      "approvedVisualViews": [],
+      "spriteProduced": false,
+      "rightsCleared": false
+    },
+    {
+      "id": "v80-arm-corroboration",
+      "work": "Aliens: Armageddon 2014",
+      "name": "Four-chapter alien-engineering bestiary evidence",
+      "classification": "franchise_evidence_scope",
+      "sourceIds": [
+        "ARM_DEV",
+        "ARM_CATALOG"
+      ],
+      "priorRegistries": [
+        "data/research/aliens-survivor/2026-11-30/original-caste-variant-gap-v79.json",
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/infestation-armageddon-v28.json"
+      ],
+      "gameAction": "Developer confirms all-new enemies but does not individually name nine morphs; community bestiary used as leads only",
+      "verifyInGameplay": "Collect per-form retail screenshot/video model and attack frame before classifying a canonical Xeno",
+      "independentParts": [
+        "name_hud",
+        "body_outline",
+        "legs",
+        "appendages",
+        "projectile",
+        "boss_phase"
+      ],
+      "flags": [
+        "PRIMARY_NAME_NOT_PROVEN",
+        "FOUR_CHAPTER_PRODUCT"
+      ],
+      "originality": "media_specific_no_universal_species_promotion",
+      "mediaVersionConfirmedByFrames": false,
+      "sourceNameApproved": false,
+      "approvedVisualViews": [],
+      "spriteProduced": false,
+      "rightsCleared": false
+    },
+    {
+      "id": "v80-inf-final-queen",
+      "work": "Aliens: Infestation DS 2011",
+      "name": "Final giant Queen (uploader calls Uber Queen)",
+      "classification": "boss_alias_not_new_species",
+      "sourceIds": [
+        "INF_VIDEO",
+        "INF_NINTENDO"
+      ],
+      "priorRegistries": [
+        "data/research/aliens-survivor/2026-11-30/original-caste-variant-gap-v79.json",
+        "data/research/aliens-survivor/2026-11-30/source/data/franchise/references/gameplay-gap-frames-v77.json"
+      ],
+      "gameAction": "Uploader calls final 'Uber Queen'; lack of official HUD wording, treat as queen encounter form",
+      "verifyInGameplay": "Compare mission final Queen to earlier fights before creating separate caste",
+      "independentParts": [
+        "queen_model",
+        "final_size",
+        "arena",
+        "attack_hitbox",
+        "boss_death"
+      ],
+      "flags": [
+        "UNVERIFIED_ALIAS",
+        "NOT_NEW_CASTE"
+      ],
+      "originality": "media_specific_no_universal_species_promotion",
+      "mediaVersionConfirmedByFrames": false,
+      "sourceNameApproved": false,
+      "approvedVisualViews": [],
+      "spriteProduced": false,
+      "rightsCleared": false
+    }
+  ],
+  "kestrelCandidateMorphologies": [
+    {
+      "id": "kestrel-resin-mason",
+      "parentGameEnemyId": "ori_resin_worker",
+      "name": "Maçon de résine",
+      "continuity": "ORI_KESTREL_9",
+      "currentStatus": "proposed_unique_morphology_not_certified_caste",
+      "targetCategory": "worker_caste_candidate",
+      "derivedFromGameParent": "xeno_warrior_1986",
+      "sourceWork": "Aliens: Survivor original KESTREL-9",
+      "distinctVisualAnatomy": "Wider thorax, ribbed resin cisterns along lower back; thick forearms with comb-like digits; short counterbalanced tail, never an egg-layer.",
+      "roleInHive": "Constructs hive conduits and seals pressure doors; cannot create eggs; standard hive lifecycle remains presumed.",
+      "detachedArtParts": [
+        "resin_glob",
+        "resin_trail",
+        "resin_wall_piece"
+      ],
+      "animationInventory": [
+        "mason_idle",
+        "resin_deposit",
+        "door_seal",
+        "resin_recoil",
+        "climb",
+        "death"
+      ],
+      "counterplay": "Break resin gland, lure away from egg chamber; wall collapses when gland damaged",
+      "biologicalCasteConfirmed": false,
+      "hostOriginConfirmed": false,
+      "approvedModelViews": [],
+      "requiredModelViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "three_quarter_front",
+        "three_quarter_rear",
+        "top",
+        "underside_if_relevant"
+      ],
+      "spriteExportState": "prompt_and_asset_spec_only",
+      "gameplayImplemented": false,
+      "redistributionLicense": "original_game_design_not_third_party_image",
+      "reviewBlockers": [
+        "anatomical_model_sheet",
+        "host_origin_or_mutation_trace",
+        "producer_or_lore_review",
+        "gameplay_telemetry",
+        "separated_sprite_qa"
+      ]
+    },
+    {
+      "id": "kestrel-brine-strider",
+      "parentGameEnemyId": "ori_brine_runner",
+      "name": "Coureur saumâtre",
+      "continuity": "ORI_KESTREL_9",
+      "currentStatus": "proposed_unique_morphology_not_certified_caste",
+      "targetCategory": "host_adapted_variant_candidate",
+      "derivedFromGameParent": "xeno_drone_generic",
+      "sourceWork": "Aliens: Survivor original KESTREL-9",
+      "distinctVisualAnatomy": "Narrow sternum, flexible side ribs, long keel-shaped tail and broad hooked toe pads; black-grey shell coated in wet reflective biofilm.",
+      "roleInHive": "Shoreline scouting in flooded brackish cargo galleries; not a new egg or Facehugger phase.",
+      "detachedArtParts": [
+        "brine_splash",
+        "surface_wake",
+        "trail"
+      ],
+      "animationInventory": [
+        "crouch",
+        "swim_surface",
+        "water_exit",
+        "wet_charge",
+        "bite",
+        "death"
+      ],
+      "counterplay": "Dry floors slow locomotion; electrified water interrupts run-up",
+      "biologicalCasteConfirmed": false,
+      "hostOriginConfirmed": false,
+      "approvedModelViews": [],
+      "requiredModelViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "three_quarter_front",
+        "three_quarter_rear",
+        "top",
+        "underside_if_relevant"
+      ],
+      "spriteExportState": "prompt_and_asset_spec_only",
+      "gameplayImplemented": false,
+      "redistributionLicense": "original_game_design_not_third_party_image",
+      "reviewBlockers": [
+        "anatomical_model_sheet",
+        "host_origin_or_mutation_trace",
+        "producer_or_lore_review",
+        "gameplay_telemetry",
+        "separated_sprite_qa"
+      ]
+    },
+    {
+      "id": "kestrel-ovum-warden",
+      "parentGameEnemyId": "ori_chamber_guardian",
+      "name": "Veilleur d’ovomorphes",
+      "continuity": "ORI_KESTREL_9",
+      "currentStatus": "proposed_unique_morphology_not_certified_caste",
+      "targetCategory": "hive_guard_caste_candidate",
+      "derivedFromGameParent": "xeno_warrior_1986",
+      "sourceWork": "Aliens: Survivor original KESTREL-9",
+      "distinctVisualAnatomy": "Wide protective collar below head, reinforced ventral armor, asymmetrical shielding forelimbs; tall central dorsal keel. No royal ovipositor.",
+      "roleInHive": "Egg chamber guard that prioritizes blocking corridors over chasing; not a Praetorian clone.",
+      "detachedArtParts": [
+        "guard_pulse",
+        "resin_block"
+      ],
+      "animationInventory": [
+        "shield_idle",
+        "protect_egg",
+        "tail_sweep",
+        "shield_break",
+        "lunge",
+        "death"
+      ],
+      "counterplay": "Draw away with noise and flank exposed lateral joints; do not destroy eggs to spawn free minions",
+      "biologicalCasteConfirmed": false,
+      "hostOriginConfirmed": false,
+      "approvedModelViews": [],
+      "requiredModelViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "three_quarter_front",
+        "three_quarter_rear",
+        "top",
+        "underside_if_relevant"
+      ],
+      "spriteExportState": "prompt_and_asset_spec_only",
+      "gameplayImplemented": false,
+      "redistributionLicense": "original_game_design_not_third_party_image",
+      "reviewBlockers": [
+        "anatomical_model_sheet",
+        "host_origin_or_mutation_trace",
+        "producer_or_lore_review",
+        "gameplay_telemetry",
+        "separated_sprite_qa"
+      ]
+    },
+    {
+      "id": "kestrel-slag-bulwark",
+      "parentGameEnemyId": "ori_slag_bulwark",
+      "name": "Rempart des scories",
+      "continuity": "ORI_KESTREL_9",
+      "currentStatus": "proposed_unique_morphology_not_certified_caste",
+      "targetCategory": "industrial_adaptation_candidate",
+      "derivedFromGameParent": "xeno_warrior_1986",
+      "sourceWork": "Aliens: Survivor original KESTREL-9",
+      "distinctVisualAnatomy": "Layered carapace thickened by ash and slag accumulations; flat head with heavy jaw lock and scored hindlimb joints, not a rock beast.",
+      "roleInHive": "Defensive adult of foundry passages using metal debris, not a fire-element species.",
+      "detachedArtParts": [
+        "slag_plates",
+        "scrap_shrapnel",
+        "heat_haze"
+      ],
+      "animationInventory": [
+        "brace",
+        "push",
+        "scrap_throw",
+        "stagger",
+        "exposed_joints",
+        "death"
+      ],
+      "counterplay": "Coolant exposes weak joints; rear angle vulnerable; avoid magma projectile magic",
+      "biologicalCasteConfirmed": false,
+      "hostOriginConfirmed": false,
+      "approvedModelViews": [],
+      "requiredModelViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "three_quarter_front",
+        "three_quarter_rear",
+        "top",
+        "underside_if_relevant"
+      ],
+      "spriteExportState": "prompt_and_asset_spec_only",
+      "gameplayImplemented": false,
+      "redistributionLicense": "original_game_design_not_third_party_image",
+      "reviewBlockers": [
+        "anatomical_model_sheet",
+        "host_origin_or_mutation_trace",
+        "producer_or_lore_review",
+        "gameplay_telemetry",
+        "separated_sprite_qa"
+      ]
+    },
+    {
+      "id": "kestrel-vent-fold",
+      "parentGameEnemyId": "ori_conduit_lurker",
+      "name": "Plieur de gaines",
+      "continuity": "ORI_KESTREL_9",
+      "currentStatus": "proposed_unique_morphology_not_certified_caste",
+      "targetCategory": "locomotion_morph_candidate",
+      "derivedFromGameParent": "xeno_drone_generic",
+      "sourceWork": "Aliens: Survivor original KESTREL-9",
+      "distinctVisualAnatomy": "Rib cage highly folded, shoulder blades hinged, elongated grip claws and narrow skull ridge; same overall mass, never implausible shrink magic.",
+      "roleInHive": "Ambushes from tight ventilation and moves over ceilings, not a separate reproductive branch.",
+      "detachedArtParts": [
+        "vent_impact",
+        "ceiling_dust"
+      ],
+      "animationInventory": [
+        "fold",
+        "crawl_vent",
+        "unfold",
+        "ceiling_latch",
+        "pounce",
+        "death"
+      ],
+      "counterplay": "Motion tracker and duct vibration reveal location; pressure blast forces it out",
+      "biologicalCasteConfirmed": false,
+      "hostOriginConfirmed": false,
+      "approvedModelViews": [],
+      "requiredModelViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "three_quarter_front",
+        "three_quarter_rear",
+        "top",
+        "underside_if_relevant"
+      ],
+      "spriteExportState": "prompt_and_asset_spec_only",
+      "gameplayImplemented": false,
+      "redistributionLicense": "original_game_design_not_third_party_image",
+      "reviewBlockers": [
+        "anatomical_model_sheet",
+        "host_origin_or_mutation_trace",
+        "producer_or_lore_review",
+        "gameplay_telemetry",
+        "separated_sprite_qa"
+      ]
+    },
+    {
+      "id": "kestrel-acid-vault",
+      "parentGameEnemyId": "ori_acid_ambusher",
+      "name": "Réservoir corrosif",
+      "continuity": "ORI_KESTREL_9",
+      "currentStatus": "proposed_unique_morphology_not_certified_caste",
+      "targetCategory": "glandular_assault_variant_candidate",
+      "derivedFromGameParent": "xeno_warrior_1986",
+      "sourceWork": "Aliens: Survivor original KESTREL-9",
+      "distinctVisualAnatomy": "Enlarged visible segmented thoracic sacs under semi-translucent armored ribs; short heavy neck, broad tail base, acid outlets remain anatomical.",
+      "roleInHive": "Uses pressurized gland droplets to deny corridors; distinct role from generic Spitter, retains standard hive ancestry.",
+      "detachedArtParts": [
+        "acid_orb",
+        "acid_spray",
+        "corrosive_puddle",
+        "gland_burst_fx"
+      ],
+      "animationInventory": [
+        "inflate_gland",
+        "aim",
+        "eject",
+        "recoil",
+        "puncture",
+        "death"
+      ],
+      "counterplay": "Interrupt charge before acid release; gland hit triggers local corrosive hazard, not free new larvae",
+      "biologicalCasteConfirmed": false,
+      "hostOriginConfirmed": false,
+      "approvedModelViews": [],
+      "requiredModelViews": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "three_quarter_front",
+        "three_quarter_rear",
+        "top",
+        "underside_if_relevant"
+      ],
+      "spriteExportState": "prompt_and_asset_spec_only",
+      "gameplayImplemented": false,
+      "redistributionLicense": "original_game_design_not_third_party_image",
+      "reviewBlockers": [
+        "anatomical_model_sheet",
+        "host_origin_or_mutation_trace",
+        "producer_or_lore_review",
+        "gameplay_telemetry",
+        "separated_sprite_qa"
+      ]
+    }
+  ],
+  "globalRules": {
+    "gameNamedClass": "Game/source-specific identity must be verified by build/platform before adding to core entity registry.",
+    "visualEvidence": "Site text, uploader chapter and toy image do not certify sprite 1:1. Direct controlled frame comparison required.",
+    "hostXenomorph": "Post-host morphology remains host-derived unless game itself establishes a new hive caste.",
+    "skinOrRegion": "A color, animation, attack or spawn pattern change is a versioned variant, not new species.",
+    "toy": "Collector packaging/sculpture distinct from shipped movie or game mesh; rights not cleared.",
+    "projectOriginal": "Six KESTREL morphs are artist/gamedesigner proposals only, not officially licensed Alien species.",
+    "immutableSnapshot": "Never rewrite the 175 file historical archive or overwrite central IDs from previous source manifest."
+  },
+  "quality": {
+    "newConfirmedBiologicalCastes": 0,
+    "referenceResearchDossiers": 18,
+    "originalMorphologyDesignBriefs": 6,
+    "sources": 14,
+    "validatedFrames": 0,
+    "approvedSprites": 0,
+    "licensedThirdPartyArtCopied": 0,
+    "gameplayIntegrated": 0
+  },
+  "followup": [
+    "Verify JP Konami wall-burster, Queen clone projectile and palettes against correct ROM/video",
+    "Find accurate AVP Evolution 2013 patch version + playable Berserker adult footage",
+    "Check Hive Warrior Kenner 1998 toy mold and whether Arachnid pack repaint changed body",
+    "Avoid confusing Lasershot Predator with imaginary Lasershot Alien",
+    "Review six KESTREL designs with visual model sheets before changing role to distinct biological caste"
+  ]
+}
