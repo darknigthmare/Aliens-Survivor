@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "version": "v0.92",
+  "asOf": "2026-11-30",
+  "purpose": "Clarify the Maginot's five recovered specimens plus individual Prodigy drones. Not seven new species or castes.",
+  "sourceIndex": [
+    {
+      "id": "EARTH_CATEGORY",
+      "url": "https://avp.fandom.com/wiki/Category%3AUSCSS_Maginot_specimens",
+      "type": "community_category_not_publisher",
+      "scope": "five distinct specimen names"
+    },
+    {
+      "id": "EARTH_SHIP",
+      "url": "https://avp.fandom.com/wiki/USCSS_Maginot",
+      "type": "community_episode_synopsis_not_art_rights",
+      "scope": "five recovered alien specimens and crash, verify screen"
+    },
+    {
+      "id": "EARTH_EYE",
+      "url": "https://avp.fandom.com/wiki/Trypanohyncha_Ocellus",
+      "type": "community_specific_page",
+      "scope": "Eye/species 64 seven eyes/tentacles"
+    },
+    {
+      "id": "EARTH_PLANT",
+      "url": "https://avp.fandom.com/wiki/Drosera_Plumbicare",
+      "type": "community_specific_page",
+      "scope": "carnivorous plant/species 37"
+    },
+    {
+      "id": "EARTH_CREATURES",
+      "url": "https://avp.fandom.com/wiki/Category%3AAlien%3A_Earth_creatures",
+      "type": "community_wiki_category",
+      "scope": "Maginot and Prodigy drones plus animals, not all xeno castes"
+    }
+  ],
+  "records": [
+    {
+      "id": "earth-v92-001",
+      "name": "Drone (Maginot)",
+      "kind": "xenomorph_individual",
+      "storyLocation": "USCSS Maginot",
+      "role": "xenomorph",
+      "parts": [
+        "drone_model",
+        "face",
+        "tail",
+        "movement",
+        "attack_fx"
+      ],
+      "sourceIds": [
+        "EARTH_CATEGORY",
+        "EARTH_CREATURES",
+        "EARTH_SHIP"
+      ],
+      "sourceStatus": "FANDOM_COMMUNITY_LEAD_NOT_INDEPENDENT_PRIMARY_FRAME",
+      "continuity": "ALIEN_EARTH_SERIES_EDITION_ONLY",
+      "status": "RESEARCH_ONLY_MISSING",
+      "screenFrameVerified": false,
+      "visualModelApproved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "canonicalXenoCasteCreated": false,
+      "note": "A Xenomorph individual in the series: separate from Drone (Prodigy), not an additional universal caste"
+    },
+    {
+      "id": "earth-v92-002",
+      "name": "Trypanohyncha Ocellus",
+      "kind": "non_xenomorph_parasite",
+      "storyLocation": "USCSS Maginot",
+      "role": "parasitic_eye",
+      "parts": [
+        "eye_body",
+        "seven_tentacles",
+        "iris_layers",
+        "host_infection_fx"
+      ],
+      "sourceIds": [
+        "EARTH_CATEGORY",
+        "EARTH_CREATURES",
+        "EARTH_EYE"
+      ],
+      "sourceStatus": "FANDOM_COMMUNITY_LEAD_NOT_INDEPENDENT_PRIMARY_FRAME",
+      "continuity": "ALIEN_EARTH_SERIES_EDITION_ONLY",
+      "status": "RESEARCH_ONLY_MISSING",
+      "screenFrameVerified": false,
+      "visualModelApproved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "canonicalXenoCasteCreated": false,
+      "note": "The Eye / species 64; do not identify as Facehugger or Xeno egg"
+    },
+    {
+      "id": "earth-v92-003",
+      "name": "Drosera Plumbicare",
+      "kind": "non_xenomorph_carnivorous_plant",
+      "storyLocation": "USCSS Maginot",
+      "role": "plant",
+      "parts": [
+        "pod",
+        "roots",
+        "stamen",
+        "leaf_jaws",
+        "digestive_fx"
+      ],
+      "sourceIds": [
+        "EARTH_CATEGORY",
+        "EARTH_CREATURES",
+        "EARTH_PLANT"
+      ],
+      "sourceStatus": "FANDOM_COMMUNITY_LEAD_NOT_INDEPENDENT_PRIMARY_FRAME",
+      "continuity": "ALIEN_EARTH_SERIES_EDITION_ONLY",
+      "status": "RESEARCH_ONLY_MISSING",
+      "screenFrameVerified": false,
+      "visualModelApproved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "canonicalXenoCasteCreated": false,
+      "note": "Species 37; plant and fauna-like locomotion need direct screen QA"
+    },
+    {
+      "id": "earth-v92-004",
+      "name": "Fly",
+      "kind": "non_xenomorph_flying_life",
+      "storyLocation": "USCSS Maginot",
+      "role": "flying_insectoid",
+      "parts": [
+        "body",
+        "wings",
+        "flight_shadow",
+        "hatch_if_seen"
+      ],
+      "sourceIds": [
+        "EARTH_CATEGORY",
+        "EARTH_CREATURES",
+        "EARTH_SHIP"
+      ],
+      "sourceStatus": "FANDOM_COMMUNITY_LEAD_NOT_INDEPENDENT_PRIMARY_FRAME",
+      "continuity": "ALIEN_EARTH_SERIES_EDITION_ONLY",
+      "status": "RESEARCH_ONLY_MISSING",
+      "screenFrameVerified": false,
+      "visualModelApproved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "canonicalXenoCasteCreated": false,
+      "note": "Named Fly in category, no frame-level model supplied"
+    },
+    {
+      "id": "earth-v92-005",
+      "name": "Tick (Maginot)",
+      "kind": "non_xenomorph_leech_like_life",
+      "storyLocation": "USCSS Maginot",
+      "role": "leech_parasite",
+      "parts": [
+        "body",
+        "grip",
+        "feeding_fx",
+        "leap"
+      ],
+      "sourceIds": [
+        "EARTH_CATEGORY",
+        "EARTH_CREATURES",
+        "EARTH_SHIP"
+      ],
+      "sourceStatus": "FANDOM_COMMUNITY_LEAD_NOT_INDEPENDENT_PRIMARY_FRAME",
+      "continuity": "ALIEN_EARTH_SERIES_EDITION_ONLY",
+      "status": "RESEARCH_ONLY_MISSING",
+      "screenFrameVerified": false,
+      "visualModelApproved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "canonicalXenoCasteCreated": false,
+      "note": "Distinguish Maginot Tick from The Eye; name alone not species equivalence"
+    },
+    {
+      "id": "earth-v92-006",
+      "name": "Drone (Prodigy)",
+      "kind": "xenomorph_individual",
+      "storyLocation": "Prodigy City",
+      "role": "xenomorph",
+      "parts": [
+        "drone_model",
+        "limbs",
+        "tail",
+        "individual_markings"
+      ],
+      "sourceIds": [
+        "EARTH_CATEGORY",
+        "EARTH_CREATURES",
+        "EARTH_SHIP"
+      ],
+      "sourceStatus": "FANDOM_COMMUNITY_LEAD_NOT_INDEPENDENT_PRIMARY_FRAME",
+      "continuity": "ALIEN_EARTH_SERIES_EDITION_ONLY",
+      "status": "RESEARCH_ONLY_MISSING",
+      "screenFrameVerified": false,
+      "visualModelApproved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "canonicalXenoCasteCreated": false,
+      "note": "Separate individual from Maginot Drone; may be same morphology, QA not proof of new caste"
+    },
+    {
+      "id": "earth-v92-007",
+      "name": "Second Prodigy Drone",
+      "kind": "xenomorph_individual",
+      "storyLocation": "Prodigy City",
+      "role": "xenomorph",
+      "parts": [
+        "drone_model",
+        "pose",
+        "tail",
+        "individual_markings"
+      ],
+      "sourceIds": [
+        "EARTH_CATEGORY",
+        "EARTH_CREATURES",
+        "EARTH_SHIP"
+      ],
+      "sourceStatus": "FANDOM_COMMUNITY_LEAD_NOT_INDEPENDENT_PRIMARY_FRAME",
+      "continuity": "ALIEN_EARTH_SERIES_EDITION_ONLY",
+      "status": "RESEARCH_ONLY_MISSING",
+      "screenFrameVerified": false,
+      "visualModelApproved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "canonicalXenoCasteCreated": false,
+      "note": "Another individual label not proof of a new genome"
+    }
+  ],
+  "counts": {
+    "MaginotDistinctSpecimenLeads": 5,
+    "additionalProdigyDroneIndividuals": 2,
+    "nonXenomorphMaginotTypes": 4,
+    "xenomorphIndividualMaginot": 1,
+    "totalDetailedRows": 7,
+    "verifiedModels": 0,
+    "spritesCreated": 0,
+    "canonicalNewXenoCastes": 0
+  },
+  "guards": {
+    "EyeNotFacehugger": true,
+    "PlantNotXeno": true,
+    "FlyNotAutomaticHost": true,
+    "TickNotTrypanohynchaAlias": true,
+    "ProdigyDronesNotSeparateGenome": true,
+    "communitySourceNotArtPermission": true
+  }
+}
