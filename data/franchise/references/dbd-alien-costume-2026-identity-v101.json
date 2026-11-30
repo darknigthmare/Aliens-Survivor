@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "version": "v1.01",
+  "asOf": "2026-11-30",
+  "authority": "darknigthmare/alien_base",
+  "consumer": "darknigthmare/Aliens-Survivor",
+  "originalMedia": "Dead by Daylight (Behavior Interactive) licensed Alien chapter",
+  "scope": "Additional 2023-2026 DBD cosmetics and 2026 limited-time gameplay mode discovered after P2 Fandom source audit. Cosmetic names are not new biological taxa and no licensed game meshes or images were copied.",
+  "sourceIndex": {
+    "cosmeticCatalogue": {
+      "url": "https://deadbydaylight.wiki.gg/wiki/Alien_Collection",
+      "type": "GAME_COMMUNITY_MAINTAINED_COSMETIC_INDEX",
+      "scope": "Different skins by release date and part, requires live build QA"
+    },
+    "kingObject": {
+      "url": "https://deadbydaylight.wiki.gg/wiki/The_Xenomorph_King",
+      "type": "GAME_COMMUNITY_MAINTAINED_NAMED_OUTFIT",
+      "scope": "King legendary 2026 outfit, Sideshow 2016 origin claim to crosscheck"
+    },
+    "kingDatabase": {
+      "url": "https://dbd.source.gs/cosmetics/outfits/xenomorph-king/",
+      "type": "THIRD_PARTY_GAME_DATA_ENTRY",
+      "scope": "Version 10.1.0, September 8 2026, linked 3 parts"
+    },
+    "gameMode": {
+      "url": "https://deadbydaylight.wiki.gg/wiki/Game_Mode%3A_2v8_-_Alien_%28V9%29",
+      "type": "GAME_COMMUNITY_MAINTAINED_EVENT_DETAILS",
+      "scope": "Limited-time 2v8 Sep 8-29 2026 and event-only loot"
+    },
+    "queenCollection": {
+      "url": "https://deadbydaylight.wiki.gg/wiki/Xenomorph_Queen_Collection",
+      "type": "GAME_COMMUNITY_MAINTAINED_COSMETIC_INDEX",
+      "scope": "Queen and Juggernaut and Molting previous costumes"
+    },
+    "originalXeno": {
+      "url": "https://deadbydaylight.wiki.gg/wiki/Xenomorph",
+      "type": "GAME_COMMUNITY_MAINTAINED_KILLER_DATA",
+      "scope": "Default common Mesoskeleton body cosmetic not biology"
+    },
+    "originSideshow": {
+      "url": "https://www.avpcentral.com/xenomorph-king",
+      "type": "SECONDARY_KING_LINEAGE_CONTEXT",
+      "scope": "Sideshow sculpt 2016 vs other works named King"
+    }
+  },
+  "cosVariants": [
+    {
+      "id": "dbd-v101-001",
+      "name": "Xenomorph Queen",
+      "releasedOn": "2023-08-29",
+      "edition": "2023 Killer cosmetic",
+      "parts": [
+        "Crested Head",
+        "Queen Mesoskeleton",
+        "Devastating Claw"
+      ],
+      "sourceIds": [
+        "cosmeticCatalogue",
+        "queenCollection"
+      ],
+      "kind": "COSMETIC_OUTFIT",
+      "sourceStatus": "GAME_WIKI_CATALOG_UNVERIFIED_FRAMES"
+    },
+    {
+      "id": "dbd-v101-002",
+      "name": "Juggernaut Xenomorph",
+      "releasedOn": "2024-11-07",
+      "edition": "Alien Reimagined outfit",
+      "parts": [
+        "Cabled Skull",
+        "Jockey Mesoskeleton",
+        "Biomechanical Claw"
+      ],
+      "sourceIds": [
+        "cosmeticCatalogue",
+        "queenCollection"
+      ],
+      "kind": "COSMETIC_OUTFIT_NOT_ENGINEER_HOST_BIRTH",
+      "sourceStatus": "GAME_WIKI_CATALOG_UNVERIFIED_FRAMES"
+    },
+    {
+      "id": "dbd-v101-003",
+      "name": "Molting Xenomorph",
+      "releasedOn": "2025-05-20",
+      "edition": "Chrysalis collection outfit",
+      "parts": [
+        "Coated Head",
+        "Swarmed Mesoskeleton",
+        "Silk Claw"
+      ],
+      "sourceIds": [
+        "cosmeticCatalogue",
+        "queenCollection"
+      ],
+      "kind": "COSMETIC_OUTFIT_NOT_NEW_CASTE",
+      "sourceStatus": "GAME_WIKI_CATALOG_UNVERIFIED_FRAMES"
+    },
+    {
+      "id": "dbd-v101-004",
+      "name": "Xenomorph King",
+      "releasedOn": "2026-09-08",
+      "edition": "10.1.0 / Alien legendary linked outfit",
+      "parts": [
+        "Crown Crest",
+        "King Mesoskeleton",
+        "Monstrous Claws"
+      ],
+      "sourceIds": [
+        "cosmeticCatalogue",
+        "kingObject",
+        "kingDatabase",
+        "gameMode"
+      ],
+      "kind": "COSMETIC_OUTFIT_FROM_SIDESHOW_STYLE_NOT_MAINLINE_CASTE",
+      "sourceStatus": "TWO_GAME_DATABASE_ENTRIES_NOT_RETAIL_FRAME_APPROVAL"
+    }
+  ],
+  "event": {
+    "id": "dbd-event-v101-001",
+    "name": "2v8 - Alien (V9)",
+    "startDate": "2026-09-08",
+    "endDate": "2026-09-29",
+    "modeType": "LIMITED_TIME_MODE",
+    "additions": [
+      {
+        "name": "The Xenomorph",
+        "kind": "KILLER_ENABLED_FOR_2v8",
+        "scope": "existing Alien Killer playable in event, not separate new character species"
+      },
+      {
+        "name": "Nostromo Wreckage",
+        "kind": "EVENT_MAP_USE",
+        "scope": "game map and geometry to compare with preexisting Nostromo themed maps"
+      },
+      {
+        "name": "Invoking Salt",
+        "kind": "EVENT_SURVIVOR_ITEM",
+        "scope": "event item, not licensed Colonial Marine gun"
+      },
+      {
+        "name": "Queen Instinct",
+        "kind": "EVENT_REWARD_BADGE",
+        "scope": "event cosmetic badge, not biological hive ability"
+      }
+    ],
+    "sourceIds": [
+      "gameMode"
+    ],
+    "approvedGameplayPort": false
+  },
+  "identityGuards": [
+    {
+      "id": "sideshow-king-vs-dbd-king-vs-deadliest-king",
+      "relatedV92Ids": [
+        "fandom-v92-088",
+        "fandom-v92-089"
+      ],
+      "rule": "2016 Sideshow collectible source, 2026 DBD legendary skin and Dark Horse White Hybrid King are separate representations and media, not one film caste"
+    },
+    {
+      "id": "mesoskeleton-anatomy-vs-skin",
+      "relatedV92Ids": [
+        "fandom-v92-109"
+      ],
+      "rule": "Default, Jockey, Swarmed, Queen and King Mesoskeleton are cosmetic body-slot names in Dead by Daylight; not new species or shared skin textures"
+    },
+    {
+      "id": "nostromo-event-vs-film",
+      "relatedV92Ids": [],
+      "rule": "Nostromo Wreckage map and September 2026 2v8 rules do not reproduce the original 1979 film set exactly or supply licensed game assets"
+    }
+  ],
+  "rightsCleared": false,
+  "approvedViews": [],
+  "licensedFilesCopied": [],
+  "productionSpritesCreated": [],
+  "gameplayIntegratedIntoSurvivor": false,
+  "newOfficialXenoCastes": 0
+}
