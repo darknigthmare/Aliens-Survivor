@@ -1,0 +1,354 @@
+{
+  "schemaVersion": 1,
+  "version": "v0.86",
+  "asOf": "2026-11-30",
+  "scope": "Experimental gameplay prototype ONLY; original-expansion gameplay_status remains spec_only until full production certification. Runtime provenance overrides planning labels only for this prototype.",
+  "worldRules": {
+    "floodedRegionCount": 2,
+    "coolantVaporBanks": 2,
+    "geometry": "fixed original_outpost tile plan, not a 1:1 cinematic set",
+    "noThirdPartyArt": true,
+    "schemaVersion": 5
+  },
+  "quality": {
+    "roles": 20,
+    "prototypePartial": 9,
+    "specOnly": 11,
+    "certifiedSprites": 0,
+    "fullyIntegratedIntoRelease": 0
+  },
+  "roles": [
+    {
+      "id": "ori_duct_stalker",
+      "name": "Rôdeur de conduit",
+      "continuity": "ORI_KESTREL_9",
+      "gameplayStatus": "spec_only",
+      "prototypeBehaviorKeys": [],
+      "spriteStatus": "missing_not_1to1",
+      "licensedAssetsCopied": false,
+      "visualQA": "not_assessed",
+      "fullGameIntegration": false,
+      "source": "data/original-expansion.json",
+      "files": []
+    },
+    {
+      "id": "ori_resin_worker",
+      "name": "Ouvrier de résine",
+      "continuity": "ORI_KESTREL_9",
+      "gameplayStatus": "prototype_partial",
+      "prototypeBehaviorKeys": [
+        "nonlethal_resin_slow_zone"
+      ],
+      "spriteStatus": "missing_not_1to1",
+      "licensedAssetsCopied": false,
+      "visualQA": "not_assessed",
+      "fullGameIntegration": false,
+      "source": "data/original-expansion.json",
+      "files": [
+        "prototype/core.mjs",
+        "prototype/save.mjs",
+        "prototype/view.mjs",
+        "prototype/core.test.mjs"
+      ]
+    },
+    {
+      "id": "ori_brine_runner",
+      "name": "Coureur de saumure",
+      "continuity": "ORI_KESTREL_9",
+      "gameplayStatus": "prototype_partial",
+      "prototypeBehaviorKeys": [
+        "wet_floor_speed",
+        "wet_lane_flanking"
+      ],
+      "spriteStatus": "missing_not_1to1",
+      "licensedAssetsCopied": false,
+      "visualQA": "not_assessed",
+      "fullGameIntegration": false,
+      "source": "data/original-expansion.json",
+      "files": [
+        "prototype/core.mjs",
+        "prototype/save.mjs",
+        "prototype/view.mjs",
+        "prototype/core.test.mjs"
+      ]
+    },
+    {
+      "id": "ori_ash_guard",
+      "name": "Garde des cendres",
+      "continuity": "ORI_KESTREL_9",
+      "gameplayStatus": "spec_only",
+      "prototypeBehaviorKeys": [],
+      "spriteStatus": "missing_not_1to1",
+      "licensedAssetsCopied": false,
+      "visualQA": "not_assessed",
+      "fullGameIntegration": false,
+      "source": "data/original-expansion.json",
+      "files": []
+    },
+    {
+      "id": "ori_tunnel_burster",
+      "name": "Juvénile de tunnel",
+      "continuity": "ORI_KESTREL_9",
+      "gameplayStatus": "spec_only",
+      "prototypeBehaviorKeys": [],
+      "spriteStatus": "missing_not_1to1",
+      "licensedAssetsCopied": false,
+      "visualQA": "not_assessed",
+      "fullGameIntegration": false,
+      "source": "data/original-expansion.json",
+      "files": []
+    },
+    {
+      "id": "ori_scaffold_crawler",
+      "name": "Grimpeur d'échafaudage",
+      "continuity": "ORI_KESTREL_9",
+      "gameplayStatus": "spec_only",
+      "prototypeBehaviorKeys": [],
+      "spriteStatus": "missing_not_1to1",
+      "licensedAssetsCopied": false,
+      "visualQA": "not_assessed",
+      "fullGameIntegration": false,
+      "source": "data/original-expansion.json",
+      "files": []
+    },
+    {
+      "id": "ori_slag_bulwark",
+      "name": "Rempart de laitier",
+      "continuity": "ORI_KESTREL_9",
+      "gameplayStatus": "prototype_partial",
+      "prototypeBehaviorKeys": [
+        "directional_armor",
+        "scrap_projectile",
+        "rear_joint_exposure"
+      ],
+      "spriteStatus": "missing_not_1to1",
+      "licensedAssetsCopied": false,
+      "visualQA": "not_assessed",
+      "fullGameIntegration": false,
+      "source": "data/original-expansion.json",
+      "files": [
+        "prototype/core.mjs",
+        "prototype/save.mjs",
+        "prototype/view.mjs",
+        "prototype/core.test.mjs"
+      ]
+    },
+    {
+      "id": "ori_hatchling_cluster",
+      "name": "Groupe de petites proies",
+      "continuity": "ORI_KESTREL_9",
+      "gameplayStatus": "prototype_partial",
+      "prototypeBehaviorKeys": [
+        "independent_three_juveniles",
+        "flanking"
+      ],
+      "spriteStatus": "missing_not_1to1",
+      "licensedAssetsCopied": false,
+      "visualQA": "not_assessed",
+      "fullGameIntegration": false,
+      "source": "data/original-expansion.json",
+      "files": [
+        "prototype/core.mjs",
+        "prototype/save.mjs",
+        "prototype/view.mjs",
+        "prototype/core.test.mjs"
+      ]
+    },
+    {
+      "id": "ori_acid_ambusher",
+      "name": "Embusqué corrosif",
+      "continuity": "ORI_KESTREL_9",
+      "gameplayStatus": "prototype_partial",
+      "prototypeBehaviorKeys": [
+        "charged_acid_projectile",
+        "interruptible_gland_rupture"
+      ],
+      "spriteStatus": "missing_not_1to1",
+      "licensedAssetsCopied": false,
+      "visualQA": "not_assessed",
+      "fullGameIntegration": false,
+      "source": "data/original-expansion.json",
+      "files": [
+        "prototype/core.mjs",
+        "prototype/save.mjs",
+        "prototype/view.mjs",
+        "prototype/core.test.mjs"
+      ]
+    },
+    {
+      "id": "ori_coolant_stalker",
+      "name": "Rôdeur des refroidisseurs",
+      "continuity": "ORI_KESTREL_9",
+      "gameplayStatus": "prototype_partial",
+      "prototypeBehaviorKeys": [
+        "vapor_concealment",
+        "motion_tracker_reveal",
+        "telegraphed_short_lunge"
+      ],
+      "spriteStatus": "missing_not_1to1",
+      "licensedAssetsCopied": false,
+      "visualQA": "not_assessed",
+      "fullGameIntegration": false,
+      "source": "data/original-expansion.json",
+      "files": [
+        "prototype/core.mjs",
+        "prototype/save.mjs",
+        "prototype/view.mjs",
+        "prototype/core.test.mjs"
+      ]
+    },
+    {
+      "id": "ori_rail_climber",
+      "name": "Grimpeur du rail",
+      "continuity": "ORI_KESTREL_9",
+      "gameplayStatus": "spec_only",
+      "prototypeBehaviorKeys": [],
+      "spriteStatus": "missing_not_1to1",
+      "licensedAssetsCopied": false,
+      "visualQA": "not_assessed",
+      "fullGameIntegration": false,
+      "source": "data/original-expansion.json",
+      "files": []
+    },
+    {
+      "id": "ori_drain_skimmer",
+      "name": "Écumeur d'égout",
+      "continuity": "ORI_KESTREL_9",
+      "gameplayStatus": "spec_only",
+      "prototypeBehaviorKeys": [],
+      "spriteStatus": "missing_not_1to1",
+      "licensedAssetsCopied": false,
+      "visualQA": "not_assessed",
+      "fullGameIntegration": false,
+      "source": "data/original-expansion.json",
+      "files": []
+    },
+    {
+      "id": "ori_pressure_hunter",
+      "name": "Chasseur de pression",
+      "continuity": "ORI_KESTREL_9",
+      "gameplayStatus": "prototype_partial",
+      "prototypeBehaviorKeys": [
+        "alarm_only_telegraphed_charge",
+        "collision_stagger"
+      ],
+      "spriteStatus": "missing_not_1to1",
+      "licensedAssetsCopied": false,
+      "visualQA": "not_assessed",
+      "fullGameIntegration": false,
+      "source": "data/original-expansion.json",
+      "files": [
+        "prototype/core.mjs",
+        "prototype/save.mjs",
+        "prototype/view.mjs",
+        "prototype/core.test.mjs"
+      ]
+    },
+    {
+      "id": "ori_conduit_lurker",
+      "name": "Guetteur de gaines",
+      "continuity": "ORI_KESTREL_9",
+      "gameplayStatus": "spec_only",
+      "prototypeBehaviorKeys": [],
+      "spriteStatus": "missing_not_1to1",
+      "licensedAssetsCopied": false,
+      "visualQA": "not_assessed",
+      "fullGameIntegration": false,
+      "source": "data/original-expansion.json",
+      "files": []
+    },
+    {
+      "id": "ori_flood_warrior",
+      "name": "Warrior des bassins",
+      "continuity": "ORI_KESTREL_9",
+      "gameplayStatus": "spec_only",
+      "prototypeBehaviorKeys": [],
+      "spriteStatus": "missing_not_1to1",
+      "licensedAssetsCopied": false,
+      "visualQA": "not_assessed",
+      "fullGameIntegration": false,
+      "source": "data/original-expansion.json",
+      "files": []
+    },
+    {
+      "id": "ori_thermal_scout",
+      "name": "Éclaireur des machines",
+      "continuity": "ORI_KESTREL_9",
+      "gameplayStatus": "spec_only",
+      "prototypeBehaviorKeys": [],
+      "spriteStatus": "missing_not_1to1",
+      "licensedAssetsCopied": false,
+      "visualQA": "not_assessed",
+      "fullGameIntegration": false,
+      "source": "data/original-expansion.json",
+      "files": []
+    },
+    {
+      "id": "ori_chamber_guardian",
+      "name": "Gardien de chambre",
+      "continuity": "ORI_KESTREL_9",
+      "gameplayStatus": "prototype_partial",
+      "prototypeBehaviorKeys": [
+        "egg_intercept_position",
+        "telegraphed_tail_sweep"
+      ],
+      "spriteStatus": "missing_not_1to1",
+      "licensedAssetsCopied": false,
+      "visualQA": "not_assessed",
+      "fullGameIntegration": false,
+      "source": "data/original-expansion.json",
+      "files": [
+        "prototype/core.mjs",
+        "prototype/save.mjs",
+        "prototype/view.mjs",
+        "prototype/core.test.mjs"
+      ]
+    },
+    {
+      "id": "ori_vacuum_stowaway",
+      "name": "Intrus de soute",
+      "continuity": "ORI_KESTREL_9",
+      "gameplayStatus": "spec_only",
+      "prototypeBehaviorKeys": [],
+      "spriteStatus": "missing_not_1to1",
+      "licensedAssetsCopied": false,
+      "visualQA": "not_assessed",
+      "fullGameIntegration": false,
+      "source": "data/original-expansion.json",
+      "files": []
+    },
+    {
+      "id": "ori_freight_runner",
+      "name": "Coureur de fret",
+      "continuity": "ORI_KESTREL_9",
+      "gameplayStatus": "spec_only",
+      "prototypeBehaviorKeys": [],
+      "spriteStatus": "missing_not_1to1",
+      "licensedAssetsCopied": false,
+      "visualQA": "not_assessed",
+      "fullGameIntegration": false,
+      "source": "data/original-expansion.json",
+      "files": []
+    },
+    {
+      "id": "ori_hive_sentinel",
+      "name": "Sentinelle du nid",
+      "continuity": "ORI_KESTREL_9",
+      "gameplayStatus": "prototype_partial",
+      "prototypeBehaviorKeys": [
+        "egg_guard_navigation"
+      ],
+      "spriteStatus": "missing_not_1to1",
+      "licensedAssetsCopied": false,
+      "visualQA": "not_assessed",
+      "fullGameIntegration": false,
+      "source": "data/original-expansion.json",
+      "files": [
+        "prototype/core.mjs",
+        "prototype/save.mjs",
+        "prototype/view.mjs",
+        "prototype/core.test.mjs"
+      ]
+    }
+  ]
+}
