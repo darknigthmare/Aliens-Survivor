@@ -1,6 +1,6 @@
 # ALIENS: SURVIVOR
 
-**BIBLE DE JEU — documentation v0.78 (30 novembre 2026), prototype technique v0.65**
+**BIBLE DE JEU — documentation v0.79 (30 novembre 2026), prototype technique v0.65**
 
 Fan-project non officiel : un **survivor-like de survie horrifique dans l'univers Alien**, avec la boucle de progression et les hordes de Vampire Survivors, mais une direction artistique 2D cinématographique fidèle aux références, et une identité de gameplay propre (détecteur de mouvements, acide, munitions, escouade, extraction et reines).
 
@@ -176,3 +176,7 @@ Tous les éléments de contenu de la bible sont **PLANIFIÉS**, sauf preuve expl
 Le dépôt privé **`darknigthmare/alien_base` est la source de vérité des références documentaires**. L’import initial conserve **175 fichiers bit-à-bit identiques** (96 catalogues JSON, 77 documents de bible, deux documents de liaison), avec SHA Git et provenance. Ici, les **96 JSON anciens restent des copies de compatibilité** validées par [le manifeste public](data/franchise/alien-base-reference-federation.v78.json), sans aucun accès à la base privée depuis le navigateur ou le jeu. [Chapitre 108](docs/bible/108_REFERENCE_FEDERATION_RETRO_GAMEPLAY.md) et [script de vérification des SHA](scripts/validate_alien_base_federation_v78.py).
 
 L’[addendum gameplay v0.78](data/franchise/references/gameplay-remainders-v78.json) contient **52 dossiers additionnels** initialement créés dans `alien_base`, sur **20 sources** et **42 marqueurs vidéo** : AVP SNES 1993, Requiem PSP 2007, Thanatos GBC, Jaguar, jeux Aliens 1986 distincts, Alien 3 multiplateforme et Alien 1984. Les noms divergents de boss et les versions japonaises restent à contrôler ; le **lance-grenades Atari Jaguar n’existe pas dans le retail** selon un entretien d'époque. L’addendum est une **recherche**, pas 52 nouveaux modèles homologués. **Aucun sprite 1:1 final, aucune vidéo intégralement inspectée et aucun droit accordé automatiquement.**
+
+## v0.79 — Castes et variantes originales mal individualisées
+
+[Chapitre 109](docs/bible/109_ORIGINAL_CASTES_AND_VARIANTS.md) et [copie publique de l'audit Alien_base](data/franchise/references/original-caste-variant-gap-v79.json) : **37 dossiers de formes originales à leurs médias** (Armageddon, Capcom, Konami, Extinction, Evolution, Infestation, SNES et Kenner) et **20 rôles de gameplay originaux KESTREL-9** qui ne doivent pas être considérés comme 20 espèces nouvelles. La version publique est épinglée au blob Git d’`alien_base`, PR #34 fusionnée, et contrôlée par `scripts/validate_original_castes_v79.py`. Identités/versions/figurines séparées, aucun sprite final 1:1 ni droit accordé.
