@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "version": "v0.98",
+  "createdAt": "2026-11-30",
+  "purpose": "Reject a concrete mismatched Alien/AVP visual reference before any 1:1 sprite work; this is a source-ID proof task, not a copied image.",
+  "records": [
+    {
+      "id": "visual-collision-v98-001",
+      "searchedTarget": "Aliens versus Predator 2 (2001) / Primal Hunt (2002) Predalien",
+      "mediaExpected": {
+        "title": "Aliens versus Predator 2",
+        "year": 2001,
+        "medium": "Monolith Productions video game",
+        "platform": "Windows PC",
+        "relatedExpansion": "Primal Hunt (2002)"
+      },
+      "mismatchedCandidate": {
+        "sourcePage": "https://inadastudio.com/avp2-key-visuals",
+        "secondaryAttribution": "https://www.avpgalaxy.net/forum/index.php?topic=65322.0",
+        "displayTitle": "AVP 2: Key Visual Development",
+        "actualMedia": "Aliens vs. Predator: Requiem",
+        "actualYear": 2007,
+        "actualRegion": "Japan promotional campaign",
+        "actualMarketingTitle": "AVP 2",
+        "creator": "Manabu Inada",
+        "isImageFrom2001Game": false,
+        "reviewedAs": "TITLE_COLLISION_IDENTIFIED_NOT_2001_GAME"
+      },
+      "gameTitleConfirmation": {
+        "url": "https://www.gamespot.com/games/aliens-versus-predator-2/",
+        "type": "GAME_DATABASE_WITH_ORIGINAL_2001_RELEASE_AND_MONOLITH_CREDIT"
+      },
+      "conclusion": "REJECTED_AS_2001_GAME_VISUAL",
+      "reason": "The same abbreviated name AVP 2 denotes the 2007 film in Japanese marketing and a distinct Monolith 2001 PC game. Film promotion cannot validate the original game's Predalien morphology, game screenshots or 2002 expansion sprite.",
+      "forbiddenMatches": [
+        "Predalien (LV-1201)",
+        "AVP2 2001 multiplayer Predalien",
+        "Primal Hunt 2002 playable Predalien"
+      ],
+      "currentImageIdentityCertified": false,
+      "visual1to1Certified": false,
+      "licensedImageImported": false,
+      "gameplayImplemented": false,
+      "needsManualOriginalMediaVerification": true
+    }
+  ],
+  "requiredReviewFields": [
+    "work_title",
+    "medium_film_or_game",
+    "edition_year",
+    "platform_or_region",
+    "original_creator_or_developer",
+    "subject_specific_shot",
+    "component_parts",
+    "rights_and_production"
+  ],
+  "imagesCopied": 0,
+  "licensesCleared": 0,
+  "gameSpriteApprovals": 0
+}
