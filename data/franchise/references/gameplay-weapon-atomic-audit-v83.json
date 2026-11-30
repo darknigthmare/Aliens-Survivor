@@ -1,0 +1,1669 @@
+{
+  "schemaVersion": "1.0.0",
+  "version": "v0.83",
+  "asOf": "2026-11-30",
+  "canonicalRepository": "darknigthmare/alien_base",
+  "focus": "Atomic effects and weapons from existing under-referenced game mechanics, not 37 newly invented castes",
+  "sources": {
+    "ACM_SEGA_VIDEO": {
+      "url": "https://www.youtube.com/watch?v=NUjbIaymHPE",
+      "type": "SEGA official 2013 trailer",
+      "supports": "Soldier/Lurker/Spitter three selectable MP classes, special attacks, customized marine and Xeno gear; does not prove each ability name in video description"
+    },
+    "ACM_PS_QA": {
+      "url": "https://blog.playstation.com/2012/05/09/aliens-colonial-marines-your-multiplayer-questions-answered/",
+      "type": "2012 interview with Gearbox Multiplayer Producer",
+      "supports": "Xeno walls/ceiling mobility, claws/tail/inner jaws/acid blood, varied customize options; pre-release preview cannot certify shipping unlock labels"
+    },
+    "ACM_SKILL_LIST": {
+      "url": "https://www.playstationtrophies.org/forum/topic/175517-challenges-list/",
+      "type": "Community unlock/challenge inventory",
+      "supports": "Names and unlock strings are third-party candidate leads, confirm retail HUD before officializing"
+    },
+    "ACM_REVIEW": {
+      "url": "https://www.worthplaying.com/article/2013/2/28/reviews/88349-xbox-360-review-aliens-colonial-marines/",
+      "type": "Third-party post-launch review",
+      "supports": "Game modes and practical abilities at broad level; not a frame model turnaround"
+    },
+    "ISOLATION_ITEMS": {
+      "url": "https://alienisolation.fandom.com/wiki/Items",
+      "type": "community item index",
+      "supports": "Seven crafting recipes include Medikit; traps and distraction gadgets are distinct from guns"
+    },
+    "ISOLATION_BLUEPRINTS": {
+      "url": "https://alienisolation.fandom.com/wiki/Blueprints",
+      "type": "community blueprint release version chart",
+      "supports": "Upgradeable blueprints; do not treat revisions as new weapons without source art"
+    },
+    "ISOLATION_TROPHY": {
+      "url": "https://www.playstationtrophies.org/game/alien-isolation/guide/",
+      "type": "release-era achievement walkthrough",
+      "supports": "Seven item schematics and mission location/version leads; not publisher design proof"
+    },
+    "ISOLATION_DEMO": {
+      "url": "https://www.youtube.com/watch?v=TMN4lbLDFWw",
+      "type": "2014 craftable achievement video guide",
+      "supports": "Seven craftable items by mission, uploader timecodes not separately frame-reviewed"
+    },
+    "PH_GAMESPOT": {
+      "url": "https://www.gamespot.com/articles/e3-2002-avp2-primal-hunt-impressions/1100-2867954/",
+      "type": "contemporary developer demonstration reporting",
+      "supports": "Corporate tracker 360 degrees 15 m vs marine 180 degrees 30 m; corporate deployable sentry; Predator Energy Flechette expansion"
+    },
+    "PH_STRATEGYWIKI": {
+      "url": "https://strategywiki.org/wiki/Aliens_versus_Predator_2%3A_Primal_Hunt/New_features",
+      "type": "game guide secondary",
+      "supports": "Primal Hunt dual pistols, sentries, new indigenous enemies and Energy Flechette; edition-scoped"
+    },
+    "PH_AVPGALAXY": {
+      "url": "https://www.avpgalaxy.net/games/avp2/predator-weapons/",
+      "type": "specialist weapons reference with cross-version scope",
+      "supports": "Primal Hunt Predator equipment; ensure retail/primal tagging"
+    },
+    "PH_LONGPLAY": {
+      "url": "https://www.youtube.com/watch?v=BFL4u_7Yd0Q",
+      "type": "uploaded gameplay video",
+      "supports": "Edition-specific video leads; precise attack frames still unwatched"
+    },
+    "AFE2_OFFICIAL": {
+      "url": "https://www.daybreakgames.com/press/afe2/article/afe2-112426-patchnotes",
+      "type": "publisher release notes patch4",
+      "supports": "Five named weapons, changed behaviors and unlock methods; stated patch 24 Nov 2026, release page dated 18 Nov"
+    },
+    "AFE2_STEAM": {
+      "url": "https://store.steampowered.com/news/app/3448650/view/710040868515481046",
+      "type": "publisher-distributed Steam patch post",
+      "supports": "Mirror/corroboration of same release note, NOT independent frame evidence"
+    },
+    "AFE2_GAME_RELEASE": {
+      "url": "https://www.daybreakgames.com/press/afe2/article/dbg-afe2-now-live",
+      "type": "official original launch announcement",
+      "supports": "Game launched 25 Aug 2026; patch weapons belong to 24 Nov 2026 not original launch"
+    }
+  },
+  "records": [
+    {
+      "priorId": "v77-105",
+      "name": "Soldier Heavy Strike",
+      "group": "ACM13_MP",
+      "category": "xeno_skill",
+      "edition": "Aliens: Colonial Marines multiplayer 2013 retail, not cut content/modded game",
+      "parentEntity": "soldier",
+      "parts": [
+        "soldier_body",
+        "head_shell",
+        "arms",
+        "tail",
+        "claw_trail",
+        "impact_arc"
+      ],
+      "sourceIds": [
+        "ACM_SEGA_VIDEO",
+        "ACM_PS_QA",
+        "ACM_SKILL_LIST",
+        "ACM_REVIEW"
+      ],
+      "sourceConfidence": "named_unlock_secondary_and_class_primary",
+      "identityGate": "SEGA confirms class but individual unlock label needs in-game HUD",
+      "animationPhases": [
+        "ready_idle",
+        "prepare_or_telegraph",
+        "active_attack_or_placement",
+        "projectile_or_payload",
+        "impact_or_status_field",
+        "recover_or_reload"
+      ],
+      "gameplayLead": "melee_combo_and_hitzone",
+      "retrofitTarget": "data/franchise/references/gameplay-gap-frames-v77.json",
+      "id": "v83-combat-001",
+      "productionStatus": "RESEARCH_ONLY_MISSING",
+      "sourceCaptureFramesApproved": [],
+      "spriteAssetPaths": [],
+      "rightsCleared": false,
+      "gameplayIntegrated": false,
+      "visualTurnaroundCertified": false,
+      "verifiedVideoFrameCount": 0
+    },
+    {
+      "priorId": "v77-106",
+      "name": "Soldier Bludgeon",
+      "group": "ACM13_MP",
+      "category": "xeno_skill",
+      "edition": "Aliens: Colonial Marines multiplayer 2013 retail, not cut content/modded game",
+      "parentEntity": "soldier",
+      "parts": [
+        "soldier_body",
+        "head_shell",
+        "arms",
+        "tail",
+        "claw_trail",
+        "impact_arc"
+      ],
+      "sourceIds": [
+        "ACM_SEGA_VIDEO",
+        "ACM_PS_QA",
+        "ACM_SKILL_LIST",
+        "ACM_REVIEW"
+      ],
+      "sourceConfidence": "named_unlock_secondary_and_class_primary",
+      "identityGate": "SEGA confirms class but individual unlock label needs in-game HUD",
+      "animationPhases": [
+        "ready_idle",
+        "prepare_or_telegraph",
+        "active_attack_or_placement",
+        "projectile_or_payload",
+        "impact_or_status_field",
+        "recover_or_reload"
+      ],
+      "gameplayLead": "melee_combo_and_hitzone",
+      "retrofitTarget": "data/franchise/references/gameplay-gap-frames-v77.json",
+      "id": "v83-combat-002",
+      "productionStatus": "RESEARCH_ONLY_MISSING",
+      "sourceCaptureFramesApproved": [],
+      "spriteAssetPaths": [],
+      "rightsCleared": false,
+      "gameplayIntegrated": false,
+      "visualTurnaroundCertified": false,
+      "verifiedVideoFrameCount": 0
+    },
+    {
+      "priorId": "v77-107",
+      "name": "Soldier Flurry",
+      "group": "ACM13_MP",
+      "category": "xeno_skill",
+      "edition": "Aliens: Colonial Marines multiplayer 2013 retail, not cut content/modded game",
+      "parentEntity": "soldier",
+      "parts": [
+        "soldier_body",
+        "head_shell",
+        "arms",
+        "tail",
+        "claw_trail",
+        "impact_arc"
+      ],
+      "sourceIds": [
+        "ACM_SEGA_VIDEO",
+        "ACM_PS_QA",
+        "ACM_SKILL_LIST",
+        "ACM_REVIEW"
+      ],
+      "sourceConfidence": "named_unlock_secondary_and_class_primary",
+      "identityGate": "SEGA confirms class but individual unlock label needs in-game HUD",
+      "animationPhases": [
+        "ready_idle",
+        "prepare_or_telegraph",
+        "active_attack_or_placement",
+        "projectile_or_payload",
+        "impact_or_status_field",
+        "recover_or_reload"
+      ],
+      "gameplayLead": "melee_combo_and_hitzone",
+      "retrofitTarget": "data/franchise/references/gameplay-gap-frames-v77.json",
+      "id": "v83-combat-003",
+      "productionStatus": "RESEARCH_ONLY_MISSING",
+      "sourceCaptureFramesApproved": [],
+      "spriteAssetPaths": [],
+      "rightsCleared": false,
+      "gameplayIntegrated": false,
+      "visualTurnaroundCertified": false,
+      "verifiedVideoFrameCount": 0
+    },
+    {
+      "priorId": "v77-108",
+      "name": "Soldier Whirlwind",
+      "group": "ACM13_MP",
+      "category": "xeno_skill",
+      "edition": "Aliens: Colonial Marines multiplayer 2013 retail, not cut content/modded game",
+      "parentEntity": "soldier",
+      "parts": [
+        "soldier_body",
+        "head_shell",
+        "arms",
+        "tail",
+        "claw_trail",
+        "impact_arc"
+      ],
+      "sourceIds": [
+        "ACM_SEGA_VIDEO",
+        "ACM_PS_QA",
+        "ACM_SKILL_LIST",
+        "ACM_REVIEW"
+      ],
+      "sourceConfidence": "named_unlock_secondary_and_class_primary",
+      "identityGate": "SEGA confirms class but individual unlock label needs in-game HUD",
+      "animationPhases": [
+        "ready_idle",
+        "prepare_or_telegraph",
+        "active_attack_or_placement",
+        "projectile_or_payload",
+        "impact_or_status_field",
+        "recover_or_reload"
+      ],
+      "gameplayLead": "melee_combo_and_hitzone",
+      "retrofitTarget": "data/franchise/references/gameplay-gap-frames-v77.json",
+      "id": "v83-combat-004",
+      "productionStatus": "RESEARCH_ONLY_MISSING",
+      "sourceCaptureFramesApproved": [],
+      "spriteAssetPaths": [],
+      "rightsCleared": false,
+      "gameplayIntegrated": false,
+      "visualTurnaroundCertified": false,
+      "verifiedVideoFrameCount": 0
+    },
+    {
+      "priorId": "v77-109",
+      "name": "Lurker Speed Pounce",
+      "group": "ACM13_MP",
+      "category": "xeno_skill",
+      "edition": "Aliens: Colonial Marines multiplayer 2013 retail, not cut content/modded game",
+      "parentEntity": "lurker",
+      "parts": [
+        "lurker_body",
+        "head_shell",
+        "pounce_arc",
+        "impact_mark",
+        "claw_combo",
+        "recovery_pose"
+      ],
+      "sourceIds": [
+        "ACM_SEGA_VIDEO",
+        "ACM_PS_QA",
+        "ACM_SKILL_LIST",
+        "ACM_REVIEW"
+      ],
+      "sourceConfidence": "named_unlock_secondary_and_class_primary",
+      "identityGate": "SEGA confirms class but exact unlock label needs retail HUD",
+      "animationPhases": [
+        "ready_idle",
+        "prepare_or_telegraph",
+        "active_attack_or_placement",
+        "projectile_or_payload",
+        "impact_or_status_field",
+        "recover_or_reload"
+      ],
+      "gameplayLead": "pounce_velocity_and_recovery",
+      "retrofitTarget": "data/franchise/references/gameplay-gap-frames-v77.json",
+      "id": "v83-combat-005",
+      "productionStatus": "RESEARCH_ONLY_MISSING",
+      "sourceCaptureFramesApproved": [],
+      "spriteAssetPaths": [],
+      "rightsCleared": false,
+      "gameplayIntegrated": false,
+      "visualTurnaroundCertified": false,
+      "verifiedVideoFrameCount": 0
+    },
+    {
+      "priorId": "v77-110",
+      "name": "Lurker Shockwave Pounce",
+      "group": "ACM13_MP",
+      "category": "xeno_skill",
+      "edition": "Aliens: Colonial Marines multiplayer 2013 retail, not cut content/modded game",
+      "parentEntity": "lurker",
+      "parts": [
+        "lurker_body",
+        "head_shell",
+        "pounce_arc",
+        "impact_mark",
+        "claw_combo",
+        "recovery_pose"
+      ],
+      "sourceIds": [
+        "ACM_SEGA_VIDEO",
+        "ACM_PS_QA",
+        "ACM_SKILL_LIST",
+        "ACM_REVIEW"
+      ],
+      "sourceConfidence": "named_unlock_secondary_and_class_primary",
+      "identityGate": "SEGA confirms class but exact unlock label needs retail HUD",
+      "animationPhases": [
+        "ready_idle",
+        "prepare_or_telegraph",
+        "active_attack_or_placement",
+        "projectile_or_payload",
+        "impact_or_status_field",
+        "recover_or_reload"
+      ],
+      "gameplayLead": "pounce_velocity_and_recovery",
+      "retrofitTarget": "data/franchise/references/gameplay-gap-frames-v77.json",
+      "id": "v83-combat-006",
+      "productionStatus": "RESEARCH_ONLY_MISSING",
+      "sourceCaptureFramesApproved": [],
+      "spriteAssetPaths": [],
+      "rightsCleared": false,
+      "gameplayIntegrated": false,
+      "visualTurnaroundCertified": false,
+      "verifiedVideoFrameCount": 0
+    },
+    {
+      "priorId": "v77-111",
+      "name": "Lurker Lunging Strike",
+      "group": "ACM13_MP",
+      "category": "xeno_skill",
+      "edition": "Aliens: Colonial Marines multiplayer 2013 retail, not cut content/modded game",
+      "parentEntity": "lurker",
+      "parts": [
+        "lurker_body",
+        "head_shell",
+        "pounce_arc",
+        "impact_mark",
+        "claw_combo",
+        "recovery_pose"
+      ],
+      "sourceIds": [
+        "ACM_SEGA_VIDEO",
+        "ACM_PS_QA",
+        "ACM_SKILL_LIST",
+        "ACM_REVIEW"
+      ],
+      "sourceConfidence": "named_unlock_secondary_and_class_primary",
+      "identityGate": "SEGA confirms class but exact unlock label needs retail HUD",
+      "animationPhases": [
+        "ready_idle",
+        "prepare_or_telegraph",
+        "active_attack_or_placement",
+        "projectile_or_payload",
+        "impact_or_status_field",
+        "recover_or_reload"
+      ],
+      "gameplayLead": "pounce_velocity_and_recovery",
+      "retrofitTarget": "data/franchise/references/gameplay-gap-frames-v77.json",
+      "id": "v83-combat-007",
+      "productionStatus": "RESEARCH_ONLY_MISSING",
+      "sourceCaptureFramesApproved": [],
+      "spriteAssetPaths": [],
+      "rightsCleared": false,
+      "gameplayIntegrated": false,
+      "visualTurnaroundCertified": false,
+      "verifiedVideoFrameCount": 0
+    },
+    {
+      "priorId": "v77-112",
+      "name": "Lurker Claw Flurry after Pounce",
+      "group": "ACM13_MP",
+      "category": "xeno_skill",
+      "edition": "Aliens: Colonial Marines multiplayer 2013 retail, not cut content/modded game",
+      "parentEntity": "lurker",
+      "parts": [
+        "lurker_body",
+        "head_shell",
+        "pounce_arc",
+        "impact_mark",
+        "claw_combo",
+        "recovery_pose"
+      ],
+      "sourceIds": [
+        "ACM_SEGA_VIDEO",
+        "ACM_PS_QA",
+        "ACM_SKILL_LIST",
+        "ACM_REVIEW"
+      ],
+      "sourceConfidence": "named_unlock_secondary_and_class_primary",
+      "identityGate": "SEGA confirms class but exact unlock label needs retail HUD",
+      "animationPhases": [
+        "ready_idle",
+        "prepare_or_telegraph",
+        "active_attack_or_placement",
+        "projectile_or_payload",
+        "impact_or_status_field",
+        "recover_or_reload"
+      ],
+      "gameplayLead": "pounce_velocity_and_recovery",
+      "retrofitTarget": "data/franchise/references/gameplay-gap-frames-v77.json",
+      "id": "v83-combat-008",
+      "productionStatus": "RESEARCH_ONLY_MISSING",
+      "sourceCaptureFramesApproved": [],
+      "spriteAssetPaths": [],
+      "rightsCleared": false,
+      "gameplayIntegrated": false,
+      "visualTurnaroundCertified": false,
+      "verifiedVideoFrameCount": 0
+    },
+    {
+      "priorId": "v77-113",
+      "name": "Spitter fully charged Acid Spit",
+      "group": "ACM13_MP",
+      "category": "xeno_skill",
+      "edition": "Aliens: Colonial Marines multiplayer 2013 retail, not cut content/modded game",
+      "parentEntity": "spitter",
+      "parts": [
+        "spitter_body",
+        "mouth",
+        "acid_orb",
+        "acid_trail",
+        "acid_hit_fx",
+        "puddle"
+      ],
+      "sourceIds": [
+        "ACM_SEGA_VIDEO",
+        "ACM_PS_QA",
+        "ACM_SKILL_LIST",
+        "ACM_REVIEW"
+      ],
+      "sourceConfidence": "named_unlock_secondary_and_class_primary",
+      "identityGate": "Source confirms class, upgrade effects must be inspected in retail footage",
+      "animationPhases": [
+        "ready_idle",
+        "prepare_or_telegraph",
+        "active_attack_or_placement",
+        "projectile_or_payload",
+        "impact_or_status_field",
+        "recover_or_reload"
+      ],
+      "gameplayLead": "charged_acid_or_trap",
+      "retrofitTarget": "data/franchise/references/gameplay-gap-frames-v77.json",
+      "id": "v83-combat-009",
+      "productionStatus": "RESEARCH_ONLY_MISSING",
+      "sourceCaptureFramesApproved": [],
+      "spriteAssetPaths": [],
+      "rightsCleared": false,
+      "gameplayIntegrated": false,
+      "visualTurnaroundCertified": false,
+      "verifiedVideoFrameCount": 0
+    },
+    {
+      "priorId": "v77-114",
+      "name": "Spitter Acid Rebound",
+      "group": "ACM13_MP",
+      "category": "xeno_skill",
+      "edition": "Aliens: Colonial Marines multiplayer 2013 retail, not cut content/modded game",
+      "parentEntity": "spitter",
+      "parts": [
+        "spitter_body",
+        "mouth",
+        "acid_orb",
+        "acid_trail",
+        "acid_hit_fx",
+        "puddle"
+      ],
+      "sourceIds": [
+        "ACM_SEGA_VIDEO",
+        "ACM_PS_QA",
+        "ACM_SKILL_LIST",
+        "ACM_REVIEW"
+      ],
+      "sourceConfidence": "named_unlock_secondary_and_class_primary",
+      "identityGate": "Source confirms class, upgrade effects must be inspected in retail footage",
+      "animationPhases": [
+        "ready_idle",
+        "prepare_or_telegraph",
+        "active_attack_or_placement",
+        "projectile_or_payload",
+        "impact_or_status_field",
+        "recover_or_reload"
+      ],
+      "gameplayLead": "charged_acid_or_trap",
+      "retrofitTarget": "data/franchise/references/gameplay-gap-frames-v77.json",
+      "id": "v83-combat-010",
+      "productionStatus": "RESEARCH_ONLY_MISSING",
+      "sourceCaptureFramesApproved": [],
+      "spriteAssetPaths": [],
+      "rightsCleared": false,
+      "gameplayIntegrated": false,
+      "visualTurnaroundCertified": false,
+      "verifiedVideoFrameCount": 0
+    },
+    {
+      "priorId": "v77-115",
+      "name": "Spitter Acid Trap",
+      "group": "ACM13_MP",
+      "category": "xeno_skill",
+      "edition": "Aliens: Colonial Marines multiplayer 2013 retail, not cut content/modded game",
+      "parentEntity": "spitter",
+      "parts": [
+        "spitter_body",
+        "mouth",
+        "acid_orb",
+        "acid_trail",
+        "acid_hit_fx",
+        "puddle"
+      ],
+      "sourceIds": [
+        "ACM_SEGA_VIDEO",
+        "ACM_PS_QA",
+        "ACM_SKILL_LIST",
+        "ACM_REVIEW"
+      ],
+      "sourceConfidence": "named_unlock_secondary_and_class_primary",
+      "identityGate": "Source confirms class, upgrade effects must be inspected in retail footage",
+      "animationPhases": [
+        "ready_idle",
+        "prepare_or_telegraph",
+        "active_attack_or_placement",
+        "projectile_or_payload",
+        "impact_or_status_field",
+        "recover_or_reload"
+      ],
+      "gameplayLead": "charged_acid_or_trap",
+      "retrofitTarget": "data/franchise/references/gameplay-gap-frames-v77.json",
+      "id": "v83-combat-011",
+      "productionStatus": "RESEARCH_ONLY_MISSING",
+      "sourceCaptureFramesApproved": [],
+      "spriteAssetPaths": [],
+      "rightsCleared": false,
+      "gameplayIntegrated": false,
+      "visualTurnaroundCertified": false,
+      "verifiedVideoFrameCount": 0
+    },
+    {
+      "priorId": "v77-116",
+      "name": "Spitter Acid Strike",
+      "group": "ACM13_MP",
+      "category": "xeno_skill",
+      "edition": "Aliens: Colonial Marines multiplayer 2013 retail, not cut content/modded game",
+      "parentEntity": "spitter",
+      "parts": [
+        "spitter_body",
+        "mouth",
+        "acid_orb",
+        "acid_trail",
+        "acid_hit_fx",
+        "puddle"
+      ],
+      "sourceIds": [
+        "ACM_SEGA_VIDEO",
+        "ACM_PS_QA",
+        "ACM_SKILL_LIST",
+        "ACM_REVIEW"
+      ],
+      "sourceConfidence": "named_unlock_secondary_and_class_primary",
+      "identityGate": "Source confirms class, upgrade effects must be inspected in retail footage",
+      "animationPhases": [
+        "ready_idle",
+        "prepare_or_telegraph",
+        "active_attack_or_placement",
+        "projectile_or_payload",
+        "impact_or_status_field",
+        "recover_or_reload"
+      ],
+      "gameplayLead": "charged_acid_or_trap",
+      "retrofitTarget": "data/franchise/references/gameplay-gap-frames-v77.json",
+      "id": "v83-combat-012",
+      "productionStatus": "RESEARCH_ONLY_MISSING",
+      "sourceCaptureFramesApproved": [],
+      "spriteAssetPaths": [],
+      "rightsCleared": false,
+      "gameplayIntegrated": false,
+      "visualTurnaroundCertified": false,
+      "verifiedVideoFrameCount": 0
+    },
+    {
+      "priorId": "v77-117",
+      "name": "Spitter Rupture Mutation",
+      "group": "ACM13_MP",
+      "category": "xeno_skill",
+      "edition": "Aliens: Colonial Marines multiplayer 2013 retail, not cut content/modded game",
+      "parentEntity": "spitter",
+      "parts": [
+        "spitter_body",
+        "mouth",
+        "acid_orb",
+        "acid_trail",
+        "acid_hit_fx",
+        "puddle"
+      ],
+      "sourceIds": [
+        "ACM_SEGA_VIDEO",
+        "ACM_PS_QA",
+        "ACM_SKILL_LIST",
+        "ACM_REVIEW"
+      ],
+      "sourceConfidence": "named_unlock_secondary_and_class_primary",
+      "identityGate": "Source confirms class, upgrade effects must be inspected in retail footage",
+      "animationPhases": [
+        "ready_idle",
+        "prepare_or_telegraph",
+        "active_attack_or_placement",
+        "projectile_or_payload",
+        "impact_or_status_field",
+        "recover_or_reload"
+      ],
+      "gameplayLead": "charged_acid_or_trap",
+      "retrofitTarget": "data/franchise/references/gameplay-gap-frames-v77.json",
+      "id": "v83-combat-013",
+      "productionStatus": "RESEARCH_ONLY_MISSING",
+      "sourceCaptureFramesApproved": [],
+      "spriteAssetPaths": [],
+      "rightsCleared": false,
+      "gameplayIntegrated": false,
+      "visualTurnaroundCertified": false,
+      "verifiedVideoFrameCount": 0
+    },
+    {
+      "priorId": "v77-118",
+      "name": "Boiler explosive MP pickup",
+      "group": "ACM13_MP",
+      "category": "map_pickup_form",
+      "edition": "Aliens: Colonial Marines multiplayer 2013 retail, not cut content/modded game",
+      "parentEntity": "special",
+      "parts": [
+        "special_body",
+        "spawn_pickup",
+        "ability_charge",
+        "impact_fx",
+        "death_fx",
+        "collision_proxy"
+      ],
+      "sourceIds": [
+        "ACM_SEGA_VIDEO",
+        "ACM_PS_QA",
+        "ACM_SKILL_LIST",
+        "ACM_REVIEW"
+      ],
+      "sourceConfidence": "named_unlock_secondary_and_class_primary",
+      "identityGate": "Level-specific MP pickup is not regular loadout class",
+      "animationPhases": [
+        "ready_idle",
+        "prepare_or_telegraph",
+        "active_attack_or_placement",
+        "projectile_or_payload",
+        "impact_or_status_field",
+        "recover_or_reload"
+      ],
+      "gameplayLead": "verify_mechanic_v77",
+      "retrofitTarget": "data/franchise/references/gameplay-gap-frames-v77.json",
+      "id": "v83-combat-014",
+      "productionStatus": "RESEARCH_ONLY_MISSING",
+      "sourceCaptureFramesApproved": [],
+      "spriteAssetPaths": [],
+      "rightsCleared": false,
+      "gameplayIntegrated": false,
+      "visualTurnaroundCertified": false,
+      "verifiedVideoFrameCount": 0
+    },
+    {
+      "priorId": "v77-119",
+      "name": "Crusher armored charge MP pickup",
+      "group": "ACM13_MP",
+      "category": "map_pickup_form",
+      "edition": "Aliens: Colonial Marines multiplayer 2013 retail, not cut content/modded game",
+      "parentEntity": "special",
+      "parts": [
+        "special_body",
+        "spawn_pickup",
+        "ability_charge",
+        "impact_fx",
+        "death_fx",
+        "collision_proxy"
+      ],
+      "sourceIds": [
+        "ACM_SEGA_VIDEO",
+        "ACM_PS_QA",
+        "ACM_SKILL_LIST",
+        "ACM_REVIEW"
+      ],
+      "sourceConfidence": "named_unlock_secondary_and_class_primary",
+      "identityGate": "Level-specific MP pickup is not regular loadout class",
+      "animationPhases": [
+        "ready_idle",
+        "prepare_or_telegraph",
+        "active_attack_or_placement",
+        "projectile_or_payload",
+        "impact_or_status_field",
+        "recover_or_reload"
+      ],
+      "gameplayLead": "verify_mechanic_v77",
+      "retrofitTarget": "data/franchise/references/gameplay-gap-frames-v77.json",
+      "id": "v83-combat-015",
+      "productionStatus": "RESEARCH_ONLY_MISSING",
+      "sourceCaptureFramesApproved": [],
+      "spriteAssetPaths": [],
+      "rightsCleared": false,
+      "gameplayIntegrated": false,
+      "visualTurnaroundCertified": false,
+      "verifiedVideoFrameCount": 0
+    },
+    {
+      "priorId": "v77-120",
+      "name": "Xeno smoke-screen concealment",
+      "group": "ACM13_MP",
+      "category": "movement_or_stealth",
+      "edition": "Aliens: Colonial Marines multiplayer 2013 retail, not cut content/modded game",
+      "parentEntity": "shared",
+      "parts": [
+        "xeno_body",
+        "ceiling_pose",
+        "wall_pose",
+        "transition_limb",
+        "dust_fx",
+        "shadow_or_smoke"
+      ],
+      "sourceIds": [
+        "ACM_SEGA_VIDEO",
+        "ACM_PS_QA",
+        "ACM_SKILL_LIST",
+        "ACM_REVIEW"
+      ],
+      "sourceConfidence": "official_mechanic_general",
+      "identityGate": "Do not multiply one traversal technique into biological castes",
+      "animationPhases": [
+        "ready_idle",
+        "prepare_or_telegraph",
+        "active_attack_or_placement",
+        "projectile_or_payload",
+        "impact_or_status_field",
+        "recover_or_reload"
+      ],
+      "gameplayLead": "verify_mechanic_v77",
+      "retrofitTarget": "data/franchise/references/gameplay-gap-frames-v77.json",
+      "id": "v83-combat-016",
+      "productionStatus": "RESEARCH_ONLY_MISSING",
+      "sourceCaptureFramesApproved": [],
+      "spriteAssetPaths": [],
+      "rightsCleared": false,
+      "gameplayIntegrated": false,
+      "visualTurnaroundCertified": false,
+      "verifiedVideoFrameCount": 0
+    },
+    {
+      "priorId": "v77-121",
+      "name": "Xeno multi-surface locomotion",
+      "group": "ACM13_MP",
+      "category": "movement_or_stealth",
+      "edition": "Aliens: Colonial Marines multiplayer 2013 retail, not cut content/modded game",
+      "parentEntity": "shared",
+      "parts": [
+        "xeno_body",
+        "ceiling_pose",
+        "wall_pose",
+        "transition_limb",
+        "dust_fx",
+        "shadow_or_smoke"
+      ],
+      "sourceIds": [
+        "ACM_SEGA_VIDEO",
+        "ACM_PS_QA",
+        "ACM_SKILL_LIST",
+        "ACM_REVIEW"
+      ],
+      "sourceConfidence": "official_mechanic_general",
+      "identityGate": "Do not multiply one traversal technique into biological castes",
+      "animationPhases": [
+        "ready_idle",
+        "prepare_or_telegraph",
+        "active_attack_or_placement",
+        "projectile_or_payload",
+        "impact_or_status_field",
+        "recover_or_reload"
+      ],
+      "gameplayLead": "verify_mechanic_v77",
+      "retrofitTarget": "data/franchise/references/gameplay-gap-frames-v77.json",
+      "id": "v83-combat-017",
+      "productionStatus": "RESEARCH_ONLY_MISSING",
+      "sourceCaptureFramesApproved": [],
+      "spriteAssetPaths": [],
+      "rightsCleared": false,
+      "gameplayIntegrated": false,
+      "visualTurnaroundCertified": false,
+      "verifiedVideoFrameCount": 0
+    },
+    {
+      "priorId": "v77-122",
+      "name": "Marine Claymore tactical mine",
+      "group": "ACM13_MP",
+      "category": "marine_mp_weapon",
+      "edition": "Aliens: Colonial Marines multiplayer 2013 retail, not cut content/modded game",
+      "parentEntity": "marine",
+      "parts": [
+        "weapon_or_device",
+        "hand_pose",
+        "trigger_fx",
+        "placed_object",
+        "blast_or_alt_shot",
+        "smoke_trail"
+      ],
+      "sourceIds": [
+        "ACM_SEGA_VIDEO",
+        "ACM_PS_QA",
+        "ACM_SKILL_LIST",
+        "ACM_REVIEW"
+      ],
+      "sourceConfidence": "named_unlock_secondary_and_class_primary",
+      "identityGate": "Weapon mod can be attachment/firemode, not an independent new firearm",
+      "animationPhases": [
+        "ready_idle",
+        "prepare_or_telegraph",
+        "active_attack_or_placement",
+        "projectile_or_payload",
+        "impact_or_status_field",
+        "recover_or_reload"
+      ],
+      "gameplayLead": "verify_mechanic_v77",
+      "retrofitTarget": "data/franchise/references/gameplay-gap-frames-v77.json",
+      "id": "v83-combat-018",
+      "productionStatus": "RESEARCH_ONLY_MISSING",
+      "sourceCaptureFramesApproved": [],
+      "spriteAssetPaths": [],
+      "rightsCleared": false,
+      "gameplayIntegrated": false,
+      "visualTurnaroundCertified": false,
+      "verifiedVideoFrameCount": 0
+    },
+    {
+      "priorId": "v77-123",
+      "name": "Marine alternate fire weapon mods",
+      "group": "ACM13_MP",
+      "category": "marine_mp_weapon",
+      "edition": "Aliens: Colonial Marines multiplayer 2013 retail, not cut content/modded game",
+      "parentEntity": "marine",
+      "parts": [
+        "weapon_or_device",
+        "hand_pose",
+        "trigger_fx",
+        "placed_object",
+        "blast_or_alt_shot",
+        "smoke_trail"
+      ],
+      "sourceIds": [
+        "ACM_SEGA_VIDEO",
+        "ACM_PS_QA",
+        "ACM_SKILL_LIST",
+        "ACM_REVIEW"
+      ],
+      "sourceConfidence": "named_unlock_secondary_and_class_primary",
+      "identityGate": "Weapon mod can be attachment/firemode, not an independent new firearm",
+      "animationPhases": [
+        "ready_idle",
+        "prepare_or_telegraph",
+        "active_attack_or_placement",
+        "projectile_or_payload",
+        "impact_or_status_field",
+        "recover_or_reload"
+      ],
+      "gameplayLead": "verify_mechanic_v77",
+      "retrofitTarget": "data/franchise/references/gameplay-gap-frames-v77.json",
+      "id": "v83-combat-019",
+      "productionStatus": "RESEARCH_ONLY_MISSING",
+      "sourceCaptureFramesApproved": [],
+      "spriteAssetPaths": [],
+      "rightsCleared": false,
+      "gameplayIntegrated": false,
+      "visualTurnaroundCertified": false,
+      "verifiedVideoFrameCount": 0
+    },
+    {
+      "priorId": "v83-iso-medkit",
+      "name": "Medikit",
+      "group": "ISO14_CRAFT",
+      "category": "craftable_gadget",
+      "edition": "Alien: Isolation 2014 Sevastopol retail; blueprints v1/v2/v3 are upgrades, not new castes/guns",
+      "parentEntity": "non_damaging_health",
+      "parts": [
+        "inventory_icon",
+        "crafting_recipe_ui",
+        "medikit_case",
+        "throw_hand",
+        "deployed_or_flying_body",
+        "healing_fx",
+        "expiry_or_destruction_fx"
+      ],
+      "sourceIds": [
+        "ISOLATION_ITEMS",
+        "ISOLATION_BLUEPRINTS",
+        "ISOLATION_TROPHY",
+        "ISOLATION_DEMO"
+      ],
+      "sourceConfidence": "retail_item_multi_secondary_no_frame_qa",
+      "identityGate": "Medikit is a restorative item not damage weapon",
+      "animationPhases": [
+        "blueprint_pickup",
+        "crafting",
+        "equip",
+        "throw_or_use",
+        "activation",
+        "dissipation"
+      ],
+      "gameplayLead": "non_damaging_health",
+      "retrofitTarget": "data/franchise/references/underreferenced-castes-arms-v76.json",
+      "id": "v83-combat-020",
+      "productionStatus": "RESEARCH_ONLY_MISSING",
+      "sourceCaptureFramesApproved": [],
+      "spriteAssetPaths": [],
+      "rightsCleared": false,
+      "gameplayIntegrated": false,
+      "visualTurnaroundCertified": false,
+      "verifiedVideoFrameCount": 0
+    },
+    {
+      "priorId": "v76-049",
+      "name": "Smoke Bomb",
+      "group": "ISO14_CRAFT",
+      "category": "craftable_gadget",
+      "edition": "Alien: Isolation 2014 Sevastopol retail; blueprints v1/v2/v3 are upgrades, not new castes/guns",
+      "parentEntity": "visual_occlusion",
+      "parts": [
+        "inventory_icon",
+        "crafting_recipe_ui",
+        "smoke_canister",
+        "throw_hand",
+        "deployed_or_flying_body",
+        "smoke_cloud",
+        "expiry_or_destruction_fx"
+      ],
+      "sourceIds": [
+        "ISOLATION_ITEMS",
+        "ISOLATION_BLUEPRINTS",
+        "ISOLATION_TROPHY",
+        "ISOLATION_DEMO"
+      ],
+      "sourceConfidence": "retail_item_multi_secondary_no_frame_qa",
+      "identityGate": "Inspect thrown/placed/crafted states before 1:1 approval",
+      "animationPhases": [
+        "blueprint_pickup",
+        "crafting",
+        "equip",
+        "throw_or_use",
+        "activation",
+        "dissipation"
+      ],
+      "gameplayLead": "visual_occlusion",
+      "retrofitTarget": "data/franchise/references/underreferenced-castes-arms-v76.json",
+      "id": "v83-combat-021",
+      "productionStatus": "RESEARCH_ONLY_MISSING",
+      "sourceCaptureFramesApproved": [],
+      "spriteAssetPaths": [],
+      "rightsCleared": false,
+      "gameplayIntegrated": false,
+      "visualTurnaroundCertified": false,
+      "verifiedVideoFrameCount": 0
+    },
+    {
+      "priorId": "v76-047",
+      "name": "Flashbang",
+      "group": "ISO14_CRAFT",
+      "category": "craftable_gadget",
+      "edition": "Alien: Isolation 2014 Sevastopol retail; blueprints v1/v2/v3 are upgrades, not new castes/guns",
+      "parentEntity": "temporary_disorientation",
+      "parts": [
+        "inventory_icon",
+        "crafting_recipe_ui",
+        "flash_device",
+        "throw_hand",
+        "deployed_or_flying_body",
+        "flash_bloom",
+        "expiry_or_destruction_fx"
+      ],
+      "sourceIds": [
+        "ISOLATION_ITEMS",
+        "ISOLATION_BLUEPRINTS",
+        "ISOLATION_TROPHY",
+        "ISOLATION_DEMO"
+      ],
+      "sourceConfidence": "retail_item_multi_secondary_no_frame_qa",
+      "identityGate": "Inspect thrown/placed/crafted states before 1:1 approval",
+      "animationPhases": [
+        "blueprint_pickup",
+        "crafting",
+        "equip",
+        "throw_or_use",
+        "activation",
+        "dissipation"
+      ],
+      "gameplayLead": "temporary_disorientation",
+      "retrofitTarget": "data/franchise/references/underreferenced-castes-arms-v76.json",
+      "id": "v83-combat-022",
+      "productionStatus": "RESEARCH_ONLY_MISSING",
+      "sourceCaptureFramesApproved": [],
+      "spriteAssetPaths": [],
+      "rightsCleared": false,
+      "gameplayIntegrated": false,
+      "visualTurnaroundCertified": false,
+      "verifiedVideoFrameCount": 0
+    },
+    {
+      "priorId": "v76-048",
+      "name": "Noisemaker",
+      "group": "ISO14_CRAFT",
+      "category": "craftable_gadget",
+      "edition": "Alien: Isolation 2014 Sevastopol retail; blueprints v1/v2/v3 are upgrades, not new castes/guns",
+      "parentEntity": "auditory_distraction",
+      "parts": [
+        "inventory_icon",
+        "crafting_recipe_ui",
+        "noise_emitter",
+        "throw_hand",
+        "deployed_or_flying_body",
+        "sound_ring",
+        "expiry_or_destruction_fx"
+      ],
+      "sourceIds": [
+        "ISOLATION_ITEMS",
+        "ISOLATION_BLUEPRINTS",
+        "ISOLATION_TROPHY",
+        "ISOLATION_DEMO"
+      ],
+      "sourceConfidence": "retail_item_multi_secondary_no_frame_qa",
+      "identityGate": "Distraction not damaging assault weapon",
+      "animationPhases": [
+        "blueprint_pickup",
+        "crafting",
+        "equip",
+        "throw_or_use",
+        "activation",
+        "dissipation"
+      ],
+      "gameplayLead": "auditory_distraction",
+      "retrofitTarget": "data/franchise/references/underreferenced-castes-arms-v76.json",
+      "id": "v83-combat-023",
+      "productionStatus": "RESEARCH_ONLY_MISSING",
+      "sourceCaptureFramesApproved": [],
+      "spriteAssetPaths": [],
+      "rightsCleared": false,
+      "gameplayIntegrated": false,
+      "visualTurnaroundCertified": false,
+      "verifiedVideoFrameCount": 0
+    },
+    {
+      "priorId": "v76-046",
+      "name": "EMP Mine",
+      "group": "ISO14_CRAFT",
+      "category": "craftable_gadget",
+      "edition": "Alien: Isolation 2014 Sevastopol retail; blueprints v1/v2/v3 are upgrades, not new castes/guns",
+      "parentEntity": "synthetic_disabler",
+      "parts": [
+        "inventory_icon",
+        "crafting_recipe_ui",
+        "emp_charge",
+        "throw_hand",
+        "deployed_or_flying_body",
+        "emp_ring",
+        "expiry_or_destruction_fx"
+      ],
+      "sourceIds": [
+        "ISOLATION_ITEMS",
+        "ISOLATION_BLUEPRINTS",
+        "ISOLATION_TROPHY",
+        "ISOLATION_DEMO"
+      ],
+      "sourceConfidence": "retail_item_multi_secondary_no_frame_qa",
+      "identityGate": "Inspect thrown/placed/crafted states before 1:1 approval",
+      "animationPhases": [
+        "blueprint_pickup",
+        "crafting",
+        "equip",
+        "throw_or_use",
+        "activation",
+        "dissipation"
+      ],
+      "gameplayLead": "synthetic_disabler",
+      "retrofitTarget": "data/franchise/references/underreferenced-castes-arms-v76.json",
+      "id": "v83-combat-024",
+      "productionStatus": "RESEARCH_ONLY_MISSING",
+      "sourceCaptureFramesApproved": [],
+      "spriteAssetPaths": [],
+      "rightsCleared": false,
+      "gameplayIntegrated": false,
+      "visualTurnaroundCertified": false,
+      "verifiedVideoFrameCount": 0
+    },
+    {
+      "priorId": "v76-044",
+      "name": "Pipe Bomb",
+      "group": "ISO14_CRAFT",
+      "category": "craftable_gadget",
+      "edition": "Alien: Isolation 2014 Sevastopol retail; blueprints v1/v2/v3 are upgrades, not new castes/guns",
+      "parentEntity": "explosive",
+      "parts": [
+        "inventory_icon",
+        "crafting_recipe_ui",
+        "pipe_bomb_body",
+        "throw_hand",
+        "deployed_or_flying_body",
+        "shrapnel_fx",
+        "expiry_or_destruction_fx"
+      ],
+      "sourceIds": [
+        "ISOLATION_ITEMS",
+        "ISOLATION_BLUEPRINTS",
+        "ISOLATION_TROPHY",
+        "ISOLATION_DEMO"
+      ],
+      "sourceConfidence": "retail_item_multi_secondary_no_frame_qa",
+      "identityGate": "Inspect thrown/placed/crafted states before 1:1 approval",
+      "animationPhases": [
+        "blueprint_pickup",
+        "crafting",
+        "equip",
+        "throw_or_use",
+        "activation",
+        "dissipation"
+      ],
+      "gameplayLead": "explosive",
+      "retrofitTarget": "data/franchise/references/underreferenced-castes-arms-v76.json",
+      "id": "v83-combat-025",
+      "productionStatus": "RESEARCH_ONLY_MISSING",
+      "sourceCaptureFramesApproved": [],
+      "spriteAssetPaths": [],
+      "rightsCleared": false,
+      "gameplayIntegrated": false,
+      "visualTurnaroundCertified": false,
+      "verifiedVideoFrameCount": 0
+    },
+    {
+      "priorId": "v76-045",
+      "name": "Molotov",
+      "group": "ISO14_CRAFT",
+      "category": "craftable_gadget",
+      "edition": "Alien: Isolation 2014 Sevastopol retail; blueprints v1/v2/v3 are upgrades, not new castes/guns",
+      "parentEntity": "fire_deterrence",
+      "parts": [
+        "inventory_icon",
+        "crafting_recipe_ui",
+        "bottle_body",
+        "throw_hand",
+        "deployed_or_flying_body",
+        "fire_puddle",
+        "expiry_or_destruction_fx"
+      ],
+      "sourceIds": [
+        "ISOLATION_ITEMS",
+        "ISOLATION_BLUEPRINTS",
+        "ISOLATION_TROPHY",
+        "ISOLATION_DEMO"
+      ],
+      "sourceConfidence": "retail_item_multi_secondary_no_frame_qa",
+      "identityGate": "Inspect thrown/placed/crafted states before 1:1 approval",
+      "animationPhases": [
+        "blueprint_pickup",
+        "crafting",
+        "equip",
+        "throw_or_use",
+        "activation",
+        "dissipation"
+      ],
+      "gameplayLead": "fire_deterrence",
+      "retrofitTarget": "data/franchise/references/underreferenced-castes-arms-v76.json",
+      "id": "v83-combat-026",
+      "productionStatus": "RESEARCH_ONLY_MISSING",
+      "sourceCaptureFramesApproved": [],
+      "spriteAssetPaths": [],
+      "rightsCleared": false,
+      "gameplayIntegrated": false,
+      "visualTurnaroundCertified": false,
+      "verifiedVideoFrameCount": 0
+    },
+    {
+      "priorId": "v77-254",
+      "name": "Predator artifact activation",
+      "group": "PRIMAL02",
+      "category": "story_artifact",
+      "edition": "Aliens versus Predator 2: Primal Hunt expansion 2002, separate from AvP2 base 2001",
+      "parentEntity": "story_artifact",
+      "parts": [
+        "artifact_body",
+        "hand_use_pose",
+        "activation_ring",
+        "light_fx",
+        "mission_ui"
+      ],
+      "sourceIds": [
+        "PH_GAMESPOT",
+        "PH_STRATEGYWIKI",
+        "PH_AVPGALAXY",
+        "PH_LONGPLAY"
+      ],
+      "sourceConfidence": "single_community_name_needs_in_game_frame",
+      "identityGate": "Plot artifact, not firearm",
+      "animationPhases": [
+        "idle",
+        "equip_or_place",
+        "trigger",
+        "active",
+        "impact_or_status",
+        "end"
+      ],
+      "gameplayLead": "story_artifact",
+      "retrofitTarget": "data/franchise/references/gameplay-gap-frames-v77.json",
+      "id": "v83-combat-027",
+      "productionStatus": "RESEARCH_ONLY_MISSING",
+      "sourceCaptureFramesApproved": [],
+      "spriteAssetPaths": [],
+      "rightsCleared": false,
+      "gameplayIntegrated": false,
+      "visualTurnaroundCertified": false,
+      "verifiedVideoFrameCount": 0
+    },
+    {
+      "priorId": "v77-255",
+      "name": "Predator Energy Flechette burst",
+      "group": "PRIMAL02",
+      "category": "predator_expansion_weapon",
+      "edition": "Aliens versus Predator 2: Primal Hunt expansion 2002, separate from AvP2 base 2001",
+      "parentEntity": "predator_expansion_weapon",
+      "parts": [
+        "wrist_weapon",
+        "aim_pose",
+        "flechette_projectile",
+        "trail",
+        "impact_fx"
+      ],
+      "sourceIds": [
+        "PH_GAMESPOT",
+        "PH_STRATEGYWIKI",
+        "PH_AVPGALAXY",
+        "PH_LONGPLAY"
+      ],
+      "sourceConfidence": "contemporary_report_plus_game_guide",
+      "identityGate": "Exact model, projectile and build comparison needed",
+      "animationPhases": [
+        "idle",
+        "equip_or_place",
+        "trigger",
+        "active",
+        "impact_or_status",
+        "end"
+      ],
+      "gameplayLead": "predator_expansion_weapon",
+      "retrofitTarget": "data/franchise/references/gameplay-gap-frames-v77.json",
+      "id": "v83-combat-028",
+      "productionStatus": "RESEARCH_ONLY_MISSING",
+      "sourceCaptureFramesApproved": [],
+      "spriteAssetPaths": [],
+      "rightsCleared": false,
+      "gameplayIntegrated": false,
+      "visualTurnaroundCertified": false,
+      "verifiedVideoFrameCount": 0
+    },
+    {
+      "priorId": "v77-256",
+      "name": "Predator Self Destruct countdown",
+      "group": "PRIMAL02",
+      "category": "multiplayer_ability_not_weapon",
+      "edition": "Aliens versus Predator 2: Primal Hunt expansion 2002, separate from AvP2 base 2001",
+      "parentEntity": "multiplayer_ability_not_weapon",
+      "parts": [
+        "gauntlet",
+        "countdown_ui",
+        "arming_fx",
+        "detonation_fx",
+        "aftermath_decal"
+      ],
+      "sourceIds": [
+        "PH_GAMESPOT",
+        "PH_STRATEGYWIKI",
+        "PH_AVPGALAXY",
+        "PH_LONGPLAY"
+      ],
+      "sourceConfidence": "single_community_name_needs_in_game_frame",
+      "identityGate": "Self Destruct is mode-gated ability, not universal weapon",
+      "animationPhases": [
+        "idle",
+        "equip_or_place",
+        "trigger",
+        "active",
+        "impact_or_status",
+        "end"
+      ],
+      "gameplayLead": "multiplayer_ability_not_weapon",
+      "retrofitTarget": "data/franchise/references/gameplay-gap-frames-v77.json",
+      "id": "v83-combat-029",
+      "productionStatus": "RESEARCH_ONLY_MISSING",
+      "sourceCaptureFramesApproved": [],
+      "spriteAssetPaths": [],
+      "rightsCleared": false,
+      "gameplayIntegrated": false,
+      "visualTurnaroundCertified": false,
+      "verifiedVideoFrameCount": 0
+    },
+    {
+      "priorId": "v77-257",
+      "name": "Corporate Dunya heavy sidearm",
+      "group": "PRIMAL02",
+      "category": "corporate_weapon",
+      "edition": "Aliens versus Predator 2: Primal Hunt expansion 2002, separate from AvP2 base 2001",
+      "parentEntity": "corporate_weapon",
+      "parts": [
+        "pistol_body",
+        "grip",
+        "muzzle_flash",
+        "bullet",
+        "casing"
+      ],
+      "sourceIds": [
+        "PH_GAMESPOT",
+        "PH_STRATEGYWIKI",
+        "PH_AVPGALAXY",
+        "PH_LONGPLAY"
+      ],
+      "sourceConfidence": "single_community_name_needs_in_game_frame",
+      "identityGate": "Exact model, projectile and build comparison needed",
+      "animationPhases": [
+        "idle",
+        "equip_or_place",
+        "trigger",
+        "active",
+        "impact_or_status",
+        "end"
+      ],
+      "gameplayLead": "corporate_weapon",
+      "retrofitTarget": "data/franchise/references/gameplay-gap-frames-v77.json",
+      "id": "v83-combat-030",
+      "productionStatus": "RESEARCH_ONLY_MISSING",
+      "sourceCaptureFramesApproved": [],
+      "spriteAssetPaths": [],
+      "rightsCleared": false,
+      "gameplayIntegrated": false,
+      "visualTurnaroundCertified": false,
+      "verifiedVideoFrameCount": 0
+    },
+    {
+      "priorId": "v77-258",
+      "name": "Corporate sentry deployable",
+      "group": "PRIMAL02",
+      "category": "corporate_deployable",
+      "edition": "Aliens versus Predator 2: Primal Hunt expansion 2002, separate from AvP2 base 2001",
+      "parentEntity": "corporate_deployable",
+      "parts": [
+        "packed_sentry",
+        "turret_body",
+        "rotating_head",
+        "muzzle_flash",
+        "projectile"
+      ],
+      "sourceIds": [
+        "PH_GAMESPOT",
+        "PH_STRATEGYWIKI",
+        "PH_AVPGALAXY",
+        "PH_LONGPLAY"
+      ],
+      "sourceConfidence": "contemporary_report_plus_game_guide",
+      "identityGate": "Exact model, projectile and build comparison needed",
+      "animationPhases": [
+        "idle",
+        "equip_or_place",
+        "trigger",
+        "active",
+        "impact_or_status",
+        "end"
+      ],
+      "gameplayLead": "corporate_deployable",
+      "retrofitTarget": "data/franchise/references/gameplay-gap-frames-v77.json",
+      "id": "v83-combat-031",
+      "productionStatus": "RESEARCH_ONLY_MISSING",
+      "sourceCaptureFramesApproved": [],
+      "spriteAssetPaths": [],
+      "rightsCleared": false,
+      "gameplayIntegrated": false,
+      "visualTurnaroundCertified": false,
+      "verifiedVideoFrameCount": 0
+    },
+    {
+      "priorId": "v77-259",
+      "name": "Corporate turret gun",
+      "group": "PRIMAL02",
+      "category": "corporate_deployable",
+      "edition": "Aliens versus Predator 2: Primal Hunt expansion 2002, separate from AvP2 base 2001",
+      "parentEntity": "corporate_deployable",
+      "parts": [
+        "fixed_turret_base",
+        "gun_barrel",
+        "aim_servo",
+        "muzzle_flash",
+        "projectile"
+      ],
+      "sourceIds": [
+        "PH_GAMESPOT",
+        "PH_STRATEGYWIKI",
+        "PH_AVPGALAXY",
+        "PH_LONGPLAY"
+      ],
+      "sourceConfidence": "contemporary_report_plus_game_guide",
+      "identityGate": "Exact model, projectile and build comparison needed",
+      "animationPhases": [
+        "idle",
+        "equip_or_place",
+        "trigger",
+        "active",
+        "impact_or_status",
+        "end"
+      ],
+      "gameplayLead": "corporate_deployable",
+      "retrofitTarget": "data/franchise/references/gameplay-gap-frames-v77.json",
+      "id": "v83-combat-032",
+      "productionStatus": "RESEARCH_ONLY_MISSING",
+      "sourceCaptureFramesApproved": [],
+      "spriteAssetPaths": [],
+      "rightsCleared": false,
+      "gameplayIntegrated": false,
+      "visualTurnaroundCertified": false,
+      "verifiedVideoFrameCount": 0
+    },
+    {
+      "priorId": "v77-238",
+      "name": "M41A3 Pulse Burst",
+      "group": "AFE2_PATCH4_20261124",
+      "category": "patch4_weapon",
+      "edition": "Aliens: Fireteam Elite 2, Patch #4 2026-11-24, NOT 2026-08-25 launch and NOT Fireteam Elite 2021 asset",
+      "parentEntity": "primary_burst_4",
+      "parts": [
+        "rifle_body",
+        "grip",
+        "muzzle_flash",
+        "projectile",
+        "impact_fx",
+        "spent_casing"
+      ],
+      "sourceIds": [
+        "AFE2_OFFICIAL",
+        "AFE2_STEAM",
+        "AFE2_GAME_RELEASE"
+      ],
+      "sourceConfidence": "publisher_patch_terminology_verified_visual_mesh_not_verified",
+      "identityGate": "Returning weapon name does not imply mesh identical to AFE 2021; need actual 2026 patch screenshots",
+      "animationPhases": [
+        "held",
+        "aim",
+        "fire_or_charge",
+        "projectile",
+        "impact",
+        "reload_or_cooldown"
+      ],
+      "gameplayLead": "primary_burst_4",
+      "unlockDocumentation": "mission_3_1_Bomb_Squad",
+      "retrofitTarget": "data/franchise/references/gameplay-gap-frames-v77.json",
+      "id": "v83-combat-033",
+      "productionStatus": "RESEARCH_ONLY_MISSING",
+      "sourceCaptureFramesApproved": [],
+      "spriteAssetPaths": [],
+      "rightsCleared": false,
+      "gameplayIntegrated": false,
+      "visualTurnaroundCertified": false,
+      "verifiedVideoFrameCount": 0
+    },
+    {
+      "priorId": "v77-239",
+      "name": "N79 EVA Laser II",
+      "group": "AFE2_PATCH4_20261124",
+      "category": "patch4_weapon",
+      "edition": "Aliens: Fireteam Elite 2, Patch #4 2026-11-24, NOT 2026-08-25 launch and NOT Fireteam Elite 2021 asset",
+      "parentEntity": "sidearm_heat_charge_incendiary",
+      "parts": [
+        "pistol_body",
+        "heat_meter_fx",
+        "charge_glow",
+        "laser_beam",
+        "fire_impact",
+        "cooldown_fx"
+      ],
+      "sourceIds": [
+        "AFE2_OFFICIAL",
+        "AFE2_STEAM",
+        "AFE2_GAME_RELEASE"
+      ],
+      "sourceConfidence": "publisher_patch_terminology_verified_visual_mesh_not_verified",
+      "identityGate": "Returning weapon name does not imply mesh identical to AFE 2021; need actual 2026 patch screenshots",
+      "animationPhases": [
+        "held",
+        "aim",
+        "fire_or_charge",
+        "projectile",
+        "impact",
+        "reload_or_cooldown"
+      ],
+      "gameplayLead": "sidearm_heat_charge_incendiary",
+      "unlockDocumentation": "mission_6_1_Reckoning",
+      "retrofitTarget": "data/franchise/references/gameplay-gap-frames-v77.json",
+      "id": "v83-combat-034",
+      "productionStatus": "RESEARCH_ONLY_MISSING",
+      "sourceCaptureFramesApproved": [],
+      "spriteAssetPaths": [],
+      "rightsCleared": false,
+      "gameplayIntegrated": false,
+      "visualTurnaroundCertified": false,
+      "verifiedVideoFrameCount": 0
+    },
+    {
+      "priorId": "v77-240",
+      "name": "Thunderbolt Mk.3 Autocannon",
+      "group": "AFE2_PATCH4_20261124",
+      "category": "patch4_weapon",
+      "edition": "Aliens: Fireteam Elite 2, Patch #4 2026-11-24, NOT 2026-08-25 launch and NOT Fireteam Elite 2021 asset",
+      "parentEntity": "marauder_explosive_recoil",
+      "parts": [
+        "heavy_gun",
+        "muzzle_fx",
+        "projectile",
+        "blast_radius_fx",
+        "recoil_pose",
+        "smoke"
+      ],
+      "sourceIds": [
+        "AFE2_OFFICIAL",
+        "AFE2_STEAM",
+        "AFE2_GAME_RELEASE"
+      ],
+      "sourceConfidence": "publisher_patch_terminology_verified_visual_mesh_not_verified",
+      "identityGate": "Returning weapon name does not imply mesh identical to AFE 2021; need actual 2026 patch screenshots",
+      "animationPhases": [
+        "held",
+        "aim",
+        "fire_or_charge",
+        "projectile",
+        "impact",
+        "reload_or_cooldown"
+      ],
+      "gameplayLead": "marauder_explosive_recoil",
+      "unlockDocumentation": "marauder_rank_9",
+      "retrofitTarget": "data/franchise/references/gameplay-gap-frames-v77.json",
+      "id": "v83-combat-035",
+      "productionStatus": "RESEARCH_ONLY_MISSING",
+      "sourceCaptureFramesApproved": [],
+      "spriteAssetPaths": [],
+      "rightsCleared": false,
+      "gameplayIntegrated": false,
+      "visualTurnaroundCertified": false,
+      "verifiedVideoFrameCount": 0
+    },
+    {
+      "priorId": "v77-241",
+      "name": "CMP-1 Compass Cryo Disperser",
+      "group": "AFE2_PATCH4_20261124",
+      "category": "patch4_weapon",
+      "edition": "Aliens: Fireteam Elite 2, Patch #4 2026-11-24, NOT 2026-08-25 launch and NOT Fireteam Elite 2021 asset",
+      "parentEntity": "cryo_dot_cone",
+      "parts": [
+        "device_body",
+        "cone_emitter",
+        "cryo_pulse",
+        "frost_decal",
+        "slow_status_fx",
+        "shattered_fx_if_observed"
+      ],
+      "sourceIds": [
+        "AFE2_OFFICIAL",
+        "AFE2_STEAM",
+        "AFE2_GAME_RELEASE"
+      ],
+      "sourceConfidence": "publisher_patch_terminology_verified_visual_mesh_not_verified",
+      "identityGate": "Returning weapon name does not imply mesh identical to AFE 2021; need actual 2026 patch screenshots",
+      "animationPhases": [
+        "held",
+        "aim",
+        "fire_or_charge",
+        "projectile",
+        "impact",
+        "reload_or_cooldown"
+      ],
+      "gameplayLead": "cryo_dot_cone",
+      "unlockDocumentation": "mission_5_1_Canyon_Crawlers",
+      "retrofitTarget": "data/franchise/references/gameplay-gap-frames-v77.json",
+      "id": "v83-combat-036",
+      "productionStatus": "RESEARCH_ONLY_MISSING",
+      "sourceCaptureFramesApproved": [],
+      "spriteAssetPaths": [],
+      "rightsCleared": false,
+      "gameplayIntegrated": false,
+      "visualTurnaroundCertified": false,
+      "verifiedVideoFrameCount": 0
+    },
+    {
+      "priorId": "v77-242",
+      "name": "M240A2 Incinerator Unit",
+      "group": "AFE2_PATCH4_20261124",
+      "category": "patch4_weapon",
+      "edition": "Aliens: Fireteam Elite 2, Patch #4 2026-11-24, NOT 2026-08-25 launch and NOT Fireteam Elite 2021 asset",
+      "parentEntity": "flame_long_narrow_cone",
+      "parts": [
+        "flamethrower_body",
+        "fuel_tank",
+        "ignition_fx",
+        "narrow_flame_cone",
+        "lingering_flame",
+        "impact_fx"
+      ],
+      "sourceIds": [
+        "AFE2_OFFICIAL",
+        "AFE2_STEAM",
+        "AFE2_GAME_RELEASE"
+      ],
+      "sourceConfidence": "publisher_patch_terminology_verified_visual_mesh_not_verified",
+      "identityGate": "Returning weapon name does not imply mesh identical to AFE 2021; need actual 2026 patch screenshots",
+      "animationPhases": [
+        "held",
+        "aim",
+        "fire_or_charge",
+        "projectile",
+        "impact",
+        "reload_or_cooldown"
+      ],
+      "gameplayLead": "flame_long_narrow_cone",
+      "unlockDocumentation": "player_rank_20",
+      "retrofitTarget": "data/franchise/references/gameplay-gap-frames-v77.json",
+      "id": "v83-combat-037",
+      "productionStatus": "RESEARCH_ONLY_MISSING",
+      "sourceCaptureFramesApproved": [],
+      "spriteAssetPaths": [],
+      "rightsCleared": false,
+      "gameplayIntegrated": false,
+      "visualTurnaroundCertified": false,
+      "verifiedVideoFrameCount": 0
+    }
+  ],
+  "quality": {
+    "totalAtomicDossiers": 37,
+    "acmMultiplayer": 19,
+    "isolationCraftables": 7,
+    "primalHuntExpansion": 6,
+    "fireteamElite2Patch4": 5,
+    "sourceLeads": 15,
+    "directFramesReviewed": 0,
+    "spritesProduced": 0,
+    "gameplayAssetsIntegrated": 0,
+    "canonicalCastesIntroduced": 0
+  },
+  "rules": {
+    "ACM_MP_selectable_class": [
+      "Soldier",
+      "Lurker",
+      "Spitter"
+    ],
+    "ACM_MP_special_map_forms": [
+      "Boiler",
+      "Crusher"
+    ],
+    "ISOLATION_isolation2014_gadgets": "not all direct damage weapons, some stealth/crafting/healing",
+    "PRIMAL_HUNT": "2002 expansion; do not mix 2001 base game or multiplayer-only self destruct with campaign",
+    "AFE2": "2026-11-24 Patch4 release, 2026-08-25 base launch, not AFE1 2021",
+    "atomicSprites": "each part, view and animation frame separately, never source screenshot as finished art",
+    "rights": "reference only and redistribution needs permission"
+  }
+}
