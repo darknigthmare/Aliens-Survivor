@@ -21,6 +21,8 @@ def validate() -> dict:
     assert m["schema_version"] == 1 and m["version"] == "v0.78"
     assert m["central"]["repository"] == "darknigthmare/alien_base"
     assert m["central"]["visibility"] == "private"
+    assert m["central"]["centralCommitSha"] == "7f707120e1849b399172b7e19a9fd84f9f557378"
+    assert m["central"]["mergePullRequest"] == 33
     assert m["central"]["sourceSnapshotCommit"] == "170e05ffb0458d9815d442b72489cb22287f7578"
     assert m["central"]["archivedFiles"] == m["central"]["originalGitSHAIdentical"] == 175
     assert m["central"]["referenceJSON"] == 96
