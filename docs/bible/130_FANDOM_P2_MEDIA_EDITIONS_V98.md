@@ -46,3 +46,7 @@ L'exporteur `python3 scripts/export_fandom_p2_v98.py --summary` et `--csv` décl
 Les **21 sujets ciblés**, **11 rapprochements de sommaire** et **96 pistes encore sans source spécifique** ne sont **pas** des éléments livrés ; cela mesure uniquement la précision du travail documentaire. **Aucun PNG final, vue 1:1 certifiée, caste officielle, nouveau boss codé ou droit d'exploitation livré.**
 
 CI : `python3 scripts/validate_fandom_p2_v98.py` contrôle les 128 identités et la parité du blob Alien Base, puis exporte les files CSV pour la revue humaine. Le contenu d'une URL tiers, des images et le gameplay du prototype ne sont pas certifiés par ce test.
+
+## Faux positif visuel détecté et écarté
+
+Une recherche d'images destinée au jeu **Aliens versus Predator 2 (2001)** renvoie du matériel promotionnel [« AVP 2 » de Manabu Inada](https://inadastudio.com/avp2-key-visuals), qui est en réalité le visuel japonais du **film *Aliens vs. Predator: Requiem* de 2007** ([identification de la campagne](https://www.avpgalaxy.net/forum/index.php?topic=65322.0)). Ne pas réutiliser cette silhouette pour le **Predalien jouable de *Primal Hunt* 2002** ou les personnages du jeu de 2001. [Référence rejetée et enregistrée](../../data/franchise/references/avp2-image-title-collision-v98.json), parité SHA `32741b152f4f31372937c28f70c162f0985607e8` ; **aucune image copiée** et **aucune vue certifiée**. Le validateur v98 vérifiera aussi cette quarantaine.
