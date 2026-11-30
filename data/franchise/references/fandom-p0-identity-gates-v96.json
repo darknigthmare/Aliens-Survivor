@@ -1,0 +1,591 @@
+{
+  "schemaVersion": 1,
+  "version": "v0.96",
+  "asOf": "2026-11-30",
+  "authority": "darknigthmare/alien_base",
+  "consumer": "darknigthmare/Aliens-Survivor",
+  "sourceTriage": "data/research/aliens-survivor/2026-11-30/fandom-audit-triage-v92.json",
+  "sourceTriageVersion": "v0.92",
+  "purpose": "Recheck 11 highest-priority Fandom leads and enforce edition/source identity gates; no new certified visual or gameplay delivery",
+  "targets": [
+    {
+      "id": "fandom-v92-016",
+      "name": "ASSO-400 Harpoon Grappling Gun",
+      "originTriagePriority": "P0_CONFIRM_ID_AND_MEDIA",
+      "originWorkLead": null,
+      "kind": "FILM_PROP_RPG_DESIGNATION",
+      "medium": "Alien (1979) finale; Alien RPG (2019)",
+      "identityBoundary": "Ripley harpoon gun film prop vs later ASSO-400 RPG name; not the Yautja speargun; harpoon visible in Romulus is not whole 1979 gun proof",
+      "sources": [
+        {
+          "url": "https://avp.fandom.com/wiki/ASSO-400_Harpoon_Grappling_Gun",
+          "level": "COMMUNITY_ITEM_SPECIFIC",
+          "scope": "Film, prop and RPG naming claims"
+        },
+        {
+          "url": "https://freeleaguepublishing.com/games/alien/",
+          "level": "OFFICIAL_PUBLISHER_EDITION_PAGE",
+          "scope": "Alien RPG publisher, not item-specific visible artwork or exact page"
+        }
+      ],
+      "parts": [
+        "grappling_gun_body",
+        "harpoon_barbed_projectile",
+        "tether_rope",
+        "impact_anchor",
+        "airlock_context_prop"
+      ],
+      "mechanic": "Adaptation: one grappling projectile with tether, not a ballistic rifle; verify exact media first",
+      "next": "Inspect official Alien 1979 final shot, Aliens opening and legally accessed RPG p.121–123 separately",
+      "sourceState": "IDENTITY_RESEARCH_ONLY",
+      "gameFrameCertified": false,
+      "visual1to1Certified": false,
+      "sourceFramesApproved": [],
+      "spriteFilesApproved": [],
+      "copyrightCleared": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false
+    },
+    {
+      "id": "fandom-v92-045",
+      "name": "Dog Queen",
+      "originTriagePriority": "P0_CONFIRM_ID_AND_MEDIA",
+      "originWorkLead": "Alien 3 SNES 1993",
+      "kind": "SNES_GAME_BOSS_VARIANT",
+      "medium": "Alien³ SNES (1993)",
+      "identityBoundary": "Dog Queen is a SNES boss variant, not the film Runner or a universal Queen caste",
+      "sources": [
+        {
+          "url": "https://avp.fandom.com/wiki/Dog_Queen",
+          "level": "COMMUNITY_ITEM_SPECIFIC",
+          "scope": "Dog-derived queen and acid smoke"
+        },
+        {
+          "url": "https://www.mobygames.com/game/20370/alien3/screenshots/",
+          "level": "THIRD_PARTY_PLATFORM_SCREENSHOT_INDEX",
+          "scope": "SNES screenshot catalogue, does not certify Dog Queen-specific frame"
+        }
+      ],
+      "parts": [
+        "boss_body",
+        "limbs",
+        "head_and_jaw",
+        "acid_smoke_projectile",
+        "acid_smoke_hit_zone",
+        "impact_fx"
+      ],
+      "mechanic": "Adaptation: telegraphed acid-smoke projectile plus boss contact; not a claim about exact hitbox timings",
+      "next": "Locate cartridge build/mission and SNES boss-specific screenshots, palette, 8-direction interpretation",
+      "sourceState": "IDENTITY_RESEARCH_ONLY",
+      "gameFrameCertified": false,
+      "visual1to1Certified": false,
+      "sourceFramesApproved": [],
+      "spriteFilesApproved": [],
+      "copyrightCleared": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false
+    },
+    {
+      "id": "fandom-v92-047",
+      "name": "Drone (Maginot)",
+      "originTriagePriority": "P0_CONFIRM_ID_AND_MEDIA",
+      "originWorkLead": null,
+      "kind": "ALIEN_EARTH_XENOMORPH_INDIVIDUAL",
+      "medium": "Alien: Earth (TV)",
+      "identityBoundary": "Drone from Maginot is an individual; not one of four new non-Xenomorph organism classes or a novel xeno caste",
+      "sources": [
+        {
+          "url": "https://avp.fandom.com/wiki/Category%3AUSCSS_Maginot_specimens",
+          "level": "COMMUNITY_CATEGORY_ONLY",
+          "scope": "Individual/specimen category only"
+        }
+      ],
+      "parts": [
+        "unverified_body_silhouette",
+        "unverified_head",
+        "unverified_tail",
+        "unverified_attack_frames"
+      ],
+      "mechanic": "NO_GAMEPLAY_VARIANT_UNTIL_EPISODE_MATCH",
+      "next": "Confirm named scene, episode and exact frame with licensed series source; disambiguate Prodigy drones",
+      "sourceState": "IDENTITY_RESEARCH_ONLY",
+      "gameFrameCertified": false,
+      "visual1to1Certified": false,
+      "sourceFramesApproved": [],
+      "spriteFilesApproved": [],
+      "copyrightCleared": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false
+    },
+    {
+      "id": "fandom-v92-051",
+      "name": "Egg-shaped Alien",
+      "originTriagePriority": "P0_CONFIRM_ID_AND_MEDIA",
+      "originWorkLead": "Aliens Konami 1990",
+      "kind": "KONAMI_ARCADE_STAGE_BOSS",
+      "medium": "Aliens Konami arcade GX875 (1990)",
+      "identityBoundary": "Egg-shaped Alien boss is not the film Ovomorph nor a floating Facehugger as a new species",
+      "sources": [
+        {
+          "url": "https://avp.fandom.com/wiki/Egg-shaped_Alien",
+          "level": "COMMUNITY_ITEM_SPECIFIC",
+          "scope": "Egg-back shape, protective orbs, changes under damage"
+        },
+        {
+          "url": "https://www.arcade-history.com/game/63/aliens-model-gx875",
+          "level": "SECONDARY_GAME_EDITION",
+          "scope": "1990 Konami arcade board GX875, not identity-specific frame"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=oTrkkUKPPKM",
+          "level": "THIRD_PARTY_FULL_GAME_CAPTURE",
+          "scope": "1990 arcade longplay; timestamps for individual sprite frames not approved"
+        }
+      ],
+      "parts": [
+        "boss_body",
+        "egg_shaped_dorsal_mass",
+        "orbiting_orb_individual",
+        "orb_spawn_fx",
+        "orb_destroy_fx",
+        "contact_hit_zone"
+      ],
+      "mechanic": "Adaptation: orbiting defensive orbs and boss lunge; orbital shield destroyed separately; verify in gameplay first",
+      "next": "Find exact boss stage and frames in original GX875 build; extract orbs as independent sprite parts",
+      "sourceState": "IDENTITY_RESEARCH_ONLY",
+      "gameFrameCertified": false,
+      "visual1to1Certified": false,
+      "sourceFramesApproved": [],
+      "spriteFilesApproved": [],
+      "copyrightCleared": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false
+    },
+    {
+      "id": "fandom-v92-162",
+      "name": "RXF-M5 EVA Pistol",
+      "originTriagePriority": "P0_CONFIRM_ID_AND_MEDIA",
+      "originWorkLead": null,
+      "kind": "FILM_PROP_RPG_NAME",
+      "medium": "Alien (1979); Alien Director's Cut (2003); Alien RPG (2019)",
+      "identityBoundary": "Rexim RXF-M5 is a later RPG designation for film laser-pistol prop; film original, Director's Cut and storyboards are different proofs; do not merge N79 EVA Laser from Fireteam Elite",
+      "sources": [
+        {
+          "url": "https://avp.fandom.com/wiki/RXF-M5_EVA_Pistol",
+          "level": "COMMUNITY_ITEM_SPECIFIC",
+          "scope": "Original props, alternate ending, screen-used vs novelized details"
+        },
+        {
+          "url": "https://freeleaguepublishing.com/games/alien/",
+          "level": "OFFICIAL_PUBLISHER_EDITION_PAGE",
+          "scope": "Alien RPG publisher, not item-specific visible artwork or exact page"
+        }
+      ],
+      "parts": [
+        "pistol_main_prop",
+        "sight_optic",
+        "holster",
+        "muzzle_fx_if_edition_proves",
+        "battery_or_heat_fx_if_edition_proves"
+      ],
+      "mechanic": "Adaptation possible after source attribution; no asserted firing animation in original theatrical cut",
+      "next": "Check legally accessed RPG weapon sheet, film theatrical vs Director's Cut and storyboard separately",
+      "sourceState": "IDENTITY_RESEARCH_ONLY",
+      "gameFrameCertified": false,
+      "visual1to1Certified": false,
+      "sourceFramesApproved": [],
+      "spriteFilesApproved": [],
+      "copyrightCleared": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false
+    },
+    {
+      "id": "fandom-v92-165",
+      "name": "Scorched (Xenomorph)",
+      "originTriagePriority": "P0_CONFIRM_ID_AND_MEDIA",
+      "originWorkLead": null,
+      "kind": "ROMULUS_NAMED_XENO_AND_LICENSED_FIGURE",
+      "medium": "Alien: Romulus (2024); NECA Scorched figure",
+      "identityBoundary": "Scorched is a named individual or visual variation, not a newly invented Xenomorph biology; NECA interchangeable dome represents a toy product option, not proof of film caste",
+      "sources": [
+        {
+          "url": "https://avp.fandom.com/wiki/Scorched_%28Xenomorph%29",
+          "level": "COMMUNITY_ITEM_SPECIFIC",
+          "scope": "Named character in Romulus"
+        },
+        {
+          "url": "https://store.necaonline.com/products/alien-romulus-ultimate-scorched-xenomorph-action-figure",
+          "level": "LICENSED_MANUFACTURER_PRODUCT_SPECIFIC",
+          "scope": "Scorched figure, opening jaw, inner mouth, wired tail, alternative dome and hands"
+        }
+      ],
+      "parts": [
+        "film_specific_head_dome",
+        "scorched_detail",
+        "inner_jaw",
+        "tail",
+        "hands",
+        "toy_alternative_dome_SEPARATE"
+      ],
+      "mechanic": "Adaptation: keep movie named enemy as skin/individual until film-specific attacks are verified",
+      "next": "Compare actual movie shot, behind-scenes suit and separate toy photographs; record product paint/mould as own edition",
+      "sourceState": "IDENTITY_RESEARCH_ONLY",
+      "gameFrameCertified": false,
+      "visual1to1Certified": false,
+      "sourceFramesApproved": [],
+      "spriteFilesApproved": [],
+      "copyrightCleared": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false
+    },
+    {
+      "id": "fandom-v92-174",
+      "name": "Starry-faced alien",
+      "originTriagePriority": "P0_CONFIRM_ID_AND_MEDIA",
+      "originWorkLead": "Aliens Konami 1990",
+      "kind": "KONAMI_ARCADE_ENEMY",
+      "medium": "Aliens Konami arcade GX875 (1990)",
+      "identityBoundary": "Starry-faced enemy is an edition-specific graphic, not a common drone style or movie caste",
+      "sources": [
+        {
+          "url": "https://avp.fandom.com/wiki/Starry-faced_alien",
+          "level": "COMMUNITY_ITEM_SPECIFIC",
+          "scope": "Star-shaped head and acid ranged attack"
+        },
+        {
+          "url": "https://www.arcade-history.com/game/63/aliens-model-gx875",
+          "level": "SECONDARY_GAME_EDITION",
+          "scope": "1990 Konami arcade board GX875, not identity-specific frame"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=oTrkkUKPPKM",
+          "level": "THIRD_PARTY_FULL_GAME_CAPTURE",
+          "scope": "1990 arcade longplay; timestamps for individual sprite frames not approved"
+        }
+      ],
+      "parts": [
+        "enemy_body",
+        "radial_head",
+        "mouth",
+        "acid_round",
+        "acid_impact",
+        "death_frames"
+      ],
+      "mechanic": "Adaptation: vertically moving ranged blocker; projectile independent for hitboxes and animation",
+      "next": "Validate level, exact palette, position, vulnerable frames and regional arcade version from original video",
+      "sourceState": "IDENTITY_RESEARCH_ONLY",
+      "gameFrameCertified": false,
+      "visual1to1Certified": false,
+      "sourceFramesApproved": [],
+      "spriteFilesApproved": [],
+      "copyrightCleared": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false
+    },
+    {
+      "id": "fandom-v92-185",
+      "name": "Tick (Maginot)",
+      "originTriagePriority": "P0_CONFIRM_ID_AND_MEDIA",
+      "originWorkLead": null,
+      "kind": "ALIEN_EARTH_NON_XENO_SPECIMEN",
+      "medium": "Alien: Earth (TV)",
+      "identityBoundary": "Tick is a separate Maginot non-Xenomorph specimen lead, not a facehugger stage/caste",
+      "sources": [
+        {
+          "url": "https://avp.fandom.com/wiki/Category%3AUSCSS_Maginot_specimens",
+          "level": "COMMUNITY_CATEGORY_ONLY",
+          "scope": "Only taxonomy candidate; no direct official frame"
+        }
+      ],
+      "parts": [
+        "anatomy_unverified",
+        "locomotion_unverified",
+        "interaction_unverified"
+      ],
+      "mechanic": "NONE_UNTIL_SPECIES_ON_SCREEN_CONFIRMATION",
+      "next": "Resolve common-name collision Tick against the show's creature design and exact episode",
+      "sourceState": "IDENTITY_RESEARCH_ONLY",
+      "gameFrameCertified": false,
+      "visual1to1Certified": false,
+      "sourceFramesApproved": [],
+      "spriteFilesApproved": [],
+      "copyrightCleared": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false
+    },
+    {
+      "id": "fandom-v92-187",
+      "name": "Titan Xenomorph",
+      "originTriagePriority": "P0_CONFIRM_ID_AND_MEDIA",
+      "originWorkLead": "Aliens Dark Descent 2023",
+      "kind": "DARK_DESCENT_NAMED_BOSS",
+      "medium": "Aliens: Dark Descent (2023)",
+      "identityBoundary": "Titan boss individual with Ancient Citizen association, not generic caste; early concept, final concept and retail boss mesh must remain distinct",
+      "sources": [
+        {
+          "url": "https://avp.fandom.com/wiki/Titan_Xenomorph",
+          "level": "COMMUNITY_ITEM_SPECIFIC",
+          "scope": "Story boss identification"
+        },
+        {
+          "url": "https://www.artstation.com/artwork/qeBllR",
+          "level": "CREDITED_ARTIST_INITIAL_CONCEPT",
+          "scope": "Raymond Sebastien early concept"
+        },
+        {
+          "url": "https://sergeykritskiy.artstation.com/projects/8bPm2n",
+          "level": "CREDITED_ARTIST_FINAL_CONCEPT",
+          "scope": "Sergey Kritskiy credits Richard Masa and in-game model by Tamás Kerti"
+        }
+      ],
+      "parts": [
+        "body_and_crown",
+        "secondary_jaw",
+        "forelimbs",
+        "hindlimbs_if_seen",
+        "tail_if_seen",
+        "attack_fx"
+      ],
+      "mechanic": "No final retail boss move-set inferred from concept alone; defer to source comparison in v95",
+      "next": "Reuse existing 13-subject creator dossier v95, acquire exact retail scene and attack frames instead of making a duplicate",
+      "sourceState": "IDENTITY_RESEARCH_ONLY",
+      "gameFrameCertified": false,
+      "visual1to1Certified": false,
+      "sourceFramesApproved": [],
+      "spriteFilesApproved": [],
+      "copyrightCleared": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false
+    },
+    {
+      "id": "fandom-v92-190",
+      "name": "Trypanohyncha Ocellus",
+      "originTriagePriority": "P0_CONFIRM_ID_AND_MEDIA",
+      "originWorkLead": null,
+      "kind": "ALIEN_EARTH_NON_XENO_SPECIMEN",
+      "medium": "Alien: Earth (TV)",
+      "identityBoundary": "Trypanohyncha Ocellus / Species 64 is non-Xenomorph; do not recast as an Alien biology branch",
+      "sources": [
+        {
+          "url": "https://avp.fandom.com/wiki/Category%3AUSCSS_Maginot_specimens",
+          "level": "COMMUNITY_CATEGORY_ONLY",
+          "scope": "Unverified wiki taxon and specimen name"
+        }
+      ],
+      "parts": [
+        "anatomy_unverified",
+        "host_interaction_unverified",
+        "movement_unverified"
+      ],
+      "mechanic": "NONE_UNTIL_SPECIES_ON_SCREEN_CONFIRMATION",
+      "next": "Crosscheck official series episode and specimen designation, avoid assuming wiki scientific name is spoken",
+      "sourceState": "IDENTITY_RESEARCH_ONLY",
+      "gameFrameCertified": false,
+      "visual1to1Certified": false,
+      "sourceFramesApproved": [],
+      "spriteFilesApproved": [],
+      "copyrightCleared": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false
+    },
+    {
+      "id": "fandom-v92-200",
+      "name": "Walled alien",
+      "originTriagePriority": "P0_CONFIRM_ID_AND_MEDIA",
+      "originWorkLead": "Aliens Konami 1990",
+      "kind": "KONAMI_ARCADE_WALL_BOSS",
+      "medium": "Aliens Konami arcade GX875 (1990)",
+      "identityBoundary": "Walled alien is a stationary attached boss and not the same asset as a wall-mounted hive decoration in other games",
+      "sources": [
+        {
+          "url": "https://avp.fandom.com/wiki/Walled_alien",
+          "level": "COMMUNITY_ITEM_SPECIFIC",
+          "scope": "Wall boss with detachable arm tendrils and released cocooned bodies"
+        },
+        {
+          "url": "https://www.arcade-history.com/game/63/aliens-model-gx875",
+          "level": "SECONDARY_GAME_EDITION",
+          "scope": "1990 Konami arcade board GX875, not identity-specific frame"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=oTrkkUKPPKM",
+          "level": "THIRD_PARTY_FULL_GAME_CAPTURE",
+          "scope": "1990 arcade longplay; timestamps for individual sprite frames not approved"
+        }
+      ],
+      "parts": [
+        "wall_attached_main_body",
+        "vulnerable_head",
+        "tendril_segment_individual",
+        "tendril_grab_fx",
+        "cocooned_projectile_individual",
+        "damage_palette"
+      ],
+      "mechanic": "Adaptation: fixed anchor, multi-part tentacles, later release projectiles; preserve boss-only phases",
+      "next": "Determine arcade boss stage, precise number of animated tentacle segments, independent damage palettes and projectiles",
+      "sourceState": "IDENTITY_RESEARCH_ONLY",
+      "gameFrameCertified": false,
+      "visual1to1Certified": false,
+      "sourceFramesApproved": [],
+      "spriteFilesApproved": [],
+      "copyrightCleared": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false
+    }
+  ],
+  "identityCollisionGuards": [
+    {
+      "id": "name-m42a-vs-m42c-vs-m4ra",
+      "names": [
+        "M42A Scope Rifle",
+        "M42C Scoped Rifle",
+        "M4RA Battle Rifle"
+      ],
+      "media": [
+        "Colonial Marines Technical Manual / Alien RPG",
+        "AVP Extinction (2003), AVP 2010 separately",
+        "Colonial Marines (2013)"
+      ],
+      "rule": "similar prefixes and prototype association must NOT collapse into identical in-game model; M42A-to-M4RA is cut-concept naming, not a shipped M42A skin",
+      "urls": [
+        "https://avp.fandom.com/wiki/M42A_Scope_Rifle",
+        "https://avp.fandom.com/wiki/M42C_Scoped_Rifle",
+        "https://avp.fandom.com/wiki/M4RA_Battle_Rifle"
+      ]
+    },
+    {
+      "id": "film-harpoon-vs-rpg-assso",
+      "names": [
+        "Ripley film harpoon prop",
+        "ASSO-400 RPG designation",
+        "Yautja Speargun"
+      ],
+      "media": [
+        "Alien 1979; Aliens; Romulus",
+        "Alien RPG 2019",
+        "AVP cross-media"
+      ],
+      "rule": "one named RPG weapon can describe a film object, but screenplay spear and ship prop are separate edition evidence",
+      "urls": [
+        "https://avp.fandom.com/wiki/ASSO-400_Harpoon_Grappling_Gun",
+        "https://freeleaguepublishing.com/games/alien/"
+      ]
+    },
+    {
+      "id": "nostromo-laser-rxf-vs-n79",
+      "names": [
+        "Rexim RXF-M5 EVA Pistol",
+        "N79 EVA Laser"
+      ],
+      "media": [
+        "Alien 1979 / Director's Cut and Alien RPG 2019",
+        "Fireteam Elite (2021)"
+      ],
+      "rule": "do not substitute an RPG-designated film prop for a separate in-game N79 model or cut ending storyboard",
+      "urls": [
+        "https://avp.fandom.com/wiki/RXF-M5_EVA_Pistol",
+        "https://avp.fandom.com/wiki/N79_EVA_Laser"
+      ]
+    },
+    {
+      "id": "romulus-scorched-vs-figure",
+      "names": [
+        "Scorched Xenomorph film individual",
+        "NECA Scorched figure alternate dome"
+      ],
+      "media": [
+        "Alien Romulus 2024",
+        "NECA licensed figure"
+      ],
+      "rule": "manufacturer's interchangeable toy parts do not establish another biological film caste or screen-used look",
+      "urls": [
+        "https://avp.fandom.com/wiki/Scorched_%28Xenomorph%29",
+        "https://store.necaonline.com/products/alien-romulus-ultimate-scorched-xenomorph-action-figure"
+      ]
+    },
+    {
+      "id": "titan-concept-vs-boss",
+      "names": [
+        "Titan initial concept",
+        "Titan final concept",
+        "Titan retail boss mesh"
+      ],
+      "media": [
+        "Dark Descent 2023"
+      ],
+      "rule": "source-specific creator stage is not retail model nor an additional creature; link to v95",
+      "urls": [
+        "https://www.artstation.com/artwork/qeBllR",
+        "https://sergeykritskiy.artstation.com/projects/8bPm2n"
+      ]
+    },
+    {
+      "id": "maginot-xeno-vs-non-xeno",
+      "names": [
+        "Drone (Maginot)",
+        "Tick (Maginot)",
+        "Trypanohyncha Ocellus"
+      ],
+      "media": [
+        "Alien Earth TV"
+      ],
+      "rule": "one Xenomorph individual versus separate non-Xenomorph species; no three new universal xeno castes",
+      "urls": [
+        "https://avp.fandom.com/wiki/Category%3AUSCSS_Maginot_specimens"
+      ]
+    },
+    {
+      "id": "konami-boss-vs-film-biology",
+      "names": [
+        "Dog Queen",
+        "Egg-shaped Alien",
+        "Starry-faced alien",
+        "Walled alien"
+      ],
+      "media": [
+        "Alien3 SNES 1993",
+        "Aliens Konami arcade 1990"
+      ],
+      "rule": "recognizable game bosses and weaponized attacks are edition-bound, not automatic movie bioforms",
+      "urls": [
+        "https://avp.fandom.com/wiki/Dog_Queen",
+        "https://avp.fandom.com/wiki/Egg-shaped_Alien",
+        "https://avp.fandom.com/wiki/Walled_alien"
+      ]
+    },
+    {
+      "id": "extinction-killscreen-predator-weapon",
+      "names": [
+        "Killscreen Generator",
+        "Vanguard"
+      ],
+      "media": [
+        "Aliens versus Predator: Extinction (2003)"
+      ],
+      "rule": "anti-projectile Yautja device is a Predator equipment mechanic, never a Xenomorph caste/attack",
+      "urls": [
+        "https://avp.fandom.com/wiki/Killscreen_Generator",
+        "https://avp.fandom.com/wiki/Vanguard"
+      ]
+    }
+  ],
+  "counts": {
+    "triageP0": 11,
+    "nonWikiPageLinked": 8,
+    "subjectSpecificArtistOrManufacturerSource": 2,
+    "wikiOnlyTargets": 3,
+    "identityCollisionGuards": 8,
+    "visualFramesCertified": 0,
+    "approvedSprites": 0,
+    "gameplayImplemented": 0,
+    "newOfficialCastes": 0
+  },
+  "prohibition": {
+    "primaryFrameNotSubstitutedByWiki": true,
+    "sourceEditionCannotBeMergedByName": true,
+    "conceptIsNotRetailMesh": true,
+    "toySwapIsNotFilmCaste": true,
+    "licensedImageReuseNotGranted": true,
+    "keepGameMechanicProposalsUnimplemented": true
+  }
+}
