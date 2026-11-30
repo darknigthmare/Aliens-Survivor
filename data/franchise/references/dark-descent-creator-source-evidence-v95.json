@@ -1,0 +1,508 @@
+{
+  "schemaVersion": 1,
+  "version": "v0.95",
+  "asOf": "2026-11-30",
+  "authority": "darknigthmare/alien_base",
+  "consumer": "darknigthmare/Aliens-Survivor",
+  "scope": "Direct credited artists' 2023 Dark Descent art pages: improve source strength of Titan and 12 weapon/room/device/ship leads. Original artist work is reference only, rights NOT granted.",
+  "sources": {
+    "TITAN_INITIAL": {
+      "url": "https://www.artstation.com/artwork/qeBllR",
+      "author": "Raymond Sebastien",
+      "type": "credited_initial_concept",
+      "scope": "Titan early heads, jaws, silhouettes"
+    },
+    "TITAN_FINAL": {
+      "url": "https://sergeykritskiy.artstation.com/projects/8bPm2n",
+      "author": "Sergey Kritskiy",
+      "type": "credited_final_concept",
+      "scope": "Titan and Ancient Citizen final designs; artist credits game model to Tamas Kerti"
+    },
+    "ANCIENT_CITY": {
+      "url": "https://sergeykritskiy.artstation.com/projects/XgNdWL",
+      "author": "Sergey Kritskiy",
+      "type": "credited_environment_concept",
+      "scope": "Ancient City level, Ovomorph extraction, biomechanical walls, Marlow throne"
+    },
+    "WEAPONS": {
+      "url": "https://sergeykritskiy.artstation.com/projects/dKGa4X",
+      "author": "Sergey Kritskiy",
+      "type": "credited_weapon_concept",
+      "scope": "Lacrima A20, foldable particle beam turret, GEM-80 Mine; names of in-game model authors credited"
+    },
+    "PHAROS": {
+      "url": "https://sergeykritskiy.artstation.com/projects/OGgDoK",
+      "author": "Sergey Kritskiy",
+      "type": "credited_architecture_concept",
+      "scope": "Pharos Spire 500m Lethe tower external and internal organization"
+    },
+    "OTAGO_ROOM": {
+      "url": "https://sergeykritskiy.artstation.com/projects/yD2E4O",
+      "author": "Sergey Kritskiy",
+      "type": "credited_ship_room_concept",
+      "scope": "Medbay, PCU, lab, workshop, EEV interiors"
+    },
+    "OTAGO_3D": {
+      "url": "https://odonne.artstation.com/projects/JvPwbz",
+      "author": "Benjamin Odonne",
+      "type": "credited_ship_in_game_model",
+      "scope": "USS Otago 3D hull, ship materials and damaged stages"
+    },
+    "OTAGO_CONCEPT": {
+      "url": "https://arka.artstation.com/projects/lDORJz",
+      "author": "Emilien Morisset",
+      "type": "credited_ship_initial_concept",
+      "scope": "USS Otago initial / final hull concepts and damage sketches"
+    },
+    "SPACE": {
+      "url": "https://sergeykritskiy.artstation.com/projects/blmB6E",
+      "author": "Sergey Kritskiy",
+      "type": "credited_ship_satellite_concept",
+      "scope": "Cerberus defense satellites, weapon modules, Pioneer Station"
+    },
+    "CRADLE": {
+      "url": "https://sergeykritskiy.artstation.com/projects/1xRwgq",
+      "author": "Sergey Kritskiy",
+      "type": "credited_device_concept",
+      "scope": "Cassandra Cradle industrial device"
+    },
+    "AVP_GALLERY": {
+      "url": "https://www.avpgalaxy.net/games/aliens-dark-descent/gallery/concept-art/",
+      "author": "AVP Galaxy",
+      "type": "secondary_credited_art_gallery",
+      "scope": "Creator cross-index not a substitute for direct author rights"
+    }
+  },
+  "targets": [
+    {
+      "id": "creator-v95-001",
+      "name": "Titan Xenomorph",
+      "medium": "Aliens: Dark Descent (2023)",
+      "kind": "game_boss_individual",
+      "sourceIds": [
+        "TITAN_FINAL",
+        "TITAN_INITIAL",
+        "AVP_GALLERY"
+      ],
+      "sourceEvidence": "AUTHOR_PUBLISHED_WORK_PROVENANCE_BUT_NO_GAME_FRAME_VIEW_APPROVED",
+      "artistVsRetailGate": "film_vs_initial_vs_final_vs_in_game_model",
+      "priorAuditRelation": "exact_fandom_priority_reference",
+      "crossWikiTargetId": "fandom-v92-187",
+      "partsToCheck": [
+        "upper_torso",
+        "head_crown",
+        "secondary_jaw",
+        "forelimbs",
+        "hindlimbs_if_seen",
+        "tail_if_seen",
+        "hit_fx"
+      ],
+      "requiresDirectGameFrame": true,
+      "originalConceptAvailable": true,
+      "approvedModelViews": [],
+      "verifiedRetailAnimations": [],
+      "licensedArtFiles": [],
+      "rightsCleared": false,
+      "newOfficialCaste": false,
+      "productionReady": false,
+      "gameplayImplemented": false,
+      "priority": "P1_VERIFY_ORIGINAL_GAME_ASSET"
+    },
+    {
+      "id": "creator-v95-002",
+      "name": "Ancient Citizen",
+      "medium": "Aliens: Dark Descent (2023)",
+      "kind": "non_human_biomechanical_npc_entity",
+      "sourceIds": [
+        "TITAN_FINAL",
+        "ANCIENT_CITY"
+      ],
+      "sourceEvidence": "AUTHOR_PUBLISHED_WORK_PROVENANCE_BUT_NO_GAME_FRAME_VIEW_APPROVED",
+      "artistVsRetailGate": "concept_vs_game_cinematic_model",
+      "priorAuditRelation": "possible_existing_register_alias_to_check",
+      "crossWikiTargetId": null,
+      "partsToCheck": [
+        "organic_body",
+        "wall_interface",
+        "head",
+        "appendages_if_seen",
+        "ambient_fx"
+      ],
+      "requiresDirectGameFrame": true,
+      "originalConceptAvailable": true,
+      "approvedModelViews": [],
+      "verifiedRetailAnimations": [],
+      "licensedArtFiles": [],
+      "rightsCleared": false,
+      "newOfficialCaste": false,
+      "productionReady": false,
+      "gameplayImplemented": false,
+      "priority": "P1_VERIFY_ORIGINAL_GAME_ASSET"
+    },
+    {
+      "id": "creator-v95-003",
+      "name": "Ancient City",
+      "medium": "Aliens: Dark Descent (2023)",
+      "kind": "endgame_biomechanical_environment",
+      "sourceIds": [
+        "ANCIENT_CITY",
+        "TITAN_FINAL"
+      ],
+      "sourceEvidence": "AUTHOR_PUBLISHED_WORK_PROVENANCE_BUT_NO_GAME_FRAME_VIEW_APPROVED",
+      "artistVsRetailGate": "concept_environment_vs_final_level",
+      "priorAuditRelation": "possible_existing_register_alias_to_check",
+      "crossWikiTargetId": null,
+      "partsToCheck": [
+        "biomechanical_wall",
+        "ovomorph_extract_prop",
+        "throne",
+        "architectural_arches",
+        "set_fx"
+      ],
+      "requiresDirectGameFrame": true,
+      "originalConceptAvailable": true,
+      "approvedModelViews": [],
+      "verifiedRetailAnimations": [],
+      "licensedArtFiles": [],
+      "rightsCleared": false,
+      "newOfficialCaste": false,
+      "productionReady": false,
+      "gameplayImplemented": false,
+      "priority": "P2_CONCEPT_AND_MODEL_JOIN"
+    },
+    {
+      "id": "creator-v95-004",
+      "name": "Lacrima A20 carbine",
+      "medium": "Aliens: Dark Descent (2023)",
+      "kind": "weapon_security_caseless_contrast",
+      "sourceIds": [
+        "WEAPONS",
+        "AVP_GALLERY"
+      ],
+      "sourceEvidence": "AUTHOR_PUBLISHED_WORK_PROVENANCE_BUT_NO_GAME_FRAME_VIEW_APPROVED",
+      "artistVsRetailGate": "Lacrima_concept_vs_Axel_Martin_game_model",
+      "priorAuditRelation": "possible_existing_register_alias_to_check",
+      "crossWikiTargetId": null,
+      "partsToCheck": [
+        "weapon_body",
+        "folding_stock",
+        "muzzle_flash",
+        "spent_casing",
+        "impact_fx"
+      ],
+      "requiresDirectGameFrame": true,
+      "originalConceptAvailable": true,
+      "approvedModelViews": [],
+      "verifiedRetailAnimations": [],
+      "licensedArtFiles": [],
+      "rightsCleared": false,
+      "newOfficialCaste": false,
+      "productionReady": false,
+      "gameplayImplemented": false,
+      "priority": "P2_CONCEPT_AND_MODEL_JOIN"
+    },
+    {
+      "id": "creator-v95-005",
+      "name": "Foldable Particle Beam Turret",
+      "medium": "Aliens: Dark Descent (2023)",
+      "kind": "deployable_beam_weapon",
+      "sourceIds": [
+        "WEAPONS",
+        "AVP_GALLERY"
+      ],
+      "sourceEvidence": "AUTHOR_PUBLISHED_WORK_PROVENANCE_BUT_NO_GAME_FRAME_VIEW_APPROVED",
+      "artistVsRetailGate": "Sergey_concept_vs_Raphael_Chevalier_game_model",
+      "priorAuditRelation": "possible_existing_register_alias_to_check",
+      "crossWikiTargetId": null,
+      "partsToCheck": [
+        "turret_base",
+        "rotating_head",
+        "beam_emitter",
+        "beam_projectile",
+        "impact_fx"
+      ],
+      "requiresDirectGameFrame": true,
+      "originalConceptAvailable": true,
+      "approvedModelViews": [],
+      "verifiedRetailAnimations": [],
+      "licensedArtFiles": [],
+      "rightsCleared": false,
+      "newOfficialCaste": false,
+      "productionReady": false,
+      "gameplayImplemented": false,
+      "priority": "P2_CONCEPT_AND_MODEL_JOIN"
+    },
+    {
+      "id": "creator-v95-006",
+      "name": "GEM-80 Mine",
+      "medium": "Aliens: Dark Descent (2023)",
+      "kind": "deployable_mine",
+      "sourceIds": [
+        "WEAPONS",
+        "AVP_GALLERY"
+      ],
+      "sourceEvidence": "AUTHOR_PUBLISHED_WORK_PROVENANCE_BUT_NO_GAME_FRAME_VIEW_APPROVED",
+      "artistVsRetailGate": "Sergey_concept_vs_Noe_Violas_game_model",
+      "priorAuditRelation": "possible_existing_register_alias_to_check",
+      "crossWikiTargetId": null,
+      "partsToCheck": [
+        "mine_body",
+        "armed_indicator",
+        "sensor_fx",
+        "explosion_fx",
+        "collision_data"
+      ],
+      "requiresDirectGameFrame": true,
+      "originalConceptAvailable": true,
+      "approvedModelViews": [],
+      "verifiedRetailAnimations": [],
+      "licensedArtFiles": [],
+      "rightsCleared": false,
+      "newOfficialCaste": false,
+      "productionReady": false,
+      "gameplayImplemented": false,
+      "priority": "P2_CONCEPT_AND_MODEL_JOIN"
+    },
+    {
+      "id": "creator-v95-007",
+      "name": "Pharos Spire",
+      "medium": "Aliens: Dark Descent (2023)",
+      "kind": "architecture_and_stage",
+      "sourceIds": [
+        "PHAROS",
+        "AVP_GALLERY"
+      ],
+      "sourceEvidence": "AUTHOR_PUBLISHED_WORK_PROVENANCE_BUT_NO_GAME_FRAME_VIEW_APPROVED",
+      "artistVsRetailGate": "external_500m_spire_vs_internal_level_layout",
+      "priorAuditRelation": "possible_existing_register_alias_to_check",
+      "crossWikiTargetId": null,
+      "partsToCheck": [
+        "exterior_spire",
+        "panels",
+        "landing_pads",
+        "interior_sections",
+        "entrances"
+      ],
+      "requiresDirectGameFrame": true,
+      "originalConceptAvailable": true,
+      "approvedModelViews": [],
+      "verifiedRetailAnimations": [],
+      "licensedArtFiles": [],
+      "rightsCleared": false,
+      "newOfficialCaste": false,
+      "productionReady": false,
+      "gameplayImplemented": false,
+      "priority": "P1_VERIFY_ORIGINAL_GAME_ASSET"
+    },
+    {
+      "id": "creator-v95-008",
+      "name": "USS Otago ship hull",
+      "medium": "Aliens: Dark Descent (2023)",
+      "kind": "vehicle_ship_and_damaged_state",
+      "sourceIds": [
+        "OTAGO_CONCEPT",
+        "OTAGO_3D",
+        "SPACE"
+      ],
+      "sourceEvidence": "AUTHOR_PUBLISHED_WORK_PROVENANCE_BUT_NO_GAME_FRAME_VIEW_APPROVED",
+      "artistVsRetailGate": "Emilien_concept_vs_Benjamin_game_model_damaged_phase",
+      "priorAuditRelation": "possible_existing_register_alias_to_check",
+      "crossWikiTargetId": null,
+      "partsToCheck": [
+        "ship_hull",
+        "engine_assemblies",
+        "damaged_panels",
+        "landing_gear",
+        "ship_shadow"
+      ],
+      "requiresDirectGameFrame": true,
+      "originalConceptAvailable": true,
+      "approvedModelViews": [],
+      "verifiedRetailAnimations": [],
+      "licensedArtFiles": [],
+      "rightsCleared": false,
+      "newOfficialCaste": false,
+      "productionReady": false,
+      "gameplayImplemented": false,
+      "priority": "P1_VERIFY_ORIGINAL_GAME_ASSET"
+    },
+    {
+      "id": "creator-v95-009",
+      "name": "USS Otago Medbay",
+      "medium": "Aliens: Dark Descent (2023)",
+      "kind": "ship_interior_room",
+      "sourceIds": [
+        "OTAGO_ROOM",
+        "OTAGO_3D"
+      ],
+      "sourceEvidence": "AUTHOR_PUBLISHED_WORK_PROVENANCE_BUT_NO_GAME_FRAME_VIEW_APPROVED",
+      "artistVsRetailGate": "concept_room_vs_game_model",
+      "priorAuditRelation": "possible_existing_register_alias_to_check",
+      "crossWikiTargetId": null,
+      "partsToCheck": [
+        "floor",
+        "beds",
+        "medical_monitors",
+        "glass_partition",
+        "doors"
+      ],
+      "requiresDirectGameFrame": true,
+      "originalConceptAvailable": true,
+      "approvedModelViews": [],
+      "verifiedRetailAnimations": [],
+      "licensedArtFiles": [],
+      "rightsCleared": false,
+      "newOfficialCaste": false,
+      "productionReady": false,
+      "gameplayImplemented": false,
+      "priority": "P2_CONCEPT_AND_MODEL_JOIN"
+    },
+    {
+      "id": "creator-v95-010",
+      "name": "USS Otago Psychiatric Care Unit",
+      "medium": "Aliens: Dark Descent (2023)",
+      "kind": "ship_interior_room",
+      "sourceIds": [
+        "OTAGO_ROOM",
+        "OTAGO_3D"
+      ],
+      "sourceEvidence": "AUTHOR_PUBLISHED_WORK_PROVENANCE_BUT_NO_GAME_FRAME_VIEW_APPROVED",
+      "artistVsRetailGate": "concept_room_vs_game_model",
+      "priorAuditRelation": "possible_existing_register_alias_to_check",
+      "crossWikiTargetId": null,
+      "partsToCheck": [
+        "floor",
+        "sleep_pods",
+        "monitor",
+        "walls",
+        "doors"
+      ],
+      "requiresDirectGameFrame": true,
+      "originalConceptAvailable": true,
+      "approvedModelViews": [],
+      "verifiedRetailAnimations": [],
+      "licensedArtFiles": [],
+      "rightsCleared": false,
+      "newOfficialCaste": false,
+      "productionReady": false,
+      "gameplayImplemented": false,
+      "priority": "P2_CONCEPT_AND_MODEL_JOIN"
+    },
+    {
+      "id": "creator-v95-011",
+      "name": "Cerberus Defense Satellites",
+      "medium": "Aliens: Dark Descent (2023)",
+      "kind": "military_satellite_vehicle",
+      "sourceIds": [
+        "SPACE",
+        "AVP_GALLERY"
+      ],
+      "sourceEvidence": "AUTHOR_PUBLISHED_WORK_PROVENANCE_BUT_NO_GAME_FRAME_VIEW_APPROVED",
+      "artistVsRetailGate": "concept_satellite_vs_cinematic_model",
+      "priorAuditRelation": "possible_existing_register_alias_to_check",
+      "crossWikiTargetId": null,
+      "partsToCheck": [
+        "satellite_hull",
+        "radiator_panels",
+        "weapon_modules",
+        "torpedo_payload",
+        "thruster_fx"
+      ],
+      "requiresDirectGameFrame": true,
+      "originalConceptAvailable": true,
+      "approvedModelViews": [],
+      "verifiedRetailAnimations": [],
+      "licensedArtFiles": [],
+      "rightsCleared": false,
+      "newOfficialCaste": false,
+      "productionReady": false,
+      "gameplayImplemented": false,
+      "priority": "P1_VERIFY_ORIGINAL_GAME_ASSET"
+    },
+    {
+      "id": "creator-v95-012",
+      "name": "Cassandra Cradle",
+      "medium": "Aliens: Dark Descent (2023)",
+      "kind": "interactive_industrial_device",
+      "sourceIds": [
+        "CRADLE",
+        "AVP_GALLERY"
+      ],
+      "sourceEvidence": "AUTHOR_PUBLISHED_WORK_PROVENANCE_BUT_NO_GAME_FRAME_VIEW_APPROVED",
+      "artistVsRetailGate": "concept_device_vs_retail_interaction",
+      "priorAuditRelation": "possible_existing_register_alias_to_check",
+      "crossWikiTargetId": null,
+      "partsToCheck": [
+        "device_frame",
+        "interface",
+        "movable_module",
+        "glow_indicator",
+        "fx_if_seen"
+      ],
+      "requiresDirectGameFrame": true,
+      "originalConceptAvailable": true,
+      "approvedModelViews": [],
+      "verifiedRetailAnimations": [],
+      "licensedArtFiles": [],
+      "rightsCleared": false,
+      "newOfficialCaste": false,
+      "productionReady": false,
+      "gameplayImplemented": false,
+      "priority": "P2_CONCEPT_AND_MODEL_JOIN"
+    },
+    {
+      "id": "creator-v95-013",
+      "name": "Pioneer Station",
+      "medium": "Aliens: Dark Descent (2023)",
+      "kind": "space_station_location",
+      "sourceIds": [
+        "SPACE",
+        "OTAGO_CONCEPT"
+      ],
+      "sourceEvidence": "AUTHOR_PUBLISHED_WORK_PROVENANCE_BUT_NO_GAME_FRAME_VIEW_APPROVED",
+      "artistVsRetailGate": "concept_skyline_vs_other_media_pioneer_station_identity",
+      "priorAuditRelation": "possible_existing_register_alias_to_check",
+      "crossWikiTargetId": null,
+      "partsToCheck": [
+        "station_hull",
+        "docking_module",
+        "exterior_structure",
+        "interior_if_shown",
+        "station_shadow"
+      ],
+      "requiresDirectGameFrame": true,
+      "originalConceptAvailable": true,
+      "approvedModelViews": [],
+      "verifiedRetailAnimations": [],
+      "licensedArtFiles": [],
+      "rightsCleared": false,
+      "newOfficialCaste": false,
+      "productionReady": false,
+      "gameplayImplemented": false,
+      "priority": "P2_CONCEPT_AND_MODEL_JOIN"
+    }
+  ],
+  "counts": {
+    "creatorSourceUrls": 11,
+    "subjects": 13,
+    "fandomTitanCrosswalk": 1,
+    "visualGameFramesReviewed": 0,
+    "approvedSprites": 0,
+    "rightsCleared": 0,
+    "officialNewCastes": 0
+  },
+  "highPriority": [
+    "Titan initial vs final vs retail model",
+    "Otago concept vs in-game hull",
+    "A20 vs M41A design distinction",
+    "GEM-80/Beam Turret detached projectiles",
+    "Cerberus satellite modules and modes"
+  ],
+  "policy": {
+    "authorCreditedPortfolioNotThirdPartyReuseGrant": true,
+    "artFromConceptNotFinalGameMeshWithoutComparison": true,
+    "notEveryNamedArtSourceVisualAngleConfirmed": true,
+    "oneAssetPerPartAndFrame": true,
+    "existingBaseEntitiesNeverAutoDuplicated": true
+  }
+}
