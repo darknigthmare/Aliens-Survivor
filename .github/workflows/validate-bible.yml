@@ -371,6 +371,20 @@ jobs:
         with:
           name: aliens-fandom-p1-identity-evidence-v97
           path: data/franchise/references/fandom-p1-manual-arcade-source-audit-v97.json
+      - name: Validate source-only Fandom P2 media/edition audit v0.98
+        run: |
+          python3 scripts/validate_fandom_p2_v98.py
+          python3 scripts/export_fandom_p2_v98.py --summary > /tmp/alien-p2-v98-summary.json
+          python3 -c 'import json; d=json.load(open("/tmp/alien-p2-v98-summary.json")); assert d["originalP2"] == 128 and d["researchQAOrders"] == 768 and d["licensedPNGFiles"] == 0 and d["productionReady"] == 0'
+          python3 scripts/export_fandom_p2_v98.py --csv > /tmp/alien-p2-v98-qa.csv
+      - name: Archive 128 P2 source and edition QA dossiers
+        uses: actions/upload-artifact@v4
+        with:
+          name: aliens-fandom-p2-128-768-qa-v98
+          path: |
+            /tmp/alien-p2-v98-summary.json
+            /tmp/alien-p2-v98-qa.csv
+            data/franchise/references/fandom-p2-media-edition-triage-v98.json
       - name: Setup Node for isolated simulation spike
         uses: actions/setup-node@v4
         with:
