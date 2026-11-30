@@ -2144,6 +2144,147 @@
       "productionReady": false,
       "copyPermitted": false,
       "rights": "not_cleared"
+    },
+    {
+      "id": "v75-052",
+      "targetType": "new_game_reference",
+      "targetId": "fte21-monica-sn-th-340r-",
+      "name": "Monica (SN/TH/340R)",
+      "work": "FTE21",
+      "sourceIds": [
+        "FTE_ENEMIES",
+        "FTE_PATCH"
+      ],
+      "sourceClassification": "creature",
+      "importantDistinction": "Unique Drone-like campaign elite, named identity; not separate biological caste",
+      "variantTag": "boss_named_Xenomorph",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "front",
+        "left",
+        "right",
+        "back",
+        "head",
+        "tail",
+        "attack_phases",
+        "death"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "head",
+        "tail",
+        "ambush",
+        "retreat",
+        "pounce"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-053",
+      "targetType": "new_game_reference",
+      "targetId": "fte21-irradiated-spitter",
+      "name": "Irradiated Spitter",
+      "work": "FTE21",
+      "sourceIds": [
+        "FTE_ENEMIES",
+        "FTE_PATCH"
+      ],
+      "sourceClassification": "creature",
+      "importantDistinction": "Radioactive game elite with larger acid pools; not standard Spitter recolor",
+      "variantTag": "elite_game_variant",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "front",
+        "left",
+        "right",
+        "back",
+        "head",
+        "tail",
+        "attack_phases",
+        "death"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "luminescence",
+        "acid_projectile",
+        "puddle"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-054",
+      "targetType": "new_game_reference",
+      "targetId": "fte21-elite-drone",
+      "name": "Elite Drone",
+      "work": "FTE21",
+      "sourceIds": [
+        "FTE_ENEMIES",
+        "FTE_PATCH"
+      ],
+      "sourceClassification": "creature",
+      "importantDistinction": "Challenge/miniboss state may share Drone mesh; do not count new caste from encounter name",
+      "variantTag": "elite_game_variant",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "front",
+        "left",
+        "right",
+        "back",
+        "head",
+        "tail",
+        "attack_phases",
+        "death"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "status_effect",
+        "ambush"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
+    },
+    {
+      "id": "v75-055",
+      "targetType": "new_game_reference",
+      "targetId": "fte21-pathogen-blight",
+      "name": "Pathogen Blight",
+      "work": "FTE21",
+      "sourceIds": [
+        "FTE_PATHOGEN",
+        "FTE_PATCH"
+      ],
+      "sourceClassification": "creature",
+      "importantDistinction": "Official Pathogen DLC enemy with destroyable bomb and corrosive pool; separate projectile",
+      "variantTag": "pathogen_mutation",
+      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "requiredViews": [
+        "front",
+        "left",
+        "right",
+        "back",
+        "head",
+        "tail",
+        "attack_phases",
+        "death"
+      ],
+      "atomicProductionParts": [
+        "body",
+        "acid_bomb",
+        "blast",
+        "pool"
+      ],
+      "anglesVisuallyInspected": [],
+      "productionReady": false,
+      "copyPermitted": false,
+      "rights": "not_cleared"
     }
   ],
   "variantPolicies": [
@@ -2221,8 +2362,8 @@
     }
   ],
   "review": {
-    "dossiers": 51,
-    "creatureOrBioform": 26,
+    "dossiers": 55,
+    "creatureOrBioform": 30,
     "weapon": 25,
     "bioformSourceTargets": 14,
     "originalArtistModelTargets": 12,
@@ -2231,6 +2372,7 @@
     "approvedAngles": 0,
     "spritesApproved": 0,
     "clearanceConfirmed": 0,
-    "nonCanonicalOrUnverifiedIdentities": 3
+    "nonCanonicalOrUnverifiedIdentities": 3,
+    "addedNamedFTEEliteResearch": 4
   }
 }
