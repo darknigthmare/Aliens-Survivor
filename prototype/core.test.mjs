@@ -1,5 +1,5 @@
 import test from "node:test";import assert from "node:assert/strict";import fs from "node:fs";
-import {create,step,choose,layout,field,center,COLS,TILE,move,fits,clearLine,addEnemy,addHatchlingCluster,snapshot,IDS,TICK,DURATION,deploy,evolve,toggleDoor,DOOR_DEFS,doorCenter,rebuildNav,pathClear,WEAPON_DEFS,ELITE_TIMES,PASSIVE_IDS,passiveSlots,passiveRank,equipWeapon,raisePassive,upgradeOffers,MISSION_DEFS,CACHE_DEFS,interactCache,cacheCount,canExtract,FLOODED_ZONES,COOLANT_BANKS,HEAT_ZONES,FREIGHT_STACKS,inFloodZone,inCoolantBank,inHeatZone,nearFreight,isEnemyConcealed} from "./core.mjs";
+import {create,step,choose,layout,field,center,COLS,TILE,move,fits,clearLine,addEnemy,addHatchlingCluster,snapshot,IDS,TICK,DURATION,deploy,evolve,toggleDoor,DOOR_DEFS,doorCenter,rebuildNav,pathClear,WEAPON_DEFS,ELITE_TIMES,PASSIVE_IDS,passiveSlots,passiveRank,equipWeapon,raisePassive,upgradeOffers,MISSION_DEFS,CACHE_DEFS,interactCache,cacheCount,canExtract,FLOODED_ZONES,COOLANT_BANKS,HEAT_ZONES,FREIGHT_STACKS,VENT_NODES,TUNNEL_NODES,SCAFFOLD_POSTS,RAIL_TRACKS,HULL_HATCH,inFloodZone,inCoolantBank,inHeatZone,nearFreight,isEnemyConcealed} from "./core.mjs";
 import {serializeRun,restoreRun} from "./save.mjs";
 const at=(x,y)=>y*COLS+x;
 const read=f=>JSON.parse(fs.readFileSync(new URL("../data/"+f+".json",import.meta.url),"utf8"));
@@ -381,4 +381,85 @@ test("v87 coverage register tracks fourteen prototype roles but no certified spr
     assert.equal(e.spriteStatus,"missing_not_1to1");
     if(e.gameplayStatus==="prototype_partial")assert(addEnemy(s,e.id,s.p.x+125,s.p.y),e.id);
   }
+});
+
+test("v88 every mapped vent, tunnel, scaffold, rail and maintenance-hatch anchor is physically reachable",()=>{
+  const g=layout();
+  assert.equal(VENT_NODES.length,3);assert.equal(TUNNEL_NODES.length,3);assert.equal(SCAFFOLD_POSTS.length,3);
+  assert.equal(RAIL_TRACKS.length,2);
+  const pts=[...VENT_NODES,...TUNNEL_NODES,...SCAFFOLD_POSTS,HULL_HATCH,
+    ...RAIL_TRACKS.flatMap(t=>[t.from,t.to])];
+  for(const p of pts)assert(fits(g,p.x,p.y,10),p.id||"rail point");
+});
+const v88AmbushScenarios=[
+ ["duct","ori_duct_stalker",[14,18],[17,18],"ventWindup",28,"ventTicks",17,-1],
+ ["conduit","ori_conduit_lurker",[15,18],[17,18],"foldWindup",31,"foldTicks",14,-1],
+ ["tunnel","ori_tunnel_burster",[7,28],[11,28],"tremorWindup",35,"tremorTicks",20,-1],
+ ["scaffold","ori_scaffold_crawler",[10,27],[6,27],"scaffoldWindup",29,"scaffoldTicks",14,1],
+ ["rail","ori_rail_climber",[12,20],[7,20],"railWindup",23,"railTicks",15,1],
+ ["hatch","ori_vacuum_stowaway",[58,16],[55,16],"hatchWindup",40,"hatchTicks",20,1]
+];
+for(const [i,[name,id,player,position,wind,delay,dash,ticks,direction]] of v88AmbushScenarios){
+  test("v88 "+name+" announces a physical rush with stable save state",()=>{
+    const s=create(321+i);s.nextSpawn=999999;s.p.reload=99999;
+    Object.assign(s.p,center(...player));
+    if(id==="ori_vacuum_stowaway")s.alarmUntil=s.tick+500;
+    const pos=center(...position),e=addEnemy(s,id,pos.x,pos.y);
+    assert(e,id);
+    step(s);assert.equal(e[wind],delay);
+    for(let n=0;n<delay;n++)step(s);
+    assert.equal(e[dash],ticks);
+    const x=e.x;step(s);
+    assert(direction<0?e.x<x:e.x>x,name+" failed movement");
+    assert(fits(s.grid,e.x,e.y,e.r));
+    assert.equal(serializeRun(restoreRun(serializeRun(s))),serializeRun(s));
+  });
+}
+test("v88 rail climber patrols the real rail endpoints when no player approaches",()=>{
+  const s=create(328);s.nextSpawn=999999;s.p.reload=99999;
+  Object.assign(s.p,center(7,28));
+  const pos=center(7,20),e=addEnemy(s,"ori_rail_climber",pos.x,pos.y);
+  assert(e);assert.equal(e.railIndex,0);
+  const x=e.x;step(s);
+  assert(e.x<x);
+  assert(fits(s.grid,e.x,e.y,e.r));
+});
+test("v88 hull-hatch stowaway does not trigger a breach outside a real alarm",()=>{
+  const s=create(329);s.nextSpawn=999999;s.p.reload=99999;
+  Object.assign(s.p,center(58,16));
+  const pos=center(55,16),e=addEnemy(s,"ori_vacuum_stowaway",pos.x,pos.y);
+  assert(e);for(let i=0;i<48;i++)step(s);
+  assert.equal(e.hatchWindup,0);assert.equal(e.hatchTicks,0);
+});
+test("v88 anchored movement never traverses a solid cargo stack",()=>{
+  const s=create(330);s.nextSpawn=999999;s.p.reload=99999;
+  const pos=center(8,16),e=addEnemy(s,"ori_duct_stalker",pos.x,pos.y);
+  assert(e);e.ventAngle=Math.PI;e.ventTicks=20;
+  for(let i=0;i<20;i++){step(s);assert(fits(s.grid,e.x,e.y,e.r));}
+  assert(e.x>7*TILE);
+});
+test("v88 save rejects forged rail index and impossible alarm attack timers",()=>{
+  const s=create(331);s.nextSpawn=999999;
+  const pos=center(7,20),e=addEnemy(s,"ori_rail_climber",pos.x,pos.y);assert(e);
+  const d=JSON.parse(serializeRun(s));
+  const badIndex=structuredClone(d);badIndex.run.enemies[0].railIndex=99;
+  assert.throws(()=>restoreRun(JSON.stringify(badIndex)));
+  const badTimer=structuredClone(d);badTimer.run.enemies[0].railWindup=1000;
+  assert.throws(()=>restoreRun(JSON.stringify(badTimer)));
+});
+test("v88 coverage register contains twenty separately prototyped original roles and zero certified art",()=>{
+  const roster=read("original-expansion").enemies,coverage=read("prototype-kestrel-coverage.v88");
+  assert.equal(roster.length,20);assert.equal(coverage.roles.length,20);
+  assert.equal(coverage.quality.prototypePartial,20);assert.equal(coverage.quality.specOnly,0);
+  assert.equal(coverage.quality.certifiedSprites,0);assert.equal(coverage.quality.fullyIntegratedIntoRelease,0);
+  assert.deepEqual(new Set(coverage.roles.map(x=>x.id)),new Set(roster.map(x=>x.id)));
+  const s=create(332);s.nextSpawn=999999;
+  for(const r of coverage.roles){
+    assert.equal(r.gameplayStatus,"prototype_partial");
+    assert.equal(r.spriteStatus,"missing_not_1to1");
+    assert.equal(r.licensedAssetsCopied,false);
+    assert.equal(r.fullGameIntegration,false);
+    assert(addEnemy(s,r.id,s.p.x+120,s.p.y),r.id);
+  }
+  assert.equal(serializeRun(restoreRun(serializeRun(s))),serializeRun(s));
 });
