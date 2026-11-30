@@ -399,7 +399,7 @@ const v88AmbushScenarios=[
  ["rail","ori_rail_climber",[12,20],[7,20],"railWindup",23,"railTicks",15,1],
  ["hatch","ori_vacuum_stowaway",[58,16],[55,16],"hatchWindup",40,"hatchTicks",20,1]
 ];
-for(const [i,[name,id,player,position,wind,delay,dash,ticks,direction]] of v88AmbushScenarios){
+for(const [i,[name,id,player,position,wind,delay,dash,ticks,direction]] of v88AmbushScenarios.entries()){
   test("v88 "+name+" announces a physical rush with stable save state",()=>{
     const s=create(321+i);s.nextSpawn=999999;s.p.reload=99999;
     Object.assign(s.p,center(...player));
