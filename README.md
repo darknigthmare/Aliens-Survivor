@@ -1,6 +1,6 @@
 # ALIENS: SURVIVOR
 
-**BIBLE DE JEU — préproduction v0.5, 29 novembre 2026**
+**BIBLE DE JEU — documentation v0.75 (30 novembre 2026), prototype technique v0.65**
 
 Fan-project non officiel : un **survivor-like de survie horrifique dans l'univers Alien**, avec la boucle de progression et les hordes de Vampire Survivors, mais une direction artistique 2D cinématographique fidèle aux références, et une identité de gameplay propre (détecteur de mouvements, acide, munitions, escouade, extraction et reines).
 
@@ -155,3 +155,7 @@ Tous les éléments de contenu de la bible sont **PLANIFIÉS**, sauf preuve expl
 ## v0.74 — Réparer les mauvaises références de jeux
 
 [Chapitre 104](docs/bible/104_GAMES_SOURCE_ATTRIBUTION_QA.md), [registre v0.74](data/franchise/references/game-frame-evidence-v74.json) : **87 fiches v0.68 corrigées dans huit familles**, 79 dossiers d'audit ciblés et 29 sources documentaires, cinq vignettes examinées seulement en petit format. La vraie fiche Alien Trilogy MobyGames **1267** remplace l'ID incorrect 1960. Variantes Konami Japon/international, versions allemandes de Trilogy, jeux UK et US d'Aliens 1986 distincts. Tests automatisés et exports de tâches JSON/CSV ; aucun sprite 1:1 homologué ni droit acquis.
+
+## v0.75 — Références et manques de toutes les castes et armes
+
+[Chapitre 105](docs/bible/105_CASTES_ARMES_COVERAGE.md), [55 fiches prioritaires](data/franchise/references/caste-weapon-actionability-v75.json) et [audit dynamique des 12 registres](scripts/audit_castes_weapons_v75.py) : **8 bioformes historiquement sans source enrichies**, **52 liens additionnels sur 26 bioformes**, **32 fiches d’arsenal** et **11 fiches d’armes proposées** renforcées, 36 pages de preuves/provenances ciblées. 4 identités d'armes ambiguës isolées, 12 modèles spécifiques de Dark Descent ajoutés à la recherche, figurines NECA séparées des modèles de films/jeux. La CI produit les **1 328 lignes d'audit non dédupliquées entre registres** en JSON/CSV avec priorités. Aucun sprite final 1:1, aucun droit de redistribution garanti.

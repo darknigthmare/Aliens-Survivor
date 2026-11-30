@@ -169,6 +169,22 @@ jobs:
           path: |
             /tmp/asset-research-v74.json
             /tmp/asset-research-v74.csv
+      - name: Validate v0.75 missing caste and weapon sources across 12 registries
+        run: |
+          python3 scripts/validate_caste_weapon_sources_v75.py
+          python3 scripts/audit_castes_weapons_v75.py --validate
+          python3 scripts/audit_castes_weapons_v75.py --summary > /tmp/castes-weapons-coverage-v75-summary.json
+          python3 scripts/audit_castes_weapons_v75.py --csv > /tmp/castes-weapons-coverage-v75.csv
+          python3 scripts/audit_castes_weapons_v75.py > /tmp/castes-weapons-coverage-v75.json
+          python3 -c 'import json; d=json.load(open("/tmp/castes-weapons-coverage-v75.json")); assert d["summary"]["auditRecords"] >= 1300 and d["summary"]["productionReady"] == 0'
+      - name: Upload full caste and weapon gap workorders v0.75
+        uses: actions/upload-artifact@v4
+        with:
+          name: castes-weapons-all-registries-v75
+          path: |
+            /tmp/castes-weapons-coverage-v75-summary.json
+            /tmp/castes-weapons-coverage-v75.csv
+            /tmp/castes-weapons-coverage-v75.json
       - name: Setup Node for isolated simulation spike
         uses: actions/setup-node@v4
         with:
