@@ -50,3 +50,10 @@ python3 scripts/build_production_workorders.py --csv > /tmp/alien-survivor-worko
 ```
 
 La validation contrôle les SHA des deux miroirs, 59 dossiers, 19 familles, la non-livraison d'art et **472 nouvelles étapes** sans altérer les **125 tâches artistiques** ni les **20 rôles originaux déjà prototypés**. Le corpus entier est audité à travers le référentiel central ; les données ne prétendent pas que toutes les œuvres jamais publiées ont été lues, ni qu'une image ou un build rare a été personnellement inspecté.
+
+
+## Correctifs de provenance vérifiés
+
+La sortie commerciale de **Operation: Aliens** (Tiger LCD, modèle souvent daté de 1994) est **contestée** : l'existence d'un programme émulé et de l'appareil photographié n'est pas une preuve suffisante d'une commercialisation générale. La file d'audit porte explicitement `DISPUTED_SECONDARY_SOURCES`.
+
+La publication Marvel **Alien, Predator & Planet of the Apes CGD 2026** est un recueil de récits séparés, non un crossover cinématographique unique. Le vaisseau du jeu de rôle *Rapture Protocol* est identifié par Free League comme **USS Fidanza**, et les vingt miniatures sont un produit indépendant. *Operation Leading Edge* demeure étiqueté précommande par l'éditeur à la date du relevé.
