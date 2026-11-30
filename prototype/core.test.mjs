@@ -1,5 +1,5 @@
 import test from "node:test";import assert from "node:assert/strict";import fs from "node:fs";
-import {create,step,choose,layout,field,center,COLS,TILE,move,fits,clearLine,addEnemy,addHatchlingCluster,snapshot,IDS,TICK,DURATION,deploy,evolve,toggleDoor,DOOR_DEFS,doorCenter,rebuildNav,pathClear,WEAPON_DEFS,ELITE_TIMES,PASSIVE_IDS,passiveSlots,passiveRank,equipWeapon,raisePassive,upgradeOffers,MISSION_DEFS,CACHE_DEFS,interactCache,cacheCount,canExtract,FLOODED_ZONES,COOLANT_BANKS,inFloodZone,inCoolantBank,isEnemyConcealed} from "./core.mjs";
+import {create,step,choose,layout,field,center,COLS,TILE,move,fits,clearLine,addEnemy,addHatchlingCluster,snapshot,IDS,TICK,DURATION,deploy,evolve,toggleDoor,DOOR_DEFS,doorCenter,rebuildNav,pathClear,WEAPON_DEFS,ELITE_TIMES,PASSIVE_IDS,passiveSlots,passiveRank,equipWeapon,raisePassive,upgradeOffers,MISSION_DEFS,CACHE_DEFS,interactCache,cacheCount,canExtract,FLOODED_ZONES,COOLANT_BANKS,HEAT_ZONES,FREIGHT_STACKS,inFloodZone,inCoolantBank,inHeatZone,nearFreight,isEnemyConcealed} from "./core.mjs";
 import {serializeRun,restoreRun} from "./save.mjs";
 const at=(x,y)=>y*COLS+x;
 const read=f=>JSON.parse(fs.readFileSync(new URL("../data/"+f+".json",import.meta.url),"utf8"));
@@ -280,6 +280,105 @@ test("v86 coverage register enumerates exactly nine available original prototype
     assert.equal(entry.spriteStatus,"missing_not_1to1");
     assert.equal(entry.licensedAssetsCopied,false);
     const e=addEnemy(s,entry.id,s.p.x+120,s.p.y);
-    assert.equal(Boolean(e),entry.gameplayStatus==="prototype_partial",entry.id);
+    if(entry.gameplayStatus==="prototype_partial")assert(e,entry.id); // historical snapshots do not forbid later implementations
+  }
+});
+
+test("v87 two physical cargo stacks preserve six-room connectivity and two heat bays",()=>{
+  const g=layout();
+  assert.equal(HEAT_ZONES.length,2);assert.equal(FREIGHT_STACKS.length,2);
+  for(const z of HEAT_ZONES)assert(fits(g,(z.x+z.w/2)*TILE,(z.y+z.h/2)*TILE,10));
+  for(const z of FREIGHT_STACKS)assert(!fits(g,(z.x+.5)*TILE,(z.y+.5)*TILE,8));
+  const dist=field(g,21*COLS+7);
+  for(const [x,y] of [[7,21],[25,7],[25,25],[42,25],[57,20],[25,38]])assert(dist[y*COLS+x]>=0);
+});
+test("v87 ash guard deposits dust only after a heat-lane telegraph",()=>{
+  const s=create(211);s.nextSpawn=999999;s.p.reload=99999;
+  Object.assign(s.p,center(41,25));
+  const pos=center(43,25),e=addEnemy(s,"ori_ash_guard",pos.x,pos.y);
+  assert(e&&inHeatZone(e.x,e.y));
+  step(s);assert.equal(e.ashWindup,32);
+  for(let i=0;i<32;i++)step(s);
+  assert(s.p.slow>0);assert(s.effects.some(x=>x.kind==="ash_dust"));
+  assert.equal(serializeRun(restoreRun(serializeRun(s))),serializeRun(s));
+});
+test("v87 flood warrior guards wet areas with a telegraphed short tail sweep",()=>{
+  const s=create(212);s.nextSpawn=999999;s.p.reload=99999;
+  Object.assign(s.p,center(9,25));
+  const pos=center(11,25),e=addEnemy(s,"ori_flood_warrior",pos.x,pos.y);
+  assert(e&&inFloodZone(e.x,e.y));
+  step(s);assert.equal(e.floodWindup,30);
+  for(let i=0;i<30;i++)step(s);
+  assert(s.p.hp<100);assert(s.effects.some(x=>x.kind==="water_sweep"));
+  assert.equal(serializeRun(restoreRun(serializeRun(s))),serializeRun(s));
+});
+test("v87 drain skimmer launches a physical shore jump from wet tiles",()=>{
+  const s=create(213);s.nextSpawn=999999;s.p.reload=99999;
+  Object.assign(s.p,center(9,25));
+  const pos=center(13,25),e=addEnemy(s,"ori_drain_skimmer",pos.x,pos.y);
+  assert(e&&inFloodZone(e.x,e.y));
+  step(s);assert.equal(e.shoreWindup,23);
+  for(let i=0;i<23;i++)step(s);
+  assert.equal(e.shoreTicks,16);
+  const x=e.x;step(s);assert(e.x<x);
+  assert.equal(serializeRun(restoreRun(serializeRun(s))),serializeRun(s));
+});
+test("v87 thermal scout tracks activated plant heat instead of fictional heat vision",()=>{
+  const s=create(214);s.nextSpawn=999999;s.p.reload=99999;
+  Object.assign(s.p,center(43,25));
+  const pos=center(41,25),e=addEnemy(s,"ori_thermal_scout",pos.x,pos.y);
+  assert(e&&inHeatZone(s.p.x,s.p.y));
+  step(s);assert(e.thermalMarkUntil>s.tick);assert(e.thermalAlertReady>s.tick);
+  assert.equal(serializeRun(restoreRun(serializeRun(s))),serializeRun(s));
+});
+test("v87 freight runner winds up near solid containers and respects world collision",()=>{
+  const s=create(215);s.nextSpawn=999999;s.p.reload=99999;
+  Object.assign(s.p,center(13,19));
+  const pos=center(8,18),e=addEnemy(s,"ori_freight_runner",pos.x,pos.y);
+  assert(e&&nearFreight(e.x,e.y));
+  step(s);assert.equal(e.freightWindup,25);
+  for(let i=0;i<25;i++)step(s);
+  assert.equal(e.freightTicks,19);
+  const x=e.x;step(s);assert(e.x>x);
+  assert(fits(s.grid,e.x,e.y,e.r));
+  assert.equal(serializeRun(restoreRun(serializeRun(s))),serializeRun(s));
+});
+test("v87 save migrates old cargo positions deterministically without changing v5 format",()=>{
+  const s=create(216);
+  const d=JSON.parse(serializeRun(s));assert.equal(d.schemaVersion,5);
+  assert.equal(d.layoutRevision,2);
+  delete d.layoutRevision;
+  const old=center(5,16);d.run.p.x=old.x;d.run.p.y=old.y;
+  const restored=restoreRun(JSON.stringify(d));
+  assert(fits(restored.grid,restored.p.x,restored.p.y,restored.p.r));
+  assert.notDeepEqual({x:restored.p.x,y:restored.p.y},old);
+  assert.equal(serializeRun(restoreRun(serializeRun(restored))),serializeRun(restored));
+});
+test("v87 new saves reject tampered positions within physical cargo blockers",()=>{
+  const s=create(217),d=JSON.parse(serializeRun(s)),old=center(5,16);
+  d.run.p.x=old.x;d.run.p.y=old.y;
+  assert.throws(()=>restoreRun(JSON.stringify(d)));
+});
+test("v87 old sentries and hostile units also migrate if a crate now covers them",()=>{
+  const s=create(218);const e=addEnemy(s,"warrior",s.p.x+120,s.p.y);
+  assert(e);assert(deploy(s));
+  const d=JSON.parse(serializeRun(s)),p=center(5,16);delete d.layoutRevision;
+  for(const item of [d.run.enemies[0],d.run.sentries[0]]){item.x=p.x;item.y=p.y;}
+  const migrated=restoreRun(JSON.stringify(d));
+  assert(fits(migrated.grid,migrated.enemies[0].x,migrated.enemies[0].y,migrated.enemies[0].r));
+  assert(fits(migrated.grid,migrated.sentries[0].x,migrated.sentries[0].y,12));
+});
+test("v87 coverage register tracks fourteen prototype roles but no certified sprite assets",()=>{
+  const roster=read("original-expansion").enemies,coverage=read("prototype-kestrel-coverage.v87");
+  assert.equal(coverage.roles.length,20);
+  assert.equal(coverage.quality.prototypePartial,14);
+  assert.equal(coverage.quality.specOnly,6);
+  assert.equal(coverage.quality.certifiedSprites,0);
+  assert.deepEqual(new Set(coverage.roles.map(x=>x.id)),new Set(roster.map(x=>x.id)));
+  const s=create(219);s.nextSpawn=999999;
+  for(const e of coverage.roles){
+    assert.equal(e.fullGameIntegration,false);
+    assert.equal(e.spriteStatus,"missing_not_1to1");
+    if(e.gameplayStatus==="prototype_partial")assert(addEnemy(s,e.id,s.p.x+125,s.p.y),e.id);
   }
 });

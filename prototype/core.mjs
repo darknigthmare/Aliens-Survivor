@@ -34,9 +34,25 @@ export const COOLANT_BANKS = Object.freeze([
   Object.freeze({id:"compressor_hangar",x:13,y:18,w:6,h:6}),
   Object.freeze({id:"coolant_operations",x:30,y:7,w:7,h:6})
 ]);
+export const HEAT_ZONES = Object.freeze([
+  Object.freeze({id:"workshop_foundry",x:42,y:24,w:6,h:4}),
+  Object.freeze({id:"technical_heatline",x:26,y:37,w:12,h:3})
+]);
+// Physical static crates; their tiles are blocked in layout, never a cosmetic-only obstacle.
+export const FREIGHT_STACKS = Object.freeze([
+  Object.freeze({id:"dock_west",x:4,y:15,w:3,h:3}),
+  Object.freeze({id:"dock_east",x:12,y:14,w:3,h:3})
+]);
 const insideArea=(a,x,y)=>x>=a.x*TILE&&y>=a.y*TILE&&x<(a.x+a.w)*TILE&&y<(a.y+a.h)*TILE;
 export const inFloodZone=(x,y)=>FLOODED_ZONES.some(z=>insideArea(z,x,y));
 export const inCoolantBank=(x,y)=>COOLANT_BANKS.some(z=>insideArea(z,x,y));
+export const inHeatZone=(x,y)=>HEAT_ZONES.some(z=>insideArea(z,x,y));
+export const nearFreight=(x,y,limit=115)=>FREIGHT_STACKS.some(z=>{
+  const nearestX=Math.max(z.x*TILE,Math.min(x,(z.x+z.w)*TILE));
+  const nearestY=Math.max(z.y*TILE,Math.min(y,(z.y+z.h)*TILE));
+  return Math.hypot(x-nearestX,y-nearestY)<limit;
+});
+const freightApproach=z=>({x:(z.x+z.w+.5)*TILE,y:(z.y+z.h/2)*TILE});
 const centerArea=a=>({x:(a.x+a.w/2)*TILE,y:(a.y+a.h/2)*TILE});
 export function isEnemyConcealed(s,e,observer=s.p){
   return e.type==="ori_coolant_stalker"&&inCoolantBank(e.x,e.y)&&
@@ -47,6 +63,8 @@ export function layout(){
   const carve = (x,y,w,h)=>{for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)grid[j*COLS+i]=1;};
   ROOMS.forEach(r=>carve(...r));
   [[18,19,37,4],[29,16,4,21],[38,10,17,4],[35,25,6,4]].forEach(r=>carve(...r));
+  for(const z of FREIGHT_STACKS)for(let y=z.y;y<z.y+z.h;y++)
+    for(let x=z.x;x<z.x+z.w;x++)grid[y*COLS+x]=0;
   return grid;
 }
 export const center=(x,y)=>({x:(x+.5)*TILE,y:(y+.5)*TILE});
@@ -148,7 +166,7 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
   const s={grid,p,seed:seed>>>0,rng:(seed>>>0)||1,tick:0,nextId:1,enemies:[],bullets:[],drops:[],acid:[],state:"run",paused:false,offers:[],kills:0,bossSpawned:false,bossDefeated:false,exit:center(57,20),nextSpawn:60,events:[],shot:0,sentries:[],deployReady:0,chests:[],evolved:false,terminal:{...center(31,10),activated:false},doors:Object.fromEntries(DOOR_DEFS.map(d=>[d.id,true])),weaponId,specialization:0,enemyShots:[],effects:[],supportWeapons:[],extraPassives:{},zones:[],mines:[],strikes:[],radarUntil:0,radarRange:0,eliteMilestones:[],missionId,cacheTerminals:CACHE_DEFS.map(c=>({...c,claimed:false})),alarmUntil:0};
   rebuildNav(s);return s;
 }
-const stats={warrior:{hp:34,r:10,speed:70,damage:8,xp:3},hugger:{hp:10,r:6,speed:118,damage:4,xp:2},egg:{hp:18,r:12,speed:0,damage:0,xp:2},spitter:{hp:28,r:10,speed:55,damage:5,xp:4},security_synth:{hp:50,r:11,speed:45,damage:7,xp:5},ori_hatchling_cluster:{hp:9,r:5,speed:105,damage:3,xp:1},ori_pressure_hunter:{hp:45,r:11,speed:65,damage:12,xp:5},ori_hive_sentinel:{hp:80,r:14,speed:42,damage:10,xp:8},ori_resin_worker:{hp:38,r:10,speed:46,damage:5,xp:4},ori_acid_ambusher:{hp:32,r:10,speed:48,damage:6,xp:4},ori_brine_runner:{hp:29,r:9,speed:55,damage:7,xp:4},ori_slag_bulwark:{hp:105,r:16,speed:32,damage:14,xp:10},ori_coolant_stalker:{hp:32,r:10,speed:62,damage:8,xp:5},ori_chamber_guardian:{hp:83,r:15,speed:42,damage:11,xp:9},elite:{hp:220,r:17,speed:55,damage:16,xp:15}};
+const stats={warrior:{hp:34,r:10,speed:70,damage:8,xp:3},hugger:{hp:10,r:6,speed:118,damage:4,xp:2},egg:{hp:18,r:12,speed:0,damage:0,xp:2},spitter:{hp:28,r:10,speed:55,damage:5,xp:4},security_synth:{hp:50,r:11,speed:45,damage:7,xp:5},ori_hatchling_cluster:{hp:9,r:5,speed:105,damage:3,xp:1},ori_pressure_hunter:{hp:45,r:11,speed:65,damage:12,xp:5},ori_hive_sentinel:{hp:80,r:14,speed:42,damage:10,xp:8},ori_resin_worker:{hp:38,r:10,speed:46,damage:5,xp:4},ori_acid_ambusher:{hp:32,r:10,speed:48,damage:6,xp:4},ori_brine_runner:{hp:29,r:9,speed:55,damage:7,xp:4},ori_slag_bulwark:{hp:105,r:16,speed:32,damage:14,xp:10},ori_coolant_stalker:{hp:32,r:10,speed:62,damage:8,xp:5},ori_chamber_guardian:{hp:83,r:15,speed:42,damage:11,xp:9},ori_ash_guard:{hp:64,r:12,speed:43,damage:10,xp:6},ori_flood_warrior:{hp:72,r:15,speed:47,damage:11,xp:7},ori_drain_skimmer:{hp:27,r:9,speed:72,damage:7,xp:4},ori_thermal_scout:{hp:26,r:9,speed:68,damage:5,xp:4},ori_freight_runner:{hp:35,r:10,speed:91,damage:9,xp:5},elite:{hp:220,r:17,speed:55,damage:16,xp:15}};
 export function addEnemy(s,type,x,y){
   if(!Object.hasOwn(stats,type)||!fits(s.grid,x,y,stats[type].r)||s.enemies.length>=ENEMY_CAP)return null;
   const e={...stats[type],id:s.nextId++,type,x,y,nextHit:0,hatch:0,...(["spitter","security_synth","ori_acid_ambusher"].includes(type)?{windup:0,spitReady:0,aimAngle:0}:{}),
@@ -157,7 +175,12 @@ export function addEnemy(s,type,x,y){
     ...(type==="ori_resin_worker"?{resinWindup:0,resinReady:0}:{}),
     ...(type==="ori_slag_bulwark"?{facingAngle:Math.atan2(s.p.y-y,s.p.x-x),guardBrokenUntil:0,debrisWindup:0,debrisReady:0,debrisAngle:0}:{}),
     ...(type==="ori_coolant_stalker"?{ambushWindup:0,ambushTicks:0,ambushAngle:0,ambushReady:0}:{}),
-    ...(type==="ori_chamber_guardian"?{tailWindup:0,tailReady:0,tailAngle:0}:{})};
+    ...(type==="ori_chamber_guardian"?{tailWindup:0,tailReady:0,tailAngle:0}:{}),
+    ...(type==="ori_ash_guard"?{ashWindup:0,ashReady:0,ashAngle:0}:{}),
+    ...(type==="ori_flood_warrior"?{floodWindup:0,floodReady:0,floodAngle:0}:{}),
+    ...(type==="ori_drain_skimmer"?{shoreWindup:0,shoreTicks:0,shoreAngle:0,shoreReady:0}:{}),
+    ...(type==="ori_thermal_scout"?{thermalMarkUntil:0,thermalAlertReady:0}:{}),
+    ...(type==="ori_freight_runner"?{freightWindup:0,freightTicks:0,freightAngle:0,freightReady:0}:{})};
   if(type==="ori_hatchling_cluster")e.groupId=e.id;
   s.enemies.push(e);return e;
 }
@@ -340,8 +363,14 @@ export function step(s,input={}){
   if(s.tick>=s.nextSpawn){
     const alarm=s.tick<s.alarmUntil;
     const roll=random(s);
+    const biomeRoll=seconds>95?random(s):1;
     const hasEgg=s.enemies.some(e=>e.type==="egg"&&!e.dead);
-    const type=alarm&&roll<.18?"ori_pressure_hunter":alarm&&roll<.45?"hugger":
+    const type=seconds>165&&biomeRoll<.06?"ori_thermal_scout":
+      seconds>145&&biomeRoll<.12?"ori_freight_runner":
+      seconds>135&&biomeRoll<.18?"ori_ash_guard":
+      seconds>120&&biomeRoll<.24?"ori_flood_warrior":
+      seconds>95&&biomeRoll<.30?"ori_drain_skimmer":
+      alarm&&roll<.18?"ori_pressure_hunter":alarm&&roll<.45?"hugger":
       seconds>80&&hasEgg&&roll<.08?"ori_hive_sentinel":
       seconds>110&&roll<.13?"ori_acid_ambusher":
       seconds>50&&hasEgg&&roll<.15?"ori_resin_worker":
@@ -445,6 +474,71 @@ export function step(s,input={}){
         e.tailAngle=Math.atan2(p.y-e.y,p.x-e.x);e.tailWindup=26;e.tailReady=s.tick+165;continue;
       }
     }
+    if(e.type==="ori_ash_guard"){
+      if(e.ashWindup>0){
+        if(--e.ashWindup===0){
+          const toward=Math.atan2(p.y-e.y,p.x-e.x);
+          const delta=Math.atan2(Math.sin(toward-e.ashAngle),Math.cos(toward-e.ashAngle));
+          if(d<122&&Math.abs(delta)<1.15&&clearLine(s.grid,e,p))p.slow=Math.max(p.slow,40);
+          if(s.effects.length<300)s.effects.push({x:e.x,y:e.y,range:105,angle:e.ashAngle,half:1.15,until:s.tick+14,kind:"ash_dust"});
+          e.ashReady=s.tick+180;
+        }
+        continue;
+      }
+      if(inHeatZone(e.x,e.y)&&d<135&&s.tick>=e.ashReady&&clearLine(s.grid,e,p)){
+        e.ashAngle=Math.atan2(p.y-e.y,p.x-e.x);e.ashWindup=32;continue;
+      }
+    }
+    if(e.type==="ori_flood_warrior"){
+      if(e.floodWindup>0){
+        if(--e.floodWindup===0){
+          const toward=Math.atan2(p.y-e.y,p.x-e.x);
+          const delta=Math.atan2(Math.sin(toward-e.floodAngle),Math.cos(toward-e.floodAngle));
+          if(d<90&&Math.abs(delta)<1.25&&clearLine(s.grid,e,p))
+            damage(s,Math.max(1,e.damage-p.armor));
+          if(s.effects.length<300)s.effects.push({x:e.x,y:e.y,range:88,angle:e.floodAngle,half:1.25,until:s.tick+12,kind:"water_sweep"});
+          e.floodReady=s.tick+175;
+        }
+        continue;
+      }
+      if(inFloodZone(e.x,e.y)&&d<100&&s.tick>=e.floodReady&&clearLine(s.grid,e,p)){
+        e.floodAngle=Math.atan2(p.y-e.y,p.x-e.x);e.floodWindup=30;continue;
+      }
+    }
+    if(e.type==="ori_drain_skimmer"){
+      if(e.shoreTicks>0){
+        const ox=e.x,oy=e.y,amount=188/TICK;
+        e.shoreTicks--;move(s.grid,e,Math.cos(e.shoreAngle)*amount,Math.sin(e.shoreAngle)*amount);
+        if(Math.hypot(e.x-ox,e.y-oy)<amount*.3)e.shoreTicks=0;
+        if(dist(e,p)<e.r+p.r+3&&s.tick>=e.nextHit&&clearLine(s.grid,e,p)){
+          damage(s,Math.max(1,e.damage-p.armor));e.nextHit=s.tick+50;e.shoreTicks=0;
+        }
+        continue;
+      }
+      if(e.shoreWindup>0){if(--e.shoreWindup===0)e.shoreTicks=16;continue;}
+      if(inFloodZone(e.x,e.y)&&d>50&&d<160&&s.tick>=e.shoreReady&&clearLine(s.grid,e,p)){
+        e.shoreAngle=Math.atan2(p.y-e.y,p.x-e.x);e.shoreWindup=23;e.shoreReady=s.tick+170;continue;
+      }
+    }
+    if(e.type==="ori_freight_runner"){
+      if(e.freightTicks>0){
+        const ox=e.x,oy=e.y,amount=232/TICK;
+        e.freightTicks--;move(s.grid,e,Math.cos(e.freightAngle)*amount,Math.sin(e.freightAngle)*amount);
+        if(Math.hypot(e.x-ox,e.y-oy)<amount*.3)e.freightTicks=0;
+        if(dist(e,p)<e.r+p.r+3&&s.tick>=e.nextHit&&clearLine(s.grid,e,p)){
+          damage(s,Math.max(1,e.damage-p.armor));e.nextHit=s.tick+50;e.freightTicks=0;
+        }
+        continue;
+      }
+      if(e.freightWindup>0){if(--e.freightWindup===0)e.freightTicks=19;continue;}
+      if(nearFreight(e.x,e.y)&&d>70&&d<255&&s.tick>=e.freightReady&&clearLine(s.grid,e,p)){
+        e.freightAngle=Math.atan2(p.y-e.y,p.x-e.x);e.freightWindup=25;e.freightReady=s.tick+170;continue;
+      }
+    }
+    if(e.type==="ori_thermal_scout"&&inHeatZone(p.x,p.y)){
+      e.thermalMarkUntil=s.tick+100;
+      if(s.tick>=e.thermalAlertReady){event(s,"Éclaireur attiré par les machines chaudes.");e.thermalAlertReady=s.tick+240;}
+    }
     if(e.type==="ori_resin_worker"){
       if(e.resinWindup>0){
         if(--e.resinWindup===0){
@@ -473,6 +567,30 @@ export function step(s,input={}){
       if(d<300&&d>65&&clearLine(s.grid,e,p)){if(s.tick>=e.spitReady){e.windup=36;e.aimAngle=Math.atan2(p.y-e.y,p.x-e.x);}continue;}
     }
     let dest=p;
+    // Avoid fabricated thermal sensors: the scout responds to known plant heat zones.
+    if(e.type==="ori_thermal_scout"&&e.thermalMarkUntil<=s.tick&&d>180){
+      const sites=HEAT_ZONES.map(centerArea).filter(z=>pathClear(s.grid,e,z,e.r));
+      sites.sort((a,b)=>dist(e,a)-dist(e,b));
+      if(sites.length)dest=sites[0];
+    }
+    if(e.type==="ori_ash_guard"&&d>145){
+      if(inHeatZone(e.x,e.y))dest=e;
+      else{
+        const sites=HEAT_ZONES.map(centerArea).filter(z=>pathClear(s.grid,e,z,e.r));
+        sites.sort((a,b)=>dist(e,a)-dist(e,b));if(sites.length)dest=sites[0];
+      }
+    }
+    if(e.type==="ori_flood_warrior"&&d>145){
+      if(inFloodZone(e.x,e.y))dest=e;
+      else{
+        const sites=FLOODED_ZONES.map(centerArea).filter(z=>pathClear(s.grid,e,z,e.r));
+        sites.sort((a,b)=>dist(e,a)-dist(e,b));if(sites.length)dest=sites[0];
+      }
+    }
+    if(e.type==="ori_freight_runner"&&!nearFreight(e.x,e.y)&&d>160){
+      const sites=FREIGHT_STACKS.map(freightApproach).filter(z=>pathClear(s.grid,e,z,e.r));
+      sites.sort((a,b)=>dist(e,a)-dist(e,b));if(sites.length)dest=sites[0];
+    }
     // Industrial ecology: wet pads favor brine locomotion, dry decks slow it.
     if(e.type==="ori_brine_runner"&&inFloodZone(e.x,e.y)&&d>45&&d<195){
       const vx=p.x-e.x,vy=p.y-e.y,len=Math.max(1,Math.hypot(vx,vy));
@@ -528,7 +646,10 @@ export function step(s,input={}){
       if(dest===e&&nav[i]>=0&&dist(e,here)>2&&pathClear(s.grid,e,here,e.r))dest=here;
     }
     const l=dist(e,dest);
-    if(l>2){const rawSpeed=e.type==="ori_brine_runner"?(inFloodZone(e.x,e.y)?138:54):e.speed;
+    if(l>2){const rawSpeed=e.type==="ori_brine_runner"?(inFloodZone(e.x,e.y)?138:54):
+        e.type==="ori_drain_skimmer"?(inFloodZone(e.x,e.y)?126:51):
+        e.type==="ori_flood_warrior"?(inFloodZone(e.x,e.y)?50:38):
+        e.type==="ori_thermal_scout"&&e.thermalMarkUntil>s.tick?e.speed*1.35:e.speed;
       const amount=Math.min(l,rawSpeed/TICK);move(s.grid,e,(dest.x-e.x)/l*amount,(dest.y-e.y)/l*amount);}
     if(dist(e,p)<e.r+p.r+3&&s.tick>=e.nextHit&&clearLine(s.grid,e,p)){
       damage(s,Math.max(1,e.damage-p.armor));e.nextHit=s.tick+50;if(e.type==="hugger")p.slow=60;
