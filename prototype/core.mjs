@@ -68,6 +68,36 @@ export function layout(){
   return grid;
 }
 export const center=(x,y)=>({x:(x+.5)*TILE,y:(y+.5)*TILE});
+// Physical, traversable anchor sites in the ORIGINAL debug outpost, not cinematic assets.
+export const VENT_NODES=Object.freeze([
+  Object.freeze({id:"vent_hangar",...center(17,18)}),
+  Object.freeze({id:"vent_operations",...center(30,10)}),
+  Object.freeze({id:"vent_workshop",...center(45,28)})
+]);
+export const TUNNEL_NODES=Object.freeze([
+  Object.freeze({id:"tunnel_cargo",...center(11,28)}),
+  Object.freeze({id:"tunnel_infirmary",...center(28,30)}),
+  Object.freeze({id:"tunnel_workshop",...center(47,29)})
+]);
+export const SCAFFOLD_POSTS=Object.freeze([
+  Object.freeze({id:"scaffold_hangar",...center(6,27)}),
+  Object.freeze({id:"scaffold_operations",...center(35,12)}),
+  Object.freeze({id:"scaffold_workshop",...center(45,25)})
+]);
+export const RAIL_TRACKS=Object.freeze([
+  Object.freeze({id:"rail_hangar",from:center(4,20),to:center(18,20)}),
+  Object.freeze({id:"rail_operations",from:center(26,7),to:center(37,7)})
+]);
+export const HULL_HATCH=Object.freeze({id:"hull_service_hatch",...center(56,16)});
+const nearAnchors=(e,anchors,radius)=>anchors.some(a=>dist(e,a)<=radius);
+const nearestOpenAnchor=(s,e,anchors)=>anchors
+  .filter(a=>pathClear(s.grid,e,a,e.r))
+  .sort((a,b)=>dist(e,a)-dist(e,b))[0]??null;
+const distanceToRail=(p,t)=>{
+  const dx=t.to.x-t.from.x,dy=t.to.y-t.from.y,len2=dx*dx+dy*dy;
+  const u=Math.max(0,Math.min(1,((p.x-t.from.x)*dx+(p.y-t.from.y)*dy)/len2));
+  return Math.hypot(p.x-(t.from.x+u*dx),p.y-(t.from.y+u*dy));
+};
 export const CACHE_DEFS=Object.freeze([
   Object.freeze({id:"cache_infirmary",...center(28,28)}),
   Object.freeze({id:"cache_workshop",...center(45,26)}),
@@ -166,7 +196,7 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
   const s={grid,p,seed:seed>>>0,rng:(seed>>>0)||1,tick:0,nextId:1,enemies:[],bullets:[],drops:[],acid:[],state:"run",paused:false,offers:[],kills:0,bossSpawned:false,bossDefeated:false,exit:center(57,20),nextSpawn:60,events:[],shot:0,sentries:[],deployReady:0,chests:[],evolved:false,terminal:{...center(31,10),activated:false},doors:Object.fromEntries(DOOR_DEFS.map(d=>[d.id,true])),weaponId,specialization:0,enemyShots:[],effects:[],supportWeapons:[],extraPassives:{},zones:[],mines:[],strikes:[],radarUntil:0,radarRange:0,eliteMilestones:[],missionId,cacheTerminals:CACHE_DEFS.map(c=>({...c,claimed:false})),alarmUntil:0};
   rebuildNav(s);return s;
 }
-const stats={warrior:{hp:34,r:10,speed:70,damage:8,xp:3},hugger:{hp:10,r:6,speed:118,damage:4,xp:2},egg:{hp:18,r:12,speed:0,damage:0,xp:2},spitter:{hp:28,r:10,speed:55,damage:5,xp:4},security_synth:{hp:50,r:11,speed:45,damage:7,xp:5},ori_hatchling_cluster:{hp:9,r:5,speed:105,damage:3,xp:1},ori_pressure_hunter:{hp:45,r:11,speed:65,damage:12,xp:5},ori_hive_sentinel:{hp:80,r:14,speed:42,damage:10,xp:8},ori_resin_worker:{hp:38,r:10,speed:46,damage:5,xp:4},ori_acid_ambusher:{hp:32,r:10,speed:48,damage:6,xp:4},ori_brine_runner:{hp:29,r:9,speed:55,damage:7,xp:4},ori_slag_bulwark:{hp:105,r:16,speed:32,damage:14,xp:10},ori_coolant_stalker:{hp:32,r:10,speed:62,damage:8,xp:5},ori_chamber_guardian:{hp:83,r:15,speed:42,damage:11,xp:9},ori_ash_guard:{hp:64,r:12,speed:43,damage:10,xp:6},ori_flood_warrior:{hp:72,r:15,speed:47,damage:11,xp:7},ori_drain_skimmer:{hp:27,r:9,speed:72,damage:7,xp:4},ori_thermal_scout:{hp:26,r:9,speed:68,damage:5,xp:4},ori_freight_runner:{hp:35,r:10,speed:91,damage:9,xp:5},elite:{hp:220,r:17,speed:55,damage:16,xp:15}};
+const stats={warrior:{hp:34,r:10,speed:70,damage:8,xp:3},hugger:{hp:10,r:6,speed:118,damage:4,xp:2},egg:{hp:18,r:12,speed:0,damage:0,xp:2},spitter:{hp:28,r:10,speed:55,damage:5,xp:4},security_synth:{hp:50,r:11,speed:45,damage:7,xp:5},ori_hatchling_cluster:{hp:9,r:5,speed:105,damage:3,xp:1},ori_pressure_hunter:{hp:45,r:11,speed:65,damage:12,xp:5},ori_hive_sentinel:{hp:80,r:14,speed:42,damage:10,xp:8},ori_resin_worker:{hp:38,r:10,speed:46,damage:5,xp:4},ori_acid_ambusher:{hp:32,r:10,speed:48,damage:6,xp:4},ori_brine_runner:{hp:29,r:9,speed:55,damage:7,xp:4},ori_slag_bulwark:{hp:105,r:16,speed:32,damage:14,xp:10},ori_coolant_stalker:{hp:32,r:10,speed:62,damage:8,xp:5},ori_chamber_guardian:{hp:83,r:15,speed:42,damage:11,xp:9},ori_ash_guard:{hp:64,r:12,speed:43,damage:10,xp:6},ori_flood_warrior:{hp:72,r:15,speed:47,damage:11,xp:7},ori_drain_skimmer:{hp:27,r:9,speed:72,damage:7,xp:4},ori_thermal_scout:{hp:26,r:9,speed:68,damage:5,xp:4},ori_freight_runner:{hp:35,r:10,speed:91,damage:9,xp:5},ori_duct_stalker:{hp:34,r:9,speed:65,damage:7,xp:5},ori_conduit_lurker:{hp:31,r:9,speed:48,damage:8,xp:5},ori_tunnel_burster:{hp:17,r:7,speed:75,damage:5,xp:3},ori_scaffold_crawler:{hp:37,r:10,speed:62,damage:9,xp:5},ori_rail_climber:{hp:37,r:10,speed:61,damage:9,xp:5},ori_vacuum_stowaway:{hp:44,r:10,speed:52,damage:10,xp:6},elite:{hp:220,r:17,speed:55,damage:16,xp:15}};
 export function addEnemy(s,type,x,y){
   if(!Object.hasOwn(stats,type)||!fits(s.grid,x,y,stats[type].r)||s.enemies.length>=ENEMY_CAP)return null;
   const e={...stats[type],id:s.nextId++,type,x,y,nextHit:0,hatch:0,...(["spitter","security_synth","ori_acid_ambusher"].includes(type)?{windup:0,spitReady:0,aimAngle:0}:{}),
@@ -180,8 +210,19 @@ export function addEnemy(s,type,x,y){
     ...(type==="ori_flood_warrior"?{floodWindup:0,floodReady:0,floodAngle:0}:{}),
     ...(type==="ori_drain_skimmer"?{shoreWindup:0,shoreTicks:0,shoreAngle:0,shoreReady:0}:{}),
     ...(type==="ori_thermal_scout"?{thermalMarkUntil:0,thermalAlertReady:0}:{}),
-    ...(type==="ori_freight_runner"?{freightWindup:0,freightTicks:0,freightAngle:0,freightReady:0}:{})};
+    ...(type==="ori_freight_runner"?{freightWindup:0,freightTicks:0,freightAngle:0,freightReady:0}:{}),
+    ...(type==="ori_duct_stalker"?{ventWindup:0,ventTicks:0,ventAngle:0,ventReady:0}:{}),
+    ...(type==="ori_conduit_lurker"?{foldWindup:0,foldTicks:0,foldAngle:0,foldReady:0}:{}),
+    ...(type==="ori_tunnel_burster"?{tremorWindup:0,tremorTicks:0,tremorAngle:0,tremorReady:0}:{}),
+    ...(type==="ori_scaffold_crawler"?{scaffoldWindup:0,scaffoldTicks:0,scaffoldAngle:0,scaffoldReady:0}:{}),
+    ...(type==="ori_rail_climber"?{railIndex:0,railTarget:0,railWindup:0,railTicks:0,railAngle:0,railReady:0}:{}),
+    ...(type==="ori_vacuum_stowaway"?{hatchWindup:0,hatchTicks:0,hatchAngle:0,hatchReady:0}:{})};
   if(type==="ori_hatchling_cluster")e.groupId=e.id;
+  if(type==="ori_rail_climber"){
+    const proximity=RAIL_TRACKS.map((t,i)=>({i,d:distanceToRail(e,t)})).sort((a,b)=>a.d-b.d);
+    e.railIndex=proximity[0].i;
+    e.railTarget=dist(e,RAIL_TRACKS[e.railIndex].from)<dist(e,RAIL_TRACKS[e.railIndex].to)?0:1;
+  }
   s.enemies.push(e);return e;
 }
 // A cluster is a group of individually collidable juveniles, NOT a single new caste.
