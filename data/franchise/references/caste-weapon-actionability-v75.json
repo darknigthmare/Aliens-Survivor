@@ -267,6 +267,30 @@
       "viewsApproved": [],
       "rights": "not_cleared",
       "usageNote": "Page source identified, no licensed media copied."
+    },
+    "FILM_SENTRY": {
+      "url": "https://propstore.com/the-prop-store-collection/aliens/sentry-gun/",
+      "type": "original_film_prop_or_museum",
+      "assetPixelCompared": false,
+      "viewsApproved": [],
+      "rights": "not_cleared",
+      "usageNote": "1986 Special Edition sentry turret film prop, not Dark Descent in-game turret."
+    },
+    "ES4_UNVERIFIED": {
+      "url": "https://avp.fandom.com/wiki/Category:Prometheus_(film)_weapons",
+      "type": "generic_category_cannot_identify_specific_ES4",
+      "assetPixelCompared": false,
+      "viewsApproved": [],
+      "rights": "not_cleared",
+      "usageNote": "Category page does not prove an ES-4 appears in Prometheus; quarantine."
+    },
+    "BOW_LOCAL": {
+      "url": "https://github.com/darknigthmare/aliens-tantalus-frontier/blob/ca816ca5413b398d6101e25e69092af97bd6c3ed/src/content-core-v50.js",
+      "type": "self_project_original_not_official",
+      "assetPixelCompared": false,
+      "viewsApproved": [],
+      "rights": "not_cleared",
+      "usageNote": "Original project weapon, not franchise canon source; do not use as official 1:1 reference."
     }
   },
   "assetDossiers": [
@@ -1379,11 +1403,12 @@
       "name": "UA 571-C Sentry",
       "work": "mixed-game-weapon",
       "sourceIds": [
+        "FILM_SENTRY",
         "DARK_WEAPONS"
       ],
       "sourceClassification": "weapon",
       "importantDistinction": "Dark Descent in-game turret vs film 1986 special edition prop, avoid merge",
-      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "evidenceStatus": "quarantined_or_version_specific_documentary_source_only",
       "requiredViews": [
         "left",
         "right",
@@ -1450,11 +1475,11 @@
       "name": "ES-4 Electroshock Pistol",
       "work": "mixed-game-weapon",
       "sourceIds": [
-        "FTE_ARMOURY"
+        "ES4_UNVERIFIED"
       ],
       "sourceClassification": "weapon",
       "importantDistinction": "Not confirmed in Prometheus, this source does NOT name ES-4; unresolved, do not produce",
-      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "evidenceStatus": "quarantined_or_version_specific_documentary_source_only",
       "requiredViews": [
         "left",
         "right",
@@ -1485,11 +1510,11 @@
       "name": "Compound Bow original",
       "work": "mixed-game-weapon",
       "sourceIds": [
-        "FTE_ARMOURY"
+        "BOW_LOCAL"
       ],
       "sourceClassification": "weapon",
       "importantDistinction": "Local original adaptation not an authentic franchise rifle; no primary franchise identity",
-      "evidenceStatus": "named_or_primary_page_located_visual_asset_not_approved",
+      "evidenceStatus": "quarantined_or_version_specific_documentary_source_only",
       "requiredViews": [
         "left",
         "right",
@@ -2184,6 +2209,15 @@
         "F86_M41",
         "ROMULUS_F44AA"
       ]
+    },
+    {
+      "name": "ES-4 Electroshock and original Compound Bow",
+      "equivalent": false,
+      "stage": "quarantine_unverified_or_original",
+      "sources": [
+        "ES4_UNVERIFIED",
+        "BOW_LOCAL"
+      ]
     }
   ],
   "review": {
@@ -2193,9 +2227,10 @@
     "bioformSourceTargets": 14,
     "originalArtistModelTargets": 12,
     "originalVideoTurntablesActuallyWatched": 0,
-    "sourcePages": 33,
+    "sourcePages": 36,
     "approvedAngles": 0,
     "spritesApproved": 0,
-    "clearanceConfirmed": 0
+    "clearanceConfirmed": 0,
+    "nonCanonicalOrUnverifiedIdentities": 3
   }
 }
