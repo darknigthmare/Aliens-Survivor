@@ -31,9 +31,22 @@
     "workingjoe": "https://www.artstation.com/artwork/zlvVD",
     "dark": "https://store.steampowered.com/app/1150440/Aliens_Dark_Descent/",
     "rogue": "https://store.steampowered.com/app/1850050/Alien_Rogue_Incursion/",
-    "trilogy": "https://www.mobygames.com/game/1960/alien-trilogy/",
+    "trilogy": "https://www.mobygames.com/game/1267/alien-trilogy/",
     "alien3gun": "https://www.mobygames.com/game/63213/alien3-the-gun/",
-    "evolution": "https://www.mobygames.com/game/64412/avp-evolution/"
+    "evolution": "https://www.mobygames.com/game/64412/avp-evolution/",
+    "avp2RetailScreens": "https://www.mobygames.com/game/5493/aliens-versus-predator-2/screenshots/",
+    "konamiCommunity": "https://thegamehoard.com/2020/03/30/aliens-arcade/",
+    "konamiBossFrame": "https://www.mobygames.com/game/63151/aliens/screenshots/arcade/858763/",
+    "konamiCoopFrame": "https://www.mobygames.com/game/63151/aliens/screenshots/arcade/1078585/",
+    "konamiCorridorFrame": "https://www.mobygames.com/game/63151/aliens/screenshots/arcade/653852/",
+    "avp99Screens": "https://www.mobygames.com/game/1127/aliens-versus-predator/screenshots/",
+    "darkEnemies": "https://www.avpgalaxy.net/games/aliens-dark-descent/enemies/",
+    "roguePlayStation": "https://www.playstation.com/en-us/games/alien-rogue-incursion/",
+    "alien3gunArcade": "https://www.arcade-history.com/game/58/",
+    "trilogyScreens": "https://www.mobygames.com/game/1267/alien-trilogy/screenshots/",
+    "trilogyQueen": "https://www.mobygames.com/game/1267/alien-trilogy/screenshots/dos/34102/",
+    "trilogyFacehugger": "https://www.mobygames.com/game/1267/alien-trilogy/screenshots/playstation/193863/",
+    "evolutionStudio": "https://www.avpgalaxy.net/games/avp-evolution/"
   },
   "games": [
     {
@@ -62,7 +75,7 @@
       "platform": "PC",
       "sourceIds": [
         "avp2",
-        "primal"
+        "avp2RetailScreens"
       ],
       "targets": 12
     },
@@ -125,7 +138,7 @@
       "platform": "Arcade",
       "sourceIds": [
         "konami",
-        "capBoss"
+        "konamiCommunity"
       ],
       "targets": 10
     },
@@ -145,7 +158,7 @@
       "platform": "PC",
       "sourceIds": [
         "classic",
-        "avp2"
+        "avp99Screens"
       ],
       "targets": 12
     },
@@ -166,7 +179,7 @@
       "platform": "PC/console",
       "sourceIds": [
         "dark",
-        "fte"
+        "darkEnemies"
       ],
       "targets": 14
     },
@@ -176,7 +189,7 @@
       "platform": "VR",
       "sourceIds": [
         "rogue",
-        "isolation"
+        "roguePlayStation"
       ],
       "targets": 10
     },
@@ -186,7 +199,7 @@
       "platform": "Sega Arcade",
       "sourceIds": [
         "alien3gun",
-        "konami"
+        "alien3gunArcade"
       ],
       "targets": 9
     },
@@ -196,7 +209,7 @@
       "platform": "PS1/Saturn/PC",
       "sourceIds": [
         "trilogy",
-        "classic"
+        "trilogyScreens"
       ],
       "targets": 12
     },
@@ -206,7 +219,7 @@
       "platform": "Mobile",
       "sourceIds": [
         "evolution",
-        "avp2010gallery"
+        "evolutionStudio"
       ],
       "targets": 8
     }
@@ -1217,7 +1230,7 @@
       "name": "Drone multiplayer",
       "sourceIds": [
         "avp2",
-        "primal"
+        "avp2RetailScreens"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -1235,7 +1248,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "avp2",
+        "primal"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-avp2-002",
@@ -1246,7 +1264,7 @@
       "name": "Runner multiplayer",
       "sourceIds": [
         "avp2",
-        "primal"
+        "avp2RetailScreens"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -1264,7 +1282,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "avp2",
+        "primal"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-avp2-003",
@@ -1275,7 +1298,7 @@
       "name": "Predalien multiplayer",
       "sourceIds": [
         "avp2",
-        "primal"
+        "avp2RetailScreens"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -1293,7 +1316,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "avp2",
+        "primal"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-avp2-004",
@@ -1304,7 +1332,7 @@
       "name": "Praetorian multiplayer",
       "sourceIds": [
         "avp2",
-        "primal"
+        "avp2RetailScreens"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -1322,7 +1350,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "avp2",
+        "primal"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-avp2-005",
@@ -1333,7 +1366,7 @@
       "name": "Marine multiplayer",
       "sourceIds": [
         "avp2",
-        "primal"
+        "avp2RetailScreens"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -1351,7 +1384,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "avp2",
+        "primal"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-avp2-006",
@@ -1362,7 +1400,7 @@
       "name": "Corporate multiplayer",
       "sourceIds": [
         "avp2",
-        "primal"
+        "avp2RetailScreens"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -1380,7 +1418,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "avp2",
+        "primal"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-avp2-007",
@@ -1391,7 +1434,7 @@
       "name": "Predator multiplayer",
       "sourceIds": [
         "avp2",
-        "primal"
+        "avp2RetailScreens"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -1409,7 +1452,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "avp2",
+        "primal"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-avp2-008",
@@ -1420,7 +1468,7 @@
       "name": "Predator spear",
       "sourceIds": [
         "avp2",
-        "primal"
+        "avp2RetailScreens"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -1439,7 +1487,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "avp2",
+        "primal"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-avp2-009",
@@ -1450,7 +1503,7 @@
       "name": "Predator disc",
       "sourceIds": [
         "avp2",
-        "primal"
+        "avp2RetailScreens"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -1469,7 +1522,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "avp2",
+        "primal"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-avp2-010",
@@ -1480,7 +1538,7 @@
       "name": "Marine Pulse Rifle",
       "sourceIds": [
         "avp2",
-        "primal"
+        "avp2RetailScreens"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -1499,7 +1557,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "avp2",
+        "primal"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-avp2-011",
@@ -1510,7 +1573,7 @@
       "name": "Marine Smartgun",
       "sourceIds": [
         "avp2",
-        "primal"
+        "avp2RetailScreens"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -1529,7 +1592,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "avp2",
+        "primal"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-avp2-012",
@@ -1540,7 +1608,7 @@
       "name": "Alien Tail",
       "sourceIds": [
         "avp2",
-        "primal"
+        "avp2RetailScreens"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -1559,7 +1627,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "avp2",
+        "primal"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-primal02-001",
@@ -4017,7 +4090,7 @@
       "name": "Ripley arcade",
       "sourceIds": [
         "konami",
-        "capBoss"
+        "konamiCoopFrame"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -4035,7 +4108,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "konami",
+        "capBoss"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-kon90-002",
@@ -4046,7 +4124,7 @@
       "name": "Hicks arcade",
       "sourceIds": [
         "konami",
-        "capBoss"
+        "konamiCoopFrame"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -4064,7 +4142,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "konami",
+        "capBoss"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-kon90-003",
@@ -4075,7 +4158,7 @@
       "name": "Warrior arcade",
       "sourceIds": [
         "konami",
-        "capBoss"
+        "konamiCorridorFrame"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -4093,7 +4176,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "konami",
+        "capBoss"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-kon90-004",
@@ -4104,7 +4192,7 @@
       "name": "Boss arcade",
       "sourceIds": [
         "konami",
-        "capBoss"
+        "konamiBossFrame"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -4122,7 +4210,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "konami",
+        "capBoss"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-kon90-005",
@@ -4133,7 +4226,7 @@
       "name": "Facehugger arcade",
       "sourceIds": [
         "konami",
-        "capBoss"
+        "konamiCommunity"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -4151,7 +4244,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "konami",
+        "capBoss"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-kon90-006",
@@ -4162,7 +4260,7 @@
       "name": "Egg arcade",
       "sourceIds": [
         "konami",
-        "capBoss"
+        "konamiCommunity"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -4180,7 +4278,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "konami",
+        "capBoss"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-kon90-007",
@@ -4191,7 +4294,7 @@
       "name": "Pulse Rifle arcade",
       "sourceIds": [
         "konami",
-        "capBoss"
+        "konamiCommunity"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -4210,7 +4313,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "konami",
+        "capBoss"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-kon90-008",
@@ -4221,7 +4329,7 @@
       "name": "Flame projectile",
       "sourceIds": [
         "konami",
-        "capBoss"
+        "konamiCommunity"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -4240,7 +4348,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "konami",
+        "capBoss"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-kon90-009",
@@ -4251,7 +4364,7 @@
       "name": "Pickups",
       "sourceIds": [
         "konami",
-        "capBoss"
+        "konamiCommunity"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -4270,7 +4383,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "konami",
+        "capBoss"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-kon90-010",
@@ -4281,7 +4399,7 @@
       "name": "Final encounter",
       "sourceIds": [
         "konami",
-        "capBoss"
+        "konamiBossFrame"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -4299,7 +4417,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "konami",
+        "capBoss"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-jag94-001",
@@ -4663,7 +4786,7 @@
       "name": "Alien playable",
       "sourceIds": [
         "classic",
-        "avp2"
+        "avp99Screens"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -4681,7 +4804,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "classic",
+        "avp2"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-avp99-002",
@@ -4692,7 +4820,7 @@
       "name": "Facehugger",
       "sourceIds": [
         "classic",
-        "avp2"
+        "avp99Screens"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -4710,7 +4838,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "classic",
+        "avp2"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-avp99-003",
@@ -4721,7 +4854,7 @@
       "name": "Queen",
       "sourceIds": [
         "classic",
-        "avp2"
+        "avp99Screens"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -4739,7 +4872,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "classic",
+        "avp2"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-avp99-004",
@@ -4750,7 +4888,7 @@
       "name": "Marine",
       "sourceIds": [
         "classic",
-        "avp2"
+        "avp99Screens"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -4768,7 +4906,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "classic",
+        "avp2"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-avp99-005",
@@ -4779,7 +4922,7 @@
       "name": "Predator",
       "sourceIds": [
         "classic",
-        "avp2"
+        "avp99Screens"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -4797,7 +4940,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "classic",
+        "avp2"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-avp99-006",
@@ -4808,7 +4956,7 @@
       "name": "Pulse Rifle",
       "sourceIds": [
         "classic",
-        "avp2"
+        "avp99Screens"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -4827,7 +4975,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "classic",
+        "avp2"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-avp99-007",
@@ -4838,7 +4991,7 @@
       "name": "Smartgun",
       "sourceIds": [
         "classic",
-        "avp2"
+        "avp99Screens"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -4857,7 +5010,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "classic",
+        "avp2"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-avp99-008",
@@ -4868,7 +5026,7 @@
       "name": "Minigun",
       "sourceIds": [
         "classic",
-        "avp2"
+        "avp99Screens"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -4887,7 +5045,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "classic",
+        "avp2"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-avp99-009",
@@ -4898,7 +5061,7 @@
       "name": "Wristblades",
       "sourceIds": [
         "classic",
-        "avp2"
+        "avp99Screens"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -4917,7 +5080,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "classic",
+        "avp2"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-avp99-010",
@@ -4928,7 +5096,7 @@
       "name": "Plasmacaster",
       "sourceIds": [
         "classic",
-        "avp2"
+        "avp99Screens"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -4947,7 +5115,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "classic",
+        "avp2"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-avp99-011",
@@ -4958,7 +5131,7 @@
       "name": "Smart Disc",
       "sourceIds": [
         "classic",
-        "avp2"
+        "avp99Screens"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -4977,7 +5150,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "classic",
+        "avp2"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-avp99-012",
@@ -4988,7 +5166,7 @@
       "name": "Vision modes",
       "sourceIds": [
         "classic",
-        "avp2"
+        "avp99Screens"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -5006,7 +5184,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "classic",
+        "avp2"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-iso14-001",
@@ -5444,7 +5627,7 @@
       "name": "Drone",
       "sourceIds": [
         "dark",
-        "fte"
+        "darkEnemies"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -5462,7 +5645,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "dark",
+        "fte"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-dark23-002",
@@ -5473,7 +5661,7 @@
       "name": "Warrior",
       "sourceIds": [
         "dark",
-        "fte"
+        "darkEnemies"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -5491,7 +5679,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "dark",
+        "fte"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-dark23-003",
@@ -5502,7 +5695,7 @@
       "name": "Runner",
       "sourceIds": [
         "dark",
-        "fte"
+        "darkEnemies"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -5520,7 +5713,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "dark",
+        "fte"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-dark23-004",
@@ -5531,7 +5729,7 @@
       "name": "Praetorian",
       "sourceIds": [
         "dark",
-        "fte"
+        "darkEnemies"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -5549,7 +5747,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "dark",
+        "fte"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-dark23-005",
@@ -5560,7 +5763,7 @@
       "name": "Queen",
       "sourceIds": [
         "dark",
-        "fte"
+        "darkEnemies"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -5578,7 +5781,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "dark",
+        "fte"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-dark23-006",
@@ -5589,7 +5797,7 @@
       "name": "Facehugger",
       "sourceIds": [
         "dark",
-        "fte"
+        "darkEnemies"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -5607,7 +5815,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "dark",
+        "fte"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-dark23-007",
@@ -5618,7 +5831,7 @@
       "name": "Crusher",
       "sourceIds": [
         "dark",
-        "fte"
+        "darkEnemies"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -5636,7 +5849,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "dark",
+        "fte"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-dark23-008",
@@ -5647,7 +5865,7 @@
       "name": "Marine Sentry",
       "sourceIds": [
         "dark",
-        "fte"
+        "darkEnemies"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -5665,7 +5883,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "dark",
+        "fte"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-dark23-009",
@@ -5676,7 +5899,7 @@
       "name": "Motion Tracker",
       "sourceIds": [
         "dark",
-        "fte"
+        "darkEnemies"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -5694,7 +5917,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "dark",
+        "fte"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-dark23-010",
@@ -5705,7 +5933,7 @@
       "name": "Pulse Rifle",
       "sourceIds": [
         "dark",
-        "fte"
+        "darkEnemies"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -5724,7 +5952,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "dark",
+        "fte"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-dark23-011",
@@ -5735,7 +5968,7 @@
       "name": "Flamethrower",
       "sourceIds": [
         "dark",
-        "fte"
+        "darkEnemies"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -5754,7 +5987,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "dark",
+        "fte"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-dark23-012",
@@ -5765,7 +6003,7 @@
       "name": "Sniper Rifle",
       "sourceIds": [
         "dark",
-        "fte"
+        "darkEnemies"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -5784,7 +6022,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "dark",
+        "fte"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-dark23-013",
@@ -5795,7 +6038,7 @@
       "name": "Shotgun",
       "sourceIds": [
         "dark",
-        "fte"
+        "darkEnemies"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -5814,7 +6057,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "dark",
+        "fte"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-dark23-014",
@@ -5825,7 +6073,7 @@
       "name": "Rocket Launcher",
       "sourceIds": [
         "dark",
-        "fte"
+        "darkEnemies"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -5844,7 +6092,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "dark",
+        "fte"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-rogue24-001",
@@ -5855,7 +6108,7 @@
       "name": "Adult Xenomorph",
       "sourceIds": [
         "rogue",
-        "isolation"
+        "roguePlayStation"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -5873,7 +6126,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "rogue",
+        "isolation"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-rogue24-002",
@@ -5884,7 +6142,7 @@
       "name": "Facehugger",
       "sourceIds": [
         "rogue",
-        "isolation"
+        "roguePlayStation"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -5902,7 +6160,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "rogue",
+        "isolation"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-rogue24-003",
@@ -5913,7 +6176,7 @@
       "name": "Ovomorph",
       "sourceIds": [
         "rogue",
-        "isolation"
+        "roguePlayStation"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -5931,7 +6194,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "rogue",
+        "isolation"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-rogue24-004",
@@ -5942,7 +6210,7 @@
       "name": "Zula Hendricks",
       "sourceIds": [
         "rogue",
-        "isolation"
+        "roguePlayStation"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -5960,7 +6228,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "rogue",
+        "isolation"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-rogue24-005",
@@ -5971,7 +6244,7 @@
       "name": "Pulse Rifle",
       "sourceIds": [
         "rogue",
-        "isolation"
+        "roguePlayStation"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -5990,7 +6263,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "rogue",
+        "isolation"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-rogue24-006",
@@ -6001,7 +6279,7 @@
       "name": "Revolver",
       "sourceIds": [
         "rogue",
-        "isolation"
+        "roguePlayStation"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -6020,7 +6298,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "rogue",
+        "isolation"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-rogue24-007",
@@ -6031,7 +6314,7 @@
       "name": "Shotgun",
       "sourceIds": [
         "rogue",
-        "isolation"
+        "roguePlayStation"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -6050,7 +6333,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "rogue",
+        "isolation"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-rogue24-008",
@@ -6061,7 +6349,7 @@
       "name": "Motion Tracker",
       "sourceIds": [
         "rogue",
-        "isolation"
+        "roguePlayStation"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -6079,7 +6367,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "rogue",
+        "isolation"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-rogue24-009",
@@ -6090,7 +6383,7 @@
       "name": "Medical pickups",
       "sourceIds": [
         "rogue",
-        "isolation"
+        "roguePlayStation"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -6108,7 +6401,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "rogue",
+        "isolation"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-rogue24-010",
@@ -6119,7 +6417,7 @@
       "name": "Acid hazard",
       "sourceIds": [
         "rogue",
-        "isolation"
+        "roguePlayStation"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -6138,7 +6436,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "rogue",
+        "isolation"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-alien3gun-001",
@@ -6149,7 +6452,7 @@
       "name": "Runner",
       "sourceIds": [
         "alien3gun",
-        "konami"
+        "alien3gunArcade"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -6167,7 +6470,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "alien3gun",
+        "konami"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-alien3gun-002",
@@ -6178,7 +6486,7 @@
       "name": "Facehugger",
       "sourceIds": [
         "alien3gun",
-        "konami"
+        "alien3gunArcade"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -6196,7 +6504,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "alien3gun",
+        "konami"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-alien3gun-003",
@@ -6207,7 +6520,7 @@
       "name": "Queen-inspired boss",
       "sourceIds": [
         "alien3gun",
-        "konami"
+        "alien3gunArcade"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -6225,7 +6538,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "alien3gun",
+        "konami"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-alien3gun-004",
@@ -6236,7 +6554,7 @@
       "name": "Chestburster",
       "sourceIds": [
         "alien3gun",
-        "konami"
+        "alien3gunArcade"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -6254,7 +6572,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "alien3gun",
+        "konami"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-alien3gun-005",
@@ -6265,7 +6588,7 @@
       "name": "Cabinet input",
       "sourceIds": [
         "alien3gun",
-        "konami"
+        "alien3gunArcade"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -6284,7 +6607,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "alien3gun",
+        "konami"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-alien3gun-006",
@@ -6295,7 +6623,7 @@
       "name": "In-game shots",
       "sourceIds": [
         "alien3gun",
-        "konami"
+        "alien3gunArcade"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -6314,7 +6642,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "alien3gun",
+        "konami"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-alien3gun-007",
@@ -6325,7 +6658,7 @@
       "name": "Shot effects",
       "sourceIds": [
         "alien3gun",
-        "konami"
+        "alien3gunArcade"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -6344,7 +6677,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "alien3gun",
+        "konami"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-alien3gun-008",
@@ -6355,7 +6693,7 @@
       "name": "Major encounter",
       "sourceIds": [
         "alien3gun",
-        "konami"
+        "alien3gunArcade"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -6373,7 +6711,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "alien3gun",
+        "konami"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-alien3gun-009",
@@ -6384,7 +6727,7 @@
       "name": "Fiorina reimagined",
       "sourceIds": [
         "alien3gun",
-        "konami"
+        "alien3gunArcade"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -6402,7 +6745,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "alien3gun",
+        "konami"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-trilogy96-001",
@@ -6413,7 +6761,7 @@
       "name": "Warrior",
       "sourceIds": [
         "trilogy",
-        "classic"
+        "trilogyScreens"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -6431,7 +6779,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "trilogy",
+        "classic"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-trilogy96-002",
@@ -6442,7 +6795,7 @@
       "name": "Facehugger",
       "sourceIds": [
         "trilogy",
-        "classic"
+        "trilogyFacehugger"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -6460,7 +6813,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "trilogy",
+        "classic"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-trilogy96-003",
@@ -6471,7 +6829,7 @@
       "name": "Egg",
       "sourceIds": [
         "trilogy",
-        "classic"
+        "trilogyScreens"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -6489,7 +6847,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "trilogy",
+        "classic"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-trilogy96-004",
@@ -6500,7 +6863,7 @@
       "name": "Queen",
       "sourceIds": [
         "trilogy",
-        "classic"
+        "trilogyQueen"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -6518,7 +6881,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "trilogy",
+        "classic"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-trilogy96-005",
@@ -6529,7 +6897,7 @@
       "name": "Runner",
       "sourceIds": [
         "trilogy",
-        "classic"
+        "trilogyScreens"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -6547,7 +6915,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "trilogy",
+        "classic"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-trilogy96-006",
@@ -6558,7 +6931,7 @@
       "name": "Pulse Rifle",
       "sourceIds": [
         "trilogy",
-        "classic"
+        "trilogyScreens"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -6577,7 +6950,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "trilogy",
+        "classic"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-trilogy96-007",
@@ -6588,7 +6966,7 @@
       "name": "Flamethrower",
       "sourceIds": [
         "trilogy",
-        "classic"
+        "trilogyScreens"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -6607,7 +6985,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "trilogy",
+        "classic"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-trilogy96-008",
@@ -6618,7 +7001,7 @@
       "name": "Shotgun",
       "sourceIds": [
         "trilogy",
-        "classic"
+        "trilogyScreens"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -6637,7 +7020,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "trilogy",
+        "classic"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-trilogy96-009",
@@ -6648,7 +7036,7 @@
       "name": "Smartgun",
       "sourceIds": [
         "trilogy",
-        "classic"
+        "trilogyScreens"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -6667,7 +7055,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "trilogy",
+        "classic"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-trilogy96-010",
@@ -6678,7 +7071,7 @@
       "name": "Pistol",
       "sourceIds": [
         "trilogy",
-        "classic"
+        "trilogyScreens"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -6697,7 +7090,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "trilogy",
+        "classic"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-trilogy96-011",
@@ -6708,7 +7106,7 @@
       "name": "Grenade launcher",
       "sourceIds": [
         "trilogy",
-        "classic"
+        "trilogyScreens"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -6727,7 +7125,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "trilogy",
+        "classic"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-trilogy96-012",
@@ -6738,7 +7141,7 @@
       "name": "Large Xenomorph",
       "sourceIds": [
         "trilogy",
-        "classic"
+        "trilogyScreens"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -6756,7 +7159,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "trilogy",
+        "classic"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-evol13-001",
@@ -6767,7 +7175,7 @@
       "name": "Warrior upgrade",
       "sourceIds": [
         "evolution",
-        "avp2010gallery"
+        "evolutionStudio"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -6785,7 +7193,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "evolution",
+        "avp2010gallery"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-evol13-002",
@@ -6796,7 +7209,7 @@
       "name": "Alien Queen",
       "sourceIds": [
         "evolution",
-        "avp2010gallery"
+        "evolutionStudio"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -6814,7 +7227,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "evolution",
+        "avp2010gallery"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-evol13-003",
@@ -6825,7 +7243,7 @@
       "name": "Predator",
       "sourceIds": [
         "evolution",
-        "avp2010gallery"
+        "evolutionStudio"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -6843,7 +7261,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "evolution",
+        "avp2010gallery"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-evol13-004",
@@ -6854,7 +7277,7 @@
       "name": "Wristblades upgrades",
       "sourceIds": [
         "evolution",
-        "avp2010gallery"
+        "evolutionStudio"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -6873,7 +7296,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "evolution",
+        "avp2010gallery"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-evol13-005",
@@ -6884,7 +7312,7 @@
       "name": "Plasmacaster upgrades",
       "sourceIds": [
         "evolution",
-        "avp2010gallery"
+        "evolutionStudio"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -6903,7 +7331,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "evolution",
+        "avp2010gallery"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-evol13-006",
@@ -6914,7 +7347,7 @@
       "name": "Combistick upgrades",
       "sourceIds": [
         "evolution",
-        "avp2010gallery"
+        "evolutionStudio"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -6933,7 +7366,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "evolution",
+        "avp2010gallery"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-evol13-007",
@@ -6944,7 +7382,7 @@
       "name": "Armor upgrades",
       "sourceIds": [
         "evolution",
-        "avp2010gallery"
+        "evolutionStudio"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -6962,7 +7400,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "evolution",
+        "avp2010gallery"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     },
     {
       "id": "v68-evol13-008",
@@ -6973,7 +7416,7 @@
       "name": "Head and tail upgrades",
       "sourceIds": [
         "evolution",
-        "avp2010gallery"
+        "evolutionStudio"
       ],
       "sourceScope": "game_or_collection_lead_not_individual_frame",
       "verifiedViews": [],
@@ -6991,7 +7434,12 @@
       "spriteStatus": "missing",
       "animationStatus": "missing",
       "productionAllowed": false,
-      "rights": "not_cleared"
+      "rights": "not_cleared",
+      "originalSourceIdsBeforeV74": [
+        "evolution",
+        "avp2010gallery"
+      ],
+      "sourceAttributionCorrection": "v0.74 removed unrelated-game evidence; replacement is correct game/port, but remains uninspected for this exact item unless screenshot is item-named."
     }
   ],
   "legacy": {
@@ -7004,12 +7452,111 @@
   "review": {
     "games": 17,
     "researchTargets": 228,
-    "sourcePages": 30,
+    "sourcePages": 43,
     "certifiedViews": 0,
     "finalSprites": 0,
     "rightsCleared": 0,
     "pdfScreenshot": "attempted_but_failed_oversized_file",
-    "note": "Generic game pages do not prove each named asset; name candidates may be incorrect and must be checked by screenshots."
+    "note": "Generic game pages do not prove each named asset; name candidates may be incorrect and must be checked by screenshots.",
+    "originalSourcePagesV68": 30,
+    "v74": {
+      "correctionDate": "2026-11-30",
+      "correctedGameFamilies": 8,
+      "correctedTargetRows": 87,
+      "trilogyWrongGameUrl": "https://www.mobygames.com/game/1960/alien-trilogy/",
+      "replacementTrilogyUrl": "https://www.mobygames.com/game/1267/alien-trilogy/",
+      "notes": "Corrected page attribution, NOT screenshot pixel comparison, no new 1:1 approvals; old targets retained stable IDs.",
+      "patches": [
+        {
+          "gameCode": "AVP2",
+          "oldIds": [
+            "avp2",
+            "primal"
+          ],
+          "newIds": [
+            "avp2",
+            "avp2RetailScreens"
+          ]
+        },
+        {
+          "gameCode": "KON90",
+          "oldIds": [
+            "konami",
+            "capBoss"
+          ],
+          "newIds": [
+            "konami",
+            "konamiCommunity"
+          ]
+        },
+        {
+          "gameCode": "AVP99",
+          "oldIds": [
+            "classic",
+            "avp2"
+          ],
+          "newIds": [
+            "classic",
+            "avp99Screens"
+          ]
+        },
+        {
+          "gameCode": "DARK23",
+          "oldIds": [
+            "dark",
+            "fte"
+          ],
+          "newIds": [
+            "dark",
+            "darkEnemies"
+          ]
+        },
+        {
+          "gameCode": "ROGUE24",
+          "oldIds": [
+            "rogue",
+            "isolation"
+          ],
+          "newIds": [
+            "rogue",
+            "roguePlayStation"
+          ]
+        },
+        {
+          "gameCode": "ALIEN3GUN",
+          "oldIds": [
+            "alien3gun",
+            "konami"
+          ],
+          "newIds": [
+            "alien3gun",
+            "alien3gunArcade"
+          ]
+        },
+        {
+          "gameCode": "TRILOGY96",
+          "oldIds": [
+            "trilogy",
+            "classic"
+          ],
+          "newIds": [
+            "trilogy",
+            "trilogyScreens"
+          ]
+        },
+        {
+          "gameCode": "EVOL13",
+          "oldIds": [
+            "evolution",
+            "avp2010gallery"
+          ],
+          "newIds": [
+            "evolution",
+            "evolutionStudio"
+          ]
+        }
+      ]
+    }
   },
   "policy": {
     "oneGamePlatformEditionPerIdentity": true,
