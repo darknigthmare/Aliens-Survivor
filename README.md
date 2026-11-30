@@ -212,3 +212,7 @@ La [bible 111](docs/bible/111_GAME_ORIGINAL_VISUAL_QA.md) et [l'audit Alien_base
 ## v1.01 — 60 dossiers P2 et extension cosmétique Alien 2026
 
 [Chapitre 133](docs/bible/133_FANDOM_P2_MEDIA_GAPS_V101.md) : **60 dossiers P2 revus**, **34 pistes de référence propres au sujet**, **26 sans source précise** et **8 liens de contexte éditeur/artiste/fabricant/plateforme**. Deux registres [crosswalk des 60](data/franchise/references/fandom-p2-remaining-crosswalk-v101.json) et [Dead by Daylight Alien 2023–2026](data/franchise/references/dbd-alien-costume-2026-identity-v101.json) sont copiés à l'identique depuis `alien_base`. Quatre tenues, dont Xenomorph King du 08/09/2026, et un événement 2v8 temporaire. Test `scripts/validate_fandom_p2_v101.py` et tableau CSV `scripts/export_fandom_p2_v101.py --csv` ; **aucun sprite 1:1, caste officielle, gameplay ou droit de copie approuvés**.
+
+## v1.02 — Attribution des 26 dernières œuvres ou gammes P2
+
+[Chapitre 134](docs/bible/134_FANDOM_P2_EDITION_SOURCES_V102.md) : les **26 dernières fiches P2 jusque-là sans lien de sujet** sont rattachées à leur origine (romans *Phalanx*/*Hunter's Planet*, BD *Duel*, RPG UD-4B/UD-4S/Snova Trakhnu, jeu Atari Jaguar, gammes Mattel/Hiya/Galoob/Diamond Select). [Registre v102](data/franchise/references/fandom-p2-edition-source-closure-v102.json) miroir identique au dépôt central ; test `scripts/validate_fandom_p2_v102.py`. **26/26 demandent encore la validation des vues, des pages exactes/SKU et des droits**. Aucun sprite ou caste homologué.
