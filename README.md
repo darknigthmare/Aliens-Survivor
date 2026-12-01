@@ -1,5 +1,7 @@
 # ALIENS: SURVIVOR
 
+**[Jouer en ligne](https://aliens-survivor-nine.vercel.app/)**
+
 **Bible de jeu et prototype v1.10 · 1er décembre 2026**
 
 Fan-project non officiel : un **survivor-like de survie horrifique dans l'univers Alien**, avec la boucle de progression et les hordes de Vampire Survivors, mais une direction artistique 2D cinématographique fidèle aux références, et une identité de gameplay propre (détecteur de mouvements, acide, munitions, escouade, extraction et reines).
