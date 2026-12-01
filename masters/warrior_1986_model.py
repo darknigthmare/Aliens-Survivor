@@ -1,7 +1,7 @@
-"""Blender 4.3.2. Run: blender -b -P warrior_1986_model.py -- OUTPUT_DIRECTORY [quick | blend]
+"""Blender 4.3.2. Run: blender -b -P warrior_1986_model.py -- OUTPUT_DIRECTORY [quick | blend] [recovery]
 Procedural sculpt, three gait poses and two claw poses of the Aliens (1986) Warrior for Aliens: Survivor.
 X points toward the snout, Z is vertical. Eight azimuths are rendered with one orthographic camera.
-The optional blend flag saves five editable scenes with eight named cameras each.
+The recovery flag selects the arm lift and three follow-through poses. The blend flag saves editable scenes and their cameras.
 """
 import bpy, math, sys
 from pathlib import Path
@@ -12,7 +12,8 @@ from math import sin, cos, pi, exp
 args = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 output = Path(args[0]) if args else Path.cwd()
 quick = 'quick' in args
-pose_names = ('prowl_a', 'prowl_b', 'prowl_c', 'claw_ready', 'claw_strike')
+pose_names = ('prowl_a', 'prowl_b', 'prowl_c', 'claw_ready', 'claw_strike',
+              'claw_sweep', 'claw_retract', 'claw_settle', 'claw_lift')
 # Offset of the pelvis, swing of the near forelimb, ankle/toe heights are in model units.
 steps = (
     dict(bob=0., legs=((.10,.83,.43,.13),(-.24,.80,-.40,.21)), arms=(-.15,.18)),
@@ -20,6 +21,16 @@ steps = (
     dict(bob=.012, legs= ((-.25,.81,-.39,.21),(.13,.84,.43,.13)), arms=(.18,-.15)),
     dict(bob=-.080, legs= ((.20,.67,.33,.13),(-.21,.76,-.43,.17)), arms=(-.21,.05)),
     dict(bob=-.105, legs= ((.32,.65,.42,.13),(-.26,.77,-.5,.20)), arms=(.24,-.12)),
+    # The striking arm travels across the body, recoils below the shoulder,
+    # then folds back alongside the torso; the ankles stay planted.
+    dict(bob=-.128, legs=((.35,.63,.42,.13),(-.23,.76,-.50,.20)), arms=(.22,-.16),
+         elbow=(.36,-.32,1.53), wrist=(.71,-.08,1.39), twist=.14, lean=.09),
+    dict(bob=-.082, legs=((.29,.70,.42,.13),(-.21,.79,-.50,.20)), arms=(.04,-.07),
+         elbow=(.14,-.42,1.47), wrist=(.40,-.47,1.64), twist=-.10, lean=.035),
+    dict(bob=-.030, legs=((.23,.77,.42,.13),(-.22,.81,-.50,.20)), arms=(-.09,.08),
+         elbow=(-.13,-.37,1.46), wrist=(.06,-.42,1.19), twist=-.035, lean=.01),
+    dict(bob=-.047, legs=((.17,.74,.33,.13),(-.22,.78,-.43,.17)), arms=(-.19,.10),
+         elbow=(-.18,-.46,1.67), wrist=(.10,-.54,1.79), twist=-.065, lean=-.015),
 )
 materials = {}
 def material(name, color, metal=.25, rough=.36):
@@ -166,6 +177,8 @@ def shape(phase):
             elbow=V(p(-.15,-.43,1.89)); wrist=V(p(.075,-.51,2.12))
         if phase==4 and n==0:
             elbow=V(p(.43,-.40,1.75)); wrist=V(p(.85,-.38,1.65))
+        if n==0 and 'wrist' in st:
+            elbow=V(p(*st['elbow'])); wrist=V(p(*st['wrist']))
         palm=wrist+V((.074,s*.012,.013 if phase==3 and n==0 else -.046))
         tube('Upper arms',[shoulder,shoulder.lerp(elbow,.2)+V((.025,0,.008)),shoulder.lerp(elbow,.60),elbow],[.096,.108,.072,.058],'Rubber',15)
         bulb('Deltoid plates',shoulder,(.105,.086,.10),'Shell')
@@ -205,8 +218,12 @@ def shape(phase):
             q=k-1; root=foot+V((.02,s*q*.035,-.002)); mid=root+V((.093,s*q*.032,-.009)); tip=mid+V((.053,s*q*.016,-.012))
             tube('Toes',[root,mid,tip],[.026,.021,.003],'Cord',9)
     # Vertebrae, acutely tapering side spurs and a narrow blade at the tip.
-    a=(0,.078,-.05,.22,-.15)[phase]
+    a=(0,.078,-.05,.22,-.15,-.21,.09,.035,.14)[phase]
     path=[V(p(-.18,0,1.17)),V(p(-.39,.02,1.11)),V(p(-.65,.06,1.15+a)),V(p(-.92,.08,1.29+a)),V(p(-1.22,.065,1.46+a)),V(p(-1.49,.02,1.48+a)),V(p(-1.66,-.04,1.37+a)),V(p(-1.75,-.08,1.28+a))]
+    if 'twist' in st:
+        # Tail counterbalances the shoulders with a smooth sweep from the sacrum.
+        for i, knot in enumerate(path):
+            knot.y -= st['twist'] * (i / (len(path)-1))**1.6 * 1.55
     rad=[.101,.104,.087,.071,.054,.039,.027,.009]
     tube('Tail sinew',path,rad,'Recess',15,6)
     for j in range(32):
@@ -238,6 +255,11 @@ def shape(phase):
                 x*=1.035; z+=max(0,-x-.4)*.065
             elif name in {'Dorsal tubes','Dorsal ribs','Exhaust lips','Exhaust bores','Dorsal spine'}:
                 z-=.045
+            if 'twist' in st:
+                weight=max(0,min(1,(z-1.08)/.56))
+                if name not in {'Tail sinew','Vertebral rings','Tail spinules','Tail blade'}:
+                    turn=st['twist']*weight
+                    x,y=x*cos(turn)-y*sin(turn)+st['lean']*weight,x*sin(turn)+y*cos(turn)
             new.append((x,y,z))
         vertices=new
         mesh=bpy.data.meshes.new(name); mesh.from_pydata(vertices,[],faces);mesh.update()
@@ -258,10 +280,14 @@ def configure():
     return scene,o
 native='blend' in args
 bpy.ops.wm.read_factory_settings(use_empty=True)
-for phase,pose in enumerate(pose_names[:1] if quick else pose_names):
-    if phase and native:
+selected = pose_names[5:] if 'recovery' in args else pose_names[:5]
+if quick:
+    selected = selected[:1]
+for index,pose in enumerate(selected):
+    phase = pose_names.index(pose)
+    if index and native:
         bpy.context.window.scene=bpy.data.scenes.new(pose)
-    elif phase:
+    elif index:
         bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.context.scene.name=pose
     bpy.context.scene.world=bpy.data.worlds.new('Soft ambient');surfaces.clear();materials.clear();palette();shape(phase);scene,camera=configure()
@@ -278,7 +304,7 @@ for phase,pose in enumerate(pose_names[:1] if quick else pose_names):
         if not native:
             scene.render.filepath=str(dest);bpy.ops.render.render(write_still=True)
 if native:
-    bpy.context.window.scene=bpy.data.scenes['prowl_a']
+    bpy.context.window.scene=bpy.data.scenes[selected[0]]
     for area in bpy.context.screen.areas:
         if area.type=='VIEW_3D': area.spaces.active.region_3d.view_perspective='CAMERA'
-    bpy.ops.wm.save_as_mainfile(filepath=str(output/'warrior_1986.blend'),compress=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(output/('warrior_recovery_1986.blend' if 'recovery' in args else 'warrior_1986.blend')),compress=True)

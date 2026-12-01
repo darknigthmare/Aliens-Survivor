@@ -4,7 +4,7 @@ export function loadWarriorSprites() {
   const sprites = {};
   for (const direction of ["east","southeast","south","southwest","west","northwest","north","northeast"]) {
     sprites[direction] = {};
-    for (const pose of ["prowl_a","prowl_b","prowl_c","claw_ready","claw_strike"]) {
+    for (const pose of ["prowl_a","prowl_b","prowl_c","claw_ready","claw_strike","claw_sweep","claw_retract","claw_settle","claw_lift"]) {
       const image = new Image();
       image.src = new URL(`../assets/enemies/xeno_warrior/aliens_1986/${pose}/${direction}_000.png`, import.meta.url);
       sprites[direction][pose] = image;
@@ -16,8 +16,16 @@ export function loadWarriorSprites() {
 const footfalls = ["prowl_a","prowl_b","prowl_c","prowl_b"];
 
 export function warriorPose(motion) {
-  if (motion.phase === "windup") return "claw_ready";
-  if (motion.phase === "recover" && motion.remaining > WARRIOR.recoverTicks-WARRIOR.impactTicks) return "claw_strike";
+  if (motion.phase === "windup") {
+    return motion.remaining > WARRIOR.windupTicks - 10 ? "claw_lift" : "claw_ready";
+  }
+  if (motion.phase === "recover") {
+    const elapsed = WARRIOR.recoverTicks - motion.remaining;
+    if (elapsed < WARRIOR.impactTicks) return "claw_strike";
+    if (elapsed < WARRIOR.impactTicks + 8) return "claw_sweep";
+    if (elapsed < WARRIOR.impactTicks + 18) return "claw_retract";
+    return "claw_settle";
+  }
   return footfalls[Math.floor(footfalls.length * motion.stride / WARRIOR.strideLength)];
 }
 

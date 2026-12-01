@@ -112,6 +112,17 @@ for sprite in marine["sprites"]:
 
 sprites = (hatchery["sprites"] + motion["sprites"] + [viewer["sprite"]] +
            recovery["sprites"] + sentry["sprites"] + chestburster["sprites"] + vent["sprites"] + warrior["sprites"] + marine["sprites"])
-assert len(sprites) == len({s["path"] for s in sprites}) == 65
+for manifest in sorted((ROOT / "data").glob("*.v112.json")):
+    batch = load_json(manifest)
+    if "referenceRegistrySha256" in batch:
+        check_reference(batch)
+    for key in ("model", "nativeMaster", "generator"):
+        if key + "Sha256" in batch:
+            assert sha256((ROOT / batch[key]).read_bytes()).hexdigest() == batch[key + "Sha256"]
+    for sprite in batch["sprites"]:
+        check_png(sprite, batch["sizePx"])
+        assert sha256((ROOT / sprite["master"]).read_bytes()).hexdigest() == sprite["masterSha256"]
+    sprites.extend(batch["sprites"])
+assert len(sprites) == len({s["path"] for s in sprites}) == 115
 assert len({s["sha256"] for s in sprites}) == len(sprites)
-print("65 RGBA prototype sprites verified.")
+print(f"{len(sprites)} RGBA prototype sprites verified.")

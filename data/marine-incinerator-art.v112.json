@@ -1,0 +1,88 @@
+{
+  "version": "v1.12",
+  "entity": "colonial_marine_original",
+  "weaponEntity": "weapon_m240",
+  "sizePx": [
+    512,
+    512
+  ],
+  "gameplayCellSizePx": 56,
+  "fidelityReview": "pending_art_approval",
+  "technicalStatus": "integrated_in_prototype",
+  "references": [
+    {
+      "title": "Colonial Marine Flamethrower, lot 15",
+      "publisher": "Propstore",
+      "work": "Aliens (1986)",
+      "url": "https://propstore.com/product/aliens-1986/lot-15-colonial-marine-flamethrower/",
+      "galleryViews": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "observed": "Les deux profils montrent le corps allongé, la poignée supérieure ajourée, le carénage perforé, la tête noire évasée et le cylindre vertical. La vue frontale précise le diamètre relatif du cylindre. La vue de dessus et la prise en main sont reconstruites."
+    }
+  ],
+  "existingCostumeReferences": "data/franchise/references/aliens-1986-uscm-equipment-multiview-v111.json",
+  "registration": "Même échelle que les poses M41A de v1.11. Le pivot a été décalé de 20 pixels dans le fichier afin de conserver la pointe de l’accessoire dans le canevas. Le moteur compense ce décalage pour maintenir le Marine au même endroit dans le monde. Trois poses dessinées vers l’est, orientées en jeu par rotation.",
+  "sprites": [
+    {
+      "pose": "m240_patrol_a",
+      "facing": "east",
+      "pivotXY": [
+        0.4609375,
+        0.5
+      ],
+      "boundsPx": [
+        102,
+        158,
+        499,
+        361
+      ],
+      "path": "assets/characters/colonial_marine_original/aliens_1986/m240_patrol_a/east_000.png",
+      "sha256": "7b17d421278020eded4c77f106f95e15ce9d93ee6c6916e5f92bbf1d6b8b7682",
+      "master": "masters/colonial_marine_original_m240_patrol_a_east.png",
+      "masterSha256": "6664aa21e9cf0cdad14af117d1e9e36cb6cd505593c9bd9e73b3088375a35a9a"
+    },
+    {
+      "pose": "m240_patrol_b",
+      "facing": "east",
+      "pivotXY": [
+        0.4609375,
+        0.5
+      ],
+      "boundsPx": [
+        108,
+        158,
+        499,
+        357
+      ],
+      "path": "assets/characters/colonial_marine_original/aliens_1986/m240_patrol_b/east_000.png",
+      "sha256": "0ceb8f5d5fccec27d956fbf46fbf3e1f6567b57d4235dbacd0053fbfb2618e9c",
+      "master": "masters/colonial_marine_original_m240_patrol_b_east.png",
+      "masterSha256": "859a375c15e19ce39924e14694a03d0cd4f18341fb91b8d1eca58b783878487d"
+    },
+    {
+      "pose": "m240_brace",
+      "facing": "east",
+      "pivotXY": [
+        0.4609375,
+        0.5
+      ],
+      "boundsPx": [
+        94,
+        157,
+        495,
+        391
+      ],
+      "path": "assets/characters/colonial_marine_original/aliens_1986/m240_brace/east_000.png",
+      "sha256": "c8a01ca305330c60c573d3026645744e8c57769c330de911e892120e1e38b0e3",
+      "master": "masters/colonial_marine_original_m240_brace_east.png",
+      "masterSha256": "684e62c501a840c695d445919ca2079f748c1e3e97c614f53f7e4f6d7a696935"
+    }
+  ],
+  "referenceRegistry": "data/franchise/references/aliens-1986-m240-tracker-acid-art-evidence-v112.json",
+  "referenceRegistrySha256": "a4db21d74d6d36c64ff907bdda32ce13cb5f4080a19f8da0d163b2ee35ab5a16"
+}

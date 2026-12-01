@@ -16,7 +16,7 @@ function approach(run) {
     if (enemy.motion.phase === "prowl") poses.add(warriorPose(enemy.motion));
   }
   assert.equal(enemy.motion.phase,"windup");
-  assert.equal(warriorPose(enemy.motion),"claw_ready");
+  assert.equal(warriorPose(enemy.motion),"claw_lift");
   return poses;
 }
 
@@ -37,9 +37,13 @@ test("the Warrior approaches on three footfalls, plants both feet and commits to
   assert.equal(snapshot(run),snapshot(copy));
   assert.equal(enemy.motion.phase,"recover");
   assert.equal(warriorPose(enemy.motion),"claw_strike");
-  ticks(run,WARRIOR.impactTicks);
-  assert.notEqual(warriorPose(enemy.motion),"claw_strike");
-  ticks(run,WARRIOR.recoverTicks-WARRIOR.impactTicks);
+  for (const [duration,pose] of [[WARRIOR.impactTicks,"claw_sweep"],[8,"claw_retract"],[10,"claw_settle"]]) {
+    ticks(run,duration);
+    assert.equal(warriorPose(enemy.motion),pose);
+    assert.equal(warriorPose(resume(run).enemies[0].motion),pose);
+    assert.equal(run.p.hp,hp-enemy.damage);
+  }
+  ticks(run,WARRIOR.recoverTicks-WARRIOR.impactTicks-18);
   assert.equal(enemy.motion.phase,"prowl");
   assert.equal(run.p.hp,hp-enemy.damage);
 });
@@ -161,7 +165,7 @@ test("old Warrior saves acquire a facing and counter, malformed attack states an
 test("the renderer selects the authored direction, respects the ground pivot and retains a fallback marker", () => {
   const run=drill(), actor=run.enemies[0];
   const sprites=Object.fromEntries(WARRIOR_DIRECTIONS.map(side=>[side,{}]));
-  for(const side of Object.keys(sprites))for(const id of ["prowl_a","prowl_b","prowl_c","claw_ready","claw_strike"]) {
+  for(const side of Object.keys(sprites))for(const id of ["prowl_a","prowl_b","prowl_c","claw_ready","claw_strike","claw_sweep","claw_retract","claw_settle","claw_lift"]) {
     sprites[side][id]={complete:true,naturalWidth:512};
   }
   const calls=[];
@@ -173,7 +177,8 @@ test("the renderer selects the authored direction, respects the ground pivot and
       drawWarrior(ctx,actor,sprites);
       assert.deepEqual(calls.at(-1),[sprites[side][pose],-36,-72*430/512,72,72]);
     }
-    for (const [phase,remaining,pose] of [["windup",20,"claw_ready"],["recover",WARRIOR.recoverTicks,"claw_strike"]]) {
+    for (const [phase,remaining,pose] of [["windup",30,"claw_lift"],["windup",20,"claw_ready"],["recover",WARRIOR.recoverTicks,"claw_strike"],
+      ["recover",30,"claw_sweep"],["recover",22,"claw_retract"],["recover",12,"claw_settle"]]) {
       actor.motion.phase=phase;actor.motion.remaining=remaining;
       drawWarrior(ctx,actor,sprites);
       assert.deepEqual(calls.at(-1),[sprites[side][pose],-36,-72*430/512,72,72]);
@@ -182,5 +187,5 @@ test("the renderer selects the authored direction, respects the ground pivot and
   actor.motion.phase="prowl";
   sprites.northeast.prowl_c.naturalWidth=0;
   drawWarrior(ctx,actor,sprites);
-  assert.equal(calls.length,40);
+  assert.equal(calls.length,72);
 });

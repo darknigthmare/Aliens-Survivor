@@ -1,0 +1,139 @@
+{
+  "version": "v1.12",
+  "entity": "xeno_acid_pool",
+  "entityType": "environmental_vfx",
+  "sizePx": [
+    512,
+    512
+  ],
+  "imageCount": 4,
+  "sourceWork": "Alien (1979) and Aliens (1986)",
+  "sources": [
+    {
+      "work": "Alien (1979)",
+      "type": "production_screenplay",
+      "url": "https://www.avpgalaxy.net/files/scripts/alien-1978-10-04.pdf#page=47",
+      "locator": "Feuillet PDF 47, scène 84-B dans l’infirmerie ; scènes 85–87 sur les ponts inférieurs.",
+      "observation": "Le liquide jaune qui tombe de la couchette atteint le pont. Les didascalies décrivent le métal qui bouillonne et les gouttes qui continuent à agir sur les ponts inférieurs."
+    },
+    {
+      "work": "Aliens (1986)",
+      "type": "production_screenplay",
+      "url": "https://assets.scriptslug.com/live/pdf/scripts/aliens-1986.pdf#page=53",
+      "locator": "Feuillets PDF 53 (Drake) et 104 (bras hydrauliques du Power Loader).",
+      "observation": "Le scénario de James Cameron décrit la projection jaune sur Drake, puis de la mousse jaune sur les bras du chargeur."
+    }
+  ],
+  "generator": "masters/xeno_acid_pool_model.py",
+  "generatorSha256": "b2c86c8993b072f5691adbc216b756388830f2a6c3fa5ba099c7183c00b182ad",
+  "renderCommand": "blender -b -P masters/xeno_acid_pool_model.py -- OUTPUT_DIRECTORY",
+  "gameExport": "Lanczos RGBA, de 1024 à 512 pixels.",
+  "projection": "Surface orthographique plaquée au sol, sans plaque métallique opaque.",
+  "timing": {
+    "ticksPerPose": 8,
+    "ticksPerCycle": 32,
+    "simulationHz": 60,
+    "basis": "Boucle alignée sur le tick d’expiration enregistré pour chaque flaque."
+  },
+  "gameplay": "La bordure fine indique le rayon de la flaque. Chaque sprite est dessiné au diamètre du danger existant, à 88 % d’opacité.",
+  "artisticChoices": "Les reflets, le contour de la nappe et le cycle des bulles sont des animations originales du jeu. Les scénarios documentent la couleur et la réaction visible.",
+  "fidelityReview": "pending_art_approval",
+  "sprites": [
+    {
+      "entity": "xeno_acid_pool",
+      "pose": "rise",
+      "facing": "ground",
+      "path": "assets/vfx/xeno_acid_pool/rise/ground_000.png",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "visibleBoundingBoxPx": [
+        62,
+        48,
+        493,
+        471
+      ],
+      "sha256": "830184ac2ccb47ca79c73888bff5f94a77972d65d96f3a0f7e78e02d8bdc5b60",
+      "master": "masters/xeno_acid_pool_rise.png",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "masterSha256": "53a4cfc92a134429da6626ce54cbeb9d542608310e9edf201ad5e252fb4ebbdf",
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_acid_pool",
+      "pose": "swell",
+      "facing": "ground",
+      "path": "assets/vfx/xeno_acid_pool/swell/ground_000.png",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "visibleBoundingBoxPx": [
+        62,
+        48,
+        493,
+        471
+      ],
+      "sha256": "e98d85dfc888c7c317df48477af97a833556525ea183229b80b21a0621704892",
+      "master": "masters/xeno_acid_pool_swell.png",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "masterSha256": "d4435e72a1b4f6a45bea01e8bb76dc495a830fa9fdcc0a6e37c308dff5427c11",
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_acid_pool",
+      "pose": "burst",
+      "facing": "ground",
+      "path": "assets/vfx/xeno_acid_pool/burst/ground_000.png",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "visibleBoundingBoxPx": [
+        62,
+        48,
+        493,
+        471
+      ],
+      "sha256": "af80f89b18ac47a4409a4a09a8be14f599f1950c3adb9a4e5c962ca13e74b954",
+      "master": "masters/xeno_acid_pool_burst.png",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "masterSha256": "2a00c7366760c15a64321dc854b46d84750b3e4b4b6006983c191bdb69f0d9f4",
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_acid_pool",
+      "pose": "ripple",
+      "facing": "ground",
+      "path": "assets/vfx/xeno_acid_pool/ripple/ground_000.png",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "visibleBoundingBoxPx": [
+        62,
+        48,
+        493,
+        471
+      ],
+      "sha256": "dc0f4d00181d09221bebc75e7db614c9cf0f7d29a03b33543b6de75d37835524",
+      "master": "masters/xeno_acid_pool_ripple.png",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "masterSha256": "94910f5fc0427c0b2bafa5654516dddb8ff929f02537c2a90c57e56afc802bc7",
+      "artisticallyApproved": false
+    }
+  ]
+}

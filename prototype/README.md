@@ -3,19 +3,19 @@ Lancer depuis la racine du dépôt avec `python3 -m http.server 8000`, puis ouvr
 
 Le workflow GitHub du dépôt propose aussi le téléchargement **Aliens-Survivor-hors-ligne** dans les artefacts de chaque validation réussie. Décompressez le ZIP puis ouvrez le fichier HTML dans un navigateur. [Versions téléchargeables](https://github.com/darknigthmare/Aliens-Survivor/actions/workflows/validate-bible.yml?query=branch%3Amain)
 
-Pour construire une copie autonome à ouvrir directement dans un navigateur, lancer `python3 scripts/build_standalone.py Aliens-Survivor-v111.html` depuis la racine. Le fichier inclut les dix modules et les soixante-cinq PNG du prototype.
+Pour construire une copie autonome à ouvrir directement dans un navigateur, lancer `python3 scripts/build_standalone.py Aliens-Survivor-v112.html` depuis la racine. Le fichier inclut les onze modules et les 115 PNG du prototype.
 
 ## Patrouille du hangar
 
 Choisissez **Patrouille du hangar** et lancez la partie. Suivez le couloir vers la balise marquée en ambre à l’est. Activez-la avec **E** ou **Interagir**. Deux Guerriers arrivent dans le hangar. Le M41A tire automatiquement à portée. Une fois la zone dégagée, revenez au cercle vert à l’ouest et interagissez pour évacuer.
 
-Les deux appuis du Marine alternent selon la distance réellement parcourue. Le personnage se tourne vers la cible au tir. Avec un autre équipement principal, le jeu emploie les deux poses sans fusil. [Sprites et masters](../data/marine-patrol-art.v111.json)
+Les deux appuis du Marine alternent selon la distance réellement parcourue. Le personnage se tourne vers la cible au tir. Le détecteur et le M240 disposent également de poses dédiées. Les autres équipements emploient les deux poses sans fusil. [Sprites et masters](../data/marine-patrol-art.v111.json)
 
 ## Esquiver le Guerrier
 
 Dans **Esquive du Guerrier**, lancez une nouvelle partie et laissez le Guerrier approcher à l’est du hangar. Il s’immobilise et un secteur ambré indique la direction de sa griffe. Vous avez une demi-seconde pour sortir de ce secteur. Après une esquive réussie, rejoignez le cercle vert à l’ouest et appuyez sur **Interagir**. Le Guerrier peut encore vous poursuivre. Le neutraliser avec la sentinelle ouvre également l’issue. La griffe inflige huit points de dégâts de base à un Marine sans armure. Une porte fermée interrompt sa ligne d’attaque.
 
-Les Guerriers ordinaires d’**Extraction**, d’**Archives** et de **Défense du hangar** utilisent également cette attaque. Leurs pas dépendent de la distance parcourue. Chacune des huit orientations possède trois dessins de marche. Ils alternent entre l’appui avant, le passage et l’appui opposé. Le Guerrier conserve son orientation à l’arrêt et oriente son corps vers la frappe au moment où il arme sa griffe. Deux poses supplémentaires par orientation montrent le bras qui se prépare pendant une demi-seconde, puis le geste de frappe pendant un dixième de seconde. L’angle de frappe et sa durée sont des choix du prototype. Les sauvegardes créées avant cette version reprennent les Guerriers en poursuite et conservent leurs positions.
+Les Guerriers ordinaires d’**Extraction**, d’**Archives** et de **Défense du hangar** utilisent également cette attaque. Leurs pas dépendent de la distance parcourue. Chacune des huit orientations possède trois dessins de marche. Ils alternent entre l’appui avant, le passage et l’appui opposé. Le Guerrier conserve son orientation à l’arrêt et oriente son corps vers la frappe au moment où il arme sa griffe. Chaque orientation comprend six poses de griffe. Le bras se lève et se prépare pendant une demi-seconde au total. La frappe dure un dixième de seconde, puis le bras balaie le secteur, se retire et le Guerrier reprend ses appuis. L’angle de frappe et sa durée sont des choix du prototype. Les sauvegardes créées avant cette version reprennent les Guerriers en poursuite et conservent leurs positions.
 
 ## Confiner le Chestburster
 
