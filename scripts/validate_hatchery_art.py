@@ -100,8 +100,18 @@ for sprite in warrior["sprites"]:
     assert sprite["entity"] == "xeno_warrior_1986"
     assert sha256((ROOT / sprite["master"]).read_bytes()).hexdigest() == sprite["masterSha256"], sprite["master"]
 
+marine = load_json("data/marine-patrol-art.v111.json")
+assert check_reference(marine)["entityId"] == marine["entity"]
+assert {s["pose"] for s in marine["sprites"]} == {
+    "m41a_patrol_a", "m41a_patrol_b", "unarmed_patrol_a", "unarmed_patrol_b"
+}
+for sprite in marine["sprites"]:
+    check_png(sprite, marine["sizePx"])
+    assert sprite["facing"] == "east" and sprite["pivotXY"] == [0.5, 0.5]
+    assert sha256((ROOT / sprite["master"]).read_bytes()).hexdigest() == sprite["masterSha256"]
+
 sprites = (hatchery["sprites"] + motion["sprites"] + [viewer["sprite"]] +
-           recovery["sprites"] + sentry["sprites"] + chestburster["sprites"] + vent["sprites"] + warrior["sprites"])
-assert len(sprites) == len({s["path"] for s in sprites}) == 61
+           recovery["sprites"] + sentry["sprites"] + chestburster["sprites"] + vent["sprites"] + warrior["sprites"] + marine["sprites"])
+assert len(sprites) == len({s["path"] for s in sprites}) == 65
 assert len({s["sha256"] for s in sprites}) == len(sprites)
-print("61 RGBA prototype sprites verified.")
+print("65 RGBA prototype sprites verified.")

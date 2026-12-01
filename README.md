@@ -2,13 +2,17 @@
 
 **[Jouer en ligne](https://aliens-survivor-nine.vercel.app/)**
 
-**Bible de jeu et prototype v1.10 · 1er décembre 2026**
+**Bible de jeu et prototype v1.11 · 1er décembre 2026**
 
 Fan-project non officiel : un **survivor-like de survie horrifique dans l'univers Alien**, avec la boucle de progression et les hordes de Vampire Survivors, mais une direction artistique 2D cinématographique fidèle aux références, et une identité de gameplay propre (détecteur de mouvements, acide, munitions, escouade, extraction et reines).
 
-> Le prototype propose six contrats. Dans **Esquive du Guerrier**, approchez le Guerrier, attendez que la griffe se prépare, puis quittez le secteur ambré avant le coup. Une esquive réussie ouvre l’extraction. Vous pouvez aussi le neutraliser avec la sentinelle. Les contrats Extraction, Archives, Éclosion, Défense du hangar et Confinement du Chestburster restent accessibles au même menu. [Commandes et parcours](prototype/README.md)
+> Le prototype propose sept contrats. Dans **Patrouille du hangar**, prenez le M41A, activez la balise ambre à l’est, puis revenez au point d’extraction après le passage des deux Guerriers. Dans **Esquive du Guerrier**, approchez le Guerrier, attendez que la griffe se prépare, puis quittez le secteur ambré avant le coup. Une esquive réussie ouvre l’extraction. Vous pouvez aussi le neutraliser avec la sentinelle. Les contrats Extraction, Archives, Éclosion, Défense du hangar et Confinement du Chestburster restent accessibles au même menu. [Commandes et parcours](prototype/README.md)
+
+Le chapitre 146 suit les bonus **BOMBS** et **SUPER BOMBS** du ramassage au compteur à l’écran dans l’arcade de Konami. [Revoir les deux bonus](docs/bible/146_KONAMI_BOMBS_V111.md)
 
 Le chapitre 141 repère deux salves de la Reine dans l’arcade de Konami et précise ce qui reste à vérifier dans l’édition japonaise. [Revoir les séquences](docs/bible/141_REINE_KONAMI_ATTAQUE_DISTANCE.md)
+
+Le Marine alterne deux appuis de marche avec le M41A ou les mains libres selon son équipement. Ses quatre sprites de jeu et leurs quatre masters sont reliés aux vues des accessoires de tournage. [Équipement et sources](docs/bible/145_MARINE_USCM_EQUIPEMENT_V111.md) · [Registre des sprites](data/marine-patrol-art.v111.json)
 
 ## Parcours de lecture
 

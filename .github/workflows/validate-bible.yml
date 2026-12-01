@@ -477,3 +477,9 @@ jobs:
           node --check prototype/view.mjs
           node --test prototype/*.test.mjs
           python3 scripts/build_standalone.py /tmp/Aliens-Survivor.html
+      - name: Build the public game
+        run: |
+          python3 scripts/build_web.py
+          test -s dist/index.html
+          test -s dist/prototype/view.mjs
+          test -s dist/prototype/galerie-guerrier.html

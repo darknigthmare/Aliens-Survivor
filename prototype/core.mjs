@@ -49,6 +49,7 @@ export const ELITE_TIMES=Object.freeze([75,120,165,210,255]);
 export const MISSION_DEFS=Object.freeze({
   mission_extract:{label:"Extraction",requiredCaches:0},
   mission_salvage:{label:"Récupération des archives",requiredCaches:2},
+  mission_hangar_patrol:{label:"Patrouille du hangar",requiredCaches:0,starter:"weapon_m41a"},
   mission_egg_drill:{label:"Exercice d’éclosion",requiredCaches:0,starter:"weapon_motion_tracker"},
   mission_sentry_drill:{label:"Défense du hangar",requiredCaches:0,starter:"weapon_motion_tracker"},
   mission_warrior_drill:{label:"Esquive du Guerrier",requiredCaches:0,starter:"weapon_motion_tracker"},
@@ -212,6 +213,7 @@ export function interactDoor(s){
 }
 export const cacheCount=s=>s.cacheTerminals.filter(c=>c.claimed).length;
 export function canExtract(s){
+  if (s.missionId === "mission_hangar_patrol") return s.terminal.activated && s.enemies.length === 0;
   if (s.missionId === "mission_warrior_drill") return s.warriorDrill !== "engaged";
   if (s.missionId === "mission_containment") return s.containment.phase === "secured";
   if (s.missionId === "mission_sentry_drill") return s.drillWave === 2 && s.enemies.length === 0;
@@ -236,8 +238,12 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
   if(!Object.hasOwn(MISSION_DEFS,missionId))throw new Error("Unknown prototype mission");
   weaponId = MISSION_DEFS[missionId].starter ?? weaponId;
   const w=WEAPON_DEFS[weaponId];
-  const grid=layout(),p={...center(7,21),r:10,hp:100,maxHp:100,ammo:w.mag,mag:w.mag,reload:0,cooldown:0,invuln:0,rank:1,cadence:0,armor:0,level:1,xp:0,angle:0,slow:0};
+  const grid=layout(),p={...center(7,21),r:10,hp:100,maxHp:100,ammo:w.mag,mag:w.mag,reload:0,cooldown:0,invuln:0,rank:1,cadence:0,armor:0,level:1,xp:0,angle:0,slow:0,marineHeading:0,marineStride:0};
   const s={grid,p,seed:seed>>>0,rng:(seed>>>0)||1,tick:0,nextId:1,enemies:[],bullets:[],drops:[],acid:[],state:"run",paused:false,offers:[],kills:0,bossSpawned:false,bossDefeated:false,exit:center(57,20),nextSpawn:60,events:[],shot:0,sentries:[],deployReady:0,chests:[],evolved:false,terminal:{...center(31,10),activated:false},doors:Object.fromEntries(DOOR_DEFS.map(d=>[d.id,true])),weaponId,specialization:0,enemyShots:[],effects:[],supportWeapons:[],extraPassives:{},zones:[],mines:[],strikes:[],radarUntil:0,radarRange:0,eliteMilestones:[],missionId,cacheTerminals:CACHE_DEFS.map(c=>({...c,claimed:false})),alarmUntil:0};
+  if (missionId === "mission_hangar_patrol") {
+    Object.assign(s.terminal, center(15,21));
+    s.exit = center(5,21);
+  }
   if (missionId === "mission_egg_drill") {
     s.exit = center(5,21);
     const egg = center(12,21);
@@ -467,6 +473,7 @@ function fireWeapon(s,id,state,evolved,manualReload=false){
   if(target&&id==="weapon_apc_support"&&s.strikes.length>=6)target=null;
   if(target){
     state.angle=Math.atan2(target.y-p.y,target.x-p.x);state.ammo--;
+    if (state === p && id === "weapon_m41a") p.marineHeading = state.angle;
     state.cooldown=Math.max(5,w.interval-(id==="weapon_m41a"?rank:0));s.shot++;
     const power=w.damage+(state.rank-1)*w.bonus,a=state.angle;
     if(id==="weapon_sentry"){
@@ -674,7 +681,15 @@ export function step(s,input={}){
   const p=s.p;s.tick++;if(input.deploy)deploy(s);p.invuln=Math.max(0,p.invuln-1);p.slow=Math.max(0,p.slow-1);
   if(s.zones.some(z=>z.kind==="resin"&&z.until>s.tick&&dist(z,p)<z.r+p.r&&clearLine(s.grid,z,p)))p.slow=Math.max(p.slow,25);
   let dx=Number(input.x)||0,dy=Number(input.y)||0;let mag=Math.hypot(dx,dy);
-  if(mag>0){const speed=(p.slow?105:180)/TICK;move(s.grid,p,dx/Math.max(1,mag)*speed,dy/Math.max(1,mag)*speed);}
+  if (mag > 0) {
+    const oldX = p.x, oldY = p.y, speed = (p.slow ? 105 : 180) / (TICK * Math.max(1,mag));
+    move(s.grid,p,dx*speed,dy*speed);
+    const travel = Math.hypot(p.x-oldX,p.y-oldY);
+    if (travel > 0) {
+      p.marineStride = (p.marineStride + travel) % 40;
+      if (s.weaponId !== "weapon_m41a" || !p.cooldown) p.marineHeading = Math.atan2(p.y-oldY,p.x-oldX);
+    }
+  }
   if(s.navOrigin!==cell(p.x,p.y)||s.tick%60===1)rebuildNav(s);
   if(input.door)interactDoor(s);
   const seconds=s.tick/TICK;
@@ -682,6 +697,14 @@ export function step(s,input={}){
   const sentryDrill = s.missionId === "mission_sentry_drill";
   const containment = s.missionId === "mission_containment";
   const survival = s.missionId === "mission_extract" || s.missionId === "mission_salvage";
+  if (s.missionId === "mission_hangar_patrol" && input.interact && !s.terminal.activated &&
+      dist(p,s.terminal) < 48 && clearLine(s.grid,p,s.terminal)) {
+    s.terminal.activated = true;
+    for (const [x,y] of [[18,18],[18,26]]) {
+      const entry = center(x,y);
+      addEnemy(s,"warrior",entry.x,entry.y);
+    }
+  }
   if (containment && input.interact) interactContainment(s);
   if (sentryDrill) advanceSentryDrill(s);
   if(survival && s.tick>=s.nextSpawn){

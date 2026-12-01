@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "version": "v1.11",
+  "asOf": "2026-12-01",
+  "authority": "darknigthmare/alien_base",
+  "consumer": "darknigthmare/Aliens-Survivor",
+  "canonicalPath": "data/research/aliens-survivor/2026-12-01/konami-gx875-bombs-hud-v111.json",
+  "id": "gx875-bombs-hud-v111",
+  "previous": [
+    "gx875-powerbox-onscreen",
+    "gx875-bomb-input-language"
+  ],
+  "work": "Aliens (Konami, arcade GX875, 1990)",
+  "sources": {
+    "manual": {
+      "publisher": "Konami",
+      "title": "Aliens Operator’s Manual",
+      "url": "https://files.arcadertfm.com/Aliens.pdf#page=2",
+      "locator": "Page PDF 2, Play Instruction, 5②. Effet local pour BOMBS, effet sur les ennemis de l’écran pour SUPER BOMBS."
+    },
+    "replay": {
+      "player": "SCHLAUCHI / World of Longplays",
+      "url": "https://archive.org/details/Arcade_Longplay-140-Aliens",
+      "file": "Arcade-Longplay-140-Aliens_512kb.mp4",
+      "sha256": "6ede6d1b712e20dbe7f42b00014ae3741a5754f5660ca00de9687b74ee57216f",
+      "frameSize": [
+        320,
+        240
+      ],
+      "edition": "Parcours avec APC. Numéro de set non établi."
+    }
+  },
+  "observations": [
+    {
+      "id": "gx875-bombs-ground-hud",
+      "sourceId": "replay",
+      "seconds": [
+        66.88,
+        67.0,
+        67.1,
+        67.25
+      ],
+      "url": "https://archive.org/details/Arcade_Longplay-140-Aliens?t=66",
+      "observed": "À AIRWAY 2, Ripley rejoint le disque BOMBS au sol. À 01:07,10, il a disparu et le HUD en bas à gauche affiche son icône avec le chiffre 2."
+    },
+    {
+      "id": "gx875-bombs-arc",
+      "sourceId": "replay",
+      "seconds": [
+        1490.5,
+        1490.6,
+        1490.65,
+        1490.77,
+        1490.86,
+        1491.05
+      ],
+      "url": "https://archive.org/details/Arcade_Longplay-140-Aliens?t=1490",
+      "observed": "Deux créatures roses approchent par la gauche. Le compteur BOMBS passe de 2 à 1. Un petit disque bordé de bleu apparaît devant Ripley accroupie, puis s’en éloigne en montant vers la gauche. L’éclat jaune orangé apparaît à son arrivée parmi les créatures. La boîte sur la passerelle inférieure reste en place."
+    },
+    {
+      "id": "gx875-super-ground-hud",
+      "sourceId": "replay",
+      "seconds": [
+        515.3,
+        515.62,
+        515.75,
+        516.2,
+        516.85
+      ],
+      "url": "https://archive.org/details/Arcade_Longplay-140-Aliens?t=515",
+      "observed": "Dans le canal, le bonus SUPER BOMBS est au niveau de l’eau, sous la passerelle. Ripley descend dessus. À 08:36,20, l’inventaire affiche SUPER.B et le chiffre 2."
+    },
+    {
+      "id": "gx875-super-two-uses",
+      "sourceId": "replay",
+      "seconds": [
+        516.85,
+        517.03,
+        517.18,
+        517.48,
+        517.7,
+        518.2,
+        518.41,
+        518.5
+      ],
+      "url": "https://archive.org/details/Arcade_Longplay-140-Aliens?t=516",
+      "observed": "Le compteur descend à 1 à 08:37,03, puis sa case disparaît à 08:38,41. À chaque transition, un disque lumineux apparaît près de Ripley. Les tirs en croissant de l’arme équipée restent visibles en même temps."
+    }
+  ],
+  "open": [
+    "Le comportement général des deux bonus est décrit par la notice. Les seules images de la partie ne démontrent pas les entrées physiques du joueur, le rayon exact ni les exceptions de cible.",
+    "Comparer les ensembles de ROM identifiés et l’effet sur une cible isolée."
+  ],
+  "approved1to1Views": [],
+  "referenceFramesBundled": false
+}

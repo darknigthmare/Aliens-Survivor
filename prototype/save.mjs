@@ -67,6 +67,12 @@ export function restoreRun(raw){
     const c=d.cacheTerminals[i];
     return record(c)&&Object.keys(c).length===4&&c.id===ref.id&&c.x===ref.x&&c.y===ref.y&&typeof c.claimed==="boolean";
   }),"archives");
+  // Older saves already carry the aim angle; use it for the first drawn frame.
+  require(record(d.p),"joueur");
+  if (!Object.hasOwn(d.p,"marineHeading")) d.p.marineHeading = d.p.angle;
+  if (!Object.hasOwn(d.p,"marineStride")) d.p.marineStride = 0;
+  require(d.p.marineStride >= 0 && d.p.marineStride < 40 &&
+    Math.abs(d.p.marineHeading) <= Math.PI, "orientation du Marine");
   require(point(d.p)&&Object.keys(base.p).every(k=>finite(d.p[k])),"joueur");
   const p=d.p;
   require(p.r===base.p.r&&p.maxHp===base.p.maxHp&&p.mag===base.p.mag&&p.hp>=0&&p.hp<=p.maxHp&&integer(p.ammo)&&p.ammo<=p.mag&&integer(p.rank)&&p.rank>=1&&p.rank<=8&&integer(p.cadence)&&p.cadence<=5&&integer(p.armor)&&p.armor<=5&&integer(p.level)&&p.level>=1&&p.xp>=0&&["reload","cooldown","invuln","slow"].every(k=>integer(p[k])),"stats joueur");
@@ -133,6 +139,11 @@ export function restoreRun(raw){
     if(e.type==="ori_rail_climber")require(integer(e.railIndex)&&e.railIndex<RAIL_TRACKS.length&&[0,1].includes(e.railTarget)&&finite(e.railAngle)&&integer(e.railWindup)&&e.railWindup<=23&&integer(e.railTicks)&&e.railTicks<=15&&integer(e.railReady),"grimpeur de rails");
     if(e.type==="ori_vacuum_stowaway")require(finite(e.hatchAngle)&&integer(e.hatchWindup)&&e.hatchWindup<=40&&integer(e.hatchTicks)&&e.hatchTicks<=20&&integer(e.hatchReady),"intrus de soute");
     if(e.finalElite!==undefined)require(e.type==="elite"&&typeof e.finalElite==="boolean","élite");if(e.stunUntil!==undefined)require(integer(e.stunUntil),"étourdissement");enemyIds.add(e.id);}
+  if (d.missionId === "mission_hangar_patrol") {
+    const contacts = d.terminal.activated ? 2 : 0;
+    require(d.enemies.every(e => e.type === "warrior") && d.kills + d.enemies.length === contacts &&
+      (d.state !== "won" || (d.terminal.activated && d.enemies.length === 0)), "patrouille du hangar");
+  }
   if (d.missionId === "mission_warrior_drill") {
     require(["engaged","evaded","neutralized"].includes(d.warriorDrill) &&
       d.enemies.length === (d.warriorDrill === "neutralized" ? 0 : 1) &&
