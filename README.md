@@ -220,3 +220,7 @@ La [bible 111](docs/bible/111_GAME_ORIGINAL_VISUAL_QA.md) et [l'audit Alien_base
 ## v1.03 — Consolidation des 214 pistes Fandom
 
 [Chapitre 135](docs/bible/135_FANDOM_ALL_214_ROLLUP_V103.md) : **11 P0, 26 P1, 128 P2, 49 P3 sans nouvelle entité justifiée**. [Registre v103 de provenance](data/franchise/references/fandom-214-evidence-rollup-v103.json) copie exacte `alien_base`, **1 284 tâches QA historiques préservées**, 0 sprite/caste/gameplay approuvé. `scripts/validate_fandom_rollup_v103.py`, export des **214 dossiers** avec `scripts/export_fandom_rollup_v103.py --csv` ; aucun code du prototype, aucun PNG ni droit n'est ajouté par cette passe.
+
+## v1.04 — Sources de sprites CPS2 et régions Konami authentifiées au niveau documentaire
+
+[Chapitre 136](docs/bible/136_RETRO_EXACT_SPRITES_AND_REGIONS_V104.md) : **22 pages nominatives** identifiées parmi **24 entrées** de l'archive de *Alien vs. Predator* **Capcom CPS2 1994** (Queen, Royal Guard, Razor, Chrysalis, Defender, Smasher et autres), et **12 variantes US/World contre Japon** du jeu *Aliens* **Konami GX875 1990**, dont le projectile de la Reine finale et le petit Alien à halo. Registres [Capcom](data/franchise/references/capcom-cps2-named-sheets-v104.json) / [Konami](data/franchise/references/konami-gx875-regional-sprite-matrix-v104.json) copiés à l'identique depuis `alien_base`. Validateur `python3 scripts/validate_retro_source_v104.py`, export `python3 scripts/export_retro_source_v104.py --csv` (**34 dossiers**, pas 34 PNG). Les vues 3/4, droits et animations restent non certifiés.
