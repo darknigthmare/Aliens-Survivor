@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "version": "v1.10",
+  "asOf": "2026-12-01",
+  "authority": "darknigthmare/alien_base",
+  "consumer": "darknigthmare/Aliens-Survivor",
+  "id": "gx875-powerbox-flame-v110",
+  "previous": [
+    "gx875-powerbox-onscreen",
+    "konami-90-v104-08"
+  ],
+  "work": "Aliens (Konami, GX875, 1990)",
+  "sources": {
+    "manual": {
+      "creator": "Konami",
+      "title": "Aliens Operator’s Manual",
+      "page": "PDF 2, § 5①",
+      "url": "https://files.arcadertfm.com/Aliens.pdf#page=2"
+    },
+    "replay": {
+      "creator": "SCHLAUCHI / World of Longplays",
+      "title": "Arcade Longplay [140] Aliens",
+      "url": "https://archive.org/details/Arcade_Longplay-140-Aliens",
+      "file": "Arcade-Longplay-140-Aliens_512kb.mp4",
+      "sha256": "6ede6d1b712e20dbe7f42b00014ae3741a5754f5660ca00de9687b74ee57216f",
+      "width": 320,
+      "height": 240
+    }
+  },
+  "observations": [
+    {
+      "id": "gx875-v110-cycle",
+      "seconds": [
+        568.5,
+        569.5,
+        570.25,
+        570.5
+      ],
+      "url": "https://archive.org/details/Arcade_Longplay-140-Aliens?t=568",
+      "observed": "À 09:28,50, la boîte au sol affiche 3WAY au-dessus du pictogramme de l’arme. À 09:29,50, le texte FLAME et la forme de l’icône ont changé. Le joueur recouvre FLAME à 09:30,25. La boîte a disparu à 09:30,50."
+    },
+    {
+      "id": "gx875-v110-side",
+      "seconds": [
+        571,
+        571.25,
+        572.75,
+        573.5,
+        575.75
+      ],
+      "url": "https://archive.org/details/Arcade_Longplay-140-Aliens?t=571",
+      "observed": "À 09:31,00, le personnage accroupi tire à droite. Le paquet de flamme s’est détaché et déplacé à droite à 09:31,25. Plusieurs paquets jaune-blanc bordés d’orange occupent le même axe à 09:33,50. À 09:35,75, le personnage accroupi tire vers la gauche."
+    },
+    {
+      "id": "gx875-v110-depth",
+      "seconds": [
+        643,
+        645,
+        647,
+        654
+      ],
+      "url": "https://archive.org/details/Arcade_Longplay-140-Aliens?t=643",
+      "observed": "Dans la séquence vue de dos, les flammes apparaissent au-dessus du personnage et progressent visuellement vers le haut de l’écran. À 10:54, le jet orangé au centre et les segments roses du boss à droite sont visibles simultanément."
+    }
+  ],
+  "interpretation": "La succession boîte, prise et tir relie le nom FLAME aux paquets de flamme du joueur. La notice attribue à ce bonus le lance-flammes. La boîte 3WAY a été observée avant la prise.",
+  "open": [
+    "Identifier la révision exacte des deux parties occidentales et comparer la palette de chaque phase de la volée à la même phase dans la révision japonaise."
+  ],
+  "approved1to1Views": [],
+  "followUp": {
+    "id": "gx875-v110-stage2-3way-volley",
+    "file": "konami-3way-independent-v110.json"
+  }
+}

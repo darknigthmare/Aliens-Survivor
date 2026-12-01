@@ -1,0 +1,292 @@
+{
+  "schemaVersion": 1,
+  "version": "v1.10",
+  "asOf": "2026-12-01",
+  "id": "f86-warrior-multiview-v110",
+  "work": "Aliens (James Cameron, 1986)",
+  "continuity": "F86",
+  "authority": "darknigthmare/alien_base",
+  "consumer": "darknigthmare/Aliens-Survivor",
+  "canonicalPath": "data/research/aliens-survivor/2026-12-01/aliens-1986-warrior-multiview-v110.json",
+  "entityId": "xeno_warrior_1986",
+  "centralEntityId": "bio.xenomorph.warrior",
+  "historicalArtTask": "art_xeno_warrior_1986",
+  "parentRecord": "v66-f86-004",
+  "priorGap": "Le v66 listait trois pistes et aucune vue observée. La v110 localise des images précises de chaque côté du crâne, du dessus, du panneau dorsal et de la queue, ainsi que deux aperçus du montage officiel.",
+  "sources": {
+    "head": {
+      "publisher": "Propstore",
+      "title": "Xenomorph Warrior Head, lot 7, Londres 2023",
+      "url": "https://propstore.com/product/aliens-1986/lot-7-xenomorph-warrior-head/",
+      "kind": "Objet de tournage et photogrammes reproduits en fin de galerie",
+      "scope": "Une tête en mousse avec finition brillante. Dimensions du lot en trois axes : 92 × 21 × 40 cm. La mousse du cou a travaillé."
+    },
+    "pieces": {
+      "publisher": "Heritage Auctions",
+      "title": "Alien Warrior Costume, lot 89582, vente 7356 (2024)",
+      "url": "https://entertainment.ha.com/itm/movie-tv-memorabilia/costumes/aliens-tcf-1986-alien-warrior-costume/a/7356-89582.s",
+      "kind": "Éléments originaux photographiés séparément",
+      "scope": "La mâchoire est détachée. Des dents manquent. La sangle de fixation et le remplissage du mannequin appartiennent à la présentation matérielle."
+    },
+    "assembled": {
+      "publisher": "Heritage Auctions",
+      "title": "Alien Warrior costume, lot 1858, vente 997049 (2018)",
+      "url": "https://entertainment.ha.com/itm/movie-tv-memorabilia/-alien-warrior-costume-from-aliens/a/997049-1858.s",
+      "kind": "Costume sur mannequin, avec restaurations identifiées",
+      "scope": "Le catalogue signale un appendice dorsal manquant sur quatre, un plastron tiré en 2002 et un cou fabriqué pour l’exposition. Les extrémités se sont déformées."
+    },
+    "collection": {
+      "publisher": "Propstore",
+      "title": "Alien Warrior Costume, The Propstore Collection",
+      "url": "https://propstore.com/the-prop-store-collection/aliens/alien-warrior/",
+      "kind": "Notice du détenteur et galerie de plateau",
+      "scope": "La tête, la poitrine et les tuyères du mannequin ont été remplacées. Les photos de la galerie issues du film ou du plateau ont une provenance distincte."
+    },
+    "sculptor": {
+      "publisher": "Ain’t It Cool News, entretien direct avec Tom Woodruff Jr.",
+      "title": "QUINT Goes Hog Wild Interviewing Tom Woodruff, Jr",
+      "url": "https://legacy.aintitcool.com/node/14161",
+      "kind": "Témoignage du sculpteur",
+      "scope": "Réponse à la question sur son travail de sculpture pour Aliens. Le sculpteur décrit le crâne, les pièces de corps en relief et leur éclairage sur le plateau."
+    },
+    "script": {
+      "publisher": "James Cameron, fac-similé hébergé chez Script Slug",
+      "title": "Aliens, scénario final du 23 septembre 1985",
+      "url": "https://assets.scriptslug.com/live/pdf/scripts/aliens-1986.pdf#page=86",
+      "kind": "Scénario de production",
+      "scope": "Scènes 151–152, page imprimée 85 / PDF 86 : POV de Hicks dans le faux plafond, puis chute dans Operations."
+    },
+    "trailer": {
+      "publisher": "20th Century FOX",
+      "title": "Aliens | “It’s War” Trailer [HD]",
+      "url": "https://www.youtube.com/watch?v=gUsuFgZ6lJI",
+      "catalogUrl": "https://www.20thcenturystudios.com/movies/aliens",
+      "kind": "Extrait du montage officiel",
+      "scope": "Aperçus du lecteur de la bande-annonce échantillonnés à une seconde. Les minutages se rapportent à ce montage."
+    }
+  },
+  "images": [
+    {
+      "id": "head-01",
+      "sourceId": "head",
+      "position": 1,
+      "url": "https://images.propstore.com/3d5941bf54da71f14d9a9b125a5eaeba.jpg",
+      "view": "Trois quarts gauche à l’image, avant du crâne et cou."
+    },
+    {
+      "id": "head-05",
+      "sourceId": "head",
+      "position": 5,
+      "url": "https://images.propstore.com/4f139c621dbf66232a60e8b304beb495.jpg",
+      "view": "Face, dents et front."
+    },
+    {
+      "id": "head-06",
+      "sourceId": "head",
+      "position": 6,
+      "url": "https://images.propstore.com/da25ca8290c44f1872bc65d92ccdf77a.jpg",
+      "view": "Profil entier, gueule vers la gauche du cadre."
+    },
+    {
+      "id": "head-07",
+      "sourceId": "head",
+      "position": 7,
+      "url": "https://images.propstore.com/5c75ea484e5432b6d82525dc2ad90b4f.jpg",
+      "view": "Profil opposé, gueule vers la droite."
+    },
+    {
+      "id": "head-09",
+      "sourceId": "head",
+      "position": 9,
+      "url": "https://images.propstore.com/955842c44a84db750cd966e165965c75.jpg",
+      "view": "Trois quarts arrière surélevé, ligne supérieure et flanc."
+    },
+    {
+      "id": "head-10",
+      "sourceId": "head",
+      "position": 10,
+      "url": "https://images.propstore.com/394d02dc2bb9a21d49a698df886881b5.jpg",
+      "view": "Trois quarts arrière surélevé opposé."
+    },
+    {
+      "id": "head-11",
+      "sourceId": "head",
+      "position": 11,
+      "url": "https://images.propstore.com/4fe160fc1ecf731dd37a3a541ae1ea25.jpg",
+      "view": "Plongée axiale sur le crâne seul."
+    },
+    {
+      "id": "head-17",
+      "sourceId": "head",
+      "position": 17,
+      "url": "https://images.propstore.com/f5a4dad9354418b825231be0a7c58a09.jpg",
+      "view": "Photogramme de référence du catalogue, crâne de profil sombre dans un contre-jour bleu."
+    },
+    {
+      "id": "pieces-04",
+      "sourceId": "pieces",
+      "position": 4,
+      "url": "https://dyn1.heritagestatic.com/ha?p=2-8-9-6-3-28963266&w=850&h=600&it=product",
+      "view": "Combinaison sans tête et sans plastron, vue antérieure."
+    },
+    {
+      "id": "pieces-05",
+      "sourceId": "pieces",
+      "position": 5,
+      "url": "https://dyn1.heritagestatic.com/ha?p=2-8-9-6-3-28963274&w=850&h=600&it=product",
+      "view": "Queue seule de profil, pointe à gauche."
+    },
+    {
+      "id": "pieces-06",
+      "sourceId": "pieces",
+      "position": 6,
+      "url": "https://dyn1.heritagestatic.com/ha?p=2-8-9-6-3-28963270&w=850&h=600&it=product",
+      "view": "Pièce de dos déposée, tuyères entourant un relief médian."
+    },
+    {
+      "id": "pieces-08",
+      "sourceId": "pieces",
+      "position": 8,
+      "url": "https://dyn1.heritagestatic.com/ha?p=2-8-9-6-3-28963268&w=850&h=600&it=product",
+      "view": "Dos de la combinaison de base, sans le panneau de dos."
+    },
+    {
+      "id": "pieces-10",
+      "sourceId": "pieces",
+      "position": 10,
+      "url": "https://dyn1.heritagestatic.com/ha?p=2-8-9-6-3-28963277&w=850&h=600&it=product",
+      "view": "Queue seule, autre présentation latérale."
+    },
+    {
+      "id": "assembled-01",
+      "sourceId": "assembled",
+      "position": 1,
+      "url": "https://dyn1.heritagestatic.com/ha?p=2-3-9-6-6-23966028&w=850&h=600&it=product",
+      "view": "Mannequin debout, trois quarts, queue vers la gauche du cadre."
+    },
+    {
+      "id": "assembled-03",
+      "sourceId": "assembled",
+      "position": 3,
+      "url": "https://dyn1.heritagestatic.com/ha?p=2-3-9-5-4-23954702&w=850&h=600&it=product",
+      "view": "Autre trois quarts, queue vers la droite du cadre."
+    },
+    {
+      "id": "assembled-04",
+      "sourceId": "assembled",
+      "position": 4,
+      "url": "https://dyn1.heritagestatic.com/ha?p=2-3-9-9-4-23994382&w=850&h=600&it=product",
+      "view": "Détail du buste et des avant-bras sur le mannequin restauré."
+    },
+    {
+      "id": "collection-04",
+      "sourceId": "collection",
+      "position": 4,
+      "url": "https://content.propstore.com/propstorecollection/warrior/dvd1.jpg",
+      "view": "Vue de profil reproduite dans la galerie, bouche ouverte sous un éclairage bleuté."
+    },
+    {
+      "id": "collection-06",
+      "sourceId": "collection",
+      "position": 6,
+      "url": "https://content.propstore.com/propstorecollection/warrior/dvd3.jpg",
+      "view": "Plateau de tournage, buste du Guerrier au milieu de plusieurs membres de l’équipe."
+    }
+  ],
+  "observations": [
+    {
+      "id": "f86-warrior-head-outline",
+      "sourceIds": [
+        "head"
+      ],
+      "imageIds": [
+        "head-01",
+        "head-05",
+        "head-06",
+        "head-07"
+      ],
+      "locator": "Galerie du lot 7, photos 1, 5, 6 et 7.",
+      "observation": "Le front est lisse juste au-dessus de la bouche. Plus en arrière, une rangée de nervures obliques court au-dessus du long conduit latéral. La ligne du crâne descend et s’arrondit à sa terminaison. Les deux profils montrent la même organisation."
+    },
+    {
+      "id": "f86-warrior-head-dorsal",
+      "sourceIds": [
+        "head"
+      ],
+      "imageIds": [
+        "head-09",
+        "head-10",
+        "head-11"
+      ],
+      "locator": "Galerie du lot 7, photos 9–11.",
+      "observation": "En plongée, le crâne apparaît long et étroit. Un relief longitudinal partage les nervures transversales. Les deux vues obliques permettent de suivre leur raccord avec les flancs."
+    },
+    {
+      "id": "f86-warrior-tail-back",
+      "sourceIds": [
+        "pieces",
+        "assembled"
+      ],
+      "imageIds": [
+        "pieces-05",
+        "pieces-06",
+        "pieces-10",
+        "assembled-01",
+        "assembled-03"
+      ],
+      "locator": "Heritage 89582, photos 5, 6 et 10. Heritage 1858, photos 1 et 3.",
+      "observation": "Les reliefs de la queue se répètent et diminuent vers une pointe mince. Sur le panneau dorsal isolé, les gros conduits encadrent une saillie centrale. La notice du mannequin précise qu’un de ses quatre appendices dorsaux a disparu."
+    },
+    {
+      "id": "f86-warrior-body",
+      "sourceIds": [
+        "pieces",
+        "assembled",
+        "collection"
+      ],
+      "imageIds": [
+        "pieces-04",
+        "pieces-08",
+        "assembled-04",
+        "collection-06"
+      ],
+      "locator": "Heritage 89582, photos 4 et 8. Heritage 1858, photo 4. Photographie de plateau de la galerie Propstore.",
+      "observation": "Les reliefs sculptés occupent bras, cuisses et tibias sur un fond textile sombre. Les vues du corps habillé renseignent la largeur relative des épaules et le coude. Les plastrons remontés doivent être contrôlés contre le plateau."
+    },
+    {
+      "id": "f86-warrior-film-light",
+      "sourceIds": [
+        "head",
+        "collection",
+        "sculptor"
+      ],
+      "imageIds": [
+        "head-17",
+        "collection-04"
+      ],
+      "locator": "Lot 7, dernier photogramme. Galerie de collection, premier extrait de film. Entretien de Tom Woodruff Jr.",
+      "observation": "Sur le profil en contre-jour, les arêtes dorsales détachent le crâne du fond. L’autre image laisse lire la joue, la mâchoire ouverte et un grand conduit. Woodruff explique que les parties saillantes humides accrochaient une lumière rasante."
+    },
+    {
+      "id": "f86-warrior-ceiling",
+      "sourceIds": [
+        "script",
+        "trailer"
+      ],
+      "imageIds": [],
+      "locator": "Scènes 151–152, page imprimée 85 / PDF 86. Bande-annonce officielle, aperçus à 00:27 et 00:28.",
+      "observation": "Le scénario décrit les Guerriers accrochés tête en bas aux poutres et conduites avant de se lâcher. Les deux aperçus bleus de la bande-annonce montrent plusieurs formes au plafond prises dans le faisceau. Le montage échantillonné ne permet pas de mesurer une foulée au sol."
+    }
+  ],
+  "adaptation": {
+    "projection": "La vue plongeante de jeu, les contacts au sol et le rythme des poses sont des interprétations. La plongée du catalogue couvre le crâne seul.",
+    "unresolved": [
+      "Vue strictement dorsale du corps entier en mouvement",
+      "Dessous et contacts successifs des mains et des pieds",
+      "Cycle continu de locomotion avec minutages",
+      "Comparaison humaine à taille réelle dans le jeu pour chaque direction"
+    ],
+    "approvedGameViews": 0,
+    "rights": "Références de consultation. Seules les notices, les observations et les adresses des images sont reprises."
+  }
+}

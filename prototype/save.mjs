@@ -1,5 +1,5 @@
 // Versioned local save. Never stores API credentials or external assets.
-import {CONTAINMENT,HUGGER_MOTION,initialHuggerMotion,create,restoreGrid,fits,floor,DOOR_DEFS,WEAPON_DEFS,ENEMY_CAP,SLOT_CAP,PASSIVE_IDS,passiveSlots,ELITE_TIMES,TICK,TILE,MISSION_DEFS,CACHE_DEFS,FREIGHT_STACKS,RAIL_TRACKS,rebuildNav} from "./core.mjs";
+import {WARRIOR,WARRIOR_DIRECTIONS,warriorDirection,initialWarriorMotion,CONTAINMENT,HUGGER_MOTION,initialHuggerMotion,create,restoreGrid,fits,floor,DOOR_DEFS,WEAPON_DEFS,ENEMY_CAP,SLOT_CAP,PASSIVE_IDS,passiveSlots,ELITE_TIMES,TICK,TILE,MISSION_DEFS,CACHE_DEFS,FREIGHT_STACKS,RAIL_TRACKS,rebuildNav} from "./core.mjs";
 export const SAVE_KEY="aliens-survivor-prototype-v1";
 const VERSION=5,LAYOUT_REVISION=2,MAX_CHARS=2000000;
 const omitted=new Set(["grid","nav","navLarge","navOrigin"]);
@@ -88,6 +88,17 @@ export function restoreRun(raw){
   require(fits(s.grid,p.x,p.y,p.r),"position joueur");
   const enemyIds=new Set();
   for(const e of d.enemies){require(point(e)&&["warrior","hugger","egg","chestburster","elite","spitter","security_synth","ori_hatchling_cluster","ori_pressure_hunter","ori_hive_sentinel","ori_resin_worker","ori_acid_ambusher","ori_brine_runner","ori_slag_bulwark","ori_coolant_stalker","ori_chamber_guardian","ori_ash_guard","ori_flood_warrior","ori_drain_skimmer","ori_thermal_scout","ori_freight_runner","ori_duct_stalker","ori_conduit_lurker","ori_tunnel_burster","ori_scaffold_crawler","ori_rail_climber","ori_vacuum_stowaway"].includes(e.type)&&integer(e.id)&&e.id>0&&e.id<d.nextId&&!enemyIds.has(e.id)&&["hp","r","speed","damage","xp","nextHit","hatch"].every(k=>finite(e[k]))&&e.hp>0&&e.r>0&&e.r<=17&&e.speed>=0&&fits(s.grid,e.x,e.y,e.r),"ennemi");if(["spitter","security_synth","ori_acid_ambusher"].includes(e.type))require(integer(e.windup)&&e.windup<=(e.type==="ori_acid_ambusher"?42:36)&&integer(e.spitReady)&&finite(e.aimAngle),"attaque à distance");if(e.type==="ori_pressure_hunter")require(integer(e.chargeWindup)&&e.chargeWindup<=30&&integer(e.chargeTicks)&&e.chargeTicks<=28&&finite(e.chargeAngle)&&integer(e.chargeReady)&&integer(e.staggerUntil),"charge KESTREL");
+    if (e.type === "warrior") {
+      if (!Object.hasOwn(e,"motion")) e.motion = initialWarriorMotion(e,p);
+      const m = e.motion;
+      require(record(m) && WARRIOR_DIRECTIONS.includes(m.facing) &&
+        finite(m.stride) && m.stride >= 0 && m.stride < WARRIOR.strideLength &&
+        finite(m.heading) && Math.abs(m.heading) <= Math.PI && m.facing === warriorDirection(m.heading) && integer(m.remaining),
+        "mouvement du Guerrier");
+      const limit = {prowl:0, windup:WARRIOR.windupTicks, recover:WARRIOR.recoverTicks};
+      require(typeof m.phase === "string" && Object.hasOwn(limit,m.phase) && (m.phase === "prowl" ? m.remaining === 0 :
+        m.remaining > 0 && m.remaining <= limit[m.phase]), "attaque du Guerrier");
+    }
     if (e.type === "chestburster") {
       require(d.missionId === "mission_containment" && [0,1].includes(e.leg) &&
         finite(e.stride) && e.stride >= 0 && e.stride < CONTAINMENT.strideLength &&
@@ -122,6 +133,12 @@ export function restoreRun(raw){
     if(e.type==="ori_rail_climber")require(integer(e.railIndex)&&e.railIndex<RAIL_TRACKS.length&&[0,1].includes(e.railTarget)&&finite(e.railAngle)&&integer(e.railWindup)&&e.railWindup<=23&&integer(e.railTicks)&&e.railTicks<=15&&integer(e.railReady),"grimpeur de rails");
     if(e.type==="ori_vacuum_stowaway")require(finite(e.hatchAngle)&&integer(e.hatchWindup)&&e.hatchWindup<=40&&integer(e.hatchTicks)&&e.hatchTicks<=20&&integer(e.hatchReady),"intrus de soute");
     if(e.finalElite!==undefined)require(e.type==="elite"&&typeof e.finalElite==="boolean","élite");if(e.stunUntil!==undefined)require(integer(e.stunUntil),"étourdissement");enemyIds.add(e.id);}
+  if (d.missionId === "mission_warrior_drill") {
+    require(["engaged","evaded","neutralized"].includes(d.warriorDrill) &&
+      d.enemies.length === (d.warriorDrill === "neutralized" ? 0 : 1) &&
+      d.enemies.every(e => e.type === "warrior") &&
+      (d.state !== "won" || d.warriorDrill !== "engaged"), "exercice du Guerrier");
+  }
   if (d.missionId === "mission_containment") {
     const objective = d.containment;
     require(record(objective) && typeof objective.shutterClosed === "boolean" &&

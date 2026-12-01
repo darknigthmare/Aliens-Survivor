@@ -1,10 +1,10 @@
 # ALIENS: SURVIVOR
 
-**Bible de jeu et prototype v1.09 · 1er décembre 2026**
+**Bible de jeu et prototype v1.10 · 1er décembre 2026**
 
 Fan-project non officiel : un **survivor-like de survie horrifique dans l'univers Alien**, avec la boucle de progression et les hordes de Vampire Survivors, mais une direction artistique 2D cinématographique fidèle aux références, et une identité de gameplay propre (détecteur de mouvements, acide, munitions, escouade, extraction et reines).
 
-> Le [prototype jouable](prototype/README.md) propose cinq contrats. Dans **Confinement du Chestburster**, le Marine doit arriver au clapet avant la larve, la récupérer vivante et rejoindre le point d’extraction. Les autres contrats sont Extraction, Archives, Exercice d’éclosion et Défense du hangar.
+> Le prototype propose six contrats. Dans **Esquive du Guerrier**, approchez le Guerrier, attendez que la griffe se prépare, puis quittez le secteur ambré avant le coup. Une esquive réussie ouvre l’extraction. Vous pouvez aussi le neutraliser avec la sentinelle. Les contrats Extraction, Archives, Éclosion, Défense du hangar et Confinement du Chestburster restent accessibles au même menu. [Commandes et parcours](prototype/README.md)
 
 Le chapitre 141 repère deux salves de la Reine dans l’arcade de Konami et précise ce qui reste à vérifier dans l’édition japonaise. [Revoir les séquences](docs/bible/141_REINE_KONAMI_ATTAQUE_DISTANCE.md)
 
@@ -249,3 +249,12 @@ Le chapitre 139 situe l’essai de course de l’atelier de Stan Winston et la r
 Le Chestburster dispose de trois poses par côté. La course alterne ses appuis selon la distance parcourue et change de profil à l’approche du conduit. Le bâti du clapet reste en place lorsque les battants se ferment. L’exercice de confinement a été conçu pour l’avant-poste original de Survivor. [Mode d’emploi](prototype/README.md) · [Registre des six poses](data/chestburster-motion.v109.json) · [Clapet de confinement](data/containment-vent-art.v109.json)
 
 La bible examine les deux marionnettes du film de 1986 et les références de leurs petits bras. Le dossier d’arcade recoupe les libellés des caisses dans le jeu de Konami avec sa notice. [Chapitre 142, sources et relevés de plans](docs/bible/142_CHESTBURSTER_ET_ARMES_KONAMI_V109.md)
+
+
+## v1.10 — Le Guerrier de la colonie
+
+Le Guerrier du film de 1986 apparaît dans le nouvel exercice et les vagues qui emploient cette caste. L’orientation de son attaque se fixe pendant la préparation du coup. Le secteur ambré matérialise sa portée. Après une esquive, le joueur peut fuir et s’extraire avec le Guerrier encore à ses trousses. [Mode d’emploi](prototype/README.md)
+
+Les profils du crâne, le panneau dorsal et la queue disposent de repères de sculpture identifiés. Le cycle au sol et le secteur de griffe ont été conçus pour le jeu. [Références cinéma](docs/bible/143_GUERRIER_ALIENS_1986_VUES_V110.md) · [FLAME et 3WAY dans l’arcade Konami](docs/bible/144_KONAMI_FLAME_V110.md)
+
+Le lot de 40 PNG couvre huit orientations, trois appuis de marche et deux poses de griffe. La galerie permet de figer une pose ou de jouer le cycle de marche. Le dessin apparaît également à la taille de sa cellule dans le jeu. [Galerie du Guerrier](prototype/galerie-guerrier.html)

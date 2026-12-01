@@ -1,0 +1,72 @@
+import {WARRIOR} from "./core.mjs";
+
+export function loadWarriorSprites() {
+  const sprites = {};
+  for (const direction of ["east","southeast","south","southwest","west","northwest","north","northeast"]) {
+    sprites[direction] = {};
+    for (const pose of ["prowl_a","prowl_b","prowl_c","claw_ready","claw_strike"]) {
+      const image = new Image();
+      image.src = new URL(`../assets/enemies/xeno_warrior/aliens_1986/${pose}/${direction}_000.png`, import.meta.url);
+      sprites[direction][pose] = image;
+    }
+  }
+  return sprites;
+}
+
+const footfalls = ["prowl_a","prowl_b","prowl_c","prowl_b"];
+
+export function warriorPose(motion) {
+  if (motion.phase === "windup") return "claw_ready";
+  if (motion.phase === "recover" && motion.remaining > WARRIOR.recoverTicks-WARRIOR.impactTicks) return "claw_strike";
+  return footfalls[Math.floor(footfalls.length * motion.stride / WARRIOR.strideLength)];
+}
+
+export function drawWarrior(ctx, enemy, sprites) {
+  const {motion} = enemy;
+  ctx.save();
+  ctx.translate(enemy.x, enemy.y);
+  const pose = warriorPose(motion);
+  const impact = pose === "claw_strike";
+  if (motion.phase === "windup" || impact) {
+    const start = motion.heading-WARRIOR.halfAngle, end = motion.heading+WARRIOR.halfAngle;
+    ctx.beginPath();
+    ctx.moveTo(0,0);
+    ctx.arc(0,0,WARRIOR.reach,start,end);
+    ctx.closePath();
+    ctx.fillStyle = impact ? "#ffdd913d" : "#ffb84626";
+    ctx.fill();
+    ctx.strokeStyle = impact ? "#fff0c9" : "#fbc271";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    if (!impact) {
+      const progress = 1 - motion.remaining / WARRIOR.windupTicks;
+      ctx.beginPath();
+      ctx.arc(0,0,WARRIOR.reach * progress,start,end);
+      ctx.stroke();
+    }
+  }
+  const image = sprites[motion.facing][pose];
+  if (image.complete && image.naturalWidth > 0) {
+    ctx.beginPath();
+    ctx.ellipse(0,0,10,4,0,0,2*Math.PI);
+    ctx.fillStyle = "#0c191b99";
+    ctx.fill();
+    const size = 72;
+    ctx.drawImage(image, -size/2, -size*430/512, size, size);
+  } else {
+    ctx.beginPath();
+    ctx.arc(0,0,enemy.r,0,2*Math.PI);
+    ctx.fillStyle = "#192323";
+    ctx.fill();
+    ctx.strokeStyle = "#a0adab";
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+export function warriorDrillMessage(run) {
+  if (run.warriorDrill === "neutralized") return "Guerrier neutralisé. Rejoignez le cercle vert à l’ouest et interagissez.";
+  if (run.warriorDrill === "evaded") return "Esquive réussie. Le Guerrier vous poursuit encore. Rejoignez l’issue verte à l’ouest et interagissez.";
+  if (run.enemies[0].motion.phase === "windup") return "Griffe armée. Sortez du secteur ambré avant l’impact.";
+  return "Attirez le Guerrier près de vous. Esquivez sa griffe ou neutralisez-le pour ouvrir l’issue.";
+}

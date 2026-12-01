@@ -1,4 +1,4 @@
-"""Validate prototype sprites, their production sources and the 1.09 working masters."""
+"""Validate prototype sprites, their production sources and the working masters."""
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -86,8 +86,22 @@ for sprite in chestburster["sprites"] + vent["sprites"]:
     master = ROOT / sprite["master"]
     assert sha256(master.read_bytes()).hexdigest() == sprite["masterSha256"], master
 
+warrior = load_json("data/warrior-motion.v110.json")
+directions = {"north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest"}
+poses = {"prowl_a", "prowl_b", "prowl_c", "claw_ready", "claw_strike"}
+assert {(s["pose"], s["facing"]) for s in warrior["sprites"]} == {
+    (pose, direction) for pose in poses for direction in directions
+}
+reference = load_json(warrior["referenceRegistry"])
+assert reference["id"] == warrior["sourceRecord"]
+assert (ROOT / warrior["model"]).is_file()
+for sprite in warrior["sprites"]:
+    check_png(sprite, [512, 512])
+    assert sprite["entity"] == "xeno_warrior_1986"
+    assert sha256((ROOT / sprite["master"]).read_bytes()).hexdigest() == sprite["masterSha256"], sprite["master"]
+
 sprites = (hatchery["sprites"] + motion["sprites"] + [viewer["sprite"]] +
-           recovery["sprites"] + sentry["sprites"] + chestburster["sprites"] + vent["sprites"])
-assert len(sprites) == len({s["path"] for s in sprites}) == 21
+           recovery["sprites"] + sentry["sprites"] + chestburster["sprites"] + vent["sprites"] + warrior["sprites"])
+assert len(sprites) == len({s["path"] for s in sprites}) == 61
 assert len({s["sha256"] for s in sprites}) == len(sprites)
-print("Twenty-one RGBA prototype sprites verified.")
+print("61 RGBA prototype sprites verified.")

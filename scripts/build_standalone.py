@@ -2,6 +2,7 @@
 """Package prototype/index.html, its ES modules and runtime sprites into an offline HTML file."""
 import argparse
 import base64
+from itertools import product
 import json
 from pathlib import Path
 import re
@@ -26,15 +27,19 @@ def sprite_paths(source, match):
     variables = TEMPLATE.findall(path)
     if not variables:
         return [path]
-    if len(variables) != 1:
-        raise ValueError(f"Unsupported sprite template: {path}")
-    variable = variables[0]
-    # Each loader enumerates its own directional poses in a for-of array.
-    loops = re.findall(r"for\s*\(\s*const\s+" + re.escape(variable)
-                       + r"\s+of\s+(\[[^\]]+\])\s*\)", source[:match.start()])
-    if not loops:
-        raise ValueError(f"Missing explicit pose list for {path}")
-    return [TEMPLATE.sub(value, path) for value in json.loads(loops[-1])]
+    # The loader's for-of arrays enumerate every pose/direction used at runtime.
+    values = []
+    for variable in variables:
+        loops = re.findall(r"for\s*\(\s*const\s+" + re.escape(variable)
+                           + r"\s+of\s+(\[[^\]]+\])\s*\)", source[:match.start()])
+        if not loops:
+            raise ValueError(f"Missing explicit sprite list for {variable} in {path}")
+        values.append(json.loads(loops[-1]))
+    paths = []
+    for permutation in product(*values):
+        replacements = dict(zip(variables, permutation))
+        paths.append(TEMPLATE.sub(lambda match: replacements[match[1]], path))
+    return paths
 
 
 def build(output):

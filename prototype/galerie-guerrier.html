@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guerrier de la colonie · Aliens: Survivor</title>
+<style>
+:root{color-scheme:dark;font-family:"Barlow",system-ui,sans-serif;background:#101819;color:#e7ece0}
+*{box-sizing:border-box}
+body{margin:0}main{max-width:960px;margin:auto;padding:clamp(18px,4vw,50px)}
+header{border-bottom:1px solid #476259;margin-bottom:20px;padding-bottom:14px}
+h1{font-size:clamp(1.7rem,4.3vw,3.3rem);line-height:1;margin:.4rem 0 .5rem;letter-spacing:-.04em}
+header p{margin:0;color:#bacbbf}small,legend,figcaption,label{color:#b5c9bc}
+section{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,.8fr);gap:22px;align-items:start}
+figure,fieldset{margin:0}figure{position:relative;min-width:0}
+.stage{display:grid;place-items:center;border:1px solid #435953;border-radius:8px;background:radial-gradient(ellipse at 50% 54%,#42504d,#25332f 60%,#172523)}
+.stage img{display:block;width:100%;max-width:512px;height:auto;aspect-ratio:1}
+figcaption{padding-top:7px;font-size:.85rem}
+aside{display:grid;gap:1rem}
+fieldset{border:1px solid #435953;padding:.7rem;border-radius:6px}
+legend{padding:0 .35rem;font-size:.87rem}
+.angles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,1fr);gap:5px}
+button,select{font:inherit;background:#25362f;color:#edf2e8;border:1px solid #596b61;border-radius:5px;min-height:42px;padding:7px 10px;cursor:pointer}
+button[aria-pressed="true"]{background:#c1dfaa;color:#152518;border-color:#d5edbd;font-weight:bold}
+button:hover,select:hover{border-color:#cbe2b9}
+:focus-visible{outline:3px solid #e5c577;outline-offset:2px}
+label{display:grid;gap:.35rem} .reference{display:flex;align-items:center;gap:12px;color:#b5c9bc;font-size:.86rem}
+.reference img{width:72px;height:72px;background:#344145;border:0}
+#play{width:100%}.note{font-size:.84rem;color:#b5c9bc;margin:18px 0}
+@media(max-width:660px){section{grid-template-columns:1fr}.stage img{max-height:42vh;width:auto;max-width:100%;object-fit:contain}aside{grid-template-columns:minmax(145px,1fr) minmax(115px,.9fr);align-items:center;gap:.6rem}.reference{grid-column:1/-1}.angles button{padding:4px}header{margin-bottom:12px}}
+</style>
+</head>
+<body><main>
+<header><small>ALIENS: SURVIVOR · ALIENS (1986)</small><h1>Guerrier de la colonie</h1><p>Inspection des 40 sprites de la version 1.10</p></header>
+<section>
+<figure><div class="stage"><img id="large" width="512" height="512" alt="Guerrier en trois quarts"></div><figcaption id="caption"></figcaption></figure>
+<aside>
+<fieldset><legend>Direction</legend><div class="angles" id="angles"></div></fieldset>
+<label>Pose<select id="pose"></select></label>
+<button type="button" id="play" aria-pressed="false">Animer la marche</button>
+<div class="reference"><img id="small" width="72" height="72" alt=""><span>Taille de dessin en jeu<br>Cellule de 72 × 72 px</span></div>
+</aside></section>
+<p class="note">Les proportions du costume et la cadence des appuis restent en revue. Les références de sculpture figurent dans le chapitre 143 de la bible.</p>
+</main>
+<script>
+const bearings = [
+ ["northwest","NO","Nord-ouest"],["north","N","Nord"],["northeast","NE","Nord-est"],
+ ["west","O","Ouest"],null,["east","E","Est"],
+ ["southwest","SO","Sud-ouest"],["south","S","Sud"],["southeast","SE","Sud-est"]
+];
+const poses = [
+ ["prowl_a","Marche · appui A"],["prowl_b","Marche · passage"],["prowl_c","Marche · appui C"],
+ ["claw_ready","Griffe · préparation"],["claw_strike","Griffe · frappe"]
+];
+const walk = ["prowl_a","prowl_b","prowl_c","prowl_b"];
+const angles = document.getElementById("angles"), select = document.getElementById("pose");
+const large = document.getElementById("large"), small = document.getElementById("small");
+const play = document.getElementById("play"), caption = document.getElementById("caption");
+let direction = "southeast", timer = null, phase = 0;
+function render() {
+ const name = bearings.find(entry => entry && entry[0] === direction)[2];
+ const text = name + " · " + select.selectedOptions[0].textContent;
+ large.src = small.src = "../assets/enemies/xeno_warrior/aliens_1986/" + select.value + "/" + direction + "_000.png";
+ large.alt = "Guerrier, " + text;
+ caption.textContent = text;
+ for (const button of angles.querySelectorAll("button")) button.setAttribute("aria-pressed", String(button.dataset.direction === direction));
+}
+function stop() {
+ clearInterval(timer); timer = null;
+ play.setAttribute("aria-pressed","false"); play.textContent = "Animer la marche";
+}
+for (const entry of bearings) {
+ if (!entry) { angles.append(document.createElement("span")); continue; }
+ const [key,short,name] = entry, button = document.createElement("button");
+ button.type = "button"; button.textContent = short; button.title = name; button.dataset.direction = key;
+ button.setAttribute("aria-label",name); button.onclick = () => { direction = key; render(); };
+ angles.append(button);
+}
+for (const [key,name] of poses) select.add(new Option(name,key));
+select.onchange = () => { stop(); render(); };
+play.onclick = () => {
+ if (timer !== null) { stop(); return; }
+ phase = 0; select.value = walk[phase]; render();
+ play.setAttribute("aria-pressed","true"); play.textContent = "Figer la pose";
+ timer = setInterval(() => { phase = (phase+1) % walk.length; select.value = walk[phase]; render(); },180);
+};
+document.addEventListener("visibilitychange",() => { if (document.hidden) stop(); });
+render();
+</script></body></html>

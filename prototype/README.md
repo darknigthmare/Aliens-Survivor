@@ -1,7 +1,13 @@
 # Prototype technique P0 — original outpost
 Lancer depuis la racine du dépôt avec `python3 -m http.server 8000`, puis ouvrir http://localhost:8000/prototype/. Sans dépendance ni réseau externe. Tests : `node --test prototype/*.test.mjs`.
 
-Pour construire une copie autonome à ouvrir directement dans un navigateur, lancer `python3 scripts/build_standalone.py Aliens-Survivor-v109.html` depuis la racine. Le fichier inclut les huit modules et les vingt et un PNG du prototype.
+Pour construire une copie autonome à ouvrir directement dans un navigateur, lancer `python3 scripts/build_standalone.py Aliens-Survivor-v110.html` depuis la racine. Le fichier inclut les neuf modules et les soixante et un PNG du prototype.
+
+## Esquiver le Guerrier
+
+Dans **Esquive du Guerrier**, lancez une nouvelle partie et laissez le Guerrier approcher à l’est du hangar. Il s’immobilise et un secteur ambré indique la direction de sa griffe. Vous avez une demi-seconde pour sortir de ce secteur. Après une esquive réussie, rejoignez le cercle vert à l’ouest et appuyez sur **Interagir**. Le Guerrier peut encore vous poursuivre. Le neutraliser avec la sentinelle ouvre également l’issue. La griffe inflige huit points de dégâts de base à un Marine sans armure. Une porte fermée interrompt sa ligne d’attaque.
+
+Les Guerriers ordinaires d’**Extraction**, d’**Archives** et de **Défense du hangar** utilisent également cette attaque. Leurs pas dépendent de la distance parcourue. Chacune des huit orientations possède trois dessins de marche. Ils alternent entre l’appui avant, le passage et l’appui opposé. Le Guerrier conserve son orientation à l’arrêt et oriente son corps vers la frappe au moment où il arme sa griffe. Deux poses supplémentaires par orientation montrent le bras qui se prépare pendant une demi-seconde, puis le geste de frappe pendant un dixième de seconde. L’angle de frappe et sa durée sont des choix du prototype. Les sauvegardes créées avant cette version reprennent les Guerriers en poursuite et conservent leurs positions.
 
 ## Confiner le Chestburster
 

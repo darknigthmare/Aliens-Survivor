@@ -1,0 +1,987 @@
+{
+  "version": "v1.10",
+  "entity": "xeno_warrior_1986",
+  "work": "Aliens (1986)",
+  "sizePx": [
+    512,
+    512
+  ],
+  "imageCount": 40,
+  "referenceRegistry": "data/franchise/references/aliens-1986-warrior-multiview-v110.json",
+  "referenceRegistrySha256": "6a586815991114c0da90b6427bb340363c0618fa5eb88631aa645da2cb52e118",
+  "sourceRecord": "f86-warrior-multiview-v110",
+  "model": "masters/warrior_1986_model.py",
+  "modelSha256": "7b6cebf7d998cc893f706eca9faaecca69ffa2762e6743673a31556bd2f7f917",
+  "nativeMaster": "masters/warrior_1986.blend",
+  "nativeMasterSha256": "eca8c0388aa47ebf3caeed47260c5a4a02ddbdf4d6895bae4a8986eec8249c5b",
+  "sizeUnit": "pixels",
+  "pivotUnit": "normalized_top_left",
+  "pivotMeaning": "Point central au sol, fixe pour les huit caméras.",
+  "boundingBoxUnit": "left_top_right_exclusive_bottom_exclusive_at_alpha_64",
+  "projection": "Orthographic. Elevation 12 degrees, azimuth spacing 45 degrees, profile bias 6 degrees.",
+  "animationBasis": "Trois poses de déplacement et deux poses de griffe originales pour le prototype.",
+  "method": "Sculpture paramétrique réalisée pour le jeu, Blender Cycles. Les huit azimuts sont rendus avec éclairage fixe.",
+  "fidelityReview": "pending_art_approval",
+  "sprites": [
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "prowl_a",
+      "facing": "east",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_a/east_000.png",
+      "pivotXY": [
+        0.5,
+        0.83984375
+      ],
+      "visibleBoundingBoxPx": [
+        9,
+        122,
+        381,
+        436
+      ],
+      "sha256": "361063fd920fc8bc97726426c0d4f29f6077cd9878aa096f136671c70fe953b2",
+      "master": "masters/warrior_prowl_a_east.png",
+      "masterSha256": "8e57b557c235f9c73fa4c48a166ae255de06084fa84290695e754a71725f749b",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "prowl_a",
+      "facing": "southeast",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_a/southeast_000.png",
+      "pivotXY": [
+        0.5,
+        0.83984375
+      ],
+      "visibleBoundingBoxPx": [
+        91,
+        122,
+        380,
+        446
+      ],
+      "sha256": "93999e52d1a074069b3fa2a53e1ac9349249acd4238fbc313228ec0793b4ee55",
+      "master": "masters/warrior_prowl_a_southeast.png",
+      "masterSha256": "82b2b0ad118684dc218373f6d3b1b514fc11051eecd78bd48bb8d033af6887c1",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "prowl_a",
+      "facing": "south",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_a/south_000.png",
+      "pivotXY": [
+        0.5,
+        0.83984375
+      ],
+      "visibleBoundingBoxPx": [
+        187,
+        122,
+        309,
+        446
+      ],
+      "sha256": "c670e27c099a8c7d5f21754d8665afe4f445e32e49f00bc5cd8af943dd1cf10d",
+      "master": "masters/warrior_prowl_a_south.png",
+      "masterSha256": "4ec88c9798b55d9dc574fbb2e2eed1d0b9cc790fe9983326fa437126b5dea728",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "prowl_a",
+      "facing": "southwest",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_a/southwest_000.png",
+      "pivotXY": [
+        0.5,
+        0.83984375
+      ],
+      "visibleBoundingBoxPx": [
+        165,
+        122,
+        441,
+        438
+      ],
+      "sha256": "91cca8c2e98e25ff28ef288e5e693ac1929f00fa98834f9b2fe545252a20858f",
+      "master": "masters/warrior_prowl_a_southwest.png",
+      "masterSha256": "eacb4c435a642cc617115cd2e6c3bd90fdc1b5088feb375a93455dd930c4af07",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "prowl_a",
+      "facing": "west",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_a/west_000.png",
+      "pivotXY": [
+        0.5,
+        0.83984375
+      ],
+      "visibleBoundingBoxPx": [
+        131,
+        121,
+        503,
+        425
+      ],
+      "sha256": "f2b6db9c4f723f45b64a89b7ed2db71eac111d2c6b7d1f30085127c6c20de704",
+      "master": "masters/warrior_prowl_a_west.png",
+      "masterSha256": "dee5fc62ff58f9e556bea6046f74daaf1384437db0da85a04cc40adcdc279f84",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "prowl_a",
+      "facing": "northwest",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_a/northwest_000.png",
+      "pivotXY": [
+        0.5,
+        0.83984375
+      ],
+      "visibleBoundingBoxPx": [
+        132,
+        120,
+        421,
+        428
+      ],
+      "sha256": "a80988ec79fa70a7eb6a7b168cc4a14b724e08f786f6795d682d0e69962b7074",
+      "master": "masters/warrior_prowl_a_northwest.png",
+      "masterSha256": "0b40fc1168e6a9960617e421c0ee3461eec85be1406ed34a9b5415bcbfeaa655",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "prowl_a",
+      "facing": "north",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_a/north_000.png",
+      "pivotXY": [
+        0.5,
+        0.83984375
+      ],
+      "visibleBoundingBoxPx": [
+        203,
+        119,
+        325,
+        427
+      ],
+      "sha256": "5d6d38ff80e5611c60af8890bc752b9d530715c14713902923aeea75c5575d11",
+      "master": "masters/warrior_prowl_a_north.png",
+      "masterSha256": "e66a16b52203ddfdab4b9253892b0a105c9597969d528d9cfcff8828466bfaa7",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "prowl_a",
+      "facing": "northeast",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_a/northeast_000.png",
+      "pivotXY": [
+        0.5,
+        0.83984375
+      ],
+      "visibleBoundingBoxPx": [
+        71,
+        121,
+        347,
+        424
+      ],
+      "sha256": "6db73dd181b95158c42839e7c9ed0bda395ed93ab4359d8423033d807188655d",
+      "master": "masters/warrior_prowl_a_northeast.png",
+      "masterSha256": "d559d9b2b38233c0ec5f1c98496d50057052476f8acd602b9c36f4ce2ef3c53b",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "prowl_b",
+      "facing": "east",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_b/east_000.png",
+      "pivotXY": [
+        0.5,
+        0.83984375
+      ],
+      "visibleBoundingBoxPx": [
+        9,
+        129,
+        367,
+        435
+      ],
+      "sha256": "72995bf6b9191a7ee0f39c177aa277f64166f773764498aa4e11b80676ba6de7",
+      "master": "masters/warrior_prowl_b_east.png",
+      "masterSha256": "400b569205040fcbe1b9faaafa3e5152454acf7236d2f95e08baf175b1d67ce9",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "prowl_b",
+      "facing": "southeast",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_b/southeast_000.png",
+      "pivotXY": [
+        0.5,
+        0.83984375
+      ],
+      "visibleBoundingBoxPx": [
+        91,
+        129,
+        349,
+        437
+      ],
+      "sha256": "2706233f977adce0dcca61f69b21f96eb63646ddecb44e304190fd87e1ce43ef",
+      "master": "masters/warrior_prowl_b_southeast.png",
+      "masterSha256": "8ada62d5d064072ac4ec7712f7aabb7e839f0175960996b006387c31e9e2eca5",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "prowl_b",
+      "facing": "south",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_b/south_000.png",
+      "pivotXY": [
+        0.5,
+        0.83984375
+      ],
+      "visibleBoundingBoxPx": [
+        183,
+        129,
+        314,
+        434
+      ],
+      "sha256": "68598a99e38e6e15a0cf4293e56725bdee5cf1f89830dbe258175737542bf370",
+      "master": "masters/warrior_prowl_b_south.png",
+      "masterSha256": "468c0e60831ff8fd08dcc1f8dfa5e2ffef4ff05e1365ce0a5859ae67eee2d7ea",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "prowl_b",
+      "facing": "southwest",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_b/southwest_000.png",
+      "pivotXY": [
+        0.5,
+        0.83984375
+      ],
+      "visibleBoundingBoxPx": [
+        155,
+        129,
+        441,
+        430
+      ],
+      "sha256": "1ad07578b317778cffeed9c7d2527f9a78f3515608ad8d15ae0899f210755e64",
+      "master": "masters/warrior_prowl_b_southwest.png",
+      "masterSha256": "336ad51f9404f6b727b74e01bb3e364bf682f851e7e853e68db9a900eb949abd",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "prowl_b",
+      "facing": "west",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_b/west_000.png",
+      "pivotXY": [
+        0.5,
+        0.83984375
+      ],
+      "visibleBoundingBoxPx": [
+        145,
+        128,
+        503,
+        425
+      ],
+      "sha256": "f2a01f99bf7dc185a2339589cb0c727b425eaae09b9f9d18ea24b7b13434d893",
+      "master": "masters/warrior_prowl_b_west.png",
+      "masterSha256": "898629a941f867f601fc9ac7d9f9c1d70fdc239f1edb2c4519ea62c8ce057196",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "prowl_b",
+      "facing": "northwest",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_b/northwest_000.png",
+      "pivotXY": [
+        0.5,
+        0.83984375
+      ],
+      "visibleBoundingBoxPx": [
+        163,
+        127,
+        421,
+        425
+      ],
+      "sha256": "d0b3a81feff4634d46065814704701631327762128b1ac9cefa127a571fb525f",
+      "master": "masters/warrior_prowl_b_northwest.png",
+      "masterSha256": "e95933683ed77d89df81da46804cdcd584ffb8556ac4603e15728b88860b3fc1",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "prowl_b",
+      "facing": "north",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_b/north_000.png",
+      "pivotXY": [
+        0.5,
+        0.83984375
+      ],
+      "visibleBoundingBoxPx": [
+        198,
+        126,
+        329,
+        428
+      ],
+      "sha256": "7f20a591226b305a5d5372ef4104bd60b4551c8954b6057aa65389c97b319542",
+      "master": "masters/warrior_prowl_b_north.png",
+      "masterSha256": "1149b5ae969dc4adefc6cb9c8691285950d3998a1968a6d55dbed8d01903d5d0",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "prowl_b",
+      "facing": "northeast",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_b/northeast_000.png",
+      "pivotXY": [
+        0.5,
+        0.83984375
+      ],
+      "visibleBoundingBoxPx": [
+        72,
+        128,
+        357,
+        432
+      ],
+      "sha256": "9cab1f7e197ad5b77685c225445c02bdbbfa93b78d713014155c91a0d9bdb037",
+      "master": "masters/warrior_prowl_b_northeast.png",
+      "masterSha256": "e0cd4957344dbd9747825c69ad4a9d6b73b7212c424e29925db885f424f506f6",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "prowl_c",
+      "facing": "east",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_c/east_000.png",
+      "pivotXY": [
+        0.5,
+        0.83984375
+      ],
+      "visibleBoundingBoxPx": [
+        9,
+        120,
+        370,
+        427
+      ],
+      "sha256": "038d39038222de28570517e6cdab13d5e16ec51684b94711a43224144e824276",
+      "master": "masters/warrior_prowl_c_east.png",
+      "masterSha256": "870737aa7663dd7905ed4df791cdb00246435e1115bdcbdf3c7126aa2651dfee",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "prowl_c",
+      "facing": "southeast",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_c/southeast_000.png",
+      "pivotXY": [
+        0.5,
+        0.83984375
+      ],
+      "visibleBoundingBoxPx": [
+        91,
+        121,
+        338,
+        441
+      ],
+      "sha256": "025d983b5a4ca5f356e6facf979d54f8f635cee9ef816453da3fa8b1f0c11a10",
+      "master": "masters/warrior_prowl_c_southeast.png",
+      "masterSha256": "9e4087764db09b90845eaef586e7e3629b741ae5849042acfa02942a99f48b46",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "prowl_c",
+      "facing": "south",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_c/south_000.png",
+      "pivotXY": [
+        0.5,
+        0.83984375
+      ],
+      "visibleBoundingBoxPx": [
+        179,
+        121,
+        317,
+        447
+      ],
+      "sha256": "4a6a870a5638879d7580173c834e6f3c3832dfe34e9ee67e6b8f7812e4ff7b81",
+      "master": "masters/warrior_prowl_c_south.png",
+      "masterSha256": "9118a1fa0ff621f75b50152b8696579806f7e15886dbf9c9b45bed58c35e6bf0",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "prowl_c",
+      "facing": "southwest",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_c/southwest_000.png",
+      "pivotXY": [
+        0.5,
+        0.83984375
+      ],
+      "visibleBoundingBoxPx": [
+        125,
+        120,
+        440,
+        444
+      ],
+      "sha256": "8b687b3bdb039d6e7ca85ca27f71ba150bbfd13b2c60cc93882abd6222abba13",
+      "master": "masters/warrior_prowl_c_southwest.png",
+      "masterSha256": "ff8748cb79dc3a90ca05897185d6918bb319dcccee13c3ddde3f43eb28573060",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "prowl_c",
+      "facing": "west",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_c/west_000.png",
+      "pivotXY": [
+        0.5,
+        0.83984375
+      ],
+      "visibleBoundingBoxPx": [
+        142,
+        120,
+        503,
+        433
+      ],
+      "sha256": "842035233ec0b42e89110559851cf1f7f93653bfe32cdf56a24cc1d5d17f1db1",
+      "master": "masters/warrior_prowl_c_west.png",
+      "masterSha256": "7b9e6812f5a8f31134146263c69a12fe543a8fe365a8c4f195283db180a140ad",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "prowl_c",
+      "facing": "northwest",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_c/northwest_000.png",
+      "pivotXY": [
+        0.5,
+        0.83984375
+      ],
+      "visibleBoundingBoxPx": [
+        174,
+        119,
+        421,
+        423
+      ],
+      "sha256": "f853b494e0a1677611d143a1888152b334ffbd16bdaa9ad57231e883109189cf",
+      "master": "masters/warrior_prowl_c_northwest.png",
+      "masterSha256": "eb068e66f06d9a040a6febc6ede05306372f681ccc6186b0dffb6d68fe4bc096",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "prowl_c",
+      "facing": "north",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_c/north_000.png",
+      "pivotXY": [
+        0.5,
+        0.83984375
+      ],
+      "visibleBoundingBoxPx": [
+        195,
+        118,
+        333,
+        428
+      ],
+      "sha256": "88394b5d1e52ef1ffbf98933c990e0816bb6a6747d8e3fa48ec818b47bb948df",
+      "master": "masters/warrior_prowl_c_north.png",
+      "masterSha256": "45762b2c8702e579decc7e36c27c0dec5e8c3bf395ba5f3e8f471548d2f52187",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "prowl_c",
+      "facing": "northeast",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_c/northeast_000.png",
+      "pivotXY": [
+        0.5,
+        0.83984375
+      ],
+      "visibleBoundingBoxPx": [
+        71,
+        119,
+        387,
+        428
+      ],
+      "sha256": "cfb7fe606c6c6420cfd61ab46f75faa6af1405a525ca3a716cac812448c50f05",
+      "master": "masters/warrior_prowl_c_northeast.png",
+      "masterSha256": "7a1dacc0a30dc48cabb2af5ce5ce154e47311ca5cfa3f4e7ccbe40832f96277f",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "claw_ready",
+      "facing": "east",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_ready/east_000.png",
+      "pivotXY": [
+        0.5,
+        0.83984375
+      ],
+      "visibleBoundingBoxPx": [
+        9,
+        132,
+        367,
+        436
+      ],
+      "sha256": "4ec7add63566e1ddf3a7719dabec3254b064cf3c1b61b0a55bc9b3e2c343e11d",
+      "master": "masters/warrior_claw_ready_east.png",
+      "masterSha256": "8cfdf299a36f7c6dfff11bc4ea04fe8ebfb253ee9ed96bf8445d1b0172025ac5",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "claw_ready",
+      "facing": "southeast",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_ready/southeast_000.png",
+      "pivotXY": [
+        0.5,
+        0.83984375
+      ],
+      "visibleBoundingBoxPx": [
+        91,
+        132,
+        360,
+        444
+      ],
+      "sha256": "c9c9cd2b8ced510c56354458b5209476baf5b4459b1e7a4b7504902aaa0be594",
+      "master": "masters/warrior_claw_ready_southeast.png",
+      "masterSha256": "4a48e7dfa9ebfc2b03a299b1ff2d49e3f4ca20ceae7658332c6de2090351f81b",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "claw_ready",
+      "facing": "south",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_ready/south_000.png",
+      "pivotXY": [
+        0.5,
+        0.83984375
+      ],
+      "visibleBoundingBoxPx": [
+        174,
+        132,
+        312,
+        443
+      ],
+      "sha256": "4c257aea07cff1b58a17570b943bb6d54787cba5a81b2b81494882a3bf92ac8a",
+      "master": "masters/warrior_claw_ready_south.png",
+      "masterSha256": "577639e1f303df1d73b22bdfc6248ebfa4ea3cdd157056427d4e394344c44048",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "claw_ready",
+      "facing": "southwest",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_ready/southwest_000.png",
+      "pivotXY": [
+        0.5,
+        0.83984375
+      ],
+      "visibleBoundingBoxPx": [
+        166,
+        132,
+        440,
+        436
+      ],
+      "sha256": "105ab158a7ba08ce73ce8c110ca361059e33140f27fb91a827894f3ce3496ad0",
+      "master": "masters/warrior_claw_ready_southwest.png",
+      "masterSha256": "01949f23eb0ea870953ce338c679f3b0645710f4c05a59f28d43b851818833b0",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "claw_ready",
+      "facing": "west",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_ready/west_000.png",
+      "pivotXY": [
+        0.5,
+        0.83984375
+      ],
+      "visibleBoundingBoxPx": [
+        145,
+        132,
+        503,
+        430
+      ],
+      "sha256": "18ae8ea560d2e32e773444ca126ebb9c4520bc0cacdd8fc2a37b1e8f32ede5e7",
+      "master": "masters/warrior_claw_ready_west.png",
+      "masterSha256": "48a615d567f401fa2400dd453ec930e6a1b93462a3381560836346c9cb1c3011",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "claw_ready",
+      "facing": "northwest",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_ready/northwest_000.png",
+      "pivotXY": [
+        0.5,
+        0.83984375
+      ],
+      "visibleBoundingBoxPx": [
+        152,
+        130,
+        421,
+        434
+      ],
+      "sha256": "d3fa46a14646f789f727fe3799292c94525e39a4802ca5621489a7f64ce68fd2",
+      "master": "masters/warrior_claw_ready_northwest.png",
+      "masterSha256": "0edd8b7cbc2db0ec7428820f27d0f46a47f91a68e4d1b50581b816238b12e8a1",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "claw_ready",
+      "facing": "north",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_ready/north_000.png",
+      "pivotXY": [
+        0.5,
+        0.83984375
+      ],
+      "visibleBoundingBoxPx": [
+        200,
+        130,
+        338,
+        433
+      ],
+      "sha256": "0edc49d56d2b8733690851a7453d280ce2fe9109b49bde3c75f4c47223b8b057",
+      "master": "masters/warrior_claw_ready_north.png",
+      "masterSha256": "10391b40529cbbdbc2fd960d2837b05721c306f6d3a9b925676e1626b1a006a5",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "claw_ready",
+      "facing": "northeast",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_ready/northeast_000.png",
+      "pivotXY": [
+        0.5,
+        0.83984375
+      ],
+      "visibleBoundingBoxPx": [
+        72,
+        131,
+        346,
+        427
+      ],
+      "sha256": "6be8b9178318e5269dff669e937fb104e78e389f66ea41612c40cc0b5cd3e77a",
+      "master": "masters/warrior_claw_ready_northeast.png",
+      "masterSha256": "03d0c02732e5f924e5fae9868185eb8573579021dc31e2b5d528444ca561670f",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "claw_strike",
+      "facing": "east",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_strike/east_000.png",
+      "pivotXY": [
+        0.5,
+        0.83984375
+      ],
+      "visibleBoundingBoxPx": [
+        9,
+        135,
+        399,
+        436
+      ],
+      "sha256": "dc234bb3efe23efa85fa6b931277d07c49ac0c0e3bc8df6c97819a702d804544",
+      "master": "masters/warrior_claw_strike_east.png",
+      "masterSha256": "62a55731d635ad28dc8e8d70a2774acbba48c6c58a591620f54685d0e4dc75d3",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "claw_strike",
+      "facing": "southeast",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_strike/southeast_000.png",
+      "pivotXY": [
+        0.5,
+        0.83984375
+      ],
+      "visibleBoundingBoxPx": [
+        91,
+        135,
+        334,
+        446
+      ],
+      "sha256": "35bfac3f231e7d9a3adbe97f3f344bc0befb298dec9781dc44d129218f33ad49",
+      "master": "masters/warrior_claw_strike_southeast.png",
+      "masterSha256": "bde5acf959c0b617e7f92a9c7bf72c6e6cea07c7b8ecc473dc0d95ddca922a89",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "claw_strike",
+      "facing": "south",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_strike/south_000.png",
+      "pivotXY": [
+        0.5,
+        0.83984375
+      ],
+      "visibleBoundingBoxPx": [
+        180,
+        135,
+        317,
+        446
+      ],
+      "sha256": "c336a13c6bf5ec47745e2137cc3555c1093b88cb2a75cdc2ca59d3cb1ed2213f",
+      "master": "masters/warrior_claw_strike_south.png",
+      "masterSha256": "0ca41a6035272d77070376dab2b1c846a14a4c84f3f8ef9faa90b41c67547925",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "claw_strike",
+      "facing": "southwest",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_strike/southwest_000.png",
+      "pivotXY": [
+        0.5,
+        0.83984375
+      ],
+      "visibleBoundingBoxPx": [
+        104,
+        135,
+        441,
+        437
+      ],
+      "sha256": "c03e34620f2bb51ef2df97e8995500b5a7adf89c0429d37a80f1c1ce10a57e13",
+      "master": "masters/warrior_claw_strike_southwest.png",
+      "masterSha256": "61d253863f674a265401d1b09c41ce0f9415be5768f17ff3db805571f33ea9f7",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "claw_strike",
+      "facing": "west",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_strike/west_000.png",
+      "pivotXY": [
+        0.5,
+        0.83984375
+      ],
+      "visibleBoundingBoxPx": [
+        113,
+        135,
+        503,
+        426
+      ],
+      "sha256": "4784283586599031de4eee9dd666e19cde22e9faef58ad136f4dd63ea092a874",
+      "master": "masters/warrior_claw_strike_west.png",
+      "masterSha256": "2538eeae50fea592aed72b37eaa4fe74bbeb6ffa50f1a89884fae38c42f10f2b",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "claw_strike",
+      "facing": "northwest",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_strike/northwest_000.png",
+      "pivotXY": [
+        0.5,
+        0.83984375
+      ],
+      "visibleBoundingBoxPx": [
+        178,
+        133,
+        421,
+        432
+      ],
+      "sha256": "ecbb812fb5d8fb0b46e6aff02dc4645bac2d73912135d4f87ca1926d575d1c1a",
+      "master": "masters/warrior_claw_strike_northwest.png",
+      "masterSha256": "d578706c1c7e6fc62e8f8a05cb660cdb67ce026e6a4584c52a2a0dc9331ba260",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "claw_strike",
+      "facing": "north",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_strike/north_000.png",
+      "pivotXY": [
+        0.5,
+        0.83984375
+      ],
+      "visibleBoundingBoxPx": [
+        195,
+        133,
+        332,
+        431
+      ],
+      "sha256": "fef1714da8c8b30b876e780f39c4b8bdb31acaeaa55d8058c26523ccd012da0a",
+      "master": "masters/warrior_claw_strike_north.png",
+      "masterSha256": "cde99f4bf40750b1f1ef98815d8335e0b506c6aa99c536a50a057e0f8ab8304a",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "claw_strike",
+      "facing": "northeast",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_strike/northeast_000.png",
+      "pivotXY": [
+        0.5,
+        0.83984375
+      ],
+      "visibleBoundingBoxPx": [
+        72,
+        134,
+        408,
+        424
+      ],
+      "sha256": "4c38970de57cb0cc8b9210bc4777afa2cc760f42fac11a87ddeffd8ee7365ac7",
+      "master": "masters/warrior_claw_strike_northeast.png",
+      "masterSha256": "a5e9c8dd8b1612fd40a21dd39fb2cbcb01f53f8256844b397b6781afd2dc6566",
+      "masterSizePx": [
+        1024,
+        1024
+      ],
+      "artisticallyApproved": false
+    }
+  ]
+}
