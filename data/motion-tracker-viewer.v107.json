@@ -1,0 +1,23 @@
+{
+  "version": "v1.07",
+  "entity": "weapon_motion_tracker",
+  "referenceRegistry": "data/franchise/references/aliens-1986-motion-tracker-display-v107.json",
+  "referenceRegistrySha256": "4f912b0908ccd11546f840dfa9fd0880282483314e536c785386d868ce24e372",
+  "sizePx": [
+    512,
+    512
+  ],
+  "sprite": {
+    "pose": "viewer",
+    "facing": "front",
+    "path": "assets/equipment/weapon_motion_tracker/aliens_1986/viewer/front_000.png",
+    "sha256": "f775d7d00a53ba350b218adae64250760b332054bfd6f67ffe70bcb76746701c",
+    "masterSha256": "cfd1169104dfb5381c8fc9f3a70f1360bdf331c3030a28cd4cacbb84b0aa877c",
+    "pivotXY": [
+      0.5,
+      0.5
+    ]
+  },
+  "presentation": "Module de vision détaché, reconstruit de face pour le HUD. Les échos représentent les contacts calculés par le jeu.",
+  "fidelityReview": "pending_art_approval"
+}

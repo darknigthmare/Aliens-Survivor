@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "version": "v1.07",
+  "asOf": "2026-12-01",
+  "authority": "darknigthmare/alien_base",
+  "consumer": "darknigthmare/Aliens-Survivor",
+  "sourceSet": {
+    "workshop": {
+      "title": "Aliens – The Facehugger – Behind-the-Scenes",
+      "publisher": "Stan Winston School",
+      "url": "https://www.youtube.com/watch?v=Cv5yT4kHSS0",
+      "kind": "atelier de l’équipe d’effets du film"
+    },
+    "magazine": {
+      "title": "Official Aliens Movie Magazine",
+      "publisher": "Starlog Press",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/aliens_official_magazine.pdf#page=61",
+      "kind": "entretien original avec Stan Winston, fac-similé hébergé par AVP Galaxy",
+      "locator": "Pages imprimées 60–61. Les paragraphes se poursuivent à la page PDF suivante."
+    },
+    "studio": {
+      "title": "ALIENS 30th Anniversary! Revisit ALIENS Behind the Scenes at Stan Winston Studio",
+      "publisher": "Stan Winston School",
+      "url": "https://www.stanwinstonschool.com/blog/aliens-30th-anniversary",
+      "kind": "témoignages de James Cameron et de Stan Winston",
+      "locator": "The Magic Behind the Face-Huggers"
+    },
+    "replay": {
+      "title": "Aliens Longplay (Arcade) [QHD]",
+      "publisher": "AL82 Retrogaming Longplays",
+      "url": "https://www.youtube.com/watch?v=oTrkkUKPPKM",
+      "kind": "enregistrement de jeu publié par son auteur",
+      "edition": "Branche avec APC, révision exacte sans confirmation. Le passage APC est visible vers 03:10."
+    },
+    "authorGuide": {
+      "title": "Aliens – Guide and Walkthrough",
+      "publisher": "GradyHoover sur GameFAQs",
+      "url": "https://gamefaqs.gamespot.com/arcade/583941-aliens/faqs/10271",
+      "kind": "description du joueur, section Stage 3, Power Loader"
+    },
+    "communityName": {
+      "title": "Starry-faced alien",
+      "publisher": "Xenopedia",
+      "url": "https://avp.fandom.com/wiki/Starry-faced_alien",
+      "kind": "nom communautaire, légende d’une capture et description des protubérances de la tête"
+    },
+    "jpReplay": {
+      "title": "Aliens (Japan set 1)",
+      "publisher": "Replay Burners, joueur KIN",
+      "url": "https://replayburners.blog.jp/archives/26687402.html",
+      "video": "https://www.youtube.com/watch?v=boCcFv_giIU",
+      "kind": "notice de la partie avec région et chapitres"
+    },
+    "archive": {
+      "title": "Arcade_Longplay-140-Aliens",
+      "publisher": "Longplays.net (collection Game Replays)",
+      "url": "https://archive.org/details/Arcade_Longplay-140-Aliens",
+      "metadata": "https://archive.org/metadata/Arcade_Longplay-140-Aliens",
+      "kind": "partie enregistrée, fichier vidéo de consultation 320 × 240",
+      "file": "Arcade-Longplay-140-Aliens_512kb.mp4",
+      "edition": "Branche avec APC. La notice de l’auteur ne donne aucun numéro de set."
+    }
+  },
+  "records": [
+    {
+      "id": "f86-facehugger-locomotion-v107",
+      "gameEntityId": "xeno_facehugger",
+      "centralEntityId": "bio.xenomorph.facehugger",
+      "work": "Aliens (1986)",
+      "parentReferenceId": "f86-facehugger-dorsal-prop",
+      "previousCoverage": "Le lot 418 établissait la silhouette dorsale à plat. L’article du studio était déjà indexé en v0.67. La vidéo d’atelier minutée et l’entretien du magazine sont ajoutés à la fiche de mouvement.",
+      "observations": [
+        {
+          "id": "f86-running-bench",
+          "sourceIds": [
+            "workshop",
+            "magazine"
+          ],
+          "locator": "https://www.youtube.com/watch?v=Cv5yT4kHSS0&t=39s",
+          "intervalSeconds": [
+            35,
+            56
+          ],
+          "reviewedSeconds": [
+            35,
+            37,
+            39,
+            41,
+            43,
+            49,
+            52,
+            55
+          ],
+          "scope": "Essai d’atelier en vue latérale. L’accessoire est tenu puis déplacé devant l’établi ; ses doigts passent d’une position repliée à un arc plus ouvert. Le carton à l’écran et Winston décrivent des jambes entraînées par le déplacement de l’accessoire.",
+          "gameUse": "Indexer le cycle au déplacement effectif au sol. L’ordre de contact des doigts, le nombre de dessins et la cadence projetée sont des choix de jeu."
+        },
+        {
+          "id": "f86-second-leap",
+          "sourceIds": [
+            "studio"
+          ],
+          "locator": "The Magic Behind the Face-Huggers, propos de James Cameron et Stan Winston, séquence Ripley et Newt au laboratoire.",
+          "scope": "Cameron décrit explicitement la capacité du parasite à courir sur ses huit doigts et à recommencer un bond après avoir manqué sa cible. Winston rappelle l’articulation des accessoires.",
+          "gameUse": "Documenter la course et le retour à une tentative après un bond manqué. La hauteur, la portée, le délai de récupération et le télégraphe doivent être définis pour la jouabilité."
+        },
+        {
+          "id": "f86-articulated-grab",
+          "sourceIds": [
+            "magazine",
+            "studio"
+          ],
+          "locator": "Magazine, pages imprimées 60–61, témoignage de Winston sur les exemplaires de course, puis le modèle pouvant saisir.",
+          "scope": "Winston distingue les accessoires qui courent de l’exemplaire dont les doigts se déplient et saisissent et dont la queue peut se courber. Le laboratoire montre des actions successives assurées par différentes marionnettes.",
+          "gameUse": "La queue latérale et les doigts en extension constituent des repères pour des poses futures. Leur mention ne valide aucune animation de saisie existante."
+        }
+      ],
+      "approvedGameViews": []
+    },
+    {
+      "id": "gx875-starry-faced-factory-v107",
+      "work": "Aliens (Konami GX875, 1990)",
+      "originV92Id": "fandom-v92-174",
+      "previousId": "konami-v106-star-jp",
+      "communityAlias": "Starry-faced alien",
+      "assessment": "Concordance morphologique et localisation du candidat dans le segment du Power Loader de deux parties avec APC. Nom interne au jeu, composition du projectile et set USA/World précis encore à établir.",
+      "observations": [
+        {
+          "id": "al82-with-apc",
+          "sourceIds": [
+            "replay"
+          ],
+          "locator": "https://www.youtube.com/watch?v=oTrkkUKPPKM&t=500s",
+          "reviewedSeconds": [
+            190,
+            490,
+            500,
+            510,
+            520,
+            530,
+            540
+          ],
+          "scope": "La séquence passe du personnage dans l’eau (08:10) à l’engin jaune (08:20). À 08:40, une silhouette brune bipède est visible à droite du Power Loader. La vue d’aperçu mesure 115 × 90 px ; ni les détails de la tête ni l’origine de chaque effet visuel ne sont suffisamment résolus ici."
+        },
+        {
+          "id": "japan-on-foot",
+          "sourceIds": [
+            "jpReplay"
+          ],
+          "locator": "https://www.youtube.com/watch?v=boCcFv_giIU&t=410s",
+          "reviewedSeconds": [
+            410,
+            420,
+            430,
+            440,
+            450,
+            460
+          ],
+          "scope": "Le joueur KIN sort de l’eau et traverse à pied le couloir métallique bleu du stage japonais 2, Factory. Il utilise son arme à flammes ; ces vues concernent cette partie. Elles ne suffisent pas à déduire la disparition du Power Loader dans l’édition japonaise."
+        },
+        {
+          "id": "longplays-factory",
+          "sourceIds": [
+            "archive",
+            "authorGuide",
+            "communityName"
+          ],
+          "locator": "https://archive.org/details/Arcade_Longplay-140-Aliens?t=550",
+          "reviewedSeconds": [
+            180,
+            524,
+            526,
+            532,
+            550,
+            550.8,
+            551.6,
+            551.8,
+            552,
+            552.2,
+            552.4,
+            553.8,
+            554,
+            554.2
+          ],
+          "scope": "Vers 08:46, le Power Loader apparaît après la sortie de l’eau. À 08:52 une grosse sphère rose suspendue à une chaîne traverse l’avant-plan. De 09:10 à 09:14, à droite de l’engin, se tient un bipède cuivré aux bras repliés. Entre 09:11.6 et 09:12.4, sa tête porte des protubérances et se tourne ; à 09:14.0 on voit les saillies autour du crâne, des tubes dans le dos et les deux jambes de profil. Aucune longue queue ne se dessine derrière lui sur cette pose. À 09:14.2, un petit effet orangé est visible entre les adversaires.",
+          "evidenceStrength": "Silhouette, lieu et taille relative concordent avec la capture légendée par Xenopedia. Aucun texte de cet écran ne nomme l’ennemi. Le gros pendule du décor et le petit effet lumineux sont distingués ; la composition du projectile reste inconnue."
+        }
+      ],
+      "approvedGameViews": []
+    }
+  ],
+  "method": "Les repères sont propres aux fichiers nommés : vidéo d’atelier (aperçus à la seconde), partie AL82 et partie japonaise KIN (aperçus à dix secondes), partie Longplays.net (images décodées au temps indiqué). Tous les fichiers visuels de recherche restent hors du registre distribué.",
+  "newSpecies": 0,
+  "filmTimecodesValidated": false
+}
