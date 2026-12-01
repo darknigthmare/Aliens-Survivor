@@ -1,21 +1,107 @@
 import {TICK,TILE,COLS,ROWS,ROOMS,DURATION,create,step,choose,WEAPON_DEFS,offerLabel,passiveSlots,PASSIVE_IDS,PASSIVE_LABELS,passiveRank,DOOR_DEFS,doorCenter,MISSION_DEFS,cacheCount,canExtract,FLOODED_ZONES,COOLANT_BANKS,HEAT_ZONES,FREIGHT_STACKS,VENT_NODES,TUNNEL_NODES,SCAFFOLD_POSTS,RAIL_TRACKS,HULL_HATCH,isEnemyConcealed} from "./core.mjs";
 import {SAVE_KEY,serializeRun,restoreRun} from "./save.mjs";
+import {sampleGamepad} from "./gamepad.mjs";
+import {drawEgg, loadEggSprites, drawFacehugger, loadFacehuggerSprite} from "./ovomorph.mjs";
+const eggSprites = loadEggSprites();
+const facehuggerSprite = loadFacehuggerSprite();
+let previousHuggers = new Map();
 const canvas=document.querySelector("#game"),ctx=canvas.getContext("2d"),hud=document.querySelector("#hud"),status=document.querySelector("#status"),choices=document.querySelector("#choices");
 let s=create(),keys=new Set(),last=performance.now(),acc=0,previous="",reload=false,interact=false,deploy=false,door=false;
 const keymap={w:"up",z:"up",arrowup:"up",a:"left",q:"left",arrowleft:"left",s:"down",arrowdown:"down",d:"right",arrowright:"right"};
-addEventListener("keydown",e=>{const k=e.key.toLowerCase();if(keymap[k]){keys.add(keymap[k]);e.preventDefault();}if(!e.repeat){if(k==="r")reload=true;if(k==="e")interact=true;if(k==="f")deploy=true;if(k==="g")door=true;if(k==="p")toggle();}});
+addEventListener("keydown",e=>{const k=e.key.toLowerCase();if(e.target instanceof HTMLSelectElement && k.startsWith("arrow"))return;if(keymap[k]){keys.add(keymap[k]);e.preventDefault();}if(!e.repeat){if(k==="r")reload=true;if(k==="e")interact=true;if(k==="f")deploy=true;if(k==="g")door=true;if(k==="p")toggle();}});
 addEventListener("keyup",e=>keys.delete(keymap[e.key.toLowerCase()]));
-addEventListener("blur",()=>{keys.clear();s.paused=true;});
-document.addEventListener("visibilitychange",()=>{if(document.hidden){keys.clear();s.paused=true;acc=0;}});
+let padSample = null;
+let gamepadAllowed = true;
+const padStatus = document.querySelector("#pad-status");
+const menuControls = ["pause", "mission", "loadout", "restart", "save", "load"].map(id => document.getElementById(id));
+function releaseInputs() {
+  keys.clear();
+  reload = interact = deploy = door = false;
+  acc = 0;
+}
+function suspend() {
+  releaseInputs();
+  padSample = null;
+  if (s.state === "run") s.paused = true;
+}
+addEventListener("blur", suspend);
+document.addEventListener("visibilitychange", () => { if (document.hidden) suspend(); });
 for(const b of document.querySelectorAll("[data-key]")){b.addEventListener("pointerdown",e=>{b.setPointerCapture(e.pointerId);keys.add(b.dataset.key);});for(const ev of ["pointerup","pointercancel","lostpointercapture"])b.addEventListener(ev,()=>keys.delete(b.dataset.key));}
-function toggle(){if(s.state==="run"){s.paused=!s.paused;document.querySelector("#pause").textContent=s.paused?"Reprendre (P)":"Pause (P)";}}
+function toggle(){if(s.state==="run"){releaseInputs();s.paused=!s.paused;document.querySelector("#pause").textContent=s.paused?"Reprendre (P)":"Pause (P)";}}
 document.querySelector("#door").onclick=()=>door=true;
 const saveStatus=document.querySelector("#save-status");
+const missionSelect = document.querySelector("#mission"), loadoutSelect = document.querySelector("#loadout");
+let preferredLoadout = loadoutSelect.value;
+function syncLoadout() {
+  const fixed = MISSION_DEFS[missionSelect.value].starter;
+  if (fixed && !loadoutSelect.disabled) preferredLoadout = loadoutSelect.value;
+  if (!fixed && loadoutSelect.disabled) loadoutSelect.value = preferredLoadout;
+  if (fixed) loadoutSelect.value = fixed;
+  loadoutSelect.disabled = Boolean(fixed);
+}
+missionSelect.addEventListener("change", syncLoadout);
 document.querySelector("#save").onclick=()=>{try{localStorage.setItem(SAVE_KEY,serializeRun(s));saveStatus.textContent="Partie enregistrée sur cet appareil.";}catch(err){saveStatus.textContent="Enregistrement impossible : "+err.message;}};
-document.querySelector("#load").onclick=()=>{try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)throw new Error("Aucune partie enregistrée.");const restored=restoreRun(raw);s=restored;document.querySelector("#loadout").value=s.weaponId;document.querySelector("#mission").value=s.missionId;if(s.state==="run")s.paused=true;keys.clear();reload=interact=deploy=door=false;acc=0;previous="";saveStatus.textContent="Partie restaurée.";}catch(err){saveStatus.textContent="Reprise impossible : "+err.message;}};
-document.querySelector("#deploy").onclick=()=>deploy=true;document.querySelector("#pause").onclick=toggle;document.querySelector("#reload").onclick=()=>reload=true;document.querySelector("#interact").onclick=()=>interact=true;document.querySelector("#restart").onclick=()=>{s=create(12345,document.querySelector("#loadout").value,document.querySelector("#mission").value);keys.clear();previous="";acc=0;reload=false;interact=false;deploy=false;door=false;document.querySelector("#pause").textContent="Pause (P)";};
+document.querySelector("#load").onclick=()=>{try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)throw new Error("Aucune partie enregistrée.");const restored=restoreRun(raw);s=restored;missionSelect.value=s.missionId;syncLoadout();loadoutSelect.value=s.weaponId;previousHuggers.clear();if(s.state==="run")s.paused=true;keys.clear();reload=interact=deploy=door=false;acc=0;previous="";saveStatus.textContent="Partie restaurée.";}catch(err){saveStatus.textContent="Reprise impossible : "+err.message;}};
+document.querySelector("#deploy").onclick=()=>deploy=true;document.querySelector("#pause").onclick=toggle;document.querySelector("#reload").onclick=()=>reload=true;document.querySelector("#interact").onclick=()=>interact=true;document.querySelector("#restart").onclick=()=>{s=create(12345,document.querySelector("#loadout").value,document.querySelector("#mission").value);keys.clear();previousHuggers.clear();previous="";acc=0;reload=false;interact=false;deploy=false;door=false;document.querySelector("#pause").textContent="Pause (P)";};
+// Up/down selects a menu control. Left/right changes a select's value
+// without opening a browser-owned popup that would require a keyboard.
+function handlePadMenu(edges) {
+  const upgrading = s.state === "upgrade";
+  const controls = upgrading ? Array.from(choices.children)
+    : menuControls.filter(el => !el.disabled && (el.id !== "pause" || s.state === "run"));
+  if (!controls.length) return;
+  const current = controls.indexOf(document.activeElement);
+  let index = current < 0 ? 0 : current;
+  const horizontal = Number(edges.has("right")) - Number(edges.has("left"));
+  const vertical = Number(edges.has("down")) - Number(edges.has("up"));
+  const offset = vertical || (upgrading ? horizontal : 0);
+  if (offset) index = (index + offset + controls.length) % controls.length;
+  const control = controls[index];
+  if (offset || edges.has("confirm") || horizontal) control.focus();
+  if (!upgrading && horizontal && control.tagName === "SELECT") {
+    const count = control.options.length;
+    control.selectedIndex = (control.selectedIndex + horizontal + count) % count;
+    control.dispatchEvent(new Event("change"));
+  }
+  if (edges.has("confirm") && control.tagName === "BUTTON") control.click();
+}
+
+function pollGamepad() {
+  if (!gamepadAllowed || document.hidden || !document.hasFocus() || !navigator.getGamepads) return;
+  let pads;
+  try { pads = Array.from(navigator.getGamepads()); }
+  catch (error) {
+    if (error.name === "SecurityError") gamepadAllowed = false;
+    return;
+  }
+  const compatible = pads.filter(pad => pad?.connected && pad.mapping === "standard");
+  const pad = compatible.find(pad => pad.index === padSample?.index) ?? compatible[0];
+  if (!pad && padSample?.index == null) return;
+  if (padSample?.index != null && pad?.index !== padSample.index) {
+    if (s.state === "run") s.paused = true;
+    releaseInputs();
+  }
+  padSample = sampleGamepad(pad, padSample);
+  const message = pad ? "Manette connectée" : "Manette déconnectée";
+  if (padStatus.textContent !== message) padStatus.textContent = message;
+  const {edges} = padSample;
+  if (edges.has("pause") && s.state === "run") {
+    toggle();
+    if (s.paused) menuControls[0].focus();
+    return;
+  }
+  if (s.state !== "run" || s.paused) {
+    handlePadMenu(edges);
+    return;
+  }
+  interact ||= edges.has("confirm");
+  door ||= edges.has("door");
+  reload ||= edges.has("reload");
+  deploy ||= edges.has("deploy");
+}
 const circle=(x,y,r,fill,stroke)=>{ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.stroke();}};
 function render(){
+  const eggDrill = s.missionId === "mission_egg_drill";
   const p=s.p,W=canvas.width,H=canvas.height,ox=Math.max(0,Math.min(COLS*TILE-W,p.x-W/2)),oy=Math.max(0,Math.min(ROWS*TILE-H,p.y-H/2));
   ctx.fillStyle="#0b1013";ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(-ox,-oy);
   for(let y=Math.floor(oy/TILE);y<Math.min(ROWS,Math.ceil((oy+H)/TILE));y++)for(let x=Math.floor(ox/TILE);x<Math.min(COLS,Math.ceil((ox+W)/TILE));x++){const f=s.grid[y*COLS+x];ctx.fillStyle=f?"#344145":"#151e23";ctx.fillRect(x*TILE,y*TILE,TILE,TILE);ctx.strokeStyle=f?"#3e4d50":"#1a242a";ctx.strokeRect(x*TILE,y*TILE,TILE,TILE);}
@@ -31,8 +117,8 @@ function render(){
   for(const def of DOOR_DEFS){const c=doorCenter(def);ctx.fillStyle=s.doors[def.id]?"#2f745c":"#9b6743";if(!s.doors[def.id])ctx.fillRect(def.x*TILE,def.y*TILE,def.w*TILE,def.h*TILE);circle(c.x,c.y,7,s.doors[def.id]?"#85d7ad":"#f5b46a","#dbe1d8");}
   ctx.font="13px monospace";ctx.fillStyle="#93aaa6";ROOMS.forEach(([x,y],i)=>ctx.fillText(["HANGAR","OPERATIONS","INFIRMERIE","ATELIER","EXTRACTION","LOCAL TECHNIQUE"][i],x*TILE+10,y*TILE+20));
   circle(s.exit.x,s.exit.y,32,canExtract(s)?"#296d52":"#474f4c","#9ac1ae");
-  circle(s.terminal.x,s.terminal.y,15,s.terminal.activated?"#3b8063":"#b78436","#d9e8dc");for(const c of s.chests){ctx.fillStyle="#d5ac4d";ctx.fillRect(c.x-8,c.y-6,16,12);}
-  for(const c of s.cacheTerminals)if(!c.claimed){ctx.fillStyle="#88a5d1";ctx.fillRect(c.x-9,c.y-9,18,18);ctx.strokeStyle="#d9e6ff";ctx.strokeRect(c.x-9,c.y-9,18,18);}
+  if(!eggDrill)circle(s.terminal.x,s.terminal.y,15,s.terminal.activated?"#3b8063":"#b78436","#d9e8dc");for(const c of s.chests){ctx.fillStyle="#d5ac4d";ctx.fillRect(c.x-8,c.y-6,16,12);}
+  for(const c of s.cacheTerminals)if(!eggDrill && !c.claimed){ctx.fillStyle="#88a5d1";ctx.fillRect(c.x-9,c.y-9,18,18);ctx.strokeStyle="#d9e6ff";ctx.strokeRect(c.x-9,c.y-9,18,18);}
   for(const t of s.sentries){circle(t.x,t.y,11,"#536762","#c3dacb");ctx.fillStyle="#a3d6b8";ctx.fillRect(t.x-12,t.y-18,24*t.ammo/45,3);}for(const a of s.acid)circle(a.x,a.y,a.r,"#6b8c306b","#afc958");
   for(const d of s.drops)circle(d.x,d.y,4,"#8ddcb4");
   for(const m of s.mines)circle(m.x,m.y,8,s.tick>=m.armAt?"#aebc69":"#5a6354","#d9e0a2");
@@ -41,7 +127,11 @@ function render(){
   for(const b of s.bullets)circle(b.x,b.y,b.kind==="grenade"?5:2.6,b.kind==="grenade"?"#b8c785":"#ffe09a");
   for(const b of s.enemyShots)circle(b.x,b.y,4,b.kind==="kinetic"?"#dfac7e":b.kind==="gland_acid"?"#d9ff5b":b.kind==="scrap"?"#c9a183":"#aacc57","#deed9e");
   for(const e of s.effects){ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.arc(e.x,e.y,e.range,e.angle-e.half,e.angle+e.half);ctx.closePath();ctx.fillStyle=e.kind==="emp"?"#76b9ea55":e.kind==="neutralize"?"#93ddc655":e.kind==="ash_dust"?"#c5a58788":e.kind==="water_sweep"?"#79b9de66":"#f0a44a55";ctx.fill();ctx.strokeStyle=e.kind==="emp"?"#a3d9ff":e.kind==="neutralize"?"#a3e0ce":"#ffc77e";ctx.stroke();}
-  for(const e of s.enemies){const beforeAlpha=ctx.globalAlpha;if(isEnemyConcealed(s,e))ctx.globalAlpha=.42;circle(e.x,e.y,e.r,e.type==="elite"?"#6b313c":e.type==="egg"?"#777d4a":e.type==="hugger"?"#d7a97b":e.type==="spitter"?"#758b41":e.type==="security_synth"?"#718c99":e.type==="ori_pressure_hunter"?"#bf674e":e.type==="ori_hive_sentinel"?"#615d99":e.type==="ori_hatchling_cluster"?"#b8b486":e.type==="ori_resin_worker"?"#8e7bb0":e.type==="ori_acid_ambusher"?"#b5bb45":e.type==="ori_brine_runner"?"#2d8e9a":e.type==="ori_slag_bulwark"?"#91827b":e.type==="ori_coolant_stalker"?"#91bfc4":e.type==="ori_chamber_guardian"?"#897396":e.type==="ori_ash_guard"?"#b09a84":e.type==="ori_flood_warrior"?"#498fb6":e.type==="ori_drain_skimmer"?"#61aec5":e.type==="ori_thermal_scout"?"#d28b64":e.type==="ori_freight_runner"?"#a0b57d":e.type==="ori_duct_stalker"?"#769d83":e.type==="ori_conduit_lurker"?"#a4a096":e.type==="ori_tunnel_burster"?"#c5a77f":e.type==="ori_scaffold_crawler"?"#d5a77e":e.type==="ori_rail_climber"?"#8ea6cc":e.type==="ori_vacuum_stowaway"?"#a6b8c2":"#192323",e.type==="elite"?"#f2a092":"#a0adab");if((e.type==="spitter"||e.type==="security_synth")&&e.windup>0){ctx.strokeStyle="#c1d969";ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.lineTo(e.x+Math.cos(e.aimAngle)*250,e.y+Math.sin(e.aimAngle)*250);ctx.stroke();}if(e.type==="ori_pressure_hunter"&&e.chargeWindup>0){ctx.strokeStyle="#ed9b5e";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.lineTo(e.x+Math.cos(e.chargeAngle)*180,e.y+Math.sin(e.chargeAngle)*180);ctx.stroke();ctx.lineWidth=1;}if(e.type==="ori_pressure_hunter"&&e.chargeTicks>0)circle(e.x,e.y,e.r+4,null,"#ffc074");if(e.type==="ori_hive_sentinel")circle(e.x,e.y,e.r+3,null,"#9c97cc");if(e.type==="ori_resin_worker"&&e.resinWindup>0)circle(e.x,e.y,e.r+7,null,"#c9b5e4");if(e.type==="ori_acid_ambusher"&&e.windup>0){ctx.strokeStyle="#d6eb69";ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.lineTo(e.x+Math.cos(e.aimAngle)*190,e.y+Math.sin(e.aimAngle)*190);ctx.stroke();}if(e.type==="ori_slag_bulwark"){
+  const currentHuggers = new Map();
+  for(const e of s.enemies){const beforeAlpha=ctx.globalAlpha;if(isEnemyConcealed(s,e))ctx.globalAlpha=.42;
+    if(e.type==="egg")drawEgg(ctx,e,eggSprites);
+    else if(e.type==="hugger")currentHuggers.set(e.id, drawFacehugger(ctx,e,facehuggerSprite,previousHuggers.get(e.id)));
+    else circle(e.x,e.y,e.r,e.type==="elite"?"#6b313c":e.type==="spitter"?"#758b41":e.type==="security_synth"?"#718c99":e.type==="ori_pressure_hunter"?"#bf674e":e.type==="ori_hive_sentinel"?"#615d99":e.type==="ori_hatchling_cluster"?"#b8b486":e.type==="ori_resin_worker"?"#8e7bb0":e.type==="ori_acid_ambusher"?"#b5bb45":e.type==="ori_brine_runner"?"#2d8e9a":e.type==="ori_slag_bulwark"?"#91827b":e.type==="ori_coolant_stalker"?"#91bfc4":e.type==="ori_chamber_guardian"?"#897396":e.type==="ori_ash_guard"?"#b09a84":e.type==="ori_flood_warrior"?"#498fb6":e.type==="ori_drain_skimmer"?"#61aec5":e.type==="ori_thermal_scout"?"#d28b64":e.type==="ori_freight_runner"?"#a0b57d":e.type==="ori_duct_stalker"?"#769d83":e.type==="ori_conduit_lurker"?"#a4a096":e.type==="ori_tunnel_burster"?"#c5a77f":e.type==="ori_scaffold_crawler"?"#d5a77e":e.type==="ori_rail_climber"?"#8ea6cc":e.type==="ori_vacuum_stowaway"?"#a6b8c2":"#192323",e.type==="elite"?"#f2a092":"#a0adab");if((e.type==="spitter"||e.type==="security_synth")&&e.windup>0){ctx.strokeStyle="#c1d969";ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.lineTo(e.x+Math.cos(e.aimAngle)*250,e.y+Math.sin(e.aimAngle)*250);ctx.stroke();}if(e.type==="ori_pressure_hunter"&&e.chargeWindup>0){ctx.strokeStyle="#ed9b5e";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.lineTo(e.x+Math.cos(e.chargeAngle)*180,e.y+Math.sin(e.chargeAngle)*180);ctx.stroke();ctx.lineWidth=1;}if(e.type==="ori_pressure_hunter"&&e.chargeTicks>0)circle(e.x,e.y,e.r+4,null,"#ffc074");if(e.type==="ori_hive_sentinel")circle(e.x,e.y,e.r+3,null,"#9c97cc");if(e.type==="ori_resin_worker"&&e.resinWindup>0)circle(e.x,e.y,e.r+7,null,"#c9b5e4");if(e.type==="ori_acid_ambusher"&&e.windup>0){ctx.strokeStyle="#d6eb69";ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.lineTo(e.x+Math.cos(e.aimAngle)*190,e.y+Math.sin(e.aimAngle)*190);ctx.stroke();}if(e.type==="ori_slag_bulwark"){
       ctx.strokeStyle=e.guardBrokenUntil>s.tick?"#f2d3b3":"#7b716b";
       ctx.beginPath();ctx.arc(e.x,e.y,e.r+3,e.facingAngle-1.15,e.facingAngle+1.15);ctx.stroke();
       if(e.debrisWindup>0)circle(e.x,e.y,e.r+6,null,"#d1a26d");
@@ -65,19 +155,20 @@ function render(){
     ])if(e.type===kind&&windup>0)circle(e.x,e.y,e.r+7,null,color);
     if(e.type==="elite"){ctx.fillStyle="#c57c78";ctx.fillRect(e.x-20,e.y-25,40*e.hp/(e.finalElite===false?185:220),3);}
     ctx.globalAlpha=beforeAlpha;}
+  previousHuggers = currentHuggers;
   circle(p.x,p.y,p.r,p.invuln&&s.tick%6<3?"#b5cec5":"#74adbc","#d9eff1");ctx.strokeStyle="#f3d5a0";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+Math.cos(p.angle)*20,p.y+Math.sin(p.angle)*20);ctx.stroke();ctx.lineWidth=1;ctx.restore();
   // Radar debug visualization; does not certify the film prop or audio.
   const rx=W-76,ry=76;circle(rx,ry,61,"#091715e6","#537a69");circle(rx,ry,40,null,"#244d3e");circle(rx,ry,20,null,"#244d3e");circle(rx,ry,3,"#dcebd8");const ang=s.tick/45;ctx.strokeStyle="#66ac85";ctx.beginPath();ctx.moveTo(rx,ry);ctx.lineTo(rx+60*Math.cos(ang),ry+60*Math.sin(ang));ctx.stroke();
   for(const e of s.enemies){const scale=s.tick<s.radarUntil?Math.max(10,s.radarRange/59):10,dx=(e.x-p.x)/scale,dy=(e.y-p.y)/scale;if(Math.hypot(dx,dy)<59&&!isEnemyConcealed(s,e))circle(rx+dx,ry+dy,2,e.type==="elite"?"#ff997a":"#9ecf9b");}
   const secs=Math.floor(s.tick/TICK),t=String(Math.floor(secs/60)).padStart(2,"0")+":"+String(secs%60).padStart(2,"0");
-  const h=[t,WEAPON_DEFS[s.weaponId].label,"PV "+p.hp+"/"+p.maxHp,"Chargeur "+(p.reload?"RECHARGE":p.ammo+"/"+p.mag),"Niv. "+p.level,"XP "+p.xp,"Éliminations "+s.kills,"Menaces "+s.enemies.length,"KESTREL "+s.enemies.filter(e=>e.type.startsWith("ori_")).length,"Coffres "+s.chests.length,"Relais "+(s.terminal.activated?"OK":"À ACTIVER"),"Mission "+MISSION_DEFS[s.missionId].label,"Archives "+cacheCount(s)+"/"+s.cacheTerminals.length,"Alarme "+Math.max(0,Math.ceil((s.alarmUntil-s.tick)/TICK))+"s","Sentinelle "+Math.max(0,Math.ceil((s.deployReady-s.tick)/TICK))+"s",s.evolved?"ÉVOLUTION":"Arme "+p.rank+"/8"];const html=h.map(v=>"<span>"+v+"</span>").join("");if(hud.innerHTML!==html)hud.innerHTML=html;
+  const h=[t,WEAPON_DEFS[s.weaponId].label,"PV "+p.hp+"/"+p.maxHp,"Chargeur "+(p.reload?"RECHARGE":p.ammo+"/"+p.mag),"Niv. "+p.level,"XP "+p.xp,"Éliminations "+s.kills,"Menaces "+s.enemies.length,"KESTREL "+s.enemies.filter(e=>e.type.startsWith("ori_")).length,"Coffres "+s.chests.length,...(eggDrill ? ["Issue "+(canExtract(s)?"ouverte":"verrouillée")] : ["Relais "+(s.terminal.activated?"OK":"À ACTIVER"),"Archives "+cacheCount(s)+"/"+s.cacheTerminals.length,"Alarme "+Math.max(0,Math.ceil((s.alarmUntil-s.tick)/TICK))+"s"]),"Mission "+MISSION_DEFS[s.missionId].label,"Sentinelle "+Math.max(0,Math.ceil((s.deployReady-s.tick)/TICK))+"s",s.evolved?"ÉVOLUTION":"Arme "+p.rank+"/8"];const html=h.map(v=>"<span>"+v+"</span>").join("");if(hud.innerHTML!==html)hud.innerHTML=html;
   const build=[WEAPON_DEFS[s.weaponId].label+" "+p.rank+"/8"+(s.evolved?" ★":""),...s.supportWeapons.map(w=>WEAPON_DEFS[w.weaponId].label+" "+w.rank+"/8"+(w.evolved?" ★":""))].join(" · ");
   const perks=PASSIVE_IDS.filter(id=>passiveRank(s,id)>0).map(id=>PASSIVE_LABELS[id]+" "+passiveRank(s,id)+"/5").join(" · ");
   const loadoutText="Armes "+(1+s.supportWeapons.length)+"/6 : "+build+" | Passifs "+passiveSlots(s)+"/6 : "+(perks||"—");
   const buildHud=document.querySelector("#build");if(buildHud.textContent!==loadoutText)buildHud.textContent=loadoutText;
   document.querySelector("#pause").textContent=s.paused?"Reprendre (P)":"Pause (P)";
-  const msg=s.state==="dead"?"Échec — relancer":s.state==="won"?"Extraction réussie":s.state==="upgrade"?"Choisir une amélioration":s.paused?"En pause":canExtract(s)?"Extraction ouverte — rejoindre le cercle vert et appuyer E":s.missionId==="mission_salvage"&&s.bossDefeated&&s.terminal.activated&&secs>=DURATION&&cacheCount(s)<MISSION_DEFS[s.missionId].requiredCaches?"Archives manquantes : 2 caisses requises avant l'extraction.":s.events.at(-1)?.text||"Survivre à l'incident";
+  const msg=s.state==="dead"?"Échec — relancer":s.state==="won"?"Extraction réussie":s.state==="upgrade"?"Choisir une amélioration":s.paused?"En pause":canExtract(s)?(eggDrill?"Évacuez par le cercle vert à l’ouest du hangar (Interagir).":"Extraction ouverte — rejoindre le cercle vert et appuyer E"):s.missionId==="mission_salvage"&&s.bossDefeated&&s.terminal.activated&&secs>=DURATION&&cacheCount(s)<MISSION_DEFS[s.missionId].requiredCaches?"Archives manquantes : 2 caisses requises avant l'extraction.":s.events.at(-1)?.text||"Survivre à l'incident";
   if(status.textContent!==msg)status.textContent=msg;
-  const sig=s.state+":"+s.offers.join(",")+":"+s.p.level;if(sig!==previous){previous=sig;choices.replaceChildren();if(s.state==="upgrade")for(const id of s.offers){const b=document.createElement("button");b.textContent=offerLabel(s,id);b.onclick=()=>choose(s,id);choices.append(b);}}
+  const sig=s.state+":"+s.offers.join(",")+":"+s.p.level;if(sig!==previous){previous=sig;choices.replaceChildren();if(s.state==="upgrade")for(const id of s.offers){const b=document.createElement("button");b.textContent=offerLabel(s,id);b.onclick=()=>choose(s,id);choices.append(b);}if(s.state==="upgrade"&&padSample?.index!=null)choices.firstElementChild?.focus();}
 }
-function frame(now){acc+=Math.min(.1,(now-last)/1000);last=now;let iterations=0;while(acc>=1/TICK&&iterations++<6){step(s,{x:Number(keys.has("right"))-Number(keys.has("left")),y:Number(keys.has("down"))-Number(keys.has("up")),reload,interact,deploy,door});reload=false;interact=false;deploy=false;door=false;acc-=1/TICK;}render();requestAnimationFrame(frame);}requestAnimationFrame(frame);
+function frame(now){pollGamepad();acc+=Math.min(.1,(now-last)/1000);last=now;let iterations=0;while(acc>=1/TICK&&iterations++<6){step(s,{x:(Number(keys.has("right"))-Number(keys.has("left"))) || padSample?.x || 0,y:(Number(keys.has("down"))-Number(keys.has("up"))) || padSample?.y || 0,reload,interact,deploy,door});reload=false;interact=false;deploy=false;door=false;acc-=1/TICK;}render();requestAnimationFrame(frame);}requestAnimationFrame(frame);

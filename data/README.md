@@ -16,3 +16,5 @@ Les JSON de ce dossier sont des **brouillons de données éditoriales**, non une
 Règles : IDs uniques snake_case, source/continuity, production_status=planned par défaut, gameplay_status=spec_only, aucun chemin vers sprite inexistant. Lorsqu'un asset existe, conserver son ID et renseigner ses versions et sa validation. Les champs de calcul seront normalisés après le premier vertical slice.
 
 Contrôler le tout avec `python3 scripts/validate_bible.py && python3 scripts/validate_expansion.py`. La validation confirme uniquement les métadonnées et relations, jamais un jeu jouable, un sprite livré ni une ressemblance « 1:1 ».
+
+Le [registre des sprites d’éclosion](hatchery-prototype-art.v106.json) suit les poses déjà utilisables en jeu pour les tâches historiques `art_xeno_ovomorph` et `art_xeno_facehugger`. Il consigne les chemins des PNG, leur empreinte et leur pivot.

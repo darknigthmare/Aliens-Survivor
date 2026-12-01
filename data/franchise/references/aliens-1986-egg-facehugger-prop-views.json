@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-01",
+  "authority": "darknigthmare/alien_base",
+  "consumer": "darknigthmare/Aliens-Survivor",
+  "work": "Aliens (James Cameron, 1986)",
+  "continuity": "F86",
+  "scope": "Vues documentées de deux organismes déjà identifiés dans Alien_base. Les états de l’œuf décrivent la même entité.",
+  "sourceSet": {
+    "ps2018": {
+      "type": "production_prop_auction_catalogue",
+      "publisher": "Propstore",
+      "url": "https://content.propstore.com/auction/la2018/pdf/EMLA2018_2.pdf#page=10",
+      "locator": "Entertainment Memorabilia Live Auction, 20 septembre 2018, page imprimée 17 (vue PDF 10), lot 19, Xenomorph Egg.",
+      "inspected": "Photographie de l’œuf fermé et description des quatre replis au sommet. Le lot 17, sur la page en vis-à-vis, est une miniature différente."
+    },
+    "pih62": {
+      "type": "production_prop_auction_catalogue",
+      "publisher": "Profiles in History",
+      "url": "https://profilesinhistory.com/wp-content/uploads/2013/12/62S-final.pdf#page=173",
+      "locator": "Hollywood Auction 62, décembre 2013, page imprimée 171 (vue PDF 173). Lot 417 en haut et lot 418 en bas.",
+      "inspected": "Œuf articulé ouvert en vue oblique. Facehugger vu de dos, posé à plat sur un support de collection."
+    },
+    "cameron": {
+      "type": "director_scene_commentary",
+      "publisher": "MasterClass / James Cameron",
+      "url": "https://www.masterclass.com/classes/james-cameron-teaches-filmmaking/chapters/aliens-egg-chamber-breakdown",
+      "locator": "ALIENS Egg Chamber Breakdown, leçon 5, aperçu transcrit, entrée de Ripley dans la chambre de la Reine.",
+      "inspected": "Le commentaire situe la séquence de la chambre. Il ne fournit pas de plan orthographique."
+    },
+    "neca": {
+      "type": "manufacturer_replica_gallery",
+      "publisher": "NECA",
+      "url": "https://store.necaonline.com/products/aliens-life-size-xenomorph-egg-replica-with-led-light",
+      "locator": "Aliens – Xenomorph Egg Life-Size Replica with LED Lights. Photos de réplique désignées ci-dessous par leur nom de fichier.",
+      "inspected": "Comparaison de poses et de faces de répliques. La lumière LED, les éclairages colorés, la mousse et les armatures appartiennent au produit."
+    }
+  },
+  "records": [
+    {
+      "id": "f86-ovomorph-closed-prop",
+      "gameEntityId": "xeno_ovomorph",
+      "centralEntityId": "bio.xenomorph.ovomorph",
+      "state": "closed",
+      "primaryView": {"sourceId": "ps2018", "locator": "Lot 19, œuf seul debout sur fond gris, vue de trois quarts."},
+      "supportingViews": [
+        {"sourceId": "cameron", "locator": "Chambre de ponte, contexte de scène."},
+        {"sourceId": "neca", "locator": "Aliens-Life-Size-Xenomorph-Egg-Replica-with-LED-Lights-Alien_Egg7.jpg, réplique fermée vue de trois quarts."}
+      ],
+      "observed": "Corps ovoïde dressé, peau irrégulière veinée et sommet joint en croix. La photo de cet exemplaire présente une coloration brune et des traces de brûlure.",
+      "reconstruction": "Longueur de chaque couture en projection plongeante, coloration en lumière neutre au jeu et base en partie cachée restent interprétées. Les brûlures d’un accessoire individuel ne définissent pas un état dormant universel."
+    },
+    {
+      "id": "f86-ovomorph-open-prop",
+      "gameEntityId": "xeno_ovomorph",
+      "centralEntityId": "bio.xenomorph.ovomorph",
+      "state": "open",
+      "primaryView": {"sourceId": "pih62", "locator": "Lot 417, œuf articulé ouvert, photo de l’objet en haut de page."},
+      "supportingViews": [
+        {"sourceId": "cameron", "locator": "Chambre de ponte, contexte de scène."},
+        {"sourceId": "neca", "locator": "Alien_Egg4.jpg, réplique ouverte vide, comparaison de l’écartement des lobes."}
+      ],
+      "observed": "Le catalogue attribue au plan devant Newt un accessoire articulé d’environ 86 cm de haut et 61 cm de diamètre. La photo montre les lèvres écartées, une surface intérieure rouge sombre et la cavité centrale.",
+      "reconstruction": "Le lot 417 et le lot 19 documentent deux accessoires physiques distincts. Leur alignement sur un même pivot et les positions intermédiaires constituent une adaptation. Les câbles de commande et le mécanisme inférieur sont exclus."
+    },
+    {
+      "id": "f86-facehugger-dorsal-prop",
+      "gameEntityId": "xeno_facehugger",
+      "centralEntityId": "bio.xenomorph.facehugger",
+      "state": "dorsal_rest",
+      "primaryView": {"sourceId": "pih62", "locator": "Lot 418, créature vue de dos sur une grille de présentation. Le catalogue la rattache aux deux Facehuggers du laboratoire médical de Hadley’s Hope."},
+      "supportingViews": [
+        {"sourceId": "neca", "locator": "Life-Size-Foam-Replica-Facehugger-51355_UNP_RESIZED.jpg, face dorsale de la réplique."},
+        {"sourceId": "neca", "locator": "Life-Size-Foam-Replica-Facehugger-51355_UNP_2_RESIZED.jpg, face ventrale, contrôle de l’orientation."}
+      ],
+      "observed": "Huit membres allongés et articulés, deux sacs près de la racine d’une longue queue annelée. L’accessoire mesure environ 76 × 43 cm dans sa pose d’exposition. La grille, la plaque et les flaques sont des éléments du présentoir.",
+      "reconstruction": "La vue de jeu, la courbure choisie pour la queue et les espaces entre les membres sont adaptés à la lisibilité. La perspective des autres directions et la trajectoire de saut demandent encore des vues de travail."
+    }
+  ],
+  "review": {
+    "referencePhotosVisuallyInspected": true,
+    "editionSpecificFilmTimecodesVerified": false,
+    "licensedFilmFrameExported": false,
+    "thirdPartyImageFilesDistributed": false,
+    "approvedGameViews": [],
+    "fidelityStatus": "screen_prop_views_documented_game_camera_reconstruction_pending_signoff"
+  }
+}

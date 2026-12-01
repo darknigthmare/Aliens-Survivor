@@ -1,10 +1,10 @@
 # ALIENS: SURVIVOR
 
-**BIBLE DE JEU — documentation v0.81 (30 novembre 2026), prototype technique v0.65**
+**Bible de jeu et prototype v1.06 · 1er décembre 2026**
 
 Fan-project non officiel : un **survivor-like de survie horrifique dans l'univers Alien**, avec la boucle de progression et les hordes de Vampire Survivors, mais une direction artistique 2D cinématographique fidèle aux références, et une identité de gameplay propre (détecteur de mouvements, acide, munitions, escouade, extraction et reines).
 
-> État du dépôt : **bible et prototype technique isolé**. Le dossier prototype/ teste une boucle de survie avec des primitives originales. Aucun sprite final, jeu complet ni droit d'exploitation de la licence n'est présumé livré.
+> État du dépôt : **bible et prototype technique isolé**. Le [prototype](prototype/README.md) propose deux contrats de survie et un exercice d’éclosion avec quatre sprites de travail d’après les accessoires d’*Aliens* (1986). Aucun sprite final, jeu complet ni droit d'exploitation de la licence n'est présumé livré.
 
 ## Parcours de lecture
 
@@ -228,3 +228,10 @@ La [bible 111](docs/bible/111_GAME_ORIGINAL_VISUAL_QA.md) et [l'audit Alien_base
 ## v1.05 — Boss Konami : noms communautaires versus guide de jeu
 
 [Chapitre 137](docs/bible/137_KONAMI_P0_BOSS_ALIAS_QA_V105.md) : **Egg-shaped / Pod-Bearing Beetle** (stage 5 pods orbitaux indestructibles, stage 7 pods destructibles), **Walled / Resin-Encased Tentacled** (tentacules destructibles, puis cocons projectiles), et **Starry-faced / tireur orange Power Loader** (identité encore ambiguë). [Registre v105](data/franchise/references/konami-p0-boss-alias-crosswalk-v105.json) miroir identique d'`alien_base`, test `scripts/validate_konami_p0_v105.py`. Les parties mobiles sont définies pour la QA ; **aucun sprite, move-set complet ou design 1:1 n'est déclaré livré**.
+
+
+## v1.06 — Jouer l’éclosion et retrouver les boss d’arcade
+
+Le [contrat Exercice d’éclosion](prototype/README.md) permet d’observer le passage de l’œuf fermé aux lèvres entrouvertes puis ouvertes, et la poursuite du Marine par un Facehugger. Les [quatre exports PNG](data/hatchery-prototype-art.v106.json) ont été contrôlés dans le navigateur. La [fiche artistique](docs/art/ALIENS_1986_EGG_FACEHUGGER.md) relie les poses aux photographies des accessoires du film et précise les vues qui restent à dessiner.
+
+Le [chapitre 138](docs/bible/138_CAPCOM_CPS2_REPLAY_POSES_V106.md) situe sept rencontres de *Alien vs. Predator* (Capcom) dans deux éditions. Le [relevé Konami GX875](data/franchise/references/konami-gx875-japan-p0-replay-v106.json) situe le boss mural au stage 2 du replay japonais et la forme ovoïde aux stages 3 et 5. L’identification du *Starry-faced alien* reste ouverte.

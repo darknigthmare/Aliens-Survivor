@@ -1,7 +1,17 @@
 # Prototype technique P0 — original outpost
 Lancer depuis la racine du dépôt avec `python3 -m http.server 8000`, puis ouvrir http://localhost:8000/prototype/. Sans dépendance ni réseau externe. Tests : `node --test prototype/core.test.mjs`.
 
-## État actuel (v0.88, 30 novembre 2026)
+## Essayer l’éclosion (1er décembre 2026)
+
+1. Ouvrir `/prototype/`, choisir **Exercice d’éclosion**, puis **Nouvelle partie**. Le Marine reçoit un détecteur de mouvements.
+2. Marcher vers l’œuf à l’est du hangar. Son compteur progresse à moins de 100 unités avec une ligne de vue libre. Au 25e tick de proximité, les lobes commencent à s’écarter. Au 45e tick, l’œuf est ouvert et un contour ambré devient visible. Au 75e tick, le Facehugger sort. S’éloigner suspend le compteur.
+3. Esquiver le Facehugger et revenir au cercle à l’ouest. **Interagir** termine l’exercice. La sentinelle permet aussi de neutraliser l’œuf et d’ouvrir l’issue. Le contrat utilise le hangar de l’avant-poste original et peut être sauvegardé ou repris.
+
+Les trois poses de l’œuf partagent le même point d’ancrage au sol. Le Facehugger utilise une seule vue dorsale nord, tournée à l’écran selon son déplacement. Ce sont quatre dessins candidats en situation. La marche animée, les autres orientations et la validation comparative 1:1 restent à faire.
+
+Une manette au profil standard du navigateur permet de jouer, choisir une amélioration, changer de contrat, sauvegarder et reprendre depuis le menu de pause. Le stick gauche et la croix contrôlent le Marine. Boutons de façade par position physique : bas pour interagir/confirmer, droite pour le sas, gauche pour recharger, haut pour la sentinelle. Menu/Start ouvre la pause. Haut/bas sélectionnent la commande, gauche/droite changent la valeur d’une liste. Débrancher la manette active suspend la partie. Le clavier et les commandes tactiles restent disponibles.
+
+## État au 30 novembre 2026 (v0.88)
 
 Le prototype reste un banc d'essai **top-down debug sans sprites 1:1**, mais inclut désormais 12 équipements de test, deux contrats, sas, six salles connectées, élites intermédiaires, sauvegardes locales et **20 rôles ennemis KESTREL originaux dotés chacun d’au moins un comportement de prototype sur 20 rôles définis**. Les deux zones inondées, deux banques de vapeur, deux secteurs chauds et deux empilements de fret collidables alimentent des comportements réellement distincts. La migration `layoutRevision: 2` préserve les anciennes sauvegardes v5 pour les acteurs couverts par de nouveaux conteneurs. Voir [chapitre 118](../docs/bible/118_KESTREL_ALL_ORIGINAL_ROLES_PROTOTYPED.md) et [registre de couverture v0.88](../data/prototype-kestrel-coverage.v88.json). Les 3 entrées de conduit, 3 sorties de tunnel, 3 échafaudages, 2 rails et la trappe de maintenance restent des décors de debug — le gameplay de production et les sprites ne sont pas certifiés. Aucun PNG de nouvelle caste n'est certifié.
 

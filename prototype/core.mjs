@@ -1,3 +1,4 @@
+export const EGG_HATCH_TICKS = 75;
 // Technical spike only. Original debug primitives, no film assets. Values are unbalanced test hypotheses.
 export const TICK = 60, TILE = 32, COLS = 64, ROWS = 44, DURATION = 360;
 export const IDS = Object.freeze({hero:"colonial_marine_original",weapon:"weapon_m41a",stage:"original_outpost",warrior:"xeno_warrior_1986",hugger:"xeno_facehugger",egg:"xeno_ovomorph",passive:"passive_cadence"});
@@ -20,7 +21,8 @@ export const ENEMY_CAP=180, SLOT_CAP=6;
 export const ELITE_TIMES=Object.freeze([75,120,165,210,255]);
 export const MISSION_DEFS=Object.freeze({
   mission_extract:{label:"Extraction",requiredCaches:0},
-  mission_salvage:{label:"Récupération des archives",requiredCaches:2}
+  mission_salvage:{label:"Récupération des archives",requiredCaches:2},
+  mission_egg_drill:{label:"Exercice d’éclosion",requiredCaches:0,starter:"weapon_motion_tracker"}
 });
 export const PASSIVE_IDS=Object.freeze([...new Set([...Object.values(WEAPON_DEFS).map(w=>w.passive),"passive_armor"])]);
 export const PASSIVE_LABELS=Object.freeze({...Object.fromEntries(Object.values(WEAPON_DEFS).map(w=>[w.passive,w.passiveLabel])),passive_armor:"Blindage"});
@@ -173,6 +175,7 @@ export function interactDoor(s){
 }
 export const cacheCount=s=>s.cacheTerminals.filter(c=>c.claimed).length;
 export function canExtract(s){
+  if (s.missionId === "mission_egg_drill") return !s.enemies.some(enemy => enemy.type === "egg");
   return s.tick>=DURATION*TICK&&s.bossDefeated&&s.terminal.activated&&
     cacheCount(s)>=MISSION_DEFS[s.missionId].requiredCaches;
 }
@@ -191,9 +194,16 @@ function random(s){let x=s.rng>>>0;x^=x<<13;x^=x>>>17;x^=x<<5;s.rng=x>>>0;return
 export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extract"){
   if(!Object.hasOwn(WEAPON_DEFS,weaponId))throw new Error("Unknown prototype weapon");
   if(!Object.hasOwn(MISSION_DEFS,missionId))throw new Error("Unknown prototype mission");
+  weaponId = MISSION_DEFS[missionId].starter ?? weaponId;
   const w=WEAPON_DEFS[weaponId];
   const grid=layout(),p={...center(7,21),r:10,hp:100,maxHp:100,ammo:w.mag,mag:w.mag,reload:0,cooldown:0,invuln:0,rank:1,cadence:0,armor:0,level:1,xp:0,angle:0,slow:0};
   const s={grid,p,seed:seed>>>0,rng:(seed>>>0)||1,tick:0,nextId:1,enemies:[],bullets:[],drops:[],acid:[],state:"run",paused:false,offers:[],kills:0,bossSpawned:false,bossDefeated:false,exit:center(57,20),nextSpawn:60,events:[],shot:0,sentries:[],deployReady:0,chests:[],evolved:false,terminal:{...center(31,10),activated:false},doors:Object.fromEntries(DOOR_DEFS.map(d=>[d.id,true])),weaponId,specialization:0,enemyShots:[],effects:[],supportWeapons:[],extraPassives:{},zones:[],mines:[],strikes:[],radarUntil:0,radarRange:0,eliteMilestones:[],missionId,cacheTerminals:CACHE_DEFS.map(c=>({...c,claimed:false})),alarmUntil:0};
+  if (missionId === "mission_egg_drill") {
+    s.exit = center(5,21);
+    const egg = center(12,21);
+    addEnemy(s, "egg", egg.x, egg.y);
+    event(s, "Approchez de l’œuf à l’est. Après l’éclosion ou la neutralisation, évacuez par le cercle à l’ouest.");
+  }
   rebuildNav(s);return s;
 }
 const stats={warrior:{hp:34,r:10,speed:70,damage:8,xp:3},hugger:{hp:10,r:6,speed:118,damage:4,xp:2},egg:{hp:18,r:12,speed:0,damage:0,xp:2},spitter:{hp:28,r:10,speed:55,damage:5,xp:4},security_synth:{hp:50,r:11,speed:45,damage:7,xp:5},ori_hatchling_cluster:{hp:9,r:5,speed:105,damage:3,xp:1},ori_pressure_hunter:{hp:45,r:11,speed:65,damage:12,xp:5},ori_hive_sentinel:{hp:80,r:14,speed:42,damage:10,xp:8},ori_resin_worker:{hp:38,r:10,speed:46,damage:5,xp:4},ori_acid_ambusher:{hp:32,r:10,speed:48,damage:6,xp:4},ori_brine_runner:{hp:29,r:9,speed:55,damage:7,xp:4},ori_slag_bulwark:{hp:105,r:16,speed:32,damage:14,xp:10},ori_coolant_stalker:{hp:32,r:10,speed:62,damage:8,xp:5},ori_chamber_guardian:{hp:83,r:15,speed:42,damage:11,xp:9},ori_ash_guard:{hp:64,r:12,speed:43,damage:10,xp:6},ori_flood_warrior:{hp:72,r:15,speed:47,damage:11,xp:7},ori_drain_skimmer:{hp:27,r:9,speed:72,damage:7,xp:4},ori_thermal_scout:{hp:26,r:9,speed:68,damage:5,xp:4},ori_freight_runner:{hp:35,r:10,speed:91,damage:9,xp:5},ori_duct_stalker:{hp:34,r:9,speed:65,damage:7,xp:5},ori_conduit_lurker:{hp:31,r:9,speed:48,damage:8,xp:5},ori_tunnel_burster:{hp:17,r:7,speed:75,damage:5,xp:3},ori_scaffold_crawler:{hp:37,r:10,speed:62,damage:9,xp:5},ori_rail_climber:{hp:37,r:10,speed:61,damage:9,xp:5},ori_vacuum_stowaway:{hp:44,r:10,speed:52,damage:10,xp:6},elite:{hp:220,r:17,speed:55,damage:16,xp:15}};
@@ -417,7 +427,8 @@ export function step(s,input={}){
   if(s.navOrigin!==cell(p.x,p.y)||s.tick%60===1)rebuildNav(s);
   if(input.door)interactDoor(s);
   const seconds=s.tick/TICK;
-  if(s.tick>=s.nextSpawn){
+  const eggDrill = s.missionId === "mission_egg_drill";
+  if(!eggDrill && s.tick>=s.nextSpawn){
     const alarm=s.tick<s.alarmUntil;
     const roll=random(s);
     const biomeRoll=seconds>95?random(s):1;
@@ -450,8 +461,8 @@ export function step(s,input={}){
     const interval=Math.max(22,100-Math.floor(seconds/4));
     s.nextSpawn=s.tick+(alarm?Math.max(14,Math.floor(interval*.65)):interval);
   }
-  if(seconds>=300&&!s.bossSpawned&&spawn(s,"elite",{finalElite:true})){s.bossSpawned=true;event(s,"ALERTE : élite final détecté.");}
-  else if(seconds<300){const due=ELITE_TIMES.find(t=>seconds>=t&&!s.eliteMilestones.includes(t));if(due!==undefined&&spawn(s,"elite",{finalElite:false,hp:100+due/3})){s.eliteMilestones.push(due);event(s,"ALERTE : élite intermédiaire détecté.");}}
+  if(!eggDrill && seconds>=300&&!s.bossSpawned&&spawn(s,"elite",{finalElite:true})){s.bossSpawned=true;event(s,"ALERTE : élite final détecté.");}
+  else if(!eggDrill && seconds<300){const due=ELITE_TIMES.find(t=>seconds>=t&&!s.eliteMilestones.includes(t));if(due!==undefined&&spawn(s,"elite",{finalElite:false,hp:100+due/3})){s.eliteMilestones.push(due);event(s,"ALERTE : élite intermédiaire détecté.");}}
   // Armored adults turn deliberately rather than instantly tracking every bullet.
   for(const e of s.enemies)if(e.type==="ori_slag_bulwark"&&!e.debrisWindup&&s.tick%15===0)
     e.facingAngle=Math.atan2(p.y-e.y,p.x-e.x);
@@ -472,7 +483,7 @@ export function step(s,input={}){
   for(const e of [...s.enemies]){
     if(e.dead)continue;
     const d=dist(e,p);
-    if(e.type==="egg"){if(d<100&&clearLine(s.grid,e,p)){e.hatch++;if(e.hatch>=75){const h=addEnemy(s,"hugger",e.x,e.y);if(h){e.dead=true;event(s,"Œuf ouvert.");}}}continue;}
+    if(e.type==="egg"){if(d<100&&clearLine(s.grid,e,p)){e.hatch++;if(e.hatch>=EGG_HATCH_TICKS){const h=addEnemy(s,"hugger",e.x,e.y);if(h){e.dead=true;event(s,"Œuf ouvert.");}}}continue;}
     if((e.stunUntil??0)>s.tick)continue;
     if(e.type==="ori_pressure_hunter"){
       // A fixed-vector charge ONLY begins during a real salvage alarm.
@@ -829,7 +840,7 @@ export function step(s,input={}){
   if(s.acid.some(a=>dist(a,p)<a.r+p.r&&clearLine(s.grid,a,p))&&s.tick%20===0)damage(s,Math.max(1,3-Math.floor(passiveRank(s,"passive_filter")/2)));
   s.drops=s.drops.filter(o=>{const d=dist(o,p);if(d<48&&clearLine(s.grid,o,p)){p.xp+=o.xp;return false;}return true;});
   if(s.state==="dead")return;
-  if(input.interact){if(!s.terminal.activated&&dist(p,s.terminal)<48&&clearLine(s.grid,p,s.terminal)){s.terminal.activated=true;event(s,"Relais activé.");}else if(!interactCache(s))evolve(s);}
+  if(input.interact && !eggDrill){if(!s.terminal.activated&&dist(p,s.terminal)<48&&clearLine(s.grid,p,s.terminal)){s.terminal.activated=true;event(s,"Relais activé.");}else if(!interactCache(s))evolve(s);}
   if(canExtract(s)&&dist(p,s.exit)<40&&input.interact){s.state="won";event(s,"Extraction réussie.");return;}
   if(p.xp>=needed(p)){p.xp-=needed(p);p.level++;
     s.offers=upgradeOffers(s);

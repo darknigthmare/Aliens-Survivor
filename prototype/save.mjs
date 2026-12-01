@@ -51,6 +51,8 @@ export function restoreRun(raw){
   }
   require(Object.hasOwn(WEAPON_DEFS,d.weaponId)&&integer(d.specialization)&&d.specialization<=5,"arme");
   require(typeof d.missionId==="string"&&Object.hasOwn(MISSION_DEFS,d.missionId),"contrat");
+  const fixedStarter = MISSION_DEFS[d.missionId].starter;
+  require(!fixedStarter || d.weaponId === fixedStarter, "arme du contrat");
   const base=create(1,d.weaponId,d.missionId),expected=Object.keys(plain(base));
   require(expected.every(k=>Object.hasOwn(d,k))&&Object.keys(d).length===expected.length,"champs");
   for(const k of ["seed","rng","tick","nextId","nextSpawn","kills","shot","deployReady","radarUntil","radarRange","alarmUntil"])require(integer(d[k]),k);

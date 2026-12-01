@@ -463,3 +463,82 @@ test("v88 coverage register contains twenty separately prototyped original roles
   }
   assert.equal(serializeRun(restoreRun(serializeRun(s))),serializeRun(s));
 });
+
+import {eggPose} from "./ovomorph.mjs";
+import {sampleGamepad} from "./gamepad.mjs";
+
+test("egg drill renders the correct pose on each side of the hatch threshold, including after reload", () => {
+  const s = create(291, "weapon_m41a", "mission_egg_drill");
+  assert.equal(s.weaponId, "weapon_motion_tracker");
+  const egg = s.enemies[0];
+  assert.equal(egg.type, "egg");
+  for (let tick = 0; tick < 360; tick++) step(s);
+  assert.equal(egg.hatch, 0);
+  assert.deepEqual(s.enemies, [egg]);
+  assert(!canExtract(s));
+  s.p.x = egg.x - 80;
+  for (let tick = 0; tick < 24; tick++) step(s);
+  assert.equal(eggPose(egg.hatch), "closed");
+  step(s);
+  assert.equal(eggPose(egg.hatch), "opening");
+  for (let tick = 0; tick < 20; tick++) step(s);
+  assert.equal(eggPose(egg.hatch), "open");
+  const resumed = restoreRun(serializeRun(s));
+  resumed.p.x -= 100;
+  for (let tick = 0; tick < 30; tick++) step(resumed);
+  assert.equal(resumed.enemies[0].hatch, 45);
+  resumed.p.x += 100;
+  for (let tick = 0; tick < 29; tick++) step(resumed);
+  assert.equal(resumed.enemies[0].type, "egg");
+  step(resumed);
+  assert.deepEqual(resumed.enemies.map(e => e.type), ["hugger"]);
+  assert(canExtract(resumed));
+  step(resumed, {interact: true});
+  assert.equal(resumed.state, "run");
+  for (let tick = 0; tick < 55; tick++) step(resumed, {x: -1});
+  step(resumed, {interact: true});
+  assert.equal(resumed.state, "won");
+  assert.equal(restoreRun(serializeRun(resumed)).state, "won");
+});
+
+test("a destroyed egg also unlocks the drill and a delayed drill never spawns a second wave", () => {
+  const s = create(9, "weapon_motion_tracker", "mission_egg_drill");
+  s.tick = 359 * TICK;
+  assert(deploy(s));
+  for (let tick = 0; tick < 180; tick++) step(s);
+  assert.equal(s.enemies.length, 0);
+  assert.equal(s.kills, 1);
+  assert(canExtract(s));
+  assert.equal(s.bossSpawned, false);
+  const corrupted = JSON.parse(serializeRun(s));
+  corrupted.run.weaponId = "weapon_m41a";
+  assert.throws(() => restoreRun(JSON.stringify(corrupted)), /arme du contrat/);
+});
+
+test("gamepad edges fire once and held buttons are ignored on connection or device switch", () => {
+  const pad = {index: 0, axes: [0, 0], buttons: Array.from({length: 16}, () => ({pressed: false}))};
+  pad.buttons[0].pressed = true;
+  const initial = sampleGamepad(pad);
+  assert(!initial.edges.has("confirm"));
+  pad.buttons[0].pressed = false;
+  const released = sampleGamepad(pad, initial);
+  pad.buttons[0].pressed = true;
+  const tap = sampleGamepad(pad, released);
+  assert(tap.edges.has("confirm"));
+  assert(!sampleGamepad(pad, tap).edges.has("confirm"));
+  assert(!sampleGamepad({...pad,index: 1}, released).edges.has("confirm"));
+  assert.equal(sampleGamepad(null, tap).x, 0);
+});
+
+test("gamepad movement filters stick drift, preserves analog speed, and supports the D-pad", () => {
+  const pad = {index: 0, axes: [0.12, -0.12], buttons: Array.from({length: 16}, () => ({pressed: false}))};
+  assert.equal(sampleGamepad(pad).x, 0);
+  pad.axes[0] = .6; pad.axes[1] = 0;
+  assert(Math.abs(sampleGamepad(pad).x - .5) < 1e-6);
+  pad.axes = [1, 1];
+  const diagonal = sampleGamepad(pad);
+  assert(Math.abs(Math.hypot(diagonal.x, diagonal.y) - 1) < 1e-6);
+  pad.buttons[14].pressed = true;
+  assert.equal(sampleGamepad(pad, diagonal).x, -1);
+  assert(sampleGamepad(pad, diagonal).edges.has("left"));
+});
