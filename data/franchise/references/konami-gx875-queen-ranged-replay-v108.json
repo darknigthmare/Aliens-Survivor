@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "id": "gx875-queen-ranged-attack-replay-v108",
+  "version": "v1.08-arcade",
+  "asOf": "2026-12-01",
+  "authority": "darknigthmare/alien_base",
+  "consumer": "darknigthmare/Aliens-Survivor",
+  "work": "Aliens (Konami GX875, arcade, 1990)",
+  "parentRecord": "konami-90-v104-09",
+  "component": "Final Queen ranged attack",
+  "sources": [
+    {
+      "id": "apc",
+      "kind": "partie enregistrée",
+      "publisher": "Longplays.net",
+      "url": "https://archive.org/details/Arcade_Longplay-140-Aliens",
+      "metadata": "https://archive.org/metadata/Arcade_Longplay-140-Aliens",
+      "file": "Arcade-Longplay-140-Aliens_512kb.mp4",
+      "encodedSize": [
+        320,
+        240
+      ],
+      "durationSeconds": 1785.48,
+      "verifiedFileSha1": "06d3f24337d77913a7bfe8d7c7b04da1018a8e75",
+      "edition": "Parcours avec séquence APC. La notice du déposant laisse la révision régionale indéterminée."
+    },
+    {
+      "id": "kin",
+      "kind": "partie enregistrée et notice du diffuseur",
+      "publisher": "Replay Burners",
+      "player": "KIN",
+      "url": "https://www.youtube.com/watch?v=boCcFv_giIU",
+      "metadata": "https://replayburners.blog.jp/archives/26687402.html",
+      "edition": "Japan set 1, MAME32Plus! 0.100, score publié 963 000.",
+      "sampling": "Aperçus YouTube espacés de dix secondes. Chaque case 320 × 180 comprend le cadre éditorial autour du jeu. Les temps sont relatifs à la vidéo chapitrée de 2024."
+    },
+    {
+      "id": "v104-guide",
+      "kind": "guide du joueur",
+      "publisher": "GradyHoover",
+      "url": "https://gamefaqs.gamespot.com/arcade/583941-aliens/faqs/10271",
+      "locator": "VI.C.4, référence déjà indexée en v1.04.",
+      "use": "Origine de l’hypothèse de deux attaques régionales. Le nom d’un effet dans le guide conserve cette attribution."
+    }
+  ],
+  "observations": [
+    {
+      "id": "apc-volley-one",
+      "sourceId": "apc",
+      "url": "https://archive.org/details/Arcade_Longplay-140-Aliens?t=1626",
+      "timeRangeSeconds": [
+        1626.38,
+        1627.7
+      ],
+      "sampleSeconds": [
+        1626.38,
+        1626.4,
+        1626.42,
+        1626.44,
+        1626.46,
+        1626.48,
+        1626.5,
+        1626.52,
+        1626.54,
+        1626.6,
+        1626.7,
+        1626.8,
+        1626.9,
+        1627.0,
+        1627.1,
+        1627.2,
+        1627.3,
+        1627.4,
+        1627.5,
+        1627.6,
+        1627.7
+      ],
+      "description": "Le joueur tire de gauche à droite. À 27:06,48, un motif orangé apparaît devant la tête de la Reine, au-dessus des tirs horizontaux. À 27:06,9, plusieurs motifs arrondis occupent une diagonale entre la tête et le bas gauche de l’écran. Les traits du joueur continuent vers la droite. Le bord gauche et le bas du cadre interrompent la séquence."
+    },
+    {
+      "id": "apc-volley-two",
+      "sourceId": "apc",
+      "url": "https://archive.org/details/Arcade_Longplay-140-Aliens?t=1665",
+      "timeRangeSeconds": [
+        1665.84,
+        1667.2
+      ],
+      "sampleSeconds": [
+        1665.84,
+        1665.86,
+        1665.88,
+        1665.9,
+        1665.92,
+        1665.94,
+        1665.96,
+        1665.98,
+        1666.0,
+        1666.1,
+        1666.2,
+        1666.3,
+        1666.4,
+        1666.5,
+        1666.6,
+        1666.7,
+        1666.8,
+        1666.9,
+        1667.0,
+        1667.1,
+        1667.2
+      ],
+      "description": "À 27:45,94, un premier motif chaud se détache près de la gueule. En comparant les images suivantes, sa position descend et se décale vers la gauche. Il est suivi par d’autres motifs identifiables au-dessus de leurs ombres. Les traits horizontaux parcourent le même espace dans l’autre sens. L’observation se répète dans la même partie."
+    },
+    {
+      "id": "apc-final-grapple",
+      "sourceId": "apc",
+      "url": "https://archive.org/details/Arcade_Longplay-140-Aliens?t=1702",
+      "timeRangeSeconds": [
+        1701,
+        1716
+      ],
+      "sampleSeconds": [
+        1701,
+        1702,
+        1703,
+        1706,
+        1708,
+        1710,
+        1711,
+        1712,
+        1714,
+        1715,
+        1716
+      ],
+      "description": "Vers 28:22, le Power Loader serre la Reine au bord du sas. À 28:31, les pinces s’ouvrent et la Reine n’est plus devant l’engin. Après le noir, à 28:35, on la retrouve au-delà de l’ouverture dans l’espace. Ces images situent les deux émissions relevées dans le duel final."
+    },
+    {
+      "id": "japan-sampled-separate",
+      "sourceId": "kin",
+      "url": "https://www.youtube.com/watch?v=boCcFv_giIU&t=1320s",
+      "timeRangeSeconds": [
+        1320,
+        1410
+      ],
+      "sampleSeconds": [
+        1320,
+        1330,
+        1350,
+        1390,
+        1400,
+        1410
+      ],
+      "description": "Sur la première boucle, la silhouette cyan de la Reine se distingue à 22:00. À 22:10, un disque jaune se superpose au tronc. À 22:30, son corps est violet. Les pinces touchent son corps à 23:20 et le vaisseau est visible de l’extérieur à 23:30. L’espacement des vues ne permet de suivre ni le disque ni une deuxième silhouette qui se détacherait de la Reine."
+    }
+  ],
+  "interpretation": "Dans la partie avec APC, une salve de motifs orangés apparaît près de la gueule puis progresse en diagonale. Le guide propose une lecture de cette attaque. L’image seule laisse sa composition ouverte. Les variations de couleur du corps apparaissent aussi en présence des tirs du joueur et ne suffisent pas à identifier une annonce d’attaque.",
+  "stillOpen": [
+    "Numéro de set du fichier de Longplays.net.",
+    "Sur une séquence continue identifiable du set japonais, suivre une éventuelle silhouette de la Reine depuis son apparition jusqu’à sa séparation du corps.",
+    "Composition de l’effet, cadence native des dessins et interaction précise à l’impact."
+  ],
+  "method": "Lecture d’images décodées du MP4 aux temps indiqués avec recherche FFmpeg. Les repères à deux décimales sont des temps de consultation du fichier compressé. Contrôle du SHA-1 annoncé par le déposant. Le Japon est traité à la résolution temporelle disponible dans les aperçus.",
+  "review": {
+    "newCanonicalCastes": 0,
+    "approvedGameViews": [],
+    "gameplayAdded": false,
+    "thirdPartyMediaIncluded": false
+  }
+}

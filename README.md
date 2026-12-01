@@ -6,6 +6,8 @@ Fan-project non officiel : un **survivor-like de survie horrifique dans l'univer
 
 > Le [prototype jouable](prototype/README.md) propose Extraction, Archives, l’exercice d’éclosion et la défense du hangar. Ce dernier contrat permet de déployer la sentinelle d’*Aliens*, de suivre sa rotation entre deux assauts et d’évacuer à l’ouest. Le jeu utilise treize sprites de travail, dont les poses de réception et de redressement du Facehugger. La [bible v1.08](docs/bible/140_SENTINELLE_ET_REPRISE_FACEHUGGER_V108.md) documente les références et les angles qui restent à valider.
 
+Le chapitre 141 repère deux salves de la Reine dans l’arcade de Konami et précise ce qui reste à vérifier dans l’édition japonaise. [Revoir les séquences](docs/bible/141_REINE_KONAMI_ATTAQUE_DISTANCE.md)
+
 ## Parcours de lecture
 
 1. [Vision, périmètre et règles](docs/bible/00_VISION.md)
