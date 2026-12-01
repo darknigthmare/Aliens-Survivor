@@ -6,6 +6,9 @@ import { drawRadar, loadTrackerViewer } from "./radar.mjs";
 import { drawSentry, loadSentrySprites } from "./sentry.mjs";
 import {loadContainmentSprites, drawContainmentSite, drawChestburster, containmentMessage} from "./containment.mjs";
 import {drawWarrior,loadWarriorSprites,warriorDrillMessage} from "./warrior.mjs";
+import {drawMarine, loadMarineSprites} from "./marine.mjs";
+
+const marineSprites = loadMarineSprites();
 const warriorSprites = loadWarriorSprites();
 const containmentSprites = loadContainmentSprites();
 const sentrySprites = loadSentrySprites();
@@ -132,12 +135,19 @@ function renderSentryMonitor(run) {
   }
 }
 
+const briefings = document.querySelectorAll("[data-briefing]");
+let displayedMission = "";
 function render(){
+  if (displayedMission !== s.missionId) {
+    displayedMission = s.missionId;
+    for (const briefing of briefings) briefing.hidden = briefing.dataset.briefing !== displayedMission;
+  }
   const eggDrill = s.missionId === "mission_egg_drill";
   const sentryDrill = s.missionId === "mission_sentry_drill";
   const containment = s.missionId === "mission_containment";
   const warriorDrill = s.missionId === "mission_warrior_drill";
-  const drill = sentryDrill || eggDrill || containment || warriorDrill;
+  const patrol = s.missionId === "mission_hangar_patrol";
+  const drill = sentryDrill || eggDrill || containment || warriorDrill || patrol;
   const p=s.p,W=canvas.width,H=canvas.height,ox=Math.max(0,Math.min(COLS*TILE-W,p.x-W/2)),oy=Math.max(0,Math.min(ROWS*TILE-H,p.y-H/2));
   ctx.fillStyle="#0b1013";ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(-ox,-oy);
   for(let y=Math.floor(oy/TILE);y<Math.min(ROWS,Math.ceil((oy+H)/TILE));y++)for(let x=Math.floor(ox/TILE);x<Math.min(COLS,Math.ceil((ox+W)/TILE));x++){const f=s.grid[y*COLS+x];ctx.fillStyle=f?"#344145":"#151e23";ctx.fillRect(x*TILE,y*TILE,TILE,TILE);ctx.strokeStyle=f?"#3e4d50":"#1a242a";ctx.strokeRect(x*TILE,y*TILE,TILE,TILE);}
@@ -154,7 +164,12 @@ function render(){
   ctx.font="13px monospace";ctx.fillStyle="#93aaa6";ROOMS.forEach(([x,y],i)=>ctx.fillText(["HANGAR","OPERATIONS","INFIRMERIE","ATELIER","EXTRACTION","LOCAL TECHNIQUE"][i],x*TILE+10,y*TILE+20));
   if (containment) drawContainmentSite(ctx,s,containmentSprites);
   circle(s.exit.x,s.exit.y,32,canExtract(s)?"#296d52":"#474f4c","#9ac1ae");
-  if(!drill)circle(s.terminal.x,s.terminal.y,15,s.terminal.activated?"#3b8063":"#b78436","#d9e8dc");for(const c of s.chests){ctx.fillStyle="#d5ac4d";ctx.fillRect(c.x-8,c.y-6,16,12);}
+  if (!drill || patrol) circle(s.terminal.x,s.terminal.y,15,s.terminal.activated?"#3b8063":"#b78436","#d9e8dc");
+  if (patrol) {
+    ctx.fillStyle = "#e1d4a0";
+    ctx.fillText("BALISE",s.terminal.x-23,s.terminal.y-23);
+  }
+  for(const c of s.chests){ctx.fillStyle="#d5ac4d";ctx.fillRect(c.x-8,c.y-6,16,12);}
   for(const c of s.cacheTerminals)if(!drill && !c.claimed){ctx.fillStyle="#88a5d1";ctx.fillRect(c.x-9,c.y-9,18,18);ctx.strokeStyle="#d9e6ff";ctx.strokeRect(c.x-9,c.y-9,18,18);}
   for (const sentry of s.sentries) drawSentry(ctx, sentry, sentrySprites, s.tick);
   for(const a of s.acid)circle(a.x,a.y,a.r,"#6b8c306b","#afc958");
@@ -194,7 +209,8 @@ function render(){
     ])if(e.type===kind&&windup>0)circle(e.x,e.y,e.r+7,null,color);
     if(e.type==="elite"){ctx.fillStyle="#c57c78";ctx.fillRect(e.x-20,e.y-25,40*e.hp/(e.finalElite===false?185:220),3);}
     ctx.globalAlpha=beforeAlpha;}
-  circle(p.x,p.y,p.r,p.invuln&&s.tick%6<3?"#b5cec5":"#74adbc","#d9eff1");ctx.strokeStyle="#f3d5a0";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+Math.cos(p.angle)*20,p.y+Math.sin(p.angle)*20);ctx.stroke();ctx.lineWidth=1;ctx.restore();
+  drawMarine(ctx,s,marineSprites);
+  ctx.restore();
   drawRadar(ctx, s, trackerViewer);
   renderSentryMonitor(s);
   const secs=Math.floor(s.tick/TICK),t=String(Math.floor(secs/60)).padStart(2,"0")+":"+String(secs%60).padStart(2,"0");
@@ -206,6 +222,9 @@ function render(){
   document.querySelector("#pause").textContent=s.paused?"Reprendre (P)":"Pause (P)";
   const charging = eggDrill && s.enemies.some(e => e.type === "hugger" && e.motion.phase === "coil");
   let drillInstruction = "";
+  if (patrol) drillInstruction = s.terminal.activated
+    ? "Contacts dans le hangar · Guerriers restants " + s.enemies.length + "/2"
+    : "Rejoignez la balise ambre à l’est du hangar et activez-la avec Interagir (E).";
   if (warriorDrill && s.state === "run" && !s.paused) drillInstruction = warriorDrillMessage(s);
   if (sentryDrill && !canExtract(s)) {
     if (!s.deployReady) drillInstruction = "Posez la sentinelle (F ou bouton Sentinelle) pour commencer.";

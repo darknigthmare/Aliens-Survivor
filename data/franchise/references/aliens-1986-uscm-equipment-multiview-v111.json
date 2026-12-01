@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "version": "v1.11",
+  "asOf": "2026-12-01",
+  "id": "f86-uscm-equipment-multiview-v111",
+  "work": "Aliens (James Cameron, 1986)",
+  "continuity": "F86",
+  "authority": "darknigthmare/alien_base",
+  "consumer": "darknigthmare/Aliens-Survivor",
+  "canonicalPath": "data/research/aliens-survivor/2026-12-01/aliens-1986-uscm-equipment-multiview-v111.json",
+  "entityId": "colonial_marine_original",
+  "characterContinuity": "ORI",
+  "centralCharacterId": null,
+  "weaponEntityId": "weapon_m41a",
+  "centralWeaponId": "item.m41a-pulse-rifle",
+  "historicalArtTask": "art_colonial_marine_original",
+  "parentRecord": "v66-f86-013",
+  "priorGap": "Le registre v66 demandait notamment des vues du dessus et du dessous du M41A. Ce dossier les rattache au moulage léger de Vasquez, avec les pièces de costume qui servent de modèle au Marine original.",
+  "sources": {
+    "crowe": {
+      "publisher": "Propstore",
+      "title": "Armure de Crowe et treillis de tournage, lot 21 (2025)",
+      "url": "https://propstore.com/product/aliens-1986/21-private-crowes-tip-tipping-uscm-armor-with-screen-matched-shirt-and-corporal-dietrichs-cynthia-scott-dale-screen-matched-pants/",
+      "scope": "Cuirasse de Crowe, chemise de Tip Tipping et pantalon de Dietrich. Le casque générique a perdu la lentille de sa caméra et son oculaire."
+    },
+    "frost": {
+      "publisher": "Propstore",
+      "title": "Casque de Frost, lot 13 (2022)",
+      "url": "https://propstore.com/product/aliens-1986/lot-13-pvt-frosts-ricco-ross-screen-matched-light-up-helmet/",
+      "scope": "Casque attribué par comparaison avec le film. Les plats de nuque et les éléments latéraux sont conservés."
+    },
+    "apone": {
+      "publisher": "Propstore",
+      "title": "Cuirasse d’Apone et éléments de plusieurs costumes, lot 25 (2020)",
+      "url": "https://propstore.com/product/aliens-1986/sergeant-apones-al-matthews-screen-matched-u-s-colonial-marines-armor-costume/",
+      "scope": "La cuirasse d’Apone a été identifiée dans la préparation à l’embarquement. Les grèves sont celles de Bill Paxton. Les genouillères et les bottes de ce mannequin sont des répliques."
+    },
+    "rifle": {
+      "publisher": "Propstore",
+      "title": "M-41A léger de Vasquez, lot 7 (2021)",
+      "url": "https://propstore.com/product/aliens-1986/vasquezs-jeanette-goldstein-screen-matched-lightweight-m-41a-pulse-rifle/",
+      "scope": "Moulage léger identifié au passage où Vasquez soude la porte. Il manque une pièce de crosse. Sur cet exemplaire, les deux extrémités avant sont alignées."
+    },
+    "royal": {
+      "publisher": "Royal Armouries, Jonathan Ferguson",
+      "title": "M-41A ‘Aliens’ Pulse Rifle",
+      "url": "https://royalarmouries.org/objects-and-stories/stories/m-41a-aliens-pulse-rifle",
+      "scope": "Dans « A Lucky Find », le conservateur retrace les repeints de son exemplaire, dont la couche noire pour Alien³ puis le vert de présentation. Il décrit la teinte originale probable comme plus brune."
+    }
+  },
+  "images": [
+    {
+      "id": "crowe-02",
+      "sourceId": "crowe",
+      "position": 2,
+      "url": "https://images.propstore.com/1d3baf8d2a9107bcb34b5d389230291a-1.jpeg",
+      "view": "Cuirasse et casque, face."
+    },
+    {
+      "id": "crowe-04",
+      "sourceId": "crowe",
+      "position": 4,
+      "url": "https://images.propstore.com/dc0318a37d42d9dfa38e01049beb85e4-1.jpeg",
+      "view": "Profil des épaulières superposées et des deux attaches latérales."
+    },
+    {
+      "id": "crowe-05",
+      "sourceId": "crowe",
+      "position": 5,
+      "url": "https://images.propstore.com/9d371bce5746667b97f76ca53275721f-1.jpeg",
+      "view": "Casque et cuirasse, dos. La peinture de crâne appartient à Crowe."
+    },
+    {
+      "id": "crowe-18",
+      "sourceId": "crowe",
+      "position": 18,
+      "url": "https://images.propstore.com/8277de5b56bd9785d88d0d22ab2db156-1.jpeg",
+      "view": "Chemise et pantalon seuls, face."
+    },
+    {
+      "id": "crowe-19",
+      "sourceId": "crowe",
+      "position": 19,
+      "url": "https://images.propstore.com/624ff436ec20f030be8d96c6f05cd42c-1.jpeg",
+      "view": "Même présentation, dos."
+    },
+    {
+      "id": "frost-01",
+      "sourceId": "frost",
+      "position": 1,
+      "url": "https://images.propstore.com/4ec27f6f38c8f5f731f09ce4dc9481cd-1.jpg",
+      "view": "Casque de face. Caméra à gauche pour le spectateur."
+    },
+    {
+      "id": "frost-03",
+      "sourceId": "frost",
+      "position": 3,
+      "url": "https://images.propstore.com/b5a875341410f20df02e531cbcbb47e0-1.jpg",
+      "view": "Trois quarts, boîtier et lentille de la caméra."
+    },
+    {
+      "id": "frost-06",
+      "sourceId": "frost",
+      "position": 6,
+      "url": "https://images.propstore.com/2cb6e645298be48047bbbc6a48556f09-1.jpg",
+      "view": "Arrière, marquage de Frost et plaques de nuque."
+    },
+    {
+      "id": "frost-07",
+      "sourceId": "frost",
+      "position": 7,
+      "url": "https://images.propstore.com/8c10231b57e5b496c8b9ec275967223f-1.jpg",
+      "view": "Profil de l’écouteur, côté opposé à la caméra."
+    },
+    {
+      "id": "frost-08",
+      "sourceId": "frost",
+      "position": 8,
+      "url": "https://images.propstore.com/3179f52a6c6380947509e04cbe51eaab-1.jpg",
+      "view": "Profil du boîtier de caméra."
+    },
+    {
+      "id": "frost-14",
+      "sourceId": "frost",
+      "position": 14,
+      "url": "https://images.propstore.com/430b8c2c43d63f71611349b6a2d86c40-1.jpg",
+      "view": "Portrait costumé, cadrage à la taille. Le casque et les épaulières encadrent le visage."
+    },
+    {
+      "id": "apone-01",
+      "sourceId": "apone",
+      "position": 1,
+      "url": "https://images.propstore.com/019afa2727a737d570705d570d2830dd-1.jpg",
+      "view": "Mannequin en pied, de face. Échelle relative des plaques et des grèves."
+    },
+    {
+      "id": "apone-08",
+      "sourceId": "apone",
+      "position": 8,
+      "url": "https://images.propstore.com/c4954cefcc5fc30e440544b6dc01eb4d-1.jpg",
+      "view": "Cuirasse montée sur la veste, vue du dos."
+    },
+    {
+      "id": "apone-14",
+      "sourceId": "apone",
+      "position": 14,
+      "url": "https://images.propstore.com/77672745ee6e41295b0ca10b9e9aca25-1.jpg",
+      "view": "Image du film reproduite dans la galerie. Profil du casque et du buste porté en lumière froide."
+    },
+    {
+      "id": "rifle-01",
+      "sourceId": "rifle",
+      "position": 1,
+      "url": "https://images.propstore.com/07b33208514a8896d4129d9ef4c91620-1.jpg",
+      "view": "Profil, avant de l’accessoire à droite."
+    },
+    {
+      "id": "rifle-04",
+      "sourceId": "rifle",
+      "position": 4,
+      "url": "https://images.propstore.com/b3c790f3eb7c1d927c02b5c701564c88-1.jpg",
+      "view": "Profil opposé, avant à gauche."
+    },
+    {
+      "id": "rifle-07",
+      "sourceId": "rifle",
+      "position": 7,
+      "url": "https://images.propstore.com/0f49a9ffbc019f08a8a11b456c6a48ce-1.jpg",
+      "view": "Plongée sur la longue ouverture du carénage supérieur."
+    },
+    {
+      "id": "rifle-08",
+      "sourceId": "rifle",
+      "position": 8,
+      "url": "https://images.propstore.com/b7a0316945fdc45e5c0f5a885a10fbf2-1.jpg",
+      "view": "Dessous, poignée sombre et talon du chargeur en saillie."
+    },
+    {
+      "id": "rifle-10",
+      "sourceId": "rifle",
+      "position": 10,
+      "url": "https://images.propstore.com/77c6eef2646a6cbd36caea233ad5862e-1.jpg",
+      "view": "Trois quarts avant, reliefs de la partie sombre sous le canon."
+    }
+  ],
+  "observations": [
+    {
+      "id": "f86-uscm-plates",
+      "sourceIds": [
+        "crowe",
+        "apone"
+      ],
+      "imageIds": [
+        "crowe-02",
+        "crowe-04",
+        "crowe-05",
+        "apone-08"
+      ],
+      "observation": "Les épaulières couvrent le haut du bras en plusieurs épaisseurs. Deux courtes attaches relient les pans de la cuirasse sur le flanc de Crowe. La plaque arrière reste visible sous les épaules."
+    },
+    {
+      "id": "f86-uscm-cloth",
+      "sourceIds": [
+        "crowe",
+        "apone"
+      ],
+      "imageIds": [
+        "crowe-18",
+        "crowe-19",
+        "apone-01"
+      ],
+      "observation": "Le treillis présente des plages étroites et claires sous les plaques peintes plus sombres. Les grèves habillent l’avant de la jambe. La veste du mannequin en pied a appartenu à Frost."
+    },
+    {
+      "id": "f86-uscm-helmet",
+      "sourceIds": [
+        "frost",
+        "crowe"
+      ],
+      "imageIds": [
+        "frost-01",
+        "frost-03",
+        "frost-06",
+        "frost-07",
+        "frost-08",
+        "frost-14"
+      ],
+      "observation": "Le casque de Frost a un boîtier optique sur sa droite et un écouteur sur sa gauche. Les plaques descendent sur sa nuque. Ces asymétries doivent être relues dans chaque direction du personnage."
+    },
+    {
+      "id": "f86-uscm-carry",
+      "sourceIds": [
+        "frost",
+        "apone"
+      ],
+      "imageIds": [
+        "frost-14",
+        "apone-14"
+      ],
+      "observation": "Les photographies du costume porté situent le rebord du casque au-dessus des yeux et les plaques d’épaule sous les oreilles. Elles permettent de comparer la séparation visuelle entre tête et torse."
+    },
+    {
+      "id": "f86-uscm-rifle",
+      "sourceIds": [
+        "rifle"
+      ],
+      "imageIds": [
+        "rifle-01",
+        "rifle-04",
+        "rifle-07",
+        "rifle-08",
+        "rifle-10"
+      ],
+      "observation": "Le carénage forme un pont allongé au-dessus du corps. Le chargeur dépasse sous le milieu et l’avant sombre, strié, est plus épais que la crosse. Les vues de dessus et de dessous donnent deux silhouettes différentes."
+    },
+    {
+      "id": "f86-uscm-finish",
+      "sourceIds": [
+        "rifle",
+        "royal"
+      ],
+      "imageIds": [
+        "rifle-01",
+        "rifle-04"
+      ],
+      "observation": "Le moulage de tournage de Vasquez montre un carénage brun olive sous l’éclairage de la galerie. Les repeints successifs décrits pour l’exemplaire du musée limitent sa valeur comme référence chromatique de 1986."
+    }
+  ],
+  "adaptation": {
+    "character": "Fusilier anonyme créé pour Survivor. Les noms, visages et graffitis personnels des personnages de cinéma restent attachés à leurs propriétaires dans les références.",
+    "open": [
+      "Vue orthographique du Marine équipé en pied dans les mêmes huit directions.",
+      "Cycle de déplacement continu avec le M41A en main, à l’angle du prototype.",
+      "Comparaison des proportions et de l’orientation de la caméra du casque sur tous les exports à la taille de jeu."
+    ],
+    "approved1to1Views": [],
+    "referenceImagesBundled": false
+  }
+}

@@ -1,7 +1,13 @@
 # Prototype technique P0 — original outpost
 Lancer depuis la racine du dépôt avec `python3 -m http.server 8000`, puis ouvrir http://localhost:8000/prototype/. Sans dépendance ni réseau externe. Tests : `node --test prototype/*.test.mjs`.
 
-Pour construire une copie autonome à ouvrir directement dans un navigateur, lancer `python3 scripts/build_standalone.py Aliens-Survivor-v110.html` depuis la racine. Le fichier inclut les neuf modules et les soixante et un PNG du prototype.
+Pour construire une copie autonome à ouvrir directement dans un navigateur, lancer `python3 scripts/build_standalone.py Aliens-Survivor-v111.html` depuis la racine. Le fichier inclut les dix modules et les soixante-cinq PNG du prototype.
+
+## Patrouille du hangar
+
+Choisissez **Patrouille du hangar** et lancez la partie. Suivez le couloir vers la balise marquée en ambre à l’est. Activez-la avec **E** ou **Interagir**. Deux Guerriers arrivent dans le hangar. Le M41A tire automatiquement à portée. Une fois la zone dégagée, revenez au cercle vert à l’ouest et interagissez pour évacuer.
+
+Les deux appuis du Marine alternent selon la distance réellement parcourue. Le personnage se tourne vers la cible au tir. Avec un autre équipement principal, le jeu emploie les deux poses sans fusil. [Sprites et masters](../data/marine-patrol-art.v111.json)
 
 ## Esquiver le Guerrier
 

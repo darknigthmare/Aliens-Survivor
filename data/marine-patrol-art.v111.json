@@ -1,0 +1,94 @@
+{
+  "version": "v1.11",
+  "entity": "colonial_marine_original",
+  "referenceRegistry": "data/franchise/references/aliens-1986-uscm-equipment-multiview-v111.json",
+  "referenceRegistrySha256": "1032f0d08f9033d1cc514daa6d352fb75ef7e86954f14aa37ae455146cb5a9f8",
+  "sourceRecord": "f86-uscm-equipment-multiview-v111",
+  "authoredFacing": "east",
+  "sizePx": [
+    512,
+    512
+  ],
+  "gameplayCellSizePx": 56,
+  "technicalStatus": "integrated_in_prototype",
+  "fidelityReview": "pending_art_approval",
+  "notes": "Marine original de Survivor. Deux appuis par équipement. Le jeu pivote la vue de dessus. La variante neutre sert aux équipements dont la représentation reste à produire.",
+  "sprites": [
+    {
+      "pose": "m41a_patrol_a",
+      "equipment": "weapon_m41a",
+      "facing": "east",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "boundsPx": [
+        124,
+        160,
+        506,
+        360
+      ],
+      "path": "assets/characters/colonial_marine_original/aliens_1986/m41a_patrol_a/east_000.png",
+      "sha256": "ad6895d33c57639467c099c02a6d01b68ebf77f5e70185a9eac1c09662409489",
+      "master": "masters/colonial_marine_original_m41a_patrol_a_east.png",
+      "masterSha256": "f36b261f9e585e2bd0d952f1329a48acb62954b246f2b213ec6f1a62c2ba5b07"
+    },
+    {
+      "pose": "m41a_patrol_b",
+      "equipment": "weapon_m41a",
+      "facing": "east",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "boundsPx": [
+        140,
+        159,
+        506,
+        353
+      ],
+      "path": "assets/characters/colonial_marine_original/aliens_1986/m41a_patrol_b/east_000.png",
+      "sha256": "084a5f14d9a6f223caeca54f7c313f92268a6f4864b68def382d58b6582b6c6b",
+      "master": "masters/colonial_marine_original_m41a_patrol_b_east.png",
+      "masterSha256": "21b5c58c6a750fc666ced8ffd00c0fdaa0610d7305aad2ff2e03a4da9fab143d"
+    },
+    {
+      "pose": "unarmed_patrol_a",
+      "equipment": null,
+      "facing": "east",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "boundsPx": [
+        123,
+        160,
+        411,
+        360
+      ],
+      "path": "assets/characters/colonial_marine_original/aliens_1986/unarmed_patrol_a/east_000.png",
+      "sha256": "2f48c1213dfdbeb0ac1af1c1c35ab1c1c2dd2b07565e6bfe2297641e0702d66d",
+      "master": "masters/colonial_marine_original_unarmed_patrol_a_east.png",
+      "masterSha256": "0461b0545d6b6c0982f2e15efe990829d58b3a4a25d0bc55a674e413e9eabf15"
+    },
+    {
+      "pose": "unarmed_patrol_b",
+      "equipment": null,
+      "facing": "east",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "boundsPx": [
+        118,
+        159,
+        456,
+        359
+      ],
+      "path": "assets/characters/colonial_marine_original/aliens_1986/unarmed_patrol_b/east_000.png",
+      "sha256": "6002937aeb1058bb78d5bd906343eb0854e1c6c76e803d7bebadb8930f0dab58",
+      "master": "masters/colonial_marine_original_unarmed_patrol_b_east.png",
+      "masterSha256": "5c268b90fc369cc5967a5677f82f9b5d5684dd5ddaf5872a699edcaa08c6b6a8"
+    }
+  ]
+}
