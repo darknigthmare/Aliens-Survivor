@@ -1,6 +1,8 @@
 # Prototype technique P0 — original outpost
 Lancer depuis la racine du dépôt avec `python3 -m http.server 8000`, puis ouvrir http://localhost:8000/prototype/. Sans dépendance ni réseau externe. Tests : `node --test prototype/*.test.mjs`.
 
+Le workflow GitHub du dépôt propose aussi le téléchargement **Aliens-Survivor-hors-ligne** dans les artefacts de chaque validation réussie. Décompressez le ZIP puis ouvrez le fichier HTML dans un navigateur. [Versions téléchargeables](https://github.com/darknigthmare/Aliens-Survivor/actions/workflows/validate-bible.yml?query=branch%3Amain)
+
 Pour construire une copie autonome à ouvrir directement dans un navigateur, lancer `python3 scripts/build_standalone.py Aliens-Survivor-v111.html` depuis la racine. Le fichier inclut les dix modules et les soixante-cinq PNG du prototype.
 
 ## Patrouille du hangar
