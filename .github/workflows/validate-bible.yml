@@ -457,6 +457,13 @@ jobs:
             /tmp/alien-retro-v104-review.csv
             data/franchise/references/capcom-cps2-named-sheets-v104.json
             data/franchise/references/konami-gx875-regional-sprite-matrix-v104.json
+      - name: Validate v1.05 Konami P0 candidate game-guide boss aliases and stages
+        run: python3 scripts/validate_konami_p0_v105.py
+      - name: Archive original 1990 Konami boss identity source leads
+        uses: actions/upload-artifact@v4
+        with:
+          name: aliens-konami-boss-p0-alias-v105
+          path: data/franchise/references/konami-p0-boss-alias-crosswalk-v105.json
       - name: Setup Node for isolated simulation spike
         uses: actions/setup-node@v4
         with:
