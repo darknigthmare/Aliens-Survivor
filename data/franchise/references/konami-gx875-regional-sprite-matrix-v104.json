@@ -1,0 +1,421 @@
+{
+  "schemaVersion": 1,
+  "version": "v1.04",
+  "asOf": "2026-12-01",
+  "authority": "darknigthmare/alien_base",
+  "consumer": "darknigthmare/Aliens-Survivor",
+  "originalGame": "Aliens (Konami GX875 arcade, 1990)",
+  "sourceSet": {
+    "faq": {
+      "url": "https://gamefaqs.gamespot.com/arcade/583941-aliens/faqs/10271",
+      "type": "SECONDARY_DETAILED_GAMEPLAY_WALKTHROUGH",
+      "scope": "GameFAQs Cypher guide dated 2000, regional comparison VI.A-C, specific Queen battle descriptions"
+    },
+    "history": {
+      "url": "https://www.arcade-history.com/game/63/aliens-model-gx875",
+      "type": "SECONDARY_ARCADE_HISTORY",
+      "scope": "Regional differences reprint, potentially derivative of older FAQ; not independent first-hand proof"
+    },
+    "edition": {
+      "url": "https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=aliensj2",
+      "type": "MAME_ROM_SET_CATALOG",
+      "scope": "Aliens Japan set 2 board variant registered; exact frame claims remain to capture"
+    },
+    "speedrun": {
+      "url": "https://www.speedrun.com/aliens_konami/forums/z4773",
+      "type": "PLAYER_FORUM_EDITION_NOTES",
+      "scope": "Japanese lack of APC, darker sprites and stage title differences"
+    },
+    "xenopedia": {
+      "url": "https://avp.fandom.com/wiki/Aliens_%281990_arcade_game%29",
+      "type": "COMMUNITY_GAME_GUIDE",
+      "scope": "Game overview, not sprite verification or independent lore"
+    },
+    "other1990": {
+      "url": "https://www.avpgalaxy.net/games/aliens-arcade/",
+      "type": "FAN_GAME_HISTORICAL_OVERVIEW",
+      "scope": "Restates many regional differences; possible overlap with GameFAQs"
+    }
+  },
+  "scope": "Regional US/world vs Japan differences from gameplay guides and set indexes; none of these claims has been independently frame-captured from authenticated ROM build in this audit.",
+  "records": [
+    {
+      "id": "konami-90-v104-01",
+      "name": "APC driving sequences",
+      "mediaRegionPair": [
+        "Aliens 1990 arcade USA/World",
+        "Aliens 1990 arcade Japan"
+      ],
+      "variantAxis": "STAGE_LAYOUT",
+      "usOrWorld": "Two APC driving sequences occur",
+      "japaneseEdition": "Both APC segments removed",
+      "atomicComponentsToVerify": [
+        "apc_vehicle_stage",
+        "perspective_corridor",
+        "spawn_scripts",
+        "vehicle_weapon_fx"
+      ],
+      "guideLocation": "faq VI.A.1",
+      "sourceIds": [
+        "faq",
+        "history",
+        "speedrun"
+      ],
+      "identityBoundary": "Do not create a Japanese APC stage because a US screenshot exists",
+      "visualEditionFramesInspected": false,
+      "exactMameSetConfirmed": false,
+      "rightsCleared": false,
+      "approvedViews": [],
+      "verifiedRetailSpriteFiles": [],
+      "implementedInSurvivor": false,
+      "newOfficialXenoCaste": false
+    },
+    {
+      "id": "konami-90-v104-02",
+      "name": "Newt rescue subplot",
+      "mediaRegionPair": [
+        "Aliens 1990 arcade USA/World",
+        "Aliens 1990 arcade Japan"
+      ],
+      "variantAxis": "STORY_AND_CHARACTER",
+      "usOrWorld": "Newt rescue subplot and stage-one character",
+      "japaneseEdition": "Newt removed from stage 1",
+      "atomicComponentsToVerify": [
+        "newt_character",
+        "rescue_sequence",
+        "script_branch"
+      ],
+      "guideLocation": "faq VI.A.2",
+      "sourceIds": [
+        "faq",
+        "history"
+      ],
+      "identityBoundary": "Do not claim a missing Japanese Newt sprite is an unreleased new person",
+      "visualEditionFramesInspected": false,
+      "exactMameSetConfirmed": false,
+      "rightsCleared": false,
+      "approvedViews": [],
+      "verifiedRetailSpriteFiles": [],
+      "implementedInSurvivor": false,
+      "newOfficialXenoCaste": false
+    },
+    {
+      "id": "konami-90-v104-03",
+      "name": "Shrinky-Dink Alien Quartet",
+      "mediaRegionPair": [
+        "Aliens 1990 arcade USA/World",
+        "Aliens 1990 arcade Japan"
+      ],
+      "variantAxis": "BOSS_COUNT",
+      "usOrWorld": "All four enlarged enemies engaged",
+      "japaneseEdition": "First enlarged escapes leaving three enemies",
+      "atomicComponentsToVerify": [
+        "small_to_large_transform",
+        "boss_body",
+        "fourth_exit_sequence",
+        "hit_fx"
+      ],
+      "guideLocation": "faq VI.A.3",
+      "sourceIds": [
+        "faq",
+        "history"
+      ],
+      "identityBoundary": "Boss count differences are region-specific, not newly evolved castes",
+      "visualEditionFramesInspected": false,
+      "exactMameSetConfirmed": false,
+      "rightsCleared": false,
+      "approvedViews": [],
+      "verifiedRetailSpriteFiles": [],
+      "implementedInSurvivor": false,
+      "newOfficialXenoCaste": false
+    },
+    {
+      "id": "konami-90-v104-04",
+      "name": "Japanese wall-burst adult alien",
+      "mediaRegionPair": [
+        "Aliens 1990 arcade USA/World",
+        "Aliens 1990 arcade Japan"
+      ],
+      "variantAxis": "JP_EXCLUSIVE_ENEMY_PRESENTATION",
+      "usOrWorld": "This single rear wall burst is not reported",
+      "japaneseEdition": "Adult alien emerges from background wall during vent stage 5",
+      "atomicComponentsToVerify": [
+        "wall_emergence_pose",
+        "rear_angle_body",
+        "break_wall_fx",
+        "floor_transition"
+      ],
+      "guideLocation": "faq VI.B.1.a",
+      "sourceIds": [
+        "faq",
+        "history"
+      ],
+      "identityBoundary": "Different pose/view does not automatically imply a new Xenomorph biological caste",
+      "visualEditionFramesInspected": false,
+      "exactMameSetConfirmed": false,
+      "rightsCleared": false,
+      "approvedViews": [],
+      "verifiedRetailSpriteFiles": [],
+      "implementedInSurvivor": false,
+      "newOfficialXenoCaste": false
+    },
+    {
+      "id": "konami-90-v104-05",
+      "name": "Japanese solo shielded small alien",
+      "mediaRegionPair": [
+        "Aliens 1990 arcade USA/World",
+        "Aliens 1990 arcade Japan"
+      ],
+      "variantAxis": "JP_EXCLUSIVE_ENEMY_PRESENTATION",
+      "usOrWorld": "Specific stage 7 shielded solo minialien not reported",
+      "japaneseEdition": "Small Shrinky-Dink stage 7 with orange shield ring",
+      "atomicComponentsToVerify": [
+        "mini_alien_body",
+        "orbital_shield_ring",
+        "shield_hit_fx",
+        "death_fx"
+      ],
+      "guideLocation": "faq VI.B.1.b",
+      "sourceIds": [
+        "faq",
+        "history"
+      ],
+      "identityBoundary": "Keep energy ring separate from body, not a new Shield Xenomorph genetic species",
+      "visualEditionFramesInspected": false,
+      "exactMameSetConfirmed": false,
+      "rightsCleared": false,
+      "approvedViews": [],
+      "verifiedRetailSpriteFiles": [],
+      "implementedInSurvivor": false,
+      "newOfficialXenoCaste": false
+    },
+    {
+      "id": "konami-90-v104-06",
+      "name": "Japanese stage title cards",
+      "mediaRegionPair": [
+        "Aliens 1990 arcade USA/World",
+        "Aliens 1990 arcade Japan"
+      ],
+      "variantAxis": "UI_AND_STAGES",
+      "usOrWorld": "Different stage title UI",
+      "japaneseEdition": "Six named stage title cards (Living Quarters, Factory, Factory2, Queen Alien's DEN, Escape Route, Battle Ship SULACO)",
+      "atomicComponentsToVerify": [
+        "font_glyphs",
+        "title_layer",
+        "level_label_position"
+      ],
+      "guideLocation": "faq VI.B.2",
+      "sourceIds": [
+        "faq",
+        "speedrun"
+      ],
+      "identityBoundary": "Six menu labels are not six extra unique levels",
+      "visualEditionFramesInspected": false,
+      "exactMameSetConfirmed": false,
+      "rightsCleared": false,
+      "approvedViews": [],
+      "verifiedRetailSpriteFiles": [],
+      "implementedInSurvivor": false,
+      "newOfficialXenoCaste": false
+    },
+    {
+      "id": "konami-90-v104-07",
+      "name": "Adult and Facehugger colors",
+      "mediaRegionPair": [
+        "Aliens 1990 arcade USA/World",
+        "Aliens 1990 arcade Japan"
+      ],
+      "variantAxis": "SPRITE_PALETTE",
+      "usOrWorld": "Adults maroon, Facehuggers green per source",
+      "japaneseEdition": "Adults purple, Facehuggers flesh-toned",
+      "atomicComponentsToVerify": [
+        "adult_palette",
+        "facehugger_palette",
+        "edition_color_table"
+      ],
+      "guideLocation": "faq VI.C.1",
+      "sourceIds": [
+        "faq",
+        "history",
+        "speedrun"
+      ],
+      "identityBoundary": "Don't recolor 1986 film sprites from 1990 Japan palette or make a new species",
+      "visualEditionFramesInspected": false,
+      "exactMameSetConfirmed": false,
+      "rightsCleared": false,
+      "approvedViews": [],
+      "verifiedRetailSpriteFiles": [],
+      "implementedInSurvivor": false,
+      "newOfficialXenoCaste": false
+    },
+    {
+      "id": "konami-90-v104-08",
+      "name": "3-Way gun projectile colors",
+      "mediaRegionPair": [
+        "Aliens 1990 arcade USA/World",
+        "Aliens 1990 arcade Japan"
+      ],
+      "variantAxis": "WEAPON_PROJECTILE_PALETTE",
+      "usOrWorld": "3-Way beams purple",
+      "japaneseEdition": "3-Way beams orange",
+      "atomicComponentsToVerify": [
+        "beam_straight",
+        "beam_diagonal_up",
+        "beam_diagonal_down",
+        "impact_fx"
+      ],
+      "guideLocation": "faq VI.C.3",
+      "sourceIds": [
+        "faq",
+        "history"
+      ],
+      "identityBoundary": "Three rays belong to one weapon; palette variant is not another named firearm",
+      "visualEditionFramesInspected": false,
+      "exactMameSetConfirmed": false,
+      "rightsCleared": false,
+      "approvedViews": [],
+      "verifiedRetailSpriteFiles": [],
+      "implementedInSurvivor": false,
+      "newOfficialXenoCaste": false
+    },
+    {
+      "id": "konami-90-v104-09",
+      "name": "Final Queen ranged attack",
+      "mediaRegionPair": [
+        "Aliens 1990 arcade USA/World",
+        "Aliens 1990 arcade Japan"
+      ],
+      "variantAxis": "QUEEN_BOSS_PROJECTILE_VARIANT",
+      "usOrWorld": "Queen mouth stream perceived as fire/acid",
+      "japaneseEdition": "Queen flashes white then launches multiple Queen-shaped images as wide projectiles",
+      "atomicComponentsToVerify": [
+        "queen_core_body",
+        "queen_flash_telegraph",
+        "western_breath_projectile",
+        "japanese_clone_image_projectile",
+        "impact_fx"
+      ],
+      "guideLocation": "faq VI.C.4",
+      "sourceIds": [
+        "faq",
+        "history"
+      ],
+      "identityBoundary": "No Queen-clone projectile should be indexed as another adult Queen or copied into Capcom Queen boss",
+      "visualEditionFramesInspected": false,
+      "exactMameSetConfirmed": false,
+      "rightsCleared": false,
+      "approvedViews": [],
+      "verifiedRetailSpriteFiles": [],
+      "implementedInSurvivor": false,
+      "newOfficialXenoCaste": false
+    },
+    {
+      "id": "konami-90-v104-10",
+      "name": "Final Queen charge aggressiveness",
+      "mediaRegionPair": [
+        "Aliens 1990 arcade USA/World",
+        "Aliens 1990 arcade Japan"
+      ],
+      "variantAxis": "QUEEN_BOSS_AI",
+      "usOrWorld": "Queen charge behavior depends on positioning including Power Loader counterplay",
+      "japaneseEdition": "Queen charges constantly even with player in Power Loader",
+      "atomicComponentsToVerify": [
+        "queen_charge_pose",
+        "tail_swipe",
+        "loader_block_contact",
+        "queen_attack_telegraph"
+      ],
+      "guideLocation": "faq VI.C.5",
+      "sourceIds": [
+        "faq",
+        "history"
+      ],
+      "identityBoundary": "AI behavior variation does not invent a separate Queen model",
+      "visualEditionFramesInspected": false,
+      "exactMameSetConfirmed": false,
+      "rightsCleared": false,
+      "approvedViews": [],
+      "verifiedRetailSpriteFiles": [],
+      "implementedInSurvivor": false,
+      "newOfficialXenoCaste": false
+    },
+    {
+      "id": "konami-90-v104-11",
+      "name": "Stage 3 elevator aliens",
+      "mediaRegionPair": [
+        "Aliens 1990 arcade USA/World",
+        "Aliens 1990 arcade Japan"
+      ],
+      "variantAxis": "STAGE_SPAWN_AND_HAZARD",
+      "usOrWorld": "Adult Aliens threaten elevator",
+      "japaneseEdition": "Flying aliens replace many adults, and do not damage cables",
+      "atomicComponentsToVerify": [
+        "flying_alien_body",
+        "flap_cycle",
+        "cable_damage_fx",
+        "elevator_background"
+      ],
+      "guideLocation": "faq VI.C.2",
+      "sourceIds": [
+        "faq",
+        "history"
+      ],
+      "identityBoundary": "Enemy spawn change isn't a biological evolution",
+      "visualEditionFramesInspected": false,
+      "exactMameSetConfirmed": false,
+      "rightsCleared": false,
+      "approvedViews": [],
+      "verifiedRetailSpriteFiles": [],
+      "implementedInSurvivor": false,
+      "newOfficialXenoCaste": false
+    },
+    {
+      "id": "konami-90-v104-12",
+      "name": "Item and life drops",
+      "mediaRegionPair": [
+        "Aliens 1990 arcade USA/World",
+        "Aliens 1990 arcade Japan"
+      ],
+      "variantAxis": "DROPS_AND_ECONOMY",
+      "usOrWorld": "Fewer falling special weapons and bombs",
+      "japaneseEdition": "More weapon drops, hidden 1UP bow gift; early ground poppers/flying aliens also rebalanced",
+      "atomicComponentsToVerify": [
+        "special_weapon_pickups",
+        "bomb_pickup",
+        "one_up_gift_prop",
+        "pickup_fx"
+      ],
+      "guideLocation": "faq VI.B.3-7",
+      "sourceIds": [
+        "faq",
+        "history"
+      ],
+      "identityBoundary": "1UP item prop is not equipment from 1986 film",
+      "visualEditionFramesInspected": false,
+      "exactMameSetConfirmed": false,
+      "rightsCleared": false,
+      "approvedViews": [],
+      "verifiedRetailSpriteFiles": [],
+      "implementedInSurvivor": false,
+      "newOfficialXenoCaste": false
+    }
+  ],
+  "counts": {
+    "regionalDifferenceDossiers": 12,
+    "queenDifferentProjectiles": 1,
+    "japanSpecificEnemyPresentations": 2,
+    "regionalPaletteDossiers": 2,
+    "confirmedRetailFrames": 0,
+    "approvedSprites": 0,
+    "gameplayImplemented": 0,
+    "newOfficialCastes": 0
+  },
+  "antiMergeRules": {
+    "capcomQueen1994NotKonamiQueen1990": true,
+    "japaneseProjectileCloneImageNotAdditionalQueenCharacter": true,
+    "enemySpawnPosesNotCanonicalSpecies": true,
+    "regionalPaletteNotSeparateSpecies": true,
+    "newtRemovedFromJapanStoryNotCutFilmCharacter": true,
+    "sourceSecondaryNotRetailProof": true
+  }
+}
