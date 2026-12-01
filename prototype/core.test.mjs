@@ -571,7 +571,10 @@ test("running cycles both frames and the fixed attack line permits a sidestep", 
   assert(Math.abs(enemy.x-(x-84))<.001);
   assert(Math.abs(enemy.y-y)<.001);
   const landing=enemy.x;
-  for(let i=0;i<30;i++) step(s);
+  assert.equal(facehuggerPose(enemy.motion), "landing");
+  for(let i=0;i<15;i++) step(s);
+  assert.equal(facehuggerPose(enemy.motion), "rise");
+  for(let i=0;i<15;i++) step(s);
   assert.equal(enemy.x,landing);
   assert.equal(enemy.motion.phase,"alert");
 });
@@ -657,4 +660,103 @@ test("survival contracts reserve one lunge, preserve contact damage and resume a
     }
     assert.deepEqual(jumped,new Set([leader.id,contact.id]));
   }
+});
+
+test("sentry slews to a flank and fires only after alignment; closed doors block tracking", () => {
+  const s = create(4, "weapon_motion_tracker");
+  s.nextSpawn = 100000;
+  assert(deploy(s));
+  const turret = s.sentries[0];
+  const enemy = addEnemy(s, "warrior", s.p.x-100, s.p.y);
+  step(s);
+  assert(Math.abs(turret.heading) > 0 && Math.abs(turret.heading) < 0.11);
+  assert.equal(turret.ammo, 45);
+  const copy = restoreRun(serializeRun(s));
+  for (let i=0; i<72; i++) {
+    step(s); step(copy);
+    assert.equal(snapshot(s), snapshot(copy));
+  }
+  assert(turret.ammo < 45);
+  assert(turret.lastShot > 0);
+  assert(enemy.hp < 34);
+
+  const doorState = create(1, "weapon_motion_tracker");
+  doorState.nextSpawn = 100000;
+  const door = DOOR_DEFS[0], y = (door.y+2.5)*TILE;
+  Object.assign(doorState.p,{x:(door.x+1.5)*TILE,y});
+  deploy(doorState);
+  assert(toggleDoor(doorState, door.id));
+  assert(addEnemy(doorState,"warrior",(door.x-.5)*TILE,y));
+  step(doorState);
+  assert.equal(doorState.sentries[0].heading, 0);
+  assert.equal(doorState.sentries[0].ammo, 45);
+});
+
+test("a legacy sentry restores with a valid bearing; malformed future shots and wave numbers fail", () => {
+  const s=create(1);
+  deploy(s);
+  const old=JSON.parse(serializeRun(s));
+  delete old.run.sentries[0].heading;
+  delete old.run.sentries[0].lastShot;
+  const restored=restoreRun(JSON.stringify(old));
+  assert.equal(restored.sentries[0].heading,0);
+  assert.equal(restored.sentries[0].lastShot,-1);
+  for (const update of [{heading:4},{lastShot:8}]) {
+    const malformed=JSON.parse(serializeRun(restored));
+    Object.assign(malformed.run.sentries[0],update);
+    assert.throws(()=>restoreRun(JSON.stringify(malformed)),/sentinelle/);
+  }
+  const drill=JSON.parse(serializeRun(create(1,"weapon_m41a","mission_sentry_drill")));
+  drill.run.drillWave=3;
+  assert.throws(()=>restoreRun(JSON.stringify(drill)),/vagues de défense/);
+});
+
+test("hangar drill waits for deployment, warns before each wave and opens its own exit", () => {
+  const s=create(4, "weapon_pistol", "mission_sentry_drill");
+  assert.equal(s.weaponId, "weapon_motion_tracker");
+  for (let i=0; i<240; i++) step(s, {interact:true});
+  assert.equal(s.drillWave, 0);
+  assert.equal(s.enemies.length, 0);
+  assert(!canExtract(s));
+  step(s, {deploy:true});
+  assert.equal(s.nextSpawn, s.tick+2*TICK);
+  const resumed=restoreRun(serializeRun(s));
+  const contacts=new Map();
+  for (let i=0; i<900; i++) {
+    const done=canExtract(s);
+    const input=done ? {x:-1, interact:true} : {};
+    step(s,input); step(resumed,input);
+    assert.equal(snapshot(s),snapshot(resumed));
+    if (s.enemies.length && !contacts.has(s.drillWave)) {
+      contacts.set(s.drillWave,s.enemies.map(e=>e.type));
+      assert(s.enemies.every(e=>s.drillWave === 1 ? e.x>s.p.x : e.x<s.p.x));
+    }
+    if (s.state==="won") break;
+  }
+  assert.deepEqual([...contacts.values()], [["warrior","warrior"],["hugger","hugger"]]);
+  assert.equal(s.kills,4);
+  assert.equal(s.state,"won");
+  assert.equal(s.bossSpawned,false);
+  assert.equal(s.terminal.activated,false);
+  assert(s.sentries[0].ammo > 0 && s.sentries[0].ammo < 45);
+});
+
+test("sentry channels stay with the deployment and legacy saves acquire distinct channels", () => {
+  const s = create(3,"weapon_sentry");
+  s.nextSpawn = 100000;
+  assert(deploy(s));
+  addEnemy(s,"warrior",s.p.x+90,s.p.y);
+  step(s);
+  assert.deepEqual(s.sentries.map(t=>t.channel),["A","B"]);
+  const old = JSON.parse(serializeRun(s));
+  for (const turret of old.run.sentries) delete turret.channel;
+  assert.deepEqual(restoreRun(JSON.stringify(old)).sentries.map(t=>t.channel),["A","B"]);
+  old.run.sentries.forEach(t=>t.channel="A");
+  assert.throws(()=>restoreRun(JSON.stringify(old)),/canal de sentinelle/);
+  s.sentries[0].ammo=0;
+  step(s);
+  assert.deepEqual(s.sentries.map(t=>t.channel),["B"]);
+  s.deployReady=s.tick;
+  assert(deploy(s));
+  assert.deepEqual(restoreRun(serializeRun(s)).sentries.map(t=>t.channel),["B","A"]);
 });

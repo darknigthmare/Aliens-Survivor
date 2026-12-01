@@ -1,6 +1,8 @@
 # Prototype technique P0 — original outpost
 Lancer depuis la racine du dépôt avec `python3 -m http.server 8000`, puis ouvrir http://localhost:8000/prototype/. Sans dépendance ni réseau externe. Tests : `node --test prototype/*.test.mjs`.
 
+Pour construire une copie autonome à ouvrir directement dans un navigateur, lancer `python3 scripts/build_standalone.py Aliens-Survivor-v108.html` depuis la racine. Le fichier inclut les sept modules et les treize PNG du prototype.
+
 ## Essayer l’éclosion (1er décembre 2026)
 
 1. Ouvrir `/prototype/`, choisir **Exercice d’éclosion**, puis **Nouvelle partie**. Le Marine reçoit un détecteur de mouvements.
@@ -45,3 +47,11 @@ Les douze IDs d'armes de data/weapons.json possèdent un comportement prototype.
 
 ## v0.65 — Contrats Extraction / Archives
 Deux contrats de la même carte de test. Le mode Archives ajoute trois caisses originales (infirmerie, atelier, local technique); au moins deux caisses doivent être récupérées avec E, à courte distance et avec ligne de vue, avant l'extraction. Chaque récupération donne 6 XP de test et déclenche 10 s d'alarme : apparitions plus fréquentes et davantage de Facehuggers. Le contrat Extraction conserve ses conditions v0.64. La sauvegarde v5 stocke le contrat, les trois états de caisses et l'alarme; migration des v1–v4. Tests Node supplémentaires. Ces caisses ne sont pas des objets canoniques, et ni sprite 1:1, ni campagne finale, ni playtest navigateur ne sont revendiqués.
+
+## Défense du hangar · v1.08
+
+Choisissez **Défense du hangar** puis **Nouvelle partie**. Le Marine commence avec le détecteur et une sentinelle à déployer. Posez-la avec **F**, le bouton tactile **Sentinelle** ou le bouton de façade haut d’une manette standard. Le premier avertissement annonce deux Warriors à l’est. Après leur élimination, le deuxième annonce deux Facehuggers à l’ouest. Restez dans le champ de tir de la tourelle ou ramenez les assaillants vers elle. Lorsque les quatre contacts sont éliminés, rejoignez l’issue verte à l’ouest du hangar et interagissez pour évacuer.
+
+Dans tous les contrats, la tête de la sentinelle tourne vers un contact visible. Son orientation, sa réserve et son délai de tir se conservent en sauvegarde. La simulation d’exercice utilise 45 coups par déploiement et une alerte de deux secondes. Ces valeurs servent à l’équilibrage du prototype.
+
+Le moniteur ambré **UA 571-C** identifie chaque sentinelle par son canal A ou B. Il affiche le nombre de coups encore disponibles et signale chaque tir.

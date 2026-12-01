@@ -1,0 +1,64 @@
+{
+  "version": "v1.08",
+  "entity": "weapon_sentry",
+  "work": "Aliens (1986), Special Edition",
+  "visualRegistry": "data/franchise/references/aliens-1986-sentry-prop-views-v108.json",
+  "technicalStatus": "integrated_in_prototype",
+  "fidelityReview": "pending_art_approval",
+  "projection": "Reconstitution en vue de dessus. Le pied reste fixe. La tête tourne autour du pivot.",
+  "review": "Carénage étagé, optique supérieure, tambour latéral, peinture olive et trois appuis à semelles vérifiés sur les vues de référence. Les surfaces cachées et la position exacte du pivot restent interprétées.",
+  "scope": "Les calibres, la cadence et les paramètres du jeu relèvent de la simulation.",
+  "sprites": [
+    {
+      "part": "tripod",
+      "facing": "fixed",
+      "path": "assets/equipment/weapon_sentry/aliens_1986/tripod/fixed_000.png",
+      "sha256": "f188fd4788f163e438fcb3e6d0dbc52104dfee66d5199aaac39ea7031f351750",
+      "master": "masters/sentry_tripod.png",
+      "masterSha256": "e315c37035423effb7f723e594837115c59515512265702337f31153af14bf90",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sizePx": [
+        512,
+        512
+      ],
+      "boundingBoxAlpha8Px": [
+        73,
+        23,
+        438,
+        406
+      ],
+      "gameplayCellSizePx": 46
+    },
+    {
+      "part": "head",
+      "facing": "east",
+      "path": "assets/equipment/weapon_sentry/aliens_1986/head/east_000.png",
+      "sha256": "92922784db2c93e9b3395bd3f6743a4b174740f53fa52e6c17ff241d179b5757",
+      "master": "masters/sentry_head.png",
+      "masterSha256": "66a368daf69074518079620dbd1ff57618bf6cc6bcd1cd9dadcc8522f4cde26a",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sizePx": [
+        512,
+        512
+      ],
+      "boundingBoxAlpha8Px": [
+        73,
+        179,
+        497,
+        329
+      ],
+      "gameplayCellSizePx": 42
+    }
+  ],
+  "generationPrompt": "Game art sprite sheet. RECONSTRUCT THE FILM PROP from the photographs in a radically different camera angle: bird's eye PLAN VIEW, looking VERTICALLY STRAIGHT DOWN at the top panel of the equipment. The camera looks down the vertical swivel axis, as in a tactical overhead 2D game. We see the roof, never the broad side or side silhouette. Two distinct cutouts side by side separated by an empty gutter, on genuine transparent alpha. Left: ONLY upper rotating head of Aliens Special Edition robot sentry prop, no stand underneath. Align in a straight horizontal line aimed to the RIGHT. Accuracy: most of the rear half is a bulky military olive rectangular housing, the FRONT HALF steps inward strongly to a narrower olive rectangular long snout with short black tip as shown in first prop photograph; top-mounted long camera lens housing aligned to the right, this camera front face is not visible from directly above. The large near-side drum's axis runs across the sentry so its circular face is completely hidden from overhead; from above it is a short boxy curved bulge alongside the center body. Show subtle wear, panel seams and the asymmetric side housing of the prop. Right: ONLY empty fixed STAND from the prop photo, same EXACT direct overhead viewing angle. Three long tapered splayed open-frame painted metal legs with dark hollow open slots and small flat worn pads meet a small central mounting collar. Open gaps/slots between braces are transparent. One leg north two legs diagonally south. Reproduce the slender skeleton of the actual stand in the image. All edges must fit inside each half separately. Realistic prerendered 90s film prop miniature. No diagrams, text or markings, no floor, no contact shadow, no power box, no reflected glow. Image 1 museum piece gives shape, image 2 film still gives missing mounted camera lens. Deliver precisely this high overhead camera angle so the upper element can be rotated flat within the game's overhead world.",
+  "generationReferenceViews": [
+    "https://content.propstore.com/collectionimages/aliens/sentrygun/img3.jpg",
+    "https://content.propstore.com/collectionimages/aliens/sentrygun/dvd2.jpg"
+  ]
+}

@@ -51,6 +51,9 @@ export function restoreRun(raw){
   }
   require(Object.hasOwn(WEAPON_DEFS,d.weaponId)&&integer(d.specialization)&&d.specialization<=5,"arme");
   require(typeof d.missionId==="string"&&Object.hasOwn(MISSION_DEFS,d.missionId),"contrat");
+  if (d.missionId === "mission_sentry_drill") {
+    require(integer(d.drillWave) && d.drillWave <= 2, "vagues de défense");
+  }
   const fixedStarter = MISSION_DEFS[d.missionId].starter;
   require(!fixedStarter || d.weaponId === fixedStarter, "arme du contrat");
   const base=create(1,d.weaponId,d.missionId),expected=Object.keys(plain(base));
@@ -123,7 +126,26 @@ export function restoreRun(raw){
   for(const e of d.effects)require(point(e)&&["angle","range","half","until"].every(k=>finite(e[k]))&&e.range>0&&e.half>0,"effet");
   for(const o of d.drops)require(point(o)&&finite(o.xp)&&o.xp>0,"XP");
   for(const a of d.acid)require(point(a)&&finite(a.r)&&a.r>0&&integer(a.until),"acide");
-  for(const t of d.sentries){require(point(t)&&integer(t.ammo)&&t.ammo<=45&&integer(t.nextShot)&&integer(t.expires)&&fits(s.grid,t.x,t.y,12),"sentinelle");for(const k of ["damage","interval","range"])if(t[k]!==undefined)require(finite(t[k])&&t[k]>0,"sentinelle "+k);}
+  const channels = new Set();
+  for (const t of d.sentries) {
+    if (record(t) && Object.hasOwn(t,"channel")) {
+      require((t.channel==="A" || t.channel==="B") && !channels.has(t.channel), "canal de sentinelle");
+      channels.add(t.channel);
+    }
+  }
+  for (const t of d.sentries) {
+    require(point(t)&&integer(t.ammo)&&t.ammo<=45&&integer(t.nextShot)&&integer(t.expires)&&fits(s.grid,t.x,t.y,12),"sentinelle");
+    for (const k of ["damage","interval","range"]) if (t[k]!==undefined) require(finite(t[k])&&t[k]>0,"sentinelle "+k);
+    // Runs saved before v1.08 used an unanimated, omnidirectional marker.
+    if (!Object.hasOwn(t,"channel")) {
+      t.channel = channels.has("A") ? "B" : "A";
+      channels.add(t.channel);
+    }
+    if (!Object.hasOwn(t,"heading")) t.heading = 0;
+    if (!Object.hasOwn(t,"lastShot")) t.lastShot = -1;
+    require(finite(t.heading) && Math.abs(t.heading) <= Math.PI, "orientation de sentinelle");
+    require(t.lastShot === -1 || (integer(t.lastShot) && t.lastShot <= d.tick), "tir de sentinelle");
+  }
   for(const c of d.chests)require(point(c),"coffre");
   for(const ev of d.events)require(record(ev)&&integer(ev.tick)&&typeof ev.text==="string"&&ev.text.length<=200,"événement");
   return s;

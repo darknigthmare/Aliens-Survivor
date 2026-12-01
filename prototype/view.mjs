@@ -3,6 +3,8 @@ import {SAVE_KEY,serializeRun,restoreRun} from "./save.mjs";
 import {sampleGamepad} from "./gamepad.mjs";
 import {drawEgg, loadEggSprites, drawFacehugger, loadFacehuggerSprites} from "./ovomorph.mjs";
 import { drawRadar, loadTrackerViewer } from "./radar.mjs";
+import { drawSentry, loadSentrySprites } from "./sentry.mjs";
+const sentrySprites = loadSentrySprites();
 const trackerViewer = loadTrackerViewer();
 const eggSprites = loadEggSprites();
 const facehuggerSprites = loadFacehuggerSprites();
@@ -101,8 +103,35 @@ function pollGamepad() {
   deploy ||= edges.has("deploy");
 }
 const circle=(x,y,r,fill,stroke)=>{ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.stroke();}};
+const sentryMonitor = document.getElementById("sentry-monitor");
+const sentryChannels = document.getElementById("sentry-channels");
+let lastTelemetry = "";
+
+function renderSentryMonitor(run) {
+  const show = run.missionId === "mission_sentry_drill" || run.sentries.length > 0 ||
+    run.weaponId === "weapon_sentry" || run.supportWeapons.some(slot => slot.weaponId === "weapon_sentry");
+  sentryMonitor.hidden = !show;
+  if (!show) return;
+  const panels = run.sentries.map(turret => {
+    const firing = !run.paused && run.state === "run" && turret.lastShot >= 0 && run.tick-turret.lastShot < 9;
+    const signal = turret.ammo === 0 ? "À SEC" : run.paused ? "PAUSE" : firing ? "TIR" : "EN VEILLE";
+    return `<div class="sentry-channel" aria-label="Sentinelle ${turret.channel}">
+      <span class="sentry-letter">${turret.channel}</span>
+      <strong class="sentry-number">${turret.ammo}</strong>
+      <span class="sentry-reading"><small>COUPS RESTANTS</small><span class="sentry-signal${firing ? " firing" : ""}">${signal}</span></span>
+    </div>`;
+  });
+  const html = panels.join("") || '<span class="sentry-off">Aucune sentinelle déployée</span>';
+  if (html !== lastTelemetry) {
+    sentryChannels.innerHTML = html;
+    lastTelemetry = html;
+  }
+}
+
 function render(){
   const eggDrill = s.missionId === "mission_egg_drill";
+  const sentryDrill = s.missionId === "mission_sentry_drill";
+  const drill = sentryDrill || eggDrill;
   const p=s.p,W=canvas.width,H=canvas.height,ox=Math.max(0,Math.min(COLS*TILE-W,p.x-W/2)),oy=Math.max(0,Math.min(ROWS*TILE-H,p.y-H/2));
   ctx.fillStyle="#0b1013";ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(-ox,-oy);
   for(let y=Math.floor(oy/TILE);y<Math.min(ROWS,Math.ceil((oy+H)/TILE));y++)for(let x=Math.floor(ox/TILE);x<Math.min(COLS,Math.ceil((ox+W)/TILE));x++){const f=s.grid[y*COLS+x];ctx.fillStyle=f?"#344145":"#151e23";ctx.fillRect(x*TILE,y*TILE,TILE,TILE);ctx.strokeStyle=f?"#3e4d50":"#1a242a";ctx.strokeRect(x*TILE,y*TILE,TILE,TILE);}
@@ -118,9 +147,10 @@ function render(){
   for(const def of DOOR_DEFS){const c=doorCenter(def);ctx.fillStyle=s.doors[def.id]?"#2f745c":"#9b6743";if(!s.doors[def.id])ctx.fillRect(def.x*TILE,def.y*TILE,def.w*TILE,def.h*TILE);circle(c.x,c.y,7,s.doors[def.id]?"#85d7ad":"#f5b46a","#dbe1d8");}
   ctx.font="13px monospace";ctx.fillStyle="#93aaa6";ROOMS.forEach(([x,y],i)=>ctx.fillText(["HANGAR","OPERATIONS","INFIRMERIE","ATELIER","EXTRACTION","LOCAL TECHNIQUE"][i],x*TILE+10,y*TILE+20));
   circle(s.exit.x,s.exit.y,32,canExtract(s)?"#296d52":"#474f4c","#9ac1ae");
-  if(!eggDrill)circle(s.terminal.x,s.terminal.y,15,s.terminal.activated?"#3b8063":"#b78436","#d9e8dc");for(const c of s.chests){ctx.fillStyle="#d5ac4d";ctx.fillRect(c.x-8,c.y-6,16,12);}
-  for(const c of s.cacheTerminals)if(!eggDrill && !c.claimed){ctx.fillStyle="#88a5d1";ctx.fillRect(c.x-9,c.y-9,18,18);ctx.strokeStyle="#d9e6ff";ctx.strokeRect(c.x-9,c.y-9,18,18);}
-  for(const t of s.sentries){circle(t.x,t.y,11,"#536762","#c3dacb");ctx.fillStyle="#a3d6b8";ctx.fillRect(t.x-12,t.y-18,24*t.ammo/45,3);}for(const a of s.acid)circle(a.x,a.y,a.r,"#6b8c306b","#afc958");
+  if(!drill)circle(s.terminal.x,s.terminal.y,15,s.terminal.activated?"#3b8063":"#b78436","#d9e8dc");for(const c of s.chests){ctx.fillStyle="#d5ac4d";ctx.fillRect(c.x-8,c.y-6,16,12);}
+  for(const c of s.cacheTerminals)if(!drill && !c.claimed){ctx.fillStyle="#88a5d1";ctx.fillRect(c.x-9,c.y-9,18,18);ctx.strokeStyle="#d9e6ff";ctx.strokeRect(c.x-9,c.y-9,18,18);}
+  for (const sentry of s.sentries) drawSentry(ctx, sentry, sentrySprites, s.tick);
+  for(const a of s.acid)circle(a.x,a.y,a.r,"#6b8c306b","#afc958");
   for(const d of s.drops)circle(d.x,d.y,4,"#8ddcb4");
   for(const m of s.mines)circle(m.x,m.y,8,s.tick>=m.armAt?"#aebc69":"#5a6354","#d9e0a2");
   for(const m of s.strikes)circle(m.x,m.y,m.blast,"#d9893222","#e6a765");
@@ -157,15 +187,24 @@ function render(){
     ctx.globalAlpha=beforeAlpha;}
   circle(p.x,p.y,p.r,p.invuln&&s.tick%6<3?"#b5cec5":"#74adbc","#d9eff1");ctx.strokeStyle="#f3d5a0";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+Math.cos(p.angle)*20,p.y+Math.sin(p.angle)*20);ctx.stroke();ctx.lineWidth=1;ctx.restore();
   drawRadar(ctx, s, trackerViewer);
+  renderSentryMonitor(s);
   const secs=Math.floor(s.tick/TICK),t=String(Math.floor(secs/60)).padStart(2,"0")+":"+String(secs%60).padStart(2,"0");
-  const h=[t,WEAPON_DEFS[s.weaponId].label,"PV "+p.hp+"/"+p.maxHp,"Chargeur "+(p.reload?"RECHARGE":p.ammo+"/"+p.mag),"Niv. "+p.level,"XP "+p.xp,"Éliminations "+s.kills,"Menaces "+s.enemies.length,"KESTREL "+s.enemies.filter(e=>e.type.startsWith("ori_")).length,"Coffres "+s.chests.length,...(eggDrill ? ["Issue "+(canExtract(s)?"ouverte":"verrouillée")] : ["Relais "+(s.terminal.activated?"OK":"À ACTIVER"),"Archives "+cacheCount(s)+"/"+s.cacheTerminals.length,"Alarme "+Math.max(0,Math.ceil((s.alarmUntil-s.tick)/TICK))+"s"]),"Mission "+MISSION_DEFS[s.missionId].label,"Sentinelle "+Math.max(0,Math.ceil((s.deployReady-s.tick)/TICK))+"s",s.evolved?"ÉVOLUTION":"Arme "+p.rank+"/8"];const html=h.map(v=>"<span>"+v+"</span>").join("");if(hud.innerHTML!==html)hud.innerHTML=html;
+  const h=[t,WEAPON_DEFS[s.weaponId].label,"PV "+p.hp+"/"+p.maxHp,"Chargeur "+(p.reload?"RECHARGE":p.ammo+"/"+p.mag),"Niv. "+p.level,"XP "+p.xp,"Éliminations "+s.kills,"Menaces "+s.enemies.length,"KESTREL "+s.enemies.filter(e=>e.type.startsWith("ori_")).length,"Coffres "+s.chests.length,...(sentryDrill ? ["Assaut "+s.drillWave+"/2"] : []),...(drill ? ["Issue "+(canExtract(s)?"ouverte":"verrouillée")] : ["Relais "+(s.terminal.activated?"OK":"À ACTIVER"),"Archives "+cacheCount(s)+"/"+s.cacheTerminals.length,"Alarme "+Math.max(0,Math.ceil((s.alarmUntil-s.tick)/TICK))+"s"]),"Mission "+MISSION_DEFS[s.missionId].label,s.tick>=s.deployReady?"Pose disponible":"Prochaine pose "+Math.ceil((s.deployReady-s.tick)/TICK)+" s",s.evolved?"ÉVOLUTION":"Arme "+p.rank+"/8"];const html=h.map(v=>"<span>"+v+"</span>").join("");if(hud.innerHTML!==html)hud.innerHTML=html;
   const build=[WEAPON_DEFS[s.weaponId].label+" "+p.rank+"/8"+(s.evolved?" ★":""),...s.supportWeapons.map(w=>WEAPON_DEFS[w.weaponId].label+" "+w.rank+"/8"+(w.evolved?" ★":""))].join(" · ");
   const perks=PASSIVE_IDS.filter(id=>passiveRank(s,id)>0).map(id=>PASSIVE_LABELS[id]+" "+passiveRank(s,id)+"/5").join(" · ");
   const loadoutText="Armes "+(1+s.supportWeapons.length)+"/6 : "+build+" | Passifs "+passiveSlots(s)+"/6 : "+(perks||"—");
   const buildHud=document.querySelector("#build");if(buildHud.textContent!==loadoutText)buildHud.textContent=loadoutText;
   document.querySelector("#pause").textContent=s.paused?"Reprendre (P)":"Pause (P)";
   const charging = eggDrill && s.enemies.some(e => e.type === "hugger" && e.motion.phase === "coil");
-  const msg=s.state==="dead"?"Échec — relancer":s.state==="won"?"Extraction réussie":s.state==="upgrade"?"Choisir une amélioration":s.paused?"En pause":charging?"Le Facehugger se ramasse. Écartez-vous de la flèche.":canExtract(s)?(eggDrill?"Évacuez par le cercle vert à l’ouest du hangar (Interagir).":"Extraction ouverte — rejoindre le cercle vert et appuyer E"):s.missionId==="mission_salvage"&&s.bossDefeated&&s.terminal.activated&&secs>=DURATION&&cacheCount(s)<MISSION_DEFS[s.missionId].requiredCaches?"Archives manquantes : 2 caisses requises avant l'extraction.":s.events.at(-1)?.text||"Survivre à l'incident";
+  let drillInstruction = "";
+  if (sentryDrill && !canExtract(s)) {
+    if (!s.deployReady) drillInstruction = "Posez la sentinelle (F ou bouton Sentinelle) pour commencer.";
+    else if (s.nextSpawn) {
+      const side = s.drillWave === 0 ? "Est" : "Ouest";
+      drillInstruction = side+" · arrivée des contacts dans "+Math.ceil((s.nextSpawn-s.tick)/TICK)+" s";
+    } else if (s.enemies.length) drillInstruction = "Assaut "+s.drillWave+"/2 · attirez les contacts dans la ligne de tir.";
+  }
+  const msg=s.state==="dead"?"Échec — relancer":s.state==="won"?"Extraction réussie":s.state==="upgrade"?"Choisir une amélioration":s.paused?"En pause":charging?"Le Facehugger se ramasse. Écartez-vous de la flèche.":canExtract(s)?(drill?"Évacuez par le cercle vert à l’ouest du hangar (Interagir).":"Extraction ouverte — rejoindre le cercle vert et appuyer E"):s.missionId==="mission_salvage"&&s.bossDefeated&&s.terminal.activated&&secs>=DURATION&&cacheCount(s)<MISSION_DEFS[s.missionId].requiredCaches?"Archives manquantes : 2 caisses requises avant l'extraction.":drillInstruction||s.events.at(-1)?.text||"Survivre à l'incident";
   if(status.textContent!==msg)status.textContent=msg;
   const sig=s.state+":"+s.offers.join(",")+":"+s.p.level;if(sig!==previous){previous=sig;choices.replaceChildren();if(s.state==="upgrade")for(const id of s.offers){const b=document.createElement("button");b.textContent=offerLabel(s,id);b.onclick=()=>choose(s,id);choices.append(b);}if(s.state==="upgrade"&&padSample?.index!=null)choices.firstElementChild?.focus();}
 }

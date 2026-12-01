@@ -1,0 +1,107 @@
+{
+  "version": "v1.08",
+  "entity": "xeno_facehugger",
+  "work": "Aliens (1986)",
+  "referenceMasters": [
+    "masters/xeno_facehugger_leap.png",
+    "masters/xeno_facehugger_alert.png"
+  ],
+  "previousManifest": "data/facehugger-motion.v107.json",
+  "actionEvidence": {
+    "registry": "data/franchise/references/facehugger-locomotion-konami-loader-v107.json",
+    "record": "f86-facehugger-locomotion-v107",
+    "observation": "f86-second-leap",
+    "url": "https://www.stanwinstonschool.com/blog/aliens-30th-anniversary",
+    "scope": "James Cameron décrit la course et un nouveau bond après une tentative manquée. La pose à la réception, le redressement, la vue dorsale et la durée de chaque phase sont des choix du prototype."
+  },
+  "visualBasis": "La silhouette dorsale et les replis sont repris des deux masters v1.07. Comparaison de gabarit avec la marche A, huit doigts visibles, deux sacs latéraux et queue annelée entière.",
+  "validation": "Relecture anatomique des PNG. La pose, la chronologie et la fidélité 1:1 au film restent à confirmer sur des images de la séquence.",
+  "prompts": "data/facehugger-recovery-prompts.v108.json",
+  "sprites": [
+    {
+      "pose": "landing",
+      "facing": "north",
+      "path": "assets/enemies/xeno_facehugger/aliens_1986/landing/north_000.png",
+      "sha256": "f2852c9aa6a04c49dbda2aaffaa9a27f8a9f1bb8966d4229e9075a58b8405f18",
+      "master": "masters/xeno_facehugger_landing.png",
+      "masterSha256": "d72f09832cf6c6960c32d5eef4a626c3b40bc83022e553a16994fbb480867088",
+      "masterSizePx": [
+        1254,
+        1254
+      ],
+      "sizePx": [
+        512,
+        512
+      ],
+      "sourcePivotPx": [
+        627,
+        414
+      ],
+      "pivotXY": [
+        0.5,
+        0.36
+      ],
+      "targetPixelPivot": [
+        256,
+        184
+      ],
+      "displayScale": 1,
+      "sourceToFrameScale": 0.31338,
+      "referenceSacSpanPx": 178,
+      "estimatedMasterSacSpanPx": 568,
+      "visibleBoundingBoxAlpha16Px": [
+        68,
+        85,
+        445,
+        418
+      ],
+      "visibleFingertipsPerSide": [
+        4,
+        4
+      ]
+    },
+    {
+      "pose": "rise",
+      "facing": "north",
+      "path": "assets/enemies/xeno_facehugger/aliens_1986/rise/north_000.png",
+      "sha256": "8803d6311c0d5d4f2f1a09157e8e9192f10d2d25421c61131aedd20e016abfd6",
+      "master": "masters/xeno_facehugger_rise.png",
+      "masterSha256": "7b03107368c70e64542f20563484a19ab261f08f6b5f493e5802bf14abcc2fef",
+      "masterSizePx": [
+        1254,
+        1254
+      ],
+      "sizePx": [
+        512,
+        512
+      ],
+      "sourcePivotPx": [
+        609,
+        399
+      ],
+      "pivotXY": [
+        0.5,
+        0.36
+      ],
+      "targetPixelPivot": [
+        256,
+        184
+      ],
+      "displayScale": 1,
+      "sourceToFrameScale": 0.367769,
+      "referenceSacSpanPx": 178,
+      "estimatedMasterSacSpanPx": 484,
+      "visibleBoundingBoxAlpha16Px": [
+        120,
+        45,
+        417,
+        489
+      ],
+      "visibleFingertipsPerSide": [
+        4,
+        4
+      ]
+    }
+  ],
+  "recoveryReferenceRegistry": "data/franchise/references/aliens-1986-facehugger-recovery-v108.json"
+}

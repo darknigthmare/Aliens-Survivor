@@ -1,10 +1,10 @@
 # ALIENS: SURVIVOR
 
-**Bible de jeu et prototype v1.07 · 1er décembre 2026**
+**Bible de jeu et prototype v1.08 · 1er décembre 2026**
 
 Fan-project non officiel : un **survivor-like de survie horrifique dans l'univers Alien**, avec la boucle de progression et les hordes de Vampire Survivors, mais une direction artistique 2D cinématographique fidèle aux références, et une identité de gameplay propre (détecteur de mouvements, acide, munitions, escouade, extraction et reines).
 
-> Le [prototype jouable](prototype/README.md) propose les contrats Extraction et Archives, ainsi qu’un exercice d’éclosion. Neuf images de travail issues des recherches sur *Aliens* (1986) y sont intégrées. La validation artistique 1:1 reste ouverte.
+> Le [prototype jouable](prototype/README.md) propose Extraction, Archives, l’exercice d’éclosion et la défense du hangar. Ce dernier contrat permet de déployer la sentinelle d’*Aliens*, de suivre sa rotation entre deux assauts et d’évacuer à l’ouest. Le jeu utilise treize sprites de travail, dont les poses de réception et de redressement du Facehugger. La [bible v1.08](docs/bible/140_SENTINELLE_ET_REPRISE_FACEHUGGER_V108.md) documente les références et les angles qui restent à valider.
 
 ## Parcours de lecture
 

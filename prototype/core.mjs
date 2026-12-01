@@ -30,7 +30,8 @@ export const ELITE_TIMES=Object.freeze([75,120,165,210,255]);
 export const MISSION_DEFS=Object.freeze({
   mission_extract:{label:"Extraction",requiredCaches:0},
   mission_salvage:{label:"Récupération des archives",requiredCaches:2},
-  mission_egg_drill:{label:"Exercice d’éclosion",requiredCaches:0,starter:"weapon_motion_tracker"}
+  mission_egg_drill:{label:"Exercice d’éclosion",requiredCaches:0,starter:"weapon_motion_tracker"},
+  mission_sentry_drill:{label:"Défense du hangar",requiredCaches:0,starter:"weapon_motion_tracker"}
 });
 export const PASSIVE_IDS=Object.freeze([...new Set([...Object.values(WEAPON_DEFS).map(w=>w.passive),"passive_armor"])]);
 export const PASSIVE_LABELS=Object.freeze({...Object.fromEntries(Object.values(WEAPON_DEFS).map(w=>[w.passive,w.passiveLabel])),passive_armor:"Blindage"});
@@ -183,6 +184,7 @@ export function interactDoor(s){
 }
 export const cacheCount=s=>s.cacheTerminals.filter(c=>c.claimed).length;
 export function canExtract(s){
+  if (s.missionId === "mission_sentry_drill") return s.drillWave === 2 && s.enemies.length === 0;
   if (s.missionId === "mission_egg_drill") return !s.enemies.some(enemy => enemy.type === "egg");
   return s.tick>=DURATION*TICK&&s.bossDefeated&&s.terminal.activated&&
     cacheCount(s)>=MISSION_DEFS[s.missionId].requiredCaches;
@@ -211,6 +213,13 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
     const egg = center(12,21);
     addEnemy(s, "egg", egg.x, egg.y);
     event(s, "Approchez de l’œuf à l’est. Après l’éclosion ou la neutralisation, évacuez par le cercle à l’ouest.");
+  }
+  if (missionId === "mission_sentry_drill") {
+    Object.assign(p, center(10,21));
+    s.exit = center(5,21);
+    s.drillWave = 0;
+    s.nextSpawn = 0;
+    event(s, "Déployez la sentinelle dans le hangar pour lancer l’exercice.");
   }
   rebuildNav(s);return s;
 }
@@ -322,9 +331,20 @@ export function choose(s,id){
   if(!ok)return false;
   s.state="run";s.offers=[];return true;
 }
+function placeSentry(s, heading, details = {}) {
+  const channel = s.sentries.some(turret => turret.channel === "A") ? "B" : "A";
+  s.sentries.push({
+    x:s.p.x, y:s.p.y, channel, heading:Math.atan2(Math.sin(heading),Math.cos(heading)),
+    ammo:45, nextShot:s.tick, lastShot:-1, expires:s.tick+1800, ...details
+  });
+}
+
 export function deploy(s){
   if(s.state!=="run"||s.paused||s.tick<s.deployReady||s.sentries.length>=2||!fits(s.grid,s.p.x,s.p.y,12))return false;
-  s.sentries.push({x:s.p.x,y:s.p.y,ammo:45,nextShot:s.tick,expires:s.tick+1800});s.deployReady=s.tick+2400;event(s,"Sentinelle déployée.");return true;
+  placeSentry(s,s.p.angle);
+  s.deployReady=s.tick+2400;
+  event(s,"Sentinelle déployée.");
+  return true;
 }
 export function evolve(s){
   if(s.state!=="run"||s.paused)return false;
@@ -397,7 +417,7 @@ function fireWeapon(s,id,state,evolved,manualReload=false){
     state.cooldown=Math.max(5,w.interval-(id==="weapon_m41a"?rank:0));s.shot++;
     const power=w.damage+(state.rank-1)*w.bonus,a=state.angle;
     if(id==="weapon_sentry"){
-      s.sentries.push({x:p.x,y:p.y,ammo:45,nextShot:s.tick,expires:s.tick+1800+rank*60,damage:power,interval:evolved?12:18,range:300+rank*10+(evolved?50:0)});
+      placeSentry(s,state.angle,{expires:s.tick+1800+rank*60,damage:power,interval:evolved?12:18,range:300+rank*10+(evolved?50:0)});
     }else if(id==="weapon_mines"){
       s.mines.push({x:p.x,y:p.y,armAt:s.tick+30,until:s.tick+1200,damage:power,blast:48+rank*3+(evolved?18:0)});
     }else if(id==="weapon_apc_support"){
@@ -476,6 +496,60 @@ function stepHuggerLunge(s, enemy, distance, canStart) {
   return false;
 }
 
+// Two flanking waves in the original outpost. The player decides when to start by deploying.
+function advanceSentryDrill(s) {
+  if (s.deployReady === 0 || s.enemies.length || s.drillWave >= 2) return;
+  if (s.nextSpawn === 0) {
+    s.nextSpawn = s.tick + 2 * TICK;
+    event(s, s.drillWave === 0 ? "Contacts à l’est du hangar." : "Contacts à l’ouest du hangar.");
+    return;
+  }
+  if (s.tick < s.nextSpawn) return;
+  const east = s.drillWave === 0;
+  const x = east ? 17 : 3;
+  const type = east ? "warrior" : "hugger";
+  for (const y of [20, 23]) {
+    const entry = center(x, y);
+    // If the player is standing at the entrance, bring that contact in farther along the same wall.
+    const position = dist(entry, s.p) < 90 ? center(x, y === 20 ? 14 : 28) : entry;
+    addEnemy(s, type, position.x, position.y);
+  }
+  s.drillWave++;
+  s.nextSpawn = 0;
+}
+
+function trackAndFireSentry(s, turret) {
+  const range = turret.range ?? 300;
+  let target = null, closest = range;
+  for (const enemy of s.enemies) {
+    const distance = dist(turret, enemy);
+    if (enemy.dead || distance >= closest || isEnemyConcealed(s, enemy, turret)) continue;
+    if (clearLine(s.grid, turret, enemy)) {
+      target = enemy;
+      closest = distance;
+    }
+  }
+  if (!target) return;
+  const desired = Math.atan2(target.y - turret.y, target.x - turret.x);
+  const difference = desired - turret.heading;
+  const arc = Math.atan2(Math.sin(difference), Math.cos(difference));
+  const turnPerTick = Math.PI / 30;
+  if (Math.abs(arc) > turnPerTick) {
+    const next = turret.heading + Math.sign(arc) * turnPerTick;
+    turret.heading = Math.atan2(Math.sin(next), Math.cos(next));
+    return;
+  }
+  turret.heading = desired;
+  if (s.tick < turret.nextShot) return;
+  s.bullets.push({
+    x:turret.x, y:turret.y, vx:Math.cos(desired)*480, vy:Math.sin(desired)*480,
+    damage:turret.damage ?? 7, life:Math.ceil(range / 8)
+  });
+  turret.ammo--;
+  turret.lastShot = s.tick;
+  turret.nextShot = s.tick + (turret.interval ?? 18);
+}
+
 export function step(s,input={}){
   if(s.state!=="run"||s.paused)return;
   const p=s.p;s.tick++;if(input.deploy)deploy(s);p.invuln=Math.max(0,p.invuln-1);p.slow=Math.max(0,p.slow-1);
@@ -486,7 +560,10 @@ export function step(s,input={}){
   if(input.door)interactDoor(s);
   const seconds=s.tick/TICK;
   const eggDrill = s.missionId === "mission_egg_drill";
-  if(!eggDrill && s.tick>=s.nextSpawn){
+  const sentryDrill = s.missionId === "mission_sentry_drill";
+  const survival = !eggDrill && !sentryDrill;
+  if (sentryDrill) advanceSentryDrill(s);
+  if(survival && s.tick>=s.nextSpawn){
     const alarm=s.tick<s.alarmUntil;
     const roll=random(s);
     const biomeRoll=seconds>95?random(s):1;
@@ -519,15 +596,15 @@ export function step(s,input={}){
     const interval=Math.max(22,100-Math.floor(seconds/4));
     s.nextSpawn=s.tick+(alarm?Math.max(14,Math.floor(interval*.65)):interval);
   }
-  if(!eggDrill && seconds>=300&&!s.bossSpawned&&spawn(s,"elite",{finalElite:true})){s.bossSpawned=true;event(s,"ALERTE : élite final détecté.");}
-  else if(!eggDrill && seconds<300){const due=ELITE_TIMES.find(t=>seconds>=t&&!s.eliteMilestones.includes(t));if(due!==undefined&&spawn(s,"elite",{finalElite:false,hp:100+due/3})){s.eliteMilestones.push(due);event(s,"ALERTE : élite intermédiaire détecté.");}}
+  if(survival && seconds>=300&&!s.bossSpawned&&spawn(s,"elite",{finalElite:true})){s.bossSpawned=true;event(s,"ALERTE : élite final détecté.");}
+  else if(survival && seconds<300){const due=ELITE_TIMES.find(t=>seconds>=t&&!s.eliteMilestones.includes(t));if(due!==undefined&&spawn(s,"elite",{finalElite:false,hp:100+due/3})){s.eliteMilestones.push(due);event(s,"ALERTE : élite intermédiaire détecté.");}}
   // Armored adults turn deliberately rather than instantly tracking every bullet.
   for(const e of s.enemies)if(e.type==="ori_slag_bulwark"&&!e.debrisWindup&&s.tick%15===0)
     e.facingAngle=Math.atan2(p.y-e.y,p.x-e.x);
   fireWeapon(s,s.weaponId,p,s.evolved,!!input.reload);
   for(const item of s.supportWeapons)fireWeapon(s,item.weaponId,item,item.evolved);
   s.sentries=s.sentries.filter(t=>t.ammo>0&&t.expires>s.tick);
-  for(const t of s.sentries){if(s.tick<t.nextShot)continue;let target=null,range=t.range??300;for(const e of s.enemies){const d=dist(t,e);if(!e.dead&&!isEnemyConcealed(s,e,t)&&d<range&&clearLine(s.grid,t,e)){target=e;range=d;}}if(target){const a=Math.atan2(target.y-t.y,target.x-t.x);s.bullets.push({x:t.x,y:t.y,vx:Math.cos(a)*480,vy:Math.sin(a)*480,damage:t.damage??7,life:Math.ceil((t.range??300)/8)});t.ammo--;t.nextShot=s.tick+(t.interval??18);}}
+  for (const turret of s.sentries) trackAndFireSentry(s, turret);
   for(const b of s.bullets){if(b.life<=0)continue;const px=b.x,py=b.y;b.x+=b.vx/TICK;b.y+=b.vy/TICK;b.life--;
     if(b.kind==="grenade"){if(!floor(s.grid,b.x,b.y)){b.x=px;b.y=py;b.life=0;}if(s.enemies.some(e=>!e.dead&&dist(b,e)<e.r+3))b.life=0;if(b.life<=0)explode(s,b);continue;}
     if(!floor(s.grid,b.x,b.y)){b.life=0;continue;}
@@ -916,10 +993,10 @@ export function step(s,input={}){
   if(s.acid.some(a=>dist(a,p)<a.r+p.r&&clearLine(s.grid,a,p))&&s.tick%20===0)damage(s,Math.max(1,3-Math.floor(passiveRank(s,"passive_filter")/2)));
   s.drops=s.drops.filter(o=>{const d=dist(o,p);if(d<48&&clearLine(s.grid,o,p)){p.xp+=o.xp;return false;}return true;});
   if(s.state==="dead")return;
-  if(input.interact && !eggDrill){if(!s.terminal.activated&&dist(p,s.terminal)<48&&clearLine(s.grid,p,s.terminal)){s.terminal.activated=true;event(s,"Relais activé.");}else if(!interactCache(s))evolve(s);}
+  if(input.interact && survival){if(!s.terminal.activated&&dist(p,s.terminal)<48&&clearLine(s.grid,p,s.terminal)){s.terminal.activated=true;event(s,"Relais activé.");}else if(!interactCache(s))evolve(s);}
   if(canExtract(s)&&dist(p,s.exit)<40&&input.interact){s.state="won";event(s,"Extraction réussie.");return;}
   if(p.xp>=needed(p)){p.xp-=needed(p);p.level++;
     s.offers=upgradeOffers(s);
     s.state="upgrade";}
 }
-export function snapshot(s){return JSON.stringify({tick:s.tick,rng:s.rng,p:s.p,enemies:s.enemies,bullets:s.bullets,drops:s.drops,acid:s.acid,state:s.state,kills:s.kills,bossSpawned:s.bossSpawned,bossDefeated:s.bossDefeated,sentries:s.sentries,deployReady:s.deployReady,chests:s.chests,evolved:s.evolved,terminal:s.terminal,doors:s.doors,weaponId:s.weaponId,specialization:s.specialization,enemyShots:s.enemyShots,effects:s.effects,supportWeapons:s.supportWeapons,extraPassives:s.extraPassives,zones:s.zones,mines:s.mines,strikes:s.strikes,radarUntil:s.radarUntil,radarRange:s.radarRange,eliteMilestones:s.eliteMilestones,missionId:s.missionId,cacheTerminals:s.cacheTerminals,alarmUntil:s.alarmUntil});}
+export function snapshot(s){return JSON.stringify({tick:s.tick,rng:s.rng,p:s.p,enemies:s.enemies,bullets:s.bullets,drops:s.drops,acid:s.acid,state:s.state,kills:s.kills,bossSpawned:s.bossSpawned,bossDefeated:s.bossDefeated,sentries:s.sentries,deployReady:s.deployReady,chests:s.chests,evolved:s.evolved,terminal:s.terminal,doors:s.doors,weaponId:s.weaponId,specialization:s.specialization,enemyShots:s.enemyShots,effects:s.effects,supportWeapons:s.supportWeapons,extraPassives:s.extraPassives,zones:s.zones,mines:s.mines,strikes:s.strikes,radarUntil:s.radarUntil,radarRange:s.radarRange,eliteMilestones:s.eliteMilestones,missionId:s.missionId,drillWave:s.drillWave,cacheTerminals:s.cacheTerminals,alarmUntil:s.alarmUntil});}
