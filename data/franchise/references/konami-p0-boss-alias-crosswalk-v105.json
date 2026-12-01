@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "version": "v1.05",
+  "asOf": "2026-12-01",
+  "authority": "darknigthmare/alien_base",
+  "consumer": "darknigthmare/Aliens-Survivor",
+  "sourceP0": "data/research/aliens-survivor/2026-11-30/fandom-p0-identity-gates-v96.json",
+  "sourceRegion": "data/research/aliens-survivor/2026-11-30/konami-gx875-regional-sprite-matrix-v104.json",
+  "scope": "Identify three existing Konami 1990 P0 community names against a contemporaneous detailed game walkthrough, explicitly tracking unverified aliases and contradicting claims. Neither product files nor certified frames.",
+  "evidenceSources": {
+    "guide": {
+      "url": "https://gamefaqs.gamespot.com/arcade/583941-aliens/faqs/10271",
+      "kind": "SECONDARY_PLAYTHROUGH_TEXT_YEAR_2000",
+      "edition": "English/US world references plus Japanese regional appendix"
+    },
+    "wikiEgg": {
+      "url": "https://avp.fandom.com/wiki/Egg-shaped_Alien",
+      "kind": "COMMUNITY_SPECIFIC_MONSTER_NAME",
+      "edition": "Aliens Konami 1990"
+    },
+    "wikiWall": {
+      "url": "https://avp.fandom.com/wiki/Walled_alien",
+      "kind": "COMMUNITY_SPECIFIC_MONSTER_NAME",
+      "edition": "Aliens Konami 1990"
+    },
+    "wikiStar": {
+      "url": "https://avp.fandom.com/wiki/Starry-faced_alien",
+      "kind": "COMMUNITY_SPECIFIC_MONSTER_NAME",
+      "edition": "Aliens Konami 1990"
+    }
+  },
+  "records": [
+    {
+      "id": "konami-p0-v105-egg",
+      "v92Id": "fandom-v92-051",
+      "communityName": "Egg-shaped Alien",
+      "gameGuideWorkingName": "Pod-Bearing Beetle Alien",
+      "gameTitle": "Aliens",
+      "developer": "Konami",
+      "year": 1990,
+      "platform": "GX875 arcade",
+      "sourceIds": [
+        "guide",
+        "wikiEgg"
+      ],
+      "claimedMatchStatus": "STRONG_BEHAVIORAL_ALIAS_CANDIDATE_NOT_RETAIL_FRAME_CONFIRMED",
+      "stages": [
+        "Stage 5 - midboss first encounter",
+        "Stage 7 - repeated encounter"
+      ],
+      "gameplayByStage": [
+        {
+          "stage": "5",
+          "behavior": "Pod-like orbs circle body and are reported indestructible in first encounter"
+        },
+        {
+          "stage": "7",
+          "behavior": "Protective orbs are destroyable and replenished, offering attack windows"
+        }
+      ],
+      "atomicParts": [
+        "beetle_main_body",
+        "egg_shaped_dorsal_mass",
+        "orbiting_pod_individual",
+        "shield_formation",
+        "pod_respawn_fx",
+        "body_hitbox"
+      ],
+      "remainingContradictions": [
+        "Xenopedia says some protective orbs contain Facehuggers; original game FAQ does not confirm Facehugger hatch here",
+        "Two fights may use palette/pose variants, not different species"
+      ],
+      "next": "Inspect stage 5 and 7 game footage with MAME set/region and keep pod sprites separately",
+      "approvedOriginalFrames": [],
+      "licensedArtImported": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false
+    },
+    {
+      "id": "konami-p0-v105-wall",
+      "v92Id": "fandom-v92-200",
+      "communityName": "Walled alien",
+      "gameGuideWorkingName": "Resin-Encased Tentacled Alien",
+      "gameTitle": "Aliens",
+      "developer": "Konami",
+      "year": 1990,
+      "platform": "GX875 arcade",
+      "sourceIds": [
+        "guide",
+        "wikiWall"
+      ],
+      "claimedMatchStatus": "STRONG_BEHAVIORAL_ALIAS_CANDIDATE_NOT_RETAIL_FRAME_CONFIRMED",
+      "stages": [
+        "Stage 3 - nest boss"
+      ],
+      "gameplayByStage": [
+        {
+          "stage": "3 phase 1",
+          "behavior": "Background attached to wall, two attacking arms/tentacles can be shot away"
+        },
+        {
+          "stage": "3 phase 2",
+          "behavior": "After arms severed boss emits bouncing cocoon-like projectiles until head defeated"
+        }
+      ],
+      "atomicParts": [
+        "resin_wall_anchor",
+        "stationary_head_target",
+        "left_tentacle_segments",
+        "right_tentacle_segments",
+        "severed_arm_fx",
+        "bouncing_cocoon_projectile",
+        "impact_fx"
+      ],
+      "remainingContradictions": [
+        "GameFAQ describes cocoon projectiles that do not hatch in that encounter; wiki words them as immature cocooned creatures",
+        "Number of moving segments and body palette need game-frame confirmation"
+      ],
+      "next": "Inspect stage 3 full boss attack and separate moving tentacles, main head hurtbox and projectile",
+      "approvedOriginalFrames": [],
+      "licensedArtImported": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false
+    },
+    {
+      "id": "konami-p0-v105-starface",
+      "v92Id": "fandom-v92-174",
+      "communityName": "Starry-faced alien",
+      "gameGuideWorkingName": "Orange projectile-spitting alien in Power Loader section (possible, not proven)",
+      "gameTitle": "Aliens",
+      "developer": "Konami",
+      "year": 1990,
+      "platform": "GX875 arcade",
+      "sourceIds": [
+        "guide",
+        "wikiStar"
+      ],
+      "claimedMatchStatus": "POSSIBLE_SCENE_MATCH_IDENTITY_UNRESOLVED",
+      "stages": [
+        "Stage 3 - Power Loader"
+      ],
+      "gameplayByStage": [
+        {
+          "stage": "3",
+          "behavior": "Guide describes orange alien attacking from range with projectiles; wiki says star protrusions, vertical movement"
+        }
+      ],
+      "atomicParts": [
+        "star_shape_head_unverified",
+        "orange_or_brown_body_by_region",
+        "vertical_blocker_pose",
+        "ranged_round_separate",
+        "projectile_impact_fx"
+      ],
+      "remainingContradictions": [
+        "Guide says fire-like balls while community page calls attack acid: no projectile material confirmed",
+        "Guide does not explicitly name Starry-faced, so cannot promote alias to verified equivalence"
+      ],
+      "next": "Compare correct version Power Loader stage footage to original sprite and head protrusions before alias merge",
+      "approvedOriginalFrames": [],
+      "licensedArtImported": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false
+    }
+  ],
+  "counts": {
+    "existingP0IdsCovered": 3,
+    "strongCandidateAliases": 2,
+    "ambiguousCandidateAliases": 1,
+    "corroboratingManualPages": 0,
+    "newOfficialCastes": 0,
+    "approvedOriginalFrames": 0,
+    "licensedSpritePNGs": 0,
+    "gameplayImplemented": 0
+  },
+  "prohibitions": {
+    "sourceNameIsNotOfficialCanonNaming": true,
+    "noAutomaticTitleCrossGameMerge": true,
+    "guideCannotReplaceFrames": true,
+    "projectilesMustBeSeparate": true,
+    "multipleBossEncountersNotMultipleSpecies": true,
+    "copyingOriginalAssetsNeedsRights": true
+  }
+}
