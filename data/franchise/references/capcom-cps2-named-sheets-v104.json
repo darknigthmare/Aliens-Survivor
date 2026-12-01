@@ -1,0 +1,671 @@
+{
+  "schemaVersion": 1,
+  "version": "v1.04",
+  "asOf": "2026-12-01",
+  "centralRepository": "darknigthmare/alien_base",
+  "consumerRepository": "darknigthmare/Aliens-Survivor",
+  "indexSource": {
+    "url": "https://www.spriters-resource.com/arcade/alienvspredator/",
+    "type": "THIRD_PARTY_PIXEL_ART_EXTRACTION_INDEX",
+    "originalGame": "Capcom arcade Alien vs Predator 1994",
+    "originalGameEvidence": "https://www.mobygames.com/game/63136/alien-vs-predator/",
+    "accessedOn": "2026-12-01",
+    "copyrightClearance": false
+  },
+  "titleAndEditionGate": "Do not use Capcom arcade 1994 for Alien vs Predator 1999 Rebellion, Capcom 1994 vs Konami 1990 Aliens, Jaguar 1994, AVP film, NECA toys or MUGEN fan sprites.",
+  "totals": {
+    "listedAssets": 24,
+    "playableCharacterNamedPages": 3,
+    "enemiesBossesNamedPages": 19,
+    "miscellaneousIndexOnly": 2,
+    "namedPages": 22,
+    "xenomorphAndLifeCycleNamedPages": 11,
+    "hivePropNamedPages": 1,
+    "nonXenomorphEnemyEquipmentNamedPages": 7,
+    "additionalNamedPageLocatorsComparedWithV97Four": 18,
+    "p1ExactEntityLinked": 4,
+    "fullyReviewedLicensedSprites": 0,
+    "approvedViews": 0,
+    "gameplayImplemented": 0
+  },
+  "rows": [
+    {
+      "id": "cps2-v104-01",
+      "name": "Dutch Schaefer",
+      "assetId": 56381,
+      "sourceUrl": "https://www.spriters-resource.com/arcade/alienvspredator/asset/56381/",
+      "archiveSection": "playable",
+      "medium": "Alien vs. Predator (Capcom CPS2, 1994 arcade)",
+      "entityRole": "human_playable",
+      "atomicPartsToCheck": [
+        "cybernetic_arm",
+        "smartgun_muzzle",
+        "body_pose",
+        "gunfire_fx"
+      ],
+      "sourceEvidenceState": "THIRD_PARTY_NAMED_SHEET_PAGE_EXISTS",
+      "editionExact": "1994 Capcom CPS2 arcade, build region for each frame UNCHECKED",
+      "sourcePixelFramesIndividuallyInspected": false,
+      "sourceSheetFrameCountAudited": false,
+      "opposingOrOverheadViewAuthentic": false,
+      "sourceRightsCleared": false,
+      "licensedSpriteCopied": false,
+      "productionApproved": false,
+      "gameplayImplemented": false
+    },
+    {
+      "id": "cps2-v104-02",
+      "name": "Lt. Linn Kurosawa",
+      "assetId": 32995,
+      "sourceUrl": "https://www.spriters-resource.com/arcade/alienvspredator/asset/32995/",
+      "archiveSection": "playable",
+      "medium": "Alien vs. Predator (Capcom CPS2, 1994 arcade)",
+      "entityRole": "human_playable",
+      "atomicPartsToCheck": [
+        "sword",
+        "body_pose",
+        "melee_trail",
+        "projectile_if_present"
+      ],
+      "sourceEvidenceState": "THIRD_PARTY_NAMED_SHEET_PAGE_EXISTS",
+      "editionExact": "1994 Capcom CPS2 arcade, build region for each frame UNCHECKED",
+      "sourcePixelFramesIndividuallyInspected": false,
+      "sourceSheetFrameCountAudited": false,
+      "opposingOrOverheadViewAuthentic": false,
+      "sourceRightsCleared": false,
+      "licensedSpriteCopied": false,
+      "productionApproved": false,
+      "gameplayImplemented": false
+    },
+    {
+      "id": "cps2-v104-03",
+      "name": "Predator Warrior",
+      "assetId": 52834,
+      "sourceUrl": "https://www.spriters-resource.com/arcade/alienvspredator/asset/52834/",
+      "archiveSection": "playable",
+      "medium": "Alien vs. Predator (Capcom CPS2, 1994 arcade)",
+      "entityRole": "predator_playable",
+      "atomicPartsToCheck": [
+        "body",
+        "wristblades",
+        "plasma_weapon",
+        "melee_vfx"
+      ],
+      "sourceEvidenceState": "THIRD_PARTY_NAMED_SHEET_PAGE_EXISTS",
+      "editionExact": "1994 Capcom CPS2 arcade, build region for each frame UNCHECKED",
+      "sourcePixelFramesIndividuallyInspected": false,
+      "sourceSheetFrameCountAudited": false,
+      "opposingOrOverheadViewAuthentic": false,
+      "sourceRightsCleared": false,
+      "licensedSpriteCopied": false,
+      "productionApproved": false,
+      "gameplayImplemented": false
+    },
+    {
+      "id": "cps2-v104-04",
+      "name": "Alien",
+      "assetId": 21042,
+      "sourceUrl": "https://www.spriters-resource.com/arcade/alienvspredator/asset/21042/",
+      "archiveSection": "enemy_boss",
+      "medium": "Alien vs. Predator (Capcom CPS2, 1994 arcade)",
+      "entityRole": "xeno_group_or_unspecified",
+      "atomicPartsToCheck": [
+        "head",
+        "torso",
+        "tail",
+        "attack_pose"
+      ],
+      "sourceEvidenceState": "THIRD_PARTY_NAMED_SHEET_PAGE_EXISTS",
+      "editionExact": "1994 Capcom CPS2 arcade, build region for each frame UNCHECKED",
+      "sourcePixelFramesIndividuallyInspected": false,
+      "sourceSheetFrameCountAudited": false,
+      "opposingOrOverheadViewAuthentic": false,
+      "sourceRightsCleared": false,
+      "licensedSpriteCopied": false,
+      "productionApproved": false,
+      "gameplayImplemented": false
+    },
+    {
+      "id": "cps2-v104-05",
+      "name": "Alien Defender",
+      "assetId": 52866,
+      "sourceUrl": "https://www.spriters-resource.com/arcade/alienvspredator/asset/52866/",
+      "archiveSection": "enemy_boss",
+      "medium": "Alien vs. Predator (Capcom CPS2, 1994 arcade)",
+      "entityRole": "xeno_game_variant",
+      "atomicPartsToCheck": [
+        "head",
+        "guarding_arms",
+        "body",
+        "block_fx"
+      ],
+      "sourceEvidenceState": "THIRD_PARTY_NAMED_SHEET_PAGE_EXISTS",
+      "editionExact": "1994 Capcom CPS2 arcade, build region for each frame UNCHECKED",
+      "sourcePixelFramesIndividuallyInspected": false,
+      "sourceSheetFrameCountAudited": false,
+      "opposingOrOverheadViewAuthentic": false,
+      "sourceRightsCleared": false,
+      "licensedSpriteCopied": false,
+      "productionApproved": false,
+      "gameplayImplemented": false
+    },
+    {
+      "id": "cps2-v104-06",
+      "name": "Alien Queen",
+      "assetId": 102122,
+      "sourceUrl": "https://www.spriters-resource.com/arcade/alienvspredator/asset/102122/",
+      "archiveSection": "enemy_boss",
+      "medium": "Alien vs. Predator (Capcom CPS2, 1994 arcade)",
+      "entityRole": "xeno_named_boss",
+      "atomicPartsToCheck": [
+        "crown",
+        "queen_body",
+        "ovipositor_if_shown",
+        "tail",
+        "damage_fx"
+      ],
+      "sourceEvidenceState": "THIRD_PARTY_NAMED_SHEET_PAGE_EXISTS",
+      "editionExact": "1994 Capcom CPS2 arcade, build region for each frame UNCHECKED",
+      "sourcePixelFramesIndividuallyInspected": false,
+      "sourceSheetFrameCountAudited": false,
+      "opposingOrOverheadViewAuthentic": false,
+      "sourceRightsCleared": false,
+      "licensedSpriteCopied": false,
+      "productionApproved": false,
+      "gameplayImplemented": false
+    },
+    {
+      "id": "cps2-v104-07",
+      "name": "Alien Smasher",
+      "assetId": 52835,
+      "sourceUrl": "https://www.spriters-resource.com/arcade/alienvspredator/asset/52835/",
+      "archiveSection": "enemy_boss",
+      "medium": "Alien vs. Predator (Capcom CPS2, 1994 arcade)",
+      "entityRole": "xeno_game_variant",
+      "atomicPartsToCheck": [
+        "head",
+        "heavy_body",
+        "charge_pose",
+        "impact_fx"
+      ],
+      "sourceEvidenceState": "THIRD_PARTY_NAMED_SHEET_PAGE_EXISTS",
+      "editionExact": "1994 Capcom CPS2 arcade, build region for each frame UNCHECKED",
+      "sourcePixelFramesIndividuallyInspected": false,
+      "sourceSheetFrameCountAudited": false,
+      "opposingOrOverheadViewAuthentic": false,
+      "sourceRightsCleared": false,
+      "licensedSpriteCopied": false,
+      "productionApproved": false,
+      "gameplayImplemented": false
+    },
+    {
+      "id": "cps2-v104-08",
+      "name": "Alien Stalker",
+      "assetId": 52836,
+      "sourceUrl": "https://www.spriters-resource.com/arcade/alienvspredator/asset/52836/",
+      "archiveSection": "enemy_boss",
+      "medium": "Alien vs. Predator (Capcom CPS2, 1994 arcade)",
+      "entityRole": "xeno_game_variant",
+      "atomicPartsToCheck": [
+        "body",
+        "head",
+        "tail",
+        "crawl_pose"
+      ],
+      "sourceEvidenceState": "THIRD_PARTY_NAMED_SHEET_PAGE_EXISTS",
+      "editionExact": "1994 Capcom CPS2 arcade, build region for each frame UNCHECKED",
+      "sourcePixelFramesIndividuallyInspected": false,
+      "sourceSheetFrameCountAudited": false,
+      "opposingOrOverheadViewAuthentic": false,
+      "sourceRightsCleared": false,
+      "licensedSpriteCopied": false,
+      "productionApproved": false,
+      "gameplayImplemented": false
+    },
+    {
+      "id": "cps2-v104-09",
+      "name": "Alien Warrior",
+      "assetId": 25157,
+      "sourceUrl": "https://www.spriters-resource.com/arcade/alienvspredator/asset/25157/",
+      "archiveSection": "enemy_boss",
+      "medium": "Alien vs. Predator (Capcom CPS2, 1994 arcade)",
+      "entityRole": "xeno_game_variant",
+      "atomicPartsToCheck": [
+        "head",
+        "body",
+        "tail",
+        "attack_pose"
+      ],
+      "sourceEvidenceState": "THIRD_PARTY_NAMED_SHEET_PAGE_EXISTS",
+      "editionExact": "1994 Capcom CPS2 arcade, build region for each frame UNCHECKED",
+      "sourcePixelFramesIndividuallyInspected": false,
+      "sourceSheetFrameCountAudited": false,
+      "opposingOrOverheadViewAuthentic": false,
+      "sourceRightsCleared": false,
+      "licensedSpriteCopied": false,
+      "productionApproved": false,
+      "gameplayImplemented": false
+    },
+    {
+      "id": "cps2-v104-10",
+      "name": "Chestburster",
+      "assetId": 25158,
+      "sourceUrl": "https://www.spriters-resource.com/arcade/alienvspredator/asset/25158/",
+      "archiveSection": "enemy_boss",
+      "medium": "Alien vs. Predator (Capcom CPS2, 1994 arcade)",
+      "entityRole": "xeno_lifecycle_stage",
+      "atomicPartsToCheck": [
+        "head",
+        "torso",
+        "emergence_fx",
+        "movement"
+      ],
+      "sourceEvidenceState": "THIRD_PARTY_NAMED_SHEET_PAGE_EXISTS",
+      "editionExact": "1994 Capcom CPS2 arcade, build region for each frame UNCHECKED",
+      "sourcePixelFramesIndividuallyInspected": false,
+      "sourceSheetFrameCountAudited": false,
+      "opposingOrOverheadViewAuthentic": false,
+      "sourceRightsCleared": false,
+      "licensedSpriteCopied": false,
+      "productionApproved": false,
+      "gameplayImplemented": false
+    },
+    {
+      "id": "cps2-v104-11",
+      "name": "Chrysalis",
+      "assetId": 55354,
+      "sourceUrl": "https://www.spriters-resource.com/arcade/alienvspredator/asset/55354/",
+      "archiveSection": "enemy_boss",
+      "medium": "Alien vs. Predator (Capcom CPS2, 1994 arcade)",
+      "entityRole": "xeno_game_variant",
+      "atomicPartsToCheck": [
+        "shell",
+        "spined_body",
+        "limbs",
+        "tail",
+        "attack_pose"
+      ],
+      "sourceEvidenceState": "THIRD_PARTY_NAMED_SHEET_PAGE_EXISTS",
+      "editionExact": "1994 Capcom CPS2 arcade, build region for each frame UNCHECKED",
+      "sourcePixelFramesIndividuallyInspected": false,
+      "sourceSheetFrameCountAudited": false,
+      "opposingOrOverheadViewAuthentic": false,
+      "sourceRightsCleared": false,
+      "licensedSpriteCopied": false,
+      "productionApproved": false,
+      "gameplayImplemented": false
+    },
+    {
+      "id": "cps2-v104-12",
+      "name": "Corporal",
+      "assetId": 56422,
+      "sourceUrl": "https://www.spriters-resource.com/arcade/alienvspredator/asset/56422/",
+      "archiveSection": "enemy_boss",
+      "medium": "Alien vs. Predator (Capcom CPS2, 1994 arcade)",
+      "entityRole": "human_or_game_fighter",
+      "atomicPartsToCheck": [
+        "human_body",
+        "uniform",
+        "held_weapon",
+        "muzzle_fx"
+      ],
+      "sourceEvidenceState": "THIRD_PARTY_NAMED_SHEET_PAGE_EXISTS",
+      "editionExact": "1994 Capcom CPS2 arcade, build region for each frame UNCHECKED",
+      "sourcePixelFramesIndividuallyInspected": false,
+      "sourceSheetFrameCountAudited": false,
+      "opposingOrOverheadViewAuthentic": false,
+      "sourceRightsCleared": false,
+      "licensedSpriteCopied": false,
+      "productionApproved": false,
+      "gameplayImplemented": false
+    },
+    {
+      "id": "cps2-v104-13",
+      "name": "Egg Chamber",
+      "assetId": 113847,
+      "sourceUrl": "https://www.spriters-resource.com/arcade/alienvspredator/asset/113847/",
+      "archiveSection": "enemy_boss",
+      "medium": "Alien vs. Predator (Capcom CPS2, 1994 arcade)",
+      "entityRole": "hive_prop_not_biological_caste",
+      "atomicPartsToCheck": [
+        "chamber_structure",
+        "ovomorph_elements",
+        "opening_segments",
+        "environment_fx"
+      ],
+      "sourceEvidenceState": "THIRD_PARTY_NAMED_SHEET_PAGE_EXISTS",
+      "editionExact": "1994 Capcom CPS2 arcade, build region for each frame UNCHECKED",
+      "sourcePixelFramesIndividuallyInspected": false,
+      "sourceSheetFrameCountAudited": false,
+      "opposingOrOverheadViewAuthentic": false,
+      "sourceRightsCleared": false,
+      "licensedSpriteCopied": false,
+      "productionApproved": false,
+      "gameplayImplemented": false
+    },
+    {
+      "id": "cps2-v104-14",
+      "name": "Face Hugger",
+      "assetId": 25159,
+      "sourceUrl": "https://www.spriters-resource.com/arcade/alienvspredator/asset/25159/",
+      "archiveSection": "enemy_boss",
+      "medium": "Alien vs. Predator (Capcom CPS2, 1994 arcade)",
+      "entityRole": "xeno_lifecycle_stage",
+      "atomicPartsToCheck": [
+        "body",
+        "legs",
+        "tail",
+        "leap"
+      ],
+      "sourceEvidenceState": "THIRD_PARTY_NAMED_SHEET_PAGE_EXISTS",
+      "editionExact": "1994 Capcom CPS2 arcade, build region for each frame UNCHECKED",
+      "sourcePixelFramesIndividuallyInspected": false,
+      "sourceSheetFrameCountAudited": false,
+      "opposingOrOverheadViewAuthentic": false,
+      "sourceRightsCleared": false,
+      "licensedSpriteCopied": false,
+      "productionApproved": false,
+      "gameplayImplemented": false
+    },
+    {
+      "id": "cps2-v104-15",
+      "name": "General Bush",
+      "assetId": 108992,
+      "sourceUrl": "https://www.spriters-resource.com/arcade/alienvspredator/asset/108992/",
+      "archiveSection": "enemy_boss",
+      "medium": "Alien vs. Predator (Capcom CPS2, 1994 arcade)",
+      "entityRole": "human_or_game_fighter",
+      "atomicPartsToCheck": [
+        "uniform",
+        "weapon",
+        "human_body",
+        "attack_fx"
+      ],
+      "sourceEvidenceState": "THIRD_PARTY_NAMED_SHEET_PAGE_EXISTS",
+      "editionExact": "1994 Capcom CPS2 arcade, build region for each frame UNCHECKED",
+      "sourcePixelFramesIndividuallyInspected": false,
+      "sourceSheetFrameCountAudited": false,
+      "opposingOrOverheadViewAuthentic": false,
+      "sourceRightsCleared": false,
+      "licensedSpriteCopied": false,
+      "productionApproved": false,
+      "gameplayImplemented": false
+    },
+    {
+      "id": "cps2-v104-16",
+      "name": "Mad Predator",
+      "assetId": 77811,
+      "sourceUrl": "https://www.spriters-resource.com/arcade/alienvspredator/asset/77811/",
+      "archiveSection": "enemy_boss",
+      "medium": "Alien vs. Predator (Capcom CPS2, 1994 arcade)",
+      "entityRole": "predator_named_enemy",
+      "atomicPartsToCheck": [
+        "yautja_body",
+        "mask_or_head",
+        "weapons",
+        "attack_fx"
+      ],
+      "sourceEvidenceState": "THIRD_PARTY_NAMED_SHEET_PAGE_EXISTS",
+      "editionExact": "1994 Capcom CPS2 arcade, build region for each frame UNCHECKED",
+      "sourcePixelFramesIndividuallyInspected": false,
+      "sourceSheetFrameCountAudited": false,
+      "opposingOrOverheadViewAuthentic": false,
+      "sourceRightsCleared": false,
+      "licensedSpriteCopied": false,
+      "productionApproved": false,
+      "gameplayImplemented": false
+    },
+    {
+      "id": "cps2-v104-17",
+      "name": "Power Loader",
+      "assetId": 102024,
+      "sourceUrl": "https://www.spriters-resource.com/arcade/alienvspredator/asset/102024/",
+      "archiveSection": "enemy_boss",
+      "medium": "Alien vs. Predator (Capcom CPS2, 1994 arcade)",
+      "entityRole": "human_vehicle_equipment",
+      "atomicPartsToCheck": [
+        "loader_frame",
+        "mechanical_arms",
+        "claws",
+        "pilot_if_shown",
+        "impact_fx"
+      ],
+      "sourceEvidenceState": "THIRD_PARTY_NAMED_SHEET_PAGE_EXISTS",
+      "editionExact": "1994 Capcom CPS2 arcade, build region for each frame UNCHECKED",
+      "sourcePixelFramesIndividuallyInspected": false,
+      "sourceSheetFrameCountAudited": false,
+      "opposingOrOverheadViewAuthentic": false,
+      "sourceRightsCleared": false,
+      "licensedSpriteCopied": false,
+      "productionApproved": false,
+      "gameplayImplemented": false
+    },
+    {
+      "id": "cps2-v104-18",
+      "name": "Private",
+      "assetId": 52867,
+      "sourceUrl": "https://www.spriters-resource.com/arcade/alienvspredator/asset/52867/",
+      "archiveSection": "enemy_boss",
+      "medium": "Alien vs. Predator (Capcom CPS2, 1994 arcade)",
+      "entityRole": "human_or_game_fighter",
+      "atomicPartsToCheck": [
+        "body",
+        "uniform",
+        "weapon",
+        "hurt"
+      ],
+      "sourceEvidenceState": "THIRD_PARTY_NAMED_SHEET_PAGE_EXISTS",
+      "editionExact": "1994 Capcom CPS2 arcade, build region for each frame UNCHECKED",
+      "sourcePixelFramesIndividuallyInspected": false,
+      "sourceSheetFrameCountAudited": false,
+      "opposingOrOverheadViewAuthentic": false,
+      "sourceRightsCleared": false,
+      "licensedSpriteCopied": false,
+      "productionApproved": false,
+      "gameplayImplemented": false
+    },
+    {
+      "id": "cps2-v104-19",
+      "name": "Razor Claws",
+      "assetId": 102110,
+      "sourceUrl": "https://www.spriters-resource.com/arcade/alienvspredator/asset/102110/",
+      "archiveSection": "enemy_boss",
+      "medium": "Alien vs. Predator (Capcom CPS2, 1994 arcade)",
+      "entityRole": "xeno_game_variant",
+      "atomicPartsToCheck": [
+        "giant_foreclaws",
+        "body",
+        "tail",
+        "claw_trail"
+      ],
+      "sourceEvidenceState": "THIRD_PARTY_NAMED_SHEET_PAGE_EXISTS",
+      "editionExact": "1994 Capcom CPS2 arcade, build region for each frame UNCHECKED",
+      "sourcePixelFramesIndividuallyInspected": false,
+      "sourceSheetFrameCountAudited": false,
+      "opposingOrOverheadViewAuthentic": false,
+      "sourceRightsCleared": false,
+      "licensedSpriteCopied": false,
+      "productionApproved": false,
+      "gameplayImplemented": false
+    },
+    {
+      "id": "cps2-v104-20",
+      "name": "Royal Guard",
+      "assetId": 55355,
+      "sourceUrl": "https://www.spriters-resource.com/arcade/alienvspredator/asset/55355/",
+      "archiveSection": "enemy_boss",
+      "medium": "Alien vs. Predator (Capcom CPS2, 1994 arcade)",
+      "entityRole": "xeno_game_variant",
+      "atomicPartsToCheck": [
+        "crown_or_head",
+        "torso",
+        "defensive_limb",
+        "attack_pose",
+        "tail"
+      ],
+      "sourceEvidenceState": "THIRD_PARTY_NAMED_SHEET_PAGE_EXISTS",
+      "editionExact": "1994 Capcom CPS2 arcade, build region for each frame UNCHECKED",
+      "sourcePixelFramesIndividuallyInspected": false,
+      "sourceSheetFrameCountAudited": false,
+      "opposingOrOverheadViewAuthentic": false,
+      "sourceRightsCleared": false,
+      "licensedSpriteCopied": false,
+      "productionApproved": false,
+      "gameplayImplemented": false
+    },
+    {
+      "id": "cps2-v104-21",
+      "name": "Sergeant",
+      "assetId": 55356,
+      "sourceUrl": "https://www.spriters-resource.com/arcade/alienvspredator/asset/55356/",
+      "archiveSection": "enemy_boss",
+      "medium": "Alien vs. Predator (Capcom CPS2, 1994 arcade)",
+      "entityRole": "human_or_game_fighter",
+      "atomicPartsToCheck": [
+        "body",
+        "rank_uniform",
+        "weapon",
+        "gun_fx"
+      ],
+      "sourceEvidenceState": "THIRD_PARTY_NAMED_SHEET_PAGE_EXISTS",
+      "editionExact": "1994 Capcom CPS2 arcade, build region for each frame UNCHECKED",
+      "sourcePixelFramesIndividuallyInspected": false,
+      "sourceSheetFrameCountAudited": false,
+      "opposingOrOverheadViewAuthentic": false,
+      "sourceRightsCleared": false,
+      "licensedSpriteCopied": false,
+      "productionApproved": false,
+      "gameplayImplemented": false
+    },
+    {
+      "id": "cps2-v104-22",
+      "name": "Zombies",
+      "assetId": 197416,
+      "sourceUrl": "https://www.spriters-resource.com/arcade/alienvspredator/asset/197416/",
+      "archiveSection": "enemy_boss",
+      "medium": "Alien vs. Predator (Capcom CPS2, 1994 arcade)",
+      "entityRole": "infected_human_group",
+      "atomicPartsToCheck": [
+        "infected_host_body",
+        "human_clothes",
+        "attack_pose",
+        "infection_fx"
+      ],
+      "sourceEvidenceState": "THIRD_PARTY_NAMED_SHEET_PAGE_EXISTS",
+      "editionExact": "1994 Capcom CPS2 arcade, build region for each frame UNCHECKED",
+      "sourcePixelFramesIndividuallyInspected": false,
+      "sourceSheetFrameCountAudited": false,
+      "opposingOrOverheadViewAuthentic": false,
+      "sourceRightsCleared": false,
+      "licensedSpriteCopied": false,
+      "productionApproved": false,
+      "gameplayImplemented": false
+    }
+  ],
+  "miscellanyIndexOnly": [
+    {
+      "name": "APC",
+      "kind": "vehicle_or_stage_prop",
+      "indexSourceUrl": "https://www.spriters-resource.com/arcade/alienvspredator/",
+      "directSheetUrlVerified": false
+    },
+    {
+      "name": "Character Select",
+      "kind": "menu_ui",
+      "indexSourceUrl": "https://www.spriters-resource.com/arcade/alienvspredator/",
+      "directSheetUrlVerified": false
+    }
+  ],
+  "v97NamedSourceExactMappings": [
+    {
+      "name": "Chrysalis",
+      "originV92Id": "fandom-v92-037",
+      "assetId": 55354,
+      "relation": "same_game_exact_sheet_name_not_in_game_sprite_approval"
+    },
+    {
+      "name": "Alien Defender",
+      "originV92Id": "fandom-v92-043",
+      "assetId": 52866,
+      "relation": "same_game_exact_sheet_name_not_in_game_sprite_approval"
+    },
+    {
+      "name": "Razor Claws",
+      "originV92Id": "fandom-v92-150",
+      "assetId": 102110,
+      "relation": "same_game_exact_sheet_name_not_in_game_sprite_approval"
+    },
+    {
+      "name": "Alien Smasher",
+      "originV92Id": "fandom-v92-172",
+      "assetId": 52835,
+      "relation": "same_game_exact_sheet_name_not_in_game_sprite_approval"
+    }
+  ],
+  "negativeSourceFindings": [
+    {
+      "name": "Arachnoid",
+      "originV92Id": "fandom-v92-015",
+      "status": "NO_SEPARATE_NAMED_SHEET_IN_CURRENT_INDEX",
+      "next": "Inspect original 1994 arcade game scene and verify separately; not license another Arachnoid NECA toy as CPS2 pixel model"
+    },
+    {
+      "name": "Palatine",
+      "originV92Id": "fandom-v92-122",
+      "status": "NO_IDENTITY_EQUIVALENCE_WITH_ROYAL_GUARD",
+      "next": "Comics/RPG Palatine identity separate from Capcom Royal Guard sheet"
+    },
+    {
+      "name": "Egg-shaped Alien",
+      "originV92Id": "fandom-v92-051",
+      "status": "BELONGS_TO_DIFFERENT_GAME_KONAMI_1990",
+      "next": "Konami GX875 not Capcom CPS2; no crossgame image swap"
+    },
+    {
+      "name": "Walled alien",
+      "originV92Id": "fandom-v92-200",
+      "status": "BELONGS_TO_DIFFERENT_GAME_KONAMI_1990",
+      "next": "No reuse of Capcom Egg Chamber as Konami wall boss"
+    },
+    {
+      "name": "Dog Queen",
+      "originV92Id": "fandom-v92-045",
+      "status": "BELONGS_TO_DIFFERENT_GAME_ALIEN3_SNES",
+      "next": "Verify SNES retail boss source"
+    }
+  ],
+  "corrections": [
+    {
+      "key": "alien-queen-sheet-exists",
+      "fact": "Alien Queen named archive sheet indexed (asset 102122), uploaded 2018; older 2017 comments saying sheet missing are stale.",
+      "notProven": "Queen 1:1 turnaround, full animation, stage variants or redistribution permission"
+    },
+    {
+      "key": "royal-guard-sheet-exists",
+      "fact": "Royal Guard named sheet indexed (asset 55355); archive entity name does not equal Palatine.",
+      "notProven": "Crossover caste equivalence or biospecies"
+    },
+    {
+      "key": "human-object-classes",
+      "fact": "Corporal, Sergeant, Private, General Bush, Mad Predator, Power Loader and Zombies listed under Enemies & Bosses; category does NOT make these seven Xenomorph forms.",
+      "notProven": "Exact individual identity or attack from bare sheet title"
+    },
+    {
+      "key": "chamber-is-prop",
+      "fact": "Egg Chamber named archive sheet is a hive environment/prop, not new biological Queen subtype.",
+      "notProven": "All chamber components and 3D views"
+    },
+    {
+      "key": "arachnoid-not-listed",
+      "fact": "No separately named Arachnoid sheet in the archive's 24 current listings.",
+      "notProven": "The alien's absence from the actual arcade game"
+    }
+  ],
+  "licenseAndProduction": {
+    "noPixelArtBinaryStored": true,
+    "noVideoAudioDownloaded": true,
+    "noRightsGranted": true,
+    "onlyThirdPartyPageLocatorsStored": true,
+    "allRendersStillResearchOnly": true
+  }
+}
