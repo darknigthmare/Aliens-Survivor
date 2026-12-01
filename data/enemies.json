@@ -63,6 +63,9 @@
     {
       "id": "xeno_chestburster",
       "name": "Chestburster",
+      "prototypeMission": "mission_containment",
+      "prototypeArt": "data/chestburster-motion.v109.json",
+      "filmResearch": "data/franchise/references/aliens-1986-chestburster-konami-armament-v109.json",
       "continuity": "F86",
       "sourceStatus": "unverified_visual_reference",
       "role": "scripted_larva",

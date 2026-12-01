@@ -1,10 +1,10 @@
 # ALIENS: SURVIVOR
 
-**Bible de jeu et prototype v1.08 · 1er décembre 2026**
+**Bible de jeu et prototype v1.09 · 1er décembre 2026**
 
 Fan-project non officiel : un **survivor-like de survie horrifique dans l'univers Alien**, avec la boucle de progression et les hordes de Vampire Survivors, mais une direction artistique 2D cinématographique fidèle aux références, et une identité de gameplay propre (détecteur de mouvements, acide, munitions, escouade, extraction et reines).
 
-> Le [prototype jouable](prototype/README.md) propose Extraction, Archives, l’exercice d’éclosion et la défense du hangar. Ce dernier contrat permet de déployer la sentinelle d’*Aliens*, de suivre sa rotation entre deux assauts et d’évacuer à l’ouest. Le jeu utilise treize sprites de travail, dont les poses de réception et de redressement du Facehugger. La [bible v1.08](docs/bible/140_SENTINELLE_ET_REPRISE_FACEHUGGER_V108.md) documente les références et les angles qui restent à valider.
+> Le [prototype jouable](prototype/README.md) propose cinq contrats. Dans **Confinement du Chestburster**, le Marine doit arriver au clapet avant la larve, la récupérer vivante et rejoindre le point d’extraction. Les autres contrats sont Extraction, Archives, Exercice d’éclosion et Défense du hangar.
 
 Le chapitre 141 repère deux salves de la Reine dans l’arcade de Konami et précise ce qui reste à vérifier dans l’édition japonaise. [Revoir les séquences](docs/bible/141_REINE_KONAMI_ATTAQUE_DISTANCE.md)
 
@@ -243,3 +243,9 @@ Le [chapitre 138](docs/bible/138_CAPCOM_CPS2_REPLAY_POSES_V106.md) situe sept re
 Le Facehugger alterne deux appuis selon la distance parcourue. Il se ramasse, annonce la direction de son saut et poursuit sur sa lancée quand le Marine l’esquive. Le détecteur équipé en arme principale ou en soutien affiche les contacts du jeu dans le boîtier inspiré de l’accessoire de tournage. [Essayer le prototype](prototype/README.md) · [Poses et contrôle artistique](docs/art/FACEHUGGER_MOTION_V107.md) · [Module du détecteur](data/motion-tracker-viewer.v107.json)
 
 Le chapitre 139 situe l’essai de course de l’atelier de Stan Winston et la rencontre du bipède cuivré devant le Power Loader dans deux parties de l’arcade Konami. Le nom officiel de cet ennemi reste à établir. [Chapitre 139](docs/bible/139_FACEHUGGER_MOUVEMENT_KONAMI_POWER_LOADER_V107.md)
+
+## v1.09 — Confinement du Chestburster
+
+Le Chestburster dispose de trois poses par côté. La course alterne ses appuis selon la distance parcourue et change de profil à l’approche du conduit. Le bâti du clapet reste en place lorsque les battants se ferment. L’exercice de confinement a été conçu pour l’avant-poste original de Survivor. [Mode d’emploi](prototype/README.md) · [Registre des six poses](data/chestburster-motion.v109.json) · [Clapet de confinement](data/containment-vent-art.v109.json)
+
+La bible examine les deux marionnettes du film de 1986 et les références de leurs petits bras. Le dossier d’arcade recoupe les libellés des caisses dans le jeu de Konami avec sa notice. [Chapitre 142, sources et relevés de plans](docs/bible/142_CHESTBURSTER_ET_ARMES_KONAMI_V109.md)

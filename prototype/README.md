@@ -1,7 +1,15 @@
 # Prototype technique P0 — original outpost
 Lancer depuis la racine du dépôt avec `python3 -m http.server 8000`, puis ouvrir http://localhost:8000/prototype/. Sans dépendance ni réseau externe. Tests : `node --test prototype/*.test.mjs`.
 
-Pour construire une copie autonome à ouvrir directement dans un navigateur, lancer `python3 scripts/build_standalone.py Aliens-Survivor-v108.html` depuis la racine. Le fichier inclut les sept modules et les treize PNG du prototype.
+Pour construire une copie autonome à ouvrir directement dans un navigateur, lancer `python3 scripts/build_standalone.py Aliens-Survivor-v109.html` depuis la racine. Le fichier inclut les huit modules et les vingt et un PNG du prototype.
+
+## Confiner le Chestburster
+
+1. Choisir **Confinement du Chestburster**, puis **Nouvelle partie**. Le plateau de transport du spécimen se trouve juste à droite du Marine. **Interagir** l’ouvre.
+2. Pendant que la larve longe le hangar, couper vers le clapet marqué au nord-est. **Interagir** dans le cercle ferme le clapet. Le Chestburster change d’appui selon la distance parcourue et tourne vers le conduit.
+3. Lorsque le spécimen s’arrête contre le clapet fermé, **Interagir** le récupère. Rejoindre le cercle vert à l’ouest et interagir pour l’extraire vivant. Le laisser gagner le conduit ouvert ou le faire abattre par une sentinelle fait échouer le contrat.
+
+Le clavier utilise **E**, la manette son bouton de façade du bas et l’écran tactile le bouton **Interagir**. On peut reprendre la partie pendant la course, après la fermeture du clapet ou avec le spécimen récupéré. Le parcours de confinement et son clapet appartiennent à l’avant-poste original. Six dessins représentent les deux profils du Chestburster d’*Aliens* (1986). Le premier tronçon montre son côté droit, puis le virage et l’arrêt contre le clapet montrent le profil opposé. Chaque côté possède sa propre pose de repos et ses deux appuis de course.
 
 ## Essayer l’éclosion (1er décembre 2026)
 

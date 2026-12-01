@@ -20,3 +20,5 @@ Contrôler le tout avec `python3 scripts/validate_bible.py && python3 scripts/va
 Le [registre des sprites d’éclosion](hatchery-prototype-art.v106.json) suit les poses déjà utilisables en jeu pour les tâches historiques `art_xeno_ovomorph` et `art_xeno_facehugger`. Il consigne les chemins des PNG, leur empreinte et leur pivot.
 
 Les [quatre poses de mouvement du Facehugger](facehugger-motion.v107.json) et le [module de vision du détecteur](motion-tracker-viewer.v107.json) complètent les quatre exports de l’éclosion. Chaque registre identifie les références et les fichiers en jeu.
+
+La [fiche du Chestburster](chestburster-motion.v109.json) couvre le repos et deux phases de course dans les deux sens. Deux états du [clapet de l’avant-poste](containment-vent-art.v109.json) complètent le contrat de confinement. Les références et minutages sont dans le [registre documentaire](franchise/references/aliens-1986-chestburster-konami-armament-v109.json).

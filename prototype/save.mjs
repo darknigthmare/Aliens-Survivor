@@ -1,5 +1,5 @@
 // Versioned local save. Never stores API credentials or external assets.
-import {HUGGER_MOTION,initialHuggerMotion,create,restoreGrid,fits,floor,DOOR_DEFS,WEAPON_DEFS,ENEMY_CAP,SLOT_CAP,PASSIVE_IDS,passiveSlots,ELITE_TIMES,TICK,TILE,MISSION_DEFS,CACHE_DEFS,FREIGHT_STACKS,RAIL_TRACKS,rebuildNav} from "./core.mjs";
+import {CONTAINMENT,HUGGER_MOTION,initialHuggerMotion,create,restoreGrid,fits,floor,DOOR_DEFS,WEAPON_DEFS,ENEMY_CAP,SLOT_CAP,PASSIVE_IDS,passiveSlots,ELITE_TIMES,TICK,TILE,MISSION_DEFS,CACHE_DEFS,FREIGHT_STACKS,RAIL_TRACKS,rebuildNav} from "./core.mjs";
 export const SAVE_KEY="aliens-survivor-prototype-v1";
 const VERSION=5,LAYOUT_REVISION=2,MAX_CHARS=2000000;
 const omitted=new Set(["grid","nav","navLarge","navOrigin"]);
@@ -87,7 +87,13 @@ export function restoreRun(raw){
   }
   require(fits(s.grid,p.x,p.y,p.r),"position joueur");
   const enemyIds=new Set();
-  for(const e of d.enemies){require(point(e)&&["warrior","hugger","egg","elite","spitter","security_synth","ori_hatchling_cluster","ori_pressure_hunter","ori_hive_sentinel","ori_resin_worker","ori_acid_ambusher","ori_brine_runner","ori_slag_bulwark","ori_coolant_stalker","ori_chamber_guardian","ori_ash_guard","ori_flood_warrior","ori_drain_skimmer","ori_thermal_scout","ori_freight_runner","ori_duct_stalker","ori_conduit_lurker","ori_tunnel_burster","ori_scaffold_crawler","ori_rail_climber","ori_vacuum_stowaway"].includes(e.type)&&integer(e.id)&&e.id>0&&e.id<d.nextId&&!enemyIds.has(e.id)&&["hp","r","speed","damage","xp","nextHit","hatch"].every(k=>finite(e[k]))&&e.hp>0&&e.r>0&&e.r<=17&&e.speed>=0&&fits(s.grid,e.x,e.y,e.r),"ennemi");if(["spitter","security_synth","ori_acid_ambusher"].includes(e.type))require(integer(e.windup)&&e.windup<=(e.type==="ori_acid_ambusher"?42:36)&&integer(e.spitReady)&&finite(e.aimAngle),"attaque à distance");if(e.type==="ori_pressure_hunter")require(integer(e.chargeWindup)&&e.chargeWindup<=30&&integer(e.chargeTicks)&&e.chargeTicks<=28&&finite(e.chargeAngle)&&integer(e.chargeReady)&&integer(e.staggerUntil),"charge KESTREL");
+  for(const e of d.enemies){require(point(e)&&["warrior","hugger","egg","chestburster","elite","spitter","security_synth","ori_hatchling_cluster","ori_pressure_hunter","ori_hive_sentinel","ori_resin_worker","ori_acid_ambusher","ori_brine_runner","ori_slag_bulwark","ori_coolant_stalker","ori_chamber_guardian","ori_ash_guard","ori_flood_warrior","ori_drain_skimmer","ori_thermal_scout","ori_freight_runner","ori_duct_stalker","ori_conduit_lurker","ori_tunnel_burster","ori_scaffold_crawler","ori_rail_climber","ori_vacuum_stowaway"].includes(e.type)&&integer(e.id)&&e.id>0&&e.id<d.nextId&&!enemyIds.has(e.id)&&["hp","r","speed","damage","xp","nextHit","hatch"].every(k=>finite(e[k]))&&e.hp>0&&e.r>0&&e.r<=17&&e.speed>=0&&fits(s.grid,e.x,e.y,e.r),"ennemi");if(["spitter","security_synth","ori_acid_ambusher"].includes(e.type))require(integer(e.windup)&&e.windup<=(e.type==="ori_acid_ambusher"?42:36)&&integer(e.spitReady)&&finite(e.aimAngle),"attaque à distance");if(e.type==="ori_pressure_hunter")require(integer(e.chargeWindup)&&e.chargeWindup<=30&&integer(e.chargeTicks)&&e.chargeTicks<=28&&finite(e.chargeAngle)&&integer(e.chargeReady)&&integer(e.staggerUntil),"charge KESTREL");
+    if (e.type === "chestburster") {
+      require(d.missionId === "mission_containment" && [0,1].includes(e.leg) &&
+        finite(e.stride) && e.stride >= 0 && e.stride < CONTAINMENT.strideLength &&
+        e.speed === 102 && e.r === 6 && e.damage === 0 && e.xp === 0,
+        "course du Chestburster");
+    }
     if (e.type === "hugger") {
       // Saves through v1.06 have no animation or jump state.
       if (!Object.hasOwn(e,"motion")) e.motion = initialHuggerMotion(d.tick);
@@ -116,6 +122,32 @@ export function restoreRun(raw){
     if(e.type==="ori_rail_climber")require(integer(e.railIndex)&&e.railIndex<RAIL_TRACKS.length&&[0,1].includes(e.railTarget)&&finite(e.railAngle)&&integer(e.railWindup)&&e.railWindup<=23&&integer(e.railTicks)&&e.railTicks<=15&&integer(e.railReady),"grimpeur de rails");
     if(e.type==="ori_vacuum_stowaway")require(finite(e.hatchAngle)&&integer(e.hatchWindup)&&e.hatchWindup<=40&&integer(e.hatchTicks)&&e.hatchTicks<=20&&integer(e.hatchReady),"intrus de soute");
     if(e.finalElite!==undefined)require(e.type==="elite"&&typeof e.finalElite==="boolean","élite");if(e.stunUntil!==undefined)require(integer(e.stunUntil),"étourdissement");enemyIds.add(e.id);}
+  if (d.missionId === "mission_containment") {
+    const objective = d.containment;
+    require(record(objective) && typeof objective.shutterClosed === "boolean" &&
+      ["ready","fleeing","trapped","secured","escaped","destroyed"].includes(objective.phase),
+      "confinement");
+    const live = ["ready","fleeing","trapped"].includes(objective.phase);
+    const specimen = d.enemies[0];
+    require(d.enemies.length === (live ? 1 : 0) && (!live || specimen.type === "chestburster"),
+      "présence du spécimen");
+    const failed = ["escaped","destroyed"].includes(objective.phase);
+    require(failed ? d.state === "dead" : (d.state === "run" ||
+      (d.state === "won" && objective.phase === "secured")), "issue du confinement");
+    if (objective.phase === "ready") require(!objective.shutterClosed && specimen.leg === 0 &&
+      specimen.x === CONTAINMENT.tray.x && specimen.y === CONTAINMENT.tray.y, "plateau");
+    if (objective.phase === "fleeing") {
+      const from = specimen.leg === 0 ? CONTAINMENT.tray : CONTAINMENT.corner;
+      const to = specimen.leg === 0 ? CONTAINMENT.corner : CONTAINMENT.vent;
+      const via = Math.hypot(specimen.x-from.x,specimen.y-from.y) +
+        Math.hypot(specimen.x-to.x,specimen.y-to.y);
+      require(via - Math.hypot(to.x-from.x,to.y-from.y) < 0.001, "trajet de fuite");
+    }
+    if (objective.phase === "escaped") require(!objective.shutterClosed, "conduit de fuite");
+    if (["trapped","secured"].includes(objective.phase)) require(objective.shutterClosed, "clapet");
+    if (objective.phase === "trapped") require(specimen.leg === 1 &&
+      Math.hypot(specimen.x-CONTAINMENT.vent.x,specimen.y-CONTAINMENT.vent.y) < 0.001, "prise");
+  }
   require(d.enemies.filter(e => e.type==="hugger" &&
     (e.motion.phase==="coil" || e.motion.phase==="leap")).length <= 1, "bonds simultanés");
   for(const b of d.bullets){require(point(b)&&["vx","vy","damage","life"].every(k=>finite(b[k]))&&b.life>0&&b.damage>=0,"projectile");if(b.kind!==undefined)require(b.kind==="grenade"&&finite(b.blast)&&b.blast>0&&b.blast<=100,"grenade");if(b.pierce!==undefined)require(integer(b.pierce)&&b.pierce<=1&&Array.isArray(b.hitIds)&&b.hitIds.every(integer),"pénétration");}

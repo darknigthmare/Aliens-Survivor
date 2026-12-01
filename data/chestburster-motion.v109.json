@@ -1,0 +1,210 @@
+{
+  "version": "v1.09",
+  "work": "Aliens (1986)",
+  "entity": "xeno_chestburster",
+  "sizePx": [
+    512,
+    512
+  ],
+  "pivotUnit": "normalized_top_left",
+  "boundingBoxUnit": "left_top_right_exclusive_bottom_exclusive_at_alpha_64",
+  "referenceRegistry": "data/franchise/references/aliens-1986-chestburster-konami-armament-v109.json",
+  "sourceRecord": "f86-chestburster-workshop-views-v109",
+  "entityRegistry": "data/enemies.json",
+  "registration": "Contact ventral près de la naissance du cou. Même point du corps pour les six images.",
+  "authoredDirections": [
+    "east",
+    "west"
+  ],
+  "imageCount": 6,
+  "technicalStatus": "integrated_in_prototype",
+  "fidelityReview": "pending_art_approval",
+  "deferred": [
+    "orthographic_views_from_above_and_below",
+    "film_timing_comparison",
+    "floor_pose_reference",
+    "color_chart_for_original_skin"
+  ],
+  "sprites": [
+    {
+      "entity": "xeno_chestburster",
+      "pose": "rest",
+      "path": "assets/enemies/xeno_chestburster/aliens_1986/rest/east_000.png",
+      "facing": "east",
+      "projection": "elevated_lateral",
+      "pivotXY": [
+        0.65,
+        0.62
+      ],
+      "visibleBoundingBoxPx": [
+        28,
+        197,
+        479,
+        329
+      ],
+      "sha256": "29f9838d113d3374d9e6d3242a51d95e6bb9206da0bb49f4c82ab97652f1e0ae",
+      "masterSha256": "677b6c840f3ff9ce9a33d365016c2b6e08a3d19e921d9c5c538d79ff9e2e4778",
+      "masterSizePx": [
+        2172,
+        724
+      ],
+      "sourceTorsoContactPx": [
+        1463,
+        616
+      ],
+      "quality": "generated_prototype_art",
+      "artisticallyApproved": false,
+      "master": "masters/xeno_chestburster_rest_east.png"
+    },
+    {
+      "entity": "xeno_chestburster",
+      "pose": "scurry_a",
+      "path": "assets/enemies/xeno_chestburster/aliens_1986/scurry_a/east_000.png",
+      "facing": "east",
+      "projection": "elevated_lateral",
+      "pivotXY": [
+        0.65,
+        0.62
+      ],
+      "visibleBoundingBoxPx": [
+        125,
+        188,
+        487,
+        339
+      ],
+      "sha256": "fe6a80cbcd5f55c22a84219147fb9a44896455d1ab1ea8f8e94a7bee15d4ca16",
+      "masterSha256": "36d207221ad969c23c8feb567a756850bd5aadfb88523a0ed2c6a41ea9ffca3a",
+      "masterSizePx": [
+        1884,
+        835
+      ],
+      "sourceTorsoContactPx": [
+        1078,
+        698
+      ],
+      "quality": "generated_prototype_art",
+      "artisticallyApproved": false,
+      "master": "masters/xeno_chestburster_scurry_a_east.png"
+    },
+    {
+      "entity": "xeno_chestburster",
+      "pose": "scurry_b",
+      "path": "assets/enemies/xeno_chestburster/aliens_1986/scurry_b/east_000.png",
+      "facing": "east",
+      "projection": "elevated_lateral",
+      "pivotXY": [
+        0.65,
+        0.62
+      ],
+      "visibleBoundingBoxPx": [
+        81,
+        232,
+        502,
+        349
+      ],
+      "sha256": "93804e8c739e05b5105986bf66976a85cec35144b56bf9a834b364e2e6599445",
+      "masterSha256": "498eb34af45a13e2707ca2e5f4d3813f12fc77daf29895335e60bae49bfc4ec6",
+      "masterSizePx": [
+        2172,
+        724
+      ],
+      "sourceTorsoContactPx": [
+        1297,
+        530
+      ],
+      "quality": "generated_prototype_art",
+      "artisticallyApproved": false,
+      "master": "masters/xeno_chestburster_scurry_b_east.png"
+    },
+    {
+      "entity": "xeno_chestburster",
+      "pose": "rest",
+      "path": "assets/enemies/xeno_chestburster/aliens_1986/rest/west_000.png",
+      "facing": "west",
+      "projection": "elevated_lateral",
+      "pivotXY": [
+        0.35,
+        0.62
+      ],
+      "visibleBoundingBoxPx": [
+        33,
+        190,
+        484,
+        329
+      ],
+      "sha256": "9f6ff34575b76e1a3302030e2e73161aeff1fb404f0858992ee33a49364e02aa",
+      "masterSha256": "ed96c5f7d407b1a7c42394fb20c6cd893a83e418a65f668de71c9ccea75a4476",
+      "masterSizePx": [
+        2172,
+        724
+      ],
+      "sourceTorsoContactPx": [
+        709,
+        636
+      ],
+      "quality": "generated_prototype_art",
+      "artisticallyApproved": false,
+      "master": "masters/xeno_chestburster_rest_west.png"
+    },
+    {
+      "entity": "xeno_chestburster",
+      "pose": "scurry_a",
+      "path": "assets/enemies/xeno_chestburster/aliens_1986/scurry_a/west_000.png",
+      "facing": "west",
+      "projection": "elevated_lateral",
+      "pivotXY": [
+        0.35,
+        0.62
+      ],
+      "visibleBoundingBoxPx": [
+        25,
+        193,
+        388,
+        334
+      ],
+      "sha256": "1ffb00cf8b9e518fbe825de3aa0c57fc5f12a7b4fd624c20207d5a075f66decc",
+      "masterSha256": "480e22f0ab5a07855c3128dc7d96e871687a7c7cad0b5a8e014d6279383c655c",
+      "masterSizePx": [
+        1884,
+        835
+      ],
+      "sourceTorsoContactPx": [
+        792,
+        695
+      ],
+      "quality": "generated_prototype_art",
+      "artisticallyApproved": false,
+      "master": "masters/xeno_chestburster_scurry_a_west.png"
+    },
+    {
+      "entity": "xeno_chestburster",
+      "pose": "scurry_b",
+      "path": "assets/enemies/xeno_chestburster/aliens_1986/scurry_b/west_000.png",
+      "facing": "west",
+      "projection": "elevated_lateral",
+      "pivotXY": [
+        0.35,
+        0.62
+      ],
+      "visibleBoundingBoxPx": [
+        13,
+        230,
+        433,
+        351
+      ],
+      "sha256": "6f12be2cb667065627b384217c2839e0df7a44f3ba9662797d2e63f75e688756",
+      "masterSha256": "7e2c2f2385e8e807900b19be8272e92c79864a6a3d4438ec58b31a5d80d15edb",
+      "masterSizePx": [
+        2172,
+        724
+      ],
+      "sourceTorsoContactPx": [
+        866,
+        530
+      ],
+      "quality": "generated_prototype_art",
+      "artisticallyApproved": false,
+      "master": "masters/xeno_chestburster_scurry_b_west.png"
+    }
+  ]
+}

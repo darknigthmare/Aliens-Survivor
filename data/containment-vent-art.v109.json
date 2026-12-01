@@ -1,0 +1,45 @@
+{
+  "version": "v1.09",
+  "entity": "outpost_containment_vent",
+  "origin": "Aliens: Survivor, avant-poste original",
+  "sizePx": [
+    512,
+    512
+  ],
+  "design": "Clapet expérimental encastré dans le sol. Le bâti et ses quatre vis restent fixes. Deux plaques se rejoignent sur un joint central pour isoler le conduit.",
+  "projection": "Vue de dessus, pivot au centre du bâti.",
+  "sprites": [
+    {
+      "pose": "open",
+      "path": "assets/props/outpost_containment_vent/open/fixed_000.png",
+      "sha256": "e34379730d668fc4b0cff29dd51b3c23a0c6a7a18a17d050ffd483daeae37631",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "facing": "fixed",
+      "master": "masters/outpost_containment_vent_open.png",
+      "masterSha256": "ddbbdad43265f0523b3ecd2c4d14d58b96b7c35dc085d97f78d4a284220b7fb9",
+      "masterSizePx": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "pose": "closed",
+      "path": "assets/props/outpost_containment_vent/closed/fixed_000.png",
+      "sha256": "ba9286b3c78fa9456d950576ec3420a07e5a10418d8d91f7e1268cf64f389c0d",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "facing": "fixed",
+      "master": "masters/outpost_containment_vent_closed.png",
+      "masterSha256": "3a2e70735e3c79cdd1fc9c14df78878d0f4c9308f396231b927605193eb85987",
+      "masterSizePx": [
+        1254,
+        1254
+      ]
+    }
+  ]
+}

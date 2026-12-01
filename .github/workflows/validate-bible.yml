@@ -476,3 +476,4 @@ jobs:
         run: |
           node --check prototype/view.mjs
           node --test prototype/*.test.mjs
+          python3 scripts/build_standalone.py /tmp/Aliens-Survivor.html
