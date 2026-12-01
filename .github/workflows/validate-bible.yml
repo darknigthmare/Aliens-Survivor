@@ -442,6 +442,21 @@ jobs:
             /tmp/alien-fandom-v103-summary.json
             /tmp/alien-fandom-v103-review.csv
             data/franchise/references/fandom-214-evidence-rollup-v103.json
+      - name: Validate v1.04 exact Capcom CPS2 sprite pages and Konami GX875 edition differences
+        run: |
+          python3 scripts/validate_retro_source_v104.py
+          python3 scripts/export_retro_source_v104.py --summary > /tmp/alien-retro-v104-summary.json
+          python3 -c 'import json; d=json.load(open("/tmp/alien-retro-v104-summary.json")); assert d["sourceQARecords"] == 34 and d["namedCPS2Sheets"] == 22 and d["KonamiRegionRecords"] == 12 and d["approvedSprites"] == 0'
+          python3 scripts/export_retro_source_v104.py --csv > /tmp/alien-retro-v104-review.csv
+      - name: Archive retro exact-source and 1-to-1 QA dossiers v1.04
+        uses: actions/upload-artifact@v4
+        with:
+          name: aliens-retro-capcom-konami-34-v104
+          path: |
+            /tmp/alien-retro-v104-summary.json
+            /tmp/alien-retro-v104-review.csv
+            data/franchise/references/capcom-cps2-named-sheets-v104.json
+            data/franchise/references/konami-gx875-regional-sprite-matrix-v104.json
       - name: Setup Node for isolated simulation spike
         uses: actions/setup-node@v4
         with:
