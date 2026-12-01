@@ -483,3 +483,9 @@ jobs:
           test -s dist/index.html
           test -s dist/prototype/view.mjs
           test -s dist/prototype/galerie-guerrier.html
+      - name: Downloadable offline prototype
+        uses: actions/upload-artifact@v4
+        with:
+          name: Aliens-Survivor-hors-ligne
+          path: /tmp/Aliens-Survivor.html
+          if-no-files-found: error
