@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "version": "v1.06",
+  "asOf": "2026-12-01",
+  "authority": "darknigthmare/alien_base",
+  "consumer": "darknigthmare/Aliens-Survivor",
+  "editionObserved": {
+    "region": "Japon",
+    "buildAsPublished": "Japan set 1",
+    "emulatorAsPublished": "MAME32Plus!0.100",
+    "player": "KIN",
+    "loop": 1
+  },
+  "method": "Lecture des chapitres de l’auteur et inspection visuelle d’aperçus YouTube 320 × 180 espacés de dix secondes. Les minutages localisent la scène et arrondissent l’instant affiché. Aucune image de la version occidentale n’a été examinée pour cette comparaison.",
+  "regionalLimit": "Le guide emploie une numérotation occidentale. Dans cet enregistrement japonais, les stages 1 à 6 couvrent le premier parcours. Après la première fin, le chapitre vidéo Stage 7 ouvre une deuxième boucle. Les correspondances de scène ci-dessous ne constituent pas une règle générale de conversion des numéros.",
+  "evidenceSources": {
+    "notice": {
+      "url": "https://replayburners.blog.jp/archives/26687402.html",
+      "kind": "replay_publisher_metadata"
+    },
+    "video": {
+      "url": "https://www.youtube.com/watch?v=boCcFv_giIU",
+      "kind": "recorded_gameplay"
+    },
+    "guide": {
+      "url": "https://gamefaqs.gamespot.com/arcade/583941-aliens/faqs/10271",
+      "kind": "player_guide_western_numbering"
+    },
+    "wikiStar": {
+      "url": "https://avp.fandom.com/wiki/Starry-faced_alien",
+      "kind": "community_naming"
+    }
+  },
+  "records": [
+    {
+      "id": "konami-v106-wall-jp",
+      "name": "Walled alien",
+      "work": "Aliens (Konami GX875, 1990)",
+      "previousId": "konami-p0-v105-wall",
+      "originV92Id": "fandom-v92-200",
+      "sourceIds": [
+        "notice",
+        "video",
+        "guide"
+      ],
+      "guideStageLabels": [
+        3
+      ],
+      "observedScenes": [
+        {
+          "jpStage": 2,
+          "captionInReplay": "Factory",
+          "watchAt": "https://www.youtube.com/watch?v=boCcFv_giIU&t=502s",
+          "startSec": 502,
+          "observedPreviewSeconds": [
+            510,
+            520,
+            530,
+            550,
+            560,
+            570
+          ],
+          "visible": "Vers 08:40, la tête et les appendices sont attachés au fond. Vers 08:50, un long tentacule rose courbé traverse la gauche de l’écran. Vers 09:20–09:30, de grands objets ovoïdes bruns occupent le premier plan devant le corps fixe."
+        }
+      ],
+      "identity": "La composition et la succession de formes corroborent visuellement la rencontre décrite dans le guide. L’écran observé ne donne aucune appellation officielle.",
+      "stillOpen": "Le moment précis de sectionnement de chaque appendice et le rebond des objets demandent la séquence continue."
+    },
+    {
+      "id": "konami-v106-egg-jp",
+      "name": "Egg-shaped Alien",
+      "work": "Aliens (Konami GX875, 1990)",
+      "previousId": "konami-p0-v105-egg",
+      "originV92Id": "fandom-v92-051",
+      "sourceIds": [
+        "notice",
+        "video",
+        "guide"
+      ],
+      "guideStageLabels": [
+        5,
+        7
+      ],
+      "observedScenes": [
+        {
+          "jpStage": 3,
+          "captionInReplay": "Factory2",
+          "watchAt": "https://www.youtube.com/watch?v=boCcFv_giIU&t=660s",
+          "startSec": 660,
+          "observedPreviewSeconds": [
+            660,
+            670
+          ],
+          "visible": "Au niveau de l’ouverture murale, une créature ventrale descend. Vers 11:10, le dos orangé ovoïde et les petits membres sont visibles de face."
+        },
+        {
+          "jpStage": 5,
+          "captionInReplay": "Escape Route",
+          "watchAt": "https://www.youtube.com/watch?v=boCcFv_giIU&t=1210s",
+          "startSec": 1210,
+          "observedPreviewSeconds": [
+            1210,
+            1220,
+            1230,
+            1240,
+            1250
+          ],
+          "visible": "Un corps similaire apparaît de face sur la gauche. Vers 20:30, trois objets ronds jaunes à contour sombre sont détachés du tronc sur sa droite. Des effets rouges d’impact masquent par instants le corps."
+        }
+      ],
+      "identity": "Ces deux passages appuient le rapprochement morphologique avec le boss aux pods du guide. L’appellation Egg-shaped provient du corpus communautaire.",
+      "stillOpen": "La résistance des objets, leur contenu, la régénération et la trajectoire complète dépendent de vérifications en séquence."
+    },
+    {
+      "id": "konami-v106-star-jp",
+      "name": "Starry-faced alien",
+      "work": "Aliens (Konami GX875, 1990)",
+      "previousId": "konami-p0-v105-starface",
+      "originV92Id": "fandom-v92-174",
+      "sourceIds": [
+        "notice",
+        "video",
+        "guide",
+        "wikiStar"
+      ],
+      "guideStageLabels": [
+        3
+      ],
+      "observedScenes": [],
+      "identity": "Non résolue. Le guide décrit un ennemi orange dans le segment du Power Loader. Le wiki utilise un nom anatomique et attribue une nature différente au projectile.",
+      "stillOpen": "Chercher une vue de la tête pendant le passage en Power Loader sur une édition identifiée. Une silhouette orange isolée ailleurs dans ce replay ne suffit pas."
+    }
+  ],
+  "counts": {
+    "existingP0Subjects": 3,
+    "subjectsWithVisuallyLocatedScenes": 2,
+    "locatedSceneWindows": 3,
+    "listedPreviewSamples": 13,
+    "unresolvedSubjects": 1,
+    "certifiedSpriteFrames": 0
+  }
+}

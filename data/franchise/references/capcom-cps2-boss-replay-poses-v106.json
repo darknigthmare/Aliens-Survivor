@@ -1,0 +1,596 @@
+{
+  "schemaVersion": 1,
+  "version": "v1.06",
+  "asOf": "2026-12-01",
+  "authority": "darknigthmare/alien_base",
+  "consumer": "darknigthmare/Aliens-Survivor",
+  "method": {
+    "replays": "Relevé des chapitres publiés par Replay Burners, puis inspection des vignettes de prévisualisation YouTube (320 × 180, incrément nominal de 10 s). Les temps des vignettes sont approximatifs. Ils identifient une scène sans établir un numéro de frame du jeu.",
+    "gallery": "Ouverture de chaque fichier, observation de la première image, mesure du canevas, comptage des images du fichier et empreinte SHA-256 des octets consultés. Provenance régionale et cadence du jeu non établies par ces exports.",
+    "projection": "La caméra latérale de l’arcade ne fournit pas la vue de dessus 3/4 du prototype.",
+    "identity": "La reine des rounds 4 et 7 partage la même fiche. Les poses avec arme et les changements de palette sont enregistrés comme variantes visuelles."
+  },
+  "evidenceSources": {
+    "replay-jp": {
+      "url": "https://replayburners.blog.jp/archives/29853403.html",
+      "kind": "replay_publisher_chapters",
+      "video": "https://www.youtube.com/watch?v=guDPn6byriE",
+      "region": "Japon",
+      "build": "940520",
+      "setId": "avspj",
+      "recordedWith": "EmeraldMAME32jk",
+      "player": "RMP",
+      "character": "Predator Hunter"
+    },
+    "replay-us": {
+      "url": "https://replayburners.blog.jp/archives/26687419.html",
+      "kind": "replay_publisher_chapters",
+      "video": "https://www.youtube.com/watch?v=zDkF-3uVovQ",
+      "region": "USA",
+      "build": "940520",
+      "setId": "avspu",
+      "recordedWith": "MAME32 0.56",
+      "player": "P.I",
+      "character": "Lt. Kurosawa"
+    },
+    "set-list": {
+      "url": "https://github.com/libretro/fbalpha2012_cps2/blob/master/gamelist.txt",
+      "kind": "emulator_set_registry"
+    },
+    "poses": {
+      "url": "https://scrollboss.illmosis.net/sprites.php?game=avp",
+      "kind": "third_party_curated_sprite_gallery",
+      "region": "non indiquée"
+    },
+    "pose-arachnoid-1": {
+      "url": "https://scrollboss.illmosis.net/sprites/avp-capcom_arachnoid-cgray_crouch.gif",
+      "kind": "third_party_gallery_pose"
+    },
+    "pose-arachnoid-2": {
+      "url": "https://scrollboss.illmosis.net/sprites/avp-capcom_arachnoid-purple_crouch.gif",
+      "kind": "third_party_gallery_pose"
+    },
+    "pose-arachnoid-3": {
+      "url": "https://scrollboss.illmosis.net/sprites/avp-capcom_arachnoid-purple_podmode.png",
+      "kind": "third_party_gallery_pose"
+    },
+    "pose-chrysalis-1": {
+      "url": "https://scrollboss.illmosis.net/sprites/avp-capcom_chrysalis.png",
+      "kind": "third_party_gallery_pose"
+    },
+    "pose-chrysalis-2": {
+      "url": "https://scrollboss.illmosis.net/sprites/avp-capcom_chrysalis-pal2.png",
+      "kind": "third_party_gallery_pose"
+    },
+    "pose-razor-claws-1": {
+      "url": "https://scrollboss.illmosis.net/sprites/avp-capcom_razorclaws.png",
+      "kind": "third_party_gallery_pose"
+    },
+    "pose-queen-1": {
+      "url": "https://scrollboss.illmosis.net/sprites/avp-capcom_alienqueen.png",
+      "kind": "third_party_gallery_pose"
+    },
+    "pose-power-loader-1": {
+      "url": "https://scrollboss.illmosis.net/sprites/avp-capcom_powerloader_stand.gif",
+      "kind": "third_party_gallery_pose"
+    },
+    "pose-power-loader-2": {
+      "url": "https://scrollboss.illmosis.net/sprites/avp-capcom_powerloader-olive_stand.gif",
+      "kind": "third_party_gallery_pose"
+    },
+    "pose-mad-predator-1": {
+      "url": "https://scrollboss.illmosis.net/sprites/avp-capcom_madpredator_tallstand.png",
+      "kind": "third_party_gallery_pose"
+    },
+    "pose-mad-predator-2": {
+      "url": "https://scrollboss.illmosis.net/sprites/avp-capcom_madpredator_stand.png",
+      "kind": "third_party_gallery_pose"
+    },
+    "pose-mad-predator-3": {
+      "url": "https://scrollboss.illmosis.net/sprites/avp-capcom_madpredator_standcalmintro.png",
+      "kind": "third_party_gallery_pose"
+    },
+    "pose-mad-predator-4": {
+      "url": "https://scrollboss.illmosis.net/sprites/avp-capcom_madpredator_taunt.png",
+      "kind": "third_party_gallery_pose"
+    },
+    "pose-predator-hunter-1": {
+      "url": "https://scrollboss.illmosis.net/sprites/avp-capcom_predhunter_stand.png",
+      "kind": "third_party_gallery_pose"
+    },
+    "pose-predator-hunter-2": {
+      "url": "https://scrollboss.illmosis.net/sprites/avp-capcom_predhunter_stand-pulsegun.png",
+      "kind": "third_party_gallery_pose"
+    },
+    "pose-predator-hunter-3": {
+      "url": "https://scrollboss.illmosis.net/sprites/avp-capcom_predhunter_stand-smartgun.png",
+      "kind": "third_party_gallery_pose"
+    }
+  },
+  "records": [
+    {
+      "id": "cps2-v106-arachnoid",
+      "name": "Arachnoid",
+      "work": "Alien vs. Predator (Capcom CPS2, 1994)",
+      "role": "boss xénomorphe",
+      "sourceIds": [
+        "replay-jp",
+        "replay-us",
+        "set-list",
+        "poses",
+        "pose-arachnoid-1",
+        "pose-arachnoid-2",
+        "pose-arachnoid-3"
+      ],
+      "existingSheetId": null,
+      "originV92Id": "fandom-v92-015",
+      "encounters": [
+        {
+          "round": 3,
+          "replays": {
+            "replay-jp": {
+              "chapterStartSec": 347,
+              "sampleSeconds": [
+                350,
+                360,
+                370
+              ],
+              "openAt": "https://www.youtube.com/watch?v=guDPn6byriE&t=347s"
+            },
+            "replay-us": {
+              "chapterStartSec": 522,
+              "sampleSeconds": [
+                530,
+                540,
+                550
+              ],
+              "openAt": "https://www.youtube.com/watch?v=zDkF-3uVovQ&t=522s"
+            }
+          },
+          "observation": "Japon, vers 06:10, le carton de victoire identifie ARACHNOID. USA, vers 09:10, le nom figure dans le HUD. Les attaquants superposés sur le véhicule empêchent de détourer la créature entière avec certitude."
+        }
+      ],
+      "galleryPoses": [
+        {
+          "sourceId": "pose-arachnoid-1",
+          "canvasPx": [
+            141,
+            60
+          ],
+          "fileFrames": 4,
+          "sha256": "8d14d5a33ded6793d52e5ec73f27d78ff2b96e21a80ee69b3d6fb4f7c5fdb165",
+          "visible": "Posture très basse, tête allongée vers la gauche et queue relevée à droite, tons gris bleuté."
+        },
+        {
+          "sourceId": "pose-arachnoid-2",
+          "canvasPx": [
+            141,
+            60
+          ],
+          "fileFrames": 4,
+          "sha256": "2ba0b2309d026bbb24fb06814765468ad97b798cbaede52a3b77a53ff79b7eac",
+          "visible": "Même silhouette générale accroupie et même emprise d’image, palette violette."
+        },
+        {
+          "sourceId": "pose-arachnoid-3",
+          "canvasPx": [
+            60,
+            25
+          ],
+          "fileFrames": 1,
+          "sha256": "34a96cde9a7d29e1bf4652dc7949a1448b519838c40873d90aa0436c015bd5e7",
+          "visible": "Profil compact horizontal, corps replié violet avec un bout gris clair. État décrit par le nom de fichier de la galerie."
+        }
+      ],
+      "approvedViews": []
+    },
+    {
+      "id": "cps2-v106-chrysalis",
+      "name": "Chrysalis",
+      "work": "Alien vs. Predator (Capcom CPS2, 1994)",
+      "role": "boss xénomorphe",
+      "sourceIds": [
+        "replay-jp",
+        "replay-us",
+        "set-list",
+        "poses",
+        "pose-chrysalis-1",
+        "pose-chrysalis-2"
+      ],
+      "existingSheetId": "cps2-v104-11",
+      "originV92Id": "fandom-v92-037",
+      "encounters": [
+        {
+          "round": 1,
+          "replays": {
+            "replay-jp": {
+              "chapterStartSec": 75,
+              "sampleSeconds": [
+                80,
+                90,
+                100
+              ],
+              "openAt": "https://www.youtube.com/watch?v=guDPn6byriE&t=75s"
+            },
+            "replay-us": {
+              "chapterStartSec": 84,
+              "sampleSeconds": [
+                90,
+                100,
+                110
+              ],
+              "openAt": "https://www.youtube.com/watch?v=zDkF-3uVovQ&t=84s"
+            }
+          },
+          "observation": "USA, vers 01:40, la carapace claire et bombée domine le torse vert sur des pattes fléchies. Des Xénomorphes d’autres types occupent aussi l’écran."
+        }
+      ],
+      "galleryPoses": [
+        {
+          "sourceId": "pose-chrysalis-1",
+          "canvasPx": [
+            187,
+            96
+          ],
+          "fileFrames": 1,
+          "sha256": "7bcc594b14f01b83738d898835324542583213917de2ecee0884d786aa6a2d02",
+          "visible": "Carapace ocre, membres vert sombre et longue queue sur la droite."
+        },
+        {
+          "sourceId": "pose-chrysalis-2",
+          "canvasPx": [
+            187,
+            96
+          ],
+          "fileFrames": 1,
+          "sha256": "bc05b0e6cb66b58f62ec664474082289371b4a237e4dc18ff74762ca839e13cd",
+          "visible": "Même posture, carapace jaune et membres violets. L’affectation de cette palette à un round reste à vérifier."
+        }
+      ],
+      "approvedViews": []
+    },
+    {
+      "id": "cps2-v106-razor-claws",
+      "name": "Razor Claws",
+      "work": "Alien vs. Predator (Capcom CPS2, 1994)",
+      "role": "boss xénomorphe",
+      "sourceIds": [
+        "replay-jp",
+        "replay-us",
+        "set-list",
+        "poses",
+        "pose-razor-claws-1"
+      ],
+      "existingSheetId": "cps2-v104-19",
+      "originV92Id": "fandom-v92-150",
+      "encounters": [
+        {
+          "round": 2,
+          "replays": {
+            "replay-jp": {
+              "chapterStartSec": 270,
+              "sampleSeconds": [
+                270,
+                280,
+                290
+              ],
+              "openAt": "https://www.youtube.com/watch?v=guDPn6byriE&t=270s"
+            },
+            "replay-us": {
+              "chapterStartSec": 412,
+              "sampleSeconds": [
+                420,
+                430,
+                440
+              ],
+              "openAt": "https://www.youtube.com/watch?v=zDkF-3uVovQ&t=412s"
+            }
+          },
+          "observation": "USA, vers 07:00, le HUD nomme Razor Claws face à Linn. La silhouette violette possède de longues lames en avant. Le HUD change de cible sur les vignettes suivantes."
+        }
+      ],
+      "galleryPoses": [
+        {
+          "sourceId": "pose-razor-claws-1",
+          "canvasPx": [
+            199,
+            104
+          ],
+          "fileFrames": 1,
+          "sha256": "71dad95d21b8cac74bbb6a13378ada1084252c6fe320cb289703f0c722d5f0f3",
+          "visible": "Profil violet, projections sombres sur la tête et les avant-bras, queue déroulée sur la droite."
+        }
+      ],
+      "approvedViews": []
+    },
+    {
+      "id": "cps2-v106-queen",
+      "name": "Alien Queen",
+      "work": "Alien vs. Predator (Capcom CPS2, 1994)",
+      "role": "boss xénomorphe",
+      "sourceIds": [
+        "replay-jp",
+        "replay-us",
+        "set-list",
+        "poses",
+        "pose-queen-1"
+      ],
+      "existingSheetId": "cps2-v104-06",
+      "originV92Id": null,
+      "encounters": [
+        {
+          "round": 4,
+          "replays": {
+            "replay-jp": {
+              "chapterStartSec": 794,
+              "sampleSeconds": [
+                800,
+                810,
+                820
+              ],
+              "openAt": "https://www.youtube.com/watch?v=guDPn6byriE&t=794s"
+            },
+            "replay-us": {
+              "chapterStartSec": 1111,
+              "sampleSeconds": [
+                1120,
+                1130,
+                1140
+              ],
+              "openAt": "https://www.youtube.com/watch?v=zDkF-3uVovQ&t=1111s"
+            }
+          },
+          "observation": "Dans la ruche en flammes, la reine est visible à côté d’une masse abdominale volumineuse. USA vers 18:50, la crête et les membres se détachent sur les flammes."
+        },
+        {
+          "round": 7,
+          "replays": {
+            "replay-jp": {
+              "chapterStartSec": 2422,
+              "sampleSeconds": [
+                2430,
+                2440,
+                2450
+              ],
+              "openAt": "https://www.youtube.com/watch?v=guDPn6byriE&t=2422s"
+            },
+            "replay-us": {
+              "chapterStartSec": 3138,
+              "sampleSeconds": [
+                3140,
+                3150,
+                3160
+              ],
+              "openAt": "https://www.youtube.com/watch?v=zDkF-3uVovQ&t=3138s"
+            }
+          },
+          "observation": "Japon, vers 40:40–40:50, la reine se déplace sur deux pattes et la queue forme une boucle au-dessus du pont. Le passage fournit une comparaison avec sa présentation dans la ruche du round 4."
+        }
+      ],
+      "galleryPoses": [
+        {
+          "sourceId": "pose-queen-1",
+          "canvasPx": [
+            226,
+            141
+          ],
+          "fileFrames": 1,
+          "sha256": "c2ee6416b8c0c7350b7bae3765bfa7a540d07b341766ddc4756f9596572568d8",
+          "visible": "Reine bipède de profil, crête ample, longs bras et queue en boucle. La silhouette expose les jambes."
+        }
+      ],
+      "approvedViews": []
+    },
+    {
+      "id": "cps2-v106-power-loader",
+      "name": "Power Loader",
+      "work": "Alien vs. Predator (Capcom CPS2, 1994)",
+      "role": "machine pilotée",
+      "sourceIds": [
+        "replay-jp",
+        "replay-us",
+        "set-list",
+        "poses",
+        "pose-power-loader-1",
+        "pose-power-loader-2"
+      ],
+      "existingSheetId": "cps2-v104-17",
+      "originV92Id": null,
+      "encounters": [
+        {
+          "round": 5,
+          "replays": {
+            "replay-jp": {
+              "chapterStartSec": 1005,
+              "sampleSeconds": [
+                1010,
+                1020,
+                1030
+              ],
+              "openAt": "https://www.youtube.com/watch?v=guDPn6byriE&t=1005s"
+            },
+            "replay-us": {
+              "chapterStartSec": 1601,
+              "sampleSeconds": [
+                1610,
+                1620,
+                1630
+              ],
+              "openAt": "https://www.youtube.com/watch?v=zDkF-3uVovQ&t=1601s"
+            }
+          },
+          "observation": "USA, vers 27:10, le HUD identifie le Power Loader et ses pinces occupent la droite de l’écran. La lumière du brasier colore toute la scène."
+        }
+      ],
+      "galleryPoses": [
+        {
+          "sourceId": "pose-power-loader-1",
+          "canvasPx": [
+            160,
+            112
+          ],
+          "fileFrames": 6,
+          "sha256": "29a03347e924793ac4a0ff7bed84e5b002ee4e839ab867fbdeb6be22e502a6f1",
+          "visible": "Châssis jaune de profil, pilote visible dans la cage, pinces vers la gauche."
+        },
+        {
+          "sourceId": "pose-power-loader-2",
+          "canvasPx": [
+            160,
+            112
+          ],
+          "fileFrames": 6,
+          "sha256": "46ec281f76239efa51a87f8846b5564e0521ee837784a3550e7c1f987641bbca",
+          "visible": "Même cadrage du châssis et des pinces en olive. Palette non attribuée à une région."
+        }
+      ],
+      "approvedViews": []
+    },
+    {
+      "id": "cps2-v106-mad-predator",
+      "name": "Mad Predator",
+      "work": "Alien vs. Predator (Capcom CPS2, 1994)",
+      "role": "boss Yautja",
+      "sourceIds": [
+        "replay-jp",
+        "replay-us",
+        "set-list",
+        "poses",
+        "pose-mad-predator-1",
+        "pose-mad-predator-2",
+        "pose-mad-predator-3",
+        "pose-mad-predator-4"
+      ],
+      "existingSheetId": "cps2-v104-16",
+      "originV92Id": null,
+      "encounters": [
+        {
+          "round": 6,
+          "replays": {
+            "replay-jp": {
+              "chapterStartSec": 1425,
+              "sampleSeconds": [
+                1430,
+                1440,
+                1450
+              ],
+              "openAt": "https://www.youtube.com/watch?v=guDPn6byriE&t=1425s"
+            },
+            "replay-us": {
+              "chapterStartSec": 2051,
+              "sampleSeconds": [
+                2060,
+                2070,
+                2080
+              ],
+              "openAt": "https://www.youtube.com/watch?v=zDkF-3uVovQ&t=2051s"
+            }
+          },
+          "observation": "Le duel sur la plate-forme d’ascenseur montre l’armure pâle et le HUD MAD PREDATOR dans les deux replays, notamment USA vers 34:20."
+        }
+      ],
+      "galleryPoses": [
+        {
+          "sourceId": "pose-mad-predator-1",
+          "canvasPx": [
+            66,
+            93
+          ],
+          "fileFrames": 1,
+          "sha256": "9a994d2c723426ce2f1ee75bdf18407787eaf4473c882b2110045ab0dd7a7798",
+          "visible": "Posture de trois quarts, debout."
+        },
+        {
+          "sourceId": "pose-mad-predator-2",
+          "canvasPx": [
+            66,
+            82
+          ],
+          "fileFrames": 1,
+          "sha256": "8174579433efcbaa4dc9e736be39f764d12b4230a54e76abab9ac69573a5006c",
+          "visible": "Garde abaissée, jambes fléchies."
+        },
+        {
+          "sourceId": "pose-mad-predator-3",
+          "canvasPx": [
+            66,
+            91
+          ],
+          "fileFrames": 1,
+          "sha256": "ff3fd0a11f1597094b02ecb4cbf4f7bcaa91256a1ce6f843e7046fd99ac3c1b2",
+          "visible": "Pose frontale, bras baissés."
+        },
+        {
+          "sourceId": "pose-mad-predator-4",
+          "canvasPx": [
+            123,
+            94
+          ],
+          "fileFrames": 1,
+          "sha256": "5a4867afa88221eccd86b24e314ff8f72db30b27fb63c079b64e541b680b19e9",
+          "visible": "Bras écartés à l’horizontale et tête levée."
+        }
+      ],
+      "approvedViews": []
+    },
+    {
+      "id": "cps2-v106-predator-hunter",
+      "name": "Predator Hunter",
+      "work": "Alien vs. Predator (Capcom CPS2, 1994)",
+      "role": "personnage jouable et poses d’équipement",
+      "sourceIds": [
+        "replay-jp",
+        "set-list",
+        "poses",
+        "pose-predator-hunter-1",
+        "pose-predator-hunter-2",
+        "pose-predator-hunter-3"
+      ],
+      "existingSheetId": null,
+      "originV92Id": null,
+      "encounters": [],
+      "galleryPoses": [
+        {
+          "sourceId": "pose-predator-hunter-1",
+          "canvasPx": [
+            72,
+            80
+          ],
+          "fileFrames": 1,
+          "sha256": "15dc1b736788fc4256b495da19fd9763b0e06484d18ece86eb45e791f22cbe5c",
+          "visible": "Pose mains vides, silhouette de trois quarts."
+        },
+        {
+          "sourceId": "pose-predator-hunter-2",
+          "canvasPx": [
+            83,
+            92
+          ],
+          "fileFrames": 1,
+          "sha256": "a581ebbf1255823aaac35b1ae7e54a128f67b6c337bc10c0bc00c768e4b60ec0",
+          "visible": "Arme courte et claire tenue devant le torse. La galerie utilise le libellé Pulse Gun."
+        },
+        {
+          "sourceId": "pose-predator-hunter-3",
+          "canvasPx": [
+            121,
+            92
+          ],
+          "fileFrames": 1,
+          "sha256": "103d0566153611a813b943ee388259028a930384f53b4b9d8027cd1d8f59f9a2",
+          "visible": "Arme très allongée, majoritairement grise. La galerie utilise le libellé Smart Gun."
+        }
+      ],
+      "approvedViews": []
+    }
+  ],
+  "counts": {
+    "rounds": 7,
+    "editions": 2,
+    "replayChapterLocators": 14,
+    "inspectedReplayThumbnails": 42,
+    "galleryFiles": 16,
+    "subjectRecords": 7,
+    "approvedOneToOneViews": 0
+  }
+}

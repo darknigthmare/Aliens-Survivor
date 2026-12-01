@@ -1,0 +1,67 @@
+{
+  "version": "v1.06",
+  "work": "Aliens (1986)",
+  "referenceRegistry": "data/franchise/references/aliens-1986-egg-facehugger-prop-views.json",
+  "referenceRegistrySha256": "d102a3704a0a345d08c14d6ed4fa5f987bb7e908de4d286f50d2722e642b3f3c",
+  "technicalStatus": "integrated_in_prototype",
+  "fidelityReview": "pending_art_approval",
+  "sizePx": [
+    512,
+    512
+  ],
+  "notes": "L’entrebâillement est une interpolation dessinée entre les accessoires photographiés. La vue dorsale nord est tournée selon le déplacement. Les jeux complets de directions et d’animations restent en production.",
+  "sprites": [
+    {
+      "entity": "xeno_facehugger",
+      "pose": "alert",
+      "documentedView": "f86-facehugger-dorsal-prop",
+      "path": "assets/enemies/xeno_facehugger/aliens_1986/alert/north_000.png",
+      "sha256": "000bc1eaf6470deb446b9036840eb3a4122d8f7d9f11ab00c3870162d8c303e2",
+      "pivotXY": [
+        0.5,
+        0.36
+      ],
+      "projection": "dorsal_north",
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_ovomorph",
+      "pose": "closed",
+      "documentedView": "f86-ovomorph-closed-prop",
+      "path": "assets/enemies/xeno_ovomorph/aliens_1986/closed/fixed_000.png",
+      "sha256": "38fb72fe8709cd8857218f6b2d57c14447b6b68de24b80233b2ee82ba61e385d",
+      "pivotXY": [
+        0.5,
+        0.9
+      ],
+      "projection": "fixed_three_quarters",
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_ovomorph",
+      "pose": "open",
+      "documentedView": "f86-ovomorph-open-prop",
+      "path": "assets/enemies/xeno_ovomorph/aliens_1986/open/fixed_000.png",
+      "sha256": "0f39d6feb81eecc18292c735169defb36aee8511196f23eeb8e2c74b3fd58787",
+      "pivotXY": [
+        0.5,
+        0.9
+      ],
+      "projection": "fixed_three_quarters",
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_ovomorph",
+      "pose": "opening",
+      "documentedView": "f86-ovomorph-open-prop",
+      "path": "assets/enemies/xeno_ovomorph/aliens_1986/opening/fixed_000.png",
+      "sha256": "201f192b5a4da5f89f81e30cde55cc18e6ba823abc6e7e064144079cf1ea1326",
+      "pivotXY": [
+        0.5,
+        0.9
+      ],
+      "projection": "fixed_three_quarters",
+      "artisticallyApproved": false
+    }
+  ]
+}
