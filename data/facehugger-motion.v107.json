@@ -1,0 +1,158 @@
+{
+  "version": "v1.07",
+  "asOf": "2026-12-01",
+  "work": "Aliens (1986)",
+  "entity": "xeno_facehugger",
+  "previousManifest": "data/hatchery-prototype-art.v106.json",
+  "sourceRegistry": "data/franchise/references/aliens-1986-egg-facehugger-prop-views.json",
+  "sourceRecord": "f86-facehugger-dorsal-prop",
+  "motionResearchRegistry": "data/franchise/references/facehugger-locomotion-konami-loader-v107.json",
+  "actionEvidence": {
+    "creator": "Stan Winston School of Character Arts",
+    "title": "ALIENS 30th Anniversary! Revisit ALIENS Behind the Scenes at Stan Winston Studio",
+    "url": "https://www.stanwinstonschool.com/blog/aliens-30th-anniversary",
+    "section": "The Magic Behind the Face-Huggers",
+    "use": "Le témoignage décrit la course et le saut de la créature. Les dessins nord et la chronologie du prototype sont des reconstitutions."
+  },
+  "sizePx": [
+    512,
+    512
+  ],
+  "pivotUnit": "normalized_top_left",
+  "boundingBoxUnit": "pixels_left_top_right_exclusive_bottom_exclusive",
+  "gameplayCellSizePx": 30,
+  "authoredNewDirections": [
+    "north"
+  ],
+  "additionalAuthoredPoses": 4,
+  "registration": "Le thorax commun est ancré au point (0,50 ; 0,36). Le trait de visée et la hauteur du bond sont appliqués par le jeu.",
+  "technicalStatus": "integrated_in_prototype",
+  "fidelityReview": "pending_art_approval",
+  "deferred": [
+    "other_individually_drawn_directions",
+    "independent_tail_animation",
+    "film_timing_comparison"
+  ],
+  "sprites": [
+    {
+      "entity": "xeno_facehugger",
+      "pose": "crawl_a",
+      "path": "assets/enemies/xeno_facehugger/aliens_1986/crawl_a/north_000.png",
+      "sha256": "cb4905e801fbed830c28fbc6ce827a03c1fa6e2f5251cfc024323884a1a52924",
+      "masterSha256": "c7a9ac9f9bd6aed0560ff908c1ad231831d2f4250546b9e854a1877d34cec6fc",
+      "masterSizePx": [
+        1254,
+        1254
+      ],
+      "pivotXY": [
+        0.5,
+        0.36
+      ],
+      "facing": "north",
+      "projection": "dorsal",
+      "sourceTorsoPivotXY": [
+        0.505,
+        0.374
+      ],
+      "visibleBoundingBoxPx": [
+        78,
+        19,
+        442,
+        449
+      ],
+      "quality": "generated_prototype_art",
+      "artisticallyApproved": false,
+      "displayScale": 1.0
+    },
+    {
+      "entity": "xeno_facehugger",
+      "pose": "crawl_b",
+      "path": "assets/enemies/xeno_facehugger/aliens_1986/crawl_b/north_000.png",
+      "sha256": "2ad2c6337567cc01bf0fa116fa1c3c70127db214315bbd8dc753c9485387b147",
+      "masterSha256": "d9490de532746d72eae808aebb3658b8eb556be5dc1d53825517181834852e80",
+      "masterSizePx": [
+        1254,
+        1254
+      ],
+      "pivotXY": [
+        0.5,
+        0.36
+      ],
+      "facing": "north",
+      "projection": "dorsal",
+      "sourceTorsoPivotXY": [
+        0.52,
+        0.35
+      ],
+      "visibleBoundingBoxPx": [
+        102,
+        29,
+        408,
+        475
+      ],
+      "quality": "generated_prototype_art",
+      "artisticallyApproved": false,
+      "displayScale": 1.0
+    },
+    {
+      "entity": "xeno_facehugger",
+      "pose": "coil",
+      "path": "assets/enemies/xeno_facehugger/aliens_1986/coil/north_000.png",
+      "sha256": "4dd45e8c2bc869c0d3303a5114a4bec61843d840e0388971769c329b946884c1",
+      "masterSha256": "d24d6d1880ee7bcd7d050086165703385a6b3bc1303498e4b203dc4f793b62c6",
+      "masterSizePx": [
+        1254,
+        1254
+      ],
+      "pivotXY": [
+        0.5,
+        0.36
+      ],
+      "facing": "north",
+      "projection": "dorsal",
+      "sourceTorsoPivotXY": [
+        0.52,
+        0.36
+      ],
+      "visibleBoundingBoxPx": [
+        127,
+        107,
+        370,
+        346
+      ],
+      "quality": "generated_prototype_art",
+      "artisticallyApproved": false,
+      "displayScale": 1.0
+    },
+    {
+      "entity": "xeno_facehugger",
+      "pose": "leap",
+      "path": "assets/enemies/xeno_facehugger/aliens_1986/leap/north_000.png",
+      "sha256": "41d97edfce5fc08048fbb34d56f677a3f0a2136278e52456bbd699844fdd1e70",
+      "masterSha256": "5f017ecbbd974bf70fee5bff94e7282b3ad909e8ba9ef3ad8110c7088ed858b0",
+      "masterSizePx": [
+        1199,
+        1312
+      ],
+      "pivotXY": [
+        0.5,
+        0.36
+      ],
+      "facing": "north",
+      "projection": "dorsal",
+      "sourceTorsoPivotXY": [
+        0.506,
+        0.309
+      ],
+      "visibleBoundingBoxPx": [
+        70,
+        40,
+        438,
+        508
+      ],
+      "quality": "generated_prototype_art",
+      "artisticallyApproved": false,
+      "displayScale": 1.19
+    }
+  ]
+}

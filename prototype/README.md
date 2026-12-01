@@ -1,13 +1,17 @@
 # Prototype technique P0 — original outpost
-Lancer depuis la racine du dépôt avec `python3 -m http.server 8000`, puis ouvrir http://localhost:8000/prototype/. Sans dépendance ni réseau externe. Tests : `node --test prototype/core.test.mjs`.
+Lancer depuis la racine du dépôt avec `python3 -m http.server 8000`, puis ouvrir http://localhost:8000/prototype/. Sans dépendance ni réseau externe. Tests : `node --test prototype/*.test.mjs`.
 
 ## Essayer l’éclosion (1er décembre 2026)
 
 1. Ouvrir `/prototype/`, choisir **Exercice d’éclosion**, puis **Nouvelle partie**. Le Marine reçoit un détecteur de mouvements.
 2. Marcher vers l’œuf à l’est du hangar. Son compteur progresse à moins de 100 unités avec une ligne de vue libre. Au 25e tick de proximité, les lobes commencent à s’écarter. Au 45e tick, l’œuf est ouvert et un contour ambré devient visible. Au 75e tick, le Facehugger sort. S’éloigner suspend le compteur.
-3. Esquiver le Facehugger et revenir au cercle à l’ouest. **Interagir** termine l’exercice. La sentinelle permet aussi de neutraliser l’œuf et d’ouvrir l’issue. Le contrat utilise le hangar de l’avant-poste original et peut être sauvegardé ou repris.
+3. Observer le Facehugger courir puis se ramasser. La flèche indique la direction qu’il a choisie. Faire un pas de côté pendant la préparation ou le bond, puis revenir au cercle à l’ouest. **Interagir** termine l’exercice. La sentinelle permet aussi de neutraliser l’œuf et d’ouvrir l’issue. Le contrat utilise le hangar de l’avant-poste original et peut être sauvegardé ou repris.
 
-Les trois poses de l’œuf partagent le même point d’ancrage au sol. Le Facehugger utilise une seule vue dorsale nord, tournée à l’écran selon son déplacement. Ce sont quatre dessins candidats en situation. La marche animée, les autres orientations et la validation comparative 1:1 restent à faire.
+Les trois poses de l’œuf partagent le même point d’ancrage au sol. Pour le Facehugger, deux dessins alternent pendant la course, puis les poses ramassée et étendue marquent la préparation et le bond. Les cinq images du parasite, pose d’alerte comprise, partagent un pivot sur le thorax. Le moteur les oriente suivant le déplacement ou la direction de saut verrouillée. La vue dorsale et les durées constituent une adaptation pour ce prototype. L’approbation artistique 1:1 et les autres vues restent ouvertes.
+
+La préparation dure 0,5 seconde. Le saut avance jusqu’à 84 unités sur 14 ticks de simulation et s’arrête au contact du Marine ou d’un obstacle. La récupération dure 0,5 seconde et laisse au joueur le temps de s’éloigner. Le contrat se sauvegarde pendant chacune de ces phases. Dans Extraction et Archives, un seul Facehugger à la fois prépare ou exécute un saut. Les autres courent et peuvent infliger leurs dégâts de contact habituels. Une attaque supplémentaire devient possible dès que le premier touche le sol.
+
+Dès qu’un détecteur de mouvements est équipé, les contacts du radar apparaissent dans le boîtier inspiré du film de 1986. L’exercice d’éclosion fournit ce détecteur au départ.
 
 Une manette au profil standard du navigateur permet de jouer, choisir une amélioration, changer de contrat, sauvegarder et reprendre depuis le menu de pause. Le stick gauche et la croix contrôlent le Marine. Boutons de façade par position physique : bas pour interagir/confirmer, droite pour le sas, gauche pour recharger, haut pour la sentinelle. Menu/Start ouvre la pause. Haut/bas sélectionnent la commande, gauche/droite changent la valeur d’une liste. Débrancher la manette active suspend la partie. Le clavier et les commandes tactiles restent disponibles.
 

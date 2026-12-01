@@ -1,4 +1,4 @@
-import { EGG_HATCH_TICKS } from "./core.mjs";
+import { EGG_HATCH_TICKS, HUGGER_MOTION } from "./core.mjs";
 
 // These are three fixed views. Position is the ground contact used by simulation.
 const OPEN_AT = EGG_HATCH_TICKS - 30;
@@ -40,23 +40,45 @@ export function drawEgg(ctx, enemy, sprites) {
 }
 
 
-// Dorsal view, authored facing north. Heading is a rendering approximation
-// derived from displacement, including turns around scenery and closed doors.
-export function loadFacehuggerSprite() {
-  const image = new Image();
-  image.src = new URL("../assets/enemies/xeno_facehugger/aliens_1986/alert/north_000.png", import.meta.url);
-  return image;
-}
-export function drawFacehugger(ctx, enemy, image, previous) {
-  let angle = previous?.angle ?? 0;
-  if (previous && (enemy.x !== previous.x || enemy.y !== previous.y)) {
-    angle = Math.atan2(enemy.y - previous.y, enemy.x - previous.x) + Math.PI / 2;
+// The authored north-facing sprites share the same pivot on the thorax.
+export function loadFacehuggerSprites() {
+  const sprites = {};
+  for (const pose of ["alert","crawl_a","crawl_b","coil","leap"]) {
+    const image = new Image();
+    image.src = new URL(`../assets/enemies/xeno_facehugger/aliens_1986/${pose}/north_000.png`, import.meta.url);
+    sprites[pose] = image;
   }
-  if (image.complete && image.naturalWidth > 0) {
-    const size = enemy.r * 5;
+  return sprites;
+}
+export function facehuggerPose(motion) {
+  if (motion.phase === "crawl") return motion.stride < HUGGER_MOTION.strideTicks/2 ? "crawl_a" : "crawl_b";
+  if (motion.phase === "recover") return "alert";
+  return motion.phase;
+}
+export function drawFacehugger(ctx, enemy, sprites) {
+  const motion = enemy.motion;
+  if (motion.phase === "coil") {
+    // The chevron points along the committed jump even if the player moves.
     ctx.save();
     ctx.translate(enemy.x, enemy.y);
-    ctx.rotate(angle);
+    ctx.rotate(motion.heading);
+    ctx.strokeStyle = "#ffd798";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(11,0); ctx.lineTo(32,0);
+    ctx.moveTo(25,-4); ctx.lineTo(32,0); ctx.lineTo(25,4);
+    ctx.stroke();
+    ctx.restore();
+  }
+  const frame = sprites[facehuggerPose(motion)];
+  const image = frame.complete && frame.naturalWidth > 0 ? frame : sprites.alert;
+  if (image.complete && image.naturalWidth > 0) {
+    // The extended tail leaves the thorax smaller in the packed leap frame.
+    const size = enemy.r * 5 * (image === sprites.leap ? 1.19 : 1);
+    const lift = motion.phase === "leap" ? 5 * Math.sin(Math.PI*motion.remaining/HUGGER_MOTION.leap) : 0;
+    ctx.save();
+    ctx.translate(enemy.x, enemy.y - lift);
+    ctx.rotate(motion.heading + Math.PI/2);
     ctx.drawImage(image, -size * 0.50, -size * 0.36, size, size);
     ctx.restore();
   } else {
@@ -67,5 +89,4 @@ export function drawFacehugger(ctx, enemy, image, previous) {
     ctx.strokeStyle = "#a0adab";
     ctx.stroke();
   }
-  return {x: enemy.x, y: enemy.y, angle};
 }

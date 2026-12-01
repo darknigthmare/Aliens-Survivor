@@ -475,4 +475,4 @@ jobs:
       - name: Test simulation spike
         run: |
           node --check prototype/view.mjs
-          node --test prototype/core.test.mjs
+          node --test prototype/*.test.mjs

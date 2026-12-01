@@ -18,3 +18,5 @@ Règles : IDs uniques snake_case, source/continuity, production_status=planned p
 Contrôler le tout avec `python3 scripts/validate_bible.py && python3 scripts/validate_expansion.py`. La validation confirme uniquement les métadonnées et relations, jamais un jeu jouable, un sprite livré ni une ressemblance « 1:1 ».
 
 Le [registre des sprites d’éclosion](hatchery-prototype-art.v106.json) suit les poses déjà utilisables en jeu pour les tâches historiques `art_xeno_ovomorph` et `art_xeno_facehugger`. Il consigne les chemins des PNG, leur empreinte et leur pivot.
+
+Les [quatre poses de mouvement du Facehugger](facehugger-motion.v107.json) et le [module de vision du détecteur](motion-tracker-viewer.v107.json) complètent les quatre exports de l’éclosion. Chaque registre identifie les références et les fichiers en jeu.

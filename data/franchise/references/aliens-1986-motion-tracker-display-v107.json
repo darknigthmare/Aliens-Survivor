@@ -1,0 +1,36 @@
+{
+  "version": "v1.07",
+  "date": "2026-12-01",
+  "work": "Aliens (1986)",
+  "entity": "weapon_motion_tracker",
+  "authorityEntity": "item.motion-tracker",
+  "priorRecord": "v66-f86-015",
+  "component": "side-mounted display unit",
+  "sources": [
+    {
+      "id": "propstore-2023-13",
+      "url": "https://propstore.com/product/aliens-1986/lot-13-uscm-m314-motion-tracker-screen/",
+      "photo": "https://images.propstore.com/a8e43ed61dddbce8e836fd502ba408fe-1.jpg",
+      "locator": "Los Angeles 2023, lot 13, photographie du viseur détaché sur fond blanc.",
+      "evidence": "Le lot déjà cité en v0.67 et v0.75 a été examiné en image. La vue de trois quarts montre une visière noire rectangulaire, une fenêtre aux angles arrondis, un rail supérieur et une partie basse brun-gris. Le catalogue attribue à la pièce un gabarit d’environ 7,75 × 9 × 6,75 cm.",
+      "scope": "accessoire de tournage, module seul"
+    },
+    {
+      "id": "harry-harris-archive",
+      "url": "https://harryharris.com/tracker.htm",
+      "locator": "Motion Tracker, paragraphe sur le manuel technique et légende à côté de la visionneuse latérale.",
+      "evidence": "Le collectionneur décrit une coque issue d’un moulage ultérieur et une visionneuse latérale de tournage. Il distingue la lumière clignotante des plans larges du petit moniteur filmé de face pour les inserts.",
+      "scope": "provenance de l’exemplaire de la collection Harry Harris"
+    },
+    {
+      "id": "propstore-2024-15",
+      "url": "https://propstoreauction.com/lot-details/index/catalog/399/lot/144867/15-Colonial-Marine-Helmet-Cam-and-Motion-Tracker-Footage-Tape-Archive-ALIENS-1986",
+      "locator": "Londres 2024, lot 15, descriptif des 12 cassettes de la production.",
+      "evidence": "Le catalogue mentionne des éléments vidéo destinés à l’affichage du détecteur. Il emploie M313 alors que le lot 13 de 2023 emploie M314. Cette différence de libellé ne suffit pas à établir deux variantes.",
+      "scope": "notice du fonds vidéo, contenu des cassettes non visionné"
+    }
+  ],
+  "runtimeInterpretation": "Le boîtier est reconstruit de face pour le HUD. La portée de détection, le balayage à 360 degrés, les couleurs d’écho et la cadence proviennent du simulateur Survivor.",
+  "openQuestions": ["Vue orthogonale du même boîtier avant vieillissement", "Lecture image par image d’un insert écran identifié dans le montage du film"],
+  "approved1to1Views": []
+}

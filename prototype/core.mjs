@@ -1,4 +1,12 @@
 export const EGG_HATCH_TICKS = 75;
+export const HUGGER_MOTION = Object.freeze({
+  coil: 30, leap: 14, recover: 30, leapStep: 6, readyDistance: 82, strideTicks: 16
+});
+
+export function initialHuggerMotion(tick) {
+  return {phase:"alert", remaining:0, heading:-Math.PI/2, stride:0, readyAt:tick+18};
+}
+
 // Technical spike only. Original debug primitives, no film assets. Values are unbalanced test hypotheses.
 export const TICK = 60, TILE = 32, COLS = 64, ROWS = 44, DURATION = 360;
 export const IDS = Object.freeze({hero:"colonial_marine_original",weapon:"weapon_m41a",stage:"original_outpost",warrior:"xeno_warrior_1986",hugger:"xeno_facehugger",egg:"xeno_ovomorph",passive:"passive_cadence"});
@@ -227,6 +235,7 @@ export function addEnemy(s,type,x,y){
     ...(type==="ori_scaffold_crawler"?{scaffoldWindup:0,scaffoldTicks:0,scaffoldAngle:0,scaffoldReady:0}:{}),
     ...(type==="ori_rail_climber"?{railIndex:0,railTarget:0,railWindup:0,railTicks:0,railAngle:0,railReady:0}:{}),
     ...(type==="ori_vacuum_stowaway"?{hatchWindup:0,hatchTicks:0,hatchAngle:0,hatchReady:0}:{})};
+  if(type==="hugger") e.motion = initialHuggerMotion(s.tick);
   if(type==="ori_hatchling_cluster")e.groupId=e.id;
   if(type==="ori_rail_climber"){
     const proximity=RAIL_TRACKS.map((t,i)=>({i,d:distanceToRail(e,t)})).sort((a,b)=>a.d-b.d);
@@ -418,6 +427,55 @@ function explode(s,b){
   s.effects.push({x:b.x,y:b.y,angle:0,range:b.blast,half:Math.PI,until:s.tick+12});
   for(const e of s.enemies)if(!e.dead&&dist(b,e)<=b.blast+e.r&&clearLine(s.grid,b,e)){hurtEnemy(s,e,b.damage,b);}
 }
+// The fixed attack line gives the player time to step aside before take-off.
+// A jump advances a collision disc on the same grid as ordinary movement.
+function stepHuggerLunge(s, enemy, distance, canStart) {
+  const motion = enemy.motion;
+  if (motion.phase === "leap") {
+    const next = {
+      x: enemy.x + Math.cos(motion.heading) * HUGGER_MOTION.leapStep,
+      y: enemy.y + Math.sin(motion.heading) * HUGGER_MOTION.leapStep
+    };
+    const blocked = !pathClear(s.grid, enemy, next, enemy.r);
+    if (!blocked) {
+      enemy.x = next.x;
+      enemy.y = next.y;
+    }
+    const contact = !blocked && dist(enemy,s.p) < enemy.r+s.p.r && clearLine(s.grid,enemy,s.p);
+    if (contact && s.tick >= enemy.nextHit) {
+      damage(s, Math.max(1, enemy.damage-s.p.armor));
+      s.p.slow = 60;
+      enemy.nextHit = s.tick + 50;
+    }
+    motion.remaining--;
+    if (blocked || contact || motion.remaining === 0) {
+      motion.phase = "recover";
+      motion.remaining = HUGGER_MOTION.recover;
+    }
+    return true;
+  }
+  if (motion.phase === "coil" || motion.phase === "recover") {
+    if (--motion.remaining === 0) {
+      if (motion.phase === "coil") {
+        motion.phase = "leap";
+        motion.remaining = HUGGER_MOTION.leap;
+      } else {
+        motion.phase = "alert";
+        motion.readyAt = s.tick + 36;
+      }
+    }
+    return true;
+  }
+  if (canStart && s.tick >= motion.readyAt && distance <= HUGGER_MOTION.readyDistance &&
+      pathClear(s.grid, enemy, s.p, enemy.r)) {
+    motion.phase = "coil";
+    motion.remaining = HUGGER_MOTION.coil;
+    if (distance > 0) motion.heading = Math.atan2(s.p.y-enemy.y, s.p.x-enemy.x);
+    return true;
+  }
+  return false;
+}
+
 export function step(s,input={}){
   if(s.state!=="run"||s.paused)return;
   const p=s.p;s.tick++;if(input.deploy)deploy(s);p.invuln=Math.max(0,p.invuln-1);p.slow=Math.max(0,p.slow-1);
@@ -480,11 +538,20 @@ export function step(s,input={}){
   s.strikes=s.strikes.filter(m=>{if(s.tick<m.at)return true;if(floor(s.grid,m.x,m.y))explode(s,m);return false;});
   s.zones=s.zones.filter(z=>z.until>s.tick);
   for(const z of s.zones)if(s.tick>=z.nextTick){z.nextTick=s.tick+30;for(const e of s.enemies)if(!e.dead&&dist(z,e)<=z.r+e.r&&clearLine(s.grid,z,e)){hurtEnemy(s,e,z.damage,z);}}
+  // Reserve the line of attack across the horde. Others keep chasing and can
+  // still deal their usual contact damage while a jumper is aiming or airborne.
+  let jumper = s.enemies.find(e => !e.dead && e.type==="hugger" &&
+    (e.motion.phase==="coil" || e.motion.phase==="leap"));
   for(const e of [...s.enemies]){
     if(e.dead)continue;
     const d=dist(e,p);
     if(e.type==="egg"){if(d<100&&clearLine(s.grid,e,p)){e.hatch++;if(e.hatch>=EGG_HATCH_TICKS){const h=addEnemy(s,"hugger",e.x,e.y);if(h){e.dead=true;event(s,"Œuf ouvert.");}}}continue;}
     if((e.stunUntil??0)>s.tick)continue;
+    if(e.type==="hugger" && stepHuggerLunge(s,e,d,!jumper)){
+      if(e.motion.phase==="coil" || e.motion.phase==="leap") jumper=e;
+      else if(jumper===e) jumper=undefined;
+      continue;
+    }
     if(e.type==="ori_pressure_hunter"){
       // A fixed-vector charge ONLY begins during a real salvage alarm.
       if(e.staggerUntil>s.tick)continue;
@@ -822,12 +889,21 @@ export function step(s,input={}){
       for(const n of valid){const c=center(n%COLS,Math.floor(n/COLS));if(pathClear(s.grid,e,c,e.r)){dest=c;break;}}
       if(dest===e&&nav[i]>=0&&dist(e,here)>2&&pathClear(s.grid,e,here,e.r))dest=here;
     }
+    const oldX=e.x, oldY=e.y;
     const l=dist(e,dest);
     if(l>2){const rawSpeed=e.type==="ori_brine_runner"?(inFloodZone(e.x,e.y)?138:54):
         e.type==="ori_drain_skimmer"?(inFloodZone(e.x,e.y)?126:51):
         e.type==="ori_flood_warrior"?(inFloodZone(e.x,e.y)?50:38):
         e.type==="ori_thermal_scout"&&e.thermalMarkUntil>s.tick?e.speed*1.35:e.speed;
       const amount=Math.min(l,rawSpeed/TICK);move(s.grid,e,(dest.x-e.x)/l*amount,(dest.y-e.y)/l*amount);}
+    if(e.type==="hugger"){
+      if (e.x!==oldX || e.y!==oldY) {
+        e.motion.phase="crawl";
+        e.motion.heading=Math.atan2(e.y-oldY,e.x-oldX);
+        e.motion.stride=(e.motion.stride+1)%HUGGER_MOTION.strideTicks;
+      } else e.motion.phase="alert";
+      if(eggDrill)continue;
+    }
     if(dist(e,p)<e.r+p.r+3&&s.tick>=e.nextHit&&clearLine(s.grid,e,p)){
       damage(s,Math.max(1,e.damage-p.armor));e.nextHit=s.tick+50;if(e.type==="hugger")p.slow=60;
     }

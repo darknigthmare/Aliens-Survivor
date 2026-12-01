@@ -1,10 +1,10 @@
 # ALIENS: SURVIVOR
 
-**Bible de jeu et prototype v1.06 · 1er décembre 2026**
+**Bible de jeu et prototype v1.07 · 1er décembre 2026**
 
 Fan-project non officiel : un **survivor-like de survie horrifique dans l'univers Alien**, avec la boucle de progression et les hordes de Vampire Survivors, mais une direction artistique 2D cinématographique fidèle aux références, et une identité de gameplay propre (détecteur de mouvements, acide, munitions, escouade, extraction et reines).
 
-> État du dépôt : **bible et prototype technique isolé**. Le [prototype](prototype/README.md) propose deux contrats de survie et un exercice d’éclosion avec quatre sprites de travail d’après les accessoires d’*Aliens* (1986). Aucun sprite final, jeu complet ni droit d'exploitation de la licence n'est présumé livré.
+> Le [prototype jouable](prototype/README.md) propose les contrats Extraction et Archives, ainsi qu’un exercice d’éclosion. Neuf images de travail issues des recherches sur *Aliens* (1986) y sont intégrées. La validation artistique 1:1 reste ouverte.
 
 ## Parcours de lecture
 
@@ -235,3 +235,9 @@ La [bible 111](docs/bible/111_GAME_ORIGINAL_VISUAL_QA.md) et [l'audit Alien_base
 Le [contrat Exercice d’éclosion](prototype/README.md) permet d’observer le passage de l’œuf fermé aux lèvres entrouvertes puis ouvertes, et la poursuite du Marine par un Facehugger. Les [quatre exports PNG](data/hatchery-prototype-art.v106.json) ont été contrôlés dans le navigateur. La [fiche artistique](docs/art/ALIENS_1986_EGG_FACEHUGGER.md) relie les poses aux photographies des accessoires du film et précise les vues qui restent à dessiner.
 
 Le [chapitre 138](docs/bible/138_CAPCOM_CPS2_REPLAY_POSES_V106.md) situe sept rencontres de *Alien vs. Predator* (Capcom) dans deux éditions. Le [relevé Konami GX875](data/franchise/references/konami-gx875-japan-p0-replay-v106.json) situe le boss mural au stage 2 du replay japonais et la forme ovoïde aux stages 3 et 5. L’identification du *Starry-faced alien* reste ouverte.
+
+## v1.07 — Le bond du Facehugger et le détecteur de mouvements
+
+Le Facehugger alterne deux appuis selon la distance parcourue. Il se ramasse, annonce la direction de son saut et poursuit sur sa lancée quand le Marine l’esquive. Le détecteur équipé en arme principale ou en soutien affiche les contacts du jeu dans le boîtier inspiré de l’accessoire de tournage. [Essayer le prototype](prototype/README.md) · [Poses et contrôle artistique](docs/art/FACEHUGGER_MOTION_V107.md) · [Module du détecteur](data/motion-tracker-viewer.v107.json)
+
+Le chapitre 139 situe l’essai de course de l’atelier de Stan Winston et la rencontre du bipède cuivré devant le Power Loader dans deux parties de l’arcade Konami. Le nom officiel de cet ennemi reste à établir. [Chapitre 139](docs/bible/139_FACEHUGGER_MOUVEMENT_KONAMI_POWER_LOADER_V107.md)

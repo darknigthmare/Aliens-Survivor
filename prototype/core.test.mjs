@@ -464,7 +464,7 @@ test("v88 coverage register contains twenty separately prototyped original roles
   assert.equal(serializeRun(restoreRun(serializeRun(s))),serializeRun(s));
 });
 
-import {eggPose} from "./ovomorph.mjs";
+import {eggPose,facehuggerPose} from "./ovomorph.mjs";
 import {sampleGamepad} from "./gamepad.mjs";
 
 test("egg drill renders the correct pose on each side of the hatch threshold, including after reload", () => {
@@ -541,4 +541,120 @@ test("gamepad movement filters stick drift, preserves analog speed, and supports
   pad.buttons[14].pressed = true;
   assert.equal(sampleGamepad(pad, diagonal).x, -1);
   assert(sampleGamepad(pad, diagonal).edges.has("left"));
+});
+
+function huggerDrill(distance=80) {
+  const s=create(8,"weapon_motion_tracker","mission_egg_drill");
+  s.enemies=[];
+  const enemy=addEnemy(s,"hugger",s.p.x+distance,s.p.y);
+  assert(enemy);
+  return {s,enemy};
+}
+
+test("running cycles both frames and the fixed attack line permits a sidestep", () => {
+  const {s,enemy}=huggerDrill();
+  const poses=new Set();
+  while(s.tick<90 && enemy.motion.phase!=="coil") {
+    step(s);
+    poses.add(facehuggerPose(enemy.motion));
+  }
+  assert(poses.has("crawl_a") && poses.has("crawl_b"));
+  assert.equal(enemy.motion.remaining,30);
+  const {x,y}=enemy, heading=enemy.motion.heading, hp=s.p.hp;
+  for(let i=0;i<30;i++) step(s,{y:1});
+  assert.deepEqual([enemy.x,enemy.y,enemy.motion.heading],[x,y,heading]);
+  assert.equal(facehuggerPose(enemy.motion),"leap");
+  for(let i=0;i<14;i++) step(s);
+  assert.equal(s.p.hp,hp);
+  assert.equal(enemy.motion.phase,"recover");
+  assert.equal(enemy.motion.remaining,30);
+  assert(Math.abs(enemy.x-(x-84))<.001);
+  assert(Math.abs(enemy.y-y)<.001);
+  const landing=enemy.x;
+  for(let i=0;i<30;i++) step(s);
+  assert.equal(enemy.x,landing);
+  assert.equal(enemy.motion.phase,"alert");
+});
+
+test("a lunge hits a stationary Marine once and reloads deterministically in all attack phases", () => {
+  const {s,enemy}=huggerDrill();
+  const hp=s.p.hp;
+  for(const expectedPhase of ["coil","leap","recover"]) {
+    for(let i=0;i<80 && enemy.motion.phase!==expectedPhase;i++) step(s);
+    assert.equal(enemy.motion.phase,expectedPhase);
+    const resumed=restoreRun(serializeRun(s));
+    assert.equal(serializeRun(resumed),serializeRun(s));
+    step(resumed);step(s);
+    assert.equal(snapshot(resumed),snapshot(s));
+  }
+  assert.equal(s.p.hp,hp-enemy.damage);
+  assert(s.p.slow>0);
+  for(let i=0;i<28;i++) step(s);
+  assert.equal(s.p.hp,hp-enemy.damage);
+});
+
+test("a shut bulkhead blocks the warning and a door closed during windup stops the lunge", () => {
+  const {s,enemy}=huggerDrill();
+  const door=DOOR_DEFS[0], y=(door.y+2.5)*TILE;
+  Object.assign(s.p,{x:(door.x+1.5)*TILE,y});
+  Object.assign(enemy,{x:(door.x-.5)*TILE,y});
+  enemy.motion.readyAt=0;
+  assert(toggleDoor(s,door.id));
+  for(let k=0;k<8;k++) step(s);
+  assert.notEqual(enemy.motion.phase,"coil");
+  assert(toggleDoor(s,door.id));
+  step(s);
+  assert.equal(enemy.motion.phase,"coil");
+  assert(toggleDoor(s,door.id));
+  for(let k=0;k<34;k++) step(s);
+  assert.equal(enemy.motion.phase,"recover");
+  assert(enemy.x+enemy.r<door.x*TILE);
+  assert.equal(s.p.hp,s.p.maxHp);
+});
+
+test("pre-v1.07 Facehuggers migrate and invalid saved phases are rejected", () => {
+  const {s}=huggerDrill();
+  const old=JSON.parse(serializeRun(s));
+  delete old.run.enemies[0].motion;
+  const resumed=restoreRun(JSON.stringify(old));
+  assert.equal(resumed.enemies[0].motion.phase,"alert");
+  for(const invalid of [{phase:"leap",remaining:15},{phase:"coil",remaining:0},{stride:16}]) {
+    const doc=JSON.parse(serializeRun(resumed));
+    Object.assign(doc.run.enemies[0].motion,invalid);
+    assert.throws(()=>restoreRun(JSON.stringify(doc)),/Facehugger/);
+  }
+  const ordinary=create(1,"weapon_motion_tracker","mission_salvage");
+  const mob=addEnemy(ordinary,"hugger",ordinary.p.x+5,ordinary.p.y);
+  step(ordinary);
+  assert.equal(ordinary.p.hp,ordinary.p.maxHp-mob.damage);
+  assert.equal(mob.motion.phase,"crawl");
+});
+
+test("survival contracts reserve one lunge, preserve contact damage and resume a charging horde", () => {
+  for(const mission of ["mission_extract","mission_salvage"]){
+    const s=create(8,"weapon_motion_tracker",mission);
+    s.nextSpawn=100000;
+    const leader=addEnemy(s,"hugger",s.p.x+75,s.p.y);
+    const contact=addEnemy(s,"hugger",s.p.x+7,s.p.y);
+    leader.motion.readyAt=0;
+    contact.motion.readyAt=0;
+    step(s);
+    assert.equal(leader.motion.phase,"coil");
+    assert.equal(contact.motion.phase,"crawl");
+    assert.equal(s.p.hp,s.p.maxHp-contact.damage);
+    assert(contact.nextHit > s.tick);
+    const invalid=JSON.parse(serializeRun(s));
+    invalid.run.enemies[1].motion={...leader.motion};
+    assert.throws(()=>restoreRun(JSON.stringify(invalid)),/bonds simultanés/);
+    const resumed=restoreRun(serializeRun(s));
+    const jumped=new Set();
+    for(let i=0;i<100;i++){
+      step(s);step(resumed);
+      const committed=s.enemies.filter(e=>["coil","leap"].includes(e.motion.phase));
+      assert(committed.length<=1);
+      if(committed[0]?.motion.phase==="leap") jumped.add(committed[0].id);
+      assert.equal(snapshot(s),snapshot(resumed));
+    }
+    assert.deepEqual(jumped,new Set([leader.id,contact.id]));
+  }
 });
