@@ -1,7 +1,21 @@
 # Prototype technique P0 — original outpost
 Lancer depuis la racine du dépôt avec `python3 -m http.server 8000`, puis ouvrir http://localhost:8000/prototype/. Sans dépendance ni réseau externe. Tests : `node --test prototype/*.test.mjs`.
 
-Pour construire une copie autonome à ouvrir directement dans un navigateur, lancer `python3 scripts/build_standalone.py Aliens-Survivor-v108.html` depuis la racine. Le fichier inclut les sept modules et les treize PNG du prototype.
+Pour construire une copie autonome à ouvrir directement dans un navigateur, lancer `python3 scripts/build_standalone.py Aliens-Survivor-v110.html` depuis la racine. Le fichier inclut les neuf modules et les soixante et un PNG du prototype.
+
+## Esquiver le Guerrier
+
+Dans **Esquive du Guerrier**, lancez une nouvelle partie et laissez le Guerrier approcher à l’est du hangar. Il s’immobilise et un secteur ambré indique la direction de sa griffe. Vous avez une demi-seconde pour sortir de ce secteur. Après une esquive réussie, rejoignez le cercle vert à l’ouest et appuyez sur **Interagir**. Le Guerrier peut encore vous poursuivre. Le neutraliser avec la sentinelle ouvre également l’issue. La griffe inflige huit points de dégâts de base à un Marine sans armure. Une porte fermée interrompt sa ligne d’attaque.
+
+Les Guerriers ordinaires d’**Extraction**, d’**Archives** et de **Défense du hangar** utilisent également cette attaque. Leurs pas dépendent de la distance parcourue. Chacune des huit orientations possède trois dessins de marche. Ils alternent entre l’appui avant, le passage et l’appui opposé. Le Guerrier conserve son orientation à l’arrêt et oriente son corps vers la frappe au moment où il arme sa griffe. Deux poses supplémentaires par orientation montrent le bras qui se prépare pendant une demi-seconde, puis le geste de frappe pendant un dixième de seconde. L’angle de frappe et sa durée sont des choix du prototype. Les sauvegardes créées avant cette version reprennent les Guerriers en poursuite et conservent leurs positions.
+
+## Confiner le Chestburster
+
+1. Choisir **Confinement du Chestburster**, puis **Nouvelle partie**. Le plateau de transport du spécimen se trouve juste à droite du Marine. **Interagir** l’ouvre.
+2. Pendant que la larve longe le hangar, couper vers le clapet marqué au nord-est. **Interagir** dans le cercle ferme le clapet. Le Chestburster change d’appui selon la distance parcourue et tourne vers le conduit.
+3. Lorsque le spécimen s’arrête contre le clapet fermé, **Interagir** le récupère. Rejoindre le cercle vert à l’ouest et interagir pour l’extraire vivant. Le laisser gagner le conduit ouvert ou le faire abattre par une sentinelle fait échouer le contrat.
+
+Le clavier utilise **E**, la manette son bouton de façade du bas et l’écran tactile le bouton **Interagir**. On peut reprendre la partie pendant la course, après la fermeture du clapet ou avec le spécimen récupéré. Le parcours de confinement et son clapet appartiennent à l’avant-poste original. Six dessins représentent les deux profils du Chestburster d’*Aliens* (1986). Le premier tronçon montre son côté droit, puis le virage et l’arrêt contre le clapet montrent le profil opposé. Chaque côté possède sa propre pose de repos et ses deux appuis de course.
 
 ## Essayer l’éclosion (1er décembre 2026)
 

@@ -3,13 +3,32 @@ export const HUGGER_MOTION = Object.freeze({
   coil: 30, leap: 14, recover: 30, leapStep: 6, readyDistance: 82, strideTicks: 16
 });
 
+export const WARRIOR = Object.freeze({
+  strideLength: 28, triggerDistance: 52, reach: 62, halfAngle: Math.PI / 4,
+  windupTicks: 30, impactTicks: 6, recoverTicks: 36
+});
+
+export const WARRIOR_DIRECTIONS = Object.freeze([
+  "east","southeast","south","southwest","west","northwest","north","northeast"
+]);
+
+export function warriorDirection(heading) {
+  const octant = Math.round(heading / (Math.PI / 4));
+  return WARRIOR_DIRECTIONS[(octant + 8) % 8];
+}
+
+export function initialWarriorMotion(enemy, marine) {
+  const heading = Math.atan2(marine.y-enemy.y,marine.x-enemy.x);
+  return {facing:warriorDirection(heading), stride:0, phase:"prowl", remaining:0, heading};
+}
+
 export function initialHuggerMotion(tick) {
   return {phase:"alert", remaining:0, heading:-Math.PI/2, stride:0, readyAt:tick+18};
 }
 
 // Technical spike only. Original debug primitives, no film assets. Values are unbalanced test hypotheses.
 export const TICK = 60, TILE = 32, COLS = 64, ROWS = 44, DURATION = 360;
-export const IDS = Object.freeze({hero:"colonial_marine_original",weapon:"weapon_m41a",stage:"original_outpost",warrior:"xeno_warrior_1986",hugger:"xeno_facehugger",egg:"xeno_ovomorph",passive:"passive_cadence"});
+export const IDS = Object.freeze({hero:"colonial_marine_original",weapon:"weapon_m41a",stage:"original_outpost",warrior:"xeno_warrior_1986",hugger:"xeno_facehugger",egg:"xeno_ovomorph",chestburster:"xeno_chestburster",passive:"passive_cadence"});
 // Weapon profiles are fictional balancing values, not real firearm specifications.
 export const WEAPON_DEFS=Object.freeze({
   weapon_m41a:{label:"M41A",mag:30,interval:14,reload:90,range:380,damage:8,bonus:3,passive:"passive_cadence",passiveLabel:"Cadence",evolution:"Salve de suppression"},
@@ -31,7 +50,9 @@ export const MISSION_DEFS=Object.freeze({
   mission_extract:{label:"Extraction",requiredCaches:0},
   mission_salvage:{label:"Récupération des archives",requiredCaches:2},
   mission_egg_drill:{label:"Exercice d’éclosion",requiredCaches:0,starter:"weapon_motion_tracker"},
-  mission_sentry_drill:{label:"Défense du hangar",requiredCaches:0,starter:"weapon_motion_tracker"}
+  mission_sentry_drill:{label:"Défense du hangar",requiredCaches:0,starter:"weapon_motion_tracker"},
+  mission_warrior_drill:{label:"Esquive du Guerrier",requiredCaches:0,starter:"weapon_motion_tracker"},
+  mission_containment:{label:"Confinement du Chestburster",requiredCaches:0,starter:"weapon_motion_tracker"}
 });
 export const PASSIVE_IDS=Object.freeze([...new Set([...Object.values(WEAPON_DEFS).map(w=>w.passive),"passive_armor"])]);
 export const PASSIVE_LABELS=Object.freeze({...Object.fromEntries(Object.values(WEAPON_DEFS).map(w=>[w.passive,w.passiveLabel])),passive_armor:"Blindage"});
@@ -85,6 +106,13 @@ export const VENT_NODES=Object.freeze([
   Object.freeze({id:"vent_operations",...center(30,10)}),
   Object.freeze({id:"vent_workshop",...center(45,28)})
 ]);
+export const CONTAINMENT = Object.freeze({
+  tray: Object.freeze(center(11,21)),
+  corner: Object.freeze(center(19,21)),
+  vent: VENT_NODES[0],
+  interactionRadius: 42,
+  strideLength: 22
+});
 export const TUNNEL_NODES=Object.freeze([
   Object.freeze({id:"tunnel_cargo",...center(11,28)}),
   Object.freeze({id:"tunnel_infirmary",...center(28,30)}),
@@ -184,6 +212,8 @@ export function interactDoor(s){
 }
 export const cacheCount=s=>s.cacheTerminals.filter(c=>c.claimed).length;
 export function canExtract(s){
+  if (s.missionId === "mission_warrior_drill") return s.warriorDrill !== "engaged";
+  if (s.missionId === "mission_containment") return s.containment.phase === "secured";
   if (s.missionId === "mission_sentry_drill") return s.drillWave === 2 && s.enemies.length === 0;
   if (s.missionId === "mission_egg_drill") return !s.enemies.some(enemy => enemy.type === "egg");
   return s.tick>=DURATION*TICK&&s.bossDefeated&&s.terminal.activated&&
@@ -214,6 +244,19 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
     addEnemy(s, "egg", egg.x, egg.y);
     event(s, "Approchez de l’œuf à l’est. Après l’éclosion ou la neutralisation, évacuez par le cercle à l’ouest.");
   }
+  if (missionId === "mission_warrior_drill") {
+    Object.assign(p, center(10,22));
+    s.exit = center(5,21);
+    s.warriorDrill = "engaged";
+    const entry = center(15,22);
+    addEnemy(s,"warrior",entry.x,entry.y);
+  }
+  if (missionId === "mission_containment") {
+    Object.assign(p, center(10,21));
+    s.exit = center(5,21);
+    s.containment = {phase:"ready", shutterClosed:false};
+    addEnemy(s, "chestburster", CONTAINMENT.tray.x, CONTAINMENT.tray.y);
+  }
   if (missionId === "mission_sentry_drill") {
     Object.assign(p, center(10,21));
     s.exit = center(5,21);
@@ -223,8 +266,9 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
   }
   rebuildNav(s);return s;
 }
-const stats={warrior:{hp:34,r:10,speed:70,damage:8,xp:3},hugger:{hp:10,r:6,speed:118,damage:4,xp:2},egg:{hp:18,r:12,speed:0,damage:0,xp:2},spitter:{hp:28,r:10,speed:55,damage:5,xp:4},security_synth:{hp:50,r:11,speed:45,damage:7,xp:5},ori_hatchling_cluster:{hp:9,r:5,speed:105,damage:3,xp:1},ori_pressure_hunter:{hp:45,r:11,speed:65,damage:12,xp:5},ori_hive_sentinel:{hp:80,r:14,speed:42,damage:10,xp:8},ori_resin_worker:{hp:38,r:10,speed:46,damage:5,xp:4},ori_acid_ambusher:{hp:32,r:10,speed:48,damage:6,xp:4},ori_brine_runner:{hp:29,r:9,speed:55,damage:7,xp:4},ori_slag_bulwark:{hp:105,r:16,speed:32,damage:14,xp:10},ori_coolant_stalker:{hp:32,r:10,speed:62,damage:8,xp:5},ori_chamber_guardian:{hp:83,r:15,speed:42,damage:11,xp:9},ori_ash_guard:{hp:64,r:12,speed:43,damage:10,xp:6},ori_flood_warrior:{hp:72,r:15,speed:47,damage:11,xp:7},ori_drain_skimmer:{hp:27,r:9,speed:72,damage:7,xp:4},ori_thermal_scout:{hp:26,r:9,speed:68,damage:5,xp:4},ori_freight_runner:{hp:35,r:10,speed:91,damage:9,xp:5},ori_duct_stalker:{hp:34,r:9,speed:65,damage:7,xp:5},ori_conduit_lurker:{hp:31,r:9,speed:48,damage:8,xp:5},ori_tunnel_burster:{hp:17,r:7,speed:75,damage:5,xp:3},ori_scaffold_crawler:{hp:37,r:10,speed:62,damage:9,xp:5},ori_rail_climber:{hp:37,r:10,speed:61,damage:9,xp:5},ori_vacuum_stowaway:{hp:44,r:10,speed:52,damage:10,xp:6},elite:{hp:220,r:17,speed:55,damage:16,xp:15}};
+const stats={chestburster:{hp:10,r:6,speed:102,damage:0,xp:0},warrior:{hp:34,r:10,speed:70,damage:8,xp:3},hugger:{hp:10,r:6,speed:118,damage:4,xp:2},egg:{hp:18,r:12,speed:0,damage:0,xp:2},spitter:{hp:28,r:10,speed:55,damage:5,xp:4},security_synth:{hp:50,r:11,speed:45,damage:7,xp:5},ori_hatchling_cluster:{hp:9,r:5,speed:105,damage:3,xp:1},ori_pressure_hunter:{hp:45,r:11,speed:65,damage:12,xp:5},ori_hive_sentinel:{hp:80,r:14,speed:42,damage:10,xp:8},ori_resin_worker:{hp:38,r:10,speed:46,damage:5,xp:4},ori_acid_ambusher:{hp:32,r:10,speed:48,damage:6,xp:4},ori_brine_runner:{hp:29,r:9,speed:55,damage:7,xp:4},ori_slag_bulwark:{hp:105,r:16,speed:32,damage:14,xp:10},ori_coolant_stalker:{hp:32,r:10,speed:62,damage:8,xp:5},ori_chamber_guardian:{hp:83,r:15,speed:42,damage:11,xp:9},ori_ash_guard:{hp:64,r:12,speed:43,damage:10,xp:6},ori_flood_warrior:{hp:72,r:15,speed:47,damage:11,xp:7},ori_drain_skimmer:{hp:27,r:9,speed:72,damage:7,xp:4},ori_thermal_scout:{hp:26,r:9,speed:68,damage:5,xp:4},ori_freight_runner:{hp:35,r:10,speed:91,damage:9,xp:5},ori_duct_stalker:{hp:34,r:9,speed:65,damage:7,xp:5},ori_conduit_lurker:{hp:31,r:9,speed:48,damage:8,xp:5},ori_tunnel_burster:{hp:17,r:7,speed:75,damage:5,xp:3},ori_scaffold_crawler:{hp:37,r:10,speed:62,damage:9,xp:5},ori_rail_climber:{hp:37,r:10,speed:61,damage:9,xp:5},ori_vacuum_stowaway:{hp:44,r:10,speed:52,damage:10,xp:6},elite:{hp:220,r:17,speed:55,damage:16,xp:15}};
 export function addEnemy(s,type,x,y){
+  if (type === "chestburster" && (s.missionId !== "mission_containment" || s.enemies.some(e => e.type === type))) return null;
   if(!Object.hasOwn(stats,type)||!fits(s.grid,x,y,stats[type].r)||s.enemies.length>=ENEMY_CAP)return null;
   const e={...stats[type],id:s.nextId++,type,x,y,nextHit:0,hatch:0,...(["spitter","security_synth","ori_acid_ambusher"].includes(type)?{windup:0,spitReady:0,aimAngle:0}:{}),
     ...(type==="ori_pressure_hunter"?{chargeWindup:0,chargeTicks:0,chargeAngle:0,chargeReady:0,staggerUntil:0}:{}),
@@ -244,6 +288,8 @@ export function addEnemy(s,type,x,y){
     ...(type==="ori_scaffold_crawler"?{scaffoldWindup:0,scaffoldTicks:0,scaffoldAngle:0,scaffoldReady:0}:{}),
     ...(type==="ori_rail_climber"?{railIndex:0,railTarget:0,railWindup:0,railTicks:0,railAngle:0,railReady:0}:{}),
     ...(type==="ori_vacuum_stowaway"?{hatchWindup:0,hatchTicks:0,hatchAngle:0,hatchReady:0}:{})};
+  if (type === "warrior") e.motion = initialWarriorMotion(e,s.p);
+  if (type === "chestburster") Object.assign(e, {leg:0, stride:0});
   if(type==="hugger") e.motion = initialHuggerMotion(s.tick);
   if(type==="ori_hatchling_cluster")e.groupId=e.id;
   if(type==="ori_rail_climber"){
@@ -356,7 +402,14 @@ export function evolve(s){
   item.evolved=true;s.chests.splice(i,1);event(s,"Évolution : "+WEAPON_DEFS[item.weaponId].evolution);return true;
 }
 function kill(s,e){
-  if(e.dead)return;e.dead=true;s.kills++;s.drops.push({x:e.x,y:e.y,xp:e.xp});
+  if(e.dead)return;e.dead=true;s.kills++;
+  if (e.type === "chestburster") {
+    s.containment.phase = "destroyed";
+    s.state = "dead";
+    return;
+  }
+  if (s.missionId === "mission_warrior_drill" && e.type === "warrior") s.warriorDrill = "neutralized";
+  s.drops.push({x:e.x,y:e.y,xp:e.xp});
   if(e.type!=="egg"&&e.type!=="hugger"&&e.type!=="security_synth")s.acid.push({x:e.x,y:e.y,r:e.type==="elite"?35:23,until:s.tick+240});
   if(e.type==="elite"){if(e.finalElite!==false)s.bossDefeated=true;s.chests.push({x:e.x,y:e.y});event(s,e.finalElite===false?"Élite intermédiaire neutralisé. Coffre disponible.":"Élite final neutralisé. Coffre disponible.");}
 }
@@ -447,6 +500,35 @@ function explode(s,b){
   s.effects.push({x:b.x,y:b.y,angle:0,range:b.blast,half:Math.PI,until:s.tick+12});
   for(const e of s.enemies)if(!e.dead&&dist(b,e)<=b.blast+e.r&&clearLine(s.grid,b,e)){hurtEnemy(s,e,b.damage,b);}
 }
+// The orange sector uses the same radius and aperture as the damage check.
+function stepWarriorClaw(s, enemy, distance) {
+  const m = enemy.motion;
+  if (m.phase === "recover") {
+    if (--m.remaining === 0) m.phase = "prowl";
+    return true;
+  }
+  const dx = s.p.x-enemy.x, dy = s.p.y-enemy.y;
+  if (m.phase === "windup") {
+    if (--m.remaining > 0) return true;
+    const projection = dx*Math.cos(m.heading) + dy*Math.sin(m.heading);
+    // Include the drawn boundary when world-coordinate subtraction rounds its projection down.
+    const epsilon = 1e-8;
+    const hits = distance <= WARRIOR.reach+epsilon && projection+epsilon >= distance*Math.cos(WARRIOR.halfAngle)
+      && clearLine(s.grid,enemy,s.p);
+    if (hits) damage(s,Math.max(1,enemy.damage-s.p.armor));
+    else if (s.warriorDrill === "engaged") s.warriorDrill = "evaded";
+    m.phase = "recover";
+    m.remaining = WARRIOR.recoverTicks;
+    return true;
+  }
+  if (distance > WARRIOR.triggerDistance || s.tick < enemy.nextHit || !clearLine(s.grid,enemy,s.p)) return false;
+  m.phase = "windup";
+  m.remaining = WARRIOR.windupTicks;
+  if (distance > 0) m.heading = Math.atan2(dy,dx);
+  m.facing = warriorDirection(m.heading);
+  return true;
+}
+
 // The fixed attack line gives the player time to step aside before take-off.
 // A jump advances a collision disc on the same grid as ordinary movement.
 function stepHuggerLunge(s, enemy, distance, canStart) {
@@ -550,6 +632,43 @@ function trackAndFireSentry(s, turret) {
   turret.nextShot = s.tick + (turret.interval ?? 18);
 }
 
+function interactContainment(s) {
+  const objective = s.containment;
+  const target = objective.phase === "ready" ? CONTAINMENT.tray : CONTAINMENT.vent;
+  if (dist(s.p,target) > CONTAINMENT.interactionRadius || !clearLine(s.grid,s.p,target)) return;
+  if (objective.phase === "ready") {
+    objective.phase = "fleeing";
+  } else if (objective.phase === "fleeing") {
+    objective.shutterClosed = true;
+  } else if (objective.phase === "trapped") {
+    objective.phase = "secured";
+    s.enemies.find(e => e.type === "chestburster").dead = true;
+  }
+}
+
+function advanceChestburster(s, enemy) {
+  const objective = s.containment;
+  if (objective.phase !== "fleeing") return;
+  const target = enemy.leg === 0 ? CONTAINMENT.corner : CONTAINMENT.vent;
+  const distance = dist(enemy,target);
+  const stepLength = Math.min(distance, enemy.speed / TICK);
+  if (distance > 0) {
+    const oldX = enemy.x, oldY = enemy.y;
+    move(s.grid, enemy, (target.x-oldX)*stepLength/distance, (target.y-oldY)*stepLength/distance);
+    enemy.stride = (enemy.stride + Math.hypot(enemy.x-oldX,enemy.y-oldY)) % CONTAINMENT.strideLength;
+  }
+  if (dist(enemy,target) > 0.001) return;
+  if (enemy.leg === 0) {
+    enemy.leg = 1;
+  } else if (objective.shutterClosed) {
+    objective.phase = "trapped";
+  } else {
+    objective.phase = "escaped";
+    enemy.dead = true;
+    s.state = "dead";
+  }
+}
+
 export function step(s,input={}){
   if(s.state!=="run"||s.paused)return;
   const p=s.p;s.tick++;if(input.deploy)deploy(s);p.invuln=Math.max(0,p.invuln-1);p.slow=Math.max(0,p.slow-1);
@@ -561,7 +680,9 @@ export function step(s,input={}){
   const seconds=s.tick/TICK;
   const eggDrill = s.missionId === "mission_egg_drill";
   const sentryDrill = s.missionId === "mission_sentry_drill";
-  const survival = !eggDrill && !sentryDrill;
+  const containment = s.missionId === "mission_containment";
+  const survival = s.missionId === "mission_extract" || s.missionId === "mission_salvage";
+  if (containment && input.interact) interactContainment(s);
   if (sentryDrill) advanceSentryDrill(s);
   if(survival && s.tick>=s.nextSpawn){
     const alarm=s.tick<s.alarmUntil;
@@ -622,8 +743,13 @@ export function step(s,input={}){
   for(const e of [...s.enemies]){
     if(e.dead)continue;
     const d=dist(e,p);
+    if (e.type === "chestburster") {
+      advanceChestburster(s,e);
+      continue;
+    }
     if(e.type==="egg"){if(d<100&&clearLine(s.grid,e,p)){e.hatch++;if(e.hatch>=EGG_HATCH_TICKS){const h=addEnemy(s,"hugger",e.x,e.y);if(h){e.dead=true;event(s,"Œuf ouvert.");}}}continue;}
     if((e.stunUntil??0)>s.tick)continue;
+    if (e.type === "warrior" && stepWarriorClaw(s,e,d)) continue;
     if(e.type==="hugger" && stepHuggerLunge(s,e,d,!jumper)){
       if(e.motion.phase==="coil" || e.motion.phase==="leap") jumper=e;
       else if(jumper===e) jumper=undefined;
@@ -973,6 +1099,15 @@ export function step(s,input={}){
         e.type==="ori_flood_warrior"?(inFloodZone(e.x,e.y)?50:38):
         e.type==="ori_thermal_scout"&&e.thermalMarkUntil>s.tick?e.speed*1.35:e.speed;
       const amount=Math.min(l,rawSpeed/TICK);move(s.grid,e,(dest.x-e.x)/l*amount,(dest.y-e.y)/l*amount);}
+    if (e.type === "warrior") {
+      const vx = e.x-oldX, vy = e.y-oldY;
+      e.motion.stride = (e.motion.stride + Math.hypot(vx,vy)) % WARRIOR.strideLength;
+      if (vx || vy) {
+        e.motion.heading = Math.atan2(vy,vx);
+        e.motion.facing = warriorDirection(e.motion.heading);
+      }
+      continue;
+    }
     if(e.type==="hugger"){
       if (e.x!==oldX || e.y!==oldY) {
         e.motion.phase="crawl";
@@ -999,4 +1134,4 @@ export function step(s,input={}){
     s.offers=upgradeOffers(s);
     s.state="upgrade";}
 }
-export function snapshot(s){return JSON.stringify({tick:s.tick,rng:s.rng,p:s.p,enemies:s.enemies,bullets:s.bullets,drops:s.drops,acid:s.acid,state:s.state,kills:s.kills,bossSpawned:s.bossSpawned,bossDefeated:s.bossDefeated,sentries:s.sentries,deployReady:s.deployReady,chests:s.chests,evolved:s.evolved,terminal:s.terminal,doors:s.doors,weaponId:s.weaponId,specialization:s.specialization,enemyShots:s.enemyShots,effects:s.effects,supportWeapons:s.supportWeapons,extraPassives:s.extraPassives,zones:s.zones,mines:s.mines,strikes:s.strikes,radarUntil:s.radarUntil,radarRange:s.radarRange,eliteMilestones:s.eliteMilestones,missionId:s.missionId,drillWave:s.drillWave,cacheTerminals:s.cacheTerminals,alarmUntil:s.alarmUntil});}
+export function snapshot(s){return JSON.stringify({tick:s.tick,rng:s.rng,p:s.p,enemies:s.enemies,bullets:s.bullets,drops:s.drops,acid:s.acid,state:s.state,kills:s.kills,bossSpawned:s.bossSpawned,bossDefeated:s.bossDefeated,sentries:s.sentries,deployReady:s.deployReady,chests:s.chests,evolved:s.evolved,terminal:s.terminal,doors:s.doors,weaponId:s.weaponId,specialization:s.specialization,enemyShots:s.enemyShots,effects:s.effects,supportWeapons:s.supportWeapons,extraPassives:s.extraPassives,zones:s.zones,mines:s.mines,strikes:s.strikes,radarUntil:s.radarUntil,radarRange:s.radarRange,eliteMilestones:s.eliteMilestones,missionId:s.missionId,containment:s.containment,warriorDrill:s.warriorDrill,drillWave:s.drillWave,cacheTerminals:s.cacheTerminals,alarmUntil:s.alarmUntil});}

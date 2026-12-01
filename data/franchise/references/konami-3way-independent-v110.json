@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "version": "v1.10",
+  "asOf": "2026-12-01",
+  "authority": "darknigthmare/alien_base",
+  "consumer": "darknigthmare/Aliens-Survivor",
+  "id": "gx875-v110-stage2-3way-volley",
+  "work": "Aliens (Konami, arcade GX875, 1990)",
+  "sources": {
+    "bestplay_replay": {
+      "publisher": "The Best Play Here, crédit du dépôt Internet Archive",
+      "title": "Aliens - Longplay (Arcade - 1990)",
+      "url": "https://archive.org/details/aliens-longplay-arcade-1990_202211?t=247",
+      "metadata": "https://archive.org/metadata/aliens-longplay-arcade-1990_202211",
+      "filename": "Aliens-00.00.05.000-00.32.01.347.mp4",
+      "video": "720 × 480, 60 images/s, durée vidéo 1916,12 s",
+      "edition": "Le premier boss est suivi du passage en véhicule dans la galerie de transport. La révision exacte reste ouverte.",
+      "locator": "Après le premier trajet en véhicule, couloir vert avec radar superposé, conteneur au pied de la marche. Décoder la plage à partir de 04:07.",
+      "independence": "L'enregistrement dure environ 32 minutes. Le premier boss est encore actif à 02:40. La séquence des actions et des scores diffère du replay de SCHLAUCHI."
+    },
+    "kin_replay": {
+      "publisher": "Replay Burners",
+      "player": "KIN",
+      "title": "1990 [RB 4K 60fps] エイリアンズ / Aliens (chapter)",
+      "url": "https://www.youtube.com/watch?v=boCcFv_giIU&t=60s",
+      "metadata": "https://replayburners.blog.jp/archives/26687402.html",
+      "edition": "Japan set 1, MAME32Plus! 0.100, selon Replay Burners.",
+      "locator": "Stage 1, porte AIRWAY 2, aperçu vidéo à 01:00.",
+      "limitation": "Cet aperçu isolé montre les projectiles déjà en vol. La prise du bonus et ses trajectoires successives sont documentées dans la partie de The Best Play Here."
+    },
+    "konami_operator": {
+      "publisher": "Konami",
+      "title": "Aliens, Operator’s Manual",
+      "url": "https://files.arcadertfm.com/Aliens.pdf#page=2",
+      "locator": "Page PDF 2, paragraphe 5 sur le changement des bonus. L’entrée 3 WAY décrit trois lames qui partent selon trois directions."
+    }
+  },
+  "observations": [
+    {
+      "sourceId": "bestplay_replay",
+      "timeSeconds": [
+        248.3,
+        248.4
+      ],
+      "observation": "La boîte montre 3 BULLETS. Des tirs antérieurs traversent déjà le couloir."
+    },
+    {
+      "sourceId": "bestplay_replay",
+      "timeSeconds": [
+        248.43,
+        248.73
+      ],
+      "observation": "La même boîte affiche 3WAY. Ripley s'en rapproche vers la droite. À 04:08,77, son sprite a recouvert l'emplacement et la boîte a disparu."
+    },
+    {
+      "sourceId": "bestplay_replay",
+      "timeSeconds": [
+        248.8,
+        248.95
+      ],
+      "observation": "Ripley tire accroupie. D’abord serrées devant son arme, trois lames recourbées s’écartent. À 04:08,90–04:08,95, la lame haute monte, la médiane progresse horizontalement et la basse descend. Leur couleur alterne entre rose, violet et ambre. Le projectile oblong du tir précédent se trouve encore devant la première volée."
+    },
+    {
+      "sourceId": "kin_replay",
+      "timeSeconds": [
+        60,
+        60
+      ],
+      "observation": "Ripley est debout devant la porte AIRWAY 2. Plusieurs croissants ambrés apparaissent simultanément devant elle à différentes hauteurs, y compris sous le niveau de ses pieds. L'image permet de comparer la silhouette des lames dans une autre édition."
+    }
+  ],
+  "method": "Décodage de la première partie image par image à la cadence du fichier. Minutages relatifs au début du conteneur, arrondis, précision d’environ une image. La seconde partie a été examinée sur un aperçu vidéo de 320 × 180 échantillonné à dix secondes. Seules les observations et les adresses sont distribuées.",
+  "approvedGameViews": 0
+}

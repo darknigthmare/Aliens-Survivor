@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "version": "v1.09",
+  "asOf": "2026-12-01",
+  "authority": "darknigthmare/alien_base",
+  "consumer": "darknigthmare/Aliens-Survivor",
+  "sources": {
+    "studio_stills": {
+      "publisher": "Stan Winston School of Character Arts",
+      "title": "ALIENS – Chestburster Behind-the-Scenes with Film Director and FX Designer Stephen Norrington",
+      "url": "https://www.stanwinstonschool.com/blog/aliens-chestburster-mechanism-behind-the-scenes",
+      "image": "https://assets.stanwinstonschool.com/ckeditor_assets/2024/03/20/aliens-chestburster-mechanism-behind-the-scenes-v2.jpg",
+      "prior": "F86:chest"
+    },
+    "bench_test": {
+      "publisher": "Stan Winston School of Character Arts",
+      "title": "ALIENS Behind-the-Scenes Chestburster FX Test",
+      "url": "https://www.youtube.com/watch?v=I6D5sPitfgo",
+      "speaker": "Stephen Norrington, créateur du mécanisme",
+      "sample": "Aperçus vidéo à deux secondes et comparaison visuelle du profil, de la face et du mouvement du bâti."
+    },
+    "magazine": {
+      "publisher": "Starlog Press",
+      "title": "Official Aliens Movie Magazine",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/aliens_official_magazine.pdf#page=63",
+      "locator": "Pages PDF 61 et 63 de ce fac-similé, légendes et photographie de plateau en bas à gauche de la page PDF 63."
+    },
+    "casting": {
+      "publisher": "Propstore",
+      "title": "Production-Made Chestburster Casting, lot 11, Londres, printemps 2025",
+      "url": "https://propstoreauction.com/lot-details/index/catalog/451/lot/158773",
+      "scope": "Description de la pièce de l’atelier de modèles."
+    },
+    "generation_comparison": {
+      "publisher": "Stan Winston School of Character Arts",
+      "title": "The Practical Effects of Alien: Romulus",
+      "url": "https://www.stanwinstonschool.com/blog/alien-romulus-behind-the-scenes-practical-effects-with-fx-legends-creating-xenomorphs-facehuggers-chestbursters-rook-offspring-spaceships",
+      "locator": "Section sur le Chestburster, avant les rotations de la sculpture numérique de 2024."
+    },
+    "operator_manual": {
+      "publisher": "Konami Industry Co., Ltd.",
+      "title": "Aliens Operator’s Manual (1990), impression bilingue anglais/japonais",
+      "url": "https://files.arcadertfm.com/Aliens.pdf",
+      "locator": "Page PDF 1 pour la couverture, page 2 pour les paragraphes 5 et 6, page 6 pour le schéma de câblage. Contrôle sur le fichier PDF téléchargé de six pages et comparaison avec la transcription du miroir.",
+      "sha256": "f6f4579f668a5de7d0ab307b5a2cd1bf5c6ab47fcc42bd542380ab372d98cd05",
+      "bytes": 1223329,
+      "mirror": "https://www.manualslib.com/manual/4121036/Konami-Aliens.html?page=2"
+    },
+    "western_gameplay": {
+      "publisher": "World of Longplays / Longplays.net",
+      "title": "Arcade Longplay [140] Aliens",
+      "player": "SCHLAUCHI, crédit incrusté à 00:04",
+      "url": "https://archive.org/details/Arcade_Longplay-140-Aliens?t=62",
+      "file": "Arcade-Longplay-140-Aliens_512kb.mp4",
+      "sample": "Décodage des images du fichier consulté, 320 × 240. Bonus de 01:00.5 à 01:07.5 par pas de 0,25 s. Flash du Power Loader à 09:14.10–09:14.25, 09:18.23–09:18.38 et 09:23.80–09:24.00 par pas de 0,03 à 0,04 s. Branche avec parcours APC, révision non identifiée."
+    }
+  },
+  "records": [
+    {
+      "id": "f86-chestburster-workshop-views-v109",
+      "subject": "Chestburster du nid, Aliens (1986)",
+      "entityId": "xeno_chestburster",
+      "historicalArtTask": "art_xeno_chestburster",
+      "priorRecords": [
+        "v66-f86-005"
+      ],
+      "delta": "Le v66 liait l’article sans vue inspectée. Le diptyque, les minutages du banc, les pages précises du magazine et l’état du moulage sont documentés ici.",
+      "observations": [
+        {
+          "id": "f86-chest-workshop-surface",
+          "sourceIds": [
+            "studio_stills"
+          ],
+          "locator": "Diptyque de Tony Gardner, gauche puis droite, sous la rubrique « Adding Arms ».",
+          "view": "Profil de la tête et du cou non peints orientés à droite de l’image, puis trois quarts frontal du buste habillé, bouche ouverte.",
+          "observation": "Le profil présente un dôme continu, un relief circulaire derrière la mâchoire et de fines stries obliques sur le cou. Le gros plan frontal montre deux rangées de dents coniques, un petit membre replié sous la joue et une peau ivoire marquée par le sang de scène. L’atelier identifie une paire de petits bras et des dents en acrylique."
+        },
+        {
+          "id": "f86-chest-bench-articulation",
+          "sourceIds": [
+            "bench_test"
+          ],
+          "locator": "00:08–00:18, 00:42–00:46, 01:42–01:56, 02:22–02:30.",
+          "view": "Profil latéral de la sculpture puis essais du mécanisme découvert, de face et de trois quarts.",
+          "observation": "À 00:42, la sculpture de profil isole le dôme, le relief circulaire et les deux mâchoires. Lors des essais, la tête s’incline, change de direction et la mâchoire s’ouvre. À 02:24, le crâne s’abaisse vers la caméra, puis le mécanisme se redresse de côté. Les tiges visibles appartiennent au mécanisme."
+        },
+        {
+          "id": "f86-chest-colonist-performance",
+          "sourceIds": [
+            "studio_stills",
+            "magazine"
+          ],
+          "locator": "Rubriques « The Chestburster’s Big Scene » et « Making Two Chestburster Puppets ». Magazine, pages PDF 61 et 63.",
+          "view": "Vue du buste de la coloniste dans le nid et petite vue de profil de l’accessoire tenu sur le plateau.",
+          "observation": "L’atelier attribue la coloniste à Barbara Coles. Une première marionnette résistait aux prises d’émergence. Une seconde assurait les mouvements souples de la larve après la sortie. La légende de la page PDF 63 décrit une marionnette articulée et la photo en bas à gauche donne une échelle approximative par rapport à la tête humaine."
+        },
+        {
+          "id": "f86-chest-casting-state",
+          "sourceIds": [
+            "casting"
+          ],
+          "locator": "Lot 11, description de conservation.",
+          "view": "Notice de provenance et dimensions du moulage incomplet.",
+          "observation": "Le moulage d’atelier est en plâtre creux, peint en noir et dépourvu des petits bras. L’objet du lot mesure 23 × 11 × 35 cm. La teinte noire et les dimensions concernent cet objet."
+        },
+        {
+          "id": "f86-chest-edition-comparison",
+          "sourceIds": [
+            "generation_comparison",
+            "studio_stills"
+          ],
+          "locator": "Comparaison 1979, 1986 et 2024 dans la section consacrée à la larve.",
+          "view": "Distinction des générations de sculptures.",
+          "observation": "Les rudiments des bras de 1979 sont plaqués sur le torse. En 1986, deux petits bras articulés se détachent du corps. Le modèle de 2024 accentue davantage les membres."
+        }
+      ],
+      "runtimeBoundary": "La course sur le sol, les angles complémentaires, la vue dorsale orthogonale et la silhouette entière de la queue restent des adaptations du prototype à comparer.",
+      "approved1to1Views": []
+    },
+    {
+      "id": "gx875-powerbox-controls-v109",
+      "subject": "Bonus d’armes et boutons de tir, Aliens Konami (1990)",
+      "priorRecords": [
+        "v80-konami-3way-weapon",
+        "konami-90-v104-08",
+        "gx875-starry-faced-factory-v107"
+      ],
+      "delta": "Le v104 indexait la différence de couleur attribuée au tir 3 WAY selon l’édition. La notice distingue 3 BULLETS et 3 WAY, et documente deux autres armes, les objets explosifs et les deux commandes. Le relevé du jeu raccorde les libellés affichés à ceux de la notice.",
+      "observations": [
+        {
+          "id": "gx875-powerbox-rule",
+          "sourceIds": [
+            "operator_manual"
+          ],
+          "locator": "Page PDF 2, Play Instruction, § 5① « Power Box » et § 5②.",
+          "observation": "Konami explique que tirer sur la boîte fait apparaître un objet dont le type change toutes les quelques secondes. Le missile suit la cible, 3 BULLETS tire trois projectiles parallèles, 3 WAY projette trois lames dans trois directions et FLAME correspond au lance-flammes. Les deux objets BOMBS et SUPER BOMBS apparaissent dans un paragraphe séparé. Le premier agit au point d’impact, le second sur l’écran entier.",
+          "manualWeaponLabels": [
+            "MISSILE",
+            "3 BULLETS",
+            "3 WAY",
+            "FLAME"
+          ],
+          "specialItemLabels": [
+            "BOMBS",
+            "SUPER BOMBS"
+          ]
+        },
+        {
+          "id": "gx875-powerbox-onscreen",
+          "sourceIds": [
+            "western_gameplay"
+          ],
+          "locator": "01:02.75, 01:03.50, 01:04.00–01:06.00 dans le fichier 320 × 240.",
+          "observation": "Au sol, devant la porte marquée AIRWAY 2, le bonus porte successivement les libellés MISSILE puis 3 BULLETS. Une icône indépendante BOMBS est visible plus à droite. Après le passage du personnage sur la boîte, trois projectiles progressent à droite à des hauteurs différentes entre 01:04.00 et 01:06.00. Le texte de la boîte et le tir correspondent au 3 BULLETS de la notice.",
+          "onScreenLabels": [
+            "MISSILE",
+            "3 BULLETS",
+            "BOMBS"
+          ],
+          "limits": "Le passage relevé apporte deux libellés de la boîte. Un tir de 3 WAY et un jet de FLAME restent à repérer séparément en vidéo."
+        },
+        {
+          "id": "gx875-two-shoot-inputs",
+          "sourceIds": [
+            "operator_manual"
+          ],
+          "locator": "Page PDF 2, ligne « 6. Control », et page PDF 6, « Wiring Diagram ».",
+          "observation": "L’illustration associe Shoot 1 au tir debout et Shoot 2 au tir accroupi. En Power Loader, les deux boutons commandent respectivement une frappe et une frappe vers le bas. Le schéma de câblage de la page PDF 6 suit les deux entrées Shoot 1 et Shoot 2 des deux joueurs."
+        },
+        {
+          "id": "gx875-bomb-input-language",
+          "sourceIds": [
+            "operator_manual"
+          ],
+          "locator": "Page PDF 2, § 5②, deuxième alinéa « Power-up item », colonnes anglaise et japonaise.",
+          "observation": "Pour les objets spéciaux, le texte anglais indique d’appuyer sur Shoot 2. Le texte japonais imprime Shoot 1 et Shoot 2 avec le terme 同時に, simultanément. Ces deux indications figurent sur la même feuille.",
+          "limits": "La commande effective reste à vérifier sur une révision identifiée, avec relevé des entrées du joueur. La partie enregistrée seule ne prouve aucune combinaison."
+        },
+        {
+          "id": "gx875-loader-claw-flash",
+          "sourceIds": [
+            "western_gameplay",
+            "operator_manual"
+          ],
+          "prior": "gx875-starry-faced-factory-v107",
+          "locator": "09:14.13, 09:14.16, 09:14.19 et 09:14.22. Contrechamp de jeu à 09:18.23, 09:18.26, 09:18.29 et 09:18.32. Troisième frappe à 09:23.84, 09:23.88 et 09:23.92.",
+          "observation": "À 09:14.13, une lueur circulaire apparaît devant la pince tendue vers le bipède cuivré. En quatre images espacées de 0,03 s, elle décroît du grand disque blanc bordé d’orange au point minuscule. À 09:18.23, face au couloir vide à gauche, l’engin produit la même lueur décroissante sous sa pince tournée du côté opposé. À 09:23.84, elle réapparaît à droite lors d’une frappe devant un autre adversaire. La notice décrit les frappes du Power Loader.",
+          "assessment": "La répétition et l’inversion situent le flash examiné dans l’animation de frappe du Power Loader. Le flash de 09:14.2 ne constitue donc pas un relevé du projectile de l’ennemi. Le matériau et le nom officiel du tir ennemi restent ouverts."
+        }
+      ],
+      "runtimeBoundary": "Le scan traite des armes du joueur. Le nom officiel du bipède du Power Loader, la composition de son tir et la ROM de la partie occidentale restent ouverts.",
+      "approved1to1Views": []
+    }
+  ]
+}
