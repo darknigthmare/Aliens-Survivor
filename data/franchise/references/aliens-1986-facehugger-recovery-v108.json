@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "version": "v1.08",
+  "asOf": "2026-12-01",
+  "authority": "darknigthmare/alien_base",
+  "consumer": "darknigthmare/Aliens-Survivor",
+  "work": "Aliens (James Cameron, 1986)",
+  "continuity": "F86",
+  "id": "f86-facehugger-ground-recovery-v108",
+  "gameEntityId": "xeno_facehugger",
+  "centralEntityId": "bio.xenomorph.facehugger",
+  "previousRecordIds": [
+    "f86-facehugger-locomotion-v107",
+    "f86-facehugger-dorsal-prop"
+  ],
+  "scope": "La v1.07 documentait l’essai de course et un nouveau bond. Cette fiche ajoute la reprise après projection décrite dans le scénario, trois postures du film et des vues complémentaires d’une marionnette identifiée.",
+  "sources": [
+    {
+      "id": "cameron-recovery",
+      "publisher": "James Cameron, copie conservée par Script Slug",
+      "title": "Aliens — Final, 23 September 1985",
+      "kind": "scénario de production",
+      "url": "https://assets.scriptslug.com/live/pdf/scripts/aliens-1986.pdf#page=82",
+      "locator": "Scène 145, fin de la scène de chirurgie, page imprimée 81, page PDF 82.",
+      "evidence": "Hicks lance le parasite dans un coin. Le scénario le décrit se redressant aussitôt avant de rebondir vers le groupe. Il laisse ouverts l’ordre des appuis et les durées."
+    },
+    {
+      "id": "ps-puppet",
+      "publisher": "Propstore",
+      "title": "13. Facehugger Puppet",
+      "kind": "photographies et état de conservation d’une marionnette",
+      "url": "https://propstore.com/product/aliens-1986/13-facehugger-puppet/",
+      "locator": "Los Angeles, été 2024, lot 13. Photos originales du lot sur fond blanc et sur présentoir.",
+      "evidence": "La notice décrit une marionnette beige et rose, aux doigts articulés et à la queue annelée. Le dessus a reçu des restaurations et la face inférieure une stabilisation locale. Les proportions se comparent sur l’exemplaire photographié."
+    },
+    {
+      "id": "f86-facehugger-film",
+      "publisher": "20th Century Fox, photogrammes reproduits au catalogue Propstore",
+      "title": "Aliens, séquence du laboratoire",
+      "kind": "plans de film",
+      "url": "https://propstore.com/product/aliens-1986/13-facehugger-puppet/",
+      "locator": "Images données pour référence à la fin de la galerie, après les vues de l’objet. Leur présence documente la scène, sans établir que la même marionnette figure dans chaque plan."
+    }
+  ],
+  "views": [
+    {
+      "id": "ps-hug-04",
+      "sourceId": "ps-puppet",
+      "url": "https://images.propstore.com/a53376252ea1bf51f3f031e570d679a3-1.jpg",
+      "width": 734,
+      "height": 734,
+      "sha256": "355f5aac6825d0b56959bee663ae5197f872c6d014f751b0b58a713907956b4f",
+      "observation": "Profil rasant sur le présentoir. L’abdomen, les doigts fléchis et la longue queue se superposent à des hauteurs différentes."
+    },
+    {
+      "id": "ps-hug-07",
+      "sourceId": "ps-puppet",
+      "url": "https://images.propstore.com/cd7565bc77f99f81d9390bbb32e10917-1.jpg",
+      "width": 734,
+      "height": 734,
+      "sha256": "3645db5886179884e623cc3e88c50cca90acd2785dd641145220d2207c3ba926",
+      "observation": "Vue dorsale isolée sur fond blanc. Les sacs latéraux, la ligne centrale et la courbure de queue servent à orienter le corps."
+    },
+    {
+      "id": "ps-hug-14",
+      "sourceId": "ps-puppet",
+      "url": "https://images.propstore.com/0054509a0ceffe407fbdc909e1a77c5f-1.jpg",
+      "width": 734,
+      "height": 734,
+      "sha256": "4569dd8e4a3c274f7f1f5f889ffe73ca4abe39ac38263216281148df16cfb103",
+      "observation": "Vue ventrale de l’exemplaire. La région centrale diffère du dos strié, point de contrôle pour éviter de retourner le modèle en animation."
+    },
+    {
+      "id": "ps-hug-16",
+      "sourceId": "f86-facehugger-film",
+      "url": "https://images.propstore.com/28bfe5198076eba2a11e76828b3557b9-1.jpg",
+      "width": 734,
+      "height": 734,
+      "sha256": "3cec7c8fee08e58007db84492da06dd49e90569eda277896da11c6cac3b9a1af",
+      "observation": "Sous une lumière froide, le corps se trouve très bas sur le sol humide, près d’une roulette. Plusieurs doigts s’étalent vers le premier plan et la queue se prolonge latéralement."
+    },
+    {
+      "id": "ps-hug-17",
+      "sourceId": "f86-facehugger-film",
+      "url": "https://images.propstore.com/b156b86b86b21a580f084a40be055bc6-1.jpg",
+      "width": 734,
+      "height": 734,
+      "sha256": "d01110ad765ab3fb2c55418af187abff355951a3cf7bdf2fe9f8b7c9bc98b9a1",
+      "observation": "Dans le plan à dominante rouge, des doigts sont fléchis et le dessus du corps est relevé par rapport au sol. La base de la queue redescend derrière le corps."
+    },
+    {
+      "id": "ps-hug-18",
+      "sourceId": "f86-facehugger-film",
+      "url": "https://images.propstore.com/c998e7cba78527a731830d54e889ea23-1.jpg",
+      "width": 734,
+      "height": 734,
+      "sha256": "67028e399f7feb9e9b25065a3cee887ae496c85866be80dd975aa41176a9aeee",
+      "observation": "Le parasite franchit du matériel. Des doigts dépassent du rebord et le corps passe au-dessus du support. Les points d’appui ne sont pas coplanaires."
+    }
+  ],
+  "interpretation": "La pose basse et les doigts qui reprennent appui peuvent guider une animation de réception. Les trois images du film sont des exemples de posture, avec des cadrages et des éclairages différents. Leur ordre de publication ne démontre aucune succession d’images.",
+  "openEvidence": [
+    "Séquence continue d’un même bond montrant le contact, la compression et le redressement.",
+    "Ordre des doigts en appui, cadence et courbure de queue vus sous l’angle du jeu."
+  ],
+  "review": {
+    "checkedImageFiles": 6,
+    "approvedGameViews": [],
+    "productionMediaIncluded": false
+  }
+}

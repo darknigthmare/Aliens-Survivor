@@ -43,7 +43,7 @@ export function drawEgg(ctx, enemy, sprites) {
 // The authored north-facing sprites share the same pivot on the thorax.
 export function loadFacehuggerSprites() {
   const sprites = {};
-  for (const pose of ["alert","crawl_a","crawl_b","coil","leap"]) {
+  for (const pose of ["alert","crawl_a","crawl_b","coil","leap","landing","rise"]) {
     const image = new Image();
     image.src = new URL(`../assets/enemies/xeno_facehugger/aliens_1986/${pose}/north_000.png`, import.meta.url);
     sprites[pose] = image;
@@ -52,7 +52,9 @@ export function loadFacehuggerSprites() {
 }
 export function facehuggerPose(motion) {
   if (motion.phase === "crawl") return motion.stride < HUGGER_MOTION.strideTicks/2 ? "crawl_a" : "crawl_b";
-  if (motion.phase === "recover") return "alert";
+  if (motion.phase === "recover") {
+    return motion.remaining > HUGGER_MOTION.recover / 2 ? "landing" : "rise";
+  }
   return motion.phase;
 }
 export function drawFacehugger(ctx, enemy, sprites) {

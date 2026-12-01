@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "version": "v1.08",
+  "asOf": "2026-12-01",
+  "authority": "darknigthmare/alien_base",
+  "consumer": "darknigthmare/Aliens-Survivor",
+  "work": "Aliens (James Cameron, 1986)",
+  "continuity": "F86",
+  "id": "f86-sentry-mounted-and-terminal-v108",
+  "gameEntityId": "weapon_sentry",
+  "centralEntityId": "item.ua-571-c-sentry-gun",
+  "edition": "Special Edition, séquences des sentinelles de Hadley’s Hope",
+  "previousRecordIds": [
+    "v67-film-weapon-005",
+    "v75-031",
+    "v77-045"
+  ],
+  "scope": "Le registre v0.67 pointait vers la collection. La v1.08 identifie les différentes vues de l’objet, les plans du montage et l’écran du terminal. Les variantes de jeux comme Dark Descent gardent leurs propres références.",
+  "sources": [
+    {
+      "id": "ps-prop",
+      "publisher": "Propstore",
+      "title": "Sentry Gun",
+      "kind": "collection de l’accessoire",
+      "url": "https://propstore.com/the-prop-store-collection/aliens/sentry-gun/",
+      "locator": "Galerie, cinq agrandissements de l’objet sur fond noir et description de sa conservation.",
+      "evidence": "Selon le propriétaire, l’ensemble est de la même teinte militaire verte que les autres accessoires des Marines. L’optique supérieure utilisée sur le plateau avait été retirée avant la mise en collection. Le petit boîtier relié au socle est décrit comme un accessoire lumineux."
+    },
+    {
+      "id": "f86-film",
+      "publisher": "20th Century Fox, photogrammes reproduits par Propstore",
+      "title": "Aliens, Special Edition",
+      "kind": "plans de film",
+      "url": "https://propstore.com/the-prop-store-collection/aliens/sentry-gun/",
+      "locator": "Quatre images DVD en fin de galerie. La position des appareils et les inscriptions visibles identifient le plan. Le minutage de l’édition n’est pas établi."
+    },
+    {
+      "id": "cameron-script",
+      "publisher": "James Cameron, copie conservée par Script Slug",
+      "title": "Aliens — Final, 23 September 1985",
+      "kind": "scénario de production",
+      "url": "https://assets.scriptslug.com/live/pdf/scripts/aliens-1986.pdf#page=63",
+      "locator": "Scènes 118 et 121, pages imprimées 62 et 63, pages PDF 63 et 64.",
+      "evidence": "Le scénario distingue les unités A et B de la paire C et D. La didascalie du tunnel décrit une rotation fluide sur des trépieds. Ces lettres désignent des unités de la fiction."
+    },
+    {
+      "id": "harris-terminal",
+      "publisher": "The Harry Harris Aliens Collection & Archive",
+      "title": "Sentry Gun Remote Terminal",
+      "kind": "notice illustrée du collectionneur",
+      "url": "https://harryharris.com/comp.htm",
+      "locator": "Légendes des deux photographies, terminal du film en haut et ordinateur GRiD de comparaison en bas.",
+      "evidence": "Légendes contrôlées. Seul le plan dvd4 sert ici à relever les signes affichés."
+    },
+    {
+      "id": "ps-profile",
+      "publisher": "Propstore",
+      "title": "Hand-Drawn UA 571-C Automated Sentry Gun Blueprint",
+      "kind": "notice de dessin de production",
+      "url": "https://propstore.com/product/aliens-1986/lot-18-hand-drawn-ua-571-c-automated-sentry-gun-blueprint/",
+      "locator": "Los Angeles 2022, lot 18. Description d’un dessin de profil.",
+      "evidence": "La légende situe un dispositif d’imagerie sur le projet de profil. Elle complète les photos du modèle de tournage. Les dimensions de la notice portent sur la feuille."
+    }
+  ],
+  "views": [
+    {
+      "id": "ps-img1",
+      "sourceId": "ps-prop",
+      "url": "https://content.propstore.com/collectionimages/aliens/sentrygun/img1.jpg",
+      "width": 1000,
+      "height": 1254,
+      "sha256": "f8c32a2c6b07b2629efce6ad18067a5b2a293cecae96bc5fb577c67ce8a6799e",
+      "observation": "Trois quarts avant, côté à panneau plat et marquages jaunes. L’embout sombre dépasse du carénage rectangulaire. Le petit boîtier relié au pied apparaît à gauche de l’image."
+    },
+    {
+      "id": "ps-img2",
+      "sourceId": "ps-prop",
+      "url": "https://content.propstore.com/collectionimages/aliens/sentrygun/img2.jpg",
+      "width": 1000,
+      "height": 1254,
+      "sha256": "a27186152d0c151c1bbb0d7768ef49a609f5fa53d2014830fa3bcf2aa3404ad0",
+      "observation": "Vue presque axiale de face. Le corps paraît étroit et le tambour déborde d’un côté. Trois appuis se distinguent sous le support ajouré."
+    },
+    {
+      "id": "ps-img3",
+      "sourceId": "ps-prop",
+      "url": "https://content.propstore.com/collectionimages/aliens/sentrygun/img3.jpg",
+      "width": 1000,
+      "height": 1254,
+      "sha256": "3b0edf115f216ede1eab9fbe47f5e3951660e1accab6f9d75ff05de2739c9b9b",
+      "observation": "Trois quarts avant opposé. La face ronde du grand tambour est visible dans une découpe latérale du caisson. L’arête supérieure présente un petit accent rouge."
+    },
+    {
+      "id": "ps-img4",
+      "sourceId": "ps-prop",
+      "url": "https://content.propstore.com/collectionimages/aliens/sentrygun/img4.jpg",
+      "width": 1000,
+      "height": 1254,
+      "sha256": "28322aae2d3820868e21feef4b7f70641f1af7ae8ad1b8202a62bd4856e290c6",
+      "observation": "Trois quarts arrière, côté tambour. La masse arrière est carrée, plus haute que la courte extrémité avant. Les extrémités des pieds touchent un même plan."
+    },
+    {
+      "id": "ps-img5",
+      "sourceId": "ps-prop",
+      "url": "https://content.propstore.com/collectionimages/aliens/sentrygun/img5.jpg",
+      "width": 1000,
+      "height": 1254,
+      "sha256": "ad8740aa0a7fb01b19c514e796f6150873743266a742976231e997b7958023f3",
+      "observation": "Trois quarts arrière, côté panneau. On distingue la plaque à marquages du boîtier indépendant posé plus bas. Le câble en spirale crée une silhouette propre."
+    },
+    {
+      "id": "ps-dvd1",
+      "sourceId": "f86-film",
+      "url": "https://content.propstore.com/collectionimages/aliens/sentrygun/dvd1.jpg",
+      "width": 1680,
+      "height": 944,
+      "sha256": "4c80ce3d68639fedc0068ab4a1473eaff375789e1ce0f4095b149c896d7fd623",
+      "observation": "Hudson et Vasquez encadrent les deux sentinelles vues en profondeur dans le tunnel. Un volume optique sombre se détache au-dessus des caissons."
+    },
+    {
+      "id": "ps-dvd2",
+      "sourceId": "f86-film",
+      "url": "https://content.propstore.com/collectionimages/aliens/sentrygun/dvd2.jpg",
+      "width": 1680,
+      "height": 944,
+      "sha256": "f15a4f024b92e04b594e3d3b3c149c4f5c8001e9654e1e71266b5ca0bbde731f",
+      "observation": "Dans le couloir au panneau 2, la sentinelle de gauche est visible de profil avec une optique au sommet. Le corps long et le court embout se détachent sur la rambarde."
+    },
+    {
+      "id": "ps-dvd3",
+      "sourceId": "f86-film",
+      "url": "https://content.propstore.com/collectionimages/aliens/sentrygun/dvd3.jpg",
+      "width": 1680,
+      "height": 944,
+      "sha256": "d0bf76830919f10119ec4abb24e597a96912f41c7692fa0d5f0c211e640b0ccc",
+      "observation": "Autre orientation des appareils du même couloir. Comparée à dvd2, la forme du dessus reste solidaire du corps supérieur. Le socle est en partie coupé par le cadre."
+    },
+    {
+      "id": "ps-dvd4",
+      "sourceId": "f86-film",
+      "url": "https://content.propstore.com/collectionimages/aliens/sentrygun/dvd4.jpg",
+      "width": 1680,
+      "height": 944,
+      "sha256": "d9f6452c14b4998645a395e8ddad49176d0cd32175eed7dbda4701dae86cdc36",
+      "observation": "Insert d’écran. La désignation UA 571-C surmonte le nom du système, avec la lettre A encerclée, des chiffres jaune ambré et deux jauges verticales sur fond sombre. Le nombre central est 497 dans ce plan."
+    }
+  ],
+  "interpretation": "En vue de jeu, préserver l’asymétrie du tambour, le support ajouré sous le caisson et l’optique visible dans le film. Une lettre sur l’écran identifie une unité. La perspective plongeante, le pivot en pixels et la palette en éclairage de jeu restent des choix de reconstruction.",
+  "openEvidence": [
+    "Photographie orthogonale zénithale du modèle avec son optique de tournage.",
+    "Vue dégagée du dessous et des appuis dans le même plan.",
+    "Étalonnage des teintes et concordance de la projection avec la caméra du jeu."
+  ],
+  "review": {
+    "checkedImageFiles": 9,
+    "approvedGameViews": [],
+    "productionMediaIncluded": false
+  }
+}
