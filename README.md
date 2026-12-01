@@ -2,7 +2,9 @@
 
 **[Jouer en ligne](https://aliens-survivor-nine.vercel.app/)**
 
-**Bible de jeu et prototype v1.11 · 1er décembre 2026**
+**Bible de jeu et prototype v1.12 · 1er décembre 2026**
+
+Le prototype contient 115 sprites de jeu. Cette version anime la griffe du Guerrier en huit directions, l’ouverture de l’œuf, le Marine équipé du détecteur ou du M240, et le sang acide au sol. [Voir les 50 nouveaux sprites](docs/art/SPRITES_V112.webp) · [Registres et poses en jeu](docs/art/SPRITES_V112.md)
 
 Fan-project non officiel : un **survivor-like de survie horrifique dans l'univers Alien**, avec la boucle de progression et les hordes de Vampire Survivors, mais une direction artistique 2D cinématographique fidèle aux références, et une identité de gameplay propre (détecteur de mouvements, acide, munitions, escouade, extraction et reines).
 
@@ -12,7 +14,7 @@ Le chapitre 146 suit les bonus **BOMBS** et **SUPER BOMBS** du ramassage au comp
 
 Le chapitre 141 repère deux salves de la Reine dans l’arcade de Konami et précise ce qui reste à vérifier dans l’édition japonaise. [Revoir les séquences](docs/bible/141_REINE_KONAMI_ATTAQUE_DISTANCE.md)
 
-Le Marine alterne deux appuis de marche avec le M41A ou les mains libres selon son équipement. Ses quatre sprites de jeu et leurs quatre masters sont reliés aux vues des accessoires de tournage. [Équipement et sources](docs/bible/145_MARINE_USCM_EQUIPEMENT_V111.md) · [Registre des sprites](data/marine-patrol-art.v111.json)
+Le Marine alterne deux appuis de marche avec le M41A ou les mains libres selon son équipement. Le lot v1.11 documente ces quatre sprites, leurs masters et les vues des accessoires de tournage. La v1.12 ajoute six poses au détecteur et trois au M240. [Équipement et sources](docs/bible/145_MARINE_USCM_EQUIPEMENT_V111.md) · [Registre des sprites](data/marine-patrol-art.v111.json)
 
 ## Parcours de lecture
 

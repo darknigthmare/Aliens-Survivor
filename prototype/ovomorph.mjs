@@ -1,14 +1,19 @@
 import { EGG_HATCH_TICKS, HUGGER_MOTION } from "./core.mjs";
 
-// These are three fixed views. Position is the ground contact used by simulation.
+// Ticks of proximity are stored by the simulation, including while the player backs away.
 const OPEN_AT = EGG_HATCH_TICKS - 30;
 export function eggPose(hatch) {
+  if (hatch >= EGG_HATCH_TICKS - 10) return "emergence";
+  if (hatch >= EGG_HATCH_TICKS - 20) return "finger_peek";
   if (hatch >= OPEN_AT) return "open";
+  if (hatch >= 40) return "petal_roll";
+  if (hatch >= 35) return "chamber_reveal";
+  if (hatch >= 30) return "lip_lift";
   return hatch >= 25 ? "opening" : "closed";
 }
 export function loadEggSprites() {
   const poses = {};
-  for (const pose of ["closed", "opening", "open"]) {
+  for (const pose of ["closed", "opening", "lip_lift", "chamber_reveal", "petal_roll", "open", "finger_peek", "emergence"]) {
     const image = new Image();
     image.src = new URL(`../assets/enemies/xeno_ovomorph/aliens_1986/${pose}/fixed_000.png`, import.meta.url);
     poses[pose] = image;
@@ -29,7 +34,7 @@ export function drawEgg(ctx, enemy, sprites) {
     ctx.strokeStyle = "#a0adab";
     ctx.stroke();
   }
-  if (pose === "open") {
+  if (enemy.hatch >= OPEN_AT) {
     // A shrinking outline survives missing art and remains visible at game scale.
     const remaining = Math.max(0, EGG_HATCH_TICKS - enemy.hatch) / (EGG_HATCH_TICKS - OPEN_AT);
     ctx.beginPath();

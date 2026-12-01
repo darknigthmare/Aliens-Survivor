@@ -31,13 +31,14 @@ label{display:grid;gap:.35rem} .reference{display:flex;align-items:center;gap:12
 </style>
 </head>
 <body><main>
-<header><small>ALIENS: SURVIVOR · ALIENS (1986)</small><h1>Guerrier de la colonie</h1><p>Inspection des 40 sprites de la version 1.10</p></header>
+<header><small>ALIENS: SURVIVOR · ALIENS (1986)</small><h1>Guerrier de la colonie</h1><p>Inspection des 72 sprites de la version 1.12</p></header>
 <section>
 <figure><div class="stage"><img id="large" width="512" height="512" alt="Guerrier en trois quarts"></div><figcaption id="caption"></figcaption></figure>
 <aside>
 <fieldset><legend>Direction</legend><div class="angles" id="angles"></div></fieldset>
 <label>Pose<select id="pose"></select></label>
-<button type="button" id="play" aria-pressed="false">Animer la marche</button>
+<label>Cycle<select id="cycle"><option value="walk">Marche</option><option value="claw">Attaque de griffe</option></select></label>
+<button type="button" id="play" aria-pressed="false">Lire le cycle</button>
 <div class="reference"><img id="small" width="72" height="72" alt=""><span>Taille de dessin en jeu<br>Cellule de 72 × 72 px</span></div>
 </aside></section>
 <p class="note">Les proportions du costume et la cadence des appuis restent en revue. Les références de sculpture figurent dans le chapitre 143 de la bible.</p>
@@ -50,9 +51,13 @@ const bearings = [
 ];
 const poses = [
  ["prowl_a","Marche · appui A"],["prowl_b","Marche · passage"],["prowl_c","Marche · appui C"],
- ["claw_ready","Griffe · préparation"],["claw_strike","Griffe · frappe"]
+ ["claw_lift","Griffe · armement"],["claw_ready","Griffe · préparation"],["claw_strike","Griffe · frappe"],
+ ["claw_sweep","Griffe · balayage"],["claw_retract","Griffe · retrait"],["claw_settle","Griffe · retour sur appuis"]
 ];
-const walk = ["prowl_a","prowl_b","prowl_c","prowl_b"];
+const cycle = document.getElementById("cycle");
+const walk = [["prowl_a",180],["prowl_b",180],["prowl_c",180],["prowl_b",180]];
+const claw = [["claw_lift",10],["claw_ready",20],["claw_strike",6],["claw_sweep",8],
+              ["claw_retract",10],["claw_settle",12]].map(([key,ticks])=>[key,ticks*1000/60]);
 const angles = document.getElementById("angles"), select = document.getElementById("pose");
 const large = document.getElementById("large"), small = document.getElementById("small");
 const play = document.getElementById("play"), caption = document.getElementById("caption");
@@ -66,8 +71,8 @@ function render() {
  for (const button of angles.querySelectorAll("button")) button.setAttribute("aria-pressed", String(button.dataset.direction === direction));
 }
 function stop() {
- clearInterval(timer); timer = null;
- play.setAttribute("aria-pressed","false"); play.textContent = "Animer la marche";
+ clearTimeout(timer); timer = null;
+ play.setAttribute("aria-pressed","false"); play.textContent = "Lire le cycle";
 }
 for (const entry of bearings) {
  if (!entry) { angles.append(document.createElement("span")); continue; }
@@ -78,11 +83,24 @@ for (const entry of bearings) {
 }
 for (const [key,name] of poses) select.add(new Option(name,key));
 select.onchange = () => { stop(); render(); };
+cycle.onchange = () => {
+ stop();
+ select.value = (cycle.value === "claw" ? claw : walk)[0][0];
+ render();
+};
 play.onclick = () => {
  if (timer !== null) { stop(); return; }
- phase = 0; select.value = walk[phase]; render();
+ const sequence = cycle.value === "claw" ? claw : walk;
+ phase = 0;
  play.setAttribute("aria-pressed","true"); play.textContent = "Figer la pose";
- timer = setInterval(() => { phase = (phase+1) % walk.length; select.value = walk[phase]; render(); },180);
+ function advance() {
+   const [pose,duration] = sequence[phase];
+   select.value = pose;
+   render();
+   phase = (phase + 1) % sequence.length;
+   timer = setTimeout(advance,duration);
+ }
+ advance();
 };
 document.addEventListener("visibilitychange",() => { if (document.hidden) stop(); });
 render();

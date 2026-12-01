@@ -1,0 +1,132 @@
+{
+  "version": "v1.12",
+  "entity": "xeno_ovomorph",
+  "work": "Aliens (1986)",
+  "referenceRegistry": "data/franchise/references/aliens-1986-egg-facehugger-prop-views.json",
+  "referenceRegistrySha256": "d102a3704a0a345d08c14d6ed4fa5f987bb7e908de4d286f50d2722e642b3f3c",
+  "sourceRecords": [
+    "f86-ovomorph-closed-prop",
+    "f86-ovomorph-open-prop",
+    "f86-facehugger-dorsal-prop"
+  ],
+  "previousManifest": "data/hatchery-prototype-art.v106.json",
+  "sizePx": [
+    512,
+    512
+  ],
+  "gameplayCellSizePx": 42,
+  "technicalStatus": "integrated_in_prototype",
+  "fidelityReview": "pending_art_approval",
+  "notes": "Vue fixe de trois quarts. Les deux accessoires d’œuf documentent les extrêmes fermé et ouvert. Les degrés d’ouverture, la prise des doigts et les timings interpolent ces repères pour rendre le départ du Facehugger lisible. Les 257 lignes inférieures reproduisent exactement la base de la coque ouverte du jeu.",
+  "registration": {
+    "pivotUnit": "normalized_top_left",
+    "boundingBoxUnit": "pixels_left_top_right_exclusive_bottom_exclusive",
+    "masterSizePx": [
+      1254,
+      1254
+    ],
+    "baseFramePath": "assets/enemies/xeno_ovomorph/aliens_1986/open/fixed_000.png"
+  },
+  "sprites": [
+    {
+      "entity": "xeno_ovomorph",
+      "pose": "lip_lift",
+      "facing": "fixed",
+      "startsAtProximityTick": 30,
+      "path": "assets/enemies/xeno_ovomorph/aliens_1986/lip_lift/fixed_000.png",
+      "sha256": "dd22848756e1afa691119360bfabe517b1704a360552fe7246f575ab7300884d",
+      "master": "masters/ovomorph_1986_lip_lift.png",
+      "masterSha256": "8ff425211c021211cbe42185817f6c0298b80194e94818c0e0b681f93334e4ca",
+      "pivotXY": [
+        0.5,
+        0.9
+      ],
+      "boundsPx": [
+        106,
+        57,
+        408,
+        464
+      ]
+    },
+    {
+      "entity": "xeno_ovomorph",
+      "pose": "chamber_reveal",
+      "facing": "fixed",
+      "startsAtProximityTick": 35,
+      "path": "assets/enemies/xeno_ovomorph/aliens_1986/chamber_reveal/fixed_000.png",
+      "sha256": "5eebc2f95544d9657603f481320be533e42a662ad4be84f70b0decbcdc06ddb3",
+      "master": "masters/ovomorph_1986_chamber_reveal.png",
+      "masterSha256": "db0a0fe99adf221495d634581f6ce88fc89de3658585208e3a64901e1451d341",
+      "pivotXY": [
+        0.5,
+        0.9
+      ],
+      "boundsPx": [
+        106,
+        55,
+        408,
+        464
+      ]
+    },
+    {
+      "entity": "xeno_ovomorph",
+      "pose": "petal_roll",
+      "facing": "fixed",
+      "startsAtProximityTick": 40,
+      "path": "assets/enemies/xeno_ovomorph/aliens_1986/petal_roll/fixed_000.png",
+      "sha256": "a339f3567cd9f1fa4ca39dc0a8f9821c0535ed1e65261264d29ba1e519b529ba",
+      "master": "masters/ovomorph_1986_petal_roll.png",
+      "masterSha256": "bba97ed0afc9437992457fcae2623df64fc53d9aea4bec950d7382d5062c3e5e",
+      "pivotXY": [
+        0.5,
+        0.9
+      ],
+      "boundsPx": [
+        106,
+        53,
+        408,
+        464
+      ]
+    },
+    {
+      "entity": "xeno_ovomorph",
+      "pose": "finger_peek",
+      "facing": "fixed",
+      "startsAtProximityTick": 55,
+      "path": "assets/enemies/xeno_ovomorph/aliens_1986/finger_peek/fixed_000.png",
+      "sha256": "7db5682824759bba05248bc7505c3bced139341378ddc60133549e4c095e66a1",
+      "master": "masters/ovomorph_1986_finger_peek.png",
+      "masterSha256": "ee59a72791d4c512cf696511c5d85b7ef8489d9cbbe29ad512459e3587044229",
+      "pivotXY": [
+        0.5,
+        0.9
+      ],
+      "boundsPx": [
+        106,
+        51,
+        408,
+        464
+      ]
+    },
+    {
+      "entity": "xeno_ovomorph",
+      "pose": "emergence",
+      "facing": "fixed",
+      "startsAtProximityTick": 65,
+      "path": "assets/enemies/xeno_ovomorph/aliens_1986/emergence/fixed_000.png",
+      "sha256": "e64db891e2559ead400ff7e3386f7a25681a924543e883d6044f31905f98314a",
+      "master": "masters/ovomorph_1986_emergence.png",
+      "masterSha256": "6a90c5003b667ea6eac4a6e05d8b109e502a6aed9b14c4d5470a837f6e5c16a3",
+      "pivotXY": [
+        0.5,
+        0.9
+      ],
+      "boundsPx": [
+        106,
+        51,
+        408,
+        464
+      ]
+    }
+  ]
+}

@@ -11,7 +11,7 @@
   "referenceRegistrySha256": "6a586815991114c0da90b6427bb340363c0618fa5eb88631aa645da2cb52e118",
   "sourceRecord": "f86-warrior-multiview-v110",
   "model": "masters/warrior_1986_model.py",
-  "modelSha256": "7b6cebf7d998cc893f706eca9faaecca69ffa2762e6743673a31556bd2f7f917",
+  "modelSha256": "500867eb9dc176dea53f83ee07f9337b7ac9757b47bd538ef14bcf96eed583d6",
   "nativeMaster": "masters/warrior_1986.blend",
   "nativeMasterSha256": "eca8c0388aa47ebf3caeed47260c5a4a02ddbdf4d6895bae4a8986eec8249c5b",
   "sizeUnit": "pixels",
@@ -983,5 +983,7 @@
       ],
       "artisticallyApproved": false
     }
-  ]
+  ],
+  "originalModelSource": "https://github.com/darknigthmare/Aliens-Survivor/blob/1566287239d021e41649aa5b0c8454dfada22ba1/masters/warrior_1986_model.py",
+  "originalModelSha256": "7b6cebf7d998cc893f706eca9faaecca69ffa2762e6743673a31556bd2f7f917"
 }

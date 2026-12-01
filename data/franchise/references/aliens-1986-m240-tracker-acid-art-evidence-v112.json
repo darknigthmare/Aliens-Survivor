@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "version": "v1.12",
+  "asOf": "2026-12-01",
+  "id": "f86-m240-tracker-acid-art-evidence-v112",
+  "work": "Aliens (James Cameron, 1986)",
+  "continuity": "F86",
+  "authority": "darknigthmare/alien_base",
+  "consumer": "darknigthmare/Aliens-Survivor",
+  "canonicalPath": "data/research/aliens-survivor/2026-12-01/aliens-1986-m240-tracker-acid-art-evidence-v112.json",
+  "sources": {
+    "m240-prop": {
+      "publisher": "Propstore",
+      "sourceType": "production_prop_catalogue",
+      "title": "Los Angeles 2022, lot 15, Colonial Marine Flamethrower",
+      "url": "https://propstore.com/product/aliens-1986/lot-15-colonial-marine-flamethrower/",
+      "provenance": "Moulage statique léger utilisé pour le film et présenté comme peint vert sauge. Le catalogue rattache ce modèle aux Marines durant l’exploration. La galerie permet de distinguer la pièce seule de la combinaison portée par Ripley.",
+      "gallery": [
+        {
+          "image": 1,
+          "url": "https://images.propstore.com/7d9a4e4b5ed91e402518ce2fd931cfdf-1.jpg",
+          "observation": "Premier profil de la pièce, extrémité ajourée vers la gauche. La masse cylindrique sous le milieu et la poignée au-dessus du boîtier restent lisibles."
+        },
+        {
+          "image": 2,
+          "url": "https://images.propstore.com/e0025fbe7115a083f5d7cb8018192d5d-1.jpg",
+          "observation": "Profil opposé, extrémité ajourée vers la droite. Le changement de côté rend visible l’autre face du moulage et la découpe de la poignée arrière."
+        },
+        {
+          "image": 3,
+          "url": "https://images.propstore.com/2d759fd6d2afd50960183b5983ad04e2-1.jpg",
+          "observation": "Détail oblique sur la partie ajourée. Le bord frontal dépasse légèrement de part et d’autre du carénage. La peinture présente des marques d’usure."
+        },
+        {
+          "image": 4,
+          "url": "https://images.propstore.com/f3841e77b5f1b25a2ae10fb408abd835-1.jpg",
+          "observation": "Vue rasante du dessous. Le cylindre paraît presque circulaire dans cet axe. Cette photo ne fournit pas une projection verticale du dessus."
+        },
+        {
+          "image": 5,
+          "url": "https://images.propstore.com/ace73cd2c65712c72bb7450655511684-1.jpg",
+          "observation": "Profil accompagné d’une règle. La géométrie générale et la profondeur du cylindre sont comparables à la photo du côté opposé. Les dimensions de la notice concernent cet accessoire."
+        }
+      ]
+    },
+    "production-viewer": {
+      "publisher": "Propstore",
+      "sourceType": "production_prop_catalogue",
+      "title": "Los Angeles 2023, lot 13, USCM M314 Motion Tracker Screen",
+      "url": "https://propstore.com/product/aliens-1986/lot-13-uscm-m314-motion-tracker-screen/",
+      "image": "https://images.propstore.com/a8e43ed61dddbce8e836fd502ba408fe-1.jpg",
+      "scope": "Photographie de la visionneuse détachée, vue de trois quarts. La fenêtre rectangulaire aux angles arrondis s’inscrit dans une visière sombre qui dépasse autour de la face."
+    },
+    "collector-tracker": {
+      "publisher": "Harry Harris Aliens Collection",
+      "sourceType": "collector_provenance",
+      "title": "Motion Tracker",
+      "url": "https://harryharris.com/tracker.htm",
+      "scope": "La collection identifie sa visionneuse comme un élément d’époque et la coque qui l’accompagne comme un moulage ultérieur. La provenance porte sur cet exemplaire."
+    },
+    "replica-tracker": {
+      "publisher": "Propstore",
+      "sourceType": "licensed_replica_catalogue",
+      "title": "Los Angeles 2025, lot 489, Master Replicas Motion Tracker Replica",
+      "url": "https://propstore.com/product/aliens-1986/lot-489-master-replicas-motion-tracker-replica/",
+      "image": "https://images.propstore.com/503dd014cdca07ebdeb5d38e484f98c7-1.jpeg",
+      "scope": "Vue de profil de la réplique commerciale de 2004 sur son présentoir. La poignée évidée, la sangle, le clavier et la boucle du boîtier donnent des repères de silhouette. Les dimensions de vente incluent la présentation."
+    },
+    "shooting-script": {
+      "author": "James Cameron",
+      "sourceType": "production_screenplay",
+      "title": "Aliens, scénario final du 23 septembre 1985",
+      "url": "https://assets.scriptslug.com/live/pdf/scripts/aliens-1986.pdf?v=1729114856",
+      "copySha256": "c3de7e993d0da58881d3e29d19d1bfa15f0f260203a835f2b9ca4f3cccc98664",
+      "locators": [
+        {
+          "scene": "101 — Cocoon Chamber",
+          "printedPage": 52,
+          "pdfPage": 53,
+          "observation": "La didascalie décrit une projection d’acide jaune vif lorsque Drake est atteint."
+        },
+        {
+          "scene": "196 — duel avec le Power Loader",
+          "printedPage": 103,
+          "pdfPage": 104,
+          "observation": "Dans l’affrontement avec la Reine, une mousse acide jaune descend le long des bras du Power Loader."
+        }
+      ]
+    }
+  },
+  "records": [
+    {
+      "id": "f86-m240-profiles-v112",
+      "entity": "weapon_m240",
+      "centralEntity": "item.m240-incinerator-unit",
+      "evidence": [
+        "m240-prop"
+      ],
+      "supports": [
+        "identité du type de matériel",
+        "silhouette de profil des deux côtés",
+        "répartition visuelle des volumes",
+        "couleur décrite du moulage"
+      ],
+      "adaptation": "La vue portée de dessus, le placement du Marine, l’animation et la forme de l’effet de flamme appartiennent au jeu."
+    },
+    {
+      "id": "f86-m314-body-provenance-v112",
+      "entity": "weapon_motion_tracker",
+      "centralEntity": "item.motion-tracker",
+      "priorRegistry": "aliens-1986-motion-tracker-display-v107.json",
+      "evidence": [
+        "production-viewer",
+        "collector-tracker",
+        "replica-tracker"
+      ],
+      "supports": [
+        "détail du module de visée de tournage",
+        "silhouette de profil du corps d’une réplique identifiée"
+      ],
+      "adaptation": "Le raccord entre le boîtier et la visionneuse, leur échelle en vue de dessus et la prise à deux mains demandent encore une confrontation à un plan identifiable du film."
+    },
+    {
+      "id": "f86-acid-color-action-v112",
+      "evidence": [
+        "shooting-script"
+      ],
+      "supports": [
+        "teinte jaune dans les indications de production",
+        "projection du liquide et formation de mousse dans deux scènes nommées"
+      ],
+      "adaptation": "La teinte exacte des pixels, le dessin des bords, la durée, la taille des flaques et la collision circulaire sont des choix du jeu. Un contrôle colorimétrique du montage final reste ouvert."
+    }
+  ],
+  "priorRegistries": {
+    "ovomorph": "aliens-1986-egg-facehugger-prop-views.json",
+    "warrior": "aliens-1986-warrior-multiview-v110.json",
+    "marine": "aliens-1986-uscm-equipment-multiview-v111.json"
+  },
+  "review": {
+    "inspectedPropImages": 7,
+    "newGameImagesCertified": 0,
+    "sourceImagesRedistributed": false
+  }
+}

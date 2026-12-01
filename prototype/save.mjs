@@ -71,6 +71,9 @@ export function restoreRun(raw){
   require(record(d.p),"joueur");
   if (!Object.hasOwn(d.p,"marineHeading")) d.p.marineHeading = d.p.angle;
   if (!Object.hasOwn(d.p,"marineStride")) d.p.marineStride = 0;
+  if (!Object.hasOwn(d.p,"marineLastStep")) d.p.marineLastStep = -1;
+  require(Number.isInteger(d.p.marineLastStep) && d.p.marineLastStep >= -1 &&
+    d.p.marineLastStep <= d.tick, "dernier appui du Marine");
   require(d.p.marineStride >= 0 && d.p.marineStride < 40 &&
     Math.abs(d.p.marineHeading) <= Math.PI, "orientation du Marine");
   require(point(d.p)&&Object.keys(base.p).every(k=>finite(d.p[k])),"joueur");

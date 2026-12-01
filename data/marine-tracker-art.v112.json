@@ -1,0 +1,171 @@
+{
+  "version": "v1.12",
+  "entity": "colonial_marine_original",
+  "equipment": "weapon_motion_tracker",
+  "referenceRegistry": "data/franchise/references/aliens-1986-motion-tracker-display-v107.json",
+  "referenceRegistrySha256": "4f912b0908ccd11546f840dfa9fd0880282483314e536c785386d868ce24e372",
+  "marineReference": "data/franchise/references/aliens-1986-uscm-equipment-multiview-v111.json",
+  "sourceMaster": "masters/colonial_marine_original_unarmed_patrol_a_east.png",
+  "authoredFacing": "east",
+  "sizePx": [
+    512,
+    512
+  ],
+  "masterSizePx": [
+    1536,
+    1024
+  ],
+  "gameplayCellSizePx": 56,
+  "technicalStatus": "integrated_in_prototype",
+  "fidelityReview": "pending_art_approval",
+  "sequence": [
+    "tracker_patrol_a",
+    "tracker_passing_a",
+    "tracker_patrol_b",
+    "tracker_passing_b"
+  ],
+  "notes": "Quatre phases dessinées sur la même vue de dessus, orientée à l’est. Les mains, le casque et le détecteur restent ancrés pendant les changements d’appui. Rotation du personnage assurée par le moteur. À l’arrêt, le Marine rapproche la visionneuse pour lire, puis tend les bras pendant un balayage.",
+  "references": [
+    {
+      "source": "Propstore, lot 13, Los Angeles 2023",
+      "url": "https://propstore.com/product/aliens-1986/lot-13-uscm-m314-motion-tracker-screen/",
+      "scope": "Module de visée détaché de tournage, repris du registre v1.07."
+    },
+    {
+      "source": "Harry Harris Aliens Collection",
+      "url": "https://harryharris.com/tracker.htm",
+      "scope": "L’archive distingue la visionneuse de tournage du corps moulé ultérieurement."
+    },
+    {
+      "source": "Propstore, Master Replicas Motion Tracker Replica, lot 489",
+      "url": "https://propstore.com/product/aliens-1986/lot-489-master-replicas-motion-tracker-replica/",
+      "image": "https://images.propstore.com/503dd014cdca07ebdeb5d38e484f98c7-1.jpeg",
+      "scope": "Vue latérale de la réplique pour les volumes du boîtier, la poignée ajourée, la boucle et le clavier."
+    }
+  ],
+  "remainingReview": [
+    "Échelle et orientation du boîtier et de la visionneuse lorsque le Marine les tient à deux mains.",
+    "Appuis au sol, prise de la poignée et visibilité du dispositif dans les plans du film.",
+    "Dessins individuels en trois quarts pour les autres directions."
+  ],
+  "sprites": [
+    {
+      "pose": "tracker_patrol_a",
+      "equipment": "weapon_motion_tracker",
+      "facing": "east",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "boundsPx": [
+        123,
+        158,
+        439,
+        361
+      ],
+      "path": "assets/characters/colonial_marine_original/aliens_1986/tracker_patrol_a/east_000.png",
+      "sha256": "124f699063109a9cb3f825b06eb280eb1124ec5a0068994cb1cce09d22ffc44e",
+      "master": "masters/colonial_marine_original_tracker_patrol_a_east.png",
+      "masterSha256": "7aec91573c36238c4ee34dcb0bd14105c277712cecceddc4f0c09e78fd7e617e"
+    },
+    {
+      "pose": "tracker_passing_a",
+      "equipment": "weapon_motion_tracker",
+      "facing": "east",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "boundsPx": [
+        162,
+        158,
+        439,
+        400
+      ],
+      "path": "assets/characters/colonial_marine_original/aliens_1986/tracker_passing_a/east_000.png",
+      "sha256": "4ff568a536c7351fea7e26160618f89b150d809f69ec3dcddb650720e21d8484",
+      "master": "masters/colonial_marine_original_tracker_passing_a_east.png",
+      "masterSha256": "0f00bf27d6ff82ef757debaa84e391cfb92afe5fb49cc280892233823fd16741"
+    },
+    {
+      "pose": "tracker_patrol_b",
+      "equipment": "weapon_motion_tracker",
+      "facing": "east",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "boundsPx": [
+        118,
+        153,
+        507,
+        378
+      ],
+      "path": "assets/characters/colonial_marine_original/aliens_1986/tracker_patrol_b/east_000.png",
+      "sha256": "035347d9d52a633d95a272d1edd83bb48a3f03cfeea7d3303cbf70745d14372a",
+      "master": "masters/colonial_marine_original_tracker_patrol_b_east.png",
+      "masterSha256": "4ba7cf6791a5d5ceff6c9b3e20e9d7a0a1f92217dde11b6b5accc14c5539f8ae"
+    },
+    {
+      "pose": "tracker_passing_b",
+      "equipment": "weapon_motion_tracker",
+      "facing": "east",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "boundsPx": [
+        153,
+        157,
+        439,
+        406
+      ],
+      "path": "assets/characters/colonial_marine_original/aliens_1986/tracker_passing_b/east_000.png",
+      "sha256": "1d974c16eead1df29fd8417f1b5b05b60b2e067868cf648ef9ad7bb9945ed380",
+      "master": "masters/colonial_marine_original_tracker_passing_b_east.png",
+      "masterSha256": "4b9a0da3d778e816aeb976ecadc722963620898fd083c6670acb699cb0f703fb"
+    },
+    {
+      "pose": "tracker_read",
+      "equipment": "weapon_motion_tracker",
+      "facing": "east",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "boundsPx": [
+        162,
+        158,
+        400,
+        401
+      ],
+      "path": "assets/characters/colonial_marine_original/aliens_1986/tracker_read/east_000.png",
+      "sha256": "cc781b993b3aabc71c759915483fd3af2cc7bfab24a3e03028fd0cd6324e35e6",
+      "master": "masters/colonial_marine_original_tracker_read_east.png",
+      "masterSha256": "87c20723b1a6bef04d28a598b0a9a7438697619f86b7b2bc18839cee361289e6"
+    },
+    {
+      "pose": "tracker_scan",
+      "equipment": "weapon_motion_tracker",
+      "facing": "east",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "boundsPx": [
+        162,
+        153,
+        451,
+        400
+      ],
+      "path": "assets/characters/colonial_marine_original/aliens_1986/tracker_scan/east_000.png",
+      "sha256": "5bfef27093458f62d22d67f3e03e8023944b3171e3e3fbe212c674e4fef5eb77",
+      "master": "masters/colonial_marine_original_tracker_scan_east.png",
+      "masterSha256": "4665f57f36c7ad135828304535c529f784825d88528833780d9533afa11e118f"
+    }
+  ],
+  "stationaryStates": [
+    "tracker_read",
+    "tracker_scan"
+  ]
+}

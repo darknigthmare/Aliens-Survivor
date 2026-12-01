@@ -8,6 +8,9 @@ import {loadContainmentSprites, drawContainmentSite, drawChestburster, containme
 import {drawWarrior,loadWarriorSprites,warriorDrillMessage} from "./warrior.mjs";
 import {drawMarine, loadMarineSprites} from "./marine.mjs";
 
+import {drawAcid, loadAcidSprites} from "./acid.mjs";
+
+const acidSprites = loadAcidSprites();
 const marineSprites = loadMarineSprites();
 const warriorSprites = loadWarriorSprites();
 const containmentSprites = loadContainmentSprites();
@@ -172,7 +175,7 @@ function render(){
   for(const c of s.chests){ctx.fillStyle="#d5ac4d";ctx.fillRect(c.x-8,c.y-6,16,12);}
   for(const c of s.cacheTerminals)if(!drill && !c.claimed){ctx.fillStyle="#88a5d1";ctx.fillRect(c.x-9,c.y-9,18,18);ctx.strokeStyle="#d9e6ff";ctx.strokeRect(c.x-9,c.y-9,18,18);}
   for (const sentry of s.sentries) drawSentry(ctx, sentry, sentrySprites, s.tick);
-  for(const a of s.acid)circle(a.x,a.y,a.r,"#6b8c306b","#afc958");
+  for (const pool of s.acid) drawAcid(ctx,pool,s.tick,acidSprites);
   for(const d of s.drops)circle(d.x,d.y,4,"#8ddcb4");
   for(const m of s.mines)circle(m.x,m.y,8,s.tick>=m.armAt?"#aebc69":"#5a6354","#d9e0a2");
   for(const m of s.strikes)circle(m.x,m.y,m.blast,"#d9893222","#e6a765");

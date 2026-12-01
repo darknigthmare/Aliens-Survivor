@@ -238,7 +238,7 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
   if(!Object.hasOwn(MISSION_DEFS,missionId))throw new Error("Unknown prototype mission");
   weaponId = MISSION_DEFS[missionId].starter ?? weaponId;
   const w=WEAPON_DEFS[weaponId];
-  const grid=layout(),p={...center(7,21),r:10,hp:100,maxHp:100,ammo:w.mag,mag:w.mag,reload:0,cooldown:0,invuln:0,rank:1,cadence:0,armor:0,level:1,xp:0,angle:0,slow:0,marineHeading:0,marineStride:0};
+  const grid=layout(),p={...center(7,21),r:10,hp:100,maxHp:100,ammo:w.mag,mag:w.mag,reload:0,cooldown:0,invuln:0,rank:1,cadence:0,armor:0,level:1,xp:0,angle:0,slow:0,marineHeading:0,marineStride:0,marineLastStep:-1};
   const s={grid,p,seed:seed>>>0,rng:(seed>>>0)||1,tick:0,nextId:1,enemies:[],bullets:[],drops:[],acid:[],state:"run",paused:false,offers:[],kills:0,bossSpawned:false,bossDefeated:false,exit:center(57,20),nextSpawn:60,events:[],shot:0,sentries:[],deployReady:0,chests:[],evolved:false,terminal:{...center(31,10),activated:false},doors:Object.fromEntries(DOOR_DEFS.map(d=>[d.id,true])),weaponId,specialization:0,enemyShots:[],effects:[],supportWeapons:[],extraPassives:{},zones:[],mines:[],strikes:[],radarUntil:0,radarRange:0,eliteMilestones:[],missionId,cacheTerminals:CACHE_DEFS.map(c=>({...c,claimed:false})),alarmUntil:0};
   if (missionId === "mission_hangar_patrol") {
     Object.assign(s.terminal, center(15,21));
@@ -473,7 +473,7 @@ function fireWeapon(s,id,state,evolved,manualReload=false){
   if(target&&id==="weapon_apc_support"&&s.strikes.length>=6)target=null;
   if(target){
     state.angle=Math.atan2(target.y-p.y,target.x-p.x);state.ammo--;
-    if (state === p && id === "weapon_m41a") p.marineHeading = state.angle;
+    if (state === p && (id === "weapon_m41a" || id === "weapon_m240")) p.marineHeading = state.angle;
     state.cooldown=Math.max(5,w.interval-(id==="weapon_m41a"?rank:0));s.shot++;
     const power=w.damage+(state.rank-1)*w.bonus,a=state.angle;
     if(id==="weapon_sentry"){
@@ -686,8 +686,10 @@ export function step(s,input={}){
     move(s.grid,p,dx*speed,dy*speed);
     const travel = Math.hypot(p.x-oldX,p.y-oldY);
     if (travel > 0) {
+      p.marineLastStep = s.tick;
       p.marineStride = (p.marineStride + travel) % 40;
-      if (s.weaponId !== "weapon_m41a" || !p.cooldown) p.marineHeading = Math.atan2(p.y-oldY,p.x-oldX);
+      const aiming = p.cooldown && (s.weaponId === "weapon_m41a" || s.weaponId === "weapon_m240");
+      if (!aiming) p.marineHeading = Math.atan2(p.y-oldY,p.x-oldX);
     }
   }
   if(s.navOrigin!==cell(p.x,p.y)||s.tick%60===1)rebuildNav(s);
