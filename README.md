@@ -196,3 +196,35 @@ La [bible 111](docs/bible/111_GAME_ORIGINAL_VISUAL_QA.md) et [l'audit Alien_base
 ## v0.97 — Fandom P1 : manuel, arcade, scénarios et récits
 
 [Chapitre 129](docs/bible/129_FANDOM_P1_PRIMARY_MEDIA_V97.md) : **26 dossiers P1 existants** enrichis de sources plus précises ; **4 comportements** confirmés par le manuel *AVP: Extinction* 2003 ; **4 fiches nommées** de sprites Capcom CPS2 cataloguées par un tiers, sans copier leurs images. Identités distinctes : Alien Beetle (*Resurrection*, ouverture alternative), Alien Chameleon (scénario *Alien III* non tourné), Blue Moon Centipede (*Aliens: Bug Hunt*). [Registre v97](data/franchise/references/fandom-p1-manual-arcade-source-audit-v97.json) identique à `alien_base`, test `python3 scripts/validate_fandom_p1_v97.py`. Aucun sprite 1:1, droit de réutilisation, gameplay ou caste nouvelle certifiés.
+
+## v0.98 — Fandom/Xenopedia P2 : tous les médias
+
+[Chapitre 130](docs/bible/130_FANDOM_P2_MEDIA_EDITIONS_V98.md) : **128 dossiers P2** repris sans doublons de v0.92, **21 recherches par sujet**, **11 rapprochements de noms Alien RPG**, **96 pistes encore sans source spécifique**, correction du classement des véhicules **MX11A1 / XT-37** ; AVP2 Predalien, Matriarch, XL1, Winged Alien Head, Smart Shield coupé, Evolution et figurines restent séparés de la continuité cinéma. [Copie exacte de la base](data/franchise/references/fandom-p2-media-edition-triage-v98.json) ; le script `scripts/export_fandom_p2_v98.py` produit **768 tâches de vérification** (pas des sprites). CI `validate_fandom_p2_v98.py` ; aucun visuel 1:1, droit ou gameplay homologué.
+
+## v0.99 — P2 : recherche par sources originales
+
+[Chapitre 131](docs/bible/131_FANDOM_P2_SOURCE_DIFFERENTIAL_V99.md) : **96** pistes seulement catégorisées en v98, **44** liaisons génériques incorrectes « jeux vidéo », **25** dossiers approfondis (Goreburster/Kidnapped, Bone Bison et Bud/Kalisk, Blackout Mendel, Trixie, Reapers, Wraith, Batman/Aliens II, Snark, Badlands, etc.), **71** encore sans source spécifique. [Copie du registre central v99](data/franchise/references/fandom-p2-source-differential-v99.json) : zéro sprite homologué, export CSV **96 lignes** qui **réutilisent les 576 tâches de contrôle v98** sans doublons. Vérification `python3 scripts/validate_fandom_p2_source_v99.py`.
+
+## v1.00 — Recherche P2 : origines vérifiables
+
+[Chapitre 132](docs/bible/132_FANDOM_P2_SOURCES_V100.md) : **11 dossiers parmi les 71 P2 restant peu sourcés**, dont Back Biter, Karna, Kurn, Lion-worm Alien, Three/Monica, Salmacis et les systèmes DNA Reflex/Plagiarus. **60 restent** à relier précisément à leur première source de sujet. [Manifeste](data/franchise/references/fandom-p2-source-identity-v100.json) identique à alien_base, validé par `scripts/validate_fandom_p2_v100.py`. Pas d'images sous licence copiées ni de sprite 1:1 terminé.
+
+## v1.01 — 60 dossiers P2 et extension cosmétique Alien 2026
+
+[Chapitre 133](docs/bible/133_FANDOM_P2_MEDIA_GAPS_V101.md) : **60 dossiers P2 revus**, **34 pistes de référence propres au sujet**, **26 sans source précise** et **8 liens de contexte éditeur/artiste/fabricant/plateforme**. Deux registres [crosswalk des 60](data/franchise/references/fandom-p2-remaining-crosswalk-v101.json) et [Dead by Daylight Alien 2023–2026](data/franchise/references/dbd-alien-costume-2026-identity-v101.json) sont copiés à l'identique depuis `alien_base`. Quatre tenues, dont Xenomorph King du 08/09/2026, et un événement 2v8 temporaire. Test `scripts/validate_fandom_p2_v101.py` et tableau CSV `scripts/export_fandom_p2_v101.py --csv` ; **aucun sprite 1:1, caste officielle, gameplay ou droit de copie approuvés**.
+
+## v1.02 — Attribution des 26 dernières œuvres ou gammes P2
+
+[Chapitre 134](docs/bible/134_FANDOM_P2_EDITION_SOURCES_V102.md) : les **26 dernières fiches P2 jusque-là sans lien de sujet** sont rattachées à leur origine (romans *Phalanx*/*Hunter's Planet*, BD *Duel*, RPG UD-4B/UD-4S/Snova Trakhnu, jeu Atari Jaguar, gammes Mattel/Hiya/Galoob/Diamond Select). [Registre v102](data/franchise/references/fandom-p2-edition-source-closure-v102.json) miroir identique au dépôt central ; test `scripts/validate_fandom_p2_v102.py`. **26/26 demandent encore la validation des vues, des pages exactes/SKU et des droits**. Aucun sprite ou caste homologué.
+
+## v1.03 — Consolidation des 214 pistes Fandom
+
+[Chapitre 135](docs/bible/135_FANDOM_ALL_214_ROLLUP_V103.md) : **11 P0, 26 P1, 128 P2, 49 P3 sans nouvelle entité justifiée**. [Registre v103 de provenance](data/franchise/references/fandom-214-evidence-rollup-v103.json) copie exacte `alien_base`, **1 284 tâches QA historiques préservées**, 0 sprite/caste/gameplay approuvé. `scripts/validate_fandom_rollup_v103.py`, export des **214 dossiers** avec `scripts/export_fandom_rollup_v103.py --csv` ; aucun code du prototype, aucun PNG ni droit n'est ajouté par cette passe.
+
+## v1.04 — Sources de sprites CPS2 et régions Konami authentifiées au niveau documentaire
+
+[Chapitre 136](docs/bible/136_RETRO_EXACT_SPRITES_AND_REGIONS_V104.md) : **22 pages nominatives** identifiées parmi **24 entrées** de l'archive de *Alien vs. Predator* **Capcom CPS2 1994** (Queen, Royal Guard, Razor, Chrysalis, Defender, Smasher et autres), et **12 variantes US/World contre Japon** du jeu *Aliens* **Konami GX875 1990**, dont le projectile de la Reine finale et le petit Alien à halo. Registres [Capcom](data/franchise/references/capcom-cps2-named-sheets-v104.json) / [Konami](data/franchise/references/konami-gx875-regional-sprite-matrix-v104.json) copiés à l'identique depuis `alien_base`. Validateur `python3 scripts/validate_retro_source_v104.py`, export `python3 scripts/export_retro_source_v104.py --csv` (**34 dossiers**, pas 34 PNG). Les vues 3/4, droits et animations restent non certifiés.
+
+## v1.05 — Boss Konami : noms communautaires versus guide de jeu
+
+[Chapitre 137](docs/bible/137_KONAMI_P0_BOSS_ALIAS_QA_V105.md) : **Egg-shaped / Pod-Bearing Beetle** (stage 5 pods orbitaux indestructibles, stage 7 pods destructibles), **Walled / Resin-Encased Tentacled** (tentacules destructibles, puis cocons projectiles), et **Starry-faced / tireur orange Power Loader** (identité encore ambiguë). [Registre v105](data/franchise/references/konami-p0-boss-alias-crosswalk-v105.json) miroir identique d'`alien_base`, test `scripts/validate_konami_p0_v105.py`. Les parties mobiles sont définies pour la QA ; **aucun sprite, move-set complet ou design 1:1 n'est déclaré livré**.

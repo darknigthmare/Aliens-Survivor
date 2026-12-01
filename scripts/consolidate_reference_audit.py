@@ -8,10 +8,18 @@ groups=defaultdict(list); urls=set(); issues=defaultdict(list); unresolved=[]
 for p in sorted(folder.glob('*.json')):
     if p.name in ('queue.v1.json','consolidated.v1.json'): continue
     d=json.loads(p.read_text())
-    # Current research registries may use sourceIndex instead of sources.
-    # Both carry URI-qualified evidence entries, never infer URLs from unknown IDs.
-    s=d.get('sources') or d.get('sourceIndex',{})
-    lookup=s if isinstance(s,dict) else {x['id']:x['url'] for x in s}
+    # Editorial evidence comes in multiple historic registries: sources,
+    # sourceIndex, sourceSet (Konami v104) and evidenceSources (bosses v105).
+    # All aliases must resolve to an explicit HTTPS URL in that same file.
+    lookup={}
+    for source_family in ('sources','sourceIndex','sourceSet','evidenceSources'):
+        source_items=d.get(source_family) or {}
+        if isinstance(source_items,dict):
+            lookup.update(source_items)
+        elif isinstance(source_items,list):
+            for item in source_items:
+                if isinstance(item,dict) and item.get('id') and item.get('url'):
+                    lookup[item['id']]=item['url']
     for r in d.get('records',d.get('dossiers',[])):
         name=r.get('name') or r.get('id')
         work=r.get('work')
@@ -19,7 +27,11 @@ for p in sorted(folder.glob('*.json')):
         key=(norm(work) if work else p.stem,norm(name))
         refs=[]
         for ref in r.get('sourceIds',r.get('refs',[])):
-            u=ref.get('url') if isinstance(ref,dict) else lookup.get(ref)
+            # Support inline references only when they are explicit HTTPS URLs;
+            # never transform unknown IDs into guessed or default sources.
+            if isinstance(ref,dict): u=ref.get('url')
+            elif isinstance(ref,str) and ref.startswith('https://'): u=ref
+            else: u=lookup.get(ref)
             # Newer evidence registries use source IDs whose metadata includes a URL.
             # Resolve that URL, but never silently approve unknown aliases or non-HTTPS links.
             if isinstance(u,dict): u=u.get('url')

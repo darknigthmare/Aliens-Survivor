@@ -1,0 +1,418 @@
+{
+  "version": "v1.00",
+  "date": "2026-11-30",
+  "authority": "darknigthmare/alien_base",
+  "consumer": "darknigthmare/Aliens-Survivor",
+  "extends": "data/research/aliens-survivor/2026-11-30/fandom-p2-source-differential-v99.json",
+  "scope": "Follow-up to 71 unresolved v99 P2 leads, only 11 targeted with specific community source and original work identified, no claimed licensing or 1:1 frame certification.",
+  "records": [
+    {
+      "id": "p2-v100-001",
+      "originId": "fandom-v92-018",
+      "name": "Back Biter",
+      "originTaxonomy": "NONXENO_FAUNA_OR_SPECIES",
+      "editionSpecificSourceTitle": "Predator: Killer of Killers (2025); hologram in Predator: Badlands (2025)",
+      "identityKind": "non_xenomorph_arena_beast",
+      "sourceUrls": [
+        {
+          "url": "https://avp.fandom.com/wiki/Back_Biter",
+          "type": "SECONDARY_SPECIFIC_MEDIA_IDENTITY",
+          "meaning": "Specific subject or related media identification; independent source check needed"
+        },
+        {
+          "url": "https://avp.fandom.com/wiki/Category%3ASpecies",
+          "type": "SECONDARY_CORROBORATION_OR_BACKGROUND_ONLY",
+          "meaning": "Corroboration or context, not guaranteed separate eyewitness source"
+        }
+      ],
+      "partsToValidate": [
+        "arena_body",
+        "head_rear_mouth",
+        "legs",
+        "fatal_wound_fx"
+      ],
+      "identityBoundary": "The holographic appearance is not an independent physical creature or screen-used rear-angle model. Not Xenomorph caste.",
+      "verificationStatus": "SECONDARY_SPECIFIC_RESEARCH_NOT_PRIMARY_FRAME",
+      "firstPartyMediaFrameVerified": false,
+      "productArtworkLicensed": false,
+      "originalProseGraphicIfGenerated": "text_based_original_adaptation",
+      "approvedViews": [],
+      "productionAllowed": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false
+    },
+    {
+      "id": "p2-v100-002",
+      "originId": "fandom-v92-021",
+      "name": "Biohydraulic Lunge",
+      "originTaxonomy": "BIOLOGY_MECHANIC",
+      "editionSpecificSourceTitle": "Aliens versus Predator: Extinction (2003) Runner unit",
+      "identityKind": "gameplay_ability_not_creature",
+      "sourceUrls": [
+        {
+          "url": "https://avp.fandom.com/wiki/Runner_%28LV-742%29",
+          "type": "SECONDARY_SPECIFIC_GAME_UNIT",
+          "meaning": "Specific subject or related media identification; independent source check needed"
+        },
+        {
+          "url": "https://avp.fandom.com/wiki/Aliens_versus_Predator%3A_Extinction_Bestiary",
+          "type": "SECONDARY_CORROBORATION_OR_BACKGROUND_ONLY",
+          "meaning": "Corroboration or context, not guaranteed separate eyewitness source"
+        }
+      ],
+      "partsToValidate": [
+        "runner_body",
+        "windup_pose",
+        "lunge_motion",
+        "impact_stun_fx"
+      ],
+      "identityBoundary": "Lunge is attack ability tied to LV-742 Runner, not another morphology; 2003 unit statistics not transferred universally.",
+      "verificationStatus": "SECONDARY_SPECIFIC_RESEARCH_NOT_PRIMARY_FRAME",
+      "firstPartyMediaFrameVerified": false,
+      "productArtworkLicensed": false,
+      "originalProseGraphicIfGenerated": "text_based_original_adaptation",
+      "approvedViews": [],
+      "productionAllowed": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false
+    },
+    {
+      "id": "p2-v100-003",
+      "originId": "fandom-v92-091",
+      "name": "Kurn",
+      "originTaxonomy": "NONXENO_FAUNA_OR_SPECIES",
+      "editionSpecificSourceTitle": "Aliens versus Predator: Extinction (2003), LV-742 Runner host",
+      "identityKind": "native_quadruped_host",
+      "sourceUrls": [
+        {
+          "url": "https://avp.fandom.com/wiki/Runner_%28LV-742%29",
+          "type": "SECONDARY_SPECIFIC_GAME_UNIT",
+          "meaning": "Specific subject or related media identification; independent source check needed"
+        },
+        {
+          "url": "https://avp.fandom.com/wiki/Aliens_versus_Predator%3A_Extinction_Bestiary",
+          "type": "SECONDARY_CORROBORATION_OR_BACKGROUND_ONLY",
+          "meaning": "Corroboration or context, not guaranteed separate eyewitness source"
+        }
+      ],
+      "partsToValidate": [
+        "host_body",
+        "four_legs",
+        "head",
+        "runner_born_variant_separate"
+      ],
+      "identityBoundary": "Kurn is native host animal, not the Runner or new independent Xenomorph caste. Kriltic is another host source.",
+      "verificationStatus": "SECONDARY_SPECIFIC_RESEARCH_NOT_PRIMARY_FRAME",
+      "firstPartyMediaFrameVerified": false,
+      "productArtworkLicensed": false,
+      "originalProseGraphicIfGenerated": "text_based_original_adaptation",
+      "approvedViews": [],
+      "productionAllowed": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false
+    },
+    {
+      "id": "p2-v100-004",
+      "originId": "fandom-v92-084",
+      "name": "Karna",
+      "originTaxonomy": "NONXENO_FAUNA_OR_SPECIES",
+      "editionSpecificSourceTitle": "Predator: Forever Midnight (2006) novel",
+      "identityKind": "sapient_non_xeno_species_prose",
+      "sourceUrls": [
+        {
+          "url": "https://avp.fandom.com/wiki/Karna",
+          "type": "SECONDARY_SPECIFIC_PROSE",
+          "meaning": "Specific subject or related media identification; independent source check needed"
+        },
+        {
+          "url": "https://avp.fandom.com/wiki/Category%3ASpecies",
+          "type": "SECONDARY_CORROBORATION_OR_BACKGROUND_ONLY",
+          "meaning": "Corroboration or context, not guaranteed separate eyewitness source"
+        }
+      ],
+      "partsToValidate": [
+        "reptilian_head",
+        "male_mobile_crest",
+        "throat_sac",
+        "claws",
+        "prose_host_costume"
+      ],
+      "identityBoundary": "Linguistic sapient alien species in a Predator novel; no image turnaround or movie Xenomorph caste.",
+      "verificationStatus": "SECONDARY_SPECIFIC_RESEARCH_NOT_PRIMARY_FRAME",
+      "firstPartyMediaFrameVerified": false,
+      "productArtworkLicensed": false,
+      "originalProseGraphicIfGenerated": "text_based_original_adaptation",
+      "approvedViews": [],
+      "productionAllowed": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false
+    },
+    {
+      "id": "p2-v100-005",
+      "originId": "fandom-v92-049",
+      "name": "Drone (USSC Double Down)",
+      "originTaxonomy": "NAMED_CREATURE_IDENTITY",
+      "editionSpecificSourceTitle": "Alien vs. Predator: Thicker Than Blood (2019 comic)",
+      "identityKind": "named_comics_drone_individual",
+      "sourceUrls": [
+        {
+          "url": "https://avp.fandom.com/wiki/Drone_%28disambiguation%29",
+          "type": "SECONDARY_DISAMBIGUATION_ONLY",
+          "meaning": "Specific subject or related media identification; independent source check needed"
+        },
+        {
+          "url": "https://avp.fandom.com/wiki/Drone",
+          "type": "SECONDARY_CORROBORATION_OR_BACKGROUND_ONLY",
+          "meaning": "Corroboration or context, not guaranteed separate eyewitness source"
+        }
+      ],
+      "partsToValidate": [
+        "drone_body",
+        "head_dome",
+        "inner_jaw",
+        "tail",
+        "comic_panel_palette"
+      ],
+      "identityBoundary": "The comic individual is not Sevastopol/Mendel or a new biological caste; needs original panels and any variant title spelling review.",
+      "verificationStatus": "SECONDARY_SPECIFIC_RESEARCH_NOT_PRIMARY_FRAME",
+      "firstPartyMediaFrameVerified": false,
+      "productArtworkLicensed": false,
+      "originalProseGraphicIfGenerated": "text_based_original_adaptation",
+      "approvedViews": [],
+      "productionAllowed": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false
+    },
+    {
+      "id": "p2-v100-006",
+      "originId": "fandom-v92-044",
+      "name": "DNA Reflex",
+      "originTaxonomy": "BIOLOGY_MECHANIC",
+      "editionSpecificSourceTitle": "Alien: Rogue (1996) / AVP: Extinction (2003) / Primal Hunt (2002)",
+      "identityKind": "cross_media_biological_mechanism",
+      "sourceUrls": [
+        {
+          "url": "https://avp.fandom.com/wiki/DNA_Reflex",
+          "type": "SECONDARY_MULTI_MEDIA_WITH_NAMED_PRINT_CITATIONS",
+          "meaning": "Specific subject or related media identification; independent source check needed"
+        },
+        {
+          "url": "https://avp.fandom.com/wiki/Runner_%28LV-742%29",
+          "type": "SECONDARY_CORROBORATION_OR_BACKGROUND_ONLY",
+          "meaning": "Corroboration or context, not guaranteed separate eyewitness source"
+        }
+      ],
+      "partsToValidate": [
+        "host_genetic_input",
+        "embryo_stage",
+        "host_influence_design",
+        "xeno_morph_output"
+      ],
+      "identityBoundary": "Host-derived traits mechanism; percentage statements are edition- and source-specific, not universal canon. Do not invent all imaginable hybrid castes.",
+      "verificationStatus": "SECONDARY_SPECIFIC_RESEARCH_NOT_PRIMARY_FRAME",
+      "firstPartyMediaFrameVerified": false,
+      "productArtworkLicensed": false,
+      "originalProseGraphicIfGenerated": "text_based_original_adaptation",
+      "approvedViews": [],
+      "productionAllowed": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false
+    },
+    {
+      "id": "p2-v100-007",
+      "originId": "fandom-v92-094",
+      "name": "Lion-worm Alien",
+      "originTaxonomy": "NAMED_CREATURE_IDENTITY",
+      "editionSpecificSourceTitle": "Alien: Echo (Mira Grant, 2019) novel",
+      "identityKind": "named_lionworm_host_derived_drone",
+      "sourceUrls": [
+        {
+          "url": "https://avp.fandom.com/wiki/Lion-worm_Alien",
+          "type": "SECONDARY_SPECIFIC_PROSE_WITH_PAGE_REFERENCES",
+          "meaning": "Specific subject or related media identification; independent source check needed"
+        },
+        {
+          "url": "https://avp.fandom.com/wiki/Category%3AXenomorph_individuals",
+          "type": "SECONDARY_CORROBORATION_OR_BACKGROUND_ONLY",
+          "meaning": "Corroboration or context, not guaranteed separate eyewitness source"
+        }
+      ],
+      "partsToValidate": [
+        "long_curved_cranium",
+        "beak_like_jaw",
+        "serrated_inner_mouth",
+        "shorter_neck_tail",
+        "elongated_forearms",
+        "cilia_layer"
+      ],
+      "identityBoundary": "A single described drone from lion-worm host on Zagreus; text-only visualization cannot be called film model or approved 1:1 sprite.",
+      "verificationStatus": "SECONDARY_SPECIFIC_RESEARCH_NOT_PRIMARY_FRAME",
+      "firstPartyMediaFrameVerified": false,
+      "productArtworkLicensed": false,
+      "originalProseGraphicIfGenerated": "text_based_original_adaptation",
+      "approvedViews": [],
+      "productionAllowed": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false
+    },
+    {
+      "id": "p2-v100-008",
+      "originId": "fandom-v92-123",
+      "name": "Plagiarus praepotens",
+      "originTaxonomy": "BIOLOGY_MECHANIC",
+      "editionSpecificSourceTitle": "Alien: The Cold Forge (2018), Alien: Romulus (2024); later media edition-specific",
+      "identityKind": "mutagenic_substance_not_caste",
+      "sourceUrls": [
+        {
+          "url": "https://avp.fandom.com/wiki/Plagiarus_praepotens",
+          "type": "SECONDARY_SPECIFIC_PROSE_AND_FILM",
+          "meaning": "Specific subject or related media identification; independent source check needed"
+        },
+        {
+          "url": "https://avp.fandom.com/wiki/DNA_Reflex",
+          "type": "SECONDARY_CORROBORATION_OR_BACKGROUND_ONLY",
+          "meaning": "Corroboration or context, not guaranteed separate eyewitness source"
+        }
+      ],
+      "partsToValidate": [
+        "contained_sample",
+        "implantation_sequence",
+        "mutagenic_state",
+        "chestburster_transition_fx"
+      ],
+      "identityBoundary": "Mutagenic mechanism named in novel; do not identify all black liquids, Z-01 and Alien biology as an identical visual or standalone entity.",
+      "verificationStatus": "SECONDARY_SPECIFIC_RESEARCH_NOT_PRIMARY_FRAME",
+      "firstPartyMediaFrameVerified": false,
+      "productArtworkLicensed": false,
+      "originalProseGraphicIfGenerated": "text_based_original_adaptation",
+      "approvedViews": [],
+      "productionAllowed": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false
+    },
+    {
+      "id": "p2-v100-009",
+      "originId": "fandom-v92-184",
+      "name": "Three (Drone)",
+      "originTaxonomy": "NAMED_CREATURE_IDENTITY",
+      "editionSpecificSourceTitle": "Aliens: Infiltrator (2021 novel) and Aliens: Fireteam Elite (2021 game)",
+      "identityKind": "named_drone_boss_individual",
+      "sourceUrls": [
+        {
+          "url": "https://avp.fandom.com/wiki/Three_%28Drone%29",
+          "type": "SECONDARY_NAMED_NOVEL_PAGE_AND_GAME_MISSION",
+          "meaning": "Specific subject or related media identification; independent source check needed"
+        },
+        {
+          "url": "https://avp.fandom.com/wiki/Category%3AAliens%3A_Fireteam_characters",
+          "type": "SECONDARY_CORROBORATION_OR_BACKGROUND_ONLY",
+          "meaning": "Corroboration or context, not guaranteed separate eyewitness source"
+        }
+      ],
+      "partsToValidate": [
+        "tall_drone_body",
+        "dark_grey_striping",
+        "head",
+        "tail",
+        "ambush_frames",
+        "boss_death_fx"
+      ],
+      "identityBoundary": "Three, Test Subject #3 and Monica are aliases for one individual; lab host Monica Enright distinct from Xeno. Game boss in Priority One Rescue 1-2; compare original game frames.",
+      "verificationStatus": "SECONDARY_SPECIFIC_RESEARCH_NOT_PRIMARY_FRAME",
+      "firstPartyMediaFrameVerified": false,
+      "productArtworkLicensed": false,
+      "originalProseGraphicIfGenerated": "text_based_original_adaptation",
+      "approvedViews": [],
+      "productionAllowed": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false
+    },
+    {
+      "id": "p2-v100-010",
+      "originId": "fandom-v92-164",
+      "name": "Salmacis",
+      "originTaxonomy": "RPG_VEHICLE",
+      "editionSpecificSourceTitle": "Alien: The Blueprints (2019); Colonial Marines Technical Manual; Alien RPG",
+      "identityKind": "nostromo_lifeboat_design_not_film_model",
+      "sourceUrls": [
+        {
+          "url": "https://avp.fandom.com/wiki/Salmacis",
+          "type": "SECONDARY_SPECIFIC_BLUEPRINT_PRINT_REFERENCES",
+          "meaning": "Specific subject or related media identification; independent source check needed"
+        },
+        {
+          "url": "https://avp.fandom.com/wiki/Category%3AAlien_RPG_vehicles",
+          "type": "SECONDARY_CORROBORATION_OR_BACKGROUND_ONLY",
+          "meaning": "Corroboration or context, not guaranteed separate eyewitness source"
+        }
+      ],
+      "partsToValidate": [
+        "shuttle_hull",
+        "tricycle_landing_gear",
+        "port_docking_link",
+        "aft_starboard_docking_position",
+        "original_narcissus_comparison"
+      ],
+      "identityBoundary": "Sister shuttle of Narcissus damaged at Thedus prior to Nostromo departure; book/blueprint reference vs actual film-visible Narcissus. Not an original RPG-only hull.",
+      "verificationStatus": "SECONDARY_SPECIFIC_RESEARCH_NOT_PRIMARY_FRAME",
+      "firstPartyMediaFrameVerified": false,
+      "productArtworkLicensed": false,
+      "originalProseGraphicIfGenerated": "text_based_original_adaptation",
+      "approvedViews": [],
+      "productionAllowed": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false
+    },
+    {
+      "id": "p2-v100-011",
+      "originId": "fandom-v92-040",
+      "name": "Corcoran Highland Goat",
+      "originTaxonomy": "HOST_NOT_CASTE",
+      "editionSpecificSourceTitle": "Alien: Bloodlines comic; Alien RPG Building Better Worlds",
+      "identityKind": "host_animal_breed_not_xeno_caste",
+      "sourceUrls": [
+        {
+          "url": "https://avp.fandom.com/wiki/Goat",
+          "type": "SECONDARY_SPECIFIC_COMIC_AND_RPG",
+          "meaning": "Specific subject or related media identification; independent source check needed"
+        },
+        {
+          "url": "https://avp.fandom.com/wiki/DNA_Reflex",
+          "type": "SECONDARY_CORROBORATION_OR_BACKGROUND_ONLY",
+          "meaning": "Corroboration or context, not guaranteed separate eyewitness source"
+        }
+      ],
+      "partsToValidate": [
+        "goat_head",
+        "fur_and_horns",
+        "quadruped_body",
+        "possible_host_transformation_SEPARATE"
+      ],
+      "identityBoundary": "A colony-bred goat is host animal, not automatically a separate Xeno caste; do not use Earth goat photo as 1:1 licensed comic species.",
+      "verificationStatus": "SECONDARY_SPECIFIC_RESEARCH_NOT_PRIMARY_FRAME",
+      "firstPartyMediaFrameVerified": false,
+      "productArtworkLicensed": false,
+      "originalProseGraphicIfGenerated": "text_based_original_adaptation",
+      "approvedViews": [],
+      "productionAllowed": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false
+    }
+  ],
+  "counts": {
+    "v99RemainingBefore": 71,
+    "additionalSubjectIdentitiesTriaged": 11,
+    "remainingCategoryOnlyOrWithoutSpecificSource": 60,
+    "officialNewCastes": 0,
+    "approvedSprites": 0,
+    "implementedCharacters": 0
+  },
+  "guards": {
+    "novelNoOfficialSprites": true,
+    "communitySourcesRequirePrimary": true,
+    "hostVsResultingAlienSeparate": true,
+    "cutVsShippedVisualSeparate": true,
+    "gameplayMechanicNotNewCaste": true,
+    "bookDesignVsFilmModelSeparate": true
+  }
+}

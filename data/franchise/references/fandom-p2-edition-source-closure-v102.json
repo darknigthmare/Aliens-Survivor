@@ -1,0 +1,1149 @@
+{
+  "schemaVersion": 1,
+  "version": "v1.02",
+  "asOf": "2026-11-30",
+  "authority": "darknigthmare/alien_base",
+  "consumer": "darknigthmare/Aliens-Survivor",
+  "basisV101": "data/research/aliens-survivor/2026-11-30/fandom-p2-remaining-crosswalk-v101.json",
+  "scope": "Supplement original work/brand/edition for all 26 category-only P2 from v101. Strong sources and detailed prose do not certify licensed images, SKUs across entire toy line or playable game content.",
+  "records": [
+    {
+      "originId": "fandom-v92-008",
+      "name": "Aliens (Hiya Toys)",
+      "originTaxonomy": "TOY_SCULPT_NOT_CINEMA",
+      "linkedWork": "Hiya 1:18 Alien/Colonial Marines licensed action-figure line 2014 onward",
+      "identityClassification": "LICENSED_TOY_VARIANTS",
+      "sourceLinks": [
+        {
+          "id": "hiyaWiki",
+          "url": "https://avp.fandom.com/wiki/Aliens_%28Hiya_Toys%29",
+          "role": "work_or_subject_lookup_not_frame_approval"
+        },
+        {
+          "id": "hiya",
+          "url": "https://www.figurerealm.com/actionfigure?action=seriesitemlist&figures=alienshiyatoys&id=187",
+          "role": "work_or_subject_lookup_not_frame_approval"
+        }
+      ],
+      "sourceAttributionTier": "LICENSED_PRODUCT_INDEX_SECONDARY",
+      "visualAtomicParts": [
+        "source_game_character",
+        "figure_sculpt",
+        "swappable_parts",
+        "production_year",
+        "packaging"
+      ],
+      "identityGuard": "Toy Spitter/Crusher/Raven/Boiler and movie items by SKU; don't infer film silhouette from toy.",
+      "priorQaTaskIds": [
+        "fandom-v98-fandom-v92-008-qa-01",
+        "fandom-v98-fandom-v92-008-qa-02",
+        "fandom-v98-fandom-v92-008-qa-03",
+        "fandom-v98-fandom-v92-008-qa-04",
+        "fandom-v98-fandom-v92-008-qa-05",
+        "fandom-v98-fandom-v92-008-qa-06"
+      ],
+      "originalFrameCertified": false,
+      "visual1to1Approved": false,
+      "rightsCleared": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false,
+      "releaseOrSKUVerifiedForEveryVariant": false
+    },
+    {
+      "originId": "fandom-v92-009",
+      "name": "Aliens (Mega Construx)",
+      "originTaxonomy": "TOY_SCULPT_NOT_CINEMA",
+      "linkedWork": "Mattel Mega Construx Aliens 2017–2020 DXB84/FND68/GPH25 etc",
+      "identityClassification": "LICENSED_CONSTRUCTION_TOY_SERIES",
+      "sourceLinks": [
+        {
+          "id": "mattel",
+          "url": "https://service.mattel.com/us/results.aspx?ContentType=Product&N=4294965322&No=0&Ns=Product+Name%7C0&Ntk=Product&Ntt=mega+construx&Ntx=mode%2Bmatchany&Nty=1&SubContentType=IS&e=search&showall=true&x=0&y=0",
+          "role": "manufacturer_product_codes"
+        },
+        {
+          "id": "mega",
+          "url": "https://avp.fandom.com/wiki/Aliens_%28Mega_Construx%29",
+          "role": "work_or_subject_lookup_not_frame_approval"
+        }
+      ],
+      "sourceAttributionTier": "OFFICIAL_MANUFACTURER_CODE_LIST",
+      "visualAtomicParts": [
+        "minifigure_mould",
+        "buildable_piece_ids",
+        "colours_by_sku",
+        "facehugger_accessory",
+        "box_art"
+      ],
+      "identityGuard": "Official Mattel product codes distinct from Xeno species; building kit geometry not movie mesh.",
+      "priorQaTaskIds": [
+        "fandom-v98-fandom-v92-009-qa-01",
+        "fandom-v98-fandom-v92-009-qa-02",
+        "fandom-v98-fandom-v92-009-qa-03",
+        "fandom-v98-fandom-v92-009-qa-04",
+        "fandom-v98-fandom-v92-009-qa-05",
+        "fandom-v98-fandom-v92-009-qa-06"
+      ],
+      "originalFrameCertified": false,
+      "visual1to1Approved": false,
+      "rightsCleared": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false,
+      "releaseOrSKUVerifiedForEveryVariant": false
+    },
+    {
+      "originId": "fandom-v92-010",
+      "name": "Aliens (Micro Machines)",
+      "originTaxonomy": "TOY_SCULPT_NOT_CINEMA",
+      "linkedWork": "Galoob 1996 Aliens Collections 1–3 and Alien Head Transforming Action Set",
+      "identityClassification": "LICENSED_MINIATURE_PLAYSETS",
+      "sourceLinks": [
+        {
+          "id": "micro",
+          "url": "https://collectibles.wiki/brands/aliens-micro-machines/",
+          "role": "work_or_subject_lookup_not_frame_approval"
+        },
+        {
+          "id": "microCollector",
+          "url": "https://www.lulu-berlu.com/aliens-galoob-micro-machines-aliens-collection-set-a2232.html",
+          "role": "work_or_subject_lookup_not_frame_approval"
+        }
+      ],
+      "sourceAttributionTier": "COLLECTOR_PRODUCT_SPECIFIC",
+      "visualAtomicParts": [
+        "mini_vehicles",
+        "mini_figures",
+        "alien_head_playset",
+        "popout_environment",
+        "packaging"
+      ],
+      "identityGuard": "Three collections + transforming playset, not cinematic scales or new Xeno variants.",
+      "priorQaTaskIds": [
+        "fandom-v98-fandom-v92-010-qa-01",
+        "fandom-v98-fandom-v92-010-qa-02",
+        "fandom-v98-fandom-v92-010-qa-03",
+        "fandom-v98-fandom-v92-010-qa-04",
+        "fandom-v98-fandom-v92-010-qa-05",
+        "fandom-v98-fandom-v92-010-qa-06"
+      ],
+      "originalFrameCertified": false,
+      "visual1to1Approved": false,
+      "rightsCleared": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false,
+      "releaseOrSKUVerifiedForEveryVariant": false
+    },
+    {
+      "originId": "fandom-v92-011",
+      "name": "Aliens (Minimates)",
+      "originTaxonomy": "TOY_SCULPT_NOT_CINEMA",
+      "linkedWork": "Diamond Select/Art Asylum 2015 Alien Queen and Power Loader deluxe assortment",
+      "identityClassification": "LICENSED_MINIFIGURE_PACKAGING",
+      "sourceLinks": [
+        {
+          "id": "minimate",
+          "url": "https://www.entertainmentearth.com/product/aliens-deluxe-queen-and-power-loader-minimates-set/dc11843aa",
+          "role": "work_or_subject_lookup_not_frame_approval"
+        },
+        {
+          "id": "minimateRetail",
+          "url": "https://www.midtowncomics.com/product/1461026",
+          "role": "work_or_subject_lookup_not_frame_approval"
+        }
+      ],
+      "sourceAttributionTier": "LICENSED_PRODUCT_RETAIL_SKU",
+      "visualAtomicParts": [
+        "queen_figure",
+        "warrior_mini",
+        "ripley_loader",
+        "facehugger_egg_accessories",
+        "packaging"
+      ],
+      "identityGuard": "Queen+Warrior vs Ripley Power Loader+Battle Damaged Warrior kits must be separate SKUs.",
+      "priorQaTaskIds": [
+        "fandom-v98-fandom-v92-011-qa-01",
+        "fandom-v98-fandom-v92-011-qa-02",
+        "fandom-v98-fandom-v92-011-qa-03",
+        "fandom-v98-fandom-v92-011-qa-04",
+        "fandom-v98-fandom-v92-011-qa-05",
+        "fandom-v98-fandom-v92-011-qa-06"
+      ],
+      "originalFrameCertified": false,
+      "visual1to1Approved": false,
+      "rightsCleared": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false,
+      "releaseOrSKUVerifiedForEveryVariant": false
+    },
+    {
+      "originId": "fandom-v92-024",
+      "name": "Boar (Tusket)",
+      "originTaxonomy": "NONXENO_FAUNA_OR_SPECIES",
+      "linkedWork": "Marvel Predator: Day of the Hunter #2–3 (2022), planet Tusket",
+      "identityClassification": "PREDATOR_COMIC_LOCAL_FAUNA",
+      "sourceLinks": [
+        {
+          "id": "tusket",
+          "url": "https://avp.fandom.com/wiki/Theta_Berwick",
+          "role": "work_or_subject_lookup_not_frame_approval"
+        },
+        {
+          "id": "theta",
+          "url": "https://www.avpcentral.com/predator-day-of-the-hunter",
+          "role": "work_or_subject_lookup_not_frame_approval"
+        }
+      ],
+      "sourceAttributionTier": "COMIC_STORY_RECAP",
+      "visualAtomicParts": [
+        "wild_boar_body",
+        "head_tusks",
+        "fur",
+        "theta_hunt_context"
+      ],
+      "identityGuard": "Local boar food for Theta; not a Xenomorph boar host automatically.",
+      "priorQaTaskIds": [
+        "fandom-v98-fandom-v92-024-qa-01",
+        "fandom-v98-fandom-v92-024-qa-02",
+        "fandom-v98-fandom-v92-024-qa-03",
+        "fandom-v98-fandom-v92-024-qa-04",
+        "fandom-v98-fandom-v92-024-qa-05",
+        "fandom-v98-fandom-v92-024-qa-06"
+      ],
+      "originalFrameCertified": false,
+      "visual1to1Approved": false,
+      "rightsCleared": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false,
+      "releaseOrSKUVerifiedForEveryVariant": false
+    },
+    {
+      "originId": "fandom-v92-027",
+      "name": "Bone alien",
+      "originTaxonomy": "NAMED_CREATURE_IDENTITY",
+      "linkedWork": "Zula Hendricks' nightmare at Jericho 3; precise comic issue to verify",
+      "identityClassification": "NIGHTMARE_IMAGERY_NOT_EXISTING_XENO_CASTE",
+      "sourceLinks": [
+        {
+          "id": "zula",
+          "url": "https://avp.fandom.com/wiki/Zula_Hendricks",
+          "role": "work_or_subject_lookup_not_frame_approval"
+        }
+      ],
+      "sourceAttributionTier": "COMMUNITY_CHARACTER_SCENE_ONLY",
+      "visualAtomicParts": [
+        "skeleton_xeno_silhouette",
+        "nightmare_overlay",
+        "transitional_fx",
+        "scene_backdrop"
+      ],
+      "identityGuard": "Subject is hallucination/nightmare, not verified independent real organism.",
+      "priorQaTaskIds": [
+        "fandom-v98-fandom-v92-027-qa-01",
+        "fandom-v98-fandom-v92-027-qa-02",
+        "fandom-v98-fandom-v92-027-qa-03",
+        "fandom-v98-fandom-v92-027-qa-04",
+        "fandom-v98-fandom-v92-027-qa-05",
+        "fandom-v98-fandom-v92-027-qa-06"
+      ],
+      "originalFrameCertified": false,
+      "visual1to1Approved": false,
+      "rightsCleared": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false,
+      "releaseOrSKUVerifiedForEveryVariant": false
+    },
+    {
+      "originId": "fandom-v92-030",
+      "name": "Briar Wolf",
+      "originTaxonomy": "NONXENO_FAUNA_OR_SPECIES",
+      "linkedWork": "Aliens vs Predator: Duel #1 (Dark Horse March 1995), Ryushi",
+      "identityClassification": "NATIVE_RYUSHI_CARNIVORE",
+      "sourceLinks": [
+        {
+          "id": "ryushiduel",
+          "url": "https://www.avpcentral.com/aliens-vs-predator-duel",
+          "role": "work_or_subject_lookup_not_frame_approval"
+        },
+        {
+          "id": "duelcomic",
+          "url": "https://darkhorse.fandom.com/wiki/Aliens_vs._Predator%3A_Duel_Vol_1_1",
+          "role": "work_or_subject_lookup_not_frame_approval"
+        }
+      ],
+      "sourceAttributionTier": "COMIC_ISSUE_AND_STORY_INDEX",
+      "visualAtomicParts": [
+        "wolf_scaly_body",
+        "head",
+        "limbs",
+        "teeth_claws",
+        "dead_body_on_ship"
+      ],
+      "identityGuard": "Native predator found on crashed Yautja ship; not Predator Hound or Xeno host caste.",
+      "priorQaTaskIds": [
+        "fandom-v98-fandom-v92-030-qa-01",
+        "fandom-v98-fandom-v92-030-qa-02",
+        "fandom-v98-fandom-v92-030-qa-03",
+        "fandom-v98-fandom-v92-030-qa-04",
+        "fandom-v98-fandom-v92-030-qa-05",
+        "fandom-v98-fandom-v92-030-qa-06"
+      ],
+      "originalFrameCertified": false,
+      "visual1to1Approved": false,
+      "rightsCleared": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false,
+      "releaseOrSKUVerifiedForEveryVariant": false
+    },
+    {
+      "originId": "fandom-v92-039",
+      "name": "Condor dragon",
+      "originTaxonomy": "NONXENO_FAUNA_OR_SPECIES",
+      "linkedWork": "Aliens: Bug Hunt anthology, Darkness Falls story; Star Magnolia Planet 8",
+      "identityClassification": "NONXENO_HOST_SPECIES_IN_PROSE",
+      "sourceLinks": [
+        {
+          "id": "bughunt",
+          "url": "https://www.avpcentral.com/aliens-bug-hunt",
+          "role": "work_or_subject_lookup_not_frame_approval"
+        }
+      ],
+      "sourceAttributionTier": "SECONDARY_SPECIFIC_NOVEL_SUMMARY",
+      "visualAtomicParts": [
+        "condor_dragon_body",
+        "wings_or_limb_count_unverified",
+        "reptile_head",
+        "derived_xeno_SEPARATE"
+      ],
+      "identityGuard": "Predatory host fauna from veteran Angela Hall flashback, not visual from 1986 Aliens.",
+      "priorQaTaskIds": [
+        "fandom-v98-fandom-v92-039-qa-01",
+        "fandom-v98-fandom-v92-039-qa-02",
+        "fandom-v98-fandom-v92-039-qa-03",
+        "fandom-v98-fandom-v92-039-qa-04",
+        "fandom-v98-fandom-v92-039-qa-05",
+        "fandom-v98-fandom-v92-039-qa-06"
+      ],
+      "originalFrameCertified": false,
+      "visual1to1Approved": false,
+      "rightsCleared": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false,
+      "releaseOrSKUVerifiedForEveryVariant": false
+    },
+    {
+      "originId": "fandom-v92-068",
+      "name": "Gropius Lysenko",
+      "originTaxonomy": "HOST_NOT_CASTE",
+      "linkedWork": "Aliens: Havoc (Dark Horse comic), Lunar Maru",
+      "identityClassification": "HUMAN_RESEARCHER_MEMORY_NOT_XENO",
+      "sourceLinks": [
+        {
+          "id": "lysenko",
+          "url": "https://www.avpcentral.com/lunar-maru",
+          "role": "work_or_subject_lookup_not_frame_approval"
+        },
+        {
+          "id": "havoc",
+          "url": "https://avp.fandom.com/wiki/Aliens%3A_Havoc",
+          "role": "work_or_subject_lookup_not_frame_approval"
+        }
+      ],
+      "sourceAttributionTier": "COMIC_SOURCE_STORY",
+      "visualAtomicParts": [
+        "scientist_body",
+        "ghost_communication_fx",
+        "lab_environment",
+        "royal_jelly_prop"
+      ],
+      "identityGuard": "Consciousness may possess crew after death; human experimenter not a new alien creature.",
+      "priorQaTaskIds": [
+        "fandom-v98-fandom-v92-068-qa-01",
+        "fandom-v98-fandom-v92-068-qa-02",
+        "fandom-v98-fandom-v92-068-qa-03",
+        "fandom-v98-fandom-v92-068-qa-04",
+        "fandom-v98-fandom-v92-068-qa-05",
+        "fandom-v98-fandom-v92-068-qa-06"
+      ],
+      "originalFrameCertified": false,
+      "visual1to1Approved": false,
+      "rightsCleared": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false,
+      "releaseOrSKUVerifiedForEveryVariant": false
+    },
+    {
+      "originId": "fandom-v92-081",
+      "name": "Joplin Konig",
+      "originTaxonomy": "HOST_NOT_CASTE",
+      "linkedWork": "Aliens: River of Pain novel, Hadley's Hope Medlab",
+      "identityClassification": "HUMAN_MARINE_HOST_AND_CHESTBURSTER_VICTIM",
+      "sourceLinks": [
+        {
+          "id": "river",
+          "url": "https://www.avpcentral.com/hadleys-hope-colonists",
+          "role": "work_or_subject_lookup_not_frame_approval"
+        }
+      ],
+      "sourceAttributionTier": "SECONDARY_SPECIFIC_NOVEL_AND_CHARACTER_INDEX",
+      "visualAtomicParts": [
+        "marine_uniform",
+        "facehugger_victim",
+        "chestburster_incident",
+        "medlab_scene"
+      ],
+      "identityGuard": "Private Marine killed by chestburster; not separate adult Xeno caste.",
+      "priorQaTaskIds": [
+        "fandom-v98-fandom-v92-081-qa-01",
+        "fandom-v98-fandom-v92-081-qa-02",
+        "fandom-v98-fandom-v92-081-qa-03",
+        "fandom-v98-fandom-v92-081-qa-04",
+        "fandom-v98-fandom-v92-081-qa-05",
+        "fandom-v98-fandom-v92-081-qa-06"
+      ],
+      "originalFrameCertified": false,
+      "visual1to1Approved": false,
+      "rightsCleared": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false,
+      "releaseOrSKUVerifiedForEveryVariant": false
+    },
+    {
+      "originId": "fandom-v92-090",
+      "name": "Kopat",
+      "originTaxonomy": "NONXENO_FAUNA_OR_SPECIES",
+      "linkedWork": "Alien: Inferno's Fall 2022 novel, Shānmén/Eitr; transformed kopats separate",
+      "identityClassification": "NATIVE_GOPHERLIKE_FAUNA_AND_PATHOGEN_DERIVATIVE",
+      "sourceLinks": [
+        {
+          "id": "inferno",
+          "url": "https://www.avpcentral.com/alien-infernos-fall",
+          "role": "work_or_subject_lookup_not_frame_approval"
+        },
+        {
+          "id": "shanmen",
+          "url": "https://avp.fandom.com/wiki/Sh%C4%81nm%C3%A9n",
+          "role": "work_or_subject_lookup_not_frame_approval"
+        }
+      ],
+      "sourceAttributionTier": "SECONDARY_DETAILED_NOVEL_RECAP",
+      "visualAtomicParts": [
+        "native_kopat_body",
+        "rock_drill_scene",
+        "mutated_inner_jaw",
+        "acid_blood_fx",
+        "red_mutation_skin"
+      ],
+      "identityGuard": "Native animal and rust-red pathogen-modified xeno-like form are not same baseline biological variant.",
+      "priorQaTaskIds": [
+        "fandom-v98-fandom-v92-090-qa-01",
+        "fandom-v98-fandom-v92-090-qa-02",
+        "fandom-v98-fandom-v92-090-qa-03",
+        "fandom-v98-fandom-v92-090-qa-04",
+        "fandom-v98-fandom-v92-090-qa-05",
+        "fandom-v98-fandom-v92-090-qa-06"
+      ],
+      "originalFrameCertified": false,
+      "visual1to1Approved": false,
+      "rightsCleared": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false,
+      "releaseOrSKUVerifiedForEveryVariant": false
+    },
+    {
+      "originId": "fandom-v92-093",
+      "name": "Leggy-snake",
+      "originTaxonomy": "NONXENO_FAUNA_OR_SPECIES",
+      "linkedWork": "Alien RPG Building Better Worlds (2023) creature appendix",
+      "identityClassification": "TABLETOP_FAUNA_ENTRY_UNVERIFIED_IMAGE",
+      "sourceLinks": [
+        {
+          "id": "building",
+          "url": "https://avp.fandom.com/wiki/Category%3ABuilding_Better_Worlds_creatures",
+          "role": "work_or_subject_lookup_not_frame_approval"
+        }
+      ],
+      "sourceAttributionTier": "COMMUNITY_CATEGORY_TO_WORK_ONLY",
+      "visualAtomicParts": [
+        "long_snake_body",
+        "legs_if_publication",
+        "head",
+        "terrain_context"
+      ],
+      "identityGuard": "Original supplement referenced by category only; exact page/illustration and physical proportions still missing.",
+      "priorQaTaskIds": [
+        "fandom-v98-fandom-v92-093-qa-01",
+        "fandom-v98-fandom-v92-093-qa-02",
+        "fandom-v98-fandom-v92-093-qa-03",
+        "fandom-v98-fandom-v92-093-qa-04",
+        "fandom-v98-fandom-v92-093-qa-05",
+        "fandom-v98-fandom-v92-093-qa-06"
+      ],
+      "originalFrameCertified": false,
+      "visual1to1Approved": false,
+      "rightsCleared": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false,
+      "releaseOrSKUVerifiedForEveryVariant": false
+    },
+    {
+      "originId": "fandom-v92-121",
+      "name": "Ox-440 HAMPV Troop Transport",
+      "originTaxonomy": "RPG_VEHICLE",
+      "linkedWork": "Alien RPG Destroyer of Worlds (2021) UPP vehicle",
+      "identityClassification": "RPG_UPP_TROOP_TRANSPORT",
+      "sourceLinks": [
+        {
+          "id": "destroyer",
+          "url": "https://anyflip.com/nhdbr/nqce/basic/51-90",
+          "role": "work_or_subject_lookup_not_frame_approval"
+        },
+        {
+          "id": "colonial",
+          "url": "https://anyflip.com/voqqd/rcai/basic/51-100",
+          "role": "work_or_subject_lookup_not_frame_approval"
+        }
+      ],
+      "sourceAttributionTier": "REHOSTED_ORIGINAL_RPG_TEXT",
+      "visualAtomicParts": [
+        "transport_hull",
+        "large_wheels_or_tracks_unverified",
+        "cargo_bay",
+        "infantry_mount",
+        "deploy_fx"
+      ],
+      "identityGuard": "UPP OX-440 HAMPV in original tables distinct from USCMC M577 and other OX heavy multipurpose variants.",
+      "priorQaTaskIds": [
+        "fandom-v98-fandom-v92-121-qa-01",
+        "fandom-v98-fandom-v92-121-qa-02",
+        "fandom-v98-fandom-v92-121-qa-03",
+        "fandom-v98-fandom-v92-121-qa-04",
+        "fandom-v98-fandom-v92-121-qa-05",
+        "fandom-v98-fandom-v92-121-qa-06"
+      ],
+      "originalFrameCertified": false,
+      "visual1to1Approved": false,
+      "rightsCleared": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false,
+      "releaseOrSKUVerifiedForEveryVariant": false
+    },
+    {
+      "originId": "fandom-v92-147",
+      "name": "Rattlewing",
+      "originTaxonomy": "NONXENO_FAUNA_OR_SPECIES",
+      "linkedWork": "Aliens: Phalanx 2020, Ataegina",
+      "identityClassification": "NATIVE_ATAEGINA_WINGED_ANIMAL",
+      "sourceLinks": [
+        {
+          "id": "phalanx",
+          "url": "https://www.everand.com/book/770547571/Aliens-Phalanx",
+          "role": "original_prose_excerpt"
+        },
+        {
+          "id": "phalanxpub",
+          "url": "https://titanbooks.com/70245-aliens-phalanx/",
+          "role": "work_or_subject_lookup_not_frame_approval"
+        }
+      ],
+      "sourceAttributionTier": "ORIGINAL_PROSE_EXCERPT",
+      "visualAtomicParts": [
+        "native_body",
+        "wing_left",
+        "wing_right",
+        "flight_cycle",
+        "tree_perch"
+      ],
+      "identityGuard": "Book passage describes fluttering birdlike species, not official game 1:1 turnaround.",
+      "priorQaTaskIds": [
+        "fandom-v98-fandom-v92-147-qa-01",
+        "fandom-v98-fandom-v92-147-qa-02",
+        "fandom-v98-fandom-v92-147-qa-03",
+        "fandom-v98-fandom-v92-147-qa-04",
+        "fandom-v98-fandom-v92-147-qa-05",
+        "fandom-v98-fandom-v92-147-qa-06"
+      ],
+      "originalFrameCertified": false,
+      "visual1to1Approved": false,
+      "rightsCleared": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false,
+      "releaseOrSKUVerifiedForEveryVariant": false
+    },
+    {
+      "originId": "fandom-v92-161",
+      "name": "Russ (Rim colonist)",
+      "originTaxonomy": "HOST_NOT_CASTE",
+      "linkedWork": "Aliens: Book 1 / Outbreak (Dark Horse 1988–1989), Rim",
+      "identityClassification": "HUMAN_COLONIST_XENO_HOST",
+      "sourceLinks": [
+        {
+          "id": "outbreak",
+          "url": "https://www.yautjaencyclope.altervista.org/human3.html",
+          "role": "work_or_subject_lookup_not_frame_approval"
+        }
+      ],
+      "sourceAttributionTier": "SECONDARY_COMIC_STORY_ARCHIVE",
+      "visualAtomicParts": [
+        "colonist_clothes",
+        "human_head",
+        "derelict_exploration",
+        "facehugger_incident"
+      ],
+      "identityGuard": "Billie's father and Facehugger victim, not a Xeno soldier caste.",
+      "priorQaTaskIds": [
+        "fandom-v98-fandom-v92-161-qa-01",
+        "fandom-v98-fandom-v92-161-qa-02",
+        "fandom-v98-fandom-v92-161-qa-03",
+        "fandom-v98-fandom-v92-161-qa-04",
+        "fandom-v98-fandom-v92-161-qa-05",
+        "fandom-v98-fandom-v92-161-qa-06"
+      ],
+      "originalFrameCertified": false,
+      "visual1to1Approved": false,
+      "rightsCleared": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false,
+      "releaseOrSKUVerifiedForEveryVariant": false
+    },
+    {
+      "originId": "fandom-v92-163",
+      "name": "Sacrificial maiden",
+      "originTaxonomy": "HOST_NOT_CASTE",
+      "linkedWork": "Alien vs Predator film (2004), ancient pyramid sacrificial chamber",
+      "identityClassification": "HUMAN_RITUAL_HOST",
+      "sourceLinks": [
+        {
+          "id": "maiden",
+          "url": "https://punchplay.tv/title/movie/395",
+          "role": "work_or_subject_lookup_not_frame_approval"
+        }
+      ],
+      "sourceAttributionTier": "FILM_CAST_ROLE_DATABASE",
+      "visualAtomicParts": [
+        "maiden_costume",
+        "stone_table",
+        "facehugger_event",
+        "royal_guard_context"
+      ],
+      "identityGuard": "Screen role played by actor; sacrifice/host not Xenomorph caste or game character.",
+      "priorQaTaskIds": [
+        "fandom-v98-fandom-v92-163-qa-01",
+        "fandom-v98-fandom-v92-163-qa-02",
+        "fandom-v98-fandom-v92-163-qa-03",
+        "fandom-v98-fandom-v92-163-qa-04",
+        "fandom-v98-fandom-v92-163-qa-05",
+        "fandom-v98-fandom-v92-163-qa-06"
+      ],
+      "originalFrameCertified": false,
+      "visual1to1Approved": false,
+      "rightsCleared": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false,
+      "releaseOrSKUVerifiedForEveryVariant": false
+    },
+    {
+      "originId": "fandom-v92-173",
+      "name": "SSV Snova Trakhnu",
+      "originTaxonomy": "RPG_VEHICLE",
+      "linkedWork": "Alien RPG Heart of Darkness cinematic scenario, UPP VP-153D Kremlin class destroyer",
+      "identityClassification": "NAMED_RPG_UPP_WARSHIP",
+      "sourceLinks": [
+        {
+          "id": "heart",
+          "url": "https://www.scribd.com/document/807327199/ALIEN-Heart-of-Darkness-Book",
+          "role": "work_or_subject_lookup_not_frame_approval"
+        }
+      ],
+      "sourceAttributionTier": "REHOSTED_ORIGINAL_RPG_TEXT",
+      "visualAtomicParts": [
+        "kremilin_class_hull",
+        "particle_beam_emitter",
+        "nuclear_missiles",
+        "orbital_mine",
+        "hangar_ship"
+      ],
+      "identityGuard": "Named 900m RPG ship with crew, not a film spacecraft or a separate model from Kremlin-class.",
+      "priorQaTaskIds": [
+        "fandom-v98-fandom-v92-173-qa-01",
+        "fandom-v98-fandom-v92-173-qa-02",
+        "fandom-v98-fandom-v92-173-qa-03",
+        "fandom-v98-fandom-v92-173-qa-04",
+        "fandom-v98-fandom-v92-173-qa-05",
+        "fandom-v98-fandom-v92-173-qa-06"
+      ],
+      "originalFrameCertified": false,
+      "visual1to1Approved": false,
+      "rightsCleared": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false,
+      "releaseOrSKUVerifiedForEveryVariant": false
+    },
+    {
+      "originId": "fandom-v92-177",
+      "name": "Sympathetic theory of pheromone relations",
+      "originTaxonomy": "BIOLOGY_MECHANIC",
+      "linkedWork": "Aliens versus Predator 2 (2001) Eisenberg and Operation Savior; 2230 setting",
+      "identityClassification": "GAME_IN_UNIVERSE_THEORY_NOT_BIOLOGICAL_FACT",
+      "sourceLinks": [
+        {
+          "id": "pher",
+          "url": "https://avp.fandom.com/wiki/Sympathetic_theory_of_pheromone_relations",
+          "role": "work_or_subject_lookup_not_frame_approval"
+        }
+      ],
+      "sourceAttributionTier": "COMMUNITY_GAME_MISSION_DIALOGUE",
+      "visualAtomicParts": [
+        "pheromone_hypothesis",
+        "empress_threat",
+        "alien_retreat",
+        "failed_extraction"
+      ],
+      "identityGuard": "Eisenberg's Queen hostage theory challenged by game narrative; not confirmed universal biology.",
+      "priorQaTaskIds": [
+        "fandom-v98-fandom-v92-177-qa-01",
+        "fandom-v98-fandom-v92-177-qa-02",
+        "fandom-v98-fandom-v92-177-qa-03",
+        "fandom-v98-fandom-v92-177-qa-04",
+        "fandom-v98-fandom-v92-177-qa-05",
+        "fandom-v98-fandom-v92-177-qa-06"
+      ],
+      "originalFrameCertified": false,
+      "visual1to1Approved": false,
+      "rightsCleared": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false,
+      "releaseOrSKUVerifiedForEveryVariant": false
+    },
+    {
+      "originId": "fandom-v92-192",
+      "name": "UD-4B production model",
+      "originTaxonomy": "RPG_VEHICLE",
+      "linkedWork": "Alien RPG Colonial Marines Operations Manual (2021), civilian Cheyenne derivative",
+      "identityClassification": "RPG_DROPSHIP_PRODUCTION_MODEL",
+      "sourceLinks": [
+        {
+          "id": "cmom",
+          "url": "https://anyflip.com/nhdbr/whsv/basic/51-100",
+          "role": "work_or_subject_lookup_not_frame_approval"
+        },
+        {
+          "id": "colonial",
+          "url": "https://anyflip.com/voqqd/rcai/basic/51-100",
+          "role": "work_or_subject_lookup_not_frame_approval"
+        }
+      ],
+      "sourceAttributionTier": "REHOSTED_ORIGINAL_RPG_TEXT_WITH_CONFLICT",
+      "visualAtomicParts": [
+        "ud4b_chassis",
+        "missing_nose_guns",
+        "non_deployable_weapon_bays",
+        "smaller_cargo_bay"
+      ],
+      "identityGuard": "Different from UD-4L film Cheyenne; book prose says 8 passengers but adjacent table 15: flag mismatch, no settled gameplay capacity.",
+      "priorQaTaskIds": [
+        "fandom-v98-fandom-v92-192-qa-01",
+        "fandom-v98-fandom-v92-192-qa-02",
+        "fandom-v98-fandom-v92-192-qa-03",
+        "fandom-v98-fandom-v92-192-qa-04",
+        "fandom-v98-fandom-v92-192-qa-05",
+        "fandom-v98-fandom-v92-192-qa-06"
+      ],
+      "originalFrameCertified": false,
+      "visual1to1Approved": false,
+      "rightsCleared": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false,
+      "releaseOrSKUVerifiedForEveryVariant": false
+    },
+    {
+      "originId": "fandom-v92-193",
+      "name": "UD-4S Skycrane",
+      "originTaxonomy": "RPG_VEHICLE",
+      "linkedWork": "Alien RPG Colonial Marines Operations Manual (2021), cargo-lift variant",
+      "identityClassification": "RPG_DROPSHIP_HEAVY_LIFTER",
+      "sourceLinks": [
+        {
+          "id": "cmom",
+          "url": "https://anyflip.com/nhdbr/whsv/basic/51-100",
+          "role": "work_or_subject_lookup_not_frame_approval"
+        },
+        {
+          "id": "colonial",
+          "url": "https://anyflip.com/voqqd/rcai/basic/51-100",
+          "role": "work_or_subject_lookup_not_frame_approval"
+        }
+      ],
+      "sourceAttributionTier": "REHOSTED_ORIGINAL_RPG_TEXT",
+      "visualAtomicParts": [
+        "ud4_chassis",
+        "empty_cargo_space",
+        "lift_hook",
+        "cable",
+        "m292_cargo",
+        "missile_modules"
+      ],
+      "identityGuard": "Has cargo-lifting hook/cable and optional armament; do not copy UD-4L cockpit/game model.",
+      "priorQaTaskIds": [
+        "fandom-v98-fandom-v92-193-qa-01",
+        "fandom-v98-fandom-v92-193-qa-02",
+        "fandom-v98-fandom-v92-193-qa-03",
+        "fandom-v98-fandom-v92-193-qa-04",
+        "fandom-v98-fandom-v92-193-qa-05",
+        "fandom-v98-fandom-v92-193-qa-06"
+      ],
+      "originalFrameCertified": false,
+      "visual1to1Approved": false,
+      "rightsCleared": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false,
+      "releaseOrSKUVerifiedForEveryVariant": false
+    },
+    {
+      "originId": "fandom-v92-194",
+      "name": "Unnamed Amphibian Species (Damara)",
+      "originTaxonomy": "NONXENO_FAUNA_OR_SPECIES",
+      "linkedWork": "Predator: Day of the Hunter (Marvel, 2022) 2041 Damara Theta Berwick childhood",
+      "identityClassification": "NATIVE_DAMARA_LONG_TAIL_FROG",
+      "sourceLinks": [
+        {
+          "id": "theta",
+          "url": "https://www.avpcentral.com/predator-day-of-the-hunter",
+          "role": "work_or_subject_lookup_not_frame_approval"
+        },
+        {
+          "id": "damara",
+          "url": "https://www.avpcentral.com/theta-berwick",
+          "role": "work_or_subject_lookup_not_frame_approval"
+        }
+      ],
+      "sourceAttributionTier": "SECONDARY_SPECIFIC_MARVEL_COMIC_RECAP",
+      "visualAtomicParts": [
+        "small_frog_body",
+        "long_tail",
+        "green_skin",
+        "jungle_habitat"
+      ],
+      "identityGuard": "Theta's own provisional name Damara Lithobates viridis cauda is not taxonomic proof or Xeno biology.",
+      "priorQaTaskIds": [
+        "fandom-v98-fandom-v92-194-qa-01",
+        "fandom-v98-fandom-v92-194-qa-02",
+        "fandom-v98-fandom-v92-194-qa-03",
+        "fandom-v98-fandom-v92-194-qa-04",
+        "fandom-v98-fandom-v92-194-qa-05",
+        "fandom-v98-fandom-v92-194-qa-06"
+      ],
+      "originalFrameCertified": false,
+      "visual1to1Approved": false,
+      "rightsCleared": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false,
+      "releaseOrSKUVerifiedForEveryVariant": false
+    },
+    {
+      "originId": "fandom-v92-196",
+      "name": "Vindeedee",
+      "originTaxonomy": "NONXENO_FAUNA_OR_SPECIES",
+      "linkedWork": "Aliens: Phalanx (2020) Ataegina calling bird",
+      "identityClassification": "NATIVE_ATAEGINA_CALLING_ANIMAL",
+      "sourceLinks": [
+        {
+          "id": "phalanx",
+          "url": "https://www.everand.com/book/770547571/Aliens-Phalanx",
+          "role": "original_prose_excerpt"
+        },
+        {
+          "id": "phalanxpub",
+          "url": "https://titanbooks.com/70245-aliens-phalanx/",
+          "role": "work_or_subject_lookup_not_frame_approval"
+        }
+      ],
+      "sourceAttributionTier": "ORIGINAL_PROSE_EXCERPT",
+      "visualAtomicParts": [
+        "bird_shape_unconfirmed",
+        "calling_throat",
+        "movement",
+        "hidey_suit_signal_mimic"
+      ],
+      "identityGuard": "Fictive vin-DEEE call imitated by humans for signalling; book text does not prove exact colour, size or bird vs insect anatomy.",
+      "priorQaTaskIds": [
+        "fandom-v98-fandom-v92-196-qa-01",
+        "fandom-v98-fandom-v92-196-qa-02",
+        "fandom-v98-fandom-v92-196-qa-03",
+        "fandom-v98-fandom-v92-196-qa-04",
+        "fandom-v98-fandom-v92-196-qa-05",
+        "fandom-v98-fandom-v92-196-qa-06"
+      ],
+      "originalFrameCertified": false,
+      "visual1to1Approved": false,
+      "rightsCleared": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false,
+      "releaseOrSKUVerifiedForEveryVariant": false
+    },
+    {
+      "originId": "fandom-v92-202",
+      "name": "Warrior (USS Golgotha)",
+      "originTaxonomy": "NAMED_CREATURE_IDENTITY",
+      "linkedWork": "Alien vs Predator (Rebellion/Atari Jaguar 1994), USS Golgotha",
+      "identityClassification": "PLAYABLE_JAGUAR_WARRIOR_INSTANCE",
+      "sourceLinks": [
+        {
+          "id": "golgotha",
+          "url": "https://avp.fandom.com/wiki/Alien_vs_Predator_%281994_Jaguar_game%29",
+          "role": "work_or_subject_lookup_not_frame_approval"
+        },
+        {
+          "id": "jaguar",
+          "url": "https://www.vgmpf.com/Wiki/index.php?title=Alien_Vs._Predator_%28JAG%29",
+          "role": "work_or_subject_lookup_not_frame_approval"
+        }
+      ],
+      "sourceAttributionTier": "SPECIFIC_1994_GAME_SOURCE",
+      "visualAtomicParts": [
+        "warrior_head",
+        "body_sprites",
+        "jaguar_2d_frames",
+        "vent_movement",
+        "queen_rescue_objective"
+      ],
+      "identityGuard": "Alien species protagonist 1994 Jaguar, not Capcom CPS2 1994 arcade Warrior; source game sprites separate.",
+      "priorQaTaskIds": [
+        "fandom-v98-fandom-v92-202-qa-01",
+        "fandom-v98-fandom-v92-202-qa-02",
+        "fandom-v98-fandom-v92-202-qa-03",
+        "fandom-v98-fandom-v92-202-qa-04",
+        "fandom-v98-fandom-v92-202-qa-05",
+        "fandom-v98-fandom-v92-202-qa-06"
+      ],
+      "originalFrameCertified": false,
+      "visual1to1Approved": false,
+      "rightsCleared": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false,
+      "releaseOrSKUVerifiedForEveryVariant": false
+    },
+    {
+      "originId": "fandom-v92-203",
+      "name": "Wheeled work loader",
+      "originTaxonomy": "RPG_VEHICLE",
+      "linkedWork": "Alien RPG Core Rulebook (2019), P-5000 variants; AVP2010 scenery separate",
+      "identityClassification": "INDUSTRIAL_LOADER_VARIANT_NOT_ALIEN",
+      "sourceLinks": [
+        {
+          "id": "core",
+          "url": "https://anyflip.com/qoqyb/xafm/basic/101-150",
+          "role": "work_or_subject_lookup_not_frame_approval"
+        },
+        {
+          "id": "silhouette",
+          "url": "https://avp.fandom.com/wiki/P-5000_Powered_Work_Loader",
+          "role": "work_or_subject_lookup_not_frame_approval"
+        }
+      ],
+      "sourceAttributionTier": "REHOSTED_ORIGINAL_RPG_TEXT",
+      "visualAtomicParts": [
+        "four_wheel_chassis",
+        "hydraulic_claws",
+        "roll_cage",
+        "operator_seat"
+      ],
+      "identityGuard": "Core RPG text describes wheeled loader; AVP2010 four-wheel loader prop does not establish exact same physical model.",
+      "priorQaTaskIds": [
+        "fandom-v98-fandom-v92-203-qa-01",
+        "fandom-v98-fandom-v92-203-qa-02",
+        "fandom-v98-fandom-v92-203-qa-03",
+        "fandom-v98-fandom-v92-203-qa-04",
+        "fandom-v98-fandom-v92-203-qa-05",
+        "fandom-v98-fandom-v92-203-qa-06"
+      ],
+      "originalFrameCertified": false,
+      "visual1to1Approved": false,
+      "rightsCleared": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false,
+      "releaseOrSKUVerifiedForEveryVariant": false
+    },
+    {
+      "originId": "fandom-v92-211",
+      "name": "Xerxes",
+      "originTaxonomy": "HOST_NOT_CASTE",
+      "linkedWork": "Aliens: Xenogenesis (Dark Horse 1999) Strikeforce",
+      "identityClassification": "HUMAN_HOST_SURVIVOR_NOT_XENO_CASTE",
+      "sourceLinks": [
+        {
+          "id": "xenogenesis",
+          "url": "https://avp.fandom.com/wiki/Aliens%3A_Xenogenesis",
+          "role": "work_or_subject_lookup_not_frame_approval"
+        }
+      ],
+      "sourceAttributionTier": "ORIGINAL_COMIC_ISSUE_SYNOPSIS",
+      "visualAtomicParts": [
+        "strikeforce_armor",
+        "human_body",
+        "chestburster_event",
+        "hive_rescue_scene"
+      ],
+      "identityGuard": "Strikeforce berserker targeted as host in comic, not an adult xenomorph variant.",
+      "priorQaTaskIds": [
+        "fandom-v98-fandom-v92-211-qa-01",
+        "fandom-v98-fandom-v92-211-qa-02",
+        "fandom-v98-fandom-v92-211-qa-03",
+        "fandom-v98-fandom-v92-211-qa-04",
+        "fandom-v98-fandom-v92-211-qa-05",
+        "fandom-v98-fandom-v92-211-qa-06"
+      ],
+      "originalFrameCertified": false,
+      "visual1to1Approved": false,
+      "rightsCleared": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false,
+      "releaseOrSKUVerifiedForEveryVariant": false
+    },
+    {
+      "originId": "fandom-v92-213",
+      "name": "Zangoid",
+      "originTaxonomy": "NONXENO_FAUNA_OR_SPECIES",
+      "linkedWork": "Aliens vs Predator: Hunter's Planet (David Bischoff 1994), Blior",
+      "identityClassification": "NATIVE_IMPORTED_SIX_LIMBED_CARNIVORE_HOST",
+      "sourceLinks": [
+        {
+          "id": "zangoid",
+          "url": "https://www.avpcentral.com/aliens-vs-predator-hunters-planet",
+          "role": "work_or_subject_lookup_not_frame_approval"
+        },
+        {
+          "id": "blior",
+          "url": "https://www.avpcentral.com/blior",
+          "role": "work_or_subject_lookup_not_frame_approval"
+        }
+      ],
+      "sourceAttributionTier": "SECONDARY_DETAILED_NOVEL_RECAP",
+      "visualAtomicParts": [
+        "feline_body",
+        "reptilian_head",
+        "six_limbs",
+        "hide_texture",
+        "chestburster_SEPARATE"
+      ],
+      "identityGuard": "Imported safari prey/host; resulting Alien from infected zangoid is separate from zangoid organism.",
+      "priorQaTaskIds": [
+        "fandom-v98-fandom-v92-213-qa-01",
+        "fandom-v98-fandom-v92-213-qa-02",
+        "fandom-v98-fandom-v92-213-qa-03",
+        "fandom-v98-fandom-v92-213-qa-04",
+        "fandom-v98-fandom-v92-213-qa-05",
+        "fandom-v98-fandom-v92-213-qa-06"
+      ],
+      "originalFrameCertified": false,
+      "visual1to1Approved": false,
+      "rightsCleared": false,
+      "licensedArtCopied": false,
+      "gameplayImplemented": false,
+      "newOfficialXenoCaste": false,
+      "releaseOrSKUVerifiedForEveryVariant": false
+    }
+  ],
+  "counts": {
+    "previous26CategoryOnly": 26,
+    "workOrEditionAttributionAdded": 26,
+    "primaryOrDirectTextContext": 9,
+    "stillExactPageOrSKUOrVisualUnverified": 26,
+    "newQATasks": 0,
+    "approvedSprites": 0,
+    "approvedMultiViews": 0,
+    "gameplayImplemented": 0,
+    "newOfficialCastes": 0
+  },
+  "sourceAttributionTiers": {
+    "LICENSED_PRODUCT_INDEX_SECONDARY": 1,
+    "OFFICIAL_MANUFACTURER_CODE_LIST": 1,
+    "COLLECTOR_PRODUCT_SPECIFIC": 1,
+    "LICENSED_PRODUCT_RETAIL_SKU": 1,
+    "COMIC_STORY_RECAP": 1,
+    "COMMUNITY_CHARACTER_SCENE_ONLY": 1,
+    "COMIC_ISSUE_AND_STORY_INDEX": 1,
+    "SECONDARY_SPECIFIC_NOVEL_SUMMARY": 1,
+    "COMIC_SOURCE_STORY": 1,
+    "SECONDARY_SPECIFIC_NOVEL_AND_CHARACTER_INDEX": 1,
+    "SECONDARY_DETAILED_NOVEL_RECAP": 2,
+    "COMMUNITY_CATEGORY_TO_WORK_ONLY": 1,
+    "REHOSTED_ORIGINAL_RPG_TEXT": 4,
+    "ORIGINAL_PROSE_EXCERPT": 2,
+    "SECONDARY_COMIC_STORY_ARCHIVE": 1,
+    "FILM_CAST_ROLE_DATABASE": 1,
+    "COMMUNITY_GAME_MISSION_DIALOGUE": 1,
+    "REHOSTED_ORIGINAL_RPG_TEXT_WITH_CONFLICT": 1,
+    "SECONDARY_SPECIFIC_MARVEL_COMIC_RECAP": 1,
+    "SPECIFIC_1994_GAME_SOURCE": 1,
+    "ORIGINAL_COMIC_ISSUE_SYNOPSIS": 1
+  },
+  "identityCorrections": [
+    {
+      "name": "Bone alien",
+      "decision": "Zula nightmare imagery, not encountered species"
+    },
+    {
+      "name": "Sympathetic theory of pheromone relations",
+      "decision": "Eisenberg 2001 game hypothesis contested in story"
+    },
+    {
+      "name": "UD-4B production model",
+      "decision": "Core RPG prose 8 passengers conflicts with nearby vehicle table 15: do not certify capacity without editorial QA"
+    },
+    {
+      "name": "Leggy-snake",
+      "decision": "Building Better Worlds edition verified by community index, exact page/visual still missing"
+    },
+    {
+      "name": "Aliens (Mega Construx)",
+      "decision": "Manufacturer multiple model codes DXB84/FND68/GPH25, not one Xenomorph variant"
+    },
+    {
+      "name": "Unnamed Amphibian Species (Damara)",
+      "decision": "Frog named by Theta in 2022 comic, not universally named taxon"
+    },
+    {
+      "name": "Warrior (USS Golgotha)",
+      "decision": "Jaguar 1994 not Capcom CPS2 1994"
+    },
+    {
+      "name": "Zangoid",
+      "decision": "Blior novel imported safari fauna, independent of host-derived xeno"
+    }
+  ],
+  "guards": {
+    "allPriorTaskIdsReused": true,
+    "novelNoLicensedOriginalTurnaround": true,
+    "headcanonCasteNeverByAlias": true,
+    "gameEditionsSeparated": true,
+    "oneManufacturerFamilyHasManySKUs": true,
+    "booksScansNotRedistributed": true,
+    "statsConflictsPreserved": true,
+    "zeroPlayables": true
+  }
+}

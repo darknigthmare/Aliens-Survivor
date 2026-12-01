@@ -371,6 +371,99 @@ jobs:
         with:
           name: aliens-fandom-p1-identity-evidence-v97
           path: data/franchise/references/fandom-p1-manual-arcade-source-audit-v97.json
+      - name: Validate source-only Fandom P2 media/edition audit v0.98
+        run: |
+          python3 scripts/validate_fandom_p2_v98.py
+          python3 scripts/export_fandom_p2_v98.py --summary > /tmp/alien-p2-v98-summary.json
+          python3 -c 'import json; d=json.load(open("/tmp/alien-p2-v98-summary.json")); assert d["originalP2"] == 128 and d["researchQAOrders"] == 768 and d["licensedPNGFiles"] == 0 and d["productionReady"] == 0'
+          python3 scripts/export_fandom_p2_v98.py --csv > /tmp/alien-p2-v98-qa.csv
+      - name: Archive 128 P2 source and edition QA dossiers
+        uses: actions/upload-artifact@v4
+        with:
+          name: aliens-fandom-p2-128-768-qa-v98
+          path: |
+            /tmp/alien-p2-v98-summary.json
+            /tmp/alien-p2-v98-qa.csv
+            data/franchise/references/fandom-p2-media-edition-triage-v98.json
+      - name: Validate v0.99 Fandom P2 source crosswalk and 44 category repairs
+        run: |
+          python3 scripts/validate_fandom_p2_source_v99.py
+          python3 scripts/export_fandom_p2_source_v99.py --summary > /tmp/alien-p2-source-v99-summary.json
+          python3 -c 'import json; d=json.load(open("/tmp/alien-p2-source-v99-summary.json")); assert d["rows"]==96 and d["falseVideoGameLinks"]==44 and d["subjectSpecific"]==25 and d["unknownMedia"]==71 and d["existingQATasksReferenced"]==576 and d["approvedSprites"]==0'
+          python3 scripts/export_fandom_p2_source_v99.py --csv > /tmp/alien-p2-source-v99-crosswalk.csv
+      - name: Archive 96 source-fidelity corrections for existing v98 QA tasks
+        uses: actions/upload-artifact@v4
+        with:
+          name: aliens-fandom-p2-96-source-crosswalk-v99
+          path: |
+            /tmp/alien-p2-source-v99-summary.json
+            /tmp/alien-p2-source-v99-crosswalk.csv
+            data/franchise/references/fandom-p2-source-differential-v99.json
+      - name: Validate v1.00 11 P2 original-media identifications
+        run: python3 scripts/validate_fandom_p2_v100.py
+      - name: Archive v1.00 media identity supplement
+        uses: actions/upload-artifact@v4
+        with:
+          name: aliens-fandom-v100-sources
+          path: data/franchise/references/fandom-p2-source-identity-v100.json
+      - name: Validate v1.01 60 P2 source/edition overlays and DBD Alien 2026 cosmetics
+        run: |
+          python3 scripts/validate_fandom_p2_v101.py
+          python3 scripts/export_fandom_p2_v101.py --summary > /tmp/alien-p2-v101-summary.json
+          python3 -c 'import json; d=json.load(open("/tmp/alien-p2-v101-summary.json")); assert d["remainingP2Examined"] == 60 and d["specificSourceLeads"] == 34 and d["stillCategoryOnly"] == 26 and d["priorWorkordersReused"] == 360 and d["newWorkordersCreated"] == 0'
+          python3 scripts/export_fandom_p2_v101.py --csv > /tmp/alien-p2-v101-review.csv
+      - name: Preserve source-only v1.01 Alien and Dead by Daylight QA
+        uses: actions/upload-artifact@v4
+        with:
+          name: aliens-p2-remainder-dbd-source-qa-v101
+          path: |
+            /tmp/alien-p2-v101-summary.json
+            /tmp/alien-p2-v101-review.csv
+            data/franchise/references/fandom-p2-remaining-crosswalk-v101.json
+            data/franchise/references/dbd-alien-costume-2026-identity-v101.json
+      - name: Validate v1.02 original-media attribution for last 26 P2 leads
+        run: python3 scripts/validate_fandom_p2_v102.py
+      - name: Archive v1.02 original game, book, toy and RPG media leads
+        uses: actions/upload-artifact@v4
+        with:
+          name: aliens-fandom-v102-last-26-editions
+          path: data/franchise/references/fandom-p2-edition-source-closure-v102.json
+      - name: Validate v1.03 selected 214 Fandom identities and historical QA rollup
+        run: |
+          python3 scripts/validate_fandom_rollup_v103.py
+          python3 scripts/export_fandom_rollup_v103.py --summary > /tmp/alien-fandom-v103-summary.json
+          python3 -c 'import json; d=json.load(open("/tmp/alien-fandom-v103-summary.json")); assert d["selectedCommunityNames"] == 214 and d["originalQAReferences"] == 1284 and d["newQATasks"] == 0 and d["certifiedSprites"] == 0'
+          python3 scripts/export_fandom_rollup_v103.py --csv > /tmp/alien-fandom-v103-review.csv
+      - name: Archive 214 Fandom media identity/source QA report
+        uses: actions/upload-artifact@v4
+        with:
+          name: aliens-fandom-214-evidence-rollup-v103
+          path: |
+            /tmp/alien-fandom-v103-summary.json
+            /tmp/alien-fandom-v103-review.csv
+            data/franchise/references/fandom-214-evidence-rollup-v103.json
+      - name: Validate v1.04 exact Capcom CPS2 sprite pages and Konami GX875 edition differences
+        run: |
+          python3 scripts/validate_retro_source_v104.py
+          python3 scripts/export_retro_source_v104.py --summary > /tmp/alien-retro-v104-summary.json
+          python3 -c 'import json; d=json.load(open("/tmp/alien-retro-v104-summary.json")); assert d["sourceQARecords"] == 34 and d["namedCPS2Sheets"] == 22 and d["KonamiRegionRecords"] == 12 and d["approvedSprites"] == 0'
+          python3 scripts/export_retro_source_v104.py --csv > /tmp/alien-retro-v104-review.csv
+      - name: Archive retro exact-source and 1-to-1 QA dossiers v1.04
+        uses: actions/upload-artifact@v4
+        with:
+          name: aliens-retro-capcom-konami-34-v104
+          path: |
+            /tmp/alien-retro-v104-summary.json
+            /tmp/alien-retro-v104-review.csv
+            data/franchise/references/capcom-cps2-named-sheets-v104.json
+            data/franchise/references/konami-gx875-regional-sprite-matrix-v104.json
+      - name: Validate v1.05 Konami P0 candidate game-guide boss aliases and stages
+        run: python3 scripts/validate_konami_p0_v105.py
+      - name: Archive original 1990 Konami boss identity source leads
+        uses: actions/upload-artifact@v4
+        with:
+          name: aliens-konami-boss-p0-alias-v105
+          path: data/franchise/references/konami-p0-boss-alias-crosswalk-v105.json
       - name: Setup Node for isolated simulation spike
         uses: actions/setup-node@v4
         with:

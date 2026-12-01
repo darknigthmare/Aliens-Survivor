@@ -1,0 +1,3799 @@
+{
+  "schemaVersion": 1,
+  "version": "v0.99",
+  "date": "2026-11-30",
+  "authority": "darknigthmare/alien_base",
+  "consumer": "darknigthmare/Aliens-Survivor",
+  "basisV98Path": "data/research/aliens-survivor/2026-11-30/fandom-p2-media-edition-triage-v98.json",
+  "basisV98GitBlob": "10e89e2ce441a556ec7ae9b53951cd337ce377e9",
+  "scope": "Incremental source and taxonomy correction overlay for the 96 historical category-only P2 leads, no invented game entities, no gameplay or licensed artwork.",
+  "rows": [
+    {
+      "id": "fandom-v92-002",
+      "name": "Ahiliyah Cooper",
+      "originalTaxonomy": "HOST_NOT_CASTE",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_hosts"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "HOST_OR_CHARACTER_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "host_face_or_head",
+        "host_body_or_costume",
+        "host_status",
+        "infection_event_separate"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-002-qa-01",
+        "fandom-v98-fandom-v92-002-qa-02",
+        "fandom-v98-fandom-v92-002-qa-03",
+        "fandom-v98-fandom-v92-002-qa-04",
+        "fandom-v98-fandom-v92-002-qa-05",
+        "fandom-v98-fandom-v92-002-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-003",
+      "name": "Alien (Kubrick)",
+      "originalTaxonomy": "TOY_SCULPT_NOT_CINEMA",
+      "legacyV98SourceIds": [
+        "TOY_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AAlien_toys_and_collectibles"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "MANUFACTURED_PRODUCT_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "exact_sku",
+        "mold_variant",
+        "paint_variant",
+        "accessories",
+        "packaging"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-003-qa-01",
+        "fandom-v98-fandom-v92-003-qa-02",
+        "fandom-v98-fandom-v92-003-qa-03",
+        "fandom-v98-fandom-v92-003-qa-04",
+        "fandom-v98-fandom-v92-003-qa-05",
+        "fandom-v98-fandom-v92-003-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-008",
+      "name": "Aliens (Hiya Toys)",
+      "originalTaxonomy": "TOY_SCULPT_NOT_CINEMA",
+      "legacyV98SourceIds": [
+        "TOY_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AAlien_toys_and_collectibles"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "MANUFACTURED_PRODUCT_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "exact_sku",
+        "mold_variant",
+        "paint_variant",
+        "accessories",
+        "packaging"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-008-qa-01",
+        "fandom-v98-fandom-v92-008-qa-02",
+        "fandom-v98-fandom-v92-008-qa-03",
+        "fandom-v98-fandom-v92-008-qa-04",
+        "fandom-v98-fandom-v92-008-qa-05",
+        "fandom-v98-fandom-v92-008-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-009",
+      "name": "Aliens (Mega Construx)",
+      "originalTaxonomy": "TOY_SCULPT_NOT_CINEMA",
+      "legacyV98SourceIds": [
+        "TOY_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AAlien_toys_and_collectibles"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "MANUFACTURED_PRODUCT_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "exact_sku",
+        "mold_variant",
+        "paint_variant",
+        "accessories",
+        "packaging"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-009-qa-01",
+        "fandom-v98-fandom-v92-009-qa-02",
+        "fandom-v98-fandom-v92-009-qa-03",
+        "fandom-v98-fandom-v92-009-qa-04",
+        "fandom-v98-fandom-v92-009-qa-05",
+        "fandom-v98-fandom-v92-009-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-010",
+      "name": "Aliens (Micro Machines)",
+      "originalTaxonomy": "TOY_SCULPT_NOT_CINEMA",
+      "legacyV98SourceIds": [
+        "TOY_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AAlien_toys_and_collectibles"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "MANUFACTURED_PRODUCT_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "exact_sku",
+        "mold_variant",
+        "paint_variant",
+        "accessories",
+        "packaging"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-010-qa-01",
+        "fandom-v98-fandom-v92-010-qa-02",
+        "fandom-v98-fandom-v92-010-qa-03",
+        "fandom-v98-fandom-v92-010-qa-04",
+        "fandom-v98-fandom-v92-010-qa-05",
+        "fandom-v98-fandom-v92-010-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-011",
+      "name": "Aliens (Minimates)",
+      "originalTaxonomy": "TOY_SCULPT_NOT_CINEMA",
+      "legacyV98SourceIds": [
+        "TOY_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AAlien_toys_and_collectibles"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "MANUFACTURED_PRODUCT_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "exact_sku",
+        "mold_variant",
+        "paint_variant",
+        "accessories",
+        "packaging"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-011-qa-01",
+        "fandom-v98-fandom-v92-011-qa-02",
+        "fandom-v98-fandom-v92-011-qa-03",
+        "fandom-v98-fandom-v92-011-qa-04",
+        "fandom-v98-fandom-v92-011-qa-05",
+        "fandom-v98-fandom-v92-011-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-014",
+      "name": "Anne Cregar's Xenomorph",
+      "originalTaxonomy": "NAMED_CREATURE_IDENTITY",
+      "legacyV98SourceIds": [
+        "INDIVIDUAL_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_individuals"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "INDIVIDUAL_NOT_AUTOMATIC_CASTE",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "media_specific_body",
+        "head_or_crest",
+        "tail_or_appendages",
+        "attack_or_story_pose",
+        "edition_palette"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-014-qa-01",
+        "fandom-v98-fandom-v92-014-qa-02",
+        "fandom-v98-fandom-v92-014-qa-03",
+        "fandom-v98-fandom-v92-014-qa-04",
+        "fandom-v98-fandom-v92-014-qa-05",
+        "fandom-v98-fandom-v92-014-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-018",
+      "name": "Back Biter",
+      "originalTaxonomy": "NONXENO_FAUNA_OR_SPECIES",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3ASpecies"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "NON_XENOMORPH_FAUNA_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "anatomy_unverified",
+        "locomotion_unverified",
+        "scale_to_host_unverified",
+        "environment_context"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-018-qa-01",
+        "fandom-v98-fandom-v92-018-qa-02",
+        "fandom-v98-fandom-v92-018-qa-03",
+        "fandom-v98-fandom-v92-018-qa-04",
+        "fandom-v98-fandom-v92-018-qa-05",
+        "fandom-v98-fandom-v92-018-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-019",
+      "name": "Beastbox",
+      "originalTaxonomy": "TOY_SCULPT_NOT_CINEMA",
+      "legacyV98SourceIds": [
+        "TOY_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AAlien_toys_and_collectibles"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "MANUFACTURED_PRODUCT_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "exact_sku",
+        "mold_variant",
+        "paint_variant",
+        "accessories",
+        "packaging"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-019-qa-01",
+        "fandom-v98-fandom-v92-019-qa-02",
+        "fandom-v98-fandom-v92-019-qa-03",
+        "fandom-v98-fandom-v92-019-qa-04",
+        "fandom-v98-fandom-v92-019-qa-05",
+        "fandom-v98-fandom-v92-019-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-021",
+      "name": "Biohydraulic Lunge",
+      "originalTaxonomy": "BIOLOGY_MECHANIC",
+      "legacyV98SourceIds": [
+        "XENO_BIO_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_biology"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "SYSTEM_OR_BIOLOGY_NOT_CASTE",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "mechanism_diagram",
+        "input_trigger",
+        "state_transition",
+        "fx_if_supported"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-021-qa-01",
+        "fandom-v98-fandom-v92-021-qa-02",
+        "fandom-v98-fandom-v92-021-qa-03",
+        "fandom-v98-fandom-v92-021-qa-04",
+        "fandom-v98-fandom-v92-021-qa-05",
+        "fandom-v98-fandom-v92-021-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-024",
+      "name": "Boar (Tusket)",
+      "originalTaxonomy": "NONXENO_FAUNA_OR_SPECIES",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3ASpecies"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "NON_XENOMORPH_FAUNA_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "anatomy_unverified",
+        "locomotion_unverified",
+        "scale_to_host_unverified",
+        "environment_context"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-024-qa-01",
+        "fandom-v98-fandom-v92-024-qa-02",
+        "fandom-v98-fandom-v92-024-qa-03",
+        "fandom-v98-fandom-v92-024-qa-04",
+        "fandom-v98-fandom-v92-024-qa-05",
+        "fandom-v98-fandom-v92-024-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-026",
+      "name": "Bol'Shoy",
+      "originalTaxonomy": "NAMED_CREATURE_IDENTITY",
+      "legacyV98SourceIds": [
+        "INDIVIDUAL_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_individuals"
+      ],
+      "preciseOriginalWork": "Alien RPG Colonial Marines Operations Manual (2021)",
+      "identityClassification": "NAMED_BIODRONE_INDIVIDUAL",
+      "supplementalSourceUrls": [
+        "https://avp.fandom.com/wiki/Bol%27Shoy",
+        "https://avp.fandom.com/wiki/Biodrone"
+      ],
+      "sourceConfidence": "SECONDARY_SUBJECT_LINKED",
+      "visualAtomicParts": [
+        "biodrone_body",
+        "head",
+        "tail",
+        "ovomorphing_context"
+      ],
+      "identityEditionWarning": "Single escaped experimental Biodrone, not second new official genotype; primary book panels absent",
+      "backedBySpecificResearch": true,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-026-qa-01",
+        "fandom-v98-fandom-v92-026-qa-02",
+        "fandom-v98-fandom-v92-026-qa-03",
+        "fandom-v98-fandom-v92-026-qa-04",
+        "fandom-v98-fandom-v92-026-qa-05",
+        "fandom-v98-fandom-v92-026-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-027",
+      "name": "Bone alien",
+      "originalTaxonomy": "NAMED_CREATURE_IDENTITY",
+      "legacyV98SourceIds": [
+        "INDIVIDUAL_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_individuals"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "INDIVIDUAL_NOT_AUTOMATIC_CASTE",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "media_specific_body",
+        "head_or_crest",
+        "tail_or_appendages",
+        "attack_or_story_pose",
+        "edition_palette"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-027-qa-01",
+        "fandom-v98-fandom-v92-027-qa-02",
+        "fandom-v98-fandom-v92-027-qa-03",
+        "fandom-v98-fandom-v92-027-qa-04",
+        "fandom-v98-fandom-v92-027-qa-05",
+        "fandom-v98-fandom-v92-027-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-028",
+      "name": "Bone Bison",
+      "originalTaxonomy": "NONXENO_FAUNA_OR_SPECIES",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3ASpecies"
+      ],
+      "preciseOriginalWork": "Predator: Badlands (2025)",
+      "identityClassification": "NON_XENO_GENNA_QUADRUPED",
+      "supplementalSourceUrls": [
+        "https://jsmarantz.artstation.com/projects/NqOo21",
+        "https://filmmakermagazine.com/132542-interview-dan-trachtenberg-predator-badlands/",
+        "https://www.avpgalaxy.net/predator-movies/predator-badlands/bone-bison/"
+      ],
+      "sourceConfidence": "DIRECT_CREATOR_AND_DIRECTOR",
+      "visualAtomicParts": [
+        "four_leg_body",
+        "bone_plating",
+        "grazing_beak",
+        "head",
+        "hide_armor_prop"
+      ],
+      "identityEditionWarning": "Artist concept and director original interview corroborate origin, not finished film turnarounds",
+      "backedBySpecificResearch": true,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-028-qa-01",
+        "fandom-v98-fandom-v92-028-qa-02",
+        "fandom-v98-fandom-v92-028-qa-03",
+        "fandom-v98-fandom-v92-028-qa-04",
+        "fandom-v98-fandom-v92-028-qa-05",
+        "fandom-v98-fandom-v92-028-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-029",
+      "name": "Breeding Egg",
+      "originalTaxonomy": "BIOLOGY_MECHANIC",
+      "legacyV98SourceIds": [
+        "XENO_BIO_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_biology"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "SYSTEM_OR_BIOLOGY_NOT_CASTE",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "mechanism_diagram",
+        "input_trigger",
+        "state_transition",
+        "fx_if_supported"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-029-qa-01",
+        "fandom-v98-fandom-v92-029-qa-02",
+        "fandom-v98-fandom-v92-029-qa-03",
+        "fandom-v98-fandom-v92-029-qa-04",
+        "fandom-v98-fandom-v92-029-qa-05",
+        "fandom-v98-fandom-v92-029-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-030",
+      "name": "Briar Wolf",
+      "originalTaxonomy": "NONXENO_FAUNA_OR_SPECIES",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3ASpecies"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "NON_XENOMORPH_FAUNA_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "anatomy_unverified",
+        "locomotion_unverified",
+        "scale_to_host_unverified",
+        "environment_context"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-030-qa-01",
+        "fandom-v98-fandom-v92-030-qa-02",
+        "fandom-v98-fandom-v92-030-qa-03",
+        "fandom-v98-fandom-v92-030-qa-04",
+        "fandom-v98-fandom-v92-030-qa-05",
+        "fandom-v98-fandom-v92-030-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-031",
+      "name": "Bud (Genna)",
+      "originalTaxonomy": "NONXENO_FAUNA_OR_SPECIES",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3ASpecies"
+      ],
+      "preciseOriginalWork": "Predator: Badlands (2025) Genna",
+      "identityClassification": "YOUNG_KALISK_SAME_SPECIES",
+      "supplementalSourceUrls": [
+        "https://www.20thcenturystudios.com/movies/predator-badlands/",
+        "https://jsmarantz.artstation.com/projects/nJKl0O",
+        "https://www.avpcentral.com/bud-badlands-side-kick-creature-guide"
+      ],
+      "sourceConfidence": "DIRECT_CREATOR_AND_STUDIO",
+      "visualAtomicParts": [
+        "young_kalisk_body",
+        "shell",
+        "face",
+        "rolling_animation",
+        "adult_stage_separate"
+      ],
+      "identityEditionWarning": "Bud is an infant Kalisk; artist's adult design is concept, not retail film rig",
+      "backedBySpecificResearch": true,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-031-qa-01",
+        "fandom-v98-fandom-v92-031-qa-02",
+        "fandom-v98-fandom-v92-031-qa-03",
+        "fandom-v98-fandom-v92-031-qa-04",
+        "fandom-v98-fandom-v92-031-qa-05",
+        "fandom-v98-fandom-v92-031-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-032",
+      "name": "Bug-Men",
+      "originalTaxonomy": "CROSSOVER_UNIVERSE",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AHuman_hybrids"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "LICENSED_CROSSOVER_SCOPE_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "adaptation_character_or_entity",
+        "costume_or_host",
+        "attack_if_edition_proves",
+        "crossover_scene"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-032-qa-01",
+        "fandom-v98-fandom-v92-032-qa-02",
+        "fandom-v98-fandom-v92-032-qa-03",
+        "fandom-v98-fandom-v92-032-qa-04",
+        "fandom-v98-fandom-v92-032-qa-05",
+        "fandom-v98-fandom-v92-032-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-036",
+      "name": "Catherine Fortune's Supervillain/Xenomorph Hybrids",
+      "originalTaxonomy": "CROSSOVER_UNIVERSE",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AHuman_hybrids"
+      ],
+      "preciseOriginalWork": "Batman/Aliens II #3 (2003)",
+      "identityClassification": "DC_CROSSOVER_ONLY_MULTIPLE_HYBRIDS",
+      "supplementalSourceUrls": [
+        "https://dcuguide.com/Batman/Aliens_II_3",
+        "https://www.avpcentral.com/batman-aliens-2"
+      ],
+      "sourceConfidence": "SECONDARY_SUBJECT_LINKED",
+      "visualAtomicParts": [
+        "dent_hybrid",
+        "crane_hybrid",
+        "fries_hybrid",
+        "isley_hybrid",
+        "joker_hybrid",
+        "croc_hybrid"
+      ],
+      "identityEditionWarning": "Comic includes multiple named Arkham hybrids: separate individual designs, not new mainstream alien species",
+      "backedBySpecificResearch": true,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-036-qa-01",
+        "fandom-v98-fandom-v92-036-qa-02",
+        "fandom-v98-fandom-v92-036-qa-03",
+        "fandom-v98-fandom-v92-036-qa-04",
+        "fandom-v98-fandom-v92-036-qa-05",
+        "fandom-v98-fandom-v92-036-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-039",
+      "name": "Condor dragon",
+      "originalTaxonomy": "NONXENO_FAUNA_OR_SPECIES",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3ASpecies"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "NON_XENOMORPH_FAUNA_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "anatomy_unverified",
+        "locomotion_unverified",
+        "scale_to_host_unverified",
+        "environment_context"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-039-qa-01",
+        "fandom-v98-fandom-v92-039-qa-02",
+        "fandom-v98-fandom-v92-039-qa-03",
+        "fandom-v98-fandom-v92-039-qa-04",
+        "fandom-v98-fandom-v92-039-qa-05",
+        "fandom-v98-fandom-v92-039-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-040",
+      "name": "Corcoran Highland Goat",
+      "originalTaxonomy": "HOST_NOT_CASTE",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_hosts"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "HOST_OR_CHARACTER_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "host_face_or_head",
+        "host_body_or_costume",
+        "host_status",
+        "infection_event_separate"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-040-qa-01",
+        "fandom-v98-fandom-v92-040-qa-02",
+        "fandom-v98-fandom-v92-040-qa-03",
+        "fandom-v98-fandom-v92-040-qa-04",
+        "fandom-v98-fandom-v92-040-qa-05",
+        "fandom-v98-fandom-v92-040-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-042",
+      "name": "DarkAlien",
+      "originalTaxonomy": "NAMED_CREATURE_IDENTITY",
+      "legacyV98SourceIds": [
+        "INDIVIDUAL_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_individuals"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "INDIVIDUAL_NOT_AUTOMATIC_CASTE",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "media_specific_body",
+        "head_or_crest",
+        "tail_or_appendages",
+        "attack_or_story_pose",
+        "edition_palette"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-042-qa-01",
+        "fandom-v98-fandom-v92-042-qa-02",
+        "fandom-v98-fandom-v92-042-qa-03",
+        "fandom-v98-fandom-v92-042-qa-04",
+        "fandom-v98-fandom-v92-042-qa-05",
+        "fandom-v98-fandom-v92-042-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-044",
+      "name": "DNA Reflex",
+      "originalTaxonomy": "BIOLOGY_MECHANIC",
+      "legacyV98SourceIds": [
+        "XENO_BIO_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_biology"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "SYSTEM_OR_BIOLOGY_NOT_CASTE",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "mechanism_diagram",
+        "input_trigger",
+        "state_transition",
+        "fx_if_supported"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-044-qa-01",
+        "fandom-v98-fandom-v92-044-qa-02",
+        "fandom-v98-fandom-v92-044-qa-03",
+        "fandom-v98-fandom-v92-044-qa-04",
+        "fandom-v98-fandom-v92-044-qa-05",
+        "fandom-v98-fandom-v92-044-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-046",
+      "name": "Dorsal spines",
+      "originalTaxonomy": "BIOLOGY_MECHANIC",
+      "legacyV98SourceIds": [
+        "XENO_BIO_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_biology"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "SYSTEM_OR_BIOLOGY_NOT_CASTE",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "mechanism_diagram",
+        "input_trigger",
+        "state_transition",
+        "fx_if_supported"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-046-qa-01",
+        "fandom-v98-fandom-v92-046-qa-02",
+        "fandom-v98-fandom-v92-046-qa-03",
+        "fandom-v98-fandom-v92-046-qa-04",
+        "fandom-v98-fandom-v92-046-qa-05",
+        "fandom-v98-fandom-v92-046-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-048",
+      "name": "Drone (Mendel)",
+      "originalTaxonomy": "NAMED_CREATURE_IDENTITY",
+      "legacyV98SourceIds": [
+        "INDIVIDUAL_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_individuals"
+      ],
+      "preciseOriginalWork": "Alien: Blackout mobile (2019)",
+      "identityClassification": "GAME_SPECIFIC_DRONE_INDIVIDUAL",
+      "supplementalSourceUrls": [
+        "https://www.youtube.com/watch?v=QzWQwBEmkGw",
+        "https://www.igdb.com/games/alien-blackout/presskit",
+        "https://avp.fandom.com/wiki/Drone_%28Mendel%29"
+      ],
+      "sourceConfidence": "FIRST_PARTY_GAME_TRAILER_PLUS_COMMUNITY_ID",
+      "visualAtomicParts": [
+        "body",
+        "head",
+        "vent_crawl",
+        "tail",
+        "pounce"
+      ],
+      "identityEditionWarning": "Mendel drone != Sevastopol Drone; first-party trailer is not a full turnaround",
+      "backedBySpecificResearch": true,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-048-qa-01",
+        "fandom-v98-fandom-v92-048-qa-02",
+        "fandom-v98-fandom-v92-048-qa-03",
+        "fandom-v98-fandom-v92-048-qa-04",
+        "fandom-v98-fandom-v92-048-qa-05",
+        "fandom-v98-fandom-v92-048-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-049",
+      "name": "Drone (USSC Double Down)",
+      "originalTaxonomy": "NAMED_CREATURE_IDENTITY",
+      "legacyV98SourceIds": [
+        "INDIVIDUAL_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_individuals"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "INDIVIDUAL_NOT_AUTOMATIC_CASTE",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "media_specific_body",
+        "head_or_crest",
+        "tail_or_appendages",
+        "attack_or_story_pose",
+        "edition_palette"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-049-qa-01",
+        "fandom-v98-fandom-v92-049-qa-02",
+        "fandom-v98-fandom-v92-049-qa-03",
+        "fandom-v98-fandom-v92-049-qa-04",
+        "fandom-v98-fandom-v92-049-qa-05",
+        "fandom-v98-fandom-v92-049-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-059",
+      "name": "Fire Lizards",
+      "originalTaxonomy": "NONXENO_FAUNA_OR_SPECIES",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3ASpecies"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "NON_XENOMORPH_FAUNA_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "anatomy_unverified",
+        "locomotion_unverified",
+        "scale_to_host_unverified",
+        "environment_context"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-059-qa-01",
+        "fandom-v98-fandom-v92-059-qa-02",
+        "fandom-v98-fandom-v92-059-qa-03",
+        "fandom-v98-fandom-v92-059-qa-04",
+        "fandom-v98-fandom-v92-059-qa-05",
+        "fandom-v98-fandom-v92-059-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-060",
+      "name": "Fire spite",
+      "originalTaxonomy": "NONXENO_FAUNA_OR_SPECIES",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3ASpecies"
+      ],
+      "preciseOriginalWork": "Aliens: Bug Hunt short Spite by Tim Lebbon 2017",
+      "identityClassification": "TEXT_ONLY_NONXENO_FAUNA",
+      "supplementalSourceUrls": [
+        "https://avp.fandom.com/wiki/Alien_vs._Predator%3A_Armageddon"
+      ],
+      "sourceConfidence": "SECONDARY_SUBJECT_LINKED",
+      "visualAtomicParts": [
+        "undocumented_body",
+        "undocumented_legs",
+        "possible_fire_fx",
+        "attack_pose"
+      ],
+      "identityEditionWarning": "Text-based creature from prose: no official visual 1:1, original adaptation required",
+      "backedBySpecificResearch": true,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-060-qa-01",
+        "fandom-v98-fandom-v92-060-qa-02",
+        "fandom-v98-fandom-v92-060-qa-03",
+        "fandom-v98-fandom-v92-060-qa-04",
+        "fandom-v98-fandom-v92-060-qa-05",
+        "fandom-v98-fandom-v92-060-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-065",
+      "name": "Freed Queen",
+      "originalTaxonomy": "NAMED_CREATURE_IDENTITY",
+      "legacyV98SourceIds": [
+        "INDIVIDUAL_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_individuals"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "INDIVIDUAL_NOT_AUTOMATIC_CASTE",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "media_specific_body",
+        "head_or_crest",
+        "tail_or_appendages",
+        "attack_or_story_pose",
+        "edition_palette"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-065-qa-01",
+        "fandom-v98-fandom-v92-065-qa-02",
+        "fandom-v98-fandom-v92-065-qa-03",
+        "fandom-v98-fandom-v92-065-qa-04",
+        "fandom-v98-fandom-v92-065-qa-05",
+        "fandom-v98-fandom-v92-065-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-066",
+      "name": "Goreburster (Kidnapped)",
+      "originalTaxonomy": "NAMED_CREATURE_IDENTITY",
+      "legacyV98SourceIds": [
+        "INDIVIDUAL_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_individuals"
+      ],
+      "preciseOriginalWork": "Aliens: Kidnapped comics (1997–98) / Alien RPG CMOM (2021)",
+      "identityClassification": "COMIC_NAMED_LATER_RPG_ABERRANT_BURSTER",
+      "supplementalSourceUrls": [
+        "https://www.comics.org/issue/337171/?display=list",
+        "https://www.avpcentral.com/goreburster",
+        "https://avp.fandom.com/wiki/Goreburster_%28Kidnapped%29"
+      ],
+      "sourceConfidence": "SECONDARY_SUBJECT_LINKED",
+      "visualAtomicParts": [
+        "large_chestburster",
+        "pink_toxic_residue",
+        "carcass",
+        "egg_edition_diff"
+      ],
+      "identityEditionWarning": "Comic creature unnamed originally; XX121AB Goreburster name/strain from 2021 tabletop, not original 1997 comics",
+      "backedBySpecificResearch": true,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-066-qa-01",
+        "fandom-v98-fandom-v92-066-qa-02",
+        "fandom-v98-fandom-v92-066-qa-03",
+        "fandom-v98-fandom-v92-066-qa-04",
+        "fandom-v98-fandom-v92-066-qa-05",
+        "fandom-v98-fandom-v92-066-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-068",
+      "name": "Gropius Lysenko",
+      "originalTaxonomy": "HOST_NOT_CASTE",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_hosts"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "HOST_OR_CHARACTER_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "host_face_or_head",
+        "host_body_or_costume",
+        "host_status",
+        "infection_event_separate"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-068-qa-01",
+        "fandom-v98-fandom-v92-068-qa-02",
+        "fandom-v98-fandom-v92-068-qa-03",
+        "fandom-v98-fandom-v92-068-qa-04",
+        "fandom-v98-fandom-v92-068-qa-05",
+        "fandom-v98-fandom-v92-068-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-069",
+      "name": "Gunnison Queen",
+      "originalTaxonomy": "NAMED_CREATURE_IDENTITY",
+      "legacyV98SourceIds": [
+        "INDIVIDUAL_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_individuals"
+      ],
+      "preciseOriginalWork": "Aliens vs Predator: Requiem PSP (2007)",
+      "identityClassification": "PSP_QUEEN_CANDIDATE_UNCONFIRMED_FRAMES",
+      "supplementalSourceUrls": [
+        "https://avp.fandom.com/wiki/Gunnison_Queen",
+        "https://gamefaqs.gamespot.com/psp/942783-aliens-vs-predator-requiem/data"
+      ],
+      "sourceConfidence": "SECONDARY_SUBJECT_LINKED",
+      "visualAtomicParts": [
+        "head_crown",
+        "body",
+        "attack_fx",
+        "boss_stage"
+      ],
+      "identityEditionWarning": "Fandom reports PSP game Queen; game listing proves edition but does not independently confirm Queen artwork",
+      "backedBySpecificResearch": true,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-069-qa-01",
+        "fandom-v98-fandom-v92-069-qa-02",
+        "fandom-v98-fandom-v92-069-qa-03",
+        "fandom-v98-fandom-v92-069-qa-04",
+        "fandom-v98-fandom-v92-069-qa-05",
+        "fandom-v98-fandom-v92-069-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-071",
+      "name": "Hannah (USCSS November)",
+      "originalTaxonomy": "HOST_NOT_CASTE",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_hosts"
+      ],
+      "preciseOriginalWork": "Alien: Harvest 2019 short film",
+      "identityClassification": "HUMAN_HOST_NOT_XENO",
+      "supplementalSourceUrls": [
+        "https://avp.fandom.com/wiki/Hannah_%28USCSS_November%29",
+        "https://en.wikipedia.org/wiki/Alien_Harvest"
+      ],
+      "sourceConfidence": "SECONDARY_SUBJECT_LINKED",
+      "visualAtomicParts": [
+        "human_head",
+        "human_body",
+        "uniform",
+        "host_threat_separate"
+      ],
+      "identityEditionWarning": "Crew member not an alien creature; whether pregnancy results in emerging burster unshown",
+      "backedBySpecificResearch": true,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-071-qa-01",
+        "fandom-v98-fandom-v92-071-qa-02",
+        "fandom-v98-fandom-v92-071-qa-03",
+        "fandom-v98-fandom-v92-071-qa-04",
+        "fandom-v98-fandom-v92-071-qa-05",
+        "fandom-v98-fandom-v92-071-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-073",
+      "name": "Hive memory",
+      "originalTaxonomy": "BIOLOGY_MECHANIC",
+      "legacyV98SourceIds": [
+        "XENO_BIO_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_biology"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "SYSTEM_OR_BIOLOGY_NOT_CASTE",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "mechanism_diagram",
+        "input_trigger",
+        "state_transition",
+        "fx_if_supported"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-073-qa-01",
+        "fandom-v98-fandom-v92-073-qa-02",
+        "fandom-v98-fandom-v92-073-qa-03",
+        "fandom-v98-fandom-v92-073-qa-04",
+        "fandom-v98-fandom-v92-073-qa-05",
+        "fandom-v98-fandom-v92-073-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-074",
+      "name": "Hybrid (Anchorpoint)",
+      "originalTaxonomy": "NAMED_CREATURE_IDENTITY",
+      "legacyV98SourceIds": [
+        "INDIVIDUAL_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_individuals"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "INDIVIDUAL_NOT_AUTOMATIC_CASTE",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "media_specific_body",
+        "head_or_crest",
+        "tail_or_appendages",
+        "attack_or_story_pose",
+        "edition_palette"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-074-qa-01",
+        "fandom-v98-fandom-v92-074-qa-02",
+        "fandom-v98-fandom-v92-074-qa-03",
+        "fandom-v98-fandom-v92-074-qa-04",
+        "fandom-v98-fandom-v92-074-qa-05",
+        "fandom-v98-fandom-v92-074-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-075",
+      "name": "Indigenous Worm",
+      "originalTaxonomy": "NONXENO_FAUNA_OR_SPECIES",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3ASpecies"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "NON_XENOMORPH_FAUNA_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "anatomy_unverified",
+        "locomotion_unverified",
+        "scale_to_host_unverified",
+        "environment_context"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-075-qa-01",
+        "fandom-v98-fandom-v92-075-qa-02",
+        "fandom-v98-fandom-v92-075-qa-03",
+        "fandom-v98-fandom-v92-075-qa-04",
+        "fandom-v98-fandom-v92-075-qa-05",
+        "fandom-v98-fandom-v92-075-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-081",
+      "name": "Joplin Konig",
+      "originalTaxonomy": "HOST_NOT_CASTE",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_hosts"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "HOST_OR_CHARACTER_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "host_face_or_head",
+        "host_body_or_costume",
+        "host_status",
+        "infection_event_separate"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-081-qa-01",
+        "fandom-v98-fandom-v92-081-qa-02",
+        "fandom-v98-fandom-v92-081-qa-03",
+        "fandom-v98-fandom-v92-081-qa-04",
+        "fandom-v98-fandom-v92-081-qa-05",
+        "fandom-v98-fandom-v92-081-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-083",
+      "name": "Kalisk",
+      "originalTaxonomy": "NONXENO_FAUNA_OR_SPECIES",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3ASpecies"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "NON_XENOMORPH_FAUNA_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "anatomy_unverified",
+        "locomotion_unverified",
+        "scale_to_host_unverified",
+        "environment_context"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-083-qa-01",
+        "fandom-v98-fandom-v92-083-qa-02",
+        "fandom-v98-fandom-v92-083-qa-03",
+        "fandom-v98-fandom-v92-083-qa-04",
+        "fandom-v98-fandom-v92-083-qa-05",
+        "fandom-v98-fandom-v92-083-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-084",
+      "name": "Karna",
+      "originalTaxonomy": "NONXENO_FAUNA_OR_SPECIES",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3ASpecies"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "NON_XENOMORPH_FAUNA_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "anatomy_unverified",
+        "locomotion_unverified",
+        "scale_to_host_unverified",
+        "environment_context"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-084-qa-01",
+        "fandom-v98-fandom-v92-084-qa-02",
+        "fandom-v98-fandom-v92-084-qa-03",
+        "fandom-v98-fandom-v92-084-qa-04",
+        "fandom-v98-fandom-v92-084-qa-05",
+        "fandom-v98-fandom-v92-084-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-085",
+      "name": "Kay Harrison",
+      "originalTaxonomy": "HOST_NOT_CASTE",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_hosts"
+      ],
+      "preciseOriginalWork": "Alien: Romulus film 2024",
+      "identityClassification": "HUMAN_CHARACTER_AND_HYBRID_HOST",
+      "supplementalSourceUrls": [
+        "https://www.avpcentral.com/kay-harrison",
+        "https://www.20thcenturystudios.com/movies/alien-romulus"
+      ],
+      "sourceConfidence": "SECONDARY_SUBJECT_LINKED",
+      "visualAtomicParts": [
+        "human_face",
+        "costume",
+        "injury_state",
+        "offspring_event_separate"
+      ],
+      "identityEditionWarning": "Human Kay isn't the Offspring creature; host and organism must be separate",
+      "backedBySpecificResearch": true,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-085-qa-01",
+        "fandom-v98-fandom-v92-085-qa-02",
+        "fandom-v98-fandom-v92-085-qa-03",
+        "fandom-v98-fandom-v92-085-qa-04",
+        "fandom-v98-fandom-v92-085-qa-05",
+        "fandom-v98-fandom-v92-085-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-086",
+      "name": "Killer Croc Xenomorph Hybrid",
+      "originalTaxonomy": "CROSSOVER_UNIVERSE",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AHuman_hybrids"
+      ],
+      "preciseOriginalWork": "Batman/Aliens II #3 (2003)",
+      "identityClassification": "DC_CROSSOVER_ONLY_HYBRID",
+      "supplementalSourceUrls": [
+        "https://dcuguide.com/Batman/Aliens_II_3",
+        "https://avp.fandom.com/wiki/Killer_Croc_Xenomorph_Hybrid"
+      ],
+      "sourceConfidence": "SECONDARY_SUBJECT_LINKED",
+      "visualAtomicParts": [
+        "croc_head",
+        "hybrid_body",
+        "claws",
+        "tail"
+      ],
+      "identityEditionWarning": "Croc is unique hybrid in a licensed but noncore DC comic, not film Xenomorph biology",
+      "backedBySpecificResearch": true,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-086-qa-01",
+        "fandom-v98-fandom-v92-086-qa-02",
+        "fandom-v98-fandom-v92-086-qa-03",
+        "fandom-v98-fandom-v92-086-qa-04",
+        "fandom-v98-fandom-v92-086-qa-05",
+        "fandom-v98-fandom-v92-086-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-089",
+      "name": "King (Deadliest of the Species)",
+      "originalTaxonomy": "CROSSOVER_UNIVERSE",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_individuals",
+        "https://avp.fandom.com/wiki/Category%3AHuman_hybrids"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "LICENSED_CROSSOVER_SCOPE_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "adaptation_character_or_entity",
+        "costume_or_host",
+        "attack_if_edition_proves",
+        "crossover_scene"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-089-qa-01",
+        "fandom-v98-fandom-v92-089-qa-02",
+        "fandom-v98-fandom-v92-089-qa-03",
+        "fandom-v98-fandom-v92-089-qa-04",
+        "fandom-v98-fandom-v92-089-qa-05",
+        "fandom-v98-fandom-v92-089-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-090",
+      "name": "Kopat",
+      "originalTaxonomy": "NONXENO_FAUNA_OR_SPECIES",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3ASpecies"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "NON_XENOMORPH_FAUNA_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "anatomy_unverified",
+        "locomotion_unverified",
+        "scale_to_host_unverified",
+        "environment_context"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-090-qa-01",
+        "fandom-v98-fandom-v92-090-qa-02",
+        "fandom-v98-fandom-v92-090-qa-03",
+        "fandom-v98-fandom-v92-090-qa-04",
+        "fandom-v98-fandom-v92-090-qa-05",
+        "fandom-v98-fandom-v92-090-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-091",
+      "name": "Kurn",
+      "originalTaxonomy": "NONXENO_FAUNA_OR_SPECIES",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3ASpecies"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "NON_XENOMORPH_FAUNA_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "anatomy_unverified",
+        "locomotion_unverified",
+        "scale_to_host_unverified",
+        "environment_context"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-091-qa-01",
+        "fandom-v98-fandom-v92-091-qa-02",
+        "fandom-v98-fandom-v92-091-qa-03",
+        "fandom-v98-fandom-v92-091-qa-04",
+        "fandom-v98-fandom-v92-091-qa-05",
+        "fandom-v98-fandom-v92-091-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-093",
+      "name": "Leggy-snake",
+      "originalTaxonomy": "NONXENO_FAUNA_OR_SPECIES",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3ASpecies"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "NON_XENOMORPH_FAUNA_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "anatomy_unverified",
+        "locomotion_unverified",
+        "scale_to_host_unverified",
+        "environment_context"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-093-qa-01",
+        "fandom-v98-fandom-v92-093-qa-02",
+        "fandom-v98-fandom-v92-093-qa-03",
+        "fandom-v98-fandom-v92-093-qa-04",
+        "fandom-v98-fandom-v92-093-qa-05",
+        "fandom-v98-fandom-v92-093-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-094",
+      "name": "Lion-worm Alien",
+      "originalTaxonomy": "NAMED_CREATURE_IDENTITY",
+      "legacyV98SourceIds": [
+        "INDIVIDUAL_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_individuals"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "INDIVIDUAL_NOT_AUTOMATIC_CASTE",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "media_specific_body",
+        "head_or_crest",
+        "tail_or_appendages",
+        "attack_or_story_pose",
+        "edition_palette"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-094-qa-01",
+        "fandom-v98-fandom-v92-094-qa-02",
+        "fandom-v98-fandom-v92-094-qa-03",
+        "fandom-v98-fandom-v92-094-qa-04",
+        "fandom-v98-fandom-v92-094-qa-05",
+        "fandom-v98-fandom-v92-094-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-108",
+      "name": "Megabox",
+      "originalTaxonomy": "TOY_SCULPT_NOT_CINEMA",
+      "legacyV98SourceIds": [
+        "TOY_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AAlien_toys_and_collectibles"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "MANUFACTURED_PRODUCT_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "exact_sku",
+        "mold_variant",
+        "paint_variant",
+        "accessories",
+        "packaging"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-108-qa-01",
+        "fandom-v98-fandom-v92-108-qa-02",
+        "fandom-v98-fandom-v92-108-qa-03",
+        "fandom-v98-fandom-v92-108-qa-04",
+        "fandom-v98-fandom-v92-108-qa-05",
+        "fandom-v98-fandom-v92-108-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-109",
+      "name": "Mesoskeleton",
+      "originalTaxonomy": "BIOLOGY_MECHANIC",
+      "legacyV98SourceIds": [
+        "XENO_BIO_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_biology"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "SYSTEM_OR_BIOLOGY_NOT_CASTE",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "mechanism_diagram",
+        "input_trigger",
+        "state_transition",
+        "fx_if_supported"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-109-qa-01",
+        "fandom-v98-fandom-v92-109-qa-02",
+        "fandom-v98-fandom-v92-109-qa-03",
+        "fandom-v98-fandom-v92-109-qa-04",
+        "fandom-v98-fandom-v92-109-qa-05",
+        "fandom-v98-fandom-v92-109-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-112",
+      "name": "Mozart",
+      "originalTaxonomy": "NAMED_CREATURE_IDENTITY",
+      "legacyV98SourceIds": [
+        "INDIVIDUAL_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_individuals"
+      ],
+      "preciseOriginalWork": "Aliens: Music of the Spears novel/comic",
+      "identityClassification": "MUSIC_EXPERIMENT_NAMED_DRONE",
+      "supplementalSourceUrls": [
+        "https://www.avpcentral.com/aliens-music-of-the-spears-novel",
+        "https://www.avpcentral.com/xenomorphs-from-the-novels"
+      ],
+      "sourceConfidence": "SECONDARY_SUBJECT_LINKED",
+      "visualAtomicParts": [
+        "drone_body",
+        "jaw",
+        "stage_restraints",
+        "recording_prop"
+      ],
+      "identityEditionWarning": "Captive musical experiment subject not tracker Ol' Blue; prose is not official pixel design",
+      "backedBySpecificResearch": true,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-112-qa-01",
+        "fandom-v98-fandom-v92-112-qa-02",
+        "fandom-v98-fandom-v92-112-qa-03",
+        "fandom-v98-fandom-v92-112-qa-04",
+        "fandom-v98-fandom-v92-112-qa-05",
+        "fandom-v98-fandom-v92-112-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-114",
+      "name": "Multiburster (species)",
+      "originalTaxonomy": "NONXENO_FAUNA_OR_SPECIES",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3ASpecies"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "NON_XENOMORPH_FAUNA_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "anatomy_unverified",
+        "locomotion_unverified",
+        "scale_to_host_unverified",
+        "environment_context"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-114-qa-01",
+        "fandom-v98-fandom-v92-114-qa-02",
+        "fandom-v98-fandom-v92-114-qa-03",
+        "fandom-v98-fandom-v92-114-qa-04",
+        "fandom-v98-fandom-v92-114-qa-05",
+        "fandom-v98-fandom-v92-114-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-119",
+      "name": "Ol' Blue",
+      "originalTaxonomy": "NAMED_CREATURE_IDENTITY",
+      "legacyV98SourceIds": [
+        "INDIVIDUAL_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_individuals"
+      ],
+      "preciseOriginalWork": "Aliens: Music of the Spears comics and novel",
+      "identityClassification": "MEDTECH_TRACKER_NAMED_DRONE",
+      "supplementalSourceUrls": [
+        "https://www.avpcentral.com/taming-a-xenomorph-can-xenomorphs-become-friendly",
+        "https://www.avpcentral.com/aliens-music-of-the-spears-novel"
+      ],
+      "sourceConfidence": "SECONDARY_SUBJECT_LINKED",
+      "visualAtomicParts": [
+        "drone_body",
+        "harness",
+        "muzzle",
+        "scent_tracking"
+      ],
+      "identityEditionWarning": "Ol' Blue distinct from Mozart in same story; comic/novel visuals separate",
+      "backedBySpecificResearch": true,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-119-qa-01",
+        "fandom-v98-fandom-v92-119-qa-02",
+        "fandom-v98-fandom-v92-119-qa-03",
+        "fandom-v98-fandom-v92-119-qa-04",
+        "fandom-v98-fandom-v92-119-qa-05",
+        "fandom-v98-fandom-v92-119-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-121",
+      "name": "Ox-440 HAMPV Troop Transport",
+      "originalTaxonomy": "RPG_VEHICLE",
+      "legacyV98SourceIds": [
+        "RPG_VEHICLE_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AAlien_RPG_vehicles"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "LICENSED_RPG_EQUIPMENT_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "hull",
+        "directional_view",
+        "movement_or_flight_unit",
+        "hardpoint_or_turret",
+        "impact_or_deployment_fx"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-121-qa-01",
+        "fandom-v98-fandom-v92-121-qa-02",
+        "fandom-v98-fandom-v92-121-qa-03",
+        "fandom-v98-fandom-v92-121-qa-04",
+        "fandom-v98-fandom-v92-121-qa-05",
+        "fandom-v98-fandom-v92-121-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-123",
+      "name": "Plagiarus praepotens",
+      "originalTaxonomy": "BIOLOGY_MECHANIC",
+      "legacyV98SourceIds": [
+        "XENO_BIO_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_biology"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "SYSTEM_OR_BIOLOGY_NOT_CASTE",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "mechanism_diagram",
+        "input_trigger",
+        "state_transition",
+        "fx_if_supported"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-123-qa-01",
+        "fandom-v98-fandom-v92-123-qa-02",
+        "fandom-v98-fandom-v92-123-qa-03",
+        "fandom-v98-fandom-v92-123-qa-04",
+        "fandom-v98-fandom-v92-123-qa-05",
+        "fandom-v98-fandom-v92-123-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-135",
+      "name": "Queen (Civilized Beasts)",
+      "originalTaxonomy": "NAMED_CREATURE_IDENTITY",
+      "legacyV98SourceIds": [
+        "INDIVIDUAL_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_individuals"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "INDIVIDUAL_NOT_AUTOMATIC_CASTE",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "media_specific_body",
+        "head_or_crest",
+        "tail_or_appendages",
+        "attack_or_story_pose",
+        "edition_palette"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-135-qa-01",
+        "fandom-v98-fandom-v92-135-qa-02",
+        "fandom-v98-fandom-v92-135-qa-03",
+        "fandom-v98-fandom-v92-135-qa-04",
+        "fandom-v98-fandom-v92-135-qa-05",
+        "fandom-v98-fandom-v92-135-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-136",
+      "name": "Queen (Deadliest of the Species)",
+      "originalTaxonomy": "NAMED_CREATURE_IDENTITY",
+      "legacyV98SourceIds": [
+        "INDIVIDUAL_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_individuals"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "INDIVIDUAL_NOT_AUTOMATIC_CASTE",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "media_specific_body",
+        "head_or_crest",
+        "tail_or_appendages",
+        "attack_or_story_pose",
+        "edition_palette"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-136-qa-01",
+        "fandom-v98-fandom-v92-136-qa-02",
+        "fandom-v98-fandom-v92-136-qa-03",
+        "fandom-v98-fandom-v92-136-qa-04",
+        "fandom-v98-fandom-v92-136-qa-05",
+        "fandom-v98-fandom-v92-136-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-137",
+      "name": "Queen (Earth, 1950s)",
+      "originalTaxonomy": "NAMED_CREATURE_IDENTITY",
+      "legacyV98SourceIds": [
+        "INDIVIDUAL_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_individuals"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "INDIVIDUAL_NOT_AUTOMATIC_CASTE",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "media_specific_body",
+        "head_or_crest",
+        "tail_or_appendages",
+        "attack_or_story_pose",
+        "edition_palette"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-137-qa-01",
+        "fandom-v98-fandom-v92-137-qa-02",
+        "fandom-v98-fandom-v92-137-qa-03",
+        "fandom-v98-fandom-v92-137-qa-04",
+        "fandom-v98-fandom-v92-137-qa-05",
+        "fandom-v98-fandom-v92-137-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-138",
+      "name": "Queen (Hell-Bent)",
+      "originalTaxonomy": "NAMED_CREATURE_IDENTITY",
+      "legacyV98SourceIds": [
+        "INDIVIDUAL_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_individuals"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "INDIVIDUAL_NOT_AUTOMATIC_CASTE",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "media_specific_body",
+        "head_or_crest",
+        "tail_or_appendages",
+        "attack_or_story_pose",
+        "edition_palette"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-138-qa-01",
+        "fandom-v98-fandom-v92-138-qa-02",
+        "fandom-v98-fandom-v92-138-qa-03",
+        "fandom-v98-fandom-v92-138-qa-04",
+        "fandom-v98-fandom-v92-138-qa-05",
+        "fandom-v98-fandom-v92-138-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-139",
+      "name": "Queen (Katanga)",
+      "originalTaxonomy": "NAMED_CREATURE_IDENTITY",
+      "legacyV98SourceIds": [
+        "INDIVIDUAL_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_individuals"
+      ],
+      "preciseOriginalWork": "Aliens: Fireteam Elite Katanga 2021",
+      "identityClassification": "GAME_QUEEN_INDIVIDUAL",
+      "supplementalSourceUrls": [
+        "https://www.avpcentral.com/aliens-fireteam-elite-timeline"
+      ],
+      "sourceConfidence": "SECONDARY_SUBJECT_LINKED",
+      "visualAtomicParts": [
+        "queen_body",
+        "head",
+        "tail",
+        "refinery_backdrop"
+      ],
+      "identityEditionWarning": "One game mission queen, not separate universal caste; need in-game frame",
+      "backedBySpecificResearch": true,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-139-qa-01",
+        "fandom-v98-fandom-v92-139-qa-02",
+        "fandom-v98-fandom-v92-139-qa-03",
+        "fandom-v98-fandom-v92-139-qa-04",
+        "fandom-v98-fandom-v92-139-qa-05",
+        "fandom-v98-fandom-v92-139-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-140",
+      "name": "Queen (LV-412)",
+      "originalTaxonomy": "NAMED_CREATURE_IDENTITY",
+      "legacyV98SourceIds": [
+        "INDIVIDUAL_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_individuals"
+      ],
+      "preciseOriginalWork": "AVP: Evolution mobile (2013)",
+      "identityClassification": "NAMED_QUEEN_GAME_INDIVIDUAL",
+      "supplementalSourceUrls": [
+        "https://avp.fandom.com/wiki/Queen_%28LV-412%29"
+      ],
+      "sourceConfidence": "SECONDARY_SUBJECT_LINKED",
+      "visualAtomicParts": [
+        "body",
+        "ovipositor",
+        "shackles",
+        "combat_fx"
+      ],
+      "identityEditionWarning": "Game boss individual, not a new Queen caste; original video/source frame pending",
+      "backedBySpecificResearch": true,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-140-qa-01",
+        "fandom-v98-fandom-v92-140-qa-02",
+        "fandom-v98-fandom-v92-140-qa-03",
+        "fandom-v98-fandom-v92-140-qa-04",
+        "fandom-v98-fandom-v92-140-qa-05",
+        "fandom-v98-fandom-v92-140-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-141",
+      "name": "Queen (Mega-City One)",
+      "originalTaxonomy": "CROSSOVER_UNIVERSE",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_individuals",
+        "https://avp.fandom.com/wiki/Category%3AHuman_hybrids"
+      ],
+      "preciseOriginalWork": "Judge Dredd vs Aliens: Incubus 2002–03",
+      "identityClassification": "DREDD_CROSSOVER_QUEEN",
+      "supplementalSourceUrls": [
+        "https://www.avpcentral.com/judge-dredd-vs-aliens-incubus",
+        "https://www.gameedu.eu/explore/mega-city-one/character/alien-queen-mega-city-one/"
+      ],
+      "sourceConfidence": "SECONDARY_SUBJECT_LINKED",
+      "visualAtomicParts": [
+        "queen_body",
+        "crown",
+        "city_hive",
+        "ovipositor"
+      ],
+      "identityEditionWarning": "2000AD serial and Dark Horse reprint are one crossover not Alien movie canon",
+      "backedBySpecificResearch": true,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-141-qa-01",
+        "fandom-v98-fandom-v92-141-qa-02",
+        "fandom-v98-fandom-v92-141-qa-03",
+        "fandom-v98-fandom-v92-141-qa-04",
+        "fandom-v98-fandom-v92-141-qa-05",
+        "fandom-v98-fandom-v92-141-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-143",
+      "name": "Queen (Ryushi)",
+      "originalTaxonomy": "NAMED_CREATURE_IDENTITY",
+      "legacyV98SourceIds": [
+        "INDIVIDUAL_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_individuals"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "INDIVIDUAL_NOT_AUTOMATIC_CASTE",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "media_specific_body",
+        "head_or_crest",
+        "tail_or_appendages",
+        "attack_or_story_pose",
+        "edition_palette"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-143-qa-01",
+        "fandom-v98-fandom-v92-143-qa-02",
+        "fandom-v98-fandom-v92-143-qa-03",
+        "fandom-v98-fandom-v92-143-qa-04",
+        "fandom-v98-fandom-v92-143-qa-05",
+        "fandom-v98-fandom-v92-143-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-147",
+      "name": "Rattlewing",
+      "originalTaxonomy": "NONXENO_FAUNA_OR_SPECIES",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3ASpecies"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "NON_XENOMORPH_FAUNA_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "anatomy_unverified",
+        "locomotion_unverified",
+        "scale_to_host_unverified",
+        "environment_context"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-147-qa-01",
+        "fandom-v98-fandom-v92-147-qa-02",
+        "fandom-v98-fandom-v92-147-qa-03",
+        "fandom-v98-fandom-v92-147-qa-04",
+        "fandom-v98-fandom-v92-147-qa-05",
+        "fandom-v98-fandom-v92-147-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-151",
+      "name": "Razor Grass",
+      "originalTaxonomy": "NONXENO_FAUNA_OR_SPECIES",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3ASpecies"
+      ],
+      "preciseOriginalWork": "Predator: Badlands (2025)",
+      "identityClassification": "GENNA_HAZARDOUS_PLANT",
+      "supplementalSourceUrls": [
+        "https://filmmakermagazine.com/132542-interview-dan-trachtenberg-predator-badlands/",
+        "https://predatormovie.fandom.com/wiki/Razor_grass"
+      ],
+      "sourceConfidence": "DIRECT_DIRECTOR_DESIGN_CONTEXT",
+      "visualAtomicParts": [
+        "grass_stalks",
+        "sharp_colliders",
+        "harvested_blade",
+        "whip_crafted_separate"
+      ],
+      "identityEditionWarning": "Environmental hazard and improvised weapon parts, not a monster with mobile AI",
+      "backedBySpecificResearch": true,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-151-qa-01",
+        "fandom-v98-fandom-v92-151-qa-02",
+        "fandom-v98-fandom-v92-151-qa-03",
+        "fandom-v98-fandom-v92-151-qa-04",
+        "fandom-v98-fandom-v92-151-qa-05",
+        "fandom-v98-fandom-v92-151-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-152",
+      "name": "Reaper (species)",
+      "originalTaxonomy": "NONXENO_FAUNA_OR_SPECIES",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3ASpecies"
+      ],
+      "preciseOriginalWork": "Aliens: Reapers comic (1991)",
+      "identityClassification": "NON_XENO_HUMANOID_REAPERS",
+      "supplementalSourceUrls": [
+        "https://xenomorphtimeline.com/media/Aliens-Reapers",
+        "https://www.avpcentral.com/reapers-race"
+      ],
+      "sourceConfidence": "SECONDARY_SUBJECT_LINKED",
+      "visualAtomicParts": [
+        "green_humanoid",
+        "face",
+        "claws",
+        "egg_pickup"
+      ],
+      "identityEditionWarning": "NOT 2017 Aliens Bug Hunt Reaper locust swarm nor 2021 game unit of same name",
+      "backedBySpecificResearch": true,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-152-qa-01",
+        "fandom-v98-fandom-v92-152-qa-02",
+        "fandom-v98-fandom-v92-152-qa-03",
+        "fandom-v98-fandom-v92-152-qa-04",
+        "fandom-v98-fandom-v92-152-qa-05",
+        "fandom-v98-fandom-v92-152-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-157",
+      "name": "Rhynth",
+      "originalTaxonomy": "NONXENO_FAUNA_OR_SPECIES",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3ASpecies"
+      ],
+      "preciseOriginalWork": "Aliens vs Predator Ryushi comic 1990",
+      "identityClassification": "RYUSHI_LIVESTOCK_XENO_HOST",
+      "supplementalSourceUrls": [
+        "https://atomicavenue.com/atomic/series/5540/1/Dark-Horse-Classics-Aliens-Versus-Predator",
+        "https://avp.fandom.com/wiki/Aliens_vs._Predator_%28comic_series%29"
+      ],
+      "sourceConfidence": "SECONDARY_SUBJECT_LINKED",
+      "visualAtomicParts": [
+        "rhynth_body",
+        "horned_head",
+        "legs",
+        "breeding_or_infection_event"
+      ],
+      "identityEditionWarning": "Ryushi ranch livestock; don't count Rhynth host and its Xenomorph as same enemy",
+      "backedBySpecificResearch": true,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-157-qa-01",
+        "fandom-v98-fandom-v92-157-qa-02",
+        "fandom-v98-fandom-v92-157-qa-03",
+        "fandom-v98-fandom-v92-157-qa-04",
+        "fandom-v98-fandom-v92-157-qa-05",
+        "fandom-v98-fandom-v92-157-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-158",
+      "name": "Riftwing",
+      "originalTaxonomy": "NONXENO_FAUNA_OR_SPECIES",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3ASpecies"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "NON_XENOMORPH_FAUNA_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "anatomy_unverified",
+        "locomotion_unverified",
+        "scale_to_host_unverified",
+        "environment_context"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-158-qa-01",
+        "fandom-v98-fandom-v92-158-qa-02",
+        "fandom-v98-fandom-v92-158-qa-03",
+        "fandom-v98-fandom-v92-158-qa-04",
+        "fandom-v98-fandom-v92-158-qa-05",
+        "fandom-v98-fandom-v92-158-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-159",
+      "name": "Rock Biter",
+      "originalTaxonomy": "NONXENO_FAUNA_OR_SPECIES",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3ASpecies"
+      ],
+      "preciseOriginalWork": "Predator: Badlands (2025)",
+      "identityClassification": "BACKGROUND_GIANT_WORM",
+      "supplementalSourceUrls": [
+        "https://www.avpcentral.com/badlands-giant-worm-rock-biter",
+        "https://avp.fandom.com/wiki/Rock_Biter"
+      ],
+      "sourceConfidence": "SECONDARY_SUBJECT_LINKED",
+      "visualAtomicParts": [
+        "cliff_silhouette",
+        "worm_body",
+        "rock_anchor",
+        "scale"
+      ],
+      "identityEditionWarning": "Distant title-card creature, unknown complete film rig and attack mechanics",
+      "backedBySpecificResearch": true,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-159-qa-01",
+        "fandom-v98-fandom-v92-159-qa-02",
+        "fandom-v98-fandom-v92-159-qa-03",
+        "fandom-v98-fandom-v92-159-qa-04",
+        "fandom-v98-fandom-v92-159-qa-05",
+        "fandom-v98-fandom-v92-159-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-161",
+      "name": "Russ (Rim colonist)",
+      "originalTaxonomy": "HOST_NOT_CASTE",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_hosts"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "HOST_OR_CHARACTER_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "host_face_or_head",
+        "host_body_or_costume",
+        "host_status",
+        "infection_event_separate"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-161-qa-01",
+        "fandom-v98-fandom-v92-161-qa-02",
+        "fandom-v98-fandom-v92-161-qa-03",
+        "fandom-v98-fandom-v92-161-qa-04",
+        "fandom-v98-fandom-v92-161-qa-05",
+        "fandom-v98-fandom-v92-161-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-163",
+      "name": "Sacrificial maiden",
+      "originalTaxonomy": "HOST_NOT_CASTE",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_hosts"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "HOST_OR_CHARACTER_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "host_face_or_head",
+        "host_body_or_costume",
+        "host_status",
+        "infection_event_separate"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-163-qa-01",
+        "fandom-v98-fandom-v92-163-qa-02",
+        "fandom-v98-fandom-v92-163-qa-03",
+        "fandom-v98-fandom-v92-163-qa-04",
+        "fandom-v98-fandom-v92-163-qa-05",
+        "fandom-v98-fandom-v92-163-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-164",
+      "name": "Salmacis",
+      "originalTaxonomy": "RPG_VEHICLE",
+      "legacyV98SourceIds": [
+        "RPG_VEHICLE_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AAlien_RPG_vehicles"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "LICENSED_RPG_EQUIPMENT_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "hull",
+        "directional_view",
+        "movement_or_flight_unit",
+        "hardpoint_or_turret",
+        "impact_or_deployment_fx"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-164-qa-01",
+        "fandom-v98-fandom-v92-164-qa-02",
+        "fandom-v98-fandom-v92-164-qa-03",
+        "fandom-v98-fandom-v92-164-qa-04",
+        "fandom-v98-fandom-v92-164-qa-05",
+        "fandom-v98-fandom-v92-164-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-167",
+      "name": "Second Acheron Queen",
+      "originalTaxonomy": "NAMED_CREATURE_IDENTITY",
+      "legacyV98SourceIds": [
+        "INDIVIDUAL_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_individuals"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "INDIVIDUAL_NOT_AUTOMATIC_CASTE",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "media_specific_body",
+        "head_or_crest",
+        "tail_or_appendages",
+        "attack_or_story_pose",
+        "edition_palette"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-167-qa-01",
+        "fandom-v98-fandom-v92-167-qa-02",
+        "fandom-v98-fandom-v92-167-qa-03",
+        "fandom-v98-fandom-v92-167-qa-04",
+        "fandom-v98-fandom-v92-167-qa-05",
+        "fandom-v98-fandom-v92-167-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-168",
+      "name": "Second Ryushi Queen",
+      "originalTaxonomy": "NAMED_CREATURE_IDENTITY",
+      "legacyV98SourceIds": [
+        "INDIVIDUAL_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_individuals"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "INDIVIDUAL_NOT_AUTOMATIC_CASTE",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "media_specific_body",
+        "head_or_crest",
+        "tail_or_appendages",
+        "attack_or_story_pose",
+        "edition_palette"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-168-qa-01",
+        "fandom-v98-fandom-v92-168-qa-02",
+        "fandom-v98-fandom-v92-168-qa-03",
+        "fandom-v98-fandom-v92-168-qa-04",
+        "fandom-v98-fandom-v92-168-qa-05",
+        "fandom-v98-fandom-v92-168-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-173",
+      "name": "SSV Snova Trakhnu",
+      "originalTaxonomy": "RPG_VEHICLE",
+      "legacyV98SourceIds": [
+        "RPG_VEHICLE_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AAlien_RPG_vehicles"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "LICENSED_RPG_EQUIPMENT_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "hull",
+        "directional_view",
+        "movement_or_flight_unit",
+        "hardpoint_or_turret",
+        "impact_or_deployment_fx"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-173-qa-01",
+        "fandom-v98-fandom-v92-173-qa-02",
+        "fandom-v98-fandom-v92-173-qa-03",
+        "fandom-v98-fandom-v92-173-qa-04",
+        "fandom-v98-fandom-v92-173-qa-05",
+        "fandom-v98-fandom-v92-173-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-177",
+      "name": "Sympathetic theory of pheromone relations",
+      "originalTaxonomy": "BIOLOGY_MECHANIC",
+      "legacyV98SourceIds": [
+        "XENO_BIO_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_biology"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "SYSTEM_OR_BIOLOGY_NOT_CASTE",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "mechanism_diagram",
+        "input_trigger",
+        "state_transition",
+        "fx_if_supported"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-177-qa-01",
+        "fandom-v98-fandom-v92-177-qa-02",
+        "fandom-v98-fandom-v92-177-qa-03",
+        "fandom-v98-fandom-v92-177-qa-04",
+        "fandom-v98-fandom-v92-177-qa-05",
+        "fandom-v98-fandom-v92-177-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-178",
+      "name": "Tanaka 5 Scorpion",
+      "originalTaxonomy": "NONXENO_FAUNA_OR_SPECIES",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3ASpecies"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "NON_XENOMORPH_FAUNA_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "anatomy_unverified",
+        "locomotion_unverified",
+        "scale_to_host_unverified",
+        "environment_context"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-178-qa-01",
+        "fandom-v98-fandom-v92-178-qa-02",
+        "fandom-v98-fandom-v92-178-qa-03",
+        "fandom-v98-fandom-v92-178-qa-04",
+        "fandom-v98-fandom-v92-178-qa-05",
+        "fandom-v98-fandom-v92-178-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-179",
+      "name": "Tarkatan Xenomorph",
+      "originalTaxonomy": "CROSSOVER_UNIVERSE",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AAliens_featured_in_video_games",
+        "https://avp.fandom.com/wiki/Category%3AHuman_hybrids"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "LICENSED_CROSSOVER_SCOPE_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "adaptation_character_or_entity",
+        "costume_or_host",
+        "attack_if_edition_proves",
+        "crossover_scene"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-179-qa-01",
+        "fandom-v98-fandom-v92-179-qa-02",
+        "fandom-v98-fandom-v92-179-qa-03",
+        "fandom-v98-fandom-v92-179-qa-04",
+        "fandom-v98-fandom-v92-179-qa-05",
+        "fandom-v98-fandom-v92-179-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-180",
+      "name": "Terminator-Xenomorph Hybrid",
+      "originalTaxonomy": "CROSSOVER_UNIVERSE",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3ASynthetic_Xenomorphs",
+        "https://avp.fandom.com/wiki/Category%3AHuman_hybrids"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "LICENSED_CROSSOVER_SCOPE_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "adaptation_character_or_entity",
+        "costume_or_host",
+        "attack_if_edition_proves",
+        "crossover_scene"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-180-qa-01",
+        "fandom-v98-fandom-v92-180-qa-02",
+        "fandom-v98-fandom-v92-180-qa-03",
+        "fandom-v98-fandom-v92-180-qa-04",
+        "fandom-v98-fandom-v92-180-qa-05",
+        "fandom-v98-fandom-v92-180-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-181",
+      "name": "The Alien (USSCS Snark)",
+      "originalTaxonomy": "NAMED_CREATURE_IDENTITY",
+      "legacyV98SourceIds": [
+        "INDIVIDUAL_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_individuals"
+      ],
+      "preciseOriginalWork": "Alien: The Original Screenplay comic adaptation",
+      "identityClassification": "ALTERNATE_SCREENPLAY_CREATURE_NONFILM",
+      "supplementalSourceUrls": [
+        "https://avp.fandom.com/wiki/The_Alien_%28USSCS_Snark%29",
+        "https://avp.fandom.com/wiki/USSCS_Snark"
+      ],
+      "sourceConfidence": "SECONDARY_SUBJECT_LINKED",
+      "visualAtomicParts": [
+        "double_tail_adult",
+        "quills",
+        "egg_spore_casing",
+        "parasite"
+      ],
+      "identityEditionWarning": "2020 comic adaptation of unproduced 1979 script; does not certify Giger movie xenomorph design",
+      "backedBySpecificResearch": true,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-181-qa-01",
+        "fandom-v98-fandom-v92-181-qa-02",
+        "fandom-v98-fandom-v92-181-qa-03",
+        "fandom-v98-fandom-v92-181-qa-04",
+        "fandom-v98-fandom-v92-181-qa-05",
+        "fandom-v98-fandom-v92-181-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-182",
+      "name": "The Dragon",
+      "originalTaxonomy": "NAMED_CREATURE_IDENTITY",
+      "legacyV98SourceIds": [
+        "INDIVIDUAL_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_individuals"
+      ],
+      "preciseOriginalWork": "Alien³ theatrical 1992 / Assembly Cut 2003",
+      "identityClassification": "NAMED_RUNNER_SINGLE_INDIVIDUAL",
+      "supplementalSourceUrls": [
+        "https://www.20thcenturystudios.com/movies/alien-3",
+        "https://aliensencyclopedia.com/creatures/xenomorph-runner/"
+      ],
+      "sourceConfidence": "STUDIO_FILM_AND_SECONDARY_EDITION",
+      "visualAtomicParts": [
+        "runner_body",
+        "smooth_head",
+        "tail",
+        "theatrical_dog_host",
+        "assembly_ox_host"
+      ],
+      "identityEditionWarning": "Different host edit sequence across film editions; not automatic different adult body/caste",
+      "backedBySpecificResearch": true,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-182-qa-01",
+        "fandom-v98-fandom-v92-182-qa-02",
+        "fandom-v98-fandom-v92-182-qa-03",
+        "fandom-v98-fandom-v92-182-qa-04",
+        "fandom-v98-fandom-v92-182-qa-05",
+        "fandom-v98-fandom-v92-182-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-184",
+      "name": "Three (Drone)",
+      "originalTaxonomy": "NAMED_CREATURE_IDENTITY",
+      "legacyV98SourceIds": [
+        "INDIVIDUAL_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_individuals"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "INDIVIDUAL_NOT_AUTOMATIC_CASTE",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "media_specific_body",
+        "head_or_crest",
+        "tail_or_appendages",
+        "attack_or_story_pose",
+        "edition_palette"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-184-qa-01",
+        "fandom-v98-fandom-v92-184-qa-02",
+        "fandom-v98-fandom-v92-184-qa-03",
+        "fandom-v98-fandom-v92-184-qa-04",
+        "fandom-v98-fandom-v92-184-qa-05",
+        "fandom-v98-fandom-v92-184-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-188",
+      "name": "Trixie",
+      "originalTaxonomy": "NAMED_CREATURE_IDENTITY",
+      "legacyV98SourceIds": [
+        "INDIVIDUAL_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_individuals"
+      ],
+      "preciseOriginalWork": "Aliens: Labyrinth comic / novel distinct editions",
+      "identityClassification": "HARNESSED_NAMED_DRONE",
+      "supplementalSourceUrls": [
+        "https://avp.fandom.com/wiki/Trixie",
+        "https://xenomorphtimeline.com/chronological-timeline-alien-comics-dark-horse"
+      ],
+      "sourceConfidence": "SECONDARY_SUBJECT_LINKED",
+      "visualAtomicParts": [
+        "drone_body",
+        "metallic_harness",
+        "teeth",
+        "labyrinth_room"
+      ],
+      "identityEditionWarning": "Church's controlled experiment; harness/telepathine don't establish a new caste",
+      "backedBySpecificResearch": true,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-188-qa-01",
+        "fandom-v98-fandom-v92-188-qa-02",
+        "fandom-v98-fandom-v92-188-qa-03",
+        "fandom-v98-fandom-v92-188-qa-04",
+        "fandom-v98-fandom-v92-188-qa-05",
+        "fandom-v98-fandom-v92-188-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-189",
+      "name": "Trophy's Hatchling",
+      "originalTaxonomy": "NAMED_CREATURE_IDENTITY",
+      "legacyV98SourceIds": [
+        "INDIVIDUAL_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_individuals"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "INDIVIDUAL_NOT_AUTOMATIC_CASTE",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "media_specific_body",
+        "head_or_crest",
+        "tail_or_appendages",
+        "attack_or_story_pose",
+        "edition_palette"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-189-qa-01",
+        "fandom-v98-fandom-v92-189-qa-02",
+        "fandom-v98-fandom-v92-189-qa-03",
+        "fandom-v98-fandom-v92-189-qa-04",
+        "fandom-v98-fandom-v92-189-qa-05",
+        "fandom-v98-fandom-v92-189-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-192",
+      "name": "UD-4B production model",
+      "originalTaxonomy": "RPG_VEHICLE",
+      "legacyV98SourceIds": [
+        "RPG_VEHICLE_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AAlien_RPG_vehicles"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "LICENSED_RPG_EQUIPMENT_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "hull",
+        "directional_view",
+        "movement_or_flight_unit",
+        "hardpoint_or_turret",
+        "impact_or_deployment_fx"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-192-qa-01",
+        "fandom-v98-fandom-v92-192-qa-02",
+        "fandom-v98-fandom-v92-192-qa-03",
+        "fandom-v98-fandom-v92-192-qa-04",
+        "fandom-v98-fandom-v92-192-qa-05",
+        "fandom-v98-fandom-v92-192-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-193",
+      "name": "UD-4S Skycrane",
+      "originalTaxonomy": "RPG_VEHICLE",
+      "legacyV98SourceIds": [
+        "RPG_VEHICLE_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AAlien_RPG_vehicles"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "LICENSED_RPG_EQUIPMENT_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "hull",
+        "directional_view",
+        "movement_or_flight_unit",
+        "hardpoint_or_turret",
+        "impact_or_deployment_fx"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-193-qa-01",
+        "fandom-v98-fandom-v92-193-qa-02",
+        "fandom-v98-fandom-v92-193-qa-03",
+        "fandom-v98-fandom-v92-193-qa-04",
+        "fandom-v98-fandom-v92-193-qa-05",
+        "fandom-v98-fandom-v92-193-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-194",
+      "name": "Unnamed Amphibian Species (Damara)",
+      "originalTaxonomy": "NONXENO_FAUNA_OR_SPECIES",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3ASpecies"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "NON_XENOMORPH_FAUNA_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "anatomy_unverified",
+        "locomotion_unverified",
+        "scale_to_host_unverified",
+        "environment_context"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-194-qa-01",
+        "fandom-v98-fandom-v92-194-qa-02",
+        "fandom-v98-fandom-v92-194-qa-03",
+        "fandom-v98-fandom-v92-194-qa-04",
+        "fandom-v98-fandom-v92-194-qa-05",
+        "fandom-v98-fandom-v92-194-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-195",
+      "name": "Unnamed Xenomorph Predators",
+      "originalTaxonomy": "NONXENO_FAUNA_OR_SPECIES",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3ASpecies"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "NON_XENOMORPH_FAUNA_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "anatomy_unverified",
+        "locomotion_unverified",
+        "scale_to_host_unverified",
+        "environment_context"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-195-qa-01",
+        "fandom-v98-fandom-v92-195-qa-02",
+        "fandom-v98-fandom-v92-195-qa-03",
+        "fandom-v98-fandom-v92-195-qa-04",
+        "fandom-v98-fandom-v92-195-qa-05",
+        "fandom-v98-fandom-v92-195-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-196",
+      "name": "Vindeedee",
+      "originalTaxonomy": "NONXENO_FAUNA_OR_SPECIES",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3ASpecies"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "NON_XENOMORPH_FAUNA_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "anatomy_unverified",
+        "locomotion_unverified",
+        "scale_to_host_unverified",
+        "environment_context"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-196-qa-01",
+        "fandom-v98-fandom-v92-196-qa-02",
+        "fandom-v98-fandom-v92-196-qa-03",
+        "fandom-v98-fandom-v92-196-qa-04",
+        "fandom-v98-fandom-v92-196-qa-05",
+        "fandom-v98-fandom-v92-196-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-199",
+      "name": "Vy'drach",
+      "originalTaxonomy": "NONXENO_FAUNA_OR_SPECIES",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3ASpecies"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "NON_XENOMORPH_FAUNA_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "anatomy_unverified",
+        "locomotion_unverified",
+        "scale_to_host_unverified",
+        "environment_context"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-199-qa-01",
+        "fandom-v98-fandom-v92-199-qa-02",
+        "fandom-v98-fandom-v92-199-qa-03",
+        "fandom-v98-fandom-v92-199-qa-04",
+        "fandom-v98-fandom-v92-199-qa-05",
+        "fandom-v98-fandom-v92-199-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-201",
+      "name": "Warrior (Bug Stomper)",
+      "originalTaxonomy": "NAMED_CREATURE_IDENTITY",
+      "legacyV98SourceIds": [
+        "INDIVIDUAL_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_individuals"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "INDIVIDUAL_NOT_AUTOMATIC_CASTE",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "media_specific_body",
+        "head_or_crest",
+        "tail_or_appendages",
+        "attack_or_story_pose",
+        "edition_palette"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-201-qa-01",
+        "fandom-v98-fandom-v92-201-qa-02",
+        "fandom-v98-fandom-v92-201-qa-03",
+        "fandom-v98-fandom-v92-201-qa-04",
+        "fandom-v98-fandom-v92-201-qa-05",
+        "fandom-v98-fandom-v92-201-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-202",
+      "name": "Warrior (USS Golgotha)",
+      "originalTaxonomy": "NAMED_CREATURE_IDENTITY",
+      "legacyV98SourceIds": [
+        "INDIVIDUAL_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_individuals"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "INDIVIDUAL_NOT_AUTOMATIC_CASTE",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "media_specific_body",
+        "head_or_crest",
+        "tail_or_appendages",
+        "attack_or_story_pose",
+        "edition_palette"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-202-qa-01",
+        "fandom-v98-fandom-v92-202-qa-02",
+        "fandom-v98-fandom-v92-202-qa-03",
+        "fandom-v98-fandom-v92-202-qa-04",
+        "fandom-v98-fandom-v92-202-qa-05",
+        "fandom-v98-fandom-v92-202-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-203",
+      "name": "Wheeled work loader",
+      "originalTaxonomy": "RPG_VEHICLE",
+      "legacyV98SourceIds": [
+        "RPG_VEHICLE_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AAlien_RPG_vehicles"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "LICENSED_RPG_EQUIPMENT_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "hull",
+        "directional_view",
+        "movement_or_flight_unit",
+        "hardpoint_or_turret",
+        "impact_or_deployment_fx"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-203-qa-01",
+        "fandom-v98-fandom-v92-203-qa-02",
+        "fandom-v98-fandom-v92-203-qa-03",
+        "fandom-v98-fandom-v92-203-qa-04",
+        "fandom-v98-fandom-v92-203-qa-05",
+        "fandom-v98-fandom-v92-203-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-206",
+      "name": "Wraith (Xenomorph)",
+      "originalTaxonomy": "NAMED_CREATURE_IDENTITY",
+      "legacyV98SourceIds": [
+        "INDIVIDUAL_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_individuals"
+      ],
+      "preciseOriginalWork": "Aliens: Wraith comic one-shot 1998",
+      "identityClassification": "PALE_NAMED_COMIC_INDIVIDUAL",
+      "supplementalSourceUrls": [
+        "https://xenomorphtimeline.com/media/Aliens-Wraith",
+        "https://www.avpcentral.com/aliens-wraith"
+      ],
+      "sourceConfidence": "SECONDARY_SUBJECT_LINKED",
+      "visualAtomicParts": [
+        "pale_skin",
+        "head",
+        "tail",
+        "cave_stalking"
+      ],
+      "identityEditionWarning": "Pale color as comic design; no proven special host or global white caste",
+      "backedBySpecificResearch": true,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-206-qa-01",
+        "fandom-v98-fandom-v92-206-qa-02",
+        "fandom-v98-fandom-v92-206-qa-03",
+        "fandom-v98-fandom-v92-206-qa-04",
+        "fandom-v98-fandom-v92-206-qa-05",
+        "fandom-v98-fandom-v92-206-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-207",
+      "name": "Xarem crew",
+      "originalTaxonomy": "HOST_NOT_CASTE",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_hosts"
+      ],
+      "preciseOriginalWork": "Alien Resurrection film 1997 / novel",
+      "identityClassification": "HUMAN_HOST_GROUP_NOT_SPECIES",
+      "supplementalSourceUrls": [
+        "https://avp.fandom.com/wiki/Xarem_crew",
+        "https://www.20thcenturystudios.com/movies/alien-resurrection"
+      ],
+      "sourceConfidence": "SECONDARY_SUBJECT_LINKED",
+      "visualAtomicParts": [
+        "human_crew_individuals",
+        "captive_beds",
+        "facehugger",
+        "death_fx"
+      ],
+      "identityEditionWarning": "Group of captured civilian workers, not named single xenomorph or a genetic caste",
+      "backedBySpecificResearch": true,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-207-qa-01",
+        "fandom-v98-fandom-v92-207-qa-02",
+        "fandom-v98-fandom-v92-207-qa-03",
+        "fandom-v98-fandom-v92-207-qa-04",
+        "fandom-v98-fandom-v92-207-qa-05",
+        "fandom-v98-fandom-v92-207-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-209",
+      "name": "Xenomorph (Renaissance)",
+      "originalTaxonomy": "NAMED_CREATURE_IDENTITY",
+      "legacyV98SourceIds": [
+        "INDIVIDUAL_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": false,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_individuals"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "INDIVIDUAL_NOT_AUTOMATIC_CASTE",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "media_specific_body",
+        "head_or_crest",
+        "tail_or_appendages",
+        "attack_or_story_pose",
+        "edition_palette"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-209-qa-01",
+        "fandom-v98-fandom-v92-209-qa-02",
+        "fandom-v98-fandom-v92-209-qa-03",
+        "fandom-v98-fandom-v92-209-qa-04",
+        "fandom-v98-fandom-v92-209-qa-05",
+        "fandom-v98-fandom-v92-209-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-211",
+      "name": "Xerxes",
+      "originalTaxonomy": "HOST_NOT_CASTE",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3AXenomorph_hosts"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "HOST_OR_CHARACTER_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "host_face_or_head",
+        "host_body_or_costume",
+        "host_status",
+        "infection_event_separate"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-211-qa-01",
+        "fandom-v98-fandom-v92-211-qa-02",
+        "fandom-v98-fandom-v92-211-qa-03",
+        "fandom-v98-fandom-v92-211-qa-04",
+        "fandom-v98-fandom-v92-211-qa-05",
+        "fandom-v98-fandom-v92-211-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    },
+    {
+      "id": "fandom-v92-213",
+      "name": "Zangoid",
+      "originalTaxonomy": "NONXENO_FAUNA_OR_SPECIES",
+      "legacyV98SourceIds": [
+        "GAME_CATEGORY"
+      ],
+      "legacyWrongGenericGameCategory": true,
+      "correctedOriginalWikiCategoryUrls": [
+        "https://avp.fandom.com/wiki/Category%3ASpecies"
+      ],
+      "preciseOriginalWork": null,
+      "identityClassification": "NON_XENOMORPH_FAUNA_LEAD",
+      "supplementalSourceUrls": [],
+      "sourceConfidence": "COMMUNITY_CATEGORY_ONLY",
+      "visualAtomicParts": [
+        "anatomy_unverified",
+        "locomotion_unverified",
+        "scale_to_host_unverified",
+        "environment_context"
+      ],
+      "identityEditionWarning": "Original work, edition and object-specific image still to verify",
+      "backedBySpecificResearch": false,
+      "inheritExistingV98Tasks": [
+        "fandom-v98-fandom-v92-213-qa-01",
+        "fandom-v98-fandom-v92-213-qa-02",
+        "fandom-v98-fandom-v92-213-qa-03",
+        "fandom-v98-fandom-v92-213-qa-04",
+        "fandom-v98-fandom-v92-213-qa-05",
+        "fandom-v98-fandom-v92-213-qa-06"
+      ],
+      "mediumSpecificFrameCertified": false,
+      "visual1to1Approved": false,
+      "licensedArtCopied": false,
+      "rightsCleared": false,
+      "newPlayableEnemy": false,
+      "officialNewCaste": false
+    }
+  ],
+  "summary": {
+    "categoryOnlyBaseline": 96,
+    "falseGenericVideoGameCategory": 44,
+    "sourceSpecificFollowups": 25,
+    "stillOriginalWorkUnresolved": 71,
+    "alreadyExistingV98QAOrdersRetained": 576,
+    "approvedSprites": 0,
+    "certifiedImages": 0,
+    "newOfficialCastes": 0,
+    "implementedEnemies": 0
+  },
+  "guards": {
+    "sourceSpecificLinkNotApprovedSprite": true,
+    "originalCategoryUrlsRetained": true,
+    "firstPartyMediaTitleNotSubjectFrame": true,
+    "earlyArtistDesignNotFinalFilm": true,
+    "variantNotNewSpecies": true,
+    "comicAdaptationNotFilmModel": true,
+    "noDuplicateWorkorders": true,
+    "rightsNotGranted": true
+  }
+}
