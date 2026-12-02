@@ -1,0 +1,344 @@
+{
+  "version": "1.14",
+  "entity": "expedition_scenery",
+  "generator": "masters/expedition-scenery/export.py",
+  "artStatus": "Original game reconstructions. Geometry and prop projection are interpolated; colors and wear are artistic choices.",
+  "references": [
+    "https://propstore.com/product/alien-1979/space-jockey-plaster-maquette/",
+    "https://freeleaguepublishing.com/games/alien/",
+    "docs/art/HADLEY_WORLD.md",
+    "docs/art/WORLD_SITES.md"
+  ],
+  "sprites": [
+    {
+      "pose": "roof",
+      "path": "assets/worlds/expedition/props/roof.png",
+      "sizePx": [
+        372,
+        362
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "7c9f139c709d627317cda7226d6536b7a0c1a4d559e86caf69790ee5012f033a",
+      "master": "masters/expedition-scenery/installations.png",
+      "masterSha256": "d203306c3e26c4df52a9727080a532d50602ea92ca535e3c05322c66766e13a7"
+    },
+    {
+      "pose": "processor",
+      "path": "assets/worlds/expedition/props/processor.png",
+      "sizePx": [
+        396,
+        409
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "0372578d75268624f0ceca3cb8cd079972d90f38be3c8d698c0ecf2f3d45dc2d",
+      "master": "masters/expedition-scenery/installations.png",
+      "masterSha256": "d203306c3e26c4df52a9727080a532d50602ea92ca535e3c05322c66766e13a7"
+    },
+    {
+      "pose": "derelict",
+      "path": "assets/worlds/expedition/props/derelict.png",
+      "sizePx": [
+        374,
+        407
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "1fbe58311e336bae2125778381f14f15a35a42837a34ece22f264fef6540938b",
+      "master": "masters/expedition-scenery/installations.png",
+      "masterSha256": "d203306c3e26c4df52a9727080a532d50602ea92ca535e3c05322c66766e13a7"
+    },
+    {
+      "pose": "rib",
+      "path": "assets/worlds/expedition/props/rib.png",
+      "sizePx": [
+        392,
+        139
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "85ad6c15614e615a55da5463bc732658a2edf5cb2cc40774d639547aa65c608c",
+      "master": "masters/expedition-scenery/installations.png",
+      "masterSha256": "d203306c3e26c4df52a9727080a532d50602ea92ca535e3c05322c66766e13a7"
+    },
+    {
+      "pose": "tank",
+      "path": "assets/worlds/expedition/props/tank.png",
+      "sizePx": [
+        392,
+        273
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "0055ad6d0f2233b666d27feed0b9052d04500e2a08d37f924aba15bc1ded58cf",
+      "master": "masters/expedition-scenery/installations.png",
+      "masterSha256": "d203306c3e26c4df52a9727080a532d50602ea92ca535e3c05322c66766e13a7"
+    },
+    {
+      "pose": "rock",
+      "path": "assets/worlds/expedition/props/rock.png",
+      "sizePx": [
+        396,
+        388
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "40a0595d4c7c23ba9ab1447d3d9461027852bda093d2bb1e8359a6fe9afffdea",
+      "master": "masters/expedition-scenery/installations.png",
+      "masterSha256": "d203306c3e26c4df52a9727080a532d50602ea92ca535e3c05322c66766e13a7"
+    },
+    {
+      "pose": "ruin",
+      "path": "assets/worlds/expedition/props/ruin.png",
+      "sizePx": [
+        381,
+        389
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "98b8b12beb3752101bbfc0bf4054bd42e4d1887916663fda674671fc1edf5b9b",
+      "master": "masters/expedition-scenery/installations.png",
+      "masterSha256": "d203306c3e26c4df52a9727080a532d50602ea92ca535e3c05322c66766e13a7"
+    },
+    {
+      "pose": "furnace",
+      "path": "assets/worlds/expedition/props/furnace.png",
+      "sizePx": [
+        409,
+        400
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "56971b49dc0ffcfe22eb41ed720af8f722fda87adb05b5933538806f689d1aa3",
+      "master": "masters/expedition-scenery/installations.png",
+      "masterSha256": "d203306c3e26c4df52a9727080a532d50602ea92ca535e3c05322c66766e13a7"
+    },
+    {
+      "pose": "bed",
+      "path": "assets/worlds/expedition/props/bed.png",
+      "sizePx": [
+        245,
+        398
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "c082fb6d4fb26e799a6269dd39b29e2e1446a3828a6698e5ad6ab574f313f51c",
+      "master": "masters/expedition-scenery/furniture.png",
+      "masterSha256": "9a91921f9624daa0df07bb9e0c8be3b5ad35185881187b1d8fa30049e41326ab"
+    },
+    {
+      "pose": "bunk",
+      "path": "assets/worlds/expedition/props/bunk.png",
+      "sizePx": [
+        216,
+        386
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "22d5ab68a1737ec33511f0bc19cdf3d7793e853e025b0898434e20e2366e2287",
+      "master": "masters/expedition-scenery/furniture.png",
+      "masterSha256": "9a91921f9624daa0df07bb9e0c8be3b5ad35185881187b1d8fa30049e41326ab"
+    },
+    {
+      "pose": "table",
+      "path": "assets/worlds/expedition/props/table.png",
+      "sizePx": [
+        345,
+        354
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "ccac547385827a9d2863643ecb891a76194e818ac808643f02abe639516a3d76",
+      "master": "masters/expedition-scenery/furniture.png",
+      "masterSha256": "9a91921f9624daa0df07bb9e0c8be3b5ad35185881187b1d8fa30049e41326ab"
+    },
+    {
+      "pose": "console",
+      "path": "assets/worlds/expedition/props/console.png",
+      "sizePx": [
+        370,
+        337
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "24b51436cdddf83ce63e19858334648baba2aed58129e07e16d94a1e3bc082b9",
+      "master": "masters/expedition-scenery/furniture.png",
+      "masterSha256": "9a91921f9624daa0df07bb9e0c8be3b5ad35185881187b1d8fa30049e41326ab"
+    },
+    {
+      "pose": "pod",
+      "path": "assets/worlds/expedition/props/pod.png",
+      "sizePx": [
+        416,
+        315
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "3cfe726efc18bde2af69f3bf8cc7c33c70b93686572b4093e636d8a111166cac",
+      "master": "masters/expedition-scenery/furniture.png",
+      "masterSha256": "9a91921f9624daa0df07bb9e0c8be3b5ad35185881187b1d8fa30049e41326ab"
+    },
+    {
+      "pose": "generator",
+      "path": "assets/worlds/expedition/props/generator.png",
+      "sizePx": [
+        370,
+        281
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "e96a42d4cff6eb3e59e8a02cda13bd533b9a5c0b54a8e0eda0af8bd585c5c612",
+      "master": "masters/expedition-scenery/furniture.png",
+      "masterSha256": "9a91921f9624daa0df07bb9e0c8be3b5ad35185881187b1d8fa30049e41326ab"
+    },
+    {
+      "pose": "tree",
+      "path": "assets/worlds/expedition/props/tree.png",
+      "sizePx": [
+        402,
+        390
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "bb349251fbfaa8918497cde720596bf572dc6ec285912d0286f4fe507a4f42fd",
+      "master": "masters/expedition-scenery/furniture.png",
+      "masterSha256": "9a91921f9624daa0df07bb9e0c8be3b5ad35185881187b1d8fa30049e41326ab"
+    },
+    {
+      "pose": "wheat",
+      "path": "assets/worlds/expedition/props/wheat.png",
+      "sizePx": [
+        418,
+        392
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "e5150fc325e96db0f18f6a27eaec3cbdc64f01f29fb8a16962c5ac7a7b728276",
+      "master": "masters/expedition-scenery/furniture.png",
+      "masterSha256": "9a91921f9624daa0df07bb9e0c8be3b5ad35185881187b1d8fa30049e41326ab"
+    },
+    {
+      "pose": "statue",
+      "path": "assets/worlds/expedition/props/statue.png",
+      "sizePx": [
+        408,
+        391
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "71f7880405f58b6fc9dd756cf5d4b8616dce209595e5fced72d1c27c55a0cf80",
+      "master": "masters/expedition-scenery/furniture.png",
+      "masterSha256": "9a91921f9624daa0df07bb9e0c8be3b5ad35185881187b1d8fa30049e41326ab"
+    },
+    {
+      "pose": "pilot",
+      "path": "assets/worlds/expedition/props/pilot.png",
+      "sizePx": [
+        436,
+        292
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "8590519ad28a7ce94bad7474ef8917d2ff8efd4186564825f09d376ab9f64bb5",
+      "master": "masters/expedition-scenery/pilot.png",
+      "masterSha256": "74dad167d504d370dc2d38c5652712453e706908d48b5c57d3185cdcae902635"
+    },
+    {
+      "pose": "basalt",
+      "path": "assets/worlds/expedition/terrain/basalt.png",
+      "sizePx": [
+        384,
+        384
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "f80df68409fe37b251f6d58d05aa9aa73654b108067480e9c9667f06fd39af16",
+      "master": "masters/expedition-scenery/terrain.png",
+      "masterSha256": "ea4b064175dc6b8937e76644b63468fe8f20b4c666b8c2e772dd03f0feb37f4f"
+    },
+    {
+      "pose": "fossil",
+      "path": "assets/worlds/expedition/terrain/fossil.png",
+      "sizePx": [
+        384,
+        384
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "3c69e060a667a6c145c99a247907c67537db8a255b6ca03f65cd9532d3597efe",
+      "master": "masters/expedition-scenery/terrain.png",
+      "masterSha256": "ea4b064175dc6b8937e76644b63468fe8f20b4c666b8c2e772dd03f0feb37f4f"
+    },
+    {
+      "pose": "meadow",
+      "path": "assets/worlds/expedition/terrain/meadow.png",
+      "sizePx": [
+        384,
+        384
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "70b07ac3eadec8ac84ba3e38351f32bab0e8c0991f31c7c1a5605b2e3add442e",
+      "master": "masters/expedition-scenery/terrain.png",
+      "masterSha256": "ea4b064175dc6b8937e76644b63468fe8f20b4c666b8c2e772dd03f0feb37f4f"
+    },
+    {
+      "pose": "slag",
+      "path": "assets/worlds/expedition/terrain/slag.png",
+      "sizePx": [
+        384,
+        384
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "a124bf81ea877b429f4e1b3c8efcfaca19aa816afe373dae82816a098a56b29c",
+      "master": "masters/expedition-scenery/terrain.png",
+      "masterSha256": "ea4b064175dc6b8937e76644b63468fe8f20b4c666b8c2e772dd03f0feb37f4f"
+    }
+  ]
+}

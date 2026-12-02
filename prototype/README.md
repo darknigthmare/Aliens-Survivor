@@ -1,9 +1,13 @@
 # Prototype technique P0 — original outpost
 Lancer depuis la racine du dépôt avec `python3 -m http.server 8000`, puis ouvrir http://localhost:8000/prototype/. Sans dépendance ni réseau externe. Tests : `node --test prototype/*.test.mjs`.
 
-Le workflow GitHub du dépôt propose aussi le téléchargement **Aliens-Survivor-hors-ligne** dans les artefacts de chaque validation réussie. Décompressez le ZIP puis ouvrez le fichier HTML dans un navigateur. [Versions téléchargeables](https://github.com/darknigthmare/Aliens-Survivor/actions/workflows/validate-bible.yml?query=branch%3Amain)
+Le workflow GitHub du dépôt propose aussi le téléchargement **Aliens-Survivor-hors-ligne** dans les artefacts de chaque validation réussie. Décompressez le ZIP. Ouvrez **Aliens-Survivor-Expeditions.html** pour explorer les cinq cartes ou **Aliens-Survivor.html** pour jouer aux contrats de survie. Gardez les deux fichiers dans le même dossier pour passer de l’un à l’autre. [Versions téléchargeables](https://github.com/darknigthmare/Aliens-Survivor/actions/workflows/validate-bible.yml?query=branch%3Amain)
 
-Pour construire une copie autonome à ouvrir directement dans un navigateur, lancer `python3 scripts/build_standalone.py Aliens-Survivor-v113.html` depuis la racine. Le fichier contient le jeu et les 137 PNG utilisés pendant la partie.
+Pour construire une copie autonome à ouvrir directement dans un navigateur, lancer `python3 scripts/build_standalone.py Aliens-Survivor.html` depuis la racine. Le fichier des contrats contient les 137 PNG utilisés pendant la partie. La commande `python3 scripts/build_standalone.py Aliens-Survivor-Expeditions.html --entry expedition.html` produit le fichier des expéditions avec ses 53 images embarquées.
+
+## Expéditions
+
+Ouvrez `/prototype/expedition.html`. Sur Hadley, le Marine commence près du M577. Appuyez sur **V** pour prendre place. Sélectionnez un objectif, un véhicule ou un lieu dans **Destination** pour suivre sa direction et sa distance. Avec **M**, la carte complète permet de repérer les passages et de placer un repère personnel. **E** franchit une porte ou active un objectif à portée. Chaque monde dispose de sa propre sauvegarde. [Commandes, repères et cartes](../docs/bible/147_EXPEDITIONS_V114.md)
 
 ## Patrouille du hangar
 
