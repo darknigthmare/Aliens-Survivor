@@ -46,6 +46,9 @@ def build(output, page="index.html"):
     html = (PROTOTYPE / page).read_text(encoding="utf-8")
     html = html.replace('href="./expedition.html"', 'href="./Aliens-Survivor-Expeditions.html"')
     html = html.replace('href="./index.html"', 'href="./Aliens-Survivor.html"')
+    html = html.replace('href="./galerie-marine.html">Inspecter les jambes et le buste du Marine',
+                        'href="https://aliens-survivor-nine.vercel.app/prototype/galerie-marine.html">'
+                        'Ouvrir la galerie du Marine en ligne')
     entry, = ENTRY.findall(html)
     pending = [PROTOTYPE / entry]
     modules, assets = {}, {}

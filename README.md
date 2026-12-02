@@ -8,7 +8,7 @@
 
 Démarrez sur la plateforme de Hadley’s Hope. Les cinq blocs de la colonie, le processeur, le tunnel de service et les trois niveaux de l’épave forment une expédition de 17 secteurs. À pied, en APC M577 ou en dropship UD-4L, on peut explorer, combattre, s’orienter sur le plan et revenir à l’extraction. Le sélecteur propose aussi Fiorina 161, Planète 4, le Nostromo et Sévastopol. [Parcours, commandes et dimensions](docs/bible/147_EXPEDITIONS_V114.md) · [Sources et reconstruction de Hadley](docs/art/HADLEY_WORLD.md)
 
-Le Marine marche et vise avec deux calques indépendants. La v1.13 ajoute 35 images de jeu pour le Marine, le Cracheur et le hangar. [Inspecter le Marine en mouvement](https://aliens-survivor-nine.vercel.app/prototype/galerie-marine.html) · [Sprites et références de la v1.13](docs/art/SPRITES_V113.md) · [Planche v1.12 du Guerrier et de l’éclosion](docs/art/SPRITES_V112.webp)
+Le Marine porte désormais le M56 sur son harnais. Les zones d’eau, de refroidissement et de chaleur, les piles de fret et les bouches de ventilation ont leurs propres sprites. La visionneuse du M577 permet de tourner sa tourelle arrière indépendamment de la caisse. [Voir les neuf sprites](docs/art/SPRITES_V114.webp) · [Les essayer dans le prototype](docs/art/SPRITES_V114.md) · [Calques du Marine v1.13](docs/art/SPRITES_V113.md)
 
 Fan-project non officiel : un **survivor-like de survie horrifique dans l'univers Alien**, avec la boucle de progression et les hordes de Vampire Survivors, mais une direction artistique 2D cinématographique fidèle aux références, et une identité de gameplay propre (détecteur de mouvements, acide, munitions, escouade, extraction et reines).
 

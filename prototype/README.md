@@ -3,7 +3,7 @@ Lancer depuis la racine du dépôt avec `python3 -m http.server 8000`, puis ouvr
 
 Le workflow GitHub du dépôt propose aussi le téléchargement **Aliens-Survivor-hors-ligne** dans les artefacts de chaque validation réussie. Décompressez le ZIP. Ouvrez **Aliens-Survivor-Expeditions.html** pour explorer les cinq cartes ou **Aliens-Survivor.html** pour jouer aux contrats de survie. Gardez les deux fichiers dans le même dossier pour passer de l’un à l’autre. [Versions téléchargeables](https://github.com/darknigthmare/Aliens-Survivor/actions/workflows/validate-bible.yml?query=branch%3Amain)
 
-Pour construire une copie autonome à ouvrir directement dans un navigateur, lancer `python3 scripts/build_standalone.py Aliens-Survivor.html` depuis la racine. Le fichier des contrats contient les 137 PNG utilisés pendant la partie. La commande `python3 scripts/build_standalone.py Aliens-Survivor-Expeditions.html --entry expedition.html` produit le fichier des expéditions avec ses 53 images embarquées.
+Pour construire une copie autonome à ouvrir directement dans un navigateur, lancer `python3 scripts/build_standalone.py Aliens-Survivor.html` depuis la racine. Le fichier des contrats contient les PNG utilisés pendant la partie. La commande `python3 scripts/build_standalone.py Aliens-Survivor-Expeditions.html --entry expedition.html` produit le fichier des expéditions avec ses images embarquées.
 
 ## Expéditions
 
@@ -13,7 +13,7 @@ Ouvrez `/prototype/expedition.html`. Sur Hadley, le Marine commence près du M57
 
 Choisissez **Patrouille du hangar** et lancez la partie. Suivez le couloir vers la balise marquée en ambre à l’est. Activez-la avec **E** ou **Interagir**. Deux Guerriers arrivent dans le hangar. Le M41A tire automatiquement à portée. Une fois la zone dégagée, revenez au cercle vert à l’ouest et interagissez pour évacuer.
 
-Les huit appuis du Marine suivent la distance parcourue. Le buste peut suivre une cible pendant un pas de côté ou un déplacement en arrière. Le M41A, le M240, le pistolet de service et le détecteur ont chacun leurs poses. Le buste mains libres sert aux équipements qui attendent encore leur dessin. La galerie permet de voir séparément les jambes et le buste et de parcourir les appuis image par image. [Galerie du Marine](galerie-marine.html) · [Sprites et masters](../docs/art/SPRITES_V113.md)
+Les huit appuis du Marine suivent la distance parcourue. Le buste peut suivre une cible pendant un pas de côté ou un déplacement en arrière. Le M41A, le M56, le M240, le pistolet de service et le détecteur ont chacun leurs poses. Pour voir le Smartgun M56 au repos et en tir, choisissez-le comme arme de départ dans **Extraction** ou **Archives**. Son buste occupe une cellule de 72 px centrée sur les jambes de 56 px pour laisser dépasser le canon. Le buste mains libres sert aux équipements qui attendent encore leur dessin. La galerie permet de voir séparément les jambes et le buste et de parcourir les appuis image par image. [Galerie du Marine](galerie-marine.html) · [Sprites et masters](../docs/art/SPRITES_V113.md)
 
 ## Esquiver le Guerrier
 

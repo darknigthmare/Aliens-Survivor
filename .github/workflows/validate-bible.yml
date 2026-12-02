@@ -510,3 +510,12 @@ jobs:
           name: Aliens-Survivor-sprites-v113
           path: /tmp/Aliens-Survivor-sprites-v113/
           if-no-files-found: error
+
+      - name: Stage v1.14 sprite pack
+        run: python3 scripts/package_sprite_batch.py /tmp/Aliens-Survivor-sprites-v114 --version v114
+      - name: Downloadable v1.14 sprites and sources
+        uses: actions/upload-artifact@v4
+        with:
+          name: Aliens-Survivor-sprites-v114
+          path: /tmp/Aliens-Survivor-sprites-v114/
+          if-no-files-found: error

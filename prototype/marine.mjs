@@ -1,4 +1,4 @@
-import {WEAPON_DEFS} from "./core.mjs";
+import {WEAPON_DEFS, marineAimsAtTarget} from "./core.mjs";
 
 export function loadMarineSprites() {
   const legs = {}, torso = {};
@@ -7,7 +7,7 @@ export function loadMarineSprites() {
     image.src = new URL(`../assets/characters/colonial_marine_original/aliens_1986/layers/legs/${pose}.png`, import.meta.url);
     legs[pose] = image;
   }
-  for (const pose of ["unarmed","m41a","m41a_fire","m240","m240_brace","tracker_read","tracker_scan","service_pistol","service_pistol_fire"]) {
+  for (const pose of ["unarmed","m41a","m41a_fire","m56","m56_fire","m240","m240_brace","tracker_read","tracker_scan","service_pistol","service_pistol_fire"]) {
     const image = new Image();
     image.src = new URL(`../assets/characters/colonial_marine_original/aliens_1986/layers/torso/${pose}.png`, import.meta.url);
     torso[pose] = image;
@@ -25,6 +25,7 @@ export function marineTorsoPose(run) {
     return p.cooldown > WEAPON_DEFS.weapon_motion_tracker.interval - 30 ? "tracker_scan" : "tracker_read";
   }
   if (weaponId === "weapon_m41a") return ticksSinceShot < 4 ? "m41a_fire" : "m41a";
+  if (weaponId === "weapon_m56") return ticksSinceShot < 4 ? "m56_fire" : "m56";
   if (weaponId === "weapon_m240") return ticksSinceShot < 7 ? "m240_brace" : "m240";
   if (weaponId === "weapon_pistol") return ticksSinceShot < 5 ? "service_pistol_fire" : "service_pistol";
   return "unarmed";
@@ -41,15 +42,19 @@ export function marineLayers(run) {
   const legAngle = p.marineHeading + Math.max(-maxTwist, Math.min(maxTwist, hipOffset));
   const frame = Math.floor(p.marineStride / 5);
   const phase = backpedal ? (8 - frame) % 8 : frame;
-  const sighted = p.cooldown > 0 && (torso.startsWith("m41a") || torso.startsWith("m240") || torso.startsWith("service_pistol"));
+  const sighted = p.cooldown > 0 && marineAimsAtTarget(run.weaponId);
   const counterSwing = walking && !sighted ? 0.045 * Math.sin(phase * Math.PI / 4) : 0;
   return {legs: walking ? "walk_" + phase : "idle", torso, legAngle, torsoAngle:p.marineHeading + counterSwing};
 }
 
-function drawLayer(ctx, image, angle) {
+export function marineTorsoCellSize(pose) {
+  return pose === "m56" || pose === "m56_fire" ? 72 : 56;
+}
+
+function drawLayer(ctx, image, angle, side) {
   ctx.save();
   ctx.rotate(angle);
-  ctx.drawImage(image,-28,-28,56,56);
+  ctx.drawImage(image,-side/2,-side/2,side,side);
   ctx.restore();
 }
 
@@ -61,8 +66,8 @@ export function drawMarine(ctx, run, sprites) {
   ctx.translate(p.x,p.y);
   if (p.invuln && run.tick % 6 < 3) ctx.globalAlpha = 0.55;
   if (legs.complete && legs.naturalWidth && torso.complete && torso.naturalWidth) {
-    drawLayer(ctx, legs, pose.legAngle);
-    drawLayer(ctx, torso, pose.torsoAngle);
+    drawLayer(ctx, legs, pose.legAngle, 56);
+    drawLayer(ctx, torso, pose.torsoAngle, marineTorsoCellSize(pose.torso));
   } else {
     ctx.beginPath();
     ctx.arc(0,0,p.r,0,2*Math.PI);

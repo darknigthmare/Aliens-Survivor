@@ -24,7 +24,7 @@ test("actual travel drives eight steps while the tracker can pulse or settle ind
 });
 
 test("shots can turn just the torso and use the same hip when the two layers rotate", () => {
-  for (const [id,expected] of [["weapon_m41a","m41a_fire"],["weapon_m240","m240_brace"],["weapon_pistol","service_pistol_fire"]]) {
+  for (const [id,expected] of [["weapon_m41a","m41a_fire"],["weapon_m56","m56_fire"],["weapon_m240","m240_brace"],["weapon_pistol","service_pistol_fire"]]) {
     const run = create(113,id);
     addEnemy(run,"warrior",run.p.x+80,run.p.y);
     step(run,{y:1});
@@ -40,8 +40,23 @@ test("shots can turn just the torso and use the same hip when the two layers rot
       drawImage(im,...rect){events.push([im.name,...rect])}};
     const ready=name=>({name,complete:true,naturalWidth:512});
     drawMarine(ctx,run,{legs:{[pose.legs]:ready("boots")},torso:{[expected]:ready("armor")}});
+    const upperSize = id === "weapon_m56" ? 72 : 56;
     assert.deepEqual(events,[[run.p.x,run.p.y],pose.legAngle,["boots",-28,-28,56,56],
-      pose.torsoAngle,["armor",-28,-28,56,56]]);
+      pose.torsoAngle,["armor",-upperSize/2,-upperSize/2,upperSize,upperSize]]);
+  }
+});
+
+test("the smartgun settles back into its harness between automatic shots", () => {
+  const run = create(114,"weapon_m56");
+  assert.equal(marineLayers(run).torso, "m56");
+  addEnemy(run,"warrior",run.p.x + 80,run.p.y);
+  step(run,{y:1});
+  const heading = run.p.marineHeading;
+  for (let i = 1; i <= 4; i++) {
+    step(run,{y:1});
+    const pose = marineLayers(run);
+    assert.equal(pose.torso, i < 4 ? "m56_fire" : "m56");
+    assert.equal(pose.torsoAngle, heading);
   }
 });
 
