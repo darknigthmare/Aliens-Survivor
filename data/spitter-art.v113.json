@@ -1,0 +1,197 @@
+{
+  "version": "1.13",
+  "entityId": "xeno_spitter_extended",
+  "runtimeType": "spitter",
+  "continuity": "EXT",
+  "visualVariant": "Aliens: Fireteam Elite (2021)",
+  "projection": "Overhead, west authored. Runtime facing rotates this projection about the ribs.",
+  "technicalStatus": "integrated_in_prototype",
+  "fidelityStatus": "Top view reconstructed from the licensed Spitter sculpture; animation, overhead head proportions, fluid profile and exact colour remain interpretations.",
+  "references": [
+    {
+      "title": "NECA — Aliens: Fireteam Elite, Spitter Alien",
+      "url": "https://store.necaonline.com/products/aliens-fireteam-elite-spitter-alien-7-inch-scale-action-figure",
+      "evidence": "The manufacturer identifies a game-accurate sculpt. Exterior photos 51713_Alien-FT-21WithLogo.jpg and 51713_UNP_1.jpg show blunt facial end, long pointed backward crest, lateral green membranes, dorsal tubes and segmented tail. Packaging photos are supplemental."
+    },
+    {
+      "title": "Cold Iron Studios — Fireteam Elite release notes",
+      "url": "https://www.aliensfireteamelite.com/en/releasenotes/",
+      "evidence": "Developer notes identify Spitter acid and interaction with cover in Priority One: Rescue."
+    }
+  ],
+  "review": "The initial sharp-nosed rendition was rejected. The authored forehead sits over the teeth, with the pointed end swept back over the shoulders. Four different pursuit footfalls preserve this head and ribcage; the jaw opens on release. The source photos are linked only.",
+  "generator": "masters/export_spitter_fireteam.py",
+  "files": [
+    "masters/export_spitter_fireteam.py"
+  ],
+  "sprites": [
+    {
+      "pose": "alert",
+      "path": "assets/enemies/xeno_spitter/fireteam_elite/alert/west_000.png",
+      "master": "masters/spitter_fireteam_alert.png",
+      "sha256": "e9841727c419feade3fba2f7ae51863bc347fd0eff388c0451b405dddb771102",
+      "masterSha256": "bdd4f2a14b67bf405a65ed9a8ad869673a2d6ae133d3588460415e1783d21a60",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        98,
+        166,
+        487,
+        349
+      ]
+    },
+    {
+      "pose": "contact_a",
+      "path": "assets/enemies/xeno_spitter/fireteam_elite/contact_a/west_000.png",
+      "master": "masters/spitter_fireteam_contact_a.png",
+      "sha256": "0239f69c3409cd0db922e55c0180183766c4acb8a4ae17881b8ec494ef29c443",
+      "masterSha256": "6f0eab687dba681b4ad112bd2708de23fd925b598515121b7eee4d82494f4f19",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        84,
+        166,
+        492,
+        353
+      ]
+    },
+    {
+      "pose": "passing_a",
+      "path": "assets/enemies/xeno_spitter/fireteam_elite/passing_a/west_000.png",
+      "master": "masters/spitter_fireteam_passing_a.png",
+      "sha256": "0f7d28e2302f8b57559479d71d48933cf73b4a1306ee34679f6cf1e491553ef7",
+      "masterSha256": "e9702889569b38f26aaaf0d419f936f1e33ee10302556fd26f73846742a07f6f",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        98,
+        159,
+        490,
+        339
+      ]
+    },
+    {
+      "pose": "contact_b",
+      "path": "assets/enemies/xeno_spitter/fireteam_elite/contact_b/west_000.png",
+      "master": "masters/spitter_fireteam_contact_b.png",
+      "sha256": "7e81a3f7cef95fb583bcb503a15662eb1cadff8e55c3a51ba680b849f4c4c9ac",
+      "masterSha256": "6bbe85575c11548afcc3fdd0ea8e189c72d621abc92e6e6ba8248c23c9d478bc",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        83,
+        171,
+        491,
+        342
+      ]
+    },
+    {
+      "pose": "passing_b",
+      "path": "assets/enemies/xeno_spitter/fireteam_elite/passing_b/west_000.png",
+      "master": "masters/spitter_fireteam_passing_b.png",
+      "sha256": "1bfce321c46fde958e17a56504b486f69915f594757f776a7d5b0cafb7425d34",
+      "masterSha256": "7f3f6d8f367ee5a354321570a5d5a1ca79d6fb6765da88cb65c1ba98e1027a7b",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        99,
+        155,
+        488,
+        358
+      ]
+    },
+    {
+      "pose": "brace",
+      "path": "assets/enemies/xeno_spitter/fireteam_elite/brace/west_000.png",
+      "master": "masters/spitter_fireteam_brace.png",
+      "sha256": "a4f9aeb9a74bbe7295e65b88870424b1db06da70310631bf6f8240419680de41",
+      "masterSha256": "c3afbf299fb4842668abc0bcaa18eb5121c25198cdab45559c9509fa10847fd1",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        86,
+        154,
+        493,
+        355
+      ]
+    },
+    {
+      "pose": "release",
+      "path": "assets/enemies/xeno_spitter/fireteam_elite/release/west_000.png",
+      "master": "masters/spitter_fireteam_release.png",
+      "sha256": "46c58e139d66d31f346ef80e19cfa4aa20633e1dd5ed35fa2e9d3c2e5cf97db0",
+      "masterSha256": "23c726bc7cc52b9cd11f387b55328b336186d8928364d3dd5c6a772e6f875e29",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "visibleBounds": [
+        84,
+        165,
+        492,
+        351
+      ]
+    },
+    {
+      "pose": "glob",
+      "path": "assets/vfx/spitter_acid_glob/flight/west_000.png",
+      "master": "masters/spitter_fireteam_glob.png",
+      "sha256": "77497e5873bb96fc60f66bb74a06c093b704ba80844fda0bcdf49dc4b81986c1",
+      "masterSha256": "8a6e89652097cfd0e1ccc74430acc4499c3e4a7593187831220379ec64ec7d78",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotXY": [
+        0.3125,
+        0.5
+      ],
+      "visibleBounds": [
+        39,
+        95,
+        250,
+        161
+      ]
+    }
+  ]
+}

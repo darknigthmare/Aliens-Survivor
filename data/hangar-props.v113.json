@@ -1,0 +1,280 @@
+{
+  "version": "v1.13",
+  "entity": "original_colony_hangar",
+  "entityType": "interactive_stage_props_and_terrain",
+  "technicalStatus": "integrated_in_prototype",
+  "fidelityReview": "pending_art_approval",
+  "imageCount": 9,
+  "runtime": "prototype/hangar-art.mjs",
+  "generator": "masters/hangar_v113/export.py",
+  "generatorSha256": "bf51a91eca45940488ca11b74bbda64b7682883732e1fde636e602bc7fb5dce3",
+  "files": [
+    "masters/hangar_v113/export.py"
+  ],
+  "sources": [
+    {
+      "id": "aliens-final-13",
+      "work": "Aliens (1986), scénario final de James Cameron, 23 septembre 1985",
+      "locator": "Scène 13, Operations Room / Control Block",
+      "url": "https://assets.scriptslug.com/live/pdf/scripts/aliens-1986.pdf#page=12",
+      "evidence": "La salle de contrôle contient des terminaux et des écrans. Le gabarit de cette borne, son CRT et ses deux états de couleur sont des choix du jeu."
+    },
+    {
+      "id": "aliens-final-117-118",
+      "work": "Aliens (1986), scénario final de James Cameron",
+      "locator": "Scènes 117–118, Operations et Service Tunnel – Sublevel",
+      "url": "https://assets.scriptslug.com/live/pdf/scripts/aliens-1986.pdf#page=62",
+      "evidence": "Le plan de la colonie indique une porte étanche. Dans le tunnel, une lourde porte coupe-feu en acier coulisse sur un rail. Le sas à deux vantaux du prototype est une adaptation."
+    },
+    {
+      "id": "heritage-7356-89586",
+      "work": "Heritage Auctions, lot 89586, vente 7356, 24 mars 2024",
+      "locator": "Miniatures des portes 80 et 85 de Hadley’s Hope, édition spéciale.",
+      "url": "https://entertainment.ha.com/c/catalog-print.zx?saleNo=7356",
+      "evidence": "La fiche de l’auctionneur documente des surfaces peintes et patinées, une porte jaune et une rouge. La bande ocre du sas s’inspire de ce marquage industriel. La projection supérieure et la géométrie sont propres à l’avant-poste."
+    }
+  ],
+  "visualAudit": {
+    "door": "Les montants sont identiques dans les deux vues. Les 390 colonnes centrales du PNG ouvert sont transparentes et correspondent aux quatre cases traversables du sas. Le même dessin tourne de 90° pour le second sas.",
+    "relay": "Même boîtier et même cadre. Le changement ambre/vert concerne seulement le verre du CRT et le témoin rond. À la ferme de relais et à la balise de patrouille, le changement suit terminal.activated.",
+    "archive": "Les verrous du bas sont enregistrés à la même hauteur pour les deux poses. Les archives acquises gardent un couvercle relevé, tandis que le coffre d’évolution porte des bandes ocre.",
+    "deck": "Deux textures 256 × 256 orientées au nord sont réduites à une case de 32 pixels. Les zones inondées, chaudes et de refroidissement, et les rails sont posés après le sol dans le rendu.",
+    "scope": "L’architecture horizontale, le terminal portatif, les caisses, leurs peintures d’état et les motifs de sol sont des créations pour l’avant-poste original. Leur géométrie exacte ne représente pas un relevé mesuré des accessoires du film."
+  },
+  "sprites": [
+    {
+      "entity": "colony_bulkhead",
+      "pose": "bulkhead_closed",
+      "path": "assets/environment/colony_hangar/v113/bulkhead_closed.png",
+      "sizePx": [
+        512,
+        128
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "visibleBoundingBoxPx": [
+        0,
+        25,
+        512,
+        104
+      ],
+      "sha256": "b14369161434869e6a56e22b8bbd68a96d59d90458a6b7dd5de81d6338f203f5",
+      "master": "masters/hangar_v113/bulkhead.png",
+      "masterSizePx": [
+        2172,
+        724
+      ],
+      "masterSha256": "6c6589abd5c8f145122428f0c2cc6d5b653efc1f96c08d4a4fb47e244c459d4a"
+    },
+    {
+      "entity": "colony_bulkhead",
+      "pose": "bulkhead_open",
+      "path": "assets/environment/colony_hangar/v113/bulkhead_open.png",
+      "sizePx": [
+        512,
+        128
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "visibleBoundingBoxPx": [
+        0,
+        25,
+        512,
+        104
+      ],
+      "sha256": "df029bdc8c830a480a47ae1fd3019dc6ed4754e677eefb9fbb413c1db8be7aaa",
+      "master": "masters/hangar_v113/bulkhead.png",
+      "masterSizePx": [
+        2172,
+        724
+      ],
+      "masterSha256": "6c6589abd5c8f145122428f0c2cc6d5b653efc1f96c08d4a4fb47e244c459d4a"
+    },
+    {
+      "entity": "colony_relay",
+      "pose": "relay_standby",
+      "path": "assets/environment/colony_hangar/v113/relay_standby.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "visibleBoundingBoxPx": [
+        17,
+        40,
+        495,
+        473
+      ],
+      "sha256": "1e9bd5d98acbfaf6cb4cccb8ea0250af3529db5e4e74f8d1fb5ad942fbd31639",
+      "master": "masters/hangar_v113/relay.png",
+      "masterSizePx": [
+        1312,
+        1199
+      ],
+      "masterSha256": "6ffb47b5bcd3b3222fa5a6a39b65a541d12855df3314f216fb3701499ef8ffb1"
+    },
+    {
+      "entity": "colony_relay",
+      "pose": "relay_online",
+      "path": "assets/environment/colony_hangar/v113/relay_online.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "visibleBoundingBoxPx": [
+        17,
+        40,
+        495,
+        473
+      ],
+      "sha256": "c94ea72a598a00c488c10c99b47855c3ca2070ec4295deea2537254697eac050",
+      "master": "masters/hangar_v113/relay.png",
+      "masterSizePx": [
+        1312,
+        1199
+      ],
+      "masterSha256": "6ffb47b5bcd3b3222fa5a6a39b65a541d12855df3314f216fb3701499ef8ffb1"
+    },
+    {
+      "entity": "archive_case",
+      "pose": "archive_sealed",
+      "path": "assets/environment/colony_hangar/v113/archive_sealed.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.6458333333333334
+      ],
+      "visibleBoundingBoxPx": [
+        49,
+        171,
+        463,
+        497
+      ],
+      "sha256": "ef58e1db8a4afb0aad05744403d090120c2951e1966e98088e0b72e59f057e80",
+      "master": "masters/hangar_v113/archive_case.png",
+      "masterSizePx": [
+        1774,
+        887
+      ],
+      "masterSha256": "1d4d79923e7b297f0010e6ab89b3bacdd20cbd05efff84e2532447660e74a346"
+    },
+    {
+      "entity": "archive_case",
+      "pose": "archive_open",
+      "path": "assets/environment/colony_hangar/v113/archive_open.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.6458333333333334
+      ],
+      "visibleBoundingBoxPx": [
+        46,
+        28,
+        466,
+        496
+      ],
+      "sha256": "49d306816c9e97ef8a0997f31693fb4c5cc4552484bceb1ca010440570df446c",
+      "master": "masters/hangar_v113/archive_case.png",
+      "masterSizePx": [
+        1774,
+        887
+      ],
+      "masterSha256": "1d4d79923e7b297f0010e6ab89b3bacdd20cbd05efff84e2532447660e74a346"
+    },
+    {
+      "entity": "evolution_chest",
+      "pose": "evolution_chest",
+      "path": "assets/environment/colony_hangar/v113/evolution_chest.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.6363636363636364
+      ],
+      "visibleBoundingBoxPx": [
+        49,
+        171,
+        463,
+        497
+      ],
+      "sha256": "45b496945744c5be5f8c6bc342f6c9bd45eb6427b8eec66ac3008bf0bf7924f1",
+      "master": "masters/hangar_v113/archive_case.png",
+      "masterSizePx": [
+        1774,
+        887
+      ],
+      "masterSha256": "1d4d79923e7b297f0010e6ab89b3bacdd20cbd05efff84e2532447660e74a346"
+    },
+    {
+      "entity": "colony_floor",
+      "pose": "deck_plate",
+      "path": "assets/environment/colony_hangar/v113/deck_plate.png",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotXY": [
+        0,
+        0
+      ],
+      "visibleBoundingBoxPx": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "sha256": "60181e11d5926f457952c64af9657bc4421e29eb2f4e4ca9ada132dbee60b115",
+      "master": "masters/hangar_v113/deck_plate.png",
+      "masterSizePx": [
+        1254,
+        1254
+      ],
+      "masterSha256": "61e10d05a11abd595ae99a5a8da914508f4407f69b8a6128fc9c4e486fd36a97"
+    },
+    {
+      "entity": "colony_floor",
+      "pose": "deck_grate",
+      "path": "assets/environment/colony_hangar/v113/deck_grate.png",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotXY": [
+        0,
+        0
+      ],
+      "visibleBoundingBoxPx": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "sha256": "75ab31117dd3cc3f75a4cc1060c511a903374734b9e5b31d8cf0e69c159b4741",
+      "master": "masters/hangar_v113/deck_grate.png",
+      "masterSizePx": [
+        1254,
+        1254
+      ],
+      "masterSha256": "e58f587400f363541ae7386df9e4187f91008f29697f89378d8445805adcefd8"
+    }
+  ]
+}

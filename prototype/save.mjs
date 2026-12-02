@@ -1,5 +1,5 @@
 // Versioned local save. Never stores API credentials or external assets.
-import {WARRIOR,WARRIOR_DIRECTIONS,warriorDirection,initialWarriorMotion,CONTAINMENT,HUGGER_MOTION,initialHuggerMotion,create,restoreGrid,fits,floor,DOOR_DEFS,WEAPON_DEFS,ENEMY_CAP,SLOT_CAP,PASSIVE_IDS,passiveSlots,ELITE_TIMES,TICK,TILE,MISSION_DEFS,CACHE_DEFS,FREIGHT_STACKS,RAIL_TRACKS,rebuildNav} from "./core.mjs";
+import {SPITTER_STRIDE,initialSpitterMotion,WARRIOR,WARRIOR_DIRECTIONS,warriorDirection,initialWarriorMotion,CONTAINMENT,HUGGER_MOTION,initialHuggerMotion,create,restoreGrid,fits,floor,DOOR_DEFS,WEAPON_DEFS,ENEMY_CAP,SLOT_CAP,PASSIVE_IDS,passiveSlots,ELITE_TIMES,TICK,TILE,MISSION_DEFS,CACHE_DEFS,FREIGHT_STACKS,RAIL_TRACKS,rebuildNav} from "./core.mjs";
 export const SAVE_KEY="aliens-survivor-prototype-v1";
 const VERSION=5,LAYOUT_REVISION=2,MAX_CHARS=2000000;
 const omitted=new Set(["grid","nav","navLarge","navOrigin"]);
@@ -70,12 +70,19 @@ export function restoreRun(raw){
   // Older saves already carry the aim angle; use it for the first drawn frame.
   require(record(d.p),"joueur");
   if (!Object.hasOwn(d.p,"marineHeading")) d.p.marineHeading = d.p.angle;
+  if (!Object.hasOwn(d.p,"marineTravelHeading")) d.p.marineTravelHeading = d.p.marineHeading;
+  if (!Object.hasOwn(d.p,"marineLastShot")) {
+    const age = WEAPON_DEFS.weapon_m240.interval - d.p.cooldown;
+    d.p.marineLastShot = d.weaponId === "weapon_m240" && age >= 0 && age < 7 && age <= d.tick ? d.tick - age : -1;
+  }
+  require(Number.isInteger(d.p.marineLastShot) && d.p.marineLastShot >= -1 &&
+    d.p.marineLastShot <= d.tick, "dernier tir du Marine");
   if (!Object.hasOwn(d.p,"marineStride")) d.p.marineStride = 0;
   if (!Object.hasOwn(d.p,"marineLastStep")) d.p.marineLastStep = -1;
   require(Number.isInteger(d.p.marineLastStep) && d.p.marineLastStep >= -1 &&
     d.p.marineLastStep <= d.tick, "dernier appui du Marine");
   require(d.p.marineStride >= 0 && d.p.marineStride < 40 &&
-    Math.abs(d.p.marineHeading) <= Math.PI, "orientation du Marine");
+    Math.abs(d.p.marineHeading) <= Math.PI && Math.abs(d.p.marineTravelHeading) <= Math.PI, "orientation du Marine");
   require(point(d.p)&&Object.keys(base.p).every(k=>finite(d.p[k])),"joueur");
   const p=d.p;
   require(p.r===base.p.r&&p.maxHp===base.p.maxHp&&p.mag===base.p.mag&&p.hp>=0&&p.hp<=p.maxHp&&integer(p.ammo)&&p.ammo<=p.mag&&integer(p.rank)&&p.rank>=1&&p.rank<=8&&integer(p.cadence)&&p.cadence<=5&&integer(p.armor)&&p.armor<=5&&integer(p.level)&&p.level>=1&&p.xp>=0&&["reload","cooldown","invuln","slow"].every(k=>integer(p[k])),"stats joueur");
@@ -97,6 +104,14 @@ export function restoreRun(raw){
   require(fits(s.grid,p.x,p.y,p.r),"position joueur");
   const enemyIds=new Set();
   for(const e of d.enemies){require(point(e)&&["warrior","hugger","egg","chestburster","elite","spitter","security_synth","ori_hatchling_cluster","ori_pressure_hunter","ori_hive_sentinel","ori_resin_worker","ori_acid_ambusher","ori_brine_runner","ori_slag_bulwark","ori_coolant_stalker","ori_chamber_guardian","ori_ash_guard","ori_flood_warrior","ori_drain_skimmer","ori_thermal_scout","ori_freight_runner","ori_duct_stalker","ori_conduit_lurker","ori_tunnel_burster","ori_scaffold_crawler","ori_rail_climber","ori_vacuum_stowaway"].includes(e.type)&&integer(e.id)&&e.id>0&&e.id<d.nextId&&!enemyIds.has(e.id)&&["hp","r","speed","damage","xp","nextHit","hatch"].every(k=>finite(e[k]))&&e.hp>0&&e.r>0&&e.r<=17&&e.speed>=0&&fits(s.grid,e.x,e.y,e.r),"ennemi");if(["spitter","security_synth","ori_acid_ambusher"].includes(e.type))require(integer(e.windup)&&e.windup<=(e.type==="ori_acid_ambusher"?42:36)&&integer(e.spitReady)&&finite(e.aimAngle),"attaque à distance");if(e.type==="ori_pressure_hunter")require(integer(e.chargeWindup)&&e.chargeWindup<=30&&integer(e.chargeTicks)&&e.chargeTicks<=28&&finite(e.chargeAngle)&&integer(e.chargeReady)&&integer(e.staggerUntil),"charge KESTREL");
+    if (e.type === "spitter") {
+      if (!Object.hasOwn(e,"motion")) e.motion = initialSpitterMotion(e,p);
+      const m = e.motion;
+      require(record(m) && finite(m.heading) && Math.abs(m.heading)<=Math.PI &&
+        finite(m.stride) && m.stride>=0 && m.stride<SPITTER_STRIDE &&
+        Number.isInteger(m.lastStep) && m.lastStep>=-1 && m.lastStep<=d.tick,
+        "mouvement du Cracheur");
+    }
     if (e.type === "warrior") {
       if (!Object.hasOwn(e,"motion")) e.motion = initialWarriorMotion(e,p);
       const m = e.motion;

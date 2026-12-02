@@ -1,0 +1,74 @@
+import {doorCenter, TILE} from "./core.mjs";
+
+export function loadHangarSprites() {
+  const sprites = {};
+  for (const pose of ["bulkhead_closed","bulkhead_open","relay_standby","relay_online","archive_sealed","archive_open","evolution_chest","deck_plate","deck_grate"]) {
+    const image = new Image();
+    image.src = new URL(`../assets/environment/colony_hangar/v113/${pose}.png`, import.meta.url);
+    sprites[pose] = image;
+  }
+  return sprites;
+}
+
+function drawReady(ctx, image, x, y, width, height) {
+  if (!image.complete || !image.naturalWidth) return false;
+  ctx.drawImage(image, x, y, width, height);
+  return true;
+}
+
+export function drawDeckTile(ctx, floor, x, y, sprites) {
+  // Service grates meet along short strips at fixed world coordinates.
+  const texture = y % 7 === 0 && x % 9 < 4 ? sprites.deck_grate : sprites.deck_plate;
+  if (floor && drawReady(ctx, texture, x*TILE, y*TILE, TILE, TILE)) return;
+  ctx.fillStyle = floor ? "#344145" : "#151e23";
+  ctx.fillRect(x*TILE, y*TILE, TILE, TILE);
+  ctx.strokeStyle = floor ? "#3e4d50" : "#1a242a";
+  ctx.strokeRect(x*TILE, y*TILE, TILE, TILE);
+}
+
+export function drawBulkhead(ctx, def, open, sprites) {
+  const center = doorCenter(def);
+  const length = Math.max(def.w, def.h) * TILE;
+  const depth = Math.min(def.w, def.h) * TILE;
+  ctx.save();
+  ctx.translate(center.x, center.y);
+  if (def.h > def.w) ctx.rotate(Math.PI / 2);
+  const sprite = open ? sprites.bulkhead_open : sprites.bulkhead_closed;
+  // The inner 390 of 512 pixels span the physical opening. Fixed jambs
+  // sit on the neighbouring walls even when all four door cells are clear.
+  const spriteWidth = length * 512 / 390;
+  if (!drawReady(ctx, sprite, -spriteWidth/2, -depth/2, spriteWidth, depth)) {
+    ctx.fillStyle = open ? "#85d7ad" : "#9b6743";
+    if (open) {
+      ctx.fillRect(-length/2-depth/2, -depth/2, depth/2, depth);
+      ctx.fillRect(length/2, -depth/2, depth/2, depth);
+    } else {
+      ctx.fillRect(-length/2, -depth/2, length, depth);
+    }
+  }
+  ctx.restore();
+}
+
+export function drawRelay(ctx, relay, sprites) {
+  const sprite = relay.activated ? sprites.relay_online : sprites.relay_standby;
+  if (!drawReady(ctx, sprite, relay.x-22, relay.y-22, 44, 44)) {
+    ctx.fillStyle = relay.activated ? "#3b8063" : "#b78436";
+    ctx.fillRect(relay.x-12, relay.y-12, 24, 24);
+  }
+}
+
+export function drawArchive(ctx, cache, sprites) {
+  const sprite = cache.claimed ? sprites.archive_open : sprites.archive_sealed;
+  // Both PNGs share a base anchor below the raised lid.
+  if (!drawReady(ctx, sprite, cache.x-24, cache.y-31, 48, 48)) {
+    ctx.fillStyle = cache.claimed ? "#414b53" : "#88a5d1";
+    ctx.fillRect(cache.x-9, cache.y-9, 18, 18);
+  }
+}
+
+export function drawEvolutionChest(ctx, chest, sprites) {
+  if (!drawReady(ctx, sprites.evolution_chest, chest.x-22, chest.y-28, 44, 44)) {
+    ctx.fillStyle = "#d5ac4d";
+    ctx.fillRect(chest.x-8, chest.y-6, 16, 12);
+  }
+}

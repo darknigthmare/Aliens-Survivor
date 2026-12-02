@@ -1,0 +1,42 @@
+{
+  "version": "v1.13",
+  "entity": "colonial_marine_original",
+  "sizePx": [
+    512,
+    512
+  ],
+  "referenceRegistry": "data/franchise/references/aliens-1986-uscm-equipment-multiview-v111.json",
+  "referenceRegistrySha256": "1032f0d08f9033d1cc514daa6d352fb75ef7e86954f14aa37ae455146cb5a9f8",
+  "fidelityReview": "original_sidearm_and_reconstructed_overhead_costume",
+  "notes": "Le Marine et son équipement de service sont des créations du jeu. L’armure et le casque reprennent le Marine v1.11. Les mains et la silhouette du pistolet ont été redessinées. Calage du master 1254 × 1254 sur un carré de 320 px à (163, 87) dans le canevas 512 avec nettoyage de l’alpha parasite. Le buste de tir garde le bassin, le casque et la ceinture fixes. Le recul porte sur les bras et le pistolet.",
+  "sprites": [
+    {
+      "pose": "service_pistol",
+      "part": "torso",
+      "facing": "east",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/torso/service_pistol.png",
+      "sha256": "b5798076499e266e9d11dd153f7fc656bad9bc6ec8f8d783024e9e76cda3607c",
+      "master": "masters/colonial_marine_service_pistol_east.png",
+      "masterSha256": "b9c1e8dd2de693b7353689e99a45c0f2f88aff8cb22ecd4b7911894320bef62c"
+    },
+    {
+      "pose": "service_pistol_fire",
+      "part": "torso",
+      "facing": "east",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/torso/service_pistol_fire.png",
+      "sha256": "d3ca7b683dc89191ec3ffaef3b6177ff1b2f47bac9291d244b66e2c9c0d94975",
+      "master": "masters/colonial_marine_service_pistol_east.png",
+      "masterSha256": "b9c1e8dd2de693b7353689e99a45c0f2f88aff8cb22ecd4b7911894320bef62c"
+    }
+  ],
+  "generator": "masters/marine_service_pistol_layers.py",
+  "generatorSha256": "f6514a829312ee6eb7d2d4ac103386ab153ec0e7925b6dc7783c2ecd10c0dcd9"
+}
