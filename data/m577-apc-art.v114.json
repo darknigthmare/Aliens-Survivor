@@ -1,0 +1,179 @@
+{
+  "version": "v1.14",
+  "entity": "m577_apc",
+  "entityType": "vehicle",
+  "continuity": "F86",
+  "baseVehicleId": "tantalus-vehicle-seed:01",
+  "work": "Aliens (James Cameron, 1986)",
+  "technicalStatus": "articulated_viewer",
+  "fidelityReview": "pending_art_approval",
+  "nativeMaster": "masters/m577_apc_layers.png",
+  "nativeMasterSha256": "afe44c89e4d2b4885f53a8eeb38db7b63178cfc7ab92b89225e4e205056d9617",
+  "generator": "masters/m577_apc_export.py",
+  "generatorSha256": "bfab7cee39d993cf993a10deb1b8d41a9bbce9f9e59d5904082cc07e35e8b0ff",
+  "files": [
+    "docs/art/M577_APC_V114.webp"
+  ],
+  "projection": "Vue zénithale orthographique, avant à l’est. Les deux PNG utilisent la même densité de pixels.",
+  "imageCount": 2,
+  "drawOrder": [
+    "hull",
+    "roof_turret"
+  ],
+  "preview": "prototype/index.html#m577",
+  "scale": {
+    "visibleHullEnvelopePx": [
+      480,
+      176
+    ],
+    "visibleLengthWidthRatio": 2.73,
+    "suggestedGameScale": 0.4,
+    "note": "La forme est recalée sur le plan de fabrication photographié. L’emprise à l’écran est un choix de jeu. Les dimensions du lot Propstore ne fixent pas une longueur canonique du véhicule."
+  },
+  "mounts": {
+    "roof_turret": {
+      "parent": "hull",
+      "parentAnchorPx": [
+        112,
+        128
+      ],
+      "childPivotPx": [
+        128,
+        128
+      ],
+      "zeroFacing": "east"
+    }
+  },
+  "sources": [
+    {
+      "id": "F86-APC-model",
+      "publisher": "Propstore",
+      "title": "Light-up Remote-controlled Photo-matched 1/12th-scale APC Model Miniature, Londres 2023, lot 6",
+      "url": "https://propstore.com/product/aliens-1986/lot-6-light-up-remote-controlled-photo-matched-1-12th-scale-apc-model-miniature-and-collection-of-production-materials/",
+      "locator": "Maquette documentée pour la dépose sur LV-426 et la vue aérienne à l’entrée du processeur. Photographies du lot.",
+      "evidence": "Le profil conserve quatre roues encastrées, un glacis presque nu et une niche avant asymétrique. La notice décrit le déplacement de la tourelle supérieure sur l’arrière. Le véhicule restauré présente notamment un tube remplacé et des pneus de rechange de production.",
+      "views": [
+        {
+          "position": 1,
+          "url": "https://images.propstore.com/df52cb8662710cdc64e26dc88efb30a1-1.jpg",
+          "view": "Trois quarts avant"
+        },
+        {
+          "position": 4,
+          "url": "https://images.propstore.com/6be90801cba563ed9db3fe5942e6a1fe-1.jpg",
+          "view": "Face et décalage du petit tambour avant"
+        },
+        {
+          "position": 7,
+          "url": "https://images.propstore.com/41a96c35326edec5146cb28e3466c738-1.jpg",
+          "view": "Deux tubes de la tourelle de toit"
+        },
+        {
+          "position": 9,
+          "url": "https://images.propstore.com/b5b6af46fd7f98db005b6f341429d2be-1.jpg",
+          "view": "Tourelle et sa fixation"
+        },
+        {
+          "position": 14,
+          "url": "https://images.propstore.com/a4f7a48b31748cd20bbd0c4d34902e7f-1.jpg",
+          "view": "Profil"
+        },
+        {
+          "position": 15,
+          "url": "https://images.propstore.com/c206ec68a787ebba9a53d20f7d3b65bc-1.jpg",
+          "view": "Trois quarts arrière côté panneau"
+        },
+        {
+          "position": 19,
+          "url": "https://images.propstore.com/1e66480d692705b28ddedc751a40dd8f-1.jpg",
+          "view": "Trois quarts arrière côté porte"
+        }
+      ]
+    },
+    {
+      "id": "F86-APC-blueprint",
+      "publisher": "Propstore",
+      "title": "Hand-Drawn M577 Armored Personnel Carrier (A.P.C.) Blueprint, Los Angeles 2022, lot 17",
+      "url": "https://propstore.com/product/aliens-1986/lot-17-hand-drawn-m577-armored-personnel-carrier-a-p-c-blueprint/",
+      "image": "https://images.propstore.com/4ac82f58093a556edcbcc16fbc5c6658-1.jpg",
+      "locator": "Vue en plan en bas à gauche de la feuille.",
+      "evidence": "Le dessin de production permet de comparer la longueur au maître-bau, la coupe de l’étrave, la position de la tourelle et son gabarit par rapport au toit."
+    }
+  ],
+  "scope": {
+    "verifiedDetails": [
+      "Quatre passages de roues aux extrémités du châssis",
+      "Tambour à droite du véhicule dans le décrochement avant",
+      "Tourelle de toit anguleuse à deux tubes, fixée à l’arrière",
+      "Palette brun olive mate et pneus à relief visible"
+    ],
+    "reconstructed": [
+      "Répartition des panneaux et des salissures du toit",
+      "Palier dégagé sous la tourelle",
+      "Pivot de jeu et position des axes en projection verticale"
+    ],
+    "open": [
+      "Validation artistique par comparaison en jeu",
+      "Coulissement de la tourelle vers la poupe",
+      "Animation indépendante des roues, de la porte latérale et de la tourelle frontale",
+      "États immobilisé et endommagé"
+    ]
+  },
+  "sourcePrompt": "Reprojeter les photos de la maquette M577 en vue zénithale vers l’est, en brun olive mat. Sur un fond transparent, séparer la caisse sans tourelle supérieure et la tourelle arrière à deux tubes. Conserver le tambour avant à droite, les quatre roues et les surfaces de toit planes.",
+  "sprites": [
+    {
+      "pose": "idle",
+      "part": "hull",
+      "facing": "east",
+      "sizePx": [
+        512,
+        256
+      ],
+      "pivotPx": [
+        256,
+        128
+      ],
+      "boundsPx": [
+        16,
+        40,
+        496,
+        216
+      ],
+      "path": "assets/vehicles/m577_apc/aliens_1986/hull/east_000.png",
+      "sha256": "0d90df9937c76f4d7ec169e83febe2eca3eb6bcd2528e68ad99c782ddb8ec9f2",
+      "master": "masters/m577_apc_layers.png",
+      "masterSha256": "afe44c89e4d2b4885f53a8eeb38db7b63178cfc7ab92b89225e4e205056d9617",
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "pose": "idle",
+      "part": "roof_turret",
+      "facing": "east",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotPx": [
+        128,
+        128
+      ],
+      "boundsPx": [
+        98,
+        82,
+        235,
+        174
+      ],
+      "path": "assets/vehicles/m577_apc/aliens_1986/roof_turret/east_000.png",
+      "sha256": "d04e3257f53927fe6859544199c02606b06322659e5cd8cafa851d4b8e16b876",
+      "master": "masters/m577_apc_layers.png",
+      "masterSha256": "afe44c89e4d2b4885f53a8eeb38db7b63178cfc7ab92b89225e4e205056d9617",
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import {TICK,TILE,COLS,ROWS,ROOMS,DURATION,create,step,choose,WEAPON_DEFS,offerLabel,passiveSlots,PASSIVE_IDS,PASSIVE_LABELS,passiveRank,DOOR_DEFS,MISSION_DEFS,cacheCount,canExtract,FLOODED_ZONES,COOLANT_BANKS,HEAT_ZONES,FREIGHT_STACKS,VENT_NODES,TUNNEL_NODES,SCAFFOLD_POSTS,RAIL_TRACKS,HULL_HATCH,isEnemyConcealed} from "./core.mjs";
+import {TICK,TILE,COLS,ROWS,ROOMS,DURATION,create,step,choose,WEAPON_DEFS,offerLabel,passiveSlots,PASSIVE_IDS,PASSIVE_LABELS,passiveRank,DOOR_DEFS,MISSION_DEFS,cacheCount,canExtract,TUNNEL_NODES,SCAFFOLD_POSTS,RAIL_TRACKS,HULL_HATCH,isEnemyConcealed} from "./core.mjs";
 import {SAVE_KEY,serializeRun,restoreRun} from "./save.mjs";
 import {sampleGamepad} from "./gamepad.mjs";
 import {drawEgg, loadEggSprites, drawFacehugger, loadFacehuggerSprites} from "./ovomorph.mjs";
@@ -7,13 +7,17 @@ import { drawSentry, loadSentrySprites } from "./sentry.mjs";
 import {loadContainmentSprites, drawContainmentSite, drawChestburster, containmentMessage} from "./containment.mjs";
 import {drawWarrior,loadWarriorSprites,warriorDrillMessage} from "./warrior.mjs";
 import {drawSpitter, drawSpitterShot, loadSpitterSprites} from "./spitter-art.mjs";
+import {initM577Viewer} from "./m577-viewer.mjs";
 import {drawMarine, loadMarineSprites} from "./marine.mjs";
 
 import {drawAcid, loadAcidSprites} from "./acid.mjs";
+import {loadOutpostFixtures, drawOutpostFixtures, drawFloorZones} from "./outpost-fixtures.mjs";
 import {loadHangarSprites, drawDeckTile, drawBulkhead, drawRelay, drawArchive, drawEvolutionChest} from "./hangar-art.mjs";
 
+initM577Viewer();
 const acidSprites = loadAcidSprites();
 const hangarSprites = loadHangarSprites();
+const outpostFixtures = loadOutpostFixtures();
 const marineSprites = loadMarineSprites();
 const spitterSprites = loadSpitterSprites();
 const warriorSprites = loadWarriorSprites();
@@ -25,7 +29,7 @@ const facehuggerSprites = loadFacehuggerSprites();
 const canvas=document.querySelector("#game"),ctx=canvas.getContext("2d"),hud=document.querySelector("#hud"),status=document.querySelector("#status"),choices=document.querySelector("#choices");
 let s=create(),keys=new Set(),last=performance.now(),acc=0,previous="",reload=false,interact=false,deploy=false,door=false;
 const keymap={w:"up",z:"up",arrowup:"up",a:"left",q:"left",arrowleft:"left",s:"down",arrowdown:"down",d:"right",arrowright:"right"};
-addEventListener("keydown",e=>{const k=e.key.toLowerCase();if(e.target instanceof HTMLSelectElement && k.startsWith("arrow"))return;if(keymap[k]){keys.add(keymap[k]);e.preventDefault();}if(!e.repeat){if(k==="r")reload=true;if(k==="e")interact=true;if(k==="f")deploy=true;if(k==="g")door=true;if(k==="p")toggle();}});
+addEventListener("keydown",e=>{const k=e.key.toLowerCase();if(e.target.closest?.("#m577") || (e.target instanceof HTMLSelectElement && k.startsWith("arrow")))return;if(keymap[k]){keys.add(keymap[k]);e.preventDefault();}if(!e.repeat){if(k==="r")reload=true;if(k==="e")interact=true;if(k==="f")deploy=true;if(k==="g")door=true;if(k==="p")toggle();}});
 addEventListener("keyup",e=>keys.delete(keymap[e.key.toLowerCase()]));
 let padSample = null;
 let gamepadAllowed = true;
@@ -162,11 +166,8 @@ function render(){
       drawDeckTile(ctx,s.grid[y*COLS+x],x,y,hangarSprites);
     }
   }
-  for(const z of FLOODED_ZONES){ctx.fillStyle="#315b7077";ctx.fillRect(z.x*TILE,z.y*TILE,z.w*TILE,z.h*TILE);}
-  for(const z of COOLANT_BANKS){ctx.fillStyle="#a8c4ce38";ctx.fillRect(z.x*TILE,z.y*TILE,z.w*TILE,z.h*TILE);}
-  for(const z of HEAT_ZONES){ctx.fillStyle="#9f583f77";ctx.fillRect(z.x*TILE,z.y*TILE,z.w*TILE,z.h*TILE);}
-  for(const z of FREIGHT_STACKS){ctx.fillStyle="#48545f";ctx.fillRect(z.x*TILE,z.y*TILE,z.w*TILE,z.h*TILE);ctx.strokeStyle="#be9d73";ctx.strokeRect(z.x*TILE,z.y*TILE,z.w*TILE,z.h*TILE);}
-  for(const v of VENT_NODES){ctx.fillStyle="#718177";ctx.fillRect(v.x-12,v.y-7,24,14);ctx.strokeStyle="#b9c9b9";ctx.strokeRect(v.x-12,v.y-7,24,14);}
+  drawFloorZones(ctx,outpostFixtures);
+  drawOutpostFixtures(ctx,outpostFixtures,containment);
   for(const v of TUNNEL_NODES)circle(v.x,v.y,12,"#3d3128","#a99066");
   for(const v of SCAFFOLD_POSTS){ctx.strokeStyle="#c7a86c";ctx.strokeRect(v.x-11,v.y-11,22,22);}
   for(const rail of RAIL_TRACKS){ctx.beginPath();ctx.moveTo(rail.from.x,rail.from.y);ctx.lineTo(rail.to.x,rail.to.y);ctx.strokeStyle="#8196a9";ctx.lineWidth=5;ctx.stroke();ctx.lineWidth=1;}

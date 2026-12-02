@@ -1,0 +1,91 @@
+{
+  "version": "v1.14",
+  "entity": "colonial_marine_original",
+  "equipment": "weapon_m56",
+  "work": "Aliens (1986)",
+  "technicalStatus": "integrated_in_prototype",
+  "fidelityReview": "pending_art_approval",
+  "authoredFacing": "east",
+  "sizePx": [
+    512,
+    512
+  ],
+  "gameplayCellSizePx": 72,
+  "pivotPx": [
+    256,
+    256
+  ],
+  "generator": "masters/marine_smartgun_layers.py",
+  "generatorSha256": "6e50106cfa9734cacc0029a75af64106bf238f69d0b015ae2317a8851009d29e",
+  "referenceRegistry": "data/franchise/references/aliens-1986-uscm-equipment-multiview-v111.json",
+  "referenceRegistrySha256": "1032f0d08f9033d1cc514daa6d352fb75ef7e86954f14aa37ae455146cb5a9f8",
+  "sources": [
+    {
+      "work": "Propstore Collection, Smartgun",
+      "url": "https://propstore.com/the-prop-store-collection/aliens/smartgun/",
+      "view": "Vue trois quarts de la pièce conservée, collection-item_03.jpg",
+      "observation": "La carcasse allongée, le renfort ajouré et la poignée transversale guident la silhouette. Propstore indique que le modèle exposé a été restauré."
+    },
+    {
+      "work": "Propstore, lot 7, oculaire de Vasquez",
+      "url": "https://propstoreauction.com/lot-details/index/catalog/319/lot/88710",
+      "view": "Accessoire identifié à bord du Sulaco",
+      "observation": "La notice décrit la sangle réglable, l’oculaire et le microphone. Leur placement vu de dessus est reconstitué pour le personnage du jeu."
+    }
+  ],
+  "visualAudit": {
+    "pivot": "Les deux masters partagent le même cadrage et le point de taille (215,455). Les exportations utilisent la même translation et le même facteur. Les jambes v1.13 conservent leur cellule de 56 pixels. La cellule du buste mesure 72 pixels pour laisser place au canon.",
+    "pose": "Le Marine de Survivor porte le M56 à la hanche, avec harnais, bras articulé et viseur. Le poignet et le canon reculent à la seconde pose. Les deux bustes sont des peintures originales.",
+    "limits": "Le gabarit du Marine, sa tenue, la position plongeante de la visée et l’amplitude du recul sont des adaptations. Les cotes du harnais et le mouvement filmé restent à comparer. La rotation en jeu utilise une seule vue peinte."
+  },
+  "sprites": [
+    {
+      "pose": "m56",
+      "part": "torso",
+      "facing": "east",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/torso/m56.png",
+      "sha256": "05c54e50324bb2c11ce0b7623dfa44b8c620b076b8133f51d3d75197b6a5c5bc",
+      "master": "masters/colonial_marine_m56_ready.png",
+      "masterSizePx": [
+        1774,
+        887
+      ],
+      "masterSha256": "b6f6f71449c8d8a5b6a27892dff1f0ef30da19f09443a9a4af4b16fb66c4ac9d",
+      "boundsPx": [
+        224,
+        186,
+        504,
+        323
+      ],
+      "sourcePrompt": "Game asset edit for Aliens: Survivor. Use image 1 as reference for the game's precise camera, east-facing pose, body proportions, subdued brown-olive colour, soft upper left key light, close photographic pixel-painted realism. Image 2 is only a visual reference for the 1986 Aliens M56 Smartgun film prop silhouette. Paint ONE completely isolated TOP torso layer, waist up including arms and a full-length M56 smartgun carried at one hip on a dark olive shoulder vest with an externally visible articulated balanced support arm. A tight fabric cap or short dark hair and a small dark monocular targeting headset in place of the rifleman's helmet, a clearly differentiated broad load-bearing vest, mottled fatigue sleeves, worn black metal two-hand control grips, external triangular braces along the barrel, short slotted muzzle, no rifle-style shoulder stock. Orthographic straight overhead, crown of head and shoulders and back dominate, never face the viewer. Marine facing RIGHT (east), spine runs west to east, shoulders on a vertical axis, muzzle pointing horizontally RIGHT. Render ONLY the complete buste and gear ending at the lower back/belt, NO pelvis, thighs, legs, feet, floor, shadow outside the silhouette or background, no flash. It is a separable upper-body game sprite. The torso bulk is on the LEFT half of the image with the long full weapon extending into the RIGHT half, composition centered around whole cutout, generous padding including muzzle. A clean coherent opaque cutout with genuinely transparent outside, all extremities inside canvas, no diagrams, no text, no labels, no copied reference photography, no vignette or frame. Single master image."
+    },
+    {
+      "pose": "m56_fire",
+      "part": "torso",
+      "facing": "east",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/torso/m56_fire.png",
+      "sha256": "0eec900dbdec9f46f341a720622972890506de7091feac523e485d774424bdc4",
+      "master": "masters/colonial_marine_m56_fire.png",
+      "masterSizePx": [
+        1774,
+        887
+      ],
+      "masterSha256": "6313ca11d31a97f31d2ce43fa4d9553661ea0269fb2f8438c9503b1ad12d3772",
+      "boundsPx": [
+        225,
+        193,
+        498,
+        319
+      ],
+      "sourcePrompt": "Create frame 2 of a two-frame sprite animation in the exact same locked top-down camera. Image 1 is the previous frame; retain this same anonymous Aliens 1986 M56 smartgunner identically, same anatomy, materials, wrist loops, headgear, silhouette, same relative widths and weapon length. Only change the posture into a subtle firing brace: the gun and hands kick back a short distance (about 5% of gun length) toward the operator's abdomen, elbows bend, stabiliser arm subtly folds, shoulders tighten while lower back at far left and targeting-headset crown hold their positions. Preserve horizontal muzzle direction right. Do not add a muzzle flash, casings, smoke, light, floor shadow, or legs. Output one top-down photorealistic painted game torso sprite on true transparent background, all extremities intact, no other elements, same wide landscape framing and same camera scale as previous. Keep the waist and two shoulders anchored. No frame sheet."
+    }
+  ]
+}

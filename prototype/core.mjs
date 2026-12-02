@@ -462,8 +462,8 @@ function anchorPulse(s,e,kind,radius){
     x:e.x,y:e.y,angle:0,range:radius,half:Math.PI,until:s.tick+12,kind
   });
 }
-function marineAimsAtTarget(id) {
-  return id === "weapon_m41a" || id === "weapon_m240" || id === "weapon_pistol";
+export function marineAimsAtTarget(id) {
+  return id === "weapon_m41a" || id === "weapon_m56" || id === "weapon_m240" || id === "weapon_pistol";
 }
 
 function fireWeapon(s,id,state,evolved,manualReload=false){

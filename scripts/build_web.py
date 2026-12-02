@@ -23,7 +23,9 @@ def build():
     # Keep the modules next to the original entry page so relative sprite URLs
     # resolve the same way on the website and on a local development server.
     index = (prototype / "index.html").read_text(encoding="utf-8")
-    (OUT / "index.html").write_text(index.replace('src="./view.mjs"', 'src="./prototype/view.mjs"'), encoding="utf-8")
+    index = index.replace('src="./view.mjs"', 'src="./prototype/view.mjs"')
+    index = index.replace('href="./galerie-marine.html"', 'href="./prototype/galerie-marine.html"')
+    (OUT / "index.html").write_text(index, encoding="utf-8")
 
 
 if __name__ == "__main__":

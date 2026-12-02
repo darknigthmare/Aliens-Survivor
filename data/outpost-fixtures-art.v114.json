@@ -1,0 +1,221 @@
+{
+  "version": "v1.14",
+  "entity": "outpost_static_fixtures",
+  "entityType": "stage_props_and_floor_materials",
+  "continuity": "ORI",
+  "technicalStatus": "integrated_in_prototype",
+  "fidelityReview": "pending_art_approval",
+  "imageCount": 5,
+  "runtime": "prototype/outpost-fixtures.mjs",
+  "generator": "masters/outpost_fixtures_v114/export.py",
+  "generatorSha256": "704ceea22d238d14b6a7b8b9cc6bebd4b9be8dff6f37420a9aef26fa1048982b",
+  "sources": [
+    {
+      "id": "f86-cargo",
+      "work": "Aliens, scénario de James Cameron du 23 septembre 1985",
+      "locator": "Scènes 36 et 38, Loading Bay / Cargo Lock, page 26 du PDF",
+      "url": "https://assets.scriptslug.com/live/pdf/scripts/aliens-1986.pdf#page=26",
+      "evidence": "Le quai du Sulaco accueille une opération de chargement. Ripley soulève un module de fret avec le Power Loader."
+    },
+    {
+      "id": "f86-vent",
+      "work": "Aliens, scénario de James Cameron du 23 septembre 1985",
+      "locator": "Évacuation par la ventilation et sous-sol où se trouve Newt, page 92 du PDF",
+      "url": "https://assets.scriptslug.com/live/pdf/scripts/aliens-1986.pdf#page=92",
+      "evidence": "Hicks sort par une grille de ventilation vers un palier. Une autre grille éclaire le sous-sol où se trouve Newt."
+    },
+    {
+      "id": "ori-outpost-zones",
+      "work": "Aliens: Survivor, avant-poste original",
+      "locator": "prototype/core.mjs, FLOODED_ZONES, COOLANT_BANKS et HEAT_ZONES (v1.13)",
+      "url": "https://github.com/darknigthmare/Aliens-Survivor/blob/bbdbcacbbe353712e3b05b4f1ba0b25f549115c7/prototype/core.mjs#L60-L74",
+      "evidence": "Les zones et leur étendue existent dans la simulation. Le bleu de l’eau, le givre pâle et le cuivre de la zone chaude développent les couleurs du prototype."
+    }
+  ],
+  "visualAudit": {
+    "projection": "Les deux dessins emploient une projection plongeante fixe avec les arêtes principales alignées sur les axes du niveau. Les reflets des arêtes supérieures gauches restent cohérents avec les dalles et les accessoires existants.",
+    "limits": "Le scénario documente les fonctions et le contexte des accessoires. Le format des caisses du quai, leurs nervures, les sangles ocre, la forme des persiennes et les couleurs sont des choix artistiques pour cet avant-poste original. La géométrie précise des accessoires filmés reste à vérifier.",
+    "alpha": "Le détourage conserve les coins transparents et les interstices opaques des persiennes. Les données de collision proviennent de la grille du niveau.",
+    "surfaces": "La teinte, la texture et l’opacité des trois matières ont été réglées pour le jeu. Le sous-sol inondé est attesté page 92 du scénario. Le givre des bancs de refroidissement et l’oxydation des zones chaudes sont propres à cet avant-poste.",
+    "repeat": "Les bords RGBA opposés sont identiques, pixel pour pixel, sur les exports de 256 px. Après réduction à 64 px et composition sur un fond #384448, les écarts quadratiques moyens de chaque canal à la jointure sont inférieurs aux écarts moyens entre pixels voisins à l’intérieur, sur les deux axes."
+  },
+  "sprites": [
+    {
+      "entity": "freight_stack",
+      "pose": "fixed",
+      "path": "assets/environment/colony_hangar/v114/freight_stack.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0,
+        0
+      ],
+      "worldSizePx": [
+        96,
+        96
+      ],
+      "visibleBoundingBoxPx": [
+        1,
+        0,
+        510,
+        512
+      ],
+      "sha256": "eb7f4a1456109276c0bfe73008576f8ee79374dc68a73b1593e4e3aca6618fb9",
+      "master": "masters/outpost_fixtures_v114/freight_stack.png",
+      "masterSizePx": [
+        1254,
+        1254
+      ],
+      "masterSha256": "73e9bf57bae808e3a0005ab0e658cb339e90374f2cedc23310eb4855966a4722",
+      "reference": "f86-cargo",
+      "notes": "Quatre grandes caisses sanglées sur palette orientées selon le quai. Les piles occupent chacune trois cases bloquées par trois.",
+      "sourcePrompt": "Use case: stylized-concept. A single finished realistic HD hand-painted game sprite. Two-by-two block of four abutting and secured weathered industrial shipping crates on a single roughly square, very low grated cargo pallet. Orthographic bird's-eye view, looking straight down at the crate tops, north edges perfectly horizontal; no isometric diamond or vanishing points. One shorter rectangular case may sit above one lid, still well inside outer footprint. Credible practical hardware of a 1986 Aliens (James Cameron) colony cargo hangar: dull blue-gray pressed metal and grey-olive transport cases, broad raised channels, two faded ochre load-binding straps, scuffed steel corner protectors, imperfect dusty grime, muted worn paint. Broad silhouettes and varied lid rib directions read at 96 pixels. Light from upper left; crisp self-shadow and little sidewall visible only towards viewer. Keep every part inside a compact square block occupying most of the square canvas, small clear margin around its four sides. One cutout object on genuinely transparent background, no surface or cast background shadow, no surrounding scenery, text, decals with lettering, labels, watermark, people, neon, or display board."
+    },
+    {
+      "entity": "vent_grille",
+      "pose": "fixed",
+      "path": "assets/environment/colony_hangar/v114/vent_grille.png",
+      "sizePx": [
+        384,
+        224
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "worldSizePx": [
+        24,
+        14
+      ],
+      "visibleBoundingBoxPx": [
+        0,
+        2,
+        384,
+        221
+      ],
+      "sha256": "83cf480e8ef418915012c3051beb2c023e2596c9ac57313347513a0157476837",
+      "master": "masters/outpost_fixtures_v114/vent_grille.png",
+      "masterSizePx": [
+        1635,
+        962
+      ],
+      "masterSha256": "d8e2a5ffe9417ac7b03b0111c2a9c972f0f790d918a3e5e9ec853dcf9b8bf3df",
+      "reference": "f86-vent",
+      "notes": "Les persiennes, les interstices sombres et le cadre forment une bouche au centre du point de passage. Le volet interactif du contrat Confinement utilise ses propres poses.",
+      "sourcePrompt": "Use case: stylized-concept. Single finished game sprite: weathered rectangular floor-mounted air duct grille serving a workmanlike industrial colony in James Cameron's Aliens (1986). Authentic lived-in practical movie-set hardware from the mid-1980s. Rectangular wide silhouette about 1.7 times wider than tall, perfectly horizontal edges, near-vertical orthographic camera looking straight down. A thick raised bevelled steel frame, clipped corners with four recessed screws, five broad, parallel dull sage-gray louvers running horizontally with dark gaps like a recessed air shaft, dark oxidised backing. One louver has worn dull silver at the edge. Diffuse cold light from upper left, restrained edge contrast, crisp readable silhouette even at 24×14. Not a fan. HD realistic hand-painted texture of a tangible heavy object; faithful to the industrial art direction of the film. Fully isolated single integral fixture, little transparent padding, genuine transparent background outside the frame, opaque shadowed gaps between louvers, no floor, pedestal, alternate views, text, labels, or scene."
+    },
+    {
+      "entity": "flooded_floor",
+      "pose": "repeat",
+      "path": "assets/environment/colony_hangar/v114/flooded_floor.png",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotXY": [
+        0,
+        0
+      ],
+      "worldSizePx": [
+        64,
+        64
+      ],
+      "visibleBoundingBoxPx": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "alphaRange": [
+        107,
+        188
+      ],
+      "sha256": "d37732838eed3785f3697e7433ff89ff25322d13eb1547b8c4c5e7245c99a549",
+      "master": "masters/outpost_fixtures_v114/flooded_floor.png",
+      "masterSizePx": [
+        1254,
+        1254
+      ],
+      "masterSha256": "59f48039ac1cce0705103de00f7e6145625b146f6e159ae3f0327a2552a5bc6d",
+      "reference": "ori-outpost-zones",
+      "notes": "Reflets bleus et ondulations sur le pont inondé.",
+      "sourcePrompt": "Use case: stylized-concept. Seamless square repeating material texture seen from a perfectly vertical orthographic camera, a close-up of shallow cold blue-grey floodwater lying over a dark steel industrial deck in the battered terraforming colony of James Cameron’s Aliens (1986). The image is water surface only: fine intersecting broken capillary ripples, two or three much broader incomplete ripple arcs and subtle distorted reflected steel-blue highlights. Desaturated cold teal blue balanced values, most of the surface dark blue-grey. Legible at the small scale of a 32px floor tile. A single texture filling every edge, tileable in both directions, even light across the whole surface, no vignette, no perspective, no ground plane, no horizon or floor seams, no objects, text, symbols, ducts, or border. Matte realistic cinematographic set material. A flat opaque monochrome-blue texture input, no transparency."
+    },
+    {
+      "entity": "coolant_floor",
+      "pose": "repeat",
+      "path": "assets/environment/colony_hangar/v114/coolant_floor.png",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotXY": [
+        0,
+        0
+      ],
+      "worldSizePx": [
+        64,
+        64
+      ],
+      "visibleBoundingBoxPx": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "alphaRange": [
+        36,
+        156
+      ],
+      "sha256": "4d0d57a29b891bfeeb283764d7284ec89af6793696541542b5175260205dd2c6",
+      "master": "masters/outpost_fixtures_v114/coolant_floor.png",
+      "masterSizePx": [
+        1254,
+        1254
+      ],
+      "masterSha256": "a6fe6b5417ef00c35efe722c4c5db7120c3e46929802b4a21675529ab15e2023",
+      "reference": "ori-outpost-zones",
+      "notes": "Ramifications de givre clair sur le métal de refroidissement.",
+      "sourcePrompt": "Use case: stylized-concept. Create one seamless square tileable surface material viewed vertically from directly above, at the scale of a floor tile in an Aliens 1986 industrial coolant service bay. Brittle thin hoarfrost on worn, dark cold metal: broad small fields of pale blue-gray crystalline rime feather into exposure of the darker metal, fine branching dendritic streaks, a few sharper ice veins. Solid readability both at full size and a 32px game tile. Open, uneven coverage, modest contrast, grey-green silvery highlights subtly desaturated; avoid snowdrifts, piles, ice cubes or large distinct emblems. Uniform photographic soft light, completely planar single surface filling all four edges, perfectly repeatable along both axes. No perspective, horizon, discrete objects, borders, text, labels, pipes, bolts, seams or vignette. Photorealistic film-set material swatch. Opaque."
+    },
+    {
+      "entity": "heat_floor",
+      "pose": "repeat",
+      "path": "assets/environment/colony_hangar/v114/heat_floor.png",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotXY": [
+        0,
+        0
+      ],
+      "worldSizePx": [
+        64,
+        64
+      ],
+      "visibleBoundingBoxPx": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "alphaRange": [
+        79,
+        172
+      ],
+      "sha256": "954a4d5d3bfb9be6f9233e72a0f7a4368687dc8433c113b0955833acbfeb6d44",
+      "master": "masters/outpost_fixtures_v114/heat_floor.png",
+      "masterSizePx": [
+        1254,
+        1254
+      ],
+      "masterSha256": "4aaab0af0f85fd0223d3e2d90695f1cfd7ea6a009745516bc60584b8d84c4fc0",
+      "reference": "ori-outpost-zones",
+      "notes": "Oxydation cuivrée et calamine sur le métal soumis à la chaleur.",
+      "sourcePrompt": "Use case: stylized-concept. Seamlessly repeating square top-down material swatch for a heat-damaged maintenance deck within an Alien (1986 sequel Aliens) industrial station. Close-up thermal discoloration of service-worn steel: broad patches of burned ochre and browned metal with dark heat scale, flowing restrained annealing bands, narrow muted copper edges on the mottling and subtle fine abrasion. An authentic 1980s utilitarian space colony movie set. Readable at one tiny 32px floor tile. Tones are desaturated burnt sienna and reddish bronze, strongest accents ochre. Uniform flat soft light across the plane, no perspective or vignette. Completely square edge-to-edge tile, repeating both horizontally and vertically. No glowing cracks, molten lava, flames, embers, glowing runes, lettering, warnings, objects or structural geometry. Only the substance of oxidized hot metal overlaid on the game's existing decking, produced as an opaque texture input."
+    }
+  ]
+}

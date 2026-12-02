@@ -2,9 +2,9 @@
 
 **[Jouer en ligne](https://aliens-survivor-nine.vercel.app/)**
 
-**Bible de jeu et prototype v1.13 · 2 décembre 2026**
+**Bible de jeu et prototype v1.14 · 2 décembre 2026**
 
-Le Marine marche et vise avec deux calques indépendants. La v1.13 ajoute 35 images de jeu pour le Marine, le Cracheur et le hangar. [Inspecter le Marine en mouvement](https://aliens-survivor-nine.vercel.app/prototype/galerie-marine.html) · [Sprites et références de la v1.13](docs/art/SPRITES_V113.md) · [Planche v1.12 du Guerrier et de l’éclosion](docs/art/SPRITES_V112.webp)
+Le Marine porte désormais le M56 sur son harnais. Les zones d’eau, de refroidissement et de chaleur, les piles de fret et les bouches de ventilation ont leurs propres sprites. La visionneuse du M577 permet de tourner sa tourelle arrière indépendamment de la caisse. [Voir les neuf sprites](docs/art/SPRITES_V114.webp) · [Les essayer dans le prototype](docs/art/SPRITES_V114.md) · [Calques du Marine v1.13](docs/art/SPRITES_V113.md)
 
 Fan-project non officiel : un **survivor-like de survie horrifique dans l'univers Alien**, avec la boucle de progression et les hordes de Vampire Survivors, mais une direction artistique 2D cinématographique fidèle aux références, et une identité de gameplay propre (détecteur de mouvements, acide, munitions, escouade, extraction et reines).
 

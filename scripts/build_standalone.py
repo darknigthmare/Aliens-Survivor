@@ -44,6 +44,9 @@ def sprite_paths(source, match):
 
 def build(output):
     html = (PROTOTYPE / "index.html").read_text(encoding="utf-8")
+    html = html.replace('href="./galerie-marine.html">Inspecter les jambes et le buste du Marine',
+                        'href="https://aliens-survivor-nine.vercel.app/prototype/galerie-marine.html">'
+                        'Ouvrir la galerie du Marine en ligne')
     entry, = ENTRY.findall(html)
     pending = [PROTOTYPE / entry]
     modules, assets = {}, {}
