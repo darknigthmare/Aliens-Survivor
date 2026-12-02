@@ -3,34 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0b1113">
-  <title>Aliens: Survivor · Commandement</title>
+  <meta name="theme-color" content="#0b1014">
+  <title>Aliens: Survivor · Sélection de mission</title>
   <link rel="stylesheet" href="./accueil.css">
 </head>
 <body>
 <div class="command">
-  <div class="panorama" aria-hidden="true"><img src="../assets/briefing/hadleys-hope-exterior.webp" alt="" fetchpriority="high"></div>
+  <div class="panorama" aria-hidden="true"><img id="backdrop" src="../assets/briefing/queen-hive.webp" alt="" fetchpriority="high"></div>
   <header class="utility">
-    <div class="insignia"><i class="chevrons" aria-hidden="true"></i><b>USCM</b><span>Commandement colonial</span></div>
+    <div class="insignia"><i class="chevrons" aria-hidden="true"></i><b id="agency">USCM</b><span id="agency-name">Commandement colonial</span></div>
     <button class="utility-button" id="settings-open"><i class="sliders" aria-hidden="true"></i>Réglages</button>
   </header>
   <main class="landing">
-    <section class="title-block" aria-labelledby="game-title">
-      <p class="eyebrow"><i></i> Acheron <span>/</span> LV-426</p>
+    <div class="title-block">
       <h1 id="game-title"><span class="aliens">ALIENS</span><span class="survivor">SURVIVOR</span></h1>
-      <p class="premise">Hadley’s Hope ne répond plus. Rejoignez la colonie et rétablissez le contact depuis le bloc E.</p>
-      <div class="launch">
-        <a class="primary" id="deploy" href="./expedition.html?monde=hadley"><i class="play" aria-hidden="true"></i><span>Partir en expédition</span></a>
-        <a class="secondary" href="./index.html">Contrats de survie <span aria-hidden="true">↗︎</span></a>
-      </div>
-    </section>
-    <div class="photo-tag" aria-hidden="true"><i></i><span>HADLEY’S HOPE<br><b>Périmètre de la colonie</b></span></div>
+      <section id="operation" role="tabpanel" aria-labelledby="select-queen" tabindex="0">
+        <p class="eyebrow"><i></i><span id="mission-place">LV-426 · Processeur atmosphérique</span></p>
+        <h2 id="mission-title">La chambre de la Reine</h2>
+        <p class="premise" id="mission-description">Le monte-charge est votre seule issue. Rappelez la cabine avant que la Reine ne se détache de la ponte.</p>
+        <div class="launch">
+          <a class="primary" id="deploy" href="./index.html?contrat=mission_queen_lv426"><i class="play" aria-hidden="true"></i><span>Lancer le contrat</span></a>
+          <button class="secondary" id="replay"><span aria-hidden="true">▷</span> Voir l’introduction</button>
+        </div>
+      </section>
+    </div>
   </main>
-  <footer class="dock">
-    <div class="dock-section"><span class="meta">Transmission</span><span class="signal"><i></i> Signal perdu</span></div>
-    <button class="dock-section actionable" id="theatres-open"><span class="meta">Cartographie</span><span>Théâtres d’opérations <b aria-hidden="true">↗︎</b></span></button>
-    <button class="dock-section actionable" id="replay"><span class="meta">Enregistrement de vol</span><span>Revoir l’introduction <b aria-hidden="true">▷</b></span></button>
-  </footer>
+  <nav class="mission-rail" aria-label="Choix de mission">
+    <div class="rail-head"><h2>Missions</h2><div><button id="theatres-open">Cartographie <i class="open-mark" aria-hidden="true"></i></button><a href="./index.html">Tous les contrats <i class="open-mark" aria-hidden="true"></i></a></div></div>
+    <div class="operation-tabs" role="tablist" aria-label="Missions en vedette">
+      <button class="op-card" id="select-queen" role="tab" aria-controls="operation" aria-selected="true" tabindex="0" data-op="queen">
+        <img src="../assets/briefing/queen-gantry.webp" alt=""><span><small>Contrat de survie</small><b>La chambre de la Reine</b></span>
+      </button>
+      <button class="op-card" id="select-hadley" role="tab" aria-controls="operation" aria-selected="false" tabindex="-1" data-op="hadley">
+        <img src="../assets/briefing/hadleys-hope-exterior.webp" alt=""><span><small>Expédition · LV-426</small><b>Hadley’s Hope</b></span>
+      </button>
+      <button class="op-card" id="select-lv223" role="tab" aria-controls="operation" aria-selected="false" tabindex="-1" data-op="lv223">
+        <img src="../assets/briefing/lv223-valley.webp" alt=""><span><small>Reconnaissance · LV-223</small><b>La vallée des tertres</b></span>
+      </button>
+    </div>
+  </nav>
 </div>
 <dialog id="settings" aria-labelledby="settings-title" class="panel">
   <div class="panel-heading"><h2 id="settings-title">Réglages</h2><button class="close" aria-label="Fermer les réglages" data-close>×</button></div>
@@ -42,9 +53,9 @@
 <dialog id="theatres" aria-labelledby="theatres-title" class="panel">
   <div class="panel-heading"><h2 id="theatres-title">Théâtres d’opérations</h2><button class="close" aria-label="Fermer la cartographie" data-close>×</button></div>
   <ul class="destinations">
-    <li><a href="./expedition.html?monde=hadley"><span>Hadley’s Hope</span><small>LV-426</small></a></li>
+    <li><a id="dest-hadley" href="./expedition.html?monde=hadley"><span>Hadley’s Hope</span><small>LV-426</small></a></li>
     <li><a href="./expedition.html?monde=fury161"><span>Fiorina 161</span><small>Fonderie</small></a></li>
-    <li><a href="./expedition.html?monde=lv223"><span>LV-223</span><small>Installation des Ingénieurs</small></a></li>
+    <li><a id="dest-lv223" href="./expedition.html?monde=lv223"><span>LV-223</span><small>Installation des Ingénieurs</small></a></li>
     <li><a href="./expedition.html?monde=planet4"><span>Planète 4</span><small>Cité des Ingénieurs</small></a></li>
     <li><a href="./expedition.html?monde=nostromo"><span>USCSS Nostromo</span><small>Remorqueur</small></a></li>
     <li><a href="./expedition.html?monde=sevastopol"><span>Sévastopol</span><small>Tour SciMed</small></a></li>
@@ -53,11 +64,16 @@
 <dialog id="intro" aria-labelledby="shot-title">
   <div class="cinema">
     <div class="stills" aria-hidden="true">
-      <img data-shot="0" src="../assets/briefing/cheyenne-approach.webp" decoding="async" alt="">
-      <img data-shot="1" src="../assets/briefing/hadleys-hope-exterior.webp" decoding="async" alt="">
-      <img data-shot="2" src="../assets/briefing/hadleys-hope-operations.webp" decoding="async" alt="">
+      <img id="still-gantry" src="../assets/briefing/queen-gantry.webp" decoding="async" alt="">
+      <img id="still-reveal" src="../assets/briefing/queen-hive.webp" decoding="async" alt="">
+      <img id="still-lift" src="../assets/briefing/queen-lift.webp" decoding="async" alt="">
+      <img id="still-approach" src="../assets/briefing/cheyenne-approach.webp" decoding="async" alt="">
+      <img id="still-colony" src="../assets/briefing/hadleys-hope-exterior.webp" decoding="async" alt="">
+      <img id="still-operations" src="../assets/briefing/hadleys-hope-operations.webp" decoding="async" alt="">
+      <img id="still-valley" src="../assets/briefing/lv223-valley.webp" decoding="async" alt="">
+      <img id="still-ampoules" src="../assets/briefing/lv223-chamber.webp" decoding="async" alt="">
     </div>
-    <div class="cinema-top"><span class="meta">USCM &nbsp; / &nbsp; Enregistrement de vol</span><button class="utility-button" id="skip">Passer l’introduction</button></div>
+    <div class="cinema-top"><span class="meta" id="film-label">Enregistrement de mission</span><button class="utility-button" id="skip">Passer l’introduction</button></div>
     <div class="subtitles" aria-live="polite" aria-atomic="true"><div class="eyebrow" id="shot-place"></div><h2 id="shot-title"></h2><p id="shot-line"></p></div>
     <div class="transport"><div id="timeline" aria-label="Plans de l’introduction"></div><button id="hold" class="minor">Pause</button><button id="advance" class="minor">Plan suivant</button></div>
   </div>

@@ -1,5 +1,12 @@
 # Aliens: Survivor · Guide du prototype
 
+## Jouer la v1.17
+
+Ouvrir **Accueil**, choisir **La chambre de la Reine**, puis **Lancer le contrat**. Le premier départ présente la passerelle, la ponte et le monte-charge. Dans le contrat, traverser la coursive vers l’est, interagir au pupitre, attendre la rupture et réarmer la sécurité au sud-est. Revenir à la cabine par la coursive nord-ouest avant la fin du décompte. Le bouton **Interagir**, la touche E et le bouton inférieur de la manette déclenchent les commandes de mission. **Sauvegarder** et **Reprendre** conservent la progression du contrat. [Parcours, attaques et références](../docs/bible/149_CHAMBRE_DE_LA_REINE_V117.md)
+
+En version hors ligne, extraire les quatre fichiers HTML dans le même dossier et ouvrir **Aliens-Survivor-Accueil.html**. Le menu donne aussi accès à Hadley et LV-223 avec leurs introductions, aux six expéditions et aux huit contrats.
+
+
 Depuis la racine du dépôt, lancez `python3 -m http.server 8000` et ouvrez [l’accueil local](http://localhost:8000/prototype/accueil.html). Pour tester la version publique, lancez `python3 scripts/build_web.py`, servez le dossier `dist` et ouvrez sa racine. Les tests du jeu se lancent avec `node --test prototype/*.test.mjs`.
 
 Dans le pack **Aliens-Survivor-hors-ligne**, décompressez les quatre pages dans le même dossier puis ouvrez **Aliens-Survivor-Accueil.html**. L’accueil dessert les six théâtres et les contrats. Les trois autres fichiers permettent de lancer les expéditions, les contrats et la galerie du Marine directement.

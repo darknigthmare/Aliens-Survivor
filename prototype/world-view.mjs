@@ -11,8 +11,12 @@ import {beginWorld,decodeWorld,encodeWorld,activeVehicle,actor,getZone,interact,
 import {loadWorldArt,drawScene,drawChart,mapProjection} from "./world-render.mjs";
 
 prepareOfflineNavigation(()=>{
-  const run=world.id==="hadley" && !saveProblem?s:decodeWorld(localStorage.getItem(key("hadley")),hadley);
-  return run && (run.tick>0 || run.result!=="playing")?run.result:"new";
+  const results = {};
+  for (const site of worlds.filter(site => site.id === "hadley" || site.id === "lv223")) {
+    const run = world === site && !saveProblem ? s : decodeWorld(localStorage.getItem(key(site.id)), site);
+    results[site.id] = run && (run.tick > 0 || run.result !== "playing") ? run.result : "new";
+  }
+  return results;
 });
 prepareFieldAudio();
 const worlds=[hadley,...otherWorlds], $=id=>document.getElementById(id);

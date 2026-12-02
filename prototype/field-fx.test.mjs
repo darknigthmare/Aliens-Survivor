@@ -1,29 +1,35 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {FIELD_CUES} from "./field-audio.mjs";
+import {FIELD_CUES,HIVE_CUES} from "./field-audio.mjs";
 import {consumeField,observeField,signalField} from "./field-cues.mjs";
 import {create,step,snapshot} from "./core.mjs";
 import {beginWorld,stepWorld,encodeWorld} from "./world-engine.mjs";
 import {hadley} from "./world-hadley.mjs";
 
-test("each cue is a distinct non-clipping PCM slice, including two loop beds",()=>{
-  const bytes=readFileSync(new URL("../assets/audio/field-console.wav",import.meta.url));
+for (const [file,cues] of [["field-console.wav",FIELD_CUES], ["hive-control.wav",HIVE_CUES]]) {
+ test(file+" has bounded, audible PCM cues and seamless loop endpoints",()=>{
+  const bytes=readFileSync(new URL("../assets/audio/"+file,import.meta.url));
   assert.equal(bytes.toString("ascii",8,12),"WAVE");
   assert.equal(bytes.readUInt16LE(22),1);assert.equal(bytes.readUInt32LE(24),24000);
   assert.equal(bytes.readUInt16LE(34),16);
   const payload=bytes.indexOf("data")+8;
   let previousEnd=-1;
-  for (const [name,[start,size]] of Object.entries(FIELD_CUES)) {
+  for (const [name,[start,size]] of Object.entries(cues)) {
     assert.ok(start>previousEnd && payload+(start+size)*2<=bytes.length,name);
     let peak=0, total=0;
     for(let i=start;i<start+size;i++) {
       const v=bytes.readInt16LE(payload+i*2)/32768;peak=Math.max(peak,Math.abs(v));total+=v*v;
     }
     assert.ok(peak<.95 && Math.sqrt(total/size)>.015,name);
+    if (["wind","duct","hive"].includes(name)) {
+      const at = i => bytes.readInt16LE(payload + (start + i) * 2) / 32768;
+      assert.ok(Math.abs(at(0) - at(size - 1)) < .025, name+" loop seam");
+    }
     previousEnd=start+size;
   }
-});
+ });
+}
 test("render cues are bounded, delivered once, and never replayed into another run",()=>{
   const run={tick:1,zone:"ops"};
   signalField(run,"pulse",0,0);assert.deepEqual(consumeField(run),[]);
@@ -31,6 +37,15 @@ test("render cues are bounded, delivered once, and never replayed into another r
   for(let i=0;i<90;i++)signalField(run,"metal",i,0);
   assert.equal(consumeField(run).length,64);assert.deepEqual(consumeField(run),[]);
   assert.deepEqual(consumeField({...run}),[]);
+});
+test("a full particle queue still delivers the Queen windup and the locked heading",()=>{
+  const run={tick:240,zone:"lift"};
+  observeField(run);
+  for (let i=0; i<64; i++) signalField(run,"metal",i,0);
+  signalField(run,"queenWindup",321,110,.34);
+  const cues=consumeField(run);
+  assert.equal(cues.length,64);
+  assert.deepEqual(cues.at(-1),{id:"queenWindup",x:321,y:110,angle:.34,tick:240,zone:"lift"});
 });
 test("contract tracker ping follows the actual scan; render observers cannot affect simulation",()=>{
   const a=create(426,"weapon_motion_tracker"),b=create(426,"weapon_motion_tracker");

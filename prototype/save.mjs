@@ -1,5 +1,6 @@
 // Versioned local save. Never stores API credentials or external assets.
 import {SPITTER_STRIDE,initialSpitterMotion,WARRIOR,WARRIOR_DIRECTIONS,warriorDirection,initialWarriorMotion,CONTAINMENT,HUGGER_MOTION,initialHuggerMotion,create,restoreGrid,fits,floor,DOOR_DEFS,WEAPON_DEFS,ENEMY_CAP,SLOT_CAP,PASSIVE_IDS,passiveSlots,ELITE_TIMES,TICK,TILE,MISSION_DEFS,CACHE_DEFS,FREIGHT_STACKS,RAIL_TRACKS,rebuildNav} from "./core.mjs";
+import {QUEEN_MISSION,NEST} from "./queen-site.mjs";
 export const SAVE_KEY="aliens-survivor-prototype-v1";
 const VERSION=5,LAYOUT_REVISION=2,MAX_CHARS=2000000;
 const omitted=new Set(["grid","nav","navLarge","navOrigin"]);
@@ -94,6 +95,41 @@ export function restoreRun(raw){
   require(d.eliteMilestones.every(t=>ELITE_TIMES.includes(t))&&new Set(d.eliteMilestones).size===d.eliteMilestones.length,"élites");
   const equipped=new Set([d.weaponId]);for(const w of d.supportWeapons){require(record(w)&&Object.hasOwn(WEAPON_DEFS,w.weaponId)&&!equipped.has(w.weaponId),"arme secondaire");equipped.add(w.weaponId);require(w.mag===WEAPON_DEFS[w.weaponId].mag&&integer(w.ammo)&&w.ammo<=w.mag&&integer(w.rank)&&w.rank>=1&&w.rank<=8&&integer(w.reload)&&integer(w.cooldown)&&finite(w.angle)&&typeof w.evolved==="boolean","stats arme secondaire");}
   const s={...base,...d};require(passiveSlots(s)<=SLOT_CAP,"limite passifs");
+  if (d.missionId===QUEEN_MISSION) {
+    const q=d.queen;
+    require(record(q) && ["approach","defense","rupture","escape"].includes(q.phase) &&
+      typeof q.freed==="boolean" && integer(q.phaseAt) && integer(q.deadline) &&
+      ["watch","tailWindup","chargeWindup","charge","recover","stagger","down"].includes(q.action) &&
+      integer(q.actionAt) && finite(q.heading) && Math.abs(q.heading)<=Math.PI &&
+      finite(q.stride) && q.stride>=0 && q.stride<48, "chambre de la Reine");
+    const phaseActions={
+      approach:["watch"], defense:["watch","tailWindup","recover"], rupture:["watch"],
+      escape:["watch","tailWindup","chargeWindup","charge","recover","stagger","down"]
+    };
+    require(phaseActions[q.phase].includes(q.action),"attaque incompatible avec la phase");
+    if (q.action==="watch") require(q.actionAt<=d.tick,"veille de la Reine");
+    if (q.phase==="approach") require(q.phaseAt===0 && q.actionAt===0,"ponte");
+    if (q.phase==="defense" || q.phase==="rupture") {
+      const limit=q.phase==="defense"?NEST.defenseTicks:NEST.ruptureTicks;
+      require(q.phaseAt>d.tick && q.phaseAt<=d.tick+limit,"transition de la Reine");
+    }
+    if (q.phase==="rupture") require(q.actionAt===0,"rupture");
+    if (q.phase==="escape") require(q.phaseAt<=d.tick,"grille de service");
+    const durations={tailWindup:46,chargeWindup:57,charge:NEST.chargeTicks,recover:48,stagger:80};
+    if (Object.hasOwn(durations,q.action)) {
+      // Departure can end the contract before the last scheduled attack update.
+      const finalTick=d.state==="dead" && q.deadline===d.tick ? d.tick-1 : d.tick;
+      require(q.actionAt>finalTick && q.actionAt<=d.tick+durations[q.action],"durée de l’attaque de la Reine");
+    }
+    require((q.phase!=="approach")===d.terminal.activated && (q.phase==="escape")===d.bossSpawned &&
+      (q.phase==="escape" ? q.deadline===q.phaseAt+NEST.escapeTicks : !q.freed && !q.deadline) &&
+      (d.state!=="won" || (q.freed && d.tick<q.deadline)) &&
+      (q.phase!=="escape" || d.tick<q.deadline || d.state==="dead"), "cycle du monte-charge");
+    require(d.enemies.every(e=>record(e) && ["egg","hugger","queen"].includes(e.type)) &&
+      d.enemies.filter(e=>e.type==="queen").length === Number(d.bossSpawned && !d.bossDefeated) &&
+      (!d.bossDefeated || d.bossSpawned) && (q.action==="down")===d.bossDefeated,
+      "présence de la Reine");
+  }
   restoreGrid(s);
   if(oldLayout){
     let moved=migrateLegacyCargo(s,p,p.r);
@@ -103,7 +139,7 @@ export function restoreRun(raw){
   }
   require(fits(s.grid,p.x,p.y,p.r),"position joueur");
   const enemyIds=new Set();
-  for(const e of d.enemies){require(point(e)&&["warrior","hugger","egg","chestburster","elite","spitter","security_synth","ori_hatchling_cluster","ori_pressure_hunter","ori_hive_sentinel","ori_resin_worker","ori_acid_ambusher","ori_brine_runner","ori_slag_bulwark","ori_coolant_stalker","ori_chamber_guardian","ori_ash_guard","ori_flood_warrior","ori_drain_skimmer","ori_thermal_scout","ori_freight_runner","ori_duct_stalker","ori_conduit_lurker","ori_tunnel_burster","ori_scaffold_crawler","ori_rail_climber","ori_vacuum_stowaway"].includes(e.type)&&integer(e.id)&&e.id>0&&e.id<d.nextId&&!enemyIds.has(e.id)&&["hp","r","speed","damage","xp","nextHit","hatch"].every(k=>finite(e[k]))&&e.hp>0&&e.r>0&&e.r<=17&&e.speed>=0&&fits(s.grid,e.x,e.y,e.r),"ennemi");if(["spitter","security_synth","ori_acid_ambusher"].includes(e.type))require(integer(e.windup)&&e.windup<=(e.type==="ori_acid_ambusher"?42:36)&&integer(e.spitReady)&&finite(e.aimAngle),"attaque à distance");if(e.type==="ori_pressure_hunter")require(integer(e.chargeWindup)&&e.chargeWindup<=30&&integer(e.chargeTicks)&&e.chargeTicks<=28&&finite(e.chargeAngle)&&integer(e.chargeReady)&&integer(e.staggerUntil),"charge KESTREL");
+  for(const e of d.enemies){require(point(e)&&["queen","warrior","hugger","egg","chestburster","elite","spitter","security_synth","ori_hatchling_cluster","ori_pressure_hunter","ori_hive_sentinel","ori_resin_worker","ori_acid_ambusher","ori_brine_runner","ori_slag_bulwark","ori_coolant_stalker","ori_chamber_guardian","ori_ash_guard","ori_flood_warrior","ori_drain_skimmer","ori_thermal_scout","ori_freight_runner","ori_duct_stalker","ori_conduit_lurker","ori_tunnel_burster","ori_scaffold_crawler","ori_rail_climber","ori_vacuum_stowaway"].includes(e.type)&&integer(e.id)&&e.id>0&&e.id<d.nextId&&!enemyIds.has(e.id)&&["hp","r","speed","damage","xp","nextHit","hatch"].every(k=>finite(e[k]))&&e.hp>0&&e.r>0&&(e.type==="queen" ? d.missionId===QUEEN_MISSION && e.r===NEST.queenRadius && e.speed===84 && e.damage===19 && e.hp<=NEST.queenHp : e.r<=17)&&e.speed>=0&&fits(s.grid,e.x,e.y,e.r),"ennemi");if(["spitter","security_synth","ori_acid_ambusher"].includes(e.type))require(integer(e.windup)&&e.windup<=(e.type==="ori_acid_ambusher"?42:36)&&integer(e.spitReady)&&finite(e.aimAngle),"attaque à distance");if(e.type==="ori_pressure_hunter")require(integer(e.chargeWindup)&&e.chargeWindup<=30&&integer(e.chargeTicks)&&e.chargeTicks<=28&&finite(e.chargeAngle)&&integer(e.chargeReady)&&integer(e.staggerUntil),"charge KESTREL");
     if (e.type === "spitter") {
       if (!Object.hasOwn(e,"motion")) e.motion = initialSpitterMotion(e,p);
       const m = e.motion;
@@ -227,4 +263,15 @@ export function restoreRun(raw){
   for(const c of d.chests)require(point(c),"coffre");
   for(const ev of d.events)require(record(ev)&&integer(ev.tick)&&typeof ev.text==="string"&&ev.text.length<=200,"événement");
   return s;
+}
+
+export function savedQueenState(raw) {
+  if (!raw) return null;
+  try {
+    const run=restoreRun(raw);
+    if (run.missionId!==QUEEN_MISSION) return null;
+    if (run.state==="won") return "complete";
+    if (run.state==="dead") return "lost";
+    return "playing";
+  } catch { return null; }
 }

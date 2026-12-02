@@ -34,6 +34,6 @@ def package(destination, version="v112"):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("destination", type=Path)
-    parser.add_argument("--version", choices=("v112","v113","v114","v116"), default="v112")
+    parser.add_argument("--version", choices=("v112","v113","v114","v116","v117"), default="v112")
     args = parser.parse_args()
     package(args.destination, args.version)

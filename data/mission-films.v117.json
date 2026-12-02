@@ -1,0 +1,61 @@
+{
+  "batch": "mission-films",
+  "status": "integrated_reconstruction",
+  "generator": "masters/mission-films/export.py",
+  "generatorSha256": "240e848031c3f6b0f7b979427223e563025b1676004e78916db9473dfeef4e6d",
+  "reference": "docs/bible/149_CHAMBRE_DE_LA_REINE_V117.md",
+  "files": [
+    "docs/bible/149_CHAMBRE_DE_LA_REINE_V117.md",
+    "masters/mission-films/lv223-chamber.webp",
+    "assets/briefing/lv223-chamber.webp",
+    "masters/mission-films/lv223-valley.webp",
+    "assets/briefing/lv223-valley.webp",
+    "masters/mission-films/queen-gantry.webp",
+    "assets/briefing/queen-gantry.webp",
+    "masters/mission-films/queen-lift.webp",
+    "assets/briefing/queen-lift.webp"
+  ],
+  "illustrations": [
+    {
+      "master": "masters/mission-films/lv223-chamber.webp",
+      "path": "assets/briefing/lv223-chamber.webp",
+      "sizePx": [
+        1672,
+        941
+      ],
+      "sha256": "433e19339b40714b7561432ca84557d73fdd0791c25ddba20822740920ec4ec3",
+      "masterSha256": "f573c7dfb3f8fc57ece412c9406d9985e1d75c90f413e3674a37cff0dd56909d"
+    },
+    {
+      "master": "masters/mission-films/lv223-valley.webp",
+      "path": "assets/briefing/lv223-valley.webp",
+      "sizePx": [
+        1672,
+        941
+      ],
+      "sha256": "25f11fdaf5e432287c8131e2ae4aceb5821719b1c2449beb6e654ff883880328",
+      "masterSha256": "c12c04b254a557bed36d2c0824bf4e4b5bfb6cbc38bb2492cd43b6852bc7c1d6"
+    },
+    {
+      "master": "masters/mission-films/queen-gantry.webp",
+      "path": "assets/briefing/queen-gantry.webp",
+      "sizePx": [
+        1672,
+        941
+      ],
+      "sha256": "dc1a1d62d488beacfbc934c6fba57b3f1f6586c016d8120ed1ced5a9e2ceee5c",
+      "masterSha256": "44bf26784104dfcb8e2161329ab84492af9bbef5c135b7b169c6d8bbd687468a"
+    },
+    {
+      "master": "masters/mission-films/queen-lift.webp",
+      "path": "assets/briefing/queen-lift.webp",
+      "sizePx": [
+        1672,
+        941
+      ],
+      "sha256": "ede083edeb3a8459dafc502befef35e8ccee424adc47572d569a9788ddbf0f78",
+      "masterSha256": "0ef4e5513d3b9fff31fe0f8b7bfd74c79ab93abf74cf8ad559c1bf916288bcfd"
+    }
+  ],
+  "sprites": []
+}

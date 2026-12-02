@@ -2,9 +2,9 @@
 
 **[Jouer en ligne](https://aliens-survivor-nine.vercel.app/)**
 
-**Bible de jeu et prototype v1.16 · 2 décembre 2026**
+**Bible de jeu et prototype v1.17**
 
-Depuis le nouvel accueil, lancez le prologue en Cheyenne, défendez le transfert du bloc E ou ouvrez la cartographie pour explorer LV-223 en combinaison de reconnaissance. Les six expéditions et les sept contrats sont accessibles depuis le menu. [Parcours et couverture de la v1.16](docs/bible/148_ACCUEIL_HADLEY_LV223_V116.md)
+Depuis l’accueil, choisissez **La chambre de la Reine** pour entrer dans le processeur de LV-426, rappeler le monte-charge et échapper à la Reine. **Hadley’s Hope** mène au bloc E et **La vallée des tertres** ouvre la reconnaissance de LV-223. Chacune des trois missions possède une introduction illustrée. Les six expéditions et les huit contrats sont accessibles au menu. [Parcours de la Reine et sources visuelles](docs/bible/149_CHAMBRE_DE_LA_REINE_V117.md) · [Opérations de Hadley et reconnaissance de LV-223](docs/bible/148_ACCUEIL_HADLEY_LV223_V116.md)
 
 **[Partir en expédition sur LV-426](https://aliens-survivor-nine.vercel.app/prototype/expedition.html?monde=hadley)**
 
@@ -14,7 +14,7 @@ Le Marine porte désormais le M56 sur son harnais. Les zones d’eau, de refroid
 
 Fan-project non officiel : un **survivor-like de survie horrifique dans l'univers Alien**, avec la boucle de progression et les hordes de Vampire Survivors, mais une direction artistique 2D cinématographique fidèle aux références, et une identité de gameplay propre (détecteur de mouvements, acide, munitions, escouade, extraction et reines).
 
-> Le prototype propose sept contrats. Dans **Patrouille du hangar**, prenez le M41A, activez la balise ambre à l’est, puis revenez au point d’extraction après le passage des deux Guerriers. Dans **Esquive du Guerrier**, approchez le Guerrier, attendez que la griffe se prépare, puis quittez le secteur ambré avant le coup. Une esquive réussie ouvre l’extraction. Vous pouvez aussi le neutraliser avec la sentinelle. Les contrats Extraction, Archives, Éclosion, Défense du hangar et Confinement du Chestburster restent accessibles au même menu. [Commandes et parcours](prototype/README.md)
+> Le prototype propose huit contrats. Dans **Patrouille du hangar**, prenez le M41A, activez la balise ambre à l’est, puis revenez au point d’extraction après le passage des deux Guerriers. Dans **Esquive du Guerrier**, approchez le Guerrier, attendez que la griffe se prépare, puis quittez le secteur ambré avant le coup. Une esquive réussie ouvre l’extraction. Vous pouvez aussi le neutraliser avec la sentinelle. Les contrats Extraction, Archives, Éclosion, Défense du hangar et Confinement du Chestburster restent accessibles au même menu. [Commandes et parcours](prototype/README.md)
 
 Le chapitre 146 suit les bonus **BOMBS** et **SUPER BOMBS** du ramassage au compteur à l’écran dans l’arcade de Konami. [Revoir les deux bonus](docs/bible/146_KONAMI_BOMBS_V111.md)
 

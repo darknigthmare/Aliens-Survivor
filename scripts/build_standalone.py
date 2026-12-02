@@ -2,6 +2,7 @@
 """Package prototype/index.html, its ES modules and runtime sprites into an offline HTML file."""
 import argparse
 import base64
+from collections import Counter
 from itertools import product
 import json
 import mimetypes
@@ -59,8 +60,29 @@ def build(output, page="index.html"):
                       lambda _: f'href="./{dest}', html)
     html = re.sub(r'<link rel="stylesheet" href="\./([^"/]+\.css)">',
                   lambda m: "<style>" + (PROTOTYPE / m[1]).read_text(encoding="utf-8") + "</style>", html)
-    html = re.sub(r'src="\.\./(assets/[^"]+\.webp)"',
-                  lambda m: 'src="' + data_url("image/webp", (ROOT / m[1]).read_bytes()) + '"', html)
+    # Keep repeated title-card and film shots once, even in a single-file build.
+    # Resolve duplicates before the entry module reads the stills' source URLs.
+    picture = re.compile(r'src="\.\./(assets/[^"]+\.webp)"')
+    counts = Counter(picture.findall(html))
+    seen = {}
+    def embed_picture(match):
+        path = match[1]
+        if path in seen:
+            return f'data-offline-copy="{seen[path]}"'
+        source = data_url("image/webp", (ROOT / path).read_bytes())
+        if counts[path] == 1:
+            return f'src="{source}"'
+        index = len(seen)
+        seen[path] = index
+        return f'data-offline-original="{index}" src="{source}"'
+    html = picture.sub(embed_picture, html)
+    if seen:
+        copies = """<script>
+for (const img of document.querySelectorAll('img[data-offline-copy]')) {
+  img.src = document.querySelector('[data-offline-original="' + img.dataset.offlineCopy + '"]').src;
+}
+</script>"""
+        html = ENTRY.sub(lambda match: copies + match[0], html, count=1)
     entry, = ENTRY.findall(html)
     pending = [PROTOTYPE / entry]
     modules, assets = {}, {}

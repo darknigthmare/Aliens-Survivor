@@ -1,10 +1,12 @@
-import {consumeField, observeField} from "./field-cues.mjs";
+import {consumeField, isFieldAlert, observeField} from "./field-cues.mjs";
 import {playFieldSound, refreshFieldSettings, setFieldAmbience} from "./field-audio.mjs";
 
 // Muzzle sockets are measured from the firing torso PNGs at nominal game size.
 // In expedition mode one contract sprite pixel represents 0.052 metres.
 const sockets = {pulse:[24.5,-1.9],smartgun:[33.8,3.8],pistol:[20.6,-2.5],fire:[26.8,-1.3],sentry:[16,0],cannon:[0,0]};
 const visualTicks = {pulse:10,smartgun:9,pistol:12,sentry:12,cannon:20,fire:19,metal:18,acid:29,blast:34,tracker:31,power:25,vent:23};
+const hiveTicks = {queenAwaken:42,queenWindup:24,queenTailWindup:27,queenCharge:28,queenTail:13,queenStagger:31,queenBreach:38,queenFall:62};
+Object.assign(visualTicks, hiveTicks);
 const soundFor = {vent:"door",trackerContact:"tracker",probe:"radio"};
 const scenes = new WeakMap();
 const tau = 2 * Math.PI;
@@ -69,10 +71,69 @@ function particles(ctx,e,t,reduced) {
     }
   }
 }
+function drawHiveCue(ctx, e, t, reduced) {
+  ctx.rotate(e.angle);
+  if (e.id === "queenTail") {
+    // The tip traverses the same forward arc as the game attack. Only the
+    // afterimage moves here; the simulation owns the full windup and hit test.
+    const head = -1.12 + Math.min(t * 1.65, 1) * 2.24;
+    const start = Math.max(-1.12, head - .64);
+    ctx.lineCap = "round";
+    const streaks = reduced ? 1 : 3;
+    for (let i = 0; i < streaks; i++) {
+      ctx.beginPath(); ctx.lineWidth = 1.7 - i * .4;
+      ctx.strokeStyle = i ? "#859c98" : "#c3c8b9";
+      ctx.arc(0, 0, 96 - i * 6, start, head); ctx.stroke();
+    }
+    return;
+  }
+  if (e.id === "queenTailWindup") {
+    const count = reduced ? 2 : 4;
+    for (let i=0; i<count; i++) {
+      const side = (i - 1) * 2.8;
+      const x = 23 - i * 4 - 6 * t;
+      const y = -35 + side + 7 * t;
+      ctx.beginPath(); ctx.strokeStyle = "#93a29e"; ctx.lineWidth = 1.2;
+      ctx.moveTo(x,y); ctx.lineTo(x - 4 * (1-t),y - 1); ctx.stroke();
+    }
+    return;
+  }
+  if (e.id === "queenWindup") {
+    // Disturbed droplets draw inwards alongside the jaw.
+    for (const side of [-1, 1]) {
+      ctx.beginPath(); ctx.strokeStyle = "#a4aaa1"; ctx.lineWidth = 1.2;
+      ctx.moveTo(38 - 12 * t, side * (20 - 4 * t));
+      ctx.quadraticCurveTo(31 - 12 * t, side * (18 - 5 * t), 26 - 8 * t, side * (15 - 4 * t));
+      ctx.stroke();
+    }
+    return;
+  }
+  const breach = e.id === "queenBreach";
+  const rushing = e.id === "queenCharge";
+  const collapsing = e.id === "queenFall";
+  const count = reduced ? 3 : breach || collapsing ? 13 : 8;
+  for (let i = 0; i < count; i++) {
+    const direction = speck(e.tick + i * 17) * tau;
+    const speed = 12 + speck(i + e.tick + 34) * (collapsing ? 58 : 39);
+    const offset = collapsing ? 26 : rushing ? 12 : 9;
+    const x = Math.cos(direction) * (offset + speed * t) - (rushing ? 24 + 13 * t : 0);
+    const y = Math.sin(direction) * (offset + speed * t);
+    if (breach || e.id === "queenStagger") {
+      ctx.strokeStyle = i % 3 ? "#b4b3a0" : "#e0c6a1";
+      ctx.lineWidth = 1.1 + (1 - t) * 1.2;
+      ctx.beginPath(); ctx.moveTo(x, y + 13 * t * t);
+      ctx.lineTo(x - Math.cos(direction + t) * 5, y - Math.sin(direction + t) * 5 + 13 * t * t); ctx.stroke();
+    } else {
+      ctx.fillStyle = i % 3 ? "rgba(166,166,152,.44)" : "rgba(170,185,178,.56)";
+      ctx.beginPath(); ctx.ellipse(x, y, 1.6 + 3 * t, 1 + 1.6 * t, direction, 0, tau); ctx.fill();
+    }
+  }
+}
 function drawCue(ctx,e,progress,reduced,unit) {
   ctx.save();ctx.translate(e.x,e.y);ctx.scale(unit,unit);
   ctx.globalAlpha *= 1-progress;
-  if (sockets[e.id]) muzzle(ctx,e,progress,reduced);
+  if (Object.hasOwn(hiveTicks,e.id)) drawHiveCue(ctx,e,progress,reduced);
+  else if (sockets[e.id]) muzzle(ctx,e,progress,reduced);
   else if (e.id === "tracker" || e.id === "power") {
     ring(ctx,5+(e.id === "tracker" ? 46 : 25)*progress,e.id === "tracker" ? "#8bd3c0" : "#d9ba74",1.2);
   } else particles(ctx,e,progress,reduced);
@@ -92,7 +153,12 @@ export function drawFieldFx(ctx,run,listener,unit=1) {
     playFieldSound(soundFor[e.id] || e.id,dx/270,1/(1+(distance/220)**2));
     if (visualTicks[e.id] && distance < 900) scene.cues.push(e);
   }
-  scene.cues = scene.cues.filter(e=>run.tick-e.tick < visualTicks[e.id]).slice(-48);
+  scene.cues = scene.cues.filter(e=>run.tick-e.tick < visualTicks[e.id]);
+  if (scene.cues.length > 48) {
+    const alerts = scene.cues.filter(e=>isFieldAlert(e.id)).slice(-48);
+    const remaining = 48 - alerts.length;
+    scene.cues = remaining ? scene.cues.filter(e=>!isFieldAlert(e.id)).slice(-remaining).concat(alerts) : alerts;
+  }
   for (const e of scene.cues) drawCue(ctx,e,(run.tick-e.tick)/visualTicks[e.id],reduced,unit);
 }
 
@@ -112,6 +178,6 @@ export function drawHadleyRain(ctx, camera, time) {
   }
   ctx.stroke();ctx.restore();
 }
-export function fieldBed(active,exterior=false) {
-  setFieldAmbience(active ? (exterior ? "wind" : "duct") : null);
+export function fieldBed(active,exterior=false,interior="duct") {
+  setFieldAmbience(active ? (exterior ? "wind" : interior) : null);
 }

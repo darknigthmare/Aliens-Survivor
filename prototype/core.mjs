@@ -1,3 +1,4 @@
+import {QUEEN_MISSION,NEST,broodGrid,broodState,queenBody} from "./queen-site.mjs";
 import {signalField} from "./field-cues.mjs";
 export const EGG_HATCH_TICKS = 75;
 export const HUGGER_MOTION = Object.freeze({
@@ -48,6 +49,7 @@ export const WEAPON_DEFS=Object.freeze({
 export const ENEMY_CAP=180, SLOT_CAP=6;
 export const ELITE_TIMES=Object.freeze([75,120,165,210,255]);
 export const MISSION_DEFS=Object.freeze({
+  [QUEEN_MISSION]:{label:"Chambre de la Reine",requiredCaches:0,starter:"weapon_m41a"},
   mission_extract:{label:"Extraction",requiredCaches:0},
   mission_salvage:{label:"Récupération des archives",requiredCaches:2},
   mission_hangar_patrol:{label:"Patrouille du hangar",requiredCaches:0,starter:"weapon_m41a"},
@@ -182,6 +184,11 @@ export function pathClear(grid,a,b,radius){
 function doorTiles(def){const cells=[];for(let y=def.y;y<def.y+def.h;y++)for(let x=def.x;x<def.x+def.w;x++)cells.push(y*COLS+x);return cells;}
 export function doorCenter(def){return {x:(def.x+def.w/2)*TILE,y:(def.y+def.h/2)*TILE};}
 export function restoreGrid(s){
+  if (s.missionId===QUEEN_MISSION) {
+    s.grid=broodGrid(COLS,ROWS,s.queen.phase==="escape");
+    rebuildNav(s);
+    return;
+  }
   s.grid=layout();
   for(const def of DOOR_DEFS)if(!s.doors[def.id])for(const i of doorTiles(def))s.grid[i]=0;
   rebuildNav(s);
@@ -190,15 +197,17 @@ export function rebuildNav(s){
   const origin=cell(s.p.x,s.p.y);
   s.nav=field(s.grid,origin);
   // The elite is wider than a tile. Find its nearest traversable goal in the player's connected component.
+  const largeRadius = s.missionId===QUEEN_MISSION ? NEST.queenRadius : 17;
   let goal=-1,best=Infinity;
-  for(let i=0;i<s.grid.length;i++){if(s.nav[i]<0)continue;const c=center(i%COLS,Math.floor(i/COLS));if(!fits(s.grid,c.x,c.y,17))continue;const score=dist(c,center(origin%COLS,Math.floor(origin/COLS)));if(score<best){best=score;goal=i;}}
-  s.navLarge=field(s.grid,goal,17);
+  for(let i=0;i<s.grid.length;i++){if(s.nav[i]<0)continue;const c=center(i%COLS,Math.floor(i/COLS));if(!fits(s.grid,c.x,c.y,largeRadius))continue;const score=dist(c,center(origin%COLS,Math.floor(origin/COLS)));if(score<best){best=score;goal=i;}}
+  s.navLarge=field(s.grid,goal,largeRadius);
   s.navOrigin=origin;
 }
 function overlapsDoor(e,def){
   const r=e.r??12;return e.x+r>def.x*TILE&&e.x-r<(def.x+def.w)*TILE&&e.y+r>def.y*TILE&&e.y-r<(def.y+def.h)*TILE;
 }
 export function toggleDoor(s,id){
+  if (s.missionId===QUEEN_MISSION) return false;
   const def=DOOR_DEFS.find(d=>d.id===id);
   if(!def||s.state!=="run"||s.paused||dist(s.p,doorCenter(def))>88)return false;
   // A closed bulkhead always remains locally reopenable from either side.
@@ -216,6 +225,7 @@ export function interactDoor(s){
 }
 export const cacheCount=s=>s.cacheTerminals.filter(c=>c.claimed).length;
 export function canExtract(s){
+  if (s.missionId===QUEEN_MISSION) return s.queen.phase==="escape" && s.queen.freed && s.tick<s.queen.deadline;
   if (s.missionId === "mission_hangar_patrol") return s.terminal.activated && s.enemies.length === 0;
   if (s.missionId === "mission_warrior_drill") return s.warriorDrill !== "engaged";
   if (s.missionId === "mission_containment") return s.containment.phase === "secured";
@@ -244,6 +254,14 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
   const w=WEAPON_DEFS[weaponId];
   const grid=layout(),p={...center(7,21),r:10,hp:100,maxHp:100,ammo:w.mag,mag:w.mag,reload:0,cooldown:0,invuln:0,rank:1,cadence:0,armor:0,level:1,xp:0,angle:0,slow:0,marineHeading:0,marineTravelHeading:0,marineStride:0,marineLastStep:-1,marineLastShot:-1};
   const s={grid,p,seed:seed>>>0,rng:(seed>>>0)||1,tick:0,nextId:1,enemies:[],bullets:[],drops:[],acid:[],state:"run",paused:false,offers:[],kills:0,bossSpawned:false,bossDefeated:false,exit:center(57,20),nextSpawn:60,events:[],shot:0,sentries:[],deployReady:0,chests:[],evolved:false,terminal:{...center(31,10),activated:false},doors:Object.fromEntries(DOOR_DEFS.map(d=>[d.id,true])),weaponId,specialization:0,enemyShots:[],effects:[],supportWeapons:[],extraPassives:{},zones:[],mines:[],strikes:[],radarUntil:0,radarRange:0,eliteMilestones:[],missionId,cacheTerminals:CACHE_DEFS.map(c=>({...c,claimed:false})),alarmUntil:0};
+  if (missionId===QUEEN_MISSION) {
+    s.queen=broodState();
+    s.grid=broodGrid(COLS,ROWS,false);
+    s.exit={...NEST.lift};
+    Object.assign(s.terminal,NEST.call);
+    Object.assign(p,NEST.start);
+    for (const egg of NEST.eggs) addEnemy(s,"egg",egg.x,egg.y);
+  }
   if (missionId === "mission_hangar_patrol") {
     Object.assign(s.terminal, center(15,21));
     s.exit = center(5,21);
@@ -276,7 +294,7 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
   }
   rebuildNav(s);return s;
 }
-const stats={chestburster:{hp:10,r:6,speed:102,damage:0,xp:0},warrior:{hp:34,r:10,speed:70,damage:8,xp:3},hugger:{hp:10,r:6,speed:118,damage:4,xp:2},egg:{hp:18,r:12,speed:0,damage:0,xp:2},spitter:{hp:28,r:10,speed:55,damage:5,xp:4},security_synth:{hp:50,r:11,speed:45,damage:7,xp:5},ori_hatchling_cluster:{hp:9,r:5,speed:105,damage:3,xp:1},ori_pressure_hunter:{hp:45,r:11,speed:65,damage:12,xp:5},ori_hive_sentinel:{hp:80,r:14,speed:42,damage:10,xp:8},ori_resin_worker:{hp:38,r:10,speed:46,damage:5,xp:4},ori_acid_ambusher:{hp:32,r:10,speed:48,damage:6,xp:4},ori_brine_runner:{hp:29,r:9,speed:55,damage:7,xp:4},ori_slag_bulwark:{hp:105,r:16,speed:32,damage:14,xp:10},ori_coolant_stalker:{hp:32,r:10,speed:62,damage:8,xp:5},ori_chamber_guardian:{hp:83,r:15,speed:42,damage:11,xp:9},ori_ash_guard:{hp:64,r:12,speed:43,damage:10,xp:6},ori_flood_warrior:{hp:72,r:15,speed:47,damage:11,xp:7},ori_drain_skimmer:{hp:27,r:9,speed:72,damage:7,xp:4},ori_thermal_scout:{hp:26,r:9,speed:68,damage:5,xp:4},ori_freight_runner:{hp:35,r:10,speed:91,damage:9,xp:5},ori_duct_stalker:{hp:34,r:9,speed:65,damage:7,xp:5},ori_conduit_lurker:{hp:31,r:9,speed:48,damage:8,xp:5},ori_tunnel_burster:{hp:17,r:7,speed:75,damage:5,xp:3},ori_scaffold_crawler:{hp:37,r:10,speed:62,damage:9,xp:5},ori_rail_climber:{hp:37,r:10,speed:61,damage:9,xp:5},ori_vacuum_stowaway:{hp:44,r:10,speed:52,damage:10,xp:6},elite:{hp:220,r:17,speed:55,damage:16,xp:15}};
+const stats={queen:{hp:NEST.queenHp,r:NEST.queenRadius,speed:84,damage:19,xp:8},chestburster:{hp:10,r:6,speed:102,damage:0,xp:0},warrior:{hp:34,r:10,speed:70,damage:8,xp:3},hugger:{hp:10,r:6,speed:118,damage:4,xp:2},egg:{hp:18,r:12,speed:0,damage:0,xp:2},spitter:{hp:28,r:10,speed:55,damage:5,xp:4},security_synth:{hp:50,r:11,speed:45,damage:7,xp:5},ori_hatchling_cluster:{hp:9,r:5,speed:105,damage:3,xp:1},ori_pressure_hunter:{hp:45,r:11,speed:65,damage:12,xp:5},ori_hive_sentinel:{hp:80,r:14,speed:42,damage:10,xp:8},ori_resin_worker:{hp:38,r:10,speed:46,damage:5,xp:4},ori_acid_ambusher:{hp:32,r:10,speed:48,damage:6,xp:4},ori_brine_runner:{hp:29,r:9,speed:55,damage:7,xp:4},ori_slag_bulwark:{hp:105,r:16,speed:32,damage:14,xp:10},ori_coolant_stalker:{hp:32,r:10,speed:62,damage:8,xp:5},ori_chamber_guardian:{hp:83,r:15,speed:42,damage:11,xp:9},ori_ash_guard:{hp:64,r:12,speed:43,damage:10,xp:6},ori_flood_warrior:{hp:72,r:15,speed:47,damage:11,xp:7},ori_drain_skimmer:{hp:27,r:9,speed:72,damage:7,xp:4},ori_thermal_scout:{hp:26,r:9,speed:68,damage:5,xp:4},ori_freight_runner:{hp:35,r:10,speed:91,damage:9,xp:5},ori_duct_stalker:{hp:34,r:9,speed:65,damage:7,xp:5},ori_conduit_lurker:{hp:31,r:9,speed:48,damage:8,xp:5},ori_tunnel_burster:{hp:17,r:7,speed:75,damage:5,xp:3},ori_scaffold_crawler:{hp:37,r:10,speed:62,damage:9,xp:5},ori_rail_climber:{hp:37,r:10,speed:61,damage:9,xp:5},ori_vacuum_stowaway:{hp:44,r:10,speed:52,damage:10,xp:6},elite:{hp:220,r:17,speed:55,damage:16,xp:15}};
 // Four drawn footfalls make up a 32-unit pursuit cycle.
 export const SPITTER_STRIDE = 32;
 export const RANGED_SHOT_COOLDOWN = 150;
@@ -284,6 +302,7 @@ export function initialSpitterMotion(enemy,player) {
   return {heading:Math.atan2(player.y-enemy.y,player.x-enemy.x),stride:0,lastStep:-1};
 }
 export function addEnemy(s,type,x,y){
+  if (type==="queen" && (s.missionId!==QUEEN_MISSION || s.bossSpawned)) return null;
   if (type === "chestburster" && (s.missionId !== "mission_containment" || s.enemies.some(e => e.type === type))) return null;
   if(!Object.hasOwn(stats,type)||!fits(s.grid,x,y,stats[type].r)||s.enemies.length>=ENEMY_CAP)return null;
   const e={...stats[type],id:s.nextId++,type,x,y,nextHit:0,hatch:0,...(["spitter","security_synth","ori_acid_ambusher"].includes(type)?{windup:0,spitReady:0,aimAngle:0}:{}),
@@ -314,6 +333,7 @@ export function addEnemy(s,type,x,y){
     e.railIndex=proximity[0].i;
     e.railTarget=dist(e,RAIL_TRACKS[e.railIndex].from)<dist(e,RAIL_TRACKS[e.railIndex].to)?0:1;
   }
+  if (type==="queen") s.bossSpawned=true;
   s.enemies.push(e);return e;
 }
 // A cluster is a group of individually collidable juveniles, NOT a single new caste.
@@ -420,6 +440,12 @@ export function evolve(s){
 }
 function kill(s,e){
   if(e.dead)return;e.dead=true;s.kills++;
+  if (e.type==="queen") {
+    s.bossDefeated=true;
+    s.queen.action="down";
+    signalField(s,"queenFall",e.x,e.y,s.queen.heading);
+    event(s,"Reine neutralisée. Le monte-charge poursuit son cycle.");
+  }
   if (e.type === "chestburster") {
     s.containment.phase = "destroyed";
     s.state = "dead";
@@ -433,6 +459,7 @@ function kill(s,e){
 // The acid-gland reaction is triggered by DAMAGE DURING WINDUP, never by mere proximity.
 function hurtEnemy(s,e,amount,source=null){
   if(e.dead||amount<=0)return;
+  if (e.type==="queen" && s.queen.action==="stagger") amount=Math.ceil(amount*1.5);
   if(e.type==="ori_acid_ambusher"&&e.windup>0){
     e.windup=0;e.spitReady=s.tick+120;
     if(s.acid.length<12000)s.acid.push({x:e.x,y:e.y,r:30,until:s.tick+150});
@@ -702,6 +729,94 @@ function advanceChestburster(s, enemy) {
   }
 }
 
+// Returns true while the attack owns movement; heading locks at the first warning.
+function queenAttack(s,e,mobile) {
+  const q=s.queen, player=s.p, distance=dist(e,player);
+  if (q.action==="tailWindup" || q.action==="chargeWindup") {
+    if (s.tick<q.actionAt) return true;
+    if (q.action==="tailWindup") {
+      const toPlayer=Math.atan2(player.y-e.y,player.x-e.x);
+      const delta=Math.atan2(Math.sin(toPlayer-q.heading),Math.cos(toPlayer-q.heading));
+      if (distance<=NEST.tailRange+player.r && Math.abs(delta)<=NEST.tailHalf &&
+          clearLine(s.grid,e,player)) damage(s,Math.max(1,17-player.armor));
+      signalField(s,"queenTail",e.x,e.y,q.heading);
+      q.action="recover"; q.actionAt=s.tick+48;
+    } else {
+      q.action="charge"; q.actionAt=s.tick+NEST.chargeTicks;
+      signalField(s,"queenCharge",e.x,e.y,q.heading);
+    }
+    return true;
+  }
+  if (q.action==="charge") {
+    const stride=NEST.chargeSpeed/TICK;
+    const x=e.x+Math.cos(q.heading)*stride, y=e.y+Math.sin(q.heading)*stride;
+    const blocked=!fits(s.grid,x,y,e.r);
+    if (!blocked) {
+      e.x=x; e.y=y;
+      q.stride=(q.stride+stride)%48;
+      if (dist(e,player)<=e.r+player.r && s.tick>=e.nextHit && clearLine(s.grid,e,player)) {
+        damage(s,Math.max(1,e.damage-player.armor));
+        e.nextHit=s.tick+NEST.chargeTicks;
+      }
+    }
+    if (blocked || s.tick>=q.actionAt) {
+      q.action=blocked?"stagger":"recover"; q.actionAt=s.tick+(blocked?80:45);
+      if (blocked) signalField(s,"queenStagger",e.x,e.y,q.heading);
+    }
+    return true;
+  }
+  if ((q.action==="recover" || q.action==="stagger") && s.tick<q.actionAt) return true;
+  q.action="watch";
+  const tail=distance<=NEST.tailRange+player.r;
+  if ((tail || (mobile && distance<235)) && clearLine(s.grid,e,player)) {
+    q.heading=Math.atan2(player.y-e.y,player.x-e.x);
+    q.action=tail?"tailWindup":"chargeWindup";
+    q.actionAt=s.tick+(tail?46:57);
+    signalField(s,tail?"queenTailWindup":"queenWindup",e.x,e.y,q.heading);
+    return true;
+  }
+  return !mobile;
+}
+
+function advanceQueenContract(s,interact) {
+  const q=s.queen;
+  const using=point=>interact && dist(s.p,point)<48 && clearLine(s.grid,s.p,point);
+  if (q.phase==="approach" && using(NEST.call)) {
+    s.terminal.activated=true;
+    q.phase="defense"; q.phaseAt=s.tick+NEST.defenseTicks;
+    signalField(s,"radio",NEST.call.x,NEST.call.y);
+    signalField(s,"queenAwaken",NEST.seat.x,NEST.seat.y);
+    // Two disturbed eggs enter their existing physical hatching cycle.
+    for (const location of [center(32,17),center(34,17)]) {
+      const egg=addEnemy(s,"egg",location.x,location.y);
+      if (egg) egg.hatch=EGG_HATCH_TICKS-32;
+    }
+  }
+  if (q.phase==="defense") {
+    if (s.tick<q.phaseAt) { queenAttack(s,NEST.seat,false); return; }
+    q.phase="rupture"; q.phaseAt=s.tick+NEST.ruptureTicks;
+    q.action="watch"; q.actionAt=0;
+    q.heading=Math.atan2(NEST.breach.y-NEST.seat.y,NEST.breach.x-NEST.seat.x);
+    signalField(s,"queenCharge",NEST.seat.x,NEST.seat.y,q.heading);
+  }
+  if (q.phase==="rupture" && s.tick>=q.phaseAt) {
+    q.phase="escape"; q.deadline=s.tick+NEST.escapeTicks;
+    restoreGrid(s);
+    addEnemy(s,"queen",NEST.breach.x,NEST.breach.y);
+    signalField(s,"queenBreach",NEST.grille.x,NEST.grille.y,q.heading);
+  }
+  if (q.phase!=="escape") return;
+  if (s.tick>=q.deadline) {
+    s.state="dead";
+    event(s,"Le monte-charge a quitté le niveau.");
+    return;
+  }
+  if (!q.freed && using(NEST.breaker)) {
+    q.freed=true;
+    signalField(s,"power",NEST.breaker.x,NEST.breaker.y);
+  }
+}
+
 export function step(s,input={}){
   if(s.state!=="run"||s.paused)return;
   const p=s.p;s.tick++;if(input.deploy)deploy(s);p.invuln=Math.max(0,p.invuln-1);p.slow=Math.max(0,p.slow-1);
@@ -721,6 +836,10 @@ export function step(s,input={}){
   }
   if(s.navOrigin!==cell(p.x,p.y)||s.tick%60===1)rebuildNav(s);
   if(input.door)interactDoor(s);
+  if (s.missionId===QUEEN_MISSION) {
+    advanceQueenContract(s,input.interact);
+    if (s.state==="dead") return;
+  }
   const seconds=s.tick/TICK;
   const eggDrill = s.missionId === "mission_egg_drill";
   const sentryDrill = s.missionId === "mission_sentry_drill";
@@ -796,6 +915,7 @@ export function step(s,input={}){
   for(const e of [...s.enemies]){
     if(e.dead)continue;
     const d=dist(e,p);
+    if (e.type==="queen" && queenAttack(s,e,true)) continue;
     if (e.type === "chestburster") {
       advanceChestburster(s,e);
       continue;
@@ -1152,6 +1272,13 @@ export function step(s,input={}){
         e.type==="ori_flood_warrior"?(inFloodZone(e.x,e.y)?50:38):
         e.type==="ori_thermal_scout"&&e.thermalMarkUntil>s.tick?e.speed*1.35:e.speed;
       const amount=Math.min(l,rawSpeed/TICK);move(s.grid,e,(dest.x-e.x)/l*amount,(dest.y-e.y)/l*amount);}
+    if (e.type==="queen") {
+      if (e.x!==oldX || e.y!==oldY) {
+        s.queen.heading=Math.atan2(e.y-oldY,e.x-oldX);
+        s.queen.stride=(s.queen.stride+Math.hypot(e.x-oldX,e.y-oldY))%48;
+      }
+      continue;
+    }
     if (e.type === "spitter" && (e.x !== oldX || e.y !== oldY)) {
       const dx = e.x - oldX, dy = e.y - oldY;
       e.motion.heading = Math.atan2(dy,dx);
@@ -1179,6 +1306,16 @@ export function step(s,input={}){
       damage(s,Math.max(1,e.damage-p.armor));e.nextHit=s.tick+50;if(e.type==="hugger")p.slow=60;
     }
   }
+  if (s.missionId===QUEEN_MISSION) {
+    const body=queenBody(s);
+    if (body) {
+      const separation=dist(p,body), overlap=p.r+NEST.queenRadius-separation;
+      if (overlap>0) {
+        const bearing=separation ? Math.atan2(p.y-body.y,p.x-body.x) : s.queen.heading+Math.PI;
+        move(s.grid,p,Math.cos(bearing)*overlap,Math.sin(bearing)*overlap);
+      }
+    }
+  }
   s.enemies=s.enemies.filter(e=>!e.dead);
   for(const b of s.enemyShots){b.x+=b.vx/TICK;b.y+=b.vy/TICK;b.life--;if(!floor(s.grid,b.x,b.y)){b.life=0;continue;}if(dist(p,b)<p.r+5){damage(s,b.damage);b.life=0;}if(b.life===0&&(!b.kind||b.kind==="gland_acid")&&s.acid.length<12000)s.acid.push({x:b.x,y:b.y,r:16,until:s.tick+120});}
   s.enemyShots=s.enemyShots.filter(b=>b.life>0);
@@ -1193,4 +1330,4 @@ export function step(s,input={}){
     s.offers=upgradeOffers(s);
     s.state="upgrade";}
 }
-export function snapshot(s){return JSON.stringify({tick:s.tick,rng:s.rng,p:s.p,enemies:s.enemies,bullets:s.bullets,drops:s.drops,acid:s.acid,state:s.state,kills:s.kills,bossSpawned:s.bossSpawned,bossDefeated:s.bossDefeated,sentries:s.sentries,deployReady:s.deployReady,chests:s.chests,evolved:s.evolved,terminal:s.terminal,doors:s.doors,weaponId:s.weaponId,specialization:s.specialization,enemyShots:s.enemyShots,effects:s.effects,supportWeapons:s.supportWeapons,extraPassives:s.extraPassives,zones:s.zones,mines:s.mines,strikes:s.strikes,radarUntil:s.radarUntil,radarRange:s.radarRange,eliteMilestones:s.eliteMilestones,missionId:s.missionId,containment:s.containment,warriorDrill:s.warriorDrill,drillWave:s.drillWave,cacheTerminals:s.cacheTerminals,alarmUntil:s.alarmUntil});}
+export function snapshot(s){return JSON.stringify({tick:s.tick,rng:s.rng,p:s.p,enemies:s.enemies,bullets:s.bullets,drops:s.drops,acid:s.acid,state:s.state,kills:s.kills,bossSpawned:s.bossSpawned,bossDefeated:s.bossDefeated,sentries:s.sentries,deployReady:s.deployReady,chests:s.chests,evolved:s.evolved,terminal:s.terminal,doors:s.doors,weaponId:s.weaponId,specialization:s.specialization,enemyShots:s.enemyShots,effects:s.effects,supportWeapons:s.supportWeapons,extraPassives:s.extraPassives,zones:s.zones,mines:s.mines,strikes:s.strikes,radarUntil:s.radarUntil,radarRange:s.radarRange,eliteMilestones:s.eliteMilestones,missionId:s.missionId,queen:s.queen,containment:s.containment,warriorDrill:s.warriorDrill,drillWave:s.drillWave,cacheTerminals:s.cacheTerminals,alarmUntil:s.alarmUntil});}

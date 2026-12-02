@@ -1,5 +1,7 @@
 import {playInterfaceCue, refreshFieldSettings, setFieldAmbience} from "./field-audio.mjs";
 import {decodeWorld} from "./world-engine.mjs";
+import {SAVE_KEY,savedQueenState} from "./save.mjs";
+import {prometheus} from "./world-prometheus.mjs";
 import {sampleGamepad} from "./gamepad.mjs";
 import {hadley} from "./world-hadley.mjs";
 import {prepareOfflineNavigation} from "./offline-navigation.mjs";
@@ -48,23 +50,92 @@ document.querySelectorAll("[data-close]").forEach(button => {
   button.onclick = () => button.closest("dialog").close();
 });
 
-const shots = [
-  {place:"UD-4L  /  Approche", title:"Dernier appel", line:"« Hadley’s Hope, ici la navette. Demande d’autorisation d’atterrir. »", sound:"radio", bed:"duct"},
-  {place:"LV-426  /  Périmètre nord-ouest", title:"Silence au sol", line:"La balise de piste émet encore. Du poste de contrôle, aucune réponse.", sound:"radio", bed:"wind"},
-  {place:"Bloc E  /  Opérations", title:"Rétablir le contact", line:"« Rejoignez la maintenance. Remettez le circuit en ligne, puis tenez Opérations jusqu’à la fin de la transmission. »", sound:"power", bed:"duct"}
-];
+// Use the anchors and images already present in the document so both builds
+// use exactly the same mission IDs, illustrations and local destinations.
+const queenDestination = deploy.getAttribute("href");
+const operations = {
+  queen: {
+    area:"LV-426 · Processeur atmosphérique", cover:"reveal", agency:"USCM",
+    agencyName:"Commandement colonial", title:"La chambre de la Reine",
+    description:"Le monte-charge est votre seule issue. Rappelez la cabine avant que la Reine ne se détache de la ponte.",
+    action:"Lancer le contrat", introKey:"as-intro-queen-v1",
+    shots:[
+      {image:"gantry", place:"Processeur / Niveau de service", title:"Sous la colonie", line:"La radio ne porte plus au-delà de la passerelle. Au bout du quai, le voyant du monte-charge est éteint.", sound:"carrierLink", bed:"duct"},
+      {image:"reveal", place:"Chambre de ponte", title:"Un mouvement dans le nid", line:"Entre les piliers, la crête se soulève. Les petits bras se replient contre le thorax. La Reine vous a repéré.", sound:"queenAwaken", bed:"hive"},
+      {image:"lift", place:"Monte-charge / Commande locale", title:"Rappeler la cabine", line:"Actionnez l’appel. Si la cabine se verrouille, cherchez la commande de secours et revenez au quai.", sound:"airlockLock", bed:"duct"}
+    ]
+  },
+  hadley: {
+    area:"Acheron · LV-426", cover:"colony", agency:"USCM",
+    agencyName:"Commandement colonial", title:"Hadley’s Hope",
+    description:"La colonie ne répond plus. Gagnez le bloc E, remettez le circuit en ligne et protégez la transmission.",
+    action:"Partir en expédition", introKey:"as-intro-hadley-v1", world:hadley,
+    shots:[
+      {image:"approach", place:"UD-4L / Approche", title:"Dernier appel", line:"« Hadley’s Hope, ici la navette. Demande d’autorisation d’atterrir. »", sound:"radio", bed:"duct"},
+      {image:"colony", place:"LV-426 / Périmètre nord-ouest", title:"Silence au sol", line:"La balise de piste émet encore. Du poste de contrôle, aucune réponse.", sound:"carrierLink", bed:"wind"},
+      {image:"operations", place:"Bloc E / Opérations", title:"Rétablir le contact", line:"« Rejoignez la maintenance. Remettez le circuit en ligne, puis tenez Opérations jusqu’à la fin de la transmission. »", sound:"power", bed:"duct"}
+    ]
+  },
+  lv223: {
+    area:"LV-223 · Mission scientifique", cover:"valley", agency:"WEYLAND",
+    agencyName:"Expédition Prometheus", title:"La vallée des tertres",
+    description:"Depuis le sas du Prometheus, suivez la sonde à travers les galeries. Un front de silice se forme sur la route du retour.",
+    action:"Commencer le relevé", introKey:"as-intro-lv223-v1", world:prometheus,
+    shots:[
+      {image:"valley", place:"LV-223 / Vallée des tertres", title:"Premier relevé", line:"Au-delà de la rampe, la roche forme un dôme presque régulier. Calibrez la sonde avant de franchir le porche.", sound:"carrierLink", bed:"wind"},
+      {image:"ampoules", place:"Installation / Chambre des ampoules", title:"Garder ses distances", line:"Les faisceaux révèlent des rangées de récipients. Enregistrez leur position, puis regagnez le sas à couvert.", sound:"radio", bed:"duct"}
+    ]
+  }
+};
+const cards = [...document.querySelectorAll("[data-op]")];
+const stills = [...document.querySelectorAll(".stills img")];
 const duration = 7200;
-let shot = 0, timer = 0, startedAt = 0, remaining = duration, paused = false, deploying = false;
-const stills = [...document.querySelectorAll("[data-shot]")];
-const steps = shots.map((scene, i) => {
-  const button = document.createElement("button");
-  button.className = "timeline-step";
-  button.setAttribute("aria-label", "Plan " + (i + 1) + " · " + scene.title);
-  button.onclick = () => showShot(i);
-  get("timeline").append(button);
-  return button;
-});
+let selected, shots, steps = [], shot = 0, timer = 0, startedAt = 0;
+let remaining = duration, paused = false, deploying = false, cueStarted = false;
 
+function selectMission(id) {
+  selected = id;
+  const op = operations[id];
+  shots = op.shots;
+  const tab = get("select-" + id);
+  get("operation").setAttribute("aria-labelledby", tab.id);
+  document.querySelector(".command").dataset.site = id;
+  get("backdrop").src = get("still-" + op.cover).src;
+  get("agency").textContent = op.agency;
+  get("agency-name").textContent = op.agencyName;
+  get("mission-title").textContent = op.title;
+  get("mission-place").textContent = op.area;
+  get("mission-description").textContent = op.description;
+  get("film-label").textContent = op.agency + " / " + op.title;
+  deploy.href = id === "queen" ? queenDestination : get("dest-" + id).getAttribute("href");
+  for (const card of cards) {
+    card.tabIndex = card === tab ? 0 : -1;
+    card.setAttribute("aria-selected", String(card === tab));
+  }
+  setDeployLabel();
+  try { sessionStorage.setItem("as-launch-mission", id); } catch {}
+}
+for (const [index, card] of cards.entries()) {
+  card.onclick = () => { selectMission(card.dataset.op); playInterfaceCue("confirm"); };
+  card.onkeydown = event => {
+    const keys = {ArrowRight:(index + 1) % cards.length, ArrowLeft:(index - 1 + cards.length) % cards.length, Home:0, End:cards.length - 1};
+    if (!Object.hasOwn(keys, event.key)) return;
+    event.preventDefault();
+    const next = cards[keys[event.key]];
+    next.focus();
+    next.click();
+  };
+}
+function buildTimeline() {
+  steps = shots.map((scene, i) => {
+    const button = document.createElement("button");
+    button.className = "timeline-step";
+    button.setAttribute("aria-label", "Plan " + (i + 1) + " · " + scene.title);
+    button.onclick = () => showShot(i);
+    return button;
+  });
+  get("timeline").replaceChildren(...steps);
+}
 function suspendClock() {
   if (timer) { clearTimeout(timer); timer = 0; remaining = Math.max(0, remaining - (performance.now() - startedAt)); }
 }
@@ -74,18 +145,27 @@ function runClock() {
   startedAt = performance.now();
   timer = setTimeout(advance, remaining);
 }
+function playShotAudio() {
+  const scene = shots[shot];
+  setFieldAmbience(scene.bed);
+  if (!cueStarted) {
+    cueStarted = true;
+    playInterfaceCue(scene.sound);
+  }
+}
 function showShot(index) {
   suspendClock();
   shot = index;
+  cueStarted = false;
   remaining = duration;
   const scene = shots[shot];
-  stills.forEach((image, i) => image.classList.toggle("active", i === shot));
+  stills.forEach(image => image.classList.toggle("active", image.id === "still-" + scene.image));
   steps.forEach((button, i) => button.setAttribute("aria-current", String(i === shot)));
   get("shot-place").textContent = scene.place;
   get("shot-title").textContent = scene.title;
   get("shot-line").textContent = scene.line;
   get("advance").textContent = shot < shots.length - 1 ? "Plan suivant" : deploying ? "Déployer" : "Terminer";
-  if (!paused) { setFieldAmbience(scene.bed); playInterfaceCue(scene.sound); }
+  if (!paused) playShotAudio();
   runClock();
 }
 function finish() {
@@ -93,7 +173,7 @@ function finish() {
   setFieldAmbience(null);
   intro.close();
   if (deploying) {
-    write("as-intro-hadley-v1", "1");
+    write(operations[selected].introKey, "1");
     location.assign(deploy.href);
   }
 }
@@ -106,6 +186,7 @@ function startIntro(launchMission) {
   paused = reduced.checked;
   get("hold").textContent = paused ? "Lecture" : "Pause";
   document.querySelector(".cinema").classList.toggle("paused", paused);
+  buildTimeline();
   intro.showModal();
   showShot(0);
 }
@@ -113,7 +194,8 @@ get("hold").onclick = () => {
   paused = !paused;
   document.querySelector(".cinema").classList.toggle("paused", paused);
   get("hold").textContent = paused ? "Lecture" : "Pause";
-  setFieldAmbience(paused ? null : shots[shot].bed);
+  if (paused) setFieldAmbience(null);
+  else playShotAudio();
   runClock();
 };
 get("skip").onclick = finish;
@@ -126,21 +208,40 @@ document.addEventListener("visibilitychange", () => {
   else runClock();
 });
 function existingRun() {
-  const run = decodeWorld(read("aliens-survivor-expedition-1-hadley"), hadley);
-  if(run && (run.result!=="playing" || run.tick>0))return run.result;
-  const offline=location.protocol==="file:"?read("as-offline-hadley-result"):null;
-  return ["playing","lost","complete"].includes(offline)?offline:null;
+  const world = operations[selected].world;
+  if (!world) {
+    const saved = savedQueenState(read(SAVE_KEY));
+    const offline = location.protocol === "file:" ? read("as-offline-queen-result") : null;
+    return saved || (["playing","lost","complete"].includes(offline) ? offline : null);
+  }
+  const run = decodeWorld(read("aliens-survivor-expedition-1-" + world.id), world);
+  if (run && (run.result !== "playing" || run.tick > 0)) return run.result;
+  const offline = location.protocol === "file:" ? read("as-offline-" + world.id + "-result") : null;
+  return ["playing","lost","complete"].includes(offline) ? offline : null;
 }
 function setDeployLabel() {
-  const run=existingRun();
-  deploy.querySelector("span").textContent = !run ? "Partir en expédition" :
-    run==="playing" ? "Reprendre l’expédition" : "Revoir le bilan de mission";
+  const run = existingRun();
+  if (selected === "queen") {
+    const target = new URL(queenDestination, document.baseURI);
+    if (run) target.searchParams.set("reprendre", "1");
+    deploy.href = target.href;
+  }
+  deploy.querySelector("span").textContent = !run ? operations[selected].action :
+    run !== "playing" ? "Revoir le bilan de mission" :
+    selected === "queen" ? "Reprendre le contrat" : "Reprendre l’expédition";
 }
-setDeployLabel();
+let initial = "queen";
+try {
+  const previous = sessionStorage.getItem("as-launch-mission");
+  if (Object.hasOwn(operations, previous)) initial = previous;
+} catch {}
+selectMission(initial);
 addEventListener("pageshow", setDeployLabel);
+addEventListener("storage", setDeployLabel);
+addEventListener("focus", setDeployLabel);
 deploy.addEventListener("click", event => {
   if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  if (existingRun() || read("as-intro-hadley-v1") === "1") return;
+  if (existingRun() || read(operations[selected].introKey) === "1") return;
   event.preventDefault();
   startIntro(true);
 });

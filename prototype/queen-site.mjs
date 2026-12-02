@@ -1,0 +1,64 @@
+// LV-426 freight access, an original playable reconstruction of the brood chamber.
+export const QUEEN_MISSION = "mission_queen_lv426";
+const tile = (x,y) => Object.freeze({x:(x+.5)*32, y:(y+.5)*32});
+export const NEST = Object.freeze({
+  start:tile(6,23), lift:tile(6,13), call:tile(34,15), breaker:tile(37,25),
+  seat:tile(30,16), breach:tile(25,14), grille:tile(23,13),
+  eggs:[tile(21,22),tile(27,21),tile(34,19),tile(38,22)],
+  queenRadius:34, queenHp:520, tailRange:117, tailHalf:1.12,
+  chargeSpeed:296, chargeTicks:49, defenseTicks:300, ruptureTicks:100,
+  escapeTicks:60*38
+});
+
+export function broodGrid(cols, rows, breached) {
+  const map = new Uint8Array(cols*rows);
+  function rect(x,y,w,h,value=1) {
+    for (let row=y;row<y+h;row++) map.fill(value,row*cols+x,row*cols+x+w);
+  }
+  rect(3,20,11,7);     // Landing and narrow approach.
+  rect(13,22,15,2);
+  rect(24,10,19,20);   // The Queen can circle both columns.
+  rect(28,23,2,2,0);
+  rect(36,17,2,2,0);
+  rect(3,10,8,8);      // Freight platform and its separate, narrow return lane.
+  rect(10,13,14,2);
+  if (!breached) rect(23,13,1,2,0);
+  return map;
+}
+
+export function broodState() {
+  return {phase:"approach", freed:false, phaseAt:0, deadline:0,
+    action:"watch", actionAt:0, heading:Math.PI, stride:0};
+}
+
+export function queenBody(run) {
+  if (run.bossDefeated) return null;
+  const q=run.queen;
+  if (q.phase==="escape") return run.enemies.find(e=>e.type==="queen" && !e.dead);
+  if (q.phase!=="rupture") return NEST.seat;
+  const t=Math.min(1,Math.max(0,1-(q.phaseAt-run.tick)/NEST.ruptureTicks));
+  return {x:NEST.seat.x+(NEST.breach.x-NEST.seat.x)*t, y:NEST.seat.y+(NEST.breach.y-NEST.seat.y)*t};
+}
+
+export function queenObjective(run) {
+  const q=run.queen;
+  if (q.phase==="approach") return {point:NEST.call, label:"Appel du monte-charge"};
+  if (q.phase==="defense" || q.phase==="rupture") return {point:NEST.seat, label:"Éloignez-vous de la Reine"};
+  if (!q.freed) return {point:NEST.breaker, label:"Déverrouillage de secours"};
+  return {point:NEST.lift, label:"Monte-charge"};
+}
+
+export function queenInstruction(run) {
+  const q=run.queen;
+  if (run.state==="dead") return run.tick>=q.deadline && q.deadline>0 ? "Le monte-charge est reparti. Contrat échoué." : "Signal du Marine perdu.";
+  if (run.state==="won") return run.bossDefeated ? "Marine évacué. Reine neutralisée." : "Marine évacué. La Reine est restée dans la chambre.";
+  if (run.paused || run.state==="upgrade") return "";
+  if (q.phase==="approach") return "Traversez la coursive vers l’est. Appelez le monte-charge au pupitre ambre près de la ponte avec Interagir.";
+  if (q.phase==="rupture") return "La Reine se détache. Dégagez la grille au nord-ouest.";
+  if (q.action==="tailWindup") return "Balayage de queue imminent. Sortez du secteur hachuré.";
+  if (q.action==="chargeWindup") return "Charge imminente. Déplacez-vous de côté pour quitter le couloir hachuré.";
+  if (q.action==="stagger") return "Reine sonnée contre la paroi. Brève ouverture de tir.";
+  if (q.phase==="defense") return "Appel reçu. Écartez-vous de la ponte pendant la remontée du monte-charge.";
+  if (!q.freed) return "Réarmez la sécurité au pupitre sud-est avec Interagir.";
+  return "Suivez la coursive étroite au nord-ouest. Embarquez sur le monte-charge avec Interagir.";
+}

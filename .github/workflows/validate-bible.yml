@@ -530,3 +530,12 @@ jobs:
           name: Aliens-Survivor-assets-v116
           path: /tmp/Aliens-Survivor-sprites-v116/
           if-no-files-found: error
+
+      - name: Stage v1.17 Queen encounter, briefing and sound pack
+        run: python3 scripts/package_sprite_batch.py /tmp/Aliens-Survivor-assets-v117 --version v117
+      - name: Downloadable v1.17 art, sound and masters
+        uses: actions/upload-artifact@v4
+        with:
+          name: Aliens-Survivor-assets-v117
+          path: /tmp/Aliens-Survivor-assets-v117/
+          if-no-files-found: error
