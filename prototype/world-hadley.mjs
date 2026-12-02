@@ -46,7 +46,7 @@ function blockPlan(id, name, theme, w, h, decks) {
   return z;
 }
 
-const surface = {id:"lv426",name:"LV-426 · colonie et toundra",theme:"tundra",exterior:true,
+const surface = {id:"lv426",name:"LV-426 · colonie et toundra",theme:"tundra",surface:"wetScree",exterior:true,
   w:4000,h:3100,walls:[],props:[],portals:[],landmarks:[],enemies:[]};
 
 // Free League external plan, sheet 1, viewed at 1,500 px high: 50 m for c. 106 px.
@@ -108,7 +108,9 @@ surface.landmarks.push(mark(apX,apY,"Processeur atmosphérique"),mark(1200,1570,
   mark(1970,600,"Chaîne d’Ilium"),mark(2350,620,"Col d’Ilium"),mark(2890,452,"Vallée des éclaireurs"),
   mark(3460,515,"Épave extraterrestre"),mark(3310,610,"Aire de dépose de l’épave"));
 
-surface.props.push(prop("landingPad",3310,610,62,42),
+surface.props.push(prop("freightCase",padX+7,padY+3,2.5,1.57),
+  prop("workLight",padX+6,padY+5,.95,.84),prop("cableReel",padX+7.8,padY+5,1.1,.95),
+  prop("landingPad",3310,610,62,42),
   prop("beacon",1209,1163,2.2,2.2),prop("beacon",1191,1720,2.2,2.2),
   prop("beacon",1209,2130,2.2,2.2),prop("crate",1290,2613,6,4),
   prop("beacon",1394,696,2,2),prop("beacon",2016,631,2,2),
@@ -123,6 +125,10 @@ for(const [x,y] of [[1102,660],[1112,658],[1274,711],[1268,740],[1224,751]]) {
 surface.props.push(prop("derelict",3460,515,212,154));
 surface.walls.push([3374,464,172,31],[3358,487,33,61],[3372,532,26,31],
   [3526,489,31,65],[3508,536,32,30]);
+for (const feature of surface.props) {
+  if (feature.kind==="road") feature.material="wetConcrete";
+  if (feature.kind==="landingPad") feature.material="colonyDeck";
+}
 const rockBands = [
   [[215,240],[670,214],[857,339]], [[490,930],[666,1102],[720,1380]],
   [[1495,306],[1756,433],[1909,476]], [[1760,865],[1990,821],[2220,729]],
@@ -185,8 +191,21 @@ const upper=blockPlan("operations","Bloc E · opérations et Medlab","medical",7
 ]);
 upper.props.push(prop("bed",15,11,4.2,2),prop("bed",52,35,4.2,2),
   prop("table",17,55,4,2),prop("grate",54,78,4.2,4.2));
+upper.surface="colonyDeck";
+upper.props.push(prop("surgicalTable",18.1,14.1,2.65,1.47),
+  prop("surgicalMultilight",19.53,13.4,1.25,1.4),
+  prop("bishopConduit",20,35,2.12,1.18),prop("portableTerminal",21.53,35.1,.72,.66));
+upper.landmarks.push(mark(18.1,14.1,"Table de chirurgie"),mark(20,35,"Medlab · conduit de Bishop"));
 for(const y of [28,32,36]) upper.props.push(prop("tank",8,y,1.8,1.8));
-upper.props.push(prop("table",14,82,4.5,3),prop("console",9,73,3,1.2),prop("console",21,72,4,1.2));
+upper.props.push(prop("table",14,82,4.5,3),prop("console",9,73,3,1.2),prop("operationsCRT",21,72.4,1.55,1.55));
+const operationsBreaker = point("operations",51,58,"Rétablir le courant de secours");
+const operationsConsole = point("operations",21,74,"Transférer le plan d’Opérations");
+const operationsVents = [{x:29,y:85,at:3}, {x:7,y:86,at:10}];
+upper.props.push(prop("operationsBreaker",51,56.5,1.1,1.6),
+  prop("cableReel",48.8,55.6,1.2,1.05),prop("workLight",24,73.1,.9,.8));
+for (const vent of operationsVents) {
+  upper.props.push({...prop("operationsVent",vent.x,vent.y,2,1.84), opensAt:vent.at});
+}
 const post=room("post","Bureau de poste colonial","colony",38,27);
 barrier(post,true,19,1,26,[[14,3]]);
 post.props.push(prop("console",7,7,4,2),prop("crate",29,20,3,2));
@@ -198,6 +217,8 @@ casino.props.push(prop("table",7,8,4,2),prop("table",19,9,4,2),prop("console",26
 casino.landmarks.push(mark(10,13,"Salle de jeu"),mark(26,20,"Passerelle du bloc E"));
 
 const service=room("service","Tunnel de service · sous-sol","industrial",22,2000);
+service.surface="serviceGrating";
+service.props.push(prop("workLight",13.3,7,.92,.82),prop("cableReel",14.4,7.3,1.2,1.05));
 for(let y=50;y<1990;y+=50) {
   service.props.push(prop("pipe",3.2,y,1.2,48),prop("grate",11,y,8,6));
   if (y%250===0) service.landmarks.push(mark(11,y,"Canalisation · "+y+" m"));
@@ -214,6 +235,7 @@ barrier(processor,true,111,1,119,[[26,6],[65,6],[100,5]]);
 barrier(processor,false,54,36,110,[[47,4.5],[94,5]]);
 for(const x of [52,74,96]) for(const y of [32,81]) solid(processor,"tank",x,y,8,11);
 processor.props.push(prop("console",15,30,4,1.7),prop("grate",126,98,8,8));
+processor.props.push(prop("workLight",128.5,98,1.0,.89));
 processor.landmarks.push(mark(19,14,"Accès de service"),mark(75,22,"Échangeurs de chaleur"),
   mark(76,92,"Passerelle inférieure"),mark(125,89,"Descente sous les échangeurs"));
 const hive=room("hive","Sous les échangeurs · ruche","hive",107,78);
@@ -279,16 +301,17 @@ link(pilot,56,47,hold,7,36,"Descendre dans la soute","Remonter au siège du pilo
 
 export const hadley = {
   id:"hadley",name:"Hadley’s Hope · LV-426",
-  description:"Relevez le plan d’Opérations, inspectez les échangeurs et explorez l’épave au-delà d’Ilium.",
+  description:"Rétablissez le courant de secours au bloc E, transmettez le plan d’Opérations, puis inspectez la ruche et l’épave au-delà d’Ilium.",
   zones:[surface,traffic,home,command,commercial,family,ground,upper,post,bar,casino,service,processor,hive,vestibule,pilot,hold],
   start:{zone:"lv426",x:padX+10,y:padY+6},
   vehicles:[{kind:"apc",zone:"lv426",x:padX+13,y:padY+4,heading:0},
     {kind:"dropship",zone:"lv426",x:padX-13,y:padY-4,heading:0}],
   objectives:[
-    point("operations",17,81,"Copier le plan d’Opérations"),
+    operationsConsole,
     point("hive",91,61,"Relever la signature des cocons"),
     point("pilot",38,40,"Relever la position du pilote"),
     point("eggs",53,37,"Cartographier la couvée")
   ],
+  operations:{objective:0,breaker:operationsBreaker,vents:operationsVents,range:8,duration:18},
   extraction:point("lv426",padX+7,padY+12,"Rejoindre la plateforme coloniale")
 };

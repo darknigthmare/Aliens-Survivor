@@ -4,6 +4,7 @@ import argparse
 import base64
 from itertools import product
 import json
+import mimetypes
 from pathlib import Path
 import re
 
@@ -12,9 +13,17 @@ PROTOTYPE = ROOT / "prototype"
 ENTRY = re.compile(r'<script type="module" src="(\./[^"]+\.mjs)"></script>')
 IMPORT = re.compile(r"""\bfrom\s+(["'])(\./[^"'\n]+\.mjs)\1""")
 SPRITE = re.compile(
-    r"""new URL\(\s*(?P<quote>["'`])\.\./(?P<path>assets/[^"'`]+\.png)(?P=quote),\s*import\.meta\.url\s*\)"""
+    r"""new URL\(\s*(?P<quote>["'`])\.\./(?P<path>assets/[^"'`]+\.(?:png|webp|wav))(?P=quote),\s*import\.meta\.url\s*\)"""
 )
 TEMPLATE = re.compile(r"\$\{(\w+)\}")
+
+
+OFFLINE_PAGES = {
+    "accueil.html": "Aliens-Survivor-Accueil.html",
+    "index.html": "Aliens-Survivor.html",
+    "expedition.html": "Aliens-Survivor-Expeditions.html",
+    "galerie-marine.html": "Aliens-Survivor-Marine.html",
+}
 
 
 def data_url(mime, payload):
@@ -44,11 +53,14 @@ def sprite_paths(source, match):
 
 def build(output, page="index.html"):
     html = (PROTOTYPE / page).read_text(encoding="utf-8")
-    html = html.replace('href="./expedition.html"', 'href="./Aliens-Survivor-Expeditions.html"')
-    html = html.replace('href="./index.html"', 'href="./Aliens-Survivor.html"')
-    html = html.replace('href="./galerie-marine.html">Inspecter les jambes et le buste du Marine',
-                        'href="https://aliens-survivor-nine.vercel.app/prototype/galerie-marine.html">'
-                        'Ouvrir la galerie du Marine en ligne')
+    # Keep query strings used by theatre selection when rewriting offline links.
+    for source, dest in OFFLINE_PAGES.items():
+        html = re.sub(r'(href="\./)' + re.escape(source) + r'(?=[?#"])',
+                      lambda _: f'href="./{dest}', html)
+    html = re.sub(r'<link rel="stylesheet" href="\./([^"/]+\.css)">',
+                  lambda m: "<style>" + (PROTOTYPE / m[1]).read_text(encoding="utf-8") + "</style>", html)
+    html = re.sub(r'src="\.\./(assets/[^"]+\.webp)"',
+                  lambda m: 'src="' + data_url("image/webp", (ROOT / m[1]).read_bytes()) + '"', html)
     entry, = ENTRY.findall(html)
     pending = [PROTOTYPE / entry]
     modules, assets = {}, {}
@@ -68,7 +80,7 @@ def build(output, page="index.html"):
         def sprite_url(match):
             for path in sprite_paths(source, match):
                 if path not in assets:
-                    assets[path] = data_url("image/png", (ROOT / path).read_bytes())
+                    assets[path] = data_url(mimetypes.guess_type(path)[0] or "application/octet-stream", (ROOT / path).read_bytes())
             return f'globalThis.survivorAssetURL({match["quote"]}{match["path"]}{match["quote"]})'
 
         packed = IMPORT.sub(module_import, SPRITE.sub(sprite_url, source))
@@ -87,12 +99,12 @@ def build(output, page="index.html"):
         f'<script type="module">import "{entry_name}";</script>'
     )
     output.write_text(ENTRY.sub(lambda _: bundled, html), encoding="utf-8")
-    print(f"{output} — {len(modules)} modules, {len(assets)} PNG")
+    print(f"{output} — {len(modules)} modules, {len(assets)} ressources de module")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="Destination HTML file")
-    parser.add_argument("--entry", choices=("index.html","expedition.html"), default="index.html")
+    parser.add_argument("--entry", choices=OFFLINE_PAGES, default="index.html")
     args = parser.parse_args()
     build(args.output, args.entry)

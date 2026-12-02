@@ -1,0 +1,264 @@
+{
+  "batch": "hadley-operations",
+  "status": "integrated_reconstruction",
+  "reference": "docs/art/HADLEY_OPERATIONS_ART.md",
+  "generator": "masters/hadley-operations/export.py",
+  "generatorSha256": "af5257f979e8c00769ccfd4a0883d4bd1fe95c10ad049be5d5a2e9d36b18b3e5",
+  "files": [
+    "docs/art/HADLEY_OPERATIONS_ART.md",
+    "assets/briefing/cheyenne-approach.webp",
+    "assets/briefing/hadleys-hope-exterior.webp",
+    "assets/briefing/hadleys-hope-operations.webp",
+    "masters/hadley-operations/approach.png",
+    "masters/hadley-operations/hadleys-hope-operations.png",
+    "masters/hadley-operations/hadleys-hope-exterior.png",
+    "assets/audio/field-console.wav",
+    "masters/field-audio/export.py",
+    "prototype/field-audio.mjs",
+    "docs/art/FIELD_AUDIO_FX.md",
+    "docs/art/HADLEY_MEDLAB_IN_GAME.webp",
+    "docs/bible/148_ACCUEIL_HADLEY_LV223_V116.md"
+  ],
+  "sprites": [
+    {
+      "id": "serviceGrating",
+      "path": "assets/environment/hadley_operations/serviceGrating.png",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "7ca09c794d8a5531b218a1ec2c495cfca7dafc5df4543c80f74bde44ccd041eb",
+      "master": "masters/hadley-operations/colony-surfaces.png",
+      "masterSha256": "edfadf7ec4256df3cc59cfe2f77b00f0fb14c2161ccf9b21844a8216202af5ae"
+    },
+    {
+      "id": "colonyDeck",
+      "path": "assets/environment/hadley_operations/colonyDeck.png",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "f7b2b129b23d7cb002a8de7ce602fc4ad5e474f0da3f3d411573d24368b1041e",
+      "master": "masters/hadley-operations/colony-surfaces.png",
+      "masterSha256": "edfadf7ec4256df3cc59cfe2f77b00f0fb14c2161ccf9b21844a8216202af5ae"
+    },
+    {
+      "id": "wetScree",
+      "path": "assets/environment/hadley_operations/wetScree.png",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "aa5d44ece86ff034148427b1b7502d61175822505bba29c0190fe7865ddf161f",
+      "master": "masters/hadley-operations/colony-surfaces.png",
+      "masterSha256": "edfadf7ec4256df3cc59cfe2f77b00f0fb14c2161ccf9b21844a8216202af5ae"
+    },
+    {
+      "id": "wetConcrete",
+      "path": "assets/environment/hadley_operations/wetConcrete.png",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "3881bbc98b8b9b972be01a48e4a2b3ab480e147a151c8350827d35ddbaa06270",
+      "master": "masters/hadley-operations/colony-surfaces.png",
+      "masterSha256": "edfadf7ec4256df3cc59cfe2f77b00f0fb14c2161ccf9b21844a8216202af5ae"
+    },
+    {
+      "id": "freightCase",
+      "path": "assets/environment/hadley_operations/freightCase.png",
+      "sizePx": [
+        320,
+        203
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "3ec5f3094e15a342e2a994d3043e72561f7cf68c6cc206da20bd5c1e5c2f7237",
+      "master": "masters/hadley-operations/colony-props.png",
+      "masterSha256": "13b84f3385e5ebf3754d44c61ca2e62ebbf05cb0af219fe29cc7f4149e8c2b92"
+    },
+    {
+      "id": "operationsCRT",
+      "path": "assets/environment/hadley_operations/operationsCRT.png",
+      "sizePx": [
+        320,
+        319
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "0bd847375bded5b4960a033b2ecba75bf93c4230fe838e27594c4e8912f8fe32",
+      "master": "masters/hadley-operations/colony-props.png",
+      "masterSha256": "13b84f3385e5ebf3754d44c61ca2e62ebbf05cb0af219fe29cc7f4149e8c2b92"
+    },
+    {
+      "id": "workLight",
+      "path": "assets/environment/hadley_operations/workLight.png",
+      "sizePx": [
+        320,
+        286
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "588917572fae7c9c9ea63601ed1eaa152e194aacc21417aec4f3f21f45067ef8",
+      "master": "masters/hadley-operations/colony-props.png",
+      "masterSha256": "13b84f3385e5ebf3754d44c61ca2e62ebbf05cb0af219fe29cc7f4149e8c2b92"
+    },
+    {
+      "id": "cableReel",
+      "path": "assets/environment/hadley_operations/cableReel.png",
+      "sizePx": [
+        320,
+        276
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "f9a67df1c0aa33229edbbcb9823b029d2009500b64a210431faf69159fbfca28",
+      "master": "masters/hadley-operations/colony-props.png",
+      "masterSha256": "13b84f3385e5ebf3754d44c61ca2e62ebbf05cb0af219fe29cc7f4149e8c2b92"
+    },
+    {
+      "id": "breakerOff",
+      "path": "assets/environment/hadley_operations/breakerOff.png",
+      "sizePx": [
+        218,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "ad6616bf13e9b541433cd4e743bd5115026f06cf6523fc972a5e3c8c75bb1a4d",
+      "master": "masters/hadley-operations/operations-states.png",
+      "masterSha256": "cfd1eda57bebfa9f460c73dc5dce9bd110e6d69cffd0e894553662beafc3e573"
+    },
+    {
+      "id": "breakerOn",
+      "path": "assets/environment/hadley_operations/breakerOn.png",
+      "sizePx": [
+        218,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "85d633d0f8713353907116bac33d0abd0edbf6bf5e033af1551933c39f148867",
+      "master": "masters/hadley-operations/operations-states.png",
+      "masterSha256": "cfd1eda57bebfa9f460c73dc5dce9bd110e6d69cffd0e894553662beafc3e573"
+    },
+    {
+      "id": "ventClosed",
+      "path": "assets/environment/hadley_operations/ventClosed.png",
+      "sizePx": [
+        320,
+        295
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "3d2edc46a53c085c7013fce67c3c22f38676c177a668a99b0d8c4bb2abf0b1b0",
+      "master": "masters/hadley-operations/operations-states.png",
+      "masterSha256": "cfd1eda57bebfa9f460c73dc5dce9bd110e6d69cffd0e894553662beafc3e573"
+    },
+    {
+      "id": "ventOpen",
+      "path": "assets/environment/hadley_operations/ventOpen.png",
+      "sizePx": [
+        320,
+        295
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "20aacc710ac86bbfb92cdf1024fdeaaf04c44975cde6a994e5f275ab38352562",
+      "master": "masters/hadley-operations/operations-states.png",
+      "masterSha256": "cfd1eda57bebfa9f460c73dc5dce9bd110e6d69cffd0e894553662beafc3e573"
+    },
+    {
+      "id": "surgicalTable",
+      "path": "assets/environment/hadley_operations/surgicalTable.png",
+      "sizePx": [
+        320,
+        178
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "8b4465c2f326a8d356998b8765f71c85b9cfcf9339b4fc5af4a6b6860301de81",
+      "master": "masters/hadley-operations/medlab.png",
+      "masterSha256": "15f6a053104673550cb447fa06404ba61a4b6410d5001a6aac61810ecbce7306"
+    },
+    {
+      "id": "surgicalMultilight",
+      "path": "assets/environment/hadley_operations/surgicalMultilight.png",
+      "sizePx": [
+        287,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "2970f794f72429847511ec56329510ac4042f1a5b4b206e4177d2dded58ebbed",
+      "master": "masters/hadley-operations/medlab.png",
+      "masterSha256": "15f6a053104673550cb447fa06404ba61a4b6410d5001a6aac61810ecbce7306"
+    },
+    {
+      "id": "bishopConduit",
+      "path": "assets/environment/hadley_operations/bishopConduit.png",
+      "sizePx": [
+        320,
+        177
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "a09649e11dd9c956bf56d1f40f039aaf2387b98fb804def194ab98dbbcad7e1e",
+      "master": "masters/hadley-operations/medlab.png",
+      "masterSha256": "15f6a053104673550cb447fa06404ba61a4b6410d5001a6aac61810ecbce7306"
+    },
+    {
+      "id": "portableTerminal",
+      "path": "assets/environment/hadley_operations/portableTerminal.png",
+      "sizePx": [
+        320,
+        301
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "0790990e924b74940f8b252f0ffc93708987dbabc108401fd724d2f63b2e36e2",
+      "master": "masters/hadley-operations/medlab.png",
+      "masterSha256": "15f6a053104673550cb447fa06404ba61a4b6410d5001a6aac61810ecbce7306"
+    }
+  ]
+}

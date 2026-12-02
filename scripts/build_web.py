@@ -1,4 +1,4 @@
-"""Build the public, cacheable version of the browser prototype in dist/."""
+"""Build the public, cacheable version of the browser game in dist/."""
 from pathlib import Path
 from shutil import copyfile
 
@@ -15,18 +15,17 @@ def publish(source):
 def build():
     prototype = ROOT / "prototype"
     for path in prototype.iterdir():
-        if path.suffix in {".mjs", ".html"} and not path.name.endswith(".test.mjs"):
+        if path.suffix in {".mjs", ".html", ".css"} and not path.name.endswith(".test.mjs"):
             publish(path)
-    for path in (ROOT / "assets").rglob("*.png"):
-        publish(path)
+    for path in (ROOT / "assets").rglob("*"):
+        if path.suffix in {".png", ".webp", ".wav"}:
+            publish(path)
 
-    # Keep the modules next to the original entry page so relative sprite URLs
-    # resolve the same way on the website and on a local development server.
-    index = (prototype / "index.html").read_text(encoding="utf-8")
-    index = index.replace('src="./view.mjs"', 'src="./prototype/view.mjs"')
-    index = index.replace('href="./galerie-marine.html"', 'href="./prototype/galerie-marine.html"')
-    index = index.replace('href="./expedition.html"', 'href="./prototype/expedition.html"')
-    (OUT / "index.html").write_text(index, encoding="utf-8")
+    # Both the root and the development entry resolve links against prototype/.
+    index = (prototype / "accueil.html").read_text(encoding="utf-8")
+    (OUT / "index.html").write_text(
+        index.replace("<head>", '<head><base href="./prototype/">', 1), encoding="utf-8"
+    )
 
 
 if __name__ == "__main__":

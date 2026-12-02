@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1113">
+  <title>Aliens: Survivor · Commandement</title>
+  <link rel="stylesheet" href="./accueil.css">
+</head>
+<body>
+<div class="command">
+  <div class="panorama" aria-hidden="true"><img src="../assets/briefing/hadleys-hope-exterior.webp" alt="" fetchpriority="high"></div>
+  <header class="utility">
+    <div class="insignia"><i class="chevrons" aria-hidden="true"></i><b>USCM</b><span>Commandement colonial</span></div>
+    <button class="utility-button" id="settings-open"><i class="sliders" aria-hidden="true"></i>Réglages</button>
+  </header>
+  <main class="landing">
+    <section class="title-block" aria-labelledby="game-title">
+      <p class="eyebrow"><i></i> Acheron <span>/</span> LV-426</p>
+      <h1 id="game-title"><span class="aliens">ALIENS</span><span class="survivor">SURVIVOR</span></h1>
+      <p class="premise">Hadley’s Hope ne répond plus. Rejoignez la colonie et rétablissez le contact depuis le bloc E.</p>
+      <div class="launch">
+        <a class="primary" id="deploy" href="./expedition.html?monde=hadley"><i class="play" aria-hidden="true"></i><span>Partir en expédition</span></a>
+        <a class="secondary" href="./index.html">Contrats de survie <span aria-hidden="true">↗︎</span></a>
+      </div>
+    </section>
+    <div class="photo-tag" aria-hidden="true"><i></i><span>HADLEY’S HOPE<br><b>Périmètre de la colonie</b></span></div>
+  </main>
+  <footer class="dock">
+    <div class="dock-section"><span class="meta">Transmission</span><span class="signal"><i></i> Signal perdu</span></div>
+    <button class="dock-section actionable" id="theatres-open"><span class="meta">Cartographie</span><span>Théâtres d’opérations <b aria-hidden="true">↗︎</b></span></button>
+    <button class="dock-section actionable" id="replay"><span class="meta">Enregistrement de vol</span><span>Revoir l’introduction <b aria-hidden="true">▷</b></span></button>
+  </footer>
+</div>
+<dialog id="settings" aria-labelledby="settings-title" class="panel">
+  <div class="panel-heading"><h2 id="settings-title">Réglages</h2><button class="close" aria-label="Fermer les réglages" data-close>×</button></div>
+  <label class="setting" for="volume"><span>Volume des effets</span><output id="volume-value" for="volume">65 %</output></label>
+  <input id="volume" type="range" min="0" max="100" step="5" value="65">
+  <label class="check"><input type="checkbox" id="reduced"> Réduire les mouvements et les effets</label>
+  <button class="minor" id="test-sound">Tester le son</button>
+</dialog>
+<dialog id="theatres" aria-labelledby="theatres-title" class="panel">
+  <div class="panel-heading"><h2 id="theatres-title">Théâtres d’opérations</h2><button class="close" aria-label="Fermer la cartographie" data-close>×</button></div>
+  <ul class="destinations">
+    <li><a href="./expedition.html?monde=hadley"><span>Hadley’s Hope</span><small>LV-426</small></a></li>
+    <li><a href="./expedition.html?monde=fury161"><span>Fiorina 161</span><small>Fonderie</small></a></li>
+    <li><a href="./expedition.html?monde=lv223"><span>LV-223</span><small>Installation des Ingénieurs</small></a></li>
+    <li><a href="./expedition.html?monde=planet4"><span>Planète 4</span><small>Cité des Ingénieurs</small></a></li>
+    <li><a href="./expedition.html?monde=nostromo"><span>USCSS Nostromo</span><small>Remorqueur</small></a></li>
+    <li><a href="./expedition.html?monde=sevastopol"><span>Sévastopol</span><small>Tour SciMed</small></a></li>
+  </ul>
+</dialog>
+<dialog id="intro" aria-labelledby="shot-title">
+  <div class="cinema">
+    <div class="stills" aria-hidden="true">
+      <img data-shot="0" src="../assets/briefing/cheyenne-approach.webp" decoding="async" alt="">
+      <img data-shot="1" src="../assets/briefing/hadleys-hope-exterior.webp" decoding="async" alt="">
+      <img data-shot="2" src="../assets/briefing/hadleys-hope-operations.webp" decoding="async" alt="">
+    </div>
+    <div class="cinema-top"><span class="meta">USCM &nbsp; / &nbsp; Enregistrement de vol</span><button class="utility-button" id="skip">Passer l’introduction</button></div>
+    <div class="subtitles" aria-live="polite" aria-atomic="true"><div class="eyebrow" id="shot-place"></div><h2 id="shot-title"></h2><p id="shot-line"></p></div>
+    <div class="transport"><div id="timeline" aria-label="Plans de l’introduction"></div><button id="hold" class="minor">Pause</button><button id="advance" class="minor">Plan suivant</button></div>
+  </div>
+</dialog>
+<script type="module" src="./accueil.mjs"></script>
+</body></html>

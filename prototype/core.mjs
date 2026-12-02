@@ -1,3 +1,4 @@
+import {signalField} from "./field-cues.mjs";
 export const EGG_HATCH_TICKS = 75;
 export const HUGGER_MOTION = Object.freeze({
   coil: 30, leap: 14, recover: 30, leapStep: 6, readyDistance: 82, strideTicks: 16
@@ -204,6 +205,8 @@ export function toggleDoor(s,id){
   if(s.doors[id]&&[s.p,...s.enemies,...s.sentries].some(e=>!e.dead&&overlapsDoor(e,def)))return false;
   s.doors[id]=!s.doors[id];
   restoreGrid(s);
+  const socket=doorCenter(def);
+  signalField(s,"door",socket.x,socket.y);
   event(s,s.doors[id]?"Sas ouvert.":"Sas fermé.");
   return true;
 }
@@ -227,6 +230,7 @@ export function interactCache(s){
   if(!c)return false;
   c.claimed=true;s.p.xp+=6;
   // The optional salvage contract calls the horde, not a new canonical creature.
+  signalField(s,"alarm",c.x,c.y);
   s.alarmUntil=Math.max(s.alarmUntil,s.tick+600);
   s.nextSpawn=Math.min(s.nextSpawn,s.tick+10);
   event(s,"Archive sécurisée. Activité hostile en hausse.");
@@ -466,13 +470,15 @@ export function marineAimsAtTarget(id) {
   return id === "weapon_m41a" || id === "weapon_m56" || id === "weapon_m240" || id === "weapon_pistol";
 }
 
+const weaponCues={weapon_m41a:"pulse",weapon_m56:"smartgun",weapon_m240:"fire",weapon_pistol:"pistol"};
 function fireWeapon(s,id,state,evolved,manualReload=false){
   const p=s.p,w=WEAPON_DEFS[id],rank=passiveRank(s,w.passive);
+  if (state===p && state.reload===w.reload) signalField(s,"reload",p.x,p.y);
   state.cooldown=Math.max(0,state.cooldown-1);
   if(state.reload>0&&--state.reload===0)state.ammo=state.mag;
   if(manualReload&&state.ammo<state.mag&&!state.reload)state.reload=w.reload;
   const range=w.range+(id==="weapon_m240"?rank*6+(evolved?50:0):id==="weapon_pistol"?rank*14:0);
-  if(!state.reload&&!state.cooldown&&state.ammo&&id==="weapon_motion_tracker"){s.radarUntil=s.tick+180+rank*30+(evolved?120:0);s.radarRange=range+rank*40+(evolved?160:0);state.ammo--;state.cooldown=w.interval;if(!state.ammo)state.reload=w.reload;return;}
+  if(!state.reload&&!state.cooldown&&state.ammo&&id==="weapon_motion_tracker"){signalField(s,"tracker",p.x,p.y);s.radarUntil=s.tick+180+rank*30+(evolved?120:0);s.radarRange=range+rank*40+(evolved?160:0);state.ammo--;state.cooldown=w.interval;if(!state.ammo)state.reload=w.reload;return;}
   if(!state.reload&&!state.cooldown&&state.ammo&&id==="weapon_acid_neutralizer"){const radius=range+rank*10+(evolved?50:0),before=s.acid.length;s.acid=s.acid.filter(a=>!(dist(p,a)<=radius&&clearLine(s.grid,p,a)));if(before!==s.acid.length){s.effects.push({x:p.x,y:p.y,angle:0,range:radius,half:Math.PI,until:s.tick+20,kind:"neutralize"});state.ammo--;state.cooldown=w.interval;if(!state.ammo)state.reload=w.reload;}return;}
   let target=null,score=Infinity;
   if(!state.reload&&!state.cooldown&&state.ammo)for(const e of s.enemies){
@@ -490,6 +496,8 @@ function fireWeapon(s,id,state,evolved,manualReload=false){
     }
     state.cooldown=Math.max(5,w.interval-(id==="weapon_m41a"?rank:0));s.shot++;
     const power=w.damage+(state.rank-1)*w.bonus,a=state.angle;
+    const shotCue=weaponCues[id];
+    if (shotCue) signalField(s,shotCue,p.x,p.y,a);
     if(id==="weapon_sentry"){
       placeSentry(s,state.angle,{expires:s.tick+1800+rank*60,damage:power,interval:evolved?12:18,range:300+rank*10+(evolved?50:0)});
     }else if(id==="weapon_mines"){
@@ -518,6 +526,7 @@ function fireWeapon(s,id,state,evolved,manualReload=false){
   if(!state.ammo&&!state.reload)state.reload=w.reload;
 }
 function explode(s,b){
+  signalField(s,"blast",b.x,b.y);
   s.effects.push({x:b.x,y:b.y,angle:0,range:b.blast,half:Math.PI,until:s.tick+12});
   for(const e of s.enemies)if(!e.dead&&dist(b,e)<=b.blast+e.r&&clearLine(s.grid,b,e)){hurtEnemy(s,e,b.damage,b);}
 }
@@ -544,6 +553,7 @@ function stepWarriorClaw(s, enemy, distance) {
   }
   if (distance > WARRIOR.triggerDistance || s.tick < enemy.nextHit || !clearLine(s.grid,enemy,s.p)) return false;
   m.phase = "windup";
+  signalField(s,"warrior",enemy.x,enemy.y);
   m.remaining = WARRIOR.windupTicks;
   if (distance > 0) m.heading = Math.atan2(dy,dx);
   m.facing = warriorDirection(m.heading);
@@ -581,6 +591,7 @@ function stepHuggerLunge(s, enemy, distance, canStart) {
     if (--motion.remaining === 0) {
       if (motion.phase === "coil") {
         motion.phase = "leap";
+        signalField(s,"leap",enemy.x,enemy.y,motion.heading);
         motion.remaining = HUGGER_MOTION.leap;
       } else {
         motion.phase = "alert";
@@ -650,6 +661,7 @@ function trackAndFireSentry(s, turret) {
   });
   turret.ammo--;
   turret.lastShot = s.tick;
+  signalField(s,"sentry",turret.x,turret.y,desired);
   turret.nextShot = s.tick + (turret.interval ?? 18);
 }
 
@@ -702,6 +714,7 @@ export function step(s,input={}){
     if (travel > 0) {
       p.marineLastStep = s.tick;
       p.marineStride = (p.marineStride + travel) % 40;
+      if (p.marineStride < travel) signalField(s,"step",p.x,p.y);
       p.marineTravelHeading = Math.atan2(p.y-oldY,p.x-oldX);
       if (!(p.cooldown && marineAimsAtTarget(s.weaponId))) p.marineHeading = p.marineTravelHeading;
     }
@@ -716,6 +729,7 @@ export function step(s,input={}){
   if (s.missionId === "mission_hangar_patrol" && input.interact && !s.terminal.activated &&
       dist(p,s.terminal) < 48 && clearLine(s.grid,p,s.terminal)) {
     s.terminal.activated = true;
+    signalField(s,"radio",s.terminal.x,s.terminal.y);
     for (const [x,y] of [[18,18],[18,26]]) {
       const entry = center(x,y);
       addEnemy(s,"warrior",entry.x,entry.y);
@@ -767,8 +781,8 @@ export function step(s,input={}){
   for (const turret of s.sentries) trackAndFireSentry(s, turret);
   for(const b of s.bullets){if(b.life<=0)continue;const px=b.x,py=b.y;b.x+=b.vx/TICK;b.y+=b.vy/TICK;b.life--;
     if(b.kind==="grenade"){if(!floor(s.grid,b.x,b.y)){b.x=px;b.y=py;b.life=0;}if(s.enemies.some(e=>!e.dead&&dist(b,e)<e.r+3))b.life=0;if(b.life<=0)explode(s,b);continue;}
-    if(!floor(s.grid,b.x,b.y)){b.life=0;continue;}
-    for(const e of s.enemies)if(!e.dead&&dist(b,e)<e.r+3&&!(b.hitIds||[]).includes(e.id)){hurtEnemy(s,e,b.damage,{x:e.x-b.vx,y:e.y-b.vy});if(b.pierce>0){b.pierce--;b.hitIds.push(e.id);}else b.life=0;break;}
+    if(!floor(s.grid,b.x,b.y)){signalField(s,"metal",px,py,Math.atan2(b.vy,b.vx));b.life=0;continue;}
+    for(const e of s.enemies)if(!e.dead&&dist(b,e)<e.r+3&&!(b.hitIds||[]).includes(e.id)){signalField(s,e.type==="security_synth"?"metal":"acid",e.x,e.y,Math.atan2(b.vy,b.vx));hurtEnemy(s,e,b.damage,{x:e.x-b.vx,y:e.y-b.vy});if(b.pierce>0){b.pierce--;b.hitIds.push(e.id);}else b.life=0;break;}
   }
   s.bullets=s.bullets.filter(b=>b.life>0);
   s.mines=s.mines.filter(m=>{if(s.tick>=m.until)return false;if(s.tick>=m.armAt&&s.enemies.some(e=>!e.dead&&dist(m,e)<35+e.r&&clearLine(s.grid,m,e))){if(floor(s.grid,m.x,m.y))explode(s,m);return false;}return true;});
@@ -1173,8 +1187,8 @@ export function step(s,input={}){
   if(s.acid.some(a=>dist(a,p)<a.r+p.r&&clearLine(s.grid,a,p))&&s.tick%20===0)damage(s,Math.max(1,3-Math.floor(passiveRank(s,"passive_filter")/2)));
   s.drops=s.drops.filter(o=>{const d=dist(o,p);if(d<48&&clearLine(s.grid,o,p)){p.xp+=o.xp;return false;}return true;});
   if(s.state==="dead")return;
-  if(input.interact && survival){if(!s.terminal.activated&&dist(p,s.terminal)<48&&clearLine(s.grid,p,s.terminal)){s.terminal.activated=true;event(s,"Relais activé.");}else if(!interactCache(s))evolve(s);}
-  if(canExtract(s)&&dist(p,s.exit)<40&&input.interact){s.state="won";event(s,"Extraction réussie.");return;}
+  if(input.interact && survival){if(!s.terminal.activated&&dist(p,s.terminal)<48&&clearLine(s.grid,p,s.terminal)){s.terminal.activated=true;signalField(s,"radio",s.terminal.x,s.terminal.y);event(s,"Relais activé.");}else if(!interactCache(s))evolve(s);}
+  if(canExtract(s)&&dist(p,s.exit)<40&&input.interact){s.state="won";signalField(s,"extract",s.exit.x,s.exit.y);event(s,"Extraction réussie.");return;}
   if(p.xp>=needed(p)){p.xp-=needed(p);p.level++;
     s.offers=upgradeOffers(s);
     s.state="upgrade";}

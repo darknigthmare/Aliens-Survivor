@@ -2,7 +2,9 @@
 
 **[Jouer en ligne](https://aliens-survivor-nine.vercel.app/)**
 
-**Bible de jeu et prototype v1.14 · 2 décembre 2026**
+**Bible de jeu et prototype v1.16 · 2 décembre 2026**
+
+Depuis le nouvel accueil, lancez le prologue en Cheyenne, défendez le transfert du bloc E ou ouvrez la cartographie pour explorer LV-223 en combinaison de reconnaissance. Les six expéditions et les sept contrats sont accessibles depuis le menu. [Parcours et couverture de la v1.16](docs/bible/148_ACCUEIL_HADLEY_LV223_V116.md)
 
 **[Partir en expédition sur LV-426](https://aliens-survivor-nine.vercel.app/prototype/expedition.html?monde=hadley)**
 

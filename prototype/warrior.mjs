@@ -1,12 +1,14 @@
 import {WARRIOR} from "./core.mjs";
 
-export function loadWarriorSprites() {
+export function loadWarriorSprites(onDemand=false) {
   const sprites = {};
   for (const direction of ["east","southeast","south","southwest","west","northwest","north","northeast"]) {
     sprites[direction] = {};
     for (const pose of ["prowl_a","prowl_b","prowl_c","claw_ready","claw_strike","claw_sweep","claw_retract","claw_settle","claw_lift"]) {
       const image = new Image();
-      image.src = new URL(`../assets/enemies/xeno_warrior/aliens_1986/${pose}/${direction}_000.png`, import.meta.url);
+      const source = new URL(`../assets/enemies/xeno_warrior/aliens_1986/${pose}/${direction}_000.png`, import.meta.url);
+      if (onDemand) image.dataset.poseSrc=source;
+      else image.src=source;
       sprites[direction][pose] = image;
     }
   }
@@ -54,6 +56,7 @@ export function drawWarrior(ctx, enemy, sprites) {
     }
   }
   const image = sprites[motion.facing][pose];
+  if (image.dataset?.poseSrc && !image.getAttribute("src")) image.src=image.dataset.poseSrc;
   if (image.complete && image.naturalWidth > 0) {
     ctx.beginPath();
     ctx.ellipse(0,0,10,4,0,0,2*Math.PI);

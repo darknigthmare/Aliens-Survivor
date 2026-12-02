@@ -1,0 +1,282 @@
+{
+  "batch": "prometheus-survey",
+  "status": "integrated_reconstruction",
+  "reference": "docs/art/PROMETHEUS_LV223.md",
+  "generator": "masters/lv223/export.py",
+  "generatorSha256": "01ddaad92246bcadb7030bcd6440c580e2bbcae45aa1c4dba77bfb0d510ab6a8",
+  "files": [
+    "docs/art/PROMETHEUS_LV223.md"
+  ],
+  "sprites": [
+    {
+      "id": "lv223_scree",
+      "path": "assets/worlds/lv223/lv223_scree.png",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "9ad0b6dfa5e75f557cbcdb7798b3b7467f7cc4458b7621c4cae7c7836bc6972f",
+      "master": "masters/lv223/engineer-surfaces.png",
+      "masterSha256": "6f123f6c462e63871ab439576b33e4746abac008665e5dfe1aefe932b682cdc1"
+    },
+    {
+      "id": "lv223_stone",
+      "path": "assets/worlds/lv223/lv223_stone.png",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "4ea10a2be904d263fa991b9736085b81c1223cf54c809a64d85934f20fa6947a",
+      "master": "masters/lv223/engineer-surfaces.png",
+      "masterSha256": "6f123f6c462e63871ab439576b33e4746abac008665e5dfe1aefe932b682cdc1"
+    },
+    {
+      "id": "lv223_chamber",
+      "path": "assets/worlds/lv223/lv223_chamber.png",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "2d22a953a8d9e87231a5864e05dffeb2d97081837fc6d45510e784e2f6b9e420",
+      "master": "masters/lv223/engineer-surfaces.png",
+      "masterSha256": "6f123f6c462e63871ab439576b33e4746abac008665e5dfe1aefe932b682cdc1"
+    },
+    {
+      "id": "lv223_deck",
+      "path": "assets/worlds/lv223/lv223_deck.png",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "07842ad73b3536bce6c59ca7919bc9140ea4e2826a9e3e8324ae27e2b9175d9b",
+      "master": "masters/lv223/engineer-surfaces.png",
+      "masterSha256": "6f123f6c462e63871ab439576b33e4746abac008665e5dfe1aefe932b682cdc1"
+    },
+    {
+      "id": "lv223_head",
+      "path": "assets/worlds/lv223/lv223_head.png",
+      "sizePx": [
+        356,
+        384
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "5f341e40d68e89f37b7fbf03b002649dac6f721f9bf7fedc3349f3ff44d12c8b",
+      "master": "masters/lv223/engineer-fixtures.png",
+      "masterSha256": "374fe064d77c1e10057037c6b1ce5842f4080908827fa0fe3868f65d3432d669"
+    },
+    {
+      "id": "lv223_urn",
+      "path": "assets/worlds/lv223/lv223_urn.png",
+      "sizePx": [
+        270,
+        384
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "54bbe8e41f738e65fdfb84d84ef8f44bc43d7c001adcdfed636e8ad166aed0e6",
+      "master": "masters/lv223/engineer-fixtures.png",
+      "masterSha256": "374fe064d77c1e10057037c6b1ce5842f4080908827fa0fe3868f65d3432d669"
+    },
+    {
+      "id": "lv223_door",
+      "path": "assets/worlds/lv223/lv223_door.png",
+      "sizePx": [
+        384,
+        339
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "8a15886e417553fe8ed8e812692155bbe9c1e25bd9df696c47a7cdffa9e32bb5",
+      "master": "masters/lv223/engineer-fixtures.png",
+      "masterSha256": "374fe064d77c1e10057037c6b1ce5842f4080908827fa0fe3868f65d3432d669"
+    },
+    {
+      "id": "lv223_tripod",
+      "path": "assets/worlds/lv223/lv223_tripod.png",
+      "sizePx": [
+        262,
+        384
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "cac7983893229cf989aca23e6669c7fd1ecf4137e55af94bf447c46d354916bd",
+      "master": "masters/lv223/engineer-fixtures.png",
+      "masterSha256": "374fe064d77c1e10057037c6b1ce5842f4080908827fa0fe3868f65d3432d669"
+    },
+    {
+      "id": "lv223_pyramid",
+      "path": "assets/worlds/lv223/lv223_pyramid.png",
+      "sizePx": [
+        640,
+        567
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "5f66a500e8c826ea32fb3134d1d09aabda8012b7262c3c123b9ea121cadcf111",
+      "master": "masters/lv223/pyramid.png",
+      "masterSha256": "95d481b602683fd206656f82a107d6383aec1e613cab99d33f38973235ab2a78"
+    },
+    {
+      "id": "lv223_suit_idle",
+      "path": "assets/worlds/lv223/lv223_suit_idle.png",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotXY": [
+        0.5,
+        0.92857
+      ],
+      "sha256": "04f78627bcfa408d12a1b607fc79c6a8596152c5698882f4da652bdbe8968fe7",
+      "master": "masters/lv223/survey-crew.png",
+      "masterSha256": "f2c120dbca3bacc66f22900e3cab9a2a20423579405a565b45a8ce285999551b"
+    },
+    {
+      "id": "lv223_suit_step_a",
+      "path": "assets/worlds/lv223/lv223_suit_step_a.png",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotXY": [
+        0.5,
+        0.92857
+      ],
+      "sha256": "1b6e794e69142d0ab1355d6932ce725c0d77c901d0cc7a0b95491a64ef521acd",
+      "master": "masters/lv223/survey-crew.png",
+      "masterSha256": "f2c120dbca3bacc66f22900e3cab9a2a20423579405a565b45a8ce285999551b"
+    },
+    {
+      "id": "lv223_suit_step_b",
+      "path": "assets/worlds/lv223/lv223_suit_step_b.png",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotXY": [
+        0.5,
+        0.92857
+      ],
+      "sha256": "063f1954d688beb95f6a638f862f037cc17b7f8e36fa9c2b66f251492d5294bd",
+      "master": "masters/lv223/survey-crew.png",
+      "masterSha256": "f2c120dbca3bacc66f22900e3cab9a2a20423579405a565b45a8ce285999551b"
+    },
+    {
+      "id": "lv223_suit_north_idle",
+      "path": "assets/worlds/lv223/lv223_suit_north_idle.png",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotXY": [
+        0.5,
+        0.92857
+      ],
+      "sha256": "276b9ca996edc21c5d7dab55b74350602d2d37708a3156b7906a80a40b1be2ea",
+      "master": "masters/lv223/survey-north.png",
+      "masterSha256": "d6900698c1148026e6f6aee46e6e596e504bdb1823fb183cb7c2ac7e1ea59fed"
+    },
+    {
+      "id": "lv223_suit_north_step_a",
+      "path": "assets/worlds/lv223/lv223_suit_north_step_a.png",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotXY": [
+        0.5,
+        0.92857
+      ],
+      "sha256": "6ef233b8f673cb50cb1a4ecd1b3369283da8ae775694c58725068411b0c17350",
+      "master": "masters/lv223/survey-north.png",
+      "masterSha256": "d6900698c1148026e6f6aee46e6e596e504bdb1823fb183cb7c2ac7e1ea59fed"
+    },
+    {
+      "id": "lv223_suit_north_step_b",
+      "path": "assets/worlds/lv223/lv223_suit_north_step_b.png",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotXY": [
+        0.5,
+        0.92857
+      ],
+      "sha256": "7266770cb96b5dc4efab42ef6d6b3c63ba0125e01749826442b13a3abdca7a8e",
+      "master": "masters/lv223/survey-north.png",
+      "masterSha256": "d6900698c1148026e6f6aee46e6e596e504bdb1823fb183cb7c2ac7e1ea59fed"
+    },
+    {
+      "id": "lv223_suit_south_idle",
+      "path": "assets/worlds/lv223/lv223_suit_south_idle.png",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotXY": [
+        0.5,
+        0.92857
+      ],
+      "sha256": "4d185c1431b5eac12c52bc97f63b9f5f5dbae193ac57d84cdbd4033a6de9f233",
+      "master": "masters/lv223/survey-south.png",
+      "masterSha256": "ee73a5ecc5251cd1e272b918e0467d1aab34a34016b288786bfd6bef0565ff00"
+    },
+    {
+      "id": "lv223_suit_south_step_a",
+      "path": "assets/worlds/lv223/lv223_suit_south_step_a.png",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotXY": [
+        0.5,
+        0.92857
+      ],
+      "sha256": "8a68c85189b5ec3189b0afbe8cbe0a0a11de83f29fd085dc097059a3f565e571",
+      "master": "masters/lv223/survey-south.png",
+      "masterSha256": "ee73a5ecc5251cd1e272b918e0467d1aab34a34016b288786bfd6bef0565ff00"
+    },
+    {
+      "id": "lv223_suit_south_step_b",
+      "path": "assets/worlds/lv223/lv223_suit_south_step_b.png",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotXY": [
+        0.5,
+        0.92857
+      ],
+      "sha256": "9de32c3b0a6534ce462595de1bde6a4eef3a3cc2fad1c47127e42adf059e3565",
+      "master": "masters/lv223/survey-south.png",
+      "masterSha256": "ee73a5ecc5251cd1e272b918e0467d1aab34a34016b288786bfd6bef0565ff00"
+    }
+  ]
+}

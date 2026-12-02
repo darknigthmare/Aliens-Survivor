@@ -1,3 +1,6 @@
+import {prepareFieldAudio} from "./field-audio.mjs";
+import {prepareOfflineNavigation} from "./offline-navigation.mjs";
+import {drawFieldFx,fieldBed} from "./field-fx.mjs";
 import {TICK,TILE,COLS,ROWS,ROOMS,DURATION,create,step,choose,WEAPON_DEFS,offerLabel,passiveSlots,PASSIVE_IDS,PASSIVE_LABELS,passiveRank,DOOR_DEFS,MISSION_DEFS,cacheCount,canExtract,TUNNEL_NODES,SCAFFOLD_POSTS,RAIL_TRACKS,HULL_HATCH,isEnemyConcealed} from "./core.mjs";
 import {SAVE_KEY,serializeRun,restoreRun} from "./save.mjs";
 import {sampleGamepad} from "./gamepad.mjs";
@@ -11,9 +14,11 @@ import {initM577Viewer} from "./m577-viewer.mjs";
 import {drawMarine, loadMarineSprites} from "./marine.mjs";
 
 import {drawAcid, loadAcidSprites} from "./acid.mjs";
+prepareOfflineNavigation();
 import {loadOutpostFixtures, drawOutpostFixtures, drawFloorZones} from "./outpost-fixtures.mjs";
 import {loadHangarSprites, drawDeckTile, drawBulkhead, drawRelay, drawArchive, drawEvolutionChest} from "./hangar-art.mjs";
 
+prepareFieldAudio();
 initM577Viewer();
 const acidSprites = loadAcidSprites();
 const hangarSprites = loadHangarSprites();
@@ -226,6 +231,8 @@ function render(){
     if(e.type==="elite"){ctx.fillStyle="#c57c78";ctx.fillRect(e.x-20,e.y-25,40*e.hp/(e.finalElite===false?185:220),3);}
     ctx.globalAlpha=beforeAlpha;}
   drawMarine(ctx,s,marineSprites);
+  drawFieldFx(ctx,s,p);
+  fieldBed(s.state==="run" && !s.paused && !document.hidden);
   ctx.restore();
   drawRadar(ctx, s, trackerViewer);
   renderSentryMonitor(s);

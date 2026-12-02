@@ -477,6 +477,8 @@ jobs:
           node --check prototype/view.mjs
           node --test prototype/*.test.mjs
           mkdir -p /tmp/aliens-survivor-offline
+          python3 scripts/build_standalone.py /tmp/aliens-survivor-offline/Aliens-Survivor-Accueil.html --entry accueil.html
+          python3 scripts/build_standalone.py /tmp/aliens-survivor-offline/Aliens-Survivor-Marine.html --entry galerie-marine.html
           python3 scripts/build_standalone.py /tmp/aliens-survivor-offline/Aliens-Survivor.html
           python3 scripts/build_standalone.py /tmp/aliens-survivor-offline/Aliens-Survivor-Expeditions.html --entry expedition.html
       - name: Build the public game
@@ -518,4 +520,13 @@ jobs:
         with:
           name: Aliens-Survivor-sprites-v114
           path: /tmp/Aliens-Survivor-sprites-v114/
+          if-no-files-found: error
+
+      - name: Stage v1.16 field art and sound pack
+        run: python3 scripts/package_sprite_batch.py /tmp/Aliens-Survivor-sprites-v116 --version v116
+      - name: Downloadable v1.16 art, sound and masters
+        uses: actions/upload-artifact@v4
+        with:
+          name: Aliens-Survivor-assets-v116
+          path: /tmp/Aliens-Survivor-sprites-v116/
           if-no-files-found: error

@@ -1,13 +1,20 @@
-# Prototype technique P0 — original outpost
-Lancer depuis la racine du dépôt avec `python3 -m http.server 8000`, puis ouvrir http://localhost:8000/prototype/. Sans dépendance ni réseau externe. Tests : `node --test prototype/*.test.mjs`.
+# Aliens: Survivor · Guide du prototype
 
-Le workflow GitHub du dépôt propose aussi le téléchargement **Aliens-Survivor-hors-ligne** dans les artefacts de chaque validation réussie. Décompressez le ZIP. Ouvrez **Aliens-Survivor-Expeditions.html** pour explorer les cinq cartes ou **Aliens-Survivor.html** pour jouer aux contrats de survie. Gardez les deux fichiers dans le même dossier pour passer de l’un à l’autre. [Versions téléchargeables](https://github.com/darknigthmare/Aliens-Survivor/actions/workflows/validate-bible.yml?query=branch%3Amain)
+Depuis la racine du dépôt, lancez `python3 -m http.server 8000` et ouvrez [l’accueil local](http://localhost:8000/prototype/accueil.html). Pour tester la version publique, lancez `python3 scripts/build_web.py`, servez le dossier `dist` et ouvrez sa racine. Les tests du jeu se lancent avec `node --test prototype/*.test.mjs`.
 
-Pour construire une copie autonome à ouvrir directement dans un navigateur, lancer `python3 scripts/build_standalone.py Aliens-Survivor.html` depuis la racine. Le fichier des contrats contient les PNG utilisés pendant la partie. La commande `python3 scripts/build_standalone.py Aliens-Survivor-Expeditions.html --entry expedition.html` produit le fichier des expéditions avec ses images embarquées.
+Dans le pack **Aliens-Survivor-hors-ligne**, décompressez les quatre pages dans le même dossier puis ouvrez **Aliens-Survivor-Accueil.html**. L’accueil dessert les six théâtres et les contrats. Les trois autres fichiers permettent de lancer les expéditions, les contrats et la galerie du Marine directement.
+
+Le workflow produit les quatre pages avec `scripts/build_standalone.py`. Pour créer uniquement la page des contrats, utilisez `python3 scripts/build_standalone.py Aliens-Survivor.html`. Le fichier d’entrée des autres pages est spécifié avec `--entry`. [Versions téléchargeables](https://github.com/darknigthmare/Aliens-Survivor/actions/workflows/validate-bible.yml)
 
 ## Expéditions
 
 Ouvrez `/prototype/expedition.html`. Sur Hadley, le Marine commence près du M577. Appuyez sur **V** pour prendre place. Sélectionnez un objectif, un véhicule ou un lieu dans **Destination** pour suivre sa direction et sa distance. Avec **M**, la carte complète permet de repérer les passages et de placer un repère personnel. **E** franchit une porte ou active un objectif à portée. Chaque monde dispose de sa propre sauvegarde. [Commandes, repères et cartes](../docs/bible/147_EXPEDITIONS_V114.md)
+
+Au bloc E, prenez l’ascenseur du laboratoire et suivez le repère jusqu’au tableau de secours de la salle Énergie et ventilation. **E** rétablit le courant. Rejoignez ensuite la console d’Opérations et lancez la transmission du plan. Le cercle vert délimite les huit mètres de liaison. Une cloison ou une sortie du périmètre suspend la copie. Vous pouvez reculer, reprendre la liaison et tirer pendant les dix-huit secondes de transfert. Un cercle ambre et un message signalent chaque conduit avant la sortie d’un Guerrier. La griffe se prépare dans un secteur visible puis frappe dans la direction annoncée. Un pas de côté permet de l’éviter. La carte et la sauvegarde suivent chaque étape. Cette intervention est une mission originale conçue dans la reconstitution du bloc E.
+
+À pied avec un Marine, **T** ou **Détecteur M314** affiche le boîtier à la place de la mini-carte. Orientez le buste vers la zone à examiner. Chaque balayage échantillonne les déplacements dans le demi-disque avant de 30 m. Le premier écho donne la distance et le relèvement par rapport au Marine. La cadence s’accélère à l’approche d’un contact. Le tir remet le M41A en main, **M** ouvre toujours la carte du secteur. Le boîtier reprend la [vue de face enregistrée](../data/motion-tracker-viewer.v107.json). La portée, les temporisations et les angles de détection sont des valeurs de jeu.
+
+Si deux onglets modifient la même expédition, l’onglet dont la copie a vieilli passe en pause. **Recharger la sauvegarde** rouvre le point enregistré par l’autre onglet. Une sauvegarde illisible reste disponible tant que vous ne confirmez pas **Recommencer**. Après la fin de l’expédition de Hadley, l’accueil donne accès à son bilan.
 
 ## Patrouille du hangar
 

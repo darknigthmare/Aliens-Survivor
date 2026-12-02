@@ -1,34 +1,73 @@
+import {stormConditions} from "./world-prometheus.mjs";
+import {prepareOfflineNavigation} from "./offline-navigation.mjs";
+import {prepareFieldAudio,refreshFieldSettings} from "./field-audio.mjs";
+import {loadTrackerViewer} from "./radar.mjs";
+import {toggleTracker,trackerScan,trackerReadout,drawTrackerScope} from "./world-tracker.mjs";
+import {fieldBed} from "./field-fx.mjs";
 import {hadley} from "./world-hadley.mjs";
 import {otherWorlds} from "./world-sites.mjs";
 import {VEHICLE_TYPES} from "./world-vehicles.mjs";
-import {beginWorld,decodeWorld,encodeWorld,activeVehicle,actor,getZone,interact,boardOrLeave,flight,stepWorld,nearbyAction,vehicleNear,nextGoal,routePortal} from "./world-engine.mjs";
+import {beginWorld,decodeWorld,encodeWorld,activeVehicle,actor,getZone,interact,boardOrLeave,flight,stepWorld,nearbyAction,vehicleNear,nextGoal,routePortal,objectivePoint,operationsLinked} from "./world-engine.mjs";
 import {loadWorldArt,drawScene,drawChart,mapProjection} from "./world-render.mjs";
 
+prepareOfflineNavigation(()=>{
+  const run=world.id==="hadley" && !saveProblem?s:decodeWorld(localStorage.getItem(key("hadley")),hadley);
+  return run && (run.tick>0 || run.result!=="playing")?run.result:"new";
+});
+prepareFieldAudio();
 const worlds=[hadley,...otherWorlds], $=id=>document.getElementById(id);
-const screen=$("screen"),ctx=screen.getContext("2d"),keys=new Set(),touches=new Map(),art=loadWorldArt();
+const firstWorld=worlds.find(w=>w.id===new URL(location.href).searchParams.get("monde"))||hadley;
+const screen=$("screen"),ctx=screen.getContext("2d"),keys=new Set(),touches=new Map(),art=loadWorldArt(firstWorld);
+const standardCommands=$("field-commands").textContent;
+let trackerViewer;
+let saveBaseline=null, saveProblem="", storageFailed=false;
 let world,s,camera,paused=false,choice="next",custom=null,points=[],lastTime=0,acc=0,lastHud=0,lastSave=0,toastUntil=0,pointer=null,mouseFire=false;
 const key=id=>"aliens-survivor-expedition-1-"+id;
 const option=(node,value,label)=>node.add(new Option(label,value));
 function note(message){if(message){$("toast").textContent=message;toastUntil=performance.now()+2200;}}
-function persist(report=false){
-  try{localStorage.setItem(key(world.id),encodeWorld(s));if(report)note("Expédition sauvegardée.");}
-  catch{note("Stockage indisponible dans ce navigateur.");}
+function protectSave(reason){
+  if(saveProblem===reason)return;
+  saveProblem=reason;paused=true;clearInputs();hud();
 }
-function load(worldNext,reset=false){
-  if(s&&!reset)persist();
+function persist(report=false){
+  if(saveProblem)return;
+  try{
+    const id=key(world.id);
+    if(localStorage.getItem(id)!==saveBaseline){protectSave("changed");return;}
+    const encoded=encodeWorld(s);
+    if(encoded!==saveBaseline){localStorage.setItem(id,encoded);saveBaseline=encoded;}
+    storageFailed=false;
+    if(report)note("Expédition sauvegardée.");
+  }catch{
+    if(report||!storageFailed)note("Sauvegarde indisponible dans ce navigateur.");
+    storageFailed=true;
+  }
+}
+function load(worldNext,reset=false,reload=false){
+  if(s&&!reset&&!reload)persist();
   world=worldNext;let restored=null;
-  if(!reset){try{restored=decodeWorld(localStorage.getItem(key(world.id)),world);}catch{}}
+  saveProblem="";saveBaseline=null;
+  try{saveBaseline=localStorage.getItem(key(world.id));}catch{}
+  if(!reset && saveBaseline!==null)restored=decodeWorld(saveBaseline,world);
   s=restored||beginWorld(world);choice="next";custom=null;paused=false;pointer=null;acc=0;
+  document.querySelector('[data-hold="fire"]').textContent=world.survey?"Sonde PUP":"Tirer";
+  for(const button of document.querySelectorAll('[data-act="board"],[data-act="fly"]'))button.hidden=!!world.survey;
+  $("field-commands").textContent=world.survey
+    ?"Déplacez-vous avec les flèches, ZQSD ou WASD. Maj pour courir. Clic ou Espace pour sonder. E pour enregistrer un relevé ou franchir un sas. M ouvre la carte, Échap met en pause."
+    :standardCommands;
   clearInputs();$("run").setAttribute("aria-pressed","false");$("world-select").value=world.id;$("world-name").textContent=world.name;$("description").textContent=world.description;
   const url=new URL(location.href);url.searchParams.set("monde",world.id);
   try{history.replaceState(null,"",url);}catch{}
   $("zone-select").replaceChildren();for(const z of world.zones)option($("zone-select"),z.id,z.name);
-  destinations();hud();if(reset)persist();if(restored)note("Expédition reprise.");
+  destinations();hud();
+  if(!reset && saveBaseline!==null && !restored)protectSave("invalid");
+  else if(reset)persist();
+  else if(restored)note(restored.result==="playing"?"Expédition reprise.":"Bilan de l’expédition.");
 }
 function destinations(){
   points=[];
   for(const [i,v] of s.vehicles.entries())points.push({zone:v.zone,x:v.x,y:v.y,label:VEHICLE_TYPES[v.kind].label,vehicle:i});
-  for(const [i,o] of world.objectives.entries())if(!s.checked.includes(i))points.push(o);
+  for(let i=0;i<world.objectives.length;i++)if(!s.checked.includes(i))points.push(objectivePoint(world,s,i));
   for(const zone of world.zones)for(const lm of zone.landmarks||[])points.push({...lm,zone:zone.id});
   points.push(world.extraction);
   const select=$("waypoint"),previous=select.selectedOptions[0]?.textContent;
@@ -52,27 +91,57 @@ function direction(){
 const meters=n=>n>=1000?(n/1000).toLocaleString("fr-FR",{maximumFractionDigits:2})+" km":Math.round(n)+" m";
 function hud(){
   const z=getZone(world,s.zone),v=activeVehicle(s),pos=actor(s),goal=target(),via=direction();
-  $("sector").textContent=z.name;$("mode").textContent=v?VEHICLE_TYPES[v.kind].label+(v.kind==="dropship"?(v.airborne?" · En vol":" · Au sol"):""):"Marine · À pied";
+  $("sector").textContent=z.name;$("mode").textContent=v?VEHICLE_TYPES[v.kind].label+(v.kind==="dropship"?(v.airborne?" · En vol":" · Au sol"):""):world.survey?"Équipe scientifique · 2093":"Marine · À pied";
+  $("tracker").hidden=!!world.survey;
+  $("tracker").disabled=!!world.survey||!!v||s.result!=="playing"||paused;
+  $("tracker").setAttribute("aria-pressed",String(s.trackerOn));
+  $("radar").classList.toggle("tracking",s.trackerOn);
+  $("radar").setAttribute("aria-label",s.trackerOn?"Écran du détecteur de mouvements M314":"Plan miniature du secteur");
+  $("tracker-readout").hidden=!s.trackerOn;
+  if(s.trackerOn)$("tracker-readout").textContent=trackerReadout(trackerScan(s));
   $("health").textContent="Santé "+s.hp+" %";$("objective").textContent=goal.label;
   $("bearing").textContent=via?(goal.zone===s.zone?"Destination":"Passage vers "+getZone(world,via.to).name)+" · "+meters(Math.hypot(via.x-pos.x,via.y-pos.y)):"";
   $("progress").textContent=s.checked.length+" / "+world.objectives.length+" objectifs · "+s.visited.length+" / "+world.zones.length+" secteurs visités";
+  $("survey-weather").hidden=!world.survey;
+  if(world.survey){
+    const states={calm:s.survey.stormAt===null?"Sonde PUP disponible · Espace":"Repli en cours · Sas du Prometheus",
+      warning:"Front de silice en approche · Cherchez un abri.",lull:"Accalmie · Rejoignez le prochain abri.",
+      sheltered:"Abrité du vent · Attendez l’accalmie.",exposed:"Exposition à la silice · Sondez pour repérer un abri."};
+    $("survey-weather").textContent=states[stormConditions(world,s)];
+  }
+  const transfer=s.operations?.phase==="transferring";
+  $("uplink").hidden=!transfer;
+  if(transfer){
+    const percent=Math.floor(100*s.operations.elapsed/world.operations.duration);
+    $("uplink-value").value=percent;
+    $("uplink-count").textContent=percent+" %";
+    const warning=world.operations.vents.find(vent=>vent.at>s.operations.elapsed && vent.at-s.operations.elapsed<=2);
+    const status=!operationsLinked(world,s)?"Signal interrompu. Revenez dans le périmètre de la console.":
+      warning?"Bruit dans le conduit. Surveillez la grille ambre.":"Liaison établie. Couvrez les conduits.";
+    if($("uplink-hint").textContent!==status)$("uplink-hint").textContent=status;
+  }
   const action=nearbyAction(world,s),near=v?null:vehicleNear(s);
   $("prompt").textContent=s.result==="complete"?"Extraction réussie":s.result==="lost"?"Signal perdu":paused?"En pause":v?(v.kind==="dropship"?(v.airborne?"F · Atterrir":"F · Décoller"):"V · Descendre")+"   ·   Espace · Tir":action?"E · "+action.label:near?"V · Monter dans "+VEHICLE_TYPES[near.v.kind].label:"M · Carte du secteur";
-  $("outcome").textContent=s.result==="complete"?"Expédition terminée.":s.result==="lost"?"Équipe hors de combat. Recommencez l’expédition.":"";
+  $("outcome").textContent=saveProblem==="changed"?"Un autre onglet a modifié cette expédition. Rechargez la sauvegarde pour continuer.":
+    saveProblem==="invalid"?"Impossible de lire cette sauvegarde. Recommencer permet de la remplacer après confirmation.":
+    s.result==="complete"?"Expédition terminée.":s.result==="lost"?"Équipe hors de combat. Recommencez l’expédition.":"";
+  $("save").textContent=saveProblem==="changed"?"Recharger la sauvegarde":"Sauvegarder";
+  $("save").disabled=saveProblem==="invalid";
+  $("pause").disabled=!!saveProblem;
   $("pause").textContent=paused?"Reprendre":"Pause";
   $("telemetry").textContent=v?Math.round(Math.abs(v.speed)*3.6)+" km/h":Math.round(pos.x)+" E / "+Math.round(pos.y)+" S";
 }
 function action(name){
   if($("atlas").open||$("confirm").open||paused)return;
-  const before=s.zone,count=s.checked.length;
-  const msg=name==="board"?boardOrLeave(world,s):name==="fly"?flight(world,s):interact(world,s);
+  const before=s.zone,count=s.checked.length,phase=s.operations?.phase;
+  const msg=name==="board"?boardOrLeave(world,s):name==="fly"?flight(world,s):name==="tracker"?toggleTracker(world,s):interact(world,s);
   if(msg)note(msg);
   if(s.zone!==before){pointer=null;clearInputs();}
-  if(s.checked.length!==count||s.zone!==before)destinations();
+  if(s.checked.length!==count||s.zone!==before||s.operations?.phase!==phase)destinations();
   persist();hud();
 }
 function clearInputs(){keys.clear();touches.clear();mouseFire=false;pointer=null;}
-function togglePause(){paused=!paused;clearInputs();persist();hud();}
+function togglePause(){if(saveProblem)return;paused=!paused;clearInputs();persist();hud();}
 let chartView,drag=null,ignoreClick=false;
 function fitMap(){const z=getZone(world,$("zone-select").value);chartView={zoom:1,x:z.w/2,y:z.h/2};paintChart();}
 function openMap(){$("zone-select").value=s.zone;fitMap();$("atlas").showModal();clearInputs();paintChart();}
@@ -82,6 +151,10 @@ function size(canvas){
   const context=canvas.getContext("2d");context.setTransform(r,0,0,r,0,0);return [context,w,h];
 }
 function chartOn(canvas,z){const [con,w,h]=size(canvas),g=target();const isFull=canvas===$("chart"), pos=actor(s);
+  if(!isFull && s.trackerOn){
+    trackerViewer??=loadTrackerViewer();
+    drawTrackerScope(con,w,h,trackerViewer,trackerScan(s),refreshFieldSettings());return;
+  }
   const view=isFull?chartView:(z.exterior?{x:pos.x,y:pos.y,zoom:Math.max(1,z.w/400)}:undefined);
   drawChart(con,w,h,world,s,z,z.id===g.zone?g:null,view,isFull);}
 function paintChart(){if($("atlas").open)chartOn($("chart"),getZone(world,$("zone-select").value));}
@@ -105,7 +178,8 @@ $("chart").addEventListener("click",e=>{
 });
 $("zone-select").onchange=fitMap;$("waypoint").onchange=e=>{choice=e.target.value;hud();};
 $("world-select").onchange=e=>load(worlds.find(w=>w.id===e.target.value));
-$("map").onclick=openMap;$("close-map").onclick=()=>$("atlas").close();$("pause").onclick=togglePause;$("save").onclick=()=>persist(true);
+$("map").onclick=openMap;$("close-map").onclick=()=>$("atlas").close();$("pause").onclick=togglePause;
+$("save").onclick=()=>{if(saveProblem==="changed")load(world,false,true);else persist(true);};
 $("restart").onclick=()=>{clearInputs();$("confirm").showModal();};$("cancel").onclick=()=>$("confirm").close();
 $("reset").onclick=()=>{$("confirm").close();load(world,true);};
 for(const d of document.querySelectorAll("dialog"))d.addEventListener("close",()=>{clearInputs();acc=0;screen.focus({preventScroll:true});});
@@ -125,12 +199,17 @@ addEventListener("keydown",e=>{
  if(e.repeat)return;
  if(k==="m"){e.preventDefault();openMap();}if(k==="Escape")togglePause();
  if(k==="e")action("interact");if(k==="v")action("board");if(k==="f")action("fly");
+ if(k==="t")action("tracker");
 });
 addEventListener("keyup",e=>keys.delete(binding[normalize(e.key)]));
 screen.onpointermove=e=>{if(e.pointerType==="mouse"){const b=screen.getBoundingClientRect();pointer={x:e.clientX-b.left,y:e.clientY-b.top};}};
 screen.onpointerdown=e=>{screen.focus();if(e.pointerType==="mouse"&&e.button===0){mouseFire=true;screen.setPointerCapture(e.pointerId);}};
 screen.onpointerleave=()=>{if(!mouseFire)pointer=null;};screen.onpointerup=()=>{mouseFire=false;};screen.onpointercancel=()=>{mouseFire=false;};
 addEventListener("blur",clearInputs);addEventListener("pagehide",()=>persist());
+addEventListener("storage",event=>{
+  if(event.storageArea===localStorage && (event.key===null || event.key===key(world.id)) &&
+     localStorage.getItem(key(world.id))!==saveBaseline)protectSave("changed");
+});
 document.addEventListener("visibilitychange",()=>{clearInputs();if(document.hidden){persist();acc=0;}});
 function command(){
  const all=new Set([...keys,...touches.values()]), val=k=>Number(all.has(k));
@@ -141,15 +220,19 @@ function command(){
 function frame(now){
  const dt=Math.min(.08,(now-(lastTime||now))/1000);lastTime=now;
  if(!paused&&!document.hidden&&!$("atlas").open&&!$("confirm").open&&s.result==="playing"){
-   acc+=dt;const cmd=command();
+   acc+=dt;const cmd=command(),phase=s.operations?.phase;
    while(acc>=1/60){stepWorld(world,s,cmd,1/60);acc-=1/60;}
+   if(phase==="transferring" && s.operations.phase==="complete"){
+     destinations();note("Plan d’Opérations transmis. Coordonnées enregistrées.");persist();
+   }
  }else acc=0;
+ fieldBed(!paused&&!document.hidden&&!$("atlas").open&&!$("confirm").open&&s.result==="playing",getZone(world,s.zone).exterior);
  const [context,w,h]=size(screen);camera=drawScene(context,w,h,world,s,art,direction());
  if(now-lastHud>150){hud();chartOn($("radar"),getZone(world,s.zone));lastHud=now;}
- if(now-lastSave>6000){persist();lastSave=now;}
+ if(now-lastSave>6000&&!document.hidden){persist();lastSave=now;}
  if(toastUntil&&now>=toastUntil){$("toast").textContent="";toastUntil=0;}
  requestAnimationFrame(frame);
 }
 for(const w of worlds)option($("world-select"),w.id,w.name);
-load(worlds.find(w=>w.id===new URL(location.href).searchParams.get("monde"))||hadley);
+load(firstWorld);
 requestAnimationFrame(frame);
