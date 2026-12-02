@@ -1,0 +1,66 @@
+{
+  "version": "v1.14",
+  "entity": "expedition_vehicles",
+  "generator": "masters/expedition-vehicles/export.py",
+  "generatorSha256": "6f7b25c005b3393f1c537de11bb0d0e02fa2a857992dc61d708777f8c93ae493",
+  "files": [
+    "masters/expedition-vehicles/export.py"
+  ],
+  "sources": [
+    {
+      "url": "https://propstore.com/product/aliens-1986/lot-6-light-up-remote-controlled-photo-matched-1-12th-scale-apc-model-miniature-and-collection-of-production-materials/",
+      "object": "Maquette de tournage M577 au 1/12, lot 6, novembre 2023",
+      "observed": "Position reculée de la tourelle de toit, capsule avant décalée, quatre roues et caisson bas. Les trois vues de contrôle sont conservées par le dépositaire."
+    },
+    {
+      "url": "https://propstore.com/product/aliens-1986/drop-ship-model-miniature/",
+      "object": "Maquette de descente UD-4L, stock 73534, octobre 2017",
+      "observed": "La vue dorsale et la vue de trois quarts documentent la cabine en saillie, les entrées latérales, la poutre et les empennages en V, ainsi que le brun-olive avec marquages rouges."
+    }
+  ],
+  "scaleNotes": "Les gabarits de gameplay en mètres, les commandes au sol et en vol, les vitesses, les armes de jeu et les effets visuels sont des choix de simulation. Les deux illustrations originales sont des projections dorsales reconstituées à partir des miniatures.",
+  "sprites": [
+    {
+      "pose": "m577_dorsal",
+      "entity": "m577",
+      "path": "assets/vehicles/expedition/m577.png",
+      "master": "masters/expedition-vehicles/m577.png",
+      "sizePx": [
+        768,
+        305
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "dimensionsMetres": [
+        9.2,
+        3.65
+      ],
+      "facing": "east",
+      "sha256": "d9da83daf70ccd822935dc4926c4475f7ddc88a881b0b60a65ca4ff996ebd164",
+      "masterSha256": "3c9dcc2d0cefaf2ca78bef66498e04a8836a36353a7da8bf9604e5a6b158189f"
+    },
+    {
+      "pose": "ud4l_dorsal",
+      "entity": "ud4l",
+      "path": "assets/vehicles/expedition/ud4l.png",
+      "master": "masters/expedition-vehicles/ud4l.png",
+      "sizePx": [
+        1024,
+        423
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "dimensionsMetres": [
+        25.2,
+        10.4
+      ],
+      "facing": "east",
+      "sha256": "4a2eba8397cd3eb046688a8c6e24e3c6682bdc2c7a4a153d8c7a4eaf7dddb1fd",
+      "masterSha256": "8dd6415fae6cc2a1a959788785a5c29d69b68a2ff9b88da028c23c1f8f0c8a8c"
+    }
+  ]
+}

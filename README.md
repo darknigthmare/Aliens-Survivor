@@ -2,7 +2,11 @@
 
 **[Jouer en ligne](https://aliens-survivor-nine.vercel.app/)**
 
-**Bible de jeu et prototype v1.13 · 2 décembre 2026**
+**Bible de jeu et prototype v1.14 · 2 décembre 2026**
+
+**[Partir en expédition sur LV-426](https://aliens-survivor-nine.vercel.app/prototype/expedition.html?monde=hadley)**
+
+Démarrez sur la plateforme de Hadley’s Hope. Les cinq blocs de la colonie, le processeur, le tunnel de service et les trois niveaux de l’épave forment une expédition de 17 secteurs. À pied, en APC M577 ou en dropship UD-4L, on peut explorer, combattre, s’orienter sur le plan et revenir à l’extraction. Le sélecteur propose aussi Fiorina 161, Planète 4, le Nostromo et Sévastopol. [Parcours, commandes et dimensions](docs/bible/147_EXPEDITIONS_V114.md) · [Sources et reconstruction de Hadley](docs/art/HADLEY_WORLD.md)
 
 Le Marine marche et vise avec deux calques indépendants. La v1.13 ajoute 35 images de jeu pour le Marine, le Cracheur et le hangar. [Inspecter le Marine en mouvement](https://aliens-survivor-nine.vercel.app/prototype/galerie-marine.html) · [Sprites et références de la v1.13](docs/art/SPRITES_V113.md) · [Planche v1.12 du Guerrier et de l’éclosion](docs/art/SPRITES_V112.webp)
 
