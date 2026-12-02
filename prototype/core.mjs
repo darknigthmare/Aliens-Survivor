@@ -238,7 +238,7 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
   if(!Object.hasOwn(MISSION_DEFS,missionId))throw new Error("Unknown prototype mission");
   weaponId = MISSION_DEFS[missionId].starter ?? weaponId;
   const w=WEAPON_DEFS[weaponId];
-  const grid=layout(),p={...center(7,21),r:10,hp:100,maxHp:100,ammo:w.mag,mag:w.mag,reload:0,cooldown:0,invuln:0,rank:1,cadence:0,armor:0,level:1,xp:0,angle:0,slow:0,marineHeading:0,marineStride:0,marineLastStep:-1};
+  const grid=layout(),p={...center(7,21),r:10,hp:100,maxHp:100,ammo:w.mag,mag:w.mag,reload:0,cooldown:0,invuln:0,rank:1,cadence:0,armor:0,level:1,xp:0,angle:0,slow:0,marineHeading:0,marineTravelHeading:0,marineStride:0,marineLastStep:-1,marineLastShot:-1};
   const s={grid,p,seed:seed>>>0,rng:(seed>>>0)||1,tick:0,nextId:1,enemies:[],bullets:[],drops:[],acid:[],state:"run",paused:false,offers:[],kills:0,bossSpawned:false,bossDefeated:false,exit:center(57,20),nextSpawn:60,events:[],shot:0,sentries:[],deployReady:0,chests:[],evolved:false,terminal:{...center(31,10),activated:false},doors:Object.fromEntries(DOOR_DEFS.map(d=>[d.id,true])),weaponId,specialization:0,enemyShots:[],effects:[],supportWeapons:[],extraPassives:{},zones:[],mines:[],strikes:[],radarUntil:0,radarRange:0,eliteMilestones:[],missionId,cacheTerminals:CACHE_DEFS.map(c=>({...c,claimed:false})),alarmUntil:0};
   if (missionId === "mission_hangar_patrol") {
     Object.assign(s.terminal, center(15,21));
@@ -273,6 +273,12 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
   rebuildNav(s);return s;
 }
 const stats={chestburster:{hp:10,r:6,speed:102,damage:0,xp:0},warrior:{hp:34,r:10,speed:70,damage:8,xp:3},hugger:{hp:10,r:6,speed:118,damage:4,xp:2},egg:{hp:18,r:12,speed:0,damage:0,xp:2},spitter:{hp:28,r:10,speed:55,damage:5,xp:4},security_synth:{hp:50,r:11,speed:45,damage:7,xp:5},ori_hatchling_cluster:{hp:9,r:5,speed:105,damage:3,xp:1},ori_pressure_hunter:{hp:45,r:11,speed:65,damage:12,xp:5},ori_hive_sentinel:{hp:80,r:14,speed:42,damage:10,xp:8},ori_resin_worker:{hp:38,r:10,speed:46,damage:5,xp:4},ori_acid_ambusher:{hp:32,r:10,speed:48,damage:6,xp:4},ori_brine_runner:{hp:29,r:9,speed:55,damage:7,xp:4},ori_slag_bulwark:{hp:105,r:16,speed:32,damage:14,xp:10},ori_coolant_stalker:{hp:32,r:10,speed:62,damage:8,xp:5},ori_chamber_guardian:{hp:83,r:15,speed:42,damage:11,xp:9},ori_ash_guard:{hp:64,r:12,speed:43,damage:10,xp:6},ori_flood_warrior:{hp:72,r:15,speed:47,damage:11,xp:7},ori_drain_skimmer:{hp:27,r:9,speed:72,damage:7,xp:4},ori_thermal_scout:{hp:26,r:9,speed:68,damage:5,xp:4},ori_freight_runner:{hp:35,r:10,speed:91,damage:9,xp:5},ori_duct_stalker:{hp:34,r:9,speed:65,damage:7,xp:5},ori_conduit_lurker:{hp:31,r:9,speed:48,damage:8,xp:5},ori_tunnel_burster:{hp:17,r:7,speed:75,damage:5,xp:3},ori_scaffold_crawler:{hp:37,r:10,speed:62,damage:9,xp:5},ori_rail_climber:{hp:37,r:10,speed:61,damage:9,xp:5},ori_vacuum_stowaway:{hp:44,r:10,speed:52,damage:10,xp:6},elite:{hp:220,r:17,speed:55,damage:16,xp:15}};
+// Four drawn footfalls make up a 32-unit pursuit cycle.
+export const SPITTER_STRIDE = 32;
+export const RANGED_SHOT_COOLDOWN = 150;
+export function initialSpitterMotion(enemy,player) {
+  return {heading:Math.atan2(player.y-enemy.y,player.x-enemy.x),stride:0,lastStep:-1};
+}
 export function addEnemy(s,type,x,y){
   if (type === "chestburster" && (s.missionId !== "mission_containment" || s.enemies.some(e => e.type === type))) return null;
   if(!Object.hasOwn(stats,type)||!fits(s.grid,x,y,stats[type].r)||s.enemies.length>=ENEMY_CAP)return null;
@@ -294,6 +300,7 @@ export function addEnemy(s,type,x,y){
     ...(type==="ori_scaffold_crawler"?{scaffoldWindup:0,scaffoldTicks:0,scaffoldAngle:0,scaffoldReady:0}:{}),
     ...(type==="ori_rail_climber"?{railIndex:0,railTarget:0,railWindup:0,railTicks:0,railAngle:0,railReady:0}:{}),
     ...(type==="ori_vacuum_stowaway"?{hatchWindup:0,hatchTicks:0,hatchAngle:0,hatchReady:0}:{})};
+  if (type === "spitter") e.motion = initialSpitterMotion(e,s.p);
   if (type === "warrior") e.motion = initialWarriorMotion(e,s.p);
   if (type === "chestburster") Object.assign(e, {leg:0, stride:0});
   if(type==="hugger") e.motion = initialHuggerMotion(s.tick);
@@ -455,6 +462,10 @@ function anchorPulse(s,e,kind,radius){
     x:e.x,y:e.y,angle:0,range:radius,half:Math.PI,until:s.tick+12,kind
   });
 }
+function marineAimsAtTarget(id) {
+  return id === "weapon_m41a" || id === "weapon_m240" || id === "weapon_pistol";
+}
+
 function fireWeapon(s,id,state,evolved,manualReload=false){
   const p=s.p,w=WEAPON_DEFS[id],rank=passiveRank(s,w.passive);
   state.cooldown=Math.max(0,state.cooldown-1);
@@ -473,7 +484,10 @@ function fireWeapon(s,id,state,evolved,manualReload=false){
   if(target&&id==="weapon_apc_support"&&s.strikes.length>=6)target=null;
   if(target){
     state.angle=Math.atan2(target.y-p.y,target.x-p.x);state.ammo--;
-    if (state === p && (id === "weapon_m41a" || id === "weapon_m240")) p.marineHeading = state.angle;
+    if (state === p && marineAimsAtTarget(id)) {
+      p.marineHeading = state.angle;
+      p.marineLastShot = s.tick;
+    }
     state.cooldown=Math.max(5,w.interval-(id==="weapon_m41a"?rank:0));s.shot++;
     const power=w.damage+(state.rank-1)*w.bonus,a=state.angle;
     if(id==="weapon_sentry"){
@@ -688,8 +702,8 @@ export function step(s,input={}){
     if (travel > 0) {
       p.marineLastStep = s.tick;
       p.marineStride = (p.marineStride + travel) % 40;
-      const aiming = p.cooldown && (s.weaponId === "weapon_m41a" || s.weaponId === "weapon_m240");
-      if (!aiming) p.marineHeading = Math.atan2(p.y-oldY,p.x-oldX);
+      p.marineTravelHeading = Math.atan2(p.y-oldY,p.x-oldX);
+      if (!(p.cooldown && marineAimsAtTarget(s.weaponId))) p.marineHeading = p.marineTravelHeading;
     }
   }
   if(s.navOrigin!==cell(p.x,p.y)||s.tick%60===1)rebuildNav(s);
@@ -996,7 +1010,7 @@ export function step(s,input={}){
       }
     }
     if(e.type==="spitter"||e.type==="security_synth"){
-      if(e.windup>0){e.windup--;if(e.windup===0&&clearLine(s.grid,e,p)){const kinetic=e.type==="security_synth",speed=kinetic?270:210;s.enemyShots.push({x:e.x,y:e.y,vx:Math.cos(e.aimAngle)*speed,vy:Math.sin(e.aimAngle)*speed,life:100,damage:kinetic?7:9,...(kinetic?{kind:"kinetic"}:{})});e.spitReady=s.tick+150;}continue;}
+      if(e.windup>0){e.windup--;if(e.windup===0&&clearLine(s.grid,e,p)){const kinetic=e.type==="security_synth",speed=kinetic?270:210;s.enemyShots.push({x:e.x,y:e.y,vx:Math.cos(e.aimAngle)*speed,vy:Math.sin(e.aimAngle)*speed,life:100,damage:kinetic?7:9,...(kinetic?{kind:"kinetic"}:{})});e.spitReady=s.tick+RANGED_SHOT_COOLDOWN;}continue;}
       if(d<300&&d>65&&clearLine(s.grid,e,p)){if(s.tick>=e.spitReady){e.windup=36;e.aimAngle=Math.atan2(p.y-e.y,p.x-e.x);}continue;}
     }
     let dest=p;
@@ -1124,6 +1138,12 @@ export function step(s,input={}){
         e.type==="ori_flood_warrior"?(inFloodZone(e.x,e.y)?50:38):
         e.type==="ori_thermal_scout"&&e.thermalMarkUntil>s.tick?e.speed*1.35:e.speed;
       const amount=Math.min(l,rawSpeed/TICK);move(s.grid,e,(dest.x-e.x)/l*amount,(dest.y-e.y)/l*amount);}
+    if (e.type === "spitter" && (e.x !== oldX || e.y !== oldY)) {
+      const dx = e.x - oldX, dy = e.y - oldY;
+      e.motion.heading = Math.atan2(dy,dx);
+      e.motion.stride = (e.motion.stride + Math.hypot(dx,dy)) % SPITTER_STRIDE;
+      e.motion.lastStep = s.tick;
+    }
     if (e.type === "warrior") {
       const vx = e.x-oldX, vy = e.y-oldY;
       e.motion.stride = (e.motion.stride + Math.hypot(vx,vy)) % WARRIOR.strideLength;

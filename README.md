@@ -2,9 +2,9 @@
 
 **[Jouer en ligne](https://aliens-survivor-nine.vercel.app/)**
 
-**Bible de jeu et prototype v1.12 · 1er décembre 2026**
+**Bible de jeu et prototype v1.13 · 2 décembre 2026**
 
-Le prototype contient 115 sprites de jeu. Cette version anime la griffe du Guerrier en huit directions, l’ouverture de l’œuf, le Marine équipé du détecteur ou du M240, et le sang acide au sol. [Voir les 50 nouveaux sprites](docs/art/SPRITES_V112.webp) · [Registres et poses en jeu](docs/art/SPRITES_V112.md)
+Le Marine marche et vise avec deux calques indépendants. La v1.13 ajoute 35 images de jeu pour le Marine, le Cracheur et le hangar. [Inspecter le Marine en mouvement](https://aliens-survivor-nine.vercel.app/prototype/galerie-marine.html) · [Sprites et références de la v1.13](docs/art/SPRITES_V113.md) · [Planche v1.12 du Guerrier et de l’éclosion](docs/art/SPRITES_V112.webp)
 
 Fan-project non officiel : un **survivor-like de survie horrifique dans l'univers Alien**, avec la boucle de progression et les hordes de Vampire Survivors, mais une direction artistique 2D cinématographique fidèle aux références, et une identité de gameplay propre (détecteur de mouvements, acide, munitions, escouade, extraction et reines).
 

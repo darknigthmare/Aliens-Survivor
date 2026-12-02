@@ -1,4 +1,4 @@
-import {TICK,TILE,COLS,ROWS,ROOMS,DURATION,create,step,choose,WEAPON_DEFS,offerLabel,passiveSlots,PASSIVE_IDS,PASSIVE_LABELS,passiveRank,DOOR_DEFS,doorCenter,MISSION_DEFS,cacheCount,canExtract,FLOODED_ZONES,COOLANT_BANKS,HEAT_ZONES,FREIGHT_STACKS,VENT_NODES,TUNNEL_NODES,SCAFFOLD_POSTS,RAIL_TRACKS,HULL_HATCH,isEnemyConcealed} from "./core.mjs";
+import {TICK,TILE,COLS,ROWS,ROOMS,DURATION,create,step,choose,WEAPON_DEFS,offerLabel,passiveSlots,PASSIVE_IDS,PASSIVE_LABELS,passiveRank,DOOR_DEFS,MISSION_DEFS,cacheCount,canExtract,FLOODED_ZONES,COOLANT_BANKS,HEAT_ZONES,FREIGHT_STACKS,VENT_NODES,TUNNEL_NODES,SCAFFOLD_POSTS,RAIL_TRACKS,HULL_HATCH,isEnemyConcealed} from "./core.mjs";
 import {SAVE_KEY,serializeRun,restoreRun} from "./save.mjs";
 import {sampleGamepad} from "./gamepad.mjs";
 import {drawEgg, loadEggSprites, drawFacehugger, loadFacehuggerSprites} from "./ovomorph.mjs";
@@ -6,12 +6,16 @@ import { drawRadar, loadTrackerViewer } from "./radar.mjs";
 import { drawSentry, loadSentrySprites } from "./sentry.mjs";
 import {loadContainmentSprites, drawContainmentSite, drawChestburster, containmentMessage} from "./containment.mjs";
 import {drawWarrior,loadWarriorSprites,warriorDrillMessage} from "./warrior.mjs";
+import {drawSpitter, drawSpitterShot, loadSpitterSprites} from "./spitter-art.mjs";
 import {drawMarine, loadMarineSprites} from "./marine.mjs";
 
 import {drawAcid, loadAcidSprites} from "./acid.mjs";
+import {loadHangarSprites, drawDeckTile, drawBulkhead, drawRelay, drawArchive, drawEvolutionChest} from "./hangar-art.mjs";
 
 const acidSprites = loadAcidSprites();
+const hangarSprites = loadHangarSprites();
 const marineSprites = loadMarineSprites();
+const spitterSprites = loadSpitterSprites();
 const warriorSprites = loadWarriorSprites();
 const containmentSprites = loadContainmentSprites();
 const sentrySprites = loadSentrySprites();
@@ -153,7 +157,11 @@ function render(){
   const drill = sentryDrill || eggDrill || containment || warriorDrill || patrol;
   const p=s.p,W=canvas.width,H=canvas.height,ox=Math.max(0,Math.min(COLS*TILE-W,p.x-W/2)),oy=Math.max(0,Math.min(ROWS*TILE-H,p.y-H/2));
   ctx.fillStyle="#0b1013";ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(-ox,-oy);
-  for(let y=Math.floor(oy/TILE);y<Math.min(ROWS,Math.ceil((oy+H)/TILE));y++)for(let x=Math.floor(ox/TILE);x<Math.min(COLS,Math.ceil((ox+W)/TILE));x++){const f=s.grid[y*COLS+x];ctx.fillStyle=f?"#344145":"#151e23";ctx.fillRect(x*TILE,y*TILE,TILE,TILE);ctx.strokeStyle=f?"#3e4d50":"#1a242a";ctx.strokeRect(x*TILE,y*TILE,TILE,TILE);}
+  for (let y=Math.floor(oy/TILE); y<Math.min(ROWS,Math.ceil((oy+H)/TILE)); y++) {
+    for (let x=Math.floor(ox/TILE); x<Math.min(COLS,Math.ceil((ox+W)/TILE)); x++) {
+      drawDeckTile(ctx,s.grid[y*COLS+x],x,y,hangarSprites);
+    }
+  }
   for(const z of FLOODED_ZONES){ctx.fillStyle="#315b7077";ctx.fillRect(z.x*TILE,z.y*TILE,z.w*TILE,z.h*TILE);}
   for(const z of COOLANT_BANKS){ctx.fillStyle="#a8c4ce38";ctx.fillRect(z.x*TILE,z.y*TILE,z.w*TILE,z.h*TILE);}
   for(const z of HEAT_ZONES){ctx.fillStyle="#9f583f77";ctx.fillRect(z.x*TILE,z.y*TILE,z.w*TILE,z.h*TILE);}
@@ -163,17 +171,17 @@ function render(){
   for(const v of SCAFFOLD_POSTS){ctx.strokeStyle="#c7a86c";ctx.strokeRect(v.x-11,v.y-11,22,22);}
   for(const rail of RAIL_TRACKS){ctx.beginPath();ctx.moveTo(rail.from.x,rail.from.y);ctx.lineTo(rail.to.x,rail.to.y);ctx.strokeStyle="#8196a9";ctx.lineWidth=5;ctx.stroke();ctx.lineWidth=1;}
   circle(HULL_HATCH.x,HULL_HATCH.y,14,"#40515c","#a1c2dd");
-  for(const def of DOOR_DEFS){const c=doorCenter(def);ctx.fillStyle=s.doors[def.id]?"#2f745c":"#9b6743";if(!s.doors[def.id])ctx.fillRect(def.x*TILE,def.y*TILE,def.w*TILE,def.h*TILE);circle(c.x,c.y,7,s.doors[def.id]?"#85d7ad":"#f5b46a","#dbe1d8");}
+  for (const def of DOOR_DEFS) drawBulkhead(ctx,def,s.doors[def.id],hangarSprites);
   ctx.font="13px monospace";ctx.fillStyle="#93aaa6";ROOMS.forEach(([x,y],i)=>ctx.fillText(["HANGAR","OPERATIONS","INFIRMERIE","ATELIER","EXTRACTION","LOCAL TECHNIQUE"][i],x*TILE+10,y*TILE+20));
   if (containment) drawContainmentSite(ctx,s,containmentSprites);
   circle(s.exit.x,s.exit.y,32,canExtract(s)?"#296d52":"#474f4c","#9ac1ae");
-  if (!drill || patrol) circle(s.terminal.x,s.terminal.y,15,s.terminal.activated?"#3b8063":"#b78436","#d9e8dc");
+  if (!drill || patrol) drawRelay(ctx,s.terminal,hangarSprites);
   if (patrol) {
     ctx.fillStyle = "#e1d4a0";
     ctx.fillText("BALISE",s.terminal.x-23,s.terminal.y-23);
   }
-  for(const c of s.chests){ctx.fillStyle="#d5ac4d";ctx.fillRect(c.x-8,c.y-6,16,12);}
-  for(const c of s.cacheTerminals)if(!drill && !c.claimed){ctx.fillStyle="#88a5d1";ctx.fillRect(c.x-9,c.y-9,18,18);ctx.strokeStyle="#d9e6ff";ctx.strokeRect(c.x-9,c.y-9,18,18);}
+  for (const chest of s.chests) drawEvolutionChest(ctx,chest,hangarSprites);
+  if (!drill) for (const cache of s.cacheTerminals) drawArchive(ctx,cache,hangarSprites);
   for (const sentry of s.sentries) drawSentry(ctx, sentry, sentrySprites, s.tick);
   for (const pool of s.acid) drawAcid(ctx,pool,s.tick,acidSprites);
   for(const d of s.drops)circle(d.x,d.y,4,"#8ddcb4");
@@ -181,14 +189,18 @@ function render(){
   for(const m of s.strikes)circle(m.x,m.y,m.blast,"#d9893222","#e6a765");
   for(const z of s.zones)circle(z.x,z.y,z.r,z.kind==="resin"?"#837a9e66":"#e78e2644",z.kind==="resin"?"#b3a5d4":"#e9bc74");
   for(const b of s.bullets)circle(b.x,b.y,b.kind==="grenade"?5:2.6,b.kind==="grenade"?"#b8c785":"#ffe09a");
-  for(const b of s.enemyShots)circle(b.x,b.y,4,b.kind==="kinetic"?"#dfac7e":b.kind==="gland_acid"?"#d9ff5b":b.kind==="scrap"?"#c9a183":"#aacc57","#deed9e");
+  for (const b of s.enemyShots) {
+    if (!b.kind) drawSpitterShot(ctx,b,spitterSprites);
+    else circle(b.x,b.y,4,b.kind==="kinetic"?"#dfac7e":b.kind==="gland_acid"?"#d9ff5b":"#c9a183","#deed9e");
+  }
   for(const e of s.effects){ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.arc(e.x,e.y,e.range,e.angle-e.half,e.angle+e.half);ctx.closePath();ctx.fillStyle=e.kind==="emp"?"#76b9ea55":e.kind==="neutralize"?"#93ddc655":e.kind==="ash_dust"?"#c5a58788":e.kind==="water_sweep"?"#79b9de66":"#f0a44a55";ctx.fill();ctx.strokeStyle=e.kind==="emp"?"#a3d9ff":e.kind==="neutralize"?"#a3e0ce":"#ffc77e";ctx.stroke();}
   for(const e of s.enemies){const beforeAlpha=ctx.globalAlpha;if(isEnemyConcealed(s,e))ctx.globalAlpha=.42;
     if(e.type==="chestburster")drawChestburster(ctx,e,s.containment,containmentSprites);
     else if(e.type==="warrior")drawWarrior(ctx,e,warriorSprites);
+    else if(e.type==="spitter")drawSpitter(ctx,e,s,spitterSprites);
     else if(e.type==="egg")drawEgg(ctx,e,eggSprites);
     else if(e.type==="hugger")drawFacehugger(ctx,e,facehuggerSprites);
-    else circle(e.x,e.y,e.r,e.type==="elite"?"#6b313c":e.type==="spitter"?"#758b41":e.type==="security_synth"?"#718c99":e.type==="ori_pressure_hunter"?"#bf674e":e.type==="ori_hive_sentinel"?"#615d99":e.type==="ori_hatchling_cluster"?"#b8b486":e.type==="ori_resin_worker"?"#8e7bb0":e.type==="ori_acid_ambusher"?"#b5bb45":e.type==="ori_brine_runner"?"#2d8e9a":e.type==="ori_slag_bulwark"?"#91827b":e.type==="ori_coolant_stalker"?"#91bfc4":e.type==="ori_chamber_guardian"?"#897396":e.type==="ori_ash_guard"?"#b09a84":e.type==="ori_flood_warrior"?"#498fb6":e.type==="ori_drain_skimmer"?"#61aec5":e.type==="ori_thermal_scout"?"#d28b64":e.type==="ori_freight_runner"?"#a0b57d":e.type==="ori_duct_stalker"?"#769d83":e.type==="ori_conduit_lurker"?"#a4a096":e.type==="ori_tunnel_burster"?"#c5a77f":e.type==="ori_scaffold_crawler"?"#d5a77e":e.type==="ori_rail_climber"?"#8ea6cc":e.type==="ori_vacuum_stowaway"?"#a6b8c2":"#192323",e.type==="elite"?"#f2a092":"#a0adab");if((e.type==="spitter"||e.type==="security_synth")&&e.windup>0){ctx.strokeStyle="#c1d969";ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.lineTo(e.x+Math.cos(e.aimAngle)*250,e.y+Math.sin(e.aimAngle)*250);ctx.stroke();}if(e.type==="ori_pressure_hunter"&&e.chargeWindup>0){ctx.strokeStyle="#ed9b5e";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.lineTo(e.x+Math.cos(e.chargeAngle)*180,e.y+Math.sin(e.chargeAngle)*180);ctx.stroke();ctx.lineWidth=1;}if(e.type==="ori_pressure_hunter"&&e.chargeTicks>0)circle(e.x,e.y,e.r+4,null,"#ffc074");if(e.type==="ori_hive_sentinel")circle(e.x,e.y,e.r+3,null,"#9c97cc");if(e.type==="ori_resin_worker"&&e.resinWindup>0)circle(e.x,e.y,e.r+7,null,"#c9b5e4");if(e.type==="ori_acid_ambusher"&&e.windup>0){ctx.strokeStyle="#d6eb69";ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.lineTo(e.x+Math.cos(e.aimAngle)*190,e.y+Math.sin(e.aimAngle)*190);ctx.stroke();}if(e.type==="ori_slag_bulwark"){
+    else circle(e.x,e.y,e.r,e.type==="elite"?"#6b313c":e.type==="security_synth"?"#718c99":e.type==="ori_pressure_hunter"?"#bf674e":e.type==="ori_hive_sentinel"?"#615d99":e.type==="ori_hatchling_cluster"?"#b8b486":e.type==="ori_resin_worker"?"#8e7bb0":e.type==="ori_acid_ambusher"?"#b5bb45":e.type==="ori_brine_runner"?"#2d8e9a":e.type==="ori_slag_bulwark"?"#91827b":e.type==="ori_coolant_stalker"?"#91bfc4":e.type==="ori_chamber_guardian"?"#897396":e.type==="ori_ash_guard"?"#b09a84":e.type==="ori_flood_warrior"?"#498fb6":e.type==="ori_drain_skimmer"?"#61aec5":e.type==="ori_thermal_scout"?"#d28b64":e.type==="ori_freight_runner"?"#a0b57d":e.type==="ori_duct_stalker"?"#769d83":e.type==="ori_conduit_lurker"?"#a4a096":e.type==="ori_tunnel_burster"?"#c5a77f":e.type==="ori_scaffold_crawler"?"#d5a77e":e.type==="ori_rail_climber"?"#8ea6cc":e.type==="ori_vacuum_stowaway"?"#a6b8c2":"#192323",e.type==="elite"?"#f2a092":"#a0adab");if((e.type==="spitter"||e.type==="security_synth")&&e.windup>0){ctx.strokeStyle="#c1d969";ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.lineTo(e.x+Math.cos(e.aimAngle)*250,e.y+Math.sin(e.aimAngle)*250);ctx.stroke();}if(e.type==="ori_pressure_hunter"&&e.chargeWindup>0){ctx.strokeStyle="#ed9b5e";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.lineTo(e.x+Math.cos(e.chargeAngle)*180,e.y+Math.sin(e.chargeAngle)*180);ctx.stroke();ctx.lineWidth=1;}if(e.type==="ori_pressure_hunter"&&e.chargeTicks>0)circle(e.x,e.y,e.r+4,null,"#ffc074");if(e.type==="ori_hive_sentinel")circle(e.x,e.y,e.r+3,null,"#9c97cc");if(e.type==="ori_resin_worker"&&e.resinWindup>0)circle(e.x,e.y,e.r+7,null,"#c9b5e4");if(e.type==="ori_acid_ambusher"&&e.windup>0){ctx.strokeStyle="#d6eb69";ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.lineTo(e.x+Math.cos(e.aimAngle)*190,e.y+Math.sin(e.aimAngle)*190);ctx.stroke();}if(e.type==="ori_slag_bulwark"){
       ctx.strokeStyle=e.guardBrokenUntil>s.tick?"#f2d3b3":"#7b716b";
       ctx.beginPath();ctx.arc(e.x,e.y,e.r+3,e.facingAngle-1.15,e.facingAngle+1.15);ctx.stroke();
       if(e.debrisWindup>0)circle(e.x,e.y,e.r+6,null,"#d1a26d");

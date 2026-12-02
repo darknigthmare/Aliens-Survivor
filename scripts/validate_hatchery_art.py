@@ -125,4 +125,21 @@ for manifest in sorted((ROOT / "data").glob("*.v112.json")):
     sprites.extend(batch["sprites"])
 assert len(sprites) == len({s["path"] for s in sprites}) == 115
 assert len({s["sha256"] for s in sprites}) == len(sprites)
-print(f"{len(sprites)} RGBA prototype sprites verified.")
+for manifest in sorted((ROOT / "data").glob("*.v113.json")):
+    batch = load_json(manifest)
+    if "referenceRegistrySha256" in batch:
+        check_reference(batch)
+    for path in batch.get("files", []):
+        assert (ROOT / path).is_file(), path
+    if "generatorSha256" in batch:
+        assert sha256((ROOT / batch["generator"]).read_bytes()).hexdigest() == batch["generatorSha256"]
+    for sprite in batch["sprites"]:
+        check_png(sprite, sprite.get("sizePx", batch.get("sizePx")))
+        if "masterSha256" in sprite:
+            assert sha256((ROOT / sprite["master"]).read_bytes()).hexdigest() == sprite["masterSha256"]
+    sprites.extend(batch["sprites"])
+paths = {s["path"] for s in sprites}
+on_disk = {p.relative_to(ROOT).as_posix() for p in (ROOT / "assets").rglob("*.png")}
+assert len(paths) == len(sprites) == len({s["sha256"] for s in sprites})
+assert paths == on_disk, paths ^ on_disk
+print(f"{len(sprites)} inventoried PNGs verified, including superseded full-body Marines.")

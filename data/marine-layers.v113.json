@@ -1,0 +1,354 @@
+{
+  "version": "v1.13",
+  "entity": "colonial_marine_original",
+  "technicalStatus": "integrated_in_prototype",
+  "fidelityReview": "pending_art_approval",
+  "authoredFacing": "east",
+  "sizePx": [
+    512,
+    512
+  ],
+  "gameplayCellSizePx": 56,
+  "pivotPx": [
+    256,
+    256
+  ],
+  "drawOrder": [
+    "legs",
+    "torso"
+  ],
+  "referenceRegistry": "data/franchise/references/aliens-1986-uscm-equipment-multiview-v111.json",
+  "generator": "masters/colonial_marine_layer_rig.py",
+  "referenceNotes": "Les bustes sont détourés sur le Marine Survivor v1.11/v1.12. Les costumes et accessoires renvoient aux registres v1.11 et v1.12. La marche et la rotation indépendante du bassin sont des interprétations de jeu.",
+  "masterNotes": "Le master peint contient deux pans de pantalon, deux bottes et un fragment de ceinture. La recette anime séparément les hanches, genoux, chevilles et chaussures. Le bas du corps conserve son échelle quand le buste tourne.",
+  "sourcePrompt": "Lower-body animation puppet for the same Colonial Marine. Near-vertical overhead orthographic camera, east-facing olive and khaki mottled fatigues, scuffed brown combat boots, matched upper-left lighting, transparent background. Only the two independent fabric and footwear samples and the belt patch are used by the rig.",
+  "footfallSequence": [
+    "walk_0",
+    "walk_1",
+    "walk_2",
+    "walk_3",
+    "walk_4",
+    "walk_5",
+    "walk_6",
+    "walk_7"
+  ],
+  "files": [
+    "docs/art/MARINE_LAYERS_V113.webp",
+    "masters/colonial_marine_layer_rig.py",
+    "masters/colonial_marine_leg_parts.png",
+    "assets/characters/colonial_marine_original/aliens_1986/m240_brace/east_000.png",
+    "assets/characters/colonial_marine_original/aliens_1986/m240_patrol_a/east_000.png",
+    "assets/characters/colonial_marine_original/aliens_1986/m41a_patrol_a/east_000.png",
+    "assets/characters/colonial_marine_original/aliens_1986/tracker_read/east_000.png",
+    "assets/characters/colonial_marine_original/aliens_1986/tracker_scan/east_000.png",
+    "assets/characters/colonial_marine_original/aliens_1986/unarmed_patrol_a/east_000.png",
+    "data/franchise/references/aliens-1986-uscm-equipment-multiview-v111.json",
+    "data/franchise/references/aliens-1986-m240-tracker-acid-art-evidence-v112.json"
+  ],
+  "sprites": [
+    {
+      "pose": "idle",
+      "part": "legs",
+      "facing": "east",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/legs/idle.png",
+      "boundsPx": [
+        212,
+        162,
+        301,
+        349
+      ],
+      "sha256": "cd17d5e9ecfc47c6b4138efa49866d0f12303b1e2f2bafc1ce2d756ab1d743f4",
+      "master": "masters/colonial_marine_leg_parts.png",
+      "masterSha256": "ac1ba41b2ab15a040756ca1d4917027ac76ab3a87655d468349503afc585b573"
+    },
+    {
+      "pose": "walk_0",
+      "part": "legs",
+      "facing": "east",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/legs/walk_0.png",
+      "boundsPx": [
+        134,
+        163,
+        363,
+        355
+      ],
+      "sha256": "a0b0b61b9270b8b508704fb9608149e6ea96d7257f0fa258f107900317991b6f",
+      "master": "masters/colonial_marine_leg_parts.png",
+      "masterSha256": "ac1ba41b2ab15a040756ca1d4917027ac76ab3a87655d468349503afc585b573"
+    },
+    {
+      "pose": "walk_1",
+      "part": "legs",
+      "facing": "east",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/legs/walk_1.png",
+      "boundsPx": [
+        163,
+        161,
+        341,
+        349
+      ],
+      "sha256": "1466010438088c993765d224e41c613b20134f0b471b0000724ca73a11862957",
+      "master": "masters/colonial_marine_leg_parts.png",
+      "masterSha256": "ac1ba41b2ab15a040756ca1d4917027ac76ab3a87655d468349503afc585b573"
+    },
+    {
+      "pose": "walk_2",
+      "part": "legs",
+      "facing": "east",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/legs/walk_2.png",
+      "boundsPx": [
+        212,
+        160,
+        301,
+        343
+      ],
+      "sha256": "e97a2d122504552674b887d91d733e0087ae4d39c5dcce81652bb55e7f91ede6",
+      "master": "masters/colonial_marine_leg_parts.png",
+      "masterSha256": "ac1ba41b2ab15a040756ca1d4917027ac76ab3a87655d468349503afc585b573"
+    },
+    {
+      "pose": "walk_3",
+      "part": "legs",
+      "facing": "east",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/legs/walk_3.png",
+      "boundsPx": [
+        162,
+        157,
+        344,
+        345
+      ],
+      "sha256": "51ea9930cc5f920fb6eed23720370c136a57a6d0dd959b8f887a9e937432aeb7",
+      "master": "masters/colonial_marine_leg_parts.png",
+      "masterSha256": "ac1ba41b2ab15a040756ca1d4917027ac76ab3a87655d468349503afc585b573"
+    },
+    {
+      "pose": "walk_4",
+      "part": "legs",
+      "facing": "east",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/legs/walk_4.png",
+      "boundsPx": [
+        134,
+        157,
+        362,
+        349
+      ],
+      "sha256": "6d4b19e18e9abf5902d5443c155128c817be98fdee660be1380b168a3479bd5c",
+      "master": "masters/colonial_marine_leg_parts.png",
+      "masterSha256": "ac1ba41b2ab15a040756ca1d4917027ac76ab3a87655d468349503afc585b573"
+    },
+    {
+      "pose": "walk_5",
+      "part": "legs",
+      "facing": "east",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/legs/walk_5.png",
+      "boundsPx": [
+        162,
+        163,
+        341,
+        351
+      ],
+      "sha256": "6c2c40948e59257e8b507c7e1499d0c521c064463ecd4e321acc00fab389f098",
+      "master": "masters/colonial_marine_leg_parts.png",
+      "masterSha256": "ac1ba41b2ab15a040756ca1d4917027ac76ab3a87655d468349503afc585b573"
+    },
+    {
+      "pose": "walk_6",
+      "part": "legs",
+      "facing": "east",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/legs/walk_6.png",
+      "boundsPx": [
+        212,
+        169,
+        303,
+        352
+      ],
+      "sha256": "5ddcaa1c0d82c947fdf0e1d0cb683cdbb13eb1d8b5e911ee008265b74566d68a",
+      "master": "masters/colonial_marine_leg_parts.png",
+      "masterSha256": "ac1ba41b2ab15a040756ca1d4917027ac76ab3a87655d468349503afc585b573"
+    },
+    {
+      "pose": "walk_7",
+      "part": "legs",
+      "facing": "east",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/legs/walk_7.png",
+      "boundsPx": [
+        163,
+        167,
+        345,
+        355
+      ],
+      "sha256": "d7070757ce8378445ba72f7f1bd0b9ad3d6e2f2504642d7d8e0fe77f3e09f76f",
+      "master": "masters/colonial_marine_leg_parts.png",
+      "masterSha256": "ac1ba41b2ab15a040756ca1d4917027ac76ab3a87655d468349503afc585b573"
+    },
+    {
+      "pose": "unarmed",
+      "part": "torso",
+      "facing": "east",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/torso/unarmed.png",
+      "boundsPx": [
+        209,
+        173,
+        369,
+        321
+      ],
+      "sha256": "9874f3c31bbfbd6516e0a3052a1d012eab1862756ef34bb3f38c6df8c75d752c",
+      "master": "assets/characters/colonial_marine_original/aliens_1986/unarmed_patrol_a/east_000.png",
+      "masterSha256": "2f48c1213dfdbeb0ac1af1c1c35ab1c1c2dd2b07565e6bfe2297641e0702d66d"
+    },
+    {
+      "pose": "m41a",
+      "part": "torso",
+      "facing": "east",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/torso/m41a.png",
+      "boundsPx": [
+        209,
+        171,
+        494,
+        323
+      ],
+      "sha256": "140b7f9b621208fd226e960499d6dd6a22a80e5c444171c32931811213886de1",
+      "master": "assets/characters/colonial_marine_original/aliens_1986/m41a_patrol_a/east_000.png",
+      "masterSha256": "ad6895d33c57639467c099c02a6d01b68ebf77f5e70185a9eac1c09662409489"
+    },
+    {
+      "pose": "m41a_fire",
+      "part": "torso",
+      "facing": "east",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/torso/m41a_fire.png",
+      "boundsPx": [
+        211,
+        169,
+        481,
+        319
+      ],
+      "sha256": "6588c007d2cf888a3e4146220f5a5a48416ff16d4f5bc90418e350473aba3890",
+      "master": "assets/characters/colonial_marine_original/aliens_1986/m41a_patrol_a/east_000.png",
+      "masterSha256": "ad6895d33c57639467c099c02a6d01b68ebf77f5e70185a9eac1c09662409489"
+    },
+    {
+      "pose": "m240",
+      "part": "torso",
+      "facing": "east",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/torso/m240.png",
+      "boundsPx": [
+        210,
+        171,
+        507,
+        324
+      ],
+      "sha256": "c11a160770038cf239ac68c78502720c7781c9445b5c2ea94b282d816a7307e4",
+      "master": "assets/characters/colonial_marine_original/aliens_1986/m240_patrol_a/east_000.png",
+      "masterSha256": "7b17d421278020eded4c77f106f95e15ce9d93ee6c6916e5f92bbf1d6b8b7682"
+    },
+    {
+      "pose": "m240_brace",
+      "part": "torso",
+      "facing": "east",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/torso/m240_brace.png",
+      "boundsPx": [
+        209,
+        171,
+        503,
+        317
+      ],
+      "sha256": "e99b6c2a5f824d4b763292f39937e486933df3978827490c6a1a266bd3c24d3e",
+      "master": "assets/characters/colonial_marine_original/aliens_1986/m240_brace/east_000.png",
+      "masterSha256": "c8a01ca305330c60c573d3026645744e8c57769c330de911e892120e1e38b0e3"
+    },
+    {
+      "pose": "tracker_read",
+      "part": "torso",
+      "facing": "east",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/torso/tracker_read.png",
+      "boundsPx": [
+        209,
+        171,
+        405,
+        314
+      ],
+      "sha256": "8f0c161242346969365c7870d8d4db58ff17744c7f3921954eb0a846b02c3165",
+      "master": "assets/characters/colonial_marine_original/aliens_1986/tracker_read/east_000.png",
+      "masterSha256": "cc781b993b3aabc71c759915483fd3af2cc7bfab24a3e03028fd0cd6324e35e6"
+    },
+    {
+      "pose": "tracker_scan",
+      "part": "torso",
+      "facing": "east",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/torso/tracker_scan.png",
+      "boundsPx": [
+        209,
+        166,
+        448,
+        312
+      ],
+      "sha256": "dde82cb3421814ef6da50fe869fc822e10612777cdf70558780be64a11199b01",
+      "master": "assets/characters/colonial_marine_original/aliens_1986/tracker_scan/east_000.png",
+      "masterSha256": "5bfef27093458f62d22d67f3e03e8023944b3171e3e3fbe212c674e4fef5eb77"
+    }
+  ]
+}

@@ -3,13 +3,13 @@ Lancer depuis la racine du dépôt avec `python3 -m http.server 8000`, puis ouvr
 
 Le workflow GitHub du dépôt propose aussi le téléchargement **Aliens-Survivor-hors-ligne** dans les artefacts de chaque validation réussie. Décompressez le ZIP puis ouvrez le fichier HTML dans un navigateur. [Versions téléchargeables](https://github.com/darknigthmare/Aliens-Survivor/actions/workflows/validate-bible.yml?query=branch%3Amain)
 
-Pour construire une copie autonome à ouvrir directement dans un navigateur, lancer `python3 scripts/build_standalone.py Aliens-Survivor-v112.html` depuis la racine. Le fichier inclut les onze modules et les 115 PNG du prototype.
+Pour construire une copie autonome à ouvrir directement dans un navigateur, lancer `python3 scripts/build_standalone.py Aliens-Survivor-v113.html` depuis la racine. Le fichier contient le jeu et les 137 PNG utilisés pendant la partie.
 
 ## Patrouille du hangar
 
 Choisissez **Patrouille du hangar** et lancez la partie. Suivez le couloir vers la balise marquée en ambre à l’est. Activez-la avec **E** ou **Interagir**. Deux Guerriers arrivent dans le hangar. Le M41A tire automatiquement à portée. Une fois la zone dégagée, revenez au cercle vert à l’ouest et interagissez pour évacuer.
 
-Les deux appuis du Marine alternent selon la distance réellement parcourue. Le personnage se tourne vers la cible au tir. Le détecteur et le M240 disposent également de poses dédiées. Les autres équipements emploient les deux poses sans fusil. [Sprites et masters](../data/marine-patrol-art.v111.json)
+Les huit appuis du Marine suivent la distance parcourue. Le buste peut suivre une cible pendant un pas de côté ou un déplacement en arrière. Le M41A, le M240, le pistolet de service et le détecteur ont chacun leurs poses. Le buste mains libres sert aux équipements qui attendent encore leur dessin. La galerie permet de voir séparément les jambes et le buste et de parcourir les appuis image par image. [Galerie du Marine](galerie-marine.html) · [Sprites et masters](../docs/art/SPRITES_V113.md)
 
 ## Esquiver le Guerrier
 

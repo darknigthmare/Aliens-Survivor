@@ -483,6 +483,7 @@ jobs:
           test -s dist/index.html
           test -s dist/prototype/view.mjs
           test -s dist/prototype/galerie-guerrier.html
+          test -s dist/prototype/galerie-marine.html
       - name: Downloadable offline prototype
         uses: actions/upload-artifact@v4
         with:
@@ -496,4 +497,13 @@ jobs:
         with:
           name: Aliens-Survivor-sprites-v112
           path: /tmp/Aliens-Survivor-sprites-v112/
+          if-no-files-found: error
+
+      - name: Stage v1.13 sprite pack
+        run: python3 scripts/package_sprite_batch.py /tmp/Aliens-Survivor-sprites-v113 --version v113
+      - name: Downloadable v1.13 sprites and sources
+        uses: actions/upload-artifact@v4
+        with:
+          name: Aliens-Survivor-sprites-v113
+          path: /tmp/Aliens-Survivor-sprites-v113/
           if-no-files-found: error
