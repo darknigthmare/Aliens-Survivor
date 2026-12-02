@@ -476,7 +476,9 @@ jobs:
         run: |
           node --check prototype/view.mjs
           node --test prototype/*.test.mjs
-          python3 scripts/build_standalone.py /tmp/Aliens-Survivor.html
+          mkdir -p /tmp/aliens-survivor-offline
+          python3 scripts/build_standalone.py /tmp/aliens-survivor-offline/Aliens-Survivor.html
+          python3 scripts/build_standalone.py /tmp/aliens-survivor-offline/Aliens-Survivor-Expeditions.html --entry expedition.html
       - name: Build the public game
         run: |
           python3 scripts/build_web.py
@@ -484,11 +486,12 @@ jobs:
           test -s dist/prototype/view.mjs
           test -s dist/prototype/galerie-guerrier.html
           test -s dist/prototype/galerie-marine.html
+          test -s dist/prototype/expedition.html
       - name: Downloadable offline prototype
         uses: actions/upload-artifact@v4
         with:
           name: Aliens-Survivor-hors-ligne
-          path: /tmp/Aliens-Survivor.html
+          path: /tmp/aliens-survivor-offline/*.html
           if-no-files-found: error
       - name: Stage v1.12 sprite pack
         run: python3 scripts/package_sprite_batch.py /tmp/Aliens-Survivor-sprites-v112

@@ -42,8 +42,10 @@ def sprite_paths(source, match):
     return paths
 
 
-def build(output):
-    html = (PROTOTYPE / "index.html").read_text(encoding="utf-8")
+def build(output, page="index.html"):
+    html = (PROTOTYPE / page).read_text(encoding="utf-8")
+    html = html.replace('href="./expedition.html"', 'href="./Aliens-Survivor-Expeditions.html"')
+    html = html.replace('href="./index.html"', 'href="./Aliens-Survivor.html"')
     html = html.replace('href="./galerie-marine.html">Inspecter les jambes et le buste du Marine',
                         'href="https://aliens-survivor-nine.vercel.app/prototype/galerie-marine.html">'
                         'Ouvrir la galerie du Marine en ligne')
@@ -91,4 +93,6 @@ def build(output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="Destination HTML file")
-    build(parser.parse_args().output)
+    parser.add_argument("--entry", choices=("index.html","expedition.html"), default="index.html")
+    args = parser.parse_args()
+    build(args.output, args.entry)

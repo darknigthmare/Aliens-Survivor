@@ -1,0 +1,168 @@
+import {actor, activeVehicle, getZone} from "./world-engine.mjs";
+import {drawVehicle,loadVehicleArt,VEHICLE_TYPES} from "./world-vehicles.mjs";
+import {loadMarineSprites,drawMarine} from "./marine.mjs";
+
+function image(url){const im=new Image();im.src=url;return im;}
+export function loadWorldArt(){
+  const tiles={},props={},creatures={};
+  for(const tile of ["basalt","fossil","meadow","slag"]) tiles[tile]=image(new URL(`../assets/worlds/expedition/terrain/${tile}.png`,import.meta.url));
+  for(const prop of ["roof","processor","derelict","pilot","rib","tank","rock","ruin","furnace","bed","bunk","table","console","pod","generator","tree","wheat","statue"])
+    props[prop]=image(new URL(`../assets/worlds/expedition/props/${prop}.png`,import.meta.url));
+  for(const pose of ["deck_plate","deck_grate","archive_sealed","relay_online"])
+    props[pose]=image(new URL(`../assets/environment/colony_hangar/v113/${pose}.png`,import.meta.url));
+  props.egg=image(new URL("../assets/enemies/xeno_ovomorph/aliens_1986/closed/fixed_000.png",import.meta.url));
+  for(const pose of ["prowl_a","prowl_b"]) creatures[pose]=image(new URL(`../assets/enemies/xeno_warrior/aliens_1986/${pose}/east_000.png`,import.meta.url));
+  for(const pose of ["crawl_a","crawl_b"]) creatures[pose]=image(new URL(`../assets/enemies/xeno_facehugger/aliens_1986/${pose}/north_000.png`,import.meta.url));
+  for(const pose of ["contact_a","contact_b"]) creatures[pose]=image(new URL(`../assets/enemies/xeno_spitter/fireteam_elite/${pose}/west_000.png`,import.meta.url));
+  return {tiles,props,creatures,marine:loadMarineSprites(),vehicles:loadVehicleArt(),patterns:new Map()};
+}
+
+const ready=im=>im?.complete && im.naturalWidth>0;
+const visible=(x,y,w,h,c)=>x+w/2>=c.x && y+h/2>=c.y && x-w/2<=c.x+c.w && y-h/2<=c.y+c.h;
+const palette={tundra:"#465157",colony:"#4b5759",derelict:"#494842",hive:"#3a3531",prison:"#584939",industrial:"#44494b",medical:"#586767",ship:"#4b5455",planet:"#525941"};
+const terrainByTheme={derelict:"fossil",hive:"fossil",planet:"meadow",prison:"slag"};
+function pattern(ctx,art,im,metres,box){
+  if(!ready(im))return;
+  const key=im.src+":"+metres;
+  if(!art.patterns.has(key)){
+    const pat=ctx.createPattern(im,"repeat");
+    if(!pat)return;
+    pat.setTransform(new DOMMatrix().scale(metres/im.width,metres/im.height));
+    art.patterns.set(key,pat);
+  }
+  ctx.fillStyle=art.patterns.get(key);ctx.fillRect(...box);
+}
+
+export function cameraFor(zone,state,width,height){
+  const v=activeVehicle(state),subject=actor(state);
+  const scale=v?.airborne?2.7:v?7:zone.exterior?14:25;
+  const w=width/scale,h=height/scale;
+  function edge(position,range,full){return full<range?(full-range)/2:Math.max(0,Math.min(full-range,position-range/2));}
+  return {x:edge(subject.x,w,zone.w),y:edge(subject.y,h,zone.h),w,h,scale};
+}
+const aliases={crate:"archive_sealed",beacon:"relay_online",building:"roof",medbay:"bed",cryopod:"pod",field:"wheat",grate:"deck_grate",vent:"deck_grate"};
+function prop(ctx,p,art){
+  const {kind,x,y,w,h}=p, box=[x-w/2,y-h/2,w,h];
+  if(kind==="road"||kind==="path"){
+    ctx.fillStyle="#414748";ctx.fillRect(...box);ctx.strokeStyle="#98967471";ctx.lineWidth=.12;ctx.strokeRect(...box);return;
+  }
+  if(kind==="landingPad"||kind==="pad"){
+    ctx.fillStyle="#424a49";ctx.fillRect(...box);pattern(ctx,art,art.props.deck_plate,5,box);
+    ctx.strokeStyle="#d0b980";ctx.lineWidth=.21;ctx.strokeRect(...box);ctx.beginPath();
+    ctx.ellipse(x,y,Math.min(w,h)*.34,Math.min(w,h)*.34,0,0,2*Math.PI);ctx.stroke();
+    const r=Math.min(w,h)*.15;ctx.beginPath();ctx.moveTo(x-r/2,y-r);ctx.lineTo(x-r/2,y+r);ctx.moveTo(x+r/2,y-r);ctx.lineTo(x+r/2,y+r);ctx.moveTo(x-r/2,y);ctx.lineTo(x+r/2,y);ctx.stroke();return;
+  }
+  if(kind==="water"){ctx.fillStyle="#304c52";ctx.fillRect(...box);ctx.strokeStyle="#608087";ctx.lineWidth=.3;ctx.strokeRect(...box);return;}
+  if(kind==="pipe"||kind==="rail"){
+    ctx.fillStyle="#515a59";ctx.fillRect(...box);ctx.lineWidth=Math.min(w,h)*.1;ctx.strokeStyle="#9eaaa5";ctx.strokeRect(...box);return;
+  }
+  const src=art.props[aliases[kind]||kind];
+  if(ready(src))ctx.drawImage(src,...box);
+  else {ctx.fillStyle="#76847a";ctx.fillRect(...box);}
+}
+function marker(ctx,x,y,color,scale,size=6){
+  const d=size/scale;ctx.beginPath();ctx.moveTo(x,y-d);ctx.lineTo(x+d,y);ctx.lineTo(x,y+d);ctx.lineTo(x-d,y);ctx.closePath();
+  ctx.fillStyle=color;ctx.fill();ctx.lineWidth=1/scale;ctx.strokeStyle="#182321";ctx.stroke();
+}
+function enemy(ctx,e,state,art,i){
+  const phase=e.moving && (Math.floor(state.time*6+i)%2);
+  const pose=e.kind==="hugger"?(phase?"crawl_b":"crawl_a"):e.kind==="spitter"?(phase?"contact_b":"contact_a"):(phase?"prowl_b":"prowl_a");
+  const im=art.creatures[pose];
+  ctx.save();ctx.translate(e.x,e.y);ctx.rotate(e.heading+(e.kind==="hugger"?Math.PI/2:e.kind==="spitter"?Math.PI:0));
+  if(ready(im)){
+    const size=e.kind==="hugger"?1.8:3.45;
+    ctx.drawImage(im,-size/2,e.kind==="warrior"?-.78*size:-size/2,size,size);
+  }else{ctx.fillStyle="#c06d55";ctx.fillRect(-.35,-.35,.7,.7);}
+  ctx.restore();
+}
+
+export function drawScene(ctx,width,height,world,s,art,destination){
+  const zone=getZone(world,s.zone),c=cameraFor(zone,s,width,height),v=activeVehicle(s);
+  ctx.fillStyle="#0c1416";ctx.fillRect(0,0,width,height);
+  ctx.save();ctx.scale(c.scale,c.scale);ctx.translate(-c.x,-c.y);
+  ctx.beginPath();ctx.rect(0,0,zone.w,zone.h);ctx.clip();
+  ctx.fillStyle=palette[zone.theme]||"#484b45";ctx.fillRect(c.x,c.y,c.w,c.h);
+  const alien=zone.theme==="derelict"||zone.theme==="hive";
+  const mat=zone.surface?art.tiles[zone.surface]:zone.exterior||alien?art.tiles[terrainByTheme[zone.theme]||"basalt"]:art.props.deck_plate;
+  pattern(ctx,art,mat,zone.exterior?17:alien?5:3,[c.x,c.y,c.w,c.h]);
+  for(const p of zone.props)if(["road","path","pad","landingPad","water","wheat","field"].includes(p.kind)&&visible(p.x,p.y,p.w,p.h,c))prop(ctx,p,art);
+  for(const [x,y,w,h] of zone.walls){
+    if(!visible(x+w/2,y+h/2,w,h,c))continue;
+    ctx.fillStyle=zone.exterior?"#34403f":alien?"#151a18":"#1c2a2d";ctx.fillRect(x,y,w,h);
+    ctx.strokeStyle=zone.exterior?"#515b59":alien?"#726956":"#708381";ctx.lineWidth=zone.exterior?.22:.14;ctx.strokeRect(x,y,w,h);
+  }
+  for(const p of zone.props)if(!["road","path","pad","landingPad","wheat","field"].includes(p.kind)&&visible(p.x,p.y,p.w,p.h,c))prop(ctx,p,art);
+  for(const p of zone.portals)if(visible(p.x,p.y,2,2,c))marker(ctx,p.x,p.y,"#91e2d3",c.scale,5);
+  for(let i=0;i<world.objectives.length;i++){
+    const o=world.objectives[i];if(o.zone===s.zone&&!s.checked.includes(i))marker(ctx,o.x,o.y,"#ffbc64",c.scale,8);
+  }
+  const ex=world.extraction;if(ex.zone===s.zone)marker(ctx,ex.x,ex.y,"#a0e67e",c.scale,8);
+  s.enemies.forEach((e,i)=>{if(e.hp>0&&e.zone===s.zone&&visible(e.x,e.y,6,6,c))enemy(ctx,e,s,art,i);});
+  for(const vehicle of s.vehicles)if(vehicle.zone===s.zone&&visible(vehicle.x,vehicle.y,40,40,c))drawVehicle(ctx,vehicle,art.vehicles);
+  if(!v){
+    const p=s.player;
+    ctx.save();ctx.translate(p.x,p.y);
+    ctx.strokeStyle="rgba(203,243,173,.8)";ctx.lineWidth=1/c.scale;
+    for(const start of [.12,Math.PI+.12]){
+      ctx.beginPath();ctx.arc(0,0,.96,start,start+Math.PI*.78);ctx.stroke();
+    }
+    ctx.scale(.052,.052);
+    drawMarine(ctx,{tick:s.tick,weaponId:"weapon_m41a",p:{x:0,y:0,r:8,marineHeading:p.heading,marineTravelHeading:p.travelHeading,
+      marineStride:p.stride,marineLastStep:p.moving?s.tick:-1,marineLastShot:s.time-s.shotAt<.065?s.tick:-1,cooldown:s.cooldown>0?1:0,
+      invuln:s.hurt>.45}},art.marine);ctx.restore();
+  }
+  ctx.lineWidth=Math.max(.07,1.4/c.scale);ctx.strokeStyle="#ffcb72";
+  for(const b of s.shots){ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-b.vx*.018,b.y-b.vy*.018);ctx.stroke();}
+  for(const hit of s.impacts){ctx.strokeStyle="#c2db6d";ctx.beginPath();ctx.arc(hit.x,hit.y,.25+(.24-hit.life)*3,0,2*Math.PI);ctx.stroke();}
+  ctx.restore();
+  if(destination){
+    const px=(destination.x-c.x)*c.scale,py=(destination.y-c.y)*c.scale;
+    const sx=(actor(s).x-c.x)*c.scale,sy=(actor(s).y-c.y)*c.scale,dx=px-sx,dy=py-sy;
+    if(px<18||py<18||px>width-18||py>height-18){
+      const t=Math.min(dx>0?(width-18-sx)/dx:dx<0?(18-sx)/dx:Infinity,dy>0?(height-18-sy)/dy:dy<0?(18-sy)/dy:Infinity);
+      ctx.save();ctx.translate(sx+dx*t,sy+dy*t);ctx.rotate(Math.atan2(dy,dx));ctx.fillStyle="#fac276";
+      ctx.beginPath();ctx.moveTo(7,0);ctx.lineTo(-6,-5);ctx.lineTo(-3,0);ctx.lineTo(-6,5);ctx.closePath();ctx.fill();ctx.restore();
+    }
+  }
+  return c;
+}
+
+export function mapProjection(z,w,h,view){
+  const pad=16,scale=Math.min((w-2*pad)/z.w,(h-2*pad)/z.h)*(view?.zoom||1);
+  return {scale,ox:w/2-(view?.x??z.w/2)*scale,oy:h/2-(view?.y??z.h/2)*scale};
+}
+export function drawChart(ctx,w,h,world,s,z,goal,view,labels=false){
+  const {scale,ox,oy}=mapProjection(z,w,h,view);
+  ctx.fillStyle="#101d20";ctx.fillRect(0,0,w,h);
+  ctx.save();ctx.translate(ox,oy);ctx.scale(scale,scale);
+  ctx.fillStyle="#213439";ctx.fillRect(0,0,z.w,z.h);
+  const unit=10**Math.floor(Math.log10(z.w/4));
+  ctx.lineWidth=.6/scale;ctx.strokeStyle="#3a5052";ctx.beginPath();
+  for(let i=0;i<=z.w;i+=unit){ctx.moveTo(i,0);ctx.lineTo(i,z.h);}
+  for(let i=0;i<=z.h;i+=unit){ctx.moveTo(0,i);ctx.lineTo(z.w,i);}ctx.stroke();
+  for(const p of z.props)if(["road","landingPad","pad","water","roof","derelict","processor","building"].includes(p.kind)){
+    ctx.fillStyle=p.kind==="water"?"#43616c":"#51605c";ctx.fillRect(p.x-p.w/2,p.y-p.h/2,p.w,p.h);
+  }
+  ctx.fillStyle="#7c9290";for(const b of z.walls)ctx.fillRect(...b);
+  for(const p of z.props)if(p.kind==="water"){ctx.fillStyle="#43616c";ctx.fillRect(p.x-p.w/2,p.y-p.h/2,p.w,p.h);}
+  for(const p of z.portals)marker(ctx,p.x,p.y,"#80d8ce",scale,3.5);
+  for(const [i,o] of world.objectives.entries())if(!s.checked.includes(i)&&o.zone===z.id)marker(ctx,o.x,o.y,"#f0b566",scale,4);
+  for(const v of s.vehicles)if(v.zone===z.id)marker(ctx,v.x,v.y,"#a4b9ee",scale,4);
+  if(goal) {ctx.strokeStyle="#ffd086";ctx.lineWidth=1.4/scale;ctx.beginPath();ctx.arc(goal.x,goal.y,7/scale,0,2*Math.PI);ctx.stroke();}
+  if(s.zone===z.id){const pos=actor(s);ctx.fillStyle="#d7ffae";ctx.beginPath();ctx.arc(pos.x,pos.y,4.5/scale,0,2*Math.PI);ctx.fill();}
+  ctx.restore();
+  ctx.font="11px monospace";ctx.fillStyle="#d0e2d8";
+  if(labels){
+    const placed=[];
+    for(const lm of z.landmarks){
+      const x=ox+lm.x*scale+5,y=oy+lm.y*scale-5,len=ctx.measureText(lm.label).width;
+      if(x<3||x+len>w-2||y<18||y>h-20||placed.some(p=>Math.abs(y-p.y)<14&&x<p.x+p.len&&p.x<x+len))continue;
+      ctx.fillStyle="#142326dc";ctx.fillRect(x-2,y-10,len+4,13);ctx.fillStyle="#dfebde";ctx.fillText(lm.label,x,y);placed.push({x,y,len});
+    }
+  }
+  const magnitude=10**Math.floor(Math.log10(70/scale));
+  const bar=[1,2,5].map(n=>n*magnitude).filter(n=>n*scale<92).pop()||magnitude;
+  ctx.fillStyle="#112024e8";ctx.fillRect(4,h-21,Math.max(83,bar*scale+16),20);
+  ctx.fillStyle="#c6d8ce";ctx.fillRect(9,h-6,bar*scale,1.5);ctx.fillText(bar+" m",9,h-9);
+  if(labels){ctx.fillStyle="#d0e0cd";ctx.fillText("↑ N",w-32,15);}
+}

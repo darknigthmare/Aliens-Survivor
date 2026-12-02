@@ -25,6 +25,7 @@ def build():
     index = (prototype / "index.html").read_text(encoding="utf-8")
     index = index.replace('src="./view.mjs"', 'src="./prototype/view.mjs"')
     index = index.replace('href="./galerie-marine.html"', 'href="./prototype/galerie-marine.html"')
+    index = index.replace('href="./expedition.html"', 'href="./prototype/expedition.html"')
     (OUT / "index.html").write_text(index, encoding="utf-8")
 
 
