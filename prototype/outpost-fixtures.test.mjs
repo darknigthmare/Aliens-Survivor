@@ -54,7 +54,7 @@ test("zone textures repeat at a world-aligned two-tile period and stop at the si
   assert.deepEqual(patterns.map(p => p.id),poses);
   for (const pattern of patterns) {
     assert.equal(pattern.repeat,"repeat");
-    assert.deepEqual(pattern.matrix,{a:2*TILE/256,d:2*TILE/256});
+    assert.deepEqual(pattern.matrix,{a:2*TILE/256,b:0,c:0,d:2*TILE/256,e:0,f:0});
   }
   const expected = groups.flatMap((zones,i) => zones.map(z => [patterns[i],z.x*TILE,z.y*TILE,z.w*TILE,z.h*TILE]));
   assert.deepEqual(draws,expected);

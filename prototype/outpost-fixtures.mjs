@@ -50,7 +50,7 @@ export function drawFloorZones(ctx, sprites) {
       pattern = ctx.createPattern(image, "repeat");
       if (pattern) {
         // The current world transform moves both the motif and the zone when the camera pans.
-        pattern.setTransform({a:2*TILE/image.naturalWidth, d:2*TILE/image.naturalHeight});
+        pattern.setTransform({a:2*TILE/image.naturalWidth, b:0, c:0, d:2*TILE/image.naturalHeight, e:0, f:0});
         patterns.set(image, pattern);
       }
     }
