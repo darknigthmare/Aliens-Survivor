@@ -1,11 +1,13 @@
-import {offerLabel, passiveRank, passiveSlots, utilityProfile, TICK, SLOT_CAP, WEAPON_DEFS} from "./core.mjs";
+import {fieldCaseCapacity} from "./field-case.mjs";
+import {f44Range,offerLabel, passiveRank, passiveSlots, utilityProfile, TICK, SLOT_CAP, WEAPON_DEFS} from "./core.mjs";
 
-const illustrations = {noisemaker:new URL("../assets/equipment/noisemaker/field.png",import.meta.url)};
-for (const id of ["m41a","m56","m240","pistol","grenades","flare","sentry","motion_tracker","mines","apc_support","em_pulse","acid_neutralizer","circuit","supply","cell","protection","medicine"]) {
+const illustrations = {medical:new URL("../assets/equipment/field_case/closed.png",import.meta.url),noisemaker:new URL("../assets/equipment/noisemaker/field.png",import.meta.url)};
+for (const id of ["f44aa","m41a","m56","m240","pistol","grenades","flare","sentry","motion_tracker","mines","apc_support","em_pulse","acid_neutralizer","circuit","supply","cell","protection","medicine"]) {
   illustrations[id] = new URL(`../assets/requisitions/${id}.png`, import.meta.url);
 }
 
 const equipment = {
+  weapon_f44aa:"Conserve le contact visible jusqu’à sa perte.",
   weapon_m41a:"Tir automatique sur les contacts à portée.",
   weapon_m56:"Rafales automatiques au Smartgun.",
   weapon_m240:"Jet de flammes en cône.",
@@ -22,6 +24,14 @@ const equipment = {
 
 export function requisition(run,id) {
   const [action,key] = id.split(":");
+  if (action==="medical") {
+    const kit=run.fieldCase;
+    const capacity=fieldCaseCapacity(kit.rank);
+    const next=fieldCaseCapacity(kit.rank+1);
+    const detail=key==="refill" ? `Réserve 0 → ${capacity} PV · Soins à portée de la mallette posée.`
+      : `Rang ${kit.rank} → ${kit.rank+1} / 3 · Capacité ${capacity} → ${next} PV · +${next-capacity} PV en réserve.`;
+    return {picture:"medical",detail};
+  }
   if (id==="noise:reserve") return {picture:"noisemaker",detail:"Stock 0 → 2 · Leurre sonore de 5 s. Lancer avec V."};
   if (id === "heal") {
     const recovered = Math.min(25,run.p.maxHp-run.p.hp);
@@ -49,6 +59,11 @@ export function requisition(run,id) {
         detail+=` ${unit} ${damage} → ${damage+def.bonus}.`;
       }
     }
+    if (rank===7 && action!=="equip") {
+      const def=WEAPON_DEFS[weapon], affinity=passiveRank(run,def.passive);
+      detail+=affinity>=3 ? " Évolution au prochain coffre d’élite." :
+        " Évolution au coffre avec "+def.passiveLabel+" 3/5 (actuel "+affinity+").";
+    }
     return {picture:weapon.slice(7),detail:stage+" · "+detail};
   }
   const passive = id === "armor" ? "passive_armor" : key || WEAPON_DEFS[run.weaponId].passive;
@@ -57,6 +72,9 @@ export function requisition(run,id) {
   const picture = passive === "passive_armor" ? "protection"
     : passive==="passive_logistics" || passive==="passive_magazine" ? "supply"
     : passive==="passive_stabilizer" || passive==="passive_processor" ? "circuit" : "cell";
+  if (passive==="passive_acquisition") {
+    return {picture:"f44aa",detail:`Optique · Rang ${current} → ${current+1} / 5 · Portée ${f44Range(current)} → ${f44Range(current+1)} px.`};
+  }
   return {picture,detail:`Passif · Rang ${current} → ${current+1} / 5${slot}`};
 }
 

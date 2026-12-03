@@ -1,3 +1,6 @@
+import {andyStation,andyAtConsole,liftWait} from "./world-renaissance.mjs";
+import {loadRainSprites,drawRainExplorer} from "./rain.mjs";
+import {drawRomulusHugger,loadRomulusHuggers} from "./world-romulus-huggers.mjs";
 import {drawSwimmer} from "./world-swimmer.mjs";
 import {drawSurveyCrew,drawSurveyField} from "./world-prometheus.mjs";
 import {refreshFieldSettings} from "./field-audio.mjs";
@@ -12,7 +15,8 @@ import {loadMarineSprites,drawMarine} from "./marine.mjs";
 function image(url){const im=new Image();im.src=url;return im;}
 export function loadWorldArt(firstWorld){
   const art={tiles:{},props:{},creatures:{},patterns:new Map()};
-  if(firstWorld?.id==="auriga") loadAurigaArt(art);
+  if(firstWorld?.id==="renaissance") loadRenaissanceArt(art);
+  else if(firstWorld?.id==="auriga") loadAurigaArt(art);
   else if(firstWorld?.survey)loadSurveyArt(art);
   else loadMarineWorldArt(art);
   return art;
@@ -30,6 +34,19 @@ function loadMarineWorldArt(art){
   for(const pose of ["contact_a","contact_b"]) creatures[pose]=image(new URL(`../assets/enemies/xeno_spitter/fireteam_elite/${pose}/west_000.png`,import.meta.url));
   art.marine=loadMarineSprites();
   art.vehicles=loadVehicleArt();
+}
+
+function loadRenaissanceArt(art) {
+  art.renaissance={};
+  for (const room of ["cryo","passage","lift"])
+    art.renaissance[room]=image(new URL(`../assets/worlds/renaissance/${room}.webp`,import.meta.url));
+  for (const fixture of ["cryofuel","thermostat","callbox"])
+    art.props[fixture]=image(new URL(`../assets/worlds/renaissance/${fixture}.png`,import.meta.url));
+  art.romulusHuggers=loadRomulusHuggers();
+  art.rain=loadRainSprites();
+  art.andy={};
+  for (const gesture of ["waiting","reach","press"])
+    art.andy[gesture]=image(new URL(`../assets/characters/andy_renaissance/${gesture}.png`,import.meta.url));
 }
 
 function loadAurigaArt(art) {
@@ -122,7 +139,7 @@ function prop(ctx,p,art,operations){
   if(kind==="operationsVent")sprite=operations?.elapsed>=p.opensAt?"ventOpen":"ventClosed";
   const src=art.props[sprite];
   if(!ready(src)){ctx.fillStyle="#76847a";ctx.fillRect(...box);return;}
-  if (kind.startsWith("lv223_") || kind.startsWith("auriga_")) {
+  if (kind.startsWith("lv223_") || kind.startsWith("auriga_") || ["cryofuel","thermostat","callbox"].includes(kind)) {
     const scale = Math.min(w / src.naturalWidth, h / src.naturalHeight);
     const width = src.naturalWidth * scale, height = src.naturalHeight * scale;
     ctx.drawImage(src, x - width / 2, y - height / 2, width, height);
@@ -150,6 +167,10 @@ function enemy(ctx,e,state,art,i){
     return;
   }
   const phase=e.moving && (Math.floor(state.time*6+i)%2);
+  if(e.kind==="romulus_hugger") {
+    if (state.checked.includes(0)) drawRomulusHugger(ctx,e,state.time,art.romulusHuggers,refreshFieldSettings());
+    return;
+  }
   if(e.kind==="swimmer") {
     drawSwimmer(ctx,e,state.time,art.props,refreshFieldSettings());
     return;
@@ -165,6 +186,7 @@ function enemy(ctx,e,state,art,i){
 }
 
 export function drawScene(ctx,width,height,world,s,art,destination){
+  if(world.id==="renaissance" && !art.renaissance) loadRenaissanceArt(art);
   if(world.id==="hadley"&&!art.tiles.wetScree)loadHadleyArt(art);
   if(world.survey && !art.tiles.lv223_scree)loadSurveyArt(art);
   if(world.id==="auriga" && !art.tiles.auriga_bronze)loadAurigaArt(art);
@@ -194,15 +216,26 @@ export function drawScene(ctx,width,height,world,s,art,destination){
     for(const [x1,y1,x2,y2] of zone.hullEdges){ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);}
     ctx.lineWidth=.26;ctx.strokeStyle="#555b53";ctx.stroke();ctx.lineWidth=.085;ctx.strokeStyle="#998d77";ctx.stroke();
   }
-  if(zone.backdrop && ready(art.betty?.[zone.backdrop])) {
+  const backdrop=zone.backdrop && (art.renaissance?.[zone.backdrop] || art.betty?.[zone.backdrop]);
+  if(ready(backdrop)) {
     // The plate includes its own hull, furniture and light. Navigation, actors
     // and markers stay in world coordinates at every zoom.
-    ctx.drawImage(art.betty[zone.backdrop],0,0,zone.w,zone.h);
+    ctx.drawImage(backdrop,0,0,zone.w,zone.h);
   }
-  for(const p of zone.props)if(!["road","path","pad","landingPad","wheat","field"].includes(p.kind)&&visible(p.x,p.y,p.w,p.h,c))prop(ctx,p,art,s.operations);
+  for(const p of zone.props){
+    if(p.collectedAt!==undefined && s.checked.includes(p.collectedAt)) continue;
+    if(!["road","path","pad","landingPad","wheat","field"].includes(p.kind)&&visible(p.x,p.y,p.w,p.h,c))prop(ctx,p,art,s.operations);
+  }
   for(const p of zone.portals)if(visible(p.x,p.y,2,2,c))marker(ctx,p.x,p.y,p.requires!==undefined && !s.checked.includes(p.requires)?"#ae8778":"#91e2d3",c.scale,5);
   for(let i=0;i<world.objectives.length;i++){
     const o=objectivePoint(world,s,i);if(o.zone===s.zone&&!s.checked.includes(i))marker(ctx,o.x,o.y,"#ffbc64",c.scale,8);
+  }
+  if(zone.id===andyStation.zone) {
+    const {pose,angle}=andyAtConsole(s),frame=art.andy[pose];
+    if(ready(frame)) {
+      ctx.save();ctx.translate(andyStation.x,andyStation.y);ctx.rotate(angle);
+      ctx.drawImage(frame,-1.26,-1.26,2.52,2.52);ctx.restore();
+    }
   }
   const ops=world.operations;
   if (s.operations?.phase==="transferring" && world.objectives[ops.objective].zone===s.zone) {
@@ -216,8 +249,12 @@ export function drawScene(ctx,width,height,world,s,art,destination){
       }
     }
   }
-  const ex=world.extraction;if(ex.zone===s.zone)marker(ctx,ex.x,ex.y,"#a0e67e",c.scale,8);
-  s.enemies.forEach((e,i)=>{if(e.hp>0&&e.zone===s.zone&&visible(e.x,e.y,6,6,c))enemy(ctx,e,s,art,i);});
+  const ex=world.extraction;
+  if(ex.zone===s.zone) {
+    const liftClosed=world.id==="renaissance" && (!s.checked.includes(2) || liftWait(s)>0);
+    marker(ctx,ex.x,ex.y,liftClosed?"#b99167":"#a0e67e",c.scale,8);
+  }
+  s.enemies.forEach((e,i)=>{if(e.hp>0&&e.zone===s.zone&&e.hunt?.phase!=="attached"&&visible(e.x,e.y,6,6,c))enemy(ctx,e,s,art,i);});
   for(const vehicle of s.vehicles)if(vehicle.zone===s.zone&&visible(vehicle.x,vehicle.y,40,40,c))drawVehicle(ctx,vehicle,art.vehicles);
   if(!v){
     const p=s.player;
@@ -226,7 +263,10 @@ export function drawScene(ctx,width,height,world,s,art,destination){
     for(const start of [.12,Math.PI+.12]){
       ctx.beginPath();ctx.arc(0,0,.96,start,start+Math.PI*.78);ctx.stroke();
     }
-    if (world.id==="auriga") drawTechnician(ctx,s,zone,art);
+    if (world.id==="renaissance") drawRainExplorer(ctx,art.rain,{
+      heading:p.travelHeading,travelHeading:p.travelHeading,stride:Math.floor(p.stride/5),walking:p.moving,size:2.9
+    });
+    else if (world.id==="auriga") drawTechnician(ctx,s,zone,art);
     else if (world.survey) drawSurveyCrew(ctx,s,art);
     else {
       ctx.scale(.052,.052);
@@ -237,6 +277,10 @@ export function drawScene(ctx,width,height,world,s,art,destination){
         invuln:s.hurt>.45}},art.marine);
     }
     ctx.restore();
+    if(world.id==="renaissance" && s.result==="lost"){
+      const clasp=s.enemies.find(e=>e.zone===s.zone && e.hunt?.phase==="attached");
+      if(clasp)drawRomulusHugger(ctx,clasp,s.time,art.romulusHuggers,refreshFieldSettings());
+    }
   }
   ctx.lineWidth=Math.max(.07,1.4/c.scale);ctx.strokeStyle="#ffcb72";
   for(const b of s.shots){ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-b.vx*.018,b.y-b.vy*.018);ctx.stroke();}

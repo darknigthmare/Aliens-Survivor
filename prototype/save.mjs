@@ -1,7 +1,8 @@
 // Versioned local save. Never stores API credentials or external assets.
-import {weaponDefinition,SPITTER_STRIDE,initialSpitterMotion,WARRIOR,WARRIOR_DIRECTIONS,warriorDirection,initialWarriorMotion,CONTAINMENT,HUGGER_MOTION,initialHuggerMotion,create,restoreGrid,fits,floor,DOOR_DEFS,WEAPON_DEFS,ENEMY_CAP,SLOT_CAP,PASSIVE_IDS,passiveSlots,ELITE_TIMES,TICK,TILE,MISSION_DEFS,CACHE_DEFS,FREIGHT_STACKS,RAIL_TRACKS,rebuildNav} from "./core.mjs";
+import {ARCHIVE_REMAINS,COLS,ROWS,weaponDefinition,SPITTER_STRIDE,initialSpitterMotion,WARRIOR,WARRIOR_DIRECTIONS,warriorDirection,initialWarriorMotion,CONTAINMENT,HUGGER_MOTION,initialHuggerMotion,create,restoreGrid,fits,floor,DOOR_DEFS,WEAPON_DEFS,ENEMY_CAP,SLOT_CAP,PASSIVE_IDS,passiveSlots,ELITE_TIMES,TICK,TILE,MISSION_DEFS,CACHE_DEFS,FREIGHT_STACKS,RAIL_TRACKS,rebuildNav} from "./core.mjs";
 import {QUEEN_MISSION,NEST} from "./queen-site.mjs";
 import {SEEGSON_MISSION,BATON,STATION,SEEGSON_UPGRADES,joeWindup} from "./seegson-contract.mjs";
+import {carriesFieldCase,newFieldCase,validFieldCase,fieldCaseOffer} from "./field-case.mjs";
 import {carriesNoisemaker,noisemakerKit,lureFlight,lureDuration,reinforcedDuration,lureCapacity} from "./noisemaker.mjs";
 import {crewAllowed} from "./smartgun-crew.mjs";
 export const SAVE_KEY="aliens-survivor-prototype-v1";
@@ -63,7 +64,13 @@ export function restoreRun(raw){
   require(!fixedStarter || d.weaponId === fixedStarter, "arme du contrat");
   if (!Object.hasOwn(d,"crewId")) d.crewId="marine";
   require(typeof d.crewId==="string" && crewAllowed(d.crewId,d.weaponId),"opérateur");
+  if (carriesFieldCase(d.missionId)) {
+    if (!Object.hasOwn(d,"fieldCase")) d.fieldCase=newFieldCase();
+    if (!Object.hasOwn(d,"requisitionRefresh")) d.requisitionRefresh=true;
+    require(typeof d.requisitionRefresh==="boolean","renouvellement des réquisitions");
+  }
   if (carriesNoisemaker(d.missionId) && !Object.hasOwn(d,"noisemaker")) d.noisemaker=noisemakerKit();
+  if (d.missionId==="mission_salvage" && !Object.hasOwn(d,"archiveRemains")) d.archiveRemains=[];
   const base=create(1,d.weaponId,d.missionId,d.crewId),expected=Object.keys(plain(base));
   require(expected.every(k=>Object.hasOwn(d,k))&&Object.keys(d).length===expected.length,"champs");
   for(const k of ["seed","rng","tick","nextId","nextSpawn","kills","shot","deployReady","radarUntil","radarRange","alarmUntil"])require(integer(d[k]),k);
@@ -97,10 +104,14 @@ export function restoreRun(raw){
   require(point(d.exit)&&d.exit.x===base.exit.x&&d.exit.y===base.exit.y&&point(d.terminal)&&d.terminal.x===base.terminal.x&&d.terminal.y===base.terminal.y&&typeof d.terminal.activated==="boolean","objectifs");
   const caps={enemies:ENEMY_CAP,bullets:1500,enemyShots:1500,effects:300,supportWeapons:SLOT_CAP-1,zones:300,mines:12,strikes:6,eliteMilestones:5,drops:12000,acid:12000,sentries:2,chests:100,events:8,offers:3};
   for(const [k,cap] of Object.entries(caps))require(Array.isArray(d[k])&&d[k].length<=cap,k);
-  require(d.offers.every(v=>typeof v==="string"&&(station ? Object.hasOwn(SEEGSON_UPGRADES,v) : (["damage","cadence","specialization","armor","heal"].includes(v)||(v==="noise:reserve" && d.noisemaker?.charges===0)||["equip:","rank:"].some(prefix=>v.startsWith(prefix)&&Object.hasOwn(WEAPON_DEFS,v.slice(prefix.length)))||(v.startsWith("passive:")&&PASSIVE_IDS.includes(v.slice(8))))))&&(d.state==="upgrade"?d.offers.length>0:d.offers.length===0),"choix");
+  require(d.offers.every(v=>typeof v==="string"&&(station ? Object.hasOwn(SEEGSON_UPGRADES,v) : (["damage","cadence","specialization","armor","heal"].includes(v)||(v.startsWith("medical:") && fieldCaseOffer(d.fieldCase,d.p.level)===v)||(v==="noise:reserve" && d.noisemaker?.charges===0)||["equip:","rank:"].some(prefix=>v.startsWith(prefix)&&Object.hasOwn(WEAPON_DEFS,v.slice(prefix.length)))||(v.startsWith("passive:")&&PASSIVE_IDS.includes(v.slice(8))))))&&(d.state==="upgrade"?d.offers.length>0:d.offers.length===0),"choix");
   require(record(d.extraPassives)&&Object.entries(d.extraPassives).every(([id,n])=>PASSIVE_IDS.includes(id)&&id!=="passive_armor"&&id!==weaponDefinition(d.weaponId).passive&&integer(n)&&n>=1&&n<=5),"passifs");
   require(d.eliteMilestones.every(t=>ELITE_TIMES.includes(t))&&new Set(d.eliteMilestones).size===d.eliteMilestones.length,"élites");
   const equipped=new Set([d.weaponId]);for(const w of d.supportWeapons){require(record(w)&&Object.hasOwn(WEAPON_DEFS,w.weaponId)&&!equipped.has(w.weaponId),"arme secondaire");equipped.add(w.weaponId);require(w.mag===WEAPON_DEFS[w.weaponId].mag&&integer(w.ammo)&&w.ammo<=w.mag&&integer(w.rank)&&w.rank>=1&&w.rank<=8&&integer(w.reload)&&integer(w.cooldown)&&finite(w.angle)&&typeof w.evolved==="boolean","stats arme secondaire");}
+  for (const [id,slot] of [[d.weaponId,d.p],...d.supportWeapons.map(w=>[w.weaponId,w])]) {
+    if (id==="weapon_f44aa") require(integer(slot.lockId) && slot.lockId<d.nextId,"contact du F44AA");
+    else require(!Object.hasOwn(slot,"lockId"),"optique incompatible");
+  }
   const s={...base,...d};require(passiveSlots(s)<=SLOT_CAP,"limite passifs");
   if (d.missionId===QUEEN_MISSION) {
     const q=d.queen;
@@ -145,6 +156,7 @@ export function restoreRun(raw){
     if(moved)rebuildNav(s);
   }
   require(fits(s.grid,p.x,p.y,p.r),"position joueur");
+  if (carriesFieldCase(s.missionId)) require(validFieldCase(s.fieldCase,s.tick,p=>fits(s.grid,p.x,p.y,10)),"mallette de soins");
   if (station) validateStationRun(s);
   if (carriesNoisemaker(s.missionId)) {
     const kit=s.noisemaker;
@@ -224,6 +236,19 @@ export function restoreRun(raw){
     if(e.type==="ori_rail_climber")require(integer(e.railIndex)&&e.railIndex<RAIL_TRACKS.length&&[0,1].includes(e.railTarget)&&finite(e.railAngle)&&integer(e.railWindup)&&e.railWindup<=23&&integer(e.railTicks)&&e.railTicks<=15&&integer(e.railReady),"grimpeur de rails");
     if(e.type==="ori_vacuum_stowaway")require(finite(e.hatchAngle)&&integer(e.hatchWindup)&&e.hatchWindup<=40&&integer(e.hatchTicks)&&e.hatchTicks<=20&&integer(e.hatchReady),"intrus de soute");
     if(e.finalElite!==undefined)require(e.type==="elite"&&typeof e.finalElite==="boolean","élite");if(e.stunUntil!==undefined)require(integer(e.stunUntil),"étourdissement");enemyIds.add(e.id);}
+  if (s.missionId==="mission_salvage") {
+    const bodies=s.archiveRemains;
+    require(Array.isArray(bodies) && bodies.length<=Math.min(ARCHIVE_REMAINS.cap,s.kills),"dépouilles du dépôt");
+    let previousTick=-1;
+    for (const body of bodies) {
+      require(point(body) && body.x>=0 && body.y>=0 && body.x<COLS*TILE && body.y<ROWS*TILE &&
+        integer(body.id) && body.id>0 && body.id<s.nextId && !enemyIds.has(body.id) &&
+        finite(body.heading) && Math.abs(body.heading)<=Math.PI && integer(body.at) &&
+        body.at>=previousTick && body.at<=s.tick && s.tick-body.at<ARCHIVE_REMAINS.lifetime,"dépouille du Drone");
+      previousTick=body.at;
+      enemyIds.add(body.id);
+    }
+  } else require(!Object.hasOwn(d,"archiveRemains"),"dépouilles hors Archives");
   if (d.missionId === "mission_hangar_patrol") {
     const contacts = d.terminal.activated ? 2 : 0;
     require(d.enemies.every(e => e.type === "warrior") && d.kills + d.enemies.length === contacts &&

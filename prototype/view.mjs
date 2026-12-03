@@ -2,23 +2,26 @@ import {loadOutpostStructure,drawServiceStructures,drawOutpostElite} from "./out
 import {drawKestrel} from "./kestrel-art.mjs";
 import {drawRequisitionButton} from "./requisitions.mjs";
 import {loadStationSprites,drawStationTile,drawStationSite,drawStationPeopleAndProps,drawStationGuide} from "./seegson-art.mjs";
+import {f44Contact} from "./core.mjs";
+import {drawF44Reticle} from "./rain.mjs";
 import {fillCrewSelect, COLONIAL_CREW} from "./smartgun-crew.mjs";
 import {BATON,SEEGSON_MISSION,SEEGSON_UPGRADES,batonDelay,stationGoal,stationInstruction} from "./seegson-contract.mjs";
 import {QUEEN_MISSION,NEST,queenInstruction,queenObjective} from "./queen-site.mjs";
 import {loadBroodSprites,drawBroodTile,drawBroodSite,drawBroodQueen,drawBroodEgg,drawBroodGuide} from "./queen-art.mjs";
 import {loadOrdnance,drawFlare,drawThrownGrenade,drawGrenadeImpact} from "./ordnance-art.mjs";
+import {drawFieldCase,loadFieldCaseArt,fieldCaseCapacity,withinCaseReach} from "./field-case.mjs";
 import {drawNoisemaker} from "./noisemaker.mjs";
 import {prepareFieldAudio,refreshFieldSettings} from "./field-audio.mjs";
 import {prepareOfflineNavigation} from "./offline-navigation.mjs";
 import {drawFieldFx,fieldBed} from "./field-fx.mjs";
-import {TICK,TILE,COLS,ROWS,ROOMS,DURATION,create,step,choose,WEAPON_DEFS,weaponDefinition,needed,passiveSlots,PASSIVE_IDS,PASSIVE_LABELS,passiveRank,DOOR_DEFS,MISSION_DEFS,cacheCount,canExtract,isEnemyConcealed} from "./core.mjs";
+import {TICK,TILE,COLS,ROWS,ROOMS,DURATION,create,step,choose,refreshRequisitions,refreshedOffers,WEAPON_DEFS,weaponDefinition,needed,passiveSlots,PASSIVE_IDS,PASSIVE_LABELS,passiveRank,DOOR_DEFS,MISSION_DEFS,clearLine,cacheCount,canExtract,isEnemyConcealed} from "./core.mjs";
 import {SAVE_KEY,serializeRun,restoreRun,savedContractState} from "./save.mjs";
 import {sampleGamepad} from "./gamepad.mjs";
 import {drawEgg, loadEggSprites, drawFacehugger, loadFacehuggerSprites} from "./ovomorph.mjs";
 import { drawRadar, loadTrackerViewer } from "./radar.mjs";
 import { drawSentry, loadSentrySprites } from "./sentry.mjs";
 import {loadContainmentSprites, drawContainmentSite, drawChestburster, containmentMessage} from "./containment.mjs";
-import {loadOutpostContacts,drawArchiveDrone,drawOutpostMine,drawSecuritySynth} from "./outpost-contacts.mjs";
+import {loadOutpostContacts,drawArchiveDrone,drawArchiveRemains,drawOutpostMine,drawSecuritySynth} from "./outpost-contacts.mjs";
 import {drawWarrior,loadWarriorSprites,warriorDrillMessage} from "./warrior.mjs";
 import {drawSpitter, drawSpitterShot, loadSpitterSprites} from "./spitter-art.mjs";
 import {initM577Viewer} from "./m577-viewer.mjs";
@@ -34,6 +37,13 @@ import {loadHangarSprites, drawDeckTile, drawBulkhead, drawRelay, drawArchive, d
 
 prepareFieldAudio();
 initM577Viewer();
+const refreshButton=document.getElementById("refresh-offers");
+refreshButton.onclick=()=>refreshRequisitions(s);
+const rankPanel=document.querySelector(".rank-panel");
+const rankTitle=document.getElementById("rank-title");
+const medicalButton=document.getElementById("medical");
+const medicalControls=document.getElementById("medical-controls");
+const medicalSprites=loadFieldCaseArt();
 const lureButton=document.getElementById("noisemaker");
 const lureCount=document.getElementById("noise-count");
 const lureControls=document.getElementById("noise-controls");
@@ -57,7 +67,7 @@ const canvas=document.querySelector("#game"),ctx=canvas.getContext("2d"),hud=doc
 const entryParams=new URLSearchParams(location.search);
 const requestedContract=entryParams.get("contrat");
 let broodSprites, stationSprites;
-let s=Object.hasOwn(MISSION_DEFS,requestedContract) ? create(12345,"weapon_m41a",requestedContract) : create(),keys=new Set(),last=performance.now(),acc=0,previous="",reload=false,interact=false,deploy=false,door=false,noisemaker=false;
+let s=Object.hasOwn(MISSION_DEFS,requestedContract) ? create(12345,"weapon_m41a",requestedContract) : create(),keys=new Set(),last=performance.now(),acc=0,previous="",reload=false,interact=false,deploy=false,door=false,noisemaker=false,medical=false;
 if (Object.hasOwn(MISSION_DEFS,requestedContract) && entryParams.get("reprendre")==="1") {
   try {
     const saved=restoreRun(localStorage.getItem(SAVE_KEY));
@@ -70,6 +80,7 @@ if (Object.hasOwn(MISSION_DEFS,requestedContract) && entryParams.get("reprendre"
 }
 const keymap={w:"up",z:"up",arrowup:"up",a:"left",q:"left",arrowleft:"left",s:"down",arrowdown:"down",d:"right",arrowright:"right"};
 addEventListener("keydown",e=>{const k=e.key.toLowerCase();if(e.target.closest?.("#m577") || (e.target instanceof HTMLSelectElement && k.startsWith("arrow")))return;if (s.state==="upgrade" && !e.target.closest?.("select, input")) {
+  if (k==="r") {e.preventDefault();if (!e.repeat) refreshRequisitions(s);return;}
   if (/^[1-3]$/.test(k) && !e.repeat) { e.preventDefault(); choose(s,s.offers[Number(k)-1]); return; }
   const direction={arrowleft:-1,arrowup:-1,arrowright:1,arrowdown:1}[k];
   if (direction && choices.children.length) {
@@ -77,7 +88,7 @@ addEventListener("keydown",e=>{const k=e.key.toLowerCase();if(e.target.closest?.
     buttons[current<0 ? 0 : (current+direction+buttons.length)%buttons.length].focus();e.preventDefault();return;
   }
 }
-if(keymap[k]){keys.add(keymap[k]);e.preventDefault();}if(!e.repeat){if(k==="r")reload=true;if(k==="e")interact=true;if(k==="f")deploy=true;if(k==="g")door=true;if(k==="v")noisemaker=true;if(k==="p")toggle();}});
+if(keymap[k]){keys.add(keymap[k]);e.preventDefault();}if(!e.repeat){if(k==="r")reload=true;if(k==="e")interact=true;if(k==="f")deploy=true;if(k==="g")door=true;if(k==="v")noisemaker=true;if(k==="h")medical=true;if(k==="p")toggle();}});
 addEventListener("keyup",e=>keys.delete(keymap[e.key.toLowerCase()]));
 let padSample = null;
 let gamepadAllowed = true;
@@ -85,7 +96,7 @@ const padStatus = document.querySelector("#pad-status");
 const menuControls = ["pause", "mission", "loadout", "crew", "restart", "save", "load"].map(id => document.getElementById(id));
 function releaseInputs() {
   keys.clear();
-  reload = interact = deploy = door = noisemaker = false;
+  reload = interact = deploy = door = noisemaker = medical = false;
   acc = 0;
 }
 function suspend() {
@@ -129,13 +140,15 @@ function showRunLoadout() {
 showRunLoadout();
 missionSelect.addEventListener("change", syncLoadout);
 document.querySelector("#save").onclick=()=>{try{localStorage.setItem(SAVE_KEY,serializeRun(s));saveStatus.textContent="Partie enregistrée sur cet appareil.";}catch(err){saveStatus.textContent="Enregistrement impossible : "+err.message;}};
-document.querySelector("#load").onclick=()=>{try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)throw new Error("Aucune partie enregistrée.");const restored=restoreRun(raw);s=restored;showRunLoadout();if(s.state==="run")s.paused=true;keys.clear();reload=interact=deploy=door=noisemaker=false;acc=0;previous="";saveStatus.textContent="Partie restaurée.";}catch(err){saveStatus.textContent="Reprise impossible : "+err.message;}};
+document.querySelector("#load").onclick=()=>{try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)throw new Error("Aucune partie enregistrée.");const restored=restoreRun(raw);s=restored;showRunLoadout();if(s.state==="run")s.paused=true;keys.clear();reload=interact=deploy=door=noisemaker=medical=false;acc=0;previous="";saveStatus.textContent="Partie restaurée.";}catch(err){saveStatus.textContent="Reprise impossible : "+err.message;}};
+medicalButton.onclick=()=>medical=true;
 lureButton.onclick=()=>noisemaker=true;
-document.querySelector("#deploy").onclick=()=>deploy=true;document.querySelector("#pause").onclick=toggle;document.querySelector("#reload").onclick=()=>reload=true;document.querySelector("#interact").onclick=()=>interact=true;document.querySelector("#restart").onclick=()=>{s=create(12345,loadoutSelect.value,missionSelect.value,crewSelect.disabled?"marine":crewSelect.value);keys.clear();previous="";acc=0;reload=false;interact=false;deploy=false;door=false;noisemaker=false;document.querySelector("#pause").textContent="Pause (P)";};
+document.querySelector("#deploy").onclick=()=>deploy=true;document.querySelector("#pause").onclick=toggle;document.querySelector("#reload").onclick=()=>reload=true;document.querySelector("#interact").onclick=()=>interact=true;document.querySelector("#restart").onclick=()=>{s=create(12345,loadoutSelect.value,missionSelect.value,crewSelect.disabled?"marine":crewSelect.value);keys.clear();previous="";acc=0;reload=false;interact=false;deploy=false;door=false;noisemaker=false;medical=false;document.querySelector("#pause").textContent="Pause (P)";};
 // Up/down selects a menu control. Left/right changes a select's value
 // without opening a browser-owned popup that would require a keyboard.
 function handlePadMenu(edges) {
   const upgrading = s.state === "upgrade";
+  if (upgrading && edges.has("reload")) {refreshRequisitions(s);return;}
   const controls = upgrading ? Array.from(choices.children)
     : menuControls.filter(el => !el.disabled && (el.id !== "pause" || s.state === "run"));
   if (!controls.length) return;
@@ -188,6 +201,7 @@ function pollGamepad() {
   reload ||= edges.has("reload");
   deploy ||= edges.has("deploy");
   noisemaker ||= edges.has("noisemaker");
+  medical ||= edges.has("medical");
 }
 const circle=(x,y,r,fill,stroke)=>{ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.stroke();}};
 const sentryMonitor = document.getElementById("sentry-monitor");
@@ -244,6 +258,7 @@ function render(){
   if (displayedMission !== s.missionId) {
     displayedMission = s.missionId;
     lureButton.hidden=lureControls.hidden=!s.noisemaker;
+    medicalButton.hidden=medicalControls.hidden=!s.fieldCase;
     const inNest=s.missionId===QUEEN_MISSION;
     document.body.classList.toggle("queen-contract",inNest);
     document.body.classList.toggle("seegson-contract",station);
@@ -295,6 +310,15 @@ function render(){
   }
   ctx.font="13px monospace";
   if (containment) drawContainmentSite(ctx,s,containmentSprites);
+  if (s.fieldCase) {
+    const {site,reserve,rank}=s.fieldCase;
+    const reachable=!site || withinCaseReach(s.p,site,(a,b)=>clearLine(s.grid,a,b));
+    const action=site ? (reachable ? "Reprendre la mallette" : "Mallette hors de portée") : "Poser la mallette";
+    const label=action+" (H) · "+reserve+"/"+fieldCaseCapacity(rank)+" PV";
+    if (medicalButton.textContent!==label) medicalButton.textContent=label;
+    medicalButton.disabled=s.state!=="run" || s.paused || !reachable || (!site && !reserve);
+    drawFieldCase(ctx,s.fieldCase,s.tick,medicalSprites);
+  }
   if (s.noisemaker) {
     const {device,charges}=s.noisemaker;
     const label=device ? "actif" : String(charges);
@@ -312,6 +336,7 @@ function render(){
   if (!drill) for (const cache of s.cacheTerminals) drawArchive(ctx,cache,hangarSprites);
   for (const sentry of s.sentries) drawSentry(ctx, sentry, sentrySprites, s.tick);
   for (const pool of s.acid) drawAcid(ctx,pool,s.tick,acidSprites);
+  if (s.archiveRemains) drawArchiveRemains(ctx,s.archiveRemains,s.tick,outpostContacts,refreshFieldSettings());
   for(const d of s.drops)circle(d.x,d.y,4,"#8ddcb4");
   for(const mine of s.mines) drawOutpostMine(ctx,mine,s.tick,outpostContacts);
   for(const m of s.strikes)circle(m.x,m.y,m.blast,"#d9893222","#e6a765");
@@ -372,6 +397,7 @@ function render(){
   if (brood) drawBroodQueen(ctx,s,broodSprites);
   if (station) drawStationPeopleAndProps(ctx,s,stationSprites);
   else drawMarine(ctx,s,marineSprites);
+  if (s.weaponId==="weapon_f44aa") drawF44Reticle(ctx,f44Contact(s));
   drawFieldFx(ctx,s,p);
   fieldBed(s.state==="run" && !s.paused && !document.hidden,false,station?"seegson":brood?"hive":undefined);
   ctx.restore();
@@ -443,7 +469,12 @@ function render(){
   const sig=s.state+":"+s.offers.join(",")+":"+s.p.level;
   if(sig!==previous) {
     previous=sig;choices.replaceChildren();
+    rankPanel.hidden=s.state!=="upgrade";
     if(s.state==="upgrade") {
+      refreshButton.hidden=s.requisitionRefresh===undefined;
+      refreshButton.disabled=!refreshedOffers(s).length;
+      refreshButton.textContent=s.requisitionRefresh ? "Renouveler les choix (R) · 1" : "Renouvellement utilisé";
+      rankTitle.textContent=(station ? "Spécialisation" : "Réquisition")+" · Niveau "+s.p.level;
       s.offers.forEach((id,index)=>{
         const button=document.createElement("button");
         if (station) stationChoice(button,id,index);
@@ -452,7 +483,8 @@ function render(){
         choices.append(button);
       });
       choices.firstElementChild?.focus({preventScroll:true});
+      if (matchMedia("(max-width:720px)").matches) rankPanel.scrollIntoView({block:"nearest",behavior:"instant"});
     }
   }
 }
-function frame(now){pollGamepad();acc+=Math.min(.1,(now-last)/1000);last=now;let iterations=0;while(acc>=1/TICK&&iterations++<6){step(s,{x:(Number(keys.has("right"))-Number(keys.has("left"))) || padSample?.x || 0,y:(Number(keys.has("down"))-Number(keys.has("up"))) || padSample?.y || 0,reload,interact,deploy,door,noisemaker});reload=false;interact=false;deploy=false;door=false;noisemaker=false;acc-=1/TICK;}render();requestAnimationFrame(frame);}requestAnimationFrame(frame);
+function frame(now){pollGamepad();acc+=Math.min(.1,(now-last)/1000);last=now;let iterations=0;while(acc>=1/TICK&&iterations++<6){step(s,{x:(Number(keys.has("right"))-Number(keys.has("left"))) || padSample?.x || 0,y:(Number(keys.has("down"))-Number(keys.has("up"))) || padSample?.y || 0,reload,interact,deploy,door,noisemaker,medical});reload=false;interact=false;deploy=false;door=false;noisemaker=false;medical=false;acc-=1/TICK;}render();requestAnimationFrame(frame);}requestAnimationFrame(frame);

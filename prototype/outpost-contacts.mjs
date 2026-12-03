@@ -1,9 +1,9 @@
-import {WARRIOR,RANGED_SHOT_COOLDOWN,SPITTER_STRIDE} from "./core.mjs";
+import {ARCHIVE_REMAINS,WARRIOR,RANGED_SHOT_COOLDOWN,SPITTER_STRIDE} from "./core.mjs";
 import {drawClawWarning} from "./warrior.mjs";
 
 export function loadOutpostContacts() {
   const sprites={};
-  for (const pose of ["stalk_a","stalk_b","claw_ready","claw_strike"]) {
+  for (const pose of ["stalk_a","stalk_b","claw_ready","claw_strike","collapse","grounded"]) {
     const image=new Image();
     image.src=new URL(`../assets/enemies/xeno_drone_generic/archives/${pose}.png`,import.meta.url);
     sprites[pose]=image;
@@ -44,6 +44,22 @@ export function drawArchiveDrone(ctx,e,sprites) {
     ctx.fillStyle="#40545a";ctx.fill();
   }
   ctx.restore();
+}
+
+export function drawArchiveRemains(ctx,bodies,tick,sprites,reduced) {
+  for (const body of bodies) {
+    const age=tick-body.at;
+    if (age<0 || age>=ARCHIVE_REMAINS.lifetime) continue;
+    const frame=(!reduced && age<ARCHIVE_REMAINS.collapse) ? sprites.collapse : sprites.grounded;
+    if (!frame.complete || !frame.naturalWidth) continue;
+    ctx.save();ctx.translate(body.x,body.y);
+    ctx.scale(Math.cos(body.heading)>=0?1:-1,1);
+    ctx.rotate(.28*Math.sin(body.heading));
+    ctx.globalAlpha*=Math.min(1,(ARCHIVE_REMAINS.lifetime-age)/60);
+    const size=72;
+    ctx.drawImage(frame,-size*320/512,-size*398/512,size*640/512,size);
+    ctx.restore();
+  }
 }
 
 export function drawOutpostMine(ctx,mine,tick,sprites) {

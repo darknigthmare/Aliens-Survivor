@@ -1,6 +1,7 @@
 import {playInterfaceCue, refreshFieldSettings, setFieldAmbience} from "./field-audio.mjs";
 import {decodeWorld} from "./world-engine.mjs";
 import {SAVE_KEY,savedContractState} from "./save.mjs";
+import {renaissance} from "./world-renaissance.mjs";
 import {auriga} from "./world-auriga.mjs";
 import {prometheus} from "./world-prometheus.mjs";
 import {sampleGamepad} from "./gamepad.mjs";
@@ -55,6 +56,17 @@ document.querySelectorAll("[data-close]").forEach(button => {
 // use exactly the same mission IDs, illustrations and local destinations.
 const queenDestination = deploy.getAttribute("href");
 const operations = {
+  renaissance: {
+    area:"Station Renaissance · Remus et Romulus", cover:"renaissance-approach", agency:"CORBELAN",
+    agencyName:"Équipage de récupération", title:"Le dépôt de Remus",
+    description:"Prélevez le cryocarburant pour le Corbelan. Quand les cadres dégèlent, passez à pas feutrés entre les facehuggers pour atteindre le monte-charge de Romulus.",
+    action:"Rejoindre Renaissance", introKey:"as-intro-renaissance-v1", world:renaissance,
+    shots:[
+      {image:"renaissance-approach",place:"Corbelan / Approche de Renaissance",title:"Au-dessus des anneaux",line:"Le carburant des caissons ne suffira pas pour le voyage. Les réserves de l’aile Remus sont encore à bord.",sound:"radio",bed:"duct"},
+      {image:"renaissance-docking",place:"Corbelan / Amarrage",title:"L’aile Remus",line:"Depuis la verrière, on distingue encore les feux du quai. Le dépôt se trouve de l’autre côté du sas.",sound:"airlockLock",bed:"duct"},
+      {image:"renaissance-vault",place:"Remus / Dépôt cryogénique",title:"Les cadres de stockage",line:"Les raccords sont givrés. Prélevez le cryocarburant, puis rejoignez la régulation thermique de la jonction.",sound:"carrierLink",bed:"renaissanceAir"}
+    ]
+  },
   auriga: {
     area:"USM Auriga · Ponts de recherche", cover:"auriga-lab", agency:"USM",
     agencyName:"Service technique embarqué", title:"La route de la Betty",

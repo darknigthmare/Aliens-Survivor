@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Marine colonial · Aliens: Survivor</title>
+<title>Équipage · Aliens: Survivor</title>
 <style>
 :root{color-scheme:dark;font:16px/1.45 "Barlow",system-ui,sans-serif;background:#101819;color:#eef0df}
 [hidden]{display:none!important}*{box-sizing:border-box}body{margin:0}main{max-width:940px;margin:auto;padding:clamp(16px,4vw,44px)}
@@ -19,17 +19,18 @@ input{accent-color:#bdd99e}.choices,.transport{display:flex;gap:.6rem;flex-wrap:
 @media(max-width:650px){section{grid-template-columns:1fr}.stage canvas{width:auto;max-width:100%;height:min(33vh,270px)}aside{gap:.55rem}header{margin:.85rem 0}}
 </style></head><body><main>
 <a href="./accueil.html">← Retour au jeu</a>
-<header><h1>Marine colonial</h1><p>Compare les appuis et la visée, ensemble ou calque par calque.</p></header>
-<section><figure><div class="stage"><canvas id="large" width="448" height="448" aria-label="Aperçu agrandi du Marine"></canvas></div>
-<figcaption><canvas id="actual" class="actual" width="56" height="56" aria-label="Marine à sa taille dans le jeu"></canvas> <span id="cell-size">Taille en jeu · 56 × 56 px</span></figcaption></figure>
+<header><h1>Équipage</h1><p>Compare les appuis et la visée, ensemble ou calque par calque.</p></header>
+<section><figure><div class="stage"><canvas id="large" width="448" height="448" aria-label="Aperçu agrandi du personnage"></canvas></div>
+<figcaption><canvas id="actual" class="actual" width="56" height="56" aria-label="Personnage à sa taille dans le jeu"></canvas> <span id="cell-size">Taille en jeu · 56 × 56 px</span></figcaption></figure>
 <aside>
 <fieldset><legend>Calques visibles</legend><div class="choices">
 <label><input type="radio" name="part" value="all" checked> Assemblé</label><label><input type="radio" name="part" value="legs"> Jambes</label><label><input type="radio" name="part" value="torso"> Buste</label></div></fieldset>
-<label class="select">Équipement<select id="gear"><option value="weapon_m41a">Fusil M41A</option><option value="weapon_m56">Smartgun M56</option><option value="weapon_m240">Incinérateur M240</option><option value="weapon_motion_tracker">Détecteur M314</option><option value="weapon_pistol">Pistolet de service</option><option value="other">Mains libres</option></select></label>
+<label class="select">Équipement<select id="gear"><option value="weapon_m41a">Fusil M41A</option><option value="weapon_f44aa">F44AA · Rain Carradine</option><option value="weapon_m56">Smartgun M56</option><option value="weapon_m240">Incinérateur M240</option><option value="weapon_motion_tracker">Détecteur M314</option><option value="weapon_pistol">Pistolet de service</option><option value="other">Mains libres</option></select></label>
 <label id="crew-label" class="select" hidden>Personnage<select id="crew"></select></label>
 <label class="select">Déplacement<select id="travel"><option value="idle">À l’arrêt</option><option value="0">Est</option><option value="90" selected>Sud</option><option value="180">Ouest</option><option value="-90">Nord</option></select></label>
 <label class="select">Orientation du buste <input id="angle" type="range" min="-180" max="180" step="5" value="0"><output id="degrees" for="angle"></output></label>
 <label><input type="checkbox" id="action"> Pose d’action de l’équipement</label>
+<label id="reload-pose-label" hidden><input type="checkbox" id="reload-pose"> Rechargement du F44AA</label>
 <div class="transport"><button id="play"></button><button id="next">Appui suivant</button></div><output id="phase"></output>
 </aside></section></main>
 <script type="module" src="./galerie-marine.mjs"></script></body></html>

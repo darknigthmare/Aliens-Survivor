@@ -1,3 +1,4 @@
+import {loadRainSprites} from "./rain.mjs";
 import {WEAPON_DEFS, marineAimsAtTarget} from "./core.mjs";
 
 export function loadMarineSprites() {
@@ -28,6 +29,7 @@ export function loadMarineSprites() {
     image.src = new URL(`../assets/characters/ripley_hive_rescue/${pose}.png`, import.meta.url);
     crew["ellen_ripley_" + pose] = image;
   }
+  for (const [pose,image] of Object.entries(loadRainSprites())) crew["rain_carradine_"+pose]=image;
   return {legs, torso, crew};
 }
 
@@ -39,6 +41,10 @@ export function marineTorsoPose(run) {
   const ticksSinceShot = p.marineLastShot < 0 ? Infinity : run.tick - p.marineLastShot;
   if (weaponId === "weapon_motion_tracker") {
     return p.cooldown > WEAPON_DEFS.weapon_motion_tracker.interval - 30 ? "tracker_scan" : "tracker_read";
+  }
+  if (weaponId === "weapon_f44aa") {
+    if (p.reload>0 && ticksSinceShot>=4) return "f44aa_reload";
+    return ticksSinceShot<4 ? "f44aa_fire" : "f44aa";
   }
   if (weaponId === "weapon_m41a") return ticksSinceShot < 4 ? "m41a_fire" : "m41a";
   if (weaponId === "weapon_m56") return ticksSinceShot < 4 ? "m56_fire" : "m56";

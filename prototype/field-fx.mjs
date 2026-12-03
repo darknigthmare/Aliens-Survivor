@@ -3,8 +3,8 @@ import {playFieldSound, refreshFieldSettings, setFieldAmbience} from "./field-au
 
 // Muzzle sockets are measured from the firing torso PNGs at nominal game size.
 // In expedition mode one contract sprite pixel represents 0.052 metres.
-const sockets = {pulse:[24.5,-1.9],smartgun:[33.8,3.8],pistol:[20.6,-2.5],fire:[26.8,-1.3],sentry:[16,0],cannon:[0,0]};
-const visualTicks = {pulse:10,smartgun:9,pistol:12,sentry:12,cannon:20,fire:19,metal:18,acid:29,blast:34,tracker:31,power:25,vent:23};
+const sockets = {f44aa:[22.8,-.4],pulse:[24.5,-1.9],smartgun:[33.8,3.8],pistol:[20.6,-2.5],fire:[26.8,-1.3],sentry:[16,0],cannon:[0,0]};
+const visualTicks = {f44aa:8,pulse:10,smartgun:9,pistol:12,sentry:12,cannon:20,fire:19,metal:18,acid:29,blast:34,tracker:31,power:25,vent:23};
 const hiveTicks = {queenAwaken:42,queenWindup:24,queenTailWindup:27,queenCharge:28,queenTail:13,queenStagger:31,queenBreach:38,queenFall:62};
 const stationTicks={batonStrike:13,batonHit:11,empArm:18,empPulse:24,joeStun:17,joeWindup:31,joeImpact:10,seegsonRestore:32};
 Object.assign(visualTicks, hiveTicks, stationTicks);

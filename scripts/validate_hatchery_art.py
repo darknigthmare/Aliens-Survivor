@@ -125,7 +125,8 @@ for manifest in sorted((ROOT / "data").glob("*.v112.json")):
     sprites.extend(batch["sprites"])
 assert len(sprites) == len({s["path"] for s in sprites}) == 115
 assert len({s["sha256"] for s in sprites}) == len(sprites)
-for manifest in sorted((ROOT / "data").glob("*.v11[346789].json")):
+v120 = sorted((ROOT / "data").glob("*.v120.json"))
+for manifest in sorted((ROOT / "data").glob("*.v11[346789].json")) + v120:
     batch = load_json(manifest)
     if "referenceRegistrySha256" in batch:
         check_reference(batch)
@@ -138,7 +139,7 @@ for manifest in sorted((ROOT / "data").glob("*.v11[346789].json")):
         if "masterSha256" in sprite:
             assert sha256((ROOT / sprite["master"]).read_bytes()).hexdigest() == sprite["masterSha256"]
     sprites.extend(batch["sprites"])
-for manifest in sorted((ROOT / "data").glob("*.v11[789].json")):
+for manifest in sorted((ROOT / "data").glob("*.v11[789].json")) + v120:
     batch = load_json(manifest)
     if "audio" in batch:
         bank = batch["audio"]

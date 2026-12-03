@@ -7,6 +7,7 @@ const valid = {
   "as-offline-hadley-result": validResult,
   "as-offline-queen-result": validResult,
   "as-offline-auriga-result": validResult,
+  "as-offline-renaissance-result": validResult,
   "as-offline-seegson-result": validResult,
   "as-offline-lv223-result": validResult
 };

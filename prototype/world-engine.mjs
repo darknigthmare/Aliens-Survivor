@@ -1,3 +1,5 @@
+import {liftWait,validRenaissanceSave} from "./world-renaissance.mjs";
+import {advanceRomulusHugger,validRomulusHugger} from "./world-romulus-huggers.mjs";
 import {advanceSwimmer,validSwim} from "./world-swimmer.mjs";
 import {BREATH_SECONDS,breathe,hasAir} from "./world-auriga.mjs";
 import {stormConditions,validSurveySave} from "./world-prometheus.mjs";
@@ -54,8 +56,9 @@ export function beginWorld(world) {
   const {x,y,zone}=world.start;
   return {version:1,worldId:world.id,zone,player:{x,y,heading:0,travelHeading:0,stride:0,moving:false},
     hp:100,seat:-1,trackerOn:false,time:0,tick:0,cooldown:0,hurt:0,shotAt:-100,vehicles:world.vehicles.map(makeVehicle),
-    enemies:world.zones.flatMap(z=>(z.enemies||[]).map(e=>({...e,zone:z.id,hp:e.kind==="hugger"?15:45,heading:0,moving:false}))).concat(operationsContacts(world)),
+    enemies:world.zones.flatMap(z=>(z.enemies||[]).map(e=>({...e,zone:z.id,hp:["hugger","romulus_hugger"].includes(e.kind)?15:45,heading:0,moving:false}))).concat(operationsContacts(world)),
     ...(world.id==="auriga" ? {breath:BREATH_SECONDS} : {}),
+    ...(world.id==="renaissance" ? {liftCalledAt:null,thermalSetAt:null} : {}),
     ...(world.survey ? {survey:{stormAt:null,scannedAt:-100,origin:null}} : {}),
     ...(world.operations ? {operations:{phase:"idle",elapsed:0}} : {}),
     shots:[],impacts:[],checked:[],visited:[zone],result:"playing",kills:0};
@@ -103,7 +106,7 @@ export function decodeWorld(text, world) {
   if (!s.enemies.every((e,i)=>e && e.zone===defs[i][0].id && e.kind===defs[i][1] && inside(e,defs[i][0]) &&
       num(e.hp)&&num(e.heading))) return null;
   for (const enemy of s.enemies) {
-    if (!validSwim(enemy)) return null;
+    if (!validSwim(enemy) || !validRomulusHugger(enemy,s)) return null;
     if (!Object.hasOwn(enemy,"motion")) continue;
     const m=enemy.motion;
     if (!m || enemy.kind!=="warrior" || !WARRIOR_DIRECTIONS.includes(m.facing) ||
@@ -112,6 +115,9 @@ export function decodeWorld(text, world) {
         !num(m.remaining) || m.remaining<0 || m.remaining>Math.max(WARRIOR.recoverTicks,WARRIOR.windupTicks)) return null;
   }
   if (world.id==="auriga" && (!num(s.breath) || s.breath<0 || s.breath>BREATH_SECONDS || s.checked.some((index,i)=>index!==i))) return null;
+  if (world.orderedObjectives && (s.checked.some((index,i)=>index!==i) ||
+      (s.result==="complete" && (s.checked.length!==world.objectives.length || s.zone!==world.extraction.zone)))) return null;
+  if (world.id==="renaissance" && !validRenaissanceSave(s)) return null;
   if (world.survey && !validSurveySave(world,s)) return null;
   if (s.trackerOn===undefined) s.trackerOn=false;
   if (typeof s.trackerOn!=="boolean" || (s.trackerOn && (s.seat!==-1 || world.survey || world.unarmed))) return null;
@@ -159,12 +165,15 @@ export function nearbyAction(world,s) {
   const zone=getZone(world,s.zone), pos=actor(s);
   const choices=[];
   for (const [i] of world.objectives.entries()) {
-    if ((world.survey || world.id==="auriga") && i!==s.checked.length) continue;
+    if ((world.survey || world.id==="auriga" || world.orderedObjectives) && i!==s.checked.length) continue;
     if (s.checked.includes(i) || (world.operations?.objective===i && s.operations.phase==="transferring")) continue;
     const o=objectivePoint(world,s,i);
     if (o.zone===s.zone) choices.push({type:"objective",i,...o});
   }
-  if (s.checked.length===world.objectives.length && world.extraction.zone===s.zone) choices.push({type:"extract",...world.extraction});
+  if (s.checked.length===world.objectives.length && world.extraction.zone===s.zone) {
+    const wait=world.id==="renaissance" ? liftWait(s) : 0;
+    choices.push(wait ? {...world.extraction,type:"locked",label:"Cabine en approche · "+Math.ceil(wait)+" s"} : {type:"extract",...world.extraction});
+  }
   for (const portal of zone.portals) {
     const locked=portal.requires!==undefined && !s.checked.includes(portal.requires);
     choices.push(locked ? {...portal,type:"locked",label:"Passage verrouillé · "+world.objectives[portal.requires].label} : {type:"portal",...portal});
@@ -200,6 +209,22 @@ export function interact(world,s) {
       return "Transfert lancé. Restez à portée de la console.";
     }
     s.checked.push(action.i);
+    if (world.id==="renaissance") {
+      if (action.i===0) {
+        signalField(s,"alarm",action.x,action.y);
+        return "Cryocarburant récupéré. Les cadres dégèlent. Rejoignez le sas !";
+      }
+      if (action.i===1) {
+        s.thermalSetAt=s.time;
+        signalField(s,"power",action.x,action.y);
+        return "Andy a réglé la température. Avancez sans bruit entre les facehuggers.";
+      }
+      if (action.i===2) {
+        s.liftCalledAt=s.time;
+        signalField(s,"power",action.x,action.y);
+        return "Rappel confirmé. Embarquez à l’allumage du voyant vert.";
+      }
+    }
     if (world.survey && s.checked.length===world.objectives.length) {
       s.survey.stormAt=s.time;
       signalField(s,"alarm",action.x,action.y);
@@ -331,7 +356,10 @@ export function stepWorld(world,s,input,dt) {
   if (s.result!=="playing" || !Number.isFinite(dt) || dt<=0) return;
   dt=Math.min(dt,.05);
   const zone=getZone(world,s.zone), v=activeVehicle(s), p=s.player;
+  const awaitingCabin=world.id==="renaissance" && liftWait(s)>0;
   s.time+=dt;s.tick++;s.cooldown=Math.max(0,s.cooldown-dt);s.hurt=Math.max(0,s.hurt-dt);
+  if(awaitingCabin && !liftWait(s) && s.zone===world.extraction.zone)
+    signalField(s,"door",world.extraction.x,world.extraction.y);
   const nearby=s.enemies.filter(e=>e.zone===zone.id && e.hp>0 && distance(e,actor(s))<65);
   if (v) {
     const bullet=stepVehicle(v,{forward:input.forward||0,turn:input.turn||0,fire:!!input.fire},dt,zone,(x,y,r)=>blocked(zone,x,y,r));
@@ -340,7 +368,8 @@ export function stepWorld(world,s,input,dt) {
   } else {
     if (s.trackerOn && input.fire) stowTracker(s);
     const dx=input.x||0,dy=input.y||0,len=Math.max(1,Math.hypot(dx,dy));
-    const oldX=p.x,oldY=p.y, speed=zone.airWells?(input.sprint?3.8:3.05):input.sprint?7:4.5;
+    const quiet=world.id==="renaissance" && !!input.quiet;
+    const oldX=p.x,oldY=p.y, speed=quiet?1.9:zone.airWells?(input.sprint?3.8:3.05):input.sprint?7:4.5;
     slide(zone,p,dx/len*speed*dt,dy/len*speed*dt,RADIUS);
     const travel=Math.hypot(p.x-oldX,p.y-oldY);
     p.moving=travel>0.0001;
@@ -349,7 +378,7 @@ export function stepWorld(world,s,input,dt) {
       if(air!==hasAir(zone,{x:oldX,y:oldY}))signalField(s,air?"aurigaAir":"aurigaDive",p.x,p.y);
     }
     if(p.moving){p.travelHeading=Math.atan2(p.y-oldY,p.x-oldX);p.stride=(p.stride+travel*22)%40;p.heading=p.travelHeading;}
-    if (!zone.airWells && p.moving && p.stride < travel*22) signalField(s,zone.exterior?"gravel":"step",p.x,p.y);
+    if (!quiet && !zone.airWells && p.moving && p.stride < travel*22) signalField(s,zone.exterior?"gravel":"step",p.x,p.y);
     if (Number.isFinite(input.aim)) p.heading=input.aim;
     else if(input.fire) {
       let target=null,range=42;
@@ -376,6 +405,10 @@ export function stepWorld(world,s,input,dt) {
     if(e.hp<=0)continue;
     const pos=actor(s), d=distance(e,pos);
     e.moving=false;
+    if (e.kind==="romulus_hugger") {
+      advanceRomulusHugger(zone,s,e,dt,(x,y,r)=>blocked(zone,x,y,r),(a,b)=>clearSight(zone,a,b),!!input.quiet);
+      continue;
+    }
     if (e.kind==="swimmer" && zone.airWells) {
       advanceSwimmer(zone,s,e,dt,(x,y,r)=>blocked(zone,x,y,r),(a,b)=>clearSight(zone,a,b));
       continue;

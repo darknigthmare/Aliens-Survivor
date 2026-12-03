@@ -31,6 +31,9 @@
   <nav class="mission-rail" aria-label="Choix de mission">
     <div class="rail-head"><h2>Missions</h2><div><button id="theatres-open">Cartographie <i class="open-mark" aria-hidden="true"></i></button><a href="./index.html">Tous les contrats <i class="open-mark" aria-hidden="true"></i></a></div></div>
     <div class="operation-tabs" role="tablist" aria-label="Missions en vedette">
+      <button class="op-card" id="select-renaissance" role="tab" aria-controls="operation" aria-selected="false" tabindex="-1" data-op="renaissance">
+        <img src="../assets/briefing/renaissance-approach.webp" alt=""><span><small>Expédition · Romulus</small><b>Le dépôt de Remus</b></span>
+      </button>
       <button class="op-card" id="select-queen" role="tab" aria-controls="operation" aria-selected="true" tabindex="0" data-op="queen">
         <img src="../assets/briefing/queen-gantry.webp" alt=""><span><small>Contrat de survie</small><b>La chambre de la Reine</b></span>
       </button>
@@ -60,6 +63,7 @@
 <dialog id="theatres" aria-labelledby="theatres-title" class="panel">
   <div class="panel-heading"><h2 id="theatres-title">Théâtres d’opérations</h2><button class="close" aria-label="Fermer la cartographie" data-close>×</button></div>
   <ul class="destinations">
+    <li><a id="dest-renaissance" href="./expedition.html?monde=renaissance"><span>Station Renaissance</span><small>De Remus au monte-charge de Romulus</small></a></li>
     <li><a id="dest-hadley" href="./expedition.html?monde=hadley"><span>Hadley’s Hope</span><small>LV-426</small></a></li>
     <li><a href="./expedition.html?monde=fury161"><span>Fiorina 161</span><small>Fonderie</small></a></li>
     <li><a id="dest-lv223" href="./expedition.html?monde=lv223"><span>LV-223</span><small>Installation des Ingénieurs</small></a></li>
@@ -72,6 +76,9 @@
 <dialog id="intro" aria-labelledby="shot-title">
   <div class="cinema">
     <div class="stills" aria-hidden="true">
+      <img id="still-renaissance-approach" src="../assets/briefing/renaissance-approach.webp" decoding="async" alt="">
+      <img id="still-renaissance-docking" src="../assets/briefing/renaissance-docking.webp" decoding="async" alt="">
+      <img id="still-renaissance-vault" src="../assets/briefing/renaissance-vault.webp" decoding="async" alt="">
       <img id="still-auriga-lab" src="../assets/briefing/auriga-laboratory.webp" decoding="async" alt="">
       <img id="still-betty-flight-deck" src="../assets/briefing/betty-flight-deck.webp" decoding="async" alt="">
       <img id="still-auriga-galley" src="../assets/briefing/auriga-galley.webp" decoding="async" alt="">

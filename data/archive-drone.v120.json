@@ -1,0 +1,45 @@
+{
+  "batch": "archive_drone_fall",
+  "status": "original_game_art",
+  "source": "data/outpost-contacts.v118.json",
+  "generator": "masters/v120/archive-drone/export.py",
+  "generatorSha256": "6f3a6c205c5821540c10488f56054dabea9f15282b5a31e6005c2f4ba21e7e8b",
+  "sprites": [
+    {
+      "id": "archives_drone_collapse",
+      "pose": "collapse",
+      "path": "assets/enemies/xeno_drone_generic/archives/collapse.png",
+      "sizePx": [
+        640,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.77734375
+      ],
+      "master": "masters/v120/archive-drone/fall.webp",
+      "masterSha256": "0f4655a930cda21c058b33e2f899904757e2ebb873689707aca3c1199520a83f",
+      "sha256": "0bd9c3ef73b891e44b4d17d780c4e7e1adde835ed23f6c2c57c1e3b9abdb0d15"
+    },
+    {
+      "id": "archives_drone_grounded",
+      "pose": "grounded",
+      "path": "assets/enemies/xeno_drone_generic/archives/grounded.png",
+      "sizePx": [
+        640,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.77734375
+      ],
+      "master": "masters/v120/archive-drone/fall.webp",
+      "masterSha256": "0f4655a930cda21c058b33e2f899904757e2ebb873689707aca3c1199520a83f",
+      "sha256": "08c7a11415f4e47996a68c05eb1bda91cb558c22da32e1f0032ed11e63d524c8"
+    }
+  ],
+  "files": [
+    "docs/art/ARCHIVE_DRONE_V120.md",
+    "docs/art/ARCHIVE_DRONE_V120.webp"
+  ]
+}

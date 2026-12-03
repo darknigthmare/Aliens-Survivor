@@ -1,5 +1,6 @@
 import {prop,mark,enemy,point,sector,inside,link} from "./world-site-layout.mjs";
 import {auriga} from "./world-auriga.mjs";
+import {renaissance} from "./world-renaissance.mjs";
 import {prometheus} from "./world-prometheus.mjs";
 
 // FIORINA 161 · The coast climbs from the EEV's tidal flats to the prison weathertrap.
@@ -198,4 +199,4 @@ const sevastopol = {
   extraction:point(transit,10,34,'Rejoindre le Towerlink'),
 };
 
-export const otherWorlds = [fury,planet,nostromo,sevastopol,prometheus,auriga];
+export const otherWorlds = [fury,planet,nostromo,sevastopol,prometheus,auriga,renaissance];

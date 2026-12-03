@@ -4,7 +4,13 @@ import {fillCrewSelect} from "./smartgun-crew.mjs";
 prepareOfflineNavigation();
 const $=id=>document.getElementById(id);
 function syncGalleryCrew() {
-  $("crew-label").hidden = !fillCrewSelect($("crew"),$("gear").value);
+  const crew=$("crew"), gear=$("gear").value, preferred=crew.value;
+  const hasOperators=fillCrewSelect(crew,gear,preferred);
+  if (gear==="other") {
+    crew.add(new Option("Rain Carradine","rain_carradine"));
+    if (preferred==="rain_carradine") crew.value=preferred;
+  }
+  $("crew-label").hidden = !hasOperators && gear!=="other";
 }
 syncGalleryCrew();
 $("gear").addEventListener("input",syncGalleryCrew);
@@ -19,10 +25,12 @@ let playing=!reduced, phase=0, previous=0, elapsed=0;
 function draw(){
   const moving=$("travel").value!=="idle", heading=Number($("angle").value)*Math.PI/180;
   const weaponId=$("gear").value;
-  $("action").disabled=weaponId==="other";
+  $("reload-pose-label").hidden=weaponId!=="weapon_f44aa";
+  const reloading=weaponId==="weapon_f44aa" && $("reload-pose").checked;
+  $("action").disabled=weaponId==="other" || reloading;
   const active=!$("action").disabled && $("action").checked;
   const p={marineStride:phase*5,marineHeading:heading,marineTravelHeading:moving?Number($("travel").value)*Math.PI/180:heading,
-    marineLastStep:moving?10:-1,marineLastShot:active?10:-1,cooldown:active?300:0};
+    marineLastStep:moving?10:-1,marineLastShot:active?10:-1,cooldown:active?300:0,reload:reloading?30:0};
   const run={tick:10,p,weaponId,crewId:$("crew").value};
   const pose=marineLayers(run);
   const show=document.querySelector('input[name=part]:checked').value;

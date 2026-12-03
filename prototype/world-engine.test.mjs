@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import {liftWait} from "./world-renaissance.mjs";
 import {otherWorlds} from "./world-sites.mjs";
 import {
   beginWorld, blocked, decodeWorld, encodeWorld, getZone, interact, nearbyAction,
@@ -61,6 +62,9 @@ for (const world of otherWorlds) {
       assert.ok(portal || state.zone === goal.zone, `Disconnected goal: ${goal.label}`);
       walkTo(world, state, portal ?? goal);
 
+      if (world.id === "renaissance" && goal === world.extraction) {
+        while (liftWait(state)>0) stepWorld(world,state,{},1/60);
+      }
       const expected = portal ? "portal" : goal === world.extraction ? "extract" : "objective";
       assert.equal(nearbyAction(world, state)?.type, expected, goal.label);
       interact(world, state);

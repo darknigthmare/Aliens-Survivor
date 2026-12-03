@@ -30,7 +30,10 @@ const stationBank = {cues:SEEGSON_CUES, url:() => new URL("../assets/audio/seegs
 const field = {cues:FIELD_CUES, url:() => new URL("../assets/audio/field-console.wav", import.meta.url)};
 const hive = {cues:HIVE_CUES, url:() => new URL("../assets/audio/hive-control.wav", import.meta.url)};
 const lureBank={cues:{noisemaker:[0,12000]},url:()=>new URL("../assets/audio/noisemaker.wav",import.meta.url)};
-const additionalBanks=[hive,stationBank,floodedBank,pursuitBank,lureBank];
+export const RENAISSANCE_CUES=Object.freeze({huggerTap:[0,16320],huggerClasp:[16752,8160],renaissanceAir:[25344,96000]});
+const renaissanceBank={cues:RENAISSANCE_CUES,url:()=>new URL("../assets/audio/renaissance-huggers.wav",import.meta.url)};
+const rainRifleBank={cues:{f44aa:[0,6720]},url:()=>new URL("../assets/audio/f44aa.wav",import.meta.url)};
+const additionalBanks=[rainRifleBank,hive,stationBank,floodedBank,pursuitBank,lureBank,renaissanceBank];
 const bankFor=name=>additionalBanks.find(bank=>Object.hasOwn(bank.cues,name)) || field;
 const sampleRate = 24000;
 const voices = new Set(), lastCue = new Map();
@@ -81,7 +84,7 @@ function syncBed() {
   src.start(0, src.loopStart); ambient = src; ambientName = requestedBed;
 }
 export function setFieldAmbience(name) {
-  const next = name === "duct" || name === "wind" || name === "hive" || name === "seegson" || name === "aurigaFlooded" ? name : null;
+  const next = name === "duct" || name === "wind" || name === "hive" || name === "seegson" || name === "aurigaFlooded" || name === "renaissanceAir" ? name : null;
   if (requestedBed && next !== requestedBed) cancelInterface();
   if (next && requestedBed!==next && context) loadBank(bankFor(next));
   requestedBed = next;
@@ -117,6 +120,7 @@ function unlock(name=requestedBed) {
   const ready = loadBank(bankFor(name));
   loadBank(field);
   loadBank(lureBank);
+  loadBank(rainRifleBank);
   if (requestedBed) loadBank(bankFor(requestedBed));
   return Promise.all([resume, ready]).then(syncBed);
 }

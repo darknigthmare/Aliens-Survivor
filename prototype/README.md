@@ -1,6 +1,10 @@
 # Aliens: Survivor · Guide du prototype
 
-## Jouer la v1.19
+## Jouer la v1.20
+
+À l’accueil, **Le dépôt de Remus** mène à Renaissance. Prélevez le cryocarburant, réglez la température et activez les **Pas feutrés** dans la jonction. Rappelez le monte-charge sur le pont de fret. Dans **Extraction** ou **Archives**, le F44AA permet de sélectionner Rain. **H**, **RB/R1** ou le bouton de la mallette permet de poser et de reprendre les soins. [Commandes, montée de niveau et sources](../docs/bible/152_RENAISSANCE_V120.md)
+
+## La route de la Betty en v1.19
 
 Dans **La route de la Betty**, entrez dans la soute depuis la passerelle. Rétractez les attaches au treuil et quittez l’Auriga depuis le poste de pilotage. Dans **Extraction** et **Archives**, choisissez votre arme, puis l’opérateur compatible. Le bruiteur se lance avec **V**, **LB/L1** ou le bouton **Bruiteur**. En transit, l’établi permet d’en reprendre. [Nouveaux parcours et contrôles](../docs/bible/151_EQUIPAGE_BETTY_V119.md)
 

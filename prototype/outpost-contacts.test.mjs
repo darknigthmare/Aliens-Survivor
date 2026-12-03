@@ -81,3 +81,39 @@ test("guard poses follow the kinetic discharge, walking distance and locked aim 
   for(let n=0;n<48;n++) {step(s);poses.add(securitySynthPose(guard,s.tick));}
   assert.deepEqual(poses,new Set(["security_stride","security_pass"]));
 });
+
+test("Archive Drone kills leave one timed cosmetic body, including across legacy and current saves",()=>{
+  const run=create(10,"weapon_motion_tracker","mission_salvage");
+  run.nextSpawn=10000;
+  const old=JSON.parse(serializeRun(run));delete old.run.archiveRemains;
+  assert.deepEqual(restoreRun(JSON.stringify(old)).archiveRemains,[]);
+  const drone=addEnemy(run,"drone",run.p.x+65,run.p.y);
+  assert.ok(drone);
+  drone.hp=1;
+  for(let n=0;n<2;n++)
+    run.bullets.push({x:drone.x-1,y:drone.y,vx:60,vy:0,damage:2,life:2});
+  step(run);
+  assert.equal(run.archiveRemains.length,1);assert.equal(run.enemies.length,0);
+  assert.equal(run.kills,1);assert.equal(run.drops.length,1);assert.equal(run.acid.length,1);
+  const saved=JSON.parse(serializeRun(run));
+  for (const mutate of [d=>d.archiveRemains.push(d.archiveRemains[0]),d=>d.archiveRemains[0].at=d.tick+1,
+    d=>d.archiveRemains[0].heading=9,d=>d.archiveRemains[0].id=d.nextId]) {
+    const corrupt=structuredClone(saved);mutate(corrupt.run);
+    assert.throws(()=>restoreRun(JSON.stringify(corrupt)));
+  }
+  const restored=restoreRun(JSON.stringify(saved));
+  for(let i=0;i<359;i++){
+    if (i===250) for (const state of [run,restored]) {
+      // The existing acid has dissipated. Standing on the remaining artwork
+      // must pick up XP once without pushing or hurting the Marine.
+      const body=state.archiveRemains[0];
+      Object.assign(state.p,{x:body.x,y:body.y});
+    }
+    step(run);step(restored);
+  }
+  assert.equal(run.archiveRemains.length,1);
+  step(run);step(restored);
+  assert.equal(run.archiveRemains.length,0);
+  assert.equal(serializeRun(restored),serializeRun(run));
+  assert.equal(run.kills,1);assert.equal(run.drops.length,0);assert.equal(run.p.xp,3);assert.equal(run.p.hp,100);
+});

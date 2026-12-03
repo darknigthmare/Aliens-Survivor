@@ -1,0 +1,172 @@
+{
+  "id": "xeno_facehugger_romulus_2024",
+  "film": "Alien: Romulus (2024)",
+  "scene": "Cryostorage and the intermodule corridor on Renaissance",
+  "status": "integrated_browser_checked",
+  "primaryReferences": [
+    "https://www.wetaworkshop.com/projects/alien-romulus",
+    "https://wetaworkshopdesignstudio.artstation.com/projects/rlYBwe",
+    "https://www.ilm.com/alien-romulus-sepulveda-fauser-ilm/",
+    "https://www.avpgalaxy.net/files/scripts/alien-romulus-2022-10-18.pdf#page=60"
+  ],
+  "masters": [
+    {
+      "path": "masters/v120/romulus-hugger/dorsal.webp",
+      "sha256": "286d1387781522089fed887654acf79cf90883b85a3efc503b79eebbc0ab3ca5"
+    },
+    {
+      "path": "masters/v120/romulus-hugger/coiled.webp",
+      "sha256": "b6d5dd3543b468cb6f7def89d22b62c0f28c6f7237bc9e8aba7f5e4bfda01a2e"
+    },
+    {
+      "path": "masters/v120/romulus-hugger/export.py",
+      "sha256": "9077d319d516427d10179c2c5e5ae09c0656004ac3271531673e3d782e99a73a"
+    },
+    {
+      "path": "masters/v120/romulus-hugger/foley.py",
+      "sha256": "27ada151f8073788b66fadb1cba513527afd677a2d7466079a5f10f3c5608647"
+    }
+  ],
+  "spriteCanvas": [
+    480,
+    324
+  ],
+  "thoraxPivot": [
+    300,
+    162
+  ],
+  "projection": "Dorsal views rotated in the game plane",
+  "audio": {
+    "path": "assets/audio/renaissance-huggers.wav",
+    "sha256": "8448510677020d70c01afd36d8ac2f826657ca833a27c46e35d3158d0aaf7c12",
+    "rate": 24000,
+    "channels": 1,
+    "cues": {
+      "huggerTap": [
+        0,
+        16320
+      ],
+      "huggerClasp": [
+        16752,
+        8160
+      ],
+      "renaissanceAir": [
+        25344,
+        96000
+      ]
+    },
+    "generator": "masters/v120/romulus-hugger/foley.py",
+    "generatorSha256": "27ada151f8073788b66fadb1cba513527afd677a2d7466079a5f10f3c5608647"
+  },
+  "remaining": [
+    "Ventral and oblique angles",
+    "Barb placement and colour under set lighting",
+    "Validation against measured physical puppet"
+  ],
+  "generator": "masters/v120/romulus-hugger/export.py",
+  "generatorSha256": "9077d319d516427d10179c2c5e5ae09c0656004ac3271531673e3d782e99a73a",
+  "files": [
+    "assets/audio/renaissance-huggers.wav",
+    "masters/v120/romulus-hugger/foley.py",
+    "docs/art/ROMULUS_HUGGERS_V120.md",
+    "docs/art/ROMULUS_HUGGERS_V120.webp"
+  ],
+  "sprites": [
+    {
+      "path": "assets/enemies/xeno_facehugger/romulus_2024/feel.png",
+      "sha256": "b65ba01e795233c4b2d146cd5df2e3d9531f4c776eb72d2f1bf0e96f19466eb3",
+      "id": "romulus_hugger_feel",
+      "pose": "feel",
+      "sizePx": [
+        480,
+        324
+      ],
+      "pivotXY": [
+        0.625,
+        0.5
+      ],
+      "master": "masters/v120/romulus-hugger/dorsal.webp",
+      "masterSha256": "286d1387781522089fed887654acf79cf90883b85a3efc503b79eebbc0ab3ca5"
+    },
+    {
+      "path": "assets/enemies/xeno_facehugger/romulus_2024/pass.png",
+      "sha256": "34b449f68ddb87c08a3589b51939e2e536f10c0d9f64a8a766bd22f2c4f5d4e9",
+      "id": "romulus_hugger_pass",
+      "pose": "pass",
+      "sizePx": [
+        480,
+        324
+      ],
+      "pivotXY": [
+        0.625,
+        0.5
+      ],
+      "master": "masters/v120/romulus-hugger/dorsal.webp",
+      "masterSha256": "286d1387781522089fed887654acf79cf90883b85a3efc503b79eebbc0ab3ca5"
+    },
+    {
+      "path": "assets/enemies/xeno_facehugger/romulus_2024/step.png",
+      "sha256": "d2330d7b0ca3b21c3b301afd593d512c3ec8e1b4bb6e4a65f6dde26b3a45b8ff",
+      "id": "romulus_hugger_step",
+      "pose": "step",
+      "sizePx": [
+        480,
+        324
+      ],
+      "pivotXY": [
+        0.625,
+        0.5
+      ],
+      "master": "masters/v120/romulus-hugger/dorsal.webp",
+      "masterSha256": "286d1387781522089fed887654acf79cf90883b85a3efc503b79eebbc0ab3ca5"
+    },
+    {
+      "path": "assets/enemies/xeno_facehugger/romulus_2024/brace.png",
+      "sha256": "193d33bf999e64233df7aefbf789fb03722ac98286de79403bcc893886cadf23",
+      "id": "romulus_hugger_brace",
+      "pose": "brace",
+      "sizePx": [
+        480,
+        324
+      ],
+      "pivotXY": [
+        0.625,
+        0.5
+      ],
+      "master": "masters/v120/romulus-hugger/coiled.webp",
+      "masterSha256": "b6d5dd3543b468cb6f7def89d22b62c0f28c6f7237bc9e8aba7f5e4bfda01a2e"
+    },
+    {
+      "path": "assets/enemies/xeno_facehugger/romulus_2024/leap.png",
+      "sha256": "9a3b4a9206a512733599f5749ac514e77582e4aea43484ea282e5fdd5c53a0ae",
+      "id": "romulus_hugger_leap",
+      "pose": "leap",
+      "sizePx": [
+        480,
+        324
+      ],
+      "pivotXY": [
+        0.625,
+        0.5
+      ],
+      "master": "masters/v120/romulus-hugger/dorsal.webp",
+      "masterSha256": "286d1387781522089fed887654acf79cf90883b85a3efc503b79eebbc0ab3ca5"
+    },
+    {
+      "path": "assets/enemies/xeno_facehugger/romulus_2024/clasp.png",
+      "sha256": "1ebdf13408716f08bba9e8f438334a6a05b33ac672b3918944ad5984d5dc65c2",
+      "id": "romulus_hugger_clasp",
+      "pose": "clasp",
+      "sizePx": [
+        480,
+        324
+      ],
+      "pivotXY": [
+        0.625,
+        0.5
+      ],
+      "master": "masters/v120/romulus-hugger/coiled.webp",
+      "masterSha256": "b6d5dd3543b468cb6f7def89d22b62c0f28c6f7237bc9e8aba7f5e4bfda01a2e"
+    }
+  ]
+}

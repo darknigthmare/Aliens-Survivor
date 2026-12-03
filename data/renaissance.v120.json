@@ -1,0 +1,131 @@
+{
+  "batch": "renaissance-station",
+  "catalogId": "romulus_station",
+  "generator": "masters/renaissance/export.py",
+  "generatorSha256": "eeb886c5aa272afa97376ad95186dd1388f3cce99f8efe7031a7ee7e3198944a",
+  "reference": "docs/art/RENAISSANCE_V120.md",
+  "files": [
+    "docs/art/RENAISSANCE_V120.md",
+    "docs/art/RENAISSANCE_V120.webp",
+    "prototype/world-renaissance.mjs",
+    "prototype/world-renaissance.test.mjs"
+  ],
+  "illustrations": [
+    {
+      "id": "cryo",
+      "path": "assets/worlds/renaissance/cryo.webp",
+      "sizePx": [
+        1024,
+        512
+      ],
+      "sha256": "bb026e339ee140f6978be8b6ffaa9365accb516400163fb0e2eccaac5b4f12d2",
+      "master": "masters/renaissance/rooms.webp",
+      "masterSha256": "01a9968685a6ff72d960588d7cb193a53a2ed4a3c155075070943be3f1aea807",
+      "cropPx": [
+        0,
+        0,
+        1024,
+        512
+      ]
+    },
+    {
+      "id": "passage",
+      "path": "assets/worlds/renaissance/passage.webp",
+      "sizePx": [
+        1024,
+        512
+      ],
+      "sha256": "38d4fab7f6946ed5e4e90377c19b37a2197f583862e4e6afb3fcefbd3687126f",
+      "master": "masters/renaissance/rooms.webp",
+      "masterSha256": "01a9968685a6ff72d960588d7cb193a53a2ed4a3c155075070943be3f1aea807",
+      "cropPx": [
+        0,
+        512,
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "lift",
+      "path": "assets/worlds/renaissance/lift.webp",
+      "sizePx": [
+        1024,
+        512
+      ],
+      "sha256": "90950096d0d050ad8816d06493f5ce13b3bc4f222bf2dd25195e5061cb032552",
+      "master": "masters/renaissance/rooms.webp",
+      "masterSha256": "01a9968685a6ff72d960588d7cb193a53a2ed4a3c155075070943be3f1aea807",
+      "cropPx": [
+        0,
+        1024,
+        1024,
+        1536
+      ]
+    }
+  ],
+  "sprites": [
+    {
+      "id": "cryofuel",
+      "path": "assets/worlds/renaissance/cryofuel.png",
+      "sizePx": [
+        89,
+        192
+      ],
+      "sha256": "d9214e33e2971ebb7bfcb1963a82b82c86ed3648b67d3515a3f093d863cfe171",
+      "master": "masters/renaissance/fixtures.webp",
+      "masterSha256": "5668f8da54480a18b35919405cc00fa0cd67d35739a2c771838b4723926ebf82",
+      "cropPx": [
+        41,
+        112,
+        422,
+        936
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "thermostat",
+      "path": "assets/worlds/renaissance/thermostat.png",
+      "sizePx": [
+        115,
+        192
+      ],
+      "sha256": "0c2a73c69a265ef7fdc5548f4eb790356e277a81d620a141176df49e4170adf5",
+      "master": "masters/renaissance/fixtures.webp",
+      "masterSha256": "5668f8da54480a18b35919405cc00fa0cd67d35739a2c771838b4723926ebf82",
+      "cropPx": [
+        505,
+        105,
+        1003,
+        935
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "callbox",
+      "path": "assets/worlds/renaissance/callbox.png",
+      "sizePx": [
+        93,
+        192
+      ],
+      "sha256": "f12724810a37274e20fe4f08ac932beb1a8be47b8f99c67bf7f305c9a8776c63",
+      "master": "masters/renaissance/fixtures.webp",
+      "masterSha256": "5668f8da54480a18b35919405cc00fa0cd67d35739a2c771838b4723926ebf82",
+      "cropPx": [
+        1085,
+        105,
+        1487,
+        936
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    }
+  ]
+}

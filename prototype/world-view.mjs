@@ -1,3 +1,4 @@
+import {andyStation,liftWait} from "./world-renaissance.mjs";
 import {BREATH_SECONDS,hasAir} from "./world-auriga.mjs";
 import {stormConditions} from "./world-prometheus.mjs";
 import {prepareOfflineNavigation} from "./offline-navigation.mjs";
@@ -13,7 +14,7 @@ import {loadWorldArt,drawScene,drawChart,mapProjection} from "./world-render.mjs
 
 prepareOfflineNavigation(()=>{
   const results = {};
-  for (const site of worlds.filter(site => site.id === "hadley" || site.id === "lv223" || site.id === "auriga")) {
+  for (const site of worlds.filter(site => site.id === "hadley" || site.id === "lv223" || site.id === "auriga" || site.id === "renaissance")) {
     const run = world === site && !saveProblem ? s : decodeWorld(localStorage.getItem(key(site.id)), site);
     results[site.id] = run && (run.tick > 0 || run.result !== "playing") ? run.result : "new";
   }
@@ -58,7 +59,11 @@ function load(worldNext,reset=false,reload=false){
   document.querySelector('[data-hold="fire"]').hidden=!!world.unarmed;
   document.querySelector('[data-hold="fire"]').textContent=world.survey?"Sonde PUP":"Tirer";
   for(const button of document.querySelectorAll('[data-act="board"],[data-act="fly"]'))button.hidden=!!world.survey || !!world.unarmed;
-  $("field-commands").textContent=world.unarmed?"Déplacez-vous avec ZQSD, WASD ou les flèches. Maj accélère la nage. E active les commandes et franchit les passages. Dans les cuisines, rejoignez les puits d’air avant de manquer de souffle. Quand le xénomorphe replie sa queue, nagez de côté ou passez derrière un îlot. M ouvre le plan.":world.survey
+  $("quiet").hidden=world.id!=="renaissance";
+  if(world.id==="renaissance" && !$("andy-portrait").getAttribute("src"))
+    $("andy-portrait").src=new URL("../assets/characters/andy_renaissance/portrait.webp",import.meta.url);
+  $("quiet").setAttribute("aria-pressed","false");
+  $("field-commands").textContent=world.id==="renaissance"?"Flèches, ZQSD ou WASD pour avancer, Maj pour courir. E actionne les commandes et franchit les sas. Après le réglage thermique, maintenez C ou activez Pas feutrés pour avancer en silence. Évitez de toucher les facehuggers.":world.unarmed?"Déplacez-vous avec ZQSD, WASD ou les flèches. Maj accélère la nage. E active les commandes et franchit les passages. Dans les cuisines, rejoignez les puits d’air avant de manquer de souffle. Quand le xénomorphe replie sa queue, nagez de côté ou passez derrière un îlot. M ouvre le plan.":world.survey
     ?"Déplacez-vous avec les flèches, ZQSD ou WASD. Maj pour courir. Clic ou Espace pour sonder. E pour enregistrer un relevé ou franchir un sas. M ouvre la carte, Échap met en pause."
     :standardCommands;
   clearInputs();$("run").setAttribute("aria-pressed","false");$("world-select").value=world.id;$("world-name").textContent=world.name;$("description").textContent=world.description;
@@ -97,7 +102,7 @@ function direction(){
 const meters=n=>n>=1000?(n/1000).toLocaleString("fr-FR",{maximumFractionDigits:2})+" km":Math.round(n)+" m";
 function hud(){
   const z=getZone(world,s.zone),v=activeVehicle(s),pos=actor(s),goal=target(),via=direction();
-  $("sector").textContent=z.name;$("mode").textContent=v?VEHICLE_TYPES[v.kind].label+(v.kind==="dropship"?(v.airborne?" · En vol":" · Au sol"):""):world.survey?"Équipe scientifique · 2093":world.unarmed?(z.airWells?"Technicien · Nage":"Technicien · À pied"):"Marine · À pied";
+  $("sector").textContent=z.name;$("mode").textContent=v?VEHICLE_TYPES[v.kind].label+(v.kind==="dropship"?(v.airborne?" · En vol":" · Au sol"):""):world.id==="renaissance"?"Rain · Récupération":world.survey?"Équipe scientifique · 2093":world.unarmed?(z.airWells?"Technicien · Nage":"Technicien · À pied"):"Marine · À pied";
   $("tracker").hidden=!!world.survey || !!world.unarmed;
   $("tracker").disabled=!!world.survey||!!v||s.result!=="playing"||paused;
   $("tracker").setAttribute("aria-pressed",String(s.trackerOn));
@@ -118,10 +123,28 @@ function hud(){
     $("breath-value").max=BREATH_SECONDS;
     $("breath-label").textContent=(hasAir(z,s.player)?"Poche d’air · ":"Apnée · ")+left+" s";
   }
-  const winding=z.airWells && s.result==="playing" && s.enemies.some(e=>e.zone===z.id && e.hp>0 && e.swim?.phase==="coil");
   const warning=$("swimmer-warning");
-  if (winding && warning.hidden) {warning.hidden=false;warning.textContent="Remous devant la gueule. Nagez de côté !";}
-  if (!winding && !warning.hidden) {warning.textContent="";warning.hidden=true;}
+  let danger="";
+  if(s.result==="playing" && z.airWells && s.enemies.some(e=>e.zone===z.id && e.hp>0 && e.swim?.phase==="coil"))
+    danger="Remous devant la gueule. Nagez de côté !";
+  if(s.result==="playing" && world.id==="renaissance" && s.enemies.some(e=>e.zone===z.id && e.hunt?.phase==="brace"))
+    danger="Un facehugger se ramasse. Décalez-vous !";
+  if(warning.textContent!==danger)warning.textContent=danger;
+  warning.hidden=!danger;
+  const crossing=z.id==="renaissance-passage" && s.result==="playing";
+  const liftStatus=z.id==="renaissance-lift" && s.checked.includes(2) && s.result==="playing";
+  const nextToAndy=crossing && Math.hypot(pos.x-andyStation.x,pos.y-andyStation.y)<4.4;
+  $("andy-radio").hidden=!nextToAndy;
+  if(nextToAndy) $("andy-line").textContent=s.checked.includes(1)?"Température alignée. Avance à pas feutrés, sans les toucher.":"Avec le régulateur, je peux masquer ta chaleur. Approche.";
+  $("thermal").hidden=nextToAndy || (!crossing && !liftStatus);
+  if(crossing) {
+    const hot=!s.checked.includes(1), quiet=keys.has("quiet") || $("quiet").getAttribute("aria-pressed")==="true";
+    $("thermal").textContent=hot?"Écart thermique · Rejoignez Andy au régulateur.":quiet?"Température alignée · Pas feutrés. Gardez vos distances.":"Température alignée · Maintenez C pour marcher en silence.";
+  }
+  if(liftStatus) {
+    const wait=liftWait(s);
+    $("thermal").textContent=wait?"Monte-charge en approche · "+Math.ceil(wait)+" s":"Voyant vert · La cabine est au palier.";
+  }
   $("survey-weather").hidden=!world.survey;
   if(world.survey){
     const states={calm:s.survey.stormAt===null?"Sonde PUP disponible · Espace":"Repli en cours · Sas du Prometheus",
@@ -144,6 +167,8 @@ function hud(){
   $("prompt").textContent=s.result==="complete"?"Extraction réussie":s.result==="lost"?"Signal perdu":paused?"En pause":v?(v.kind==="dropship"?(v.airborne?"F · Atterrir":"F · Décoller"):"V · Descendre")+"   ·   Espace · Tir":action?"E · "+action.label:near?"V · Monter dans "+VEHICLE_TYPES[near.v.kind].label:"M · Carte du secteur";
   $("outcome").textContent=saveProblem==="changed"?"Un autre onglet a modifié cette expédition. Rechargez la sauvegarde pour continuer.":
     saveProblem==="invalid"?"Impossible de lire cette sauvegarde. Recommencer permet de la remplacer après confirmation.":
+    s.result==="complete"&&world.id==="renaissance"?"Portes fermées. Le cryocarburant est à bord de la cabine.":
+    s.result==="lost"&&world.id==="renaissance"&&s.enemies.some(e=>e.hunt?.phase==="attached")?"Un facehugger a saisi Rain. Recommencez l’expédition.":
     oldBoarding?"Embarquement réussi sur la Betty.":
     s.result==="complete"&&s.zone==="betty-cockpit"?"Attaches rétractées. La Betty s’est séparée de l’Auriga.":
     s.result==="complete"?"Expédition terminée.":s.result==="lost"?"Équipe hors de combat. Recommencez l’expédition.":"";
@@ -205,13 +230,14 @@ $("save").onclick=()=>{if(saveProblem==="changed")load(world,false,true);else pe
 $("restart").onclick=()=>{clearInputs();$("confirm").showModal();};$("cancel").onclick=()=>$("confirm").close();
 $("reset").onclick=()=>{$("confirm").close();load(world,true);};
 for(const d of document.querySelectorAll("dialog"))d.addEventListener("close",()=>{clearInputs();acc=0;screen.focus({preventScroll:true});});
+$("quiet").onclick=()=>{const b=$("quiet");b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));hud();};
 $("run").onclick=()=>{const b=$("run");b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));};
 document.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>action(b.dataset.act));
 for(const b of document.querySelectorAll("[data-hold]")){
  b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);touches.set(e.pointerId,b.dataset.hold);};
  for(const event of ["pointerup","pointercancel","lostpointercapture"])b.addEventListener(event,e=>touches.delete(e.pointerId));
 }
-const binding={ArrowUp:"up",w:"up",z:"up",ArrowDown:"down",s:"down",ArrowLeft:"left",a:"left",q:"left",ArrowRight:"right",d:"right"," ":"fire",Shift:"sprint"};
+const binding={ArrowUp:"up",w:"up",z:"up",ArrowDown:"down",s:"down",ArrowLeft:"left",a:"left",q:"left",ArrowRight:"right",d:"right"," ":"fire",Shift:"sprint",c:"quiet"};
 const normalize=k=>k.length===1?k.toLowerCase():k;
 addEventListener("keydown",e=>{
  const k=normalize(e.key);
@@ -236,7 +262,7 @@ document.addEventListener("visibilitychange",()=>{clearInputs();if(document.hidd
 function command(){
  const all=new Set([...keys,...touches.values()]), val=k=>Number(all.has(k));
  const x=val("right")-val("left"),y=val("down")-val("up"),p=actor(s);
- return {x,y,turn:x,forward:-y,sprint:all.has("sprint")||$("run").getAttribute("aria-pressed")==="true",fire:mouseFire||all.has("fire"),
+ return {x,y,turn:x,forward:-y,quiet:world.id==="renaissance" && (all.has("quiet") || $("quiet").getAttribute("aria-pressed")==="true"),sprint:all.has("sprint")||$("run").getAttribute("aria-pressed")==="true",fire:mouseFire||all.has("fire"),
    aim:pointer&&camera?Math.atan2(pointer.y/camera.scale+camera.y-p.y,pointer.x/camera.scale+camera.x-p.x):undefined};
 }
 function frame(now){
@@ -248,7 +274,7 @@ function frame(now){
      destinations();note("Plan d’Opérations transmis. Coordonnées enregistrées.");persist();
    }
  }else acc=0;
- fieldBed(!paused&&!document.hidden&&!$("atlas").open&&!$("confirm").open&&s.result==="playing",getZone(world,s.zone).exterior,getZone(world,s.zone).airWells?"aurigaFlooded":undefined);
+ fieldBed(!paused&&!document.hidden&&!$("atlas").open&&!$("confirm").open&&s.result==="playing",getZone(world,s.zone).exterior,world.id==="renaissance"?"renaissanceAir":getZone(world,s.zone).airWells?"aurigaFlooded":undefined);
  const [context,w,h]=size(screen);camera=drawScene(context,w,h,world,s,art,direction());
  if(now-lastHud>150){hud();chartOn($("radar"),getZone(world,s.zone));lastHud=now;}
  if(now-lastSave>6000&&!document.hidden){persist();lastSave=now;}

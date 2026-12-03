@@ -1,0 +1,72 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {create,addEnemy,step,evolve,equipWeapon,raisePassive,f44Contact,f44Range} from "./core.mjs";
+import {observeField, consumeField} from "./field-cues.mjs";
+import {marineLayers} from "./marine.mjs";
+import {restoreRun,serializeRun} from "./save.mjs";
+import {requisition} from "./requisitions.mjs";
+
+test("Rain conserve le contact visible même si un autre apparaît plus près",()=>{
+  const run=create(120,"weapon_f44aa");
+  assert.equal(run.crewId,"rain_carradine");
+  assert.throws(()=>create(120,"weapon_m41a","mission_extract","rain_carradine"),/incompatible/);
+  run.nextSpawn=99999;
+  observeField(run);
+  const first=addEnemy(run,"warrior",run.p.x+134,run.p.y);
+  step(run);
+  assert.equal(f44Contact(run).id,first.id);
+  assert(consumeField(run).some(cue=>cue.id==="f44aa"));
+  assert.equal(marineLayers(run).torso,"f44aa_fire");
+  addEnemy(run,"warrior",run.p.x+14,run.p.y+56);
+  const before=run.p.ammo;
+  for(let i=0;i<12;i++) step(run);
+  assert.equal(run.p.ammo,before-1);
+  assert.equal(run.p.lockId,first.id);
+  const loaded=restoreRun(serializeRun(run));
+  assert.equal(f44Contact(loaded).id,first.id);
+  const saved=JSON.parse(serializeRun(run));
+  saved.run.p.lockId=saved.run.nextId;
+  assert.throws(()=>restoreRun(JSON.stringify(saved)),/F44AA/);
+  const other=run.enemies[1];
+  first.dead=true;
+  run.p.cooldown=0;
+  step(run);
+  assert.equal(f44Contact(run).id,other.id);
+  step(run,{reload:true});
+  assert.equal(f44Contact(run),null);
+  for (let i=0;i<4;i++) step(run);
+  assert.equal(marineLayers(run).torso,"f44aa_reload");
+});
+
+test("l’optique étend la portée réelle et l’évolution accélère le suivi continu",()=>{
+  const run=create(120,"weapon_f44aa");
+  run.nextSpawn=999999;
+  const e=addEnemy(run,"egg",run.p.x+368,run.p.y);
+  step(run);
+  assert.equal(f44Contact(run),null);
+  assert.match(requisition(run,"specialization").detail,/360 → 376/);
+  for (let i=0;i<3;i++) assert(raisePassive(run,"passive_acquisition"));
+  assert.equal(f44Range(3),408);
+  run.p.rank=8;
+  run.chests.push({x:run.p.x,y:run.p.y});
+  assert(evolve(run));
+  step(run);
+  assert.equal(f44Contact(run).id,e.id);
+  assert.equal(run.p.cooldown,12);
+  for (let i=0;i<12;i++) step(run);
+  assert.equal(run.p.cooldown,7);
+  Object.assign(e,{x:run.p.x+850});
+  assert.equal(f44Contact(run),null);
+  step(run);
+  assert.equal(run.p.lockId,0);
+});
+
+test("le F44AA auxiliaire possède un suivi indépendant et se sauvegarde",()=>{
+  const run=create();
+  assert(equipWeapon(run,"weapon_f44aa"));
+  const e=addEnemy(run,"warrior",run.p.x+90,run.p.y);
+  step(run);
+  assert.equal(run.supportWeapons[0].lockId,e.id);
+  assert.equal(run.p.lockId,undefined);
+  assert.equal(restoreRun(serializeRun(run)).supportWeapons[0].lockId,e.id);
+});

@@ -557,3 +557,12 @@ jobs:
           name: Aliens-Survivor-assets-v119
           path: /tmp/Aliens-Survivor-assets-v119/
           if-no-files-found: error
+
+      - name: Stage v1.20 Renaissance and field equipment
+        run: python3 scripts/package_sprite_batch.py /tmp/Aliens-Survivor-assets-v120 --version v120
+      - name: Downloadable v1.20 art, sound and masters
+        uses: actions/upload-artifact@v4
+        with:
+          name: Aliens-Survivor-assets-v120
+          path: /tmp/Aliens-Survivor-assets-v120/
+          if-no-files-found: error
