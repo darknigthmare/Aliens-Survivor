@@ -13,7 +13,7 @@ import {loadWorldArt,drawScene,drawChart,mapProjection} from "./world-render.mjs
 
 prepareOfflineNavigation(()=>{
   const results = {};
-  for (const site of worlds.filter(site => site.id === "hadley" || site.id === "lv223")) {
+  for (const site of worlds.filter(site => site.id === "hadley" || site.id === "lv223" || site.id === "auriga")) {
     const run = world === site && !saveProblem ? s : decodeWorld(localStorage.getItem(key(site.id)), site);
     results[site.id] = run && (run.tick > 0 || run.result !== "playing") ? run.result : "new";
   }
@@ -240,7 +240,7 @@ function frame(now){
      destinations();note("Plan d’Opérations transmis. Coordonnées enregistrées.");persist();
    }
  }else acc=0;
- fieldBed(!paused&&!document.hidden&&!$("atlas").open&&!$("confirm").open&&s.result==="playing",getZone(world,s.zone).exterior);
+ fieldBed(!paused&&!document.hidden&&!$("atlas").open&&!$("confirm").open&&s.result==="playing",getZone(world,s.zone).exterior,getZone(world,s.zone).airWells?"aurigaFlooded":undefined);
  const [context,w,h]=size(screen);camera=drawScene(context,w,h,world,s,art,direction());
  if(now-lastHud>150){hud();chartOn($("radar"),getZone(world,s.zone));lastHud=now;}
  if(now-lastSave>6000&&!document.hidden){persist();lastSave=now;}

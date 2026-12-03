@@ -69,6 +69,19 @@ for group, entries in groups.items():
         save(name,frame,sheet)
 reg={"batch":"auriga-transit","status":"integrated_reconstruction","reference":"docs/art/AURIGA_V118.md",
      "generator":"masters/auriga/export.py","generatorSha256":digest(Path(__file__)),
-     "files":["docs/art/AURIGA_V118.md","prototype/world-auriga.mjs","prototype/world-auriga.test.mjs"],
+     "files":["docs/art/AURIGA_V118.md","docs/art/AURIGA_V118.webp","prototype/world-auriga.mjs","prototype/world-auriga.test.mjs"],
      "sprites":sprites}
+reg["illustrations"]=[]
+for stem in ("auriga-laboratory","auriga-galley"):
+    master="masters/mission-films/"+stem+".webp"
+    frame="assets/briefing/"+stem+".webp"
+    reg["files"].extend([master,frame])
+    with Image.open(ROOT/frame) as image:
+        reg["illustrations"].append({"id":stem,"path":frame,"sizePx":list(image.size),"master":master,
+                                    "sha256":digest(ROOT/frame),"masterSha256":digest(ROOT/master)})
+reg["files"].extend(["masters/mission-films/export.py","masters/auriga/audio.py","assets/audio/auriga-water.wav"])
+reg["audio"]={"path":"assets/audio/auriga-water.wav","sha256":digest(ROOT/"assets/audio/auriga-water.wav"),
+              "generator":"masters/auriga/audio.py","generatorSha256":digest(SOURCE/"audio.py"),
+              "format":"PCM mono s16le, 24000 Hz","offsetUnit":"source samples","ambience":"aurigaFlooded",
+              "cues":{"aurigaDive":[0,22080],"aurigaAir":[22512,20160],"aurigaFlooded":[43104,96000]}}
 (ROOT/"data/auriga-transit.v118.json").write_text(json.dumps(reg,indent=2,ensure_ascii=False)+"\n")

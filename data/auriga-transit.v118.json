@@ -3,11 +3,19 @@
   "status": "integrated_reconstruction",
   "reference": "docs/art/AURIGA_V118.md",
   "generator": "masters/auriga/export.py",
-  "generatorSha256": "054b777ae465c7465893fca49f4a60f739f83a59223feb346cbb77ae77c6ba30",
+  "generatorSha256": "01bd0948e52fe2b3acd5f9cd047d40a4d55231daa4ef6d42124e87be70bf42f9",
   "files": [
     "docs/art/AURIGA_V118.md",
+    "docs/art/AURIGA_V118.webp",
     "prototype/world-auriga.mjs",
-    "prototype/world-auriga.test.mjs"
+    "prototype/world-auriga.test.mjs",
+    "masters/mission-films/auriga-laboratory.webp",
+    "assets/briefing/auriga-laboratory.webp",
+    "masters/mission-films/auriga-galley.webp",
+    "assets/briefing/auriga-galley.webp",
+    "masters/mission-films/export.py",
+    "masters/auriga/audio.py",
+    "assets/audio/auriga-water.wav"
   ],
   "sprites": [
     {
@@ -250,5 +258,52 @@
       "master": "masters/auriga/swimmer.webp",
       "masterSha256": "9c247b52f968ef44838cf4d75d3e58eef4f6c29cad18dfa0928e42a2337b9a1f"
     }
-  ]
+  ],
+  "illustrations": [
+    {
+      "id": "auriga-laboratory",
+      "path": "assets/briefing/auriga-laboratory.webp",
+      "sizePx": [
+        1672,
+        941
+      ],
+      "master": "masters/mission-films/auriga-laboratory.webp",
+      "sha256": "345b3c9f262803ecb4b8eb966399abc8562d7e0d18de05aa70adddfae73d1b0a",
+      "masterSha256": "b5a40c25f6d8d46f973d80fcdded80be00148d4345cf3df884b78ed13285f36b"
+    },
+    {
+      "id": "auriga-galley",
+      "path": "assets/briefing/auriga-galley.webp",
+      "sizePx": [
+        1672,
+        941
+      ],
+      "master": "masters/mission-films/auriga-galley.webp",
+      "sha256": "6619bfa3a6b8be3cc21bd03d5f1d5b5627369db58abe07d96a5853b6c702836d",
+      "masterSha256": "7ef6e8ae0aef5c8ec5f20b5a2315389058dbbdead167ac86698292b227308f60"
+    }
+  ],
+  "audio": {
+    "path": "assets/audio/auriga-water.wav",
+    "sha256": "c645630693ecd6e2c5840c0f6d10839dc7734a8bd176d595e00c2cc682f18b51",
+    "generator": "masters/auriga/audio.py",
+    "generatorSha256": "00d536ed1beefe25f1cd94f3f587d561b9308aaab855c7b05081adcf2b1c7a70",
+    "format": "PCM mono s16le, 24000 Hz",
+    "offsetUnit": "source samples",
+    "ambience": "aurigaFlooded",
+    "cues": {
+      "aurigaDive": [
+        0,
+        22080
+      ],
+      "aurigaAir": [
+        22512,
+        20160
+      ],
+      "aurigaFlooded": [
+        43104,
+        96000
+      ]
+    }
+  }
 }

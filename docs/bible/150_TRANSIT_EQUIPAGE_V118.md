@@ -34,6 +34,17 @@ Dans **Archives**, le Drone à dôme lisse partage la télégraphie de griffe du
 
 La mine de proximité présente deux états, avant et après son armement. Les trois bouches de tunnel, les trois supports d’échafaudage, les deux tronçons de rail et la trappe de coque suivent les positions utilisées par les créatures pour leur embuscade. L’élite intermédiaire et celle de fin de partie partagent un modèle original à crâne nervuré, avec appuis alternés et cercle distinctif au sol. Le rythme des vagues et les rayons de collision déterminent toujours le combat. [Structures et élite de l’avant-poste](../../data/outpost-structure-elite.v118.json)
 
+Les vingt silhouettes de KESTREL-9 appartiennent à l’avant-poste original de Survivor. Leurs points de comparaison sont les fiches anatomiques de la bible du projet. L’animation complète des états de combat et les rotations indépendantes des parties du corps restent des objectifs de production. [Morphologies, poses et limites des vingt rôles](../art/KESTREL_V118.md)
+
 ## La route de la Betty
 
-Dans **Cartographie**, choisir **USM Auriga**. Un technicien traverse le laboratoire de clonage, la détention, les cuisines inondées et le quai de la Betty. Le passage des cuisines impose de gérer l’air et le xénomorphe nageur. Le décor immergé reprend un lieu filmé d’*Alien Resurrection*. La disposition des pièces, le technicien, les trois poches d’air, les commandes de quarantaine et la durée d’apnée appartiennent à cette expédition. [Parcours et sources de l’Auriga](../art/AURIGA_V118.md) · [Les décors immergés décrits par l’équipe du film](https://theasc.com/article/alien-resurrection/)
+À l’accueil, **La route de la Betty** présente le laboratoire et les cuisines de l’USM Auriga en deux plans. La cartographie donne aussi un accès direct au vaisseau. Un technicien traverse le laboratoire de clonage, la détention, les cuisines inondées et le quai de la Betty. Le passage des cuisines impose de gérer l’air et le xénomorphe nageur. Le décor immergé reprend un lieu filmé d’*Alien Resurrection*. La disposition des pièces, le technicien, les trois poches d’air, les commandes de quarantaine et la durée d’apnée appartiennent à cette expédition. [Parcours et sources de l’Auriga](../art/AURIGA_V118.md) · [Les décors immergés décrits par l’équipe du film](https://theasc.com/article/alien-resurrection/)
+
+## Couverture de cette version
+
+| Domaine | Couverture dans le prototype | Travail restant |
+| --- | --- | --- |
+| Équipage d’*Aliens* | Vasquez et Drake sont sélectionnables avec le M56 dans Extraction et Archives. | Les neuf autres héros cinéma du registre initial n’ont pas encore de sélection nominative dans ces deux contrats, notamment Ripley, Hicks, Hudson et Bishop. |
+| Équipement colonial | Les douze équipements ont une carte de niveau. Cinq disposent d’un buste équipé, M41A, M56, M240, pistolet et M314. | Les sept autres équipements utilisent la pose mains libres du Marine. Le carénage de Drake et les mouvements filmés du harnais demandent une nouvelle passe. |
+| KESTREL-9 | Vingt rôles jouables possèdent chacun une silhouette, des vues de déplacement et une préparation d’action, avec les déclencheurs de la simulation. | Les rotations peintes manquantes, les états blessés, les morts, les parties détachables et les cycles complets du registre restent ouverts. |
+| Expéditions et lieux de film | Les quatre secteurs jouables de l’Auriga mènent à la passerelle de la Betty. | L’intérieur de la Betty, la station Renaissance et la vérification métrique des décors de film restent au programme. |

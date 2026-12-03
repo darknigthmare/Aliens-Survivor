@@ -22,10 +22,13 @@ export const SEEGSON_CUES=Object.freeze({
   empPlace:[113616,8640],empArm:[122688,10800],empPulse:[133920,22560],seegsonRestore:[156912,22320],
   rankUp:[179664,19200],rankChoose:[199296,10080],seegson:[209808,96000]
 });
+export const AURIGA_CUES=Object.freeze({aurigaDive:[0,22080],aurigaAir:[22512,20160],aurigaFlooded:[43104,96000]});
+const floodedBank = {cues:AURIGA_CUES, url:() => new URL("../assets/audio/auriga-water.wav",import.meta.url)};
 const stationBank = {cues:SEEGSON_CUES, url:() => new URL("../assets/audio/seegson-maintenance.wav",import.meta.url)};
 const field = {cues:FIELD_CUES, url:() => new URL("../assets/audio/field-console.wav", import.meta.url)};
 const hive = {cues:HIVE_CUES, url:() => new URL("../assets/audio/hive-control.wav", import.meta.url)};
-const bankFor = name => Object.hasOwn(SEEGSON_CUES,name) ? stationBank : Object.hasOwn(HIVE_CUES,name) ? hive : field;
+const additionalBanks=[hive,stationBank,floodedBank];
+const bankFor=name=>additionalBanks.find(bank=>Object.hasOwn(bank.cues,name)) || field;
 const sampleRate = 24000;
 const voices = new Set(), lastCue = new Map();
 let context, master, limiter, background, ambient, ambientName, requestedBed;
@@ -75,7 +78,7 @@ function syncBed() {
   src.start(0, src.loopStart); ambient = src; ambientName = requestedBed;
 }
 export function setFieldAmbience(name) {
-  const next = name === "duct" || name === "wind" || name === "hive" || name === "seegson" ? name : null;
+  const next = name === "duct" || name === "wind" || name === "hive" || name === "seegson" || name === "aurigaFlooded" ? name : null;
   if (requestedBed && next !== requestedBed) cancelInterface();
   if (next && requestedBed!==next && context) loadBank(bankFor(next));
   requestedBed = next;

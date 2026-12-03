@@ -1,4 +1,5 @@
 import {loadOutpostStructure,drawServiceStructures,drawOutpostElite} from "./outpost-structure.mjs";
+import {drawKestrel} from "./kestrel-art.mjs";
 import {drawRequisitionButton} from "./requisitions.mjs";
 import {loadStationSprites,drawStationTile,drawStationSite,drawStationPeopleAndProps,drawStationGuide} from "./seegson-art.mjs";
 import {fillCrewSelect, SMARTGUN_CREW} from "./smartgun-crew.mjs";
@@ -112,11 +113,17 @@ function syncLoadout() {
   loadoutSelect.disabled = Boolean(fixed);
   syncCrew();
 }
-missionSelect.value=s.missionId;
-syncLoadout();
+function showRunLoadout() {
+  missionSelect.value=s.missionId;
+  syncLoadout();
+  loadoutSelect.value=s.weaponId;
+  crewSelect.value=s.crewId;
+  syncCrew();
+}
+showRunLoadout();
 missionSelect.addEventListener("change", syncLoadout);
 document.querySelector("#save").onclick=()=>{try{localStorage.setItem(SAVE_KEY,serializeRun(s));saveStatus.textContent="Partie enregistrée sur cet appareil.";}catch(err){saveStatus.textContent="Enregistrement impossible : "+err.message;}};
-document.querySelector("#load").onclick=()=>{try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)throw new Error("Aucune partie enregistrée.");const restored=restoreRun(raw);s=restored;missionSelect.value=s.missionId;syncLoadout();loadoutSelect.value=s.weaponId;crewSelect.value=s.crewId;syncCrew();if(s.state==="run")s.paused=true;keys.clear();reload=interact=deploy=door=false;acc=0;previous="";saveStatus.textContent="Partie restaurée.";}catch(err){saveStatus.textContent="Reprise impossible : "+err.message;}};
+document.querySelector("#load").onclick=()=>{try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)throw new Error("Aucune partie enregistrée.");const restored=restoreRun(raw);s=restored;showRunLoadout();if(s.state==="run")s.paused=true;keys.clear();reload=interact=deploy=door=false;acc=0;previous="";saveStatus.textContent="Partie restaurée.";}catch(err){saveStatus.textContent="Reprise impossible : "+err.message;}};
 document.querySelector("#deploy").onclick=()=>deploy=true;document.querySelector("#pause").onclick=toggle;document.querySelector("#reload").onclick=()=>reload=true;document.querySelector("#interact").onclick=()=>interact=true;document.querySelector("#restart").onclick=()=>{s=create(12345,loadoutSelect.value,missionSelect.value,crewSelect.disabled?"marine":crewSelect.value);keys.clear();previous="";acc=0;reload=false;interact=false;deploy=false;door=false;document.querySelector("#pause").textContent="Pause (P)";};
 // Up/down selects a menu control. Left/right changes a select's value
 // without opening a browser-owned popup that would require a keyboard.
@@ -309,7 +316,11 @@ function render(){
     else if(e.type==="spitter")drawSpitter(ctx,e,s,spitterSprites);
     else if(e.type==="egg") {if (!brood || !drawBroodEgg(ctx,e,broodSprites)) drawEgg(ctx,e,eggSprites);}
     else if(e.type==="hugger")drawFacehugger(ctx,e,facehuggerSprites);
-    else circle(e.x,e.y,e.r,e.type==="elite"?"#6b313c":e.type==="security_synth"?"#718c99":e.type==="ori_pressure_hunter"?"#bf674e":e.type==="ori_hive_sentinel"?"#615d99":e.type==="ori_hatchling_cluster"?"#b8b486":e.type==="ori_resin_worker"?"#8e7bb0":e.type==="ori_acid_ambusher"?"#b5bb45":e.type==="ori_brine_runner"?"#2d8e9a":e.type==="ori_slag_bulwark"?"#91827b":e.type==="ori_coolant_stalker"?"#91bfc4":e.type==="ori_chamber_guardian"?"#897396":e.type==="ori_ash_guard"?"#b09a84":e.type==="ori_flood_warrior"?"#498fb6":e.type==="ori_drain_skimmer"?"#61aec5":e.type==="ori_thermal_scout"?"#d28b64":e.type==="ori_freight_runner"?"#a0b57d":e.type==="ori_duct_stalker"?"#769d83":e.type==="ori_conduit_lurker"?"#a4a096":e.type==="ori_tunnel_burster"?"#c5a77f":e.type==="ori_scaffold_crawler"?"#d5a77e":e.type==="ori_rail_climber"?"#8ea6cc":e.type==="ori_vacuum_stowaway"?"#a6b8c2":"#192323",e.type==="elite"?"#f2a092":"#a0adab");if((e.type==="spitter"||e.type==="security_synth")&&e.windup>0){ctx.strokeStyle="#c1d969";ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.lineTo(e.x+Math.cos(e.aimAngle)*250,e.y+Math.sin(e.aimAngle)*250);ctx.stroke();}if(e.type==="ori_pressure_hunter"&&e.chargeWindup>0){ctx.strokeStyle="#ed9b5e";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.lineTo(e.x+Math.cos(e.chargeAngle)*180,e.y+Math.sin(e.chargeAngle)*180);ctx.stroke();ctx.lineWidth=1;}if(e.type==="ori_pressure_hunter"&&e.chargeTicks>0)circle(e.x,e.y,e.r+4,null,"#ffc074");if(e.type==="ori_hive_sentinel")circle(e.x,e.y,e.r+3,null,"#9c97cc");if(e.type==="ori_resin_worker"&&e.resinWindup>0)circle(e.x,e.y,e.r+7,null,"#c9b5e4");if(e.type==="ori_acid_ambusher"&&e.windup>0){ctx.strokeStyle="#d6eb69";ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.lineTo(e.x+Math.cos(e.aimAngle)*190,e.y+Math.sin(e.aimAngle)*190);ctx.stroke();}if(e.type==="ori_slag_bulwark"){
+    else if(e.type.startsWith("ori_")) {
+      const margin=e.r*7.5;
+      if(e.x+margin>=ox && e.x-margin<=ox+W && e.y+margin>=oy && e.y-margin<=oy+H) drawKestrel(ctx,e,s);
+    }
+    else circle(e.x,e.y,e.r,"#192323","#a0adab");if((e.type==="spitter"||e.type==="security_synth")&&e.windup>0){ctx.strokeStyle="#c1d969";ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.lineTo(e.x+Math.cos(e.aimAngle)*250,e.y+Math.sin(e.aimAngle)*250);ctx.stroke();}if(e.type==="ori_pressure_hunter"&&e.chargeWindup>0){ctx.strokeStyle="#ed9b5e";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.lineTo(e.x+Math.cos(e.chargeAngle)*180,e.y+Math.sin(e.chargeAngle)*180);ctx.stroke();ctx.lineWidth=1;}if(e.type==="ori_pressure_hunter"&&e.chargeTicks>0)circle(e.x,e.y,e.r+4,null,"#ffc074");if(e.type==="ori_hive_sentinel")circle(e.x,e.y,e.r+3,null,"#9c97cc");if(e.type==="ori_resin_worker"&&e.resinWindup>0)circle(e.x,e.y,e.r+7,null,"#c9b5e4");if(e.type==="ori_acid_ambusher"&&e.windup>0){ctx.strokeStyle="#d6eb69";ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.lineTo(e.x+Math.cos(e.aimAngle)*190,e.y+Math.sin(e.aimAngle)*190);ctx.stroke();}if(e.type==="ori_slag_bulwark"){
       ctx.strokeStyle=e.guardBrokenUntil>s.tick?"#f2d3b3":"#7b716b";
       ctx.beginPath();ctx.arc(e.x,e.y,e.r+3,e.facingAngle-1.15,e.facingAngle+1.15);ctx.stroke();
       if(e.debrisWindup>0)circle(e.x,e.y,e.r+6,null,"#d1a26d");

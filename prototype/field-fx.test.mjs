@@ -2,13 +2,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
-import {FIELD_CUES,HIVE_CUES,SEEGSON_CUES} from "./field-audio.mjs";
+import {FIELD_CUES,HIVE_CUES,SEEGSON_CUES,AURIGA_CUES} from "./field-audio.mjs";
 import {consumeField,observeField,signalField} from "./field-cues.mjs";
 import {create,step,snapshot} from "./core.mjs";
 import {beginWorld,stepWorld,encodeWorld} from "./world-engine.mjs";
 import {hadley} from "./world-hadley.mjs";
 
-for (const [file,cues] of [["field-console.wav",FIELD_CUES], ["hive-control.wav",HIVE_CUES],["seegson-maintenance.wav",SEEGSON_CUES]]) {
+for (const [file,cues] of [["field-console.wav",FIELD_CUES], ["hive-control.wav",HIVE_CUES],["seegson-maintenance.wav",SEEGSON_CUES],["auriga-water.wav",AURIGA_CUES]]) {
  test(file+" has bounded, audible PCM cues and seamless loop endpoints",()=>{
   const bytes=readFileSync(new URL("../assets/audio/"+file,import.meta.url));
   assert.equal(bytes.toString("ascii",8,12),"WAVE");
@@ -23,7 +23,7 @@ for (const [file,cues] of [["field-console.wav",FIELD_CUES], ["hive-control.wav"
       const v=bytes.readInt16LE(payload+i*2)/32768;peak=Math.max(peak,Math.abs(v));total+=v*v;
     }
     assert.ok(peak<.95 && Math.sqrt(total/size)>.015,name);
-    if (["wind","duct","hive","seegson"].includes(name)) {
+    if (["wind","duct","hive","seegson","aurigaFlooded"].includes(name)) {
       const at = i => bytes.readInt16LE(payload + (start + i) * 2) / 32768;
       assert.ok(Math.abs(at(0) - at(size - 1)) < .025, name+" loop seam");
     }
@@ -31,18 +31,20 @@ for (const [file,cues] of [["field-console.wav",FIELD_CUES], ["hive-control.wav"
   }
  });
 }
-test("the Seegson briefing and sound pack reproduce their runtime sources",()=>{
+for (const [manifest,cues] of [["seegson-briefing-audio",SEEGSON_CUES],["auriga-transit",AURIGA_CUES]]) {
+ test(manifest+" briefing and sound pack reproduce their runtime sources",()=>{
   const read=path=>readFileSync(new URL("../"+path,import.meta.url));
   const sha=path=>createHash("sha256").update(read(path)).digest("hex");
-  const batch=JSON.parse(read("data/seegson-briefing-audio.v118.json"));
-  assert.deepEqual(batch.audio.cues,SEEGSON_CUES);
+  const batch=JSON.parse(read("data/"+manifest+".v118.json"));
+  assert.deepEqual(batch.audio.cues,cues);
   assert.equal(sha(batch.audio.path),batch.audio.sha256);
   assert.equal(sha(batch.audio.generator),batch.audio.generatorSha256);
   for(const frame of batch.illustrations) {
     assert.equal(sha(frame.path),frame.sha256);
     assert.equal(sha(frame.master),frame.masterSha256);
   }
-});
+ });
+}
 test("render cues are bounded, delivered once, and never replayed into another run",()=>{
   const run={tick:1,zone:"ops"};
   signalField(run,"pulse",0,0);assert.deepEqual(consumeField(run),[]);

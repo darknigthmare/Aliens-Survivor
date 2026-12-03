@@ -6,7 +6,7 @@
 
 Dans **Transit de maintenance**, une technicienne de Sévastopol doit remettre le tram en service au milieu de trois Working Joes. Choisissez ce contrat à l’accueil pour lancer son briefing. Dans **Tous les contrats**, choisissez **Extraction** ou **Archives**, puis le **M56** pour jouer Vasquez ou Drake. Le niveau supérieur présente les conséquences de chaque choix. [Parcours, visuels et fidélité de la v1.18](docs/bible/150_TRANSIT_EQUIPAGE_V118.md)
 
-Dans **Cartographie → USM Auriga**, un technicien traverse les cuisines inondées pour gagner la Betty. [Les quatre secteurs et leurs sources](docs/art/AURIGA_V118.md)
+À l’accueil, **La route de la Betty** lance le briefing de l’USM Auriga. Le théâtre reste accessible dans **Cartographie**. Un technicien traverse les cuisines inondées pour gagner la Betty. [Les quatre secteurs et leurs sources](docs/art/AURIGA_V118.md)
 
 L’accueil propose aussi la chambre de la Reine, le bloc E de Hadley’s Hope et la vallée des tertres de LV-223, avec leurs introductions illustrées. [Chambre de la Reine](docs/bible/149_CHAMBRE_DE_LA_REINE_V117.md) · [Hadley et LV-223](docs/bible/148_ACCUEIL_HADLEY_LV223_V116.md)
 

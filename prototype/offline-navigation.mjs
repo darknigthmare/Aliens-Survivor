@@ -6,6 +6,7 @@ const valid = {
   "as-reduced-fx": value=>value==="0" || value==="1",
   "as-offline-hadley-result": validResult,
   "as-offline-queen-result": validResult,
+  "as-offline-auriga-result": validResult,
   "as-offline-seegson-result": validResult,
   "as-offline-lv223-result": validResult
 };

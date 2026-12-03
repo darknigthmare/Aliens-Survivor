@@ -6,7 +6,7 @@
 
 Dans **Extraction** ou **Archives**, sélectionner **M56** dans l’arme de départ révèle le choix de l’opérateur. Choisissez **Jenette Vasquez**, **Mark Drake** ou le Marine colonial, puis **Nouvelle partie**. La galerie permet de comparer les silhouettes à taille de jeu et de voir le déplacement des jambes pendant la visée. [Deux opérateurs et trois spécialisations](../docs/bible/150_TRANSIT_EQUIPAGE_V118.md)
 
-**Cartographie → USM Auriga** ouvre le laboratoire de clonage. Après la détention, économisez l’air dans les cuisines, puis rejoignez le quai de la Betty. [Secteurs, objectifs et sources](../docs/art/AURIGA_V118.md)
+À l’accueil, **La route de la Betty** lance le briefing de l’USM Auriga. **Cartographie → USM Auriga** ouvre directement le laboratoire de clonage. Après la détention, économisez l’air dans les cuisines, puis rejoignez le quai de la Betty. [Secteurs, objectifs et sources](../docs/art/AURIGA_V118.md)
 
 ## Chambre de la Reine
 
@@ -17,7 +17,7 @@ En version hors ligne, extraire les quatre fichiers HTML dans le même dossier e
 
 Depuis la racine du dépôt, lancez `python3 -m http.server 8000` et ouvrez [l’accueil local](http://localhost:8000/prototype/accueil.html). Pour tester la version publique, lancez `python3 scripts/build_web.py`, servez le dossier `dist` et ouvrez sa racine. Les tests du jeu se lancent avec `node --test prototype/*.test.mjs`.
 
-Dans le pack **Aliens-Survivor-hors-ligne**, décompressez les quatre pages dans le même dossier puis ouvrez **Aliens-Survivor-Accueil.html**. L’accueil dessert les six théâtres et les contrats. Les trois autres fichiers permettent de lancer les expéditions, les contrats et la galerie du Marine directement.
+Dans le pack **Aliens-Survivor-hors-ligne**, décompressez les quatre pages dans le même dossier puis ouvrez **Aliens-Survivor-Accueil.html**. L’accueil dessert les sept théâtres et les contrats. Les trois autres fichiers permettent de lancer les expéditions, les contrats et la galerie du Marine directement.
 
 Le workflow produit les quatre pages avec `scripts/build_standalone.py`. Pour créer uniquement la page des contrats, utilisez `python3 scripts/build_standalone.py Aliens-Survivor.html`. Le fichier d’entrée des autres pages est spécifié avec `--entry`. [Versions téléchargeables](https://github.com/darknigthmare/Aliens-Survivor/actions/workflows/validate-bible.yml)
 

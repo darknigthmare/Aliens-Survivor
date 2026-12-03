@@ -1,6 +1,7 @@
 import {playInterfaceCue, refreshFieldSettings, setFieldAmbience} from "./field-audio.mjs";
 import {decodeWorld} from "./world-engine.mjs";
 import {SAVE_KEY,savedContractState} from "./save.mjs";
+import {auriga} from "./world-auriga.mjs";
 import {prometheus} from "./world-prometheus.mjs";
 import {sampleGamepad} from "./gamepad.mjs";
 import {hadley} from "./world-hadley.mjs";
@@ -54,6 +55,16 @@ document.querySelectorAll("[data-close]").forEach(button => {
 // use exactly the same mission IDs, illustrations and local destinations.
 const queenDestination = deploy.getAttribute("href");
 const operations = {
+  auriga: {
+    area:"USM Auriga · Ponts de recherche", cover:"auriga-lab", agency:"USM",
+    agencyName:"Service technique embarqué", title:"La route de la Betty",
+    description:"Depuis le laboratoire de clonage, gagnez la Betty. Le seul passage encore praticable traverse les cuisines inondées.",
+    world:auriga, action:"Rejoindre l’Auriga", introKey:"as-intro-auriga-v1",
+    shots:[
+      {image:"auriga-lab", place:"Pont de recherche / Laboratoire", title:"Le registre des cuves", line:"Les pompes tournent encore. Récupérez le registre au pupitre, puis cherchez la commande de quarantaine dans le couloir de détention.", sound:"carrierLink", bed:"duct"},
+      {image:"auriga-galley", place:"Cuisines / Gaine d’ascenseur", title:"Sous la surface", line:"Le quai de la Betty se trouve derrière le puits. Faites étape dans les poches d’air. Quelque chose nage entre les îlots.", sound:"aurigaDive", bed:"aurigaFlooded"}
+    ]
+  },
   seegson: {
     area:"Sévastopol · Secteur de transit", cover:"showroom", agency:"SEEGSON",
     agencyName:"Service de maintenance", title:"Transit de maintenance",
@@ -107,6 +118,7 @@ function selectMission(id) {
   selected = id;
   const op = operations[id];
   shots = op.shots;
+  for(const scene of shots) get("still-"+scene.image).decode?.().catch(()=>{});
   const tab = get("select-" + id);
   get("operation").setAttribute("aria-labelledby", tab.id);
   document.querySelector(".command").dataset.site = id;
@@ -121,6 +133,14 @@ function selectMission(id) {
   for (const card of cards) {
     card.tabIndex = card === tab ? 0 : -1;
     card.setAttribute("aria-selected", String(card === tab));
+  }
+  // Keep a restored or gamepad-selected card in the narrow mission rail.
+  // Scrolling this element leaves the user's vertical reading position intact.
+  const rail=tab.parentElement;
+  if(rail.scrollWidth>rail.clientWidth) {
+    const box=tab.getBoundingClientRect(),visible=rail.getBoundingClientRect();
+    if(box.left<visible.left)rail.scrollLeft+=box.left-visible.left;
+    else if(box.right>visible.right)rail.scrollLeft+=box.right-visible.right;
   }
   setDeployLabel();
   try { sessionStorage.setItem("as-launch-mission", id); } catch {}

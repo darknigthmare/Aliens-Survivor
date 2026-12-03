@@ -1,4 +1,4 @@
-import {BREATH_SECONDS,breathe} from "./world-auriga.mjs";
+import {BREATH_SECONDS,breathe,hasAir} from "./world-auriga.mjs";
 import {stormConditions,validSurveySave} from "./world-prometheus.mjs";
 import {signalField} from "./field-cues.mjs";
 import {advanceTracker,stowTracker} from "./world-tracker.mjs";
@@ -342,6 +342,10 @@ export function stepWorld(world,s,input,dt) {
     slide(zone,p,dx/len*speed*dt,dy/len*speed*dt,RADIUS);
     const travel=Math.hypot(p.x-oldX,p.y-oldY);
     p.moving=travel>0.0001;
+    if(zone.airWells && p.moving) {
+      const air=hasAir(zone,p);
+      if(air!==hasAir(zone,{x:oldX,y:oldY}))signalField(s,air?"aurigaAir":"aurigaDive",p.x,p.y);
+    }
     if(p.moving){p.travelHeading=Math.atan2(p.y-oldY,p.x-oldX);p.stride=(p.stride+travel*22)%40;p.heading=p.travelHeading;}
     if (!zone.airWells && p.moving && p.stride < travel*22) signalField(s,zone.exterior?"gravel":"step",p.x,p.y);
     if (Number.isFinite(input.aim)) p.heading=input.aim;
