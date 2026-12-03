@@ -20,7 +20,7 @@ def package(destination, version="v112"):
             if field in data:
                 paths.add(Path(data[field]))
         paths.update(Path(path) for path in data.get("files", []))
-        for sprite in data["sprites"]:
+        for sprite in [*data["sprites"], *data.get("illustrations", [])]:
             paths.add(Path(sprite["path"]))
             if sprite.get("master"):
                 paths.add(Path(sprite["master"]))
@@ -34,6 +34,6 @@ def package(destination, version="v112"):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("destination", type=Path)
-    parser.add_argument("--version", choices=("v112","v113","v114","v116","v117","v118"), default="v112")
+    parser.add_argument("--version", choices=("v112","v113","v114","v116","v117","v118","v119"), default="v112")
     args = parser.parse_args()
     package(args.destination, args.version)

@@ -198,7 +198,7 @@ test("v86 vapor concealment stops automatic aim until a motion-tracker scan",()=
   const p=center(14,21),e=addEnemy(s,"ori_coolant_stalker",p.x,p.y);
   assert(e&&inCoolantBank(e.x,e.y));assert(isEnemyConcealed(s,e));
   step(s);assert.equal(s.p.ammo,30);
-  s.radarUntil=s.tick+180;assert(!isEnemyConcealed(s,e));
+  s.radarUntil=s.tick+180;s.radarRange=500;assert(!isEnemyConcealed(s,e));
   step(s);assert.equal(s.p.ammo,29);
   assert.equal(serializeRun(restoreRun(serializeRun(s))),serializeRun(s));
 });

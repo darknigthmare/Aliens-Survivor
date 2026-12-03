@@ -1,3 +1,4 @@
+import {advanceSwimmer,validSwim} from "./world-swimmer.mjs";
 import {BREATH_SECONDS,breathe,hasAir} from "./world-auriga.mjs";
 import {stormConditions,validSurveySave} from "./world-prometheus.mjs";
 import {signalField} from "./field-cues.mjs";
@@ -102,6 +103,7 @@ export function decodeWorld(text, world) {
   if (!s.enemies.every((e,i)=>e && e.zone===defs[i][0].id && e.kind===defs[i][1] && inside(e,defs[i][0]) &&
       num(e.hp)&&num(e.heading))) return null;
   for (const enemy of s.enemies) {
+    if (!validSwim(enemy)) return null;
     if (!Object.hasOwn(enemy,"motion")) continue;
     const m=enemy.motion;
     if (!m || enemy.kind!=="warrior" || !WARRIOR_DIRECTIONS.includes(m.facing) ||
@@ -374,6 +376,10 @@ export function stepWorld(world,s,input,dt) {
     if(e.hp<=0)continue;
     const pos=actor(s), d=distance(e,pos);
     e.moving=false;
+    if (e.kind==="swimmer" && zone.airWells) {
+      advanceSwimmer(zone,s,e,dt,(x,y,r)=>blocked(zone,x,y,r),(a,b)=>clearSight(zone,a,b));
+      continue;
+    }
     if (world.id==="hadley" && e.kind==="warrior" && !v) {
       advanceHadleyWarrior(zone,s,e,d,dt);
       continue;

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { center, create, equipWeapon } from "./core.mjs";
+import { center, create, equipWeapon, isEnemyConcealed } from "./core.mjs";
 import { drawRadar, hasTracker } from "./radar.mjs";
 
 const tracker = "weapon_motion_tracker";
@@ -64,4 +64,17 @@ test("the bezel and fallback agree on range, the scan boundary and vapor conceal
     run.tick=101;
     assert.deepEqual(render(run,viewer).contacts,[[58,0]]);
   }
+});
+
+test("the first two tracker ranks reveal a concealed contact only inside the active range",()=>{
+  const run=create(7,tracker), contact=center(14,21);
+  run.enemies=[{type:"ori_coolant_stalker",...contact}];
+  Object.assign(run.p,{x:contact.x+512,y:contact.y});
+  run.radarUntil=180;
+  run.radarRange=500;
+  assert.equal(isEnemyConcealed(run,run.enemies[0]),true);
+  assert.equal(render(run,loadedViewer).contacts.length,0);
+  run.radarRange=524;
+  assert.equal(isEnemyConcealed(run,run.enemies[0]),false);
+  assert.equal(render(run,loadedViewer).contacts.length,1);
 });

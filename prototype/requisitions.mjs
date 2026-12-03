@@ -1,6 +1,6 @@
-import {offerLabel, passiveRank, passiveSlots, SLOT_CAP, WEAPON_DEFS} from "./core.mjs";
+import {offerLabel, passiveRank, passiveSlots, utilityProfile, TICK, SLOT_CAP, WEAPON_DEFS} from "./core.mjs";
 
-const illustrations = {};
+const illustrations = {noisemaker:new URL("../assets/equipment/noisemaker/field.png",import.meta.url)};
 for (const id of ["m41a","m56","m240","pistol","grenades","flare","sentry","motion_tracker","mines","apc_support","em_pulse","acid_neutralizer","circuit","supply","cell","protection","medicine"]) {
   illustrations[id] = new URL(`../assets/requisitions/${id}.png`, import.meta.url);
 }
@@ -22,6 +22,7 @@ const equipment = {
 
 export function requisition(run,id) {
   const [action,key] = id.split(":");
+  if (id==="noise:reserve") return {picture:"noisemaker",detail:"Stock 0 → 2 · Leurre sonore de 5 s. Lancer avec V."};
   if (id === "heal") {
     const recovered = Math.min(25,run.p.maxHp-run.p.hp);
     return {picture:"medicine", detail:recovered ? `Récupérer ${recovered} PV · ${run.p.hp} → ${run.p.hp+recovered}` : "Santé déjà au maximum"};
@@ -31,7 +32,24 @@ export function requisition(run,id) {
     const rank = id === "damage" ? run.p.rank : run.supportWeapons.find(item=>item.weaponId===weapon)?.rank;
     const stage = action === "equip" ? `Arme secondaire · ${run.supportWeapons.length+2}/${SLOT_CAP} emplacements`
       : `Rang ${rank} → ${rank+1} / 8`;
-    return {picture:weapon.slice(7),detail:stage+" · "+equipment[weapon]};
+    let detail=equipment[weapon];
+    if (action!=="equip") {
+      const def=WEAPON_DEFS[weapon];
+      const affinity=passiveRank(run,def.passive);
+      const evolved=id==="damage" ? run.evolved : run.supportWeapons.find(item=>item.weaponId===weapon).evolved;
+      const old=utilityProfile(weapon,rank,affinity,evolved);
+      if (old) {
+        const next=utilityProfile(weapon,rank+1,affinity,evolved);
+        const seconds=ticks=>(ticks/TICK).toLocaleString("fr",{maximumFractionDigits:1});
+        detail=`Rayon ${old.radius} → ${next.radius} px`;
+        if (old.duration) detail+=` · ${seconds(old.duration)} → ${seconds(next.duration)} s`;
+      } else {
+        const damage=def.damage+(rank-1)*def.bonus;
+        const unit=weapon==="weapon_flare" ? "Dégâts par 0,5 s" : "Impact";
+        detail+=` ${unit} ${damage} → ${damage+def.bonus}.`;
+      }
+    }
+    return {picture:weapon.slice(7),detail:stage+" · "+detail};
   }
   const passive = id === "armor" ? "passive_armor" : key || WEAPON_DEFS[run.weaponId].passive;
   const current = passiveRank(run,passive);

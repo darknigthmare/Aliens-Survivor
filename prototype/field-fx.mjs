@@ -184,6 +184,7 @@ export function drawFieldFx(ctx,run,listener,unit=1) {
     playFieldSound(soundFor[e.id] || e.id,dx/270,1/(1+(distance/220)**2));
     if (e.id === "smartgun" && run.crewId === "jenette_vasquez") e.socket=[33,8];
     if (e.id === "smartgun" && run.crewId === "mark_drake") e.socket=[33,6];
+    if (e.id === "fire" && run.crewId === "ellen_ripley" && run.weaponId === "weapon_m240") e.socket=[25.9,1.8];
     if (visualTicks[e.id] && distance < 900) scene.cues.push(e);
   }
   scene.cues = scene.cues.filter(e=>run.tick-e.tick < visualTicks[e.id]);

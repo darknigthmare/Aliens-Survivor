@@ -1,0 +1,168 @@
+{
+  "version": "v1.19",
+  "operator": "ellen_ripley",
+  "equipment": "weapon_m240",
+  "sourceWork": "Aliens (1986), descente de Ripley vers le nid",
+  "sizePx": [
+    512,
+    512
+  ],
+  "authoredFacing": "east",
+  "sources": [
+    "https://www.christies.com/en/lot/lot-4518590",
+    "https://profilesinhistory.com/flipbooks/96Hollywood/files/basic-html/page446.html",
+    "https://propstoreauction.com/lot-details/index/catalog/456/lot/171823"
+  ],
+  "review": "Boucles brunes, débardeur, sangle diagonale, combinaison à la taille et chaussures à brides représentés. Le M41A et le M240 ligaturés ont deux embouchures distinctes. Le joueur utilise la fonction M240. La coupe du vêtement, les teintes sous lumière neutre, les échelles du montage et la cadence de marche sont des reconstitutions. Le blouson brun de la première visite à Hadley n'appartient pas à cette tenue.",
+  "files": [
+    "masters/colonial_marine_layer_rig.py"
+  ],
+  "gaitSha256": "e8ae00f6653c18a566a65d7ae20b78d5a0a0d111822294572246e1117447a036",
+  "generator": "masters/v119/ripley-rescue/export.py",
+  "generatorSha256": "b6dce96d850eebfb9661b7efb5f04698ad6b49b35c84fc396f38c18165b07932",
+  "sprites": [
+    {
+      "id": "ellen_ripley_m240",
+      "pose": "m240",
+      "layer": "torso",
+      "path": "assets/characters/ripley_hive_rescue/m240.png",
+      "sha256": "09cdb5cc4ba74ac3bd75014026ddc3113382c94547402e3adc72a53e49eb85f8",
+      "master": "masters/v119/ripley-rescue/upper.webp",
+      "masterSha256": "61c561acf8dbd49234029b93ad41f5d7e2e93a0d70ac9dd6ef06169120007377",
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "ellen_ripley_m240_brace",
+      "pose": "m240_brace",
+      "layer": "torso",
+      "path": "assets/characters/ripley_hive_rescue/m240_brace.png",
+      "sha256": "ce8f60c85d2977a536ac5e2f79070a106405cd2ff0c31e65c5957388974cba9a",
+      "master": "masters/v119/ripley-rescue/upper.webp",
+      "masterSha256": "61c561acf8dbd49234029b93ad41f5d7e2e93a0d70ac9dd6ef06169120007377",
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "ellen_ripley_idle",
+      "pose": "idle",
+      "layer": "legs",
+      "path": "assets/characters/ripley_hive_rescue/idle.png",
+      "sha256": "98138dbcc6946b508640c961badad678316e376bcba2e7cf9ea57c91df85e3ca",
+      "master": "masters/v119/ripley-rescue/lower.webp",
+      "masterSha256": "4797d2d4446e9e713b5d356e3eaeec11d7be50e93fd73932a4eb2c28a7d93978",
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "ellen_ripley_walk_0",
+      "pose": "walk_0",
+      "layer": "legs",
+      "path": "assets/characters/ripley_hive_rescue/walk_0.png",
+      "sha256": "2864f3c07ed468ac9ad656b40c038adb3dfbe7a9f2ee5348508f0a655cd2fee3",
+      "master": "masters/v119/ripley-rescue/lower.webp",
+      "masterSha256": "4797d2d4446e9e713b5d356e3eaeec11d7be50e93fd73932a4eb2c28a7d93978",
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "ellen_ripley_walk_1",
+      "pose": "walk_1",
+      "layer": "legs",
+      "path": "assets/characters/ripley_hive_rescue/walk_1.png",
+      "sha256": "89509355e4aa13d63ada072e9a36eb90f713c784f3f2660f1c736931b9af2b89",
+      "master": "masters/v119/ripley-rescue/lower.webp",
+      "masterSha256": "4797d2d4446e9e713b5d356e3eaeec11d7be50e93fd73932a4eb2c28a7d93978",
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "ellen_ripley_walk_2",
+      "pose": "walk_2",
+      "layer": "legs",
+      "path": "assets/characters/ripley_hive_rescue/walk_2.png",
+      "sha256": "ab263fa7f28c45ae562a496c48209b25e5a3d6740fdc89d4329ed19b5663fb15",
+      "master": "masters/v119/ripley-rescue/lower.webp",
+      "masterSha256": "4797d2d4446e9e713b5d356e3eaeec11d7be50e93fd73932a4eb2c28a7d93978",
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "ellen_ripley_walk_3",
+      "pose": "walk_3",
+      "layer": "legs",
+      "path": "assets/characters/ripley_hive_rescue/walk_3.png",
+      "sha256": "40d963d631e7f156d36128d06d90b93e0b0a3cd083517c147a23d056a22f617c",
+      "master": "masters/v119/ripley-rescue/lower.webp",
+      "masterSha256": "4797d2d4446e9e713b5d356e3eaeec11d7be50e93fd73932a4eb2c28a7d93978",
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "ellen_ripley_walk_4",
+      "pose": "walk_4",
+      "layer": "legs",
+      "path": "assets/characters/ripley_hive_rescue/walk_4.png",
+      "sha256": "cec02a7f6e30aa387c6c699f9fb2d3eb5d304875b34b10354fb9aa10c3c412ea",
+      "master": "masters/v119/ripley-rescue/lower.webp",
+      "masterSha256": "4797d2d4446e9e713b5d356e3eaeec11d7be50e93fd73932a4eb2c28a7d93978",
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "ellen_ripley_walk_5",
+      "pose": "walk_5",
+      "layer": "legs",
+      "path": "assets/characters/ripley_hive_rescue/walk_5.png",
+      "sha256": "c1e36af9449a14d5b1d4acaebdda81f2112b86682dfa19ebb5622f7976b1594d",
+      "master": "masters/v119/ripley-rescue/lower.webp",
+      "masterSha256": "4797d2d4446e9e713b5d356e3eaeec11d7be50e93fd73932a4eb2c28a7d93978",
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "ellen_ripley_walk_6",
+      "pose": "walk_6",
+      "layer": "legs",
+      "path": "assets/characters/ripley_hive_rescue/walk_6.png",
+      "sha256": "58ce115a71a27b3472da2c01ad5cf596d1fe13704a7e65e6d2ec09c00d5e2ae2",
+      "master": "masters/v119/ripley-rescue/lower.webp",
+      "masterSha256": "4797d2d4446e9e713b5d356e3eaeec11d7be50e93fd73932a4eb2c28a7d93978",
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "ellen_ripley_walk_7",
+      "pose": "walk_7",
+      "layer": "legs",
+      "path": "assets/characters/ripley_hive_rescue/walk_7.png",
+      "sha256": "1c73fb612d106b6f0227dd6d706edb7199d101d485065235a8dc365382e6b8ca",
+      "master": "masters/v119/ripley-rescue/lower.webp",
+      "masterSha256": "4797d2d4446e9e713b5d356e3eaeec11d7be50e93fd73932a4eb2c28a7d93978",
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    }
+  ]
+}

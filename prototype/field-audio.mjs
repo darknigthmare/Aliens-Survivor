@@ -23,11 +23,14 @@ export const SEEGSON_CUES=Object.freeze({
   rankUp:[179664,19200],rankChoose:[199296,10080],seegson:[209808,96000]
 });
 export const AURIGA_CUES=Object.freeze({aurigaDive:[0,22080],aurigaAir:[22512,20160],aurigaFlooded:[43104,96000]});
+const pursuitBank = {cues:{swimmerCoil:[0,16560],swimmerRush:[16992,10560]},
+  url:() => new URL("../assets/audio/auriga-pursuit.wav",import.meta.url)};
 const floodedBank = {cues:AURIGA_CUES, url:() => new URL("../assets/audio/auriga-water.wav",import.meta.url)};
 const stationBank = {cues:SEEGSON_CUES, url:() => new URL("../assets/audio/seegson-maintenance.wav",import.meta.url)};
 const field = {cues:FIELD_CUES, url:() => new URL("../assets/audio/field-console.wav", import.meta.url)};
 const hive = {cues:HIVE_CUES, url:() => new URL("../assets/audio/hive-control.wav", import.meta.url)};
-const additionalBanks=[hive,stationBank,floodedBank];
+const lureBank={cues:{noisemaker:[0,12000]},url:()=>new URL("../assets/audio/noisemaker.wav",import.meta.url)};
+const additionalBanks=[hive,stationBank,floodedBank,pursuitBank,lureBank];
 const bankFor=name=>additionalBanks.find(bank=>Object.hasOwn(bank.cues,name)) || field;
 const sampleRate = 24000;
 const voices = new Set(), lastCue = new Map();
@@ -85,6 +88,7 @@ export function setFieldAmbience(name) {
   syncBed();
 }
 function loadBank(bank) {
+  if (bank===floodedBank && !pursuitBank.buffer) loadBank(pursuitBank);
   if (bank.buffer) return Promise.resolve();
   if (!bank.loading) {
     bank.loading = fetch(bank.url()).then(response => {
@@ -112,6 +116,7 @@ function unlock(name=requestedBed) {
   // Prioritize the selected cue, and prime the current room and common effects.
   const ready = loadBank(bankFor(name));
   loadBank(field);
+  loadBank(lureBank);
   if (requestedBed) loadBank(bankFor(requestedBed));
   return Promise.all([resume, ready]).then(syncBed);
 }

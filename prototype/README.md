@@ -1,6 +1,10 @@
 # Aliens: Survivor · Guide du prototype
 
-## Jouer la v1.18
+## Jouer la v1.19
+
+Dans **La route de la Betty**, entrez dans la soute depuis la passerelle. Rétractez les attaches au treuil et quittez l’Auriga depuis le poste de pilotage. Dans **Extraction** et **Archives**, choisissez votre arme, puis l’opérateur compatible. Le bruiteur se lance avec **V**, **LB/L1** ou le bouton **Bruiteur**. En transit, l’établi permet d’en reprendre. [Nouveaux parcours et contrôles](../docs/bible/151_EQUIPAGE_BETTY_V119.md)
+
+## Transit de maintenance et opérateurs M56
 
 **Transit de maintenance** se lance depuis l’accueil. Au nord, ouvrez le casier du relais. Au sud, récupérez la cellule. À la montée de niveau, choisissez une des trois spécialités. Assemblez l’IEM à l’établi de départ, puis posez-la près du pupitre du quai. Une fois le verrou neutralisé, réarmez le pupitre et gagnez le tram à l’est. Une pose trop éloignée consomme la charge. L’établi permet de la reconstituer. **E** interagit, **R** frappe avec la matraque et **F** pose l’IEM. Chaque commande a son équivalent tactile.
 

@@ -58,7 +58,7 @@ function load(worldNext,reset=false,reload=false){
   document.querySelector('[data-hold="fire"]').hidden=!!world.unarmed;
   document.querySelector('[data-hold="fire"]').textContent=world.survey?"Sonde PUP":"Tirer";
   for(const button of document.querySelectorAll('[data-act="board"],[data-act="fly"]'))button.hidden=!!world.survey || !!world.unarmed;
-  $("field-commands").textContent=world.unarmed?"Déplacez-vous avec ZQSD, WASD ou les flèches. Maj accélère la nage. E active les commandes et franchit les passages. Dans les cuisines, rejoignez les puits d’air avant de manquer de souffle. M ouvre le plan.":world.survey
+  $("field-commands").textContent=world.unarmed?"Déplacez-vous avec ZQSD, WASD ou les flèches. Maj accélère la nage. E active les commandes et franchit les passages. Dans les cuisines, rejoignez les puits d’air avant de manquer de souffle. Quand le xénomorphe replie sa queue, nagez de côté ou passez derrière un îlot. M ouvre le plan.":world.survey
     ?"Déplacez-vous avec les flèches, ZQSD ou WASD. Maj pour courir. Clic ou Espace pour sonder. E pour enregistrer un relevé ou franchir un sas. M ouvre la carte, Échap met en pause."
     :standardCommands;
   clearInputs();$("run").setAttribute("aria-pressed","false");$("world-select").value=world.id;$("world-name").textContent=world.name;$("description").textContent=world.description;
@@ -105,9 +105,11 @@ function hud(){
   $("radar").setAttribute("aria-label",s.trackerOn?"Écran du détecteur de mouvements M314":"Plan miniature du secteur");
   $("tracker-readout").hidden=!s.trackerOn;
   if(s.trackerOn)$("tracker-readout").textContent=trackerReadout(trackerScan(s));
-  $("health").textContent="Santé "+s.hp+" %";$("objective").textContent=goal.label;
+  const oldBoarding=world.id==="auriga" && s.result==="complete" && s.zone==="auriga-dock" && s.checked.length===4;
+  $("health").textContent="Santé "+s.hp+" %";$("objective").textContent=s.result==="complete" ? "Extraction réussie" : goal.label;
   $("bearing").textContent=via?(goal.zone===s.zone?"Destination":"Passage vers "+getZone(world,via.to).name)+" · "+meters(Math.hypot(via.x-pos.x,via.y-pos.y)):"";
-  $("progress").textContent=s.checked.length+" / "+world.objectives.length+" objectifs · "+s.visited.length+" / "+world.zones.length+" secteurs visités";
+  if(s.result==="complete") $("bearing").textContent="";
+  $("progress").textContent=s.checked.length+" / "+(oldBoarding?4:world.objectives.length)+" objectifs · "+s.visited.length+" / "+(oldBoarding?4:world.zones.length)+" secteurs visités";
   $("breath").hidden=!z.airWells;
   if(z.airWells) {
     const left=Math.ceil(s.breath);
@@ -116,6 +118,10 @@ function hud(){
     $("breath-value").max=BREATH_SECONDS;
     $("breath-label").textContent=(hasAir(z,s.player)?"Poche d’air · ":"Apnée · ")+left+" s";
   }
+  const winding=z.airWells && s.result==="playing" && s.enemies.some(e=>e.zone===z.id && e.hp>0 && e.swim?.phase==="coil");
+  const warning=$("swimmer-warning");
+  if (winding && warning.hidden) {warning.hidden=false;warning.textContent="Remous devant la gueule. Nagez de côté !";}
+  if (!winding && !warning.hidden) {warning.textContent="";warning.hidden=true;}
   $("survey-weather").hidden=!world.survey;
   if(world.survey){
     const states={calm:s.survey.stormAt===null?"Sonde PUP disponible · Espace":"Repli en cours · Sas du Prometheus",
@@ -138,6 +144,8 @@ function hud(){
   $("prompt").textContent=s.result==="complete"?"Extraction réussie":s.result==="lost"?"Signal perdu":paused?"En pause":v?(v.kind==="dropship"?(v.airborne?"F · Atterrir":"F · Décoller"):"V · Descendre")+"   ·   Espace · Tir":action?"E · "+action.label:near?"V · Monter dans "+VEHICLE_TYPES[near.v.kind].label:"M · Carte du secteur";
   $("outcome").textContent=saveProblem==="changed"?"Un autre onglet a modifié cette expédition. Rechargez la sauvegarde pour continuer.":
     saveProblem==="invalid"?"Impossible de lire cette sauvegarde. Recommencer permet de la remplacer après confirmation.":
+    oldBoarding?"Embarquement réussi sur la Betty.":
+    s.result==="complete"&&s.zone==="betty-cockpit"?"Attaches rétractées. La Betty s’est séparée de l’Auriga.":
     s.result==="complete"?"Expédition terminée.":s.result==="lost"?"Équipe hors de combat. Recommencez l’expédition.":"";
   $("save").textContent=saveProblem==="changed"?"Recharger la sauvegarde":"Sauvegarder";
   $("save").disabled=saveProblem==="invalid";

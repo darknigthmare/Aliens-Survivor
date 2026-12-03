@@ -1,3 +1,4 @@
+import {lureCapacity} from "./noisemaker.mjs";
 import {signalField} from "./field-cues.mjs";
 
 export const SEEGSON_MISSION="mission_seegson_lockdown";
@@ -64,6 +65,7 @@ export function stationDeploy(s) {
 export function stationStep(s,input,clearLine,restoreGrid) {
   const st=s.station,p=s.p,using=pos=>input.interact && distance(p,pos)<47 && clearLine(s.grid,p,pos);
   if(input.interact) {
+    if (using(STATION.bench)) s.noisemaker.charges=lureCapacity;
     const part=STATION.lockers.find(l=>!st.parts.includes(l.id) && using(l));
     if(part) {
       st.interactAt=s.tick;st.parts.push(part.id);p.xp+=4;

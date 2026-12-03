@@ -2,6 +2,7 @@ import {QUEEN_MISSION,NEST,broodGrid,broodState,queenBody} from "./queen-site.mj
 import {SEEGSON_MISSION, BATON, SEEGSON_UPGRADES, STATION, stationGrid, stationInitial,
   stationStep, stationDeploy, joeBlocksMovement} from "./seegson-contract.mjs";
 import {crewAllowed} from "./smartgun-crew.mjs";
+import {carriesNoisemaker,noisemakerKit,lureFlight,lureDuration,reinforcedDuration,lurePulse,lureCapacity,investigatesLure} from "./noisemaker.mjs";
 import {signalField} from "./field-cues.mjs";
 export const EGG_HATCH_TICKS = 75;
 export const HUGGER_MOTION = Object.freeze({
@@ -98,7 +99,7 @@ const freightApproach=z=>({x:(z.x+z.w+.5)*TILE,y:(z.y+z.h/2)*TILE});
 const centerArea=a=>({x:(a.x+a.w/2)*TILE,y:(a.y+a.h/2)*TILE});
 export function isEnemyConcealed(s,e,observer=s.p){
   return e.type==="ori_coolant_stalker"&&inCoolantBank(e.x,e.y)&&
-    dist(e,observer)>90&&s.tick>=s.radarUntil;
+    dist(e,observer)>90 && (s.tick>=s.radarUntil || dist(e,s.p)>=s.radarRange);
 }
 export function layout(){
   const grid = new Uint8Array(COLS*ROWS);
@@ -222,7 +223,7 @@ export function toggleDoor(s,id){
   const def=DOOR_DEFS.find(d=>d.id===id);
   if(!def||s.state!=="run"||s.paused||dist(s.p,doorCenter(def))>88)return false;
   // A closed bulkhead always remains locally reopenable from either side.
-  if(s.doors[id]&&[s.p,...s.enemies,...s.sentries].some(e=>!e.dead&&overlapsDoor(e,def)))return false;
+  if(s.doors[id]&&[s.p,...s.enemies,...s.sentries,...(s.noisemaker?.device?[s.noisemaker.device]:[])].some(e=>!e.dead&&overlapsDoor(e,def)))return false;
   s.doors[id]=!s.doors[id];
   restoreGrid(s);
   const socket=doorCenter(def);
@@ -267,6 +268,7 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
   const w=weaponDefinition(weaponId);
   const grid=layout(),p={...center(7,21),r:10,hp:100,maxHp:100,ammo:w.mag,mag:w.mag,reload:0,cooldown:0,invuln:0,rank:1,cadence:0,armor:0,level:1,xp:0,angle:0,slow:0,marineHeading:0,marineTravelHeading:0,marineStride:0,marineLastStep:-1,marineLastShot:-1};
   const s={grid,p,crewId,seed:seed>>>0,rng:(seed>>>0)||1,tick:0,nextId:1,enemies:[],bullets:[],drops:[],acid:[],state:"run",paused:false,offers:[],kills:0,bossSpawned:false,bossDefeated:false,exit:center(57,20),nextSpawn:60,events:[],shot:0,sentries:[],deployReady:0,chests:[],evolved:false,terminal:{...center(31,10),activated:false},doors:Object.fromEntries(DOOR_DEFS.map(d=>[d.id,true])),weaponId,specialization:0,enemyShots:[],effects:[],supportWeapons:[],extraPassives:{},zones:[],mines:[],strikes:[],radarUntil:0,radarRange:0,eliteMilestones:[],missionId,cacheTerminals:CACHE_DEFS.map(c=>({...c,claimed:false})),alarmUntil:0};
+  if (carriesNoisemaker(missionId)) s.noisemaker=noisemakerKit();
   if (missionId===SEEGSON_MISSION) {
     s.station=stationInitial();
     s.grid=stationGrid(COLS,ROWS,false);
@@ -416,15 +418,17 @@ export function upgradeOffers(s){
   if(s.p.armor<5&&(s.p.armor>0||passiveSlots(s)<SLOT_CAP))others.push("armor");
   others.push("heal");
   const first=s.p.rank<8?["damage"]:[];
+  if (s.noisemaker?.charges===0) first.push("noise:reserve");
   const offset=(s.p.level-2+others.length)%others.length;
   return [...first,...others.slice(offset),...others.slice(0,offset)].slice(0,3);
 }
 export function offerLabel(s,id){
   if (Object.hasOwn(SEEGSON_UPGRADES,id)) return SEEGSON_UPGRADES[id];
+  if(id==="noise:reserve")return "Reconstituer les bruiteurs";
   if(id==="damage")return "Améliorer "+WEAPON_DEFS[s.weaponId].label;
   if(id==="cadence"||id==="specialization")return WEAPON_DEFS[s.weaponId].passiveLabel;
   if(id==="armor")return "Blindage";
-  if(id==="heal")return "Soins +25 PV";
+  if(id==="heal")return "Soins de terrain";
   const [kind,key]=id.split(":");
   if(kind==="equip")return "Équiper "+WEAPON_DEFS[key].label;
   if(kind==="rank")return "Améliorer "+WEAPON_DEFS[key].label;
@@ -438,6 +442,7 @@ export function choose(s,id){
     s.station.upgrade=id;
     signalField(s,"rankChoose",s.p.x,s.p.y);
   }
+  else if(id==="noise:reserve" && s.noisemaker?.charges===0) s.noisemaker.charges=lureCapacity;
   else if(id==="damage"){if(s.p.rank>=8)return false;s.p.rank++;}
   else if(id==="cadence"||id==="specialization")ok=raisePassive(s,WEAPON_DEFS[s.weaponId].passive);
   else if(id==="armor")ok=raisePassive(s,"passive_armor");
@@ -465,6 +470,40 @@ export function deploy(s){
   event(s,"Sentinelle déployée.");
   return true;
 }
+// This fixed target has its own navigation field. Recompute only when a bulkhead or device changes.
+const acousticFields=new WeakMap();
+function acousticNavigation(s,device) {
+  const cached=acousticFields.get(s);
+  if (cached?.grid===s.grid && cached.device===device) return cached.nav;
+  const nav=field(s.grid,cell(device.x,device.y));
+  acousticFields.set(s,{grid:s.grid,device,nav});
+  return nav;
+}
+export function throwNoisemaker(s) {
+  const kit=s.noisemaker;
+  if (s.state!=="run" || s.paused || !kit?.charges || kit.device) return false;
+  const p=s.p, heading=p.marineTravelHeading;
+  let x=p.x,y=p.y;
+  for (let distance=6;distance<=144;distance+=6) {
+    const tx=p.x+Math.cos(heading)*distance, ty=p.y+Math.sin(heading)*distance;
+    if (!fits(s.grid,tx,ty,4)) break;
+    x=tx;y=ty;
+  }
+  const duration=s.station?.upgrade==="seegson:capacitor"?reinforcedDuration:lureDuration;
+  kit.device={x,y,fromX:p.x,fromY:p.y,at:s.tick,until:s.tick+lureFlight+duration};
+  kit.charges--;
+  return true;
+}
+function stepNoisemaker(s) {
+  const device=s.noisemaker?.device;
+  if (!device) return null;
+  const age=s.tick-device.at-lureFlight;
+  if (s.tick>=device.until) {s.noisemaker.device=null;return null;}
+  if (age<0) return null;
+  if (age%lurePulse===0) signalField(s,"noisemaker",device.x,device.y);
+  return acousticNavigation(s,device);
+}
+
 export function evolve(s){
   if(s.missionId===SEEGSON_MISSION || s.state!=="run"||s.paused)return false;
   const i=s.chests.findIndex(c=>dist(s.p,c)<48&&clearLine(s.grid,s.p,c));if(i<0)return false;
@@ -534,15 +573,27 @@ export function marineAimsAtTarget(id) {
 }
 
 const weaponCues={weapon_m41a:"pulse",weapon_m56:"smartgun",weapon_m240:"fire",weapon_pistol:"pistol"};
+export function utilityProfile(id,weaponRank,passive,evolved=false) {
+  const bonus=weaponRank-1;
+  switch(id) {
+    case "weapon_motion_tracker":
+      return {radius:500+24*bonus+40*passive+(evolved?160:0),duration:180+12*bonus+30*passive+(evolved?120:0)};
+    case "weapon_em_pulse":
+      return {radius:250+8*bonus+12*passive+(evolved?65:0),duration:120+12*bonus+20*passive+(evolved?60:0)};
+    case "weapon_acid_neutralizer":
+      return {radius:100+9*bonus+10*passive+(evolved?50:0)};
+  }
+}
 function fireWeapon(s,id,state,evolved,manualReload=false){
   const p=s.p,w=WEAPON_DEFS[id],rank=passiveRank(s,w.passive);
   if (state===p && state.reload===w.reload) signalField(s,"reload",p.x,p.y);
   state.cooldown=Math.max(0,state.cooldown-1);
   if(state.reload>0&&--state.reload===0)state.ammo=state.mag;
   if(manualReload&&state.ammo<state.mag&&!state.reload)state.reload=w.reload;
-  const range=w.range+(id==="weapon_m240"?rank*6+(evolved?50:0):id==="weapon_pistol"?rank*14:0);
-  if(!state.reload&&!state.cooldown&&state.ammo&&id==="weapon_motion_tracker"){signalField(s,"tracker",p.x,p.y);s.radarUntil=s.tick+180+rank*30+(evolved?120:0);s.radarRange=range+rank*40+(evolved?160:0);state.ammo--;state.cooldown=w.interval;if(!state.ammo)state.reload=w.reload;return;}
-  if(!state.reload&&!state.cooldown&&state.ammo&&id==="weapon_acid_neutralizer"){const radius=range+rank*10+(evolved?50:0),before=s.acid.length;s.acid=s.acid.filter(a=>!(dist(p,a)<=radius&&clearLine(s.grid,p,a)));if(before!==s.acid.length){s.effects.push({x:p.x,y:p.y,angle:0,range:radius,half:Math.PI,until:s.tick+20,kind:"neutralize"});state.ammo--;state.cooldown=w.interval;if(!state.ammo)state.reload=w.reload;}return;}
+  const utility=utilityProfile(id,state.rank,rank,evolved);
+  const range=utility?.radius ?? w.range+(id==="weapon_m240"?rank*6+(evolved?50:0):id==="weapon_pistol"?rank*14:0);
+  if(!state.reload&&!state.cooldown&&state.ammo&&id==="weapon_motion_tracker"){signalField(s,"tracker",p.x,p.y);s.radarUntil=s.tick+utility.duration;s.radarRange=range;state.ammo--;state.cooldown=w.interval;if(!state.ammo)state.reload=w.reload;return;}
+  if(!state.reload&&!state.cooldown&&state.ammo&&id==="weapon_acid_neutralizer"){const radius=range,before=s.acid.length;s.acid=s.acid.filter(a=>!(dist(p,a)<=radius&&clearLine(s.grid,p,a)));if(before!==s.acid.length){s.effects.push({x:p.x,y:p.y,angle:0,range:radius,half:Math.PI,until:s.tick+20,kind:"neutralize"});state.ammo--;state.cooldown=w.interval;if(!state.ammo)state.reload=w.reload;}return;}
   let target=null,score=Infinity;
   if(!state.reload&&!state.cooldown&&state.ammo)for(const e of s.enemies){
     const d=dist(p,e),priority=d-(e.type==="hugger"&&d<110?65:0);
@@ -568,16 +619,16 @@ function fireWeapon(s,id,state,evolved,manualReload=false){
     }else if(id==="weapon_apc_support"){
       s.strikes.push({x:target.x,y:target.y,at:s.tick+90,damage:power,blast:55+rank*5+(evolved?25:0)});
     }else if(id==="weapon_em_pulse"){
-      const radius=range+rank*12+(evolved?65:0);
-      for(const e of s.enemies)if(e.type==="security_synth"&&!e.dead&&dist(p,e)<=radius&&clearLine(s.grid,p,e)){e.stunUntil=s.tick+120+rank*20+(evolved?60:0);e.windup=0;}
+      const radius=range;
+      for(const e of s.enemies)if(e.type==="security_synth"&&!e.dead&&dist(p,e)<=radius&&clearLine(s.grid,p,e)){e.stunUntil=s.tick+utility.duration;e.windup=0;}
       s.effects.push({x:p.x,y:p.y,angle:0,range:radius,half:Math.PI,until:s.tick+20,kind:"emp"});
     }else if(id==="weapon_m240"){
       const half=evolved?.75:.45;
       s.effects.push({x:p.x,y:p.y,angle:a,range,half,until:s.tick+12});
       for(const e of s.enemies){const delta=Math.atan2(Math.sin(Math.atan2(e.y-p.y,e.x-p.x)-a),Math.cos(Math.atan2(e.y-p.y,e.x-p.x)-a));if(!e.dead&&dist(p,e)<=range&&Math.abs(delta)<=half&&clearLine(s.grid,p,e)){hurtEnemy(s,e,power,p);}}
     }else if(id==="weapon_grenades"){
-      const d=dist(p,target),speed=240;
-      s.bullets.push({x:p.x,y:p.y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,damage:power,life:Math.max(1,Math.ceil(d/(speed/TICK))),kind:"grenade",blast:42+rank*3+(evolved?20:0)});
+      const d=dist(p,target),speed=240,flightTicks=Math.max(1,Math.ceil(d/(speed/TICK)));
+      s.bullets.push({x:p.x,y:p.y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,damage:power,life:flightTicks,flightTicks,kind:"grenade",blast:42+rank*3+(evolved?20:0)});
     }else if(id==="weapon_flare"){
       s.zones.push({x:target.x,y:target.y,r:evolved?65:36,damage:power,until:s.tick+180+rank*30,nextTick:s.tick+1});
     }else{
@@ -590,7 +641,7 @@ function fireWeapon(s,id,state,evolved,manualReload=false){
 }
 function explode(s,b){
   signalField(s,"blast",b.x,b.y);
-  s.effects.push({x:b.x,y:b.y,angle:0,range:b.blast,half:Math.PI,until:s.tick+12});
+  s.effects.push({x:b.x,y:b.y,angle:0,range:b.blast,half:Math.PI,until:s.tick+12,...(b.kind==="grenade"?{kind:"grenade_burst"}:{})});
   for(const e of s.enemies)if(!e.dead&&dist(b,e)<=b.blast+e.r&&clearLine(s.grid,b,e)){hurtEnemy(s,e,b.damage,b);}
 }
 // The orange sector uses the same radius and aperture as the damage check.
@@ -870,6 +921,7 @@ export function step(s,input={}){
       if (!(p.cooldown && marineAimsAtTarget(s.weaponId))) p.marineHeading = p.marineTravelHeading;
     }
   }
+  if (input.noisemaker) throwNoisemaker(s);
   if(s.navOrigin!==cell(p.x,p.y)||s.tick%60===1)rebuildNav(s);
   if(input.door)interactDoor(s);
   if (s.missionId===QUEEN_MISSION) {
@@ -878,6 +930,7 @@ export function step(s,input={}){
   }
   const station=s.missionId===SEEGSON_MISSION;
   if (station) stationStep(s,input,clearLine,restoreGrid);
+  const lureNav=stepNoisemaker(s);
   const seconds=s.tick/TICK;
   const eggDrill = s.missionId === "mission_egg_drill";
   const sentryDrill = s.missionId === "mission_sentry_drill";
@@ -956,7 +1009,14 @@ export function step(s,input={}){
   for(const e of [...s.enemies]){
     if(e.dead)continue;
     const d=dist(e,p);
-    if (e.type==="working_joe" && joeBlocksMovement(s,e,d,clearLine,damage)) continue;
+    const soundSteps=lureNav?.[cell(e.x,e.y)] ?? -1;
+    const investigates=soundSteps>=0 && soundSteps<=8 &&
+      investigatesLure(e,d<=64 && clearLine(s.grid,e,p));
+    if (investigates && e.type==="working_joe" && !e.motion.awake) {
+      e.motion.awake=true;e.motion.phase="walk";
+      signalField(s,"joeWake",e.x,e.y);
+    }
+    if (!investigates && e.type==="working_joe" && joeBlocksMovement(s,e,d,clearLine,damage)) continue;
     if (e.type==="queen" && queenAttack(s,e,true)) continue;
     if (e.type === "chestburster") {
       advanceChestburster(s,e);
@@ -1189,7 +1249,7 @@ export function step(s,input={}){
       if(e.windup>0){e.windup--;if(e.windup===0&&clearLine(s.grid,e,p)){const kinetic=e.type==="security_synth",speed=kinetic?270:210;s.enemyShots.push({x:e.x,y:e.y,vx:Math.cos(e.aimAngle)*speed,vy:Math.sin(e.aimAngle)*speed,life:100,damage:kinetic?7:9,...(kinetic?{kind:"kinetic"}:{})});e.spitReady=s.tick+RANGED_SHOT_COOLDOWN;}continue;}
       if(d<300&&d>65&&clearLine(s.grid,e,p)){if(s.tick>=e.spitReady){e.windup=36;e.aimAngle=Math.atan2(p.y-e.y,p.x-e.x);}continue;}
     }
-    let dest=p;
+    let dest=investigates ? s.noisemaker.device : p;
     // Six anchored roles use actual traversable locations and never teleport.
     if(e.type==="ori_duct_stalker"&&d>75){
       if(nearAnchors(e,VENT_NODES,30)&&d>250)dest=e;
@@ -1297,7 +1357,7 @@ export function step(s,input={}){
       }
     }
     if(!pathClear(s.grid,e,dest,e.r)){
-      const i=cell(e.x,e.y),nav=e.r>16?s.navLarge:s.nav;
+      const i=cell(e.x,e.y),nav=investigates?lureNav:e.r>16?s.navLarge:s.nav;
       const here=center(i%COLS,Math.floor(i/COLS));
       const valid=adjacent(i).filter(n=>n>=0&&nav[n]>=0&&(nav[i]<0||nav[n]<nav[i]));
       valid.sort((a,b)=>nav[a]-nav[b]);
@@ -1381,4 +1441,4 @@ export function step(s,input={}){
     if (station) signalField(s,"rankUp",p.x,p.y);
     s.state="upgrade";}
 }
-export function snapshot(s){return JSON.stringify({tick:s.tick,rng:s.rng,p:s.p,enemies:s.enemies,bullets:s.bullets,drops:s.drops,acid:s.acid,state:s.state,kills:s.kills,bossSpawned:s.bossSpawned,bossDefeated:s.bossDefeated,sentries:s.sentries,deployReady:s.deployReady,chests:s.chests,evolved:s.evolved,terminal:s.terminal,doors:s.doors,weaponId:s.weaponId,specialization:s.specialization,enemyShots:s.enemyShots,effects:s.effects,supportWeapons:s.supportWeapons,extraPassives:s.extraPassives,zones:s.zones,mines:s.mines,strikes:s.strikes,radarUntil:s.radarUntil,radarRange:s.radarRange,eliteMilestones:s.eliteMilestones,missionId:s.missionId,crewId:s.crewId,station:s.station,queen:s.queen,containment:s.containment,warriorDrill:s.warriorDrill,drillWave:s.drillWave,cacheTerminals:s.cacheTerminals,alarmUntil:s.alarmUntil});}
+export function snapshot(s){return JSON.stringify({tick:s.tick,rng:s.rng,p:s.p,enemies:s.enemies,bullets:s.bullets,drops:s.drops,acid:s.acid,state:s.state,kills:s.kills,bossSpawned:s.bossSpawned,bossDefeated:s.bossDefeated,sentries:s.sentries,deployReady:s.deployReady,chests:s.chests,evolved:s.evolved,terminal:s.terminal,doors:s.doors,weaponId:s.weaponId,specialization:s.specialization,enemyShots:s.enemyShots,effects:s.effects,supportWeapons:s.supportWeapons,extraPassives:s.extraPassives,zones:s.zones,mines:s.mines,strikes:s.strikes,radarUntil:s.radarUntil,radarRange:s.radarRange,eliteMilestones:s.eliteMilestones,missionId:s.missionId,crewId:s.crewId,station:s.station,noisemaker:s.noisemaker,queen:s.queen,containment:s.containment,warriorDrill:s.warriorDrill,drillWave:s.drillWave,cacheTerminals:s.cacheTerminals,alarmUntil:s.alarmUntil});}

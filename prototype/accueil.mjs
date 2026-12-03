@@ -58,11 +58,12 @@ const operations = {
   auriga: {
     area:"USM Auriga · Ponts de recherche", cover:"auriga-lab", agency:"USM",
     agencyName:"Service technique embarqué", title:"La route de la Betty",
-    description:"Depuis le laboratoire de clonage, gagnez la Betty. Le seul passage encore praticable traverse les cuisines inondées.",
+    description:"Traversez les cuisines inondées, montez à bord de la Betty et détachez le vaisseau de l’Auriga.",
     world:auriga, action:"Rejoindre l’Auriga", introKey:"as-intro-auriga-v1",
     shots:[
       {image:"auriga-lab", place:"Pont de recherche / Laboratoire", title:"Le registre des cuves", line:"Les pompes tournent encore. Récupérez le registre au pupitre, puis cherchez la commande de quarantaine dans le couloir de détention.", sound:"carrierLink", bed:"duct"},
-      {image:"auriga-galley", place:"Cuisines / Gaine d’ascenseur", title:"Sous la surface", line:"Le quai de la Betty se trouve derrière le puits. Faites étape dans les poches d’air. Quelque chose nage entre les îlots.", sound:"aurigaDive", bed:"aurigaFlooded"}
+      {image:"auriga-galley", place:"Cuisines / Gaine d’ascenseur", title:"Sous la surface", line:"Le quai de la Betty se trouve derrière le puits. Faites étape dans les poches d’air. Quelque chose nage entre les îlots.", sound:"aurigaDive", bed:"aurigaFlooded"},
+      {image:"betty-flight-deck", place:"Betty / Poste de pilotage", title:"Quitter l’Auriga", line:"La Betty est toujours attachée au quai. Rétractez les attaches dans la soute. Vous pourrez alors rejoindre le cockpit et donner l’ordre de séparation.", sound:"airlockLock", bed:"duct"}
     ]
   },
   seegson: {

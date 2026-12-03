@@ -32,19 +32,34 @@ const dock=inside("auriga-dock","Passerelle d’évacuation","industrial",48,36,
   prop("auriga_gate",40,23,5,2.3)
 ],[mark(25,10,"Verrou de la passerelle"),mark(40,19,"Embarquement sur la Betty")]);
 dock.surface="auriga_dock";
+// The collision silhouettes follow the photographed-style backdrops: open central
+// gangway in the hold and a narrow aisle between the two flight stations.
+const cargo=inside("betty-cargo","Betty · Soute de fret","industrial",24,16,[
+  [1,6,4,4],[4,4.5,17,7],[20,6,3,4]
+],[],[mark(20,5.5,"Treuil des attaches"),mark(2,8,"Rampe du quai")]);
+cargo.backdrop="cargo";
+const cockpit=inside("betty-cockpit","Betty · Poste de pilotage","ship",15,10,[
+  [.7,4,3,2],[2.5,3,6.4,5],[8.6,4.35,4.3,1.4]
+],[],[mark(12,5,"Console de séparation"),mark(9,4,"Fauteuil du pilote")]);
+cockpit.backdrop="cockpit";
 link(lab,[43,17,-3,0],ward,[5,17,3,0]);
 link(ward,[50,17,-3,0],galley,[5,16,2,0]);
 link(galley,[52,12,-2,2],dock,[5,17,3,0]);
+link(dock,[39,20,-3,0],cargo,[2,8,2,0],"Monter dans la soute de la Betty","Regagner la passerelle");
+link(cargo,[22,8,-2,0],cockpit,[1.5,5,2,0],"Entrer au poste de pilotage","Retour à la soute");
+dock.portals.find(p=>p.to===cargo.id).requires=3;
+cargo.portals.find(p=>p.to===cockpit.id).requires=4;
 lab.portals[0].requires=0;
 ward.portals.find(p=>p.to===galley.id).requires=1;
 galley.portals.find(p=>p.to===dock.id).requires=2;
 
 export const auriga={
   id:"auriga",name:"USM Auriga",description:"Un technicien de l’Auriga tente de regagner la Betty. Les cuisines sont sous l’eau. Reprenez votre souffle dans les poches d’air de maintenance.",
-  start:point(lab,7,17),zones:[lab,ward,galley,dock],vehicles:[],unarmed:true,
+  start:point(lab,7,17),zones:[lab,ward,galley,dock,cargo,cockpit],vehicles:[],unarmed:true,
   objectives:[point(lab,23,25,"Récupérer le registre des cuves"),point(ward,40,26,"Lever le verrou de quarantaine"),
-    point(galley,53,20,"Déverrouiller la gaine de l’ascenseur"),point(dock,25,10,"Libérer la passerelle d’embarquement")],
-  extraction:point(dock,39,20,"Embarquer sur la Betty")
+    point(galley,53,20,"Déverrouiller la gaine de l’ascenseur"),point(dock,25,10,"Libérer la passerelle d’embarquement"),
+    point(cargo,20,5.5,"Rétracter les attaches au treuil de la soute")],
+  extraction:point(cockpit,12,5,"Larguer les amarres depuis le cockpit")
 };
 
 // Trace only the visible face of the welded hull. Adjacent collision

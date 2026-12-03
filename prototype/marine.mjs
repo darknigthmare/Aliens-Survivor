@@ -18,6 +18,16 @@ export function loadMarineSprites() {
     image.src = new URL(`../assets/characters/smartgun_crew/${id}.png`, import.meta.url);
     crew[id] = image;
   }
+  for (const frame of ["dwayne_hicks_m41a","dwayne_hicks_m41a_fire","william_hudson_tracker_read","william_hudson_tracker_scan"]) {
+    const image = new Image();
+    image.src = new URL(`../assets/characters/colonial_crew/${frame}.png`, import.meta.url);
+    crew[frame] = image;
+  }
+  for (const pose of ["idle","walk_0","walk_1","walk_2","walk_3","walk_4","walk_5","walk_6","walk_7","m240","m240_brace"]) {
+    const image = new Image();
+    image.src = new URL(`../assets/characters/ripley_hive_rescue/${pose}.png`, import.meta.url);
+    crew["ellen_ripley_" + pose] = image;
+  }
   return {legs, torso, crew};
 }
 
@@ -57,9 +67,13 @@ export function marineTorsoCellSize(pose) {
   return pose === "m56" || pose === "m56_fire" ? 72 : 56;
 }
 
+export function marineLegImage(sprites, pose, crewId) {
+  return sprites.crew?.[crewId + "_" + pose] ?? sprites.legs[pose];
+}
+
 export function marineTorsoImage(sprites, pose, crewId) {
-  if (crewId && crewId !== "marine" && (pose === "m56" || pose === "m56_fire")) return sprites.crew[crewId];
-  return sprites.torso[pose];
+  if ((pose === "m56" || pose === "m56_fire") && sprites.crew?.[crewId]) return sprites.crew[crewId];
+  return sprites.crew?.[crewId + "_" + pose] ?? sprites.torso[pose];
 }
 
 export function crewRecoil(run) {
@@ -78,7 +92,8 @@ function drawLayer(ctx, image, angle, side, recoil=0) {
 export function drawMarine(ctx, run, sprites) {
   const {p} = run;
   const pose = marineLayers(run);
-  const legs = sprites.legs[pose.legs], torso = marineTorsoImage(sprites,pose.torso,run.crewId);
+  const legs = marineLegImage(sprites,pose.legs,run.crewId);
+  const torso = marineTorsoImage(sprites,pose.torso,run.crewId);
   ctx.save();
   ctx.translate(p.x,p.y);
   if (p.invuln && run.tick % 6 < 3) ctx.globalAlpha = 0.55;

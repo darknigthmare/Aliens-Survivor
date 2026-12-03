@@ -51,7 +51,7 @@ export function drawRadar(ctx, run, viewer) {
   ctx.lineTo(60 * Math.cos(angle), 60 * Math.sin(angle));
   ctx.stroke();
 
-  const scale = active ? Math.max(10, run.radarRange / 59) : 10;
+  const scale = active && run.radarRange>0 ? run.radarRange / 59 : 10;
   for (const enemy of run.enemies) {
     const dx = (enemy.x - run.p.x) / scale, dy = (enemy.y - run.p.y) / scale;
     if (Math.hypot(dx, dy) >= 59 || isEnemyConcealed(run, enemy)) continue;

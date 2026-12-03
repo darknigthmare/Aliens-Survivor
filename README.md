@@ -2,7 +2,9 @@
 
 **[Jouer en ligne](https://aliens-survivor-nine.vercel.app/)**
 
-**Bible de jeu et prototype v1.18**
+**Bible de jeu et prototype v1.19**
+
+Dans **La route de la Betty**, la fuite se poursuit au-delà du quai. Esquivez la charge du nageur des cuisines, montez dans la soute et larguez les amarres depuis le cockpit. Dans les contrats **Extraction** et **Archives**, Ripley avec son M240, Hicks au M41A et Hudson au M314 rejoignent Vasquez et Drake. À Sévastopol, le bruiteur détourne les Working Joes pendant la remise en service du tram. [Équipage, équipements et expédition v1.19](docs/bible/151_EQUIPAGE_BETTY_V119.md)
 
 Dans **Transit de maintenance**, une technicienne de Sévastopol doit remettre le tram en service au milieu de trois Working Joes. Choisissez ce contrat à l’accueil pour lancer son briefing. Dans **Tous les contrats**, choisissez **Extraction** ou **Archives**, puis le **M56** pour jouer Vasquez ou Drake. Le niveau supérieur présente les conséquences de chaque choix. [Parcours, visuels et fidélité de la v1.18](docs/bible/150_TRANSIT_EQUIPAGE_V118.md)
 

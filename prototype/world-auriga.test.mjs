@@ -54,3 +54,26 @@ test("the Auriga waterline emits a single cue on each crossing",()=>{
   for(let i=0;i<70;i++)stepWorld(auriga,s,{x:-1},1/60);
   assert.equal(consumeField(s).filter(e=>e.id==="aurigaAir").length,1);
 });
+
+test("a v1.18 save on the gangway can board the Betty and return before departure",()=>{
+  const state=beginWorld(auriga);
+  Object.assign(state,{zone:"auriga-dock",checked:[0,1,2,3],visited:auriga.zones.slice(0,4).map(z=>z.id)});
+  Object.assign(state.player,{x:39,y:20});
+  const run=decodeWorld(encodeWorld(state),auriga);
+  assert.ok(run);
+  interact(auriga,run);
+  assert.equal(run.zone,"betty-cargo");
+  Object.assign(run.player,{x:22,y:8});
+  assert.equal(nearbyAction(auriga,run).type,"locked");
+  Object.assign(run.player,auriga.objectives[4]);
+  interact(auriga,run);
+  Object.assign(run.player,{x:22,y:8});
+  interact(auriga,run);
+  assert.equal(run.zone,"betty-cockpit");
+  Object.assign(run.player,{x:1.5,y:5});
+  interact(auriga,run);
+  assert.equal(run.zone,"betty-cargo");
+  const oldVictory=decodeWorld(encodeWorld({...state,result:"complete"}),auriga);
+  assert.equal(oldVictory.result,"complete");
+  assert.equal(interact(auriga,oldVictory),"");
+});

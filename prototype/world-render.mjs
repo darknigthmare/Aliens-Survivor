@@ -1,3 +1,4 @@
+import {drawSwimmer} from "./world-swimmer.mjs";
 import {drawSurveyCrew,drawSurveyField} from "./world-prometheus.mjs";
 import {refreshFieldSettings} from "./field-audio.mjs";
 import {drawFieldFx,drawHadleyRain} from "./field-fx.mjs";
@@ -32,9 +33,12 @@ function loadMarineWorldArt(art){
 }
 
 function loadAurigaArt(art) {
+  art.betty={};
+  for(const room of ["cargo","cockpit"])
+    art.betty[room]=image(new URL(`../assets/worlds/betty/${room}.webp`,import.meta.url));
   for (const tile of ["auriga_bronze","auriga_grate","auriga_flood","auriga_dock"])
     art.tiles[tile]=image(new URL(`../assets/worlds/auriga/${tile}.png`,import.meta.url));
-  for (const prop of ["auriga_vat","auriga_gate","auriga_island","auriga_well","auriga_interlock","technician_idle","technician_step_a","technician_step_b","technician_swim_a","technician_swim_b","xeno_swim_a","xeno_swim_b"])
+  for (const prop of ["auriga_vat","auriga_gate","auriga_island","auriga_well","auriga_interlock","technician_idle","technician_step_a","technician_step_b","technician_swim_a","technician_swim_b","xeno_swim_a","xeno_swim_b","xeno_swim_coil","xeno_swim_rush","xeno_swim_turn"])
     art.props[prop]=image(new URL(`../assets/worlds/auriga/${prop}.png`,import.meta.url));
 }
 
@@ -89,7 +93,8 @@ function pattern(ctx,art,im,metres,box){
 
 export function cameraFor(zone,state,width,height){
   const v=activeVehicle(state),subject=actor(state);
-  const scale=v?.airborne?2.7:v?7:zone.exterior?14:25;
+  const scale=zone.backdrop ? Math.max(32, Math.min(84,width/zone.w,height/zone.h)) :
+    v?.airborne?2.7:v?7:zone.exterior?14:25;
   const w=width/scale,h=height/scale;
   function edge(position,range,full){return full<range?(full-range)/2:Math.max(0,Math.min(full-range,position-range/2));}
   return {x:edge(subject.x,w,zone.w),y:edge(subject.y,h,zone.h),w,h,scale};
@@ -146,10 +151,7 @@ function enemy(ctx,e,state,art,i){
   }
   const phase=e.moving && (Math.floor(state.time*6+i)%2);
   if(e.kind==="swimmer") {
-    const frame=art.props[phase?"xeno_swim_b":"xeno_swim_a"];
-    if(ready(frame)) {
-      ctx.save();ctx.translate(e.x,e.y);ctx.rotate(e.heading);ctx.drawImage(frame,-2.45,-2.45,4.9,4.9);ctx.restore();
-    }
+    drawSwimmer(ctx,e,state.time,art.props,refreshFieldSettings());
     return;
   }
   const pose=e.kind==="hugger"?(phase?"crawl_b":"crawl_a"):e.kind==="spitter"?(phase?"contact_b":"contact_a"):(phase?"prowl_b":"prowl_a");
@@ -191,6 +193,11 @@ export function drawScene(ctx,width,height,world,s,art,destination){
     ctx.beginPath();
     for(const [x1,y1,x2,y2] of zone.hullEdges){ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);}
     ctx.lineWidth=.26;ctx.strokeStyle="#555b53";ctx.stroke();ctx.lineWidth=.085;ctx.strokeStyle="#998d77";ctx.stroke();
+  }
+  if(zone.backdrop && ready(art.betty?.[zone.backdrop])) {
+    // The plate includes its own hull, furniture and light. Navigation, actors
+    // and markers stay in world coordinates at every zoom.
+    ctx.drawImage(art.betty[zone.backdrop],0,0,zone.w,zone.h);
   }
   for(const p of zone.props)if(!["road","path","pad","landingPad","wheat","field"].includes(p.kind)&&visible(p.x,p.y,p.w,p.h,c))prop(ctx,p,art,s.operations);
   for(const p of zone.portals)if(visible(p.x,p.y,2,2,c))marker(ctx,p.x,p.y,p.requires!==undefined && !s.checked.includes(p.requires)?"#ae8778":"#91e2d3",c.scale,5);

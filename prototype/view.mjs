@@ -2,11 +2,13 @@ import {loadOutpostStructure,drawServiceStructures,drawOutpostElite} from "./out
 import {drawKestrel} from "./kestrel-art.mjs";
 import {drawRequisitionButton} from "./requisitions.mjs";
 import {loadStationSprites,drawStationTile,drawStationSite,drawStationPeopleAndProps,drawStationGuide} from "./seegson-art.mjs";
-import {fillCrewSelect, SMARTGUN_CREW} from "./smartgun-crew.mjs";
+import {fillCrewSelect, COLONIAL_CREW} from "./smartgun-crew.mjs";
 import {BATON,SEEGSON_MISSION,SEEGSON_UPGRADES,batonDelay,stationGoal,stationInstruction} from "./seegson-contract.mjs";
 import {QUEEN_MISSION,NEST,queenInstruction,queenObjective} from "./queen-site.mjs";
 import {loadBroodSprites,drawBroodTile,drawBroodSite,drawBroodQueen,drawBroodEgg,drawBroodGuide} from "./queen-art.mjs";
-import {prepareFieldAudio} from "./field-audio.mjs";
+import {loadOrdnance,drawFlare,drawThrownGrenade,drawGrenadeImpact} from "./ordnance-art.mjs";
+import {drawNoisemaker} from "./noisemaker.mjs";
+import {prepareFieldAudio,refreshFieldSettings} from "./field-audio.mjs";
 import {prepareOfflineNavigation} from "./offline-navigation.mjs";
 import {drawFieldFx,fieldBed} from "./field-fx.mjs";
 import {TICK,TILE,COLS,ROWS,ROOMS,DURATION,create,step,choose,WEAPON_DEFS,weaponDefinition,needed,passiveSlots,PASSIVE_IDS,PASSIVE_LABELS,passiveRank,DOOR_DEFS,MISSION_DEFS,cacheCount,canExtract,isEnemyConcealed} from "./core.mjs";
@@ -32,6 +34,12 @@ import {loadHangarSprites, drawDeckTile, drawBulkhead, drawRelay, drawArchive, d
 
 prepareFieldAudio();
 initM577Viewer();
+const lureButton=document.getElementById("noisemaker");
+const lureCount=document.getElementById("noise-count");
+const lureControls=document.getElementById("noise-controls");
+const ordnance=loadOrdnance();
+const lureSprite=new Image();
+lureSprite.src=new URL("../assets/equipment/noisemaker/field.png",import.meta.url);
 const acidSprites = loadAcidSprites();
 const hangarSprites = loadHangarSprites();
 const outpostFixtures = loadOutpostFixtures();
@@ -49,7 +57,7 @@ const canvas=document.querySelector("#game"),ctx=canvas.getContext("2d"),hud=doc
 const entryParams=new URLSearchParams(location.search);
 const requestedContract=entryParams.get("contrat");
 let broodSprites, stationSprites;
-let s=Object.hasOwn(MISSION_DEFS,requestedContract) ? create(12345,"weapon_m41a",requestedContract) : create(),keys=new Set(),last=performance.now(),acc=0,previous="",reload=false,interact=false,deploy=false,door=false;
+let s=Object.hasOwn(MISSION_DEFS,requestedContract) ? create(12345,"weapon_m41a",requestedContract) : create(),keys=new Set(),last=performance.now(),acc=0,previous="",reload=false,interact=false,deploy=false,door=false,noisemaker=false;
 if (Object.hasOwn(MISSION_DEFS,requestedContract) && entryParams.get("reprendre")==="1") {
   try {
     const saved=restoreRun(localStorage.getItem(SAVE_KEY));
@@ -69,7 +77,7 @@ addEventListener("keydown",e=>{const k=e.key.toLowerCase();if(e.target.closest?.
     buttons[current<0 ? 0 : (current+direction+buttons.length)%buttons.length].focus();e.preventDefault();return;
   }
 }
-if(keymap[k]){keys.add(keymap[k]);e.preventDefault();}if(!e.repeat){if(k==="r")reload=true;if(k==="e")interact=true;if(k==="f")deploy=true;if(k==="g")door=true;if(k==="p")toggle();}});
+if(keymap[k]){keys.add(keymap[k]);e.preventDefault();}if(!e.repeat){if(k==="r")reload=true;if(k==="e")interact=true;if(k==="f")deploy=true;if(k==="g")door=true;if(k==="v")noisemaker=true;if(k==="p")toggle();}});
 addEventListener("keyup",e=>keys.delete(keymap[e.key.toLowerCase()]));
 let padSample = null;
 let gamepadAllowed = true;
@@ -77,7 +85,7 @@ const padStatus = document.querySelector("#pad-status");
 const menuControls = ["pause", "mission", "loadout", "crew", "restart", "save", "load"].map(id => document.getElementById(id));
 function releaseInputs() {
   keys.clear();
-  reload = interact = deploy = door = false;
+  reload = interact = deploy = door = noisemaker = false;
   acc = 0;
 }
 function suspend() {
@@ -93,14 +101,13 @@ document.querySelector("#door").onclick=()=>door=true;
 const saveStatus=document.querySelector("#save-status");
 const missionSelect = document.querySelector("#mission"), loadoutSelect = document.querySelector("#loadout");
 const crewSelect = document.querySelector("#crew");
-fillCrewSelect(crewSelect);
-function syncCrew() {
-  const available = loadoutSelect.value === "weapon_m56";
+function syncCrew(preferred = crewSelect.value) {
+  const available = fillCrewSelect(crewSelect,loadoutSelect.value,preferred);
   crewSelect.disabled = !available;
   crewSelect.hidden = !available;
   document.querySelector('label[for="crew"]').hidden = !available;
 }
-loadoutSelect.addEventListener("change",syncCrew);
+loadoutSelect.addEventListener("change",()=>syncCrew());
 let preferredLoadout = loadoutSelect.value;
 function syncLoadout() {
   const fixed = MISSION_DEFS[missionSelect.value].starter;
@@ -117,14 +124,14 @@ function showRunLoadout() {
   missionSelect.value=s.missionId;
   syncLoadout();
   loadoutSelect.value=s.weaponId;
-  crewSelect.value=s.crewId;
-  syncCrew();
+  syncCrew(s.crewId);
 }
 showRunLoadout();
 missionSelect.addEventListener("change", syncLoadout);
 document.querySelector("#save").onclick=()=>{try{localStorage.setItem(SAVE_KEY,serializeRun(s));saveStatus.textContent="Partie enregistrée sur cet appareil.";}catch(err){saveStatus.textContent="Enregistrement impossible : "+err.message;}};
-document.querySelector("#load").onclick=()=>{try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)throw new Error("Aucune partie enregistrée.");const restored=restoreRun(raw);s=restored;showRunLoadout();if(s.state==="run")s.paused=true;keys.clear();reload=interact=deploy=door=false;acc=0;previous="";saveStatus.textContent="Partie restaurée.";}catch(err){saveStatus.textContent="Reprise impossible : "+err.message;}};
-document.querySelector("#deploy").onclick=()=>deploy=true;document.querySelector("#pause").onclick=toggle;document.querySelector("#reload").onclick=()=>reload=true;document.querySelector("#interact").onclick=()=>interact=true;document.querySelector("#restart").onclick=()=>{s=create(12345,loadoutSelect.value,missionSelect.value,crewSelect.disabled?"marine":crewSelect.value);keys.clear();previous="";acc=0;reload=false;interact=false;deploy=false;door=false;document.querySelector("#pause").textContent="Pause (P)";};
+document.querySelector("#load").onclick=()=>{try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)throw new Error("Aucune partie enregistrée.");const restored=restoreRun(raw);s=restored;showRunLoadout();if(s.state==="run")s.paused=true;keys.clear();reload=interact=deploy=door=noisemaker=false;acc=0;previous="";saveStatus.textContent="Partie restaurée.";}catch(err){saveStatus.textContent="Reprise impossible : "+err.message;}};
+lureButton.onclick=()=>noisemaker=true;
+document.querySelector("#deploy").onclick=()=>deploy=true;document.querySelector("#pause").onclick=toggle;document.querySelector("#reload").onclick=()=>reload=true;document.querySelector("#interact").onclick=()=>interact=true;document.querySelector("#restart").onclick=()=>{s=create(12345,loadoutSelect.value,missionSelect.value,crewSelect.disabled?"marine":crewSelect.value);keys.clear();previous="";acc=0;reload=false;interact=false;deploy=false;door=false;noisemaker=false;document.querySelector("#pause").textContent="Pause (P)";};
 // Up/down selects a menu control. Left/right changes a select's value
 // without opening a browser-owned popup that would require a keyboard.
 function handlePadMenu(edges) {
@@ -180,6 +187,7 @@ function pollGamepad() {
   door ||= edges.has("door");
   reload ||= edges.has("reload");
   deploy ||= edges.has("deploy");
+  noisemaker ||= edges.has("noisemaker");
 }
 const circle=(x,y,r,fill,stroke)=>{ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.stroke();}};
 const sentryMonitor = document.getElementById("sentry-monitor");
@@ -215,7 +223,7 @@ const nestTimer=document.querySelector("#nest-timer");
 const nestRemaining=nestTimer.querySelector("span");
 const stationImprovements={
   "seegson:charge":{image:new URL("../assets/seegson/v118/contact_circuit.png",import.meta.url),description:"La matraque étourdit un Joe plus longtemps."},
-  "seegson:capacitor":{image:new URL("../assets/seegson/v118/relay_capacitor.png",import.meta.url),description:"L’IEM atteint plus loin et prolonge l’étourdissement."},
+  "seegson:capacitor":{image:new URL("../assets/seegson/v118/relay_capacitor.png",import.meta.url),description:"L’IEM atteint plus loin et prolonge l’étourdissement. Le bruiteur émet 7 s au lieu de 5 s."},
   "seegson:insulation":{image:new URL("../assets/seegson/v118/work_gloves.png",import.meta.url),description:"Une prise de Joe blesse moins et ralentit moins longtemps."}
 };
 const deviceLabels={empty:"à assembler",held:"en main",placed:"posée",armed:"armée",spent:"déchargée"};
@@ -235,6 +243,7 @@ function render(){
   const station=s.missionId===SEEGSON_MISSION;
   if (displayedMission !== s.missionId) {
     displayedMission = s.missionId;
+    lureButton.hidden=lureControls.hidden=!s.noisemaker;
     const inNest=s.missionId===QUEEN_MISSION;
     document.body.classList.toggle("queen-contract",inNest);
     document.body.classList.toggle("seegson-contract",station);
@@ -286,6 +295,13 @@ function render(){
   }
   ctx.font="13px monospace";
   if (containment) drawContainmentSite(ctx,s,containmentSprites);
+  if (s.noisemaker) {
+    const {device,charges}=s.noisemaker;
+    const label=device ? "actif" : String(charges);
+    if (lureCount.textContent!==label) lureCount.textContent=label;
+    lureButton.disabled=Boolean(device) || !charges || s.state!=="run" || s.paused;
+    if (device) drawNoisemaker(ctx,device,s.tick,lureSprite,refreshFieldSettings());
+  }
   if (!station) circle(s.exit.x,s.exit.y,32,canExtract(s)?"#296d52":"#474f4c","#9ac1ae");
   if (!drill || patrol) drawRelay(ctx,s.terminal,hangarSprites);
   if (patrol) {
@@ -299,13 +315,22 @@ function render(){
   for(const d of s.drops)circle(d.x,d.y,4,"#8ddcb4");
   for(const mine of s.mines) drawOutpostMine(ctx,mine,s.tick,outpostContacts);
   for(const m of s.strikes)circle(m.x,m.y,m.blast,"#d9893222","#e6a765");
-  for(const z of s.zones)circle(z.x,z.y,z.r,z.kind==="resin"?"#837a9e66":"#e78e2644",z.kind==="resin"?"#b3a5d4":"#e9bc74");
-  for(const b of s.bullets)circle(b.x,b.y,b.kind==="grenade"?5:2.6,b.kind==="grenade"?"#b8c785":"#ffe09a");
+  const reducedOrdnance=refreshFieldSettings();
+  for (const z of s.zones) {
+    if (z.kind==="resin") circle(z.x,z.y,z.r,"#837a9e66","#b3a5d4");
+    else drawFlare(ctx,z,s.tick,ordnance.flare,reducedOrdnance);
+  }
+  for (const b of s.bullets) {
+    if (b.kind==="grenade") drawThrownGrenade(ctx,b,ordnance.grenade,reducedOrdnance);
+    else circle(b.x,b.y,2.6,"#ffe09a");
+  }
   for (const b of s.enemyShots) {
     if (!b.kind) drawSpitterShot(ctx,b,spitterSprites);
     else circle(b.x,b.y,4,b.kind==="kinetic"?"#dfac7e":b.kind==="gland_acid"?"#d9ff5b":"#c9a183","#deed9e");
   }
-  for(const e of s.effects){ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.arc(e.x,e.y,e.range,e.angle-e.half,e.angle+e.half);ctx.closePath();ctx.fillStyle=e.kind==="emp"?"#76b9ea55":e.kind==="neutralize"?"#93ddc655":e.kind==="ash_dust"?"#c5a58788":e.kind==="water_sweep"?"#79b9de66":"#f0a44a55";ctx.fill();ctx.strokeStyle=e.kind==="emp"?"#a3d9ff":e.kind==="neutralize"?"#a3e0ce":"#ffc77e";ctx.stroke();}
+  for(const e of s.effects){
+    if(e.kind==="grenade_burst"){drawGrenadeImpact(ctx,e,s.tick,reducedOrdnance);continue;}
+    ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.arc(e.x,e.y,e.range,e.angle-e.half,e.angle+e.half);ctx.closePath();ctx.fillStyle=e.kind==="emp"?"#76b9ea55":e.kind==="neutralize"?"#93ddc655":e.kind==="ash_dust"?"#c5a58788":e.kind==="water_sweep"?"#79b9de66":"#f0a44a55";ctx.fill();ctx.strokeStyle=e.kind==="emp"?"#a3d9ff":e.kind==="neutralize"?"#a3e0ce":"#ffc77e";ctx.stroke();}
   for(const e of s.enemies){const beforeAlpha=ctx.globalAlpha;if(isEnemyConcealed(s,e))ctx.globalAlpha=.42;
     if(e.type==="queen" || e.type==="working_joe") continue;
     if(e.type==="chestburster")drawChestburster(ctx,e,s.containment,containmentSprites);
@@ -382,7 +407,7 @@ function render(){
   ] : brood ? [
     "PV "+p.hp+"/"+p.maxHp,WEAPON_DEFS[s.weaponId].label+" · "+(p.reload?"RECHARGE":p.ammo+"/"+p.mag),
     "Contacts "+s.enemies.length,...queenTelemetry
-  ] : [t,...(s.crewId==="marine"?[]:[SMARTGUN_CREW[s.crewId]]),WEAPON_DEFS[s.weaponId].label,"PV "+p.hp+"/"+p.maxHp,"Chargeur "+(p.reload?"RECHARGE":p.ammo+"/"+p.mag),"Niv. "+p.level,"XP "+p.xp+"/"+needed(p),"Éliminations "+s.kills,"Menaces "+s.enemies.length,"KESTREL "+s.enemies.filter(e=>e.type.startsWith("ori_")).length,"Coffres "+s.chests.length,...(containment ? ["Clapet "+(s.containment.shutterClosed?"fermé":"ouvert")] : []),...(sentryDrill ? ["Assaut "+s.drillWave+"/2"] : []),...(drill ? ["Issue "+(canExtract(s)?"ouverte":"verrouillée")] : ["Relais "+(s.terminal.activated?"OK":"À ACTIVER"),"Archives "+cacheCount(s)+"/"+s.cacheTerminals.length,"Alarme "+Math.max(0,Math.ceil((s.alarmUntil-s.tick)/TICK))+"s"]),"Mission "+MISSION_DEFS[s.missionId].label,s.tick>=s.deployReady?"Pose disponible":"Prochaine pose "+Math.ceil((s.deployReady-s.tick)/TICK)+" s",s.evolved?"ÉVOLUTION":"Arme "+p.rank+"/8"];const html=h.map(v=>"<span>"+v+"</span>").join("");if(hud.innerHTML!==html)hud.innerHTML=html;
+  ] : [t,...(s.crewId==="marine"?[]:[COLONIAL_CREW[s.crewId]]),WEAPON_DEFS[s.weaponId].label,"PV "+p.hp+"/"+p.maxHp,"Chargeur "+(p.reload?"RECHARGE":p.ammo+"/"+p.mag),"Niv. "+p.level,"XP "+p.xp+"/"+needed(p),"Éliminations "+s.kills,"Menaces "+s.enemies.length,"KESTREL "+s.enemies.filter(e=>e.type.startsWith("ori_")).length,"Coffres "+s.chests.length,...(containment ? ["Clapet "+(s.containment.shutterClosed?"fermé":"ouvert")] : []),...(sentryDrill ? ["Assaut "+s.drillWave+"/2"] : []),...(drill ? ["Issue "+(canExtract(s)?"ouverte":"verrouillée")] : ["Relais "+(s.terminal.activated?"OK":"À ACTIVER"),"Archives "+cacheCount(s)+"/"+s.cacheTerminals.length,"Alarme "+Math.max(0,Math.ceil((s.alarmUntil-s.tick)/TICK))+"s"]),"Mission "+MISSION_DEFS[s.missionId].label,s.tick>=s.deployReady?"Pose disponible":"Prochaine pose "+Math.ceil((s.deployReady-s.tick)/TICK)+" s",s.evolved?"ÉVOLUTION":"Arme "+p.rank+"/8"];const html=h.map(v=>"<span>"+v+"</span>").join("");if(hud.innerHTML!==html)hud.innerHTML=html;
   const build=[weaponDefinition(s.weaponId).label+" "+p.rank+"/8"+(s.evolved?" ★":""),...s.supportWeapons.map(w=>WEAPON_DEFS[w.weaponId].label+" "+w.rank+"/8"+(w.evolved?" ★":""))].join(" · ");
   const perks=PASSIVE_IDS.filter(id=>passiveRank(s,id)>0).map(id=>PASSIVE_LABELS[id]+" "+passiveRank(s,id)+"/5").join(" · ");
   const loadoutText=station ? (s.station.upgrade ? "Spécialisation · "+SEEGSON_UPGRADES[s.station.upgrade] : "") : "Armes "+(1+s.supportWeapons.length)+"/6 : "+build+" | Passifs "+passiveSlots(s)+"/6 : "+(perks||"—");
@@ -430,4 +455,4 @@ function render(){
     }
   }
 }
-function frame(now){pollGamepad();acc+=Math.min(.1,(now-last)/1000);last=now;let iterations=0;while(acc>=1/TICK&&iterations++<6){step(s,{x:(Number(keys.has("right"))-Number(keys.has("left"))) || padSample?.x || 0,y:(Number(keys.has("down"))-Number(keys.has("up"))) || padSample?.y || 0,reload,interact,deploy,door});reload=false;interact=false;deploy=false;door=false;acc-=1/TICK;}render();requestAnimationFrame(frame);}requestAnimationFrame(frame);
+function frame(now){pollGamepad();acc+=Math.min(.1,(now-last)/1000);last=now;let iterations=0;while(acc>=1/TICK&&iterations++<6){step(s,{x:(Number(keys.has("right"))-Number(keys.has("left"))) || padSample?.x || 0,y:(Number(keys.has("down"))-Number(keys.has("up"))) || padSample?.y || 0,reload,interact,deploy,door,noisemaker});reload=false;interact=false;deploy=false;door=false;noisemaker=false;acc-=1/TICK;}render();requestAnimationFrame(frame);}requestAnimationFrame(frame);

@@ -1,0 +1,51 @@
+{
+  "batch": "outpost-ordnance",
+  "status": "integrated_original_art",
+  "reference": "docs/art/PROJECTILES_V119.md",
+  "generator": "masters/v119/outpost-ordnance/export.py",
+  "generatorSha256": "2dc08948e951a94dd220bd1ab2450cb846dd00f29bc3f64a9deed9a8ea9cd228",
+  "sprites": [
+    {
+      "id": "outpost_flare_shell",
+      "pose": "burning_ground",
+      "facing": "fixed",
+      "path": "assets/equipment/outpost_ordnance/flare.png",
+      "sizePx": [
+        320,
+        70
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "master": "masters/v119/outpost-ordnance/flare.webp",
+      "masterSha256": "63a9d67da805f65dd8b3ce6ea9215e7a4b5b4ead57016f7c73cde8e14043b8b9",
+      "sha256": "1677000d89571956e2bd14df10095df7d981533a4defa1a9c2448f8fe329ae05"
+    },
+    {
+      "id": "outpost_grenade_shell",
+      "pose": "in_flight",
+      "facing": "fixed",
+      "path": "assets/equipment/outpost_ordnance/grenade.png",
+      "sizePx": [
+        320,
+        182
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "master": "masters/v119/outpost-ordnance/grenade.webp",
+      "masterSha256": "a12a257def9f32f0f29ac787c19295bcb33dfa7716c102d0d5d16e80abeb122a",
+      "sha256": "c6c2cef222db478b57b0cc02e1e149634d3efa29619e1d0a9d8401ae5f980e78"
+    }
+  ],
+  "files": [
+    "docs/art/PROJECTILES_V119.md",
+    "docs/art/PROJECTILES_V119.webp",
+    "prototype/ordnance-art.mjs",
+    "prototype/ordnance-art.test.mjs",
+    "assets/requisitions/flare.png",
+    "assets/requisitions/grenades.png"
+  ]
+}

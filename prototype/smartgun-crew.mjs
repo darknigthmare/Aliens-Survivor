@@ -4,13 +4,30 @@ export const SMARTGUN_CREW = Object.freeze({
   mark_drake: "Mark Drake"
 });
 
+export const COLONIAL_CREW = Object.freeze({
+  ...SMARTGUN_CREW,
+  dwayne_hicks: "Dwayne Hicks",
+  ellen_ripley: "Ellen Ripley",
+  william_hudson: "William Hudson"
+});
+
+const equipment = {
+  jenette_vasquez: "weapon_m56",
+  mark_drake: "weapon_m56",
+  dwayne_hicks: "weapon_m41a",
+  ellen_ripley: "weapon_m240",
+  william_hudson: "weapon_motion_tracker"
+};
+
 export function crewAllowed(crewId, weaponId) {
-  return crewId === "marine" ||
-    (weaponId === "weapon_m56" && Object.hasOwn(SMARTGUN_CREW, crewId));
+  return crewId === "marine" || (Object.hasOwn(equipment,crewId) && equipment[crewId] === weaponId);
 }
 
-export function fillCrewSelect(select) {
-  for (const [id, name] of Object.entries(SMARTGUN_CREW)) {
-    select.add(new Option(name, id));
+export function fillCrewSelect(select, weaponId = "weapon_m56", preferred = select.value) {
+  select.replaceChildren();
+  for (const [id, name] of Object.entries(COLONIAL_CREW)) {
+    if (crewAllowed(id,weaponId)) select.add(new Option(name,id));
   }
+  select.value = crewAllowed(preferred,weaponId) ? preferred : "marine";
+  return select.options.length > 1;
 }

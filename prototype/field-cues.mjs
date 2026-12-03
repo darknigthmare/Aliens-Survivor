@@ -1,7 +1,7 @@
 // A renderer subscribes to a particular playthrough. Headless simulations and saves
 // carry no sound/particle state, and restored games never replay historical events.
 const queues = new WeakMap();
-const stationAlerts=new Set(["joeWake","joeWindup","empArm","empPulse","seegsonRestore","rankUp"]);
+const stationAlerts=new Set(["swimmerCoil","swimmerRush","joeWake","joeWindup","empArm","empPulse","seegsonRestore","rankUp"]);
 export function isFieldAlert(id) {
   return stationAlerts.has(id) || id.startsWith("queen") || id === "alarm" || id === "extract" || id === "tracker";
 }
