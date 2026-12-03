@@ -6,7 +6,8 @@ import {playFieldSound, refreshFieldSettings, setFieldAmbience} from "./field-au
 const sockets = {pulse:[24.5,-1.9],smartgun:[33.8,3.8],pistol:[20.6,-2.5],fire:[26.8,-1.3],sentry:[16,0],cannon:[0,0]};
 const visualTicks = {pulse:10,smartgun:9,pistol:12,sentry:12,cannon:20,fire:19,metal:18,acid:29,blast:34,tracker:31,power:25,vent:23};
 const hiveTicks = {queenAwaken:42,queenWindup:24,queenTailWindup:27,queenCharge:28,queenTail:13,queenStagger:31,queenBreach:38,queenFall:62};
-Object.assign(visualTicks, hiveTicks);
+const stationTicks={batonStrike:13,batonHit:11,empArm:18,empPulse:24,joeStun:17,joeWindup:31,joeImpact:10,seegsonRestore:32};
+Object.assign(visualTicks, hiveTicks, stationTicks);
 const soundFor = {vent:"door",trackerContact:"tracker",probe:"radio"};
 const scenes = new WeakMap();
 const tau = 2 * Math.PI;
@@ -25,7 +26,7 @@ function glow(ctx,x,y,r,color,mid) {
   ctx.fillStyle = fill; ctx.fillRect(x-r,y-r,r*2,r*2);
 }
 function muzzle(ctx, e, progress, reduced) {
-  const [forward,side] = sockets[e.id];
+  const [forward,side] = e.socket || sockets[e.id];
   ctx.rotate(e.angle); ctx.translate(forward,side);
   const heavy = e.id === "cannon" ? 2.4 : 1;
   ctx.scale(heavy,heavy);
@@ -129,10 +130,40 @@ function drawHiveCue(ctx, e, t, reduced) {
     }
   }
 }
+function drawStationCue(ctx,e,t,reduced) {
+  // A stunned Joe carries its own contact spark. The discharge at the device
+  // stays local, as its electrical field is blocked by the station walls.
+  ctx.rotate(e.angle);
+  if(e.id==="batonStrike" || e.id==="joeWindup" || e.id==="joeImpact") {
+    const baton=e.id==="batonStrike";
+    const radius=baton ? 30 : 22;
+    const theta=baton ? -.75+t*1.45 : .7;
+    ctx.strokeStyle=baton ? "#b7e1ed" : "#e2a070";
+    ctx.lineWidth=baton ? 1.8 : 1.4;
+    ctx.beginPath();ctx.arc(0,0,radius,baton ? theta-.47 : -.7,theta);ctx.stroke();
+    return;
+  }
+  if(e.id==="empArm" || e.id==="empPulse" || e.id==="seegsonRestore") {
+    const pulse=e.id==="empPulse";
+    const color=e.id==="seegsonRestore" ? "#afe0aa" : "#addef0";
+    ring(ctx,5+(pulse ? 39 : 12)*t,color,reduced ? 1.2 : 2.3);
+    if(!reduced && pulse) ring(ctx,4+22*t,"#b0ccdc",1);
+    return;
+  }
+  const count=reduced ? 2 : 5;
+  for(let i=0;i<count;i++) {
+    const ang=tau*speck(e.tick+i*7),radius=4+speck(e.tick+i*23)*11;
+    ctx.save();ctx.rotate(ang);
+    ctx.strokeStyle=i%2 ? "#b7ced8" : "#d8eef4";ctx.lineWidth=1.3;
+    ctx.beginPath();ctx.moveTo(2,0);ctx.lineTo(radius*.52,-2.3);ctx.lineTo(radius*(1.22-t*.28),1.4);ctx.stroke();
+    ctx.restore();
+  }
+}
 function drawCue(ctx,e,progress,reduced,unit) {
   ctx.save();ctx.translate(e.x,e.y);ctx.scale(unit,unit);
   ctx.globalAlpha *= 1-progress;
-  if (Object.hasOwn(hiveTicks,e.id)) drawHiveCue(ctx,e,progress,reduced);
+  if (Object.hasOwn(stationTicks,e.id)) drawStationCue(ctx,e,progress,reduced);
+  else if (Object.hasOwn(hiveTicks,e.id)) drawHiveCue(ctx,e,progress,reduced);
   else if (sockets[e.id]) muzzle(ctx,e,progress,reduced);
   else if (e.id === "tracker" || e.id === "power") {
     ring(ctx,5+(e.id === "tracker" ? 46 : 25)*progress,e.id === "tracker" ? "#8bd3c0" : "#d9ba74",1.2);
@@ -151,6 +182,8 @@ export function drawFieldFx(ctx,run,listener,unit=1) {
     const dx=(e.x-listener.x)/unit, dy=(e.y-listener.y)/unit;
     const distance=Math.hypot(dx,dy);
     playFieldSound(soundFor[e.id] || e.id,dx/270,1/(1+(distance/220)**2));
+    if (e.id === "smartgun" && run.crewId === "jenette_vasquez") e.socket=[33,8];
+    if (e.id === "smartgun" && run.crewId === "mark_drake") e.socket=[33,6];
     if (visualTicks[e.id] && distance < 900) scene.cues.push(e);
   }
   scene.cues = scene.cues.filter(e=>run.tick-e.tick < visualTicks[e.id]);

@@ -31,12 +31,7 @@ export function warriorPose(motion) {
   return footfalls[Math.floor(footfalls.length * motion.stride / WARRIOR.strideLength)];
 }
 
-export function drawWarrior(ctx, enemy, sprites) {
-  const {motion} = enemy;
-  ctx.save();
-  ctx.translate(enemy.x, enemy.y);
-  const pose = warriorPose(motion);
-  const impact = pose === "claw_strike";
+export function drawClawWarning(ctx,motion,impact) {
   if (motion.phase === "windup" || impact) {
     const start = motion.heading-WARRIOR.halfAngle, end = motion.heading+WARRIOR.halfAngle;
     ctx.beginPath();
@@ -55,6 +50,15 @@ export function drawWarrior(ctx, enemy, sprites) {
       ctx.stroke();
     }
   }
+}
+
+export function drawWarrior(ctx, enemy, sprites) {
+  const {motion} = enemy;
+  ctx.save();
+  ctx.translate(enemy.x, enemy.y);
+  const pose = warriorPose(motion);
+  const impact = pose === "claw_strike";
+  drawClawWarning(ctx,motion,impact);
   const image = sprites[motion.facing][pose];
   if (image.dataset?.poseSrc && !image.getAttribute("src")) image.src=image.dataset.poseSrc;
   if (image.complete && image.naturalWidth > 0) {

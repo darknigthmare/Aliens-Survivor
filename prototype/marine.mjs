@@ -12,7 +12,13 @@ export function loadMarineSprites() {
     image.src = new URL(`../assets/characters/colonial_marine_original/aliens_1986/layers/torso/${pose}.png`, import.meta.url);
     torso[pose] = image;
   }
-  return {legs, torso};
+  const crew = {};
+  for (const id of ["jenette_vasquez","mark_drake"]) {
+    const image = new Image();
+    image.src = new URL(`../assets/characters/smartgun_crew/${id}.png`, import.meta.url);
+    crew[id] = image;
+  }
+  return {legs, torso, crew};
 }
 
 const signedAngle = angle => Math.atan2(Math.sin(angle), Math.cos(angle));
@@ -51,23 +57,34 @@ export function marineTorsoCellSize(pose) {
   return pose === "m56" || pose === "m56_fire" ? 72 : 56;
 }
 
-function drawLayer(ctx, image, angle, side) {
+export function marineTorsoImage(sprites, pose, crewId) {
+  if (crewId && crewId !== "marine" && (pose === "m56" || pose === "m56_fire")) return sprites.crew[crewId];
+  return sprites.torso[pose];
+}
+
+export function crewRecoil(run) {
+  if (!run.crewId || run.crewId === "marine" || run.weaponId !== "weapon_m56" || run.p.marineLastShot < 0) return 0;
+  const age = run.tick - run.p.marineLastShot;
+  return age >= 0 && age < 4 ? [1.3, 0.95, 0.55, 0.2][age] : 0;
+}
+
+function drawLayer(ctx, image, angle, side, recoil=0) {
   ctx.save();
   ctx.rotate(angle);
-  ctx.drawImage(image,-side/2,-side/2,side,side);
+  ctx.drawImage(image,-side/2-recoil,-side/2,side,side);
   ctx.restore();
 }
 
 export function drawMarine(ctx, run, sprites) {
   const {p} = run;
   const pose = marineLayers(run);
-  const legs = sprites.legs[pose.legs], torso = sprites.torso[pose.torso];
+  const legs = sprites.legs[pose.legs], torso = marineTorsoImage(sprites,pose.torso,run.crewId);
   ctx.save();
   ctx.translate(p.x,p.y);
   if (p.invuln && run.tick % 6 < 3) ctx.globalAlpha = 0.55;
   if (legs.complete && legs.naturalWidth && torso.complete && torso.naturalWidth) {
     drawLayer(ctx, legs, pose.legAngle, 56);
-    drawLayer(ctx, torso, pose.torsoAngle, marineTorsoCellSize(pose.torso));
+    drawLayer(ctx, torso, pose.torsoAngle, marineTorsoCellSize(pose.torso), crewRecoil(run));
   } else {
     ctx.beginPath();
     ctx.arc(0,0,p.r,0,2*Math.PI);

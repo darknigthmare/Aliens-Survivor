@@ -1,9 +1,11 @@
-import {loadMarineSprites, marineLayers, marineTorsoCellSize} from "./marine.mjs";
+import {loadMarineSprites, marineLayers, marineTorsoCellSize, marineTorsoImage, crewRecoil} from "./marine.mjs";
 import {prepareOfflineNavigation} from "./offline-navigation.mjs";
+import {fillCrewSelect} from "./smartgun-crew.mjs";
 prepareOfflineNavigation();
 const $=id=>document.getElementById(id);
+fillCrewSelect($("crew"));
 const sprites=loadMarineSprites();
-const ready=Promise.all([...Object.values(sprites.legs),...Object.values(sprites.torso)].map(im=>im.decode()));
+const ready=Promise.all([...Object.values(sprites.legs),...Object.values(sprites.torso),...Object.values(sprites.crew)].map(im=>im.decode()));
 let reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 try{
   const stored=localStorage.getItem("as-reduced-fx");
@@ -17,7 +19,9 @@ function draw(){
   const active=!$("action").disabled && $("action").checked;
   const p={marineStride:phase*5,marineHeading:heading,marineTravelHeading:moving?Number($("travel").value)*Math.PI/180:heading,
     marineLastStep:moving?10:-1,marineLastShot:active?10:-1,cooldown:active?300:0};
-  const pose=marineLayers({tick:10,p,weaponId});
+  $("crew-label").hidden = weaponId !== "weapon_m56";
+  const run={tick:10,p,weaponId,crewId:weaponId === "weapon_m56" ? $("crew").value : "marine"};
+  const pose=marineLayers(run);
   const show=document.querySelector('input[name=part]:checked').value;
   const torsoSide=marineTorsoCellSize(pose.torso);
   const actual=$("actual");
@@ -33,9 +37,9 @@ function draw(){
     ctx.scale(side/torsoSide,side/torsoSide);
     for(const [part,angle,cell] of [["legs",pose.legAngle,56],["torso",pose.torsoAngle,torsoSide]]){
       if(show!==part&&show!=="all")continue;
-      const im=sprites[part][pose[part]];
+      const im=part === "torso" ? marineTorsoImage(sprites,pose.torso,run.crewId) : sprites.legs[pose.legs];
       if(!im.complete||!im.naturalWidth)continue;
-      ctx.save();ctx.rotate(angle);ctx.drawImage(im,-cell/2,-cell/2,cell,cell);ctx.restore();
+      ctx.save();ctx.rotate(angle);ctx.drawImage(im,-cell/2-(part==="torso"?crewRecoil(run):0),-cell/2,cell,cell);ctx.restore();
     }
     ctx.restore();
   }

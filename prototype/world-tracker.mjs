@@ -10,7 +10,7 @@ export function stowTracker(s) {
 }
 
 export function toggleTracker(world,s) {
-  if (world.survey || s.result!=="playing" || s.seat!==-1) return "";
+  if (world.survey || world.unarmed || s.result!=="playing" || s.seat!==-1) return "";
   if (s.trackerOn) {
     stowTracker(s);
     return "M41A en main.";

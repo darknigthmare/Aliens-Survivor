@@ -91,3 +91,26 @@ test("the incinerator recovers after seven ticks and artwork falls back together
   bad.run.p.marineTravelHeading=4;
   assert.throws(()=>restoreRun(JSON.stringify(bad)),/orientation/);
 });
+
+test("les opérateurs du M56 conservent leur tenue, leurs appuis et leur identité après reprise", async () => {
+  const {marineTorsoImage,crewRecoil} = await import("./marine.mjs");
+  const crew = {jenette_vasquez:{}, mark_drake:{}};
+  const sprites = {crew, torso:{m56:{}}};
+  for (const id of Object.keys(crew)) {
+    const run = create(118,"weapon_m56","mission_extract",id);
+    assert.equal(marineTorsoImage(sprites,marineLayers(run).torso,id),crew[id]);
+    addEnemy(run,"warrior",run.p.x+80,run.p.y);
+    step(run,{y:1});
+    assert.equal(marineTorsoImage(sprites,marineLayers(run).torso,id),crew[id]);
+    assert.ok(crewRecoil(run)>0);
+    assert.equal(restoreRun(serializeRun(run)).crewId,id);
+    for (let i=0;i<4;i++) step(run,{y:1});
+    assert.equal(crewRecoil(run),0);
+  }
+  const legacy=JSON.parse(serializeRun(create(1,"weapon_m56")));
+  delete legacy.run.crewId;
+  assert.equal(restoreRun(JSON.stringify(legacy)).crewId,"marine");
+  legacy.run.crewId="inconnu";
+  assert.throws(()=>restoreRun(JSON.stringify(legacy)),/opérateur/);
+  assert.throws(()=>create(1,"weapon_m56","mission_hangar_patrol","mark_drake"),/incompatible/);
+});

@@ -125,7 +125,7 @@ for manifest in sorted((ROOT / "data").glob("*.v112.json")):
     sprites.extend(batch["sprites"])
 assert len(sprites) == len({s["path"] for s in sprites}) == 115
 assert len({s["sha256"] for s in sprites}) == len(sprites)
-for manifest in sorted((ROOT / "data").glob("*.v11[3467].json")):
+for manifest in sorted((ROOT / "data").glob("*.v11[34678].json")):
     batch = load_json(manifest)
     if "referenceRegistrySha256" in batch:
         check_reference(batch)
@@ -138,12 +138,12 @@ for manifest in sorted((ROOT / "data").glob("*.v11[3467].json")):
         if "masterSha256" in sprite:
             assert sha256((ROOT / sprite["master"]).read_bytes()).hexdigest() == sprite["masterSha256"]
     sprites.extend(batch["sprites"])
-films = load_json("data/mission-films.v117.json")
-for frame in films["illustrations"]:
-    for field, checksum in (("path", "sha256"), ("master", "masterSha256")):
-        picture = (ROOT / frame[field]).read_bytes()
-        assert picture[:4] == b"RIFF" and picture[8:12] == b"WEBP", frame[field]
-        assert sha256(picture).hexdigest() == frame[checksum], frame[field]
+for manifest in ("data/mission-films.v117.json", "data/seegson-briefing-audio.v118.json"):
+    for frame in load_json(manifest)["illustrations"]:
+        for field, checksum in (("path", "sha256"), ("master", "masterSha256")):
+            picture = (ROOT / frame[field]).read_bytes()
+            assert picture[:4] == b"RIFF" and picture[8:12] == b"WEBP", frame[field]
+            assert sha256(picture).hexdigest() == frame[checksum], frame[field]
 
 queen = load_json("data/queen-hive.v117.json")
 actor_frames = [sprite for sprite in queen["sprites"] if "pose" in sprite]

@@ -1,3 +1,4 @@
+import {BREATH_SECONDS,breathe} from "./world-auriga.mjs";
 import {stormConditions,validSurveySave} from "./world-prometheus.mjs";
 import {signalField} from "./field-cues.mjs";
 import {advanceTracker,stowTracker} from "./world-tracker.mjs";
@@ -53,6 +54,7 @@ export function beginWorld(world) {
   return {version:1,worldId:world.id,zone,player:{x,y,heading:0,travelHeading:0,stride:0,moving:false},
     hp:100,seat:-1,trackerOn:false,time:0,tick:0,cooldown:0,hurt:0,shotAt:-100,vehicles:world.vehicles.map(makeVehicle),
     enemies:world.zones.flatMap(z=>(z.enemies||[]).map(e=>({...e,zone:z.id,hp:e.kind==="hugger"?15:45,heading:0,moving:false}))).concat(operationsContacts(world)),
+    ...(world.id==="auriga" ? {breath:BREATH_SECONDS} : {}),
     ...(world.survey ? {survey:{stormAt:null,scannedAt:-100,origin:null}} : {}),
     ...(world.operations ? {operations:{phase:"idle",elapsed:0}} : {}),
     shots:[],impacts:[],checked:[],visited:[zone],result:"playing",kills:0};
@@ -107,9 +109,10 @@ export function decodeWorld(text, world) {
         !num(m.stride) || m.stride<0 || m.stride>=WARRIOR.strideLength ||
         !num(m.remaining) || m.remaining<0 || m.remaining>Math.max(WARRIOR.recoverTicks,WARRIOR.windupTicks)) return null;
   }
+  if (world.id==="auriga" && (!num(s.breath) || s.breath<0 || s.breath>BREATH_SECONDS || s.checked.some((index,i)=>index!==i))) return null;
   if (world.survey && !validSurveySave(world,s)) return null;
   if (s.trackerOn===undefined) s.trackerOn=false;
-  if (typeof s.trackerOn!=="boolean" || (s.trackerOn && (s.seat!==-1 || world.survey))) return null;
+  if (typeof s.trackerOn!=="boolean" || (s.trackerOn && (s.seat!==-1 || world.survey || world.unarmed))) return null;
   s.shots=[]; s.impacts=[]; s.player.moving=false;
   return s;
 }
@@ -154,13 +157,16 @@ export function nearbyAction(world,s) {
   const zone=getZone(world,s.zone), pos=actor(s);
   const choices=[];
   for (const [i] of world.objectives.entries()) {
-    if (world.survey && i!==s.checked.length) continue;
+    if ((world.survey || world.id==="auriga") && i!==s.checked.length) continue;
     if (s.checked.includes(i) || (world.operations?.objective===i && s.operations.phase==="transferring")) continue;
     const o=objectivePoint(world,s,i);
     if (o.zone===s.zone) choices.push({type:"objective",i,...o});
   }
   if (s.checked.length===world.objectives.length && world.extraction.zone===s.zone) choices.push({type:"extract",...world.extraction});
-  for (const portal of zone.portals) choices.push({type:"portal",...portal});
+  for (const portal of zone.portals) {
+    const locked=portal.requires!==undefined && !s.checked.includes(portal.requires);
+    choices.push(locked ? {...portal,type:"locked",label:"Passage verrouillé · "+world.objectives[portal.requires].label} : {type:"portal",...portal});
+  }
   return choices.map(a=>({...a,d:distance(pos,a)})).filter(a=>a.d<=2.8 && clearSight(zone,pos,a)).sort((a,b)=>a.d-b.d)[0];
 }
 
@@ -169,6 +175,7 @@ export function interact(world,s) {
   const action=nearbyAction(world,s);
   if (activeVehicle(s)) return "Descendez du véhicule pour interagir.";
   if (!action) return "Rejoignez un accès ou un objectif signalé sur la carte.";
+  if (action.type==="locked") return action.label;
   if (action.type==="portal") {
     const dest=getZone(world,action.to);
     if (!dest || blocked(dest,action.exitX,action.exitY)) return "Passage impraticable.";
@@ -331,12 +338,12 @@ export function stepWorld(world,s,input,dt) {
   } else {
     if (s.trackerOn && input.fire) stowTracker(s);
     const dx=input.x||0,dy=input.y||0,len=Math.max(1,Math.hypot(dx,dy));
-    const oldX=p.x,oldY=p.y, speed=input.sprint?7:4.5;
+    const oldX=p.x,oldY=p.y, speed=zone.airWells?(input.sprint?3.8:3.05):input.sprint?7:4.5;
     slide(zone,p,dx/len*speed*dt,dy/len*speed*dt,RADIUS);
     const travel=Math.hypot(p.x-oldX,p.y-oldY);
     p.moving=travel>0.0001;
     if(p.moving){p.travelHeading=Math.atan2(p.y-oldY,p.x-oldX);p.stride=(p.stride+travel*22)%40;p.heading=p.travelHeading;}
-    if (p.moving && p.stride < travel*22) signalField(s,zone.exterior?"gravel":"step",p.x,p.y);
+    if (!zone.airWells && p.moving && p.stride < travel*22) signalField(s,zone.exterior?"gravel":"step",p.x,p.y);
     if (Number.isFinite(input.aim)) p.heading=input.aim;
     else if(input.fire) {
       let target=null,range=42;
@@ -347,12 +354,13 @@ export function stepWorld(world,s,input,dt) {
       s.cooldown=2.8;s.survey.scannedAt=s.time;
       s.survey.origin={x:p.x,y:p.y,zone:s.zone,heading:p.heading};
       signalField(s,"probe",p.x,p.y);
-    } else if(!world.survey && input.fire && !s.cooldown){
+    } else if(!world.unarmed && !world.survey && input.fire && !s.cooldown){
       const a=p.heading;s.cooldown=.15;s.shotAt=s.time;
       signalField(s,"pulse",p.x,p.y,a);
       s.shots.push({x:p.x,y:p.y,vx:Math.cos(a)*65,vy:Math.sin(a)*65,life:.72,damage:15});
     }
   }
+  if(world.id==="auriga") breathe(zone,s,dt);
   if(world.survey && stormConditions(world,s)==="exposed" && !s.hurt){
     s.hp=Math.max(0,s.hp-4);s.hurt=1.5;
     if(!s.hp)s.result="lost";

@@ -16,9 +16,16 @@ export const HIVE_CUES = Object.freeze({
   queenBreach:[126432,24480], airlockLock:[151344,18000], carrierLink:[169776,15360],
   hive:[185568,120000], queenTailWindup:[306000,14880]
 });
+export const SEEGSON_CUES=Object.freeze({
+  joeWake:[0,20640],joeWindup:[21072,12000],joeImpact:[33504,10080],joeStun:[44016,16800],
+  joeDown:[61248,21120],batonStrike:[82800,5760],batonHit:[88992,9360],empCraft:[98784,14400],
+  empPlace:[113616,8640],empArm:[122688,10800],empPulse:[133920,22560],seegsonRestore:[156912,22320],
+  rankUp:[179664,19200],rankChoose:[199296,10080],seegson:[209808,96000]
+});
+const stationBank = {cues:SEEGSON_CUES, url:() => new URL("../assets/audio/seegson-maintenance.wav",import.meta.url)};
 const field = {cues:FIELD_CUES, url:() => new URL("../assets/audio/field-console.wav", import.meta.url)};
 const hive = {cues:HIVE_CUES, url:() => new URL("../assets/audio/hive-control.wav", import.meta.url)};
-const bankFor = name => Object.hasOwn(HIVE_CUES, name) ? hive : field;
+const bankFor = name => Object.hasOwn(SEEGSON_CUES,name) ? stationBank : Object.hasOwn(HIVE_CUES,name) ? hive : field;
 const sampleRate = 24000;
 const voices = new Set(), lastCue = new Map();
 let context, master, limiter, background, ambient, ambientName, requestedBed;
@@ -68,8 +75,9 @@ function syncBed() {
   src.start(0, src.loopStart); ambient = src; ambientName = requestedBed;
 }
 export function setFieldAmbience(name) {
-  const next = name === "duct" || name === "wind" || name === "hive" ? name : null;
+  const next = name === "duct" || name === "wind" || name === "hive" || name === "seegson" ? name : null;
   if (requestedBed && next !== requestedBed) cancelInterface();
+  if (next && requestedBed!==next && context) loadBank(bankFor(next));
   requestedBed = next;
   syncBed();
 }
@@ -85,7 +93,7 @@ function loadBank(bank) {
   }
   return bank.loading;
 }
-function unlock(name) {
+function unlock(name=requestedBed) {
   const Ctx = globalThis.AudioContext || globalThis.webkitAudioContext;
   if (!Ctx || document.hidden) return Promise.resolve();
   if (!context) {
@@ -98,10 +106,10 @@ function unlock(name) {
     refreshFieldSettings(true);
   }
   const resume = context.state === "running" ? Promise.resolve() : context.resume().catch(() => {});
-  // Prime both banks on the first gesture. A failed or slow room download never
-  // delays radio, weapons, or another sound whose own bank is ready.
+  // Prioritize the selected cue, and prime the current room and common effects.
   const ready = loadBank(bankFor(name));
-  loadBank(bankFor(name) === hive ? field : hive);
+  loadBank(field);
+  if (requestedBed) loadBank(bankFor(requestedBed));
   return Promise.all([resume, ready]).then(syncBed);
 }
 function quiet() {

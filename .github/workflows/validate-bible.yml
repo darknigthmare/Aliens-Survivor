@@ -539,3 +539,12 @@ jobs:
           name: Aliens-Survivor-assets-v117
           path: /tmp/Aliens-Survivor-assets-v117/
           if-no-files-found: error
+
+      - name: Stage v1.18 Seegson and M56 operator pack
+        run: python3 scripts/package_sprite_batch.py /tmp/Aliens-Survivor-assets-v118 --version v118
+      - name: Downloadable v1.18 art, sound and masters
+        uses: actions/upload-artifact@v4
+        with:
+          name: Aliens-Survivor-assets-v118
+          path: /tmp/Aliens-Survivor-assets-v118/
+          if-no-files-found: error

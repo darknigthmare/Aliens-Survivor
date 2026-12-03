@@ -1,6 +1,6 @@
 import {playInterfaceCue, refreshFieldSettings, setFieldAmbience} from "./field-audio.mjs";
 import {decodeWorld} from "./world-engine.mjs";
-import {SAVE_KEY,savedQueenState} from "./save.mjs";
+import {SAVE_KEY,savedContractState} from "./save.mjs";
 import {prometheus} from "./world-prometheus.mjs";
 import {sampleGamepad} from "./gamepad.mjs";
 import {hadley} from "./world-hadley.mjs";
@@ -54,8 +54,18 @@ document.querySelectorAll("[data-close]").forEach(button => {
 // use exactly the same mission IDs, illustrations and local destinations.
 const queenDestination = deploy.getAttribute("href");
 const operations = {
+  seegson: {
+    area:"Sévastopol · Secteur de transit", cover:"showroom", agency:"SEEGSON",
+    agencyName:"Service de maintenance", title:"Transit de maintenance",
+    description:"Le dernier tram attend de l’autre côté du verrou. Récupérez les pièces d’une IEM pendant que les Working Joes patrouillent dans la station.",
+    contract:"mission_seegson_lockdown", action:"Rejoindre la station", introKey:"as-intro-seegson-v1",
+    shots:[
+      {image:"showroom", place:"Sévastopol / Secteur de transit", title:"Service interrompu", line:"Derrière la vitre, le Joe suit votre passage des yeux. Le relais de l’atelier et la cellule de réserve suffiront à monter une IEM.", sound:"joeWake", bed:"seegson"},
+      {image:"platform", place:"Quai est / Ligne de service", title:"Le dernier tram", line:"La rame est à quai. Coupez le verrou avec l’IEM, puis réarmez le pupitre pour ouvrir l’accès.", sound:"carrierLink", bed:"seegson"}
+    ]
+  },
   queen: {
-    area:"LV-426 · Processeur atmosphérique", cover:"reveal", agency:"USCM",
+    contract:"mission_queen_lv426", area:"LV-426 · Processeur atmosphérique", cover:"reveal", agency:"USCM",
     agencyName:"Commandement colonial", title:"La chambre de la Reine",
     description:"Le monte-charge est votre seule issue. Rappelez la cabine avant que la Reine ne se détache de la ponte.",
     action:"Lancer le contrat", introKey:"as-intro-queen-v1",
@@ -210,8 +220,8 @@ document.addEventListener("visibilitychange", () => {
 function existingRun() {
   const world = operations[selected].world;
   if (!world) {
-    const saved = savedQueenState(read(SAVE_KEY));
-    const offline = location.protocol === "file:" ? read("as-offline-queen-result") : null;
+    const saved = savedContractState(read(SAVE_KEY), operations[selected].contract);
+    const offline = location.protocol === "file:" ? read("as-offline-" + selected + "-result") : null;
     return saved || (["playing","lost","complete"].includes(offline) ? offline : null);
   }
   const run = decodeWorld(read("aliens-survivor-expedition-1-" + world.id), world);
@@ -221,14 +231,15 @@ function existingRun() {
 }
 function setDeployLabel() {
   const run = existingRun();
-  if (selected === "queen") {
-    const target = new URL(queenDestination, document.baseURI);
+  if (operations[selected].contract) {
+    const path = selected === "queen" ? queenDestination : get("dest-" + selected).getAttribute("href");
+    const target = new URL(path, document.baseURI);
     if (run) target.searchParams.set("reprendre", "1");
     deploy.href = target.href;
   }
   deploy.querySelector("span").textContent = !run ? operations[selected].action :
     run !== "playing" ? "Revoir le bilan de mission" :
-    selected === "queen" ? "Reprendre le contrat" : "Reprendre l’expédition";
+    operations[selected].contract ? "Reprendre le contrat" : "Reprendre l’expédition";
 }
 let initial = "queen";
 try {
@@ -256,7 +267,7 @@ function pollMenu() {
   if (document.hasFocus() && !document.hidden && sample.edges.size) {
     const modal = document.querySelector("dialog[open]");
     const root = modal || document.querySelector(".command");
-    const items = [...root.querySelectorAll("button, a[href], input")].filter(el => !el.disabled);
+    const items = [...root.querySelectorAll("button, a[href], input")].filter(el => !el.disabled && !el.hidden);
     const current = document.activeElement;
     const {edges} = sample;
     const horizontal = Number(edges.has("right")) - Number(edges.has("left"));

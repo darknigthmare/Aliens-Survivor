@@ -1,10 +1,18 @@
 # Aliens: Survivor · Guide du prototype
 
-## Jouer la v1.17
+## Jouer la v1.18
+
+**Transit de maintenance** se lance depuis l’accueil. Au nord, ouvrez le casier du relais. Au sud, récupérez la cellule. À la montée de niveau, choisissez une des trois spécialités. Assemblez l’IEM à l’établi de départ, puis posez-la près du pupitre du quai. Une fois le verrou neutralisé, réarmez le pupitre et gagnez le tram à l’est. Une pose trop éloignée consomme la charge. L’établi permet de la reconstituer. **E** interagit, **R** frappe avec la matraque et **F** pose l’IEM. Chaque commande a son équivalent tactile.
+
+Dans **Extraction** ou **Archives**, sélectionner **M56** dans l’arme de départ révèle le choix de l’opérateur. Choisissez **Jenette Vasquez**, **Mark Drake** ou le Marine colonial, puis **Nouvelle partie**. La galerie permet de comparer les silhouettes à taille de jeu et de voir le déplacement des jambes pendant la visée. [Deux opérateurs et trois spécialisations](../docs/bible/150_TRANSIT_EQUIPAGE_V118.md)
+
+**Cartographie → USM Auriga** ouvre le laboratoire de clonage. Après la détention, économisez l’air dans les cuisines, puis rejoignez le quai de la Betty. [Secteurs, objectifs et sources](../docs/art/AURIGA_V118.md)
+
+## Chambre de la Reine
 
 Ouvrir **Accueil**, choisir **La chambre de la Reine**, puis **Lancer le contrat**. Le premier départ présente la passerelle, la ponte et le monte-charge. Dans le contrat, traverser la coursive vers l’est, interagir au pupitre, attendre la rupture et réarmer la sécurité au sud-est. Revenir à la cabine par la coursive nord-ouest avant la fin du décompte. Le bouton **Interagir**, la touche E et le bouton inférieur de la manette déclenchent les commandes de mission. **Sauvegarder** et **Reprendre** conservent la progression du contrat. [Parcours, attaques et références](../docs/bible/149_CHAMBRE_DE_LA_REINE_V117.md)
 
-En version hors ligne, extraire les quatre fichiers HTML dans le même dossier et ouvrir **Aliens-Survivor-Accueil.html**. Le menu donne aussi accès à Hadley et LV-223 avec leurs introductions, aux six expéditions et aux huit contrats.
+En version hors ligne, extraire les quatre fichiers HTML dans le même dossier et ouvrir **Aliens-Survivor-Accueil.html**. Le menu donne aussi accès à Hadley et LV-223 avec leurs introductions, aux expéditions et aux neuf contrats.
 
 
 Depuis la racine du dépôt, lancez `python3 -m http.server 8000` et ouvrez [l’accueil local](http://localhost:8000/prototype/accueil.html). Pour tester la version publique, lancez `python3 scripts/build_web.py`, servez le dossier `dist` et ouvrez sa racine. Les tests du jeu se lancent avec `node --test prototype/*.test.mjs`.

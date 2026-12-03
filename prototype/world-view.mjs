@@ -1,3 +1,4 @@
+import {BREATH_SECONDS,hasAir} from "./world-auriga.mjs";
 import {stormConditions} from "./world-prometheus.mjs";
 import {prepareOfflineNavigation} from "./offline-navigation.mjs";
 import {prepareFieldAudio,refreshFieldSettings} from "./field-audio.mjs";
@@ -54,9 +55,10 @@ function load(worldNext,reset=false,reload=false){
   try{saveBaseline=localStorage.getItem(key(world.id));}catch{}
   if(!reset && saveBaseline!==null)restored=decodeWorld(saveBaseline,world);
   s=restored||beginWorld(world);choice="next";custom=null;paused=false;pointer=null;acc=0;
+  document.querySelector('[data-hold="fire"]').hidden=!!world.unarmed;
   document.querySelector('[data-hold="fire"]').textContent=world.survey?"Sonde PUP":"Tirer";
-  for(const button of document.querySelectorAll('[data-act="board"],[data-act="fly"]'))button.hidden=!!world.survey;
-  $("field-commands").textContent=world.survey
+  for(const button of document.querySelectorAll('[data-act="board"],[data-act="fly"]'))button.hidden=!!world.survey || !!world.unarmed;
+  $("field-commands").textContent=world.unarmed?"Déplacez-vous avec ZQSD, WASD ou les flèches. Maj accélère la nage. E active les commandes et franchit les passages. Dans les cuisines, rejoignez les puits d’air avant de manquer de souffle. M ouvre le plan.":world.survey
     ?"Déplacez-vous avec les flèches, ZQSD ou WASD. Maj pour courir. Clic ou Espace pour sonder. E pour enregistrer un relevé ou franchir un sas. M ouvre la carte, Échap met en pause."
     :standardCommands;
   clearInputs();$("run").setAttribute("aria-pressed","false");$("world-select").value=world.id;$("world-name").textContent=world.name;$("description").textContent=world.description;
@@ -95,8 +97,8 @@ function direction(){
 const meters=n=>n>=1000?(n/1000).toLocaleString("fr-FR",{maximumFractionDigits:2})+" km":Math.round(n)+" m";
 function hud(){
   const z=getZone(world,s.zone),v=activeVehicle(s),pos=actor(s),goal=target(),via=direction();
-  $("sector").textContent=z.name;$("mode").textContent=v?VEHICLE_TYPES[v.kind].label+(v.kind==="dropship"?(v.airborne?" · En vol":" · Au sol"):""):world.survey?"Équipe scientifique · 2093":"Marine · À pied";
-  $("tracker").hidden=!!world.survey;
+  $("sector").textContent=z.name;$("mode").textContent=v?VEHICLE_TYPES[v.kind].label+(v.kind==="dropship"?(v.airborne?" · En vol":" · Au sol"):""):world.survey?"Équipe scientifique · 2093":world.unarmed?(z.airWells?"Technicien · Nage":"Technicien · À pied"):"Marine · À pied";
+  $("tracker").hidden=!!world.survey || !!world.unarmed;
   $("tracker").disabled=!!world.survey||!!v||s.result!=="playing"||paused;
   $("tracker").setAttribute("aria-pressed",String(s.trackerOn));
   $("radar").classList.toggle("tracking",s.trackerOn);
@@ -106,6 +108,14 @@ function hud(){
   $("health").textContent="Santé "+s.hp+" %";$("objective").textContent=goal.label;
   $("bearing").textContent=via?(goal.zone===s.zone?"Destination":"Passage vers "+getZone(world,via.to).name)+" · "+meters(Math.hypot(via.x-pos.x,via.y-pos.y)):"";
   $("progress").textContent=s.checked.length+" / "+world.objectives.length+" objectifs · "+s.visited.length+" / "+world.zones.length+" secteurs visités";
+  $("breath").hidden=!z.airWells;
+  if(z.airWells) {
+    const left=Math.ceil(s.breath);
+    $("breath").classList.toggle("low",left<=4);
+    $("breath-value").value=s.breath;
+    $("breath-value").max=BREATH_SECONDS;
+    $("breath-label").textContent=(hasAir(z,s.player)?"Poche d’air · ":"Apnée · ")+left+" s";
+  }
   $("survey-weather").hidden=!world.survey;
   if(world.survey){
     const states={calm:s.survey.stormAt===null?"Sonde PUP disponible · Espace":"Repli en cours · Sas du Prometheus",

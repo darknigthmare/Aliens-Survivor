@@ -1,0 +1,254 @@
+{
+  "batch": "auriga-transit",
+  "status": "integrated_reconstruction",
+  "reference": "docs/art/AURIGA_V118.md",
+  "generator": "masters/auriga/export.py",
+  "generatorSha256": "054b777ae465c7465893fca49f4a60f739f83a59223feb346cbb77ae77c6ba30",
+  "files": [
+    "docs/art/AURIGA_V118.md",
+    "prototype/world-auriga.mjs",
+    "prototype/world-auriga.test.mjs"
+  ],
+  "sprites": [
+    {
+      "id": "auriga_bronze",
+      "path": "assets/worlds/auriga/auriga_bronze.png",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "51b0cf292ebf4057016060f2cfb83756301406d6cf483e0c50d4292c2363e504",
+      "master": "masters/auriga/materials.webp",
+      "masterSha256": "62887b0522d0550783d668de69b85ee282a406270697b933f504c4801b7b8250"
+    },
+    {
+      "id": "auriga_grate",
+      "path": "assets/worlds/auriga/auriga_grate.png",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "1a34e4203c20fa072907d667fbcafb3c7c04068239a8fa8389d120e5010d28dd",
+      "master": "masters/auriga/materials.webp",
+      "masterSha256": "62887b0522d0550783d668de69b85ee282a406270697b933f504c4801b7b8250"
+    },
+    {
+      "id": "auriga_flood",
+      "path": "assets/worlds/auriga/auriga_flood.png",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "1889d7b73bee9b2acf1c37c95cec90a3c3502c5641b6ee02794ff382c58ead67",
+      "master": "masters/auriga/materials.webp",
+      "masterSha256": "62887b0522d0550783d668de69b85ee282a406270697b933f504c4801b7b8250"
+    },
+    {
+      "id": "auriga_dock",
+      "path": "assets/worlds/auriga/auriga_dock.png",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "6284cafe8dbd5e06dea8593406dd6d54b216307ed736ac28cfd25ee13f74aca4",
+      "master": "masters/auriga/materials.webp",
+      "masterSha256": "62887b0522d0550783d668de69b85ee282a406270697b933f504c4801b7b8250"
+    },
+    {
+      "id": "auriga_vat",
+      "path": "assets/worlds/auriga/auriga_vat.png",
+      "sizePx": [
+        222,
+        360
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "11910d2784a99ecca102b054a04eef10359cee527638b2e739a935a585b42fac",
+      "master": "masters/auriga/fixtures.webp",
+      "masterSha256": "71802fac970b11a184e26f0d401fa785bf1c34e470d3c0e50b7009a3740cf1b9"
+    },
+    {
+      "id": "auriga_gate",
+      "path": "assets/worlds/auriga/auriga_gate.png",
+      "sizePx": [
+        360,
+        289
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "8e4bb3b2c2d7e4952ecd9137594b66f66261aff54e598b246eabf7babf54aec9",
+      "master": "masters/auriga/fixtures.webp",
+      "masterSha256": "71802fac970b11a184e26f0d401fa785bf1c34e470d3c0e50b7009a3740cf1b9"
+    },
+    {
+      "id": "auriga_island",
+      "path": "assets/worlds/auriga/auriga_island.png",
+      "sizePx": [
+        349,
+        360
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "dc930761334f32790383e8abf7d6f92d710284007fec0957b76cd1b053a90136",
+      "master": "masters/auriga/fixtures.webp",
+      "masterSha256": "71802fac970b11a184e26f0d401fa785bf1c34e470d3c0e50b7009a3740cf1b9"
+    },
+    {
+      "id": "auriga_well",
+      "path": "assets/worlds/auriga/auriga_well.png",
+      "sizePx": [
+        344,
+        360
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "e4266f719aa7ed65bfaf43d1650f8360e968faadeb00231bf9144cac6ceab2af",
+      "master": "masters/auriga/fixtures.webp",
+      "masterSha256": "71802fac970b11a184e26f0d401fa785bf1c34e470d3c0e50b7009a3740cf1b9"
+    },
+    {
+      "id": "auriga_interlock",
+      "path": "assets/worlds/auriga/auriga_interlock.png",
+      "sizePx": [
+        250,
+        360
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "46b998645e81a8eba10358fe54d03c10d8692ac45474e849d8b92dbd197fe0b8",
+      "master": "masters/auriga/fixtures.webp",
+      "masterSha256": "71802fac970b11a184e26f0d401fa785bf1c34e470d3c0e50b7009a3740cf1b9"
+    },
+    {
+      "id": "technician_idle",
+      "path": "assets/worlds/auriga/technician_idle.png",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "306024aaf6439b7e7f53120763b7ec846e569e9ab487a01318d3e0892395599b",
+      "master": "masters/auriga/fixtures.webp",
+      "masterSha256": "71802fac970b11a184e26f0d401fa785bf1c34e470d3c0e50b7009a3740cf1b9"
+    },
+    {
+      "id": "technician_step_a",
+      "path": "assets/worlds/auriga/technician_step_a.png",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "5bfc0b10ecf0ff075941b117465ae59db771ab6463db5c0894ba55acd45d6ce5",
+      "master": "masters/auriga/crew.webp",
+      "masterSha256": "b7c2ab4da738a649a4aabd69a92444fb276d5c8e5e6ce30bd8cb539eefe7f362"
+    },
+    {
+      "id": "technician_step_b",
+      "path": "assets/worlds/auriga/technician_step_b.png",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "1d3c94cb9f6b4c9e7b57a318116920f7ff701a550acfc0093f42dd9739513196",
+      "master": "masters/auriga/crew.webp",
+      "masterSha256": "b7c2ab4da738a649a4aabd69a92444fb276d5c8e5e6ce30bd8cb539eefe7f362"
+    },
+    {
+      "id": "technician_swim_a",
+      "path": "assets/worlds/auriga/technician_swim_a.png",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "71dee26111381f146fe7cf4a5a577da37dcfee94779a9105f325e05f701d4a46",
+      "master": "masters/auriga/crew.webp",
+      "masterSha256": "b7c2ab4da738a649a4aabd69a92444fb276d5c8e5e6ce30bd8cb539eefe7f362"
+    },
+    {
+      "id": "technician_swim_b",
+      "path": "assets/worlds/auriga/technician_swim_b.png",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "12651bfc7ca1e3c659ea767531b917c7411a29f03792b3a0c8fce9f59a568e35",
+      "master": "masters/auriga/crew.webp",
+      "masterSha256": "b7c2ab4da738a649a4aabd69a92444fb276d5c8e5e6ce30bd8cb539eefe7f362"
+    },
+    {
+      "id": "xeno_swim_a",
+      "path": "assets/worlds/auriga/xeno_swim_a.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "7b025b4b3424592b46ed316a025c9c84f2196cc22097256c0aa1731bd5f70b96",
+      "master": "masters/auriga/swimmer.webp",
+      "masterSha256": "9c247b52f968ef44838cf4d75d3e58eef4f6c29cad18dfa0928e42a2337b9a1f"
+    },
+    {
+      "id": "xeno_swim_b",
+      "path": "assets/worlds/auriga/xeno_swim_b.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "bbc66dfd1e0ae4105c1128cc604c412bd086bd379d4adca989d0738a0c212d38",
+      "master": "masters/auriga/swimmer.webp",
+      "masterSha256": "9c247b52f968ef44838cf4d75d3e58eef4f6c29cad18dfa0928e42a2337b9a1f"
+    }
+  ]
+}
