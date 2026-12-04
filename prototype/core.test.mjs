@@ -27,7 +27,20 @@ test("versioned save preserves open and closed doors, objectives, RNG and upgrad
 test("restored run continues deterministically",()=>{const a=create(71);for(let i=0;i<100;i++)step(a,{x:1});const b=restoreRun(serializeRun(a));for(let i=0;i<450;i++){const input={x:i<100?1:0,y:0};step(a,input);step(b,input);if(a.state==="upgrade"){choose(a,a.offers[0]);choose(b,b.offers[0]);}}assert.equal(serializeRun(a),serializeRun(b));});
 test("corrupt or incompatible save is rejected",()=>{const s=create();const d=JSON.parse(serializeRun(s));assert.throws(()=>restoreRun("not JSON"));assert.throws(()=>restoreRun(JSON.stringify({...d,schemaVersion:99})));delete d.run.doors;assert.throws(()=>restoreRun(JSON.stringify(d)));const b=JSON.parse(serializeRun(s));b.run.p.x=-99;assert.throws(()=>restoreRun(JSON.stringify(b)));});
 
-test("twelve distinct prototype weapons and associated recipes resolve against Bible",()=>{const weapons=read("weapons").weapons,skills=read("skills");assert.equal(Object.keys(WEAPON_DEFS).length,12);for(const [id,w] of Object.entries(WEAPON_DEFS)){assert(weapons.some(x=>x.id===id&&x.passive===w.passive));assert(skills.passives.some(x=>x.id===w.passive));assert(skills.evolutions.some(x=>x.weaponId===id&&x.passiveId===w.passive&&x.name===w.evolution));assert.equal(create(1,id).p.mag,w.mag);}assert.throws(()=>create(1,"unknown"));assert(read("enemies").enemies.some(x=>x.id==="xeno_spitter_extended"));});
+test("each playable weapon and its recipe resolve against the base Bible or the Romulus supplement",()=>{
+  const romulus=read("rain-carradine.v120");
+  const weapons=[...read("weapons").weapons,romulus.weapon];
+  const skills=read("skills"),passives=[...skills.passives,romulus.passive],recipes=[...skills.evolutions,romulus.evolution];
+  assert.deepEqual(new Set(Object.keys(WEAPON_DEFS)),new Set(weapons.map(w=>w.id)));
+  for(const [id,w] of Object.entries(WEAPON_DEFS)){
+    assert(weapons.some(x=>x.id===id&&x.passive===w.passive));
+    assert(passives.some(x=>x.id===w.passive));
+    assert(recipes.some(x=>x.weaponId===id&&x.passiveId===w.passive&&x.name===w.evolution));
+    assert.equal(create(1,id).p.mag,w.mag);
+  }
+  assert.throws(()=>create(1,"unknown"));
+  assert(read("enemies").enemies.some(x=>x.id==="xeno_spitter_extended"));
+});
 test("M56 has its own ammo, cadence, and evolved pattern",()=>{const s=create(7,"weapon_m56");s.nextSpawn=99999;s.evolved=true;addEnemy(s,"warrior",s.p.x+100,s.p.y);step(s);assert.equal(s.p.ammo,59);assert.equal(s.p.cooldown,10);assert.equal(s.bullets.length,2);});
 test("M240 cone damages visible enemies and uses an independent flame effect",()=>{const s=create(3,"weapon_m240");s.nextSpawn=99999;const a=addEnemy(s,"warrior",s.p.x+90,s.p.y),b=addEnemy(s,"warrior",s.p.x+100,s.p.y+20),c=addEnemy(s,"warrior",s.p.x-125,s.p.y);step(s);assert(a.hp<34&&b.hp<34&&c.hp===34);assert.equal(s.effects.length,1);assert.equal(s.bullets.length,0);});
 test("non-M41A evolution requires its associated passive rank",()=>{const s=create(5,"weapon_pistol");s.chests.push({x:s.p.x,y:s.p.y});s.p.rank=8;s.p.cadence=5;assert(!evolve(s));s.specialization=3;assert(evolve(s));addEnemy(s,"warrior",s.p.x+110,s.p.y);s.nextSpawn=999999;step(s);assert.equal(s.bullets[0].pierce,1);});
@@ -44,7 +57,7 @@ test("flare creates persistent damaging zone rather than a bullet",()=>{const s=
 test("v2 save migrates and v3 restores simultaneous loadout",()=>{const s=create(4,"weapon_m56");s.specialization=2;const d=JSON.parse(serializeRun(s));d.schemaVersion=2;for(const k of ["supportWeapons","extraPassives","zones","mines","strikes","radarUntil","radarRange","eliteMilestones","missionId","cacheTerminals","alarmUntil"])delete d.run[k];const m=restoreRun(JSON.stringify(d));assert.equal(m.weaponId,"weapon_m56");assert.equal(m.specialization,2);assert(equipWeapon(m,"weapon_flare"));assert(raisePassive(m,"passive_phosphor"));assert.equal(serializeRun(restoreRun(serializeRun(m))),serializeRun(m));});
 test("v3 rejects duplicate weapons and excess passive slots",()=>{const s=create();assert(equipWeapon(s,"weapon_m56"));let d=JSON.parse(serializeRun(s));d.run.supportWeapons.push({...d.run.supportWeapons[0]});assert.throws(()=>restoreRun(JSON.stringify(d)));d=JSON.parse(serializeRun(s));d.run.p.cadence=1;d.run.p.armor=1;for(const id of PASSIVE_IDS.filter(id=>id!=="passive_cadence"&&id!=="passive_armor"))d.run.extraPassives[id]=1;assert.throws(()=>restoreRun(JSON.stringify(d)));});
 
-test("all twelve weapon definitions have unique passive slot identities",()=>{assert.equal(Object.keys(WEAPON_DEFS).length,12);assert.equal(PASSIVE_IDS.length,new Set(PASSIVE_IDS).size);const s=create();for(const id of Object.keys(WEAPON_DEFS).filter(k=>k!==s.weaponId).slice(0,5))assert(equipWeapon(s,id));assert(!equipWeapon(s,"weapon_mines"));});
+test("passive slots are counted once even when weapons share their affinity",()=>{assert.equal(PASSIVE_IDS.length,new Set(PASSIVE_IDS).size);const s=create();for(const id of Object.keys(WEAPON_DEFS).filter(k=>k!==s.weaponId).slice(0,5))assert(equipWeapon(s,id));assert(!equipWeapon(s,"weapon_mines"));});
 test("intermediate elite is scheduled and does not satisfy final extraction",()=>{const s=create();s.tick=ELITE_TIMES[0]*TICK-1;s.nextSpawn=999999;s.p.reload=999999;step(s);assert.deepEqual(s.eliteMilestones,[ELITE_TIMES[0]]);const elite=s.enemies.find(e=>e.type==="elite");assert(elite&&elite.finalElite===false);elite.x=s.p.x+75;elite.y=s.p.y;elite.hp=1;elite.speed=0;s.bullets.push({x:elite.x,y:elite.y,vx:0,vy:0,damage:5,life:3});step(s);assert.equal(s.chests.length,1);assert.equal(s.bossDefeated,false);step(s);assert.equal(s.eliteMilestones.length,1);});
 test("tracker pulse extends radar without dealing damage",()=>{const s=create(1,"weapon_motion_tracker");s.nextSpawn=999999;step(s);assert(s.radarUntil>s.tick);assert(s.radarRange>0);assert.equal(s.bullets.length,0);});
 test("automatic sentry creates a separate limited deployable",()=>{const s=create(1,"weapon_sentry");s.nextSpawn=999999;addEnemy(s,"warrior",s.p.x+100,s.p.y);step(s);assert.equal(s.sentries.length,1);assert(s.sentries[0].ammo<=45);assert(s.bullets.length>0);});
@@ -198,7 +211,7 @@ test("v86 vapor concealment stops automatic aim until a motion-tracker scan",()=
   const p=center(14,21),e=addEnemy(s,"ori_coolant_stalker",p.x,p.y);
   assert(e&&inCoolantBank(e.x,e.y));assert(isEnemyConcealed(s,e));
   step(s);assert.equal(s.p.ammo,30);
-  s.radarUntil=s.tick+180;assert(!isEnemyConcealed(s,e));
+  s.radarUntil=s.tick+180;s.radarRange=500;assert(!isEnemyConcealed(s,e));
   step(s);assert.equal(s.p.ammo,29);
   assert.equal(serializeRun(restoreRun(serializeRun(s))),serializeRun(s));
 });

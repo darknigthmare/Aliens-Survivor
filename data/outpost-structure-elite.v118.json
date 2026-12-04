@@ -1,0 +1,128 @@
+{
+  "version": "v1.18",
+  "source": "Avant-poste et élite de test originaux de Survivor",
+  "generator": "masters/outpost-interior/export.py",
+  "generatorSha256": "28f8662b7a456ad8e2c6064b78f5359175466ed05befb123423972ea2824b976",
+  "sprites": [
+    {
+      "id": "tunnel",
+      "path": "assets/environment/outpost_structure/tunnel.png",
+      "master": "masters/outpost-interior/structures.webp",
+      "sizePx": [
+        414,
+        416
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "e9cff9d618b70ccfaf4bfc3027adb39b46433ae376faf4bec46c3d8ae4dede1d",
+      "masterSha256": "779a8c107426b6bf9260659c13264ccaadd613082fbfce3ed847912d51c47d67"
+    },
+    {
+      "id": "scaffold",
+      "path": "assets/environment/outpost_structure/scaffold.png",
+      "master": "masters/outpost-interior/structures.webp",
+      "sizePx": [
+        416,
+        300
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "0f215ac75fd35a08c1dae2e76b9dd8dc4e21565ca3ab8d9d3f6158f1a49367ab",
+      "masterSha256": "779a8c107426b6bf9260659c13264ccaadd613082fbfce3ed847912d51c47d67"
+    },
+    {
+      "id": "rail",
+      "path": "assets/environment/outpost_structure/rail.png",
+      "master": "masters/outpost-interior/structures.webp",
+      "sizePx": [
+        416,
+        162
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "eae29b6933af30548a4d33a530f2db164a5a3aef2d36ced5d202c8e8b4e6f2d8",
+      "masterSha256": "779a8c107426b6bf9260659c13264ccaadd613082fbfce3ed847912d51c47d67"
+    },
+    {
+      "id": "hatch",
+      "path": "assets/environment/outpost_structure/hatch.png",
+      "master": "masters/outpost-interior/structures.webp",
+      "sizePx": [
+        416,
+        324
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "19d60d48618ed10054ee05d0f5a9fd70741f05e640ec145d4151155eef78ff9f",
+      "masterSha256": "779a8c107426b6bf9260659c13264ccaadd613082fbfce3ed847912d51c47d67"
+    },
+    {
+      "id": "side_a",
+      "path": "assets/enemies/outpost_elite/side_a.png",
+      "master": "masters/outpost-interior/elite.webp",
+      "sizePx": [
+        416,
+        260
+      ],
+      "pivotXY": [
+        0.64,
+        0.43
+      ],
+      "sha256": "88cf89409d118047f8aa39f964836a903571c4a61a1e76a3d01ab07790b139d5",
+      "masterSha256": "d553388ab775af57289ddd806e842d74b53ec363cfa826440d1a5d87a5037af1"
+    },
+    {
+      "id": "side_b",
+      "path": "assets/enemies/outpost_elite/side_b.png",
+      "master": "masters/outpost-interior/elite.webp",
+      "sizePx": [
+        416,
+        259
+      ],
+      "pivotXY": [
+        0.64,
+        0.43
+      ],
+      "sha256": "1953290de2327dda79ab7406dea875ec46895ff0f7c5aeebe250e9c254b46c05",
+      "masterSha256": "d553388ab775af57289ddd806e842d74b53ec363cfa826440d1a5d87a5037af1"
+    },
+    {
+      "id": "back_a",
+      "path": "assets/enemies/outpost_elite/back_a.png",
+      "master": "masters/outpost-interior/elite.webp",
+      "sizePx": [
+        130,
+        416
+      ],
+      "pivotXY": [
+        0.5,
+        0.22
+      ],
+      "sha256": "7a6015f2082103297c8812093e71ab2f91b3546a26312a70db0ab764476a0a33",
+      "masterSha256": "d553388ab775af57289ddd806e842d74b53ec363cfa826440d1a5d87a5037af1"
+    },
+    {
+      "id": "back_b",
+      "path": "assets/enemies/outpost_elite/back_b.png",
+      "master": "masters/outpost-interior/elite.webp",
+      "sizePx": [
+        139,
+        416
+      ],
+      "pivotXY": [
+        0.5,
+        0.22
+      ],
+      "sha256": "e56fb96818ae3047ec86cc4315bfa21b0e8e6613fe4a711f123b0785f05ad44b",
+      "masterSha256": "d553388ab775af57289ddd806e842d74b53ec363cfa826440d1a5d87a5037af1"
+    }
+  ]
+}

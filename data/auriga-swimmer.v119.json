@@ -1,0 +1,82 @@
+{
+  "batch": "auriga-swimmer-pursuit",
+  "status": "integrated_reconstruction",
+  "reference": "docs/art/AURIGA_SWIMMER_V119.md",
+  "generator": "masters/auriga-swimmer/export.py",
+  "generatorSha256": "0a60a0cd3c36d1bedb7ae91eae10e24144ce18e64708c728cb2ba262b88cc0bb",
+  "sprites": [
+    {
+      "id": "xeno_swim_coil",
+      "pose": "coil",
+      "facing": "east",
+      "sizePx": [
+        768,
+        384
+      ],
+      "pivotXY": [
+        0.76953125,
+        0.46875
+      ],
+      "path": "assets/worlds/auriga/xeno_swim_coil.png",
+      "master": "masters/auriga-swimmer/pursuit.webp",
+      "masterSha256": "3726310102751498b6ef6e1c78d3165dcd937351eaf79bf77f90216475f40b36",
+      "sha256": "23e0f3052de9ab8bfcd909484b90b2c678ed43ffafec2e3fc062a4a5d6fcf072"
+    },
+    {
+      "id": "xeno_swim_rush",
+      "pose": "rush",
+      "facing": "east",
+      "sizePx": [
+        768,
+        384
+      ],
+      "pivotXY": [
+        0.76953125,
+        0.46875
+      ],
+      "path": "assets/worlds/auriga/xeno_swim_rush.png",
+      "master": "masters/auriga-swimmer/pursuit.webp",
+      "masterSha256": "3726310102751498b6ef6e1c78d3165dcd937351eaf79bf77f90216475f40b36",
+      "sha256": "9c896f396be07ea4e85dce79f9a7aa8804c50e76f43b6bf65f304baf7b8fea5d"
+    },
+    {
+      "id": "xeno_swim_turn",
+      "pose": "turn",
+      "facing": "east",
+      "sizePx": [
+        768,
+        384
+      ],
+      "pivotXY": [
+        0.76953125,
+        0.46875
+      ],
+      "path": "assets/worlds/auriga/xeno_swim_turn.png",
+      "master": "masters/auriga-swimmer/pursuit.webp",
+      "masterSha256": "3726310102751498b6ef6e1c78d3165dcd937351eaf79bf77f90216475f40b36",
+      "sha256": "2ed1325b34c207644bb00b3feab6ac268a94920fa2b5a8b8813cc7721de048a3"
+    }
+  ],
+  "files": [
+    "docs/art/AURIGA_SWIMMER_V119.md",
+    "docs/art/AURIGA_SWIMMER_V119.webp",
+    "prototype/world-swimmer.mjs",
+    "prototype/world-swimmer.test.mjs",
+    "assets/audio/auriga-pursuit.wav"
+  ],
+  "audio": {
+    "path": "assets/audio/auriga-pursuit.wav",
+    "sha256": "21efe5a82d703bb233b75554b1b643611898c26eda4f1e4bb7438d506ff95fe1",
+    "format": "PCM mono s16le, 24000 Hz",
+    "cues": {
+      "swimmerCoil": [
+        0,
+        16560
+      ],
+      "swimmerRush": [
+        16992,
+        10560
+      ]
+    }
+  }
+}

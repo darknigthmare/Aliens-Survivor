@@ -125,7 +125,8 @@ for manifest in sorted((ROOT / "data").glob("*.v112.json")):
     sprites.extend(batch["sprites"])
 assert len(sprites) == len({s["path"] for s in sprites}) == 115
 assert len({s["sha256"] for s in sprites}) == len(sprites)
-for manifest in sorted((ROOT / "data").glob("*.v11[34].json")):
+v120 = sorted((ROOT / "data").glob("*.v120.json"))
+for manifest in sorted((ROOT / "data").glob("*.v11[346789].json")) + v120:
     batch = load_json(manifest)
     if "referenceRegistrySha256" in batch:
         check_reference(batch)
@@ -138,6 +139,27 @@ for manifest in sorted((ROOT / "data").glob("*.v11[34].json")):
         if "masterSha256" in sprite:
             assert sha256((ROOT / sprite["master"]).read_bytes()).hexdigest() == sprite["masterSha256"]
     sprites.extend(batch["sprites"])
+for manifest in sorted((ROOT / "data").glob("*.v11[789].json")) + v120:
+    batch = load_json(manifest)
+    if "audio" in batch:
+        bank = batch["audio"]
+        for field, checksum in (("path", "sha256"), ("generator", "generatorSha256")):
+            if field in bank:
+                assert sha256((ROOT / bank[field]).read_bytes()).hexdigest() == bank[checksum], bank[field]
+    for frame in batch.get("illustrations", []):
+        for field, checksum in (("path", "sha256"), ("master", "masterSha256")):
+            picture = (ROOT / frame[field]).read_bytes()
+            assert picture[:4] == b"RIFF" and picture[8:12] == b"WEBP", frame[field]
+            assert sha256(picture).hexdigest() == frame[checksum], frame[field]
+
+queen = load_json("data/queen-hive.v117.json")
+actor_frames = [sprite for sprite in queen["sprites"] if "pose" in sprite]
+assert len(actor_frames) == 32
+assert {(s["pose"], s["facing"]) for s in actor_frames} == {
+    (pose, direction) for pose in ("guard", "step", "coil", "lunge") for direction in directions
+}
+assert all(s["sizePx"] == [512, 512] and s["pivotXY"] == [0.5, 0.5] for s in actor_frames)
+assert {s["id"] for s in queen["sprites"] if s.get("repeat")} == {"grating", "deck", "nest", "resin"}
 paths = {s["path"] for s in sprites}
 on_disk = {p.relative_to(ROOT).as_posix() for p in (ROOT / "assets").rglob("*.png")}
 assert len(paths) == len(sprites) == len({s["sha256"] for s in sprites})

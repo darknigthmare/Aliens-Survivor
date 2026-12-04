@@ -91,3 +91,85 @@ test("the incinerator recovers after seven ticks and artwork falls back together
   bad.run.p.marineTravelHeading=4;
   assert.throws(()=>restoreRun(JSON.stringify(bad)),/orientation/);
 });
+
+test("les opérateurs du M56 conservent leur tenue, leurs appuis et leur identité après reprise", async () => {
+  const {marineTorsoImage,crewRecoil} = await import("./marine.mjs");
+  const crew = {jenette_vasquez:{}, mark_drake:{}};
+  const sprites = {crew, torso:{m56:{}}};
+  for (const id of Object.keys(crew)) {
+    const run = create(118,"weapon_m56","mission_extract",id);
+    assert.equal(marineTorsoImage(sprites,marineLayers(run).torso,id),crew[id]);
+    addEnemy(run,"warrior",run.p.x+80,run.p.y);
+    step(run,{y:1});
+    assert.equal(marineTorsoImage(sprites,marineLayers(run).torso,id),crew[id]);
+    assert.ok(crewRecoil(run)>0);
+    assert.equal(restoreRun(serializeRun(run)).crewId,id);
+    for (let i=0;i<4;i++) step(run,{y:1});
+    assert.equal(crewRecoil(run),0);
+  }
+  const legacy=JSON.parse(serializeRun(create(1,"weapon_m56")));
+  delete legacy.run.crewId;
+  assert.equal(restoreRun(JSON.stringify(legacy)).crewId,"marine");
+  legacy.run.crewId="inconnu";
+  assert.throws(()=>restoreRun(JSON.stringify(legacy)),/opérateur/);
+  assert.throws(()=>create(1,"weapon_m56","mission_hangar_patrol","mark_drake"),/incompatible/);
+});
+
+test("Hicks et Hudson conservent leur tenue de mission et affichent les deux gestes de leur équipement", async () => {
+  const {marineTorsoImage} = await import("./marine.mjs");
+  const {crewAllowed} = await import("./smartgun-crew.mjs");
+  for (const [id, weapon, ready, active] of [
+    ["dwayne_hicks","weapon_m41a","m41a","m41a_fire"],
+    ["william_hudson","weapon_motion_tracker","tracker_read","tracker_scan"]
+  ]) {
+    const run = create(119,weapon,"mission_salvage",id);
+    const sprites = {crew:{[id+"_"+ready]:{},[id+"_"+active]:{}},torso:{}};
+    assert.equal(marineLayers(run).torso,ready);
+    assert.equal(marineTorsoImage(sprites,ready,id),sprites.crew[id+"_"+ready]);
+    addEnemy(run,"warrior",run.p.x+88,run.p.y);
+    step(run,{x:1});
+    assert.equal(marineLayers(run).torso,active);
+    assert.equal(marineTorsoImage(sprites,active,id),sprites.crew[id+"_"+active]);
+    assert.notEqual(sprites.crew[id+"_"+ready],sprites.crew[id+"_"+active]);
+    const restored = restoreRun(serializeRun(run));
+    assert.equal(restored.crewId,id);
+    assert.deepEqual(marineLayers(restored),marineLayers(run));
+    assert.equal(crewAllowed(id,"weapon_m56"),false);
+  }
+});
+
+test("le cycle complet de Ripley emploie sa combinaison civile et deux poses distinctes au M240", async () => {
+  const {marineLegImage, marineTorsoImage} = await import("./marine.mjs");
+  const run = create(119,"weapon_m240","mission_extract","ellen_ripley");
+  const sprites = {crew:{},torso:{},legs:{}};
+  const cels = ["idle",...Array.from({length:8},(_,i)=>"walk_"+i),"m240","m240_brace"];
+  for (const cel of cels) sprites.crew["ellen_ripley_"+cel]={cel};
+  assert.equal(marineLegImage(sprites,"idle",run.crewId).cel,"idle");
+  const gait = new Set();
+  for (let tick=0;tick<60;tick++) {
+    step(run,{x:1});
+    const pose = marineLayers(run);
+    gait.add(marineLegImage(sprites,pose.legs,run.crewId).cel);
+    assert.equal(marineTorsoImage(sprites,pose.torso,run.crewId).cel,"m240");
+  }
+  assert.equal(gait.size,8);
+  addEnemy(run,"warrior",run.p.x+68,run.p.y);
+  step(run);
+  assert.equal(marineTorsoImage(sprites,marineLayers(run).torso,run.crewId).cel,"m240_brace");
+  assert.equal(restoreRun(serializeRun(run)).crewId,"ellen_ripley");
+});
+
+test("une arme sans buste propre à l’opérateur utilise le calque équipé disponible", async () => {
+  const {marineTorsoImage} = await import("./marine.mjs");
+  const {COLONIAL_CREW} = await import("./smartgun-crew.mjs");
+  const poses = ["m56","m56_fire","m240","m240_brace","m41a","m41a_fire","service_pistol","service_pistol_fire","unarmed","tracker_read","tracker_scan"];
+  const torso = Object.fromEntries(poses.map(pose=>[pose,{pose}]));
+  const crew = {mark_drake:{id:"Drake"},jenette_vasquez:{id:"Vasquez"}};
+  for (const operator of Object.keys(COLONIAL_CREW)) {
+    for (const pose of poses) {
+      const actual = marineTorsoImage({crew,torso},pose,operator);
+      const expected = pose.startsWith("m56") && Object.hasOwn(crew,operator) ? crew[operator] : torso[pose];
+      assert.equal(actual,expected);
+    }
+  }
+});

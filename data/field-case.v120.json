@@ -1,0 +1,80 @@
+{
+  "batch": "field-case-and-approach",
+  "status": "original_game_art",
+  "generator": "masters/v120/field-case/export.py",
+  "generatorSha256": "635d91387e89819b28905ad97f11b848d03de6fe21d83a3cf5b30b902fc43b58",
+  "sprites": [
+    {
+      "id": "field_case_closed",
+      "pose": "closed",
+      "path": "assets/equipment/field_case/closed.png",
+      "sizePx": [
+        256,
+        204
+      ],
+      "pivotXY": [
+        0.5,
+        0.82
+      ],
+      "sha256": "8257c71c7a97a91efb39edea9d3d17378161f5bb73e4e8e29f9e5735cb2178c8",
+      "master": "masters/v120/field-case/states.webp",
+      "masterSha256": "a94d5ea6d41d7eaf1896a19726f7dbe7882f64653988b7506048db838bd67e97"
+    },
+    {
+      "id": "field_case_open",
+      "pose": "open",
+      "path": "assets/equipment/field_case/open.png",
+      "sizePx": [
+        256,
+        204
+      ],
+      "pivotXY": [
+        0.5,
+        0.82
+      ],
+      "sha256": "356124b8508985dd198b925662d26a7110acf5d5b9a4e114cf2cc400fd80778e",
+      "master": "masters/v120/field-case/states.webp",
+      "masterSha256": "a94d5ea6d41d7eaf1896a19726f7dbe7882f64653988b7506048db838bd67e97"
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "renaissance_approach",
+      "path": "assets/briefing/renaissance-approach.webp",
+      "master": "assets/briefing/renaissance-approach.webp",
+      "sha256": "74e8881308edda8084d8a93527ce9b632b36839fe46238a7c723b21eda94cd57",
+      "masterSha256": "74e8881308edda8084d8a93527ce9b632b36839fe46238a7c723b21eda94cd57",
+      "sizePx": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "renaissance_docking",
+      "path": "assets/briefing/renaissance-docking.webp",
+      "master": "assets/briefing/renaissance-docking.webp",
+      "sha256": "fddc1ffeed132faa1d0f15ef798681ecef080124bb7bf3ab26c37dc6eee06c7c",
+      "masterSha256": "fddc1ffeed132faa1d0f15ef798681ecef080124bb7bf3ab26c37dc6eee06c7c",
+      "sizePx": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "renaissance_vault",
+      "path": "assets/briefing/renaissance-vault.webp",
+      "master": "assets/briefing/renaissance-vault.webp",
+      "sha256": "1817bcd56ac47e4cf77b0e130270aa98fab33cf8ef14b51a1d9ea1e8780891ee",
+      "masterSha256": "1817bcd56ac47e4cf77b0e130270aa98fab33cf8ef14b51a1d9ea1e8780891ee",
+      "sizePx": [
+        1672,
+        941
+      ]
+    }
+  ],
+  "files": [
+    "docs/bible/152_RENAISSANCE_V120.md",
+    "prototype/field-case.mjs",
+    "prototype/field-case.test.mjs"
+  ]
+}

@@ -1,13 +1,43 @@
-# Prototype technique P0 — original outpost
-Lancer depuis la racine du dépôt avec `python3 -m http.server 8000`, puis ouvrir http://localhost:8000/prototype/. Sans dépendance ni réseau externe. Tests : `node --test prototype/*.test.mjs`.
+# Aliens: Survivor · Guide du prototype
 
-Le workflow GitHub du dépôt propose aussi le téléchargement **Aliens-Survivor-hors-ligne** dans les artefacts de chaque validation réussie. Décompressez le ZIP. Ouvrez **Aliens-Survivor-Expeditions.html** pour explorer les cinq cartes ou **Aliens-Survivor.html** pour jouer aux contrats de survie. Gardez les deux fichiers dans le même dossier pour passer de l’un à l’autre. [Versions téléchargeables](https://github.com/darknigthmare/Aliens-Survivor/actions/workflows/validate-bible.yml?query=branch%3Amain)
+## Jouer la v1.20
 
-Pour construire une copie autonome à ouvrir directement dans un navigateur, lancer `python3 scripts/build_standalone.py Aliens-Survivor.html` depuis la racine. Le fichier des contrats contient les PNG utilisés pendant la partie. La commande `python3 scripts/build_standalone.py Aliens-Survivor-Expeditions.html --entry expedition.html` produit le fichier des expéditions avec ses images embarquées.
+À l’accueil, **Le dépôt de Remus** mène à Renaissance. Prélevez le cryocarburant, réglez la température et activez les **Pas feutrés** dans la jonction. Rappelez le monte-charge sur le pont de fret. Dans **Extraction** ou **Archives**, le F44AA permet de sélectionner Rain. **H**, **RB/R1** ou le bouton de la mallette permet de poser et de reprendre les soins. [Commandes, montée de niveau et sources](../docs/bible/152_RENAISSANCE_V120.md)
+
+## La route de la Betty en v1.19
+
+Dans **La route de la Betty**, entrez dans la soute depuis la passerelle. Rétractez les attaches au treuil et quittez l’Auriga depuis le poste de pilotage. Dans **Extraction** et **Archives**, choisissez votre arme, puis l’opérateur compatible. Le bruiteur se lance avec **V**, **LB/L1** ou le bouton **Bruiteur**. En transit, l’établi permet d’en reprendre. [Nouveaux parcours et contrôles](../docs/bible/151_EQUIPAGE_BETTY_V119.md)
+
+## Transit de maintenance et opérateurs M56
+
+**Transit de maintenance** se lance depuis l’accueil. Au nord, ouvrez le casier du relais. Au sud, récupérez la cellule. À la montée de niveau, choisissez une des trois spécialités. Assemblez l’IEM à l’établi de départ, puis posez-la près du pupitre du quai. Une fois le verrou neutralisé, réarmez le pupitre et gagnez le tram à l’est. Une pose trop éloignée consomme la charge. L’établi permet de la reconstituer. **E** interagit, **R** frappe avec la matraque et **F** pose l’IEM. Chaque commande a son équivalent tactile.
+
+Dans **Extraction** ou **Archives**, sélectionner **M56** dans l’arme de départ révèle le choix de l’opérateur. Choisissez **Jenette Vasquez**, **Mark Drake** ou le Marine colonial, puis **Nouvelle partie**. La galerie permet de comparer les silhouettes à taille de jeu et de voir le déplacement des jambes pendant la visée. [Deux opérateurs et trois spécialisations](../docs/bible/150_TRANSIT_EQUIPAGE_V118.md)
+
+À l’accueil, **La route de la Betty** lance le briefing de l’USM Auriga. **Cartographie → USM Auriga** ouvre directement le laboratoire de clonage. Après la détention, économisez l’air dans les cuisines, puis rejoignez le quai de la Betty. [Secteurs, objectifs et sources](../docs/art/AURIGA_V118.md)
+
+## Chambre de la Reine
+
+Ouvrir **Accueil**, choisir **La chambre de la Reine**, puis **Lancer le contrat**. Le premier départ présente la passerelle, la ponte et le monte-charge. Dans le contrat, traverser la coursive vers l’est, interagir au pupitre, attendre la rupture et réarmer la sécurité au sud-est. Revenir à la cabine par la coursive nord-ouest avant la fin du décompte. Le bouton **Interagir**, la touche E et le bouton inférieur de la manette déclenchent les commandes de mission. **Sauvegarder** et **Reprendre** conservent la progression du contrat. [Parcours, attaques et références](../docs/bible/149_CHAMBRE_DE_LA_REINE_V117.md)
+
+En version hors ligne, extraire les quatre fichiers HTML dans le même dossier et ouvrir **Aliens-Survivor-Accueil.html**. Le menu donne aussi accès à Hadley et LV-223 avec leurs introductions, aux expéditions et aux neuf contrats.
+
+
+Depuis la racine du dépôt, lancez `python3 -m http.server 8000` et ouvrez [l’accueil local](http://localhost:8000/prototype/accueil.html). Pour tester la version publique, lancez `python3 scripts/build_web.py`, servez le dossier `dist` et ouvrez sa racine. Les tests du jeu se lancent avec `node --test prototype/*.test.mjs`.
+
+Dans le pack **Aliens-Survivor-hors-ligne**, décompressez les quatre pages dans le même dossier puis ouvrez **Aliens-Survivor-Accueil.html**. L’accueil dessert les sept théâtres et les contrats. Les trois autres fichiers permettent de lancer les expéditions, les contrats et la galerie du Marine directement.
+
+Le workflow produit les quatre pages avec `scripts/build_standalone.py`. Pour créer uniquement la page des contrats, utilisez `python3 scripts/build_standalone.py Aliens-Survivor.html`. Le fichier d’entrée des autres pages est spécifié avec `--entry`. [Versions téléchargeables](https://github.com/darknigthmare/Aliens-Survivor/actions/workflows/validate-bible.yml)
 
 ## Expéditions
 
 Ouvrez `/prototype/expedition.html`. Sur Hadley, le Marine commence près du M577. Appuyez sur **V** pour prendre place. Sélectionnez un objectif, un véhicule ou un lieu dans **Destination** pour suivre sa direction et sa distance. Avec **M**, la carte complète permet de repérer les passages et de placer un repère personnel. **E** franchit une porte ou active un objectif à portée. Chaque monde dispose de sa propre sauvegarde. [Commandes, repères et cartes](../docs/bible/147_EXPEDITIONS_V114.md)
+
+Au bloc E, prenez l’ascenseur du laboratoire et suivez le repère jusqu’au tableau de secours de la salle Énergie et ventilation. **E** rétablit le courant. Rejoignez ensuite la console d’Opérations et lancez la transmission du plan. Le cercle vert délimite les huit mètres de liaison. Une cloison ou une sortie du périmètre suspend la copie. Vous pouvez reculer, reprendre la liaison et tirer pendant les dix-huit secondes de transfert. Un cercle ambre et un message signalent chaque conduit avant la sortie d’un Guerrier. La griffe se prépare dans un secteur visible puis frappe dans la direction annoncée. Un pas de côté permet de l’éviter. La carte et la sauvegarde suivent chaque étape. Cette intervention est une mission originale conçue dans la reconstitution du bloc E.
+
+À pied avec un Marine, **T** ou **Détecteur M314** affiche le boîtier à la place de la mini-carte. Orientez le buste vers la zone à examiner. Chaque balayage échantillonne les déplacements dans le demi-disque avant de 30 m. Le premier écho donne la distance et le relèvement par rapport au Marine. La cadence s’accélère à l’approche d’un contact. Le tir remet le M41A en main, **M** ouvre toujours la carte du secteur. Le boîtier reprend la [vue de face enregistrée](../data/motion-tracker-viewer.v107.json). La portée, les temporisations et les angles de détection sont des valeurs de jeu.
+
+Si deux onglets modifient la même expédition, l’onglet dont la copie a vieilli passe en pause. **Recharger la sauvegarde** rouvre le point enregistré par l’autre onglet. Une sauvegarde illisible reste disponible tant que vous ne confirmez pas **Recommencer**. Après la fin de l’expédition de Hadley, l’accueil donne accès à son bilan.
 
 ## Patrouille du hangar
 

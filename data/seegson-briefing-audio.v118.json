@@ -1,0 +1,115 @@
+{
+  "batch": "seegson-briefing-audio",
+  "status": "integrated_reconstruction",
+  "generator": "masters/mission-films/export.py",
+  "generatorSha256": "240e848031c3f6b0f7b979427223e563025b1676004e78916db9473dfeef4e6d",
+  "files": [
+    "masters/seegson-equipment/sound.py",
+    "assets/audio/seegson-maintenance.wav",
+    "prototype/field-audio.mjs",
+    "prototype/accueil.mjs",
+    "masters/mission-films/seegson-showroom.webp",
+    "assets/briefing/seegson-showroom.webp",
+    "masters/mission-films/seegson-platform.webp",
+    "assets/briefing/seegson-platform.webp"
+  ],
+  "illustrations": [
+    {
+      "id": "seegson_showroom",
+      "master": "masters/mission-films/seegson-showroom.webp",
+      "path": "assets/briefing/seegson-showroom.webp",
+      "sizePx": [
+        1672,
+        941
+      ],
+      "masterSha256": "41b696e00fc93c4b1d580c42eac031def9e583192a70b58890520700fda93655",
+      "sha256": "d3fad0aeb650fa21cb02900accf0729b6e2417c02b21855ce2192c80867353f9"
+    },
+    {
+      "id": "seegson_platform",
+      "master": "masters/mission-films/seegson-platform.webp",
+      "path": "assets/briefing/seegson-platform.webp",
+      "sizePx": [
+        1672,
+        941
+      ],
+      "masterSha256": "0d0eb50ce2a410d661262688dc44e23debb56a664f4fd6432cff8f4593791506",
+      "sha256": "70989a6a2735c64d67f1b70c2fcb583c9664edfa1ecc3a8504fa2832b437fc18"
+    }
+  ],
+  "audio": {
+    "path": "assets/audio/seegson-maintenance.wav",
+    "sha256": "c8074edfd581f16d68212ae0ef036bf45aafd942e5db6a86712b720d605d6524",
+    "generator": "masters/seegson-equipment/sound.py",
+    "generatorSha256": "a91004b02c826a9fffffef4a0c4242fb1d187a4fa1c86e07f4ef9ab2697f55ab",
+    "format": "PCM mono s16le, 24000 Hz",
+    "offsetUnit": "source samples",
+    "cues": {
+      "joeWake": [
+        0,
+        20640
+      ],
+      "joeWindup": [
+        21072,
+        12000
+      ],
+      "joeImpact": [
+        33504,
+        10080
+      ],
+      "joeStun": [
+        44016,
+        16800
+      ],
+      "joeDown": [
+        61248,
+        21120
+      ],
+      "batonStrike": [
+        82800,
+        5760
+      ],
+      "batonHit": [
+        88992,
+        9360
+      ],
+      "empCraft": [
+        98784,
+        14400
+      ],
+      "empPlace": [
+        113616,
+        8640
+      ],
+      "empArm": [
+        122688,
+        10800
+      ],
+      "empPulse": [
+        133920,
+        22560
+      ],
+      "seegsonRestore": [
+        156912,
+        22320
+      ],
+      "rankUp": [
+        179664,
+        19200
+      ],
+      "rankChoose": [
+        199296,
+        10080
+      ],
+      "seegson": [
+        209808,
+        96000
+      ]
+    },
+    "ambience": "seegson",
+    "unusedSourceCues": [
+      "joeDown"
+    ]
+  },
+  "sprites": []
+}

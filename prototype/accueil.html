@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1014">
+  <title>Aliens: Survivor · Sélection de mission</title>
+  <link rel="stylesheet" href="./accueil.css">
+</head>
+<body>
+<div class="command">
+  <div class="panorama" aria-hidden="true"><img id="backdrop" src="../assets/briefing/queen-hive.webp" alt="" fetchpriority="high"></div>
+  <header class="utility">
+    <div class="insignia"><i class="chevrons" aria-hidden="true"></i><b id="agency">USCM</b><span id="agency-name">Commandement colonial</span></div>
+    <button class="utility-button" id="settings-open"><i class="sliders" aria-hidden="true"></i>Réglages</button>
+  </header>
+  <main class="landing">
+    <div class="title-block">
+      <h1 id="game-title"><span class="aliens">ALIENS</span><span class="survivor">SURVIVOR</span></h1>
+      <section id="operation" role="tabpanel" aria-labelledby="select-queen" tabindex="0">
+        <p class="eyebrow"><i></i><span id="mission-place">LV-426 · Processeur atmosphérique</span></p>
+        <h2 id="mission-title">La chambre de la Reine</h2>
+        <p class="premise" id="mission-description">Le monte-charge est votre seule issue. Rappelez la cabine avant que la Reine ne se détache de la ponte.</p>
+        <div class="launch">
+          <a class="primary" id="deploy" href="./index.html?contrat=mission_queen_lv426"><i class="play" aria-hidden="true"></i><span>Lancer le contrat</span></a>
+          <button class="secondary" id="replay"><span aria-hidden="true">▷</span> Voir l’introduction</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <nav class="mission-rail" aria-label="Choix de mission">
+    <div class="rail-head"><h2>Missions</h2><div><button id="theatres-open">Cartographie <i class="open-mark" aria-hidden="true"></i></button><a href="./index.html">Tous les contrats <i class="open-mark" aria-hidden="true"></i></a></div></div>
+    <div class="operation-tabs" role="tablist" aria-label="Missions en vedette">
+      <button class="op-card" id="select-renaissance" role="tab" aria-controls="operation" aria-selected="false" tabindex="-1" data-op="renaissance">
+        <img src="../assets/briefing/renaissance-approach.webp" alt=""><span><small>Expédition · Romulus</small><b>Le dépôt de Remus</b></span>
+      </button>
+      <button class="op-card" id="select-queen" role="tab" aria-controls="operation" aria-selected="true" tabindex="0" data-op="queen">
+        <img src="../assets/briefing/queen-gantry.webp" alt=""><span><small>Contrat de survie</small><b>La chambre de la Reine</b></span>
+      </button>
+      <button class="op-card" id="select-hadley" role="tab" aria-controls="operation" aria-selected="false" tabindex="-1" data-op="hadley">
+        <img src="../assets/briefing/hadleys-hope-exterior.webp" alt=""><span><small>Expédition · LV-426</small><b>Hadley’s Hope</b></span>
+      </button>
+      <button class="op-card" id="select-lv223" role="tab" aria-controls="operation" aria-selected="false" tabindex="-1" data-op="lv223">
+        <img src="../assets/briefing/lv223-valley.webp" alt=""><span><small>Reconnaissance · LV-223</small><b>La vallée des tertres</b></span>
+      </button>
+      <button class="op-card" id="select-seegson" role="tab" aria-controls="operation" aria-selected="false" tabindex="-1" data-op="seegson">
+        <img src="../assets/briefing/seegson-showroom.webp" alt=""><span><small>Contrat · Sévastopol</small><b>Transit de maintenance</b></span>
+      </button>
+      <button class="op-card" id="select-auriga" role="tab" aria-controls="operation" aria-selected="false" tabindex="-1" data-op="auriga">
+        <img src="../assets/briefing/auriga-laboratory.webp" alt=""><span><small>Expédition · Auriga</small><b>La route de la Betty</b></span>
+      </button>
+    </div>
+    <a id="dest-seegson" href="./index.html?contrat=mission_seegson_lockdown" hidden>Transit de maintenance</a>
+  </nav>
+</div>
+<dialog id="settings" aria-labelledby="settings-title" class="panel">
+  <div class="panel-heading"><h2 id="settings-title">Réglages</h2><button class="close" aria-label="Fermer les réglages" data-close>×</button></div>
+  <label class="setting" for="volume"><span>Volume des effets</span><output id="volume-value" for="volume">65 %</output></label>
+  <input id="volume" type="range" min="0" max="100" step="5" value="65">
+  <label class="check"><input type="checkbox" id="reduced"> Réduire les mouvements et les effets</label>
+  <button class="minor" id="test-sound">Tester le son</button>
+</dialog>
+<dialog id="theatres" aria-labelledby="theatres-title" class="panel">
+  <div class="panel-heading"><h2 id="theatres-title">Théâtres d’opérations</h2><button class="close" aria-label="Fermer la cartographie" data-close>×</button></div>
+  <ul class="destinations">
+    <li><a id="dest-renaissance" href="./expedition.html?monde=renaissance"><span>Station Renaissance</span><small>De Remus au monte-charge de Romulus</small></a></li>
+    <li><a id="dest-hadley" href="./expedition.html?monde=hadley"><span>Hadley’s Hope</span><small>LV-426</small></a></li>
+    <li><a href="./expedition.html?monde=fury161"><span>Fiorina 161</span><small>Fonderie</small></a></li>
+    <li><a id="dest-lv223" href="./expedition.html?monde=lv223"><span>LV-223</span><small>Installation des Ingénieurs</small></a></li>
+    <li><a href="./expedition.html?monde=planet4"><span>Planète 4</span><small>Cité des Ingénieurs</small></a></li>
+    <li><a href="./expedition.html?monde=nostromo"><span>USCSS Nostromo</span><small>Remorqueur</small></a></li>
+    <li><a id="dest-auriga" href="./expedition.html?monde=auriga"><span>USM Auriga</span><small>Des cuves au cockpit de la Betty</small></a></li>
+    <li><a href="./expedition.html?monde=sevastopol"><span>Sévastopol</span><small>Tour SciMed</small></a></li>
+  </ul>
+</dialog>
+<dialog id="intro" aria-labelledby="shot-title">
+  <div class="cinema">
+    <div class="stills" aria-hidden="true">
+      <img id="still-renaissance-approach" src="../assets/briefing/renaissance-approach.webp" decoding="async" alt="">
+      <img id="still-renaissance-docking" src="../assets/briefing/renaissance-docking.webp" decoding="async" alt="">
+      <img id="still-renaissance-vault" src="../assets/briefing/renaissance-vault.webp" decoding="async" alt="">
+      <img id="still-auriga-lab" src="../assets/briefing/auriga-laboratory.webp" decoding="async" alt="">
+      <img id="still-betty-flight-deck" src="../assets/briefing/betty-flight-deck.webp" decoding="async" alt="">
+      <img id="still-auriga-galley" src="../assets/briefing/auriga-galley.webp" decoding="async" alt="">
+      <img id="still-showroom" src="../assets/briefing/seegson-showroom.webp" decoding="async" alt="">
+      <img id="still-platform" src="../assets/briefing/seegson-platform.webp" decoding="async" alt="">
+      <img id="still-gantry" src="../assets/briefing/queen-gantry.webp" decoding="async" alt="">
+      <img id="still-reveal" src="../assets/briefing/queen-hive.webp" decoding="async" alt="">
+      <img id="still-lift" src="../assets/briefing/queen-lift.webp" decoding="async" alt="">
+      <img id="still-approach" src="../assets/briefing/cheyenne-approach.webp" decoding="async" alt="">
+      <img id="still-colony" src="../assets/briefing/hadleys-hope-exterior.webp" decoding="async" alt="">
+      <img id="still-operations" src="../assets/briefing/hadleys-hope-operations.webp" decoding="async" alt="">
+      <img id="still-valley" src="../assets/briefing/lv223-valley.webp" decoding="async" alt="">
+      <img id="still-ampoules" src="../assets/briefing/lv223-chamber.webp" decoding="async" alt="">
+    </div>
+    <div class="cinema-top"><span class="meta" id="film-label">Enregistrement de mission</span><button class="utility-button" id="skip">Passer l’introduction</button></div>
+    <div class="subtitles" aria-live="polite" aria-atomic="true"><div class="eyebrow" id="shot-place"></div><h2 id="shot-title"></h2><p id="shot-line"></p></div>
+    <div class="transport"><div id="timeline" aria-label="Plans de l’introduction"></div><button id="hold" class="minor">Pause</button><button id="advance" class="minor">Plan suivant</button></div>
+  </div>
+</dialog>
+<script type="module" src="./accueil.mjs"></script>
+</body></html>

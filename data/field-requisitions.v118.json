@@ -1,0 +1,263 @@
+{
+  "version": "v1.18",
+  "generator": "masters/field-requisitions/export.py",
+  "generatorSha256": "94bba4e1640acd60da0e06ab83b2966c65f665c4a0f0cde00daebc3c368939bd",
+  "sprites": [
+    {
+      "id": "m41a",
+      "path": "assets/requisitions/m41a.png",
+      "master": "masters/field-requisitions/armory.webp",
+      "masterSha256": "402bac8569d957c9829771bf198b6fe6561cd6cdf4aad1aa2afb8ac87ffcdc2c",
+      "sha256": "c88a56fd9ef8c0be191f95c017df73a9d47c9d213c23b8070d46682d4797dbf6",
+      "sizePx": [
+        256,
+        160
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "m56",
+      "path": "assets/requisitions/m56.png",
+      "master": "masters/field-requisitions/armory.webp",
+      "masterSha256": "402bac8569d957c9829771bf198b6fe6561cd6cdf4aad1aa2afb8ac87ffcdc2c",
+      "sha256": "2fa4bb0cb6ce6c57f3997cba4cfa0df7cfca98bdf26eb06a530676c12639ac6f",
+      "sizePx": [
+        256,
+        160
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "m240",
+      "path": "assets/requisitions/m240.png",
+      "master": "masters/field-requisitions/armory.webp",
+      "masterSha256": "402bac8569d957c9829771bf198b6fe6561cd6cdf4aad1aa2afb8ac87ffcdc2c",
+      "sha256": "67da063262400f0941c047f68442baf871c9153730c1d9441e3553b7b1c73e7a",
+      "sizePx": [
+        256,
+        160
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "pistol",
+      "path": "assets/requisitions/pistol.png",
+      "master": "masters/field-requisitions/armory.webp",
+      "masterSha256": "402bac8569d957c9829771bf198b6fe6561cd6cdf4aad1aa2afb8ac87ffcdc2c",
+      "sha256": "3a27cf1785f7b40c300742d486a3cc88cf919674630071b0d806fd704dd141ab",
+      "sizePx": [
+        256,
+        160
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "grenades",
+      "path": "assets/requisitions/grenades.png",
+      "master": "masters/field-requisitions/armory.webp",
+      "masterSha256": "402bac8569d957c9829771bf198b6fe6561cd6cdf4aad1aa2afb8ac87ffcdc2c",
+      "sha256": "c2b7efaa728cbb8c62e376828ab5104fdb1a196965aa49a916bd8b225c9e45c3",
+      "sizePx": [
+        256,
+        160
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "flare",
+      "path": "assets/requisitions/flare.png",
+      "master": "masters/field-requisitions/armory.webp",
+      "masterSha256": "402bac8569d957c9829771bf198b6fe6561cd6cdf4aad1aa2afb8ac87ffcdc2c",
+      "sha256": "9b5c5a14626c1a1c1d027f6ae970ba76e28c606c83cfe1f5c95a7b93233b6e09",
+      "sizePx": [
+        256,
+        160
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "sentry",
+      "path": "assets/requisitions/sentry.png",
+      "master": "masters/field-requisitions/support.webp",
+      "masterSha256": "fd650538b1afce91d3ea92508eb9fd90d5e8c0c2c34981212dd30d9bc92d5b54",
+      "sha256": "46dac238d6099a1ce41669cecf60c39f3428ec0601c0a130f677bf9c715f3ed6",
+      "sizePx": [
+        256,
+        160
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "motion_tracker",
+      "path": "assets/requisitions/motion_tracker.png",
+      "master": "masters/field-requisitions/support.webp",
+      "masterSha256": "fd650538b1afce91d3ea92508eb9fd90d5e8c0c2c34981212dd30d9bc92d5b54",
+      "sha256": "98ae453bc682264836c00ba5d2f68a093b2d323a82b9034cc81be326529982f6",
+      "sizePx": [
+        256,
+        160
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "mines",
+      "path": "assets/requisitions/mines.png",
+      "master": "masters/field-requisitions/support.webp",
+      "masterSha256": "fd650538b1afce91d3ea92508eb9fd90d5e8c0c2c34981212dd30d9bc92d5b54",
+      "sha256": "e4747fae9ef371c6fc1b973bf4166a699ecc70edd29ede02ff679dfb80fb37af",
+      "sizePx": [
+        256,
+        160
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "apc_support",
+      "path": "assets/requisitions/apc_support.png",
+      "master": "masters/field-requisitions/support.webp",
+      "masterSha256": "fd650538b1afce91d3ea92508eb9fd90d5e8c0c2c34981212dd30d9bc92d5b54",
+      "sha256": "a662b594b633b9e138393d836dbf9afb309edb0cc8c44db0ece64b81f3c823f7",
+      "sizePx": [
+        256,
+        160
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "em_pulse",
+      "path": "assets/requisitions/em_pulse.png",
+      "master": "masters/field-requisitions/support.webp",
+      "masterSha256": "fd650538b1afce91d3ea92508eb9fd90d5e8c0c2c34981212dd30d9bc92d5b54",
+      "sha256": "5e150a49ec36b0ecca6764deab0bcf5834fb8ee656269eaf0366df78d2aff8cb",
+      "sizePx": [
+        256,
+        160
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "acid_neutralizer",
+      "path": "assets/requisitions/acid_neutralizer.png",
+      "master": "masters/field-requisitions/support.webp",
+      "masterSha256": "fd650538b1afce91d3ea92508eb9fd90d5e8c0c2c34981212dd30d9bc92d5b54",
+      "sha256": "510ec556ea3584654e09373d367ad73604ffb611c250c920afb96777da89a816",
+      "sizePx": [
+        256,
+        160
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "circuit",
+      "path": "assets/requisitions/circuit.png",
+      "master": "masters/seegson-equipment/art/fieldkit.webp",
+      "masterSha256": "709366c6d8c21fdd6fc2127a534d8d81386d05ffdda38ee3faca5a962b953069",
+      "sha256": "c121fe708320a2ba184c17af84d875446d69fe2501ac40da03351afb3ffd9456",
+      "sizePx": [
+        256,
+        160
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "supply",
+      "path": "assets/requisitions/supply.png",
+      "master": "masters/seegson-equipment/art/fieldkit.webp",
+      "masterSha256": "709366c6d8c21fdd6fc2127a534d8d81386d05ffdda38ee3faca5a962b953069",
+      "sha256": "a99d398d27f8ea99b826800d9702cf5fb4156e730d1e244cbc1024ec5ea4a92a",
+      "sizePx": [
+        256,
+        160
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "cell",
+      "path": "assets/requisitions/cell.png",
+      "master": "masters/seegson-equipment/art/fieldkit.webp",
+      "masterSha256": "709366c6d8c21fdd6fc2127a534d8d81386d05ffdda38ee3faca5a962b953069",
+      "sha256": "3713d255fd892d8074a170f4c8743a534bd1cbf881b5dc8e8663191c5e920be5",
+      "sizePx": [
+        256,
+        160
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "protection",
+      "path": "assets/requisitions/protection.png",
+      "master": "masters/seegson-equipment/art/fieldkit.webp",
+      "masterSha256": "709366c6d8c21fdd6fc2127a534d8d81386d05ffdda38ee3faca5a962b953069",
+      "sha256": "74f206953c3ecd08f389e0a4e488016661435fb8d2298bf277044a8c2c29bbd0",
+      "sizePx": [
+        256,
+        160
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "medicine",
+      "path": "assets/requisitions/medicine.png",
+      "master": "masters/seegson-equipment/art/fieldkit.webp",
+      "masterSha256": "709366c6d8c21fdd6fc2127a534d8d81386d05ffdda38ee3faca5a962b953069",
+      "sha256": "437042b74060c892df78492883300e45d50c38c89597e294db66a3e04886d5c8",
+      "sizePx": [
+        256,
+        160
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    }
+  ],
+  "review": "Illustrations de sélection. Les accessoires USCM sont reconstruits pour ces cartes. Mine, soutien APC et consommables sont des interprétations propres au prototype."
+}

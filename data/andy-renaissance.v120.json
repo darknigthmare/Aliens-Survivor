@@ -1,0 +1,95 @@
+{
+  "batch": "andy_station_renaissance",
+  "entity": "andy",
+  "continuity": "F24",
+  "generator": "masters/andy-renaissance/export.py",
+  "generatorSha256": "2a69b8026c9178c55a302e754c9e1445e032bd43c7f28d72650368b750c248af",
+  "sources": [
+    "https://nofilmschool.com/carlos-rosario-alien-romulus",
+    "https://www.caftcad.com/alien-romulus"
+  ],
+  "files": [
+    "docs/art/ANDY_RENAISSANCE_V120.md",
+    "docs/art/ANDY_RENAISSANCE_V120.webp",
+    "prototype/world-renaissance.mjs",
+    "prototype/world-renaissance.test.mjs"
+  ],
+  "sprites": [
+    {
+      "id": "waiting",
+      "path": "assets/characters/andy_renaissance/waiting.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "sha256": "528c06ff567fe06c0ba9f873a5af0fdc2652faf53094bb2368482bdd963c8d96",
+      "master": "masters/andy-renaissance/gestures.webp",
+      "masterSha256": "8bd576b0469461d7f4454dd7a47222d33777cd4002d7a0ca573524a4e93a8eae",
+      "pose": "waiting",
+      "facing": "east",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "anchorSourcePx": [
+        263,
+        355
+      ]
+    },
+    {
+      "id": "reach",
+      "path": "assets/characters/andy_renaissance/reach.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "sha256": "73a9f060d769912e5587703e3f0b0b8c24f2692ba7f1ff0884a07fcfa61f8906",
+      "master": "masters/andy-renaissance/gestures.webp",
+      "masterSha256": "8bd576b0469461d7f4454dd7a47222d33777cd4002d7a0ca573524a4e93a8eae",
+      "pose": "reach",
+      "facing": "east",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "anchorSourcePx": [
+        941,
+        355
+      ]
+    },
+    {
+      "id": "press",
+      "path": "assets/characters/andy_renaissance/press.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "sha256": "2bb8356ff7ff6f697a386ece19d0c656ac97982602cfaa8432d14f806724324e",
+      "master": "masters/andy-renaissance/gestures.webp",
+      "masterSha256": "8bd576b0469461d7f4454dd7a47222d33777cd4002d7a0ca573524a4e93a8eae",
+      "pose": "press",
+      "facing": "east",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "anchorSourcePx": [
+        1619,
+        355
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "andy_portrait",
+      "path": "assets/characters/andy_renaissance/portrait.webp",
+      "sizePx": [
+        146,
+        190
+      ],
+      "sha256": "d009d7f2bd652bf0da8697eeb79d11da3aa86b953894682de1ec8d8d677eb999",
+      "master": "masters/andy-renaissance/portrait.webp",
+      "masterSha256": "81a827a8ecfb697b36757a033e32912eb878aab44f8f911f09175fca56813ae2"
+    }
+  ]
+}

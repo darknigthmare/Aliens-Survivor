@@ -1,0 +1,76 @@
+{
+  "version": "v1.19",
+  "sourceWork": "Aliens (1986)",
+  "sizePx": [
+    512,
+    512
+  ],
+  "authoredFacing": "east",
+  "files": [
+    "docs/art/COLONIAL_CREW_V119.webp",
+    "docs/bible/151_EQUIPAGE_BETTY_V119.md"
+  ],
+  "sources": [
+    "https://harryharris.com/armour.htm",
+    "https://harryharris.com/tracker.htm",
+    "https://propstoreauction.com/lot-details/index/catalog/318/lot/95518",
+    "https://propstoreauction.com/auctions/catalog/id/318?page=1&view=comp"
+  ],
+  "review": "Bustes dessinés en deux poses par opérateur, jambes animées partagées. Hicks porte le fourreau dorsal et le M41A. Hudson porte le casque, la lampe et le détecteur. Le moniteur de Hudson paraît presque axial dans cette vue et sa gestuelle est reconstituée. Marquages de cuirasse et visages occultés sous cet angle. Échelle film et teintes à vérifier.",
+  "generator": "masters/v119/colonial-crew/export.py",
+  "generatorSha256": "298d76bba4d8646f921ed70ff67636854fce4e6cf962c9552220c4547fa42f21",
+  "sprites": [
+    {
+      "id": "dwayne_hicks_m41a",
+      "pose": "m41a",
+      "operator": "dwayne_hicks",
+      "path": "assets/characters/colonial_crew/dwayne_hicks_m41a.png",
+      "sha256": "9a9e672427830448aef2fb96a0bf06e3805613612c943ecbf1e135336c24f74f",
+      "master": "masters/v119/colonial-crew/dwayne_hicks.webp",
+      "masterSha256": "77329e515535c448da9f6ef1b3550208930ae84f4ee65abcefb0d98fb0bca79a",
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "dwayne_hicks_m41a_fire",
+      "pose": "m41a_fire",
+      "operator": "dwayne_hicks",
+      "path": "assets/characters/colonial_crew/dwayne_hicks_m41a_fire.png",
+      "sha256": "f6b5b1fcfe5b7185a016ee39935c2c8b71698f7c9592d09b7b1308a66e102716",
+      "master": "masters/v119/colonial-crew/dwayne_hicks.webp",
+      "masterSha256": "77329e515535c448da9f6ef1b3550208930ae84f4ee65abcefb0d98fb0bca79a",
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "william_hudson_tracker_read",
+      "pose": "tracker_read",
+      "operator": "william_hudson",
+      "path": "assets/characters/colonial_crew/william_hudson_tracker_read.png",
+      "sha256": "67a158aa68f04c29e9f5544bed19726166c848ae56895693b36f2ec40a98bce3",
+      "master": "masters/v119/colonial-crew/william_hudson.webp",
+      "masterSha256": "691bd7ae1f09ee94457e362777b387646db41c04f5908dace34d2d227c9163e6",
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "william_hudson_tracker_scan",
+      "pose": "tracker_scan",
+      "operator": "william_hudson",
+      "path": "assets/characters/colonial_crew/william_hudson_tracker_scan.png",
+      "sha256": "ca63aae30ec95c8180641c75b10d8351931797f869fd5920c5f95a97fa12239c",
+      "master": "masters/v119/colonial-crew/william_hudson.webp",
+      "masterSha256": "691bd7ae1f09ee94457e362777b387646db41c04f5908dace34d2d227c9163e6",
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    }
+  ]
+}

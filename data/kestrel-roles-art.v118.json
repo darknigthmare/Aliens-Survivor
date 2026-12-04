@@ -1,0 +1,2296 @@
+{
+  "batch": "kestrel-role-art",
+  "status": "integrated_original_design",
+  "referenceRegistry": "data/kestrel-sprite-production-v89.json",
+  "referenceRegistrySha256": "9d81a2cc624dc883880d6de8198a0bf69364bd879781909f5d10bc27d71cc5db",
+  "generator": "masters/kestrel-roles/export.py",
+  "generatorSha256": "cf43eff33ab92063632d030effb4a93ceb0a80b9f1bcf8b27e8f335ba893c6b6",
+  "files": [
+    "masters/kestrel-roles/crop-boxes.json",
+    "prototype/kestrel-art.mjs",
+    "docs/art/KESTREL_V118.md",
+    "docs/art/KESTREL_V118.webp"
+  ],
+  "sprites": [
+    {
+      "id": "ori_duct_stalker.east.locomotion",
+      "entity": "ori_duct_stalker",
+      "design": "kestrel83-01",
+      "facing": "east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_duct_stalker/east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "3ba708a694f04012335b1b3d397198be8020bd36e81093dbbf3be77848c1a73e",
+      "master": "masters/kestrel-roles/ori_duct_stalker.webp",
+      "masterSha256": "78007bb44cdd74c4e790ca29c7773316286c3b6de7841c90194b26c0067a063c"
+    },
+    {
+      "id": "ori_duct_stalker.north_east.locomotion",
+      "entity": "ori_duct_stalker",
+      "design": "kestrel83-01",
+      "facing": "north_east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_duct_stalker/north_east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "39719ca73005a3e0f7fd4eb8c9f2c3b7b7862dd4262b8ccf0f808518e6535289",
+      "master": "masters/kestrel-roles/ori_duct_stalker.webp",
+      "masterSha256": "78007bb44cdd74c4e790ca29c7773316286c3b6de7841c90194b26c0067a063c"
+    },
+    {
+      "id": "ori_duct_stalker.south_east.locomotion",
+      "entity": "ori_duct_stalker",
+      "design": "kestrel83-01",
+      "facing": "south_east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_duct_stalker/south_east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "c3f3fc1a795c2960ff6cd21e04137bb8a1087cff4be9154833302c51237f6fea",
+      "master": "masters/kestrel-roles/ori_duct_stalker.webp",
+      "masterSha256": "78007bb44cdd74c4e790ca29c7773316286c3b6de7841c90194b26c0067a063c"
+    },
+    {
+      "id": "ori_duct_stalker.east.attack_telegraph",
+      "entity": "ori_duct_stalker",
+      "design": "kestrel83-01",
+      "facing": "east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_duct_stalker/east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "d300d8655fa64008fc6e775778226f60b709df7a0e930e52b18dc1269b5a3d89",
+      "master": "masters/kestrel-roles/ori_duct_stalker.webp",
+      "masterSha256": "78007bb44cdd74c4e790ca29c7773316286c3b6de7841c90194b26c0067a063c"
+    },
+    {
+      "id": "ori_duct_stalker.north_east.attack_telegraph",
+      "entity": "ori_duct_stalker",
+      "design": "kestrel83-01",
+      "facing": "north_east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_duct_stalker/north_east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "ae8c8b045d88aa13b0a192d066ec418f6114ba4ee28fec731d0c856cad0f4cb5",
+      "master": "masters/kestrel-roles/ori_duct_stalker.webp",
+      "masterSha256": "78007bb44cdd74c4e790ca29c7773316286c3b6de7841c90194b26c0067a063c"
+    },
+    {
+      "id": "ori_duct_stalker.south_east.attack_telegraph",
+      "entity": "ori_duct_stalker",
+      "design": "kestrel83-01",
+      "facing": "south_east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_duct_stalker/south_east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "a8c197eddb0e795d6fa1924fd13e3186aabe2b0ced94d7bb4b9123970f8a89bb",
+      "master": "masters/kestrel-roles/ori_duct_stalker.webp",
+      "masterSha256": "78007bb44cdd74c4e790ca29c7773316286c3b6de7841c90194b26c0067a063c"
+    },
+    {
+      "id": "ori_resin_worker.east.locomotion",
+      "entity": "ori_resin_worker",
+      "design": "kestrel-resin-mason",
+      "facing": "east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_resin_worker/east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "44b59668e2c795bd5a19a41ce3b15d014a90f4bd83a66a2effb9b6d13e8be4e5",
+      "master": "masters/kestrel-roles/ori_resin_worker.webp",
+      "masterSha256": "80d4b0440549a05d94c64c951336b808668f57a0d9bfb6a56e15b50ef3408c04"
+    },
+    {
+      "id": "ori_resin_worker.north_east.locomotion",
+      "entity": "ori_resin_worker",
+      "design": "kestrel-resin-mason",
+      "facing": "north_east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_resin_worker/north_east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "91d9888e622a2b636d13fdce2eeec50e8ed1942e0d82e5b3ec00d12e4df3e0ad",
+      "master": "masters/kestrel-roles/ori_resin_worker.webp",
+      "masterSha256": "80d4b0440549a05d94c64c951336b808668f57a0d9bfb6a56e15b50ef3408c04"
+    },
+    {
+      "id": "ori_resin_worker.south_east.locomotion",
+      "entity": "ori_resin_worker",
+      "design": "kestrel-resin-mason",
+      "facing": "south_east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_resin_worker/south_east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "7f5db00e6210512a7496d1b3ff22a65f982260470bf5e4225478624b310fc6e6",
+      "master": "masters/kestrel-roles/ori_resin_worker.webp",
+      "masterSha256": "80d4b0440549a05d94c64c951336b808668f57a0d9bfb6a56e15b50ef3408c04"
+    },
+    {
+      "id": "ori_resin_worker.east.attack_telegraph",
+      "entity": "ori_resin_worker",
+      "design": "kestrel-resin-mason",
+      "facing": "east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_resin_worker/east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "039d83668e1d4cae122f38a149495f0733cfd757abad1a866c8cb4227512f7bb",
+      "master": "masters/kestrel-roles/ori_resin_worker.webp",
+      "masterSha256": "80d4b0440549a05d94c64c951336b808668f57a0d9bfb6a56e15b50ef3408c04"
+    },
+    {
+      "id": "ori_resin_worker.north_east.attack_telegraph",
+      "entity": "ori_resin_worker",
+      "design": "kestrel-resin-mason",
+      "facing": "north_east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_resin_worker/north_east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "7d866dbf878f63586af2377a17c6ed455edc5ea5cc8fe1431ea019d1264a13a1",
+      "master": "masters/kestrel-roles/ori_resin_worker.webp",
+      "masterSha256": "80d4b0440549a05d94c64c951336b808668f57a0d9bfb6a56e15b50ef3408c04"
+    },
+    {
+      "id": "ori_resin_worker.south_east.attack_telegraph",
+      "entity": "ori_resin_worker",
+      "design": "kestrel-resin-mason",
+      "facing": "south_east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_resin_worker/south_east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "36d7b132dc9252ad6e41ac0437f31cf926084a780cd0bad48b0d514e2abdcb37",
+      "master": "masters/kestrel-roles/ori_resin_worker.webp",
+      "masterSha256": "80d4b0440549a05d94c64c951336b808668f57a0d9bfb6a56e15b50ef3408c04"
+    },
+    {
+      "id": "ori_brine_runner.east.locomotion",
+      "entity": "ori_brine_runner",
+      "design": "kestrel-brine-strider",
+      "facing": "east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_brine_runner/east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "4ef64e1b74fec70c47013d1775bb31e6e7f4b17e03fc844ab9ffb7fcc73b6c32",
+      "master": "masters/kestrel-roles/ori_brine_runner.webp",
+      "masterSha256": "bf5f4edf2401af743f96bf8d2e3df18c7a7f728b7370e20e5961ea1fdff5183d"
+    },
+    {
+      "id": "ori_brine_runner.north_east.locomotion",
+      "entity": "ori_brine_runner",
+      "design": "kestrel-brine-strider",
+      "facing": "north_east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_brine_runner/north_east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "c78b3f9e247c4804e07f754e02df56a0df36746d02ec6904c3269528e19a4b2a",
+      "master": "masters/kestrel-roles/ori_brine_runner.webp",
+      "masterSha256": "bf5f4edf2401af743f96bf8d2e3df18c7a7f728b7370e20e5961ea1fdff5183d"
+    },
+    {
+      "id": "ori_brine_runner.south_east.locomotion",
+      "entity": "ori_brine_runner",
+      "design": "kestrel-brine-strider",
+      "facing": "south_east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_brine_runner/south_east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "b1a51f8ef24240cb0ae668d2eef2eebea4e3047948ed6e129dc9c5e6cf818f07",
+      "master": "masters/kestrel-roles/ori_brine_runner.webp",
+      "masterSha256": "bf5f4edf2401af743f96bf8d2e3df18c7a7f728b7370e20e5961ea1fdff5183d"
+    },
+    {
+      "id": "ori_brine_runner.east.attack_telegraph",
+      "entity": "ori_brine_runner",
+      "design": "kestrel-brine-strider",
+      "facing": "east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_brine_runner/east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "aad189d7fc91bfa931f863b0d1218cfa009cdb75df3269e96a466606a59058a9",
+      "master": "masters/kestrel-roles/ori_brine_runner.webp",
+      "masterSha256": "bf5f4edf2401af743f96bf8d2e3df18c7a7f728b7370e20e5961ea1fdff5183d"
+    },
+    {
+      "id": "ori_brine_runner.north_east.attack_telegraph",
+      "entity": "ori_brine_runner",
+      "design": "kestrel-brine-strider",
+      "facing": "north_east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_brine_runner/north_east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "54ae7e244b111a6c80112cd7688343af259d9a4e41e08f5622280529d4c94c11",
+      "master": "masters/kestrel-roles/ori_brine_runner.webp",
+      "masterSha256": "bf5f4edf2401af743f96bf8d2e3df18c7a7f728b7370e20e5961ea1fdff5183d"
+    },
+    {
+      "id": "ori_brine_runner.south_east.attack_telegraph",
+      "entity": "ori_brine_runner",
+      "design": "kestrel-brine-strider",
+      "facing": "south_east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_brine_runner/south_east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "5f60344150ac99f0a64023326c85cbe03e301e3b4501bef3bfee6850ae542e99",
+      "master": "masters/kestrel-roles/ori_brine_runner.webp",
+      "masterSha256": "bf5f4edf2401af743f96bf8d2e3df18c7a7f728b7370e20e5961ea1fdff5183d"
+    },
+    {
+      "id": "ori_ash_guard.east.locomotion",
+      "entity": "ori_ash_guard",
+      "design": "kestrel83-02",
+      "facing": "east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_ash_guard/east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "c15ae08afcc8321346de94ed78275df5925e440c3ed47f84324e2014a61566c3",
+      "master": "masters/kestrel-roles/ori_ash_guard.webp",
+      "masterSha256": "0b6f0dd632404e232c14893eb6d9b04c921f5af3d1b4cd466241099d9acd6d16"
+    },
+    {
+      "id": "ori_ash_guard.north_east.locomotion",
+      "entity": "ori_ash_guard",
+      "design": "kestrel83-02",
+      "facing": "north_east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_ash_guard/north_east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "41485284c68cf77c6ab4f058593acf8e982b630067f67f18a7a80957f6a090bc",
+      "master": "masters/kestrel-roles/ori_ash_guard.webp",
+      "masterSha256": "0b6f0dd632404e232c14893eb6d9b04c921f5af3d1b4cd466241099d9acd6d16"
+    },
+    {
+      "id": "ori_ash_guard.south_east.locomotion",
+      "entity": "ori_ash_guard",
+      "design": "kestrel83-02",
+      "facing": "south_east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_ash_guard/south_east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "b05386baa38c26966be1ee125ff52d4e8e5c976270d496aebfc25abd1e21e519",
+      "master": "masters/kestrel-roles/ori_ash_guard.webp",
+      "masterSha256": "0b6f0dd632404e232c14893eb6d9b04c921f5af3d1b4cd466241099d9acd6d16"
+    },
+    {
+      "id": "ori_ash_guard.east.attack_telegraph",
+      "entity": "ori_ash_guard",
+      "design": "kestrel83-02",
+      "facing": "east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_ash_guard/east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "178e8b4fae707c2937ba751f3291727aa3ed4ce8300ed18321648e5755102c81",
+      "master": "masters/kestrel-roles/ori_ash_guard.webp",
+      "masterSha256": "0b6f0dd632404e232c14893eb6d9b04c921f5af3d1b4cd466241099d9acd6d16"
+    },
+    {
+      "id": "ori_ash_guard.north_east.attack_telegraph",
+      "entity": "ori_ash_guard",
+      "design": "kestrel83-02",
+      "facing": "north_east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_ash_guard/north_east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "42abfb2c1aad70a185940b99f8b6bdf0773d8a75fd7f0596c39c57d6c7cba4ed",
+      "master": "masters/kestrel-roles/ori_ash_guard.webp",
+      "masterSha256": "0b6f0dd632404e232c14893eb6d9b04c921f5af3d1b4cd466241099d9acd6d16"
+    },
+    {
+      "id": "ori_ash_guard.south_east.attack_telegraph",
+      "entity": "ori_ash_guard",
+      "design": "kestrel83-02",
+      "facing": "south_east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_ash_guard/south_east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "1f3e0cc4ed37ae4f05a64ed395bab9e52b8005b213cc12e2e3cd0ced38cbbd13",
+      "master": "masters/kestrel-roles/ori_ash_guard.webp",
+      "masterSha256": "0b6f0dd632404e232c14893eb6d9b04c921f5af3d1b4cd466241099d9acd6d16"
+    },
+    {
+      "id": "ori_tunnel_burster.east.locomotion",
+      "entity": "ori_tunnel_burster",
+      "design": "kestrel83-03",
+      "facing": "east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_tunnel_burster/east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "1aef384a89cbdca91d32b13478955f20f1dbb05ae5cd0966055de6e4658ac5b4",
+      "master": "masters/kestrel-roles/ori_tunnel_burster.webp",
+      "masterSha256": "0f75c228fb90897bf75648469a333006ef05317079b7876c9a9e12988f3935c4"
+    },
+    {
+      "id": "ori_tunnel_burster.north_east.locomotion",
+      "entity": "ori_tunnel_burster",
+      "design": "kestrel83-03",
+      "facing": "north_east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_tunnel_burster/north_east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "0b4750ecc2773ddd09e3a2acb52e0d662799a93ae7c59938b2a02db8d16d4d2e",
+      "master": "masters/kestrel-roles/ori_tunnel_burster.webp",
+      "masterSha256": "0f75c228fb90897bf75648469a333006ef05317079b7876c9a9e12988f3935c4"
+    },
+    {
+      "id": "ori_tunnel_burster.south_east.locomotion",
+      "entity": "ori_tunnel_burster",
+      "design": "kestrel83-03",
+      "facing": "south_east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_tunnel_burster/south_east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "d4b2758afdc0defdbf85c821b816d6d941f08d0ccf6dba342f42c390cc4d4ead",
+      "master": "masters/kestrel-roles/ori_tunnel_burster.webp",
+      "masterSha256": "0f75c228fb90897bf75648469a333006ef05317079b7876c9a9e12988f3935c4"
+    },
+    {
+      "id": "ori_tunnel_burster.east.attack_telegraph",
+      "entity": "ori_tunnel_burster",
+      "design": "kestrel83-03",
+      "facing": "east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_tunnel_burster/east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "ec48aba7d0482cc79259b52db1310bcc6feefaa4df84555cefbc35efd47363ac",
+      "master": "masters/kestrel-roles/ori_tunnel_burster.webp",
+      "masterSha256": "0f75c228fb90897bf75648469a333006ef05317079b7876c9a9e12988f3935c4"
+    },
+    {
+      "id": "ori_tunnel_burster.north_east.attack_telegraph",
+      "entity": "ori_tunnel_burster",
+      "design": "kestrel83-03",
+      "facing": "north_east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_tunnel_burster/north_east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "b4c78df5be82efb7dd3c04b3e948f8ab50682aed67712263f680c98b20b255eb",
+      "master": "masters/kestrel-roles/ori_tunnel_burster.webp",
+      "masterSha256": "0f75c228fb90897bf75648469a333006ef05317079b7876c9a9e12988f3935c4"
+    },
+    {
+      "id": "ori_tunnel_burster.south_east.attack_telegraph",
+      "entity": "ori_tunnel_burster",
+      "design": "kestrel83-03",
+      "facing": "south_east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_tunnel_burster/south_east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "7d24e1d4a9fe3deb2b337cda8b5626241b959c6fb40e2c085823ff907862dfbd",
+      "master": "masters/kestrel-roles/ori_tunnel_burster.webp",
+      "masterSha256": "0f75c228fb90897bf75648469a333006ef05317079b7876c9a9e12988f3935c4"
+    },
+    {
+      "id": "ori_scaffold_crawler.east.locomotion",
+      "entity": "ori_scaffold_crawler",
+      "design": "kestrel83-04",
+      "facing": "east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_scaffold_crawler/east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "333cebab7b124d92a89ef91d26775e79e53aa80d4d3c2b594681fe99a4957af4",
+      "master": "masters/kestrel-roles/ori_scaffold_crawler.webp",
+      "masterSha256": "85b4f43f13bd65d02cd4ffe9fa90c9265269af4a3c9995cf5cbaf41172caf692"
+    },
+    {
+      "id": "ori_scaffold_crawler.north_east.locomotion",
+      "entity": "ori_scaffold_crawler",
+      "design": "kestrel83-04",
+      "facing": "north_east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_scaffold_crawler/north_east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "7f9852b3d0a5002ebc445cdf44ab741970d0a771e0c71d323dd40eddacb8c250",
+      "master": "masters/kestrel-roles/ori_scaffold_crawler.webp",
+      "masterSha256": "85b4f43f13bd65d02cd4ffe9fa90c9265269af4a3c9995cf5cbaf41172caf692"
+    },
+    {
+      "id": "ori_scaffold_crawler.south_east.locomotion",
+      "entity": "ori_scaffold_crawler",
+      "design": "kestrel83-04",
+      "facing": "south_east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_scaffold_crawler/south_east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "7728e7b9362435b13904b4695acf866a9cdd8bb7aa8320c1e63b41e8967f2ef6",
+      "master": "masters/kestrel-roles/ori_scaffold_crawler.webp",
+      "masterSha256": "85b4f43f13bd65d02cd4ffe9fa90c9265269af4a3c9995cf5cbaf41172caf692"
+    },
+    {
+      "id": "ori_scaffold_crawler.east.attack_telegraph",
+      "entity": "ori_scaffold_crawler",
+      "design": "kestrel83-04",
+      "facing": "east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_scaffold_crawler/east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "2c4e42e833e1a028140a753c04bd505dbda2a983ddc5ccb33b7883ce24a1ce73",
+      "master": "masters/kestrel-roles/ori_scaffold_crawler.webp",
+      "masterSha256": "85b4f43f13bd65d02cd4ffe9fa90c9265269af4a3c9995cf5cbaf41172caf692"
+    },
+    {
+      "id": "ori_scaffold_crawler.north_east.attack_telegraph",
+      "entity": "ori_scaffold_crawler",
+      "design": "kestrel83-04",
+      "facing": "north_east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_scaffold_crawler/north_east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "6d7ee2156bce46b2b70cd096ba4f9c799d61e9ce80d13318581fc0aa08ea676b",
+      "master": "masters/kestrel-roles/ori_scaffold_crawler.webp",
+      "masterSha256": "85b4f43f13bd65d02cd4ffe9fa90c9265269af4a3c9995cf5cbaf41172caf692"
+    },
+    {
+      "id": "ori_scaffold_crawler.south_east.attack_telegraph",
+      "entity": "ori_scaffold_crawler",
+      "design": "kestrel83-04",
+      "facing": "south_east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_scaffold_crawler/south_east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "0f449048a712875b8db143717b72a1502702f1744d336ff5f2906569f67d5b37",
+      "master": "masters/kestrel-roles/ori_scaffold_crawler.webp",
+      "masterSha256": "85b4f43f13bd65d02cd4ffe9fa90c9265269af4a3c9995cf5cbaf41172caf692"
+    },
+    {
+      "id": "ori_slag_bulwark.east.locomotion",
+      "entity": "ori_slag_bulwark",
+      "design": "kestrel-slag-bulwark",
+      "facing": "east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_slag_bulwark/east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "1d9dc680de6e3b1cfa9c2c6da7cd9296565f6416cb9aa2ed449dfbd5efc244a9",
+      "master": "masters/kestrel-roles/ori_slag_bulwark.webp",
+      "masterSha256": "958a4532d57fa478178116d488c3cbb9653b78500592430a81f6e6787354b531"
+    },
+    {
+      "id": "ori_slag_bulwark.north_east.locomotion",
+      "entity": "ori_slag_bulwark",
+      "design": "kestrel-slag-bulwark",
+      "facing": "north_east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_slag_bulwark/north_east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "b35da92ebccdd242ee349268b9b7e059199b1959ad6fd506508e161f45a8d8ed",
+      "master": "masters/kestrel-roles/ori_slag_bulwark.webp",
+      "masterSha256": "958a4532d57fa478178116d488c3cbb9653b78500592430a81f6e6787354b531"
+    },
+    {
+      "id": "ori_slag_bulwark.south_east.locomotion",
+      "entity": "ori_slag_bulwark",
+      "design": "kestrel-slag-bulwark",
+      "facing": "south_east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_slag_bulwark/south_east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "70f47f74ea51471d7d7b4828f89aa3be2f39e071905cbde96a566aa3f91ba6ed",
+      "master": "masters/kestrel-roles/ori_slag_bulwark.webp",
+      "masterSha256": "958a4532d57fa478178116d488c3cbb9653b78500592430a81f6e6787354b531"
+    },
+    {
+      "id": "ori_slag_bulwark.east.attack_telegraph",
+      "entity": "ori_slag_bulwark",
+      "design": "kestrel-slag-bulwark",
+      "facing": "east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_slag_bulwark/east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "cf410484efe542be69a81ed24a96c0018a22d668caf0e89ea9d9d85ba7be2105",
+      "master": "masters/kestrel-roles/ori_slag_bulwark.webp",
+      "masterSha256": "958a4532d57fa478178116d488c3cbb9653b78500592430a81f6e6787354b531"
+    },
+    {
+      "id": "ori_slag_bulwark.north_east.attack_telegraph",
+      "entity": "ori_slag_bulwark",
+      "design": "kestrel-slag-bulwark",
+      "facing": "north_east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_slag_bulwark/north_east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "630ab0548ea9d4f5542288a723f2ef4eb7621a70343e1e0279b86b08c927f9aa",
+      "master": "masters/kestrel-roles/ori_slag_bulwark.webp",
+      "masterSha256": "958a4532d57fa478178116d488c3cbb9653b78500592430a81f6e6787354b531"
+    },
+    {
+      "id": "ori_slag_bulwark.south_east.attack_telegraph",
+      "entity": "ori_slag_bulwark",
+      "design": "kestrel-slag-bulwark",
+      "facing": "south_east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_slag_bulwark/south_east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "b6c19e4f1d42cff54239c80c06c0f61445211e62dd21592e517faeb71c717dc2",
+      "master": "masters/kestrel-roles/ori_slag_bulwark.webp",
+      "masterSha256": "958a4532d57fa478178116d488c3cbb9653b78500592430a81f6e6787354b531"
+    },
+    {
+      "id": "ori_hatchling_cluster.east.locomotion",
+      "entity": "ori_hatchling_cluster",
+      "design": "kestrel83-05",
+      "facing": "east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_hatchling_cluster/east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "0efb279dd61429c01da4c702ea8c4bb11cb0789e9bc993d3bc7abdc475c4f5dc",
+      "master": "masters/kestrel-roles/ori_hatchling_cluster.webp",
+      "masterSha256": "94213425e49beca2b15dbc218e3da186522e57ff3fc8f7a6682674d88de45a80"
+    },
+    {
+      "id": "ori_hatchling_cluster.north_east.locomotion",
+      "entity": "ori_hatchling_cluster",
+      "design": "kestrel83-05",
+      "facing": "north_east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_hatchling_cluster/north_east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "d2af797453b6a5f9a136faa6b559e498de50da2da8ffd76e1f58541c200c734a",
+      "master": "masters/kestrel-roles/ori_hatchling_cluster.webp",
+      "masterSha256": "94213425e49beca2b15dbc218e3da186522e57ff3fc8f7a6682674d88de45a80"
+    },
+    {
+      "id": "ori_hatchling_cluster.south_east.locomotion",
+      "entity": "ori_hatchling_cluster",
+      "design": "kestrel83-05",
+      "facing": "south_east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_hatchling_cluster/south_east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "992fc0d3a0c21e7c34d193368de0fb6a702af061f55fd9539eecbd1d1d4f6473",
+      "master": "masters/kestrel-roles/ori_hatchling_cluster.webp",
+      "masterSha256": "94213425e49beca2b15dbc218e3da186522e57ff3fc8f7a6682674d88de45a80"
+    },
+    {
+      "id": "ori_hatchling_cluster.east.attack_telegraph",
+      "entity": "ori_hatchling_cluster",
+      "design": "kestrel83-05",
+      "facing": "east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_hatchling_cluster/east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "d07c6a8a7de341206b740e2c43fa6a4219f85fe067ff15220dbd3b82b52a5e69",
+      "master": "masters/kestrel-roles/ori_hatchling_cluster.webp",
+      "masterSha256": "94213425e49beca2b15dbc218e3da186522e57ff3fc8f7a6682674d88de45a80"
+    },
+    {
+      "id": "ori_hatchling_cluster.north_east.attack_telegraph",
+      "entity": "ori_hatchling_cluster",
+      "design": "kestrel83-05",
+      "facing": "north_east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_hatchling_cluster/north_east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "d970e357f72d929ac12f6365532cc898a387563f192ee4f051d694003ad1c844",
+      "master": "masters/kestrel-roles/ori_hatchling_cluster.webp",
+      "masterSha256": "94213425e49beca2b15dbc218e3da186522e57ff3fc8f7a6682674d88de45a80"
+    },
+    {
+      "id": "ori_hatchling_cluster.south_east.attack_telegraph",
+      "entity": "ori_hatchling_cluster",
+      "design": "kestrel83-05",
+      "facing": "south_east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_hatchling_cluster/south_east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "7ae27c483e94c748328ba500ab820ceb73a0b7bc4751db6443783968d9fa95a0",
+      "master": "masters/kestrel-roles/ori_hatchling_cluster.webp",
+      "masterSha256": "94213425e49beca2b15dbc218e3da186522e57ff3fc8f7a6682674d88de45a80"
+    },
+    {
+      "id": "ori_acid_ambusher.east.locomotion",
+      "entity": "ori_acid_ambusher",
+      "design": "kestrel-acid-vault",
+      "facing": "east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_acid_ambusher/east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "f57885030a003bf2309189ddae8596b91f783a69d0b96abe232249294cdcffd2",
+      "master": "masters/kestrel-roles/ori_acid_ambusher.webp",
+      "masterSha256": "9abbb36a525cc513bb2855d55c6e3eae8a42fe7eedd9c1aca9aabad56121cc4c"
+    },
+    {
+      "id": "ori_acid_ambusher.north_east.locomotion",
+      "entity": "ori_acid_ambusher",
+      "design": "kestrel-acid-vault",
+      "facing": "north_east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_acid_ambusher/north_east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "156e30ea7b17cbc645155c52d534548fffa0d3efc4dff470d9f4fff98d79819e",
+      "master": "masters/kestrel-roles/ori_acid_ambusher.webp",
+      "masterSha256": "9abbb36a525cc513bb2855d55c6e3eae8a42fe7eedd9c1aca9aabad56121cc4c"
+    },
+    {
+      "id": "ori_acid_ambusher.south_east.locomotion",
+      "entity": "ori_acid_ambusher",
+      "design": "kestrel-acid-vault",
+      "facing": "south_east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_acid_ambusher/south_east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "1e0dbc2adce18f52138a6a84135ac63a3357b384e113e5f10263266d46d9ce44",
+      "master": "masters/kestrel-roles/ori_acid_ambusher.webp",
+      "masterSha256": "9abbb36a525cc513bb2855d55c6e3eae8a42fe7eedd9c1aca9aabad56121cc4c"
+    },
+    {
+      "id": "ori_acid_ambusher.east.attack_telegraph",
+      "entity": "ori_acid_ambusher",
+      "design": "kestrel-acid-vault",
+      "facing": "east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_acid_ambusher/east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "bc6705e24bccf733526f9bea04edda0e661358720f586ca93e4581cb58d77b2c",
+      "master": "masters/kestrel-roles/ori_acid_ambusher.webp",
+      "masterSha256": "9abbb36a525cc513bb2855d55c6e3eae8a42fe7eedd9c1aca9aabad56121cc4c"
+    },
+    {
+      "id": "ori_acid_ambusher.north_east.attack_telegraph",
+      "entity": "ori_acid_ambusher",
+      "design": "kestrel-acid-vault",
+      "facing": "north_east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_acid_ambusher/north_east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "aa63115aa24792dc6d4c1ba61a3c1cd10ed0437825ed55bf701399bfaa3c6e55",
+      "master": "masters/kestrel-roles/ori_acid_ambusher.webp",
+      "masterSha256": "9abbb36a525cc513bb2855d55c6e3eae8a42fe7eedd9c1aca9aabad56121cc4c"
+    },
+    {
+      "id": "ori_acid_ambusher.south_east.attack_telegraph",
+      "entity": "ori_acid_ambusher",
+      "design": "kestrel-acid-vault",
+      "facing": "south_east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_acid_ambusher/south_east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "ba3aaac97103d1e404cb53ec2e67e3846211d8815aa53a2d525a4a8410f30b95",
+      "master": "masters/kestrel-roles/ori_acid_ambusher.webp",
+      "masterSha256": "9abbb36a525cc513bb2855d55c6e3eae8a42fe7eedd9c1aca9aabad56121cc4c"
+    },
+    {
+      "id": "ori_coolant_stalker.east.locomotion",
+      "entity": "ori_coolant_stalker",
+      "design": "kestrel83-06",
+      "facing": "east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_coolant_stalker/east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "30906ca4a53cad9bc703955cb7bed4d94cbee5a329993d652907f848485f7992",
+      "master": "masters/kestrel-roles/ori_coolant_stalker.webp",
+      "masterSha256": "b7bdc3fc49f8463fce4b2d3260051535f3fbb664faa37fc8af3bee9d1f7a5a85"
+    },
+    {
+      "id": "ori_coolant_stalker.north_east.locomotion",
+      "entity": "ori_coolant_stalker",
+      "design": "kestrel83-06",
+      "facing": "north_east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_coolant_stalker/north_east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "9c22ab5d80326c14b11d904f97923704a89ff3adcd63d674124f2ccd9c8dfc14",
+      "master": "masters/kestrel-roles/ori_coolant_stalker.webp",
+      "masterSha256": "b7bdc3fc49f8463fce4b2d3260051535f3fbb664faa37fc8af3bee9d1f7a5a85"
+    },
+    {
+      "id": "ori_coolant_stalker.south_east.locomotion",
+      "entity": "ori_coolant_stalker",
+      "design": "kestrel83-06",
+      "facing": "south_east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_coolant_stalker/south_east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "726f3a91acd7008c0e480c862d44715f3e27fecbab6520ddfde85a738d4a70a3",
+      "master": "masters/kestrel-roles/ori_coolant_stalker.webp",
+      "masterSha256": "b7bdc3fc49f8463fce4b2d3260051535f3fbb664faa37fc8af3bee9d1f7a5a85"
+    },
+    {
+      "id": "ori_coolant_stalker.east.attack_telegraph",
+      "entity": "ori_coolant_stalker",
+      "design": "kestrel83-06",
+      "facing": "east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_coolant_stalker/east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "a472501e3c7148e67bcb03f998ac924428f43a494481955db342fd4ac453d935",
+      "master": "masters/kestrel-roles/ori_coolant_stalker.webp",
+      "masterSha256": "b7bdc3fc49f8463fce4b2d3260051535f3fbb664faa37fc8af3bee9d1f7a5a85"
+    },
+    {
+      "id": "ori_coolant_stalker.north_east.attack_telegraph",
+      "entity": "ori_coolant_stalker",
+      "design": "kestrel83-06",
+      "facing": "north_east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_coolant_stalker/north_east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "bb3252d7a3dc8d58cff257e622fb687be65b12e821dd746e01f5025b489c187b",
+      "master": "masters/kestrel-roles/ori_coolant_stalker.webp",
+      "masterSha256": "b7bdc3fc49f8463fce4b2d3260051535f3fbb664faa37fc8af3bee9d1f7a5a85"
+    },
+    {
+      "id": "ori_coolant_stalker.south_east.attack_telegraph",
+      "entity": "ori_coolant_stalker",
+      "design": "kestrel83-06",
+      "facing": "south_east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_coolant_stalker/south_east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "ccd8c5091b07f7ec2046505b3696d5de1f705e83acb37a0a95ae0e9f0c5fb2ad",
+      "master": "masters/kestrel-roles/ori_coolant_stalker.webp",
+      "masterSha256": "b7bdc3fc49f8463fce4b2d3260051535f3fbb664faa37fc8af3bee9d1f7a5a85"
+    },
+    {
+      "id": "ori_rail_climber.east.locomotion",
+      "entity": "ori_rail_climber",
+      "design": "kestrel83-07",
+      "facing": "east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_rail_climber/east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "7bc0c0610d08b8f04c1a31d675b5490904f2ba1a4ad5fced4011a3f6e437e3b3",
+      "master": "masters/kestrel-roles/ori_rail_climber.webp",
+      "masterSha256": "18997fc2ff0066eff0fd6ac170cc8b9debf7b391b6a7f0cd61de032f346383c8"
+    },
+    {
+      "id": "ori_rail_climber.north_east.locomotion",
+      "entity": "ori_rail_climber",
+      "design": "kestrel83-07",
+      "facing": "north_east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_rail_climber/north_east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "e61953c4174821744999a6c9bb98ae2f0b28b780aa2045a7aa2150eaeb8d5a55",
+      "master": "masters/kestrel-roles/ori_rail_climber.webp",
+      "masterSha256": "18997fc2ff0066eff0fd6ac170cc8b9debf7b391b6a7f0cd61de032f346383c8"
+    },
+    {
+      "id": "ori_rail_climber.south_east.locomotion",
+      "entity": "ori_rail_climber",
+      "design": "kestrel83-07",
+      "facing": "south_east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_rail_climber/south_east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "d51582655ebabef09b2269387781783d126022c47046a70f4e2a36b142912ea8",
+      "master": "masters/kestrel-roles/ori_rail_climber.webp",
+      "masterSha256": "18997fc2ff0066eff0fd6ac170cc8b9debf7b391b6a7f0cd61de032f346383c8"
+    },
+    {
+      "id": "ori_rail_climber.east.attack_telegraph",
+      "entity": "ori_rail_climber",
+      "design": "kestrel83-07",
+      "facing": "east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_rail_climber/east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "5e35cd691a9ec742331e4e57205b8dda96368dee03e6d3d527ff481510482e80",
+      "master": "masters/kestrel-roles/ori_rail_climber.webp",
+      "masterSha256": "18997fc2ff0066eff0fd6ac170cc8b9debf7b391b6a7f0cd61de032f346383c8"
+    },
+    {
+      "id": "ori_rail_climber.north_east.attack_telegraph",
+      "entity": "ori_rail_climber",
+      "design": "kestrel83-07",
+      "facing": "north_east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_rail_climber/north_east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "24a36ffb07a8c1da5b27399a9e6fca80d962bff84e416878ca22d2f6c5a8467e",
+      "master": "masters/kestrel-roles/ori_rail_climber.webp",
+      "masterSha256": "18997fc2ff0066eff0fd6ac170cc8b9debf7b391b6a7f0cd61de032f346383c8"
+    },
+    {
+      "id": "ori_rail_climber.south_east.attack_telegraph",
+      "entity": "ori_rail_climber",
+      "design": "kestrel83-07",
+      "facing": "south_east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_rail_climber/south_east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "bb5a5426de16384c57601ef39ec619dacac8b96cf27c08e558ca16091c7818eb",
+      "master": "masters/kestrel-roles/ori_rail_climber.webp",
+      "masterSha256": "18997fc2ff0066eff0fd6ac170cc8b9debf7b391b6a7f0cd61de032f346383c8"
+    },
+    {
+      "id": "ori_drain_skimmer.east.locomotion",
+      "entity": "ori_drain_skimmer",
+      "design": "kestrel83-08",
+      "facing": "east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_drain_skimmer/east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "025e0454e064c228ecec2d65ee0d2216068efa5b603da8e18155225fd7f20b62",
+      "master": "masters/kestrel-roles/ori_drain_skimmer.webp",
+      "masterSha256": "9528c3aa4657dbd213242c8848205512beca8b9b03fba5ea9b300b3a9015448b"
+    },
+    {
+      "id": "ori_drain_skimmer.north_east.locomotion",
+      "entity": "ori_drain_skimmer",
+      "design": "kestrel83-08",
+      "facing": "north_east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_drain_skimmer/north_east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "ec279aa73388ae99c6f21ce40e9404756f980aa473872b525b528c692bcebb93",
+      "master": "masters/kestrel-roles/ori_drain_skimmer.webp",
+      "masterSha256": "9528c3aa4657dbd213242c8848205512beca8b9b03fba5ea9b300b3a9015448b"
+    },
+    {
+      "id": "ori_drain_skimmer.south_east.locomotion",
+      "entity": "ori_drain_skimmer",
+      "design": "kestrel83-08",
+      "facing": "south_east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_drain_skimmer/south_east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "c91dcfd4d74b9b6ee54774d72bdf15bb5eb37fcdee1ed984e504105dbfd6c385",
+      "master": "masters/kestrel-roles/ori_drain_skimmer.webp",
+      "masterSha256": "9528c3aa4657dbd213242c8848205512beca8b9b03fba5ea9b300b3a9015448b"
+    },
+    {
+      "id": "ori_drain_skimmer.east.attack_telegraph",
+      "entity": "ori_drain_skimmer",
+      "design": "kestrel83-08",
+      "facing": "east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_drain_skimmer/east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "c3fc16bc8a8afc5f96b2f52be9939ee38838ac7ea46339ddf9c470d027cf13a9",
+      "master": "masters/kestrel-roles/ori_drain_skimmer.webp",
+      "masterSha256": "9528c3aa4657dbd213242c8848205512beca8b9b03fba5ea9b300b3a9015448b"
+    },
+    {
+      "id": "ori_drain_skimmer.north_east.attack_telegraph",
+      "entity": "ori_drain_skimmer",
+      "design": "kestrel83-08",
+      "facing": "north_east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_drain_skimmer/north_east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "4070172793480b0354e94fd28810e3f25a50342f9e9018769111c438b1e6617c",
+      "master": "masters/kestrel-roles/ori_drain_skimmer.webp",
+      "masterSha256": "9528c3aa4657dbd213242c8848205512beca8b9b03fba5ea9b300b3a9015448b"
+    },
+    {
+      "id": "ori_drain_skimmer.south_east.attack_telegraph",
+      "entity": "ori_drain_skimmer",
+      "design": "kestrel83-08",
+      "facing": "south_east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_drain_skimmer/south_east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "a3bd38df3e4d31239290ae56034490b0c6e834ea208de215da4e6e32bd624c47",
+      "master": "masters/kestrel-roles/ori_drain_skimmer.webp",
+      "masterSha256": "9528c3aa4657dbd213242c8848205512beca8b9b03fba5ea9b300b3a9015448b"
+    },
+    {
+      "id": "ori_pressure_hunter.east.locomotion",
+      "entity": "ori_pressure_hunter",
+      "design": "kestrel83-09",
+      "facing": "east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_pressure_hunter/east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "7f4c47b63e09909d947f76923706884e64f5bb2939dfd61b3f63b7c59bc06baa",
+      "master": "masters/kestrel-roles/ori_pressure_hunter.webp",
+      "masterSha256": "2277146c697cbfcb4fabdd0122ff49b192d000faa59bbaeabf713aac993e353b"
+    },
+    {
+      "id": "ori_pressure_hunter.north_east.locomotion",
+      "entity": "ori_pressure_hunter",
+      "design": "kestrel83-09",
+      "facing": "north_east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_pressure_hunter/north_east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "8583c66de4b5481966cff32f71346add6d255fed30ac538637a2b220f5e026d3",
+      "master": "masters/kestrel-roles/ori_pressure_hunter.webp",
+      "masterSha256": "2277146c697cbfcb4fabdd0122ff49b192d000faa59bbaeabf713aac993e353b"
+    },
+    {
+      "id": "ori_pressure_hunter.south_east.locomotion",
+      "entity": "ori_pressure_hunter",
+      "design": "kestrel83-09",
+      "facing": "south_east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_pressure_hunter/south_east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "f592a2c5791c3468012a6b555ee7c9ccf783398363c702e36e285cca0dd84a4f",
+      "master": "masters/kestrel-roles/ori_pressure_hunter.webp",
+      "masterSha256": "2277146c697cbfcb4fabdd0122ff49b192d000faa59bbaeabf713aac993e353b"
+    },
+    {
+      "id": "ori_pressure_hunter.east.attack_telegraph",
+      "entity": "ori_pressure_hunter",
+      "design": "kestrel83-09",
+      "facing": "east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_pressure_hunter/east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "d206d9d57afc0b1b809d0ecba2b0560b62dfc71274b638848722811e458ab8ce",
+      "master": "masters/kestrel-roles/ori_pressure_hunter.webp",
+      "masterSha256": "2277146c697cbfcb4fabdd0122ff49b192d000faa59bbaeabf713aac993e353b"
+    },
+    {
+      "id": "ori_pressure_hunter.north_east.attack_telegraph",
+      "entity": "ori_pressure_hunter",
+      "design": "kestrel83-09",
+      "facing": "north_east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_pressure_hunter/north_east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "d5bac47ebafe941795b0130647caa4e21c05a65c6d580a4ea9ae4ed398f336c4",
+      "master": "masters/kestrel-roles/ori_pressure_hunter.webp",
+      "masterSha256": "2277146c697cbfcb4fabdd0122ff49b192d000faa59bbaeabf713aac993e353b"
+    },
+    {
+      "id": "ori_pressure_hunter.south_east.attack_telegraph",
+      "entity": "ori_pressure_hunter",
+      "design": "kestrel83-09",
+      "facing": "south_east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_pressure_hunter/south_east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "e119beeea52e120ff2a7edecaa99f5f5e51421b765a557d32bedab24b319b260",
+      "master": "masters/kestrel-roles/ori_pressure_hunter.webp",
+      "masterSha256": "2277146c697cbfcb4fabdd0122ff49b192d000faa59bbaeabf713aac993e353b"
+    },
+    {
+      "id": "ori_conduit_lurker.east.locomotion",
+      "entity": "ori_conduit_lurker",
+      "design": "kestrel-vent-fold",
+      "facing": "east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_conduit_lurker/east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "013f10232e5fe7bd7639a9030795f489a1e7fe2f6ee59bcf6b2b94c1e01dffeb",
+      "master": "masters/kestrel-roles/ori_conduit_lurker.webp",
+      "masterSha256": "c1525e575e8451e4c040097bdcda789fb10315a2e6e4a6a6580ee9e573ef4a98"
+    },
+    {
+      "id": "ori_conduit_lurker.north_east.locomotion",
+      "entity": "ori_conduit_lurker",
+      "design": "kestrel-vent-fold",
+      "facing": "north_east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_conduit_lurker/north_east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "92af4e5976fc4ad6dd2ffc4e94689cf902524197663172568196cda0a0b696f6",
+      "master": "masters/kestrel-roles/ori_conduit_lurker.webp",
+      "masterSha256": "c1525e575e8451e4c040097bdcda789fb10315a2e6e4a6a6580ee9e573ef4a98"
+    },
+    {
+      "id": "ori_conduit_lurker.south_east.locomotion",
+      "entity": "ori_conduit_lurker",
+      "design": "kestrel-vent-fold",
+      "facing": "south_east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_conduit_lurker/south_east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "8d41ad07cbf3827e11a0b0600ad197c3b0121151a14e4d3960138d81ec098c0f",
+      "master": "masters/kestrel-roles/ori_conduit_lurker.webp",
+      "masterSha256": "c1525e575e8451e4c040097bdcda789fb10315a2e6e4a6a6580ee9e573ef4a98"
+    },
+    {
+      "id": "ori_conduit_lurker.east.attack_telegraph",
+      "entity": "ori_conduit_lurker",
+      "design": "kestrel-vent-fold",
+      "facing": "east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_conduit_lurker/east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "1b0c5de7963bfa3e505b4ed57ff4e2e09ec3f5e777578e0ea636c1065f23ea11",
+      "master": "masters/kestrel-roles/ori_conduit_lurker.webp",
+      "masterSha256": "c1525e575e8451e4c040097bdcda789fb10315a2e6e4a6a6580ee9e573ef4a98"
+    },
+    {
+      "id": "ori_conduit_lurker.north_east.attack_telegraph",
+      "entity": "ori_conduit_lurker",
+      "design": "kestrel-vent-fold",
+      "facing": "north_east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_conduit_lurker/north_east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "26fda8efde81436aff1e7a28bb0651bcfec52e4544a00894d9400bc25f0b1a09",
+      "master": "masters/kestrel-roles/ori_conduit_lurker.webp",
+      "masterSha256": "c1525e575e8451e4c040097bdcda789fb10315a2e6e4a6a6580ee9e573ef4a98"
+    },
+    {
+      "id": "ori_conduit_lurker.south_east.attack_telegraph",
+      "entity": "ori_conduit_lurker",
+      "design": "kestrel-vent-fold",
+      "facing": "south_east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_conduit_lurker/south_east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "e11c38cb00adb816813646db6e475168a6400560bb5c2fdf194b8b0f4b9ce651",
+      "master": "masters/kestrel-roles/ori_conduit_lurker.webp",
+      "masterSha256": "c1525e575e8451e4c040097bdcda789fb10315a2e6e4a6a6580ee9e573ef4a98"
+    },
+    {
+      "id": "ori_flood_warrior.east.locomotion",
+      "entity": "ori_flood_warrior",
+      "design": "kestrel83-10",
+      "facing": "east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_flood_warrior/east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "c32b5142cf34c40555fbe4b0aeb6c408f8f7345f15c99fbcef508a09f54e3656",
+      "master": "masters/kestrel-roles/ori_flood_warrior.webp",
+      "masterSha256": "426f1fa8261ca539b600a76553fc5343139acc3a1b6f8d9d7ffc8dc067b6403b"
+    },
+    {
+      "id": "ori_flood_warrior.north_east.locomotion",
+      "entity": "ori_flood_warrior",
+      "design": "kestrel83-10",
+      "facing": "north_east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_flood_warrior/north_east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "6c1f37b58aac7a132eae49f919ed2b6885ffb0ffbd73f7af7dcf28ef4077335f",
+      "master": "masters/kestrel-roles/ori_flood_warrior.webp",
+      "masterSha256": "426f1fa8261ca539b600a76553fc5343139acc3a1b6f8d9d7ffc8dc067b6403b"
+    },
+    {
+      "id": "ori_flood_warrior.south_east.locomotion",
+      "entity": "ori_flood_warrior",
+      "design": "kestrel83-10",
+      "facing": "south_east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_flood_warrior/south_east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "c95b177452b3cc167e4fdb483f75907c5ae49f0eaae3bf5c725ed1b281cb5da9",
+      "master": "masters/kestrel-roles/ori_flood_warrior.webp",
+      "masterSha256": "426f1fa8261ca539b600a76553fc5343139acc3a1b6f8d9d7ffc8dc067b6403b"
+    },
+    {
+      "id": "ori_flood_warrior.east.attack_telegraph",
+      "entity": "ori_flood_warrior",
+      "design": "kestrel83-10",
+      "facing": "east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_flood_warrior/east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "33748f06335429381dc0c6087d2bbece1c3d495a33265497ce3c98503d2d81c0",
+      "master": "masters/kestrel-roles/ori_flood_warrior.webp",
+      "masterSha256": "426f1fa8261ca539b600a76553fc5343139acc3a1b6f8d9d7ffc8dc067b6403b"
+    },
+    {
+      "id": "ori_flood_warrior.north_east.attack_telegraph",
+      "entity": "ori_flood_warrior",
+      "design": "kestrel83-10",
+      "facing": "north_east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_flood_warrior/north_east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "c4e6f3acf5bb5a3d3e961229495338da4cf0b93a25747bdbe5a644124a4afe31",
+      "master": "masters/kestrel-roles/ori_flood_warrior.webp",
+      "masterSha256": "426f1fa8261ca539b600a76553fc5343139acc3a1b6f8d9d7ffc8dc067b6403b"
+    },
+    {
+      "id": "ori_flood_warrior.south_east.attack_telegraph",
+      "entity": "ori_flood_warrior",
+      "design": "kestrel83-10",
+      "facing": "south_east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_flood_warrior/south_east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "2268232291d2a3eeb2ad9da52e405b165a5c0efa36ebf68d4a9565e0c2a7d278",
+      "master": "masters/kestrel-roles/ori_flood_warrior.webp",
+      "masterSha256": "426f1fa8261ca539b600a76553fc5343139acc3a1b6f8d9d7ffc8dc067b6403b"
+    },
+    {
+      "id": "ori_thermal_scout.east.locomotion",
+      "entity": "ori_thermal_scout",
+      "design": "kestrel83-11",
+      "facing": "east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_thermal_scout/east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "dbf6a71f64f480a59cfc94ee33c1a2c5e7be0c72f60677a91e7c378f5e4a322a",
+      "master": "masters/kestrel-roles/ori_thermal_scout.webp",
+      "masterSha256": "37a7a4b5c4833f8b0a8db68445d1b62f7b7e8c1162615eb92245ced8f01f1977"
+    },
+    {
+      "id": "ori_thermal_scout.north_east.locomotion",
+      "entity": "ori_thermal_scout",
+      "design": "kestrel83-11",
+      "facing": "north_east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_thermal_scout/north_east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "a39abb4d6d54cdbad207079b58461f61bae164c965322bb3a697d4a83c603d21",
+      "master": "masters/kestrel-roles/ori_thermal_scout.webp",
+      "masterSha256": "37a7a4b5c4833f8b0a8db68445d1b62f7b7e8c1162615eb92245ced8f01f1977"
+    },
+    {
+      "id": "ori_thermal_scout.south_east.locomotion",
+      "entity": "ori_thermal_scout",
+      "design": "kestrel83-11",
+      "facing": "south_east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_thermal_scout/south_east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "523ce132456471190f481bf9822f31dc0542247a8b1ea534032292e98d7817e8",
+      "master": "masters/kestrel-roles/ori_thermal_scout.webp",
+      "masterSha256": "37a7a4b5c4833f8b0a8db68445d1b62f7b7e8c1162615eb92245ced8f01f1977"
+    },
+    {
+      "id": "ori_thermal_scout.east.attack_telegraph",
+      "entity": "ori_thermal_scout",
+      "design": "kestrel83-11",
+      "facing": "east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_thermal_scout/east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "306c6b545b8255c485bc6173dc1a5214f26e5b3e8205fd279c20e0e17105fa73",
+      "master": "masters/kestrel-roles/ori_thermal_scout.webp",
+      "masterSha256": "37a7a4b5c4833f8b0a8db68445d1b62f7b7e8c1162615eb92245ced8f01f1977"
+    },
+    {
+      "id": "ori_thermal_scout.north_east.attack_telegraph",
+      "entity": "ori_thermal_scout",
+      "design": "kestrel83-11",
+      "facing": "north_east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_thermal_scout/north_east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "f35d5d0dbca2b5059f1293e306d474892d3559a4180be642163960bfa3fa702d",
+      "master": "masters/kestrel-roles/ori_thermal_scout.webp",
+      "masterSha256": "37a7a4b5c4833f8b0a8db68445d1b62f7b7e8c1162615eb92245ced8f01f1977"
+    },
+    {
+      "id": "ori_thermal_scout.south_east.attack_telegraph",
+      "entity": "ori_thermal_scout",
+      "design": "kestrel83-11",
+      "facing": "south_east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_thermal_scout/south_east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "a97dd105977ec95f9df85c053c29db13357f6efecf42097771d37957ec169b53",
+      "master": "masters/kestrel-roles/ori_thermal_scout.webp",
+      "masterSha256": "37a7a4b5c4833f8b0a8db68445d1b62f7b7e8c1162615eb92245ced8f01f1977"
+    },
+    {
+      "id": "ori_chamber_guardian.east.locomotion",
+      "entity": "ori_chamber_guardian",
+      "design": "kestrel-ovum-warden",
+      "facing": "east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_chamber_guardian/east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "3de2de0b51c6b2d547f644758d24f959f092b2e613d6d463af52215e40859c31",
+      "master": "masters/kestrel-roles/ori_chamber_guardian.webp",
+      "masterSha256": "4e5fb6e9896da2802ba5fcdb7452bbf113035d3fbd316c6592bec7d72aeccd0b"
+    },
+    {
+      "id": "ori_chamber_guardian.north_east.locomotion",
+      "entity": "ori_chamber_guardian",
+      "design": "kestrel-ovum-warden",
+      "facing": "north_east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_chamber_guardian/north_east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "ee18a2028e7f53a703efc2dd2356cb5b868a73eb972963f401d20902f37aec6d",
+      "master": "masters/kestrel-roles/ori_chamber_guardian.webp",
+      "masterSha256": "4e5fb6e9896da2802ba5fcdb7452bbf113035d3fbd316c6592bec7d72aeccd0b"
+    },
+    {
+      "id": "ori_chamber_guardian.south_east.locomotion",
+      "entity": "ori_chamber_guardian",
+      "design": "kestrel-ovum-warden",
+      "facing": "south_east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_chamber_guardian/south_east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "0ad4bbf9ec3166d1d15fcd9d1002a654de0100f47744e637cec55c8bd934eecc",
+      "master": "masters/kestrel-roles/ori_chamber_guardian.webp",
+      "masterSha256": "4e5fb6e9896da2802ba5fcdb7452bbf113035d3fbd316c6592bec7d72aeccd0b"
+    },
+    {
+      "id": "ori_chamber_guardian.east.attack_telegraph",
+      "entity": "ori_chamber_guardian",
+      "design": "kestrel-ovum-warden",
+      "facing": "east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_chamber_guardian/east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "920b35945f0e14d7d500f0876600f1b59116b2b860a3d00b42fee634b8af5c79",
+      "master": "masters/kestrel-roles/ori_chamber_guardian.webp",
+      "masterSha256": "4e5fb6e9896da2802ba5fcdb7452bbf113035d3fbd316c6592bec7d72aeccd0b"
+    },
+    {
+      "id": "ori_chamber_guardian.north_east.attack_telegraph",
+      "entity": "ori_chamber_guardian",
+      "design": "kestrel-ovum-warden",
+      "facing": "north_east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_chamber_guardian/north_east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "5c4ec34526e34a2455e2e60410a015a2cc5374ed90e57f4b5e3aae66112470a4",
+      "master": "masters/kestrel-roles/ori_chamber_guardian.webp",
+      "masterSha256": "4e5fb6e9896da2802ba5fcdb7452bbf113035d3fbd316c6592bec7d72aeccd0b"
+    },
+    {
+      "id": "ori_chamber_guardian.south_east.attack_telegraph",
+      "entity": "ori_chamber_guardian",
+      "design": "kestrel-ovum-warden",
+      "facing": "south_east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_chamber_guardian/south_east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "3a77119619509aa5815ccaa760d0ff5225a174ff36407bb73a938d0bcadb1942",
+      "master": "masters/kestrel-roles/ori_chamber_guardian.webp",
+      "masterSha256": "4e5fb6e9896da2802ba5fcdb7452bbf113035d3fbd316c6592bec7d72aeccd0b"
+    },
+    {
+      "id": "ori_vacuum_stowaway.east.locomotion",
+      "entity": "ori_vacuum_stowaway",
+      "design": "kestrel83-12",
+      "facing": "east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_vacuum_stowaway/east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "982f20e3237a4febbda4a54ec9068e755b73fbca3c1d27e04c22dfdfdf983c63",
+      "master": "masters/kestrel-roles/ori_vacuum_stowaway.webp",
+      "masterSha256": "043d1316146c9c51bb6d672d98781692bf4e773e8c01d8cc98c186110a5a25b4"
+    },
+    {
+      "id": "ori_vacuum_stowaway.north_east.locomotion",
+      "entity": "ori_vacuum_stowaway",
+      "design": "kestrel83-12",
+      "facing": "north_east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_vacuum_stowaway/north_east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "0e759f1d93d5141728c75fcd21df16e3ab9ddef10764ea27d03d999a1c53d1fa",
+      "master": "masters/kestrel-roles/ori_vacuum_stowaway.webp",
+      "masterSha256": "043d1316146c9c51bb6d672d98781692bf4e773e8c01d8cc98c186110a5a25b4"
+    },
+    {
+      "id": "ori_vacuum_stowaway.south_east.locomotion",
+      "entity": "ori_vacuum_stowaway",
+      "design": "kestrel83-12",
+      "facing": "south_east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_vacuum_stowaway/south_east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "9888f1b5736572b663b95b3d2ed5b24d5f1991de58225ae2281542a9756fa71d",
+      "master": "masters/kestrel-roles/ori_vacuum_stowaway.webp",
+      "masterSha256": "043d1316146c9c51bb6d672d98781692bf4e773e8c01d8cc98c186110a5a25b4"
+    },
+    {
+      "id": "ori_vacuum_stowaway.east.attack_telegraph",
+      "entity": "ori_vacuum_stowaway",
+      "design": "kestrel83-12",
+      "facing": "east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_vacuum_stowaway/east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "4c2fa00ca695d44e65a41afa63f97519d3ea644a410e68b6c6fb1ba3e3aba34f",
+      "master": "masters/kestrel-roles/ori_vacuum_stowaway.webp",
+      "masterSha256": "043d1316146c9c51bb6d672d98781692bf4e773e8c01d8cc98c186110a5a25b4"
+    },
+    {
+      "id": "ori_vacuum_stowaway.north_east.attack_telegraph",
+      "entity": "ori_vacuum_stowaway",
+      "design": "kestrel83-12",
+      "facing": "north_east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_vacuum_stowaway/north_east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "bf1a5c6b97de75c82db0a3d3f2c57fc18f47e78dc70b2fabc332459bb3a7b9f9",
+      "master": "masters/kestrel-roles/ori_vacuum_stowaway.webp",
+      "masterSha256": "043d1316146c9c51bb6d672d98781692bf4e773e8c01d8cc98c186110a5a25b4"
+    },
+    {
+      "id": "ori_vacuum_stowaway.south_east.attack_telegraph",
+      "entity": "ori_vacuum_stowaway",
+      "design": "kestrel83-12",
+      "facing": "south_east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_vacuum_stowaway/south_east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "7f07f3221404e233acdc9b22d21ac18c4418e02fa6be1d7abece2b45ec2f6f52",
+      "master": "masters/kestrel-roles/ori_vacuum_stowaway.webp",
+      "masterSha256": "043d1316146c9c51bb6d672d98781692bf4e773e8c01d8cc98c186110a5a25b4"
+    },
+    {
+      "id": "ori_freight_runner.east.locomotion",
+      "entity": "ori_freight_runner",
+      "design": "kestrel83-13",
+      "facing": "east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_freight_runner/east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "17fae2f7c60dcb6a372fe5cc5c51c3a701fe3a6b725506eda58338b4fb7c0af2",
+      "master": "masters/kestrel-roles/ori_freight_runner.webp",
+      "masterSha256": "c589bd014b97383918ac51e467a095f54a5d5acbd25fa16835cf8d3776f43185"
+    },
+    {
+      "id": "ori_freight_runner.north_east.locomotion",
+      "entity": "ori_freight_runner",
+      "design": "kestrel83-13",
+      "facing": "north_east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_freight_runner/north_east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "a08c312e3fde5e2d604bf98e723f37efa3d643010b24ff52086c1e9cecdeff2e",
+      "master": "masters/kestrel-roles/ori_freight_runner.webp",
+      "masterSha256": "c589bd014b97383918ac51e467a095f54a5d5acbd25fa16835cf8d3776f43185"
+    },
+    {
+      "id": "ori_freight_runner.south_east.locomotion",
+      "entity": "ori_freight_runner",
+      "design": "kestrel83-13",
+      "facing": "south_east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_freight_runner/south_east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "91ef0d888b00d43488d40eb787b1c9ffc489e71a04995e29fb71d832cc6eeb1f",
+      "master": "masters/kestrel-roles/ori_freight_runner.webp",
+      "masterSha256": "c589bd014b97383918ac51e467a095f54a5d5acbd25fa16835cf8d3776f43185"
+    },
+    {
+      "id": "ori_freight_runner.east.attack_telegraph",
+      "entity": "ori_freight_runner",
+      "design": "kestrel83-13",
+      "facing": "east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_freight_runner/east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "93fac77a798590e224b43bc3e62e82f6cd7b69940af5102a34ec5883bcaaa75e",
+      "master": "masters/kestrel-roles/ori_freight_runner.webp",
+      "masterSha256": "c589bd014b97383918ac51e467a095f54a5d5acbd25fa16835cf8d3776f43185"
+    },
+    {
+      "id": "ori_freight_runner.north_east.attack_telegraph",
+      "entity": "ori_freight_runner",
+      "design": "kestrel83-13",
+      "facing": "north_east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_freight_runner/north_east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "55cc0f53a913ae12e7d3bd6c2764e4b6a483fc40491a110d3f58241c5f534d0d",
+      "master": "masters/kestrel-roles/ori_freight_runner.webp",
+      "masterSha256": "c589bd014b97383918ac51e467a095f54a5d5acbd25fa16835cf8d3776f43185"
+    },
+    {
+      "id": "ori_freight_runner.south_east.attack_telegraph",
+      "entity": "ori_freight_runner",
+      "design": "kestrel83-13",
+      "facing": "south_east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_freight_runner/south_east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "05fc82f0a61b55aa6bd40c661ae9e2edf61d9029185d3692f075777182de3884",
+      "master": "masters/kestrel-roles/ori_freight_runner.webp",
+      "masterSha256": "c589bd014b97383918ac51e467a095f54a5d5acbd25fa16835cf8d3776f43185"
+    },
+    {
+      "id": "ori_hive_sentinel.east.locomotion",
+      "entity": "ori_hive_sentinel",
+      "design": "kestrel83-14",
+      "facing": "east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_hive_sentinel/east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "ee0eca43a25a114ebbb9e25909117f3c4c097cc9af2ea9218edcad3cf6161278",
+      "master": "masters/kestrel-roles/ori_hive_sentinel.webp",
+      "masterSha256": "62e2c52972df44d7a20958119dee4bc6d18bac0d08ef05068d94aae077efb512"
+    },
+    {
+      "id": "ori_hive_sentinel.north_east.locomotion",
+      "entity": "ori_hive_sentinel",
+      "design": "kestrel83-14",
+      "facing": "north_east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_hive_sentinel/north_east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "454112a997c7f15c92004560fe5e136066b1adc2f95ccac7cbfe1a52a7c9445f",
+      "master": "masters/kestrel-roles/ori_hive_sentinel.webp",
+      "masterSha256": "62e2c52972df44d7a20958119dee4bc6d18bac0d08ef05068d94aae077efb512"
+    },
+    {
+      "id": "ori_hive_sentinel.south_east.locomotion",
+      "entity": "ori_hive_sentinel",
+      "design": "kestrel83-14",
+      "facing": "south_east",
+      "pose": "locomotion",
+      "path": "assets/original/kestrel9/ori_hive_sentinel/south_east/locomotion/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "9067e91d9d84dfc51899b6691da4dd1e4c1134824cb093ce3703e49643528965",
+      "master": "masters/kestrel-roles/ori_hive_sentinel.webp",
+      "masterSha256": "62e2c52972df44d7a20958119dee4bc6d18bac0d08ef05068d94aae077efb512"
+    },
+    {
+      "id": "ori_hive_sentinel.east.attack_telegraph",
+      "entity": "ori_hive_sentinel",
+      "design": "kestrel83-14",
+      "facing": "east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_hive_sentinel/east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "a52936180a644a2e46f179e1f96e7ba2e3d2cd74d084a15e98d7cbb697b7ea42",
+      "master": "masters/kestrel-roles/ori_hive_sentinel.webp",
+      "masterSha256": "62e2c52972df44d7a20958119dee4bc6d18bac0d08ef05068d94aae077efb512"
+    },
+    {
+      "id": "ori_hive_sentinel.north_east.attack_telegraph",
+      "entity": "ori_hive_sentinel",
+      "design": "kestrel83-14",
+      "facing": "north_east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_hive_sentinel/north_east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "0becb5e997b16bc865223a666f6049dc72ba9ce0f745781f86be9465e8441345",
+      "master": "masters/kestrel-roles/ori_hive_sentinel.webp",
+      "masterSha256": "62e2c52972df44d7a20958119dee4bc6d18bac0d08ef05068d94aae077efb512"
+    },
+    {
+      "id": "ori_hive_sentinel.south_east.attack_telegraph",
+      "entity": "ori_hive_sentinel",
+      "design": "kestrel83-14",
+      "facing": "south_east",
+      "pose": "attack_telegraph",
+      "path": "assets/original/kestrel9/ori_hive_sentinel/south_east/attack_telegraph/body_000.png",
+      "sizePx": [
+        384,
+        288
+      ],
+      "pivotXY": [
+        0.5,
+        0.65
+      ],
+      "sha256": "59082079fa8d5ab311f645f118d58ed9972ed6fca19a5408eee09af4ea64c023",
+      "master": "masters/kestrel-roles/ori_hive_sentinel.webp",
+      "masterSha256": "62e2c52972df44d7a20958119dee4bc6d18bac0d08ef05068d94aae077efb512"
+    }
+  ]
+}

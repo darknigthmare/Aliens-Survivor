@@ -1,0 +1,49 @@
+{
+  "batch": "sevastopol-noisemaker",
+  "status": "integrated_reconstruction",
+  "reference": "docs/art/BRUITEUR_V119.md",
+  "source": "https://blog.playstation.com/2014/06/10/new-alien-isolation-details-revealed/",
+  "sizePx": [
+    270,
+    180
+  ],
+  "sprites": [
+    {
+      "id": "isolation_noisemaker_ground",
+      "path": "assets/equipment/noisemaker/field.png",
+      "pose": "ground",
+      "facing": "fixed",
+      "sizePx": [
+        270,
+        180
+      ],
+      "pivotXY": [
+        0.5,
+        0.75
+      ],
+      "sha256": "82a9940dddf0c12682b3a8a71a5c31fe78141c94dfd2b0a6c6b4835e1f3f3be3",
+      "master": "masters/v119/noisemaker.webp",
+      "masterSha256": "80578fe7323905ba6ef933bed7e12321edd298682c4c2d17c34f71aeec4bf870"
+    }
+  ],
+  "audio": {
+    "path": "assets/audio/noisemaker.wav",
+    "sha256": "5ee781b8c4ef4be6f1503ee09d88e9f1c70ea6855112401d9876e54e4dc51d17",
+    "generator": "masters/v119/noisemaker_sound.py",
+    "generatorSha256": "8b0430175a59344ee717b880812aff4fccfca58ad465f7454bc323a8807e962b",
+    "format": "PCM S16LE mono 24000 Hz",
+    "cues": {
+      "noisemaker": [
+        0,
+        12000
+      ]
+    }
+  },
+  "files": [
+    "docs/art/BRUITEUR_V119.md",
+    "assets/audio/noisemaker.wav",
+    "masters/v119/noisemaker_sound.py",
+    "prototype/noisemaker.mjs",
+    "prototype/noisemaker.test.mjs"
+  ]
+}

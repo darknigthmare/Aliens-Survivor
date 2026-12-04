@@ -1,0 +1,48 @@
+{
+  "version": "v1.18",
+  "generator": "masters/smartgun-crew/export.py",
+  "generatorSha256": "ca046f615af2c3dce648084a67df2d99605c3ff7206cc4b8c32535f53bc6833a",
+  "sprites": [
+    {
+      "id": "jenette_vasquez",
+      "path": "assets/characters/smartgun_crew/jenette_vasquez.png",
+      "master": "masters/smartgun-crew/jenette_vasquez.webp",
+      "masterSha256": "0d59a0331b69ecad58287bf917c848f00863bc3ab020d1dd5e1b55d7eefab23e",
+      "sha256": "3e10dd95fb5b131edeeccbc45a42e486982ecab1150d5c5341ced6c39403fcad",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "mark_drake",
+      "path": "assets/characters/smartgun_crew/mark_drake.png",
+      "master": "masters/smartgun-crew/mark_drake.webp",
+      "masterSha256": "7f37399b1d25ba4d7245318cb8331fab40c64e19be5df8eb2e4a7e192fdc6816",
+      "sha256": "b890f40303c7450a4a1dac14f9679c83ec344617c42e234c4823563d4c66efbe",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    }
+  ],
+  "sourceWork": "Aliens (1986)",
+  "equipment": "weapon_m56",
+  "authoredFacing": "east",
+  "referenceRegistry": "data/franchise/references/aliens-1986-uscm-equipment-multiview-v111.json",
+  "referenceRegistrySha256": "1032f0d08f9033d1cc514daa6d352fb75ef7e86954f14aa37ae455146cb5a9f8",
+  "sources": [
+    "https://propstore.com/the-prop-store-collection/aliens/smartgun/",
+    "https://propstoreauction.com/lot-details/index/catalog/319/lot/88710",
+    "https://harryharris.com/accdrake.htm"
+  ],
+  "review": "Bustes peints, port latéral et deux poignées visibles. Recul et huit appuis partagés reconstruits. Les deux armes et oculaires, le costume et la vue verticale attendent validation artistique. Le carénage de Drake diffère encore de celui de la pièce de tournage."
+}

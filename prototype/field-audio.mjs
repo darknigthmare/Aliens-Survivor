@@ -1,0 +1,186 @@
+import {isFieldAlert} from "./field-cues.mjs";
+
+// Offsets are in source samples, independent of the device's AudioContext rate.
+// This original 24 kHz mono bank is addressed in seconds after decoding.
+export const FIELD_CUES = Object.freeze({
+  pulse:[0,6720], smartgun:[7152,7200], pistol:[14784,6000], sentry:[21216,7920],
+  cannon:[29568,12480], fire:[42480,12480], reload:[55392,13920], metal:[69744,7200],
+  acid:[77376,12000], door:[89808,18960], tracker:[109200,9600], alarm:[119232,18720],
+  confirm:[138384,6480], radio:[145296,12720], power:[158448,19920], extract:[178800,21600],
+  blast:[200832,18480], leap:[219744,8640], step:[228816,5040], wind:[234288,96000],
+  duct:[330720,96000], warrior:[427152,15600], gravel:[443184,5760]
+});
+export const HIVE_CUES = Object.freeze({
+  queenAwaken:[0,27840], queenWindup:[28272,15600], queenCharge:[44304,14400],
+  queenTail:[59136,10560], queenStagger:[70128,19920], queenFall:[90480,35520],
+  queenBreach:[126432,24480], airlockLock:[151344,18000], carrierLink:[169776,15360],
+  hive:[185568,120000], queenTailWindup:[306000,14880]
+});
+export const SEEGSON_CUES=Object.freeze({
+  joeWake:[0,20640],joeWindup:[21072,12000],joeImpact:[33504,10080],joeStun:[44016,16800],
+  joeDown:[61248,21120],batonStrike:[82800,5760],batonHit:[88992,9360],empCraft:[98784,14400],
+  empPlace:[113616,8640],empArm:[122688,10800],empPulse:[133920,22560],seegsonRestore:[156912,22320],
+  rankUp:[179664,19200],rankChoose:[199296,10080],seegson:[209808,96000]
+});
+export const AURIGA_CUES=Object.freeze({aurigaDive:[0,22080],aurigaAir:[22512,20160],aurigaFlooded:[43104,96000]});
+const pursuitBank = {cues:{swimmerCoil:[0,16560],swimmerRush:[16992,10560]},
+  url:() => new URL("../assets/audio/auriga-pursuit.wav",import.meta.url)};
+const floodedBank = {cues:AURIGA_CUES, url:() => new URL("../assets/audio/auriga-water.wav",import.meta.url)};
+const stationBank = {cues:SEEGSON_CUES, url:() => new URL("../assets/audio/seegson-maintenance.wav",import.meta.url)};
+const field = {cues:FIELD_CUES, url:() => new URL("../assets/audio/field-console.wav", import.meta.url)};
+const hive = {cues:HIVE_CUES, url:() => new URL("../assets/audio/hive-control.wav", import.meta.url)};
+const lureBank={cues:{noisemaker:[0,12000]},url:()=>new URL("../assets/audio/noisemaker.wav",import.meta.url)};
+export const RENAISSANCE_CUES=Object.freeze({huggerTap:[0,16320],huggerClasp:[16752,8160],renaissanceAir:[25344,96000]});
+const renaissanceBank={cues:RENAISSANCE_CUES,url:()=>new URL("../assets/audio/renaissance-huggers.wav",import.meta.url)};
+const rainRifleBank={cues:{f44aa:[0,6720]},url:()=>new URL("../assets/audio/f44aa.wav",import.meta.url)};
+const additionalBanks=[rainRifleBank,hive,stationBank,floodedBank,pursuitBank,lureBank,renaissanceBank];
+const bankFor=name=>additionalBanks.find(bank=>Object.hasOwn(bank.cues,name)) || field;
+const sampleRate = 24000;
+const voices = new Set(), lastCue = new Map();
+let context, master, limiter, background, ambient, ambientName, requestedBed;
+let volume = .65, reduced = false, nextSettings = -Infinity;
+let initialized = false, interfaceGeneration = 0, interfaceVoice;
+
+function cancelInterface() {
+  interfaceGeneration++;
+  if (!interfaceVoice) return;
+  const {source, gain} = interfaceVoice;
+  interfaceVoice = undefined;
+  const now = context.currentTime;
+  gain.gain.setTargetAtTime(0, now, .006);
+  source.stop(now + .035);
+}
+
+export function refreshFieldSettings(force = false) {
+  const now = performance.now();
+  if (force || now >= nextSettings) {
+    nextSettings = now + 250;
+    let storedVolume, fx;
+    try { storedVolume = localStorage.getItem("as-volume"); fx = localStorage.getItem("as-reduced-fx"); } catch {}
+    const n = storedVolume == null || storedVolume === "" ? .65 : Number(storedVolume);
+    volume = Number.isFinite(n) ? Math.max(0, Math.min(1, n)) : .65;
+    reduced = fx === "1" || (fx !== "0" && !!globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+    if (master) master.gain.setTargetAtTime(volume * .85, context.currentTime, .022);
+  }
+  return reduced;
+}
+function endBed() {
+  if (ambient) { ambient.stop(); ambient.disconnect(); ambient = null; }
+  ambientName = undefined;
+}
+function syncBed() {
+  if (!context || context.state !== "running" || document.hidden || !document.hasFocus()) return;
+  if (ambientName === requestedBed) return;
+  endBed();
+  if (!requestedBed) return;
+  const bank = bankFor(requestedBed);
+  if (!bank.buffer) return;
+  const [start, length] = bank.cues[requestedBed];
+  const src = context.createBufferSource(), gain = context.createGain();
+  src.buffer = bank.buffer; src.loop = true;
+  src.loopStart = start / sampleRate; src.loopEnd = (start + length) / sampleRate;
+  gain.gain.value = .18; src.connect(gain); gain.connect(background);
+  src.onended = () => gain.disconnect();
+  src.start(0, src.loopStart); ambient = src; ambientName = requestedBed;
+}
+export function setFieldAmbience(name) {
+  const next = name === "duct" || name === "wind" || name === "hive" || name === "seegson" || name === "aurigaFlooded" || name === "renaissanceAir" ? name : null;
+  if (requestedBed && next !== requestedBed) cancelInterface();
+  if (next && requestedBed!==next && context) loadBank(bankFor(next));
+  requestedBed = next;
+  syncBed();
+}
+function loadBank(bank) {
+  if (bank===floodedBank && !pursuitBank.buffer) loadBank(pursuitBank);
+  if (bank.buffer) return Promise.resolve();
+  if (!bank.loading) {
+    bank.loading = fetch(bank.url()).then(response => {
+      if (!response.ok) throw new Error("audio");
+      return response.arrayBuffer();
+    }).then(data => context.decodeAudioData(data))
+      .then(audio => { bank.buffer = audio; syncBed(); })
+      .catch(() => {}).finally(() => { bank.loading = null; });
+  }
+  return bank.loading;
+}
+function unlock(name=requestedBed) {
+  const Ctx = globalThis.AudioContext || globalThis.webkitAudioContext;
+  if (!Ctx || document.hidden) return Promise.resolve();
+  if (!context) {
+    try { context = new Ctx(); } catch { return Promise.resolve(); }
+    master = context.createGain(); master.connect(context.destination);
+    limiter = context.createDynamicsCompressor();
+    limiter.threshold.value = -5; limiter.knee.value = 4; limiter.ratio.value = 14;
+    limiter.attack.value = .002; limiter.release.value = .12; limiter.connect(master);
+    background = context.createGain(); background.connect(limiter);
+    refreshFieldSettings(true);
+  }
+  const resume = context.state === "running" ? Promise.resolve() : context.resume().catch(() => {});
+  // Prioritize the selected cue, and prime the current room and common effects.
+  const ready = loadBank(bankFor(name));
+  loadBank(field);
+  loadBank(lureBank);
+  loadBank(rainRifleBank);
+  if (requestedBed) loadBank(bankFor(requestedBed));
+  return Promise.all([resume, ready]).then(syncBed);
+}
+function quiet() {
+  cancelInterface(); endBed();
+  for (const source of voices) source.stop();
+  if (context?.state === "running") context.suspend().catch(() => {});
+}
+export function prepareFieldAudio() {
+  if (initialized) return;
+  initialized = true; refreshFieldSettings(true);
+  for (const event of ["pointerdown","keydown"]) addEventListener(event,() => unlock(),{capture:true,passive:true});
+  addEventListener("blur",quiet);
+  addEventListener("pagehide",quiet);
+  const restore = () => {
+    if (context && !document.hidden && document.hasFocus()) unlock(requestedBed);
+  };
+  addEventListener("focus",restore);
+  addEventListener("pageshow",restore);
+  document.addEventListener("visibilitychange",() => { if (document.hidden) quiet(); else restore(); });
+  addEventListener("storage",() => refreshFieldSettings(true));
+}
+export function playFieldSound(name, pan = 0, strength = 1) {
+  const bank = bankFor(name);
+  if (!bank.buffer || !Object.hasOwn(bank.cues, name) || context.state !== "running" || document.hidden || !volume || strength < .025) return;
+  const now = context.currentTime;
+  const minGap = name === "acid" ? .085 : (name === "step" || name === "gravel") ? .15 : .028;
+  const alert = isFieldAlert(name);
+  if (now - (lastCue.get(name) ?? -Infinity) < minGap || voices.size >= (alert ? 16 : 13)) return;
+  lastCue.set(name, now);
+  const [offset, length] = bank.cues[name], src = context.createBufferSource(), gain = context.createGain();
+  src.buffer = bank.buffer; gain.gain.value = Math.min(1,strength);
+  const bus = alert ? limiter : background;
+  if (alert && strength > .12) {
+    // Reserve headroom in rapid gunfire. Leave the critical sound itself dry.
+    const duck = background.gain;
+    if (duck.cancelAndHoldAtTime) duck.cancelAndHoldAtTime(now);
+    else { duck.cancelScheduledValues(now); duck.setValueAtTime(duck.value, now); }
+    duck.linearRampToValueAtTime(.57, now + .025);
+    duck.setTargetAtTime(1, now + Math.min(length / sampleRate * .62, .50), .13);
+  }
+  const stereo = context.createStereoPanner?.();
+  src.connect(gain);
+  if (stereo) { stereo.pan.value = Math.max(-.9, Math.min(.9, pan)); gain.connect(stereo); stereo.connect(bus); }
+  else gain.connect(bus);
+  voices.add(src);
+  src.onended = () => {
+    if (interfaceVoice?.source === src) interfaceVoice = undefined;
+    voices.delete(src); src.disconnect(); gain.disconnect(); stereo?.disconnect();
+  };
+  src.start(now, offset / sampleRate, length / sampleRate);
+  return {source:src, gain};
+}
+export function playInterfaceCue(name) {
+  prepareFieldAudio();
+  cancelInterface();
+  const generation = interfaceGeneration;
+  return unlock(name).then(() => {
+    if (generation === interfaceGeneration && !document.hidden && document.hasFocus()) {
+      interfaceVoice = playFieldSound(name);
+    }
+  });
+}

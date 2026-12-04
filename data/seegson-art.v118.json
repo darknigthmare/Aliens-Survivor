@@ -1,0 +1,1188 @@
+{
+  "batch": "seegson-equipment",
+  "status": "integrated_reconstruction",
+  "reference": "docs/art/SEEGSON_V118.md",
+  "generator": "masters/seegson-equipment/art/export.py",
+  "generatorSha256": "b355c57e0184d709c2d354583d95f778c7ecff29d02e73bd5fdf036f8fd4eaa9",
+  "files": [
+    "docs/art/SEEGSON_V118.md",
+    "docs/art/SEEGSON_V118.webp",
+    "prototype/seegson-art.mjs"
+  ],
+  "sprites": [
+    {
+      "id": "deck_plate",
+      "path": "assets/seegson/v118/deck_plate.png",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "563cfcc5042808216f081261cc6195fac4d8396fc3afc1352e1081387462d93f",
+      "master": "masters/seegson-equipment/art/surfaces.webp",
+      "masterSha256": "fbeae063177a0d9279e9cde8ca0a8a10e13e17e4fc617e778d5b13bf97143c37",
+      "repeat": true
+    },
+    {
+      "id": "service_grate",
+      "path": "assets/seegson/v118/service_grate.png",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "109510f4da7a4aaacf95fb8a82c63f35a68dab829d3af1c82fc33f7ce16a4874",
+      "master": "masters/seegson-equipment/art/surfaces.webp",
+      "masterSha256": "fbeae063177a0d9279e9cde8ca0a8a10e13e17e4fc617e778d5b13bf97143c37",
+      "repeat": true
+    },
+    {
+      "id": "rubber",
+      "path": "assets/seegson/v118/rubber.png",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "9c6be088afd87ae143e1c8c4f6c63eea484782c96eb6482c75ae7b83cc4fc215",
+      "master": "masters/seegson-equipment/art/surfaces.webp",
+      "masterSha256": "fbeae063177a0d9279e9cde8ca0a8a10e13e17e4fc617e778d5b13bf97143c37",
+      "repeat": true
+    },
+    {
+      "id": "warning",
+      "path": "assets/seegson/v118/warning.png",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "91a0b44b67ba5f99a1a2b37c2a3270b5a9eeaf48e2b70b01720dead395b0cc80",
+      "master": "masters/seegson-equipment/art/surfaces.webp",
+      "masterSha256": "fbeae063177a0d9279e9cde8ca0a8a10e13e17e4fc617e778d5b13bf97143c37",
+      "repeat": true
+    },
+    {
+      "id": "crew_idle",
+      "path": "assets/seegson/v118/crew_idle.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "60ce59f40c0bf455f680dc5e2a94b436f7d91841ea64778c7adb3d05dcddfdae",
+      "master": "masters/seegson-equipment/art/crew_actions.webp",
+      "masterSha256": "7dbcb1ff7c20b8eed614a83662e05d7efd87206add0523376f1a38d9b18a268a"
+    },
+    {
+      "id": "crew_walk_a",
+      "path": "assets/seegson/v118/crew_walk_a.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "e7a9c189235d243999c3131bc6cf07eb65111ecb00de8630f22c392e6dbc5fc6",
+      "master": "masters/seegson-equipment/art/crew_actions.webp",
+      "masterSha256": "7dbcb1ff7c20b8eed614a83662e05d7efd87206add0523376f1a38d9b18a268a"
+    },
+    {
+      "id": "crew_walk_b",
+      "path": "assets/seegson/v118/crew_walk_b.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "42266b0cf504a838c3e92c6ee50dead096f54eedfe0b9fe504d10452b89c4025",
+      "master": "masters/seegson-equipment/art/crew_actions.webp",
+      "masterSha256": "7dbcb1ff7c20b8eed614a83662e05d7efd87206add0523376f1a38d9b18a268a"
+    },
+    {
+      "id": "crew_windup",
+      "path": "assets/seegson/v118/crew_windup.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "cc56f1702fb86c35dfe2f508a2b393594aba852fd4dd6cf9ba7448ac87c05afe",
+      "master": "masters/seegson-equipment/art/crew_actions.webp",
+      "masterSha256": "7dbcb1ff7c20b8eed614a83662e05d7efd87206add0523376f1a38d9b18a268a"
+    },
+    {
+      "id": "crew_strike",
+      "path": "assets/seegson/v118/crew_strike.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "1f81090423c95ed8197e0c564a8f87124f2c9557896a76ef68a6f557b6a638e6",
+      "master": "masters/seegson-equipment/art/crew_actions.webp",
+      "masterSha256": "7dbcb1ff7c20b8eed614a83662e05d7efd87206add0523376f1a38d9b18a268a"
+    },
+    {
+      "id": "crew_place",
+      "path": "assets/seegson/v118/crew_place.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "d96751350c198a5e37da8d67cbeb614a8e184c7bd62a6c21e3939296dc4fd519",
+      "master": "masters/seegson-equipment/art/crew_actions.webp",
+      "masterSha256": "7dbcb1ff7c20b8eed614a83662e05d7efd87206add0523376f1a38d9b18a268a"
+    },
+    {
+      "id": "crew_hit",
+      "path": "assets/seegson/v118/crew_hit.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "39f6131cfce7abf03adfa0ee2b20a3d92887462fda61bc3514b6561cff7200e6",
+      "master": "masters/seegson-equipment/art/crew_actions.webp",
+      "masterSha256": "7dbcb1ff7c20b8eed614a83662e05d7efd87206add0523376f1a38d9b18a268a"
+    },
+    {
+      "id": "crew_interact",
+      "path": "assets/seegson/v118/crew_interact.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "3be39e3e5d7afb569d79036be83742830c9686376d1a27d153378c2d47cea390",
+      "master": "masters/seegson-equipment/art/crew_actions.webp",
+      "masterSha256": "7dbcb1ff7c20b8eed614a83662e05d7efd87206add0523376f1a38d9b18a268a"
+    },
+    {
+      "id": "joe_idle",
+      "path": "assets/seegson/v118/joe_idle.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "1ba23e9df30364731007a7d8782b56093b0522fd807d277c1c217a8f14d10318",
+      "master": "masters/seegson-equipment/art/joe_actions.webp",
+      "masterSha256": "c3cd67c5df6c4fe4a8b642a49f0c02b038b2a0b8b9c705834163c5003d215ede"
+    },
+    {
+      "id": "joe_walk_a",
+      "path": "assets/seegson/v118/joe_walk_a.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "9390b8801a3610e645d815990d8cd19c3cf509d5ffbc5366fe23313bd98fbedb",
+      "master": "masters/seegson-equipment/art/joe_actions.webp",
+      "masterSha256": "c3cd67c5df6c4fe4a8b642a49f0c02b038b2a0b8b9c705834163c5003d215ede"
+    },
+    {
+      "id": "joe_walk_b",
+      "path": "assets/seegson/v118/joe_walk_b.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "4a18b5ec44662bf1db371f55a3ef12809d3a6d0cabbfde857c001a047f805692",
+      "master": "masters/seegson-equipment/art/joe_actions.webp",
+      "masterSha256": "c3cd67c5df6c4fe4a8b642a49f0c02b038b2a0b8b9c705834163c5003d215ede"
+    },
+    {
+      "id": "joe_reach",
+      "path": "assets/seegson/v118/joe_reach.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "7b4b341158b28a3fdb3210a32de12535dae6e181e69bbba0870a2b5050f43f83",
+      "master": "masters/seegson-equipment/art/joe_actions.webp",
+      "masterSha256": "c3cd67c5df6c4fe4a8b642a49f0c02b038b2a0b8b9c705834163c5003d215ede"
+    },
+    {
+      "id": "joe_strike",
+      "path": "assets/seegson/v118/joe_strike.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "ac6fd3e348b3cf751f886a01f4348f504370daf781aa36128fd111ff9926329f",
+      "master": "masters/seegson-equipment/art/joe_actions.webp",
+      "masterSha256": "c3cd67c5df6c4fe4a8b642a49f0c02b038b2a0b8b9c705834163c5003d215ede"
+    },
+    {
+      "id": "joe_stunned",
+      "path": "assets/seegson/v118/joe_stunned.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "859529f53555195aa4905259e86ac0b16c83689ff6efcbab9022705d1e1169c8",
+      "master": "masters/seegson-equipment/art/joe_actions.webp",
+      "masterSha256": "c3cd67c5df6c4fe4a8b642a49f0c02b038b2a0b8b9c705834163c5003d215ede"
+    },
+    {
+      "id": "crew_walk_a_north",
+      "path": "assets/seegson/v118/crew_walk_a_north.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "22367427a87eee79def3a8b11ea4b953701cc01c7b4901b6108406abc5fb9c7e",
+      "master": "masters/seegson-equipment/art/crew_travel.webp",
+      "masterSha256": "4db6d46ef71e187e5ab4c5a8144a7f1ad3b2fa6a482ef6421ad90467cf9fc6a0"
+    },
+    {
+      "id": "crew_walk_a_northeast",
+      "path": "assets/seegson/v118/crew_walk_a_northeast.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "b065fd11bc1e1ee206e480615432a71380b821586201eb2ad49edc17a0bdd366",
+      "master": "masters/seegson-equipment/art/crew_travel.webp",
+      "masterSha256": "4db6d46ef71e187e5ab4c5a8144a7f1ad3b2fa6a482ef6421ad90467cf9fc6a0"
+    },
+    {
+      "id": "crew_walk_a_south",
+      "path": "assets/seegson/v118/crew_walk_a_south.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "ab169259654f54825a86147857d7361bc393ecac67c8742572d3772c18fa7b97",
+      "master": "masters/seegson-equipment/art/crew_travel.webp",
+      "masterSha256": "4db6d46ef71e187e5ab4c5a8144a7f1ad3b2fa6a482ef6421ad90467cf9fc6a0"
+    },
+    {
+      "id": "crew_walk_a_southeast",
+      "path": "assets/seegson/v118/crew_walk_a_southeast.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "c4f93e726cc9608f6d0e390dad93576c4318e15adc6e7117b0f535ff1d7996ec",
+      "master": "masters/seegson-equipment/art/crew_travel.webp",
+      "masterSha256": "4db6d46ef71e187e5ab4c5a8144a7f1ad3b2fa6a482ef6421ad90467cf9fc6a0"
+    },
+    {
+      "id": "crew_walk_b_north",
+      "path": "assets/seegson/v118/crew_walk_b_north.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "dd0284bd1b036fe13edf77a23ac82fc95ac5db4778da75687345dea558c0aee6",
+      "master": "masters/seegson-equipment/art/crew_travel.webp",
+      "masterSha256": "4db6d46ef71e187e5ab4c5a8144a7f1ad3b2fa6a482ef6421ad90467cf9fc6a0"
+    },
+    {
+      "id": "crew_walk_b_northeast",
+      "path": "assets/seegson/v118/crew_walk_b_northeast.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "ec130e37a8beaef0c5b2efa4a339f82a6af7189a70ad0078fc9997725763459a",
+      "master": "masters/seegson-equipment/art/crew_travel.webp",
+      "masterSha256": "4db6d46ef71e187e5ab4c5a8144a7f1ad3b2fa6a482ef6421ad90467cf9fc6a0"
+    },
+    {
+      "id": "crew_walk_b_south",
+      "path": "assets/seegson/v118/crew_walk_b_south.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "9ff811aeb83406a26c229102104943e74c76a64bc4c37b4bbe395895cbfaa490",
+      "master": "masters/seegson-equipment/art/crew_travel.webp",
+      "masterSha256": "4db6d46ef71e187e5ab4c5a8144a7f1ad3b2fa6a482ef6421ad90467cf9fc6a0"
+    },
+    {
+      "id": "crew_walk_b_southeast",
+      "path": "assets/seegson/v118/crew_walk_b_southeast.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "ca9cd0dd84d56525ccb76961448b351688147a7c21e89c664b62f3352ee52bcc",
+      "master": "masters/seegson-equipment/art/crew_travel.webp",
+      "masterSha256": "4db6d46ef71e187e5ab4c5a8144a7f1ad3b2fa6a482ef6421ad90467cf9fc6a0"
+    },
+    {
+      "id": "crew_windup_north",
+      "path": "assets/seegson/v118/crew_windup_north.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "1f62bec3fc1019cb32b2bd1bbff8c9612959704bb1578d8c943c4174341c7cc4",
+      "master": "masters/seegson-equipment/art/crew_contact.webp",
+      "masterSha256": "f2d041c9967f13596e67122331cd10c57f5e370f8bbd3382bd945c78d62e57f3"
+    },
+    {
+      "id": "crew_windup_northeast",
+      "path": "assets/seegson/v118/crew_windup_northeast.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "c930093cc3d3929cdf53d807f7deb325b0cbe390b824bd563879c6dc143a9b74",
+      "master": "masters/seegson-equipment/art/crew_contact.webp",
+      "masterSha256": "f2d041c9967f13596e67122331cd10c57f5e370f8bbd3382bd945c78d62e57f3"
+    },
+    {
+      "id": "crew_windup_south",
+      "path": "assets/seegson/v118/crew_windup_south.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "e38645811fc341c88ea33d2e0bc216b37a75437602956652041aff9450c77f37",
+      "master": "masters/seegson-equipment/art/crew_contact.webp",
+      "masterSha256": "f2d041c9967f13596e67122331cd10c57f5e370f8bbd3382bd945c78d62e57f3"
+    },
+    {
+      "id": "crew_windup_southeast",
+      "path": "assets/seegson/v118/crew_windup_southeast.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "25c6f48bb0a54daf4ffca24beaec29f1562b23270ea393e0e7193d08ed54e13d",
+      "master": "masters/seegson-equipment/art/crew_contact.webp",
+      "masterSha256": "f2d041c9967f13596e67122331cd10c57f5e370f8bbd3382bd945c78d62e57f3"
+    },
+    {
+      "id": "crew_strike_north",
+      "path": "assets/seegson/v118/crew_strike_north.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "ccfe8aab308fcd2f38893dc25e67e667287e023a38876b23b04f1435160d76e1",
+      "master": "masters/seegson-equipment/art/crew_contact.webp",
+      "masterSha256": "f2d041c9967f13596e67122331cd10c57f5e370f8bbd3382bd945c78d62e57f3"
+    },
+    {
+      "id": "crew_strike_northeast",
+      "path": "assets/seegson/v118/crew_strike_northeast.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "5e63a4943d7f584df0bbbf30562f143d2495ef04cf9c54d62c8df7c9b62ae599",
+      "master": "masters/seegson-equipment/art/crew_contact.webp",
+      "masterSha256": "f2d041c9967f13596e67122331cd10c57f5e370f8bbd3382bd945c78d62e57f3"
+    },
+    {
+      "id": "crew_strike_south",
+      "path": "assets/seegson/v118/crew_strike_south.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "fcec800b3f3fbe6debbfc45b83c9587f83b1d20d9651d6aaee7c4223b22ca1f1",
+      "master": "masters/seegson-equipment/art/crew_contact.webp",
+      "masterSha256": "f2d041c9967f13596e67122331cd10c57f5e370f8bbd3382bd945c78d62e57f3"
+    },
+    {
+      "id": "crew_strike_southeast",
+      "path": "assets/seegson/v118/crew_strike_southeast.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "b793a7e36af1a3127a238229a1362c2221c422da8c94a3a372619b104cdec5e7",
+      "master": "masters/seegson-equipment/art/crew_contact.webp",
+      "masterSha256": "f2d041c9967f13596e67122331cd10c57f5e370f8bbd3382bd945c78d62e57f3"
+    },
+    {
+      "id": "joe_walk_a_north",
+      "path": "assets/seegson/v118/joe_walk_a_north.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "3b83c18c2290f52704d423507077050f2ab2502b4dc23d701ea186deac053c48",
+      "master": "masters/seegson-equipment/art/joe_travel.webp",
+      "masterSha256": "07a68efb33798477494feb542887ecf648a6699bdbfcfcc170c2102dc166b7f4"
+    },
+    {
+      "id": "joe_walk_a_northeast",
+      "path": "assets/seegson/v118/joe_walk_a_northeast.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "e938b2b86b267ed17564c6ab75d422401dbb2933249b18b6381c3cebb0819eb3",
+      "master": "masters/seegson-equipment/art/joe_travel.webp",
+      "masterSha256": "07a68efb33798477494feb542887ecf648a6699bdbfcfcc170c2102dc166b7f4"
+    },
+    {
+      "id": "joe_walk_a_south",
+      "path": "assets/seegson/v118/joe_walk_a_south.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "03325762367fe5be7263f5d11895d6fc89e3668f39fef345756c859d421b3135",
+      "master": "masters/seegson-equipment/art/joe_travel.webp",
+      "masterSha256": "07a68efb33798477494feb542887ecf648a6699bdbfcfcc170c2102dc166b7f4"
+    },
+    {
+      "id": "joe_walk_a_southeast",
+      "path": "assets/seegson/v118/joe_walk_a_southeast.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "69e6838bd72a90df3f58d95a955691a485084f08e639e0775e94c7e9487d91d9",
+      "master": "masters/seegson-equipment/art/joe_travel.webp",
+      "masterSha256": "07a68efb33798477494feb542887ecf648a6699bdbfcfcc170c2102dc166b7f4"
+    },
+    {
+      "id": "joe_walk_b_north",
+      "path": "assets/seegson/v118/joe_walk_b_north.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "2ac309b25dbd344f8f4fc59fdac69a03f8100f1ae64b52e88f3bd7aad4964bc4",
+      "master": "masters/seegson-equipment/art/joe_travel.webp",
+      "masterSha256": "07a68efb33798477494feb542887ecf648a6699bdbfcfcc170c2102dc166b7f4"
+    },
+    {
+      "id": "joe_walk_b_northeast",
+      "path": "assets/seegson/v118/joe_walk_b_northeast.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "e9dd8782e15fefe9552a3d44bf97acedf3755ceb7bb689bcf252388072877574",
+      "master": "masters/seegson-equipment/art/joe_travel.webp",
+      "masterSha256": "07a68efb33798477494feb542887ecf648a6699bdbfcfcc170c2102dc166b7f4"
+    },
+    {
+      "id": "joe_walk_b_south",
+      "path": "assets/seegson/v118/joe_walk_b_south.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "730351918bf261df8195a325f8130d19dbc48dd795b64a13dfcc6ff982c08dfd",
+      "master": "masters/seegson-equipment/art/joe_travel.webp",
+      "masterSha256": "07a68efb33798477494feb542887ecf648a6699bdbfcfcc170c2102dc166b7f4"
+    },
+    {
+      "id": "joe_walk_b_southeast",
+      "path": "assets/seegson/v118/joe_walk_b_southeast.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "39358613dc8415f6e5461f15efce2541e35b7ec1a27b1fd916f8a8822c8495b0",
+      "master": "masters/seegson-equipment/art/joe_travel.webp",
+      "masterSha256": "07a68efb33798477494feb542887ecf648a6699bdbfcfcc170c2102dc166b7f4"
+    },
+    {
+      "id": "joe_reach_north",
+      "path": "assets/seegson/v118/joe_reach_north.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "94ba693f33a3df93da19666d8575958751319cb8d452491cfafadb1fafa03133",
+      "master": "masters/seegson-equipment/art/joe_contact.webp",
+      "masterSha256": "b96c63680322cd7505813830335a156a5bea503c3bc3c8361c6d752519d39af1"
+    },
+    {
+      "id": "joe_reach_northeast",
+      "path": "assets/seegson/v118/joe_reach_northeast.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "331a8fa1f22f5244506fdfa54facff128e289920cf56674e3958eb2e6779836c",
+      "master": "masters/seegson-equipment/art/joe_contact.webp",
+      "masterSha256": "b96c63680322cd7505813830335a156a5bea503c3bc3c8361c6d752519d39af1"
+    },
+    {
+      "id": "joe_reach_south",
+      "path": "assets/seegson/v118/joe_reach_south.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "c98d253a18e0032b0892972b46467c9281326f4f9964b0539da0448c263677d4",
+      "master": "masters/seegson-equipment/art/joe_contact.webp",
+      "masterSha256": "b96c63680322cd7505813830335a156a5bea503c3bc3c8361c6d752519d39af1"
+    },
+    {
+      "id": "joe_reach_southeast",
+      "path": "assets/seegson/v118/joe_reach_southeast.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "e166e9cb1fd8899dbde91358518bc7f9ef80ec46b3b2771a2076f285a39da6e1",
+      "master": "masters/seegson-equipment/art/joe_contact.webp",
+      "masterSha256": "b96c63680322cd7505813830335a156a5bea503c3bc3c8361c6d752519d39af1"
+    },
+    {
+      "id": "joe_strike_north",
+      "path": "assets/seegson/v118/joe_strike_north.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "97d6be95cab0c244c5bd12ce13115c33c950b6c15305b594a53d0c9974368acd",
+      "master": "masters/seegson-equipment/art/joe_contact.webp",
+      "masterSha256": "b96c63680322cd7505813830335a156a5bea503c3bc3c8361c6d752519d39af1"
+    },
+    {
+      "id": "joe_strike_northeast",
+      "path": "assets/seegson/v118/joe_strike_northeast.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "7f7f3efd36754ced9e4db187ac2c945537e92cc71964989c19da64b68f599fd2",
+      "master": "masters/seegson-equipment/art/joe_contact.webp",
+      "masterSha256": "b96c63680322cd7505813830335a156a5bea503c3bc3c8361c6d752519d39af1"
+    },
+    {
+      "id": "joe_strike_south",
+      "path": "assets/seegson/v118/joe_strike_south.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "d20f1801fec2d025bbd40625ff60c462cee3daf9b3c5d06b880d5022724f4767",
+      "master": "masters/seegson-equipment/art/joe_contact.webp",
+      "masterSha256": "b96c63680322cd7505813830335a156a5bea503c3bc3c8361c6d752519d39af1"
+    },
+    {
+      "id": "joe_strike_southeast",
+      "path": "assets/seegson/v118/joe_strike_southeast.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "d569350cb7476d92244cb5fa77c368d53e227d41c0599d621f4586abbdc71634",
+      "master": "masters/seegson-equipment/art/joe_contact.webp",
+      "masterSha256": "b96c63680322cd7505813830335a156a5bea503c3bc3c8361c6d752519d39af1"
+    },
+    {
+      "id": "crew_walk_a_west",
+      "path": "assets/seegson/v118/crew_walk_a_west.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "287c63f2095de5262937f0ed0513f1212e6dad192d3bb3e7e777b0a5cc7ad2ac",
+      "master": "masters/seegson-equipment/art/crew_west.webp",
+      "masterSha256": "3818eab69477b84114ef9e679b33ee66ac165bef1922a8b1ab5fd09f98f9dcd7"
+    },
+    {
+      "id": "crew_walk_b_west",
+      "path": "assets/seegson/v118/crew_walk_b_west.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "585fbc38904ec73b109dd77c5dbdfe493f47c105bf807502c333ee21203e2075",
+      "master": "masters/seegson-equipment/art/crew_west.webp",
+      "masterSha256": "3818eab69477b84114ef9e679b33ee66ac165bef1922a8b1ab5fd09f98f9dcd7"
+    },
+    {
+      "id": "crew_windup_west",
+      "path": "assets/seegson/v118/crew_windup_west.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "e761124f644fcb6c9765abaddb2a095d1b625578883522ea8c300c62d7028bc5",
+      "master": "masters/seegson-equipment/art/crew_west.webp",
+      "masterSha256": "3818eab69477b84114ef9e679b33ee66ac165bef1922a8b1ab5fd09f98f9dcd7"
+    },
+    {
+      "id": "crew_strike_west",
+      "path": "assets/seegson/v118/crew_strike_west.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "1321a674c64341c0b18b8669b6d1e089e4e42ad3f39db839140a2b1734e59fcd",
+      "master": "masters/seegson-equipment/art/crew_west.webp",
+      "masterSha256": "3818eab69477b84114ef9e679b33ee66ac165bef1922a8b1ab5fd09f98f9dcd7"
+    },
+    {
+      "id": "crew_walk_a_northwest",
+      "path": "assets/seegson/v118/crew_walk_a_northwest.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "9be948103334c8e88fafb62413d833109bcffde36183307e78d6fa2f410313a1",
+      "master": "masters/seegson-equipment/art/crew_west.webp",
+      "masterSha256": "3818eab69477b84114ef9e679b33ee66ac165bef1922a8b1ab5fd09f98f9dcd7"
+    },
+    {
+      "id": "crew_walk_b_northwest",
+      "path": "assets/seegson/v118/crew_walk_b_northwest.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "d8e99b86b16cfe862aaba01072aba0132a13511b307be9a7657f509691ece0c8",
+      "master": "masters/seegson-equipment/art/crew_west.webp",
+      "masterSha256": "3818eab69477b84114ef9e679b33ee66ac165bef1922a8b1ab5fd09f98f9dcd7"
+    },
+    {
+      "id": "crew_windup_northwest",
+      "path": "assets/seegson/v118/crew_windup_northwest.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "a1f1ec81bacc627a9a9576f33e3089c4a9636e73e6f241865ca9fed1ad8a2736",
+      "master": "masters/seegson-equipment/art/crew_west.webp",
+      "masterSha256": "3818eab69477b84114ef9e679b33ee66ac165bef1922a8b1ab5fd09f98f9dcd7"
+    },
+    {
+      "id": "crew_strike_northwest",
+      "path": "assets/seegson/v118/crew_strike_northwest.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "c10c7ed3eff22b6d56643f6013cd15a9ca34466506b22166a5e440de0fdc062d",
+      "master": "masters/seegson-equipment/art/crew_west.webp",
+      "masterSha256": "3818eab69477b84114ef9e679b33ee66ac165bef1922a8b1ab5fd09f98f9dcd7"
+    },
+    {
+      "id": "crew_walk_a_southwest",
+      "path": "assets/seegson/v118/crew_walk_a_southwest.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "bfcb4cf61ed184961ec287d23e85734f0a0cb5a816d7f6f29069209d1fb6ffd2",
+      "master": "masters/seegson-equipment/art/crew_west.webp",
+      "masterSha256": "3818eab69477b84114ef9e679b33ee66ac165bef1922a8b1ab5fd09f98f9dcd7"
+    },
+    {
+      "id": "crew_walk_b_southwest",
+      "path": "assets/seegson/v118/crew_walk_b_southwest.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "60340b034e6baf30b6463f6c6673de666e227495ae5ba2d8b3621437f51712c3",
+      "master": "masters/seegson-equipment/art/crew_west.webp",
+      "masterSha256": "3818eab69477b84114ef9e679b33ee66ac165bef1922a8b1ab5fd09f98f9dcd7"
+    },
+    {
+      "id": "crew_windup_southwest",
+      "path": "assets/seegson/v118/crew_windup_southwest.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "2570b1fac556f34de499c10cff5919715f901baf8db39eccac86e5f5cb68cac5",
+      "master": "masters/seegson-equipment/art/crew_west.webp",
+      "masterSha256": "3818eab69477b84114ef9e679b33ee66ac165bef1922a8b1ab5fd09f98f9dcd7"
+    },
+    {
+      "id": "crew_strike_southwest",
+      "path": "assets/seegson/v118/crew_strike_southwest.png",
+      "sizePx": [
+        384,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.95
+      ],
+      "sha256": "d71020990007df6f40edeea1771bb793a1497f52eebbd722024202c49b1fbc52",
+      "master": "masters/seegson-equipment/art/crew_west.webp",
+      "masterSha256": "3818eab69477b84114ef9e679b33ee66ac165bef1922a8b1ab5fd09f98f9dcd7"
+    },
+    {
+      "id": "workbench",
+      "path": "assets/seegson/v118/workbench.png",
+      "sizePx": [
+        383,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.92
+      ],
+      "sha256": "4d279e6b4cc18ea99c9a80ce4dc41fc97fb97311bfdbcc9d53eb61995b6e34fa",
+      "master": "masters/seegson-equipment/art/fixtures.webp",
+      "masterSha256": "e3bc4f7797e6fa701a219cf8da92aaf51e7b23d0e11d40d6f1710c8df97d38a8"
+    },
+    {
+      "id": "locker",
+      "path": "assets/seegson/v118/locker.png",
+      "sizePx": [
+        133,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.92
+      ],
+      "sha256": "c2a4c5c7e0bbd453ec98f4ca70df687e7155afbe6c1f132f4d8cb6cdf468fd09",
+      "master": "masters/seegson-equipment/art/fixtures.webp",
+      "masterSha256": "e3bc4f7797e6fa701a219cf8da92aaf51e7b23d0e11d40d6f1710c8df97d38a8"
+    },
+    {
+      "id": "console",
+      "path": "assets/seegson/v118/console.png",
+      "sizePx": [
+        299,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.92
+      ],
+      "sha256": "b755385bfcd397beedd6866edcc334afb13fb99a36140613c5e86e70e580111a",
+      "master": "masters/seegson-equipment/art/fixtures.webp",
+      "masterSha256": "e3bc4f7797e6fa701a219cf8da92aaf51e7b23d0e11d40d6f1710c8df97d38a8"
+    },
+    {
+      "id": "emp",
+      "path": "assets/seegson/v118/emp.png",
+      "sizePx": [
+        384,
+        312
+      ],
+      "pivotXY": [
+        0.5,
+        0.92
+      ],
+      "sha256": "3387ffc18a104787f6cc9b13bea6077e3c1867616a72e7e8a28b69e624a4525a",
+      "master": "masters/seegson-equipment/art/fixtures.webp",
+      "masterSha256": "e3bc4f7797e6fa701a219cf8da92aaf51e7b23d0e11d40d6f1710c8df97d38a8"
+    },
+    {
+      "id": "wall_light",
+      "path": "assets/seegson/v118/wall_light.png",
+      "sizePx": [
+        320,
+        216
+      ],
+      "pivotXY": [
+        0.5,
+        0.92
+      ],
+      "sha256": "a44dbdb665a9250502bff7f9c5e884a18158983cd32fcbbf32214fed420f0c85",
+      "master": "masters/seegson-equipment/art/wall_decor.webp",
+      "masterSha256": "63ea920cc81b8a76bdd884af6f81c8409ae73606b368762a72d5ab449163103f"
+    },
+    {
+      "id": "wall_vent",
+      "path": "assets/seegson/v118/wall_vent.png",
+      "sizePx": [
+        320,
+        217
+      ],
+      "pivotXY": [
+        0.5,
+        0.92
+      ],
+      "sha256": "0afdf6c8f878fd3d57a98daee571035b516b1d7fdfb478b0db0437172491eaa3",
+      "master": "masters/seegson-equipment/art/wall_decor.webp",
+      "masterSha256": "63ea920cc81b8a76bdd884af6f81c8409ae73606b368762a72d5ab449163103f"
+    },
+    {
+      "id": "wall_power",
+      "path": "assets/seegson/v118/wall_power.png",
+      "sizePx": [
+        320,
+        217
+      ],
+      "pivotXY": [
+        0.5,
+        0.92
+      ],
+      "sha256": "5e85bf70af1b8d6bf773dcaef903080aed2d0cb779045efd26ef976d0bdf424f",
+      "master": "masters/seegson-equipment/art/wall_decor.webp",
+      "masterSha256": "63ea920cc81b8a76bdd884af6f81c8409ae73606b368762a72d5ab449163103f"
+    },
+    {
+      "id": "freight_cases",
+      "path": "assets/seegson/v118/freight_cases.png",
+      "sizePx": [
+        291,
+        300
+      ],
+      "pivotXY": [
+        0.5,
+        0.92
+      ],
+      "sha256": "c2ab356fd15d87c17116b63e6c91e2879943d2c5c49a97a49413864f6f9ebba6",
+      "master": "masters/seegson-equipment/art/wall_decor.webp",
+      "masterSha256": "63ea920cc81b8a76bdd884af6f81c8409ae73606b368762a72d5ab449163103f"
+    },
+    {
+      "id": "service_cart",
+      "path": "assets/seegson/v118/service_cart.png",
+      "sizePx": [
+        301,
+        300
+      ],
+      "pivotXY": [
+        0.5,
+        0.92
+      ],
+      "sha256": "cb635a79e5170bf02ef6f1c4a33931e55b73fb688d855379484943dc94e3ff7b",
+      "master": "masters/seegson-equipment/art/wall_decor.webp",
+      "masterSha256": "63ea920cc81b8a76bdd884af6f81c8409ae73606b368762a72d5ab449163103f"
+    },
+    {
+      "id": "air_handler",
+      "path": "assets/seegson/v118/air_handler.png",
+      "sizePx": [
+        312,
+        300
+      ],
+      "pivotXY": [
+        0.5,
+        0.92
+      ],
+      "sha256": "8339b68d6814c0eada0f6a4ef2155f101d75786c49eb2171492afcaee312e259",
+      "master": "masters/seegson-equipment/art/wall_decor.webp",
+      "masterSha256": "63ea920cc81b8a76bdd884af6f81c8409ae73606b368762a72d5ab449163103f"
+    },
+    {
+      "id": "transit_closed",
+      "path": "assets/seegson/v118/transit_closed.png",
+      "sizePx": [
+        368,
+        327
+      ],
+      "pivotXY": [
+        0.5,
+        0.92
+      ],
+      "sha256": "7eca4c5603f345536b92a96b252cacf60f7d5084b35bd8d22e95b605e35905a0",
+      "master": "masters/seegson-equipment/art/transit.webp",
+      "masterSha256": "d0f537306b65a199db592ed1ac1459ad45c33c98e57a73dd006a0d55fdd70194"
+    },
+    {
+      "id": "transit_open",
+      "path": "assets/seegson/v118/transit_open.png",
+      "sizePx": [
+        368,
+        328
+      ],
+      "pivotXY": [
+        0.5,
+        0.92
+      ],
+      "sha256": "3db07c1ff17e746b3584ef1bb7d8e94fd6149001cf19eeb7a3d11b4453b4d3b7",
+      "master": "masters/seegson-equipment/art/transit.webp",
+      "masterSha256": "d0f537306b65a199db592ed1ac1459ad45c33c98e57a73dd006a0d55fdd70194"
+    },
+    {
+      "id": "baton",
+      "path": "assets/seegson/v118/baton.png",
+      "sizePx": [
+        480,
+        75
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "6838426324c1c2c1893f9e53e7358e987daab5fa5904fc362ad84fe0c1abc4b1",
+      "master": "masters/seegson-equipment/art/baton.webp",
+      "masterSha256": "b72d770bd4fb31b25091a3cdbfd8711ae53f9168b3e3cde5544570baea4b73f9"
+    },
+    {
+      "id": "contact_circuit",
+      "path": "assets/seegson/v118/contact_circuit.png",
+      "sizePx": [
+        200,
+        200
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "9ad4ab6b898f4ba5ff86be4782bca4ecf98244e29361e1bc25c811a8bc20977c",
+      "master": "masters/seegson-equipment/art/fieldkit.webp",
+      "masterSha256": "709366c6d8c21fdd6fc2127a534d8d81386d05ffdda38ee3faca5a962b953069"
+    },
+    {
+      "id": "relay_capacitor",
+      "path": "assets/seegson/v118/relay_capacitor.png",
+      "sizePx": [
+        200,
+        200
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "4bab105d55ab3efa01591e6b116e90fe210e93d4098a2a0cd78a7903b1875853",
+      "master": "masters/seegson-equipment/art/fieldkit.webp",
+      "masterSha256": "709366c6d8c21fdd6fc2127a534d8d81386d05ffdda38ee3faca5a962b953069"
+    },
+    {
+      "id": "work_gloves",
+      "path": "assets/seegson/v118/work_gloves.png",
+      "sizePx": [
+        200,
+        200
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "33fda2b467d542bc6d5b9703bdd071751102933c1dcaf815462c53920d6a3bb2",
+      "master": "masters/seegson-equipment/art/fieldkit.webp",
+      "masterSha256": "709366c6d8c21fdd6fc2127a534d8d81386d05ffdda38ee3faca5a962b953069"
+    }
+  ]
+}

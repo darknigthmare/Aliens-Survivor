@@ -1,0 +1,703 @@
+{
+  "batch": "queen-hive",
+  "status": "integrated_reconstruction",
+  "reference": "docs/art/QUEEN_HIVE.md",
+  "generator": "masters/queen-hive/export.py",
+  "generatorSha256": "950a3f9ba0f406e0d1e1ed0e2a9c94e816c9ccd3d332c89f5c56232d333f2b13",
+  "files": [
+    "docs/art/QUEEN_HIVE.md",
+    "assets/briefing/queen-hive.webp",
+    "masters/queen-hive/chamber.webp",
+    "assets/audio/hive-control.wav",
+    "masters/hive-audio/export.py",
+    "prototype/field-audio.mjs",
+    "prototype/field-fx.mjs",
+    "prototype/field-cues.mjs",
+    "docs/art/FIELD_AUDIO_FX.md"
+  ],
+  "sprites": [
+    {
+      "id": "resin",
+      "path": "assets/environment/queen_hive/resin.png",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "6bc8ff76ef9055f9b763bbd24f1a224280492ad08053837c951f52b6825ac832",
+      "master": "masters/queen-hive/materials.webp",
+      "masterSha256": "f1fbacc9baf5a6deca782f787f8e33a5f03d4e5f539dce4ca21aee895e939313",
+      "repeat": true
+    },
+    {
+      "id": "grating",
+      "path": "assets/environment/queen_hive/grating.png",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "bcd2393d2b1119af4ee9369c1dac8ffb5b464bfddf603e71bb400db18f76ff7a",
+      "master": "masters/queen-hive/materials.webp",
+      "masterSha256": "f1fbacc9baf5a6deca782f787f8e33a5f03d4e5f539dce4ca21aee895e939313",
+      "repeat": true
+    },
+    {
+      "id": "deck",
+      "path": "assets/environment/queen_hive/deck.png",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "85e8cc3c77c9688a9820c474d8158af1bc2a6571f8aedcc000aefadbf055651b",
+      "master": "masters/queen-hive/materials.webp",
+      "masterSha256": "f1fbacc9baf5a6deca782f787f8e33a5f03d4e5f539dce4ca21aee895e939313",
+      "repeat": true
+    },
+    {
+      "id": "nest",
+      "path": "assets/environment/queen_hive/nest.png",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "a8fa39f3178ade4f6295ee6cf55dffbf6d3b6f36c0b6629dadacbeeb456b1ab6",
+      "master": "masters/queen-hive/materials.webp",
+      "masterSha256": "f1fbacc9baf5a6deca782f787f8e33a5f03d4e5f539dce4ca21aee895e939313",
+      "repeat": true
+    },
+    {
+      "id": "eggsClosed",
+      "path": "assets/props/queen_hive/eggsClosed.png",
+      "sizePx": [
+        320,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "4b353a6e17b06570b86216f22e5de99a8ab4427ad43b7429ee2e39d49dfb0fba",
+      "master": "masters/queen-hive/fixtures.webp",
+      "masterSha256": "3d397c5417567c9b484416e3720ecb261be25d9d7f1f582ee969b001f2bb26a3"
+    },
+    {
+      "id": "eggsOpen",
+      "path": "assets/props/queen_hive/eggsOpen.png",
+      "sizePx": [
+        320,
+        320
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "a8ac1c375ce5f5c0999cf0ab11b5c5ae42bd3529a3510564288cc68d9e3f2023",
+      "master": "masters/queen-hive/fixtures.webp",
+      "masterSha256": "3d397c5417567c9b484416e3720ecb261be25d9d7f1f582ee969b001f2bb26a3"
+    },
+    {
+      "id": "conduit",
+      "path": "assets/props/queen_hive/conduit.png",
+      "sizePx": [
+        294,
+        300
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "9d8e2b171e0602b7b1de951f4f967ad0076176400cdbaee330acb8f848cb77bd",
+      "master": "masters/queen-hive/fixtures.webp",
+      "masterSha256": "3d397c5417567c9b484416e3720ecb261be25d9d7f1f582ee969b001f2bb26a3"
+    },
+    {
+      "id": "steam",
+      "path": "assets/vfx/queen_hive/steam.png",
+      "sizePx": [
+        271,
+        300
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "f0489e822d74743cd4b8d29bf4974a3fc221216218e05eb379c8b2d5cdead5e7",
+      "master": "masters/queen-hive/fixtures.webp",
+      "masterSha256": "3d397c5417567c9b484416e3720ecb261be25d9d7f1f582ee969b001f2bb26a3"
+    },
+    {
+      "id": "ovipositor",
+      "path": "assets/props/queen_hive/ovipositor.png",
+      "sizePx": [
+        512,
+        215
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "bc3c6dd8b477e42c7ea84dd0777ac32cb5c2390feeb008070fee4001da93e095",
+      "master": "masters/queen-hive/sac.webp",
+      "masterSha256": "32b113837e25c0686066f1a1f63205109c57f1d7ae3fa667163dc64329db9814"
+    },
+    {
+      "id": "guard",
+      "path": "assets/enemies/queen_1986/guard.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "999f694807497bdcaa259b7e0f08f570065177531d49be8c13dec7ff9ff30e06",
+      "master": "masters/queen-hive/render_queen.py",
+      "masterSha256": "13b5708865887c071a0f91c2601e6a7ea2039728c3c0cde3749e02fafd790475",
+      "facing": "east",
+      "pose": "guard"
+    },
+    {
+      "id": "guard_southeast",
+      "path": "assets/enemies/queen_1986/guard_southeast.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "8a1508835d21465521806e1b95089b14469b98d1593b6e5f4e83ee7ed5102bd2",
+      "master": "masters/queen-hive/render_queen.py",
+      "masterSha256": "13b5708865887c071a0f91c2601e6a7ea2039728c3c0cde3749e02fafd790475",
+      "facing": "southeast",
+      "pose": "guard"
+    },
+    {
+      "id": "guard_south",
+      "path": "assets/enemies/queen_1986/guard_south.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "13dcfba57a2488de50424bd5b9cd54455b705bc6f2fb28ab059e88e075610477",
+      "master": "masters/queen-hive/render_queen.py",
+      "masterSha256": "13b5708865887c071a0f91c2601e6a7ea2039728c3c0cde3749e02fafd790475",
+      "facing": "south",
+      "pose": "guard"
+    },
+    {
+      "id": "guard_southwest",
+      "path": "assets/enemies/queen_1986/guard_southwest.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "6467356c2e62365c9af17b1256119b9ba69b9759423b35475ab2d94bff2f6c8a",
+      "master": "masters/queen-hive/render_queen.py",
+      "masterSha256": "13b5708865887c071a0f91c2601e6a7ea2039728c3c0cde3749e02fafd790475",
+      "facing": "southwest",
+      "pose": "guard"
+    },
+    {
+      "id": "guard_west",
+      "path": "assets/enemies/queen_1986/guard_west.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "c9229cd91cde7e82de7a7a78b755b86e8b91d9b9e80f8d4d5415232364f75577",
+      "master": "masters/queen-hive/render_queen.py",
+      "masterSha256": "13b5708865887c071a0f91c2601e6a7ea2039728c3c0cde3749e02fafd790475",
+      "facing": "west",
+      "pose": "guard"
+    },
+    {
+      "id": "guard_northwest",
+      "path": "assets/enemies/queen_1986/guard_northwest.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "5f10f9cdf07034d1d32495c2a78fa66fc1b2449924bae2a5ff130750706295d6",
+      "master": "masters/queen-hive/render_queen.py",
+      "masterSha256": "13b5708865887c071a0f91c2601e6a7ea2039728c3c0cde3749e02fafd790475",
+      "facing": "northwest",
+      "pose": "guard"
+    },
+    {
+      "id": "guard_north",
+      "path": "assets/enemies/queen_1986/guard_north.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "964b0427928f4525db3104120c74ea5661779c43649e3dd9d3b7bf0c88ce00f3",
+      "master": "masters/queen-hive/render_queen.py",
+      "masterSha256": "13b5708865887c071a0f91c2601e6a7ea2039728c3c0cde3749e02fafd790475",
+      "facing": "north",
+      "pose": "guard"
+    },
+    {
+      "id": "guard_northeast",
+      "path": "assets/enemies/queen_1986/guard_northeast.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "551e28b12ba50d35bf3c6b7d896a63d4f63284c1e4d6a9499c3b5573d69eaf31",
+      "master": "masters/queen-hive/render_queen.py",
+      "masterSha256": "13b5708865887c071a0f91c2601e6a7ea2039728c3c0cde3749e02fafd790475",
+      "facing": "northeast",
+      "pose": "guard"
+    },
+    {
+      "id": "step",
+      "path": "assets/enemies/queen_1986/step.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "ce2581c4ef8925e6a49442cc1c06fa6bb29801e198c4e549484e5b26e862deed",
+      "master": "masters/queen-hive/render_queen.py",
+      "masterSha256": "13b5708865887c071a0f91c2601e6a7ea2039728c3c0cde3749e02fafd790475",
+      "facing": "east",
+      "pose": "step"
+    },
+    {
+      "id": "step_southeast",
+      "path": "assets/enemies/queen_1986/step_southeast.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "8e347c05f102c397d4da6e5f6f3bde80e88938d447b2923e05d1aaaa508e90f1",
+      "master": "masters/queen-hive/render_queen.py",
+      "masterSha256": "13b5708865887c071a0f91c2601e6a7ea2039728c3c0cde3749e02fafd790475",
+      "facing": "southeast",
+      "pose": "step"
+    },
+    {
+      "id": "step_south",
+      "path": "assets/enemies/queen_1986/step_south.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "7add94b7f0e6cf9595c410fd717a6201a4d0eb7edbfd7c10e4384f3d99c9a883",
+      "master": "masters/queen-hive/render_queen.py",
+      "masterSha256": "13b5708865887c071a0f91c2601e6a7ea2039728c3c0cde3749e02fafd790475",
+      "facing": "south",
+      "pose": "step"
+    },
+    {
+      "id": "step_southwest",
+      "path": "assets/enemies/queen_1986/step_southwest.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "36bdd14d5e0f14625c2642204ab46b5c6c3c149291ac99ef6b44325da5daf6ed",
+      "master": "masters/queen-hive/render_queen.py",
+      "masterSha256": "13b5708865887c071a0f91c2601e6a7ea2039728c3c0cde3749e02fafd790475",
+      "facing": "southwest",
+      "pose": "step"
+    },
+    {
+      "id": "step_west",
+      "path": "assets/enemies/queen_1986/step_west.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "b1e5c1be7ca1e76bb7227b7d92adea8110ec53f44cf545a39bfb8a9dbc163bd5",
+      "master": "masters/queen-hive/render_queen.py",
+      "masterSha256": "13b5708865887c071a0f91c2601e6a7ea2039728c3c0cde3749e02fafd790475",
+      "facing": "west",
+      "pose": "step"
+    },
+    {
+      "id": "step_northwest",
+      "path": "assets/enemies/queen_1986/step_northwest.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "6fa81dfc8ff3d270287c21883e6a6eaa05a958b1e247973abf7ded3c7e635b4a",
+      "master": "masters/queen-hive/render_queen.py",
+      "masterSha256": "13b5708865887c071a0f91c2601e6a7ea2039728c3c0cde3749e02fafd790475",
+      "facing": "northwest",
+      "pose": "step"
+    },
+    {
+      "id": "step_north",
+      "path": "assets/enemies/queen_1986/step_north.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "cbae6f5352921f3b1d10b22f1c9bb0280c8d40dce27979b2394c0a00f731083b",
+      "master": "masters/queen-hive/render_queen.py",
+      "masterSha256": "13b5708865887c071a0f91c2601e6a7ea2039728c3c0cde3749e02fafd790475",
+      "facing": "north",
+      "pose": "step"
+    },
+    {
+      "id": "step_northeast",
+      "path": "assets/enemies/queen_1986/step_northeast.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "5b190e9e7de4487f6525965b3419b2f7cc3bbfeed5e585c404acf416acb589d6",
+      "master": "masters/queen-hive/render_queen.py",
+      "masterSha256": "13b5708865887c071a0f91c2601e6a7ea2039728c3c0cde3749e02fafd790475",
+      "facing": "northeast",
+      "pose": "step"
+    },
+    {
+      "id": "coil",
+      "path": "assets/enemies/queen_1986/coil.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "4913620b270324e4663a3b7523bdb350bef54f4f88db58773a58dbe25f468038",
+      "master": "masters/queen-hive/render_queen.py",
+      "masterSha256": "13b5708865887c071a0f91c2601e6a7ea2039728c3c0cde3749e02fafd790475",
+      "facing": "east",
+      "pose": "coil"
+    },
+    {
+      "id": "coil_southeast",
+      "path": "assets/enemies/queen_1986/coil_southeast.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "21ea7859a2bfcb71115470d755822a1dc87481e04fadf64e6e8c8f9b882c2fa8",
+      "master": "masters/queen-hive/render_queen.py",
+      "masterSha256": "13b5708865887c071a0f91c2601e6a7ea2039728c3c0cde3749e02fafd790475",
+      "facing": "southeast",
+      "pose": "coil"
+    },
+    {
+      "id": "coil_south",
+      "path": "assets/enemies/queen_1986/coil_south.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "b317f598403cc38b88fa65b1e711a3c7fc8e19ab912e65ceb12249175086eea0",
+      "master": "masters/queen-hive/render_queen.py",
+      "masterSha256": "13b5708865887c071a0f91c2601e6a7ea2039728c3c0cde3749e02fafd790475",
+      "facing": "south",
+      "pose": "coil"
+    },
+    {
+      "id": "coil_southwest",
+      "path": "assets/enemies/queen_1986/coil_southwest.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "1c410df761b9f2b3c8339997c42f96fba3c8748857213a0bcb5b0bb52ef6fc89",
+      "master": "masters/queen-hive/render_queen.py",
+      "masterSha256": "13b5708865887c071a0f91c2601e6a7ea2039728c3c0cde3749e02fafd790475",
+      "facing": "southwest",
+      "pose": "coil"
+    },
+    {
+      "id": "coil_west",
+      "path": "assets/enemies/queen_1986/coil_west.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "8e2888fe2a9a6ee9564f6bdbaa6b2c947aad661cd3e3e3ee3953c3f89fe7a164",
+      "master": "masters/queen-hive/render_queen.py",
+      "masterSha256": "13b5708865887c071a0f91c2601e6a7ea2039728c3c0cde3749e02fafd790475",
+      "facing": "west",
+      "pose": "coil"
+    },
+    {
+      "id": "coil_northwest",
+      "path": "assets/enemies/queen_1986/coil_northwest.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "093cb8b1af1b1fe04cfc42ee0530eeef5bb1f8299febe0c505d7d9d83cdce6a6",
+      "master": "masters/queen-hive/render_queen.py",
+      "masterSha256": "13b5708865887c071a0f91c2601e6a7ea2039728c3c0cde3749e02fafd790475",
+      "facing": "northwest",
+      "pose": "coil"
+    },
+    {
+      "id": "coil_north",
+      "path": "assets/enemies/queen_1986/coil_north.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "a6335ed7fbf7cd503b0e1c2d555ddb2c2ddf5aadc6cb432fc9c416c878f14c85",
+      "master": "masters/queen-hive/render_queen.py",
+      "masterSha256": "13b5708865887c071a0f91c2601e6a7ea2039728c3c0cde3749e02fafd790475",
+      "facing": "north",
+      "pose": "coil"
+    },
+    {
+      "id": "coil_northeast",
+      "path": "assets/enemies/queen_1986/coil_northeast.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "935c8e081356116123a70a6c4c995462b0683a3c17167022fcea1956d24d08b7",
+      "master": "masters/queen-hive/render_queen.py",
+      "masterSha256": "13b5708865887c071a0f91c2601e6a7ea2039728c3c0cde3749e02fafd790475",
+      "facing": "northeast",
+      "pose": "coil"
+    },
+    {
+      "id": "lunge",
+      "path": "assets/enemies/queen_1986/lunge.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "244bc42fbc87bc43672fdd37097c843e3aae98c29d54ca458728ed062a8740ce",
+      "master": "masters/queen-hive/render_queen.py",
+      "masterSha256": "13b5708865887c071a0f91c2601e6a7ea2039728c3c0cde3749e02fafd790475",
+      "facing": "east",
+      "pose": "lunge"
+    },
+    {
+      "id": "lunge_southeast",
+      "path": "assets/enemies/queen_1986/lunge_southeast.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "a51b1eb708b2e66f06ad411fdc1a41a4e69149689069816a942a7a5a530502e0",
+      "master": "masters/queen-hive/render_queen.py",
+      "masterSha256": "13b5708865887c071a0f91c2601e6a7ea2039728c3c0cde3749e02fafd790475",
+      "facing": "southeast",
+      "pose": "lunge"
+    },
+    {
+      "id": "lunge_south",
+      "path": "assets/enemies/queen_1986/lunge_south.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "98c43081b34ca421c6648e2e25781d06b2b27aff73082861c71b97eda240ef90",
+      "master": "masters/queen-hive/render_queen.py",
+      "masterSha256": "13b5708865887c071a0f91c2601e6a7ea2039728c3c0cde3749e02fafd790475",
+      "facing": "south",
+      "pose": "lunge"
+    },
+    {
+      "id": "lunge_southwest",
+      "path": "assets/enemies/queen_1986/lunge_southwest.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "474b48f4a924be7afd5fb3655893790d99aba7360082fd4dddb8117fdbeaf58b",
+      "master": "masters/queen-hive/render_queen.py",
+      "masterSha256": "13b5708865887c071a0f91c2601e6a7ea2039728c3c0cde3749e02fafd790475",
+      "facing": "southwest",
+      "pose": "lunge"
+    },
+    {
+      "id": "lunge_west",
+      "path": "assets/enemies/queen_1986/lunge_west.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "18e94d03ce38986c9824dfed50304a95b1fa75036a948167819b0f4e2c424af6",
+      "master": "masters/queen-hive/render_queen.py",
+      "masterSha256": "13b5708865887c071a0f91c2601e6a7ea2039728c3c0cde3749e02fafd790475",
+      "facing": "west",
+      "pose": "lunge"
+    },
+    {
+      "id": "lunge_northwest",
+      "path": "assets/enemies/queen_1986/lunge_northwest.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "0165241b435dc15e5945e33e93b9c2560b3c88cd96f32e2ee4982450293f72c9",
+      "master": "masters/queen-hive/render_queen.py",
+      "masterSha256": "13b5708865887c071a0f91c2601e6a7ea2039728c3c0cde3749e02fafd790475",
+      "facing": "northwest",
+      "pose": "lunge"
+    },
+    {
+      "id": "lunge_north",
+      "path": "assets/enemies/queen_1986/lunge_north.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "7a6f30db542fde5934c23e2ee3f79a989270e2ee112b810af668e7da293c0ad0",
+      "master": "masters/queen-hive/render_queen.py",
+      "masterSha256": "13b5708865887c071a0f91c2601e6a7ea2039728c3c0cde3749e02fafd790475",
+      "facing": "north",
+      "pose": "lunge"
+    },
+    {
+      "id": "lunge_northeast",
+      "path": "assets/enemies/queen_1986/lunge_northeast.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "806f5cdc885dcb6feffff68e2c8a65495c72a5c7b9ce80c2087cc60cc26f660d",
+      "master": "masters/queen-hive/render_queen.py",
+      "masterSha256": "13b5708865887c071a0f91c2601e6a7ea2039728c3c0cde3749e02fafd790475",
+      "facing": "northeast",
+      "pose": "lunge"
+    }
+  ]
+}

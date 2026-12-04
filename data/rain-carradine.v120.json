@@ -1,0 +1,252 @@
+{
+  "version": "v1.20",
+  "character": {
+    "id": "rain_carradine",
+    "name": "Rain Carradine",
+    "continuity": "Alien: Romulus (2024)",
+    "startingWeapon": "weapon_f44aa"
+  },
+  "weapon": {
+    "id": "weapon_f44aa",
+    "name": "F44AA",
+    "passive": "passive_acquisition",
+    "maxRank": 8
+  },
+  "passive": {
+    "id": "passive_acquisition",
+    "name": "Optique de poursuite",
+    "maxRank": 5
+  },
+  "evolution": {
+    "name": "Poursuite continue",
+    "weaponId": "weapon_f44aa",
+    "passiveId": "passive_acquisition",
+    "weaponRank": 8,
+    "passiveRank": 3,
+    "chest": "elite"
+  },
+  "sources": [
+    {
+      "url": "https://www.wetaworkshop.com/projects/alien-romulus",
+      "observed": "Désignation F44AA, recul et compteur du modèle de tournage."
+    },
+    {
+      "url": "https://www.stanwinstonschool.com/blog/alien-romulus-behind-the-scenes-practical-effects-with-fx-legends-creating-xenomorphs-facehuggers-chestbursters-rook-offspring-spaceships",
+      "observed": "L’équipe de Wētā décrit le suivi de cible suggéré à l’écran."
+    },
+    {
+      "url": "https://www.sideshow.com/blog/first-look-hot-toys-rain-carradine-sixth-scale-figure",
+      "observed": "T-shirt gris-vert, débardeur blanc, pantalon gris foncé, bracelet rouge et baskets rouges et blanches."
+    },
+    {
+      "url": "https://store.necaonline.com/products/alien-romulus-accessory-set",
+      "observed": "Profil de l’accessoire sous licence."
+    }
+  ],
+  "interpretation": "Caméra zénithale, poses et progression adaptées au jeu. Réticule, portée et cadence définis pour Survivor.",
+  "review": "Teintes, orientation des marquages et projection à comparer aux plans de production. Le cadrage des bustes armés conserve une légère vue plongeante. La latéralité de la manchette varie dans le descriptif de la figurine.",
+  "pivotPx": [
+    256,
+    256
+  ],
+  "orientation": "east",
+  "sizePx": [
+    512,
+    512
+  ],
+  "sprites": [
+    {
+      "id": "rain_carradine_f44aa",
+      "pose": "f44aa",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "path": "assets/characters/rain_carradine/f44aa.png",
+      "sha256": "8f58daab1cbdceb205583cb8b1a964201ba0ddd94abf64b9d5fe1f802fc9dd84",
+      "master": "masters/v120/rain-carradine/upper.webp",
+      "masterSha256": "d6315203c1a45ec25c7da9397a67fc10db8582b0b2ef1a63ba14c47c4358994f"
+    },
+    {
+      "id": "rain_carradine_f44aa_fire",
+      "pose": "f44aa_fire",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "path": "assets/characters/rain_carradine/f44aa_fire.png",
+      "sha256": "a21befa57cae127157376ff2b44fba9e008e75833f7f3cd04b6b94dbdd37153c",
+      "master": "masters/v120/rain-carradine/upper.webp",
+      "masterSha256": "d6315203c1a45ec25c7da9397a67fc10db8582b0b2ef1a63ba14c47c4358994f"
+    },
+    {
+      "id": "rain_carradine_unarmed",
+      "pose": "unarmed",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "path": "assets/characters/rain_carradine/unarmed.png",
+      "sha256": "ee77697c5b4618ba6fa53d8242e70fc35359c87996e84189377b102b860626ae",
+      "master": "masters/v120/rain-carradine/unarmed.webp",
+      "masterSha256": "6592fc866c3bfc8856ecedd4d8785bc8b20df9be4989ece40b08ff7c59a49739"
+    },
+    {
+      "id": "rain_carradine_f44aa_reload",
+      "pose": "f44aa_reload",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "path": "assets/characters/rain_carradine/f44aa_reload.png",
+      "sha256": "1c0c6a4c2679873bfa6234c6403ad1513278e5b4ef6339cfa22aaf647f97fe2d",
+      "master": "masters/v120/rain-carradine/reload.webp",
+      "masterSha256": "4898154ecde294d9e4a86675344bb6d3d005c410fcda9459bf9106bbb6261316"
+    },
+    {
+      "id": "rain_carradine_idle",
+      "pose": "idle",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "path": "assets/characters/rain_carradine/idle.png",
+      "sha256": "d683e8bd93eeaa50f1d477a52055cb77b7b04ad43bebe9755119904c57671bc2",
+      "master": "masters/v120/rain-carradine/lower.webp",
+      "masterSha256": "a214f679b981385ba1ee635dd9bd8213c4905931ef1216c3a1a63a8090083ebd"
+    },
+    {
+      "id": "rain_carradine_walk_0",
+      "pose": "walk_0",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "path": "assets/characters/rain_carradine/walk_0.png",
+      "sha256": "156390973433208b6a43d8302def87c66c0a9bcb460423fb0847e5821c3634b8",
+      "master": "masters/v120/rain-carradine/lower.webp",
+      "masterSha256": "a214f679b981385ba1ee635dd9bd8213c4905931ef1216c3a1a63a8090083ebd"
+    },
+    {
+      "id": "rain_carradine_walk_1",
+      "pose": "walk_1",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "path": "assets/characters/rain_carradine/walk_1.png",
+      "sha256": "367abf06caf5a29ca54312ce348a89b1882abff8a84d4b5b3f5e75ed18619370",
+      "master": "masters/v120/rain-carradine/lower.webp",
+      "masterSha256": "a214f679b981385ba1ee635dd9bd8213c4905931ef1216c3a1a63a8090083ebd"
+    },
+    {
+      "id": "rain_carradine_walk_2",
+      "pose": "walk_2",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "path": "assets/characters/rain_carradine/walk_2.png",
+      "sha256": "09b48e05dc9156fbaef8118fa0bf8b1dd8c81f889037fce897f987a1ba244a97",
+      "master": "masters/v120/rain-carradine/lower.webp",
+      "masterSha256": "a214f679b981385ba1ee635dd9bd8213c4905931ef1216c3a1a63a8090083ebd"
+    },
+    {
+      "id": "rain_carradine_walk_3",
+      "pose": "walk_3",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "path": "assets/characters/rain_carradine/walk_3.png",
+      "sha256": "10f5c800b202679d6c7d2412d2863e6bcc0ae6298e2aed5088e49da99a61e723",
+      "master": "masters/v120/rain-carradine/lower.webp",
+      "masterSha256": "a214f679b981385ba1ee635dd9bd8213c4905931ef1216c3a1a63a8090083ebd"
+    },
+    {
+      "id": "rain_carradine_walk_4",
+      "pose": "walk_4",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "path": "assets/characters/rain_carradine/walk_4.png",
+      "sha256": "d417c2579ec002efd284412d08c2de0091fe0a5af84d6c6e7a30fa17ccee6123",
+      "master": "masters/v120/rain-carradine/lower.webp",
+      "masterSha256": "a214f679b981385ba1ee635dd9bd8213c4905931ef1216c3a1a63a8090083ebd"
+    },
+    {
+      "id": "rain_carradine_walk_5",
+      "pose": "walk_5",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "path": "assets/characters/rain_carradine/walk_5.png",
+      "sha256": "fa411bd8f036b271a9fe7e30e2bd900778dcff43ace6d5f8729bee4cbc1f6f57",
+      "master": "masters/v120/rain-carradine/lower.webp",
+      "masterSha256": "a214f679b981385ba1ee635dd9bd8213c4905931ef1216c3a1a63a8090083ebd"
+    },
+    {
+      "id": "rain_carradine_walk_6",
+      "pose": "walk_6",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "path": "assets/characters/rain_carradine/walk_6.png",
+      "sha256": "8763c2cc2220a62c6bceb4b896111f9ca3f9c46429a1cd04b279fb8ce8f12146",
+      "master": "masters/v120/rain-carradine/lower.webp",
+      "masterSha256": "a214f679b981385ba1ee635dd9bd8213c4905931ef1216c3a1a63a8090083ebd"
+    },
+    {
+      "id": "rain_carradine_walk_7",
+      "pose": "walk_7",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "path": "assets/characters/rain_carradine/walk_7.png",
+      "sha256": "bbe7f6ae04b4ed4b4e1efaab3b33d0c9a9e0292d3b2ac87be0465d005a7bae6c",
+      "master": "masters/v120/rain-carradine/lower.webp",
+      "masterSha256": "a214f679b981385ba1ee635dd9bd8213c4905931ef1216c3a1a63a8090083ebd"
+    },
+    {
+      "id": "requisition_f44aa",
+      "sizePx": [
+        256,
+        160
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "path": "assets/requisitions/f44aa.png",
+      "sha256": "3ad7b0d99700904b475560eb6d2d3b33ca246e0b7bb0ac39d41e1f1303bf4413",
+      "master": "masters/v120/rain-carradine/rifle.webp",
+      "masterSha256": "218a47a416b7c2e6b00eb37ad9ab174376e1fb50dc24e65eda1574088b423786"
+    }
+  ],
+  "generator": "masters/v120/rain-carradine/export.py",
+  "generatorSha256": "e6906a6b26d42450e379dc09aed0fe7f2b8203bec4d750d2bc3e4c4c2bea7e8a",
+  "files": [
+    "assets/audio/f44aa.wav",
+    "masters/v120/rain-carradine/pulse.py",
+    "masters/colonial_marine_layer_rig.py",
+    "docs/art/RAIN_V120.md",
+    "docs/art/RAIN_V120.webp"
+  ],
+  "audio": {
+    "path": "assets/audio/f44aa.wav",
+    "sha256": "1b1f5c257cf7e339d04861ed457c262f687fa87eaeb8c959783b36fa518cbb0d",
+    "generator": "masters/v120/rain-carradine/pulse.py",
+    "generatorSha256": "6827dcbbbd953aaaaea6697ac3632ad46698a4bb472f0bdcd3cc6ac9f7c82fe9",
+    "format": "PCM S16LE mono 24000 Hz",
+    "cues": {
+      "f44aa": [
+        0,
+        6720
+      ]
+    }
+  }
+}

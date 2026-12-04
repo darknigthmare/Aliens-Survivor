@@ -1,5 +1,10 @@
 // Versioned local save. Never stores API credentials or external assets.
-import {SPITTER_STRIDE,initialSpitterMotion,WARRIOR,WARRIOR_DIRECTIONS,warriorDirection,initialWarriorMotion,CONTAINMENT,HUGGER_MOTION,initialHuggerMotion,create,restoreGrid,fits,floor,DOOR_DEFS,WEAPON_DEFS,ENEMY_CAP,SLOT_CAP,PASSIVE_IDS,passiveSlots,ELITE_TIMES,TICK,TILE,MISSION_DEFS,CACHE_DEFS,FREIGHT_STACKS,RAIL_TRACKS,rebuildNav} from "./core.mjs";
+import {ARCHIVE_REMAINS,COLS,ROWS,weaponDefinition,SPITTER_STRIDE,initialSpitterMotion,WARRIOR,WARRIOR_DIRECTIONS,warriorDirection,initialWarriorMotion,CONTAINMENT,HUGGER_MOTION,initialHuggerMotion,create,restoreGrid,fits,floor,DOOR_DEFS,WEAPON_DEFS,ENEMY_CAP,SLOT_CAP,PASSIVE_IDS,passiveSlots,ELITE_TIMES,TICK,TILE,MISSION_DEFS,CACHE_DEFS,FREIGHT_STACKS,RAIL_TRACKS,rebuildNav} from "./core.mjs";
+import {QUEEN_MISSION,NEST} from "./queen-site.mjs";
+import {SEEGSON_MISSION,BATON,STATION,SEEGSON_UPGRADES,joeWindup} from "./seegson-contract.mjs";
+import {carriesFieldCase,newFieldCase,validFieldCase,fieldCaseOffer} from "./field-case.mjs";
+import {carriesNoisemaker,noisemakerKit,lureFlight,lureDuration,reinforcedDuration,lureCapacity} from "./noisemaker.mjs";
+import {crewAllowed} from "./smartgun-crew.mjs";
 export const SAVE_KEY="aliens-survivor-prototype-v1";
 const VERSION=5,LAYOUT_REVISION=2,MAX_CHARS=2000000;
 const omitted=new Set(["grid","nav","navLarge","navOrigin"]);
@@ -49,21 +54,31 @@ export function restoreRun(raw){
     for(const k of ["missionId","cacheTerminals","alarmUntil"])require(!Object.hasOwn(d,k),"ancienne mission");
     Object.assign(d,{missionId:"mission_extract",cacheTerminals:CACHE_DEFS.map(c=>({...c,claimed:false})),alarmUntil:0});
   }
-  require(Object.hasOwn(WEAPON_DEFS,d.weaponId)&&integer(d.specialization)&&d.specialization<=5,"arme");
+  const station=d.missionId===SEEGSON_MISSION;
+  require((Object.hasOwn(WEAPON_DEFS,d.weaponId) || (station && d.weaponId===BATON))&&integer(d.specialization)&&d.specialization<=5,"arme");
   require(typeof d.missionId==="string"&&Object.hasOwn(MISSION_DEFS,d.missionId),"contrat");
   if (d.missionId === "mission_sentry_drill") {
     require(integer(d.drillWave) && d.drillWave <= 2, "vagues de défense");
   }
   const fixedStarter = MISSION_DEFS[d.missionId].starter;
   require(!fixedStarter || d.weaponId === fixedStarter, "arme du contrat");
-  const base=create(1,d.weaponId,d.missionId),expected=Object.keys(plain(base));
+  if (!Object.hasOwn(d,"crewId")) d.crewId="marine";
+  require(typeof d.crewId==="string" && crewAllowed(d.crewId,d.weaponId),"opérateur");
+  if (carriesFieldCase(d.missionId)) {
+    if (!Object.hasOwn(d,"fieldCase")) d.fieldCase=newFieldCase();
+    if (!Object.hasOwn(d,"requisitionRefresh")) d.requisitionRefresh=true;
+    require(typeof d.requisitionRefresh==="boolean","renouvellement des réquisitions");
+  }
+  if (carriesNoisemaker(d.missionId) && !Object.hasOwn(d,"noisemaker")) d.noisemaker=noisemakerKit();
+  if (d.missionId==="mission_salvage" && !Object.hasOwn(d,"archiveRemains")) d.archiveRemains=[];
+  const base=create(1,d.weaponId,d.missionId,d.crewId),expected=Object.keys(plain(base));
   require(expected.every(k=>Object.hasOwn(d,k))&&Object.keys(d).length===expected.length,"champs");
   for(const k of ["seed","rng","tick","nextId","nextSpawn","kills","shot","deployReady","radarUntil","radarRange","alarmUntil"])require(integer(d[k]),k);
   require(d.seed<=0xffffffff&&d.rng>0&&d.rng<=0xffffffff&&d.nextId>0,"graine/identifiant");
   for(const k of ["paused","bossSpawned","bossDefeated","evolved"])require(typeof d[k]==="boolean",k);
   require(["run","upgrade","dead","won"].includes(d.state),"état");
   require(record(d.doors)&&Object.keys(d.doors).length===DOOR_DEFS.length&&DOOR_DEFS.every(def=>typeof d.doors[def.id]==="boolean"),"sas");
-  require(Array.isArray(d.cacheTerminals)&&d.cacheTerminals.length===CACHE_DEFS.length&&CACHE_DEFS.every((ref,i)=>{
+  require(Array.isArray(d.cacheTerminals)&&d.cacheTerminals.length===base.cacheTerminals.length&&base.cacheTerminals.every((ref,i)=>{
     const c=d.cacheTerminals[i];
     return record(c)&&Object.keys(c).length===4&&c.id===ref.id&&c.x===ref.x&&c.y===ref.y&&typeof c.claimed==="boolean";
   }),"archives");
@@ -89,11 +104,50 @@ export function restoreRun(raw){
   require(point(d.exit)&&d.exit.x===base.exit.x&&d.exit.y===base.exit.y&&point(d.terminal)&&d.terminal.x===base.terminal.x&&d.terminal.y===base.terminal.y&&typeof d.terminal.activated==="boolean","objectifs");
   const caps={enemies:ENEMY_CAP,bullets:1500,enemyShots:1500,effects:300,supportWeapons:SLOT_CAP-1,zones:300,mines:12,strikes:6,eliteMilestones:5,drops:12000,acid:12000,sentries:2,chests:100,events:8,offers:3};
   for(const [k,cap] of Object.entries(caps))require(Array.isArray(d[k])&&d[k].length<=cap,k);
-  require(d.offers.every(v=>typeof v==="string"&&(["damage","cadence","specialization","armor","heal"].includes(v)||["equip:","rank:"].some(prefix=>v.startsWith(prefix)&&Object.hasOwn(WEAPON_DEFS,v.slice(prefix.length)))||(v.startsWith("passive:")&&PASSIVE_IDS.includes(v.slice(8)))))&&(d.state==="upgrade"?d.offers.length>0:d.offers.length===0),"choix");
-  require(record(d.extraPassives)&&Object.entries(d.extraPassives).every(([id,n])=>PASSIVE_IDS.includes(id)&&id!=="passive_armor"&&id!==WEAPON_DEFS[d.weaponId].passive&&integer(n)&&n>=1&&n<=5),"passifs");
+  require(d.offers.every(v=>typeof v==="string"&&(station ? Object.hasOwn(SEEGSON_UPGRADES,v) : (["damage","cadence","specialization","armor","heal"].includes(v)||(v.startsWith("medical:") && fieldCaseOffer(d.fieldCase,d.p.level)===v)||(v==="noise:reserve" && d.noisemaker?.charges===0)||["equip:","rank:"].some(prefix=>v.startsWith(prefix)&&Object.hasOwn(WEAPON_DEFS,v.slice(prefix.length)))||(v.startsWith("passive:")&&PASSIVE_IDS.includes(v.slice(8))))))&&(d.state==="upgrade"?d.offers.length>0:d.offers.length===0),"choix");
+  require(record(d.extraPassives)&&Object.entries(d.extraPassives).every(([id,n])=>PASSIVE_IDS.includes(id)&&id!=="passive_armor"&&id!==weaponDefinition(d.weaponId).passive&&integer(n)&&n>=1&&n<=5),"passifs");
   require(d.eliteMilestones.every(t=>ELITE_TIMES.includes(t))&&new Set(d.eliteMilestones).size===d.eliteMilestones.length,"élites");
   const equipped=new Set([d.weaponId]);for(const w of d.supportWeapons){require(record(w)&&Object.hasOwn(WEAPON_DEFS,w.weaponId)&&!equipped.has(w.weaponId),"arme secondaire");equipped.add(w.weaponId);require(w.mag===WEAPON_DEFS[w.weaponId].mag&&integer(w.ammo)&&w.ammo<=w.mag&&integer(w.rank)&&w.rank>=1&&w.rank<=8&&integer(w.reload)&&integer(w.cooldown)&&finite(w.angle)&&typeof w.evolved==="boolean","stats arme secondaire");}
+  for (const [id,slot] of [[d.weaponId,d.p],...d.supportWeapons.map(w=>[w.weaponId,w])]) {
+    if (id==="weapon_f44aa") require(integer(slot.lockId) && slot.lockId<d.nextId,"contact du F44AA");
+    else require(!Object.hasOwn(slot,"lockId"),"optique incompatible");
+  }
   const s={...base,...d};require(passiveSlots(s)<=SLOT_CAP,"limite passifs");
+  if (d.missionId===QUEEN_MISSION) {
+    const q=d.queen;
+    require(record(q) && ["approach","defense","rupture","escape"].includes(q.phase) &&
+      typeof q.freed==="boolean" && integer(q.phaseAt) && integer(q.deadline) &&
+      ["watch","tailWindup","chargeWindup","charge","recover","stagger","down"].includes(q.action) &&
+      integer(q.actionAt) && finite(q.heading) && Math.abs(q.heading)<=Math.PI &&
+      finite(q.stride) && q.stride>=0 && q.stride<48, "chambre de la Reine");
+    const phaseActions={
+      approach:["watch"], defense:["watch","tailWindup","recover"], rupture:["watch"],
+      escape:["watch","tailWindup","chargeWindup","charge","recover","stagger","down"]
+    };
+    require(phaseActions[q.phase].includes(q.action),"attaque incompatible avec la phase");
+    if (q.action==="watch") require(q.actionAt<=d.tick,"veille de la Reine");
+    if (q.phase==="approach") require(q.phaseAt===0 && q.actionAt===0,"ponte");
+    if (q.phase==="defense" || q.phase==="rupture") {
+      const limit=q.phase==="defense"?NEST.defenseTicks:NEST.ruptureTicks;
+      require(q.phaseAt>d.tick && q.phaseAt<=d.tick+limit,"transition de la Reine");
+    }
+    if (q.phase==="rupture") require(q.actionAt===0,"rupture");
+    if (q.phase==="escape") require(q.phaseAt<=d.tick,"grille de service");
+    const durations={tailWindup:46,chargeWindup:57,charge:NEST.chargeTicks,recover:48,stagger:80};
+    if (Object.hasOwn(durations,q.action)) {
+      // Departure can end the contract before the last scheduled attack update.
+      const finalTick=d.state==="dead" && q.deadline===d.tick ? d.tick-1 : d.tick;
+      require(q.actionAt>finalTick && q.actionAt<=d.tick+durations[q.action],"durée de l’attaque de la Reine");
+    }
+    require((q.phase!=="approach")===d.terminal.activated && (q.phase==="escape")===d.bossSpawned &&
+      (q.phase==="escape" ? q.deadline===q.phaseAt+NEST.escapeTicks : !q.freed && !q.deadline) &&
+      (d.state!=="won" || (q.freed && d.tick<q.deadline)) &&
+      (q.phase!=="escape" || d.tick<q.deadline || d.state==="dead"), "cycle du monte-charge");
+    require(d.enemies.every(e=>record(e) && ["egg","hugger","queen"].includes(e.type)) &&
+      d.enemies.filter(e=>e.type==="queen").length === Number(d.bossSpawned && !d.bossDefeated) &&
+      (!d.bossDefeated || d.bossSpawned) && (q.action==="down")===d.bossDefeated,
+      "présence de la Reine");
+  }
   restoreGrid(s);
   if(oldLayout){
     let moved=migrateLegacyCargo(s,p,p.r);
@@ -102,17 +156,42 @@ export function restoreRun(raw){
     if(moved)rebuildNav(s);
   }
   require(fits(s.grid,p.x,p.y,p.r),"position joueur");
+  if (carriesFieldCase(s.missionId)) require(validFieldCase(s.fieldCase,s.tick,p=>fits(s.grid,p.x,p.y,10)),"mallette de soins");
+  if (station) validateStationRun(s);
+  if (carriesNoisemaker(s.missionId)) {
+    const kit=s.noisemaker;
+    require(record(kit) && integer(kit.charges) && kit.charges<=lureCapacity,"stock de bruiteurs");
+    const device=kit.device;
+    if (device!==null) {
+      require(point(device) && fits(s.grid,device.x,device.y,4) && finite(device.fromX) && finite(device.fromY) &&
+        Math.hypot(device.x-device.fromX,device.y-device.fromY)<=144.00001 &&
+        integer(device.at) && device.at<=s.tick && integer(device.until) && device.until>s.tick &&
+        ((device.until-device.at===lureFlight+lureDuration) ||
+         (station && s.station.upgrade==="seegson:capacitor" && device.until-device.at===lureFlight+reinforcedDuration)),
+        "durée ou position du bruiteur");
+    }
+  }
   const enemyIds=new Set();
-  for(const e of d.enemies){require(point(e)&&["warrior","hugger","egg","chestburster","elite","spitter","security_synth","ori_hatchling_cluster","ori_pressure_hunter","ori_hive_sentinel","ori_resin_worker","ori_acid_ambusher","ori_brine_runner","ori_slag_bulwark","ori_coolant_stalker","ori_chamber_guardian","ori_ash_guard","ori_flood_warrior","ori_drain_skimmer","ori_thermal_scout","ori_freight_runner","ori_duct_stalker","ori_conduit_lurker","ori_tunnel_burster","ori_scaffold_crawler","ori_rail_climber","ori_vacuum_stowaway"].includes(e.type)&&integer(e.id)&&e.id>0&&e.id<d.nextId&&!enemyIds.has(e.id)&&["hp","r","speed","damage","xp","nextHit","hatch"].every(k=>finite(e[k]))&&e.hp>0&&e.r>0&&e.r<=17&&e.speed>=0&&fits(s.grid,e.x,e.y,e.r),"ennemi");if(["spitter","security_synth","ori_acid_ambusher"].includes(e.type))require(integer(e.windup)&&e.windup<=(e.type==="ori_acid_ambusher"?42:36)&&integer(e.spitReady)&&finite(e.aimAngle),"attaque à distance");if(e.type==="ori_pressure_hunter")require(integer(e.chargeWindup)&&e.chargeWindup<=30&&integer(e.chargeTicks)&&e.chargeTicks<=28&&finite(e.chargeAngle)&&integer(e.chargeReady)&&integer(e.staggerUntil),"charge KESTREL");
-    if (e.type === "spitter") {
+  for(const e of d.enemies){require(point(e)&&["working_joe","queen","drone","warrior","hugger","egg","chestburster","elite","spitter","security_synth","ori_hatchling_cluster","ori_pressure_hunter","ori_hive_sentinel","ori_resin_worker","ori_acid_ambusher","ori_brine_runner","ori_slag_bulwark","ori_coolant_stalker","ori_chamber_guardian","ori_ash_guard","ori_flood_warrior","ori_drain_skimmer","ori_thermal_scout","ori_freight_runner","ori_duct_stalker","ori_conduit_lurker","ori_tunnel_burster","ori_scaffold_crawler","ori_rail_climber","ori_vacuum_stowaway"].includes(e.type)&&integer(e.id)&&e.id>0&&e.id<d.nextId&&!enemyIds.has(e.id)&&["hp","r","speed","damage","xp","nextHit","hatch"].every(k=>finite(e[k]))&&e.hp>0&&e.r>0&&(e.type==="queen" ? d.missionId===QUEEN_MISSION && e.r===NEST.queenRadius && e.speed===84 && e.damage===19 && e.hp<=NEST.queenHp : e.r<=17)&&e.speed>=0&&fits(s.grid,e.x,e.y,e.r),"ennemi");if(["spitter","security_synth","ori_acid_ambusher"].includes(e.type))require(integer(e.windup)&&e.windup<=(e.type==="ori_acid_ambusher"?42:36)&&integer(e.spitReady)&&finite(e.aimAngle),"attaque à distance");if(e.type==="ori_pressure_hunter")require(integer(e.chargeWindup)&&e.chargeWindup<=30&&integer(e.chargeTicks)&&e.chargeTicks<=28&&finite(e.chargeAngle)&&integer(e.chargeReady)&&integer(e.staggerUntil),"charge KESTREL");
+    if (e.type==="working_joe") {
+      require(station && e.speed===57 && e.r===11 && e.damage===22 && e.xp===0 && e.hp===60,"androïde de maintenance");
+      const m=e.motion, limits={idle:0,walk:0,reach:joeWindup,strike:12,recover:47,stunned:300};
+      require(record(m) && Object.hasOwn(limits,m.phase) && m.awake===(m.phase!=="idle") &&
+        finite(m.heading) && Math.abs(m.heading)<=Math.PI && finite(m.stride) && m.stride>=0 && m.stride<40 &&
+        integer(m.until) && (limits[m.phase] ? m.until>d.tick && m.until<=d.tick+limits[m.phase] : m.until===0),
+        "mouvement du Working Joe");
+    }
+    if (e.type==="spitter" || e.type==="security_synth") {
       if (!Object.hasOwn(e,"motion")) e.motion = initialSpitterMotion(e,p);
       const m = e.motion;
       require(record(m) && finite(m.heading) && Math.abs(m.heading)<=Math.PI &&
         finite(m.stride) && m.stride>=0 && m.stride<SPITTER_STRIDE &&
         Number.isInteger(m.lastStep) && m.lastStep>=-1 && m.lastStep<=d.tick,
-        "mouvement du Cracheur");
+        e.type==="spitter" ? "mouvement du Cracheur" : "mouvement du synthétique");
     }
-    if (e.type === "warrior") {
+    if (e.type==="drone") require(d.missionId==="mission_salvage" && e.r===10 && e.speed===70 &&
+      e.damage===8 && e.xp===3 && e.hp<=34,"Drone des archives");
+    if (e.type==="warrior" || e.type==="drone") {
       if (!Object.hasOwn(e,"motion")) e.motion = initialWarriorMotion(e,p);
       const m = e.motion;
       require(record(m) && WARRIOR_DIRECTIONS.includes(m.facing) &&
@@ -157,6 +236,19 @@ export function restoreRun(raw){
     if(e.type==="ori_rail_climber")require(integer(e.railIndex)&&e.railIndex<RAIL_TRACKS.length&&[0,1].includes(e.railTarget)&&finite(e.railAngle)&&integer(e.railWindup)&&e.railWindup<=23&&integer(e.railTicks)&&e.railTicks<=15&&integer(e.railReady),"grimpeur de rails");
     if(e.type==="ori_vacuum_stowaway")require(finite(e.hatchAngle)&&integer(e.hatchWindup)&&e.hatchWindup<=40&&integer(e.hatchTicks)&&e.hatchTicks<=20&&integer(e.hatchReady),"intrus de soute");
     if(e.finalElite!==undefined)require(e.type==="elite"&&typeof e.finalElite==="boolean","élite");if(e.stunUntil!==undefined)require(integer(e.stunUntil),"étourdissement");enemyIds.add(e.id);}
+  if (s.missionId==="mission_salvage") {
+    const bodies=s.archiveRemains;
+    require(Array.isArray(bodies) && bodies.length<=Math.min(ARCHIVE_REMAINS.cap,s.kills),"dépouilles du dépôt");
+    let previousTick=-1;
+    for (const body of bodies) {
+      require(point(body) && body.x>=0 && body.y>=0 && body.x<COLS*TILE && body.y<ROWS*TILE &&
+        integer(body.id) && body.id>0 && body.id<s.nextId && !enemyIds.has(body.id) &&
+        finite(body.heading) && Math.abs(body.heading)<=Math.PI && integer(body.at) &&
+        body.at>=previousTick && body.at<=s.tick && s.tick-body.at<ARCHIVE_REMAINS.lifetime,"dépouille du Drone");
+      previousTick=body.at;
+      enemyIds.add(body.id);
+    }
+  } else require(!Object.hasOwn(d,"archiveRemains"),"dépouilles hors Archives");
   if (d.missionId === "mission_hangar_patrol") {
     const contacts = d.terminal.activated ? 2 : 0;
     require(d.enemies.every(e => e.type === "warrior") && d.kills + d.enemies.length === contacts &&
@@ -196,7 +288,7 @@ export function restoreRun(raw){
   }
   require(d.enemies.filter(e => e.type==="hugger" &&
     (e.motion.phase==="coil" || e.motion.phase==="leap")).length <= 1, "bonds simultanés");
-  for(const b of d.bullets){require(point(b)&&["vx","vy","damage","life"].every(k=>finite(b[k]))&&b.life>0&&b.damage>=0,"projectile");if(b.kind!==undefined)require(b.kind==="grenade"&&finite(b.blast)&&b.blast>0&&b.blast<=100,"grenade");if(b.pierce!==undefined)require(integer(b.pierce)&&b.pierce<=1&&Array.isArray(b.hitIds)&&b.hitIds.every(integer),"pénétration");}
+  for(const b of d.bullets){require(point(b)&&["vx","vy","damage","life"].every(k=>finite(b[k]))&&b.life>0&&b.damage>=0,"projectile");if(b.kind!==undefined)require(b.kind==="grenade"&&finite(b.blast)&&b.blast>0&&b.blast<=100,"grenade");if(b.flightTicks!==undefined)require(b.kind==="grenade" && integer(b.flightTicks) && b.flightTicks>=b.life && b.flightTicks<=68,"vol de grenade");if(b.pierce!==undefined)require(integer(b.pierce)&&b.pierce<=1&&Array.isArray(b.hitIds)&&b.hitIds.every(integer),"pénétration");}
   for(const z of d.zones){require(point(z)&&finite(z.r)&&z.r>0&&finite(z.damage)&&z.damage>=0&&integer(z.until)&&integer(z.nextTick),"zone");if(z.kind!==undefined)require(z.kind==="resin"&&z.damage===0&&z.r<=43,"résine");}
   for(const m of d.mines)require(point(m)&&integer(m.armAt)&&integer(m.until)&&finite(m.damage)&&m.damage>=0&&finite(m.blast)&&m.blast>0,"mine");
   for(const m of d.strikes)require(point(m)&&integer(m.at)&&finite(m.damage)&&m.damage>=0&&finite(m.blast)&&m.blast>0,"barrage");
@@ -228,3 +320,43 @@ export function restoreRun(raw){
   for(const ev of d.events)require(record(ev)&&integer(ev.tick)&&typeof ev.text==="string"&&ev.text.length<=200,"événement");
   return s;
 }
+
+function validateStationRun(s) {
+  const st=s.station;
+  const stamp=t=>integer(t) && t<=s.tick;
+  require(record(st) && Array.isArray(st.parts) && new Set(st.parts).size===st.parts.length &&
+    st.parts.every(id=>STATION.lockers.some(locker=>locker.id===id)) &&
+    (st.upgrade===null || Object.hasOwn(SEEGSON_UPGRADES,st.upgrade)) &&
+    ["empty","held","placed","armed","spent"].includes(st.device) && typeof st.unlocked==="boolean" &&
+    finite(st.batonHeading) && Math.abs(st.batonHeading)<=Math.PI && (st.batonAt===-1 || stamp(st.batonAt)) &&
+    typeof st.batonHit==="boolean" && (st.interactAt===-1 || stamp(st.interactAt)) && (st.deployAt===-1 || stamp(st.deployAt)), "atelier Seegson");
+  const liveDevice=["placed","armed","spent"].includes(st.device);
+  require(liveDevice ? point(st.gadget) && fits(s.grid,st.gadget.x,st.gadget.y,s.p.r) &&
+    stamp(st.gadget.phaseAt) && st.deployAt>=0 &&
+    st.gadget.phaseAt===st.deployAt+({placed:0,armed:32,spent:60})[st.device] &&
+    (st.device==="spent" || s.tick-st.deployAt<(st.device==="placed"?32:60)) : st.gadget===null, "pose de l’IEM");
+  require((st.device==="empty" || st.parts.length===2) && (!st.unlocked || st.device==="spent") &&
+    (!s.terminal.activated || st.unlocked) && (s.state!=="won" || s.terminal.activated), "cycle du transit");
+  // The second component grants the only level. A Joe can strike fatally on the pickup tick.
+  const pending=st.parts.length===2 && !st.upgrade && s.state!=="dead";
+  require((s.state==="upgrade")===pending &&
+    (pending ? s.offers.length===3 && new Set(s.offers).size===3 : true) &&
+    (st.parts.length===2 ? (s.p.level===2 && s.p.xp===0) || (s.state==="dead" && s.p.level===1 && s.p.xp===8) :
+      !st.upgrade && s.p.level===1 && s.p.xp===4*st.parts.length), "spécialisation de maintenance");
+  require(s.enemies.length===STATION.sentries.length && s.enemies.every(e=>e?.type==="working_joe") &&
+    s.kills===0 && s.supportWeapons.length===0 && s.sentries.length===0 &&
+    !s.bossSpawned && !s.bossDefeated && !s.evolved, "équipe de maintenance");
+}
+
+export function savedContractState(raw,missionId) {
+  if (!raw) return null;
+  try {
+    const run=restoreRun(raw);
+    if (run.missionId!==missionId) return null;
+    if (run.state==="won") return "complete";
+    if (run.state==="dead") return "lost";
+    return "playing";
+  } catch { return null; }
+}
+
+export function savedQueenState(raw) { return savedContractState(raw,QUEEN_MISSION); }

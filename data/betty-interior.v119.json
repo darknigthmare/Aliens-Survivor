@@ -1,0 +1,48 @@
+{
+  "batch": "betty-interiors",
+  "reference": "docs/art/BETTY_V119.md",
+  "generator": "masters/betty/export.py",
+  "generatorSha256": "76c8139b008b08b05a674d5629b99228d7b7e6b562f0250098b638bc4aacf145",
+  "files": [
+    "docs/art/BETTY_V119.md",
+    "docs/art/BETTY_V119.webp",
+    "prototype/world-auriga.mjs",
+    "prototype/world-auriga.test.mjs"
+  ],
+  "sprites": [],
+  "illustrations": [
+    {
+      "id": "cargo",
+      "path": "assets/worlds/betty/cargo.webp",
+      "sizePx": [
+        1536,
+        1024
+      ],
+      "sha256": "818d015eccc4273a499e2698d31656fbc8e5838aaf71fe8778e3063618b91559",
+      "master": "masters/betty/cargo.webp",
+      "masterSha256": "ef3906c4ea8cf79890b8ed8fcb30cb46d729ccd4b02ce923bd260ac0126a2a94"
+    },
+    {
+      "id": "cockpit",
+      "path": "assets/worlds/betty/cockpit.webp",
+      "sizePx": [
+        1536,
+        1024
+      ],
+      "sha256": "62952e7400d97224fc96bffa4d8d8206dcf7578b117ee8046ac2434674e045de",
+      "master": "masters/betty/cockpit.webp",
+      "masterSha256": "0459781fb90a18b6414311fde90fb1c8fe4ad64fa4e9a91444cf1786da02e9ae"
+    },
+    {
+      "id": "betty-flight-deck",
+      "path": "assets/briefing/betty-flight-deck.webp",
+      "sizePx": [
+        1672,
+        941
+      ],
+      "sha256": "12a922ac9f9ebc383807346223126fcb72891e02e3b5b0a583aa964cbc04f241",
+      "master": "masters/betty/betty-flight-deck.webp",
+      "masterSha256": "367469b7494c491436d564b53c479266a3e17185cd9efd3a76421dec0662b7ce"
+    }
+  ]
+}

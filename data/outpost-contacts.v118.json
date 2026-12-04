@@ -1,0 +1,173 @@
+{
+  "version": "v118",
+  "generator": "masters/outpost-contacts/export.py",
+  "generatorSha256": "0e67c5b758da061f3e7de5858a294f4c6533cc62e7898f16f88d8adb2bfce77f",
+  "sources": [
+    "data/enemies.json#xeno_drone_generic",
+    "data/weapons.json#weapon_mines"
+  ],
+  "status": "original_game_art_unverified",
+  "scope": "Generic archive Drone, original smooth-domed reconstruction in side projection. Footfalls, claw timing and mirrored/tilted headings are gameplay adaptations. Separate authored front/back views and production identity remain unverified. The outpost mine is an original gameplay prop distinct from the Seegson EMP. The ordinary outpost security synthetic is an original prototype unit, distinct from the Working Joe and the planned refinery boss. Its walking pass is retimed artwork.",
+  "sprites": [
+    {
+      "entity": "xeno_drone_generic",
+      "pose": "stalk_a",
+      "path": "assets/enemies/xeno_drone_generic/archives/stalk_a.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.49609375,
+        0.77734375
+      ],
+      "sha256": "a7927601c1a6a0aa532029d036f99e69e66812e7658e33e54a3230c1182aa8eb",
+      "master": "masters/outpost-contacts/drone.webp",
+      "masterSha256": "844a645c2ff3018bdf8d5aae7d97d085455bde62d59e9e72d8191dc93c2abb95"
+    },
+    {
+      "entity": "xeno_drone_generic",
+      "pose": "stalk_b",
+      "path": "assets/enemies/xeno_drone_generic/archives/stalk_b.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.49609375,
+        0.77734375
+      ],
+      "sha256": "8a57c6f68438f69262b30424bd4a15c0b643f61ca43f5cfff39ebd3cbb2b95de",
+      "master": "masters/outpost-contacts/drone.webp",
+      "masterSha256": "844a645c2ff3018bdf8d5aae7d97d085455bde62d59e9e72d8191dc93c2abb95"
+    },
+    {
+      "entity": "xeno_drone_generic",
+      "pose": "claw_ready",
+      "path": "assets/enemies/xeno_drone_generic/archives/claw_ready.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.49609375,
+        0.77734375
+      ],
+      "sha256": "ca6db491aedd7a2f2011ed26f4d742111fa3e86fa6ffaed898c0817f67a0e043",
+      "master": "masters/outpost-contacts/drone.webp",
+      "masterSha256": "844a645c2ff3018bdf8d5aae7d97d085455bde62d59e9e72d8191dc93c2abb95"
+    },
+    {
+      "entity": "xeno_drone_generic",
+      "pose": "claw_strike",
+      "path": "assets/enemies/xeno_drone_generic/archives/claw_strike.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.49609375,
+        0.77734375
+      ],
+      "sha256": "ee77ec183077a3090297f8d9b1e6fd02ff4863b8db049c93c1cbe59b71434539",
+      "master": "masters/outpost-contacts/drone.webp",
+      "masterSha256": "844a645c2ff3018bdf8d5aae7d97d085455bde62d59e9e72d8191dc93c2abb95"
+    },
+    {
+      "entity": "weapon_mines",
+      "pose": "arming",
+      "path": "assets/equipment/outpost_mine/arming.png",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "ee6bc9a43a439e49af11199f39207e41a807afb0ca1ceb65cf62ef01a69692ef",
+      "master": "masters/outpost-contacts/mine.webp",
+      "masterSha256": "b707b9813303cd210a000a756921ac6a0b493f60d7c03e3d2f6e96e9de845ba3"
+    },
+    {
+      "entity": "weapon_mines",
+      "pose": "armed",
+      "path": "assets/equipment/outpost_mine/armed.png",
+      "sizePx": [
+        256,
+        256
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "2831344e02edce48a6b07bc4f15ab018b1e928ad7ac139b5ae5b48bcea44b4cf",
+      "master": "masters/outpost-contacts/mine.webp",
+      "masterSha256": "b707b9813303cd210a000a756921ac6a0b493f60d7c03e3d2f6e96e9de845ba3"
+    },
+    {
+      "entity": "security_synth",
+      "pose": "security_stride",
+      "path": "assets/enemies/security_synth/outpost/security_stride.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.87890625
+      ],
+      "sha256": "af7aa3d133a53bd5fe6d0c497cf00f02c7cbd7c427e45d322aab54a7400b602d",
+      "master": "masters/outpost-contacts/security.webp",
+      "masterSha256": "2a8a2100d7113153fa9ed9fceaeb0a5fa2137ba8f6936d30e235910a9c14a0ef"
+    },
+    {
+      "entity": "security_synth",
+      "pose": "security_pass",
+      "path": "assets/enemies/security_synth/outpost/security_pass.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.87890625
+      ],
+      "sha256": "858faceabe305dd648a5d338367fb429eae04532eceedb05eb529023a59d1d71",
+      "master": "masters/outpost-contacts/security.webp",
+      "masterSha256": "2a8a2100d7113153fa9ed9fceaeb0a5fa2137ba8f6936d30e235910a9c14a0ef"
+    },
+    {
+      "entity": "security_synth",
+      "pose": "security_aim",
+      "path": "assets/enemies/security_synth/outpost/security_aim.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.87890625
+      ],
+      "sha256": "cfb406709ef4091d1baa350875b8477d12b37bc79196d634dec65ae2f53c71b0",
+      "master": "masters/outpost-contacts/security.webp",
+      "masterSha256": "2a8a2100d7113153fa9ed9fceaeb0a5fa2137ba8f6936d30e235910a9c14a0ef"
+    },
+    {
+      "entity": "security_synth",
+      "pose": "security_fire",
+      "path": "assets/enemies/security_synth/outpost/security_fire.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.87890625
+      ],
+      "sha256": "3d277c7dc1636f8ad2907e210f3327334fd3d2307fd537140acef6de8600e898",
+      "master": "masters/outpost-contacts/security.webp",
+      "masterSha256": "2a8a2100d7113153fa9ed9fceaeb0a5fa2137ba8f6936d30e235910a9c14a0ef"
+    }
+  ]
+}

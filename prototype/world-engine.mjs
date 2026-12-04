@@ -1,6 +1,15 @@
+import {liftWait,validRenaissanceSave} from "./world-renaissance.mjs";
+import {advanceRomulusHugger,validRomulusHugger} from "./world-romulus-huggers.mjs";
+import {advanceSwimmer,validSwim} from "./world-swimmer.mjs";
+import {BREATH_SECONDS,breathe,hasAir} from "./world-auriga.mjs";
+import {stormConditions,validSurveySave} from "./world-prometheus.mjs";
+import {signalField} from "./field-cues.mjs";
+import {advanceTracker,stowTracker} from "./world-tracker.mjs";
 import {VEHICLE_TYPES, makeVehicle, stepVehicle, findExit, toggleFlight} from "./world-vehicles.mjs";
+import {WARRIOR, WARRIOR_DIRECTIONS, TICK, initialWarriorMotion, warriorDirection} from "./core.mjs";
 
 const RADIUS = 0.43;
+export const WARRIOR_METRES_PER_PIXEL = .048;
 const distance = (a,b) => Math.hypot(a.x-b.x,a.y-b.y);
 const clamp = (v,lo,hi) => Math.max(lo,Math.min(hi,v));
 export const getZone = (world,id) => world.zones.find(zone=>zone.id===id);
@@ -37,11 +46,21 @@ function slide(zone,body,dx,dy,radius) {
   if (!blocked(zone,body.x,body.y+dy,radius)) body.y+=dy;
 }
 
+function operationsContacts(world) {
+  if (!world.operations) return [];
+  const zone=world.objectives[world.operations.objective].zone;
+  return world.operations.vents.map(({x,y})=>({x,y,zone,kind:"warrior",hp:0,heading:0,moving:false,signalWave:true}));
+}
+
 export function beginWorld(world) {
   const {x,y,zone}=world.start;
   return {version:1,worldId:world.id,zone,player:{x,y,heading:0,travelHeading:0,stride:0,moving:false},
-    hp:100,seat:-1,time:0,tick:0,cooldown:0,hurt:0,shotAt:-100,vehicles:world.vehicles.map(makeVehicle),
-    enemies:world.zones.flatMap(z=>(z.enemies||[]).map(e=>({...e,zone:z.id,hp:e.kind==="hugger"?15:45,heading:0,moving:false}))),
+    hp:100,seat:-1,trackerOn:false,time:0,tick:0,cooldown:0,hurt:0,shotAt:-100,vehicles:world.vehicles.map(makeVehicle),
+    enemies:world.zones.flatMap(z=>(z.enemies||[]).map(e=>({...e,zone:z.id,hp:["hugger","romulus_hugger"].includes(e.kind)?15:45,heading:0,moving:false}))).concat(operationsContacts(world)),
+    ...(world.id==="auriga" ? {breath:BREATH_SECONDS} : {}),
+    ...(world.id==="renaissance" ? {liftCalledAt:null,thermalSetAt:null} : {}),
+    ...(world.survey ? {survey:{stormAt:null,scannedAt:-100,origin:null}} : {}),
+    ...(world.operations ? {operations:{phase:"idle",elapsed:0}} : {}),
     shots:[],impacts:[],checked:[],visited:[zone],result:"playing",kills:0};
 }
 
@@ -56,15 +75,52 @@ export function decodeWorld(text, world) {
       new Set(s.checked).size!==s.checked.length || !Array.isArray(s.visited) || !s.visited.every(z=>getZone(world,z)) ||
       !Array.isArray(s.vehicles) || s.vehicles.length!==world.vehicles.length ||
       !Number.isInteger(s.seat) || s.seat < -1 || s.seat>=s.vehicles.length ||
-      !Array.isArray(s.enemies) || s.enemies.length!==world.zones.reduce((n,z)=>n+(z.enemies?.length||0),0)) return null;
+      !Array.isArray(s.enemies)) return null;
   const inside=(p,z)=>point(p)&&p.x>=0&&p.y>=0&&p.x<=z.w&&p.y<=z.h;
   if (!inside(s.player,getZone(world,s.zone))) return null;
   if (!s.vehicles.every((v,i)=>v && v.kind===world.vehicles[i].kind && getZone(world,v.zone)?.exterior &&
       inside(v,getZone(world,v.zone)) && [v.speed,v.heading,v.cooldown,v.flash].every(num) && typeof v.airborne==="boolean") ||
       (activeVehicle(s) && activeVehicle(s).zone!==s.zone)) return null;
   const defs=world.zones.flatMap(z=>(z.enemies||[]).map(e=>[z,e.kind]));
+  if (world.operations) {
+    const {objective,duration}=world.operations;
+    const done=s.checked.includes(objective);
+    const contacts=operationsContacts(world);
+    // v1.14 recorded the copied plan as the same objective index and had no vent contacts.
+    if (!Object.hasOwn(s,"operations") && s.enemies.length===defs.length) {
+      s.operations={phase:done?"complete":"idle",elapsed:done?duration:0};
+      s.enemies.push(...contacts);
+    }
+    const op=s.operations;
+    if (!op || !["idle","powered","transferring","complete"].includes(op.phase) ||
+        !num(op.elapsed) || op.elapsed<0 || op.elapsed>duration || done!==(op.phase==="complete") ||
+        (done && op.elapsed!==duration) || (!done && op.elapsed>=duration) ||
+        (["idle","powered"].includes(op.phase) && op.elapsed!==0)) return null;
+    for (const [i,c] of contacts.entries()) {
+      const saved=s.enemies[defs.length];
+      if (!saved?.signalWave || (op.elapsed<world.operations.vents[i].at && saved.hp!==0)) return null;
+      defs.push([getZone(world,c.zone),c.kind]);
+    }
+  }
+  if (s.enemies.length!==defs.length) return null;
   if (!s.enemies.every((e,i)=>e && e.zone===defs[i][0].id && e.kind===defs[i][1] && inside(e,defs[i][0]) &&
       num(e.hp)&&num(e.heading))) return null;
+  for (const enemy of s.enemies) {
+    if (!validSwim(enemy) || !validRomulusHugger(enemy,s)) return null;
+    if (!Object.hasOwn(enemy,"motion")) continue;
+    const m=enemy.motion;
+    if (!m || enemy.kind!=="warrior" || !WARRIOR_DIRECTIONS.includes(m.facing) ||
+        !["prowl","windup","recover"].includes(m.phase) || !num(m.heading) ||
+        !num(m.stride) || m.stride<0 || m.stride>=WARRIOR.strideLength ||
+        !num(m.remaining) || m.remaining<0 || m.remaining>Math.max(WARRIOR.recoverTicks,WARRIOR.windupTicks)) return null;
+  }
+  if (world.id==="auriga" && (!num(s.breath) || s.breath<0 || s.breath>BREATH_SECONDS || s.checked.some((index,i)=>index!==i))) return null;
+  if (world.orderedObjectives && (s.checked.some((index,i)=>index!==i) ||
+      (s.result==="complete" && (s.checked.length!==world.objectives.length || s.zone!==world.extraction.zone)))) return null;
+  if (world.id==="renaissance" && !validRenaissanceSave(s)) return null;
+  if (world.survey && !validSurveySave(world,s)) return null;
+  if (s.trackerOn===undefined) s.trackerOn=false;
+  if (typeof s.trackerOn!=="boolean" || (s.trackerOn && (s.seat!==-1 || world.survey || world.unarmed))) return null;
   s.shots=[]; s.impacts=[]; s.player.moving=false;
   return s;
 }
@@ -92,6 +148,7 @@ export function boardOrLeave(world,s) {
   const near=vehicleNear(s);
   if (!near || !clearSight(zone,s.player,near.v)) return "Approchez-vous d’un véhicule.";
   s.seat=near.i;
+  stowTracker(s);
   s.player.moving=false;
   return VEHICLE_TYPES[near.v.kind].label;
 }
@@ -107,9 +164,20 @@ export function flight(world,s) {
 export function nearbyAction(world,s) {
   const zone=getZone(world,s.zone), pos=actor(s);
   const choices=[];
-  for (const [i,o] of world.objectives.entries()) if (o.zone===s.zone&&!s.checked.includes(i)) choices.push({type:"objective",i,...o});
-  if (s.checked.length===world.objectives.length && world.extraction.zone===s.zone) choices.push({type:"extract",...world.extraction});
-  for (const portal of zone.portals) choices.push({type:"portal",...portal});
+  for (const [i] of world.objectives.entries()) {
+    if ((world.survey || world.id==="auriga" || world.orderedObjectives) && i!==s.checked.length) continue;
+    if (s.checked.includes(i) || (world.operations?.objective===i && s.operations.phase==="transferring")) continue;
+    const o=objectivePoint(world,s,i);
+    if (o.zone===s.zone) choices.push({type:"objective",i,...o});
+  }
+  if (s.checked.length===world.objectives.length && world.extraction.zone===s.zone) {
+    const wait=world.id==="renaissance" ? liftWait(s) : 0;
+    choices.push(wait ? {...world.extraction,type:"locked",label:"Cabine en approche · "+Math.ceil(wait)+" s"} : {type:"extract",...world.extraction});
+  }
+  for (const portal of zone.portals) {
+    const locked=portal.requires!==undefined && !s.checked.includes(portal.requires);
+    choices.push(locked ? {...portal,type:"locked",label:"Passage verrouillé · "+world.objectives[portal.requires].label} : {type:"portal",...portal});
+  }
   return choices.map(a=>({...a,d:distance(pos,a)})).filter(a=>a.d<=2.8 && clearSight(zone,pos,a)).sort((a,b)=>a.d-b.d)[0];
 }
 
@@ -118,6 +186,7 @@ export function interact(world,s) {
   const action=nearbyAction(world,s);
   if (activeVehicle(s)) return "Descendez du véhicule pour interagir.";
   if (!action) return "Rejoignez un accès ou un objectif signalé sur la carte.";
+  if (action.type==="locked") return action.label;
   if (action.type==="portal") {
     const dest=getZone(world,action.to);
     if (!dest || blocked(dest,action.exitX,action.exitY)) return "Passage impraticable.";
@@ -125,13 +194,47 @@ export function interact(world,s) {
     Object.assign(s.player,{x:action.exitX,y:action.exitY,moving:false});
     if (!s.visited.includes(s.zone)) s.visited.push(s.zone);
     s.shots=[]; s.impacts=[];
+    signalField(s,"door",s.player.x,s.player.y);
     return dest.name;
   }
   if (action.type==="objective") {
+    if (action.i===world.operations?.objective) {
+      if (s.operations.phase==="idle") {
+        s.operations.phase="powered";
+        signalField(s,"power",action.x,action.y);
+        return "Courant rétabli. Rejoignez la console d’Opérations.";
+      }
+      s.operations.phase="transferring";
+      signalField(s,"alarm",action.x,action.y);
+      return "Transfert lancé. Restez à portée de la console.";
+    }
     s.checked.push(action.i);
+    if (world.id==="renaissance") {
+      if (action.i===0) {
+        signalField(s,"alarm",action.x,action.y);
+        return "Cryocarburant récupéré. Les cadres dégèlent. Rejoignez le sas !";
+      }
+      if (action.i===1) {
+        s.thermalSetAt=s.time;
+        signalField(s,"power",action.x,action.y);
+        return "Andy a réglé la température. Avancez sans bruit entre les facehuggers.";
+      }
+      if (action.i===2) {
+        s.liftCalledAt=s.time;
+        signalField(s,"power",action.x,action.y);
+        return "Rappel confirmé. Embarquez à l’allumage du voyant vert.";
+      }
+    }
+    if (world.survey && s.checked.length===world.objectives.length) {
+      s.survey.stormAt=s.time;
+      signalField(s,"alarm",action.x,action.y);
+      return "Relevé archivé. Front de silice en approche. Repliez-vous vers le sas.";
+    }
+    signalField(s,"radio",action.x,action.y);
     return action.label+" ✓";
   }
   s.result="complete";
+  signalField(s,"extract",s.player.x,s.player.y);
   return "Extraction réussie.";
 }
 
@@ -149,7 +252,77 @@ export function routePortal(world,from,to) {
 }
 
 export function nextGoal(world,s) {
-  return world.objectives.find((o,i)=>!s.checked.includes(i)) || world.extraction;
+  const i=world.objectives.findIndex((o,i)=>!s.checked.includes(i));
+  return i===-1 ? world.extraction : objectivePoint(world,s,i);
+}
+
+export function objectivePoint(world,s,i) {
+  const o=world.objectives[i];
+  if (world.operations?.objective!==i) return o;
+  if (s.operations.phase==="idle") return world.operations.breaker;
+  if (s.operations.phase==="transferring") return {...o,label:"Protéger la liaison d’Opérations"};
+  return o;
+}
+
+export function operationsLinked(world,s) {
+  if (!world.operations || s.operations?.phase!=="transferring") return false;
+  const op=world.operations, target=world.objectives[op.objective];
+  return s.zone===target.zone && !activeVehicle(s) && distance(s.player,target)<=op.range &&
+    clearSight(getZone(world,s.zone),s.player,target);
+}
+
+function advanceHadleyWarrior(zone,s,enemy,d,dt) {
+  const p=s.player;
+  const m=enemy.motion ??= initialWarriorMotion(enemy,p);
+  if (m.phase!=="prowl") {
+    m.remaining=Math.max(0,m.remaining-dt*TICK);
+    if (m.remaining>0) return;
+    if (m.phase==="recover") {
+      m.phase="prowl";
+      return;
+    }
+    const projection=(p.x-enemy.x)*Math.cos(m.heading)+(p.y-enemy.y)*Math.sin(m.heading);
+    if (d<=WARRIOR.reach*WARRIOR_METRES_PER_PIXEL && projection>=d*Math.cos(WARRIOR.halfAngle)-1e-8 &&
+        !s.hurt && clearSight(zone,enemy,p)) {
+      s.hp=Math.max(0,s.hp-9);s.hurt=.9;
+      if (!s.hp) s.result="lost";
+    }
+    m.phase="recover";m.remaining=WARRIOR.recoverTicks;
+    return;
+  }
+  if (d>=45 || !clearSight(zone,enemy,p)) return;
+  enemy.heading=Math.atan2(p.y-enemy.y,p.x-enemy.x);
+  m.heading=enemy.heading;
+  m.facing=warriorDirection(m.heading);
+  if (d<=WARRIOR.triggerDistance*WARRIOR_METRES_PER_PIXEL) {
+    m.phase="windup";m.remaining=WARRIOR.windupTicks;
+    signalField(s,"warrior",enemy.x,enemy.y);
+    return;
+  }
+  const x=enemy.x,y=enemy.y;
+  slide(zone,enemy,Math.cos(m.heading)*2.1*dt,Math.sin(m.heading)*2.1*dt,.32);
+  const travel=Math.hypot(enemy.x-x,enemy.y-y);
+  enemy.moving=travel>0.0001;
+  m.stride=(m.stride+travel/WARRIOR_METRES_PER_PIXEL)%WARRIOR.strideLength;
+}
+
+function advanceOperations(world,s,dt) {
+  if (!operationsLinked(world,s)) return;
+  const {vents,duration,objective}=world.operations;
+  const before=s.operations.elapsed;
+  s.operations.elapsed=Math.min(duration,before+dt);
+  for (const [i,vent] of vents.entries()) {
+    if (before<vent.at && s.operations.elapsed>=vent.at) {
+      s.enemies[s.enemies.length-vents.length+i].hp=45;
+      signalField(s,"vent",vent.x,vent.y);
+    }
+  }
+  if (s.operations.elapsed===duration) {
+    s.operations.phase="complete";
+    const terminal=world.objectives[objective];
+    signalField(s,"radio",terminal.x,terminal.y);
+    s.checked.push(objective);
+  }
 }
 
 function advanceShots(s,zone,dt) {
@@ -157,7 +330,9 @@ function advanceShots(s,zone,dt) {
   for (const shot of s.shots) {
     const end={x:shot.x+shot.vx*dt,y:shot.y+shot.vy*dt};
     shot.life-=dt;
-    if (!clearSight(zone,shot,end) || blocked(zone,end.x,end.y,0.02)) {shot.life=0;continue;}
+    if (!clearSight(zone,shot,end) || blocked(zone,end.x,end.y,0.02)) {
+      signalField(s,"metal",shot.x,shot.y,Math.atan2(shot.vy,shot.vx));shot.life=0;continue;
+    }
     const dx=end.x-shot.x,dy=end.y-shot.y,length=dx*dx+dy*dy;
     let hit=null,first=2;
     for (const e of enemies) {
@@ -166,6 +341,7 @@ function advanceShots(s,zone,dt) {
       if(t<first && Math.hypot(e.x-shot.x-dx*t,e.y-shot.y-dy*t)<0.9){hit=e;first=t;}
     }
     if(hit){
+      signalField(s,"acid",hit.x,hit.y,Math.atan2(shot.vy,shot.vx));
       hit.hp=Math.max(0,hit.hp-shot.damage);
       if(!hit.hp)s.kills++;
       s.impacts.push({x:hit.x,y:hit.y,life:.24});shot.life=0;
@@ -180,39 +356,78 @@ export function stepWorld(world,s,input,dt) {
   if (s.result!=="playing" || !Number.isFinite(dt) || dt<=0) return;
   dt=Math.min(dt,.05);
   const zone=getZone(world,s.zone), v=activeVehicle(s), p=s.player;
+  const awaitingCabin=world.id==="renaissance" && liftWait(s)>0;
   s.time+=dt;s.tick++;s.cooldown=Math.max(0,s.cooldown-dt);s.hurt=Math.max(0,s.hurt-dt);
+  if(awaitingCabin && !liftWait(s) && s.zone===world.extraction.zone)
+    signalField(s,"door",world.extraction.x,world.extraction.y);
   const nearby=s.enemies.filter(e=>e.zone===zone.id && e.hp>0 && distance(e,actor(s))<65);
   if (v) {
     const bullet=stepVehicle(v,{forward:input.forward||0,turn:input.turn||0,fire:!!input.fire},dt,zone,(x,y,r)=>blocked(zone,x,y,r));
     p.x=v.x;p.y=v.y;
-    if (bullet) {s.shots.push(bullet);s.shotAt=s.time;}
+    if (bullet) {s.shots.push(bullet);s.shotAt=s.time;signalField(s,"cannon",bullet.x,bullet.y,v.heading);}
   } else {
+    if (s.trackerOn && input.fire) stowTracker(s);
     const dx=input.x||0,dy=input.y||0,len=Math.max(1,Math.hypot(dx,dy));
-    const oldX=p.x,oldY=p.y, speed=input.sprint?7:4.5;
+    const quiet=world.id==="renaissance" && !!input.quiet;
+    const oldX=p.x,oldY=p.y, speed=quiet?1.9:zone.airWells?(input.sprint?3.8:3.05):input.sprint?7:4.5;
     slide(zone,p,dx/len*speed*dt,dy/len*speed*dt,RADIUS);
     const travel=Math.hypot(p.x-oldX,p.y-oldY);
     p.moving=travel>0.0001;
+    if(zone.airWells && p.moving) {
+      const air=hasAir(zone,p);
+      if(air!==hasAir(zone,{x:oldX,y:oldY}))signalField(s,air?"aurigaAir":"aurigaDive",p.x,p.y);
+    }
     if(p.moving){p.travelHeading=Math.atan2(p.y-oldY,p.x-oldX);p.stride=(p.stride+travel*22)%40;p.heading=p.travelHeading;}
+    if (!quiet && !zone.airWells && p.moving && p.stride < travel*22) signalField(s,zone.exterior?"gravel":"step",p.x,p.y);
     if (Number.isFinite(input.aim)) p.heading=input.aim;
     else if(input.fire) {
       let target=null,range=42;
       for(const e of nearby){const d=distance(p,e);if(d<range && clearSight(zone,p,e)){target=e;range=d;}}
       if(target)p.heading=Math.atan2(target.y-p.y,target.x-p.x);
     }
-    if(input.fire && !s.cooldown){
+    if(world.survey && input.fire && !s.cooldown){
+      s.cooldown=2.8;s.survey.scannedAt=s.time;
+      s.survey.origin={x:p.x,y:p.y,zone:s.zone,heading:p.heading};
+      signalField(s,"probe",p.x,p.y);
+    } else if(!world.unarmed && !world.survey && input.fire && !s.cooldown){
       const a=p.heading;s.cooldown=.15;s.shotAt=s.time;
+      signalField(s,"pulse",p.x,p.y,a);
       s.shots.push({x:p.x,y:p.y,vx:Math.cos(a)*65,vy:Math.sin(a)*65,life:.72,damage:15});
     }
+  }
+  if(world.id==="auriga") breathe(zone,s,dt);
+  if(world.survey && stormConditions(world,s)==="exposed" && !s.hurt){
+    s.hp=Math.max(0,s.hp-4);s.hurt=1.5;
+    if(!s.hp)s.result="lost";
   }
   advanceShots(s,zone,dt);
   for(const e of nearby){
     if(e.hp<=0)continue;
     const pos=actor(s), d=distance(e,pos);
     e.moving=false;
+    if (e.kind==="romulus_hugger") {
+      advanceRomulusHugger(zone,s,e,dt,(x,y,r)=>blocked(zone,x,y,r),(a,b)=>clearSight(zone,a,b),!!input.quiet);
+      continue;
+    }
+    if (e.kind==="swimmer" && zone.airWells) {
+      advanceSwimmer(zone,s,e,dt,(x,y,r)=>blocked(zone,x,y,r),(a,b)=>clearSight(zone,a,b));
+      continue;
+    }
+    if (world.id==="hadley" && e.kind==="warrior" && !v) {
+      advanceHadleyWarrior(zone,s,e,d,dt);
+      continue;
+    }
+    if (v && e.motion) {e.motion.phase="prowl";e.motion.remaining=0;}
     if(d<45 && !v?.airborne && clearSight(zone,e,pos)){
       e.heading=Math.atan2(pos.y-e.y,pos.x-e.x);
-      if(d>1){const k=(e.kind==="hugger"?3:2.1)*dt;slide(zone,e,Math.cos(e.heading)*k,Math.sin(e.heading)*k,.32);e.moving=true;}
+      if(d>1){
+        const k=(e.kind==="hugger"?3:2.1)*dt,oldX=e.x,oldY=e.y;
+        slide(zone,e,Math.cos(e.heading)*k,Math.sin(e.heading)*k,.32);
+        e.moving=Math.hypot(e.x-oldX,e.y-oldY)>.0001;
+      }
       if(d<(v?2.8:1.2) && !s.hurt){s.hp=Math.max(0,s.hp-(v?3:9));s.hurt=.9;if(!s.hp)s.result="lost";}
     }
   }
+  if (s.result==="playing") advanceOperations(world,s,dt);
+  if (s.result==="playing") advanceTracker(s,dt);
 }

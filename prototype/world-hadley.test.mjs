@@ -55,7 +55,8 @@ test("Hadley is bidirectional and all portal ends, spawns and objectives are on 
         back.exitX===p.x && back.exitY===p.y),zone.id+" → "+p.to);
       if(!visited.has(dest.id)){visited.add(dest.id);queue.push(dest.id);}
     }
-    const mission=[hadley.start,...hadley.vehicles,...hadley.objectives,hadley.extraction];
+    const mission=[hadley.start,...hadley.vehicles,...hadley.objectives,hadley.extraction,hadley.operations.breaker,
+      ...hadley.operations.vents.map(p=>({...p,zone:hadley.objectives[hadley.operations.objective].zone}))];
     reachable(zone,[...zone.portals,...zone.enemies,...mission.filter(p=>p.zone===zone.id)]);
   }
   assert.equal(visited.size,hadley.zones.length);
