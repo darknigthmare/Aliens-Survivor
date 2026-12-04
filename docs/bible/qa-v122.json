@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-04",
+  "node": {
+    "passed": 239,
+    "failed": 0
+  },
+  "artInventory": {
+    "verifiedPngCount": 570,
+    "newIndependentRuntimePngs": 10,
+    "sourceMasters": 10
+  },
+  "browser": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "steps": [
+        "crédits puis écran titre",
+        "réglages menu",
+        "opérations et briefing",
+        "plein écran conservé",
+        "déploiement Vasquez M56",
+        "pause réelle et réglages persistants",
+        "retour menu et volume conservé",
+        "expédition, pause et reprise"
+      ],
+      "errors": [],
+      "failedResponses": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "steps": [
+        "crédits puis écran titre",
+        "réglages menu",
+        "opérations et briefing",
+        "déploiement Vasquez M56",
+        "pause réelle et réglages persistants",
+        "retour menu et volume conservé",
+        "expédition, pause et reprise"
+      ],
+      "errors": [],
+      "failedResponses": []
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "steps": [
+        "crédits puis écran titre",
+        "réglages menu",
+        "opérations et briefing",
+        "déploiement Vasquez M56",
+        "pause réelle et réglages persistants",
+        "retour menu et volume conservé",
+        "expédition, pause et reprise"
+      ],
+      "errors": [],
+      "failedResponses": []
+    }
+  ],
+  "limitations": [
+    "Four distinct creature base images blocked by generator; twelve derived poses and three Warrior fall poses not attempted",
+    "Artistic 1:1 conformity not certified",
+    "Full browser coverage is Chromium desktop with responsive viewports, not physical-device certification"
+  ],
+  "commands": [
+    "node --test prototype/*.test.mjs",
+    "python scripts/validate_hatchery_art.py",
+    "python scripts/validate_bible.py",
+    "python scripts/validate_expansion.py",
+    "python scripts/build_web.py",
+    "python scripts/test_interface.py <offline Accueil HTML> --chromium /tmp/chromium"
+  ],
+  "offline": {
+    "entry": "Aliens-Survivor-Accueil.html",
+    "network": "blocked",
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        844,
+        390
+      ]
+    ],
+    "result": "passed",
+    "checks": [
+      "Title and menu",
+      "Fullscreen retained into expedition",
+      "Pause and resume",
+      "No external requests or JavaScript errors"
+    ]
+  }
+}

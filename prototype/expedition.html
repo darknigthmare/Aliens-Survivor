@@ -1,19 +1,87 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101b1c"><title>Expéditions · Aliens: Survivor</title>
-<style>
-:root{color-scheme:dark;font:15px/1.4 "Barlow",system-ui,sans-serif;color:#e4e9dc;background:#0c1618;--line:#3a4d4c;--dim:#a3b7af;--amber:#f0be79;--mint:#baedba}*{box-sizing:border-box}body{margin:0}main{max-width:1510px;margin:auto;padding:0 clamp(12px,2.7vw,42px) 20px}header{display:flex;align-items:center;justify-content:space-between;padding:1rem 0;border-bottom:1px solid var(--line);gap:1rem}a{color:#c0d5c7;text-underline-offset:3px}header strong{font-size:.94rem;letter-spacing:.14em}.mast{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin:1.35rem 0 .95rem}.mast h1{font:600 clamp(2.1rem,4vw,4.1rem)/1.04 "Barlow Condensed","Arial Narrow",system-ui,sans-serif;letter-spacing:-.055em;margin:.2rem 0}.mast small,.label{font:600 .72rem/1.4 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mint)}.mast label,.routing label{display:grid;gap:.3rem;color:var(--dim)}button,select{font:inherit;background:#1a2a2b;border:1px solid #526462;border-radius:4px;color:#e2e8dc;padding:.45rem .7rem;cursor:pointer;min-height:38px}button:hover,select:hover{border-color:#bad9ba}button:disabled{opacity:.5;cursor:auto}button:focus-visible,select:focus-visible,canvas:focus-visible{outline:2px solid var(--amber);outline-offset:2px}select{max-width:100%}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,280px);gap:18px;align-items:start}.field{min-width:0}.stage{border:1px solid var(--line);background:#132124}.hud,.below{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem 1rem;padding:.6rem .75rem;background:#142224;font:500 .83rem/1.4 "IBM Plex Mono",monospace}.hud{border-bottom:1px solid var(--line)}#mode{color:var(--mint)}.viewport{position:relative}#screen{display:block;width:100%;height:clamp(325px,60vh,680px);touch-action:none}#toast{position:absolute;left:50%;bottom:14px;max-width:90%;transform:translateX(-50%);padding:.4rem .75rem;background:#0c1719eb;border:1px solid #7e8b75;border-radius:3px;text-align:center;pointer-events:none}#toast:empty{display:none}.below{color:#d1ddcf;border-top:1px solid var(--line)}#prompt{color:var(--amber)}aside{min-width:0;border-top:2px solid #8baf98;background:#132022;padding:14px}h2{font-size:1rem;margin:0 0 .35rem}p{margin:.4rem 0;color:#bbcbc3}.route{margin:0 0 .9rem}.route strong{display:block;color:var(--amber);font-size:1.03rem;margin:.25rem 0}.routing{border-top:1px solid var(--line);padding-top:.65rem}.routing button{width:100%;margin:.45rem 0}.routing select{width:100%}#radar{display:block;width:100%;height:135px;margin:.3rem 0 .65rem}.actions{display:flex;gap:.4rem;flex-wrap:wrap;margin:.7rem 0}.actions button{font-size:.88rem}.foot{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}details{color:var(--dim);margin:.65rem 0}summary{cursor:pointer;color:#d9e4d8}.buttons{display:none}dialog{width:min(920px,95vw);max-height:92dvh;background:#142426;border:1px solid #7d978d;border-radius:6px;color:#e0e8de;padding:16px}dialog::backdrop{background:#04090bcf}.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}#chart{display:block;width:100%;height:clamp(220px,52vh,550px);cursor:crosshair;touch-action:none}.legend{font-size:.86rem;color:var(--dim)}.legend b{font-weight:600}.doors{color:#80d8ce}.goal{color:var(--amber)}.car{color:#a4b9ee}.you{color:#d7ffae}#chart-label{min-height:1.4em}#confirm{max-width:420px}.hint{font-size:.86rem;color:var(--dim)}
-@media(max-width:850px){.grid{grid-template-columns:1fr}.mast{margin:.8rem 0}.mast h1{font-size:2rem}.mast label{font-size:.85rem}.grid aside{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}#radar{height:100px}.routing{border:0;padding:0}.stage #screen{height:clamp(290px,52vh,500px)}}
-@media(pointer:coarse),(max-width:650px){.buttons{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:.5rem 0}.dpad{display:grid;grid-template-columns:repeat(3,38px);grid-template-rows:repeat(2,35px);gap:3px}.dpad button,.control button{touch-action:none;user-select:none;padding:2px;min-height:35px}.dpad button:first-child{grid-column:2}.dpad button:nth-child(2){grid-row:2}.dpad button:nth-child(3){grid-row:2}.dpad button:nth-child(4){grid-row:2}.control{display:grid;grid-template-columns:repeat(2,minmax(60px,1fr));gap:3px}.control button{font-size:.8rem}.control button[aria-pressed=true]{color:#101b1c;background:#baedba}.mast{align-items:start;flex-wrap:wrap}.mast h1{font-size:1.95rem}.mast label{min-width:125px}.hud,.below{font-size:.73rem}.grid{gap:.4rem}header{padding:.65rem 0}}
-#uplink{border-left:2px solid var(--amber);padding:.3rem .65rem .4rem;margin:.6rem 0 .75rem;background:#18282a}#uplink label{display:flex;justify-content:space-between;gap:.4rem;font:600 .75rem/1.5 monospace;color:#dce9d6}#uplink progress{display:block;width:100%;height:.46rem;accent-color:#a9d6be;margin:.45rem 0}#uplink-hint{font-size:.82rem}
-#radar.tracking{height:clamp(150px,21vh,220px)}#quiet[aria-pressed=true],#tracker[aria-pressed=true]{color:#11232a;background:#b7d6d9}#tracker-readout{color:#b9d8e9;font:.82rem/1.4 monospace}
-header nav{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
-header nav a{display:inline-flex;align-items:center;min-height:40px;white-space:nowrap}
-@media(max-width:470px){header{display:block;padding:.52rem 0 .12rem}header nav{gap:.6rem}header nav a{min-height:38px}}
-#andy-radio:not([hidden]){display:flex;align-items:center;gap:.65rem;padding:.45rem .5rem;margin:.5rem 0;border-left:2px solid #b6b9a2;background:#1b2e30}#andy-portrait{width:50px;height:59px;object-fit:contain;align-self:end}#andy-radio strong{color:#dce6d7;font-size:.92rem}#andy-line{font-size:.86rem}#breath{display:flex;align-items:center;gap:.6em}#breath[hidden]{display:none}#breath progress{width:5.5em;accent-color:#90dacb}#breath.low{color:#ffc09b}#breath.low progress{accent-color:#ee9b68}</style></head><body><main><header><strong>ALIENS / SURVIVOR</strong><nav aria-label="Menu du jeu"><a href="./accueil.html">Accueil</a> · <a href="./index.html">Contrats de survie ↗</a></nav></header>
-<div class="mast"><div><small>Expéditions</small><h1 id="world-name">Hadley’s Hope</h1></div><label>Théâtre d’opérations<select id="world-select" aria-label="Choisir une expédition"></select></label></div>
-<div class="grid"><section class="field"><div class="stage"><div class="hud"><span id="sector">Chargement</span><span id="mode"></span><span id="health"></span></div><div class="viewport"><canvas id="screen" tabindex="0" aria-label="Vue du terrain jouable"></canvas><div id="toast" role="status"></div></div><div class="below"><div id="breath" hidden><label id="breath-label" for="breath-value">Apnée</label> <progress id="breath-value" max="16" value="16"></progress></div><span id="prompt"></span><span id="telemetry"></span></div></div>
-<div class="buttons"><div class="dpad" aria-label="Déplacement"><button data-hold="up" aria-label="Avancer">▲</button><button data-hold="left" aria-label="Gauche">◀</button><button data-hold="down" aria-label="Reculer">▼</button><button data-hold="right" aria-label="Droite">▶</button></div><div class="control"><button data-hold="fire">Tirer</button><button id="run" aria-pressed="false">Courir</button><button data-act="interact">Interagir</button><button data-act="board">Véhicule</button><button data-act="fly">Décoller / poser</button></div></div>
-<div class="actions"><button id="quiet" aria-pressed="false" hidden>Pas feutrés · C</button><button id="tracker" data-act="tracker" aria-pressed="false">Détecteur M314 · T</button><button id="pause">Pause</button><button id="save">Sauvegarder</button><button id="restart">Recommencer</button><button id="map">Carte du secteur · M</button></div><details><summary>Commandes</summary><p id="field-commands">Flèches, ZQSD ou WASD pour avancer. À pied, Maj pour courir, pointeur pour viser, clic ou Espace pour tirer. E pour interagir, V pour monter ou descendre. Au volant, haut accélère, bas freine puis enclenche la marche arrière, gauche et droite orientent le véhicule. En dropship, F décolle ou atterrit à faible vitesse. T sort le détecteur orienté vers l’avant. Le tir le range et reprend le M41A. Échap met en pause.</p></details>
-</section><aside><div class="route"><span class="label">Navigation</span><strong id="objective"></strong><p id="bearing"></p><p id="progress" class="hint"></p><div id="uplink" hidden><label for="uplink-value">Liaison d’Opérations <span id="uplink-count"></span></label><progress id="uplink-value" max="100" value="0"></progress><p id="uplink-hint" aria-live="polite"></p></div><p id="swimmer-warning" hidden role="status"></p><div id="andy-radio" hidden><img id="andy-portrait" alt=""><div><strong>Andy</strong><p id="andy-line"></p></div></div><p id="thermal" hidden role="status"></p><p id="survey-weather" hidden></p><canvas id="radar" aria-label="Plan miniature du secteur"></canvas><p id="tracker-readout" hidden></p></div><div class="routing"><label>Destination<select id="waypoint"></select></label><p class="hint" id="description"></p><p id="outcome" role="status"></p></div></aside></div>
-<dialog id="atlas"><div class="dialog-head"><div><span class="label">Cartographie</span><h2>Plan du secteur</h2></div><select id="zone-select" aria-label="Secteur à examiner"></select><button id="close-map">Fermer</button></div><div class="actions"><button id="zoom-in" aria-label="Agrandir le plan">Zoom +</button><button id="zoom-out" aria-label="Réduire le plan">Zoom −</button><button id="center-map">Ma position</button><button id="fit-map">Vue entière</button></div><canvas id="chart" aria-label="Plan. Glissez pour déplacer, cliquez pour placer un repère."></canvas><p class="legend"><b class="you">● Position</b> · <b class="doors">◆ Passage</b> · <b class="goal">◆ Objectif</b> · <b class="car">◆ Véhicule</b></p><p id="chart-label">Glissez pour déplacer le plan. Cliquez pour placer un repère.</p></dialog>
-<dialog id="confirm"><h2>Recommencer cette expédition ?</h2><p>La nouvelle partie remplacera la sauvegarde de cette carte.</p><div class="actions"><button id="cancel">Annuler</button><button id="reset">Recommencer</button></div></dialog>
-</main><script type="module" src="./world-view.mjs"></script></body></html>
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10191a">
+  <title>Expéditions · Aliens: Survivor</title>
+  <link rel="stylesheet" href="./expedition-hud.css">
+</head>
+<body>
+<div class="signal-acquire" role="status"><span>Ouverture du canal de terrain…</span></div>
+<main inert class="field" aria-label="Expédition">
+  <canvas id="screen" tabindex="0" aria-label="Vue du terrain jouable"></canvas>
+  <div class="field-vignette" aria-hidden="true"></div>
+  <section class="mission-hud">
+    <div class="location"><i class="uplink-icon" aria-hidden="true"></i><h1 id="world-name">Expédition</h1></div>
+    <p id="sector"></p>
+    <div class="objective"><span class="label">Objectif</span><strong id="objective"></strong><span id="bearing"></span></div>
+  </section>
+  <nav class="field-menu" aria-label="Instruments de terrain">
+    <button id="map" aria-label="Carte du secteur (M)" title="Carte du secteur (M)"><i class="map-icon" aria-hidden="true"></i></button>
+    <button id="pause" aria-label="Menu de pause (Échap)" title="Menu de pause (Échap)"><i class="pause-icon" aria-hidden="true"></i></button>
+  </nav>
+  <aside class="transmissions" aria-label="Transmissions">
+    <div id="uplink" hidden><label for="uplink-value">Liaison d’Opérations <b id="uplink-count"></b></label><progress id="uplink-value" max="100" value="0"></progress><p id="uplink-hint" aria-live="polite"></p></div>
+    <p id="swimmer-warning" hidden role="status"></p>
+    <div id="andy-radio" hidden><img id="andy-portrait" alt=""><div><strong>Andy</strong><p id="andy-line"></p></div></div>
+    <p id="thermal" hidden role="status"></p><p id="survey-weather" hidden></p>
+  </aside>
+  <div class="field-status">
+    <div class="vitals"><div><span class="label">Signes vitaux</span><span id="mode"></span></div>
+      <div class="health-line"><strong id="health"></strong><progress id="health-gauge" aria-label="Santé" max="100" value="100"></progress></div>
+      <div id="breath" hidden><label id="breath-label" for="breath-value">Apnée</label> <progress id="breath-value" max="16" value="16"></progress></div>
+    </div>
+    <span id="telemetry"></span>
+  </div>
+  <div class="instruments">
+    <div class="scope"><canvas id="radar" aria-label="Plan miniature du secteur"></canvas><p id="tracker-readout" hidden></p></div>
+    <button id="tracker" data-act="tracker" aria-pressed="false">Détecteur M314 <kbd>T</kbd></button>
+    <button id="quiet" aria-pressed="false" hidden>Pas feutrés <kbd>C</kbd></button>
+  </div>
+  <div class="messages"><div id="toast" role="status"></div><span id="prompt"></span></div>
+  <div class="touch-controls">
+    <div class="dpad" aria-label="Déplacement"><button data-hold="up" aria-label="Avancer"><i aria-hidden="true"></i></button><button data-hold="left" aria-label="Gauche"><i aria-hidden="true"></i></button><button data-hold="down" aria-label="Reculer"><i aria-hidden="true"></i></button><button data-hold="right" aria-label="Droite"><i aria-hidden="true"></i></button></div>
+    <div class="touch-actions"><button data-hold="fire">Tirer</button><button id="run" aria-pressed="false">Courir</button><button data-act="interact">Interagir</button><button data-act="board">Véhicule</button><button data-act="fly">Décoller / poser</button></div>
+  </div>
+</main>
+<dialog id="field-pause" class="console" aria-labelledby="pause-title">
+  <div class="console-grid">
+    <div class="console-menu">
+      <p class="console-label"><i class="uplink-icon" aria-hidden="true"></i> Journal de terrain</p>
+      <h2 id="pause-title">En pause</h2>
+      <div class="pause-actions">
+        <button id="resume" class="primary" autofocus>Reprendre <span aria-hidden="true">▸</span></button>
+        <button id="pause-map">Carte du secteur</button>
+        <button id="save">Sauvegarder</button>
+        <button id="restart">Recommencer</button>
+        <a href="./accueil.html?menu=1">Retour au menu</a>
+      </div>
+      <p class="status" id="pause-feedback" role="status"></p>
+    </div>
+    <section class="dossier" aria-label="Dossier d’expédition">
+      <label class="label" for="world-select">Théâtre d’opérations</label>
+      <select id="world-select" aria-label="Choisir une expédition"></select>
+      <p id="description"></p><p class="readout" id="progress"></p>
+      <p id="outcome" role="status"></p>
+      <details><summary>Commandes de terrain</summary><p id="field-commands">Flèches, ZQSD ou WASD pour avancer. À pied, Maj pour courir, pointeur pour viser, clic ou Espace pour tirer. E pour interagir, V pour monter ou descendre. Au volant, haut accélère, bas freine puis enclenche la marche arrière, gauche et droite orientent le véhicule. En dropship, F décolle ou atterrit à faible vitesse. T sort le détecteur orienté vers l’avant. Le tir le range et reprend le M41A. Échap met en pause.</p><p>Manette standard · Stick gauche pour avancer, stick droit pour viser, RT / R2 pour tirer ou sonder. A / Croix interagit, X / Carré embarque, B / Rond pilote le décollage, Y / Triangle sort le détecteur. RB / R1 pour courir, LB / L1 pour les pas feutrés. Affichage / Create ouvre la carte, Menu / Options la pause. Dans le journal, haut ou bas sélectionne une commande, gauche ou droite règle une valeur, A / Croix valide.</p></details>
+      <details><summary>Réglages</summary>
+        <label class="setting" for="volume">Volume <output id="volume-value" for="volume"></output></label><input id="volume" type="range" min="0" max="100" step="5">
+        <label class="check"><input id="reduced" type="checkbox"> Réduire les effets</label>
+        <button id="fullscreen">Plein écran</button>
+      </details>
+      <a class="contract-link" href="./index.html">Contrats de survie ↗</a>
+    </section>
+  </div>
+</dialog>
+<dialog id="atlas" class="atlas" aria-labelledby="chart-title">
+  <div class="dialog-head"><div><span class="label">Cartographie</span><h2 id="chart-title">Plan du secteur</h2></div><button id="close-map">Fermer</button></div>
+  <div class="chart-options"><label>Secteur<select id="zone-select" aria-label="Secteur à examiner"></select></label><label>Destination<select id="waypoint"></select></label></div>
+  <canvas id="chart" aria-label="Plan. Glissez pour déplacer, cliquez pour placer un repère."></canvas>
+  <div class="map-toolbar"><button id="zoom-in" aria-label="Agrandir le plan">+</button><button id="zoom-out" aria-label="Réduire le plan">−</button><button id="center-map">Ma position</button><button id="fit-map">Vue entière</button></div>
+  <p class="legend"><b class="you">● Position</b> · <b class="doors">◆ Passage</b> · <b class="goal">◆ Objectif</b> · <b class="car">◆ Véhicule</b></p>
+  <p id="chart-label">Glissez pour déplacer le plan. Cliquez pour placer un repère.</p>
+</dialog>
+<dialog id="confirm" aria-labelledby="restart-heading"><span class="label">Journal de terrain</span><h2 id="restart-heading">Recommencer cette expédition ?</h2><p>La nouvelle partie remplacera la sauvegarde de cette carte.</p><div class="map-toolbar"><button id="cancel" autofocus>Annuler</button><button id="reset">Recommencer</button></div></dialog>
+<script type="module" src="./world-view.mjs"></script>
+</body></html>

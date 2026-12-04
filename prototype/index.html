@@ -1,62 +1,49 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aliens: Survivor</title><style>
-*{box-sizing:border-box}body{margin:0;background:#10171b;color:#d9e5df;font:15px system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:12px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h1{font-size:19px;margin:0;color:#bde3ce}.tag{font-size:11px;letter-spacing:.12em;color:#a7b4b5}.hud{display:flex;flex-wrap:wrap;gap:10px;padding:10px 0;font-variant-numeric:tabular-nums} .hud span{background:#1f2a2d;border:1px solid #334348;padding:6px 9px;border-radius:4px}canvas{display:block;width:min(100%,115.56vh);height:auto;margin-inline:auto;background:#080d10;border:1px solid #394d50;touch-action:none}button{background:#263b39;color:#dfece3;border:1px solid #57706b;border-radius:5px;padding:9px 12px;font:inherit;cursor:pointer}select{background:#263b39;color:#dfece3;border:1px solid #57706b;border-radius:5px;padding:9px;font:inherit}button:focus,select:focus{outline:2px solid #d5eb9e}#choices{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}#status{min-height:22px;color:#e4d59d}p{font-size:13px;color:#a5b4b4}#touch{display:grid;grid-template-columns:repeat(3,56px);gap:5px;width:max-content;touch-action:none}#touch button{min-height:44px;padding:5px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.controlbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}@media(pointer:fine){#touch{opacity:.65}}
-#sentry-monitor{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1rem;width:fit-content;max-width:100%;margin:0 0 .5rem;padding:.35rem .65rem;background:#171a10;color:#f6d47a;border:1px solid #8e804e;border-left:3px solid #d3b768;font:13px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
-#sentry-monitor[hidden]{display:none}.sentry-ident{display:grid;gap:2px}.sentry-ident strong{font-size:15px;letter-spacing:.04em}.sentry-ident small,.sentry-channel small{font-size:10px;letter-spacing:.035em}
-#sentry-channels{display:flex;flex-wrap:wrap;gap:.45rem .85rem}.sentry-channel{display:flex;align-items:center;gap:.4rem}.sentry-letter{border:1px solid currentColor;border-radius:50%;width:1.4em;text-align:center;line-height:1.32em}.sentry-number{border:1px solid #a99354;padding:.1em .25em;font-size:19px;line-height:1}.sentry-reading{display:grid;gap:.13rem}.sentry-signal{font-size:11px}.sentry-signal.firing{font-weight:700;color:#fff1b4}.sentry-off{font-size:12px}
-
-:root{color-scheme:dark}
-h1{font:700 clamp(1.5rem,3.8vw,2.45rem)/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:-.035em;color:#def0df}
-header{border-bottom:1px solid #3c5249;padding-bottom:10px}
-header .actions{align-items:center}
-#restart{background:#b8d7a3;border-color:#cde8b7;color:#172319;font-weight:650}
-button:hover,select:hover{border-color:#a8caad}
-#status{padding:6px 0 2px;font-weight:600}
-details{border-top:1px solid #3c5249;padding-top:9px;margin-top:10px}
-summary{cursor:pointer;color:#c1d9c5}
-details p{line-height:1.5;width:100%;max-width:46rem}
-@media(max-width:720px){
-  main{padding:9px}header{display:block}header .actions{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:5px}
-  header label{font-size:12px}.actions select{width:100%;min-width:0;min-height:36px;padding:3px 5px}details p{width:100%;max-width:none}label[for="mission"],#mission{grid-row:1}label[for="loadout"],#loadout{grid-row:2}header label{grid-column:1}#mission,#loadout{grid-column:2}
-  #save,#load{grid-row:3}#save{grid-column:1/3}#load{grid-column:3}#restart{grid-column:3;grid-row:1/3;align-self:stretch;max-width:6.2rem}
-  .hud{flex-wrap:nowrap;overflow-x:auto;gap:5px;padding:6px 0;white-space:nowrap;scrollbar-width:thin}.hud span{padding:4px 6px;font-size:12px}
-  #build{font-size:12px!important}.controlbar{align-items:flex-start;flex-wrap:nowrap}
-  #touch{grid-template-columns:repeat(3,44px);gap:3px;flex-shrink:0}.controlbar .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;margin:0}
-  .controlbar .actions button{padding:4px 5px;font-size:12px;min-height:41px}
-}
-#m577 canvas{width:min(100%,576px);margin:8px 0;background:#344443;border-color:#475c59;touch-action:auto}
-#m577 .options{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem 1rem;margin:9px 0}
-#m577 label{display:inline-flex;align-items:center;gap:.45rem}
-#m577 input{accent-color:#bad69e}#m577 output{min-width:3.5em;font-variant-numeric:tabular-nums}
-
-#nest-readout{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.25rem 1rem;margin:.7rem 0 .15rem;padding:.62rem .9rem;border:1px solid #4f5655;border-left:3px solid #d5ae70;background:linear-gradient(110deg,#252a29,#172024 68%);font-variant-numeric:tabular-nums}
-#nest-readout[hidden]{display:none}#nest-phase{color:#e8c895;font:600 .72rem/1.2 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}#nest-target{grid-column:1;color:#e1e9de;font:600 clamp(.91rem,2.3vw,1.14rem)/1.2 system-ui,sans-serif}#nest-timer{grid-column:2;grid-row:1/3;color:#f4d8a6;font:600 clamp(1rem,3vw,1.43rem)/1 ui-monospace,monospace}#nest-timer em{display:block;text-align:right;font:normal .62rem/1.55 ui-monospace,monospace;color:#bdc7bd;text-transform:uppercase}
-.queen-contract #status{color:#dcc49a}.queen-contract #door{display:none}
-header select{appearance:none;min-height:38px;line-height:1.3;padding:6px 23px 6px 8px;background-image:linear-gradient(45deg,transparent 50%,#c1d3c6 50%),linear-gradient(135deg,#c1d3c6 50%,transparent 50%);background-position:calc(100% - 12px) 50%,calc(100% - 8px) 50%;background-size:4px 4px;background-repeat:no-repeat}
-body.seegson-contract #nest-readout{border-color:#69615a;border-left-color:#d99a69;background:linear-gradient(100deg,#292623,#162127 72%)}
-body.seegson-contract #reload{display:inline-flex;align-items:center;justify-content:center;gap:.3em}
-body.seegson-contract #reload img{width:2em;height:2em;object-fit:contain}
-@media(max-width:480px){body.seegson-contract #reload{flex-direction:column;gap:0}body.seegson-contract #reload img{width:1.5em;height:1.5em}}
-body.seegson-contract #nest-phase{color:#e9b98d}
-body.seegson-contract #door,body.seegson-contract #build:empty{display:none}
-body.seegson-contract #choices:not(:empty){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr))}
-.station-choice{display:grid;grid-template-columns:48px minmax(0,1fr);gap:2px 9px;align-items:center;text-align:left;background:#19262a;border-color:#52635e;padding:7px}
-.station-choice img{width:48px;height:48px;object-fit:contain;grid-row:1/3}
-.station-choice strong{font-size:.94rem;color:#e7d5b6}.station-choice small{color:#d0d7d1;line-height:1.25}
-#choices:has(.requisition-choice){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:8px}
-.requisition-choice{display:grid;grid-template-columns:minmax(60px,30%) 1fr;align-items:center;gap:3px 10px;text-align:left;background:#202c2c;padding:6px 10px 6px 6px}
-.requisition-choice img{grid-row:1/3;width:100%;border-radius:2px}.requisition-choice strong{align-self:end;color:#dfe9d8}.requisition-choice small{align-self:start;color:#bfcabd;line-height:1.3}
-.playfield{position:relative;width:min(100%,115.56vh);margin-inline:auto}
-.playfield canvas{width:100%;margin:0}
-.rank-panel{position:absolute;bottom:5%;inset-inline:3%;padding:14px clamp(12px,2vw,25px);color:#eef3df;background:#111b1af5;border:1px solid #849d85;border-top:3px solid #bcd9a9;box-shadow:0 14px 40px #0009}
-.rank-panel[hidden]{display:none}
-.rank-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.rank-heading button{padding:4px 9px;font:600 .77rem/1.25 system-ui;background:#20302c;color:#d3e6d6}
-.rank-panel h2{margin:0;font:650 clamp(1rem,2vw,1.4rem)/1.2 "Barlow Condensed","Arial Narrow",sans-serif}
-.rank-panel #choices{margin:10px 0 0}
-.rank-panel button:focus-visible{outline:2px solid #dcf3ca;outline-offset:2px}
-@media(max-width:720px){.rank-panel{position:relative;inset:auto;padding:10px;box-shadow:none}.rank-panel #choices{display:grid;grid-template-columns:1fr;gap:5px}.rank-panel .requisition-choice,.rank-panel .station-choice{grid-template-columns:52px minmax(0,1fr);min-height:50px;padding:4px 8px}.rank-panel .requisition-choice img{max-height:47px;object-fit:contain}.rank-panel .station-choice img{height:40px}.rank-panel strong{font-size:.9rem}.rank-panel small{font-size:.77rem}}
-.expedition-link{display:inline-block;color:#c7ebbc;text-underline-offset:3px;padding:4px 0}</style></head><body><main><header><div><h1>Aliens: Survivor</h1><a class="expedition-link" href="./accueil.html">Accueil</a> · <a class="expedition-link" href="./expedition.html">Ouvrir les expéditions</a></div><div class="actions"><button id="save">Sauvegarder</button><button id="load">Reprendre</button><label for="mission">Contrat</label><select id="mission"><option value="mission_extract">Extraction</option><option value="mission_salvage">Archives (2 caisses)</option><option value="mission_queen_lv426">Chambre de la Reine</option><option value="mission_seegson_lockdown">Transit de maintenance</option><option value="mission_hangar_patrol">Patrouille du hangar</option><option value="mission_egg_drill">Exercice d’éclosion</option><option value="mission_sentry_drill">Défense du hangar</option><option value="mission_warrior_drill">Esquive du Guerrier</option><option value="mission_containment">Confinement du Chestburster</option></select><label for="loadout">Arme de départ</label><select id="loadout"><option value="weapon_m41a">M41A</option><option value="weapon_f44aa">F44AA · Rain Carradine</option><option value="weapon_m56">M56</option><option value="weapon_m240">M240</option><option value="weapon_pistol">Pistolet</option><option value="weapon_grenades">Grenades</option><option value="weapon_flare">Fusée éclairante</option><option value="weapon_sentry">Sentinelle automatique</option><option value="weapon_motion_tracker">Motion Tracker</option><option value="weapon_mines">Mines</option><option value="weapon_apc_support">Soutien APC simulé</option><option value="weapon_em_pulse">EMP</option><option value="weapon_acid_neutralizer">Neutralisant acide</option></select><label for="crew" hidden>Personnage</label><select id="crew" hidden disabled></select><button id="restart">Nouvelle partie</button></div></header><section id="nest-readout" aria-label="Ordres de mission" hidden><span id="nest-phase"></span><strong id="nest-target"></strong><div id="nest-timer" hidden><em>Départ</em><span></span></div></section><div class="hud" id="hud" aria-live="off"></div><section id="sentry-monitor" aria-label="Moniteur des sentinelles" hidden><div class="sentry-ident"><strong>UA 571-C</strong><small>SENTINELLE</small></div><div id="sentry-channels" aria-live="off"></div></section><div id="build" style="font-size:13px;padding-bottom:8px;color:#a7d4bc"></div><div class="playfield"><canvas id="game" width="960" height="540" aria-label="Carte de l’avant-poste"></canvas><section class="rank-panel" aria-labelledby="rank-title" hidden><div class="rank-heading"><h2 id="rank-title"></h2><button type="button" id="refresh-offers" aria-keyshortcuts="R" hidden>Renouveler les choix (R) · 1</button></div><div id="choices"></div></section></div><div id="status" role="status"></div><div id="save-status" role="status"></div><div id="pad-status" role="status"></div><div class="controlbar"><div id="touch" aria-label="Déplacement tactile"><span></span><button data-key="up" aria-label="Monter">↑</button><span></span><button data-key="left" aria-label="Aller à gauche">←</button><button data-key="down" aria-label="Descendre">↓</button><button data-key="right" aria-label="Aller à droite">→</button></div><div class="actions"><button id="reload">Recharger (R)</button><button id="interact">Interagir (E)</button><button id="deploy">Sentinelle (F)</button><button id="noisemaker" aria-keyshortcuts="V" hidden>Bruiteur (V) · <span id="noise-count">2</span></button><button id="medical" aria-keyshortcuts="H" hidden>Poser la mallette (H)</button><button id="door">Sas (G)</button><button id="pause">Pause (P)</button></div></div><details open>
-<summary>Objectif et commandes</summary>
-<p data-briefing="mission_seegson_lockdown" hidden>Transit de maintenance · Récupérez le relais et la cellule dans les casiers, puis assemblez une IEM à l’établi. Posez-la près du pupitre, rétablissez le transit et embarquez au quai est. Les Working Joes peuvent être étourdis à la matraque.</p>
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#091312">
+  <title>Aliens: Survivor · Contrats</title>
+  <link rel="stylesheet" href="./combat-console.css">
+</head>
+<body>
+<div class="signal-acquire" role="status"><span>Ouverture du canal de terrain…</span></div>
+<main inert class="field">
+  <canvas id="game" width="960" height="540" tabindex="-1" aria-label="Carte de l’avant-poste"></canvas>
+  <header class="field-header">
+    <div class="mission-ident"><span class="signal" aria-hidden="true"></span><div><small id="field-channel">Canal tactique</small><h1 id="contract-name">Extraction</h1></div></div>
+    <button id="pause" aria-label="Pause" aria-keyshortcuts="Escape P" title="Menu de pause (Échap)"><i aria-hidden="true"></i></button>
+  </header>
+  <section class="tracker-scope" aria-label="Détecteur de mouvements"><canvas id="motion-display" width="164" height="164"></canvas></section>
+  <section id="nest-readout" aria-label="Ordres de mission" hidden><span id="nest-phase"></span><strong id="nest-target"></strong><div id="nest-timer" hidden><em>Départ</em> <span></span></div></section>
+  <section id="sentry-monitor" aria-label="Moniteur des sentinelles" hidden><div class="sentry-ident"><strong>UA 571-C</strong></div><div id="sentry-channels"></div></section>
+  <div id="status" role="status"></div>
+  <section class="instrument-strip" aria-label="Instruments de terrain">
+    <div class="vitals"><div class="readout-name"><span id="field-operator">Marine colonial</span><span id="vital-number"></span></div><div class="health-track" aria-hidden="true"><i></i></div><div class="readout-meta"><span>Signes vitaux</span><time id="field-clock">00:00</time></div></div>
+    <div class="armament"><div><span id="field-weapon">M41A</span><small id="ammo-label">Chargeur</small></div><strong id="ammo-number"></strong></div>
+  </section>
+  <div class="experience" aria-label="Progression"><span id="field-level"></span><progress id="field-xp" aria-label="Expérience"></progress></div>
+  <div class="touch-deck">
+    <div id="touch" aria-label="Déplacement tactile"><button data-key="up" aria-label="Monter">↑</button><button data-key="left" aria-label="Aller à gauche">←</button><button data-key="down" aria-label="Descendre">↓</button><button data-key="right" aria-label="Aller à droite">→</button></div>
+    <div class="field-actions" id="field-actions"><button id="reload">Recharger</button><button id="interact">Interagir</button><button id="deploy">Sentinelle</button><button id="door">Sas</button><button id="noisemaker" aria-keyshortcuts="V" hidden>Bruiteur · <span id="noise-count">2</span></button><button id="medical" aria-keyshortcuts="H" hidden>Mallette</button></div>
+  </div>
+</main>
+<dialog id="field-console" aria-labelledby="console-title">
+  <article class="console-frame">
+    <div class="console-art" aria-hidden="true"><img id="console-shot" src="../assets/briefing/hadleys-hope-operations.webp" alt=""></div>
+    <div class="console-content">
+      <header class="console-heading"><div><small id="console-channel">Canal tactique</small><h2 id="console-title">Pause</h2></div><button id="console-back" aria-label="Retour">Retour</button></header>
+      <div class="console-scroll">
+        <section data-pane="pause" class="command-list">
+          <button id="resume" class="primary">Reprendre la mission <i>▷</i></button><button data-screen="log">Journal de terrain <i>›</i></button><button data-screen="controls">Commandes <i>›</i></button><button data-screen="settings">Réglages <i>›</i></button><button id="save">Enregistrer la partie</button><button id="load">Charger la sauvegarde</button><button id="fullscreen">Plein écran</button><button data-screen="deployment">Changer de contrat <i>›</i></button><a href="./accueil.html?menu=1">Menu principal <i>↗</i></a>
+        </section>
+        <section data-pane="deployment" hidden>
+          <div class="assignment"><label for="mission">Contrat</label><select id="mission"><option value="mission_extract">Extraction</option><option value="mission_salvage">Archives (2 caisses)</option><option value="mission_queen_lv426">Chambre de la Reine</option><option value="mission_seegson_lockdown">Transit de maintenance</option><option value="mission_hangar_patrol">Patrouille du hangar</option><option value="mission_egg_drill">Exercice d’éclosion</option><option value="mission_sentry_drill">Défense du hangar</option><option value="mission_warrior_drill">Esquive du Guerrier</option><option value="mission_containment">Confinement du Chestburster</option></select><p id="assignment-summary"></p><div class="equipment-pair"><div><label for="loadout">Arme principale</label><select id="loadout"><option value="weapon_m41a">M41A</option><option value="weapon_f44aa">F44AA · Rain Carradine</option><option value="weapon_m56">M56</option><option value="weapon_m240">M240</option><option value="weapon_pistol">Pistolet</option><option value="weapon_grenades">Grenades</option><option value="weapon_flare">Fusée éclairante</option><option value="weapon_sentry">Sentinelle automatique</option><option value="weapon_motion_tracker">Motion Tracker</option><option value="weapon_mines">Mines</option><option value="weapon_apc_support">Soutien APC simulé</option><option value="weapon_em_pulse">EMP</option><option value="weapon_acid_neutralizer">Neutralisant acide</option></select></div><div><label for="crew" hidden>Opérateur</label><select id="crew" hidden disabled></select></div></div></div>
+          <div class="buttons-line"><button id="restart" class="primary">Déployer <i>▷</i></button><button id="deployment-load">Charger la sauvegarde</button></div>
+          <div class="command-links"><a href="./accueil.html?menu=1">Menu principal</a><a href="./expedition.html">Expéditions</a></div>
+        </section>
+        <section data-pane="log" hidden><h3>Ordre de mission</h3><p data-briefing="mission_seegson_lockdown" hidden>Transit de maintenance · Récupérez le relais et la cellule dans les casiers, puis assemblez une IEM à l’établi. Posez-la près du pupitre, rétablissez le transit et embarquez au quai est. Les Working Joes peuvent être étourdis à la matraque.</p>
 <p data-briefing="mission_queen_lv426" hidden>Chambre de la Reine · Appelez le monte-charge près de la ponte. Après la rupture de la grille, réarmez la sécurité au sud-est puis rejoignez la plateforme au nord-ouest avant son départ. Interagir actionne les pupitres et permet d’embarquer.</p>
 <p data-briefing="mission_hangar_patrol" hidden>Patrouille du hangar · Rejoignez la balise ambre à l’est et activez-la. Deux Guerriers entrent dans le hangar. Une fois le secteur dégagé, évacuez par le cercle vert à l’ouest.</p>
 <p data-briefing="mission_sentry_drill" hidden>Défense du hangar · Posez la sentinelle pour lancer l’exercice. Deux Guerriers arrivent de l’est, puis deux Facehuggers de l’ouest. Gardez les contacts en vue de la tourelle pendant sa rotation. Après le second assaut, évacuez à l’ouest.</p>
@@ -65,18 +52,37 @@ body.seegson-contract #choices:not(:empty){display:grid;grid-template-columns:re
 <p data-briefing="mission_egg_drill" hidden>Exercice d’éclosion · Suivez le détecteur vers l’œuf à l’est. Quand le Facehugger se ramasse, écartez-vous de la flèche avant son bond. Rejoignez le cercle à l’ouest pour évacuer.</p>
 <p data-briefing="mission_extract">Extraction · Activez le relais dans Opérations et neutralisez l’élite. À partir de 06:00, rejoignez le cercle d’extraction et utilisez Interagir.</p>
 <p data-briefing="mission_salvage" hidden>Archives · Récupérez au moins deux des trois caisses bleues avec Interagir. Chaque caisse déclenche une alarme temporaire. Activez aussi le relais dans Opérations et neutralisez l’élite pour évacuer à partir de 06:00.</p>
-<p id="medical-controls" hidden>Posez la mallette de soins avec H, le bouton Mallette ou RB/R1. Restez une seconde à portée pour récupérer jusqu’à 4 PV. Reprenez-la avec la même commande. Les réquisitions permettent d’augmenter sa capacité ou de refaire le stock. Pendant une montée de niveau, R ou X/Carré renouvelle les choix une fois par partie.</p>
+          <h3>Télémétrie</h3><div id="hud"></div><h3>Équipement embarqué</h3><p id="build"></p></section>
+        <section data-pane="controls" hidden><label class="scheme-switch"><input id="on-screen-controls" type="checkbox"> Afficher les commandes à l’écran</label><p id="medical-controls" hidden>Posez la mallette de soins avec H, le bouton Mallette ou RB/R1. Restez une seconde à portée pour récupérer jusqu’à 4 PV. Reprenez-la avec la même commande. Les réquisitions permettent d’augmenter sa capacité ou de refaire le stock. Pendant une montée de niveau, R ou X/Carré renouvelle les choix une fois par partie.</p>
 <p id="noise-controls" hidden>V, le bouton Bruiteur ou la gâchette haute gauche (LB/L1) lance un leurre dans le sens de votre dernier déplacement. Écartez-vous pendant que les contacts inspectent le bruit. À Sévastopol, Interagir à l’établi refait le stock. Dans Extraction et Archives, une réquisition de niveau peut remplacer les deux bruiteurs épuisés.</p>
 <p data-controls="station" hidden>Déplacez-vous avec ZQSD, WASD, les flèches ou la croix tactile. E interagit avec les équipements, R frappe à la matraque et F pose l’IEM. À la montée de niveau, choisissez une spécialisation avec les touches 1 à 3 ou ses commandes à l’écran.</p>
 <p data-controls="station" hidden>À la manette, le stick gauche déplace la technicienne. Le bouton du bas interagit, celui de gauche frappe et celui du haut pose l’IEM. Menu/Start met en pause. Parcourez les spécialisations avec la croix et confirmez avec le bouton du bas.</p>
 <p data-controls="marine">Déplacement avec ZQSD, WASD, les flèches ou la croix tactile. Le tir est automatique. Approchez des points d’XP pour les ramasser. E permet d’interagir, R de recharger, F de poser la sentinelle et G de manœuvrer un sas.</p>
 <p data-controls="marine">Manette standard · Déplacez-vous avec le stick gauche ou la croix. Le bouton du bas interagit, celui de droite manœuvre le sas, celui de gauche recharge et celui du haut déploie la sentinelle. Menu/Start met en pause. Dans les menus, parcourez les commandes avec haut/bas, changez de valeur avec gauche/droite et confirmez avec le bouton du bas.</p>
-<p><a style="color:#c7e2b7" href="./galerie-marine.html">Inspecter les jambes et le buste du Marine</a></p>
-</details>
-<details id="m577"><summary>Inspecter l’APC M577</summary>
+          <details id="m577"><summary>Inspecter l’APC M577</summary>
 <canvas width="576" height="280" aria-label="Vue du dessus de l’APC M577 et de sa tourelle arrière"></canvas>
 <div class="options">
 <label>Calques <select aria-label="Calques du M577"><option value="both">APC assemblé</option><option value="hull">Caisse seule</option><option value="turret">Tourelle arrière seule</option></select></label>
 <label for="m577-bearing">Orientation de la tourelle</label><input type="range" id="m577-bearing" min="-180" max="180" step="1" value="0"><output for="m577-bearing">0°</output>
 </div><span role="status"></span>
-</details></main><script type="module" src="./view.mjs"></script></body></html>
+</details><p><a id="inspect-marine" href="./galerie-marine.html">Inspecter l’équipement du Marine</a></p>
+        </section>
+        <section data-pane="settings" class="field-settings" hidden>
+          <label for="volume">Volume des effets <output id="volume-value" for="volume"></output></label>
+          <input id="volume" type="range" min="0" max="100" step="5">
+          <label class="scheme-switch"><input id="reduced" type="checkbox"> Réduire les mouvements et les effets</label>
+        </section>
+        <section data-pane="report" hidden><dl id="report-stats"></dl><div class="buttons-line"><button data-screen="deployment" class="primary">Choisir un contrat <i>▷</i></button><a href="./accueil.html?menu=1">Menu principal</a></div></section>
+        <p id="save-status" role="status"></p>
+      </div>
+      <footer class="console-footer"><span id="console-operation"></span><span id="pad-status" role="status"></span></footer>
+    </div>
+  </article>
+</dialog>
+<dialog id="equipment-viewer" aria-label="Inspection de l’équipement du Marine">
+  <button id="close-equipment" aria-label="Fermer l’inspection">Fermer</button>
+</dialog>
+<dialog class="rank-panel" aria-labelledby="rank-title"><div class="rank-heading"><div><small>Transmission de terrain</small><h2 id="rank-title"></h2></div><button type="button" id="refresh-offers" aria-keyshortcuts="R" hidden>Renouveler les choix (R)</button></div><div id="choices"></div></dialog>
+<script type="module" src="./view.mjs"></script>
+</body>
+</html>
