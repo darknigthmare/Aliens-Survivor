@@ -1,9 +1,10 @@
+import {loadHiveModules,drawHiveModule,drawHiveFloorTile} from "./hive-modules.mjs";
 import {NEST,queenObjective,queenBody} from "./queen-site.mjs";
 import {refreshFieldSettings} from "./field-audio.mjs";
 import {drawRelay} from "./hangar-art.mjs";
 
 export function loadBroodSprites() {
-  const bank={};
+  const bank={modules:loadHiveModules()};
   function put(id,url) { const image=new Image(); image.src=url; bank[id]=image; }
   for (const pose of ["guard","step","coil","lunge"]) {
     put(pose,new URL(`../assets/enemies/queen_1986/${pose}.png`,import.meta.url));
@@ -26,6 +27,9 @@ const stamp=(ctx,image,x,y,w,h=w)=>{
 export function drawBroodTile(ctx,grid,cols,x,y,bank) {
   const i=y*cols+x, px=x*32,py=y*32;
   if (!grid[i]) {
+    if(x>=24 && x<43 && y>=10 && y<30 && drawHiveFloorTile(ctx,bank.modules,x,y)){
+      ctx.fillStyle="#07121691";ctx.fillRect(px,py,32,32);return;
+    }
     ctx.fillStyle="#0a1014"; ctx.fillRect(px,py,32,32);
     if (grid[i+cols]) {ctx.fillStyle="#27373b";ctx.fillRect(px,py+24,32,6);}
     return;
@@ -41,18 +45,23 @@ export function drawBroodTile(ctx,grid,cols,x,y,bank) {
     ctx.globalAlpha=alpha;
     ctx.drawImage(image,(x%span)*size,(y%span)*size,size,size,px,py,32,32);
   }
-  patch(floor,organic?4:6,organic ? .40 : .76);
+  const modularFloor=organic && drawHiveFloorTile(ctx,bank.modules,x,y);
+  if(modularFloor){
+    // The resin floor is sampled in world space. An exposed metal aisle remains
+    // available to read the route between the Queen and the emergency release.
+    if(y===14 || y===25 || x===25)patch(bank.grating,4,.65);
+  }else patch(floor,organic?4:6,organic ? .40 : .76);
   if (organic) {
     // Grating remains exposed on the two former service aisles. Resin thickens
     // toward the ovipositor and the back wall, keeping the route readable.
     const aisle=Math.min(Math.abs(y-14),Math.abs(y-25),Math.abs(x-25));
     const cover=Math.min(.72,.11+aisle*.12);
     const nest=Math.max(0,1-Math.hypot(x-30,y-16)/7);
-    patch(bank.resin,4,cover);
-    if (nest>0) patch(bank.nest,5,nest*.72);
+    patch(bank.resin,4,modularFloor?cover*.18:cover);
+    if (nest>0) patch(bank.nest,5,nest*(modularFloor?.3:.72));
   }
   ctx.restore();
-  ctx.fillStyle="#030b133f";ctx.fillRect(px,py,32,32);
+  ctx.fillStyle=modularFloor?"#030b1375":"#030b133f";ctx.fillRect(px,py,32,32);
 }
 
 function fixtureLabel(ctx,point,text,color) {
@@ -80,8 +89,27 @@ function drawValve(ctx,image,x,y,height,tick,releasing,reduced) {
 
 export function drawBroodSite(ctx,s,bank,hangar) {
   const q=s.queen;
-  stamp(ctx,bank.conduit,28*32,24*32,64,68);
-  stamp(ctx,bank.conduit,37*32,18*32,64,68);
+  const modules=bank.modules;
+  // Wall modules sit on the blocked perimeter. The entry and return passage
+  // keep their original four open rows and their exact collision grid.
+  for(let x=25;x<43;x+=3){
+    drawHiveModule(ctx,modules,"wall_straight",x*32,10*32,128);
+    drawHiveModule(ctx,modules,"wall_straight",x*32,30*32,128,Math.PI);
+  }
+  for(let y=11;y<30;y+=3){
+    drawHiveModule(ctx,modules,"wall_straight",43*32,y*32,128,Math.PI/2);
+    if(y!==14 && y!==23)drawHiveModule(ctx,modules,"wall_straight",24*32,y*32,128,-Math.PI/2);
+  }
+  for(const [x,y,angle] of [[24,10,0],[43,10,Math.PI/2],[43,30,Math.PI],[24,30,-Math.PI/2]])
+    drawHiveModule(ctx,modules,"wall_corner",x*32,y*32,56,angle);
+  for(const [x,y] of [[29,24],[37,18]])drawHiveModule(ctx,modules,"resin_column",x*32,(y+1)*32-8,64);
+  for(const x of [27,34,40])drawHiveModule(ctx,modules,"cocoon",x*32,9.8*32,29);
+  for(const [x,y,width] of [[26,12,100],[40,27,105],[33,22,82]])
+    drawHiveModule(ctx,modules,"resin_patch",x*32,y*32,width);
+  if(!ready(modules?.resin_column)){
+    stamp(ctx,bank.conduit,28*32,24*32,64,68);
+    stamp(ctx,bank.conduit,37*32,18*32,64,68);
+  }
   // Spill from the lift and the surviving work lights sets off the amber controls.
   for (const [point,radius,color] of [[NEST.lift,92,"rgba(139,196,169,.16)"],[NEST.call,91,"rgba(239,173,70,.14)"],[NEST.breaker,75,"rgba(207,170,111,.12)"]]) {
     const light=ctx.createRadialGradient(point.x,point.y,1,point.x,point.y,radius);

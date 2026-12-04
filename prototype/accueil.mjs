@@ -8,6 +8,8 @@ import {sampleGamepad} from "./gamepad.mjs";
 import {hadley} from "./world-hadley.mjs";
 import {prepareOfflineNavigation} from "./offline-navigation.mjs";
 
+import {bindFullscreen, launchFromMenu} from "./display-mode.mjs";
+
 prepareOfflineNavigation();
 const get = id => document.getElementById(id);
 const deploy = get("deploy");
@@ -217,7 +219,7 @@ function finish() {
   intro.close();
   if (deploying) {
     write(operations[selected].introKey, "1");
-    location.assign(deploy.href);
+    launchFromMenu(deploy.href);
   }
 }
 function advance() {
@@ -244,7 +246,10 @@ get("hold").onclick = () => {
 get("skip").onclick = finish;
 get("advance").onclick = advance;
 get("replay").onclick = () => startIntro(false);
-intro.addEventListener("close", () => { suspendClock(); setFieldAmbience(null); });
+intro.addEventListener("close", () => {
+  suspendClock();
+  setFieldAmbience(!deploying && activeScreen === screens.operations ? "duct" : null);
+});
 document.addEventListener("visibilitychange", () => {
   if (!intro.open) return;
   if (document.hidden) suspendClock();
@@ -293,14 +298,16 @@ deploy.addEventListener("click", event => {
 // Reuse the contracts' edge detection so a held button never skips a second plan.
 let previousPad, polling = false;
 function pollMenu() {
-  const pad = [...(navigator.getGamepads?.() || [])].find(Boolean);
+  let pad;
+  try { pad = [...(navigator.getGamepads?.() || [])].find(Boolean); }
+  catch { polling = false; return; }
   if (!pad) { previousPad = null; polling = false; return; }
   const sample = sampleGamepad(pad, previousPad);
   previousPad = sample;
-  if (document.hasFocus() && !document.hidden && sample.edges.size) {
+  if (document.hasFocus() && !document.hidden && !activeScreen.inert && sample.edges.size) {
     const modal = document.querySelector("dialog[open]");
-    const root = modal || document.querySelector(".command");
-    const items = [...root.querySelectorAll("button, a[href], input")].filter(el => !el.disabled && !el.hidden);
+    const root = modal || activeScreen;
+    const items = focusable(root);
     const current = document.activeElement;
     const {edges} = sample;
     const horizontal = Number(edges.has("right")) - Number(edges.has("left"));
@@ -310,10 +317,10 @@ function pollMenu() {
       volume.dispatchEvent(new Event("input"));
     } else if (vertical || horizontal) {
       const index = items.indexOf(current);
-      const dest = index < 0 ? (modal ? items[0] : deploy) : items[(index + (vertical || horizontal) + items.length) % items.length];
+      const dest = index < 0 ? items[0] : items[(index + (vertical || horizontal) + items.length) % items.length];
       dest?.focus();
-    } else if (edges.has("door") && modal) modal.close();
-    else if (edges.has("confirm")) (items.includes(current) ? current : modal ? items[0] : deploy)?.click();
+    } else if (edges.has("door")) { if (modal) modal.close(); else back(); }
+    else if (edges.has("confirm") || edges.has("pause")) (items.includes(current) ? current : items[0])?.click();
   }
   requestAnimationFrame(pollMenu);
 }
@@ -323,3 +330,152 @@ function startPad() {
 addEventListener("gamepadconnected", startPad);
 addEventListener("blur", () => { previousPad = null; });
 startPad();
+
+const screens = {
+  studio:get("studio-screen"), title:get("title-screen"),
+  menu:get("main-screen"), operations:get("operations-screen")
+};
+let activeScreen = screens.studio;
+let studioTimers = [];
+let creditReturn = "title";
+let selectedMenu = get("main-missions");
+let menuPlate = get("menu-cover");
+let menuScene = "colony";
+
+function focusable(root) {
+  return [...root.querySelectorAll("button,a[href],input")].filter(el => !el.disabled && el.getClientRects().length);
+}
+function showScreen(name, target) {
+  for (const timerId of studioTimers) clearTimeout(timerId);
+  studioTimers = [];
+  for (const [id, element] of Object.entries(screens)) element.hidden = id !== name;
+  activeScreen = screens[name];
+  setFieldAmbience(name === "menu" || name === "operations" ? "duct" : null);
+  (target || {title:get("title-enter"), menu:selectedMenu, operations:deploy, studio:get("studio-skip")}[name])
+    ?.focus({preventScroll:true});
+}
+
+const captions = {
+  colony:"LV-426 / Hadley’s Hope", gantry:"LV-426 / Processeur atmosphérique",
+  valley:"LV-223 / Vallée des tertres", operations:"Bloc E / Opérations", approach:"UD-4L / Soute de transport"
+};
+function highlightMenu(item) {
+  selectedMenu = item;
+  for (const el of document.querySelectorAll("[data-cover]")) {
+    if (el === item) el.setAttribute("aria-current","true");
+    else el.removeAttribute("aria-current");
+  }
+  const key = item.dataset.cover;
+  if (menuScene !== key) {
+    menuScene = key;
+    const next = menuPlate === get("menu-cover") ? get("menu-next") : get("menu-cover");
+    next.src = get("still-" + key).src;
+    next.classList.add("on-air");
+    menuPlate.classList.remove("on-air");
+    menuPlate = next;
+  }
+  get("main-caption").textContent = captions[key];
+}
+for (const item of document.querySelectorAll("[data-cover]")) {
+  item.addEventListener("focus", () => highlightMenu(item));
+  item.addEventListener("pointermove", event => {
+    if (event.pointerType === "mouse" && (event.movementX || event.movementY) && document.activeElement !== item) {
+      item.focus({preventScroll:true});
+    }
+  });
+}
+highlightMenu(selectedMenu);
+
+function drawStars() {
+  if (activeScreen !== screens.studio) return;
+  const canvas = get("stars");
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  const scale = Math.min(devicePixelRatio || 1, 2);
+  canvas.width = Math.round(w * scale);
+  canvas.height = Math.round(h * scale);
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  ctx.scale(scale, scale);
+  let seed = 426;
+  const random = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+  for (let i = 0; i < Math.min(520, w*h/2600); i++) {
+    const x = random()*w, y = random()*h, radius = .22 + random()*.72;
+    ctx.fillStyle = "rgba(218,233,238," + (.18 + random()*.62) + ")";
+    ctx.beginPath(); ctx.arc(x,y,radius,0,Math.PI*2); ctx.fill();
+  }
+}
+function startStudio(destination) {
+  creditReturn = destination;
+  showScreen("studio");
+  const credit = screens.studio.querySelector(".studio-credit");
+  function card(line, title, studio = false) {
+    credit.dataset.card = studio ? "studio" : "author";
+    get("studio-line").textContent = line;
+    get("studio-name").textContent = title;
+    if (studio) {
+      const suffix = document.createElement("small");
+      suffix.textContent = "kingdoms Games";
+      get("studio-name").append(" ", suffix);
+    }
+    if (!reduced.checked) credit.animate?.([{opacity:0},{opacity:1}], {duration:600,easing:"ease-out"});
+  }
+  drawStars();
+  card("Présente", "Darknigthmare", true);
+  studioTimers = [
+    setTimeout(() => card("A fan game by", "Darknigthmare"), 3000),
+    setTimeout(finishStudio, 5600)
+  ];
+}
+function finishStudio() {
+  try { sessionStorage.setItem("as-studio-seen","1"); } catch {}
+  showScreen(creditReturn);
+}
+get("studio-skip").onclick = finishStudio;
+addEventListener("resize",drawStars);
+get("title-enter").onclick = () => { showScreen("menu"); playInterfaceCue("confirm"); };
+get("main-missions").onclick = () => { showScreen("operations"); selectMission(selected); playInterfaceCue("radio"); };
+get("main-back").onclick = () => showScreen("title");
+get("mission-back").onclick = () => showScreen("menu", get("main-missions"));
+get("main-settings").onclick = () => { settings.showModal(); playInterfaceCue("confirm"); };
+get("main-map").onclick = () => { get("theatres").showModal(); playInterfaceCue("radio"); };
+get("main-credits").onclick = () => get("credits").showModal();
+get("credit-replay").onclick = () => { get("credits").close(); startStudio("menu"); };
+bindFullscreen(get("settings-fullscreen"));
+bindFullscreen(get("main-fullscreen"));
+
+function back() {
+  if (activeScreen === screens.operations) showScreen("menu",get("main-missions"));
+  else if (activeScreen === screens.menu) showScreen("title");
+  else if (activeScreen === screens.studio) finishStudio();
+}
+document.addEventListener("keydown", event => {
+  if (event.defaultPrevented || document.querySelector("dialog[open]") || activeScreen.inert) return;
+  const key = event.key;
+  if (key === "Escape") { event.preventDefault(); if (!event.repeat) back(); return; }
+  if ((activeScreen === screens.studio || activeScreen === screens.title) && ["Enter"," "].includes(key)) {
+    event.preventDefault();
+    if (!event.repeat) (activeScreen === screens.studio ? get("studio-skip") : get("title-enter")).click();
+  } else if (activeScreen === screens.menu && ["ArrowDown","ArrowUp","Home","End"].includes(key)) {
+    event.preventDefault();
+    const items = [...document.querySelectorAll("[data-cover]")];
+    let index = items.indexOf(document.activeElement);
+    if (key === "Home") index = 0;
+    else if (key === "End") index = items.length-1;
+    else index = (index + (key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+    items[index].focus();
+  }
+});
+// The offline navigation listener attaches saved preferences to these URLs
+// during capture. Follow the final href after mission briefings have had a say.
+document.addEventListener("click", event => {
+  const link = event.target.closest?.("a[href]");
+  if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !document.fullscreenElement) return;
+  event.preventDefault();
+  setFieldAmbience(null);
+  launchFromMenu(link.href);
+});
+let seen = false;
+try { seen = sessionStorage.getItem("as-studio-seen") === "1"; } catch {}
+if (new URLSearchParams(location.search).get("menu") === "1") showScreen("menu");
+else if (seen) showScreen("title");
+else startStudio("title");

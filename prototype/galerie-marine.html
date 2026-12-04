@@ -1,36 +1,79 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Équipage · Aliens: Survivor</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101918">
+<title>Armurerie · Aliens: Survivor</title>
 <style>
-:root{color-scheme:dark;font:16px/1.45 "Barlow",system-ui,sans-serif;background:#101819;color:#eef0df}
-[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0}main{max-width:940px;margin:auto;padding:clamp(16px,4vw,44px)}
-a{color:#cce6b7;text-underline-offset:3px}header{margin:1.3rem 0}h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.05;margin:.25rem 0}
-p{color:#b5c6b9;margin:.35rem 0}section{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(250px,.85fr);gap:clamp(14px,3vw,28px)}
-figure{margin:0;min-width:0}.stage,.actual{background:radial-gradient(ellipse at 52% 47%,#445451,#263331 70%,#1b2625);border:1px solid #425852;border-radius:8px}
-.stage{display:grid;place-items:center}.stage canvas{display:block;width:100%;max-width:480px;height:auto}
-figcaption{margin:.65rem 0;color:#c6d4c8;display:flex;align-items:center;gap:.65rem}.actual{box-sizing:content-box;flex:none}
-aside{display:grid;align-content:start;gap:.85rem}fieldset{margin:0;padding:.5rem .6rem .65rem;border:1px solid #465b54;border-radius:6px}
-label,legend{color:#c9d4c8}legend{padding:0 .2rem}label.select[hidden]{display:none}label.select{display:grid;gap:.25rem}input,select,button{font:inherit}
-button,select{background:#22332e;color:#e6eee1;border:1px solid #52675d;border-radius:5px;padding:.55rem .6rem;min-height:42px}
-button{cursor:pointer}button:hover,select:hover{border-color:#b4d09e}:focus-visible{outline:3px solid #eed28b;outline-offset:2px}
-input{accent-color:#bdd99e}.choices,.transport{display:flex;gap:.6rem;flex-wrap:wrap}.transport button{flex:1}output{color:#cdE0ad;font-size:.94rem}
-@media(max-width:650px){section{grid-template-columns:1fr}.stage canvas{width:auto;max-width:100%;height:min(33vh,270px)}aside{gap:.55rem}header{margin:.85rem 0}}
-</style></head><body><main>
-<a href="./accueil.html">← Retour au jeu</a>
-<header><h1>Équipage</h1><p>Compare les appuis et la visée, ensemble ou calque par calque.</p></header>
-<section><figure><div class="stage"><canvas id="large" width="448" height="448" aria-label="Aperçu agrandi du personnage"></canvas></div>
-<figcaption><canvas id="actual" class="actual" width="56" height="56" aria-label="Personnage à sa taille dans le jeu"></canvas> <span id="cell-size">Taille en jeu · 56 × 56 px</span></figcaption></figure>
-<aside>
-<fieldset><legend>Calques visibles</legend><div class="choices">
+:root{color-scheme:dark;--ink:#e6f1df;--muted:#a5b6ab;--edge:#78938155;--light:#c2deb0;--mono:ui-monospace,Consolas,monospace;font:16px/1.35 "Barlow","Arial",sans-serif;color:var(--ink);background:#0b1413}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;overflow:hidden}
+main{height:100vh;height:100dvh;position:relative;isolation:isolate;display:grid;grid-template-rows:auto minmax(0,1fr);padding:env(safe-area-inset-top) max(env(safe-area-inset-right),clamp(14px,4vw,66px)) env(safe-area-inset-bottom) max(env(safe-area-inset-left),clamp(14px,4vw,66px))}
+.backdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.55);z-index:-2}
+main::before{position:absolute;content:"";inset:0;background:linear-gradient(110deg,#061210de 5%,#0b1c1ae8 53%,#091210f2);z-index:-1}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:clamp(48px,8vh,78px);border-bottom:1px solid var(--edge)}
+h1,h2,p,figure{margin:0}.unit{display:flex;align-items:center;gap:10px;font:700 11px/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--light)}
+.emblem{display:inline-block;width:19px;height:20px;border-left:2px solid currentColor;transform:skewX(-11deg);background:repeating-linear-gradient(0deg,transparent 0 4px,currentColor 4px 6px);clip-path:polygon(0 0,100% 0,94% 38%,70% 38%,70% 68%,45% 68%,45% 100%,0 100%)}
+a,button,select{font:inherit;color:var(--ink)}
+header nav{display:flex;align-items:center;gap:14px}header a,header button{font:600 12px/1.2 var(--mono);background:transparent;border:0;padding:11px 2px;text-decoration:none;cursor:pointer}
+header a::before{content:"‹";margin-right:8px;color:var(--light);font-size:1.2em}
+:focus-visible{outline:2px solid #d6eebc;outline-offset:2px}
+.workbench{min-height:0;display:grid;grid-template-columns:minmax(0,1.22fr) minmax(260px,.78fr);gap:clamp(24px,5vw,96px);width:min(100%,1260px);margin-inline:auto;padding-block:clamp(14px,3vh,44px)}
+figure,aside{min-width:0;min-height:0}
+figure{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+h1{font-size:clamp(24px,4vw,52px);line-height:1.06;font-weight:600;letter-spacing:-.055em}
+#specimen{color:var(--light);font:650 clamp(10px,1vw,13px)/1.5 var(--mono);margin-top:5px}
+.stage{container-type:size;position:relative;display:grid;place-items:center;isolation:isolate;min-height:0;background:radial-gradient(ellipse at center,#314c417a 0%,transparent 65%)}
+.scope{--orientation:0deg;position:relative;width:min(84cqw,85cqh);aspect-ratio:1;display:grid;place-items:center;border:1px solid #83a69663;border-radius:50%;background:linear-gradient(90deg,transparent calc(50% - .5px),#90b19a3b 50%,transparent calc(50% + .5px)),linear-gradient(0deg,transparent calc(50% - .5px),#90b19a3b 50%,transparent calc(50% + .5px))}
+.scope::before{content:"";position:absolute;inset:9%;border:1px dashed #69897670;border-radius:50%}
+.needle{position:absolute;inset:0;transform:rotate(var(--orientation));pointer-events:none}
+.needle::after{content:"";position:absolute;right:-3px;top:calc(50% - 3px);width:6px;height:6px;transform:rotate(45deg);background:var(--light)}
+.north,.east,.south,.west{position:absolute;font:600 10px/1 var(--mono);color:#bfd2be}
+.north{top:-14px;left:calc(50% - 3px)}.east{right:-13px;top:calc(50% - 5px)}.south{bottom:-14px;left:calc(50% - 3px)}.west{left:-13px;top:calc(50% - 5px)}
+#large{display:block;position:relative;width:88%;height:88%;image-rendering:pixelated}
+figcaption{display:flex;align-items:center;gap:10px;min-height:52px;border-top:1px solid var(--edge);font:500 11px/1.35 var(--mono);color:var(--muted)}
+#actual{flex:none;image-rendering:pixelated}.field-scale{display:grid;gap:2px}.field-scale strong{font-weight:600;font-size:12px;color:var(--ink)}#phase{margin-left:auto;color:var(--light);white-space:nowrap}
+aside{align-self:center;max-height:100%;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#637d69 transparent;padding:4px 9px 8px 3px;display:grid;gap:clamp(9px,1.9vh,18px)}
+h2{font-size:clamp(18px,2.3vw,30px);font-weight:560;letter-spacing:-.035em}
+fieldset{margin:0;border:0;padding:0;min-width:0}legend,.select{font:600 12px/1.4 var(--mono);color:var(--muted)}legend{padding:0;margin:0 0 5px}
+label.select{display:grid;gap:4px}label.select>span{display:flex;justify-content:space-between}#degrees{color:var(--light)}
+select,button{border-radius:0}.choices,.transport{display:flex;gap:4px}
+.choices label{flex:1;text-align:center;position:relative;min-width:0;cursor:pointer;padding:8px 2px;font:600 13px/1.2 var(--mono);background:#162521;border:1px solid var(--edge)}
+.choices input{position:absolute;opacity:0;width:1px;height:1px;left:50%}.choices label:has(:focus-visible){outline:2px solid var(--light)}
+.choices label:has(:checked){color:#132015;background:var(--light);border-color:var(--light)}
+select,.transport button{min-width:0;background:#15231f;color:var(--ink);border:1px solid var(--edge);padding:7px 9px;font:500 14px/1.25 "Barlow",Arial,sans-serif;min-height:36px}
+.transport button{cursor:pointer;flex:1}.transport button:first-child{border-left:3px solid var(--light)}.transport button:hover,select:hover{border-color:#bdcfac}
+input{accent-color:var(--light)}input[type=range]{width:100%;margin:3px 0 0}
+.check{display:flex;align-items:center;gap:8px;font-size:13px;min-height:25px}.check input{margin:0;width:16px;height:16px}
+button:disabled{opacity:.5;cursor:default}
+@media(max-width:640px) and (orientation:portrait){
+ .workbench{grid-template-columns:1fr;grid-template-rows:minmax(140px,.75fr) minmax(0,1.25fr);gap:10px;padding-block:12px 8px}
+ figure{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr)}
+ .stage{grid-column:1/3;grid-row:2}
+ figcaption{position:absolute;top:0;right:0;width:76px;border:0;min-height:0;display:grid;justify-items:end;gap:0;text-align:right}
+ figcaption .field-scale{display:none}.field-scale strong{display:none}
+ #actual{height:auto}#phase{font-size:10px}
+ aside{width:100%;align-self:stretch;align-content:start;border-top:1px solid var(--edge);padding-top:8px;gap:8px}
+ aside h2{font-size:19px}h1{font-size:clamp(23px,7vw,32px)}.unit{font-size:9px;letter-spacing:.09em;gap:6px}header nav{gap:8px}header a,header button{font-size:10px}
+}
+@media(max-height:545px) and (orientation:landscape){
+ header{min-height:37px}.workbench{padding-block:9px;grid-template-columns:minmax(0,1.08fr) minmax(220px,.92fr);gap:20px}h1{font-size:25px}#specimen{margin-top:2px}aside{align-self:stretch;align-content:start;gap:7px} figcaption{min-height:32px}#actual{height:auto}
+}
+</style></head>
+<body><main>
+<img class="backdrop" src="../assets/briefing/hadleys-hope-operations.webp" alt="">
+<header><p class="unit"><i class="emblem" aria-hidden="true"></i>Poste d’armurerie</p><nav aria-label="Navigation"><button id="armory-fullscreen" hidden>Plein écran</button><a id="armory-return" href="./accueil.html?menu=1">Menu principal</a></nav></header>
+<div class="workbench"><figure aria-labelledby="armory-heading"><div><h1 id="armory-heading">Table d’inspection</h1><p id="specimen"></p></div>
+<div class="stage"><div class="scope"><span class="north" aria-hidden="true">N</span><span class="east" aria-hidden="true">E</span><span class="south" aria-hidden="true">S</span><span class="west" aria-hidden="true">O</span><i class="needle" aria-hidden="true"></i><canvas id="large" width="448" height="448" aria-label="Aperçu agrandi du personnage"></canvas></div></div>
+<figcaption><canvas id="actual" width="56" height="56" aria-label="Personnage à sa taille dans le jeu"></canvas><span class="field-scale"><strong>Échelle de terrain</strong><span id="cell-size">56 × 56 px</span></span><output id="phase"></output></figcaption></figure>
+<aside aria-labelledby="loadout-heading"><h2 id="loadout-heading">Configuration</h2>
+<fieldset><legend>Vue d’inspection</legend><div class="choices">
 <label><input type="radio" name="part" value="all" checked> Assemblé</label><label><input type="radio" name="part" value="legs"> Jambes</label><label><input type="radio" name="part" value="torso"> Buste</label></div></fieldset>
 <label class="select">Équipement<select id="gear"><option value="weapon_m41a">Fusil M41A</option><option value="weapon_f44aa">F44AA · Rain Carradine</option><option value="weapon_m56">Smartgun M56</option><option value="weapon_m240">Incinérateur M240</option><option value="weapon_motion_tracker">Détecteur M314</option><option value="weapon_pistol">Pistolet de service</option><option value="other">Mains libres</option></select></label>
-<label id="crew-label" class="select" hidden>Personnage<select id="crew"></select></label>
+<label id="crew-label" class="select" hidden>Opérateur<select id="crew"></select></label>
 <label class="select">Déplacement<select id="travel"><option value="idle">À l’arrêt</option><option value="0">Est</option><option value="90" selected>Sud</option><option value="180">Ouest</option><option value="-90">Nord</option></select></label>
-<label class="select">Orientation du buste <input id="angle" type="range" min="-180" max="180" step="5" value="0"><output id="degrees" for="angle"></output></label>
-<label><input type="checkbox" id="action"> Pose d’action de l’équipement</label>
-<label id="reload-pose-label" hidden><input type="checkbox" id="reload-pose"> Rechargement du F44AA</label>
-<div class="transport"><button id="play"></button><button id="next">Appui suivant</button></div><output id="phase"></output>
-</aside></section></main>
+<label class="select"><span>Orientation du buste <output id="degrees" for="angle"></output></span><input id="angle" type="range" min="-180" max="180" step="5" value="0"></label>
+<label class="check"><input type="checkbox" id="action"> Équipement en action</label>
+<label class="check" id="reload-pose-label" hidden><input type="checkbox" id="reload-pose"> Rechargement du F44AA</label>
+<div class="transport"><button id="play"></button><button id="next">Appui suivant</button></div>
+</aside></div></main>
 <script type="module" src="./galerie-marine.mjs"></script></body></html>

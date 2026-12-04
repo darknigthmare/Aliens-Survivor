@@ -2,7 +2,13 @@
 
 **[Jouer en ligne](https://aliens-survivor-nine.vercel.app/)**
 
-**Bible de jeu et prototype v1.20**
+**Édition Poste d’opérations · Habillage et décors v1.22 · Base de jeu v1.20**
+
+« **Darknigthmare kingdoms Games** — **Présente** » ouvre le jeu, suivi de « A fan game by Darknigthmare », puis de l’écran titre. **Commencer** mène au menu principal. **Opérations** donne accès aux briefings illustrés, **Contrats de survie** au choix du contrat et de l’équipement, et **Cartographie** aux expéditions. En mission, ouvrez la pause avec **Échap** ou le bouton à l’écran. Le plein écran du navigateur est disponible dans le menu principal et en mission.
+
+[Présentation, instruments et commandes](docs/bible/INTERFACE_POSTE_OPERATIONS.md)
+
+La ruche de Hadley et la chambre de la Reine utilisent six nouveaux modules indépendants : sol, paroi, angle, pilier, cocon vide et amas de résine. Deux tuiles industrielles et un cadre de porte avec vantail séparé complètent ce lot de **10 PNG intégrés**. Les images du Runner, de Big Chap, du xénomorphe d’Isolation et du Protomorph restent manquantes après blocage du générateur. [Production, sources et limites](docs/bible/SPRITES_PRODUCTION_V122.md)
 
 Dans **Le dépôt de Remus**, Rain prélève du cryocarburant et traverse la jonction Remus–Romulus parmi cinq facehuggers pour rejoindre le monte-charge. En **Extraction** ou **Archives**, équipez Rain du F44AA et posez la mallette avec **H**. Les réquisitions de niveau permettent d’en augmenter la capacité ou de refaire son stock. [Parcours, équipement et références de la v1.20](docs/bible/152_RENAISSANCE_V120.md)
 

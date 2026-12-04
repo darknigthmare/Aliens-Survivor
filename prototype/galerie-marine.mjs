@@ -1,8 +1,26 @@
 import {loadMarineSprites, marineLayers, marineTorsoCellSize, marineTorsoImage, marineLegImage, crewRecoil} from "./marine.mjs";
 import {prepareOfflineNavigation} from "./offline-navigation.mjs";
+import {bindFullscreen} from "./display-mode.mjs";
+import {sampleGamepad} from "./gamepad.mjs";
 import {fillCrewSelect} from "./smartgun-crew.mjs";
 prepareOfflineNavigation();
 const $=id=>document.getElementById(id);
+const embedded = window.name === "survivor-armory" && window.parent !== window;
+const back = $("armory-return");
+const scope = document.querySelector(".scope");
+function leaveInspection() {
+  if (embedded) window.parent.postMessage({survivorArmory:"close"}, "*");
+  else back.click();
+}
+if (embedded) {
+  back.textContent = "Retour à la pause";
+  back.addEventListener("click", event => { event.preventDefault(); leaveInspection(); });
+} else bindFullscreen($("armory-fullscreen"));
+addEventListener("keydown", event => {
+  if (event.key !== "Escape" || event.repeat) return;
+  event.preventDefault();
+  leaveInspection();
+});
 function syncGalleryCrew() {
   const crew=$("crew"), gear=$("gear").value, preferred=crew.value;
   const hasOperators=fillCrewSelect(crew,gear,preferred);
@@ -40,7 +58,9 @@ function draw(){
     actual.width=torsoSide;
     actual.height=torsoSide;
   }
-  $("cell-size").textContent=torsoSide===56?"Taille en jeu · 56 × 56 px":"Taille en jeu · jambes 56 px, buste 72 px";
+  $("cell-size").textContent=torsoSide===56?"56 × 56 px":"Jambes 56 px / buste 72 px";
+  $("specimen").textContent=$("crew").selectedOptions[0]?.textContent || "Marine colonial";
+  scope.style.setProperty("--orientation", $("angle").value + "deg");
   for(const canvas of [$("large"),actual]){
     const ctx=canvas.getContext("2d"), side=canvas.width;
     ctx.clearRect(0,0,side,side);
@@ -59,7 +79,40 @@ function draw(){
   $("play").textContent=playing?"Pause":"Animer"; $("play").setAttribute("aria-pressed",String(playing));
   $("next").disabled=!moving;
 }
+let previousPad;
+let padAvailable = typeof navigator.getGamepads === "function";
+function navigatePad() {
+  if (!padAvailable) return;
+  let pad;
+  try { pad = [...navigator.getGamepads()].find(Boolean); }
+  catch { padAvailable = false; return; }
+  const sample = sampleGamepad(pad,previousPad);
+  previousPad = sample;
+  if (!document.hasFocus() || !sample.edges.size) return;
+  const {edges} = sample;
+  if (edges.has("door") || edges.has("pause")) { leaveInspection(); return; }
+  const controls = [...document.querySelectorAll("a,button,input,select")].filter(el => !el.disabled && el.getClientRects().length);
+  const current = document.activeElement;
+  const index = controls.indexOf(current);
+  const vertical = Number(edges.has("down")) - Number(edges.has("up"));
+  const horizontal = Number(edges.has("right")) - Number(edges.has("left"));
+  if (vertical) {
+    const next = index < 0 ? 0 : (index + vertical + controls.length) % controls.length;
+    controls[next]?.focus();
+  } else if (horizontal && current instanceof HTMLSelectElement) {
+    current.selectedIndex = Math.max(0,Math.min(current.options.length-1,current.selectedIndex+horizontal));
+    current.dispatchEvent(new Event("input",{bubbles:true}));
+  } else if (horizontal && current?.type==="range") {
+    if(horizontal>0)current.stepUp();else current.stepDown();
+    current.dispatchEvent(new Event("input",{bubbles:true}));
+  } else if (edges.has("confirm")) {
+    if(index<0)controls[0]?.focus();
+    else if(current.tagName!=="SELECT")current.click();
+  }
+}
+addEventListener("blur",()=>{previousPad=null;});
 function animate(now){
+  navigatePad();
   if(playing && $("travel").value!=="idle"){
     elapsed+=Math.min(now-previous,150);
     if(elapsed>=135){elapsed%=135;phase=(phase+1)%8;draw()}
