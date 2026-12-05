@@ -1,0 +1,52 @@
+{
+  "version": "v1.22",
+  "node": "v22.23.5",
+  "ticks": 600,
+  "budgetMsP95": 4.167,
+  "enemyCap": 180,
+  "survivalEnemyCap": 260,
+  "scope": "Simulation seule, une machine, sans rendu Canvas ni navigateur. Ne vaut pas mesure sur matériel cible.",
+  "rows": [
+    {
+      "requested": 100,
+      "measured": 100,
+      "meanMs": 0.213,
+      "p95Ms": 0.428,
+      "maxMs": 1.349,
+      "withinBudget": true
+    },
+    {
+      "requested": 180,
+      "measured": 180,
+      "meanMs": 0.262,
+      "p95Ms": 0.494,
+      "maxMs": 1.759,
+      "withinBudget": true
+    },
+    {
+      "requested": 260,
+      "measured": 260,
+      "meanMs": 0.316,
+      "p95Ms": 0.533,
+      "maxMs": 2.281,
+      "withinBudget": true
+    },
+    {
+      "requested": 500,
+      "measured": 500,
+      "meanMs": 0.528,
+      "p95Ms": 0.732,
+      "maxMs": 1.262,
+      "withinBudget": true
+    },
+    {
+      "requested": 1500,
+      "measured": 1500,
+      "meanMs": 1.507,
+      "p95Ms": 1.835,
+      "maxMs": 2.411,
+      "withinBudget": true
+    }
+  ],
+  "largestWithinBudget": 1500
+}

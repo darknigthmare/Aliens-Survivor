@@ -110,3 +110,5 @@ Le plafond sera relevé quand un benchmark navigateur (images/s avec 500 contact
 | `prototype/heroes-survival.test.mjs` | 17 tests |
 | `data/prototype-v121.json`, `scripts/validate_prototype_v121.py` | Registre vérifié contre le code (CI) |
 | `scripts/bench_density.mjs`, `scripts/sim_survival_seeds.mjs` | Mesures reproductibles |
+
+> **Suite :** les écarts de §4 (XP, densité) et §5 (rendu non mesuré) sont traités en v1.22 : [155](155_SECTEUR_HORDE_V122.md).

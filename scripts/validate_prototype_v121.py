@@ -80,7 +80,36 @@ for mission in [m for ms in data["menus"].values() for m in ms]:
     if f'data-briefing="{mission}"' not in index:
         errors.append(f"BRIEFING MISSING: {mission}")
 
+# v1.22 registry: sector modules, director and loot must match the prototype source.
+v122 = json.loads((ROOT / "data/prototype-v122.json").read_text(encoding="utf8"))
+walk(v122, "$v122")
+sector_src = (ROOT / "prototype/survival-sector.mjs").read_text(encoding="utf8")
+code_modules = re.findall(r"^  (\w+): Object\.freeze\(\{label", sector_src, re.M)
+if [m["id"] for m in v122["sector"]["modules"]] != code_modules:
+    errors.append("SECTOR MODULES MISMATCH")
+for m in v122["sector"]["modules"]:
+    has_loop = re.search(rf"^  {m['id']}: .*loop: true", sector_src, re.M) is not None
+    if has_loop != m["loop"]:
+        errors.append(f"SECTOR LOOP MISMATCH: {m['id']}")
+if len(re.findall(r"\[\d+, \d+\]", sector_src[sector_src.index("BARRICADE_SITES"):sector_src.index("SECTOR_ANCHORS")])) != v122["sector"]["barricadeSites"]:
+    errors.append("BARRICADE SITES MISMATCH")
+d = v122["director"]
+checks = [
+    (f"SURVIVAL_ENEMY_CAP = {d['survivalEnemyCap']};", "ENEMY CAP"),
+    (f"from: {d['ambush']['fromSeconds']}, chance: {d['ambush']['chance']:g}".replace("0.", "."), "AMBUSH"),
+    (f"warning: {d['ambush']['warningTicks']}", "AMBUSH WARNING"),
+    (f"ratio: {d['enrageRatio']:g}".replace("0.", "."), "ENRAGE"),
+    (f"NEST_FROM = {d['nestFromSeconds']};", "NEST"),
+    (f"chance: {v122['loot']['crateChance']:g}".replace("0.", "."), "CRATE"),
+]
+for needle, name in checks:
+    if needle not in survival:
+        errors.append(f"DIRECTOR MISMATCH: {name}")
+if d.get("balance_status") != "not_measured_with_players":
+    errors.append("UNVERIFIED BALANCE CLAIM v1.22")
+
 if errors:
     print("\n".join(errors), file=sys.stderr); sys.exit(1)
 print(f"PASS prototype v1.21: {len(seen)} capacités, Survie {sv['durationSeconds']} s, {len(times)} élites, menus {list(data['menus'])}.")
+print(f"PASS prototype v1.22: {len(code_modules)} modules de secteur, plafond Survie {d['survivalEnemyCap']}.")
 print("Statuts = tests Node du prototype. Équilibrage, ressenti et fidélité visuelle : NON MESURÉS.")

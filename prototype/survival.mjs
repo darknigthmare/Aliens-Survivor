@@ -63,12 +63,37 @@ export function survivalSpawnInterval(seconds) {
 
 // Extra XP per kill every ten minutes, so the longer curve keeps a steady pace.
 export const survivalXpBonus = seconds => Math.floor(seconds / 600);
+// v1.22: packs multiply kills, so an adult drops 2 samples in Survie instead of 3 (measured, bible 155).
+// The +1 per ten minutes of bible 11 §2 is not applied in Survie: the denser horde already keeps the pace.
+export const survivalDropXp = xp => xp > 0 ? Math.max(1, Math.round(xp * 2 / 3)) : 0;
 
 // Aliens (1986) composition. Composition time is compressed so the mix grows over 30 minutes.
 export function f86Type(seconds, roll, eggs, alarm = false, longRun = false) {
   const c = longRun ? seconds / 6 : seconds;
   if (alarm && roll < .35) return "hugger";
   if (c > 60 && roll < .18) return "hugger";
-  if (c > 20 && eggs < 6 && roll < .26) return "egg";
+  if (c > 20 && eggs < eggCap(seconds, longRun) && roll < .26) return "egg";
   return "warrior";
 }
+
+// v1.22 director: packs, conduit ambushes, elite groups (bible 11 §3, 09 « Composition des vagues »).
+// Pack size grows by one every five minutes; the peak adds one; a lull sends single contacts.
+export function survivalPackSize(seconds) {
+  const phase = breathPhase(seconds);
+  if (phase === "accalmie") return 1;
+  return Math.min(7, 1 + Math.floor(seconds / 300) + (phase === "pic" ? 1 : 0));
+}
+// Intermediate elites: one before 10:00, two until 20:00, then three (bible 11 §3).
+export const survivalEliteCount = seconds => seconds < 600 ? 1 : seconds < 1200 ? 2 : 3;
+// Conduit ambushes start at 8:00; a rattle warns 1.5 s before the drop.
+export const AMBUSH = Object.freeze({from: 480, chance: .07, warning: 90, minDistance: 150, maxDistance: 720, pending: 3});
+// Eggs grow into clusters in the nest modules after 15:00.
+export const NEST_FROM = 900;
+export const eggCap = (seconds, longRun) => longRun && seconds >= NEST_FROM ? 15 : 6;
+// Elites become frenzied under 40 % health: faster and harder-hitting, with a warning.
+export const ENRAGE = Object.freeze({ratio: .4, speed: 1.35, damage: 4});
+// Common crates (bible 11 §5): 0.5 % of kills, soin or aimant d’XP.
+// Render benchmark v1.22: 300 Warriors hold 60 fps (p95) in headless Chromium; 260 keeps a margin
+// for bullets, acid and effects (bible 155 §5).
+export const SURVIVAL_ENEMY_CAP = 260;
+export const CRATE = Object.freeze({chance: .0016, cap: 4, heal: 25, magnetTicks: 120, reach: 26});

@@ -1,4 +1,6 @@
 # 18 — Génération hybride : blocs fixes et modules procéduraux
+
+**[proto v1.22]** Premier secteur HYBRID en Survie : avant-poste fixe, 6 modules originaux, 12 sites de barricades, 64 tentatives puis repli, validation BFS sur 1 000 seeds en CI, modules sauvegardés ([155 §2](155_SECTEUR_HORDE_V122.md)). Sockets typés, hauteur et sous-flux RNG séparés : non implémentés.
 ## Contrat
 Un stage est un graphe spatial de bâtiments, salles, corridors, sas, extérieurs et niveaux de hauteur. Les blocs emblématiques verrouillés sont des scènes authored : géométrie, orientation, accessoires structurants et sorties ne sont pas randomisés. Leur statut de fidélité reste non vérifié tant que les plans autorisés ne sont pas audités. Un bloc fixe original peut aussi être verrouillé pour une scène narrative.
 Trois modes : CINEMA (plan authored, variations de menaces seulement), HYBRID (ancres fixes + modules compatibles), EXPEDITION (graphe procédural complet original). Les modules d'une autre œuvre sont exclus sauf Archives explicitement non canonique.

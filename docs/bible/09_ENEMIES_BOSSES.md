@@ -1,6 +1,6 @@
 # 09 — Bestiaire, adversaires et boss : conception avancée
 
-**Statut : planifié, non implémenté.** Sources film / licences étendues et variantes originales doivent rester séparées.
+**Statut : planifié, non implémenté**, sauf le directeur de Survie v1.22 (meutes, embuscades par conduits télégraphiées, élites groupées et frénésie, grappes d'œufs) décrit dans [155 §3](155_SECTEUR_HORDE_V122.md). Sources film / licences étendues et variantes originales doivent rester séparées.
 
 ## Taxonomie et cycles
 

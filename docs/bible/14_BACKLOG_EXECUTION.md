@@ -95,3 +95,23 @@ Tickets issus de l'audit [153](153_AUDIT_COHERENCE_CONCEPT_V121.md). Statut de d
 | BL-COH-10 | Partiel : 7 capacités testées ; partie complète par héros à faire |
 | BL-COH-11 | Fait : `prototype_status`, `backup_weapon`, `validate_prototype_v121.py` ; Rain/F44AA restent dans leur registre dédié (audits v75 gelés à 12 armes) |
 | BL-COH-18 | Fait : M314 + M41A de secours ; test « plus de 0 élimination en 60 s » |
+
+**Suivi v1.22** ([155](155_SECTEUR_HORDE_V122.md)) :
+
+| Ticket | État |
+| --- | --- |
+| BL-COH-01 | Partiel : 10 seeds conformes (structure, densité, XP) ; playtests à faire (BL-COH-24) |
+| BL-COH-04 / 22 | Fait sur Chromium sans écran (simulation + rendu) ; machine de référence à faire (BL-COH-27) |
+| BL-COH-08 | Fait pour la Survie : secteur HYBRID, 1 000 seeds valides en CI |
+| BL-COH-19 | Fait en Survie : choix entre évolutions admissibles, sauvegardé |
+| BL-COH-20 | Partiel : aimant d'XP et soins en caisse commune ; « Écarter »/« Passer » → BL-COH-25 |
+| BL-COH-21 | Fait : meutes, embuscades, plafond 260 ; pic 259 entre 20 et 25 min sur 10/10 seeds |
+| BL-COH-23 | Fait : première évolution entre 5:03 et 7:33 sur 10/10 seeds |
+
+| ID | Origine | Travail | Critère d'acceptation |
+| --- | --- | --- | --- |
+| BL-COH-24 | 155 §8 | 3 playtests filmés de la Survie v1.22 | Lisibilité des meutes en pic, embuscades jugées justes, rythme d'évolution |
+| BL-COH-25 | 155 §8 | « Écarter » / « Passer » en montée de niveau | Tests + sauvegarde |
+| BL-COH-26 | 155 §8 | Sprites des barricades, du conduit annoncé et des caisses communes | Revue visuelle 12_PIPELINE |
+| BL-COH-27 | 155 §8 | Banc de rendu sur machine de référence, avec tirs et acide | Rapport ; plafond ajusté |
+| BL-COH-28 | 155 §8 | Modules pour la Chambre de la Reine (R5) | Même contrat de validation |

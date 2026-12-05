@@ -18,7 +18,8 @@ import {TICK,TILE,COLS,ROWS,ROOMS,DURATION,create,step,choose,refreshRequisition
 import {SAVE_KEY,serializeRun,restoreRun,savedContractState} from "./save.mjs";
 import {sampleGamepad} from "./gamepad.mjs";
 import {HERO_DEFS,heroCooldownLeft,heroActive} from "./heroes.mjs";
-import {SURVIVAL,SURVIVAL_MISSION,RUN_MISSIONS,weaponAllowedIn,singleContinuity} from "./survival.mjs";
+import {SURVIVAL,SURVIVAL_MISSION,RUN_MISSIONS,weaponAllowedIn,singleContinuity,AMBUSH,breathPhase} from "./survival.mjs";
+import {SECTOR_MODULES} from "./survival-sector.mjs";
 import {drawEgg, loadEggSprites, drawFacehugger, loadFacehuggerSprites} from "./ovomorph.mjs";
 import { drawRadar, loadTrackerViewer } from "./radar.mjs";
 import { drawSentry, loadSentrySprites } from "./sentry.mjs";
@@ -70,6 +71,11 @@ const entryParams=new URLSearchParams(location.search);
 const requestedContract=entryParams.get("contrat");
 let broodSprites, stationSprites;
 let s=Object.hasOwn(MISSION_DEFS,requestedContract) ? create(12345,"weapon_m41a",requestedContract) : create(),keys=new Set(),last=performance.now(),acc=0,previous="",reload=false,interact=false,deploy=false,door=false,noisemaker=false,medical=false,ability=false;
+// ?densite=N : banc d’essai de rendu (BL-COH-22). N Guerriers immortels autour du Marine ; les
+// temps d’image sont exposés dans window.densityBench. Aucun effet sur une partie normale.
+const densityCount=Number(entryParams.get("densite"));
+const densityBench=Number.isInteger(densityCount)&&densityCount>0&&densityCount<=3000 ? {count:densityCount,frames:[]} : null;
+if (densityBench) { const {benchRun}=await import("./density-bench.mjs"); s=benchRun(densityCount); densityBench.count=s.enemies.length; window.densityBench=densityBench; }
 if (Object.hasOwn(MISSION_DEFS,requestedContract) && entryParams.get("reprendre")==="1") {
   try {
     const saved=restoreRun(localStorage.getItem(SAVE_KEY));
@@ -225,6 +231,41 @@ function pollGamepad() {
   medical ||= edges.has("medical");
   ability ||= edges.has("ability");
 }
+// v1.22 Survie sector: module names, 2×2 crate barricades, telegraphed conduit drops, common crates.
+function drawSector(sector) {
+  ctx.save();
+  ctx.font="13px monospace";ctx.fillStyle="#93aaa6";
+  for (const id of sector.modules) {
+    const room=SECTOR_MODULES[id].room;
+    if (room) ctx.fillText(SECTOR_MODULES[id].label,room[0]*TILE+10,room[1]*TILE+20);
+  }
+  for (const [x,y] of sector.barricades) {
+    const px=x*TILE+3,py=y*TILE+3,size=TILE*2-6;
+    ctx.fillStyle="#5a4a32";ctx.fillRect(px,py,size,size);
+    ctx.strokeStyle="#2b2318";ctx.lineWidth=2;ctx.strokeRect(px,py,size,size);
+    ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px+size,py+size);ctx.moveTo(px+size,py);ctx.lineTo(px,py+size);ctx.stroke();
+    ctx.fillStyle="#c9a227";ctx.fillRect(px,py+size/2-3,size,6);
+  }
+  ctx.restore();
+}
+function drawVentAlert(alert) {
+  const left=Math.max(0,alert.at-s.tick),k=1-left/AMBUSH.warning,pulse=.5+.5*Math.sin(s.tick*.6);
+  ctx.save();
+  ctx.strokeStyle="rgba(255,176,64,"+(.45+.45*pulse)+")";ctx.lineWidth=3;
+  ctx.beginPath();ctx.arc(alert.x,alert.y,46-26*k,0,Math.PI*2);ctx.stroke();
+  ctx.fillStyle="rgba(255,176,64,.18)";ctx.beginPath();ctx.arc(alert.x,alert.y,20,0,Math.PI*2);ctx.fill();
+  ctx.font="bold 12px monospace";ctx.fillStyle="#ffcf7a";ctx.textAlign="center";
+  ctx.fillText("CONDUIT ×"+alert.count,alert.x,alert.y-52);
+  ctx.restore();
+}
+function drawCommonCrate(crate) {
+  ctx.save();
+  ctx.fillStyle=crate.kind==="heal"?"#3f6b4a":"#3f566b";ctx.fillRect(crate.x-9,crate.y-9,18,18);
+  ctx.strokeStyle="#d8e6dc";ctx.lineWidth=1.5;ctx.strokeRect(crate.x-9,crate.y-9,18,18);
+  ctx.fillStyle="#e8f2ea";ctx.font="bold 12px monospace";ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillText(crate.kind==="heal"?"+":"◎",crate.x,crate.y+1);
+  ctx.restore();
+}
 function renderAbilityButton(run) {
   const label = abilityLabel(run);
   if (abilityButton.textContent !== label) abilityButton.textContent = label;
@@ -342,6 +383,7 @@ function render(){
   drawServiceStructures(ctx,serviceStructures);
   for (const def of DOOR_DEFS) drawBulkhead(ctx,def,s.doors[def.id],hangarSprites);
   ctx.font="13px monospace";ctx.fillStyle="#93aaa6";ROOMS.forEach(([x,y],i)=>ctx.fillText(["HANGAR","OPERATIONS","INFIRMERIE","ATELIER","EXTRACTION","LOCAL TECHNIQUE"][i],x*TILE+10,y*TILE+20));
+  if (s.sector) drawSector(s.sector);
   }
   ctx.font="13px monospace";
   if (containment) drawContainmentSite(ctx,s,containmentSprites);
@@ -368,6 +410,8 @@ function render(){
     ctx.fillText("BALISE",s.terminal.x-23,s.terminal.y-23);
   }
   for (const chest of s.chests) drawEvolutionChest(ctx,chest,hangarSprites);
+  for (const crate of s.crates) drawCommonCrate(crate);
+  for (const alert of s.ventAlerts) drawVentAlert(alert);
   if (!drill) for (const cache of s.cacheTerminals) drawArchive(ctx,cache,hangarSprites);
   for (const sentry of s.sentries) drawSentry(ctx, sentry, sentrySprites, s.tick);
   for (const pool of s.acid) drawAcid(ctx,pool,s.tick,acidSprites);
@@ -469,7 +513,7 @@ function render(){
   ] : brood ? [
     "PV "+p.hp+"/"+p.maxHp,WEAPON_DEFS[s.weaponId].label+" · "+(p.reload?"RECHARGE":p.ammo+"/"+p.mag),
     "Contacts "+s.enemies.length,...queenTelemetry
-  ] : [s.missionId===SURVIVAL_MISSION?t+" / 30:00":t,...(s.missionId==="mission_salvage"?["SIMULATION"]:[]),...(s.crewId==="marine"?[]:[COLONIAL_CREW[s.crewId]]),WEAPON_DEFS[s.weaponId].label,"PV "+p.hp+"/"+p.maxHp,"Chargeur "+(p.reload?"RECHARGE":p.ammo+"/"+p.mag),"Niv. "+p.level,"XP "+p.xp+"/"+xpNeeded(s),abilityLabel(s),"Éliminations "+s.kills,"Menaces "+s.enemies.length,...(singleContinuity(s.missionId)?[]:["KESTREL "+s.enemies.filter(e=>e.type.startsWith("ori_")).length]),"Coffres "+s.chests.length,...(containment ? ["Clapet "+(s.containment.shutterClosed?"fermé":"ouvert")] : []),...(sentryDrill ? ["Assaut "+s.drillWave+"/2"] : []),...(drill ? ["Issue "+(canExtract(s)?"ouverte":"verrouillée")] : ["Relais "+(s.terminal.activated?"OK":"À ACTIVER"),...(s.missionId==="mission_salvage"?["Archives "+cacheCount(s)+"/"+s.cacheTerminals.length]:[]),"Alarme "+Math.max(0,Math.ceil((s.alarmUntil-s.tick)/TICK))+"s"]),"Mission "+MISSION_DEFS[s.missionId].label,s.tick>=s.deployReady?"Pose disponible":"Prochaine pose "+Math.ceil((s.deployReady-s.tick)/TICK)+" s",s.evolved?"ÉVOLUTION":"Arme "+p.rank+"/8"];const html=h.map(v=>"<span>"+v+"</span>").join("");if(hud.innerHTML!==html)hud.innerHTML=html;
+  ] : [s.missionId===SURVIVAL_MISSION?t+" / 30:00 · "+breathPhase(secs).toUpperCase():t,...(s.missionId==="mission_salvage"?["SIMULATION"]:[]),...(s.crewId==="marine"?[]:[COLONIAL_CREW[s.crewId]]),WEAPON_DEFS[s.weaponId].label,"PV "+p.hp+"/"+p.maxHp,"Chargeur "+(p.reload?"RECHARGE":p.ammo+"/"+p.mag),"Niv. "+p.level,"XP "+p.xp+"/"+xpNeeded(s),abilityLabel(s),"Éliminations "+s.kills,"Menaces "+s.enemies.length,...(singleContinuity(s.missionId)?[]:["KESTREL "+s.enemies.filter(e=>e.type.startsWith("ori_")).length]),"Coffres "+s.chests.length,...(containment ? ["Clapet "+(s.containment.shutterClosed?"fermé":"ouvert")] : []),...(sentryDrill ? ["Assaut "+s.drillWave+"/2"] : []),...(drill ? ["Issue "+(canExtract(s)?"ouverte":"verrouillée")] : ["Relais "+(s.terminal.activated?"OK":"À ACTIVER"),...(s.missionId==="mission_salvage"?["Archives "+cacheCount(s)+"/"+s.cacheTerminals.length]:[]),"Alarme "+Math.max(0,Math.ceil((s.alarmUntil-s.tick)/TICK))+"s"]),"Mission "+MISSION_DEFS[s.missionId].label,s.tick>=s.deployReady?"Pose disponible":"Prochaine pose "+Math.ceil((s.deployReady-s.tick)/TICK)+" s",s.evolved?"ÉVOLUTION":"Arme "+p.rank+"/8"];const html=h.map(v=>"<span>"+v+"</span>").join("");if(hud.innerHTML!==html)hud.innerHTML=html;
   const build=[weaponDefinition(s.weaponId).label+" "+p.rank+"/8"+(s.evolved?" ★":""),...s.supportWeapons.map(w=>WEAPON_DEFS[w.weaponId].label+" "+w.rank+"/8"+(w.evolved?" ★":""))].join(" · ");
   const perks=PASSIVE_IDS.filter(id=>passiveRank(s,id)>0).map(id=>PASSIVE_LABELS[id]+" "+passiveRank(s,id)+"/5").join(" · ");
   const loadoutText=station ? (s.station.upgrade ? "Spécialisation · "+SEEGSON_UPGRADES[s.station.upgrade] : "") : "Armes "+(1+s.supportWeapons.length)+"/6 : "+build+" | Passifs "+passiveSlots(s)+"/6 : "+(perks||"—");
@@ -523,4 +567,4 @@ function render(){
     }
   }
 }
-function frame(now){pollGamepad();acc+=Math.min(.1,(now-last)/1000);last=now;let iterations=0;while(acc>=1/TICK&&iterations++<6){step(s,{x:(Number(keys.has("right"))-Number(keys.has("left"))) || padSample?.x || 0,y:(Number(keys.has("down"))-Number(keys.has("up"))) || padSample?.y || 0,reload,interact,deploy,door,noisemaker,medical,ability});ability=false;reload=false;interact=false;deploy=false;door=false;noisemaker=false;medical=false;acc-=1/TICK;}render();requestAnimationFrame(frame);}requestAnimationFrame(frame);
+function frame(now){if(densityBench){densityBench.frames.push(now-last);for(const e of s.enemies)e.hp=10**9;s.p.hp=s.p.maxHp;if(s.state==="upgrade")s.state="run";}pollGamepad();acc+=Math.min(.1,(now-last)/1000);last=now;let iterations=0;while(acc>=1/TICK&&iterations++<6){step(s,{x:(Number(keys.has("right"))-Number(keys.has("left"))) || padSample?.x || 0,y:(Number(keys.has("down"))-Number(keys.has("up"))) || padSample?.y || 0,reload,interact,deploy,door,noisemaker,medical,ability});ability=false;reload=false;interact=false;deploy=false;door=false;noisemaker=false;medical=false;acc-=1/TICK;}render();requestAnimationFrame(frame);}requestAnimationFrame(frame);

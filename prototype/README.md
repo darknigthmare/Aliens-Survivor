@@ -1,5 +1,22 @@
 # Aliens: Survivor · Guide du prototype
 
+## Jouer la v1.22 : secteur, meutes et coffres
+
+Chaque Survie tire un secteur : de nouvelles salles (Dortoirs, Laboratoire, Station radio, Réservoirs), des raccourcis et des barricades autour de l’avant-poste.
+- Les Guerriers arrivent en meutes.
+- Après 8:00, un anneau ambré « CONDUIT » annonce une chute du plafond 1,5 s à l’avance.
+- Les élites viennent par deux puis par trois et entrent en frénésie sous 40 % de PV.
+- Après 15:00, les œufs s’accumulent dans les nids.
+
+Pour le butin :
+- Marcher sur un coffre d’élite l’ouvre : évolution, choix entre évolutions, ou rangs d’arme.
+- Les caisses **+** soignent ; les caisses **◎** aspirent tous les échantillons.
+- Une arme au rang 8 fait apparaître son passif d’évolution dans les choix.
+
+Détail et mesures : [155](../docs/bible/155_SECTEUR_HORDE_V122.md).
+
+Banc de rendu : `/prototype/index.html?densite=300`. Le résultat est exposé dans `window.densityBench` et `node scripts/bench_render.cjs` le mesure.
+
 ## Jouer la v1.21 : Survie 30 min et capacités
 
 Dans **Contrat**, le groupe **Survie** propose **Survie (30 min)**, **Extraction (6 min)** et **Archives · simulation**. Les exercices sont rangés sous **Entraînement**.

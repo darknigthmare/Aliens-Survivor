@@ -6,6 +6,14 @@
 
 **Bible v1.21 — recentrage sur le concept.** Un audit compare le dépôt au concept d'origine : un survivor-like à la *Vampire Survivors* dans l'univers Alien. La boucle tir automatique, XP, montée de niveau et évolutions existe dans Extraction et Archives, mais les parties durent 5 min, Hudson part sans arme létale et plusieurs contrats récents n'ont pas de horde. La vision, la boucle de 30 min, l'arsenal, les héros, la courbe d'XP, la méta-progression et la roadmap sont réécrits en conséquence. [Audit de cohérence](docs/bible/153_AUDIT_COHERENCE_CONCEPT_V121.md) · [Index de la bible](docs/bible/README.md)
 
+**Prototype v1.22 — secteur modulaire et horde.**
+- La Survie tire un secteur par seed : 6 modules originaux et des barricades, validés sur 1 000 seeds.
+- Les Guerriers arrivent en meutes ; des embuscades par conduits sont annoncées.
+- Les élites viennent en groupe et entrent en frénésie ; des nids d’œufs se forment après 15:00.
+- Les coffres s’ouvrent au contact, avec un choix d’évolution ; les caisses donnent des soins ou un aimant d’XP.
+- Le plafond passe à 260 après une mesure du rendu.
+- Sur 10 seeds simulées, la densité (259 actifs en fin de partie) et la courbe d’XP (niveau 39–45 à 25:00) suivent la bible. Aucun playtest humain. [Secteur, horde et mesures](docs/bible/155_SECTEUR_HORDE_V122.md)
+
 **Prototype v1.21 — Survie 30 min et capacités.**
 - Nouveau contrat **Survie (30 min)** : vagues qui respirent, élite finale à 24:00, extraction à 25:00.
 - Chaque personnage a un passif et une capacité (Espace, LT/L2).

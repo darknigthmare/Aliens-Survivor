@@ -1,0 +1,404 @@
+{
+  "version": "v1.22",
+  "node": "v22.23.5",
+  "seeds": 10,
+  "method": "Bot invulnérable, déplacement circulaire, va chercher coffres et caisses, offres classées vers l’évolution, relais activé d’office, élite finale comptée vaincue 30 s après son apparition.",
+  "limits": "Ne mesure ni difficulté, ni plaisir, ni lisibilité. Ne remplace pas les 3 playtests filmés de 05_ROADMAP R1.",
+  "acceptance": {
+    "BL-COH-01": {
+      "criterion": "10 seeds atteignent 25:00 sans blocage, élite finale à 24:00, extraction ouverte à 25:00",
+      "passed": true
+    },
+    "BL-COH-21": {
+      "criterion": "pic ≥ 200 actifs entre 20 et 25 min sur chaque seed",
+      "passed": true
+    },
+    "BL-COH-23": {
+      "criterion": "au moins une évolution avant 15:00 sur chaque seed",
+      "passed": true
+    }
+  },
+  "rows": [
+    {
+      "seed": 1000,
+      "modules": [
+        "laboratoire",
+        "station_radio",
+        "reservoirs",
+        "galerie_service",
+        "coursive_ouest"
+      ],
+      "barricades": 4,
+      "reachedSeconds": 1501,
+      "state": "run",
+      "levelAt": {
+        "60": 1,
+        "300": 8,
+        "600": 16,
+        "900": 25,
+        "1200": 33,
+        "1500": 42
+      },
+      "finalLevel": 42,
+      "upgrades": 41,
+      "kills": 7241,
+      "peakEnemiesByWindow": {
+        "0-5": 44,
+        "5-10": 85,
+        "10-15": 128,
+        "15-20": 173,
+        "20-25": 259
+      },
+      "finalEliteSpawnedAt": 1440,
+      "extractionOpenAt": 1500,
+      "weapons": 6,
+      "evolutions": 4,
+      "firstEvolutionAt": 434,
+      "ambushes": 70,
+      "frenzies": 21,
+      "crates": 11
+    },
+    {
+      "seed": 8919,
+      "modules": [
+        "dortoirs",
+        "laboratoire",
+        "reservoirs",
+        "galerie_service",
+        "coursive_ouest"
+      ],
+      "barricades": 4,
+      "reachedSeconds": 1501,
+      "state": "run",
+      "levelAt": {
+        "60": 2,
+        "300": 7,
+        "600": 17,
+        "900": 24,
+        "1200": 33,
+        "1500": 44
+      },
+      "finalLevel": 44,
+      "upgrades": 43,
+      "kills": 7095,
+      "peakEnemiesByWindow": {
+        "0-5": 51,
+        "5-10": 80,
+        "10-15": 163,
+        "15-20": 200,
+        "20-25": 259
+      },
+      "finalEliteSpawnedAt": 1440,
+      "extractionOpenAt": 1500,
+      "weapons": 6,
+      "evolutions": 2,
+      "firstEvolutionAt": 424,
+      "ambushes": 76,
+      "frenzies": 20,
+      "crates": 16
+    },
+    {
+      "seed": 16838,
+      "modules": [
+        "laboratoire",
+        "station_radio",
+        "reservoirs",
+        "galerie_service",
+        "coursive_ouest"
+      ],
+      "barricades": 3,
+      "reachedSeconds": 1501,
+      "state": "run",
+      "levelAt": {
+        "60": 1,
+        "300": 9,
+        "600": 15,
+        "900": 21,
+        "1200": 33,
+        "1500": 45
+      },
+      "finalLevel": 45,
+      "upgrades": 45,
+      "kills": 7437,
+      "peakEnemiesByWindow": {
+        "0-5": 55,
+        "5-10": 75,
+        "10-15": 140,
+        "15-20": 169,
+        "20-25": 259
+      },
+      "finalEliteSpawnedAt": 1440,
+      "extractionOpenAt": 1500,
+      "weapons": 6,
+      "evolutions": 4,
+      "firstEvolutionAt": 453,
+      "ambushes": 96,
+      "frenzies": 20,
+      "crates": 13
+    },
+    {
+      "seed": 24757,
+      "modules": [
+        "reservoirs",
+        "galerie_service",
+        "coursive_ouest"
+      ],
+      "barricades": 2,
+      "reachedSeconds": 1501,
+      "state": "run",
+      "levelAt": {
+        "60": 2,
+        "300": 7,
+        "600": 17,
+        "900": 22,
+        "1200": 31,
+        "1500": 39
+      },
+      "finalLevel": 39,
+      "upgrades": 38,
+      "kills": 7375,
+      "peakEnemiesByWindow": {
+        "0-5": 34,
+        "5-10": 85,
+        "10-15": 108,
+        "15-20": 162,
+        "20-25": 259
+      },
+      "finalEliteSpawnedAt": 1440,
+      "extractionOpenAt": 1500,
+      "weapons": 6,
+      "evolutions": 4,
+      "firstEvolutionAt": 432,
+      "ambushes": 93,
+      "frenzies": 21,
+      "crates": 6
+    },
+    {
+      "seed": 32676,
+      "modules": [
+        "dortoirs",
+        "station_radio",
+        "reservoirs",
+        "galerie_service"
+      ],
+      "barricades": 4,
+      "reachedSeconds": 1501,
+      "state": "run",
+      "levelAt": {
+        "60": 1,
+        "300": 9,
+        "600": 16,
+        "900": 26,
+        "1200": 32,
+        "1500": 43
+      },
+      "finalLevel": 43,
+      "upgrades": 42,
+      "kills": 6946,
+      "peakEnemiesByWindow": {
+        "0-5": 49,
+        "5-10": 87,
+        "10-15": 169,
+        "15-20": 250,
+        "20-25": 259
+      },
+      "finalEliteSpawnedAt": 1440,
+      "extractionOpenAt": 1500,
+      "weapons": 6,
+      "evolutions": 3,
+      "firstEvolutionAt": 330,
+      "ambushes": 87,
+      "frenzies": 21,
+      "crates": 13
+    },
+    {
+      "seed": 40595,
+      "modules": [
+        "dortoirs",
+        "station_radio",
+        "reservoirs",
+        "galerie_service",
+        "coursive_ouest"
+      ],
+      "barricades": 3,
+      "reachedSeconds": 1501,
+      "state": "run",
+      "levelAt": {
+        "60": 2,
+        "300": 10,
+        "600": 16,
+        "900": 24,
+        "1200": 31,
+        "1500": 42
+      },
+      "finalLevel": 42,
+      "upgrades": 43,
+      "kills": 6927,
+      "peakEnemiesByWindow": {
+        "0-5": 37,
+        "5-10": 84,
+        "10-15": 114,
+        "15-20": 160,
+        "20-25": 259
+      },
+      "finalEliteSpawnedAt": 1440,
+      "extractionOpenAt": 1500,
+      "weapons": 6,
+      "evolutions": 4,
+      "firstEvolutionAt": 303,
+      "ambushes": 81,
+      "frenzies": 21,
+      "crates": 13
+    },
+    {
+      "seed": 48514,
+      "modules": [
+        "dortoirs",
+        "station_radio",
+        "reservoirs"
+      ],
+      "barricades": 2,
+      "reachedSeconds": 1501,
+      "state": "run",
+      "levelAt": {
+        "60": 2,
+        "300": 8,
+        "600": 17,
+        "900": 23,
+        "1200": 30,
+        "1500": 39
+      },
+      "finalLevel": 39,
+      "upgrades": 38,
+      "kills": 6830,
+      "peakEnemiesByWindow": {
+        "0-5": 44,
+        "5-10": 78,
+        "10-15": 175,
+        "15-20": 190,
+        "20-25": 259
+      },
+      "finalEliteSpawnedAt": 1440,
+      "extractionOpenAt": 1500,
+      "weapons": 6,
+      "evolutions": 3,
+      "firstEvolutionAt": 444,
+      "ambushes": 73,
+      "frenzies": 21,
+      "crates": 9
+    },
+    {
+      "seed": 56433,
+      "modules": [
+        "laboratoire",
+        "reservoirs",
+        "galerie_service",
+        "coursive_ouest"
+      ],
+      "barricades": 2,
+      "reachedSeconds": 1501,
+      "state": "run",
+      "levelAt": {
+        "60": 2,
+        "300": 7,
+        "600": 14,
+        "900": 20,
+        "1200": 33,
+        "1500": 45
+      },
+      "finalLevel": 45,
+      "upgrades": 45,
+      "kills": 7261,
+      "peakEnemiesByWindow": {
+        "0-5": 46,
+        "5-10": 98,
+        "10-15": 162,
+        "15-20": 216,
+        "20-25": 259
+      },
+      "finalEliteSpawnedAt": 1440,
+      "extractionOpenAt": 1500,
+      "weapons": 6,
+      "evolutions": 4,
+      "firstEvolutionAt": 447,
+      "ambushes": 78,
+      "frenzies": 21,
+      "crates": 9
+    },
+    {
+      "seed": 64352,
+      "modules": [
+        "laboratoire",
+        "station_radio",
+        "galerie_service"
+      ],
+      "barricades": 2,
+      "reachedSeconds": 1501,
+      "state": "run",
+      "levelAt": {
+        "60": 2,
+        "300": 7,
+        "600": 13,
+        "900": 21,
+        "1200": 31,
+        "1500": 45
+      },
+      "finalLevel": 45,
+      "upgrades": 44,
+      "kills": 7432,
+      "peakEnemiesByWindow": {
+        "0-5": 49,
+        "5-10": 86,
+        "10-15": 148,
+        "15-20": 187,
+        "20-25": 259
+      },
+      "finalEliteSpawnedAt": 1440,
+      "extractionOpenAt": 1500,
+      "weapons": 6,
+      "evolutions": 3,
+      "firstEvolutionAt": 425,
+      "ambushes": 65,
+      "frenzies": 21,
+      "crates": 10
+    },
+    {
+      "seed": 72271,
+      "modules": [
+        "dortoirs",
+        "laboratoire",
+        "reservoirs",
+        "coursive_ouest"
+      ],
+      "barricades": 3,
+      "reachedSeconds": 1501,
+      "state": "run",
+      "levelAt": {
+        "60": 2,
+        "300": 7,
+        "600": 13,
+        "900": 24,
+        "1200": 33,
+        "1500": 40
+      },
+      "finalLevel": 40,
+      "upgrades": 40,
+      "kills": 7157,
+      "peakEnemiesByWindow": {
+        "0-5": 46,
+        "5-10": 81,
+        "10-15": 161,
+        "15-20": 197,
+        "20-25": 259
+      },
+      "finalEliteSpawnedAt": 1440,
+      "extractionOpenAt": 1500,
+      "weapons": 6,
+      "evolutions": 3,
+      "firstEvolutionAt": 423,
+      "ambushes": 81,
+      "frenzies": 21,
+      "crates": 11
+    }
+  ]
+}

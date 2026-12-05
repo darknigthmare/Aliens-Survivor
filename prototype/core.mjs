@@ -6,7 +6,8 @@ import {carriesFieldCase,newFieldCase,useFieldCase,treatAtCase,fieldCaseOffer,re
 import {carriesNoisemaker,noisemakerKit,lureFlight,lureDuration,reinforcedDuration,lurePulse,lureCapacity,investigatesLure} from "./noisemaker.mjs";
 import {signalField} from "./field-cues.mjs";
 import {heroState,heroDefinition,triggerHero,heroDamageFactor,heroIntervalFactor,heroSpeedFactor,heroEnemySpeedFactor,heroRadar} from "./heroes.mjs";
-import {SURVIVAL_MISSION,SURVIVAL,SURVIVAL_ELITE_TIMES,RUN_MISSIONS,singleContinuity,survivalNeeded,survivalSpawnInterval,survivalXpBonus,f86Type} from "./survival.mjs";
+import {SURVIVAL_MISSION,SURVIVAL,SURVIVAL_ELITE_TIMES,RUN_MISSIONS,singleContinuity,survivalNeeded,survivalSpawnInterval,survivalDropXp,f86Type,survivalPackSize,survivalEliteCount,AMBUSH,NEST_FROM,ENRAGE,CRATE,SURVIVAL_ENEMY_CAP} from "./survival.mjs";
+import {generateSector,buildSector,moduleSpawnPoints,moduleVents,nestRooms} from "./survival-sector.mjs";
 export const EGG_HATCH_TICKS = 75;
 export const HUGGER_MOTION = Object.freeze({
   coil: 30, leap: 14, recover: 30, leapStep: 6, readyDistance: 82, strideTicks: 16
@@ -57,6 +58,8 @@ export const WEAPON_DEFS=Object.freeze({
 const batonDefinition=Object.freeze({label:"Matraque électrique",mag:0});
 export const weaponDefinition=id=>id===BATON ? batonDefinition : WEAPON_DEFS[id];
 export const ENEMY_CAP=180, SLOT_CAP=6;
+// Survie raises the cap after the v1.22 render benchmark (bible 155 §5); other contracts keep 180.
+export const enemyCap=missionId=>missionId===SURVIVAL_MISSION?SURVIVAL_ENEMY_CAP:ENEMY_CAP;
 export const ELITE_TIMES=Object.freeze([75,120,165,210,255]);
 export const MISSION_DEFS=Object.freeze({
   [SEEGSON_MISSION]:{label:"Transit de maintenance",requiredCaches:0,starter:BATON},
@@ -206,7 +209,7 @@ export function restoreGrid(s){
     rebuildNav(s);
     return;
   }
-  s.grid=layout();
+  s.grid=s.sector ? buildSector(layout(),s.sector.modules,s.sector.barricades) : layout();
   for(const def of DOOR_DEFS)if(!s.doors[def.id])for(const i of doorTiles(def))s.grid[i]=0;
   rebuildNav(s);
 }
@@ -330,6 +333,13 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
     event(s, "Déployez la sentinelle dans le hangar pour lancer l’exercice.");
   }
   s.hero=heroState();
+  // v1.22: Survie draws a seeded sector around the fixed outpost (bible 18, HYBRID).
+  s.sector=null;s.ventAlerts=[];s.crates=[];s.magnetUntil=0;
+  if (missionId===SURVIVAL_MISSION) {
+    const {modules,barricades}=generateSector(s.grid,s.seed);
+    s.sector={modules,barricades};
+    s.grid=buildSector(s.grid,modules,barricades);
+  }
   // A starting kit that cannot kill gets a backup rifle in build-loop missions (bible 07 §1).
   // Hudson always carries it; in Survie every non-lethal kit does. The menu hides the others.
   if (RUN_MISSIONS.has(missionId) && WEAPON_DEFS[weaponId]?.damage===0 &&
@@ -350,7 +360,7 @@ export function addEnemy(s,type,x,y){
   if ((type==="working_joe") !== (s.missionId===SEEGSON_MISSION)) return null;
   if (type==="queen" && (s.missionId!==QUEEN_MISSION || s.bossSpawned)) return null;
   if (type === "chestburster" && (s.missionId !== "mission_containment" || s.enemies.some(e => e.type === type))) return null;
-  if(!Object.hasOwn(stats,type)||!fits(s.grid,x,y,stats[type].r)||s.enemies.length>=ENEMY_CAP)return null;
+  if(!Object.hasOwn(stats,type)||!fits(s.grid,x,y,stats[type].r)||s.enemies.length>=enemyCap(s.missionId))return null;
   const e={...stats[type],id:s.nextId++,type,x,y,nextHit:0,hatch:0,...(["spitter","security_synth","ori_acid_ambusher"].includes(type)?{windup:0,spitReady:0,aimAngle:0}:{}),
     ...(type==="ori_pressure_hunter"?{chargeWindup:0,chargeTicks:0,chargeAngle:0,chargeReady:0,staggerUntil:0}:{}),
     ...(type==="ori_hatchling_cluster"?{groupId:0}:{}),
@@ -386,7 +396,7 @@ export function addEnemy(s,type,x,y){
 // A cluster is a group of individually collidable juveniles, NOT a single new caste.
 export function addHatchlingCluster(s,x,y){
   const offsets=[[-17,0],[17,0],[0,17]];
-  if(s.enemies.length+offsets.length>ENEMY_CAP||
+  if(s.enemies.length+offsets.length>enemyCap(s.missionId)||
      !offsets.every(([dx,dy])=>fits(s.grid,x+dx,y+dy,stats.ori_hatchling_cluster.r)))return [];
   const members=offsets.map(([dx,dy])=>addEnemy(s,"ori_hatchling_cluster",x+dx,y+dy));
   if(members.some(e=>!e))throw new Error("Cluster transaction broken");
@@ -394,8 +404,28 @@ export function addHatchlingCluster(s,x,y){
   return members;
 }
 function event(s,text){s.events.push({tick:s.tick,text});if(s.events.length>8)s.events.shift();}
+function spawnCandidates(s){
+  const rooms=ROOMS.flatMap(([x,y,w,h])=>[center(x+2,y+2),center(x+w-3,y+h-3),center(x+w-3,y+2)]);
+  return s.sector ? [...rooms,...moduleSpawnPoints(s.sector.modules)] : rooms;
+}
+// Places up to `count` contacts around one socket, so a pack arrives together (bible 09).
+function spawnPack(s,type,count,origin=null,extra={}){
+  let v=origin;
+  if(!v){
+    const safe=spawnCandidates(s).filter(c=>dist(c,s.p)>330&&fits(s.grid,c.x,c.y,stats[type].r)&&s.nav[cell(c.x,c.y)]>=0);
+    if(!safe.length)return 0;
+    v=safe[Math.floor(random(s)*safe.length)];
+  }
+  let placed=0;
+  for(let k=0;k<count*3&&placed<count&&s.enemies.length<enemyCap(s.missionId)-1;k++){
+    const a=k*2.399,r=k?14+7*Math.sqrt(k):0,x=v.x+Math.cos(a)*r,y=v.y+Math.sin(a)*r;
+    if(!fits(s.grid,x,y,stats[type].r)||s.nav[cell(x,y)]<0)continue;
+    const e=addEnemy(s,type,x,y);if(!e)continue;Object.assign(e,extra);placed++;
+  }
+  return placed;
+}
 function spawn(s,type,extra={}){
-  const candidates=ROOMS.flatMap(([x,y,w,h])=>[center(x+2,y+2),center(x+w-3,y+h-3),center(x+w-3,y+2)]);
+  const candidates=spawnCandidates(s);
   const safe=candidates.filter(v=>dist(v,s.p)>330&&fits(s.grid,v.x,v.y,stats[type].r)&&(type==="elite"?s.navLarge:s.nav)[cell(v.x,v.y)]>=0);
   if(!safe.length)return false;
   const v=safe[Math.floor(random(s)*safe.length)];
@@ -438,6 +468,15 @@ export function upgradeOffers(s,previous=[]){
   if(s.p.armor<5&&(s.p.armor>0||passiveSlots(s)<SLOT_CAP))others.push("armor");
   others.push("heal");
   const first=s.p.rank<8?["damage"]:[];
+  // Survie (v1.22): a weapon at rank 8 brings its evolution passive to the front (bible 17).
+  if (s.missionId===SURVIVAL_MISSION) for (const [id,slot,evolved] of [[s.weaponId,s.p,s.evolved],...s.supportWeapons.map(w=>[w.weaponId,w,w.evolved])]) {
+    if (evolved||slot.rank<8||first.length>=2) continue;
+    const passive=WEAPON_DEFS[id].passive;
+    if (passiveRank(s,passive)>=3) continue;
+    const offer=passive===primary?(s.weaponId==="weapon_m41a"?"cadence":"specialization"):passive==="passive_armor"?"armor":"passive:"+passive;
+    if (!others.includes(offer)||first.includes(offer)) continue;
+    first.push(offer);others.splice(others.indexOf(offer),1);
+  }
   if (s.noisemaker?.charges===0) first.push("noise:reserve");
   const medical=fieldCaseOffer(s.fieldCase,s.p.level);
   if (medical) first.push(medical);
@@ -471,6 +510,7 @@ export function offerLabel(s,id){
   if(id==="heal")return "Soins de terrain";
   const [kind,key]=id.split(":");
   if(kind==="equip")return "Équiper "+WEAPON_DEFS[key].label;
+  if(kind==="evolve")return "Évolution : "+WEAPON_DEFS[key].evolution;
   if(kind==="rank")return "Améliorer "+WEAPON_DEFS[key].label;
   return PASSIVE_LABELS[key]??id;
 }
@@ -489,6 +529,7 @@ export function choose(s,id){
   else if(id==="heal")s.p.hp=Math.min(s.p.maxHp,s.p.hp+25);
   else if(id.startsWith("equip:"))ok=equipWeapon(s,id.slice(6));
   else if(id.startsWith("passive:"))ok=raisePassive(s,id.slice(8));
+  else if(id.startsWith("evolve:")){if(!eligibleEvolutions(s).includes(id.slice(7)))return false;ok=applyEvolution(s,id.slice(7));}
   else if(id.startsWith("rank:")){const w=s.supportWeapons.find(w=>w.weaponId===id.slice(5));if(!w||w.rank>=8)return false;w.rank++;}
   else return false;
   if(!ok)return false;
@@ -554,6 +595,76 @@ export function evolve(s){
   if(!item)return false;
   item.evolved=true;s.chests.splice(i,1);event(s,"Évolution : "+WEAPON_DEFS[item.weaponId].evolution);return true;
 }
+// Survie spawn: packs at a room or module socket, conduit ambushes, egg clusters in nests.
+function survivalSpawn(s,kind,seconds){
+  if(kind==="egg"&&seconds>=NEST_FROM&&s.sector){
+    const rooms=nestRooms(s.sector.modules).map(([x,y,w,h])=>center(x+(w>>1),y+(h>>1))).filter(c=>dist(c,s.p)>330);
+    if(rooms.length){spawnPack(s,"egg",3,rooms[Math.floor(random(s)*rooms.length)]);return;}
+  }
+  const size=kind==="egg"?1:survivalPackSize(seconds);
+  if(seconds>=AMBUSH.from&&kind==="warrior"&&s.ventAlerts.length<AMBUSH.pending&&random(s)<AMBUSH.chance){
+    const vents=[...VENT_NODES,...(s.sector?moduleVents(s.sector.modules):[])].filter(v=>{
+      const d=dist(v,s.p);return d>=AMBUSH.minDistance&&d<=AMBUSH.maxDistance&&s.nav[cell(v.x,v.y)]>=0&&!s.ventAlerts.some(a=>a.x===v.x&&a.y===v.y);});
+    if(vents.length){
+      const v=vents[Math.floor(random(s)*vents.length)];
+      s.ventAlerts.push({x:v.x,y:v.y,at:s.tick+AMBUSH.warning,count:Math.max(2,size)});
+      signalField(s,"vent",v.x,v.y);
+      return;
+    }
+  }
+  spawnPack(s,kind,size);
+}
+// Ambush drops, frenzied elites, common crates and elite chests (Survie only).
+function stepSurvivalSector(s){
+  const p=s.p;
+  s.ventAlerts=s.ventAlerts.filter(a=>{
+    if(s.tick<a.at)return true;
+    if(spawnPack(s,"warrior",a.count,a))event(s,"Conduit : "+a.count+" contacts au plafond.");
+    return false;
+  });
+  for(const e of s.enemies)if(e.type==="elite"&&e.enrageAt&&!e.enraged&&e.hp<=e.enrageAt&&!e.dead){
+    e.enraged=true;e.speed=Math.round(e.speed*ENRAGE.speed);e.damage+=ENRAGE.damage;
+    event(s,"L’élite entre en frénésie.");signalField(s,"elite",e.x,e.y);
+  }
+  s.crates=s.crates.filter(c=>{
+    if(dist(c,p)>CRATE.reach+p.r)return true;
+    if(c.kind==="heal")p.hp=Math.min(p.maxHp,p.hp+CRATE.heal);else s.magnetUntil=s.tick+CRATE.magnetTicks;
+    event(s,c.kind==="heal"?"Caisse : soins de terrain.":"Caisse : aimant d’échantillons.");
+    return false;
+  });
+  if(s.state!=="run")return;
+  const i=s.chests.findIndex(c=>dist(c,p)<28+p.r);
+  if(i>=0)openSurvivalChest(s,i);
+}
+const evolutionReady=(s,id,w)=>!w.evolved&&w.rank>=8&&passiveRank(s,WEAPON_DEFS[id].passive)>=3;
+export function eligibleEvolutions(s){
+  const ids=[];
+  if(!s.evolved&&s.p.rank>=8&&passiveRank(s,WEAPON_DEFS[s.weaponId].passive)>=3)ids.push(s.weaponId);
+  for(const w of s.supportWeapons)if(evolutionReady(s,w.weaponId,w))ids.push(w.weaponId);
+  return ids;
+}
+function applyEvolution(s,id){
+  if(id===s.weaponId){if(s.evolved)return false;s.evolved=true;}
+  else{const w=s.supportWeapons.find(w=>w.weaponId===id);if(!w||w.evolved)return false;w.evolved=true;}
+  event(s,"Évolution : "+WEAPON_DEFS[id].evolution);return true;
+}
+// Bible 11 §5: an elite chest grants an eligible evolution, a choice when several qualify
+// (BL-COH-19), otherwise one to three weapon ranks.
+export function openSurvivalChest(s,i){
+  const ids=eligibleEvolutions(s);
+  s.chests.splice(i,1);
+  if(ids.length===1)return applyEvolution(s,ids[0]);
+  if(ids.length>1){s.state="upgrade";s.offers=ids.slice(0,3).map(id=>"evolve:"+id);event(s,"Coffre : choisissez une évolution.");return true;}
+  const ranks=1+Math.floor(random(s)*3);let given=0;
+  for(let k=0;k<ranks;k++){
+    const slots=[...(s.p.rank<8?[s.p]:[]),...s.supportWeapons.filter(w=>w.rank<8)];
+    if(!slots.length)break;
+    slots[Math.floor(random(s)*slots.length)].rank++;given++;
+  }
+  if(!given)s.p.hp=Math.min(s.p.maxHp,s.p.hp+25);
+  event(s,given?"Coffre : +"+given+" rang"+(given>1?"s":"")+" d’arme.":"Coffre : soins de terrain.");
+  return true;
+}
 function kill(s,e){
   if(e.dead)return;e.dead=true;s.kills++;
   if (e.type==="drone" && s.archiveRemains) {
@@ -572,7 +683,9 @@ function kill(s,e){
     return;
   }
   if (s.missionId === "mission_warrior_drill" && e.type === "warrior") s.warriorDrill = "neutralized";
-  s.drops.push({x:e.x,y:e.y,xp:e.xp+(s.missionId===SURVIVAL_MISSION&&e.xp>0?survivalXpBonus(s.tick/TICK):0)});
+  s.drops.push({x:e.x,y:e.y,xp:s.missionId===SURVIVAL_MISSION?survivalDropXp(e.xp):e.xp});
+  if(s.missionId===SURVIVAL_MISSION&&e.type!=="egg"&&s.crates.length<CRATE.cap&&random(s)<CRATE.chance)
+    s.crates.push({x:e.x,y:e.y,kind:random(s)<.5?"magnet":"heal"});
   if(e.type!=="egg"&&e.type!=="hugger"&&e.type!=="security_synth")s.acid.push({x:e.x,y:e.y,r:e.type==="elite"?35:23,until:s.tick+240});
   if(e.type==="elite"){if(e.finalElite!==false)s.bossDefeated=true;s.chests.push({x:e.x,y:e.y});event(s,e.finalElite===false?"Élite intermédiaire neutralisé. Coffre disponible.":"Élite final neutralisé. Coffre disponible.");}
 }
@@ -1073,13 +1186,19 @@ export function step(s,input={}){
       seconds>60&&roll<.36?"hugger":seconds>20&&roll<.45?"egg":
       s.missionId==="mission_salvage" && s.nextId % 3===1 ? "drone" : "warrior";
     const kind=singleContinuity(s.missionId)?f86Type(seconds,roll,s.enemies.filter(e=>e.type==="egg"&&!e.dead).length,alarm,longRun):type;
-    if(s.enemies.length<ENEMY_CAP-1)spawn(s,kind);
+    if(s.enemies.length>=enemyCap(s.missionId)-1){}
+    else if(!longRun)spawn(s,kind);
+    else survivalSpawn(s,kind,seconds);
     const interval=longRun?survivalSpawnInterval(seconds):Math.max(22,100-Math.floor(seconds/4));
     s.nextSpawn=s.tick+(alarm?Math.max(14,Math.floor(interval*.65)):interval);
   }
   const bossAt=longRun?SURVIVAL.bossAt:300,eliteTimes=longRun?SURVIVAL_ELITE_TIMES:ELITE_TIMES;
-  if(survival && seconds>=bossAt&&!s.bossSpawned&&spawn(s,"elite",longRun?{finalElite:true,hp:SURVIVAL.bossHp}:{finalElite:true})){s.bossSpawned=true;event(s,"ALERTE : élite final détecté.");}
-  else if(survival && seconds<bossAt){const due=eliteTimes.find(t=>seconds>=t&&!s.eliteMilestones.includes(t));if(due!==undefined&&spawn(s,"elite",{finalElite:false,hp:100+due/3})){s.eliteMilestones.push(due);event(s,"ALERTE : élite intermédiaire détecté.");}}
+  if(survival && seconds>=bossAt&&!s.bossSpawned&&spawn(s,"elite",longRun?{finalElite:true,hp:SURVIVAL.bossHp,enrageAt:Math.round(SURVIVAL.bossHp*ENRAGE.ratio),enraged:false}:{finalElite:true})){s.bossSpawned=true;event(s,"ALERTE : élite final détecté.");}
+  else if(survival && seconds<bossAt){const due=eliteTimes.find(t=>seconds>=t&&!s.eliteMilestones.includes(t));if(due!==undefined){
+    const hp=Math.round(100+due/3),count=longRun?survivalEliteCount(due):1;
+    let placed=0;for(let k=0;k<count;k++)if(spawn(s,"elite",longRun?{finalElite:false,hp,enrageAt:Math.round(hp*ENRAGE.ratio),enraged:false}:{finalElite:false,hp:100+due/3}))placed++;
+    if(placed){s.eliteMilestones.push(due);event(s,placed>1?"ALERTE : "+placed+" élites détectés.":"ALERTE : élite intermédiaire détecté.");}}}
+  if(longRun)stepSurvivalSector(s);
   // Armored adults turn deliberately rather than instantly tracking every bullet.
   for(const e of s.enemies)if(e.type==="ori_slag_bulwark"&&!e.debrisWindup&&s.tick%15===0)
     e.facingAngle=Math.atan2(p.y-e.y,p.x-e.x);
@@ -1527,7 +1646,8 @@ export function step(s,input={}){
   s.effects=s.effects.filter(e=>e.until>s.tick);
   s.acid=s.acid.filter(a=>a.until>s.tick);
   if(s.acid.some(a=>dist(a,p)<a.r+p.r&&clearLine(s.grid,a,p))&&s.tick%20===0)damage(s,Math.max(1,3-Math.floor(passiveRank(s,"passive_filter")/2)));
-  s.drops=s.drops.filter(o=>{const d=dist(o,p);if(d<48&&clearLine(s.grid,o,p)){p.xp+=o.xp;return false;}return true;});
+  const magnet=s.tick<s.magnetUntil;
+  s.drops=s.drops.filter(o=>{const d=dist(o,p);if(magnet||d<48&&clearLine(s.grid,o,p)){p.xp+=o.xp;return false;}return true;});
   if(s.state==="dead")return;
   if(input.interact && survival){if(!s.terminal.activated&&dist(p,s.terminal)<48&&clearLine(s.grid,p,s.terminal)){s.terminal.activated=true;signalField(s,"radio",s.terminal.x,s.terminal.y);event(s,"Relais activé.");}else if(!interactCache(s))evolve(s);}
   if(canExtract(s)&&dist(p,s.exit)<40&&input.interact){s.state="won";signalField(s,"extract",s.exit.x,s.exit.y);event(s,"Extraction réussie.");return;}

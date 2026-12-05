@@ -31,7 +31,8 @@ Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) �
 | Ch. | Titre | Lignes |
 | ---: | --- | ---: |
 | 153 | [Audit de cohérence avec le concept (v1.21)](153_AUDIT_COHERENCE_CONCEPT_V121.md) | 98 |
-| 154 | [Survie 30 min, capacités des héros et continuités (prototype v1.21)](154_SURVIE_CAPACITES_V121.md) | 112 |
+| 154 | [Survie 30 min, capacités des héros et continuités (prototype v1.21)](154_SURVIE_CAPACITES_V121.md) | 114 |
+| 155 | [Survie v1.22 : secteur modulaire, horde, élites et butin](155_SECTEUR_HORDE_V122.md) | 159 |
 
 ## B — Approfondissements de conception
 

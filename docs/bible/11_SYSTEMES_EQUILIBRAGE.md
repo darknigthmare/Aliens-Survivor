@@ -120,7 +120,7 @@ L'XP des ennemis augmente de +1 toutes les 10 minutes pour compenser l'allongeme
 | 20–25 | 200–400 | 250–400 | Élites lourds | Siège |
 | 25–30 | 300–500 | 300–500 | Boss | Extraction |
 
-**[proto v1.21, mesuré]** en Survie, 10 seeds simulées plafonnent à 76–87 actifs et au niveau 31 à 25:00 ([154 §4](154_SURVIE_CAPACITES_V121.md)) : densité et XP sous cible.
+**[proto v1.22, mesuré]** meutes, plafond 260 et 2 échantillons par adulte : sur 10 seeds, pic de 259 actifs entre 20 et 25 min, niveaux 39–45 à 25:00, conformes à ce tableau et à §1 ([155 §6](155_SECTEUR_HORDE_V122.md)). Mesure précédente v1.21 : 10 seeds simulées plafonnaient à 76–87 actifs et au niveau 31 à 25:00 ([154 §4](154_SURVIE_CAPACITES_V121.md)) : densité et XP sous cible.
 
 **[proto]** plafond `ENEMY_CAP = 180`, intervalle d'apparition `max(22, 100 − ⌊s/4⌋)` ticks. Les paliers au-delà de 180 actifs exigent la mesure de performance de 24_TECH_QA_RELEASE avant d'être activés. Si la machine de référence n'atteint pas 60 images/s, on garde la pression par la composition (plus d'élites, plus de rapides), pas en cachant des ennemis.
 
@@ -142,4 +142,4 @@ Pendant l'accalmie, le détecteur continue d'afficher des contacts lointains et 
 | Réquisition | Largage à 10:00 et 20:00 sur balise | Choix parmi 3 objets tactiques | 2 |
 | Boss | Reine | Évolution + déblocage | 1 |
 
-**[proto]** l'aimant d'XP n'existe pas ; les caisses d'élite suivent `ELITE_TIMES` (5 en 5 min) et l'élite final.
+**[proto v1.22]** en Survie : caisses communes (soins ou aimant d'échantillons, 0,16 % des éliminations, 6–16 par partie simulée) et coffres d'élite au contact (évolution, choix si plusieurs, sinon 1–3 rangs) — [155 §4](155_SECTEUR_HORDE_V122.md). Les autres contrats gardent les coffres à ouvrir avec Interagir. La caisse de réquisition et la caisse de boss restent à faire.
