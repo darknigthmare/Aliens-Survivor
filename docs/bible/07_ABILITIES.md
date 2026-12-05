@@ -1,103 +1,133 @@
-# 07 — Skills, armes, passifs, évolutions et personnages (gameplay)
+# 07 — Armes, passifs, évolutions et héros (gameplay)
 
-**Note essentielle :** il s'agit des **compétences dans le jeu**, distinctes des **skills d'agents IA** du dossier .agents/skills/. Le mot « évolution » désigne un système de roguelite créé pour Aliens: Survivor, **pas une arme canonique apparue à l'écran**. Toutes les recettes et valeurs sont à tester.
+**Version :** v1.21. Il s'agit des **compétences en jeu**, distinctes des skills d'agents IA de `.agents/skills/`.
+Le mot « évolution » désigne un système roguelite créé pour *Aliens: Survivor*, **jamais une arme vue à l'écran**. Les valeurs **[proto]** viennent de `WEAPON_DEFS` dans `prototype/core.mjs` (v1.20) ; elles ne sont pas équilibrées.
 
-## Slots et économie
-- 6 slots d'armes automatiques, 6 passifs, 1 pouvoir de personnage à cooldown, 1 emplacement d'objet tactique.
-- Rareté de coffres : commun (ressource), élite (upgrade/évolution), boss (déblocage/évolution avancée).
-- Évolution : arme niveau 8 + passif au rang requis + coffre valide + place adaptée; une évolution conserve l'identité visuelle de l'arme sauf VFX de gameplay, et son nom est explicitement non canonique.
-- Équilibrage initial : un build uniquement projectile / défense / contrôle doit tous rester viable; aucun personnage ne doit exiger une combinaison unique pour survivre.
+## 1. Règles d'arsenal
 
-## Arsenal prévu
-| ID | Arme de base | Attaque / rôle | Source de forme | Évolution de gameplay **non canonique** | Synergie |
-| --- | --- | --- | --- | --- | --- |
-| weapon_m41a | M41A Pulse Rifle | rafales à visée auto + grenades rares | F86 | Salve de suppression | passif cadence |
-| weapon_m56 | M56 Smartgun | poursuite et rafale lourde | F86 | Tissage balistique | stabilisateur |
-| weapon_m240 | M240 incinerator | cône de flammes court, dot | F86 | Rideau incendiaire | réservoir |
-| weapon_sentry | Sentry Gun automatisée | pose au sol + rotation / portée | F86 (source exacte à vérifier) | Réseau de sentinelles | circuits |
-| weapon_ithaca | Shotgun tactique | cône rapproché / recul | référence étendue à valider | Salve d'arrêt | percussion |
-| weapon_pistol | Pistolet de service | projectiles rapides et économe | arme/variante à vérifier | Tir de couverture | précision |
-| weapon_grenades | Grenades tactiques | explosion temporisée, zone | F86, adaptation | Salve de fragmentation | chargeur |
-| weapon_flare | Fusée éclairante | dévoile + brûle faibles menaces | adaptation | Halo défensif | phosphore |
-| weapon_motion_tracker | Détecteur de mouvements | repère spawn cachés, ping perturbateur | F86, mécanique adaptée | Cartographie active | processeur |
-| weapon_acid_neutralizer | Neutralisant acide | réduit dégâts d'acide/zone | ORI | Voile anti-corrosion | filtre |
-| weapon_knife | Couteau de survie | slash court à 360° | arme à vérifier | Lame d'urgence | endurance |
-| weapon_mine | Mine de proximité | explosif placé sur trajectoire | EXT/ORI | Maillage de mines | chargeur |
-| weapon_turret_laser | Tourelle énergétique | rayon fixe | ORI / futur | Mur lumineux | circuits |
-| weapon_em_pulse | EMP tactique | stop synthétiques, pas Xenos par défaut | ORI | Réseau de perturbation | processeur |
-| weapon_shock_baton | Matraque électrique | knockback de mêlée | EXT à vérifier | Champ de rupture | énergie |
-| weapon_rifle_burst | Carabine longue portée | perforation, faible cadence | EXT à sourcer | Rail de pénétration | précision |
-| weapon_apc_support | Support canon APC | tir d'aire sur balise, cooldown long | F86 pour véhicule, gameplay adapté | Tir de barrage | logistique |
-| weapon_queen_bait | Leurre thermique | détourne agressivité, pas dommage direct | ORI | Balise de diversion | processeur |
-| weapon_holo_decoy | Leurres de survie | attire / marque cibles | ORI | Champ d'appâts | logistique |
-| weapon_cqc | Coup de crosse / mêlée | repoussoir à proximité | adaptation | Riposte d'urgence | endurance |
+1. **Une arme de départ doit tuer.** Les équipements à 0 dégât (détecteur, IEM, neutralisant) ne peuvent pas être l'arme principale d'un héros en Survie, Opération ou Archives (COH-18).
+2. Chaque arme a **un patron de tir distinct** (rafale, cône, orbite, zone au sol, déployable, frappe différée). Deux armes au même patron doivent différer par la portée ou la cible.
+3. Chaque arme a **un passif lié** et **une évolution** qui change le patron.
+4. Une arme garde la silhouette de son référent (film ou original) ; les effets d'évolution sont des effets de jeu.
+5. Pas d'arme de zone illimitée : tout effet persistant a un plafond d'instances.
 
-**P0 :** M41A, M56, M240, sentinelle, grenade, pistolet (si sa référence est confirmée). Les autres entrent en chapitres/expansion. Ne jamais annoncer que des sprites/sons des 20 armes existent aujourd'hui.
+## 2. Emplacements et économie
 
-## Passifs
-| Passif | Effet | Lie à |
-| --- | --- | --- |
-| stabilisateur | réduit dispersion et améliore suivis | smartgun |
-| cadence | réduit intervalle de tir | M41A |
-| réservoir | augmente durée, zone et charge de flammes | M240 |
-| circuits | +1 tourelle / durée | sentinelle |
-| chargeur | projectiles ou charges supplémentaires | grenade, mines |
-| précision | +portée et pénétration | pistolet/rifle |
-| endurance | +HP, résistance et stamina tactique | mêlée |
-| blindage | absorbe dégâts de contact; pas immunité acide | survie |
-| filtre | réduit corrosion et fumées | neutralisant |
-| processeur | améliore radar/automates | tracker |
-| phosphore | prolonge feu et lisibilité | flare |
-| récupération | augmente efficacité soins | soutien |
-| logistique | plus de caisses et zones de déploiement | support |
-| mobilité | accélère déplacement, récupération d'esquive | runners |
-| mentor | +XP sous conditions | tout |
-| vigilance | détection étendue de menaces embusquées | tracker |
-| sang-froid | réduit interruptions sous stress | tout |
-| adrénaline | accélération courte à bas HP | tout |
-| armement | +dommages de base avec cap | tout |
-| terrain | ralentit ennemis en secteurs contrôlés | fortification |
-| ricochet | effet de projectile selon matériaux | armes balistiques |
-| secourisme | compétence de soutien limitée | médecins |
-| acquisition | +radius ramassage | tout |
-| second_souffle | 1 protection de mort à conditions strictes | méta haut niveau |
+- 6 armes, 6 passifs, 1 capacité de héros, 1 objet tactique.
+- Caisses : **commune** (soin, XP, crédits), **élite** (rangs ou évolution), **boss** (évolution + déblocage).
+- Évolution : arme rang 8 + passif lié rang ≥ 3 + caisse d'élite. Si plusieurs armes sont admissibles, le joueur choisit **[cible]** ; **[proto]** la première arme admissible est prioritaire.
+- Tout build majeur doit pouvoir finir une partie : balistique, incendiaire, fortification, explosif, soutien.
 
-Chaque passif doit posséder un tooltip, formule, 5 rangs, limite de cumul et test contre les immunités.
+## 3. Arsenal
 
-## Skills de héros — propositions
-| Héros | Compétence signature | Effet de gameplay (adaptation) |
-| --- | --- | --- |
-| Ripley | Improvisation de survie | combo court feu + récupération / extraction |
-| Hicks | Ordre de couverture | donne priorité aux ennemis qui approchent les alliés |
-| Vasquez | Feu nourri | suppression conique et recul |
-| Hudson | Coup d'adrénaline | cadence temporaire sous pression radar |
-| Apone | Formation | mini-garde de tir automatique |
-| Drake | Verrouillage lourd | maintien de tir en cône plus stable |
-| Frost | Démolition | pièges à charges limitées |
-| Dietrich | Assistance | soin ponctuel / prévention infection |
-| Bishop | Analyse | lecture radar, vulnérabilités ennemies |
-| Marine ORI ingénieur | Fortification | réparation portes/sentinelles |
-| Civil ORI | Raccourci | accès et extraction accélérée |
-| Newt (narratif) | Discrétion | détourne évitement / ne porte pas arme de guerre |
+### 3.1 Implémenté dans le prototype
 
-Toutes ces compétences sont **non canoniques** et ne doivent pas être traitées comme des faits des films.
+| ID | Arme | Patron | Chargeur / intervalle / recharge (ticks) **[proto]** | Portée **[proto]** | Dégâts **[proto]** | Passif lié | Évolution (non canonique) | Source de forme |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| weapon_m41a | M41A Pulse Rifle | Rafale vers la cible prioritaire | 30 / 14 / 90 | 380 | 8 (+3/rang) | Cadence | **Salve de suppression** : rafales en éventail de 3, pénétration 1 | F86 |
+| weapon_m56 | M56 Smartgun | Flux continu à verrouillage multiple | 60 / 10 / 135 | 410 | 6 (+2) | Stabilisateur | **Tissage balistique** : verrouille 3 cibles en alternance | F86 |
+| weapon_m240 | M240 Incinérateur | Cône de flammes + sol brûlant | 24 / 18 / 120 | 150 | 10 (+3) | Réservoir | **Rideau incendiaire** : mur de feu persistant derrière le héros | F86 |
+| weapon_pistol | Pistolet de service | Tir rapide précis | 12 / 24 / 60 | 310 | 14 (+4) | Optique de précision | **Tir de couverture** : riposte automatique vers chaque attaquant au contact | F86, modèle à confirmer |
+| weapon_grenades | Grenades | Projectile + explosion de zone | 3 / 105 / 150 | 270 | 22 (+5) | Chargeur tactique | **Salve de fragmentation** : 3 grenades, sous-munitions | F86, adaptation |
+| weapon_flare | Fusée éclairante | Zone au sol qui brûle et révèle | 4 / 150 / 120 | 240 | 5 (+2) | Phosphore | **Halo défensif** : fusées en orbite autour du héros | Adaptation |
+| weapon_sentry | Sentinelle UA 571-C | Déployable automatique | 1 / 600 / 900 | 300 | 7 (+2) | Circuits | **Réseau de sentinelles** : 2 tourelles, tirs croisés | F86 |
+| weapon_motion_tracker | Détecteur M314 | Impulsion révélatrice, 0 dégât | 1 / 300 / 180 | 500 | 0 | Analyseur | **Cartographie active** : contacts marqués subissent +15 % de dégâts | F86, mécanique adaptée |
+| weapon_mines | Mines de proximité | Pièges sur la trajectoire | 2 / 180 / 240 | 200 | 26 (+4) | Chargeur tactique | **Maillage de mines** : mines semées automatiquement en marchant | EXT/ORI |
+| weapon_apc_support | Soutien M577 (simulé) | Frappe différée sur balise | 1 / 420 / 480 | 340 | 35 (+6) | Logistique | **Tir de barrage** : 3 impacts en ligne | F86 (véhicule), gameplay adapté |
+| weapon_em_pulse | Impulsion IEM | Étourdit synthétiques et machines | 2 / 180 / 240 | 250 | 0 | Analyseur | **Réseau perturbateur** : chaîne d'étourdissement | ORI |
+| weapon_acid_neutralizer | Neutralisant acide | Efface les flaques | 2 / 180 / 240 | 100 | 0 | Filtre anticorrosion | **Voile anti-corrosion** : immunité courte à l'acide | ORI |
+| weapon_f44aa | F44AA (*Romulus*) | Rafale à cible conservée | 40 / 12 / 105 | 360 | 7 (+3) | Optique de poursuite | **Poursuite continue** | F24 |
 
-## Réactions et contraintes spéciales
-- Le feu propage un dot au sol mais ne doit pas immobiliser automatiquement tous les Xenos.
-- L'acide corrode une tourelle sans un passif; n'endommage pas les murs indestructibles.
-- Le radar n'inflige pas de dégâts par magie; toute évolution de gameplay doit rester lisible comme une amplification technique fictionnelle.
-- Le facehugger utilise une courte séquence de prise et libération; fenêtre d'interaction et indication claire.
-- Les dégâts des ennemis aux PNJ affectent l'objectif; pas de disparition hors écran arbitraire.
+60 ticks = 1 s. Les noms d'évolutions sont ceux du prototype ; leurs descriptions sont des **cibles de design**, le comportement codé peut encore différer. La matraque électrique (Transit de maintenance) est une arme de contrat, hors de cet arsenal.
+**Écart registre :** `weapon_f44aa` n'est pas dans `data/weapons.json` ni dans `data/skills.json` (BL-COH-11).
 
-## Exemples de recettes
-- M41A niv 8 + cadence niv 3 + coffre élite → Salve de suppression.
-- M56 niv 8 + stabilisateur niv 3 + coffre élite → Tissage balistique.
-- M240 niv 8 + réservoir niv 3 + coffre élite → Rideau incendiaire.
-- Sentry niv 8 + circuits niv 3 + coffre élite → Réseau de sentinelles.
-- Grenade niv 8 + chargeur niv 3 + coffre élite → Salve de fragmentation.
+### 3.2 Prévu (non implémenté)
 
-## Design de build et tests
-- Prévoir une fenêtre d'invulnérabilité bornée et télégraphiée après gros coup; éviter des chain stuns.
-- Simuler chaque arme à level 1, 4, 8 et évoluée avec 1, 100 et 500 ennemis; vérifier courbes de DPS, coûts CPU, lisibilité FX, taille de projectile.
-- Un build « sentinelles » doit survivre en défense mais être plus lent en exploration; le feu est fort contre petit nombre en couloir, faible contre cibles rapides hors cône; armes précision favorisent boss plutôt que fourmilière.
-- Vérifier le boss Reine avec 6 armes différentes, et l'extraction sans pièce obligatoire.
+| ID | Arme | Patron proposé | Évolution | Priorité |
+| --- | --- | --- | --- | --- |
+| weapon_ithaca | Fusil à pompe | Cône court à fort recul | Salve d'arrêt | P1, référence à confirmer |
+| weapon_knife | Couteau de survie | Balayage 360° au contact | Lame d'urgence | P1 (chapitre *Alien* 1979) |
+| weapon_cqc | Coup de crosse | Repousse au contact | Riposte d'urgence | P1 |
+| weapon_shock_baton | Matraque électrique | Mêlée qui étourdit | Champ de rupture | P2 |
+| weapon_rifle_burst | Carabine longue portée | Perforante, lente | Rail de pénétration | P2 |
+| weapon_holo_decoy | Leurres | Attire les ennemis | Champ d'appâts | P2 |
+| weapon_queen_bait | Leurre thermique | Détourne l'agressivité | Balise de diversion | P2 |
+| weapon_turret_laser | Tourelle énergétique | Rayon fixe | Mur lumineux | P3, original |
+
+### 3.3 Arsenal par chapitre
+
+| Chapitre | Armes autorisées en partie |
+| --- | --- |
+| *Aliens* (1986) — P0 | M41A, M56, M240, pistolet, grenades, fusée, sentinelle, M314, soutien M577, mines (adaptation) |
+| *Alien* (1979) — P1 | Incinérateur artisanal, aiguillon électrique, fusée, couteau, détecteur artisanal. Pas d'armes militaires. |
+| *Romulus* — P2 | F44AA, fusée, outils de station, leurres |
+| Archives | Tout |
+
+## 4. Passifs
+
+| ID | Passif | Effet par rang (cible) | Plafond | État |
+| --- | --- | --- | --- | --- |
+| passive_cadence | Cadence | −6 % d'intervalle de tir | −30 % | **[proto]** |
+| passive_stabilizer | Stabilisateur | −10 % de dispersion, +1 cible verrouillée au rang 3 | −50 % | **[proto]** |
+| passive_fuel | Réservoir | +12 % durée et portée des flammes | +60 % | **[proto]** |
+| passive_circuits | Circuits | +10 % durée et cadence des déployables | +50 %, +1 tourelle au rang 5 | **[proto]** |
+| passive_magazine | Chargeur tactique | +1 charge tous les 2 rangs | +2 | **[proto]** |
+| passive_precision | Optique de précision | +8 % portée, +1 pénétration au rang 3 | +40 % | **[proto]** |
+| passive_processor | Analyseur | +8 % portée et durée des capteurs | +40 % | **[proto]** |
+| passive_phosphor | Phosphore | +15 % durée des zones lumineuses | +75 % | **[proto]** |
+| passive_logistics | Logistique | −8 % recharge des soutiens, +5 % caisses communes | −40 % | **[proto]** |
+| passive_filter | Filtre anticorrosion | −1 dégât d'acide tous les 2 rangs | −2 | **[proto]** |
+| passive_acquisition | Optique de poursuite | Arme liée du F44AA | — | **[proto]** |
+| passive_armor | Blindage | −1 dégât de contact par rang | −5, jamais contre l'acide | **[proto]** |
+| passive_damage | Puissance | +6 % dégâts | +30 % | Prévu |
+| passive_mobility | Mobilité | +5 % vitesse | +25 % | Prévu |
+| passive_pickup | Ramassage | +20 % rayon de ramassage | +100 % | Prévu |
+| passive_mentorship | Mentorat | +5 % XP | +25 % | Prévu |
+| passive_endurance | Endurance | +10 PV max | +50 | Prévu |
+| passive_recovery | Récupération | +0,2 PV/s hors combat | +1 PV/s | Prévu |
+| passive_awareness | Vigilance | Annonce des conduits 0,3 s plus tôt | +1,5 s | Prévu |
+| passive_composure | Sang-froid | −10 % durée des immobilisations | −50 % | Prévu |
+| passive_adrenaline | Adrénaline | +4 % vitesse et cadence sous 30 % PV | +20 % | Prévu |
+| passive_terrain | Terrain défensif | Ralentit de 5 % près des déployables | −25 % | Prévu |
+| passive_ricochet | Déviation | 5 % de chances de rebond balistique | 25 % | Prévu |
+| passive_firstaid | Secourisme | +10 % soins reçus | +50 % | Prévu |
+| passive_second_wind | Second souffle | 1 relevé par partie à 30 % PV (rang 5 seulement) | 1 | Prévu, méta |
+
+Chaque passif doit avoir une info-bulle chiffrée, 5 rangs, une limite de cumul et un test contre les immunités.
+
+## 5. Héros
+
+Un héros = **arme de départ + passif signature permanent + capacité active**. Les capacités sont des adaptations de gameplay, jamais des faits des films.
+
+| Héros | Source | Arme de départ | Passif signature (cible) | Capacité active (cible) | Recharge | Prototype v1.20 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Marine colonial | ORI | Au choix | +10 % XP (polyvalent) | Sprint de 2 s | 20 s | Jouable |
+| Dwayne Hicks | F86 | M41A | Cadence +1 rang gratuit | **Ordre de couverture** : 6 s, toutes les armes visent les ennemis les plus proches du héros, +20 % dégâts | 45 s | Jouable (silhouette seulement) |
+| Jenette Vasquez | F86 | M56 | +15 % dégâts contre les élites | **Feu nourri** : 5 s de cadence doublée, déplacement −30 % | 50 s | Jouable (silhouette) |
+| Mark Drake | F86 | M56 | +1 cible verrouillée | **Verrouillage lourd** : immobile, cône de suppression qui ralentit | 50 s | Jouable (silhouette) |
+| William Hudson | F86 | **M41A** (corrigé, COH-18) | Le détecteur est équipé gratuitement, hors emplacement | **Balayage M314** : révèle tout l'écran 8 s, contacts marqués +15 % dégâts reçus | 40 s | Jouable avec M314 en arme principale : **à corriger** |
+| Ellen Ripley | F86 | M240 (+ M41A fixé) | Flammes +15 % de portée | **Improvisation** : 3 grenades autour d'elle + 25 PV | 60 s | Jouable (silhouette) |
+| Rain Carradine | F24 | F44AA | +15 % vitesse en dehors du combat | **Coordination avec Andy** : 6 s de ralentissement des ennemis dans un rayon | 50 s | Jouable (Archives/Extraction) |
+| Sgt. Apone | F86 | M41A | +5 % dégâts par arme équipée | **Formation** : 2 Marines PNJ pendant 10 s | 60 s | Prévu |
+| Robert Frost | F86 | Grenades | Explosions +20 % de rayon | **Charges maîtrisées** : pose 3 charges | 45 s | Prévu |
+| Cpl. Dietrich | F86 | Pistolet | Soins +25 % | **Assistance** : 30 PV et purge de l'acide | 60 s | Prévu |
+| Lt. Gorman | F86 | Pistolet | +1 renouvellement des offres | **Réquisition** : largue une caisse commune | 90 s | Prévu |
+| Bishop | F86 | Sentinelle | Déployables +1 instance | **Analyse tactique** : 10 s, faiblesses révélées (+25 % dégâts) | 60 s | Prévu ; pas de combat au corps à corps |
+| Newt | F86 | — | — | Mode Récit uniquement | — | Hors Survie |
+
+Les héros dont l'arme est un M56 se choisissent via l'opérateur **[proto]** ; la cible est un écran de sélection par héros.
+
+## 6. Réactions et contraintes
+
+- Le feu inflige des dégâts au sol mais n'immobilise pas tous les Xénomorphes.
+- L'acide corrode une sentinelle sauf avec Circuits ≥ 3 ; il n'abîme jamais un mur indestructible.
+- Le détecteur n'inflige pas de dégâts ; ses évolutions amplifient les autres armes.
+- La prise du facehugger est courte, annoncée et interruptible par un tir.
+- Les dégâts aux PNJ affectent l'objectif ; personne ne disparaît hors écran sans raison.
+
+## 7. Tests de build
+
+- Chaque arme aux rangs 1, 4, 8 et évoluée contre 1, 100 et 500 ennemis : DPS, coût CPU, lisibilité, taille des projectiles.
+- Builds extrêmes : 6 tourelles ; feu seul ; défense seule ; aucun passif offensif ; tout détecteur.
+- Un build « sentinelles » tient une défense mais avance lentement ; le feu domine en couloir et perd contre les cibles rapides hors cône ; la précision sert contre les élites.
+- La Reine doit être battable avec au moins 6 builds différents, et l'extraction possible sans arme particulière.

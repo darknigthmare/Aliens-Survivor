@@ -1,18 +1,46 @@
 # 05 — Roadmap, backlog, audit et définition de livraison
 
-## État initial constaté le 29/11/2026
-Dépôt initial : seul README « # Aliens-Survivor ». Toute la bible ajoutée est de la **spécification**. Aucun sprite, animation, stage, combat, executable, test de jeu ni progression jouable n'est ici certifié.
+## État au 5 décembre 2026 (prototype v1.20)
 
-## Jalons
+Le dépôt n'est plus une bible seule (constat initial du 29/11/2026). Il contient un prototype web jouable, ses tests Node et des sprites intégrés. Rien n'est certifié 1:1, équilibré ni testé en playtest externe.
+
+| Domaine | Existant vérifiable | Manque principal |
+| --- | --- | --- |
+| Boucle survivor | Extraction, Archives : tir auto, XP, 3 offres, 1 renouvellement, 6+6, rangs 8/5, élites, coffres, évolutions, extraction | Partie de 5 min, 180 ennemis max, pas de méta |
+| Arsenal | 13 armes avec comportement, mallette, bruiteur, sentinelle | Capacités de héros, choix d'évolution, aimant d'XP |
+| Héros | Marine, Hicks, Hudson, Ripley, Vasquez, Drake, Rain sélectionnables | Hudson sans arme létale (COH-18), aucun passif signature |
+| Bestiaire | Œuf, Facehugger, Chestburster, Guerrier, Drone, Reine (contrat), Spitter, 20 rôles KESTREL, Working Joe | Praetorian, Runner, morts et démembrements |
+| Lieux | Avant-poste de test, Chambre de la Reine, Sévastopol, Auriga/Betty, Renaissance, 5 expéditions | Carte de Survie par secteur (Hadley's Hope) |
+| Méta | Sauvegarde de partie versionnée | Profil, crédits, déblocages, directives |
+
+Audit complet : [153_AUDIT_COHERENCE_CONCEPT_V121](153_AUDIT_COHERENCE_CONCEPT_V121.md).
+
+## Recentrage v1.21 : priorités
+
+Tant que les lots R1–R3 ne sont pas livrés, **aucun nouveau contrat narratif, monde d'expédition ou chapitre d'audit de références** n'est ouvert, sauf pour un asset en production.
+
 | Lot | Priorité | Résultat vérifiable | Contrôle |
 | --- | --- | --- | --- |
-| 00 — Bible | P0 | vision, filmographie, roster, armes, plans, règles art, matrice statut | liens, ID, cohérence |
-| 01 — Vertical slice | P0 | 1 Marine, 1 arme, 1 passif, 3 ennemis, 1 couloir+1 grande salle, mini-boss, XP et survie 6 min | parcours gamepad/clavier |
-| 02 — Arsenal | P0 | 6 armes, 6 passifs, 3 évolutions, HUD, acide, motion tracker, drops | tests logique, équilibrage |
-| 03 — Colonie | P0 | 3 zones enchainées Hadley's Hope + nid, objectives, sentinelles, 2 personnages de plus | test d'extraction |
-| 04 — Survivors 1.0 | P1 | 8+ personnages, Reine boss, 12+ armes, 12+ passifs, 4+ niveaux/variantes, mode standard et infini | QA complète |
-| 05 — Chapitres film | P2 | Nostromo, Fiorina, Auriga, Covenant, Romulus, chacun distinct | matrice de références |
-| 06 — Extensions | P2+ | variantes originales, coop, missions scénarisées, éditeur de défis | tests et revue de droits |
+| R1 — Partie de 30 min | P0 | Survie Hadley's Hope de 30 min, directeur à respiration, courbe d'XP v1.21, extraction à 25 min | 10 seeds simulées + 3 playtests filmés |
+| R2 — Héros distincts | P0 | Passif signature + capacité active pour les 7 héros jouables ; Hudson au M41A | Tests unitaires + partie complète par héros |
+| R3 — Densité | P0 | Benchmark 500 ennemis, plafond relevé selon la mesure, pooling | Rapport de performance publié |
+| R4 — Méta | P0 | Profil, crédits, 9 réquisitions, déblocages des héros | Création de profil, mort, extraction, remboursement |
+| R5 — Opérations | P1 | Chambre de la Reine et Route de la Betty avec horde continue et montée de niveau | Règle « pas de mode sans build » |
+| R6 — Carte de campagne | P1 | Les expéditions deviennent le choix de secteur ; tir automatique | Parcours manette |
+| R7 — Continuités | P1 | Extraction mono-continuité, Archives mixte avec bandeau | Revue de contenu par chapitre |
+| R8 — Chapitre *Alien* (1979) | P2 | Nostromo, arsenal artisanal, Big Chap en boss d'évitement | Matrice de références |
+
+## Jalons historiques (v0.1)
+
+| Lot | Priorité | Résultat vérifiable | État v1.20 |
+| --- | --- | --- | --- |
+| 00 — Bible | P0 | vision, filmographie, roster, armes, plans, règles art, matrice statut | Fait, refondu en v1.21 |
+| 01 — Vertical slice | P0 | 1 Marine, 1 arme, 1 passif, 3 ennemis, couloir + grande salle, mini-boss, XP, 6 min | Dépassé (prototype) |
+| 02 — Arsenal | P0 | 6 armes, 6 passifs, 3 évolutions, HUD, acide, détecteur, drops | Atteint en prototype, non équilibré |
+| 03 — Colonie | P0 | 3 zones enchaînées de Hadley's Hope + nid, objectifs, sentinelles, 2 personnages de plus | Partiel : zones en expédition, pas en Survie |
+| 04 — Survivors 1.0 | P1 | 8+ personnages, Reine boss, 12+ armes, 12+ passifs, 4+ niveaux, standard + infini | Ouvert |
+| 05 — Chapitres film | P2 | Nostromo, Fiorina, Auriga, Covenant, Romulus | Décors partiels, sans boucle de Survie |
+| 06 — Extensions | P2+ | variantes originales, coop, éditeur de défis | Ouvert |
 
 Ces quantités sont des cibles de production, **pas un % d'avancement**.
 

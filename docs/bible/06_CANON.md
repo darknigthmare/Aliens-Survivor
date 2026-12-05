@@ -12,8 +12,17 @@ Une **source primaire** sert à établir une apparence ou un événement visible
 | P12 | Prometheus (2012) | vaisseau, archéologie, créatures spécifiques | P2 |
 | C17 | Alien: Covenant (2017) | Covenant, créatures et équipage spécifiques | P2 |
 | F24 | Alien: Romulus (2024) | station de recherche, survie, créatures spécifiques | P2 |
+| G14 | Alien: Isolation (2014, jeu) | Sévastopol, Working Joes, détecteur Seegson ; contrat Transit de maintenance | P2, Archives |
+| G21 | Aliens: Fireteam Elite (2021, jeu) | Précédents de gameplay (poste de soins, rôles) ; aucun visuel repris | Référence de design |
 | EXT | Jeux, comics, romans et références secondaires licenciées | armures, créatures et variantes uniquement après vérification des droits et des sources | P2+ |
 | ORI | créations originales lore-friendly | colonies inédites, personnel, boss et anomalies cohérentes | P2+ |
+
+## Règle de mélange des continuités (v1.21)
+
+- **Un chapitre = une continuité.** Le contrat Extraction d'un chapitre n'affiche que les héros, armes, ennemis et décors de sa source, plus les créations originales explicitement rattachées à ce chapitre.
+- **Archives = simulation mixte.** Tout croisement (Rain à Hadley's Hope, Working Joe face à des Guerriers, rôles KESTREL dans le nid) y est autorisé, avec un bandeau « Simulation » à l'écran.
+- **Écart constaté v1.20** : Extraction mélange Rain/F44AA (F24), Spitter (EXT), rôles KESTREL (ORI) et un synthétique de sécurité. À corriger (COH-09, [chapitre 153](153_AUDIT_COHERENCE_CONCEPT_V121.md)).
+- Une **évolution d'arme**, une **capacité de héros** ou un **passif** est toujours ADAPTED_GAMEPLAY ou ORI_LORE_FRIENDLY, jamais VERIFIED_FILM.
 
 ## Sources publiques de départ
 - 20th Century Studios — Aliens : https://www.20thcenturystudios.com/movies/aliens

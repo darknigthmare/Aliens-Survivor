@@ -1,27 +1,36 @@
 # 02 — Bible de contenu : personnages, ennemis, lieux et modes
 
-**Légende** : [F86] film *Aliens* (1986) ; [F79] film *Alien* (1979) ; [F92] *Alien 3* ; [F97] *Resurrection* ; [F24] *Romulus* ; [EXT] univers étendu ou jeux à documenter ; [ORI] création originale lore-friendly. Tous les éléments ci-dessous sont **PLANIFIÉS, non livrés**.
+**Légende** : [G14] jeu *Alien: Isolation* (2014) ; [F86] film *Aliens* (1986) ; [F79] film *Alien* (1979) ; [F92] *Alien 3* ; [F97] *Resurrection* ; [F24] *Romulus* ; [EXT] univers étendu ou jeux à documenter ; [ORI] création originale lore-friendly. Sauf mention « Jouable » (prototype v1.20, sans validation artistique ni équilibrage), tous les éléments ci-dessous sont **planifiés, non livrés**.
 
-## Personnages jouables — première sélection
-| Personnage | Source | Arme de départ proposée | Classe / spécificité | Limite narrative |
-| --- | --- | --- | --- | --- |
-| Ellen Ripley | F79/F86 | Lance-flammes ou fusil M41A selon chapitre | survivante, sang-froid, évacuation | équipement dépend de la séquence |
-| Cpl. Dwayne Hicks | F86 | M41A Pulse Rifle | commandement, stabilité, escouade | éviter l'armure inventée |
-| Pvt. Jenette Vasquez | F86 | M56 Smartgun | suppression lourde, saturation | grand système d'arme à répliquer |
-| Pvt. William Hudson | F86 | M41A Pulse Rifle | capteur, panic-burst temporaire | état/personnalité de scène distinct |
-| Sgt. Apone | F86 | M41A Pulse Rifle | autorité, couverture | silhouette et casque propres |
-| Pvt. Mark Drake | F86 | M56 Smartgun | thermique, suppression | distinguer de Vasquez |
-| Pvt. Robert Frost | F86 | M41A Pulse Rifle | charges et explosifs contrôlés | vérification source équipement |
-| Cpl. Dietrich | F86 | M41A Pulse Rifle | soutien / médikit envisagé | vérifier armes vues |
-| Pfc. Wierzbowski | F86 | Pulse Rifle (à confirmer) | endurance | référence visuelle nécessaire |
-| Pfc. Crowe | F86 | Pulse Rifle (à confirmer) | mobilité | détails visuels à auditer |
-| Lt. Gorman | F86 | arme courte (à confirmer) | logistique, renfort | ne pas inventer rôle militaire |
-| Bishop | F86 | appareil / drone **non canonique de gameplay** | analyse, support | synthétique : ne pas supposer un guerrier armé |
-| Newt | F86 | aucune arme de Marine | survie/esquive **mode narratif** | ne pas en faire une unité de combat standard |
-| Colonial Marine A/B/C | ORI | équipement CMC référencé | classes personnalisables | design original compatible |
-| Civilian Engineer / Medic | ORI | défense minimale | réparation/soins | pas de héros surnaturels |
+## Personnages jouables
 
-La roster inclut des simulations d'archives permettant de jouer des personnages qui ne coexistent pas chronologiquement. Les morts de l'histoire originale ne sont jamais réécrites comme des faits canoniques.
+État au prototype v1.20. « Jouable » signifie sélectionnable en Extraction ou Archives avec sa silhouette ; aucune capacité propre n'est encore codée (COH-10). Fiches de capacités : [07_ABILITIES §5](07_ABILITIES.md).
+
+| Personnage | Source | Arme de départ (cible) | Rôle de build | Prototype v1.20 | Limite narrative |
+| --- | --- | --- | --- | --- | --- |
+| Marine colonial | ORI | Au choix | Polyvalent | Jouable | Design original compatible CMC |
+| Cpl. Dwayne Hicks | F86 | M41A | Balistique, commandement | Jouable | Pas d'armure inventée |
+| Pvt. Jenette Vasquez | F86 | M56 | Anti-élite, saturation | Jouable | Harnais et canon à respecter |
+| Pvt. Mark Drake | F86 | M56 | Suppression, contrôle | Jouable | Se distinguer de Vasquez |
+| Pvt. William Hudson | F86 | **M41A** + M314 en capacité | Détection, embuscades | Jouable, mais au M314 seul (**COH-18**) | Le détecteur ne tue pas |
+| Ellen Ripley | F79/F86 | M240 fixé au M41A | Incendiaire, survie | Jouable (tenue de la descente au nid) | Équipement selon la séquence |
+| Rain Carradine | F24 | F44AA | Mobilité, contrôle | Jouable en Extraction/Archives | **Archives uniquement** à terme (COH-09) |
+| Sgt. Apone | F86 | M41A | Escouade | Prévu | Silhouette et casque propres |
+| Pvt. Robert Frost | F86 | Grenades | Explosifs | Prévu | Vérifier l'équipement vu |
+| Cpl. Dietrich | F86 | Pistolet | Soins | Prévu | Vérifier les armes vues |
+| Pfc. Wierzbowski | F86 | M41A (à confirmer) | Endurance | Prévu | Référence visuelle nécessaire |
+| Pfc. Crowe | F86 | M41A (à confirmer) | Mobilité | Prévu | Détails visuels à auditer |
+| Lt. Gorman | F86 | Pistolet | Logistique | Prévu | Ne pas inventer de rôle militaire |
+| Bishop | F86 | Sentinelle | Déployables | Prévu | Synthétique : pas un guerrier armé |
+| Newt | F86 | Aucune | Mode Récit seulement | Hors Survie | Jamais une unité de combat |
+| Technicienne de Sévastopol | ORI (cadre G14) | Matraque | Contrat Transit | Jouable dans son contrat | Personnage original |
+| Technicien de l'Auriga | ORI (cadre F97) | Aucune | Contrat Betty | Jouable dans son contrat | Personnage original |
+| Civil ingénieur / médecin | ORI | Défense minimale | Réparation, soins | Prévu | Pas de héros surnaturel |
+
+**PNJ** : Andy (F24), au pupitre de Renaissance, n'est pas jouable.
+Les simulations Archives permettent de jouer des personnages qui ne coexistent pas. Les morts de l'histoire originale ne sont jamais réécrites comme des faits.
+
+**Écart registre** : `data/characters.json` ne contient ni Rain ni les techniciens, et donne le M41A à Hudson alors que le prototype lui donne le M314 (BL-COH-11).
 
 ## Bestiaire par écosystème
 | Catégorie | Référence | Comportement | Asset minimum |
@@ -41,6 +50,8 @@ La roster inclut des simulations d'archives permettant de jouer des personnages 
 | Android hostile | chapitre spécifique | tirs/équipements | références et traitement séparés |
 | Hôte infecté | scène/chapitre | objectif de secours plutôt qu'ennemi générique | règles narratives et sensibles |
 | Créature ORI « éclaireur de conduit » | ORI | repli, attaque surprise | document original + distinction du canon |
+
+**Rang dans la horde** (01_GAMEPLAY §10) : Œuf = contrôle de zone ; Facehugger, Chestburster = rapide ; Drone, Guerrier = masse ; Praetorian = élite ; Reine, Newborn, Offspring = boss ; Spitter = contrôle de zone ; sortie de conduit = embuscade.
 
 Pour chaque entrée : danger, PV, vitesse, hitbox, coût de budget de vague, immunités justifiées, priorité de visée, états et transitions, nombre d'animations, VFX acide, sons, statut référence.
 

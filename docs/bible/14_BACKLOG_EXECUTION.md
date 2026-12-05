@@ -58,3 +58,24 @@ Formule de couverture documentaire possible : dossiers avec source vérifiable /
 - Toute erreur de référence déclenche `needs_review`, jamais une promotion silencieuse à `verified`.
 - Tests requis : une run entière, difficulté max, boss, extraction, pause, hors ligne, reprise, mobile, manette, lisibilité et droits de distribution.
 
+
+## Recentrage sur le concept (v1.21)
+
+Tickets issus de l'audit [153](153_AUDIT_COHERENCE_CONCEPT_V121.md). Statut de départ : `spec_only` pour tous.
+
+| Ticket | Écart | Livrable | Critère d'acceptation |
+| --- | --- | --- | --- |
+| BL-COH-01 | COH-01 | Mode Survie de 30 min sur Hadley's Hope | 10 seeds simulées atteignent 25:00 sans blocage ; extraction ouverte à 25:00 ; boss avant 30:00 |
+| BL-COH-02 | COH-02 | Horde continue + montée de niveau dans Chambre de la Reine et Route de la Betty | Au moins 10 montées de niveau dans une Opération de 15 min |
+| BL-COH-03 | COH-03 | Tir automatique dans les expéditions ; visée manuelle en option | Expédition terminable sans touche de tir |
+| BL-COH-04 | COH-04 | Benchmark 100/500/1 500 ennemis | Rapport : images/s, ms par tick, machine, navigateur, commit |
+| BL-COH-05 | COH-05 | « Pas feutrés » limité à un secteur | Aucune partie ne peut se terminer sans combattre en Survie |
+| BL-COH-06 | COH-06 | Carte de campagne : expédition → choix de secteur → Survie | Un secteur choisi lance la partie correspondante |
+| BL-COH-07 | COH-07 | Profil méta, crédits, réquisitions, déblocages (22_MODES) | Critères de 22 §10 |
+| BL-COH-08 | COH-08 | Carte de Survie par secteur, blocs fixes + modules | Graphe de circulation valide sur 100 seeds |
+| BL-COH-09 | COH-09 | Extraction mono-continuité ; bandeau « Simulation » en Archives | Revue : aucun élément hors continuité en Extraction |
+| BL-COH-10 | COH-10 | Passif signature + capacité active pour 7 héros | Test unitaire par capacité ; partie complète par héros |
+| BL-COH-11 | COH-11 | Champ `prototype_status` dans les registres ; validateur adapté ; Rain, F44AA, techniciens, mallette, bruiteur ajoutés ; Hudson au M41A | `validate_bible.py` accepte `prototype_status` et refuse toujours toute revendication `production_status` non prouvée |
+| BL-COH-18 | COH-18 | Hudson démarre au M41A ; M314 en capacité signature | Simulation Hudson en Extraction : plus de 0 élimination en 60 s |
+| BL-COH-19 | — | Choix explicite quand plusieurs évolutions sont admissibles | Test : deux armes admissibles → panneau de choix |
+| BL-COH-20 | — | Aimant d'XP en caisse commune ; « Écarter » et « Passer » en montée de niveau | Tests unitaires + sauvegarde |
