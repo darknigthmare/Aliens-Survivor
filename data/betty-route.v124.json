@@ -1,0 +1,226 @@
+{
+  "version": "v1.24",
+  "node": "v22.23.5",
+  "seeds": 10,
+  "enemyCap": 140,
+  "method": "Bot invulnérable guidé par champ de distance vers l'objectif courant, interagit, tourne autour du point pendant le maintien, ramasse les coffres à moins de 260 px, prend la première offre ; décolle dès que la Betty est prête.",
+  "limits": "Ne mesure ni la difficulté (le bot ne meurt pas), ni la lisibilité, ni le plaisir. Ne remplace pas un playtest filmé.",
+  "acceptance": {
+    "Route de la Betty": {
+      "criterion": "3 objectifs tenus, décollage, au moins 10 montées de niveau sur chaque seed",
+      "passed": true
+    }
+  },
+  "rows": [
+    {
+      "seed": 3000,
+      "state": "won",
+      "seconds": 672,
+      "objectivesDoneAt": [
+        181,
+        427,
+        670
+      ],
+      "upgrades": 13,
+      "finalLevel": 14,
+      "levelAt": {
+        "180": 2,
+        "360": 8,
+        "540": 10
+      },
+      "kills": 1392,
+      "peakEnemies": 67,
+      "elitesSpawned": 2,
+      "damageTaken": 670
+    },
+    {
+      "seed": 10919,
+      "state": "won",
+      "seconds": 672,
+      "objectivesDoneAt": [
+        181,
+        427,
+        670
+      ],
+      "upgrades": 17,
+      "finalLevel": 18,
+      "levelAt": {
+        "180": 3,
+        "360": 8,
+        "540": 11
+      },
+      "kills": 1382,
+      "peakEnemies": 70,
+      "elitesSpawned": 2,
+      "damageTaken": 635
+    },
+    {
+      "seed": 18838,
+      "state": "won",
+      "seconds": 672,
+      "objectivesDoneAt": [
+        181,
+        427,
+        670
+      ],
+      "upgrades": 15,
+      "finalLevel": 16,
+      "levelAt": {
+        "180": 2,
+        "360": 8,
+        "540": 11
+      },
+      "kills": 1381,
+      "peakEnemies": 75,
+      "elitesSpawned": 2,
+      "damageTaken": 888
+    },
+    {
+      "seed": 26757,
+      "state": "won",
+      "seconds": 672,
+      "objectivesDoneAt": [
+        181,
+        427,
+        670
+      ],
+      "upgrades": 13,
+      "finalLevel": 14,
+      "levelAt": {
+        "180": 3,
+        "360": 8,
+        "540": 10
+      },
+      "kills": 1383,
+      "peakEnemies": 73,
+      "elitesSpawned": 2,
+      "damageTaken": 766
+    },
+    {
+      "seed": 34676,
+      "state": "won",
+      "seconds": 672,
+      "objectivesDoneAt": [
+        181,
+        427,
+        670
+      ],
+      "upgrades": 15,
+      "finalLevel": 16,
+      "levelAt": {
+        "180": 2,
+        "360": 9,
+        "540": 13
+      },
+      "kills": 1386,
+      "peakEnemies": 75,
+      "elitesSpawned": 2,
+      "damageTaken": 928
+    },
+    {
+      "seed": 42595,
+      "state": "won",
+      "seconds": 672,
+      "objectivesDoneAt": [
+        181,
+        427,
+        670
+      ],
+      "upgrades": 15,
+      "finalLevel": 16,
+      "levelAt": {
+        "180": 3,
+        "360": 7,
+        "540": 10
+      },
+      "kills": 1380,
+      "peakEnemies": 80,
+      "elitesSpawned": 2,
+      "damageTaken": 574
+    },
+    {
+      "seed": 50514,
+      "state": "won",
+      "seconds": 672,
+      "objectivesDoneAt": [
+        181,
+        427,
+        670
+      ],
+      "upgrades": 12,
+      "finalLevel": 13,
+      "levelAt": {
+        "180": 2,
+        "360": 8,
+        "540": 10
+      },
+      "kills": 1375,
+      "peakEnemies": 71,
+      "elitesSpawned": 2,
+      "damageTaken": 529
+    },
+    {
+      "seed": 58433,
+      "state": "won",
+      "seconds": 672,
+      "objectivesDoneAt": [
+        181,
+        427,
+        670
+      ],
+      "upgrades": 15,
+      "finalLevel": 16,
+      "levelAt": {
+        "180": 3,
+        "360": 9,
+        "540": 13
+      },
+      "kills": 1374,
+      "peakEnemies": 72,
+      "elitesSpawned": 2,
+      "damageTaken": 1337
+    },
+    {
+      "seed": 66352,
+      "state": "won",
+      "seconds": 672,
+      "objectivesDoneAt": [
+        181,
+        427,
+        670
+      ],
+      "upgrades": 14,
+      "finalLevel": 15,
+      "levelAt": {
+        "180": 3,
+        "360": 9,
+        "540": 11
+      },
+      "kills": 1381,
+      "peakEnemies": 75,
+      "elitesSpawned": 2,
+      "damageTaken": 1033
+    },
+    {
+      "seed": 74271,
+      "state": "won",
+      "seconds": 672,
+      "objectivesDoneAt": [
+        181,
+        427,
+        670
+      ],
+      "upgrades": 14,
+      "finalLevel": 15,
+      "levelAt": {
+        "180": 3,
+        "360": 8,
+        "540": 11
+      },
+      "kills": 1381,
+      "peakEnemies": 72,
+      "elitesSpawned": 2,
+      "damageTaken": 728
+    }
+  ]
+}

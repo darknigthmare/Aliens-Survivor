@@ -32,6 +32,7 @@ for name in skills:
 for path in ["data/characters.json", "data/weapons.json", "data/stages.json"]:
     check_file(path)
 
+PROTOTYPE_STATUSES = {"absent", "prototype_partial", "prototype_tested"}
 registries = {}
 for name, collection in [("characters", "characters"), ("weapons", "weapons"), ("stages", "stages")]:
     path = ROOT / "data" / (name + ".json")
@@ -51,6 +52,9 @@ for name, collection in [("characters", "characters"), ("weapons", "weapons"), (
                 errors.append(f"INVALID ID: {it['id']}")
             if it.get("production_status") != "planned" or it.get("gameplay_status") != "spec_only":
                 errors.append(f"UNVERIFIED DELIVERY CLAIM: {it['id']}")
+            # prototype_status describes the browser prototype only (tests), never production.
+            if it.get("prototype_status", "absent") not in PROTOTYPE_STATUSES:
+                errors.append(f"INVALID PROTOTYPE STATUS: {it['id']}")
         registries[name] = items
     except (ValueError, KeyError, TypeError) as exc:
         errors.append(f"INVALID REGISTRY: {name}: {exc}")
@@ -59,6 +63,8 @@ weapon_ids = {i["id"] for i in registries.get("weapons", [])}
 for person in registries.get("characters", []):
     if person["starting_weapon"] != "none" and person["starting_weapon"] not in weapon_ids:
         errors.append("UNKNOWN STARTING WEAPON: " + person["id"])
+    if person.get("backup_weapon") is not None and person["backup_weapon"] not in weapon_ids:
+        errors.append("UNKNOWN BACKUP WEAPON: " + person["id"])
 
 readme = ROOT / "README.md"
 if readme.exists():

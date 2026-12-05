@@ -1,5 +1,76 @@
 # Aliens: Survivor · Guide du prototype
 
+## Jouer la v1.26 : secteurs de film, escouades, sons, Dossiers
+
+- **Survie par film** : la carte change selon le film (salles renommées, piliers, 3 à 5 pièces du film tirées par seed). Relais, extraction et sas restent aux mêmes endroits.
+- **Escouades humaines** (commandos, mercenaires, soldats de l’UPP, marshals) : le chef tire et commande une salve ; deux flanqueurs vous contournent ; les autres se mettent à couvert pendant leur rechargement.
+- **Sons** : les armes de la franchise ont un son synthétisé par type de tir (cliquez ou appuyez sur une touche pour activer l’audio).
+- **Déblocages** : les 10 héros v1.25 sont verrouillés en Survie jusqu’à leur succès (liste dans le panneau « Dossier du Marine »). Ils restent libres dans les autres contrats.
+- **Dossiers** : le panneau affiche les fiches découvertes et leur classement. L’Exploration libre (`expedition.html`) enregistre les mondes et zones parcourus, sans XP ni crédits.
+- Banc de densité avec les ennemis de la franchise : `index.html?densite=500&franchise=1`.
+
+Détail et mesures : [159](../docs/bible/159_V126_SECTEURS_ESCOUADES_DOSSIERS.md).
+
+## Jouer la v1.25 : franchise, classes USCM, Survie par film
+
+- **Survie par film** (menu « Survie par film » ou Accueil → Survie par film) : Nostromo, Fiorina 161, Auriga, LV-223, Origae-6, Renaissance. Seuls les menaces, armes et héros du film (plus les créations originales) sont proposés. Élite final du film à 24:00.
+- **Nouveaux héros** : choisissez l’arme de départ, puis le personnage (Apone et Dietrich au M41A, Frost aux grenades, Gorman et Ferro au pistolet, Bishop au détecteur, Call au pistolet du Betty, Walter au fusil du Covenant, Éclaireur au M42A, Technicien aux mines). Capacité : **Espace**.
+- **Archives** : après 45 s, la simulation mêle les ennemis de toute la franchise ; le HUD affiche « Franchise n ».
+- Lignes pointillées : un bond, une charge ou un tir arrive. Anneau jaune : l’ennemi éclate au contact. Arc clair : garde frontale (dégâts ×0,5 de face).
+
+Détail, classement des sources et mesures : [158](../docs/bible/158_V125_FRANCHISE.md).
+
+## Jouer la v1.24 : convoi APC, Route de la Betty, horde en monde ouvert
+
+- **Survie : convoi APC** (menu Survie) : l’APC tire dès le départ. L’élite finale arrive à 34:00 ; l’extraction à bord ouvre à 35:00. Crédits ×1,2.
+- **Opération : Route de la Betty** (menu Opérations) : rejoignez la balise et appuyez sur **E** pour lancer chaque maintien (console 3:00, disjoncteur 4:00, pré-vol 4:00). Chaque maintien ouvre le sas suivant ; embarquez sur la rampe avec **E**.
+- **Expédition de survie** : Accueil → Cartographie → « Expédition de survie » (`expedition.html?monde=hadley-horde`). Le tir est automatique. Choisissez les cartes avec **1–3** ou un clic. Après 15:00, rejoignez la plateforme coloniale.
+- **Dossier du Marine** : jusqu’à 3 directives (débloquées par succès), niveau d’alerte 0–5, défi quotidien (Survie à graine du jour, sans crédits).
+
+Détail et mesures : [157](../docs/bible/157_V124_CONTRATS_META.md).
+
+## Jouer la v1.23 : réquisitions, Écarter/Passer, Opération
+
+- **Dossier du Marine** (sous la zone de jeu) : crédits, achat et remboursement des réquisitions permanentes, déblocages. Les crédits se gagnent en Survie et en Extraction ; ils sont doublés en cas d’extraction et gardés en cas de mort. Le profil reste sur l’appareil.
+- En Survie, Marine et Rain sont disponibles d’office ; les autres héros, le M56 et le M240 se débloquent par succès. Les autres contrats restent libres.
+- Montée de niveau : **R** renouvelle, **B** puis une carte l’écarte pour la partie, **X** passe contre 10 % d’XP.
+- **Opération : Chambre de la Reine** (menu Opérations) : appelez le monte-charge, tenez 12:00 contre la horde loin de la ponte, puis réarmez la sécurité et embarquez.
+- Accueil → **Cartographie** : la carte de campagne lance la Survie ou l’Opération d’un secteur. Les expéditions sont regroupées sous « Exploration libre ».
+
+Détail et mesures : [156](../docs/bible/156_META_OPERATION_V123.md).
+
+## Jouer la v1.22 : secteur, meutes et coffres
+
+Chaque Survie tire un secteur : de nouvelles salles (Dortoirs, Laboratoire, Station radio, Réservoirs), des raccourcis et des barricades autour de l’avant-poste.
+- Les Guerriers arrivent en meutes.
+- Après 8:00, un anneau ambré « CONDUIT » annonce une chute du plafond 1,5 s à l’avance.
+- Les élites viennent par deux puis par trois et entrent en frénésie sous 40 % de PV.
+- Après 15:00, les œufs s’accumulent dans les nids.
+
+Pour le butin :
+- Marcher sur un coffre d’élite l’ouvre : évolution, choix entre évolutions, ou rangs d’arme.
+- Les caisses **+** soignent ; les caisses **◎** aspirent tous les échantillons.
+- Une arme au rang 8 fait apparaître son passif d’évolution dans les choix.
+
+Détail et mesures : [155](../docs/bible/155_SECTEUR_HORDE_V122.md).
+
+Banc de rendu : `/prototype/index.html?densite=300`. Le résultat est exposé dans `window.densityBench` et `node scripts/bench_render.cjs` le mesure.
+
+## Jouer la v1.21 : Survie 30 min et capacités
+
+Dans **Contrat**, le groupe **Survie** propose **Survie (30 min)**, **Extraction (6 min)** et **Archives · simulation**. Les exercices sont rangés sous **Entraînement**.
+- La Survie dure 30 minutes. Les vagues montent, culminent puis s’apaisent toutes les trois minutes. Une élite arrive toutes les deux minutes.
+- L’élite finale apparaît à 24:00. L’extraction ouvre à 25:00, une fois le relais activé et l’élite abattue. À 30:00, la colonie passe en purge.
+
+Chaque personnage a un passif et une capacité. **Espace**, **LT/L2** ou le bouton **Capacité** la déclenche, puis le bouton affiche la recharge.
+- Hudson garde son détecteur et part avec un M41A de secours.
+- Rain et le F44AA ne sont proposés qu’en Archives.
+- Extraction et Survie ne présentent que des menaces d’*Aliens* (1986).
+
+Détail, valeurs et mesures : [154](../docs/bible/154_SURVIE_CAPACITES_V121.md). Les mesures se rejouent avec :
+- `node scripts/sim_survival_seeds.mjs 10` ;
+- `node scripts/bench_density.mjs 600`.
+
 ## Jouer la v1.20
 
 À l’accueil, **Le dépôt de Remus** mène à Renaissance. Prélevez le cryocarburant, réglez la température et activez les **Pas feutrés** dans la jonction. Rappelez le monte-charge sur le pont de fret. Dans **Extraction** ou **Archives**, le F44AA permet de sélectionner Rain. **H**, **RB/R1** ou le bouton de la mallette permet de poser et de reprendre les soins. [Commandes, montée de niveau et sources](../docs/bible/152_RENAISSANCE_V120.md)

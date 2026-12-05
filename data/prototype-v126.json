@@ -1,0 +1,559 @@
+{
+  "version": "1.26",
+  "notes": "Prototype v1.26 (bible 159). Statuts = tests Node et simulations par bot ; aucun playtest humain, aucun équilibrage validé, aucune fidélité visuelle ou sonore revendiquée.",
+  "filmSectors": {
+    "mission_survival_f79": {
+      "film": "F79",
+      "place": "USCSS Nostromo",
+      "canon": "ori",
+      "layout": "ori_inspired_by_place",
+      "labels": [
+        "SOUTE B",
+        "PASSERELLE",
+        "INFIRMERIE",
+        "SALLE DES MACHINES",
+        "SAS DU NARCISSUS",
+        "PONT C"
+      ],
+      "fill": [
+        [
+          26,
+          14,
+          2,
+          2
+        ],
+        [
+          12,
+          26,
+          2,
+          2
+        ]
+      ],
+      "modules": [
+        "f79_cuisine",
+        "f79_mother",
+        "f79_conduits",
+        "f79_moteurs",
+        "f79_hypersommeil",
+        "f79_sas"
+      ],
+      "loops": [
+        "f79_conduits",
+        "f79_moteurs",
+        "f79_hypersommeil",
+        "f79_sas"
+      ],
+      "nests": [
+        "f79_cuisine",
+        "f79_moteurs"
+      ],
+      "visual": "procedural_canvas_prototype",
+      "prototype_status": "prototype_tested",
+      "production_status": "planned"
+    },
+    "mission_survival_f92": {
+      "film": "F92",
+      "place": "Fiorina 161",
+      "canon": "ori",
+      "layout": "ori_inspired_by_place",
+      "labels": [
+        "RÉFECTOIRE",
+        "INFIRMERIE",
+        "COULOIR DES CELLULES",
+        "ENTREPÔT",
+        "BAIE DE CHARGEMENT",
+        "ABATTOIR"
+      ],
+      "fill": [
+        [
+          26,
+          8,
+          2,
+          2
+        ],
+        [
+          57,
+          13,
+          2,
+          2
+        ]
+      ],
+      "modules": [
+        "f92_fonderie",
+        "f92_refectoire",
+        "f92_cellules",
+        "f92_chapelle",
+        "f92_tunnels",
+        "f92_conduit_plomb"
+      ],
+      "loops": [
+        "f92_fonderie",
+        "f92_tunnels",
+        "f92_conduit_plomb"
+      ],
+      "nests": [
+        "f92_fonderie",
+        "f92_cellules"
+      ],
+      "visual": "procedural_canvas_prototype",
+      "prototype_status": "prototype_tested",
+      "production_status": "planned"
+    },
+    "mission_survival_f97": {
+      "film": "F97",
+      "place": "USM Auriga",
+      "canon": "ori",
+      "layout": "ori_inspired_by_place",
+      "labels": [
+        "HANGAR DE LA BETTY",
+        "PONT DE COMMANDE",
+        "INFIRMERIE",
+        "LABORATOIRE",
+        "QUAI D'ÉVACUATION",
+        "SOUTE"
+      ],
+      "fill": [
+        [
+          33,
+          7,
+          2,
+          2
+        ],
+        [
+          8,
+          24,
+          2,
+          2
+        ]
+      ],
+      "modules": [
+        "f97_clonage",
+        "f97_cuisine",
+        "f97_gymnase",
+        "f97_confinement",
+        "f97_puits",
+        "f97_quai_betty"
+      ],
+      "loops": [
+        "f97_cuisine",
+        "f97_gymnase",
+        "f97_puits"
+      ],
+      "nests": [
+        "f97_clonage",
+        "f97_confinement"
+      ],
+      "visual": "procedural_canvas_prototype",
+      "prototype_status": "prototype_tested",
+      "production_status": "planned"
+    },
+    "mission_survival_p12": {
+      "film": "P12",
+      "place": "LV-223, installation des Ingénieurs",
+      "canon": "ori",
+      "layout": "ori_inspired_by_place",
+      "labels": [
+        "RAMPE D'ACCÈS",
+        "CHAMBRE DU DÔME",
+        "LABORATOIRE MOBILE",
+        "GALERIE",
+        "PRAIRIE (PROMETHEUS)",
+        "CRYPTE"
+      ],
+      "fill": [
+        [
+          37,
+          6,
+          2,
+          2
+        ],
+        [
+          14,
+          24,
+          2,
+          2
+        ]
+      ],
+      "modules": [
+        "p12_ampoules",
+        "p12_tete",
+        "p12_galeries",
+        "p12_cartographie",
+        "p12_couloir",
+        "p12_puits"
+      ],
+      "loops": [
+        "p12_galeries",
+        "p12_couloir",
+        "p12_puits"
+      ],
+      "nests": [
+        "p12_ampoules",
+        "p12_cartographie"
+      ],
+      "visual": "procedural_canvas_prototype",
+      "prototype_status": "prototype_tested",
+      "production_status": "planned"
+    },
+    "mission_survival_c17": {
+      "film": "C17",
+      "place": "Origae-6 (planète des Ingénieurs)",
+      "canon": "ori",
+      "layout": "ori_inspired_by_place",
+      "labels": [
+        "ATTERRISSEUR",
+        "CITADELLE",
+        "PLACE",
+        "ATELIER",
+        "NAVETTE",
+        "COUR"
+      ],
+      "fill": [
+        [
+          26,
+          13,
+          2,
+          2
+        ],
+        [
+          48,
+          23,
+          1,
+          2
+        ]
+      ],
+      "modules": [
+        "c17_champ",
+        "c17_necropole",
+        "c17_atelier_david",
+        "c17_vaisseau",
+        "c17_place",
+        "c17_sentier"
+      ],
+      "loops": [
+        "c17_champ",
+        "c17_place",
+        "c17_sentier"
+      ],
+      "nests": [
+        "c17_champ",
+        "c17_necropole"
+      ],
+      "visual": "procedural_canvas_prototype",
+      "prototype_status": "prototype_tested",
+      "production_status": "planned"
+    },
+    "mission_survival_f24": {
+      "film": "F24",
+      "place": "Station Renaissance (Romulus et Remus)",
+      "canon": "ori",
+      "layout": "ori_inspired_by_place",
+      "labels": [
+        "QUAI DU CORBELAN",
+        "CONTRÔLE",
+        "MÉDICAL",
+        "LABORATOIRE",
+        "ASCENSEUR",
+        "MAINTENANCE"
+      ],
+      "fill": [
+        [
+          33,
+          14,
+          2,
+          2
+        ],
+        [
+          9,
+          25,
+          1,
+          1
+        ]
+      ],
+      "modules": [
+        "f24_cryo",
+        "f24_gravite",
+        "f24_corbelan",
+        "f24_romulus",
+        "f24_couloir_acide",
+        "f24_conduit_remus"
+      ],
+      "loops": [
+        "f24_gravite",
+        "f24_couloir_acide",
+        "f24_conduit_remus"
+      ],
+      "nests": [
+        "f24_cryo",
+        "f24_romulus"
+      ],
+      "visual": "procedural_canvas_prototype",
+      "prototype_status": "prototype_tested",
+      "production_status": "planned"
+    }
+  },
+  "heroUnlocks": [
+    {
+      "id": "crew:sergeant_apone",
+      "condition": "Extraire (Survie ou Extraction) avec 6 armes équipées",
+      "source": "bible_22",
+      "prototype_status": "prototype_tested"
+    },
+    {
+      "id": "crew:robert_frost",
+      "condition": "Tuer 200 ennemis avec des explosifs en une partie",
+      "source": "bible_22",
+      "prototype_status": "prototype_tested"
+    },
+    {
+      "id": "crew:cpl_dietrich",
+      "condition": "Soigner 300 PV avec la mallette ou la trousse en une partie",
+      "source": "bible_22",
+      "prototype_status": "prototype_tested"
+    },
+    {
+      "id": "crew:lieutenant_gorman",
+      "condition": "Ouvrir 3 caisses en une partie",
+      "source": "bible_22",
+      "prototype_status": "prototype_tested"
+    },
+    {
+      "id": "crew:cpl_ferro",
+      "condition": "Terminer la Route de la Betty",
+      "source": "ori",
+      "prototype_status": "prototype_tested"
+    },
+    {
+      "id": "crew:bishop",
+      "condition": "Survivre 20 min avec le détecteur équipé",
+      "source": "ori",
+      "prototype_status": "prototype_tested"
+    },
+    {
+      "id": "crew:annalee_call",
+      "condition": "Gagner la Survie de l'Auriga (F97)",
+      "source": "ori",
+      "prototype_status": "prototype_tested"
+    },
+    {
+      "id": "crew:walter",
+      "condition": "Gagner la Survie d'Origae-6 (C17)",
+      "source": "ori",
+      "prototype_status": "prototype_tested"
+    },
+    {
+      "id": "crew:class_scout",
+      "condition": "Éliminer 1 500 contacts en une partie",
+      "source": "ori",
+      "prototype_status": "prototype_tested"
+    },
+    {
+      "id": "crew:class_tech",
+      "condition": "Porter une arme de soutien au rang 8",
+      "source": "ori",
+      "prototype_status": "prototype_tested"
+    }
+  ],
+  "patternAudio": {
+    "cues": [
+      "spread",
+      "pierce",
+      "burst",
+      "rocket",
+      "cone",
+      "melee",
+      "zone"
+    ],
+    "recipes": {
+      "spread": {
+        "noise": {
+          "type": "lowpass",
+          "freq": 1800,
+          "q": 0.7,
+          "dur": 0.16
+        },
+        "tone": {
+          "wave": "square",
+          "from": 140,
+          "to": 60,
+          "dur": 0.09
+        },
+        "gain": 0.55,
+        "gap": 0.09
+      },
+      "pierce": {
+        "noise": {
+          "type": "highpass",
+          "freq": 2600,
+          "q": 1.2,
+          "dur": 0.07
+        },
+        "tone": {
+          "wave": "sawtooth",
+          "from": 1400,
+          "to": 420,
+          "dur": 0.1
+        },
+        "gain": 0.45,
+        "gap": 0.06
+      },
+      "burst": {
+        "noise": {
+          "type": "bandpass",
+          "freq": 1200,
+          "q": 1.5,
+          "dur": 0.05
+        },
+        "tone": {
+          "wave": "square",
+          "from": 220,
+          "to": 160,
+          "dur": 0.04
+        },
+        "gain": 0.4,
+        "gap": 0.035
+      },
+      "rocket": {
+        "noise": {
+          "type": "lowpass",
+          "freq": 700,
+          "q": 0.5,
+          "dur": 0.45
+        },
+        "tone": {
+          "wave": "sawtooth",
+          "from": 90,
+          "to": 260,
+          "dur": 0.35
+        },
+        "gain": 0.6,
+        "gap": 0.2
+      },
+      "cone": {
+        "noise": {
+          "type": "bandpass",
+          "freq": 520,
+          "q": 0.6,
+          "dur": 0.28
+        },
+        "tone": null,
+        "gain": 0.5,
+        "gap": 0.12
+      },
+      "melee": {
+        "noise": {
+          "type": "highpass",
+          "freq": 3500,
+          "q": 3,
+          "dur": 0.12
+        },
+        "tone": {
+          "wave": "square",
+          "from": 60,
+          "to": 60,
+          "dur": 0.12,
+          "crackle": true
+        },
+        "gain": 0.4,
+        "gap": 0.1
+      },
+      "zone": {
+        "noise": {
+          "type": "lowpass",
+          "freq": 380,
+          "q": 0.9,
+          "dur": 0.5
+        },
+        "tone": {
+          "wave": "sine",
+          "from": 70,
+          "to": 45,
+          "dur": 0.4
+        },
+        "gain": 0.5,
+        "gap": 0.25
+      }
+    },
+    "method": "webaudio_synthesis",
+    "samples": 0,
+    "canon": "ori",
+    "prototype_status": "prototype_tested",
+    "production_status": "planned"
+  },
+  "humanSquads": {
+    "roles": [
+      "leader",
+      "flank_left",
+      "flank_right",
+      "suppress"
+    ],
+    "settings": {
+      "radius": 260,
+      "flankAngle": 0.9817477042468103,
+      "coverStep": 56,
+      "coverTicks": 24,
+      "volley": 20,
+      "flankRing": 190,
+      "flankPatience": 90
+    },
+    "savedFields": [],
+    "canon": "ori",
+    "prototype_status": "prototype_tested"
+  },
+  "dossiers": {
+    "reachable": 243,
+    "byCanon": {
+      "canon_film": 146,
+      "licensed_game": 24,
+      "ori": 70,
+      "extended": 3
+    },
+    "review": "à revoir",
+    "worldPlaces": true,
+    "prototype_status": "prototype_tested"
+  },
+  "densityFranchise": {
+    "mix": 35,
+    "report": "data/density-franchise.v126.json",
+    "largestWithinBudget": 1449
+  },
+  "measurements": {
+    "vulnerableBot": "data/vulnerable-bot.v126.json",
+    "filmSurvivals": "data/film-survivals.v126.json",
+    "densityFranchise": "data/density-franchise.v126.json",
+    "vulnerableAcceptance": {
+      "BL-COH-32 (bot)": {
+        "criterion": "horde en monde ouvert : au moins 3 seeds sur 5 terminées par le bot vulnérable",
+        "passed": true,
+        "measured": "5/5"
+      },
+      "BL-COH-37 (bot)": {
+        "criterion": "mesure rapportée sur 3 seeds par Survie de film (pas de seuil fixé par la bible)",
+        "passed": true,
+        "measured": "F86 (référence Hadley) 0/3, F79 0/3, F92 0/3, F97 0/3, P12 2/3, C17 1/3, F24 0/3"
+      }
+    },
+    "filmStructural": {
+      "Survie par film": {
+        "criterion": "chaque film et chaque seed : 25:00 atteint, élite finale à 24:00 avec la silhouette du boss du film, extraction à 25:00, aucune menace hors du film",
+        "passed": true
+      }
+    }
+  },
+  "tuning": {
+    "weapons": [
+      "weapon_nostromo_incinerator",
+      "weapon_fiorina_lead",
+      "weapon_johner_gun"
+    ],
+    "timings": {
+      "charger": {
+        "cooldown": [
+          210,
+          280
+        ]
+      }
+    }
+  },
+  "balance_status": "not_measured_with_players"
+}

@@ -4,7 +4,53 @@
 
 **Bible de jeu et prototype v1.20**
 
-Dans **Le dépôt de Remus**, Rain prélève du cryocarburant et traverse la jonction Remus–Romulus parmi cinq facehuggers pour rejoindre le monte-charge. En **Extraction** ou **Archives**, équipez Rain du F44AA et posez la mallette avec **H**. Les réquisitions de niveau permettent d’en augmenter la capacité ou de refaire son stock. [Parcours, équipement et références de la v1.20](docs/bible/152_RENAISSANCE_V120.md)
+**Bible v1.21 — recentrage sur le concept.** Un audit compare le dépôt au concept d'origine : un survivor-like à la *Vampire Survivors* dans l'univers Alien. La boucle tir automatique, XP, montée de niveau et évolutions existe dans Extraction et Archives, mais les parties durent 5 min, Hudson part sans arme létale et plusieurs contrats récents n'ont pas de horde. La vision, la boucle de 30 min, l'arsenal, les héros, la courbe d'XP, la méta-progression et la roadmap sont réécrits en conséquence. [Audit de cohérence](docs/bible/153_AUDIT_COHERENCE_CONCEPT_V121.md) · [Index de la bible](docs/bible/README.md)
+
+**Prototype v1.26 — une carte par film, escouades humaines, sons par arme, Dossiers.**
+- Chaque **Survie par film** a son propre secteur : 6 pièces originales inspirées du lieu (Nostromo, Fiorina 161, Auriga, LV-223, Origae-6, Renaissance), tirées par seed autour du relais et de l’extraction communs. Décor Canvas marqué « prototype ».
+- Les escouades humaines se mettent à couvert, contournent le Marine et tirent en salve sur ordre du chef.
+- Un son et un effet synthétisés par type de tir (gerbe, perforant, rafale, roquette, flamme, arc électrique, zone en fusion). Aucun échantillon importé.
+- Les 10 héros v1.25 se débloquent en Survie par un succès en jeu. 243 fiches de Dossiers classées (film, jeu, univers étendu, création originale) ; l’Exploration libre enregistre les lieux visités.
+- Un bot **vulnérable** (sans soin) mesure la difficulté : il en a résulté le réglage de 3 armes de départ et de la charge du Runner. Aucun playtest humain. [Détail et mesures](docs/bible/159_V126_SECTEURS_ESCOUADES_DOSSIERS.md)
+
+**Prototype v1.25 — la franchise en ennemis, classes USCM, armes manquantes, Survie par film.**
+- 36 nouveaux ennemis des films et des jeux licenciés (sans AvP), chacun classé film, jeu, univers étendu ou création originale. Xénos, créatures de *Prometheus* et *Covenant*, synthétiques hostiles (Ash, David, Rook…), escouades humaines (Weyland-Yutani, UPP, Seegson).
+- Bishop, Call et Walter jouables, et aussi en copies reprogrammées ennemies (création originale). Apone, Frost, Dietrich, Gorman et Ferro jouables, plus deux classes originales (Éclaireur, Technicien).
+- 16 armes manquantes : Ithaca 37, U1, M42A, SADAR, M41A-E2, incinérateur du Nostromo, aiguillon électrique, plomb de Fiorina, armes de l’Auriga, de *Prometheus*, du Covenant et de Sévastopol.
+- Une **Survie de 30 min par film** (horde du film seul, boss du film à 24:00), jouée en v1.25 sur le secteur de Hadley’s Hope (secteurs de film en v1.26). Les Archives mêlent tout.
+- Dessins Canvas procéduraux marqués « prototype » : aucune fidélité visuelle revendiquée. Bot invulnérable seulement ; aucun playtest humain. [Franchise, classement et mesures](docs/bible/158_V125_FRANCHISE.md)
+
+**Prototype v1.24 — convoi APC, Route de la Betty, horde en monde ouvert, méta complète.**
+- **Survie : convoi APC** : 40 min avec l’APC en soutien dès le départ, extraction à bord à 35:00, crédits ×1,2.
+- **Opération : Route de la Betty** : carte originale de l’Auriga, du hangar à la Betty. Trois objectifs à tenir sous la horde *Aliens* (1986). Sur 10 seeds simulées : 12 à 17 montées de niveau.
+- **Expédition de survie** dans le monde ouvert de Hadley’s Hope : vagues, XP, cartes, tir automatique sans touche, extraction à 15:00. Sur 5 seeds : 18 à 24 montées de niveau. Difficulté non calibrée.
+- Méta : 6 directives, niveau d’alerte 0–5, défi quotidien, Dossiers. Hudson au M41A rang 3 avec « Marquage » : ses dégâts subis rejoignent ceux des autres héros.
+- Opération de la Reine allégée, avec une chambre tirée par seed (galeries, colonnes de résine). Caisses, alertes et décors sont des dessins Canvas de prototype.
+- Bots invulnérables seulement ; aucun playtest humain. [Contrats, méta et mesures](docs/bible/157_V124_CONTRATS_META.md)
+
+**Prototype v1.23 — méta-progression et Opération de la Reine.**
+- Profil local : crédits de réquisition, 9 réquisitions permanentes remboursables (plafond +35 %), déblocages des héros, score. La mort garde les crédits.
+- En montée de niveau : « Écarter » (B) retire une carte pour la partie, « Passer » (X) donne 10 % d’XP.
+- Nouveau contrat **Opération : Chambre de la Reine** : 12 min de horde pendant la descente du monte-charge, puis la Reine. 16 à 20 montées de niveau sur 10 seeds simulées.
+- Carte de campagne dans l’accueil ; les expéditions deviennent « Exploration libre », mode bonus sans XP ni crédits ; « Pas feutrés » limité à un secteur.
+- Partie complète simulée pour chaque héros : en v1.23, Hudson subissait 5 à 10 fois plus de dégâts que les autres (corrigé en v1.24). Aucun playtest humain. [Méta, Opération et mesures](docs/bible/156_META_OPERATION_V123.md)
+
+**Prototype v1.22 — secteur modulaire et horde.**
+- La Survie tire un secteur par seed : 6 modules originaux et des barricades, validés sur 1 000 seeds.
+- Les Guerriers arrivent en meutes ; des embuscades par conduits sont annoncées.
+- Les élites viennent en groupe et entrent en frénésie ; des nids d’œufs se forment après 15:00.
+- Les coffres s’ouvrent au contact, avec un choix d’évolution ; les caisses donnent des soins ou un aimant d’XP.
+- Le plafond passe à 260 après une mesure du rendu.
+- Sur 10 seeds simulées, la densité (259 actifs en fin de partie) et la courbe d’XP (niveau 39–45 à 25:00) suivent la bible. Aucun playtest humain. [Secteur, horde et mesures](docs/bible/155_SECTEUR_HORDE_V122.md)
+
+**Prototype v1.21 — Survie 30 min et capacités.**
+- Nouveau contrat **Survie (30 min)** : vagues qui respirent, élite finale à 24:00, extraction à 25:00.
+- Chaque personnage a un passif et une capacité (Espace, LT/L2).
+- Hudson part avec un M41A de secours.
+- Extraction et Survie ne mélangent plus les continuités ; les Archives sont signalées comme simulation, et les exercices sont regroupés sous « Entraînement ».
+- 10 seeds simulées atteignent 25:00 sans blocage. Le rythme d'XP et la densité restent sous les cibles et aucun playtest humain n'a encore eu lieu. [Survie, capacités et mesures](docs/bible/154_SURVIE_CAPACITES_V121.md)
+
+Dans **Le dépôt de Remus**, Rain prélève du cryocarburant et traverse la jonction Remus–Romulus parmi cinq facehuggers pour rejoindre le monte-charge. En **Archives**, équipez Rain du F44AA et posez la mallette avec **H**. Les réquisitions de niveau permettent d’en augmenter la capacité ou de refaire son stock. [Parcours, équipement et références de la v1.20](docs/bible/152_RENAISSANCE_V120.md)
 
 Dans **La route de la Betty**, la fuite se poursuit au-delà du quai. Esquivez la charge du nageur des cuisines, montez dans la soute et larguez les amarres depuis le cockpit. Dans les contrats **Extraction** et **Archives**, Ripley avec son M240, Hicks au M41A et Hudson au M314 rejoignent Vasquez et Drake. À Sévastopol, le bruiteur détourne les Working Joes pendant la remise en service du tram. [Équipage, équipements et expédition v1.19](docs/bible/151_EQUIPAGE_BETTY_V119.md)
 
@@ -32,6 +78,7 @@ Le Marine alterne deux appuis de marche avec le M41A ou les mains libres selon s
 
 ## Parcours de lecture
 
+0. [Index de la bible](docs/bible/README.md) et [audit de cohérence v1.21](docs/bible/153_AUDIT_COHERENCE_CONCEPT_V121.md)
 1. [Vision, périmètre et règles](docs/bible/00_VISION.md)
 2. [Boucle de jeu, combat et progression](docs/bible/01_GAMEPLAY.md)
 3. [Personnages, bestiaire, cartes et modes](docs/bible/02_CONTENT.md)
@@ -39,7 +86,7 @@ Le Marine alterne deux appuis de marche avec le M41A ou les mains libres selon s
 5. [Architecture et données](docs/bible/04_TECH.md)
 6. [Roadmap, audits et critères de livraison](docs/bible/05_ROADMAP.md)
 7. [Matrice de références et continuités](docs/bible/06_CANON.md)
-8. [Skills **en jeu**, évolutions et équilibrage](docs/bible/07_ABILITIES.md)
+8. [Armes, passifs, évolutions et héros](docs/bible/07_ABILITIES.md) · [Modes et méta-progression](docs/bible/22_MODES_META_ECONOMY.md)
 9. [Liaison documentée Alien_base](docs/bible/08_ALIEN_BASE.md) — identités partagées, aucun gameplay transféré.
 10. [Bestiaire, comportements et boss](docs/bible/09_ENEMIES_BOSSES.md) — machines d'état, phases, télémétrie.
 11. [Architecture des niveaux](docs/bible/10_STAGES_MISSIONS.md) — vraies salles, portes, couloirs et zones vastes.

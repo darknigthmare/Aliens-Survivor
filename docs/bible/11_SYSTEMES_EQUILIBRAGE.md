@@ -71,3 +71,75 @@ Les ressources en partie = XP, soins, munitions d'équipement, dispositifs tacti
 - Tests du radar : aucune fausse information décisive, alertes audio possibles sans flash/avec surdité.
 - Anti-softlock extraction si une porte est détruite, boss coincé, ou un joueur sauvegarde au mauvais instant.
 
+
+## Calibrage d'une partie de 30 minutes (v1.21)
+
+Cette section remplace l'hypothèse de 25 min par le format de 00_VISION §9. Les chiffres restent **à mesurer** ; le prototype v1.20 condense la partie en 5 min (voir [153](153_AUDIT_COHERENCE_CONCEPT_V121.md), COH-01).
+
+### 1. Courbe d'XP
+
+Seuil actuel **[proto]** : `needed(L) = 8 + 6(L−1) + 4·max(0, L−3)`. Il est conservé jusqu'au niveau 20 pour garder des montées rapides en début de partie. Au-delà, proposition :
+
+```text
+needed(L) = 8 + 6(L−1) + 4·max(0, L−3) + 12·max(0, L−20) + floor(0,5·max(0, L−40)²)
+```
+
+| Niveau | Seuil actuel | Seuil proposé | XP cumulée proposée | Moment visé |
+| ---: | ---: | ---: | ---: | --- |
+| 5 | 40 | 40 | 112 | 1:30 |
+| 10 | 90 | 90 | 462 | 5:00 |
+| 20 | 190 | 190 | 1 912 | 11:00 |
+| 25 | 240 | 300 | 3 192 | 15:00 |
+| 30 | 290 | 410 | 5 022 | 19:00 |
+| 40 | 390 | 630 | 10 332 | 25:00 |
+| 50 | 490 | 900 | 18 032 | Infini |
+
+Un build complet (5 armes ajoutées, 42 rangs d'armes, 30 rangs de passifs) demande environ 77 montées de niveau : il ne doit jamais être atteint avant l'extraction en Survie. C'est voulu : les derniers choix restent significatifs.
+
+### 2. XP par ennemi
+
+| Tier | Exemples | XP (cible) | Remarque |
+| --- | --- | ---: | --- |
+| Fretin | Facehugger, Chestburster | 1 | **[proto]** variable selon le type |
+| Adulte | Drone, Guerrier | 3 | **[proto]** `xp:3` |
+| Spécialiste | Spitter, rôles KESTREL | 5 | |
+| Élite | Guerrier blindé, Praetorian | 25 + caisse | |
+| Boss | Reine | 150 + caisse boss | **[proto]** Reine `xp:8` en Chambre de la Reine |
+
+L'XP des ennemis augmente de +1 toutes les 10 minutes pour compenser l'allongement de la courbe sans inflation de PV.
+
+### 3. Densité cible
+
+| Minute | Ennemis actifs (cible) | Apparitions / min (cible) | Élites | Remarque |
+| --- | ---: | ---: | --- | --- |
+| 0–2 | 10–30 | 20–40 | — | Apprentissage |
+| 2–5 | 30–60 | 40–80 | 1 à 3:00 | Première caisse |
+| 5–10 | 60–120 | 80–150 | 1 toutes les 2 min | Conduits actifs |
+| 10–15 | 100–180 | 150–220 | 2 simultanés | Premières évolutions |
+| 15–20 | 150–300 | 200–300 | 2–3 | Nid, œufs en grappes |
+| 20–25 | 200–400 | 250–400 | Élites lourds | Siège |
+| 25–30 | 300–500 | 300–500 | Boss | Extraction |
+
+**[proto v1.22, mesuré]** meutes, plafond 260 et 2 échantillons par adulte : sur 10 seeds, pic de 259 actifs entre 20 et 25 min, niveaux 39–45 à 25:00, conformes à ce tableau et à §1 ([155 §6](155_SECTEUR_HORDE_V122.md)). Mesure précédente v1.21 : 10 seeds simulées plafonnaient à 76–87 actifs et au niveau 31 à 25:00 ([154 §4](154_SURVIE_CAPACITES_V121.md)) : densité et XP sous cible.
+
+**[proto]** plafond `ENEMY_CAP = 180`, intervalle d'apparition `max(22, 100 − ⌊s/4⌋)` ticks. Les paliers au-delà de 180 actifs exigent la mesure de performance de 24_TECH_QA_RELEASE avant d'être activés. Si la machine de référence n'atteint pas 60 images/s, on garde la pression par la composition (plus d'élites, plus de rapides), pas en cachant des ennemis.
+
+### 4. Directeur : la respiration
+
+```text
+pression(t) = base(t) × difficulté × facteurAlerte × cycle(t)
+cycle(t)    = montée 60–150 s (0,7 → 1,3), pic 20–40 s (1,5), accalmie 15–30 s (0,35)
+```
+
+Pendant l'accalmie, le détecteur continue d'afficher des contacts lointains et les conduits émettent des sons sans apparition. Une accalmie ne survient jamais pendant un boss ou à moins de 60 s de l'ouverture de l'extraction. Mesure de conformité : sur 10 seeds, au moins 6 accalmies par partie, aucune de plus de 40 s.
+
+### 5. Caisses
+
+| Caisse | Source | Contenu | Fréquence cible |
+| --- | --- | --- | --- |
+| Commune | Ennemis (0,5 %), décor | Soin 25 PV, aimant d'XP, 50 crédits | 8–12 par partie |
+| Élite | Chaque élite | 1 évolution admissible, sinon 1–3 rangs | 10–14 par partie |
+| Réquisition | Largage à 10:00 et 20:00 sur balise | Choix parmi 3 objets tactiques | 2 |
+| Boss | Reine | Évolution + déblocage | 1 |
+
+**[proto v1.22]** en Survie : caisses communes (soins ou aimant d'échantillons, 0,16 % des éliminations, 6–16 par partie simulée) et coffres d'élite au contact (évolution, choix si plusieurs, sinon 1–3 rangs) — [155 §4](155_SECTEUR_HORDE_V122.md). Les autres contrats gardent les coffres à ouvrir avec Interagir. La caisse de réquisition et la caisse de boss restent à faire.

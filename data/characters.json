@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "notes": "Design proposals. Exact visual/weapon references require verification; no in-game implementation.",
+  "notes": "Design proposals. Exact visual/weapon references require verification. prototype_status records what the browser prototype runs (tests, not production); production_status stays 'planned'.",
   "characters": [
     {
       "id": "ellen_ripley",
@@ -11,7 +11,8 @@
       "canon_status": "film_character_gameplay_adaptation",
       "production_status": "planned",
       "gameplay_status": "spec_only",
-      "visual_reference_status": "unverified"
+      "visual_reference_status": "unverified",
+      "prototype_status": "prototype_tested"
     },
     {
       "id": "dwayne_hicks",
@@ -22,7 +23,8 @@
       "canon_status": "film_character_gameplay_adaptation",
       "production_status": "planned",
       "gameplay_status": "spec_only",
-      "visual_reference_status": "unverified"
+      "visual_reference_status": "unverified",
+      "prototype_status": "prototype_tested"
     },
     {
       "id": "jenette_vasquez",
@@ -33,18 +35,22 @@
       "canon_status": "film_character_gameplay_adaptation",
       "production_status": "planned",
       "gameplay_status": "spec_only",
-      "visual_reference_status": "unverified"
+      "visual_reference_status": "unverified",
+      "prototype_status": "prototype_tested"
     },
     {
       "id": "william_hudson",
       "name": "William Hudson",
       "continuity": "F86",
       "role": "tracker",
-      "starting_weapon": "weapon_m41a",
+      "starting_weapon": "weapon_motion_tracker",
       "canon_status": "film_character_gameplay_adaptation",
       "production_status": "planned",
       "gameplay_status": "spec_only",
-      "visual_reference_status": "unverified"
+      "visual_reference_status": "unverified",
+      "prototype_status": "prototype_tested",
+      "backup_weapon": "weapon_m41a",
+      "start_note": "COH-18 : le M314 reste l’arme principale (dessins de Hudson), un M41A de secours occupe un emplacement de soutien. Adaptation de gameplay."
     },
     {
       "id": "sergeant_apone",
@@ -55,7 +61,8 @@
       "canon_status": "film_character_gameplay_adaptation",
       "production_status": "planned",
       "gameplay_status": "spec_only",
-      "visual_reference_status": "unverified"
+      "visual_reference_status": "unverified",
+      "prototype_status": "prototype_tested"
     },
     {
       "id": "mark_drake",
@@ -66,18 +73,20 @@
       "canon_status": "film_character_gameplay_adaptation",
       "production_status": "planned",
       "gameplay_status": "spec_only",
-      "visual_reference_status": "unverified"
+      "visual_reference_status": "unverified",
+      "prototype_status": "prototype_tested"
     },
     {
       "id": "robert_frost",
-      "name": "Robert Frost",
+      "name": "Ricco Frost",
       "continuity": "F86",
       "role": "demolition",
-      "starting_weapon": "weapon_m41a",
+      "starting_weapon": "weapon_grenades",
       "canon_status": "film_character_gameplay_adaptation",
       "production_status": "planned",
       "gameplay_status": "spec_only",
-      "visual_reference_status": "unverified"
+      "visual_reference_status": "unverified",
+      "prototype_status": "prototype_tested"
     },
     {
       "id": "cpl_dietrich",
@@ -88,7 +97,8 @@
       "canon_status": "film_character_gameplay_adaptation",
       "production_status": "planned",
       "gameplay_status": "spec_only",
-      "visual_reference_status": "unverified"
+      "visual_reference_status": "unverified",
+      "prototype_status": "prototype_tested"
     },
     {
       "id": "bishop",
@@ -99,7 +109,8 @@
       "canon_status": "film_character_gameplay_adaptation",
       "production_status": "planned",
       "gameplay_status": "spec_only",
-      "visual_reference_status": "unverified"
+      "visual_reference_status": "unverified",
+      "prototype_status": "prototype_tested"
     },
     {
       "id": "lieutenant_gorman",
@@ -110,7 +121,8 @@
       "canon_status": "film_character_gameplay_adaptation",
       "production_status": "planned",
       "gameplay_status": "spec_only",
-      "visual_reference_status": "unverified"
+      "visual_reference_status": "unverified",
+      "prototype_status": "prototype_tested"
     },
     {
       "id": "newt",
@@ -121,7 +133,8 @@
       "canon_status": "film_character_gameplay_adaptation",
       "production_status": "planned",
       "gameplay_status": "spec_only",
-      "visual_reference_status": "unverified"
+      "visual_reference_status": "unverified",
+      "prototype_status": "absent"
     },
     {
       "id": "colonial_marine_original",
@@ -132,7 +145,8 @@
       "canon_status": "original",
       "production_status": "planned",
       "gameplay_status": "spec_only",
-      "visual_reference_status": "unverified"
+      "visual_reference_status": "unverified",
+      "prototype_status": "prototype_tested"
     }
   ]
 }

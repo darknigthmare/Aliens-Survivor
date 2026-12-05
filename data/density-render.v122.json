@@ -1,0 +1,99 @@
+{
+  "version": "v1.22",
+  "browser": "Chromium 158.0.8127.88 headless",
+  "cpus": 4,
+  "platform": "linux",
+  "viewport": "1280×900, DPR 1",
+  "scope": "Simulation + rendu Canvas 2D, Guerriers immortels dans un rayon de 900 px. Rastérisation logicielle : borne basse.",
+  "rows": [
+    {
+      "requested": 100,
+      "placed": 100,
+      "frames": 480,
+      "fps": 60,
+      "meanFrameMs": 16.67,
+      "p95FrameMs": 16.8,
+      "holds60": true,
+      "holds30": true,
+      "errors": []
+    },
+    {
+      "requested": 180,
+      "placed": 180,
+      "frames": 481,
+      "fps": 60,
+      "meanFrameMs": 16.67,
+      "p95FrameMs": 16.7,
+      "holds60": true,
+      "holds30": true,
+      "errors": []
+    },
+    {
+      "requested": 250,
+      "placed": 250,
+      "frames": 477,
+      "fps": 59.5,
+      "meanFrameMs": 16.81,
+      "p95FrameMs": 16.8,
+      "holds60": true,
+      "holds30": true,
+      "errors": []
+    },
+    {
+      "requested": 300,
+      "placed": 300,
+      "frames": 475,
+      "fps": 59.3,
+      "meanFrameMs": 16.88,
+      "p95FrameMs": 16.8,
+      "holds60": true,
+      "holds30": true,
+      "errors": []
+    },
+    {
+      "requested": 350,
+      "placed": 350,
+      "frames": 442,
+      "fps": 55.3,
+      "meanFrameMs": 18.1,
+      "p95FrameMs": 33.3,
+      "holds60": false,
+      "holds30": true,
+      "errors": []
+    },
+    {
+      "requested": 400,
+      "placed": 400,
+      "frames": 461,
+      "fps": 57.5,
+      "meanFrameMs": 17.39,
+      "p95FrameMs": 16.8,
+      "holds60": true,
+      "holds30": true,
+      "errors": []
+    },
+    {
+      "requested": 500,
+      "placed": 500,
+      "frames": 332,
+      "fps": 41.4,
+      "meanFrameMs": 24.15,
+      "p95FrameMs": 33.4,
+      "holds60": false,
+      "holds30": true,
+      "errors": []
+    },
+    {
+      "requested": 1500,
+      "placed": 1500,
+      "frames": 128,
+      "fps": 15.9,
+      "meanFrameMs": 62.76,
+      "p95FrameMs": 66.8,
+      "holds60": false,
+      "holds30": false,
+      "errors": []
+    }
+  ],
+  "decision": "Survie : plafond 260 (300 tient 60 im/s au p95, marge pour tirs, acide et effets). Autres contrats : 180."
+}

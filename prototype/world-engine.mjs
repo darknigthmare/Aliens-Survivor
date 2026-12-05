@@ -7,6 +7,7 @@ import {signalField} from "./field-cues.mjs";
 import {advanceTracker,stowTracker} from "./world-tracker.mjs";
 import {VEHICLE_TYPES, makeVehicle, stepVehicle, findExit, toggleFlight} from "./world-vehicles.mjs";
 import {WARRIOR, WARRIOR_DIRECTIONS, TICK, initialWarriorMotion, warriorDirection} from "./core.mjs";
+import {hordeState,stepHorde,validHorde} from "./world-horde.mjs";
 
 const RADIUS = 0.43;
 export const WARRIOR_METRES_PER_PIXEL = .048;
@@ -61,6 +62,7 @@ export function beginWorld(world) {
     ...(world.id==="renaissance" ? {liftCalledAt:null,thermalSetAt:null} : {}),
     ...(world.survey ? {survey:{stormAt:null,scannedAt:-100,origin:null}} : {}),
     ...(world.operations ? {operations:{phase:"idle",elapsed:0}} : {}),
+    ...(world.horde ? {horde:hordeState()} : {}),
     shots:[],impacts:[],checked:[],visited:[zone],result:"playing",kills:0};
 }
 
@@ -119,14 +121,15 @@ export function decodeWorld(text, world) {
       (s.result==="complete" && (s.checked.length!==world.objectives.length || s.zone!==world.extraction.zone)))) return null;
   if (world.id==="renaissance" && !validRenaissanceSave(s)) return null;
   if (world.survey && !validSurveySave(world,s)) return null;
+  if (world.horde ? !validHorde(s.horde,world.zones.map(z=>z.id)) : Object.hasOwn(s,"horde")) return null;
   if (s.trackerOn===undefined) s.trackerOn=false;
   if (typeof s.trackerOn!=="boolean" || (s.trackerOn && (s.seat!==-1 || world.survey || world.unarmed))) return null;
-  s.shots=[]; s.impacts=[]; s.player.moving=false;
+  s.shots=[]; s.impacts=[]; delete s.tracers; s.player.moving=false;
   return s;
 }
 
 export function encodeWorld(s) {
-  return JSON.stringify({...s,shots:[],impacts:[]});
+  return JSON.stringify({...s,shots:[],impacts:[],tracers:undefined});
 }
 
 export function vehicleNear(s) {
@@ -233,6 +236,8 @@ export function interact(world,s) {
     signalField(s,"radio",action.x,action.y);
     return action.label+" ✓";
   }
+  // Expédition de survie : seule la horde (15:00 puis plateforme) termine la partie.
+  if (world.horde) return "Tenez jusqu’à 15:00 : le dropship ne descendra pas avant.";
   s.result="complete";
   signalField(s,"extract",s.player.x,s.player.y);
   return "Extraction réussie.";
@@ -354,6 +359,8 @@ function advanceShots(s,zone,dt) {
 
 export function stepWorld(world,s,input,dt) {
   if (s.result!=="playing" || !Number.isFinite(dt) || dt<=0) return;
+  // Expédition de survie : le monde attend le choix d'une carte de niveau.
+  if (world.horde && s.horde.offers.length) return;
   dt=Math.min(dt,.05);
   const zone=getZone(world,s.zone), v=activeVehicle(s), p=s.player;
   const awaitingCabin=world.id==="renaissance" && liftWait(s)>0;
@@ -368,7 +375,8 @@ export function stepWorld(world,s,input,dt) {
   } else {
     if (s.trackerOn && input.fire) stowTracker(s);
     const dx=input.x||0,dy=input.y||0,len=Math.max(1,Math.hypot(dx,dy));
-    const quiet=world.id==="renaissance" && !!input.quiet;
+    // BL-COH-05 (v1.23): « Pas feutrés » is a one-sector modifier (zone.quietSector), never a whole-mode rule.
+    const quiet=!!zone.quietSector && !!input.quiet;
     const oldX=p.x,oldY=p.y, speed=quiet?1.9:zone.airWells?(input.sprint?3.8:3.05):input.sprint?7:4.5;
     slide(zone,p,dx/len*speed*dt,dy/len*speed*dt,RADIUS);
     const travel=Math.hypot(p.x-oldX,p.y-oldY);
@@ -406,14 +414,14 @@ export function stepWorld(world,s,input,dt) {
     const pos=actor(s), d=distance(e,pos);
     e.moving=false;
     if (e.kind==="romulus_hugger") {
-      advanceRomulusHugger(zone,s,e,dt,(x,y,r)=>blocked(zone,x,y,r),(a,b)=>clearSight(zone,a,b),!!input.quiet);
+      advanceRomulusHugger(zone,s,e,dt,(x,y,r)=>blocked(zone,x,y,r),(a,b)=>clearSight(zone,a,b),!!zone.quietSector && !!input.quiet);
       continue;
     }
     if (e.kind==="swimmer" && zone.airWells) {
       advanceSwimmer(zone,s,e,dt,(x,y,r)=>blocked(zone,x,y,r),(a,b)=>clearSight(zone,a,b));
       continue;
     }
-    if (world.id==="hadley" && e.kind==="warrior" && !v) {
+    if ((world.site??world.id)==="hadley" && e.kind==="warrior" && !v) {
       advanceHadleyWarrior(zone,s,e,d,dt);
       continue;
     }
@@ -428,6 +436,7 @@ export function stepWorld(world,s,input,dt) {
       if(d<(v?2.8:1.2) && !s.hurt){s.hp=Math.max(0,s.hp-(v?3:9));s.hurt=.9;if(!s.hp)s.result="lost";}
     }
   }
+  if (world.horde && s.result==="playing") s.tracers=stepHorde(world,s,dt,{blocked,clearSight});
   if (s.result==="playing") advanceOperations(world,s,dt);
   if (s.result==="playing") advanceTracker(s,dt);
 }

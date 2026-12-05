@@ -1,7 +1,7 @@
 const DEAD_ZONE = 0.20;
 const MENU_THRESHOLD = 0.6;
 const buttons = {
-  confirm: 0, door: 1, reload: 2, deploy: 3, noisemaker: 4, medical: 5, pause: 9,
+  confirm: 0, door: 1, reload: 2, deploy: 3, noisemaker: 4, medical: 5, ability: 6, pause: 9,
   up: 12, down: 13, left: 14, right: 15
 };
 

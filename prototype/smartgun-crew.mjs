@@ -9,7 +9,18 @@ export const COLONIAL_CREW = Object.freeze({
   dwayne_hicks: "Dwayne Hicks",
   ellen_ripley: "Ellen Ripley",
   william_hudson: "William Hudson",
-  rain_carradine: "Rain Carradine"
+  rain_carradine: "Rain Carradine",
+  // v1.25 : classes USCM, synthétiques jouables et classes génériques (heroes.mjs).
+  sergeant_apone: "Sgt. Al Apone",
+  robert_frost: "Pvt. Ricco Frost",
+  cpl_dietrich: "Cpl. Dietrich",
+  lieutenant_gorman: "Lt. Gorman",
+  cpl_ferro: "Cpl. Ferro",
+  bishop: "Bishop",
+  annalee_call: "Annalee Call",
+  walter: "Walter",
+  class_scout: "Éclaireur",
+  class_tech: "Technicien"
 });
 
 const equipment = {
@@ -18,7 +29,17 @@ const equipment = {
   dwayne_hicks: "weapon_m41a",
   ellen_ripley: "weapon_m240",
   william_hudson: "weapon_motion_tracker",
-  rain_carradine: "weapon_f44aa"
+  rain_carradine: "weapon_f44aa",
+  sergeant_apone: "weapon_m41a",
+  robert_frost: "weapon_grenades",
+  cpl_dietrich: "weapon_m41a",
+  lieutenant_gorman: "weapon_pistol",
+  cpl_ferro: "weapon_pistol",
+  bishop: "weapon_motion_tracker",
+  annalee_call: "weapon_auriga_pistol",
+  walter: "weapon_covenant_rifle",
+  class_scout: "weapon_m42a",
+  class_tech: "weapon_mines"
 };
 
 export const defaultCrew = weaponId => weaponId === "weapon_f44aa" ? "rain_carradine" : "marine";

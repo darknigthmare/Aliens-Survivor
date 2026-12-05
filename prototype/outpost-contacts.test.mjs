@@ -45,16 +45,18 @@ test("deployed mines visibly switch asset on the same tick as the simulation arm
   assert.deepEqual(files.sprites.map(s=>s.pose),["stalk_a","stalk_b","claw_ready","claw_strike","arming","armed","security_stride","security_pass","security_aim","security_fire"]);
 });
 
-test("the security synthetic occupies a reachable late wave slot in each of the two survival contracts",()=>{
-  for (const mission of ["mission_extract","mission_salvage"]) {
-    const run=create(13824,"weapon_motion_tracker",mission);
-    run.tick=111*60;
-    step(run);
-    const guard=run.enemies.find(e=>e.type==="security_synth");
-    assert.ok(guard);
-    assert.deepEqual([guard.hp,guard.r,guard.speed,guard.damage],[50,11,45,7]);
-    assert.equal(run.enemies.some(e=>e.type==="working_joe"),false);
-  }
+test("the security synthetic occupies a reachable late wave slot in Archives only (bible 06 : one continuity per Extraction)",()=>{
+  const run=create(13824,"weapon_motion_tracker","mission_salvage");
+  run.tick=111*60;
+  step(run);
+  const guard=run.enemies.find(e=>e.type==="security_synth");
+  assert.ok(guard);
+  assert.deepEqual([guard.hp,guard.r,guard.speed,guard.damage],[50,11,45,7]);
+  assert.equal(run.enemies.some(e=>e.type==="working_joe"),false);
+  const outpost=create(13824,"weapon_motion_tracker","mission_extract");
+  outpost.tick=111*60;
+  step(outpost);
+  assert.equal(outpost.enemies.some(e=>e.type==="security_synth"),false);
 });
 test("guard poses follow the kinetic discharge, walking distance and locked aim after restoring a legacy save",()=>{
   const s=create(8,"weapon_motion_tracker");

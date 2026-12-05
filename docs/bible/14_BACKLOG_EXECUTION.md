@@ -58,3 +58,138 @@ Formule de couverture documentaire possible : dossiers avec source vérifiable /
 - Toute erreur de référence déclenche `needs_review`, jamais une promotion silencieuse à `verified`.
 - Tests requis : une run entière, difficulté max, boss, extraction, pause, hors ligne, reprise, mobile, manette, lisibilité et droits de distribution.
 
+
+## Recentrage sur le concept (v1.21)
+
+Tickets issus de l'audit [153](153_AUDIT_COHERENCE_CONCEPT_V121.md). Statut de départ : `spec_only` pour tous.
+
+| Ticket | Écart | Livrable | Critère d'acceptation |
+| --- | --- | --- | --- |
+| BL-COH-01 | COH-01 | Mode Survie de 30 min sur Hadley's Hope | 10 seeds simulées atteignent 25:00 sans blocage ; extraction ouverte à 25:00 ; boss avant 30:00 |
+| BL-COH-02 | COH-02 | Horde continue + montée de niveau dans Chambre de la Reine et Route de la Betty | Au moins 10 montées de niveau dans une Opération de 15 min |
+| BL-COH-03 | COH-03 | Tir automatique en Expédition de survie ; visée manuelle par défaut en Exploration libre seulement | Expédition de survie terminable sans touche de tir |
+| BL-COH-04 | COH-04 | Benchmark 100/500/1 500 ennemis | Rapport : images/s, ms par tick, machine, navigateur, commit |
+| BL-COH-05 | COH-05 | « Pas feutrés » limité à un secteur | Aucune partie ne peut se terminer sans combattre en Survie |
+| BL-COH-06a | COH-06 | Expédition de survie : horde continue, XP, montée de niveau, véhicules en soutien ou extraction | Au moins 15 montées de niveau sur une expédition de Hadley |
+| BL-COH-06b | COH-06 | Carte de campagne : choix d'un secteur → Survie ou Opération | Un secteur choisi lance la partie correspondante |
+| BL-COH-06c | COH-06 | Exploration libre : mode bonus étiqueté, sans build, Dossiers de lieux | Le mode n'apparaît pas dans les modes de rang 1–3 et ne donne ni XP ni crédits |
+| BL-COH-07 | COH-07 | Profil méta, crédits, réquisitions, déblocages (22_MODES) | Critères de 22 §10 |
+| BL-COH-08 | COH-08 | Carte de Survie par secteur, blocs fixes + modules | Graphe de circulation valide sur 100 seeds |
+| BL-COH-09 | COH-09 | Extraction mono-continuité ; bandeau « Simulation » en Archives | Revue : aucun élément hors continuité en Extraction |
+| BL-COH-10 | COH-10 | Passif signature + capacité active pour 7 héros | Test unitaire par capacité ; partie complète par héros |
+| BL-COH-11 | COH-11 | Champ `prototype_status` dans les registres ; validateur adapté ; Rain, F44AA, techniciens, mallette, bruiteur ajoutés ; Hudson au M41A | `validate_bible.py` accepte `prototype_status` et refuse toujours toute revendication `production_status` non prouvée |
+| BL-COH-18 | COH-18 | Hudson démarre au M41A ; M314 en capacité signature | Simulation Hudson en Extraction : plus de 0 élimination en 60 s |
+| BL-COH-19 | — | Choix explicite quand plusieurs évolutions sont admissibles | Test : deux armes admissibles → panneau de choix |
+| BL-COH-20 | — | Aimant d'XP en caisse commune ; « Écarter » et « Passer » en montée de niveau | Tests unitaires + sauvegarde |
+| BL-COH-21 | 154 §4 | Densité de Survie : intervalle de base réduit, apparitions en groupe par conduit | 10 seeds : pic ≥ 200 actifs entre 20 et 25 min |
+| BL-COH-22 | 154 §5 | Benchmark de rendu navigateur à 180 / 500 / 1 500 contacts | Rapport images/s, navigateur, machine, commit |
+| BL-COH-23 | 154 §4 | Bot de simulation qui vise les évolutions | Au moins une évolution avant 15:00 sur 10 seeds |
+
+**Suivi v1.21** (prototype, preuves dans [154](154_SURVIE_CAPACITES_V121.md)) :
+
+| Ticket | État |
+| --- | --- |
+| BL-COH-01 | Partiel : mode implémenté, 10 seeds passent ; XP et densité sous cible ; playtests à faire |
+| BL-COH-04 | Partiel : simulation mesurée ; rendu à mesurer (BL-COH-22) |
+| BL-COH-09 | Fait dans le prototype : Extraction/Survie limitées à *Aliens* (1986), bandeau SIMULATION en Archives ; revue visuelle à faire |
+| BL-COH-10 | Partiel : 7 capacités testées ; partie complète par héros à faire |
+| BL-COH-11 | Fait : `prototype_status`, `backup_weapon`, `validate_prototype_v121.py` ; Rain/F44AA restent dans leur registre dédié (audits v75 gelés à 12 armes) |
+| BL-COH-18 | Fait : M314 + M41A de secours ; test « plus de 0 élimination en 60 s » |
+
+**Suivi v1.22** ([155](155_SECTEUR_HORDE_V122.md)) :
+
+| Ticket | État |
+| --- | --- |
+| BL-COH-01 | Partiel : 10 seeds conformes (structure, densité, XP) ; playtests à faire (BL-COH-24) |
+| BL-COH-04 / 22 | Fait sur Chromium sans écran (simulation + rendu) ; machine de référence à faire (BL-COH-27) |
+| BL-COH-08 | Fait pour la Survie : secteur HYBRID, 1 000 seeds valides en CI |
+| BL-COH-19 | Fait en Survie : choix entre évolutions admissibles, sauvegardé |
+| BL-COH-20 | Partiel : aimant d'XP et soins en caisse commune ; « Écarter »/« Passer » → BL-COH-25 |
+| BL-COH-21 | Fait : meutes, embuscades, plafond 260 ; pic 259 entre 20 et 25 min sur 10/10 seeds |
+| BL-COH-23 | Fait : première évolution entre 5:03 et 7:33 sur 10/10 seeds |
+
+| ID | Origine | Travail | Critère d'acceptation |
+| --- | --- | --- | --- |
+| BL-COH-24 | 155 §8 | 3 playtests filmés de la Survie v1.22 | Lisibilité des meutes en pic, embuscades jugées justes, rythme d'évolution |
+| BL-COH-25 | 155 §8 | « Écarter » / « Passer » en montée de niveau | Tests + sauvegarde |
+| BL-COH-26 | 155 §8 | Sprites des barricades, du conduit annoncé et des caisses communes | Revue visuelle 12_PIPELINE |
+| BL-COH-27 | 155 §8 | Banc de rendu sur machine de référence, avec tirs et acide | Rapport ; plafond ajusté |
+| BL-COH-28 | 155 §8 | Modules pour la Chambre de la Reine (R5) | Même contrat de validation |
+
+**Suivi v1.23** ([156](156_META_OPERATION_V123.md)) :
+
+| Ticket | État |
+| --- | --- |
+| BL-COH-02 | Partiel : Opération Chambre de la Reine avec horde, 16–20 montées de niveau sur 10/10 seeds ; Route de la Betty à faire |
+| BL-COH-05 | Fait : « Pas feutrés » limité à la jonction Remus–Romulus |
+| BL-COH-06b | Fait : Carte de campagne dans l'accueil |
+| BL-COH-06c | Fait : expéditions étiquetées « Exploration libre · mode bonus », sans XP ni crédits ; Dossiers de lieux (monde + zones parcourues) depuis v1.26 ([159](159_V126_SECTEURS_ESCOUADES_DOSSIERS.md) §7) |
+| BL-COH-07 | Partiel : profil, crédits, 9 réquisitions, 9 déblocages, score ; Dossiers, directives et alerte à faire (BL-COH-30) |
+| BL-COH-10 | Fait en simulation : 6 héros, 3 seeds chacun ; écart Hudson → BL-COH-29 |
+| BL-COH-20 / 25 | Fait : « Écarter » et « Passer », sauvegardés |
+| BL-COH-06a, 03, 28 | Non commencés |
+
+| ID | Origine | Travail | Critère d'acceptation |
+| --- | --- | --- | --- |
+| BL-COH-29 | 156 §5 | Écart de Hudson en Survie | Dégâts subis dans l'écart des autres héros sur 3 seeds, après playtest |
+| BL-COH-30 | 156 §3 | Dossiers, directives, niveau d'alerte | Tests + sauvegarde du profil |
+| BL-COH-31 | 156 §3 | Mesure humaine des critères de 22 §10 | 3 playtests |
+
+**Suivi v1.24** ([157](157_V124_CONTRATS_META.md)) :
+
+| Ticket | État |
+| --- | --- |
+| BL-COH-02 | Fait en simulation : Opération de la Reine allégée (11–18 montées de niveau, 10/10 seeds) et **Route de la Betty** (12–17 montées de niveau, 10/10 victoires) ; playtests à faire |
+| BL-COH-03 | Fait en simulation : Expédition de survie terminée sans touche de tir sur 5/5 seeds |
+| BL-COH-06a | Fait en simulation : horde dans le monde ouvert de Hadley (18–24 montées de niveau) + variante **Survie : convoi APC** (40 min, 3/3 seeds) ; difficulté non calibrée → BL-COH-32 |
+| BL-COH-26 | Fait pour le prototype : dessins Canvas procéduraux marqués « prototype » ; sprites de production hors prototype |
+| BL-COH-28 | Fait : chambre par seed pour l'Opération, validateur dédié |
+| BL-COH-29 | Fait en simulation : M41A rang 3 + Marquage ; Hudson à 733–1 325 dégâts subis (autres héros 493–1 259) ; playtest à faire |
+| BL-COH-30 | Fait : Dossiers (identifiants), 6 directives, alerte 0–5, défi quotidien ; fiches rédigées à écrire |
+
+| ID | Origine | Travail | Critère d'acceptation |
+| --- | --- | --- | --- |
+| BL-COH-32 | 157 §6 | Horde en monde ouvert : calibrer la difficulté, panneau de navigation propre à la horde | Bot vulnérable : au moins 3 seeds sur 5 terminées ; playtest |
+| BL-COH-33 | 157 §5 | Route de la Betty : lisibilité des maintiens et des sas | 3 playtests filmés |
+| BL-COH-34 | 157 §8 | Fiches rédigées des Dossiers, avec classement canon | Une fiche par identifiant atteignable, revue 03_CANON |
+
+**Suivi v1.25** ([158](158_V125_FRANCHISE.md)) :
+
+| Ticket | État |
+| --- | --- |
+| Franchise en ennemis | Fait dans le prototype : 36 ennemis classés (film, jeu licencié, univers étendu, ORI), 9 archétypes, Canvas procédural « prototype » ; aucun sprite, aucun équilibrage mesuré |
+| Classes USCM | Fait dans le prototype : 10 héros (8 personnages de film, 2 classes ORI), capacités testées ; escouades humaines ennemies |
+| Armes manquantes | Fait dans le prototype : 16 armes, 7 motifs de tir, recettes d'évolution ORI |
+| Survie par film | Fait en simulation : 6 contrats de 30 min sur le secteur de Hadley's Hope (voir 158 §8) |
+
+| ID | Origine | Travail | Critère d'acceptation |
+| --- | --- | --- | --- |
+| BL-COH-35 | 158 §7 | Cartes propres à chaque film (Nostromo, Fiorina 161, Auriga, LV-223, Origae-6, Renaissance) au lieu du secteur de Hadley's Hope | Une carte par film, validée comme le secteur de Survie (accessibilité, plafond, sauvegarde) |
+| BL-COH-36 | 158 §2 | Références image des 36 ennemis et 16 armes (`to_verify` en priorité) | Fiche multivue par ID, statut REVIEWED ([12](12_PIPELINE_VISUEL_1_1.md)) |
+| BL-COH-37 | 158 §10 | Équilibrage et performance du registre de la franchise | Bot vulnérable sur 3 seeds par film ; banc de densité avec ennemis `fr_` à 500 actifs ; playtest |
+| BL-COH-38 | 158 §3 | Sprites de production remplaçant le Canvas procédural | Pipeline 12, 8 directions, revue de fidélité |
+| BL-COH-39 | 158 §4 | Sons et effets dédiés par motif de tir (flammes, aiguillon, plomb, roquettes) | Fiche SFX/VFX par arme ([16](16_UI_AUDIO_ACCESSIBILITE.md)) |
+| BL-COH-40 | 158 §5 | Escouades humaines : couverture, contournement, ordres d'escouade | Tests de comportement ; playtest |
+| BL-COH-41 | 158 §5 | Conditions de déblocage des 10 héros v1.25 en Survie (22 §4) | Une condition par héros, testée, dans `UNLOCKS` |
+
+**Suivi v1.26** ([159](159_V126_SECTEURS_ESCOUADES_DOSSIERS.md)) :
+
+| Ticket | État |
+| --- | --- |
+| BL-COH-34 | Fait dans le prototype : 243 fiches générées depuis les données (une par identifiant atteignable), classement canon ; **revue 03_CANON fiche par fiche non faite** (`review: "à revoir"`) |
+| BL-COH-35 | Fait dans le prototype : un secteur modulaire par film (6 modules ORI, piliers, libellés, décor Canvas « prototype »), 1 000 seeds valides par film, sauvegarde rétrocompatible ; squelette fixe (relais, extraction, sas) partagé avec Hadley's Hope |
+| BL-COH-37 | Mesuré en partie : banc de densité `fr_` (voir 159 §6) et bot vulnérable sur 3 seeds par film ; 3 armes de départ et la récupération des charges réglées ; **playtest à faire** |
+| BL-COH-39 | Fait pour le prototype : 7 repères WebAudio synthétisés et 7 effets Canvas par motif de tir ; aucun échantillon, aucun design sonore validé |
+| BL-COH-40 | Fait dans le prototype : rôles d'escouade, couverture, contournement borné, ordre de salve ; tests de comportement ; **playtest à faire** |
+| BL-COH-41 | Fait : une condition par héros (Apone, Frost, Dietrich, Gorman selon 22 §4 ; Bishop, Ferro, Call, Walter, Éclaireur, Technicien ORI) |
+| BL-COH-32 | Bot vulnérable mesuré (voir 159 §6) ; panneau de navigation propre à la horde non fait ; playtest à faire |
+
+| ID | Origine | Travail | Critère d'acceptation |
+| --- | --- | --- | --- |
+| BL-COH-42 | 159 §3 | Condition d'origine de Bishop (Opération sans PV perdus à l'acide) : statistiques de partie dans les Opérations | Migration de sauvegarde des Opérations ; test |
+| BL-COH-43 | 159 §6 | Écart de difficulté des Survies de film (F79, F92 et F97 sous la référence Hadley avec le bot vulnérable) | 3 playtests par film ; écart jugé acceptable ou réglé |
+| BL-COH-44 | 159 §2 | Cartes de film entièrement propres (sans squelette de Hadley's Hope) | Décision du propriétaire ; validation identique au secteur |
+| BL-COH-45 | 159 §4 | Design sonore validé par motif de tir (remplacer la synthèse) | Fiche SFX par arme (16), écoute humaine |
+| BL-COH-46 | 159 §7 | Revue 03_CANON des 243 fiches de Dossiers | Statut revu par fiche |
+| BL-COH-47 | 159 §6.2 | Passages de 2 cases : 4 modules de Hadley et 2 à 4 modules par film restent fermés aux grands contacts (élite, rayon 17) ; corrigé en v1.26 côté apparition seulement | Décision : élargir les passages à 3 cases (change les seeds de Hadley) ou garder les poches comme refuges ; test d'accessibilité à rayon 17 |
+

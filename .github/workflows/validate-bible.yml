@@ -19,6 +19,8 @@ jobs:
         run: python3 scripts/validate_bible.py
       - name: Validate Alien_base bridge, expanded registries and KESTREL concepts
         run: python3 scripts/validate_expansion.py
+      - name: Validate prototype v1.21 registry (abilities, Survie, continuities)
+        run: python3 scripts/validate_prototype_v121.py
 
       - name: Validate v0.3 production design
         run: python3 scripts/validate_production_design.py

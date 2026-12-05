@@ -1,5 +1,9 @@
 // LV-426 freight access, an original playable reconstruction of the brood chamber.
 export const QUEEN_MISSION = "mission_queen_lv426";
+// v1.23 (BL-COH-02, R5): the same chamber as a 15-minute Operation. Calling the lift starts a long
+// descent under a continuous Aliens (1986) horde with level-ups; the Queen sequence then plays as before.
+export const QUEEN_OPERATION = "mission_queen_operation";
+export const isQueenSite = missionId => missionId === QUEEN_MISSION || missionId === QUEEN_OPERATION;
 const tile = (x,y) => Object.freeze({x:(x+.5)*32, y:(y+.5)*32});
 export const NEST = Object.freeze({
   start:tile(6,23), lift:tile(6,13), call:tile(34,15), breaker:tile(37,25),
@@ -9,6 +13,22 @@ export const NEST = Object.freeze({
   chargeSpeed:296, chargeTicks:49, defenseTicks:300, ruptureTicks:100,
   escapeTicks:60*38
 });
+
+const t2 = (x,y) => ({x:(x+.5)*32, y:(y+.5)*32});
+export const OPERATION = Object.freeze({
+  descentTicks:60*720,            // 12:00 of lift descent after the call
+  enemyCap:140,                   // smaller chamber than the outpost (bible 155 §5: 260 is the Survie ceiling)
+  eliteTimes:[240,480,660],       // seconds after the start of the Operation
+  eliteHp:[180,240,300],
+  // Spawn mouths: chamber corners, the approach corridor and the freight platform (original layout).
+  mouths:Object.freeze([t2(25,11),t2(41,11),t2(41,28),t2(25,28),t2(41,20),t2(14,23),t2(4,11),t2(20,13)]),
+  minDistance:300
+});
+export const queenDefenseTicks = run => run.missionId === QUEEN_OPERATION ? OPERATION.descentTicks : NEST.defenseTicks;
+// v1.24: one contact, +1 every 4 minutes, at most 3 per pack; interval from 1.5 s down to 0.75 s
+// (v1.23 went to 4 contacts every 0.6 s: the bot took 605–1 996 HP, above the Survie range).
+export const operationPack = seconds => Math.min(3, 1 + Math.floor(seconds / 240));
+export const operationInterval = seconds => Math.max(45, 90 - Math.floor(seconds / 16));
 
 export function broodGrid(cols, rows, breached) {
   const map = new Uint8Array(cols*rows);
@@ -58,6 +78,10 @@ export function queenInstruction(run) {
   if (q.action==="tailWindup") return "Balayage de queue imminent. Sortez du secteur hachuré.";
   if (q.action==="chargeWindup") return "Charge imminente. Déplacez-vous de côté pour quitter le couloir hachuré.";
   if (q.action==="stagger") return "Reine sonnée contre la paroi. Brève ouverture de tir.";
+  if (q.phase==="defense" && run.missionId===QUEEN_OPERATION) {
+    const left=Math.max(0,Math.ceil((q.phaseAt-run.tick)/60));
+    return "Descente du monte-charge : "+Math.floor(left/60)+":"+String(left%60).padStart(2,"0")+". Tenez la chambre contre la ruche, loin de la ponte.";
+  }
   if (q.phase==="defense") return "Appel reçu. Écartez-vous de la ponte pendant la remontée du monte-charge.";
   if (!q.freed) return "Réarmez la sécurité au pupitre sud-est avec Interagir.";
   return "Suivez la coursive étroite au nord-ouest. Embarquez sur le monte-charge avec Interagir.";

@@ -1,0 +1,383 @@
+{
+  "version": "v1.26",
+  "node": "v22.23.5",
+  "seedsPerFilm": 2,
+  "method": "Même bot que BL-COH-01 (invulnérable, offres classées vers l'évolution, relais activé d'office, élite finale comptée vaincue 30 s après son apparition), Marine (Rain pour le F44AA) avec l'arme de départ du film.",
+  "limits": "Prouve la tenue structurelle (25:00 sans blocage, horde du seul film, boss du film à 24:00) ; ne mesure ni difficulté, ni plaisir, ni lisibilité, ni fidélité visuelle.",
+  "acceptance": {
+    "Survie par film": {
+      "criterion": "chaque film et chaque seed : 25:00 atteint, élite finale à 24:00 avec la silhouette du boss du film, extraction à 25:00, aucune menace hors du film",
+      "passed": true
+    }
+  },
+  "films": [
+    {
+      "mission": "mission_survival_f79",
+      "film": "F79",
+      "weaponId": "weapon_nostromo_incinerator",
+      "crewId": "marine",
+      "passed": true,
+      "runs": [
+        {
+          "seed": 1000,
+          "reachedSeconds": 1501,
+          "finalLevel": 54,
+          "kills": 7653,
+          "peakEnemiesByWindow": {
+            "0-5": 42,
+            "5-10": 84,
+            "10-15": 122,
+            "15-20": 148,
+            "20-25": 259
+          },
+          "finalEliteSpawnedAt": 1440,
+          "extractionOpenAt": 1500,
+          "evolutions": 4,
+          "firstEvolutionAt": 352,
+          "seenTypes": [
+            "egg",
+            "elite",
+            "fr_ash",
+            "fr_big_chap",
+            "hugger"
+          ],
+          "bossSkin": "fr_big_chap",
+          "wallMs": 19422
+        },
+        {
+          "seed": 8919,
+          "reachedSeconds": 1501,
+          "finalLevel": 51,
+          "kills": 7583,
+          "peakEnemiesByWindow": {
+            "0-5": 52,
+            "5-10": 94,
+            "10-15": 136,
+            "15-20": 161,
+            "20-25": 259
+          },
+          "finalEliteSpawnedAt": 1440,
+          "extractionOpenAt": 1500,
+          "evolutions": 4,
+          "firstEvolutionAt": 359,
+          "seenTypes": [
+            "egg",
+            "elite",
+            "fr_ash",
+            "fr_big_chap",
+            "hugger"
+          ],
+          "bossSkin": "fr_big_chap",
+          "wallMs": 20987
+        }
+      ]
+    },
+    {
+      "mission": "mission_survival_f92",
+      "film": "F92",
+      "weaponId": "weapon_fiorina_lead",
+      "crewId": "marine",
+      "passed": true,
+      "runs": [
+        {
+          "seed": 1000,
+          "reachedSeconds": 1501,
+          "finalLevel": 47,
+          "kills": 7646,
+          "peakEnemiesByWindow": {
+            "0-5": 39,
+            "5-10": 72,
+            "10-15": 92,
+            "15-20": 134,
+            "20-25": 260
+          },
+          "finalEliteSpawnedAt": 1440,
+          "extractionOpenAt": 1500,
+          "evolutions": 3,
+          "firstEvolutionAt": 428,
+          "seenTypes": [
+            "elite",
+            "fr_runner",
+            "fr_wy_commando",
+            "hugger"
+          ],
+          "bossSkin": "fr_runner",
+          "wallMs": 18720
+        },
+        {
+          "seed": 8919,
+          "reachedSeconds": 1501,
+          "finalLevel": 44,
+          "kills": 7862,
+          "peakEnemiesByWindow": {
+            "0-5": 40,
+            "5-10": 66,
+            "10-15": 129,
+            "15-20": 247,
+            "20-25": 259
+          },
+          "finalEliteSpawnedAt": 1440,
+          "extractionOpenAt": 1500,
+          "evolutions": 3,
+          "firstEvolutionAt": 429,
+          "seenTypes": [
+            "elite",
+            "fr_runner",
+            "fr_wy_commando",
+            "hugger"
+          ],
+          "bossSkin": "fr_runner",
+          "wallMs": 21451
+        }
+      ]
+    },
+    {
+      "mission": "mission_survival_f97",
+      "film": "F97",
+      "weaponId": "weapon_johner_gun",
+      "crewId": "marine",
+      "passed": true,
+      "runs": [
+        {
+          "seed": 1000,
+          "reachedSeconds": 1501,
+          "finalLevel": 46,
+          "kills": 7256,
+          "peakEnemiesByWindow": {
+            "0-5": 31,
+            "5-10": 84,
+            "10-15": 144,
+            "15-20": 240,
+            "20-25": 259
+          },
+          "finalEliteSpawnedAt": 1440,
+          "extractionOpenAt": 1500,
+          "evolutions": 4,
+          "firstEvolutionAt": 377,
+          "seenTypes": [
+            "egg",
+            "elite",
+            "fr_resurrection_warrior",
+            "hugger"
+          ],
+          "bossSkin": "fr_newborn",
+          "wallMs": 20657
+        },
+        {
+          "seed": 8919,
+          "reachedSeconds": 1501,
+          "finalLevel": 44,
+          "kills": 7218,
+          "peakEnemiesByWindow": {
+            "0-5": 49,
+            "5-10": 88,
+            "10-15": 175,
+            "15-20": 259,
+            "20-25": 260
+          },
+          "finalEliteSpawnedAt": 1440,
+          "extractionOpenAt": 1500,
+          "evolutions": 4,
+          "firstEvolutionAt": 399,
+          "seenTypes": [
+            "egg",
+            "elite",
+            "fr_resurrection_warrior",
+            "hugger"
+          ],
+          "bossSkin": "fr_newborn",
+          "wallMs": 20941
+        }
+      ]
+    },
+    {
+      "mission": "mission_survival_p12",
+      "film": "P12",
+      "weaponId": "weapon_prometheus_flamethrower",
+      "crewId": "marine",
+      "passed": true,
+      "runs": [
+        {
+          "seed": 1000,
+          "reachedSeconds": 1501,
+          "finalLevel": 45,
+          "kills": 6901,
+          "peakEnemiesByWindow": {
+            "0-5": 39,
+            "5-10": 87,
+            "10-15": 107,
+            "15-20": 181,
+            "20-25": 260
+          },
+          "finalEliteSpawnedAt": 1440,
+          "extractionOpenAt": 1500,
+          "evolutions": 4,
+          "firstEvolutionAt": 380,
+          "seenTypes": [
+            "elite",
+            "fr_deacon",
+            "fr_hammerpede",
+            "fr_infected_fifield"
+          ],
+          "bossSkin": "fr_trilobite",
+          "wallMs": 23528
+        },
+        {
+          "seed": 8919,
+          "reachedSeconds": 1501,
+          "finalLevel": 44,
+          "kills": 7845,
+          "peakEnemiesByWindow": {
+            "0-5": 42,
+            "5-10": 76,
+            "10-15": 109,
+            "15-20": 167,
+            "20-25": 259
+          },
+          "finalEliteSpawnedAt": 1440,
+          "extractionOpenAt": 1500,
+          "evolutions": 3,
+          "firstEvolutionAt": 565,
+          "seenTypes": [
+            "elite",
+            "fr_deacon",
+            "fr_hammerpede",
+            "fr_infected_fifield"
+          ],
+          "bossSkin": "fr_trilobite",
+          "wallMs": 19287
+        }
+      ]
+    },
+    {
+      "mission": "mission_survival_c17",
+      "film": "C17",
+      "weaponId": "weapon_covenant_rifle",
+      "crewId": "marine",
+      "passed": true,
+      "runs": [
+        {
+          "seed": 1000,
+          "reachedSeconds": 1501,
+          "finalLevel": 36,
+          "kills": 5135,
+          "peakEnemiesByWindow": {
+            "0-5": 42,
+            "5-10": 79,
+            "10-15": 130,
+            "15-20": 259,
+            "20-25": 260
+          },
+          "finalEliteSpawnedAt": 1440,
+          "extractionOpenAt": 1500,
+          "evolutions": 2,
+          "firstEvolutionAt": 444,
+          "seenTypes": [
+            "egg",
+            "elite",
+            "fr_bloodburster",
+            "fr_david",
+            "fr_neomorph",
+            "fr_protomorph",
+            "fr_spore_pod",
+            "hugger"
+          ],
+          "bossSkin": "fr_protomorph",
+          "wallMs": 16292
+        },
+        {
+          "seed": 8919,
+          "reachedSeconds": 1501,
+          "finalLevel": 46,
+          "kills": 6023,
+          "peakEnemiesByWindow": {
+            "0-5": 37,
+            "5-10": 91,
+            "10-15": 176,
+            "15-20": 233,
+            "20-25": 260
+          },
+          "finalEliteSpawnedAt": 1440,
+          "extractionOpenAt": 1500,
+          "evolutions": 2,
+          "firstEvolutionAt": 455,
+          "seenTypes": [
+            "egg",
+            "elite",
+            "fr_bloodburster",
+            "fr_david",
+            "fr_neomorph",
+            "fr_protomorph",
+            "fr_spore_pod",
+            "hugger"
+          ],
+          "bossSkin": "fr_protomorph",
+          "wallMs": 15997
+        }
+      ]
+    },
+    {
+      "mission": "mission_survival_f24",
+      "film": "F24",
+      "weaponId": "weapon_f44aa",
+      "crewId": "rain_carradine",
+      "passed": true,
+      "runs": [
+        {
+          "seed": 1000,
+          "reachedSeconds": 1501,
+          "finalLevel": 44,
+          "kills": 7079,
+          "peakEnemiesByWindow": {
+            "0-5": 34,
+            "5-10": 87,
+            "10-15": 112,
+            "15-20": 188,
+            "20-25": 259
+          },
+          "finalEliteSpawnedAt": 1440,
+          "extractionOpenAt": 1500,
+          "evolutions": 3,
+          "firstEvolutionAt": 370,
+          "seenTypes": [
+            "egg",
+            "elite",
+            "fr_andy_reprogrammed",
+            "fr_romulus_warrior",
+            "fr_rook",
+            "hugger"
+          ],
+          "bossSkin": "fr_offspring",
+          "wallMs": 20819
+        },
+        {
+          "seed": 8919,
+          "reachedSeconds": 1501,
+          "finalLevel": 42,
+          "kills": 7455,
+          "peakEnemiesByWindow": {
+            "0-5": 37,
+            "5-10": 67,
+            "10-15": 94,
+            "15-20": 188,
+            "20-25": 259
+          },
+          "finalEliteSpawnedAt": 1440,
+          "extractionOpenAt": 1500,
+          "evolutions": 3,
+          "firstEvolutionAt": 425,
+          "seenTypes": [
+            "egg",
+            "elite",
+            "fr_andy_reprogrammed",
+            "fr_romulus_warrior",
+            "fr_rook",
+            "hugger"
+          ],
+          "bossSkin": "fr_offspring",
+          "wallMs": 20303
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "version": "v1.21",
+  "node": "v22.23.5",
+  "seeds": 10,
+  "method": "Bot invulnérable, déplacement circulaire, première offre choisie, relais activé d’office, élite finale comptée vaincue 30 s après son apparition.",
+  "limits": "Ne mesure ni difficulté, ni plaisir, ni lisibilité. Ne remplace pas les 3 playtests filmés de 05_ROADMAP R1.",
+  "acceptance": {
+    "criterion": "10 seeds atteignent 25:00 sans blocage, élite finale à 24:00, extraction ouverte à 25:00",
+    "passed": true
+  },
+  "rows": [
+    {
+      "seed": 1000,
+      "reachedSeconds": 1501,
+      "state": "run",
+      "levelAt": {
+        "60": 2,
+        "300": 7,
+        "600": 13,
+        "900": 18,
+        "1200": 24,
+        "1500": 31
+      },
+      "finalLevel": 31,
+      "upgrades": 30,
+      "kills": 2098,
+      "peakEnemies": 87,
+      "finalEliteSpawnedAt": 1440,
+      "extractionOpenAt": 1500,
+      "weapons": 6,
+      "evolved": false
+    },
+    {
+      "seed": 8919,
+      "reachedSeconds": 1501,
+      "state": "run",
+      "levelAt": {
+        "60": 2,
+        "300": 7,
+        "600": 13,
+        "900": 18,
+        "1200": 24,
+        "1500": 31
+      },
+      "finalLevel": 31,
+      "upgrades": 30,
+      "kills": 2106,
+      "peakEnemies": 82,
+      "finalEliteSpawnedAt": 1440,
+      "extractionOpenAt": 1500,
+      "weapons": 6,
+      "evolved": false
+    },
+    {
+      "seed": 16838,
+      "reachedSeconds": 1501,
+      "state": "run",
+      "levelAt": {
+        "60": 2,
+        "300": 7,
+        "600": 12,
+        "900": 17,
+        "1200": 24,
+        "1500": 31
+      },
+      "finalLevel": 31,
+      "upgrades": 30,
+      "kills": 2104,
+      "peakEnemies": 76,
+      "finalEliteSpawnedAt": 1440,
+      "extractionOpenAt": 1500,
+      "weapons": 6,
+      "evolved": false
+    },
+    {
+      "seed": 24757,
+      "reachedSeconds": 1501,
+      "state": "run",
+      "levelAt": {
+        "60": 2,
+        "300": 8,
+        "600": 13,
+        "900": 18,
+        "1200": 24,
+        "1500": 31
+      },
+      "finalLevel": 31,
+      "upgrades": 30,
+      "kills": 2113,
+      "peakEnemies": 78,
+      "finalEliteSpawnedAt": 1440,
+      "extractionOpenAt": 1500,
+      "weapons": 6,
+      "evolved": false
+    },
+    {
+      "seed": 32676,
+      "reachedSeconds": 1501,
+      "state": "run",
+      "levelAt": {
+        "60": 2,
+        "300": 8,
+        "600": 13,
+        "900": 18,
+        "1200": 24,
+        "1500": 31
+      },
+      "finalLevel": 31,
+      "upgrades": 30,
+      "kills": 2104,
+      "peakEnemies": 80,
+      "finalEliteSpawnedAt": 1440,
+      "extractionOpenAt": 1500,
+      "weapons": 6,
+      "evolved": false
+    },
+    {
+      "seed": 40595,
+      "reachedSeconds": 1501,
+      "state": "run",
+      "levelAt": {
+        "60": 2,
+        "300": 8,
+        "600": 13,
+        "900": 18,
+        "1200": 24,
+        "1500": 31
+      },
+      "finalLevel": 31,
+      "upgrades": 30,
+      "kills": 2108,
+      "peakEnemies": 85,
+      "finalEliteSpawnedAt": 1440,
+      "extractionOpenAt": 1500,
+      "weapons": 6,
+      "evolved": false
+    },
+    {
+      "seed": 48514,
+      "reachedSeconds": 1501,
+      "state": "run",
+      "levelAt": {
+        "60": 2,
+        "300": 7,
+        "600": 13,
+        "900": 17,
+        "1200": 24,
+        "1500": 31
+      },
+      "finalLevel": 31,
+      "upgrades": 30,
+      "kills": 2106,
+      "peakEnemies": 85,
+      "finalEliteSpawnedAt": 1440,
+      "extractionOpenAt": 1500,
+      "weapons": 6,
+      "evolved": false
+    },
+    {
+      "seed": 56433,
+      "reachedSeconds": 1501,
+      "state": "run",
+      "levelAt": {
+        "60": 2,
+        "300": 8,
+        "600": 13,
+        "900": 18,
+        "1200": 24,
+        "1500": 31
+      },
+      "finalLevel": 31,
+      "upgrades": 30,
+      "kills": 2108,
+      "peakEnemies": 82,
+      "finalEliteSpawnedAt": 1440,
+      "extractionOpenAt": 1500,
+      "weapons": 6,
+      "evolved": false
+    },
+    {
+      "seed": 64352,
+      "reachedSeconds": 1501,
+      "state": "run",
+      "levelAt": {
+        "60": 2,
+        "300": 8,
+        "600": 13,
+        "900": 18,
+        "1200": 24,
+        "1500": 31
+      },
+      "finalLevel": 31,
+      "upgrades": 30,
+      "kills": 2110,
+      "peakEnemies": 85,
+      "finalEliteSpawnedAt": 1440,
+      "extractionOpenAt": 1500,
+      "weapons": 6,
+      "evolved": false
+    },
+    {
+      "seed": 72271,
+      "reachedSeconds": 1501,
+      "state": "run",
+      "levelAt": {
+        "60": 2,
+        "300": 7,
+        "600": 13,
+        "900": 18,
+        "1200": 24,
+        "1500": 31
+      },
+      "finalLevel": 31,
+      "upgrades": 30,
+      "kills": 2101,
+      "peakEnemies": 85,
+      "finalEliteSpawnedAt": 1440,
+      "extractionOpenAt": 1500,
+      "weapons": 6,
+      "evolved": false
+    }
+  ]
+}

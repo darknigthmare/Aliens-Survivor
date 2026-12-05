@@ -1,0 +1,44 @@
+{
+  "version": "v1.22",
+  "notes": "Survie : secteur modulaire, directeur à meutes, embuscades par conduits, élites en groupe, coffres et caisses. prototype_status = tests Node + 10 seeds simulées ; aucun playtest humain.",
+  "sector": {
+    "canon": "original",
+    "mode": "HYBRID",
+    "version": 1,
+    "fixedBlock": "Avant-poste de debug de core.layout() (salles, relais, sortie, conduits)",
+    "modules": [
+      {"id": "dortoirs", "role": "salle + nid après 15:00", "loop": false},
+      {"id": "laboratoire", "role": "salle + nid après 15:00", "loop": false},
+      {"id": "station_radio", "role": "salle + boucle opérations/aile est", "loop": true},
+      {"id": "reservoirs", "role": "salle + boucle local technique/aile est", "loop": true},
+      {"id": "galerie_service", "role": "raccourci opérations/couloir principal", "loop": true},
+      {"id": "coursive_ouest", "role": "raccourci hangar/infirmerie (contourne le sas)", "loop": true}
+    ],
+    "barricadeSites": 12,
+    "modulesPerRun": [3, 5],
+    "barricadesPerRun": [2, 4],
+    "attempts": 64,
+    "validatedSeeds": 1000,
+    "prototype_status": "prototype_tested"
+  },
+  "director": {
+    "canon": "gameplay_adaptation",
+    "packSizeMax": 7,
+    "eliteCount": {"before600": 1, "before1200": 2, "after": 3},
+    "ambush": {"fromSeconds": 480, "warningTicks": 90, "chance": 0.07},
+    "enrageRatio": 0.4,
+    "nestFromSeconds": 900,
+    "survivalEnemyCap": 260,
+    "adultSamplesInSurvie": 2,
+    "prototype_status": "prototype_tested",
+    "balance_status": "not_measured_with_players"
+  },
+  "loot": {
+    "canon": "gameplay_adaptation",
+    "crateChance": 0.0016,
+    "crateKinds": ["heal", "magnet"],
+    "eliteChest": "évolution admissible, choix si plusieurs, sinon 1 à 3 rangs",
+    "evolutionPassiveFront": true,
+    "prototype_status": "prototype_tested"
+  }
+}
