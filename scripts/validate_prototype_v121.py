@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that data/prototype-v121.json matches the prototype source (v1.21).
+"""Check that data/prototype-v121.json to v124.json match the prototype source (v1.21 to v1.24).
 
 Statuses describe Node tests only; any production or balance claim is refused."""
 import json, re, sys
@@ -120,7 +120,7 @@ code_unlocks = re.findall(r'\{id: "((?:crew|weapon):\w+)"', meta_src)
 if v123["meta"]["unlocks"] != code_unlocks:
     errors.append("META UNLOCKS MISMATCH")
 for needle, name in [(f"POWER_CAP = {v123['meta']['powerCap']}", "POWER CAP"), (f"REVIVE_RATIO = {v123['meta']['reviveRatio']:g}".replace("0.", "."), "REVIVE"),
-                     ('META_MISSIONS = new Set(["mission_survival", "mission_extract"])', "META MISSIONS")]:
+                     ]:
     if needle not in meta_src:
         errors.append(f"META MISMATCH: {name}")
 if v123["meta"].get("balance_status") != "not_measured_with_players":
@@ -136,16 +136,72 @@ if f'value="{op["id"]}"' not in index or f'data-briefing="{op["id"]}"' not in in
     errors.append("OPERATION MENU OR BRIEFING MISSING")
 accueil = (ROOT / "prototype/accueil.html").read_text(encoding="utf8")
 campaign = accueil[accueil.index('id="campaign"'):accueil.index("</ul>", accueil.index('id="campaign"'))]
-if re.findall(r"contrat=(\w+)", campaign) != v123["campaignMap"]:
-    errors.append("CAMPAIGN MAP MISMATCH")
 for f in ["data/queen-operation.v123.json", "data/survival-heroes.v123.json"]:
     report = json.loads((ROOT / f).read_text(encoding="utf8"))
     if not all(a["passed"] for a in report["acceptance"].values()):
         errors.append(f"MEASUREMENT NOT PASSING: {f}")
+
+# v1.24 registry: Hudson Marquage, rules, Queen chamber, APC convoy, Betty route, open-world horde, campaign map.
+v124 = json.loads((ROOT / "data/prototype-v124.json").read_text(encoding="utf8"))
+walk(v124, "$v124")
+rules_src = (ROOT / "prototype/rules.mjs").read_text(encoding="utf8")
+surv_src = (ROOT / "prototype/survival.mjs").read_text(encoding="utf8")
+betty_src = (ROOT / "prototype/betty.mjs").read_text(encoding="utf8")
+horde_src = (ROOT / "prototype/world-horde.mjs").read_text(encoding="utf8")
+chamber_src = (ROOT / "prototype/queen-chamber.mjs").read_text(encoding="utf8")
+q = lambda xs: ", ".join(f'"{x}"' for x in xs)
+hd, ap, bt, hz = v124["hudson"], v124["survivalApc"], v124["bettyRoute"], v124["expeditionHorde"]
+for src, needle, name in [
+    (core, f"BACKUP_RANK={hd['backupRank']}", "HUDSON BACKUP"),
+    (core, f"MARK=Object.freeze({{base:{hd['mark']['base']:g},perRank:{hd['mark']['perRank']:g},evolved:{hd['mark']['evolved']:g}}})".replace("0.", "."), "HUDSON MARK"),
+    (rules_src, f"RULE_MISSIONS = new Set([{q(v124['rules']['missions'])}])", "RULE MISSIONS"),
+    (rules_src, f"MAX_DIRECTIVES = {v124['rules']['maxDirectives']}", "MAX DIRECTIVES"),
+    (rules_src, f"MAX_ALERT = {v124['rules']['maxAlert']}", "MAX ALERT"),
+    (meta_src, f"META_MISSIONS = new Set([{q(v124['rules']['missions'])}])", "META MISSIONS"),
+    (surv_src, f"duration: {ap['durationSeconds']}, bossAt: {ap['bossAtSeconds']}, extractAt: {ap['extractAtSeconds']}", "APC TIMELINE"),
+    (surv_src, f"creditFactor: {ap['creditFactor']:g}", "APC CREDITS"),
+    (core, f'equipWeapon(s,"{ap["supportAtStart"]}")', "APC SUPPORT"),
+    (betty_src, f'BETTY_MISSION = "{bt["id"]}"', "BETTY ID"),
+    (betty_src, f"enemyCap: {bt['enemyCap']}", "BETTY CAP"),
+    (betty_src, f"eliteTimes: Object.freeze({json.dumps(bt['eliteTimes'])})", "BETTY ELITES"),
+    (horde_src, f"duration: {hz['durationSeconds']}", "HORDE DURATION"),
+    (horde_src, f"cap: {hz['cap']}", "HORDE CAP"),
+    (horde_src, f"eliteEvery: {hz['eliteEverySeconds']}", "HORDE ELITES"),
+    (horde_src, f'id: "{hz["id"]}"', "HORDE ID"),
+]:
+    if needle not in src:
+        errors.append(f"V1.24 MISMATCH: {name}")
+for o, sec in zip(bt["objectives"], bt["holdSeconds"]):
+    if not re.search(rf'id: "{o}".*hold: 60 \* {sec}', betty_src):
+        errors.append(f"BETTY OBJECTIVE MISMATCH: {o}")
+for did in v124["rules"]["directives"]:
+    if f'{{id: "{did}"' not in rules_src:
+        errors.append(f"DIRECTIVE MISSING: {did}")
+for m in v124["queenChamber"]["modules"]:
+    if f"{m}:" not in chamber_src and f'"{m}"' not in chamber_src:
+        errors.append(f"CHAMBER MODULE MISSING: {m}")
+for u in hz["upgrades"]:
+    if f"  {u}: {{" not in horde_src:
+        errors.append(f"HORDE UPGRADE MISSING: {u}")
+for mid in [ap["id"], bt["id"]]:
+    if f'value="{mid}"' not in index or f'data-briefing="{mid}"' not in index:
+        errors.append(f"MENU OR BRIEFING MISSING: {mid}")
+if re.findall(r"contrat=(\w+)", campaign) != v124["campaignMap"]:
+    errors.append("CAMPAIGN MAP MISMATCH")
+if re.findall(r"monde=([\w-]+)", campaign) != v124["campaignWorlds"]:
+    errors.append("CAMPAIGN WORLDS MISMATCH")
+for f in ["data/survival-heroes.v124.json", "data/queen-operation.v124.json", "data/survival-apc.v124.json", "data/betty-route.v124.json", "data/expedition-horde.v124.json"]:
+    report = json.loads((ROOT / f).read_text(encoding="utf8"))
+    if report.get("version") != "v1.24" or not all(a["passed"] for a in report["acceptance"].values()):
+        errors.append(f"MEASUREMENT NOT PASSING: {f}")
+for k in ["hudson", "survivalApc", "bettyRoute", "expeditionHorde"]:
+    if v124[k].get("balance_status") != "not_measured_with_players":
+        errors.append(f"UNVERIFIED BALANCE CLAIM v1.24 {k}")
 
 if errors:
     print("\n".join(errors), file=sys.stderr); sys.exit(1)
 print(f"PASS prototype v1.21: {len(seen)} capacités, Survie {sv['durationSeconds']} s, {len(times)} élites, menus {list(data['menus'])}.")
 print(f"PASS prototype v1.22: {len(code_modules)} modules de secteur, plafond Survie {d['survivalEnemyCap']}.")
 print(f"PASS prototype v1.23: {len(code_reqs)} réquisitions, {len(code_unlocks)} déblocages, Opération {op['descentSeconds']} s, carte de campagne {len(v123['campaignMap'])} contrats.")
+print(f"PASS prototype v1.24: {len(v124['rules']['directives'])} directives, convoi APC {ap['durationSeconds']} s, Route de la Betty {len(bt['objectives'])} objectifs, horde {hz['durationSeconds']} s, carte de campagne {len(v124['campaignMap'])} contrats + {len(v124['campaignWorlds'])} monde.")
 print("Statuts = tests Node du prototype. Équilibrage, ressenti et fidélité visuelle : NON MESURÉS.")

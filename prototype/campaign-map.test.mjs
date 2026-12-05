@@ -32,3 +32,13 @@ test("free exploration is labelled as a bonus outside the ranked modes and pays 
   }
   assert.ok(!/expedition\.html/.test(read("index.html").match(/<select id="mission">[\s\S]*?<\/select>/)[0]));
 });
+
+// v1.24 (BL-COH-06a): the open-world horde is listed on the campaign map, outside the bonus exploration.
+test("the open-world survival expedition is a campaign entry with its own world id", async () => {
+  const html = read("accueil.html");
+  const campaign = html.slice(html.indexOf('id="campaign"'), html.indexOf("</ul>", html.indexOf('id="campaign"')));
+  assert.match(campaign, /expedition\.html\?monde=hadley-horde/);
+  const {hadleyHorde} = await import("./world-horde.mjs");
+  assert.equal(hadleyHorde.id, "hadley-horde");
+  assert.ok(hadleyHorde.horde);
+});

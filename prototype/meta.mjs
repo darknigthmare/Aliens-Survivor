@@ -9,7 +9,7 @@ import {DIRECTIVES, DIRECTIVE_IDS, MAX_DIRECTIVES, MAX_ALERT, ALERT} from "./rul
 
 // Missions qui rapportent des crédits et reçoivent les réquisitions permanentes (22 §1–2).
 // Archives reste une simulation sans récompense ; Opérations et Entraînement n'en reçoivent pas.
-export const META_MISSIONS = new Set(["mission_survival", "mission_extract"]);
+export const META_MISSIONS = new Set(["mission_survival", "mission_survival_apc", "mission_extract"]);
 
 // 22 §3. Les effets « puissance » sont réduits par rapport aux valeurs indicatives de 22 pour tenir le plafond
 // de +35 % (metaPower). Coût d'un rang r = base × r ; Second souffle : coût fixe.
@@ -50,7 +50,7 @@ export const UNLOCKS = Object.freeze([
 const UNLOCK_IDS = new Set(UNLOCKS.map(u => u.id));
 const START_UNLOCKS = UNLOCKS.filter(u => u.start).map(u => u.id);
 // Les verrous ne s'appliquent qu'au mode Survie (22 §1 : rang 1, mode de progression). Les autres contrats restent libres.
-export const LOCKED_MISSIONS = new Set(["mission_survival"]);
+export const LOCKED_MISSIONS = new Set(["mission_survival", "mission_survival_apc"]);
 
 export function newProfile() {
   return {version: PROFILE_VERSION, credits: 0, earned: 0, ranks: Object.fromEntries(REQUISITIONS.map(r => [r.id, 0])),
@@ -146,7 +146,9 @@ export function runCredits(s) {
   // Le défi quotidien ne rapporte qu'un score (22 §1 : seed partagée, classement local).
   if (!META_MISSIONS.has(s.missionId) || s.rules?.daily) return 0;
   const base = Math.floor((s.stats?.tier ?? s.kills) / 5) + objectives(s) * 50 + Math.floor(seconds(s) / 60) * 10;
-  return Math.floor((s.state === "won" ? base * 2 : base) * (1 + ALERT.credits * alertOf(s)));
+  // Convoi APC (v1.24) : crédits ×1,2 pour une partie de 40 min.
+  const convoy = s.missionId === "mission_survival_apc" ? 1.2 : 1;
+  return Math.floor((s.state === "won" ? base * 2 : base) * (1 + ALERT.credits * alertOf(s)) * convoy);
 }
 const hasWeapon = (s, id) => s.weaponId === id || s.supportWeapons?.some(w => w.weaponId === id);
 const weaponRank = (s, id) => s.weaponId === id ? s.p.rank : s.supportWeapons?.find(w => w.weaponId === id)?.rank ?? 0;
@@ -165,7 +167,7 @@ export function earnedUnlocks(s) {
   if (got.includes("weapon:weapon_m240")) got.push("directive:flamme");
   if (got.includes("crew:dwayne_hicks")) got.push("directive:escouade");
   if ((s.stats?.eggs ?? 0) >= 50) got.push("directive:infestation");
-  if (s.missionId === "mission_survival" && s.state === "won") got.push("directive:panne");
+  if ((s.missionId === "mission_survival" || s.missionId === "mission_survival_apc") && s.state === "won") got.push("directive:panne");
   return [...new Set(got)];
 }
 // Dossiers (22 §2) : premières découvertes d'ennemi, d'arme, d'évolution et de lieu.

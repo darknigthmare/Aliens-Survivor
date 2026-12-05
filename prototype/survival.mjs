@@ -18,15 +18,24 @@ export const SURVIVAL_ELITE_TIMES = Object.freeze(
   Array.from({length: 11}, (_, i) => 180 + i * 120)
 );
 
+// v1.24 (BL-COH-06a/03) « Survie : convoi APC » : 40 min, APC en soutien dès le départ, extraction à bord
+// de l'APC, crédits ×1,2. Même secteur, même directeur ; seule la chronologie s'allonge.
+export const SURVIVAL_APC_MISSION = "mission_survival_apc";
+export const SURVIVAL_APC = Object.freeze({...SURVIVAL, duration: 2400, bossAt: 2040, extractAt: 2100, bossHp: 1100, creditFactor: 1.2});
+export const SURVIVAL_APC_ELITE_TIMES = Object.freeze(Array.from({length: 16}, (_, i) => 180 + i * 120));
+export const isSurvival = missionId => missionId === SURVIVAL_MISSION || missionId === SURVIVAL_APC_MISSION;
+export const survivalTimeline = missionId => missionId === SURVIVAL_APC_MISSION ? SURVIVAL_APC : SURVIVAL;
+export const survivalEliteTimes = missionId => missionId === SURVIVAL_APC_MISSION ? SURVIVAL_APC_ELITE_TIMES : SURVIVAL_ELITE_TIMES;
+
 // Missions that run the full build loop (bible 00_VISION §6, ranks 1–3).
-export const RUN_MISSIONS = Object.freeze(new Set(["mission_extract", "mission_salvage", SURVIVAL_MISSION]));
+export const RUN_MISSIONS = Object.freeze(new Set(["mission_extract", "mission_salvage", SURVIVAL_MISSION, SURVIVAL_APC_MISSION]));
 
 // Extraction and Survie stay inside Aliens (1986); Archives is the mixed simulation.
 export const F86_TYPES = Object.freeze(new Set(["warrior", "hugger", "egg", "elite", "chestburster", "queen"]));
 export const ARCHIVE_ONLY_WEAPONS = Object.freeze(new Set(["weapon_f44aa"]));
 export const ARCHIVE_ONLY_CREW = Object.freeze(new Set(["rain_carradine"]));
 
-export const singleContinuity = missionId => missionId === "mission_extract" || missionId === SURVIVAL_MISSION;
+export const singleContinuity = missionId => missionId === "mission_extract" || isSurvival(missionId);
 
 export function weaponAllowedIn(missionId, weaponId) {
   return !(singleContinuity(missionId) && ARCHIVE_ONLY_WEAPONS.has(weaponId));
@@ -39,26 +48,26 @@ export function survivalNeeded(level) {
 }
 
 // Respiration (00_VISION §5): build-up, peak, lull. Returns a multiplier on the spawn interval.
-export function breathPhase(seconds) {
-  if (seconds >= SURVIVAL.bossAt - 60) return "pic";
+export function breathPhase(seconds, timeline = SURVIVAL) {
+  if (seconds >= timeline.bossAt - 60) return "pic";
   const t = seconds % SURVIVAL.cycle;
   if (t >= SURVIVAL.lullAt) return "accalmie";
   if (t >= SURVIVAL.peakAt) return "pic";
   return "montée";
 }
 
-export function breathIntervalFactor(seconds) {
-  const phase = breathPhase(seconds);
+export function breathIntervalFactor(seconds, timeline = SURVIVAL) {
+  const phase = breathPhase(seconds, timeline);
   if (phase === "accalmie") return 3;
   if (phase === "pic") return .6;
   const t = (seconds % SURVIVAL.cycle) / SURVIVAL.peakAt;
   return 1.3 - .5 * t;
 }
 
-export function survivalSpawnInterval(seconds) {
-  if (seconds >= SURVIVAL.duration) return 8;
+export function survivalSpawnInterval(seconds, timeline = SURVIVAL) {
+  if (seconds >= timeline.duration) return 8;
   const base = Math.max(14, 100 - Math.floor(seconds / 18));
-  return Math.max(8, Math.round(base * breathIntervalFactor(seconds)));
+  return Math.max(8, Math.round(base * breathIntervalFactor(seconds, timeline)));
 }
 
 // Extra XP per kill every ten minutes, so the longer curve keeps a steady pace.
@@ -78,8 +87,8 @@ export function f86Type(seconds, roll, eggs, alarm = false, longRun = false) {
 
 // v1.22 director: packs, conduit ambushes, elite groups (bible 11 §3, 09 « Composition des vagues »).
 // Pack size grows by one every five minutes; the peak adds one; a lull sends single contacts.
-export function survivalPackSize(seconds) {
-  const phase = breathPhase(seconds);
+export function survivalPackSize(seconds, timeline = SURVIVAL) {
+  const phase = breathPhase(seconds, timeline);
   if (phase === "accalmie") return 1;
   return Math.min(7, 1 + Math.floor(seconds / 300) + (phase === "pic" ? 1 : 0));
 }

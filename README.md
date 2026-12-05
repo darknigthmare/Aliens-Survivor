@@ -6,12 +6,20 @@
 
 **Bible v1.21 — recentrage sur le concept.** Un audit compare le dépôt au concept d'origine : un survivor-like à la *Vampire Survivors* dans l'univers Alien. La boucle tir automatique, XP, montée de niveau et évolutions existe dans Extraction et Archives, mais les parties durent 5 min, Hudson part sans arme létale et plusieurs contrats récents n'ont pas de horde. La vision, la boucle de 30 min, l'arsenal, les héros, la courbe d'XP, la méta-progression et la roadmap sont réécrits en conséquence. [Audit de cohérence](docs/bible/153_AUDIT_COHERENCE_CONCEPT_V121.md) · [Index de la bible](docs/bible/README.md)
 
+**Prototype v1.24 — convoi APC, Route de la Betty, horde en monde ouvert, méta complète.**
+- **Survie : convoi APC** : 40 min avec l’APC en soutien dès le départ, extraction à bord à 35:00, crédits ×1,2.
+- **Opération : Route de la Betty** : carte originale de l’Auriga, du hangar à la Betty. Trois objectifs à tenir sous la horde *Aliens* (1986). Sur 10 seeds simulées : 12 à 17 montées de niveau.
+- **Expédition de survie** dans le monde ouvert de Hadley’s Hope : vagues, XP, cartes, tir automatique sans touche, extraction à 15:00. Sur 5 seeds : 18 à 24 montées de niveau. Difficulté non calibrée.
+- Méta : 6 directives, niveau d’alerte 0–5, défi quotidien, Dossiers. Hudson au M41A rang 3 avec « Marquage » : ses dégâts subis rejoignent ceux des autres héros.
+- Opération de la Reine allégée, avec une chambre tirée par seed (galeries, colonnes de résine). Caisses, alertes et décors sont des dessins Canvas de prototype.
+- Bots invulnérables seulement ; aucun playtest humain. [Contrats, méta et mesures](docs/bible/157_V124_CONTRATS_META.md)
+
 **Prototype v1.23 — méta-progression et Opération de la Reine.**
 - Profil local : crédits de réquisition, 9 réquisitions permanentes remboursables (plafond +35 %), déblocages des héros, score. La mort garde les crédits.
 - En montée de niveau : « Écarter » (B) retire une carte pour la partie, « Passer » (X) donne 10 % d’XP.
 - Nouveau contrat **Opération : Chambre de la Reine** : 12 min de horde pendant la descente du monte-charge, puis la Reine. 16 à 20 montées de niveau sur 10 seeds simulées.
 - Carte de campagne dans l’accueil ; les expéditions deviennent « Exploration libre », mode bonus sans XP ni crédits ; « Pas feutrés » limité à un secteur.
-- Partie complète simulée pour chaque héros : Hudson subit 5 à 10 fois plus de dégâts que les autres. Aucun playtest humain. [Méta, Opération et mesures](docs/bible/156_META_OPERATION_V123.md)
+- Partie complète simulée pour chaque héros : en v1.23, Hudson subissait 5 à 10 fois plus de dégâts que les autres (corrigé en v1.24). Aucun playtest humain. [Méta, Opération et mesures](docs/bible/156_META_OPERATION_V123.md)
 
 **Prototype v1.22 — secteur modulaire et horde.**
 - La Survie tire un secteur par seed : 6 modules originaux et des barricades, validés sur 1 000 seeds.

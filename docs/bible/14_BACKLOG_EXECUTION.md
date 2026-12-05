@@ -134,3 +134,21 @@ Tickets issus de l'audit [153](153_AUDIT_COHERENCE_CONCEPT_V121.md). Statut de d
 | BL-COH-29 | 156 §5 | Écart de Hudson en Survie | Dégâts subis dans l'écart des autres héros sur 3 seeds, après playtest |
 | BL-COH-30 | 156 §3 | Dossiers, directives, niveau d'alerte | Tests + sauvegarde du profil |
 | BL-COH-31 | 156 §3 | Mesure humaine des critères de 22 §10 | 3 playtests |
+
+**Suivi v1.24** ([157](157_V124_CONTRATS_META.md)) :
+
+| Ticket | État |
+| --- | --- |
+| BL-COH-02 | Fait en simulation : Opération de la Reine allégée (11–18 montées de niveau, 10/10 seeds) et **Route de la Betty** (12–17 montées de niveau, 10/10 victoires) ; playtests à faire |
+| BL-COH-03 | Fait en simulation : Expédition de survie terminée sans touche de tir sur 5/5 seeds |
+| BL-COH-06a | Fait en simulation : horde dans le monde ouvert de Hadley (18–24 montées de niveau) + variante **Survie : convoi APC** (40 min, 3/3 seeds) ; difficulté non calibrée → BL-COH-32 |
+| BL-COH-26 | Fait pour le prototype : dessins Canvas procéduraux marqués « prototype » ; sprites de production hors prototype |
+| BL-COH-28 | Fait : chambre par seed pour l'Opération, validateur dédié |
+| BL-COH-29 | Fait en simulation : M41A rang 3 + Marquage ; Hudson à 733–1 325 dégâts subis (autres héros 493–1 259) ; playtest à faire |
+| BL-COH-30 | Fait : Dossiers (identifiants), 6 directives, alerte 0–5, défi quotidien ; fiches rédigées à écrire |
+
+| ID | Origine | Travail | Critère d'acceptation |
+| --- | --- | --- | --- |
+| BL-COH-32 | 157 §6 | Horde en monde ouvert : calibrer la difficulté, panneau de navigation propre à la horde | Bot vulnérable : au moins 3 seeds sur 5 terminées ; playtest |
+| BL-COH-33 | 157 §5 | Route de la Betty : lisibilité des maintiens et des sas | 3 playtests filmés |
+| BL-COH-34 | 157 §8 | Fiches rédigées des Dossiers, avec classement canon | Une fiche par identifiant atteignable, revue 03_CANON |

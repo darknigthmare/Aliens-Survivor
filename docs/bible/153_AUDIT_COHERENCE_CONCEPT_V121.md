@@ -100,3 +100,7 @@ Détail et mesures : [154](154_SURVIE_CAPACITES_V121.md).
 | COH-05 (v1.23) | « Pas feutrés » limité à la jonction Remus–Romulus |
 | COH-06 (v1.23) | Carte de campagne et Exploration libre étiquetée ; Expédition de survie à faire |
 | COH-07 (v1.23) | Profil, crédits, réquisitions, déblocages ([156](156_META_OPERATION_V123.md)) |
+| COH-02 (v1.24) | Route de la Betty livrée ; Opération de la Reine allégée ([157](157_V124_CONTRATS_META.md)) |
+| COH-03 / COH-06 (v1.24) | Expédition de survie : horde, XP et tir automatique dans le monde ouvert ; variante Survie avec convoi APC |
+| COH-07 (v1.24) | Directives, alerte, défi quotidien, Dossiers |
+| COH-10 (v1.24) | Hudson dans l'écart des autres héros (M41A rang 3 + Marquage) |

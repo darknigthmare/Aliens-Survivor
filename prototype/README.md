@@ -1,5 +1,14 @@
 # Aliens: Survivor · Guide du prototype
 
+## Jouer la v1.24 : convoi APC, Route de la Betty, horde en monde ouvert
+
+- **Survie : convoi APC** (menu Survie) : l’APC tire dès le départ. L’élite finale arrive à 34:00 ; l’extraction à bord ouvre à 35:00. Crédits ×1,2.
+- **Opération : Route de la Betty** (menu Opérations) : rejoignez la balise et appuyez sur **E** pour lancer chaque maintien (console 3:00, disjoncteur 4:00, pré-vol 4:00). Chaque maintien ouvre le sas suivant ; embarquez sur la rampe avec **E**.
+- **Expédition de survie** : Accueil → Cartographie → « Expédition de survie » (`expedition.html?monde=hadley-horde`). Le tir est automatique. Choisissez les cartes avec **1–3** ou un clic. Après 15:00, rejoignez la plateforme coloniale.
+- **Dossier du Marine** : jusqu’à 3 directives (débloquées par succès), niveau d’alerte 0–5, défi quotidien (Survie à graine du jour, sans crédits).
+
+Détail et mesures : [157](../docs/bible/157_V124_CONTRATS_META.md).
+
 ## Jouer la v1.23 : réquisitions, Écarter/Passer, Opération
 
 - **Dossier du Marine** (sous la zone de jeu) : crédits, achat et remboursement des réquisitions permanentes, déblocages. Les crédits se gagnent en Survie et en Extraction ; ils sont doublés en cas d’extraction et gardés en cas de mort. Le profil reste sur l’appareil.

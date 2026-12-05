@@ -1,3 +1,4 @@
+import {BETTY_MISSION,BETTY,bettyGrid,bettyState,bettyPack,bettyInterval,bettyReady} from "./betty.mjs";
 import {generateChamber,chamberGrid,chamberMouths} from "./queen-chamber.mjs";
 import {QUEEN_MISSION,QUEEN_OPERATION,isQueenSite,OPERATION,queenDefenseTicks,operationPack,operationInterval,NEST,broodGrid,broodState,queenBody} from "./queen-site.mjs";
 import {SEEGSON_MISSION, BATON, SEEGSON_UPGRADES, STATION, stationGrid, stationInitial,
@@ -9,6 +10,7 @@ import {signalField} from "./field-cues.mjs";
 import {META_MISSIONS,emptyMeta,validRunMeta,REVIVE_RATIO} from "./meta.mjs";
 import {emptyRules,validRules,rulesAllowKit,has as hasDirective,xpFactor,spawnFactor,enemyHpFactor,damageFactor,reloadFactor,eggCapFactor,INCENDIARY,TRACKERS} from "./rules.mjs";
 import {heroState,heroDefinition,triggerHero,heroDamageFactor,heroIntervalFactor,heroSpeedFactor,heroEnemySpeedFactor,heroRadar} from "./heroes.mjs";
+import {SURVIVAL_APC_MISSION,isSurvival,survivalTimeline,survivalEliteTimes} from "./survival.mjs";
 import {SURVIVAL_MISSION,SURVIVAL,SURVIVAL_ELITE_TIMES,RUN_MISSIONS,singleContinuity,survivalNeeded,survivalSpawnInterval,survivalDropXp,f86Type,survivalPackSize,survivalEliteCount,AMBUSH,NEST_FROM,ENRAGE,CRATE,SURVIVAL_ENEMY_CAP} from "./survival.mjs";
 import {generateSector,buildSector,moduleSpawnPoints,moduleVents,nestRooms} from "./survival-sector.mjs";
 export const EGG_HATCH_TICKS = 75;
@@ -62,13 +64,15 @@ const batonDefinition=Object.freeze({label:"Matraque électrique",mag:0});
 export const weaponDefinition=id=>id===BATON ? batonDefinition : WEAPON_DEFS[id];
 export const ENEMY_CAP=180, SLOT_CAP=6;
 // Survie raises the cap after the v1.22 render benchmark (bible 155 §5); other contracts keep 180.
-export const enemyCap=missionId=>missionId===SURVIVAL_MISSION?SURVIVAL_ENEMY_CAP:missionId===QUEEN_OPERATION?OPERATION.enemyCap:ENEMY_CAP;
+export const enemyCap=missionId=>isSurvival(missionId)?SURVIVAL_ENEMY_CAP:missionId===QUEEN_OPERATION?OPERATION.enemyCap:missionId===BETTY_MISSION?BETTY.enemyCap:ENEMY_CAP;
 export const ELITE_TIMES=Object.freeze([75,120,165,210,255]);
 export const MISSION_DEFS=Object.freeze({
   [SEEGSON_MISSION]:{label:"Transit de maintenance",requiredCaches:0,starter:BATON},
   [QUEEN_MISSION]:{label:"Chambre de la Reine",requiredCaches:0,starter:"weapon_m41a"},
   [QUEEN_OPERATION]:{label:"Opération : Chambre de la Reine",requiredCaches:0,starter:"weapon_m41a"},
+  [BETTY_MISSION]:{label:"Opération : Route de la Betty",requiredCaches:0,starter:"weapon_m41a"},
   [SURVIVAL_MISSION]:{label:"Survie (30 min)",requiredCaches:0},
+  [SURVIVAL_APC_MISSION]:{label:"Survie : convoi APC (40 min)",requiredCaches:0},
   mission_extract:{label:"Extraction",requiredCaches:0},
   mission_salvage:{label:"Récupération des archives",requiredCaches:2},
   mission_hangar_patrol:{label:"Patrouille du hangar",requiredCaches:0,starter:"weapon_m41a"},
@@ -208,6 +212,11 @@ export function restoreGrid(s){
     rebuildNav(s);
     return;
   }
+  if (s.missionId===BETTY_MISSION) {
+    s.grid=bettyGrid(s.betty.step);
+    rebuildNav(s);
+    return;
+  }
   if (isQueenSite(s.missionId)) {
     s.grid=s.chamber ? chamberGrid(s.chamber,s.queen.phase==="escape") : broodGrid(COLS,ROWS,s.queen.phase==="escape");
     rebuildNav(s);
@@ -231,7 +240,7 @@ function overlapsDoor(e,def){
   const r=e.r??12;return e.x+r>def.x*TILE&&e.x-r<(def.x+def.w)*TILE&&e.y+r>def.y*TILE&&e.y-r<(def.y+def.h)*TILE;
 }
 export function toggleDoor(s,id){
-  if (isQueenSite(s.missionId) || s.missionId===SEEGSON_MISSION) return false;
+  if (isQueenSite(s.missionId) || s.missionId===SEEGSON_MISSION || s.missionId===BETTY_MISSION) return false;
   const def=DOOR_DEFS.find(d=>d.id===id);
   if(!def||s.state!=="run"||s.paused||dist(s.p,doorCenter(def))>88)return false;
   // A closed bulkhead always remains locally reopenable from either side.
@@ -250,13 +259,14 @@ export function interactDoor(s){
 export const cacheCount=s=>s.cacheTerminals.filter(c=>c.claimed).length;
 export function canExtract(s){
   if (s.missionId===SEEGSON_MISSION) return s.terminal.activated;
+  if (s.missionId===BETTY_MISSION) return bettyReady(s);
   if (isQueenSite(s.missionId)) return s.queen.phase==="escape" && s.queen.freed && s.tick<s.queen.deadline;
   if (s.missionId === "mission_hangar_patrol") return s.terminal.activated && s.enemies.length === 0;
   if (s.missionId === "mission_warrior_drill") return s.warriorDrill !== "engaged";
   if (s.missionId === "mission_containment") return s.containment.phase === "secured";
   if (s.missionId === "mission_sentry_drill") return s.drillWave === 2 && s.enemies.length === 0;
   if (s.missionId === "mission_egg_drill") return !s.enemies.some(enemy => enemy.type === "egg");
-  if (s.missionId === SURVIVAL_MISSION) return s.tick>=SURVIVAL.extractAt*TICK&&s.bossDefeated&&s.terminal.activated;
+  if (isSurvival(s.missionId)) return s.tick>=survivalTimeline(s.missionId).extractAt*TICK&&s.bossDefeated&&s.terminal.activated;
   return s.tick>=DURATION*TICK&&s.bossDefeated&&s.terminal.activated&&
     cacheCount(s)>=MISSION_DEFS[s.missionId].requiredCaches;
 }
@@ -320,6 +330,14 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
     Object.assign(p,NEST.start);
     for (const egg of NEST.eggs) addEnemy(s,"egg",egg.x,egg.y);
   }
+  if (missionId===BETTY_MISSION) {
+    s.betty=bettyState();
+    s.grid=bettyGrid(0);
+    s.exit={...BETTY.exit};
+    Object.assign(s.terminal,BETTY.objectives[0].point);
+    Object.assign(p,BETTY.start);
+    s.cacheTerminals=[];
+  }
   if (missionId === "mission_hangar_patrol") {
     Object.assign(s.terminal, center(15,21));
     s.exit = center(5,21);
@@ -353,14 +371,17 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
   s.hero=heroState();
   // v1.22: Survie draws a seeded sector around the fixed outpost (bible 18, HYBRID).
   s.sector=null;s.ventAlerts=[];s.crates=[];s.magnetUntil=0;
-  if (missionId===SURVIVAL_MISSION) {
+  if (isSurvival(missionId)) {
     const {modules,barricades}=generateSector(s.grid,s.seed);
     s.sector={modules,barricades};
     s.grid=buildSector(s.grid,modules,barricades);
   }
+  // v1.24: the APC convoy starts with the APC support already on the field (rank 1).
+  if (missionId===SURVIVAL_APC_MISSION) equipWeapon(s,"weapon_apc_support");
   // v1.24 (BL-COH-28): the Operation draws seeded chamber galleries and resin columns; the short
   // Queen scenario keeps its fixed chamber.
   s.chamber=null;
+  s.betty??=null;
   if (missionId===QUEEN_OPERATION) {
     const {modules,columns}=generateChamber(s.seed);
     s.chamber={modules,columns};
@@ -369,7 +390,7 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
   // A starting kit that cannot kill gets a backup rifle in build-loop missions (bible 07 §1).
   // Hudson always carries it; in Survie every non-lethal kit does. The menu hides the others.
   if (RUN_MISSIONS.has(missionId) && WEAPON_DEFS[weaponId]?.damage===0 &&
-    (crewId==="william_hudson" || missionId===SURVIVAL_MISSION)) {
+    (crewId==="william_hudson" || isSurvival(missionId))) {
     // v1.24 (BL-COH-29): the backup starts at rank 3. At rank 1 Hudson took 5–10× the damage of the other heroes.
     equipWeapon(s,"weapon_m41a");
     s.supportWeapons.find(w=>w.weaponId==="weapon_m41a").rank=BACKUP_RANK;
@@ -465,7 +486,7 @@ function spawn(s,type,extra={}){
   const e=addEnemy(s,type,v.x,v.y);if(!e)return false;Object.assign(e,extra);return true;
 }
 export const needed=p=>8+6*(p.level-1)+Math.max(0,p.level-3)*4;
-export const longCurve=missionId=>missionId===SURVIVAL_MISSION||missionId===QUEEN_OPERATION;
+export const longCurve=missionId=>isSurvival(missionId)||missionId===QUEEN_OPERATION||missionId===BETTY_MISSION;
 export const xpNeeded=s=>Math.ceil((longCurve(s.missionId)?survivalNeeded(s.p.level):needed(s.p))/(1+(s.meta?.xp??0))/xpFactor(s));
 export function passiveRank(s,id){
   if(id==="passive_armor")return s.p.armor;
@@ -506,7 +527,7 @@ export function upgradeOffers(s,previous=[]){
   others.push("heal");
   const first=s.p.rank<8?["damage"]:[];
   // Survie (v1.22): a weapon at rank 8 brings its evolution passive to the front (bible 17).
-  if (s.missionId===SURVIVAL_MISSION) for (const [id,slot,evolved] of [[s.weaponId,s.p,s.evolved],...s.supportWeapons.map(w=>[w.weaponId,w,w.evolved])]) {
+  if (isSurvival(s.missionId)) for (const [id,slot,evolved] of [[s.weaponId,s.p,s.evolved],...s.supportWeapons.map(w=>[w.weaponId,w,w.evolved])]) {
     if (evolved||slot.rank<8||first.length>=2) continue;
     const passive=WEAPON_DEFS[id].passive;
     if (passiveRank(s,passive)>=3) continue;
@@ -671,7 +692,7 @@ function survivalSpawn(s,kind,seconds){
     const rooms=nestRooms(s.sector.modules).map(([x,y,w,h])=>center(x+(w>>1),y+(h>>1))).filter(c=>dist(c,s.p)>330);
     if(rooms.length){spawnPack(s,"egg",3,rooms[Math.floor(random(s)*rooms.length)]);return;}
   }
-  const size=kind==="egg"?1:survivalPackSize(seconds);
+  const size=kind==="egg"?1:survivalPackSize(seconds,survivalTimeline(s.missionId));
   if(seconds>=AMBUSH.from&&kind==="warrior"&&s.ventAlerts.length<AMBUSH.pending&&random(s)<AMBUSH.chance){
     const vents=[...VENT_NODES,...(s.sector?moduleVents(s.sector.modules):[])].filter(v=>{
       const d=dist(v,s.p);return d>=AMBUSH.minDistance&&d<=AMBUSH.maxDistance&&s.nav[cell(v.x,v.y)]>=0&&!s.ventAlerts.some(a=>a.x===v.x&&a.y===v.y);});
@@ -756,7 +777,7 @@ function kill(s,e){
   if (s.missionId === "mission_warrior_drill" && e.type === "warrior") s.warriorDrill = "neutralized";
   const baseXp=e.type==="hugger"&&hasDirective(s,"infestation")?3:e.xp;
   s.drops.push({x:e.x,y:e.y,xp:longCurve(s.missionId)?survivalDropXp(baseXp):baseXp});
-  if(s.missionId===SURVIVAL_MISSION&&e.type!=="egg"&&s.crates.length<CRATE.cap&&random(s)<CRATE.chance)
+  if(isSurvival(s.missionId)&&e.type!=="egg"&&s.crates.length<CRATE.cap&&random(s)<CRATE.chance)
     s.crates.push({x:e.x,y:e.y,kind:random(s)<.5?"magnet":"heal"});
   if(e.type!=="egg"&&e.type!=="hugger"&&e.type!=="security_synth")s.acid.push({x:e.x,y:e.y,r:e.type==="elite"?35:23,until:s.tick+240});
   if(e.type==="elite"){if(e.finalElite!==false)s.bossDefeated=true;s.chests.push({x:e.x,y:e.y});event(s,e.finalElite===false?"Élite intermédiaire neutralisé. Coffre disponible.":"Élite final neutralisé. Coffre disponible.");}
@@ -1162,6 +1183,50 @@ function stepOperationHorde(s) {
     if (fits(s.grid,x,y,12)) addEnemy(s,type,x,y);
   }
 }
+// v1.24 « Route de la Betty » : objectifs successifs et horde Aliens (1986) depuis les bouches ouvertes.
+function bettyMouth(s) {
+  const options=BETTY.mouths.filter(m=>floor(s.grid,m.x,m.y) && dist(m,s.p)>=BETTY.minDistance && s.nav[cell(m.x,m.y)]>=0);
+  return options.length ? options[Math.floor(random(s)*options.length)] : null;
+}
+function stepBetty(s,interact) {
+  const b=s.betty;
+  const chest=s.chests.findIndex(c=>dist(c,s.p)<28+s.p.r);
+  if (chest>=0) openSurvivalChest(s,chest);
+  if (s.state!=="run") return;
+  const objective=BETTY.objectives[b.step];
+  if (objective && !b.holdUntil && interact && dist(s.p,objective.point)<48 && clearLine(s.grid,s.p,objective.point)) {
+    b.holdUntil=s.tick+objective.hold;
+    if (b.step===0) s.terminal.activated=true;
+    signalField(s,"radio",objective.point.x,objective.point.y);
+    event(s,objective.label+" : maintien lancé.");
+  }
+  if (objective && b.holdUntil && s.tick>=b.holdUntil) {
+    b.holdUntil=0; b.step++;
+    event(s,objective.done);
+    restoreGrid(s);
+  }
+  const seconds=s.tick/TICK;
+  const due=BETTY.eliteTimes.findIndex(t=>seconds>=t && !s.eliteMilestones.includes(t));
+  if (due>=0) {
+    const mouth=bettyMouth(s);
+    if (mouth && addEnemy(s,"elite",mouth.x,mouth.y)) {
+      const e=s.enemies.at(-1);e.finalElite=false;e.hp=BETTY.eliteHp[due];
+      s.eliteMilestones.push(BETTY.eliteTimes[due]);
+      event(s,"ALERTE : élite sur la route de la Betty.");
+    }
+  }
+  if (s.tick<s.nextSpawn) return;
+  s.nextSpawn=s.tick+Math.max(1,Math.round(bettyInterval(seconds,b.holdUntil>0)));
+  const mouth=bettyMouth(s);
+  if (!mouth) return;
+  const eggs=s.enemies.filter(e=>e.type==="egg"&&!e.dead).length;
+  for (let k=0;k<bettyPack(seconds);k++) {
+    if (s.enemies.length>=BETTY.enemyCap) break;
+    const type=f86Type(seconds,random(s),eggs);
+    const a=random(s)*Math.PI*2,r=k?14+random(s)*26:0;
+    addEnemy(s,type,mouth.x+Math.cos(a)*r,mouth.y+Math.sin(a)*r);
+  }
+}
 function operationMouth(s) {
   const options=[...OPERATION.mouths,...(s.chamber?chamberMouths(s.chamber):[])].filter(m=>floor(s.grid,m.x,m.y) && dist(m,s.p)>=OPERATION.minDistance && s.nav[cell(m.x,m.y)]>=0);
   return options.length ? options[Math.floor(random(s)*options.length)] : null;
@@ -1255,6 +1320,7 @@ export function step(s,input={}){
     if (s.missionId===QUEEN_OPERATION && s.state==="run") stepOperationHorde(s);
     if (s.state==="dead") return;
   }
+  if (s.missionId===BETTY_MISSION && s.state==="run") stepBetty(s,input.interact);
   const station=s.missionId===SEEGSON_MISSION;
   if (station) stationStep(s,input,clearLine,restoreGrid);
   const lureNav=stepNoisemaker(s);
@@ -1262,10 +1328,12 @@ export function step(s,input={}){
   const eggDrill = s.missionId === "mission_egg_drill";
   const sentryDrill = s.missionId === "mission_sentry_drill";
   const containment = s.missionId === "mission_containment";
-  const survival = s.missionId === "mission_extract" || s.missionId === "mission_salvage" || s.missionId === SURVIVAL_MISSION;
-  const longRun = s.missionId === SURVIVAL_MISSION;
-  if (longRun && s.tick===SURVIVAL.extractAt*TICK) event(s,"25:00 — fenêtre d’extraction ouverte si l’élite final est neutralisé.");
-  if (longRun && s.tick===SURVIVAL.duration*TICK) event(s,"30:00 — PURGE : la colonie est perdue. Évacuez.");
+  const survival = s.missionId === "mission_extract" || s.missionId === "mission_salvage" || isSurvival(s.missionId);
+  const longRun = isSurvival(s.missionId);
+  const timeline = survivalTimeline(s.missionId), clock = sec => String(sec/60).padStart(2,"0")+":00";
+  const apc = s.missionId === SURVIVAL_APC_MISSION;
+  if (longRun && s.tick===timeline.extractAt*TICK) event(s,clock(timeline.extractAt)+(apc?" — l’APC rejoint le pad : embarquez si l’élite final est neutralisé.":" — fenêtre d’extraction ouverte si l’élite final est neutralisé."));
+  if (longRun && s.tick===timeline.duration*TICK) event(s,clock(timeline.duration)+" — PURGE : la colonie est perdue. Évacuez.");
   if (s.missionId === "mission_hangar_patrol" && input.interact && !s.terminal.activated &&
       dist(p,s.terminal) < 48 && clearLine(s.grid,p,s.terminal)) {
     s.terminal.activated = true;
@@ -1313,11 +1381,11 @@ export function step(s,input={}){
     if(s.enemies.length>=enemyCap(s.missionId)-1){}
     else if(!longRun)spawn(s,kind);
     else survivalSpawn(s,kind,seconds);
-    const interval=Math.max(1,Math.round((longRun?survivalSpawnInterval(seconds):Math.max(22,100-Math.floor(seconds/4)))/spawnFactor(s)));
+    const interval=Math.max(1,Math.round((longRun?survivalSpawnInterval(seconds,timeline):Math.max(22,100-Math.floor(seconds/4)))/spawnFactor(s)));
     s.nextSpawn=s.tick+(alarm?Math.max(14,Math.floor(interval*.65)):interval);
   }
-  const bossAt=longRun?SURVIVAL.bossAt:300,eliteTimes=longRun?SURVIVAL_ELITE_TIMES:ELITE_TIMES;
-  if(survival && seconds>=bossAt&&!s.bossSpawned&&spawn(s,"elite",longRun?{finalElite:true,hp:SURVIVAL.bossHp,enrageAt:Math.round(SURVIVAL.bossHp*ENRAGE.ratio),enraged:false}:{finalElite:true})){s.bossSpawned=true;event(s,"ALERTE : élite final détecté.");}
+  const bossAt=longRun?timeline.bossAt:300,eliteTimes=longRun?survivalEliteTimes(s.missionId):ELITE_TIMES;
+  if(survival && seconds>=bossAt&&!s.bossSpawned&&spawn(s,"elite",longRun?{finalElite:true,hp:timeline.bossHp,enrageAt:Math.round(timeline.bossHp*ENRAGE.ratio),enraged:false}:{finalElite:true})){s.bossSpawned=true;event(s,"ALERTE : élite final détecté.");}
   else if(survival && seconds<bossAt){const due=eliteTimes.find(t=>seconds>=t&&!s.eliteMilestones.includes(t));if(due!==undefined){
     const hp=Math.round(100+due/3),count=longRun?survivalEliteCount(due):1;
     let placed=0;for(let k=0;k<count;k++)if(spawn(s,"elite",longRun?{finalElite:false,hp,enrageAt:Math.round(hp*ENRAGE.ratio),enraged:false}:{finalElite:false,hp:100+due/3}))placed++;
@@ -1780,4 +1848,4 @@ export function step(s,input={}){
     signalField(s,"rankUp",p.x,p.y);
     s.state="upgrade";}
 }
-export function snapshot(s){return JSON.stringify({tick:s.tick,rng:s.rng,p:s.p,enemies:s.enemies,bullets:s.bullets,drops:s.drops,acid:s.acid,state:s.state,kills:s.kills,bossSpawned:s.bossSpawned,bossDefeated:s.bossDefeated,sentries:s.sentries,deployReady:s.deployReady,chests:s.chests,evolved:s.evolved,terminal:s.terminal,doors:s.doors,weaponId:s.weaponId,specialization:s.specialization,enemyShots:s.enemyShots,effects:s.effects,supportWeapons:s.supportWeapons,extraPassives:s.extraPassives,zones:s.zones,mines:s.mines,strikes:s.strikes,radarUntil:s.radarUntil,radarRange:s.radarRange,eliteMilestones:s.eliteMilestones,missionId:s.missionId,crewId:s.crewId,station:s.station,noisemaker:s.noisemaker,fieldCase:s.fieldCase,requisitionRefresh:s.requisitionRefresh,levelTools:s.levelTools,meta:s.meta,stats:s.stats,rules:s.rules,chamber:s.chamber,queen:s.queen,containment:s.containment,warriorDrill:s.warriorDrill,drillWave:s.drillWave,archiveRemains:s.archiveRemains,cacheTerminals:s.cacheTerminals,alarmUntil:s.alarmUntil});}
+export function snapshot(s){return JSON.stringify({tick:s.tick,rng:s.rng,p:s.p,enemies:s.enemies,bullets:s.bullets,drops:s.drops,acid:s.acid,state:s.state,kills:s.kills,bossSpawned:s.bossSpawned,bossDefeated:s.bossDefeated,sentries:s.sentries,deployReady:s.deployReady,chests:s.chests,evolved:s.evolved,terminal:s.terminal,doors:s.doors,weaponId:s.weaponId,specialization:s.specialization,enemyShots:s.enemyShots,effects:s.effects,supportWeapons:s.supportWeapons,extraPassives:s.extraPassives,zones:s.zones,mines:s.mines,strikes:s.strikes,radarUntil:s.radarUntil,radarRange:s.radarRange,eliteMilestones:s.eliteMilestones,missionId:s.missionId,crewId:s.crewId,station:s.station,noisemaker:s.noisemaker,fieldCase:s.fieldCase,requisitionRefresh:s.requisitionRefresh,levelTools:s.levelTools,meta:s.meta,stats:s.stats,rules:s.rules,chamber:s.chamber,betty:s.betty,queen:s.queen,containment:s.containment,warriorDrill:s.warriorDrill,drillWave:s.drillWave,archiveRemains:s.archiveRemains,cacheTerminals:s.cacheTerminals,alarmUntil:s.alarmUntil});}

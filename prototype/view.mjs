@@ -21,9 +21,10 @@ import {TICK,TILE,COLS,ROWS,ROOMS,DURATION,create,step,choose,refreshRequisition
 import {SAVE_KEY,serializeRun,restoreRun,savedContractState} from "./save.mjs";
 import {sampleGamepad} from "./gamepad.mjs";
 import {HERO_DEFS,heroCooldownLeft,heroActive} from "./heroes.mjs";
-import {SURVIVAL,SURVIVAL_MISSION,RUN_MISSIONS,weaponAllowedIn,singleContinuity,AMBUSH,breathPhase} from "./survival.mjs";
+import {SURVIVAL,SURVIVAL_MISSION,SURVIVAL_APC_MISSION,isSurvival,survivalTimeline,RUN_MISSIONS,weaponAllowedIn,singleContinuity,AMBUSH,breathPhase} from "./survival.mjs";
 import {SECTOR_MODULES} from "./survival-sector.mjs";
 import {CHAMBER_MODULES} from "./queen-chamber.mjs";
+import {BETTY_MISSION,BETTY,bettyObjective,bettyInstruction,bettyReady} from "./betty.mjs";
 import {drawEgg, loadEggSprites, drawFacehugger, loadFacehuggerSprites} from "./ovomorph.mjs";
 import { drawRadar, loadTrackerViewer } from "./radar.mjs";
 import { drawSentry, loadSentrySprites } from "./sentry.mjs";
@@ -167,7 +168,7 @@ const missionSelect = document.querySelector("#mission"), loadoutSelect = docume
 const crewSelect = document.querySelector("#crew");
 // Run missions need a lethal start: the tracker goes to Hudson (backup M41A),
 // and Archives alone may field the F44AA (bible 06 §continuités, décision du 5 décembre 2026).
-function lethalStartOnly(missionId) { return RUN_MISSIONS.has(missionId) && missionId !== SURVIVAL_MISSION; }
+function lethalStartOnly(missionId) { return RUN_MISSIONS.has(missionId) && !isSurvival(missionId); }
 function filterLoadouts() {
   const mission = missionSelect.value;
   for (const option of loadoutSelect.options) {
@@ -341,6 +342,57 @@ function drawChamber(chamber) {
   }
   ctx.restore();
 }
+// v1.24 « Route de la Betty » : zones, sas, objectifs et silhouette de la navette (dessin prototype original).
+function drawBettyRoute(run) {
+  ctx.save();
+  ctx.font="13px monospace";ctx.fillStyle="#93aaa6";
+  for (const z of BETTY.zones) ctx.fillText(z.label,z.rect[0]*TILE+10,z.rect[1]*TILE+20);
+  for (const [x,y,w,h] of BETTY.cargo) drawIndustrialCrate(x*TILE+3,y*TILE+3,Math.min(w,h)*TILE-6,x*13+y*7);
+  // Sas fermés : panneaux à bandes.
+  BETTY.seals.forEach(([x,y,w,h],i)=>{
+    if (run.betty.step>i) return;
+    const px=x*TILE,py=y*TILE;
+    ctx.fillStyle="#3b4644";ctx.fillRect(px,py,w*TILE,h*TILE);
+    ctx.fillStyle="#c9a227";for(let k=0;k<h*TILE;k+=16)ctx.fillRect(px+4,py+k+4,w*TILE-8,6);
+    ctx.strokeStyle="#151b1a";ctx.lineWidth=2;ctx.strokeRect(px+1,py+1,w*TILE-2,h*TILE-2);
+  });
+  // Silhouette de la navette sur le quai (forme originale, pas un relevé du film).
+  const bx=56*TILE,by=20*TILE;
+  ctx.fillStyle="rgba(0,0,0,.35)";ctx.beginPath();ctx.ellipse(bx+12,by+14,150,60,0,0,Math.PI*2);ctx.fill();
+  const hull=ctx.createLinearGradient(bx-140,by,bx+140,by);
+  hull.addColorStop(0,"#5d6a6a");hull.addColorStop(.5,"#8e9a97");hull.addColorStop(1,"#4c5756");
+  ctx.fillStyle=hull;ctx.beginPath();
+  ctx.moveTo(bx-20,by-150);ctx.lineTo(bx+20,by-150);ctx.lineTo(bx+60,by-40);ctx.lineTo(bx+130,by+30);ctx.lineTo(bx+40,by+60);
+  ctx.lineTo(bx-40,by+60);ctx.lineTo(bx-130,by+30);ctx.lineTo(bx-60,by-40);ctx.closePath();ctx.globalAlpha=.55;ctx.fill();ctx.globalAlpha=1;
+  ctx.strokeStyle="#c8d4cf";ctx.lineWidth=1.5;ctx.stroke();
+  ctx.fillStyle="#d7e8f0";ctx.font="bold 12px monospace";ctx.textAlign="center";ctx.fillText("BETTY",bx,by-60);
+  // Objectifs : balise du point courant, coches des points tenus.
+  BETTY.objectives.forEach((o,i)=>{
+    const done=run.betty.step>i,current=run.betty.step===i,pulse=.5+.5*Math.sin(run.tick*.15);
+    ctx.fillStyle=done?"#2f6a4f":current?"#b3872b":"#3a4442";ctx.fillRect(o.point.x-12,o.point.y-12,24,24);
+    ctx.strokeStyle=current?`rgba(255,207,122,${.4+.6*pulse})`:"#9ac1ae";ctx.lineWidth=current?3:1.5;ctx.strokeRect(o.point.x-12,o.point.y-12,24,24);
+    ctx.fillStyle="#f0f4ee";ctx.font="bold 12px monospace";ctx.fillText(done?"✓":String(i+1),o.point.x,o.point.y+4);
+    if (current && run.betty.holdUntil) {
+      const k=1-(run.betty.holdUntil-run.tick)/o.hold;
+      ctx.strokeStyle="#ffcf7a";ctx.lineWidth=4;ctx.beginPath();ctx.arc(o.point.x,o.point.y,26,-Math.PI/2,-Math.PI/2+Math.PI*2*k);ctx.stroke();
+    }
+  });
+  ctx.restore();
+}
+// v1.24 convoi APC : véhicule blindé garé sur le pad d'extraction (dessin procédural prototype, pas un relevé du M577).
+function drawConvoyApc(at,ready) {
+  ctx.save();ctx.translate(at.x+46,at.y);
+  ctx.fillStyle="rgba(0,0,0,.4)";ctx.fillRect(-44,-26,96,58);
+  const body=ctx.createLinearGradient(0,-28,0,28);body.addColorStop(0,"#5b6650");body.addColorStop(1,"#323a2d");
+  ctx.fillStyle="#1d211b";ctx.fillRect(-46,-30,92,10);ctx.fillRect(-46,20,92,10);
+  for(let x=-42;x<44;x+=10){ctx.fillStyle="#2f342c";ctx.fillRect(x,-29,6,8);ctx.fillRect(x,21,6,8);}
+  ctx.fillStyle=body;ctx.beginPath();ctx.moveTo(-40,-22);ctx.lineTo(34,-22);ctx.lineTo(46,-10);ctx.lineTo(46,10);ctx.lineTo(34,22);ctx.lineTo(-40,22);ctx.closePath();ctx.fill();
+  ctx.strokeStyle="#151913";ctx.lineWidth=2;ctx.stroke();
+  ctx.fillStyle="#3f4a39";ctx.fillRect(-8,-12,22,24);ctx.fillStyle="#22281f";ctx.fillRect(14,-3,24,6);
+  ctx.fillStyle=ready?"#7de0a4":"#d0a54a";ctx.fillRect(-40,-6,5,12);
+  ctx.fillStyle="#d9e3d4";ctx.font="bold 10px monospace";ctx.textAlign="center";ctx.fillText(ready?"EMBARQUEZ":"APC",-14,34+10);
+  ctx.restore();
+}
 function drawVentAlert(alert) {
   const left=Math.max(0,alert.at-s.tick),k=1-left/AMBUSH.warning,pulse=.5+.5*Math.sin(s.tick*.6);
   ctx.save();
@@ -488,6 +540,7 @@ function render(){
   }
   if (station) drawStationSite(ctx,s,stationSprites);
   else if (brood) drawBroodSite(ctx,s,broodSprites,hangarSprites);
+  else if (s.betty) drawBettyRoute(s);
   else {
   drawFloorZones(ctx,outpostFixtures);
   drawOutpostFixtures(ctx,outpostFixtures,containment);
@@ -516,7 +569,8 @@ function render(){
     if (device) drawNoisemaker(ctx,device,s.tick,lureSprite,refreshFieldSettings());
   }
   if (!station) circle(s.exit.x,s.exit.y,32,canExtract(s)?"#296d52":"#474f4c","#9ac1ae");
-  if (!drill || patrol) drawRelay(ctx,s.terminal,hangarSprites);
+  if (s.missionId===SURVIVAL_APC_MISSION) drawConvoyApc(s.exit,canExtract(s));
+  if ((!drill || patrol) && !s.betty) drawRelay(ctx,s.terminal,hangarSprites);
   if (patrol) {
     ctx.fillStyle = "#e1d4a0";
     ctx.fillText("BALISE",s.terminal.x-23,s.terminal.y-23);
@@ -631,7 +685,7 @@ function render(){
   ] : brood ? [
     "PV "+p.hp+"/"+p.maxHp,WEAPON_DEFS[s.weaponId].label+" · "+(p.reload?"RECHARGE":p.ammo+"/"+p.mag),
     "Contacts "+s.enemies.length,...queenTelemetry
-  ] : [s.missionId===SURVIVAL_MISSION?t+" / 30:00 · "+breathPhase(secs).toUpperCase():t,...(s.missionId==="mission_salvage"?["SIMULATION"]:[]),...(s.crewId==="marine"?[]:[COLONIAL_CREW[s.crewId]]),WEAPON_DEFS[s.weaponId].label,"PV "+p.hp+"/"+p.maxHp,"Chargeur "+(p.reload?"RECHARGE":p.ammo+"/"+p.mag),"Niv. "+p.level,"XP "+p.xp+"/"+xpNeeded(s),abilityLabel(s),"Éliminations "+s.kills,"Menaces "+s.enemies.length,...(singleContinuity(s.missionId)?[]:["KESTREL "+s.enemies.filter(e=>e.type.startsWith("ori_")).length]),"Coffres "+s.chests.length,...(containment ? ["Clapet "+(s.containment.shutterClosed?"fermé":"ouvert")] : []),...(sentryDrill ? ["Assaut "+s.drillWave+"/2"] : []),...(drill ? ["Issue "+(canExtract(s)?"ouverte":"verrouillée")] : ["Relais "+(s.terminal.activated?"OK":"À ACTIVER"),...(s.missionId==="mission_salvage"?["Archives "+cacheCount(s)+"/"+s.cacheTerminals.length]:[]),"Alarme "+Math.max(0,Math.ceil((s.alarmUntil-s.tick)/TICK))+"s"]),"Mission "+MISSION_DEFS[s.missionId].label,s.tick>=s.deployReady?"Pose disponible":"Prochaine pose "+Math.ceil((s.deployReady-s.tick)/TICK)+" s",s.evolved?"ÉVOLUTION":"Arme "+p.rank+"/8"];const html=h.map(v=>"<span>"+v+"</span>").join("");if(hud.innerHTML!==html)hud.innerHTML=html;
+  ] : [isSurvival(s.missionId)?t+" / "+String(survivalTimeline(s.missionId).duration/60).padStart(2,"0")+":00 · "+breathPhase(secs,survivalTimeline(s.missionId)).toUpperCase():t,...(s.missionId==="mission_salvage"?["SIMULATION"]:[]),...(s.crewId==="marine"?[]:[COLONIAL_CREW[s.crewId]]),WEAPON_DEFS[s.weaponId].label,"PV "+p.hp+"/"+p.maxHp,"Chargeur "+(p.reload?"RECHARGE":p.ammo+"/"+p.mag),"Niv. "+p.level,"XP "+p.xp+"/"+xpNeeded(s),abilityLabel(s),"Éliminations "+s.kills,"Menaces "+s.enemies.length,...(singleContinuity(s.missionId)?[]:["KESTREL "+s.enemies.filter(e=>e.type.startsWith("ori_")).length]),"Coffres "+s.chests.length,...(containment ? ["Clapet "+(s.containment.shutterClosed?"fermé":"ouvert")] : []),...(sentryDrill ? ["Assaut "+s.drillWave+"/2"] : []),...(drill ? ["Issue "+(canExtract(s)?"ouverte":"verrouillée")] : [(s.betty?"Objectif "+(s.betty.step+(bettyReady(s)?0:1))+"/3 · "+bettyObjective(s):"Relais "+(s.terminal.activated?"OK":"À ACTIVER")),...(s.missionId==="mission_salvage"?["Archives "+cacheCount(s)+"/"+s.cacheTerminals.length]:[]),"Alarme "+Math.max(0,Math.ceil((s.alarmUntil-s.tick)/TICK))+"s"]),"Mission "+MISSION_DEFS[s.missionId].label,s.tick>=s.deployReady?"Pose disponible":"Prochaine pose "+Math.ceil((s.deployReady-s.tick)/TICK)+" s",s.evolved?"ÉVOLUTION":"Arme "+p.rank+"/8"];const html=h.map(v=>"<span>"+v+"</span>").join("");if(hud.innerHTML!==html)hud.innerHTML=html;
   const build=[weaponDefinition(s.weaponId).label+" "+p.rank+"/8"+(s.evolved?" ★":""),...s.supportWeapons.map(w=>WEAPON_DEFS[w.weaponId].label+" "+w.rank+"/8"+(w.evolved?" ★":""))].join(" · ");
   const perks=PASSIVE_IDS.filter(id=>passiveRank(s,id)>0).map(id=>PASSIVE_LABELS[id]+" "+passiveRank(s,id)+"/5").join(" · ");
   const loadoutText=station ? (s.station.upgrade ? "Spécialisation · "+SEEGSON_UPGRADES[s.station.upgrade] : "") : "Armes "+(1+s.supportWeapons.length)+"/6 : "+build+" | Passifs "+passiveSlots(s)+"/6 : "+(perks||"—");
@@ -655,6 +709,7 @@ function render(){
   if (containment && !s.paused) instruction = containmentMessage(s);
   if (warriorDrill && drillInstruction) instruction = drillInstruction;
   if (brood) instruction=queenInstruction(s)||instruction;
+  if (s.betty && s.state==="run" && !s.paused) instruction=bettyInstruction(s);
   if (station) {
     instruction=stationInstruction(s)||instruction;
     document.querySelector("#reload").disabled=!batonReady || s.paused || s.state!=="run";

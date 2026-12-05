@@ -1,6 +1,6 @@
 # Index de la bible
 
-**Version :** v1.23. Cet index classe les 156 chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception ; en cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
+**Version :** v1.24. Cet index classe les 157 chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception ; en cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
 
 Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) → [07_ABILITIES](07_ABILITIES.md) → [11_SYSTEMES_EQUILIBRAGE](11_SYSTEMES_EQUILIBRAGE.md) → [22_MODES_META_ECONOMY](22_MODES_META_ECONOMY.md) → [153 audit de cohérence](153_AUDIT_COHERENCE_CONCEPT_V121.md).
 
@@ -22,7 +22,7 @@ Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) �
 | 11 | [Simulation, director, builds, économie et équilibre](11_SYSTEMES_EQUILIBRAGE.md) | 143 |
 | 12 | [Pipeline art 2D HD et protocole de fidélité visuelle 1:1](12_PIPELINE_VISUEL_1_1.md) | 67 |
 | 13 | [Méga-extension originale : PROTOCOLE KESTREL](13_EXTENSION_ORIGINALE.md) | 65 |
-| 14 | [Backlog d'implémentation traçable et critères d'acceptation](14_BACKLOG_EXECUTION.md) | 81 |
+| 14 | [Backlog d'implémentation traçable et critères d'acceptation](14_BACKLOG_EXECUTION.md) | 154 |
 | 15 | [Plan de chapitres et extensions de l'univers Alien](15_CONTINUITES_DLC.md) | 36 |
 | 16 | [Interface, son, atmosphère et accessibilité](16_UI_AUDIO_ACCESSIBILITE.md) | 37 |
 
@@ -34,6 +34,7 @@ Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) �
 | 154 | [Survie 30 min, capacités des héros et continuités (prototype v1.21)](154_SURVIE_CAPACITES_V121.md) | 114 |
 | 155 | [Survie v1.22 : secteur modulaire, horde, élites et butin](155_SECTEUR_HORDE_V122.md) | 161 |
 | 156 | [Prototype v1.23 : méta-progression, Écarter/Passer, Opération de la Reine, carte de campagne](156_META_OPERATION_V123.md) | 216 |
+| 157 | [Prototype v1.24 : convoi APC, Route de la Betty, horde en monde ouvert, méta complète, chambre par seed](157_V124_CONTRATS_META.md) | 164 |
 
 ## B — Approfondissements de conception
 

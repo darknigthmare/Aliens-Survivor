@@ -6,7 +6,10 @@
 // Usage: node scripts/sim_survival_seeds.mjs [seeds] > report.json
 //        node scripts/sim_survival_seeds.mjs [seeds] --heroes > per-hero.json   (BL-COH-10, v1.23)
 import {create, step, choose, canExtract, TICK} from "../prototype/core.mjs";
-import {SURVIVAL, SURVIVAL_MISSION} from "../prototype/survival.mjs";
+import {SURVIVAL_MISSION, SURVIVAL_APC_MISSION, survivalTimeline} from "../prototype/survival.mjs";
+// v1.24 : --apc mesure « Survie : convoi APC » (40 min) avec la même méthode.
+const MISSION = process.argv.includes("--apc") ? SURVIVAL_APC_MISSION : SURVIVAL_MISSION;
+const SURVIVAL = survivalTimeline(MISSION);
 
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const rank = id => id.startsWith("evolve:") ? 0 : id === "damage" ? 1 : id === "cadence" || id === "specialization" ? 2 :
@@ -14,16 +17,17 @@ const rank = id => id.startsWith("evolve:") ? 0 : id === "damage" ? 1 : id === "
 const pick = offers => [...offers].sort((a, b) => rank(a) - rank(b))[0];
 
 const SEEDS = Number(process.argv[2] ?? 10);
-const LEVEL_MARKS = [60, 300, 600, 900, 1200, 1500];
+const LEVEL_MARKS = [60, 300, 600, 900, 1200, 1500, 1800, 2100];
 
 // Survie kits per playable hero (Rain is Archives only, bible 154 §3).
 const HERO_KITS = [["marine", "weapon_m41a"], ["dwayne_hicks", "weapon_m41a"], ["jenette_vasquez", "weapon_m56"],
   ["mark_drake", "weapon_m56"], ["william_hudson", "weapon_motion_tracker"], ["ellen_ripley", "weapon_m240"]];
 function run(seed, crewId = "dwayne_hicks", weaponId = "weapon_m41a") {
-  const s = create(seed, weaponId, SURVIVAL_MISSION, crewId);
+  const s = create(seed, weaponId, MISSION, crewId);
+  const apcAtStart = s.supportWeapons.some(w => w.weaponId === "weapon_apc_support");
   let damageTaken = 0;
   s.terminal.activated = true; // the relay walk is covered by other tests
-  const levels = {}, peaks = {"0-5": 0, "5-10": 0, "10-15": 0, "15-20": 0, "20-25": 0};
+  const levels = {}, peaks = {"0-5": 0, "5-10": 0, "10-15": 0, "15-20": 0, "20-25": 0, ...(MISSION === SURVIVAL_APC_MISSION ? {"25-30": 0, "30-35": 0} : {})};
   let bossAt = null, extractableAt = null, upgrades = 0, firstEvolution = null, ambushes = 0, frenzies = 0, crates = 0;
   const end = SURVIVAL.extractAt * TICK + TICK;
   while (s.tick < end && s.state !== "won") {
@@ -54,7 +58,7 @@ function run(seed, crewId = "dwayne_hicks", weaponId = "weapon_m41a") {
     if (extractableAt === null && canExtract(s)) extractableAt = Math.floor(sec);
   }
   const evolutions = Number(s.evolved) + s.supportWeapons.filter(w => w.evolved).length;
-  return {seed, crewId, weaponId, abilityUses: s.hero.uses, damageTaken, modules: s.sector.modules, barricades: s.sector.barricades.length, reachedSeconds: Math.floor(s.tick / TICK),
+  return {seed, crewId, weaponId, apcAtStart, abilityUses: s.hero.uses, damageTaken, modules: s.sector.modules, barricades: s.sector.barricades.length, reachedSeconds: Math.floor(s.tick / TICK),
     state: s.state, levelAt: levels, finalLevel: s.p.level, upgrades, kills: s.kills, peakEnemiesByWindow: peaks,
     finalEliteSpawnedAt: bossAt, extractionOpenAt: extractableAt, weapons: 1 + s.supportWeapons.length,
     evolutions, firstEvolutionAt: firstEvolution, ambushes, frenzies, crates};
@@ -83,6 +87,16 @@ if (HEROES) {
 const rows = [];
 for (let i = 0; i < SEEDS; i++) rows.push(run(1000 + i * 7919));
 const ok = rows.every(r => r.reachedSeconds >= SURVIVAL.extractAt && r.finalEliteSpawnedAt === SURVIVAL.bossAt && r.extractionOpenAt === SURVIVAL.extractAt);
+if (MISSION === SURVIVAL_APC_MISSION) {
+  console.log(JSON.stringify({
+    version: "v1.24", node: process.version, seeds: SEEDS, mission: MISSION,
+    method: "Même bot que BL-COH-01 sur « Survie : convoi APC » : invulnérable, offres classées vers l’évolution, relais activé d’office, élite finale comptée vaincue 30 s après son apparition.",
+    limits: "Ne mesure ni difficulté, ni plaisir, ni lisibilité ; 40 min tenues par un bot invulnérable ne prouvent pas qu'un joueur tient 40 min.",
+    acceptance: {"Convoi APC": {criterion: "chaque seed atteint 35:00 sans blocage, élite finale à 34:00, APC à bord à 35:00, APC équipé au départ", passed: ok && rows.every(r => r.apcAtStart)}},
+    rows
+  }, null, 2));
+  process.exit(0);
+}
 const density = rows.every(r => r.peakEnemiesByWindow["20-25"] >= 200);
 const evolution = rows.every(r => r.firstEvolutionAt !== null && r.firstEvolutionAt < 900);
 console.log(JSON.stringify({

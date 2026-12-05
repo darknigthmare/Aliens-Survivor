@@ -2,7 +2,7 @@
 // directives, niveau d'alerte, défi quotidien. Elles ne s'appliquent qu'en Survie et en Extraction.
 // Aucune dépendance : core.mjs, save.mjs et meta.mjs les importent.
 
-export const RULE_MISSIONS = new Set(["mission_survival", "mission_extract"]);
+export const RULE_MISSIONS = new Set(["mission_survival", "mission_survival_apc", "mission_extract"]);
 export const MAX_DIRECTIVES = 3;
 export const MAX_ALERT = 5;
 

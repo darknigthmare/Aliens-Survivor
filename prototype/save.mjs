@@ -6,9 +6,10 @@ import {carriesFieldCase,newFieldCase,validFieldCase,fieldCaseOffer} from "./fie
 import {carriesNoisemaker,noisemakerKit,lureFlight,lureDuration,reinforcedDuration,lureCapacity} from "./noisemaker.mjs";
 import {crewAllowed} from "./smartgun-crew.mjs";
 import {heroState,validHeroState} from "./heroes.mjs";
-import {SURVIVAL_MISSION,SURVIVAL_ELITE_TIMES,AMBUSH,CRATE} from "./survival.mjs";
+import {SURVIVAL_MISSION,SURVIVAL_ELITE_TIMES,AMBUSH,CRATE,isSurvival,survivalEliteTimes} from "./survival.mjs";
 import {validSector} from "./survival-sector.mjs";
 import {validChamber} from "./queen-chamber.mjs";
+import {BETTY_MISSION,BETTY} from "./betty.mjs";
 import {layout,eligibleEvolutions,enemyCap,levelTools,banishable} from "./core.mjs";
 import {META_MISSIONS,META_CAPS,emptyMeta,validRunMeta} from "./meta.mjs";
 import {emptyRules,validRules,rulesAllowKit} from "./rules.mjs";
@@ -98,16 +99,17 @@ export function restoreRun(raw){
   // v1.21: hero ability state. Older saves start with the ability ready.
   if (!Object.hasOwn(d,"hero")) d.hero=heroState();
   // v1.22: Survie sector, conduit ambushes, common crates. A v1.21 Survie keeps the authored map.
-  if (!Object.hasOwn(d,"sector")) d.sector=d.missionId===SURVIVAL_MISSION ? {modules:[],barricades:[]} : null;
+  if (!Object.hasOwn(d,"sector")) d.sector=isSurvival(d.missionId) ? {modules:[],barricades:[]} : null;
   // v1.24: seeded Queen chamber (Operation). An older Operation keeps the fixed chamber.
   if (!Object.hasOwn(d,"chamber")) d.chamber=d.missionId==="mission_queen_operation" ? {modules:[],columns:[]} : null;
+  if (!Object.hasOwn(d,"betty")) d.betty=null;
   if (!Object.hasOwn(d,"ventAlerts")) d.ventAlerts=[];
   if (!Object.hasOwn(d,"crates")) d.crates=[];
   if (!Object.hasOwn(d,"magnetUntil")) d.magnetUntil=0;
   const base=create(1,d.weaponId,d.missionId,d.crewId,{meta:d.meta,rules:d.rules}),expected=Object.keys(plain(base));
   require(expected.every(k=>Object.hasOwn(d,k))&&Object.keys(d).length===expected.length,"champs");
   require(validHeroState(d.hero,d.tick),"capacité du héros");
-  if (d.missionId===SURVIVAL_MISSION) {
+  if (isSurvival(d.missionId)) {
     const sc=d.sector;
     require(record(sc)&&Object.keys(sc).length===2&&Array.isArray(sc.modules)&&Array.isArray(sc.barricades)&&
       sc.barricades.every(b=>Array.isArray(b)&&b.length===2&&b.every(integer))&&
@@ -119,11 +121,17 @@ export function restoreRun(raw){
       ch.columns.every(c=>Array.isArray(c)&&c.length===2&&c.every(integer))&&
       ((ch.modules.length===0&&ch.columns.length===0)||validChamber(ch.modules,ch.columns)),"chambre de l'Opération");
   } else require(d.chamber===null,"chambre");
+  if (d.missionId===BETTY_MISSION) {
+    const b=d.betty;
+    require(record(b)&&Object.keys(b).sort().join()==="holdUntil,step"&&integer(b.step)&&b.step<=BETTY.objectives.length&&integer(b.holdUntil)&&
+      (b.holdUntil===0||(b.step<BETTY.objectives.length&&b.holdUntil>d.tick-1&&b.holdUntil<=d.tick+BETTY.objectives[b.step].hold))&&
+      d.terminal.activated===(b.step>0||b.holdUntil>0)&&(d.state!=="won"||b.step===BETTY.objectives.length),"route de la Betty");
+  } else require(d.betty===null,"route de la Betty");
   require(Array.isArray(d.ventAlerts)&&d.ventAlerts.length<=AMBUSH.pending&&d.ventAlerts.every(a=>record(a)&&Object.keys(a).length===4&&point(a)&&
     integer(a.at)&&a.at>=d.tick-1&&a.at<=d.tick+AMBUSH.warning&&integer(a.count)&&a.count>=1&&a.count<=8),"embuscades");
   require(Array.isArray(d.crates)&&d.crates.length<=CRATE.cap&&d.crates.every(c=>record(c)&&Object.keys(c).length===3&&point(c)&&["heal","magnet"].includes(c.kind)),"caisses");
   require(integer(d.magnetUntil)&&d.magnetUntil<=d.tick+CRATE.magnetTicks,"aimant");
-  if (d.missionId!==SURVIVAL_MISSION) require(!d.ventAlerts.length&&!d.crates.length&&d.magnetUntil===0,"secteur hors Survie");
+  if (!isSurvival(d.missionId)) require(!d.ventAlerts.length&&!d.crates.length&&d.magnetUntil===0,"secteur hors Survie");
   for(const k of ["seed","rng","tick","nextId","nextSpawn","kills","shot","deployReady","radarUntil","radarRange","alarmUntil"])require(integer(d[k]),k);
   require(d.seed<=0xffffffff&&d.rng>0&&d.rng<=0xffffffff&&d.nextId>0,"graine/identifiant");
   for(const k of ["paused","bossSpawned","bossDefeated","evolved"])require(typeof d[k]==="boolean",k);
@@ -153,11 +161,11 @@ export function restoreRun(raw){
   const p=d.p;
   require(p.r===base.p.r&&p.maxHp===base.p.maxHp&&p.mag===base.p.mag&&p.hp>=0&&p.hp<=p.maxHp&&integer(p.ammo)&&p.ammo<=p.mag&&integer(p.rank)&&p.rank>=1&&p.rank<=8&&integer(p.cadence)&&p.cadence<=5&&integer(p.armor)&&p.armor<=5&&integer(p.level)&&p.level>=1&&p.xp>=0&&["reload","cooldown","invuln","slow"].every(k=>integer(p[k])),"stats joueur");
   require(point(d.exit)&&d.exit.x===base.exit.x&&d.exit.y===base.exit.y&&point(d.terminal)&&d.terminal.x===base.terminal.x&&d.terminal.y===base.terminal.y&&typeof d.terminal.activated==="boolean","objectifs");
-  const caps={enemies:enemyCap(d.missionId),bullets:1500,enemyShots:1500,effects:300,supportWeapons:SLOT_CAP-1,zones:300,mines:12,strikes:6,eliteMilestones:d.missionId===SURVIVAL_MISSION?SURVIVAL_ELITE_TIMES.length:d.missionId===QUEEN_OPERATION?OPERATION.eliteTimes.length:5,drops:12000,acid:12000,sentries:2,chests:100,events:8,offers:3};
+  const caps={enemies:enemyCap(d.missionId),bullets:1500,enemyShots:1500,effects:300,supportWeapons:SLOT_CAP-1,zones:300,mines:12,strikes:6,eliteMilestones:isSurvival(d.missionId)?survivalEliteTimes(d.missionId).length:d.missionId===QUEEN_OPERATION?OPERATION.eliteTimes.length:d.missionId===BETTY_MISSION?BETTY.eliteTimes.length:5,drops:12000,acid:12000,sentries:2,chests:100,events:8,offers:3};
   for(const [k,cap] of Object.entries(caps))require(Array.isArray(d[k])&&d[k].length<=cap,k);
-  require(d.offers.every(v=>typeof v==="string"&&(station ? Object.hasOwn(SEEGSON_UPGRADES,v) : (["damage","cadence","specialization","armor","heal"].includes(v)||(v.startsWith("medical:") && fieldCaseOffer(d.fieldCase,d.p.level)===v)||(v==="noise:reserve" && d.noisemaker?.charges===0)||["equip:","rank:"].some(prefix=>v.startsWith(prefix)&&Object.hasOwn(WEAPON_DEFS,v.slice(prefix.length)))||(v.startsWith("passive:")&&PASSIVE_IDS.includes(v.slice(8)))||(v.startsWith("evolve:")&&(d.missionId===SURVIVAL_MISSION||d.missionId===QUEEN_OPERATION)&&Object.hasOwn(WEAPON_DEFS,v.slice(7))))))&&(d.state==="upgrade"?d.offers.length>0:d.offers.length===0),"choix");
+  require(d.offers.every(v=>typeof v==="string"&&(station ? Object.hasOwn(SEEGSON_UPGRADES,v) : (["damage","cadence","specialization","armor","heal"].includes(v)||(v.startsWith("medical:") && fieldCaseOffer(d.fieldCase,d.p.level)===v)||(v==="noise:reserve" && d.noisemaker?.charges===0)||["equip:","rank:"].some(prefix=>v.startsWith(prefix)&&Object.hasOwn(WEAPON_DEFS,v.slice(prefix.length)))||(v.startsWith("passive:")&&PASSIVE_IDS.includes(v.slice(8)))||(v.startsWith("evolve:")&&(isSurvival(d.missionId)||d.missionId===QUEEN_OPERATION||d.missionId===BETTY_MISSION)&&Object.hasOwn(WEAPON_DEFS,v.slice(7))))))&&(d.state==="upgrade"?d.offers.length>0:d.offers.length===0),"choix");
   require(record(d.extraPassives)&&Object.entries(d.extraPassives).every(([id,n])=>PASSIVE_IDS.includes(id)&&id!=="passive_armor"&&id!==weaponDefinition(d.weaponId).passive&&integer(n)&&n>=1&&n<=5),"passifs");
-  require(d.eliteMilestones.every(t=>(d.missionId===SURVIVAL_MISSION?SURVIVAL_ELITE_TIMES:d.missionId===QUEEN_OPERATION?OPERATION.eliteTimes:ELITE_TIMES).includes(t))&&new Set(d.eliteMilestones).size===d.eliteMilestones.length,"élites");
+  require(d.eliteMilestones.every(t=>(isSurvival(d.missionId)?survivalEliteTimes(d.missionId):d.missionId===QUEEN_OPERATION?OPERATION.eliteTimes:d.missionId===BETTY_MISSION?BETTY.eliteTimes:ELITE_TIMES).includes(t))&&new Set(d.eliteMilestones).size===d.eliteMilestones.length,"élites");
   const equipped=new Set([d.weaponId]);for(const w of d.supportWeapons){require(record(w)&&Object.hasOwn(WEAPON_DEFS,w.weaponId)&&!equipped.has(w.weaponId),"arme secondaire");equipped.add(w.weaponId);require(w.mag===WEAPON_DEFS[w.weaponId].mag&&integer(w.ammo)&&w.ammo<=w.mag&&integer(w.rank)&&w.rank>=1&&w.rank<=8&&integer(w.reload)&&integer(w.cooldown)&&finite(w.angle)&&typeof w.evolved==="boolean","stats arme secondaire");}
   for (const [id,slot] of [[d.weaponId,d.p],...d.supportWeapons.map(w=>[w.weaponId,w])]) {
     if (id==="weapon_f44aa") require(integer(slot.lockId) && slot.lockId<d.nextId,"contact du F44AA");
@@ -289,7 +297,7 @@ export function restoreRun(raw){
     if(e.type==="ori_scaffold_crawler")require(finite(e.scaffoldAngle)&&integer(e.scaffoldWindup)&&e.scaffoldWindup<=29&&integer(e.scaffoldTicks)&&e.scaffoldTicks<=14&&integer(e.scaffoldReady),"grimpeur échafaudage");
     if(e.type==="ori_rail_climber")require(integer(e.railIndex)&&e.railIndex<RAIL_TRACKS.length&&[0,1].includes(e.railTarget)&&finite(e.railAngle)&&integer(e.railWindup)&&e.railWindup<=23&&integer(e.railTicks)&&e.railTicks<=15&&integer(e.railReady),"grimpeur de rails");
     if(e.type==="ori_vacuum_stowaway")require(finite(e.hatchAngle)&&integer(e.hatchWindup)&&e.hatchWindup<=40&&integer(e.hatchTicks)&&e.hatchTicks<=20&&integer(e.hatchReady),"intrus de soute");
-    if(e.finalElite!==undefined)require(e.type==="elite"&&typeof e.finalElite==="boolean","élite");if(e.enrageAt!==undefined||e.enraged!==undefined)require(e.type==="elite"&&d.missionId===SURVIVAL_MISSION&&integer(e.enrageAt)&&typeof e.enraged==="boolean","frénésie");if(e.stunUntil!==undefined)require(integer(e.stunUntil),"étourdissement");enemyIds.add(e.id);}
+    if(e.finalElite!==undefined)require(e.type==="elite"&&typeof e.finalElite==="boolean","élite");if(e.enrageAt!==undefined||e.enraged!==undefined)require(e.type==="elite"&&isSurvival(d.missionId)&&integer(e.enrageAt)&&typeof e.enraged==="boolean","frénésie");if(e.stunUntil!==undefined)require(integer(e.stunUntil),"étourdissement");enemyIds.add(e.id);}
   if (s.missionId==="mission_salvage") {
     const bodies=s.archiveRemains;
     require(Array.isArray(bodies) && bodies.length<=Math.min(ARCHIVE_REMAINS.cap,s.kills),"dépouilles du dépôt");

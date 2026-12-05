@@ -1,0 +1,160 @@
+{
+  "version": "v1.24",
+  "node": "v22.23.5",
+  "seeds": 3,
+  "mission": "mission_survival_apc",
+  "method": "Même bot que BL-COH-01 sur « Survie : convoi APC » : invulnérable, offres classées vers l’évolution, relais activé d’office, élite finale comptée vaincue 30 s après son apparition.",
+  "limits": "Ne mesure ni difficulté, ni plaisir, ni lisibilité ; 40 min tenues par un bot invulnérable ne prouvent pas qu'un joueur tient 40 min.",
+  "acceptance": {
+    "Convoi APC": {
+      "criterion": "chaque seed atteint 35:00 sans blocage, élite finale à 34:00, APC à bord à 35:00, APC équipé au départ",
+      "passed": true
+    }
+  },
+  "rows": [
+    {
+      "seed": 1000,
+      "crewId": "dwayne_hicks",
+      "weaponId": "weapon_m41a",
+      "apcAtStart": true,
+      "abilityUses": 43,
+      "damageTaken": 1057,
+      "modules": [
+        "laboratoire",
+        "station_radio",
+        "reservoirs",
+        "galerie_service",
+        "coursive_ouest"
+      ],
+      "barricades": 4,
+      "reachedSeconds": 2101,
+      "state": "run",
+      "levelAt": {
+        "60": 1,
+        "300": 8,
+        "600": 16,
+        "900": 22,
+        "1200": 28,
+        "1500": 41,
+        "1800": 53,
+        "2100": 62
+      },
+      "finalLevel": 62,
+      "upgrades": 62,
+      "kills": 16809,
+      "peakEnemiesByWindow": {
+        "0-5": 39,
+        "5-10": 83,
+        "10-15": 111,
+        "15-20": 159,
+        "20-25": 259,
+        "25-30": 259,
+        "30-35": 259
+      },
+      "finalEliteSpawnedAt": 2040,
+      "extractionOpenAt": 2100,
+      "weapons": 6,
+      "evolutions": 4,
+      "firstEvolutionAt": 426,
+      "ambushes": 135,
+      "frenzies": 36,
+      "crates": 17
+    },
+    {
+      "seed": 8919,
+      "crewId": "dwayne_hicks",
+      "weaponId": "weapon_m41a",
+      "apcAtStart": true,
+      "abilityUses": 43,
+      "damageTaken": 648,
+      "modules": [
+        "dortoirs",
+        "laboratoire",
+        "reservoirs",
+        "galerie_service",
+        "coursive_ouest"
+      ],
+      "barricades": 4,
+      "reachedSeconds": 2101,
+      "state": "run",
+      "levelAt": {
+        "60": 2,
+        "300": 7,
+        "600": 15,
+        "900": 23,
+        "1200": 29,
+        "1500": 40,
+        "1800": 52,
+        "2100": 60
+      },
+      "finalLevel": 60,
+      "upgrades": 59,
+      "kills": 16174,
+      "peakEnemiesByWindow": {
+        "0-5": 51,
+        "5-10": 92,
+        "10-15": 155,
+        "15-20": 259,
+        "20-25": 259,
+        "25-30": 259,
+        "30-35": 259
+      },
+      "finalEliteSpawnedAt": 2040,
+      "extractionOpenAt": 2100,
+      "weapons": 6,
+      "evolutions": 5,
+      "firstEvolutionAt": 425,
+      "ambushes": 156,
+      "frenzies": 36,
+      "crates": 30
+    },
+    {
+      "seed": 16838,
+      "crewId": "dwayne_hicks",
+      "weaponId": "weapon_m41a",
+      "apcAtStart": true,
+      "abilityUses": 43,
+      "damageTaken": 974,
+      "modules": [
+        "laboratoire",
+        "station_radio",
+        "reservoirs",
+        "galerie_service",
+        "coursive_ouest"
+      ],
+      "barricades": 3,
+      "reachedSeconds": 2101,
+      "state": "run",
+      "levelAt": {
+        "60": 1,
+        "300": 7,
+        "600": 13,
+        "900": 23,
+        "1200": 31,
+        "1500": 38,
+        "1800": 51,
+        "2100": 60
+      },
+      "finalLevel": 60,
+      "upgrades": 59,
+      "kills": 15707,
+      "peakEnemiesByWindow": {
+        "0-5": 55,
+        "5-10": 86,
+        "10-15": 118,
+        "15-20": 150,
+        "20-25": 259,
+        "25-30": 260,
+        "30-35": 260
+      },
+      "finalEliteSpawnedAt": 2040,
+      "extractionOpenAt": 2100,
+      "weapons": 6,
+      "evolutions": 3,
+      "firstEvolutionAt": 463,
+      "ambushes": 145,
+      "frenzies": 33,
+      "crates": 18
+    }
+  ]
+}

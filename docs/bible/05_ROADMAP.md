@@ -39,6 +39,10 @@ Tant que les lots R1–R3 ne sont pas livrés, **aucun nouveau contrat narratif,
 - **R4 (v1.23)** : profil local, crédits, 9 réquisitions remboursables sous plafond +35 %, déblocages, score ; Écarter et Passer. Dossiers, directives et alerte à faire ([156](156_META_OPERATION_V123.md)).
 - **R5 (v1.23)** : Opération Chambre de la Reine avec horde et montée de niveau (16–20 montées sur 10 seeds). Route de la Betty à faire.
 - **R6 (v1.23)** : Carte de campagne et étiquette Exploration libre livrées ; « Pas feutrés » limité à un secteur. Expédition de survie non commencée.
+- **R2 (v1.24)** : Hudson au M41A rang 3 avec Marquage ; dégâts subis 733–1 325, dans l'écart des autres héros (bot, 3 seeds).
+- **R4 (v1.24)** : directives, niveau d'alerte, défi quotidien et Dossiers livrés ; convoi APC à crédits ×1,2 ([157](157_V124_CONTRATS_META.md)). Mesure humaine : à faire (BL-COH-31).
+- **R5 (v1.24)** : Opération de la Reine allégée, avec une chambre par seed ; **Route de la Betty** livrée (12–17 montées de niveau sur 10 seeds).
+- **R6 (v1.24)** : Expédition de survie livrée sous deux formes : variante Survie avec APC (40 min) et horde dans le monde ouvert de Hadley (18–24 montées de niveau, sans touche de tir). Difficulté non calibrée (BL-COH-32).
 
 ## Jalons historiques (v0.1)
 

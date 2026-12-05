@@ -110,11 +110,13 @@
   "menus": {
     "Survie": [
       "mission_survival",
+      "mission_survival_apc",
       "mission_extract",
       "mission_salvage"
     ],
     "Opérations": [
       "mission_queen_operation",
+      "mission_betty_route",
       "mission_queen_lv426",
       "mission_seegson_lockdown"
     ],
