@@ -1,5 +1,15 @@
 # Aliens: Survivor · Guide du prototype
 
+## Jouer la v1.23 : réquisitions, Écarter/Passer, Opération
+
+- **Dossier du Marine** (sous la zone de jeu) : crédits, achat et remboursement des réquisitions permanentes, déblocages. Les crédits se gagnent en Survie et en Extraction ; ils sont doublés en cas d’extraction et gardés en cas de mort. Le profil reste sur l’appareil.
+- En Survie, Marine et Rain sont disponibles d’office ; les autres héros, le M56 et le M240 se débloquent par succès. Les autres contrats restent libres.
+- Montée de niveau : **R** renouvelle, **B** puis une carte l’écarte pour la partie, **X** passe contre 10 % d’XP.
+- **Opération : Chambre de la Reine** (menu Opérations) : appelez le monte-charge, tenez 12:00 contre la horde loin de la ponte, puis réarmez la sécurité et embarquez.
+- Accueil → **Cartographie** : la carte de campagne lance la Survie ou l’Opération d’un secteur. Les expéditions sont regroupées sous « Exploration libre ».
+
+Détail et mesures : [156](../docs/bible/156_META_OPERATION_V123.md).
+
 ## Jouer la v1.22 : secteur, meutes et coffres
 
 Chaque Survie tire un secteur : de nouvelles salles (Dortoirs, Laboratoire, Station radio, Réservoirs), des raccourcis et des barricades autour de l’avant-poste.

@@ -1,0 +1,190 @@
+// Méta-progression du prototype v1.23 (bible 22, BL-COH-07).
+// Profil local : crédits de réquisition, réquisitions permanentes remboursables, déblocages par succès.
+// Aucun serveur, aucune monnaie premium. Les valeurs sont des réglages de prototype.
+
+export const PROFILE_KEY = "aliens-survivor-profile-v1";
+export const PROFILE_BACKUP_KEY = PROFILE_KEY + ".backup";
+export const PROFILE_VERSION = 1;
+
+// Missions qui rapportent des crédits et reçoivent les réquisitions permanentes (22 §1–2).
+// Archives reste une simulation sans récompense ; Opérations et Entraînement n'en reçoivent pas.
+export const META_MISSIONS = new Set(["mission_survival", "mission_extract"]);
+
+// 22 §3. Les effets « puissance » sont réduits par rapport aux valeurs indicatives de 22 pour tenir le plafond
+// de +35 % (metaPower). Coût d'un rang r = base × r ; Second souffle : coût fixe.
+export const REQUISITIONS = Object.freeze([
+  {id: "physique", key: "hp", label: "Entraînement physique", ranks: 5, base: 200, per: 3, effect: r => `+${3 * r} PV max`},
+  {id: "blindage", key: "armor", label: "Blindage M3", ranks: 1, base: 400, per: 1, effect: r => `−${r} dégât reçu par coup`},
+  {id: "perforantes", key: "damage", label: "Munitions perforantes", ranks: 5, base: 300, per: .02, effect: r => `+${2 * r} % dégâts`},
+  {id: "maintenance", key: "interval", label: "Maintenance d'armes", ranks: 5, base: 300, per: .015, effect: r => `−${(1.5 * r).toLocaleString("fr-FR")} % intervalle de tir`},
+  {id: "logistique", key: "refresh", label: "Logistique avancée", ranks: 3, base: 600, per: 1, effect: r => `+${r} renouvellement des offres`},
+  {id: "aimant", key: "magnet", label: "Aimant de terrain", ranks: 3, base: 250, per: .15, effect: r => `+${15 * r} % rayon de ramassage`},
+  {id: "briefing", key: "xp", label: "Briefing", ranks: 5, base: 350, per: .03, effect: r => `+${3 * r} % XP`},
+  {id: "ecart", key: "banish", label: "Mise à l'écart", ranks: 3, base: 500, per: 1, effect: r => `+${r} « Écarter » par partie`},
+  {id: "souffle", key: "revive", label: "Second souffle", ranks: 1, base: 2000, per: 1, flat: true, effect: () => "1 relevé par partie à 15 % PV"}
+]);
+export const REVIVE_RATIO = .15;
+export const POWER_CAP = 1.35;
+// Plafonds utilisés par la validation de sauvegarde (Écarter et renouvellements supplémentaires).
+export const META_CAPS = Object.freeze({banish: 3, refresh: 3});
+const byId = Object.fromEntries(REQUISITIONS.map(r => [r.id, r]));
+
+export const rankCost = (id, rank) => byId[id].flat ? byId[id].base : byId[id].base * rank;
+export const spentOn = (id, ranks) => Array.from({length: ranks}, (_, i) => rankCost(id, i + 1)).reduce((a, b) => a + b, 0);
+
+// Déblocages (22 §4) que le prototype sait vérifier. Les autres héros de 22 ne sont pas jouables.
+export const UNLOCKS = Object.freeze([
+  {id: "crew:marine", label: "Marine colonial", condition: "Disponible dès le départ", start: true},
+  {id: "crew:rain_carradine", label: "Rain Carradine", condition: "Disponible d'office en Archives (le chapitre Romulus n'existe pas encore)", start: true},
+  {id: "crew:dwayne_hicks", label: "Dwayne Hicks", condition: "Extraire une fois (Extraction ou Survie)"},
+  {id: "crew:jenette_vasquez", label: "Jenette Vasquez", condition: "Éliminer 15 élites en une partie"},
+  {id: "crew:mark_drake", label: "Mark Drake", condition: "Atteindre le rang 8 du M56"},
+  {id: "crew:william_hudson", label: "William Hudson", condition: "Survivre 10 min avec le détecteur équipé"},
+  {id: "crew:ellen_ripley", label: "Ellen Ripley", condition: "Vaincre la Reine (Chambre de la Reine)"},
+  {id: "weapon:weapon_m56", label: "M56 (arme de départ)", condition: "Atteindre le niveau 20"},
+  {id: "weapon:weapon_m240", label: "M240 (arme de départ)", condition: "Détruire 30 œufs en une partie"}
+]);
+const UNLOCK_IDS = new Set(UNLOCKS.map(u => u.id));
+const START_UNLOCKS = UNLOCKS.filter(u => u.start).map(u => u.id);
+// Les verrous ne s'appliquent qu'au mode Survie (22 §1 : rang 1, mode de progression). Les autres contrats restent libres.
+export const LOCKED_MISSIONS = new Set(["mission_survival"]);
+
+export function newProfile() {
+  return {version: PROFILE_VERSION, credits: 0, earned: 0, ranks: Object.fromEntries(REQUISITIONS.map(r => [r.id, 0])),
+    unlocks: [...START_UNLOCKS], runs: 0, bestScore: 0, lastRun: null};
+}
+
+const integer = v => Number.isSafeInteger(v) && v >= 0;
+export function validProfile(p) {
+  if (!p || typeof p !== "object" || Array.isArray(p)) return false;
+  if (Object.keys(p).sort().join() !== "bestScore,credits,earned,lastRun,ranks,runs,unlocks,version") return false;
+  if (p.version !== PROFILE_VERSION || ![p.credits, p.earned, p.runs, p.bestScore].every(integer)) return false;
+  if (!p.ranks || typeof p.ranks !== "object" || Object.keys(p.ranks).sort().join() !== REQUISITIONS.map(r => r.id).sort().join()) return false;
+  if (!REQUISITIONS.every(r => integer(p.ranks[r.id]) && p.ranks[r.id] <= r.ranks)) return false;
+  // Crédits dépensés + disponibles = gagnés : le remboursement intégral est exact (22 §10).
+  if (p.credits + totalSpent(p) !== p.earned) return false;
+  if (!Array.isArray(p.unlocks) || new Set(p.unlocks).size !== p.unlocks.length || !p.unlocks.every(id => UNLOCK_IDS.has(id))) return false;
+  if (!START_UNLOCKS.every(id => p.unlocks.includes(id))) return false;
+  return p.lastRun === null || typeof p.lastRun === "string" && p.lastRun.length <= 200;
+}
+export const totalSpent = p => REQUISITIONS.reduce((sum, r) => sum + spentOn(r.id, p.ranks[r.id]), 0);
+
+export function canBuy(p, id) {
+  const r = byId[id];
+  return !!r && p.ranks[id] < r.ranks && p.credits >= rankCost(id, p.ranks[id] + 1);
+}
+export function buyRequisition(p, id) {
+  if (!canBuy(p, id)) return false;
+  p.ranks[id]++;
+  p.credits -= rankCost(id, p.ranks[id]);
+  return true;
+}
+export function refundRequisition(p, id) {
+  if (!byId[id] || p.ranks[id] === 0) return false;
+  p.credits += rankCost(id, p.ranks[id]);
+  p.ranks[id]--;
+  return true;
+}
+export function refundAll(p) {
+  for (const r of REQUISITIONS) while (refundRequisition(p, r.id));
+}
+
+// Effets d'un profil sur une partie. Valeurs nulles hors META_MISSIONS.
+export function runMeta(profile, missionId) {
+  const ranks = META_MISSIONS.has(missionId) && profile ? profile.ranks : {};
+  return Object.fromEntries(REQUISITIONS.map(r => [r.key, (ranks[r.id] ?? 0) * r.per]));
+}
+export const emptyMeta = () => runMeta(null, "");
+export function validRunMeta(m) {
+  if (!m || typeof m !== "object" || Array.isArray(m)) return false;
+  if (Object.keys(m).sort().join() !== REQUISITIONS.map(r => r.key).sort().join()) return false;
+  return REQUISITIONS.every(r => {
+    const v = m[r.key], max = r.ranks * r.per;
+    // revive se consomme : il peut tomber à 0 en cours de partie.
+    return typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= max + 1e-9 && Math.abs(v / r.per - Math.round(v / r.per)) < 1e-6;
+  });
+}
+
+// Indice de puissance (22 §3, plafond +35 %). Build de référence : Marine M41A contre un Guerrier (8 dégâts au contact).
+// offensive = dégâts × cadence ; défense = PV effectifs (PV, blindage, relevé). Indice = moyenne géométrique.
+// Rayon, XP, renouvellements et Écarter sont du confort de build : ils ne sont pas comptés.
+export const REFERENCE = Object.freeze({hp: 100, contact: 8});
+export function metaPower(meta) {
+  const offense = (1 + meta.damage) / (1 - meta.interval);
+  const defense = (REFERENCE.hp + meta.hp) / REFERENCE.hp * REFERENCE.contact / (REFERENCE.contact - meta.armor) * (1 + meta.revive * REVIVE_RATIO);
+  return Math.sqrt(offense * defense);
+}
+export const maxMeta = () => Object.fromEntries(REQUISITIONS.map(r => [r.key, r.ranks * r.per]));
+
+// Fin de partie : crédits, score, déblocages. Ne compte qu'une fois par partie (signature).
+export const runSignature = s => [s.missionId, s.seed, s.crewId, s.weaponId, s.tick, s.kills, s.state].join(":");
+const objectives = s => Number(!!s.terminal?.activated) + Number(!!s.bossDefeated);
+const seconds = s => Math.floor(s.tick / 60);
+export function runScore(s) {
+  return (s.stats?.tier ?? s.kills) + objectives(s) * 500 + (s.state === "won" ? 2000 : 0) + seconds(s) * 10;
+}
+export function runCredits(s) {
+  if (!META_MISSIONS.has(s.missionId)) return 0;
+  const base = Math.floor((s.stats?.tier ?? s.kills) / 5) + objectives(s) * 50 + Math.floor(seconds(s) / 60) * 10;
+  return s.state === "won" ? base * 2 : base;
+}
+const hasWeapon = (s, id) => s.weaponId === id || s.supportWeapons?.some(w => w.weaponId === id);
+const weaponRank = (s, id) => s.weaponId === id ? s.p.rank : s.supportWeapons?.find(w => w.weaponId === id)?.rank ?? 0;
+export function earnedUnlocks(s) {
+  const got = [];
+  const metaRun = META_MISSIONS.has(s.missionId);
+  if (metaRun && s.state === "won") got.push("crew:dwayne_hicks");
+  if ((s.stats?.elites ?? 0) >= 15) got.push("crew:jenette_vasquez");
+  if (weaponRank(s, "weapon_m56") >= 8) got.push("crew:mark_drake");
+  if (s.tick >= 600 * 60 && hasWeapon(s, "weapon_motion_tracker")) got.push("crew:william_hudson");
+  if ((s.missionId === "mission_queen_lv426" || s.missionId === "mission_queen_operation") && s.bossDefeated) got.push("crew:ellen_ripley");
+  if (s.p.level >= 20) got.push("weapon:weapon_m56");
+  if ((s.stats?.eggs ?? 0) >= 30) got.push("weapon:weapon_m240");
+  return [...new Set(got)];
+}
+// Applique la fin de partie au profil. La mort conserve crédits et déblocages (22 §8).
+export function settleRun(profile, s) {
+  if (s.state !== "won" && s.state !== "dead") return null;
+  const sig = runSignature(s);
+  if (profile.lastRun === sig) return null;
+  const credits = runCredits(s), score = runScore(s);
+  const unlocked = earnedUnlocks(s).filter(id => !profile.unlocks.includes(id));
+  profile.credits += credits;
+  profile.earned += credits;
+  profile.unlocks.push(...unlocked);
+  profile.runs++;
+  profile.bestScore = Math.max(profile.bestScore, score);
+  profile.lastRun = sig;
+  return {credits, score, unlocked};
+}
+export function isUnlocked(profile, id) { return profile.unlocks.includes(id); }
+export function crewLocked(profile, missionId, crewId) {
+  return LOCKED_MISSIONS.has(missionId) && !isUnlocked(profile, "crew:" + crewId);
+}
+export function weaponLocked(profile, missionId, weaponId) {
+  const id = "weapon:" + weaponId;
+  return LOCKED_MISSIONS.has(missionId) && UNLOCK_IDS.has(id) && !isUnlocked(profile, id);
+}
+
+// Stockage : écriture avec copie de secours, jamais d'effacement silencieux (22 §9).
+export function loadProfile(storage) {
+  for (const key of [PROFILE_KEY, PROFILE_BACKUP_KEY]) {
+    let raw = null;
+    try { raw = storage?.getItem(key); } catch { return {profile: newProfile(), source: "indisponible"}; }
+    if (raw === null || raw === undefined) continue;
+    try {
+      const p = JSON.parse(raw);
+      if (validProfile(p)) return {profile: p, source: key === PROFILE_KEY ? "profil" : "secours"};
+    } catch { /* essai suivant */ }
+  }
+  return {profile: newProfile(), source: "nouveau"};
+}
+export function saveProfile(storage, profile) {
+  if (!validProfile(profile)) return false;
+  try {
+    const previous = storage.getItem(PROFILE_KEY);
+    if (previous !== null) storage.setItem(PROFILE_BACKUP_KEY, previous);
+    storage.setItem(PROFILE_KEY, JSON.stringify(profile));
+    return true;
+  } catch { return false; }
+}

@@ -115,3 +115,22 @@ Tickets issus de l'audit [153](153_AUDIT_COHERENCE_CONCEPT_V121.md). Statut de d
 | BL-COH-26 | 155 §8 | Sprites des barricades, du conduit annoncé et des caisses communes | Revue visuelle 12_PIPELINE |
 | BL-COH-27 | 155 §8 | Banc de rendu sur machine de référence, avec tirs et acide | Rapport ; plafond ajusté |
 | BL-COH-28 | 155 §8 | Modules pour la Chambre de la Reine (R5) | Même contrat de validation |
+
+**Suivi v1.23** ([156](156_META_OPERATION_V123.md)) :
+
+| Ticket | État |
+| --- | --- |
+| BL-COH-02 | Partiel : Opération Chambre de la Reine avec horde, 16–20 montées de niveau sur 10/10 seeds ; Route de la Betty à faire |
+| BL-COH-05 | Fait : « Pas feutrés » limité à la jonction Remus–Romulus |
+| BL-COH-06b | Fait : Carte de campagne dans l'accueil |
+| BL-COH-06c | Fait sauf Dossiers de lieux : expéditions étiquetées « Exploration libre · mode bonus », sans XP ni crédits |
+| BL-COH-07 | Partiel : profil, crédits, 9 réquisitions, 9 déblocages, score ; Dossiers, directives et alerte à faire (BL-COH-30) |
+| BL-COH-10 | Fait en simulation : 6 héros, 3 seeds chacun ; écart Hudson → BL-COH-29 |
+| BL-COH-20 / 25 | Fait : « Écarter » et « Passer », sauvegardés |
+| BL-COH-06a, 03, 28 | Non commencés |
+
+| ID | Origine | Travail | Critère d'acceptation |
+| --- | --- | --- | --- |
+| BL-COH-29 | 156 §5 | Écart de Hudson en Survie | Dégâts subis dans l'écart des autres héros sur 3 seeds, après playtest |
+| BL-COH-30 | 156 §3 | Dossiers, directives, niveau d'alerte | Tests + sauvegarde du profil |
+| BL-COH-31 | 156 §3 | Mesure humaine des critères de 22 §10 | 3 playtests |

@@ -35,7 +35,10 @@ Tant que les lots R1–R3 ne sont pas livrés, **aucun nouveau contrat narratif,
 - **R2** : 7 passifs et 7 capacités actives implémentés et testés. Hudson part au M314 avec un M41A de secours. Partie complète par héros : non faite.
 - **R3** : simulation et rendu mesurés (v1.22) : 300 Guerriers à 60 im/s en Chromium sans écran ; plafond Survie relevé à 260, 180 ailleurs. Machine de référence : à faire.
 - **R7** : Extraction et Survie limitées à *Aliens* (1986) ; Archives marquées « SIMULATION ». Revue de contenu : à faire.
-- **R4 à R6** : non commencés.
+- **R2 (v1.23)** : partie complète simulée pour les 6 héros jouables en Survie ; Hudson subit 5 à 10 fois plus de dégâts (BL-COH-29).
+- **R4 (v1.23)** : profil local, crédits, 9 réquisitions remboursables sous plafond +35 %, déblocages, score ; Écarter et Passer. Dossiers, directives et alerte à faire ([156](156_META_OPERATION_V123.md)).
+- **R5 (v1.23)** : Opération Chambre de la Reine avec horde et montée de niveau (16–20 montées sur 10 seeds). Route de la Betty à faire.
+- **R6 (v1.23)** : Carte de campagne et étiquette Exploration libre livrées ; « Pas feutrés » limité à un secteur. Expédition de survie non commencée.
 
 ## Jalons historiques (v0.1)
 

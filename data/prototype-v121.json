@@ -2,13 +2,69 @@
   "version": "v1.21",
   "notes": "Registre du prototype navigateur. prototype_status décrit uniquement ce que les tests Node vérifient ; aucune ligne n’est une preuve de production, d’équilibrage ou de fidélité visuelle.",
   "heroAbilities": [
-    {"crewId": "marine", "canon": "original", "passive": "polyvalent", "activeId": "sprint", "cooldownSeconds": 20, "durationSeconds": 3, "prototype_status": "prototype_tested"},
-    {"crewId": "dwayne_hicks", "canon": "film_character_gameplay_adaptation", "passive": "M41A intervalle ×0,9", "activeId": "cover_order", "cooldownSeconds": 45, "durationSeconds": 6, "prototype_status": "prototype_tested"},
-    {"crewId": "jenette_vasquez", "canon": "film_character_gameplay_adaptation", "passive": "+15 % contre élites et Reine", "activeId": "sustained_fire", "cooldownSeconds": 50, "durationSeconds": 5, "prototype_status": "prototype_tested"},
-    {"crewId": "mark_drake", "canon": "film_character_gameplay_adaptation", "passive": "immobile : intervalle ×0,92", "activeId": "heavy_lock", "cooldownSeconds": 50, "durationSeconds": 6, "prototype_status": "prototype_tested"},
-    {"crewId": "william_hudson", "canon": "film_character_gameplay_adaptation", "passive": "détection permanente 350 px, M41A de secours", "activeId": "tracker_sweep", "cooldownSeconds": 40, "durationSeconds": 8, "prototype_status": "prototype_tested"},
-    {"crewId": "ellen_ripley", "canon": "film_character_gameplay_adaptation", "passive": "M240 intervalle ×0,85", "activeId": "improvise", "cooldownSeconds": 60, "durationSeconds": 0, "prototype_status": "prototype_tested"},
-    {"crewId": "rain_carradine", "canon": "film_character_gameplay_adaptation", "passive": "vitesse ×1,1", "activeId": "andy_link", "cooldownSeconds": 50, "durationSeconds": 6, "prototype_status": "prototype_tested"}
+    {
+      "crewId": "marine",
+      "canon": "original",
+      "passive": "polyvalent",
+      "activeId": "sprint",
+      "cooldownSeconds": 20,
+      "durationSeconds": 3,
+      "prototype_status": "prototype_tested"
+    },
+    {
+      "crewId": "dwayne_hicks",
+      "canon": "film_character_gameplay_adaptation",
+      "passive": "M41A intervalle ×0,9",
+      "activeId": "cover_order",
+      "cooldownSeconds": 45,
+      "durationSeconds": 6,
+      "prototype_status": "prototype_tested"
+    },
+    {
+      "crewId": "jenette_vasquez",
+      "canon": "film_character_gameplay_adaptation",
+      "passive": "+15 % contre élites et Reine",
+      "activeId": "sustained_fire",
+      "cooldownSeconds": 50,
+      "durationSeconds": 5,
+      "prototype_status": "prototype_tested"
+    },
+    {
+      "crewId": "mark_drake",
+      "canon": "film_character_gameplay_adaptation",
+      "passive": "immobile : intervalle ×0,92",
+      "activeId": "heavy_lock",
+      "cooldownSeconds": 50,
+      "durationSeconds": 6,
+      "prototype_status": "prototype_tested"
+    },
+    {
+      "crewId": "william_hudson",
+      "canon": "film_character_gameplay_adaptation",
+      "passive": "détection permanente 350 px, M41A de secours",
+      "activeId": "tracker_sweep",
+      "cooldownSeconds": 40,
+      "durationSeconds": 8,
+      "prototype_status": "prototype_tested"
+    },
+    {
+      "crewId": "ellen_ripley",
+      "canon": "film_character_gameplay_adaptation",
+      "passive": "M240 intervalle ×0,85",
+      "activeId": "improvise",
+      "cooldownSeconds": 60,
+      "durationSeconds": 0,
+      "prototype_status": "prototype_tested"
+    },
+    {
+      "crewId": "rain_carradine",
+      "canon": "film_character_gameplay_adaptation",
+      "passive": "vitesse ×1,1",
+      "activeId": "andy_link",
+      "cooldownSeconds": 50,
+      "durationSeconds": 6,
+      "prototype_status": "prototype_tested"
+    }
   ],
   "survival": {
     "missionId": "mission_survival",
@@ -17,22 +73,57 @@
     "finalEliteSeconds": 1440,
     "extractionSeconds": 1500,
     "breathCycleSeconds": 180,
-    "eliteTimesSeconds": [180, 300, 420, 540, 660, 780, 900, 1020, 1140, 1260, 1380],
+    "eliteTimesSeconds": [
+      180,
+      300,
+      420,
+      540,
+      660,
+      780,
+      900,
+      1020,
+      1140,
+      1260,
+      1380
+    ],
     "enemyCap": 180,
     "prototype_status": "prototype_tested",
     "balance_status": "not_measured_with_players"
   },
   "continuityRules": {
-    "singleContinuityMissions": ["mission_extract", "mission_survival"],
-    "mixedSimulationMissions": ["mission_salvage"],
-    "archiveOnlyWeapons": ["weapon_f44aa"],
-    "archiveOnlyCrew": ["rain_carradine"],
+    "singleContinuityMissions": [
+      "mission_extract",
+      "mission_survival"
+    ],
+    "mixedSimulationMissions": [
+      "mission_salvage"
+    ],
+    "archiveOnlyWeapons": [
+      "weapon_f44aa"
+    ],
+    "archiveOnlyCrew": [
+      "rain_carradine"
+    ],
     "decision": "Propriétaire, 5 décembre 2026 : mélange des continuités réservé aux Archives.",
     "prototype_status": "prototype_tested"
   },
   "menus": {
-    "Survie": ["mission_survival", "mission_extract", "mission_salvage"],
-    "Opérations": ["mission_queen_lv426", "mission_seegson_lockdown"],
-    "Entraînement": ["mission_hangar_patrol", "mission_egg_drill", "mission_sentry_drill", "mission_warrior_drill", "mission_containment"]
+    "Survie": [
+      "mission_survival",
+      "mission_extract",
+      "mission_salvage"
+    ],
+    "Opérations": [
+      "mission_queen_operation",
+      "mission_queen_lv426",
+      "mission_seegson_lockdown"
+    ],
+    "Entraînement": [
+      "mission_hangar_patrol",
+      "mission_egg_drill",
+      "mission_sentry_drill",
+      "mission_warrior_drill",
+      "mission_containment"
+    ]
   }
 }

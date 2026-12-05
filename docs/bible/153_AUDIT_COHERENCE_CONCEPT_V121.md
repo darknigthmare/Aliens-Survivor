@@ -96,3 +96,7 @@ Détail et mesures : [154](154_SURVIE_CAPACITES_V121.md).
 | COH-11 | `prototype_status` dans les registres, nouveau validateur en CI |
 | COH-18 | Résolu autrement que prévu : M314 conservé + M41A de secours (les dessins de Hudson tiennent le boîtier) |
 | Exercices | Regroupés sous « Entraînement » dans le sélecteur de contrat |
+| COH-02 (v1.23) | Opération Chambre de la Reine avec horde continue et montée de niveau ; Route de la Betty à faire |
+| COH-05 (v1.23) | « Pas feutrés » limité à la jonction Remus–Romulus |
+| COH-06 (v1.23) | Carte de campagne et Exploration libre étiquetée ; Expédition de survie à faire |
+| COH-07 (v1.23) | Profil, crédits, réquisitions, déblocages ([156](156_META_OPERATION_V123.md)) |

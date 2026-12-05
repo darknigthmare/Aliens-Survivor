@@ -1,6 +1,7 @@
 # 22 — Modes, progression méta et économie
 
-**Version :** v1.21 (refonte de l'ébauche v0.3). Aucune progression méta n'existe dans le prototype v1.20 ; tout ce chapitre est une **spécification**.
+**Version :** v1.23 (refonte de l'ébauche v0.3).
+Les sections marquées **[proto v1.23]** existent dans le prototype : profil, crédits, réquisitions, déblocages, score, Écarter et Passer. Le détail et les écarts sont en [156](156_META_OPERATION_V123.md). Le reste est une **spécification**.
 
 ## 1. Modes
 
@@ -25,7 +26,9 @@
 
 Aucune monnaie premium, aucun gacha, aucune publicité.
 
-## 3. Réquisitions permanentes
+## 3. Réquisitions permanentes **[proto v1.23]**
+
+> Le prototype réduit les effets de puissance pour tenir le plafond de +35 % : physique +3 PV, blindage à 1 rang, perforantes +2 %, maintenance −1,5 %, relevé à 15 %. Voir [156 §3](156_META_OPERATION_V123.md).
 
 Coût croissant ; chaque achat remboursable à tout moment. Désactivables en Défi.
 
@@ -43,7 +46,7 @@ Coût croissant ; chaque achat remboursable à tout moment. Désactivables en D�
 
 Plafond global : l'ensemble des réquisitions ne doit pas représenter plus de **+35 % de puissance effective** mesurée sur un build de référence. La difficulté Cauchemar les neutralise à 50 %.
 
-## 4. Déblocages (succès en jeu)
+## 4. Déblocages (succès en jeu) **[proto v1.23 pour les 7 héros jouables, le M56 et le M240]**
 
 Les déblocages récompensent un **comportement**, pas du temps passé.
 
@@ -83,7 +86,7 @@ Une directive change les règles ; on en équipe jusqu'à 3 (débloquées par su
 
 0 à 5, choisi avant la partie et augmenté par certains objectifs bruyants. Chaque niveau : +12 % d'apparitions, +8 % PV ennemis, +15 % crédits, +10 % XP. **[proto]** l'alarme de 10 s des caisses d'Archives en est la première forme.
 
-## 7. Score
+## 7. Score **[proto v1.23, alerte 0]**
 
 `score = ennemis × tier + objectifs × 500 + extraction × 2 000 + temps de survie × 10 × (1 + 0,2 × alerte)`. Versionné par règles, seed et difficulté. Classement local par défaut ; aucun serveur promis.
 

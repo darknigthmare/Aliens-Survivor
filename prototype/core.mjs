@@ -1,10 +1,11 @@
-import {QUEEN_MISSION,NEST,broodGrid,broodState,queenBody} from "./queen-site.mjs";
+import {QUEEN_MISSION,QUEEN_OPERATION,isQueenSite,OPERATION,queenDefenseTicks,operationPack,operationInterval,NEST,broodGrid,broodState,queenBody} from "./queen-site.mjs";
 import {SEEGSON_MISSION, BATON, SEEGSON_UPGRADES, STATION, stationGrid, stationInitial,
   stationStep, stationDeploy, joeBlocksMovement} from "./seegson-contract.mjs";
 import {crewAllowed,defaultCrew} from "./smartgun-crew.mjs";
 import {carriesFieldCase,newFieldCase,useFieldCase,treatAtCase,fieldCaseOffer,replenishFieldCase} from "./field-case.mjs";
 import {carriesNoisemaker,noisemakerKit,lureFlight,lureDuration,reinforcedDuration,lurePulse,lureCapacity,investigatesLure} from "./noisemaker.mjs";
 import {signalField} from "./field-cues.mjs";
+import {META_MISSIONS,emptyMeta,validRunMeta,REVIVE_RATIO} from "./meta.mjs";
 import {heroState,heroDefinition,triggerHero,heroDamageFactor,heroIntervalFactor,heroSpeedFactor,heroEnemySpeedFactor,heroRadar} from "./heroes.mjs";
 import {SURVIVAL_MISSION,SURVIVAL,SURVIVAL_ELITE_TIMES,RUN_MISSIONS,singleContinuity,survivalNeeded,survivalSpawnInterval,survivalDropXp,f86Type,survivalPackSize,survivalEliteCount,AMBUSH,NEST_FROM,ENRAGE,CRATE,SURVIVAL_ENEMY_CAP} from "./survival.mjs";
 import {generateSector,buildSector,moduleSpawnPoints,moduleVents,nestRooms} from "./survival-sector.mjs";
@@ -59,11 +60,12 @@ const batonDefinition=Object.freeze({label:"Matraque électrique",mag:0});
 export const weaponDefinition=id=>id===BATON ? batonDefinition : WEAPON_DEFS[id];
 export const ENEMY_CAP=180, SLOT_CAP=6;
 // Survie raises the cap after the v1.22 render benchmark (bible 155 §5); other contracts keep 180.
-export const enemyCap=missionId=>missionId===SURVIVAL_MISSION?SURVIVAL_ENEMY_CAP:ENEMY_CAP;
+export const enemyCap=missionId=>missionId===SURVIVAL_MISSION?SURVIVAL_ENEMY_CAP:missionId===QUEEN_OPERATION?OPERATION.enemyCap:ENEMY_CAP;
 export const ELITE_TIMES=Object.freeze([75,120,165,210,255]);
 export const MISSION_DEFS=Object.freeze({
   [SEEGSON_MISSION]:{label:"Transit de maintenance",requiredCaches:0,starter:BATON},
   [QUEEN_MISSION]:{label:"Chambre de la Reine",requiredCaches:0,starter:"weapon_m41a"},
+  [QUEEN_OPERATION]:{label:"Opération : Chambre de la Reine",requiredCaches:0,starter:"weapon_m41a"},
   [SURVIVAL_MISSION]:{label:"Survie (30 min)",requiredCaches:0},
   mission_extract:{label:"Extraction",requiredCaches:0},
   mission_salvage:{label:"Récupération des archives",requiredCaches:2},
@@ -204,7 +206,7 @@ export function restoreGrid(s){
     rebuildNav(s);
     return;
   }
-  if (s.missionId===QUEEN_MISSION) {
+  if (isQueenSite(s.missionId)) {
     s.grid=broodGrid(COLS,ROWS,s.queen.phase==="escape");
     rebuildNav(s);
     return;
@@ -217,7 +219,7 @@ export function rebuildNav(s){
   const origin=cell(s.p.x,s.p.y);
   s.nav=field(s.grid,origin);
   // The elite is wider than a tile. Find its nearest traversable goal in the player's connected component.
-  const largeRadius = s.missionId===QUEEN_MISSION ? NEST.queenRadius : 17;
+  const largeRadius = isQueenSite(s.missionId) ? NEST.queenRadius : 17;
   let goal=-1,best=Infinity;
   for(let i=0;i<s.grid.length;i++){if(s.nav[i]<0)continue;const c=center(i%COLS,Math.floor(i/COLS));if(!fits(s.grid,c.x,c.y,largeRadius))continue;const score=dist(c,center(origin%COLS,Math.floor(origin/COLS)));if(score<best){best=score;goal=i;}}
   s.navLarge=field(s.grid,goal,largeRadius);
@@ -227,7 +229,7 @@ function overlapsDoor(e,def){
   const r=e.r??12;return e.x+r>def.x*TILE&&e.x-r<(def.x+def.w)*TILE&&e.y+r>def.y*TILE&&e.y-r<(def.y+def.h)*TILE;
 }
 export function toggleDoor(s,id){
-  if (s.missionId===QUEEN_MISSION || s.missionId===SEEGSON_MISSION) return false;
+  if (isQueenSite(s.missionId) || s.missionId===SEEGSON_MISSION) return false;
   const def=DOOR_DEFS.find(d=>d.id===id);
   if(!def||s.state!=="run"||s.paused||dist(s.p,doorCenter(def))>88)return false;
   // A closed bulkhead always remains locally reopenable from either side.
@@ -246,7 +248,7 @@ export function interactDoor(s){
 export const cacheCount=s=>s.cacheTerminals.filter(c=>c.claimed).length;
 export function canExtract(s){
   if (s.missionId===SEEGSON_MISSION) return s.terminal.activated;
-  if (s.missionId===QUEEN_MISSION) return s.queen.phase==="escape" && s.queen.freed && s.tick<s.queen.deadline;
+  if (isQueenSite(s.missionId)) return s.queen.phase==="escape" && s.queen.freed && s.tick<s.queen.deadline;
   if (s.missionId === "mission_hangar_patrol") return s.terminal.activated && s.enemies.length === 0;
   if (s.missionId === "mission_warrior_drill") return s.warriorDrill !== "engaged";
   if (s.missionId === "mission_containment") return s.containment.phase === "secured";
@@ -269,7 +271,7 @@ export function interactCache(s){
   return true;
 }
 function random(s){let x=s.rng>>>0;x^=x<<13;x^=x>>>17;x^=x<<5;s.rng=x>>>0;return s.rng/4294967296;}
-export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extract",crewId){
+export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extract",crewId,options={}){
   if(!Object.hasOwn(WEAPON_DEFS,weaponId) && !(missionId===SEEGSON_MISSION && weaponId===BATON))throw new Error("Unknown prototype weapon");
   if(!Object.hasOwn(MISSION_DEFS,missionId))throw new Error("Unknown prototype mission");
   weaponId = MISSION_DEFS[missionId].starter ?? weaponId;
@@ -281,6 +283,14 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
   if (carriesFieldCase(missionId)) {
     s.fieldCase=newFieldCase();
     s.requisitionRefresh=true;
+    // v1.23: permanent requisitions (bible 22 §3) apply to Survie and Extraction only; zero elsewhere.
+    const meta=META_MISSIONS.has(missionId) && options.meta ? {...options.meta} : emptyMeta();
+    if (!validRunMeta(meta)) throw new Error("Réquisitions permanentes invalides");
+    s.meta=meta;
+    p.maxHp+=meta.hp;p.hp=p.maxHp;
+    // v1.23 (BL-COH-25): « Écarter » removes a card for the rest of the run; extra refreshes come from meta.
+    s.levelTools=levelTools(meta);
+    s.stats={tier:0,elites:0,eggs:0};
   }
   if (weaponId==="weapon_f44aa") p.lockId=0;
   if (missionId==="mission_salvage") s.archiveRemains=[];
@@ -294,7 +304,7 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
     s.cacheTerminals=[];
     for (const post of STATION.sentries) addEnemy(s,"working_joe",post.x,post.y);
   }
-  if (missionId===QUEEN_MISSION) {
+  if (isQueenSite(missionId)) {
     s.queen=broodState();
     s.grid=broodGrid(COLS,ROWS,false);
     s.exit={...NEST.lift};
@@ -358,7 +368,7 @@ export function initialSpitterMotion(enemy,player) {
 export function addEnemy(s,type,x,y){
   if (type==="drone" && s.missionId!=="mission_salvage") return null;
   if ((type==="working_joe") !== (s.missionId===SEEGSON_MISSION)) return null;
-  if (type==="queen" && (s.missionId!==QUEEN_MISSION || s.bossSpawned)) return null;
+  if (type==="queen" && (!isQueenSite(s.missionId) || s.bossSpawned)) return null;
   if (type === "chestburster" && (s.missionId !== "mission_containment" || s.enemies.some(e => e.type === type))) return null;
   if(!Object.hasOwn(stats,type)||!fits(s.grid,x,y,stats[type].r)||s.enemies.length>=enemyCap(s.missionId))return null;
   const e={...stats[type],id:s.nextId++,type,x,y,nextHit:0,hatch:0,...(["spitter","security_synth","ori_acid_ambusher"].includes(type)?{windup:0,spitReady:0,aimAngle:0}:{}),
@@ -433,7 +443,8 @@ function spawn(s,type,extra={}){
   const e=addEnemy(s,type,v.x,v.y);if(!e)return false;Object.assign(e,extra);return true;
 }
 export const needed=p=>8+6*(p.level-1)+Math.max(0,p.level-3)*4;
-export const xpNeeded=s=>s.missionId===SURVIVAL_MISSION?survivalNeeded(s.p.level):needed(s.p);
+export const longCurve=missionId=>missionId===SURVIVAL_MISSION||missionId===QUEEN_OPERATION;
+export const xpNeeded=s=>Math.ceil((longCurve(s.missionId)?survivalNeeded(s.p.level):needed(s.p))/(1+(s.meta?.xp??0)));
 export function passiveRank(s,id){
   if(id==="passive_armor")return s.p.armor;
   if(id===weaponDefinition(s.weaponId).passive)return s.weaponId==="weapon_m41a"?s.p.cadence:s.specialization;
@@ -455,6 +466,10 @@ export function raisePassive(s,id){
   else s.extraPassives[id]=old+1;
   return true;
 }
+export const SKIP_XP_RATIO=.1;
+export const levelTools=(meta={})=>({banish:1+(meta.banish??0),banished:[],refresh:meta.refresh??0});
+export const banishable=id=>["cadence","specialization","armor"].includes(id)||["equip:","rank:","passive:"].some(prefix=>id.startsWith(prefix));
+const banishKey=id=>id.startsWith("rank:")?"equip:"+id.slice(5):id;
 export function upgradeOffers(s,previous=[]){
   if (s.missionId===SEEGSON_MISSION) return Object.keys(SEEGSON_UPGRADES);
   const primary=WEAPON_DEFS[s.weaponId].passive,others=[];
@@ -477,6 +492,10 @@ export function upgradeOffers(s,previous=[]){
     if (!others.includes(offer)||first.includes(offer)) continue;
     first.push(offer);others.splice(others.indexOf(offer),1);
   }
+  const banished=s.levelTools?.banished??[];
+  if (banished.length) {
+    for (const list of [first,others]) for (let i=list.length-1;i>=0;i--) if (banished.includes(banishKey(list[i]))) list.splice(i,1);
+  }
   if (s.noisemaker?.charges===0) first.push("noise:reserve");
   const medical=fieldCaseOffer(s.fieldCase,s.p.level);
   if (medical) first.push(medical);
@@ -486,8 +505,9 @@ export function upgradeOffers(s,previous=[]){
   return [...pool.filter(id=>!previous.includes(id)),...pool.filter(id=>previous.includes(id))].slice(0,3);
 }
 
+export const refreshesLeft=s=>(s.requisitionRefresh?1:0)+(s.levelTools?.refresh??0);
 export function refreshedOffers(s) {
-  if (!s.requisitionRefresh || s.paused || s.state!=="upgrade") return [];
+  if (!refreshesLeft(s) || s.paused || s.state!=="upgrade" || s.offers.some(id=>id.startsWith("evolve:"))) return [];
   const offers=upgradeOffers(s,s.offers);
   return offers.some(id=>!s.offers.includes(id)) ? offers : [];
 }
@@ -496,7 +516,30 @@ export function refreshRequisitions(s) {
   const offers=refreshedOffers(s);
   if (!offers.length) return false;
   s.offers=offers;
-  s.requisitionRefresh=false;
+  if (s.requisitionRefresh) s.requisitionRefresh=false;
+  else s.levelTools.refresh--;
+  return true;
+}
+// « Écarter » (bible 01 §Renouvellement, 22 §3): the card leaves the pool for the rest of the run.
+export function canBanish(s,id){
+  return !!s.levelTools && s.levelTools.banish>0 && !s.paused && s.state==="upgrade" && s.offers.includes(id) && banishable(id);
+}
+export function banishOffer(s,id){
+  if (!canBanish(s,id)) return false;
+  s.levelTools.banished.push(banishKey(id));
+  s.levelTools.banish--;
+  s.offers=upgradeOffers(s);
+  event(s,"Écarté : "+offerLabel(s,id)+".");
+  return true;
+}
+// « Passer » : no card, 10 % of the current level requirement as samples. Never on a chest choice.
+export function canSkip(s){
+  return !!s.levelTools && !s.paused && s.state==="upgrade" && !s.offers.some(id=>id.startsWith("evolve:"));
+}
+export function skipLevel(s){
+  if (!canSkip(s)) return false;
+  s.p.xp+=Math.max(1,Math.ceil(xpNeeded(s)*SKIP_XP_RATIO));
+  s.state="run";s.offers=[];
   return true;
 }
 export function offerLabel(s,id){
@@ -667,6 +710,7 @@ export function openSurvivalChest(s,i){
 }
 function kill(s,e){
   if(e.dead)return;e.dead=true;s.kills++;
+  if (s.stats) {s.stats.tier+=e.xp;if(e.type==="elite")s.stats.elites++;if(e.type==="egg")s.stats.eggs++;}
   if (e.type==="drone" && s.archiveRemains) {
     if (s.archiveRemains.length>=ARCHIVE_REMAINS.cap) s.archiveRemains.shift();
     s.archiveRemains.push({id:e.id,x:e.x,y:e.y,heading:e.motion.heading,at:s.tick});
@@ -683,7 +727,7 @@ function kill(s,e){
     return;
   }
   if (s.missionId === "mission_warrior_drill" && e.type === "warrior") s.warriorDrill = "neutralized";
-  s.drops.push({x:e.x,y:e.y,xp:s.missionId===SURVIVAL_MISSION?survivalDropXp(e.xp):e.xp});
+  s.drops.push({x:e.x,y:e.y,xp:longCurve(s.missionId)?survivalDropXp(e.xp):e.xp});
   if(s.missionId===SURVIVAL_MISSION&&e.type!=="egg"&&s.crates.length<CRATE.cap&&random(s)<CRATE.chance)
     s.crates.push({x:e.x,y:e.y,kind:random(s)<.5?"magnet":"heal"});
   if(e.type!=="egg"&&e.type!=="hugger"&&e.type!=="security_synth")s.acid.push({x:e.x,y:e.y,r:e.type==="elite"?35:23,until:s.tick+240});
@@ -692,7 +736,7 @@ function kill(s,e){
 // The acid-gland reaction is triggered by DAMAGE DURING WINDUP, never by mere proximity.
 function hurtEnemy(s,e,amount,source=null){
   if(e.dead||amount<=0)return;
-  const heroFactor=heroDamageFactor(s,e,s.p);
+  const heroFactor=heroDamageFactor(s,e,s.p)*(1+(s.meta?.damage??0));
   if (heroFactor!==1) amount=Math.max(1,Math.round(amount*heroFactor));
   if (e.type==="queen" && s.queen.action==="stagger") amount=Math.ceil(amount*1.5);
   if(e.type==="ori_acid_ambusher"&&e.windup>0){
@@ -711,7 +755,13 @@ function hurtEnemy(s,e,amount,source=null){
   }
   e.hp-=amount;if(e.hp<=0)kill(s,e);
 }
-function damage(s,amount){if(s.p.invuln>0)return;s.p.hp=Math.max(0,s.p.hp-amount);s.p.invuln=36;if(!s.p.hp){s.state="dead";event(s,"Signal perdu.");}}
+function damage(s,amount){
+  if(s.p.invuln>0)return;
+  if (s.meta?.armor) amount=Math.max(1,amount-s.meta.armor);
+  s.p.hp=Math.max(0,s.p.hp-amount);s.p.invuln=36;
+  if(!s.p.hp && s.meta?.revive>0){s.meta.revive=0;s.p.hp=Math.ceil(s.p.maxHp*REVIVE_RATIO);s.p.invuln=120;event(s,"Second souffle : le Marine se relève.");return;}
+  if(!s.p.hp){s.state="dead";event(s,"Signal perdu.");}
+}
 // Anchored leaps always move through the real nav grid and stop at solid geometry.
 function advanceAnchoredRush(s,e,p,countField,angleField,speed){
   const ox=e.x,oy=e.y,amount=speed/TICK;
@@ -781,7 +831,7 @@ function fireWeapon(s,id,state,evolved,manualReload=false){
       p.marineHeading = state.angle;
       p.marineLastShot = s.tick;
     }
-    state.cooldown=Math.max(5,Math.round((w.interval-(id==="weapon_m41a"?rank:0))*heroIntervalFactor(s,id)));
+    state.cooldown=Math.max(5,Math.round((w.interval-(id==="weapon_m41a"?rank:0))*heroIntervalFactor(s,id)*(1-(s.meta?.interval??0))));
     if (tracking) {
       if (tracked && evolved) state.cooldown=7;
       state.lockId=target.id;
@@ -1043,12 +1093,48 @@ function queenAttack(s,e,mobile) {
   return !mobile;
 }
 
+// v1.23 Operation horde (BL-COH-02): packs from the chamber mouths, Aliens (1986) composition, three elites.
+// Runs from the first tick until the Queen breaks loose; the escape keeps only the contacts already present.
+function stepOperationHorde(s) {
+  const q=s.queen;
+  // Elite chests open on contact, as in Survie (11 §5).
+  const chest=s.chests.findIndex(c=>dist(c,s.p)<28+s.p.r);
+  if (chest>=0) openSurvivalChest(s,chest);
+  if (q.phase==="rupture" || q.phase==="escape" || s.state!=="run") return;
+  const seconds=s.tick/TICK;
+  const due=OPERATION.eliteTimes.findIndex(t=>seconds>=t && !s.eliteMilestones.includes(t));
+  if (due>=0) {
+    const mouth=operationMouth(s);
+    if (mouth && addEnemy(s,"elite",mouth.x,mouth.y)) {
+      const e=s.enemies.at(-1);e.finalElite=false;e.hp=OPERATION.eliteHp[due];
+      s.eliteMilestones.push(OPERATION.eliteTimes[due]);
+      event(s,"ALERTE : élite dans la chambre.");
+    }
+  }
+  if (s.tick<s.nextSpawn) return;
+  const interval=operationInterval(seconds);
+  s.nextSpawn=s.tick+interval;
+  const mouth=operationMouth(s);
+  if (!mouth) return;
+  const eggs=s.enemies.filter(e=>e.type==="egg"&&!e.dead).length;
+  for (let k=0;k<operationPack(seconds);k++) {
+    if (s.enemies.length>=OPERATION.enemyCap) break;
+    const type=f86Type(seconds,random(s),eggs);
+    const a=random(s)*Math.PI*2,r=k?14+random(s)*26:0;
+    const x=mouth.x+Math.cos(a)*r,y=mouth.y+Math.sin(a)*r;
+    if (fits(s.grid,x,y,12)) addEnemy(s,type,x,y);
+  }
+}
+function operationMouth(s) {
+  const options=OPERATION.mouths.filter(m=>floor(s.grid,m.x,m.y) && dist(m,s.p)>=OPERATION.minDistance && s.nav[cell(m.x,m.y)]>=0);
+  return options.length ? options[Math.floor(random(s)*options.length)] : null;
+}
 function advanceQueenContract(s,interact) {
   const q=s.queen;
   const using=point=>interact && dist(s.p,point)<48 && clearLine(s.grid,s.p,point);
   if (q.phase==="approach" && using(NEST.call)) {
     s.terminal.activated=true;
-    q.phase="defense"; q.phaseAt=s.tick+NEST.defenseTicks;
+    q.phase="defense"; q.phaseAt=s.tick+queenDefenseTicks(s);
     signalField(s,"radio",NEST.call.x,NEST.call.y);
     signalField(s,"queenAwaken",NEST.seat.x,NEST.seat.y);
     // Two disturbed eggs enter their existing physical hatching cycle.
@@ -1127,8 +1213,9 @@ export function step(s,input={}){
   if (input.noisemaker) throwNoisemaker(s);
   if(s.navOrigin!==cell(p.x,p.y)||s.tick%60===1)rebuildNav(s);
   if(input.door)interactDoor(s);
-  if (s.missionId===QUEEN_MISSION) {
+  if (isQueenSite(s.missionId)) {
     advanceQueenContract(s,input.interact);
+    if (s.missionId===QUEEN_OPERATION && s.state==="run") stepOperationHorde(s);
     if (s.state==="dead") return;
   }
   const station=s.missionId===SEEGSON_MISSION;
@@ -1630,7 +1717,7 @@ export function step(s,input={}){
       damage(s,Math.max(1,e.damage-p.armor));e.nextHit=s.tick+50;if(e.type==="hugger")p.slow=60;
     }
   }
-  if (s.missionId===QUEEN_MISSION) {
+  if (isQueenSite(s.missionId)) {
     const body=queenBody(s);
     if (body) {
       const separation=dist(p,body), overlap=p.r+NEST.queenRadius-separation;
@@ -1647,7 +1734,7 @@ export function step(s,input={}){
   s.acid=s.acid.filter(a=>a.until>s.tick);
   if(s.acid.some(a=>dist(a,p)<a.r+p.r&&clearLine(s.grid,a,p))&&s.tick%20===0)damage(s,Math.max(1,3-Math.floor(passiveRank(s,"passive_filter")/2)));
   const magnet=s.tick<s.magnetUntil;
-  s.drops=s.drops.filter(o=>{const d=dist(o,p);if(magnet||d<48&&clearLine(s.grid,o,p)){p.xp+=o.xp;return false;}return true;});
+  s.drops=s.drops.filter(o=>{const d=dist(o,p);if(magnet||d<48*(1+(s.meta?.magnet??0))&&clearLine(s.grid,o,p)){p.xp+=o.xp;return false;}return true;});
   if(s.state==="dead")return;
   if(input.interact && survival){if(!s.terminal.activated&&dist(p,s.terminal)<48&&clearLine(s.grid,p,s.terminal)){s.terminal.activated=true;signalField(s,"radio",s.terminal.x,s.terminal.y);event(s,"Relais activé.");}else if(!interactCache(s))evolve(s);}
   if(canExtract(s)&&dist(p,s.exit)<40&&input.interact){s.state="won";signalField(s,"extract",s.exit.x,s.exit.y);event(s,"Extraction réussie.");return;}
@@ -1656,4 +1743,4 @@ export function step(s,input={}){
     signalField(s,"rankUp",p.x,p.y);
     s.state="upgrade";}
 }
-export function snapshot(s){return JSON.stringify({tick:s.tick,rng:s.rng,p:s.p,enemies:s.enemies,bullets:s.bullets,drops:s.drops,acid:s.acid,state:s.state,kills:s.kills,bossSpawned:s.bossSpawned,bossDefeated:s.bossDefeated,sentries:s.sentries,deployReady:s.deployReady,chests:s.chests,evolved:s.evolved,terminal:s.terminal,doors:s.doors,weaponId:s.weaponId,specialization:s.specialization,enemyShots:s.enemyShots,effects:s.effects,supportWeapons:s.supportWeapons,extraPassives:s.extraPassives,zones:s.zones,mines:s.mines,strikes:s.strikes,radarUntil:s.radarUntil,radarRange:s.radarRange,eliteMilestones:s.eliteMilestones,missionId:s.missionId,crewId:s.crewId,station:s.station,noisemaker:s.noisemaker,fieldCase:s.fieldCase,requisitionRefresh:s.requisitionRefresh,queen:s.queen,containment:s.containment,warriorDrill:s.warriorDrill,drillWave:s.drillWave,archiveRemains:s.archiveRemains,cacheTerminals:s.cacheTerminals,alarmUntil:s.alarmUntil});}
+export function snapshot(s){return JSON.stringify({tick:s.tick,rng:s.rng,p:s.p,enemies:s.enemies,bullets:s.bullets,drops:s.drops,acid:s.acid,state:s.state,kills:s.kills,bossSpawned:s.bossSpawned,bossDefeated:s.bossDefeated,sentries:s.sentries,deployReady:s.deployReady,chests:s.chests,evolved:s.evolved,terminal:s.terminal,doors:s.doors,weaponId:s.weaponId,specialization:s.specialization,enemyShots:s.enemyShots,effects:s.effects,supportWeapons:s.supportWeapons,extraPassives:s.extraPassives,zones:s.zones,mines:s.mines,strikes:s.strikes,radarUntil:s.radarUntil,radarRange:s.radarRange,eliteMilestones:s.eliteMilestones,missionId:s.missionId,crewId:s.crewId,station:s.station,noisemaker:s.noisemaker,fieldCase:s.fieldCase,requisitionRefresh:s.requisitionRefresh,levelTools:s.levelTools,meta:s.meta,stats:s.stats,queen:s.queen,containment:s.containment,warriorDrill:s.warriorDrill,drillWave:s.drillWave,archiveRemains:s.archiveRemains,cacheTerminals:s.cacheTerminals,alarmUntil:s.alarmUntil});}

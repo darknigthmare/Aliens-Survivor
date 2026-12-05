@@ -368,7 +368,8 @@ export function stepWorld(world,s,input,dt) {
   } else {
     if (s.trackerOn && input.fire) stowTracker(s);
     const dx=input.x||0,dy=input.y||0,len=Math.max(1,Math.hypot(dx,dy));
-    const quiet=world.id==="renaissance" && !!input.quiet;
+    // BL-COH-05 (v1.23): « Pas feutrés » is a one-sector modifier (zone.quietSector), never a whole-mode rule.
+    const quiet=!!zone.quietSector && !!input.quiet;
     const oldX=p.x,oldY=p.y, speed=quiet?1.9:zone.airWells?(input.sprint?3.8:3.05):input.sprint?7:4.5;
     slide(zone,p,dx/len*speed*dt,dy/len*speed*dt,RADIUS);
     const travel=Math.hypot(p.x-oldX,p.y-oldY);
@@ -406,7 +407,7 @@ export function stepWorld(world,s,input,dt) {
     const pos=actor(s), d=distance(e,pos);
     e.moving=false;
     if (e.kind==="romulus_hugger") {
-      advanceRomulusHugger(zone,s,e,dt,(x,y,r)=>blocked(zone,x,y,r),(a,b)=>clearSight(zone,a,b),!!input.quiet);
+      advanceRomulusHugger(zone,s,e,dt,(x,y,r)=>blocked(zone,x,y,r),(a,b)=>clearSight(zone,a,b),!!zone.quietSector && !!input.quiet);
       continue;
     }
     if (e.kind==="swimmer" && zone.airWells) {

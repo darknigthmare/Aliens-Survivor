@@ -1,6 +1,6 @@
 # Index de la bible
 
-**Version :** v1.21. Cet index classe les 154 chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception ; en cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
+**Version :** v1.23. Cet index classe les 156 chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception ; en cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
 
 Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) → [07_ABILITIES](07_ABILITIES.md) → [11_SYSTEMES_EQUILIBRAGE](11_SYSTEMES_EQUILIBRAGE.md) → [22_MODES_META_ECONOMY](22_MODES_META_ECONOMY.md) → [153 audit de cohérence](153_AUDIT_COHERENCE_CONCEPT_V121.md).
 
@@ -32,7 +32,8 @@ Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) �
 | ---: | --- | ---: |
 | 153 | [Audit de cohérence avec le concept (v1.21)](153_AUDIT_COHERENCE_CONCEPT_V121.md) | 98 |
 | 154 | [Survie 30 min, capacités des héros et continuités (prototype v1.21)](154_SURVIE_CAPACITES_V121.md) | 114 |
-| 155 | [Survie v1.22 : secteur modulaire, horde, élites et butin](155_SECTEUR_HORDE_V122.md) | 159 |
+| 155 | [Survie v1.22 : secteur modulaire, horde, élites et butin](155_SECTEUR_HORDE_V122.md) | 161 |
+| 156 | [Prototype v1.23 : méta-progression, Écarter/Passer, Opération de la Reine, carte de campagne](156_META_OPERATION_V123.md) | 216 |
 
 ## B — Approfondissements de conception
 

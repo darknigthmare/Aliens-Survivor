@@ -4,6 +4,7 @@
 // support ranks, then the rest.
 // This proves the run does not block and measures pacing; it says nothing about fun or difficulty.
 // Usage: node scripts/sim_survival_seeds.mjs [seeds] > report.json
+//        node scripts/sim_survival_seeds.mjs [seeds] --heroes > per-hero.json   (BL-COH-10, v1.23)
 import {create, step, choose, canExtract, TICK} from "../prototype/core.mjs";
 import {SURVIVAL, SURVIVAL_MISSION} from "../prototype/survival.mjs";
 
@@ -15,13 +16,18 @@ const pick = offers => [...offers].sort((a, b) => rank(a) - rank(b))[0];
 const SEEDS = Number(process.argv[2] ?? 10);
 const LEVEL_MARKS = [60, 300, 600, 900, 1200, 1500];
 
-function run(seed) {
-  const s = create(seed, "weapon_m41a", SURVIVAL_MISSION, "dwayne_hicks");
+// Survie kits per playable hero (Rain is Archives only, bible 154 §3).
+const HERO_KITS = [["marine", "weapon_m41a"], ["dwayne_hicks", "weapon_m41a"], ["jenette_vasquez", "weapon_m56"],
+  ["mark_drake", "weapon_m56"], ["william_hudson", "weapon_motion_tracker"], ["ellen_ripley", "weapon_m240"]];
+function run(seed, crewId = "dwayne_hicks", weaponId = "weapon_m41a") {
+  const s = create(seed, weaponId, SURVIVAL_MISSION, crewId);
+  let damageTaken = 0;
   s.terminal.activated = true; // the relay walk is covered by other tests
   const levels = {}, peaks = {"0-5": 0, "5-10": 0, "10-15": 0, "15-20": 0, "20-25": 0};
   let bossAt = null, extractableAt = null, upgrades = 0, firstEvolution = null, ambushes = 0, frenzies = 0, crates = 0;
   const end = SURVIVAL.extractAt * TICK + TICK;
   while (s.tick < end && s.state !== "won") {
+    damageTaken += s.p.maxHp - s.p.hp;
     s.p.hp = s.p.maxHp;
     if (s.state === "upgrade") { choose(s, pick(s.offers)); upgrades++; continue; }
     const loot = [...s.chests, ...s.crates].sort((a, b) => dist(a, s.p) - dist(b, s.p))[0];
@@ -48,12 +54,32 @@ function run(seed) {
     if (extractableAt === null && canExtract(s)) extractableAt = Math.floor(sec);
   }
   const evolutions = Number(s.evolved) + s.supportWeapons.filter(w => w.evolved).length;
-  return {seed, modules: s.sector.modules, barricades: s.sector.barricades.length, reachedSeconds: Math.floor(s.tick / TICK),
+  return {seed, crewId, weaponId, abilityUses: s.hero.uses, damageTaken, modules: s.sector.modules, barricades: s.sector.barricades.length, reachedSeconds: Math.floor(s.tick / TICK),
     state: s.state, levelAt: levels, finalLevel: s.p.level, upgrades, kills: s.kills, peakEnemiesByWindow: peaks,
     finalEliteSpawnedAt: bossAt, extractionOpenAt: extractableAt, weapons: 1 + s.supportWeapons.length,
     evolutions, firstEvolutionAt: firstEvolution, ambushes, frenzies, crates};
 }
 
+const HEROES = process.argv.includes("--heroes");
+if (HEROES) {
+  const heroes = HERO_KITS.map(([crewId, weaponId]) => {
+    const runs = Array.from({length: SEEDS}, (_, i) => run(1000 + i * 7919, crewId, weaponId));
+    const span = key => [Math.min(...runs.map(r => r[key] ?? Infinity)), Math.max(...runs.map(r => r[key] ?? -1))];
+    return {crewId, weaponId, seeds: SEEDS,
+      reached25: runs.filter(r => r.reachedSeconds >= SURVIVAL.extractAt && r.extractionOpenAt === SURVIVAL.extractAt).length,
+      finalLevel: span("finalLevel"), kills: span("kills"), firstEvolutionAt: span("firstEvolutionAt"), evolutions: span("evolutions"),
+      abilityUses: span("abilityUses"), damageTaken: span("damageTaken"), peak20to25: [Math.min(...runs.map(r => r.peakEnemiesByWindow["20-25"])), Math.max(...runs.map(r => r.peakEnemiesByWindow["20-25"]))],
+      levelAt15: [Math.min(...runs.map(r => r.levelAt[900])), Math.max(...runs.map(r => r.levelAt[900]))]};
+  });
+  console.log(JSON.stringify({
+    version: "v1.23", node: process.version, seedsPerHero: SEEDS,
+    method: "Même bot que BL-COH-01 (invulnérable, dégâts subis comptés puis soignés), capacité active déclenchée toutes les 50 s, kit de départ du personnage.",
+    limits: "Mesure la tenue structurelle et les écarts entre héros ; ne prouve ni l'équilibrage ni le ressenti.",
+    acceptance: {"BL-COH-10": {criterion: "chaque héros jouable en Survie atteint 25:00 et l'extraction sur chaque seed, capacité utilisée", passed: heroes.every(h => h.reached25 === SEEDS && h.abilityUses[0] > 0)}},
+    heroes
+  }, null, 2));
+  process.exit(0);
+}
 const rows = [];
 for (let i = 0; i < SEEDS; i++) rows.push(run(1000 + i * 7919));
 const ok = rows.every(r => r.reachedSeconds >= SURVIVAL.extractAt && r.finalEliteSpawnedAt === SURVIVAL.bossAt && r.extractionOpenAt === SURVIVAL.extractAt);

@@ -73,7 +73,7 @@ Toutes ces règles sont des **adaptations de gameplay** dans la continuité *Ali
 **Caisse commune.** 0,16 % des éliminations, au plus 4 au sol.
 - **+** soigne 25 PV.
 - **◎** aspire tous les échantillons de la carte en 2 s : c'est l'aimant d'XP de 11 §5.
-- « Écarter » et « Passer » restent à faire.
+- « Écarter » et « Passer » : livrés en v1.23 ([156 §2](156_META_OPERATION_V123.md)).
 
 **Recette visible.** Dès qu'une arme atteint le rang 8 sans être évoluée, son passif d'évolution passe en tête des offres tant qu'il est sous le rang 3. Avant cette règle, le passif du M41A n'était qu'au rang 2 au niveau 30 : la rotation fixe des offres le cachait.
 
@@ -157,3 +157,5 @@ La suite complète compte **271 tests**. La page a été vérifiée dans Chromiu
 | BL-COH-26 | Sprites dédiés aux barricades, au conduit annoncé et aux caisses communes (dessins de prototype aujourd'hui) | Revue visuelle 12_PIPELINE |
 | BL-COH-27 | Banc de rendu sur la machine de référence de 24, avec tirs et acide | Rapport images/s ; plafond ajusté |
 | BL-COH-28 | Modules pour un deuxième secteur (Opération Chambre de la Reine, R5) | Même contrat de validation |
+
+> **Suite :** BL-COH-25 (Écarter/Passer), la méta-progression et l'Opération de la Reine sont traités en v1.23 : [156](156_META_OPERATION_V123.md).

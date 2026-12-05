@@ -1,12 +1,14 @@
 import {loadOutpostStructure,drawServiceStructures,drawOutpostElite} from "./outpost-structure.mjs";
 import {drawKestrel} from "./kestrel-art.mjs";
 import {drawRequisitionButton} from "./requisitions.mjs";
+import {loadProfile,saveProfile,runMeta,settleRun,crewLocked,weaponLocked,META_MISSIONS} from "./meta.mjs";
+import {renderMetaPanel} from "./meta-panel.mjs";
 import {loadStationSprites,drawStationTile,drawStationSite,drawStationPeopleAndProps,drawStationGuide} from "./seegson-art.mjs";
 import {f44Contact} from "./core.mjs";
 import {drawF44Reticle} from "./rain.mjs";
 import {fillCrewSelect, COLONIAL_CREW} from "./smartgun-crew.mjs";
 import {BATON,SEEGSON_MISSION,SEEGSON_UPGRADES,batonDelay,stationGoal,stationInstruction} from "./seegson-contract.mjs";
-import {QUEEN_MISSION,NEST,queenInstruction,queenObjective} from "./queen-site.mjs";
+import {QUEEN_MISSION,isQueenSite,NEST,queenInstruction,queenObjective} from "./queen-site.mjs";
 import {loadBroodSprites,drawBroodTile,drawBroodSite,drawBroodQueen,drawBroodEgg,drawBroodGuide} from "./queen-art.mjs";
 import {loadOrdnance,drawFlare,drawThrownGrenade,drawGrenadeImpact} from "./ordnance-art.mjs";
 import {drawFieldCase,loadFieldCaseArt,fieldCaseCapacity,withinCaseReach} from "./field-case.mjs";
@@ -14,7 +16,7 @@ import {drawNoisemaker} from "./noisemaker.mjs";
 import {prepareFieldAudio,refreshFieldSettings} from "./field-audio.mjs";
 import {prepareOfflineNavigation} from "./offline-navigation.mjs";
 import {drawFieldFx,fieldBed} from "./field-fx.mjs";
-import {TICK,TILE,COLS,ROWS,ROOMS,DURATION,create,step,choose,refreshRequisitions,refreshedOffers,WEAPON_DEFS,weaponDefinition,needed,xpNeeded,passiveSlots,PASSIVE_IDS,PASSIVE_LABELS,passiveRank,DOOR_DEFS,MISSION_DEFS,clearLine,cacheCount,canExtract,isEnemyConcealed} from "./core.mjs";
+import {TICK,TILE,COLS,ROWS,ROOMS,DURATION,create,step,choose,refreshRequisitions,refreshedOffers,refreshesLeft,canBanish,banishOffer,canSkip,skipLevel,banishable,SKIP_XP_RATIO,WEAPON_DEFS,weaponDefinition,needed,xpNeeded,passiveSlots,PASSIVE_IDS,PASSIVE_LABELS,passiveRank,DOOR_DEFS,MISSION_DEFS,clearLine,cacheCount,canExtract,isEnemyConcealed} from "./core.mjs";
 import {SAVE_KEY,serializeRun,restoreRun,savedContractState} from "./save.mjs";
 import {sampleGamepad} from "./gamepad.mjs";
 import {HERO_DEFS,heroCooldownLeft,heroActive} from "./heroes.mjs";
@@ -42,6 +44,33 @@ prepareFieldAudio();
 initM577Viewer();
 const refreshButton=document.getElementById("refresh-offers");
 refreshButton.onclick=()=>refreshRequisitions(s);
+// v1.23 (BL-COH-25): « Passer » gives 10 % of the level as samples; « Écarter » removes a card for the run.
+const skipButton=document.getElementById("skip-level"),banishButton=document.getElementById("banish-mode");
+let banishMode=false;
+function skipOffer(){banishMode=false;skipLevel(s);}
+function toggleBanish(){banishMode=!banishMode && !!s.levelTools?.banish && s.offers.some(id=>canBanish(s,id));previous="";}
+function pickOffer(id){
+  if (id===undefined) return;
+  if (banishMode) {if (banishOffer(s,id)) banishMode=false;previous="";return;}
+  choose(s,id);
+}
+skipButton.onclick=skipOffer;
+banishButton.onclick=toggleBanish;
+// v1.23 (BL-COH-07): local profile, permanent requisitions, unlocks. Never sent anywhere.
+let storage=null;try{storage=localStorage;}catch{/* private mode: profile stays in memory */}
+const loadedProfile=loadProfile(storage);
+let profile=loadedProfile.profile,settledRun=null;
+const runReport=document.getElementById("run-report");
+const metaBody=document.getElementById("meta-body");
+function persistProfile(){saveProfile(storage,profile);renderMetaPanel(metaBody,profile,persistProfile);syncLoadout();}
+function settle(){
+  settledRun=s;
+  const result=settleRun(profile,s);
+  if (!result) return;
+  persistProfile();
+  const unlocked=result.unlocked.length?" Débloqué : "+result.unlocked.map(id=>id.split(":")[1]).join(", ")+".":"";
+  runReport.textContent="Fin de partie · score "+result.score.toLocaleString("fr-FR")+" · +"+result.credits+" crédits de réquisition."+unlocked;
+}
 const rankPanel=document.querySelector(".rank-panel");
 const rankTitle=document.getElementById("rank-title");
 const medicalButton=document.getElementById("medical");
@@ -70,7 +99,7 @@ const canvas=document.querySelector("#game"),ctx=canvas.getContext("2d"),hud=doc
 const entryParams=new URLSearchParams(location.search);
 const requestedContract=entryParams.get("contrat");
 let broodSprites, stationSprites;
-let s=Object.hasOwn(MISSION_DEFS,requestedContract) ? create(12345,"weapon_m41a",requestedContract) : create(),keys=new Set(),last=performance.now(),acc=0,previous="",reload=false,interact=false,deploy=false,door=false,noisemaker=false,medical=false,ability=false;
+let s=Object.hasOwn(MISSION_DEFS,requestedContract) ? create(12345,"weapon_m41a",requestedContract,undefined,{meta:runMeta(profile,requestedContract)}) : create(12345,"weapon_m41a","mission_extract",undefined,{meta:runMeta(profile,"mission_extract")}),keys=new Set(),last=performance.now(),acc=0,previous="",reload=false,interact=false,deploy=false,door=false,noisemaker=false,medical=false,ability=false;
 // ?densite=N : banc d’essai de rendu (BL-COH-22). N Guerriers immortels autour du Marine ; les
 // temps d’image sont exposés dans window.densityBench. Aucun effet sur une partie normale.
 const densityCount=Number(entryParams.get("densite"));
@@ -89,7 +118,9 @@ if (Object.hasOwn(MISSION_DEFS,requestedContract) && entryParams.get("reprendre"
 const keymap={w:"up",z:"up",arrowup:"up",a:"left",q:"left",arrowleft:"left",s:"down",arrowdown:"down",d:"right",arrowright:"right"};
 addEventListener("keydown",e=>{const k=e.key.toLowerCase();if(e.target.closest?.("#m577") || (e.target instanceof HTMLSelectElement && k.startsWith("arrow")))return;if (s.state==="upgrade" && !e.target.closest?.("select, input")) {
   if (k==="r") {e.preventDefault();if (!e.repeat) refreshRequisitions(s);return;}
-  if (/^[1-3]$/.test(k) && !e.repeat) { e.preventDefault(); choose(s,s.offers[Number(k)-1]); return; }
+  if (k==="x") {e.preventDefault();if (!e.repeat) skipOffer();return;}
+  if (k==="b") {e.preventDefault();if (!e.repeat) toggleBanish();return;}
+  if (/^[1-3]$/.test(k) && !e.repeat) { e.preventDefault(); pickOffer(s.offers[Number(k)-1]); return; }
   const direction={arrowleft:-1,arrowup:-1,arrowright:1,arrowdown:1}[k];
   if (direction && choices.children.length) {
     const buttons=[...choices.children],current=buttons.indexOf(document.activeElement);
@@ -129,6 +160,11 @@ function filterLoadouts() {
     const def = WEAPON_DEFS[option.value];
     const silent = def?.damage === 0 && option.value !== "weapon_motion_tracker" && lethalStartOnly(mission);
     option.hidden = option.disabled = !weaponAllowedIn(mission, option.value) || Boolean(silent);
+    // v1.23: Survie respects profile unlocks (bible 22 §4). The option stays visible with its condition.
+    const locked = !option.hidden && weaponLocked(profile, mission, option.value);
+    if (locked) option.disabled = true;
+    option.textContent = option.dataset.label ??= option.textContent;
+    if (locked) option.textContent += " · verrouillé";
   }
   if (loadoutSelect.selectedOptions[0]?.disabled) loadoutSelect.value = "weapon_m41a";
 }
@@ -138,6 +174,10 @@ function syncCrew(preferred = crewSelect.value) {
     crewSelect.querySelector('option[value="marine"]')?.remove();
     crewSelect.value = "william_hudson";
   }
+  for (const option of crewSelect.options) if (crewLocked(profile, missionSelect.value, option.value)) {
+    option.disabled = true; option.textContent += " · verrouillé";
+  }
+  if (crewSelect.selectedOptions[0]?.disabled) crewSelect.value = [...crewSelect.options].find(o => !o.disabled)?.value ?? "marine";
   crewSelect.disabled = !available;
   crewSelect.hidden = !available;
   document.querySelector('label[for="crew"]').hidden = !available;
@@ -163,6 +203,8 @@ function showRunLoadout() {
   syncCrew(s.crewId);
 }
 showRunLoadout();
+renderMetaPanel(metaBody,profile,persistProfile);
+if (loadedProfile.source==="secours") runReport.textContent="Profil restauré depuis la copie de secours.";
 missionSelect.addEventListener("change", syncLoadout);
 document.querySelector("#save").onclick=()=>{try{localStorage.setItem(SAVE_KEY,serializeRun(s));saveStatus.textContent="Partie enregistrée sur cet appareil.";}catch(err){saveStatus.textContent="Enregistrement impossible : "+err.message;}};
 document.querySelector("#load").onclick=()=>{try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)throw new Error("Aucune partie enregistrée.");const restored=restoreRun(raw);s=restored;showRunLoadout();if(s.state==="run")s.paused=true;keys.clear();reload=interact=deploy=door=noisemaker=medical=ability=false;acc=0;previous="";saveStatus.textContent="Partie restaurée.";}catch(err){saveStatus.textContent="Reprise impossible : "+err.message;}};
@@ -170,7 +212,7 @@ medicalButton.onclick=()=>medical=true;
 lureButton.onclick=()=>noisemaker=true;
 const abilityButton=document.getElementById("ability");
 abilityButton.onclick=()=>ability=true;
-document.querySelector("#deploy").onclick=()=>deploy=true;document.querySelector("#pause").onclick=toggle;document.querySelector("#reload").onclick=()=>reload=true;document.querySelector("#interact").onclick=()=>interact=true;document.querySelector("#restart").onclick=()=>{s=create(12345,loadoutSelect.value,missionSelect.value,crewSelect.disabled?"marine":crewSelect.value);keys.clear();previous="";acc=0;reload=false;interact=false;deploy=false;door=false;noisemaker=false;medical=false;ability=false;document.querySelector("#pause").textContent="Pause (P)";};
+document.querySelector("#deploy").onclick=()=>deploy=true;document.querySelector("#pause").onclick=toggle;document.querySelector("#reload").onclick=()=>reload=true;document.querySelector("#interact").onclick=()=>interact=true;document.querySelector("#restart").onclick=()=>{s=create(12345,loadoutSelect.value,missionSelect.value,crewSelect.disabled?"marine":crewSelect.value,{meta:runMeta(profile,missionSelect.value)});banishMode=false;runReport.textContent=META_MISSIONS.has(s.missionId)?"Réquisitions permanentes appliquées.":"";keys.clear();previous="";acc=0;reload=false;interact=false;deploy=false;door=false;noisemaker=false;medical=false;ability=false;document.querySelector("#pause").textContent="Pause (P)";};
 // Up/down selects a menu control. Left/right changes a select's value
 // without opening a browser-owned popup that would require a keyboard.
 function handlePadMenu(edges) {
@@ -335,7 +377,7 @@ function render(){
     displayedMission = s.missionId;
     lureButton.hidden=lureControls.hidden=!s.noisemaker;
     medicalButton.hidden=medicalControls.hidden=!s.fieldCase;
-    const inNest=s.missionId===QUEEN_MISSION;
+    const inNest=isQueenSite(s.missionId);
     document.body.classList.toggle("queen-contract",inNest);
     document.body.classList.toggle("seegson-contract",station);
     nestReadout.hidden=!(inNest || station);
@@ -357,7 +399,7 @@ function render(){
   const containment = s.missionId === "mission_containment";
   const warriorDrill = s.missionId === "mission_warrior_drill";
   const patrol = s.missionId === "mission_hangar_patrol";
-  const brood=s.missionId===QUEEN_MISSION;
+  const brood=isQueenSite(s.missionId);
   if (brood && !broodSprites) broodSprites=loadBroodSprites();
   if (station && !stationSprites) stationSprites=loadStationSprites();
   const drill = station || brood || sentryDrill || eggDrill || containment || warriorDrill || patrol;
@@ -546,20 +588,36 @@ function render(){
     document.querySelector("#deploy").disabled=false;
   }
   if(status.textContent!==instruction)status.textContent=instruction;
-  const sig=s.state+":"+s.offers.join(",")+":"+s.p.level;
+  const sig=s.state+":"+s.offers.join(",")+":"+s.p.level+":"+banishMode+":"+(s.levelTools?.banish??"")+":"+refreshesLeft(s);
+  if ((s.state==="won"||s.state==="dead") && settledRun!==s) settle();
   if(sig!==previous) {
     previous=sig;choices.replaceChildren();
     rankPanel.hidden=s.state!=="upgrade";
     if(s.state==="upgrade") {
       refreshButton.hidden=s.requisitionRefresh===undefined;
       refreshButton.disabled=!refreshedOffers(s).length;
-      refreshButton.textContent=s.requisitionRefresh ? "Renouveler les choix (R) · 1" : "Renouvellement utilisé";
+      refreshButton.textContent=refreshesLeft(s) ? "Renouveler les choix (R) · "+refreshesLeft(s) : "Renouvellement utilisé";
+      const tools=s.levelTools;
+      skipButton.hidden=banishButton.hidden=!tools;
+      if (tools) {
+        skipButton.disabled=!canSkip(s);
+        skipButton.textContent="Passer (X) · +"+Math.max(1,Math.ceil(xpNeeded(s)*SKIP_XP_RATIO))+" XP";
+        if (!tools.banish || !s.offers.some(banishable)) banishMode=false;
+        banishButton.disabled=!tools.banish || !s.offers.some(id=>canBanish(s,id));
+        banishButton.textContent=banishMode ? "Choisir la carte à écarter (B pour annuler)" : "Écarter (B) · "+tools.banish;
+        banishButton.setAttribute("aria-pressed",String(banishMode));
+      }
       rankTitle.textContent=(station ? "Spécialisation" : "Réquisition")+" · Niveau "+s.p.level;
       s.offers.forEach((id,index)=>{
         const button=document.createElement("button");
         if (station) stationChoice(button,id,index);
         else drawRequisitionButton(button,s,id,index);
-        button.onclick=()=>choose(s,id);
+        if (banishMode) {
+          button.disabled=!canBanish(s,id);
+          button.setAttribute("aria-label",(button.getAttribute("aria-label")||button.textContent)+" — écarter");
+          button.classList.add("banish-target");
+        }
+        button.onclick=()=>pickOffer(id);
         choices.append(button);
       });
       choices.firstElementChild?.focus({preventScroll:true});

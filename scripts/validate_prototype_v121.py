@@ -108,8 +108,44 @@ for needle, name in checks:
 if d.get("balance_status") != "not_measured_with_players":
     errors.append("UNVERIFIED BALANCE CLAIM v1.22")
 
+# v1.23 registry: meta-progression, level tools, Queen Operation, quiet sector, campaign map.
+v123 = json.loads((ROOT / "data/prototype-v123.json").read_text(encoding="utf8"))
+walk(v123, "$v123")
+meta_src = (ROOT / "prototype/meta.mjs").read_text(encoding="utf8")
+queen_src = (ROOT / "prototype/queen-site.mjs").read_text(encoding="utf8")
+code_reqs = re.findall(r'\{id: "(\w+)", key: "\w+", label: "[^"]+", ranks: (\d+), base: (\d+)', meta_src)
+if [(r["id"], str(r["ranks"]), str(r["base"])) for r in v123["meta"]["requisitions"]] != code_reqs:
+    errors.append("META REQUISITIONS MISMATCH")
+code_unlocks = re.findall(r'\{id: "((?:crew|weapon):\w+)"', meta_src)
+if v123["meta"]["unlocks"] != code_unlocks:
+    errors.append("META UNLOCKS MISMATCH")
+for needle, name in [(f"POWER_CAP = {v123['meta']['powerCap']}", "POWER CAP"), (f"REVIVE_RATIO = {v123['meta']['reviveRatio']:g}".replace("0.", "."), "REVIVE"),
+                     ('META_MISSIONS = new Set(["mission_survival", "mission_extract"])', "META MISSIONS")]:
+    if needle not in meta_src:
+        errors.append(f"META MISMATCH: {name}")
+if v123["meta"].get("balance_status") != "not_measured_with_players":
+    errors.append("UNVERIFIED BALANCE CLAIM v1.23 meta")
+if f"SKIP_XP_RATIO={v123['levelTools']['skipXpRatio']:g}".replace("0.", ".") not in core:
+    errors.append("SKIP RATIO MISMATCH")
+op = v123["queenOperation"]
+for needle, name in [(f"descentTicks:60*{op['descentSeconds']}", "DESCENT"), (f"enemyCap:{op['enemyCap']}", "OP CAP"),
+                     (f"eliteTimes:{json.dumps(op['eliteTimes']).replace(' ', '')}", "OP ELITES"), (f'QUEEN_OPERATION = "{op["id"]}"', "OP ID")]:
+    if needle not in queen_src.replace(" ", "").replace("QUEEN_OPERATION=", "QUEEN_OPERATION = ") and needle not in queen_src:
+        errors.append(f"OPERATION MISMATCH: {name}")
+if f'value="{op["id"]}"' not in index or f'data-briefing="{op["id"]}"' not in index:
+    errors.append("OPERATION MENU OR BRIEFING MISSING")
+accueil = (ROOT / "prototype/accueil.html").read_text(encoding="utf8")
+campaign = accueil[accueil.index('id="campaign"'):accueil.index("</ul>", accueil.index('id="campaign"'))]
+if re.findall(r"contrat=(\w+)", campaign) != v123["campaignMap"]:
+    errors.append("CAMPAIGN MAP MISMATCH")
+for f in ["data/queen-operation.v123.json", "data/survival-heroes.v123.json"]:
+    report = json.loads((ROOT / f).read_text(encoding="utf8"))
+    if not all(a["passed"] for a in report["acceptance"].values()):
+        errors.append(f"MEASUREMENT NOT PASSING: {f}")
+
 if errors:
     print("\n".join(errors), file=sys.stderr); sys.exit(1)
 print(f"PASS prototype v1.21: {len(seen)} capacités, Survie {sv['durationSeconds']} s, {len(times)} élites, menus {list(data['menus'])}.")
 print(f"PASS prototype v1.22: {len(code_modules)} modules de secteur, plafond Survie {d['survivalEnemyCap']}.")
+print(f"PASS prototype v1.23: {len(code_reqs)} réquisitions, {len(code_unlocks)} déblocages, Opération {op['descentSeconds']} s, carte de campagne {len(v123['campaignMap'])} contrats.")
 print("Statuts = tests Node du prototype. Équilibrage, ressenti et fidélité visuelle : NON MESURÉS.")

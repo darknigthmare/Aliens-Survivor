@@ -1,0 +1,243 @@
+{
+  "version": "v1.23",
+  "node": "v22.23.5",
+  "seedsPerHero": 3,
+  "method": "Même bot que BL-COH-01 (invulnérable, dégâts subis comptés puis soignés), capacité active déclenchée toutes les 50 s, kit de départ du personnage.",
+  "limits": "Mesure la tenue structurelle et les écarts entre héros ; ne prouve ni l'équilibrage ni le ressenti.",
+  "acceptance": {
+    "BL-COH-10": {
+      "criterion": "chaque héros jouable en Survie atteint 25:00 et l'extraction sur chaque seed, capacité utilisée",
+      "passed": true
+    }
+  },
+  "heroes": [
+    {
+      "crewId": "marine",
+      "weaponId": "weapon_m41a",
+      "seeds": 3,
+      "reached25": 3,
+      "finalLevel": [
+        43,
+        45
+      ],
+      "kills": [
+        7132,
+        7520
+      ],
+      "firstEvolutionAt": [
+        426,
+        440
+      ],
+      "evolutions": [
+        3,
+        4
+      ],
+      "abilityUses": [
+        31,
+        31
+      ],
+      "damageTaken": [
+        999,
+        1259
+      ],
+      "peak20to25": [
+        259,
+        259
+      ],
+      "levelAt15": [
+        24,
+        25
+      ]
+    },
+    {
+      "crewId": "dwayne_hicks",
+      "weaponId": "weapon_m41a",
+      "seeds": 3,
+      "reached25": 3,
+      "finalLevel": [
+        42,
+        45
+      ],
+      "kills": [
+        7095,
+        7437
+      ],
+      "firstEvolutionAt": [
+        424,
+        453
+      ],
+      "evolutions": [
+        2,
+        4
+      ],
+      "abilityUses": [
+        31,
+        31
+      ],
+      "damageTaken": [
+        588,
+        899
+      ],
+      "peak20to25": [
+        259,
+        259
+      ],
+      "levelAt15": [
+        21,
+        25
+      ]
+    },
+    {
+      "crewId": "jenette_vasquez",
+      "weaponId": "weapon_m56",
+      "seeds": 3,
+      "reached25": 3,
+      "finalLevel": [
+        44,
+        45
+      ],
+      "kills": [
+        7061,
+        7329
+      ],
+      "firstEvolutionAt": [
+        358,
+        451
+      ],
+      "evolutions": [
+        3,
+        4
+      ],
+      "abilityUses": [
+        31,
+        31
+      ],
+      "damageTaken": [
+        880,
+        1155
+      ],
+      "peak20to25": [
+        259,
+        259
+      ],
+      "levelAt15": [
+        21,
+        25
+      ]
+    },
+    {
+      "crewId": "mark_drake",
+      "weaponId": "weapon_m56",
+      "seeds": 3,
+      "reached25": 3,
+      "finalLevel": [
+        36,
+        44
+      ],
+      "kills": [
+        6948,
+        7117
+      ],
+      "firstEvolutionAt": [
+        430,
+        443
+      ],
+      "evolutions": [
+        3,
+        4
+      ],
+      "abilityUses": [
+        31,
+        31
+      ],
+      "damageTaken": [
+        1008,
+        1367
+      ],
+      "peak20to25": [
+        259,
+        260
+      ],
+      "levelAt15": [
+        23,
+        26
+      ]
+    },
+    {
+      "crewId": "william_hudson",
+      "weaponId": "weapon_motion_tracker",
+      "seeds": 3,
+      "reached25": 3,
+      "finalLevel": [
+        34,
+        42
+      ],
+      "kills": [
+        4437,
+        6848
+      ],
+      "firstEvolutionAt": [
+        487,
+        549
+      ],
+      "evolutions": [
+        3,
+        5
+      ],
+      "abilityUses": [
+        31,
+        31
+      ],
+      "damageTaken": [
+        5756,
+        9590
+      ],
+      "peak20to25": [
+        259,
+        260
+      ],
+      "levelAt15": [
+        17,
+        20
+      ]
+    },
+    {
+      "crewId": "ellen_ripley",
+      "weaponId": "weapon_m240",
+      "seeds": 3,
+      "reached25": 3,
+      "finalLevel": [
+        41,
+        45
+      ],
+      "kills": [
+        7156,
+        7437
+      ],
+      "firstEvolutionAt": [
+        307,
+        574
+      ],
+      "evolutions": [
+        3,
+        4
+      ],
+      "abilityUses": [
+        16,
+        16
+      ],
+      "damageTaken": [
+        493,
+        714
+      ],
+      "peak20to25": [
+        259,
+        259
+      ],
+      "levelAt15": [
+        22,
+        25
+      ]
+    }
+  ]
+}

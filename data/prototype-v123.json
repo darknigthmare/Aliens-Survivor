@@ -1,0 +1,47 @@
+{
+  "version": "v1.23",
+  "date": "2026-12-05",
+  "source": "docs/bible/156_META_OPERATION_V123.md",
+  "scope": "Prototype navigateur et tests Node. Aucun playtest humain ; aucun équilibrage validé.",
+  "levelTools": {
+    "prototype_status": "prototype_tested",
+    "skipXpRatio": 0.1,
+    "baseBanish": 1,
+    "missions": ["mission_extract", "mission_salvage", "mission_survival"],
+    "keys": {"banish": "B", "skip": "X", "refresh": "R"}
+  },
+  "meta": {
+    "prototype_status": "prototype_tested",
+    "profileKey": "aliens-survivor-profile-v1",
+    "metaMissions": ["mission_survival", "mission_extract"],
+    "powerCap": 1.35,
+    "reviveRatio": 0.15,
+    "requisitions": [
+      {"id": "physique", "ranks": 5, "base": 200},
+      {"id": "blindage", "ranks": 1, "base": 400},
+      {"id": "perforantes", "ranks": 5, "base": 300},
+      {"id": "maintenance", "ranks": 5, "base": 300},
+      {"id": "logistique", "ranks": 3, "base": 600},
+      {"id": "aimant", "ranks": 3, "base": 250},
+      {"id": "briefing", "ranks": 5, "base": 350},
+      {"id": "ecart", "ranks": 3, "base": 500},
+      {"id": "souffle", "ranks": 1, "base": 2000}
+    ],
+    "unlocks": ["crew:marine", "crew:rain_carradine", "crew:dwayne_hicks", "crew:jenette_vasquez", "crew:mark_drake", "crew:william_hudson", "crew:ellen_ripley", "weapon:weapon_m56", "weapon:weapon_m240"],
+    "notImplemented": ["dossiers", "directives", "niveau d'alerte", "défi quotidien", "Cauchemar"],
+    "balance_status": "not_measured_with_players"
+  },
+  "queenOperation": {
+    "prototype_status": "prototype_tested",
+    "id": "mission_queen_operation",
+    "descentSeconds": 720,
+    "enemyCap": 140,
+    "eliteTimes": [240, 480, 660],
+    "canon": "gameplay_adaptation",
+    "measured": "data/queen-operation.v123.json",
+    "balance_status": "not_measured_with_players"
+  },
+  "quietSectors": ["renaissance-passage"],
+  "campaignMap": ["mission_survival", "mission_extract", "mission_queen_operation", "mission_seegson_lockdown"],
+  "heroRuns": {"measured": "data/survival-heroes.v123.json", "seedsPerHero": 3, "finding": "Hudson subit 5 à 10 fois plus de dégâts (BL-COH-29)"}
+}
