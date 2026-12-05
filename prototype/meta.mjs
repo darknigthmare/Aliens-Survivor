@@ -4,7 +4,8 @@
 
 export const PROFILE_KEY = "aliens-survivor-profile-v1";
 export const PROFILE_BACKUP_KEY = PROFILE_KEY + ".backup";
-export const PROFILE_VERSION = 1;
+export const PROFILE_VERSION = 2;
+import {DIRECTIVES, DIRECTIVE_IDS, MAX_DIRECTIVES, MAX_ALERT, ALERT} from "./rules.mjs";
 
 // Missions qui rapportent des crédits et reçoivent les réquisitions permanentes (22 §1–2).
 // Archives reste une simulation sans récompense ; Opérations et Entraînement n'en reçoivent pas.
@@ -42,7 +43,9 @@ export const UNLOCKS = Object.freeze([
   {id: "crew:william_hudson", label: "William Hudson", condition: "Survivre 10 min avec le détecteur équipé"},
   {id: "crew:ellen_ripley", label: "Ellen Ripley", condition: "Vaincre la Reine (Chambre de la Reine)"},
   {id: "weapon:weapon_m56", label: "M56 (arme de départ)", condition: "Atteindre le niveau 20"},
-  {id: "weapon:weapon_m240", label: "M240 (arme de départ)", condition: "Détruire 30 œufs en une partie"}
+  {id: "weapon:weapon_m240", label: "M240 (arme de départ)", condition: "Détruire 30 œufs en une partie"},
+  // v1.24 : directives (22 §5), débloquées par succès.
+  ...DIRECTIVES.map(d => ({id: "directive:" + d.id, label: "Directive · " + d.label, condition: d.unlock}))
 ]);
 const UNLOCK_IDS = new Set(UNLOCKS.map(u => u.id));
 const START_UNLOCKS = UNLOCKS.filter(u => u.start).map(u => u.id);
@@ -51,13 +54,28 @@ export const LOCKED_MISSIONS = new Set(["mission_survival"]);
 
 export function newProfile() {
   return {version: PROFILE_VERSION, credits: 0, earned: 0, ranks: Object.fromEntries(REQUISITIONS.map(r => [r.id, 0])),
-    unlocks: [...START_UNLOCKS], runs: 0, bestScore: 0, lastRun: null};
+    unlocks: [...START_UNLOCKS], runs: 0, bestScore: 0, lastRun: null,
+    dossiers: [], daily: {date: "", best: 0}, choices: {directives: [], alert: 0}};
 }
+// v1 → v2 (v1.24) : dossiers, défi quotidien, choix de directives et d'alerte. Migration non destructive (22 §9).
+export function migrateProfile(p) {
+  if (p && typeof p === "object" && p.version === 1) {
+    return {...p, version: 2, dossiers: [], daily: {date: "", best: 0}, choices: {directives: [], alert: 0}};
+  }
+  return p;
+}
+export const DOSSIER_CAP = 300;
+const DOSSIER_RE = /^(enemy|weapon|evolution|place):[a-z0-9_:]{1,60}$/;
 
 const integer = v => Number.isSafeInteger(v) && v >= 0;
 export function validProfile(p) {
   if (!p || typeof p !== "object" || Array.isArray(p)) return false;
-  if (Object.keys(p).sort().join() !== "bestScore,credits,earned,lastRun,ranks,runs,unlocks,version") return false;
+  if (Object.keys(p).sort().join() !== "bestScore,choices,credits,daily,dossiers,earned,lastRun,ranks,runs,unlocks,version") return false;
+  if (!Array.isArray(p.dossiers) || p.dossiers.length > DOSSIER_CAP || new Set(p.dossiers).size !== p.dossiers.length || !p.dossiers.every(id => typeof id === "string" && DOSSIER_RE.test(id))) return false;
+  const d = p.daily, c = p.choices;
+  if (!d || typeof d !== "object" || Object.keys(d).sort().join() !== "best,date" || typeof d.date !== "string" || (d.date && !/^\d{4}-\d{2}-\d{2}$/.test(d.date)) || !integer(d.best)) return false;
+  if (!c || typeof c !== "object" || Object.keys(c).sort().join() !== "alert,directives" || !Number.isSafeInteger(c.alert) || c.alert < 0 || c.alert > MAX_ALERT) return false;
+  if (!Array.isArray(c.directives) || c.directives.length > MAX_DIRECTIVES || new Set(c.directives).size !== c.directives.length || !c.directives.every(id => DIRECTIVE_IDS.includes(id) && p.unlocks?.includes?.("directive:" + id))) return false;
   if (p.version !== PROFILE_VERSION || ![p.credits, p.earned, p.runs, p.bestScore].every(integer)) return false;
   if (!p.ranks || typeof p.ranks !== "object" || Object.keys(p.ranks).sort().join() !== REQUISITIONS.map(r => r.id).sort().join()) return false;
   if (!REQUISITIONS.every(r => integer(p.ranks[r.id]) && p.ranks[r.id] <= r.ranks)) return false;
@@ -117,16 +135,18 @@ export function metaPower(meta) {
 export const maxMeta = () => Object.fromEntries(REQUISITIONS.map(r => [r.key, r.ranks * r.per]));
 
 // Fin de partie : crédits, score, déblocages. Ne compte qu'une fois par partie (signature).
-export const runSignature = s => [s.missionId, s.seed, s.crewId, s.weaponId, s.tick, s.kills, s.state].join(":");
+export const runSignature = s => [s.missionId, s.seed, s.crewId, s.weaponId, s.tick, s.kills, s.state, s.rules?.daily ?? ""].join(":");
+const alertOf = s => s.rules?.alert ?? 0;
 const objectives = s => Number(!!s.terminal?.activated) + Number(!!s.bossDefeated);
 const seconds = s => Math.floor(s.tick / 60);
 export function runScore(s) {
-  return (s.stats?.tier ?? s.kills) + objectives(s) * 500 + (s.state === "won" ? 2000 : 0) + seconds(s) * 10;
+  return (s.stats?.tier ?? s.kills) + objectives(s) * 500 + (s.state === "won" ? 2000 : 0) + Math.round(seconds(s) * 10 * (1 + ALERT.score * alertOf(s)));
 }
 export function runCredits(s) {
-  if (!META_MISSIONS.has(s.missionId)) return 0;
+  // Le défi quotidien ne rapporte qu'un score (22 §1 : seed partagée, classement local).
+  if (!META_MISSIONS.has(s.missionId) || s.rules?.daily) return 0;
   const base = Math.floor((s.stats?.tier ?? s.kills) / 5) + objectives(s) * 50 + Math.floor(seconds(s) / 60) * 10;
-  return s.state === "won" ? base * 2 : base;
+  return Math.floor((s.state === "won" ? base * 2 : base) * (1 + ALERT.credits * alertOf(s)));
 }
 const hasWeapon = (s, id) => s.weaponId === id || s.supportWeapons?.some(w => w.weaponId === id);
 const weaponRank = (s, id) => s.weaponId === id ? s.p.rank : s.supportWeapons?.find(w => w.weaponId === id)?.rank ?? 0;
@@ -140,7 +160,25 @@ export function earnedUnlocks(s) {
   if ((s.missionId === "mission_queen_lv426" || s.missionId === "mission_queen_operation") && s.bossDefeated) got.push("crew:ellen_ripley");
   if (s.p.level >= 20) got.push("weapon:weapon_m56");
   if ((s.stats?.eggs ?? 0) >= 30) got.push("weapon:weapon_m240");
+  if (s.tick >= 600 * 60) got.push("directive:silence");
+  if (s.kills >= 1000) got.push("directive:munitions");
+  if (got.includes("weapon:weapon_m240")) got.push("directive:flamme");
+  if (got.includes("crew:dwayne_hicks")) got.push("directive:escouade");
+  if ((s.stats?.eggs ?? 0) >= 50) got.push("directive:infestation");
+  if (s.missionId === "mission_survival" && s.state === "won") got.push("directive:panne");
   return [...new Set(got)];
+}
+// Dossiers (22 §2) : premières découvertes d'ennemi, d'arme, d'évolution et de lieu.
+export function runDossiers(s) {
+  const ids = [];
+  for (const type of s.stats?.kinds ?? []) ids.push("enemy:" + type);
+  for (const id of [s.weaponId, ...(s.supportWeapons ?? []).map(w => w.weaponId)]) ids.push("weapon:" + id);
+  if (s.evolved) ids.push("evolution:" + s.weaponId);
+  for (const w of s.supportWeapons ?? []) if (w.evolved) ids.push("evolution:" + w.weaponId);
+  ids.push("place:" + s.missionId);
+  for (const m of s.sector?.modules ?? []) ids.push("place:module:" + m);
+  for (const m of s.chamber?.modules ?? []) ids.push("place:chamber:" + m);
+  return [...new Set(ids)].filter(id => DOSSIER_RE.test(id));
 }
 // Applique la fin de partie au profil. La mort conserve crédits et déblocages (22 §8).
 export function settleRun(profile, s) {
@@ -148,14 +186,21 @@ export function settleRun(profile, s) {
   const sig = runSignature(s);
   if (profile.lastRun === sig) return null;
   const credits = runCredits(s), score = runScore(s);
-  const unlocked = earnedUnlocks(s).filter(id => !profile.unlocks.includes(id));
+  const earned = earnedUnlocks(s);
+  // Déblocages chaînés : M240 ou Hicks obtenus plus tôt ouvrent aussi leur directive.
+  if (profile.unlocks.includes("weapon:weapon_m240")) earned.push("directive:flamme");
+  if (profile.unlocks.includes("crew:dwayne_hicks")) earned.push("directive:escouade");
+  const unlocked = [...new Set(earned)].filter(id => !profile.unlocks.includes(id));
+  const found = runDossiers(s).filter(id => !profile.dossiers.includes(id)).slice(0, DOSSIER_CAP - profile.dossiers.length);
   profile.credits += credits;
   profile.earned += credits;
   profile.unlocks.push(...unlocked);
   profile.runs++;
   profile.bestScore = Math.max(profile.bestScore, score);
   profile.lastRun = sig;
-  return {credits, score, unlocked};
+  profile.dossiers.push(...found);
+  if (s.rules?.daily) profile.daily = {date: s.rules.daily, best: profile.daily.date === s.rules.daily ? Math.max(profile.daily.best, score) : score};
+  return {credits, score, unlocked, dossiers: found, daily: s.rules?.daily ? profile.daily : null};
 }
 export function isUnlocked(profile, id) { return profile.unlocks.includes(id); }
 export function crewLocked(profile, missionId, crewId) {
@@ -173,7 +218,7 @@ export function loadProfile(storage) {
     try { raw = storage?.getItem(key); } catch { return {profile: newProfile(), source: "indisponible"}; }
     if (raw === null || raw === undefined) continue;
     try {
-      const p = JSON.parse(raw);
+      const p = migrateProfile(JSON.parse(raw));
       if (validProfile(p)) return {profile: p, source: key === PROFILE_KEY ? "profil" : "secours"};
     } catch { /* essai suivant */ }
   }

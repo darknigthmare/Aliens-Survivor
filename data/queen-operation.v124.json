@@ -1,0 +1,356 @@
+{
+  "version": "v1.24",
+  "node": "v22.23.5",
+  "seeds": 10,
+  "enemyCap": 140,
+  "method": "Bot invulnérable placé au pupitre, tourne dans la moitié est de la chambre, ramasse les coffres, prend la première offre ; mesure jusqu'à la rupture de la grille.",
+  "limits": "Ne mesure ni l'évasion (le bot ne navigue pas vers le disjoncteur), ni la difficulté, ni la lisibilité.",
+  "acceptance": {
+    "BL-COH-02": {
+      "criterion": "au moins 10 montées de niveau avant la fin de la descente (≈ 12:30), sur chaque seed",
+      "passed": true
+    },
+    "BL-COH-28": {
+      "criterion": "chaque seed tire une chambre valide (2 à 4 galeries, 1 à 3 colonnes) et atteint la rupture",
+      "passed": true
+    }
+  },
+  "rows": [
+    {
+      "seed": 2000,
+      "upgrades": 11,
+      "finalLevel": 12,
+      "levelAt": {
+        "180": 4,
+        "360": 7,
+        "540": 9,
+        "720": 12
+      },
+      "kills": 1352,
+      "peakEnemies": 34,
+      "elitesSpawned": 3,
+      "escapeAt": 721,
+      "durationToEscape": 721,
+      "damageTaken": 168,
+      "state": "run",
+      "chamber": {
+        "modules": [
+          "galerie_nord",
+          "fosse_sud",
+          "niche_ouest",
+          "boyau_est"
+        ],
+        "columns": [
+          [
+            33,
+            22
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 9919,
+      "upgrades": 18,
+      "finalLevel": 19,
+      "levelAt": {
+        "180": 5,
+        "360": 9,
+        "540": 12,
+        "720": 19
+      },
+      "kills": 1338,
+      "peakEnemies": 45,
+      "elitesSpawned": 3,
+      "escapeAt": 721,
+      "durationToEscape": 721,
+      "damageTaken": 1011,
+      "state": "run",
+      "chamber": {
+        "modules": [
+          "galerie_est",
+          "boyau_est"
+        ],
+        "columns": [
+          [
+            37,
+            12
+          ],
+          [
+            40,
+            15
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 17838,
+      "upgrades": 14,
+      "finalLevel": 15,
+      "levelAt": {
+        "180": 3,
+        "360": 7,
+        "540": 10,
+        "720": 15
+      },
+      "kills": 1371,
+      "peakEnemies": 33,
+      "elitesSpawned": 3,
+      "escapeAt": 721,
+      "durationToEscape": 721,
+      "damageTaken": 414,
+      "state": "run",
+      "chamber": {
+        "modules": [
+          "galerie_nord",
+          "niche_ouest",
+          "boyau_est"
+        ],
+        "columns": [
+          [
+            32,
+            11
+          ],
+          [
+            33,
+            22
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 25757,
+      "upgrades": 16,
+      "finalLevel": 17,
+      "levelAt": {
+        "180": 5,
+        "360": 9,
+        "540": 12,
+        "720": 17
+      },
+      "kills": 1352,
+      "peakEnemies": 43,
+      "elitesSpawned": 3,
+      "escapeAt": 721,
+      "durationToEscape": 721,
+      "damageTaken": 667,
+      "state": "run",
+      "chamber": {
+        "modules": [
+          "fosse_sud",
+          "boyau_est"
+        ],
+        "columns": [
+          [
+            40,
+            15
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 33676,
+      "upgrades": 16,
+      "finalLevel": 17,
+      "levelAt": {
+        "180": 5,
+        "360": 8,
+        "540": 12,
+        "720": 17
+      },
+      "kills": 1326,
+      "peakEnemies": 35,
+      "elitesSpawned": 3,
+      "escapeAt": 721,
+      "durationToEscape": 721,
+      "damageTaken": 679,
+      "state": "run",
+      "chamber": {
+        "modules": [
+          "galerie_nord",
+          "galerie_est",
+          "boyau_est"
+        ],
+        "columns": [
+          [
+            32,
+            11
+          ],
+          [
+            40,
+            15
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 41595,
+      "upgrades": 17,
+      "finalLevel": 18,
+      "levelAt": {
+        "180": 5,
+        "360": 9,
+        "540": 12,
+        "720": 18
+      },
+      "kills": 1359,
+      "peakEnemies": 41,
+      "elitesSpawned": 3,
+      "escapeAt": 721,
+      "durationToEscape": 721,
+      "damageTaken": 808,
+      "state": "run",
+      "chamber": {
+        "modules": [
+          "fosse_sud",
+          "boyau_est"
+        ],
+        "columns": [
+          [
+            40,
+            15
+          ],
+          [
+            26,
+            17
+          ],
+          [
+            31,
+            27
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 49514,
+      "upgrades": 13,
+      "finalLevel": 14,
+      "levelAt": {
+        "180": 4,
+        "360": 7,
+        "540": 10,
+        "720": 14
+      },
+      "kills": 1370,
+      "peakEnemies": 36,
+      "elitesSpawned": 3,
+      "escapeAt": 721,
+      "durationToEscape": 721,
+      "damageTaken": 366,
+      "state": "run",
+      "chamber": {
+        "modules": [
+          "galerie_nord",
+          "galerie_est",
+          "fosse_sud",
+          "boyau_est"
+        ],
+        "columns": [
+          [
+            33,
+            22
+          ],
+          [
+            31,
+            27
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 57433,
+      "upgrades": 12,
+      "finalLevel": 13,
+      "levelAt": {
+        "180": 4,
+        "360": 6,
+        "540": 10,
+        "720": 13
+      },
+      "kills": 1346,
+      "peakEnemies": 33,
+      "elitesSpawned": 3,
+      "escapeAt": 721,
+      "durationToEscape": 721,
+      "damageTaken": 187,
+      "state": "run",
+      "chamber": {
+        "modules": [
+          "niche_ouest",
+          "boyau_est"
+        ],
+        "columns": [
+          [
+            31,
+            27
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 65352,
+      "upgrades": 12,
+      "finalLevel": 13,
+      "levelAt": {
+        "180": 4,
+        "360": 6,
+        "540": 8,
+        "720": 13
+      },
+      "kills": 1351,
+      "peakEnemies": 37,
+      "elitesSpawned": 3,
+      "escapeAt": 721,
+      "durationToEscape": 721,
+      "damageTaken": 199,
+      "state": "run",
+      "chamber": {
+        "modules": [
+          "galerie_est",
+          "fosse_sud"
+        ],
+        "columns": [
+          [
+            37,
+            12
+          ],
+          [
+            26,
+            17
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 73271,
+      "upgrades": 12,
+      "finalLevel": 13,
+      "levelAt": {
+        "180": 4,
+        "360": 7,
+        "540": 9,
+        "720": 13
+      },
+      "kills": 1373,
+      "peakEnemies": 32,
+      "elitesSpawned": 3,
+      "escapeAt": 721,
+      "durationToEscape": 721,
+      "damageTaken": 317,
+      "state": "run",
+      "chamber": {
+        "modules": [
+          "galerie_nord",
+          "fosse_sud",
+          "niche_ouest",
+          "boyau_est"
+        ],
+        "columns": [
+          [
+            33,
+            22
+          ]
+        ]
+      }
+    }
+  ]
+}

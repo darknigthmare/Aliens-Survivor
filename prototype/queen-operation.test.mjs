@@ -42,7 +42,7 @@ test("a continuous Aliens (1986) horde arrives from the chamber mouths, never ne
   for (let i = 0; i < 90 * TICK; i++) step(short, {});
   assert.equal(short.enemies.filter(e => e.type !== "egg").length, 0, "the short scenario has no horde");
   assert.equal(operationPack(0), 1);
-  assert.equal(operationPack(720), 4);
+  assert.equal(operationPack(720), 3);
   assert.ok(operationInterval(0) > operationInterval(720));
 });
 

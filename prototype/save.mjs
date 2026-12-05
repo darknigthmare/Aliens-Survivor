@@ -8,8 +8,10 @@ import {crewAllowed} from "./smartgun-crew.mjs";
 import {heroState,validHeroState} from "./heroes.mjs";
 import {SURVIVAL_MISSION,SURVIVAL_ELITE_TIMES,AMBUSH,CRATE} from "./survival.mjs";
 import {validSector} from "./survival-sector.mjs";
+import {validChamber} from "./queen-chamber.mjs";
 import {layout,eligibleEvolutions,enemyCap,levelTools,banishable} from "./core.mjs";
 import {META_MISSIONS,META_CAPS,emptyMeta,validRunMeta} from "./meta.mjs";
+import {emptyRules,validRules,rulesAllowKit} from "./rules.mjs";
 export const SAVE_KEY="aliens-survivor-prototype-v1";
 const VERSION=5,LAYOUT_REVISION=2,MAX_CHARS=2000000;
 const omitted=new Set(["grid","nav","navLarge","navOrigin"]);
@@ -77,8 +79,13 @@ export function restoreRun(raw){
     if (!Object.hasOwn(d,"meta")) d.meta=emptyMeta();
     require(validRunMeta(d.meta) && (META_MISSIONS.has(d.missionId) || Object.values(d.meta).every(v=>v===0)),"réquisitions permanentes");
     if (!Object.hasOwn(d,"stats")) d.stats={tier:0,elites:0,eggs:0};
-    require(record(d.stats)&&Object.keys(d.stats).sort().join()==="eggs,elites,tier"&&integer(d.stats.tier)&&integer(d.stats.elites)&&integer(d.stats.eggs)
-      &&d.stats.elites+d.stats.eggs<=d.kills,"statistiques de partie");
+    if (record(d.stats) && !Object.hasOwn(d.stats,"kinds")) d.stats.kinds=[];
+    require(record(d.stats)&&Object.keys(d.stats).sort().join()==="eggs,elites,kinds,tier"&&integer(d.stats.tier)&&integer(d.stats.elites)&&integer(d.stats.eggs)
+      &&d.stats.elites+d.stats.eggs<=d.kills&&Array.isArray(d.stats.kinds)&&d.stats.kinds.length<=40&&new Set(d.stats.kinds).size===d.stats.kinds.length
+      &&d.stats.kinds.every(k=>typeof k==="string"&&k.length<=40),"statistiques de partie");
+    // v1.24: directives, alert level, daily challenge. Older saves play without them.
+    if (!Object.hasOwn(d,"rules")) d.rules=emptyRules();
+    require(validRules(d.rules,d.missionId)&&rulesAllowKit(d.rules,d.weaponId,d.crewId)&&(!d.rules.daily||Object.values(d.meta).every(v=>v===0)),"règles de partie");
     if (!Object.hasOwn(d,"levelTools")) d.levelTools=levelTools(d.meta);
     const tools=d.levelTools;
     require(record(tools) && Object.keys(tools).sort().join()==="banish,banished,refresh"
@@ -92,10 +99,12 @@ export function restoreRun(raw){
   if (!Object.hasOwn(d,"hero")) d.hero=heroState();
   // v1.22: Survie sector, conduit ambushes, common crates. A v1.21 Survie keeps the authored map.
   if (!Object.hasOwn(d,"sector")) d.sector=d.missionId===SURVIVAL_MISSION ? {modules:[],barricades:[]} : null;
+  // v1.24: seeded Queen chamber (Operation). An older Operation keeps the fixed chamber.
+  if (!Object.hasOwn(d,"chamber")) d.chamber=d.missionId==="mission_queen_operation" ? {modules:[],columns:[]} : null;
   if (!Object.hasOwn(d,"ventAlerts")) d.ventAlerts=[];
   if (!Object.hasOwn(d,"crates")) d.crates=[];
   if (!Object.hasOwn(d,"magnetUntil")) d.magnetUntil=0;
-  const base=create(1,d.weaponId,d.missionId,d.crewId,{meta:d.meta}),expected=Object.keys(plain(base));
+  const base=create(1,d.weaponId,d.missionId,d.crewId,{meta:d.meta,rules:d.rules}),expected=Object.keys(plain(base));
   require(expected.every(k=>Object.hasOwn(d,k))&&Object.keys(d).length===expected.length,"champs");
   require(validHeroState(d.hero,d.tick),"capacité du héros");
   if (d.missionId===SURVIVAL_MISSION) {
@@ -104,6 +113,12 @@ export function restoreRun(raw){
       sc.barricades.every(b=>Array.isArray(b)&&b.length===2&&b.every(integer))&&
       ((sc.modules.length===0&&sc.barricades.length===0)||validSector(layout(),sc.modules,sc.barricades)),"secteur de Survie");
   } else require(d.sector===null,"secteur");
+  if (d.missionId==="mission_queen_operation") {
+    const ch=d.chamber;
+    require(record(ch)&&Object.keys(ch).length===2&&Array.isArray(ch.modules)&&Array.isArray(ch.columns)&&
+      ch.columns.every(c=>Array.isArray(c)&&c.length===2&&c.every(integer))&&
+      ((ch.modules.length===0&&ch.columns.length===0)||validChamber(ch.modules,ch.columns)),"chambre de l'Opération");
+  } else require(d.chamber===null,"chambre");
   require(Array.isArray(d.ventAlerts)&&d.ventAlerts.length<=AMBUSH.pending&&d.ventAlerts.every(a=>record(a)&&Object.keys(a).length===4&&point(a)&&
     integer(a.at)&&a.at>=d.tick-1&&a.at<=d.tick+AMBUSH.warning&&integer(a.count)&&a.count>=1&&a.count<=8),"embuscades");
   require(Array.isArray(d.crates)&&d.crates.length<=CRATE.cap&&d.crates.every(c=>record(c)&&Object.keys(c).length===3&&point(c)&&["heal","magnet"].includes(c.kind)),"caisses");

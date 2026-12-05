@@ -1,5 +1,7 @@
 // Panneau « Dossier du Marine » : crédits, réquisitions permanentes, déblocages (bible 22, prototype v1.23).
 import {REQUISITIONS,UNLOCKS,rankCost,canBuy,buyRequisition,refundRequisition,refundAll,metaPower,runMeta,isUnlocked,totalSpent} from "./meta.mjs";
+import {DIRECTIVES,MAX_DIRECTIVES,MAX_ALERT,ALERT,dailyDate} from "./rules.mjs";
+import {WEAPON_DEFS,PASSIVE_LABELS} from "./core.mjs";
 
 function el(tag, text, attrs = {}) {
   const node = document.createElement(tag);
@@ -8,7 +10,7 @@ function el(tag, text, attrs = {}) {
   return node;
 }
 
-export function renderMetaPanel(root, profile, onChange) {
+export function renderMetaPanel(root, profile, onChange, actions = {}) {
   if (!root) return;
   root.replaceChildren();
   const power = metaPower(runMeta(profile, "mission_survival"));
@@ -40,6 +42,55 @@ export function renderMetaPanel(root, profile, onChange) {
   all.disabled = totalSpent(profile) === 0;
   all.onclick = () => { refundAll(profile); onChange(); };
   root.append(all);
+
+  // v1.24 : directives, niveau d'alerte, défi quotidien (22 §1, §5, §6).
+  root.append(el("h3", "Avant la partie (Survie et Extraction)"));
+  const dirs = el("fieldset", undefined, {class: "meta-directives"});
+  dirs.append(el("legend", `Directives (${MAX_DIRECTIVES} au plus)`));
+  for (const d of DIRECTIVES) {
+    const unlocked = isUnlocked(profile, "directive:" + d.id);
+    const label = el("label");
+    const box = el("input", undefined, {type: "checkbox", value: d.id});
+    box.checked = profile.choices.directives.includes(d.id);
+    box.disabled = !unlocked || (!box.checked && profile.choices.directives.length >= MAX_DIRECTIVES);
+    box.onchange = () => {
+      const set = profile.choices.directives.filter(id => id !== d.id);
+      if (box.checked) set.push(d.id);
+      profile.choices.directives = set;
+      onChange();
+    };
+    label.append(box, ` ${d.label} — ${d.effect}` + (unlocked ? "" : ` · 🔒 ${d.unlock}`));
+    dirs.append(label);
+  }
+  root.append(dirs);
+  const alertLabel = el("label", `Niveau d'alerte : `);
+  const alert = el("select", undefined, {id: "meta-alert"});
+  for (let a = 0; a <= MAX_ALERT; a++) alert.add(new Option(a ? `${a} · +${Math.round(a * ALERT.spawn * 100)} % apparitions, +${Math.round(a * ALERT.enemyHp * 100)} % PV ennemis, +${Math.round(a * ALERT.credits * 100)} % crédits, +${Math.round(a * ALERT.xp * 100)} % XP` : "0 · normal", String(a)));
+  alert.value = String(profile.choices.alert);
+  alert.onchange = () => { profile.choices.alert = Number(alert.value); onChange(); };
+  alertLabel.append(alert);
+  root.append(alertLabel);
+  const today = dailyDate();
+  const daily = el("p", undefined, {class: "meta-daily"});
+  const dailyButton = el("button", `Défi quotidien du ${today}`, {type: "button", id: "daily-start"});
+  dailyButton.onclick = () => actions.onDaily?.(today);
+  daily.append(dailyButton, ` Survie, Marine au M41A, seed du jour, sans réquisition ni directive. Meilleur score du jour : ${profile.daily.date === today ? profile.daily.best.toLocaleString("fr-FR") : "—"}`);
+  root.append(daily);
+
+  // Dossiers (22 §2) et recettes d'évolution découvertes.
+  const groups = {enemy: "Ennemis", weapon: "Armes", evolution: "Évolutions", place: "Lieux"};
+  const counts = Object.fromEntries(Object.keys(groups).map(k => [k, profile.dossiers.filter(id => id.startsWith(k + ":")).length]));
+  root.append(el("h3", `Dossiers · ${profile.dossiers.length}`));
+  root.append(el("p", Object.entries(groups).map(([k, label]) => `${label} ${counts[k]}`).join(" · "), {class: "meta-note"}));
+  const recipes = profile.dossiers.filter(id => id.startsWith("evolution:")).map(id => id.slice(10)).filter(id => WEAPON_DEFS[id]);
+  if (recipes.length) {
+    const ul = el("ul", undefined, {class: "meta-unlocks"});
+    for (const id of recipes) {
+      const w = WEAPON_DEFS[id];
+      ul.append(el("li", `${w.evolution} = ${w.label} rang 8 + ${PASSIVE_LABELS[w.passive] ?? w.passiveLabel ?? w.passive}`));
+    }
+    root.append(el("p", "Recettes d'évolution découvertes :"), ul);
+  }
 
   root.append(el("h3", "Déblocages (Survie)"));
   const list = el("ul", undefined, {class: "meta-unlocks"});

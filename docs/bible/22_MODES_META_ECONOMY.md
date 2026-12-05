@@ -1,7 +1,7 @@
 # 22 — Modes, progression méta et économie
 
-**Version :** v1.23 (refonte de l'ébauche v0.3).
-Les sections marquées **[proto v1.23]** existent dans le prototype : profil, crédits, réquisitions, déblocages, score, Écarter et Passer. Le détail et les écarts sont en [156](156_META_OPERATION_V123.md). Le reste est une **spécification**.
+**Version :** v1.24 (refonte de l'ébauche v0.3).
+Les sections marquées **[proto v1.23]** ou **[proto v1.24]** existent dans le prototype : profil, crédits, réquisitions, déblocages, score, Écarter et Passer (v1.23) ; dossiers, directives, niveau d'alerte et défi quotidien (v1.24). Le détail et les écarts sont en [156](156_META_OPERATION_V123.md) et [157](157_V124_CONTRATS_META.md). Le reste est une **spécification**.
 
 ## 1. Modes
 
@@ -12,7 +12,7 @@ Les sections marquées **[proto v1.23]** existent dans le prototype : profil, cr
 | Archives | 3 | Variable | Terminer une Survie dans 2 chapitres | Combinaisons croisées, galerie |
 | Infini | 1 (variante) | Illimitée | Extraire une fois de Hadley's Hope | Score uniquement |
 | Chasse | 2 | 8–15 min | Vaincre le boss du chapitre | Variantes d'évolution |
-| Défi quotidien | 1 (variante) | 30 min | Dès le départ | Seed partagée, classement local |
+| Défi quotidien **[proto v1.24]** | 1 (variante) | 30 min | Dès le départ | Seed partagée par date, Marine au M41A, sans réquisition ni directive, aucun crédit, meilleur score du jour local |
 | Exercices | 5 | < 3 min | Dès le départ | Aucune, sinon un succès |
 | Coop locale | P2 | — | Après validation solo | — |
 
@@ -21,28 +21,28 @@ Les sections marquées **[proto v1.23]** existent dans le prototype : profil, cr
 | Monnaie | Source | Usage | Règle |
 | --- | --- | --- | --- |
 | **Crédits de réquisition** | Ennemis (faible), objectifs, extraction (×2), niveau d'alerte | Améliorations permanentes | Conservés même en cas de mort |
-| **Dossiers** | Premières découvertes : ennemi, arme, évolution, lieu | Galerie Archives, conditions de déblocage | Unique par entrée |
+| **Dossiers** **[proto v1.24]** | Premières découvertes : ennemi, arme, évolution, lieu (contrat, module de secteur, module de chambre) | Panneau « Dossier du Marine », recettes d'évolution découvertes | Unique par entrée, 300 au plus |
 | **Échantillons** (XP) | Ennemis | Montée de niveau en partie | Perdus à la fin |
 
 Aucune monnaie premium, aucun gacha, aucune publicité.
 
 ## 3. Réquisitions permanentes **[proto v1.23]**
 
-> Le prototype réduit les effets de puissance pour tenir le plafond de +35 % : physique +3 PV, blindage à 1 rang, perforantes +2 %, maintenance −1,5 %, relevé à 15 %. Voir [156 §3](156_META_OPERATION_V123.md).
+> Décision du propriétaire (v1.24) : les valeurs réduites du prototype deviennent la référence. Le tableau ci-dessous les reprend ; le build de référence mesure un indice de puissance de 1,34 au maximum (plafond 1,35). Voir [156 §3](156_META_OPERATION_V123.md).
 
 Coût croissant ; chaque achat remboursable à tout moment. Désactivables en Défi.
 
 | Réquisition | Rangs | Effet par rang | Coût indicatif |
 | --- | ---: | --- | --- |
-| Entraînement physique | 5 | +5 PV max | 200 × rang |
-| Blindage M3 | 3 | −1 dégât de contact | 400 × rang |
-| Munitions perforantes | 5 | +3 % dégâts | 300 × rang |
-| Maintenance d'armes | 5 | −2 % intervalle de tir | 300 × rang |
+| Entraînement physique | 5 | +3 PV max | 200 × rang |
+| Blindage M3 | 1 | −1 dégât reçu par coup | 400 |
+| Munitions perforantes | 5 | +2 % dégâts | 300 × rang |
+| Maintenance d'armes | 5 | −1,5 % intervalle de tir | 300 × rang |
 | Logistique avancée | 3 | +1 renouvellement des offres | 600 × rang |
 | Aimant de terrain | 3 | +15 % rayon de ramassage | 250 × rang |
 | Briefing | 5 | +3 % XP | 350 × rang |
 | Mise à l'écart | 3 | +1 « Écarter » par partie | 500 × rang |
-| Second souffle | 1 | 1 relevé par partie à 30 % PV | 2 000 |
+| Second souffle | 1 | 1 relevé par partie à 15 % PV | 2 000 |
 
 Plafond global : l'ensemble des réquisitions ne doit pas représenter plus de **+35 % de puissance effective** mesurée sur un build de référence. La difficulté Cauchemar les neutralise à 50 %.
 
@@ -69,24 +69,24 @@ Les déblocages récompensent un **comportement**, pas du temps passé.
 | Évolutions | Les découvrir une fois : la recette apparaît dans les Archives |
 | Chapitre suivant | Extraire du chapitre précédent en Colonial Marine |
 
-## 5. Directives (avant la partie)
+## 5. Directives (avant la partie) **[proto v1.24, Survie et Extraction]**
 
-Une directive change les règles ; on en équipe jusqu'à 3 (débloquées par succès).
+Une directive change les règles ; on en équipe jusqu'à 3 (débloquées par succès). Classement : **original**.
 
-| Directive | Effet |
-| --- | --- |
-| Silence radio | Pas de détecteur ; +25 % XP |
-| Munitions comptées | Recharge 2× plus longue ; +30 % dégâts |
-| Lance-flammes seul | Seules les armes incendiaires sont proposées |
-| Escouade | Démarrer avec une sentinelle ; −20 % PV |
-| Infestation | +50 % œufs ; facehuggers donnent 3 XP |
-| Panne générale | Toute la carte en pénombre ; fusées ×2 |
+| Directive | Effet | Déblocage (prototype) |
+| --- | --- | --- |
+| Silence radio | Pas de détecteur (kit détecteur et Hudson refusés) ; +25 % XP | Survivre 10 min dans une partie |
+| Munitions comptées | Recharge 2× plus longue ; +30 % dégâts | Éliminer 1 000 ennemis en une partie |
+| Lance-flammes seul | Seules les armes incendiaires sont proposées (M240 dans le prototype) | Débloquer le M240 |
+| Escouade | Démarrer avec une sentinelle ; −20 % PV | Débloquer Hicks |
+| Infestation | +50 % œufs ; facehuggers donnent 3 XP | Détruire 50 œufs en une partie |
+| Panne générale | Toute la carte en pénombre hors d'un halo autour du Marine ; fusées ×2 | Extraire d'une Survie |
 
 ## 6. Niveau d'alerte (risque contre récompense)
 
-0 à 5, choisi avant la partie et augmenté par certains objectifs bruyants. Chaque niveau : +12 % d'apparitions, +8 % PV ennemis, +15 % crédits, +10 % XP. **[proto]** l'alarme de 10 s des caisses d'Archives en est la première forme.
+0 à 5, choisi avant la partie et augmenté par certains objectifs bruyants. Chaque niveau : +12 % d'apparitions, +8 % PV ennemis, +15 % crédits, +10 % XP. **[proto v1.24]** le choix 0–5 avant la partie (Survie et Extraction) applique ces quatre facteurs et majore le score ; la hausse par objectifs bruyants reste une spécification. L'alarme de 10 s des caisses d'Archives en est une forme locale.
 
-## 7. Score **[proto v1.23, alerte 0]**
+## 7. Score **[proto v1.24, alerte 0 à 5]**
 
 `score = ennemis × tier + objectifs × 500 + extraction × 2 000 + temps de survie × 10 × (1 + 0,2 × alerte)`. Versionné par règles, seed et difficulté. Classement local par défaut ; aucun serveur promis.
 

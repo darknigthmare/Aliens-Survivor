@@ -21,6 +21,7 @@ test("Survie: a non-lethal kit receives the backup rifle, whatever the hero", ()
   for (const id of Object.keys(WEAPON_DEFS).filter(id => WEAPON_DEFS[id].damage === 0)) {
     const s = create(3, id, SURVIVAL_MISSION);
     assert.ok(s.supportWeapons.some(w => w.weaponId === "weapon_m41a"), id);
+    assert.equal(s.supportWeapons.find(w => w.weaponId === "weapon_m41a").rank, 3, "backup at rank 3 (BL-COH-29)");
   }
 });
 

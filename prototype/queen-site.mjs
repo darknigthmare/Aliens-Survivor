@@ -25,9 +25,10 @@ export const OPERATION = Object.freeze({
   minDistance:300
 });
 export const queenDefenseTicks = run => run.missionId === QUEEN_OPERATION ? OPERATION.descentTicks : NEST.defenseTicks;
-// One contact, +1 every 4 minutes, at most 4 per pack; interval from 1.5 s down to 0.6 s.
-export const operationPack = seconds => Math.min(4, 1 + Math.floor(seconds / 240));
-export const operationInterval = seconds => Math.max(36, 90 - Math.floor(seconds / 12));
+// v1.24: one contact, +1 every 4 minutes, at most 3 per pack; interval from 1.5 s down to 0.75 s
+// (v1.23 went to 4 contacts every 0.6 s: the bot took 605–1 996 HP, above the Survie range).
+export const operationPack = seconds => Math.min(3, 1 + Math.floor(seconds / 240));
+export const operationInterval = seconds => Math.max(45, 90 - Math.floor(seconds / 16));
 
 export function broodGrid(cols, rows, breached) {
   const map = new Uint8Array(cols*rows);

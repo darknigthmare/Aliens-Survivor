@@ -3,6 +3,7 @@ import {drawKestrel} from "./kestrel-art.mjs";
 import {drawRequisitionButton} from "./requisitions.mjs";
 import {loadProfile,saveProfile,runMeta,settleRun,crewLocked,weaponLocked,META_MISSIONS} from "./meta.mjs";
 import {renderMetaPanel} from "./meta-panel.mjs";
+import {rulesAllowKit,dailySeed,RULE_MISSIONS,has as hasDirective} from "./rules.mjs";
 import {loadStationSprites,drawStationTile,drawStationSite,drawStationPeopleAndProps,drawStationGuide} from "./seegson-art.mjs";
 import {f44Contact} from "./core.mjs";
 import {drawF44Reticle} from "./rain.mjs";
@@ -22,6 +23,7 @@ import {sampleGamepad} from "./gamepad.mjs";
 import {HERO_DEFS,heroCooldownLeft,heroActive} from "./heroes.mjs";
 import {SURVIVAL,SURVIVAL_MISSION,RUN_MISSIONS,weaponAllowedIn,singleContinuity,AMBUSH,breathPhase} from "./survival.mjs";
 import {SECTOR_MODULES} from "./survival-sector.mjs";
+import {CHAMBER_MODULES} from "./queen-chamber.mjs";
 import {drawEgg, loadEggSprites, drawFacehugger, loadFacehuggerSprites} from "./ovomorph.mjs";
 import { drawRadar, loadTrackerViewer } from "./radar.mjs";
 import { drawSentry, loadSentrySprites } from "./sentry.mjs";
@@ -62,7 +64,19 @@ const loadedProfile=loadProfile(storage);
 let profile=loadedProfile.profile,settledRun=null;
 const runReport=document.getElementById("run-report");
 const metaBody=document.getElementById("meta-body");
-function persistProfile(){saveProfile(storage,profile);renderMetaPanel(metaBody,profile,persistProfile);syncLoadout();}
+function persistProfile(){saveProfile(storage,profile);renderMetaPanel(metaBody,profile,persistProfile,{onDaily:startDaily});syncLoadout();}
+// v1.24: the profile's chosen directives and alert apply to Survie and Extraction; a tracker kit drops « Silence radio ».
+function runRules(missionId,weaponId,crewId){
+  if (!RULE_MISSIONS.has(missionId)) return {directives:[],alert:0,daily:""};
+  const rules={directives:[...profile.choices.directives],alert:profile.choices.alert,daily:""};
+  if (!rulesAllowKit(rules,weaponId,crewId)) rules.directives=rules.directives.filter(id=>id!=="silence");
+  return rules;
+}
+function startDaily(date){
+  s=create(dailySeed(date),"weapon_m41a","mission_survival","marine",{rules:{directives:[],alert:0,daily:date}});
+  showRunLoadout();keys.clear();previous="";acc=0;banishMode=false;
+  runReport.textContent="Défi quotidien du "+date+" : seed partagée, sans réquisition.";
+}
 function settle(){
   settledRun=s;
   const result=settleRun(profile,s);
@@ -99,7 +113,7 @@ const canvas=document.querySelector("#game"),ctx=canvas.getContext("2d"),hud=doc
 const entryParams=new URLSearchParams(location.search);
 const requestedContract=entryParams.get("contrat");
 let broodSprites, stationSprites;
-let s=Object.hasOwn(MISSION_DEFS,requestedContract) ? create(12345,"weapon_m41a",requestedContract,undefined,{meta:runMeta(profile,requestedContract)}) : create(12345,"weapon_m41a","mission_extract",undefined,{meta:runMeta(profile,"mission_extract")}),keys=new Set(),last=performance.now(),acc=0,previous="",reload=false,interact=false,deploy=false,door=false,noisemaker=false,medical=false,ability=false;
+let s=Object.hasOwn(MISSION_DEFS,requestedContract) ? create(12345,"weapon_m41a",requestedContract,undefined,{meta:runMeta(profile,requestedContract),rules:runRules(requestedContract,MISSION_DEFS[requestedContract].starter??"weapon_m41a","marine")}) : create(12345,"weapon_m41a","mission_extract",undefined,{meta:runMeta(profile,"mission_extract"),rules:runRules("mission_extract","weapon_m41a","marine")}),keys=new Set(),last=performance.now(),acc=0,previous="",reload=false,interact=false,deploy=false,door=false,noisemaker=false,medical=false,ability=false;
 // ?densite=N : banc d’essai de rendu (BL-COH-22). N Guerriers immortels autour du Marine ; les
 // temps d’image sont exposés dans window.densityBench. Aucun effet sur une partie normale.
 const densityCount=Number(entryParams.get("densite"));
@@ -203,7 +217,7 @@ function showRunLoadout() {
   syncCrew(s.crewId);
 }
 showRunLoadout();
-renderMetaPanel(metaBody,profile,persistProfile);
+renderMetaPanel(metaBody,profile,persistProfile,{onDaily:startDaily});
 if (loadedProfile.source==="secours") runReport.textContent="Profil restauré depuis la copie de secours.";
 missionSelect.addEventListener("change", syncLoadout);
 document.querySelector("#save").onclick=()=>{try{localStorage.setItem(SAVE_KEY,serializeRun(s));saveStatus.textContent="Partie enregistrée sur cet appareil.";}catch(err){saveStatus.textContent="Enregistrement impossible : "+err.message;}};
@@ -212,7 +226,7 @@ medicalButton.onclick=()=>medical=true;
 lureButton.onclick=()=>noisemaker=true;
 const abilityButton=document.getElementById("ability");
 abilityButton.onclick=()=>ability=true;
-document.querySelector("#deploy").onclick=()=>deploy=true;document.querySelector("#pause").onclick=toggle;document.querySelector("#reload").onclick=()=>reload=true;document.querySelector("#interact").onclick=()=>interact=true;document.querySelector("#restart").onclick=()=>{s=create(12345,loadoutSelect.value,missionSelect.value,crewSelect.disabled?"marine":crewSelect.value,{meta:runMeta(profile,missionSelect.value)});banishMode=false;runReport.textContent=META_MISSIONS.has(s.missionId)?"Réquisitions permanentes appliquées.":"";keys.clear();previous="";acc=0;reload=false;interact=false;deploy=false;door=false;noisemaker=false;medical=false;ability=false;document.querySelector("#pause").textContent="Pause (P)";};
+document.querySelector("#deploy").onclick=()=>deploy=true;document.querySelector("#pause").onclick=toggle;document.querySelector("#reload").onclick=()=>reload=true;document.querySelector("#interact").onclick=()=>interact=true;document.querySelector("#restart").onclick=()=>{const crew=crewSelect.disabled?"marine":crewSelect.value,rules=runRules(missionSelect.value,loadoutSelect.value,crew);s=create(12345,loadoutSelect.value,missionSelect.value,crew,{meta:runMeta(profile,missionSelect.value),rules});banishMode=false;runReport.textContent=(META_MISSIONS.has(s.missionId)?"Réquisitions permanentes appliquées.":"")+(rules.directives.length?" Directives : "+rules.directives.join(", ")+".":"")+(rules.alert?" Alerte "+rules.alert+".":"");keys.clear();previous="";acc=0;reload=false;interact=false;deploy=false;door=false;noisemaker=false;medical=false;ability=false;document.querySelector("#pause").textContent="Pause (P)";};
 // Up/down selects a menu control. Left/right changes a select's value
 // without opening a browser-owned popup that would require a keyboard.
 function handlePadMenu(edges) {
@@ -274,6 +288,28 @@ function pollGamepad() {
   ability ||= edges.has("ability");
 }
 // v1.22 Survie sector: module names, 2×2 crate barricades, telegraphed conduit drops, common crates.
+// v1.24 (BL-COH-26): polished procedural Canvas drawings, PROTOTYPE art (no generated image, no film asset).
+function drawIndustrialCrate(px,py,size,seed) {
+  // Two stacked steel-ribbed cargo crates with hazard band, stencil and contact shadow.
+  ctx.fillStyle="rgba(0,0,0,.35)";ctx.fillRect(px+4,py+6,size,size);
+  const body=ctx.createLinearGradient(px,py,px+size,py+size);
+  body.addColorStop(0,"#6b5a3c");body.addColorStop(1,"#3f3424");
+  ctx.fillStyle=body;ctx.fillRect(px,py,size,size);
+  ctx.strokeStyle="#1f1a12";ctx.lineWidth=2;ctx.strokeRect(px+1,py+1,size-2,size-2);
+  ctx.strokeStyle="rgba(255,236,190,.16)";ctx.lineWidth=1;
+  for (let i=1;i<4;i++){const x=px+size*i/4;ctx.beginPath();ctx.moveTo(x,py+4);ctx.lineTo(x,py+size-4);ctx.stroke();}
+  ctx.fillStyle="#2a2419";ctx.fillRect(px,py+size/2-1,size,3);
+  // Hazard band.
+  ctx.save();ctx.beginPath();ctx.rect(px+4,py+size-13,size-8,7);ctx.clip();
+  ctx.fillStyle="#c9a227";ctx.fillRect(px+4,py+size-13,size-8,7);ctx.fillStyle="#1d1a14";
+  for (let x=px-6;x<px+size;x+=8){ctx.beginPath();ctx.moveTo(x,py+size-6);ctx.lineTo(x+4,py+size-13);ctx.lineTo(x+8,py+size-13);ctx.lineTo(x+4,py+size-6);ctx.fill();}
+  ctx.restore();
+  // Corner brackets and stencil.
+  ctx.fillStyle="#8b8f86";
+  for (const [cx,cy] of [[px,py],[px+size-5,py],[px,py+size-5],[px+size-5,py+size-5]]) ctx.fillRect(cx,cy,5,5);
+  ctx.fillStyle="rgba(230,220,190,.55)";ctx.font="bold 8px monospace";ctx.textAlign="left";
+  ctx.fillText("CARGO-"+String(100+seed%900),px+6,py+12);
+}
 function drawSector(sector) {
   ctx.save();
   ctx.font="13px monospace";ctx.fillStyle="#93aaa6";
@@ -281,31 +317,64 @@ function drawSector(sector) {
     const room=SECTOR_MODULES[id].room;
     if (room) ctx.fillText(SECTOR_MODULES[id].label,room[0]*TILE+10,room[1]*TILE+20);
   }
-  for (const [x,y] of sector.barricades) {
-    const px=x*TILE+3,py=y*TILE+3,size=TILE*2-6;
-    ctx.fillStyle="#5a4a32";ctx.fillRect(px,py,size,size);
-    ctx.strokeStyle="#2b2318";ctx.lineWidth=2;ctx.strokeRect(px,py,size,size);
-    ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px+size,py+size);ctx.moveTo(px+size,py);ctx.lineTo(px,py+size);ctx.stroke();
-    ctx.fillStyle="#c9a227";ctx.fillRect(px,py+size/2-3,size,6);
+  for (const [x,y] of sector.barricades) drawIndustrialCrate(x*TILE+3,y*TILE+3,TILE*2-6,x*31+y*17);
+  ctx.restore();
+}
+// v1.24 (BL-COH-28): seeded chamber galleries and resin columns (Operation only).
+function drawChamber(chamber) {
+  ctx.save();
+  ctx.font="12px monospace";ctx.fillStyle="#8fa39a";
+  for (const id of chamber.modules) {
+    const [x,y]=CHAMBER_MODULES[id].carve[0];
+    ctx.fillText(CHAMBER_MODULES[id].label,x*TILE+6,y*TILE+16);
+  }
+  for (const [x,y] of chamber.columns) {
+    const cx=(x+1)*TILE,cy=(y+1)*TILE;
+    const g=ctx.createRadialGradient(cx-8,cy-10,4,cx,cy,34);
+    g.addColorStop(0,"#4c5552");g.addColorStop(.6,"#262c2b");g.addColorStop(1,"#101413");
+    ctx.fillStyle="rgba(0,0,0,.4)";ctx.beginPath();ctx.ellipse(cx+4,cy+6,32,28,0,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle=g;ctx.beginPath();
+    for (let i=0;i<12;i++){const a=i/12*Math.PI*2,r=27+((x*7+y*3+i*5)%6);ctx.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);}
+    ctx.closePath();ctx.fill();
+    ctx.strokeStyle="rgba(150,170,160,.35)";ctx.lineWidth=1.5;
+    for (let i=0;i<5;i++){const a=i*1.3+x;ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*8,cy+Math.sin(a)*8);ctx.quadraticCurveTo(cx+Math.cos(a+.5)*18,cy+Math.sin(a+.5)*18,cx+Math.cos(a+.2)*26,cy+Math.sin(a+.2)*26);ctx.stroke();}
   }
   ctx.restore();
 }
 function drawVentAlert(alert) {
   const left=Math.max(0,alert.at-s.tick),k=1-left/AMBUSH.warning,pulse=.5+.5*Math.sin(s.tick*.6);
   ctx.save();
+  // Conduit grille: frame and slats, shaking harder as the drop nears.
+  const shake=k*2.5*Math.sin(s.tick*1.7),gx=alert.x-14+shake,gy=alert.y-10;
+  ctx.fillStyle="#1b2120";ctx.fillRect(gx,gy,28,20);
+  ctx.strokeStyle="#7d8984";ctx.lineWidth=2;ctx.strokeRect(gx,gy,28,20);
+  ctx.lineWidth=1.5;for (let i=1;i<5;i++){ctx.beginPath();ctx.moveTo(gx+3,gy+i*4);ctx.lineTo(gx+25,gy+i*4);ctx.stroke();}
   ctx.strokeStyle="rgba(255,176,64,"+(.45+.45*pulse)+")";ctx.lineWidth=3;
   ctx.beginPath();ctx.arc(alert.x,alert.y,46-26*k,0,Math.PI*2);ctx.stroke();
-  ctx.fillStyle="rgba(255,176,64,.18)";ctx.beginPath();ctx.arc(alert.x,alert.y,20,0,Math.PI*2);ctx.fill();
-  ctx.font="bold 12px monospace";ctx.fillStyle="#ffcf7a";ctx.textAlign="center";
-  ctx.fillText("CONDUIT ×"+alert.count,alert.x,alert.y-52);
+  // Countdown arc.
+  ctx.strokeStyle="#ffcf7a";ctx.lineWidth=4;ctx.beginPath();ctx.arc(alert.x,alert.y,30,-Math.PI/2,-Math.PI/2+Math.PI*2*(1-k));ctx.stroke();
+  // Warning triangle with the count.
+  const ty=alert.y-62;
+  ctx.fillStyle="#ffb040";ctx.beginPath();ctx.moveTo(alert.x,ty-11);ctx.lineTo(alert.x+12,ty+9);ctx.lineTo(alert.x-12,ty+9);ctx.closePath();ctx.fill();
+  ctx.fillStyle="#1a1206";ctx.font="bold 12px monospace";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("!",alert.x,ty+2);
+  ctx.fillStyle="#ffcf7a";ctx.textBaseline="alphabetic";ctx.fillText("CONDUIT ×"+alert.count,alert.x,ty+24);
   ctx.restore();
 }
 function drawCommonCrate(crate) {
   ctx.save();
-  ctx.fillStyle=crate.kind==="heal"?"#3f6b4a":"#3f566b";ctx.fillRect(crate.x-9,crate.y-9,18,18);
-  ctx.strokeStyle="#d8e6dc";ctx.lineWidth=1.5;ctx.strokeRect(crate.x-9,crate.y-9,18,18);
-  ctx.fillStyle="#e8f2ea";ctx.font="bold 12px monospace";ctx.textAlign="center";ctx.textBaseline="middle";
-  ctx.fillText(crate.kind==="heal"?"+":"◎",crate.x,crate.y+1);
+  const heal=crate.kind==="heal",x=crate.x,y=crate.y,bob=Math.sin(s.tick*.08)*1.5;
+  ctx.fillStyle="rgba(0,0,0,.35)";ctx.beginPath();ctx.ellipse(x+2,y+11,12,4,0,0,Math.PI*2);ctx.fill();
+  const g=ctx.createLinearGradient(x-11,y-11,x+11,y+11);
+  g.addColorStop(0,heal?"#e9efe9":"#5d7a94");g.addColorStop(1,heal?"#aab8ad":"#2e4357");
+  ctx.fillStyle=g;ctx.fillRect(x-11,y-11+bob,22,20);
+  ctx.strokeStyle="#151b1a";ctx.lineWidth=1.5;ctx.strokeRect(x-11,y-11+bob,22,20);
+  ctx.fillStyle="#2a302f";ctx.fillRect(x-5,y-14+bob,10,3);
+  if (heal) { ctx.fillStyle="#c23a32";ctx.fillRect(x-2.5,y-7+bob,5,13);ctx.fillRect(x-6.5,y-3+bob,13,5); }
+  else {
+    // Magnet icon.
+    ctx.strokeStyle="#ffd35a";ctx.lineWidth=3.5;ctx.beginPath();ctx.arc(x,y-1+bob,5.5,Math.PI,0,false);ctx.stroke();
+    ctx.fillStyle="#e8f2ea";ctx.fillRect(x-7.3,y+bob,3.6,4);ctx.fillRect(x+3.7,y+bob,3.6,4);
+  }
   ctx.restore();
 }
 function renderAbilityButton(run) {
@@ -427,6 +496,7 @@ function render(){
   ctx.font="13px monospace";ctx.fillStyle="#93aaa6";ROOMS.forEach(([x,y],i)=>ctx.fillText(["HANGAR","OPERATIONS","INFIRMERIE","ATELIER","EXTRACTION","LOCAL TECHNIQUE"][i],x*TILE+10,y*TILE+20));
   if (s.sector) drawSector(s.sector);
   }
+  if (s.chamber) drawChamber(s.chamber);
   ctx.font="13px monospace";
   if (containment) drawContainmentSite(ctx,s,containmentSprites);
   if (s.fieldCase) {
@@ -522,6 +592,12 @@ function render(){
   drawFieldFx(ctx,s,p);
   fieldBed(s.state==="run" && !s.paused && !document.hidden,false,station?"seegson":brood?"hive":undefined);
   ctx.restore();
+  // Directive « Panne générale » (v1.24) : pénombre hors d'un halo autour du Marine.
+  if (hasDirective(s,"panne")) {
+    const cx=s.p.x-ox, cy=s.p.y-oy, g=ctx.createRadialGradient(cx,cy,90,cx,cy,300);
+    g.addColorStop(0,"rgba(0,0,0,0)"); g.addColorStop(1,"rgba(0,0,0,.86)");
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  }
   if (!station) drawRadar(ctx, s, trackerViewer);
   if (station) drawStationGuide(ctx,s,ox,oy,W,H);
   if (brood) drawBroodGuide(ctx,s,ox,oy,W,H);

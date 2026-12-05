@@ -32,13 +32,14 @@ function run(seed) {
     elites = s.eliteMilestones.length;
   }
   return {seed, upgrades, finalLevel: s.p.level, levelAt, kills: s.kills, peakEnemies: peak, elitesSpawned: elites,
-    escapeAt, durationToEscape: escapeAt, damageTaken, state: s.state};
+    escapeAt, durationToEscape: escapeAt, damageTaken, state: s.state, chamber: s.chamber};
 }
 const rows = Array.from({length: SEEDS}, (_, i) => run(2000 + i * 7919));
 console.log(JSON.stringify({
-  version: "v1.23", node: process.version, seeds: SEEDS, enemyCap: OPERATION.enemyCap,
+  version: "v1.24", node: process.version, seeds: SEEDS, enemyCap: OPERATION.enemyCap,
   method: "Bot invulnérable placé au pupitre, tourne dans la moitié est de la chambre, ramasse les coffres, prend la première offre ; mesure jusqu'à la rupture de la grille.",
   limits: "Ne mesure ni l'évasion (le bot ne navigue pas vers le disjoncteur), ni la difficulté, ni la lisibilité.",
-  acceptance: {"BL-COH-02": {criterion: "au moins 10 montées de niveau avant la fin de la descente (≈ 12:30), sur chaque seed", passed: rows.every(r => r.upgrades >= 10 && r.escapeAt !== null)}},
+  acceptance: {"BL-COH-02": {criterion: "au moins 10 montées de niveau avant la fin de la descente (≈ 12:30), sur chaque seed", passed: rows.every(r => r.upgrades >= 10 && r.escapeAt !== null)},
+    "BL-COH-28": {criterion: "chaque seed tire une chambre valide (2 à 4 galeries, 1 à 3 colonnes) et atteint la rupture", passed: rows.every(r => r.chamber && r.chamber.modules.length >= 2 && r.chamber.columns.length >= 1 && r.escapeAt !== null)}},
   rows
 }, null, 2));

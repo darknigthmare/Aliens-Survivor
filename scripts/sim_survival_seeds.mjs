@@ -72,8 +72,8 @@ if (HEROES) {
       levelAt15: [Math.min(...runs.map(r => r.levelAt[900])), Math.max(...runs.map(r => r.levelAt[900]))]};
   });
   console.log(JSON.stringify({
-    version: "v1.23", node: process.version, seedsPerHero: SEEDS,
-    method: "Même bot que BL-COH-01 (invulnérable, dégâts subis comptés puis soignés), capacité active déclenchée toutes les 50 s, kit de départ du personnage.",
+    version: "v1.24", node: process.version, seedsPerHero: SEEDS,
+    method: "Même bot que BL-COH-01 (invulnérable, dégâts subis comptés puis soignés), capacité active déclenchée toutes les 50 s, kit de départ du personnage (v1.24 : M41A de secours rang 3 et Marquage du détecteur pour Hudson).",
     limits: "Mesure la tenue structurelle et les écarts entre héros ; ne prouve ni l'équilibrage ni le ressenti.",
     acceptance: {"BL-COH-10": {criterion: "chaque héros jouable en Survie atteint 25:00 et l'extraction sur chaque seed, capacité utilisée", passed: heroes.every(h => h.reached25 === SEEDS && h.abilityUses[0] > 0)}},
     heroes
