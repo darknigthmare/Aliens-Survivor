@@ -10,7 +10,7 @@ import {NEW_WEAPON_DEFS, WEAPON_SOURCES, CREW_SOURCES, FILM_STARTERS} from "./fr
 import {HERO_DEFS, USCM_CLASSES, heroActive} from "./heroes.mjs";
 import {COLONIAL_CREW, crewAllowed} from "./smartgun-crew.mjs";
 import {isSurvival, weaponAllowedIn, crewAllowedIn, starterWeapon, SURVIVAL, RUN_MISSIONS} from "./survival.mjs";
-import {META_MISSIONS, crewLocked, newProfile} from "./meta.mjs";
+import {META_MISSIONS, crewLocked, newProfile, UNLOCKS, earnedUnlocks} from "./meta.mjs";
 
 const read = f => JSON.parse(fs.readFileSync(new URL("../data/" + f + ".json", import.meta.url), "utf8"));
 const CANON = new Set(["canon_film", "licensed_game", "extended", "ori"]);
@@ -219,10 +219,37 @@ test("Archives : la simulation mêle les ennemis de la franchise après 45 s, bo
   assert.ok(heavy > 0 && heavy <= 2000 * .05, String(heavy));
 });
 
-test("méta : les héros v1.25 restent disponibles en Survie tant qu'aucune condition de déblocage n'existe", () => {
+test("méta v1.26 : les 10 héros v1.25 ont une condition de déblocage vérifiable (ORI)", () => {
   const profile = newProfile();
-  for (const id of ["sergeant_apone", "bishop", "class_tech"]) assert.ok(!crewLocked(profile, "mission_survival", id), id);
-  assert.ok(crewLocked(profile, "mission_survival", "dwayne_hicks"));
+  const ids = ["sergeant_apone", "robert_frost", "cpl_dietrich", "lieutenant_gorman", "cpl_ferro", "bishop", "annalee_call", "walter", "class_scout", "class_tech"];
+  for (const id of ids) {
+    assert.ok(UNLOCKS.some(u => u.id === "crew:" + id), id);
+    assert.ok(crewLocked(profile, "mission_survival", id), id);
+    assert.equal(crewLocked(profile, "mission_extract", id), false, id);
+  }
+  const run = (over = {}) => ({missionId: "mission_survival", state: "dead", tick: 60, kills: 0, weaponId: "weapon_m41a",
+    supportWeapons: [], stats: {tier: 0, elites: 0, eggs: 0, kinds: [], explosive: 0, healed: 0, crates: 0, acid: 0}, p: {level: 1, rank: 1, hp: 0, maxHp: 100}, ...over});
+  const got = over => earnedUnlocks(run(over));
+  const st = extra => ({tier: 0, elites: 0, eggs: 0, kinds: [], explosive: 0, healed: 0, crates: 0, acid: 0, ...extra});
+  assert.deepEqual(got({}).filter(u => ids.includes(u.slice(5))), []);
+  const five = ["weapon_m56", "weapon_m240", "weapon_motion_tracker", "weapon_grenades", "weapon_mines"].map(weaponId => ({weaponId, rank: 2}));
+  assert.ok(got({state: "won", supportWeapons: five, p: {level: 1, rank: 1, hp: 50, maxHp: 100}}).includes("crew:sergeant_apone"));
+  assert.ok(!got({state: "won", supportWeapons: five.slice(1)}).includes("crew:sergeant_apone"));
+  assert.ok(!got({state: "dead", supportWeapons: five}).includes("crew:sergeant_apone"));
+  assert.ok(got({stats: st({explosive: 200})}).includes("crew:robert_frost"));
+  assert.ok(!got({stats: st({explosive: 199})}).includes("crew:robert_frost"));
+  assert.ok(got({stats: st({healed: 300})}).includes("crew:cpl_dietrich"));
+  assert.ok(got({stats: st({crates: 3})}).includes("crew:lieutenant_gorman"));
+  assert.ok(got({missionId: "mission_betty_route", state: "won"}).includes("crew:cpl_ferro"));
+  assert.ok(got({tick: 1200 * 60, supportWeapons: [{weaponId: "weapon_motion_tracker", rank: 1}]}).includes("crew:bishop"));
+  assert.ok(got({missionId: "mission_survival_f97", state: "won"}).includes("crew:annalee_call"));
+  assert.ok(got({missionId: "mission_survival_c17", state: "won"}).includes("crew:walter"));
+  assert.ok(!got({missionId: "mission_survival_c17", state: "dead"}).includes("crew:walter"));
+  assert.ok(got({kills: 1500}).includes("crew:class_scout"));
+  assert.ok(got({supportWeapons: [{weaponId: "weapon_m56", rank: 8}]}).includes("crew:class_tech"));
+  // Profil v1.25 sans ces identifiants : toujours valide, héros simplement verrouillés en Survie.
+  const p = newProfile();
+  assert.ok(p.unlocks.every(u => !ids.includes(u.slice(5))));
 });
 
 test("sauvegarde en plein tir : chaque arme de la franchise se restaure à l'identique", () => {

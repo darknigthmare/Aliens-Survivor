@@ -24,6 +24,8 @@ import {sampleGamepad} from "./gamepad.mjs";
 import {HERO_DEFS,heroCooldownLeft,heroActive} from "./heroes.mjs";
 import {SURVIVAL,SURVIVAL_MISSION,SURVIVAL_APC_MISSION,isSurvival,survivalTimeline,RUN_MISSIONS,weaponAllowedIn,crewAllowedIn,starterWeapon,singleContinuity,isFilmSurvival,AMBUSH,breathPhase} from "./survival.mjs";
 import {SECTOR_MODULES} from "./survival-sector.mjs";
+import {planOfSector} from "./film-sectors.mjs";
+import {filmSectorDef,drawFilmTile,drawFilmSector} from "./film-sector-art.mjs";
 import {CHAMBER_MODULES} from "./queen-chamber.mjs";
 import {BETTY_MISSION,BETTY,bettyObjective,bettyInstruction,bettyReady} from "./betty.mjs";
 import {drawEgg, loadEggSprites, drawFacehugger, loadFacehuggerSprites} from "./ovomorph.mjs";
@@ -120,7 +122,7 @@ let s=Object.hasOwn(MISSION_DEFS,requestedContract) ? create(12345,MISSION_DEFS[
 // temps d’image sont exposés dans window.densityBench. Aucun effet sur une partie normale.
 const densityCount=Number(entryParams.get("densite"));
 const densityBench=Number.isInteger(densityCount)&&densityCount>0&&densityCount<=3000 ? {count:densityCount,frames:[]} : null;
-if (densityBench) { const {benchRun}=await import("./density-bench.mjs"); s=benchRun(densityCount); densityBench.count=s.enemies.length; window.densityBench=densityBench; }
+if (densityBench) { const {benchRun}=await import("./density-bench.mjs"); s=benchRun(densityCount,{franchise:entryParams.get("franchise")==="1"}); densityBench.count=s.enemies.length; window.densityBench=densityBench; }
 if (Object.hasOwn(MISSION_DEFS,requestedContract) && entryParams.get("reprendre")==="1") {
   try {
     const saved=restoreRun(localStorage.getItem(SAVE_KEY));
@@ -534,11 +536,14 @@ function render(){
     canvas.width=viewportWidth;canvas.height=viewportHeight;
   }
   const p=s.p,W=canvas.width,H=canvas.height,ox=Math.max(0,Math.min(COLS*TILE-W,p.x-W/2)),oy=Math.max(0,Math.min(ROWS*TILE-H,p.y-H/2));
+  // v1.26 (BL-COH-35) : une Survie de film a son propre décor procédural (prototype).
+  const filmDef=s.sector&&planOfSector(s.missionId,s.sector).id!=="hadley"?filmSectorDef(s.missionId):null;
   ctx.fillStyle="#0b1013";ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(-ox,-oy);
   for (let y=Math.floor(oy/TILE); y<Math.min(ROWS,Math.ceil((oy+H)/TILE)); y++) {
     for (let x=Math.floor(ox/TILE); x<Math.min(COLS,Math.ceil((ox+W)/TILE)); x++) {
       if (station) drawStationTile(ctx,s.grid,COLS,x,y,stationSprites);
       else if (brood) drawBroodTile(ctx,s.grid,COLS,x,y,broodSprites);
+      else if (filmDef) drawFilmTile(ctx,s.grid,COLS,x,y,filmDef);
       else drawDeckTile(ctx,s.grid[y*COLS+x],x,y,hangarSprites);
     }
   }
@@ -550,8 +555,9 @@ function render(){
   drawOutpostFixtures(ctx,outpostFixtures,containment);
   drawServiceStructures(ctx,serviceStructures);
   for (const def of DOOR_DEFS) drawBulkhead(ctx,def,s.doors[def.id],hangarSprites);
-  ctx.font="13px monospace";ctx.fillStyle="#93aaa6";ROOMS.forEach(([x,y],i)=>ctx.fillText(["HANGAR","OPERATIONS","INFIRMERIE","ATELIER","EXTRACTION","LOCAL TECHNIQUE"][i],x*TILE+10,y*TILE+20));
-  if (s.sector) drawSector(s.sector);
+  ctx.font="13px monospace";ctx.fillStyle=filmDef?filmDef.palette.label:"#93aaa6";ROOMS.forEach(([x,y],i)=>ctx.fillText((filmDef?.labels??["HANGAR","OPERATIONS","INFIRMERIE","ATELIER","EXTRACTION","LOCAL TECHNIQUE"])[i],x*TILE+10,y*TILE+20));
+  if (filmDef) { drawFilmSector(ctx,filmDef,s.sector,s.tick); drawSector({modules:[],barricades:s.sector.barricades}); }
+  else if (s.sector) drawSector(s.sector);
   }
   if (s.chamber) drawChamber(s.chamber);
   ctx.font="13px monospace";

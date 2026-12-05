@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that data/prototype-v121.json to v125.json match the prototype source (v1.21 to v1.25).
+"""Check that data/prototype-v121.json to v126.json match the prototype source (v1.21 to v1.26).
 
 Statuses describe Node tests only; any production or balance claim is refused."""
 import json, re, sys
@@ -125,7 +125,8 @@ code_reqs = re.findall(r'\{id: "(\w+)", key: "\w+", label: "[^"]+", ranks: (\d+)
 if [(r["id"], str(r["ranks"]), str(r["base"])) for r in v123["meta"]["requisitions"]] != code_reqs:
     errors.append("META REQUISITIONS MISMATCH")
 code_unlocks = re.findall(r'\{id: "((?:crew|weapon):\w+)"', meta_src)
-if v123["meta"]["unlocks"] != code_unlocks:
+# v1.26 ajoute les déblocages des 10 héros v1.25 à la suite : v1.23 reste un préfixe exact.
+if v123["meta"]["unlocks"] != code_unlocks[:len(v123["meta"]["unlocks"])]:
     errors.append("META UNLOCKS MISMATCH")
 for needle, name in [(f"POWER_CAP = {v123['meta']['powerCap']}", "POWER CAP"), (f"REVIVE_RATIO = {v123['meta']['reviveRatio']:g}".replace("0.", "."), "REVIVE"),
                      ]:
@@ -237,6 +238,44 @@ if film_report.get("version") != "v1.25" or not all(a["passed"] for a in film_re
 if v125.get("balance_status") != "not_measured_with_players":
     errors.append("UNVERIFIED BALANCE CLAIM v1.25")
 
+# v1.26 registry: film sectors, hero unlocks, pattern audio, human squads, Dossier sheets (chapter 159).
+import subprocess
+v126 = json.loads((ROOT / "data/prototype-v126.json").read_text(encoding="utf8"))
+walk(v126, "$v126")
+probe = subprocess.run(["node", "--input-type=module", "-e", """
+import {FILM_SECTORS} from './prototype/film-sectors.mjs';
+import {UNLOCKS} from './prototype/meta.mjs';
+import {reachableDossiers} from './prototype/dossier-sheets.mjs';
+import {PATTERN_CUES} from './prototype/pattern-audio.mjs';
+console.log(JSON.stringify({sectors: Object.fromEntries(Object.entries(FILM_SECTORS).map(([k, d]) => [k, Object.keys(d.modules)])),
+  unlocks: UNLOCKS.map(u => u.id), dossiers: reachableDossiers().length, cues: PATTERN_CUES}));
+"""], cwd=ROOT, capture_output=True, text=True)
+if probe.returncode:
+    errors.append("V1.26 PROBE FAILED: " + probe.stderr[-300:])
+else:
+    live = json.loads(probe.stdout)
+    if {k: v["modules"] for k, v in v126["filmSectors"].items()} != live["sectors"] or set(v126["filmSectors"]) != set(v125["filmSurvivals"]):
+        errors.append("V1.26 FILM SECTORS MISMATCH")
+    if [u["id"] for u in v126["heroUnlocks"]] != [u for u in live["unlocks"] if u.split(":")[1] in {h["crewId"] for h in v125_heroes}]:
+        errors.append("V1.26 HERO UNLOCKS MISMATCH")
+    if {h["crewId"] for h in v125_heroes} != {u["id"].split(":")[1] for u in v126["heroUnlocks"]}:
+        errors.append("V1.26 HERO WITHOUT UNLOCK")
+    if v126["dossiers"]["reachable"] != live["dossiers"] or v126["patternAudio"]["cues"] != live["cues"]:
+        errors.append("V1.26 DOSSIERS OR AUDIO MISMATCH")
+for sector in v126["filmSectors"].values():
+    if sector["canon"] != "ori" or sector["visual"] != "procedural_canvas_prototype" or not sector["loops"]:
+        errors.append(f"V1.26 SECTOR CLASSIFICATION: {sector['film']}")
+if v126["patternAudio"]["samples"] != 0 or v126["humanSquads"]["savedFields"]:
+    errors.append("V1.26 AUDIO OR SQUAD CLAIM")
+film126 = json.loads((ROOT / "data/film-survivals.v126.json").read_text(encoding="utf8"))
+if film126.get("version") != "v1.26" or not all(a["passed"] for a in film126["acceptance"].values()):
+    errors.append("MEASUREMENT NOT PASSING: data/film-survivals.v126.json")
+vuln = json.loads((ROOT / "data/vulnerable-bot.v126.json").read_text(encoding="utf8"))
+if vuln.get("version") != "v1.26" or "Un bot n'est pas un joueur" not in vuln.get("limits", ""):
+    errors.append("VULNERABLE BOT REPORT MISSING LIMITS")
+if v126.get("balance_status") != "not_measured_with_players":
+    errors.append("UNVERIFIED BALANCE CLAIM v1.26")
+
 if errors:
     print("\n".join(errors), file=sys.stderr); sys.exit(1)
 print(f"PASS prototype v1.21: {len(seen)} capacités, Survie {sv['durationSeconds']} s, {len(times)} élites, menus {list(data['menus'])}.")
@@ -244,4 +283,5 @@ print(f"PASS prototype v1.22: {len(code_modules)} modules de secteur, plafond Su
 print(f"PASS prototype v1.23: {len(code_reqs)} réquisitions, {len(code_unlocks)} déblocages, Opération {op['descentSeconds']} s, carte de campagne {len(v123['campaignMap'])} contrats.")
 print(f"PASS prototype v1.24: {len(v124['rules']['directives'])} directives, convoi APC {ap['durationSeconds']} s, Route de la Betty {len(bt['objectives'])} objectifs, horde {hz['durationSeconds']} s, carte de campagne {len(v124['campaignMap'])} contrats + {len(v124['campaignWorlds'])} monde.")
 print(f"PASS prototype v1.25: {len(code_roster)} ennemis de la franchise, {len(arsenal_data['weapons'])} armes, {len(v125['heroAbilities'])} héros, {len(v125['filmSurvivals'])} Survies par film.")
+print(f"PASS prototype v1.26: {len(v126['filmSectors'])} secteurs de film, {len(v126['heroUnlocks'])} déblocages de héros, {v126['dossiers']['reachable']} fiches de Dossiers, {len(v126['patternAudio']['cues'])} motifs sonores.")
 print("Statuts = tests Node du prototype. Équilibrage, ressenti et fidélité visuelle : NON MESURÉS.")

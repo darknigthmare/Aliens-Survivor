@@ -46,6 +46,18 @@ export const UNLOCKS = Object.freeze([
   {id: "crew:ellen_ripley", label: "Ellen Ripley", condition: "Vaincre la Reine (Chambre de la Reine)"},
   {id: "weapon:weapon_m56", label: "M56 (arme de départ)", condition: "Atteindre le niveau 20"},
   {id: "weapon:weapon_m240", label: "M240 (arme de départ)", condition: "Détruire 30 œufs en une partie"},
+  // v1.26 (BL-COH-41) : conditions ORIGINALES (ORI) des 10 héros et classes v1.25, liées à leur rôle.
+  // Apone, Frost, Dietrich et Gorman suivent les conditions déjà écrites en 22 §4 ; les autres sont ORI.
+  {id: "crew:sergeant_apone", label: "Sergent Apone", condition: "Extraire (Survie ou Extraction) avec 6 armes équipées"},
+  {id: "crew:robert_frost", label: "Robert Frost", condition: "Tuer 200 ennemis avec des explosifs en une partie"},
+  {id: "crew:cpl_dietrich", label: "Caporale Dietrich", condition: "Soigner 300 PV avec la mallette ou la trousse en une partie"},
+  {id: "crew:lieutenant_gorman", label: "Lieutenant Gorman", condition: "Ouvrir 3 caisses en une partie"},
+  {id: "crew:cpl_ferro", label: "Caporale Ferro", condition: "Terminer la Route de la Betty"},
+  {id: "crew:bishop", label: "Bishop", condition: "Survivre 20 min avec le détecteur équipé"},
+  {id: "crew:annalee_call", label: "Annalee Call", condition: "Gagner la Survie de l'Auriga (F97)"},
+  {id: "crew:walter", label: "Walter", condition: "Gagner la Survie d'Origae-6 (C17)"},
+  {id: "crew:class_scout", label: "Éclaireur (classe)", condition: "Éliminer 1 500 contacts en une partie"},
+  {id: "crew:class_tech", label: "Technicien (classe)", condition: "Porter une arme de soutien au rang 8"},
   // v1.24 : directives (22 §5), débloquées par succès.
   ...DIRECTIVES.map(d => ({id: "directive:" + d.id, label: "Directive · " + d.label, condition: d.unlock}))
 ]);
@@ -162,6 +174,18 @@ export function earnedUnlocks(s) {
   if (weaponRank(s, "weapon_m56") >= 8) got.push("crew:mark_drake");
   if (s.tick >= 600 * 60 && hasWeapon(s, "weapon_motion_tracker")) got.push("crew:william_hudson");
   if ((s.missionId === "mission_queen_lv426" || s.missionId === "mission_queen_operation") && s.bossDefeated) got.push("crew:ellen_ripley");
+  // v1.26 (BL-COH-41).
+  const won = s.state === "won";
+  if (metaRun && won && 1 + (s.supportWeapons?.length ?? 0) >= 6) got.push("crew:sergeant_apone");
+  if ((s.stats?.explosive ?? 0) >= 200) got.push("crew:robert_frost");
+  if ((s.stats?.healed ?? 0) >= 300) got.push("crew:cpl_dietrich");
+  if ((s.stats?.crates ?? 0) >= 3) got.push("crew:lieutenant_gorman");
+  if (s.missionId === "mission_betty_route" && won) got.push("crew:cpl_ferro");
+  if (s.tick >= 1200 * 60 && hasWeapon(s, "weapon_motion_tracker")) got.push("crew:bishop");
+  if (s.missionId === "mission_survival_f97" && won) got.push("crew:annalee_call");
+  if (s.missionId === "mission_survival_c17" && won) got.push("crew:walter");
+  if (s.kills >= 1500) got.push("crew:class_scout");
+  if ((s.supportWeapons ?? []).some(w => w.rank >= 8)) got.push("crew:class_tech");
   if (s.p.level >= 20) got.push("weapon:weapon_m56");
   if ((s.stats?.eggs ?? 0) >= 30) got.push("weapon:weapon_m240");
   if (s.tick >= 600 * 60) got.push("directive:silence");
@@ -205,6 +229,14 @@ export function settleRun(profile, s) {
   profile.dossiers.push(...found);
   if (s.rules?.daily) profile.daily = {date: s.rules.daily, best: profile.daily.date === s.rules.daily ? Math.max(profile.daily.best, score) : score};
   return {credits, score, unlocked, dossiers: found, daily: s.rules?.daily ? profile.daily : null};
+}
+// v1.26 (BL-COH-06c) : Dossiers de lieux de l'Exploration libre. Ajoute seulement des identifiants
+// de lieu valides : ni crédit, ni XP, ni déblocage (le mode bonus ne fait pas progresser).
+export function recordPlaceDossiers(profile, ids) {
+  const fresh = [...new Set(ids)].filter(id => id.startsWith("place:") && DOSSIER_RE.test(id) && !profile.dossiers.includes(id))
+    .slice(0, Math.max(0, DOSSIER_CAP - profile.dossiers.length));
+  profile.dossiers.push(...fresh);
+  return fresh;
 }
 export function isUnlocked(profile, id) { return profile.unlocks.includes(id); }
 // v1.25 : seuls les héros qui ont une condition de déblocage (UNLOCKS) sont verrouillés ; les classes USCM

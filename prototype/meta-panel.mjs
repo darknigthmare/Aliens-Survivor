@@ -1,4 +1,6 @@
 // Panneau « Dossier du Marine » : crédits, réquisitions permanentes, déblocages (bible 22, prototype v1.23).
+import {dossierSheet} from "./dossier-sheets.mjs";
+const CANON_NAMES = {canon_film: "film", licensed_game: "jeu licencié", extended: "univers étendu", ori: "création originale"};
 import {REQUISITIONS,UNLOCKS,rankCost,canBuy,buyRequisition,refundRequisition,refundAll,metaPower,runMeta,isUnlocked,totalSpent} from "./meta.mjs";
 import {DIRECTIVES,MAX_DIRECTIVES,MAX_ALERT,ALERT,dailyDate} from "./rules.mjs";
 import {WEAPON_DEFS,PASSIVE_LABELS} from "./core.mjs";
@@ -82,6 +84,16 @@ export function renderMetaPanel(root, profile, onChange, actions = {}) {
   const counts = Object.fromEntries(Object.keys(groups).map(k => [k, profile.dossiers.filter(id => id.startsWith(k + ":")).length]));
   root.append(el("h3", `Dossiers · ${profile.dossiers.length}`));
   root.append(el("p", Object.entries(groups).map(([k, label]) => `${label} ${counts[k]}`).join(" · "), {class: "meta-note"}));
+  // v1.26 (BL-COH-34) : fiches rédigées des Dossiers découverts, avec classement canon.
+  const sheets = profile.dossiers.map(dossierSheet).filter(Boolean);
+  if (sheets.length) {
+    const details = el("details", undefined, {class: "meta-sheets"});
+    details.append(el("summary", `Fiches (${sheets.length}) · classement : film, jeu licencié, univers étendu, création originale`));
+    const ul = el("ul", undefined, {class: "meta-unlocks"});
+    for (const f of sheets) ul.append(el("li", `${f.title} — ${CANON_NAMES[f.canon]} (${f.sourceLabel})${f.layout ? " · agencement original" : ""}. ${f.text}`, {"data-canon": f.canon}));
+    details.append(ul);
+    root.append(details);
+  }
   const recipes = profile.dossiers.filter(id => id.startsWith("evolution:")).map(id => id.slice(10)).filter(id => WEAPON_DEFS[id]);
   if (recipes.length) {
     const ul = el("ul", undefined, {class: "meta-unlocks"});

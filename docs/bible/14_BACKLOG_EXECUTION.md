@@ -123,7 +123,7 @@ Tickets issus de l'audit [153](153_AUDIT_COHERENCE_CONCEPT_V121.md). Statut de d
 | BL-COH-02 | Partiel : Opération Chambre de la Reine avec horde, 16–20 montées de niveau sur 10/10 seeds ; Route de la Betty à faire |
 | BL-COH-05 | Fait : « Pas feutrés » limité à la jonction Remus–Romulus |
 | BL-COH-06b | Fait : Carte de campagne dans l'accueil |
-| BL-COH-06c | Fait sauf Dossiers de lieux : expéditions étiquetées « Exploration libre · mode bonus », sans XP ni crédits |
+| BL-COH-06c | Fait : expéditions étiquetées « Exploration libre · mode bonus », sans XP ni crédits ; Dossiers de lieux (monde + zones parcourues) depuis v1.26 ([159](159_V126_SECTEURS_ESCOUADES_DOSSIERS.md) §7) |
 | BL-COH-07 | Partiel : profil, crédits, 9 réquisitions, 9 déblocages, score ; Dossiers, directives et alerte à faire (BL-COH-30) |
 | BL-COH-10 | Fait en simulation : 6 héros, 3 seeds chacun ; écart Hudson → BL-COH-29 |
 | BL-COH-20 / 25 | Fait : « Écarter » et « Passer », sauvegardés |
@@ -171,3 +171,25 @@ Tickets issus de l'audit [153](153_AUDIT_COHERENCE_CONCEPT_V121.md). Statut de d
 | BL-COH-39 | 158 §4 | Sons et effets dédiés par motif de tir (flammes, aiguillon, plomb, roquettes) | Fiche SFX/VFX par arme ([16](16_UI_AUDIO_ACCESSIBILITE.md)) |
 | BL-COH-40 | 158 §5 | Escouades humaines : couverture, contournement, ordres d'escouade | Tests de comportement ; playtest |
 | BL-COH-41 | 158 §5 | Conditions de déblocage des 10 héros v1.25 en Survie (22 §4) | Une condition par héros, testée, dans `UNLOCKS` |
+
+**Suivi v1.26** ([159](159_V126_SECTEURS_ESCOUADES_DOSSIERS.md)) :
+
+| Ticket | État |
+| --- | --- |
+| BL-COH-34 | Fait dans le prototype : 243 fiches générées depuis les données (une par identifiant atteignable), classement canon ; **revue 03_CANON fiche par fiche non faite** (`review: "à revoir"`) |
+| BL-COH-35 | Fait dans le prototype : un secteur modulaire par film (6 modules ORI, piliers, libellés, décor Canvas « prototype »), 1 000 seeds valides par film, sauvegarde rétrocompatible ; squelette fixe (relais, extraction, sas) partagé avec Hadley's Hope |
+| BL-COH-37 | Mesuré en partie : banc de densité `fr_` (voir 159 §6) et bot vulnérable sur 3 seeds par film ; 3 armes de départ et la récupération des charges réglées ; **playtest à faire** |
+| BL-COH-39 | Fait pour le prototype : 7 repères WebAudio synthétisés et 7 effets Canvas par motif de tir ; aucun échantillon, aucun design sonore validé |
+| BL-COH-40 | Fait dans le prototype : rôles d'escouade, couverture, contournement borné, ordre de salve ; tests de comportement ; **playtest à faire** |
+| BL-COH-41 | Fait : une condition par héros (Apone, Frost, Dietrich, Gorman selon 22 §4 ; Bishop, Ferro, Call, Walter, Éclaireur, Technicien ORI) |
+| BL-COH-32 | Bot vulnérable mesuré (voir 159 §6) ; panneau de navigation propre à la horde non fait ; playtest à faire |
+
+| ID | Origine | Travail | Critère d'acceptation |
+| --- | --- | --- | --- |
+| BL-COH-42 | 159 §3 | Condition d'origine de Bishop (Opération sans PV perdus à l'acide) : statistiques de partie dans les Opérations | Migration de sauvegarde des Opérations ; test |
+| BL-COH-43 | 159 §6 | Écart de difficulté des Survies de film (F79, F92 et F97 sous la référence Hadley avec le bot vulnérable) | 3 playtests par film ; écart jugé acceptable ou réglé |
+| BL-COH-44 | 159 §2 | Cartes de film entièrement propres (sans squelette de Hadley's Hope) | Décision du propriétaire ; validation identique au secteur |
+| BL-COH-45 | 159 §4 | Design sonore validé par motif de tir (remplacer la synthèse) | Fiche SFX par arme (16), écoute humaine |
+| BL-COH-46 | 159 §7 | Revue 03_CANON des 243 fiches de Dossiers | Statut revu par fiche |
+| BL-COH-47 | 159 §6.2 | Passages de 2 cases : 4 modules de Hadley et 2 à 4 modules par film restent fermés aux grands contacts (élite, rayon 17) ; corrigé en v1.26 côté apparition seulement | Décision : élargir les passages à 3 cases (change les seeds de Hadley) ou garder les poches comme refuges ; test d'accessibilité à rayon 17 |
+

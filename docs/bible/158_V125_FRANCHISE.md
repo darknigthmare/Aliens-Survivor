@@ -132,7 +132,7 @@ Les rôles viennent d'*Aliens* (1986) ; passifs et capacités sont des adaptatio
 | Éclaireur | Classe générique | **ORI** | M42A | Portée +20 % | Tir de précision : +40 % de dégâts 6 s (40 s) |
 | Technicien | Classe générique | **ORI** | Mines | Rechargement −20 % | Déploiement rapide : 1 sentinelle (45 s) |
 
-Les dix héros v1.25 n'ont **pas encore de condition de déblocage** : ils sont disponibles d'office, y compris en Survie (`crewLocked` ne verrouille que les héros listés dans `UNLOCKS`). Conditions à concevoir : BL-COH-41.
+Les dix héros v1.25 n'avaient **pas de condition de déblocage** en v1.25 (disponibles d'office). **Mise à jour v1.26** : une condition par héros, verrouillée en Survie ([159](159_V126_SECTEURS_ESCOUADES_DOSSIERS.md) §3, [22](22_MODES_META_ECONOMY.md) §4).
 
 Classes (`USCM_CLASSES`) : Fusilier, Smartgunner, Sergent, Démolition, Infirmier de combat, Officier, Pilote, Synthétique, Éclaireur (ORI), Technicien (ORI).
 
@@ -165,9 +165,9 @@ Six contrats de 30 min sur la chronologie de la Survie (élite finale à 24:00, 
 
 David n'apparaît pas dans la Survie *Prometheus* : son invocation produit des bloodbursters, créatures d'*Alien: Covenant* (écart relevé par la mesure, corrigé avant livraison).
 
-Arme de départ proposée (`FILM_STARTERS`) : incinérateur du Nostromo (F79), plomb en fusion (F92), fusil de Johner (F97), lance-flammes de l'expédition (P12), fusil du Covenant (C17), F44AA (F24).
+Arme de départ proposée (`FILM_STARTERS`) : incinérateur du Nostromo (F79), plomb en fusion (F92), fusil de Johner (F97), lance-flammes de l'expédition (P12), fusil du Covenant (C17), F44AA (F24). Les valeurs de l'incinérateur, du plomb et du fusil de Johner ont été **réglées en v1.26** ([159](159_V126_SECTEURS_ESCOUADES_DOSSIERS.md) §6) ; le tableau du §4 garde les valeurs v1.25.
 
-**Limite importante** : les six Survies se jouent **sur le secteur modulaire de Hadley's Hope**. Les cartes du Nostromo, de Fiorina 161, de l'Auriga, de LV-223, d'Origae-6 et de la station Renaissance ne sont **pas** faites (BL-COH-35).
+**Limite importante (v1.25)** : les six Survies se jouaient **sur le secteur modulaire de Hadley's Hope**. **Mise à jour v1.26** : chaque film a son secteur modulaire (squelette fixe partagé, voir [159](159_V126_SECTEURS_ESCOUADES_DOSSIERS.md) §2).
 
 ## 8. Mesures
 

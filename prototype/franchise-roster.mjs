@@ -112,6 +112,7 @@ export const ROSTER = Object.freeze([
 ]);
 
 export const ROSTER_BY_ID = Object.freeze(Object.fromEntries(ROSTER.map(r => [r.id, r])));
+import {stepSquad} from "./human-squad.mjs";
 export const ROSTER_IDS = Object.freeze(ROSTER.map(r => r.id));
 export const isRoster = type => Object.hasOwn(ROSTER_BY_ID, type);
 export const rosterFamily = type => ROSTER_BY_ID[type]?.family ?? null;
@@ -129,7 +130,7 @@ export const ROSTER_LIMITS = Object.freeze({windup: 40, ticks: 24});
 const TIMINGS = Object.freeze({
   leaper: {min: 40, max: 160, windup: 20, ticks: 14, speed: 270, cooldown: 150},
   stalker: {min: 30, max: 130, windup: 16, ticks: 14, speed: 280, cooldown: 170},
-  charger: {min: 90, max: 270, windup: 34, ticks: 22, speed: 245, cooldown: 210},
+  charger: {min: 90, max: 270, windup: 34, ticks: 22, speed: 245, cooldown: 280},
   ranged: {min: 90, max: 300, windup: 30, cooldown: 160},
   spawner: {cooldown: 360, range: 420, cap: 6},
   pod: {range: 80}
@@ -176,6 +177,10 @@ export function stepRoster(s, e, d, ctx) {
       return true;
     }
     return false;
+  }
+  if (kind === "ranged" && e.family === "human") {
+    const n = e.burst ?? 1, def = ROSTER_BY_ID[e.type];
+    return stepSquad(s, e, d, ctx, t, () => { for (let k = 0; k < n; k++) ctx.shoot(e, e.rAngle + (k - (n - 1) / 2) * .09, def.shotDamage ?? 6, def.shot ?? "kinetic"); });
   }
   if (kind === "ranged") {
     if (e.rWindup > 0) {

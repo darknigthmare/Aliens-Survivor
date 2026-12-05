@@ -1,5 +1,16 @@
 # Aliens: Survivor · Guide du prototype
 
+## Jouer la v1.26 : secteurs de film, escouades, sons, Dossiers
+
+- **Survie par film** : la carte change selon le film (salles renommées, piliers, 3 à 5 pièces du film tirées par seed). Relais, extraction et sas restent aux mêmes endroits.
+- **Escouades humaines** (commandos, mercenaires, soldats de l’UPP, marshals) : le chef tire et commande une salve ; deux flanqueurs vous contournent ; les autres se mettent à couvert pendant leur rechargement.
+- **Sons** : les armes de la franchise ont un son synthétisé par type de tir (cliquez ou appuyez sur une touche pour activer l’audio).
+- **Déblocages** : les 10 héros v1.25 sont verrouillés en Survie jusqu’à leur succès (liste dans le panneau « Dossier du Marine »). Ils restent libres dans les autres contrats.
+- **Dossiers** : le panneau affiche les fiches découvertes et leur classement. L’Exploration libre (`expedition.html`) enregistre les mondes et zones parcourus, sans XP ni crédits.
+- Banc de densité avec les ennemis de la franchise : `index.html?densite=500&franchise=1`.
+
+Détail et mesures : [159](../docs/bible/159_V126_SECTEURS_ESCOUADES_DOSSIERS.md).
+
 ## Jouer la v1.25 : franchise, classes USCM, Survie par film
 
 - **Survie par film** (menu « Survie par film » ou Accueil → Survie par film) : Nostromo, Fiorina 161, Auriga, LV-223, Origae-6, Renaissance. Seuls les menaces, armes et héros du film (plus les créations originales) sont proposés. Élite final du film à 24:00.

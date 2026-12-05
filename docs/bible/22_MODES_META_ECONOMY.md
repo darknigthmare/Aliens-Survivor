@@ -46,7 +46,7 @@ Coût croissant ; chaque achat remboursable à tout moment. Désactivables en D�
 
 Plafond global : l'ensemble des réquisitions ne doit pas représenter plus de **+35 % de puissance effective** mesurée sur un build de référence. La difficulté Cauchemar les neutralise à 50 %.
 
-## 4. Déblocages (succès en jeu) **[proto v1.23 pour les 7 héros jouables, le M56 et le M240]**
+## 4. Déblocages (succès en jeu) **[proto v1.23 pour les 7 héros jouables, le M56 et le M240 ; proto v1.26 pour les 10 héros v1.25]**
 
 Les déblocages récompensent un **comportement**, pas du temps passé.
 
@@ -57,11 +57,16 @@ Les déblocages récompensent un **comportement**, pas du temps passé.
 | Drake | Atteindre le rang 8 du M56 |
 | Hudson | Survivre 10 min en ayant le détecteur équipé |
 | Ripley | Vaincre la Reine |
-| Apone | Extraire avec 6 armes équipées |
-| Frost | Tuer 200 ennemis avec des explosifs en une partie |
-| Dietrich | Soigner 300 PV avec la mallette en une partie |
-| Gorman | Ouvrir 3 caisses de réquisition en une partie |
-| Bishop | Terminer une Opération sans perdre de PV à l'acide |
+| Apone | Extraire avec 6 armes équipées **[proto v1.26]** |
+| Frost | Tuer 200 ennemis avec des explosifs en une partie **[proto v1.26 : grenades, lance-grenades, roquettes, mines, frappes APC]** |
+| Dietrich | Soigner 300 PV avec la mallette en une partie **[proto v1.26 : mallette de terrain + Trousse de combat]** |
+| Gorman | Ouvrir 3 caisses de réquisition en une partie **[proto v1.26 : caisses communes de Survie]** |
+| Bishop | ~~Terminer une Opération sans perdre de PV à l'acide~~ → **Survivre 20 min avec le détecteur équipé** (ORI, v1.26). Les Opérations n'ont pas de statistiques de partie sauvegardées ; mesurer l'acide y aurait changé leur format de sauvegarde. Condition d'origine conservée comme cible (BL-COH-42) |
+| Ferro | Terminer la Route de la Betty (ORI, v1.26) |
+| Call | Gagner la Survie de l'Auriga (F97) (ORI, v1.26) |
+| Walter | Gagner la Survie d'Origae-6 (C17) (ORI, v1.26) |
+| Éclaireur (classe ORI) | Éliminer 1 500 contacts en une partie (ORI, v1.26) |
+| Technicien (classe ORI) | Porter une arme de soutien au rang 8 (ORI, v1.26) |
 | Rain | Débloquer le chapitre *Romulus* |
 | Arme M56 | Atteindre le niveau 20 |
 | Arme M240 | Brûler 30 œufs |

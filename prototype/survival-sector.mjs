@@ -59,10 +59,18 @@ export function reachable(grid, from) {
   return seen;
 }
 
-export function buildSector(base, modules, barricades) {
+// Plan de secteur : catalogue de modules, sites de barricades, ancres et piliers (`fill`) posés sur
+// le bloc fixe. HADLEY_PLAN est le secteur v1.22 ; les plans par film (film-sectors.mjs, v1.26)
+// réutilisent le même contrat.
+export const HADLEY_PLAN = Object.freeze({id: "hadley", modules: SECTOR_MODULES, barricades: BARRICADE_SITES, anchors: SECTOR_ANCHORS, fill: []});
+export const makePlan = (id, def) => Object.freeze({id, modules: def.modules, barricades: def.barricades ?? BARRICADE_SITES, anchors: def.anchors ?? SECTOR_ANCHORS, fill: def.fill ?? []});
+
+export function buildSector(base, modules, barricades, plan = HADLEY_PLAN) {
   const grid = Uint8Array.from(base);
+  for (const [x, y, w, h] of plan.fill)
+    for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) grid[j * COLS + i] = 0;
   for (const id of modules)
-    for (const [x, y, w, h] of SECTOR_MODULES[id].carve)
+    for (const [x, y, w, h] of plan.modules[id].carve)
       for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) grid[j * COLS + i] = 1;
   for (const [x, y] of barricades)
     for (let j = y; j < y + 2; j++) for (let i = x; i < x + 2; i++) grid[j * COLS + i] = 0;
@@ -71,12 +79,14 @@ export function buildSector(base, modules, barricades) {
 
 // Validation contract (18 §8): anchors and module rooms reachable, start and anchors clear,
 // every barricade leaves a 2-tile lane, and the sector keeps at least one loop module.
-export function validSector(base, modules, barricades) {
+export function validSector(base, modules, barricades, plan = HADLEY_PLAN) {
+  const SECTOR_MODULES = plan.modules, SECTOR_ANCHORS = plan.anchors;
+  if (!Array.isArray(modules) || !Array.isArray(barricades)) return false;
   if (new Set(modules).size !== modules.length || modules.some(id => !Object.hasOwn(SECTOR_MODULES, id))) return false;
   if (!modules.some(id => SECTOR_MODULES[id].loop)) return false;
   const keys = barricades.map(b => b.join(","));
-  if (new Set(keys).size !== keys.length || barricades.some(b => !BARRICADE_SITES.some(s => s[0] === b[0] && s[1] === b[1]))) return false;
-  const grid = buildSector(base, modules, barricades);
+  if (new Set(keys).size !== keys.length || barricades.some(b => !plan.barricades.some(s => s[0] === b[0] && s[1] === b[1]))) return false;
+  const grid = buildSector(base, modules, barricades, plan);
   for (const [x, y] of SECTOR_ANCHORS) if (!fitsTile(grid, x, y, 0)) return false;
   // Barricades never sit within two tiles of an anchor.
   for (const [bx, by] of barricades)
@@ -100,18 +110,18 @@ export function validSector(base, modules, barricades) {
 }
 
 // Deterministic draw for a seed: 3 to 5 modules, 2 to 4 barricades, 64 attempts, then fallback.
-export function generateSector(base, seed) {
-  const next = rng((seed ^ 0x5ec70e) >>> 0);
+export function generateSector(base, seed, plan = HADLEY_PLAN) {
+  const next = rng((seed ^ 0x5ec70e) >>> 0), ids = Object.keys(plan.modules);
   for (let attempt = 0; attempt < 64; attempt++) {
-    const pool = [...MODULE_IDS], modules = [];
+    const pool = [...ids], modules = [];
     const count = 3 + Math.floor(next() * 3);
     while (modules.length < count) modules.push(pool.splice(Math.floor(next() * pool.length), 1)[0]);
-    modules.sort((a, b) => MODULE_IDS.indexOf(a) - MODULE_IDS.indexOf(b));
-    const sites = [...BARRICADE_SITES], barricades = [];
+    modules.sort((a, b) => ids.indexOf(a) - ids.indexOf(b));
+    const sites = [...plan.barricades], barricades = [];
     const crates = 2 + Math.floor(next() * 3);
     while (barricades.length < crates) barricades.push(sites.splice(Math.floor(next() * sites.length), 1)[0]);
     barricades.sort((a, b) => a[1] - b[1] || a[0] - b[0]);
-    if (validSector(base, modules, barricades)) return {version: SECTOR_VERSION, modules, barricades, attempts: attempt + 1};
+    if (validSector(base, modules, barricades, plan)) return {version: SECTOR_VERSION, modules, barricades, attempts: attempt + 1};
   }
   return {version: SECTOR_VERSION, modules: [], barricades: [], attempts: 64, fallback: true};
 }
@@ -119,13 +129,13 @@ export function generateSector(base, seed) {
 export const tileCenter = ([x, y]) => ({x: (x + .5) * TILE, y: (y + .5) * TILE});
 
 // Spawn sockets of the module rooms (corners away from connectors).
-export function moduleSpawnPoints(modules) {
+export function moduleSpawnPoints(modules, plan = HADLEY_PLAN) {
   return modules.flatMap(id => {
-    const room = SECTOR_MODULES[id].room;
+    const room = plan.modules[id].room;
     if (!room) return [];
     const [x, y, w, h] = room;
     return [tileCenter([x + 2, y + 2]), tileCenter([x + w - 3, y + h - 3]), tileCenter([x + w - 3, y + 2])];
   });
 }
-export const moduleVents = modules => modules.map(id => SECTOR_MODULES[id]).filter(m => m.vent).map(m => ({...tileCenter(m.vent), label: m.label}));
-export const nestRooms = modules => modules.map(id => SECTOR_MODULES[id]).filter(m => m.nest).map(m => m.room);
+export const moduleVents = (modules, plan = HADLEY_PLAN) => modules.map(id => plan.modules[id]).filter(m => m.vent).map(m => ({...tileCenter(m.vent), label: m.label}));
+export const nestRooms = (modules, plan = HADLEY_PLAN) => modules.map(id => plan.modules[id]).filter(m => m.nest).map(m => m.room);

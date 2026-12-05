@@ -13,6 +13,7 @@ import {heroState,heroDefinition,triggerHero,heroDamageFactor,heroIntervalFactor
 import {SURVIVAL_APC_MISSION,isSurvival,survivalTimeline,survivalEliteTimes} from "./survival.mjs";
 import {SURVIVAL_MISSION,SURVIVAL,SURVIVAL_ELITE_TIMES,RUN_MISSIONS,singleContinuity,survivalNeeded,survivalSpawnInterval,survivalDropXp,f86Type,survivalPackSize,survivalEliteCount,AMBUSH,NEST_FROM,ENRAGE,CRATE,SURVIVAL_ENEMY_CAP,eggCap} from "./survival.mjs";
 import {generateSector,buildSector,moduleSpawnPoints,moduleVents,nestRooms} from "./survival-sector.mjs";
+import {sectorPlanFor,planOfSector} from "./film-sectors.mjs";
 import {ROSTER_STATS,isRoster,rosterRuntime,rosterConcealed,rosterHurtFactor,stepRoster,FILM_SURVIVALS,isFilmSurvival,filmType,filmBase,archiveRosterType,ROSTER_PREFIX} from "./franchise-roster.mjs";
 import {NEW_WEAPON_DEFS} from "./franchise-arsenal.mjs";
 import {crewAllowedIn,weaponAllowedIn} from "./survival.mjs";
@@ -229,7 +230,7 @@ export function restoreGrid(s){
     rebuildNav(s);
     return;
   }
-  s.grid=s.sector ? buildSector(layout(),s.sector.modules,s.sector.barricades) : layout();
+  s.grid=s.sector ? buildSector(layout(),s.sector.modules,s.sector.barricades,planOfSector(s.missionId,s.sector)) : layout();
   for(const def of DOOR_DEFS)if(!s.doors[def.id])for(const i of doorTiles(def))s.grid[i]=0;
   rebuildNav(s);
 }
@@ -316,7 +317,8 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
     p.hp=p.maxHp;
     // v1.23 (BL-COH-25): « Écarter » removes a card for the rest of the run; extra refreshes come from meta.
     s.levelTools=levelTools(meta);
-    s.stats={tier:0,elites:0,eggs:0,kinds:[]};
+    // v1.26 (BL-COH-41) : compteurs des conditions de déblocage de 22 §4.
+    s.stats={tier:0,elites:0,eggs:0,kinds:[],explosive:0,healed:0,crates:0,acid:0};
   }
   if (weaponId==="weapon_f44aa") p.lockId=0;
   if (missionId==="mission_salvage") s.archiveRemains=[];
@@ -380,9 +382,10 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
   // v1.22: Survie draws a seeded sector around the fixed outpost (bible 18, HYBRID).
   s.sector=null;s.ventAlerts=[];s.crates=[];s.magnetUntil=0;
   if (isSurvival(missionId)) {
-    const {modules,barricades}=generateSector(s.grid,s.seed);
+    // v1.26 (BL-COH-35) : une Survie de film tire ses modules dans le catalogue de son film.
+    const plan=sectorPlanFor(missionId),{modules,barricades}=generateSector(s.grid,s.seed,plan);
     s.sector={modules,barricades};
-    s.grid=buildSector(s.grid,modules,barricades);
+    s.grid=buildSector(s.grid,modules,barricades,plan);
   }
   // v1.24: the APC convoy starts with the APC support already on the field (rank 1).
   if (missionId===SURVIVAL_APC_MISSION) equipWeapon(s,"weapon_apc_support");
@@ -467,7 +470,7 @@ export function addHatchlingCluster(s,x,y){
 function event(s,text){s.events.push({tick:s.tick,text});if(s.events.length>8)s.events.shift();}
 function spawnCandidates(s){
   const rooms=ROOMS.flatMap(([x,y,w,h])=>[center(x+2,y+2),center(x+w-3,y+h-3),center(x+w-3,y+2)]);
-  return s.sector ? [...rooms,...moduleSpawnPoints(s.sector.modules)] : rooms;
+  return s.sector ? [...rooms,...moduleSpawnPoints(s.sector.modules,planOfSector(s.missionId,s.sector))] : rooms;
 }
 // Places up to `count` contacts around one socket, so a pack arrives together (bible 09).
 function spawnPack(s,type,count,origin=null,extra={}){
@@ -485,9 +488,17 @@ function spawnPack(s,type,count,origin=null,extra={}){
   }
   return placed;
 }
+function freeSlotForBoss(s){
+  let far=-1,best=-1;
+  for(let i=0;i<s.enemies.length;i++){const e=s.enemies[i];if(e.type==="elite"||e.type==="egg"||e.type==="queen")continue;const d=dist(e,s.p);if(d>best){best=d;far=i;}}
+  if(far>=0)s.enemies.splice(far,1);
+}
 function spawn(s,type,extra={}){
   const candidates=spawnCandidates(s);
-  const safe=candidates.filter(v=>dist(v,s.p)>330&&fits(s.grid,v.x,v.y,stats[type].r)&&(type==="elite"||stats[type].r>16?s.navLarge:s.nav)[cell(v.x,v.y)]>=0);
+  let safe=candidates.filter(v=>dist(v,s.p)>330&&fits(s.grid,v.x,v.y,stats[type].r)&&(type==="elite"||stats[type].r>16?s.navLarge:s.nav)[cell(v.x,v.y)]>=0);
+  // v1.26 : Marine dans une poche que les grands contacts ne peuvent pas rejoindre (passage de 2 cases) :
+  // l'élite apparaît quand même à son heure, sur un point valide hors de vue, et attend à l'entrée de la poche.
+  if(!safe.length&&type==="elite")safe=candidates.filter(v=>dist(v,s.p)>330&&fits(s.grid,v.x,v.y,stats[type].r));
   if(!safe.length)return false;
   const v=safe[Math.floor(random(s)*safe.length)];
   if(type==="ori_hatchling_cluster")return addHatchlingCluster(s,v.x,v.y).length===3;
@@ -701,12 +712,12 @@ export const ambushType=s=>isFilmSurvival(s.missionId)?filmBase(s.missionId):"wa
 export const eliteSkin=(missionId,final)=>isFilmSurvival(missionId)?(final?ROSTER_PREFIX+FILM_SURVIVALS[missionId].boss.look:filmBase(missionId)):null;
 function survivalSpawn(s,kind,seconds){
   if(kind==="egg"&&seconds>=NEST_FROM&&s.sector){
-    const rooms=nestRooms(s.sector.modules).map(([x,y,w,h])=>center(x+(w>>1),y+(h>>1))).filter(c=>dist(c,s.p)>330);
+    const rooms=nestRooms(s.sector.modules,planOfSector(s.missionId,s.sector)).map(([x,y,w,h])=>center(x+(w>>1),y+(h>>1))).filter(c=>dist(c,s.p)>330);
     if(rooms.length){spawnPack(s,"egg",3,rooms[Math.floor(random(s)*rooms.length)]);return;}
   }
   const size=kind==="egg"?1:survivalPackSize(seconds,survivalTimeline(s.missionId));
   if(seconds>=AMBUSH.from&&kind===ambushType(s)&&s.ventAlerts.length<AMBUSH.pending&&random(s)<AMBUSH.chance){
-    const vents=[...VENT_NODES,...(s.sector?moduleVents(s.sector.modules):[])].filter(v=>{
+    const vents=[...VENT_NODES,...(s.sector?moduleVents(s.sector.modules,planOfSector(s.missionId,s.sector)):[])].filter(v=>{
       const d=dist(v,s.p);return d>=AMBUSH.minDistance&&d<=AMBUSH.maxDistance&&s.nav[cell(v.x,v.y)]>=0&&!s.ventAlerts.some(a=>a.x===v.x&&a.y===v.y);});
     if(vents.length){
       const v=vents[Math.floor(random(s)*vents.length)];
@@ -731,6 +742,7 @@ function stepSurvivalSector(s){
   }
   s.crates=s.crates.filter(c=>{
     if(dist(c,p)>CRATE.reach+p.r)return true;
+    if(s.stats)s.stats.crates++;
     if(c.kind==="heal")p.hp=Math.min(p.maxHp,p.hp+CRATE.heal);else s.magnetUntil=s.tick+CRATE.magnetTicks;
     event(s,c.kind==="heal"?"Caisse : soins de terrain.":"Caisse : aimant d’échantillons.");
     return false;
@@ -913,7 +925,8 @@ function fireWeapon(s,id,state,evolved,manualReload=false){
     }
     s.shot++;
     const power=w.damage+(state.rank-1)*w.bonus,a=state.angle;
-    const shotCue=weaponCues[id];
+    // v1.26 (BL-COH-39) : armes de la franchise sans échantillon : repère synthétisé par motif de tir.
+    const shotCue=weaponCues[id]??(w.pattern?"pat_"+w.pattern:null);
     if (shotCue) signalField(s,shotCue,p.x,p.y,a);
     if(id==="weapon_sentry"){
       placeSentry(s,state.angle,{expires:s.tick+1800+rank*60,damage:power,interval:evolved?12:18,range:300+rank*10+(evolved?50:0)});
@@ -979,7 +992,7 @@ function explode(s,b){
   if(heroBlastFactor(s)!==1)b={...b,blast:b.blast*heroBlastFactor(s)};
   signalField(s,"blast",b.x,b.y);
   s.effects.push({x:b.x,y:b.y,angle:0,range:b.blast,half:Math.PI,until:s.tick+12,...(b.kind==="grenade"?{kind:"grenade_burst"}:{})});
-  for(const e of s.enemies)if(!e.dead&&dist(b,e)<=b.blast+e.r&&clearLine(s.grid,b,e)){hurtEnemy(s,e,b.damage,b);}
+  for(const e of s.enemies)if(!e.dead&&dist(b,e)<=b.blast+e.r&&clearLine(s.grid,b,e)){hurtEnemy(s,e,b.damage,b);if(e.dead&&s.stats)s.stats.explosive++;}
 }
 // The orange sector uses the same radius and aperture as the damage check.
 function stepWarriorClaw(s, enemy, distance) {
@@ -1335,7 +1348,7 @@ export function useHeroAbility(s){
     // v1.25 : capacités des classes USCM et des synthétiques jouables (heroes.mjs).
     formation:()=>{for(let k=0;k<2&&s.sentries.length<2;k++)if(fits(s.grid,p.x,p.y,12))placeSentry(s,k*Math.PI,{expires:s.tick+600,damage:9,interval:16,range:300});},
     charges:()=>{for(let k=0;k<3&&s.mines.length<12;k++){const a=k*2*Math.PI/3,m={x:p.x+Math.cos(a)*40,y:p.y+Math.sin(a)*40};if(fits(s.grid,m.x,m.y,8)&&clearLine(s.grid,p,m))s.mines.push({...m,armAt:s.tick+20,until:s.tick+1200,damage:34,blast:60});}},
-    medkit:()=>{p.hp=Math.min(p.maxHp,p.hp+40);p.slow=0;},
+    medkit:()=>{const h=p.hp;p.hp=Math.min(p.maxHp,p.hp+40);p.slow=0;if(s.stats)s.stats.healed+=p.hp-h;},
     strafing_run:()=>{const a=p.marineHeading;for(let k=1;k<=6&&s.strikes.length<6;k++){const x=p.x+Math.cos(a)*55*k,y=p.y+Math.sin(a)*55*k;if(floor(s.grid,x,y))s.strikes.push({x,y,at:s.tick+30+k*8,damage:36,blast:52});}},
     override:()=>{for(const e of s.enemies)if((e.type==="security_synth"||e.family==="synthetic")&&!e.dead&&dist(p,e)<300){e.stunUntil=s.tick+360;e.windup=0;if(isRoster(e.type)){e.rWindup=0;e.rTicks=0;}}},
     rapid_deploy:()=>{if(s.sentries.length<2&&fits(s.grid,p.x,p.y,12))placeSentry(s,p.marineHeading,{expires:s.tick+1500,damage:8,interval:16,range:300});else if(s.sentries.length)s.sentries[0].expires=s.tick+1500;}
@@ -1368,7 +1381,7 @@ export function step(s,input={}){
   if (s.fieldCase) {
     const visible=(a,b)=>clearLine(s.grid,a,b);
     if (input.medical) useFieldCase(s,point=>fits(s.grid,point.x,point.y,10),visible);
-    treatAtCase(s,visible);
+    const before=s.p.hp;treatAtCase(s,visible);if(s.stats&&s.p.hp>before)s.stats.healed+=s.p.hp-before;
   }
   if (input.noisemaker) throwNoisemaker(s);
   if(s.navOrigin!==cell(p.x,p.y)||s.tick%60===1)rebuildNav(s);
@@ -1448,6 +1461,9 @@ export function step(s,input={}){
     s.nextSpawn=s.tick+(alarm?Math.max(14,Math.floor(interval*.65)):interval);
   }
   const bossAt=longRun?timeline.bossAt:300,eliteTimes=longRun?survivalEliteTimes(s.missionId):ELITE_TIMES;
+  // v1.26 : l'élite final est un jalon fixe (24:00). Horde au plafond : le contact ordinaire le plus éloigné
+  // du Marine est retiré (sans élimination comptée) pour lui libérer une place, sans dépasser le plafond sauvegardé.
+  if(survival && seconds>=bossAt&&!s.bossSpawned&&s.enemies.length>=enemyCap(s.missionId))freeSlotForBoss(s);
   if(survival && seconds>=bossAt&&!s.bossSpawned&&spawn(s,"elite",longRun?{finalElite:true,hp:timeline.bossHp,enrageAt:Math.round(timeline.bossHp*ENRAGE.ratio),enraged:false,...(eliteSkin(s.missionId,true)?{skin:eliteSkin(s.missionId,true)}:{})}:{finalElite:true})){s.bossSpawned=true;event(s,"ALERTE : élite final détecté.");}
   else if(survival && seconds<bossAt){const due=eliteTimes.find(t=>seconds>=t&&!s.eliteMilestones.includes(t));if(due!==undefined){
     const hp=Math.round(100+due/3),count=longRun?survivalEliteCount(due):1;
@@ -1903,12 +1919,12 @@ export function step(s,input={}){
     }
   }
   s.enemies=s.enemies.filter(e=>!e.dead);
-  for(const b of s.enemyShots){b.x+=b.vx/TICK;b.y+=b.vy/TICK;b.life--;if(!floor(s.grid,b.x,b.y)){b.life=0;continue;}if(dist(p,b)<p.r+5){damage(s,b.damage);b.life=0;}if(b.life===0&&(!b.kind||b.kind==="gland_acid")&&s.acid.length<12000)s.acid.push({x:b.x,y:b.y,r:16,until:s.tick+120});}
+  for(const b of s.enemyShots){b.x+=b.vx/TICK;b.y+=b.vy/TICK;b.life--;if(!floor(s.grid,b.x,b.y)){b.life=0;continue;}if(dist(p,b)<p.r+5){const h=p.hp;damage(s,b.damage);b.life=0;if(s.stats&&(!b.kind||b.kind==="gland_acid"))s.stats.acid+=Math.max(0,h-p.hp);}if(b.life===0&&(!b.kind||b.kind==="gland_acid")&&s.acid.length<12000)s.acid.push({x:b.x,y:b.y,r:16,until:s.tick+120});}
   s.enemyShots=s.enemyShots.filter(b=>b.life>0);
   s.effects=s.effects.filter(e=>e.until>s.tick);
   s.acid=s.acid.filter(a=>a.until>s.tick);
   if(heroRegen(s)&&p.hp>0)p.hp=Math.min(p.maxHp,p.hp+heroRegen(s));
-  if(!heroAcidImmune(s)&&s.acid.some(a=>dist(a,p)<a.r+p.r&&clearLine(s.grid,a,p))&&s.tick%20===0)damage(s,Math.max(1,3-Math.floor(passiveRank(s,"passive_filter")/2)));
+  if(!heroAcidImmune(s)&&s.acid.some(a=>dist(a,p)<a.r+p.r&&clearLine(s.grid,a,p))&&s.tick%20===0){const h=p.hp;damage(s,Math.max(1,3-Math.floor(passiveRank(s,"passive_filter")/2)));if(s.stats)s.stats.acid+=Math.max(0,h-p.hp);}
   const magnet=s.tick<s.magnetUntil;
   s.drops=s.drops.filter(o=>{const d=dist(o,p);if(magnet||d<48*(1+(s.meta?.magnet??0))&&clearLine(s.grid,o,p)){p.xp+=o.xp;return false;}return true;});
   if(s.state==="dead")return;

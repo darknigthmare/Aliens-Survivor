@@ -167,10 +167,10 @@
       "passive": "passive_fuel",
       "maxRank": 8,
       "stats": {
-        "mag": 18,
-        "interval": 20,
-        "reload": 140,
-        "range": 120,
+        "mag": 24,
+        "interval": 16,
+        "reload": 110,
+        "range": 150,
         "damage": 9,
         "bonus": 3
       },
@@ -229,9 +229,9 @@
       "passive": "passive_phosphor",
       "maxRank": 8,
       "stats": {
-        "mag": 3,
-        "interval": 110,
-        "reload": 160,
+        "mag": 4,
+        "interval": 70,
+        "reload": 120,
         "range": 260,
         "damage": 9,
         "bonus": 3
@@ -261,9 +261,9 @@
       "maxRank": 8,
       "stats": {
         "mag": 2,
-        "interval": 40,
-        "reload": 120,
-        "range": 190,
+        "interval": 24,
+        "reload": 60,
+        "range": 210,
         "damage": 9,
         "bonus": 3
       },
@@ -614,5 +614,13 @@
     "G13",
     "G21",
     "ORI"
-  ]
+  ],
+  "v126Tuning": {
+    "weapons": [
+      "weapon_nostromo_incinerator",
+      "weapon_fiorina_lead",
+      "weapon_johner_gun"
+    ],
+    "reason": "Armes de départ des Survies F79, F92 et F97 : bot vulnérable mort en moins de 80 s avec les valeurs v1.25 (référence Hadley : 148 à 335 s). Réglage de prototype, non validé par playtest (bible 159 §6)."
+  }
 }

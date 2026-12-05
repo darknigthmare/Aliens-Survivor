@@ -1,0 +1,53 @@
+{
+  "version": "v1.26",
+  "node": "v22.23.5",
+  "ticks": 600,
+  "population": "mélange des ennemis fr_ (hors nacelles), comportements d'archétype actifs",
+  "budgetMsP95": 4.167,
+  "enemyCap": 180,
+  "survivalEnemyCap": 260,
+  "scope": "Simulation seule, une machine, sans rendu Canvas ni navigateur. Ne vaut pas mesure sur matériel cible.",
+  "rows": [
+    {
+      "requested": 100,
+      "measured": 103,
+      "meanMs": 0.301,
+      "p95Ms": 0.579,
+      "maxMs": 3.195,
+      "withinBudget": true
+    },
+    {
+      "requested": 180,
+      "measured": 175,
+      "meanMs": 0.377,
+      "p95Ms": 0.641,
+      "maxMs": 3.641,
+      "withinBudget": true
+    },
+    {
+      "requested": 260,
+      "measured": 251,
+      "meanMs": 0.455,
+      "p95Ms": 0.754,
+      "maxMs": 1.471,
+      "withinBudget": true
+    },
+    {
+      "requested": 500,
+      "measured": 478,
+      "meanMs": 0.876,
+      "p95Ms": 1.173,
+      "maxMs": 1.403,
+      "withinBudget": true
+    },
+    {
+      "requested": 1500,
+      "measured": 1449,
+      "meanMs": 3.184,
+      "p95Ms": 3.866,
+      "maxMs": 6.003,
+      "withinBudget": true
+    }
+  ],
+  "largestWithinBudget": 1449
+}

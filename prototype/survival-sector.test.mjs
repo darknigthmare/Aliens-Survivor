@@ -229,3 +229,25 @@ test("Survie drops 2 samples per adult and raises the enemy cap to 260", () => {
   assert.equal(s.enemies.length, SURVIVAL_ENEMY_CAP);
   assert.equal(restoreRun(serializeRun(s)).enemies.length, SURVIVAL_ENEMY_CAP);
 });
+
+test("v1.26: the final elite appears at 24:00 even when the horde is at the cap", () => {
+  const s = quiet(create(1, "weapon_m41a", SURVIVAL_MISSION));
+  s.p.reload = 10 ** 6;
+  s.eliteMilestones = [...SURVIVAL_ELITE_TIMES];
+  let n = 0;
+  for (let y = 2; y < ROWS - 2 && n < 400; y++) for (let x = 2; x < COLS - 2 && n < 400; x++) {
+    const c = center(x, y);
+    if (Math.hypot(c.x - s.p.x, c.y - s.p.y) < 200) continue;
+    if (addEnemy(s, "hugger", c.x, c.y)) n++;
+  }
+  assert.equal(s.enemies.length, SURVIVAL_ENEMY_CAP);
+  const kills = s.kills;
+  s.tick = 1440 * TICK - 1;
+  step(s, {x: 0, y: 0});
+  assert.ok(s.bossSpawned, "élite final apparu au plafond");
+  const boss = s.enemies.find(e => e.type === "elite" && e.finalElite);
+  assert.ok(boss);
+  assert.ok(s.enemies.length <= SURVIVAL_ENEMY_CAP);
+  assert.equal(s.kills, kills, "le contact retiré ne compte pas comme élimination");
+  assert.equal(restoreRun(serializeRun(s)).bossSpawned, true);
+});

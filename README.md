@@ -6,11 +6,18 @@
 
 **Bible v1.21 — recentrage sur le concept.** Un audit compare le dépôt au concept d'origine : un survivor-like à la *Vampire Survivors* dans l'univers Alien. La boucle tir automatique, XP, montée de niveau et évolutions existe dans Extraction et Archives, mais les parties durent 5 min, Hudson part sans arme létale et plusieurs contrats récents n'ont pas de horde. La vision, la boucle de 30 min, l'arsenal, les héros, la courbe d'XP, la méta-progression et la roadmap sont réécrits en conséquence. [Audit de cohérence](docs/bible/153_AUDIT_COHERENCE_CONCEPT_V121.md) · [Index de la bible](docs/bible/README.md)
 
+**Prototype v1.26 — une carte par film, escouades humaines, sons par arme, Dossiers.**
+- Chaque **Survie par film** a son propre secteur : 6 pièces originales inspirées du lieu (Nostromo, Fiorina 161, Auriga, LV-223, Origae-6, Renaissance), tirées par seed autour du relais et de l’extraction communs. Décor Canvas marqué « prototype ».
+- Les escouades humaines se mettent à couvert, contournent le Marine et tirent en salve sur ordre du chef.
+- Un son et un effet synthétisés par type de tir (gerbe, perforant, rafale, roquette, flamme, arc électrique, zone en fusion). Aucun échantillon importé.
+- Les 10 héros v1.25 se débloquent en Survie par un succès en jeu. 243 fiches de Dossiers classées (film, jeu, univers étendu, création originale) ; l’Exploration libre enregistre les lieux visités.
+- Un bot **vulnérable** (sans soin) mesure la difficulté : il en a résulté le réglage de 3 armes de départ et de la charge du Runner. Aucun playtest humain. [Détail et mesures](docs/bible/159_V126_SECTEURS_ESCOUADES_DOSSIERS.md)
+
 **Prototype v1.25 — la franchise en ennemis, classes USCM, armes manquantes, Survie par film.**
 - 36 nouveaux ennemis des films et des jeux licenciés (sans AvP), chacun classé film, jeu, univers étendu ou création originale. Xénos, créatures de *Prometheus* et *Covenant*, synthétiques hostiles (Ash, David, Rook…), escouades humaines (Weyland-Yutani, UPP, Seegson).
 - Bishop, Call et Walter jouables, et aussi en copies reprogrammées ennemies (création originale). Apone, Frost, Dietrich, Gorman et Ferro jouables, plus deux classes originales (Éclaireur, Technicien).
 - 16 armes manquantes : Ithaca 37, U1, M42A, SADAR, M41A-E2, incinérateur du Nostromo, aiguillon électrique, plomb de Fiorina, armes de l’Auriga, de *Prometheus*, du Covenant et de Sévastopol.
-- Une **Survie de 30 min par film** (horde du film seul, boss du film à 24:00), jouée pour l’instant sur le secteur de Hadley’s Hope. Les Archives mêlent tout.
+- Une **Survie de 30 min par film** (horde du film seul, boss du film à 24:00), jouée en v1.25 sur le secteur de Hadley’s Hope (secteurs de film en v1.26). Les Archives mêlent tout.
 - Dessins Canvas procéduraux marqués « prototype » : aucune fidélité visuelle revendiquée. Bot invulnérable seulement ; aucun playtest humain. [Franchise, classement et mesures](docs/bible/158_V125_FRANCHISE.md)
 
 **Prototype v1.24 — convoi APC, Route de la Betty, horde en monde ouvert, méta complète.**

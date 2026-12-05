@@ -12,6 +12,8 @@ import {otherWorlds} from "./world-sites.mjs";
 import {VEHICLE_TYPES} from "./world-vehicles.mjs";
 import {beginWorld,decodeWorld,encodeWorld,activeVehicle,actor,getZone,interact,boardOrLeave,flight,stepWorld,nearbyAction,vehicleNear,nextGoal,routePortal,objectivePoint,operationsLinked} from "./world-engine.mjs";
 import {loadWorldArt,drawScene,drawChart,mapProjection} from "./world-render.mjs";
+import {loadProfile,saveProfile,recordPlaceDossiers} from "./meta.mjs";
+import {worldDossier,zoneDossier} from "./dossier-sheets.mjs";
 
 prepareOfflineNavigation(()=>{
   const results = {};
@@ -285,7 +287,14 @@ function command(){
  return {x,y,turn:x,forward:-y,quiet:world.id==="renaissance" && (all.has("quiet") || $("quiet").getAttribute("aria-pressed")==="true"),sprint:all.has("sprint")||$("run").getAttribute("aria-pressed")==="true",fire:mouseFire||all.has("fire"),
    aim:pointer&&camera?Math.atan2(pointer.y/camera.scale+camera.y-p.y,pointer.x/camera.scale+camera.x-p.x):undefined};
 }
+// v1.26 (BL-COH-06c) : Dossiers de lieux (monde et zones parcourues), sans XP ni crédits.
+let placeKey="";
+function recordPlaces(){
+ const key=world.id+"|"+s.zone;if(key===placeKey)return;placeKey=key;
+ try{const {profile}=loadProfile(localStorage);if(recordPlaceDossiers(profile,[worldDossier(world.id),zoneDossier(s.zone)]).length)saveProfile(localStorage,profile);}catch{}
+}
 function frame(now){
+ recordPlaces();
  const dt=Math.min(.08,(now-(lastTime||now))/1000);lastTime=now;
  if(!paused&&!document.hidden&&!$("atlas").open&&!$("confirm").open&&s.result==="playing"){
    acc+=dt;const cmd=command(),phase=s.operations?.phase;

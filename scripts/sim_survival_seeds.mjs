@@ -80,7 +80,7 @@ if (process.argv.includes("--film")) {
         ({seed, reachedSeconds, finalLevel, kills, peakEnemiesByWindow, finalEliteSpawnedAt, extractionOpenAt, evolutions, firstEvolutionAt, seenTypes, bossSkin, wallMs}))};
   });
   console.log(JSON.stringify({
-    version: "v1.25", node: process.version, seedsPerFilm: SEEDS,
+    version: "v1.26", node: process.version, seedsPerFilm: SEEDS,
     method: "Même bot que BL-COH-01 (invulnérable, offres classées vers l'évolution, relais activé d'office, élite finale comptée vaincue 30 s après son apparition), Marine (Rain pour le F44AA) avec l'arme de départ du film.",
     limits: "Prouve la tenue structurelle (25:00 sans blocage, horde du seul film, boss du film à 24:00) ; ne mesure ni difficulté, ni plaisir, ni lisibilité, ni fidélité visuelle.",
     acceptance: {"Survie par film": {criterion: "chaque film et chaque seed : 25:00 atteint, élite finale à 24:00 avec la silhouette du boss du film, extraction à 25:00, aucune menace hors du film", passed: films.every(f => f.passed)}},

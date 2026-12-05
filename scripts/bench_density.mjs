@@ -7,11 +7,13 @@ import {benchRun, immortal} from "../prototype/density-bench.mjs";
 import {SURVIVAL_ENEMY_CAP} from "../prototype/survival.mjs";
 
 const TICKS = Number(process.argv[2] ?? 600);
+// v1.26 (BL-COH-37) : --franchise remplace les Guerriers par le mélange des ennemis fr_.
+const FRANCHISE = process.argv.includes("--franchise");
 const COUNTS = [100, ENEMY_CAP, SURVIVAL_ENEMY_CAP, 500, 1500];
 const BUDGET_MS = 1000 / TICK / 4; // a quarter of a 60 Hz frame for the simulation
 
 function measure(count) {
-  const s = benchRun(count);
+  const s = benchRun(count, {franchise: FRANCHISE});
   const samples = [];
   for (let i = 0; i < TICKS + 60; i++) {
     immortal(s);
@@ -30,7 +32,7 @@ function measure(count) {
 const rows = COUNTS.map(measure);
 const safe = rows.filter(r => r.withinBudget).map(r => r.measured);
 console.log(JSON.stringify({
-  version: "v1.22", node: process.version, ticks: TICKS, budgetMsP95: +BUDGET_MS.toFixed(3), enemyCap: ENEMY_CAP, survivalEnemyCap: SURVIVAL_ENEMY_CAP,
+  version: FRANCHISE ? "v1.26" : "v1.22", node: process.version, ticks: TICKS, population: FRANCHISE ? "mélange des ennemis fr_ (hors nacelles), comportements d'archétype actifs" : "Guerriers", budgetMsP95: +BUDGET_MS.toFixed(3), enemyCap: ENEMY_CAP, survivalEnemyCap: SURVIVAL_ENEMY_CAP,
   scope: "Simulation seule, une machine, sans rendu Canvas ni navigateur. Ne vaut pas mesure sur matériel cible.",
   rows, largestWithinBudget: safe.length ? Math.max(...safe) : 0
 }, null, 2));

@@ -12,6 +12,7 @@ import {crewAllowedIn,weaponAllowedIn} from "./survival.mjs";
 import {heroState,validHeroState} from "./heroes.mjs";
 import {SURVIVAL_MISSION,SURVIVAL_ELITE_TIMES,AMBUSH,CRATE,isSurvival,survivalEliteTimes} from "./survival.mjs";
 import {validSector} from "./survival-sector.mjs";
+import {planOfSector} from "./film-sectors.mjs";
 import {validChamber} from "./queen-chamber.mjs";
 import {BETTY_MISSION,BETTY} from "./betty.mjs";
 import {layout,eligibleEvolutions,enemyCap,levelTools,banishable} from "./core.mjs";
@@ -85,7 +86,10 @@ export function restoreRun(raw){
     require(validRunMeta(d.meta) && (META_MISSIONS.has(d.missionId) || Object.values(d.meta).every(v=>v===0)),"réquisitions permanentes");
     if (!Object.hasOwn(d,"stats")) d.stats={tier:0,elites:0,eggs:0};
     if (record(d.stats) && !Object.hasOwn(d.stats,"kinds")) d.stats.kinds=[];
-    require(record(d.stats)&&Object.keys(d.stats).sort().join()==="eggs,elites,kinds,tier"&&integer(d.stats.tier)&&integer(d.stats.elites)&&integer(d.stats.eggs)
+    // v1.26 : compteurs de déblocage ; une partie plus ancienne repart de zéro.
+    if (record(d.stats)) for (const k of ["explosive","healed","crates","acid"]) if (!Object.hasOwn(d.stats,k)) d.stats[k]=0;
+    require(record(d.stats)&&Object.keys(d.stats).sort().join()==="acid,crates,eggs,elites,explosive,healed,kinds,tier"&&integer(d.stats.tier)&&integer(d.stats.elites)&&integer(d.stats.eggs)
+      &&["explosive","healed","crates","acid"].every(k=>integer(d.stats[k]))&&d.stats.explosive<=d.kills
       &&d.stats.elites+d.stats.eggs<=d.kills&&Array.isArray(d.stats.kinds)&&d.stats.kinds.length<=40&&new Set(d.stats.kinds).size===d.stats.kinds.length
       &&d.stats.kinds.every(k=>typeof k==="string"&&k.length<=40),"statistiques de partie");
     // v1.24: directives, alert level, daily challenge. Older saves play without them.
@@ -117,7 +121,7 @@ export function restoreRun(raw){
     const sc=d.sector;
     require(record(sc)&&Object.keys(sc).length===2&&Array.isArray(sc.modules)&&Array.isArray(sc.barricades)&&
       sc.barricades.every(b=>Array.isArray(b)&&b.length===2&&b.every(integer))&&
-      ((sc.modules.length===0&&sc.barricades.length===0)||validSector(layout(),sc.modules,sc.barricades)),"secteur de Survie");
+      ((sc.modules.length===0&&sc.barricades.length===0)||validSector(layout(),sc.modules,sc.barricades,planOfSector(d.missionId,sc))),"secteur de Survie");
   } else require(d.sector===null,"secteur");
   if (d.missionId==="mission_queen_operation") {
     const ch=d.chamber;
