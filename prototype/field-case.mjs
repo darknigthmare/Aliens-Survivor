@@ -3,7 +3,7 @@ const dressingTicks = 60;
 const treatment = 4;
 const maxKitRank = 3;
 export const fieldCaseCapacity = rank => 24 + (rank - 1) * 12;
-export const carriesFieldCase = missionId => missionId === "mission_extract" || missionId === "mission_salvage";
+export const carriesFieldCase = missionId => missionId === "mission_extract" || missionId === "mission_salvage" || missionId === "mission_survival";
 export const newFieldCase = () => ({rank:1, reserve:fieldCaseCapacity(1), site:null});
 
 export function withinCaseReach(player, site, visible) {

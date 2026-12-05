@@ -120,6 +120,8 @@ L'XP des ennemis augmente de +1 toutes les 10 minutes pour compenser l'allongeme
 | 20–25 | 200–400 | 250–400 | Élites lourds | Siège |
 | 25–30 | 300–500 | 300–500 | Boss | Extraction |
 
+**[proto v1.21, mesuré]** en Survie, 10 seeds simulées plafonnent à 76–87 actifs et au niveau 31 à 25:00 ([154 §4](154_SURVIE_CAPACITES_V121.md)) : densité et XP sous cible.
+
 **[proto]** plafond `ENEMY_CAP = 180`, intervalle d'apparition `max(22, 100 − ⌊s/4⌋)` ticks. Les paliers au-delà de 180 actifs exigent la mesure de performance de 24_TECH_QA_RELEASE avant d'être activés. Si la machine de référence n'atteint pas 60 images/s, on garde la pression par la composition (plus d'élites, plus de rapides), pas en cachant des ennemis.
 
 ### 4. Directeur : la respiration

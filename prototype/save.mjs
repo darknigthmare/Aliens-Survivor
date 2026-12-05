@@ -5,6 +5,8 @@ import {SEEGSON_MISSION,BATON,STATION,SEEGSON_UPGRADES,joeWindup} from "./seegso
 import {carriesFieldCase,newFieldCase,validFieldCase,fieldCaseOffer} from "./field-case.mjs";
 import {carriesNoisemaker,noisemakerKit,lureFlight,lureDuration,reinforcedDuration,lureCapacity} from "./noisemaker.mjs";
 import {crewAllowed} from "./smartgun-crew.mjs";
+import {heroState,validHeroState} from "./heroes.mjs";
+import {SURVIVAL_MISSION,SURVIVAL_ELITE_TIMES} from "./survival.mjs";
 export const SAVE_KEY="aliens-survivor-prototype-v1";
 const VERSION=5,LAYOUT_REVISION=2,MAX_CHARS=2000000;
 const omitted=new Set(["grid","nav","navLarge","navOrigin"]);
@@ -71,8 +73,11 @@ export function restoreRun(raw){
   }
   if (carriesNoisemaker(d.missionId) && !Object.hasOwn(d,"noisemaker")) d.noisemaker=noisemakerKit();
   if (d.missionId==="mission_salvage" && !Object.hasOwn(d,"archiveRemains")) d.archiveRemains=[];
+  // v1.21: hero ability state. Older saves start with the ability ready.
+  if (!Object.hasOwn(d,"hero")) d.hero=heroState();
   const base=create(1,d.weaponId,d.missionId,d.crewId),expected=Object.keys(plain(base));
   require(expected.every(k=>Object.hasOwn(d,k))&&Object.keys(d).length===expected.length,"champs");
+  require(validHeroState(d.hero,d.tick),"capacité du héros");
   for(const k of ["seed","rng","tick","nextId","nextSpawn","kills","shot","deployReady","radarUntil","radarRange","alarmUntil"])require(integer(d[k]),k);
   require(d.seed<=0xffffffff&&d.rng>0&&d.rng<=0xffffffff&&d.nextId>0,"graine/identifiant");
   for(const k of ["paused","bossSpawned","bossDefeated","evolved"])require(typeof d[k]==="boolean",k);
@@ -102,11 +107,11 @@ export function restoreRun(raw){
   const p=d.p;
   require(p.r===base.p.r&&p.maxHp===base.p.maxHp&&p.mag===base.p.mag&&p.hp>=0&&p.hp<=p.maxHp&&integer(p.ammo)&&p.ammo<=p.mag&&integer(p.rank)&&p.rank>=1&&p.rank<=8&&integer(p.cadence)&&p.cadence<=5&&integer(p.armor)&&p.armor<=5&&integer(p.level)&&p.level>=1&&p.xp>=0&&["reload","cooldown","invuln","slow"].every(k=>integer(p[k])),"stats joueur");
   require(point(d.exit)&&d.exit.x===base.exit.x&&d.exit.y===base.exit.y&&point(d.terminal)&&d.terminal.x===base.terminal.x&&d.terminal.y===base.terminal.y&&typeof d.terminal.activated==="boolean","objectifs");
-  const caps={enemies:ENEMY_CAP,bullets:1500,enemyShots:1500,effects:300,supportWeapons:SLOT_CAP-1,zones:300,mines:12,strikes:6,eliteMilestones:5,drops:12000,acid:12000,sentries:2,chests:100,events:8,offers:3};
+  const caps={enemies:ENEMY_CAP,bullets:1500,enemyShots:1500,effects:300,supportWeapons:SLOT_CAP-1,zones:300,mines:12,strikes:6,eliteMilestones:d.missionId===SURVIVAL_MISSION?SURVIVAL_ELITE_TIMES.length:5,drops:12000,acid:12000,sentries:2,chests:100,events:8,offers:3};
   for(const [k,cap] of Object.entries(caps))require(Array.isArray(d[k])&&d[k].length<=cap,k);
   require(d.offers.every(v=>typeof v==="string"&&(station ? Object.hasOwn(SEEGSON_UPGRADES,v) : (["damage","cadence","specialization","armor","heal"].includes(v)||(v.startsWith("medical:") && fieldCaseOffer(d.fieldCase,d.p.level)===v)||(v==="noise:reserve" && d.noisemaker?.charges===0)||["equip:","rank:"].some(prefix=>v.startsWith(prefix)&&Object.hasOwn(WEAPON_DEFS,v.slice(prefix.length)))||(v.startsWith("passive:")&&PASSIVE_IDS.includes(v.slice(8))))))&&(d.state==="upgrade"?d.offers.length>0:d.offers.length===0),"choix");
   require(record(d.extraPassives)&&Object.entries(d.extraPassives).every(([id,n])=>PASSIVE_IDS.includes(id)&&id!=="passive_armor"&&id!==weaponDefinition(d.weaponId).passive&&integer(n)&&n>=1&&n<=5),"passifs");
-  require(d.eliteMilestones.every(t=>ELITE_TIMES.includes(t))&&new Set(d.eliteMilestones).size===d.eliteMilestones.length,"élites");
+  require(d.eliteMilestones.every(t=>(d.missionId===SURVIVAL_MISSION?SURVIVAL_ELITE_TIMES:ELITE_TIMES).includes(t))&&new Set(d.eliteMilestones).size===d.eliteMilestones.length,"élites");
   const equipped=new Set([d.weaponId]);for(const w of d.supportWeapons){require(record(w)&&Object.hasOwn(WEAPON_DEFS,w.weaponId)&&!equipped.has(w.weaponId),"arme secondaire");equipped.add(w.weaponId);require(w.mag===WEAPON_DEFS[w.weaponId].mag&&integer(w.ammo)&&w.ammo<=w.mag&&integer(w.rank)&&w.rank>=1&&w.rank<=8&&integer(w.reload)&&integer(w.cooldown)&&finite(w.angle)&&typeof w.evolved==="boolean","stats arme secondaire");}
   for (const [id,slot] of [[d.weaponId,d.p],...d.supportWeapons.map(w=>[w.weaponId,w])]) {
     if (id==="weapon_f44aa") require(integer(slot.lockId) && slot.lockId<d.nextId,"contact du F44AA");

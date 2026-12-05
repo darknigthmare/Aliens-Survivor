@@ -82,3 +82,17 @@ Gravité : **A** bloque l'identité du jeu ; **B** affaiblit la cohérence ; **C
 | « Pas feutrés » (COH-05) | Limité à un secteur |
 | Mélange des continuités (COH-09) | Archives seulement, avec bandeau « Simulation » |
 | Chapitres de références (COH-12) | Gel tant que la partie de 30 min n'est pas jouable, sauf asset en production |
+
+## 8. Suivi de la passe de code (5 décembre 2026)
+
+Détail et mesures : [154](154_SURVIE_CAPACITES_V121.md).
+
+| Constat | État dans le prototype |
+| --- | --- |
+| COH-01 | Contrat Survie (30 min) ajouté ; Extraction de 6 min conservée comme tranche courte |
+| COH-04 | Simulation mesurée jusqu'à 1 500 ennemis ; plafond maintenu à 180 tant que le rendu n'est pas mesuré |
+| COH-09 | Extraction et Survie limitées à *Aliens* (1986) ; Archives = simulation avec bandeau |
+| COH-10 | 7 passifs + 7 capacités actives implémentés |
+| COH-11 | `prototype_status` dans les registres, nouveau validateur en CI |
+| COH-18 | Résolu autrement que prévu : M314 conservé + M41A de secours (les dessins de Hudson tiennent le boîtier) |
+| Exercices | Regroupés sous « Entraînement » dans le sélecteur de contrat |

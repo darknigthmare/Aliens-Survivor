@@ -1,5 +1,20 @@
 # Aliens: Survivor · Guide du prototype
 
+## Jouer la v1.21 : Survie 30 min et capacités
+
+Dans **Contrat**, le groupe **Survie** propose **Survie (30 min)**, **Extraction (6 min)** et **Archives · simulation**. Les exercices sont rangés sous **Entraînement**.
+- La Survie dure 30 minutes. Les vagues montent, culminent puis s’apaisent toutes les trois minutes. Une élite arrive toutes les deux minutes.
+- L’élite finale apparaît à 24:00. L’extraction ouvre à 25:00, une fois le relais activé et l’élite abattue. À 30:00, la colonie passe en purge.
+
+Chaque personnage a un passif et une capacité. **Espace**, **LT/L2** ou le bouton **Capacité** la déclenche, puis le bouton affiche la recharge.
+- Hudson garde son détecteur et part avec un M41A de secours.
+- Rain et le F44AA ne sont proposés qu’en Archives.
+- Extraction et Survie ne présentent que des menaces d’*Aliens* (1986).
+
+Détail, valeurs et mesures : [154](../docs/bible/154_SURVIE_CAPACITES_V121.md). Les mesures se rejouent avec :
+- `node scripts/sim_survival_seeds.mjs 10` ;
+- `node scripts/bench_density.mjs 600`.
+
 ## Jouer la v1.20
 
 À l’accueil, **Le dépôt de Remus** mène à Renaissance. Prélevez le cryocarburant, réglez la température et activez les **Pas feutrés** dans la jonction. Rappelez le monte-charge sur le pont de fret. Dans **Extraction** ou **Archives**, le F44AA permet de sélectionner Rain. **H**, **RB/R1** ou le bouton de la mallette permet de poser et de reprendre les soins. [Commandes, montée de niveau et sources](../docs/bible/152_RENAISSANCE_V120.md)

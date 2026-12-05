@@ -30,6 +30,13 @@ Tant que les lots R1–R3 ne sont pas livrés, **aucun nouveau contrat narratif,
 | R7 — Continuités | P1 | Extraction mono-continuité, Archives mixte avec bandeau | Revue de contenu par chapitre |
 | R8 — Chapitre *Alien* (1979) | P2 | Nostromo, arsenal artisanal, Big Chap en boss d'évitement | Matrice de références |
 
+**État prototype v1.21** ([154](154_SURVIE_CAPACITES_V121.md)) :
+- **R1** : contrat Survie (30 min) implémenté et 10 seeds simulées sans blocage. XP et densité restent sous les cibles. Playtests filmés : 0/3.
+- **R2** : 7 passifs et 7 capacités actives implémentés et testés. Hudson part au M314 avec un M41A de secours. Partie complète par héros : non faite.
+- **R3** : benchmark de la simulation publié (1 500 ennemis tenables). Rendu navigateur non mesuré, plafond maintenu à 180.
+- **R7** : Extraction et Survie limitées à *Aliens* (1986) ; Archives marquées « SIMULATION ». Revue de contenu : à faire.
+- **R4 à R6** : non commencés.
+
 ## Jalons historiques (v0.1)
 
 | Lot | Priorité | Résultat vérifiable | État v1.20 |

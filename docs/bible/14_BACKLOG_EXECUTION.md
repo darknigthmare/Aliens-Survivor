@@ -81,3 +81,17 @@ Tickets issus de l'audit [153](153_AUDIT_COHERENCE_CONCEPT_V121.md). Statut de d
 | BL-COH-18 | COH-18 | Hudson démarre au M41A ; M314 en capacité signature | Simulation Hudson en Extraction : plus de 0 élimination en 60 s |
 | BL-COH-19 | — | Choix explicite quand plusieurs évolutions sont admissibles | Test : deux armes admissibles → panneau de choix |
 | BL-COH-20 | — | Aimant d'XP en caisse commune ; « Écarter » et « Passer » en montée de niveau | Tests unitaires + sauvegarde |
+| BL-COH-21 | 154 §4 | Densité de Survie : intervalle de base réduit, apparitions en groupe par conduit | 10 seeds : pic ≥ 200 actifs entre 20 et 25 min |
+| BL-COH-22 | 154 §5 | Benchmark de rendu navigateur à 180 / 500 / 1 500 contacts | Rapport images/s, navigateur, machine, commit |
+| BL-COH-23 | 154 §4 | Bot de simulation qui vise les évolutions | Au moins une évolution avant 15:00 sur 10 seeds |
+
+**Suivi v1.21** (prototype, preuves dans [154](154_SURVIE_CAPACITES_V121.md)) :
+
+| Ticket | État |
+| --- | --- |
+| BL-COH-01 | Partiel : mode implémenté, 10 seeds passent ; XP et densité sous cible ; playtests à faire |
+| BL-COH-04 | Partiel : simulation mesurée ; rendu à mesurer (BL-COH-22) |
+| BL-COH-09 | Fait dans le prototype : Extraction/Survie limitées à *Aliens* (1986), bandeau SIMULATION en Archives ; revue visuelle à faire |
+| BL-COH-10 | Partiel : 7 capacités testées ; partie complète par héros à faire |
+| BL-COH-11 | Fait : `prototype_status`, `backup_weapon`, `validate_prototype_v121.py` ; Rain/F44AA restent dans leur registre dédié (audits v75 gelés à 12 armes) |
+| BL-COH-18 | Fait : M314 + M41A de secours ; test « plus de 0 élimination en 60 s » |

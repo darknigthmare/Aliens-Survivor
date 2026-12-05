@@ -42,16 +42,14 @@ function sampleContracts(mission) {
   return counts;
 }
 
-test("the real wave director reaches all twenty KESTREL roles and both ranged contacts across full timed contracts",()=>{
+test("the real wave director reaches all twenty KESTREL roles in Archives and keeps Extraction inside Aliens (1986)",()=>{
   const archives=sampleContracts("mission_salvage"),outpost=sampleContracts("mission_extract");
-  for (const id of [...roles.map(r=>r.id),"warrior","egg","hugger","spitter","security_synth","elite"]) {
+  for (const id of [...roles.map(r=>r.id),"warrior","egg","hugger","spitter","security_synth","elite"])
     assert.ok(archives.get(id)>0,id+" inaccessible en Archives");
-    if(id!=="ori_pressure_hunter") assert.ok(outpost.get(id)>0,id+" inaccessible en Extraction");
-  }
+  for (const id of ["warrior","egg","hugger","elite"]) assert.ok(outpost.get(id)>0,id+" inaccessible en Extraction");
+  const film=new Set(["warrior","egg","hugger","elite","chestburster","queen"]);
+  for (const id of outpost.keys()) assert.ok(film.has(id),id+" hors continuité en Extraction");
   assert.ok(archives.get("drone")>0);
-  assert.ok(!outpost.has("drone"));
   assert.ok(!outpost.has("working_joe") && !archives.has("working_joe"));
-  assert.ok(!outpost.has("ori_pressure_hunter"));
-  assert.ok(outpost.get("warrior")>outpost.get("spitter"));
-  assert.ok(outpost.get("spitter")>outpost.get("ori_hatchling_cluster"));
+  assert.ok(outpost.get("warrior")>outpost.get("hugger"));
 });

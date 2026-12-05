@@ -99,15 +99,15 @@ Chaque passif doit avoir une info-bulle chiffrée, 5 rangs, une limite de cumul 
 
 Un héros = **arme de départ + passif signature permanent + capacité active**. Les capacités sont des adaptations de gameplay, jamais des faits des films.
 
-| Héros | Source | Arme de départ | Passif signature (cible) | Capacité active (cible) | Recharge | Prototype v1.20 |
+| Héros | Source | Arme de départ | Passif signature (cible) | Capacité active (cible) | Recharge | Prototype v1.21 |
 | --- | --- | --- | --- | --- | --- | --- |
-| Marine colonial | ORI | Au choix | +10 % XP (polyvalent) | Sprint de 2 s | 20 s | Jouable |
-| Dwayne Hicks | F86 | M41A | Cadence +1 rang gratuit | **Ordre de couverture** : 6 s, toutes les armes visent les ennemis les plus proches du héros, +20 % dégâts | 45 s | Jouable (silhouette seulement) |
-| Jenette Vasquez | F86 | M56 | +15 % dégâts contre les élites | **Feu nourri** : 5 s de cadence doublée, déplacement −30 % | 50 s | Jouable (silhouette) |
-| Mark Drake | F86 | M56 | +1 cible verrouillée | **Verrouillage lourd** : immobile, cône de suppression qui ralentit | 50 s | Jouable (silhouette) |
-| William Hudson | F86 | **M41A** (corrigé, COH-18) | Le détecteur est équipé gratuitement, hors emplacement | **Balayage M314** : révèle tout l'écran 8 s, contacts marqués +15 % dégâts reçus | 40 s | Jouable avec M314 en arme principale : **à corriger** |
-| Ellen Ripley | F86 | M240 (+ M41A fixé) | Flammes +15 % de portée | **Improvisation** : 3 grenades autour d'elle + 25 PV | 60 s | Jouable (silhouette) |
-| Rain Carradine | F24 | F44AA | +15 % vitesse en dehors du combat | **Coordination avec Andy** : 6 s de ralentissement des ennemis dans un rayon | 50 s | Jouable (Archives/Extraction) |
+| Marine colonial | ORI | Au choix | +10 % XP (polyvalent) | Sprint de 2 s | 20 s | Passif « polyvalent » + Sprint 3 s **implémentés** (154 §3) |
+| Dwayne Hicks | F86 | M41A | Cadence +1 rang gratuit | **Ordre de couverture** : 6 s, toutes les armes visent les ennemis les plus proches du héros, +20 % dégâts | 45 s | Implémenté : M41A ×0,9 d'intervalle ; ordre = +25 % dégâts, armes 20 % plus rapides (pas de ciblage forcé) |
+| Jenette Vasquez | F86 | M56 | +15 % dégâts contre les élites | **Feu nourri** : 5 s de cadence doublée, déplacement −30 % | 50 s | **Implémenté** tel quel (+15 % aussi contre la Reine) |
+| Mark Drake | F86 | M56 | +1 cible verrouillée | **Verrouillage lourd** : immobile, cône de suppression qui ralentit | 50 s | Implémenté : passif « immobile, armes 8 % plus rapides » ; verrouillage = ralenti 50 % et +15 % dégâts à moins de 220 px |
+| William Hudson | F86 | M314 + **M41A de secours** (COH-18, 154 §2) | Détection permanente à 350 px | **Balayage M314** : détection à 900 px pendant 8 s, +15 % dégâts reçus | 40 s | **Implémenté** ; le M314 reste principal pour garder ses dessins |
+| Ellen Ripley | F86 | M240 (+ M41A fixé) | Flammes +15 % de portée | **Improvisation** : 3 grenades autour d'elle + 25 PV | 60 s | Implémenté : passif M240 ×0,85 d'intervalle (pas de portée) ; Improvisation = 3 explosions + 25 PV |
+| Rain Carradine | F24 | F44AA | +15 % vitesse en dehors du combat | **Coordination avec Andy** : 6 s de ralentissement des ennemis dans un rayon | 50 s | Implémenté : vitesse +10 % permanente ; ralenti 50 % à moins de 260 px. **Archives uniquement** |
 | Sgt. Apone | F86 | M41A | +5 % dégâts par arme équipée | **Formation** : 2 Marines PNJ pendant 10 s | 60 s | Prévu |
 | Robert Frost | F86 | Grenades | Explosions +20 % de rayon | **Charges maîtrisées** : pose 3 charges | 45 s | Prévu |
 | Cpl. Dietrich | F86 | Pistolet | Soins +25 % | **Assistance** : 30 PV et purge de l'acide | 60 s | Prévu |

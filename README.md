@@ -6,7 +6,14 @@
 
 **Bible v1.21 — recentrage sur le concept.** Un audit compare le dépôt au concept d'origine : un survivor-like à la *Vampire Survivors* dans l'univers Alien. La boucle tir automatique, XP, montée de niveau et évolutions existe dans Extraction et Archives, mais les parties durent 5 min, Hudson part sans arme létale et plusieurs contrats récents n'ont pas de horde. La vision, la boucle de 30 min, l'arsenal, les héros, la courbe d'XP, la méta-progression et la roadmap sont réécrits en conséquence. [Audit de cohérence](docs/bible/153_AUDIT_COHERENCE_CONCEPT_V121.md) · [Index de la bible](docs/bible/README.md)
 
-Dans **Le dépôt de Remus**, Rain prélève du cryocarburant et traverse la jonction Remus–Romulus parmi cinq facehuggers pour rejoindre le monte-charge. En **Extraction** ou **Archives**, équipez Rain du F44AA et posez la mallette avec **H**. Les réquisitions de niveau permettent d’en augmenter la capacité ou de refaire son stock. [Parcours, équipement et références de la v1.20](docs/bible/152_RENAISSANCE_V120.md)
+**Prototype v1.21 — Survie 30 min et capacités.**
+- Nouveau contrat **Survie (30 min)** : vagues qui respirent, élite finale à 24:00, extraction à 25:00.
+- Chaque personnage a un passif et une capacité (Espace, LT/L2).
+- Hudson part avec un M41A de secours.
+- Extraction et Survie ne mélangent plus les continuités ; les Archives sont signalées comme simulation, et les exercices sont regroupés sous « Entraînement ».
+- 10 seeds simulées atteignent 25:00 sans blocage. Le rythme d'XP et la densité restent sous les cibles et aucun playtest humain n'a encore eu lieu. [Survie, capacités et mesures](docs/bible/154_SURVIE_CAPACITES_V121.md)
+
+Dans **Le dépôt de Remus**, Rain prélève du cryocarburant et traverse la jonction Remus–Romulus parmi cinq facehuggers pour rejoindre le monte-charge. En **Archives**, équipez Rain du F44AA et posez la mallette avec **H**. Les réquisitions de niveau permettent d’en augmenter la capacité ou de refaire son stock. [Parcours, équipement et références de la v1.20](docs/bible/152_RENAISSANCE_V120.md)
 
 Dans **La route de la Betty**, la fuite se poursuit au-delà du quai. Esquivez la charge du nageur des cuisines, montez dans la soute et larguez les amarres depuis le cockpit. Dans les contrats **Extraction** et **Archives**, Ripley avec son M240, Hicks au M41A et Hudson au M314 rejoignent Vasquez et Drake. À Sévastopol, le bruiteur détourne les Working Joes pendant la remise en service du tram. [Équipage, équipements et expédition v1.19](docs/bible/151_EQUIPAGE_BETTY_V119.md)
 

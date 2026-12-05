@@ -5,6 +5,8 @@ import {crewAllowed,defaultCrew} from "./smartgun-crew.mjs";
 import {carriesFieldCase,newFieldCase,useFieldCase,treatAtCase,fieldCaseOffer,replenishFieldCase} from "./field-case.mjs";
 import {carriesNoisemaker,noisemakerKit,lureFlight,lureDuration,reinforcedDuration,lurePulse,lureCapacity,investigatesLure} from "./noisemaker.mjs";
 import {signalField} from "./field-cues.mjs";
+import {heroState,heroDefinition,triggerHero,heroDamageFactor,heroIntervalFactor,heroSpeedFactor,heroEnemySpeedFactor,heroRadar} from "./heroes.mjs";
+import {SURVIVAL_MISSION,SURVIVAL,SURVIVAL_ELITE_TIMES,RUN_MISSIONS,singleContinuity,survivalNeeded,survivalSpawnInterval,survivalXpBonus,f86Type} from "./survival.mjs";
 export const EGG_HATCH_TICKS = 75;
 export const HUGGER_MOTION = Object.freeze({
   coil: 30, leap: 14, recover: 30, leapStep: 6, readyDistance: 82, strideTicks: 16
@@ -59,6 +61,7 @@ export const ELITE_TIMES=Object.freeze([75,120,165,210,255]);
 export const MISSION_DEFS=Object.freeze({
   [SEEGSON_MISSION]:{label:"Transit de maintenance",requiredCaches:0,starter:BATON},
   [QUEEN_MISSION]:{label:"Chambre de la Reine",requiredCaches:0,starter:"weapon_m41a"},
+  [SURVIVAL_MISSION]:{label:"Survie (30 min)",requiredCaches:0},
   mission_extract:{label:"Extraction",requiredCaches:0},
   mission_salvage:{label:"Récupération des archives",requiredCaches:2},
   mission_hangar_patrol:{label:"Patrouille du hangar",requiredCaches:0,starter:"weapon_m41a"},
@@ -246,6 +249,7 @@ export function canExtract(s){
   if (s.missionId === "mission_containment") return s.containment.phase === "secured";
   if (s.missionId === "mission_sentry_drill") return s.drillWave === 2 && s.enemies.length === 0;
   if (s.missionId === "mission_egg_drill") return !s.enemies.some(enemy => enemy.type === "egg");
+  if (s.missionId === SURVIVAL_MISSION) return s.tick>=SURVIVAL.extractAt*TICK&&s.bossDefeated&&s.terminal.activated;
   return s.tick>=DURATION*TICK&&s.bossDefeated&&s.terminal.activated&&
     cacheCount(s)>=MISSION_DEFS[s.missionId].requiredCaches;
 }
@@ -325,6 +329,11 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
     s.nextSpawn = 0;
     event(s, "Déployez la sentinelle dans le hangar pour lancer l’exercice.");
   }
+  s.hero=heroState();
+  // A starting kit that cannot kill gets a backup rifle in build-loop missions (bible 07 §1).
+  // Hudson always carries it; in Survie every non-lethal kit does. The menu hides the others.
+  if (RUN_MISSIONS.has(missionId) && WEAPON_DEFS[weaponId]?.damage===0 &&
+    (crewId==="william_hudson" || missionId===SURVIVAL_MISSION)) equipWeapon(s,"weapon_m41a");
   rebuildNav(s);return s;
 }
 export const ARCHIVE_REMAINS = Object.freeze({collapse:24,lifetime:360,cap:24});
@@ -394,6 +403,7 @@ function spawn(s,type,extra={}){
   const e=addEnemy(s,type,v.x,v.y);if(!e)return false;Object.assign(e,extra);return true;
 }
 export const needed=p=>8+6*(p.level-1)+Math.max(0,p.level-3)*4;
+export const xpNeeded=s=>s.missionId===SURVIVAL_MISSION?survivalNeeded(s.p.level):needed(s.p);
 export function passiveRank(s,id){
   if(id==="passive_armor")return s.p.armor;
   if(id===weaponDefinition(s.weaponId).passive)return s.weaponId==="weapon_m41a"?s.p.cadence:s.specialization;
@@ -562,13 +572,15 @@ function kill(s,e){
     return;
   }
   if (s.missionId === "mission_warrior_drill" && e.type === "warrior") s.warriorDrill = "neutralized";
-  s.drops.push({x:e.x,y:e.y,xp:e.xp});
+  s.drops.push({x:e.x,y:e.y,xp:e.xp+(s.missionId===SURVIVAL_MISSION&&e.xp>0?survivalXpBonus(s.tick/TICK):0)});
   if(e.type!=="egg"&&e.type!=="hugger"&&e.type!=="security_synth")s.acid.push({x:e.x,y:e.y,r:e.type==="elite"?35:23,until:s.tick+240});
   if(e.type==="elite"){if(e.finalElite!==false)s.bossDefeated=true;s.chests.push({x:e.x,y:e.y});event(s,e.finalElite===false?"Élite intermédiaire neutralisé. Coffre disponible.":"Élite final neutralisé. Coffre disponible.");}
 }
 // The acid-gland reaction is triggered by DAMAGE DURING WINDUP, never by mere proximity.
 function hurtEnemy(s,e,amount,source=null){
   if(e.dead||amount<=0)return;
+  const heroFactor=heroDamageFactor(s,e,s.p);
+  if (heroFactor!==1) amount=Math.max(1,Math.round(amount*heroFactor));
   if (e.type==="queen" && s.queen.action==="stagger") amount=Math.ceil(amount*1.5);
   if(e.type==="ori_acid_ambusher"&&e.windup>0){
     e.windup=0;e.spitReady=s.tick+120;
@@ -656,7 +668,7 @@ function fireWeapon(s,id,state,evolved,manualReload=false){
       p.marineHeading = state.angle;
       p.marineLastShot = s.tick;
     }
-    state.cooldown=Math.max(5,w.interval-(id==="weapon_m41a"?rank:0));
+    state.cooldown=Math.max(5,Math.round((w.interval-(id==="weapon_m41a"?rank:0))*heroIntervalFactor(s,id)));
     if (tracking) {
       if (tracked && evolved) state.cooldown=7;
       state.lockId=target.id;
@@ -957,16 +969,33 @@ function advanceQueenContract(s,interact) {
   }
 }
 
+export function useHeroAbility(s){
+  const p=s.p;
+  const used=triggerHero(s,{
+    improvise:()=>{
+      for(let i=0;i<3;i++){
+        const a=i*2*Math.PI/3,b={x:p.x+Math.cos(a)*60,y:p.y+Math.sin(a)*60,damage:40,blast:60};
+        if(floor(s.grid,b.x,b.y)&&clearLine(s.grid,p,b))explode(s,b);
+      }
+      p.hp=Math.min(p.maxHp,p.hp+25);
+    },
+    sweep:(range,duration)=>{s.radarUntil=s.tick+duration;s.radarRange=range;signalField(s,"tracker",p.x,p.y);}
+  });
+  if(used)event(s,"Capacité : "+heroDefinition(s.crewId).active.label);
+  return used;
+}
 export function step(s,input={}){
   if(s.state!=="run"||s.paused)return;
   const p=s.p;s.tick++;
   if (s.archiveRemains?.length && s.tick-s.archiveRemains[0].at>=ARCHIVE_REMAINS.lifetime)
     s.archiveRemains=s.archiveRemains.filter(body=>s.tick-body.at<ARCHIVE_REMAINS.lifetime);
+  if(input.ability)useHeroAbility(s);
+  heroRadar(s);
   if(input.deploy)deploy(s);p.invuln=Math.max(0,p.invuln-1);p.slow=Math.max(0,p.slow-1);
   if(s.zones.some(z=>z.kind==="resin"&&z.until>s.tick&&dist(z,p)<z.r+p.r&&clearLine(s.grid,z,p)))p.slow=Math.max(p.slow,25);
   let dx=Number(input.x)||0,dy=Number(input.y)||0;let mag=Math.hypot(dx,dy);
   if (mag > 0) {
-    const oldX = p.x, oldY = p.y, speed = (p.slow ? 105 : 180) / (TICK * Math.max(1,mag));
+    const oldX = p.x, oldY = p.y, speed = (p.slow ? 105 : 180) * heroSpeedFactor(s) / (TICK * Math.max(1,mag));
     move(s.grid,p,dx*speed,dy*speed);
     const travel = Math.hypot(p.x-oldX,p.y-oldY);
     if (travel > 0) {
@@ -996,7 +1025,10 @@ export function step(s,input={}){
   const eggDrill = s.missionId === "mission_egg_drill";
   const sentryDrill = s.missionId === "mission_sentry_drill";
   const containment = s.missionId === "mission_containment";
-  const survival = s.missionId === "mission_extract" || s.missionId === "mission_salvage";
+  const survival = s.missionId === "mission_extract" || s.missionId === "mission_salvage" || s.missionId === SURVIVAL_MISSION;
+  const longRun = s.missionId === SURVIVAL_MISSION;
+  if (longRun && s.tick===SURVIVAL.extractAt*TICK) event(s,"25:00 — fenêtre d’extraction ouverte si l’élite final est neutralisé.");
+  if (longRun && s.tick===SURVIVAL.duration*TICK) event(s,"30:00 — PURGE : la colonie est perdue. Évacuez.");
   if (s.missionId === "mission_hangar_patrol" && input.interact && !s.terminal.activated &&
       dist(p,s.terminal) < 48 && clearLine(s.grid,p,s.terminal)) {
     s.terminal.activated = true;
@@ -1040,12 +1072,14 @@ export function step(s,input={}){
       seconds>65 && roll>=.55 && roll<.58?"ori_hatchling_cluster":
       seconds>60&&roll<.36?"hugger":seconds>20&&roll<.45?"egg":
       s.missionId==="mission_salvage" && s.nextId % 3===1 ? "drone" : "warrior";
-    if(s.enemies.length<ENEMY_CAP-1)spawn(s,type);
-    const interval=Math.max(22,100-Math.floor(seconds/4));
+    const kind=singleContinuity(s.missionId)?f86Type(seconds,roll,s.enemies.filter(e=>e.type==="egg"&&!e.dead).length,alarm,longRun):type;
+    if(s.enemies.length<ENEMY_CAP-1)spawn(s,kind);
+    const interval=longRun?survivalSpawnInterval(seconds):Math.max(22,100-Math.floor(seconds/4));
     s.nextSpawn=s.tick+(alarm?Math.max(14,Math.floor(interval*.65)):interval);
   }
-  if(survival && seconds>=300&&!s.bossSpawned&&spawn(s,"elite",{finalElite:true})){s.bossSpawned=true;event(s,"ALERTE : élite final détecté.");}
-  else if(survival && seconds<300){const due=ELITE_TIMES.find(t=>seconds>=t&&!s.eliteMilestones.includes(t));if(due!==undefined&&spawn(s,"elite",{finalElite:false,hp:100+due/3})){s.eliteMilestones.push(due);event(s,"ALERTE : élite intermédiaire détecté.");}}
+  const bossAt=longRun?SURVIVAL.bossAt:300,eliteTimes=longRun?SURVIVAL_ELITE_TIMES:ELITE_TIMES;
+  if(survival && seconds>=bossAt&&!s.bossSpawned&&spawn(s,"elite",longRun?{finalElite:true,hp:SURVIVAL.bossHp}:{finalElite:true})){s.bossSpawned=true;event(s,"ALERTE : élite final détecté.");}
+  else if(survival && seconds<bossAt){const due=eliteTimes.find(t=>seconds>=t&&!s.eliteMilestones.includes(t));if(due!==undefined&&spawn(s,"elite",{finalElite:false,hp:100+due/3})){s.eliteMilestones.push(due);event(s,"ALERTE : élite intermédiaire détecté.");}}
   // Armored adults turn deliberately rather than instantly tracking every bullet.
   for(const e of s.enemies)if(e.type==="ori_slag_bulwark"&&!e.debrisWindup&&s.tick%15===0)
     e.facingAngle=Math.atan2(p.y-e.y,p.x-e.x);
@@ -1434,7 +1468,7 @@ export function step(s,input={}){
         e.type==="ori_drain_skimmer"?(inFloodZone(e.x,e.y)?126:51):
         e.type==="ori_flood_warrior"?(inFloodZone(e.x,e.y)?50:38):
         e.type==="ori_thermal_scout"&&e.thermalMarkUntil>s.tick?e.speed*1.35:e.speed;
-      const amount=Math.min(l,rawSpeed/TICK);move(s.grid,e,(dest.x-e.x)/l*amount,(dest.y-e.y)/l*amount);}
+      const amount=Math.min(l,rawSpeed*heroEnemySpeedFactor(s,e)/TICK);move(s.grid,e,(dest.x-e.x)/l*amount,(dest.y-e.y)/l*amount);}
     if (e.type==="queen") {
       if (e.x!==oldX || e.y!==oldY) {
         s.queen.heading=Math.atan2(e.y-oldY,e.x-oldX);
@@ -1497,7 +1531,7 @@ export function step(s,input={}){
   if(s.state==="dead")return;
   if(input.interact && survival){if(!s.terminal.activated&&dist(p,s.terminal)<48&&clearLine(s.grid,p,s.terminal)){s.terminal.activated=true;signalField(s,"radio",s.terminal.x,s.terminal.y);event(s,"Relais activé.");}else if(!interactCache(s))evolve(s);}
   if(canExtract(s)&&dist(p,s.exit)<40&&input.interact){s.state="won";signalField(s,"extract",s.exit.x,s.exit.y);event(s,"Extraction réussie.");return;}
-  if(p.xp>=needed(p)){p.xp-=needed(p);p.level++;
+  if(p.xp>=xpNeeded(s)){p.xp-=xpNeeded(s);p.level++;
     s.offers=upgradeOffers(s);
     signalField(s,"rankUp",p.x,p.y);
     s.state="upgrade";}

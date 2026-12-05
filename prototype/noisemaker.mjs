@@ -1,4 +1,4 @@
-const compatibleMissions = new Set(["mission_seegson_lockdown","mission_extract","mission_salvage"]);
+const compatibleMissions = new Set(["mission_seegson_lockdown","mission_extract","mission_salvage","mission_survival"]);
 export const carriesNoisemaker = missionId => compatibleMissions.has(missionId);
 export const lureCapacity = 2;
 export const lureFlight = 20;

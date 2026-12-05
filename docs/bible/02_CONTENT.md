@@ -12,9 +12,9 @@
 | Cpl. Dwayne Hicks | F86 | M41A | Balistique, commandement | Jouable | Pas d'armure inventée |
 | Pvt. Jenette Vasquez | F86 | M56 | Anti-élite, saturation | Jouable | Harnais et canon à respecter |
 | Pvt. Mark Drake | F86 | M56 | Suppression, contrôle | Jouable | Se distinguer de Vasquez |
-| Pvt. William Hudson | F86 | **M41A** + M314 en capacité | Détection, embuscades | Jouable, mais au M314 seul (**COH-18**) | Le détecteur ne tue pas |
+| Pvt. William Hudson | F86 | M314 + **M41A de secours** | Détection, embuscades | Jouable ; M41A de secours depuis v1.21 (COH-18 résolu, 154 §2) | Le détecteur ne tue pas |
 | Ellen Ripley | F79/F86 | M240 fixé au M41A | Incendiaire, survie | Jouable (tenue de la descente au nid) | Équipement selon la séquence |
-| Rain Carradine | F24 | F44AA | Mobilité, contrôle | Jouable en Extraction/Archives | **Archives uniquement** à terme (COH-09) |
+| Rain Carradine | F24 | F44AA | Mobilité, contrôle | Jouable en Archives seulement (v1.21) | Masqué en Extraction et Survie (COH-09) |
 | Sgt. Apone | F86 | M41A | Escouade | Prévu | Silhouette et casque propres |
 | Pvt. Robert Frost | F86 | Grenades | Explosifs | Prévu | Vérifier l'équipement vu |
 | Cpl. Dietrich | F86 | Pistolet | Soins | Prévu | Vérifier les armes vues |
@@ -30,7 +30,7 @@
 **PNJ** : Andy (F24), au pupitre de Renaissance, n'est pas jouable.
 Les simulations Archives permettent de jouer des personnages qui ne coexistent pas. Les morts de l'histoire originale ne sont jamais réécrites comme des faits.
 
-**Écart registre** : `data/characters.json` ne contient ni Rain ni les techniciens, et donne le M41A à Hudson alors que le prototype lui donne le M314 (BL-COH-11).
+**Registres (v1.21)** : `data/characters.json` et `data/weapons.json` portent un champ `prototype_status` ; Hudson y part au M314 avec `backup_weapon: weapon_m41a`. Rain, le F44AA, la mallette et le bruiteur restent dans leurs registres dédiés (`rain-carradine.v120.json`, `field-case.v120.json`, `noisemaker.v119.json`) : les audits v75 gelés comptent exactement 12 armes dans `weapons.json`. Les capacités et la Survie sont dans `data/prototype-v121.json`, vérifié contre le code par `scripts/validate_prototype_v121.py`.
 
 ## Bestiaire par écosystème
 | Catégorie | Référence | Comportement | Asset minimum |
