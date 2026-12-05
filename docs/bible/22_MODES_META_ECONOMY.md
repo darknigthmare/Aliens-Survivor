@@ -101,3 +101,11 @@ Profil, déblocages, réquisitions, réglages, partie suspendue, version du cont
 - Un nouveau profil peut terminer Hadley's Hope en Recrue sans aucune réquisition.
 - Toutes les conditions de déblocage sont affichées dans les Archives avant d'être remplies.
 - Rembourser toutes les réquisitions restitue exactement les crédits dépensés.
+
+## 11. Expéditions (décision du 5 décembre 2026)
+
+| Forme | Déblocage | Récompenses |
+| --- | --- | --- |
+| Expédition de survie | Extraire une fois du secteur concerné | Comme la Survie, ×1,2 crédits pour la durée plus longue |
+| Carte de campagne | Dès le départ | Aucune : c'est le menu des secteurs |
+| Exploration libre | Dès le départ | Dossiers de lieux uniquement ; ni XP ni crédits |

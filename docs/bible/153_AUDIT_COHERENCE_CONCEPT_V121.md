@@ -35,17 +35,17 @@ Gravité : **A** bloque l'identité du jeu ; **B** affaiblit la cohérence ; **C
 | --- | --- | --- | --- | --- |
 | COH-01 | A | Une partie de survie dure environ 6 min. | `core.mjs` : élite final à 300 s | Le format de référence redevient 30 min (Survie) et 15 min (Opération). La tranche de 6 min reste un banc d'essai, nommé comme tel. |
 | COH-02 | A | Seuls 2 contrats sur 9 (Extraction, Récupération des archives) génèrent une horde continue (`survival` dans `core.mjs`). Les 7 autres n'offrent que quelques ennemis scriptés, donc très peu d'XP et de montées de niveau. Les 5 expéditions (`world-engine.mjs`) n'ont ni XP ni montée de niveau. | `MISSION_DEFS`, `core.mjs` l. 999, `world-*.mjs` | Règle « pas de mode sans build » (01_GAMEPLAY §2). Les exercices deviennent des tutoriels ; les contrats narratifs reçoivent une phase de horde ou passent en mode Récit, hors cœur. |
-| COH-03 | A | Visée à la souris et tir au clic en expédition. | 147_EXPEDITIONS_V114 | Tir automatique partout. La visée manuelle reste une option d'accessibilité ou du mode Vétéran. |
+| COH-03 | A | Visée à la souris et tir au clic en expédition. | 147_EXPEDITIONS_V114 | Tir automatique en Expédition de survie et dans tous les modes de rang 1–3. La visée manuelle reste une option d'accessibilité, du mode Vétéran, et le réglage par défaut de l'Exploration libre. |
 | COH-04 | A | Plafond de 180 ennemis, aucune mesure de performance à 500/1 500. | `ENEMY_CAP=180` | Cible de densité par phase (11_SYSTEMES §4). Benchmark obligatoire avant d'augmenter le plafond. |
 | COH-18 | A | Hudson part en Extraction/Archives avec le M314 comme arme principale. Le détecteur inflige 0 dégât : aucune élimination, donc aucune XP. Simulation `create(7,"weapon_motion_tracker","mission_extract","william_hudson")` sans déplacement : mort à 1 187 ticks (≈20 s), 0 élimination. Avec le même scénario, Hicks (M41A) et Ripley (M240) font plus de 50 éliminations. | `weapon_motion_tracker.damage:0`, 151_EQUIPAGE_BETTY_V119 | Une arme de départ doit tuer. Hudson part au M41A avec le M314 comme **capacité signature** (balayage révélateur). Le détecteur reste une arme de soutien prise en montée de niveau. |
-| COH-05 | B | Mécanique d'infiltration « Pas feutrés » (Remus). | 152_RENAISSANCE_V120 | Autorisée seulement comme modificateur ponctuel d'un secteur. Jamais comme mode de résolution principal : le joueur d'un survivor-like ne doit pas avoir intérêt à éviter le combat pendant toute une partie. |
-| COH-06 | B | Conduite de véhicules et vol en dropship dans un monde de 4 000 × 3 100 m. | 147_EXPEDITIONS_V114 | Les expéditions deviennent la **carte de campagne** (méta) : on y choisit le secteur, puis la partie se joue en survie. Les véhicules deviennent des armes de soutien (`weapon_apc_support`) ou des points d'extraction. |
+| COH-05 | B | Mécanique d'infiltration « Pas feutrés » (Remus). | 152_RENAISSANCE_V120 | **Validé par le propriétaire.** Autorisée seulement comme modificateur ponctuel d'un secteur. Jamais comme mode de résolution principal : le joueur d'un survivor-like ne doit pas avoir intérêt à éviter le combat pendant toute une partie. |
+| COH-06 | B | Conduite de véhicules et vol en dropship dans un monde de 4 000 × 3 100 m. | 147_EXPEDITIONS_V114 | **Validé par le propriétaire : trois formes en parallèle.** (1) Expédition de survie : horde, XP, montée de niveau, tir automatique ; véhicules en soutien (`weapon_apc_support`) ou en extraction. (2) Carte de campagne : choix du secteur avant une Survie ou une Opération. (3) Exploration libre : mode bonus, conduite et vol, visée manuelle, sans build. |
 | COH-07 | B | Aucune progression entre les parties. | Pas de profil persistant | Méta « Réquisitions » et « Dossiers » (22_MODES_META_ECONOMY). |
 | COH-08 | B | Une seule carte de survie, fixe. | `layout()` dans `core.mjs` | Carte par secteur, blocs fixes et modules (18_PROCEDURAL_LEVEL_DESIGN). |
-| COH-09 | B | Mélange de continuités dans Extraction. | Rain/F44AA, Spitter, rôles KESTREL, `security_synth` | Extraction = un chapitre, une continuité. Archives = simulation mixte annoncée à l'écran. |
+| COH-09 | B | Mélange de continuités dans Extraction. | Rain/F44AA, Spitter, rôles KESTREL, `security_synth` | **Validé par le propriétaire.** Extraction = un chapitre, une continuité. Archives = simulation mixte annoncée à l'écran. |
 | COH-10 | B | Capacités de héros de 07_ABILITIES non implémentées ; les héros ne diffèrent que par l'arme. | `crewId` ne modifie aucune statistique | Chaque héros reçoit un passif signature et une capacité active (07_ABILITIES §5). |
 | COH-11 | B | Registres en retard sur le prototype. | Rain, F44AA, mallette, bruiteur absents de `characters.json`/`weapons.json` ; Hudson part au M41A dans le registre et au M314 en jeu | Fiches ajoutées dans 02_CONTENT et 07_ABILITIES. Mise à jour JSON reportée en BL-COH-11 : le validateur impose `spec_only` et doit d'abord accepter un champ `prototype_status`. |
-| COH-12 | C | La recherche documentaire domine la production (≈110 chapitres d'audit). | Index de la bible | Gel des nouveaux chapitres d'audit tant que la boucle de 30 min n'est pas jouable, sauf pour un asset en production. |
+| COH-12 | C | La recherche documentaire domine la production (≈110 chapitres d'audit). | Index de la bible | **Validé par le propriétaire.** Gel des nouveaux chapitres d'audit tant que la boucle de 30 min n'est pas jouable, sauf pour un asset en production. |
 | COH-13 | C | Chapitres fondateurs 00–06 datés v0.1 (« seul README dans le dépôt »). | 05_ROADMAP | Réécrits en v1.21. |
 | COH-14 | C | Ébauches 22–34 de 2 à 5 lignes. | Index | 22 réécrit ; les autres sont signalées dans l'index avec leur chapitre de rattachement. |
 | COH-15 | C | Deux chapitres numérotés 121, aucun 122. | `121_ALL_MEDIA_*` | Conservés pour ne pas casser les liens ; signalés dans l'index. |
@@ -73,3 +73,12 @@ Gravité : **A** bloque l'identité du jeu ; **B** affaiblit la cohérence ; **C
 ## 6. Fichiers modifiés par cette passe
 
 `00_VISION.md`, `01_GAMEPLAY.md`, `02_CONTENT.md`, `05_ROADMAP.md`, `06_CANON.md`, `07_ABILITIES.md`, `11_SYSTEMES_EQUILIBRAGE.md`, `14_BACKLOG_EXECUTION.md`, `22_MODES_META_ECONOMY.md`, nouvel index `docs/bible/README.md`, `README.md`.
+
+## 7. Décisions du propriétaire (5 décembre 2026)
+
+| Question | Décision |
+| --- | --- |
+| Rôle des expéditions (COH-03, COH-06) | Les trois formes en parallèle : Expédition de survie (rang 1), Carte de campagne et Exploration libre (rang 4) |
+| « Pas feutrés » (COH-05) | Limité à un secteur |
+| Mélange des continuités (COH-09) | Archives seulement, avec bandeau « Simulation » |
+| Chapitres de références (COH-12) | Gel tant que la partie de 30 min n'est pas jouable, sauf asset en production |

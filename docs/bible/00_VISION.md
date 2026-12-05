@@ -59,8 +59,12 @@ Cette règle est un pilier de design, pas un réglage : elle doit être vérifia
 | 1 | **Survie** | Le jeu. 30 min, un secteur, extraction. | Oui, intégralement |
 | 2 | **Opération** | Partie de 12–18 min avec objectifs scénarisés (Chambre de la Reine, Route de la Betty…). | Oui : horde continue + montée de niveau ; les objectifs s'ajoutent, ne remplacent pas |
 | 3 | **Archives** | Simulation mixte, toutes continuités, déblocages croisés. | Oui |
-| 4 | **Carte de campagne** (anciennes « expéditions ») | Choix du secteur, progression du chapitre, véhicules en décor ou en soutien. | Non : c'est un menu jouable, pas un mode de combat |
+| 1 | **Expédition de survie** | Le monde ouvert d'expédition (Hadley 17 secteurs, Fiorina, Planète 4, Nostromo, Sévastopol) joué avec horde continue, XP et montée de niveau. Les véhicules sont des soutiens ou des points d'extraction. | Oui, intégralement, tir automatique |
+| 4 | **Carte de campagne** | Le même monde sert de menu jouable : on y choisit le secteur, puis la partie se lance en Survie ou en Opération. | Non : navigation, pas de combat |
+| 4 | **Exploration libre** | Mode bonus : parcourir les mondes à pied, en M577 ou en UD-4L, visée manuelle permise. Aucune progression de build ; récompenses limitées aux Dossiers de lieux. | Non : explicitement hors du cœur du jeu |
 | 5 | **Exercices** | Tutoriels d'une mécanique (éclosion, Guerrier, sentinelle, Chestburster). | Non : moins de 3 min, mécanique isolée |
+
+**Décision du propriétaire (5 décembre 2026)** : les expéditions existent sous ces trois formes en parallèle. Elles partagent la même carte, les mêmes décors et la même sauvegarde de position, mais chaque forme déclare son rang.
 
 Tout nouveau contenu déclare son rang. Un contenu de rang 1–3 sans horde continue ni montée de niveau est refusé.
 
@@ -112,8 +116,8 @@ Le banc d'essai actuel (élite final à 5 min) est une **tranche verticale**, pa
 
 - Ni un clone visuel ni un fork technique de *Vampire Survivors*.
 - Ni un jeu d'infiltration : l'évitement est un outil ponctuel, jamais la solution principale d'une partie.
-- Ni un twin-stick shooter : la visée manuelle est une option, pas une exigence.
-- Ni un jeu de conduite ou de vol : les véhicules sont des soutiens, des décors ou des points d'extraction.
+- Ni un twin-stick shooter : la visée manuelle est une option, pas une exigence (seule l'Exploration libre l'utilise par défaut).
+- Ni un jeu de conduite ou de vol : hors Exploration libre, les véhicules sont des soutiens, des décors ou des points d'extraction.
 - Ni un RPG à inventaire lourd, ni un metroidvania.
 - Ni une copie de *Tantalus Frontier* : conventions partagées, moteur et rendu dédiés.
 - Ni une distribution de captures de films transformées en sprites.

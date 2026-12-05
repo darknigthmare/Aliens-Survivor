@@ -17,7 +17,7 @@ Audit complet : [153_AUDIT_COHERENCE_CONCEPT_V121](153_AUDIT_COHERENCE_CONCEPT_V
 
 ## Recentrage v1.21 : priorités
 
-Tant que les lots R1–R3 ne sont pas livrés, **aucun nouveau contrat narratif, monde d'expédition ou chapitre d'audit de références** n'est ouvert, sauf pour un asset en production.
+Tant que les lots R1–R3 ne sont pas livrés, **aucun nouveau contrat narratif, monde d'expédition ou chapitre d'audit de références** n'est ouvert, sauf pour un asset en production (décision du propriétaire du 5 décembre 2026).
 
 | Lot | Priorité | Résultat vérifiable | Contrôle |
 | --- | --- | --- | --- |
@@ -26,7 +26,7 @@ Tant que les lots R1–R3 ne sont pas livrés, **aucun nouveau contrat narratif,
 | R3 — Densité | P0 | Benchmark 500 ennemis, plafond relevé selon la mesure, pooling | Rapport de performance publié |
 | R4 — Méta | P0 | Profil, crédits, 9 réquisitions, déblocages des héros | Création de profil, mort, extraction, remboursement |
 | R5 — Opérations | P1 | Chambre de la Reine et Route de la Betty avec horde continue et montée de niveau | Règle « pas de mode sans build » |
-| R6 — Carte de campagne | P1 | Les expéditions deviennent le choix de secteur ; tir automatique | Parcours manette |
+| R6 — Expéditions en trois formes | P1 | Expédition de survie (horde, XP, tir auto), Carte de campagne (choix du secteur) et Exploration libre (bonus, visée manuelle) sur la même carte | Parcours manette des trois formes ; Expédition de survie terminable sans touche de tir |
 | R7 — Continuités | P1 | Extraction mono-continuité, Archives mixte avec bandeau | Revue de contenu par chapitre |
 | R8 — Chapitre *Alien* (1979) | P2 | Nostromo, arsenal artisanal, Big Chap en boss d'évitement | Matrice de références |
 

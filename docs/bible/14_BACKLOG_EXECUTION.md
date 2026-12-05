@@ -67,10 +67,12 @@ Tickets issus de l'audit [153](153_AUDIT_COHERENCE_CONCEPT_V121.md). Statut de d
 | --- | --- | --- | --- |
 | BL-COH-01 | COH-01 | Mode Survie de 30 min sur Hadley's Hope | 10 seeds simulées atteignent 25:00 sans blocage ; extraction ouverte à 25:00 ; boss avant 30:00 |
 | BL-COH-02 | COH-02 | Horde continue + montée de niveau dans Chambre de la Reine et Route de la Betty | Au moins 10 montées de niveau dans une Opération de 15 min |
-| BL-COH-03 | COH-03 | Tir automatique dans les expéditions ; visée manuelle en option | Expédition terminable sans touche de tir |
+| BL-COH-03 | COH-03 | Tir automatique en Expédition de survie ; visée manuelle par défaut en Exploration libre seulement | Expédition de survie terminable sans touche de tir |
 | BL-COH-04 | COH-04 | Benchmark 100/500/1 500 ennemis | Rapport : images/s, ms par tick, machine, navigateur, commit |
 | BL-COH-05 | COH-05 | « Pas feutrés » limité à un secteur | Aucune partie ne peut se terminer sans combattre en Survie |
-| BL-COH-06 | COH-06 | Carte de campagne : expédition → choix de secteur → Survie | Un secteur choisi lance la partie correspondante |
+| BL-COH-06a | COH-06 | Expédition de survie : horde continue, XP, montée de niveau, véhicules en soutien ou extraction | Au moins 15 montées de niveau sur une expédition de Hadley |
+| BL-COH-06b | COH-06 | Carte de campagne : choix d'un secteur → Survie ou Opération | Un secteur choisi lance la partie correspondante |
+| BL-COH-06c | COH-06 | Exploration libre : mode bonus étiqueté, sans build, Dossiers de lieux | Le mode n'apparaît pas dans les modes de rang 1–3 et ne donne ni XP ni crédits |
 | BL-COH-07 | COH-07 | Profil méta, crédits, réquisitions, déblocages (22_MODES) | Critères de 22 §10 |
 | BL-COH-08 | COH-08 | Carte de Survie par secteur, blocs fixes + modules | Graphe de circulation valide sur 100 seeds |
 | BL-COH-09 | COH-09 | Extraction mono-continuité ; bandeau « Simulation » en Archives | Revue : aucun élément hors continuité en Extraction |
