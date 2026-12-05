@@ -5,6 +5,10 @@ import {SEEGSON_MISSION,BATON,STATION,SEEGSON_UPGRADES,joeWindup} from "./seegso
 import {carriesFieldCase,newFieldCase,validFieldCase,fieldCaseOffer} from "./field-case.mjs";
 import {carriesNoisemaker,noisemakerKit,lureFlight,lureDuration,reinforcedDuration,lureCapacity} from "./noisemaker.mjs";
 import {crewAllowed} from "./smartgun-crew.mjs";
+// v1.25 : armes perforantes de la franchise (goujon évolué : 3 + 2 cibles traversées).
+const PIERCE_MAX=5;
+import {ROSTER_IDS,ROSTER_STATS,ROSTER_LIMITS,isRoster,isFilmSurvival} from "./franchise-roster.mjs";
+import {crewAllowedIn,weaponAllowedIn} from "./survival.mjs";
 import {heroState,validHeroState} from "./heroes.mjs";
 import {SURVIVAL_MISSION,SURVIVAL_ELITE_TIMES,AMBUSH,CRATE,isSurvival,survivalEliteTimes} from "./survival.mjs";
 import {validSector} from "./survival-sector.mjs";
@@ -71,7 +75,7 @@ export function restoreRun(raw){
   const fixedStarter = MISSION_DEFS[d.missionId].starter;
   require(!fixedStarter || d.weaponId === fixedStarter, "arme du contrat");
   if (!Object.hasOwn(d,"crewId")) d.crewId="marine";
-  require(typeof d.crewId==="string" && crewAllowed(d.crewId,d.weaponId),"opérateur");
+  require(typeof d.crewId==="string" && crewAllowed(d.crewId,d.weaponId) && crewAllowedIn(d.missionId,d.crewId) && weaponAllowedIn(d.missionId,d.weaponId),"opérateur");
   if (carriesFieldCase(d.missionId)) {
     if (!Object.hasOwn(d,"fieldCase")) d.fieldCase=newFieldCase();
     if (!Object.hasOwn(d,"requisitionRefresh")) d.requisitionRefresh=true;
@@ -234,7 +238,7 @@ export function restoreRun(raw){
     }
   }
   const enemyIds=new Set();
-  for(const e of d.enemies){require(point(e)&&["working_joe","queen","drone","warrior","hugger","egg","chestburster","elite","spitter","security_synth","ori_hatchling_cluster","ori_pressure_hunter","ori_hive_sentinel","ori_resin_worker","ori_acid_ambusher","ori_brine_runner","ori_slag_bulwark","ori_coolant_stalker","ori_chamber_guardian","ori_ash_guard","ori_flood_warrior","ori_drain_skimmer","ori_thermal_scout","ori_freight_runner","ori_duct_stalker","ori_conduit_lurker","ori_tunnel_burster","ori_scaffold_crawler","ori_rail_climber","ori_vacuum_stowaway"].includes(e.type)&&integer(e.id)&&e.id>0&&e.id<d.nextId&&!enemyIds.has(e.id)&&["hp","r","speed","damage","xp","nextHit","hatch"].every(k=>finite(e[k]))&&e.hp>0&&e.r>0&&(e.type==="queen" ? isQueenSite(d.missionId) && e.r===NEST.queenRadius && e.speed===84 && e.damage===19 && e.hp<=NEST.queenHp : e.r<=17)&&e.speed>=0&&fits(s.grid,e.x,e.y,e.r),"ennemi");if(["spitter","security_synth","ori_acid_ambusher"].includes(e.type))require(integer(e.windup)&&e.windup<=(e.type==="ori_acid_ambusher"?42:36)&&integer(e.spitReady)&&finite(e.aimAngle),"attaque à distance");if(e.type==="ori_pressure_hunter")require(integer(e.chargeWindup)&&e.chargeWindup<=30&&integer(e.chargeTicks)&&e.chargeTicks<=28&&finite(e.chargeAngle)&&integer(e.chargeReady)&&integer(e.staggerUntil),"charge KESTREL");
+  for(const e of d.enemies){require(point(e)&&["working_joe","queen","drone","warrior","hugger","egg","chestburster","elite","spitter","security_synth","ori_hatchling_cluster","ori_pressure_hunter","ori_hive_sentinel","ori_resin_worker","ori_acid_ambusher","ori_brine_runner","ori_slag_bulwark","ori_coolant_stalker","ori_chamber_guardian","ori_ash_guard","ori_flood_warrior","ori_drain_skimmer","ori_thermal_scout","ori_freight_runner","ori_duct_stalker","ori_conduit_lurker","ori_tunnel_burster","ori_scaffold_crawler","ori_rail_climber","ori_vacuum_stowaway",...ROSTER_IDS].includes(e.type)&&integer(e.id)&&e.id>0&&e.id<d.nextId&&!enemyIds.has(e.id)&&["hp","r","speed","damage","xp","nextHit","hatch"].every(k=>finite(e[k]))&&e.hp>0&&e.r>0&&(e.type==="queen" ? isQueenSite(d.missionId) && e.r===NEST.queenRadius && e.speed===84 && e.damage===19 && e.hp<=NEST.queenHp : e.r<=17)&&e.speed>=0&&fits(s.grid,e.x,e.y,e.r),"ennemi");if(["spitter","security_synth","ori_acid_ambusher"].includes(e.type))require(integer(e.windup)&&e.windup<=(e.type==="ori_acid_ambusher"?42:36)&&integer(e.spitReady)&&finite(e.aimAngle),"attaque à distance");if(isRoster(e.type)){const st=ROSTER_STATS[e.type];require(integer(e.rWindup)&&e.rWindup>=0&&e.rWindup<=ROSTER_LIMITS.windup&&integer(e.rTicks)&&e.rTicks>=0&&e.rTicks<=ROSTER_LIMITS.ticks&&finite(e.rAngle)&&integer(e.rReady)&&e.family===st.family&&e.archetype===st.archetype&&e.cloak===st.cloak&&e.guard===st.guard&&e.r===st.r&&e.speed===st.speed&&e.damage===st.damage&&e.hp<=st.hp,"ennemi de la franchise");}else require(["rWindup","rTicks","rAngle","rReady","family","archetype","cloak","guard"].every(k=>e[k]===undefined),"champs de la franchise");if(e.skin!==undefined)require(e.type==="elite"&&isFilmSurvival(d.missionId)&&isRoster(e.skin),"silhouette d'élite");if(e.type==="ori_pressure_hunter")require(integer(e.chargeWindup)&&e.chargeWindup<=30&&integer(e.chargeTicks)&&e.chargeTicks<=28&&finite(e.chargeAngle)&&integer(e.chargeReady)&&integer(e.staggerUntil),"charge KESTREL");
     if (e.type==="working_joe") {
       require(station && e.speed===57 && e.r===11 && e.damage===22 && e.xp===0 && e.hp===60,"androïde de maintenance");
       const m=e.motion, limits={idle:0,walk:0,reach:joeWindup,strike:12,recover:47,stunned:300};
@@ -350,11 +354,11 @@ export function restoreRun(raw){
   }
   require(d.enemies.filter(e => e.type==="hugger" &&
     (e.motion.phase==="coil" || e.motion.phase==="leap")).length <= 1, "bonds simultanés");
-  for(const b of d.bullets){require(point(b)&&["vx","vy","damage","life"].every(k=>finite(b[k]))&&b.life>0&&b.damage>=0,"projectile");if(b.kind!==undefined)require(b.kind==="grenade"&&finite(b.blast)&&b.blast>0&&b.blast<=100,"grenade");if(b.flightTicks!==undefined)require(b.kind==="grenade" && integer(b.flightTicks) && b.flightTicks>=b.life && b.flightTicks<=68,"vol de grenade");if(b.pierce!==undefined)require(integer(b.pierce)&&b.pierce<=1&&Array.isArray(b.hitIds)&&b.hitIds.every(integer),"pénétration");}
+  for(const b of d.bullets){require(point(b)&&["vx","vy","damage","life"].every(k=>finite(b[k]))&&b.life>0&&b.damage>=0,"projectile");if(b.kind!==undefined)require(b.kind==="grenade"&&finite(b.blast)&&b.blast>0&&b.blast<=100,"grenade");if(b.flightTicks!==undefined)require(b.kind==="grenade" && integer(b.flightTicks) && b.flightTicks>=b.life && b.flightTicks<=68,"vol de grenade");if(b.pierce!==undefined)require(integer(b.pierce)&&b.pierce>=0&&b.pierce<=PIERCE_MAX&&Array.isArray(b.hitIds)&&b.hitIds.length<=PIERCE_MAX+1&&b.hitIds.every(integer),"pénétration");}
   for(const z of d.zones){require(point(z)&&finite(z.r)&&z.r>0&&finite(z.damage)&&z.damage>=0&&integer(z.until)&&integer(z.nextTick),"zone");if(z.kind!==undefined)require(z.kind==="resin"&&z.damage===0&&z.r<=43,"résine");}
   for(const m of d.mines)require(point(m)&&integer(m.armAt)&&integer(m.until)&&finite(m.damage)&&m.damage>=0&&finite(m.blast)&&m.blast>0,"mine");
   for(const m of d.strikes)require(point(m)&&integer(m.at)&&finite(m.damage)&&m.damage>=0&&finite(m.blast)&&m.blast>0,"barrage");
-  for(const b of d.enemyShots){require(point(b)&&["vx","vy","damage","life"].every(k=>finite(b[k]))&&b.life>0&&b.damage>=0,"projectile ennemi");if(b.kind!==undefined)require(["kinetic","gland_acid","scrap"].includes(b.kind),"type projectile ennemi");}
+  for(const b of d.enemyShots){require(point(b)&&["vx","vy","damage","life"].every(k=>finite(b[k]))&&b.life>0&&b.damage>=0,"projectile ennemi");if(b.kind!==undefined)require(["kinetic","gland_acid","scrap","spore"].includes(b.kind),"type projectile ennemi");}
   for(const e of d.effects)require(point(e)&&["angle","range","half","until"].every(k=>finite(e[k]))&&e.range>0&&e.half>0,"effet");
   for(const o of d.drops)require(point(o)&&finite(o.xp)&&o.xp>0,"XP");
   for(const a of d.acid)require(point(a)&&finite(a.r)&&a.r>0&&integer(a.until),"acide");

@@ -12,8 +12,9 @@ Une **source primaire** sert à établir une apparence ou un événement visible
 | P12 | Prometheus (2012) | vaisseau, archéologie, créatures spécifiques | P2 |
 | C17 | Alien: Covenant (2017) | Covenant, créatures et équipage spécifiques | P2 |
 | F24 | Alien: Romulus (2024) | station de recherche, survie, créatures spécifiques | P2 |
+| G13 | Aliens: Colonial Marines (2013, jeu) | Castes (Lurker, Crusher, Boiler, Raven), M41A-E2, PMC Weyland-Yutani ; ennemis et arme du prototype v1.25 (Archives, sphère d'*Aliens*) | P2, Archives |
 | G14 | Alien: Isolation (2014, jeu) | Sévastopol, Working Joes, détecteur Seegson ; contrat Transit de maintenance | P2, Archives |
-| G21 | Aliens: Fireteam Elite (2021, jeu) | Précédents de gameplay (poste de soins, rôles) ; aucun visuel repris | Référence de design |
+| G21 | Aliens: Fireteam Elite (2021, jeu) | Précédents de gameplay (poste de soins, rôles) ; castes Prowler, Burster, Runner et Praetorian en ennemis du prototype v1.25 (silhouettes Canvas procédurales, aucun visuel repris) | Référence de design, Archives |
 | EXT | Jeux, comics, romans et références secondaires licenciées | armures, créatures et variantes uniquement après vérification des droits et des sources | P2+ |
 | ORI | créations originales lore-friendly | colonies inédites, personnel, boss et anomalies cohérentes | P2+ |
 
@@ -22,6 +23,7 @@ Une **source primaire** sert à établir une apparence ou un événement visible
 - **Un chapitre = une continuité.** Le contrat Extraction d'un chapitre n'affiche que les héros, armes, ennemis et décors de sa source, plus les créations originales explicitement rattachées à ce chapitre.
 - **Archives = simulation mixte.** Tout croisement (Rain à Hadley's Hope, Working Joe face à des Guerriers, rôles KESTREL dans le nid) y est autorisé, avec un bandeau « Simulation » à l'écran.
 - **Écart constaté v1.20** : Extraction mélange Rain/F44AA (F24), Spitter (EXT), rôles KESTREL (ORI) et un synthétique de sécurité. À corriger (COH-09, [chapitre 153](153_AUDIT_COHERENCE_CONCEPT_V121.md)).
+- **v1.25 (5 décembre 2026)** : l'univers d'*Aliens* (1986) admet aussi le manuel technique (EXT) et les jeux qui le prolongent (G13, G21) : c'est la **sphère F86**, permise en Extraction et dans les deux Survies d'*Aliens*. Chaque **Survie par film** n'admet que son film et les créations originales (ORI). Les Archives restent la seule simulation mixte. Détail : [chapitre 158](158_V125_FRANCHISE.md).
 - Une **évolution d'arme**, une **capacité de héros** ou un **passif** est toujours ADAPTED_GAMEPLAY ou ORI_LORE_FRIENDLY, jamais VERIFIED_FILM.
 
 ## Sources publiques de départ

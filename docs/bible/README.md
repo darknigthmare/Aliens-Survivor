@@ -1,6 +1,6 @@
 # Index de la bible
 
-**Version :** v1.24. Cet index classe les 157 chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception ; en cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
+**Version :** v1.25. Cet index classe les 158 chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception ; en cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
 
 Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) → [07_ABILITIES](07_ABILITIES.md) → [11_SYSTEMES_EQUILIBRAGE](11_SYSTEMES_EQUILIBRAGE.md) → [22_MODES_META_ECONOMY](22_MODES_META_ECONOMY.md) → [153 audit de cohérence](153_AUDIT_COHERENCE_CONCEPT_V121.md).
 
@@ -8,21 +8,21 @@ Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) �
 
 | Ch. | Titre | Lignes |
 | ---: | --- | ---: |
-| 0 | [Vision et périmètre](00_VISION.md) | 119 |
+| 0 | [Vision et périmètre](00_VISION.md) | 123 |
 | 1 | [Boucle de jeu, combat et progression](01_GAMEPLAY.md) | 129 |
-| 2 | [Bible de contenu : personnages, ennemis, lieux et modes](02_CONTENT.md) | 95 |
+| 2 | [Bible de contenu : personnages, ennemis, lieux et modes](02_CONTENT.md) | 98 |
 | 3 | [Bible visuelle, animations, VFX, SFX et conformité 1:1](03_ART_AUDIO.md) | 54 |
 | 4 | [Architecture technique et contrats de données](04_TECH.md) | 52 |
-| 5 | [Roadmap, backlog, audit et définition de livraison](05_ROADMAP.md) | 92 |
-| 6 | [Sources, continuités, provenance et fidélité](06_CANON.md) | 56 |
-| 7 | [Armes, passifs, évolutions et héros (gameplay)](07_ABILITIES.md) | 133 |
+| 5 | [Roadmap, backlog, audit et définition de livraison](05_ROADMAP.md) | 107 |
+| 6 | [Sources, continuités, provenance et fidélité](06_CANON.md) | 58 |
+| 7 | [Armes, passifs, évolutions et héros (gameplay)](07_ABILITIES.md) | 138 |
 | 8 | [Liaison bidirectionnelle avec ALIEN_BASE](08_ALIEN_BASE.md) | 52 |
-| 9 | [Bestiaire, adversaires et boss : conception avancée](09_ENEMIES_BOSSES.md) | 76 |
+| 9 | [Bestiaire, adversaires et boss : conception avancée](09_ENEMIES_BOSSES.md) | 78 |
 | 10 | [Architecture des niveaux, missions et échelles](10_STAGES_MISSIONS.md) | 64 |
-| 11 | [Simulation, director, builds, économie et équilibre](11_SYSTEMES_EQUILIBRAGE.md) | 143 |
+| 11 | [Simulation, director, builds, économie et équilibre](11_SYSTEMES_EQUILIBRAGE.md) | 145 |
 | 12 | [Pipeline art 2D HD et protocole de fidélité visuelle 1:1](12_PIPELINE_VISUEL_1_1.md) | 67 |
 | 13 | [Méga-extension originale : PROTOCOLE KESTREL](13_EXTENSION_ORIGINALE.md) | 65 |
-| 14 | [Backlog d'implémentation traçable et critères d'acceptation](14_BACKLOG_EXECUTION.md) | 154 |
+| 14 | [Backlog d'implémentation traçable et critères d'acceptation](14_BACKLOG_EXECUTION.md) | 173 |
 | 15 | [Plan de chapitres et extensions de l'univers Alien](15_CONTINUITES_DLC.md) | 36 |
 | 16 | [Interface, son, atmosphère et accessibilité](16_UI_AUDIO_ACCESSIBILITE.md) | 37 |
 
@@ -30,11 +30,12 @@ Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) �
 
 | Ch. | Titre | Lignes |
 | ---: | --- | ---: |
-| 153 | [Audit de cohérence avec le concept (v1.21)](153_AUDIT_COHERENCE_CONCEPT_V121.md) | 98 |
+| 153 | [Audit de cohérence avec le concept (v1.21)](153_AUDIT_COHERENCE_CONCEPT_V121.md) | 106 |
 | 154 | [Survie 30 min, capacités des héros et continuités (prototype v1.21)](154_SURVIE_CAPACITES_V121.md) | 114 |
 | 155 | [Survie v1.22 : secteur modulaire, horde, élites et butin](155_SECTEUR_HORDE_V122.md) | 161 |
 | 156 | [Prototype v1.23 : méta-progression, Écarter/Passer, Opération de la Reine, carte de campagne](156_META_OPERATION_V123.md) | 216 |
 | 157 | [Prototype v1.24 : convoi APC, Route de la Betty, horde en monde ouvert, méta complète, chambre par seed](157_V124_CONTRATS_META.md) | 164 |
+| 158 | [Prototype v1.25 : franchise complète en ennemis, classes USCM, armes manquantes, Survie par film](158_V125_FRANCHISE.md) | 203 |
 
 ## B — Approfondissements de conception
 
@@ -43,11 +44,11 @@ Une **ébauche** (≤ 5 lignes) ne fait pas autorité : la règle se trouve dans
 | Ch. | Titre | Lignes | État | Rattachement |
 | ---: | --- | ---: | --- | --- |
 | 17 | [Combat, builds et sensations](17_COMBAT_BUILD.md) | 12 | Spécification | 01, 07 |
-| 18 | [Génération hybride : blocs fixes et modules procéduraux](18_PROCEDURAL_LEVEL_DESIGN.md) | 21 | Spécification | 10 |
+| 18 | [Génération hybride : blocs fixes et modules procéduraux](18_PROCEDURAL_LEVEL_DESIGN.md) | 25 | Spécification | 10 |
 | 19 | [UI/UX : parcours complet](19_UI_UX_FLOW.md) | 11 | Spécification | 16 |
 | 20 | [VFX, SFX et musique](20_VFX_SFX_MUSIC.md) | 11 | Spécification | 03 |
 | 21 | [Catalogue de production et couverture](21_CONTENT_PRODUCTION.md) | 10 | Spécification | 03, 12 |
-| 22 | [Modes, progression méta et économie](22_MODES_META_ECONOMY.md) | 103 | Refondu v1.21 | — |
+| 22 | [Modes, progression méta et économie](22_MODES_META_ECONOMY.md) | 114 | Refondu v1.21 | — |
 | 23 | [IA, événements et missions dynamiques](23_AI_DIRECTOR_MISSIONS.md) | 5 | Ébauche | 09, 11 |
 | 24 | [Architecture, performance, QA et release](24_TECH_QA_RELEASE.md) | 5 | Ébauche | 04 |
 | 25 | [Arsenal et équipements](25_ARSENAL_EQUIPMENT.md) | 3 | Ébauche | 07 |

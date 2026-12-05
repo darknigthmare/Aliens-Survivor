@@ -108,11 +108,16 @@ Un héros = **arme de départ + passif signature permanent + capacité active**.
 | William Hudson | F86 | M314 + **M41A de secours** (COH-18, 154 §2) | Détection permanente à 350 px | **Balayage M314** : détection à 900 px pendant 8 s, +15 % dégâts reçus | 40 s | **Implémenté** ; le M314 reste principal pour garder ses dessins ; **v1.24** : M41A de secours au rang 3 et **Marquage** (ennemi balayé : dégâts de héros ×1,5, +0,1 par rang du détecteur, +0,2 évolué), adaptation de gameplay ([157 §3](157_V124_CONTRATS_META.md)) |
 | Ellen Ripley | F86 | M240 (+ M41A fixé) | Flammes +15 % de portée | **Improvisation** : 3 grenades autour d'elle + 25 PV | 60 s | Implémenté : passif M240 ×0,85 d'intervalle (pas de portée) ; Improvisation = 3 explosions + 25 PV |
 | Rain Carradine | F24 | F44AA | +15 % vitesse en dehors du combat | **Coordination avec Andy** : 6 s de ralentissement des ennemis dans un rayon | 50 s | Implémenté : vitesse +10 % permanente ; ralenti 50 % à moins de 260 px. **Archives uniquement** |
-| Sgt. Apone | F86 | M41A | +5 % dégâts par arme équipée | **Formation** : 2 Marines PNJ pendant 10 s | 60 s | Prévu |
-| Robert Frost | F86 | Grenades | Explosions +20 % de rayon | **Charges maîtrisées** : pose 3 charges | 45 s | Prévu |
-| Cpl. Dietrich | F86 | Pistolet | Soins +25 % | **Assistance** : 30 PV et purge de l'acide | 60 s | Prévu |
-| Lt. Gorman | F86 | Pistolet | +1 renouvellement des offres | **Réquisition** : largue une caisse commune | 90 s | Prévu |
-| Bishop | F86 | Sentinelle | Déployables +1 instance | **Analyse tactique** : 10 s, faiblesses révélées (+25 % dégâts) | 60 s | Prévu ; pas de combat au corps à corps |
+| Sgt. Apone | F86 | M41A | +5 % dégâts par arme équipée | **Formation** : 2 Marines PNJ pendant 10 s | 60 s | **Implémenté v1.25** : 2 sentinelles de soutien au lieu de PNJ ([158 §5](158_V125_FRANCHISE.md)) |
+| Robert Frost | F86 | Grenades | Explosions +20 % de rayon | **Charges maîtrisées** : pose 3 charges | 45 s | **Implémenté v1.25** sous le nom de film **Pvt. Ricco Frost** (id `robert_frost` conservé) : 3 mines ([158 §5](158_V125_FRANCHISE.md)) |
+| Cpl. Dietrich | F86 | Pistolet | Soins +25 % | **Assistance** : 30 PV et purge de l'acide | 60 s | **Implémenté v1.25**, écart : M41A, régénération 1 PV/3 s, Trousse +40 PV toutes les 50 s ([158 §5](158_V125_FRANCHISE.md)) |
+| Lt. Gorman | F86 | Pistolet | +1 renouvellement des offres | **Réquisition** : largue une caisse commune | 90 s | **Implémenté v1.25**, écart : +10 % d'XP, Commandement (cadence +30 % 8 s, 50 s) ([158 §5](158_V125_FRANCHISE.md)) |
+| Bishop | F86 | Sentinelle | Déployables +1 instance | **Analyse tactique** : 10 s, faiblesses révélées (+25 % dégâts) | 60 s | **Implémenté v1.25**, écart : détecteur + M41A de secours, insensible à l'acide, Diagnostic 6 s (+20 %, 45 s) ([158 §5](158_V125_FRANCHISE.md)) |
+| Cpl. Ferro | F86 | Pistolet | Vitesse +8 % | **Passage de mitraillage** : 6 impacts en ligne | 55 s | **Implémenté v1.25** ([158 §5](158_V125_FRANCHISE.md)) |
+| Annalee Call | F97 | Pistolet de l'équipage du Betty | Soutien +10 % de cadence | **Prise de contrôle** : synthétiques neutralisés 6 s, autres ralentis | 50 s | **Implémenté v1.25** ; Survie Auriga et Archives seulement |
+| Walter | C17 | Fusil du Covenant | −15 % de dégâts reçus | **Garde rapprochée** : −60 % 6 s | 50 s | **Implémenté v1.25** ; Survie Origae-6 et Archives seulement |
+| Éclaireur (classe) | ORI | M42A | Portée +20 % | **Tir de précision** : +40 % 6 s | 40 s | **Implémenté v1.25** |
+| Technicien (classe) | ORI | Mines | Rechargement −20 % | **Déploiement rapide** : 1 sentinelle | 45 s | **Implémenté v1.25** |
 | Newt | F86 | — | — | Mode Récit uniquement | — | Hors Survie |
 
 Les héros dont l'arme est un M56 se choisissent via l'opérateur **[proto]** ; la cible est un écran de sélection par héros.

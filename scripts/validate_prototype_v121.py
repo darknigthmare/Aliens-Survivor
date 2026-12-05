@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that data/prototype-v121.json to v124.json match the prototype source (v1.21 to v1.24).
+"""Check that data/prototype-v121.json to v125.json match the prototype source (v1.21 to v1.25).
 
 Statuses describe Node tests only; any production or balance claim is refused."""
 import json, re, sys
@@ -31,7 +31,8 @@ walk(data)
 
 crew_ids = set(re.findall(r"^\s+(\w+): \"[^\"]+\"", crew[crew.index("COLONIAL_CREW"):crew.index("const equipment")], re.M))
 seen = set()
-for hero in data["heroAbilities"]:
+v125_heroes = json.loads((ROOT / "data/prototype-v125.json").read_text(encoding="utf8"))["heroAbilities"]
+for hero in data["heroAbilities"] + v125_heroes:
     cid = hero["crewId"]; seen.add(cid)
     if hero["canon"] not in CANON:
         errors.append(f"UNCLASSIFIED HERO: {cid}")
@@ -63,11 +64,18 @@ if sv.get("balance_status") != "not_measured_with_players":
     errors.append("UNVERIFIED BALANCE CLAIM")
 
 rules = data["continuityRules"]
+# v1.25: the archive-only sets are computed from the source tables (franchise-arsenal.mjs), so the
+# check runs the module instead of reading literals.
+import subprocess
+_probe = subprocess.run(["node", "--input-type=module", "-e",
+    'import {ARCHIVE_ONLY_WEAPONS as w, ARCHIVE_ONLY_CREW as c} from "./prototype/survival.mjs";'
+    'console.log(JSON.stringify({w:[...w],c:[...c]}))'], cwd=ROOT, capture_output=True, text=True)
+_archive = json.loads(_probe.stdout or '{"w":[],"c":[]}')
 for weapon in rules["archiveOnlyWeapons"]:
-    if f'"{weapon}"' not in survival[survival.index("ARCHIVE_ONLY_WEAPONS"):]:
+    if weapon not in _archive["w"]:
         errors.append(f"ARCHIVE WEAPON NOT ENFORCED: {weapon}")
 for crew_id in rules["archiveOnlyCrew"]:
-    if f'"{crew_id}"' not in survival[survival.index("ARCHIVE_ONLY_CREW"):]:
+    if crew_id not in _archive["c"]:
         errors.append(f"ARCHIVE CREW NOT ENFORCED: {crew_id}")
 
 for group, missions in data["menus"].items():
@@ -157,7 +165,7 @@ for src, needle, name in [
     (rules_src, f"RULE_MISSIONS = new Set([{q(v124['rules']['missions'])}])", "RULE MISSIONS"),
     (rules_src, f"MAX_DIRECTIVES = {v124['rules']['maxDirectives']}", "MAX DIRECTIVES"),
     (rules_src, f"MAX_ALERT = {v124['rules']['maxAlert']}", "MAX ALERT"),
-    (meta_src, f"META_MISSIONS = new Set([{q(v124['rules']['missions'])}])", "META MISSIONS"),
+    (meta_src, f"META_MISSIONS = new Set([{q(v124['rules']['missions'])}, ...FILM_MISSIONS])", "META MISSIONS"),
     (surv_src, f"duration: {ap['durationSeconds']}, bossAt: {ap['bossAtSeconds']}, extractAt: {ap['extractAtSeconds']}", "APC TIMELINE"),
     (surv_src, f"creditFactor: {ap['creditFactor']:g}", "APC CREDITS"),
     (core, f'equipWeapon(s,"{ap["supportAtStart"]}")', "APC SUPPORT"),
@@ -198,10 +206,42 @@ for k in ["hudson", "survivalApc", "bettyRoute", "expeditionHorde"]:
     if v124[k].get("balance_status") != "not_measured_with_players":
         errors.append(f"UNVERIFIED BALANCE CLAIM v1.24 {k}")
 
+# v1.25 registry: franchise roster, arsenal, USCM classes, Survie per film (chapter 158).
+v125 = json.loads((ROOT / "data/prototype-v125.json").read_text(encoding="utf8"))
+walk(v125, "$v125")
+roster_data = json.loads((ROOT / "data/franchise-roster.v125.json").read_text(encoding="utf8"))
+arsenal_data = json.loads((ROOT / "data/franchise-arsenal.v125.json").read_text(encoding="utf8"))
+walk(roster_data, "$roster"); walk(arsenal_data, "$arsenal")
+roster_src = (ROOT / "prototype/franchise-roster.mjs").read_text(encoding="utf8")
+code_roster = ["fr_" + x for x in re.findall(r'^  e\("(\w+)"', roster_src, re.M)]
+if code_roster != v125["roster"]["ids"] or code_roster != [r["id"] for r in roster_data["roster"]]:
+    errors.append("V1.25 ROSTER MISMATCH")
+CANON25 = {"canon_film", "licensed_game", "extended", "ori"}
+for r in roster_data["roster"]:
+    if r.get("canon") not in CANON25 or (r["canon"] == "ori") != (r.get("source") == "ORI"):
+        errors.append(f"UNCLASSIFIED ENEMY: {r['id']}")
+for w in arsenal_data["weapons"]:
+    if w.get("canon") not in CANON25 or w["evolution"].get("canonStatus") != "gameplay_adaptation_not_canon":
+        errors.append(f"UNCLASSIFIED WEAPON: {w['id']}")
+    if f'value="{w["id"]}"' not in index:
+        errors.append(f"WEAPON NOT IN MENU: {w['id']}")
+film_list = accueil[accueil.index('id="film-survivals"'):accueil.index("</ul>", accueil.index('id="film-survivals"'))]
+if re.findall(r"contrat=(\w+)", film_list) != list(v125["filmSurvivals"]):
+    errors.append("FILM SURVIVAL LIST MISMATCH")
+for mid in v125["filmSurvivals"]:
+    if f'value="{mid}"' not in index or f'data-briefing="{mid}"' not in index or f"{mid}:" not in roster_src:
+        errors.append(f"FILM SURVIVAL MISSING: {mid}")
+film_report = json.loads((ROOT / "data/film-survivals.v125.json").read_text(encoding="utf8"))
+if film_report.get("version") != "v1.25" or not all(a["passed"] for a in film_report["acceptance"].values()) or {f["mission"] for f in film_report["films"]} != set(v125["filmSurvivals"]):
+    errors.append("MEASUREMENT NOT PASSING: data/film-survivals.v125.json")
+if v125.get("balance_status") != "not_measured_with_players":
+    errors.append("UNVERIFIED BALANCE CLAIM v1.25")
+
 if errors:
     print("\n".join(errors), file=sys.stderr); sys.exit(1)
 print(f"PASS prototype v1.21: {len(seen)} capacités, Survie {sv['durationSeconds']} s, {len(times)} élites, menus {list(data['menus'])}.")
 print(f"PASS prototype v1.22: {len(code_modules)} modules de secteur, plafond Survie {d['survivalEnemyCap']}.")
 print(f"PASS prototype v1.23: {len(code_reqs)} réquisitions, {len(code_unlocks)} déblocages, Opération {op['descentSeconds']} s, carte de campagne {len(v123['campaignMap'])} contrats.")
 print(f"PASS prototype v1.24: {len(v124['rules']['directives'])} directives, convoi APC {ap['durationSeconds']} s, Route de la Betty {len(bt['objectives'])} objectifs, horde {hz['durationSeconds']} s, carte de campagne {len(v124['campaignMap'])} contrats + {len(v124['campaignWorlds'])} monde.")
+print(f"PASS prototype v1.25: {len(code_roster)} ennemis de la franchise, {len(arsenal_data['weapons'])} armes, {len(v125['heroAbilities'])} héros, {len(v125['filmSurvivals'])} Survies par film.")
 print("Statuts = tests Node du prototype. Équilibrage, ressenti et fidélité visuelle : NON MESURÉS.")

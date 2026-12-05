@@ -152,3 +152,22 @@ Tickets issus de l'audit [153](153_AUDIT_COHERENCE_CONCEPT_V121.md). Statut de d
 | BL-COH-32 | 157 §6 | Horde en monde ouvert : calibrer la difficulté, panneau de navigation propre à la horde | Bot vulnérable : au moins 3 seeds sur 5 terminées ; playtest |
 | BL-COH-33 | 157 §5 | Route de la Betty : lisibilité des maintiens et des sas | 3 playtests filmés |
 | BL-COH-34 | 157 §8 | Fiches rédigées des Dossiers, avec classement canon | Une fiche par identifiant atteignable, revue 03_CANON |
+
+**Suivi v1.25** ([158](158_V125_FRANCHISE.md)) :
+
+| Ticket | État |
+| --- | --- |
+| Franchise en ennemis | Fait dans le prototype : 36 ennemis classés (film, jeu licencié, univers étendu, ORI), 9 archétypes, Canvas procédural « prototype » ; aucun sprite, aucun équilibrage mesuré |
+| Classes USCM | Fait dans le prototype : 10 héros (8 personnages de film, 2 classes ORI), capacités testées ; escouades humaines ennemies |
+| Armes manquantes | Fait dans le prototype : 16 armes, 7 motifs de tir, recettes d'évolution ORI |
+| Survie par film | Fait en simulation : 6 contrats de 30 min sur le secteur de Hadley's Hope (voir 158 §8) |
+
+| ID | Origine | Travail | Critère d'acceptation |
+| --- | --- | --- | --- |
+| BL-COH-35 | 158 §7 | Cartes propres à chaque film (Nostromo, Fiorina 161, Auriga, LV-223, Origae-6, Renaissance) au lieu du secteur de Hadley's Hope | Une carte par film, validée comme le secteur de Survie (accessibilité, plafond, sauvegarde) |
+| BL-COH-36 | 158 §2 | Références image des 36 ennemis et 16 armes (`to_verify` en priorité) | Fiche multivue par ID, statut REVIEWED ([12](12_PIPELINE_VISUEL_1_1.md)) |
+| BL-COH-37 | 158 §10 | Équilibrage et performance du registre de la franchise | Bot vulnérable sur 3 seeds par film ; banc de densité avec ennemis `fr_` à 500 actifs ; playtest |
+| BL-COH-38 | 158 §3 | Sprites de production remplaçant le Canvas procédural | Pipeline 12, 8 directions, revue de fidélité |
+| BL-COH-39 | 158 §4 | Sons et effets dédiés par motif de tir (flammes, aiguillon, plomb, roquettes) | Fiche SFX/VFX par arme ([16](16_UI_AUDIO_ACCESSIBILITE.md)) |
+| BL-COH-40 | 158 §5 | Escouades humaines : couverture, contournement, ordres d'escouade | Tests de comportement ; playtest |
+| BL-COH-41 | 158 §5 | Conditions de déblocage des 10 héros v1.25 en Survie (22 §4) | Une condition par héros, testée, dans `UNLOCKS` |

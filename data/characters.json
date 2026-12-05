@@ -62,7 +62,7 @@
       "production_status": "planned",
       "gameplay_status": "spec_only",
       "visual_reference_status": "unverified",
-      "prototype_status": "absent"
+      "prototype_status": "prototype_tested"
     },
     {
       "id": "mark_drake",
@@ -78,15 +78,15 @@
     },
     {
       "id": "robert_frost",
-      "name": "Robert Frost",
+      "name": "Ricco Frost",
       "continuity": "F86",
       "role": "demolition",
-      "starting_weapon": "weapon_m41a",
+      "starting_weapon": "weapon_grenades",
       "canon_status": "film_character_gameplay_adaptation",
       "production_status": "planned",
       "gameplay_status": "spec_only",
       "visual_reference_status": "unverified",
-      "prototype_status": "absent"
+      "prototype_status": "prototype_tested"
     },
     {
       "id": "cpl_dietrich",
@@ -98,7 +98,7 @@
       "production_status": "planned",
       "gameplay_status": "spec_only",
       "visual_reference_status": "unverified",
-      "prototype_status": "absent"
+      "prototype_status": "prototype_tested"
     },
     {
       "id": "bishop",
@@ -110,7 +110,7 @@
       "production_status": "planned",
       "gameplay_status": "spec_only",
       "visual_reference_status": "unverified",
-      "prototype_status": "absent"
+      "prototype_status": "prototype_tested"
     },
     {
       "id": "lieutenant_gorman",
@@ -122,7 +122,7 @@
       "production_status": "planned",
       "gameplay_status": "spec_only",
       "visual_reference_status": "unverified",
-      "prototype_status": "absent"
+      "prototype_status": "prototype_tested"
     },
     {
       "id": "newt",

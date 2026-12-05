@@ -74,3 +74,5 @@ Chaque attaque possède : `attackId, sourceMedia, startPose, windupMs, activeMs,
 - Test boss 5 minutes sans softlock, vitesse et phases reproductibles par seed.
 - Conformité visuelle conditionnée à un contrôle des références autorisées **sur chaque variante**.
 
+## Prototype v1.25 : ennemis de la franchise
+- 36 ennemis `fr_` en 9 archétypes (poursuite, nuée, bond, traqueur, charge, brute, tir, éclatement, invocation, spores) et boss de film en élite finale des Survies par film ([158 §3](158_V125_FRANCHISE.md)). Comportements testés en Node ; ni équilibrage, ni fidélité visuelle mesurés.

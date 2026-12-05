@@ -1,3 +1,4 @@
+import {INCENDIARY_WEAPONS} from "./franchise-arsenal.mjs";
 // Règles de partie choisies avant le départ (bible 22 §5–§6, prototype v1.24, BL-COH-30) :
 // directives, niveau d'alerte, défi quotidien. Elles ne s'appliquent qu'en Survie et en Extraction.
 // Aucune dépendance : core.mjs, save.mjs et meta.mjs les importent.
@@ -16,7 +17,7 @@ export const DIRECTIVES = Object.freeze([
   {id: "panne", label: "Panne générale", effect: "Carte en pénombre ; fusées 2× plus fréquentes", unlock: "Extraire d'une Survie"}
 ]);
 export const DIRECTIVE_IDS = DIRECTIVES.map(d => d.id);
-export const INCENDIARY = new Set(["weapon_m240"]);
+export const INCENDIARY = new Set(INCENDIARY_WEAPONS);
 export const TRACKERS = new Set(["weapon_motion_tracker"]);
 
 // Niveau d'alerte (22 §6), par niveau.

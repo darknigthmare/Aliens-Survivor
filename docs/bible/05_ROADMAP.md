@@ -42,6 +42,7 @@ Tant que les lots R1–R3 ne sont pas livrés, **aucun nouveau contrat narratif,
 - **R2 (v1.24)** : Hudson au M41A rang 3 avec Marquage ; dégâts subis 733–1 325, dans l'écart des autres héros (bot, 3 seeds).
 - **R4 (v1.24)** : directives, niveau d'alerte, défi quotidien et Dossiers livrés ; convoi APC à crédits ×1,2 ([157](157_V124_CONTRATS_META.md)). Mesure humaine : à faire (BL-COH-31).
 - **R5 (v1.24)** : Opération de la Reine allégée, avec une chambre par seed ; **Route de la Betty** livrée (12–17 montées de niveau sur 10 seeds).
+- **v1.25** : franchise complète en ennemis, classes USCM jouables, armes manquantes, une Survie par film sur le secteur de Hadley's Hope ([158](158_V125_FRANCHISE.md)). Cartes propres aux films, références image et équilibrage : BL-COH-35 à 41.
 - **R6 (v1.24)** : Expédition de survie livrée sous deux formes : variante Survie avec APC (40 min) et horde dans le monde ouvert de Hadley (18–24 montées de niveau, sans touche de tir). Difficulté non calibrée (BL-COH-32).
 
 ## Jalons historiques (v0.1)

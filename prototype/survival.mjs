@@ -1,6 +1,10 @@
 // Survie : the 30-minute reference run of bible 01_GAMEPLAY §3 and 11_SYSTEMES (v1.21).
 // Every number is prototype tuning to be measured, not balanced data.
 
+import {FILM_MISSIONS, isFilmSurvival, filmOf} from "./franchise-roster.mjs";
+import {WEAPON_SOURCES, CREW_SOURCES, F86_SPHERE, FILM_STARTERS} from "./franchise-arsenal.mjs";
+export {isFilmSurvival};
+
 export const SURVIVAL_MISSION = "mission_survival";
 
 export const SURVIVAL = Object.freeze({
@@ -23,22 +27,39 @@ export const SURVIVAL_ELITE_TIMES = Object.freeze(
 export const SURVIVAL_APC_MISSION = "mission_survival_apc";
 export const SURVIVAL_APC = Object.freeze({...SURVIVAL, duration: 2400, bossAt: 2040, extractAt: 2100, bossHp: 1100, creditFactor: 1.2});
 export const SURVIVAL_APC_ELITE_TIMES = Object.freeze(Array.from({length: 16}, (_, i) => 180 + i * 120));
-export const isSurvival = missionId => missionId === SURVIVAL_MISSION || missionId === SURVIVAL_APC_MISSION;
+// v1.25 : une Survie de 30 min par film (franchise-roster.mjs). Même chronologie, horde du film.
+export const isSurvival = missionId => missionId === SURVIVAL_MISSION || missionId === SURVIVAL_APC_MISSION || isFilmSurvival(missionId);
 export const survivalTimeline = missionId => missionId === SURVIVAL_APC_MISSION ? SURVIVAL_APC : SURVIVAL;
 export const survivalEliteTimes = missionId => missionId === SURVIVAL_APC_MISSION ? SURVIVAL_APC_ELITE_TIMES : SURVIVAL_ELITE_TIMES;
 
 // Missions that run the full build loop (bible 00_VISION §6, ranks 1–3).
-export const RUN_MISSIONS = Object.freeze(new Set(["mission_extract", "mission_salvage", SURVIVAL_MISSION, SURVIVAL_APC_MISSION]));
+export const RUN_MISSIONS = Object.freeze(new Set(["mission_extract", "mission_salvage", SURVIVAL_MISSION, SURVIVAL_APC_MISSION, ...FILM_MISSIONS]));
 
 // Extraction and Survie stay inside Aliens (1986); Archives is the mixed simulation.
 export const F86_TYPES = Object.freeze(new Set(["warrior", "hugger", "egg", "elite", "chestburster", "queen"]));
-export const ARCHIVE_ONLY_WEAPONS = Object.freeze(new Set(["weapon_f44aa"]));
-export const ARCHIVE_ONLY_CREW = Object.freeze(new Set(["rain_carradine"]));
+// v1.25 : l'univers d'Aliens (1986) admet le film, le manuel technique et les jeux qui le prolongent
+// (F86_SPHERE). Une Survie de film n'admet que son film et les créations originales.
+export const ARCHIVE_ONLY_WEAPONS = Object.freeze(new Set(Object.keys(WEAPON_SOURCES).filter(id => !WEAPON_SOURCES[id].some(c => F86_SPHERE.has(c)))));
+export const ARCHIVE_ONLY_CREW = Object.freeze(new Set(Object.keys(CREW_SOURCES).filter(id => !F86_SPHERE.has(CREW_SOURCES[id]))));
 
-export const singleContinuity = missionId => missionId === "mission_extract" || isSurvival(missionId);
+// Contrats de la seule continuité Aliens (1986).
+export const singleContinuity = missionId => missionId === "mission_extract" || missionId === SURVIVAL_MISSION || missionId === SURVIVAL_APC_MISSION;
 
 export function weaponAllowedIn(missionId, weaponId) {
-  return !(singleContinuity(missionId) && ARCHIVE_ONLY_WEAPONS.has(weaponId));
+  const sources = WEAPON_SOURCES[weaponId];
+  if (!sources) return true;
+  if (isFilmSurvival(missionId)) return sources.includes(filmOf(missionId)) || sources.includes("ORI");
+  if (singleContinuity(missionId)) return sources.some(c => F86_SPHERE.has(c));
+  return true;
+}
+// Arme de départ par défaut d'un contrat : M41A, sauf dans une Survie de film.
+export const starterWeapon = missionId => isFilmSurvival(missionId) ? FILM_STARTERS[filmOf(missionId)] : "weapon_m41a";
+export function crewAllowedIn(missionId, crewId) {
+  const source = CREW_SOURCES[crewId];
+  if (!source) return true;
+  if (isFilmSurvival(missionId)) return source === filmOf(missionId) || source === "ORI";
+  if (singleContinuity(missionId)) return F86_SPHERE.has(source);
+  return true;
 }
 
 // XP curve v1.21: unchanged up to level 20, steeper afterwards.

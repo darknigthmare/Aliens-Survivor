@@ -93,3 +93,6 @@ Pour chaque entrée : danger, PV, vitesse, hitbox, coût de budget de vague, imm
 - Archiver une trace de mission = nouveau personnage ou variante; objectif = arme ou évolution; boss = palier de difficulté; dossier = galerie visuelle et vérification de références.
 - Galerie « Archives » distingue film, univers étendu, original; affiche statut de source et portrait certifié quand existant.
 - Pas de carte de personnage ni silhouette censée prouver une fidélité tant qu'elle n'a pas passé le protocole de revue.
+
+## Prototype v1.25
+- 36 ennemis de la franchise (films, jeux licenciés, univers étendu, ORI), 16 armes manquantes, 10 héros et classes, une Survie par film : registre et classement au [chapitre 158](158_V125_FRANCHISE.md). Rendu Canvas procédural « prototype » ; aucun contenu n'est validé visuellement.

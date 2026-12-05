@@ -6,6 +6,13 @@
 
 **Bible v1.21 — recentrage sur le concept.** Un audit compare le dépôt au concept d'origine : un survivor-like à la *Vampire Survivors* dans l'univers Alien. La boucle tir automatique, XP, montée de niveau et évolutions existe dans Extraction et Archives, mais les parties durent 5 min, Hudson part sans arme létale et plusieurs contrats récents n'ont pas de horde. La vision, la boucle de 30 min, l'arsenal, les héros, la courbe d'XP, la méta-progression et la roadmap sont réécrits en conséquence. [Audit de cohérence](docs/bible/153_AUDIT_COHERENCE_CONCEPT_V121.md) · [Index de la bible](docs/bible/README.md)
 
+**Prototype v1.25 — la franchise en ennemis, classes USCM, armes manquantes, Survie par film.**
+- 36 nouveaux ennemis des films et des jeux licenciés (sans AvP), chacun classé film, jeu, univers étendu ou création originale. Xénos, créatures de *Prometheus* et *Covenant*, synthétiques hostiles (Ash, David, Rook…), escouades humaines (Weyland-Yutani, UPP, Seegson).
+- Bishop, Call et Walter jouables, et aussi en copies reprogrammées ennemies (création originale). Apone, Frost, Dietrich, Gorman et Ferro jouables, plus deux classes originales (Éclaireur, Technicien).
+- 16 armes manquantes : Ithaca 37, U1, M42A, SADAR, M41A-E2, incinérateur du Nostromo, aiguillon électrique, plomb de Fiorina, armes de l’Auriga, de *Prometheus*, du Covenant et de Sévastopol.
+- Une **Survie de 30 min par film** (horde du film seul, boss du film à 24:00), jouée pour l’instant sur le secteur de Hadley’s Hope. Les Archives mêlent tout.
+- Dessins Canvas procéduraux marqués « prototype » : aucune fidélité visuelle revendiquée. Bot invulnérable seulement ; aucun playtest humain. [Franchise, classement et mesures](docs/bible/158_V125_FRANCHISE.md)
+
 **Prototype v1.24 — convoi APC, Route de la Betty, horde en monde ouvert, méta complète.**
 - **Survie : convoi APC** : 40 min avec l’APC en soutien dès le départ, extraction à bord à 35:00, crédits ×1,2.
 - **Opération : Route de la Betty** : carte originale de l’Auriga, du hangar à la Betty. Trois objectifs à tenir sous la horde *Aliens* (1986). Sur 10 seeds simulées : 12 à 17 montées de niveau.

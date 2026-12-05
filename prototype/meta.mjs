@@ -1,3 +1,4 @@
+import {FILM_MISSIONS} from "./franchise-roster.mjs";
 // Méta-progression du prototype v1.23 (bible 22, BL-COH-07).
 // Profil local : crédits de réquisition, réquisitions permanentes remboursables, déblocages par succès.
 // Aucun serveur, aucune monnaie premium. Les valeurs sont des réglages de prototype.
@@ -9,7 +10,8 @@ import {DIRECTIVES, DIRECTIVE_IDS, MAX_DIRECTIVES, MAX_ALERT, ALERT} from "./rul
 
 // Missions qui rapportent des crédits et reçoivent les réquisitions permanentes (22 §1–2).
 // Archives reste une simulation sans récompense ; Opérations et Entraînement n'en reçoivent pas.
-export const META_MISSIONS = new Set(["mission_survival", "mission_survival_apc", "mission_extract"]);
+// v1.25 : les Survies de film donnent aussi crédits et score (réquisitions appliquées).
+export const META_MISSIONS = new Set(["mission_survival", "mission_survival_apc", "mission_extract", ...FILM_MISSIONS]);
 
 // 22 §3. Les effets « puissance » sont réduits par rapport aux valeurs indicatives de 22 pour tenir le plafond
 // de +35 % (metaPower). Coût d'un rang r = base × r ; Second souffle : coût fixe.
@@ -205,8 +207,10 @@ export function settleRun(profile, s) {
   return {credits, score, unlocked, dossiers: found, daily: s.rules?.daily ? profile.daily : null};
 }
 export function isUnlocked(profile, id) { return profile.unlocks.includes(id); }
+// v1.25 : seuls les héros qui ont une condition de déblocage (UNLOCKS) sont verrouillés ; les classes USCM
+// et synthétiques ajoutés en v1.25 n'en ont pas encore et restent disponibles d'office (158 §5).
 export function crewLocked(profile, missionId, crewId) {
-  return LOCKED_MISSIONS.has(missionId) && !isUnlocked(profile, "crew:" + crewId);
+  return LOCKED_MISSIONS.has(missionId) && UNLOCK_IDS.has("crew:" + crewId) && !isUnlocked(profile, "crew:" + crewId);
 }
 export function weaponLocked(profile, missionId, weaponId) {
   const id = "weapon:" + weaponId;

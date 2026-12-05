@@ -1,0 +1,1039 @@
+{
+  "version": "1.25",
+  "notes": "Ennemis manquants de la franchise (xénos, pathogène, synthétiques, humains). Stats et archétypes = adaptation de gameplay ; rendu Canvas procédural marqué prototype. canon : canon_film | licensed_game | extended | ori.",
+  "archetypes": {
+    "chaser": "Poursuite au contact",
+    "swarm": "Nuée rapide et fragile",
+    "leaper": "Bond télégraphié",
+    "stalker": "Embuscade : invisible au-delà de 130 px hors détecteur, puis bond",
+    "charger": "Charge en ligne droite après un temps d'armement",
+    "brute": "Lourd : repousse le Marine au contact",
+    "ranged": "Tir à distance télégraphié, garde ses distances",
+    "exploder": "Éclate au contact",
+    "spawner": "Invoque des petits",
+    "pod": "Fixe : libère des spores à l'approche"
+  },
+  "roster": [
+    {
+      "id": "fr_big_chap",
+      "name": "Big Chap (Drone adulte)",
+      "family": "xeno",
+      "source": "F79",
+      "canon": "canon_film",
+      "sourceStatus": "film_seen",
+      "archetype": "stalker",
+      "hp": 42,
+      "r": 11,
+      "speed": 70,
+      "damage": 10,
+      "xp": 4,
+      "look": {
+        "shape": "xeno",
+        "body": "#24292b",
+        "accent": "#8a9a9e",
+        "dome": true
+      },
+      "prototype_status": "prototype_tested",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "fr_runner",
+      "name": "Runner (Dragon)",
+      "family": "xeno",
+      "source": "F92",
+      "canon": "canon_film",
+      "sourceStatus": "film_seen",
+      "archetype": "charger",
+      "hp": 32,
+      "r": 10,
+      "speed": 92,
+      "damage": 8,
+      "xp": 3,
+      "look": {
+        "shape": "quadruped",
+        "body": "#5b3f2a",
+        "accent": "#c8995f"
+      },
+      "prototype_status": "prototype_tested",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "fr_resurrection_warrior",
+      "name": "Guerrier cloné de l'Auriga",
+      "family": "xeno",
+      "source": "F97",
+      "canon": "canon_film",
+      "sourceStatus": "film_seen",
+      "archetype": "chaser",
+      "hp": 36,
+      "r": 10,
+      "speed": 74,
+      "damage": 8,
+      "xp": 3,
+      "look": {
+        "shape": "xeno",
+        "body": "#2b2a33",
+        "accent": "#8f88a8"
+      },
+      "prototype_status": "prototype_tested",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "fr_newborn",
+      "name": "Newborn",
+      "family": "xeno",
+      "source": "F97",
+      "canon": "canon_film",
+      "sourceStatus": "film_seen",
+      "archetype": "brute",
+      "hp": 160,
+      "r": 15,
+      "speed": 50,
+      "damage": 16,
+      "xp": 12,
+      "look": {
+        "shape": "giant",
+        "body": "#c9b2a0",
+        "accent": "#7a5547"
+      },
+      "prototype_status": "prototype_tested",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "fr_hammerpede",
+      "name": "Hammerpede",
+      "family": "pathogen",
+      "source": "P12",
+      "canon": "canon_film",
+      "sourceStatus": "film_seen",
+      "archetype": "leaper",
+      "hp": 14,
+      "r": 7,
+      "speed": 88,
+      "damage": 5,
+      "xp": 2,
+      "look": {
+        "shape": "worm",
+        "body": "#d7d1c4",
+        "accent": "#8f8778"
+      },
+      "prototype_status": "prototype_tested",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "fr_infected_fifield",
+      "name": "Fifield muté",
+      "family": "pathogen",
+      "source": "P12",
+      "canon": "canon_film",
+      "sourceStatus": "film_seen",
+      "archetype": "brute",
+      "hp": 90,
+      "r": 13,
+      "speed": 55,
+      "damage": 14,
+      "xp": 6,
+      "look": {
+        "shape": "humanoid",
+        "body": "#8d7b6a",
+        "accent": "#b04a3b",
+        "twisted": true
+      },
+      "prototype_status": "prototype_tested",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "fr_deacon",
+      "name": "Deacon",
+      "family": "pathogen",
+      "source": "P12",
+      "canon": "canon_film",
+      "sourceStatus": "film_seen",
+      "archetype": "chaser",
+      "hp": 50,
+      "r": 11,
+      "speed": 80,
+      "damage": 10,
+      "xp": 4,
+      "look": {
+        "shape": "xeno",
+        "body": "#6f8a95",
+        "accent": "#b9d1da"
+      },
+      "prototype_status": "prototype_tested",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "fr_trilobite",
+      "name": "Trilobite",
+      "family": "pathogen",
+      "source": "P12",
+      "canon": "canon_film",
+      "sourceStatus": "film_seen",
+      "archetype": "spawner",
+      "hp": 200,
+      "r": 17,
+      "speed": 34,
+      "damage": 14,
+      "xp": 14,
+      "minion": "hammerpede",
+      "look": {
+        "shape": "tentacle",
+        "body": "#c9c0b0",
+        "accent": "#8a7e6c"
+      },
+      "prototype_status": "prototype_tested",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "fr_neomorph",
+      "name": "Néomorphe",
+      "family": "pathogen",
+      "source": "C17",
+      "canon": "canon_film",
+      "sourceStatus": "film_seen",
+      "archetype": "leaper",
+      "hp": 34,
+      "r": 10,
+      "speed": 92,
+      "damage": 9,
+      "xp": 4,
+      "look": {
+        "shape": "pale",
+        "body": "#e7e1d6",
+        "accent": "#b6aa98"
+      },
+      "prototype_status": "prototype_tested",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "fr_bloodburster",
+      "name": "Bloodburster (néomorphe juvénile)",
+      "family": "pathogen",
+      "source": "C17",
+      "canon": "canon_film",
+      "sourceStatus": "film_seen",
+      "archetype": "swarm",
+      "hp": 8,
+      "r": 6,
+      "speed": 110,
+      "damage": 3,
+      "xp": 1,
+      "look": {
+        "shape": "pale",
+        "body": "#efe9df",
+        "accent": "#c86a62",
+        "small": true
+      },
+      "prototype_status": "prototype_tested",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "fr_spore_pod",
+      "name": "Sac de spores",
+      "family": "pathogen",
+      "source": "C17",
+      "canon": "canon_film",
+      "sourceStatus": "film_seen",
+      "archetype": "pod",
+      "hp": 12,
+      "r": 8,
+      "speed": 0,
+      "damage": 6,
+      "xp": 1,
+      "look": {
+        "shape": "pod",
+        "body": "#4d5a3f",
+        "accent": "#a8b77d"
+      },
+      "prototype_status": "prototype_tested",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "fr_protomorph",
+      "name": "Protomorphe",
+      "family": "xeno",
+      "source": "C17",
+      "canon": "canon_film",
+      "sourceStatus": "film_seen",
+      "archetype": "chaser",
+      "hp": 60,
+      "r": 12,
+      "speed": 84,
+      "damage": 11,
+      "xp": 5,
+      "look": {
+        "shape": "xeno",
+        "body": "#1f2326",
+        "accent": "#6f7d82"
+      },
+      "prototype_status": "prototype_tested",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "fr_romulus_warrior",
+      "name": "Xénomorphe de Renaissance",
+      "family": "xeno",
+      "source": "F24",
+      "canon": "canon_film",
+      "sourceStatus": "film_seen",
+      "archetype": "chaser",
+      "hp": 34,
+      "r": 10,
+      "speed": 76,
+      "damage": 8,
+      "xp": 3,
+      "look": {
+        "shape": "xeno",
+        "body": "#202629",
+        "accent": "#7d8b8f"
+      },
+      "prototype_status": "prototype_tested",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "fr_offspring",
+      "name": "Offspring",
+      "family": "xeno",
+      "source": "F24",
+      "canon": "canon_film",
+      "sourceStatus": "film_seen",
+      "archetype": "brute",
+      "hp": 200,
+      "r": 16,
+      "speed": 48,
+      "damage": 18,
+      "xp": 14,
+      "look": {
+        "shape": "giant",
+        "body": "#cfc5bd",
+        "accent": "#5a4b47"
+      },
+      "prototype_status": "prototype_tested",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "fr_praetorian",
+      "name": "Prétorien",
+      "family": "xeno",
+      "source": "G21",
+      "canon": "licensed_game",
+      "sourceStatus": "to_verify",
+      "archetype": "brute",
+      "guard": true,
+      "hp": 120,
+      "r": 15,
+      "speed": 58,
+      "damage": 14,
+      "xp": 8,
+      "look": {
+        "shape": "giant",
+        "body": "#1d2124",
+        "accent": "#7c868a",
+        "crest": true
+      },
+      "prototype_status": "prototype_tested",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "fr_crusher",
+      "name": "Crusher",
+      "family": "xeno",
+      "source": "G13",
+      "canon": "licensed_game",
+      "sourceStatus": "game_seen",
+      "archetype": "charger",
+      "guard": true,
+      "hp": 140,
+      "r": 16,
+      "speed": 54,
+      "damage": 16,
+      "xp": 9,
+      "look": {
+        "shape": "quadruped",
+        "body": "#23272a",
+        "accent": "#9aa4a8",
+        "plate": true
+      },
+      "prototype_status": "prototype_tested",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "fr_boiler",
+      "name": "Boiler",
+      "family": "xeno",
+      "source": "G13",
+      "canon": "licensed_game",
+      "sourceStatus": "to_verify",
+      "archetype": "exploder",
+      "hp": 40,
+      "r": 12,
+      "speed": 62,
+      "damage": 22,
+      "xp": 4,
+      "look": {
+        "shape": "xeno",
+        "body": "#3c3a1e",
+        "accent": "#d8e05a",
+        "swollen": true
+      },
+      "prototype_status": "prototype_tested",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "fr_lurker",
+      "name": "Lurker",
+      "family": "xeno",
+      "source": "G13",
+      "canon": "licensed_game",
+      "sourceStatus": "game_seen",
+      "archetype": "stalker",
+      "hp": 40,
+      "r": 10,
+      "speed": 80,
+      "damage": 10,
+      "xp": 4,
+      "look": {
+        "shape": "xeno",
+        "body": "#191c1e",
+        "accent": "#5f6b6f"
+      },
+      "prototype_status": "prototype_tested",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "fr_raven",
+      "name": "Raven",
+      "family": "xeno",
+      "source": "G13",
+      "canon": "licensed_game",
+      "sourceStatus": "game_seen",
+      "archetype": "brute",
+      "guard": true,
+      "hp": 260,
+      "r": 17,
+      "speed": 46,
+      "damage": 20,
+      "xp": 16,
+      "look": {
+        "shape": "giant",
+        "body": "#141618",
+        "accent": "#5c6064",
+        "crest": true
+      },
+      "prototype_status": "prototype_tested",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "fr_prowler",
+      "name": "Prowler",
+      "family": "xeno",
+      "source": "G21",
+      "canon": "licensed_game",
+      "sourceStatus": "game_seen",
+      "archetype": "stalker",
+      "hp": 30,
+      "r": 10,
+      "speed": 88,
+      "damage": 8,
+      "xp": 3,
+      "look": {
+        "shape": "xeno",
+        "body": "#242a24",
+        "accent": "#7c8c74"
+      },
+      "prototype_status": "prototype_tested",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "fr_burster",
+      "name": "Burster",
+      "family": "xeno",
+      "source": "G21",
+      "canon": "licensed_game",
+      "sourceStatus": "game_seen",
+      "archetype": "exploder",
+      "hp": 26,
+      "r": 10,
+      "speed": 78,
+      "damage": 16,
+      "xp": 3,
+      "look": {
+        "shape": "xeno",
+        "body": "#33361d",
+        "accent": "#c4d35a",
+        "swollen": true
+      },
+      "prototype_status": "prototype_tested",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "fr_fte_runner",
+      "name": "Runner (Fireteam Elite)",
+      "family": "xeno",
+      "source": "G21",
+      "canon": "licensed_game",
+      "sourceStatus": "game_seen",
+      "archetype": "swarm",
+      "hp": 16,
+      "r": 8,
+      "speed": 104,
+      "damage": 5,
+      "xp": 2,
+      "look": {
+        "shape": "quadruped",
+        "body": "#2a2c2e",
+        "accent": "#868e92",
+        "small": true
+      },
+      "prototype_status": "prototype_tested",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "fr_isolation_drone",
+      "name": "Drone de Sévastopol",
+      "family": "xeno",
+      "source": "G14",
+      "canon": "licensed_game",
+      "sourceStatus": "game_seen",
+      "archetype": "stalker",
+      "hp": 90,
+      "r": 12,
+      "speed": 82,
+      "damage": 12,
+      "xp": 7,
+      "look": {
+        "shape": "xeno",
+        "body": "#1b1f21",
+        "accent": "#9aa6aa",
+        "dome": true
+      },
+      "prototype_status": "prototype_tested",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "fr_ash",
+      "name": "Ash",
+      "family": "synthetic",
+      "source": "F79",
+      "canon": "canon_film",
+      "sourceStatus": "film_seen",
+      "archetype": "brute",
+      "hp": 70,
+      "r": 10,
+      "speed": 66,
+      "damage": 14,
+      "xp": 6,
+      "look": {
+        "shape": "humanoid",
+        "body": "#d9dfe3",
+        "accent": "#e8f0f2",
+        "synth": true
+      },
+      "prototype_status": "prototype_tested",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "fr_david",
+      "name": "David",
+      "family": "synthetic",
+      "source": "C17",
+      "canon": "canon_film",
+      "sourceStatus": "film_seen",
+      "archetype": "spawner",
+      "hp": 80,
+      "r": 10,
+      "speed": 60,
+      "damage": 8,
+      "xp": 8,
+      "minion": "bloodburster",
+      "look": {
+        "shape": "humanoid",
+        "body": "#5c4636",
+        "accent": "#efe7da",
+        "synth": true
+      },
+      "prototype_status": "prototype_tested",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "fr_rook",
+      "name": "Rook",
+      "family": "synthetic",
+      "source": "F24",
+      "canon": "canon_film",
+      "sourceStatus": "film_seen",
+      "archetype": "ranged",
+      "shot": "kinetic",
+      "shotDamage": 8,
+      "hp": 60,
+      "r": 10,
+      "speed": 40,
+      "damage": 6,
+      "xp": 6,
+      "look": {
+        "shape": "humanoid",
+        "body": "#cfd3d6",
+        "accent": "#f2f4f5",
+        "synth": true,
+        "half": true
+      },
+      "prototype_status": "prototype_tested",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "fr_andy_reprogrammed",
+      "name": "Andy reprogrammé",
+      "family": "synthetic",
+      "source": "F24",
+      "canon": "canon_film",
+      "sourceStatus": "film_seen",
+      "archetype": "ranged",
+      "shot": "kinetic",
+      "shotDamage": 7,
+      "hp": 55,
+      "r": 10,
+      "speed": 62,
+      "damage": 6,
+      "xp": 5,
+      "look": {
+        "shape": "humanoid",
+        "body": "#4c5a6b",
+        "accent": "#e9eef2",
+        "synth": true
+      },
+      "prototype_status": "prototype_tested",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "fr_wy_combat_synth",
+      "name": "Synthétique de combat Weyland-Yutani",
+      "family": "synthetic",
+      "source": "ORI",
+      "canon": "ori",
+      "sourceStatus": "film_seen",
+      "archetype": "ranged",
+      "shot": "kinetic",
+      "shotDamage": 6,
+      "burst": 3,
+      "hp": 70,
+      "r": 11,
+      "speed": 64,
+      "damage": 8,
+      "xp": 6,
+      "look": {
+        "shape": "humanoid",
+        "body": "#2d3135",
+        "accent": "#e8c34a",
+        "synth": true
+      },
+      "prototype_status": "prototype_tested",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "fr_bishop_copy",
+      "name": "Copie reprogrammée de Bishop",
+      "family": "synthetic",
+      "source": "ORI",
+      "canon": "ori",
+      "sourceStatus": "film_seen",
+      "archetype": "leaper",
+      "hp": 50,
+      "r": 10,
+      "speed": 96,
+      "damage": 9,
+      "xp": 5,
+      "look": {
+        "shape": "humanoid",
+        "body": "#3f5a46",
+        "accent": "#eef2ee",
+        "synth": true
+      },
+      "prototype_status": "prototype_tested",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "fr_call_copy",
+      "name": "Copie reprogrammée de Call",
+      "family": "synthetic",
+      "source": "ORI",
+      "canon": "ori",
+      "sourceStatus": "film_seen",
+      "archetype": "ranged",
+      "shot": "kinetic",
+      "shotDamage": 6,
+      "hp": 45,
+      "r": 9,
+      "speed": 78,
+      "damage": 6,
+      "xp": 4,
+      "look": {
+        "shape": "humanoid",
+        "body": "#6b5a46",
+        "accent": "#f1ece4",
+        "synth": true
+      },
+      "prototype_status": "prototype_tested",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "fr_walter_copy",
+      "name": "Copie reprogrammée de Walter",
+      "family": "synthetic",
+      "source": "ORI",
+      "canon": "ori",
+      "sourceStatus": "film_seen",
+      "archetype": "brute",
+      "hp": 90,
+      "r": 11,
+      "speed": 66,
+      "damage": 12,
+      "xp": 7,
+      "look": {
+        "shape": "humanoid",
+        "body": "#3d4650",
+        "accent": "#e7ecef",
+        "synth": true
+      },
+      "prototype_status": "prototype_tested",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "fr_wy_commando",
+      "name": "Commando Weyland-Yutani",
+      "family": "human",
+      "source": "F92",
+      "canon": "canon_film",
+      "sourceStatus": "film_seen",
+      "archetype": "ranged",
+      "shot": "kinetic",
+      "shotDamage": 7,
+      "hp": 40,
+      "r": 10,
+      "speed": 64,
+      "damage": 6,
+      "xp": 4,
+      "look": {
+        "shape": "humanoid",
+        "body": "#1f2a33",
+        "accent": "#c9d3da"
+      },
+      "prototype_status": "prototype_tested",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "fr_wy_pmc",
+      "name": "Mercenaire Weyland-Yutani",
+      "family": "human",
+      "source": "G13",
+      "canon": "licensed_game",
+      "sourceStatus": "game_seen",
+      "archetype": "ranged",
+      "shot": "kinetic",
+      "shotDamage": 6,
+      "burst": 3,
+      "hp": 46,
+      "r": 10,
+      "speed": 66,
+      "damage": 6,
+      "xp": 5,
+      "look": {
+        "shape": "humanoid",
+        "body": "#262626",
+        "accent": "#d0a23c"
+      },
+      "prototype_status": "prototype_tested",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "fr_upp_soldier",
+      "name": "Soldat de l'UPP",
+      "family": "human",
+      "source": "EXT",
+      "canon": "extended",
+      "sourceStatus": "to_verify",
+      "archetype": "ranged",
+      "shot": "kinetic",
+      "shotDamage": 7,
+      "hp": 42,
+      "r": 10,
+      "speed": 64,
+      "damage": 6,
+      "xp": 4,
+      "look": {
+        "shape": "humanoid",
+        "body": "#4a4f2c",
+        "accent": "#b5353a"
+      },
+      "prototype_status": "prototype_tested",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "fr_seegson_marshal",
+      "name": "Marshal de Sévastopol",
+      "family": "human",
+      "source": "G14",
+      "canon": "licensed_game",
+      "sourceStatus": "game_seen",
+      "archetype": "ranged",
+      "shot": "kinetic",
+      "shotDamage": 9,
+      "hp": 40,
+      "r": 10,
+      "speed": 60,
+      "damage": 6,
+      "xp": 4,
+      "look": {
+        "shape": "humanoid",
+        "body": "#36404a",
+        "accent": "#e1b45a"
+      },
+      "prototype_status": "prototype_tested",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "fr_sevastopol_survivor",
+      "name": "Survivant hostile de Sévastopol",
+      "family": "human",
+      "source": "G14",
+      "canon": "licensed_game",
+      "sourceStatus": "game_seen",
+      "archetype": "chaser",
+      "hp": 28,
+      "r": 9,
+      "speed": 70,
+      "damage": 6,
+      "xp": 2,
+      "look": {
+        "shape": "humanoid",
+        "body": "#5b4c3e",
+        "accent": "#a89580"
+      },
+      "prototype_status": "prototype_tested",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    }
+  ],
+  "filmSurvivals": {
+    "mission_survival_f79": {
+      "film": "F79",
+      "label": "Survie : Nostromo (Alien, 1979)",
+      "boss": {
+        "name": "Big Chap",
+        "look": "big_chap"
+      },
+      "horde": [
+        {
+          "type": "fr_big_chap",
+          "from": 0,
+          "weight": 1
+        },
+        {
+          "type": "egg",
+          "from": 120,
+          "weight": 0.14
+        },
+        {
+          "type": "hugger",
+          "from": 300,
+          "weight": 0.1
+        },
+        {
+          "type": "fr_ash",
+          "from": 600,
+          "weight": 0.04
+        }
+      ]
+    },
+    "mission_survival_f92": {
+      "film": "F92",
+      "label": "Survie : Fiorina 161 (Alien 3, 1992)",
+      "boss": {
+        "name": "Dragon",
+        "look": "runner"
+      },
+      "horde": [
+        {
+          "type": "fr_runner",
+          "from": 0,
+          "weight": 1
+        },
+        {
+          "type": "hugger",
+          "from": 420,
+          "weight": 0.05
+        },
+        {
+          "type": "fr_wy_commando",
+          "from": 900,
+          "weight": 0.08
+        }
+      ]
+    },
+    "mission_survival_f97": {
+      "film": "F97",
+      "label": "Survie : Auriga (Alien Resurrection, 1997)",
+      "boss": {
+        "name": "Newborn",
+        "look": "newborn"
+      },
+      "horde": [
+        {
+          "type": "fr_resurrection_warrior",
+          "from": 0,
+          "weight": 1
+        },
+        {
+          "type": "egg",
+          "from": 120,
+          "weight": 0.12
+        },
+        {
+          "type": "hugger",
+          "from": 300,
+          "weight": 0.1
+        }
+      ]
+    },
+    "mission_survival_p12": {
+      "film": "P12",
+      "label": "Survie : LV-223 (Prometheus, 2012)",
+      "boss": {
+        "name": "Trilobite",
+        "look": "trilobite"
+      },
+      "horde": [
+        {
+          "type": "fr_deacon",
+          "from": 300,
+          "weight": 1
+        },
+        {
+          "type": "fr_hammerpede",
+          "from": 0,
+          "weight": 0.5
+        },
+        {
+          "type": "fr_infected_fifield",
+          "from": 480,
+          "weight": 0.08
+        }
+      ]
+    },
+    "mission_survival_c17": {
+      "film": "C17",
+      "label": "Survie : Origae-6 (Alien: Covenant, 2017)",
+      "boss": {
+        "name": "Protomorphe alpha",
+        "look": "protomorph"
+      },
+      "horde": [
+        {
+          "type": "fr_neomorph",
+          "from": 0,
+          "weight": 1
+        },
+        {
+          "type": "fr_bloodburster",
+          "from": 0,
+          "weight": 0.3
+        },
+        {
+          "type": "fr_spore_pod",
+          "from": 60,
+          "weight": 0.1
+        },
+        {
+          "type": "fr_protomorph",
+          "from": 600,
+          "weight": 0.25
+        },
+        {
+          "type": "egg",
+          "from": 900,
+          "weight": 0.06
+        },
+        {
+          "type": "hugger",
+          "from": 900,
+          "weight": 0.06
+        },
+        {
+          "type": "fr_david",
+          "from": 1200,
+          "weight": 0.02
+        }
+      ]
+    },
+    "mission_survival_f24": {
+      "film": "F24",
+      "label": "Survie : Renaissance (Alien: Romulus, 2024)",
+      "boss": {
+        "name": "Offspring",
+        "look": "offspring"
+      },
+      "horde": [
+        {
+          "type": "fr_romulus_warrior",
+          "from": 0,
+          "weight": 1
+        },
+        {
+          "type": "hugger",
+          "from": 0,
+          "weight": 0.35
+        },
+        {
+          "type": "egg",
+          "from": 180,
+          "weight": 0.1
+        },
+        {
+          "type": "fr_andy_reprogrammed",
+          "from": 600,
+          "weight": 0.03
+        },
+        {
+          "type": "fr_rook",
+          "from": 900,
+          "weight": 0.03
+        }
+      ]
+    }
+  }
+}

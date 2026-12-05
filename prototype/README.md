@@ -1,5 +1,14 @@
 # Aliens: Survivor · Guide du prototype
 
+## Jouer la v1.25 : franchise, classes USCM, Survie par film
+
+- **Survie par film** (menu « Survie par film » ou Accueil → Survie par film) : Nostromo, Fiorina 161, Auriga, LV-223, Origae-6, Renaissance. Seuls les menaces, armes et héros du film (plus les créations originales) sont proposés. Élite final du film à 24:00.
+- **Nouveaux héros** : choisissez l’arme de départ, puis le personnage (Apone et Dietrich au M41A, Frost aux grenades, Gorman et Ferro au pistolet, Bishop au détecteur, Call au pistolet du Betty, Walter au fusil du Covenant, Éclaireur au M42A, Technicien aux mines). Capacité : **Espace**.
+- **Archives** : après 45 s, la simulation mêle les ennemis de toute la franchise ; le HUD affiche « Franchise n ».
+- Lignes pointillées : un bond, une charge ou un tir arrive. Anneau jaune : l’ennemi éclate au contact. Arc clair : garde frontale (dégâts ×0,5 de face).
+
+Détail, classement des sources et mesures : [158](../docs/bible/158_V125_FRANCHISE.md).
+
 ## Jouer la v1.24 : convoi APC, Route de la Betty, horde en monde ouvert
 
 - **Survie : convoi APC** (menu Survie) : l’APC tire dès le départ. L’élite finale arrive à 34:00 ; l’extraction à bord ouvre à 35:00. Crédits ×1,2.
