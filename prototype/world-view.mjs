@@ -1,3 +1,5 @@
+import {readExpeditionPad,steerDialog} from "./expedition-pad.mjs";
+import {bindFullscreen} from "./display-mode.mjs";
 import {andyStation,liftWait} from "./world-renaissance.mjs";
 import {BREATH_SECONDS,hasAir} from "./world-auriga.mjs";
 import {stormConditions} from "./world-prometheus.mjs";
@@ -24,13 +26,18 @@ prepareFieldAudio();
 const worlds=[hadley,...otherWorlds], $=id=>document.getElementById(id);
 const firstWorld=worlds.find(w=>w.id===new URL(location.href).searchParams.get("monde"))||hadley;
 const screen=$("screen"),ctx=screen.getContext("2d"),keys=new Set(),touches=new Map(),art=loadWorldArt(firstWorld);
+const pauseMenu=$("field-pause");
 const standardCommands=$("field-commands").textContent;
-let trackerViewer;
+let trackerViewer,fieldPad=null,padInUse=false,lastPaint=-Infinity;
 let saveBaseline=null, saveProblem="", storageFailed=false;
 let world,s,camera,paused=false,choice="next",custom=null,points=[],lastTime=0,acc=0,lastHud=0,lastSave=0,toastUntil=0,pointer=null,mouseFire=false;
 const key=id=>"aliens-survivor-expedition-1-"+id;
 const option=(node,value,label)=>node.add(new Option(label,value));
-function note(message){if(message){$("toast").textContent=message;toastUntil=performance.now()+2200;}}
+function note(message){
+  if(!message)return;
+  if(pauseMenu.open){$("pause-feedback").textContent=message;return;}
+  $("toast").textContent=message;toastUntil=performance.now()+2600;
+}
 function protectSave(reason){
   if(saveProblem===reason)return;
   saveProblem=reason;paused=true;clearInputs();hud();
@@ -52,13 +59,15 @@ function persist(report=false){
 function load(worldNext,reset=false,reload=false){
   if(s&&!reset&&!reload)persist();
   world=worldNext;let restored=null;
+  pauseMenu.close();
+  $("pause-feedback").textContent="";
+  $("toast").textContent="";toastUntil=0;
   saveProblem="";saveBaseline=null;
   try{saveBaseline=localStorage.getItem(key(world.id));}catch{}
   if(!reset && saveBaseline!==null)restored=decodeWorld(saveBaseline,world);
   s=restored||beginWorld(world);choice="next";custom=null;paused=false;pointer=null;acc=0;
   document.querySelector('[data-hold="fire"]').hidden=!!world.unarmed;
   document.querySelector('[data-hold="fire"]').textContent=world.survey?"Sonde PUP":"Tirer";
-  for(const button of document.querySelectorAll('[data-act="board"],[data-act="fly"]'))button.hidden=!!world.survey || !!world.unarmed;
   $("quiet").hidden=world.id!=="renaissance";
   if(world.id==="renaissance" && !$("andy-portrait").getAttribute("src"))
     $("andy-portrait").src=new URL("../assets/characters/andy_renaissance/portrait.webp",import.meta.url);
@@ -107,11 +116,15 @@ function hud(){
   $("tracker").disabled=!!world.survey||!!v||s.result!=="playing"||paused;
   $("tracker").setAttribute("aria-pressed",String(s.trackerOn));
   $("radar").classList.toggle("tracking",s.trackerOn);
+  $("radar").parentElement.classList.toggle("active",s.trackerOn);
   $("radar").setAttribute("aria-label",s.trackerOn?"Écran du détecteur de mouvements M314":"Plan miniature du secteur");
   $("tracker-readout").hidden=!s.trackerOn;
   if(s.trackerOn)$("tracker-readout").textContent=trackerReadout(trackerScan(s));
   const oldBoarding=world.id==="auriga" && s.result==="complete" && s.zone==="auriga-dock" && s.checked.length===4;
-  $("health").textContent="Santé "+s.hp+" %";$("objective").textContent=s.result==="complete" ? "Extraction réussie" : goal.label;
+  $("health").textContent=s.hp+" %";
+  $("health-gauge").value=s.hp;
+  $("health").closest(".vitals").classList.toggle("critical",s.hp<=30);
+  $("objective").textContent=s.result==="complete" ? "Extraction réussie" : goal.label;
   $("bearing").textContent=via?(goal.zone===s.zone?"Destination":"Passage vers "+getZone(world,via.to).name)+" · "+meters(Math.hypot(via.x-pos.x,via.y-pos.y)):"";
   if(s.result==="complete") $("bearing").textContent="";
   $("progress").textContent=s.checked.length+" / "+(oldBoarding?4:world.objectives.length)+" objectifs · "+s.visited.length+" / "+(oldBoarding?4:world.zones.length)+" secteurs visités";
@@ -164,7 +177,20 @@ function hud(){
     if($("uplink-hint").textContent!==status)$("uplink-hint").textContent=status;
   }
   const action=nearbyAction(world,s),near=v?null:vehicleNear(s);
-  $("prompt").textContent=s.result==="complete"?"Extraction réussie":s.result==="lost"?"Signal perdu":paused?"En pause":v?(v.kind==="dropship"?(v.airborne?"F · Atterrir":"F · Décoller"):"V · Descendre")+"   ·   Espace · Tir":action?"E · "+action.label:near?"V · Monter dans "+VEHICLE_TYPES[near.v.kind].label:"M · Carte du secteur";
+  const pilotable=!world.unarmed&&!world.survey;
+  const board=document.querySelector('[data-act="board"]'), fly=document.querySelector('[data-act="fly"]');
+  board.hidden=!pilotable||(!v&&!near);board.textContent=v?"Descendre":"Monter";
+  fly.hidden=v?.kind!=="dropship";fly.textContent=v?.airborne?"Atterrir":"Décoller";
+  document.querySelector('[data-act="interact"]').hidden=!action;
+  const touch=!padInUse && matchMedia("(pointer: coarse)").matches;
+  $("tracker").querySelector("kbd").textContent=padInUse?"Y / △":"T";
+  $("quiet").querySelector("kbd").textContent=padInUse?"LB / L1":"C";
+  $("prompt").textContent=s.result!=="playing"||paused?"":v?(v.kind==="dropship"?(v.airborne?"Atterrir":"Décoller"):"Descendre"):action?action.label:near?"Monter dans "+VEHICLE_TYPES[near.v.kind].label:"";
+  if($("prompt").textContent && !touch){
+    const shortcut=padInUse?(v?.kind==="dropship"?"B / ○":v||!action?"X / □":"A / ×"):
+      v?(v.kind==="dropship"?"F":"V"):action?"E":"V";
+    $("prompt").textContent=shortcut+" · "+$("prompt").textContent;
+  }
   $("outcome").textContent=saveProblem==="changed"?"Un autre onglet a modifié cette expédition. Rechargez la sauvegarde pour continuer.":
     saveProblem==="invalid"?"Impossible de lire cette sauvegarde. Recommencer permet de la remplacer après confirmation.":
     s.result==="complete"&&world.id==="renaissance"?"Portes fermées. Le cryocarburant est à bord de la cabine.":
@@ -174,8 +200,9 @@ function hud(){
     s.result==="complete"?"Expédition terminée.":s.result==="lost"?"Équipe hors de combat. Recommencez l’expédition.":"";
   $("save").textContent=saveProblem==="changed"?"Recharger la sauvegarde":"Sauvegarder";
   $("save").disabled=saveProblem==="invalid";
-  $("pause").disabled=!!saveProblem;
-  $("pause").textContent=paused?"Reprendre":"Pause";
+  $("resume").disabled=!!saveProblem || s.result!=="playing";
+  if((saveProblem || s.result!=="playing") && !pauseMenu.open && !$("atlas").open && !$("confirm").open)openPause();
+  $("pause-title").textContent=saveProblem?"Journal verrouillé":s.result==="complete"?"Extraction réussie":s.result==="lost"?"Signal perdu":"En pause";
   $("telemetry").textContent=v?Math.round(Math.abs(v.speed)*3.6)+" km/h":Math.round(pos.x)+" E / "+Math.round(pos.y)+" S";
 }
 function action(name){
@@ -187,11 +214,49 @@ function action(name){
   if(s.checked.length!==count||s.zone!==before||s.operations?.phase!==phase)destinations();
   persist();hud();
 }
-function clearInputs(){keys.clear();touches.clear();mouseFire=false;pointer=null;}
-function togglePause(){if(saveProblem)return;paused=!paused;clearInputs();persist();hud();}
+function clearInputs(){keys.clear();touches.clear();fieldPad=null;mouseFire=false;pointer=null;}
+function openPause(){
+  if(pauseMenu.open)return;
+  paused=true;clearInputs();acc=0;
+  $("pause-feedback").textContent="";
+  for(const panel of pauseMenu.querySelectorAll("details"))panel.open=false;
+  refreshOptions();
+  pauseMenu.showModal();
+  if($("resume").disabled)$("world-select").focus();
+}
+function resume(){
+  if(saveProblem || s.result!=="playing")return;
+  paused=false;clearInputs();acc=0;
+  pauseMenu.close();hud();screen.focus({preventScroll:true});
+}
+function togglePause(){
+  if(pauseMenu.open){resume();return;}
+  openPause();persist();hud();
+}
+function refreshOptions(){
+  let level=null;
+  try{level=localStorage.getItem("as-volume");}catch{}
+  const volume=level===null||level===""||!Number.isFinite(Number(level))?65:Math.round(Number(level)*100);
+  $("volume").value=volume;
+  $("volume-value").textContent=$("volume").value+" %";
+  $("reduced").checked=refreshFieldSettings(true);
+  document.body.classList.toggle("reduced", $("reduced").checked);
+}
+function saveOption(key,value){
+  try{localStorage.setItem(key,value);}catch{note("Le navigateur ne peut pas mémoriser ce réglage.");}
+  refreshOptions();
+}
+$("volume").oninput=e=>saveOption("as-volume",String(Number(e.target.value)/100));
+$("reduced").onchange=e=>saveOption("as-reduced-fx",e.target.checked?"1":"0");
+bindFullscreen($("fullscreen"));
 let chartView,drag=null,ignoreClick=false;
 function fitMap(){const z=getZone(world,$("zone-select").value);chartView={zoom:1,x:z.w/2,y:z.h/2};paintChart();}
-function openMap(){$("zone-select").value=s.zone;fitMap();$("atlas").showModal();clearInputs();paintChart();}
+function openMap(){
+  if($("atlas").open)return;
+  $("zone-select").value=s.zone;
+  $("chart-label").textContent="Glissez pour déplacer le plan. Cliquez pour placer un repère.";
+  $("atlas").showModal();clearInputs();fitMap();
+}
 function size(canvas){
   const w=Math.max(1,Math.round(canvas.clientWidth)),h=Math.max(1,Math.round(canvas.clientHeight)),r=Math.min(2,devicePixelRatio||1);
   if(canvas.width!==Math.round(w*r)||canvas.height!==Math.round(h*r)){canvas.width=Math.round(w*r);canvas.height=Math.round(h*r);}
@@ -223,13 +288,17 @@ $("chart").addEventListener("click",e=>{
   custom={zone:z.id,x:known?.x??x,y:known?.y??y,label:known?.label||"Repère personnel"};choice="custom";destinations();
   $("chart-label").textContent=custom.label+" · "+Math.round(custom.x)+" E / "+Math.round(custom.y)+" S";hud();paintChart();
 });
-$("zone-select").onchange=fitMap;$("waypoint").onchange=e=>{choice=e.target.value;hud();};
+$("zone-select").onchange=fitMap;$("waypoint").onchange=e=>{choice=e.target.value;hud();paintChart();};
 $("world-select").onchange=e=>load(worlds.find(w=>w.id===e.target.value));
-$("map").onclick=openMap;$("close-map").onclick=()=>$("atlas").close();$("pause").onclick=togglePause;
+$("resume").onclick=resume;$("pause-map").onclick=openMap;$("map").onclick=openMap;$("close-map").onclick=()=>$("atlas").close();$("pause").onclick=togglePause;
 $("save").onclick=()=>{if(saveProblem==="changed")load(world,false,true);else persist(true);};
 $("restart").onclick=()=>{clearInputs();$("confirm").showModal();};$("cancel").onclick=()=>$("confirm").close();
 $("reset").onclick=()=>{$("confirm").close();load(world,true);};
-for(const d of document.querySelectorAll("dialog"))d.addEventListener("close",()=>{clearInputs();acc=0;screen.focus({preventScroll:true});});
+pauseMenu.addEventListener("cancel",e=>{e.preventDefault();resume();});
+for(const d of document.querySelectorAll("dialog"))d.addEventListener("close",()=>{
+  clearInputs();acc=0;
+  if(!document.querySelector("dialog[open]"))screen.focus({preventScroll:true});
+});
 $("quiet").onclick=()=>{const b=$("quiet");b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));hud();};
 $("run").onclick=()=>{const b=$("run");b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));};
 document.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>action(b.dataset.act));
@@ -240,12 +309,15 @@ for(const b of document.querySelectorAll("[data-hold]")){
 const binding={ArrowUp:"up",w:"up",z:"up",ArrowDown:"down",s:"down",ArrowLeft:"left",a:"left",q:"left",ArrowRight:"right",d:"right"," ":"fire",Shift:"sprint",c:"quiet"};
 const normalize=k=>k.length===1?k.toLowerCase():k;
 addEventListener("keydown",e=>{
+ padInUse=false;
  const k=normalize(e.key);
  if($("atlas").open||$("confirm").open){if(k==="m"&&$("atlas").open){e.preventDefault();$("atlas").close();}return;}
+ if(pauseMenu.open)return;
+ if(k==="Escape" && !e.repeat){e.preventDefault();togglePause();return;}
  if(e.target.matches("select,input")||((e.target.matches("button,summary,a"))&&[" ","Enter"].includes(k)))return;
  if(binding[k]){e.preventDefault();keys.add(binding[k]);return;}
  if(e.repeat)return;
- if(k==="m"){e.preventDefault();openMap();}if(k==="Escape")togglePause();
+ if(k==="m"){e.preventDefault();openMap();}
  if(k==="e")action("interact");if(k==="v")action("board");if(k==="f")action("fly");
  if(k==="t")action("tracker");
 });
@@ -253,34 +325,61 @@ addEventListener("keyup",e=>keys.delete(binding[normalize(e.key)]));
 screen.onpointermove=e=>{if(e.pointerType==="mouse"){const b=screen.getBoundingClientRect();pointer={x:e.clientX-b.left,y:e.clientY-b.top};}};
 screen.onpointerdown=e=>{screen.focus();if(e.pointerType==="mouse"&&e.button===0){mouseFire=true;screen.setPointerCapture(e.pointerId);}};
 screen.onpointerleave=()=>{if(!mouseFire)pointer=null;};screen.onpointerup=()=>{mouseFire=false;};screen.onpointercancel=()=>{mouseFire=false;};
+addEventListener("pointerdown",()=>{padInUse=false;},{capture:true,passive:true});
 addEventListener("blur",clearInputs);addEventListener("pagehide",()=>persist());
 addEventListener("storage",event=>{
   if(event.storageArea===localStorage && (event.key===null || event.key===key(world.id)) &&
      localStorage.getItem(key(world.id))!==saveBaseline)protectSave("changed");
 });
 document.addEventListener("visibilitychange",()=>{clearInputs();if(document.hidden){persist();acc=0;}});
+function pollFieldPad(){
+  fieldPad=readExpeditionPad();
+  if(!fieldPad){padInUse=false;return;}
+  const {edges}=fieldPad;
+  if(edges.size || fieldPad.x || fieldPad.y || fieldPad.aim!==undefined || fieldPad.fire)padInUse=true;
+  const dialog=$("confirm").open?$("confirm"):$("atlas").open?$("atlas"):pauseMenu.open?pauseMenu:null;
+  if(dialog){
+    if(edges.has("door")||edges.has("pause")||(dialog===$("atlas") && edges.has("map"))){
+      if(dialog===pauseMenu)resume();else dialog.close();
+    }else if(edges.size)steerDialog(dialog,edges);
+    return;
+  }
+  if(edges.has("pause")){togglePause();return;}
+  if(edges.has("map")){openMap();return;}
+  if(edges.has("confirm"))action("interact");
+  if(edges.has("reload"))action("board");
+  if(edges.has("door") && activeVehicle(s)?.kind==="dropship")action("fly");
+  if(edges.has("deploy") && !$("tracker").disabled && !$("tracker").hidden)action("tracker");
+}
 function command(){
  const all=new Set([...keys,...touches.values()]), val=k=>Number(all.has(k));
- const x=val("right")-val("left"),y=val("down")-val("up"),p=actor(s);
- return {x,y,turn:x,forward:-y,quiet:world.id==="renaissance" && (all.has("quiet") || $("quiet").getAttribute("aria-pressed")==="true"),sprint:all.has("sprint")||$("run").getAttribute("aria-pressed")==="true",fire:mouseFire||all.has("fire"),
-   aim:pointer&&camera?Math.atan2(pointer.y/camera.scale+camera.y-p.y,pointer.x/camera.scale+camera.x-p.x):undefined};
+ const x=val("right")-val("left")||fieldPad?.x||0,y=val("down")-val("up")||fieldPad?.y||0,p=actor(s);
+ return {x,y,turn:x,forward:-y,quiet:world.id==="renaissance" && (all.has("quiet") || fieldPad?.pressed.has("noisemaker") || $("quiet").getAttribute("aria-pressed")==="true"),sprint:all.has("sprint")||fieldPad?.pressed.has("medical")||$("run").getAttribute("aria-pressed")==="true",fire:mouseFire||all.has("fire")||fieldPad?.fire,
+   aim:fieldPad?.aim??(pointer&&camera?Math.atan2(pointer.y/camera.scale+camera.y-p.y,pointer.x/camera.scale+camera.x-p.x):undefined)};
 }
 function frame(now){
+ pollFieldPad();
  const dt=Math.min(.08,(now-(lastTime||now))/1000);lastTime=now;
- if(!paused&&!document.hidden&&!$("atlas").open&&!$("confirm").open&&s.result==="playing"){
+ const live=!paused&&!document.hidden&&!$("atlas").open&&!$("confirm").open&&s.result==="playing";
+ if(live){
    acc+=dt;const cmd=command(),phase=s.operations?.phase;
    while(acc>=1/60){stepWorld(world,s,cmd,1/60);acc-=1/60;}
    if(phase==="transferring" && s.operations.phase==="complete"){
      destinations();note("Plan d’Opérations transmis. Coordonnées enregistrées.");persist();
    }
  }else acc=0;
- fieldBed(!paused&&!document.hidden&&!$("atlas").open&&!$("confirm").open&&s.result==="playing",getZone(world,s.zone).exterior,world.id==="renaissance"?"renaissanceAir":getZone(world,s.zone).airWells?"aurigaFlooded":undefined);
- const [context,w,h]=size(screen);camera=drawScene(context,w,h,world,s,art,direction());
- if(now-lastHud>150){hud();chartOn($("radar"),getZone(world,s.zone));lastHud=now;}
+ fieldBed(live,getZone(world,s.zone).exterior,world.id==="renaissance"?"renaissanceAir":getZone(world,s.zone).airWells?"aurigaFlooded":undefined);
+ // A suspended world only needs an occasional repaint for resizing and pending textures.
+ if(!document.hidden && (live || now-lastPaint>=350)){
+   const [context,w,h]=size(screen);camera=drawScene(context,w,h,world,s,art,direction());lastPaint=now;
+ }
+ if(now-lastHud>150){hud();if($("radar").offsetWidth)chartOn($("radar"),getZone(world,s.zone));lastHud=now;}
  if(now-lastSave>6000&&!document.hidden){persist();lastSave=now;}
  if(toastUntil&&now>=toastUntil){$("toast").textContent="";toastUntil=0;}
  requestAnimationFrame(frame);
 }
 for(const w of worlds)option($("world-select"),w.id,w.name);
 load(firstWorld);
+document.querySelector(".field").inert=false;
+document.querySelector(".signal-acquire").remove();
 requestAnimationFrame(frame);

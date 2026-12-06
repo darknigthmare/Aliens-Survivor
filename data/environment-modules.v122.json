@@ -1,0 +1,278 @@
+{
+  "batch": "environment-modules-v122",
+  "date": "2026-12-04",
+  "status": "integrated_reconstruction",
+  "reference": "docs/bible/SPRITES_PRODUCTION_V122.md",
+  "generator": "scripts/export_environment_v122.cjs",
+  "generatorSha256": "8ea4d4492880a5b4567f9070219f0eb3c2506519dc5a48160e24cd03a46f7a5e",
+  "files": [
+    "docs/bible/SPRITES_PRODUCTION_V122.md",
+    "prototype/hive-modules.mjs"
+  ],
+  "references": [
+    {
+      "url": "https://www.thepropgallery.com/aliens-hadleys-hope-colony-miniature",
+      "type": "original_production_miniature",
+      "use": "Industrial material language; not exact floor or door geometry"
+    },
+    {
+      "url": "https://www.stanwinstonschool.com/blog/aliens-alien-queen-full-size-puppet",
+      "type": "production_studio",
+      "use": "Hive scene context and resin material; modular topology reconstructed"
+    },
+    {
+      "url": "https://www.avpgalaxy.net/website/interviews/cynthia-scott/",
+      "type": "first_person_interview",
+      "use": "Hive cocoon set material context"
+    }
+  ],
+  "sprites": [
+    {
+      "id": "wall_straight",
+      "path": "assets/environment/hive_modular/v122/wall_straight.png",
+      "sizePx": [
+        768,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.85
+      ],
+      "sha256": "ae9aa2be21cf4aef1f0bb0491473849c7065aad069e8775975c34c8ca7202fde",
+      "master": "masters/hive_modular/v122/wall_straight.png",
+      "masterSha256": "fd8b27c957e4b6893d7538f8f54ba0f7cfdef0722952fb0fffcb710334a6e570",
+      "repeat": false,
+      "status": "integrated_reconstruction",
+      "source": "OpenAI imagegen; original generated artwork; not an original film asset",
+      "prompt": "Create one production game sprite for Aliens: Survivor. A single modular SECTION OF XENOMORPH HIVE WALL, matching the biomechanical resin cocoon architecture inside the atmosphere processor in Aliens (1986). Several curved riblike organic struts merge into an irregular dark resin fascia, fine black conduits embedded between glossy brown-black membranes, cool steel blue reflected light and restrained wet highlights. No animal head, no face, no egg, no monster, no human. Orthographic 3/4 overhead view from 55 degrees above horizontal, a horizontal wall segment with its top and near-facing vertical side visible, no perspective vanishing point. 2D cinematic painted realistic sprite, crisp material detail, readable solid silhouette, self-contained free-standing wall section. One object centered with 12 percent empty transparent margin all around. Front base centered horizontally at 72 percent down the image. No background, no ground plane, no writing, no bounding frame. Genuinely transparent PNG alpha.",
+      "artStatus": "generated_reconstruction",
+      "runtimeStatus": "verified_in_game",
+      "fidelityStatus": "not_certified_1_to_1",
+      "projection": "Overhead oblique scenery; door and floor projected for the existing top-down collision map"
+    },
+    {
+      "id": "resin_patch",
+      "path": "assets/environment/hive_modular/v122/resin_patch.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.63
+      ],
+      "sha256": "2d87417bbb909ccecfc3c58e01c5de7693a15f158a922b74a757a3868a78d214",
+      "master": "masters/hive_modular/v122/resin_patch.png",
+      "masterSha256": "d75059a9c93c4dbe784b55779117667a6bd0d7b49f83d2107aa126dd5167cf09",
+      "repeat": false,
+      "status": "integrated_reconstruction",
+      "source": "OpenAI imagegen; original generated artwork; not an original film asset",
+      "prompt": "Create one independent 2D video game environment sprite. Aliens (1986) atmosphere processor xenomorph hive. A LOW ORGANIC RESIN MOUND spreading from one small central knot into branching rootlike black biomechanical strands and thin amber-black membranes. This is organic architecture, no creature, no egg, no face, no teeth, no human, no cylindrical pipes or alien plant flowers. Orthographic overhead three-quarter view suitable for a top-down action game, lit softly from upper left in cool blue with muted brown resin. Cinematic realistic wet resin, dense detailed natural intertwining roots, irregular footprint feathering into genuine transparent alpha. Broad low horizontal composition, centered isolated object occupying 75 percent of square canvas, all strands fully in bounds. No ground or cast shadow beyond the object, no labels, no border. This sprite will be placed over existing steel floors in independent clusters.",
+      "artStatus": "generated_reconstruction",
+      "runtimeStatus": "verified_in_game",
+      "fidelityStatus": "not_certified_1_to_1",
+      "projection": "Overhead oblique scenery; door and floor projected for the existing top-down collision map"
+    },
+    {
+      "id": "resin_column",
+      "path": "assets/environment/hive_modular/v122/resin_column.png",
+      "sizePx": [
+        512,
+        534
+      ],
+      "pivotXY": [
+        0.5,
+        0.88
+      ],
+      "sha256": "b59425f9531cafcc948795cd46e8c94b797c8a484145f4e501580373d87d2181",
+      "master": "masters/hive_modular/v122/resin_column.png",
+      "masterSha256": "8cd66eefeb80d774def94086f2e6aa4e555195d4f14841aa3edde094ab2619ed",
+      "repeat": false,
+      "status": "integrated_reconstruction",
+      "source": "OpenAI imagegen; original generated artwork; not an original film asset",
+      "prompt": "Generate one isolated game environment sprite of a RESIN-ENCRUSTED INDUSTRIAL PILLAR from the atmosphere processor hive in Aliens (1986). A squat structural column almost engulfed by thick glossy dark brown-black biomechanical resin with vertically branching ribbed tubes, a few narrow pieces of corroded gunmetal visible inside. Thin membranous webs bridge tubes. No face or head, no creature, no eggs, no flowers, no spikes arranged as a crown. Cinematic painted realistic 2D sprite, orthographic 3/4 overhead camera 55 degrees above horizontal, parallel verticals and no perspective vanishing point, clear top and near side visible. All of the isolated object in frame with 12 percent transparent margin. The floor contact is near bottom center, narrow irregular footprint. Soft upper left blue-gray illumination, readable dark materials, genuinely transparent background. No text, no ground tile, no background scene.",
+      "artStatus": "generated_reconstruction",
+      "runtimeStatus": "verified_in_game",
+      "fidelityStatus": "not_certified_1_to_1",
+      "projection": "Overhead oblique scenery; door and floor projected for the existing top-down collision map"
+    },
+    {
+      "id": "wall_corner",
+      "path": "assets/environment/hive_modular/v122/wall_corner.png",
+      "sizePx": [
+        768,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.88
+      ],
+      "sha256": "a1b977c767293e2ab1f43022ca06c48e503b4868caf82743134c3f0ab783f6a8",
+      "master": "masters/hive_modular/v122/wall_corner.png",
+      "masterSha256": "ce81fed1e1a802119454d11e27d6472ccf14af9e43461083fc78756f7b97169f",
+      "repeat": false,
+      "status": "integrated_reconstruction",
+      "source": "OpenAI imagegen; original generated artwork; not an original film asset",
+      "prompt": "Create one 2D game environment sprite of a RIGHT-ANGLE CORNER of biomechanical hive architecture inside the atmosphere processor in Aliens (1986). Two short ribbed wall sections join at 90 degrees in an L, interior concave angle visible. Black and dark brown resin with thick curved ribs and connecting thin membranes, blue-gray reflected highlights, glossy and wet. Embedded industrial supports faintly visible. Absolutely no creature, no face, no egg or person. Orthographic overhead three-quarter camera 55 degrees above horizontal, clear top and near side visible, realistic cinematic detail, transparent alpha behind entire isolated L-shaped object and inside the angle, no floor/ground, no scenery, no drop shadow, no typography. One centered separate game sprite with generous clear margin.",
+      "artStatus": "generated_reconstruction",
+      "runtimeStatus": "verified_in_game",
+      "fidelityStatus": "not_certified_1_to_1",
+      "projection": "Overhead oblique scenery; door and floor projected for the existing top-down collision map"
+    },
+    {
+      "id": "cocoon",
+      "path": "assets/environment/hive_modular/v122/cocoon.png",
+      "sizePx": [
+        512,
+        768
+      ],
+      "pivotXY": [
+        0.5,
+        0.91
+      ],
+      "sha256": "fdbd56e299a2dcf564c25917ce22e30364b87bd3c70060c994b86a7669670714",
+      "master": "masters/hive_modular/v122/cocoon.png",
+      "masterSha256": "a741124692c31d1b4a1e758743b0fe6719e469b7a399be3cd28911fdb358d857",
+      "repeat": false,
+      "status": "integrated_reconstruction",
+      "source": "OpenAI imagegen; original generated artwork; not an original film asset",
+      "prompt": "One standalone environmental game sprite, an EMPTY WALL COCOON in the biomechanical hive from Aliens (1986). Vertical oval recess built from dark brown black resin struts and stretched thin perforated membranes, opened hollow center is visible, ribbed organic cables surrounding the frame, base spreads a little like roots. It is an architectural recess, completely empty, no human or creature, no egg, no face. A detached piece of set dressing on transparent alpha. Orthographic 3/4 overhead view at 55 degrees above horizontal. Realistic cinematic material textures, cool blue diffuse highlights and muted bronze-black resin. Entire isolated object in bounds, clear margin, no setting, no floor or ground plane, no writing. Portrait composition.",
+      "artStatus": "generated_reconstruction",
+      "runtimeStatus": "verified_in_game",
+      "fidelityStatus": "not_certified_1_to_1",
+      "projection": "Overhead oblique scenery; door and floor projected for the existing top-down collision map"
+    },
+    {
+      "id": "resin_floor",
+      "path": "assets/environment/hive_modular/v122/resin_floor.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "00d6c4daf1d3d4cdb6d45464f47f4656dc4c6664c9a02fafe02280cf6cf25cc8",
+      "master": "masters/hive_modular/v122/resin_floor.png",
+      "masterSha256": "04c4eb2f460cb65dc427119f9fa131234a710bf90d7ac9722db848b3ad117115",
+      "repeat": true,
+      "status": "integrated_reconstruction",
+      "source": "OpenAI imagegen; original generated artwork; not an original film asset",
+      "prompt": "A seamless tileable square overhead floor material for a 2D cinematic game, matching the dark biomechanical resin floor of the hive in Aliens (1986). Very low relief thick strands branch across thin wet membranes and dark brown-black glossy secretion. Small uneven glimpses of metal grating below. It is a horizontal planar texture photographed straight down, uniformly softly lit, no directional shadows, no perspective, no vignette. Continuous organic network enters and exits every edge so it can repeat in all directions. Fine realistic material detail, cool charcoal and muted dark brown, not a monster or face, no objects, no bodies, no text. Entire square filled edge to edge, opaque background.",
+      "artStatus": "generated_reconstruction",
+      "runtimeStatus": "verified_in_game",
+      "fidelityStatus": "not_certified_1_to_1",
+      "projection": "Overhead oblique scenery; door and floor projected for the existing top-down collision map"
+    },
+    {
+      "id": "door_frame",
+      "path": "assets/environment/colony_hangar/v122/door_frame.png",
+      "sizePx": [
+        1024,
+        342
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "cdb8f2fceb356c50f8e8027c1f8e8e156b34dd36e98151e1ccfcc10e6dd80b5e",
+      "master": "masters/colony_hangar/v122/door_frame.png",
+      "masterSha256": "58396fe61a2622f395938631a4299685d0373ffdf424c753895ec808baa5472f",
+      "repeat": false,
+      "status": "integrated_reconstruction",
+      "source": "OpenAI imagegen; original generated artwork; not an original film asset",
+      "prompt": "Create one independent transparent game sprite: the OPEN FRAME ONLY of an industrial pressure bulkhead door from the worn Hadley's Hope colony in Aliens (1986). High-angle orthographic top-down view, functional heavy dark gunmetal and faded gray steel, rust along recesses, bolts, parallel bevelled structural rails, small inset amber lamps on the two ends. Very wide and low footprint: horizontal rectangular frame approximately 4:1 width to depth, exact center rectangular opening occupies 76 percent of outer width and 68 percent of outer depth. The entire center hole is transparent, no door leaf or panel, no floor visible in opening, no background. Outer rails and two substantial end jambs form a simple rectangular ring. Camera straight down over the top of the bulkhead, near side is only a thin bevel, no standing upright facade. Self-contained modular piece, 10 percent transparent margin, no words, no signs, no people. Detailed realistic hand-painted production sprite, neutral cold light, readable silhouette. Only this one frame in image.",
+      "artStatus": "generated_reconstruction",
+      "runtimeStatus": "verified_in_game",
+      "fidelityStatus": "not_certified_1_to_1",
+      "projection": "Overhead oblique scenery; door and floor projected for the existing top-down collision map"
+    },
+    {
+      "id": "deck_plate",
+      "path": "assets/environment/colony_hangar/v122/deck_plate.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "fe277b2511947fa4812c2a57649e5dfd0c10d29e753d993e7faec426abbac5b4",
+      "master": "masters/colony_hangar/v122/deck_plate.png",
+      "masterSha256": "e4fbe0ec0aa950c43d68a9e480971125e17d23346424fb85531cc82ebf510038",
+      "repeat": true,
+      "status": "integrated_reconstruction",
+      "source": "OpenAI imagegen; original generated artwork; not an original film asset",
+      "prompt": "Create a single square seamless video game floor texture: worn gray steel deck plating of Hadley's Hope colony in Aliens (1986), overhead orthographic view, completely planar with no perspective. Broad rectangular steel plates separated by thin recessed seams, inset round fasteners at some junctions, fine scratches, scuffed cold gray paint, restrained brown rust along seams. Functional utilitarian 1980s industrial space colony; subtle realistic material texture, no raised pipes or machinery, no text, no insignia, no people, no dramatic lighting. Uniform diffuse ambient light, no cast shadows or vignette. Edge to edge opaque continuous texture that repeats naturally on both axes. Panel spacing coherent so repeating tiles form a floor.",
+      "artStatus": "generated_reconstruction",
+      "runtimeStatus": "verified_in_game",
+      "fidelityStatus": "not_certified_1_to_1",
+      "projection": "Overhead oblique scenery; door and floor projected for the existing top-down collision map"
+    },
+    {
+      "id": "deck_grate",
+      "path": "assets/environment/colony_hangar/v122/deck_grate.png",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "cca629d5d0c7982e4d1cdbb23cbaee7c31800e836df5dfcd1b63c4a29c995870",
+      "master": "masters/colony_hangar/v122/deck_grate.png",
+      "masterSha256": "9a7214d4bf8680e9f564f882ec3c82a943a01ca1fae09ca990a643144b5acc21",
+      "repeat": true,
+      "status": "integrated_reconstruction",
+      "source": "OpenAI imagegen; original generated artwork; not an original film asset",
+      "prompt": "Create one square seamless tileable video game floor texture, straight overhead orthographic view: heavy steel service walkway grating in an Aliens (1986) industrial colony. Rectangular close-set metal grid mesh, weathered dark gray gunmetal, subtle rust and scratches, dark shallow service trench visible under grid, structural flat edge strips incorporated periodically. Completely planar, regular aligned bars horizontally and vertically, neutral uniform diffuse cold lighting, no perspective, no vignette or gradient, no highlighted center. Pattern continues to all edges seamlessly and fills full square opaque canvas. No props, no debris, no labels, no people. Detailed realistic production material texture.",
+      "artStatus": "generated_reconstruction",
+      "runtimeStatus": "verified_in_game",
+      "fidelityStatus": "not_certified_1_to_1",
+      "projection": "Overhead oblique scenery; door and floor projected for the existing top-down collision map"
+    },
+    {
+      "id": "door_leaf",
+      "path": "assets/environment/colony_hangar/v122/door_leaf.png",
+      "sizePx": [
+        768,
+        256
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "32554b5271b746cf7119a33a174b563ee230862f75c547903d175ce890a57052",
+      "master": "masters/colony_hangar/v122/door_leaf.png",
+      "masterSha256": "37c79cba37e647f2de9a6c7c305ed32e6d3bb82d39b99b963ec9d35b2b75a660",
+      "repeat": false,
+      "status": "integrated_reconstruction",
+      "source": "OpenAI imagegen; original generated artwork; not an original film asset",
+      "prompt": "Create the matching MOVING DOOR LEAF as a separate transparent video game sprite, using the reference solely for its steel material, color, manufacturing details and camera. Output ONLY the removable central closing panel; do not include the surrounding frame from the reference. One long flat rectangular sliding door plate about 4.2:1 width to height, squared ends with small clipped corners, composed of two heavy gray steel panels meeting in a narrow central vertical seam. Horizontal shallow reinforcing grooves, recessed mechanical locking strips, fine rust and scraped gray paint matching the reference. Top-down orthographic view exactly aligned horizontally, no perspective; neutral cool lighting. One isolated production sprite centered with clear transparent margin all around. No words, no warning labels, no lamps, no surrounding jambs, no environment and no floor. The entire plate is opaque gray metal; everything outside its silhouette is genuine transparent alpha. A utilitarian pressure door belonging to the Hadley's Hope colony of Aliens (1986).",
+      "artStatus": "generated_reconstruction",
+      "runtimeStatus": "verified_in_game",
+      "fidelityStatus": "not_certified_1_to_1",
+      "projection": "Overhead oblique scenery; door and floor projected for the existing top-down collision map",
+      "generationReference": "masters/colony_hangar/v122/door_frame.png"
+    }
+  ],
+  "validation": {
+    "independentSpriteCount": 10,
+    "masterFilesPreserved": 10,
+    "alphaOutsideProps": true,
+    "floorTilesOpaque": true,
+    "runtimeChecks": [
+      "Queen chamber and Hadley hive loaded and visually inspected",
+      "Door open aperture and closed leaf checked in both orientations",
+      "No missing image requests on normal game entry pages"
+    ],
+    "notCertified": [
+      "Exact film geometry and proportions",
+      "Mathematically seamless texture edges",
+      "Final production artistic approval"
+    ]
+  }
+}

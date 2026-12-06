@@ -7,6 +7,12 @@ export function loadHangarSprites() {
     image.src = new URL(`../assets/environment/colony_hangar/v113/${pose}.png`, import.meta.url);
     sprites[pose] = image;
   }
+  sprites.modular={};
+  for(const name of ["door_frame","door_leaf","deck_plate","deck_grate"]){
+    const image=new Image();
+    image.src=new URL(`../assets/environment/colony_hangar/v122/${name}.png`,import.meta.url);
+    sprites.modular[name]=image;
+  }
   return sprites;
 }
 
@@ -18,8 +24,13 @@ function drawReady(ctx, image, x, y, width, height) {
 
 export function drawDeckTile(ctx, floor, x, y, sprites) {
   // Service grates meet along short strips at fixed world coordinates.
-  const texture = y % 7 === 0 && x % 9 < 4 ? sprites.deck_grate : sprites.deck_plate;
-  if (floor && drawReady(ctx, texture, x*TILE, y*TILE, TILE, TILE)) return;
+  const name=y % 7===0 && x % 9<4?"deck_grate":"deck_plate";
+  const modular=sprites.modular?.[name];
+  if(floor && modular?.complete && modular.naturalWidth){
+    const w=modular.naturalWidth/4,h=modular.naturalHeight/4;
+    ctx.drawImage(modular,(x%4)*w,(y%4)*h,w,h,x*TILE,y*TILE,TILE,TILE);return;
+  }
+  if (floor && drawReady(ctx, sprites[name], x*TILE, y*TILE, TILE, TILE)) return;
   ctx.fillStyle = floor ? "#344145" : "#151e23";
   ctx.fillRect(x*TILE, y*TILE, TILE, TILE);
   ctx.strokeStyle = floor ? "#3e4d50" : "#1a242a";
@@ -33,6 +44,18 @@ export function drawBulkhead(ctx, def, open, sprites) {
   ctx.save();
   ctx.translate(center.x, center.y);
   if (def.h > def.w) ctx.rotate(Math.PI / 2);
+  const frame=sprites.modular?.door_frame,leaf=sprites.modular?.door_leaf;
+  if(frame?.complete && frame.naturalWidth && (open || leaf?.complete && leaf.naturalWidth)){
+    // The alpha opening occupies 67.9% of the frame canvas. The detached
+    // leaf fills that aperture, while both source images keep their aspect.
+    const width=length/.679,height=width*frame.naturalHeight/frame.naturalWidth;
+    if(!open){
+      const leafWidth=length/.942,leafHeight=leafWidth*leaf.naturalHeight/leaf.naturalWidth;
+      ctx.drawImage(leaf,-leafWidth/2,-leafHeight/2,leafWidth,leafHeight);
+    }
+    ctx.drawImage(frame,-width/2,-height/2,width,height);
+    ctx.restore();return;
+  }
   const sprite = open ? sprites.bulkhead_open : sprites.bulkhead_closed;
   // The inner 390 of 512 pixels span the physical opening. Fixed jambs
   // sit on the neighbouring walls even when all four door cells are clear.

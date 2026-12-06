@@ -1,0 +1,45 @@
+import {sampleGamepad} from "./gamepad.mjs";
+
+let previous, allowed=true;
+export function readExpeditionPad(){
+  if(!allowed || document.hidden || !document.hasFocus() || !navigator.getGamepads){
+    previous=null;return null;
+  }
+  let pads;
+  try{pads=Array.from(navigator.getGamepads());}
+  catch(error){if(error.name==="SecurityError")allowed=false;previous=null;return null;}
+  const live=pads.filter(pad=>pad?.connected && pad.mapping==="standard");
+  const pad=live.find(pad=>pad.index===previous?.index) || live[0];
+  if(!pad){previous=null;return null;}
+  const sample=sampleGamepad(pad,previous);
+  const mapHeld=!!pad.buttons[8]?.pressed;
+  if(previous?.index===pad.index && mapHeld&&!previous.mapHeld)sample.edges.add("map");
+  sample.mapHeld=mapHeld;
+  sample.fire=!!pad.buttons[7]?.pressed;
+  const rx=pad.axes[2]||0,ry=pad.axes[3]||0;
+  if(Math.hypot(rx,ry)>.25)sample.aim=Math.atan2(ry,rx);
+  previous=sample;
+  return sample;
+}
+
+export function steerDialog(dialog,edges){
+  const controls=[...dialog.querySelectorAll("button,select,input,summary,a")].filter(el=>!el.disabled && el.getClientRects().length && (el.tagName==="SUMMARY" || !el.closest("details:not([open])")));
+  if(!controls.length)return;
+  const index=controls.indexOf(document.activeElement);
+  const item=controls[Math.max(0,index)];
+  const vertical=Number(edges.has("down"))-Number(edges.has("up"));
+  const horizontal=Number(edges.has("right"))-Number(edges.has("left"));
+  if(vertical){controls[(Math.max(index,0)+vertical+controls.length)%controls.length].focus();return;}
+  if(horizontal && item instanceof HTMLSelectElement && item.options.length){
+    item.selectedIndex=(item.selectedIndex+horizontal+item.options.length)%item.options.length;
+    return;
+  }
+  if(horizontal && item.type==="range"){
+    if(horizontal>0)item.stepUp();else item.stepDown();
+    item.dispatchEvent(new Event("input"));return;
+  }
+  if(edges.has("confirm")){
+    if(item instanceof HTMLSelectElement)item.dispatchEvent(new Event("change"));
+    else item.click();
+  }
+}

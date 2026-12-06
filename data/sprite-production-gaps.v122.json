@@ -1,0 +1,692 @@
+{
+  "scope": "Sprites xéno visibles dans les comportements déjà présents",
+  "date": "2026-12-04",
+  "requestedIndependentPngCount": 19,
+  "deliveredNewXenoPngCount": 0,
+  "integrationStatus": "pending_assets",
+  "entries": [
+    {
+      "id": "runner",
+      "label": "Runner d’Alien³",
+      "worldId": "fury161",
+      "runtimeKind": "warrior",
+      "sectors": [
+        "fury-coast",
+        "fury-foundry"
+      ],
+      "status": "missing",
+      "currentRendering": "Guerrier Aliens 1986, prowl_a/prowl_b",
+      "sourceEvidence": [
+        "prototype/world-sites.mjs",
+        "prototype/world-render.mjs"
+      ],
+      "sourceSizePx": [
+        768,
+        768
+      ],
+      "format": "PNG RGBA",
+      "onePosePerFile": true,
+      "projection": "Vue oblique de jeu, vers l’est. Les vues des autres directions restent à produire et auditer.",
+      "pivotXY": [
+        0.5,
+        0.68
+      ],
+      "proposedWorldWidthMetres": 4.1,
+      "runtimePlan": "Appliquer une variante visuelle selon worldId, garder le kind et les identifiants de sauvegarde existants. Sélectionner la pose selon déplacement réel.",
+      "sprites": [
+        {
+          "pose": "alert",
+          "path": "assets/enemies/xeno_runner/alien3_1992/alert.png",
+          "description": "Appuis immobiles, tête orientée vers la droite. Corps et queue entièrement visibles.",
+          "status": "missing",
+          "generationStatus": "moderation_blocked",
+          "runtimeStatus": "planned",
+          "generationRole": "base_image"
+        },
+        {
+          "pose": "stalk_a",
+          "path": "assets/enemies/xeno_runner/alien3_1992/stalk_a.png",
+          "description": "Premier appui de traque vers la droite, avec appui avant opposé à la jambe arrière.",
+          "status": "missing",
+          "generationStatus": "not_attempted",
+          "runtimeStatus": "planned",
+          "generationRole": "derived_pose"
+        },
+        {
+          "pose": "passing",
+          "path": "assets/enemies/xeno_runner/alien3_1992/passing.png",
+          "description": "Appui intermédiaire de la même démarche, bassin et point au sol identiques.",
+          "status": "missing",
+          "generationStatus": "not_attempted",
+          "runtimeStatus": "planned",
+          "generationRole": "derived_pose"
+        },
+        {
+          "pose": "stalk_b",
+          "path": "assets/enemies/xeno_runner/alien3_1992/stalk_b.png",
+          "description": "Appuis inversés par rapport à stalk_a, même projection et échelle.",
+          "status": "missing",
+          "generationStatus": "not_attempted",
+          "runtimeStatus": "planned",
+          "generationRole": "derived_pose"
+        }
+      ],
+      "artStatus": "missing",
+      "runtimeIntegrationStatus": "pending_assets",
+      "fidelityStatus": "not_assessed_no_assets",
+      "referenceIds": [
+        "neca_dog_alien_big_chap"
+      ],
+      "generation": {
+        "status": "base_image_moderation_blocked",
+        "confirmedBlockedDistinctBaseImageCount": 1,
+        "basePose": "alert",
+        "generatedFileCount": 0,
+        "plannedPoseCount": 4,
+        "derivedPoseCount": 3,
+        "derivedPoseGenerationStatus": "not_attempted"
+      }
+    },
+    {
+      "id": "big_chap",
+      "label": "Big Chap",
+      "worldId": "nostromo",
+      "runtimeKind": "warrior",
+      "sectors": [
+        "nostromo-b"
+      ],
+      "status": "missing",
+      "currentRendering": "Guerrier Aliens 1986, prowl_a/prowl_b",
+      "sourceEvidence": [
+        "prototype/world-sites.mjs",
+        "prototype/world-render.mjs"
+      ],
+      "sourceSizePx": [
+        768,
+        768
+      ],
+      "format": "PNG RGBA",
+      "onePosePerFile": true,
+      "projection": "Vue oblique de jeu, vers l’est. Les vues des autres directions restent à produire et auditer.",
+      "pivotXY": [
+        0.5,
+        0.68
+      ],
+      "proposedWorldWidthMetres": 3.55,
+      "runtimePlan": "Appliquer une variante visuelle selon worldId, garder le kind et les identifiants de sauvegarde existants. Sélectionner la pose selon déplacement réel.",
+      "sprites": [
+        {
+          "pose": "alert",
+          "path": "assets/enemies/xeno_big_chap/alien_1979/alert.png",
+          "description": "Appuis immobiles, tête orientée vers la droite. Corps et queue entièrement visibles.",
+          "status": "missing",
+          "generationStatus": "moderation_blocked",
+          "runtimeStatus": "planned",
+          "generationRole": "base_image"
+        },
+        {
+          "pose": "stalk_a",
+          "path": "assets/enemies/xeno_big_chap/alien_1979/stalk_a.png",
+          "description": "Premier appui de traque vers la droite, avec appui avant opposé à la jambe arrière.",
+          "status": "missing",
+          "generationStatus": "not_attempted",
+          "runtimeStatus": "planned",
+          "generationRole": "derived_pose"
+        },
+        {
+          "pose": "passing",
+          "path": "assets/enemies/xeno_big_chap/alien_1979/passing.png",
+          "description": "Appui intermédiaire de la même démarche, bassin et point au sol identiques.",
+          "status": "missing",
+          "generationStatus": "not_attempted",
+          "runtimeStatus": "planned",
+          "generationRole": "derived_pose"
+        },
+        {
+          "pose": "stalk_b",
+          "path": "assets/enemies/xeno_big_chap/alien_1979/stalk_b.png",
+          "description": "Appuis inversés par rapport à stalk_a, même projection et échelle.",
+          "status": "missing",
+          "generationStatus": "not_attempted",
+          "runtimeStatus": "planned",
+          "generationRole": "derived_pose"
+        }
+      ],
+      "artStatus": "missing",
+      "runtimeIntegrationStatus": "pending_assets",
+      "fidelityStatus": "not_assessed_no_assets",
+      "referenceIds": [
+        "academy_alien_headpiece",
+        "neca_dog_alien_big_chap"
+      ],
+      "generation": {
+        "status": "base_image_moderation_blocked",
+        "confirmedBlockedDistinctBaseImageCount": 1,
+        "basePose": "alert",
+        "generatedFileCount": 0,
+        "plannedPoseCount": 4,
+        "derivedPoseCount": 3,
+        "derivedPoseGenerationStatus": "not_attempted"
+      }
+    },
+    {
+      "id": "protomorph",
+      "label": "Protomorph de Covenant",
+      "worldId": "planet4",
+      "runtimeKind": "warrior",
+      "sectors": [
+        "p4-valley"
+      ],
+      "status": "missing",
+      "currentRendering": "Guerrier Aliens 1986, prowl_a/prowl_b",
+      "sourceEvidence": [
+        "prototype/world-sites.mjs",
+        "prototype/world-render.mjs"
+      ],
+      "sourceSizePx": [
+        768,
+        768
+      ],
+      "format": "PNG RGBA",
+      "onePosePerFile": true,
+      "projection": "Vue oblique de jeu, vers l’est. Les vues des autres directions restent à produire et auditer.",
+      "pivotXY": [
+        0.5,
+        0.68
+      ],
+      "proposedWorldWidthMetres": 3.7,
+      "runtimePlan": "Appliquer une variante visuelle selon worldId, garder le kind et les identifiants de sauvegarde existants. Sélectionner la pose selon déplacement réel.",
+      "sprites": [
+        {
+          "pose": "alert",
+          "path": "assets/enemies/xeno_protomorph/covenant_2017/alert.png",
+          "description": "Appuis immobiles, tête orientée vers la droite. Corps et queue entièrement visibles.",
+          "status": "missing",
+          "generationStatus": "moderation_blocked",
+          "runtimeStatus": "planned",
+          "generationRole": "base_image"
+        },
+        {
+          "pose": "stalk_a",
+          "path": "assets/enemies/xeno_protomorph/covenant_2017/stalk_a.png",
+          "description": "Premier appui de traque vers la droite, avec appui avant opposé à la jambe arrière.",
+          "status": "missing",
+          "generationStatus": "not_attempted",
+          "runtimeStatus": "planned",
+          "generationRole": "derived_pose"
+        },
+        {
+          "pose": "passing",
+          "path": "assets/enemies/xeno_protomorph/covenant_2017/passing.png",
+          "description": "Appui intermédiaire de la même démarche, bassin et point au sol identiques.",
+          "status": "missing",
+          "generationStatus": "not_attempted",
+          "runtimeStatus": "planned",
+          "generationRole": "derived_pose"
+        },
+        {
+          "pose": "stalk_b",
+          "path": "assets/enemies/xeno_protomorph/covenant_2017/stalk_b.png",
+          "description": "Appuis inversés par rapport à stalk_a, même projection et échelle.",
+          "status": "missing",
+          "generationStatus": "not_attempted",
+          "runtimeStatus": "planned",
+          "generationRole": "derived_pose"
+        }
+      ],
+      "artStatus": "missing",
+      "runtimeIntegrationStatus": "pending_assets",
+      "fidelityStatus": "not_assessed_no_assets",
+      "referenceIds": [
+        "mpc_covenant"
+      ],
+      "generation": {
+        "status": "base_image_moderation_blocked",
+        "confirmedBlockedDistinctBaseImageCount": 1,
+        "basePose": "alert",
+        "generatedFileCount": 0,
+        "plannedPoseCount": 4,
+        "derivedPoseCount": 3,
+        "derivedPoseGenerationStatus": "not_attempted"
+      }
+    },
+    {
+      "id": "stompy",
+      "label": "Xénomorphe d’Alien: Isolation",
+      "worldId": "sevastopol",
+      "runtimeKind": "warrior",
+      "sectors": [
+        "sev-med"
+      ],
+      "status": "missing",
+      "currentRendering": "Guerrier Aliens 1986, prowl_a/prowl_b",
+      "sourceEvidence": [
+        "prototype/world-sites.mjs",
+        "prototype/world-render.mjs"
+      ],
+      "sourceSizePx": [
+        768,
+        768
+      ],
+      "format": "PNG RGBA",
+      "onePosePerFile": true,
+      "projection": "Vue oblique de jeu, vers l’est. Les vues des autres directions restent à produire et auditer.",
+      "pivotXY": [
+        0.5,
+        0.68
+      ],
+      "proposedWorldWidthMetres": 3.65,
+      "runtimePlan": "Appliquer une variante visuelle selon worldId, garder le kind et les identifiants de sauvegarde existants. Sélectionner la pose selon déplacement réel.",
+      "sprites": [
+        {
+          "pose": "alert",
+          "path": "assets/enemies/xeno_stompy/isolation_2014/alert.png",
+          "description": "Appuis immobiles, tête orientée vers la droite. Corps et queue entièrement visibles.",
+          "status": "missing",
+          "generationStatus": "moderation_blocked",
+          "runtimeStatus": "planned",
+          "generationRole": "base_image"
+        },
+        {
+          "pose": "stalk_a",
+          "path": "assets/enemies/xeno_stompy/isolation_2014/stalk_a.png",
+          "description": "Premier appui de traque vers la droite, avec appui avant opposé à la jambe arrière.",
+          "status": "missing",
+          "generationStatus": "not_attempted",
+          "runtimeStatus": "planned",
+          "generationRole": "derived_pose"
+        },
+        {
+          "pose": "passing",
+          "path": "assets/enemies/xeno_stompy/isolation_2014/passing.png",
+          "description": "Appui intermédiaire de la même démarche, bassin et point au sol identiques.",
+          "status": "missing",
+          "generationStatus": "not_attempted",
+          "runtimeStatus": "planned",
+          "generationRole": "derived_pose"
+        },
+        {
+          "pose": "stalk_b",
+          "path": "assets/enemies/xeno_stompy/isolation_2014/stalk_b.png",
+          "description": "Appuis inversés par rapport à stalk_a, même projection et échelle.",
+          "status": "missing",
+          "generationStatus": "not_attempted",
+          "runtimeStatus": "planned",
+          "generationRole": "derived_pose"
+        }
+      ],
+      "artStatus": "missing",
+      "runtimeIntegrationStatus": "pending_assets",
+      "fidelityStatus": "not_assessed_no_assets",
+      "referenceIds": [
+        "ca_isolation_animation"
+      ],
+      "generation": {
+        "status": "base_image_moderation_blocked",
+        "confirmedBlockedDistinctBaseImageCount": 1,
+        "basePose": "alert",
+        "generatedFileCount": 0,
+        "plannedPoseCount": 4,
+        "derivedPoseCount": 3,
+        "derivedPoseGenerationStatus": "not_attempted"
+      }
+    },
+    {
+      "id": "warrior_remains",
+      "label": "Chute et dépouille du Guerrier Aliens 1986",
+      "status": "missing",
+      "runtimeType": "warrior",
+      "sourceEvidence": [
+        "prototype/core.mjs",
+        "prototype/warrior.mjs",
+        "prototype/outpost-contacts.mjs"
+      ],
+      "currentRendering": "Le Guerrier est retiré après sa mort. Le Drone des Archives dispose déjà de sprites collapse et grounded dédiés.",
+      "sourceSizePx": [
+        640,
+        512
+      ],
+      "format": "PNG RGBA",
+      "onePosePerFile": true,
+      "projection": "Vue oblique vers l’est, silhouette de Guerrier Aliens 1986, point au sol sous le bassin.",
+      "pivotXY": [
+        0.5,
+        0.77734375
+      ],
+      "proposedRuntimeHeightPx": 72,
+      "runtimePlan": "Retenir une dépouille uniquement cosmétique, plafonnée et temporisée, avec migration des sauvegardes anciennes. Préserver collisions, acide et récompense XP actuels.",
+      "proposedTimingTicks": {
+        "fall": 12,
+        "collapse": 26,
+        "lifetime": 420,
+        "cap": 24
+      },
+      "sprites": [
+        {
+          "pose": "fall",
+          "path": "assets/enemies/xeno_warrior/aliens_1986/remains/fall.png",
+          "description": "Perte des appuis et première chute.",
+          "status": "missing",
+          "generationStatus": "not_attempted",
+          "runtimeStatus": "planned",
+          "generationRole": "warrior_fall_pose"
+        },
+        {
+          "pose": "collapse",
+          "path": "assets/enemies/xeno_warrior/aliens_1986/remains/collapse.png",
+          "description": "Corps en effondrement, queue suit le sol.",
+          "status": "missing",
+          "generationStatus": "not_attempted",
+          "runtimeStatus": "planned",
+          "generationRole": "warrior_fall_pose"
+        },
+        {
+          "pose": "grounded",
+          "path": "assets/enemies/xeno_warrior/aliens_1986/remains/grounded.png",
+          "description": "Dépouille au sol, lecture de la tête, du thorax et de la queue.",
+          "status": "missing",
+          "generationStatus": "not_attempted",
+          "runtimeStatus": "planned",
+          "generationRole": "warrior_fall_pose"
+        }
+      ],
+      "artStatus": "missing",
+      "runtimeIntegrationStatus": "pending_assets",
+      "fidelityStatus": "not_assessed_no_assets",
+      "referenceIds": [
+        "sws_aliens_drone"
+      ],
+      "generation": {
+        "status": "not_attempted",
+        "generatedFileCount": 0,
+        "plannedPoseCount": 3
+      }
+    }
+  ],
+  "validationEvidence": {
+    "auditFiles": [
+      "prototype/world-sites.mjs",
+      "prototype/world-render.mjs",
+      "prototype/warrior.mjs",
+      "prototype/core.mjs",
+      "prototype/outpost-contacts.mjs"
+    ],
+    "existingAssetCounts": {
+      "warrior_1986": 72,
+      "drone_archives": 6,
+      "queen_1986": 32,
+      "facehugger_1986": 7,
+      "facehugger_romulus": 6,
+      "spitter": 7
+    },
+    "baselineRegression": {
+      "command": "node --test prototype/warrior.test.mjs prototype/outpost-contacts.test.mjs",
+      "passed": 14,
+      "failed": 0,
+      "scope": "Existing Warrior and archive Drone behaviour after removal of temporary code."
+    },
+    "missingRuntimeImports": {
+      "checkedSymbols": [
+        "runner-art",
+        "world-xeno-art",
+        "xeno-walk",
+        "warrior-remains",
+        "warriorRemains",
+        "WARRIOR_REMAINS"
+      ],
+      "remainingReferences": 0
+    },
+    "newImageVisualReview": "not_run_no_assets",
+    "newImageRuntimeReview": "not_run_no_assets",
+    "fidelityAcceptance": "not_assessed_no_assets"
+  },
+  "version": "1.22",
+  "kind": "production_gap_audit",
+  "sprites": [],
+  "inventoryScope": "The sprites list contains delivered runtime assets. Planned paths are recorded only in entries.",
+  "generationSummary": {
+    "countingUnit": "distinct planned images",
+    "confirmedBlockedCreatureBaseImages": 4,
+    "generatedCreatureBaseImages": 0,
+    "plannedIdentityPoseCount": 16,
+    "notAttemptedDerivedIdentityPoses": 12,
+    "notAttemptedWarriorFallPoses": 3
+  },
+  "acceptanceChecks": [
+    "Verify identity against the cited production or licensed-product references.",
+    "Export each pose into its own RGBA PNG, with distinct pixels and an unclipped silhouette.",
+    "Measure visible bounds and use the same ground point, framing and scale across the animation.",
+    "Audit directions independently. One oblique authored view plus mirroring leaves missing front and rear views.",
+    "Verify the actual on-screen scale and animation through each normal mission entry point.",
+    "Hold animation when the simulation is paused.",
+    "Verify served and offline image URLs and the runtime inventory checksums.",
+    "Implement and test save migration before introducing retained Warrior corpses."
+  ],
+  "references": [
+    {
+      "id": "academy_alien_headpiece",
+      "title": "Academy Museum — Extraterrestrial headpiece worn in Alien (1979)",
+      "url": "https://www.academymuseum.org/collection/alien-headpiece",
+      "kind": "primary_collection",
+      "reviewedAt": "2026-12-04",
+      "review": "Page text inspected. Production object identity and materials documented. Sprite comparison pending."
+    },
+    {
+      "id": "neca_dog_alien_big_chap",
+      "title": "NECA — Ultimate Alien 3 Dog Alien and Ultimate Big Chap",
+      "url": "https://store.necaonline.com/blogs/san-diego-comic-con/sdcc-2019-day-3-ultimate-alien-3-dog-alien-ultimate-alien-big-chap-and-1-4-scale-big-chap",
+      "kind": "primary_licensed_collectible_manufacturer",
+      "reviewedAt": "2026-12-04",
+      "review": "Manufacturer page identifies the two licensed visual variants. The collectible remains a supplementary reference for the film creatures."
+    },
+    {
+      "id": "mpc_covenant",
+      "title": "MPC — Alien: Covenant",
+      "url": "https://www.mpcvfx.com/en/filmography/alien-covenant/",
+      "kind": "primary_production_studio",
+      "reviewedAt": "2026-12-04",
+      "review": "Production studio discusses creature proportions, physical reference and animation. Sprite comparison pending."
+    },
+    {
+      "id": "ca_isolation_animation",
+      "title": "Creative Assembly — How an iconic monster was brought to life in Alien: Isolation",
+      "url": "https://blog.playstation.com/archive/2014/10/07/creative-assembly-brought-iconic-monster-life-alien-isolation",
+      "kind": "primary_creators_article",
+      "authors": [
+        "Simon Ridge",
+        "Tobias Kleanthous"
+      ],
+      "reviewedAt": "2026-12-04",
+      "review": "Article by the creature animator and animation programmer discusses locomotion and behaviour. Sprite comparison pending."
+    },
+    {
+      "id": "sws_aliens_drone",
+      "title": "Stan Winston School — The Making of a Xenomorph Drone",
+      "url": "https://www.stanwinstonschool.com/blog/aliens-movie-the-making-of-a-xenomorph-drone",
+      "kind": "primary_production_archive",
+      "reviewedAt": "2026-12-04",
+      "review": "Behind-the-scenes account identifies articulated puppets, stunt costumes and poseable figures. Sprite comparison pending."
+    },
+    {
+      "id": "sws_aliens_queen",
+      "title": "Stan Winston School — Building ALIENS Full-Size Alien Queen Puppet",
+      "url": "https://www.stanwinstonschool.com/blog/aliens-alien-queen-full-size-puppet",
+      "kind": "primary_production_archive",
+      "reviewedAt": "2026-12-04",
+      "review": "Production account and photographs provide Queen and hive context. Modular scenery layout is authored for the game."
+    }
+  ],
+  "environmentTargets": [
+    {
+      "id": "resin_floor",
+      "path": "assets/environment/hive_modular/v122/resin_floor.png",
+      "category": "hive",
+      "status": "verified_in_game_reconstruction",
+      "usage": "Tileable resin floor",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sizePx": [
+        512,
+        512
+      ],
+      "masterPath": "masters/hive_modular/v122/resin_floor.png",
+      "alpha": "opaque"
+    },
+    {
+      "id": "wall_straight",
+      "path": "assets/environment/hive_modular/v122/wall_straight.png",
+      "category": "hive",
+      "status": "verified_in_game_reconstruction",
+      "usage": "Independent straight hive wall",
+      "sizePx": [
+        768,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.85
+      ],
+      "masterPath": "masters/hive_modular/v122/wall_straight.png",
+      "alpha": "transparent"
+    },
+    {
+      "id": "wall_corner",
+      "path": "assets/environment/hive_modular/v122/wall_corner.png",
+      "category": "hive",
+      "status": "verified_in_game_reconstruction",
+      "usage": "Independent hive corner",
+      "sizePx": [
+        768,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.88
+      ],
+      "masterPath": "masters/hive_modular/v122/wall_corner.png",
+      "alpha": "transparent"
+    },
+    {
+      "id": "resin_column",
+      "path": "assets/environment/hive_modular/v122/resin_column.png",
+      "category": "hive",
+      "status": "verified_in_game_reconstruction",
+      "usage": "Independent resin column",
+      "sizePx": [
+        512,
+        534
+      ],
+      "pivotXY": [
+        0.5,
+        0.88
+      ],
+      "masterPath": "masters/hive_modular/v122/resin_column.png",
+      "alpha": "transparent"
+    },
+    {
+      "id": "cocoon",
+      "path": "assets/environment/hive_modular/v122/cocoon.png",
+      "category": "hive",
+      "status": "verified_in_game_reconstruction",
+      "usage": "Independent cocoon",
+      "sizePx": [
+        512,
+        768
+      ],
+      "pivotXY": [
+        0.5,
+        0.91
+      ],
+      "masterPath": "masters/hive_modular/v122/cocoon.png",
+      "alpha": "transparent"
+    },
+    {
+      "id": "resin_patch",
+      "path": "assets/environment/hive_modular/v122/resin_patch.png",
+      "category": "hive",
+      "status": "verified_in_game_reconstruction",
+      "usage": "Transparent resin overlay",
+      "sizePx": [
+        512,
+        512
+      ],
+      "pivotXY": [
+        0.5,
+        0.63
+      ],
+      "masterPath": "masters/hive_modular/v122/resin_patch.png",
+      "alpha": "transparent"
+    },
+    {
+      "id": "door_frame",
+      "path": "assets/environment/colony_hangar/v122/door_frame.png",
+      "category": "door",
+      "status": "verified_in_game_reconstruction",
+      "usage": "Fixed frame with transparent aperture",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sizePx": [
+        1024,
+        342
+      ],
+      "masterPath": "masters/colony_hangar/v122/door_frame.png",
+      "alpha": "transparent"
+    },
+    {
+      "id": "door_leaf",
+      "path": "assets/environment/colony_hangar/v122/door_leaf.png",
+      "category": "door",
+      "status": "verified_in_game_reconstruction",
+      "usage": "Independent movable leaf",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sizePx": [
+        768,
+        256
+      ],
+      "masterPath": "masters/colony_hangar/v122/door_leaf.png",
+      "alpha": "transparent"
+    },
+    {
+      "id": "deck_plate",
+      "path": "assets/environment/colony_hangar/v122/deck_plate.png",
+      "category": "industrial_tile",
+      "status": "verified_in_game_reconstruction",
+      "usage": "Tileable industrial plate",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sizePx": [
+        512,
+        512
+      ],
+      "masterPath": "masters/colony_hangar/v122/deck_plate.png",
+      "alpha": "opaque"
+    },
+    {
+      "id": "deck_grate",
+      "path": "assets/environment/colony_hangar/v122/deck_grate.png",
+      "category": "industrial_tile",
+      "status": "verified_in_game_reconstruction",
+      "usage": "Tileable industrial grating",
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sizePx": [
+        512,
+        512
+      ],
+      "masterPath": "masters/colony_hangar/v122/deck_grate.png",
+      "alpha": "opaque"
+    }
+  ],
+  "environmentTargetNote": "Ten independent runtime PNGs are exported, integrated and checked in game. Master hashes, export hashes, prompts and provenance are in data/environment-modules.v122.json. Exact 1:1 artistic fidelity is not certified."
+}

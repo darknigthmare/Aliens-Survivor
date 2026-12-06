@@ -2,21 +2,50 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0b1014">
-  <title>Aliens: Survivor · Sélection de mission</title>
+  <title>Aliens: Survivor</title>
   <link rel="stylesheet" href="./accueil.css">
 </head>
 <body>
-<div class="command">
+<section id="studio-screen" class="front studio-screen" aria-label="Présentation de l’équipe">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="studio-credit" data-card="studio" aria-live="polite"><h1 id="studio-name"><span>Darknigthmare</span> <small>kingdoms Games</small></h1><p id="studio-line">Présente</p></div>
+  <button class="skip-credit" id="studio-skip">Passer <span aria-hidden="true">›</span></button>
+</section>
+<section id="title-screen" class="front title-screen" aria-label="Écran titre" hidden>
+  <div class="front-plate title-plate" aria-hidden="true"><img src="../assets/briefing/queen-hive.webp" alt=""></div>
+  <div class="front-mast"><span class="studio-imprint">Darknigthmare</span></div>
+  <div class="title-lockup">
+    <h1 class="wordmark" aria-label="Aliens: Survivor"><span aria-hidden="true">AL<i>I</i>ENS</span><b aria-hidden="true">SURVIVOR</b></h1>
+    <button id="title-enter" class="enter-key"><i aria-hidden="true"></i>Commencer <span aria-hidden="true">⏎</span></button>
+  </div>
+  <footer class="front-foot"><span>LV-426 <i></i> Acheron</span><span>Processeur atmosphérique</span></footer>
+</section>
+<section id="main-screen" class="front main-screen" aria-label="Menu principal" hidden>
+  <div class="front-plate main-plate" aria-hidden="true"><img id="menu-cover" class="on-air" src="../assets/briefing/hadleys-hope-exterior.webp" alt=""><img id="menu-next" alt=""></div>
+  <div class="front-mast"><span class="compact-mark">Aliens <i>/</i> Survivor</span><button class="top-action" id="main-fullscreen">Plein écran</button></div>
+  <main class="main-console">
+    <h1>Menu principal</h1>
+    <nav class="console-list" aria-label="Menu principal">
+      <button id="main-missions" data-cover="colony"><span>Opérations</span></button>
+      <a id="main-contracts" data-cover="gantry" href="./index.html"><span>Contrats de survie</span></a>
+      <button id="main-map" data-cover="valley"><span>Cartographie</span></button>
+      <button id="main-settings" data-cover="operations"><span>Réglages</span></button>
+      <button id="main-credits" data-cover="approach"><span>Crédits</span></button>
+    </nav>
+  </main>
+  <footer class="front-foot"><button class="back-action" id="main-back"><span aria-hidden="true">‹</span> Écran titre</button><span id="main-caption">LV-426 <i></i> Hadley’s Hope</span></footer>
+</section>
+<div class="command" id="operations-screen" hidden>
   <div class="panorama" aria-hidden="true"><img id="backdrop" src="../assets/briefing/queen-hive.webp" alt="" fetchpriority="high"></div>
   <header class="utility">
     <div class="insignia"><i class="chevrons" aria-hidden="true"></i><b id="agency">USCM</b><span id="agency-name">Commandement colonial</span></div>
-    <button class="utility-button" id="settings-open"><i class="sliders" aria-hidden="true"></i>Réglages</button>
+    <div class="board-tools"><button class="back-action" id="mission-back"><span aria-hidden="true">‹</span> Menu principal</button><button class="utility-button" id="settings-open"><i class="sliders" aria-hidden="true"></i>Réglages</button></div>
   </header>
   <main class="landing">
     <div class="title-block">
-      <h1 id="game-title"><span class="aliens">ALIENS</span><span class="survivor">SURVIVOR</span></h1>
+      <h1 id="game-title" class="board-title">Opérations</h1>
       <section id="operation" role="tabpanel" aria-labelledby="select-queen" tabindex="0">
         <p class="eyebrow"><i></i><span id="mission-place">LV-426 · Processeur atmosphérique</span></p>
         <h2 id="mission-title">La chambre de la Reine</h2>
@@ -53,12 +82,19 @@
     <a id="dest-seegson" href="./index.html?contrat=mission_seegson_lockdown" hidden>Transit de maintenance</a>
   </nav>
 </div>
+<dialog id="credits" class="panel" aria-labelledby="credits-title">
+  <div class="panel-heading"><h2 id="credits-title">Crédits</h2><button class="close" aria-label="Fermer les crédits" data-close>×</button></div>
+  <p class="credit-studio">Darknigthmare kingdoms Games</p>
+  <p class="credit-sign">A fan game by <strong>Darknigthmare</strong></p>
+  <p class="credit-note">Aliens: Survivor est un jeu de fans indépendant inspiré de l’univers Alien.</p>
+  <button id="credit-replay" class="minor">Revoir la présentation</button>
+</dialog>
 <dialog id="settings" aria-labelledby="settings-title" class="panel">
   <div class="panel-heading"><h2 id="settings-title">Réglages</h2><button class="close" aria-label="Fermer les réglages" data-close>×</button></div>
   <label class="setting" for="volume"><span>Volume des effets</span><output id="volume-value" for="volume">65 %</output></label>
   <input id="volume" type="range" min="0" max="100" step="5" value="65">
   <label class="check"><input type="checkbox" id="reduced"> Réduire les mouvements et les effets</label>
-  <button class="minor" id="test-sound">Tester le son</button>
+  <div class="panel-actions"><button class="minor" id="test-sound">Tester le son</button><button class="minor" id="settings-fullscreen">Plein écran</button></div>
 </dialog>
 <dialog id="theatres" aria-labelledby="theatres-title" class="panel">
   <div class="panel-heading"><h2 id="theatres-title">Théâtres d’opérations</h2><button class="close" aria-label="Fermer la cartographie" data-close>×</button></div>
