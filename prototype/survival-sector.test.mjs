@@ -251,3 +251,24 @@ test("v1.26: the final elite appears at 24:00 even when the horde is at the cap"
   assert.equal(s.kills, kills, "le contact retiré ne compte pas comme élimination");
   assert.equal(restoreRun(serializeRun(s)).bossSpawned, true);
 });
+
+test("v1.26: a chest evolution choice is not overwritten by a level-up in the same tick", async () => {
+  const {WEAPON_DEFS, xpNeeded} = await import("./core.mjs");
+  const s = quiet(create(4, "weapon_m41a", SURVIVAL_MISSION));
+  s.p.rank = 8; s.p.cadence = 3;
+  const support = Object.keys(WEAPON_DEFS).find(id => id !== "weapon_m41a" && WEAPON_DEFS[id].passive !== "passive_cadence" && WEAPON_DEFS[id].damage > 0);
+  s.supportWeapons.push({weaponId: support, rank: 8, mag: WEAPON_DEFS[support].mag, ammo: WEAPON_DEFS[support].mag, reload: 0, cooldown: 0, angle: 0, evolved: false});
+  s.extraPassives[WEAPON_DEFS[support].passive] = 3;
+  s.chests.push({x: s.p.x, y: s.p.y});
+  s.p.xp = xpNeeded(s);
+  const level = s.p.level;
+  step(s);
+  assert.equal(s.state, "upgrade");
+  assert.deepEqual(s.offers, ["evolve:weapon_m41a", "evolve:" + support]);
+  assert.equal(s.p.level, level, "la montée de niveau attend le choix du coffre");
+  assert.ok(choose(s, "evolve:" + support));
+  step(s);
+  assert.equal(s.state, "upgrade", "la montée de niveau suit au tick suivant");
+  assert.equal(s.p.level, level + 1);
+  assert.ok(s.offers.every(o => !o.startsWith("evolve:" + support)));
+});

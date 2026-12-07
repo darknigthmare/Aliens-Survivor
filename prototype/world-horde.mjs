@@ -95,7 +95,17 @@ export function stepHorde(world, s, dt, {blocked, clearSight}) {
     const n = packSize(h.elapsed);
     for (let k = 0; k < n && h.enemies.length < HORDE.cap; k++) spawn(h, zone, p, random(h) < (h.elapsed > 120 ? .3 : .15) ? "hugger" : "warrior", blocked);
   }
-  if (h.elapsed >= h.nextElite) { h.nextElite += HORDE.eliteEvery; spawn(h, zone, p, "elite", blocked); }
+  if (h.elapsed >= h.nextElite) {
+    h.nextElite += HORDE.eliteEvery;
+    // v1.26 : l'élite garde son heure sans dépasser le plafond sauvegardé : au plafond, le contact
+    // ordinaire le plus éloigné du Marine est retiré (sans élimination comptée).
+    if (h.enemies.length >= HORDE.cap) {
+      let far = -1, best = -1;
+      h.enemies.forEach((e, i) => { const d = Math.hypot(e.x - p.x, e.y - p.y); if (e.kind !== "elite" && d > best) { best = d; far = i; } });
+      if (far >= 0) h.enemies.splice(far, 1);
+    }
+    if (h.enemies.length < HORDE.cap) spawn(h, zone, p, "elite", blocked);
+  }
   // Poursuite et contact.
   for (const e of h.enemies) {
     const k = KINDS[e.kind], dx = p.x - e.x, dy = p.y - e.y, d = Math.hypot(dx, dy) || 1;

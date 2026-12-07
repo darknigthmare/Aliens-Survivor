@@ -15,7 +15,7 @@ import {validSector} from "./survival-sector.mjs";
 import {planOfSector} from "./film-sectors.mjs";
 import {validChamber} from "./queen-chamber.mjs";
 import {BETTY_MISSION,BETTY} from "./betty.mjs";
-import {layout,eligibleEvolutions,enemyCap,levelTools,banishable} from "./core.mjs";
+import {layout,eligibleEvolutions,enemyCap,levelTools,banishable,ARC_FLIGHT_MAX,ARC_BLAST_MAX} from "./core.mjs";
 import {META_MISSIONS,META_CAPS,emptyMeta,validRunMeta} from "./meta.mjs";
 import {emptyRules,validRules,rulesAllowKit} from "./rules.mjs";
 export const SAVE_KEY="aliens-survivor-prototype-v1";
@@ -358,7 +358,7 @@ export function restoreRun(raw){
   }
   require(d.enemies.filter(e => e.type==="hugger" &&
     (e.motion.phase==="coil" || e.motion.phase==="leap")).length <= 1, "bonds simultanés");
-  for(const b of d.bullets){require(point(b)&&["vx","vy","damage","life"].every(k=>finite(b[k]))&&b.life>0&&b.damage>=0,"projectile");if(b.kind!==undefined)require(b.kind==="grenade"&&finite(b.blast)&&b.blast>0&&b.blast<=100,"grenade");if(b.flightTicks!==undefined)require(b.kind==="grenade" && integer(b.flightTicks) && b.flightTicks>=b.life && b.flightTicks<=68,"vol de grenade");if(b.pierce!==undefined)require(integer(b.pierce)&&b.pierce>=0&&b.pierce<=PIERCE_MAX&&Array.isArray(b.hitIds)&&b.hitIds.length<=PIERCE_MAX+1&&b.hitIds.every(integer),"pénétration");}
+  for(const b of d.bullets){require(point(b)&&["vx","vy","damage","life"].every(k=>finite(b[k]))&&b.life>0&&b.damage>=0,"projectile");if(b.kind!==undefined)require(b.kind==="grenade"&&finite(b.blast)&&b.blast>0&&b.blast<=ARC_BLAST_MAX,"grenade");if(b.flightTicks!==undefined)require(b.kind==="grenade" && integer(b.flightTicks) && b.flightTicks>=b.life && b.flightTicks<=ARC_FLIGHT_MAX,"vol de grenade");if(b.pierce!==undefined)require(integer(b.pierce)&&b.pierce>=0&&b.pierce<=PIERCE_MAX&&Array.isArray(b.hitIds)&&b.hitIds.length<=PIERCE_MAX+1&&b.hitIds.every(integer),"pénétration");}
   for(const z of d.zones){require(point(z)&&finite(z.r)&&z.r>0&&finite(z.damage)&&z.damage>=0&&integer(z.until)&&integer(z.nextTick),"zone");if(z.kind!==undefined)require(z.kind==="resin"&&z.damage===0&&z.r<=43,"résine");}
   for(const m of d.mines)require(point(m)&&integer(m.armAt)&&integer(m.until)&&finite(m.damage)&&m.damage>=0&&finite(m.blast)&&m.blast>0,"mine");
   for(const m of d.strikes)require(point(m)&&integer(m.at)&&finite(m.damage)&&m.damage>=0&&finite(m.blast)&&m.blast>0,"barrage");

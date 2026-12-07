@@ -262,3 +262,25 @@ test("sauvegarde en plein tir : chaque arme de la franchise se restaure à l'ide
     }
   }
 });
+
+test("v1.26: the backup weapon of a non-lethal kit stays inside the film's continuity", () => {
+  for (const mission of FILM_MISSIONS) {
+    const kit = Object.keys(WEAPON_DEFS).find(id => WEAPON_DEFS[id].damage === 0 && weaponAllowedIn(mission, id));
+    if (!kit) continue;
+    const s = create(1, kit, mission);
+    assert.ok(s.supportWeapons.length >= 1, mission + " : arme de secours");
+    for (const w of s.supportWeapons) assert.ok(weaponAllowedIn(mission, w.weaponId), mission + " : " + w.weaponId);
+    assert.equal(s.supportWeapons[0].rank, 3);
+  }
+  const hadley = create(1, "weapon_motion_tracker", "mission_survival");
+  assert.equal(hadley.supportWeapons[0].weaponId, "weapon_m41a");
+});
+
+test("v1.26: a long-range rocket in flight (SADAR, evolved) survives a save", () => {
+  const s = create(1, "weapon_m83_sadar", "mission_salvage");
+  s.nextSpawn = 10 ** 9;
+  s.bullets.push({x: s.p.x, y: s.p.y, vx: 260, vy: 0, damage: 58, life: 97, flightTicks: 97, kind: "grenade", blast: 126});
+  const back = restoreRun(serializeRun(s));
+  assert.equal(back.bullets.at(-1).flightTicks, 97);
+  assert.equal(back.bullets.at(-1).blast, 126);
+});

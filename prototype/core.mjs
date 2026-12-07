@@ -16,7 +16,7 @@ import {generateSector,buildSector,moduleSpawnPoints,moduleVents,nestRooms} from
 import {sectorPlanFor,planOfSector} from "./film-sectors.mjs";
 import {ROSTER_STATS,isRoster,rosterRuntime,rosterConcealed,rosterHurtFactor,stepRoster,FILM_SURVIVALS,isFilmSurvival,filmType,filmBase,archiveRosterType,ROSTER_PREFIX} from "./franchise-roster.mjs";
 import {NEW_WEAPON_DEFS} from "./franchise-arsenal.mjs";
-import {crewAllowedIn,weaponAllowedIn} from "./survival.mjs";
+import {crewAllowedIn,weaponAllowedIn,starterWeapon} from "./survival.mjs";
 export const EGG_HATCH_TICKS = 75;
 export const HUGGER_MOTION = Object.freeze({
   coil: 30, leap: 14, recover: 30, leapStep: 6, readyDistance: 82, strideTicks: 16
@@ -403,13 +403,17 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
   if (RUN_MISSIONS.has(missionId) && WEAPON_DEFS[weaponId]?.damage===0 &&
     (crewId==="william_hudson" || crewId==="bishop" || isSurvival(missionId))) {
     // v1.24 (BL-COH-29): the backup starts at rank 3. At rank 1 Hudson took 5–10× the damage of the other heroes.
-    equipWeapon(s,"weapon_m41a");
-    s.supportWeapons.find(w=>w.weaponId==="weapon_m41a").rank=BACKUP_RANK;
+    // v1.26 : dans une Survie de film, l'arme de secours est l'arme de départ du film (continuité, AGENTS.md).
+    const backup=weaponAllowedIn(missionId,"weapon_m41a")?"weapon_m41a":starterWeapon(missionId);
+    if(backup!==weaponId && equipWeapon(s,backup)) s.supportWeapons.find(w=>w.weaponId===backup).rank=BACKUP_RANK;
   }
   if (s.rules?.directives.includes("escouade")) placeSentry(s,0);
   rebuildNav(s);return s;
 }
 export const BACKUP_RANK=3;
+// v1.26 : bornes des projectiles en cloche (grenades, roquettes de la franchise), partagées avec la sauvegarde.
+// SADAR : portée 420 px à 260 px/s = 97 ticks ; souffle 78 + 8×3 + 24 = 126.
+export const ARC_FLIGHT_MAX=120, ARC_BLAST_MAX=130;
 export const ARCHIVE_REMAINS = Object.freeze({collapse:24,lifetime:360,cap:24});
 const adultClawStats={hp:34,r:10,speed:70,damage:8,xp:3};
 const stats={drone:adultClawStats,working_joe:{hp:60,r:11,speed:57,damage:22,xp:0},queen:{hp:NEST.queenHp,r:NEST.queenRadius,speed:84,damage:19,xp:8},chestburster:{hp:10,r:6,speed:102,damage:0,xp:0},warrior:adultClawStats,hugger:{hp:10,r:6,speed:118,damage:4,xp:2},egg:{hp:18,r:12,speed:0,damage:0,xp:2},spitter:{hp:28,r:10,speed:55,damage:5,xp:4},security_synth:{hp:50,r:11,speed:45,damage:7,xp:5},ori_hatchling_cluster:{hp:9,r:5,speed:105,damage:3,xp:1},ori_pressure_hunter:{hp:45,r:11,speed:65,damage:12,xp:5},ori_hive_sentinel:{hp:80,r:14,speed:42,damage:10,xp:8},ori_resin_worker:{hp:38,r:10,speed:46,damage:5,xp:4},ori_acid_ambusher:{hp:32,r:10,speed:48,damage:6,xp:4},ori_brine_runner:{hp:29,r:9,speed:55,damage:7,xp:4},ori_slag_bulwark:{hp:105,r:16,speed:32,damage:14,xp:10},ori_coolant_stalker:{hp:32,r:10,speed:62,damage:8,xp:5},ori_chamber_guardian:{hp:83,r:15,speed:42,damage:11,xp:9},ori_ash_guard:{hp:64,r:12,speed:43,damage:10,xp:6},ori_flood_warrior:{hp:72,r:15,speed:47,damage:11,xp:7},ori_drain_skimmer:{hp:27,r:9,speed:72,damage:7,xp:4},ori_thermal_scout:{hp:26,r:9,speed:68,damage:5,xp:4},ori_freight_runner:{hp:35,r:10,speed:91,damage:9,xp:5},ori_duct_stalker:{hp:34,r:9,speed:65,damage:7,xp:5},ori_conduit_lurker:{hp:31,r:9,speed:48,damage:8,xp:5},ori_tunnel_burster:{hp:17,r:7,speed:75,damage:5,xp:3},ori_scaffold_crawler:{hp:37,r:10,speed:62,damage:9,xp:5},ori_rail_climber:{hp:37,r:10,speed:61,damage:9,xp:5},ori_vacuum_stowaway:{hp:44,r:10,speed:52,damage:10,xp:6},elite:{hp:220,r:17,speed:55,damage:16,xp:15},...ROSTER_STATS};
@@ -970,8 +974,8 @@ function firePattern(s,w,target,power,a,range,rank,evolved){
     const n=w.burst+(evolved?1:0);
     for(let k=0;k<n;k++)shot(a+(k-(n-1)/2)*.05,480);
   }else if(w.pattern==="rocket"){
-    const d=dist(p,target),speed=260,flightTicks=Math.max(1,Math.ceil(d/(speed/TICK)));
-    s.bullets.push({x:p.x,y:p.y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,damage:power,life:flightTicks,flightTicks,kind:"grenade",blast:w.blast+rank*3+(evolved?24:0)});
+    const d=dist(p,target),speed=260,flightTicks=Math.min(ARC_FLIGHT_MAX,Math.max(1,Math.ceil(d/(speed/TICK))));
+    s.bullets.push({x:p.x,y:p.y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,damage:power,life:flightTicks,flightTicks,kind:"grenade",blast:Math.min(ARC_BLAST_MAX,w.blast+rank*3+(evolved?24:0))});
   }else if(w.pattern==="cone"){
     const half=w.half+(evolved?.25:0),reach=range+rank*5;
     s.effects.push({x:p.x,y:p.y,angle:a,range:reach,half,until:s.tick+12});
@@ -1930,7 +1934,8 @@ export function step(s,input={}){
   if(s.state==="dead")return;
   if(input.interact && survival){if(!s.terminal.activated&&dist(p,s.terminal)<48&&clearLine(s.grid,p,s.terminal)){s.terminal.activated=true;signalField(s,"radio",s.terminal.x,s.terminal.y);event(s,"Relais activé.");}else if(!interactCache(s))evolve(s);}
   if(canExtract(s)&&dist(p,s.exit)<40&&input.interact){s.state="won";signalField(s,"extract",s.exit.x,s.exit.y);event(s,"Extraction réussie.");return;}
-  if(p.xp>=xpNeeded(s)){p.xp-=xpNeeded(s);p.level++;
+  // v1.26 : un coffre qui ouvre un choix d'évolution ce tick-ci passe avant ; la montée de niveau suit au tick suivant.
+  if(s.state!=="upgrade"&&p.xp>=xpNeeded(s)){p.xp-=xpNeeded(s);p.level++;
     s.offers=upgradeOffers(s);
     signalField(s,"rankUp",p.x,p.y);
     s.state="upgrade";}

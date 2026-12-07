@@ -75,3 +75,18 @@ test("horde : la sauvegarde se recharge, une horde falsifiée est refusée", () 
   classic.horde = s.horde;
   assert.equal(decodeWorld(JSON.stringify(classic), hadley), null);
 });
+
+test("v1.26 : l'élite programmée respecte le plafond de la horde (sauvegarde rechargeable)", () => {
+  const s = run(20);
+  const h = s.horde, model = h.enemies.find(e => e.kind === "warrior") ?? h.enemies[0];
+  assert.ok(model, "au moins un contact");
+  let id = Math.max(...h.enemies.map(e => e.id)) + 1;
+  while (h.enemies.length < HORDE.cap) h.enemies.push({...model, id: id++, kind: "warrior"});
+  if (h.nextId !== undefined) h.nextId = id;
+  h.elapsed = h.nextElite - 1 / 120;
+  h.nextSpawn = 10 ** 6;
+  stepWorld(hadleyHorde, s, {}, 1 / 60);
+  assert.ok(h.enemies.length <= HORDE.cap, "plafond dépassé : " + h.enemies.length);
+  assert.ok(h.enemies.some(e => e.kind === "elite"), "élite apparue au plafond");
+  assert.ok(decodeWorld(encodeWorld(s), hadleyHorde), "sauvegarde rechargeable");
+});
