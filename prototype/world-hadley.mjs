@@ -239,6 +239,29 @@ processor.props.push(prop("workLight",128.5,98,1.0,.89));
 processor.landmarks.push(mark(19,14,"Accès de service"),mark(75,22,"Échangeurs de chaleur"),
   mark(76,92,"Passerelle inférieure"),mark(125,89,"Descente sous les échangeurs"));
 const hive=room("hive","Sous les échangeurs · ruche","hive",107,78);
+// Reusable scenery retains the measured gameplay obstacles and the two
+// accessible routes around each column. These decorative pieces add no solids.
+hive.hiveModules=[
+  {kind:"wall_corner",x:.8,y:.8,width:4},
+  {kind:"wall_corner",x:106.2,y:.8,width:4,angle:Math.PI/2},
+  {kind:"wall_corner",x:106.2,y:77.2,width:4,angle:Math.PI},
+  {kind:"wall_corner",x:.8,y:77.2,width:4,angle:-Math.PI/2},
+  {kind:"resin_patch",x:12,y:42,width:7},
+  {kind:"resin_patch",x:37,y:39,width:8},
+  {kind:"resin_patch",x:63,y:56,width:7},
+  {kind:"resin_patch",x:91,y:58,width:10},
+  {kind:"cocoon",x:47,y:51,width:2.7},
+  {kind:"cocoon",x:49,y:58,width:2.6},
+  {kind:"cocoon",x:77,y:52,width:2.7}
+];
+for(let x=5;x<105;x+=6){
+  hive.hiveModules.push({kind:"wall_straight",x,y:.45,width:7});
+  hive.hiveModules.push({kind:"wall_straight",x,y:77.55,width:7,angle:Math.PI});
+}
+for(let y=5;y<77;y+=6){
+  hive.hiveModules.push({kind:"wall_straight",x:.45,y,width:7,angle:-Math.PI/2});
+  hive.hiveModules.push({kind:"wall_straight",x:106.55,y,width:7,angle:Math.PI/2});
+}
 for(const [x,y,w,h] of [[20,17,6,21],[39,14,5,17],[60,20,7,25],[83,15,5,18],
                          [25,57,7,24],[48,55,6,17],[76,55,8,23]]) {
   solid(hive,"rib",x,y,w,h);

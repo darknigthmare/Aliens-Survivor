@@ -126,7 +126,9 @@ for manifest in sorted((ROOT / "data").glob("*.v112.json")):
 assert len(sprites) == len({s["path"] for s in sprites}) == 115
 assert len({s["sha256"] for s in sprites}) == len(sprites)
 v120 = sorted((ROOT / "data").glob("*.v120.json"))
-for manifest in sorted((ROOT / "data").glob("*.v11[346789].json")) + v120:
+# Lot d'art v1.22 seulement : les mesures v1.22 du prototype (density-*, survival-seeds) partagent le suffixe.
+v122 = [p for p in sorted((ROOT / "data").glob("*.v122.json")) if "sprites" in load_json(p)]
+for manifest in sorted((ROOT / "data").glob("*.v11[346789].json")) + v120 + v122:
     batch = load_json(manifest)
     if "referenceRegistrySha256" in batch:
         check_reference(batch)

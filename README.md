@@ -2,7 +2,13 @@
 
 **[Jouer en ligne](https://aliens-survivor-nine.vercel.app/)**
 
-**Bible de jeu et prototype v1.20**
+**Édition Poste d’opérations · Habillage et décors v1.22 · Base de jeu v1.20**
+
+« **Darknigthmare kingdoms Games** — **Présente** » ouvre le jeu, suivi de « A fan game by Darknigthmare », puis de l’écran titre. **Commencer** mène au menu principal. **Opérations** donne accès aux briefings illustrés, **Contrats de survie** au choix du contrat et de l’équipement, et **Cartographie** aux expéditions. En mission, ouvrez la pause avec **Échap** ou le bouton à l’écran. Le plein écran du navigateur est disponible dans le menu principal et en mission.
+
+[Présentation, instruments et commandes](docs/bible/INTERFACE_POSTE_OPERATIONS.md)
+
+La ruche de Hadley et la chambre de la Reine utilisent six nouveaux modules indépendants : sol, paroi, angle, pilier, cocon vide et amas de résine. Deux tuiles industrielles et un cadre de porte avec vantail séparé complètent ce lot de **10 PNG intégrés**. Les images du Runner, de Big Chap, du xénomorphe d’Isolation et du Protomorph restent manquantes après blocage du générateur. [Production, sources et limites](docs/bible/SPRITES_PRODUCTION_V122.md)
 
 **Bible v1.21 — recentrage sur le concept.** Un audit compare le dépôt au concept d'origine : un survivor-like à la *Vampire Survivors* dans l'univers Alien. La boucle tir automatique, XP, montée de niveau et évolutions existe dans Extraction et Archives, mais les parties durent 5 min, Hudson part sans arme létale et plusieurs contrats récents n'ont pas de horde. La vision, la boucle de 30 min, l'arsenal, les héros, la courbe d'XP, la méta-progression et la roadmap sont réécrits en conséquence. [Audit de cohérence](docs/bible/153_AUDIT_COHERENCE_CONCEPT_V121.md) · [Index de la bible](docs/bible/README.md)
 

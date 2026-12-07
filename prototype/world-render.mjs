@@ -1,3 +1,4 @@
+import {loadHiveModules,drawHiveModule} from "./hive-modules.mjs";
 import {andyStation,andyAtConsole,liftWait} from "./world-renaissance.mjs";
 import {loadRainSprites,drawRainExplorer} from "./rain.mjs";
 import {drawRomulusHugger,loadRomulusHuggers} from "./world-romulus-huggers.mjs";
@@ -23,6 +24,8 @@ export function loadWorldArt(firstWorld){
 }
 function loadMarineWorldArt(art){
   const {tiles,props,creatures}=art;
+  for(const name of ["deck_plate","deck_grate"])
+    tiles[name]=image(new URL(`../assets/environment/colony_hangar/v122/${name}.png`,import.meta.url));
   for(const tile of ["basalt","fossil","meadow","slag"]) tiles[tile]=image(new URL(`../assets/worlds/expedition/terrain/${tile}.png`,import.meta.url));
   for(const prop of ["roof","processor","derelict","pilot","rib","tank","rock","ruin","furnace","bed","bunk","table","console","pod","generator","tree","wheat","statue"])
     props[prop]=image(new URL(`../assets/worlds/expedition/props/${prop}.png`,import.meta.url));
@@ -110,7 +113,8 @@ function pattern(ctx,art,im,metres,box){
 
 export function cameraFor(zone,state,width,height){
   const v=activeVehicle(state),subject=actor(state);
-  const scale=zone.backdrop ? Math.max(32, Math.min(84,width/zone.w,height/zone.h)) :
+  // Fill the viewport with the illustrated room and follow the actor on its cropped axis.
+  const scale=zone.backdrop ? Math.max(32,width/zone.w,height/zone.h) :
     v?.airborne?2.7:v?7:zone.exterior?14:25;
   const w=width/scale,h=height/scale;
   function edge(position,range,full){return full<range?(full-range)/2:Math.max(0,Math.min(full-range,position-range/2));}
@@ -192,19 +196,30 @@ export function drawScene(ctx,width,height,world,s,art,destination){
   if(world.id==="auriga" && !art.tiles.auriga_bronze)loadAurigaArt(art);
   if(!world.unarmed && !world.survey && !art.marine)loadMarineWorldArt(art);
   const zone=getZone(world,s.zone),c=cameraFor(zone,s,width,height),v=activeVehicle(s);
+  if(zone.theme==="hive")art.hive??=loadHiveModules();
   ctx.fillStyle="#0c1416";ctx.fillRect(0,0,width,height);
   ctx.save();ctx.scale(c.scale,c.scale);ctx.translate(-c.x,-c.y);
   ctx.beginPath();ctx.rect(0,0,zone.w,zone.h);ctx.clip();
   ctx.fillStyle=palette[zone.theme]||"#484b45";ctx.fillRect(c.x,c.y,c.w,c.h);
   const alien=zone.theme==="derelict"||zone.theme==="hive";
-  const mat=zone.surface?art.tiles[zone.surface]:zone.exterior||alien?art.tiles[terrainByTheme[zone.theme]||"basalt"]:art.props.deck_plate;
-  pattern(ctx,art,mat,zone.exterior?17:alien?5:3,[c.x,c.y,c.w,c.h]);
+  let mat=zone.theme==="hive"&&ready(art.hive?.resin_floor)?art.hive.resin_floor:zone.surface?art.tiles[zone.surface]:zone.exterior||alien?art.tiles[terrainByTheme[zone.theme]||"basalt"]:art.props.deck_plate;
+  const colonyDeck=zone.surface==="colonyDeck" || (!zone.exterior && !alien && !zone.surface);
+  const module=zone.surface==="serviceGrating"?art.tiles.deck_grate:colonyDeck?art.tiles.deck_plate:null;
+  if(ready(module))mat=module;
+  pattern(ctx,art,mat,mat===module?6:zone.exterior?17:alien?5:3,[c.x,c.y,c.w,c.h]);
+  if(zone.theme==="hive" && ready(art.hive?.resin_floor)){
+    ctx.fillStyle="#06111678";ctx.fillRect(c.x,c.y,c.w,c.h);
+  }
   for(const p of zone.props)if(["road","path","pad","landingPad","water","wheat","field"].includes(p.kind)&&visible(p.x,p.y,p.w,p.h,c))prop(ctx,p,art,s.operations);
   for(const rect of zone.walls){
     if(zone.scenicWalls?.has(rect))continue;
     const [x,y,w,h]=rect;
     if(!visible(x+w/2,y+h/2,w,h,c))continue;
     ctx.fillStyle=zone.exterior?"#34403f":alien?"#151a18":"#1c2a2d";ctx.fillRect(x,y,w,h);
+    if(zone.theme==="hive" && ready(art.hive?.resin_floor)){
+      pattern(ctx,art,art.hive.resin_floor,5,rect);
+      ctx.fillStyle="#0611168c";ctx.fillRect(...rect);continue;
+    }
     if(zone.hullEdges) {
       ctx.save();ctx.globalAlpha=.14;pattern(ctx,art,art.tiles.auriga_dock,3,rect);ctx.restore();
       continue;
@@ -222,9 +237,37 @@ export function drawScene(ctx,width,height,world,s,art,destination){
     // and markers stay in world coordinates at every zoom.
     ctx.drawImage(backdrop,0,0,zone.w,zone.h);
   }
+  if(zone.theme==="hive"){
+    for(const piece of zone.hiveModules||[]){
+      if(piece.kind!=="cocoon" && visible(piece.x,piece.y,piece.width,piece.width*1.5,c))
+        drawHiveModule(ctx,art.hive,piece.kind,piece.x,piece.y,piece.width,piece.angle||0);
+    }
+  }
   for(const p of zone.props){
+    if(zone.theme==="hive" && p.kind==="rib" && ready(art.hive?.resin_column)){
+      if(!visible(p.x,p.y,p.w,p.h,c))continue;
+      // Repeat full pieces inside the existing solid rectangle. Their artwork
+      // cannot extend a collision obstacle across a previously clear passage.
+      ctx.save();ctx.beginPath();ctx.rect(p.x-p.w/2,p.y-p.h/2,p.w,p.h);ctx.clip();
+      const spacing=p.w*.85;
+      // Resin-covered side faces make each solid footprint read as a continuous
+      // obstacle while its underlay keeps the surrounding floor's exact phase.
+      ctx.globalAlpha=.72;
+      for(let y=p.y-p.h/2+spacing/2;y<p.y+p.h/2+spacing;y+=spacing){
+        drawHiveModule(ctx,art.hive,"wall_straight",p.x-p.w/2,y,spacing*1.2,Math.PI/2);
+        drawHiveModule(ctx,art.hive,"wall_straight",p.x+p.w/2,y,spacing*1.2,-Math.PI/2);
+      }
+      ctx.globalAlpha=1;
+      for(let y=p.y-p.h/2+spacing;y<p.y+p.h/2+spacing;y+=spacing)
+        drawHiveModule(ctx,art.hive,"resin_column",p.x,y,p.w*.92);
+      ctx.restore();continue;
+    }
     if(p.collectedAt!==undefined && s.checked.includes(p.collectedAt)) continue;
     if(!["road","path","pad","landingPad","wheat","field"].includes(p.kind)&&visible(p.x,p.y,p.w,p.h,c))prop(ctx,p,art,s.operations);
+  }
+  if(zone.theme==="hive")for(const piece of zone.hiveModules||[]){
+    if(piece.kind==="cocoon" && visible(piece.x,piece.y,piece.width,piece.width*1.5,c))
+      drawHiveModule(ctx,art.hive,piece.kind,piece.x,piece.y,piece.width);
   }
   for(const p of zone.portals)if(visible(p.x,p.y,2,2,c))marker(ctx,p.x,p.y,p.requires!==undefined && !s.checked.includes(p.requires)?"#ae8778":"#91e2d3",c.scale,5);
   for(let i=0;i<world.objectives.length;i++){

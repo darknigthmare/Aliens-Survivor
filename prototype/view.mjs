@@ -1,3 +1,5 @@
+import {drawShoulderLamp} from "./deck-light.mjs";
+import {bindFullscreen} from "./display-mode.mjs";
 import {loadOutpostStructure,drawServiceStructures,drawOutpostElite} from "./outpost-structure.mjs";
 import {drawKestrel} from "./kestrel-art.mjs";
 import {drawFranchiseEnemy,drawFranchiseElite} from "./franchise-art.mjs";
@@ -133,8 +135,199 @@ if (Object.hasOwn(MISSION_DEFS,requestedContract) && entryParams.get("reprendre"
     }
   } catch { /* The fresh contract remains playable if storage is empty or unavailable. */ }
 }
+const element=id=>document.getElementById(id);
+const consolePanel=element("field-console");
+const panes=[...consolePanel.querySelectorAll("[data-pane]")];
+const consoleShot=element("console-shot");
+const defaultScene=consoleShot.src;
+const stationScene=new URL("../assets/briefing/seegson-platform.webp",import.meta.url);
+const queenScene=new URL("../assets/briefing/queen-gantry.webp",import.meta.url);
+const radarScreen=element("motion-display").getContext("2d");
+const healthTrack=document.querySelector(".health-track i");
+const vitals=document.querySelector(".vitals");
+const xpMeter=element("field-xp");
+const instruments=Object.fromEntries(["contract-name","field-channel","field-operator","field-weapon","field-level","field-clock",
+  "ammo-label","ammo-number","vital-number","console-operation"].map(id=>[id,element(id)]));
+let consoleScreen="";
+let preflight=!Object.hasOwn(MISSION_DEFS,requestedContract);
+const titles={pause:"Pause",log:"Journal de terrain",controls:"Commandes",settings:"Réglages",deployment:"Déploiement"};
+if (preflight) s.paused=true;
+bindFullscreen(element("fullscreen"));
+const showControls=element("on-screen-controls");
+const touchDevice=matchMedia("(pointer:coarse),(max-width:700px)");
+let customControls;
+try{customControls=localStorage.getItem("as-combat-controls");}catch{}
+function syncTouchControls(){
+  showControls.checked=customControls===null || customControls===undefined ? touchDevice.matches : customControls==="on";
+  document.body.classList.toggle("show-controls",showControls.checked);
+}
+syncTouchControls();
+touchDevice.addEventListener("change",syncTouchControls);
+showControls.onchange=()=>{
+  customControls=showControls.checked?"on":"off";
+  try{localStorage.setItem("as-combat-controls",customControls);}catch{}
+  syncTouchControls();
+};
+
+function write(node,text) {
+  if (node.textContent!==text) node.textContent=text;
+}
+function channel(mission) {
+  return mission===SEEGSON_MISSION ? "Sévastopol / Maintenance" : mission===QUEEN_MISSION ? "LV-426 / Processeur" : "Réseau tactique / Avant-poste";
+}
+function timecode(ticks) {
+  const seconds=Math.floor(ticks/TICK);
+  return String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");
+}
+function refreshAssignment() {
+  const id=missionSelect.value;
+  const brief=document.querySelector('[data-briefing="'+id+'"]').textContent;
+  write(element("assignment-summary"),brief.slice(brief.indexOf("·")+1).trim());
+  showScene(id);
+  write(instruments["console-operation"],MISSION_DEFS[id].label);
+}
+function showScene(id) {
+  const scene=id===SEEGSON_MISSION ? stationScene : id===QUEEN_MISSION ? queenScene : defaultScene;
+  if(consoleShot.src!==String(scene)) consoleShot.src=scene;
+  write(element("console-channel"),channel(id));
+}
+function refreshOptions(){
+  let stored;
+  try { stored=localStorage.getItem("as-volume"); } catch {}
+  const fraction=stored==null || stored==="" ? .65 : Number(stored);
+  const volume=element("volume");
+  volume.value=Number.isFinite(fraction) ? String(Math.round(fraction*100)) : "65";
+  write(element("volume-value"),volume.value+" %");
+  const reduced=refreshFieldSettings(true);
+  element("reduced").checked=reduced;
+  document.body.classList.toggle("reduced",reduced);
+}
+function storeOption(key,value) {
+  try { localStorage.setItem(key,value); }
+  catch { write(saveStatus,"Impossible de mémoriser ce réglage sur cet appareil."); }
+  refreshOptions();
+}
+element("volume").oninput=event=>storeOption("as-volume",String(Number(event.target.value)/100));
+element("reduced").onchange=event=>storeOption("as-reduced-fx",event.target.checked?"1":"0");
+addEventListener("storage",refreshOptions);
+refreshOptions();
+
+function openScreen(name) {
+  consoleScreen=name;
+  if(name==="settings") refreshOptions();
+  const report=name==="report";
+  const title = report ? (s.state==="won" ? "Extraction réussie" : "Signal perdu") : titles[name];
+  write(element("console-title"),title);
+  panes.forEach(pane=>pane.hidden=pane.dataset.pane!==name);
+  if(name==="deployment") refreshAssignment();
+  else {showScene(s.missionId);write(instruments["console-operation"],MISSION_DEFS[s.missionId].label);}
+  element("console-back").hidden=name==="pause" || report || (preflight && name==="deployment");
+  if(report) {
+    const stats=element("report-stats");
+    stats.replaceChildren();
+    for (const [label,value] of [["Durée de mission",timecode(s.tick)],["Niveau atteint",s.p.level],["Neutralisations",s.kills],["Équipement",weaponDefinition(s.weaponId).label]]) {
+      const term=document.createElement("dt"),detail=document.createElement("dd");
+      term.textContent=label;detail.textContent=value;stats.append(term,detail);
+    }
+  }
+  if(!consolePanel.open) consolePanel.showModal();
+  const pane=panes.find(pane=>!pane.hidden);
+  const first=pane.querySelector("button:not([disabled]),select:not([disabled]),input:not([disabled]),a,summary") || element("console-back");
+  first.focus({preventScroll:true});
+}
+const gearDialog=element("equipment-viewer");
+const gearLink=element("inspect-marine");
+let gearFrame;
+function closeGear() {
+  if(!gearDialog.open) return;
+  gearDialog.close();
+  gearFrame.remove();
+  gearFrame=null;
+  gearLink.focus({preventScroll:true});
+}
+gearLink.addEventListener("click",event=>{
+  event.preventDefault();
+  if(gearDialog.open) return;
+  gearFrame=document.createElement("iframe");
+  gearFrame.name="survivor-armory";
+  gearFrame.allow="gamepad";
+  gearFrame.title="Inspection de l’équipement du Marine";
+  gearFrame.src=gearLink.href;
+  gearDialog.append(gearFrame);
+  gearDialog.showModal();
+  element("close-equipment").focus({preventScroll:true});
+});
+element("close-equipment").onclick=closeGear;
+gearDialog.addEventListener("cancel",event=>{event.preventDefault();closeGear();});
+window.addEventListener("message",event=>{
+  if(gearFrame && event.source===gearFrame.contentWindow && event.data?.survivorArmory==="close") closeGear();
+});
+function closeConsole() {
+  consoleScreen="";
+  if(consolePanel.open) consolePanel.close();
+  canvas.focus({preventScroll:true});
+}
+function returnFromScreen() {
+  if(consoleScreen==="deployment" && preflight) return;
+  if(consoleScreen==="pause") return toggle();
+  if(consoleScreen==="report") return;
+  openScreen(s.state==="won" || s.state==="dead" ? "report" : preflight ? "deployment" : "pause");
+}
+element("console-back").onclick=returnFromScreen;
+consolePanel.addEventListener("cancel",event=>{event.preventDefault();returnFromScreen();});
+rankPanel.addEventListener("cancel",event=>event.preventDefault());
+for (const button of consolePanel.querySelectorAll("[data-screen]")) {
+  button.onclick=()=>{saveStatus.textContent="";openScreen(button.dataset.screen);};
+}
+element("resume").onclick=()=>toggle();
+element("deployment-load").onclick=()=>element("load").click();
+function syncScreens() {
+  if (s.state==="upgrade") {
+    if(consolePanel.open) closeConsole();
+    if(!rankPanel.open) rankPanel.showModal();
+    return;
+  }
+  if(rankPanel.open) { rankPanel.close(); canvas.focus({preventScroll:true}); }
+  if (consolePanel.open) return;
+  if (s.state==="dead" || s.state==="won") openScreen("report");
+  else if (s.paused) openScreen(preflight ? "deployment" : "pause");
+}
+function updateInstruments(batonReady,t) {
+  const p=s.p, station=s.missionId===SEEGSON_MISSION;
+  write(instruments["field-clock"],t);
+  write(instruments["field-operator"],station ? "Technicienne" : COLONIAL_CREW[s.crewId] || "Marine colonial");
+  write(instruments["vital-number"],p.hp+"/"+p.maxHp);
+  const hpPercent=100*Math.max(0,p.hp)/p.maxHp+"%";
+  if (healthTrack.style.width!==hpPercent) healthTrack.style.width=hpPercent;
+  const low=String(p.hp<p.maxHp/3);
+  if(vitals.dataset.low!==low) vitals.dataset.low=low;
+  write(instruments["field-weapon"],weaponDefinition(s.weaponId).label);
+  write(instruments["ammo-label"],station ? "Charge" : p.reload ? "Recharge" : "Chargeur / "+p.mag);
+  write(instruments["ammo-number"],station ? (batonReady?"OK":"…") : String(p.ammo).padStart(2,"0"));
+  write(instruments["field-level"],"Niv. "+p.level);
+  if(xpMeter.max!==needed(p)) xpMeter.max=needed(p);
+  if(xpMeter.value!==p.xp) xpMeter.value=p.xp;
+}
+let viewWidth=960,viewHeight=540;
+function resizeField() {
+  const {width,height}=canvas.getBoundingClientRect();
+  if(!width || !height) return;
+  const scale=Math.max(width/(COLS*TILE),height/(ROWS*TILE),Math.min(width/360,Math.max(width/1060,height/620,.64)));
+  viewWidth=Math.max(1, Math.min(COLS*TILE,Math.round(width/scale)));
+  viewHeight=Math.max(1, Math.min(ROWS*TILE,Math.round(height/scale)));
+}
+resizeField();
+new ResizeObserver(resizeField).observe(canvas);
+
 const keymap={w:"up",z:"up",arrowup:"up",a:"left",q:"left",arrowleft:"left",s:"down",arrowdown:"down",d:"right",arrowright:"right"};
-addEventListener("keydown",e=>{const k=e.key.toLowerCase();if(e.target.closest?.("#m577") || (e.target instanceof HTMLSelectElement && k.startsWith("arrow")))return;if (s.state==="upgrade" && !e.target.closest?.("select, input")) {
+addEventListener("keydown",e=>{
+  const k=e.key.toLowerCase();
+  if(gearDialog.open) return;
+  if(consolePanel.open) {
+    if(k==="p" && !e.repeat && !preflight && s.state==="run" && !e.target.closest("input,select")) {e.preventDefault();toggle();}
+    return;
+  }
+  if(s.state==="upgrade") {
   if (k==="r") {e.preventDefault();if (!e.repeat) refreshRequisitions(s);return;}
   if (k==="x") {e.preventDefault();if (!e.repeat) skipOffer();return;}
   if (k==="b") {e.preventDefault();if (!e.repeat) toggleBanish();return;}
@@ -145,12 +338,21 @@ addEventListener("keydown",e=>{const k=e.key.toLowerCase();if(e.target.closest?.
     buttons[current<0 ? 0 : (current+direction+buttons.length)%buttons.length].focus();e.preventDefault();return;
   }
 }
-if(keymap[k]){keys.add(keymap[k]);e.preventDefault();}if(k===" "&&!e.target.closest?.("button, select, input")&&s.state==="run")e.preventDefault();if(!e.repeat){if(k==="r")reload=true;if(k==="e")interact=true;if(k==="f")deploy=true;if(k==="g")door=true;if(k==="v")noisemaker=true;if(k==="h")medical=true;if(k==="p")toggle();if(k===" ")ability=true;}});
+if(s.state!=="run" || s.paused) return;
+if(keymap[k]){keys.add(keymap[k]);e.preventDefault();}
+if(k===" "&&!e.target.closest?.("button, select, input"))e.preventDefault();
+if(!e.repeat){
+  if(k==="r")reload=true;if(k==="e")interact=true;if(k==="f")deploy=true;
+  if(k==="g")door=true;if(k==="v")noisemaker=true;if(k==="h")medical=true;
+  if(k===" ")ability=true;
+  if(k==="p" || k==="escape"){e.preventDefault();toggle();}
+}
+});
 addEventListener("keyup",e=>keys.delete(keymap[e.key.toLowerCase()]));
 let padSample = null;
 let gamepadAllowed = true;
 const padStatus = document.querySelector("#pad-status");
-const menuControls = ["pause", "mission", "loadout", "crew", "restart", "save", "load"].map(id => document.getElementById(id));
+
 function releaseInputs() {
   keys.clear();
   reload = interact = deploy = door = noisemaker = medical = ability = false;
@@ -164,7 +366,13 @@ function suspend() {
 addEventListener("blur", suspend);
 document.addEventListener("visibilitychange", () => { if (document.hidden) suspend(); });
 for(const b of document.querySelectorAll("[data-key]")){b.addEventListener("pointerdown",e=>{b.setPointerCapture(e.pointerId);keys.add(b.dataset.key);});for(const ev of ["pointerup","pointercancel","lostpointercapture"])b.addEventListener(ev,()=>keys.delete(b.dataset.key));}
-function toggle(){if(s.state==="run"){releaseInputs();s.paused=!s.paused;document.querySelector("#pause").textContent=s.paused?"Reprendre (P)":"Pause (P)";}}
+function toggle(){
+  if(s.state!=="run" || preflight) return;
+  releaseInputs();
+  s.paused=!s.paused;
+  if(s.paused) openScreen("pause");
+  else closeConsole();
+}
 document.querySelector("#door").onclick=()=>door=true;
 const saveStatus=document.querySelector("#save-status");
 const missionSelect = document.querySelector("#mission"), loadoutSelect = document.querySelector("#loadout");
@@ -226,21 +434,27 @@ function showRunLoadout() {
 showRunLoadout();
 renderMetaPanel(metaBody,profile,persistProfile,{onDaily:startDaily});
 if (loadedProfile.source==="secours") runReport.textContent="Profil restauré depuis la copie de secours.";
-missionSelect.addEventListener("change", syncLoadout);
+missionSelect.addEventListener("change",()=>{syncLoadout();refreshAssignment();});
+const showViewer=()=>{
+  if(location.hash==="#m577"){s.paused=true;openScreen("controls");element("m577").open=true;}
+};
+showViewer();
+addEventListener("hashchange",showViewer);
 document.querySelector("#save").onclick=()=>{try{localStorage.setItem(SAVE_KEY,serializeRun(s));saveStatus.textContent="Partie enregistrée sur cet appareil.";}catch(err){saveStatus.textContent="Enregistrement impossible : "+err.message;}};
-document.querySelector("#load").onclick=()=>{try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)throw new Error("Aucune partie enregistrée.");const restored=restoreRun(raw);s=restored;showRunLoadout();if(s.state==="run")s.paused=true;keys.clear();reload=interact=deploy=door=noisemaker=medical=ability=false;acc=0;previous="";saveStatus.textContent="Partie restaurée.";}catch(err){saveStatus.textContent="Reprise impossible : "+err.message;}};
+document.querySelector("#load").onclick=()=>{try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)throw new Error("Aucune partie enregistrée.");const restored=restoreRun(raw);s=restored;preflight=false;closeConsole();showRunLoadout();if(s.state==="run")s.paused=true;keys.clear();reload=interact=deploy=door=noisemaker=medical=ability=false;acc=0;previous="";saveStatus.textContent="Partie restaurée.";}catch(err){saveStatus.textContent="Reprise impossible : "+err.message;}};
 medicalButton.onclick=()=>medical=true;
 lureButton.onclick=()=>noisemaker=true;
 const abilityButton=document.getElementById("ability");
 abilityButton.onclick=()=>ability=true;
-document.querySelector("#deploy").onclick=()=>deploy=true;document.querySelector("#pause").onclick=toggle;document.querySelector("#reload").onclick=()=>reload=true;document.querySelector("#interact").onclick=()=>interact=true;document.querySelector("#restart").onclick=()=>{const crew=crewSelect.disabled?"marine":crewSelect.value,rules=runRules(missionSelect.value,loadoutSelect.value,crew);s=create(12345,loadoutSelect.value,missionSelect.value,crew,{meta:runMeta(profile,missionSelect.value),rules});banishMode=false;runReport.textContent=(META_MISSIONS.has(s.missionId)?"Réquisitions permanentes appliquées.":"")+(rules.directives.length?" Directives : "+rules.directives.join(", ")+".":"")+(rules.alert?" Alerte "+rules.alert+".":"");keys.clear();previous="";acc=0;reload=false;interact=false;deploy=false;door=false;noisemaker=false;medical=false;ability=false;document.querySelector("#pause").textContent="Pause (P)";};
+document.querySelector("#deploy").onclick=()=>deploy=true;document.querySelector("#pause").onclick=toggle;document.querySelector("#reload").onclick=()=>reload=true;document.querySelector("#interact").onclick=()=>interact=true;document.querySelector("#restart").onclick=()=>{const crew=crewSelect.disabled?"marine":crewSelect.value,rules=runRules(missionSelect.value,loadoutSelect.value,crew);s=create(12345,loadoutSelect.value,missionSelect.value,crew,{meta:runMeta(profile,missionSelect.value),rules});banishMode=false;runReport.textContent=(META_MISSIONS.has(s.missionId)?"Réquisitions permanentes appliquées.":"")+(rules.directives.length?" Directives : "+rules.directives.join(", ")+".":"")+(rules.alert?" Alerte "+rules.alert+".":"");keys.clear();previous="";acc=0;reload=false;interact=false;deploy=false;door=false;noisemaker=false;medical=false;ability=false;preflight=false;saveStatus.textContent="";closeConsole();};
 // Up/down selects a menu control. Left/right changes a select's value
 // without opening a browser-owned popup that would require a keyboard.
 function handlePadMenu(edges) {
   const upgrading = s.state === "upgrade";
   if (upgrading && edges.has("reload")) {refreshRequisitions(s);return;}
   const controls = upgrading ? Array.from(choices.children)
-    : menuControls.filter(el => !el.disabled && (el.id !== "pause" || s.state === "run"));
+    : [...consolePanel.querySelectorAll("button,select,a,summary,input")]
+        .filter(el=>!el.disabled && el.getClientRects().length);
   if (!controls.length) return;
   const current = controls.indexOf(document.activeElement);
   let index = current < 0 ? 0 : current;
@@ -255,7 +469,12 @@ function handlePadMenu(edges) {
     control.selectedIndex = (control.selectedIndex + horizontal + count) % count;
     control.dispatchEvent(new Event("change"));
   }
-  if (edges.has("confirm") && control.tagName === "BUTTON") control.click();
+  if(horizontal && control.type==="range") {
+    if(horizontal>0) control.stepUp(); else control.stepDown();
+    control.dispatchEvent(new Event("input"));
+  }
+  if (edges.has("confirm") && (["BUTTON","A","SUMMARY"].includes(control.tagName) || control.type==="checkbox")) control.click();
+  if (!upgrading && edges.has("door")) returnFromScreen();
 }
 
 function pollGamepad() {
@@ -277,9 +496,13 @@ function pollGamepad() {
   const message = pad ? "Manette connectée" : "Manette déconnectée";
   if (padStatus.textContent !== message) padStatus.textContent = message;
   const {edges} = padSample;
+  if(gearDialog.open){
+    if(edges.has("door") || edges.has("pause") || (document.activeElement===element("close-equipment") && edges.has("confirm"))) closeGear();
+    return;
+  }
   if (edges.has("pause") && s.state === "run") {
     toggle();
-    if (s.paused) menuControls[0].focus();
+
     return;
   }
   if (s.state !== "run" || s.paused) {
@@ -504,19 +727,17 @@ function render(){
     displayedMission = s.missionId;
     lureButton.hidden=lureControls.hidden=!s.noisemaker;
     medicalButton.hidden=medicalControls.hidden=!s.fieldCase;
+    write(instruments["contract-name"],MISSION_DEFS[s.missionId].label);
+    write(instruments["console-operation"],MISSION_DEFS[s.missionId].label);
+    write(instruments["field-channel"],channel(s.missionId));
     const inNest=isQueenSite(s.missionId);
     document.body.classList.toggle("queen-contract",inNest);
     document.body.classList.toggle("seegson-contract",station);
     nestReadout.hidden=!(inNest || station);
     nestTimer.hidden=true;
     const reloadButton=document.querySelector("#reload");
-    reloadButton.textContent=station?"Matraque (R)":"Recharger (R)";
-    if (station) {
-      const icon=document.createElement("img");
-      icon.src=new URL("../assets/seegson/v118/baton.png",import.meta.url);icon.alt="";
-      reloadButton.prepend(icon);
-    }
-    document.querySelector("#deploy").textContent=station?"Poser l’IEM (F)":"Sentinelle (F)";
+    reloadButton.textContent=station?"Matraque":"Recharger";
+    document.querySelector("#deploy").textContent=station?"Poser l’IEM":"Sentinelle";
     for (const controls of document.querySelectorAll("[data-controls]")) controls.hidden=controls.dataset.controls!==(station?"station":"marine");
     canvas.setAttribute("aria-label",station?"Carte du transit de maintenance de Sévastopol":inNest?"Carte de la chambre de la Reine":"Carte de l’avant-poste");
     for (const briefing of briefings) briefing.hidden = briefing.dataset.briefing !== displayedMission;
@@ -530,10 +751,8 @@ function render(){
   if (brood && !broodSprites) broodSprites=loadBroodSprites();
   if (station && !stationSprites) stationSprites=loadStationSprites();
   const drill = station || brood || sentryDrill || eggDrill || containment || warriorDrill || patrol;
-  const compactBrood=(brood || station) && matchMedia("(max-width:720px)").matches;
-  const viewportWidth=compactBrood?576:960,viewportHeight=compactBrood?384:540;
-  if (canvas.width!==viewportWidth || canvas.height!==viewportHeight) {
-    canvas.width=viewportWidth;canvas.height=viewportHeight;
+  if(canvas.width!==viewWidth || canvas.height!==viewHeight) {
+    canvas.width=viewWidth;canvas.height=viewHeight;
   }
   const p=s.p,W=canvas.width,H=canvas.height,ox=Math.max(0,Math.min(COLS*TILE-W,p.x-W/2)),oy=Math.max(0,Math.min(ROWS*TILE-H,p.y-H/2));
   // v1.26 (BL-COH-35) : une Survie de film a son propre décor procédural (prototype).
@@ -567,7 +786,11 @@ function render(){
     const reachable=!site || withinCaseReach(s.p,site,(a,b)=>clearLine(s.grid,a,b));
     const action=site ? (reachable ? "Reprendre la mallette" : "Mallette hors de portée") : "Poser la mallette";
     const label=action+" (H) · "+reserve+"/"+fieldCaseCapacity(rank)+" PV";
-    if (medicalButton.textContent!==label) medicalButton.textContent=label;
+    if(medicalButton.title!==label) {
+      medicalButton.title=label;
+      medicalButton.setAttribute("aria-label",label);
+      medicalButton.textContent=(site?"Reprendre":"Mallette")+" · "+reserve;
+    }
     medicalButton.disabled=s.state!=="run" || s.paused || !reachable || (!site && !reserve);
     drawFieldCase(ctx,s.fieldCase,s.tick,medicalSprites);
   }
@@ -578,6 +801,7 @@ function render(){
     lureButton.disabled=Boolean(device) || !charges || s.state!=="run" || s.paused;
     if (device) drawNoisemaker(ctx,device,s.tick,lureSprite,refreshFieldSettings());
   }
+  if (!station) drawShoulderLamp(ctx,s);
   if (!station) circle(s.exit.x,s.exit.y,32,canExtract(s)?"#296d52":"#474f4c","#9ac1ae");
   if (s.missionId===SURVIVAL_APC_MISSION) drawConvoyApc(s.exit,canExtract(s));
   if ((!drill || patrol) && !s.betty) drawRelay(ctx,s.terminal,hangarSprites);
@@ -663,7 +887,10 @@ function render(){
     g.addColorStop(0,"rgba(0,0,0,0)"); g.addColorStop(1,"rgba(0,0,0,.86)");
     ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
   }
-  if (!station) drawRadar(ctx, s, trackerViewer);
+  if (!station) {
+    radarScreen.clearRect(0,0,164,164);
+    drawRadar(radarScreen,s,trackerViewer);
+  }
   if (station) drawStationGuide(ctx,s,ox,oy,W,H);
   if (brood) drawBroodGuide(ctx,s,ox,oy,W,H);
   renderSentryMonitor(s);
@@ -690,18 +917,20 @@ function render(){
     if(nestTarget.textContent!==goal) nestTarget.textContent=goal;
   }
   const batonReady=station && (s.station.batonAt<0 || s.tick-s.station.batonAt>=batonDelay);
-  const h=station ? [
-    "PV "+p.hp+"/"+p.maxHp, "Niv. "+p.level, ...(!s.station.upgrade && s.state!=="upgrade" ? ["XP "+p.xp+"/"+xpNeeded(s)] : []),
-    "Composants "+s.station.parts.length+"/2","Matraque "+(batonReady?"prête":"en recharge"),"IEM "+deviceLabels[s.station.device]
-  ] : brood ? [
-    "PV "+p.hp+"/"+p.maxHp,WEAPON_DEFS[s.weaponId].label+" · "+(p.reload?"RECHARGE":p.ammo+"/"+p.mag),
-    "Contacts "+s.enemies.length,...queenTelemetry
-  ] : [isSurvival(s.missionId)?t+" / "+String(survivalTimeline(s.missionId).duration/60).padStart(2,"0")+":00 · "+breathPhase(secs,survivalTimeline(s.missionId)).toUpperCase():t,...(s.missionId==="mission_salvage"?["SIMULATION"]:[]),...(s.crewId==="marine"?[]:[COLONIAL_CREW[s.crewId]]),WEAPON_DEFS[s.weaponId].label,"PV "+p.hp+"/"+p.maxHp,"Chargeur "+(p.reload?"RECHARGE":p.ammo+"/"+p.mag),"Niv. "+p.level,"XP "+p.xp+"/"+xpNeeded(s),abilityLabel(s),"Éliminations "+s.kills,"Menaces "+s.enemies.length,...(singleContinuity(s.missionId)||isFilmSurvival(s.missionId)?[]:["KESTREL "+s.enemies.filter(e=>e.type.startsWith("ori_")).length]),...(s.enemies.some(e=>e.type.startsWith("fr_"))?["Franchise "+s.enemies.filter(e=>e.type.startsWith("fr_")).length]:[]),"Coffres "+s.chests.length,...(containment ? ["Clapet "+(s.containment.shutterClosed?"fermé":"ouvert")] : []),...(sentryDrill ? ["Assaut "+s.drillWave+"/2"] : []),...(drill ? ["Issue "+(canExtract(s)?"ouverte":"verrouillée")] : [(s.betty?"Objectif "+(s.betty.step+(bettyReady(s)?0:1))+"/3 · "+bettyObjective(s):"Relais "+(s.terminal.activated?"OK":"À ACTIVER")),...(s.missionId==="mission_salvage"?["Archives "+cacheCount(s)+"/"+s.cacheTerminals.length]:[]),"Alarme "+Math.max(0,Math.ceil((s.alarmUntil-s.tick)/TICK))+"s"]),"Mission "+MISSION_DEFS[s.missionId].label,s.tick>=s.deployReady?"Pose disponible":"Prochaine pose "+Math.ceil((s.deployReady-s.tick)/TICK)+" s",s.evolved?"ÉVOLUTION":"Arme "+p.rank+"/8"];const html=h.map(v=>"<span>"+v+"</span>").join("");if(hud.innerHTML!==html)hud.innerHTML=html;
-  const build=[weaponDefinition(s.weaponId).label+" "+p.rank+"/8"+(s.evolved?" ★":""),...s.supportWeapons.map(w=>WEAPON_DEFS[w.weaponId].label+" "+w.rank+"/8"+(w.evolved?" ★":""))].join(" · ");
-  const perks=PASSIVE_IDS.filter(id=>passiveRank(s,id)>0).map(id=>PASSIVE_LABELS[id]+" "+passiveRank(s,id)+"/5").join(" · ");
-  const loadoutText=station ? (s.station.upgrade ? "Spécialisation · "+SEEGSON_UPGRADES[s.station.upgrade] : "") : "Armes "+(1+s.supportWeapons.length)+"/6 : "+build+" | Passifs "+passiveSlots(s)+"/6 : "+(perks||"—");
-  const buildHud=document.querySelector("#build");if(buildHud.textContent!==loadoutText)buildHud.textContent=loadoutText;
-  document.querySelector("#pause").textContent=s.paused?"Reprendre (P)":"Pause (P)";
+  updateInstruments(batonReady,t);
+  if(consoleScreen==="log"){
+    const h=station ? [
+      "PV "+p.hp+"/"+p.maxHp, "Niv. "+p.level, ...(!s.station.upgrade && s.state!=="upgrade" ? ["XP "+p.xp+"/"+xpNeeded(s)] : []),
+      "Composants "+s.station.parts.length+"/2","Matraque "+(batonReady?"prête":"en recharge"),"IEM "+deviceLabels[s.station.device]
+    ] : brood ? [
+      "PV "+p.hp+"/"+p.maxHp,WEAPON_DEFS[s.weaponId].label+" · "+(p.reload?"RECHARGE":p.ammo+"/"+p.mag),
+      "Contacts "+s.enemies.length,...queenTelemetry
+    ] : [isSurvival(s.missionId)?t+" / "+String(survivalTimeline(s.missionId).duration/60).padStart(2,"0")+":00 · "+breathPhase(secs,survivalTimeline(s.missionId)).toUpperCase():t,...(s.missionId==="mission_salvage"?["SIMULATION"]:[]),...(s.crewId==="marine"?[]:[COLONIAL_CREW[s.crewId]]),WEAPON_DEFS[s.weaponId].label,"PV "+p.hp+"/"+p.maxHp,"Chargeur "+(p.reload?"RECHARGE":p.ammo+"/"+p.mag),"Niv. "+p.level,"XP "+p.xp+"/"+xpNeeded(s),abilityLabel(s),"Éliminations "+s.kills,"Menaces "+s.enemies.length,...(singleContinuity(s.missionId)||isFilmSurvival(s.missionId)?[]:["KESTREL "+s.enemies.filter(e=>e.type.startsWith("ori_")).length]),...(s.enemies.some(e=>e.type.startsWith("fr_"))?["Franchise "+s.enemies.filter(e=>e.type.startsWith("fr_")).length]:[]),"Coffres "+s.chests.length,...(containment ? ["Clapet "+(s.containment.shutterClosed?"fermé":"ouvert")] : []),...(sentryDrill ? ["Assaut "+s.drillWave+"/2"] : []),...(drill ? ["Issue "+(canExtract(s)?"ouverte":"verrouillée")] : [(s.betty?"Objectif "+(s.betty.step+(bettyReady(s)?0:1))+"/3 · "+bettyObjective(s):"Relais "+(s.terminal.activated?"OK":"À ACTIVER")),...(s.missionId==="mission_salvage"?["Archives "+cacheCount(s)+"/"+s.cacheTerminals.length]:[]),"Alarme "+Math.max(0,Math.ceil((s.alarmUntil-s.tick)/TICK))+"s"]),"Mission "+MISSION_DEFS[s.missionId].label,s.tick>=s.deployReady?"Pose disponible":"Prochaine pose "+Math.ceil((s.deployReady-s.tick)/TICK)+" s",s.evolved?"ÉVOLUTION":"Arme "+p.rank+"/8"];const html=h.map(v=>"<span>"+v+"</span>").join("");if(hud.innerHTML!==html)hud.innerHTML=html;
+    const build=[weaponDefinition(s.weaponId).label+" "+p.rank+"/8"+(s.evolved?" ★":""),...s.supportWeapons.map(w=>WEAPON_DEFS[w.weaponId].label+" "+w.rank+"/8"+(w.evolved?" ★":""))].join(" · ");
+    const perks=PASSIVE_IDS.filter(id=>passiveRank(s,id)>0).map(id=>PASSIVE_LABELS[id]+" "+passiveRank(s,id)+"/5").join(" · ");
+    const loadoutText=station ? (s.station.upgrade ? "Spécialisation · "+SEEGSON_UPGRADES[s.station.upgrade] : "") : "Armes "+(1+s.supportWeapons.length)+"/6 : "+build+" | Passifs "+passiveSlots(s)+"/6 : "+(perks||"—");
+    const buildHud=document.querySelector("#build");if(buildHud.textContent!==loadoutText)buildHud.textContent=loadoutText;
+  }
   const charging = eggDrill && s.enemies.some(e => e.type === "hugger" && e.motion.phase === "coil");
   let drillInstruction = "";
   if (patrol) drillInstruction = s.terminal.activated
@@ -729,12 +958,17 @@ function render(){
     document.querySelector("#reload").disabled=false;
     document.querySelector("#deploy").disabled=false;
   }
-  if(status.textContent!==instruction)status.textContent=instruction;
+  if(status.textContent!==instruction) {
+    status.textContent=instruction;
+    status.dataset.updated=String(s.tick);
+  }
+  status.classList.toggle("quiet",s.tick-Number(status.dataset.updated)>TICK*6 && !canExtract(s) && !drill);
+  syncScreens();
   const sig=s.state+":"+s.offers.join(",")+":"+s.p.level+":"+banishMode+":"+(s.levelTools?.banish??"")+":"+refreshesLeft(s);
   if ((s.state==="won"||s.state==="dead") && settledRun!==s) settle();
   if(sig!==previous) {
     previous=sig;choices.replaceChildren();
-    rankPanel.hidden=s.state!=="upgrade";
+
     if(s.state==="upgrade") {
       refreshButton.hidden=s.requisitionRefresh===undefined;
       refreshButton.disabled=!refreshedOffers(s).length;
@@ -763,8 +997,10 @@ function render(){
         choices.append(button);
       });
       choices.firstElementChild?.focus({preventScroll:true});
-      if (matchMedia("(max-width:720px)").matches) rankPanel.scrollIntoView({block:"nearest",behavior:"instant"});
+
     }
   }
 }
-function frame(now){if(densityBench){densityBench.frames.push(now-last);for(const e of s.enemies)e.hp=10**9;s.p.hp=s.p.maxHp;if(s.state==="upgrade")s.state="run";}pollGamepad();acc+=Math.min(.1,(now-last)/1000);last=now;let iterations=0;while(acc>=1/TICK&&iterations++<6){step(s,{x:(Number(keys.has("right"))-Number(keys.has("left"))) || padSample?.x || 0,y:(Number(keys.has("down"))-Number(keys.has("up"))) || padSample?.y || 0,reload,interact,deploy,door,noisemaker,medical,ability});ability=false;reload=false;interact=false;deploy=false;door=false;noisemaker=false;medical=false;acc-=1/TICK;}render();requestAnimationFrame(frame);}requestAnimationFrame(frame);
+function frame(now){if(densityBench){densityBench.frames.push(now-last);for(const e of s.enemies)e.hp=10**9;s.p.hp=s.p.maxHp;if(s.state==="upgrade")s.state="run";}pollGamepad();acc+=Math.min(.1,(now-last)/1000);last=now;let iterations=0;while(acc>=1/TICK&&iterations++<6){step(s,{x:(Number(keys.has("right"))-Number(keys.has("left"))) || padSample?.x || 0,y:(Number(keys.has("down"))-Number(keys.has("up"))) || padSample?.y || 0,reload,interact,deploy,door,noisemaker,medical,ability});ability=false;reload=false;interact=false;deploy=false;door=false;noisemaker=false;medical=false;acc-=1/TICK;}render();requestAnimationFrame(frame);}document.querySelector(".field").inert=false;
+document.querySelector(".signal-acquire").remove();
+requestAnimationFrame(frame);
