@@ -278,3 +278,24 @@ Ces tickets ne clôturent pas les tâches d'art, de revue primaire, de design so
 | BL-COH-60 | Boss : évolution prioritaire sinon trois rangs disponibles, bonus conditionnel 50 crédits et distinction ORI au règlement ; fin de build soin 25 avec Secourisme/crédits 25 ou score 250/+1 % dégâts cap 10 puis repli | Règlement unique, effets et plafonds testés ; crédits exclus Infini/Archives/quotidien, distinction possible Archives/quotidien ; zéro crédit/Dossier/déblocage Infini |
 
 Le [registre intégré](../../data/prototype-v131.json), la [simulation](../../data/gameplay-simulation.v131.json) et son [rapport de méthode](../qa/GAMEPLAY_SIMULATION_V131.md) relient les résultats aux limites des fixtures. Les contrôles de rendu, exports et performance sont consolidés dans le chapitre 164. Les playtests humains, l'équilibre, la pose agrippée dédiée, les directions manquantes et l'approbation artistique 1:1 restent ouverts.
+
+
+## Suivi v1.32 — 10 décembre 2026
+
+[Règles, preuves et limites du lot](165_V132_CIBLAGE_PROTOCOLES.md). Les onze tickets suivants sont **implémentés et testés dans le périmètre du lot** : 579 tests Node, 49 validateurs Python et 64 sous-tests de registre passent. Les comportements sont des adaptations ORI et ne changent pas les statuts artistiques.
+
+| ID | Livrable ciblé | Contrôles couverts | État |
+| --- | --- | --- | --- |
+| BL-COH-61 | Priorité au danger, rétention de 250 ms, cône dense du M240 et grenade visant un groupe (01 §5) | Urgences/décès/parois/portée interrompent le verrou ; cas d'égalité déterministe sans RNG ; groupe visible, pause/reprise et ancien save | Prototype testé |
+| BL-COH-62 | Effets de Précision et Stabilisateur (07 §4) | Portée +8 %/rang et pénétration au rang 3 ; dispersion −10 %/rang et cible M56 supplémentaire au rang 3 ; caps, géométrie et sauvegarde | Prototype testé |
+| BL-COH-63 | Durée/cadence de Circuits, troisième emplacement au rang 5 et corrosion des sentinelles (07 §4/6) | Expiration non prolongée à la reprise ; usure cumulée 180 ticks, pas de cumul des flaques ; Circuits ≥ 3 protège sans réparer | Prototype testé |
+| BL-COH-64 | Réseau évolué de deux sentinelles (07 §3) | Réservation atomique des deux sites, visibilité/collision/cap, une charge, états et canaux distincts | Prototype testé |
+| BL-COH-65 | Mines évoluées semées en marchant (07 §3) | Déplacement réel du tick et arme prête, aucune cible nécessaire ; aucun tir à l'arrêt/mur ; séparation 24 px, plafond 12 et sauvegarde | Prototype testé |
+| BL-COH-66 | Barrage APC évolué à trois impacts (07 §3) | Positions −56/0/+56 px, délais 90/105/120 ticks ; réservation atomique et cap de six frappes ; pas de charge perdue si placement impossible | Prototype testé |
+| BL-COH-67 | Chaîne IEM évoluée (07 §3) | Au plus cinq synthétiques, liens ≤ 160 px avec visibilité, sans dégâts ni récursion ; onde ordinaire conservée, FX bornés, pause/reprise | Prototype testé |
+| BL-COH-68 | Immunité courte après purge du neutralisant (07 §3) | Flaque active réellement effacée avant buff 120 ticks ; aucun gain sans purge ; flaques/tirs acides couverts, cinétique/spore/débris exclus ; sauvegarde et expiration exacte | Prototype testé |
+| BL-COH-69 | Pistolet évolué ripostant aux sources de contact (07 §3) | File distincte 16 sources/600 ticks, une balle normale ; priorité parasite agrippé, portée/visibilité/reload/cap, nettoyage et migration vide | Prototype testé |
+| BL-COH-70 | Contacts partagés de l'expédition pour radar, auto-tir et canon/APC | Statique+horde avec clés distinctes, filtres propres aux systèmes ; une mort/XP une fois ; suppression horde embarqué et reprise stable | Prototype testé |
+| BL-COH-71 | Sauvegarde de horde d'expédition reprenable au-delà de deux heures | Suppression du rejet arbitraire de 7 200 s, horloges finies non négatives ; franchissement réel du seuil et reprise déterministe ; méthode ne revendiquant pas une durée non exécutée | Prototype testé |
+
+Le [registre intégré](../../data/prototype-v132.json), le [rapport QA](../../data/qa.v132.json), les [8 contrôles de simulation](../../data/gameplay-simulation.v132.json) et leur [méthode](../qa/GAMEPLAY_SIMULATION_V132.md) conservent les preuves de fusion. Les 18 variantes de 15 s accordent leurs kits, ennemis et PV ; le franchissement des deux heures part d’une fixture proche du seuil. Les rapports navigateur et performance sont suivis dans le chapitre 165. Restent hors lot : alerte augmentée par les objectifs, succès œufs brûlés/sas tenu 60 s, progression des chapitres et modes, et écarts propres aux expéditions concernant coffres, évolutions, maintien d'extraction et directeur. Les playtests humains, l'équilibre et l'approbation artistique 1:1 restent ouverts.

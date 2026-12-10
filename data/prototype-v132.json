@@ -1,0 +1,122 @@
+{
+  "version": "v1.32",
+  "prototype_status": "prototype_tested",
+  "classification": "original_gameplay_adaptation",
+  "productionReady": false,
+  "balance_status": "not_measured_with_players",
+  "source": ["docs/bible/01_GAMEPLAY.md#5-ciblage-automatique", "docs/bible/07_ABILITIES.md", "docs/bible/165_V132_CIBLAGE_PROTOCOLES.md"],
+  "scope": "BL-COH-61 through BL-COH-71 only. Short disclosed fixtures verify integrated effects and save boundaries; no claim that every bible gap is complete.",
+  "historicalRegistriesChanged": 0,
+  "historicalRegistrySha256": {
+    "data/prototype-v121.json": "7bf868cc9aef9e647543864873aee9e1844c148d7765f07c0e9a5cabe4ce6fe5",
+    "data/prototype-v122.json": "8923fa495ae33276f35ea7fdb07599573836903fc0c3efdb40c84a9a1701129e",
+    "data/prototype-v123.json": "832b2bf539c85a245e3b5103c2042c8f3f32740b00fe0f46e6d95984279ce78d",
+    "data/prototype-v124.json": "bffed5900aee6e5b05d645dd9bfd2a88e425d193ff933f57d9f8d9c2fce9f8f2",
+    "data/prototype-v125.json": "f66cba626fb7e4a8da9d342c67bfd260c39b3e3d318f3396c4ee5c1077887ca0",
+    "data/prototype-v126.json": "ebaa110066d87c09246ab504cc9b1b27d47d11daad1685b246902af5772c5373",
+    "data/prototype-v130.json": "cc3af217769fbee18fca574569e329e583c799b3570fc8263e82d1e28db65213",
+    "data/prototype-v131.json": "701f76978cd56e36efc04b128fe9841b879f73c487252407b71a9fe83b70877d"
+  },
+  "parameters": {
+    "targeting": {"holdTicks": 15, "dangerRadius": 160},
+    "linkedPassiveRanks0Through5": {
+      "precisionRange": [1, 1.08, 1.16, 1.24, 1.32, 1.4],
+      "precisionPierce": [0, 0, 0, 1, 1, 1],
+      "stabilizerSpread": [1, 0.9, 0.8, 0.7, 0.6, 0.5],
+      "ordinarySmartgunTargets": [1, 1, 1, 2, 2, 2],
+      "evolvedSmartgunTargets": [3, 3, 3, 4, 4, 4],
+      "sentryCapacity": [2, 2, 2, 2, 2, 3],
+      "sentryLifetime1800": [1800, 1980, 2160, 2340, 2520, 2700],
+      "sentryInterval18": [18, 16, 15, 14, 13, 12],
+      "acidProtected": [false, false, false, true, true, true]
+    },
+    "deployments": {"baseSentries": 2, "maxSentries": 3, "sentryRadius": 12, "pairOffset": 36, "mines": 12, "mineSeparation": 24, "strikes": 6, "barrageSpacing": 56, "barrageDelay": 90, "barrageStagger": 15, "corrosionTicks": 180},
+    "utilities": {"empTargets": 5, "empJump": 160, "shieldTicks": 120, "effectTicks": 20, "effectsCap": 300},
+    "counterfire": {"capacity": 16, "lifetime": 600},
+    "worldContactXP": {"warrior": 3, "hugger": 2, "elite": 18}
+  },
+  "persistence": {
+    "schemaVersion": 5,
+    "aimLock": "Optional weapon-local {id,until}; legacy saves invent no target; ordinary retention lasts 15 simulation ticks and never slides indefinitely.",
+    "counterfire": "Optional evolved-pistol-local FIFO {enemyId,at}, at most 16 distinct live attackers for 600 ticks; legacy saves invent no attacks.",
+    "sentries": "Absolute expiration plus channel A/B/C and corrosionTicks; legacy wear defaults to zero, migration never extends a deployed lifetime.",
+    "acidShieldUntil": "Zero for old saves, otherwise a validated future timer within 120 ticks with an evolved neutralizer equipped.",
+    "worldContacts": "Derived static:index/horde:id keys, no merged save array or saved radar sample.",
+    "worldHordeClock": "Finite nonnegative elapsed time remains valid beyond 7200 seconds; this does not establish an uninterrupted two-hour playtest."
+  },
+  "testFiles": ["prototype/tactical-targeting.test.mjs", "prototype/deployment-evolutions.test.mjs", "prototype/utility-evolutions.test.mjs", "prototype/counterfire.test.mjs", "prototype/world-contacts.test.mjs", "prototype/world-horde.test.mjs", "prototype/world-tracker.test.mjs", "prototype/effects-budget-v132.test.mjs"],
+  "integrationSubtests": ["six mixed weapons retain their attacks and ammunition costs when the cosmetic effects pool is full"],
+  "neutralSaveProbe": {"schemaVersion": 5, "roundtrip": true, "legacyShield": 0, "legacyAimLockAbsent": true, "legacyCounterfireAbsent": true, "legacySentryChannel": "A", "legacySentryWear": 0, "legacySentryLifetimeUnchanged": true, "validationDoesNotMutateRun": true, "nonMonotoneCounterfireRejected": true},
+  "coreTargetingProbe": {"flameChosenCluster": true, "flameClusterDamage": [10, 10, 10], "flameNearDamage": 0, "flameAmmo": 23, "grenadeChosenCluster": true, "grenadeFlightTicks": 50, "grenadeAmmo": 2, "grenadeResumeExact": true},
+  "requiredSubtests": {
+    "BL-COH-61": [
+      "attached parasite, leap, preparation and nearby windups interrupt ordinary targeting in that order",
+      "fifteen-tick hysteresis expires, does not slide forever and never retains an unavailable contact",
+      "flame targeting chooses a populated cone, including the angle wrap, before a solitary closer body",
+      "grenades choose a visible group and deterministic ties are independent of pool order",
+      "real primary and support weapons retain, interrupt and deterministically restore their own target"
+    ],
+    "BL-COH-62": [
+      "rank-three Stabilizer alternates two contacts normally and four evolved, with one bullet per cadence",
+      "Precision gives its linked primary or support pistol real range and rank-three penetration without evolution"
+    ],
+    "BL-COH-63": [
+      "Circuits rank5 permits exactly A/B/C; old saves retain lifetime, new wear validates and no fourth source exists",
+      "corrosion accumulates once per tick, pauses and resumes, destroys at its bound; Circuits3 blocks further wear"
+    ],
+    "BL-COH-64": ["network places two separated crossfire sources for one charge, with atomic space/cap reservation"],
+    "BL-COH-65": [
+      "evolved mine trail needs actual movement, no target; blocked or stationary steps spend nothing",
+      "secondary evolved mines seed by movement independently of the primary target and cadence"
+    ],
+    "BL-COH-66": ["APC evolution reserves three timed line impacts atomically, obeys walls/budgets, then damages along the line"],
+    "BL-COH-67": [
+      "evolved IEM reaches a bounded chain beyond the initial range, with no damage or xeno effects",
+      "support IEM uses its own evolved state and preserves the chain through a save",
+      "a closed bulkhead interrupts a real evolved IEM chain",
+      "a stronger existing stun is not shortened and effect pools remain bounded"
+    ],
+    "BL-COH-68": [
+      "evolved neutralizer protects puddles and both acid shot types until the exact expiry tick",
+      "the shield is acid-specific and normal or empty neutralizers grant no immunity",
+      "primary and support shields resume exactly and freeze during pause or choices",
+      "old saves migrate an inactive shield and forged timers or chain geometry are rejected",
+      "the exact shield boundary is cleaned before terminal or chest-choice early returns"
+    ],
+    "BL-COH-69": [
+      "two real claw impacts enqueue both attackers despite invulnerability and fire FIFO on ordinary cadence",
+      "reload and manual reload retain pending retaliation without free ammunition",
+      "a grip takes absolute priority over queued attackers; its shot is one normal round",
+      "dead, out-of-range and wall-occluded attackers never authorize a wall-bypassing shot",
+      "contact sources include ordinary melee, ORI charges and roster melee; enemy shots and acid do not retaliate",
+      "legacy saves invent no attacks; malformed, incompatible, expired or future queues are rejected",
+      "death, second wind, incompatible equipment and exact expiry clear pending reactions safely"
+    ],
+    "BL-COH-70": [
+      "automatic horde rifle targets authored static hostiles without a fire key and awards their XP once",
+      "automatic fire chooses one nearest visible target across both pools and obeys walls",
+      "the APC cannon damages a live horde actor and kills it into a reloadable save with XP",
+      "source keys survive equal IDs and duplicate rounds cannot award a kill twice",
+      "v1.32: the M314 sweeps both authored and horde contacts, filtering each by motion, bearing, sector, life and range",
+      "v1.32: namespaced contact identities survive a horde save while radar samples remain transient"
+    ],
+    "BL-COH-71": [
+      "v1.32 : une horde franchit deux heures, se reprend et continue exactement au-delà de 7 300 secondes",
+      "v1.32 : horloges non finies ou négatives refusées ; anciennes Explorations sans horde préservées"
+    ]
+  },
+  "validation": {
+    "method": "Exported parameters plus named real-effect/save/migration fixtures, executed through a targeted Node TAP suite; no browser or personal state.",
+    "targetedNode": {"status": "PASS", "minimumTests": 64, "tests": 64, "passed": 64, "failed": 0, "counterfireTests": 14, "mixedEffectsBudgetTests": 1, "commandPrefix": ["node", "--test", "--test-isolation=none", "--test-reporter=tap"], "arguments": "testFiles above; the validator executes and verifies the TAP summary and every required scenario name."},
+    "fullQA": "not_run_in_this_lot",
+    "browser": "not_run_in_this_lot",
+    "performanceBenchmark": "not_run",
+    "humanPlaytests": 0,
+    "artistic1to1": "not_assessed"
+  },
+  "limits": [
+    "This addendum verifies selected executable contracts, not human balance or film-equipment properties. All new protocols are ORI gameplay adaptations.",
+    "The long-clock fixture starts at 7199.9 seconds in an APC away from extraction, runs 0.5 seconds across the boundary, then replays 101 seconds with real spawning and elites. It is not an uninterrupted two-hour run.",
+    "No PNG, artistic approval, global completion percentage, FPS or CPU performance claim is established by these tests."
+  ]
+}

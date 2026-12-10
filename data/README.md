@@ -54,3 +54,14 @@ Le [rapport QA](qa.v131.json) rassemble 525 tests Node et 49 validateurs Python 
 Mesure v1.31 : [A/B rendu complet](render-comparison.v131.json) et [méthode/limites](../docs/qa/RENDER_COMPARISON_V131.md), vingt mesures actives face à v1.30, sans assertion de 60 FPS.
 
 Les [23 contrôles navigateur](gameplay-browser.v131.json) couvrent trois formats, les menus de coffre, la prise, les capteurs, le maintien, les sas, la manette simulée et le vrai Canvas des évolutions. Les [24 contrôles hors ligne](offline-bundle.v131.json) vérifient cinq exports, Infini, Chasse et les transactions de coffre après chargement HTTP puis déconnexion ; `file://` non testé.
+
+
+## Lots ciblés v1.32
+
+Le [registre intégré](prototype-v132.json) couvre les onze tickets BL-COH-61 à 71 avec 64 sous-tests nommés et empreintes des huit registres historiques conservés. Le [rapport QA](qa.v132.json) consigne 579 tests Node, 49 validateurs Python et six références de film conservées après retrait des seuls nouveaux champs neutres.
+
+Les [8 contrôles de simulation](gameplay-simulation.v132.json) et leur [méthode](../docs/qa/GAMEPLAY_SIMULATION_V132.md) comprennent deux fixtures puis six cas de rejeu, trois variantes chacun, soit 18 runs de 15 s. Les kits, évolutions, ennemis durables et PV sont accordés explicitement ; les cadences de dessin 30/60 sur Canvas simulé ne sont pas des FPS navigateur. Les manifestes [utilitaires](utility-evolutions.v132.json) et [riposte du pistolet](pistol-counterfire.v132.json) précisent règles et limites isolées ; le registre principal vérifie leur fusion.
+
+Le [chapitre 165](../docs/bible/165_V132_CIBLAGE_PROTOCOLES.md) consolide le ciblage, les passifs liés, les déployables et contacts d'expédition, avec contrôles navigateur/hors ligne et performance suivis séparément. Les barèmes économiques restent inchangés et aucun statut artistique historique n'est promu ; l'équilibrage humain et la fidélité 1:1 restent ouverts.
+
+Les [27 parcours navigateur](gameplay-browser.v132.json), les [trois contrôles de radar d’expédition](world-browser.v132.json), les [27 contrôles hors ligne](offline-bundle.v132.json) et les [vingt mesures A/B](render-comparison.v132.json) distinguent vrai Canvas, états de fixture, modules embarqués et mesure de charge. [Méthode du banc](../docs/qa/RENDER_COMPARISON_V132.md) ; 60 FPS sur matériel cible non validés.

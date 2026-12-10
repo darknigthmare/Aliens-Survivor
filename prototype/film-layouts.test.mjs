@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
+import {validAimLock} from "./tactical-targeting.mjs";
 import {create,step,choose,snapshot,sceneOf,layout,center,fits,floor,toggleDoor,doorCenter,canExtract,TICK,COLS} from "./core.mjs";
 import {serializeRun,restoreRun} from "./save.mjs";
 import {FILM_LAYOUTS,filmLayoutGrid} from "./film-layouts.mjs";
@@ -72,6 +73,7 @@ test("revision-2 film grids and legacy simulation retain their golden bytes apar
     assert.ok(Object.values(legacySnapshot.doorPressure).every(v=>v===0));
     assert.deepEqual(legacySnapshot.chestRewards,{credits:0,damage:0,score:0,bosses:0});
     assert.equal(legacySnapshot.pendingChest,null);
+    assert.equal(legacySnapshot.acidShieldUntil,0);
     assert.equal(legacySnapshot.passiveState.secondWindUsed,false);
     assert.ok(Number.isInteger(legacySnapshot.passiveState.lastDamageAt)&&legacySnapshot.passiveState.lastDamageAt>=-1&&legacySnapshot.passiveState.lastDamageAt<=s.tick);
     delete legacySnapshot.difficulty;
@@ -80,6 +82,12 @@ test("revision-2 film grids and legacy simulation retain their golden bytes apar
     delete legacySnapshot.chestRewards;
     delete legacySnapshot.pendingChest;
     delete legacySnapshot.passiveState;
+    // v1.32 records a per-weapon lock. Prove its schema before removing only
+    // that additive history: no enemy, damage, projectile or RNG field is masked.
+    for(const slot of [legacySnapshot.p,...legacySnapshot.supportWeapons]){
+      if(slot.aimLock!==undefined){assert.ok(validAimLock(slot.aimLock,s.tick,s.nextId));delete slot.aimLock;}
+    }
+    delete legacySnapshot.acidShieldUntil;
     assert.equal(hash(JSON.stringify(legacySnapshot)),runHash,id+" simulation");
     const back=restoreRun(serializeRun(s));assert.equal(back.sector.revision,2);assert.equal(hash(back.grid),gridHash);
     assert.equal(snapshot(back),snapshot(s));

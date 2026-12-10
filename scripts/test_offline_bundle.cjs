@@ -4,7 +4,7 @@ const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 (async()=>{
  const browser=await chromium.launch({executablePath:process.argv[3]||undefined,headless:true});
- const origin=process.argv[2]||'http://127.0.0.1:8765',rows=[],endlessRows=[],huntRows=[],chestRows=[];
+ const origin=process.argv[2]||'http://127.0.0.1:8765',rows=[],endlessRows=[],huntRows=[],chestRows=[],protocolRows=[];
  const viewports=[[1440,900],[390,844],[844,390]];
  const pages=[['Accueil','#title-enter'],['','#game'],['Expeditions','#screen'],['Marine','#large'],['Creatures','#specimen']];
  try{
@@ -101,6 +101,52 @@ const assert=require('node:assert/strict');
    chestRows.push({viewport:[width,height],embeddedModuleReservation:'PASS',reservedSaveAndResume:'PASS',cancelReturnsSameChest:'PASS',choiceConsumesOnce:'PASS',selected,errors,externalOrCompanionRequests:requests});
    await context.close();
   }
-  console.log(JSON.stringify({version:'1.31',browser:browser.version(),scope:'Local HTTP load then disconnected context; direct file:// not tested. Chest setup is synthetic through embedded modules; cancellation and choice use the visible UI.',rows,endlessRows,huntRows,chestRows},null,2));
+  for(const [width,height] of viewports){
+   const context=await browser.newContext({viewport:{width,height},reducedMotion:'reduce'}),page=await context.newPage(),errors=[],requests=[];
+   const url=origin+'/offline/Aliens-Survivor.html';
+   page.on('pageerror',e=>errors.push(e.message));
+   page.on('request',r=>{if(/^https?:/.test(r.url())&&r.url().split('?')[0]!==url)requests.push(r.url());});
+   await page.goto(url+'?contrat=mission_extract');await page.locator('#game').waitFor({state:'attached'});await context.setOffline(true);
+   await page.locator('#pause').click();
+   const prepared=await page.evaluate(async()=>{
+    const {create,equipWeapon,raisePassive,addEnemy,step}=await import('survivor/core.mjs');
+    const {SAVE_KEY,serializeRun,restoreRun}=await import('survivor/save.mjs');
+    const {UTILITY_EVOLUTIONS}=await import('survivor/utility-evolutions.mjs');
+    const run=create(132,'weapon_em_pulse','mission_salvage','marine');run.nextSpawn=10**9;run.evolved=true;
+    for(const id of ['weapon_acid_neutralizer','weapon_sentry','weapon_mines','weapon_apc_support']){
+     if(!equipWeapon(run,id))throw new Error('Offline protocol setup failed: '+id);
+     run.supportWeapons.find(w=>w.weaponId===id).evolved=true;
+    }
+    for(let n=0;n<3;n++)if(!raisePassive(run,'passive_circuits'))throw new Error('Offline Circuits setup failed');
+    for(const offset of [90,200,310])if(!addEnemy(run,'security_synth',run.p.x+offset,run.p.y))throw new Error('Offline synthetic setup failed');
+    run.acid.push({x:run.p.x,y:run.p.y,r:12,until:1000});step(run,{x:1});
+    const facts=s=>({shieldTicks:s.acidShieldUntil-s.tick,sentries:s.sentries.length,
+     channels:s.sentries.map(t=>t.channel),expirations:s.sentries.map(t=>t.expires),
+     mines:s.mines.length,strikeTimes:s.strikes.map(a=>a.at),
+     empLinks:s.effects.filter(e=>e.kind==='emp_chain').length,stunned:s.enemies.filter(e=>e.stunUntil>s.tick).length,
+     evolved:s.supportWeapons.filter(w=>w.evolved).map(w=>w.weaponId)});
+    const state=facts(run);
+    if(state.shieldTicks!==UTILITY_EVOLUTIONS.shieldTicks||state.sentries!==2||state.mines!==1||state.strikeTimes.length!==3||state.empLinks!==2||state.stunned!==3)
+     throw new Error('Offline protocol activation differed: '+JSON.stringify(state));
+    run.paused=true;const raw=serializeRun(run),restored=restoreRun(raw);
+    if(serializeRun(restored)!==raw)throw new Error('Offline active-protocol round-trip differed');
+    // Both branches consume the same simulation inputs after restoring transient effects.
+    run.paused=restored.paused=false;
+    for(let n=0;n<30;n++){step(run);step(restored);}
+    if(serializeRun(restored)!==serializeRun(run))throw new Error('Offline protocol continuation differed');
+    localStorage.setItem(SAVE_KEY,raw);return {state,raw,continuationTicks:30};
+   });
+   await page.locator('#load').click();await page.waitForFunction(()=>document.querySelector('#save-status').textContent==='Partie restaurée.');
+   await page.locator('#resume').waitFor({state:'visible'});await page.locator('#save').click();
+   const loaded=await page.evaluate(async()=>{
+    const {SAVE_KEY,serializeRun,restoreRun}=await import('survivor/save.mjs');const raw=localStorage.getItem(SAVE_KEY),run=restoreRun(raw);
+    return {raw:serializeRun(run),paused:run.paused,shieldTicks:run.acidShieldUntil-run.tick,channels:run.sentries.map(t=>t.channel)};
+   });
+   assert.equal(loaded.raw,prepared.raw);assert.equal(loaded.paused,true);assert.equal(loaded.shieldTicks,120);assert.deepEqual(loaded.channels,['A','B']);
+   assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);
+   protocolRows.push({viewport:[width,height],embeddedProtocolImports:'PASS',activeSaveRoundTrip:'PASS',pausedUiLoadAndSave:'PASS',deterministicContinuationTicks:prepared.continuationTicks,protocols:prepared.state,errors,externalOrCompanionRequests:requests});
+   await context.close();
+  }
+  console.log(JSON.stringify({version:'1.32',browser:browser.version(),scope:'Local HTTP load then disconnected context; direct file:// not tested. Chest and protocol setups are synthetic through embedded modules. Chest cancellation/choice and paused protocol load/save use the visible UI; protocol continuation is a deterministic embedded-module fixture.',rows,endlessRows,huntRows,chestRows,protocolRows},null,2));
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

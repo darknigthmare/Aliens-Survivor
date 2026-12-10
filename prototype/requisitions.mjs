@@ -1,5 +1,6 @@
 import {fieldCaseCapacity} from "./field-case.mjs";
 import {healingAmount,passiveEffectText} from "./passives.mjs";
+import {utilityEvolutionText} from "./utility-evolutions.mjs";
 import {f44Range,offerLabel, passiveRank, passiveSlots, utilityProfile, TICK, SLOT_CAP, WEAPON_DEFS} from "./core.mjs";
 
 const illustrations = {medical:new URL("../assets/equipment/field_case/closed.png",import.meta.url),noisemaker:new URL("../assets/equipment/noisemaker/field.png",import.meta.url)};
@@ -26,8 +27,8 @@ const equipment = {
 export function requisition(run,id) {
   const [action,key] = id.split(":");
   if(action==="evolve"){
-    const weapon=WEAPON_DEFS[key],affinity=passiveRank(run,weapon.passive);
-    return {picture:key.slice(7),detail:`${weapon.label} 8/8 + ${weapon.passiveLabel} ${affinity}/5 · ${weapon.evolution}. L’arme conserve son emplacement.`};
+    const weapon=WEAPON_DEFS[key],affinity=passiveRank(run,weapon.passive),protocol=utilityEvolutionText(key);
+    return {picture:key.slice(7),detail:`${weapon.label} 8/8 + ${weapon.passiveLabel} ${affinity}/5 · ${weapon.evolution}.${protocol?" "+protocol:""} L’arme conserve son emplacement.`};
   }
   if(action==="reward"){
     const details={heal:"Récupérer jusqu’à "+healingAmount(run,25)+" PV, sans dépasser le maximum.",credits:"+25 crédits au règlement de cette partie.",score:"+250 au score local de cette partie.",damage:"+1 % de dégâts pour cette partie · "+run.chestRewards.damage+" → "+(run.chestRewards.damage+1)+" / 10.",ammo:"Recharge les chargeurs équipés jusqu’à leur capacité actuelle."};

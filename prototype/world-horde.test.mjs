@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {beginWorld, stepWorld, decodeWorld, encodeWorld, interact} from "./world-engine.mjs";
 import {hadley} from "./world-hadley.mjs";
-import {hadleyHorde, chooseHorde, hordeNeeded, HORDE, HORDE_UPGRADES, hordeCooldown, hordeDamage} from "./world-horde.mjs";
+import {hadleyHorde, chooseHorde, hordeNeeded, HORDE, HORDE_UPGRADES, hordeCooldown, hordeDamage, validHorde} from "./world-horde.mjs";
 
 const run = (seconds, s = beginWorld(hadleyHorde), input = {}) => {
   for (let i = 0; i < seconds * 60; i++) { if (s.horde.offers.length) chooseHorde(s, 0); s.hp = 100; stepWorld(hadleyHorde, s, input, 1 / 60); }
@@ -89,4 +89,62 @@ test("v1.26 : l'élite programmée respecte le plafond de la horde (sauvegarde r
   assert.ok(h.enemies.length <= HORDE.cap, "plafond dépassé : " + h.enemies.length);
   assert.ok(h.enemies.some(e => e.kind === "elite"), "élite apparue au plafond");
   assert.ok(decodeWorld(encodeWorld(s), hadleyHorde), "sauvegarde rechargeable");
+});
+
+test("v1.32 : une horde franchit deux heures, se reprend et continue exactement au-delà de 7 300 secondes", () => {
+  const s=beginWorld(hadleyHorde),ex=hadleyHorde.extraction,v=s.vehicles[0];
+  // The APC is a legitimate invulnerable-to-contact fixture: real spawning, movement and
+  // elite schedules keep running, without a healing loop or an accidental pad extraction.
+  for(const e of s.enemies)e.hp=0;
+  s.seat=0;
+  Object.assign(v,{zone:ex.zone,x:ex.x+100,y:ex.y,speed:0});
+  s.zone=ex.zone;
+  Object.assign(s.player,{x:v.x,y:v.y});
+  s.time=s.horde.elapsed=7199.9;
+  s.tick=431994;
+  s.horde.nextSpawn=.05;
+  s.horde.nextElite=7200.2;
+  for(let i=0;i<30;i++)stepWorld(hadleyHorde,s,{},1/60);
+  assert.ok(s.horde.elapsed>7200);
+  assert.equal(s.result,"playing");
+  const restored=decodeWorld(encodeWorld(s),hadleyHorde);
+  assert.ok(restored,"a finite clock above the old two-hour ceiling reloads");
+  // Replay the next 101 seconds at the engine's supported 20 Hz maximum step.
+  for(let i=0;i<2020;i++){
+    stepWorld(hadleyHorde,s,{},.05);
+    stepWorld(hadleyHorde,restored,{},.05);
+  }
+  assert.ok(s.horde.elapsed>7300);
+  assert.equal(s.result,"playing");
+  assert.ok(s.horde.enemies.length>0&&s.horde.enemies.length<=HORDE.cap,"the real director stays active and bounded");
+  assert.ok(s.horde.enemies.some(e=>e.kind==="elite"),"the scheduled elite also survives the clock boundary");
+  assert.equal(encodeWorld(restored),encodeWorld(s),"resumed simulation retains the RNG stream, enemies, timers and actor state");
+  const again=decodeWorld(encodeWorld(restored),hadleyHorde);
+  assert.ok(again,"the later clock remains reloadable too");
+  stepWorld(hadleyHorde,restored,{},1/60);
+  stepWorld(hadleyHorde,again,{},1/60);
+  assert.equal(encodeWorld(again),encodeWorld(restored));
+});
+
+test("v1.32 : horloges non finies ou négatives refusées ; anciennes Explorations sans horde préservées", () => {
+  const zones=hadleyHorde.zones.map(z=>z.id),h=beginWorld(hadleyHorde).horde;
+  for(const elapsed of [-.01,NaN,Infinity,-Infinity]){
+    assert.equal(validHorde({...h,elapsed},zones),false,"elapsed="+elapsed);
+    const saved=JSON.parse(encodeWorld(beginWorld(hadleyHorde)));
+    saved.horde.elapsed=elapsed;
+    assert.equal(decodeWorld(JSON.stringify(saved),hadleyHorde),null);
+  }
+  const overflow=encodeWorld(beginWorld(hadleyHorde)).replace('"horde":{"elapsed":0','"horde":{"elapsed":1e309');
+  assert.equal(decodeWorld(overflow,hadleyHorde),null,"valid JSON with numeric overflow is rejected");
+  const classic=beginWorld(hadley);
+  const legacy=JSON.parse(encodeWorld(classic));
+  delete legacy.trackerOn;
+  const restored=decodeWorld(JSON.stringify(legacy),hadley);
+  assert.ok(restored);
+  assert.equal(restored.trackerOn,false);
+  assert.equal(Object.hasOwn(restored,"horde"),false);
+  assert.deepEqual(restored.enemies,classic.enemies,"authored exploration contacts retain their old array identities");
+  const injected=JSON.parse(JSON.stringify(legacy));
+  injected.horde=h;
+  assert.equal(decodeWorld(JSON.stringify(injected),hadley),null,"an Exploration save cannot acquire horde rules");
 });

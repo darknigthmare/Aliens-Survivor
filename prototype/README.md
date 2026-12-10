@@ -1,5 +1,13 @@
 # Aliens: Survivor · Guide du prototype
 
+## Jouer la v1.32 : viser, déployer et riposter
+
+La visée automatique privilégie les dangers proches et retient brièvement sa cible pour éviter les changements incessants. Le M240 cherche un cône dense et les grenades un groupe. Précision, Stabilisateur et Circuits appliquent leurs seuils ; les protocoles restent des adaptations ORI sans nouvel équipement visuel.
+
+Après évolution, la sentinelle réserve deux sites, les mines se sèment pendant la marche, l'APC frappe trois points, l'IEM utilise une chaîne et le neutralisant protège brièvement après une vraie purge. Le pistolet répond aux sources de contact à sa prochaine disponibilité normale, avec ses munitions et ses contraintes habituelles. Les tirs respectent les parois et les commandes restent inchangées.
+
+Dans l'expédition, radar, auto-tir et canon consultent les contacts statiques et ceux de la horde. Les sauvegardes de horde ne sont plus refusées au seul motif que leur horloge dépasse deux heures ; le contrôle de frontière part d'une fixture, il ne certifie pas une partie continue de cette durée. Coffres, évolutions, extraction et directeur de l'expédition gardent leurs écarts propres. [Règles, preuves et limites](../docs/bible/165_V132_CIBLAGE_PROTOCOLES.md).
+
 ## Jouer la v1.31 : capteurs, contre-mesures et Chasse
 
 Les onze écarts sont implémentés et testés dans le moteur principal. Le M314 montre les mouvements dans le demi-disque devant le Marine ; sans capteur actif, aucun écho de la horde n'est révélé. Sous Panne générale, une cible non éclairée réduit de 30 % détection et ciblage. Orientez le projecteur et utilisez les sources lumineuses actives.

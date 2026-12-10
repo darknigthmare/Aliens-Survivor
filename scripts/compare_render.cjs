@@ -1,8 +1,8 @@
 // A/B comparison of complete game builds; debug timing instrumentation must match.
-// BEFORE_URL=http://127.0.0.1:8766 AFTER_URL=http://127.0.0.1:8765 CHROMIUM_PATH=/usr/bin/chromium node scripts/compare_render.cjs
+// BEFORE_URL=http://127.0.0.1:8767 AFTER_URL=http://127.0.0.1:8765 CHROMIUM_PATH=/usr/bin/chromium node scripts/compare_render.cjs
 const {chromium}=require('playwright');
 const os=require('node:os'),fs=require('node:fs');
-const origins={before:process.env.BEFORE_URL||'http://127.0.0.1:8766',after:process.env.AFTER_URL||'http://127.0.0.1:8765'};
+const origins={before:process.env.BEFORE_URL||'http://127.0.0.1:8767',after:process.env.AFTER_URL||'http://127.0.0.1:8765'};
 const counts=(process.env.COUNTS||'100,260,500,1500').split(',').map(Number);
 const warmup=Number(process.env.WARMUP_MS||2000),duration=Number(process.env.SAMPLE_MS||4000),rounds=Number(process.env.ROUNDS||2);
 const stats=values=>{if(!values.length)return null;const sorted=[...values].sort((a,b)=>a-b);return{mean:values.reduce((a,b)=>a+b,0)/values.length,p95:sorted[Math.min(sorted.length-1,Math.floor(sorted.length*.95))],max:sorted.at(-1)};};
@@ -33,6 +33,6 @@ const metrics=rows=>Object.fromEntries(rows.map(x=>[x.name,x.value]));
   for(const count of counts)for(let round=0;round<rounds;round++)for(const variant of round%2?['after','before']:['before','after'])await measure(variant,count,false,round+1);
   for(let round=0;round<rounds;round++)for(const variant of round%2?['after','before']:['before','after'])await measure(variant,500,true,round+1);
   let quota=null;try{quota=fs.readFileSync('/sys/fs/cgroup/cpu.max','utf8').trim();}catch{}
-  console.log(JSON.stringify({version:'1.31',browser:browser.version(),viewport:'1280x900 DPR1',cpus:os.cpus().length,availableParallelism:os.availableParallelism(),cpuQuota:quota,cpuModel:os.cpus()[0]?.model,warmupMs:warmup,sampleMs:duration,rounds,scope:'headless Cloud A/B in alternating order; identical debug counters, RAF plus JS command submission and CDP metrics; no GPU/flush cost claimed',limits:['Shared Cloud machine, not reference hardware or human playtest.','RenderSubmitMs measures JS command submission and may defer raster work.','Diagonal key input is measured separately; it is not guaranteed uninterrupted camera travel.','Before is commit a4b5604 (v1.30), using its existing live density scene and debug counters; After contains the integrated v1.31 gameplay. New mechanics may change combat interactions; no per-system gain is isolated.'],rows},null,2));
+  console.log(JSON.stringify({version:'1.32',browser:browser.version(),viewport:'1280x900 DPR1',cpus:os.cpus().length,availableParallelism:os.availableParallelism(),cpuQuota:quota,cpuModel:os.cpus()[0]?.model,warmupMs:warmup,sampleMs:duration,rounds,scope:'headless Cloud A/B in alternating order; identical debug counters, RAF plus JS command submission and CDP metrics; no GPU/flush cost claimed',limits:['Shared Cloud machine, not reference hardware or human playtest.','RenderSubmitMs measures JS command submission and may defer raster work.','Diagonal key input is measured separately; it is not guaranteed uninterrupted camera travel.','Before is commit f9034ce (v1.31), using its existing live density scene and debug counters; After contains the integrated v1.32 gameplay. New mechanics may change combat interactions; no per-system gain is isolated.'],rows},null,2));
  }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

@@ -55,6 +55,10 @@ Priorité de visée (de la plus haute à la plus basse) :
 
 Hystérésis de 250 ms pour éviter le tremblement de cible. Jamais de tir à travers une paroi opaque. Chaque arme peut avoir sa propre règle (le M240 vise la plus forte densité dans son cône ; la grenade vise le groupe).
 
+**Prototype v1.32 — moteur principal testé** : parasite agrippé en priorité absolue ; dans 160 px, bond puis préparation du facehugger et attaque annoncée passent avant la cible ordinaire. Le verrou est retenu 15 ticks (250 ms) tant que sa cible reste admissible, avec interruption immédiate pour danger plus urgent, décès, obstruction ou perte de portée. Le M240 choisit son cône dense et la grenade son groupe visible ; égalités départagées par distance/ID, sans tirage RNG. L'alternance M56, le verrou F44AA et la file de riposte du pistolet ont leurs règles spécifiques. [Détail et preuves](165_V132_CIBLAGE_PROTOCOLES.md).
+
+Les lignes « élite marqué » et « menace sur un objectif » ci-dessus restent des priorités de conception sans étage dédié dans le sélecteur général v1.32. Le marquage de dégâts du détecteur est une mécanique distincte. L'expédition partage ses contacts entre radar, auto-tir et canon, avec son propre modèle de combat et ses filtres.
+
 ## 6. Montée de niveau
 
 - **XP** : chaque ennemi lâche un orbe ambré (« échantillon »). Rayon de ramassage **[proto]** 48 px, augmenté par le passif Acquisition.

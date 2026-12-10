@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Check v1.21–v1.26 registries plus additive v1.30/v1.31 runtime contracts.
+"""Check v1.21–v1.26 registries plus additive v1.30–v1.32 runtime contracts.
 
 Statuses describe Node tests only; any production or balance claim is refused."""
-import json, re, sys, subprocess
+import json, re, sys, subprocess, hashlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,6 +15,7 @@ crew = (ROOT / "prototype/smartgun-crew.mjs").read_text(encoding="utf8")
 index = (ROOT / "prototype/index.html").read_text(encoding="utf8")
 v130 = json.loads((ROOT / "data/prototype-v130.json").read_text(encoding="utf8"))
 v131 = json.loads((ROOT / "data/prototype-v131.json").read_text(encoding="utf8"))
+v132 = json.loads((ROOT / "data/prototype-v132.json").read_text(encoding="utf8"))
 addition = v130["missionAddition"]
 new_mission = addition["id"]
 addition131 = v131["missionAddition"]
@@ -37,6 +38,7 @@ def walk(node, path="$"):
 walk(data)
 walk(v130, "$v130")
 walk(v131, "$v131")
+walk(v132, "$v132")
 
 # Read exports rather than requiring a particular spelling of a Set literal. This probe
 # also uses disclosed terminal-state fixtures to check the score-only reward boundary;
@@ -574,6 +576,91 @@ else:
     except (json.JSONDecodeError, KeyError) as exc:
         errors.append("V1.31 RUNTIME PROBE INVALID DATA: " + str(exc))
 
+# v1.32 keeps all historical registries byte-for-byte. Its parameter/save probe
+# is complemented by a small, fixed suite of executable integration fixtures:
+# checking exported constants alone cannot prove a volley, a hit or a migration.
+historical_paths132 = {f"data/prototype-v{n}.json" for n in (121, 122, 123, 124, 125, 126, 130, 131)}
+if set(v132["historicalRegistrySha256"]) != historical_paths132 or v132["historicalRegistriesChanged"] != 0:
+    errors.append("V1.32 HISTORICAL REGISTRY CONTRACT MISMATCH")
+for path, digest in v132["historicalRegistrySha256"].items():
+    if path not in historical_paths132 or hashlib.sha256((ROOT / path).read_bytes()).hexdigest() != digest:
+        errors.append("V1.32 HISTORICAL REGISTRY CHANGED: " + path)
+if v132.get("prototype_status") != "prototype_tested" or v132.get("productionReady") is not False or v132.get("balance_status") != "not_measured_with_players" or v132.get("classification") != "original_gameplay_adaptation":
+    errors.append("UNVERIFIED V1.32 PRODUCTION, CANON OR BALANCE CLAIM")
+if set(v132["requiredSubtests"]) != {f"BL-COH-{n}" for n in range(61, 72)} or any(not tests for tests in v132["requiredSubtests"].values()):
+    errors.append("V1.32 ELEVEN-TICKET FIXTURE COVERAGE MISMATCH")
+probe132 = subprocess.run(["node", "--input-type=module", "-e", """
+import {TARGETING,smartgunTargetCount} from './prototype/tactical-targeting.mjs';
+import {DEPLOYMENTS,sentryCapacity,circuitLifetime,circuitInterval,acidProtected} from './prototype/deployment-evolutions.mjs';
+import {UTILITY_EVOLUTIONS} from './prototype/utility-evolutions.mjs';
+import {COUNTERFIRE,validCounterfire} from './prototype/counterfire.mjs';
+import {HORDE_CONTACT_XP} from './prototype/world-contacts.mjs';
+import {precisionRangeFactor,precisionPierce,stabilizerSpreadFactor} from './prototype/passives.mjs';
+import {create,deploy,addEnemy,step} from './prototype/core.mjs';
+import {serializeRun,restoreRun} from './prototype/save.mjs';
+const ranks=Array.from({length:6},(_,n)=>n),round=n=>Number(n.toFixed(8));
+const run=create(132,'weapon_sentry','mission_extract','marine');deploy(run);
+const raw=serializeRun(run),doc=JSON.parse(raw),expires=doc.run.sentries[0].expires;
+delete doc.run.acidShieldUntil;delete doc.run.p.aimLock;delete doc.run.p.counterfire;
+delete doc.run.sentries[0].channel;delete doc.run.sentries[0].corrosionTicks;
+const old=restoreRun(JSON.stringify(doc));
+const combat=id=>{const s=create(132,id,'mission_extract','marine');s.enemies=[];s.nextSpawn=1e9;return s;};
+const body=(s,x,y)=>{const e=addEnemy(s,'warrior',s.p.x+x,s.p.y+y);if(!e)throw Error('dense-target fixture body');e.hp=1000;e.speed=0;return e;};
+const flame=combat('weapon_m240'),near=body(flame,40,0),cone=[[-100,5],[-110,-5],[-120,10]].map(([x,y])=>body(flame,x,y));
+step(flame);
+const grenade=combat('weapon_grenades');body(grenade,45,0);const group=[[200,0],[200,20],[220,20]].map(([x,y])=>body(grenade,x,y));
+step(grenade);const resumed=restoreRun(serializeRun(grenade));
+const coreTargetingProbe={flameChosenCluster:flame.p.aimLock?.id===cone[0].id,flameClusterDamage:cone.map(e=>1000-e.hp),flameNearDamage:1000-near.hp,
+  flameAmmo:flame.p.ammo,grenadeChosenCluster:grenade.p.aimLock?.id===group[0].id,grenadeFlightTicks:grenade.bullets[0]?.flightTicks,grenadeAmmo:grenade.p.ammo};
+for(let n=0;n<20;n++){step(grenade);step(resumed);}coreTargetingProbe.grenadeResumeExact=serializeRun(grenade)===serializeRun(resumed);
+console.log(JSON.stringify({parameters:{targeting:TARGETING,linkedPassiveRanks0Through5:{
+  precisionRange:ranks.map(n=>round(precisionRangeFactor(n))),precisionPierce:ranks.map(precisionPierce),
+  stabilizerSpread:ranks.map(n=>round(stabilizerSpreadFactor(n))),ordinarySmartgunTargets:ranks.map(n=>smartgunTargetCount(false,n)),
+  evolvedSmartgunTargets:ranks.map(n=>smartgunTargetCount(true,n)),sentryCapacity:ranks.map(sentryCapacity),
+  sentryLifetime1800:ranks.map(n=>circuitLifetime(1800,n)),sentryInterval18:ranks.map(n=>circuitInterval(18,n)),acidProtected:ranks.map(acidProtected)},
+  deployments:DEPLOYMENTS,utilities:UTILITY_EVOLUTIONS,counterfire:COUNTERFIRE,worldContactXP:HORDE_CONTACT_XP},
+  neutralSaveProbe:{schemaVersion:doc.schemaVersion,roundtrip:serializeRun(restoreRun(raw))===raw,
+    legacyShield:old.acidShieldUntil,legacyAimLockAbsent:!Object.hasOwn(old.p,'aimLock'),legacyCounterfireAbsent:!Object.hasOwn(old.p,'counterfire'),
+    legacySentryChannel:old.sentries[0].channel,legacySentryWear:old.sentries[0].corrosionTicks,legacySentryLifetimeUnchanged:old.sentries[0].expires===expires,
+    validationDoesNotMutateRun:serializeRun(run)===raw,
+    nonMonotoneCounterfireRejected:!validCounterfire([{enemyId:1,at:10},{enemyId:2,at:9}],10,3)},coreTargetingProbe}));
+"""], cwd=ROOT, capture_output=True, text=True, timeout=30)
+if probe132.returncode:
+    errors.append("V1.32 PARAMETER/SAVE PROBE FAILED: " + probe132.stderr[-1000:])
+else:
+    try:
+        live132 = json.loads(probe132.stdout)
+        for key in ("parameters", "neutralSaveProbe", "coreTargetingProbe"):
+            if live132[key] != v132[key]:
+                errors.append(f"V1.32 {key.upper()} MISMATCH: " + json.dumps(live132[key], ensure_ascii=False))
+    except (json.JSONDecodeError, KeyError) as exc:
+        errors.append("V1.32 PARAMETER/SAVE PROBE INVALID DATA: " + str(exc))
+test_files132 = (
+    "prototype/tactical-targeting.test.mjs", "prototype/deployment-evolutions.test.mjs", "prototype/utility-evolutions.test.mjs",
+    "prototype/counterfire.test.mjs", "prototype/world-contacts.test.mjs", "prototype/world-horde.test.mjs", "prototype/world-tracker.test.mjs",
+    "prototype/effects-budget-v132.test.mjs",
+)
+tests_passed132 = 0
+if tuple(v132["testFiles"]) != test_files132:
+    errors.append("V1.32 TARGETED TEST FILES MISMATCH")
+elif any(not (ROOT / path).is_file() for path in test_files132):
+    errors.append("V1.32 TARGETED FIXTURE FILE MISSING")
+else:
+    tests132 = subprocess.run(["node", "--test", "--test-isolation=none", "--test-reporter=tap", *test_files132],
+                              cwd=ROOT, capture_output=True, text=True, timeout=30)
+    summary132 = {key: int(value) for key, value in re.findall(r"^# (tests|pass|fail|cancelled|skipped|todo) (\d+)$", tests132.stdout, re.M)}
+    subtests132 = set(re.findall(r"^# Subtest: (.+)$", tests132.stdout, re.M))
+    if tests132.returncode or not summary132 or summary132.get("tests", 0) < v132["validation"]["targetedNode"]["minimumTests"] or summary132.get("pass") != summary132.get("tests") or any(summary132.get(key, 1) for key in ("fail", "cancelled", "skipped", "todo")):
+        errors.append("V1.32 REAL-EFFECT/SAVE FIXTURES FAILED: " + (tests132.stderr + tests132.stdout)[-1600:])
+    for ticket, required in v132["requiredSubtests"].items():
+        missing = set(required) - subtests132
+        if missing:
+            errors.append(f"V1.32 {ticket} EXECUTED FIXTURE MISSING: {sorted(missing)}")
+    missing_integration132 = set(v132["integrationSubtests"]) - subtests132
+    if missing_integration132:
+        errors.append(f"V1.32 MIXED-WEAPON INTEGRATION FIXTURE MISSING: {sorted(missing_integration132)}")
+    tests_passed132 = summary132.get("pass", 0)
+
 if errors:
     print("\n".join(errors), file=sys.stderr); sys.exit(1)
 print(f"PASS prototype v1.21: {len(seen)} capacités, Survie {sv['durationSeconds']} s, {len(times)} élites, menus {list(data['menus'])}.")
@@ -585,4 +672,5 @@ print(f"PASS prototype v1.26: {len(v126['filmSectors'])} secteurs de film, {len(
 print(f"PASS prototype v1.30: {len(v130['difficulty']['definitions'])} difficultés, Infini ajouté aux menus/liens sans changer l'ordre historique, score seul sur deux fixtures terminales, {v130['dossiers']['reachable']} Dossiers historiques avant l'ajout v1.31.")
 print(f"PASS prototype v1.31: Chasse ajoutée sans changer l'ordre historique, {v131['dossiers']['reachable']} Dossiers, 13 passifs, paramètres et {len(v131['fixtures'])} groupes de fixtures de fusion vérifiés.")
 print(f"Coffres v1.31 : {v131['chests']['status']} — {v131['chests']['proof']}")
+print(f"PASS prototype v1.32: 11 tickets, paramètres par rang, migration neutre, {tests_passed132} fixtures ciblées d'effets réels/sauvegarde, 8 registres historiques intacts.")
 print("Statuts = tests Node du prototype. Équilibrage, ressenti et fidélité visuelle : NON MESURÉS.")

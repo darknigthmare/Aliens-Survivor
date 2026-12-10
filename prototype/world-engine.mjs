@@ -8,6 +8,7 @@ import {advanceTracker,stowTracker} from "./world-tracker.mjs";
 import {VEHICLE_TYPES, makeVehicle, stepVehicle, findExit, toggleFlight} from "./world-vehicles.mjs";
 import {WARRIOR, WARRIOR_DIRECTIONS, TICK, initialWarriorMotion, warriorDirection} from "./core.mjs";
 import {hordeState,stepHorde,validHorde} from "./world-horde.mjs";
+import {worldContacts,damageWorldContact} from "./world-contacts.mjs";
 
 const RADIUS = 0.43;
 export const WARRIOR_METRES_PER_PIXEL = .048;
@@ -332,7 +333,7 @@ function advanceOperations(world,s,dt) {
 }
 
 function advanceShots(s,zone,dt) {
-  const enemies=s.enemies.filter(e=>e.zone===zone.id && e.hp>0);
+  const enemies=[...worldContacts(s)].filter(({enemy:e})=>e.zone===zone.id && e.hp>0);
   for (const shot of s.shots) {
     const end={x:shot.x+shot.vx*dt,y:shot.y+shot.vy*dt};
     shot.life-=dt;
@@ -341,16 +342,17 @@ function advanceShots(s,zone,dt) {
     }
     const dx=end.x-shot.x,dy=end.y-shot.y,length=dx*dx+dy*dy;
     let hit=null,first=2;
-    for (const e of enemies) {
+    for (const contact of enemies) {
+      const e=contact.enemy;
       if(e.hp<=0)continue;
       const t=clamp(((e.x-shot.x)*dx+(e.y-shot.y)*dy)/(length||1),0,1);
-      if(t<first && Math.hypot(e.x-shot.x-dx*t,e.y-shot.y-dy*t)<0.9){hit=e;first=t;}
+      if(t<first && Math.hypot(e.x-shot.x-dx*t,e.y-shot.y-dy*t)<0.9){hit=contact;first=t;}
     }
     if(hit){
-      signalField(s,"acid",hit.x,hit.y,Math.atan2(shot.vy,shot.vx));
-      hit.hp=Math.max(0,hit.hp-shot.damage);
-      if(!hit.hp)s.kills++;
-      s.impacts.push({x:hit.x,y:hit.y,life:.24});shot.life=0;
+      const e=hit.enemy;
+      signalField(s,"acid",e.x,e.y,Math.atan2(shot.vy,shot.vx));
+      damageWorldContact(s,hit,shot.damage);
+      s.impacts.push({x:e.x,y:e.y,life:.24});shot.life=0;
     }
     Object.assign(shot,end);
   }

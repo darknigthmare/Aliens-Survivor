@@ -1,12 +1,16 @@
+import {validAimLock,smartgunTargetCount} from "./tactical-targeting.mjs";
 import {newChestRewards,validChestRewards} from "./chest-choice.mjs";
+import {DEPLOYMENTS,SENTRY_CHANNELS,sentryCapacity} from "./deployment-evolutions.mjs";
+import {UTILITY_EVOLUTIONS,validAcidShield,hasEvolvedUtility} from "./utility-evolutions.mjs";
 import {HUNT,isHunt} from "./hunt.mjs";
+import {validCounterfire} from "./counterfire.mjs";
 import {EVOLUTION_LIMITS} from "./weapon-evolutions.mjs";
 import {ENDLESS,isEndless} from "./endless.mjs";
 import {EXTRACTION_HOLD,usesExtractionHold,validExtractionHold,insideExtractionPad} from "./extraction-hold.mjs";
 import {usesDoorPressure,newDoorPressure,validDoorPressure} from "./door-pressure.mjs";
 import {sceneOf,canExtract} from "./core.mjs";
 // Versioned local save. Never stores API credentials or external assets.
-import {WARRIOR_REMAINS,ARCHIVE_REMAINS,COLS,ROWS,weaponDefinition,SPITTER_STRIDE,initialSpitterMotion,WARRIOR,WARRIOR_DIRECTIONS,warriorDirection,initialWarriorMotion,CONTAINMENT,HUGGER_MOTION,initialHuggerMotion,create,restoreGrid,fits,floor,DOOR_DEFS,WEAPON_DEFS,ENEMY_CAP,SLOT_CAP,PASSIVE_IDS,passiveSlots,ELITE_TIMES,TICK,TILE,MISSION_DEFS,CACHE_DEFS,FREIGHT_STACKS,RAIL_TRACKS,rebuildNav} from "./core.mjs";
+import {WARRIOR_REMAINS,ARCHIVE_REMAINS,COLS,ROWS,weaponDefinition,SPITTER_STRIDE,initialSpitterMotion,WARRIOR,WARRIOR_DIRECTIONS,warriorDirection,initialWarriorMotion,CONTAINMENT,HUGGER_MOTION,initialHuggerMotion,create,restoreGrid,fits,floor,DOOR_DEFS,WEAPON_DEFS,ENEMY_CAP,SLOT_CAP,PASSIVE_IDS,passiveSlots,passiveRank,ELITE_TIMES,TICK,TILE,MISSION_DEFS,CACHE_DEFS,FREIGHT_STACKS,RAIL_TRACKS,rebuildNav} from "./core.mjs";
 import {QUEEN_MISSION,QUEEN_OPERATION,isQueenSite,OPERATION,queenDefenseTicks,queenEscapeTicks,NEST} from "./queen-site.mjs";
 import {SEEGSON_MISSION,BATON,STATION,SEEGSON_UPGRADES,joeWindup} from "./seegson-contract.mjs";
 import {carriesFieldCase,newFieldCase,validFieldCase,fieldCaseOffer} from "./field-case.mjs";
@@ -153,6 +157,8 @@ export function restoreRun(raw){
   if(usesExtractionHold(d.missionId)&&!Object.hasOwn(d,"extractionHold"))d.extractionHold=-1;
   if(usesDoorPressure(d.missionId)&&!Object.hasOwn(d,"doorPressure"))d.doorPressure=newDoorPressure(DOOR_DEFS);
   if(!Object.hasOwn(d,"chestRewards"))d.chestRewards=newChestRewards();
+  if(!Object.hasOwn(d,"acidShieldUntil"))d.acidShieldUntil=0;
+  require(validAcidShield(d),"protection anti-acide");
   if(!Object.hasOwn(d,"pendingChest"))d.pendingChest=d.state==="upgrade"&&Array.isArray(d.offers)&&d.offers.length&&d.offers.every(id=>typeof id==="string"&&id.startsWith("evolve:"))&&d.chests.length<100?{x:d.p.x,y:d.p.y,kind:"elite",type:"evolution",page:0}:null;
   require(validChestRewards(d.chestRewards)&&(canUseChestCredits(d)||d.chestRewards.credits===0),"récompenses de coffres");
   const base=create(1,d.weaponId,d.missionId,d.crewId,{meta:d.meta,rules:d.rules,difficulty:d.difficulty,sectorRevision:d.sector?.revision??1}),expected=Object.keys(plain(base));
@@ -215,7 +221,8 @@ export function restoreRun(raw){
   require(p.r===base.p.r&&p.maxHp===base.p.maxHp+enduranceBonus(d)&&p.mag===weaponMagazine(d,d.weaponId)&&p.hp>=0&&p.hp<=p.maxHp&&integer(p.ammo)&&p.ammo<=p.mag&&integer(p.rank)&&p.rank>=1&&p.rank<=8&&integer(p.cadence)&&p.cadence<=5&&integer(p.armor)&&p.armor<=5&&integer(p.level)&&p.level>=1&&p.xp>=0&&["reload","cooldown","invuln","slow"].every(k=>integer(p[k])),"stats joueur");
   require(point(d.exit)&&d.exit.x===base.exit.x&&d.exit.y===base.exit.y&&point(d.terminal)&&d.terminal.x===base.terminal.x&&d.terminal.y===base.terminal.y&&typeof d.terminal.activated==="boolean","objectifs");
   const milestoneTimes=difficultyEliteTimes(d,isSurvival(d.missionId)?survivalEliteTimes(d.missionId):isHunt(d.missionId)?HUNT.eliteTimes:d.missionId===QUEEN_OPERATION?OPERATION.eliteTimes:d.missionId===BETTY_MISSION?BETTY.eliteTimes:ELITE_TIMES,isEndless(d.missionId)?ENDLESS.leaderAt:undefined);
-  const caps={enemies:enemyCap(d.missionId),bullets:1500,enemyShots:1500,effects:300,supportWeapons:SLOT_CAP-1,zones:300,mines:12,strikes:6,eliteMilestones:milestoneTimes.length,drops:12000,acid:12000,sentries:2,chests:100,events:8,offers:3};
+  const circuits=weaponDefinition(d.weaponId).passive==="passive_circuits"?d.specialization:d.extraPassives?.passive_circuits??0;
+  const caps={enemies:enemyCap(d.missionId),bullets:1500,enemyShots:1500,effects:300,supportWeapons:SLOT_CAP-1,zones:300,mines:DEPLOYMENTS.mines,strikes:DEPLOYMENTS.strikes,eliteMilestones:milestoneTimes.length,drops:12000,acid:12000,sentries:sentryCapacity(circuits),chests:100,events:8,offers:3};
   for(const [k,cap] of Object.entries(caps))require(Array.isArray(d[k])&&d[k].length<=cap,k);
   require(d.offers.every(v=>typeof v==="string"&&(station ? Object.hasOwn(SEEGSON_UPGRADES,v) : (["damage","cadence","specialization","armor","heal"].includes(v)||(v.startsWith("medical:") && fieldCaseOffer(d.fieldCase,d.p.level)===v)||(v==="noise:reserve" && d.noisemaker?.charges===0)||(v.startsWith("reward:")&&chestRewardOptions(d).includes(v))||["equip:","rank:"].some(prefix=>v.startsWith(prefix)&&Object.hasOwn(WEAPON_DEFS,v.slice(prefix.length)))||(v.startsWith("passive:")&&PASSIVE_IDS.includes(v.slice(8)))||(v.startsWith("evolve:")&&Object.hasOwn(WEAPON_DEFS,v.slice(7))))))&&(d.state==="upgrade"?d.offers.length>0:d.offers.length===0),"choix");
   require(record(d.extraPassives)&&Object.entries(d.extraPassives).every(([id,n])=>PASSIVE_IDS.includes(id)&&id!=="passive_armor"&&id!==weaponDefinition(d.weaponId).passive&&integer(n)&&n>=1&&n<=5),"passifs");
@@ -224,7 +231,9 @@ export function restoreRun(raw){
   for (const [id,slot] of [[d.weaponId,d.p],...d.supportWeapons.map(w=>[w.weaponId,w])]) {
     if (id==="weapon_f44aa") require(integer(slot.lockId) && slot.lockId<d.nextId,"contact du F44AA");
     else require(!Object.hasOwn(slot,"lockId"),"optique incompatible");
-    if(Object.hasOwn(slot,"smartgunTarget"))require(id==="weapon_m56"&&(slot===d.p?d.evolved:slot.evolved)&&integer(slot.smartgunTarget)&&slot.smartgunTarget>0&&slot.smartgunTarget<d.nextId,"alternance M56");
+    if(Object.hasOwn(slot,"aimLock"))require(id!=="weapon_f44aa"&&validAimLock(slot.aimLock,d.tick,d.nextId),"cible tactique");
+    if(Object.hasOwn(slot,"smartgunTarget"))require(id==="weapon_m56"&&smartgunTargetCount(slot===d.p?d.evolved:slot.evolved,passiveRank(d,"passive_stabilizer"))>1&&integer(slot.smartgunTarget)&&slot.smartgunTarget>0&&slot.smartgunTarget<d.nextId,"alternance M56");
+    if(Object.hasOwn(slot,"counterfire"))require(id==="weapon_pistol"&&(slot===d.p?d.evolved:slot.evolved)&&d.state!=="dead"&&validCounterfire(slot.counterfire,d.tick,d.nextId)&&slot.counterfire.every(hit=>d.enemies.some(e=>e?.id===hit.enemyId&&!e.dead)),"riposte du pistolet");
   }
   const s={...base,...d};require(passiveSlots(s)<=SLOT_CAP,"limite passifs");
   if(d.pendingChest!==null){
@@ -455,13 +464,17 @@ export function restoreRun(raw){
   for(const m of d.mines)require(point(m)&&integer(m.armAt)&&integer(m.until)&&finite(m.damage)&&m.damage>=0&&finite(m.blast)&&m.blast>0,"mine");
   for(const m of d.strikes)require(point(m)&&integer(m.at)&&finite(m.damage)&&m.damage>=0&&finite(m.blast)&&m.blast>0,"barrage");
   for(const b of d.enemyShots){require(point(b)&&["vx","vy","damage","life"].every(k=>finite(b[k]))&&b.life>0&&b.damage>=0,"projectile ennemi");if(b.kind!==undefined)require(["kinetic","gland_acid","scrap","spore"].includes(b.kind),"type projectile ennemi");}
-  for(const e of d.effects)require(point(e)&&["angle","range","half","until"].every(k=>finite(e[k]))&&e.range>0&&e.half>0,"effet");
+  require(d.effects.filter(e=>e.kind==="emp_chain").length<UTILITY_EVOLUTIONS.empTargets,"liaisons IEM");
+  for(const e of d.effects){
+    require(point(e)&&["angle","range","half","until"].every(k=>finite(e[k]))&&e.range>0&&e.half>0,"effet");
+    if(e.kind==="emp_chain")require(hasEvolvedUtility(d,"weapon_em_pulse")&&e.range<=UTILITY_EVOLUTIONS.empJump&&e.half===.02&&integer(e.until)&&e.until>d.tick&&e.until<=d.tick+UTILITY_EVOLUTIONS.effectTicks,"liaison IEM");
+  }
   for(const o of d.drops)require(point(o)&&finite(o.xp)&&o.xp>0,"XP");
   for(const a of d.acid)require(point(a)&&finite(a.r)&&a.r>0&&integer(a.until),"acide");
   const channels = new Set();
   for (const t of d.sentries) {
     if (record(t) && Object.hasOwn(t,"channel")) {
-      require((t.channel==="A" || t.channel==="B") && !channels.has(t.channel), "canal de sentinelle");
+      require(SENTRY_CHANNELS.includes(t.channel) && !channels.has(t.channel), "canal de sentinelle");
       channels.add(t.channel);
     }
   }
@@ -470,9 +483,12 @@ export function restoreRun(raw){
     for (const k of ["damage","interval","range"]) if (t[k]!==undefined) require(finite(t[k])&&t[k]>0,"sentinelle "+k);
     // Runs saved before v1.08 used an unanimated, omnidirectional marker.
     if (!Object.hasOwn(t,"channel")) {
-      t.channel = channels.has("A") ? "B" : "A";
+      t.channel = SENTRY_CHANNELS.find(id=>!channels.has(id));
       channels.add(t.channel);
     }
+    // v1.32: old deployments keep their exact remaining lifetime; no Circuits refill on migration.
+    if(!Object.hasOwn(t,"corrosionTicks"))t.corrosionTicks=0;
+    require(integer(t.corrosionTicks)&&t.corrosionTicks<=DEPLOYMENTS.corrosionTicks,"corrosion de sentinelle");
     if (!Object.hasOwn(t,"heading")) t.heading = 0;
     if (!Object.hasOwn(t,"lastShot")) t.lastShot = -1;
     require(finite(t.heading) && Math.abs(t.heading) <= Math.PI, "orientation de sentinelle");

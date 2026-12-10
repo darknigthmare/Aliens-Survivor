@@ -30,6 +30,9 @@ export const mobilityFactor=run=>(1+.05*generalRank(run,"passive_mobility"))*(1+
 export const generalIntervalFactor=run=>1/(1+adrenalineBonus(run));
 export const firstaidFactor=run=>1+.1*generalRank(run,"passive_firstaid");
 export const healingAmount=(run,base)=>Math.max(0,base)*firstaidFactor(run);
+export const precisionRangeFactor=rank=>1+.08*boundedRank(rank);
+export const precisionPierce=rank=>boundedRank(rank)>=3?1:0;
+export const stabilizerSpreadFactor=rank=>1-.1*boundedRank(rank);
 export const tacticalCharges=rank=>Math.floor(boundedRank(rank)/2);
 export const logisticsReloadFactor=rank=>1-.08*boundedRank(rank);
 export const logisticsCrateFactor=rank=>1+.05*boundedRank(rank);
@@ -69,8 +72,11 @@ export function passiveEffectText(id,rank) {
     case "passive_ricochet":return percent(.05*n)+" de rebond sur mur, une fois par projectile balistique";
     case "passive_firstaid":return "+"+percent(.1*n)+" soins reçus";
     case "passive_second_wind":return n===5?"1 relevé à 30 % PV par partie":"Relevé à 30 % PV au rang 5 (actuel "+n+"/5)";
+    case "passive_precision":return "+"+percent(.08*n)+" portée des armes liées, +"+precisionPierce(n)+" pénétration (rang 3)";
+    case "passive_stabilizer":return "−"+percent(.1*n)+" dispersion M56, +"+(n>=3?1:0)+" cible alternée (rang 3)";
     case "passive_magazine":return "+"+tacticalCharges(n)+" capacité de chargeur ; munitions au prochain rechargement";
     case "passive_logistics":return "−"+percent(.08*n)+" recharge des soutiens, +"+percent(.05*n)+" chance relative de caisse";
+    case "passive_circuits":return "+"+percent(.1*n)+" durée et cadence des sentinelles"+(n===5?" ; 3 instances max":" ; 2 instances max")+(n>=3?" ; protégées de l’acide":" ; protection acide au rang 3");
     default:return null;
   }
 }

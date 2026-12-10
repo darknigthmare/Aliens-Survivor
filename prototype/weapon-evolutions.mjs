@@ -31,8 +31,8 @@ export function launchFlareOrbit(run,power,rank,canPlace) {
  return true;
 }
 // Last-target ID is weapon-local saved state: other weapons cannot advance its cycle.
-export function nextSmartgunTarget(candidates,lastId) {
- const three=candidates.slice(0,3);
+export function nextSmartgunTarget(candidates,lastId,limit=3) {
+ const three=candidates.slice(0,limit);
  if(!three.length)return null;
  const previous=three.findIndex(e=>e.id===lastId);
  return three[(previous+1)%three.length];

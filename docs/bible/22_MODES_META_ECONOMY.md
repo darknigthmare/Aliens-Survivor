@@ -18,6 +18,8 @@ Les sections marquées **[proto v1.23]** ou **[proto v1.24]** existent dans le p
 
 Le contrat Chasse `mission_hunt_lv426` réutilise le site fixe de la Reine ; il garde la horde, l'XP, les offres et les évolutions, au plafond de 140 ennemis. Le verrou `mode:hunt` est contrôlé au lancement et à la reprise. La victoire demande Reine neutralisée, sécurité réarmée et maintien d'extraction de 30 s. La distinction `success:queen_hunt` est une création de gameplay ORI ; aucune variante d'arme cinématographique n'est promise par ce lot.
 
+**Lot v1.32** : les protocoles, passifs liés et contacts d'expédition ne modifient aucun barème de crédits, achat permanent ni condition de déblocage de ce chapitre. Les restrictions de récompenses de l'Infini, d'Archives et du quotidien conservent leur périmètre. La progression des chapitres/modes et les succès spécifiques encore absents restent à traiter. [Périmètre et preuves](165_V132_CIBLAGE_PROTOCOLES.md).
+
 ## 2. Monnaies
 
 | Monnaie | Source | Usage | Règle |

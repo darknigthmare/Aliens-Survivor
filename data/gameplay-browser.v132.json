@@ -1,0 +1,437 @@
+{
+  "version": "1.32",
+  "date": "2026-12-10T21:03:58.258Z",
+  "scope": "Fresh local fixtures, real UI save/resume and real Canvas; no artistic or balance approval",
+  "results": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "hasTouch": false,
+      "errors": [],
+      "panels": {
+        "sixProtocols": true,
+        "pagination": true,
+        "cancelPreservesChest": true,
+        "utilityText": true,
+        "capture": "/tmp/gameplay-v132-protocols-1440x900.png"
+      },
+      "mines": {
+        "stationaryDoesNotSeed": true,
+        "liveMovementSeeds": true,
+        "noTargetRequired": true,
+        "capture": "/tmp/gameplay-v132-mines-1440x900.png"
+      },
+      "apc": {
+        "threeTimedImpacts": true,
+        "threeCanvasMarkers": true,
+        "saveAndResume": true,
+        "liveImpacts": true,
+        "capture": "/tmp/gameplay-v132-apc-1440x900.png"
+      },
+      "emp": {
+        "fiveSyntheticTargets": true,
+        "fourLinksInOneRealCanvasFrame": true,
+        "chainPathsPainted": 132,
+        "xenoUnaffected": true,
+        "capture": "/tmp/gameplay-v132-emp-1440x900.png"
+      },
+      "neutralizer": {
+        "successfulPurge": true,
+        "shieldTicks": 120,
+        "acidShotBlocked": true,
+        "realCanvasLabel": "ANTI-ACIDE 2 s",
+        "pauseFrozen": true,
+        "saveAndResume": true,
+        "liveExpiry": true,
+        "capture": "/tmp/gameplay-v132-shield-1440x900.png"
+      },
+      "menus": {
+        "deployment": true,
+        "controlsAndSettings": true,
+        "uiSaveAndResume": true,
+        "capture": "/tmp/gameplay-v132-menu-1440x900.png"
+      },
+      "targeting": {
+        "priorityParasite": true,
+        "stableLock": true,
+        "lockObservation": "UI resumed and paused after one animation frame, within the original 15-tick lock",
+        "saveAndResume": true,
+        "thresholdMethod": "short public-core probes in browser, forced cooldown=0 for four M56 shots",
+        "thresholds": {
+          "rows": [
+            {
+              "evolved": false,
+              "targets": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "selected": [
+                1,
+                2,
+                1,
+                2
+              ]
+            },
+            {
+              "evolved": true,
+              "targets": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "selected": [
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "precision": {
+            "bullets": 1,
+            "pierce": 1,
+            "life": 48,
+            "targetDistance": 350
+          }
+        },
+        "capture": "/tmp/gameplay-v132-priority-1440x900.png"
+      },
+      "sentries": {
+        "crossfirePair": true,
+        "circuits5ThirdChannel": true,
+        "priorWearPreserved": true,
+        "integrityDisplayed": 75,
+        "saveAndResume": true,
+        "capture": "/tmp/gameplay-v132-sentries-1440x900.png"
+      },
+      "pistol": {
+        "savedContactQueue": true,
+        "nearerDecoyBypassed": true,
+        "oneCounterShot": true,
+        "queueConsumed": true,
+        "capture": "/tmp/gameplay-v132-pistol-1440x900.png"
+      },
+      "captures": [
+        "/tmp/gameplay-v132-menu-1440x900.png",
+        "/tmp/gameplay-v132-protocols-1440x900.png",
+        "/tmp/gameplay-v132-priority-1440x900.png",
+        "/tmp/gameplay-v132-smartgun-1440x900.png",
+        "/tmp/gameplay-v132-sentries-1440x900.png",
+        "/tmp/gameplay-v132-mines-1440x900.png",
+        "/tmp/gameplay-v132-apc-1440x900.png",
+        "/tmp/gameplay-v132-emp-1440x900.png",
+        "/tmp/gameplay-v132-shield-1440x900.png",
+        "/tmp/gameplay-v132-pistol-1440x900.png"
+      ]
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hasTouch": true,
+      "errors": [],
+      "panels": {
+        "sixProtocols": true,
+        "pagination": true,
+        "cancelPreservesChest": true,
+        "utilityText": true,
+        "capture": "/tmp/gameplay-v132-protocols-390x844.png"
+      },
+      "sentries": {
+        "crossfirePair": true,
+        "circuits5ThirdChannel": true,
+        "priorWearPreserved": true,
+        "integrityDisplayed": 75,
+        "saveAndResume": true,
+        "capture": "/tmp/gameplay-v132-sentries-390x844.png"
+      },
+      "mines": {
+        "stationaryDoesNotSeed": true,
+        "liveMovementSeeds": true,
+        "noTargetRequired": true,
+        "capture": "/tmp/gameplay-v132-mines-390x844.png"
+      },
+      "apc": {
+        "threeTimedImpacts": true,
+        "threeCanvasMarkers": true,
+        "saveAndResume": true,
+        "liveImpacts": true,
+        "capture": "/tmp/gameplay-v132-apc-390x844.png"
+      },
+      "emp": {
+        "fiveSyntheticTargets": true,
+        "fourLinksInOneRealCanvasFrame": true,
+        "chainPathsPainted": 184,
+        "xenoUnaffected": true,
+        "capture": "/tmp/gameplay-v132-emp-390x844.png"
+      },
+      "neutralizer": {
+        "successfulPurge": true,
+        "shieldTicks": 120,
+        "acidShotBlocked": true,
+        "realCanvasLabel": "ANTI-ACIDE 2 s",
+        "pauseFrozen": true,
+        "saveAndResume": true,
+        "liveExpiry": true,
+        "capture": "/tmp/gameplay-v132-shield-390x844.png"
+      },
+      "pistol": {
+        "savedContactQueue": true,
+        "nearerDecoyBypassed": true,
+        "oneCounterShot": true,
+        "queueConsumed": true,
+        "capture": "/tmp/gameplay-v132-pistol-390x844.png"
+      },
+      "menus": {
+        "deployment": true,
+        "controlsAndSettings": true,
+        "uiSaveAndResume": true,
+        "capture": "/tmp/gameplay-v132-menu-390x844.png"
+      },
+      "targeting": {
+        "priorityParasite": true,
+        "stableLock": true,
+        "lockObservation": "UI resumed and paused after one animation frame, within the original 15-tick lock",
+        "saveAndResume": true,
+        "thresholdMethod": "short public-core probes in browser, forced cooldown=0 for four M56 shots",
+        "thresholds": {
+          "rows": [
+            {
+              "evolved": false,
+              "targets": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "selected": [
+                1,
+                2,
+                1,
+                2
+              ]
+            },
+            {
+              "evolved": true,
+              "targets": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "selected": [
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "precision": {
+            "bullets": 1,
+            "pierce": 1,
+            "life": 48,
+            "targetDistance": 350
+          }
+        },
+        "capture": "/tmp/gameplay-v132-priority-390x844.png"
+      },
+      "captures": [
+        "/tmp/gameplay-v132-menu-390x844.png",
+        "/tmp/gameplay-v132-protocols-390x844.png",
+        "/tmp/gameplay-v132-priority-390x844.png",
+        "/tmp/gameplay-v132-smartgun-390x844.png",
+        "/tmp/gameplay-v132-sentries-390x844.png",
+        "/tmp/gameplay-v132-mines-390x844.png",
+        "/tmp/gameplay-v132-apc-390x844.png",
+        "/tmp/gameplay-v132-emp-390x844.png",
+        "/tmp/gameplay-v132-shield-390x844.png",
+        "/tmp/gameplay-v132-pistol-390x844.png"
+      ]
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hasTouch": true,
+      "errors": [],
+      "menus": {
+        "deployment": true,
+        "controlsAndSettings": true,
+        "uiSaveAndResume": true,
+        "capture": "/tmp/gameplay-v132-menu-844x390.png"
+      },
+      "panels": {
+        "sixProtocols": true,
+        "pagination": true,
+        "cancelPreservesChest": true,
+        "utilityText": true,
+        "capture": "/tmp/gameplay-v132-protocols-844x390.png"
+      },
+      "targeting": {
+        "priorityParasite": true,
+        "stableLock": true,
+        "saveAndResume": true,
+        "thresholdMethod": "short public-core probes in browser, forced cooldown=0 for four M56 shots",
+        "thresholds": {
+          "rows": [
+            {
+              "evolved": false,
+              "targets": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "selected": [
+                1,
+                2,
+                1,
+                2
+              ]
+            },
+            {
+              "evolved": true,
+              "targets": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "selected": [
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "precision": {
+            "bullets": 1,
+            "pierce": 1,
+            "life": 48,
+            "targetDistance": 350
+          }
+        },
+        "capture": "/tmp/gameplay-v132-priority-844x390.png"
+      },
+      "mines": {
+        "stationaryDoesNotSeed": true,
+        "liveMovementSeeds": true,
+        "noTargetRequired": true,
+        "capture": "/tmp/gameplay-v132-mines-844x390.png"
+      },
+      "apc": {
+        "threeTimedImpacts": true,
+        "threeCanvasMarkers": true,
+        "saveAndResume": true,
+        "liveImpacts": true,
+        "capture": "/tmp/gameplay-v132-apc-844x390.png"
+      },
+      "emp": {
+        "fiveSyntheticTargets": true,
+        "fourLinksInOneRealCanvasFrame": true,
+        "chainPathsPainted": 184,
+        "xenoUnaffected": true,
+        "capture": "/tmp/gameplay-v132-emp-844x390.png"
+      },
+      "neutralizer": {
+        "successfulPurge": true,
+        "shieldTicks": 120,
+        "acidShotBlocked": true,
+        "realCanvasLabel": "ANTI-ACIDE 2 s",
+        "pauseFrozen": true,
+        "saveAndResume": true,
+        "liveExpiry": true,
+        "capture": "/tmp/gameplay-v132-shield-844x390.png"
+      },
+      "pistol": {
+        "savedContactQueue": true,
+        "nearerDecoyBypassed": true,
+        "oneCounterShot": true,
+        "queueConsumed": true,
+        "capture": "/tmp/gameplay-v132-pistol-844x390.png"
+      },
+      "sentries": {
+        "crossfirePair": true,
+        "circuits5ThirdChannel": true,
+        "priorWearPreserved": true,
+        "integrityDisplayed": 75,
+        "saveAndResume": true,
+        "capture": "/tmp/gameplay-v132-sentries-844x390.png"
+      },
+      "captures": [
+        "/tmp/gameplay-v132-menu-844x390.png",
+        "/tmp/gameplay-v132-protocols-844x390.png",
+        "/tmp/gameplay-v132-priority-844x390.png",
+        "/tmp/gameplay-v132-smartgun-844x390.png",
+        "/tmp/gameplay-v132-sentries-844x390.png",
+        "/tmp/gameplay-v132-mines-844x390.png",
+        "/tmp/gameplay-v132-apc-844x390.png",
+        "/tmp/gameplay-v132-emp-844x390.png",
+        "/tmp/gameplay-v132-shield-844x390.png",
+        "/tmp/gameplay-v132-pistol-844x390.png"
+      ]
+    }
+  ],
+  "limits": [
+    "Ranks, evolved flags, stationary durable actors and positioned timers are explicit synthetic fixtures.",
+    "Tactical thresholds also use short public-core probes inside the browser; these are distinguished from live UI ticks.",
+    "Expedition, world radar and offline checks belong to the separate navigation acceptance.",
+    "No FPS benchmark, physical controller, human playtest or artistic 1:1 approval."
+  ],
+  "browser": "156.0.8078.79",
+  "status": "PASS",
+  "completedAt": "2026-12-10T21:10:35.756052+00:00",
+  "rechecks": {
+    "status": "PASS",
+    "reason": "Harness synchronization corrected without runtime changes: wait for restored pause dialog, and observe tactical lock/FIFO within one real UI animation frame rather than after variable screenshot/UI delay.",
+    "groups": [
+      {
+        "viewport": [
+          1440,
+          900
+        ],
+        "checks": [
+          "menus",
+          "targeting",
+          "sentries",
+          "pistol"
+        ],
+        "errors": [],
+        "status": "PASS"
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "checks": [
+          "menus",
+          "targeting"
+        ],
+        "errors": [],
+        "status": "PASS"
+      },
+      {
+        "viewport": [
+          844,
+          390
+        ],
+        "checks": [
+          "sentries"
+        ],
+        "errors": [],
+        "status": "PASS"
+      }
+    ]
+  },
+  "reproduction": "node scripts/test_gameplay_v132.cjs http://127.0.0.1:8765 /usr/bin/chromium"
+}

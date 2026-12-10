@@ -42,7 +42,9 @@ import {BETTY_MISSION,BETTY,bettyObjective,bettyInstruction,bettyReady} from "./
 import {drawEgg, loadEggSprites, drawFacehugger, loadFacehuggerSprites,drawHuggerGrab} from "./ovomorph.mjs";
 import { drawRadar, drawSensorWarnings, loadTrackerViewer } from "./radar.mjs";
 import {drawDarkness} from "./sensing-view.mjs";
+import {drawUtilityEffect,drawAcidShield} from "./utility-art.mjs";
 import { drawSentry, loadSentrySprites } from "./sentry.mjs";
+import {sentryIntegrity} from "./deployment-evolutions.mjs";
 import {loadContainmentSprites, drawContainmentSite, drawChestburster, containmentMessage} from "./containment.mjs";
 import {loadOutpostContacts,drawArchiveDrone,drawArchiveRemains,drawOutpostMine,drawSecuritySynth} from "./outpost-contacts.mjs";
 import {drawWarrior,loadWarriorSprites,warriorDrillMessage,loadWarriorRemainsSprites,drawWarriorRemains} from "./warrior.mjs";
@@ -737,7 +739,7 @@ function renderSentryMonitor(run) {
     return `<div class="sentry-channel" aria-label="Sentinelle ${turret.channel}">
       <span class="sentry-letter">${turret.channel}</span>
       <strong class="sentry-number">${turret.ammo}</strong>
-      <span class="sentry-reading"><small>COUPS RESTANTS</small><span class="sentry-signal${firing ? " firing" : ""}">${signal}</span></span>
+      <span class="sentry-reading"><small>COUPS RESTANTS</small><span class="sentry-signal${firing ? " firing" : ""}">${signal}</span>${turret.corrosionTicks?`<small>INTÉGRITÉ ${Math.round(sentryIntegrity(turret)*100)} %</small>`:""}</span>
     </div>`;
   });
   const html = panels.join("") || '<span class="sentry-off">Aucune sentinelle déployée</span>';
@@ -906,6 +908,7 @@ function render(){
     else circle(b.x,b.y,b.kind==="spore"?5:4,b.kind==="kinetic"?"#dfac7e":b.kind==="gland_acid"?"#d9ff5b":b.kind==="spore"?"#a8b77d":"#c9a183","#deed9e");
   }
   for(const e of s.effects){
+    if(drawUtilityEffect(ctx,e,s.tick,reducedOrdnance))continue;
     if(e.kind==="grenade_burst"){drawGrenadeImpact(ctx,e,s.tick,reducedOrdnance);continue;}
     ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.arc(e.x,e.y,e.range,e.angle-e.half,e.angle+e.half);ctx.closePath();ctx.fillStyle=e.kind==="emp"?"#76b9ea55":e.kind==="neutralize"?"#93ddc655":e.kind==="ash_dust"?"#c5a58788":e.kind==="water_sweep"?"#79b9de66":e.kind==="prod"?"#9fd2ff77":"#f0a44a55";ctx.fill();ctx.strokeStyle=e.kind==="emp"?"#a3d9ff":e.kind==="neutralize"?"#a3e0ce":"#ffc77e";ctx.stroke();}
   const cullEnemies=entryParams.get("culling")!=="off";
@@ -951,6 +954,7 @@ function render(){
   if (brood) drawBroodQueen(ctx,s,broodSprites);
   if (station) drawStationPeopleAndProps(ctx,s,stationSprites);
   else drawMarine(ctx,s,marineSprites);
+  drawAcidShield(ctx,s,reducedOrdnance);
   drawHuggerGrab(ctx,s,facehuggerSprites);
   if (s.weaponId==="weapon_f44aa") drawF44Reticle(ctx,f44Contact(s));
   drawFieldFx(ctx,s,p);

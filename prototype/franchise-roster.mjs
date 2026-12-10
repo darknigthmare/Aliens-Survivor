@@ -156,7 +156,7 @@ export function rosterHurtFactor(s, e, source) {
 }
 
 // Un pas de comportement d'archétype. Retourne true si l'ennemi a agi (pas de déplacement standard).
-// ctx : {clearLine, damage, move, spawnNear, kill, effect, shoot, tick}
+// ctx : {clearLine, damage(amount, sourceEnemy), move, spawnNear, kill, effect, shoot, tick}
 export function stepRoster(s, e, d, ctx) {
   const p = s.p, kind = e.archetype, contact = () => d < e.r + p.r + 3 && s.tick >= e.nextHit && ctx.clearLine(e, p);
   const t = TIMINGS[kind];
@@ -167,7 +167,7 @@ export function stepRoster(s, e, d, ctx) {
       ctx.move(e, Math.cos(e.rAngle) * step, Math.sin(e.rAngle) * step);
       if (Math.hypot(e.x - ox, e.y - oy) < step * .3) e.rTicks = 0;
       if (Math.hypot(e.x - p.x, e.y - p.y) < e.r + p.r + 3 && s.tick >= e.nextHit && ctx.clearLine(e, p)) {
-        ctx.damage(Math.max(1, e.damage - p.armor)); e.nextHit = s.tick + 50; e.rTicks = 0;
+        ctx.damage(Math.max(1, e.damage - p.armor),e); e.nextHit = s.tick + 50; e.rTicks = 0;
         if (kind === "charger") ctx.push(e, 26);
       }
       return true;
@@ -200,7 +200,7 @@ export function stepRoster(s, e, d, ctx) {
   }
   if (kind === "exploder") {
     if (d < e.r + p.r + 10 && ctx.clearLine(e, p)) {
-      ctx.damage(Math.max(1, e.damage - p.armor));
+      ctx.damage(Math.max(1, e.damage - p.armor),e);
       ctx.effect(e.x, e.y, 46, "grenade_burst");
       ctx.kill(e);
       return true;
@@ -208,7 +208,7 @@ export function stepRoster(s, e, d, ctx) {
     return false;
   }
   if (kind === "brute") {
-    if (contact()) { ctx.damage(Math.max(1, e.damage - p.armor)); e.nextHit = s.tick + 60; ctx.push(e, 22); return true; }
+    if (contact()) { ctx.damage(Math.max(1, e.damage - p.armor),e); e.nextHit = s.tick + 60; ctx.push(e, 22); return true; }
     return false;
   }
   if (kind === "spawner") {

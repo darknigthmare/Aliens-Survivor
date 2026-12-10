@@ -54,6 +54,7 @@ a{text-underline-offset:3px}
 #sentry-monitor{color:#f2d395;font:11px var(--mono);border-color:#be9d66}
 #nest-readout:not([hidden])~#sentry-monitor{top:calc(max(env(safe-area-inset-top),var(--edge)) + 158px)}
 #sentry-channels,.sentry-channel,.sentry-reading{display:flex;align-items:center;gap:5px}.sentry-reading{flex-direction:column;align-items:start;gap:0}.sentry-reading small{font-size:7px}.sentry-number{font-size:14px}
+#sentry-channels{flex-wrap:wrap}
 .seegson-contract .tracker-scope,.queen-contract #door,.seegson-contract #door{display:none}
 .touch-deck{display:none}
 #field-console,.rank-panel{padding:0;border:1px solid #668174;background:#101b19;color:var(--ink);overflow:auto;max-height:calc(100dvh - 24px);overscroll-behavior:contain}

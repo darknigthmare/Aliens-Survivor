@@ -1,4 +1,5 @@
 import {signalField} from "./field-cues.mjs";
+import {worldContacts} from "./world-contacts.mjs";
 
 export const TRACKER_RANGE=30;
 const scans=new WeakMap();
@@ -29,12 +30,12 @@ export function trackerScan(s) {
 function emitSweep(s,previous) {
   const {x,y,heading}=s.player, cos=Math.cos(heading),sin=Math.sin(heading);
   const pending=[];
-  for (const e of s.enemies) {
+  for (const {enemy:e,key} of worldContacts(s)) {
     if (e.zone!==s.zone || e.hp<=0 || !e.moving) continue;
     const dx=e.x-x,dy=e.y-y,dist=Math.hypot(dx,dy);
     const forward=dx*cos+dy*sin,side=dy*cos-dx*sin;
     if (dist>TRACKER_RANGE || forward<0) continue;
-    pending.push({forward,side,dist});
+    pending.push({key,forward,side,dist});
   }
   pending.sort((a,b)=>a.dist-b.dist);
   return {zone:s.zone,period:periodFor(previous?.contacts[0]?.dist??TRACKER_RANGE),

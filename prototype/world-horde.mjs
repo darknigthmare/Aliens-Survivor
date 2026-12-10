@@ -4,6 +4,7 @@
 // Se termine sans touche de tir : le tir automatique vise le contact visible le plus proche.
 // Unités : mètres et secondes (moteur d'expédition). Classement : mécanique ORIGINALE sur un lieu du film.
 import {hadley} from "./world-hadley.mjs";
+import {worldContacts,damageWorldContact} from "./world-contacts.mjs";
 
 export const HORDE = Object.freeze({
   duration: 900,          // 15:00, puis le dropship attend à la plateforme
@@ -14,9 +15,9 @@ export const HORDE = Object.freeze({
   baseDamage: 12, baseCooldown: .42, baseRange: 15
 });
 const KINDS = Object.freeze({
-  warrior: {hp: 30, speed: 3.3, damage: 5, xp: 3, r: .45},
-  hugger: {hp: 10, speed: 4.1, damage: 2, xp: 2, r: .3},
-  elite: {hp: 320, speed: 2.7, damage: 10, xp: 18, r: .8}
+  warrior: {hp: 30, speed: 3.3, damage: 5, r: .45},
+  hugger: {hp: 10, speed: 4.1, damage: 2, r: .3},
+  elite: {hp: 320, speed: 2.7, damage: 10, r: .8}
 });
 export const HORDE_UPGRADES = Object.freeze({
   damage: {label: "Munitions perforantes", effect: "+25 % dégâts", max: 6},
@@ -130,15 +131,17 @@ export function stepHorde(world, s, dt, {blocked, clearSight}) {
   h.cooldown -= dt;
   if (h.cooldown <= 0 && s.seat < 0) {
     const range = hordeRange(h);
-    const targets = h.enemies.map(e => [e, Math.hypot(e.x - p.x, e.y - p.y)]).filter(([e, d]) => d <= range && clearSight(zone, p, e))
+    const targets = [...worldContacts(s)].filter(({enemy:e})=>e.hp>0&&e.zone===zone.id)
+      .map(contact => [contact, Math.hypot(contact.enemy.x - p.x, contact.enemy.y - p.y)])
+      .filter(([{enemy:e}, d]) => d <= range && clearSight(zone, p, e))
       .sort((a, b) => a[1] - b[1]).slice(0, 1 + h.ranks.multishot);
     if (targets.length) {
       h.cooldown = hordeCooldown(h);
-      s.shotAt = s.time; s.player.heading = Math.atan2(targets[0][0].y - p.y, targets[0][0].x - p.x);
-      for (const [e] of targets) {
-        e.hp -= hordeDamage(h);
+      s.shotAt = s.time; s.player.heading = Math.atan2(targets[0][0].enemy.y - p.y, targets[0][0].enemy.x - p.x);
+      for (const [contact] of targets) {
+        const e=contact.enemy;
+        damageWorldContact(s,contact,hordeDamage(h));
         tracers.push({x1: p.x, y1: p.y, x2: e.x, y2: e.y});
-        if (e.hp <= 0) { h.kills++; s.kills++; h.xp += KINDS[e.kind].xp; }
       }
       h.enemies = h.enemies.filter(e => e.hp > 0);
     }
@@ -154,7 +157,9 @@ export function validHorde(h, worldZones) {
   const num = Number.isFinite, int = Number.isSafeInteger;
   if (!h || typeof h !== "object") return false;
   if (Object.keys(h).sort().join() !== "cooldown,elapsed,enemies,kills,level,levelUps,nextElite,nextId,nextSpawn,offers,ranks,rng,xp") return false;
-  if (![h.elapsed, h.cooldown, h.nextSpawn, h.nextElite].every(num) || h.elapsed < 0 || h.elapsed > 7200) return false;
+  // The expedition remains playable after its 15-minute extraction opens. Its
+  // valid finite clock must remain reloadable beyond the old two-hour ceiling.
+  if (![h.elapsed, h.cooldown, h.nextSpawn, h.nextElite].every(num) || h.elapsed < 0) return false;
   if (![h.level, h.xp, h.kills, h.nextId, h.rng, h.levelUps].every(v => int(v) && v >= 0) || h.level < 1 || h.levelUps !== h.level - 1) return false;
   if (h.xp >= hordeNeeded(h.level) && !h.offers.length) return false;
   if (!h.ranks || Object.keys(h.ranks).sort().join() !== [...UPGRADE_IDS].sort().join()) return false;

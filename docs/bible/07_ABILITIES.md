@@ -1,6 +1,6 @@
 # 07 — Armes, passifs, évolutions et héros (gameplay)
 
-**Version :** v1.31 (extension gameplay ; base v1.21). Il s'agit des **compétences en jeu**, distinctes des skills d'agents IA de `.agents/skills/`.
+**Version :** v1.32 (protocoles et passifs liés ; base v1.21). Il s'agit des **compétences en jeu**, distinctes des skills d'agents IA de `.agents/skills/`.
 Le mot « évolution » désigne un système roguelite créé pour *Aliens: Survivor*, **jamais une arme vue à l'écran**. Les valeurs **[proto]** viennent de `WEAPON_DEFS` dans `prototype/core.mjs` (v1.20) ; elles ne sont pas équilibrées.
 
 ## 1. Règles d'arsenal
@@ -49,6 +49,17 @@ Quand le build ne reçoit plus de rang ni d'évolution utile, le lot v1.31 propo
 
 Les cinq évolutions cibles suivantes passent dans la simulation : M41A en éventail de trois projectiles à une pénétration supplémentaire ; M56 alternant trois contacts visibles avec une seule balle par cadence ; M240 ajoutant trois nappes de feu persistantes ; trois grenades avec trois fragments chacune ; trois fusées en orbite. Ce sont des protocoles **ORI**, sans nouveau modèle d'arme ni PNG. Les caps, durées, états sauvegardés et preuves sont détaillés dans [164](164_V131_GAMEPLAY_COMPLET.md). Cette intégration concerne les contrats de `core.mjs` ; l'expédition à modèle de combat séparé ne reçoit pas automatiquement ces règles.
 
+### Protocoles complémentaires v1.32 — moteur principal testé
+
+- **Tir de couverture** : le pistolet évolué réserve une riposte aux sources de contact dans une file bornée à 16 IDs/600 ticks. Il consomme une balle et sa cadence normales ; parasite agrippé prioritaire, perception/parois/portée et rechargement conservés. Précision ajoute sa pénétration indépendamment de l'évolution.
+- **Réseau de sentinelles** : deux sites réservés ensemble à ±36 px sur la perpendiculaire de visée, une charge si les deux sont valides. Circuits permet jusqu'à trois tourelles au rang 5 ; corrosion cumulée 180 ticks, protection future au rang 3.
+- **Maillage de mines** : pose automatique quand l'arme est prête et le déplacement réel, sans cible ; plafond 12 et espacement 24 px, aucune pose contre un mur ou à l'arrêt.
+- **Tir de barrage** : trois points −56/0/+56 px, impacts après 90/105/120 ticks, réservation atomique sous le cap de six frappes.
+- **Réseau perturbateur** : IEM évolué en chaîne de cinq synthétiques maximum, liens de 160 px avec visibilité, zéro dégât. La version ordinaire garde l'onde ; la version évoluée utilise la chaîne.
+- **Voile anti-corrosion** : après une flaque active réellement purgée, protection de 120 ticks contre flaques/tirs acides ; sans purge, aucune charge ou immunité ; cinétique, spores et débris restent dommageables.
+
+Ces six protocoles ORI réutilisent les équipements et sprites existants. Le [chapitre 165](165_V132_CIBLAGE_PROTOCOLES.md) précise caps, migrations, ciblage, pauses et limites des contrôles. L'expédition garde son système de combat distinct ; le partage de ses contacts ne lui transfère pas ces évolutions.
+
 ### 3.2 Prévu (non implémenté)
 
 | ID | Arme | Patron proposé | Évolution | Priorité |
@@ -76,11 +87,11 @@ Les cinq évolutions cibles suivantes passent dans la simulation : M41A en éven
 | ID | Passif | Effet par rang (cible) | Plafond | État |
 | --- | --- | --- | --- | --- |
 | passive_cadence | Cadence | −6 % d'intervalle de tir | −30 % | **[proto]** |
-| passive_stabilizer | Stabilisateur | −10 % de dispersion, +1 cible verrouillée au rang 3 | −50 % | **[proto]** |
+| passive_stabilizer | Stabilisateur | −10 % de dispersion, +1 contact dans l’alternance M56 au rang 3 | −50 %, deux contacts ordinaires ou quatre évolués au seuil | prototype v1.32 testé |
 | passive_fuel | Réservoir | +12 % durée et portée des flammes | +60 % | **[proto]** |
-| passive_circuits | Circuits | +10 % durée et cadence des déployables | +50 %, +1 tourelle au rang 5 | **[proto]** |
+| passive_circuits | Circuits | Durée × (1 + 0,1 × rang) à la pose, intervalle de tir divisé par le facteur ; protège de la corrosion dès le rang 3 | +50 %, trois emplacements de tourelle au rang 5 | prototype v1.32 testé |
 | passive_magazine | Chargeur tactique | +1 charge tous les 2 rangs | +2 | **[proto]** |
-| passive_precision | Optique de précision | +8 % portée, +1 pénétration au rang 3 | +40 % | **[proto]** |
+| passive_precision | Optique de précision | +8 % portée des armes liées, +1 pénétration compatible au rang 3 | +40 %, une pénétration supplémentaire | prototype v1.32 testé |
 | passive_processor | Analyseur | +8 % portée et durée des capteurs | +40 % | **[proto]** |
 | passive_phosphor | Phosphore | +15 % durée des zones lumineuses | +75 % | **[proto]** |
 | passive_logistics | Logistique | −8 % recharge des soutiens, +5 % caisses communes | −40 % | **[proto]** |
@@ -137,7 +148,7 @@ Les héros dont l'arme est un M56 se choisissent via l'opérateur **[proto]** ; 
 ## 6. Réactions et contraintes
 
 - Le feu inflige des dégâts au sol mais n'immobilise pas tous les Xénomorphes.
-- L'acide corrode une sentinelle sauf avec Circuits ≥ 3 ; il n'abîme jamais un mur indestructible.
+- **[proto v1.32]** L'acide visible corrode une sentinelle après 180 ticks cumulés ; Circuits ≥ 3 bloque l'usure future sans réparation rétroactive. Il n'abîme jamais un mur indestructible.
 - Le détecteur n'inflige pas de dégâts ; ses évolutions amplifient les autres armes.
 - La prise du facehugger est courte, annoncée et interruptible par un tir.
 - Les dégâts aux PNJ affectent l'objectif ; personne ne disparaît hors écran sans raison.
