@@ -9,10 +9,13 @@ import {loadTrackerViewer} from "./radar.mjs";
 import {toggleTracker,trackerScan,trackerReadout,drawTrackerScope} from "./world-tracker.mjs";
 import {fieldBed} from "./field-fx.mjs";
 import {hadley} from "./world-hadley.mjs";
+import {hadleyHorde,chooseHorde,HORDE_UPGRADES,hordeNeeded,HORDE} from "./world-horde.mjs";
 import {otherWorlds} from "./world-sites.mjs";
 import {VEHICLE_TYPES} from "./world-vehicles.mjs";
 import {beginWorld,decodeWorld,encodeWorld,activeVehicle,actor,getZone,interact,boardOrLeave,flight,stepWorld,nearbyAction,vehicleNear,nextGoal,routePortal,objectivePoint,operationsLinked} from "./world-engine.mjs";
 import {loadWorldArt,drawScene,drawChart,mapProjection} from "./world-render.mjs";
+import {loadProfile,saveProfile,recordPlaceDossiers} from "./meta.mjs";
+import {worldDossier,zoneDossier} from "./dossier-sheets.mjs";
 
 prepareOfflineNavigation(()=>{
   const results = {};
@@ -23,7 +26,7 @@ prepareOfflineNavigation(()=>{
   return results;
 });
 prepareFieldAudio();
-const worlds=[hadley,...otherWorlds], $=id=>document.getElementById(id);
+const worlds=[hadley,hadleyHorde,...otherWorlds], $=id=>document.getElementById(id);
 const firstWorld=worlds.find(w=>w.id===new URL(location.href).searchParams.get("monde"))||hadley;
 const screen=$("screen"),ctx=screen.getContext("2d"),keys=new Set(),touches=new Map(),art=loadWorldArt(firstWorld);
 const pauseMenu=$("field-pause");
@@ -109,7 +112,25 @@ function direction(){
   const goal=target();return goal.zone===s.zone?goal:routePortal(world,s.zone,goal.zone);
 }
 const meters=n=>n>=1000?(n/1000).toLocaleString("fr-FR",{maximumFractionDigits:2})+" km":Math.round(n)+" m";
+// v1.24 Expédition de survie : chrono, niveau, XP et cartes de montée de niveau (touches 1, 2, 3).
+let shownOffers="";
+function hordeHud(){
+  const panel=$("horde-offers"),status=$("horde-status");
+  status.hidden=!world.horde;panel.hidden=!world.horde||!s.horde?.offers.length;
+  $("expedition-kind").textContent=world.horde?"Expédition de survie · horde, XP et montée de niveau · tir automatique":"Exploration libre · mode bonus · ni XP ni crédits";
+  if(!world.horde){shownOffers="";return;}
+  const h=s.horde,clock=t=>String(Math.floor(t/60)).padStart(2,"0")+":"+String(Math.floor(t%60)).padStart(2,"0");
+  const text=(h.elapsed>=HORDE.duration?"Dropship en attente · rejoignez la plateforme coloniale":"Horde "+clock(h.elapsed)+" / "+clock(HORDE.duration))+" · Niv. "+h.level+" · XP "+h.xp+"/"+hordeNeeded(h.level)+" · Éliminations "+h.kills+" · Contacts "+h.enemies.length;
+  if(status.textContent!==text)status.textContent=text;
+  const key=h.offers.join();
+  if(key===shownOffers)return;
+  shownOffers=key;panel.replaceChildren();
+  h.offers.forEach((id,i)=>{const u=HORDE_UPGRADES[id],b=document.createElement("button");b.type="button";
+    b.append((i+1)+" · "+u.label);const small=document.createElement("small");small.textContent=u.effect+(id==="heal"?"":" · rang "+(h.ranks[id]+1)+"/"+u.max);b.append(small);
+    b.onclick=()=>{chooseHorde(s,i);hordeHud();persist();};panel.append(b);});
+}
 function hud(){
+  hordeHud();
   const z=getZone(world,s.zone),v=activeVehicle(s),pos=actor(s),goal=target(),via=direction();
   $("sector").textContent=z.name;$("mode").textContent=v?VEHICLE_TYPES[v.kind].label+(v.kind==="dropship"?(v.airborne?" · En vol":" · Au sol"):""):world.id==="renaissance"?"Rain · Récupération":world.survey?"Équipe scientifique · 2093":world.unarmed?(z.airWells?"Technicien · Nage":"Technicien · À pied"):"Marine · À pied";
   $("tracker").hidden=!!world.survey || !!world.unarmed;
@@ -320,6 +341,7 @@ addEventListener("keydown",e=>{
  if(k==="m"){e.preventDefault();openMap();}
  if(k==="e")action("interact");if(k==="v")action("board");if(k==="f")action("fly");
  if(k==="t")action("tracker");
+ if(world.horde && s.horde.offers.length && ["1","2","3"].includes(k)){chooseHorde(s,Number(k)-1);hordeHud();persist();}
 });
 addEventListener("keyup",e=>keys.delete(binding[normalize(e.key)]));
 screen.onpointermove=e=>{if(e.pointerType==="mouse"){const b=screen.getBoundingClientRect();pointer={x:e.clientX-b.left,y:e.clientY-b.top};}};
@@ -357,7 +379,14 @@ function command(){
  return {x,y,turn:x,forward:-y,quiet:world.id==="renaissance" && (all.has("quiet") || fieldPad?.pressed.has("noisemaker") || $("quiet").getAttribute("aria-pressed")==="true"),sprint:all.has("sprint")||fieldPad?.pressed.has("medical")||$("run").getAttribute("aria-pressed")==="true",fire:mouseFire||all.has("fire")||fieldPad?.fire,
    aim:fieldPad?.aim??(pointer&&camera?Math.atan2(pointer.y/camera.scale+camera.y-p.y,pointer.x/camera.scale+camera.x-p.x):undefined)};
 }
+// v1.26 (BL-COH-06c) : Dossiers de lieux (monde et zones parcourues), sans XP ni crédits.
+let placeKey="";
+function recordPlaces(){
+ const key=world.id+"|"+s.zone;if(key===placeKey)return;placeKey=key;
+ try{const {profile}=loadProfile(localStorage);if(recordPlaceDossiers(profile,[worldDossier(world.id),zoneDossier(s.zone)]).length)saveProfile(localStorage,profile);}catch{}
+}
 function frame(now){
+ recordPlaces();
  pollFieldPad();
  const dt=Math.min(.08,(now-(lastTime||now))/1000);lastTime=now;
  const live=!paused&&!document.hidden&&!$("atlas").open&&!$("confirm").open&&s.result==="playing";

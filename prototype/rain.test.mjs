@@ -7,9 +7,9 @@ import {restoreRun,serializeRun} from "./save.mjs";
 import {requisition} from "./requisitions.mjs";
 
 test("Rain conserve le contact visible même si un autre apparaît plus près",()=>{
-  const run=create(120,"weapon_f44aa");
+  const run=create(120,"weapon_f44aa","mission_salvage");
   assert.equal(run.crewId,"rain_carradine");
-  assert.throws(()=>create(120,"weapon_m41a","mission_extract","rain_carradine"),/incompatible/);
+  assert.throws(()=>create(120,"weapon_m41a","mission_salvage","rain_carradine"),/incompatible/);
   run.nextSpawn=99999;
   observeField(run);
   const first=addEnemy(run,"warrior",run.p.x+134,run.p.y);
@@ -39,7 +39,7 @@ test("Rain conserve le contact visible même si un autre apparaît plus près",(
 });
 
 test("l’optique étend la portée réelle et l’évolution accélère le suivi continu",()=>{
-  const run=create(120,"weapon_f44aa");
+  const run=create(120,"weapon_f44aa","mission_salvage");
   run.nextSpawn=999999;
   const e=addEnemy(run,"egg",run.p.x+368,run.p.y);
   step(run);

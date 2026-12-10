@@ -1,0 +1,15 @@
+{
+  "version": "v1.24",
+  "date": "2026-12-05",
+  "source": "prototype/*.mjs (tests Node) + scripts/sim_*.mjs ; décisions du propriétaire du 2026-12-05",
+  "scope": "Registre des contrats et règles ajoutés en v1.24. Statut prototype_tested = tests Node et bots ; aucun playtest humain.",
+  "hudson": {"prototype_status": "prototype_tested", "backupRank": 3, "mark": {"base": 0.5, "perRank": 0.1, "evolved": 0.2}, "canon": "gameplay_adaptation", "measured": "data/survival-heroes.v124.json", "balance_status": "not_measured_with_players"},
+  "rules": {"prototype_status": "prototype_tested", "missions": ["mission_survival", "mission_survival_apc", "mission_extract"], "directives": ["silence", "munitions", "flamme", "escouade", "infestation", "panne"], "maxDirectives": 3, "maxAlert": 5, "dailyMission": "mission_survival", "canon": "original", "balance_status": "not_measured_with_players"},
+  "queenChamber": {"prototype_status": "prototype_tested", "modules": ["galerie_nord", "galerie_est", "fosse_sud", "niche_ouest", "boyau_est"], "columnSites": 6, "canon": "original", "measured": "data/queen-operation.v124.json"},
+  "survivalApc": {"prototype_status": "prototype_tested", "id": "mission_survival_apc", "durationSeconds": 2400, "bossAtSeconds": 2040, "extractAtSeconds": 2100, "creditFactor": 1.2, "supportAtStart": "weapon_apc_support", "canon": "gameplay_adaptation", "measured": "data/survival-apc.v124.json", "balance_status": "not_measured_with_players"},
+  "bettyRoute": {"prototype_status": "prototype_tested", "id": "mission_betty_route", "objectives": ["console", "disjoncteur", "prevol"], "holdSeconds": [180, 240, 240], "enemyCap": 140, "eliteTimes": [300, 600, 840], "canon": "film_setting_original_layout", "horde": "Aliens (1986), f86Type", "measured": "data/betty-route.v124.json", "balance_status": "not_measured_with_players"},
+  "expeditionHorde": {"prototype_status": "prototype_tested", "id": "hadley-horde", "site": "hadley", "durationSeconds": 900, "cap": 110, "eliteEverySeconds": 180, "upgrades": ["damage", "cadence", "range", "multishot", "armor", "regen", "heal"], "canon": "original_mechanic_on_film_location", "measured": "data/expedition-horde.v124.json", "balance_status": "not_measured_with_players"},
+  "campaignMap": ["mission_survival", "mission_survival_apc", "mission_extract", "mission_queen_operation", "mission_betty_route", "mission_seegson_lockdown"],
+  "campaignWorlds": ["hadley-horde"],
+  "notImplemented": ["Cauchemar", "chambre de la Reine dans le scénario court", "calibrage de difficulté de la horde ouverte", "panneau de navigation propre à la horde"]
+}

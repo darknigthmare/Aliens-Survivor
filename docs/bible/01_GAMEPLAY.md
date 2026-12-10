@@ -1,77 +1,129 @@
 # 01 — Boucle de jeu, combat et progression
 
-## Boucle minute par minute
-1. **Déploiement** : choisir personnage, mode, secteur, arme de départ, passif de classe et risque/mutateur.
-2. **Survie 0–3 min** : 1 ou 2 types d'ennemis, contrôle du déplacement, premier orbe XP, choix d'une arme/passif, premiers angles morts du motion tracker.
-3. **Pression 3–10 min** : augmentation graduelle des voies d'arrivée, ennemis aériens/conduits, caisses, portes et générateurs, élites et risques d'acide.
-4. **Crise 10–18 min** : pannes, couloirs infectés, nids, mini-boss, ressources plus rares, décisions de défendre ou traverser.
-5. **Climax 18–25 min** : émergence de garde/nid/reine selon mode, phase de lockdown, appel puis fenêtre d'extraction ; déluge de foule mais encore lisible.
-6. **Débrief** : score, survie, précision indirecte, dégâts, civiles sauvés, matériel, bonus de mission, déverrouillages permanents.
+**Version :** v1.21. Les valeurs marquées **[proto]** sont lues dans `prototype/core.mjs` (v1.20). Les autres sont des **cibles de design** à mesurer en playtest. Aucune n'est un équilibrage validé.
 
-Les durées sont des cibles de design à mesurer en playtest; pas des chronomètres déjà codés.
+## 1. Les trois boucles
 
-## Contrôles et cible
-- Déplacement 8 directions au stick/WASD, direction d'arme automatique au plus proche ennemi éligible avec priorité de danger ; aim assist pour ennemis mobiles ; tir manuel **optionnel** en mode vétéran.
-- Le personnage peut s'arrêter sans être pénalisé : armes automatiques et sentinelles restent autonomes.
-- Interaction contextuelle : ramasser, activer terminal, fermer porte, déclencher extraction, sauver PNJ; bouton secondaire pour capacité de classe à cooldown.
-- Priorité de visée : facehugger au contact > cible projetant acide > ennemi le plus proche > élite prioritaire > objectif de défense.
-- Mode accessibilité : verrouillage de visée et évitement automatique configurable ; jamais de progression pay-to-win.
+| Boucle | Durée | Contenu | Récompense |
+| --- | --- | --- | --- |
+| **Micro** | 1–5 s | Se placer, contourner l'acide, ramasser l'XP, esquiver une télégraphie | Survie, orbes |
+| **Partie** | 30 min | Monter de niveau, assembler un build, ouvrir des caisses, déclencher les évolutions, tenir jusqu'à l'extraction | Score, crédits de réquisition, dossiers |
+| **Méta** | Semaines | Débloquer héros, armes, secteurs, directives ; compléter les Archives | Nouvelles combinaisons, nouveaux défis |
 
-## Combat : identités uniques
-- **Armes à feu** : salves, dispersion, angle, pénétration, cadence, chargeur comme micro-tempo ; réarmement automatique par défaut pour ne pas casser la fluidité. Arme évoluée = nouveau patron de tirs, pas juste +20 %.
-- **Feu** : zone persistante, synergie immobilisation, éclairage temporaire, effet plus faible sur boss protégés.
-- **Acide xénomorphe** : projection et flaques au décès de certains ennemis; corrosion du décor fragile, obstacle temporaire; télégraphie et fenêtre d'esquive. L'acide ne vise pas arbitrairement à travers une paroi.
-- **Mécanique d'angoisse** : signal radar imparfait, audio positionnel, apparition dans conduits. Pas de jumpscare bloquant le contrôle.
-- **Nid** : œufs en zones contrôlées, facehuggers rapides et fragiles, risque d'immobilisation temporaire/contamination traitable; aucune défaite instantanée injuste.
-- **Systèmes environnements** : sas, portes, tourelles en position, ventilation, bassins/produits corrosifs, nappe de vapeur, panne de courant, explosifs contextualisés.
+## 2. Règle « pas de mode sans build »
 
-## Modèle de progression
-- XP obtenue des ennemis et objectifs. Level-up : 3 choix, rafraîchissement limité, pondération par synergie sans garantie de build.
-- Slots initiaux P0 : 6 armes + 6 passifs; 1 compétence de classe active indépendante. Affiner après tests.
-- Armes de niveaux 1 à 8; passifs de 1 à 5; armes évoluées après seuils et événement d'approvisionnement de rareté adéquate.
-- Ressources de run : XP, caisses, soins, munitions tactiques et récupération; méta : dossiers, crédits de réquisition et déverrouillages, sans gacha.
-- Défaite conserve uniquement les déblocages méta prévus; pas d'évolution d'armes permanent qui annule le risque des premières minutes.
+Survie, Opération et Archives contiennent toujours : horde continue, XP au sol, montée de niveau à 3 offres, coffres d'élite, au moins une évolution atteignable. Les objectifs de mission s'ajoutent à cette boucle. Un contenu qui la retire est un Exercice ou un Récit (voir 00_VISION §6).
 
-## Modèles de calcul — première hypothèse (à calibrer)
+## 3. Déroulé d'une partie de Survie (30 min)
 
-- dégâts_effectifs = base × (1 + puissance_bonus) × multiplicateur_cible × multiplicateur_distance × multiplicateur_critique.
-- cadence_effective = cadence_base × (1 + bonus_cadence) bornée par plafond de simulation / FX.
-- délai de contact : une collision a un cooldown par paire attaquant/cible pour empêcher 30 hits en une frame.
-- menace_cible = facteur proximité + risque de prise + dommage cible + objectif; plafond de changement de cible pour éviter le tremblement.
-- directeur de vagues : budget = niveau_base(temps, difficulté) × multiplicateur_joueurs × facteur_zone; consommer par coût d'ennemi et densité maximum. Cap de simulation ajusté selon benchmark et pas comme difficulté cachée.
-- Évolution = arme niveau 8 + passif compatible niveau ≥ 3 ou 5 + coffre élite / réquisition selon recette. Les recettes sont listées dans 07_ABILITIES.md.
-- Les valeurs numériques et plafonds restent **TBD**, non des statistiques validées.
+| Minute | Phase | Menace | Ce que le joueur fait | Événements |
+| --- | --- | --- | --- | --- |
+| 0–2 | **Déploiement** | Drones isolés, œufs rares | Premières montées de niveau rapides (une toutes les 15–20 s) | Le détecteur annonce les premiers contacts |
+| 2–5 | **Contact** | Guerriers en paires, facehuggers | Choisir sa 2e et 3e arme | 1er élite à 3 min → 1re caisse |
+| 5–10 | **Infestation** | Groupes de 10–30, conduits actifs | Construire les synergies | Panne de courant locale, 1re relais à activer |
+| 10–15 | **Verrouillage** | Spitters ou équivalent du chapitre, élites doubles | Premières évolutions | Sas à tenir, caisse de réquisition larguée |
+| 15–20 | **Invasion** | Murs d'ennemis (150–300 actifs) | Build complet, placement | Nid découvert, œufs en grappes |
+| 20–25 | **Siège** | Vagues pic + élites lourds | Maintenir le couloir de fuite | Appel de l'extraction à 25:00 |
+| 25–30 | **Extraction** | Boss du chapitre (Reine en P0) et ruée finale | Atteindre la zone, la tenir 30 s | Départ du dropship ; à 30:00, la colonie bascule en « purge » : apparitions illimitées |
 
-## Ennemi et télégraphie
-| Archétype | Intention | Réponse possible |
+Les cycles montée → pic → accalmie (00_VISION §5) se superposent à ce tableau.
+**[proto]** Le banc d'essai condense ces phases en 5 min : élites à 75/120/165/210/255 s, élite final à 300 s, extraction après sa mort.
+
+## 4. Contrôles
+
+| Action | Clavier | Manette | Tactile | Note |
+| --- | --- | --- | --- | --- |
+| Se déplacer | ZQSD/WASD/flèches | Stick gauche, croix | Stick virtuel | 8 directions normalisées |
+| Tirer | — | — | — | Automatique. Visée manuelle : option Vétéran / accessibilité |
+| Interagir | E | Bas | Bouton | Relais, caisses, extraction, sas |
+| Capacité du héros | Espace | Droite | Bouton | Recharge 20–60 s (cible) |
+| Objet tactique | F | Haut | Bouton | Sentinelle **[proto]** |
+| Mallette de soins | H | RB/R1 | Bouton | **[proto]** v1.20 |
+| Bruiteur | V | LB/L1 | Bouton | **[proto]** v1.19 |
+| Pause / choix | Échap | Start | Bouton | La montée de niveau met la simulation en pause en solo |
+
+Au maximum **quatre touches d'action** au-delà du déplacement. Toute nouvelle touche doit en remplacer une.
+
+## 5. Ciblage automatique
+
+Priorité de visée (de la plus haute à la plus basse) :
+1. Facehugger en préparation ou en saut vers le héros.
+2. Ennemi qui arme une attaque télégraphiée dans un rayon court.
+3. Ennemi le plus proche en ligne de vue.
+4. Élite marqué.
+5. Menace sur un objectif à défendre.
+
+Hystérésis de 250 ms pour éviter le tremblement de cible. Jamais de tir à travers une paroi opaque. Chaque arme peut avoir sa propre règle (le M240 vise la plus forte densité dans son cône ; la grenade vise le groupe).
+
+## 6. Montée de niveau
+
+- **XP** : chaque ennemi lâche un orbe ambré (« échantillon »). Rayon de ramassage **[proto]** 48 px, augmenté par le passif Acquisition.
+- **Seuil** **[proto]** : `needed(niveau) = 8 + 6 × (niveau − 1) + 4 × max(0, niveau − 3)`. Soit 8, 14, 20, 30, 40, 50… Cible de design : niveau 10 vers 5 min, niveau 25 vers 15 min, niveau 40+ à l'extraction. La courbe devra être allongée pour une partie de 30 min (voir 11_SYSTEMES §3).
+- **Offres** : 3 cartes. Au moins une est utilisable. Catégories équilibrées : nouvelle arme, rang d'arme, passif, soin/ravitaillement.
+- **Renouvellement** **[proto]** : 1 par partie. Cible : 1 + bonus méta (max 3). Ajouter **Écarter** (retirer définitivement une carte de la partie) et **Passer** (gagner 10 % d'XP).
+- **Quand tout est au maximum** : soins, crédits de réquisition, ou « +1 % dégâts » plafonné.
+- La carte d'une arme au rang 7 affiche la recette de son évolution **[proto]**.
+
+## 7. Emplacements et rangs
+
+| Élément | Nombre | Rangs | Remarque |
+| --- | --- | --- | --- |
+| Armes | 6 **[proto]** | 1–8 **[proto]** | La première est l'arme du héros |
+| Passifs | 6 **[proto]** | 1–5 **[proto]** | Un passif compte un emplacement dès le rang 1 |
+| Capacité de héros | 1 | Fixe, renforcée par des cartes dédiées | Non implémentée (COH-10) |
+| Objet tactique | 1 | Charges | Sentinelle, mallette, bruiteur **[proto]** |
+
+## 8. Évolutions (« protocoles de terrain »)
+
+Recette générale : **arme au rang 8 + passif lié au rang ≥ 3 + caisse d'élite ouverte**. Si plusieurs armes sont admissibles, le joueur choisit. Une évolution change le **patron de tir**, pas seulement les chiffres, et garde la silhouette de l'arme. La liste complète est dans [07_ABILITIES](07_ABILITIES.md).
+**[proto]** Une évolution par caisse ; l'arme principale est prioritaire.
+
+## 9. Combat
+
+- **Balistique** : rafales, dispersion, pénétration, cadence. Le chargeur et la recharge automatique créent un micro-tempo. **[proto]** recharge automatique sur toutes les armes.
+- **Feu** : zone persistante, bonne contre les groupes en couloir, moins efficace contre les élites, éclaire temporairement.
+- **Explosif** : zone instantanée, recul, détruit les œufs.
+- **Électrique / IEM** : n'affecte que les synthétiques et les machines par défaut.
+- **Acide xénomorphe** : chaque Xénomorphe tué au contact laisse une flaque **[proto]** de 2 s environ. Elle blesse le héros (−3 PV toutes les 20 ticks, réduit par le passif Filtre). Elle n'abîme jamais un mur indestructible.
+- **Contact** : cooldown par paire attaquant/cible ; invulnérabilité de 0,55 s après un coup (cible).
+
+## 10. Ennemis : rôles dans la horde
+
+| Rôle | Exemple P0 | Fonction | Contre |
+| --- | --- | --- | --- |
+| Masse | Drone, Guerrier | Remplir l'écran, pousser vers les bords | Zone, cadence |
+| Rapide | Facehugger, Runner (P2) | Punir l'immobilité | Ciblage prioritaire, feu |
+| Contrôle de zone | Œuf, flaque d'acide, Spitter (EXT) | Fermer des couloirs | Explosif, déplacement |
+| Embuscade | Sortie de conduit | Casser la lecture des bords | Détecteur, sentinelle |
+| Élite | Guerrier blindé, Praetorian (EXT) | Porter une caisse | Précision, évolutions |
+| Boss | Reine | Clore le chapitre | Mouvement, build complet |
+
+Chaque ennemi a une **seule** télégraphie lisible sans son. Fiches détaillées : [09_ENEMIES_BOSSES](09_ENEMIES_BOSSES.md).
+
+## 11. Systèmes propres à l'univers Alien
+
+| Système | Règle | État |
 | --- | --- | --- |
-| Drone rampant | déborde latéralement | arc de tir, contrôle de foule |
-| Warrior | avance et protège les autres | perforant, piège, recul |
-| Facehugger | surgit de nid et saute | fusil rapproché, feu, dash de classe |
-| Praetorian (étendu) | brise la ligne de front | focus de DPS, contournement |
-| Spitter (étendu) | contrôle de zone | tir longue portée, esquive flaques |
-| Synthetique hostile (chapitre dédié) | projectiles, protection | couverture, EMP uniquement si justifié |
-| Reine | phases longues, contrôle des lanes | déplacement, objectifs, esquive, kit spécialisé |
+| Détecteur de mouvements | Affiche les contacts dans un demi-disque de 30 m (expédition) ou 500 px (survie). Les contacts hors écran sont annoncés 1–3 s avant leur arrivée. | **[proto]** |
+| Conduits | Points d'apparition signalés par un cercle ambre et un son avant la sortie. | **[proto]** |
+| Œufs et facehuggers | L'œuf s'ouvre à proximité ; un seul facehugger à la fois prépare un bond. Prise = dégâts + immobilisation courte, jamais mort instantanée. | **[proto]** |
+| Acide | Anti-stationnement, voir §9. | **[proto]** |
+| Pénombre | Les zones sans courant réduisent la portée de détection et de ciblage de 30 %. Fusées et projecteurs la rétablissent. | Cible |
+| Sas | Fermer un sas coupe une voie d'arrivée pendant un temps limité ; les Guerriers finissent par le forcer. | **[proto]** partiel |
+| Niveau d'alerte | Monte avec les objectifs bruyants (caisses, relais). Plus d'apparitions, plus d'XP. | **[proto]** alarme de 10 s |
 
-*Praetorian, Spitter et certains rôles relèvent de sources hors film Aliens ; vérifier exact titre et apparence avant admission au canon de base.*
+## 12. Difficulté
 
-## Boss : Reine — rencontre type
-- **Phase 1 — Gardienne du nid** : attaques de mêlée, œufs et drones; le joueur retire 2–3 points de contrôle.
-- **Phase 2 — Rupture** : Reine mobile, ruées télégraphiées, destruction de passages de fuite ; pas de déplacement instantané hors champ.
-- **Phase 3 — Fuite incendie** : objectifs de sas et poursuite; les attaques de zone ont un signal audio/visuel distinct.
-- **Phase 4 — Extraction** : sortie explicite, fenêtre limitée, boss peut être esquivé ou vaincu selon le mode.
-- **Fidélité** : l'animation de la Reine ne doit pas la réduire à un gros drone; crête, bras, membres et démarche nécessitent feuilles de références distinctes.
+Quatre niveaux : **Recrue / Colonial Marine / Vétéran / Cauchemar**. On règle d'abord la densité, la composition, la fréquence des élites et la pression sur les objectifs, jamais seulement les PV. Anti-blocage : sortie toujours accessible, aucune arme obligatoire, aucune partie mathématiquement impossible.
 
-## Économie de difficulté
-- 4 modes : Recrue / Colonial Marine / Vétéran / Cauchemar.
-- Ajuster prioritairement densité, composition, pression sur objectifs et fréquence des élites, pas seulement × PV ennemis.
-- Anti-softlock : sortie accessible, collisions non bloquantes, objectifs réalisables sans build obligatoire; la difficulté ne doit pas rendre une partie mathématiquement impossible.
-- Co-op futur : cap densité, XP partagée paramétrable, soin et score d'équipe, lisibilité joueurs, validation d'équité distincte.
+## 13. HUD
 
-## HUD et contrôles d'état
-- HP/armure/stress, armes avec niveaux et recharges, capacité active, radar minimal, XP et timer, objectif/extraction et alertes d'acide.
-- État critique différencié en animation et son; ne jamais masquer une cible derrière une interface trop opaque.
-- Sauvegarde d'un run via seed + RNG state + niveaux + HP + zones + ennemis pertinents + objectifs ; reprise testée ou feature retirée du P0.
+PV et armure, barre d'XP et niveau, chronomètre, 6 icônes d'armes + 6 de passifs avec rangs, capacité et objet tactique avec recharge, détecteur (coin ou boîtier plein écran), objectif courant, alertes d'acide et de conduit. Rien d'opaque au centre de l'écran.
 
-## Definition of Done gameplay
-Une fonctionnalité n'est *intégrée* que si spécifiée, codée, chargée dans une mission, contrôlable, testée, documentée, performantielle et associée à une capture/vidéo de test et à une régression. Une ligne de bible, sprite généré ou prototype isolé = **non intégré**.
+## 14. Sauvegarde
+
+Seed + états des générateurs aléatoires + tick + inventaire + PV + objectifs + sas + ennemis + phase du boss. **[proto]** versionnée et migrée à chaque contrat.
+
+## 15. Définition de « intégré »
+
+Une fonctionnalité n'est *intégrée* que si elle est spécifiée, codée, chargée dans une partie, contrôlable, testée, documentée, mesurée en performance et accompagnée d'une capture et d'un test de non-régression. Une ligne de bible, un sprite généré ou un prototype isolé ne suffisent pas.

@@ -1,0 +1,460 @@
+{
+  "version": "v1.25",
+  "notes": "Franchise complète : xénos, pathogène, synthétiques et humains manquants en ennemis ; classes USCM et synthétiques jouables ; armes manquantes des films et jeux licenciés ; une Survie par film. Statuts = tests Node du prototype uniquement. Rendu Canvas procédural marqué prototype, aucun asset produit, aucun équilibrage mesuré avec des joueurs.",
+  "decision": "Propriétaire, 5 décembre 2026 : films + jeux licenciés (sans AvP) ; synthétiques hostiles en ennemis, Bishop/Call/Walter jouables et en copies reprogrammées (ORI) ; classes USCM jouables et escouades humaines ennemies ; Archives mixtes + une Survie par film ; Canvas procédural.",
+  "heroAbilities": [
+    {
+      "crewId": "sergeant_apone",
+      "name": "Sgt. Al Apone",
+      "classId": "sergent",
+      "source": "F86",
+      "canon": "film_character_gameplay_adaptation",
+      "passive": "Meneur : +5 % de dégâts par arme équipée.",
+      "activeId": "formation",
+      "cooldownSeconds": 60,
+      "durationSeconds": 10,
+      "prototype_status": "prototype_tested"
+    },
+    {
+      "crewId": "robert_frost",
+      "name": "Pvt. Ricco Frost",
+      "classId": "demolition",
+      "source": "F86",
+      "canon": "film_character_gameplay_adaptation",
+      "passive": "Artificier : rayon des explosions +20 %.",
+      "activeId": "charges",
+      "cooldownSeconds": 45,
+      "durationSeconds": 0,
+      "prototype_status": "prototype_tested"
+    },
+    {
+      "crewId": "cpl_dietrich",
+      "name": "Cpl. Dietrich",
+      "classId": "medic",
+      "source": "F86",
+      "canon": "film_character_gameplay_adaptation",
+      "passive": "Infirmière de combat : régénère 1 PV toutes les 3 s.",
+      "activeId": "medkit",
+      "cooldownSeconds": 50,
+      "durationSeconds": 0,
+      "prototype_status": "prototype_tested"
+    },
+    {
+      "crewId": "lieutenant_gorman",
+      "name": "Lt. Gorman",
+      "classId": "officier",
+      "source": "F86",
+      "canon": "film_character_gameplay_adaptation",
+      "passive": "Briefing tactique : +10 % d'XP.",
+      "activeId": "command",
+      "cooldownSeconds": 50,
+      "durationSeconds": 8,
+      "prototype_status": "prototype_tested"
+    },
+    {
+      "crewId": "cpl_ferro",
+      "name": "Cpl. Ferro",
+      "classId": "pilote",
+      "source": "F86",
+      "canon": "film_character_gameplay_adaptation",
+      "passive": "Pilote : vitesse de déplacement +8 %.",
+      "activeId": "strafing_run",
+      "cooldownSeconds": 55,
+      "durationSeconds": 0,
+      "prototype_status": "prototype_tested"
+    },
+    {
+      "crewId": "bishop",
+      "name": "Bishop",
+      "classId": "synthetique",
+      "source": "F86",
+      "canon": "film_character_gameplay_adaptation",
+      "passive": "Synthétique : insensible à l'acide au sol. Part avec un M41A de secours.",
+      "activeId": "diagnostic",
+      "cooldownSeconds": 45,
+      "durationSeconds": 6,
+      "prototype_status": "prototype_tested"
+    },
+    {
+      "crewId": "annalee_call",
+      "name": "Annalee Call",
+      "classId": "synthetique",
+      "source": "F97",
+      "canon": "film_character_gameplay_adaptation",
+      "passive": "Auton : les armes de soutien tirent 10 % plus vite.",
+      "activeId": "override",
+      "cooldownSeconds": 50,
+      "durationSeconds": 6,
+      "prototype_status": "prototype_tested"
+    },
+    {
+      "crewId": "walter",
+      "name": "Walter",
+      "classId": "synthetique",
+      "source": "C17",
+      "canon": "film_character_gameplay_adaptation",
+      "passive": "Synthétique : −15 % de dégâts reçus.",
+      "activeId": "guardian",
+      "cooldownSeconds": 50,
+      "durationSeconds": 6,
+      "prototype_status": "prototype_tested"
+    },
+    {
+      "crewId": "class_scout",
+      "name": "Éclaireur",
+      "classId": "eclaireur",
+      "source": "ORI",
+      "canon": "original",
+      "passive": "Optique : portée des armes +20 %.",
+      "activeId": "precision",
+      "cooldownSeconds": 40,
+      "durationSeconds": 6,
+      "prototype_status": "prototype_tested"
+    },
+    {
+      "crewId": "class_tech",
+      "name": "Technicien",
+      "classId": "technicien",
+      "source": "ORI",
+      "canon": "original",
+      "passive": "Maintenance : rechargement 20 % plus rapide.",
+      "activeId": "rapid_deploy",
+      "cooldownSeconds": 45,
+      "durationSeconds": 0,
+      "prototype_status": "prototype_tested"
+    }
+  ],
+  "uscmClasses": {
+    "fusilier": {
+      "label": "Fusilier",
+      "source": "F86",
+      "heroes": [
+        "marine",
+        "dwayne_hicks"
+      ]
+    },
+    "smartgunner": {
+      "label": "Smartgunner",
+      "source": "F86",
+      "heroes": [
+        "jenette_vasquez",
+        "mark_drake"
+      ]
+    },
+    "comtech": {
+      "label": "Technicien de communication",
+      "source": "F86",
+      "heroes": [
+        "william_hudson"
+      ]
+    },
+    "sergent": {
+      "label": "Sergent",
+      "source": "F86",
+      "heroes": [
+        "sergeant_apone"
+      ]
+    },
+    "demolition": {
+      "label": "Démolition",
+      "source": "F86",
+      "heroes": [
+        "robert_frost"
+      ]
+    },
+    "medic": {
+      "label": "Infirmier de combat",
+      "source": "F86",
+      "heroes": [
+        "cpl_dietrich"
+      ]
+    },
+    "officier": {
+      "label": "Officier",
+      "source": "F86",
+      "heroes": [
+        "lieutenant_gorman"
+      ]
+    },
+    "pilote": {
+      "label": "Pilote de dropship",
+      "source": "F86",
+      "heroes": [
+        "cpl_ferro"
+      ]
+    },
+    "synthetique": {
+      "label": "Synthétique",
+      "source": "F86",
+      "heroes": [
+        "bishop",
+        "annalee_call",
+        "walter"
+      ]
+    },
+    "eclaireur": {
+      "label": "Éclaireur",
+      "source": "ORI",
+      "heroes": [
+        "class_scout"
+      ]
+    },
+    "technicien": {
+      "label": "Technicien",
+      "source": "ORI",
+      "heroes": [
+        "class_tech"
+      ]
+    }
+  },
+  "roster": {
+    "count": 36,
+    "ids": [
+      "fr_big_chap",
+      "fr_runner",
+      "fr_resurrection_warrior",
+      "fr_newborn",
+      "fr_hammerpede",
+      "fr_infected_fifield",
+      "fr_deacon",
+      "fr_trilobite",
+      "fr_neomorph",
+      "fr_bloodburster",
+      "fr_spore_pod",
+      "fr_protomorph",
+      "fr_romulus_warrior",
+      "fr_offspring",
+      "fr_praetorian",
+      "fr_crusher",
+      "fr_boiler",
+      "fr_lurker",
+      "fr_raven",
+      "fr_prowler",
+      "fr_burster",
+      "fr_fte_runner",
+      "fr_isolation_drone",
+      "fr_ash",
+      "fr_david",
+      "fr_rook",
+      "fr_andy_reprogrammed",
+      "fr_wy_combat_synth",
+      "fr_bishop_copy",
+      "fr_call_copy",
+      "fr_walter_copy",
+      "fr_wy_commando",
+      "fr_wy_pmc",
+      "fr_upp_soldier",
+      "fr_seegson_marshal",
+      "fr_sevastopol_survivor"
+    ],
+    "byCanon": {
+      "canon_film": 19,
+      "licensed_game": 12,
+      "ori": 4,
+      "extended": 1
+    },
+    "byFamily": {
+      "xeno": 16,
+      "pathogen": 7,
+      "synthetic": 8,
+      "human": 5
+    },
+    "archiveRoster": [
+      "fr_big_chap",
+      "fr_runner",
+      "fr_resurrection_warrior",
+      "fr_hammerpede",
+      "fr_infected_fifield",
+      "fr_deacon",
+      "fr_neomorph",
+      "fr_bloodburster",
+      "fr_spore_pod",
+      "fr_protomorph",
+      "fr_romulus_warrior",
+      "fr_praetorian",
+      "fr_crusher",
+      "fr_boiler",
+      "fr_lurker",
+      "fr_prowler",
+      "fr_burster",
+      "fr_fte_runner",
+      "fr_isolation_drone",
+      "fr_ash",
+      "fr_david",
+      "fr_rook",
+      "fr_andy_reprogrammed",
+      "fr_wy_combat_synth",
+      "fr_bishop_copy",
+      "fr_call_copy",
+      "fr_walter_copy",
+      "fr_wy_commando",
+      "fr_wy_pmc",
+      "fr_upp_soldier",
+      "fr_seegson_marshal",
+      "fr_sevastopol_survivor"
+    ],
+    "prototype_status": "prototype_tested",
+    "visual": "procedural_canvas_prototype",
+    "productionReady": false
+  },
+  "weapons": {
+    "count": 16,
+    "ids": [
+      "weapon_ithaca37",
+      "weapon_u1_launcher",
+      "weapon_m42a",
+      "weapon_m83_sadar",
+      "weapon_m41ae2",
+      "weapon_nostromo_incinerator",
+      "weapon_cattle_prod",
+      "weapon_fiorina_lead",
+      "weapon_johner_gun",
+      "weapon_auriga_pistol",
+      "weapon_prometheus_flamethrower",
+      "weapon_covenant_rifle",
+      "weapon_seegson_revolver",
+      "weapon_bolt_gun",
+      "weapon_molotov",
+      "weapon_pipe_bomb"
+    ],
+    "prototype_status": "prototype_tested",
+    "productionReady": false
+  },
+  "filmSurvivals": {
+    "mission_survival_f79": {
+      "film": "F79",
+      "label": "Survie : Nostromo (Alien, 1979)",
+      "boss": "Big Chap",
+      "horde": [
+        "fr_big_chap",
+        "egg",
+        "hugger",
+        "fr_ash"
+      ]
+    },
+    "mission_survival_f92": {
+      "film": "F92",
+      "label": "Survie : Fiorina 161 (Alien 3, 1992)",
+      "boss": "Dragon",
+      "horde": [
+        "fr_runner",
+        "hugger",
+        "fr_wy_commando"
+      ]
+    },
+    "mission_survival_f97": {
+      "film": "F97",
+      "label": "Survie : Auriga (Alien Resurrection, 1997)",
+      "boss": "Newborn",
+      "horde": [
+        "fr_resurrection_warrior",
+        "egg",
+        "hugger"
+      ]
+    },
+    "mission_survival_p12": {
+      "film": "P12",
+      "label": "Survie : LV-223 (Prometheus, 2012)",
+      "boss": "Trilobite",
+      "horde": [
+        "fr_deacon",
+        "fr_hammerpede",
+        "fr_infected_fifield"
+      ]
+    },
+    "mission_survival_c17": {
+      "film": "C17",
+      "label": "Survie : Origae-6 (Alien: Covenant, 2017)",
+      "boss": "Protomorphe alpha",
+      "horde": [
+        "fr_neomorph",
+        "fr_bloodburster",
+        "fr_spore_pod",
+        "fr_protomorph",
+        "egg",
+        "hugger",
+        "fr_david"
+      ]
+    },
+    "mission_survival_f24": {
+      "film": "F24",
+      "label": "Survie : Renaissance (Alien: Romulus, 2024)",
+      "boss": "Offspring",
+      "horde": [
+        "fr_romulus_warrior",
+        "hugger",
+        "egg",
+        "fr_andy_reprogrammed",
+        "fr_rook"
+      ]
+    }
+  },
+  "continuity": {
+    "f86Sphere": [
+      "F86",
+      "EXT",
+      "G13",
+      "G21",
+      "ORI"
+    ],
+    "filmSurvival": "film du contrat + ORI",
+    "archives": "toutes sources"
+  },
+  "balance_status": "not_measured_with_players",
+  "measurements": {
+    "file": "data/film-survivals.v125.json",
+    "seedsPerFilm": 2,
+    "passed": true,
+    "films": {
+      "mission_survival_f79": {
+        "passed": true,
+        "finalLevel": [
+          48,
+          50
+        ],
+        "bossSkin": "fr_big_chap"
+      },
+      "mission_survival_f92": {
+        "passed": true,
+        "finalLevel": [
+          44,
+          47
+        ],
+        "bossSkin": "fr_runner"
+      },
+      "mission_survival_f97": {
+        "passed": true,
+        "finalLevel": [
+          42,
+          45
+        ],
+        "bossSkin": "fr_newborn"
+      },
+      "mission_survival_p12": {
+        "passed": true,
+        "finalLevel": [
+          46,
+          48
+        ],
+        "bossSkin": "fr_trilobite"
+      },
+      "mission_survival_c17": {
+        "passed": true,
+        "finalLevel": [
+          46,
+          48
+        ],
+        "bossSkin": "fr_protomorph"
+      },
+      "mission_survival_f24": {
+        "passed": true,
+        "finalLevel": [
+          38,
+          43
+        ],
+        "bossSkin": "fr_offspring"
+      }
+    },
+    "limits": "Prouve la tenue structurelle (25:00 sans blocage, horde du seul film, boss du film à 24:00) ; ne mesure ni difficulté, ni plaisir, ni lisibilité, ni fidélité visuelle."
+  }
+}

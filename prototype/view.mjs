@@ -2,13 +2,17 @@ import {drawShoulderLamp} from "./deck-light.mjs";
 import {bindFullscreen} from "./display-mode.mjs";
 import {loadOutpostStructure,drawServiceStructures,drawOutpostElite} from "./outpost-structure.mjs";
 import {drawKestrel} from "./kestrel-art.mjs";
+import {drawFranchiseEnemy,drawFranchiseElite} from "./franchise-art.mjs";
 import {drawRequisitionButton} from "./requisitions.mjs";
+import {loadProfile,saveProfile,runMeta,settleRun,crewLocked,weaponLocked,META_MISSIONS} from "./meta.mjs";
+import {renderMetaPanel} from "./meta-panel.mjs";
+import {rulesAllowKit,dailySeed,RULE_MISSIONS,has as hasDirective} from "./rules.mjs";
 import {loadStationSprites,drawStationTile,drawStationSite,drawStationPeopleAndProps,drawStationGuide} from "./seegson-art.mjs";
 import {f44Contact} from "./core.mjs";
 import {drawF44Reticle} from "./rain.mjs";
 import {fillCrewSelect, COLONIAL_CREW} from "./smartgun-crew.mjs";
 import {BATON,SEEGSON_MISSION,SEEGSON_UPGRADES,batonDelay,stationGoal,stationInstruction} from "./seegson-contract.mjs";
-import {QUEEN_MISSION,NEST,queenInstruction,queenObjective} from "./queen-site.mjs";
+import {QUEEN_MISSION,isQueenSite,NEST,queenInstruction,queenObjective} from "./queen-site.mjs";
 import {loadBroodSprites,drawBroodTile,drawBroodSite,drawBroodQueen,drawBroodEgg,drawBroodGuide} from "./queen-art.mjs";
 import {loadOrdnance,drawFlare,drawThrownGrenade,drawGrenadeImpact} from "./ordnance-art.mjs";
 import {drawFieldCase,loadFieldCaseArt,fieldCaseCapacity,withinCaseReach} from "./field-case.mjs";
@@ -16,9 +20,16 @@ import {drawNoisemaker} from "./noisemaker.mjs";
 import {prepareFieldAudio,refreshFieldSettings} from "./field-audio.mjs";
 import {prepareOfflineNavigation} from "./offline-navigation.mjs";
 import {drawFieldFx,fieldBed} from "./field-fx.mjs";
-import {TICK,TILE,COLS,ROWS,ROOMS,DURATION,create,step,choose,refreshRequisitions,refreshedOffers,WEAPON_DEFS,weaponDefinition,needed,passiveSlots,PASSIVE_IDS,PASSIVE_LABELS,passiveRank,DOOR_DEFS,MISSION_DEFS,clearLine,cacheCount,canExtract,isEnemyConcealed} from "./core.mjs";
+import {TICK,TILE,COLS,ROWS,ROOMS,DURATION,create,step,choose,refreshRequisitions,refreshedOffers,refreshesLeft,canBanish,banishOffer,canSkip,skipLevel,banishable,SKIP_XP_RATIO,WEAPON_DEFS,weaponDefinition,needed,xpNeeded,passiveSlots,PASSIVE_IDS,PASSIVE_LABELS,passiveRank,DOOR_DEFS,MISSION_DEFS,clearLine,cacheCount,canExtract,isEnemyConcealed} from "./core.mjs";
 import {SAVE_KEY,serializeRun,restoreRun,savedContractState} from "./save.mjs";
 import {sampleGamepad} from "./gamepad.mjs";
+import {HERO_DEFS,heroCooldownLeft,heroActive} from "./heroes.mjs";
+import {SURVIVAL,SURVIVAL_MISSION,SURVIVAL_APC_MISSION,isSurvival,survivalTimeline,RUN_MISSIONS,weaponAllowedIn,crewAllowedIn,starterWeapon,singleContinuity,isFilmSurvival,AMBUSH,breathPhase} from "./survival.mjs";
+import {SECTOR_MODULES} from "./survival-sector.mjs";
+import {planOfSector} from "./film-sectors.mjs";
+import {filmSectorDef,drawFilmTile,drawFilmSector} from "./film-sector-art.mjs";
+import {CHAMBER_MODULES} from "./queen-chamber.mjs";
+import {BETTY_MISSION,BETTY,bettyObjective,bettyInstruction,bettyReady} from "./betty.mjs";
 import {drawEgg, loadEggSprites, drawFacehugger, loadFacehuggerSprites} from "./ovomorph.mjs";
 import { drawRadar, loadTrackerViewer } from "./radar.mjs";
 import { drawSentry, loadSentrySprites } from "./sentry.mjs";
@@ -41,6 +52,45 @@ prepareFieldAudio();
 initM577Viewer();
 const refreshButton=document.getElementById("refresh-offers");
 refreshButton.onclick=()=>refreshRequisitions(s);
+// v1.23 (BL-COH-25): « Passer » gives 10 % of the level as samples; « Écarter » removes a card for the run.
+const skipButton=document.getElementById("skip-level"),banishButton=document.getElementById("banish-mode");
+let banishMode=false;
+function skipOffer(){banishMode=false;skipLevel(s);}
+function toggleBanish(){banishMode=!banishMode && !!s.levelTools?.banish && s.offers.some(id=>canBanish(s,id));previous="";}
+function pickOffer(id){
+  if (id===undefined) return;
+  if (banishMode) {if (banishOffer(s,id)) banishMode=false;previous="";return;}
+  choose(s,id);
+}
+skipButton.onclick=skipOffer;
+banishButton.onclick=toggleBanish;
+// v1.23 (BL-COH-07): local profile, permanent requisitions, unlocks. Never sent anywhere.
+let storage=null;try{storage=localStorage;}catch{/* private mode: profile stays in memory */}
+const loadedProfile=loadProfile(storage);
+let profile=loadedProfile.profile,settledRun=null;
+const runReport=document.getElementById("run-report");
+const metaBody=document.getElementById("meta-body");
+function persistProfile(){saveProfile(storage,profile);renderMetaPanel(metaBody,profile,persistProfile,{onDaily:startDaily});syncLoadout();}
+// v1.24: the profile's chosen directives and alert apply to Survie and Extraction; a tracker kit drops « Silence radio ».
+function runRules(missionId,weaponId,crewId){
+  if (!RULE_MISSIONS.has(missionId)) return {directives:[],alert:0,daily:""};
+  const rules={directives:[...profile.choices.directives],alert:profile.choices.alert,daily:""};
+  if (!rulesAllowKit(rules,weaponId,crewId)) rules.directives=rules.directives.filter(id=>id!=="silence");
+  return rules;
+}
+function startDaily(date){
+  s=create(dailySeed(date),"weapon_m41a","mission_survival","marine",{rules:{directives:[],alert:0,daily:date}});
+  showRunLoadout();keys.clear();previous="";acc=0;banishMode=false;
+  runReport.textContent="Défi quotidien du "+date+" : seed partagée, sans réquisition.";
+}
+function settle(){
+  settledRun=s;
+  const result=settleRun(profile,s);
+  if (!result) return;
+  persistProfile();
+  const unlocked=result.unlocked.length?" Débloqué : "+result.unlocked.map(id=>id.split(":")[1]).join(", ")+".":"";
+  runReport.textContent="Fin de partie · score "+result.score.toLocaleString("fr-FR")+" · +"+result.credits+" crédits de réquisition."+unlocked;
+}
 const rankPanel=document.querySelector(".rank-panel");
 const rankTitle=document.getElementById("rank-title");
 const medicalButton=document.getElementById("medical");
@@ -69,7 +119,12 @@ const canvas=document.querySelector("#game"),ctx=canvas.getContext("2d"),hud=doc
 const entryParams=new URLSearchParams(location.search);
 const requestedContract=entryParams.get("contrat");
 let broodSprites, stationSprites;
-let s=Object.hasOwn(MISSION_DEFS,requestedContract) ? create(12345,"weapon_m41a",requestedContract) : create(),keys=new Set(),last=performance.now(),acc=0,previous="",reload=false,interact=false,deploy=false,door=false,noisemaker=false,medical=false;
+let s=Object.hasOwn(MISSION_DEFS,requestedContract) ? create(12345,MISSION_DEFS[requestedContract].starter??starterWeapon(requestedContract),requestedContract,undefined,{meta:runMeta(profile,requestedContract),rules:runRules(requestedContract,MISSION_DEFS[requestedContract].starter??starterWeapon(requestedContract),"marine")}) : create(12345,"weapon_m41a","mission_extract",undefined,{meta:runMeta(profile,"mission_extract"),rules:runRules("mission_extract","weapon_m41a","marine")}),keys=new Set(),last=performance.now(),acc=0,previous="",reload=false,interact=false,deploy=false,door=false,noisemaker=false,medical=false,ability=false;
+// ?densite=N : banc d’essai de rendu (BL-COH-22). N Guerriers immortels autour du Marine ; les
+// temps d’image sont exposés dans window.densityBench. Aucun effet sur une partie normale.
+const densityCount=Number(entryParams.get("densite"));
+const densityBench=Number.isInteger(densityCount)&&densityCount>0&&densityCount<=3000 ? {count:densityCount,frames:[]} : null;
+if (densityBench) { const {benchRun}=await import("./density-bench.mjs"); s=benchRun(densityCount,{franchise:entryParams.get("franchise")==="1"}); densityBench.count=s.enemies.length; window.densityBench=densityBench; }
 if (Object.hasOwn(MISSION_DEFS,requestedContract) && entryParams.get("reprendre")==="1") {
   try {
     const saved=restoreRun(localStorage.getItem(SAVE_KEY));
@@ -274,7 +329,9 @@ addEventListener("keydown",e=>{
   }
   if(s.state==="upgrade") {
   if (k==="r") {e.preventDefault();if (!e.repeat) refreshRequisitions(s);return;}
-  if (/^[1-3]$/.test(k) && !e.repeat) { e.preventDefault(); choose(s,s.offers[Number(k)-1]); return; }
+  if (k==="x") {e.preventDefault();if (!e.repeat) skipOffer();return;}
+  if (k==="b") {e.preventDefault();if (!e.repeat) toggleBanish();return;}
+  if (/^[1-3]$/.test(k) && !e.repeat) { e.preventDefault(); pickOffer(s.offers[Number(k)-1]); return; }
   const direction={arrowleft:-1,arrowup:-1,arrowright:1,arrowdown:1}[k];
   if (direction && choices.children.length) {
     const buttons=[...choices.children],current=buttons.indexOf(document.activeElement);
@@ -283,9 +340,11 @@ addEventListener("keydown",e=>{
 }
 if(s.state!=="run" || s.paused) return;
 if(keymap[k]){keys.add(keymap[k]);e.preventDefault();}
+if(k===" "&&!e.target.closest?.("button, select, input"))e.preventDefault();
 if(!e.repeat){
   if(k==="r")reload=true;if(k==="e")interact=true;if(k==="f")deploy=true;
   if(k==="g")door=true;if(k==="v")noisemaker=true;if(k==="h")medical=true;
+  if(k===" ")ability=true;
   if(k==="p" || k==="escape"){e.preventDefault();toggle();}
 }
 });
@@ -296,7 +355,7 @@ const padStatus = document.querySelector("#pad-status");
 
 function releaseInputs() {
   keys.clear();
-  reload = interact = deploy = door = noisemaker = medical = false;
+  reload = interact = deploy = door = noisemaker = medical = ability = false;
   acc = 0;
 }
 function suspend() {
@@ -318,8 +377,36 @@ document.querySelector("#door").onclick=()=>door=true;
 const saveStatus=document.querySelector("#save-status");
 const missionSelect = document.querySelector("#mission"), loadoutSelect = document.querySelector("#loadout");
 const crewSelect = document.querySelector("#crew");
+// Run missions need a lethal start: the tracker goes to Hudson (backup M41A),
+// and Archives alone may field the F44AA (bible 06 §continuités, décision du 5 décembre 2026).
+function lethalStartOnly(missionId) { return RUN_MISSIONS.has(missionId) && !isSurvival(missionId); }
+function filterLoadouts() {
+  const mission = missionSelect.value;
+  for (const option of loadoutSelect.options) {
+    const def = WEAPON_DEFS[option.value];
+    const silent = def?.damage === 0 && option.value !== "weapon_motion_tracker" && lethalStartOnly(mission);
+    option.hidden = option.disabled = !weaponAllowedIn(mission, option.value) || Boolean(silent);
+    // v1.23: Survie respects profile unlocks (bible 22 §4). The option stays visible with its condition.
+    const locked = !option.hidden && weaponLocked(profile, mission, option.value);
+    if (locked) option.disabled = true;
+    option.textContent = option.dataset.label ??= option.textContent;
+    if (locked) option.textContent += " · verrouillé";
+  }
+  if (loadoutSelect.selectedOptions[0]?.disabled) loadoutSelect.value = starterWeapon(mission);
+}
 function syncCrew(preferred = crewSelect.value) {
   const available = fillCrewSelect(crewSelect,loadoutSelect.value,preferred);
+  if (lethalStartOnly(missionSelect.value) && loadoutSelect.value === "weapon_motion_tracker") {
+    crewSelect.querySelector('option[value="marine"]')?.remove();
+    if (crewSelect.value === "marine" || !crewSelect.value) crewSelect.value = "william_hudson";
+  }
+  // v1.25 : un héros hors de la continuité du contrat n'est pas proposé (bible 06).
+  for (const option of [...crewSelect.options]) if (!crewAllowedIn(missionSelect.value, option.value)) option.remove();
+  if (!crewSelect.value && crewSelect.options.length) crewSelect.value = crewSelect.options[0].value;
+  for (const option of crewSelect.options) if (crewLocked(profile, missionSelect.value, option.value)) {
+    option.disabled = true; option.textContent += " · verrouillé";
+  }
+  if (crewSelect.selectedOptions[0]?.disabled) crewSelect.value = [...crewSelect.options].find(o => !o.disabled)?.value ?? "marine";
   crewSelect.disabled = !available;
   crewSelect.hidden = !available;
   document.querySelector('label[for="crew"]').hidden = !available;
@@ -335,6 +422,7 @@ function syncLoadout() {
   else if (fixed!==BATON && batonOption) batonOption.remove();
   if (fixed) loadoutSelect.value = fixed;
   loadoutSelect.disabled = Boolean(fixed);
+  if (!fixed) filterLoadouts();
   syncCrew();
 }
 function showRunLoadout() {
@@ -344,6 +432,8 @@ function showRunLoadout() {
   syncCrew(s.crewId);
 }
 showRunLoadout();
+renderMetaPanel(metaBody,profile,persistProfile,{onDaily:startDaily});
+if (loadedProfile.source==="secours") runReport.textContent="Profil restauré depuis la copie de secours.";
 missionSelect.addEventListener("change",()=>{syncLoadout();refreshAssignment();});
 const showViewer=()=>{
   if(location.hash==="#m577"){s.paused=true;openScreen("controls");element("m577").open=true;}
@@ -351,10 +441,12 @@ const showViewer=()=>{
 showViewer();
 addEventListener("hashchange",showViewer);
 document.querySelector("#save").onclick=()=>{try{localStorage.setItem(SAVE_KEY,serializeRun(s));saveStatus.textContent="Partie enregistrée sur cet appareil.";}catch(err){saveStatus.textContent="Enregistrement impossible : "+err.message;}};
-document.querySelector("#load").onclick=()=>{try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)throw new Error("Aucune partie enregistrée.");const restored=restoreRun(raw);s=restored;preflight=false;closeConsole();showRunLoadout();if(s.state==="run")s.paused=true;keys.clear();reload=interact=deploy=door=noisemaker=medical=false;acc=0;previous="";saveStatus.textContent="Partie restaurée.";}catch(err){saveStatus.textContent="Reprise impossible : "+err.message;}};
+document.querySelector("#load").onclick=()=>{try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)throw new Error("Aucune partie enregistrée.");const restored=restoreRun(raw);s=restored;preflight=false;closeConsole();showRunLoadout();if(s.state==="run")s.paused=true;keys.clear();reload=interact=deploy=door=noisemaker=medical=ability=false;acc=0;previous="";saveStatus.textContent="Partie restaurée.";}catch(err){saveStatus.textContent="Reprise impossible : "+err.message;}};
 medicalButton.onclick=()=>medical=true;
 lureButton.onclick=()=>noisemaker=true;
-document.querySelector("#deploy").onclick=()=>deploy=true;document.querySelector("#pause").onclick=toggle;document.querySelector("#reload").onclick=()=>reload=true;document.querySelector("#interact").onclick=()=>interact=true;document.querySelector("#restart").onclick=()=>{s=create(12345,loadoutSelect.value,missionSelect.value,crewSelect.disabled?"marine":crewSelect.value);keys.clear();previous="";acc=0;reload=false;interact=false;deploy=false;door=false;noisemaker=false;medical=false;preflight=false;saveStatus.textContent="";closeConsole();};
+const abilityButton=document.getElementById("ability");
+abilityButton.onclick=()=>ability=true;
+document.querySelector("#deploy").onclick=()=>deploy=true;document.querySelector("#pause").onclick=toggle;document.querySelector("#reload").onclick=()=>reload=true;document.querySelector("#interact").onclick=()=>interact=true;document.querySelector("#restart").onclick=()=>{const crew=crewSelect.disabled?"marine":crewSelect.value,rules=runRules(missionSelect.value,loadoutSelect.value,crew);s=create(12345,loadoutSelect.value,missionSelect.value,crew,{meta:runMeta(profile,missionSelect.value),rules});banishMode=false;runReport.textContent=(META_MISSIONS.has(s.missionId)?"Réquisitions permanentes appliquées.":"")+(rules.directives.length?" Directives : "+rules.directives.join(", ")+".":"")+(rules.alert?" Alerte "+rules.alert+".":"");keys.clear();previous="";acc=0;reload=false;interact=false;deploy=false;door=false;noisemaker=false;medical=false;ability=false;preflight=false;saveStatus.textContent="";closeConsole();};
 // Up/down selects a menu control. Left/right changes a select's value
 // without opening a browser-owned popup that would require a keyboard.
 function handlePadMenu(edges) {
@@ -423,6 +515,161 @@ function pollGamepad() {
   deploy ||= edges.has("deploy");
   noisemaker ||= edges.has("noisemaker");
   medical ||= edges.has("medical");
+  ability ||= edges.has("ability");
+}
+// v1.22 Survie sector: module names, 2×2 crate barricades, telegraphed conduit drops, common crates.
+// v1.24 (BL-COH-26): polished procedural Canvas drawings, PROTOTYPE art (no generated image, no film asset).
+function drawIndustrialCrate(px,py,size,seed) {
+  // Two stacked steel-ribbed cargo crates with hazard band, stencil and contact shadow.
+  ctx.fillStyle="rgba(0,0,0,.35)";ctx.fillRect(px+4,py+6,size,size);
+  const body=ctx.createLinearGradient(px,py,px+size,py+size);
+  body.addColorStop(0,"#6b5a3c");body.addColorStop(1,"#3f3424");
+  ctx.fillStyle=body;ctx.fillRect(px,py,size,size);
+  ctx.strokeStyle="#1f1a12";ctx.lineWidth=2;ctx.strokeRect(px+1,py+1,size-2,size-2);
+  ctx.strokeStyle="rgba(255,236,190,.16)";ctx.lineWidth=1;
+  for (let i=1;i<4;i++){const x=px+size*i/4;ctx.beginPath();ctx.moveTo(x,py+4);ctx.lineTo(x,py+size-4);ctx.stroke();}
+  ctx.fillStyle="#2a2419";ctx.fillRect(px,py+size/2-1,size,3);
+  // Hazard band.
+  ctx.save();ctx.beginPath();ctx.rect(px+4,py+size-13,size-8,7);ctx.clip();
+  ctx.fillStyle="#c9a227";ctx.fillRect(px+4,py+size-13,size-8,7);ctx.fillStyle="#1d1a14";
+  for (let x=px-6;x<px+size;x+=8){ctx.beginPath();ctx.moveTo(x,py+size-6);ctx.lineTo(x+4,py+size-13);ctx.lineTo(x+8,py+size-13);ctx.lineTo(x+4,py+size-6);ctx.fill();}
+  ctx.restore();
+  // Corner brackets and stencil.
+  ctx.fillStyle="#8b8f86";
+  for (const [cx,cy] of [[px,py],[px+size-5,py],[px,py+size-5],[px+size-5,py+size-5]]) ctx.fillRect(cx,cy,5,5);
+  ctx.fillStyle="rgba(230,220,190,.55)";ctx.font="bold 8px monospace";ctx.textAlign="left";
+  ctx.fillText("CARGO-"+String(100+seed%900),px+6,py+12);
+}
+function drawSector(sector) {
+  ctx.save();
+  ctx.font="13px monospace";ctx.fillStyle="#93aaa6";
+  for (const id of sector.modules) {
+    const room=SECTOR_MODULES[id].room;
+    if (room) ctx.fillText(SECTOR_MODULES[id].label,room[0]*TILE+10,room[1]*TILE+20);
+  }
+  for (const [x,y] of sector.barricades) drawIndustrialCrate(x*TILE+3,y*TILE+3,TILE*2-6,x*31+y*17);
+  ctx.restore();
+}
+// v1.24 (BL-COH-28): seeded chamber galleries and resin columns (Operation only).
+function drawChamber(chamber) {
+  ctx.save();
+  ctx.font="12px monospace";ctx.fillStyle="#8fa39a";
+  for (const id of chamber.modules) {
+    const [x,y]=CHAMBER_MODULES[id].carve[0];
+    ctx.fillText(CHAMBER_MODULES[id].label,x*TILE+6,y*TILE+16);
+  }
+  for (const [x,y] of chamber.columns) {
+    const cx=(x+1)*TILE,cy=(y+1)*TILE;
+    const g=ctx.createRadialGradient(cx-8,cy-10,4,cx,cy,34);
+    g.addColorStop(0,"#4c5552");g.addColorStop(.6,"#262c2b");g.addColorStop(1,"#101413");
+    ctx.fillStyle="rgba(0,0,0,.4)";ctx.beginPath();ctx.ellipse(cx+4,cy+6,32,28,0,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle=g;ctx.beginPath();
+    for (let i=0;i<12;i++){const a=i/12*Math.PI*2,r=27+((x*7+y*3+i*5)%6);ctx.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);}
+    ctx.closePath();ctx.fill();
+    ctx.strokeStyle="rgba(150,170,160,.35)";ctx.lineWidth=1.5;
+    for (let i=0;i<5;i++){const a=i*1.3+x;ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*8,cy+Math.sin(a)*8);ctx.quadraticCurveTo(cx+Math.cos(a+.5)*18,cy+Math.sin(a+.5)*18,cx+Math.cos(a+.2)*26,cy+Math.sin(a+.2)*26);ctx.stroke();}
+  }
+  ctx.restore();
+}
+// v1.24 « Route de la Betty » : zones, sas, objectifs et silhouette de la navette (dessin prototype original).
+function drawBettyRoute(run) {
+  ctx.save();
+  ctx.font="13px monospace";ctx.fillStyle="#93aaa6";
+  for (const z of BETTY.zones) ctx.fillText(z.label,z.rect[0]*TILE+10,z.rect[1]*TILE+20);
+  for (const [x,y,w,h] of BETTY.cargo) drawIndustrialCrate(x*TILE+3,y*TILE+3,Math.min(w,h)*TILE-6,x*13+y*7);
+  // Sas fermés : panneaux à bandes.
+  BETTY.seals.forEach(([x,y,w,h],i)=>{
+    if (run.betty.step>i) return;
+    const px=x*TILE,py=y*TILE;
+    ctx.fillStyle="#3b4644";ctx.fillRect(px,py,w*TILE,h*TILE);
+    ctx.fillStyle="#c9a227";for(let k=0;k<h*TILE;k+=16)ctx.fillRect(px+4,py+k+4,w*TILE-8,6);
+    ctx.strokeStyle="#151b1a";ctx.lineWidth=2;ctx.strokeRect(px+1,py+1,w*TILE-2,h*TILE-2);
+  });
+  // Silhouette de la navette sur le quai (forme originale, pas un relevé du film).
+  const bx=56*TILE,by=20*TILE;
+  ctx.fillStyle="rgba(0,0,0,.35)";ctx.beginPath();ctx.ellipse(bx+12,by+14,150,60,0,0,Math.PI*2);ctx.fill();
+  const hull=ctx.createLinearGradient(bx-140,by,bx+140,by);
+  hull.addColorStop(0,"#5d6a6a");hull.addColorStop(.5,"#8e9a97");hull.addColorStop(1,"#4c5756");
+  ctx.fillStyle=hull;ctx.beginPath();
+  ctx.moveTo(bx-20,by-150);ctx.lineTo(bx+20,by-150);ctx.lineTo(bx+60,by-40);ctx.lineTo(bx+130,by+30);ctx.lineTo(bx+40,by+60);
+  ctx.lineTo(bx-40,by+60);ctx.lineTo(bx-130,by+30);ctx.lineTo(bx-60,by-40);ctx.closePath();ctx.globalAlpha=.55;ctx.fill();ctx.globalAlpha=1;
+  ctx.strokeStyle="#c8d4cf";ctx.lineWidth=1.5;ctx.stroke();
+  ctx.fillStyle="#d7e8f0";ctx.font="bold 12px monospace";ctx.textAlign="center";ctx.fillText("BETTY",bx,by-60);
+  // Objectifs : balise du point courant, coches des points tenus.
+  BETTY.objectives.forEach((o,i)=>{
+    const done=run.betty.step>i,current=run.betty.step===i,pulse=.5+.5*Math.sin(run.tick*.15);
+    ctx.fillStyle=done?"#2f6a4f":current?"#b3872b":"#3a4442";ctx.fillRect(o.point.x-12,o.point.y-12,24,24);
+    ctx.strokeStyle=current?`rgba(255,207,122,${.4+.6*pulse})`:"#9ac1ae";ctx.lineWidth=current?3:1.5;ctx.strokeRect(o.point.x-12,o.point.y-12,24,24);
+    ctx.fillStyle="#f0f4ee";ctx.font="bold 12px monospace";ctx.fillText(done?"✓":String(i+1),o.point.x,o.point.y+4);
+    if (current && run.betty.holdUntil) {
+      const k=1-(run.betty.holdUntil-run.tick)/o.hold;
+      ctx.strokeStyle="#ffcf7a";ctx.lineWidth=4;ctx.beginPath();ctx.arc(o.point.x,o.point.y,26,-Math.PI/2,-Math.PI/2+Math.PI*2*k);ctx.stroke();
+    }
+  });
+  ctx.restore();
+}
+// v1.24 convoi APC : véhicule blindé garé sur le pad d'extraction (dessin procédural prototype, pas un relevé du M577).
+function drawConvoyApc(at,ready) {
+  ctx.save();ctx.translate(at.x+46,at.y);
+  ctx.fillStyle="rgba(0,0,0,.4)";ctx.fillRect(-44,-26,96,58);
+  const body=ctx.createLinearGradient(0,-28,0,28);body.addColorStop(0,"#5b6650");body.addColorStop(1,"#323a2d");
+  ctx.fillStyle="#1d211b";ctx.fillRect(-46,-30,92,10);ctx.fillRect(-46,20,92,10);
+  for(let x=-42;x<44;x+=10){ctx.fillStyle="#2f342c";ctx.fillRect(x,-29,6,8);ctx.fillRect(x,21,6,8);}
+  ctx.fillStyle=body;ctx.beginPath();ctx.moveTo(-40,-22);ctx.lineTo(34,-22);ctx.lineTo(46,-10);ctx.lineTo(46,10);ctx.lineTo(34,22);ctx.lineTo(-40,22);ctx.closePath();ctx.fill();
+  ctx.strokeStyle="#151913";ctx.lineWidth=2;ctx.stroke();
+  ctx.fillStyle="#3f4a39";ctx.fillRect(-8,-12,22,24);ctx.fillStyle="#22281f";ctx.fillRect(14,-3,24,6);
+  ctx.fillStyle=ready?"#7de0a4":"#d0a54a";ctx.fillRect(-40,-6,5,12);
+  ctx.fillStyle="#d9e3d4";ctx.font="bold 10px monospace";ctx.textAlign="center";ctx.fillText(ready?"EMBARQUEZ":"APC",-14,34+10);
+  ctx.restore();
+}
+function drawVentAlert(alert) {
+  const left=Math.max(0,alert.at-s.tick),k=1-left/AMBUSH.warning,pulse=.5+.5*Math.sin(s.tick*.6);
+  ctx.save();
+  // Conduit grille: frame and slats, shaking harder as the drop nears.
+  const shake=k*2.5*Math.sin(s.tick*1.7),gx=alert.x-14+shake,gy=alert.y-10;
+  ctx.fillStyle="#1b2120";ctx.fillRect(gx,gy,28,20);
+  ctx.strokeStyle="#7d8984";ctx.lineWidth=2;ctx.strokeRect(gx,gy,28,20);
+  ctx.lineWidth=1.5;for (let i=1;i<5;i++){ctx.beginPath();ctx.moveTo(gx+3,gy+i*4);ctx.lineTo(gx+25,gy+i*4);ctx.stroke();}
+  ctx.strokeStyle="rgba(255,176,64,"+(.45+.45*pulse)+")";ctx.lineWidth=3;
+  ctx.beginPath();ctx.arc(alert.x,alert.y,46-26*k,0,Math.PI*2);ctx.stroke();
+  // Countdown arc.
+  ctx.strokeStyle="#ffcf7a";ctx.lineWidth=4;ctx.beginPath();ctx.arc(alert.x,alert.y,30,-Math.PI/2,-Math.PI/2+Math.PI*2*(1-k));ctx.stroke();
+  // Warning triangle with the count.
+  const ty=alert.y-62;
+  ctx.fillStyle="#ffb040";ctx.beginPath();ctx.moveTo(alert.x,ty-11);ctx.lineTo(alert.x+12,ty+9);ctx.lineTo(alert.x-12,ty+9);ctx.closePath();ctx.fill();
+  ctx.fillStyle="#1a1206";ctx.font="bold 12px monospace";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("!",alert.x,ty+2);
+  ctx.fillStyle="#ffcf7a";ctx.textBaseline="alphabetic";ctx.fillText("CONDUIT ×"+alert.count,alert.x,ty+24);
+  ctx.restore();
+}
+function drawCommonCrate(crate) {
+  ctx.save();
+  const heal=crate.kind==="heal",x=crate.x,y=crate.y,bob=Math.sin(s.tick*.08)*1.5;
+  ctx.fillStyle="rgba(0,0,0,.35)";ctx.beginPath();ctx.ellipse(x+2,y+11,12,4,0,0,Math.PI*2);ctx.fill();
+  const g=ctx.createLinearGradient(x-11,y-11,x+11,y+11);
+  g.addColorStop(0,heal?"#e9efe9":"#5d7a94");g.addColorStop(1,heal?"#aab8ad":"#2e4357");
+  ctx.fillStyle=g;ctx.fillRect(x-11,y-11+bob,22,20);
+  ctx.strokeStyle="#151b1a";ctx.lineWidth=1.5;ctx.strokeRect(x-11,y-11+bob,22,20);
+  ctx.fillStyle="#2a302f";ctx.fillRect(x-5,y-14+bob,10,3);
+  if (heal) { ctx.fillStyle="#c23a32";ctx.fillRect(x-2.5,y-7+bob,5,13);ctx.fillRect(x-6.5,y-3+bob,13,5); }
+  else {
+    // Magnet icon.
+    ctx.strokeStyle="#ffd35a";ctx.lineWidth=3.5;ctx.beginPath();ctx.arc(x,y-1+bob,5.5,Math.PI,0,false);ctx.stroke();
+    ctx.fillStyle="#e8f2ea";ctx.fillRect(x-7.3,y+bob,3.6,4);ctx.fillRect(x+3.7,y+bob,3.6,4);
+  }
+  ctx.restore();
+}
+function renderAbilityButton(run) {
+  const label = abilityLabel(run);
+  if (abilityButton.textContent !== label) abilityButton.textContent = label;
+  abilityButton.disabled = run.state !== "run" || run.paused || heroCooldownLeft(run) > 0;
+  abilityButton.title = HERO_DEFS[run.crewId] ? HERO_DEFS[run.crewId].passive+" — "+HERO_DEFS[run.crewId].active.effect : "";
+}
+function abilityLabel(run) {
+  const def = HERO_DEFS[run.crewId]?.active;
+  if (!def) return "";
+  if (run.hero && run.tick < run.hero.until) return def.label+" ACTIVE";
+  const left = heroCooldownLeft(run);
+  return left ? def.label+" "+Math.ceil(left/TICK)+" s" : def.label+" prête (Espace)";
 }
 const circle=(x,y,r,fill,stroke)=>{ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.stroke();}};
 const sentryMonitor = document.getElementById("sentry-monitor");
@@ -483,7 +730,7 @@ function render(){
     write(instruments["contract-name"],MISSION_DEFS[s.missionId].label);
     write(instruments["console-operation"],MISSION_DEFS[s.missionId].label);
     write(instruments["field-channel"],channel(s.missionId));
-    const inNest=s.missionId===QUEEN_MISSION;
+    const inNest=isQueenSite(s.missionId);
     document.body.classList.toggle("queen-contract",inNest);
     document.body.classList.toggle("seegson-contract",station);
     nestReadout.hidden=!(inNest || station);
@@ -500,7 +747,7 @@ function render(){
   const containment = s.missionId === "mission_containment";
   const warriorDrill = s.missionId === "mission_warrior_drill";
   const patrol = s.missionId === "mission_hangar_patrol";
-  const brood=s.missionId===QUEEN_MISSION;
+  const brood=isQueenSite(s.missionId);
   if (brood && !broodSprites) broodSprites=loadBroodSprites();
   if (station && !stationSprites) stationSprites=loadStationSprites();
   const drill = station || brood || sentryDrill || eggDrill || containment || warriorDrill || patrol;
@@ -508,23 +755,30 @@ function render(){
     canvas.width=viewWidth;canvas.height=viewHeight;
   }
   const p=s.p,W=canvas.width,H=canvas.height,ox=Math.max(0,Math.min(COLS*TILE-W,p.x-W/2)),oy=Math.max(0,Math.min(ROWS*TILE-H,p.y-H/2));
+  // v1.26 (BL-COH-35) : une Survie de film a son propre décor procédural (prototype).
+  const filmDef=s.sector&&planOfSector(s.missionId,s.sector).id!=="hadley"?filmSectorDef(s.missionId):null;
   ctx.fillStyle="#0b1013";ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(-ox,-oy);
   for (let y=Math.floor(oy/TILE); y<Math.min(ROWS,Math.ceil((oy+H)/TILE)); y++) {
     for (let x=Math.floor(ox/TILE); x<Math.min(COLS,Math.ceil((ox+W)/TILE)); x++) {
       if (station) drawStationTile(ctx,s.grid,COLS,x,y,stationSprites);
       else if (brood) drawBroodTile(ctx,s.grid,COLS,x,y,broodSprites);
+      else if (filmDef) drawFilmTile(ctx,s.grid,COLS,x,y,filmDef);
       else drawDeckTile(ctx,s.grid[y*COLS+x],x,y,hangarSprites);
     }
   }
   if (station) drawStationSite(ctx,s,stationSprites);
   else if (brood) drawBroodSite(ctx,s,broodSprites,hangarSprites);
+  else if (s.betty) drawBettyRoute(s);
   else {
   drawFloorZones(ctx,outpostFixtures);
   drawOutpostFixtures(ctx,outpostFixtures,containment);
   drawServiceStructures(ctx,serviceStructures);
   for (const def of DOOR_DEFS) drawBulkhead(ctx,def,s.doors[def.id],hangarSprites);
-  ctx.font="13px monospace";ctx.fillStyle="#93aaa6";ROOMS.forEach(([x,y],i)=>ctx.fillText(["HANGAR","OPERATIONS","INFIRMERIE","ATELIER","EXTRACTION","LOCAL TECHNIQUE"][i],x*TILE+10,y*TILE+20));
+  ctx.font="13px monospace";ctx.fillStyle=filmDef?filmDef.palette.label:"#93aaa6";ROOMS.forEach(([x,y],i)=>ctx.fillText((filmDef?.labels??["HANGAR","OPERATIONS","INFIRMERIE","ATELIER","EXTRACTION","LOCAL TECHNIQUE"])[i],x*TILE+10,y*TILE+20));
+  if (filmDef) { drawFilmSector(ctx,filmDef,s.sector,s.tick); drawSector({modules:[],barricades:s.sector.barricades}); }
+  else if (s.sector) drawSector(s.sector);
   }
+  if (s.chamber) drawChamber(s.chamber);
   ctx.font="13px monospace";
   if (containment) drawContainmentSite(ctx,s,containmentSprites);
   if (s.fieldCase) {
@@ -549,12 +803,15 @@ function render(){
   }
   if (!station) drawShoulderLamp(ctx,s);
   if (!station) circle(s.exit.x,s.exit.y,32,canExtract(s)?"#296d52":"#474f4c","#9ac1ae");
-  if (!drill || patrol) drawRelay(ctx,s.terminal,hangarSprites);
+  if (s.missionId===SURVIVAL_APC_MISSION) drawConvoyApc(s.exit,canExtract(s));
+  if ((!drill || patrol) && !s.betty) drawRelay(ctx,s.terminal,hangarSprites);
   if (patrol) {
     ctx.fillStyle = "#e1d4a0";
     ctx.fillText("BALISE",s.terminal.x-23,s.terminal.y-23);
   }
   for (const chest of s.chests) drawEvolutionChest(ctx,chest,hangarSprites);
+  for (const crate of s.crates) drawCommonCrate(crate);
+  for (const alert of s.ventAlerts) drawVentAlert(alert);
   if (!drill) for (const cache of s.cacheTerminals) drawArchive(ctx,cache,hangarSprites);
   for (const sentry of s.sentries) drawSentry(ctx, sentry, sentrySprites, s.tick);
   for (const pool of s.acid) drawAcid(ctx,pool,s.tick,acidSprites);
@@ -573,15 +830,16 @@ function render(){
   }
   for (const b of s.enemyShots) {
     if (!b.kind) drawSpitterShot(ctx,b,spitterSprites);
-    else circle(b.x,b.y,4,b.kind==="kinetic"?"#dfac7e":b.kind==="gland_acid"?"#d9ff5b":"#c9a183","#deed9e");
+    else circle(b.x,b.y,b.kind==="spore"?5:4,b.kind==="kinetic"?"#dfac7e":b.kind==="gland_acid"?"#d9ff5b":b.kind==="spore"?"#a8b77d":"#c9a183","#deed9e");
   }
   for(const e of s.effects){
     if(e.kind==="grenade_burst"){drawGrenadeImpact(ctx,e,s.tick,reducedOrdnance);continue;}
-    ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.arc(e.x,e.y,e.range,e.angle-e.half,e.angle+e.half);ctx.closePath();ctx.fillStyle=e.kind==="emp"?"#76b9ea55":e.kind==="neutralize"?"#93ddc655":e.kind==="ash_dust"?"#c5a58788":e.kind==="water_sweep"?"#79b9de66":"#f0a44a55";ctx.fill();ctx.strokeStyle=e.kind==="emp"?"#a3d9ff":e.kind==="neutralize"?"#a3e0ce":"#ffc77e";ctx.stroke();}
+    ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.arc(e.x,e.y,e.range,e.angle-e.half,e.angle+e.half);ctx.closePath();ctx.fillStyle=e.kind==="emp"?"#76b9ea55":e.kind==="neutralize"?"#93ddc655":e.kind==="ash_dust"?"#c5a58788":e.kind==="water_sweep"?"#79b9de66":e.kind==="prod"?"#9fd2ff77":"#f0a44a55";ctx.fill();ctx.strokeStyle=e.kind==="emp"?"#a3d9ff":e.kind==="neutralize"?"#a3e0ce":"#ffc77e";ctx.stroke();}
   for(const e of s.enemies){const beforeAlpha=ctx.globalAlpha;if(isEnemyConcealed(s,e))ctx.globalAlpha=.42;
     if(e.type==="queen" || e.type==="working_joe") continue;
     if(e.type==="chestburster")drawChestburster(ctx,e,s.containment,containmentSprites);
-    else if(e.type==="elite")drawOutpostElite(ctx,e,p,serviceStructures);
+    else if(e.type==="elite"){if(!(e.skin&&drawFranchiseElite(ctx,e,p,s.tick)))drawOutpostElite(ctx,e,p,serviceStructures);}
+    else if(e.type.startsWith("fr_"))drawFranchiseEnemy(ctx,e,p,s.tick);
     else if(e.type==="warrior")drawWarrior(ctx,e,warriorSprites);
     else if(e.type==="drone")drawArchiveDrone(ctx,e,outpostContacts);
     else if(e.type==="security_synth")drawSecuritySynth(ctx,e,s.tick,outpostContacts);
@@ -623,6 +881,12 @@ function render(){
   drawFieldFx(ctx,s,p);
   fieldBed(s.state==="run" && !s.paused && !document.hidden,false,station?"seegson":brood?"hive":undefined);
   ctx.restore();
+  // Directive « Panne générale » (v1.24) : pénombre hors d'un halo autour du Marine.
+  if (hasDirective(s,"panne")) {
+    const cx=s.p.x-ox, cy=s.p.y-oy, g=ctx.createRadialGradient(cx,cy,90,cx,cy,300);
+    g.addColorStop(0,"rgba(0,0,0,0)"); g.addColorStop(1,"rgba(0,0,0,.86)");
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  }
   if (!station) {
     radarScreen.clearRect(0,0,164,164);
     drawRadar(radarScreen,s,trackerViewer);
@@ -630,6 +894,7 @@ function render(){
   if (station) drawStationGuide(ctx,s,ox,oy,W,H);
   if (brood) drawBroodGuide(ctx,s,ox,oy,W,H);
   renderSentryMonitor(s);
+  renderAbilityButton(s);
   const secs=Math.floor(s.tick/TICK),t=String(Math.floor(secs/60)).padStart(2,"0")+":"+String(secs%60).padStart(2,"0");
   const queenTelemetry=[];
   if (brood) {
@@ -655,12 +920,12 @@ function render(){
   updateInstruments(batonReady,t);
   if(consoleScreen==="log"){
     const h=station ? [
-      "PV "+p.hp+"/"+p.maxHp, "Niv. "+p.level, ...(!s.station.upgrade && s.state!=="upgrade" ? ["XP "+p.xp+"/"+needed(p)] : []),
+      "PV "+p.hp+"/"+p.maxHp, "Niv. "+p.level, ...(!s.station.upgrade && s.state!=="upgrade" ? ["XP "+p.xp+"/"+xpNeeded(s)] : []),
       "Composants "+s.station.parts.length+"/2","Matraque "+(batonReady?"prête":"en recharge"),"IEM "+deviceLabels[s.station.device]
     ] : brood ? [
       "PV "+p.hp+"/"+p.maxHp,WEAPON_DEFS[s.weaponId].label+" · "+(p.reload?"RECHARGE":p.ammo+"/"+p.mag),
       "Contacts "+s.enemies.length,...queenTelemetry
-    ] : [t,...(s.crewId==="marine"?[]:[COLONIAL_CREW[s.crewId]]),WEAPON_DEFS[s.weaponId].label,"PV "+p.hp+"/"+p.maxHp,"Chargeur "+(p.reload?"RECHARGE":p.ammo+"/"+p.mag),"Niv. "+p.level,"XP "+p.xp+"/"+needed(p),"Éliminations "+s.kills,"Menaces "+s.enemies.length,"KESTREL "+s.enemies.filter(e=>e.type.startsWith("ori_")).length,"Coffres "+s.chests.length,...(containment ? ["Clapet "+(s.containment.shutterClosed?"fermé":"ouvert")] : []),...(sentryDrill ? ["Assaut "+s.drillWave+"/2"] : []),...(drill ? ["Issue "+(canExtract(s)?"ouverte":"verrouillée")] : ["Relais "+(s.terminal.activated?"OK":"À ACTIVER"),"Archives "+cacheCount(s)+"/"+s.cacheTerminals.length,"Alarme "+Math.max(0,Math.ceil((s.alarmUntil-s.tick)/TICK))+"s"]),"Mission "+MISSION_DEFS[s.missionId].label,s.tick>=s.deployReady?"Pose disponible":"Prochaine pose "+Math.ceil((s.deployReady-s.tick)/TICK)+" s",s.evolved?"ÉVOLUTION":"Arme "+p.rank+"/8"];const html=h.map(v=>"<span>"+v+"</span>").join("");if(hud.innerHTML!==html)hud.innerHTML=html;
+    ] : [isSurvival(s.missionId)?t+" / "+String(survivalTimeline(s.missionId).duration/60).padStart(2,"0")+":00 · "+breathPhase(secs,survivalTimeline(s.missionId)).toUpperCase():t,...(s.missionId==="mission_salvage"?["SIMULATION"]:[]),...(s.crewId==="marine"?[]:[COLONIAL_CREW[s.crewId]]),WEAPON_DEFS[s.weaponId].label,"PV "+p.hp+"/"+p.maxHp,"Chargeur "+(p.reload?"RECHARGE":p.ammo+"/"+p.mag),"Niv. "+p.level,"XP "+p.xp+"/"+xpNeeded(s),abilityLabel(s),"Éliminations "+s.kills,"Menaces "+s.enemies.length,...(singleContinuity(s.missionId)||isFilmSurvival(s.missionId)?[]:["KESTREL "+s.enemies.filter(e=>e.type.startsWith("ori_")).length]),...(s.enemies.some(e=>e.type.startsWith("fr_"))?["Franchise "+s.enemies.filter(e=>e.type.startsWith("fr_")).length]:[]),"Coffres "+s.chests.length,...(containment ? ["Clapet "+(s.containment.shutterClosed?"fermé":"ouvert")] : []),...(sentryDrill ? ["Assaut "+s.drillWave+"/2"] : []),...(drill ? ["Issue "+(canExtract(s)?"ouverte":"verrouillée")] : [(s.betty?"Objectif "+(s.betty.step+(bettyReady(s)?0:1))+"/3 · "+bettyObjective(s):"Relais "+(s.terminal.activated?"OK":"À ACTIVER")),...(s.missionId==="mission_salvage"?["Archives "+cacheCount(s)+"/"+s.cacheTerminals.length]:[]),"Alarme "+Math.max(0,Math.ceil((s.alarmUntil-s.tick)/TICK))+"s"]),"Mission "+MISSION_DEFS[s.missionId].label,s.tick>=s.deployReady?"Pose disponible":"Prochaine pose "+Math.ceil((s.deployReady-s.tick)/TICK)+" s",s.evolved?"ÉVOLUTION":"Arme "+p.rank+"/8"];const html=h.map(v=>"<span>"+v+"</span>").join("");if(hud.innerHTML!==html)hud.innerHTML=html;
     const build=[weaponDefinition(s.weaponId).label+" "+p.rank+"/8"+(s.evolved?" ★":""),...s.supportWeapons.map(w=>WEAPON_DEFS[w.weaponId].label+" "+w.rank+"/8"+(w.evolved?" ★":""))].join(" · ");
     const perks=PASSIVE_IDS.filter(id=>passiveRank(s,id)>0).map(id=>PASSIVE_LABELS[id]+" "+passiveRank(s,id)+"/5").join(" · ");
     const loadoutText=station ? (s.station.upgrade ? "Spécialisation · "+SEEGSON_UPGRADES[s.station.upgrade] : "") : "Armes "+(1+s.supportWeapons.length)+"/6 : "+build+" | Passifs "+passiveSlots(s)+"/6 : "+(perks||"—");
@@ -684,6 +949,7 @@ function render(){
   if (containment && !s.paused) instruction = containmentMessage(s);
   if (warriorDrill && drillInstruction) instruction = drillInstruction;
   if (brood) instruction=queenInstruction(s)||instruction;
+  if (s.betty && s.state==="run" && !s.paused) instruction=bettyInstruction(s);
   if (station) {
     instruction=stationInstruction(s)||instruction;
     document.querySelector("#reload").disabled=!batonReady || s.paused || s.state!=="run";
@@ -698,20 +964,36 @@ function render(){
   }
   status.classList.toggle("quiet",s.tick-Number(status.dataset.updated)>TICK*6 && !canExtract(s) && !drill);
   syncScreens();
-  const sig=s.state+":"+s.offers.join(",")+":"+s.p.level+":"+s.requisitionRefresh;
+  const sig=s.state+":"+s.offers.join(",")+":"+s.p.level+":"+banishMode+":"+(s.levelTools?.banish??"")+":"+refreshesLeft(s);
+  if ((s.state==="won"||s.state==="dead") && settledRun!==s) settle();
   if(sig!==previous) {
     previous=sig;choices.replaceChildren();
 
     if(s.state==="upgrade") {
       refreshButton.hidden=s.requisitionRefresh===undefined;
       refreshButton.disabled=!refreshedOffers(s).length;
-      refreshButton.textContent=s.requisitionRefresh ? "Renouveler les choix (R) · 1" : "Renouvellement utilisé";
+      refreshButton.textContent=refreshesLeft(s) ? "Renouveler les choix (R) · "+refreshesLeft(s) : "Renouvellement utilisé";
+      const tools=s.levelTools;
+      skipButton.hidden=banishButton.hidden=!tools;
+      if (tools) {
+        skipButton.disabled=!canSkip(s);
+        skipButton.textContent="Passer (X) · +"+Math.max(1,Math.ceil(xpNeeded(s)*SKIP_XP_RATIO))+" XP";
+        if (!tools.banish || !s.offers.some(banishable)) banishMode=false;
+        banishButton.disabled=!tools.banish || !s.offers.some(id=>canBanish(s,id));
+        banishButton.textContent=banishMode ? "Choisir la carte à écarter (B pour annuler)" : "Écarter (B) · "+tools.banish;
+        banishButton.setAttribute("aria-pressed",String(banishMode));
+      }
       rankTitle.textContent=(station ? "Spécialisation" : "Réquisition")+" · Niveau "+s.p.level;
       s.offers.forEach((id,index)=>{
         const button=document.createElement("button");
         if (station) stationChoice(button,id,index);
         else drawRequisitionButton(button,s,id,index);
-        button.onclick=()=>choose(s,id);
+        if (banishMode) {
+          button.disabled=!canBanish(s,id);
+          button.setAttribute("aria-label",(button.getAttribute("aria-label")||button.textContent)+" — écarter");
+          button.classList.add("banish-target");
+        }
+        button.onclick=()=>pickOffer(id);
         choices.append(button);
       });
       choices.firstElementChild?.focus({preventScroll:true});
@@ -719,6 +1001,6 @@ function render(){
     }
   }
 }
-function frame(now){pollGamepad();acc+=Math.min(.1,(now-last)/1000);last=now;let iterations=0;while(acc>=1/TICK&&iterations++<6){step(s,{x:(Number(keys.has("right"))-Number(keys.has("left"))) || padSample?.x || 0,y:(Number(keys.has("down"))-Number(keys.has("up"))) || padSample?.y || 0,reload,interact,deploy,door,noisemaker,medical});reload=false;interact=false;deploy=false;door=false;noisemaker=false;medical=false;acc-=1/TICK;}render();requestAnimationFrame(frame);}document.querySelector(".field").inert=false;
+function frame(now){if(densityBench){densityBench.frames.push(now-last);for(const e of s.enemies)e.hp=10**9;s.p.hp=s.p.maxHp;if(s.state==="upgrade")s.state="run";}pollGamepad();acc+=Math.min(.1,(now-last)/1000);last=now;let iterations=0;while(acc>=1/TICK&&iterations++<6){step(s,{x:(Number(keys.has("right"))-Number(keys.has("left"))) || padSample?.x || 0,y:(Number(keys.has("down"))-Number(keys.has("up"))) || padSample?.y || 0,reload,interact,deploy,door,noisemaker,medical,ability});ability=false;reload=false;interact=false;deploy=false;door=false;noisemaker=false;medical=false;acc-=1/TICK;}render();requestAnimationFrame(frame);}document.querySelector(".field").inert=false;
 document.querySelector(".signal-acquire").remove();
 requestAnimationFrame(frame);

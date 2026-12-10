@@ -1,0 +1,125 @@
+// Rendu Canvas procédural des ennemis de la franchise (prototype v1.25).
+// PROTOTYPE : silhouettes lisibles par forme (`look.shape`), couleurs de famille, aucune image, aucun
+// sprite de référence. Rien ici n'est une validation de fidélité visuelle (bible 03, 04).
+import {ROSTER_BY_ID} from "./franchise-roster.mjs";
+
+const TAU = Math.PI * 2;
+
+function ellipse(ctx, x, y, rx, ry, a, fill, stroke) {
+  ctx.beginPath(); ctx.ellipse(x, y, rx, ry, a, 0, TAU);
+  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+  if (stroke) { ctx.strokeStyle = stroke; ctx.stroke(); }
+}
+function line(ctx, x1, y1, x2, y2, color, width) {
+  ctx.strokeStyle = color; ctx.lineWidth = width; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+}
+
+// Corps orienté vers +x (le contexte est tourné vers la cible). `r` = rayon de collision.
+const SHAPES = {
+  xeno(ctx, r, L, t) {
+    const sway = Math.sin(t * .2) * .35;
+    ctx.lineCap = "round";
+    line(ctx, -r * .6, 0, -r * 2.3, r * sway, L.body, r * .28);                       // queue
+    line(ctx, -r * 2.3, r * sway, -r * 2.7, r * (sway + .25), L.accent, r * .14);
+    for (const s of [-1, 1]) {                                                          // membres
+      line(ctx, r * .2, 0, r * .7, s * r * 1.05, L.body, r * .22);
+      line(ctx, -r * .3, 0, -r * .1, s * r * 1.1, L.body, r * .22);
+    }
+    ellipse(ctx, 0, 0, r * .95, r * .55, 0, L.body, L.accent);                         // thorax
+    if (L.swollen) ellipse(ctx, -r * .2, 0, r * .7, r * .62, 0, L.accent + "88");
+    ellipse(ctx, r * 1.05, 0, r * (L.dome ? .85 : .7), r * .38, 0, L.body, L.accent);    // tête
+    if (L.dome) ellipse(ctx, r * 1.15, 0, r * .55, r * .26, 0, L.accent + "55");
+    for (const s of [-1, 1]) line(ctx, -r * .5, s * r * .3, -r * 1, s * r * .75, L.accent, r * .12); // tubes dorsaux
+  },
+  quadruped(ctx, r, L, t) {
+    const step = Math.sin(t * .35) * .25;
+    ctx.lineCap = "round";
+    line(ctx, -r * .7, 0, -r * 1.9, r * step, L.body, r * .24);
+    for (const [x, s] of [[.5, -1], [.5, 1], [-.4, -1], [-.4, 1]]) line(ctx, r * x, 0, r * (x + step * s * .4), s * r * .95, L.body, r * .24);
+    ellipse(ctx, 0, 0, r * 1.05, r * .6, 0, L.body, L.accent);
+    if (L.plate) ellipse(ctx, r * .7, 0, r * .55, r * .72, 0, L.accent + "aa", L.accent);
+    ellipse(ctx, r * 1.1, 0, r * .55, r * .32, 0, L.body, L.accent);
+  },
+  worm(ctx, r, L, t) {
+    ctx.lineCap = "round";
+    for (let k = 4; k >= 0; k--) {
+      const x = r * (1 - k * .45), y = Math.sin(t * .3 + k) * r * .25;
+      ellipse(ctx, x, y, r * .42, r * (.38 - k * .03), 0, k ? L.body : L.accent, L.accent);
+    }
+    ellipse(ctx, r * 1.15, Math.sin(t * .3) * r * .25, r * .2, r * .2, 0, "#2a1d1a");
+  },
+  pale(ctx, r, L, t) {
+    ctx.lineCap = "round";
+    const sway = Math.sin(t * .25) * .3;
+    line(ctx, -r * .5, 0, -r * (L.small ? 1.4 : 2), r * sway, L.body, r * .22);
+    for (const s of [-1, 1]) { line(ctx, r * .3, 0, r * .8, s * r * .95, L.body, r * .2); line(ctx, -r * .2, 0, -r * .1, s * r, L.body, r * .2); }
+    ellipse(ctx, 0, 0, r * .85, r * .5, 0, L.body, L.accent);
+    ellipse(ctx, r * .95, 0, r * .48, r * .4, 0, L.body, L.accent);
+    ellipse(ctx, r * 1.15, 0, r * .14, r * .22, 0, L.accent);
+  },
+  pod(ctx, r, L, t) {
+    const pulse = 1 + Math.sin(t * .15) * .06;
+    ellipse(ctx, 0, 0, r * pulse, r * .9 * pulse, 0, L.body, L.accent);
+    for (let k = 0; k < 6; k++) { const a = k * TAU / 6 + t * .01; ellipse(ctx, Math.cos(a) * r * .55, Math.sin(a) * r * .5, r * .16, r * .16, 0, L.accent + "cc"); }
+  },
+  giant(ctx, r, L, t) {
+    ctx.lineCap = "round";
+    if (!L.crest) for (const s of [-1, 1]) line(ctx, 0, 0, r * .8, s * r * 1.15, L.body, r * .3);
+    else for (const s of [-1, 1]) { line(ctx, r * .2, 0, r * .9, s * r * 1.05, L.body, r * .26); line(ctx, -r * .4, 0, -r * .2, s * r * 1.1, L.body, r * .26); }
+    line(ctx, -r * .6, 0, -r * 1.9, Math.sin(t * .18) * r * .3, L.body, r * .3);
+    ellipse(ctx, 0, 0, r * 1.05, r * .75, 0, L.body, L.accent);
+    if (L.crest) { ellipse(ctx, r * 1.1, 0, r * .7, r * .9, 0, L.body, L.accent); ellipse(ctx, r * .95, 0, r * .35, r * .6, 0, L.accent + "55"); }
+    else ellipse(ctx, r * 1.05, 0, r * .55, r * .5, 0, L.body, L.accent);
+  },
+  tentacle(ctx, r, L, t) {
+    ctx.lineCap = "round";
+    for (let k = 0; k < 6; k++) {
+      const a = k * TAU / 6 + Math.sin(t * .1 + k) * .25;
+      line(ctx, 0, 0, Math.cos(a) * r * 1.3, Math.sin(a) * r * 1.3, L.accent, r * .18);
+    }
+    ellipse(ctx, 0, 0, r * .8, r * .8, 0, L.body, L.accent);
+  },
+  humanoid(ctx, r, L, t) {
+    ctx.lineCap = "round";
+    const step = Math.sin(t * .3) * .3;
+    for (const s of [-1, 1]) line(ctx, -r * .1, s * r * .3, -r * (.1 - step * s), s * r * .55, L.body, r * .28); // jambes vues de dessus
+    ellipse(ctx, 0, 0, r * .55, r * .8, 0, L.body, L.accent);                               // épaules
+    if (!L.half) line(ctx, r * .2, r * .45, r * 1.15, r * .35, "#202326", r * .22);            // arme / bras
+    ellipse(ctx, r * .15, 0, r * .36, r * .36, 0, L.twisted ? L.accent : L.body, L.accent);  // tête
+    if (L.synth) ellipse(ctx, r * .15, 0, r * .18, r * .18, 0, L.accent);                      // marque synthétique : regard clair
+    if (L.half) ellipse(ctx, -r * .4, 0, r * .3, r * .7, 0, "#7a8a5a66");                     // torse arraché, fluide blanc
+  }
+};
+
+function look(type) { return ROSTER_BY_ID[type]?.look ?? null; }
+
+// Ennemi de la franchise. `target` sert à l'orientation, `tick` à l'animation.
+export function drawFranchiseEnemy(ctx, e, target, tick, options = {}) {
+  const L = options.look ?? look(e.type);
+  if (!L) return false;
+  const r = options.radius ?? e.r;
+  const a = e.rTicks > 0 ? e.rAngle : Math.atan2(target.y - e.y, target.x - e.x);
+  ctx.save();
+  ellipse(ctx, e.x, e.y + r * .35, r * 1.3, r * .5, 0, "#040b0d66");
+  ctx.translate(e.x, e.y); ctx.rotate(a); ctx.lineWidth = 1.5;
+  (SHAPES[L.shape] ?? SHAPES.xeno)(ctx, r, L, tick + e.id * 7);
+  ctx.restore();
+  // Télégraphie : bond, charge ou tir (rWindup) ; ligne et anneau lisibles avant l'impact.
+  if (e.rWindup > 0) {
+    ctx.save(); ctx.strokeStyle = e.archetype === "ranged" ? "#e8c35a" : "#ff9a6a"; ctx.lineWidth = 2; ctx.setLineDash([6, 4]);
+    ctx.beginPath(); ctx.moveTo(e.x, e.y); ctx.lineTo(e.x + Math.cos(e.rAngle) * 170, e.y + Math.sin(e.rAngle) * 170); ctx.stroke();
+    ctx.restore();
+  }
+  if (e.archetype === "exploder" || e.archetype === "pod") ellipse(ctx, e.x, e.y, r + 3 + Math.sin(tick * .3) * 2, r + 3 + Math.sin(tick * .3) * 2, 0, null, "#d9e06a");
+  if (e.guard) { ctx.save(); ctx.strokeStyle = "#c9d3da"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(e.x, e.y, r + 4, a - .55, a + .55); ctx.stroke(); ctx.restore(); }
+  return true;
+}
+
+// Élite d'une Survie de film : silhouette du boss (`skin`) agrandie à son rayon, liseré rouge.
+export function drawFranchiseElite(ctx, e, target, tick) {
+  const L = look(e.skin);
+  if (!L) return false;
+  drawFranchiseEnemy(ctx, e, target, tick, {look: L, radius: e.r * 1.15});
+  ellipse(ctx, e.x, e.y, e.r * 1.6, e.r * 1.6, 0, null, e.enraged ? "#ff5a4a" : "#c57c78");
+  return true;
+}

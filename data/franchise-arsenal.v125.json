@@ -1,0 +1,626 @@
+{
+  "version": "1.25",
+  "notes": "Armes manquantes des films et jeux licenciés. L'objet vient de la source ; cadence, dégâts, rangs et évolution sont une adaptation de gameplay. sourceStatus to_verify = à revoir sur image avant tout asset. Aucun sprite produit.",
+  "weapons": [
+    {
+      "id": "weapon_ithaca37",
+      "name": "Fusil à pompe Ithaca 37",
+      "source": "F86",
+      "canon": "canon_film",
+      "sourceStatus": "film_seen",
+      "pattern": "spread",
+      "passive": "passive_precision",
+      "maxRank": 8,
+      "stats": {
+        "mag": 4,
+        "interval": 46,
+        "reload": 150,
+        "range": 210,
+        "damage": 7,
+        "bonus": 2
+      },
+      "evolution": {
+        "name": "Chevrotine lourde",
+        "weaponId": "weapon_ithaca37",
+        "passiveId": "passive_precision",
+        "weaponRank": 8,
+        "passiveRank": 3,
+        "chest": "elite",
+        "canonStatus": "gameplay_adaptation_not_canon"
+      },
+      "prototype_status": "prototype_tested",
+      "production_status": "planned",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "weapon_u1_launcher",
+      "name": "Lance-grenades U1",
+      "source": "F86",
+      "canon": "canon_film",
+      "sourceStatus": "film_seen",
+      "pattern": "rocket",
+      "passive": "passive_magazine",
+      "maxRank": 8,
+      "stats": {
+        "mag": 4,
+        "interval": 80,
+        "reload": 180,
+        "range": 300,
+        "damage": 20,
+        "bonus": 5
+      },
+      "evolution": {
+        "name": "Salve U1",
+        "weaponId": "weapon_u1_launcher",
+        "passiveId": "passive_magazine",
+        "weaponRank": 8,
+        "passiveRank": 3,
+        "chest": "elite",
+        "canonStatus": "gameplay_adaptation_not_canon"
+      },
+      "prototype_status": "prototype_tested",
+      "production_status": "planned",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "weapon_m42a",
+      "name": "Fusil à lunette M42A",
+      "source": "EXT",
+      "canon": "extended",
+      "sourceStatus": "to_verify",
+      "pattern": "pierce",
+      "passive": "passive_precision",
+      "maxRank": 8,
+      "stats": {
+        "mag": 6,
+        "interval": 70,
+        "reload": 150,
+        "range": 560,
+        "damage": 26,
+        "bonus": 6
+      },
+      "evolution": {
+        "name": "Tir traversant",
+        "weaponId": "weapon_m42a",
+        "passiveId": "passive_precision",
+        "weaponRank": 8,
+        "passiveRank": 3,
+        "chest": "elite",
+        "canonStatus": "gameplay_adaptation_not_canon"
+      },
+      "prototype_status": "prototype_tested",
+      "production_status": "planned",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "weapon_m83_sadar",
+      "name": "Lance-roquettes M83 SADAR",
+      "source": "EXT",
+      "canon": "extended",
+      "sourceStatus": "to_verify",
+      "pattern": "rocket",
+      "passive": "passive_magazine",
+      "maxRank": 8,
+      "stats": {
+        "mag": 1,
+        "interval": 210,
+        "reload": 240,
+        "range": 420,
+        "damage": 48,
+        "bonus": 10
+      },
+      "evolution": {
+        "name": "Ogive thermobarique",
+        "weaponId": "weapon_m83_sadar",
+        "passiveId": "passive_magazine",
+        "weaponRank": 8,
+        "passiveRank": 3,
+        "chest": "elite",
+        "canonStatus": "gameplay_adaptation_not_canon"
+      },
+      "prototype_status": "prototype_tested",
+      "production_status": "planned",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "weapon_m41ae2",
+      "name": "Fusil lourd M41A-E2",
+      "source": "G13",
+      "canon": "licensed_game",
+      "sourceStatus": "game_seen",
+      "pattern": "burst",
+      "passive": "passive_stabilizer",
+      "maxRank": 8,
+      "stats": {
+        "mag": 40,
+        "interval": 22,
+        "reload": 120,
+        "range": 360,
+        "damage": 6,
+        "bonus": 2
+      },
+      "evolution": {
+        "name": "Rafale lourde",
+        "weaponId": "weapon_m41ae2",
+        "passiveId": "passive_stabilizer",
+        "weaponRank": 8,
+        "passiveRank": 3,
+        "chest": "elite",
+        "canonStatus": "gameplay_adaptation_not_canon"
+      },
+      "prototype_status": "prototype_tested",
+      "production_status": "planned",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "weapon_nostromo_incinerator",
+      "name": "Incinérateur du Nostromo",
+      "source": "F79",
+      "canon": "canon_film",
+      "sourceStatus": "film_seen",
+      "pattern": "cone",
+      "passive": "passive_fuel",
+      "maxRank": 8,
+      "stats": {
+        "mag": 24,
+        "interval": 16,
+        "reload": 110,
+        "range": 150,
+        "damage": 9,
+        "bonus": 3
+      },
+      "evolution": {
+        "name": "Torche de coursive",
+        "weaponId": "weapon_nostromo_incinerator",
+        "passiveId": "passive_fuel",
+        "weaponRank": 8,
+        "passiveRank": 3,
+        "chest": "elite",
+        "canonStatus": "gameplay_adaptation_not_canon"
+      },
+      "prototype_status": "prototype_tested",
+      "production_status": "planned",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "weapon_cattle_prod",
+      "name": "Aiguillon électrique",
+      "source": "F79",
+      "canon": "canon_film",
+      "sourceStatus": "film_seen",
+      "pattern": "melee",
+      "passive": "passive_circuits",
+      "maxRank": 8,
+      "stats": {
+        "mag": 1,
+        "interval": 40,
+        "reload": 1,
+        "range": 64,
+        "damage": 12,
+        "bonus": 3
+      },
+      "evolution": {
+        "name": "Décharge en arc",
+        "weaponId": "weapon_cattle_prod",
+        "passiveId": "passive_circuits",
+        "weaponRank": 8,
+        "passiveRank": 3,
+        "chest": "elite",
+        "canonStatus": "gameplay_adaptation_not_canon"
+      },
+      "prototype_status": "prototype_tested",
+      "production_status": "planned",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "weapon_fiorina_lead",
+      "name": "Plomb en fusion de la fonderie",
+      "source": "F92",
+      "canon": "canon_film",
+      "sourceStatus": "film_seen",
+      "pattern": "zone",
+      "passive": "passive_phosphor",
+      "maxRank": 8,
+      "stats": {
+        "mag": 4,
+        "interval": 70,
+        "reload": 120,
+        "range": 260,
+        "damage": 9,
+        "bonus": 3
+      },
+      "evolution": {
+        "name": "Coulée de la fonderie",
+        "weaponId": "weapon_fiorina_lead",
+        "passiveId": "passive_phosphor",
+        "weaponRank": 8,
+        "passiveRank": 3,
+        "chest": "elite",
+        "canonStatus": "gameplay_adaptation_not_canon"
+      },
+      "prototype_status": "prototype_tested",
+      "production_status": "planned",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "weapon_johner_gun",
+      "name": "Fusil de Johner",
+      "source": "F97",
+      "canon": "canon_film",
+      "sourceStatus": "to_verify",
+      "pattern": "spread",
+      "passive": "passive_precision",
+      "maxRank": 8,
+      "stats": {
+        "mag": 2,
+        "interval": 24,
+        "reload": 60,
+        "range": 210,
+        "damage": 9,
+        "bonus": 3
+      },
+      "evolution": {
+        "name": "Double détente",
+        "weaponId": "weapon_johner_gun",
+        "passiveId": "passive_precision",
+        "weaponRank": 8,
+        "passiveRank": 3,
+        "chest": "elite",
+        "canonStatus": "gameplay_adaptation_not_canon"
+      },
+      "prototype_status": "prototype_tested",
+      "production_status": "planned",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "weapon_auriga_pistol",
+      "name": "Pistolet de l'équipage du Betty",
+      "source": "F97",
+      "canon": "canon_film",
+      "sourceStatus": "to_verify",
+      "pattern": "pierce",
+      "passive": "passive_precision",
+      "maxRank": 8,
+      "stats": {
+        "mag": 10,
+        "interval": 22,
+        "reload": 70,
+        "range": 320,
+        "damage": 12,
+        "bonus": 4
+      },
+      "evolution": {
+        "name": "Tir de contrebandier",
+        "weaponId": "weapon_auriga_pistol",
+        "passiveId": "passive_precision",
+        "weaponRank": 8,
+        "passiveRank": 3,
+        "chest": "elite",
+        "canonStatus": "gameplay_adaptation_not_canon"
+      },
+      "prototype_status": "prototype_tested",
+      "production_status": "planned",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "weapon_prometheus_flamethrower",
+      "name": "Lance-flammes de l'expédition Prometheus",
+      "source": "P12",
+      "canon": "canon_film",
+      "sourceStatus": "film_seen",
+      "pattern": "cone",
+      "passive": "passive_fuel",
+      "maxRank": 8,
+      "stats": {
+        "mag": 22,
+        "interval": 18,
+        "reload": 140,
+        "range": 160,
+        "damage": 10,
+        "bonus": 3
+      },
+      "evolution": {
+        "name": "Purge stérile",
+        "weaponId": "weapon_prometheus_flamethrower",
+        "passiveId": "passive_fuel",
+        "weaponRank": 8,
+        "passiveRank": 3,
+        "chest": "elite",
+        "canonStatus": "gameplay_adaptation_not_canon"
+      },
+      "prototype_status": "prototype_tested",
+      "production_status": "planned",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "weapon_covenant_rifle",
+      "name": "Fusil d'assaut du Covenant",
+      "source": "C17",
+      "canon": "canon_film",
+      "sourceStatus": "to_verify",
+      "pattern": "burst",
+      "passive": "passive_stabilizer",
+      "maxRank": 8,
+      "stats": {
+        "mag": 30,
+        "interval": 20,
+        "reload": 100,
+        "range": 360,
+        "damage": 6,
+        "bonus": 2
+      },
+      "evolution": {
+        "name": "Rafale de colon",
+        "weaponId": "weapon_covenant_rifle",
+        "passiveId": "passive_stabilizer",
+        "weaponRank": 8,
+        "passiveRank": 3,
+        "chest": "elite",
+        "canonStatus": "gameplay_adaptation_not_canon"
+      },
+      "prototype_status": "prototype_tested",
+      "production_status": "planned",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "weapon_seegson_revolver",
+      "name": "Revolver de Sévastopol",
+      "source": "G14",
+      "canon": "licensed_game",
+      "sourceStatus": "game_seen",
+      "pattern": "pierce",
+      "passive": "passive_precision",
+      "maxRank": 8,
+      "stats": {
+        "mag": 6,
+        "interval": 40,
+        "reload": 130,
+        "range": 340,
+        "damage": 22,
+        "bonus": 5
+      },
+      "evolution": {
+        "name": "Balle magnum",
+        "weaponId": "weapon_seegson_revolver",
+        "passiveId": "passive_precision",
+        "weaponRank": 8,
+        "passiveRank": 3,
+        "chest": "elite",
+        "canonStatus": "gameplay_adaptation_not_canon"
+      },
+      "prototype_status": "prototype_tested",
+      "production_status": "planned",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "weapon_bolt_gun",
+      "name": "Pistolet à goujons",
+      "source": "G14",
+      "canon": "licensed_game",
+      "sourceStatus": "game_seen",
+      "pattern": "pierce",
+      "passive": "passive_magazine",
+      "maxRank": 8,
+      "stats": {
+        "mag": 3,
+        "interval": 60,
+        "reload": 140,
+        "range": 380,
+        "damage": 30,
+        "bonus": 6
+      },
+      "evolution": {
+        "name": "Goujon traversant",
+        "weaponId": "weapon_bolt_gun",
+        "passiveId": "passive_magazine",
+        "weaponRank": 8,
+        "passiveRank": 3,
+        "chest": "elite",
+        "canonStatus": "gameplay_adaptation_not_canon"
+      },
+      "prototype_status": "prototype_tested",
+      "production_status": "planned",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "weapon_molotov",
+      "name": "Cocktail Molotov",
+      "source": "G14",
+      "canon": "licensed_game",
+      "sourceStatus": "game_seen",
+      "pattern": "zone",
+      "passive": "passive_fuel",
+      "maxRank": 8,
+      "stats": {
+        "mag": 2,
+        "interval": 120,
+        "reload": 180,
+        "range": 250,
+        "damage": 8,
+        "bonus": 3
+      },
+      "evolution": {
+        "name": "Mur de flammes",
+        "weaponId": "weapon_molotov",
+        "passiveId": "passive_fuel",
+        "weaponRank": 8,
+        "passiveRank": 3,
+        "chest": "elite",
+        "canonStatus": "gameplay_adaptation_not_canon"
+      },
+      "prototype_status": "prototype_tested",
+      "production_status": "planned",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    },
+    {
+      "id": "weapon_pipe_bomb",
+      "name": "Bombe artisanale",
+      "source": "G14",
+      "canon": "licensed_game",
+      "sourceStatus": "game_seen",
+      "pattern": "rocket",
+      "passive": "passive_magazine",
+      "maxRank": 8,
+      "stats": {
+        "mag": 2,
+        "interval": 140,
+        "reload": 200,
+        "range": 260,
+        "damage": 30,
+        "bonus": 6
+      },
+      "evolution": {
+        "name": "Charge à clous",
+        "weaponId": "weapon_pipe_bomb",
+        "passiveId": "passive_magazine",
+        "weaponRank": 8,
+        "passiveRank": 3,
+        "chest": "elite",
+        "canonStatus": "gameplay_adaptation_not_canon"
+      },
+      "prototype_status": "prototype_tested",
+      "production_status": "planned",
+      "visual": "procedural_canvas_prototype",
+      "productionReady": false
+    }
+  ],
+  "weaponSources": {
+    "weapon_m41a": [
+      "F86"
+    ],
+    "weapon_m56": [
+      "F86"
+    ],
+    "weapon_m240": [
+      "F86"
+    ],
+    "weapon_pistol": [
+      "F86"
+    ],
+    "weapon_grenades": [
+      "F86"
+    ],
+    "weapon_sentry": [
+      "F86"
+    ],
+    "weapon_motion_tracker": [
+      "F86",
+      "F79"
+    ],
+    "weapon_apc_support": [
+      "F86"
+    ],
+    "weapon_flare": [
+      "ORI"
+    ],
+    "weapon_mines": [
+      "ORI"
+    ],
+    "weapon_em_pulse": [
+      "ORI"
+    ],
+    "weapon_acid_neutralizer": [
+      "ORI"
+    ],
+    "weapon_f44aa": [
+      "F24"
+    ],
+    "weapon_ithaca37": [
+      "F86"
+    ],
+    "weapon_u1_launcher": [
+      "F86"
+    ],
+    "weapon_m42a": [
+      "EXT"
+    ],
+    "weapon_m83_sadar": [
+      "EXT"
+    ],
+    "weapon_m41ae2": [
+      "G13"
+    ],
+    "weapon_nostromo_incinerator": [
+      "F79"
+    ],
+    "weapon_cattle_prod": [
+      "F79"
+    ],
+    "weapon_fiorina_lead": [
+      "F92"
+    ],
+    "weapon_johner_gun": [
+      "F97"
+    ],
+    "weapon_auriga_pistol": [
+      "F97"
+    ],
+    "weapon_prometheus_flamethrower": [
+      "P12"
+    ],
+    "weapon_covenant_rifle": [
+      "C17"
+    ],
+    "weapon_seegson_revolver": [
+      "G14"
+    ],
+    "weapon_bolt_gun": [
+      "G14"
+    ],
+    "weapon_molotov": [
+      "G14"
+    ],
+    "weapon_pipe_bomb": [
+      "G14"
+    ]
+  },
+  "crewSources": {
+    "marine": "ORI",
+    "dwayne_hicks": "F86",
+    "jenette_vasquez": "F86",
+    "mark_drake": "F86",
+    "william_hudson": "F86",
+    "ellen_ripley": "F86",
+    "sergeant_apone": "F86",
+    "robert_frost": "F86",
+    "cpl_dietrich": "F86",
+    "lieutenant_gorman": "F86",
+    "cpl_ferro": "F86",
+    "bishop": "F86",
+    "rain_carradine": "F24",
+    "annalee_call": "F97",
+    "walter": "C17",
+    "class_scout": "ORI",
+    "class_tech": "ORI"
+  },
+  "f86Sphere": [
+    "F86",
+    "EXT",
+    "G13",
+    "G21",
+    "ORI"
+  ],
+  "v126Tuning": {
+    "weapons": [
+      "weapon_nostromo_incinerator",
+      "weapon_fiorina_lead",
+      "weapon_johner_gun"
+    ],
+    "reason": "Armes de départ des Survies F79, F92 et F97 : bot vulnérable mort en moins de 80 s avec les valeurs v1.25 (référence Hadley : 148 à 335 s). Réglage de prototype, non validé par playtest (bible 159 §6)."
+  }
+}

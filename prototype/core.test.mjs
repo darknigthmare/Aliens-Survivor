@@ -29,14 +29,15 @@ test("corrupt or incompatible save is rejected",()=>{const s=create();const d=JS
 
 test("each playable weapon and its recipe resolve against the base Bible or the Romulus supplement",()=>{
   const romulus=read("rain-carradine.v120");
-  const weapons=[...read("weapons").weapons,romulus.weapon];
-  const skills=read("skills"),passives=[...skills.passives,romulus.passive],recipes=[...skills.evolutions,romulus.evolution];
+  const arsenal=read("franchise-arsenal.v125").weapons;
+  const weapons=[...read("weapons").weapons,romulus.weapon,...arsenal];
+  const skills=read("skills"),passives=[...skills.passives,romulus.passive],recipes=[...skills.evolutions,romulus.evolution,...arsenal.map(w=>w.evolution)];
   assert.deepEqual(new Set(Object.keys(WEAPON_DEFS)),new Set(weapons.map(w=>w.id)));
   for(const [id,w] of Object.entries(WEAPON_DEFS)){
     assert(weapons.some(x=>x.id===id&&x.passive===w.passive));
     assert(passives.some(x=>x.id===w.passive));
     assert(recipes.some(x=>x.weaponId===id&&x.passiveId===w.passive&&x.name===w.evolution));
-    assert.equal(create(1,id).p.mag,w.mag);
+    assert.equal(create(1,id,"mission_salvage").p.mag,w.mag);
   }
   assert.throws(()=>create(1,"unknown"));
   assert(read("enemies").enemies.some(x=>x.id==="xeno_spitter_extended"));

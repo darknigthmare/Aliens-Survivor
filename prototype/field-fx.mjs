@@ -1,5 +1,6 @@
 import {consumeField, isFieldAlert, observeField} from "./field-cues.mjs";
 import {playFieldSound, refreshFieldSettings, setFieldAmbience} from "./field-audio.mjs";
+import {playPatternSound, drawPatternCue, PATTERN_TICKS} from "./pattern-audio.mjs";
 
 // Muzzle sockets are measured from the firing torso PNGs at nominal game size.
 // In expedition mode one contract sprite pixel represents 0.052 metres.
@@ -7,7 +8,7 @@ const sockets = {f44aa:[22.8,-.4],pulse:[24.5,-1.9],smartgun:[33.8,3.8],pistol:[
 const visualTicks = {f44aa:8,pulse:10,smartgun:9,pistol:12,sentry:12,cannon:20,fire:19,metal:18,acid:29,blast:34,tracker:31,power:25,vent:23};
 const hiveTicks = {queenAwaken:42,queenWindup:24,queenTailWindup:27,queenCharge:28,queenTail:13,queenStagger:31,queenBreach:38,queenFall:62};
 const stationTicks={batonStrike:13,batonHit:11,empArm:18,empPulse:24,joeStun:17,joeWindup:31,joeImpact:10,seegsonRestore:32};
-Object.assign(visualTicks, hiveTicks, stationTicks);
+Object.assign(visualTicks, hiveTicks, stationTicks, Object.fromEntries(Object.entries(PATTERN_TICKS).map(([k, v]) => ["pat_" + k, v])));
 const soundFor = {vent:"door",trackerContact:"tracker",probe:"radio"};
 const scenes = new WeakMap();
 const tau = 2 * Math.PI;
@@ -162,7 +163,8 @@ function drawStationCue(ctx,e,t,reduced) {
 function drawCue(ctx,e,progress,reduced,unit) {
   ctx.save();ctx.translate(e.x,e.y);ctx.scale(unit,unit);
   ctx.globalAlpha *= 1-progress;
-  if (Object.hasOwn(stationTicks,e.id)) drawStationCue(ctx,e,progress,reduced);
+  if (e.id.startsWith("pat_")) { ctx.rotate(e.angle); drawPatternCue(ctx,e.id.slice(4),progress,reduced,e.tick); }
+  else if (Object.hasOwn(stationTicks,e.id)) drawStationCue(ctx,e,progress,reduced);
   else if (Object.hasOwn(hiveTicks,e.id)) drawHiveCue(ctx,e,progress,reduced);
   else if (sockets[e.id]) muzzle(ctx,e,progress,reduced);
   else if (e.id === "tracker" || e.id === "power") {
@@ -181,7 +183,8 @@ export function drawFieldFx(ctx,run,listener,unit=1) {
     if (e.zone !== run.zone) continue;
     const dx=(e.x-listener.x)/unit, dy=(e.y-listener.y)/unit;
     const distance=Math.hypot(dx,dy);
-    playFieldSound(soundFor[e.id] || e.id,dx/270,1/(1+(distance/220)**2));
+    if (e.id.startsWith("pat_")) playPatternSound(e.id.slice(4),dx/270,1/(1+(distance/220)**2));
+    else playFieldSound(soundFor[e.id] || e.id,dx/270,1/(1+(distance/220)**2));
     if (e.id === "smartgun" && run.crewId === "jenette_vasquez") e.socket=[33,8];
     if (e.id === "smartgun" && run.crewId === "mark_drake") e.socket=[33,6];
     if (e.id === "fire" && run.crewId === "ellen_ripley" && run.weaponId === "weapon_m240") e.socket=[25.9,1.8];

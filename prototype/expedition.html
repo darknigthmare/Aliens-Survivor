@@ -6,6 +6,12 @@
   <meta name="theme-color" content="#10191a">
   <title>Expéditions · Aliens: Survivor</title>
   <link rel="stylesheet" href="./expedition-hud.css">
+  <style>/* v1.24 : horde en monde ouvert (offres de montée de niveau) */
+  #horde-offers{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:8px;background:rgba(8,14,14,.92);border:1px solid #6f8f7c;padding:12px;border-radius:6px;z-index:5}
+  #horde-offers button{min-width:150px;padding:10px;text-align:left;white-space:normal}
+  #horde-offers small{display:block;opacity:.8}
+  #horde-offers[hidden]{display:none}
+  #expedition-kind{display:block;font-size:.72rem;opacity:.85}</style>
 </head>
 <body>
 <div class="signal-acquire" role="status"><span>Ouverture du canal de terrain…</span></div>
@@ -14,6 +20,7 @@
   <div class="field-vignette" aria-hidden="true"></div>
   <section class="mission-hud">
     <div class="location"><i class="uplink-icon" aria-hidden="true"></i><h1 id="world-name">Expédition</h1></div>
+    <small id="expedition-kind">Exploration libre · mode bonus · ni XP ni crédits</small>
     <p id="sector"></p>
     <div class="objective"><span class="label">Objectif</span><strong id="objective"></strong><span id="bearing"></span></div>
   </section>
@@ -23,6 +30,7 @@
   </nav>
   <aside class="transmissions" aria-label="Transmissions">
     <div id="uplink" hidden><label for="uplink-value">Liaison d’Opérations <b id="uplink-count"></b></label><progress id="uplink-value" max="100" value="0"></progress><p id="uplink-hint" aria-live="polite"></p></div>
+    <p id="horde-status" class="hint" hidden></p>
     <p id="swimmer-warning" hidden role="status"></p>
     <div id="andy-radio" hidden><img id="andy-portrait" alt=""><div><strong>Andy</strong><p id="andy-line"></p></div></div>
     <p id="thermal" hidden role="status"></p><p id="survey-weather" hidden></p>
@@ -39,6 +47,7 @@
     <button id="tracker" data-act="tracker" aria-pressed="false">Détecteur M314 <kbd>T</kbd></button>
     <button id="quiet" aria-pressed="false" hidden>Pas feutrés <kbd>C</kbd></button>
   </div>
+  <div id="horde-offers" role="dialog" aria-label="Montée de niveau" hidden></div>
   <div class="messages"><div id="toast" role="status"></div><span id="prompt"></span></div>
   <div class="touch-controls">
     <div class="dpad" aria-label="Déplacement"><button data-hold="up" aria-label="Avancer"><i aria-hidden="true"></i></button><button data-hold="left" aria-label="Gauche"><i aria-hidden="true"></i></button><button data-hold="down" aria-label="Reculer"><i aria-hidden="true"></i></button><button data-hold="right" aria-label="Droite"><i aria-hidden="true"></i></button></div>

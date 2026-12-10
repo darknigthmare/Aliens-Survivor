@@ -410,6 +410,9 @@ input {
   #still-auriga-galley{object-position:78% center}
 }
 
+/* v1.23 Carte de campagne (BL-COH-06b/c) */
+.campaign-note{font-size:.85rem;color:#a3b7af;margin:.3rem 0 .6rem}
+.campaign-bonus{font-size:.95rem;margin:1rem 0 .2rem}
 /* Title, studio ident and command terminal share the monitor's usable frame. */
 [hidden] {display:none!important}
 body {overflow:hidden}

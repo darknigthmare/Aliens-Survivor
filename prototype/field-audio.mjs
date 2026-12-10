@@ -184,3 +184,9 @@ export function playInterfaceCue(name) {
     }
   });
 }
+// v1.26 (BL-COH-39) : accès au contexte pour les sons synthétisés (pattern-audio.mjs). Rien n'est
+// renvoyé tant que le joueur n'a pas déverrouillé l'audio, que l'onglet est masqué ou que le volume est nul.
+export function fieldSynthBus() {
+  if (!context || context.state !== "running" || document.hidden || !volume) return null;
+  return {context, bus: background, reduced};
+}

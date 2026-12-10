@@ -14,6 +14,8 @@ const passage=inside("renaissance-passage","Jonction Remus–Romulus","ship",28,
   enemy("romulus_hugger",14.45,8.9),enemy("romulus_hugger",16.7,6.15),enemy("romulus_hugger",21,8.65)
 ],[[4.55,4.8,.4,.45]]);
 passage.backdrop="passage";
+// The only sector where « Pas feutrés » applies (decision of 5 December 2026, bible 153 §7).
+passage.quietSector=true;
 const lift=inside("renaissance-lift","Romulus · Monte-charge","industrial",28,14,[
   [1,5.55,25.5,3.3],[4.2,4.8,6,1.7],[9,8.6,4.7,1.65],[17.3,4.65,4.5,1.7],[22,5.1,4.5,4.25]
 ],[prop("callbox",11,9.72,1.08,1.37)],[mark(11,9.25,"Rappel du monte-charge"),mark(25,7,"Cabine de fret")]);

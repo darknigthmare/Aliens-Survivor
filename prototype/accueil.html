@@ -97,7 +97,29 @@
   <div class="panel-actions"><button class="minor" id="test-sound">Tester le son</button><button class="minor" id="settings-fullscreen">Plein écran</button></div>
 </dialog>
 <dialog id="theatres" aria-labelledby="theatres-title" class="panel">
-  <div class="panel-heading"><h2 id="theatres-title">Théâtres d’opérations</h2><button class="close" aria-label="Fermer la cartographie" data-close>×</button></div>
+  <div class="panel-heading"><h2 id="theatres-title">Carte de campagne</h2><button class="close" aria-label="Fermer la cartographie" data-close>×</button></div>
+  <p class="campaign-note">Choisissez un secteur, puis une Survie ou une Opération. Chaque lien ouvre le contrat avec horde, XP et montée de niveau.</p>
+  <ul class="destinations" id="campaign">
+    <li><a data-campaign="hadley" href="./index.html?contrat=mission_survival"><span>Hadley’s Hope · Survie (30 min)</span><small>LV-426 · secteur modulaire, élites, extraction à 25:00</small></a></li>
+    <li><a data-campaign="hadley" href="./index.html?contrat=mission_survival_apc"><span>Hadley’s Hope · Survie : convoi APC (40 min)</span><small>LV-426 · APC en soutien, extraction à bord à 35:00, crédits ×1,2</small></a></li>
+    <li><a data-campaign="hadley" href="./index.html?contrat=mission_extract"><span>Hadley’s Hope · Extraction (6 min)</span><small>LV-426 · partie courte</small></a></li>
+    <li><a data-campaign="hadley" href="./expedition.html?monde=hadley-horde"><span>Hadley’s Hope · Expédition de survie (15 min)</span><small>Monde ouvert · horde, XP et montée de niveau, tir automatique</small></a></li>
+    <li><a data-campaign="lv426-processor" href="./index.html?contrat=mission_queen_operation"><span>Processeur atmosphérique · Opération (15 min)</span><small>Chambre de la Reine · descente du monte-charge sous la horde</small></a></li>
+    <li><a data-campaign="auriga" href="./index.html?contrat=mission_betty_route"><span>USM Auriga · Opération (12 min)</span><small>Route de la Betty · hangar, soute et rampe sous la horde</small></a></li>
+    <li><a data-campaign="sevastopol" href="./index.html?contrat=mission_seegson_lockdown"><span>Sévastopol · Opération</span><small>Transit de maintenance</small></a></li>
+  </ul>
+  <h3 class="campaign-bonus">Survie par film</h3>
+  <p class="campaign-note">Une Survie par film : seules les menaces, armes et héros de ce film (plus les créations originales). Ennemis dessinés en Canvas procédural, marqués prototype.</p>
+  <ul class="destinations" id="film-survivals">
+    <li><a data-film="mission_survival_f79" href="./index.html?contrat=mission_survival_f79"><span>Survie : Nostromo (Alien, 1979)</span><small>30 min · horde du film, élite final à 24:00</small></a></li>
+    <li><a data-film="mission_survival_f92" href="./index.html?contrat=mission_survival_f92"><span>Survie : Fiorina 161 (Alien 3, 1992)</span><small>30 min · horde du film, élite final à 24:00</small></a></li>
+    <li><a data-film="mission_survival_f97" href="./index.html?contrat=mission_survival_f97"><span>Survie : Auriga (Alien Resurrection, 1997)</span><small>30 min · horde du film, élite final à 24:00</small></a></li>
+    <li><a data-film="mission_survival_p12" href="./index.html?contrat=mission_survival_p12"><span>Survie : LV-223 (Prometheus, 2012)</span><small>30 min · horde du film, élite final à 24:00</small></a></li>
+    <li><a data-film="mission_survival_c17" href="./index.html?contrat=mission_survival_c17"><span>Survie : Origae-6 (Alien: Covenant, 2017)</span><small>30 min · horde du film, élite final à 24:00</small></a></li>
+    <li><a data-film="mission_survival_f24" href="./index.html?contrat=mission_survival_f24"><span>Survie : Renaissance (Alien: Romulus, 2024)</span><small>30 min · horde du film, élite final à 24:00</small></a></li>
+  </ul>
+  <h3 class="campaign-bonus">Exploration libre · mode bonus</h3>
+  <p class="campaign-note">Conduite, vol et visite des lieux, visée manuelle. Hors des modes classés : ni XP, ni crédits de réquisition, ni montée de niveau.</p>
   <ul class="destinations">
     <li><a id="dest-renaissance" href="./expedition.html?monde=renaissance"><span>Station Renaissance</span><small>De Remus au monte-charge de Romulus</small></a></li>
     <li><a id="dest-hadley" href="./expedition.html?monde=hadley"><span>Hadley’s Hope</span><small>LV-426</small></a></li>

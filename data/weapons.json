@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "notes": "Evolution titles and recipes are original gameplay designs, not canonical weapons. Exact film props pending art audit.",
+  "notes": "Evolution titles and recipes are original gameplay designs, not canonical weapons. Exact film props pending art audit. prototype_status records the browser prototype only; production_status stays 'planned'.",
   "weapons": [
     {
       "id": "weapon_m41a",
@@ -41,7 +41,8 @@
           "views": [],
           "productionAllowed": false
         }
-      ]
+      ],
+      "prototype_status": "prototype_tested"
     },
     {
       "id": "weapon_m56",
@@ -72,7 +73,8 @@
           "views": [],
           "productionAllowed": false
         }
-      ]
+      ],
+      "prototype_status": "prototype_tested"
     },
     {
       "id": "weapon_m240",
@@ -103,7 +105,8 @@
           "views": [],
           "productionAllowed": false
         }
-      ]
+      ],
+      "prototype_status": "prototype_tested"
     },
     {
       "id": "weapon_sentry",
@@ -134,7 +137,8 @@
           "views": [],
           "productionAllowed": false
         }
-      ]
+      ],
+      "prototype_status": "prototype_tested"
     },
     {
       "id": "weapon_grenades",
@@ -165,7 +169,8 @@
           "views": [],
           "productionAllowed": false
         }
-      ]
+      ],
+      "prototype_status": "prototype_tested"
     },
     {
       "id": "weapon_pistol",
@@ -186,7 +191,8 @@
       "evidenceStatusV75": "no_multiview_approved",
       "productionReady": false,
       "refs": [],
-      "evidenceBlockerV75": "specific_model_unselected"
+      "evidenceBlockerV75": "specific_model_unselected",
+      "prototype_status": "prototype_tested"
     },
     {
       "id": "weapon_motion_tracker",
@@ -219,7 +225,8 @@
           "views": [],
           "productionAllowed": false
         }
-      ]
+      ],
+      "prototype_status": "prototype_tested"
     },
     {
       "id": "weapon_flare",
@@ -250,7 +257,8 @@
           "views": [],
           "productionAllowed": false
         }
-      ]
+      ],
+      "prototype_status": "prototype_tested"
     },
     {
       "id": "weapon_mines",
@@ -281,7 +289,8 @@
           "views": [],
           "productionAllowed": false
         }
-      ]
+      ],
+      "prototype_status": "prototype_tested"
     },
     {
       "id": "weapon_apc_support",
@@ -312,7 +321,8 @@
           "views": [],
           "productionAllowed": false
         }
-      ]
+      ],
+      "prototype_status": "prototype_tested"
     },
     {
       "id": "weapon_em_pulse",
@@ -333,7 +343,8 @@
       "evidenceStatusV75": "no_multiview_approved",
       "productionReady": false,
       "refs": [],
-      "evidenceBlockerV75": "original_gameplay_weapon_not_official_franchise"
+      "evidenceBlockerV75": "original_gameplay_weapon_not_official_franchise",
+      "prototype_status": "prototype_tested"
     },
     {
       "id": "weapon_acid_neutralizer",
@@ -354,7 +365,8 @@
       "evidenceStatusV75": "no_multiview_approved",
       "productionReady": false,
       "refs": [],
-      "evidenceBlockerV75": "original_gameplay_weapon_not_official_franchise"
+      "evidenceBlockerV75": "original_gameplay_weapon_not_official_franchise",
+      "prototype_status": "prototype_tested"
     }
   ],
   "evidencePolicyV75": {

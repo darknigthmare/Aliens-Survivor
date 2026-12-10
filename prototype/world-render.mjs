@@ -191,7 +191,7 @@ function enemy(ctx,e,state,art,i){
 
 export function drawScene(ctx,width,height,world,s,art,destination){
   if(world.id==="renaissance" && !art.renaissance) loadRenaissanceArt(art);
-  if(world.id==="hadley"&&!art.tiles.wetScree)loadHadleyArt(art);
+  if((world.site??world.id)==="hadley"&&!art.tiles.wetScree)loadHadleyArt(art);
   if(world.survey && !art.tiles.lv223_scree)loadSurveyArt(art);
   if(world.id==="auriga" && !art.tiles.auriga_bronze)loadAurigaArt(art);
   if(!world.unarmed && !world.survey && !art.marine)loadMarineWorldArt(art);
@@ -298,6 +298,17 @@ export function drawScene(ctx,width,height,world,s,art,destination){
     marker(ctx,ex.x,ex.y,liftClosed?"#b99167":"#a0e67e",c.scale,8);
   }
   s.enemies.forEach((e,i)=>{if(e.hp>0&&e.zone===s.zone&&e.hunt?.phase!=="attached"&&visible(e.x,e.y,6,6,c))enemy(ctx,e,s,art,i);});
+  // v1.24 Expédition de survie : contacts de la horde et traceurs du tir automatique.
+  if (s.horde) {
+    s.horde.enemies.forEach((e,i)=>{
+      if(e.zone!==s.zone||!visible(e.x,e.y,6,6,c))return;
+      if(e.elite){ctx.save();ctx.strokeStyle="#ff8a5c";ctx.lineWidth=Math.max(.08,2/c.scale);ctx.beginPath();ctx.arc(e.x,e.y,1.3,0,Math.PI*2);ctx.stroke();ctx.restore();}
+      ctx.save();if(e.elite){ctx.translate(e.x,e.y);ctx.scale(1.7,1.7);ctx.translate(-e.x,-e.y);}enemy(ctx,e,s,art,i);ctx.restore();
+    });
+    ctx.save();ctx.strokeStyle="rgba(255,214,120,.85)";ctx.lineWidth=Math.max(.05,1.2/c.scale);
+    for(const t of s.tracers??[]){ctx.beginPath();ctx.moveTo(t.x1,t.y1);ctx.lineTo(t.x2,t.y2);ctx.stroke();}
+    ctx.restore();
+  }
   for(const vehicle of s.vehicles)if(vehicle.zone===s.zone&&visible(vehicle.x,vehicle.y,40,40,c))drawVehicle(ctx,vehicle,art.vehicles);
   if(!v){
     const p=s.player;
@@ -340,7 +351,7 @@ export function drawScene(ctx,width,height,world,s,art,destination){
   }
   drawFieldFx(ctx,s,actor(s),.052);
   if(world.survey) drawSurveyField(ctx,world,s,c,refreshFieldSettings());
-  if (world.id==="hadley" && zone.exterior) drawHadleyRain(ctx,c,s.time);
+  if ((world.site??world.id)==="hadley" && zone.exterior) drawHadleyRain(ctx,c,s.time);
   ctx.restore();
   if(destination){
     const px=(destination.x-c.x)*c.scale,py=(destination.y-c.y)*c.scale;

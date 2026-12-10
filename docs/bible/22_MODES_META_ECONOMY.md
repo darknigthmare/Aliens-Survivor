@@ -1,5 +1,119 @@
-# 22 — Modes, progression et économie
-Survie standard 25 min, opération courte 6–12 min, défense, extraction civile, chasse de boss, infini, cinéma, Archives, défi quotidien seedé hors ligne, entraînement et sandbox QA. Coop P2 après validation solo ; XP partagée et budget de menace par joueur, réanimation bornée, pause coordonnée.
-Progression méta : dossiers, réquisitions, succès, déblocages de héros, chapitres, armes et variantes ; aucune vente de puissance, aucun gacha. Les améliorations permanentes sont plafonnées et désactivables en mode défi. Récompense de mission = objectifs + extraction + difficulté, sans encourager farming infini. Défaite conserve jalons explicitement acquis, pas le build de run.
-Défis : sans évolution, défense mobile, sauvetage, radar réduit, munitions tactiques, temps limité ; mutateurs combinables seulement si compatibles. Score versionné par règles, seed et difficulté. Classement local par défaut ; aucune promesse de serveur.
-Sauvegarde : profil, unlocks, réglages, run suspendue, version du contenu et générateur. Écriture atomique, backup précédent, import validé, migration non destructive. En cas de corruption proposer restauration et export, jamais effacement silencieux.
+# 22 — Modes, progression méta et économie
+
+**Version :** v1.24 (refonte de l'ébauche v0.3).
+Les sections marquées **[proto v1.23]** ou **[proto v1.24]** existent dans le prototype : profil, crédits, réquisitions, déblocages, score, Écarter et Passer (v1.23) ; dossiers, directives, niveau d'alerte et défi quotidien (v1.24). Le détail et les écarts sont en [156](156_META_OPERATION_V123.md) et [157](157_V124_CONTRATS_META.md). Le reste est une **spécification**.
+
+## 1. Modes
+
+| Mode | Rang (00_VISION §6) | Durée | Déblocage | Récompenses |
+| --- | --- | --- | --- | --- |
+| Survie | 1 | 30 min | Dès le départ (Hadley's Hope) | Crédits, dossiers, déblocages |
+| Opération | 2 | 12–18 min | Survivre 15 min dans le secteur | Dossiers de chapitre, héros |
+| Archives | 3 | Variable | Terminer une Survie dans 2 chapitres | Combinaisons croisées, galerie |
+| Infini | 1 (variante) | Illimitée | Extraire une fois de Hadley's Hope | Score uniquement |
+| Chasse | 2 | 8–15 min | Vaincre le boss du chapitre | Variantes d'évolution |
+| Défi quotidien **[proto v1.24]** | 1 (variante) | 30 min | Dès le départ | Seed partagée par date, Marine au M41A, sans réquisition ni directive, aucun crédit, meilleur score du jour local |
+| Exercices | 5 | < 3 min | Dès le départ | Aucune, sinon un succès |
+| Coop locale | P2 | — | Après validation solo | — |
+
+## 2. Monnaies
+
+| Monnaie | Source | Usage | Règle |
+| --- | --- | --- | --- |
+| **Crédits de réquisition** | Ennemis (faible), objectifs, extraction (×2), niveau d'alerte | Améliorations permanentes | Conservés même en cas de mort |
+| **Dossiers** **[proto v1.24]** | Premières découvertes : ennemi, arme, évolution, lieu (contrat, module de secteur, module de chambre) | Panneau « Dossier du Marine », recettes d'évolution découvertes | Unique par entrée, 300 au plus |
+| **Échantillons** (XP) | Ennemis | Montée de niveau en partie | Perdus à la fin |
+
+Aucune monnaie premium, aucun gacha, aucune publicité.
+
+## 3. Réquisitions permanentes **[proto v1.23]**
+
+> Décision du propriétaire (v1.24) : les valeurs réduites du prototype deviennent la référence. Le tableau ci-dessous les reprend ; le build de référence mesure un indice de puissance de 1,34 au maximum (plafond 1,35). Voir [156 §3](156_META_OPERATION_V123.md).
+
+Coût croissant ; chaque achat remboursable à tout moment. Désactivables en Défi.
+
+| Réquisition | Rangs | Effet par rang | Coût indicatif |
+| --- | ---: | --- | --- |
+| Entraînement physique | 5 | +3 PV max | 200 × rang |
+| Blindage M3 | 1 | −1 dégât reçu par coup | 400 |
+| Munitions perforantes | 5 | +2 % dégâts | 300 × rang |
+| Maintenance d'armes | 5 | −1,5 % intervalle de tir | 300 × rang |
+| Logistique avancée | 3 | +1 renouvellement des offres | 600 × rang |
+| Aimant de terrain | 3 | +15 % rayon de ramassage | 250 × rang |
+| Briefing | 5 | +3 % XP | 350 × rang |
+| Mise à l'écart | 3 | +1 « Écarter » par partie | 500 × rang |
+| Second souffle | 1 | 1 relevé par partie à 15 % PV | 2 000 |
+
+Plafond global : l'ensemble des réquisitions ne doit pas représenter plus de **+35 % de puissance effective** mesurée sur un build de référence. La difficulté Cauchemar les neutralise à 50 %.
+
+## 4. Déblocages (succès en jeu) **[proto v1.23 pour les 7 héros jouables, le M56 et le M240 ; proto v1.26 pour les 10 héros v1.25]**
+
+Les déblocages récompensent un **comportement**, pas du temps passé.
+
+| Déblocage | Condition |
+| --- | --- |
+| Hicks | Extraire de Hadley's Hope |
+| Vasquez | Éliminer 15 élites en une partie |
+| Drake | Atteindre le rang 8 du M56 |
+| Hudson | Survivre 10 min en ayant le détecteur équipé |
+| Ripley | Vaincre la Reine |
+| Apone | Extraire avec 6 armes équipées **[proto v1.26]** |
+| Frost | Tuer 200 ennemis avec des explosifs en une partie **[proto v1.26 : grenades, lance-grenades, roquettes, mines, frappes APC]** |
+| Dietrich | Soigner 300 PV avec la mallette en une partie **[proto v1.26 : mallette de terrain + Trousse de combat]** |
+| Gorman | Ouvrir 3 caisses de réquisition en une partie **[proto v1.26 : caisses communes de Survie]** |
+| Bishop | ~~Terminer une Opération sans perdre de PV à l'acide~~ → **Survivre 20 min avec le détecteur équipé** (ORI, v1.26). Les Opérations n'ont pas de statistiques de partie sauvegardées ; mesurer l'acide y aurait changé leur format de sauvegarde. Condition d'origine conservée comme cible (BL-COH-42) |
+| Ferro | Terminer la Route de la Betty (ORI, v1.26) |
+| Call | Gagner la Survie de l'Auriga (F97) (ORI, v1.26) |
+| Walter | Gagner la Survie d'Origae-6 (C17) (ORI, v1.26) |
+| Éclaireur (classe ORI) | Éliminer 1 500 contacts en une partie (ORI, v1.26) |
+| Technicien (classe ORI) | Porter une arme de soutien au rang 8 (ORI, v1.26) |
+| Rain | Débloquer le chapitre *Romulus* |
+| Arme M56 | Atteindre le niveau 20 |
+| Arme M240 | Brûler 30 œufs |
+| Sentinelle | Tenir un sas 60 s |
+| Évolutions | Les découvrir une fois : la recette apparaît dans les Archives |
+| Chapitre suivant | Extraire du chapitre précédent en Colonial Marine |
+
+## 5. Directives (avant la partie) **[proto v1.24, Survie et Extraction]**
+
+Une directive change les règles ; on en équipe jusqu'à 3 (débloquées par succès). Classement : **original**.
+
+| Directive | Effet | Déblocage (prototype) |
+| --- | --- | --- |
+| Silence radio | Pas de détecteur (kit détecteur et Hudson refusés) ; +25 % XP | Survivre 10 min dans une partie |
+| Munitions comptées | Recharge 2× plus longue ; +30 % dégâts | Éliminer 1 000 ennemis en une partie |
+| Lance-flammes seul | Seules les armes incendiaires sont proposées (M240 dans le prototype) | Débloquer le M240 |
+| Escouade | Démarrer avec une sentinelle ; −20 % PV | Débloquer Hicks |
+| Infestation | +50 % œufs ; facehuggers donnent 3 XP | Détruire 50 œufs en une partie |
+| Panne générale | Toute la carte en pénombre hors d'un halo autour du Marine ; fusées ×2 | Extraire d'une Survie |
+
+## 6. Niveau d'alerte (risque contre récompense)
+
+0 à 5, choisi avant la partie et augmenté par certains objectifs bruyants. Chaque niveau : +12 % d'apparitions, +8 % PV ennemis, +15 % crédits, +10 % XP. **[proto v1.24]** le choix 0–5 avant la partie (Survie et Extraction) applique ces quatre facteurs et majore le score ; la hausse par objectifs bruyants reste une spécification. L'alarme de 10 s des caisses d'Archives en est une forme locale.
+
+## 7. Score **[proto v1.24, alerte 0 à 5]**
+
+`score = ennemis × tier + objectifs × 500 + extraction × 2 000 + temps de survie × 10 × (1 + 0,2 × alerte)`. Versionné par règles, seed et difficulté. Classement local par défaut ; aucun serveur promis.
+
+## 8. Défaite
+
+La mort conserve crédits, dossiers et succès acquis pendant la partie. Elle ne conserve ni le niveau, ni les armes, ni les évolutions.
+
+## 9. Sauvegarde
+
+Profil, déblocages, réquisitions, réglages, partie suspendue, version du contenu. Écriture atomique, copie de secours, import validé, migration non destructive. En cas de corruption : restauration et export, jamais d'effacement silencieux.
+
+## 10. Critères d'acceptation
+
+- Un joueur débloque son deuxième héros en 1 à 3 parties.
+- Un nouveau profil peut terminer Hadley's Hope en Recrue sans aucune réquisition.
+- Toutes les conditions de déblocage sont affichées dans les Archives avant d'être remplies.
+- Rembourser toutes les réquisitions restitue exactement les crédits dépensés.
+
+## 11. Expéditions (décision du 5 décembre 2026)
+
+| Forme | Déblocage | Récompenses |
+| --- | --- | --- |
+| Expédition de survie | Extraire une fois du secteur concerné | Comme la Survie, ×1,2 crédits pour la durée plus longue |
+| Carte de campagne | Dès le départ | Aucune : c'est le menu des secteurs |
+| Exploration libre | Dès le départ | Dossiers de lieux uniquement ; ni XP ni crédits |

@@ -1,0 +1,196 @@
+{
+  "version": "v1.23",
+  "node": "v22.23.5",
+  "seeds": 10,
+  "enemyCap": 140,
+  "method": "Bot invulnérable placé au pupitre, tourne dans la moitié est de la chambre, ramasse les coffres, prend la première offre ; mesure jusqu'à la rupture de la grille.",
+  "limits": "Ne mesure ni l'évasion (le bot ne navigue pas vers le disjoncteur), ni la difficulté, ni la lisibilité.",
+  "acceptance": {
+    "BL-COH-02": {
+      "criterion": "au moins 10 montées de niveau avant la fin de la descente (≈ 12:30), sur chaque seed",
+      "passed": true
+    }
+  },
+  "rows": [
+    {
+      "seed": 2000,
+      "upgrades": 16,
+      "finalLevel": 17,
+      "levelAt": {
+        "180": 4,
+        "360": 7,
+        "540": 11,
+        "720": 17
+      },
+      "kills": 1596,
+      "peakEnemies": 53,
+      "elitesSpawned": 3,
+      "escapeAt": 721,
+      "durationToEscape": 721,
+      "damageTaken": 745,
+      "state": "run"
+    },
+    {
+      "seed": 9919,
+      "upgrades": 17,
+      "finalLevel": 18,
+      "levelAt": {
+        "180": 4,
+        "360": 7,
+        "540": 10,
+        "720": 18
+      },
+      "kills": 1610,
+      "peakEnemies": 50,
+      "elitesSpawned": 3,
+      "escapeAt": 721,
+      "durationToEscape": 721,
+      "damageTaken": 690,
+      "state": "run"
+    },
+    {
+      "seed": 17838,
+      "upgrades": 20,
+      "finalLevel": 21,
+      "levelAt": {
+        "180": 4,
+        "360": 7,
+        "540": 13,
+        "720": 21
+      },
+      "kills": 1600,
+      "peakEnemies": 63,
+      "elitesSpawned": 3,
+      "escapeAt": 721,
+      "durationToEscape": 721,
+      "damageTaken": 1870,
+      "state": "run"
+    },
+    {
+      "seed": 25757,
+      "upgrades": 18,
+      "finalLevel": 19,
+      "levelAt": {
+        "180": 4,
+        "360": 8,
+        "540": 11,
+        "720": 19
+      },
+      "kills": 1600,
+      "peakEnemies": 63,
+      "elitesSpawned": 3,
+      "escapeAt": 721,
+      "durationToEscape": 721,
+      "damageTaken": 1230,
+      "state": "run"
+    },
+    {
+      "seed": 33676,
+      "upgrades": 17,
+      "finalLevel": 18,
+      "levelAt": {
+        "180": 4,
+        "360": 7,
+        "540": 12,
+        "720": 18
+      },
+      "kills": 1591,
+      "peakEnemies": 51,
+      "elitesSpawned": 3,
+      "escapeAt": 721,
+      "durationToEscape": 721,
+      "damageTaken": 605,
+      "state": "run"
+    },
+    {
+      "seed": 41595,
+      "upgrades": 20,
+      "finalLevel": 21,
+      "levelAt": {
+        "180": 4,
+        "360": 8,
+        "540": 14,
+        "720": 21
+      },
+      "kills": 1584,
+      "peakEnemies": 62,
+      "elitesSpawned": 3,
+      "escapeAt": 721,
+      "durationToEscape": 721,
+      "damageTaken": 1996,
+      "state": "run"
+    },
+    {
+      "seed": 49514,
+      "upgrades": 16,
+      "finalLevel": 17,
+      "levelAt": {
+        "180": 4,
+        "360": 7,
+        "540": 10,
+        "720": 17
+      },
+      "kills": 1585,
+      "peakEnemies": 52,
+      "elitesSpawned": 3,
+      "escapeAt": 721,
+      "durationToEscape": 721,
+      "damageTaken": 667,
+      "state": "run"
+    },
+    {
+      "seed": 57433,
+      "upgrades": 17,
+      "finalLevel": 18,
+      "levelAt": {
+        "180": 4,
+        "360": 7,
+        "540": 10,
+        "720": 18
+      },
+      "kills": 1600,
+      "peakEnemies": 53,
+      "elitesSpawned": 3,
+      "escapeAt": 721,
+      "durationToEscape": 721,
+      "damageTaken": 658,
+      "state": "run"
+    },
+    {
+      "seed": 65352,
+      "upgrades": 16,
+      "finalLevel": 17,
+      "levelAt": {
+        "180": 4,
+        "360": 7,
+        "540": 11,
+        "720": 17
+      },
+      "kills": 1579,
+      "peakEnemies": 52,
+      "elitesSpawned": 3,
+      "escapeAt": 721,
+      "durationToEscape": 721,
+      "damageTaken": 627,
+      "state": "run"
+    },
+    {
+      "seed": 73271,
+      "upgrades": 18,
+      "finalLevel": 19,
+      "levelAt": {
+        "180": 4,
+        "360": 7,
+        "540": 11,
+        "720": 19
+      },
+      "kills": 1584,
+      "peakEnemies": 56,
+      "elitesSpawned": 3,
+      "escapeAt": 721,
+      "durationToEscape": 721,
+      "damageTaken": 1273,
+      "state": "run"
+    }
+  ]
+}

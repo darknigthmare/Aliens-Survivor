@@ -1,0 +1,302 @@
+{
+  "version": "v1.26",
+  "node": "v22.23.5",
+  "seedsPerFilm": 3,
+  "hordeSeeds": 5,
+  "method": "Bot vulnérable (jamais soigné par le script), pas de côté sur télégraphie (bond, charge, tir), répulsion des contacts à moins de 220 px (6 unités en monde ouvert), ramassage quand la voie est dégagée, capacité toutes les 50 s, offres classées vers l'évolution, tir automatique seul.",
+  "limits": "Un bot n'est pas un joueur : il ne vise pas, n'utilise ni portes ni objets, et son esquive est grossière. Le résultat indique un ordre de grandeur de difficulté, pas un équilibrage. Les playtests humains restent à faire (BL-COH-24/31/33).",
+  "acceptance": {
+    "BL-COH-32 (bot)": {
+      "criterion": "horde en monde ouvert : au moins 3 seeds sur 5 terminées par le bot vulnérable",
+      "passed": true,
+      "measured": "5/5"
+    },
+    "BL-COH-37 (bot)": {
+      "criterion": "mesure rapportée sur 3 seeds par Survie de film (pas de seuil fixé par la bible)",
+      "passed": true,
+      "measured": "F86 (référence Hadley) 0/3, F79 0/3, F92 0/3, F97 0/3, P12 2/3, C17 1/3, F24 0/3"
+    }
+  },
+  "films": [
+    {
+      "mission": "mission_survival",
+      "film": "F86 (référence Hadley)",
+      "survived": 0,
+      "runs": [
+        {
+          "seed": 2000,
+          "state": "dead",
+          "seconds": 148,
+          "level": 3,
+          "kills": 75,
+          "hp": 0,
+          "survived": false
+        },
+        {
+          "seed": 9919,
+          "state": "dead",
+          "seconds": 331,
+          "level": 7,
+          "kills": 243,
+          "hp": 0,
+          "survived": false
+        },
+        {
+          "seed": 17838,
+          "state": "dead",
+          "seconds": 335,
+          "level": 9,
+          "kills": 249,
+          "hp": 0,
+          "survived": false
+        }
+      ]
+    },
+    {
+      "mission": "mission_survival_f79",
+      "film": "F79",
+      "survived": 0,
+      "runs": [
+        {
+          "seed": 2000,
+          "state": "dead",
+          "seconds": 130,
+          "level": 6,
+          "kills": 68,
+          "hp": 0,
+          "survived": false
+        },
+        {
+          "seed": 9919,
+          "state": "dead",
+          "seconds": 180,
+          "level": 6,
+          "kills": 128,
+          "hp": 0,
+          "survived": false
+        },
+        {
+          "seed": 17838,
+          "state": "dead",
+          "seconds": 63,
+          "level": 4,
+          "kills": 22,
+          "hp": 0,
+          "survived": false
+        }
+      ]
+    },
+    {
+      "mission": "mission_survival_f92",
+      "film": "F92",
+      "survived": 0,
+      "runs": [
+        {
+          "seed": 2000,
+          "state": "dead",
+          "seconds": 167,
+          "level": 7,
+          "kills": 130,
+          "hp": 0,
+          "survived": false
+        },
+        {
+          "seed": 9919,
+          "state": "dead",
+          "seconds": 187,
+          "level": 5,
+          "kills": 148,
+          "hp": 0,
+          "survived": false
+        },
+        {
+          "seed": 17838,
+          "state": "dead",
+          "seconds": 69,
+          "level": 4,
+          "kills": 28,
+          "hp": 0,
+          "survived": false
+        }
+      ]
+    },
+    {
+      "mission": "mission_survival_f97",
+      "film": "F97",
+      "survived": 0,
+      "runs": [
+        {
+          "seed": 2000,
+          "state": "dead",
+          "seconds": 154,
+          "level": 5,
+          "kills": 95,
+          "hp": 0,
+          "survived": false
+        },
+        {
+          "seed": 9919,
+          "state": "dead",
+          "seconds": 166,
+          "level": 6,
+          "kills": 105,
+          "hp": 0,
+          "survived": false
+        },
+        {
+          "seed": 17838,
+          "state": "dead",
+          "seconds": 287,
+          "level": 7,
+          "kills": 198,
+          "hp": 0,
+          "survived": false
+        }
+      ]
+    },
+    {
+      "mission": "mission_survival_p12",
+      "film": "P12",
+      "survived": 2,
+      "runs": [
+        {
+          "seed": 2000,
+          "state": "dead",
+          "seconds": 444,
+          "level": 10,
+          "kills": 454,
+          "hp": 0,
+          "survived": false
+        },
+        {
+          "seed": 9919,
+          "state": "run",
+          "seconds": 1501,
+          "level": 43,
+          "kills": 6909,
+          "hp": 100,
+          "survived": true
+        },
+        {
+          "seed": 17838,
+          "state": "run",
+          "seconds": 1501,
+          "level": 39,
+          "kills": 7148,
+          "hp": 100,
+          "survived": true
+        }
+      ]
+    },
+    {
+      "mission": "mission_survival_c17",
+      "film": "C17",
+      "survived": 1,
+      "runs": [
+        {
+          "seed": 2000,
+          "state": "dead",
+          "seconds": 909,
+          "level": 28,
+          "kills": 1741,
+          "hp": 0,
+          "survived": false
+        },
+        {
+          "seed": 9919,
+          "state": "run",
+          "seconds": 1501,
+          "level": 41,
+          "kills": 4667,
+          "hp": 97,
+          "survived": true
+        },
+        {
+          "seed": 17838,
+          "state": "dead",
+          "seconds": 336,
+          "level": 10,
+          "kills": 270,
+          "hp": 0,
+          "survived": false
+        }
+      ]
+    },
+    {
+      "mission": "mission_survival_f24",
+      "film": "F24",
+      "survived": 0,
+      "runs": [
+        {
+          "seed": 2000,
+          "state": "dead",
+          "seconds": 174,
+          "level": 4,
+          "kills": 123,
+          "hp": 0,
+          "survived": false
+        },
+        {
+          "seed": 9919,
+          "state": "dead",
+          "seconds": 110,
+          "level": 3,
+          "kills": 56,
+          "hp": 0,
+          "survived": false
+        },
+        {
+          "seed": 17838,
+          "state": "dead",
+          "seconds": 340,
+          "level": 10,
+          "kills": 286,
+          "hp": 0,
+          "survived": false
+        }
+      ]
+    }
+  ],
+  "horde": [
+    {
+      "seed": 11,
+      "result": "complete",
+      "seconds": 909,
+      "level": 24,
+      "kills": 2273,
+      "hp": 100
+    },
+    {
+      "seed": 7930,
+      "result": "complete",
+      "seconds": 913,
+      "level": 21,
+      "kills": 1632,
+      "hp": 100
+    },
+    {
+      "seed": 15849,
+      "result": "complete",
+      "seconds": 907,
+      "level": 24,
+      "kills": 2475,
+      "hp": 100
+    },
+    {
+      "seed": 23768,
+      "result": "complete",
+      "seconds": 952,
+      "level": 23,
+      "kills": 1998,
+      "hp": 100
+    },
+    {
+      "seed": 31687,
+      "result": "complete",
+      "seconds": 906,
+      "level": 24,
+      "kills": 2264,
+      "hp": 100
+    }
+  ]
+}
