@@ -170,3 +170,14 @@ input[type=range] { width: 100%; }
 }
 
 .signal-acquire{position:fixed;inset:0;z-index:8;display:grid;place-items:center;background:#080e10;color:#b9ccbc;font:600 12px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase}.signal-acquire span{padding:12px 18px;border-left:2px solid #b9cc91}
+
+/* Les cartes suspendent la horde : sélection clavier, manette et tactile. */
+#horde-offers { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; gap: 8px; background: rgba(8,14,14,.96); border: 1px solid #6f8f7c; padding: 12px; border-radius: 6px; z-index: 5; width: min(660px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); overflow-y: auto; }
+#horde-offers button { flex: 1; min-width: 0; padding: 10px; text-align: left; white-space: normal; }
+#horde-offers small { display: block; opacity: .8; }
+#expedition-kind { display: block; font-size: .72rem; opacity: .85; }
+#horde-offers button:focus-visible { background: #293a32; outline-offset: -3px; }
+#horde-orders { font-size: .75rem; line-height: 1.35; }
+@media (max-width: 620px) and (min-height: 521px) {
+  #horde-offers { flex-direction: column; }
+}

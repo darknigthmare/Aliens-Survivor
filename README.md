@@ -2,6 +2,8 @@
 
 **[Jouer en ligne](https://aliens-survivor-nine.vercel.app/)**
 
+**Prototype v1.27 — Bishop, navigation et poses de mort du Guerrier.** Les nouveaux secteurs laissent passer les grandes créatures ; les anciennes sauvegardes gardent leur grille. Bishop se débloque en terminant une Opération sans dégâts d'acide. L'Expédition de survie guide le repli et les cartes sont sélectionnables à la manette. Trois nouveaux PNG de chute/dépouille sont intégrés ; sept erreurs d'attribution des Dossiers sont corrigées. **387 tests réussis**, contrôles navigateur aux trois formats. La revue artistique 1:1 et les autres sprites manquants restent ouverts. [Livraison et limites](docs/bible/160_V127_NAVIGATION_BISHOP_GUERRIER.md)
+
 **Édition Poste d’opérations · Habillage et décors v1.22 · Base de jeu v1.20**
 
 « **Darknigthmare kingdoms Games** — **Présente** » ouvre le jeu, suivi de « A fan game by Darknigthmare », puis de l’écran titre. **Commencer** mène au menu principal. **Opérations** donne accès aux briefings illustrés, **Contrats de survie** au choix du contrat et de l’équipement, et **Cartographie** aux expéditions. En mission, ouvrez la pause avec **Échap** ou le bouton à l’écran. Le plein écran du navigateur est disponible dans le menu principal et en mission.

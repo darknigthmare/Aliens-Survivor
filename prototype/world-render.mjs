@@ -8,6 +8,7 @@ import {refreshFieldSettings} from "./field-audio.mjs";
 import {drawFieldFx,drawHadleyRain} from "./field-fx.mjs";
 import {actor, activeVehicle, getZone, objectivePoint, WARRIOR_METRES_PER_PIXEL} from "./world-engine.mjs";
 import {drawWarrior,loadWarriorSprites} from "./warrior.mjs";
+import {hordeReady} from "./world-horde.mjs";
 import {trackerScan} from "./world-tracker.mjs";
 import {WEAPON_DEFS} from "./core.mjs";
 import {drawVehicle,loadVehicleArt,VEHICLE_TYPES} from "./world-vehicles.mjs";
@@ -270,7 +271,7 @@ export function drawScene(ctx,width,height,world,s,art,destination){
       drawHiveModule(ctx,art.hive,piece.kind,piece.x,piece.y,piece.width);
   }
   for(const p of zone.portals)if(visible(p.x,p.y,2,2,c))marker(ctx,p.x,p.y,p.requires!==undefined && !s.checked.includes(p.requires)?"#ae8778":"#91e2d3",c.scale,5);
-  for(let i=0;i<world.objectives.length;i++){
+  for(let i=0;!world.horde && i<world.objectives.length;i++){
     const o=objectivePoint(world,s,i);if(o.zone===s.zone&&!s.checked.includes(i))marker(ctx,o.x,o.y,"#ffbc64",c.scale,8);
   }
   if(zone.id===andyStation.zone) {
@@ -294,7 +295,7 @@ export function drawScene(ctx,width,height,world,s,art,destination){
   }
   const ex=world.extraction;
   if(ex.zone===s.zone) {
-    const liftClosed=world.id==="renaissance" && (!s.checked.includes(2) || liftWait(s)>0);
+    const liftClosed=world.horde ? !hordeReady(s) : world.id==="renaissance" && (!s.checked.includes(2) || liftWait(s)>0);
     marker(ctx,ex.x,ex.y,liftClosed?"#b99167":"#a0e67e",c.scale,8);
   }
   s.enemies.forEach((e,i)=>{if(e.hp>0&&e.zone===s.zone&&e.hunt?.phase!=="attached"&&visible(e.x,e.y,6,6,c))enemy(ctx,e,s,art,i);});
@@ -384,7 +385,7 @@ export function drawChart(ctx,w,h,world,s,z,goal,view,labels=false){
   ctx.fillStyle="#7c9290";for(const b of z.walls)ctx.fillRect(...b);
   for(const p of z.props)if(p.kind==="water"){ctx.fillStyle="#43616c";ctx.fillRect(p.x-p.w/2,p.y-p.h/2,p.w,p.h);}
   for(const p of z.portals)marker(ctx,p.x,p.y,"#80d8ce",scale,3.5);
-  for(let i=0;i<world.objectives.length;i++){
+  for(let i=0;!world.horde && i<world.objectives.length;i++){
     const o=objectivePoint(world,s,i);if(!s.checked.includes(i)&&o.zone===z.id)marker(ctx,o.x,o.y,"#f0b566",scale,4);
   }
   for(const v of s.vehicles)if(v.zone===z.id)marker(ctx,v.x,v.y,"#a4b9ee",scale,4);

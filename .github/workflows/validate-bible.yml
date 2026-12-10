@@ -568,3 +568,6 @@ jobs:
           name: Aliens-Survivor-assets-v120
           path: /tmp/Aliens-Survivor-assets-v120/
           if-no-files-found: error
+
+      - name: Validate v1.27 Warrior remains and source provenance
+        run: python3 scripts/validate_warrior_remains_v127.py

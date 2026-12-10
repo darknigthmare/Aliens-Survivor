@@ -1,5 +1,5 @@
 // Versioned local save. Never stores API credentials or external assets.
-import {ARCHIVE_REMAINS,COLS,ROWS,weaponDefinition,SPITTER_STRIDE,initialSpitterMotion,WARRIOR,WARRIOR_DIRECTIONS,warriorDirection,initialWarriorMotion,CONTAINMENT,HUGGER_MOTION,initialHuggerMotion,create,restoreGrid,fits,floor,DOOR_DEFS,WEAPON_DEFS,ENEMY_CAP,SLOT_CAP,PASSIVE_IDS,passiveSlots,ELITE_TIMES,TICK,TILE,MISSION_DEFS,CACHE_DEFS,FREIGHT_STACKS,RAIL_TRACKS,rebuildNav} from "./core.mjs";
+import {WARRIOR_REMAINS,ARCHIVE_REMAINS,COLS,ROWS,weaponDefinition,SPITTER_STRIDE,initialSpitterMotion,WARRIOR,WARRIOR_DIRECTIONS,warriorDirection,initialWarriorMotion,CONTAINMENT,HUGGER_MOTION,initialHuggerMotion,create,restoreGrid,fits,floor,DOOR_DEFS,WEAPON_DEFS,ENEMY_CAP,SLOT_CAP,PASSIVE_IDS,passiveSlots,ELITE_TIMES,TICK,TILE,MISSION_DEFS,CACHE_DEFS,FREIGHT_STACKS,RAIL_TRACKS,rebuildNav} from "./core.mjs";
 import {QUEEN_MISSION,QUEEN_OPERATION,isQueenSite,OPERATION,queenDefenseTicks,NEST} from "./queen-site.mjs";
 import {SEEGSON_MISSION,BATON,STATION,SEEGSON_UPGRADES,joeWindup} from "./seegson-contract.mjs";
 import {carriesFieldCase,newFieldCase,validFieldCase,fieldCaseOffer} from "./field-case.mjs";
@@ -18,6 +18,7 @@ import {BETTY_MISSION,BETTY} from "./betty.mjs";
 import {layout,eligibleEvolutions,enemyCap,levelTools,banishable,ARC_FLIGHT_MAX,ARC_BLAST_MAX} from "./core.mjs";
 import {META_MISSIONS,META_CAPS,emptyMeta,validRunMeta} from "./meta.mjs";
 import {emptyRules,validRules,rulesAllowKit} from "./rules.mjs";
+import {isOperation,newOperationStats,validOperationStats} from "./operation-stats.mjs";
 export const SAVE_KEY="aliens-survivor-prototype-v1";
 const VERSION=5,LAYOUT_REVISION=2,MAX_CHARS=2000000;
 const omitted=new Set(["grid","nav","navLarge","navOrigin"]);
@@ -104,6 +105,8 @@ export function restoreRun(raw){
   }
   if (carriesNoisemaker(d.missionId) && !Object.hasOwn(d,"noisemaker")) d.noisemaker=noisemakerKit();
   if (d.missionId==="mission_salvage" && !Object.hasOwn(d,"archiveRemains")) d.archiveRemains=[];
+  // v1.27: older runs did not retain Warrior bodies. They resume without cosmetic history.
+  if (!Object.hasOwn(d,"warriorRemains")) d.warriorRemains=[];
   // v1.21: hero ability state. Older saves start with the ability ready.
   if (!Object.hasOwn(d,"hero")) d.hero=heroState();
   // v1.22: Survie sector, conduit ambushes, common crates. A v1.21 Survie keeps the authored map.
@@ -114,12 +117,19 @@ export function restoreRun(raw){
   if (!Object.hasOwn(d,"ventAlerts")) d.ventAlerts=[];
   if (!Object.hasOwn(d,"crates")) d.crates=[];
   if (!Object.hasOwn(d,"magnetUntil")) d.magnetUntil=0;
+  if (isOperation(d.missionId)) {
+    // Anciennes Opérations : l'historique de dégâts n'existait pas. La reprise reste jouable,
+    // mais ne peut pas prouver le succès « sans acide », même si la fin est indemne.
+    if (!Object.hasOwn(d,"operationStats")) d.operationStats=newOperationStats(false);
+    require(validOperationStats(d.operationStats),"statistiques d'Opération");
+  }
   const base=create(1,d.weaponId,d.missionId,d.crewId,{meta:d.meta,rules:d.rules}),expected=Object.keys(plain(base));
   require(expected.every(k=>Object.hasOwn(d,k))&&Object.keys(d).length===expected.length,"champs");
   require(validHeroState(d.hero,d.tick),"capacité du héros");
   if (isSurvival(d.missionId)) {
     const sc=d.sector;
-    require(record(sc)&&Object.keys(sc).length===2&&Array.isArray(sc.modules)&&Array.isArray(sc.barricades)&&
+    require(record(sc)&&((Object.keys(sc).length===2&&!Object.hasOwn(sc,"revision"))||
+      (Object.keys(sc).length===3&&sc.revision===2))&&Array.isArray(sc.modules)&&Array.isArray(sc.barricades)&&
       sc.barricades.every(b=>Array.isArray(b)&&b.length===2&&b.every(integer))&&
       ((sc.modules.length===0&&sc.barricades.length===0)||validSector(layout(),sc.modules,sc.barricades,planOfSector(d.missionId,sc))),"secteur de Survie");
   } else require(d.sector===null,"secteur");
@@ -306,6 +316,17 @@ export function restoreRun(raw){
     if(e.type==="ori_rail_climber")require(integer(e.railIndex)&&e.railIndex<RAIL_TRACKS.length&&[0,1].includes(e.railTarget)&&finite(e.railAngle)&&integer(e.railWindup)&&e.railWindup<=23&&integer(e.railTicks)&&e.railTicks<=15&&integer(e.railReady),"grimpeur de rails");
     if(e.type==="ori_vacuum_stowaway")require(finite(e.hatchAngle)&&integer(e.hatchWindup)&&e.hatchWindup<=40&&integer(e.hatchTicks)&&e.hatchTicks<=20&&integer(e.hatchReady),"intrus de soute");
     if(e.finalElite!==undefined)require(e.type==="elite"&&typeof e.finalElite==="boolean","élite");if(e.enrageAt!==undefined||e.enraged!==undefined)require(e.type==="elite"&&isSurvival(d.missionId)&&integer(e.enrageAt)&&typeof e.enraged==="boolean","frénésie");if(e.stunUntil!==undefined)require(integer(e.stunUntil),"étourdissement");enemyIds.add(e.id);}
+  require(Array.isArray(s.warriorRemains) && s.warriorRemains.length<=Math.min(WARRIOR_REMAINS.cap,s.kills),"dépouilles du Guerrier");
+  let previousWarriorTick=-1;
+  for (const body of s.warriorRemains) {
+    require(record(body) && Object.keys(body).sort().join()==="at,heading,id,x,y" && point(body) &&
+      body.x>=0 && body.y>=0 && body.x<COLS*TILE && body.y<ROWS*TILE &&
+      integer(body.id) && body.id>0 && body.id<s.nextId && !enemyIds.has(body.id) &&
+      finite(body.heading) && Math.abs(body.heading)<=Math.PI && integer(body.at) &&
+      body.at>=previousWarriorTick && body.at<=s.tick && s.tick-body.at<WARRIOR_REMAINS.lifetime,"dépouille du Guerrier");
+    previousWarriorTick=body.at;
+    enemyIds.add(body.id);
+  }
   if (s.missionId==="mission_salvage") {
     const bodies=s.archiveRemains;
     require(Array.isArray(bodies) && bodies.length<=Math.min(ARCHIVE_REMAINS.cap,s.kills),"dépouilles du dépôt");

@@ -16,6 +16,7 @@ import {beginWorld,decodeWorld,encodeWorld,activeVehicle,actor,getZone,interact,
 import {loadWorldArt,drawScene,drawChart,mapProjection} from "./world-render.mjs";
 import {loadProfile,saveProfile,recordPlaceDossiers} from "./meta.mjs";
 import {worldDossier,zoneDossier} from "./dossier-sheets.mjs";
+import {hordeOrders} from "./horde-navigation.mjs";
 
 prepareOfflineNavigation(()=>{
   const results = {};
@@ -31,6 +32,7 @@ const firstWorld=worlds.find(w=>w.id===new URL(location.href).searchParams.get("
 const screen=$("screen"),ctx=screen.getContext("2d"),keys=new Set(),touches=new Map(),art=loadWorldArt(firstWorld);
 const pauseMenu=$("field-pause");
 const standardCommands=$("field-commands").textContent;
+const standardPadCommands=$("field-pad-commands").textContent;
 let trackerViewer,fieldPad=null,padInUse=false,lastPaint=-Infinity;
 let saveBaseline=null, saveProblem="", storageFailed=false;
 let world,s,camera,paused=false,choice="next",custom=null,points=[],lastTime=0,acc=0,lastHud=0,lastSave=0,toastUntil=0,pointer=null,mouseFire=false;
@@ -69,15 +71,17 @@ function load(worldNext,reset=false,reload=false){
   try{saveBaseline=localStorage.getItem(key(world.id));}catch{}
   if(!reset && saveBaseline!==null)restored=decodeWorld(saveBaseline,world);
   s=restored||beginWorld(world);choice="next";custom=null;paused=false;pointer=null;acc=0;
-  document.querySelector('[data-hold="fire"]').hidden=!!world.unarmed;
+  document.querySelector('[data-hold="fire"]').hidden=!!world.unarmed||!!world.horde;
   document.querySelector('[data-hold="fire"]').textContent=world.survey?"Sonde PUP":"Tirer";
   $("quiet").hidden=world.id!=="renaissance";
   if(world.id==="renaissance" && !$("andy-portrait").getAttribute("src"))
     $("andy-portrait").src=new URL("../assets/characters/andy_renaissance/portrait.webp",import.meta.url);
   $("quiet").setAttribute("aria-pressed","false");
-  $("field-commands").textContent=world.id==="renaissance"?"Flèches, ZQSD ou WASD pour avancer, Maj pour courir. E actionne les commandes et franchit les sas. Après le réglage thermique, maintenez C ou activez Pas feutrés pour avancer en silence. Évitez de toucher les facehuggers.":world.unarmed?"Déplacez-vous avec ZQSD, WASD ou les flèches. Maj accélère la nage. E active les commandes et franchit les passages. Dans les cuisines, rejoignez les puits d’air avant de manquer de souffle. Quand le xénomorphe replie sa queue, nagez de côté ou passez derrière un îlot. M ouvre le plan.":world.survey
+  $("field-commands").textContent=world.horde?"Flèches, ZQSD ou WASD pour avancer. Maj pour courir. Le M41A tire automatiquement à pied. Choisissez une amélioration avec 1–3, les flèches puis Entrée, ou un clic. Tenez 15:00 puis rejoignez la plateforme coloniale pour une extraction automatique. E franchit les accès ; M ouvre le plan, Échap met en pause.":world.id==="renaissance"?"Flèches, ZQSD ou WASD pour avancer, Maj pour courir. E actionne les commandes et franchit les sas. Après le réglage thermique, maintenez C ou activez Pas feutrés pour avancer en silence. Évitez de toucher les facehuggers.":world.unarmed?"Déplacez-vous avec ZQSD, WASD ou les flèches. Maj accélère la nage. E active les commandes et franchit les passages. Dans les cuisines, rejoignez les puits d’air avant de manquer de souffle. Quand le xénomorphe replie sa queue, nagez de côté ou passez derrière un îlot. M ouvre le plan.":world.survey
     ?"Déplacez-vous avec les flèches, ZQSD ou WASD. Maj pour courir. Clic ou Espace pour sonder. E pour enregistrer un relevé ou franchir un sas. M ouvre la carte, Échap met en pause."
     :standardCommands;
+  $("field-pad-commands").textContent=world.horde?"Manette · Stick gauche pour avancer, RB / R1 pour courir. Tir automatique à pied. À la montée de niveau, croix directionnelle pour choisir puis A / Croix pour valider. Affichage / Create ouvre la carte, Menu / Options la pause. A / Croix franchit les accès, X / Carré embarque, Y / Triangle sort le détecteur.":standardPadCommands;
+  shownOffers="";
   clearInputs();$("run").setAttribute("aria-pressed","false");$("world-select").value=world.id;$("world-name").textContent=world.name;$("description").textContent=world.description;
   const url=new URL(location.href);url.searchParams.set("monde",world.id);
   try{history.replaceState(null,"",url);}catch{}
@@ -90,11 +94,11 @@ function load(worldNext,reset=false,reload=false){
 function destinations(){
   points=[];
   for(const [i,v] of s.vehicles.entries())points.push({zone:v.zone,x:v.x,y:v.y,label:VEHICLE_TYPES[v.kind].label,vehicle:i});
-  for(let i=0;i<world.objectives.length;i++)if(!s.checked.includes(i))points.push(objectivePoint(world,s,i));
+  for(let i=0;!world.horde && i<world.objectives.length;i++)if(!s.checked.includes(i))points.push(objectivePoint(world,s,i));
   for(const zone of world.zones)for(const lm of zone.landmarks||[])points.push({...lm,zone:zone.id});
   points.push(world.extraction);
   const select=$("waypoint"),previous=select.selectedOptions[0]?.textContent;
-  select.replaceChildren();option(select,"next","Suivre les objectifs");
+  select.replaceChildren();option(select,"next",world.horde?"Repli vers la plateforme":"Suivre les objectifs");
   points.forEach((p,i)=>option(select,String(i),p.label+" · "+getZone(world,p.zone).name));
   if(custom)option(select,"custom","Repère personnel");
   if(choice!=="next" && choice!=="custom"){
@@ -122,12 +126,13 @@ function hordeHud(){
   const h=s.horde,clock=t=>String(Math.floor(t/60)).padStart(2,"0")+":"+String(Math.floor(t%60)).padStart(2,"0");
   const text=(h.elapsed>=HORDE.duration?"Dropship en attente · rejoignez la plateforme coloniale":"Horde "+clock(h.elapsed)+" / "+clock(HORDE.duration))+" · Niv. "+h.level+" · XP "+h.xp+"/"+hordeNeeded(h.level)+" · Éliminations "+h.kills+" · Contacts "+h.enemies.length;
   if(status.textContent!==text)status.textContent=text;
-  const key=h.offers.join();
+  const key=h.level+"|"+h.offers.map(id=>id+":"+h.ranks[id]).join();
   if(key===shownOffers)return;
   shownOffers=key;panel.replaceChildren();
   h.offers.forEach((id,i)=>{const u=HORDE_UPGRADES[id],b=document.createElement("button");b.type="button";
     b.append((i+1)+" · "+u.label);const small=document.createElement("small");small.textContent=u.effect+(id==="heal"?"":" · rang "+(h.ranks[id]+1)+"/"+u.max);b.append(small);
-    b.onclick=()=>{chooseHorde(s,i);hordeHud();persist();};panel.append(b);});
+    b.onclick=()=>{chooseHorde(s,i);clearInputs();hordeHud();persist();if(!s.horde.offers.length)screen.focus({preventScroll:true});};panel.append(b);});
+  if(h.offers.length && !paused && !$("atlas").open)panel.querySelector("button")?.focus({preventScroll:true});
 }
 function hud(){
   hordeHud();
@@ -145,10 +150,13 @@ function hud(){
   $("health").textContent=s.hp+" %";
   $("health-gauge").value=s.hp;
   $("health").closest(".vitals").classList.toggle("critical",s.hp<=30);
-  $("objective").textContent=s.result==="complete" ? "Extraction réussie" : goal.label;
+  const orders=hordeOrders(world,s);
+  $("horde-orders").hidden=!orders;
+  if(orders)$("horde-orders").textContent=orders.instruction;
+  $("objective").textContent=s.result==="complete" ? "Extraction réussie" : orders && choice==="next" ? orders.objective : goal.label;
   $("bearing").textContent=via?(goal.zone===s.zone?"Destination":"Passage vers "+getZone(world,via.to).name)+" · "+meters(Math.hypot(via.x-pos.x,via.y-pos.y)):"";
   if(s.result==="complete") $("bearing").textContent="";
-  $("progress").textContent=s.checked.length+" / "+(oldBoarding?4:world.objectives.length)+" objectifs · "+s.visited.length+" / "+(oldBoarding?4:world.zones.length)+" secteurs visités";
+  $("progress").textContent=orders?orders.progress:s.checked.length+" / "+(oldBoarding?4:world.objectives.length)+" objectifs · "+s.visited.length+" / "+(oldBoarding?4:world.zones.length)+" secteurs visités";
   $("breath").hidden=!z.airWells;
   if(z.airWells) {
     const left=Math.ceil(s.breath);
@@ -206,7 +214,7 @@ function hud(){
   const touch=!padInUse && matchMedia("(pointer: coarse)").matches;
   $("tracker").querySelector("kbd").textContent=padInUse?"Y / △":"T";
   $("quiet").querySelector("kbd").textContent=padInUse?"LB / L1":"C";
-  $("prompt").textContent=s.result!=="playing"||paused?"":v?(v.kind==="dropship"?(v.airborne?"Atterrir":"Décoller"):"Descendre"):action?action.label:near?"Monter dans "+VEHICLE_TYPES[near.v.kind].label:"";
+  $("prompt").textContent=s.result!=="playing"||paused||s.horde?.offers.length?"":v?(v.kind==="dropship"?(v.airborne?"Atterrir":"Décoller"):"Descendre"):action?action.label:near?"Monter dans "+VEHICLE_TYPES[near.v.kind].label:"";
   if($("prompt").textContent && !touch){
     const shortcut=padInUse?(v?.kind==="dropship"?"B / ○":v||!action?"X / □":"A / ×"):
       v?(v.kind==="dropship"?"F":"V"):action?"E":"V";
@@ -227,7 +235,7 @@ function hud(){
   $("telemetry").textContent=v?Math.round(Math.abs(v.speed)*3.6)+" km/h":Math.round(pos.x)+" E / "+Math.round(pos.y)+" S";
 }
 function action(name){
-  if($("atlas").open||$("confirm").open||paused)return;
+  if($("atlas").open||$("confirm").open||paused||s.horde?.offers.length)return;
   const before=s.zone,count=s.checked.length,phase=s.operations?.phase;
   const msg=name==="board"?boardOrLeave(world,s):name==="fly"?flight(world,s):name==="tracker"?toggleTracker(world,s):interact(world,s);
   if(msg)note(msg);
@@ -335,6 +343,12 @@ addEventListener("keydown",e=>{
  if($("atlas").open||$("confirm").open){if(k==="m"&&$("atlas").open){e.preventDefault();$("atlas").close();}return;}
  if(pauseMenu.open)return;
  if(k==="Escape" && !e.repeat){e.preventDefault();togglePause();return;}
+ if(world.horde && s.horde.offers.length){
+   if(["1","2","3"].includes(k)){e.preventDefault();$("horde-offers").children[Number(k)-1]?.click();return;}
+   if(k==="Tab"){e.preventDefault();steerDialog($("horde-offers"),new Set([e.shiftKey?"up":"down"]));return;}
+   const move={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"up",ArrowRight:"down"}[k];
+   if(move){e.preventDefault();steerDialog($("horde-offers"),new Set([move]));return;}
+ }
  if(e.target.matches("select,input")||((e.target.matches("button,summary,a"))&&[" ","Enter"].includes(k)))return;
  if(binding[k]){e.preventDefault();keys.add(binding[k]);return;}
  if(e.repeat)return;
@@ -367,6 +381,12 @@ function pollFieldPad(){
     return;
   }
   if(edges.has("pause")){togglePause();return;}
+  if(world.horde && s.horde.offers.length){
+    const choices=new Set(edges);
+    if(edges.has("left"))choices.add("up");
+    if(edges.has("right"))choices.add("down");
+    steerDialog($("horde-offers"),choices);return;
+  }
   if(edges.has("map")){openMap();return;}
   if(edges.has("confirm"))action("interact");
   if(edges.has("reload"))action("board");

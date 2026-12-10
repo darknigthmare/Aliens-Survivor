@@ -1,4 +1,5 @@
 import {FILM_MISSIONS} from "./franchise-roster.mjs";
+import {cleanOperation} from "./operation-stats.mjs";
 // Méta-progression du prototype v1.23 (bible 22, BL-COH-07).
 // Profil local : crédits de réquisition, réquisitions permanentes remboursables, déblocages par succès.
 // Aucun serveur, aucune monnaie premium. Les valeurs sont des réglages de prototype.
@@ -53,7 +54,7 @@ export const UNLOCKS = Object.freeze([
   {id: "crew:cpl_dietrich", label: "Caporale Dietrich", condition: "Soigner 300 PV avec la mallette ou la trousse en une partie"},
   {id: "crew:lieutenant_gorman", label: "Lieutenant Gorman", condition: "Ouvrir 3 caisses en une partie"},
   {id: "crew:cpl_ferro", label: "Caporale Ferro", condition: "Terminer la Route de la Betty"},
-  {id: "crew:bishop", label: "Bishop", condition: "Survivre 20 min avec le détecteur équipé"},
+  {id: "crew:bishop", label: "Bishop", condition: "Terminer une Opération sans perdre de PV à l'acide"},
   {id: "crew:annalee_call", label: "Annalee Call", condition: "Gagner la Survie de l'Auriga (F97)"},
   {id: "crew:walter", label: "Walter", condition: "Gagner la Survie d'Origae-6 (C17)"},
   {id: "crew:class_scout", label: "Éclaireur (classe)", condition: "Éliminer 1 500 contacts en une partie"},
@@ -181,7 +182,7 @@ export function earnedUnlocks(s) {
   if ((s.stats?.healed ?? 0) >= 300) got.push("crew:cpl_dietrich");
   if ((s.stats?.crates ?? 0) >= 3) got.push("crew:lieutenant_gorman");
   if (s.missionId === "mission_betty_route" && won) got.push("crew:cpl_ferro");
-  if (s.tick >= 1200 * 60 && hasWeapon(s, "weapon_motion_tracker")) got.push("crew:bishop");
+  if (cleanOperation(s)) got.push("crew:bishop");
   if (s.missionId === "mission_survival_f97" && won) got.push("crew:annalee_call");
   if (s.missionId === "mission_survival_c17" && won) got.push("crew:walter");
   if (s.kills >= 1500) got.push("crew:class_scout");

@@ -1,10 +1,10 @@
 // Survie sector generator (bible 18_PROCEDURAL_LEVEL_DESIGN, mode HYBRID, v1.22).
 // The debug outpost of core.layout() is the fixed block: rooms, corridors, relay, exit and vents
 // never move. Seeded modules are added in the solid rock around it, and barricades are placed in
-// the large rooms. Every candidate is checked by BFS; after 64 rejected draws the authored
-// layout is used unchanged. All modules are ORIGINAL level design, not film set plans.
+// the large rooms. Every candidate is checked by BFS; the bounded draw falls back to the authored
+// layout. Revision 2 also checks large-body navigation. All modules are ORIGINAL level design.
 
-export const SECTOR_VERSION = 1;
+export const SECTOR_VERSION = 2;
 const COLS = 64, ROWS = 44, TILE = 32;
 
 // carve: floor rectangles [x, y, w, h] in tiles. vent: an ambush socket in the module.
@@ -41,18 +41,24 @@ const fitsTile = (grid, tx, ty, clearance) => {
   return true;
 };
 
-// Reachability for a body that needs every neighbour floor (≈ the 17 px elite in 32 px tiles
-// only needs its own tile plus edge tolerance, so a 0-clearance flood plus a 1-tile-wide check
-// on doors is enough: every carved connector is at least 2 tiles wide).
-export function reachable(grid, from) {
+// Match core.fits at tile centres: centre and four corners, including the rare concave
+// corner where a side neighbour is solid but both diagonal samples still lie on floor.
+const largeFits = (grid, x, y) => x > 0 && y > 0 && x < COLS - 1 && y < ROWS - 1 &&
+  grid[y * COLS + x] && grid[(y - 1) * COLS + x - 1] && grid[(y - 1) * COLS + x + 1] &&
+  grid[(y + 1) * COLS + x - 1] && grid[(y + 1) * COLS + x + 1];
+
+// Tile-centred navigation needs a 3×3 floor block for a radius of 17 px on 32 px tiles.
+// Zero clearance is retained for legacy sectors; revision 2 validates the large-body graph too.
+export function reachable(grid, from, clearance = 0) {
+  const pass = (x, y) => clearance ? largeFits(grid, x, y) : fitsTile(grid, x, y, 0);
   const seen = new Uint8Array(COLS * ROWS), queue = [from[1] * COLS + from[0]];
-  if (!grid[queue[0]]) return seen;
+  if (!pass(from[0], from[1])) return seen;
   seen[queue[0]] = 1;
   for (let head = 0; head < queue.length; head++) {
     const i = queue[head], x = i % COLS, y = (i / COLS) | 0;
     for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
       const nx = x + dx, ny = y + dy, j = ny * COLS + nx;
-      if (nx < 0 || ny < 0 || nx >= COLS || ny >= ROWS || seen[j] || !grid[j]) continue;
+      if (nx < 0 || ny < 0 || nx >= COLS || ny >= ROWS || seen[j] || !pass(nx, ny)) continue;
       seen[j] = 1; queue.push(j);
     }
   }
@@ -60,10 +66,20 @@ export function reachable(grid, from) {
 }
 
 // Plan de secteur : catalogue de modules, sites de barricades, ancres et piliers (`fill`) posés sur
-// le bloc fixe. HADLEY_PLAN est le secteur v1.22 ; les plans par film (film-sectors.mjs, v1.26)
-// réutilisent le même contrat.
-export const HADLEY_PLAN = Object.freeze({id: "hadley", modules: SECTOR_MODULES, barricades: BARRICADE_SITES, anchors: SECTOR_ANCHORS, fill: []});
-export const makePlan = (id, def) => Object.freeze({id, modules: def.modules, barricades: def.barricades ?? BARRICADE_SITES, anchors: def.anchors ?? SECTOR_ANCHORS, fill: def.fill ?? []});
+// le bloc fixe. LEGACY_HADLEY_PLAN garde le secteur v1.22 ; les nouveaux plans élargissent les
+// passages. Les plans par film réutilisent le même contrat.
+export const makePlan = (id, def) => Object.freeze({id, revision: 1, modules: def.modules, barricades: def.barricades ?? BARRICADE_SITES, anchors: def.anchors ?? SECTOR_ANCHORS, fill: def.fill ?? []});
+export const LEGACY_HADLEY_PLAN = makePlan("hadley", {modules: SECTOR_MODULES});
+
+// Keep module IDs, rooms and art anchors stable. Only short/narrow connectors gain floor;
+// old saves resolve to their unmodified revision-1 catalogues in planOfSector.
+export function widenPlan(plan, connectors = {}) {
+  const modules = Object.fromEntries(Object.entries(plan.modules).map(([id, m]) => [id, Object.freeze({
+    ...m, carve: (connectors[id] ?? m.carve).map(([x, y, w, h]) => [x, y, Math.max(3, w), Math.max(3, h)])
+  })]));
+  return Object.freeze({...plan, revision: SECTOR_VERSION, modules: Object.freeze(modules)});
+}
+export const HADLEY_PLAN = widenPlan(LEGACY_HADLEY_PLAN);
 
 export function buildSector(base, modules, barricades, plan = HADLEY_PLAN) {
   const grid = Uint8Array.from(base);
@@ -100,6 +116,18 @@ export function validSector(base, modules, barricades, plan = HADLEY_PLAN) {
   }
   // Every floor tile must stay connected: barricades may not cut off a pocket.
   for (let i = 0; i < grid.length; i++) if (grid[i] && !seen[i]) return false;
+  if (plan.revision >= 2) {
+    const large = reachable(grid, SECTOR_ANCHORS[0], 1);
+    for (const [x, y] of SECTOR_ANCHORS) if (!large[y * COLS + x]) return false;
+    for (const id of modules) {
+      const m = SECTOR_MODULES[id];
+      if (m.room) { const [x, y, w, h] = m.room; if (!large[(y + (h >> 1)) * COLS + x + (w >> 1)]) return false; }
+      if (m.vent && !large[m.vent[1] * COLS + m.vent[0]]) return false;
+    }
+    // A playable pocket with enough room for an elite must not form a separate component.
+    for (let y = 1; y < ROWS - 1; y++) for (let x = 1; x < COLS - 1; x++)
+      if (largeFits(grid, x, y) && !large[y * COLS + x]) return false;
+  }
   // Each barricade keeps a lane: a 3×3 floor block exists on at least two sides.
   for (const [bx, by] of barricades) {
     const sides = [[bx - 2, by], [bx + 3, by], [bx, by - 2], [bx, by + 3]]
@@ -109,10 +137,12 @@ export function validSector(base, modules, barricades, plan = HADLEY_PLAN) {
   return true;
 }
 
-// Deterministic draw for a seed: 3 to 5 modules, 2 to 4 barricades, 64 attempts, then fallback.
+// Deterministic draw: revision 1 keeps its exact 64-draw stream. The radius-aware validator of
+// revision 2 rejects more crate combinations, so new sectors get a bounded 256-draw budget.
 export function generateSector(base, seed, plan = HADLEY_PLAN) {
   const next = rng((seed ^ 0x5ec70e) >>> 0), ids = Object.keys(plan.modules);
-  for (let attempt = 0; attempt < 64; attempt++) {
+  const limit = plan.revision >= 2 ? 256 : 64;
+  for (let attempt = 0; attempt < limit; attempt++) {
     const pool = [...ids], modules = [];
     const count = 3 + Math.floor(next() * 3);
     while (modules.length < count) modules.push(pool.splice(Math.floor(next() * pool.length), 1)[0]);
@@ -121,9 +151,9 @@ export function generateSector(base, seed, plan = HADLEY_PLAN) {
     const crates = 2 + Math.floor(next() * 3);
     while (barricades.length < crates) barricades.push(sites.splice(Math.floor(next() * sites.length), 1)[0]);
     barricades.sort((a, b) => a[1] - b[1] || a[0] - b[0]);
-    if (validSector(base, modules, barricades, plan)) return {version: SECTOR_VERSION, modules, barricades, attempts: attempt + 1};
+    if (validSector(base, modules, barricades, plan)) return {version: plan.revision, modules, barricades, attempts: attempt + 1};
   }
-  return {version: SECTOR_VERSION, modules: [], barricades: [], attempts: 64, fallback: true};
+  return {version: plan.revision, modules: [], barricades: [], attempts: limit, fallback: true};
 }
 
 export const tileCenter = ([x, y]) => ({x: (x + .5) * TILE, y: (y + .5) * TILE});

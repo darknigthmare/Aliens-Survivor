@@ -194,3 +194,5 @@ Recherche documentaire sur les films, jeux, comics et objets. Ils servent à la 
 | 136 | [v1.04 : sprites rétro identifiés, mais sans fausse certification 1:1](136_RETRO_EXACT_SPRITES_AND_REGIONS_V104.md) | 42 |
 | 137 | [Konami 1990 : les boss « Egg-shaped », « Walled » et « Starry-faced » (v1.05)](137_KONAMI_P0_BOSS_ALIAS_QA_V105.md) | 37 |
 | 138 | [Retrouver les boss de Capcom à l’écran](138_CAPCOM_CPS2_REPLAY_POSES_V106.md) | 25 |
+
+- [160 — v1.27 : accès de la horde, Bishop et dépouilles du Guerrier](160_V127_NAVIGATION_BISHOP_GUERRIER.md)

@@ -193,3 +193,18 @@ Tickets issus de l'audit [153](153_AUDIT_COHERENCE_CONCEPT_V121.md). Statut de d
 | BL-COH-46 | 159 §7 | Revue 03_CANON des 243 fiches de Dossiers | Statut revu par fiche |
 | BL-COH-47 | 159 §6.2 | Passages de 2 cases : 4 modules de Hadley et 2 à 4 modules par film restent fermés aux grands contacts (élite, rayon 17) ; corrigé en v1.26 côté apparition seulement | Décision : élargir les passages à 3 cases (change les seeds de Hadley) ou garder les poches comme refuges ; test d'accessibilité à rayon 17 |
 
+
+
+## Suivi v1.27 — 10 décembre 2026
+
+[Preuves et détails](160_V127_NAVIGATION_BISHOP_GUERRIER.md).
+
+| ID | Résultat de ce lot | Reste ouvert |
+| --- | --- | --- |
+| BL-COH-42 | Condition Bishop d'origine implémentée, statistiques réelles et migrations testées | Partie humaine d'Opération |
+| BL-COH-47 | Nouveaux secteurs révision 2 navigables au rayon 17 ; 7 000 seeds sans repli ; grilles anciennes conservées | Contrôle humain des parcours |
+| BL-COH-32 | Ordres, repli, journal/carte et choix de cartes clavier/tactile/manette livrés | Calibrage et playtest humains |
+| BL-COH-46 | Sept erreurs d'attribution corrigées et tracées ; incertitudes visibles | Revue primaire des 243 fiches |
+| warrior_remains v1.22 | Trois poses PNG intégrées, contrôle en jeu, sauvegarde et expiration testées | Autres directions et approbation 1:1 |
+
+Les tickets BL-COH-24, 27, 31, 33, 43, 44 et 45 ne sont pas clôturés par ces tests automatisés.

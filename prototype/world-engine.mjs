@@ -167,13 +167,13 @@ export function flight(world,s) {
 export function nearbyAction(world,s) {
   const zone=getZone(world,s.zone), pos=actor(s);
   const choices=[];
-  for (const [i] of world.objectives.entries()) {
+  for (const [i] of (world.horde ? [] : world.objectives).entries()) {
     if ((world.survey || world.id==="auriga" || world.orderedObjectives) && i!==s.checked.length) continue;
     if (s.checked.includes(i) || (world.operations?.objective===i && s.operations.phase==="transferring")) continue;
     const o=objectivePoint(world,s,i);
     if (o.zone===s.zone) choices.push({type:"objective",i,...o});
   }
-  if (s.checked.length===world.objectives.length && world.extraction.zone===s.zone) {
+  if (!world.horde && s.checked.length===world.objectives.length && world.extraction.zone===s.zone) {
     const wait=world.id==="renaissance" ? liftWait(s) : 0;
     choices.push(wait ? {...world.extraction,type:"locked",label:"Cabine en approche · "+Math.ceil(wait)+" s"} : {type:"extract",...world.extraction});
   }
@@ -257,6 +257,7 @@ export function routePortal(world,from,to) {
 }
 
 export function nextGoal(world,s) {
+  if (world.horde) return world.extraction;
   const i=world.objectives.findIndex((o,i)=>!s.checked.includes(i));
   return i===-1 ? world.extraction : objectivePoint(world,s,i);
 }

@@ -2,8 +2,8 @@
   "scope": "Sprites xéno visibles dans les comportements déjà présents",
   "date": "2026-12-04",
   "requestedIndependentPngCount": 19,
-  "deliveredNewXenoPngCount": 0,
-  "integrationStatus": "pending_assets",
+  "deliveredNewXenoPngCount": 3,
+  "integrationStatus": "partial_warrior_remains_integrated_v127",
   "entries": [
     {
       "id": "runner",
@@ -334,14 +334,14 @@
     {
       "id": "warrior_remains",
       "label": "Chute et dépouille du Guerrier Aliens 1986",
-      "status": "missing",
+      "status": "integrated",
       "runtimeType": "warrior",
       "sourceEvidence": [
         "prototype/core.mjs",
         "prototype/warrior.mjs",
         "prototype/outpost-contacts.mjs"
       ],
-      "currentRendering": "Le Guerrier est retiré après sa mort. Le Drone des Archives dispose déjà de sprites collapse et grounded dédiés.",
+      "currentRendering": "Three cosmetic defeat poses (fall/collapse/grounded), retained at most 420 ticks with a cap of 24 bodies.",
       "sourceSizePx": [
         640,
         512
@@ -351,7 +351,7 @@
       "projection": "Vue oblique vers l’est, silhouette de Guerrier Aliens 1986, point au sol sous le bassin.",
       "pivotXY": [
         0.5,
-        0.77734375
+        0.85
       ],
       "proposedRuntimeHeightPx": 72,
       "runtimePlan": "Retenir une dépouille uniquement cosmétique, plafonnée et temporisée, avec migration des sauvegardes anciennes. Préserver collisions, acide et récompense XP actuels.",
@@ -366,41 +366,42 @@
           "pose": "fall",
           "path": "assets/enemies/xeno_warrior/aliens_1986/remains/fall.png",
           "description": "Perte des appuis et première chute.",
-          "status": "missing",
-          "generationStatus": "not_attempted",
-          "runtimeStatus": "planned",
+          "status": "integrated",
+          "generationStatus": "generated_v127",
+          "runtimeStatus": "integrated_v127",
           "generationRole": "warrior_fall_pose"
         },
         {
           "pose": "collapse",
           "path": "assets/enemies/xeno_warrior/aliens_1986/remains/collapse.png",
           "description": "Corps en effondrement, queue suit le sol.",
-          "status": "missing",
-          "generationStatus": "not_attempted",
-          "runtimeStatus": "planned",
+          "status": "integrated",
+          "generationStatus": "generated_v127",
+          "runtimeStatus": "integrated_v127",
           "generationRole": "warrior_fall_pose"
         },
         {
           "pose": "grounded",
           "path": "assets/enemies/xeno_warrior/aliens_1986/remains/grounded.png",
           "description": "Dépouille au sol, lecture de la tête, du thorax et de la queue.",
-          "status": "missing",
-          "generationStatus": "not_attempted",
-          "runtimeStatus": "planned",
+          "status": "integrated",
+          "generationStatus": "generated_v127",
+          "runtimeStatus": "integrated_v127",
           "generationRole": "warrior_fall_pose"
         }
       ],
-      "artStatus": "missing",
-      "runtimeIntegrationStatus": "pending_assets",
-      "fidelityStatus": "not_assessed_no_assets",
+      "artStatus": "generated_prototype_art",
+      "runtimeIntegrationStatus": "integrated_v127",
+      "fidelityStatus": "pending_art_approval",
       "referenceIds": [
         "sws_aliens_drone"
       ],
       "generation": {
-        "status": "not_attempted",
-        "generatedFileCount": 0,
+        "status": "generated_v127",
+        "generatedFileCount": 3,
         "plannedPoseCount": 3
-      }
+      },
+      "productionManifest": "data/warrior-death-art.v127.json"
     }
   ],
   "validationEvidence": {
@@ -438,11 +439,110 @@
     },
     "newImageVisualReview": "not_run_no_assets",
     "newImageRuntimeReview": "not_run_no_assets",
-    "fidelityAcceptance": "not_assessed_no_assets"
+    "fidelityAcceptance": "not_assessed_no_assets",
+    "v127FollowUp": {
+      "manifest": "data/warrior-death-art.v127.json",
+      "checks": [
+        "node prototype/warrior-remains.test.mjs",
+        "python3 scripts/validate_warrior_remains_v127.py"
+      ],
+      "fidelityAcceptance": "pending_art_approval"
+    }
   },
   "version": "1.22",
   "kind": "production_gap_audit",
-  "sprites": [],
+  "sprites": [
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "fall",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/fall.png",
+      "master": "masters/warrior_remains/v127/fall.png",
+      "facing": "east",
+      "projection": "authored_oblique",
+      "pivotXY": [
+        0.5,
+        0.85
+      ],
+      "sizePx": [
+        640,
+        512
+      ],
+      "sha256": "7ec4432b6b631f314e9d57473865ebf64a0bf090254a5f51c2e66af5a880ad4f",
+      "masterSha256": "f17a882ad623412eeb8a31e4478e8b6e7ed5e89f4f30098da82c8cd16cc0f2c7",
+      "masterSizePx": [
+        1402,
+        1122
+      ],
+      "visibleBoundingBoxPx": [
+        43,
+        162,
+        524,
+        435
+      ],
+      "quality": "generated_prototype_art",
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "collapse",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/collapse.png",
+      "master": "masters/warrior_remains/v127/collapse.png",
+      "facing": "east",
+      "projection": "authored_oblique",
+      "pivotXY": [
+        0.5,
+        0.85
+      ],
+      "sizePx": [
+        640,
+        512
+      ],
+      "sha256": "012cf8d68c946c28bb0792e9c011a8dc17cb7644932ea5e12b2bf1fdf10985e8",
+      "masterSha256": "d4607437386297d8a472aa4c0c40015901f2641b50d3cdbb053e6cd37c66ade2",
+      "masterSizePx": [
+        1402,
+        1122
+      ],
+      "visibleBoundingBoxPx": [
+        22,
+        252,
+        562,
+        437
+      ],
+      "quality": "generated_prototype_art",
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "grounded",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/grounded.png",
+      "master": "masters/warrior_remains/v127/grounded.png",
+      "facing": "east",
+      "projection": "authored_oblique",
+      "pivotXY": [
+        0.5,
+        0.85
+      ],
+      "sizePx": [
+        640,
+        512
+      ],
+      "sha256": "06ce09d47c46ceabb5a5af4f21c4978ea33dd8aab87edc34db24ca0def35fc0f",
+      "masterSha256": "e34bba9bd836c3b4d5e836cc92de93999a14ab978fafbee3b1d23f3427c66da4",
+      "masterSizePx": [
+        1402,
+        1122
+      ],
+      "visibleBoundingBoxPx": [
+        31,
+        274,
+        609,
+        423
+      ],
+      "quality": "generated_prototype_art",
+      "artisticallyApproved": false
+    }
+  ],
   "inventoryScope": "The sprites list contains delivered runtime assets. Planned paths are recorded only in entries.",
   "generationSummary": {
     "countingUnit": "distinct planned images",
@@ -450,7 +550,8 @@
     "generatedCreatureBaseImages": 0,
     "plannedIdentityPoseCount": 16,
     "notAttemptedDerivedIdentityPoses": 12,
-    "notAttemptedWarriorFallPoses": 3
+    "notAttemptedWarriorFallPoses": 0,
+    "generatedWarriorFallPoses": 3
   },
   "acceptanceChecks": [
     "Verify identity against the cited production or licensed-product references.",
@@ -688,5 +789,16 @@
       "alpha": "opaque"
     }
   ],
-  "environmentTargetNote": "Ten independent runtime PNGs are exported, integrated and checked in game. Master hashes, export hashes, prompts and provenance are in data/environment-modules.v122.json. Exact 1:1 artistic fidelity is not certified."
+  "environmentTargetNote": "Ten independent runtime PNGs are exported, integrated and checked in game. Master hashes, export hashes, prompts and provenance are in data/environment-modules.v122.json. Exact 1:1 artistic fidelity is not certified.",
+  "historicalV122Result": {
+    "date": "2026-12-04",
+    "deliveredNewXenoPngCount": 0,
+    "notAttemptedWarriorFallPoses": 3,
+    "note": "Historical outcome preserved. Follow-up production is recorded separately in v1.27."
+  },
+  "lastUpdated": "2026-12-10",
+  "sizePx": [
+    640,
+    512
+  ]
 }

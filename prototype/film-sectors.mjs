@@ -7,7 +7,7 @@
 // reproduit. Rendu Canvas procédural marqué « prototype » (palette, motif de sol, accessoires).
 // Rectangles en tuiles [x, y, largeur, hauteur] sur la grille 64 × 44 de core.mjs.
 
-import {HADLEY_PLAN, makePlan} from "./survival-sector.mjs";
+import {HADLEY_PLAN, LEGACY_HADLEY_PLAN, makePlan, widenPlan} from "./survival-sector.mjs";
 
 const m = (label, carve, room, vent, flags = {}, props = []) => Object.freeze({label, carve, room, vent, nest: Boolean(flags.nest), loop: Boolean(flags.loop), props});
 
@@ -107,13 +107,26 @@ export const FILM_SECTORS = Object.freeze({
 export const FILM_SECTOR_MISSIONS = Object.freeze(Object.keys(FILM_SECTORS));
 export const isFilmSector = missionId => Object.hasOwn(FILM_SECTORS, missionId);
 
-const PLANS = Object.fromEntries(Object.entries(FILM_SECTORS).map(([id, def]) => [id, makePlan(id, def)]));
+const LEGACY_PLANS = Object.fromEntries(Object.entries(FILM_SECTORS).map(([id, def]) => [id, makePlan(id, def)]));
+// Some original connectors exit against the fixed freight stacks or meet on a two-tile corner.
+// Shift their opening onto a clear lane instead of carving through a visible physical crate.
+const CONNECTORS_V2 = {
+  f79_cuisine: [[8, 11, 3, 2], [6, 4, 12, 7]],
+  f79_conduits: [[5, 30, 2, 1], [5, 31, 2, 8], [5, 37, 15, 2], [17, 31, 3, 6], [17, 30, 3, 1]],
+  f92_refectoire: [[8, 11, 3, 2], [3, 3, 16, 8]],
+  c17_necropole: [[8, 11, 3, 2], [3, 2, 18, 9]],
+  f24_romulus: [[20, 7, 4, 3], [4, 4, 16, 6]]
+};
+const PLANS = Object.fromEntries(Object.entries(LEGACY_PLANS).map(([id, plan]) => [id, widenPlan(plan, CONNECTORS_V2)]));
 // Plan de secteur d'une mission : celui du film pour les Survies de film, Hadley's Hope sinon.
 export const sectorPlanFor = missionId => PLANS[missionId] ?? HADLEY_PLAN;
-// Plan d'un secteur déjà tiré. Une Survie de film sauvegardée en v1.25 porte des modules de Hadley
-// (ou aucun) : elle garde le plan de Hadley, ce qui rend la sauvegarde rétrocompatible sans champ neuf.
+// Old saves have no revision marker and keep the exact original grid. New runs explicitly
+// store revision 2, including a possible empty fallback, so restoration picks the same plan.
 export function planOfSector(missionId, sector) {
-  const plan = sectorPlanFor(missionId);
-  if (plan === HADLEY_PLAN || !sector?.modules?.length) return HADLEY_PLAN;
-  return sector.modules.every(id => Object.hasOwn(plan.modules, id)) ? plan : HADLEY_PLAN;
+  const modern = sector?.revision === 2;
+  const hadley = modern ? HADLEY_PLAN : LEGACY_HADLEY_PLAN;
+  const plan = modern ? PLANS[missionId] : LEGACY_PLANS[missionId];
+  if (!plan) return hadley;
+  if (!sector?.modules?.length) return modern ? plan : hadley;
+  return sector.modules.every(id => Object.hasOwn(plan.modules, id)) ? plan : hadley;
 }

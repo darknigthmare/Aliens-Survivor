@@ -241,7 +241,7 @@ test("méta v1.26 : les 10 héros v1.25 ont une condition de déblocage vérifia
   assert.ok(got({stats: st({healed: 300})}).includes("crew:cpl_dietrich"));
   assert.ok(got({stats: st({crates: 3})}).includes("crew:lieutenant_gorman"));
   assert.ok(got({missionId: "mission_betty_route", state: "won"}).includes("crew:cpl_ferro"));
-  assert.ok(got({tick: 1200 * 60, supportWeapons: [{weaponId: "weapon_motion_tracker", rank: 1}]}).includes("crew:bishop"));
+  assert.ok(got({missionId: "mission_queen_operation", state: "won", operationStats: {acid: 0, tracked: true}}).includes("crew:bishop"));
   assert.ok(got({missionId: "mission_survival_f97", state: "won"}).includes("crew:annalee_call"));
   assert.ok(got({missionId: "mission_survival_c17", state: "won"}).includes("crew:walter"));
   assert.ok(!got({missionId: "mission_survival_c17", state: "dead"}).includes("crew:walter"));

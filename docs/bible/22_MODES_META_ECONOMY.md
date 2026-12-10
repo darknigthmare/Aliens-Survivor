@@ -61,7 +61,7 @@ Les déblocages récompensent un **comportement**, pas du temps passé.
 | Frost | Tuer 200 ennemis avec des explosifs en une partie **[proto v1.26 : grenades, lance-grenades, roquettes, mines, frappes APC]** |
 | Dietrich | Soigner 300 PV avec la mallette en une partie **[proto v1.26 : mallette de terrain + Trousse de combat]** |
 | Gorman | Ouvrir 3 caisses de réquisition en une partie **[proto v1.26 : caisses communes de Survie]** |
-| Bishop | ~~Terminer une Opération sans perdre de PV à l'acide~~ → **Survivre 20 min avec le détecteur équipé** (ORI, v1.26). Les Opérations n'ont pas de statistiques de partie sauvegardées ; mesurer l'acide y aurait changé leur format de sauvegarde. Condition d'origine conservée comme cible (BL-COH-42) |
+| Bishop | **Terminer une Opération sans perdre de PV à l’acide** (v1.27, BL-COH-42). Historique complet requis ; les anciennes Opérations reprises restent inéligibles, les profils déjà débloqués sont préservés. |
 | Ferro | Terminer la Route de la Betty (ORI, v1.26) |
 | Call | Gagner la Survie de l'Auriga (F97) (ORI, v1.26) |
 | Walter | Gagner la Survie d'Origae-6 (C17) (ORI, v1.26) |

@@ -1,5 +1,9 @@
 # 05 — Roadmap, backlog, audit et définition de livraison
 
+## Suivi du 10 décembre 2026 — v1.27
+
+[Lot livré et limites](160_V127_NAVIGATION_BISHOP_GUERRIER.md) : BL-COH-42 implémenté et testé ; BL-COH-47 résolu pour les nouveaux secteurs avec compatibilité historique ; interface BL-COH-32 livrée ; revue BL-COH-46 partielle ; trois poses de mort du Guerrier intégrées. 387 tests réussis, 7 000 seeds, contrôles navigateur clavier/tactile/manette simulée. La fidélité artistique 1:1 et les playtests humains restent ouverts.
+
 ## État au 5 décembre 2026 (prototype v1.20)
 
 Le dépôt n'est plus une bible seule (constat initial du 29/11/2026). Il contient un prototype web jouable, ses tests Node et des sprites intégrés. Rien n'est certifié 1:1, équilibré ni testé en playtest externe.

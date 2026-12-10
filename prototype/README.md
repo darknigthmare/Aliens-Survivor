@@ -1,5 +1,14 @@
 # Aliens: Survivor · Guide du prototype
 
+## Jouer la v1.27 : horde, passages et dépouilles
+
+- Les nouveaux secteurs laissent passer les grandes créatures ; une ancienne sauvegarde conserve sa grille.
+- Bishop se débloque après victoire dans une Opération sans dégâts d'acide. Une ancienne Opération reprise reste jouable, mais son historique inconnu ne peut accorder ce succès.
+- Dans l'Expédition de survie, suivez le temps à tenir puis le repli vers la plateforme. Cartes : **1–3**, flèches puis Entrée, clic/toucher, ou croix directionnelle puis A/Croix.
+- Le Guerrier laisse une dépouille animée pendant sept secondes. Trois nouveaux sprites, une vue avec miroir ; la certification artistique reste ouverte.
+
+[Contrôles, compatibilité et reste à faire](../docs/bible/160_V127_NAVIGATION_BISHOP_GUERRIER.md).
+
 ## Jouer la v1.26 : secteurs de film, escouades, sons, Dossiers
 
 - **Survie par film** : la carte change selon le film (salles renommées, piliers, 3 à 5 pièces du film tirées par seed). Relais, extraction et sas restent aux mêmes endroits.
