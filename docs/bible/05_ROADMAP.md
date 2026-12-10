@@ -1,5 +1,9 @@
 # 05 — Roadmap, backlog, audit et définition de livraison
 
+## Suivi v1.30 — 10 décembre 2026
+
+[Quatre difficultés et Infini](163_V130_DIFFICULTES_INFINI.md) : BL-COH-48 et 49 implémentés et testés dans le prototype. Les difficultés règlent horde, composition, élites et conduits ; Colonial Marine conserve la référence historique. L'Infini de Hadley's Hope se débloque après victoire en Survie, poursuit la horde après 30 min et permet un retrait volontaire ; seul le score local est récompensé. Plafond 260, migrations et restriction de récompenses contrôlés ; simulation structurelle de 60 min et sauvegardes intermédiaires réussies. Les 24 sondes vulnérables meurent avant 5 min : équilibrage non validé. Les écarts audités du radar, de la pénombre, de la prise du facehugger, des sas, du maintien d'extraction et du mode Chasse deviennent BL-COH-50 à 55. Aucun nouvel asset ni équilibrage humain validé.
+
 ## Suivi v1.29 — 10 décembre 2026
 
 [Appuis, atelier et performance mesurée](162_V129_MOTION_GALERIE_PERFORMANCE.md) : BL-COH-38 avance avec une galerie réelle et des cycles stabilisés sur les neuf PNG existants ; les appuis douteux restent inspectables. La simulation garde 17 scénarios identiques à v1.28. Le terrain stable est mis en cache et les corps hors écran évités, avec comparaisons pixel publiées. Le banc de densité historique était en pause : ses FPS portaient sur un rendu figé. La comparaison active est refaite en ordre alterné ; le plafond reste à 260. Big Chap, cycles complets, directions, approbation 1:1, machine cible et playtests humains restent ouverts.

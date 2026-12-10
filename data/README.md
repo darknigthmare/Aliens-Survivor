@@ -36,3 +36,10 @@ La [fiche du Chestburster](chestburster-motion.v109.json) couvre le repos et deu
 - [density-franchise-render.v128.json](density-franchise-render.v128.json) : valeurs historiques préservées, portée corrigée en v1.29 parce que le banc restait en pause. Elles décrivent un rendu figé.
 
 Le [chapitre 162](../docs/bible/162_V129_MOTION_GALERIE_PERFORMANCE.md) relie ces mesures aux tâches encore ouvertes. Les tests de données et de performance ne certifient pas la fidélité 1:1.
+
+
+## Règles et preuves v1.30
+
+Les quatre difficultés (`recruit`, `colonial`, `veteran`, `nightmare`) et l'Infini (`mission_survival_endless`) sont décrits dans le [chapitre 163](../docs/bible/163_V130_DIFFICULTES_INFINI.md). Leurs paramètres sont des réglages ORI de prototype. Le profil version 3 ajoute `choices.difficulty` ; les profils et parties antérieurs prennent Colonial Marine. L'Infini exige `mode:endless`, obtenu après victoire de `mission_survival`, et rapporte uniquement le score local.
+
+- [Registre v1.30](prototype-v130.json), [directeur Infini](endless.v130.json), [compatibilité Colonial](colonial-compatibility.v130.json), [simulation et sondes](gameplay-simulation.v130.json), [navigateur](gameplay-browser.v130.json) [exports autonomes](offline-bundle.v130.json) et [charge navigateur](render-density.v130.json). Les méthodes distinguent les sondes vulnérables, les états synthétiques et la simulation à PV restaurés ; aucun de ces rapports ne valide un équilibrage humain ou un nouvel asset.

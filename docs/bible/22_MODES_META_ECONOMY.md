@@ -1,7 +1,7 @@
 # 22 — Modes, progression méta et économie
 
-**Version :** v1.24 (refonte de l'ébauche v0.3).
-Les sections marquées **[proto v1.23]** ou **[proto v1.24]** existent dans le prototype : profil, crédits, réquisitions, déblocages, score, Écarter et Passer (v1.23) ; dossiers, directives, niveau d'alerte et défi quotidien (v1.24). Le détail et les écarts sont en [156](156_META_OPERATION_V123.md) et [157](157_V124_CONTRATS_META.md). Le reste est une **spécification**.
+**Version :** v1.30 (profil et modes ; base v1.24).
+Les sections marquées **[proto v1.23]** ou **[proto v1.24]** existent dans le prototype : profil, crédits, réquisitions, déblocages, score, Écarter et Passer (v1.23) ; dossiers, directives, niveau d'alerte et défi quotidien (v1.24). Le détail et les écarts sont en [156](156_META_OPERATION_V123.md) et [157](157_V124_CONTRATS_META.md). Le lot difficultés / Infini v1.30 est en cours de validation dans [163](163_V130_DIFFICULTES_INFINI.md). Les autres règles non marquées restent une **spécification**.
 
 ## 1. Modes
 
@@ -10,9 +10,9 @@ Les sections marquées **[proto v1.23]** ou **[proto v1.24]** existent dans le p
 | Survie | 1 | 30 min | Dès le départ (Hadley's Hope) | Crédits, dossiers, déblocages |
 | Opération | 2 | 12–18 min | Survivre 15 min dans le secteur | Dossiers de chapitre, héros |
 | Archives | 3 | Variable | Terminer une Survie dans 2 chapitres | Combinaisons croisées, galerie |
-| Infini | 1 (variante) | Illimitée | Extraire une fois de Hadley's Hope | Score uniquement |
-| Chasse | 2 | 8–15 min | Vaincre le boss du chapitre | Variantes d'évolution |
-| Défi quotidien **[proto v1.24]** | 1 (variante) | 30 min | Dès le départ | Seed partagée par date, Marine au M41A, sans réquisition ni directive, aucun crédit, meilleur score du jour local |
+| Infini **[lot v1.30]** | 1 (variante) | Illimitée ; retrait possible après 25 min, relais et premier boss | Gagner `mission_survival` (Hadley's Hope), déblocage `mode:endless` | Score local uniquement ; zéro crédit, Dossier ou déblocage |
+| Chasse **[spécification, absent du prototype]** | 2 | 8–15 min | Vaincre le boss du chapitre | Variantes d'évolution |
+| Défi quotidien **[proto v1.24]** | 1 (variante) | 30 min | Dès le départ | Seed partagée par date, Marine au M41A, Colonial Marine forcé en v1.30, sans réquisition ni directive, aucun crédit, meilleur score du jour local |
 | Exercices | 5 | < 3 min | Dès le départ | Aucune, sinon un succès |
 | Coop locale | P2 | — | Après validation solo | — |
 
@@ -44,7 +44,7 @@ Coût croissant ; chaque achat remboursable à tout moment. Désactivables en D�
 | Mise à l'écart | 3 | +1 « Écarter » par partie | 500 × rang |
 | Second souffle | 1 | 1 relevé par partie à 15 % PV | 2 000 |
 
-Plafond global : l'ensemble des réquisitions ne doit pas représenter plus de **+35 % de puissance effective** mesurée sur un build de référence. La difficulté Cauchemar les neutralise à 50 %.
+Plafond global : l'ensemble des réquisitions ne doit pas représenter plus de **+35 % de puissance effective** mesurée sur un build de référence. **Lot v1.30** : la difficulté Cauchemar conserve 50 % de leurs bonus. Les extras entiers (renouvellements, mises à l'écart) sont arrondis en bas ; Second souffle conserve une utilisation si acheté, à 7,5 % des PV. Les rangs du profil et les remboursements ne changent pas.
 
 ## 4. Déblocages (succès en jeu) **[proto v1.23 pour les 7 héros jouables, le M56 et le M240 ; proto v1.26 pour les 10 héros v1.25]**
 
@@ -97,11 +97,13 @@ Une directive change les règles ; on en équipe jusqu'à 3 (débloquées par su
 
 ## 8. Défaite
 
-La mort conserve crédits, dossiers et succès acquis pendant la partie. Elle ne conserve ni le niveau, ni les armes, ni les évolutions.
+La mort conserve crédits, dossiers et succès acquis pendant les modes qui les autorisent. **L'Infini fait exception : mort ou retrait ne donnent que le score local, aucun crédit, Dossier ou succès de déblocage.** Ni le niveau, ni les armes, ni les évolutions ne sont conservés.
 
 ## 9. Sauvegarde
 
 Profil, déblocages, réquisitions, réglages, partie suspendue, version du contenu. Écriture atomique, copie de secours, import validé, migration non destructive. En cas de corruption : restauration et export, jamais d'effacement silencieux.
+
+**Lot v1.30** : profil version 3, préférence `choices.difficulty`. Migration des profils précédents vers Colonial Marine sans perte de crédits, rangs ni déblocages ; les parties sans difficulté explicite reprennent également en Colonial Marine. La difficulté active est sauvegardée avec la partie. Le déblocage `mode:endless` appartient au profil, avec contrôle d'accès même depuis une URL directe.
 
 ## 10. Critères d'acceptation
 

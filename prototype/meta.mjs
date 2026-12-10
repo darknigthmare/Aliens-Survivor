@@ -1,18 +1,20 @@
+import {ENDLESS_MISSION,ENDLESS_UNLOCK,isEndless} from "./endless.mjs";
 import {FILM_MISSIONS} from "./franchise-roster.mjs";
 import {cleanOperation} from "./operation-stats.mjs";
+import {DEFAULT_DIFFICULTY,difficultyDefinition,difficultyOf} from "./difficulty.mjs";
 // Méta-progression du prototype v1.23 (bible 22, BL-COH-07).
 // Profil local : crédits de réquisition, réquisitions permanentes remboursables, déblocages par succès.
 // Aucun serveur, aucune monnaie premium. Les valeurs sont des réglages de prototype.
 
 export const PROFILE_KEY = "aliens-survivor-profile-v1";
 export const PROFILE_BACKUP_KEY = PROFILE_KEY + ".backup";
-export const PROFILE_VERSION = 2;
+export const PROFILE_VERSION = 3;
 import {DIRECTIVES, DIRECTIVE_IDS, MAX_DIRECTIVES, MAX_ALERT, ALERT} from "./rules.mjs";
 
-// Missions qui rapportent des crédits et reçoivent les réquisitions permanentes (22 §1–2).
+// Missions recevant les réquisitions permanentes (22 §1–2). Infini ne rapporte que du score.
 // Archives reste une simulation sans récompense ; Opérations et Entraînement n'en reçoivent pas.
 // v1.25 : les Survies de film donnent aussi crédits et score (réquisitions appliquées).
-export const META_MISSIONS = new Set(["mission_survival", "mission_survival_apc", "mission_extract", ...FILM_MISSIONS]);
+export const META_MISSIONS = new Set(["mission_survival", "mission_survival_apc", ENDLESS_MISSION, "mission_extract", ...FILM_MISSIONS]);
 
 // 22 §3. Les effets « puissance » sont réduits par rapport aux valeurs indicatives de 22 pour tenir le plafond
 // de +35 % (metaPower). Coût d'un rang r = base × r ; Second souffle : coût fixe.
@@ -38,6 +40,7 @@ export const spentOn = (id, ranks) => Array.from({length: ranks}, (_, i) => rank
 
 // Déblocages (22 §4) que le prototype sait vérifier. Les autres héros de 22 ne sont pas jouables.
 export const UNLOCKS = Object.freeze([
+  {id: ENDLESS_UNLOCK, label: "Infini · Hadley’s Hope", condition: "Extraire de la Survie de Hadley’s Hope (30 min)"},
   {id: "crew:marine", label: "Marine colonial", condition: "Disponible dès le départ", start: true},
   {id: "crew:rain_carradine", label: "Rain Carradine", condition: "Disponible d'office en Archives (le chapitre Romulus n'existe pas encore)", start: true},
   {id: "crew:dwayne_hicks", label: "Dwayne Hicks", condition: "Extraire une fois (Extraction ou Survie)"},
@@ -65,18 +68,25 @@ export const UNLOCKS = Object.freeze([
 const UNLOCK_IDS = new Set(UNLOCKS.map(u => u.id));
 const START_UNLOCKS = UNLOCKS.filter(u => u.start).map(u => u.id);
 // Les verrous ne s'appliquent qu'au mode Survie (22 §1 : rang 1, mode de progression). Les autres contrats restent libres.
-export const LOCKED_MISSIONS = new Set(["mission_survival", "mission_survival_apc"]);
+export const LOCKED_MISSIONS = new Set(["mission_survival", "mission_survival_apc", ENDLESS_MISSION]);
 
 export function newProfile() {
   return {version: PROFILE_VERSION, credits: 0, earned: 0, ranks: Object.fromEntries(REQUISITIONS.map(r => [r.id, 0])),
     unlocks: [...START_UNLOCKS], runs: 0, bestScore: 0, lastRun: null,
-    dossiers: [], daily: {date: "", best: 0}, choices: {directives: [], alert: 0}};
+    dossiers: [], daily: {date: "", best: 0}, choices: {directives: [], alert: 0, difficulty: DEFAULT_DIFFICULTY}};
 }
 // v1 → v2 (v1.24) : dossiers, défi quotidien, choix de directives et d'alerte. Migration non destructive (22 §9).
 export function migrateProfile(p) {
+  const legacy=p&&[1,2].includes(p.version);
+  const fields=legacy&&typeof p.lastRun==="string"?p.lastRun.split(":"):[];
+  const counters=fields.length===8&&[1,4,5].every(i=>/^(0|[1-9]\d*)$/.test(fields[i])&&Number.isSafeInteger(Number(fields[i])));
+  const hadleyWin=counters&&fields[0]==="mission_survival"&&fields[6]==="won"&&Number(fields[1])<=0xffffffff&&Number(fields[4])>=90000&&
+    /^[a-z0-9_]{1,60}$/.test(fields[2])&&/^weapon_[a-z0-9_]{1,60}$/.test(fields[3])&&(!fields[7]||/^\d{4}-\d{2}-\d{2}$/.test(fields[7]));
   if (p && typeof p === "object" && p.version === 1) {
-    return {...p, version: 2, dossiers: [], daily: {date: "", best: 0}, choices: {directives: [], alert: 0}};
+    p={...p, version: 2, dossiers: [], daily: {date: "", best: 0}, choices: {directives: [], alert: 0}};
   }
+  if(p&&typeof p==="object"&&p.version===2)p={...p,version:3,choices:{...p.choices,difficulty:DEFAULT_DIFFICULTY}};
+  if(hadleyWin&&Array.isArray(p?.unlocks)&&!p.unlocks.includes(ENDLESS_UNLOCK))p={...p,unlocks:[...p.unlocks,ENDLESS_UNLOCK]};
   return p;
 }
 export const DOSSIER_CAP = 300;
@@ -89,7 +99,7 @@ export function validProfile(p) {
   if (!Array.isArray(p.dossiers) || p.dossiers.length > DOSSIER_CAP || new Set(p.dossiers).size !== p.dossiers.length || !p.dossiers.every(id => typeof id === "string" && DOSSIER_RE.test(id))) return false;
   const d = p.daily, c = p.choices;
   if (!d || typeof d !== "object" || Object.keys(d).sort().join() !== "best,date" || typeof d.date !== "string" || (d.date && !/^\d{4}-\d{2}-\d{2}$/.test(d.date)) || !integer(d.best)) return false;
-  if (!c || typeof c !== "object" || Object.keys(c).sort().join() !== "alert,directives" || !Number.isSafeInteger(c.alert) || c.alert < 0 || c.alert > MAX_ALERT) return false;
+  if (!c || typeof c !== "object" || Object.keys(c).sort().join() !== "alert,difficulty,directives" || !difficultyDefinition(c.difficulty) || !Number.isSafeInteger(c.alert) || c.alert < 0 || c.alert > MAX_ALERT) return false;
   if (!Array.isArray(c.directives) || c.directives.length > MAX_DIRECTIVES || new Set(c.directives).size !== c.directives.length || !c.directives.every(id => DIRECTIVE_IDS.includes(id) && p.unlocks?.includes?.("directive:" + id))) return false;
   if (p.version !== PROFILE_VERSION || ![p.credits, p.earned, p.runs, p.bestScore].every(integer)) return false;
   if (!p.ranks || typeof p.ranks !== "object" || Object.keys(p.ranks).sort().join() !== REQUISITIONS.map(r => r.id).sort().join()) return false;
@@ -150,14 +160,17 @@ export function metaPower(meta) {
 export const maxMeta = () => Object.fromEntries(REQUISITIONS.map(r => [r.key, r.ranks * r.per]));
 
 // Fin de partie : crédits, score, déblocages. Ne compte qu'une fois par partie (signature).
-export const runSignature = s => [s.missionId, s.seed, s.crewId, s.weaponId, s.tick, s.kills, s.state, s.rules?.daily ?? ""].join(":");
+const legacyRunSignature = s => [s.missionId,s.seed,s.crewId,s.weaponId,s.tick,s.kills,s.state,s.rules?.daily??""].join(":");
+export const runSignature = s => ["v2",legacyRunSignature(s),s.difficulty??DEFAULT_DIFFICULTY,s.rules?.alert??0,[...(s.rules?.directives??[])].sort().join(",")].join(":");
 const alertOf = s => s.rules?.alert ?? 0;
 const objectives = s => Number(!!s.terminal?.activated) + Number(!!s.bossDefeated);
 const seconds = s => Math.floor(s.tick / 60);
 export function runScore(s) {
-  return (s.stats?.tier ?? s.kills) + objectives(s) * 500 + (s.state === "won" ? 2000 : 0) + Math.round(seconds(s) * 10 * (1 + ALERT.score * alertOf(s)));
+  const score=(s.stats?.tier ?? s.kills) + objectives(s) * 500 + (s.state === "won" ? 2000 : 0) + Math.round(seconds(s) * 10 * (1 + ALERT.score * alertOf(s)));
+  return Math.round(score*difficultyOf(s).score);
 }
 export function runCredits(s) {
+  if(isEndless(s.missionId))return 0;
   // Le défi quotidien ne rapporte qu'un score (22 §1 : seed partagée, classement local).
   if (!META_MISSIONS.has(s.missionId) || s.rules?.daily) return 0;
   const base = Math.floor((s.stats?.tier ?? s.kills) / 5) + objectives(s) * 50 + Math.floor(seconds(s) / 60) * 10;
@@ -168,7 +181,9 @@ export function runCredits(s) {
 const hasWeapon = (s, id) => s.weaponId === id || s.supportWeapons?.some(w => w.weaponId === id);
 const weaponRank = (s, id) => s.weaponId === id ? s.p.rank : s.supportWeapons?.find(w => w.weaponId === id)?.rank ?? 0;
 export function earnedUnlocks(s) {
+  if(isEndless(s.missionId))return [];
   const got = [];
+  if(s.missionId==="mission_survival"&&s.state==="won")got.push(ENDLESS_UNLOCK);
   const metaRun = META_MISSIONS.has(s.missionId);
   if (metaRun && s.state === "won") got.push("crew:dwayne_hicks");
   if ((s.stats?.elites ?? 0) >= 15) got.push("crew:jenette_vasquez");
@@ -199,6 +214,7 @@ export function earnedUnlocks(s) {
 }
 // Dossiers (22 §2) : premières découvertes d'ennemi, d'arme, d'évolution et de lieu.
 export function runDossiers(s) {
+  if(isEndless(s.missionId))return [];
   const ids = [];
   for (const type of s.stats?.kinds ?? []) ids.push("enemy:" + type);
   for (const id of [s.weaponId, ...(s.supportWeapons ?? []).map(w => w.weaponId)]) ids.push("weapon:" + id);
@@ -213,8 +229,13 @@ export function runDossiers(s) {
 export function settleRun(profile, s) {
   if (s.state !== "won" && s.state !== "dead") return null;
   const sig = runSignature(s);
-  if (profile.lastRun === sig) return null;
+  if (profile.lastRun === sig || ((s.difficulty??DEFAULT_DIFFICULTY)===DEFAULT_DIFFICULTY && profile.lastRun===legacyRunSignature(s))) return null;
   const credits = runCredits(s), score = runScore(s);
+  // Infini grants only its local score, before any direct or chained progression.
+  if(isEndless(s.missionId)){
+    profile.runs++;profile.bestScore=Math.max(profile.bestScore,score);profile.lastRun=sig;
+    return {credits:0,score,unlocked:[],dossiers:[],daily:null};
+  }
   const earned = earnedUnlocks(s);
   // Déblocages chaînés : M240 ou Hicks obtenus plus tôt ouvrent aussi leur directive.
   if (profile.unlocks.includes("weapon:weapon_m240")) earned.push("directive:flamme");

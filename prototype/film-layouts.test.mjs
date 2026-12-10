@@ -59,12 +59,17 @@ test("film bulkheads close their own footprint and can reopen from either side a
   }
 });
 
-test("revision-2 film grids and first 600 simulation ticks remain byte-for-byte unchanged",()=>{
+test("revision-2 film grids and legacy simulation remain unchanged apart from the v1.30 difficulty field",()=>{
   for(const [film,gridHash,runHash] of legacyHashes){
     const id="mission_survival_"+film,s=make(id,2);
     assert.equal(hash(s.grid),gridHash,id+" grid");
     for(let n=0;n<600;n++){if(s.state==="upgrade")choose(s,s.offers[0]);step(s);}
-    assert.equal(hash(snapshot(s)),runHash,id+" simulation");
+    // v1.30 adds a saved difficulty field. The Colonial simulation must still match
+    // the historical golden bytes after removing that one additive schema field.
+    const legacySnapshot=JSON.parse(snapshot(s));
+    assert.equal(legacySnapshot.difficulty,"colonial");
+    delete legacySnapshot.difficulty;
+    assert.equal(hash(JSON.stringify(legacySnapshot)),runHash,id+" simulation");
     const back=restoreRun(serializeRun(s));assert.equal(back.sector.revision,2);assert.equal(hash(back.grid),gridHash);
     assert.equal(snapshot(back),snapshot(s));
   }

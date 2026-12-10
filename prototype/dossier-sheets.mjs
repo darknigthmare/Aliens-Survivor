@@ -1,3 +1,4 @@
+import {isEndless} from "./endless.mjs";
 // Fiches des Dossiers (prototype v1.26, BL-COH-34 et BL-COH-06c). Une fiche par identifiant
 // atteignable dans le jeu : ennemis, armes, évolutions, lieux (contrats, modules de secteur, galeries
 // de la Chambre, mondes et zones de l'Exploration libre).
@@ -86,6 +87,7 @@ function buildSheets() {
     if (w.evolution) add(sheet("evolution:" + id, w.evolution, "ORI", `Évolution de jeu de ${w.label} (rang 8 + passif associé). Mécanique originale, non canonique.`));
   }
   for (const [id, m] of Object.entries(MISSION_DEFS)) {
+    if(isEndless(id))continue; // Infini grants score only; no unreachable Dossier sheet.
     const src = MISSION_PLACES[id] ?? "ORI";
     const text = id === "mission_betty_route"
       ? "L'Auriga et la Betty viennent d'Alien Resurrection (1997). Le parcours, les objectifs et la horde Aliens (1986) de cette Opération sont une adaptation originale ; ce mélange ne représente pas une scène du film."

@@ -234,3 +234,26 @@ Aucune génération refusée n'a été remplacée par une pose dupliquée ou rel
 | BL-COH-27 | Défaut de pause initiale corrigé ; bancs refusant des ticks figés ; mesures historiques conservées avec leur portée « rendu figé » | Mesure sur machine de référence avec tirs/acide et parcours humain ; plafond de jeu maintenu à 260 |
 
 La galerie est un outil d'inspection, les cycles sont une interprétation mécanique de poses incomplètes. Ni l'un ni l'autre ne clôt la production artistique. Les tickets de playtest et de revue des sources restent ouverts.
+
+
+## Suivi v1.30 — 10 décembre 2026
+
+[Audit, règles et preuves](163_V130_DIFFICULTES_INFINI.md). L'existence d'une entrée dans la bible n'a pas été assimilée à du code : les quatre difficultés et l'Infini étaient absents en v1.29. Les deux systèmes sont implémentés et contrôlés automatiquement dans le prototype ; les playtests et les écarts suivants restent ouverts.
+
+| ID | Travail | Critère d'acceptation | État du lot |
+| --- | --- | --- | --- |
+| BL-COH-48 | Quatre difficultés, choix avant partie, profil et sauvegarde ; variations de composition, élites et conduits ; Cauchemar à 50 % des bonus permanents | Tests des quatre variantes, calendrier/limites/RNG, reprise et migrations ; quotidien Colonial ; contrôle navigateur ; playtests de difficulté | Implémenté et testé automatiquement ; équilibrage et playtests humains ouverts |
+| BL-COH-49 | Infini Hadley, `mission_survival_endless`, continuation après 30 min, retrait après 25 min + relais + premier boss, plafond 260 | Accès après `mission_survival` gagnée, URL verrouillée ; simulation au-delà de 30 min, calendrier borné ; mort et retrait avec strictement zéro crédit/Dossier/déblocage ; sauvegarde, UI et contrôles | Implémenté et testé automatiquement ; équilibrage et playtests humains ouverts |
+| BL-COH-50 | Radar lié au détecteur et au demi-disque de 01 §11 | Portée et angle vérifiés avec/sans équipement ; contacts hors écran annoncés ; tests des directives et contrôles visuels | Ouvert : radar trop permissif, demi-disque absent |
+| BL-COH-51 | Pénombre fonctionnelle, détection et ciblage à −30 % | Même scénario éclairé/éteint : portées mesurées ; fusées/projecteurs et reprise testés | Ouvert : effet cosmétique seulement |
+| BL-COH-52 | Prise du facehugger interruptible et contre-mesure lisible | Bond → prise → interruption ou libération testés ; jamais mort instantanée ; contrôle sous horde | Ouvert : dégâts et ralentissement seulement |
+| BL-COH-53 | Guerriers capables de forcer les sas fermés | Délai et télégraphie, ouverture/collision/navigation/save ; aucun verrou permanent imprévu | Ouvert : forçage absent |
+| BL-COH-54 | Maintien d'extraction de 30 s sous pression, conformément à 01 §3 | Compteur, interruption et reprise définies ; victoire après maintien réel, pas au premier contact ; tests et parcours humain | Ouvert : extraction instantanée |
+| BL-COH-55 | Mode Chasse avec horde et progression, 8–15 min | Contrat accessible, boss, build et issue ; récompenses définies avant intégration ; parcours et sauvegarde | Spécification, aucun contrat jouable |
+| BL-COH-56 | Treize passifs généraux prévus dans 07 §4, au-delà des passifs liés aux armes et du Blindage | Chaque ID proposé dans les offres, effet par rang, plafond, emplacements, sauvegarde et immunités testés ; distinguer le passif Second souffle de la réquisition permanente | Ouvert : absents du registre runtime et des effets |
+| BL-COH-57 | Effets complets de Chargeur tactique et Logistique | Chargeur : capacité/munitions selon le rang, sans munitions créées par changement d'équipement ; Logistique : réduction mesurée de recharge des soutiens, cohérente au chargement | Ouvert : Chargeur ne modifie pas `mag`/munitions ; Logistique ne réduit pas le rechargement |
+| BL-COH-58 | Patrons d'évolution cibles de M41A, M56, M240, grenades et fusées (07 §3) | Tester pénétration M41A, alternance de trois cibles M56, feu persistant M240, trois grenades et sous-munitions, orbite des fusées ; instances bornées et règles de continuité conservées | Partiel : variantes présentes, cinq comportements cibles incomplets |
+| BL-COH-59 | Choix d'évolution explicite en Extraction et Archives lorsque plusieurs armes sont admissibles | Deux armes admissibles → choix du joueur ; reprise du panneau, annulation et consommation unique du coffre testées | Ouvert : priorité à la première arme dans le chemin legacy ; choix explicite réservé aux familles Survie/Opérations |
+| BL-COH-60 | Coffre de boss distinct et récompenses utiles quand le build est complet (07 §2, 01 §6) | Type sauvegardé et récompense de boss définie ; fin de build testée à PV pleins/blessé ; restrictions de récompenses de l'Infini respectées | Partiel : coffre final identique au coffre d'élite ; soins de repli présents, autres récompenses de fin de build non implémentées |
+
+Ces tickets ne clôturent pas les tâches d'art, de revue primaire, de design sonore ou de playtests précédentes. Les facteurs de difficulté sont des réglages ORI de prototype, sans validation d'équilibrage humain.

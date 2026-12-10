@@ -1,3 +1,4 @@
+import {ENDLESS,isEndless} from "./endless.mjs";
 // Versioned local save. Never stores API credentials or external assets.
 import {WARRIOR_REMAINS,ARCHIVE_REMAINS,COLS,ROWS,weaponDefinition,SPITTER_STRIDE,initialSpitterMotion,WARRIOR,WARRIOR_DIRECTIONS,warriorDirection,initialWarriorMotion,CONTAINMENT,HUGGER_MOTION,initialHuggerMotion,create,restoreGrid,fits,floor,DOOR_DEFS,WEAPON_DEFS,ENEMY_CAP,SLOT_CAP,PASSIVE_IDS,passiveSlots,ELITE_TIMES,TICK,TILE,MISSION_DEFS,CACHE_DEFS,FREIGHT_STACKS,RAIL_TRACKS,rebuildNav} from "./core.mjs";
 import {QUEEN_MISSION,QUEEN_OPERATION,isQueenSite,OPERATION,queenDefenseTicks,NEST} from "./queen-site.mjs";
@@ -19,6 +20,7 @@ import {layout,eligibleEvolutions,enemyCap,levelTools,banishable,ARC_FLIGHT_MAX,
 import {META_MISSIONS,META_CAPS,emptyMeta,validRunMeta} from "./meta.mjs";
 import {emptyRules,validRules,rulesAllowKit} from "./rules.mjs";
 import {isOperation,newOperationStats,validOperationStats} from "./operation-stats.mjs";
+import {DEFAULT_DIFFICULTY,difficultyDefinition,difficultySupported,difficultyEliteTimes,permanentCount} from "./difficulty.mjs";
 export const SAVE_KEY="aliens-survivor-prototype-v1";
 const VERSION=5,LAYOUT_REVISION=2,MAX_CHARS=2000000;
 const omitted=new Set(["grid","nav","navLarge","navOrigin"]);
@@ -71,6 +73,9 @@ export function restoreRun(raw){
   const station=d.missionId===SEEGSON_MISSION;
   require((Object.hasOwn(WEAPON_DEFS,d.weaponId) || (station && d.weaponId===BATON))&&integer(d.specialization)&&d.specialization<=5,"arme");
   require(typeof d.missionId==="string"&&Object.hasOwn(MISSION_DEFS,d.missionId),"contrat");
+  if(!Object.hasOwn(d,"difficulty"))d.difficulty=DEFAULT_DIFFICULTY;
+  require(typeof d.difficulty==="string"&&Object.hasOwn(difficultyDefinition(d.difficulty)??{},"id")&&
+    (difficultySupported(d.missionId)||d.difficulty===DEFAULT_DIFFICULTY),"difficulté");
   if (d.missionId === "mission_sentry_drill") {
     require(integer(d.drillWave) && d.drillWave <= 2, "vagues de défense");
   }
@@ -90,17 +95,17 @@ export function restoreRun(raw){
     // v1.26 : compteurs de déblocage ; une partie plus ancienne repart de zéro.
     if (record(d.stats)) for (const k of ["explosive","healed","crates","acid"]) if (!Object.hasOwn(d.stats,k)) d.stats[k]=0;
     require(record(d.stats)&&Object.keys(d.stats).sort().join()==="acid,crates,eggs,elites,explosive,healed,kinds,tier"&&integer(d.stats.tier)&&integer(d.stats.elites)&&integer(d.stats.eggs)
-      &&["explosive","healed","crates","acid"].every(k=>integer(d.stats[k]))&&d.stats.explosive<=d.kills
+      &&["explosive","crates"].every(k=>integer(d.stats[k]))&&["healed","acid"].every(k=>finite(d.stats[k])&&d.stats[k]>=0&&d.stats[k]<=Number.MAX_SAFE_INTEGER)&&d.stats.explosive<=d.kills
       &&d.stats.elites+d.stats.eggs<=d.kills&&Array.isArray(d.stats.kinds)&&d.stats.kinds.length<=40&&new Set(d.stats.kinds).size===d.stats.kinds.length
       &&d.stats.kinds.every(k=>typeof k==="string"&&k.length<=40),"statistiques de partie");
     // v1.24: directives, alert level, daily challenge. Older saves play without them.
     if (!Object.hasOwn(d,"rules")) d.rules=emptyRules();
-    require(validRules(d.rules,d.missionId)&&rulesAllowKit(d.rules,d.weaponId,d.crewId)&&(!d.rules.daily||Object.values(d.meta).every(v=>v===0)),"règles de partie");
-    if (!Object.hasOwn(d,"levelTools")) d.levelTools=levelTools(d.meta);
+    require(validRules(d.rules,d.missionId)&&rulesAllowKit(d.rules,d.weaponId,d.crewId)&&(!d.rules.daily||(d.difficulty===DEFAULT_DIFFICULTY&&Object.values(d.meta).every(v=>v===0))),"règles de partie");
+    if (!Object.hasOwn(d,"levelTools")) d.levelTools=levelTools(d.meta,d.difficulty);
     const tools=d.levelTools;
     require(record(tools) && Object.keys(tools).sort().join()==="banish,banished,refresh"
-      && integer(tools.banish) && integer(tools.refresh) && tools.refresh<=d.meta.refresh && tools.refresh<=META_CAPS.refresh
-      && Array.isArray(tools.banished) && tools.banished.length+tools.banish===1+d.meta.banish && new Set(tools.banished).size===tools.banished.length
+      && integer(tools.banish) && integer(tools.refresh) && tools.refresh<=permanentCount(d.meta,"refresh",d.difficulty) && tools.refresh<=META_CAPS.refresh
+      && Array.isArray(tools.banished) && tools.banished.length+tools.banish===1+permanentCount(d.meta,"banish",d.difficulty) && new Set(tools.banished).size===tools.banished.length
       && tools.banished.every(id=>typeof id==="string" && banishable(id) && !id.startsWith("rank:")),"cartes écartées");
   }
   if (carriesNoisemaker(d.missionId) && !Object.hasOwn(d,"noisemaker")) d.noisemaker=noisemakerKit();
@@ -123,7 +128,7 @@ export function restoreRun(raw){
     if (!Object.hasOwn(d,"operationStats")) d.operationStats=newOperationStats(false);
     require(validOperationStats(d.operationStats),"statistiques d'Opération");
   }
-  const base=create(1,d.weaponId,d.missionId,d.crewId,{meta:d.meta,rules:d.rules,sectorRevision:d.sector?.revision??1}),expected=Object.keys(plain(base));
+  const base=create(1,d.weaponId,d.missionId,d.crewId,{meta:d.meta,rules:d.rules,difficulty:d.difficulty,sectorRevision:d.sector?.revision??1}),expected=Object.keys(plain(base));
   require(expected.every(k=>Object.hasOwn(d,k))&&Object.keys(d).length===expected.length,"champs");
   require(validHeroState(d.hero,d.tick),"capacité du héros");
   if (isSurvival(d.missionId)) {
@@ -179,11 +184,12 @@ export function restoreRun(raw){
   const p=d.p;
   require(p.r===base.p.r&&p.maxHp===base.p.maxHp&&p.mag===base.p.mag&&p.hp>=0&&p.hp<=p.maxHp&&integer(p.ammo)&&p.ammo<=p.mag&&integer(p.rank)&&p.rank>=1&&p.rank<=8&&integer(p.cadence)&&p.cadence<=5&&integer(p.armor)&&p.armor<=5&&integer(p.level)&&p.level>=1&&p.xp>=0&&["reload","cooldown","invuln","slow"].every(k=>integer(p[k])),"stats joueur");
   require(point(d.exit)&&d.exit.x===base.exit.x&&d.exit.y===base.exit.y&&point(d.terminal)&&d.terminal.x===base.terminal.x&&d.terminal.y===base.terminal.y&&typeof d.terminal.activated==="boolean","objectifs");
-  const caps={enemies:enemyCap(d.missionId),bullets:1500,enemyShots:1500,effects:300,supportWeapons:SLOT_CAP-1,zones:300,mines:12,strikes:6,eliteMilestones:isSurvival(d.missionId)?survivalEliteTimes(d.missionId).length:d.missionId===QUEEN_OPERATION?OPERATION.eliteTimes.length:d.missionId===BETTY_MISSION?BETTY.eliteTimes.length:5,drops:12000,acid:12000,sentries:2,chests:100,events:8,offers:3};
+  const milestoneTimes=difficultyEliteTimes(d,isSurvival(d.missionId)?survivalEliteTimes(d.missionId):d.missionId===QUEEN_OPERATION?OPERATION.eliteTimes:d.missionId===BETTY_MISSION?BETTY.eliteTimes:ELITE_TIMES,isEndless(d.missionId)?ENDLESS.leaderAt:undefined);
+  const caps={enemies:enemyCap(d.missionId),bullets:1500,enemyShots:1500,effects:300,supportWeapons:SLOT_CAP-1,zones:300,mines:12,strikes:6,eliteMilestones:milestoneTimes.length,drops:12000,acid:12000,sentries:2,chests:100,events:8,offers:3};
   for(const [k,cap] of Object.entries(caps))require(Array.isArray(d[k])&&d[k].length<=cap,k);
   require(d.offers.every(v=>typeof v==="string"&&(station ? Object.hasOwn(SEEGSON_UPGRADES,v) : (["damage","cadence","specialization","armor","heal"].includes(v)||(v.startsWith("medical:") && fieldCaseOffer(d.fieldCase,d.p.level)===v)||(v==="noise:reserve" && d.noisemaker?.charges===0)||["equip:","rank:"].some(prefix=>v.startsWith(prefix)&&Object.hasOwn(WEAPON_DEFS,v.slice(prefix.length)))||(v.startsWith("passive:")&&PASSIVE_IDS.includes(v.slice(8)))||(v.startsWith("evolve:")&&(isSurvival(d.missionId)||d.missionId===QUEEN_OPERATION||d.missionId===BETTY_MISSION)&&Object.hasOwn(WEAPON_DEFS,v.slice(7))))))&&(d.state==="upgrade"?d.offers.length>0:d.offers.length===0),"choix");
   require(record(d.extraPassives)&&Object.entries(d.extraPassives).every(([id,n])=>PASSIVE_IDS.includes(id)&&id!=="passive_armor"&&id!==weaponDefinition(d.weaponId).passive&&integer(n)&&n>=1&&n<=5),"passifs");
-  require(d.eliteMilestones.every(t=>(isSurvival(d.missionId)?survivalEliteTimes(d.missionId):d.missionId===QUEEN_OPERATION?OPERATION.eliteTimes:d.missionId===BETTY_MISSION?BETTY.eliteTimes:ELITE_TIMES).includes(t))&&new Set(d.eliteMilestones).size===d.eliteMilestones.length,"élites");
+  require(d.eliteMilestones.every(t=>milestoneTimes.includes(t))&&new Set(d.eliteMilestones).size===d.eliteMilestones.length,"élites");
   const equipped=new Set([d.weaponId]);for(const w of d.supportWeapons){require(record(w)&&Object.hasOwn(WEAPON_DEFS,w.weaponId)&&!equipped.has(w.weaponId),"arme secondaire");equipped.add(w.weaponId);require(w.mag===WEAPON_DEFS[w.weaponId].mag&&integer(w.ammo)&&w.ammo<=w.mag&&integer(w.rank)&&w.rank>=1&&w.rank<=8&&integer(w.reload)&&integer(w.cooldown)&&finite(w.angle)&&typeof w.evolved==="boolean","stats arme secondaire");}
   for (const [id,slot] of [[d.weaponId,d.p],...d.supportWeapons.map(w=>[w.weaponId,w])]) {
     if (id==="weapon_f44aa") require(integer(slot.lockId) && slot.lockId<d.nextId,"contact du F44AA");

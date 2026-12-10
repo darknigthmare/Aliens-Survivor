@@ -1,5 +1,13 @@
 # Aliens: Survivor · Guide du prototype
 
+## Jouer la v1.30 : difficulté et Infini
+
+Dans l'équipement avant déploiement, choisissez **Recrue**, **Colonial Marine**, **Vétéran** ou **Cauchemar**. La difficulté règle les apparitions, les contacts spéciaux, les élites intermédiaires et les embuscades ; les scénarios non concernés et le défi quotidien restent en Colonial Marine. En Cauchemar, les bonus permanents sont divisés par deux, les extras entiers arrondis en bas et Second souffle relève une fois à 7,5 % des PV.
+
+Une victoire dans **Survie (30 min)** de Hadley's Hope débloque **Hadley's Hope · Infini**. La horde continue après 30 min. Dès 25 min, relais activé et premier boss neutralisé, revenez à la plateforme si vous souhaitez vous retirer. Mort ou retrait enregistrent le score local ; ce mode ne donne **ni crédits, ni Dossiers, ni déblocages**. Le plafond reste à 260 ennemis.
+
+Le choix de difficulté est mémorisé pour la prochaine partie ; les anciennes sauvegardes reprennent en Colonial Marine. Les contrôles automatiques et leurs limites : [règles, preuves et limites](../docs/bible/163_V130_DIFFICULTES_INFINI.md).
+
 ## Jouer la v1.29 : inspecter les créatures
 
 Sous la mission, **Inspecter les créatures** ouvre l'atelier dans un autre onglet. Choisissez l'œuvre, figez une pose, lancez la lecture des appuis, changez le zoom ou activez le miroir et l'ancrage au sol. La planche permet de comparer toutes les poses, y compris celles écartées du cycle automatique. Clavier, toucher et navigation à la manette sont pris en charge. La page est aussi exportable en `Aliens-Survivor-Creatures.html`.

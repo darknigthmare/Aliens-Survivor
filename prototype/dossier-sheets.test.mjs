@@ -11,6 +11,7 @@ import {hadley} from "./world-hadley.mjs";
 import {otherWorlds} from "./world-sites.mjs";
 import {hadleyHorde} from "./world-horde.mjs";
 import {starterWeapon} from "./survival.mjs";
+import {ENDLESS_MISSION} from "./endless.mjs";
 
 const RE = /^(enemy|weapon|evolution|place):[a-z0-9_:]{1,60}$/;
 
@@ -29,7 +30,12 @@ test("une fiche par identifiant atteignable, classée et sous le plafond du prof
   }
   for (const id of ROSTER_IDS) assert.ok(dossierSheet("enemy:" + id), id);
   for (const id of Object.keys(WEAPON_DEFS)) assert.ok(dossierSheet("weapon:" + id) && dossierSheet("evolution:" + id), id);
-  for (const id of Object.keys(MISSION_DEFS)) assert.ok(dossierSheet("place:" + id), id);
+  for (const id of Object.keys(MISSION_DEFS)) {
+    if (id === ENDLESS_MISSION) continue; // Infini ne décerne que du score, aucun Dossier.
+    assert.ok(dossierSheet("place:" + id), id);
+  }
+  assert.equal(dossierSheet("place:" + ENDLESS_MISSION), null);
+  assert.ok(!ids.includes("place:" + ENDLESS_MISSION));
   assert.equal(dossierSheet("evolution:weapon_m41a").canon, "ori");
   assert.equal(dossierSheet("enemy:fr_big_chap").canon, "canon_film");
 });
