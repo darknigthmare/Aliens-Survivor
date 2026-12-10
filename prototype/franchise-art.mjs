@@ -2,6 +2,9 @@
 // PROTOTYPE : silhouettes lisibles par forme (`look.shape`), couleurs de famille, aucune image, aucun
 // sprite de référence. Rien ici n'est une validation de fidélité visuelle (bible 03, 04).
 import {ROSTER_BY_ID} from "./franchise-roster.mjs";
+import {drawFilmCreature,filmCreatureForType} from "./film-creatures.mjs";
+import {loadFilmCreature} from "./film-creature-loader.mjs";
+import {refreshFieldSettings} from "./field-audio.mjs";
 
 const TAU = Math.PI * 2;
 
@@ -101,8 +104,13 @@ export function drawFranchiseEnemy(ctx, e, target, tick, options = {}) {
   const a = e.rTicks > 0 ? e.rAngle : Math.atan2(target.y - e.y, target.x - e.x);
   ctx.save();
   ellipse(ctx, e.x, e.y + r * .35, r * 1.3, r * .5, 0, "#040b0d66");
-  ctx.translate(e.x, e.y); ctx.rotate(a); ctx.lineWidth = 1.5;
-  (SHAPES[L.shape] ?? SHAPES.xeno)(ctx, r, L, tick + e.id * 7);
+  const creatureId = options.creatureId ?? filmCreatureForType(e.type);
+  const frames = options.frames ?? (creatureId && loadFilmCreature(creatureId));
+  const painted = drawFilmCreature(ctx,e,tick,frames,creatureId,{width:r*7,heading:a,reduced:refreshFieldSettings()});
+  if (!painted) {
+    ctx.translate(e.x, e.y); ctx.rotate(a); ctx.lineWidth = 1.5;
+    (SHAPES[L.shape] ?? SHAPES.xeno)(ctx, r, L, tick + (e.id ?? 0) * 7);
+  }
   ctx.restore();
   // Télégraphie : bond, charge ou tir (rWindup) ; ligne et anneau lisibles avant l'impact.
   if (e.rWindup > 0) {
@@ -119,7 +127,7 @@ export function drawFranchiseEnemy(ctx, e, target, tick, options = {}) {
 export function drawFranchiseElite(ctx, e, target, tick) {
   const L = look(e.skin);
   if (!L) return false;
-  drawFranchiseEnemy(ctx, e, target, tick, {look: L, radius: e.r * 1.15});
+  drawFranchiseEnemy(ctx, e, target, tick, {look: L, radius: e.r * 1.15, creatureId:filmCreatureForType(e.skin)});
   ellipse(ctx, e.x, e.y, e.r * 1.6, e.r * 1.6, 0, null, e.enraged ? "#ff5a4a" : "#c57c78");
   return true;
 }

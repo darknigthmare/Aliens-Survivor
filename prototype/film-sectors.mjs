@@ -8,6 +8,7 @@
 // Rectangles en tuiles [x, y, largeur, hauteur] sur la grille 64 × 44 de core.mjs.
 
 import {HADLEY_PLAN, LEGACY_HADLEY_PLAN, makePlan, widenPlan} from "./survival-sector.mjs";
+import {FILM_LAYOUTS,filmLayoutGrid} from "./film-layouts.mjs";
 
 const m = (label, carve, room, vent, flags = {}, props = []) => Object.freeze({label, carve, room, vent, nest: Boolean(flags.nest), loop: Boolean(flags.loop), props});
 
@@ -73,7 +74,7 @@ export const FILM_SECTORS = Object.freeze({
     })
   }),
   mission_survival_c17: Object.freeze({
-    film: "C17", place: "Origae-6 (planète des Ingénieurs)",
+    film: "C17", place: "Planète 4 (monde des Ingénieurs)",
     labels: ["ATTERRISSEUR", "CITADELLE", "PLACE", "ATELIER", "NAVETTE", "COUR"],
     palette: {floor: "#2a2c27", floor2: "#30332c", wall: "#0d0e0b", edge: "#6f7562", accent: "#c8c79a", label: "#c6c8b0", pattern: "stone"},
     fill: [[26, 13, 2, 2], [48, 23, 1, 2]],
@@ -118,11 +119,17 @@ const CONNECTORS_V2 = {
   f24_romulus: [[20, 7, 4, 3], [4, 4, 16, 6]]
 };
 const PLANS = Object.fromEntries(Object.entries(LEGACY_PLANS).map(([id, plan]) => [id, widenPlan(plan, CONNECTORS_V2)]));
+const DISTINCT_PLANS = Object.fromEntries(Object.entries(FILM_LAYOUTS).map(([id,site]) => [id,Object.freeze({
+  ...makePlan(id,{modules:site.modules,barricades:site.barricades,anchors:site.anchors,fill:[]}),
+  revision:3,site,base:filmLayoutGrid(site)
+})]));
 // Plan de secteur d'une mission : celui du film pour les Survies de film, Hadley's Hope sinon.
-export const sectorPlanFor = missionId => PLANS[missionId] ?? HADLEY_PLAN;
+export const sectorPlanFor = (missionId,revision) => (revision===1?LEGACY_PLANS[missionId]:
+  revision===2?PLANS[missionId]:DISTINCT_PLANS[missionId]??PLANS[missionId])??(revision===1?LEGACY_HADLEY_PLAN:HADLEY_PLAN);
 // Old saves have no revision marker and keep the exact original grid. New runs explicitly
 // store revision 2, including a possible empty fallback, so restoration picks the same plan.
 export function planOfSector(missionId, sector) {
+  if(sector?.revision===3 && DISTINCT_PLANS[missionId])return DISTINCT_PLANS[missionId];
   const modern = sector?.revision === 2;
   const hadley = modern ? HADLEY_PLAN : LEGACY_HADLEY_PLAN;
   const plan = modern ? PLANS[missionId] : LEGACY_PLANS[missionId];

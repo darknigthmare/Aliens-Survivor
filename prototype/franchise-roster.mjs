@@ -242,7 +242,7 @@ export const FILM_SURVIVALS = Object.freeze({
   mission_survival_p12: {film: "P12", label: "Survie : LV-223 (Prometheus, 2012)", boss: {name: "Trilobite", look: "trilobite"},
     horde: [{type: "fr_deacon", from: 300, weight: 1}, {type: "fr_hammerpede", from: 0, weight: .5}, {type: "fr_infected_fifield", from: 480, weight: .08}]},
     // David n'est pas dans cette horde : ses invocations sont des bloodbursters, créatures d'Alien: Covenant.
-  mission_survival_c17: {film: "C17", label: "Survie : Origae-6 (Alien: Covenant, 2017)", boss: {name: "Protomorphe alpha", look: "protomorph"},
+  mission_survival_c17: {film: "C17", label: "Survie : Planète 4 (Alien: Covenant, 2017)", boss: {name: "Protomorphe alpha", look: "protomorph"},
     horde: [{type: "fr_neomorph", from: 0, weight: 1}, {type: "fr_bloodburster", from: 0, weight: .3}, {type: "fr_spore_pod", from: 60, weight: .1}, {type: "fr_protomorph", from: 600, weight: .25}, {type: "egg", from: 900, weight: .06}, {type: "hugger", from: 900, weight: .06}, {type: "fr_david", from: 1200, weight: .02}]},
   mission_survival_f24: {film: "F24", label: "Survie : Renaissance (Alien: Romulus, 2024)", boss: {name: "Offspring", look: "offspring"},
     horde: [{type: "fr_romulus_warrior", from: 0, weight: 1}, {type: "hugger", from: 0, weight: .35}, {type: "egg", from: 180, weight: .1}, {type: "fr_andy_reprogrammed", from: 600, weight: .03}, {type: "fr_rook", from: 900, weight: .03}]}

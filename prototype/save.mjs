@@ -123,13 +123,13 @@ export function restoreRun(raw){
     if (!Object.hasOwn(d,"operationStats")) d.operationStats=newOperationStats(false);
     require(validOperationStats(d.operationStats),"statistiques d'Opération");
   }
-  const base=create(1,d.weaponId,d.missionId,d.crewId,{meta:d.meta,rules:d.rules}),expected=Object.keys(plain(base));
+  const base=create(1,d.weaponId,d.missionId,d.crewId,{meta:d.meta,rules:d.rules,sectorRevision:d.sector?.revision??1}),expected=Object.keys(plain(base));
   require(expected.every(k=>Object.hasOwn(d,k))&&Object.keys(d).length===expected.length,"champs");
   require(validHeroState(d.hero,d.tick),"capacité du héros");
   if (isSurvival(d.missionId)) {
     const sc=d.sector;
     require(record(sc)&&((Object.keys(sc).length===2&&!Object.hasOwn(sc,"revision"))||
-      (Object.keys(sc).length===3&&sc.revision===2))&&Array.isArray(sc.modules)&&Array.isArray(sc.barricades)&&
+      (Object.keys(sc).length===3&&(sc.revision===2||(sc.revision===3&&isFilmSurvival(d.missionId)))))&&Array.isArray(sc.modules)&&Array.isArray(sc.barricades)&&
       sc.barricades.every(b=>Array.isArray(b)&&b.length===2&&b.every(integer))&&
       ((sc.modules.length===0&&sc.barricades.length===0)||validSector(layout(),sc.modules,sc.barricades,planOfSector(d.missionId,sc))),"secteur de Survie");
   } else require(d.sector===null,"secteur");

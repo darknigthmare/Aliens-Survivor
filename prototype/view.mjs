@@ -20,14 +20,14 @@ import {drawNoisemaker} from "./noisemaker.mjs";
 import {prepareFieldAudio,refreshFieldSettings} from "./field-audio.mjs";
 import {prepareOfflineNavigation} from "./offline-navigation.mjs";
 import {drawFieldFx,fieldBed} from "./field-fx.mjs";
-import {TICK,TILE,COLS,ROWS,ROOMS,DURATION,create,step,choose,refreshRequisitions,refreshedOffers,refreshesLeft,canBanish,banishOffer,canSkip,skipLevel,banishable,SKIP_XP_RATIO,WEAPON_DEFS,weaponDefinition,needed,xpNeeded,passiveSlots,PASSIVE_IDS,PASSIVE_LABELS,passiveRank,DOOR_DEFS,MISSION_DEFS,clearLine,cacheCount,canExtract,isEnemyConcealed} from "./core.mjs";
+import {TICK,TILE,COLS,ROWS,DURATION,create,step,choose,refreshRequisitions,refreshedOffers,refreshesLeft,canBanish,banishOffer,canSkip,skipLevel,banishable,SKIP_XP_RATIO,WEAPON_DEFS,weaponDefinition,needed,xpNeeded,passiveSlots,PASSIVE_IDS,PASSIVE_LABELS,passiveRank,MISSION_DEFS,clearLine,cacheCount,canExtract,isEnemyConcealed,sceneOf} from "./core.mjs";
 import {SAVE_KEY,serializeRun,restoreRun,savedContractState} from "./save.mjs";
 import {sampleGamepad} from "./gamepad.mjs";
 import {HERO_DEFS,heroCooldownLeft,heroActive} from "./heroes.mjs";
 import {SURVIVAL,SURVIVAL_MISSION,SURVIVAL_APC_MISSION,isSurvival,survivalTimeline,RUN_MISSIONS,weaponAllowedIn,crewAllowedIn,starterWeapon,singleContinuity,isFilmSurvival,AMBUSH,breathPhase} from "./survival.mjs";
 import {SECTOR_MODULES} from "./survival-sector.mjs";
 import {planOfSector} from "./film-sectors.mjs";
-import {filmSectorDef,drawFilmTile,drawFilmSector} from "./film-sector-art.mjs";
+import {filmSectorDef,drawFilmTile,drawFilmSector,drawFilmFixtures} from "./film-sector-art.mjs";
 import {CHAMBER_MODULES} from "./queen-chamber.mjs";
 import {BETTY_MISSION,BETTY,bettyObjective,bettyInstruction,bettyReady} from "./betty.mjs";
 import {drawEgg, loadEggSprites, drawFacehugger, loadFacehuggerSprites} from "./ovomorph.mjs";
@@ -174,6 +174,8 @@ function write(node,text) {
   if (node.textContent!==text) node.textContent=text;
 }
 function channel(mission) {
+  const film=filmSectorDef(mission,s.sector);
+  if(film)return film.place.split(/[,(]/,1)[0].trim()+" / Survie";
   return mission===SEEGSON_MISSION ? "Sévastopol / Maintenance" : mission===QUEEN_MISSION ? "LV-426 / Processeur" : "Réseau tactique / Avant-poste";
 }
 function timecode(ticks) {
@@ -740,7 +742,7 @@ function render(){
     reloadButton.textContent=station?"Matraque":"Recharger";
     document.querySelector("#deploy").textContent=station?"Poser l’IEM":"Sentinelle";
     for (const controls of document.querySelectorAll("[data-controls]")) controls.hidden=controls.dataset.controls!==(station?"station":"marine");
-    canvas.setAttribute("aria-label",station?"Carte du transit de maintenance de Sévastopol":inNest?"Carte de la chambre de la Reine":"Carte de l’avant-poste");
+    canvas.setAttribute("aria-label",s.sector?.revision===3?"Carte de Survie — "+filmSectorDef(s.missionId,s.sector).place:station?"Carte du transit de maintenance de Sévastopol":inNest?"Carte de la chambre de la Reine":"Carte de l’avant-poste");
     for (const briefing of briefings) briefing.hidden = briefing.dataset.briefing !== displayedMission;
   }
   const eggDrill = s.missionId === "mission_egg_drill";
@@ -757,7 +759,7 @@ function render(){
   }
   const p=s.p,W=canvas.width,H=canvas.height,ox=Math.max(0,Math.min(COLS*TILE-W,p.x-W/2)),oy=Math.max(0,Math.min(ROWS*TILE-H,p.y-H/2));
   // v1.26 (BL-COH-35) : une Survie de film a son propre décor procédural (prototype).
-  const filmDef=s.sector&&planOfSector(s.missionId,s.sector).id!=="hadley"?filmSectorDef(s.missionId):null;
+  const filmDef=s.sector&&planOfSector(s.missionId,s.sector).id!=="hadley"?filmSectorDef(s.missionId,s.sector):null;
   ctx.fillStyle="#0b1013";ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(-ox,-oy);
   for (let y=Math.floor(oy/TILE); y<Math.min(ROWS,Math.ceil((oy+H)/TILE)); y++) {
     for (let x=Math.floor(ox/TILE); x<Math.min(COLS,Math.ceil((ox+W)/TILE)); x++) {
@@ -771,11 +773,10 @@ function render(){
   else if (brood) drawBroodSite(ctx,s,broodSprites,hangarSprites);
   else if (s.betty) drawBettyRoute(s);
   else {
-  drawFloorZones(ctx,outpostFixtures);
-  drawOutpostFixtures(ctx,outpostFixtures,containment);
-  drawServiceStructures(ctx,serviceStructures);
-  for (const def of DOOR_DEFS) drawBulkhead(ctx,def,s.doors[def.id],hangarSprites);
-  ctx.font="13px monospace";ctx.fillStyle=filmDef?filmDef.palette.label:"#93aaa6";ROOMS.forEach(([x,y],i)=>ctx.fillText((filmDef?.labels??["HANGAR","OPERATIONS","INFIRMERIE","ATELIER","EXTRACTION","LOCAL TECHNIQUE"])[i],x*TILE+10,y*TILE+20));
+  if(filmDef?.site)drawFilmFixtures(ctx,filmDef.site,outpostFixtures,serviceStructures);
+  else {drawFloorZones(ctx,outpostFixtures);drawOutpostFixtures(ctx,outpostFixtures,containment);drawServiceStructures(ctx,serviceStructures);}
+  for (const def of sceneOf(s).doors) drawBulkhead(ctx,def,s.doors[def.id],hangarSprites);
+  ctx.font="13px monospace";ctx.fillStyle=filmDef?filmDef.palette.label:"#93aaa6";sceneOf(s).rooms.forEach(([x,y],i)=>ctx.fillText((filmDef?.labels??["HANGAR","OPERATIONS","INFIRMERIE","ATELIER","EXTRACTION","LOCAL TECHNIQUE"])[i],x*TILE+10,y*TILE+20));
   if (filmDef) { drawFilmSector(ctx,filmDef,s.sector,s.tick); drawSector({modules:[],barricades:s.sector.barricades}); }
   else if (s.sector) drawSector(s.sector);
   }

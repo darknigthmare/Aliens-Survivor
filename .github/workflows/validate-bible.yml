@@ -571,3 +571,6 @@ jobs:
 
       - name: Validate v1.27 Warrior remains and source provenance
         run: python3 scripts/validate_warrior_remains_v127.py
+
+      - name: Validate v1.28 film creature drafts and missing poses
+        run: python3 scripts/validate_film_creatures_v128.py

@@ -1,5 +1,11 @@
 # Aliens: Survivor · Guide du prototype
 
+## Jouer la v1.28 : six plans distincts et créatures par œuvre
+
+Les nouvelles Survies de film utilisent leurs propres salles, couloirs, sas, relais et sortie. Les anciennes sauvegardes gardent leur carte. Le contrat Covenant se nomme désormais **Planète 4**, avec le même identifiant de mission.
+
+Dans Fiorina, Planète 4 et Sévastopol, les adultes utilisent respectivement les dessins du Runner, du Protomorphe et du xénomorphe d'Isolation. Certains appuis manquent encore ; Big Chap reste une silhouette procédurale. Le Runner et le Protomorphe sont aussi dessinés dans les Survies/Archives correspondantes. [Neuf poses, captures et limites](../docs/bible/161_V128_CARTES_CREATURES.md).
+
 ## Jouer la v1.27 : horde, passages et dépouilles
 
 - Les nouveaux secteurs laissent passer les grandes créatures ; une ancienne sauvegarde conserve sa grille.

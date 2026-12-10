@@ -4,6 +4,7 @@
 // the large rooms. Every candidate is checked by BFS; the bounded draw falls back to the authored
 // layout. Revision 2 also checks large-body navigation. All modules are ORIGINAL level design.
 
+// Hadley's current revision. Film arenas declare their independent revision in their plan.
 export const SECTOR_VERSION = 2;
 const COLS = 64, ROWS = 44, TILE = 32;
 
@@ -82,12 +83,15 @@ export function widenPlan(plan, connectors = {}) {
 export const HADLEY_PLAN = widenPlan(LEGACY_HADLEY_PLAN);
 
 export function buildSector(base, modules, barricades, plan = HADLEY_PLAN) {
-  const grid = Uint8Array.from(base);
+  const grid = Uint8Array.from(plan.base ?? base);
   for (const [x, y, w, h] of plan.fill)
     for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) grid[j * COLS + i] = 0;
   for (const id of modules)
     for (const [x, y, w, h] of plan.modules[id].carve)
       for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) grid[j * COLS + i] = 1;
+  // An optional branch may overlap a fixed room. Its floor never removes a physical fixture.
+  for(const {x,y,w,h} of plan.site?.freight??[])
+    for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)grid[j*COLS+i]=0;
   for (const [x, y] of barricades)
     for (let j = y; j < y + 2; j++) for (let i = x; i < x + 2; i++) grid[j * COLS + i] = 0;
   return grid;

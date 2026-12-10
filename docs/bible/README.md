@@ -196,3 +196,5 @@ Recherche documentaire sur les films, jeux, comics et objets. Ils servent à la 
 | 138 | [Retrouver les boss de Capcom à l’écran](138_CAPCOM_CPS2_REPLAY_POSES_V106.md) | 25 |
 
 - [160 — v1.27 : accès de la horde, Bishop et dépouilles du Guerrier](160_V127_NAVIGATION_BISHOP_GUERRIER.md)
+
+- [161 — v1.28 : six plans de Survie et créatures par œuvre](161_V128_CARTES_CREATURES.md)

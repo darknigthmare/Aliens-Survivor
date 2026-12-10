@@ -9,6 +9,9 @@ import {drawFieldFx,drawHadleyRain} from "./field-fx.mjs";
 import {actor, activeVehicle, getZone, objectivePoint, WARRIOR_METRES_PER_PIXEL} from "./world-engine.mjs";
 import {drawWarrior,loadWarriorSprites} from "./warrior.mjs";
 import {hordeReady} from "./world-horde.mjs";
+import {drawFilmCreature,filmCreatureForWorld} from "./film-creatures.mjs";
+import {loadFilmCreature} from "./film-creature-loader.mjs";
+import {drawFranchiseEnemy} from "./franchise-art.mjs";
 import {trackerScan} from "./world-tracker.mjs";
 import {WEAPON_DEFS} from "./core.mjs";
 import {drawVehicle,loadVehicleArt,VEHICLE_TYPES} from "./world-vehicles.mjs";
@@ -165,6 +168,17 @@ function marker(ctx,x,y,color,scale,size=6){
   ctx.fillStyle=color;ctx.fill();ctx.lineWidth=1/scale;ctx.strokeStyle="#182321";ctx.stroke();
 }
 function enemy(ctx,e,state,art,i){
+  const creatureId=filmCreatureForWorld(state.worldId,e.kind);
+  if(creatureId) {
+    const frames=loadFilmCreature(creatureId);
+    if(drawFilmCreature(ctx,e,state.tick,frames,creatureId,{reduced:refreshFieldSettings()}))return;
+    // Missing/pending textures use the species' procedural prototype silhouette,
+    // rather than relabelling the ribbed 1986 Warrior as another film's adult.
+    const type={runner:"fr_runner",big_chap:"fr_big_chap",protomorph:"fr_protomorph",stompy:"fr_big_chap"}[creatureId];
+    const a=e.heading??0,target={x:e.x+Math.cos(a),y:e.y+Math.sin(a)};
+    drawFranchiseEnemy(ctx,{...e,type,r:.55},target,state.tick);
+    return;
+  }
   if(e.motion && !activeVehicle(state) && e.kind==="warrior"){
     art.warriors??=loadWarriorSprites(true);
     ctx.save();ctx.translate(e.x,e.y);ctx.scale(WARRIOR_METRES_PER_PIXEL,WARRIOR_METRES_PER_PIXEL);

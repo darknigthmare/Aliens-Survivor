@@ -6,21 +6,26 @@
 // reference machine of 24_TECH_QA_RELEASE.
 const {chromium} = require("playwright");
 const os = require("node:os");
+const fs = require("node:fs");
+const franchise = process.argv.includes("--franchise");
+const baseUrl = process.env.BASE_URL ?? "http://127.0.0.1:8765";
 const COUNTS = (process.env.COUNTS ?? "100,180,500,1500").split(",").map(Number);
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH || undefined});
   const rows = [];
   for (const count of COUNTS) {
     const page = await browser.newPage({viewport: {width: 1280, height: 900}, deviceScaleFactor: 1});
+    if (process.env.FRANCHISE_ART_BASELINE) await page.route("**/prototype/franchise-art.mjs", route => route.fulfill({contentType:"text/javascript",body:fs.readFileSync(process.env.FRANCHISE_ART_BASELINE,"utf8")}));
     const errors = [];
     page.on("pageerror", e => errors.push(e.message));
-    await page.goto(`http://127.0.0.1:8765/prototype/index.html?densite=${count}`);
+    await page.goto(`${baseUrl}/prototype/index.html?densite=${count}${franchise ? "&franchise=1" : ""}`);
     await page.waitForFunction(() => window.densityBench?.frames.length > 0, null, {timeout: 20000});
     await page.waitForTimeout(2000);
     await page.evaluate(() => { window.densityBench.frames.length = 0; });
     await page.waitForTimeout(8000);
     const {frames, placed} = await page.evaluate(() => ({frames: [...window.densityBench.frames], placed: window.densityBench.count}));
+    if (!frames.length) throw new Error("No measured frames at density " + count);
     frames.sort((a, b) => a - b);
     const mean = frames.reduce((a, b) => a + b, 0) / frames.length;
     rows.push({requested: count, placed, frames: frames.length, fps: +(1000 / mean).toFixed(1),
@@ -29,8 +34,8 @@ const COUNTS = (process.env.COUNTS ?? "100,180,500,1500").split(",").map(Number)
     await page.close();
   }
   console.log(JSON.stringify({
-    version: "v1.22", browser: `Chromium ${browser.version()} headless`, cpus: os.cpus().length, platform: os.platform(),
-    viewport: "1280×900, DPR 1", scope: "Simulation + rendu Canvas 2D, Guerriers immortels dans un rayon de 900 px. Rastérisation logicielle : borne basse.",
+    version: "v1.28", artMode: process.env.FRANCHISE_ART_BASELINE ? "procedural baseline" : "painted draft sprites", browser: `Chromium ${browser.version()} headless`, franchise, cpus: os.cpus().length, cpuModel: os.cpus()[0]?.model, platform: os.platform(),
+    viewport: "1280×900, DPR 1", scope: `Simulation + rendu Canvas 2D, ${franchise ? "registre franchise" : "Guerriers"} immortels dans un rayon de 900 px. Chromium sans écran, machine Cloud, pas de machine de référence.`,
     rows
   }, null, 2));
   await browser.close();

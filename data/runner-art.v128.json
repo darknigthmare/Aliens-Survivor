@@ -1,0 +1,289 @@
+{
+  "version": "1.28",
+  "date": "2026-12-10",
+  "entity": "xeno_runner_1992",
+  "work": "Alien 3 (1992)",
+  "continuity": "F92",
+  "artStatus": "DRAWN",
+  "technicalStatus": "integrated_in_prototype",
+  "fidelityReview": "pending_art_approval",
+  "artisticallyApproved": false,
+  "completePoseCount": 2,
+  "plannedPoseCount": 4,
+  "historicalGap": {
+    "path": "data/sprite-production-gaps.v122.json",
+    "entryId": "runner",
+    "historicalDate": "2026-12-04",
+    "baseGenerationStatus": "moderation_blocked",
+    "unchanged": true
+  },
+  "currentProduction": {
+    "method": "image_gen original base image; referenced image edit for stalk_a; deterministic Lanczos resize only for runtime exports",
+    "baseImage": "alert",
+    "derivativeBase": "alert",
+    "successfulPoses": [
+      "alert",
+      "stalk_a"
+    ],
+    "stoppedOn": "passing",
+    "stopReason": "moderation_blocked",
+    "remainingPoses": [
+      "passing",
+      "stalk_b"
+    ],
+    "blockedRequest": {
+      "pose": "passing",
+      "code": "moderation_blocked",
+      "stage": "output",
+      "categories": [
+        "other"
+      ],
+      "requestId": "1a2e7516-7080-4b0a-83ed-25f9a38a1912"
+    },
+    "postRefusalAttempts": 0
+  },
+  "sizePx": [
+    768,
+    768
+  ],
+  "masterSizePx": [
+    1254,
+    1254
+  ],
+  "authoredDirections": [
+    "east"
+  ],
+  "projection": "authored slightly elevated oblique profile, not verified orthographic reconstruction",
+  "proposedWorldWidthMetres": 4.1,
+  "pivotUnit": "normalized_top_left",
+  "requestedPivotXY": [
+    0.5,
+    0.68
+  ],
+  "recommendedPivotXY": [
+    0.36,
+    0.74
+  ],
+  "pivotReview": {
+    "status": "manual_estimate_not_approved",
+    "method": "Visible pelvis near source x450 and contact baseline near y928 on1254px canvas; shared estimate across two successful images. Alpha64 bounds measured independently. Requested .5/.68 anchor was not respected by the generated composition.",
+    "alternativeCenteredContactPivotXY": [
+      0.5,
+      0.74
+    ],
+    "limit": "Actual foot trajectory and screen collision alignment still require runtime review; no retouch or repositioning of source pixels."
+  },
+  "referenceRegistries": [
+    {
+      "path": "data/franchise/references/films-multireference-v66.json",
+      "recordIds": [
+        "v66-f92-001",
+        "v66-f92-002"
+      ],
+      "scope": "Previously catalogued screen/production references; no new primary frame inspection; verifiedViews empty.",
+      "sha256": "c104c8434d90b1837707b9b880b0e3b6b461f5d405bd3bfbe0fb35cc77d13519"
+    },
+    {
+      "path": "data/franchise/references/mold-provenance-v56.json",
+      "recordIds": [
+        "v56-2",
+        "v56-7",
+        "v56-8",
+        "v56-9",
+        "v56-10"
+      ],
+      "scope": "Previously catalogued licensed prop-replica provenance, not a film sprite reference approval.",
+      "sha256": "42e4287027ba2b812d7ea679a26674c522b995c22c733e4d71539d65fa9323c0"
+    },
+    {
+      "path": "data/alien-base-links.v1.json",
+      "entityId": "xeno_runner_1992",
+      "centralId": "bio.xenomorph.runner",
+      "scope": "Documentary identity only; no gameplay or visual approval.",
+      "sha256": "4c0d5010385d43f68861ecdda79fe0b78a18f9013825c9d4cf40b5df730fd4d9"
+    }
+  ],
+  "referenceUrls": [
+    {
+      "id": "F92:st",
+      "url": "https://www.avpgalaxy.net/alien-movies/alien-3/gallery/production-stills/",
+      "status": "inherited_catalogue_no_new_visual_review"
+    },
+    {
+      "id": "F92:bt",
+      "url": "https://www.avpgalaxy.net/alien-movies/alien-3/gallery/behind-the-scenes/",
+      "status": "inherited_catalogue_no_new_visual_review"
+    },
+    {
+      "id": "neca_dog_alien_big_chap",
+      "url": "https://store.necaonline.com/blogs/san-diego-comic-con/sdcc-2019-day-3-ultimate-alien-3-dog-alien-ultimate-alien-big-chap-and-1-4-scale-big-chap",
+      "status": "supplementary_licensed_collectible_reference_only"
+    }
+  ],
+  "morphologyReview": {
+    "observedInGeneratedImages": [
+      "Four-limbed low stance distinct from upright1986 Warrior",
+      "Smooth elongated bronze-brown head dome",
+      "No1986 Warrior dorsal breathing tubes",
+      "Long segmented tail, complete blade tip visible",
+      "Near front hand reaches forward and near hind limb extends back in stalk_a"
+    ],
+    "productionCriteriaNotNewlyPrimaryVerified": [
+      "Bronze-brown final palette",
+      "Specific dome/neck proportions and dorsal anatomy against1992 screen model",
+      "Exact camera elevation and limb lengths"
+    ],
+    "limits": [
+      "Only two of four requested poses delivered; passing generation rejected and stalk_b not attempted after refusal.",
+      "One authored direction only; front/rear and other diagonals missing.",
+      "Generated detail drifts between frames; skull/rib anatomy and tail segmentation require human comparison.",
+      "Broadside composition with slight elevation may differ from the game's3/4 camera.",
+      "Low-opacity alpha residue below8/255 remains outside main silhouette; no alpha cleanup performed.",
+      "No cast shadow, collision polygon, split tail or attack/death frame export supplied.",
+      "No1:1 approval, primary film-frame comparison, or runtime scale/cycle review."
+    ]
+  },
+  "prompts": [
+    {
+      "pose": "alert",
+      "role": "base",
+      "prompt": "Create one original painted 2D HD game sprite of the Runner / Dog Alien Xenomorph from Alien 3 (1992), not a screenshot or reproduction of a film image. This is the Alien3 quadrupedal creature, with a smooth elongated bronze-brown domed head, no dorsal breathing tubes, a lean biomechanical ribcage, long digitigrade hind legs folded into a low four-limbed stance, slim clawed forelimbs touching the ground, and a long segmented tail with a blade-like tip. Keep the specific Runner silhouette distinct from the upright ridged-headed Warrior from Aliens (1986). Oblique orthographic 3/4 game camera, slightly elevated, facing east (screen right). ALERT pose: all four feet planted, watchful low stance, head level, entire creature including tail visible inside generous transparent margins. Warm dark bronze-brown materials with subtle pale highlights, detailed but readable at game scale, not toy-like or chibi. One full-body creature only, no sheet, no panels, no words, no ground or scenery, no cast shadow, no blood or attack effects. Square canvas, transparent RGBA background, center the ground anchor under the pelvis at normalized x=0.5,y=0.68. Keep feet around y=.72 and the body within the central 85% of the canvas.",
+      "result": "success"
+    },
+    {
+      "pose": "stalk_a",
+      "role": "edit",
+      "referenceMaster": "masters/xeno_runner/v128/alert.png",
+      "prompt": "Edit the attached Runner / Dog Alien Xenomorph from Alien3 (1992) into one independent STALK_A frame of its slow quadrupedal walk cycle. Preserve exactly the same identity, smooth bronze-brown elongated head dome, ribbed lean torso, absence of dorsal breathing tubes, materials, surface detail, camera angle facing right, head size, framing and transparent square canvas. Keep the pelvis at the same image position (ground registration anchor x=.5,y=.68). Change only the gait: the NEAR front arm reaches forward and plants its clawed hand farther right, while the NEAR rear leg pushes backward; the FAR front arm folds back beneath the shoulder and FAR rear foot comes forward under the hips. Four distinct limbs only, anatomically consistent. Tail follows the stride with a small curve change while keeping its entire tip inside the canvas. No other character, no added prop or effect, no lettering, no floor or shadow. Retain the same painted 2D HD game sprite style and transparent RGBA. One sprite, not a sheet.",
+      "result": "success"
+    },
+    {
+      "pose": "passing",
+      "role": "edit",
+      "referenceMaster": "masters/xeno_runner/v128/stalk_a.png",
+      "prompt": "Edit the attached Runner / Dog Alien Xenomorph from Alien3 (1992) into one independent PASSING frame of the SAME slow quadrupedal walk cycle. Preserve the exact smooth bronze-brown elongated head, lean ribbed torso, no dorsal breathing tubes, body proportions, surface detailing, illumination, scale, camera facing screen right and square transparent canvas. Pelvis, head and torso stay at the same image positions; fixed ground registration anchor under pelvis x=.5,y=.68. This is the intermediate passing stance: bring the near front hand back under its shoulder and the near hind foot forward under its hip so those feet pass the planted opposite feet. The near forearm bends more vertically and the near rear knee tucks under the abdomen. Keep all four limbs distinct with no extra limb. Tail has a gentle follow-through, its full blade tip still visible within margins. Paint a single clean full-body sprite with no sheet, text, scenery, floor, shadow, blood or effects. Transparent RGBA.",
+      "result": "moderation_blocked"
+    },
+    {
+      "pose": "stalk_b",
+      "role": "edit",
+      "result": "not_attempted_after_refusal"
+    }
+  ],
+  "sprites": [
+    {
+      "entity": "xeno_runner_1992",
+      "pose": "alert",
+      "path": "assets/enemies/xeno_runner/alien3_1992/alert.png",
+      "master": "masters/xeno_runner/v128/alert.png",
+      "facing": "east",
+      "projection": "authored_oblique",
+      "sizePx": [
+        768,
+        768
+      ],
+      "masterSizePx": [
+        1254,
+        1254
+      ],
+      "pivotXY": [
+        0.36,
+        0.74
+      ],
+      "requestedPivotXY": [
+        0.5,
+        0.68
+      ],
+      "visibleBoundingBoxPx": [
+        10,
+        175,
+        734,
+        577
+      ],
+      "masterVisibleBoundingBoxPx": [
+        17,
+        285,
+        1199,
+        943
+      ],
+      "boundingBoxThreshold": 64,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "sha256": "f4f46b211fabdce51a477a82a76161dedd1e75bc40525b43f22dc097ea6e2089",
+      "masterSha256": "df398bc27fd01ea812ba70673b82c8b99751f67ddd00f587bcf6276947434973",
+      "quality": "generated_prototype_art",
+      "status": "INTEGRATED",
+      "artisticallyApproved": false,
+      "runtimeStatus": "integrated_v128"
+    },
+    {
+      "entity": "xeno_runner_1992",
+      "pose": "stalk_a",
+      "path": "assets/enemies/xeno_runner/alien3_1992/stalk_a.png",
+      "master": "masters/xeno_runner/v128/stalk_a.png",
+      "facing": "east",
+      "projection": "authored_oblique",
+      "sizePx": [
+        768,
+        768
+      ],
+      "masterSizePx": [
+        1254,
+        1254
+      ],
+      "pivotXY": [
+        0.36,
+        0.74
+      ],
+      "requestedPivotXY": [
+        0.5,
+        0.68
+      ],
+      "visibleBoundingBoxPx": [
+        21,
+        169,
+        757,
+        569
+      ],
+      "masterVisibleBoundingBoxPx": [
+        34,
+        277,
+        1235,
+        929
+      ],
+      "boundingBoxThreshold": 64,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "sha256": "8eb07aa5ead63fa64680520cf34160139611acb1ac50585cd20b8239980dc415",
+      "masterSha256": "9954e304e54ba72929698f59fafa6e229969bf8f4dfbd361829b73e6cfe54bf9",
+      "quality": "generated_prototype_art",
+      "status": "INTEGRATED",
+      "artisticallyApproved": false,
+      "runtimeStatus": "integrated_v128"
+    }
+  ],
+  "notDelivered": [
+    {
+      "pose": "passing",
+      "path": "assets/enemies/xeno_runner/alien3_1992/passing.png",
+      "status": "missing",
+      "generationStatus": "moderation_blocked_current"
+    },
+    {
+      "pose": "stalk_b",
+      "path": "assets/enemies/xeno_runner/alien3_1992/stalk_b.png",
+      "status": "missing",
+      "generationStatus": "not_attempted_after_refusal"
+    }
+  ],
+  "rights": {
+    "references": "Inherited rights not cleared; no third-party frame or replica image copied into the game.",
+    "generatedSprites": "Original generated artwork for prototype; franchise rights and commercial distribution not granted by generation."
+  },
+  "runtimeStatus": "integrated_v128",
+  "integrationReport": "data/film-creature-integration.v128.json"
+}

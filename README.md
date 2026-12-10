@@ -2,6 +2,8 @@
 
 **[Jouer en ligne](https://aliens-survivor-nine.vercel.app/)**
 
+**Prototype v1.28 — six vrais plans de Survie et neuf nouveaux sprites.** Les Survies de film ont désormais des architectures originales distinctes, avec leurs salles, sas, objectifs et apparitions. Le Runner, le Protomorphe et le xénomorphe d'Isolation disposent de poses propres intégrées ; Big Chap reste en attente. Les anciennes cartes sont préservées à la reprise. **397 tests réussis**, 6 000 seeds, douze simulations longues et contrôles navigateur. La fidélité artistique 1:1 et plusieurs appuis restent ouverts. [Livraison, captures et limites](docs/bible/161_V128_CARTES_CREATURES.md)
+
 **Prototype v1.27 — Bishop, navigation et poses de mort du Guerrier.** Les nouveaux secteurs laissent passer les grandes créatures ; les anciennes sauvegardes gardent leur grille. Bishop se débloque en terminant une Opération sans dégâts d'acide. L'Expédition de survie guide le repli et les cartes sont sélectionnables à la manette. Trois nouveaux PNG de chute/dépouille sont intégrés ; sept erreurs d'attribution des Dossiers sont corrigées. **387 tests réussis**, contrôles navigateur aux trois formats. La revue artistique 1:1 et les autres sprites manquants restent ouverts. [Livraison et limites](docs/bible/160_V127_NAVIGATION_BISHOP_GUERRIER.md)
 
 **Édition Poste d’opérations · Habillage et décors v1.22 · Base de jeu v1.20**

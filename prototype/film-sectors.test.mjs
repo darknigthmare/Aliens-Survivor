@@ -33,7 +33,7 @@ test("1000 graines par film : secteur valide, sans repli, chaque module tiré", 
       const r = generateSector(base, seed, plan);
       assert.ok(!r.fallback, id + " graine " + seed);
       assert.ok(validSector(base, r.modules, r.barricades, plan));
-      const grid = buildSector(base, r.modules, r.barricades, plan), nav = field(grid, 21 * COLS + 7, 17);
+      const grid = buildSector(base, r.modules, r.barricades, plan), nav = field(grid, plan.anchors[0][1] * COLS + plan.anchors[0][0], 17);
       for (const point of moduleSpawnPoints(r.modules, plan))
         assert.ok(nav[Math.floor(point.y / 32) * COLS + Math.floor(point.x / 32)] >= 0, id + " spawn " + seed);
       for (let i = 0; i < grid.length; i++) {
@@ -69,7 +69,7 @@ test("une Survie de film crée, joue et restaure son secteur de film", () => {
 });
 
 test("une Survie de film sauvegardée en v1.25 (modules de Hadley) reste restaurable", () => {
-  const id = "mission_survival_f79", s = create(5, starterWeapon(id), id);
+  const id = "mission_survival_f79", s = create(5, starterWeapon(id), id, undefined, {sectorRevision:1});
   const doc = JSON.parse(serializeRun(s));
   doc.run.sector = generateSector(layout(), 5, LEGACY_HADLEY_PLAN);   // modules de Hadley, comme en v1.25
   delete doc.run.sector.version; delete doc.run.sector.attempts;
@@ -82,7 +82,7 @@ test("une Survie de film sauvegardée en v1.25 (modules de Hadley) reste restaur
 
 test("v1.26: the final elite still appears at 24:00 when the Marine stands in a pocket that large contacts cannot enter", () => {
   const mission = "mission_survival_f97";
-  const saved = JSON.parse(serializeRun(create(1000, starterWeapon(mission), mission)));
+  const saved = JSON.parse(serializeRun(create(1000, starterWeapon(mission), mission, undefined, {sectorRevision:1})));
   saved.run.sector = {modules: ["f97_cuisine", "f97_gymnase", "f97_confinement", "f97_puits", "f97_quai_betty"], barricades: [[16,21],[57,24],[10,25],[4,27]]};
   const s = restoreRun(JSON.stringify(saved));
   assert.ok(s.sector.modules.includes("f97_confinement"));
@@ -100,7 +100,7 @@ test("v1.26: the final elite still appears at 24:00 when the Marine stands in a 
 });
 
 test("revision 2 lets a large elite pursue the Marine into the former Auriga pocket", () => {
-  const mission = "mission_survival_f97", s = create(1000, starterWeapon(mission), mission);
+  const mission = "mission_survival_f97", s = create(1000, starterWeapon(mission), mission, undefined, {sectorRevision:2});
   assert.equal(s.sector.revision, 2);
   assert.ok(s.sector.modules.includes("f97_confinement"));
   s.nextSpawn = 10 ** 9; s.p.reload = 10 ** 6;
@@ -122,20 +122,20 @@ test("legacy grids retain their exact pre-change bytes and revision is strictly 
     ["mission_survival_f97", {modules: ["f97_cuisine", "f97_gymnase", "f97_confinement", "f97_puits", "f97_quai_betty"], barricades: [[16,21],[57,24],[10,25],[4,27]]}, "c7f690cef0950e403134f2dae98d414a67a6af9f44fc2efe8a09a1f2e8a465d6"]
   ];
   for (const [mission, sector, hash] of fixtures) {
-    const doc = JSON.parse(serializeRun(create(1000, starterWeapon(mission), mission)));
+    const doc = JSON.parse(serializeRun(create(1000, starterWeapon(mission), mission, undefined, {sectorRevision:1})));
     doc.run.sector = sector;
     const old = restoreRun(JSON.stringify(doc));
     assert.equal(createHash("sha256").update(old.grid).digest("hex"), hash, mission);
     assert.deepEqual(restoreRun(serializeRun(old)).grid, old.grid);
-    doc.run.sector.revision = 3;
+    doc.run.sector.revision = 4;
     assert.throws(() => restoreRun(JSON.stringify(doc)), /secteur de Survie/);
   }
 });
 
 test("an empty revision-2 fallback keeps its film pillars after restoration", () => {
-  const mission = "mission_survival_f97", doc = JSON.parse(serializeRun(create(3, starterWeapon(mission), mission)));
+  const mission = "mission_survival_f97", doc = JSON.parse(serializeRun(create(3, starterWeapon(mission), mission, undefined, {sectorRevision:2})));
   doc.run.sector = {revision: 2, modules: [], barricades: []};
-  const s = restoreRun(JSON.stringify(doc)), plan = sectorPlanFor(mission);
+  const s = restoreRun(JSON.stringify(doc)), plan = sectorPlanFor(mission,2);
   assert.equal(planOfSector(mission, s.sector), plan);
   assert.deepEqual(s.grid, buildSector(layout(), [], [], plan));
   assert.deepEqual(restoreRun(serializeRun(s)).grid, s.grid);

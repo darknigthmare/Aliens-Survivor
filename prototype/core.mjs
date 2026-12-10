@@ -15,6 +15,7 @@ import {SURVIVAL_APC_MISSION,isSurvival,survivalTimeline,survivalEliteTimes} fro
 import {SURVIVAL_MISSION,SURVIVAL,SURVIVAL_ELITE_TIMES,RUN_MISSIONS,singleContinuity,survivalNeeded,survivalSpawnInterval,survivalDropXp,f86Type,survivalPackSize,survivalEliteCount,AMBUSH,NEST_FROM,ENRAGE,CRATE,SURVIVAL_ENEMY_CAP,eggCap} from "./survival.mjs";
 import {generateSector,buildSector,moduleSpawnPoints,moduleVents,nestRooms} from "./survival-sector.mjs";
 import {sectorPlanFor,planOfSector} from "./film-sectors.mjs";
+import {filmLayoutFor,filmLayoutGrid} from "./film-layouts.mjs";
 import {ROSTER_STATS,isRoster,rosterRuntime,rosterConcealed,rosterHurtFactor,stepRoster,FILM_SURVIVALS,isFilmSurvival,filmType,filmBase,archiveRosterType,ROSTER_PREFIX} from "./franchise-roster.mjs";
 import {NEW_WEAPON_DEFS} from "./franchise-arsenal.mjs";
 import {crewAllowedIn,weaponAllowedIn,starterWeapon} from "./survival.mjs";
@@ -111,10 +112,10 @@ export const FREIGHT_STACKS = Object.freeze([
   Object.freeze({id:"dock_east",x:12,y:14,w:3,h:3})
 ]);
 const insideArea=(a,x,y)=>x>=a.x*TILE&&y>=a.y*TILE&&x<(a.x+a.w)*TILE&&y<(a.y+a.h)*TILE;
-export const inFloodZone=(x,y)=>FLOODED_ZONES.some(z=>insideArea(z,x,y));
-export const inCoolantBank=(x,y)=>COOLANT_BANKS.some(z=>insideArea(z,x,y));
-export const inHeatZone=(x,y)=>HEAT_ZONES.some(z=>insideArea(z,x,y));
-export const nearFreight=(x,y,limit=115)=>FREIGHT_STACKS.some(z=>{
+export const inFloodZone=(x,y,s)=>sceneOf(s).flood.some(z=>insideArea(z,x,y));
+export const inCoolantBank=(x,y,s)=>sceneOf(s).coolant.some(z=>insideArea(z,x,y));
+export const inHeatZone=(x,y,s)=>sceneOf(s).heat.some(z=>insideArea(z,x,y));
+export const nearFreight=(x,y,limit=115,s)=>sceneOf(s).freight.some(z=>{
   const nearestX=Math.max(z.x*TILE,Math.min(x,(z.x+z.w)*TILE));
   const nearestY=Math.max(z.y*TILE,Math.min(y,(z.y+z.h)*TILE));
   return Math.hypot(x-nearestX,y-nearestY)<limit;
@@ -123,7 +124,7 @@ const freightApproach=z=>({x:(z.x+z.w+.5)*TILE,y:(z.y+z.h/2)*TILE});
 const centerArea=a=>({x:(a.x+a.w/2)*TILE,y:(a.y+a.h/2)*TILE});
 export function isEnemyConcealed(s,e,observer=s.p){
   if(isRoster(e.type))return rosterConcealed(s,e,observer);
-  return e.type==="ori_coolant_stalker"&&inCoolantBank(e.x,e.y)&&
+  return e.type==="ori_coolant_stalker"&&inCoolantBank(e.x,e.y,s)&&
     dist(e,observer)>90 && (s.tick>=s.radarUntil || dist(e,s.p)>=s.radarRange);
 }
 export function layout(){
@@ -182,6 +183,11 @@ export const DOOR_DEFS=Object.freeze([
   {id:"hangar_bulkhead",x:22,y:19,w:1,h:4},
   {id:"operations_bulkhead",x:29,y:17,w:4,h:1}
 ]);
+const OUTPOST_SCENE=Object.freeze({rooms:ROOMS,doors:DOOR_DEFS,vents:VENT_NODES,tunnels:TUNNEL_NODES,
+  scaffolds:SCAFFOLD_POSTS,rails:RAIL_TRACKS,hatch:HULL_HATCH,caches:CACHE_DEFS,
+  flood:FLOODED_ZONES,coolant:COOLANT_BANKS,heat:HEAT_ZONES,freight:FREIGHT_STACKS});
+// Derived from the saved sector revision; no duplicated mutable geometry is stored in a run.
+export const sceneOf=s=>filmLayoutFor(s?.missionId,s?.sector)??OUTPOST_SCENE;
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const cell=(x,y)=>Math.floor(y/TILE)*COLS+Math.floor(x/TILE);
 export function floor(grid,x,y){
@@ -232,7 +238,7 @@ export function restoreGrid(s){
     return;
   }
   s.grid=s.sector ? buildSector(layout(),s.sector.modules,s.sector.barricades,planOfSector(s.missionId,s.sector)) : layout();
-  for(const def of DOOR_DEFS)if(!s.doors[def.id])for(const i of doorTiles(def))s.grid[i]=0;
+  for(const def of sceneOf(s).doors)if(!s.doors[def.id])for(const i of doorTiles(def))s.grid[i]=0;
   rebuildNav(s);
 }
 export function rebuildNav(s){
@@ -250,7 +256,7 @@ function overlapsDoor(e,def){
 }
 export function toggleDoor(s,id){
   if (isQueenSite(s.missionId) || s.missionId===SEEGSON_MISSION || s.missionId===BETTY_MISSION) return false;
-  const def=DOOR_DEFS.find(d=>d.id===id);
+  const def=sceneOf(s).doors.find(d=>d.id===id);
   if(!def||s.state!=="run"||s.paused||dist(s.p,doorCenter(def))>88)return false;
   // A closed bulkhead always remains locally reopenable from either side.
   if(s.doors[id]&&[s.p,...s.enemies,...s.sentries,...(s.fieldCase?.site?[s.fieldCase.site]:[]),...(s.noisemaker?.device?[s.noisemaker.device]:[])].some(e=>!e.dead&&overlapsDoor(e,def)))return false;
@@ -262,7 +268,7 @@ export function toggleDoor(s,id){
   return true;
 }
 export function interactDoor(s){
-  const nearby=DOOR_DEFS.map(d=>({id:d.id,d:dist(s.p,doorCenter(d))})).filter(v=>v.d<=88).sort((a,b)=>a.d-b.d);
+  const nearby=sceneOf(s).doors.map(d=>({id:d.id,d:dist(s.p,doorCenter(d))})).filter(v=>v.d<=88).sort((a,b)=>a.d-b.d);
   return nearby.length>0&&toggleDoor(s,nearby[0].id);
 }
 export const cacheCount=s=>s.cacheTerminals.filter(c=>c.claimed).length;
@@ -299,9 +305,11 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
   crewId ??= defaultCrew(weaponId);
   if (!crewAllowed(crewId,weaponId)) throw new Error("Opérateur incompatible avec cette arme");
   if (!crewAllowedIn(missionId,crewId) || !weaponAllowedIn(missionId,weaponId)) throw new Error("Héros ou arme hors de la continuité du contrat");
-  const w=weaponDefinition(weaponId);
-  const grid=layout(),p={...center(7,21),r:10,hp:100,maxHp:100,ammo:w.mag,mag:w.mag,reload:0,cooldown:0,invuln:0,rank:1,cadence:0,armor:0,level:1,xp:0,angle:0,slow:0,marineHeading:0,marineTravelHeading:0,marineStride:0,marineLastStep:-1,marineLastShot:-1};
+  const w=weaponDefinition(weaponId),plan=isSurvival(missionId)?sectorPlanFor(missionId,options.sectorRevision):null;
+  const site=plan?.site;
+  const grid=site?filmLayoutGrid(site):layout(),p={...(site?.start??center(7,21)),r:10,hp:100,maxHp:100,ammo:w.mag,mag:w.mag,reload:0,cooldown:0,invuln:0,rank:1,cadence:0,armor:0,level:1,xp:0,angle:0,slow:0,marineHeading:0,marineTravelHeading:0,marineStride:0,marineLastStep:-1,marineLastShot:-1};
   const s={grid,p,crewId,seed:seed>>>0,rng:(seed>>>0)||1,tick:0,nextId:1,enemies:[],bullets:[],drops:[],acid:[],state:"run",paused:false,offers:[],kills:0,bossSpawned:false,bossDefeated:false,exit:center(57,20),nextSpawn:60,events:[],shot:0,sentries:[],deployReady:0,chests:[],evolved:false,terminal:{...center(31,10),activated:false},doors:Object.fromEntries(DOOR_DEFS.map(d=>[d.id,true])),weaponId,specialization:0,enemyShots:[],effects:[],supportWeapons:[],extraPassives:{},zones:[],mines:[],strikes:[],radarUntil:0,radarRange:0,eliteMilestones:[],missionId,cacheTerminals:CACHE_DEFS.map(c=>({...c,claimed:false})),alarmUntil:0};
+  if(site){s.exit={...site.exit};s.terminal={...site.terminal,activated:false};s.doors=Object.fromEntries(site.doors.map(d=>[d.id,true]));s.cacheTerminals=site.caches.map(c=>({...c,claimed:false}));}
   if (isOperation(missionId)) s.operationStats=newOperationStats();
   if (carriesFieldCase(missionId)) {
     s.fieldCase=newFieldCase();
@@ -386,7 +394,7 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
   s.sector=null;s.ventAlerts=[];s.crates=[];s.magnetUntil=0;
   if (isSurvival(missionId)) {
     // v1.26 (BL-COH-35) : une Survie de film tire ses modules dans le catalogue de son film.
-    const plan=sectorPlanFor(missionId),{version,modules,barricades}=generateSector(s.grid,s.seed,plan);
+    const {version,modules,barricades}=generateSector(s.grid,s.seed,plan);
     s.sector={revision:version,modules,barricades};
     s.grid=buildSector(s.grid,modules,barricades,plan);
   }
@@ -458,6 +466,7 @@ export function addEnemy(s,type,x,y){
   if(type==="hugger") e.motion = initialHuggerMotion(s.tick);
   if(type==="ori_hatchling_cluster")e.groupId=e.id;
   if(type==="ori_rail_climber"){
+    const RAIL_TRACKS=sceneOf(s).rails;
     const proximity=RAIL_TRACKS.map((t,i)=>({i,d:distanceToRail(e,t)})).sort((a,b)=>a.d-b.d);
     e.railIndex=proximity[0].i;
     e.railTarget=dist(e,RAIL_TRACKS[e.railIndex].from)<dist(e,RAIL_TRACKS[e.railIndex].to)?0:1;
@@ -477,7 +486,7 @@ export function addHatchlingCluster(s,x,y){
 }
 function event(s,text){s.events.push({tick:s.tick,text});if(s.events.length>8)s.events.shift();}
 function spawnCandidates(s){
-  const rooms=ROOMS.flatMap(([x,y,w,h])=>[center(x+2,y+2),center(x+w-3,y+h-3),center(x+w-3,y+2)]);
+  const rooms=sceneOf(s).rooms.flatMap(([x,y,w,h])=>[center(x+2,y+2),center(x+w-3,y+h-3),center(x+w-3,y+2)]);
   return s.sector ? [...rooms,...moduleSpawnPoints(s.sector.modules,planOfSector(s.missionId,s.sector))] : rooms;
 }
 // Places up to `count` contacts around one socket, so a pack arrives together (bible 09).
@@ -725,7 +734,7 @@ function survivalSpawn(s,kind,seconds){
   }
   const size=kind==="egg"?1:survivalPackSize(seconds,survivalTimeline(s.missionId));
   if(seconds>=AMBUSH.from&&kind===ambushType(s)&&s.ventAlerts.length<AMBUSH.pending&&random(s)<AMBUSH.chance){
-    const vents=[...VENT_NODES,...(s.sector?moduleVents(s.sector.modules,planOfSector(s.missionId,s.sector)):[])].filter(v=>{
+    const vents=[...sceneOf(s).vents,...(s.sector?moduleVents(s.sector.modules,planOfSector(s.missionId,s.sector)):[])].filter(v=>{
       const d=dist(v,s.p);return d>=AMBUSH.minDistance&&d<=AMBUSH.maxDistance&&s.nav[cell(v.x,v.y)]>=0&&!s.ventAlerts.some(a=>a.x===v.x&&a.y===v.y);});
     if(vents.length){
       const v=vents[Math.floor(random(s)*vents.length)];
@@ -1371,6 +1380,8 @@ export function useHeroAbility(s){
 export function step(s,input={}){
   if(s.state!=="run"||s.paused)return;
   const p=s.p;s.tick++;
+  const {vents:VENT_NODES,tunnels:TUNNEL_NODES,scaffolds:SCAFFOLD_POSTS,rails:RAIL_TRACKS,
+    hatch:HULL_HATCH,heat:HEAT_ZONES,flood:FLOODED_ZONES,coolant:COOLANT_BANKS,freight:FREIGHT_STACKS}=sceneOf(s);
   if (s.archiveRemains?.length && s.tick-s.archiveRemains[0].at>=ARCHIVE_REMAINS.lifetime)
     s.archiveRemains=s.archiveRemains.filter(body=>s.tick-body.at<ARCHIVE_REMAINS.lifetime);
   if (s.warriorRemains.length && s.tick-s.warriorRemains[0].at>=WARRIOR_REMAINS.lifetime)
@@ -1581,7 +1592,7 @@ export function step(s,input={}){
         continue;
       }
       if(e.ambushWindup>0){if(--e.ambushWindup===0)e.ambushTicks=18;continue;}
-      if(inCoolantBank(e.x,e.y)&&d>60&&d<215&&s.tick>=e.ambushReady&&clearLine(s.grid,e,p)){
+      if(inCoolantBank(e.x,e.y,s)&&d>60&&d<215&&s.tick>=e.ambushReady&&clearLine(s.grid,e,p)){
         e.ambushAngle=Math.atan2(p.y-e.y,p.x-e.x);e.ambushWindup=24;e.ambushReady=s.tick+180;continue;
       }
     }
@@ -1611,7 +1622,7 @@ export function step(s,input={}){
         }
         continue;
       }
-      if(inHeatZone(e.x,e.y)&&d<135&&s.tick>=e.ashReady&&clearLine(s.grid,e,p)){
+      if(inHeatZone(e.x,e.y,s)&&d<135&&s.tick>=e.ashReady&&clearLine(s.grid,e,p)){
         e.ashAngle=Math.atan2(p.y-e.y,p.x-e.x);e.ashWindup=32;continue;
       }
     }
@@ -1627,7 +1638,7 @@ export function step(s,input={}){
         }
         continue;
       }
-      if(inFloodZone(e.x,e.y)&&d<100&&s.tick>=e.floodReady&&clearLine(s.grid,e,p)){
+      if(inFloodZone(e.x,e.y,s)&&d<100&&s.tick>=e.floodReady&&clearLine(s.grid,e,p)){
         e.floodAngle=Math.atan2(p.y-e.y,p.x-e.x);e.floodWindup=30;continue;
       }
     }
@@ -1642,7 +1653,7 @@ export function step(s,input={}){
         continue;
       }
       if(e.shoreWindup>0){if(--e.shoreWindup===0)e.shoreTicks=16;continue;}
-      if(inFloodZone(e.x,e.y)&&d>50&&d<160&&s.tick>=e.shoreReady&&clearLine(s.grid,e,p)){
+      if(inFloodZone(e.x,e.y,s)&&d>50&&d<160&&s.tick>=e.shoreReady&&clearLine(s.grid,e,p)){
         e.shoreAngle=Math.atan2(p.y-e.y,p.x-e.x);e.shoreWindup=23;e.shoreReady=s.tick+170;continue;
       }
     }
@@ -1657,7 +1668,7 @@ export function step(s,input={}){
         continue;
       }
       if(e.freightWindup>0){if(--e.freightWindup===0)e.freightTicks=19;continue;}
-      if(nearFreight(e.x,e.y)&&d>70&&d<255&&s.tick>=e.freightReady&&clearLine(s.grid,e,p)){
+      if(nearFreight(e.x,e.y,115,s)&&d>70&&d<255&&s.tick>=e.freightReady&&clearLine(s.grid,e,p)){
         e.freightAngle=Math.atan2(p.y-e.y,p.x-e.x);e.freightWindup=25;e.freightReady=s.tick+170;continue;
       }
     }
@@ -1724,7 +1735,7 @@ export function step(s,input={}){
         e.hatchWindup=40;e.hatchReady=s.tick+240;continue;
       }
     }
-    if(e.type==="ori_thermal_scout"&&inHeatZone(p.x,p.y)){
+    if(e.type==="ori_thermal_scout"&&inHeatZone(p.x,p.y,s)){
       e.thermalMarkUntil=s.tick+100;
       if(s.tick>=e.thermalAlertReady){event(s,"Éclaireur attiré par les machines chaudes.");e.thermalAlertReady=s.tick+240;}
     }
@@ -1802,25 +1813,25 @@ export function step(s,input={}){
       if(sites.length)dest=sites[0];
     }
     if(e.type==="ori_ash_guard"&&d>145){
-      if(inHeatZone(e.x,e.y))dest=e;
+      if(inHeatZone(e.x,e.y,s))dest=e;
       else{
         const sites=HEAT_ZONES.map(centerArea).filter(z=>pathClear(s.grid,e,z,e.r));
         sites.sort((a,b)=>dist(e,a)-dist(e,b));if(sites.length)dest=sites[0];
       }
     }
     if(e.type==="ori_flood_warrior"&&d>145){
-      if(inFloodZone(e.x,e.y))dest=e;
+      if(inFloodZone(e.x,e.y,s))dest=e;
       else{
         const sites=FLOODED_ZONES.map(centerArea).filter(z=>pathClear(s.grid,e,z,e.r));
         sites.sort((a,b)=>dist(e,a)-dist(e,b));if(sites.length)dest=sites[0];
       }
     }
-    if(e.type==="ori_freight_runner"&&!nearFreight(e.x,e.y)&&d>160){
+    if(e.type==="ori_freight_runner"&&!nearFreight(e.x,e.y,115,s)&&d>160){
       const sites=FREIGHT_STACKS.map(freightApproach).filter(z=>pathClear(s.grid,e,z,e.r));
       sites.sort((a,b)=>dist(e,a)-dist(e,b));if(sites.length)dest=sites[0];
     }
     // Industrial ecology: wet pads favor brine locomotion, dry decks slow it.
-    if(e.type==="ori_brine_runner"&&inFloodZone(e.x,e.y)&&d>45&&d<195){
+    if(e.type==="ori_brine_runner"&&inFloodZone(e.x,e.y,s)&&d>45&&d<195){
       const vx=p.x-e.x,vy=p.y-e.y,len=Math.max(1,Math.hypot(vx,vy));
       const side=e.id%2===0?37:-37;
       const flanked={x:p.x-vy/len*side,y:p.y+vx/len*side};
@@ -1828,7 +1839,7 @@ export function step(s,input={}){
     }
     // Vapor is an environmental line-of-sight obstacle for automatic targeting,
     // never a permanent biological invisibility ability.
-    if(e.type==="ori_coolant_stalker"&&d>205&&!inCoolantBank(e.x,e.y)){
+    if(e.type==="ori_coolant_stalker"&&d>205&&!inCoolantBank(e.x,e.y,s)){
       const banks=COOLANT_BANKS.map(centerArea).filter(z=>pathClear(s.grid,e,z,e.r));
       banks.sort((a,b)=>dist(e,a)-dist(e,b));
       if(banks.length)dest=banks[0];
@@ -1875,9 +1886,9 @@ export function step(s,input={}){
     }
     const oldX=e.x, oldY=e.y;
     const l=dist(e,dest);
-    if(l>2){const rawSpeed=e.type==="ori_brine_runner"?(inFloodZone(e.x,e.y)?138:54):
-        e.type==="ori_drain_skimmer"?(inFloodZone(e.x,e.y)?126:51):
-        e.type==="ori_flood_warrior"?(inFloodZone(e.x,e.y)?50:38):
+    if(l>2){const rawSpeed=e.type==="ori_brine_runner"?(inFloodZone(e.x,e.y,s)?138:54):
+        e.type==="ori_drain_skimmer"?(inFloodZone(e.x,e.y,s)?126:51):
+        e.type==="ori_flood_warrior"?(inFloodZone(e.x,e.y,s)?50:38):
         e.type==="ori_thermal_scout"&&e.thermalMarkUntil>s.tick?e.speed*1.35:e.speed;
       const amount=Math.min(l,rawSpeed*heroEnemySpeedFactor(s,e)/TICK);move(s.grid,e,(dest.x-e.x)/l*amount,(dest.y-e.y)/l*amount);}
     if (e.type==="queen") {

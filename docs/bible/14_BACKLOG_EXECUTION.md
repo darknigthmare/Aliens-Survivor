@@ -208,3 +208,16 @@ Tickets issus de l'audit [153](153_AUDIT_COHERENCE_CONCEPT_V121.md). Statut de d
 | warrior_remains v1.22 | Trois poses PNG intégrées, contrôle en jeu, sauvegarde et expiration testées | Autres directions et approbation 1:1 |
 
 Les tickets BL-COH-24, 27, 31, 33, 43, 44 et 45 ne sont pas clôturés par ces tests automatisés.
+
+
+## Suivi v1.28 — 10 décembre 2026
+
+[Livraison et preuves](161_V128_CARTES_CREATURES.md).
+
+| Ticket | Résultat | Reste ouvert |
+| --- | --- | --- |
+| BL-COH-44 | Six plans propres aux Survies de film, révision 3 ; anciens plans conservés ; 6 000 seeds et douze parcours longs simulés | Playtests humains ; fidélité des décors aux références |
+| BL-COH-38 | Neuf PNG intégrés : Runner 2, Protomorphe 4, Isolation 3 ; silhouettes distinctes, appuis liés au déplacement | Big Chap 4 PNG, Runner 2 PNG, Isolation 1 PNG ; autres directions et phases cohérentes |
+| BL-COH-37 | Banc de rendu franchise 100/500/1500 sur Chromium sans écran, comparaison au rendu procédural | Cadence cible non acquise ; machine de référence et équilibrage humain |
+
+Aucune génération refusée n'a été remplacée par une pose dupliquée ou relancée par reformulation. Les tickets de validation artistique et humaine restent ouverts.

@@ -1,5 +1,9 @@
 # 05 — Roadmap, backlog, audit et définition de livraison
 
+## Suivi v1.28 — 10 décembre 2026
+
+[Six architectures de film et neuf PNG intégrés](161_V128_CARTES_CREATURES.md) : BL-COH-44 implémenté et testé, anciennes cartes conservées ; BL-COH-38 partiel (Runner, Protomorphe, Isolation), Big Chap toujours manquant. 397 tests, 6 000 seeds et douze simulations longues passent. Agencements ORI, poses générées de prototype ; aucun certificat 1:1 ni playtest humain.
+
 ## Suivi du 10 décembre 2026 — v1.27
 
 [Lot livré et limites](160_V127_NAVIGATION_BISHOP_GUERRIER.md) : BL-COH-42 implémenté et testé ; BL-COH-47 résolu pour les nouveaux secteurs avec compatibilité historique ; interface BL-COH-32 livrée ; revue BL-COH-46 partielle ; trois poses de mort du Guerrier intégrées. 387 tests réussis, 7 000 seeds, contrôles navigateur clavier/tactile/manette simulée. La fidélité artistique 1:1 et les playtests humains restent ouverts.

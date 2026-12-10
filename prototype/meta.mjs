@@ -56,7 +56,7 @@ export const UNLOCKS = Object.freeze([
   {id: "crew:cpl_ferro", label: "Caporale Ferro", condition: "Terminer la Route de la Betty"},
   {id: "crew:bishop", label: "Bishop", condition: "Terminer une Opération sans perdre de PV à l'acide"},
   {id: "crew:annalee_call", label: "Annalee Call", condition: "Gagner la Survie de l'Auriga (F97)"},
-  {id: "crew:walter", label: "Walter", condition: "Gagner la Survie d'Origae-6 (C17)"},
+  {id: "crew:walter", label: "Walter", condition: "Gagner la Survie de Planète 4 (C17)"},
   {id: "crew:class_scout", label: "Éclaireur (classe)", condition: "Éliminer 1 500 contacts en une partie"},
   {id: "crew:class_tech", label: "Technicien (classe)", condition: "Porter une arme de soutien au rang 8"},
   // v1.24 : directives (22 §5), débloquées par succès.

@@ -1,0 +1,146 @@
+{
+  "version": "v1.28",
+  "artMode": "painted draft sprites",
+  "browser": "Chromium 156.0.8078.79 headless",
+  "franchise": true,
+  "cpus": 5,
+  "cpuModel": "AMD EPYC 9V74 80-Core Processor",
+  "platform": "linux",
+  "viewport": "1280×900, DPR 1",
+  "scope": "Simulation + rendu Canvas 2D, registre franchise immortels dans un rayon de 900 px. Chromium sans écran, machine Cloud, pas de machine de référence.",
+  "rows": [
+    {
+      "requested": 100,
+      "placed": 100,
+      "frames": 268,
+      "fps": 33.4,
+      "meanFrameMs": 29.97,
+      "p95FrameMs": 33.4,
+      "holds60": false,
+      "holds30": true,
+      "errors": []
+    },
+    {
+      "requested": 500,
+      "placed": 500,
+      "frames": 207,
+      "fps": 25.8,
+      "meanFrameMs": 38.81,
+      "p95FrameMs": 50.1,
+      "holds60": false,
+      "holds30": false,
+      "errors": []
+    },
+    {
+      "requested": 1500,
+      "placed": 1500,
+      "frames": 99,
+      "fps": 12.2,
+      "meanFrameMs": 81.82,
+      "p95FrameMs": 100,
+      "holds60": false,
+      "holds30": false,
+      "errors": []
+    }
+  ],
+  "baselineSourceCommit": "12dfa7e",
+  "baselineSourceFile": "prototype/franchise-art.mjs",
+  "comparisons": {
+    "procedural": {
+      "version": "v1.28",
+      "artMode": "procedural baseline",
+      "browser": "Chromium 156.0.8078.79 headless",
+      "franchise": true,
+      "cpus": 5,
+      "cpuModel": "AMD EPYC 9V74 80-Core Processor",
+      "platform": "linux",
+      "viewport": "1280×900, DPR 1",
+      "scope": "Simulation + rendu Canvas 2D, registre franchise immortels dans un rayon de 900 px. Chromium sans écran, machine Cloud, pas de machine de référence.",
+      "rows": [
+        {
+          "requested": 100,
+          "placed": 100,
+          "frames": 258,
+          "fps": 32.2,
+          "meanFrameMs": 31.07,
+          "p95FrameMs": 33.5,
+          "holds60": false,
+          "holds30": true,
+          "errors": []
+        },
+        {
+          "requested": 500,
+          "placed": 500,
+          "frames": 234,
+          "fps": 29.2,
+          "meanFrameMs": 34.26,
+          "p95FrameMs": 50,
+          "holds60": false,
+          "holds30": false,
+          "errors": []
+        },
+        {
+          "requested": 1500,
+          "placed": 1500,
+          "frames": 101,
+          "fps": 12.6,
+          "meanFrameMs": 79.53,
+          "p95FrameMs": 100,
+          "holds60": false,
+          "holds30": false,
+          "errors": []
+        }
+      ]
+    },
+    "beforeTextureCache": {
+      "version": "v1.28",
+      "browser": "Chromium 156.0.8078.79 headless",
+      "franchise": true,
+      "cpus": 5,
+      "cpuModel": "AMD EPYC 9V74 80-Core Processor",
+      "platform": "linux",
+      "viewport": "1280×900, DPR 1",
+      "scope": "Simulation + rendu Canvas 2D, registre franchise immortels dans un rayon de 900 px. Chromium sans écran, machine Cloud, pas de machine de référence.",
+      "rows": [
+        {
+          "requested": 100,
+          "placed": 100,
+          "frames": 212,
+          "fps": 26.4,
+          "meanFrameMs": 37.81,
+          "p95FrameMs": 50.1,
+          "holds60": false,
+          "holds30": false,
+          "errors": []
+        },
+        {
+          "requested": 500,
+          "placed": 500,
+          "frames": 162,
+          "fps": 20.3,
+          "meanFrameMs": 49.38,
+          "p95FrameMs": 83.3,
+          "holds60": false,
+          "holds30": false,
+          "errors": []
+        },
+        {
+          "requested": 1500,
+          "placed": 1500,
+          "frames": 93,
+          "fps": 11.6,
+          "meanFrameMs": 86.38,
+          "p95FrameMs": 116.7,
+          "holds60": false,
+          "holds30": false,
+          "errors": []
+        }
+      ]
+    }
+  },
+  "limits": [
+    "One headless Cloud machine, sequential samples and shared CPU; not the reference device.",
+    "8s sample after2s warm-up; immortal density fixture, not a human run.",
+    "500 and1500 do not meet the30fps budget; live enemy cap unchanged."
+  ]
+}
