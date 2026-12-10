@@ -1,3 +1,4 @@
+import {HUNT,HUNT_UNLOCK,HUNT_SUCCESS,isHunt} from "./hunt.mjs";
 import {ENDLESS_MISSION,ENDLESS_UNLOCK,isEndless} from "./endless.mjs";
 import {FILM_MISSIONS} from "./franchise-roster.mjs";
 import {cleanOperation} from "./operation-stats.mjs";
@@ -40,6 +41,9 @@ export const spentOn = (id, ranks) => Array.from({length: ranks}, (_, i) => rank
 
 // Déblocages (22 §4) que le prototype sait vérifier. Les autres héros de 22 ne sont pas jouables.
 export const UNLOCKS = Object.freeze([
+  {id:"success:boss_requisition",label:"Réquisition prioritaire",condition:"Ouvrir un coffre de boss hors Infini"},
+  {id:HUNT_UNLOCK,label:"Chasse : Reine de LV-426",condition:"Vaincre la Reine dans son contrat ou son Opération"},
+  {id:HUNT_SUCCESS,label:"Chasseur de Reine",condition:"Neutraliser la Reine puis extraire du contrat Chasse"},
   {id: ENDLESS_UNLOCK, label: "Infini · Hadley’s Hope", condition: "Extraire de la Survie de Hadley’s Hope (30 min)"},
   {id: "crew:marine", label: "Marine colonial", condition: "Disponible dès le départ", start: true},
   {id: "crew:rain_carradine", label: "Rain Carradine", condition: "Disponible d'office en Archives (le chapitre Romulus n'existe pas encore)", start: true},
@@ -86,6 +90,7 @@ export function migrateProfile(p) {
     p={...p, version: 2, dossiers: [], daily: {date: "", best: 0}, choices: {directives: [], alert: 0}};
   }
   if(p&&typeof p==="object"&&p.version===2)p={...p,version:3,choices:{...p.choices,difficulty:DEFAULT_DIFFICULTY}};
+  if(p?.version===3&&Array.isArray(p.unlocks)&&p.unlocks.includes("crew:ellen_ripley")&&!p.unlocks.includes(HUNT_UNLOCK))p={...p,unlocks:[...p.unlocks,HUNT_UNLOCK]};
   if(hadleyWin&&Array.isArray(p?.unlocks)&&!p.unlocks.includes(ENDLESS_UNLOCK))p={...p,unlocks:[...p.unlocks,ENDLESS_UNLOCK]};
   return p;
 }
@@ -167,22 +172,25 @@ const objectives = s => Number(!!s.terminal?.activated) + Number(!!s.bossDefeate
 const seconds = s => Math.floor(s.tick / 60);
 export function runScore(s) {
   const score=(s.stats?.tier ?? s.kills) + objectives(s) * 500 + (s.state === "won" ? 2000 : 0) + Math.round(seconds(s) * 10 * (1 + ALERT.score * alertOf(s)));
-  return Math.round(score*difficultyOf(s).score);
+  return Math.round(score*difficultyOf(s).score)+(s.chestRewards?.score??0);
 }
 export function runCredits(s) {
   if(isEndless(s.missionId))return 0;
   // Le défi quotidien ne rapporte qu'un score (22 §1 : seed partagée, classement local).
-  if (!META_MISSIONS.has(s.missionId) || s.rules?.daily) return 0;
+  if ((!META_MISSIONS.has(s.missionId)&&!isHunt(s.missionId)) || s.rules?.daily) return 0;
   const base = Math.floor((s.stats?.tier ?? s.kills) / 5) + objectives(s) * 50 + Math.floor(seconds(s) / 60) * 10;
   // Convoi APC (v1.24) : crédits ×1,2 pour une partie de 40 min.
   const convoy = s.missionId === "mission_survival_apc" ? 1.2 : 1;
-  return Math.floor((s.state === "won" ? base * 2 : base) * (1 + ALERT.credits * alertOf(s)) * convoy);
+  return Math.floor((s.state === "won" ? base * 2 : base) * (1 + ALERT.credits * alertOf(s)) * convoy)+(isHunt(s.missionId)&&s.state==="won"?HUNT.victoryCredits:0)+(s.chestRewards?.credits??0);
 }
 const hasWeapon = (s, id) => s.weaponId === id || s.supportWeapons?.some(w => w.weaponId === id);
 const weaponRank = (s, id) => s.weaponId === id ? s.p.rank : s.supportWeapons?.find(w => w.weaponId === id)?.rank ?? 0;
 export function earnedUnlocks(s) {
   if(isEndless(s.missionId))return [];
   const got = [];
+  if((s.chestRewards?.bosses??0)>0)got.push("success:boss_requisition");
+  if((s.missionId==="mission_queen_lv426"||s.missionId==="mission_queen_operation")&&s.bossDefeated)got.push(HUNT_UNLOCK);
+  if(isHunt(s.missionId)&&s.state==="won"&&s.bossDefeated)got.push(HUNT_SUCCESS);
   if(s.missionId==="mission_survival"&&s.state==="won")got.push(ENDLESS_UNLOCK);
   const metaRun = META_MISSIONS.has(s.missionId);
   if (metaRun && s.state === "won") got.push("crew:dwayne_hicks");

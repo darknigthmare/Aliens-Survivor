@@ -3,7 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import {create, step, choose, addEnemy, upgradeOffers, useHeroAbility, isEnemyConcealed, WEAPON_DEFS, MISSION_DEFS, TICK} from "./core.mjs";
+import {create, step, choose, addEnemy, equipWeapon, upgradeOffers, useHeroAbility, isEnemyConcealed, WEAPON_DEFS, MISSION_DEFS, TICK} from "./core.mjs";
 import {serializeRun, restoreRun} from "./save.mjs";
 import {ROSTER, ROSTER_IDS, ROSTER_STATS, FILM_SURVIVALS, FILM_MISSIONS, ARCHIVE_ROSTER, archiveRosterType, filmTypes, rosterHurtFactor} from "./franchise-roster.mjs";
 import {NEW_WEAPON_DEFS, WEAPON_SOURCES, CREW_SOURCES, FILM_STARTERS} from "./franchise-arsenal.mjs";
@@ -69,6 +69,9 @@ test("traqueur caché au loin, garde frontale, acide réservé aux xénos", () =
   const s = archive(); const lurker = near(s, "fr_lurker", 260);
   assert.ok(isEnemyConcealed(s, lurker));
   s.radarUntil = s.tick + 60; s.radarRange = 400;
+  assert.ok(isEnemyConcealed(s, lurker)); // Un champ brut n'accorde plus de détecteur gratuit.
+  assert(equipWeapon(s,"weapon_motion_tracker"));
+  lurker.sensorMotion={tick:s.tick,vx:-1,vy:0};
   assert.ok(!isEnemyConcealed(s, lurker));
   const g = archive(); const pr = near(g, "fr_praetorian", 100);
   assert.equal(pr.guard, true);

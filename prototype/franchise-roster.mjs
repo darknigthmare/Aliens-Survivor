@@ -1,3 +1,4 @@
+import {sensorDetects,sensingRange} from "./sensing.mjs";
 // Registre de la franchise (prototype v1.25) : xénomorphes, organismes du pathogène, synthétiques et
 // humains hostiles des films et des jeux licenciés, intégrés comme ENNEMIS par archétypes de comportement.
 //
@@ -139,11 +140,11 @@ export const ROSTER_TIMINGS = TIMINGS;
 export const STALKER_REVEAL = 130;
 
 // Embuscade : contact dissimulé hors portée de révélation et hors champ du détecteur.
-export function rosterConcealed(s, e, observer) {
+export function rosterConcealed(s, e, observer, visible) {
   if (!e.cloak || e.rTicks > 0 || e.rWindup > 0) return false;
   const d = Math.hypot(e.x - observer.x, e.y - observer.y);
-  const radar = s.tick < s.radarUntil && Math.hypot(e.x - s.p.x, e.y - s.p.y) < s.radarRange;
-  return d > STALKER_REVEAL && !radar;
+  const radar = sensorDetects(s,e,visible);
+  return d > sensingRange(s,STALKER_REVEAL,e,visible) && !radar;
 }
 
 // Garde frontale (Prétorien, Crusher, Raven) : −50 % des dégâts venus de l'avant.

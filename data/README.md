@@ -43,3 +43,14 @@ Le [chapitre 162](../docs/bible/162_V129_MOTION_GALERIE_PERFORMANCE.md) relie ce
 Les quatre difficultés (`recruit`, `colonial`, `veteran`, `nightmare`) et l'Infini (`mission_survival_endless`) sont décrits dans le [chapitre 163](../docs/bible/163_V130_DIFFICULTES_INFINI.md). Leurs paramètres sont des réglages ORI de prototype. Le profil version 3 ajoute `choices.difficulty` ; les profils et parties antérieurs prennent Colonial Marine. L'Infini exige `mode:endless`, obtenu après victoire de `mission_survival`, et rapporte uniquement le score local.
 
 - [Registre v1.30](prototype-v130.json), [directeur Infini](endless.v130.json), [compatibilité Colonial](colonial-compatibility.v130.json), [simulation et sondes](gameplay-simulation.v130.json), [navigateur](gameplay-browser.v130.json) [exports autonomes](offline-bundle.v130.json) et [charge navigateur](render-density.v130.json). Les méthodes distinguent les sondes vulnérables, les états synthétiques et la simulation à PV restaurés ; aucun de ces rapports ne valide un équilibrage humain ou un nouvel asset.
+
+
+## Lots de gameplay v1.31
+
+Le [chapitre 164](../docs/bible/164_V131_GAMEPLAY_COMPLET.md) suit les onze écarts BL-COH-50 à 60 implémentés et testés dans le moteur principal. Le [registre intégré](prototype-v131.json) lie paramètres, effets, migrations et récompenses à leurs fixtures. Les manifestes [capteurs](sensing.v131.json), [prise du facehugger](facehugger-grab.v131.json), [navigation](navigation.v131.json), [passifs](passives.v131.json) et [évolutions](weapon-evolutions.v131.json) conservent les règles et limites des lots ; aucun registre artistique historique n'est promu.
+
+Le [rapport QA](qa.v131.json) rassemble 525 tests Node et 49 validateurs Python réussis. Les [13 contrôles de simulation](gameplay-simulation.v131.json) et leur [rapport de méthode](../docs/qa/GAMEPLAY_SIMULATION_V131.md) distinguent replays sans intervention, sondes vulnérables et parcours structurels avec soins, positions et étapes terminales injectés. Ces contrôles ne sont pas des parties humaines ni une mesure de FPS. Les contrôles navigateur, hors ligne et de charge sont suivis séparément dans le chapitre 164. L'expédition à modèle de combat propre reste hors périmètre ; aucun nouveau PNG ni certificat 1:1 n'est attribué.
+
+Mesure v1.31 : [A/B rendu complet](render-comparison.v131.json) et [méthode/limites](../docs/qa/RENDER_COMPARISON_V131.md), vingt mesures actives face à v1.30, sans assertion de 60 FPS.
+
+Les [23 contrôles navigateur](gameplay-browser.v131.json) couvrent trois formats, les menus de coffre, la prise, les capteurs, le maintien, les sas, la manette simulée et le vrai Canvas des évolutions. Les [24 contrôles hors ligne](offline-bundle.v131.json) vérifient cinq exports, Infini, Chasse et les transactions de coffre après chargement HTTP puis déconnexion ; `file://` non testé.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check v1.21–v1.26 registries plus the additive v1.30 runtime contract.
+"""Check v1.21–v1.26 registries plus additive v1.30/v1.31 runtime contracts.
 
 Statuses describe Node tests only; any production or balance claim is refused."""
 import json, re, sys, subprocess
@@ -14,8 +14,12 @@ core = (ROOT / "prototype/core.mjs").read_text(encoding="utf8")
 crew = (ROOT / "prototype/smartgun-crew.mjs").read_text(encoding="utf8")
 index = (ROOT / "prototype/index.html").read_text(encoding="utf8")
 v130 = json.loads((ROOT / "data/prototype-v130.json").read_text(encoding="utf8"))
+v131 = json.loads((ROOT / "data/prototype-v131.json").read_text(encoding="utf8"))
 addition = v130["missionAddition"]
 new_mission = addition["id"]
+addition131 = v131["missionAddition"]
+mission131 = addition131["id"]
+later_dossiers = set(v131["dossiers"]["addedIds"])
 ALLOWED = {"absent", "prototype_partial", "prototype_tested"}
 CANON = {"original", "film_character_gameplay_adaptation", "gameplay_adaptation"}
 
@@ -32,6 +36,7 @@ def walk(node, path="$"):
             walk(value, f"{path}[{i}]")
 walk(data)
 walk(v130, "$v130")
+walk(v131, "$v131")
 
 # Read exports rather than requiring a particular spelling of a Set literal. This probe
 # also uses disclosed terminal-state fixtures to check the score-only reward boundary;
@@ -124,7 +129,7 @@ for group, missions in data["menus"].items():
     if not match:
         errors.append(f"MENU GROUP MISSING: {group}"); continue
     actual_missions = re.findall(r'value="([^"]+)"', match.group(1))
-    historical_missions = [m for m in actual_missions if m != new_mission]
+    historical_missions = [m for m in actual_missions if m not in (new_mission, mission131)]
     if historical_missions != missions:
         errors.append(f"MENU GROUP MISMATCH: {group}")
     if group == addition["menuGroup"]:
@@ -229,8 +234,8 @@ for src, needle, name in [
     if needle not in src:
         errors.append(f"V1.24 MISMATCH: {name}")
 if runtime:
-    expected_rules = set(v124["rules"]["missions"]) | set(v130["runtimeSets"]["ruleMissionsAdded"])
-    expected_meta = set(v124["rules"]["missions"]) | set(v125_baseline["filmSurvivals"]) | set(v130["runtimeSets"]["metaMissionsAdded"])
+    expected_rules = set(v124["rules"]["missions"]) | set(v130["runtimeSets"]["ruleMissionsAdded"]) | set(v131["runtimeSets"]["ruleMissionsAdded"])
+    expected_meta = set(v124["rules"]["missions"]) | set(v125_baseline["filmSurvivals"]) | set(v130["runtimeSets"]["metaMissionsAdded"]) | set(v131["runtimeSets"]["metaMissionsAdded"])
     if set(runtime["ruleMissions"]) != expected_rules:
         errors.append("V1.24/V1.30 RUNTIME RULE MISSIONS MISMATCH")
     if set(runtime["metaMissions"]) != expected_meta:
@@ -253,11 +258,11 @@ for mid in [ap["id"], bt["id"]]:
     if f'value="{mid}"' not in index or f'data-briefing="{mid}"' not in index:
         errors.append(f"MENU OR BRIEFING MISSING: {mid}")
 campaign_missions = re.findall(r"contrat=(\w+)", campaign)
-if [m for m in campaign_missions if m != new_mission] != v124["campaignMap"]:
+if [m for m in campaign_missions if m not in (new_mission, mission131)] != v124["campaignMap"]:
     errors.append("CAMPAIGN MAP MISMATCH")
 expected_campaign = list(v124["campaignMap"])
 expected_campaign.insert(expected_campaign.index(addition["campaignInsertAfter"]) + 1, new_mission)
-if campaign_missions != expected_campaign:
+if [m for m in campaign_missions if m != mission131] != expected_campaign:
     errors.append("V1.30 ADDITIVE CAMPAIGN MAP MISMATCH")
 if re.findall(r"monde=([\w-]+)", campaign) != v124["campaignWorlds"]:
     errors.append("CAMPAIGN WORLDS MISMATCH")
@@ -322,7 +327,8 @@ else:
         errors.append("V1.26 HERO UNLOCKS MISMATCH")
     if {h["crewId"] for h in v125_heroes} != {u["id"].split(":")[1] for u in v126["heroUnlocks"]}:
         errors.append("V1.26 HERO WITHOUT UNLOCK")
-    if v126["dossiers"]["reachable"] != live["dossiers"] or v126["patternAudio"]["cues"] != live["cues"]:
+    added_dossiers_present = later_dossiers.intersection(runtime.get("dossierIds", []))
+    if v126["dossiers"]["reachable"] != live["dossiers"] - len(added_dossiers_present) or v126["patternAudio"]["cues"] != live["cues"]:
         errors.append("V1.26 DOSSIERS OR AUDIO MISMATCH")
 for sector in v126["filmSectors"].values():
     if sector["canon"] != "ori" or sector["visual"] != "procedural_canvas_prototype" or not sector["loops"]:
@@ -350,7 +356,7 @@ if runtime:
         errors.append("V1.30 DIFFICULTY DEFINITIONS MISMATCH")
     if runtime["defaultDifficulty"] != df["default"] or runtime["dailyDifficulty"] != df["daily"] or runtime["profileChoice"] != df["default"] or runtime["profileVersion"] != df["profileVersion"]:
         errors.append("V1.30 DEFAULT/DAILY/PROFILE DIFFICULTY MISMATCH")
-    if set(runtime["lockedMissions"]) != set(v130["runtimeSets"]["lockedMissions"]) or new_mission not in runtime["difficultyMissions"]:
+    if set(runtime["lockedMissions"]) != (set(v130["runtimeSets"]["lockedMissions"]) | set(v131["runtimeSets"]["lockedMissionsAdded"])) or new_mission not in runtime["difficultyMissions"]:
         errors.append("V1.30 ENDLESS SUPPORT OR LOCK MISMATCH")
     endless = runtime["endless"]
     registry = json.loads((ROOT / v130["endless"]["registry"]).read_text(encoding="utf8"))
@@ -368,8 +374,205 @@ if runtime:
         result = fixture["settlement"]
         if not result or result["credits"] != 0 or result["unlocked"] or result["dossiers"] or result["daily"] is not None:
             errors.append(f"V1.30 ENDLESS SETTLEMENT LEAK: {fixture['state']}")
-    if len(runtime["dossierIds"]) != v130["dossiers"]["reachable"] or any("place:" + m in runtime["dossierIds"] for m in v130["dossiers"]["excludedMissions"]):
+    if len(set(runtime["dossierIds"]) - later_dossiers) != v130["dossiers"]["reachable"] or any("place:" + m in runtime["dossierIds"] for m in v130["dossiers"]["excludedMissions"]):
         errors.append("V1.30 UNREACHABLE ENDLESS DOSSIER")
+
+# v1.31 adds one reachable Chasse location. Its declared additions are removed only
+# for the older exact-order/count assertions above; the complete current surface is
+# checked here. Historical registries are never rewritten to follow the runtime.
+group131 = re.search(rf'<optgroup label="{re.escape(addition131["menuGroup"])}">(.*?)</optgroup>', index)
+if not group131 or re.findall(r'value="([^"]+)"', group131.group(1)) != [mission131]:
+    errors.append("V1.31 CHASSE MENU GROUP MISMATCH")
+if re.findall(r'<optgroup label="([^"]+)"', index) != addition131["menuGroups"]:
+    errors.append("V1.31 MENU GROUP ORDER MISMATCH")
+if index.count(f'value="{mission131}"') != 1 or index.count(f'data-briefing="{mission131}"') != addition131["briefingCount"]:
+    errors.append("V1.31 MENU OR UNIQUE BRIEFING MISMATCH")
+expected_campaign131 = list(expected_campaign)
+expected_campaign131.insert(expected_campaign131.index(addition131["campaignInsertAfter"]) + 1, mission131)
+if campaign_missions != expected_campaign131:
+    errors.append("V1.31 ADDITIVE CAMPAIGN MAP MISMATCH")
+if not re.search(rf'<a\b[^>]*data-campaign="{re.escape(addition131["campaignSite"])}"[^>]*href="[^\"]*contrat={mission131}"', campaign):
+    errors.append("V1.31 CHASSE CAMPAIGN SITE MISMATCH")
+if runtime:
+    dossier_ids = runtime["dossierIds"]
+    if len(dossier_ids) != v131["dossiers"]["reachable"] or not later_dossiers.issubset(dossier_ids) or len(dossier_ids) != len(set(dossier_ids)):
+        errors.append("V1.31 REACHABLE DOSSIERS MISMATCH")
+    if any(id.split(":")[0] not in v131["dossiers"]["categories"] for id in dossier_ids) or any("place:" + m in dossier_ids for m in v131["dossiers"]["excludedMissions"]):
+        errors.append("V1.31 PASSIVE OR ENDLESS DOSSIER LEAK")
+    if not set(v131["runtimeSets"]["unlocksAdded"]).issubset(runtime["unlocks"]):
+        errors.append("V1.31 CHASSE UNLOCKS MISSING")
+if v131.get("balance_status") != "not_measured_with_players" or v131.get("productionReady") is not False:
+    errors.append("UNVERIFIED V1.31 PRODUCTION OR BALANCE CLAIM")
+if v131["chests"]["status"] != "prototype_tested":
+    errors.append("V1.31 CHEST INTEGRATION PROOF MISSING")
+for path in v131["registries"]:
+    walk(json.loads((ROOT / path).read_text(encoding="utf8")), "$" + path)
+
+# These short, disclosed fixtures target merge boundaries. They neither use local
+# storage nor claim a played victory, full-run balance, browser rendering or FPS.
+probe131 = subprocess.run(["node", "--input-type=module", "-e", """
+import {create,step,addEnemy,raisePassive,equipWeapon,healPlayer,canExtract,SLOT_CAP,tryRicochet,MISSION_DEFS,enemyCap,
+  evolve,choose,eligibleEvolutions,openSurvivalChest,chestRewardOptions,chestChoiceOptions,canUseChestCredits,buildAtMaximum,
+  nextChestPage,cancelChestChoice,upgradeOffers,canSkip,canBanish,refreshRequisitions} from './prototype/core.mjs';
+import {serializeRun,restoreRun} from './prototype/save.mjs';
+import {HUNT,HUNT_MISSION,HUNT_UNLOCK,HUNT_SUCCESS} from './prototype/hunt.mjs';
+import {newProfile,migrateProfile,maxMeta,earnedUnlocks,runCredits,runScore,settleRun} from './prototype/meta.mjs';
+import {queenDefenseTicks,queenEscapeTicks} from './prototype/queen-site.mjs';
+import {PASSIVE_RULES,GENERAL_PASSIVES,defensiveTerrainFactor} from './prototype/passives.mjs';
+import {HUGGER_GRAB,attachHugger,attachedHugger} from './prototype/hugger-grab.mjs';
+import {DOOR_PRESSURE,usesDoorPressure} from './prototype/door-pressure.mjs';
+import {EXTRACTION_HOLD,usesExtractionHold,stepExtractionHold} from './prototype/extraction-hold.mjs';
+import {EVOLUTION_LIMITS} from './prototype/weapon-evolutions.mjs';
+import {SENSING,sensorAvailable,sensorDetects,sensingRange} from './prototype/sensing.mjs';
+import {CHEST_REWARDS,newChestRewards} from './prototype/chest-choice.mjs';
+const quiet=(weapon='weapon_m41a',mission='mission_survival',options={})=>{
+  const s=create(131,weapon,mission,'marine',options);s.nextSpawn=1e9;return s;
+};
+const rank=(s,id,n=5)=>{for(let i=0;i<n;i++)if(!raisePassive(s,id))throw Error('fixture rank '+id);};
+const rejected=document=>{try{restoreRun(JSON.stringify(document));return false;}catch{return true;}};
+const hunt=quiet('weapon_m41a',HUNT_MISSION,{meta:maxMeta()}),q=quiet('weapon_m41a','mission_queen_lv426');
+const unlockBeforeQueenKill=earnedUnlocks(q).includes(HUNT_UNLOCK);q.bossDefeated=true;
+Object.assign(hunt.queen,{phase:'escape',freed:true,deadline:100});
+const blockedByLiveQueen=!canExtract(hunt);hunt.bossDefeated=true;
+const extractableAfterQueenKill=canExtract(hunt);hunt.state='won';
+const legacy=newProfile();legacy.unlocks.push('crew:ellen_ripley');
+const huntFixture={inMissionDefs:Object.hasOwn(MISSION_DEFS,HUNT_MISSION),enemyCap:enemyCap(HUNT_MISSION),
+  defenseTicks:queenDefenseTicks(hunt),escapeTicks:queenEscapeTicks(hunt),combatMetaDisabled:Object.values(hunt.meta).every(v=>v===0),
+  blockedByLiveQueen,extractableAfterQueenKill,unlockBeforeQueenKill,unlockAfterQueenKill:earnedUnlocks(q).includes(HUNT_UNLOCK),
+  successAfterVictory:earnedUnlocks(hunt).includes(HUNT_SUCCESS),victoryCredits:runCredits(hunt),legacyRipleyUnlock:migrateProfile(legacy).unlocks.includes(HUNT_UNLOCK)};
+const magazine=quiet();equipWeapon(magazine,'weapon_m56');magazine.p.ammo=7;magazine.supportWeapons[0].ammo=9;
+rank(magazine,'passive_magazine');
+const heal=quiet();rank(heal,'passive_firstaid');heal.p.hp=10;
+const ordinaryHeal=healPlayer(heal,20),medicalHeal=healPlayer(heal,20,true),medicalStat=heal.stats.healed;
+heal.p.hp=0;const noResurrection=healPlayer(heal,20)===0;
+const terrain=quiet();rank(terrain,'passive_terrain');terrain.sentries=[{x:terrain.p.x,y:terrain.p.y,ammo:2,expires:100}];
+const ranks=quiet();rank(ranks,GENERAL_PASSIVES[0].id);const rankCap=!raisePassive(ranks,GENERAL_PASSIVES[0].id);
+for(const p of GENERAL_PASSIVES.slice(1,6))rank(ranks,p.id,1);
+const slotCap=!raisePassive(ranks,GENERAL_PASSIVES[6].id);
+const passiveFixture={count:GENERAL_PASSIVES.length,rankCap,slotCap,magazine:magazine.p.mag,ammoPreserved:magazine.p.ammo===7,
+  supportMagazine:magazine.supportWeapons[0].mag,supportAmmoPreserved:magazine.supportWeapons[0].ammo===9,
+  ordinaryHeal,medicalHeal,medicalStat,noResurrection,terrainFactor:defensiveTerrainFactor(terrain,{...terrain.p,type:'warrior'}),
+  eliteImmune:defensiveTerrainFactor(terrain,{...terrain.p,type:'elite'})===1,queenImmune:defensiveTerrainFactor(terrain,{...terrain.p,type:'queen'})===1};
+const neutral=quiet(),serialized=serializeRun(neutral),doc=JSON.parse(serialized);
+delete doc.run.passiveState;delete doc.run.doorPressure;delete doc.run.extractionHold;
+const migrated=restoreRun(JSON.stringify(doc)),badRank=JSON.parse(serialized),badFragment=JSON.parse(serialized);
+badRank.run.extraPassives.passive_damage=6;
+badFragment.run.bullets=[{x:neutral.p.x,y:neutral.p.y,vx:260,vy:0,damage:2,life:24,kind:'fragment',fragments:3}];
+const migrationFixture={roundtrip:serializeRun(restoreRun(serialized))===serialized,lastDamageAt:migrated.passiveState.lastDamageAt,
+  secondWindUsed:migrated.passiveState.secondWindUsed,extractionHold:migrated.extractionHold,
+  doorPressureZero:Object.values(migrated.doorPressure).every(v=>v===0),excessRankRejected:rejected(badRank),recursiveFragmentRejected:rejected(badFragment)};
+const revive=quiet('weapon_motion_tracker','mission_survival',{meta:maxMeta()});rank(revive,'passive_second_wind');
+const gripper=addEnemy(revive,'hugger',revive.p.x+30,revive.p.y);
+const acidInjury=s=>{s.p.hp=1;s.p.invuln=0;s.enemyShots.push({x:s.p.x,y:s.p.y,vx:0,vy:0,damage:2,life:2,kind:'gland_acid'});step(s);};
+attachHugger(revive,gripper);acidInjury(revive);const metaReleased=!attachedHugger(revive)&&!revive.passiveState.secondWindUsed&&revive.meta.revive===0;
+attachHugger(revive,gripper);acidInjury(revive);const passiveReleased=!attachedHugger(revive)&&revive.passiveState.secondWindUsed&&revive.state==='run';
+attachHugger(revive,gripper);acidInjury(revive);const deathReleased=!attachedHugger(revive)&&revive.state==='dead';
+const operation=quiet('weapon_m41a','mission_queen_operation');rank(operation,'passive_second_wind');acidInjury(operation);operation.state='won';
+const revivalFixture={metaReleased,passiveReleased,deathReleased,acidTaken:revive.stats.acid,finalState:revive.state,
+  operationAcidTaken:operation.operationStats.acid,cleanOperationUnlockPrevented:!earnedUnlocks(operation).includes('crew:bishop')};
+const frag=quiet('weapon_grenades');frag.p.cooldown=1000;const victim=addEnemy(frag,'warrior',frag.p.x+80,frag.p.y);victim.hp=1;
+frag.bullets.push({x:victim.x,y:victim.y,vx:260,vy:0,damage:2,life:24,kind:'fragment'});step(frag);
+const explosiveKills=frag.stats.explosive;step(frag);rank(frag,'passive_ricochet');const rng=frag.rng;
+const noRicochet=!tryRicochet(frag,{x:frag.p.x,y:frag.p.y,vx:260,vy:0,damage:2,life:24,kind:'fragment'},frag.p.x,frag.p.y);
+const fragmentFixture={explosiveKills,countedOnce:frag.stats.explosive===explosiveKills,noRicochet,noExtraRng:rng===frag.rng};
+const hold=quiet();Object.assign(hold.p,hold.exit);const holdStartedAtZero=stepExtractionHold(hold,true,true)==='started'&&hold.extractionHold===0;
+hold.paused=true;stepExtractionHold(hold,true);const holdFrozenOnPause=hold.extractionHold===0;hold.paused=false;
+hold.extractionHold=EXTRACTION_HOLD.ticks-1;const holdCompletedAt1800=stepExtractionHold(hold,true)==='complete'&&hold.extractionHold===1800;
+hold.p.x+=EXTRACTION_HOLD.radius;const holdCancelledOutside=stepExtractionHold(hold,true)==='cancelled'&&hold.extractionHold===-1;
+const navigationFixture={huntBreach:usesDoorPressure(HUNT_MISSION),huntHold:usesExtractionHold(HUNT_MISSION),
+  endlessBreach:usesDoorPressure('mission_survival_endless'),endlessHold:usesExtractionHold('mission_survival_endless'),queenHold:usesExtractionHold('mission_queen_lv426'),
+  holdStartedAtZero,holdFrozenOnPause,holdCompletedAt1800,holdCancelledOutside};
+const sensing=quiet('weapon_motion_tracker');sensing.radarUntil=100;sensing.radarRange=500;sensing.p.marineHeading=0;
+const contact=(dx,vx=1)=>({id:1,type:'warrior',x:sensing.p.x+dx,y:sensing.p.y,hp:20,sensorMotion:{tick:0,vx,vy:0}});
+const unequippedUnavailable=!sensorAvailable(quiet()),frontDetected=sensorDetects(sensing,contact(100),()=>true),backExcluded=!sensorDetects(sensing,contact(-100),()=>true),stationaryExcluded=!sensorDetects(sensing,contact(100,0),()=>true);
+sensing.rules.directives=['panne'];const distant=contact(400),unlitRange=sensingRange(sensing,500,distant,()=>true);
+sensing.zones=[{x:distant.x,y:distant.y,r:36,lightRadius:100,until:100,kind:'flare'}];
+const litRange=sensingRange(sensing,500,distant,()=>true);sensing.zones[0].active=false;
+const inactiveLightRange=sensingRange(sensing,500,distant,()=>true);sensing.zones[0].active=true;
+const blockedLightRange=sensingRange(sensing,500,distant,()=>false);sensing.rules.directives=['silence'];
+const sensingFixture={unequippedUnavailable,frontDetected,backExcluded,stationaryExcluded,unlitRange,litRange,inactiveLightRange,blockedLightRange,silenceDisables:!sensorAvailable(sensing)};
+const armed=(mission='mission_extract',recipes=true)=>{
+  const s=quiet('weapon_m41a',mission);s.p.rank=8;
+  for(const id of ['weapon_m56','weapon_m240','weapon_grenades','weapon_flare','weapon_pistol']){
+    if(!equipWeapon(s,id))throw Error('fixture equip '+id);s.supportWeapons.at(-1).rank=8;
+  }
+  if(recipes)for(const id of ['passive_cadence','passive_stabilizer','passive_fuel','passive_magazine','passive_phosphor','passive_precision'])rank(s,id,3);
+  return s;
+};
+const box=(s,kind='elite')=>s.chests.push({x:s.p.x,y:s.p.y,kind});
+let choice=armed();box(choice,'boss');evolve(choice);
+const firstPage=[...chestChoiceOptions(choice)],choiceToolsBlocked=!canSkip(choice)&&!canBanish(choice,choice.offers[0])&&!refreshRequisitions(choice);
+nextChestPage(choice);choice=restoreRun(serializeRun(choice));
+const savedSecondPage=choice.pendingChest.page===1,pageCoverage=new Set([...firstPage,...choice.offers]).size;
+const reserved={x:choice.pendingChest.x,y:choice.pendingChest.y,kind:choice.pendingChest.kind};
+const frozenChoice=serializeRun(choice);for(let n=0;n<3;n++)step(choice,{x:1,interact:true});
+const choiceFreezesSimulation=serializeRun(choice)===frozenChoice;
+cancelChestChoice(choice);
+const cancellationReturnsChest=JSON.stringify(choice.chests)==JSON.stringify([reserved]);
+const cancellationHasNoReward=JSON.stringify(choice.chestRewards)===JSON.stringify(newChestRewards())&&eligibleEvolutions(choice).length===6;
+evolve(choice);const selected=choice.offers[0];choose(choice,selected);
+const choiceRewardsOnce=choice.chestRewards.bosses===1&&choice.chestRewards.credits===50&&!choose(choice,selected)&&!cancelChestChoice(choice);
+const ordinaryBoss=quiet('weapon_m41a','mission_extract');box(ordinaryBoss,'boss');openSurvivalChest(ordinaryBoss,0);
+const bossRankGain=ordinaryBoss.p.rank-1,bossCredits=ordinaryBoss.chestRewards.credits;
+ordinaryBoss.state='dead';const chestProfile=newProfile(),settled=settleRun(chestProfile,ordinaryBoss);
+const bossSuccess=settled.unlocked.includes('success:boss_requisition'),settlesOnce=settleRun(chestProfile,ordinaryBoss)===null;
+const full=armed('mission_extract',false);
+for(const id of ['passive_damage','passive_mobility','passive_pickup','passive_mentorship','passive_firstaid','passive_awareness'])rank(full,id);
+const fullBuildRecognized=buildAtMaximum(full);full.state='upgrade';full.offers=upgradeOffers(full);
+const fullBuildCards=JSON.stringify(full.offers)===JSON.stringify(chestRewardOptions(full));choose(full,'reward:credits');
+const levelCreditReward=full.chestRewards.credits;full.p.hp=20;box(full);evolve(full);choose(full,'reward:heal');
+const perkHealing=full.p.hp-20;full.chestRewards.damage=9;box(full);evolve(full);choose(full,'reward:damage');box(full);evolve(full);
+const damageCapped=full.chestRewards.damage===10&&!full.offers.includes('reward:damage')&&!choose(full,'reward:damage');cancelChestChoice(full);
+const noCredits=[];let endlessNoProgression=true,scoreReward=0,ammoFallback=false,forbiddenCreditsRejected=false;
+for(const mission of ['mission_salvage','mission_survival_endless']){
+  const s=armed(mission,false);box(s,'boss');evolve(s);
+  noCredits.push(!canUseChestCredits(s)&&!s.offers.includes('reward:credits')&&!choose(s,'reward:credits'));
+  const before=runScore(s);choose(s,'reward:score');scoreReward=s.chestRewards.score;
+  if(runScore(s)-before!==CHEST_REWARDS.score)throw Error('score fixture did not affect runScore');
+  s.chestRewards.damage=10;for(const slot of [s.p,...s.supportWeapons]){slot.ammo=0;slot.reload=100;}
+  box(s);evolve(s);const ammoOffered=s.offers.includes('reward:ammo');choose(s,'reward:ammo');
+  ammoFallback=ammoOffered&&[s.p,...s.supportWeapons].every(slot=>slot.ammo===slot.mag&&slot.reload===0);
+  if(mission==='mission_survival_endless'){
+    const forged=JSON.parse(serializeRun(s));forged.run.chestRewards.credits=25;forbiddenCreditsRejected=rejected(forged);
+    s.state='dead';const p=newProfile(),before=JSON.stringify({credits:p.credits,unlocks:p.unlocks,dossiers:p.dossiers});
+    const end=settleRun(p,s);endlessNoProgression=end.credits===0&&!end.unlocked.length&&!end.dossiers.length&&
+      JSON.stringify({credits:p.credits,unlocks:p.unlocks,dossiers:p.dossiers})===before;
+  }
+}
+const active=armed();box(active,'boss');evolve(active);const pendingRaw=serializeRun(active);
+const forgedChoicesRejected=[d=>d.pendingChest.page=2,d=>d.pendingChest.kind='queen',d=>d.offers[0]='reward:credits',d=>d.pendingChest.type='arbitrary',d=>d.chestRewards.damage=11]
+  .every(change=>{const doc=JSON.parse(pendingRaw);change(doc.run);return rejected(doc);});
+const legacyChest=JSON.parse(pendingRaw);delete legacyChest.run.chestRewards;delete legacyChest.run.pendingChest;
+const oldChoice=restoreRun(JSON.stringify(legacyChest)),legacyChoiceKind=oldChoice.pendingChest.kind;
+const legacyRewardsNeutral=JSON.stringify(oldChoice.chestRewards)===JSON.stringify(newChestRewards());
+const damageHp=[];for(const bonus of [0,10]){
+  const s=quiet('weapon_m41a','mission_extract');s.chestRewards.damage=bonus;const e=addEnemy(s,'egg',s.p.x+80,s.p.y);
+  for(let n=0;n<12;n++)step(s);damageHp.push(e.hp);
+}
+const chestFixture={choiceToolsBlocked,savedSecondPage,pageCoverage,choiceFreezesSimulation,cancellationReturnsChest,cancellationHasNoReward,choiceRewardsOnce,
+  bossRankGain,bossCredits,bossSuccess,settlesOnce,fullBuildRecognized,fullBuildCards,levelCreditReward,perkHealing,damageCapped,
+  noCredits:noCredits.every(Boolean),endlessNoProgression,scoreReward,ammoFallback,forbiddenCreditsRejected,forgedChoicesRejected,
+  legacyChoiceKind,legacyRewardsNeutral,damageHp};
+console.log(JSON.stringify({parameters:{hunt:HUNT,passives:PASSIVE_RULES,passiveSlots:SLOT_CAP,parasite:HUGGER_GRAB,bulkheads:DOOR_PRESSURE,extraction:EXTRACTION_HOLD,evolutions:EVOLUTION_LIMITS,sensing:SENSING,chests:CHEST_REWARDS},
+  passiveDefinitions:GENERAL_PASSIVES,fixtures:{hunt:huntFixture,passives:passiveFixture,migration:migrationFixture,revivals:revivalFixture,fragments:fragmentFixture,navigation:navigationFixture,sensing:sensingFixture,chests:chestFixture}}));
+"""], cwd=ROOT, capture_output=True, text=True, timeout=30)
+if probe131.returncode:
+    errors.append("V1.31 RUNTIME PROBE FAILED: " + probe131.stderr[-1000:])
+else:
+    try:
+        live131 = json.loads(probe131.stdout)
+        if live131["parameters"] != v131["parameters"]:
+            errors.append("V1.31 RUNTIME PARAMETERS MISMATCH")
+        passives_registry = json.loads((ROOT / "data/passives.v131.json").read_text(encoding="utf8"))
+        if live131["passiveDefinitions"] != [{k: p[k] for k in ("id", "label", "per")} for p in passives_registry["passives"]]:
+            errors.append("V1.31 GENERAL PASSIVE DEFINITIONS MISMATCH")
+        if live131["fixtures"].keys() != v131["fixtures"].keys():
+            errors.append("V1.31 RUNTIME FIXTURE GROUPS MISMATCH")
+        for name, expected in v131["fixtures"].items():
+            if live131["fixtures"].get(name) != expected:
+                errors.append(f"V1.31 {name.upper()} FIXTURE MISMATCH: {json.dumps(live131['fixtures'].get(name), ensure_ascii=False)}")
+    except (json.JSONDecodeError, KeyError) as exc:
+        errors.append("V1.31 RUNTIME PROBE INVALID DATA: " + str(exc))
 
 if errors:
     print("\n".join(errors), file=sys.stderr); sys.exit(1)
@@ -379,5 +582,7 @@ print(f"PASS prototype v1.23: {len(code_reqs)} réquisitions, {len(code_unlocks)
 print(f"PASS prototype v1.24: {len(v124['rules']['directives'])} directives, convoi APC {ap['durationSeconds']} s, Route de la Betty {len(bt['objectives'])} objectifs, horde {hz['durationSeconds']} s, carte de campagne {len(v124['campaignMap'])} contrats + {len(v124['campaignWorlds'])} monde.")
 print(f"PASS prototype v1.25: {len(code_roster)} ennemis de la franchise, {len(arsenal_data['weapons'])} armes, {len(v125['heroAbilities'])} héros, {len(v125['filmSurvivals'])} Survies par film.")
 print(f"PASS prototype v1.26: {len(v126['filmSectors'])} secteurs de film, {len(v126['heroUnlocks'])} déblocages de héros, {v126['dossiers']['reachable']} fiches de Dossiers, {len(v126['patternAudio']['cues'])} motifs sonores.")
-print(f"PASS prototype v1.30: {len(v130['difficulty']['definitions'])} difficultés, Infini ajouté aux menus/liens sans changer l'ordre historique, score seul sur deux fixtures terminales, {v130['dossiers']['reachable']} Dossiers atteignables.")
+print(f"PASS prototype v1.30: {len(v130['difficulty']['definitions'])} difficultés, Infini ajouté aux menus/liens sans changer l'ordre historique, score seul sur deux fixtures terminales, {v130['dossiers']['reachable']} Dossiers historiques avant l'ajout v1.31.")
+print(f"PASS prototype v1.31: Chasse ajoutée sans changer l'ordre historique, {v131['dossiers']['reachable']} Dossiers, 13 passifs, paramètres et {len(v131['fixtures'])} groupes de fixtures de fusion vérifiés.")
+print(f"Coffres v1.31 : {v131['chests']['status']} — {v131['chests']['proof']}")
 print("Statuts = tests Node du prototype. Équilibrage, ressenti et fidélité visuelle : NON MESURÉS.")

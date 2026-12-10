@@ -1,5 +1,9 @@
 # 05 — Roadmap, backlog, audit et définition de livraison
 
+## Suivi v1.31 — 10 décembre 2026
+
+[Capteurs, combat, extraction et Chasse](164_V131_GAMEPLAY_COMPLET.md) : les onze écarts BL-COH-50 à 60 sont implémentés et testés dans le moteur principal. Le lot relie demi-disque et lumière aux portées réelles, prise interruptible du facehugger, pression sur sas et maintien d'extraction, Chasse courte de la Reine, treize passifs généraux, Chargeur/Logistique, cinq protocoles d'évolution et les choix/récompenses des coffres. **525 tests Node, 49 validateurs Python et six références de cartes de film passent** ; 13 contrôles de simulation distinguent replays sans intervention et parcours structurels avec soins/étapes injectés. Les rapports navigateur, hors ligne et performance sont suivis dans le chapitre. Les expéditions à systèmes séparés restent hors périmètre. Aucun nouvel asset, aucun statut artistique promu ; les playtests humains, l'équilibre et la pose de prise dédiée restent ouverts.
+
 ## Suivi v1.30 — 10 décembre 2026
 
 [Quatre difficultés et Infini](163_V130_DIFFICULTES_INFINI.md) : BL-COH-48 et 49 implémentés et testés dans le prototype. Les difficultés règlent horde, composition, élites et conduits ; Colonial Marine conserve la référence historique. L'Infini de Hadley's Hope se débloque après victoire en Survie, poursuit la horde après 30 min et permet un retrait volontaire ; seul le score local est récompensé. Plafond 260, migrations et restriction de récompenses contrôlés ; simulation structurelle de 60 min et sauvegardes intermédiaires réussies. Les 24 sondes vulnérables meurent avant 5 min : équilibrage non validé. Les écarts audités du radar, de la pénombre, de la prise du facehugger, des sas, du maintien d'extraction et du mode Chasse deviennent BL-COH-50 à 55. Aucun nouvel asset ni équilibrage humain validé.

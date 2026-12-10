@@ -41,7 +41,7 @@ test("earned withdrawal requires the first leader, relay, 25 min, pad and delibe
  at(s,3240);assert.equal(s.bossDefeated,true);assert.ok(s.enemies.some(e=>e.type==="elite"&&e.finalElite===false));assert.equal(canExtract(s),true);
  s.enemies=[];s.acid=[];Object.assign(s.p,{x:s.exit.x-60,y:s.exit.y});step(s,{interact:true});assert.equal(s.state,"run","interact outside the pad does not withdraw");
  Object.assign(s.p,s.exit);step(s);assert.equal(s.state,"run","there is no automatic victory");
- step(s,{interact:true});assert.equal(s.state,"won");assert.equal(save(s).state,"won");
+ step(s,{interact:true});assert.equal(s.state,"run");assert.equal(s.extractionHold,0);s.extractionHold=1799;step(s);assert.equal(s.state,"won");assert.equal(save(s).state,"won");
 });
 
 test("every difficulty's complete local schedule and late leader have saveable bounded milestones",()=>{

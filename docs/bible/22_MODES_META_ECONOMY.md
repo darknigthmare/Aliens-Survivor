@@ -1,7 +1,7 @@
 # 22 — Modes, progression méta et économie
 
-**Version :** v1.30 (profil et modes ; base v1.24).
-Les sections marquées **[proto v1.23]** ou **[proto v1.24]** existent dans le prototype : profil, crédits, réquisitions, déblocages, score, Écarter et Passer (v1.23) ; dossiers, directives, niveau d'alerte et défi quotidien (v1.24). Le détail et les écarts sont en [156](156_META_OPERATION_V123.md) et [157](157_V124_CONTRATS_META.md). Le lot difficultés / Infini v1.30 est en cours de validation dans [163](163_V130_DIFFICULTES_INFINI.md). Les autres règles non marquées restent une **spécification**.
+**Version :** v1.31 (coffres et Chasse ; base v1.24).
+Les sections marquées **[proto v1.23]** ou **[proto v1.24]** existent dans le prototype : profil, crédits, réquisitions, déblocages, score, Écarter et Passer (v1.23) ; dossiers, directives, niveau d'alerte et défi quotidien (v1.24). Le détail et les écarts sont en [156](156_META_OPERATION_V123.md) et [157](157_V124_CONTRATS_META.md). Les difficultés et l'Infini v1.30 sont documentés dans [163](163_V130_DIFFICULTES_INFINI.md). La Chasse et les coffres v1.31 sont implémentés et testés dans le moteur principal, avec preuves et limites dans [164](164_V131_GAMEPLAY_COMPLET.md). Les autres règles non marquées restent une **spécification**.
 
 ## 1. Modes
 
@@ -11,10 +11,12 @@ Les sections marquées **[proto v1.23]** ou **[proto v1.24]** existent dans le p
 | Opération | 2 | 12–18 min | Survivre 15 min dans le secteur | Dossiers de chapitre, héros |
 | Archives | 3 | Variable | Terminer une Survie dans 2 chapitres | Combinaisons croisées, galerie |
 | Infini **[lot v1.30]** | 1 (variante) | Illimitée ; retrait possible après 25 min, relais et premier boss | Gagner `mission_survival` (Hadley's Hope), déblocage `mode:endless` | Score local uniquement ; zéro crédit, Dossier ou déblocage |
-| Chasse **[spécification, absent du prototype]** | 2 | 8–15 min | Vaincre le boss du chapitre | Variantes d'évolution |
+| Chasse : Reine de LV-426 **[proto v1.31 testé]** | 2 | Défense 8 min après appel, évacuation 5 min, limite globale 15 min | Vaincre la Reine (contrat ou Opération) ; ancienne Ripley acceptée comme preuve | Récompenses normales, +150 crédits à la victoire, distinction ORI ; réquisitions permanentes de combat désactivées |
 | Défi quotidien **[proto v1.24]** | 1 (variante) | 30 min | Dès le départ | Seed partagée par date, Marine au M41A, Colonial Marine forcé en v1.30, sans réquisition ni directive, aucun crédit, meilleur score du jour local |
 | Exercices | 5 | < 3 min | Dès le départ | Aucune, sinon un succès |
 | Coop locale | P2 | — | Après validation solo | — |
+
+Le contrat Chasse `mission_hunt_lv426` réutilise le site fixe de la Reine ; il garde la horde, l'XP, les offres et les évolutions, au plafond de 140 ennemis. Le verrou `mode:hunt` est contrôlé au lancement et à la reprise. La victoire demande Reine neutralisée, sécurité réarmée et maintien d'extraction de 30 s. La distinction `success:queen_hunt` est une création de gameplay ORI ; aucune variante d'arme cinématographique n'est promise par ce lot.
 
 ## 2. Monnaies
 
@@ -45,6 +47,8 @@ Coût croissant ; chaque achat remboursable à tout moment. Désactivables en D�
 | Second souffle | 1 | 1 relevé par partie à 15 % PV | 2 000 |
 
 Plafond global : l'ensemble des réquisitions ne doit pas représenter plus de **+35 % de puissance effective** mesurée sur un build de référence. **Lot v1.30** : la difficulté Cauchemar conserve 50 % de leurs bonus. Les extras entiers (renouvellements, mises à l'écart) sont arrondis en bas ; Second souffle conserve une utilisation si acheté, à 7,5 % des PV. Les rangs du profil et les remboursements ne changent pas.
+
+**Second souffle de terrain v1.31** est un passif gagné dans la partie : au rang 5, il fournit une autre utilisation à 30 % des PV. La réquisition permanente est consommée en premier ; elle conserve son ratio ci-dessus. L'achat de profil, son remboursement et la consommation du passif de partie sont distincts.
 
 ## 4. Déblocages (succès en jeu) **[proto v1.23 pour les 7 héros jouables, le M56 et le M240 ; proto v1.26 pour les 10 héros v1.25]**
 
@@ -94,6 +98,16 @@ Une directive change les règles ; on en équipe jusqu'à 3 (débloquées par su
 ## 7. Score **[proto v1.24, alerte 0 à 5]**
 
 `score = ennemis × tier + objectifs × 500 + extraction × 2 000 + temps de survie × 10 × (1 + 0,2 × alerte)`. Versionné par règles, seed et difficulté. Classement local par défaut ; aucun serveur promis.
+
+### Coffres et fin de build — prototype v1.31 testé
+
+Un coffre propose les évolutions admissibles sur deux pages de trois choix pour atteindre les six armes équipées. Annuler rend la réservation sans gain ; sauvegarde/reprise conserve le panneau et la consommation est unique. Un ancien panneau d'évolution réservé est repris en coffre d'élite ordinaire.
+
+Le coffre `boss` privilégie une évolution admissible, sinon jusqu'à trois rangs disponibles. Sa consommation réserve 50 crédits au règlement de fin de partie dans les modes économiques autorisés. La distinction ORI Réquisition prioritaire peut être obtenue en Archives et quotidien sans crédits. Infini ne donne ni crédits ni distinction ni aucun autre déblocage/Dossier.
+
+Lorsqu'aucun rang/évolution utile ne reste, les offres sont soin de base 25 PV (Secourisme appliqué), crédits 25 si autorisés ou score 250, et +1 % dégâts de partie plafonné à dix achats. Au plafond de dégâts, la troisième alternative devient score si les crédits sont permis, sinon munitions.
+
+Les restrictions du mode priment : l'Infini utilise ses alternatives de score/partie et garde **zéro crédit, Dossier ou déblocage**, y compris via un coffre boss. Les dégâts de coffre ne sont pas un achat permanent et ne modifient pas les rangs du profil. [Règles et contrôles](164_V131_GAMEPLAY_COMPLET.md).
 
 ## 8. Défaite
 

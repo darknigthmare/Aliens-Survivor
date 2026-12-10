@@ -59,16 +59,27 @@ test("film bulkheads close their own footprint and can reopen from either side a
   }
 });
 
-test("revision-2 film grids and legacy simulation remain unchanged apart from the v1.30 difficulty field",()=>{
+test("revision-2 film grids and legacy simulation retain their golden bytes apart from additive state fields",()=>{
   for(const [film,gridHash,runHash] of legacyHashes){
     const id="mission_survival_"+film,s=make(id,2);
     assert.equal(hash(s.grid),gridHash,id+" grid");
     for(let n=0;n<600;n++){if(s.state==="upgrade")choose(s,s.offers[0]);step(s);}
-    // v1.30 adds a saved difficulty field. The Colonial simulation must still match
-    // the historical golden bytes after removing that one additive schema field.
+    // Colonial, no closed door and no withdrawal: the historical simulation still
+    // matches after removing the additive v1.30/v1.31 schema fields.
     const legacySnapshot=JSON.parse(snapshot(s));
     assert.equal(legacySnapshot.difficulty,"colonial");
+    assert.equal(legacySnapshot.extractionHold,-1);
+    assert.ok(Object.values(legacySnapshot.doorPressure).every(v=>v===0));
+    assert.deepEqual(legacySnapshot.chestRewards,{credits:0,damage:0,score:0,bosses:0});
+    assert.equal(legacySnapshot.pendingChest,null);
+    assert.equal(legacySnapshot.passiveState.secondWindUsed,false);
+    assert.ok(Number.isInteger(legacySnapshot.passiveState.lastDamageAt)&&legacySnapshot.passiveState.lastDamageAt>=-1&&legacySnapshot.passiveState.lastDamageAt<=s.tick);
     delete legacySnapshot.difficulty;
+    delete legacySnapshot.extractionHold;
+    delete legacySnapshot.doorPressure;
+    delete legacySnapshot.chestRewards;
+    delete legacySnapshot.pendingChest;
+    delete legacySnapshot.passiveState;
     assert.equal(hash(JSON.stringify(legacySnapshot)),runHash,id+" simulation");
     const back=restoreRun(serializeRun(s));assert.equal(back.sector.revision,2);assert.equal(hash(back.grid),gridHash);
     assert.equal(snapshot(back),snapshot(s));
@@ -87,7 +98,7 @@ test("each distinct film arena activates its own relay, schedules the film boss 
     s.bullets.push({x:boss.x,y:boss.y,vx:0,vy:0,damage:10000,life:2});step(s);
     assert.ok(s.bossDefeated,id+" boss defeat");
     s.tick=1500*TICK;s.enemies=[];s.acid=[];s.p.invuln=600;Object.assign(s.p,s.exit);
-    assert.ok(canExtract(s));step(s,{interact:true});assert.equal(s.state,"won",id);
+    assert.ok(canExtract(s));step(s,{interact:true});assert.equal(s.state,"run",id);assert.equal(s.extractionHold,0);s.extractionHold=1799;step(s);assert.equal(s.state,"won",id);
     assert.equal(restoreRun(serializeRun(s)).state,"won");
   }
 });

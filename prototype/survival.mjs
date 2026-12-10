@@ -37,7 +37,7 @@ export const survivalTimeline = missionId => isEndless(missionId)?SURVIVAL_ENDLE
 export const survivalEliteTimes = missionId => isEndless(missionId)?ENDLESS_ELITE_TIMES:missionId === SURVIVAL_APC_MISSION ? SURVIVAL_APC_ELITE_TIMES : SURVIVAL_ELITE_TIMES;
 
 // Missions that run the full build loop (bible 00_VISION §6, ranks 1–3).
-export const RUN_MISSIONS = Object.freeze(new Set(["mission_extract", "mission_salvage", SURVIVAL_MISSION, SURVIVAL_APC_MISSION, ENDLESS_MISSION, ...FILM_MISSIONS]));
+export const RUN_MISSIONS = Object.freeze(new Set(["mission_extract", "mission_salvage", SURVIVAL_MISSION, SURVIVAL_APC_MISSION, ENDLESS_MISSION, "mission_hunt_lv426", ...FILM_MISSIONS]));
 
 // Extraction and Survie stay inside Aliens (1986); Archives is the mixed simulation.
 export const F86_TYPES = Object.freeze(new Set(["warrior", "hugger", "egg", "elite", "chestburster", "queen"]));
@@ -47,7 +47,7 @@ export const ARCHIVE_ONLY_WEAPONS = Object.freeze(new Set(Object.keys(WEAPON_SOU
 export const ARCHIVE_ONLY_CREW = Object.freeze(new Set(Object.keys(CREW_SOURCES).filter(id => !F86_SPHERE.has(CREW_SOURCES[id]))));
 
 // Contrats de la seule continuité Aliens (1986).
-export const singleContinuity = missionId => missionId === "mission_extract" || missionId === SURVIVAL_MISSION || missionId === SURVIVAL_APC_MISSION || isEndless(missionId);
+export const singleContinuity = missionId => missionId === "mission_extract" || missionId === "mission_hunt_lv426" || missionId === SURVIVAL_MISSION || missionId === SURVIVAL_APC_MISSION || isEndless(missionId);
 
 export function weaponAllowedIn(missionId, weaponId) {
   const sources = WEAPON_SOURCES[weaponId];

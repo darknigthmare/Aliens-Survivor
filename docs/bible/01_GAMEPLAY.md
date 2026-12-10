@@ -104,21 +104,27 @@ Chaque ennemi a une **seule** télégraphie lisible sans son. Fiches détaillée
 
 | Système | Règle | État |
 | --- | --- | --- |
-| Détecteur de mouvements | Affiche les contacts dans un demi-disque de 30 m (expédition) ou 500 px (survie). Les contacts hors écran sont annoncés 1–3 s avant leur arrivée. | **Cible partielle** : radar trop permissif sans équipement, demi-disque absent (BL-COH-50) |
+| Détecteur de mouvements | Affiche les contacts dans un demi-disque de 30 m (expédition) ou 500 px (survie). Les contacts hors écran sont annoncés 1–3 s avant leur arrivée. | **[proto v1.31] testé** : demi-disque et disponibilité du kit dans les contrats core ; expéditions à distinguer (BL-COH-50) |
 | Conduits | Points d'apparition signalés par un cercle ambre et un son avant la sortie. | **[proto]** |
-| Œufs et facehuggers | L'œuf s'ouvre à proximité ; un seul facehugger à la fois prépare un bond. Prise = dégâts + immobilisation courte, jamais mort instantanée. | **[proto] partiel** : dégâts et ralentissement, prise interruptible absente (BL-COH-52) |
+| Œufs et facehuggers | L'œuf s'ouvre à proximité ; un seul facehugger à la fois prépare un bond. Prise = dégâts + immobilisation courte, jamais mort instantanée. | **[proto v1.31] testé** : prise courte, tir/capacité interruptibles ; pose dédiée manquante (BL-COH-52) |
 | Acide | Anti-stationnement, voir §9. | **[proto]** |
-| Pénombre | Les zones sans courant réduisent la portée de détection et de ciblage de 30 %. Fusées et projecteurs la rétablissent. | **Cible** : pénombre visuelle, réduction fonctionnelle non appliquée (BL-COH-51) |
-| Sas | Fermer un sas coupe une voie d'arrivée pendant un temps limité ; les Guerriers finissent par le forcer. | **[proto] partiel** : fermeture présente, forçage absent (BL-COH-53) |
+| Pénombre | Les zones sans courant réduisent la portée de détection et de ciblage de 30 %. Fusées et projecteurs la rétablissent. | **[proto v1.31] testé** : −30 % sous Panne générale, sources lumineuses avec visibilité (BL-COH-51) |
+| Sas | Fermer un sas coupe une voie d'arrivée pendant un temps limité ; les Guerriers finissent par le forcer. | **[proto v1.31] testé** : sas normaux forcés après 4 s de contact continu du Guerrier ; cloisons scénarisées exclues (BL-COH-53) |
 | Niveau d'alerte | Monte avec les objectifs bruyants (caisses, relais). Plus d'apparitions, plus d'XP. | **[proto]** alarme de 10 s |
 
 ## 12. Difficulté
 
 Quatre niveaux : **Recrue / Colonial Marine / Vétéran / Cauchemar**. On règle d'abord la densité, la composition, la fréquence des élites et la pression sur les objectifs, jamais seulement les PV. Anti-blocage : sortie toujours accessible, aucune arme obligatoire, aucune partie mathématiquement impossible.
 
-**Lot v1.30 en cours de validation** : les identifiants `recruit`, `colonial`, `veteran` et `nightmare` sont sélectionnés avant la partie et mémorisés dans le profil. Colonial Marine conserve la référence historique et s'applique aux anciennes sauvegardes ainsi qu'au défi quotidien. Les variantes modifient apparitions, pondération des contacts spéciaux, jalons d'élite intermédiaires et conduits ; les plafonds et avertissements sont conservés. En Cauchemar, les bonus permanents valent 50 %, avec extras entiers arrondis en bas et Second souffle à 7,5 % des PV, une fois si acheté. Ces réglages ORI ne constituent pas un équilibrage validé. [Facteurs, périmètre et preuves](163_V130_DIFFICULTES_INFINI.md).
+**Prototype v1.30** : les identifiants `recruit`, `colonial`, `veteran` et `nightmare` sont sélectionnés avant la partie et mémorisés dans le profil. Colonial Marine conserve la référence historique et s'applique aux anciennes sauvegardes ainsi qu'au défi quotidien. Les variantes modifient apparitions, pondération des contacts spéciaux, jalons d'élite intermédiaires et conduits ; les plafonds et avertissements sont conservés. En Cauchemar, les bonus permanents valent 50 %, avec extras entiers arrondis en bas et Second souffle à 7,5 % des PV, une fois si acheté. Ces réglages ORI ne constituent pas un équilibrage validé. [Facteurs, périmètre et preuves](163_V130_DIFFICULTES_INFINI.md).
 
 **Infini** : variante de Hadley's Hope après victoire de la Survie de référence. Elle garde XP, armes et évolutions, continue au-delà de 30 min et permet un retrait après 25 min, relais et premier boss. Seul le score local est récompensé. Le calendrier du directeur reste borné et le plafond à 260. Voir [22 §1](22_MODES_META_ECONOMY.md).
+
+### Extension gameplay v1.31 — moteur principal testé
+
+Dans les contrats utilisant `core.mjs`, les extractions concernées demandent Interagir puis un maintien de 30 s à moins de 40 px de la plateforme ; sortie ou décès annule, pause/choix de niveau fige, sauvegarde conserve. Les Opérations et exercices avec une sortie scénarisée gardent leur logique propre. **Chasse : Reine de LV-426** utilise le site de la Reine, une défense de 8 min après l'appel, puis sa neutralisation et une évacuation sous 5 min, avec plafond global de 15 min et horde à 140 maximum.
+
+Treize passifs généraux, Chargeur tactique, Logistique, cinq évolutions à patrons distincts et les choix de coffre de toutes les armes sont implémentés et testés dans le moteur principal. Les récompenses de fin de build comprennent soin, crédits si permis ou score, dégâts plafonnés puis munitions. L'Infini conserve strictement ses restrictions de profil. [Périmètre précis, migrations, valeurs et preuves](164_V131_GAMEPLAY_COMPLET.md). Ces adaptations ORI ne modifient pas les statuts artistiques 1:1.
 
 ## 13. HUD
 

@@ -139,9 +139,9 @@ test("sauvegarde : règles restaurées, règles falsifiées refusées", () => {
   assert.throws(() => restoreRun(JSON.stringify(raw)));
 });
 
-test("Marquage : une cible dans le balayage du détecteur prend plus de dégâts", () => {
+test("Marquage : une cible mobile devant le détecteur prend plus de dégâts", () => {
   const s = create(4, "weapon_motion_tracker", "mission_survival", "william_hudson");
-  const e = {x: s.p.x + 100, y: s.p.y};
+  const e = {x: s.p.x + 100, y: s.p.y,sensorMotion:{tick:s.tick,vx:-1,vy:0}};
   assert.equal(trackerMark(s, e), 1);
   s.radarUntil = s.tick + 60; s.radarRange = 500;
   assert.equal(trackerMark(s, e), 1 + MARK.base);

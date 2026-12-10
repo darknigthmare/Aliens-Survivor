@@ -1,0 +1,342 @@
+{
+  "version": "1.31",
+  "date": "2026-12-10T20:15:38.015Z",
+  "scope": "Fresh local fixtures and UI acceptance, not human balance or artistic approval",
+  "results": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "errors": [],
+      "captures": [
+        "/tmp/gameplay-v131-hunt-1440x900.png",
+        "/tmp/gameplay-v131-chest-1440x900.png",
+        "/tmp/gameplay-v131-boss-1440x900.png",
+        "/tmp/gameplay-v131-grip-1440x900.png",
+        "/tmp/gameplay-v131-light-1440x900.png",
+        "/tmp/gameplay-v131-extraction-1440x900.png",
+        "/tmp/gameplay-v131-door-1440x900.png"
+      ],
+      "hunt": {
+        "freshLocked": true,
+        "directUrlLocked": true,
+        "unlock": "synthetic prior Queen victory",
+        "deployment": true,
+        "saveAndResume": true,
+        "pausedEscapeClock": "05:00",
+        "escapeFixture": "public Queen transitions with explicitly advanced defense and rupture ticks"
+      },
+      "chests": {
+        "sixEvolutionChoices": true,
+        "pages": 2,
+        "keyboardPaginationAndCancel": true,
+        "controlsInsideViewport": true,
+        "evolutionCopy": true,
+        "cancelPreservesChest": true,
+        "page2ResumedFromFixture": true,
+        "contracts": [
+          "mission_extract",
+          "mission_salvage"
+        ],
+        "oneEvolutionConsumed": true,
+        "bossCompleteReward": "credits",
+        "endlessCompleteReward": "score-only",
+        "bossBadgeDrawn": true,
+        "fixtureType": "evolution"
+      },
+      "grip": {
+        "immobilized": true,
+        "noticeClearOfTouchControls": true,
+        "saveAndResume": true,
+        "abilityReleased": true,
+        "passiveRevivalReleased": true
+      },
+      "sensing": {
+        "withoutTracker": 0,
+        "forwardMobileContacts": 2,
+        "darkRange": 350,
+        "darkContacts": 1,
+        "flareRestoresContact": true,
+        "save": true
+      },
+      "extraction": {
+        "notInstant": true,
+        "countdownDisplayed": true,
+        "noticeClearOfTouchControls": true,
+        "pauseFrozen": true,
+        "leavingResets": true,
+        "terminalGripCleanup": true,
+        "completion": "real two ticks after explicit saved 1798/1800 fixture"
+      },
+      "door": {
+        "midPressureSave": true,
+        "resumedAndForced": true,
+        "fixture": "initial 180/240 ticks positioned beside existing bulkhead"
+      },
+      "hasTouch": false
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "errors": [],
+      "captures": [
+        "/tmp/gameplay-v131-hunt-390x844.png",
+        "/tmp/gameplay-v131-chest-390x844.png",
+        "/tmp/gameplay-v131-boss-390x844.png",
+        "/tmp/gameplay-v131-grip-390x844.png",
+        "/tmp/gameplay-v131-light-390x844.png",
+        "/tmp/gameplay-v131-extraction-390x844.png",
+        "/tmp/gameplay-v131-door-390x844.png"
+      ],
+      "hunt": {
+        "freshLocked": true,
+        "directUrlLocked": true,
+        "unlock": "synthetic prior Queen victory",
+        "deployment": true,
+        "saveAndResume": true,
+        "pausedEscapeClock": "05:00",
+        "escapeFixture": "public Queen transitions with explicitly advanced defense and rupture ticks"
+      },
+      "chests": {
+        "sixEvolutionChoices": true,
+        "pages": 2,
+        "keyboardPaginationAndCancel": true,
+        "controlsInsideViewport": true,
+        "evolutionCopy": true,
+        "cancelPreservesChest": true,
+        "page2ResumedFromFixture": true,
+        "contracts": [
+          "mission_extract",
+          "mission_salvage"
+        ],
+        "oneEvolutionConsumed": true,
+        "bossCompleteReward": "credits",
+        "endlessCompleteReward": "score-only",
+        "bossBadgeDrawn": true,
+        "fixtureType": "evolution"
+      },
+      "grip": {
+        "immobilized": true,
+        "noticeClearOfTouchControls": true,
+        "saveAndResume": true,
+        "abilityReleased": true,
+        "passiveRevivalReleased": true
+      },
+      "sensing": {
+        "withoutTracker": 0,
+        "forwardMobileContacts": 2,
+        "darkRange": 350,
+        "darkContacts": 1,
+        "flareRestoresContact": true,
+        "save": true
+      },
+      "extraction": {
+        "notInstant": true,
+        "countdownDisplayed": true,
+        "noticeClearOfTouchControls": true,
+        "pauseFrozen": true,
+        "leavingResets": true,
+        "terminalGripCleanup": true,
+        "completion": "real two ticks after explicit saved 1798/1800 fixture"
+      },
+      "door": {
+        "midPressureSave": true,
+        "resumedAndForced": true,
+        "fixture": "initial 180/240 ticks positioned beside existing bulkhead"
+      },
+      "hasTouch": true
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "errors": [],
+      "captures": [
+        "/tmp/gameplay-v131-hunt-844x390.png",
+        "/tmp/gameplay-v131-chest-844x390.png",
+        "/tmp/gameplay-v131-boss-844x390.png",
+        "/tmp/gameplay-v131-grip-844x390.png",
+        "/tmp/gameplay-v131-light-844x390.png",
+        "/tmp/gameplay-v131-extraction-844x390.png",
+        "/tmp/gameplay-v131-door-844x390.png"
+      ],
+      "hunt": {
+        "freshLocked": true,
+        "directUrlLocked": true,
+        "unlock": "synthetic prior Queen victory",
+        "deployment": true,
+        "saveAndResume": true,
+        "pausedEscapeClock": "05:00",
+        "escapeFixture": "public Queen transitions with explicitly advanced defense and rupture ticks"
+      },
+      "chests": {
+        "sixEvolutionChoices": true,
+        "pages": 2,
+        "keyboardPaginationAndCancel": true,
+        "controlsInsideViewport": true,
+        "evolutionCopy": true,
+        "cancelPreservesChest": true,
+        "page2ResumedFromFixture": true,
+        "contracts": [
+          "mission_extract",
+          "mission_salvage"
+        ],
+        "oneEvolutionConsumed": true,
+        "bossCompleteReward": "credits",
+        "endlessCompleteReward": "score-only",
+        "bossBadgeDrawn": true,
+        "fixtureType": "evolution"
+      },
+      "grip": {
+        "immobilized": true,
+        "noticeClearOfTouchControls": true,
+        "saveAndResume": true,
+        "abilityReleased": true,
+        "passiveRevivalReleased": true
+      },
+      "sensing": {
+        "withoutTracker": 0,
+        "forwardMobileContacts": 2,
+        "darkRange": 350,
+        "darkContacts": 1,
+        "flareRestoresContact": true,
+        "save": true
+      },
+      "extraction": {
+        "notInstant": true,
+        "countdownDisplayed": true,
+        "noticeClearOfTouchControls": true,
+        "pauseFrozen": true,
+        "leavingResets": true,
+        "terminalGripCleanup": true,
+        "completion": "real two ticks after explicit saved 1798/1800 fixture"
+      },
+      "door": {
+        "midPressureSave": true,
+        "resumedAndForced": true,
+        "fixture": "initial 180/240 ticks positioned beside existing bulkhead"
+      },
+      "hasTouch": false
+    }
+  ],
+  "browser": "156.0.8078.79",
+  "supplementalChecks": [
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hasTouch": true,
+      "errors": [],
+      "grip": {
+        "immobilized": true,
+        "noticeClearOfTouchControls": true,
+        "saveAndResume": true,
+        "abilityReleased": true,
+        "passiveRevivalReleased": true
+      },
+      "extraction": {
+        "notInstant": true,
+        "countdownDisplayed": true,
+        "noticeClearOfTouchControls": true,
+        "pauseFrozen": true,
+        "leavingResets": true,
+        "terminalGripCleanup": true,
+        "completion": "real two ticks after explicit saved 1798/1800 fixture"
+      },
+      "captures": [
+        "/tmp/gameplay-v131-grip-844x390.png",
+        "/tmp/gameplay-v131-extraction-844x390.png"
+      ],
+      "method": "Additional fresh touch context after the three-format acceptance; no runtime changes between runs."
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "errors": [],
+      "gamepad": {
+        "source": "navigator.getGamepads synthetic standard mapping sampled by the real view loop",
+        "reloadButton": 2,
+        "doorButton": 1,
+        "confirmButton": 0,
+        "pagination": true,
+        "cancelPreservesChest": true,
+        "selectionConsumesOneChest": true
+      },
+      "method": "Fresh synthetic standard gamepad context; real sampleGamepad edges and handlePadMenu transaction path."
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "errors": [],
+      "evolutions": {
+        "paint": {
+          "fireCurves": 2370,
+          "fragmentStrokes": 93,
+          "flareImages": 366
+        },
+        "weapons": [
+          "weapon_m41a",
+          "weapon_m56",
+          "weapon_m240",
+          "weapon_grenades",
+          "weapon_flare"
+        ],
+        "activeZones": [
+          "flare_orbit",
+          "fire"
+        ],
+        "tick": 130,
+        "fixture": "five rank 8 evolved weapons, five rank 3 affinities, three stationary 5000 HP targets; no health injection during live view",
+        "capture": "/tmp/gameplay-v131-evolutions-1440x900.png"
+      },
+      "method": "Real game view and Canvas; delegated original drawing methods are untouched. Counters establish calls, never FPS."
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "errors": [],
+      "evolutions": {
+        "paint": {
+          "fireCurves": 1704,
+          "fragmentStrokes": 99,
+          "flareImages": 291
+        },
+        "weapons": [
+          "weapon_m41a",
+          "weapon_m56",
+          "weapon_m240",
+          "weapon_grenades",
+          "weapon_flare"
+        ],
+        "activeZones": [
+          "flare_orbit",
+          "fire"
+        ],
+        "tick": 101,
+        "fixture": "five rank 8 evolved weapons, five rank 3 affinities, three stationary 5000 HP targets; no health injection during live view",
+        "capture": "/tmp/gameplay-v131-evolutions-390x844.png"
+      },
+      "method": "Real game view and Canvas; delegated original drawing methods are untouched. Counters establish calls, never FPS."
+    }
+  ],
+  "status": "PASS",
+  "completedAt": "2026-12-10T20:22:13.292077+00:00",
+  "limits": [
+    "Synthetic local profiles only; no personal run storage.",
+    "Extraction completion starts from an explicit saved 1798/1800-tick fixture; the bulkhead starts at 180/240 ticks.",
+    "No browser FPS benchmark, human playtest, primary visual comparison or artistic 1:1 approval.",
+    "Gamepad proof uses a simulated standard controller; no physical controller approval claimed."
+  ],
+  "reproduction": "node scripts/test_gameplay_v131.cjs http://127.0.0.1:8765 /usr/bin/chromium; defaults include touch portrait/landscape, gamepad chest and live evolution render checks."
+}

@@ -257,3 +257,24 @@ La galerie est un outil d'inspection, les cycles sont une interprétation mécan
 | BL-COH-60 | Coffre de boss distinct et récompenses utiles quand le build est complet (07 §2, 01 §6) | Type sauvegardé et récompense de boss définie ; fin de build testée à PV pleins/blessé ; restrictions de récompenses de l'Infini respectées | Partiel : coffre final identique au coffre d'élite ; soins de repli présents, autres récompenses de fin de build non implémentées |
 
 Ces tickets ne clôturent pas les tâches d'art, de revue primaire, de design sonore ou de playtests précédentes. Les facteurs de difficulté sont des réglages ORI de prototype, sans validation d'équilibrage humain.
+
+
+## Suivi v1.31 — 10 décembre 2026
+
+[Lot des onze écarts, périmètre et preuves](164_V131_GAMEPLAY_COMPLET.md). Les lignes du suivi v1.30 ci-dessus décrivent l'audit d'entrée. **BL-COH-50 à 60 sont implémentés et testés dans le moteur principal** : 525 tests Node, 49 validateurs Python, six références de cartes de film inchangées et 13 contrôles de simulation passent. Ce statut ne clôt pas les critères humains, artistiques ou les autres chapitres de la bible ; les systèmes d'expédition séparés restent hors périmètre.
+
+| ID | Résultat dans le prototype | Preuves et limites |
+| --- | --- | --- |
+| BL-COH-50 | Demi-disque avant, contacts mobiles mesurés, disponibilité réelle du capteur et estimations hors écran | Kit/héros/Silence, portée, orientation et reprise testés ; périmètre des expéditions séparé |
+| BL-COH-51 | Panne générale réduit les portées de 30 % pour les cibles non éclairées ; projecteur et zones actives restaurent localement | Murs, expiration, F44AA, sentinelles et M56 évolué testés ; autres salles sans courant à qualifier |
+| BL-COH-52 | Préparation/bond/prise courte, tir ou capacité libérateurs, une prise, sauvegarde et nettoyage de fin | Sang-froid, ciblage et relevés testés ; pose dédiée absente, adaptation ORI et exploration Romulus distincte |
+| BL-COH-53 | Sas normal forcé après 4 s de contact continu de Guerrier, alerte à 3 s, navigation rétablie | Trajets, interruption, pause/reprise et anciennes cartes contrôlés ; cloisons scénarisées et autres castes exclues |
+| BL-COH-54 | Interagir puis rester 30 s dans la plateforme des contrats concernés ; pause/choix fige, sortie annule | Annulation, objectifs invalidés, reprise et migration sans temps offert testées ; scénarios terminaux isolés, aucune défense humaine du pad prouvée |
+| BL-COH-55 | Chasse de Reine LV-426 : site fixe, défense 8 min après appel, évacuation 5 min, limite 15 min, cap 140, distinction ORI | Verrous, états de fin, récompenses et métacombat désactivée testés ; tenue structurelle avec PV et projectile létal de fixture, combat de boss humain non validé |
+| BL-COH-56 | Treize passifs dans les offres, effets par rang, plafonds et textes chiffrés | Cumul/slots, reprise et immunités testés ; Second souffle de terrain distinct du permanent ; équilibrage humain ouvert |
+| BL-COH-57 | Chargeur tactique augmente capacité sans munition offerte ; Logistique réduit les recharges concernées et modifie les caisses | Principale/support/utilitaires, ancien save, rechargement réel et arrondis testés ; réglages de gameplay ORI |
+| BL-COH-58 | M41A pénétrant, M56 alternant trois contacts, feu persistant M240, trois grenades fragmentantes, trois fusées orbitales | Simulation intégrée, murs/lumière/capteurs, budgets et reprise testés ; protocoles ORI, rendu et coût navigateur suivis séparément |
+| BL-COH-59 | Choix explicite aussi en Extraction/Archives, six armes sur deux pages, réservation rendue sans gain à l'annulation, page/type sauvés ; ancien panneau repris en élite | Transactions et reprise testées sans perte ni consommation doublée ; contrôles clavier/tactile/manette dans le rapport navigateur |
+| BL-COH-60 | Boss : évolution prioritaire sinon trois rangs disponibles, bonus conditionnel 50 crédits et distinction ORI au règlement ; fin de build soin 25 avec Secourisme/crédits 25 ou score 250/+1 % dégâts cap 10 puis repli | Règlement unique, effets et plafonds testés ; crédits exclus Infini/Archives/quotidien, distinction possible Archives/quotidien ; zéro crédit/Dossier/déblocage Infini |
+
+Le [registre intégré](../../data/prototype-v131.json), la [simulation](../../data/gameplay-simulation.v131.json) et son [rapport de méthode](../qa/GAMEPLAY_SIMULATION_V131.md) relient les résultats aux limites des fixtures. Les contrôles de rendu, exports et performance sont consolidés dans le chapitre 164. Les playtests humains, l'équilibre, la pose agrippée dédiée, les directions manquantes et l'approbation artistique 1:1 restent ouverts.

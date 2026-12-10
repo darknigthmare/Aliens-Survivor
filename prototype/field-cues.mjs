@@ -3,7 +3,7 @@
 const queues = new WeakMap();
 const stationAlerts=new Set(["huggerTap","huggerClasp","swimmerCoil","swimmerRush","joeWake","joeWindup","empArm","empPulse","seegsonRestore","rankUp"]);
 export function isFieldAlert(id) {
-  return stationAlerts.has(id) || id.startsWith("queen") || id === "alarm" || id === "extract" || id === "tracker";
+  return stationAlerts.has(id) || id.startsWith("queen") || id === "alarm" || id === "extract" || id === "tracker" || id === "trackerContact";
 }
 export function observeField(run) {
   if (!queues.has(run)) queues.set(run, []);

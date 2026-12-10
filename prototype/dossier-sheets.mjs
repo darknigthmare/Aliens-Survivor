@@ -41,7 +41,7 @@ const ORI_ENEMY_TEXT = "Variante originale du prototype (ORI), créée pour un l
 
 // Lieux des contrats (sujet) ; l'agencement de jeu est toujours ORI.
 const MISSION_PLACES = Object.freeze({
-  mission_seegson_lockdown: "G14", mission_queen_lv426: "F86", mission_queen_operation: "F86", mission_betty_route: "F97",
+  mission_seegson_lockdown: "G14", mission_queen_lv426: "F86", mission_queen_operation: "F86", mission_hunt_lv426: "F86", mission_betty_route: "F97",
   mission_survival: "F86", mission_survival_apc: "F86", mission_extract: "F86", mission_salvage: "ORI", mission_hangar_patrol: "F86",
   mission_egg_drill: "F86", mission_sentry_drill: "F86", mission_warrior_drill: "F86", mission_containment: "F86",
   mission_survival_f79: "F79", mission_survival_f92: "F92", mission_survival_f97: "F97", mission_survival_p12: "P12",

@@ -1,3 +1,8 @@
+import {extractionStatus} from "./extraction-hold.mjs";
+import {doorPressureStatus} from "./door-pressure.mjs";
+import {awarenessTicks} from "./passives.mjs";
+import {attachedHugger,huggerGrabNotice} from "./hugger-grab.mjs";
+import {HUNT_MISSION,isHunt,huntUnlocked} from "./hunt.mjs";
 import {ENDLESS_MISSION,isEndless,endlessUnlocked,endlessCycle} from "./endless.mjs";
 import {DIFFICULTIES,DEFAULT_DIFFICULTY,difficultyDefinition,difficultyOf,difficultySupported} from "./difficulty.mjs";
 import {enemyInView} from "./render-bounds.mjs";
@@ -18,13 +23,13 @@ import {fillCrewSelect, COLONIAL_CREW} from "./smartgun-crew.mjs";
 import {BATON,SEEGSON_MISSION,SEEGSON_UPGRADES,batonDelay,stationGoal,stationInstruction} from "./seegson-contract.mjs";
 import {QUEEN_MISSION,isQueenSite,NEST,queenInstruction,queenObjective} from "./queen-site.mjs";
 import {loadBroodSprites,drawBroodTile,drawBroodSite,drawBroodQueen,drawBroodEgg,drawBroodGuide} from "./queen-art.mjs";
-import {loadOrdnance,drawFlare,drawThrownGrenade,drawGrenadeImpact} from "./ordnance-art.mjs";
+import {loadOrdnance,drawFlare,drawThrownGrenade,drawGrenadeImpact,drawEvolutionZone,drawEvolutionProjectile} from "./ordnance-art.mjs";
 import {drawFieldCase,loadFieldCaseArt,fieldCaseCapacity,withinCaseReach} from "./field-case.mjs";
 import {drawNoisemaker} from "./noisemaker.mjs";
 import {prepareFieldAudio,refreshFieldSettings} from "./field-audio.mjs";
 import {prepareOfflineNavigation} from "./offline-navigation.mjs";
 import {drawFieldFx,fieldBed} from "./field-fx.mjs";
-import {TICK,TILE,COLS,ROWS,DURATION,create,step,choose,refreshRequisitions,refreshedOffers,refreshesLeft,canBanish,banishOffer,canSkip,skipLevel,banishable,SKIP_XP_RATIO,WEAPON_DEFS,weaponDefinition,needed,xpNeeded,passiveSlots,PASSIVE_IDS,PASSIVE_LABELS,passiveRank,MISSION_DEFS,clearLine,cacheCount,canExtract,isEnemyConcealed,sceneOf} from "./core.mjs";
+import {TICK,TILE,COLS,ROWS,DURATION,create,step,choose,nextChestPage,cancelChestChoice,eligibleEvolutions,refreshRequisitions,refreshedOffers,refreshesLeft,canBanish,banishOffer,canSkip,skipLevel,banishable,SKIP_XP_RATIO,WEAPON_DEFS,weaponDefinition,needed,xpNeeded,passiveSlots,PASSIVE_IDS,PASSIVE_LABELS,passiveRank,MISSION_DEFS,clearLine,cacheCount,canExtract,isEnemyConcealed,sceneOf} from "./core.mjs";
 import {SAVE_KEY,serializeRun,restoreRun,savedContractState} from "./save.mjs";
 import {sampleGamepad} from "./gamepad.mjs";
 import {HERO_DEFS,heroCooldownLeft,heroActive} from "./heroes.mjs";
@@ -34,8 +39,9 @@ import {planOfSector} from "./film-sectors.mjs";
 import {filmSectorDef,drawFilmTile,drawFilmSector,drawFilmFixtures} from "./film-sector-art.mjs";
 import {CHAMBER_MODULES} from "./queen-chamber.mjs";
 import {BETTY_MISSION,BETTY,bettyObjective,bettyInstruction,bettyReady} from "./betty.mjs";
-import {drawEgg, loadEggSprites, drawFacehugger, loadFacehuggerSprites} from "./ovomorph.mjs";
-import { drawRadar, loadTrackerViewer } from "./radar.mjs";
+import {drawEgg, loadEggSprites, drawFacehugger, loadFacehuggerSprites,drawHuggerGrab} from "./ovomorph.mjs";
+import { drawRadar, drawSensorWarnings, loadTrackerViewer } from "./radar.mjs";
+import {drawDarkness} from "./sensing-view.mjs";
 import { drawSentry, loadSentrySprites } from "./sentry.mjs";
 import {loadContainmentSprites, drawContainmentSite, drawChestburster, containmentMessage} from "./containment.mjs";
 import {loadOutpostContacts,drawArchiveDrone,drawArchiveRemains,drawOutpostMine,drawSecuritySynth} from "./outpost-contacts.mjs";
@@ -56,6 +62,8 @@ prepareFieldAudio();
 initM577Viewer();
 const refreshButton=document.getElementById("refresh-offers");
 refreshButton.onclick=()=>refreshRequisitions(s);
+const chestNext=document.getElementById("chest-next"),chestCancel=document.getElementById("chest-cancel");
+chestNext.onclick=()=>{nextChestPage(s);previous="";};chestCancel.onclick=()=>{cancelChestChoice(s);previous="";};
 // v1.23 (BL-COH-25): « Passer » gives 10 % of the level as samples; « Écarter » removes a card for the run.
 const skipButton=document.getElementById("skip-level"),banishButton=document.getElementById("banish-mode");
 let banishMode=false;
@@ -126,7 +134,8 @@ const facehuggerSprites = loadFacehuggerSprites();
 const canvas=document.querySelector("#game"),ctx=canvas.getContext("2d"),hud=document.querySelector("#hud"),status=document.querySelector("#status"),choices=document.querySelector("#choices");
 const entryParams=new URLSearchParams(location.search);
 const rawContract=entryParams.get("contrat");
-const requestedContract=isEndless(rawContract)&&!endlessUnlocked(profile)?null:rawContract;
+const modeLocked=id=>(isEndless(id)&&!endlessUnlocked(profile))||(isHunt(id)&&!huntUnlocked(profile));
+const requestedContract=modeLocked(rawContract)?null:rawContract;
 let broodSprites, stationSprites;
 let s=Object.hasOwn(MISSION_DEFS,requestedContract) ? create(12345,MISSION_DEFS[requestedContract].starter??starterWeapon(requestedContract),requestedContract,undefined,{difficulty:profile.choices.difficulty,meta:runMeta(profile,requestedContract),rules:runRules(requestedContract,MISSION_DEFS[requestedContract].starter??starterWeapon(requestedContract),"marine")}) : create(12345,"weapon_m41a","mission_extract",undefined,{difficulty:profile.choices.difficulty,meta:runMeta(profile,"mission_extract"),rules:runRules("mission_extract","weapon_m41a","marine")}),keys=new Set(),last=performance.now(),acc=0,previous="",reload=false,interact=false,deploy=false,door=false,noisemaker=false,medical=false,ability=false;
 // ?densite=N : banc d’essai de rendu (BL-COH-22). N Guerriers immortels autour du Marine ; les
@@ -184,7 +193,7 @@ function write(node,text) {
 function channel(mission) {
   const film=filmSectorDef(mission,s.sector);
   if(film)return film.place.split(/[,(]/,1)[0].trim()+" / Survie";
-  return mission===SEEGSON_MISSION ? "Sévastopol / Maintenance" : mission===QUEEN_MISSION ? "LV-426 / Processeur" : "Réseau tactique / Avant-poste";
+  return mission===SEEGSON_MISSION ? "Sévastopol / Maintenance" : isQueenSite(mission) ? "LV-426 / Processeur" : "Réseau tactique / Avant-poste";
 }
 function timecode(ticks) {
   const seconds=Math.floor(ticks/TICK);
@@ -198,7 +207,7 @@ function refreshAssignment() {
   write(instruments["console-operation"],MISSION_DEFS[id].label);
 }
 function showScene(id) {
-  const scene=id===SEEGSON_MISSION ? stationScene : id===QUEEN_MISSION ? queenScene : defaultScene;
+  const scene=id===SEEGSON_MISSION ? stationScene : isQueenSite(id) ? queenScene : defaultScene;
   if(consoleShot.src!==String(scene)) consoleShot.src=scene;
   write(element("console-channel"),channel(id));
 }
@@ -286,7 +295,7 @@ function returnFromScreen() {
 }
 element("console-back").onclick=returnFromScreen;
 consolePanel.addEventListener("cancel",event=>{event.preventDefault();returnFromScreen();});
-rankPanel.addEventListener("cancel",event=>event.preventDefault());
+rankPanel.addEventListener("cancel",event=>{event.preventDefault();if(s.pendingChest){cancelChestChoice(s);previous="";}});
 for (const button of consolePanel.querySelectorAll("[data-screen]")) {
   button.onclick=()=>{saveStatus.textContent="";openScreen(button.dataset.screen);};
 }
@@ -339,7 +348,7 @@ addEventListener("keydown",e=>{
     return;
   }
   if(s.state==="upgrade") {
-  if (k==="r") {e.preventDefault();if (!e.repeat) refreshRequisitions(s);return;}
+  if (k==="r") {e.preventDefault();if (!e.repeat) {if(s.pendingChest)nextChestPage(s);else refreshRequisitions(s);}return;}
   if (k==="x") {e.preventDefault();if (!e.repeat) skipOffer();return;}
   if (k==="b") {e.preventDefault();if (!e.repeat) toggleBanish();return;}
   if (/^[1-3]$/.test(k) && !e.repeat) { e.preventDefault(); pickOffer(s.offers[Number(k)-1]); return; }
@@ -437,6 +446,11 @@ function syncCrew(preferred = crewSelect.value) {
 loadoutSelect.addEventListener("change",()=>syncCrew());
 let preferredLoadout = loadoutSelect.value;
 function syncLoadout() {
+  const huntLocked=!huntUnlocked(profile),huntOption=missionSelect.querySelector('option[value="'+HUNT_MISSION+'"]');
+  huntOption.disabled=huntLocked;huntOption.textContent="Chasse : Reine de LV-426"+(huntLocked?" · verrouillée":"");
+  const huntMessage=document.getElementById("hunt-lock-message");huntMessage.hidden=!huntLocked;
+  huntMessage.textContent="Chasse : neutralisez la Reine dans son contrat ou son Opération pour débloquer cette mission.";
+  if(huntLocked&&isHunt(missionSelect.value))missionSelect.value="mission_queen_operation";
   const locked=!endlessUnlocked(profile),endlessOption=missionSelect.querySelector('option[value="'+ENDLESS_MISSION+'"]');
   endlessOption.disabled=locked;endlessOption.textContent="Infini · Hadley’s Hope"+(locked?" · verrouillé":"");
   const message=document.getElementById("endless-lock-message");
@@ -471,17 +485,18 @@ const showViewer=()=>{
 showViewer();
 addEventListener("hashchange",showViewer);
 document.querySelector("#save").onclick=()=>{try{localStorage.setItem(SAVE_KEY,serializeRun(s));saveStatus.textContent="Partie enregistrée sur cet appareil.";}catch(err){saveStatus.textContent="Enregistrement impossible : "+err.message;}};
-document.querySelector("#load").onclick=()=>{try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)throw new Error("Aucune partie enregistrée.");const restored=restoreRun(raw);if(isEndless(restored.missionId)&&!endlessUnlocked(profile))throw new Error("Infini : une extraction de Survie à Hadley’s Hope est requise.");s=restored;preflight=false;closeConsole();showRunLoadout();if(s.state==="run")s.paused=true;keys.clear();reload=interact=deploy=door=noisemaker=medical=ability=false;acc=0;previous="";saveStatus.textContent="Partie restaurée.";}catch(err){saveStatus.textContent="Reprise impossible : "+err.message;}};
+document.querySelector("#load").onclick=()=>{try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)throw new Error("Aucune partie enregistrée.");const restored=restoreRun(raw);if(modeLocked(restored.missionId))throw new Error("Ce contrat nécessite son succès de déblocage avant la reprise.");s=restored;preflight=false;closeConsole();showRunLoadout();if(s.state==="run")s.paused=true;keys.clear();reload=interact=deploy=door=noisemaker=medical=ability=false;acc=0;previous="";saveStatus.textContent="Partie restaurée.";}catch(err){saveStatus.textContent="Reprise impossible : "+err.message;}};
 medicalButton.onclick=()=>medical=true;
 lureButton.onclick=()=>noisemaker=true;
 const abilityButton=document.getElementById("ability");
 abilityButton.onclick=()=>ability=true;
-document.querySelector("#deploy").onclick=()=>deploy=true;document.querySelector("#pause").onclick=toggle;document.querySelector("#reload").onclick=()=>reload=true;document.querySelector("#interact").onclick=()=>interact=true;document.querySelector("#restart").onclick=()=>{if(isEndless(missionSelect.value)&&!endlessUnlocked(profile)){syncLoadout();refreshAssignment();return;}const crew=crewSelect.disabled?"marine":crewSelect.value,rules=runRules(missionSelect.value,loadoutSelect.value,crew);s=create(12345,loadoutSelect.value,missionSelect.value,crew,{difficulty:difficultySelect.value,meta:runMeta(profile,missionSelect.value),rules});banishMode=false;runReport.textContent=(META_MISSIONS.has(s.missionId)?"Réquisitions permanentes appliquées.":"")+(rules.directives.length?" Directives : "+rules.directives.join(", ")+".":"")+(rules.alert?" Alerte "+rules.alert+".":"");keys.clear();previous="";acc=0;reload=false;interact=false;deploy=false;door=false;noisemaker=false;medical=false;ability=false;preflight=false;saveStatus.textContent="";closeConsole();};
+document.querySelector("#deploy").onclick=()=>deploy=true;document.querySelector("#pause").onclick=toggle;document.querySelector("#reload").onclick=()=>reload=true;document.querySelector("#interact").onclick=()=>interact=true;document.querySelector("#restart").onclick=()=>{if(modeLocked(missionSelect.value)){syncLoadout();refreshAssignment();return;}const crew=crewSelect.disabled?"marine":crewSelect.value,rules=runRules(missionSelect.value,loadoutSelect.value,crew);s=create(12345,loadoutSelect.value,missionSelect.value,crew,{difficulty:difficultySelect.value,meta:runMeta(profile,missionSelect.value),rules});banishMode=false;runReport.textContent=(META_MISSIONS.has(s.missionId)?"Réquisitions permanentes appliquées.":"")+(rules.directives.length?" Directives : "+rules.directives.join(", ")+".":"")+(rules.alert?" Alerte "+rules.alert+".":"");keys.clear();previous="";acc=0;reload=false;interact=false;deploy=false;door=false;noisemaker=false;medical=false;ability=false;preflight=false;saveStatus.textContent="";closeConsole();};
 // Up/down selects a menu control. Left/right changes a select's value
 // without opening a browser-owned popup that would require a keyboard.
 function handlePadMenu(edges) {
   const upgrading = s.state === "upgrade";
-  if (upgrading && edges.has("reload")) {refreshRequisitions(s);return;}
+  if (upgrading && edges.has("reload")) {if(s.pendingChest)nextChestPage(s);else refreshRequisitions(s);return;}
+  if(upgrading&&s.pendingChest&&edges.has("door")){cancelChestChoice(s);return;}
   const controls = upgrading ? Array.from(choices.children)
     : [...consolePanel.querySelectorAll("button,select,a,summary,input")]
         .filter(el=>!el.disabled && el.getClientRects().length);
@@ -658,7 +673,7 @@ function drawConvoyApc(at,ready) {
   ctx.restore();
 }
 function drawVentAlert(alert) {
-  const left=Math.max(0,alert.at-s.tick),k=1-left/AMBUSH.warning,pulse=.5+.5*Math.sin(s.tick*.6);
+  const left=Math.max(0,alert.at-s.tick),k=1-left/(AMBUSH.warning+awarenessTicks(s)),pulse=.5+.5*Math.sin(s.tick*.6);
   ctx.save();
   // Conduit grille: frame and slats, shaking harder as the drop nears.
   const shake=k*2.5*Math.sin(s.tick*1.7),gx=alert.x-14+shake,gy=alert.y-10;
@@ -858,7 +873,13 @@ function render(){
     ctx.fillStyle = "#e1d4a0";
     ctx.fillText("BALISE",s.terminal.x-23,s.terminal.y-23);
   }
-  for (const chest of s.chests) drawEvolutionChest(ctx,chest,hangarSprites);
+  for (const chest of s.chests){
+    drawEvolutionChest(ctx,chest,hangarSprites);
+    if(chest.kind==="boss"){ctx.save();ctx.strokeStyle="#e4c487";ctx.lineWidth=2;ctx.strokeRect(chest.x-22,chest.y-20,44,40);ctx.fillStyle="#e4c487";ctx.font="bold 10px monospace";ctx.textAlign="center";ctx.fillText("BOSS",chest.x,chest.y-26);ctx.restore();}
+  }
+  const hold=extractionStatus(s);
+  if(hold.active){ctx.save();ctx.strokeStyle="#e4c487";ctx.lineWidth=4;ctx.beginPath();ctx.arc(s.exit.x,s.exit.y,44,-Math.PI/2,-Math.PI/2+Math.PI*2*hold.progress);ctx.stroke();ctx.restore();}
+  for(const def of sceneOf(s).doors){const pressure=doorPressureStatus(s,def);if(!pressure.active)continue;ctx.save();ctx.strokeStyle=pressure.warning?"#ffb07a":"#d5bb78";ctx.lineWidth=3;ctx.strokeRect(def.x*TILE-3,def.y*TILE-3,def.w*TILE+6,def.h*TILE+6);ctx.font="bold 11px monospace";ctx.fillStyle=ctx.strokeStyle;ctx.fillText("RUPTURE "+pressure.secondsRemaining+"s",def.x*TILE-16,def.y*TILE-12);ctx.restore();}
   for (const crate of s.crates) drawCommonCrate(crate);
   for (const alert of s.ventAlerts) drawVentAlert(alert);
   if (!drill) for (const cache of s.cacheTerminals) drawArchive(ctx,cache,hangarSprites);
@@ -871,10 +892,12 @@ function render(){
   for(const m of s.strikes)circle(m.x,m.y,m.blast,"#d9893222","#e6a765");
   const reducedOrdnance=refreshFieldSettings();
   for (const z of s.zones) {
+    if(drawEvolutionZone(ctx,z,s.tick,ordnance.flare,reducedOrdnance))continue;
     if (z.kind==="resin") circle(z.x,z.y,z.r,"#837a9e66","#b3a5d4");
     else drawFlare(ctx,z,s.tick,ordnance.flare,reducedOrdnance);
   }
   for (const b of s.bullets) {
+    if(drawEvolutionProjectile(ctx,b,reducedOrdnance))continue;
     if (b.kind==="grenade") drawThrownGrenade(ctx,b,ordnance.grenade,reducedOrdnance);
     else circle(b.x,b.y,2.6,"#ffe09a");
   }
@@ -886,7 +909,7 @@ function render(){
     if(e.kind==="grenade_burst"){drawGrenadeImpact(ctx,e,s.tick,reducedOrdnance);continue;}
     ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.arc(e.x,e.y,e.range,e.angle-e.half,e.angle+e.half);ctx.closePath();ctx.fillStyle=e.kind==="emp"?"#76b9ea55":e.kind==="neutralize"?"#93ddc655":e.kind==="ash_dust"?"#c5a58788":e.kind==="water_sweep"?"#79b9de66":e.kind==="prod"?"#9fd2ff77":"#f0a44a55";ctx.fill();ctx.strokeStyle=e.kind==="emp"?"#a3d9ff":e.kind==="neutralize"?"#a3e0ce":"#ffc77e";ctx.stroke();}
   const cullEnemies=entryParams.get("culling")!=="off";
-  for(const e of s.enemies){if(cullEnemies&&!enemyInView(e,ox,oy,W,H))continue;const beforeAlpha=ctx.globalAlpha;if(isEnemyConcealed(s,e))ctx.globalAlpha=.42;
+  for(const e of s.enemies){if(e.type==="hugger"&&e.motion.phase==="attached")continue;if(cullEnemies&&!enemyInView(e,ox,oy,W,H))continue;const beforeAlpha=ctx.globalAlpha;if(isEnemyConcealed(s,e))ctx.globalAlpha=.42;
     if(e.type==="queen" || e.type==="working_joe") continue;
     if(e.type==="chestburster")drawChestburster(ctx,e,s.containment,containmentSprites);
     else if(e.type==="elite"){if(!(e.skin&&drawFranchiseElite(ctx,e,p,s.tick)))drawOutpostElite(ctx,e,p,serviceStructures);}
@@ -928,19 +951,19 @@ function render(){
   if (brood) drawBroodQueen(ctx,s,broodSprites);
   if (station) drawStationPeopleAndProps(ctx,s,stationSprites);
   else drawMarine(ctx,s,marineSprites);
+  drawHuggerGrab(ctx,s,facehuggerSprites);
   if (s.weaponId==="weapon_f44aa") drawF44Reticle(ctx,f44Contact(s));
   drawFieldFx(ctx,s,p);
   fieldBed(s.state==="run" && !s.paused && !document.hidden,false,station?"seegson":brood?"hive":undefined);
   ctx.restore();
-  // Directive « Panne générale » (v1.24) : pénombre hors d'un halo autour du Marine.
-  if (hasDirective(s,"panne")) {
-    const cx=s.p.x-ox, cy=s.p.y-oy, g=ctx.createRadialGradient(cx,cy,90,cx,cy,300);
-    g.addColorStop(0,"rgba(0,0,0,0)"); g.addColorStop(1,"rgba(0,0,0,.86)");
-    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
-  }
+  drawDarkness(ctx,s,ox,oy,W,H,(a,b)=>clearLine(s.grid,a,b));
   if (!station) {
     radarScreen.clearRect(0,0,164,164);
-    drawRadar(radarScreen,s,trackerViewer);
+    const scan=drawRadar(radarScreen,s,trackerViewer,undefined,reducedOrdnance);
+    const sensorLabel=!scan.available?"Aucun détecteur équipé":!scan.active?"Détecteur en recharge, aucun écho":
+      "Détecteur orienté à 180 degrés : "+scan.contacts.length+" contacts mobiles ; portée "+Math.round(scan.darkRange)+(scan.darkRange!==scan.range?" à "+Math.round(scan.range)+" en zone éclairée":"")+" pixels";
+    if(radarScreen.canvas.getAttribute("aria-label")!==sensorLabel)radarScreen.canvas.setAttribute("aria-label",sensorLabel);
+    drawSensorWarnings(ctx,s,scan,{x:ox,y:oy,w:W,h:H});
   }
   if (station) drawStationGuide(ctx,s,ox,oy,W,H);
   if (brood) drawBroodGuide(ctx,s,ox,oy,W,H);
@@ -955,7 +978,7 @@ function render(){
     if(nestTarget.textContent!==target) nestTarget.textContent=target;
     nestTimer.hidden=!s.queen.deadline;
     if(s.queen.deadline) {
-      const timeLeft="00:"+String(Math.max(0,Math.ceil((s.queen.deadline-s.tick)/TICK))).padStart(2,"0");
+      const timeLeft=timecode(Math.ceil(Math.max(0,s.queen.deadline-s.tick)/TICK)*TICK);
       if(nestRemaining.textContent!==timeLeft) nestRemaining.textContent=timeLeft;
     }
     if (s.bossDefeated) queenTelemetry.push("Reine neutralisée");
@@ -1009,6 +1032,9 @@ function render(){
     document.querySelector("#reload").disabled=false;
     document.querySelector("#deploy").disabled=false;
   }
+  if(hold.active&&s.state==="run")instruction="Extraction : restez dans le pad · "+hold.secondsRemaining+" s.";
+  if(s.state==="run"&&!s.paused&&attachedHugger(s))instruction=huggerGrabNotice(s)+(hold.active?" · Extraction "+hold.secondsRemaining+" s":"");
+  document.getElementById("interact").textContent=hold.active?"Extraction · "+hold.secondsRemaining+" s":"Interagir";
   if(status.textContent!==instruction) {
     status.textContent=instruction;
     status.dataset.updated=String(s.tick);
@@ -1021,11 +1047,13 @@ function render(){
     previous=sig;choices.replaceChildren();
 
     if(s.state==="upgrade") {
-      refreshButton.hidden=s.requisitionRefresh===undefined;
+      const pending=s.pendingChest;
+      chestCancel.hidden=!pending;chestNext.hidden=!(pending?.type==="evolution"&&eligibleEvolutions(s).length>3);
+      refreshButton.hidden=!!pending||s.requisitionRefresh===undefined;
       refreshButton.disabled=!refreshedOffers(s).length;
       refreshButton.textContent=refreshesLeft(s) ? "Renouveler les choix (R) · "+refreshesLeft(s) : "Renouvellement utilisé";
       const tools=s.levelTools;
-      skipButton.hidden=banishButton.hidden=!tools;
+      skipButton.hidden=banishButton.hidden=!!pending||!tools;
       if (tools) {
         skipButton.disabled=!canSkip(s);
         skipButton.textContent="Passer (X) · +"+Math.max(1,Math.ceil(xpNeeded(s)*SKIP_XP_RATIO))+" XP";
@@ -1034,7 +1062,7 @@ function render(){
         banishButton.textContent=banishMode ? "Choisir la carte à écarter (B pour annuler)" : "Écarter (B) · "+tools.banish;
         banishButton.setAttribute("aria-pressed",String(banishMode));
       }
-      rankTitle.textContent=(station ? "Spécialisation" : "Réquisition")+" · Niveau "+s.p.level;
+      rankTitle.textContent=pending?(pending.kind==="boss"?"Coffre de boss":"Coffre d’élite")+(pending.type==="evolution"?" · Évolution":" · Récompense"):(station ? "Spécialisation" : "Réquisition")+" · Niveau "+s.p.level;
       s.offers.forEach((id,index)=>{
         const button=document.createElement("button");
         if (station) stationChoice(button,id,index);
@@ -1044,7 +1072,7 @@ function render(){
           button.setAttribute("aria-label",(button.getAttribute("aria-label")||button.textContent)+" — écarter");
           button.classList.add("banish-target");
         }
-        button.onclick=()=>pickOffer(id);
+        button.dataset.offer=id;button.onclick=()=>pickOffer(id);
         choices.append(button);
       });
       choices.firstElementChild?.focus({preventScroll:true});

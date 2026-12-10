@@ -1,5 +1,15 @@
 # Aliens: Survivor · Guide du prototype
 
+## Jouer la v1.31 : capteurs, contre-mesures et Chasse
+
+Les onze écarts sont implémentés et testés dans le moteur principal. Le M314 montre les mouvements dans le demi-disque devant le Marine ; sans capteur actif, aucun écho de la horde n'est révélé. Sous Panne générale, une cible non éclairée réduit de 30 % détection et ciblage. Orientez le projecteur et utilisez les sources lumineuses actives.
+
+Un facehugger agrippé immobilise brièvement le déplacement : les armes automatiques le ciblent en priorité ; un tir réellement dommageable ou une capacité disponible le détache. Les Guerriers peuvent forcer un sas normal après 4 s de contact continu, annoncées avant l'ouverture. Une extraction admissible demande **Interagir**, puis **30 s dans la plateforme**, sans maintenir la touche ; sortir annule le compteur.
+
+Après une victoire contre la Reine, **Chasse : Reine de LV-426** propose le site existant en partie courte : appel, 8 min sous la horde, Reine à neutraliser, sécurité à réarmer puis évacuation. Le délai global est de 15 min ; les bonus permanents de combat sont désactivés.
+
+Treize passifs généraux rejoignent les cartes. Les évolutions du M41A, M56, M240, des grenades et des fusées disposent de leurs effets distincts. Les coffres présentent les évolutions par pages pour atteindre les six armes ; annuler et reprendre ne doit pas consommer deux fois le coffre. [Détails, restrictions et preuves](../docs/bible/164_V131_GAMEPLAY_COMPLET.md).
+
 ## Jouer la v1.30 : difficulté et Infini
 
 Dans l'équipement avant déploiement, choisissez **Recrue**, **Colonial Marine**, **Vétéran** ou **Cauchemar**. La difficulté règle les apparitions, les contacts spéciaux, les élites intermédiaires et les embuscades ; les scénarios non concernés et le défi quotidien restent en Colonial Marine. En Cauchemar, les bonus permanents sont divisés par deux, les extras entiers arrondis en bas et Second souffle relève une fois à 7,5 % des PV.

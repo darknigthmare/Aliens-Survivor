@@ -17,7 +17,7 @@ export const difficultyDefinition = id => typeof id==="string"&&Object.hasOwn(BY
 export const difficultyOf = run => difficultyDefinition(run?.difficulty ?? DEFAULT_DIFFICULTY);
 export const DIFFICULTY_MISSIONS = Object.freeze(new Set([
   "mission_survival","mission_survival_apc","mission_survival_endless","mission_extract","mission_salvage",
-  "mission_queen_operation","mission_betty_route",...FILM_MISSIONS
+  "mission_queen_operation","mission_hunt_lv426","mission_betty_route",...FILM_MISSIONS
 ]));
 export const difficultySupported = missionId => DIFFICULTY_MISSIONS.has(missionId);
 

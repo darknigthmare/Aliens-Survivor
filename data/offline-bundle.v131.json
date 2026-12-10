@@ -1,0 +1,309 @@
+{
+  "version": "1.31",
+  "browser": "156.0.8078.79",
+  "scope": "Local HTTP load then disconnected context; direct file:// not tested. Chest setup is synthetic through embedded modules; cancellation and choice use the visible UI.",
+  "rows": [
+    {
+      "page": "Accueil",
+      "viewport": [
+        1440,
+        900
+      ],
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "page": "Game",
+      "viewport": [
+        1440,
+        900
+      ],
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "page": "Expeditions",
+      "viewport": [
+        1440,
+        900
+      ],
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "page": "Marine",
+      "viewport": [
+        1440,
+        900
+      ],
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "page": "Creatures",
+      "viewport": [
+        1440,
+        900
+      ],
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "page": "Accueil",
+      "viewport": [
+        390,
+        844
+      ],
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "page": "Game",
+      "viewport": [
+        390,
+        844
+      ],
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "page": "Expeditions",
+      "viewport": [
+        390,
+        844
+      ],
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "page": "Marine",
+      "viewport": [
+        390,
+        844
+      ],
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "page": "Creatures",
+      "viewport": [
+        390,
+        844
+      ],
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "page": "Accueil",
+      "viewport": [
+        844,
+        390
+      ],
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "page": "Game",
+      "viewport": [
+        844,
+        390
+      ],
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "page": "Expeditions",
+      "viewport": [
+        844,
+        390
+      ],
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "page": "Marine",
+      "viewport": [
+        844,
+        390
+      ],
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "page": "Creatures",
+      "viewport": [
+        844,
+        390
+      ],
+      "errors": [],
+      "externalOrCompanionRequests": []
+    }
+  ],
+  "endlessRows": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "mission": "mission_survival_endless",
+      "difficulty": "veteran",
+      "saveAndResume": "PASS",
+      "tickBefore": 12,
+      "tickAfter": 62,
+      "embeddedModuleRestore": "PASS",
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "mission": "mission_survival_endless",
+      "difficulty": "veteran",
+      "saveAndResume": "PASS",
+      "tickBefore": 11,
+      "tickAfter": 62,
+      "embeddedModuleRestore": "PASS",
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "mission": "mission_survival_endless",
+      "difficulty": "veteran",
+      "saveAndResume": "PASS",
+      "tickBefore": 10,
+      "tickAfter": 62,
+      "embeddedModuleRestore": "PASS",
+      "errors": [],
+      "externalOrCompanionRequests": []
+    }
+  ],
+  "huntRows": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "mission": "mission_hunt_lv426",
+      "difficulty": "veteran",
+      "saveAndResume": "PASS",
+      "tickBefore": 17,
+      "tickAfter": 62,
+      "embeddedModuleRestore": "PASS",
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "mission": "mission_hunt_lv426",
+      "difficulty": "veteran",
+      "saveAndResume": "PASS",
+      "tickBefore": 16,
+      "tickAfter": 63,
+      "embeddedModuleRestore": "PASS",
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "mission": "mission_hunt_lv426",
+      "difficulty": "veteran",
+      "saveAndResume": "PASS",
+      "tickBefore": 17,
+      "tickAfter": 62,
+      "embeddedModuleRestore": "PASS",
+      "errors": [],
+      "externalOrCompanionRequests": []
+    }
+  ],
+  "chestRows": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "embeddedModuleReservation": "PASS",
+      "reservedSaveAndResume": "PASS",
+      "cancelReturnsSameChest": "PASS",
+      "choiceConsumesOnce": "PASS",
+      "selected": "evolve:weapon_m41a",
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "embeddedModuleReservation": "PASS",
+      "reservedSaveAndResume": "PASS",
+      "cancelReturnsSameChest": "PASS",
+      "choiceConsumesOnce": "PASS",
+      "selected": "evolve:weapon_m41a",
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "embeddedModuleReservation": "PASS",
+      "reservedSaveAndResume": "PASS",
+      "cancelReturnsSameChest": "PASS",
+      "choiceConsumesOnce": "PASS",
+      "selected": "evolve:weapon_m41a",
+      "errors": [],
+      "externalOrCompanionRequests": []
+    }
+  ],
+  "generatedAt": "2026-12-10T20:26:27.006207+00:00",
+  "command": "node scripts/test_offline_bundle.cjs http://127.0.0.1:8765 /usr/bin/chromium",
+  "summary": {
+    "checksPassed": 24,
+    "pageViewportChecks": 15,
+    "endlessSaveResumeChecks": 3,
+    "huntSaveResumeChecks": 3,
+    "reservedChestChecks": 3,
+    "pageErrors": 0,
+    "externalOrCompanionRequests": 0
+  },
+  "bundles": [
+    {
+      "path": "dist/offline/Aliens-Survivor-Accueil.html",
+      "sizeBytes": 9939608,
+      "sha256": "498dafe9c5a1a02da006c7b042a7615a29411b224e7a337f845ac2f6fe6b135e"
+    },
+    {
+      "path": "dist/offline/Aliens-Survivor-Creatures.html",
+      "sizeBytes": 3376533,
+      "sha256": "78f6f398ab5bc21d54130c26a30c667fc980587ab9bb93616cfad5412494a676"
+    },
+    {
+      "path": "dist/offline/Aliens-Survivor-Expeditions.html",
+      "sizeBytes": 47736990,
+      "sha256": "b963ff1d7f2f28e14f1dbf0c9ff710330b5c6ee514f0b504b5fe7c1f89bd83b3"
+    },
+    {
+      "path": "dist/offline/Aliens-Survivor-Marine.html",
+      "sizeBytes": 3864108,
+      "sha256": "7fb7ce06aabfbebc2a79f3e7b3432c4f5e37bd81d6258ebefff7b8e6f1b9139e"
+    },
+    {
+      "path": "dist/offline/Aliens-Survivor.html",
+      "sizeBytes": 74538626,
+      "sha256": "f2313d948ca301527ed690bae7555971326085aed03ad41ca3b2efac94579dc1"
+    }
+  ]
+}

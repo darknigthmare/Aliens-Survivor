@@ -1,16 +1,24 @@
+import {CHEST_REWARDS,newChestRewards,completeBuildRewards,chestChoicePage} from "./chest-choice.mjs";
+import {HUNT,HUNT_MISSION,isHunt} from "./hunt.mjs";
+import {HUGGER_GRAB,attachedHugger,attachHugger,releaseHugger} from "./hugger-grab.mjs";
+import {EVOLUTION_LIMITS,nextSmartgunTarget,layFireWall,launchFlareOrbit,syncFlareOrbits,releaseFragments,ballisticSlots} from "./weapon-evolutions.mjs";
 import {ENDLESS_MISSION,ENDLESS,isEndless,endlessDue,advanceEndlessCycle,boundEndlessLoot} from "./endless.mjs";
+import {usesExtractionHold,stepExtractionHold} from "./extraction-hold.mjs";
+import {usesDoorPressure,newDoorPressure,pressingDoor,stepDoorPressure,doorApproachField} from "./door-pressure.mjs";
 import {BETTY_MISSION,BETTY,bettyGrid,bettyState,bettyPack,bettyInterval,bettyReady} from "./betty.mjs";
 import {generateChamber,chamberGrid,chamberMouths} from "./queen-chamber.mjs";
-import {QUEEN_MISSION,QUEEN_OPERATION,isQueenSite,OPERATION,queenDefenseTicks,operationPack,operationInterval,NEST,broodGrid,broodState,queenBody} from "./queen-site.mjs";
+import {QUEEN_MISSION,QUEEN_OPERATION,isQueenSite,OPERATION,queenDefenseTicks,operationPack,operationInterval,NEST,queenEscapeTicks,broodGrid,broodState,queenBody} from "./queen-site.mjs";
 import {SEEGSON_MISSION, BATON, SEEGSON_UPGRADES, STATION, stationGrid, stationInitial,
   stationStep, stationDeploy, joeBlocksMovement} from "./seegson-contract.mjs";
 import {crewAllowed,defaultCrew} from "./smartgun-crew.mjs";
 import {carriesFieldCase,newFieldCase,useFieldCase,treatAtCase,fieldCaseOffer,replenishFieldCase} from "./field-case.mjs";
 import {carriesNoisemaker,noisemakerKit,lureFlight,lureDuration,reinforcedDuration,lurePulse,lureCapacity,investigatesLure} from "./noisemaker.mjs";
 import {signalField} from "./field-cues.mjs";
+import {GENERAL_PASSIVES,GENERAL_PASSIVE_IDS,generalRank,generalDamageFactor,mentorshipFactor,pickupFactor,awarenessTicks,composureFactor,mobilityFactor,generalIntervalFactor,healingAmount,tacticalCharges,logisticsReloadFactor,logisticsCrateFactor,ricochetChance,initialPassiveState,recoveryPerTick,defensiveTerrainFactor} from "./passives.mjs";
+import {SENSING,sensorDetects,sensingRange,beginSensorTick,finishSensorTick} from "./sensing.mjs";
 import {META_MISSIONS,emptyMeta,validRunMeta,REVIVE_RATIO} from "./meta.mjs";
 import {DEFAULT_DIFFICULTY,difficultyDefinition,difficultyOf,difficultySupported,difficultyRoll,difficultyEliteTimes,permanentBonus,permanentCount} from "./difficulty.mjs";
-import {isOperation,newOperationStats,recordAcidLoss} from "./operation-stats.mjs";
+import {isOperation,newOperationStats} from "./operation-stats.mjs";
 import {emptyRules,validRules,rulesAllowKit,has as hasDirective,xpFactor,spawnFactor,enemyHpFactor,damageFactor,reloadFactor,eggCapFactor,INCENDIARY,TRACKERS} from "./rules.mjs";
 import {heroState,heroDefinition,triggerHero,heroDamageFactor,heroIntervalFactor,heroSpeedFactor,heroEnemySpeedFactor,heroRadar,heroDamageTakenFactor,heroAcidImmune,heroBlastFactor,heroRangeFactor,heroReloadFactor,heroXpFactor,heroRegen,heroActive} from "./heroes.mjs";
 import {SURVIVAL_APC_MISSION,isSurvival,survivalTimeline,survivalEliteTimes} from "./survival.mjs";
@@ -23,7 +31,7 @@ import {NEW_WEAPON_DEFS} from "./franchise-arsenal.mjs";
 import {crewAllowedIn,weaponAllowedIn,starterWeapon} from "./survival.mjs";
 export const EGG_HATCH_TICKS = 75;
 export const HUGGER_MOTION = Object.freeze({
-  coil: 30, leap: 14, recover: 30, leapStep: 6, readyDistance: 82, strideTicks: 16
+  coil: 30, leap: 14, recover: 30, attached:HUGGER_GRAB.ticks, leapStep: 6, readyDistance: 82, strideTicks: 16
 });
 
 export const WARRIOR = Object.freeze({
@@ -74,12 +82,13 @@ const batonDefinition=Object.freeze({label:"Matraque électrique",mag:0});
 export const weaponDefinition=id=>id===BATON ? batonDefinition : WEAPON_DEFS[id];
 export const ENEMY_CAP=180, SLOT_CAP=6;
 // Survie raises the cap after the v1.22 render benchmark (bible 155 §5); other contracts keep 180.
-export const enemyCap=missionId=>isSurvival(missionId)?SURVIVAL_ENEMY_CAP:missionId===QUEEN_OPERATION?OPERATION.enemyCap:missionId===BETTY_MISSION?BETTY.enemyCap:ENEMY_CAP;
+export const enemyCap=missionId=>isHunt(missionId)?HUNT.enemyCap:isSurvival(missionId)?SURVIVAL_ENEMY_CAP:missionId===QUEEN_OPERATION?OPERATION.enemyCap:missionId===BETTY_MISSION?BETTY.enemyCap:ENEMY_CAP;
 export const ELITE_TIMES=Object.freeze([75,120,165,210,255]);
 export const MISSION_DEFS=Object.freeze({
   [SEEGSON_MISSION]:{label:"Transit de maintenance",requiredCaches:0,starter:BATON},
   [QUEEN_MISSION]:{label:"Chambre de la Reine",requiredCaches:0,starter:"weapon_m41a"},
   [QUEEN_OPERATION]:{label:"Opération : Chambre de la Reine",requiredCaches:0,starter:"weapon_m41a"},
+  [HUNT_MISSION]:{label:"Chasse : Reine de LV-426",requiredCaches:0,starter:"weapon_m41a"},
   [BETTY_MISSION]:{label:"Opération : Route de la Betty",requiredCaches:0,starter:"weapon_m41a"},
   [SURVIVAL_MISSION]:{label:"Survie (30 min)",requiredCaches:0},
   [SURVIVAL_APC_MISSION]:{label:"Survie : convoi APC (40 min)",requiredCaches:0},
@@ -93,8 +102,8 @@ export const MISSION_DEFS=Object.freeze({
   mission_warrior_drill:{label:"Esquive du Guerrier",requiredCaches:0,starter:"weapon_motion_tracker"},
   mission_containment:{label:"Confinement du Chestburster",requiredCaches:0,starter:"weapon_motion_tracker"}
 });
-export const PASSIVE_IDS=Object.freeze([...new Set([...Object.values(WEAPON_DEFS).map(w=>w.passive),"passive_armor"])]);
-export const PASSIVE_LABELS=Object.freeze({...Object.fromEntries(Object.values(WEAPON_DEFS).map(w=>[w.passive,w.passiveLabel])),passive_armor:"Blindage"});
+export const PASSIVE_IDS=Object.freeze([...new Set([...Object.values(WEAPON_DEFS).map(w=>w.passive),"passive_armor",...GENERAL_PASSIVE_IDS])]);
+export const PASSIVE_LABELS=Object.freeze({...Object.fromEntries(Object.values(WEAPON_DEFS).map(w=>[w.passive,w.passiveLabel])),passive_armor:"Blindage",...Object.fromEntries(GENERAL_PASSIVES.map(d=>[d.id,d.label]))});
 export const ROOMS = [[2,13,18,17],[24,5,16,12],[24,23,11,10],[40,22,10,9],[53,11,8,18],[24,36,17,5]];
 // Static industrial ecology; game-original layout metadata, not imported film set geometry.
 export const FLOODED_ZONES = Object.freeze([
@@ -126,9 +135,9 @@ export const nearFreight=(x,y,limit=115,s)=>sceneOf(s).freight.some(z=>{
 const freightApproach=z=>({x:(z.x+z.w+.5)*TILE,y:(z.y+z.h/2)*TILE});
 const centerArea=a=>({x:(a.x+a.w/2)*TILE,y:(a.y+a.h/2)*TILE});
 export function isEnemyConcealed(s,e,observer=s.p){
-  if(isRoster(e.type))return rosterConcealed(s,e,observer);
+  if(isRoster(e.type))return rosterConcealed(s,e,observer,(a,b)=>clearLine(s.grid,a,b));
   return e.type==="ori_coolant_stalker"&&inCoolantBank(e.x,e.y,s)&&
-    dist(e,observer)>90 && (s.tick>=s.radarUntil || dist(e,s.p)>=s.radarRange);
+    dist(e,observer)>sensingRange(s,90,e,(a,b)=>clearLine(s.grid,a,b)) && !sensorDetects(s,e,(a,b)=>clearLine(s.grid,a,b));
 }
 export function layout(){
   const grid = new Uint8Array(COLS*ROWS);
@@ -270,6 +279,7 @@ export function toggleDoor(s,id){
   // A closed bulkhead always remains locally reopenable from either side.
   if(s.doors[id]&&[s.p,...s.enemies,...s.sentries,...(s.fieldCase?.site?[s.fieldCase.site]:[]),...(s.noisemaker?.device?[s.noisemaker.device]:[])].some(e=>!e.dead&&overlapsDoor(e,def)))return false;
   s.doors[id]=!s.doors[id];
+  if(s.doorPressure)s.doorPressure[id]=0;
   restoreGrid(s);
   const socket=doorCenter(def);
   signalField(s,"door",socket.x,socket.y);
@@ -284,7 +294,7 @@ export const cacheCount=s=>s.cacheTerminals.filter(c=>c.claimed).length;
 export function canExtract(s){
   if (s.missionId===SEEGSON_MISSION) return s.terminal.activated;
   if (s.missionId===BETTY_MISSION) return bettyReady(s);
-  if (isQueenSite(s.missionId)) return s.queen.phase==="escape" && s.queen.freed && s.tick<s.queen.deadline;
+  if (isQueenSite(s.missionId)) return s.queen.phase==="escape" && s.queen.freed && s.tick<s.queen.deadline && (!isHunt(s.missionId)||s.bossDefeated);
   if (s.missionId === "mission_hangar_patrol") return s.terminal.activated && s.enemies.length === 0;
   if (s.missionId === "mission_warrior_drill") return s.warriorDrill !== "engaged";
   if (s.missionId === "mission_containment") return s.containment.phase === "secured";
@@ -321,7 +331,10 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
   const site=plan?.site;
   const grid=site?filmLayoutGrid(site):layout(),p={...(site?.start??center(7,21)),r:10,hp:100,maxHp:100,ammo:w.mag,mag:w.mag,reload:0,cooldown:0,invuln:0,rank:1,cadence:0,armor:0,level:1,xp:0,angle:0,slow:0,marineHeading:0,marineTravelHeading:0,marineStride:0,marineLastStep:-1,marineLastShot:-1};
   const s={grid,p,crewId,seed:seed>>>0,rng:(seed>>>0)||1,tick:0,nextId:1,enemies:[],bullets:[],drops:[],acid:[],state:"run",paused:false,offers:[],kills:0,bossSpawned:false,bossDefeated:false,exit:center(57,20),nextSpawn:60,events:[],shot:0,sentries:[],deployReady:0,chests:[],evolved:false,terminal:{...center(31,10),activated:false},doors:Object.fromEntries(DOOR_DEFS.map(d=>[d.id,true])),weaponId,specialization:0,enemyShots:[],effects:[],supportWeapons:[],extraPassives:{},zones:[],mines:[],strikes:[],radarUntil:0,radarRange:0,eliteMilestones:[],missionId,difficulty,cacheTerminals:CACHE_DEFS.map(c=>({...c,claimed:false})),alarmUntil:0};
+  s.chestRewards=newChestRewards();s.pendingChest=null;
   if(site){s.exit={...site.exit};s.terminal={...site.terminal,activated:false};s.doors=Object.fromEntries(site.doors.map(d=>[d.id,true]));s.cacheTerminals=site.caches.map(c=>({...c,claimed:false}));}
+  if(usesExtractionHold(missionId))s.extractionHold=-1;
+  if(usesDoorPressure(missionId))s.doorPressure=newDoorPressure(site?.doors??DOOR_DEFS);
   if (isOperation(missionId)) s.operationStats=newOperationStats();
   if (carriesFieldCase(missionId)) {
     s.fieldCase=newFieldCase();
@@ -345,6 +358,7 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
   if (weaponId==="weapon_f44aa") p.lockId=0;
   if (missionId==="mission_salvage") s.archiveRemains=[];
   s.warriorRemains=[];
+  s.passiveState=initialPassiveState();
   if (carriesNoisemaker(missionId)) s.noisemaker=noisemakerKit();
   if (missionId===SEEGSON_MISSION) {
     s.station=stationInitial();
@@ -534,19 +548,55 @@ function spawn(s,type,extra={}){
   const e=addEnemy(s,type,v.x,v.y);if(!e)return false;Object.assign(e,extra);return true;
 }
 export const needed=p=>8+6*(p.level-1)+Math.max(0,p.level-3)*4;
-export const longCurve=missionId=>isSurvival(missionId)||missionId===QUEEN_OPERATION||missionId===BETTY_MISSION;
-export const xpNeeded=s=>Math.ceil((longCurve(s.missionId)?survivalNeeded(s.p.level):needed(s.p))/(1+permanentBonus(s,"xp"))/xpFactor(s)/heroXpFactor(s));
+export const longCurve=missionId=>isHunt(missionId)||isSurvival(missionId)||missionId===QUEEN_OPERATION||missionId===BETTY_MISSION;
+export const xpNeeded=s=>Math.ceil((longCurve(s.missionId)?survivalNeeded(s.p.level):needed(s.p))/(1+permanentBonus(s,"xp"))/xpFactor(s)/heroXpFactor(s)/mentorshipFactor(s));
 export function passiveRank(s,id){
   if(id==="passive_armor")return s.p.armor;
   if(id===weaponDefinition(s.weaponId).passive)return s.weaponId==="weapon_m41a"?s.p.cadence:s.specialization;
   return s.extraPassives[id]??0;
 }
 export function passiveSlots(s){return PASSIVE_IDS.filter(id=>passiveRank(s,id)>0).length;}
+export const weaponMagazine=(s,id)=>{
+  const base=weaponDefinition(id)?.mag??0;
+  return base>0?base+tacticalCharges(passiveRank(s,"passive_magazine")):base;
+};
+export function syncWeaponMagazines(s){
+  s.p.mag=weaponMagazine(s,s.weaponId);s.p.ammo=Math.min(s.p.ammo,s.p.mag);
+  for(const item of s.supportWeapons){item.mag=weaponMagazine(s,item.weaponId);item.ammo=Math.min(item.ammo,item.mag);}
+}
+export function healPlayer(s,amount,record=false){
+  if(s.p.hp<=0||!Number.isFinite(amount)||amount<=0)return 0;
+  const before=s.p.hp;
+  s.p.hp=Math.min(s.p.maxHp,s.p.hp+healingAmount(s,amount));
+  const received=s.p.hp-before;
+  if(record&&s.stats)s.stats.healed+=received;
+  return received;
+}
+export function slowFor(s,ticks){
+  s.p.slow=Math.max(s.p.slow,Math.max(0,Math.round(ticks*composureFactor(s))));
+  return s.p.slow;
+}
+function moveEnemy(s,e,dx,dy){
+  const factor=defensiveTerrainFactor(s,e);
+  move(s.grid,e,dx*factor,dy*factor);
+}
+// Balancing interpretation: a ballistic round can rebound off one wall. Fragmentation
+// children and explosive arcs are excluded, so the perk never creates recursive projectiles.
+export function tryRicochet(s,b,previousX,previousY){
+  const chance=ricochetChance(s);
+  if(!chance||b.ricocheted||b.kind==="grenade"||b.kind==="fragment"||b.life<=0||!floor(s.grid,previousX,previousY))return false;
+  if(random(s)>=chance)return false;
+  const hitX=!floor(s.grid,b.x,previousY),hitY=!floor(s.grid,previousX,b.y);
+  if(hitX||!hitY)b.vx=-b.vx;
+  if(hitY||!hitX)b.vy=-b.vy;
+  b.x=previousX;b.y=previousY;b.ricocheted=true;
+  return true;
+}
 export function equipWeapon(s,id){
   if (s.missionId===SEEGSON_MISSION) return false;
   if(s.state!=="run"&&s.state!=="upgrade")return false;
   if(!Object.hasOwn(WEAPON_DEFS,id)||id===s.weaponId||s.supportWeapons.some(w=>w.weaponId===id)||1+s.supportWeapons.length>=SLOT_CAP)return false;
-  const w=WEAPON_DEFS[id];s.supportWeapons.push({weaponId:id,rank:1,mag:w.mag,ammo:w.mag,reload:0,cooldown:0,angle:0,evolved:false,...(id==="weapon_f44aa" ? {lockId:0} : {})});return true;
+  const mag=weaponMagazine(s,id);s.supportWeapons.push({weaponId:id,rank:1,mag,ammo:mag,reload:0,cooldown:0,angle:0,evolved:false,...(id==="weapon_f44aa" ? {lockId:0} : {})});return true;
 }
 export function raisePassive(s,id){
   if (s.missionId===SEEGSON_MISSION) return false;
@@ -555,6 +605,8 @@ export function raisePassive(s,id){
   if(id==="passive_armor")s.p.armor++;
   else if(id===WEAPON_DEFS[s.weaponId].passive){if(s.weaponId==="weapon_m41a")s.p.cadence++;else s.specialization++;}
   else s.extraPassives[id]=old+1;
+  if(id==="passive_endurance"){s.p.maxHp+=10;s.p.hp=Math.min(s.p.maxHp,s.p.hp+10);}
+  if(id==="passive_magazine")syncWeaponMagazines(s);
   return true;
 }
 export const SKIP_XP_RATIO=.1;
@@ -563,6 +615,7 @@ export const banishable=id=>["cadence","specialization","armor"].includes(id)||[
 const banishKey=id=>id.startsWith("rank:")?"equip:"+id.slice(5):id;
 export function upgradeOffers(s,previous=[]){
   if (s.missionId===SEEGSON_MISSION) return Object.keys(SEEGSON_UPGRADES);
+  if(buildAtMaximum(s))return chestRewardOptions(s);
   const primary=WEAPON_DEFS[s.weaponId].passive,others=[];
   for(const id of Object.keys(WEAPON_DEFS))if(id!==s.weaponId&&weaponAllowedIn(s.missionId,id)){
     const item=s.supportWeapons.find(w=>w.weaponId===id);
@@ -601,7 +654,7 @@ export function upgradeOffers(s,previous=[]){
   return [...pool.filter(id=>!previous.includes(id)),...pool.filter(id=>previous.includes(id))].slice(0,3);
 }
 
-export const refreshesLeft=s=>(s.requisitionRefresh?1:0)+(s.levelTools?.refresh??0);
+export const refreshesLeft=s=>s.pendingChest?0:(s.requisitionRefresh?1:0)+(s.levelTools?.refresh??0);
 export function refreshedOffers(s) {
   if (!refreshesLeft(s) || s.paused || s.state!=="upgrade" || s.offers.some(id=>id.startsWith("evolve:"))) return [];
   const offers=upgradeOffers(s,s.offers);
@@ -618,7 +671,7 @@ export function refreshRequisitions(s) {
 }
 // « Écarter » (bible 01 §Renouvellement, 22 §3): the card leaves the pool for the rest of the run.
 export function canBanish(s,id){
-  return !!s.levelTools && s.levelTools.banish>0 && !s.paused && s.state==="upgrade" && s.offers.includes(id) && banishable(id);
+  return !s.pendingChest && !!s.levelTools && s.levelTools.banish>0 && !s.paused && s.state==="upgrade" && s.offers.includes(id) && banishable(id);
 }
 export function banishOffer(s,id){
   if (!canBanish(s,id)) return false;
@@ -630,7 +683,7 @@ export function banishOffer(s,id){
 }
 // « Passer » : no card, 10 % of the current level requirement as samples. Never on a chest choice.
 export function canSkip(s){
-  return !!s.levelTools && !s.paused && s.state==="upgrade" && !s.offers.some(id=>id.startsWith("evolve:"));
+  return !s.pendingChest && !!s.levelTools && !s.paused && s.state==="upgrade" && !s.offers.some(id=>id.startsWith("evolve:"));
 }
 export function skipLevel(s){
   if (!canSkip(s)) return false;
@@ -639,6 +692,7 @@ export function skipLevel(s){
   return true;
 }
 export function offerLabel(s,id){
+  if(id.startsWith("reward:"))return {heal:"Soins de terrain",credits:"Crédits de réquisition",score:"Données de score",damage:"Surcroît de puissance",ammo:"Ravitaillement"}[id.slice(7)]??id;
   if (Object.hasOwn(SEEGSON_UPGRADES,id)) return SEEGSON_UPGRADES[id];
   if(id==="medical:capacity")return "Agrandir la mallette de soins";
   if(id==="medical:refill")return "Ravitailler la mallette de soins";
@@ -665,13 +719,23 @@ export function choose(s,id){
   else if(id==="damage"){if(s.p.rank>=8)return false;s.p.rank++;}
   else if(id==="cadence"||id==="specialization")ok=raisePassive(s,WEAPON_DEFS[s.weaponId].passive);
   else if(id==="armor")ok=raisePassive(s,"passive_armor");
-  else if(id==="heal")s.p.hp=Math.min(s.p.maxHp,s.p.hp+25);
+  else if(id==="heal")healPlayer(s,25);
+  else if(id.startsWith("reward:")){
+    if(!chestRewardOptions(s).includes(id)||(!s.pendingChest&&!buildAtMaximum(s)))return false;
+    const kind=id.slice(7);
+    if(kind==="heal")healPlayer(s,CHEST_REWARDS.heal);
+    else if(kind==="credits")s.chestRewards.credits+=CHEST_REWARDS.credits;
+    else if(kind==="score")s.chestRewards.score+=CHEST_REWARDS.score;
+    else if(kind==="damage")s.chestRewards.damage++;
+    else if(kind==="ammo")for(const slot of [s.p,...s.supportWeapons]){slot.ammo=slot.mag;slot.reload=0;}
+  }
   else if(id.startsWith("equip:"))ok=equipWeapon(s,id.slice(6));
   else if(id.startsWith("passive:"))ok=raisePassive(s,id.slice(8));
   else if(id.startsWith("evolve:")){if(!eligibleEvolutions(s).includes(id.slice(7)))return false;ok=applyEvolution(s,id.slice(7));}
   else if(id.startsWith("rank:")){const w=s.supportWeapons.find(w=>w.weaponId===id.slice(5));if(!w||w.rank>=8)return false;w.rank++;}
   else return false;
   if(!ok)return false;
+  if(s.pendingChest){finishChest(s,s.pendingChest);s.pendingChest=null;}
   signalField(s,"rankChoose",s.p.x,s.p.y);
   s.state="run";s.offers=[];return true;
 }
@@ -727,12 +791,8 @@ function stepNoisemaker(s) {
 
 export function evolve(s){
   if(s.missionId===SEEGSON_MISSION || s.state!=="run"||s.paused)return false;
-  const i=s.chests.findIndex(c=>dist(s.p,c)<48&&clearLine(s.grid,s.p,c));if(i<0)return false;
-  const eligible=(id,w)=>w.rank>=8&&passiveRank(s,WEAPON_DEFS[id].passive)>=3;
-  if(!s.evolved&&eligible(s.weaponId,s.p)){s.evolved=true;s.chests.splice(i,1);event(s,"Évolution : "+WEAPON_DEFS[s.weaponId].evolution);return true;}
-  const item=s.supportWeapons.find(w=>!w.evolved&&eligible(w.weaponId,w));
-  if(!item)return false;
-  item.evolved=true;s.chests.splice(i,1);event(s,"Évolution : "+WEAPON_DEFS[item.weaponId].evolution);return true;
+  const i=s.chests.findIndex(c=>dist(s.p,c)<48&&clearLine(s.grid,s.p,c));
+  return i>=0?openSurvivalChest(s,i):false;
 }
 // Survie spawn: packs at a room or module socket, conduit ambushes, egg clusters in nests.
 // Type des embuscades par conduit : Guerrier en Aliens (1986), base de la horde du film sinon.
@@ -750,7 +810,7 @@ function survivalSpawn(s,kind,seconds){
       const d=dist(v,s.p);return d>=AMBUSH.minDistance&&d<=AMBUSH.maxDistance&&s.nav[cell(v.x,v.y)]>=0&&!s.ventAlerts.some(a=>a.x===v.x&&a.y===v.y);});
     if(vents.length){
       const v=vents[Math.floor(random(s)*vents.length)];
-      s.ventAlerts.push({x:v.x,y:v.y,at:s.tick+AMBUSH.warning,count:Math.max(2,size)});
+      s.ventAlerts.push({x:v.x,y:v.y,at:s.tick+AMBUSH.warning+awarenessTicks(s),count:Math.max(2,size)});
       signalField(s,"vent",v.x,v.y);
       return;
     }
@@ -772,7 +832,7 @@ function stepSurvivalSector(s){
   s.crates=s.crates.filter(c=>{
     if(dist(c,p)>CRATE.reach+p.r)return true;
     if(s.stats)s.stats.crates++;
-    if(c.kind==="heal")p.hp=Math.min(p.maxHp,p.hp+CRATE.heal);else s.magnetUntil=s.tick+CRATE.magnetTicks;
+    if(c.kind==="heal")healPlayer(s,CRATE.heal);else s.magnetUntil=s.tick+CRATE.magnetTicks;
     event(s,c.kind==="heal"?"Caisse : soins de terrain.":"Caisse : aimant d’échantillons.");
     return false;
   });
@@ -794,20 +854,43 @@ function applyEvolution(s,id){
 }
 // Bible 11 §5: an elite chest grants an eligible evolution, a choice when several qualify
 // (BL-COH-19), otherwise one to three weapon ranks.
+export const canUseChestCredits=s=>!isEndless(s.missionId)&&!s.rules?.daily&&(META_MISSIONS.has(s.missionId)||isHunt(s.missionId));
+export const chestRewardOptions=s=>completeBuildRewards(s.chestRewards,canUseChestCredits(s));
+export const buildAtMaximum=s=>s.p.rank===8&&s.supportWeapons.length===SLOT_CAP-1&&s.supportWeapons.every(w=>w.rank===8)&&
+  passiveSlots(s)===SLOT_CAP&&PASSIVE_IDS.filter(id=>passiveRank(s,id)>0).every(id=>passiveRank(s,id)===5);
+export function chestChoiceOptions(s){
+  const pending=s.pendingChest;if(!pending)return [];
+  return pending.type==="evolution"?chestChoicePage(eligibleEvolutions(s),pending.page):chestRewardOptions(s);
+}
+export function nextChestPage(s){
+  if(s.state!=="upgrade"||s.paused||s.pendingChest?.type!=="evolution")return false;
+  const pages=Math.ceil(eligibleEvolutions(s).length/3);if(pages<2)return false;
+  s.pendingChest.page=(s.pendingChest.page+1)%pages;s.offers=chestChoiceOptions(s);return true;
+}
+export function cancelChestChoice(s){
+  if(s.state!=="upgrade"||s.paused||!s.pendingChest)return false;
+  const {x,y,kind}=s.pendingChest;s.chests.push({x,y,kind});s.pendingChest=null;s.offers=[];s.state="run";return true;
+}
+function finishChest(s,chest){
+  if(chest.kind!=="boss")return;
+  s.chestRewards.bosses++;
+  if(canUseChestCredits(s))s.chestRewards.credits+=CHEST_REWARDS.bossCredits;
+  event(s,"Coffre de boss : réquisition prioritaire."+(canUseChestCredits(s)?" +50 crédits à la fin de partie.":""));
+}
 export function openSurvivalChest(s,i){
-  const ids=eligibleEvolutions(s);
+  const chest=s.chests[i];if(!chest||s.state!=="run"||s.paused||s.pendingChest)return false;
+  const ids=eligibleEvolutions(s),box={x:chest.x,y:chest.y,kind:chest.kind??"elite"};
   s.chests.splice(i,1);
-  if(ids.length===1)return applyEvolution(s,ids[0]);
-  if(ids.length>1){s.state="upgrade";s.offers=ids.slice(0,3).map(id=>"evolve:"+id);event(s,"Coffre : choisissez une évolution.");return true;}
-  const ranks=1+Math.floor(random(s)*3);let given=0;
+  if(ids.length===1){const evolved=applyEvolution(s,ids[0]);if(evolved)finishChest(s,box);return evolved;}
+  if(ids.length>1){s.pendingChest={...box,type:"evolution",page:0};s.state="upgrade";s.offers=chestChoiceOptions(s);event(s,"Coffre : choisissez une évolution.");return true;}
+  const ranks=box.kind==="boss"?3:1+Math.floor(random(s)*3);let given=0;
   for(let k=0;k<ranks;k++){
     const slots=[...(s.p.rank<8?[s.p]:[]),...s.supportWeapons.filter(w=>w.rank<8)];
-    if(!slots.length)break;
-    slots[Math.floor(random(s)*slots.length)].rank++;given++;
+    if(!slots.length)break;slots[Math.floor(random(s)*slots.length)].rank++;given++;
   }
-  if(!given)s.p.hp=Math.min(s.p.maxHp,s.p.hp+25);
-  event(s,given?"Coffre : +"+given+" rang"+(given>1?"s":"")+" d’arme.":"Coffre : soins de terrain.");
-  return true;
+  if(given){finishChest(s,box);event(s,"Coffre : +"+given+" rang(s) d’arme.");return true;}
+  s.pendingChest={...box,type:"complete",page:0};s.state="upgrade";s.offers=chestChoiceOptions(s);
+  event(s,"Coffre : choisissez une récompense de terrain.");return true;
 }
 function kill(s,e){
   if(e.dead)return;e.dead=true;s.kills++;
@@ -822,6 +905,7 @@ function kill(s,e){
   }
   if (e.type==="queen") {
     s.bossDefeated=true;
+    s.chests.push({x:e.x,y:e.y,kind:"boss"});
     s.queen.action="down";
     signalField(s,"queenFall",e.x,e.y,s.queen.heading);
     event(s,"Reine neutralisée. Le monte-charge poursuit son cycle.");
@@ -835,25 +919,26 @@ function kill(s,e){
   boundEndlessLoot(s,e.type==="elite");
   const baseXp=e.type==="hugger"&&hasDirective(s,"infestation")?3:e.xp;
   s.drops.push({x:e.x,y:e.y,xp:longCurve(s.missionId)?survivalDropXp(baseXp):baseXp});
-  if(isSurvival(s.missionId)&&e.type!=="egg"&&s.crates.length<CRATE.cap&&random(s)<CRATE.chance)
+  if(isSurvival(s.missionId)&&e.type!=="egg"&&s.crates.length<CRATE.cap&&random(s)<CRATE.chance*logisticsCrateFactor(passiveRank(s,"passive_logistics")))
     s.crates.push({x:e.x,y:e.y,kind:random(s)<.5?"magnet":"heal"});
   // v1.25 : seuls les xénomorphes ont le sang acide ; synthétiques, humains et pathogène n'en laissent pas.
   if(e.type!=="egg"&&e.type!=="hugger"&&e.type!=="security_synth"&&(!isRoster(e.type)||e.family==="xeno"))s.acid.push({x:e.x,y:e.y,r:e.type==="elite"?35:23,until:s.tick+240});
-  if(e.type==="elite"){if(e.finalElite!==false)s.bossDefeated=true;s.chests.push({x:e.x,y:e.y});event(s,e.finalElite===false?"Élite intermédiaire neutralisé. Coffre disponible.":"Élite final neutralisé. Coffre disponible.");}
+  if(e.type==="elite"){if(e.finalElite!==false)s.bossDefeated=true;s.chests.push({x:e.x,y:e.y,kind:e.finalElite===false?"elite":"boss"});event(s,e.finalElite===false?"Élite intermédiaire neutralisé. Coffre disponible.":"Élite final neutralisé. Coffre disponible.");}
 }
 // The acid-gland reaction is triggered by DAMAGE DURING WINDUP, never by mere proximity.
 // v1.24 (BL-COH-29) « Marquage » : une cible révélée par le balayage du détecteur prend plus de dégâts.
 // Le détecteur ne tue pas ; ses rangs renforcent le marquage. Mécanique originale.
 export const MARK=Object.freeze({base:.5,perRank:.1,evolved:.2});
 export function trackerMark(s,e){
-  if(s.tick>=s.radarUntil||Math.hypot(e.x-s.p.x,e.y-s.p.y)>=s.radarRange)return 1;
+  if(s.tick>=s.radarUntil||!sensorDetects(s,e,(a,b)=>clearLine(s.grid,a,b)))return 1;
   const t=s.weaponId==="weapon_motion_tracker"?{rank:s.p.rank,evolved:s.evolved}:s.supportWeapons.find(w=>w.weaponId==="weapon_motion_tracker");
   if(!t)return 1;
   return 1+MARK.base+MARK.perRank*((t.rank??1)-1)+(t.evolved?MARK.evolved:0);
 }
 function hurtEnemy(s,e,amount,source=null){
   if(e.dead||amount<=0)return;
-  const heroFactor=heroDamageFactor(s,e,s.p)*(1+permanentBonus(s,"damage"))*damageFactor(s)*trackerMark(s,e)/enemyHpFactor(s);
+  if(e.type==="hugger"&&e.motion.phase==="attached")releaseHuggerGrab(s,e,"impact");
+  const heroFactor=(1+.01*(s.chestRewards?.damage??0))*generalDamageFactor(s)*heroDamageFactor(s,e,s.p)*(1+permanentBonus(s,"damage"))*damageFactor(s)*trackerMark(s,e)/enemyHpFactor(s);
   if (heroFactor!==1) amount=Math.max(1,Math.round(amount*heroFactor));
   if (e.type==="queen" && s.queen.action==="stagger") amount=Math.ceil(amount*1.5);
   if (e.guard) amount=Math.max(1,Math.ceil(amount*rosterHurtFactor(s,e,source)));
@@ -874,19 +959,30 @@ function hurtEnemy(s,e,amount,source=null){
   e.hp-=amount;if(e.hp<=0)kill(s,e);
 }
 function damage(s,amount){
-  if(s.p.invuln>0)return;
+  if(s.p.invuln>0)return 0;
   const taken=heroDamageTakenFactor(s);
   if(taken!==1)amount=Math.max(1,Math.round(amount*taken));
   if (s.meta?.armor) amount=Math.max(1,amount-permanentBonus(s,"armor"));
+  const before=s.p.hp;
   s.p.hp=Math.max(0,s.p.hp-amount);s.p.invuln=36;
-  if(!s.p.hp && s.meta?.revive>0){s.meta.revive=0;s.p.hp=Math.ceil(s.p.maxHp*REVIVE_RATIO*difficultyOf(s).permanent);s.p.invuln=120;event(s,"Second souffle : le Marine se relève.");return;}
-  if(!s.p.hp){s.state="dead";event(s,"Signal perdu.");}
+  const lost=before-s.p.hp;
+  if(lost>0)s.passiveState.lastDamageAt=s.tick;
+  if(!s.p.hp && s.meta?.revive>0){s.meta.revive=0;s.p.hp=Math.ceil(s.p.maxHp*REVIVE_RATIO*difficultyOf(s).permanent);s.p.invuln=120;event(s,"Second souffle : le Marine se relève.");releaseHuggerGrab(s);return lost;}
+  if(!s.p.hp&&generalRank(s,"passive_second_wind")===5&&!s.passiveState.secondWindUsed){
+    s.passiveState.secondWindUsed=true;s.p.hp=Math.ceil(s.p.maxHp*.3);s.p.invuln=120;event(s,"Second souffle de terrain : le Marine se relève.");releaseHuggerGrab(s);return lost;
+  }
+  if(!s.p.hp){releaseHuggerGrab(s);s.state="dead";event(s,"Signal perdu.");}
+  return lost;
+}
+function recordAcidTaken(s,lost){
+  if(s.stats)s.stats.acid+=lost;
+  if(s.operationStats)s.operationStats.acid+=lost;
 }
 // Anchored leaps always move through the real nav grid and stop at solid geometry.
 function advanceAnchoredRush(s,e,p,countField,angleField,speed){
   const ox=e.x,oy=e.y,amount=speed/TICK;
   e[countField]--;
-  move(s.grid,e,Math.cos(e[angleField])*amount,Math.sin(e[angleField])*amount);
+  moveEnemy(s,e,Math.cos(e[angleField])*amount,Math.sin(e[angleField])*amount);
   if(Math.hypot(e.x-ox,e.y-oy)<amount*.3)e[countField]=0;
   if(dist(e,p)<e.r+p.r+3&&s.tick>=e.nextHit&&clearLine(s.grid,e,p)){
     damage(s,Math.max(1,e.damage-p.armor));
@@ -908,7 +1004,7 @@ export function f44Contact(s,state=s.p) {
   if (!state.lockId) return null;
   const e=s.enemies.find(enemy=>enemy.id===state.lockId);
   const range=f44Range(passiveRank(s,"passive_acquisition"));
-  return e && !e.dead && dist(s.p,e)<range && !isEnemyConcealed(s,e,s.p) && clearLine(s.grid,s.p,e) ? e : null;
+  return e && !e.dead && dist(s.p,e)<sensingRange(s,range,e,(a,b)=>clearLine(s.grid,a,b)) && !isEnemyConcealed(s,e,s.p) && clearLine(s.grid,s.p,e) ? e : null;
 }
 
 const weaponCues={weapon_f44aa:"f44aa",weapon_m41a:"pulse",weapon_m56:"smartgun",weapon_m240:"fire",weapon_pistol:"pistol"};
@@ -916,43 +1012,52 @@ export function utilityProfile(id,weaponRank,passive,evolved=false) {
   const bonus=weaponRank-1;
   switch(id) {
     case "weapon_motion_tracker":
-      return {radius:500+24*bonus+40*passive+(evolved?160:0),duration:180+12*bonus+30*passive+(evolved?120:0)};
+      return {radius:SENSING.range+24*bonus+40*passive+(evolved?160:0),duration:180+12*bonus+30*passive+(evolved?120:0)};
     case "weapon_em_pulse":
       return {radius:250+8*bonus+12*passive+(evolved?65:0),duration:120+12*bonus+20*passive+(evolved?60:0)};
     case "weapon_acid_neutralizer":
       return {radius:100+9*bonus+10*passive+(evolved?50:0)};
   }
 }
-const reloadTicks=(s,w)=>Math.max(1,Math.round(w.reload*reloadFactor(s)*heroReloadFactor(s)));
+const SUPPORT_RELOAD_IDS=new Set(["weapon_sentry","weapon_mines","weapon_apc_support","weapon_motion_tracker","weapon_em_pulse","weapon_acid_neutralizer"]);
+export const reloadTicks=(s,w,id=s.weaponId)=>Math.max(1,Math.round(w.reload*reloadFactor(s)*heroReloadFactor(s)*((id!==s.weaponId||SUPPORT_RELOAD_IDS.has(id))?logisticsReloadFactor(passiveRank(s,"passive_logistics")):1)));
 function fireWeapon(s,id,state,evolved,manualReload=false){
   const p=s.p,w=WEAPON_DEFS[id],rank=passiveRank(s,w.passive);
-  if (state===p && state.reload===reloadTicks(s,w)) signalField(s,"reload",p.x,p.y);
+  if (state===p && state.reload===reloadTicks(s,w,id)) signalField(s,"reload",p.x,p.y);
   state.cooldown=Math.max(0,state.cooldown-1);
   if(state.reload>0&&--state.reload===0)state.ammo=state.mag;
-  if(manualReload&&state.ammo<state.mag&&!state.reload)state.reload=reloadTicks(s,w);
+  if(manualReload&&state.ammo<state.mag&&!state.reload)state.reload=reloadTicks(s,w,id);
   const utility=utilityProfile(id,state.rank,rank,evolved);
   const tracking=id==="weapon_f44aa";
   const range=(tracking ? f44Range(rank) : utility?.radius ?? w.range+(id==="weapon_m240"?rank*6+(evolved?50:0):id==="weapon_pistol"?rank*14:0))*heroRangeFactor(s);
-  if(!state.reload&&!state.cooldown&&state.ammo&&id==="weapon_motion_tracker"){signalField(s,"tracker",p.x,p.y);s.radarUntil=s.tick+utility.duration;s.radarRange=range;state.ammo--;state.cooldown=w.interval;if(!state.ammo)state.reload=reloadTicks(s,w);return;}
-  if(!state.reload&&!state.cooldown&&state.ammo&&id==="weapon_acid_neutralizer"){const radius=range,before=s.acid.length;s.acid=s.acid.filter(a=>!(dist(p,a)<=radius&&clearLine(s.grid,p,a)));if(before!==s.acid.length){s.effects.push({x:p.x,y:p.y,angle:0,range:radius,half:Math.PI,until:s.tick+20,kind:"neutralize"});state.ammo--;state.cooldown=w.interval;if(!state.ammo)state.reload=reloadTicks(s,w);}return;}
+  if(!state.reload&&!state.cooldown&&state.ammo&&id==="weapon_motion_tracker"){s.radarUntil=s.tick+utility.duration;s.radarRange=range;state.ammo--;state.cooldown=w.interval;if(!state.ammo)state.reload=reloadTicks(s,w,id);return;}
+  if(!state.reload&&!state.cooldown&&state.ammo&&id==="weapon_acid_neutralizer"){const radius=range,before=s.acid.length;s.acid=s.acid.filter(a=>!(dist(p,a)<=radius&&clearLine(s.grid,p,a)));if(before!==s.acid.length){s.effects.push({x:p.x,y:p.y,angle:0,range:radius,half:Math.PI,until:s.tick+20,kind:"neutralize"});state.ammo--;state.cooldown=w.interval;if(!state.ammo)state.reload=reloadTicks(s,w,id);}return;}
   const ready=!state.reload && !state.cooldown && state.ammo>0;
-  const tracked=tracking && !state.reload ? f44Contact(s,state) : null;
+  const tracked=tracking && !state.reload && !attachedHugger(s) ? f44Contact(s,state) : null;
   if (tracking && !tracked) state.lockId=0;
   let target=ready ? tracked : null,score=Infinity;
   if(ready && !tracked)for(const e of s.enemies){
-    const d=dist(p,e),priority=d-(e.type==="hugger"&&d<110?65:0);
-    if(!e.dead&&!isEnemyConcealed(s,e,p)&&(id!=="weapon_em_pulse"||e.type==="security_synth"||e.family==="synthetic")&&d<range&&priority<score&&clearLine(s.grid,p,e)){target=e;score=priority;}
+    const d=dist(p,e),priority=e.type==="hugger"&&e.motion.phase==="attached"?-1000000:d-(e.type==="hugger"&&d<110?65:0);
+    if(!e.dead&&!isEnemyConcealed(s,e,p)&&(id!=="weapon_em_pulse"||e.type==="security_synth"||e.family==="synthetic")&&d<sensingRange(s,range,e,(a,b)=>clearLine(s.grid,a,b))&&priority<score&&clearLine(s.grid,p,e)){target=e;score=priority;}
   }
+  if(ready&&id==="weapon_m56"&&evolved&&!attachedHugger(s)){
+    const candidates=s.enemies.filter(e=>!e.dead&&!isEnemyConcealed(s,e,p)&&dist(p,e)<sensingRange(s,range,e,(a,b)=>clearLine(s.grid,a,b))&&clearLine(s.grid,p,e))
+      .sort((a,b)=>dist(p,a)-dist(p,b)||a.id-b.id);
+    target=nextSmartgunTarget(candidates,state.smartgunTarget);
+  }
+  if(target&&s.bullets.length+ballisticSlots(id,w,evolved)>EVOLUTION_LIMITS.bullets)target=null;
+  if(target&&id==="weapon_flare"&&(s.zones.length+(evolved?3:1)>EVOLUTION_LIMITS.zones || evolved&&s.zones.some(z=>z.kind==="flare_orbit")))target=null;
   if(target&&id==="weapon_sentry"&&(s.sentries.length>=2||!fits(s.grid,p.x,p.y,12)))target=null;
   if(target&&id==="weapon_mines"&&(s.mines.length>=12||!fits(s.grid,p.x,p.y,8)))target=null;
   if(target&&id==="weapon_apc_support"&&s.strikes.length>=6)target=null;
   if(target){
     state.angle=Math.atan2(target.y-p.y,target.x-p.x);state.ammo--;
+    if(id==="weapon_m56"&&evolved)state.smartgunTarget=target.id;
     if (state === p && marineAimsAtTarget(id)) {
       p.marineHeading = state.angle;
       p.marineLastShot = s.tick;
     }
-    state.cooldown=Math.max(5,Math.round((w.interval-(id==="weapon_m41a"?rank:0))*heroIntervalFactor(s,id)*(1-permanentBonus(s,"interval"))*(id==="weapon_flare"&&hasDirective(s,"panne")?.5:1)));
+    state.cooldown=Math.max(5,Math.round((w.interval-(id==="weapon_m41a"?rank:0))*heroIntervalFactor(s,id)*generalIntervalFactor(s)*(1-permanentBonus(s,"interval"))*(id==="weapon_flare"&&hasDirective(s,"panne")?.5:1)));
     if (tracking) {
       if (tracked && evolved) state.cooldown=7;
       state.lockId=target.id;
@@ -973,23 +1078,28 @@ function fireWeapon(s,id,state,evolved,manualReload=false){
       for(const e of s.enemies)if((e.type==="security_synth"||e.family==="synthetic")&&!e.dead&&dist(p,e)<=radius&&clearLine(s.grid,p,e)){e.stunUntil=s.tick+utility.duration;e.windup=0;if(isRoster(e.type)){e.rWindup=0;e.rTicks=0;}}
       s.effects.push({x:p.x,y:p.y,angle:0,range:radius,half:Math.PI,until:s.tick+20,kind:"emp"});
     }else if(id==="weapon_m240"){
-      const half=evolved?.75:.45;
+      const half=.45;
       s.effects.push({x:p.x,y:p.y,angle:a,range,half,until:s.tick+12});
       for(const e of s.enemies){const delta=Math.atan2(Math.sin(Math.atan2(e.y-p.y,e.x-p.x)-a),Math.cos(Math.atan2(e.y-p.y,e.x-p.x)-a));if(!e.dead&&dist(p,e)<=range&&Math.abs(delta)<=half&&clearLine(s.grid,p,e)){hurtEnemy(s,e,power,p);}}
+      if(evolved)layFireWall(s,power,rank,p.marineLastStep>=0&&s.tick-p.marineLastStep<30?p.marineTravelHeading:a,point=>floor(s.grid,point.x,point.y)&&clearLine(s.grid,p,point));
     }else if(id==="weapon_grenades"){
-      const d=dist(p,target),speed=240,flightTicks=Math.max(1,Math.ceil(d/(speed/TICK)));
-      s.bullets.push({x:p.x,y:p.y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,damage:power,life:flightTicks,flightTicks,kind:"grenade",blast:42+rank*3+(evolved?20:0)});
+      const d=dist(p,target),speed=240,flightTicks=Math.min(ARC_FLIGHT_MAX,Math.max(1,Math.ceil(d/(speed/TICK))));
+      for(const offset of evolved?[-.16,0,.16]:[0]){
+        const angle=a+offset;
+        s.bullets.push({x:p.x,y:p.y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,damage:power,life:flightTicks,flightTicks,kind:"grenade",blast:42+rank*3,...(evolved?{fragments:EVOLUTION_LIMITS.fragmentCount}:{})});
+      }
     }else if(id==="weapon_flare"){
-      s.zones.push({x:target.x,y:target.y,r:evolved?65:36,damage:power,until:s.tick+180+rank*30,nextTick:s.tick+1});
+      if(evolved)launchFlareOrbit(s,power,rank,point=>floor(s.grid,point.x,point.y)&&clearLine(s.grid,p,point));
+      else s.zones.push({x:target.x,y:target.y,r:36,damage:power,until:s.tick+180+rank*30,nextTick:s.tick+1,kind:"flare",lightRadius:100});
     }else if(w.pattern){
       firePattern(s,w,target,power,a,range,rank,evolved);
     }else{
-      const offsets=id==="weapon_m41a"&&evolved?[-.12,0,.12]:id==="weapon_m56"&&evolved?[-.04,.04]:[0];
+      const offsets=id==="weapon_m41a"&&evolved?[-.12,0,.12]:[0];
       const spread=id==="weapon_m56"?(random(s)-.5)*.18/(1+rank*.5):0;
-      for(const offset of offsets){const q=a+offset+spread;s.bullets.push({x:p.x,y:p.y,vx:Math.cos(q)*480,vy:Math.sin(q)*480,damage:power,life:Math.ceil(range/8),...(id==="weapon_pistol"&&evolved?{pierce:1,hitIds:[]}:{})});}
+      for(const offset of offsets){const q=a+offset+spread;s.bullets.push({x:p.x,y:p.y,vx:Math.cos(q)*480,vy:Math.sin(q)*480,damage:power,life:Math.ceil(range/8),...((id==="weapon_pistol"||id==="weapon_m41a")&&evolved?{pierce:1,hitIds:[]}:{})});}
     }
   }
-  if(!state.ammo&&!state.reload)state.reload=reloadTicks(s,w);
+  if(!state.ammo&&!state.reload)state.reload=reloadTicks(s,w,id);
 }
 // v1.25 : motifs de tir des armes de la franchise (franchise-arsenal.mjs). Adaptation de gameplay.
 function firePattern(s,w,target,power,a,range,rank,evolved){
@@ -1025,8 +1135,9 @@ function firePattern(s,w,target,power,a,range,rank,evolved){
 function explode(s,b){
   if(heroBlastFactor(s)!==1)b={...b,blast:b.blast*heroBlastFactor(s)};
   signalField(s,"blast",b.x,b.y);
-  s.effects.push({x:b.x,y:b.y,angle:0,range:b.blast,half:Math.PI,until:s.tick+12,...(b.kind==="grenade"?{kind:"grenade_burst"}:{})});
+  if(s.effects.length<300)s.effects.push({x:b.x,y:b.y,angle:0,range:b.blast,half:Math.PI,until:s.tick+12,...(b.kind==="grenade"?{kind:"grenade_burst"}:{})});
   for(const e of s.enemies)if(!e.dead&&dist(b,e)<=b.blast+e.r&&clearLine(s.grid,b,e)){hurtEnemy(s,e,b.damage,b);if(e.dead&&s.stats)s.stats.explosive++;}
+  releaseFragments(s,b);
 }
 // The orange sector uses the same radius and aperture as the damage check.
 function stepWarriorClaw(s, enemy, distance) {
@@ -1058,14 +1169,33 @@ function stepWarriorClaw(s, enemy, distance) {
   return true;
 }
 
+export function releaseHuggerGrab(s,enemy=attachedHugger(s),reason="release"){
+  if(!releaseHugger(s,enemy))return false;
+  const distance=s.p.r+enemy.r+3;
+  for(let n=0;n<8;n++){
+    const angle=enemy.motion.heading+Math.PI+n*Math.PI/4;
+    const point={x:s.p.x+Math.cos(angle)*distance,y:s.p.y+Math.sin(angle)*distance};
+    if(fits(s.grid,point.x,point.y,enemy.r)&&clearLine(s.grid,s.p,point)){
+      enemy.x=point.x;enemy.y=point.y;break;
+    }
+  }
+  event(s,reason==="impact"||reason==="ability"?"Prise du Facehugger interrompue.":"Le Facehugger se décroche.");
+  return true;
+}
+
 // The fixed attack line gives the player time to step aside before take-off.
 // A jump advances a collision disc on the same grid as ordinary movement.
 function stepHuggerLunge(s, enemy, distance, canStart) {
   const motion = enemy.motion;
+  if(motion.phase==="attached"){
+    enemy.x=s.p.x;enemy.y=s.p.y;
+    if(s.p.hp<=0||--motion.remaining<=0)releaseHuggerGrab(s,enemy);
+    return true;
+  }
   if (motion.phase === "leap") {
     const next = {
-      x: enemy.x + Math.cos(motion.heading) * HUGGER_MOTION.leapStep,
-      y: enemy.y + Math.sin(motion.heading) * HUGGER_MOTION.leapStep
+      x: enemy.x + Math.cos(motion.heading) * HUGGER_MOTION.leapStep * defensiveTerrainFactor(s,enemy),
+      y: enemy.y + Math.sin(motion.heading) * HUGGER_MOTION.leapStep * defensiveTerrainFactor(s,enemy)
     };
     const blocked = !pathClear(s.grid, enemy, next, enemy.r);
     if (!blocked) {
@@ -1075,7 +1205,12 @@ function stepHuggerLunge(s, enemy, distance, canStart) {
     const contact = !blocked && dist(enemy,s.p) < enemy.r+s.p.r && clearLine(s.grid,enemy,s.p);
     if (contact && s.tick >= enemy.nextHit) {
       damage(s, Math.max(1, enemy.damage-s.p.armor));
-      s.p.slow = 60;
+      if(attachHugger(s,enemy)){
+        signalField(s,"huggerClasp",enemy.x,enemy.y,motion.heading);
+        event(s,"Facehugger agrippé : le tir automatique ou une capacité le décroche.");
+        return true;
+      }
+      slowFor(s,60);
       enemy.nextHit = s.tick + 50;
     }
     motion.remaining--;
@@ -1093,7 +1228,7 @@ function stepHuggerLunge(s, enemy, distance, canStart) {
         motion.remaining = HUGGER_MOTION.leap;
       } else {
         motion.phase = "alert";
-        motion.readyAt = s.tick + 36;
+        motion.readyAt = Math.max(motion.readyAt,s.tick + 36);
       }
     }
     return true;
@@ -1135,7 +1270,7 @@ function trackAndFireSentry(s, turret) {
   let target = null, closest = range;
   for (const enemy of s.enemies) {
     const distance = dist(turret, enemy);
-    if (enemy.dead || distance >= closest || isEnemyConcealed(s, enemy, turret)) continue;
+    if (enemy.dead || distance >= closest || distance >= sensingRange(s,range,enemy,(a,b)=>clearLine(s.grid,a,b)) || isEnemyConcealed(s, enemy, turret)) continue;
     if (clearLine(s.grid, turret, enemy)) {
       target = enemy;
       closest = distance;
@@ -1152,7 +1287,7 @@ function trackAndFireSentry(s, turret) {
     return;
   }
   turret.heading = desired;
-  if (s.tick < turret.nextShot) return;
+  if (s.tick < turret.nextShot || s.bullets.length>=EVOLUTION_LIMITS.bullets) return;
   s.bullets.push({
     x:turret.x, y:turret.y, vx:Math.cos(desired)*480, vy:Math.sin(desired)*480,
     damage:turret.damage ?? 7, life:Math.ceil(range / 8)
@@ -1252,18 +1387,18 @@ function queenAttack(s,e,mobile) {
 // v1.23 Operation horde (BL-COH-02): packs from the chamber mouths, Aliens (1986) composition, three elites.
 // Runs from the first tick until the Queen breaks loose; the escape keeps only the contacts already present.
 function stepOperationHorde(s) {
-  const q=s.queen;
+  const q=s.queen,operation=isHunt(s.missionId)?HUNT:OPERATION;
   // Elite chests open on contact, as in Survie (11 §5).
   const chest=s.chests.findIndex(c=>dist(c,s.p)<28+s.p.r);
   if (chest>=0) openSurvivalChest(s,chest);
   if (q.phase==="rupture" || q.phase==="escape" || s.state!=="run") return;
   const seconds=s.tick/TICK;
-  const eliteTimes=difficultyEliteTimes(s,OPERATION.eliteTimes);
+  const eliteTimes=difficultyEliteTimes(s,operation.eliteTimes);
   const due=eliteTimes.findIndex(t=>seconds>=t && !s.eliteMilestones.includes(t));
   if (due>=0) {
     const mouth=operationMouth(s);
     if (mouth && addEnemy(s,"elite",mouth.x,mouth.y)) {
-      const e=s.enemies.at(-1);e.finalElite=false;e.hp=OPERATION.eliteHp[Math.max(0,OPERATION.eliteTimes.filter(t=>t<=eliteTimes[due]).length-1)];
+      const e=s.enemies.at(-1);e.finalElite=false;e.hp=operation.eliteHp[Math.max(0,operation.eliteTimes.filter(t=>t<=eliteTimes[due]).length-1)];
       s.eliteMilestones.push(eliteTimes[due]);
       event(s,"ALERTE : élite dans la chambre.");
     }
@@ -1353,7 +1488,7 @@ function advanceQueenContract(s,interact) {
     signalField(s,"queenCharge",NEST.seat.x,NEST.seat.y,q.heading);
   }
   if (q.phase==="rupture" && s.tick>=q.phaseAt) {
-    q.phase="escape"; q.deadline=s.tick+NEST.escapeTicks;
+    q.phase="escape"; q.deadline=s.tick+queenEscapeTicks(s);
     restoreGrid(s);
     addEnemy(s,"queen",NEST.breach.x,NEST.breach.y);
     signalField(s,"queenBreach",NEST.grille.x,NEST.grille.y,q.heading);
@@ -1378,18 +1513,18 @@ export function useHeroAbility(s){
         const a=i*2*Math.PI/3,b={x:p.x+Math.cos(a)*60,y:p.y+Math.sin(a)*60,damage:40,blast:60};
         if(floor(s.grid,b.x,b.y)&&clearLine(s.grid,p,b))explode(s,b);
       }
-      p.hp=Math.min(p.maxHp,p.hp+25);
+      healPlayer(s,25);
     },
-    sweep:(range,duration)=>{s.radarUntil=s.tick+duration;s.radarRange=range;signalField(s,"tracker",p.x,p.y);},
+    sweep:(range,duration)=>{s.radarUntil=s.tick+duration;s.radarRange=range;signalField(s,"confirm",p.x,p.y);},
     // v1.25 : capacités des classes USCM et des synthétiques jouables (heroes.mjs).
     formation:()=>{for(let k=0;k<2&&s.sentries.length<2;k++)if(fits(s.grid,p.x,p.y,12))placeSentry(s,k*Math.PI,{expires:s.tick+600,damage:9,interval:16,range:300});},
     charges:()=>{for(let k=0;k<3&&s.mines.length<12;k++){const a=k*2*Math.PI/3,m={x:p.x+Math.cos(a)*40,y:p.y+Math.sin(a)*40};if(fits(s.grid,m.x,m.y,8)&&clearLine(s.grid,p,m))s.mines.push({...m,armAt:s.tick+20,until:s.tick+1200,damage:34,blast:60});}},
-    medkit:()=>{const h=p.hp;p.hp=Math.min(p.maxHp,p.hp+40);p.slow=0;if(s.stats)s.stats.healed+=p.hp-h;},
+    medkit:()=>{healPlayer(s,40,true);p.slow=0;},
     strafing_run:()=>{const a=p.marineHeading;for(let k=1;k<=6&&s.strikes.length<6;k++){const x=p.x+Math.cos(a)*55*k,y=p.y+Math.sin(a)*55*k;if(floor(s.grid,x,y))s.strikes.push({x,y,at:s.tick+30+k*8,damage:36,blast:52});}},
     override:()=>{for(const e of s.enemies)if((e.type==="security_synth"||e.family==="synthetic")&&!e.dead&&dist(p,e)<300){e.stunUntil=s.tick+360;e.windup=0;if(isRoster(e.type)){e.rWindup=0;e.rTicks=0;}}},
     rapid_deploy:()=>{if(s.sentries.length<2&&fits(s.grid,p.x,p.y,12))placeSentry(s,p.marineHeading,{expires:s.tick+1500,damage:8,interval:16,range:300});else if(s.sentries.length)s.sentries[0].expires=s.tick+1500;}
   });
-  if(used)event(s,"Capacité : "+heroDefinition(s.crewId).active.label);
+  if(used){releaseHuggerGrab(s,undefined,"ability");event(s,"Capacité : "+heroDefinition(s.crewId).active.label);}
   return used;
 }
 // Local recurring milestones never reset the build or the first leader's victory flags.
@@ -1408,11 +1543,25 @@ function stepEndlessElites(s,seconds){
   if(placed){s.eliteMilestones.push(due.at);event(s,due.leader?"ALERTE : chef de vague — cycle "+(due.cycle+1)+".":"ALERTE : "+placed+" élite(s) — cycle "+(due.cycle+1)+".");}
 }
 
+// A frame can stop at a deadline or a choice screen before its ordinary source
+// update. Expiration still belongs to that simulated tick, not to the next frame.
+function expireRunSources(s){
+  for(const key of ["zones","acid","effects"])s[key]=s[key].filter(item=>item.until>s.tick);
+  s.sentries=s.sentries.filter(item=>item.expires>s.tick);
+  if(s.noisemaker?.device?.until<=s.tick)s.noisemaker.device=null;
+}
+function finishDeadStep(s){
+  expireRunSources(s);
+  releaseHuggerGrab(s);
+  stepExtractionHold(s,false);
+}
 export function step(s,input={}){
   if(s.state!=="run"||s.paused)return;
   const p=s.p;s.tick++;
+  if(isHunt(s.missionId)&&s.tick>=HUNT.durationTicks){
+    s.state="dead";finishDeadStep(s);event(s,"Fenêtre de chasse terminée.");return;}
   advanceEndlessCycle(s);
-  const {vents:VENT_NODES,tunnels:TUNNEL_NODES,scaffolds:SCAFFOLD_POSTS,rails:RAIL_TRACKS,
+  const {doors:bulkheadDefs,vents:VENT_NODES,tunnels:TUNNEL_NODES,scaffolds:SCAFFOLD_POSTS,rails:RAIL_TRACKS,
     hatch:HULL_HATCH,heat:HEAT_ZONES,flood:FLOODED_ZONES,coolant:COOLANT_BANKS,freight:FREIGHT_STACKS}=sceneOf(s);
   if (s.archiveRemains?.length && s.tick-s.archiveRemains[0].at>=ARCHIVE_REMAINS.lifetime)
     s.archiveRemains=s.archiveRemains.filter(body=>s.tick-body.at<ARCHIVE_REMAINS.lifetime);
@@ -1420,11 +1569,12 @@ export function step(s,input={}){
     s.warriorRemains=s.warriorRemains.filter(body=>s.tick-body.at<WARRIOR_REMAINS.lifetime);
   if(input.ability)useHeroAbility(s);
   heroRadar(s);
+  beginSensorTick(s);
   if(input.deploy)deploy(s);p.invuln=Math.max(0,p.invuln-1);p.slow=Math.max(0,p.slow-1);
-  if(s.zones.some(z=>z.kind==="resin"&&z.until>s.tick&&dist(z,p)<z.r+p.r&&clearLine(s.grid,z,p)))p.slow=Math.max(p.slow,25);
+  if(s.zones.some(z=>z.kind==="resin"&&z.until>s.tick&&dist(z,p)<z.r+p.r&&clearLine(s.grid,z,p)))slowFor(s,25);
   let dx=Number(input.x)||0,dy=Number(input.y)||0;let mag=Math.hypot(dx,dy);
   if (mag > 0) {
-    const oldX = p.x, oldY = p.y, speed = (p.slow ? 105 : 180) * heroSpeedFactor(s) / (TICK * Math.max(1,mag));
+    const oldX = p.x, oldY = p.y, speed = (attachedHugger(s)?0:p.slow ? 105 : 180) * heroSpeedFactor(s) * mobilityFactor(s) / (TICK * Math.max(1,mag));
     move(s.grid,p,dx*speed,dy*speed);
     const travel = Math.hypot(p.x-oldX,p.y-oldY);
     if (travel > 0) {
@@ -1438,17 +1588,20 @@ export function step(s,input={}){
   if (s.fieldCase) {
     const visible=(a,b)=>clearLine(s.grid,a,b);
     if (input.medical) useFieldCase(s,point=>fits(s.grid,point.x,point.y,10),visible);
-    const before=s.p.hp;treatAtCase(s,visible);if(s.stats&&s.p.hp>before)s.stats.healed+=s.p.hp-before;
+    const before=s.p.hp;treatAtCase(s,visible);if(s.p.hp>before){const dose=s.p.hp-before;s.p.hp=before;healPlayer(s,dose,true);}
   }
   if (input.noisemaker) throwNoisemaker(s);
   if(s.navOrigin!==cell(p.x,p.y)||s.tick%60===1)rebuildNav(s);
   if(input.door)interactDoor(s);
+  const closedBulkhead=usesDoorPressure(s.missionId)&&bulkheadDefs.some(d=>!s.doors[d.id]);
+  const bulkheadVisible=closedBulkhead?(a,b)=>clearLine(s.grid,a,b):null;
   if (isQueenSite(s.missionId)) {
     advanceQueenContract(s,input.interact);
-    if (s.missionId===QUEEN_OPERATION && s.state==="run") stepOperationHorde(s);
-    if (s.state==="dead") return;
+    if ((s.missionId===QUEEN_OPERATION||isHunt(s.missionId)) && s.state==="run") stepOperationHorde(s);
+    if (s.state==="dead") {finishDeadStep(s);return;}
   }
   if (s.missionId===BETTY_MISSION && s.state==="run") stepBetty(s,input.interact);
+  if(s.state==="upgrade"){expireRunSources(s);finishSensorTick(s);return;}
   const station=s.missionId===SEEGSON_MISSION;
   if (station) stationStep(s,input,clearLine,restoreGrid);
   const lureNav=stepNoisemaker(s);
@@ -1530,33 +1683,45 @@ export function step(s,input={}){
     if(placed){s.eliteMilestones.push(due);event(s,placed>1?"ALERTE : "+placed+" élites détectés.":"ALERTE : élite intermédiaire détecté.");}}}
   }
   if(longRun)stepSurvivalSector(s);
+  if(s.state==="upgrade"){expireRunSources(s);finishSensorTick(s);return;}
   // Armored adults turn deliberately rather than instantly tracking every bullet.
   for(const e of s.enemies)if(e.type==="ori_slag_bulwark"&&!e.debrisWindup&&s.tick%15===0)
     e.facingAngle=Math.atan2(p.y-e.y,p.x-e.x);
+  syncFlareOrbits(s,point=>floor(s.grid,point.x,point.y)&&clearLine(s.grid,p,point));
   if (!station) fireWeapon(s,s.weaponId,p,s.evolved,!!input.reload);
   for(const item of s.supportWeapons)fireWeapon(s,item.weaponId,item,item.evolved);
   s.sentries=s.sentries.filter(t=>t.ammo>0&&t.expires>s.tick);
   for (const turret of s.sentries) trackAndFireSentry(s, turret);
-  for(const b of s.bullets){if(b.life<=0)continue;const px=b.x,py=b.y;b.x+=b.vx/TICK;b.y+=b.vy/TICK;b.life--;
+  const projectileCount=s.bullets.length;
+  for(let bi=0;bi<projectileCount;bi++){const b=s.bullets[bi];if(b.life<=0)continue;const px=b.x,py=b.y;b.x+=b.vx/TICK;b.y+=b.vy/TICK;b.life--;
     if(b.kind==="grenade"){if(!floor(s.grid,b.x,b.y)){b.x=px;b.y=py;b.life=0;}if(s.enemies.some(e=>!e.dead&&dist(b,e)<e.r+3))b.life=0;if(b.life<=0)explode(s,b);continue;}
-    if(!floor(s.grid,b.x,b.y)){signalField(s,"metal",px,py,Math.atan2(b.vy,b.vx));b.life=0;continue;}
-    for(const e of s.enemies)if(!e.dead&&dist(b,e)<e.r+3&&!(b.hitIds||[]).includes(e.id)){signalField(s,e.type==="security_synth"?"metal":"acid",e.x,e.y,Math.atan2(b.vy,b.vx));hurtEnemy(s,e,b.damage,{x:e.x-b.vx,y:e.y-b.vy});if(b.pierce>0){b.pierce--;b.hitIds.push(e.id);}else b.life=0;break;}
+    if(!floor(s.grid,b.x,b.y)){signalField(s,"metal",px,py,Math.atan2(b.vy,b.vx));if(tryRicochet(s,b,px,py))continue;b.life=0;continue;}
+    for(const e of s.enemies)if(!e.dead&&dist(b,e)<e.r+3&&!(b.hitIds||[]).includes(e.id)){signalField(s,e.type==="security_synth"?"metal":"acid",e.x,e.y,Math.atan2(b.vy,b.vx));hurtEnemy(s,e,b.damage,{x:e.x-b.vx,y:e.y-b.vy});if(b.kind==="fragment"&&e.dead&&s.stats)s.stats.explosive++;if(b.pierce>0){b.pierce--;b.hitIds.push(e.id);}else b.life=0;break;}
   }
   s.bullets=s.bullets.filter(b=>b.life>0);
   s.mines=s.mines.filter(m=>{if(s.tick>=m.until)return false;if(s.tick>=m.armAt&&s.enemies.some(e=>!e.dead&&dist(m,e)<35+e.r&&clearLine(s.grid,m,e))){if(floor(s.grid,m.x,m.y))explode(s,m);return false;}return true;});
   s.strikes=s.strikes.filter(m=>{if(s.tick<m.at)return true;if(floor(s.grid,m.x,m.y))explode(s,m);return false;});
   s.zones=s.zones.filter(z=>z.until>s.tick);
-  for(const z of s.zones)if(s.tick>=z.nextTick){z.nextTick=s.tick+30;for(const e of s.enemies)if(!e.dead&&dist(z,e)<=z.r+e.r&&clearLine(s.grid,z,e)){hurtEnemy(s,e,z.damage,z);}}
+  let fireHits,orbitHits;
+  for(const z of s.zones)if(s.tick>=z.nextTick){
+    z.nextTick=s.tick+30;
+    if(z.active===false)continue;
+    for(const e of s.enemies)if(!e.dead&&dist(z,e)<=z.r+e.r&&clearLine(s.grid,z,e)){
+      if(z.kind==="fire"){fireHits??=new Set();if(fireHits.has(e.id))continue;fireHits.add(e.id);}
+      if(z.kind==="flare_orbit"){orbitHits??=new Set();if(orbitHits.has(e.id))continue;orbitHits.add(e.id);}
+      hurtEnemy(s,e,z.damage,z);
+    }
+  }
   // Reserve the line of attack across the horde. Others keep chasing and can
   // still deal their usual contact damage while a jumper is aiming or airborne.
   // v1.25 : outils partagés des archétypes de la franchise (franchise-roster.mjs).
-  const rosterCtx={clearLine:(a,b)=>clearLine(s.grid,a,b),damage:n=>damage(s,n),move:(e,x,y)=>move(s.grid,e,x,y),kill:e=>kill(s,e),
+  const rosterCtx={clearLine:(a,b)=>clearLine(s.grid,a,b),damage:n=>damage(s,n),move:(e,x,y)=>moveEnemy(s,e,x,y),kill:e=>kill(s,e),
     effect:(x,y,range,kind)=>{if(s.effects.length<300)s.effects.push({x,y,angle:0,range,half:Math.PI,until:s.tick+12,kind});},
     shoot:(e,q,dmg,kind)=>{if(s.enemyShots.length>=1500)return;const speed=kind==="spore"?160:260;s.enemyShots.push({x:e.x,y:e.y,vx:Math.cos(q)*speed,vy:Math.sin(q)*speed,life:kind==="spore"?60:110,damage:dmg,...(kind==="acid"?{}:{kind})});},
     push:(e,amount)=>{const q=Math.atan2(p.y-e.y,p.x-e.x);move(s.grid,p,Math.cos(q)*amount,Math.sin(q)*amount);},
     spawnNear:(type,e,k)=>{const q=k*Math.PI+s.tick*.1,x=e.x+Math.cos(q)*(e.r+12),y=e.y+Math.sin(q)*(e.r+12);if(s.enemies.length<enemyCap(s.missionId)-1&&fits(s.grid,x,y,stats[type].r))addEnemy(s,type,x,y);}};
   let jumper = s.enemies.find(e => !e.dead && e.type==="hugger" &&
-    (e.motion.phase==="coil" || e.motion.phase==="leap"));
+    (e.motion.phase==="coil" || e.motion.phase==="leap" || e.motion.phase==="attached"));
   // Hatching and spawners append contacts. Like the former snapshot array, this
   // fixed bound delays their first AI step until the next tick without copying N refs.
   const actingCount=s.enemies.length;
@@ -1582,7 +1747,7 @@ export function step(s,input={}){
     if(isRoster(e.type)&&stepRoster(s,e,d,rosterCtx))continue;
     if ((e.type==="warrior" || e.type==="drone") && stepWarriorClaw(s,e,d)) continue;
     if(e.type==="hugger" && stepHuggerLunge(s,e,d,!jumper)){
-      if(e.motion.phase==="coil" || e.motion.phase==="leap") jumper=e;
+      if(e.motion.phase==="coil" || e.motion.phase==="leap" || e.motion.phase==="attached") jumper=e;
       else if(jumper===e) jumper=undefined;
       continue;
     }
@@ -1592,7 +1757,7 @@ export function step(s,input={}){
       if(e.chargeTicks>0){
         e.chargeTicks--;
         const ox=e.x,oy=e.y,amount=255/TICK;
-        move(s.grid,e,Math.cos(e.chargeAngle)*amount,Math.sin(e.chargeAngle)*amount);
+        moveEnemy(s,e,Math.cos(e.chargeAngle)*amount,Math.sin(e.chargeAngle)*amount);
         if(Math.hypot(e.x-ox,e.y-oy)<amount*.3){e.chargeTicks=0;e.staggerUntil=s.tick+45;}
         if(dist(e,p)<e.r+p.r+3&&s.tick>=e.nextHit&&clearLine(s.grid,e,p)){
           damage(s,Math.max(1,e.damage-p.armor));e.nextHit=s.tick+50;e.chargeTicks=0;e.staggerUntil=s.tick+45;
@@ -1623,7 +1788,7 @@ export function step(s,input={}){
     if(e.type==="ori_coolant_stalker"){
       if(e.ambushTicks>0){
         const ox=e.x,oy=e.y,amount=170/TICK;
-        e.ambushTicks--;move(s.grid,e,Math.cos(e.ambushAngle)*amount,Math.sin(e.ambushAngle)*amount);
+        e.ambushTicks--;moveEnemy(s,e,Math.cos(e.ambushAngle)*amount,Math.sin(e.ambushAngle)*amount);
         if(Math.hypot(e.x-ox,e.y-oy)<amount*.3)e.ambushTicks=0;
         if(dist(e,p)<e.r+p.r+3&&s.tick>=e.nextHit&&clearLine(s.grid,e,p)){
           damage(s,Math.max(1,e.damage-p.armor));e.nextHit=s.tick+50;e.ambushTicks=0;
@@ -1655,7 +1820,7 @@ export function step(s,input={}){
         if(--e.ashWindup===0){
           const toward=Math.atan2(p.y-e.y,p.x-e.x);
           const delta=Math.atan2(Math.sin(toward-e.ashAngle),Math.cos(toward-e.ashAngle));
-          if(d<122&&Math.abs(delta)<1.15&&clearLine(s.grid,e,p))p.slow=Math.max(p.slow,40);
+          if(d<122&&Math.abs(delta)<1.15&&clearLine(s.grid,e,p))slowFor(s,40);
           if(s.effects.length<300)s.effects.push({x:e.x,y:e.y,range:105,angle:e.ashAngle,half:1.15,until:s.tick+14,kind:"ash_dust"});
           e.ashReady=s.tick+180;
         }
@@ -1684,7 +1849,7 @@ export function step(s,input={}){
     if(e.type==="ori_drain_skimmer"){
       if(e.shoreTicks>0){
         const ox=e.x,oy=e.y,amount=188/TICK;
-        e.shoreTicks--;move(s.grid,e,Math.cos(e.shoreAngle)*amount,Math.sin(e.shoreAngle)*amount);
+        e.shoreTicks--;moveEnemy(s,e,Math.cos(e.shoreAngle)*amount,Math.sin(e.shoreAngle)*amount);
         if(Math.hypot(e.x-ox,e.y-oy)<amount*.3)e.shoreTicks=0;
         if(dist(e,p)<e.r+p.r+3&&s.tick>=e.nextHit&&clearLine(s.grid,e,p)){
           damage(s,Math.max(1,e.damage-p.armor));e.nextHit=s.tick+50;e.shoreTicks=0;
@@ -1699,7 +1864,7 @@ export function step(s,input={}){
     if(e.type==="ori_freight_runner"){
       if(e.freightTicks>0){
         const ox=e.x,oy=e.y,amount=232/TICK;
-        e.freightTicks--;move(s.grid,e,Math.cos(e.freightAngle)*amount,Math.sin(e.freightAngle)*amount);
+        e.freightTicks--;moveEnemy(s,e,Math.cos(e.freightAngle)*amount,Math.sin(e.freightAngle)*amount);
         if(Math.hypot(e.x-ox,e.y-oy)<amount*.3)e.freightTicks=0;
         if(dist(e,p)<e.r+p.r+3&&s.tick>=e.nextHit&&clearLine(s.grid,e,p)){
           damage(s,Math.max(1,e.damage-p.armor));e.nextHit=s.tick+50;e.freightTicks=0;
@@ -1912,8 +2077,11 @@ export function step(s,input={}){
         if(dist(e,egg)>46&&dist(p,egg)>100&&pathClear(s.grid,e,egg,e.r))dest=egg;
       }
     }
+    if(closedBulkhead&&e.type==="warrior"&&pressingDoor(s,e,bulkheadDefs,bulkheadVisible)&&!clearLine(s.grid,e,dest))dest=e;
     if(!pathClear(s.grid,e,dest,e.r)){
-      const i=cell(e.x,e.y),nav=investigates?lureNav:e.r>16?s.navLarge:s.nav;
+      const i=cell(e.x,e.y);
+      let nav=investigates?lureNav:e.r>16?s.navLarge:s.nav;
+      if(closedBulkhead&&!investigates&&e.type==="warrior"&&nav[i]<0)nav=doorApproachField(s,e,bulkheadDefs,field)??nav;
       const here=center(i%COLS,Math.floor(i/COLS));
       const valid=adjacent(i).filter(n=>n>=0&&nav[n]>=0&&(nav[i]<0||nav[n]<nav[i]));
       valid.sort((a,b)=>nav[a]-nav[b]);
@@ -1929,7 +2097,7 @@ export function step(s,input={}){
         e.type==="ori_drain_skimmer"?(inFloodZone(e.x,e.y,s)?126:51):
         e.type==="ori_flood_warrior"?(inFloodZone(e.x,e.y,s)?50:38):
         e.type==="ori_thermal_scout"&&e.thermalMarkUntil>s.tick?e.speed*1.35:e.speed;
-      const amount=Math.min(l,rawSpeed*heroEnemySpeedFactor(s,e)/TICK);move(s.grid,e,(dest.x-e.x)/l*amount,(dest.y-e.y)/l*amount);}
+      const amount=Math.min(l,rawSpeed*heroEnemySpeedFactor(s,e)/TICK);moveEnemy(s,e,(dest.x-e.x)/l*amount,(dest.y-e.y)/l*amount);}
     if (e.type==="queen") {
       if (e.x!==oldX || e.y!==oldY) {
         s.queen.heading=Math.atan2(e.y-oldY,e.x-oldX);
@@ -1969,7 +2137,7 @@ export function step(s,input={}){
       if(eggDrill)continue;
     }
     if(dist(e,p)<e.r+p.r+3&&s.tick>=e.nextHit&&clearLine(s.grid,e,p)){
-      damage(s,Math.max(1,e.damage-p.armor));e.nextHit=s.tick+50;if(e.type==="hugger")p.slow=60;
+      damage(s,Math.max(1,e.damage-p.armor));e.nextHit=s.tick+50;if(e.type==="hugger")slowFor(s,60);
     }
   }
   if (isQueenSite(s.missionId)) {
@@ -1982,22 +2150,36 @@ export function step(s,input={}){
       }
     }
   }
+  const grabbed=attachedHugger(s);if(grabbed){grabbed.x=p.x;grabbed.y=p.y;}
+  syncFlareOrbits(s,point=>floor(s.grid,point.x,point.y)&&clearLine(s.grid,p,point));
   s.enemies=s.enemies.filter(e=>!e.dead);
-  for(const b of s.enemyShots){b.x+=b.vx/TICK;b.y+=b.vy/TICK;b.life--;if(!floor(s.grid,b.x,b.y)){b.life=0;continue;}if(dist(p,b)<p.r+5){const h=p.hp;damage(s,b.damage);b.life=0;if(!b.kind||b.kind==="gland_acid")recordAcidLoss(s,h);}if(b.life===0&&(!b.kind||b.kind==="gland_acid")&&s.acid.length<12000)s.acid.push({x:b.x,y:b.y,r:16,until:s.tick+120});}
+  finishSensorTick(s);
+  const pressure=stepDoorPressure(s,bulkheadDefs,bulkheadVisible);
+  if(pressure.some(e=>e.kind==="opened"))restoreGrid(s);
+  for(const {kind,door} of pressure){
+    const c=doorCenter(door);
+    signalField(s,kind==="opened"?"door":"metal",c.x,c.y);
+    event(s,kind==="opened"?"Un Guerrier a forcé le sas.":"Le sas cède : rupture imminente !");
+  }
+  for(const b of s.enemyShots){b.x+=b.vx/TICK;b.y+=b.vy/TICK;b.life--;if(!floor(s.grid,b.x,b.y)){b.life=0;continue;}if(dist(p,b)<p.r+5){const lost=damage(s,b.damage);b.life=0;if(!b.kind||b.kind==="gland_acid")recordAcidTaken(s,lost);}if(b.life===0&&(!b.kind||b.kind==="gland_acid")&&s.acid.length<12000)s.acid.push({x:b.x,y:b.y,r:16,until:s.tick+120});}
   s.enemyShots=s.enemyShots.filter(b=>b.life>0);
   s.effects=s.effects.filter(e=>e.until>s.tick);
   s.acid=s.acid.filter(a=>a.until>s.tick);
-  if(heroRegen(s)&&p.hp>0)p.hp=Math.min(p.maxHp,p.hp+heroRegen(s));
-  if(!heroAcidImmune(s)&&s.acid.some(a=>dist(a,p)<a.r+p.r&&clearLine(s.grid,a,p))&&s.tick%20===0){const h=p.hp;damage(s,Math.max(1,3-Math.floor(passiveRank(s,"passive_filter")/2)));recordAcidLoss(s,h);}
+  const regeneration=heroRegen(s)+recoveryPerTick(s);if(regeneration>0&&p.hp>0)healPlayer(s,regeneration);
+  if(!heroAcidImmune(s)&&s.acid.some(a=>dist(a,p)<a.r+p.r&&clearLine(s.grid,a,p))&&s.tick%20===0){recordAcidTaken(s,damage(s,Math.max(1,3-Math.floor(passiveRank(s,"passive_filter")/2))));}
   const magnet=s.tick<s.magnetUntil;
-  s.drops=s.drops.filter(o=>{const d=dist(o,p);if(magnet||d<48*(1+permanentBonus(s,"magnet"))&&clearLine(s.grid,o,p)){p.xp+=o.xp;return false;}return true;});
-  if(s.state==="dead")return;
+  s.drops=s.drops.filter(o=>{const d=dist(o,p);if(magnet||d<48*(1+permanentBonus(s,"magnet"))*pickupFactor(s)&&clearLine(s.grid,o,p)){p.xp+=o.xp;return false;}return true;});
+  if(s.state==="dead"){finishDeadStep(s);return;}
   if(input.interact && survival){if(!s.terminal.activated&&dist(p,s.terminal)<48&&clearLine(s.grid,p,s.terminal)){s.terminal.activated=true;signalField(s,"radio",s.terminal.x,s.terminal.y);event(s,"Relais activé.");}else if(!interactCache(s))evolve(s);}
-  if(canExtract(s)&&dist(p,s.exit)<40&&input.interact){s.state="won";signalField(s,"extract",s.exit.x,s.exit.y);event(s,"Extraction réussie.");return;}
+  else if(input.interact&&isQueenSite(s.missionId))evolve(s);
+  const extraction=usesExtractionHold(s.missionId)?stepExtractionHold(s,canExtract(s),input.interact):null;
+  if(extraction==="started")event(s,"Extraction engagée : restez 30 secondes dans le pad.");
+  if(extraction==="cancelled")event(s,"Extraction interrompue : retournez dans le pad et relancez-la.");
+  if(extraction==="complete"||(!usesExtractionHold(s.missionId)&&canExtract(s)&&dist(p,s.exit)<40&&input.interact)){releaseHuggerGrab(s);s.state="won";signalField(s,"extract",s.exit.x,s.exit.y);event(s,"Extraction réussie.");return;}
   // v1.26 : un coffre qui ouvre un choix d'évolution ce tick-ci passe avant ; la montée de niveau suit au tick suivant.
   if(s.state!=="upgrade"&&p.xp>=xpNeeded(s)){p.xp-=xpNeeded(s);p.level++;
     s.offers=upgradeOffers(s);
     signalField(s,"rankUp",p.x,p.y);
     s.state="upgrade";}
 }
-export function snapshot(s){return JSON.stringify({tick:s.tick,rng:s.rng,p:s.p,enemies:s.enemies,bullets:s.bullets,drops:s.drops,acid:s.acid,state:s.state,kills:s.kills,bossSpawned:s.bossSpawned,bossDefeated:s.bossDefeated,sentries:s.sentries,deployReady:s.deployReady,chests:s.chests,evolved:s.evolved,terminal:s.terminal,doors:s.doors,weaponId:s.weaponId,specialization:s.specialization,enemyShots:s.enemyShots,effects:s.effects,supportWeapons:s.supportWeapons,extraPassives:s.extraPassives,zones:s.zones,mines:s.mines,strikes:s.strikes,radarUntil:s.radarUntil,radarRange:s.radarRange,eliteMilestones:s.eliteMilestones,missionId:s.missionId,difficulty:s.difficulty,crewId:s.crewId,station:s.station,noisemaker:s.noisemaker,fieldCase:s.fieldCase,requisitionRefresh:s.requisitionRefresh,levelTools:s.levelTools,meta:s.meta,stats:s.stats,operationStats:s.operationStats,rules:s.rules,chamber:s.chamber,betty:s.betty,queen:s.queen,containment:s.containment,warriorDrill:s.warriorDrill,drillWave:s.drillWave,archiveRemains:s.archiveRemains,warriorRemains:s.warriorRemains,cacheTerminals:s.cacheTerminals,alarmUntil:s.alarmUntil});}
+export function snapshot(s){return JSON.stringify({tick:s.tick,rng:s.rng,p:s.p,enemies:s.enemies,bullets:s.bullets,drops:s.drops,acid:s.acid,state:s.state,kills:s.kills,bossSpawned:s.bossSpawned,bossDefeated:s.bossDefeated,sentries:s.sentries,deployReady:s.deployReady,chests:s.chests,chestRewards:s.chestRewards,pendingChest:s.pendingChest,evolved:s.evolved,terminal:s.terminal,doors:s.doors,doorPressure:s.doorPressure,extractionHold:s.extractionHold,weaponId:s.weaponId,specialization:s.specialization,enemyShots:s.enemyShots,effects:s.effects,supportWeapons:s.supportWeapons,extraPassives:s.extraPassives,zones:s.zones,mines:s.mines,strikes:s.strikes,radarUntil:s.radarUntil,radarRange:s.radarRange,eliteMilestones:s.eliteMilestones,missionId:s.missionId,difficulty:s.difficulty,crewId:s.crewId,passiveState:s.passiveState,station:s.station,noisemaker:s.noisemaker,fieldCase:s.fieldCase,requisitionRefresh:s.requisitionRefresh,levelTools:s.levelTools,meta:s.meta,stats:s.stats,operationStats:s.operationStats,rules:s.rules,chamber:s.chamber,betty:s.betty,queen:s.queen,containment:s.containment,warriorDrill:s.warriorDrill,drillWave:s.drillWave,archiveRemains:s.archiveRemains,warriorRemains:s.warriorRemains,cacheTerminals:s.cacheTerminals,alarmUntil:s.alarmUntil});}

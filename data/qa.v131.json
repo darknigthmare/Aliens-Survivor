@@ -1,0 +1,98 @@
+{
+  "version": "v1.31",
+  "head": "cecf3a10a85614daf45bbbdd77a5436ccb0b8b40",
+  "node": {
+    "tests": 525,
+    "suites": 0,
+    "pass": 525,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "duration_ms": 26220.210203
+  },
+  "python": {
+    "total": 49,
+    "passed": 49,
+    "failed": [],
+    "seconds": 2.162,
+    "rechecks": [
+      {
+        "script": "validate_prototype_v121.py",
+        "previousSHA": "9cbf5549f899ccd042335f8a60c75416e8e5817fb9f34f5aa7e793af124efcf5",
+        "testedSHA": "3432f8278cccc2b3f2ae54cae35f845104c8cb322bd6551c49baea3a0436c415",
+        "exit": 0,
+        "seconds": 0.378,
+        "reason": "Final v1.31 chest addendum changed after first full Python pass."
+      }
+    ]
+  },
+  "pythonScriptsChangedAfterValidation": [],
+  "syntaxCheck": "PASS",
+  "diffCheck": "PASS",
+  "interactionTests": {
+    "tests": 5,
+    "pass": 5,
+    "log": "/tmp/v131-merge-integration.log"
+  },
+  "historicalContractTests": {
+    "tests": 111,
+    "pass": 111,
+    "log": "/tmp/v131-final-qa.contracts.log"
+  },
+  "historicalAdjustments": [
+    "Campaign-map test accepts the implemented Hunt contract group.",
+    "Three evolution tests verify recipe eligibility independently of the newly useful chest rewards.",
+    "Film simulation hashes are unchanged after removing only additive difficulty, doorPressure, extractionHold, chestRewards, pendingChest and passiveState fields."
+  ],
+  "unchangedFilmGoldenHashes": 6,
+  "productionFilesChangedByThisQA": true,
+  "browser": "data/gameplay-browser.v131.json",
+  "simulation": "data/gameplay-simulation.v131.json",
+  "evidenceLimits": [
+    "Final browser and structural fixtures disclose their interventions; isolated lot counts remain in the corresponding v1.31 manifests.",
+    "Simulation render schedules are not measured browser FPS. No human balance or artistic 1:1 approval is established."
+  ],
+  "logs": {
+    "node": "/tmp/v131-final-qa.node.log",
+    "python": "/tmp/v131-final-qa.python.json",
+    "initialNode": "/tmp/v131-initial-qa.node.log",
+    "syntax": "/tmp/v131-final-qa.syntax.log",
+    "diffCheck": "/tmp/v131-final-qa.diffcheck.log",
+    "previous523Node": "/tmp/v131-pre-expiry-qa.node.log"
+  },
+  "coreSHA256": "24b63d612aeeca2b12dd8f2ee94c85ef7c82380a8758ea7932c5a571e7f3af79",
+  "correctiveFiles": [
+    "prototype/core.mjs",
+    "prototype/hunt.test.mjs",
+    "prototype/chest-integration.test.mjs"
+  ],
+  "sourceExpiryFix": {
+    "status": "PASS",
+    "targetedTests": 47,
+    "targetedPassed": 47,
+    "newRegressionTests": 2,
+    "scope": "Centralized expired-source cleanup on all early dead and chest-upgrade returns; active sources remain unchanged.",
+    "coverage": [
+      "Exact evacuation deadlines of Hunt, Queen contract and Queen Operation; expired and active sources, terminal serialization.",
+      "Chest choice opening exactly at source expiry in Hunt and Survival; pending-choice serialization and identical resumption."
+    ],
+    "log": "/tmp/v131-final-qa.source-expiry.log"
+  },
+  "uiChangesSinceOriginal523Pass": [
+    "Evolution chest label and fallback icon",
+    "Hunt timer formatted as 05:00",
+    "Queen briefing scene selected for Hunt",
+    "Status placed above the touch controls"
+  ],
+  "uiNote": "Focused requisition tests passed (2) as reported by root; final browser evidence remains in its separate report. No duplicate browser run was launched during the coordinated performance phase.",
+  "finalDocumentRechecks": {
+    "scripts": [
+      "validate_bible.py",
+      "validate_expansion.py",
+      "validate_prototype_v121.py"
+    ],
+    "status": "PASS",
+    "afterFinalReports": true
+  }
+}
