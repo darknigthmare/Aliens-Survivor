@@ -52,6 +52,8 @@ Les pivots de prompt n'ayant pas été respectés, des repères communs estimés
 
 ## Rendu : mesure et cache de textures — BL-COH-37
 
+**Correction v1.29 :** le déploiement automatique du banc laissait la simulation en pause. Les valeurs ci-dessous décrivent donc un **rendu figé**, pas une charge de simulation et de rendu simultanés. Elles sont conservées comme historique. Le banc corrigé contrôle désormais l'avancement des ticks ; voir [la comparaison active v1.29](162_V129_MOTION_GALERIE_PERFORMANCE.md) et [ses données brutes](../../data/render-comparison.v129.json).
+
 [Rapport brut et comparaisons](../../data/density-franchise-render.v128.json). Même moteur/scène, 1280 × 900 DPR 1, Chromium 156 sans écran, CPU Cloud partagé AMD EPYC, cinq processeurs visibles. Échantillon de huit secondes après deux secondes de chauffe, ennemis immortels. La référence procédurale remplace seulement `franchise-art.mjs` par sa version `12dfa7e` ; les autres systèmes restent identiques.
 
 | Contacts placés | Procédural v1.27 (FPS moyens) | Sprites avant cache | Sprites avec cache | p95 final (ms) |

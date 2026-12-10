@@ -194,7 +194,13 @@ export function floor(grid,x,y){
   return x>=0&&y>=0&&x<COLS*TILE&&y<ROWS*TILE&&grid[cell(x,y)]===1;
 }
 export function fits(grid,x,y,r=9){
-  return floor(grid,x,y)&&floor(grid,x-r,y-r)&&floor(grid,x+r,y-r)&&floor(grid,x-r,y+r)&&floor(grid,x+r,y+r);
+  if(!floor(grid,x,y))return false;
+  const left=x-r,right=x+r,top=y-r,bottom=y+r;
+  if(!(left>=0&&right>=0&&top>=0&&bottom>=0&&left<COLS*TILE&&right<COLS*TILE&&top<ROWS*TILE&&bottom<ROWS*TILE))return false;
+  // Four corners share two columns and two rows. Preserve the same cell tests while
+  // avoiding duplicate floor/index calculations in pathClear's hottest inner loop.
+  const a=Math.floor(left/TILE),b=Math.floor(right/TILE),c=Math.floor(top/TILE)*COLS,d=Math.floor(bottom/TILE)*COLS;
+  return grid[c+a]===1&&grid[c+b]===1&&grid[d+a]===1&&grid[d+b]===1;
 }
 export function move(grid,e,dx,dy){
   if(fits(grid,e.x+dx,e.y,e.r))e.x+=dx;
@@ -1522,7 +1528,11 @@ export function step(s,input={}){
     spawnNear:(type,e,k)=>{const q=k*Math.PI+s.tick*.1,x=e.x+Math.cos(q)*(e.r+12),y=e.y+Math.sin(q)*(e.r+12);if(s.enemies.length<enemyCap(s.missionId)-1&&fits(s.grid,x,y,stats[type].r))addEnemy(s,type,x,y);}};
   let jumper = s.enemies.find(e => !e.dead && e.type==="hugger" &&
     (e.motion.phase==="coil" || e.motion.phase==="leap"));
-  for(const e of [...s.enemies]){
+  // Hatching and spawners append contacts. Like the former snapshot array, this
+  // fixed bound delays their first AI step until the next tick without copying N refs.
+  const actingCount=s.enemies.length;
+  for(let actingIndex=0;actingIndex<actingCount;actingIndex++){
+    const e=s.enemies[actingIndex];
     if(e.dead)continue;
     const d=dist(e,p);
     const soundSteps=lureNav?.[cell(e.x,e.y)] ?? -1;

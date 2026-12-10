@@ -101,7 +101,7 @@ Tickets issus de l'audit [153](153_AUDIT_COHERENCE_CONCEPT_V121.md). Statut de d
 | Ticket | État |
 | --- | --- |
 | BL-COH-01 | Partiel : 10 seeds conformes (structure, densité, XP) ; playtests à faire (BL-COH-24) |
-| BL-COH-04 / 22 | Fait sur Chromium sans écran (simulation + rendu) ; machine de référence à faire (BL-COH-27) |
+| BL-COH-04 / 22 | **Portée corrigée en v1.29** : simulation Node valide ; ancien banc Chromium en pause, rendu figé seulement. Comparaison active refaite dans [162](162_V129_MOTION_GALERIE_PERFORMANCE.md) ; machine de référence à faire (BL-COH-27) |
 | BL-COH-08 | Fait pour la Survie : secteur HYBRID, 1 000 seeds valides en CI |
 | BL-COH-19 | Fait en Survie : choix entre évolutions admissibles, sauvegardé |
 | BL-COH-20 | Partiel : aimant d'XP et soins en caisse commune ; « Écarter »/« Passer » → BL-COH-25 |
@@ -221,3 +221,16 @@ Les tickets BL-COH-24, 27, 31, 33, 43, 44 et 45 ne sont pas clôturés par ces t
 | BL-COH-37 | Banc de rendu franchise 100/500/1500 sur Chromium sans écran, comparaison au rendu procédural | Cadence cible non acquise ; machine de référence et équilibrage humain |
 
 Aucune génération refusée n'a été remplacée par une pose dupliquée ou relancée par reformulation. Les tickets de validation artistique et humaine restent ouverts.
+
+
+## Suivi v1.29 — 10 décembre 2026
+
+[Livraison, protocole corrigé et preuves](162_V129_MOTION_GALERIE_PERFORMANCE.md).
+
+| Ticket | Résultat | Reste ouvert |
+| --- | --- | --- |
+| BL-COH-38 | Neuf PNG inchangés, cycles provisoires fixes, pivots par pose du Protomorphe ; deux appuis douteux écartés de la lecture automatique mais consultables dans l'atelier ; galerie clavier/toucher/manette et export autonome | Big Chap, appuis manquants ou opposés, autres directions, projection et approbation artistique 1:1 |
+| BL-COH-04 / 22 / 37 | Optimisations déterministes, 17 oracles v1.28, cache de terrain borné et corps hors écran ; 110 comparaisons terrain et comparaison active avant/après publiées | La cadence à 1 500 contacts ne progresse pas de façon établie ; pas de 60 images/s garantis ; machine cible et équilibrage humain |
+| BL-COH-27 | Défaut de pause initiale corrigé ; bancs refusant des ticks figés ; mesures historiques conservées avec leur portée « rendu figé » | Mesure sur machine de référence avec tirs/acide et parcours humain ; plafond de jeu maintenu à 260 |
+
+La galerie est un outil d'inspection, les cycles sont une interprétation mécanique de poses incomplètes. Ni l'un ni l'autre ne clôt la production artistique. Les tickets de playtest et de revue des sources restent ouverts.

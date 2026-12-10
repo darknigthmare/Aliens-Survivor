@@ -1,5 +1,13 @@
 # Aliens: Survivor · Guide du prototype
 
+## Jouer la v1.29 : inspecter les créatures
+
+Sous la mission, **Inspecter les créatures** ouvre l'atelier dans un autre onglet. Choisissez l'œuvre, figez une pose, lancez la lecture des appuis, changez le zoom ou activez le miroir et l'ancrage au sol. La planche permet de comparer toutes les poses, y compris celles écartées du cycle automatique. Clavier, toucher et navigation à la manette sont pris en charge. La page est aussi exportable en `Aliens-Survivor-Creatures.html`.
+
+Les neuf PNG sont ceux de la v1.28. Le Runner, le Protomorphe et le xénomorphe d'Isolation ont des cycles de travail incomplets ; Big Chap n'a aucune image. Les pivots et la reprise de mouvement sont stabilisés, avec une revue artistique toujours ouverte.
+
+Le banc de densité fait désormais avancer la simulation et conserve la pause utilisateur. Ses anciennes mesures de cadence décrivaient un rendu figé. Le plafond de Survie reste à 260 ; les optimisations de simulation, de terrain et de corps hors écran sont documentées avec leurs limites. [Atelier, mesures et reste à faire](../docs/bible/162_V129_MOTION_GALERIE_PERFORMANCE.md).
+
 ## Jouer la v1.28 : six plans distincts et créatures par œuvre
 
 Les nouvelles Survies de film utilisent leurs propres salles, couloirs, sas, relais et sortie. Les anciennes sauvegardes gardent leur carte. Le contrat Covenant se nomme désormais **Planète 4**, avec le même identifiant de mission.

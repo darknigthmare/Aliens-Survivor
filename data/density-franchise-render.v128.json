@@ -142,5 +142,11 @@
     "One headless Cloud machine, sequential samples and shared CPU; not the reference device.",
     "8s sample after2s warm-up; immortal density fixture, not a human run.",
     "500 and1500 do not meet the30fps budget; live enemy cap unchanged."
-  ]
+  ],
+  "v129ScopeCorrection": {
+    "status": "invalid_for_simulation_and_render_claims",
+    "finding": "The density URL without a mission inherited preflight pause. v1.29 instrumentation proved tickStart=tickEnd=0. Historical samples measure frozen rendering, not active simulation.",
+    "preservedHistoricalValues": true,
+    "replacement": "data/render-comparison.v129.json"
+  }
 }

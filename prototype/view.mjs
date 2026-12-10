@@ -1,3 +1,5 @@
+import {enemyInView} from "./render-bounds.mjs";
+import {TerrainCache} from "./terrain-cache.mjs";
 import {drawShoulderLamp} from "./deck-light.mjs";
 import {bindFullscreen} from "./display-mode.mjs";
 import {loadOutpostStructure,drawServiceStructures,drawOutpostElite} from "./outpost-structure.mjs";
@@ -84,6 +86,7 @@ function startDaily(date){
   runReport.textContent="Défi quotidien du "+date+" : seed partagée, sans réquisition.";
 }
 function settle(){
+  if(densityBench)return; // A debug stress scene never grants credits, unlocks or Dossiers.
   settledRun=s;
   const result=settleRun(profile,s);
   if (!result) return;
@@ -104,6 +107,7 @@ const lureSprite=new Image();
 lureSprite.src=new URL("../assets/equipment/noisemaker/field.png",import.meta.url);
 const acidSprites = loadAcidSprites();
 const hangarSprites = loadHangarSprites();
+const terrainCache=new TerrainCache();
 const outpostFixtures = loadOutpostFixtures();
 const serviceStructures = loadOutpostStructure();
 const marineSprites = loadMarineSprites();
@@ -124,7 +128,7 @@ let s=Object.hasOwn(MISSION_DEFS,requestedContract) ? create(12345,MISSION_DEFS[
 // ?densite=N : banc d’essai de rendu (BL-COH-22). N Guerriers immortels autour du Marine ; les
 // temps d’image sont exposés dans window.densityBench. Aucun effet sur une partie normale.
 const densityCount=Number(entryParams.get("densite"));
-const densityBench=Number.isInteger(densityCount)&&densityCount>0&&densityCount<=3000 ? {count:densityCount,frames:[]} : null;
+const densityBench=Number.isInteger(densityCount)&&densityCount>0&&densityCount<=3000 ? {count:densityCount,frames:[],workFrames:[],terrain:terrainCache.stats} : null;
 if (densityBench) { const {benchRun}=await import("./density-bench.mjs"); s=benchRun(densityCount,{franchise:entryParams.get("franchise")==="1"}); densityBench.count=s.enemies.length; window.densityBench=densityBench; }
 if (Object.hasOwn(MISSION_DEFS,requestedContract) && entryParams.get("reprendre")==="1") {
   try {
@@ -150,7 +154,7 @@ const xpMeter=element("field-xp");
 const instruments=Object.fromEntries(["contract-name","field-channel","field-operator","field-weapon","field-level","field-clock",
   "ammo-label","ammo-number","vital-number","console-operation"].map(id=>[id,element(id)]));
 let consoleScreen="";
-let preflight=!Object.hasOwn(MISSION_DEFS,requestedContract);
+let preflight=!densityBench && !Object.hasOwn(MISSION_DEFS,requestedContract);
 const titles={pause:"Pause",log:"Journal de terrain",controls:"Commandes",settings:"Réglages",deployment:"Déploiement"};
 if (preflight) s.paused=true;
 bindFullscreen(element("fullscreen"));
@@ -522,7 +526,8 @@ function pollGamepad() {
 }
 // v1.22 Survie sector: module names, 2×2 crate barricades, telegraphed conduit drops, common crates.
 // v1.24 (BL-COH-26): polished procedural Canvas drawings, PROTOTYPE art (no generated image, no film asset).
-function drawIndustrialCrate(px,py,size,seed) {
+function drawIndustrialCrate(px,py,size,seed,target) {
+  const ctx=target;
   // Two stacked steel-ribbed cargo crates with hazard band, stencil and contact shadow.
   ctx.fillStyle="rgba(0,0,0,.35)";ctx.fillRect(px+4,py+6,size,size);
   const body=ctx.createLinearGradient(px,py,px+size,py+size);
@@ -543,14 +548,15 @@ function drawIndustrialCrate(px,py,size,seed) {
   ctx.fillStyle="rgba(230,220,190,.55)";ctx.font="bold 8px monospace";ctx.textAlign="left";
   ctx.fillText("CARGO-"+String(100+seed%900),px+6,py+12);
 }
-function drawSector(sector) {
+function drawSector(sector,target) {
+  const ctx=target;
   ctx.save();
   ctx.font="13px monospace";ctx.fillStyle="#93aaa6";
   for (const id of sector.modules) {
     const room=SECTOR_MODULES[id].room;
     if (room) ctx.fillText(SECTOR_MODULES[id].label,room[0]*TILE+10,room[1]*TILE+20);
   }
-  for (const [x,y] of sector.barricades) drawIndustrialCrate(x*TILE+3,y*TILE+3,TILE*2-6,x*31+y*17);
+  for (const [x,y] of sector.barricades) drawIndustrialCrate(x*TILE+3,y*TILE+3,TILE*2-6,x*31+y*17,ctx);
   ctx.restore();
 }
 // v1.24 (BL-COH-28): seeded chamber galleries and resin columns (Operation only).
@@ -579,7 +585,7 @@ function drawBettyRoute(run) {
   ctx.save();
   ctx.font="13px monospace";ctx.fillStyle="#93aaa6";
   for (const z of BETTY.zones) ctx.fillText(z.label,z.rect[0]*TILE+10,z.rect[1]*TILE+20);
-  for (const [x,y,w,h] of BETTY.cargo) drawIndustrialCrate(x*TILE+3,y*TILE+3,Math.min(w,h)*TILE-6,x*13+y*7);
+  for (const [x,y,w,h] of BETTY.cargo) drawIndustrialCrate(x*TILE+3,y*TILE+3,Math.min(w,h)*TILE-6,x*13+y*7,ctx);
   // Sas fermés : panneaux à bandes.
   BETTY.seals.forEach(([x,y,w,h],i)=>{
     if (run.betty.step>i) return;
@@ -761,24 +767,39 @@ function render(){
   // v1.26 (BL-COH-35) : une Survie de film a son propre décor procédural (prototype).
   const filmDef=s.sector&&planOfSector(s.missionId,s.sector).id!=="hadley"?filmSectorDef(s.missionId,s.sector):null;
   ctx.fillStyle="#0b1013";ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(-ox,-oy);
-  for (let y=Math.floor(oy/TILE); y<Math.min(ROWS,Math.ceil((oy+H)/TILE)); y++) {
-    for (let x=Math.floor(ox/TILE); x<Math.min(COLS,Math.ceil((ox+W)/TILE)); x++) {
-      if (station) drawStationTile(ctx,s.grid,COLS,x,y,stationSprites);
-      else if (brood) drawBroodTile(ctx,s.grid,COLS,x,y,broodSprites);
-      else if (filmDef) drawFilmTile(ctx,s.grid,COLS,x,y,filmDef);
-      else drawDeckTile(ctx,s.grid[y*COLS+x],x,y,hangarSprites);
+  const paintTiles=(target,bounds)=>{
+    for(let y=bounds.y0;y<bounds.y1;y++)for(let x=bounds.x0;x<bounds.x1;x++){
+      if(station)drawStationTile(target,s.grid,COLS,x,y,stationSprites);
+      else if(brood)drawBroodTile(target,s.grid,COLS,x,y,broodSprites);
+      else if(filmDef)drawFilmTile(target,s.grid,COLS,x,y,filmDef);
+      else drawDeckTile(target,s.grid[y*COLS+x],x,y,hangarSprites);
     }
-  }
+    if(!station && !brood && !s.betty){
+      if(filmDef?.site)drawFilmFixtures(target,filmDef.site,outpostFixtures,serviceStructures);
+      else {drawFloorZones(target,outpostFixtures);drawOutpostFixtures(target,outpostFixtures,containment);drawServiceStructures(target,serviceStructures);}
+      for(const def of sceneOf(s).doors)drawBulkhead(target,def,s.doors[def.id],hangarSprites);
+      target.font="13px monospace";target.fillStyle=filmDef?filmDef.palette.label:"#93aaa6";
+      sceneOf(s).rooms.forEach(([x,y],i)=>target.fillText((filmDef?.labels??["HANGAR","OPERATIONS","INFIRMERIE","ATELIER","EXTRACTION","LOCAL TECHNIQUE"])[i],x*TILE+10,y*TILE+20));
+      if(!filmDef && s.sector)drawSector(s.sector,target);
+    }
+  };
+  // Terrain only: actors, props, signals, attacks and environmental animations stay live below.
+  const terrainAssets=station?['deck_plate','service_grate','rubber','warning','wall_light','wall_vent','wall_power'].map(k=>stationSprites[k]):
+    brood?[broodSprites.grating,broodSprites.deck,broodSprites.resin,broodSprites.nest,broodSprites.modules?.resin_floor]:
+    filmDef?[]:[hangarSprites.deck_plate,hangarSprites.deck_grate,hangarSprites.modular?.deck_plate,hangarSprites.modular?.deck_grate];
+  if(!station && !brood && !s.betty)terrainAssets.push(...Object.values(outpostFixtures),...['tunnel','scaffold','rail','hatch'].map(k=>serviceStructures[k]),
+    hangarSprites.bulkhead_closed,hangarSprites.bulkhead_open,hangarSprites.modular?.door_frame,hangarSprites.modular?.door_leaf);
+  ctx.save();
+  if(entryParams.get("terrain")==="direct" || !terrainCache.draw(ctx,{grid:s.grid,cols:COLS,rows:ROWS,tile:TILE,ox,oy,width:W,height:H,
+    mode:station?stationSprites:brood?broodSprites:filmDef??hangarSprites,assets:terrainAssets,paint:paintTiles}))
+    paintTiles(ctx,{x0:Math.floor(ox/TILE),y0:Math.floor(oy/TILE),x1:Math.min(COLS,Math.ceil((ox+W)/TILE)),y1:Math.min(ROWS,Math.ceil((oy+H)/TILE))});
+  ctx.restore();
   if (station) drawStationSite(ctx,s,stationSprites);
   else if (brood) drawBroodSite(ctx,s,broodSprites,hangarSprites);
   else if (s.betty) drawBettyRoute(s);
-  else {
-  if(filmDef?.site)drawFilmFixtures(ctx,filmDef.site,outpostFixtures,serviceStructures);
-  else {drawFloorZones(ctx,outpostFixtures);drawOutpostFixtures(ctx,outpostFixtures,containment);drawServiceStructures(ctx,serviceStructures);}
-  for (const def of sceneOf(s).doors) drawBulkhead(ctx,def,s.doors[def.id],hangarSprites);
-  ctx.font="13px monospace";ctx.fillStyle=filmDef?filmDef.palette.label:"#93aaa6";sceneOf(s).rooms.forEach(([x,y],i)=>ctx.fillText((filmDef?.labels??["HANGAR","OPERATIONS","INFIRMERIE","ATELIER","EXTRACTION","LOCAL TECHNIQUE"])[i],x*TILE+10,y*TILE+20));
-  if (filmDef) { drawFilmSector(ctx,filmDef,s.sector,s.tick); drawSector({modules:[],barricades:s.sector.barricades}); }
-  else if (s.sector) drawSector(s.sector);
+  else if(filmDef){
+    // Animated consoles, plumes, furnaces and wheat retain their original ordering and cadence.
+    drawFilmSector(ctx,filmDef,s.sector,s.tick);drawSector({modules:[],barricades:s.sector.barricades},ctx);
   }
   if (s.chamber) drawChamber(s.chamber);
   ctx.font="13px monospace";
@@ -838,7 +859,8 @@ function render(){
   for(const e of s.effects){
     if(e.kind==="grenade_burst"){drawGrenadeImpact(ctx,e,s.tick,reducedOrdnance);continue;}
     ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.arc(e.x,e.y,e.range,e.angle-e.half,e.angle+e.half);ctx.closePath();ctx.fillStyle=e.kind==="emp"?"#76b9ea55":e.kind==="neutralize"?"#93ddc655":e.kind==="ash_dust"?"#c5a58788":e.kind==="water_sweep"?"#79b9de66":e.kind==="prod"?"#9fd2ff77":"#f0a44a55";ctx.fill();ctx.strokeStyle=e.kind==="emp"?"#a3d9ff":e.kind==="neutralize"?"#a3e0ce":"#ffc77e";ctx.stroke();}
-  for(const e of s.enemies){const beforeAlpha=ctx.globalAlpha;if(isEnemyConcealed(s,e))ctx.globalAlpha=.42;
+  const cullEnemies=entryParams.get("culling")!=="off";
+  for(const e of s.enemies){if(cullEnemies&&!enemyInView(e,ox,oy,W,H))continue;const beforeAlpha=ctx.globalAlpha;if(isEnemyConcealed(s,e))ctx.globalAlpha=.42;
     if(e.type==="queen" || e.type==="working_joe") continue;
     if(e.type==="chestburster")drawChestburster(ctx,e,s.containment,containmentSprites);
     else if(e.type==="elite"){if(!(e.skin&&drawFranchiseElite(ctx,e,p,s.tick)))drawOutpostElite(ctx,e,p,serviceStructures);}
@@ -1004,6 +1026,23 @@ function render(){
     }
   }
 }
-function frame(now){if(densityBench){densityBench.frames.push(now-last);for(const e of s.enemies)e.hp=10**9;s.p.hp=s.p.maxHp;if(s.state==="upgrade")s.state="run";}pollGamepad();acc+=Math.min(.1,(now-last)/1000);last=now;let iterations=0;while(acc>=1/TICK&&iterations++<6){step(s,{x:(Number(keys.has("right"))-Number(keys.has("left"))) || padSample?.x || 0,y:(Number(keys.has("down"))-Number(keys.has("up"))) || padSample?.y || 0,reload,interact,deploy,door,noisemaker,medical,ability});ability=false;reload=false;interact=false;deploy=false;door=false;noisemaker=false;medical=false;acc-=1/TICK;}render();requestAnimationFrame(frame);}document.querySelector(".field").inert=false;
+function frame(now){
+  if(densityBench){densityBench.frames.push(now-last);for(const e of s.enemies)e.hp=10**9;s.p.hp=s.p.maxHp;if(s.state==="upgrade")s.state="run";}
+  pollGamepad();acc+=Math.min(.1,(now-last)/1000);last=now;
+  const simulationStart=densityBench?performance.now():0;
+  let iterations=0;
+  while(acc>=1/TICK&&iterations<6){
+    iterations++;
+    step(s,{x:(Number(keys.has("right"))-Number(keys.has("left"))) || padSample?.x || 0,y:(Number(keys.has("down"))-Number(keys.has("up"))) || padSample?.y || 0,reload,interact,deploy,door,noisemaker,medical,ability});
+    ability=false;reload=false;interact=false;deploy=false;door=false;noisemaker=false;medical=false;acc-=1/TICK;
+  }
+  if(densityBench){
+    const renderStart=performance.now();render();
+    densityBench.workFrames.push({simulationMs:renderStart-simulationStart,renderMs:performance.now()-renderStart,steps:iterations,tick:s.tick,enemies:s.enemies.length});
+    if(densityBench.workFrames.length>1200)densityBench.workFrames.splice(0,densityBench.workFrames.length-1200);
+  }else render();
+  requestAnimationFrame(frame);
+}
+document.querySelector(".field").inert=false;
 document.querySelector(".signal-acquire").remove();
 requestAnimationFrame(frame);

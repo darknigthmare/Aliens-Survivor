@@ -1,5 +1,9 @@
 # 05 — Roadmap, backlog, audit et définition de livraison
 
+## Suivi v1.29 — 10 décembre 2026
+
+[Appuis, atelier et performance mesurée](162_V129_MOTION_GALERIE_PERFORMANCE.md) : BL-COH-38 avance avec une galerie réelle et des cycles stabilisés sur les neuf PNG existants ; les appuis douteux restent inspectables. La simulation garde 17 scénarios identiques à v1.28. Le terrain stable est mis en cache et les corps hors écran évités, avec comparaisons pixel publiées. Le banc de densité historique était en pause : ses FPS portaient sur un rendu figé. La comparaison active est refaite en ordre alterné ; le plafond reste à 260. Big Chap, cycles complets, directions, approbation 1:1, machine cible et playtests humains restent ouverts.
+
 ## Suivi v1.28 — 10 décembre 2026
 
 [Six architectures de film et neuf PNG intégrés](161_V128_CARTES_CREATURES.md) : BL-COH-44 implémenté et testé, anciennes cartes conservées ; BL-COH-38 partiel (Runner, Protomorphe, Isolation), Big Chap toujours manquant. 397 tests, 6 000 seeds et douze simulations longues passent. Agencements ORI, poses générées de prototype ; aucun certificat 1:1 ni playtest humain.
@@ -41,7 +45,7 @@ Tant que les lots R1–R3 ne sont pas livrés, **aucun nouveau contrat narratif,
 **État prototype v1.21** ([154](154_SURVIE_CAPACITES_V121.md)) :
 - **R1** : contrat Survie (30 min) implémenté ; en v1.22, 10 seeds simulées tiennent la densité (259 actifs en fin de partie) et la courbe d'XP (niveau 39–45 à 25:00) de 11. Secteur modulaire, embuscades, élites groupées ([155](155_SECTEUR_HORDE_V122.md)). Playtests filmés : 0/3.
 - **R2** : 7 passifs et 7 capacités actives implémentés et testés. Hudson part au M314 avec un M41A de secours. Partie complète par héros : non faite.
-- **R3** : simulation et rendu mesurés (v1.22) : 300 Guerriers à 60 im/s en Chromium sans écran ; plafond Survie relevé à 260, 180 ailleurs. Machine de référence : à faire.
+- **R3** : simulation mesurée ; plafond Survie 260, 180 ailleurs. **Correction v1.29** : le banc navigateur historique restait en pause, ses 60 im/s à 300 Guerriers décrivaient un rendu figé. La comparaison active et ses limites sont dans [162](162_V129_MOTION_GALERIE_PERFORMANCE.md) ; machine de référence à faire.
 - **R7** : Extraction et Survie limitées à *Aliens* (1986) ; Archives marquées « SIMULATION ». Revue de contenu : à faire.
 - **R2 (v1.23)** : partie complète simulée pour les 6 héros jouables en Survie ; Hudson subit 5 à 10 fois plus de dégâts (BL-COH-29).
 - **R4 (v1.23)** : profil local, crédits, 9 réquisitions remboursables sous plafond +35 %, déblocages, score ; Écarter et Passer. Dossiers, directives et alerte à faire ([156](156_META_OPERATION_V123.md)).

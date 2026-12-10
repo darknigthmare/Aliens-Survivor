@@ -1,6 +1,6 @@
 # Index de la bible
 
-**Version :** v1.26. Cet index classe les 159 chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception ; en cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
+**Version :** v1.29. Cet index classe les chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception ; en cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
 
 Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) → [07_ABILITIES](07_ABILITIES.md) → [11_SYSTEMES_EQUILIBRAGE](11_SYSTEMES_EQUILIBRAGE.md) → [22_MODES_META_ECONOMY](22_MODES_META_ECONOMY.md) → [153 audit de cohérence](153_AUDIT_COHERENCE_CONCEPT_V121.md).
 
@@ -198,3 +198,5 @@ Recherche documentaire sur les films, jeux, comics et objets. Ils servent à la 
 - [160 — v1.27 : accès de la horde, Bishop et dépouilles du Guerrier](160_V127_NAVIGATION_BISHOP_GUERRIER.md)
 
 - [161 — v1.28 : six plans de Survie et créatures par œuvre](161_V128_CARTES_CREATURES.md)
+
+- [162 — v1.29 : appuis, atelier des créatures et performance mesurée](162_V129_MOTION_GALERIE_PERFORMANCE.md)

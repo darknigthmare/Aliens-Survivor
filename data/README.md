@@ -22,3 +22,17 @@ Le [registre des sprites d’éclosion](hatchery-prototype-art.v106.json) suit l
 Les [quatre poses de mouvement du Facehugger](facehugger-motion.v107.json) et le [module de vision du détecteur](motion-tracker-viewer.v107.json) complètent les quatre exports de l’éclosion. Chaque registre identifie les références et les fichiers en jeu.
 
 La [fiche du Chestburster](chestburster-motion.v109.json) couvre le repos et deux phases de course dans les deux sens. Deux états du [clapet de l’avant-poste](containment-vent-art.v109.json) complètent le contrat de confinement. Les références et minutages sont dans le [registre documentaire](franchise/references/aliens-1986-chestburster-konami-armament-v109.json).
+
+
+## Rapports v1.29
+
+- [film-creature-motion.v129.json](film-creature-motion.v129.json) : neuf PNG v1.28 inchangés, cycles incomplets, poses exclues, pivots estimés, empreintes et limites artistiques.
+- [creature-gallery.v129.json](creature-gallery.v129.json) : contrôles de l'atelier aux trois formats et régression de chargement d'image ; aucune approbation artistique.
+- [simulation-performance.v129.json](simulation-performance.v129.json) : simulation seule avant/après, 17 sauvegardes identiques à v1.28 et comparaisons indépendantes de collision/escouade.
+- [terrain-pixel-qa.v129.json](terrain-pixel-qa.v129.json) : 110 comparaisons entre peinture directe et cache ; faibles écarts de rasterisation consignés.
+- [render-comparison.v129.json](render-comparison.v129.json) : vingt passages navigateur avec ticks actifs, cadence RAF, soumission JavaScript et métriques CDP ; machine Cloud, plafond de jeu inchangé.
+- [offline-bundle.v129.json](offline-bundle.v129.json) : cinq exports HTML, quinze parcours avec réseau coupé après chargement local ; ouverture directe `file://` non testée.
+- [render-culling-qa.v129.json](render-culling-qa.v129.json) : comparaison des corps hors écran avant et après chargement des textures, aucun canal modifié.
+- [density-franchise-render.v128.json](density-franchise-render.v128.json) : valeurs historiques préservées, portée corrigée en v1.29 parce que le banc restait en pause. Elles décrivent un rendu figé.
+
+Le [chapitre 162](../docs/bible/162_V129_MOTION_GALERIE_PERFORMANCE.md) relie ces mesures aux tâches encore ouvertes. Les tests de données et de performance ne certifient pas la fidélité 1:1.

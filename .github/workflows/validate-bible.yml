@@ -481,6 +481,7 @@ jobs:
           mkdir -p /tmp/aliens-survivor-offline
           python3 scripts/build_standalone.py /tmp/aliens-survivor-offline/Aliens-Survivor-Accueil.html --entry accueil.html
           python3 scripts/build_standalone.py /tmp/aliens-survivor-offline/Aliens-Survivor-Marine.html --entry galerie-marine.html
+          python3 scripts/build_standalone.py /tmp/aliens-survivor-offline/Aliens-Survivor-Creatures.html --entry galerie-creatures.html
           python3 scripts/build_standalone.py /tmp/aliens-survivor-offline/Aliens-Survivor.html
           python3 scripts/build_standalone.py /tmp/aliens-survivor-offline/Aliens-Survivor-Expeditions.html --entry expedition.html
       - name: Build the public game
@@ -574,3 +575,6 @@ jobs:
 
       - name: Validate v1.28 film creature drafts and missing poses
         run: python3 scripts/validate_film_creatures_v128.py
+
+      - name: Validate v1.29 motion provenance and active performance evidence
+        run: python3 scripts/validate_motion_performance_v129.py
