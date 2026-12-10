@@ -117,7 +117,8 @@ test("legacy runs and v1/v2 profiles migrate to Colonial without losing purchase
   const raw=JSON.parse(serializeRun(make("colonial")));
   delete raw.run.difficulty;
   assert.equal(restoreRun(JSON.stringify(raw)).difficulty,"colonial");
-  const previous=newProfile();previous.version=2;delete previous.choices.difficulty;
+  // Reconstruct the actual pre-v1.33 shape, not a v4 profile with a forged version.
+  const previous=newProfile();previous.version=2;delete previous.progression;delete previous.choices.difficulty;previous.unlocks.push("crew:rain_carradine");
   previous.credits=previous.earned=1234;previous.unlocks.push("crew:bishop");previous.choices.alert=2;
   const migrated=migrateProfile(previous);
   assert.equal(migrated.choices.difficulty,"colonial");

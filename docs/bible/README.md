@@ -1,6 +1,6 @@
 # Index de la bible
 
-**Version :** v1.32. Cet index classe les chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception ; en cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
+**Version :** v1.33. Cet index classe les chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception ; en cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
 
 Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) → [07_ABILITIES](07_ABILITIES.md) → [11_SYSTEMES_EQUILIBRAGE](11_SYSTEMES_EQUILIBRAGE.md) → [22_MODES_META_ECONOMY](22_MODES_META_ECONOMY.md) → [153 audit de cohérence](153_AUDIT_COHERENCE_CONCEPT_V121.md).
 
@@ -206,3 +206,5 @@ Recherche documentaire sur les films, jeux, comics et objets. Ils servent à la 
 - [164 — v1.31 : capteurs, combat, extraction et Chasse](164_V131_GAMEPLAY_COMPLET.md)
 
 - [165 — v1.32 : ciblage, protocoles et contacts d'expédition](165_V132_CIBLAGE_PROTOCOLES.md)
+
+- [166 — v1.33 : alerte, succès et progression](166_V133_ALERTE_SUCCES_PROGRESSION.md)

@@ -114,9 +114,10 @@ test("directives débloquées par succès et choix refusés tant qu'ils sont ver
   assert.ok(validProfile(p));
 });
 
-test("profil v1 migré en v2 sans perte", () => {
+test("profil v1 migré à la version courante sans perte", () => {
   const v2 = newProfile();
-  const {dossiers, daily, choices, ...rest} = v2;
+  v2.unlocks.push("crew:rain_carradine"); // Rain was an unconditional legacy start unlock.
+  const {dossiers, daily, choices, progression, ...rest} = v2;
   const v1 = {...rest, version: 1, credits: 40, earned: 40};
   const m = migrateProfile(v1);
   assert.equal(m.version, PROFILE_VERSION);

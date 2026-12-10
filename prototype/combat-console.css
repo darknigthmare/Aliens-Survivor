@@ -139,3 +139,10 @@ body.show-controls #status{bottom:calc(max(calc(86px + env(safe-area-inset-botto
 body.reduced #status{transition:none}
 
 .signal-acquire{position:fixed;inset:0;z-index:8;display:grid;place-items:center;background:#080e10;color:#b9ccbc;font:600 12px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase}.signal-acquire span{padding:12px 18px;border-left:2px solid #b9cc91}
+
+/* Compact live risk/defence readouts share the XP row, outside the touch deck. */
+.experience progress{flex:1;min-width:30px;width:auto}
+#field-alert{color:var(--amber)}#field-sas{color:var(--phosphor)}
+.meta-table-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.meta-table-scroll:focus-visible{outline:1px solid var(--phosphor);outline-offset:2px}
+#access-lock-message{border-left:2px solid var(--amber);padding-left:.6rem;color:var(--amber);overflow-wrap:anywhere}

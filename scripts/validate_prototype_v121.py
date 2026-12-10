@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check v1.21–v1.26 registries plus additive v1.30–v1.32 runtime contracts.
+"""Check v1.21–v1.26 registries plus additive v1.30–v1.33 runtime contracts.
 
 Statuses describe Node tests only; any production or balance claim is refused."""
 import json, re, sys, subprocess, hashlib
@@ -16,6 +16,7 @@ index = (ROOT / "prototype/index.html").read_text(encoding="utf8")
 v130 = json.loads((ROOT / "data/prototype-v130.json").read_text(encoding="utf8"))
 v131 = json.loads((ROOT / "data/prototype-v131.json").read_text(encoding="utf8"))
 v132 = json.loads((ROOT / "data/prototype-v132.json").read_text(encoding="utf8"))
+v133 = json.loads((ROOT / "data/prototype-v133.json").read_text(encoding="utf8"))
 addition = v130["missionAddition"]
 new_mission = addition["id"]
 addition131 = v131["missionAddition"]
@@ -39,19 +40,27 @@ walk(data)
 walk(v130, "$v130")
 walk(v131, "$v131")
 walk(v132, "$v132")
+walk(v133, "$v133")
 
 # Read exports rather than requiring a particular spelling of a Set literal. This probe
 # also uses disclosed terminal-state fixtures to check the score-only reward boundary;
 # it does not simulate a completed run or replace the Node/browser suites.
 runtime_probe = subprocess.run(["node", "--input-type=module", "-e", """
-import {RULE_MISSIONS} from './prototype/rules.mjs';
-import {META_MISSIONS,LOCKED_MISSIONS,UNLOCKS,PROFILE_VERSION,newProfile,runCredits,earnedUnlocks,runDossiers,settleRun} from './prototype/meta.mjs';
+import {RULE_MISSIONS,MAX_ALERT} from './prototype/rules.mjs';
+import {META_MISSIONS,LOCKED_MISSIONS,UNLOCKS,PROFILE_VERSION,newProfile,migrateProfile,validProfile,runCredits,earnedUnlocks,runDossiers,settleRun} from './prototype/meta.mjs';
 import {FILM_MISSIONS} from './prototype/franchise-roster.mjs';
 import {DIFFICULTIES,DEFAULT_DIFFICULTY,DIFFICULTY_MISSIONS} from './prototype/difficulty.mjs';
 import {ENDLESS,ENDLESS_MISSION,ENDLESS_UNLOCK,ENDLESS_ELITE_TIMES} from './prototype/endless.mjs';
 import {create,MISSION_DEFS,enemyCap} from './prototype/core.mjs';
 import {reachableDossiers} from './prototype/dossier-sheets.mjs';
 const daily=create(1,'weapon_m41a','mission_survival','marine',{difficulty:'nightmare',rules:{directives:[],alert:0,daily:'2026-12-10'}});
+// Actual historical v3 shape: v4 progression did not exist, and Rain was an
+// unconditional starter. Do not demand that a new current profile stays at v3.
+const profile130=newProfile();profile130.version=3;delete profile130.progression;
+if(!profile130.unlocks.includes('crew:rain_carradine'))profile130.unlocks.push('crew:rain_carradine');
+const migrated130=migrateProfile(profile130);
+const profile130Migration={fromVersion:profile130.version,toVersion:migrated130.version,valid:validProfile(migrated130),
+  difficulty:migrated130.choices.difficulty,preservesFields:['credits','earned','ranks','unlocks','choices','dossiers','runs','bestScore','lastRun','daily'].every(k=>JSON.stringify(profile130[k])===JSON.stringify(migrated130[k]))};
 const rewardFixtures=['won','dead'].map(state=>{
   const run=create(1,'weapon_m41a',ENDLESS_MISSION,'marine');
   run.state=state;run.tick=1800*60;run.kills=2000;run.p.level=20;run.p.rank=8;run.evolved=true;
@@ -60,9 +69,9 @@ const rewardFixtures=['won','dead'].map(state=>{
   return {state,credits:runCredits(run),unlocks:earnedUnlocks(run),dossiers:runDossiers(run),settlement:settleRun(profile,run),
     progressionUnchanged:before.credits===profile.credits&&JSON.stringify(before.unlocks)===JSON.stringify(profile.unlocks)&&JSON.stringify(before.dossiers)===JSON.stringify(profile.dossiers)};
 });
-console.log(JSON.stringify({ruleMissions:[...RULE_MISSIONS],metaMissions:[...META_MISSIONS],lockedMissions:[...LOCKED_MISSIONS],
+console.log(JSON.stringify({maxAlert:MAX_ALERT,ruleMissions:[...RULE_MISSIONS],metaMissions:[...META_MISSIONS],lockedMissions:[...LOCKED_MISSIONS],
   filmMissions:FILM_MISSIONS,unlocks:UNLOCKS.map(u=>u.id),difficulties:DIFFICULTIES,defaultDifficulty:DEFAULT_DIFFICULTY,
-  difficultyMissions:[...DIFFICULTY_MISSIONS],profileVersion:PROFILE_VERSION,profileChoice:newProfile().choices.difficulty,dailyDifficulty:daily.difficulty,
+  difficultyMissions:[...DIFFICULTY_MISSIONS],profileVersion:PROFILE_VERSION,profileChoice:newProfile().choices.difficulty,dailyDifficulty:daily.difficulty,profile130Migration,
   endless:{missionId:ENDLESS_MISSION,unlockId:ENDLESS_UNLOCK,definition:ENDLESS,milestones:ENDLESS_ELITE_TIMES,
     inMissionDefs:Object.hasOwn(MISSION_DEFS,ENDLESS_MISSION),enemyCap:enemyCap(ENDLESS_MISSION),rewardFixtures},
   dossierIds:reachableDossiers()}));
@@ -210,6 +219,8 @@ for f in ["data/queen-operation.v123.json", "data/survival-heroes.v123.json"]:
 # v1.24 registry: Hudson Marquage, rules, Queen chamber, APC convoy, Betty route, open-world horde, campaign map.
 v124 = json.loads((ROOT / "data/prototype-v124.json").read_text(encoding="utf8"))
 walk(v124, "$v124")
+if runtime.get("maxAlert") != v124["rules"]["maxAlert"]:
+    errors.append("MAX ALERT: runtime export differs from v1.24 baseline")
 rules_src = (ROOT / "prototype/rules.mjs").read_text(encoding="utf8")
 surv_src = (ROOT / "prototype/survival.mjs").read_text(encoding="utf8")
 betty_src = (ROOT / "prototype/betty.mjs").read_text(encoding="utf8")
@@ -221,7 +232,6 @@ for src, needle, name in [
     (core, f"BACKUP_RANK={hd['backupRank']}", "HUDSON BACKUP"),
     (core, f"MARK=Object.freeze({{base:{hd['mark']['base']:g},perRank:{hd['mark']['perRank']:g},evolved:{hd['mark']['evolved']:g}}})".replace("0.", "."), "HUDSON MARK"),
     (rules_src, f"MAX_DIRECTIVES = {v124['rules']['maxDirectives']}", "MAX DIRECTIVES"),
-    (rules_src, f"MAX_ALERT = {v124['rules']['maxAlert']}", "MAX ALERT"),
     (surv_src, f"duration: {ap['durationSeconds']}, bossAt: {ap['bossAtSeconds']}, extractAt: {ap['extractAtSeconds']}", "APC TIMELINE"),
     (surv_src, f"creditFactor: {ap['creditFactor']:g}", "APC CREDITS"),
     (core, f'equipWeapon(s,"{ap["supportAtStart"]}")', "APC SUPPORT"),
@@ -356,7 +366,8 @@ if runtime:
     actual_defs = [{key: item.get(key) for key in expected} for item, expected in zip(runtime["difficulties"], df["definitions"])]
     if len(runtime["difficulties"]) != len(df["definitions"]) or actual_defs != df["definitions"] or not all(d.get("description") for d in runtime["difficulties"]):
         errors.append("V1.30 DIFFICULTY DEFINITIONS MISMATCH")
-    if runtime["defaultDifficulty"] != df["default"] or runtime["dailyDifficulty"] != df["daily"] or runtime["profileChoice"] != df["default"] or runtime["profileVersion"] != df["profileVersion"]:
+    migrated130 = runtime["profile130Migration"]
+    if runtime["defaultDifficulty"] != df["default"] or runtime["dailyDifficulty"] != df["daily"] or runtime["profileChoice"] != df["default"] or migrated130 != {"fromVersion": df["profileVersion"], "toVersion": runtime["profileVersion"], "valid": True, "difficulty": df["default"], "preservesFields": True}:
         errors.append("V1.30 DEFAULT/DAILY/PROFILE DIFFICULTY MISMATCH")
     if set(runtime["lockedMissions"]) != (set(v130["runtimeSets"]["lockedMissions"]) | set(v131["runtimeSets"]["lockedMissionsAdded"])) or new_mission not in runtime["difficultyMissions"]:
         errors.append("V1.30 ENDLESS SUPPORT OR LOCK MISMATCH")
@@ -437,7 +448,9 @@ const unlockBeforeQueenKill=earnedUnlocks(q).includes(HUNT_UNLOCK);q.bossDefeate
 Object.assign(hunt.queen,{phase:'escape',freed:true,deadline:100});
 const blockedByLiveQueen=!canExtract(hunt);hunt.bossDefeated=true;
 const extractableAfterQueenKill=canExtract(hunt);hunt.state='won';
-const legacy=newProfile();legacy.unlocks.push('crew:ellen_ripley');
+const legacy=newProfile();legacy.version=3;delete legacy.progression;
+if(!legacy.unlocks.includes('crew:rain_carradine'))legacy.unlocks.push('crew:rain_carradine');
+legacy.unlocks.push('crew:ellen_ripley');
 const huntFixture={inMissionDefs:Object.hasOwn(MISSION_DEFS,HUNT_MISSION),enemyCap:enemyCap(HUNT_MISSION),
   defenseTicks:queenDefenseTicks(hunt),escapeTicks:queenEscapeTicks(hunt),combatMetaDisabled:Object.values(hunt.meta).every(v=>v===0),
   blockedByLiveQueen,extractableAfterQueenKill,unlockBeforeQueenKill,unlockAfterQueenKill:earnedUnlocks(q).includes(HUNT_UNLOCK),
@@ -661,6 +674,131 @@ else:
         errors.append(f"V1.32 MIXED-WEAPON INTEGRATION FIXTURE MISSING: {sorted(missing_integration132)}")
     tests_passed132 = summary132.get("pass", 0)
 
+# v1.33: permissions retained by migration are not invented gameplay proofs.
+# Nine short probes below expose effects/meta/save results; terminal facts and the
+# 3599-tick checkpoint are disclosed in the addendum, not described as played wins.
+historical_paths133 = historical_paths132 | {"data/prototype-v132.json"}
+if set(v133["historicalRegistrySha256"]) != historical_paths133 or v133["historicalRegistriesChanged"] != 0:
+    errors.append("V1.33 HISTORICAL REGISTRY CONTRACT MISMATCH")
+for path, digest in v133["historicalRegistrySha256"].items():
+    if path not in historical_paths133 or hashlib.sha256((ROOT / path).read_bytes()).hexdigest() != digest:
+        errors.append("V1.33 HISTORICAL REGISTRY CHANGED: " + path)
+if v133.get("prototype_status") != "prototype_tested" or v133.get("productionReady") is not False or v133.get("balance_status") != "not_measured_with_players" or v133.get("classification") != "original_gameplay_adaptation":
+    errors.append("UNVERIFIED V1.33 PRODUCTION, CANON OR BALANCE CLAIM")
+if set(v133["fixtures"]) != {f"BL-COH-{n}" for n in range(72, 81)} or set(v133["requiredSubtests"]) != set(v133["fixtures"]):
+    errors.append("V1.33 NINE-TICKET FIXTURE COVERAGE MISMATCH")
+probe133 = subprocess.run(["node", "--input-type=module", "-e", """
+import {create,step,addEnemy,xpNeeded,sceneOf,doorCenter} from './prototype/core.mjs';
+import {serializeRun,restoreRun} from './prototype/save.mjs';
+import {PROFILE_VERSION,newProfile,migrateProfile,validProfile,runCredits,runScore,runSignature,earnedUnlocks,settleRun,weaponLocked} from './prototype/meta.mjs';
+import {MAX_ALERT,ALERT,DYNAMIC_ALERT_MISSIONS,NOISY_OBJECTIVES,currentAlert,newAlertState} from './prototype/dynamic-alert.mjs';
+import {SAS_DEFENSE} from './prototype/success-stats.mjs';
+import {ACCESS_VERSION,LEGACY_ACCESS_VERSION,OPERATION_UNLOCK_TICKS,CHAPTERS,recordProgress,missionAccess,chapterUnlocked,profileAccessReason,worldAccess,hasLegacyAccess} from './prototype/progression.mjs';
+import {WORLD_ACCESS_VERSION,LEGACY_WORLD_ACCESS_VERSION,beginWorld,encodeWorld,decodeWorld} from './prototype/world-engine.mjs';
+import {hadleyHorde} from './prototype/world-horde.mjs';
+import {starterWeapon} from './prototype/survival.mjs';
+const quiet=(weapon='weapon_m41a',mission='mission_extract')=>{const s=create(133,weapon,mission,'marine');s.enemies=[];s.nextSpawn=1e9;return s;};
+const copy=s=>restoreRun(serializeRun(s));
+const win=(mission='mission_survival',difficulty='colonial')=>{const s=create(133,starterWeapon(mission),mission,undefined,{difficulty});s.state='won';s.tick=(mission==='mission_survival_apc'?2100:1500)*60;return s;};
+const prove=(p,mission,difficulty='colonial')=>recordProgress(p,win(mission,difficulty));
+const oldProfile=version=>{const p=newProfile();delete p.progression;p.version=version;p.unlocks.push('crew:rain_carradine','weapon:weapon_m240');
+  p.ranks.physique=1;p.credits=1234;p.earned=1434;p.runs=8;p.bestScore=901;
+  p.choices={directives:[],alert:4,difficulty:'nightmare'};p.dossiers=['place:hadley:assembly'];
+  if(version<3)delete p.choices.difficulty;if(version===1){delete p.choices;delete p.dossiers;delete p.daily;}return p;};
+const alert=quiet();alert.p.reload=10000;alert.p.invuln=10000;alert.stats.tier=500;alert.p.xp=2;
+alert.drops.push({x:alert.p.x+200,y:alert.p.y,xp:7});const threshold=xpNeeded(alert),old=addEnemy(alert,'warrior',alert.p.x+100,alert.p.y);old.speed=0;
+const credits=[runCredits(alert)];Object.assign(alert.p,alert.terminal);step(alert,{interact:true});credits.push(runCredits(alert));
+alert.stats.tier=1000;credits.push(runCredits(alert));const fresh=addEnemy(alert,'warrior',alert.p.x+100,alert.p.y);fresh.speed=0;
+const flat={...alert,alertState:newAlertState(alert)},legacyAlert=JSON.parse(serializeRun(alert));delete legacyAlert.run.alertState;
+for(const e of legacyAlert.run.enemies)delete e.alertAtBirth;const restoredAlert=restoreRun(JSON.stringify(legacyAlert));
+const f72={credits,initial:alert.rules.alert,current:currentAlert(alert),oldBirth:old.alertAtBirth,newBirth:fresh.alertAtBirth,
+  oldOrbUnchanged:alert.drops[0].xp===7,bankedXpUnchanged:alert.p.xp===2,thresholdUnchanged:xpNeeded(alert)===threshold,
+  scoreAndSignatureInitial:runScore(alert)===runScore(flat)&&runSignature(alert)===runSignature(flat),saveExact:serializeRun(copy(alert))===serializeRun(alert),
+  legacyEvents:restoredAlert.alertState.events.length,legacyCurrent:currentAlert(restoredAlert),legacyCredits:runCredits(restoredAlert)};
+const fire=quiet('weapon_m240');fire.p.rank=8;
+const egg=()=>addEnemy(fire,'egg',fire.p.x+80,fire.p.y);
+for(let n=0;n<29;n++)egg();step(fire);const before=fire.stats.burnedEggs,beforeUnlock=earnedUnlocks(fire).includes('weapon:weapon_m240');
+egg();fire.p.cooldown=0;step(fire);const legacyFire=JSON.parse(serializeRun(fire));delete legacyFire.run.stats.burnedEggs;delete legacyFire.run.sasDefense;
+const restoredFire=restoreRun(JSON.stringify(legacyFire));
+const f73={before,beforeUnlock,after:fire.stats.burnedEggs,afterUnlock:earnedUnlocks(fire).includes('weapon:weapon_m240'),ordinaryEggs:fire.stats.eggs,
+  saveExact:serializeRun(copy(fire))===serializeRun(fire),legacyBurned:restoredFire.stats.burnedEggs,legacyUnlock:earnedUnlocks(restoredFire).includes('weapon:weapon_m240')};
+const held=quiet('weapon_motion_tracker'),door=sceneOf(held).doors[0],point=doorCenter(door);
+Object.assign(held.p,{x:point.x-48,y:point.y,invuln:1000000});addEnemy(held,'spitter',point.x+120,point.y);
+held.tick=3599;held.sasDefense={doorId:door.id,ticks:3599,bestTicks:3599};
+const checkpointSaveExact=serializeRun(copy(held))===serializeRun(held),beforeSas=earnedUnlocks(held).includes('weapon:weapon_sentry');step(held);
+const afterTicks=held.sasDefense.ticks,afterSas=earnedUnlocks(held).includes('weapon:weapon_sentry');held.p.x-=100;step(held);
+const pSas=newProfile(),starterLockedBefore=weaponLocked(pSas,'mission_survival','weapon_sentry');held.state='dead';settleRun(pSas,held);
+const f74={beforeUnlock:beforeSas,afterTicks,afterUnlock:afterSas,checkpointSaveExact,afterLeaving:held.sasDefense.ticks,bestRetained:held.sasDefense.bestTicks,
+  starterLockedBefore,starterUnlockedAfterSettlement:!weaponLocked(pSas,'mission_survival','weapon_sentry')};
+const pOps=newProfile(),milestone=quiet('weapon_m41a','mission_survival');milestone.tick=OPERATION_UNLOCK_TICKS-1;
+const opsBefore=recordProgress(pOps,milestone).changed;milestone.tick++;const opsChanged=recordProgress(pOps,milestone).changed;
+const idempotent=!recordProgress(pOps,milestone).changed,queenOperation=missionAccess(pOps,'mission_queen_operation').allowed,bettyBeforeChapter=missionAccess(pOps,'mission_betty_route').allowed;
+for(const id of ['mission_survival','mission_survival_f79','mission_survival_f92'])prove(pOps,id);
+const f75={before:opsBefore,milestone:opsChanged,queenOperation,bettyBeforeChapter,bettyAfterChapter:missionAccess(pOps,'mission_betty_route').allowed,
+  shortQueenOpen:missionAccess(newProfile(),'mission_queen_lv426').allowed,seegsonOpen:missionAccess(newProfile(),'mission_seegson_lockdown').allowed,idempotent};
+const pArchive=newProfile();prove(pArchive,'mission_survival');prove(pArchive,'mission_survival_apc','recruit');
+const sameChapterWins=[...pArchive.progression.wins],sameChapterLocked=!missionAccess(pArchive,'mission_salvage').allowed;prove(pArchive,'mission_survival_f79','recruit');
+const f76={sameChapterWins,sameChapterLocked,twoChapterWins:pArchive.progression.wins,archivesOpen:missionAccess(pArchive,'mission_salvage').allowed};
+const nextChapterByDifficulty=['recruit','colonial','veteran','nightmare'].map(difficulty=>{const p=newProfile();prove(p,'mission_survival',difficulty);return chapterUnlocked(p,'F79');});
+const oneStep=newProfile();prove(oneStep,'mission_survival');
+const f77={nextChapterByDifficulty,oneStepOnly:chapterUnlocked(oneStep,'F79')&&!chapterUnlocked(oneStep,'F92'),progressionValid:validProfile(oneStep)};
+const pRain=newProfile(),rainInitiallyLocked=!!profileAccessReason(pRain,'mission_extract',{crewId:'rain_carradine',weaponId:'weapon_f44aa'});
+for(const c of CHAPTERS.slice(0,5))prove(pRain,c.missionId);const beforeC17Locked=!pRain.unlocks.includes('crew:rain_carradine');prove(pRain,'mission_survival_c17');prove(pRain,'mission_survival_c17');
+const f78={rainInitiallyLocked,beforeC17Locked,romulusOpen:chapterUnlocked(pRain,'F24'),rainGrantedOnce:pRain.unlocks.filter(id=>id==='crew:rain_carradine').length===1,
+  f44NotWeaponGated:!weaponLocked(newProfile(),'mission_salvage','weapon_f44aa')};
+const pWorld=newProfile(),freshHordeLocked=!worldAccess(pWorld,'hadley-horde').allowed,world=beginWorld(hadleyHorde),oldWorld=JSON.parse(encodeWorld(world));
+delete oldWorld.accessVersion;const restoredWorld=decodeWorld(JSON.stringify(oldWorld),hadleyHorde);if(!restoredWorld)throw Error('legacy world fixture rejected');
+const legacyWorldResaved=decodeWorld(encodeWorld(restoredWorld),hadleyHorde).accessVersion;
+const legacyWorldGate=worldAccess(pWorld,'hadley-horde',{legacyResume:restoredWorld.accessVersion===132});prove(pWorld,'mission_survival','recruit');
+const f79={freshHordeLocked,ordinaryWorldOpen:worldAccess(newProfile(),'hadley').allowed,recruitWinOpensHorde:worldAccess(pWorld,'hadley-horde').allowed,
+  newWorldMarker:world.accessVersion,legacyWorldMarker:restoredWorld.accessVersion,legacyWorldResaved,
+  legacyContinuationOnly:legacyWorldGate.allowed&&legacyWorldGate.legacyResume&&!worldAccess(newProfile(),'hadley-horde').allowed};
+const originals=[1,2,3].map(oldProfile),serialized=originals.map(JSON.stringify),profiles=originals.map(migrateProfile),neutral=newProfile();
+const corrupt=newProfile();delete corrupt.progression;
+const newRun=quiet('weapon_m41a','mission_salvage'),oldRun=JSON.parse(serializeRun(newRun));delete oldRun.run.accessVersion;const restoredRun=restoreRun(JSON.stringify(oldRun));
+const legacyGate=missionAccess(neutral,'mission_salvage',{run:restoredRun});
+const f80={versions:profiles.map(p=>p.version),grants:profiles.map(p=>p.progression.grants.length),valid:profiles.every(validProfile),
+  balancesAndPurchasesPreserved:profiles.every((p,i)=>['credits','earned','ranks','runs','bestScore'].every(k=>JSON.stringify(p[k])===JSON.stringify(originals[i][k]))),
+  achievementsPreserved:profiles.every(p=>p.unlocks.includes('weapon:weapon_m240')),noInventedProofs:profiles.every(p=>['survived15','wins','colonialWins'].every(k=>p.progression[k].length===0)),
+  sourceUnchanged:originals.every((p,i)=>JSON.stringify(p)===serialized[i]),newProfileNoGrants:neutral.progression.grants.length===0,
+  legacySentryPermissionWithoutAchievement:profiles.every(p=>hasLegacyAccess(p,'weapon:weapon_sentry')&&!p.unlocks.includes('weapon:weapon_sentry')&&!weaponLocked(p,'mission_survival','weapon_sentry')),
+  currentCorruptionRejected:!validProfile(migrateProfile(corrupt)),newRunMarker:newRun.accessVersion,legacyRunMarker:restoredRun.accessVersion,
+  legacyRunResaved:restoreRun(serializeRun(restoredRun)).accessVersion,legacyContinuationOnly:legacyGate.allowed&&legacyGate.legacyResume&&!missionAccess(neutral,'mission_salvage').allowed};
+console.log(JSON.stringify({parameters:{profileVersion:PROFILE_VERSION,accessVersion:ACCESS_VERSION,legacyAccessVersion:LEGACY_ACCESS_VERSION,
+  worldAccessVersion:WORLD_ACCESS_VERSION,legacyWorldAccessVersion:LEGACY_WORLD_ACCESS_VERSION,operationUnlockTicks:OPERATION_UNLOCK_TICKS,
+  chapterOrder:CHAPTERS.map(c=>c.id),chapterMissions:CHAPTERS.map(c=>c.missionId),maximumAlert:MAX_ALERT,alertFactors:ALERT,
+  dynamicAlertMissions:DYNAMIC_ALERT_MISSIONS,noisyObjectives:NOISY_OBJECTIVES,sasDefense:SAS_DEFENSE},
+  fixtures:{'BL-COH-72':f72,'BL-COH-73':f73,'BL-COH-74':f74,'BL-COH-75':f75,'BL-COH-76':f76,'BL-COH-77':f77,'BL-COH-78':f78,'BL-COH-79':f79,'BL-COH-80':f80}}));
+"""], cwd=ROOT, capture_output=True, text=True, timeout=30)
+if probe133.returncode:
+    errors.append("V1.33 EFFECT/META/SAVE PROBE FAILED: " + probe133.stderr[-1500:])
+else:
+    try:
+        live133 = json.loads(probe133.stdout)
+        if live133["parameters"] != v133["parameters"]:
+            errors.append("V1.33 PARAMETERS MISMATCH: " + json.dumps(live133["parameters"], ensure_ascii=False))
+        for ticket, expected in v133["fixtures"].items():
+            if live133["fixtures"].get(ticket) != expected:
+                errors.append(f"V1.33 {ticket} EFFECT/META/SAVE FIXTURE MISMATCH: " + json.dumps(live133["fixtures"].get(ticket), ensure_ascii=False))
+    except (json.JSONDecodeError, KeyError) as exc:
+        errors.append("V1.33 RUNTIME PROBE INVALID DATA: " + str(exc))
+test_files133 = ("prototype/dynamic-alert.test.mjs", "prototype/success-stats.test.mjs", "prototype/progression.test.mjs", "prototype/world-engine.test.mjs")
+tests_passed133 = 0
+if tuple(v133["testFiles"]) != test_files133:
+    errors.append("V1.33 TARGETED TEST FILES MISMATCH")
+else:
+    tests133 = subprocess.run(["node", "--test", "--test-isolation=none", "--test-reporter=tap", *test_files133],
+                              cwd=ROOT, capture_output=True, text=True, timeout=30)
+    summary133 = {key: int(value) for key, value in re.findall(r"^# (tests|pass|fail|cancelled|skipped|todo) (\d+)$", tests133.stdout, re.M)}
+    subtests133 = set(re.findall(r"^# Subtest: (.+)$", tests133.stdout, re.M))
+    if tests133.returncode or not summary133 or summary133.get("tests", 0) < v133["validation"]["targetedNode"]["minimumTests"] or summary133.get("pass") != summary133.get("tests") or any(summary133.get(key, 1) for key in ("fail", "cancelled", "skipped", "todo")):
+        errors.append("V1.33 REAL-EFFECT/META/SAVE FIXTURES FAILED: " + (tests133.stderr + tests133.stdout)[-1800:])
+    for ticket, required in v133["requiredSubtests"].items():
+        missing = set(required) - subtests133
+        if missing:
+            errors.append(f"V1.33 {ticket} EXECUTED FIXTURE MISSING: {sorted(missing)}")
+    tests_passed133 = summary133.get("pass", 0)
+
 if errors:
     print("\n".join(errors), file=sys.stderr); sys.exit(1)
 print(f"PASS prototype v1.21: {len(seen)} capacités, Survie {sv['durationSeconds']} s, {len(times)} élites, menus {list(data['menus'])}.")
@@ -673,4 +811,5 @@ print(f"PASS prototype v1.30: {len(v130['difficulty']['definitions'])} difficult
 print(f"PASS prototype v1.31: Chasse ajoutée sans changer l'ordre historique, {v131['dossiers']['reachable']} Dossiers, 13 passifs, paramètres et {len(v131['fixtures'])} groupes de fixtures de fusion vérifiés.")
 print(f"Coffres v1.31 : {v131['chests']['status']} — {v131['chests']['proof']}")
 print(f"PASS prototype v1.32: 11 tickets, paramètres par rang, migration neutre, {tests_passed132} fixtures ciblées d'effets réels/sauvegarde, 8 registres historiques intacts.")
+print(f"PASS prototype v1.33: 9 probes d'effets/méta/reprise, {tests_passed133} fixtures ciblées, profil v3 migré vers v4, 9 registres historiques intacts.")
 print("Statuts = tests Node du prototype. Équilibrage, ressenti et fidélité visuelle : NON MESURÉS.")

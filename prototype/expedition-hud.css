@@ -181,3 +181,4 @@ input[type=range] { width: 100%; }
 @media (max-width: 620px) and (min-height: 521px) {
   #horde-offers { flex-direction: column; }
 }
+.access-condition{padding:.65rem;border-left:2px solid #bba56d;color:#e3d4b2;background:#20241f;line-height:1.45}

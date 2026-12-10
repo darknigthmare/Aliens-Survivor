@@ -1,0 +1,653 @@
+{
+  "version": "1.33",
+  "date": "2026-12-10T22:52:47.243Z",
+  "results": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "errors": [],
+      "legacyResume": {
+        "legacyExactRainKitResumed": true,
+        "noNewGrants": true,
+        "newArchiveStillLocked": true,
+        "huntAndEndlessStillLocked": true,
+        "modernLockedSavePreserved": true,
+        "capture": "/tmp/gameplay-v133-legacy-rain-1440x900.png"
+      },
+      "migration": {
+        "v3FieldsPreserved": true,
+        "v4Persisted": true,
+        "grantsPreservedWithoutWins": true,
+        "legacyLabels": true,
+        "tableRegion": {
+          "clientWidth": 423,
+          "scrollWidth": 423,
+          "focusable": true,
+          "keyboardScrollable": false
+        },
+        "capture": "/tmp/gameplay-v133-migration-1440x900.png",
+        "tableCapture": "/tmp/gameplay-v133-migration-table-1440x900.png"
+      },
+      "operationsBoundary": {
+        "savedStartTick": 53999,
+        "observedTick": 54002,
+        "operationsOpened": true,
+        "bettyChapterStillRequired": true,
+        "noInventedWin": true,
+        "capture": "/tmp/gameplay-v133-operations-1440x900.png"
+      },
+      "chapters": {
+        "method": "synthetic terminal facts via public settleRun, UI gates checked after each profile update",
+        "hadleyPlusApcOneChapter": true,
+        "recruitCannotAdvanceChapter": true,
+        "archivesAfterTwoChapters": true,
+        "lockedRainOption": true,
+        "staleF44SelectionBlocksLaunch": true,
+        "colonialChainToC17": true,
+        "f24AccessibleButNotWon": true,
+        "rainUnlockedOnce": true,
+        "newRainDeployment": true,
+        "capture": "/tmp/gameplay-v133-chapters-rain-1440x900.png"
+      },
+      "alertHud": {
+        "relayOnce": true,
+        "threeAuthoredCachesOnce": true,
+        "currentCappedAt5": true,
+        "initialRemains2": true,
+        "xpMeterUsesActualThreshold": 51,
+        "mentorFixtureRank": 3,
+        "saveAndResume": true,
+        "positionedCacheFixtures": true,
+        "capture": "/tmp/gameplay-v133-alert-1440x900.png"
+      },
+      "burns": {
+        "coreConeKillsBeforeSave": 29,
+        "liveViewThirtiethKill": true,
+        "sourceAttribution": {
+          "eggs": 1,
+          "burned": 0,
+          "m240": true,
+          "flare": false
+        },
+        "unlockOnlyAfterSettlement": true,
+        "settled": {
+          "runs": 1,
+          "idempotent": true
+        },
+        "capture": "/tmp/gameplay-v133-burns-1440x900.png"
+      },
+      "bootAndLocks": {
+        "profileVersion": 4,
+        "newGatesLocked": true,
+        "directUrlPreflight": true,
+        "savedRunPreserved": true,
+        "f44ExtractContinuityGuard": true,
+        "capture": "/tmp/gameplay-v133-locked-1440x900.png"
+      },
+      "sas": {
+        "savedStart": 3598,
+        "realBoundaryCrossed": true,
+        "fixtureInvulnerability": 1000000,
+        "pauseFrozen": true,
+        "saveAndResume": true,
+        "hudComplete": true,
+        "unlockOnlyAfterSettlement": true,
+        "settled": {
+          "runs": 1,
+          "idempotent": true
+        },
+        "capture": "/tmp/gameplay-v133-sas-1440x900.png"
+      },
+      "profileStorage": {
+        "realCrossTabStorageEvent": true,
+        "pausedRunUnchanged": true,
+        "modern133ResumeDeniedWithReason": true,
+        "modernSavePreserved": true,
+        "legacy132Resumed": true,
+        "noInventedGrantsOrWins": true,
+        "newDeploymentLocked": true,
+        "capture": "/tmp/gameplay-v133-storage-1440x900.png"
+      },
+      "captures": [
+        "/tmp/gameplay-v133-locked-1440x900.png",
+        "/tmp/gameplay-v133-legacy-rain-1440x900.png",
+        "/tmp/gameplay-v133-migration-1440x900.png",
+        "/tmp/gameplay-v133-migration-table-1440x900.png",
+        "/tmp/gameplay-v133-operations-1440x900.png",
+        "/tmp/gameplay-v133-chapters-rain-1440x900.png",
+        "/tmp/gameplay-v133-storage-1440x900.png",
+        "/tmp/gameplay-v133-alert-1440x900.png",
+        "/tmp/gameplay-v133-sas-1440x900.png",
+        "/tmp/gameplay-v133-burns-1440x900.png"
+      ]
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "errors": [],
+      "legacyResume": {
+        "legacyExactRainKitResumed": true,
+        "noNewGrants": true,
+        "newArchiveStillLocked": true,
+        "huntAndEndlessStillLocked": true,
+        "modernLockedSavePreserved": true,
+        "capture": "/tmp/gameplay-v133-legacy-rain-390x844.png"
+      },
+      "operationsBoundary": {
+        "savedStartTick": 53999,
+        "observedTick": 54000,
+        "operationsOpened": true,
+        "bettyChapterStillRequired": true,
+        "noInventedWin": true,
+        "capture": "/tmp/gameplay-v133-operations-390x844.png"
+      },
+      "chapters": {
+        "method": "synthetic terminal facts via public settleRun, UI gates checked after each profile update",
+        "hadleyPlusApcOneChapter": true,
+        "recruitCannotAdvanceChapter": true,
+        "archivesAfterTwoChapters": true,
+        "lockedRainOption": true,
+        "staleF44SelectionBlocksLaunch": true,
+        "colonialChainToC17": true,
+        "f24AccessibleButNotWon": true,
+        "rainUnlockedOnce": true,
+        "newRainDeployment": true,
+        "capture": "/tmp/gameplay-v133-chapters-rain-390x844.png"
+      },
+      "alertHud": {
+        "relayOnce": true,
+        "threeAuthoredCachesOnce": true,
+        "currentCappedAt5": true,
+        "initialRemains2": true,
+        "xpMeterUsesActualThreshold": 51,
+        "mentorFixtureRank": 3,
+        "saveAndResume": true,
+        "positionedCacheFixtures": true,
+        "capture": "/tmp/gameplay-v133-alert-390x844.png"
+      },
+      "burns": {
+        "coreConeKillsBeforeSave": 29,
+        "liveViewThirtiethKill": true,
+        "sourceAttribution": {
+          "eggs": 1,
+          "burned": 0,
+          "m240": true,
+          "flare": false
+        },
+        "unlockOnlyAfterSettlement": true,
+        "settled": {
+          "runs": 1,
+          "idempotent": true
+        },
+        "capture": "/tmp/gameplay-v133-burns-390x844.png"
+      },
+      "bootAndLocks": {
+        "profileVersion": 4,
+        "newGatesLocked": true,
+        "directUrlPreflight": true,
+        "savedRunPreserved": true,
+        "f44ExtractContinuityGuard": true,
+        "capture": "/tmp/gameplay-v133-locked-390x844.png"
+      },
+      "migration": {
+        "v3FieldsPreserved": true,
+        "v4Persisted": true,
+        "grantsPreservedWithoutWins": true,
+        "legacyLabels": true,
+        "tableRegion": {
+          "clientWidth": 328,
+          "scrollWidth": 394,
+          "focusable": true,
+          "keyboardScrollable": true
+        },
+        "capture": "/tmp/gameplay-v133-migration-390x844.png",
+        "tableCapture": "/tmp/gameplay-v133-migration-table-390x844.png"
+      },
+      "sas": {
+        "savedStart": 3598,
+        "realBoundaryCrossed": true,
+        "fixtureInvulnerability": 1000000,
+        "pauseFrozen": true,
+        "saveAndResume": true,
+        "hudComplete": true,
+        "unlockOnlyAfterSettlement": true,
+        "settled": {
+          "runs": 1,
+          "idempotent": true
+        },
+        "capture": "/tmp/gameplay-v133-sas-390x844.png"
+      },
+      "profileStorage": {
+        "realCrossTabStorageEvent": true,
+        "pausedRunUnchanged": true,
+        "modern133ResumeDeniedWithReason": true,
+        "modernSavePreserved": true,
+        "legacy132Resumed": true,
+        "noInventedGrantsOrWins": true,
+        "newDeploymentLocked": true,
+        "capture": "/tmp/gameplay-v133-storage-390x844.png"
+      },
+      "captures": [
+        "/tmp/gameplay-v133-locked-390x844.png",
+        "/tmp/gameplay-v133-legacy-rain-390x844.png",
+        "/tmp/gameplay-v133-migration-390x844.png",
+        "/tmp/gameplay-v133-migration-table-390x844.png",
+        "/tmp/gameplay-v133-operations-390x844.png",
+        "/tmp/gameplay-v133-chapters-rain-390x844.png",
+        "/tmp/gameplay-v133-storage-390x844.png",
+        "/tmp/gameplay-v133-alert-390x844.png",
+        "/tmp/gameplay-v133-sas-390x844.png",
+        "/tmp/gameplay-v133-burns-390x844.png"
+      ]
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "errors": [],
+      "legacyResume": {
+        "legacyExactRainKitResumed": true,
+        "noNewGrants": true,
+        "newArchiveStillLocked": true,
+        "huntAndEndlessStillLocked": true,
+        "modernLockedSavePreserved": true,
+        "capture": "/tmp/gameplay-v133-legacy-rain-844x390.png"
+      },
+      "migration": {
+        "v3FieldsPreserved": true,
+        "v4Persisted": true,
+        "grantsPreservedWithoutWins": true,
+        "legacyLabels": true,
+        "tableRegion": {
+          "clientWidth": 780,
+          "scrollWidth": 780,
+          "focusable": true,
+          "keyboardScrollable": false
+        },
+        "capture": "/tmp/gameplay-v133-migration-844x390.png",
+        "tableCapture": "/tmp/gameplay-v133-migration-table-844x390.png"
+      },
+      "operationsBoundary": {
+        "savedStartTick": 53999,
+        "observedTick": 54000,
+        "operationsOpened": true,
+        "bettyChapterStillRequired": true,
+        "noInventedWin": true,
+        "capture": "/tmp/gameplay-v133-operations-844x390.png"
+      },
+      "chapters": {
+        "method": "synthetic terminal facts via public settleRun, UI gates checked after each profile update",
+        "hadleyPlusApcOneChapter": true,
+        "recruitCannotAdvanceChapter": true,
+        "archivesAfterTwoChapters": true,
+        "lockedRainOption": true,
+        "staleF44SelectionBlocksLaunch": true,
+        "colonialChainToC17": true,
+        "f24AccessibleButNotWon": true,
+        "rainUnlockedOnce": true,
+        "newRainDeployment": true,
+        "capture": "/tmp/gameplay-v133-chapters-rain-844x390.png"
+      },
+      "alertHud": {
+        "relayOnce": true,
+        "threeAuthoredCachesOnce": true,
+        "currentCappedAt5": true,
+        "initialRemains2": true,
+        "xpMeterUsesActualThreshold": 51,
+        "mentorFixtureRank": 3,
+        "saveAndResume": true,
+        "positionedCacheFixtures": true,
+        "capture": "/tmp/gameplay-v133-alert-844x390.png"
+      },
+      "burns": {
+        "coreConeKillsBeforeSave": 29,
+        "liveViewThirtiethKill": true,
+        "sourceAttribution": {
+          "eggs": 1,
+          "burned": 0,
+          "m240": true,
+          "flare": false
+        },
+        "unlockOnlyAfterSettlement": true,
+        "settled": {
+          "runs": 1,
+          "idempotent": true
+        },
+        "capture": "/tmp/gameplay-v133-burns-844x390.png"
+      },
+      "bootAndLocks": {
+        "profileVersion": 4,
+        "newGatesLocked": true,
+        "directUrlPreflight": true,
+        "savedRunPreserved": true,
+        "f44ExtractContinuityGuard": true,
+        "capture": "/tmp/gameplay-v133-locked-844x390.png"
+      },
+      "sas": {
+        "savedStart": 3598,
+        "realBoundaryCrossed": true,
+        "fixtureInvulnerability": 1000000,
+        "pauseFrozen": true,
+        "saveAndResume": true,
+        "hudComplete": true,
+        "unlockOnlyAfterSettlement": true,
+        "settled": {
+          "runs": 1,
+          "idempotent": true
+        },
+        "capture": "/tmp/gameplay-v133-sas-844x390.png"
+      },
+      "profileStorage": {
+        "realCrossTabStorageEvent": true,
+        "pausedRunUnchanged": true,
+        "modern133ResumeDeniedWithReason": true,
+        "modernSavePreserved": true,
+        "legacy132Resumed": true,
+        "noInventedGrantsOrWins": true,
+        "newDeploymentLocked": true,
+        "capture": "/tmp/gameplay-v133-storage-844x390.png"
+      },
+      "captures": [
+        "/tmp/gameplay-v133-locked-844x390.png",
+        "/tmp/gameplay-v133-legacy-rain-844x390.png",
+        "/tmp/gameplay-v133-migration-844x390.png",
+        "/tmp/gameplay-v133-migration-table-844x390.png",
+        "/tmp/gameplay-v133-operations-844x390.png",
+        "/tmp/gameplay-v133-chapters-rain-844x390.png",
+        "/tmp/gameplay-v133-storage-844x390.png",
+        "/tmp/gameplay-v133-alert-844x390.png",
+        "/tmp/gameplay-v133-sas-844x390.png",
+        "/tmp/gameplay-v133-burns-844x390.png"
+      ]
+    }
+  ],
+  "scope": "Prototype core UI, progression, compatibility and achievements in fresh local contexts",
+  "limits": [
+    "Operations crosses a saved 53999-tick boundary; sas defense crosses a saved 3598/3600-tick boundary.",
+    "Chapter wins are declared terminal facts passed to the public settlement API, not played Survival victories.",
+    "Burn fixture performs 29 real core cone kills before saving, followed by the thirtieth kill in the live view.",
+    "Navigation owns accueil/world/offline acceptance. No FPS, physical-controller, balance or artistic 1:1 claim."
+  ],
+  "browser": "156.0.8078.79",
+  "status": "PASS",
+  "completedAt": "2026-12-10T23:01:37.659216+00:00",
+  "reproduction": "node scripts/test_gameplay_v133.cjs http://127.0.0.1:8765 /usr/bin/chromium",
+  "rechecks": {
+    "initialPassed": 17,
+    "initialTotal": 27,
+    "initialFailures": [
+      {
+        "viewport": [
+          1440,
+          900
+        ],
+        "checks": [
+          "bootAndLocks",
+          "profileStorage",
+          "sas"
+        ]
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "checks": [
+          "bootAndLocks",
+          "migration",
+          "profileStorage",
+          "sas"
+        ]
+      },
+      {
+        "viewport": [
+          844,
+          390
+        ],
+        "checks": [
+          "bootAndLocks",
+          "profileStorage",
+          "sas"
+        ]
+      }
+    ],
+    "finalPassed": 27,
+    "finalTotal": 27,
+    "fixtureCorrections": [
+      "F44 is prohibited in Extraction by continuity; Rain option and stale-kit launch guards are checked in accessible Archives before F24 unlock.",
+      "The sas fixture starts at 3598/3600; three UI animation callbacks allow the required two actual simulation ticks without claiming a natural 60-second defense.",
+      "Cross-tab profile loss must deny a now-locked modern 133 resume with a reason and an unchanged save. Compatibility 132 remains allowed without invented progression."
+    ],
+    "firstRetry": {
+      "groups": 15,
+      "passed": 12,
+      "remaining": [
+        "profileStorage at 1440x900",
+        "profileStorage at 390x844",
+        "profileStorage at 844x390"
+      ]
+    },
+    "finalStorageRetry": {
+      "groups": 3,
+      "passed": 3,
+      "errors": []
+    }
+  },
+  "fixedUiDefect": {
+    "id": "v133-mobile-meta-table-overflow",
+    "scope": "Presentation only, committed as 3ab3f80",
+    "before": {
+      "panel": {
+        "clientWidth": 362,
+        "scrollWidth": 411,
+        "left": 13,
+        "right": 377
+      },
+      "overflow": [
+        {
+          "tag": "TABLE",
+          "id": "",
+          "class": "meta-table",
+          "left": 31,
+          "right": 425.265625,
+          "width": 394.265625,
+          "scrollWidth": 394,
+          "clientWidth": 394
+        },
+        {
+          "tag": "TR",
+          "id": "",
+          "class": "",
+          "left": 31,
+          "right": 425.265625,
+          "width": 394.265625,
+          "scrollWidth": 394,
+          "clientWidth": 394
+        },
+        {
+          "tag": "TH",
+          "id": "",
+          "class": "",
+          "left": 312.359375,
+          "right": 425.265625,
+          "width": 112.90625,
+          "scrollWidth": 113,
+          "clientWidth": 113
+        },
+        {
+          "tag": "TR",
+          "id": "",
+          "class": "",
+          "left": 31,
+          "right": 425.265625,
+          "width": 394.265625,
+          "scrollWidth": 394,
+          "clientWidth": 394
+        },
+        {
+          "tag": "TD",
+          "id": "",
+          "class": "",
+          "left": 312.359375,
+          "right": 425.265625,
+          "width": 112.90625,
+          "scrollWidth": 113,
+          "clientWidth": 113
+        },
+        {
+          "tag": "TR",
+          "id": "",
+          "class": "",
+          "left": 31,
+          "right": 425.265625,
+          "width": 394.265625,
+          "scrollWidth": 394,
+          "clientWidth": 394
+        },
+        {
+          "tag": "TD",
+          "id": "",
+          "class": "",
+          "left": 312.359375,
+          "right": 425.265625,
+          "width": 112.90625,
+          "scrollWidth": 113,
+          "clientWidth": 113
+        },
+        {
+          "tag": "TR",
+          "id": "",
+          "class": "",
+          "left": 31,
+          "right": 425.265625,
+          "width": 394.265625,
+          "scrollWidth": 394,
+          "clientWidth": 394
+        },
+        {
+          "tag": "TD",
+          "id": "",
+          "class": "",
+          "left": 312.359375,
+          "right": 425.265625,
+          "width": 112.90625,
+          "scrollWidth": 113,
+          "clientWidth": 113
+        },
+        {
+          "tag": "TR",
+          "id": "",
+          "class": "",
+          "left": 31,
+          "right": 425.265625,
+          "width": 394.265625,
+          "scrollWidth": 394,
+          "clientWidth": 394
+        },
+        {
+          "tag": "TD",
+          "id": "",
+          "class": "",
+          "left": 312.359375,
+          "right": 425.265625,
+          "width": 112.90625,
+          "scrollWidth": 113,
+          "clientWidth": 113
+        },
+        {
+          "tag": "TR",
+          "id": "",
+          "class": "",
+          "left": 31,
+          "right": 425.265625,
+          "width": 394.265625,
+          "scrollWidth": 394,
+          "clientWidth": 394
+        }
+      ]
+    },
+    "cause": "Five-column requisition table has an intrinsic 394.27 px width inside a 326 px content area; dialog scrollWidth 411 versus clientWidth 362.",
+    "change": "A labelled, focusable region contains horizontal table scrolling; the surrounding dialog stays within the viewport.",
+    "after": {
+      "dialogHorizontalOverflow": false,
+      "tableRegion": {
+        "clientWidth": 328,
+        "scrollWidth": 394,
+        "focusable": true,
+        "keyboardScrollable": true
+      },
+      "keyboardScrollPassed": true
+    },
+    "beforeCapture": "/tmp/gameplay-v133-migration-overflow-before.png",
+    "afterCapture": "/tmp/gameplay-v133-migration-table-390x844.png"
+  },
+  "presentationHashes": {
+    "prototype/combat-console.css": {
+      "sha256": "1992ebc785e829feec2862d9744fd0b4553713a8739a5707611b4034d21d54a9",
+      "distSha256": "1992ebc785e829feec2862d9744fd0b4553713a8739a5707611b4034d21d54a9"
+    },
+    "prototype/meta-panel.mjs": {
+      "sha256": "8caf4c0c6fe1cc84e7bef09d51cf407df09b6f5793d31c926938d2b09ddff9b1",
+      "distSha256": "8caf4c0c6fe1cc84e7bef09d51cf407df09b6f5793d31c926938d2b09ddff9b1"
+    }
+  },
+  "targetedPresentationChecks": {
+    "command": "node --test prototype/meta-levelup.test.mjs prototype/requisitions.test.mjs prototype/progression.test.mjs",
+    "files": [
+      "prototype/meta-levelup.test.mjs",
+      "prototype/requisitions.test.mjs",
+      "prototype/progression.test.mjs"
+    ],
+    "runnerReportedTests": 3,
+    "passed": 3,
+    "failed": 0,
+    "countUnit": "The captured runner summary reports three file-level results; no inferred assertion count.",
+    "log": "/tmp/gameplay-v133-meta-tests.txt",
+    "syntax": [
+      "prototype/meta-panel.mjs",
+      "scripts/test_gameplay_v133.cjs"
+    ],
+    "syntaxStatus": "PASS"
+  },
+  "preliminaryBootSmoke": {
+    "version": "1.33",
+    "scope": "Fresh-context boot smoke only",
+    "results": [
+      {
+        "viewport": [
+          1440,
+          900
+        ],
+        "errors": [],
+        "menuVisible": true,
+        "consoleTitle": "Déploiement",
+        "capture": "/tmp/gameplay-v133-smoke-1440x900.png"
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "errors": [],
+        "menuVisible": true,
+        "consoleTitle": "Déploiement",
+        "capture": "/tmp/gameplay-v133-smoke-390x844.png"
+      },
+      {
+        "viewport": [
+          844,
+          390
+        ],
+        "errors": [],
+        "menuVisible": true,
+        "consoleTitle": "Déploiement",
+        "capture": "/tmp/gameplay-v133-smoke-844x390.png"
+      }
+    ]
+  }
+}

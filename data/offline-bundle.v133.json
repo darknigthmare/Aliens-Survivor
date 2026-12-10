@@ -1,0 +1,648 @@
+{
+  "version": "1.33",
+  "browser": "156.0.8078.79",
+  "scope": "Local HTTP load then disconnected context; direct file:// not tested. Legacy v3 compatibility profiles and synthetic v4 profiles/saves exercise access gates without inventing wins. Chest and protocol setups are synthetic through embedded modules. UI load/save/cancel/choice are exercised; protocol continuation is an embedded-module fixture.",
+  "rows": [
+    {
+      "page": "Accueil",
+      "viewport": [
+        1440,
+        900
+      ],
+      "legacyProfileMigration": null,
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "page": "Game",
+      "viewport": [
+        1440,
+        900
+      ],
+      "legacyProfileMigration": null,
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "page": "Expeditions",
+      "viewport": [
+        1440,
+        900
+      ],
+      "legacyProfileMigration": {
+        "version": 4,
+        "hordePermission": true,
+        "wins": []
+      },
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "page": "Marine",
+      "viewport": [
+        1440,
+        900
+      ],
+      "legacyProfileMigration": null,
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "page": "Creatures",
+      "viewport": [
+        1440,
+        900
+      ],
+      "legacyProfileMigration": null,
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "page": "Accueil",
+      "viewport": [
+        390,
+        844
+      ],
+      "legacyProfileMigration": null,
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "page": "Game",
+      "viewport": [
+        390,
+        844
+      ],
+      "legacyProfileMigration": null,
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "page": "Expeditions",
+      "viewport": [
+        390,
+        844
+      ],
+      "legacyProfileMigration": {
+        "version": 4,
+        "hordePermission": true,
+        "wins": []
+      },
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "page": "Marine",
+      "viewport": [
+        390,
+        844
+      ],
+      "legacyProfileMigration": null,
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "page": "Creatures",
+      "viewport": [
+        390,
+        844
+      ],
+      "legacyProfileMigration": null,
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "page": "Accueil",
+      "viewport": [
+        844,
+        390
+      ],
+      "legacyProfileMigration": null,
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "page": "Game",
+      "viewport": [
+        844,
+        390
+      ],
+      "legacyProfileMigration": null,
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "page": "Expeditions",
+      "viewport": [
+        844,
+        390
+      ],
+      "legacyProfileMigration": {
+        "version": 4,
+        "hordePermission": true,
+        "wins": []
+      },
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "page": "Marine",
+      "viewport": [
+        844,
+        390
+      ],
+      "legacyProfileMigration": null,
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "page": "Creatures",
+      "viewport": [
+        844,
+        390
+      ],
+      "legacyProfileMigration": null,
+      "errors": [],
+      "externalOrCompanionRequests": []
+    }
+  ],
+  "endlessRows": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "mission": "mission_survival_endless",
+      "difficulty": "veteran",
+      "saveAndResume": "PASS",
+      "tickBefore": 11,
+      "tickAfter": 62,
+      "embeddedModuleRestore": "PASS",
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "mission": "mission_survival_endless",
+      "difficulty": "veteran",
+      "saveAndResume": "PASS",
+      "tickBefore": 11,
+      "tickAfter": 62,
+      "embeddedModuleRestore": "PASS",
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "mission": "mission_survival_endless",
+      "difficulty": "veteran",
+      "saveAndResume": "PASS",
+      "tickBefore": 11,
+      "tickAfter": 62,
+      "embeddedModuleRestore": "PASS",
+      "errors": [],
+      "externalOrCompanionRequests": []
+    }
+  ],
+  "huntRows": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "mission": "mission_hunt_lv426",
+      "difficulty": "veteran",
+      "saveAndResume": "PASS",
+      "tickBefore": 16,
+      "tickAfter": 62,
+      "embeddedModuleRestore": "PASS",
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "mission": "mission_hunt_lv426",
+      "difficulty": "veteran",
+      "saveAndResume": "PASS",
+      "tickBefore": 16,
+      "tickAfter": 62,
+      "embeddedModuleRestore": "PASS",
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "mission": "mission_hunt_lv426",
+      "difficulty": "veteran",
+      "saveAndResume": "PASS",
+      "tickBefore": 15,
+      "tickAfter": 62,
+      "embeddedModuleRestore": "PASS",
+      "errors": [],
+      "externalOrCompanionRequests": []
+    }
+  ],
+  "chestRows": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "embeddedModuleReservation": "PASS",
+      "reservedSaveAndResume": "PASS",
+      "cancelReturnsSameChest": "PASS",
+      "choiceConsumesOnce": "PASS",
+      "selected": "evolve:weapon_m41a",
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "embeddedModuleReservation": "PASS",
+      "reservedSaveAndResume": "PASS",
+      "cancelReturnsSameChest": "PASS",
+      "choiceConsumesOnce": "PASS",
+      "selected": "evolve:weapon_m41a",
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "embeddedModuleReservation": "PASS",
+      "reservedSaveAndResume": "PASS",
+      "cancelReturnsSameChest": "PASS",
+      "choiceConsumesOnce": "PASS",
+      "selected": "evolve:weapon_m41a",
+      "errors": [],
+      "externalOrCompanionRequests": []
+    }
+  ],
+  "protocolRows": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "embeddedProtocolImports": "PASS",
+      "activeSaveRoundTrip": "PASS",
+      "pausedUiLoadAndSave": "PASS",
+      "deterministicContinuationTicks": 30,
+      "protocols": {
+        "shieldTicks": 120,
+        "sentries": 2,
+        "channels": [
+          "A",
+          "B"
+        ],
+        "expirations": [
+          2341,
+          2341
+        ],
+        "mines": 1,
+        "strikeTimes": [
+          91,
+          106,
+          121
+        ],
+        "empLinks": 2,
+        "stunned": 3,
+        "evolved": [
+          "weapon_acid_neutralizer",
+          "weapon_sentry",
+          "weapon_mines",
+          "weapon_apc_support"
+        ]
+      },
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "embeddedProtocolImports": "PASS",
+      "activeSaveRoundTrip": "PASS",
+      "pausedUiLoadAndSave": "PASS",
+      "deterministicContinuationTicks": 30,
+      "protocols": {
+        "shieldTicks": 120,
+        "sentries": 2,
+        "channels": [
+          "A",
+          "B"
+        ],
+        "expirations": [
+          2341,
+          2341
+        ],
+        "mines": 1,
+        "strikeTimes": [
+          91,
+          106,
+          121
+        ],
+        "empLinks": 2,
+        "stunned": 3,
+        "evolved": [
+          "weapon_acid_neutralizer",
+          "weapon_sentry",
+          "weapon_mines",
+          "weapon_apc_support"
+        ]
+      },
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "embeddedProtocolImports": "PASS",
+      "activeSaveRoundTrip": "PASS",
+      "pausedUiLoadAndSave": "PASS",
+      "deterministicContinuationTicks": 30,
+      "protocols": {
+        "shieldTicks": 120,
+        "sentries": 2,
+        "channels": [
+          "A",
+          "B"
+        ],
+        "expirations": [
+          2341,
+          2341
+        ],
+        "mines": 1,
+        "strikeTimes": [
+          91,
+          106,
+          121
+        ],
+        "empLinks": 2,
+        "stunned": 3,
+        "evolved": [
+          "weapon_acid_neutralizer",
+          "weapon_sentry",
+          "weapon_mines",
+          "weapon_apc_support"
+        ]
+      },
+      "errors": [],
+      "externalOrCompanionRequests": []
+    }
+  ],
+  "gateRows": [
+    {
+      "type": "world",
+      "viewport": [
+        1440,
+        900
+      ],
+      "profileVersion": 4,
+      "currentSaveDeniedAndPreserved": "PASS",
+      "legacySaveResumeOnly": "PASS",
+      "offlineResultGrantsNoAccess": "PASS",
+      "resumed": {
+        "accessVersion": 132,
+        "wins": [],
+        "grants": []
+      },
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "type": "core",
+      "viewport": [
+        1440,
+        900
+      ],
+      "profileVersion": 4,
+      "currentSaveDeniedAndPreserved": "PASS",
+      "legacySaveResumeOnly": "PASS",
+      "offlineResultGrantsNoAccess": "PASS",
+      "resumed": {
+        "accessVersion": 132,
+        "wins": [],
+        "grants": []
+      },
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "type": "world",
+      "viewport": [
+        390,
+        844
+      ],
+      "profileVersion": 4,
+      "currentSaveDeniedAndPreserved": "PASS",
+      "legacySaveResumeOnly": "PASS",
+      "offlineResultGrantsNoAccess": "PASS",
+      "resumed": {
+        "accessVersion": 132,
+        "wins": [],
+        "grants": []
+      },
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "type": "core",
+      "viewport": [
+        390,
+        844
+      ],
+      "profileVersion": 4,
+      "currentSaveDeniedAndPreserved": "PASS",
+      "legacySaveResumeOnly": "PASS",
+      "offlineResultGrantsNoAccess": "PASS",
+      "resumed": {
+        "accessVersion": 132,
+        "wins": [],
+        "grants": []
+      },
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "type": "world",
+      "viewport": [
+        844,
+        390
+      ],
+      "profileVersion": 4,
+      "currentSaveDeniedAndPreserved": "PASS",
+      "legacySaveResumeOnly": "PASS",
+      "offlineResultGrantsNoAccess": "PASS",
+      "resumed": {
+        "accessVersion": 132,
+        "wins": [],
+        "grants": []
+      },
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "type": "core",
+      "viewport": [
+        844,
+        390
+      ],
+      "profileVersion": 4,
+      "currentSaveDeniedAndPreserved": "PASS",
+      "legacySaveResumeOnly": "PASS",
+      "offlineResultGrantsNoAccess": "PASS",
+      "resumed": {
+        "accessVersion": 132,
+        "wins": [],
+        "grants": []
+      },
+      "errors": [],
+      "externalOrCompanionRequests": []
+    }
+  ],
+  "sourceHashes": {
+    "prototype/core.mjs": "1c5322afcf868d68e3546c76e4df2d4151ed963dd20374435b3dd011c3fa972b",
+    "prototype/save.mjs": "d6bf2b3fb8181ec5cd694d1688bd513e34efeb705f84fad8ebff54c4a29e0326",
+    "prototype/meta.mjs": "14f137f66d29dc37aa0a8d60450e4a60d9d49c219856ed6d76f92bf0eb0c2828",
+    "prototype/progression.mjs": "c39744fbfda71982df08e97d9a2e1f0b08f683ec69e534515a046997d9c7609d",
+    "prototype/dynamic-alert.mjs": "e10d2b8824d34070fa3dde04d2f2a9faf9918d2e83b376e5e8e4cefaa0e51cc8",
+    "prototype/success-stats.mjs": "28781ab2b6d09536c5b0b8d3449c6e749d04a70c49597685d4e1e0f456eae1d3",
+    "prototype/world-engine.mjs": "7e0180717a2a44cfc3a3695adfb8ed7f163d11b7826336f809f7f2b3edabe04d",
+    "prototype/world-view.mjs": "3ec37b28f388afa14331b1d8a989bdfaa49cc32cb302b034057b9c7098836c0e",
+    "prototype/world-horde.mjs": "fb3517ce0184bd9517d06410775a5200c534203f4ccafe36723fd3bd20b090b2",
+    "prototype/world-tracker.mjs": "a75b58e3364abafec1b613b3dea006dc9bb5e6b6ca7c9e6912e8fd026bd186d8",
+    "prototype/world-contacts.mjs": "57efc7a628e36740af137574c5c4140f19c3335b1646ab8551decf742c0bff3a",
+    "prototype/accueil.mjs": "c149a37cf85e18c7340683ee954d0fd312106875622ebf10b25aa354bc5c49ba",
+    "prototype/accueil.css": "3d75d7d8ef8419ccd2d2252f7833636743e9f1cbef80626689e483e2e26b0dc8",
+    "prototype/combat-console.css": "1992ebc785e829feec2862d9744fd0b4553713a8739a5707611b4034d21d54a9",
+    "prototype/meta-panel.mjs": "8caf4c0c6fe1cc84e7bef09d51cf407df09b6f5793d31c926938d2b09ddff9b1",
+    "prototype/deployment-evolutions.mjs": "3d60413e3b8f12526678219aca20233b03c0c8cca242b1c2ba3730cb5d4ca4f9",
+    "prototype/utility-evolutions.mjs": "0f75ec3c69eed07e45335a973161ff186c2603ed41e6167aeea17354e025f72d",
+    "prototype/counterfire.mjs": "77df374f288f616fd3c9f69197af27e1ddeba692c219c955024b1bb248942205"
+  },
+  "servedSourceHashes": {
+    "prototype/core.mjs": "1c5322afcf868d68e3546c76e4df2d4151ed963dd20374435b3dd011c3fa972b",
+    "prototype/save.mjs": "d6bf2b3fb8181ec5cd694d1688bd513e34efeb705f84fad8ebff54c4a29e0326",
+    "prototype/meta.mjs": "14f137f66d29dc37aa0a8d60450e4a60d9d49c219856ed6d76f92bf0eb0c2828",
+    "prototype/progression.mjs": "c39744fbfda71982df08e97d9a2e1f0b08f683ec69e534515a046997d9c7609d",
+    "prototype/dynamic-alert.mjs": "e10d2b8824d34070fa3dde04d2f2a9faf9918d2e83b376e5e8e4cefaa0e51cc8",
+    "prototype/success-stats.mjs": "28781ab2b6d09536c5b0b8d3449c6e749d04a70c49597685d4e1e0f456eae1d3",
+    "prototype/world-engine.mjs": "7e0180717a2a44cfc3a3695adfb8ed7f163d11b7826336f809f7f2b3edabe04d",
+    "prototype/world-view.mjs": "3ec37b28f388afa14331b1d8a989bdfaa49cc32cb302b034057b9c7098836c0e",
+    "prototype/world-horde.mjs": "fb3517ce0184bd9517d06410775a5200c534203f4ccafe36723fd3bd20b090b2",
+    "prototype/world-tracker.mjs": "a75b58e3364abafec1b613b3dea006dc9bb5e6b6ca7c9e6912e8fd026bd186d8",
+    "prototype/world-contacts.mjs": "57efc7a628e36740af137574c5c4140f19c3335b1646ab8551decf742c0bff3a",
+    "prototype/accueil.mjs": "c149a37cf85e18c7340683ee954d0fd312106875622ebf10b25aa354bc5c49ba",
+    "prototype/accueil.css": "3d75d7d8ef8419ccd2d2252f7833636743e9f1cbef80626689e483e2e26b0dc8",
+    "prototype/combat-console.css": "1992ebc785e829feec2862d9744fd0b4553713a8739a5707611b4034d21d54a9",
+    "prototype/meta-panel.mjs": "8caf4c0c6fe1cc84e7bef09d51cf407df09b6f5793d31c926938d2b09ddff9b1",
+    "prototype/deployment-evolutions.mjs": "3d60413e3b8f12526678219aca20233b03c0c8cca242b1c2ba3730cb5d4ca4f9",
+    "prototype/utility-evolutions.mjs": "0f75ec3c69eed07e45335a973161ff186c2603ed41e6167aeea17354e025f72d",
+    "prototype/counterfire.mjs": "77df374f288f616fd3c9f69197af27e1ddeba692c219c955024b1bb248942205"
+  },
+  "generatedAt": "2026-12-10T23:05:08.113901+00:00",
+  "repositoryHeadWhenRecorded": "3ab3f80575aee9022d572fdbf641424cd94378aa",
+  "command": "node scripts/test_offline_bundle.cjs http://127.0.0.1:8765 /usr/bin/chromium",
+  "packagedManifest": {
+    "packagedAt": "2026-12-10T22:59:08.776283+00:00",
+    "sourceDistUiHashes": {
+      "prototype/combat-console.css": "1992ebc785e829feec2862d9744fd0b4553713a8739a5707611b4034d21d54a9",
+      "prototype/meta-panel.mjs": "8caf4c0c6fe1cc84e7bef09d51cf407df09b6f5793d31c926938d2b09ddff9b1"
+    },
+    "bundles": [
+      {
+        "path": "dist/offline/Aliens-Survivor-Accueil.html",
+        "sizeBytes": 10000782,
+        "sha256": "0fb6059167d2cb16a5c75e95db29a6ea84126eaf9cee1f15d9de2012465780de"
+      },
+      {
+        "path": "dist/offline/Aliens-Survivor.html",
+        "sizeBytes": 74602583,
+        "sha256": "8a3ae623fe647669a2beb0364f5d3f6934b3727eda1e95078a4416a7ddae148d"
+      },
+      {
+        "path": "dist/offline/Aliens-Survivor-Expeditions.html",
+        "sizeBytes": 47790678,
+        "sha256": "21abd83bc1097535268b09ff096b0dfe4f311890e1a4bd76857c27bba79c9010"
+      },
+      {
+        "path": "dist/offline/Aliens-Survivor-Marine.html",
+        "sizeBytes": 3911346,
+        "sha256": "82f7687c537828054c372d43fe5144dc92c1dd2d1879dc1cd3d615ea7f0e0d4a"
+      },
+      {
+        "path": "dist/offline/Aliens-Survivor-Creatures.html",
+        "sizeBytes": 3376533,
+        "sha256": "78f6f398ab5bc21d54130c26a30c667fc980587ab9bb93616cfad5412494a676"
+      }
+    ]
+  },
+  "bundles": [
+    {
+      "path": "dist/offline/Aliens-Survivor-Accueil.html",
+      "sizeBytes": 10000782,
+      "sha256": "0fb6059167d2cb16a5c75e95db29a6ea84126eaf9cee1f15d9de2012465780de"
+    },
+    {
+      "path": "dist/offline/Aliens-Survivor.html",
+      "sizeBytes": 74602583,
+      "sha256": "8a3ae623fe647669a2beb0364f5d3f6934b3727eda1e95078a4416a7ddae148d"
+    },
+    {
+      "path": "dist/offline/Aliens-Survivor-Expeditions.html",
+      "sizeBytes": 47790678,
+      "sha256": "21abd83bc1097535268b09ff096b0dfe4f311890e1a4bd76857c27bba79c9010"
+    },
+    {
+      "path": "dist/offline/Aliens-Survivor-Marine.html",
+      "sizeBytes": 3911346,
+      "sha256": "82f7687c537828054c372d43fe5144dc92c1dd2d1879dc1cd3d615ea7f0e0d4a"
+    },
+    {
+      "path": "dist/offline/Aliens-Survivor-Creatures.html",
+      "sizeBytes": 3376533,
+      "sha256": "78f6f398ab5bc21d54130c26a30c667fc980587ab9bb93616cfad5412494a676"
+    }
+  ],
+  "summary": {
+    "contextsPassed": 33,
+    "pageViewportContexts": 15,
+    "endlessSaveResumeContexts": 3,
+    "huntSaveResumeContexts": 3,
+    "reservedChestContexts": 3,
+    "savedProtocolContexts": 3,
+    "accessGateContexts": 6,
+    "legacyProfileMigrationsVerified": 3,
+    "newSaveDenialsPreserved": 6,
+    "legacySaveResumes": 6,
+    "pageErrors": 0,
+    "externalOrCompanionRequests": 0
+  },
+  "limits": [
+    "Local HTTP loads followed by context disconnection; direct file:// behavior is not tested.",
+    "Controlled v3/v4 profiles and old/current saves are synthetic fixtures; no victory or chapter proof is invented by migration or legacy resume.",
+    "Protocol activation and continuation are tested through embedded modules; visible UI handles save/load/cancel/choice.",
+    "No human playtest, hardware Gamepad session or performance claim."
+  ]
+}

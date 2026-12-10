@@ -1,7 +1,9 @@
 import {selectTacticalTarget,rememberTacticalTarget,threatTier,smartgunTargetCount} from "./tactical-targeting.mjs";
 import {CHEST_REWARDS,newChestRewards,completeBuildRewards,chestChoicePage} from "./chest-choice.mjs";
+import {newAlertState,recordNoisyObjective,supportsDynamicAlert,enemyBirthAlert,enemyBirthHpFactor} from "./dynamic-alert.mjs";
 import {DEPLOYMENTS,sentryCapacity,circuitLifetime,circuitInterval,freeSentryChannel,sentryNetwork,canSeedMine,barrageLine,corrodeSentries} from "./deployment-evolutions.mjs";
 import {HUNT,HUNT_MISSION,isHunt} from "./hunt.mjs";
+import {isIncendiarySource,newSasDefense,stepSasDefense,resetSasDefense} from "./success-stats.mjs";
 import {HUGGER_GRAB,attachedHugger,attachHugger,releaseHugger} from "./hugger-grab.mjs";
 import {queueCounterfire,pruneCounterfire,counterfireTarget,consumeCounterfire} from "./counterfire.mjs";
 import {EVOLUTION_LIMITS,nextSmartgunTarget,layFireWall,launchFlareOrbit,syncFlareOrbits,releaseFragments,ballisticSlots} from "./weapon-evolutions.mjs";
@@ -21,9 +23,10 @@ import {UTILITY_EVOLUTIONS,isEmpTarget,isAcidShot,acidShieldActive,expireUtility
 import {GENERAL_PASSIVES,GENERAL_PASSIVE_IDS,generalRank,generalDamageFactor,mentorshipFactor,pickupFactor,awarenessTicks,composureFactor,mobilityFactor,generalIntervalFactor,healingAmount,tacticalCharges,logisticsReloadFactor,logisticsCrateFactor,ricochetChance,initialPassiveState,recoveryPerTick,defensiveTerrainFactor,precisionRangeFactor,precisionPierce,stabilizerSpreadFactor} from "./passives.mjs";
 import {SENSING,sensorDetects,sensingRange,beginSensorTick,finishSensorTick} from "./sensing.mjs";
 import {META_MISSIONS,emptyMeta,validRunMeta,REVIVE_RATIO} from "./meta.mjs";
+import {ACCESS_VERSION} from "./progression.mjs";
 import {DEFAULT_DIFFICULTY,difficultyDefinition,difficultyOf,difficultySupported,difficultyRoll,difficultyEliteTimes,permanentBonus,permanentCount} from "./difficulty.mjs";
 import {isOperation,newOperationStats} from "./operation-stats.mjs";
-import {emptyRules,validRules,rulesAllowKit,has as hasDirective,xpFactor,spawnFactor,enemyHpFactor,damageFactor,reloadFactor,eggCapFactor,INCENDIARY,TRACKERS} from "./rules.mjs";
+import {emptyRules,validRules,rulesAllowKit,has as hasDirective,initialXpFactor,newDropXpFactor,spawnFactor,damageFactor,reloadFactor,eggCapFactor,INCENDIARY,TRACKERS} from "./rules.mjs";
 import {heroState,heroDefinition,triggerHero,heroDamageFactor,heroIntervalFactor,heroSpeedFactor,heroEnemySpeedFactor,heroRadar,heroDamageTakenFactor,heroAcidImmune,heroBlastFactor,heroRangeFactor,heroReloadFactor,heroXpFactor,heroRegen,heroActive} from "./heroes.mjs";
 import {SURVIVAL_APC_MISSION,isSurvival,survivalTimeline,survivalEliteTimes} from "./survival.mjs";
 import {SURVIVAL_MISSION,SURVIVAL,SURVIVAL_ELITE_TIMES,RUN_MISSIONS,singleContinuity,survivalNeeded,survivalSpawnInterval,survivalDropXp,f86Type,survivalPackSize,survivalEliteCount,AMBUSH,NEST_FROM,ENRAGE,CRATE,SURVIVAL_ENEMY_CAP,eggCap} from "./survival.mjs";
@@ -313,6 +316,7 @@ export function interactCache(s){
   const c=s.cacheTerminals.find(c=>!c.claimed&&dist(s.p,c)<48&&clearLine(s.grid,s.p,c));
   if(!c)return false;
   c.claimed=true;s.p.xp+=6;
+  recordNoisyObjective(s,'cache:'+c.id);
   // The optional salvage contract calls the horde, not a new canonical creature.
   signalField(s,"alarm",c.x,c.y);
   s.alarmUntil=Math.max(s.alarmUntil,s.tick+600);
@@ -335,11 +339,12 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
   const site=plan?.site;
   const grid=site?filmLayoutGrid(site):layout(),p={...(site?.start??center(7,21)),r:10,hp:100,maxHp:100,ammo:w.mag,mag:w.mag,reload:0,cooldown:0,invuln:0,rank:1,cadence:0,armor:0,level:1,xp:0,angle:0,slow:0,marineHeading:0,marineTravelHeading:0,marineStride:0,marineLastStep:-1,marineLastShot:-1};
   const s={grid,p,crewId,seed:seed>>>0,rng:(seed>>>0)||1,tick:0,nextId:1,enemies:[],bullets:[],drops:[],acid:[],state:"run",paused:false,offers:[],kills:0,bossSpawned:false,bossDefeated:false,exit:center(57,20),nextSpawn:60,events:[],shot:0,sentries:[],deployReady:0,chests:[],evolved:false,terminal:{...center(31,10),activated:false},doors:Object.fromEntries(DOOR_DEFS.map(d=>[d.id,true])),weaponId,specialization:0,enemyShots:[],effects:[],supportWeapons:[],extraPassives:{},zones:[],mines:[],strikes:[],radarUntil:0,radarRange:0,eliteMilestones:[],missionId,difficulty,cacheTerminals:CACHE_DEFS.map(c=>({...c,claimed:false})),alarmUntil:0};
+  s.accessVersion=ACCESS_VERSION;
   s.chestRewards=newChestRewards();s.pendingChest=null;
   s.acidShieldUntil=0;
   if(site){s.exit={...site.exit};s.terminal={...site.terminal,activated:false};s.doors=Object.fromEntries(site.doors.map(d=>[d.id,true]));s.cacheTerminals=site.caches.map(c=>({...c,claimed:false}));}
   if(usesExtractionHold(missionId))s.extractionHold=-1;
-  if(usesDoorPressure(missionId))s.doorPressure=newDoorPressure(site?.doors??DOOR_DEFS);
+  if(usesDoorPressure(missionId)){s.doorPressure=newDoorPressure(site?.doors??DOOR_DEFS);s.sasDefense=newSasDefense();}
   if (isOperation(missionId)) s.operationStats=newOperationStats();
   if (carriesFieldCase(missionId)) {
     s.fieldCase=newFieldCase();
@@ -358,8 +363,9 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
     // v1.23 (BL-COH-25): « Écarter » removes a card for the rest of the run; extra refreshes come from meta.
     s.levelTools=levelTools(meta,difficulty);
     // v1.26 (BL-COH-41) : compteurs des conditions de déblocage de 22 §4.
-    s.stats={tier:0,elites:0,eggs:0,kinds:[],explosive:0,healed:0,crates:0,acid:0};
+    s.stats={tier:0,elites:0,eggs:0,burnedEggs:0,kinds:[],explosive:0,healed:0,crates:0,acid:0};
   }
+  s.alertState=newAlertState(s);
   if (weaponId==="weapon_f44aa") p.lockId=0;
   if (missionId==="mission_salvage") s.archiveRemains=[];
   s.warriorRemains=[];
@@ -503,6 +509,7 @@ export function addEnemy(s,type,x,y){
     e.railTarget=dist(e,RAIL_TRACKS[e.railIndex].from)<dist(e,RAIL_TRACKS[e.railIndex].to)?0:1;
   }
   if (type==="queen") s.bossSpawned=true;
+  if(supportsDynamicAlert(s))e.alertAtBirth=enemyBirthAlert(s);
   s.enemies.push(e);return e;
 }
 // A cluster is a group of individually collidable juveniles, NOT a single new caste.
@@ -554,7 +561,7 @@ function spawn(s,type,extra={}){
 }
 export const needed=p=>8+6*(p.level-1)+Math.max(0,p.level-3)*4;
 export const longCurve=missionId=>isHunt(missionId)||isSurvival(missionId)||missionId===QUEEN_OPERATION||missionId===BETTY_MISSION;
-export const xpNeeded=s=>Math.ceil((longCurve(s.missionId)?survivalNeeded(s.p.level):needed(s.p))/(1+permanentBonus(s,"xp"))/xpFactor(s)/heroXpFactor(s)/mentorshipFactor(s));
+export const xpNeeded=s=>Math.ceil((longCurve(s.missionId)?survivalNeeded(s.p.level):needed(s.p))/(1+permanentBonus(s,"xp"))/initialXpFactor(s)/heroXpFactor(s)/mentorshipFactor(s));
 export function passiveRank(s,id){
   if(id==="passive_armor")return s.p.armor;
   if(id===weaponDefinition(s.weaponId).passive)return s.weaponId==="weapon_m41a"?s.p.cadence:s.specialization;
@@ -900,13 +907,13 @@ export function openSurvivalChest(s,i){
   s.pendingChest={...box,type:"complete",page:0};s.state="upgrade";s.offers=chestChoiceOptions(s);
   event(s,"Coffre : choisissez une récompense de terrain.");return true;
 }
-function kill(s,e){
+function kill(s,e,sourceWeapon=null){
   if(e.dead)return;e.dead=true;s.kills++;
   if (e.type==="warrior") {
     if (s.warriorRemains.length>=WARRIOR_REMAINS.cap) s.warriorRemains.shift();
     s.warriorRemains.push({id:e.id,x:e.x,y:e.y,heading:e.motion.heading,at:s.tick});
   }
-  if (s.stats) {s.stats.tier+=e.xp;if(e.type==="elite")s.stats.elites++;if(e.type==="egg")s.stats.eggs++;if(!s.stats.kinds.includes(e.type))s.stats.kinds.push(e.type);}
+  if (s.stats) {s.stats.tier+=e.xp;if(e.type==="elite")s.stats.elites++;if(e.type==="egg"){s.stats.eggs++;if(isIncendiarySource(sourceWeapon))s.stats.burnedEggs++;}if(!s.stats.kinds.includes(e.type))s.stats.kinds.push(e.type);}
   if (e.type==="drone" && s.archiveRemains) {
     if (s.archiveRemains.length>=ARCHIVE_REMAINS.cap) s.archiveRemains.shift();
     s.archiveRemains.push({id:e.id,x:e.x,y:e.y,heading:e.motion.heading,at:s.tick});
@@ -926,7 +933,7 @@ function kill(s,e){
   if (s.missionId === "mission_warrior_drill" && e.type === "warrior") s.warriorDrill = "neutralized";
   boundEndlessLoot(s,e.type==="elite");
   const baseXp=e.type==="hugger"&&hasDirective(s,"infestation")?3:e.xp;
-  s.drops.push({x:e.x,y:e.y,xp:longCurve(s.missionId)?survivalDropXp(baseXp):baseXp});
+  s.drops.push({x:e.x,y:e.y,xp:(longCurve(s.missionId)?survivalDropXp(baseXp):baseXp)*newDropXpFactor(s)});
   if(isSurvival(s.missionId)&&e.type!=="egg"&&s.crates.length<CRATE.cap&&random(s)<CRATE.chance*logisticsCrateFactor(passiveRank(s,"passive_logistics")))
     s.crates.push({x:e.x,y:e.y,kind:random(s)<.5?"magnet":"heal"});
   // v1.25 : seuls les xénomorphes ont le sang acide ; synthétiques, humains et pathogène n'en laissent pas.
@@ -943,10 +950,10 @@ export function trackerMark(s,e){
   if(!t)return 1;
   return 1+MARK.base+MARK.perRank*((t.rank??1)-1)+(t.evolved?MARK.evolved:0);
 }
-function hurtEnemy(s,e,amount,source=null){
+function hurtEnemy(s,e,amount,source=null,sourceWeapon=null){
   if(e.dead||amount<=0)return;
   if(e.type==="hugger"&&e.motion.phase==="attached")releaseHuggerGrab(s,e,"impact");
-  const heroFactor=(1+.01*(s.chestRewards?.damage??0))*generalDamageFactor(s)*heroDamageFactor(s,e,s.p)*(1+permanentBonus(s,"damage"))*damageFactor(s)*trackerMark(s,e)/enemyHpFactor(s);
+  const heroFactor=(1+.01*(s.chestRewards?.damage??0))*generalDamageFactor(s)*heroDamageFactor(s,e,s.p)*(1+permanentBonus(s,"damage"))*damageFactor(s)*trackerMark(s,e)/enemyBirthHpFactor(s,e);
   if (heroFactor!==1) amount=Math.max(1,Math.round(amount*heroFactor));
   if (e.type==="queen" && s.queen.action==="stagger") amount=Math.ceil(amount*1.5);
   if (e.guard) amount=Math.max(1,Math.ceil(amount*rosterHurtFactor(s,e,source)));
@@ -964,7 +971,7 @@ function hurtEnemy(s,e,amount,source=null){
       e.guardBrokenUntil=s.tick+90;
     }
   }
-  e.hp-=amount;if(e.hp<=0)kill(s,e);
+  e.hp-=amount;if(e.hp<=0)kill(s,e,sourceWeapon);
 }
 function clearCounterfire(s){
   delete s.p.counterfire;
@@ -997,9 +1004,9 @@ function damage(s,amount){
   s.p.hp=Math.max(0,s.p.hp-amount);s.p.invuln=36;
   const lost=before-s.p.hp;
   if(lost>0)s.passiveState.lastDamageAt=s.tick;
-  if(!s.p.hp && s.meta?.revive>0){s.meta.revive=0;s.p.hp=Math.ceil(s.p.maxHp*REVIVE_RATIO*difficultyOf(s).permanent);s.p.invuln=120;clearCounterfire(s);event(s,"Second souffle : le Marine se relève.");releaseHuggerGrab(s);return lost;}
+  if(!s.p.hp && s.meta?.revive>0){s.meta.revive=0;s.p.hp=Math.ceil(s.p.maxHp*REVIVE_RATIO*difficultyOf(s).permanent);s.p.invuln=120;resetSasDefense(s);clearCounterfire(s);event(s,"Second souffle : le Marine se relève.");releaseHuggerGrab(s);return lost;}
   if(!s.p.hp&&generalRank(s,"passive_second_wind")===5&&!s.passiveState.secondWindUsed){
-    s.passiveState.secondWindUsed=true;s.p.hp=Math.ceil(s.p.maxHp*.3);s.p.invuln=120;clearCounterfire(s);event(s,"Second souffle de terrain : le Marine se relève.");releaseHuggerGrab(s);return lost;
+    s.passiveState.secondWindUsed=true;s.p.hp=Math.ceil(s.p.maxHp*.3);s.p.invuln=120;resetSasDefense(s);clearCounterfire(s);event(s,"Second souffle de terrain : le Marine se relève.");releaseHuggerGrab(s);return lost;
   }
   if(!s.p.hp){clearCounterfire(s);releaseHuggerGrab(s);s.state="dead";event(s,"Signal perdu.");}
   return lost;
@@ -1154,34 +1161,34 @@ function fireWeapon(s,id,state,evolved,manualReload=false){
     }else if(id==="weapon_m240"){
       const half=.45;
       if(s.effects.length<300)s.effects.push({x:p.x,y:p.y,angle:a,range,half,until:s.tick+12});
-      for(const e of s.enemies){const delta=Math.atan2(Math.sin(Math.atan2(e.y-p.y,e.x-p.x)-a),Math.cos(Math.atan2(e.y-p.y,e.x-p.x)-a));if(!e.dead&&dist(p,e)<=range&&Math.abs(delta)<=half&&clearLine(s.grid,p,e)){hurtEnemy(s,e,power,p);}}
+      for(const e of s.enemies){const delta=Math.atan2(Math.sin(Math.atan2(e.y-p.y,e.x-p.x)-a),Math.cos(Math.atan2(e.y-p.y,e.x-p.x)-a));if(!e.dead&&dist(p,e)<=range&&Math.abs(delta)<=half&&clearLine(s.grid,p,e)){hurtEnemy(s,e,power,p,id);}}
       if(evolved)layFireWall(s,power,rank,p.marineLastStep>=0&&s.tick-p.marineLastStep<30?p.marineTravelHeading:a,point=>floor(s.grid,point.x,point.y)&&clearLine(s.grid,p,point));
     }else if(id==="weapon_grenades"){
       const d=dist(p,target),speed=240,flightTicks=Math.min(ARC_FLIGHT_MAX,Math.max(1,Math.ceil(d/(speed/TICK))));
       for(const offset of evolved?[-.16,0,.16]:[0]){
         const angle=a+offset;
-        s.bullets.push({x:p.x,y:p.y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,damage:power,life:flightTicks,flightTicks,kind:"grenade",blast:42+rank*3,...(evolved?{fragments:EVOLUTION_LIMITS.fragmentCount}:{})});
+        s.bullets.push({x:p.x,y:p.y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,damage:power,life:flightTicks,flightTicks,kind:"grenade",blast:42+rank*3,sourceWeapon:id,...(evolved?{fragments:EVOLUTION_LIMITS.fragmentCount}:{})});
       }
     }else if(id==="weapon_flare"){
       if(evolved)launchFlareOrbit(s,power,rank,point=>floor(s.grid,point.x,point.y)&&clearLine(s.grid,p,point));
       else s.zones.push({x:target.x,y:target.y,r:36,damage:power,until:s.tick+180+rank*30,nextTick:s.tick+1,kind:"flare",lightRadius:100});
     }else if(w.pattern){
-      firePattern(s,w,target,power,a,range,rank,evolved);
+      firePattern(s,w,target,power,a,range,rank,evolved,id);
     }else{
       const offsets=id==="weapon_m41a"&&evolved?[-.12,0,.12]:[0];
       const spread=id==="weapon_m56"?(random(s)-.5)*.18*stabilizerSpreadFactor(rank):0;
       const pierce=(id==="weapon_m41a"&&evolved?1:0)+(w.passive==="passive_precision"?precisionPierce(rank):0);
-      for(const offset of offsets){const q=a+offset+spread;s.bullets.push({x:p.x,y:p.y,vx:Math.cos(q)*480,vy:Math.sin(q)*480,damage:power,life:Math.ceil(range/8),...(pierce?{pierce,hitIds:[]}:{})});}
+      for(const offset of offsets){const q=a+offset+spread;s.bullets.push({x:p.x,y:p.y,vx:Math.cos(q)*480,vy:Math.sin(q)*480,damage:power,life:Math.ceil(range/8),sourceWeapon:id,...(pierce?{pierce,hitIds:[]}:{})});}
     }
   }
   if(!state.ammo&&!state.reload)state.reload=reloadTicks(s,w,id);
 }
 // v1.25 : motifs de tir des armes de la franchise (franchise-arsenal.mjs). Adaptation de gameplay.
-function firePattern(s,w,target,power,a,range,rank,evolved){
+function firePattern(s,w,target,power,a,range,rank,evolved,id){
   const p=s.p,precision=w.passive==="passive_precision"?precisionPierce(rank):0;
   const shot=(q,speed,extra={})=>{
     const pierce=(extra.pierce??0)+precision;
-    s.bullets.push({x:p.x,y:p.y,vx:Math.cos(q)*speed,vy:Math.sin(q)*speed,damage:power,life:Math.ceil(range/(speed/TICK)),...extra,...(pierce?{pierce,hitIds:[]}:{})});
+    s.bullets.push({x:p.x,y:p.y,vx:Math.cos(q)*speed,vy:Math.sin(q)*speed,damage:power,life:Math.ceil(range/(speed/TICK)),sourceWeapon:id,...extra,...(pierce?{pierce,hitIds:[]}:{})});
   };
   if(w.pattern==="spread"){
     const n=w.pellets+(evolved?2:0);
@@ -1194,12 +1201,12 @@ function firePattern(s,w,target,power,a,range,rank,evolved){
     for(let k=0;k<n;k++)shot(a+(k-(n-1)/2)*.05,480);
   }else if(w.pattern==="rocket"){
     const d=dist(p,target),speed=260,flightTicks=Math.min(ARC_FLIGHT_MAX,Math.max(1,Math.ceil(d/(speed/TICK))));
-    s.bullets.push({x:p.x,y:p.y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,damage:power,life:flightTicks,flightTicks,kind:"grenade",blast:Math.min(ARC_BLAST_MAX,w.blast+rank*3+(evolved?24:0))});
+    s.bullets.push({x:p.x,y:p.y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,damage:power,life:flightTicks,flightTicks,kind:"grenade",blast:Math.min(ARC_BLAST_MAX,w.blast+rank*3+(evolved?24:0)),sourceWeapon:id});
   }else if(w.pattern==="cone"){
     const half=w.half+(evolved?.25:0),reach=range+rank*5;
     if(s.effects.length<300)s.effects.push({x:p.x,y:p.y,angle:a,range:reach,half,until:s.tick+12});
-    for(const e of s.enemies){const delta=Math.atan2(Math.sin(Math.atan2(e.y-p.y,e.x-p.x)-a),Math.cos(Math.atan2(e.y-p.y,e.x-p.x)-a));if(!e.dead&&dist(p,e)<=reach&&Math.abs(delta)<=half&&clearLine(s.grid,p,e))hurtEnemy(s,e,power,p);}
-    if(evolved&&s.zones.length<300)s.zones.push({x:target.x,y:target.y,r:30,damage:Math.ceil(power/2),until:s.tick+90,nextTick:s.tick+1});
+    for(const e of s.enemies){const delta=Math.atan2(Math.sin(Math.atan2(e.y-p.y,e.x-p.x)-a),Math.cos(Math.atan2(e.y-p.y,e.x-p.x)-a));if(!e.dead&&dist(p,e)<=reach&&Math.abs(delta)<=half&&clearLine(s.grid,p,e))hurtEnemy(s,e,power,p,id);}
+    if(evolved&&s.zones.length<300)s.zones.push({x:target.x,y:target.y,r:30,damage:Math.ceil(power/2),until:s.tick+90,nextTick:s.tick+1,sourceWeapon:id});
   }else if(w.pattern==="melee"){
     const half=w.half+(evolved?.6:0),reach=range+(evolved?24:0);
     if(s.effects.length<300)s.effects.push({x:p.x,y:p.y,angle:a,range:reach,half,until:s.tick+10,kind:"prod"});
@@ -1208,14 +1215,14 @@ function firePattern(s,w,target,power,a,range,rank,evolved){
       hurtEnemy(s,e,power,p);
       if(!e.dead&&e.type!=="elite"&&e.type!=="queen"){e.stunUntil=s.tick+w.stun;if(isRoster(e.type)){e.rWindup=0;e.rTicks=0;}}}
   }else if(w.pattern==="zone"){
-    if(s.zones.length<300)s.zones.push({x:target.x,y:target.y,r:w.zoneR+(evolved?20:0),damage:power,until:s.tick+w.zoneTicks+rank*10,nextTick:s.tick+1});
+    if(s.zones.length<300)s.zones.push({x:target.x,y:target.y,r:w.zoneR+(evolved?20:0),damage:power,until:s.tick+w.zoneTicks+rank*10,nextTick:s.tick+1,sourceWeapon:id});
   }
 }
 function explode(s,b){
   if(heroBlastFactor(s)!==1)b={...b,blast:b.blast*heroBlastFactor(s)};
   signalField(s,"blast",b.x,b.y);
   if(s.effects.length<300)s.effects.push({x:b.x,y:b.y,angle:0,range:b.blast,half:Math.PI,until:s.tick+12,...(b.kind==="grenade"?{kind:"grenade_burst"}:{})});
-  for(const e of s.enemies)if(!e.dead&&dist(b,e)<=b.blast+e.r&&clearLine(s.grid,b,e)){hurtEnemy(s,e,b.damage,b);if(e.dead&&s.stats)s.stats.explosive++;}
+  for(const e of s.enemies)if(!e.dead&&dist(b,e)<=b.blast+e.r&&clearLine(s.grid,b,e)){hurtEnemy(s,e,b.damage,b,b.sourceWeapon);if(e.dead&&s.stats)s.stats.explosive++;}
   releaseFragments(s,b);
 }
 // The orange sector uses the same radius and aperture as the damage check.
@@ -1625,6 +1632,7 @@ function stepEndlessElites(s,seconds){
 // A frame can stop at a deadline or a choice screen before its ordinary source
 // update. Expiration still belongs to that simulated tick, not to the next frame.
 function expireRunSources(s){
+  stepSasDefense(s,sceneOf(s).doors,(a,b)=>clearLine(s.grid,a,b),false);
   expireUtilityState(s);
   syncCounterfire(s);
   for(const key of ["zones","acid","effects"])s[key]=s[key].filter(item=>item.until>s.tick);
@@ -1779,7 +1787,7 @@ export function step(s,input={}){
   for(let bi=0;bi<projectileCount;bi++){const b=s.bullets[bi];if(b.life<=0)continue;const px=b.x,py=b.y;b.x+=b.vx/TICK;b.y+=b.vy/TICK;b.life--;
     if(b.kind==="grenade"){if(!floor(s.grid,b.x,b.y)){b.x=px;b.y=py;b.life=0;}if(s.enemies.some(e=>!e.dead&&dist(b,e)<e.r+3))b.life=0;if(b.life<=0)explode(s,b);continue;}
     if(!floor(s.grid,b.x,b.y)){signalField(s,"metal",px,py,Math.atan2(b.vy,b.vx));if(tryRicochet(s,b,px,py))continue;b.life=0;continue;}
-    for(const e of s.enemies)if(!e.dead&&dist(b,e)<e.r+3&&!(b.hitIds||[]).includes(e.id)){signalField(s,e.type==="security_synth"?"metal":"acid",e.x,e.y,Math.atan2(b.vy,b.vx));hurtEnemy(s,e,b.damage,{x:e.x-b.vx,y:e.y-b.vy});if(b.kind==="fragment"&&e.dead&&s.stats)s.stats.explosive++;if(b.pierce>0){b.pierce--;b.hitIds.push(e.id);}else b.life=0;break;}
+    for(const e of s.enemies)if(!e.dead&&dist(b,e)<e.r+3&&!(b.hitIds||[]).includes(e.id)){signalField(s,e.type==="security_synth"?"metal":"acid",e.x,e.y,Math.atan2(b.vy,b.vx));hurtEnemy(s,e,b.damage,{x:e.x-b.vx,y:e.y-b.vy},b.sourceWeapon);if(b.kind==="fragment"&&e.dead&&s.stats)s.stats.explosive++;if(b.pierce>0){b.pierce--;b.hitIds.push(e.id);}else b.life=0;break;}
   }
   s.bullets=s.bullets.filter(b=>b.life>0);
   s.mines=s.mines.filter(m=>{if(s.tick>=m.until)return false;if(s.tick>=m.armAt&&s.enemies.some(e=>!e.dead&&dist(m,e)<35+e.r&&clearLine(s.grid,m,e))){if(floor(s.grid,m.x,m.y))explode(s,m);return false;}return true;});
@@ -1792,7 +1800,7 @@ export function step(s,input={}){
     for(const e of s.enemies)if(!e.dead&&dist(z,e)<=z.r+e.r&&clearLine(s.grid,z,e)){
       if(z.kind==="fire"){fireHits??=new Set();if(fireHits.has(e.id))continue;fireHits.add(e.id);}
       if(z.kind==="flare_orbit"){orbitHits??=new Set();if(orbitHits.has(e.id))continue;orbitHits.add(e.id);}
-      hurtEnemy(s,e,z.damage,z);
+      hurtEnemy(s,e,z.damage,z,z.sourceWeapon);
     }
   }
   // Reserve the line of attack across the horde. Others keep chasing and can
@@ -2259,7 +2267,8 @@ export function step(s,input={}){
   const magnet=s.tick<s.magnetUntil;
   s.drops=s.drops.filter(o=>{const d=dist(o,p);if(magnet||d<48*(1+permanentBonus(s,"magnet"))*pickupFactor(s)&&clearLine(s.grid,o,p)){p.xp+=o.xp;return false;}return true;});
   if(s.state==="dead"){finishDeadStep(s);return;}
-  if(input.interact && survival){if(!s.terminal.activated&&dist(p,s.terminal)<48&&clearLine(s.grid,p,s.terminal)){s.terminal.activated=true;signalField(s,"radio",s.terminal.x,s.terminal.y);event(s,"Relais activé.");}else if(!interactCache(s))evolve(s);}
+  stepSasDefense(s,bulkheadDefs,(a,b)=>clearLine(s.grid,a,b));
+  if(input.interact && survival){if(!s.terminal.activated&&dist(p,s.terminal)<48&&clearLine(s.grid,p,s.terminal)){s.terminal.activated=true;recordNoisyObjective(s,'relay');signalField(s,"radio",s.terminal.x,s.terminal.y);event(s,"Relais activé.");}else if(!interactCache(s))evolve(s);}
   else if(input.interact&&isQueenSite(s.missionId))evolve(s);
   const extraction=usesExtractionHold(s.missionId)?stepExtractionHold(s,canExtract(s),input.interact):null;
   if(extraction==="started")event(s,"Extraction engagée : restez 30 secondes dans le pad.");
@@ -2271,4 +2280,4 @@ export function step(s,input={}){
     signalField(s,"rankUp",p.x,p.y);
     s.state="upgrade";}
 }
-export function snapshot(s){return JSON.stringify({tick:s.tick,rng:s.rng,p:s.p,enemies:s.enemies,bullets:s.bullets,drops:s.drops,acid:s.acid,state:s.state,kills:s.kills,bossSpawned:s.bossSpawned,bossDefeated:s.bossDefeated,sentries:s.sentries,deployReady:s.deployReady,chests:s.chests,chestRewards:s.chestRewards,pendingChest:s.pendingChest,evolved:s.evolved,terminal:s.terminal,doors:s.doors,doorPressure:s.doorPressure,extractionHold:s.extractionHold,weaponId:s.weaponId,specialization:s.specialization,enemyShots:s.enemyShots,effects:s.effects,supportWeapons:s.supportWeapons,extraPassives:s.extraPassives,zones:s.zones,mines:s.mines,strikes:s.strikes,radarUntil:s.radarUntil,radarRange:s.radarRange,acidShieldUntil:s.acidShieldUntil,eliteMilestones:s.eliteMilestones,missionId:s.missionId,difficulty:s.difficulty,crewId:s.crewId,passiveState:s.passiveState,station:s.station,noisemaker:s.noisemaker,fieldCase:s.fieldCase,requisitionRefresh:s.requisitionRefresh,levelTools:s.levelTools,meta:s.meta,stats:s.stats,operationStats:s.operationStats,rules:s.rules,chamber:s.chamber,betty:s.betty,queen:s.queen,containment:s.containment,warriorDrill:s.warriorDrill,drillWave:s.drillWave,archiveRemains:s.archiveRemains,warriorRemains:s.warriorRemains,cacheTerminals:s.cacheTerminals,alarmUntil:s.alarmUntil});}
+export function snapshot(s){return JSON.stringify({tick:s.tick,rng:s.rng,p:s.p,enemies:s.enemies,bullets:s.bullets,drops:s.drops,acid:s.acid,state:s.state,kills:s.kills,bossSpawned:s.bossSpawned,bossDefeated:s.bossDefeated,sentries:s.sentries,deployReady:s.deployReady,chests:s.chests,chestRewards:s.chestRewards,pendingChest:s.pendingChest,evolved:s.evolved,terminal:s.terminal,doors:s.doors,doorPressure:s.doorPressure,sasDefense:s.sasDefense,extractionHold:s.extractionHold,weaponId:s.weaponId,specialization:s.specialization,enemyShots:s.enemyShots,effects:s.effects,supportWeapons:s.supportWeapons,extraPassives:s.extraPassives,zones:s.zones,mines:s.mines,strikes:s.strikes,radarUntil:s.radarUntil,radarRange:s.radarRange,acidShieldUntil:s.acidShieldUntil,eliteMilestones:s.eliteMilestones,missionId:s.missionId,difficulty:s.difficulty,crewId:s.crewId,passiveState:s.passiveState,station:s.station,noisemaker:s.noisemaker,fieldCase:s.fieldCase,requisitionRefresh:s.requisitionRefresh,levelTools:s.levelTools,meta:s.meta,stats:s.stats,operationStats:s.operationStats,rules:s.rules,alertState:s.alertState,chamber:s.chamber,betty:s.betty,queen:s.queen,containment:s.containment,warriorDrill:s.warriorDrill,drillWave:s.drillWave,archiveRemains:s.archiveRemains,warriorRemains:s.warriorRemains,cacheTerminals:s.cacheTerminals,alarmUntil:s.alarmUntil});}

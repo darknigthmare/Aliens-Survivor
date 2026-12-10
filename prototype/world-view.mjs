@@ -12,9 +12,10 @@ import {hadley} from "./world-hadley.mjs";
 import {hadleyHorde,chooseHorde,HORDE_UPGRADES,hordeNeeded,HORDE} from "./world-horde.mjs";
 import {otherWorlds} from "./world-sites.mjs";
 import {VEHICLE_TYPES} from "./world-vehicles.mjs";
-import {beginWorld,decodeWorld,encodeWorld,activeVehicle,actor,getZone,interact,boardOrLeave,flight,stepWorld,nearbyAction,vehicleNear,nextGoal,routePortal,objectivePoint,operationsLinked} from "./world-engine.mjs";
+import {beginWorld,decodeWorld,encodeWorld,LEGACY_WORLD_ACCESS_VERSION,activeVehicle,actor,getZone,interact,boardOrLeave,flight,stepWorld,nearbyAction,vehicleNear,nextGoal,routePortal,objectivePoint,operationsLinked} from "./world-engine.mjs";
 import {loadWorldArt,drawScene,drawChart,mapProjection} from "./world-render.mjs";
-import {loadProfile,saveProfile,recordPlaceDossiers} from "./meta.mjs";
+import {loadProfile,saveProfile,recordPlaceDossiers,PROFILE_KEY,PROFILE_BACKUP_KEY} from "./meta.mjs";
+import {worldAccess} from "./progression.mjs";
 import {worldDossier,zoneDossier} from "./dossier-sheets.mjs";
 import {hordeOrders} from "./horde-navigation.mjs";
 
@@ -28,6 +29,9 @@ prepareOfflineNavigation(()=>{
 });
 prepareFieldAudio();
 const worlds=[hadley,hadleyHorde,...otherWorlds], $=id=>document.getElementById(id);
+function accessProfile(){try{return loadProfile(localStorage).profile;}catch{return loadProfile(null).profile;}}
+let profile=accessProfile(),activeAccess={allowed:true,reason:"",legacyResume:false},accessNotice="";
+const worldGate=(site,run=null)=>worldAccess(profile,site.id,{legacyResume:run?.worldId===site.id&&run.accessVersion===LEGACY_WORLD_ACCESS_VERSION});
 const firstWorld=worlds.find(w=>w.id===new URL(location.href).searchParams.get("monde"))||hadley;
 const screen=$("screen"),ctx=screen.getContext("2d"),keys=new Set(),touches=new Map(),art=loadWorldArt(firstWorld);
 const pauseMenu=$("field-pause");
@@ -37,6 +41,23 @@ let trackerViewer,fieldPad=null,padInUse=false,lastPaint=-Infinity;
 let saveBaseline=null, saveProblem="", storageFailed=false;
 let world,s,camera,paused=false,choice="next",custom=null,points=[],lastTime=0,acc=0,lastHud=0,lastSave=0,toastUntil=0,pointer=null,mouseFire=false;
 const key=id=>"aliens-survivor-expedition-1-"+id;
+function savedWorld(site){try{const raw=localStorage.getItem(key(site.id));return {raw,run:raw===null?null:decodeWorld(raw,site)};}catch{return {raw:null,run:null};}}
+function refreshWorldChoices(){
+  const freshHorde=worldGate(hadleyHorde);
+  if(freshHorde.allowed)accessNotice="";
+  for(const opt of $("world-select").options){
+    const site=worlds.find(w=>w.id===opt.value),saved=site===world?s:savedWorld(site).run,gate=worldGate(site,saved);
+    opt.disabled=!gate.allowed;opt.textContent=site.name+(gate.legacyResume?" · Ancienne partie":gate.allowed?"":" · Verrouillée");
+    opt.title=gate.reason;
+  }
+  const reason=accessNotice||(activeAccess.legacyResume?"Reprise de l’ancienne partie autorisée. Pour recommencer : "+freshHorde.reason:freshHorde.reason);
+  $("world-access-note").textContent=reason;$("world-access-note").hidden=!reason;
+}
+function checkWorldAccess(){
+  profile=accessProfile();activeAccess=worldGate(world,s);
+  if(!activeAccess.allowed){accessNotice=activeAccess.reason;paused=true;clearInputs();acc=0;if(!pauseMenu.open)openPause();}
+  refreshWorldChoices();return activeAccess.allowed;
+}
 const option=(node,value,label)=>node.add(new Option(label,value));
 function note(message){
   if(!message)return;
@@ -48,7 +69,7 @@ function protectSave(reason){
   saveProblem=reason;paused=true;clearInputs();hud();
 }
 function persist(report=false){
-  if(saveProblem)return;
+  if(saveProblem||!checkWorldAccess())return;
   try{
     const id=key(world.id);
     if(localStorage.getItem(id)!==saveBaseline){protectSave("changed");return;}
@@ -62,14 +83,19 @@ function persist(report=false){
   }
 }
 function load(worldNext,reset=false,reload=false){
+  profile=accessProfile();
+  const saved=savedWorld(worldNext),gate=worldGate(worldNext,reset?null:saved.run);
+  if(!gate.allowed){
+    if(!s)load(hadley);
+    accessNotice=gate.reason;$("world-select").value=world.id;paused=true;clearInputs();acc=0;openPause();refreshWorldChoices();hud();return false;
+  }
   if(s&&!reset&&!reload)persist();
-  world=worldNext;let restored=null;
+  world=worldNext;const restored=reset?null:saved.run;activeAccess=gate;accessNotice="";
   pauseMenu.close();
   $("pause-feedback").textContent="";
   $("toast").textContent="";toastUntil=0;
   saveProblem="";saveBaseline=null;
-  try{saveBaseline=localStorage.getItem(key(world.id));}catch{}
-  if(!reset && saveBaseline!==null)restored=decodeWorld(saveBaseline,world);
+  saveBaseline=saved.raw;
   s=restored||beginWorld(world);choice="next";custom=null;paused=false;pointer=null;acc=0;
   document.querySelector('[data-hold="fire"]').hidden=!!world.unarmed||!!world.horde;
   document.querySelector('[data-hold="fire"]').textContent=world.survey?"Sonde PUP":"Tirer";
@@ -86,10 +112,11 @@ function load(worldNext,reset=false,reload=false){
   const url=new URL(location.href);url.searchParams.set("monde",world.id);
   try{history.replaceState(null,"",url);}catch{}
   $("zone-select").replaceChildren();for(const z of world.zones)option($("zone-select"),z.id,z.name);
-  destinations();hud();
+  destinations();refreshWorldChoices();hud();
   if(!reset && saveBaseline!==null && !restored)protectSave("invalid");
   else if(reset)persist();
   else if(restored)note(restored.result==="playing"?"Expédition reprise.":"Bilan de l’expédition.");
+  return true;
 }
 function destinations(){
   points=[];
@@ -228,14 +255,16 @@ function hud(){
     s.result==="complete"&&s.zone==="betty-cockpit"?"Attaches rétractées. La Betty s’est séparée de l’Auriga.":
     s.result==="complete"?"Expédition terminée.":s.result==="lost"?"Équipe hors de combat. Recommencez l’expédition.":"";
   $("save").textContent=saveProblem==="changed"?"Recharger la sauvegarde":"Sauvegarder";
-  $("save").disabled=saveProblem==="invalid";
-  $("resume").disabled=!!saveProblem || s.result!=="playing";
+  $("save").disabled=saveProblem==="invalid"||!activeAccess.allowed;
+  $("resume").disabled=!!saveProblem || s.result!=="playing"||!activeAccess.allowed;
+  $("restart").disabled=!worldGate(world).allowed;
+  $("restart").title=worldGate(world).reason;
   if((saveProblem || s.result!=="playing") && !pauseMenu.open && !$("atlas").open && !$("confirm").open)openPause();
   $("pause-title").textContent=saveProblem?"Journal verrouillé":s.result==="complete"?"Extraction réussie":s.result==="lost"?"Signal perdu":"En pause";
   $("telemetry").textContent=v?Math.round(Math.abs(v.speed)*3.6)+" km/h":Math.round(pos.x)+" E / "+Math.round(pos.y)+" S";
 }
 function action(name){
-  if($("atlas").open||$("confirm").open||paused||s.horde?.offers.length)return;
+  if($("atlas").open||$("confirm").open||paused||s.horde?.offers.length||!checkWorldAccess())return;
   const before=s.zone,count=s.checked.length,phase=s.operations?.phase;
   const msg=name==="board"?boardOrLeave(world,s):name==="fly"?flight(world,s):name==="tracker"?toggleTracker(world,s):interact(world,s);
   if(msg)note(msg);
@@ -250,11 +279,12 @@ function openPause(){
   $("pause-feedback").textContent="";
   for(const panel of pauseMenu.querySelectorAll("details"))panel.open=false;
   refreshOptions();
+  refreshWorldChoices();
   pauseMenu.showModal();
   if($("resume").disabled)$("world-select").focus();
 }
 function resume(){
-  if(saveProblem || s.result!=="playing")return;
+  if(saveProblem || s.result!=="playing"||!checkWorldAccess())return;
   paused=false;clearInputs();acc=0;
   pauseMenu.close();hud();screen.focus({preventScroll:true});
 }
@@ -321,7 +351,7 @@ $("zone-select").onchange=fitMap;$("waypoint").onchange=e=>{choice=e.target.valu
 $("world-select").onchange=e=>load(worlds.find(w=>w.id===e.target.value));
 $("resume").onclick=resume;$("pause-map").onclick=openMap;$("map").onclick=openMap;$("close-map").onclick=()=>$("atlas").close();$("pause").onclick=togglePause;
 $("save").onclick=()=>{if(saveProblem==="changed")load(world,false,true);else persist(true);};
-$("restart").onclick=()=>{clearInputs();$("confirm").showModal();};$("cancel").onclick=()=>$("confirm").close();
+$("restart").onclick=()=>{profile=accessProfile();if(!worldGate(world).allowed){accessNotice=worldGate(world).reason;refreshWorldChoices();return;}clearInputs();$("confirm").showModal();};$("cancel").onclick=()=>$("confirm").close();
 $("reset").onclick=()=>{$("confirm").close();load(world,true);};
 pauseMenu.addEventListener("cancel",e=>{e.preventDefault();resume();});
 for(const d of document.querySelectorAll("dialog"))d.addEventListener("close",()=>{
@@ -366,7 +396,9 @@ addEventListener("blur",clearInputs);addEventListener("pagehide",()=>persist());
 addEventListener("storage",event=>{
   if(event.storageArea===localStorage && (event.key===null || event.key===key(world.id)) &&
      localStorage.getItem(key(world.id))!==saveBaseline)protectSave("changed");
+  if(event.key===null||event.key===PROFILE_KEY||event.key===PROFILE_BACKUP_KEY){checkWorldAccess();hud();}
 });
+for(const name of ["focus","pageshow"])addEventListener(name,()=>{checkWorldAccess();hud();});
 document.addEventListener("visibilitychange",()=>{clearInputs();if(document.hidden){persist();acc=0;}});
 function pollFieldPad(){
   fieldPad=readExpeditionPad();
@@ -409,7 +441,7 @@ function frame(now){
  recordPlaces();
  pollFieldPad();
  const dt=Math.min(.08,(now-(lastTime||now))/1000);lastTime=now;
- const live=!paused&&!document.hidden&&!$("atlas").open&&!$("confirm").open&&s.result==="playing";
+ const live=activeAccess.allowed&&!paused&&!document.hidden&&!$("atlas").open&&!$("confirm").open&&s.result==="playing";
  if(live){
    acc+=dt;const cmd=command(),phase=s.operations?.phase;
    while(acc>=1/60){stepWorld(world,s,cmd,1/60);acc-=1/60;}

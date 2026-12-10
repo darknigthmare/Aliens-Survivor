@@ -66,7 +66,7 @@ test("revision-2 film grids and legacy simulation retain their golden bytes apar
     assert.equal(hash(s.grid),gridHash,id+" grid");
     for(let n=0;n<600;n++){if(s.state==="upgrade")choose(s,s.offers[0]);step(s);}
     // Colonial, no closed door and no withdrawal: the historical simulation still
-    // matches after removing the additive v1.30/v1.31 schema fields.
+    // matches after removing the documented additive v1.30–v1.32 schema fields.
     const legacySnapshot=JSON.parse(snapshot(s));
     assert.equal(legacySnapshot.difficulty,"colonial");
     assert.equal(legacySnapshot.extractionHold,-1);
@@ -74,6 +74,9 @@ test("revision-2 film grids and legacy simulation retain their golden bytes apar
     assert.deepEqual(legacySnapshot.chestRewards,{credits:0,damage:0,score:0,bosses:0});
     assert.equal(legacySnapshot.pendingChest,null);
     assert.equal(legacySnapshot.acidShieldUntil,0);
+    assert.equal(s.accessVersion,133,"deployment provenance is saved metadata");
+    assert.equal(JSON.parse(serializeRun(s)).run.accessVersion,133);
+    assert.equal(Object.hasOwn(legacySnapshot,"accessVersion"),false,"provenance is excluded from the simulation snapshot");
     assert.equal(legacySnapshot.passiveState.secondWindUsed,false);
     assert.ok(Number.isInteger(legacySnapshot.passiveState.lastDamageAt)&&legacySnapshot.passiveState.lastDamageAt>=-1&&legacySnapshot.passiveState.lastDamageAt<=s.tick);
     delete legacySnapshot.difficulty;
@@ -88,6 +91,15 @@ test("revision-2 film grids and legacy simulation retain their golden bytes apar
       if(slot.aimLock!==undefined){assert.ok(validAimLock(slot.aimLock,s.tick,s.nextId));delete slot.aimLock;}
     }
     delete legacySnapshot.acidShieldUntil;
+    // These old ten-second film fixtures have no noisy objectives, burned eggs
+    // or defended sas. Preserve their combat bytes; remove only proved additive observations.
+    assert.equal(legacySnapshot.alertState,null);delete legacySnapshot.alertState;
+    assert.deepEqual(legacySnapshot.sasDefense,{doorId:null,ticks:0,bestTicks:0});delete legacySnapshot.sasDefense;
+    assert.equal(legacySnapshot.stats.burnedEggs,0);delete legacySnapshot.stats.burnedEggs;
+    const equipped=new Set([s.weaponId,...s.supportWeapons.map(w=>w.weaponId)]);
+    for(const item of [...legacySnapshot.bullets,...legacySnapshot.zones])if(item.sourceWeapon!==undefined){
+      assert.ok(equipped.has(item.sourceWeapon));delete item.sourceWeapon;
+    }
     assert.equal(hash(JSON.stringify(legacySnapshot)),runHash,id+" simulation");
     const back=restoreRun(serializeRun(s));assert.equal(back.sector.revision,2);assert.equal(hash(back.grid),gridHash);
     assert.equal(snapshot(back),snapshot(s));

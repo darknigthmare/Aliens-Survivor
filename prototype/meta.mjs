@@ -1,15 +1,20 @@
 import {HUNT,HUNT_UNLOCK,HUNT_SUCCESS,isHunt} from "./hunt.mjs";
+import {alertCreditBase,dynamicCreditUnits} from "./dynamic-alert.mjs";
 import {ENDLESS_MISSION,ENDLESS_UNLOCK,isEndless} from "./endless.mjs";
 import {FILM_MISSIONS} from "./franchise-roster.mjs";
 import {cleanOperation} from "./operation-stats.mjs";
+import {SAS_DEFENSE} from "./success-stats.mjs";
+import {usesDoorPressure} from "./door-pressure.mjs";
 import {DEFAULT_DIFFICULTY,difficultyDefinition,difficultyOf} from "./difficulty.mjs";
+import {newProgression,validProgression,recordProgress,rainUnlocked,hasLegacyAccess} from "./progression.mjs";
+export {CHAPTERS,chapterForMission,chapterUnlocked,missionAccess,profileAccessReason,worldAccess,recordProgress,hasLegacyAccess,isLegacyAccess} from "./progression.mjs";
 // Méta-progression du prototype v1.23 (bible 22, BL-COH-07).
 // Profil local : crédits de réquisition, réquisitions permanentes remboursables, déblocages par succès.
 // Aucun serveur, aucune monnaie premium. Les valeurs sont des réglages de prototype.
 
 export const PROFILE_KEY = "aliens-survivor-profile-v1";
 export const PROFILE_BACKUP_KEY = PROFILE_KEY + ".backup";
-export const PROFILE_VERSION = 3;
+export const PROFILE_VERSION = 4;
 import {DIRECTIVES, DIRECTIVE_IDS, MAX_DIRECTIVES, MAX_ALERT, ALERT} from "./rules.mjs";
 
 // Missions recevant les réquisitions permanentes (22 §1–2). Infini ne rapporte que du score.
@@ -46,14 +51,15 @@ export const UNLOCKS = Object.freeze([
   {id:HUNT_SUCCESS,label:"Chasseur de Reine",condition:"Neutraliser la Reine puis extraire du contrat Chasse"},
   {id: ENDLESS_UNLOCK, label: "Infini · Hadley’s Hope", condition: "Extraire de la Survie de Hadley’s Hope (30 min)"},
   {id: "crew:marine", label: "Marine colonial", condition: "Disponible dès le départ", start: true},
-  {id: "crew:rain_carradine", label: "Rain Carradine", condition: "Disponible d'office en Archives (le chapitre Romulus n'existe pas encore)", start: true},
+  {id: "crew:rain_carradine", label: "Rain Carradine", condition: "Débloquer le chapitre Romulus"},
   {id: "crew:dwayne_hicks", label: "Dwayne Hicks", condition: "Extraire une fois (Extraction ou Survie)"},
   {id: "crew:jenette_vasquez", label: "Jenette Vasquez", condition: "Éliminer 15 élites en une partie"},
   {id: "crew:mark_drake", label: "Mark Drake", condition: "Atteindre le rang 8 du M56"},
   {id: "crew:william_hudson", label: "William Hudson", condition: "Survivre 10 min avec le détecteur équipé"},
   {id: "crew:ellen_ripley", label: "Ellen Ripley", condition: "Vaincre la Reine (Chambre de la Reine)"},
   {id: "weapon:weapon_m56", label: "M56 (arme de départ)", condition: "Atteindre le niveau 20"},
-  {id: "weapon:weapon_m240", label: "M240 (arme de départ)", condition: "Détruire 30 œufs en une partie"},
+  {id: "weapon:weapon_m240", label: "M240 (arme de départ)", condition: "Brûler 30 œufs en une partie"},
+  {id: "weapon:weapon_sentry", label: "Sentinelle (arme de départ)", condition: "Tenir le même sas sous menace pendant 60 s consécutives"},
   // v1.26 (BL-COH-41) : conditions ORIGINALES (ORI) des 10 héros et classes v1.25, liées à leur rôle.
   // Apone, Frost, Dietrich et Gorman suivent les conditions déjà écrites en 22 §4 ; les autres sont ORI.
   {id: "crew:sergeant_apone", label: "Sergent Apone", condition: "Extraire (Survie ou Extraction) avec 6 armes équipées"},
@@ -77,10 +83,18 @@ export const LOCKED_MISSIONS = new Set(["mission_survival", "mission_survival_ap
 export function newProfile() {
   return {version: PROFILE_VERSION, credits: 0, earned: 0, ranks: Object.fromEntries(REQUISITIONS.map(r => [r.id, 0])),
     unlocks: [...START_UNLOCKS], runs: 0, bestScore: 0, lastRun: null,
-    dossiers: [], daily: {date: "", best: 0}, choices: {directives: [], alert: 0, difficulty: DEFAULT_DIFFICULTY}};
+    dossiers: [], daily: {date: "", best: 0}, choices: {directives: [], alert: 0, difficulty: DEFAULT_DIFFICULTY},progression:newProgression()};
 }
 // v1 → v2 (v1.24) : dossiers, défi quotidien, choix de directives et d'alerte. Migration non destructive (22 §9).
 export function migrateProfile(p) {
+  if(!p||typeof p!=="object"||Array.isArray(p)||![1,2,3].includes(p.version))return p;
+  // Validate the old shape before granting its formerly open content. A corrupt current
+  // profile is not a legacy profile, and a missing profile always uses newProfile().
+  const keys=Object.keys(p).sort().join();
+  const v1Keys="bestScore,credits,earned,lastRun,ranks,runs,unlocks,version";
+  const oldKeys="bestScore,choices,credits,daily,dossiers,earned,lastRun,ranks,runs,unlocks,version";
+  if(keys!==(p.version===1?v1Keys:oldKeys))return p;
+  if(p.version===2&&(!p.choices||typeof p.choices!=="object"||Array.isArray(p.choices)||Object.keys(p.choices).sort().join()!=="alert,directives"))return p;
   const legacy=p&&[1,2].includes(p.version);
   const fields=legacy&&typeof p.lastRun==="string"?p.lastRun.split(":"):[];
   const counters=fields.length===8&&[1,4,5].every(i=>/^(0|[1-9]\d*)$/.test(fields[i])&&Number.isSafeInteger(Number(fields[i])));
@@ -90,29 +104,35 @@ export function migrateProfile(p) {
     p={...p, version: 2, dossiers: [], daily: {date: "", best: 0}, choices: {directives: [], alert: 0}};
   }
   if(p&&typeof p==="object"&&p.version===2)p={...p,version:3,choices:{...p.choices,difficulty:DEFAULT_DIFFICULTY}};
+  if(!validProfileFields(p,true))return p;
   if(p?.version===3&&Array.isArray(p.unlocks)&&p.unlocks.includes("crew:ellen_ripley")&&!p.unlocks.includes(HUNT_UNLOCK))p={...p,unlocks:[...p.unlocks,HUNT_UNLOCK]};
   if(hadleyWin&&Array.isArray(p?.unlocks)&&!p.unlocks.includes(ENDLESS_UNLOCK))p={...p,unlocks:[...p.unlocks,ENDLESS_UNLOCK]};
-  return p;
+  return {...p,version:PROFILE_VERSION,progression:newProgression(true)};
 }
 export const DOSSIER_CAP = 300;
 const DOSSIER_RE = /^(enemy|weapon|evolution|place):[a-z0-9_:]{1,60}$/;
 
 const integer = v => Number.isSafeInteger(v) && v >= 0;
 export function validProfile(p) {
+  return validProfileFields(p,false);
+}
+function validProfileFields(p,legacy) {
   if (!p || typeof p !== "object" || Array.isArray(p)) return false;
-  if (Object.keys(p).sort().join() !== "bestScore,choices,credits,daily,dossiers,earned,lastRun,ranks,runs,unlocks,version") return false;
+  if (Object.keys(p).sort().join() !== (legacy?"bestScore,choices,credits,daily,dossiers,earned,lastRun,ranks,runs,unlocks,version":"bestScore,choices,credits,daily,dossiers,earned,lastRun,progression,ranks,runs,unlocks,version")) return false;
+  if(!legacy&&!validProgression(p.progression))return false;
   if (!Array.isArray(p.dossiers) || p.dossiers.length > DOSSIER_CAP || new Set(p.dossiers).size !== p.dossiers.length || !p.dossiers.every(id => typeof id === "string" && DOSSIER_RE.test(id))) return false;
   const d = p.daily, c = p.choices;
   if (!d || typeof d !== "object" || Object.keys(d).sort().join() !== "best,date" || typeof d.date !== "string" || (d.date && !/^\d{4}-\d{2}-\d{2}$/.test(d.date)) || !integer(d.best)) return false;
   if (!c || typeof c !== "object" || Object.keys(c).sort().join() !== "alert,difficulty,directives" || !difficultyDefinition(c.difficulty) || !Number.isSafeInteger(c.alert) || c.alert < 0 || c.alert > MAX_ALERT) return false;
   if (!Array.isArray(c.directives) || c.directives.length > MAX_DIRECTIVES || new Set(c.directives).size !== c.directives.length || !c.directives.every(id => DIRECTIVE_IDS.includes(id) && p.unlocks?.includes?.("directive:" + id))) return false;
-  if (p.version !== PROFILE_VERSION || ![p.credits, p.earned, p.runs, p.bestScore].every(integer)) return false;
+  if (p.version !== (legacy?3:PROFILE_VERSION) || ![p.credits, p.earned, p.runs, p.bestScore].every(integer)) return false;
   if (!p.ranks || typeof p.ranks !== "object" || Object.keys(p.ranks).sort().join() !== REQUISITIONS.map(r => r.id).sort().join()) return false;
   if (!REQUISITIONS.every(r => integer(p.ranks[r.id]) && p.ranks[r.id] <= r.ranks)) return false;
   // Crédits dépensés + disponibles = gagnés : le remboursement intégral est exact (22 §10).
   if (p.credits + totalSpent(p) !== p.earned) return false;
   if (!Array.isArray(p.unlocks) || new Set(p.unlocks).size !== p.unlocks.length || !p.unlocks.every(id => UNLOCK_IDS.has(id))) return false;
   if (!START_UNLOCKS.every(id => p.unlocks.includes(id))) return false;
+  if(legacy&&!p.unlocks.includes("crew:rain_carradine"))return false;
   return p.lastRun === null || typeof p.lastRun === "string" && p.lastRun.length <= 200;
 }
 export const totalSpent = p => REQUISITIONS.reduce((sum, r) => sum + spentOn(r.id, p.ranks[r.id]), 0);
@@ -178,10 +198,11 @@ export function runCredits(s) {
   if(isEndless(s.missionId))return 0;
   // Le défi quotidien ne rapporte qu'un score (22 §1 : seed partagée, classement local).
   if ((!META_MISSIONS.has(s.missionId)&&!isHunt(s.missionId)) || s.rules?.daily) return 0;
-  const base = Math.floor((s.stats?.tier ?? s.kills) / 5) + objectives(s) * 50 + Math.floor(seconds(s) / 60) * 10;
+  const base=alertCreditBase(s);
   // Convoi APC (v1.24) : crédits ×1,2 pour une partie de 40 min.
   const convoy = s.missionId === "mission_survival_apc" ? 1.2 : 1;
-  return Math.floor((s.state === "won" ? base * 2 : base) * (1 + ALERT.credits * alertOf(s)) * convoy)+(isHunt(s.missionId)&&s.state==="won"?HUNT.victoryCredits:0)+(s.chestRewards?.credits??0);
+  const multiplier=(s.state==="won"?2:1)*convoy;
+  return Math.floor((s.state === "won" ? base * 2 : base) * (1 + ALERT.credits * alertOf(s)) * convoy+dynamicCreditUnits(s)*ALERT.credits*multiplier)+(isHunt(s.missionId)&&s.state==="won"?HUNT.victoryCredits:0)+(s.chestRewards?.credits??0);
 }
 const hasWeapon = (s, id) => s.weaponId === id || s.supportWeapons?.some(w => w.weaponId === id);
 const weaponRank = (s, id) => s.weaponId === id ? s.p.rank : s.supportWeapons?.find(w => w.weaponId === id)?.rank ?? 0;
@@ -211,7 +232,8 @@ export function earnedUnlocks(s) {
   if (s.kills >= 1500) got.push("crew:class_scout");
   if ((s.supportWeapons ?? []).some(w => w.rank >= 8)) got.push("crew:class_tech");
   if (s.p.level >= 20) got.push("weapon:weapon_m56");
-  if ((s.stats?.eggs ?? 0) >= 30) got.push("weapon:weapon_m240");
+  if ((s.stats?.burnedEggs ?? 0) >= 30) got.push("weapon:weapon_m240");
+  if (usesDoorPressure(s.missionId) && s.sasDefense?.bestTicks===SAS_DEFENSE.ticks) got.push("weapon:weapon_sentry");
   if (s.tick >= 600 * 60) got.push("directive:silence");
   if (s.kills >= 1000) got.push("directive:munitions");
   if (got.includes("weapon:weapon_m240")) got.push("directive:flamme");
@@ -244,6 +266,7 @@ export function settleRun(profile, s) {
     profile.runs++;profile.bestScore=Math.max(profile.bestScore,score);profile.lastRun=sig;
     return {credits:0,score,unlocked:[],dossiers:[],daily:null};
   }
+  const progress=recordProgress(profile,s);
   const earned = earnedUnlocks(s);
   // Déblocages chaînés : M240 ou Hicks obtenus plus tôt ouvrent aussi leur directive.
   if (profile.unlocks.includes("weapon:weapon_m240")) earned.push("directive:flamme");
@@ -258,7 +281,7 @@ export function settleRun(profile, s) {
   profile.lastRun = sig;
   profile.dossiers.push(...found);
   if (s.rules?.daily) profile.daily = {date: s.rules.daily, best: profile.daily.date === s.rules.daily ? Math.max(profile.daily.best, score) : score};
-  return {credits, score, unlocked, dossiers: found, daily: s.rules?.daily ? profile.daily : null};
+  return {credits, score, unlocked:[...progress.unlocked,...unlocked], dossiers: found, daily: s.rules?.daily ? profile.daily : null};
 }
 // v1.26 (BL-COH-06c) : Dossiers de lieux de l'Exploration libre. Ajoute seulement des identifiants
 // de lieu valides : ni crédit, ni XP, ni déblocage (le mode bonus ne fait pas progresser).
@@ -272,10 +295,12 @@ export function isUnlocked(profile, id) { return profile.unlocks.includes(id); }
 // v1.25 : seuls les héros qui ont une condition de déblocage (UNLOCKS) sont verrouillés ; les classes USCM
 // et synthétiques ajoutés en v1.25 n'en ont pas encore et restent disponibles d'office (158 §5).
 export function crewLocked(profile, missionId, crewId) {
+  if(crewId==="rain_carradine")return !rainUnlocked(profile);
   return LOCKED_MISSIONS.has(missionId) && UNLOCK_IDS.has("crew:" + crewId) && !isUnlocked(profile, "crew:" + crewId);
 }
 export function weaponLocked(profile, missionId, weaponId) {
   const id = "weapon:" + weaponId;
+  if(hasLegacyAccess(profile,id))return false;
   return LOCKED_MISSIONS.has(missionId) && UNLOCK_IDS.has(id) && !isUnlocked(profile, id);
 }
 

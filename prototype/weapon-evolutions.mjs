@@ -19,7 +19,7 @@ export function layFireWall(run,power,rank,heading,canPlace) {
   if(!canPlace({x,y}))continue;
   if(run.zones.filter(z=>z.kind==='fire').length>=EVOLUTION_LIMITS.fireZones)run.zones.splice(run.zones.findIndex(z=>z.kind==='fire'),1);
   if(run.zones.length>=EVOLUTION_LIMITS.zones)continue;
-  run.zones.push({x,y,r:EVOLUTION_LIMITS.fireRadius,damage:Math.max(1,Math.ceil(power*.35)),until:run.tick+180+rank*30,nextTick:nextEvolutionPulse(run.tick),kind:'fire',lightRadius:100});
+  run.zones.push({x,y,r:EVOLUTION_LIMITS.fireRadius,damage:Math.max(1,Math.ceil(power*.35)),until:run.tick+180+rank*30,nextTick:nextEvolutionPulse(run.tick),kind:'fire',lightRadius:100,sourceWeapon:'weapon_m240'});
  }
 }
 export function launchFlareOrbit(run,power,rank,canPlace) {
@@ -42,7 +42,7 @@ export function releaseFragments(run,parent) {
  const heading=Math.atan2(parent.vy,parent.vx);
  for(let k=0;k<EVOLUTION_LIMITS.fragmentCount&&run.bullets.length<EVOLUTION_LIMITS.bullets;k++){
   const angle=heading+k*TAU/EVOLUTION_LIMITS.fragmentCount;
-  run.bullets.push({x:parent.x,y:parent.y,vx:Math.cos(angle)*EVOLUTION_LIMITS.fragmentSpeed,vy:Math.sin(angle)*EVOLUTION_LIMITS.fragmentSpeed,damage:Math.max(1,Math.ceil(parent.damage*.2)),life:EVOLUTION_LIMITS.fragmentLife,kind:'fragment'});
+  run.bullets.push({x:parent.x,y:parent.y,vx:Math.cos(angle)*EVOLUTION_LIMITS.fragmentSpeed,vy:Math.sin(angle)*EVOLUTION_LIMITS.fragmentSpeed,damage:Math.max(1,Math.ceil(parent.damage*.2)),life:EVOLUTION_LIMITS.fragmentLife,kind:'fragment',...(parent.sourceWeapon?{sourceWeapon:parent.sourceWeapon}:{})});
  }
 }
 

@@ -1,0 +1,75 @@
+{
+  "version": "v1.33",
+  "prototype_status": "prototype_tested",
+  "classification": "original_gameplay_adaptation",
+  "productionReady": false,
+  "balance_status": "not_measured_with_players",
+  "source": ["docs/bible/22_MODES_META_ECONOMY.md", "docs/bible/166_V133_ALERTE_SUCCES_PROGRESSION.md"],
+  "scope": "BL-COH-72 through BL-COH-80 only. Access permissions, observed achievements and actual Survival proofs remain distinct. No artistic or whole-bible completion claim.",
+  "historicalRegistriesChanged": 0,
+  "historicalRegistrySha256": {
+    "data/prototype-v121.json": "7bf868cc9aef9e647543864873aee9e1844c148d7765f07c0e9a5cabe4ce6fe5",
+    "data/prototype-v122.json": "8923fa495ae33276f35ea7fdb07599573836903fc0c3efdb40c84a9a1701129e",
+    "data/prototype-v123.json": "832b2bf539c85a245e3b5103c2042c8f3f32740b00fe0f46e6d95984279ce78d",
+    "data/prototype-v124.json": "bffed5900aee6e5b05d645dd9bfd2a88e425d193ff933f57d9f8d9c2fce9f8f2",
+    "data/prototype-v125.json": "f66cba626fb7e4a8da9d342c67bfd260c39b3e3d318f3396c4ee5c1077887ca0",
+    "data/prototype-v126.json": "ebaa110066d87c09246ab504cc9b1b27d47d11daad1685b246902af5772c5373",
+    "data/prototype-v130.json": "cc3af217769fbee18fca574569e329e583c799b3570fc8263e82d1e28db65213",
+    "data/prototype-v131.json": "701f76978cd56e36efc04b128fe9841b879f73c487252407b71a9fe83b70877d",
+    "data/prototype-v132.json": "3958e5df56dfcbff546317cf73c3520b670dd47daea58c8d1a3eec36e7e94121"
+  },
+  "parameters": {
+    "profileVersion": 4,
+    "accessVersion": 133,
+    "legacyAccessVersion": 132,
+    "worldAccessVersion": 133,
+    "legacyWorldAccessVersion": 132,
+    "operationUnlockTicks": 54000,
+    "chapterOrder": ["F86", "F79", "F92", "F97", "P12", "C17", "F24"],
+    "chapterMissions": ["mission_survival", "mission_survival_f79", "mission_survival_f92", "mission_survival_f97", "mission_survival_p12", "mission_survival_c17", "mission_survival_f24"],
+    "maximumAlert": 5,
+    "alertFactors": {"spawn": 0.12, "enemyHp": 0.08, "credits": 0.15, "xp": 0.1, "score": 0.2},
+    "dynamicAlertMissions": ["mission_survival", "mission_survival_apc", "mission_survival_endless", "mission_extract"],
+    "noisyObjectives": ["relay", "cache:cache_infirmary", "cache:cache_workshop", "cache:cache_technical"],
+    "sasDefense": {"ticks": 3600, "playerRadius": 72, "threatRadius": 224}
+  },
+  "fixtures": {
+    "BL-COH-72": {"credits": [100, 150, 265], "initial": 0, "current": 1, "oldBirth": 0, "newBirth": 1, "oldOrbUnchanged": true, "bankedXpUnchanged": true, "thresholdUnchanged": true, "scoreAndSignatureInitial": true, "saveExact": true, "legacyEvents": 0, "legacyCurrent": 0, "legacyCredits": 250},
+    "BL-COH-73": {"before": 29, "beforeUnlock": false, "after": 30, "afterUnlock": true, "ordinaryEggs": 30, "saveExact": true, "legacyBurned": 0, "legacyUnlock": false},
+    "BL-COH-74": {"beforeUnlock": false, "afterTicks": 3600, "afterUnlock": true, "checkpointSaveExact": true, "afterLeaving": 0, "bestRetained": 3600, "starterLockedBefore": true, "starterUnlockedAfterSettlement": true},
+    "BL-COH-75": {"before": false, "milestone": true, "queenOperation": true, "bettyBeforeChapter": false, "bettyAfterChapter": true, "shortQueenOpen": true, "seegsonOpen": true, "idempotent": true},
+    "BL-COH-76": {"sameChapterWins": ["F86"], "sameChapterLocked": true, "twoChapterWins": ["F86", "F79"], "archivesOpen": true},
+    "BL-COH-77": {"nextChapterByDifficulty": [false, true, true, true], "oneStepOnly": true, "progressionValid": true},
+    "BL-COH-78": {"rainInitiallyLocked": true, "beforeC17Locked": true, "romulusOpen": true, "rainGrantedOnce": true, "f44NotWeaponGated": true},
+    "BL-COH-79": {"freshHordeLocked": true, "ordinaryWorldOpen": true, "recruitWinOpensHorde": true, "newWorldMarker": 133, "legacyWorldMarker": 132, "legacyWorldResaved": 132, "legacyContinuationOnly": true},
+    "BL-COH-80": {"versions": [4, 4, 4], "grants": [11, 11, 11], "valid": true, "balancesAndPurchasesPreserved": true, "achievementsPreserved": true, "noInventedProofs": true, "sourceUnchanged": true, "newProfileNoGrants": true, "legacySentryPermissionWithoutAchievement": true, "currentCorruptionRejected": true, "newRunMarker": 133, "legacyRunMarker": 132, "legacyRunResaved": 132, "legacyContinuationOnly": true}
+  },
+  "testFiles": ["prototype/dynamic-alert.test.mjs", "prototype/success-stats.test.mjs", "prototype/progression.test.mjs", "prototype/world-engine.test.mjs"],
+  "requiredSubtests": {
+    "BL-COH-72": ["relay and the three authored caches raise current alert once each, cap at5 and preserve starting rules", "new contact health resistance freezes at birth; raising alert never changes existing HP or old hit damage", "only orbs created after a rise receive extra XP; existing orbs, banked XP and level threshold are unchanged", "credit source checkpoints avoid retroactive multipliers and score/signature remain tied to the initial alert", "legacy migration infers no completed objective and does not touch wounded contacts, drops or earned credits"],
+    "BL-COH-73": ["thirty actual cone egg kills unlock M240 from primary or support; generic egg totals stay separate", "a nonlethal burn followed by a bullet kill is not a burned egg even with M240 equipped", "M240 wall keeps its source through a saved pulse; legacy unassigned walls earn no burn proof", "F44AA source attribution remains ballistic and reloadable for primary and support weapons"],
+    "BL-COH-74": ["a real 60-second simulation holds an open sas, pauses and resumes identically, then retains success on death", "switching sas and a second-wind revival cannot combine two partial defenses", "an empty, occluded, immobilized or stunned threat cannot farm the sas; interaction does not advance it"],
+    "BL-COH-75": ["the Operations milestone is global, exact at 15 minutes and idempotent", "the global Operations milestone does not bypass the Betty chapter prerequisite"],
+    "BL-COH-76": ["Archives requires two different finite chapters, not Hadley plus APC"],
+    "BL-COH-77": ["Recruit wins open the Hadley expedition but require Colonial+ for the next chapter", "only finite Survival proves chapters: no Archives, Endless, short extraction or exercises"],
+    "BL-COH-78": ["the documented original chapter order advances one step and grants Rain at Romulus"],
+    "BL-COH-79": ["v1.33: newly begun Explorations and Horde runs carry current access provenance", "v1.33: valid pre-gate world saves migrate to 132 and keep it after play, save and another restore", "world legacy continuation is separate from new expedition access"],
+    "BL-COH-80": ["all valid legacy profile versions preserve old access without inventing victories", "v3 purchases, choices, achievements and Dossiers survive migration exactly", "deployment provenance round-trips; absent provenance becomes a legacy resume, never a new access grant", "legacy continuation cannot waive existing Hunt or Endless profile locks", "legacy starter permissions are distinct from a proved sentry achievement or Romulus chapter", "v1.33: neither a current marker nor legacy migration makes an invalid or wrong-world save acceptable"]
+  },
+  "validation": {
+    "method": "Nine disclosed real-effect/meta/save probes plus four targeted Node TAP files; no browser, personal storage or full-game QA in this lot.",
+    "targetedNode": {"status": "PASS", "minimumTests": 58, "tests": 58, "passed": 58, "failed": 0},
+    "historicalProfileProbe": "A real v3 shape, without v4 progression and with the old Rain starter, migrates to v4 with its old fields preserved. The historical v1.30 registry remains at profileVersion3.",
+    "fullQA": "not_run_in_this_lot",
+    "browser": "not_run_in_this_lot",
+    "performanceBenchmark": "not_run",
+    "humanPlaytests": 0,
+    "artistic1to1": "not_assessed"
+  },
+  "limits": [
+    "The sas probe injects a disclosed 3599/3600 checkpoint and advances two real core ticks; the dedicated test separately executes all 3600 ticks with injected hero invulnerability. Neither is a human balance run.",
+    "Progression probes consume explicit terminal facts at the existing earliest extraction time, rather than claiming played victories or a completed campaign.",
+    "Legacy grants preserve old access without inventing Survival victories, burned eggs or a 60-second sas achievement. Historical runs waive new access gates only for their validated continuation.",
+    "No sprite, artistic approval, global completion percentage, CPU or FPS claim is established."
+  ]
+}

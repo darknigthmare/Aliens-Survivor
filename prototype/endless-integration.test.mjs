@@ -83,7 +83,7 @@ test("only a Hadley 30-minute victory unlocks Infini, including conservative leg
   const s=create(5,"weapon_m41a","mission_survival","marine",{difficulty:id});s.state="won";s.tick=1500*TICK;
   assert.ok(earnedUnlocks(s).includes("mode:endless"));
  }
- const legacy=lastRun=>{const p=newProfile();p.version=2;delete p.choices.difficulty;p.lastRun=lastRun;return p;};
+ const legacy=lastRun=>{const p=newProfile();p.version=2;delete p.progression;delete p.choices.difficulty;p.unlocks.push("crew:rain_carradine");p.lastRun=lastRun;return p;};
  const win="mission_survival:5:marine:weapon_m41a:90000:2000:won:",original=legacy(win),before=JSON.stringify(original),migrated=migrateProfile(original);
  assert.ok(endlessUnlocked(migrated));assert.ok(validProfile(migrated));assert.equal(JSON.stringify(original),before);assert.equal(migrateProfile(migrated).unlocks.filter(x=>x==="mode:endless").length,1);
  for(const sig of [null,win.replace("mission_survival:","mission_extract:"),win.replace(":won:",":dead:"),win+"extra","v2:"+win+":colonial:0:"]){

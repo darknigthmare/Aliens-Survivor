@@ -1,24 +1,28 @@
 # 22 — Modes, progression méta et économie
 
-**Version :** v1.31 (coffres et Chasse ; base v1.24).
-Les sections marquées **[proto v1.23]** ou **[proto v1.24]** existent dans le prototype : profil, crédits, réquisitions, déblocages, score, Écarter et Passer (v1.23) ; dossiers, directives, niveau d'alerte et défi quotidien (v1.24). Le détail et les écarts sont en [156](156_META_OPERATION_V123.md) et [157](157_V124_CONTRATS_META.md). Les difficultés et l'Infini v1.30 sont documentés dans [163](163_V130_DIFFICULTES_INFINI.md). La Chasse et les coffres v1.31 sont implémentés et testés dans le moteur principal, avec preuves et limites dans [164](164_V131_GAMEPLAY_COMPLET.md). Les autres règles non marquées restent une **spécification**.
+**Version :** v1.33 (alerte, succès, profil et accès ; base v1.24).
+Les sections marquées **[proto v1.23]** ou **[proto v1.24]** existent dans le prototype : profil, crédits, réquisitions, déblocages, score, Écarter et Passer (v1.23) ; dossiers, directives, niveau d'alerte et défi quotidien (v1.24). Le détail et les écarts sont en [156](156_META_OPERATION_V123.md) et [157](157_V124_CONTRATS_META.md). Les difficultés et l'Infini v1.30 sont documentés dans [163](163_V130_DIFFICULTES_INFINI.md). La Chasse et les coffres v1.31 sont implémentés et testés dans le moteur principal, avec preuves et limites dans [164](164_V131_GAMEPLAY_COMPLET.md). Le lot alerte/succès/progression v1.33 est implémenté et testé dans le prototype ; preuves et contrôles de présentation/charge sont documentés dans [166](166_V133_ALERTE_SUCCES_PROGRESSION.md). Les autres règles non marquées restent une **spécification**.
 
 ## 1. Modes
 
 | Mode | Rang (00_VISION §6) | Durée | Déblocage | Récompenses |
 | --- | --- | --- | --- | --- |
 | Survie | 1 | 30 min | Dès le départ (Hadley's Hope) | Crédits, dossiers, déblocages |
-| Opération | 2 | 12–18 min | Survivre 15 min dans le secteur | Dossiers de chapitre, héros |
-| Archives | 3 | Variable | Terminer une Survie dans 2 chapitres | Combinaisons croisées, galerie |
+| Opération **[prototype v1.33 testé]** | 2 | 12–18 min | Atteindre 15 min dans une Survie admissible ; Route de la Betty demande aussi le chapitre F97 | Dossiers de chapitre, héros |
+| Archives **[prototype v1.33 testé]** | 3 | Variable | Gagner les longues Survies de deux chapitres distincts, toute difficulté ; Hadley/APC comptent une fois F86 | Combinaisons croisées, galerie |
 | Infini **[lot v1.30]** | 1 (variante) | Illimitée ; retrait possible après 25 min, relais et premier boss | Gagner `mission_survival` (Hadley's Hope), déblocage `mode:endless` | Score local uniquement ; zéro crédit, Dossier ou déblocage |
 | Chasse : Reine de LV-426 **[proto v1.31 testé]** | 2 | Défense 8 min après appel, évacuation 5 min, limite globale 15 min | Vaincre la Reine (contrat ou Opération) ; ancienne Ripley acceptée comme preuve | Récompenses normales, +150 crédits à la victoire, distinction ORI ; réquisitions permanentes de combat désactivées |
 | Défi quotidien **[proto v1.24]** | 1 (variante) | 30 min | Dès le départ | Seed partagée par date, Marine au M41A, Colonial Marine forcé en v1.30, sans réquisition ni directive, aucun crédit, meilleur score du jour local |
 | Exercices | 5 | < 3 min | Dès le départ | Aucune, sinon un succès |
 | Coop locale | P2 | — | Après validation solo | — |
 
+**Accès v1.33, profil neuf** : F86 Hadley's Hope reste le départ. L'ordre ORI du jeu est **F86 → F79 → F92 → F97 → P12 → C17 → F24** ; une Survie gagnée en Colonial Marine, Vétéran ou Cauchemar ouvre le chapitre suivant. Recrue peut prouver une victoire pour les Archives sans ouvrir la suite. Les 15 min des Opérations sont atteintes dans une seule Survie, tous chapitres confondus ; ce n'est pas un cumul de tentatives courtes. La Chambre de la Reine est rattachée à F86, la Route de la Betty à F97 et demande donc cet accès en plus des 15 min. Les courts contrats Reine/Sévastopol restent libres.
+
+Le quotidien est une Survie Colonial admissible pour ces jalons ; Infini, Archives, exercices, Opérations et Dossiers de lieux ne prouvent pas une victoire de Survie. Les permissions historiques d'un ancien profil restent distinctes des victoires. [API, migrations et limites](166_V133_ALERTE_SUCCES_PROGRESSION.md).
+
 Le contrat Chasse `mission_hunt_lv426` réutilise le site fixe de la Reine ; il garde la horde, l'XP, les offres et les évolutions, au plafond de 140 ennemis. Le verrou `mode:hunt` est contrôlé au lancement et à la reprise. La victoire demande Reine neutralisée, sécurité réarmée et maintien d'extraction de 30 s. La distinction `success:queen_hunt` est une création de gameplay ORI ; aucune variante d'arme cinématographique n'est promise par ce lot.
 
-**Lot v1.32** : les protocoles, passifs liés et contacts d'expédition ne modifient aucun barème de crédits, achat permanent ni condition de déblocage de ce chapitre. Les restrictions de récompenses de l'Infini, d'Archives et du quotidien conservent leur périmètre. La progression des chapitres/modes et les succès spécifiques encore absents restent à traiter. [Périmètre et preuves](165_V132_CIBLAGE_PROTOCOLES.md).
+**Lot v1.32** : les protocoles, passifs liés et contacts d'expédition ne modifient aucun barème de crédits, achat permanent ni condition de déblocage de ce chapitre. Les restrictions de récompenses de l'Infini, d'Archives et du quotidien conservent leur périmètre. La progression des chapitres/modes et les succès spécifiques alors absents sont repris par le lot v1.33. [Périmètre et preuves](165_V132_CIBLAGE_PROTOCOLES.md).
 
 ## 2. Monnaies
 
@@ -73,12 +77,16 @@ Les déblocages récompensent un **comportement**, pas du temps passé.
 | Walter | Gagner la Survie d'Origae-6 (C17) (ORI, v1.26) |
 | Éclaireur (classe ORI) | Éliminer 1 500 contacts en une partie (ORI, v1.26) |
 | Technicien (classe ORI) | Porter une arme de soutien au rang 8 (ORI, v1.26) |
-| Rain | Débloquer le chapitre *Romulus* |
+| Rain | Débloquer le chapitre F24 *Romulus* ; anciennes Rain conservées sans preuve de victoire F24 inventée **[lot v1.33]** |
 | Arme M56 | Atteindre le niveau 20 |
-| Arme M240 | Brûler 30 œufs |
-| Sentinelle | Tenir un sas 60 s |
+| Arme M240 | Trente œufs éliminés par un coup létal incendiaire connu dans la même partie ; total brûlé distinct des œufs simplement détruits **[lot v1.33]** |
+| Sentinelle, arme de départ | Tenir le même sas normal sous menace 60 s consécutives ; cartes d’équipement ordinaires toujours disponibles **[lot v1.33]** |
 | Évolutions | Les découvrir une fois : la recette apparaît dans les Archives |
-| Chapitre suivant | Extraire du chapitre précédent en Colonial Marine |
+| Chapitre suivant | Gagner la Survie du chapitre précédent en Colonial Marine, Vétéran ou Cauchemar, selon l’ordre ORI ci-dessus **[lot v1.33]** |
+
+Pour le M240, les sources incendiaires comprennent M240, incinérateurs Nostromo/Prometheus et Molotov ; les fusées, plomb, balles, explosifs et acide ne sont pas des preuves de brûlure. Une source létale inconnue dans une ancienne zone ne crée aucun succès rétroactif. Le déblocage M240 déjà acquis reste valide.
+
+La défense de sas suit 3 600 ticks sur le même passage : Marine dans 72 px, menace mobile et dommageable non étourdie dans 224 px du sas, visible depuis le Marine. Le sas peut être ouvert ; pause/choix fige, sortie/perte de menace/visibilité/changement de sas/mort/relevé recommence la tentative. Le meilleur maintien reste sauvegardé pour le règlement. La sentinelle de départ historiquement libre peut rester accessible via permission de migration, avec la mention « accès conservé, condition non prouvée ». Cette permission ne fabrique pas une tenue de sas.
 
 ## 5. Directives (avant la partie) **[proto v1.24, Survie et Extraction]**
 
@@ -95,11 +103,15 @@ Une directive change les règles ; on en équipe jusqu'à 3 (débloquées par su
 
 ## 6. Niveau d'alerte (risque contre récompense)
 
-0 à 5, choisi avant la partie et augmenté par certains objectifs bruyants. Chaque niveau : +12 % d'apparitions, +8 % PV ennemis, +15 % crédits, +10 % XP. **[proto v1.24]** le choix 0–5 avant la partie (Survie et Extraction) applique ces quatre facteurs et majore le score ; la hausse par objectifs bruyants reste une spécification. L'alarme de 10 s des caisses d'Archives en est une forme locale.
+**Prototype v1.33 testé** : le niveau initial choisi 0–5 demeure immuable pour la signature et le score. Le niveau courant, séparé et plafonné à 5, augmente une fois par relais ou cache fixe bruyant réellement accompli (infirmerie, atelier, technique). Extraction, Survie Hadley, convoi APC et Infini sont concernés ; Archives, films, Opérations et Chasse sont exclus. Les coffres d'élite/boss et les caisses soin/aimant n'ajoutent pas ces événements.
+
+Chaque niveau courant donne les facteurs +12 % apparitions, +8 % résistance à la naissance du contact, +15 % crédits acquis ensuite, +10 % XP nouveau. Un journal borné de quatre événements empêche les doubles gains et la revalorisation rétroactive. L'objectif déclencheur garde son propre gain au risque précédent. Contacts blessés, orbes existants, crédits antérieurs et seuils initiaux d'XP ne sont pas recalculés ; les bonus fixes de coffre restent inchangés. Quotidien déterministe et restrictions de gains de profil d'Infini sont préservés. Les anciennes parties ne reçoivent aucun événement supposé. [Formules, états et limites](166_V133_ALERTE_SUCCES_PROGRESSION.md).
+
+L'alarme locale de 10 s des caisses d'Archives conserve sa mécanique propre ; elle ne relève pas de ce niveau courant.
 
 ## 7. Score **[proto v1.24, alerte 0 à 5]**
 
-`score = ennemis × tier + objectifs × 500 + extraction × 2 000 + temps de survie × 10 × (1 + 0,2 × alerte)`. Versionné par règles, seed et difficulté. Classement local par défaut ; aucun serveur promis.
+`score = ennemis × tier + objectifs × 500 + extraction × 2 000 + temps de survie × 10 × (1 + 0,2 × alerte)`. Versionné par règles, seed et difficulté. Dans cette formule, « alerte » désigne le niveau initial immuable ; le niveau courant du lot v1.33 agit séparément sur les sources de gains selon son journal. Classement local par défaut ; aucun serveur promis.
 
 ### Coffres et fin de build — prototype v1.31 testé
 
@@ -121,6 +133,12 @@ Profil, déblocages, réquisitions, réglages, partie suspendue, version du cont
 
 **Lot v1.30** : profil version 3, préférence `choices.difficulty`. Migration des profils précédents vers Colonial Marine sans perte de crédits, rangs ni déblocages ; les parties sans difficulté explicite reprennent également en Colonial Marine. La difficulté active est sauvegardée avec la partie. Le déblocage `mode:endless` appartient au profil, avec contrôle d'accès même depuis une URL directe.
 
+**Prototype v1.33 testé** : profil version 4, progression bornée et permissions historiques distinctes des preuves (chapitres ayant atteint 15 min, victoires et victoires Colonial+). La migration validée de profils 1–3 conserve crédits, rangs, réglages et déblocages acquis. Les accès de chapitres, Opérations, Archives, Horde Hadley, Rain et sentinelle de départ anciennement ouverts reçoivent des permissions bornées sans inventer victoire, tenue de sas ou œuf brûlé. Le panneau distingue accès conservé et succès gagné.
+
+Les nouveaux saves portent `accessVersion: 133`. Une ancienne partie complètement validée sans ce champ devient 132 et garde ce marqueur à la resauvegarde. Elle peut reprendre les nouveaux verrous de ce lot ; un redémarrage ou nouveau déploiement vérifie les conditions actuelles. Les prérequis antérieurs de Chasse et Infini restent requis. Une nouvelle sauvegarde 133 ne bénéficie pas de l'exemption. Les données bloquées restent conservées avec le motif d'accès. Le même principe est appliqué aux anciennes sauvegardes de Horde Hadley par le décodeur du monde ; aucun grant ni victoire n'est accordé au seul fait de reprendre.
+
+**Preuves v1.33 acquises** : 629 tests Node, 49 validateurs Python, 58 sous-tests ciblés et 16 contrôles intégrés réussis ; neuf registres historiques et six références de film conservés. Les 18 replays de 30 s emploient des kits et PV accordés ; objectifs, œufs et tenue du sas sont des scénarios structurels déclarés. Les résultats ne constituent pas un équilibrage humain. [Registre](../../data/prototype-v133.json) · [QA](../../data/qa.v133.json) · [Méthode](../qa/GAMEPLAY_SIMULATION_V133.md). 27 groupes navigateur, 18 contrôles monde/menu et 33 contextes hors ligne passent ; l’A/B de 20 mesures ne démontre pas un gain par système et maintient le plafond 260. [Rapports et limites](166_V133_ALERTE_SUCCES_PROGRESSION.md).
+
 ## 10. Critères d'acceptation
 
 - Un joueur débloque son deuxième héros en 1 à 3 parties.
@@ -132,6 +150,9 @@ Profil, déblocages, réquisitions, réglages, partie suspendue, version du cont
 
 | Forme | Déblocage | Récompenses |
 | --- | --- | --- |
-| Expédition de survie | Extraire une fois du secteur concerné | Comme la Survie, ×1,2 crédits pour la durée plus longue |
+| Expédition de survie de Hadley **[accès lot v1.33]** | Gagner la Survie de Hadley ou du convoi APC (F86), ou accès historique conservé | Cible de conception : comme la Survie, ×1,2 crédits pour la durée plus longue |
 | Carte de campagne | Dès le départ | Aucune : c'est le menu des secteurs |
 | Exploration libre | Dès le départ | Dossiers de lieux uniquement ; ni XP ni crédits |
+
+
+Le lot v1.33 porte sur l'accès de `hadley-horde`, pas une homologation de son économie, de son directeur, de ses coffres ou de ses évolutions. Exploration libre et carte de campagne restent accessibles. L'entrée affiche sa condition et la garde couvre URL, sélection, lancement, reset, reprise et changement de profil. Un ancien save 132 valide peut continuer même sans preuve dans un nouveau profil 4 ; le reset exige l'accès actuel, et une sauvegarde 133 verrouillée est conservée. Un libellé hors ligne d'Exploration « complete » ne prouve jamais une victoire de Survie.

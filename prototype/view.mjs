@@ -1,3 +1,6 @@
+import {supportsDynamicAlert,alertSummary} from "./dynamic-alert.mjs";
+import {sasDefenseStatus} from "./success-stats.mjs";
+import {missionAccess,profileAccessReason,recordProgress,OPERATION_UNLOCK_TICKS} from "./progression.mjs";
 import {extractionStatus} from "./extraction-hold.mjs";
 import {doorPressureStatus} from "./door-pressure.mjs";
 import {awarenessTicks} from "./passives.mjs";
@@ -13,7 +16,7 @@ import {loadOutpostStructure,drawServiceStructures,drawOutpostElite} from "./out
 import {drawKestrel} from "./kestrel-art.mjs";
 import {drawFranchiseEnemy,drawFranchiseElite} from "./franchise-art.mjs";
 import {drawRequisitionButton} from "./requisitions.mjs";
-import {loadProfile,saveProfile,runMeta,settleRun,crewLocked,weaponLocked,META_MISSIONS} from "./meta.mjs";
+import {loadProfile,saveProfile,runMeta,settleRun,crewLocked,weaponLocked,META_MISSIONS,PROFILE_KEY} from "./meta.mjs";
 import {renderMetaPanel} from "./meta-panel.mjs";
 import {rulesAllowKit,dailySeed,RULE_MISSIONS,has as hasDirective} from "./rules.mjs";
 import {loadStationSprites,drawStationTile,drawStationSite,drawStationPeopleAndProps,drawStationGuide} from "./seegson-art.mjs";
@@ -136,8 +139,20 @@ const facehuggerSprites = loadFacehuggerSprites();
 const canvas=document.querySelector("#game"),ctx=canvas.getContext("2d"),hud=document.querySelector("#hud"),status=document.querySelector("#status"),choices=document.querySelector("#choices");
 const entryParams=new URLSearchParams(location.search);
 const rawContract=entryParams.get("contrat");
-const modeLocked=id=>(isEndless(id)&&!endlessUnlocked(profile))||(isHunt(id)&&!huntUnlocked(profile));
-const requestedContract=modeLocked(rawContract)?null:rawContract;
+const modeLocked=id=>!missionAccess(profile,id).allowed;
+// Historical runs are decoded before applying the new gates; only their saved kit
+// may use the compatibility permission. New deployments always pass without run.
+let entryRun=null,entryAccessNotice="";
+if(Object.hasOwn(MISSION_DEFS,rawContract)&&entryParams.get("reprendre")==="1"){
+  try{
+    const old=restoreRun(storage?.getItem(SAVE_KEY));
+    const reason=profileAccessReason(profile,old.missionId,{run:old,crewId:old.crewId,weaponId:old.weaponId});
+    if(old.missionId===rawContract&&!reason)entryRun=old;
+    else if(old.missionId===rawContract)entryAccessNotice=reason;
+  }catch{/* The save is kept untouched if it cannot be decoded. */}
+}
+if(Object.hasOwn(MISSION_DEFS,rawContract)&&!entryRun&&modeLocked(rawContract))entryAccessNotice=missionAccess(profile,rawContract).reason;
+const requestedContract=entryRun?rawContract:modeLocked(rawContract)?null:rawContract;
 let broodSprites, stationSprites;
 let s=Object.hasOwn(MISSION_DEFS,requestedContract) ? create(12345,MISSION_DEFS[requestedContract].starter??starterWeapon(requestedContract),requestedContract,undefined,{difficulty:profile.choices.difficulty,meta:runMeta(profile,requestedContract),rules:runRules(requestedContract,MISSION_DEFS[requestedContract].starter??starterWeapon(requestedContract),"marine")}) : create(12345,"weapon_m41a","mission_extract",undefined,{difficulty:profile.choices.difficulty,meta:runMeta(profile,"mission_extract"),rules:runRules("mission_extract","weapon_m41a","marine")}),keys=new Set(),last=performance.now(),acc=0,previous="",reload=false,interact=false,deploy=false,door=false,noisemaker=false,medical=false,ability=false;
 // ?densite=N : banc d’essai de rendu (BL-COH-22). N Guerriers immortels autour du Marine ; les
@@ -145,15 +160,9 @@ let s=Object.hasOwn(MISSION_DEFS,requestedContract) ? create(12345,MISSION_DEFS[
 const densityCount=Number(entryParams.get("densite"));
 const densityBench=Number.isInteger(densityCount)&&densityCount>0&&densityCount<=3000 ? {count:densityCount,frames:[],workFrames:[],terrain:terrainCache.stats} : null;
 if (densityBench) { const {benchRun}=await import("./density-bench.mjs"); s=benchRun(densityCount,{franchise:entryParams.get("franchise")==="1"}); densityBench.count=s.enemies.length; window.densityBench=densityBench; }
-if (Object.hasOwn(MISSION_DEFS,requestedContract) && entryParams.get("reprendre")==="1") {
-  try {
-    const saved=restoreRun(localStorage.getItem(SAVE_KEY));
-    if (saved.missionId===requestedContract) {
-      s=saved;
-      if (s.state==="run") s.paused=true;
-      document.querySelector("#save-status").textContent="Partie restaurée.";
-    }
-  } catch { /* The fresh contract remains playable if storage is empty or unavailable. */ }
+if(entryRun){
+  s=entryRun;if(s.state==="run")s.paused=true;
+  document.querySelector("#save-status").textContent="Partie restaurée.";
 }
 const element=id=>document.getElementById(id);
 const consolePanel=element("field-console");
@@ -327,8 +336,16 @@ function updateInstruments(batonReady,t) {
   write(instruments["ammo-label"],station ? "Charge" : p.reload ? "Recharge" : "Chargeur / "+p.mag);
   write(instruments["ammo-number"],station ? (batonReady?"OK":"…") : String(p.ammo).padStart(2,"0"));
   write(instruments["field-level"],"Niv. "+p.level);
-  if(xpMeter.max!==needed(p)) xpMeter.max=needed(p);
+  const threshold=xpNeeded(s);
+  if(xpMeter.max!==threshold) xpMeter.max=threshold;
   if(xpMeter.value!==p.xp) xpMeter.value=p.xp;
+  const alert=element("field-alert"),risk=alertSummary(s);
+  alert.hidden=!supportsDynamicAlert(s);write(alert,"Alerte "+risk.current+"/"+risk.maximum);
+  alert.title="Départ "+risk.initial+" · "+risk.objectives+" objectifs bruyants · apparitions +"+Math.round((risk.spawn-1)*100)+" % · nouveaux contacts +"+Math.round((risk.enemyHp-1)*100)+" % PV · bonus d’alerte XP +"+Math.round((risk.xp-1)*100)+" %";
+  const sas=element("field-sas"),defence=sasDefenseStatus(s);
+  sas.hidden=!defence.available||(!defence.ticks&&!defence.complete);
+  write(sas,"Sas "+(defence.complete?60:defence.seconds)+"/60 s");
+  sas.title="Rester au même sas sous pression hostile · meilleur maintien "+Math.floor(defence.bestTicks/TICK)+"/60 s"+(isEndless(s.missionId)?" · aucun déblocage en Infini":"");
 }
 let viewWidth=960,viewHeight=540;
 function resizeField() {
@@ -390,6 +407,10 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) suspe
 for(const b of document.querySelectorAll("[data-key]")){b.addEventListener("pointerdown",e=>{b.setPointerCapture(e.pointerId);keys.add(b.dataset.key);});for(const ev of ["pointerup","pointercancel","lostpointercapture"])b.addEventListener(ev,()=>keys.delete(b.dataset.key));}
 function toggle(){
   if(s.state!=="run" || preflight) return;
+  if(s.paused){
+    const reason=profileAccessReason(profile,s.missionId,{run:s,crewId:s.crewId,weaponId:s.weaponId});
+    if(reason){saveStatus.textContent=reason;openScreen("pause");return;}
+  }
   releaseInputs();
   s.paused=!s.paused;
   if(s.paused) openScreen("pause");
@@ -421,7 +442,7 @@ function filterLoadouts() {
     const silent = def?.damage === 0 && option.value !== "weapon_motion_tracker" && lethalStartOnly(mission);
     option.hidden = option.disabled = !weaponAllowedIn(mission, option.value) || Boolean(silent);
     // v1.23: Survie respects profile unlocks (bible 22 §4). The option stays visible with its condition.
-    const locked = !option.hidden && weaponLocked(profile, mission, option.value);
+    const locked = !option.hidden && (weaponLocked(profile,mission,option.value)||(option.value==="weapon_f44aa"&&crewLocked(profile,mission,"rain_carradine")));
     if (locked) option.disabled = true;
     option.textContent = option.dataset.label ??= option.textContent;
     if (locked) option.textContent += " · verrouillé";
@@ -437,27 +458,41 @@ function syncCrew(preferred = crewSelect.value) {
   // v1.25 : un héros hors de la continuité du contrat n'est pas proposé (bible 06).
   for (const option of [...crewSelect.options]) if (!crewAllowedIn(missionSelect.value, option.value)) option.remove();
   if (!crewSelect.value && crewSelect.options.length) crewSelect.value = crewSelect.options[0].value;
-  for (const option of crewSelect.options) if (crewLocked(profile, missionSelect.value, option.value)) {
+  for (const option of crewSelect.options) if (crewLocked(profile, missionSelect.value, option.value)||profileAccessReason(profile,missionSelect.value,{crewId:option.value,weaponId:loadoutSelect.value})) {
     option.disabled = true; option.textContent += " · verrouillé";
   }
   if (crewSelect.selectedOptions[0]?.disabled) crewSelect.value = [...crewSelect.options].find(o => !o.disabled)?.value ?? "marine";
   crewSelect.disabled = !available;
   crewSelect.hidden = !available;
   document.querySelector('label[for="crew"]').hidden = !available;
+  updateDeploymentAccess();
+}
+function updateDeploymentAccess(){
+  const validCrew=crewSelect.selectedOptions[0]&&!crewSelect.selectedOptions[0].disabled;
+  const reason=profileAccessReason(profile,missionSelect.value,{crewId:crewSelect.value,weaponId:loadoutSelect.value});
+  const crewReason=!validCrew?[...crewSelect.options].map(o=>profileAccessReason(profile,missionSelect.value,{crewId:o.value,weaponId:loadoutSelect.value})).find(Boolean):"";
+  const blocked=reason||crewReason||(!validCrew?"Débloquer un opérateur compatible avec cette arme.":"");
+  element("restart").disabled=!!blocked;
+  const message=element("access-lock-message"),text=blocked||entryAccessNotice;
+  message.hidden=!text;write(message,text);
 }
 loadoutSelect.addEventListener("change",()=>syncCrew());
 let preferredLoadout = loadoutSelect.value;
 function syncLoadout() {
-  const huntLocked=!huntUnlocked(profile),huntOption=missionSelect.querySelector('option[value="'+HUNT_MISSION+'"]');
-  huntOption.disabled=huntLocked;huntOption.textContent="Chasse : Reine de LV-426"+(huntLocked?" · verrouillée":"");
-  const huntMessage=document.getElementById("hunt-lock-message");huntMessage.hidden=!huntLocked;
-  huntMessage.textContent="Chasse : neutralisez la Reine dans son contrat ou son Opération pour débloquer cette mission.";
-  if(huntLocked&&isHunt(missionSelect.value))missionSelect.value="mission_queen_operation";
-  const locked=!endlessUnlocked(profile),endlessOption=missionSelect.querySelector('option[value="'+ENDLESS_MISSION+'"]');
-  endlessOption.disabled=locked;endlessOption.textContent="Infini · Hadley’s Hope"+(locked?" · verrouillé":"");
-  const message=document.getElementById("endless-lock-message");
-  message.hidden=!locked;message.textContent="Infini : terminez une Survie de Hadley’s Hope pour débloquer ce mode. Score uniquement.";
-  if(locked&&isEndless(missionSelect.value))missionSelect.value="mission_survival";
+  for(const option of missionSelect.options){
+    const label=option.dataset.baseLabel??=option.textContent;
+    const gate=missionAccess(profile,option.value);
+    option.disabled=!gate.allowed;option.textContent=label+(gate.allowed?"":" · verrouillé");
+    option.title=gate.reason;
+  }
+  for(const [id,mission] of [["hunt-lock-message",HUNT_MISSION],["endless-lock-message",ENDLESS_MISSION]]){
+    const node=element(id),gate=missionAccess(profile,mission);node.hidden=gate.allowed;node.textContent=gate.reason;
+  }
+  if(missionSelect.selectedOptions[0]?.disabled){
+    const reason=missionAccess(profile,missionSelect.value).reason;
+    if(!entryAccessNotice)entryAccessNotice=reason;
+    missionSelect.value="mission_survival";
+  }
   syncDifficulty();
   const fixed = MISSION_DEFS[missionSelect.value].starter;
   if (fixed && !loadoutSelect.disabled) preferredLoadout = loadoutSelect.value;
@@ -473,26 +508,36 @@ function syncLoadout() {
 function showRunLoadout() {
   missionSelect.value=s.missionId;
   syncLoadout();
-  loadoutSelect.value=s.weaponId;
-  syncCrew(s.crewId);
-  difficultySelect.value=s.difficulty;showDifficultySummary();
+  if(missionSelect.value===s.missionId){loadoutSelect.value=s.weaponId;syncCrew(s.crewId);}
+  difficultySelect.value=s.difficulty;showDifficultySummary();updateDeploymentAccess();
 }
 showRunLoadout();
 renderMetaPanel(metaBody,profile,persistProfile,{onDaily:startDaily});
 if (loadedProfile.source==="secours") runReport.textContent="Profil restauré depuis la copie de secours.";
-missionSelect.addEventListener("change",()=>{syncLoadout();refreshAssignment();});
+missionSelect.addEventListener("change",()=>{entryAccessNotice="";syncLoadout();refreshAssignment();});
+crewSelect.addEventListener("change",updateDeploymentAccess);
+function refreshProfileAccess(event){
+  if(event?.type==="storage"&&event.key!==null&&![PROFILE_KEY,PROFILE_KEY+".backup"].includes(event.key))return;
+  if(!storage)return;
+  try{if(event?.type!=="storage"&&storage.getItem(PROFILE_KEY)===null&&storage.getItem(PROFILE_KEY+".backup")===null)return;}catch{return;}
+  profile=loadProfile(storage).profile;
+  renderMetaPanel(metaBody,profile,persistProfile,{onDaily:startDaily});syncLoadout();
+}
+addEventListener("storage",refreshProfileAccess);
+addEventListener("focus",refreshProfileAccess);
+addEventListener("pageshow",refreshProfileAccess);
 const showViewer=()=>{
   if(location.hash==="#m577"){s.paused=true;openScreen("controls");element("m577").open=true;}
 };
 showViewer();
 addEventListener("hashchange",showViewer);
 document.querySelector("#save").onclick=()=>{try{localStorage.setItem(SAVE_KEY,serializeRun(s));saveStatus.textContent="Partie enregistrée sur cet appareil.";}catch(err){saveStatus.textContent="Enregistrement impossible : "+err.message;}};
-document.querySelector("#load").onclick=()=>{try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)throw new Error("Aucune partie enregistrée.");const restored=restoreRun(raw);if(modeLocked(restored.missionId))throw new Error("Ce contrat nécessite son succès de déblocage avant la reprise.");s=restored;preflight=false;closeConsole();showRunLoadout();if(s.state==="run")s.paused=true;keys.clear();reload=interact=deploy=door=noisemaker=medical=ability=false;acc=0;previous="";saveStatus.textContent="Partie restaurée.";}catch(err){saveStatus.textContent="Reprise impossible : "+err.message;}};
+document.querySelector("#load").onclick=()=>{try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)throw new Error("Aucune partie enregistrée.");const restored=restoreRun(raw);const reason=profileAccessReason(profile,restored.missionId,{run:restored,crewId:restored.crewId,weaponId:restored.weaponId});if(reason)throw new Error(reason);s=restored;preflight=false;closeConsole();showRunLoadout();if(s.state==="run")s.paused=true;keys.clear();reload=interact=deploy=door=noisemaker=medical=ability=false;acc=0;previous="";saveStatus.textContent="Partie restaurée.";}catch(err){saveStatus.textContent="Reprise impossible : "+err.message;}};
 medicalButton.onclick=()=>medical=true;
 lureButton.onclick=()=>noisemaker=true;
 const abilityButton=document.getElementById("ability");
 abilityButton.onclick=()=>ability=true;
-document.querySelector("#deploy").onclick=()=>deploy=true;document.querySelector("#pause").onclick=toggle;document.querySelector("#reload").onclick=()=>reload=true;document.querySelector("#interact").onclick=()=>interact=true;document.querySelector("#restart").onclick=()=>{if(modeLocked(missionSelect.value)){syncLoadout();refreshAssignment();return;}const crew=crewSelect.disabled?"marine":crewSelect.value,rules=runRules(missionSelect.value,loadoutSelect.value,crew);s=create(12345,loadoutSelect.value,missionSelect.value,crew,{difficulty:difficultySelect.value,meta:runMeta(profile,missionSelect.value),rules});banishMode=false;runReport.textContent=(META_MISSIONS.has(s.missionId)?"Réquisitions permanentes appliquées.":"")+(rules.directives.length?" Directives : "+rules.directives.join(", ")+".":"")+(rules.alert?" Alerte "+rules.alert+".":"");keys.clear();previous="";acc=0;reload=false;interact=false;deploy=false;door=false;noisemaker=false;medical=false;ability=false;preflight=false;saveStatus.textContent="";closeConsole();};
+document.querySelector("#deploy").onclick=()=>deploy=true;document.querySelector("#pause").onclick=toggle;document.querySelector("#reload").onclick=()=>reload=true;document.querySelector("#interact").onclick=()=>interact=true;document.querySelector("#restart").onclick=()=>{if(profileAccessReason(profile,missionSelect.value,{crewId:crewSelect.value,weaponId:loadoutSelect.value})||!crewSelect.selectedOptions.length||crewSelect.selectedOptions[0]?.disabled||weaponLocked(profile,missionSelect.value,loadoutSelect.value)){syncLoadout();refreshAssignment();return;}entryAccessNotice="";const crew=crewSelect.disabled?"marine":crewSelect.value,rules=runRules(missionSelect.value,loadoutSelect.value,crew);s=create(12345,loadoutSelect.value,missionSelect.value,crew,{difficulty:difficultySelect.value,meta:runMeta(profile,missionSelect.value),rules});banishMode=false;runReport.textContent=(META_MISSIONS.has(s.missionId)?"Réquisitions permanentes appliquées.":"")+(rules.directives.length?" Directives : "+rules.directives.join(", ")+".":"")+(rules.alert?" Alerte "+rules.alert+".":"");keys.clear();previous="";acc=0;reload=false;interact=false;deploy=false;door=false;noisemaker=false;medical=false;ability=false;preflight=false;saveStatus.textContent="";closeConsole();};
 // Up/down selects a menu control. Left/right changes a select's value
 // without opening a browser-owned popup that would require a keyboard.
 function handlePadMenu(edges) {
@@ -1003,7 +1048,7 @@ function render(){
     ] : brood ? [
       "PV "+p.hp+"/"+p.maxHp,WEAPON_DEFS[s.weaponId].label+" · "+(p.reload?"RECHARGE":p.ammo+"/"+p.mag),
       "Contacts "+s.enemies.length,...queenTelemetry
-    ] : [isSurvival(s.missionId)?t+(isEndless(s.missionId)?" · INFINI · cycle "+(endlessCycle(secs)+1):" / "+String(survivalTimeline(s.missionId).duration/60).padStart(2,"0")+":00")+" · "+breathPhase(secs,survivalTimeline(s.missionId)).toUpperCase():t,...(s.missionId==="mission_salvage"?["SIMULATION"]:[]),...(s.crewId==="marine"?[]:[COLONIAL_CREW[s.crewId]]),WEAPON_DEFS[s.weaponId].label,"PV "+p.hp+"/"+p.maxHp,"Chargeur "+(p.reload?"RECHARGE":p.ammo+"/"+p.mag),"Niv. "+p.level,"XP "+p.xp+"/"+xpNeeded(s),abilityLabel(s),"Éliminations "+s.kills,"Menaces "+s.enemies.length,...(singleContinuity(s.missionId)||isFilmSurvival(s.missionId)?[]:["KESTREL "+s.enemies.filter(e=>e.type.startsWith("ori_")).length]),...(s.enemies.some(e=>e.type.startsWith("fr_"))?["Franchise "+s.enemies.filter(e=>e.type.startsWith("fr_")).length]:[]),"Coffres "+s.chests.length,...(containment ? ["Clapet "+(s.containment.shutterClosed?"fermé":"ouvert")] : []),...(sentryDrill ? ["Assaut "+s.drillWave+"/2"] : []),...(drill ? ["Issue "+(canExtract(s)?"ouverte":"verrouillée")] : [(s.betty?"Objectif "+(s.betty.step+(bettyReady(s)?0:1))+"/3 · "+bettyObjective(s):"Relais "+(s.terminal.activated?"OK":"À ACTIVER")),...(s.missionId==="mission_salvage"?["Archives "+cacheCount(s)+"/"+s.cacheTerminals.length]:[]),"Alarme "+Math.max(0,Math.ceil((s.alarmUntil-s.tick)/TICK))+"s"]),"Mission "+MISSION_DEFS[s.missionId].label,s.tick>=s.deployReady?"Pose disponible":"Prochaine pose "+Math.ceil((s.deployReady-s.tick)/TICK)+" s",s.evolved?"ÉVOLUTION":"Arme "+p.rank+"/8"];const html=h.map(v=>"<span>"+v+"</span>").join("");if(hud.innerHTML!==html)hud.innerHTML=html;
+    ] : [isSurvival(s.missionId)?t+(isEndless(s.missionId)?" · INFINI · cycle "+(endlessCycle(secs)+1):" / "+String(survivalTimeline(s.missionId).duration/60).padStart(2,"0")+":00")+" · "+breathPhase(secs,survivalTimeline(s.missionId)).toUpperCase():t,...(s.missionId==="mission_salvage"?["SIMULATION"]:[]),...(s.crewId==="marine"?[]:[COLONIAL_CREW[s.crewId]]),WEAPON_DEFS[s.weaponId].label,"PV "+p.hp+"/"+p.maxHp,"Chargeur "+(p.reload?"RECHARGE":p.ammo+"/"+p.mag),"Niv. "+p.level,"XP "+p.xp+"/"+xpNeeded(s),abilityLabel(s),"Éliminations "+s.kills,"Menaces "+s.enemies.length,...(singleContinuity(s.missionId)||isFilmSurvival(s.missionId)?[]:["KESTREL "+s.enemies.filter(e=>e.type.startsWith("ori_")).length]),...(s.enemies.some(e=>e.type.startsWith("fr_"))?["Franchise "+s.enemies.filter(e=>e.type.startsWith("fr_")).length]:[]),"Coffres "+s.chests.length,...(containment ? ["Clapet "+(s.containment.shutterClosed?"fermé":"ouvert")] : []),...(sentryDrill ? ["Assaut "+s.drillWave+"/2"] : []),...(drill ? ["Issue "+(canExtract(s)?"ouverte":"verrouillée")] : [(s.betty?"Objectif "+(s.betty.step+(bettyReady(s)?0:1))+"/3 · "+bettyObjective(s):"Relais "+(s.terminal.activated?"OK":"À ACTIVER")),...(s.missionId==="mission_salvage"?["Archives "+cacheCount(s)+"/"+s.cacheTerminals.length]:[]),"Alarme "+Math.max(0,Math.ceil((s.alarmUntil-s.tick)/TICK))+"s"]),"Mission "+MISSION_DEFS[s.missionId].label,s.tick>=s.deployReady?"Pose disponible":"Prochaine pose "+Math.ceil((s.deployReady-s.tick)/TICK)+" s",s.evolved?"ÉVOLUTION":"Arme "+p.rank+"/8"];if(supportsDynamicAlert(s)){const risk=alertSummary(s);h.push("Alerte "+risk.current+"/5 · départ "+risk.initial+" · objectifs "+risk.objectives);}const sasLog=sasDefenseStatus(s);if(sasLog.available)h.push("Défense de sas "+sasLog.seconds+"/60 s · meilleur "+Math.floor(sasLog.bestTicks/TICK)+" s");const html=h.map(v=>"<span>"+v+"</span>").join("");if(hud.innerHTML!==html)hud.innerHTML=html;
     const build=[weaponDefinition(s.weaponId).label+" "+p.rank+"/8"+(s.evolved?" ★":""),...s.supportWeapons.map(w=>WEAPON_DEFS[w.weaponId].label+" "+w.rank+"/8"+(w.evolved?" ★":""))].join(" · ");
     const perks=PASSIVE_IDS.filter(id=>passiveRank(s,id)>0).map(id=>PASSIVE_LABELS[id]+" "+passiveRank(s,id)+"/5").join(" · ");
     const loadoutText=station ? (s.station.upgrade ? "Spécialisation · "+SEEGSON_UPGRADES[s.station.upgrade] : "") : "Armes "+(1+s.supportWeapons.length)+"/6 : "+build+" | Passifs "+passiveSlots(s)+"/6 : "+(perks||"—");
@@ -1093,6 +1138,9 @@ function frame(now){
     iterations++;
     step(s,{x:(Number(keys.has("right"))-Number(keys.has("left"))) || padSample?.x || 0,y:(Number(keys.has("down"))-Number(keys.has("up"))) || padSample?.y || 0,reload,interact,deploy,door,noisemaker,medical,ability});
     ability=false;reload=false;interact=false;deploy=false;door=false;noisemaker=false;medical=false;acc-=1/TICK;
+  }
+  if(!densityBench&&!s.paused&&["run","upgrade"].includes(s.state)&&s.tick>=OPERATION_UNLOCK_TICKS){
+    const progress=recordProgress(profile,s);if(progress.changed){entryAccessNotice="";persistProfile();}
   }
   if(densityBench){
     const renderStart=performance.now();render();

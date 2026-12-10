@@ -1,11 +1,14 @@
 import {playInterfaceCue, refreshFieldSettings, setFieldAmbience} from "./field-audio.mjs";
-import {decodeWorld} from "./world-engine.mjs";
-import {SAVE_KEY,savedContractState} from "./save.mjs";
+import {decodeWorld,LEGACY_WORLD_ACCESS_VERSION} from "./world-engine.mjs";
+import {SAVE_KEY,savedContractState,restoreRun} from "./save.mjs";
+import {loadProfile} from "./meta.mjs";
+import {missionAccess,worldAccess} from "./progression.mjs";
 import {renaissance} from "./world-renaissance.mjs";
 import {auriga} from "./world-auriga.mjs";
 import {prometheus} from "./world-prometheus.mjs";
 import {sampleGamepad} from "./gamepad.mjs";
 import {hadley} from "./world-hadley.mjs";
+import {hadleyHorde} from "./world-horde.mjs";
 import {prepareOfflineNavigation} from "./offline-navigation.mjs";
 
 import {bindFullscreen, launchFromMenu} from "./display-mode.mjs";
@@ -23,6 +26,45 @@ function read(key) {
 }
 function write(key, value) {
   try { localStorage.setItem(key, value); } catch { /* Private browsing still permits this session. */ }
+}
+function menuProfile(){try{return loadProfile(localStorage).profile;}catch{return loadProfile(null).profile;}}
+let savedCoreText,savedCoreValue,savedHordeText,savedHordeValue;
+function validatedCoreSave(){
+  const text=read(SAVE_KEY);
+  if(text!==savedCoreText){savedCoreText=text;try{savedCoreValue=restoreRun(text);}catch{savedCoreValue=null;}}
+  return savedCoreValue;
+}
+function validatedHordeSave(){
+  const text=read("aliens-survivor-expedition-1-hadley-horde");
+  if(text!==savedHordeText){savedHordeText=text;savedHordeValue=decodeWorld(text,hadleyHorde);}
+  return savedHordeValue;
+}
+function linkAccess(link,profile=menuProfile()){
+  const target=new URL(link.href,document.baseURI),mission=target.searchParams.get("contrat"),world=target.searchParams.get("monde");
+  if(mission){const run=validatedCoreSave();return missionAccess(profile,mission,{run:run?.missionId===mission?run:null});}
+  if(world){const run=world==="hadley-horde"?validatedHordeSave():null;return worldAccess(profile,world,{legacyResume:run?.worldId===world&&run.accessVersion===LEGACY_WORLD_ACCESS_VERSION});}
+  return {allowed:true,reason:"",legacyResume:false};
+}
+function refreshAccessLinks(){
+  const profile=menuProfile();
+  for(const link of document.querySelectorAll("a[href]")){
+    if(link===deploy)continue;
+    const original=link.dataset.accessHref??link.getAttribute("href"),target=new URL(original,document.baseURI);
+    if(!target.searchParams.has("contrat")&&!target.searchParams.has("monde"))continue;
+    link.dataset.accessHref=original;link.href=target.href;
+    const gate=linkAccess(link,profile);
+    if(gate.legacyResume&&target.searchParams.has("contrat")){target.searchParams.set("reprendre","1");link.href=target.href;}
+    link.setAttribute("aria-disabled",String(!gate.allowed));link.classList.toggle("access-locked",!gate.allowed);
+    let reason=link.querySelector(".access-reason");
+    if(!reason){reason=document.createElement("small");reason.className="access-reason";link.append(reason);}
+    reason.textContent=gate.legacyResume?"Reprendre l’ancienne partie uniquement.":gate.reason;reason.hidden=!reason.textContent;
+  }
+}
+function mayLaunch(link){
+  const gate=linkAccess(link);
+  if(gate.allowed)return true;
+  refreshAccessLinks();get("launch-access-reason").textContent=gate.reason;get("launch-access-reason").hidden=false;
+  return false;
 }
 const systemMotion = matchMedia("(prefers-reduced-motion: reduce)");
 function syncMotion() {
@@ -218,6 +260,7 @@ function finish() {
   setFieldAmbience(null);
   intro.close();
   if (deploying) {
+    if(!mayLaunch(deploy))return;
     write(operations[selected].introKey, "1");
     launchFromMenu(deploy.href);
   }
@@ -275,9 +318,14 @@ function setDeployLabel() {
     if (run) target.searchParams.set("reprendre", "1");
     deploy.href = target.href;
   }
-  deploy.querySelector("span").textContent = !run ? operations[selected].action :
+  const gate=linkAccess(deploy);
+  if(gate.legacyResume&&operations[selected].contract){const url=new URL(deploy.href);url.searchParams.set("reprendre","1");deploy.href=url.href;}
+  deploy.setAttribute("aria-disabled",String(!gate.allowed));deploy.classList.toggle("access-locked",!gate.allowed);
+  get("launch-access-reason").textContent=gate.legacyResume?"Reprendre l’ancienne partie uniquement.":gate.reason;get("launch-access-reason").hidden=!get("launch-access-reason").textContent;
+  deploy.querySelector("span").textContent = !gate.allowed?"Contrat verrouillé":gate.legacyResume?"Reprendre l’ancienne partie":!run ? operations[selected].action :
     run !== "playing" ? "Revoir le bilan de mission" :
     operations[selected].contract ? "Reprendre le contrat" : "Reprendre l’expédition";
+  refreshAccessLinks();
 }
 let initial = "queen";
 try {
@@ -288,6 +336,7 @@ selectMission(initial);
 addEventListener("pageshow", setDeployLabel);
 addEventListener("storage", setDeployLabel);
 addEventListener("focus", setDeployLabel);
+document.addEventListener("click",event=>{const link=event.target.closest?.("a[href]");if(link&&!mayLaunch(link))event.preventDefault();},true);
 deploy.addEventListener("click", event => {
   if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   if (existingRun() || read(operations[selected].introKey) === "1") return;

@@ -4,12 +4,20 @@ const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 (async()=>{
  const browser=await chromium.launch({executablePath:process.argv[3]||undefined,headless:true});
- const origin=process.argv[2]||'http://127.0.0.1:8765',rows=[],endlessRows=[],huntRows=[],chestRows=[],protocolRows=[];
+ const origin=process.argv[2]||'http://127.0.0.1:8765',rows=[],endlessRows=[],huntRows=[],chestRows=[],protocolRows=[],gateRows=[];
+ const {newProfile,PROFILE_KEY}=await import('../prototype/meta.mjs');
+ const legacyProfile=newProfile();delete legacyProfile.progression;legacyProfile.version=3;
+ if(!legacyProfile.unlocks.includes('crew:rain_carradine'))legacyProfile.unlocks.push('crew:rain_carradine');
+ const {create}=await import('../prototype/core.mjs'),{serializeRun}=await import('../prototype/save.mjs');
+ const {beginWorld,encodeWorld}=await import('../prototype/world-engine.mjs'),{hadleyHorde}=await import('../prototype/world-horde.mjs');
+ const coreCurrent=serializeRun(create(133,'weapon_m41a','mission_salvage')),coreOld=JSON.parse(coreCurrent);delete coreOld.run.accessVersion;
+ const worldCurrent=encodeWorld(beginWorld(hadleyHorde)),worldOld=JSON.parse(worldCurrent);delete worldOld.accessVersion;
  const viewports=[[1440,900],[390,844],[844,390]];
  const pages=[['Accueil','#title-enter'],['','#game'],['Expeditions','#screen'],['Marine','#large'],['Creatures','#specimen']];
  try{
   for(const [width,height] of viewports)for(const [name,selector] of pages){
    const context=await browser.newContext({viewport:{width,height},reducedMotion:'reduce'}),page=await context.newPage(),errors=[],requests=[];
+   await page.addInitScript(({key,profile})=>localStorage.setItem(key,JSON.stringify(profile)),{key:PROFILE_KEY,profile:legacyProfile});
    const url=origin+'/offline/Aliens-Survivor'+(name?'-'+name:'')+'.html';
    page.on('pageerror',e=>errors.push(e.message));
    page.on('request',r=>{if(/^https?:/.test(r.url())&&r.url().split('?')[0]!==url)requests.push(r.url());});
@@ -23,9 +31,13 @@ const assert=require('node:assert/strict');
    }else if(name==='Marine'){await page.selectOption('#gear','weapon_m240');await page.waitForTimeout(250);}
    else{await page.locator('#pause').click();await page.locator('#resume').waitFor({state:'visible'});await page.locator('#resume').click();}
    assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);
-   rows.push({page:name||'Game',viewport:[width,height],errors,externalOrCompanionRequests:requests});await context.close();
+   let migration=null;
+   if(name==='Expeditions'){
+    migration=await page.evaluate(async()=>{const {loadProfile}=await import('survivor/meta.mjs');const {profile}=loadProfile(localStorage);return {version:profile.version,hordePermission:profile.progression.grants.includes('world:hadley-horde'),wins:profile.progression.wins};});
+    assert.deepEqual(migration,{version:4,hordePermission:true,wins:[]});
+   }
+   rows.push({page:name||'Game',viewport:[width,height],legacyProfileMigration:migration,errors,externalOrCompanionRequests:requests});await context.close();
   }
-  const {newProfile,PROFILE_KEY}=await import('../prototype/meta.mjs');
   const profile=newProfile();profile.unlocks.push('mode:endless','mode:hunt');profile.choices.difficulty='veteran';
   for(const [mission,label,results] of [['mission_survival_endless','Infini',endlessRows],['mission_hunt_lv426','Chasse',huntRows]])for(const [width,height] of viewports){
    const context=await browser.newContext({viewport:{width,height},reducedMotion:'reduce'}),page=await context.newPage(),errors=[],requests=[];
@@ -103,6 +115,7 @@ const assert=require('node:assert/strict');
   }
   for(const [width,height] of viewports){
    const context=await browser.newContext({viewport:{width,height},reducedMotion:'reduce'}),page=await context.newPage(),errors=[],requests=[];
+   await page.addInitScript(({key,profile})=>localStorage.setItem(key,JSON.stringify(profile)),{key:PROFILE_KEY,profile:legacyProfile});
    const url=origin+'/offline/Aliens-Survivor.html';
    page.on('pageerror',e=>errors.push(e.message));
    page.on('request',r=>{if(/^https?:/.test(r.url())&&r.url().split('?')[0]!==url)requests.push(r.url());});
@@ -147,6 +160,37 @@ const assert=require('node:assert/strict');
    protocolRows.push({viewport:[width,height],embeddedProtocolImports:'PASS',activeSaveRoundTrip:'PASS',pausedUiLoadAndSave:'PASS',deterministicContinuationTicks:prepared.continuationTicks,protocols:prepared.state,errors,externalOrCompanionRequests:requests});
    await context.close();
   }
-  console.log(JSON.stringify({version:'1.32',browser:browser.version(),scope:'Local HTTP load then disconnected context; direct file:// not tested. Chest and protocol setups are synthetic through embedded modules. Chest cancellation/choice and paused protocol load/save use the visible UI; protocol continuation is a deterministic embedded-module fixture.',rows,endlessRows,huntRows,chestRows,protocolRows},null,2));
+  for(const [width,height] of viewports)for(const type of ['world','core']){
+   const context=await browser.newContext({viewport:{width,height},reducedMotion:'reduce'}),page=await context.newPage(),errors=[],requests=[];
+   const isWorld=type==='world',saveKey=isWorld?'aliens-survivor-expedition-1-hadley-horde':'aliens-survivor-prototype-v1';
+   const current=isWorld?worldCurrent:coreCurrent,old=JSON.stringify(isWorld?worldOld:coreOld),fresh=newProfile();
+   await page.addInitScript(({profileKey,profile,key,raw})=>{localStorage.setItem(profileKey,JSON.stringify(profile));localStorage.setItem(key,raw);localStorage.setItem('as-offline-hadley-result','complete');},{profileKey:PROFILE_KEY,profile:fresh,key:saveKey,raw:current});
+   const url=origin+'/offline/Aliens-Survivor'+(isWorld?'-Expeditions':'')+'.html';
+   page.on('pageerror',e=>errors.push(e.message));
+   page.on('request',r=>{if(/^https?:/.test(r.url())&&r.url().split('?')[0]!==url)requests.push(r.url());});
+   await page.goto(url+(isWorld?'?monde=hadley-horde':'?contrat=mission_salvage&reprendre=1'));await context.setOffline(true);
+   await page.locator(isWorld?'#world-access-note':'#access-lock-message').waitFor({state:'visible'});
+   assert.match(await page.locator(isWorld?'#world-access-note':'#access-lock-message').textContent(),/Gagner une Survie/);
+   assert.equal(await page.evaluate(key=>localStorage.getItem(key),saveKey),current,'denied current save remains intact');
+   if(isWorld)assert.equal(new URL(page.url()).searchParams.get('monde'),'hadley');
+   await page.evaluate(({key,raw})=>localStorage.setItem(key,raw),{key:saveKey,raw:old});
+   if(isWorld){
+    await page.evaluate(()=>dispatchEvent(new Event('focus')));await page.selectOption('#world-select','hadley-horde');
+    await page.locator('#pause').click();await page.locator('#save').click();
+    assert.equal(await page.locator('#restart').isDisabled(),true,'legacy world continuation does not authorize reset');
+   }else{
+    await page.locator('#deployment-load').click();await page.waitForFunction(()=>document.querySelector('#save-status').textContent==='Partie restaurée.');
+    await page.locator('#resume').waitFor({state:'visible'});await page.locator('#save').click();
+   }
+   const resumed=await page.evaluate(async({key,isWorld})=>{
+    const {loadProfile}=await import('survivor/meta.mjs');const {profile}=loadProfile(localStorage),doc=JSON.parse(localStorage.getItem(key));
+    return {accessVersion:isWorld?doc.accessVersion:doc.run.accessVersion,wins:profile.progression.wins,grants:profile.progression.grants};
+   },{key:saveKey,isWorld});
+   assert.deepEqual(resumed,{accessVersion:132,wins:[],grants:[]});
+   assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);
+   gateRows.push({type,viewport:[width,height],profileVersion:4,currentSaveDeniedAndPreserved:'PASS',legacySaveResumeOnly:'PASS',offlineResultGrantsNoAccess:'PASS',resumed,errors,externalOrCompanionRequests:requests});
+   await context.close();
+  }
+  console.log(JSON.stringify({version:'1.33',browser:browser.version(),scope:'Local HTTP load then disconnected context; direct file:// not tested. Legacy v3 compatibility profiles and synthetic v4 profiles/saves exercise access gates without inventing wins. Chest and protocol setups are synthetic through embedded modules. UI load/save/cancel/choice are exercised; protocol continuation is an embedded-module fixture.',rows,endlessRows,huntRows,chestRows,protocolRows,gateRows},null,2));
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

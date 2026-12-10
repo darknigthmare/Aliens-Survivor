@@ -12,6 +12,7 @@ import {worldContacts,damageWorldContact} from "./world-contacts.mjs";
 
 const RADIUS = 0.43;
 export const WARRIOR_METRES_PER_PIXEL = .048;
+export const WORLD_ACCESS_VERSION=133, LEGACY_WORLD_ACCESS_VERSION=132;
 const distance = (a,b) => Math.hypot(a.x-b.x,a.y-b.y);
 const clamp = (v,lo,hi) => Math.max(lo,Math.min(hi,v));
 export const getZone = (world,id) => world.zones.find(zone=>zone.id===id);
@@ -56,7 +57,7 @@ function operationsContacts(world) {
 
 export function beginWorld(world) {
   const {x,y,zone}=world.start;
-  return {version:1,worldId:world.id,zone,player:{x,y,heading:0,travelHeading:0,stride:0,moving:false},
+  return {version:1,accessVersion:WORLD_ACCESS_VERSION,worldId:world.id,zone,player:{x,y,heading:0,travelHeading:0,stride:0,moving:false},
     hp:100,seat:-1,trackerOn:false,time:0,tick:0,cooldown:0,hurt:0,shotAt:-100,vehicles:world.vehicles.map(makeVehicle),
     enemies:world.zones.flatMap(z=>(z.enemies||[]).map(e=>({...e,zone:z.id,hp:["hugger","romulus_hugger"].includes(e.kind)?15:45,heading:0,moving:false}))).concat(operationsContacts(world)),
     ...(world.id==="auriga" ? {breath:BREATH_SECONDS} : {}),
@@ -125,6 +126,11 @@ export function decodeWorld(text, world) {
   if (world.horde ? !validHorde(s.horde,world.zones.map(z=>z.id)) : Object.hasOwn(s,"horde")) return null;
   if (s.trackerOn===undefined) s.trackerOn=false;
   if (typeof s.trackerOn!=="boolean" || (s.trackerOn && (s.seat!==-1 || world.survey || world.unarmed))) return null;
+  // Access-policy provenance is assigned only after the complete world save has
+  // passed its existing validation. A legacy continuation never becomes a new
+  // post-gate run merely by being saved again.
+  if (!Object.hasOwn(s,"accessVersion")) s.accessVersion=LEGACY_WORLD_ACCESS_VERSION;
+  else if (s.accessVersion!==LEGACY_WORLD_ACCESS_VERSION && s.accessVersion!==WORLD_ACCESS_VERSION) return null;
   s.shots=[]; s.impacts=[]; delete s.tracers; s.player.moving=false;
   return s;
 }
