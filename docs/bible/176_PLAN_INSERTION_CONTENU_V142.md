@@ -1,6 +1,6 @@
 # 176 — Plan d'insertion du contenu manquant (v1.42)
 
-**Statut :** plan, 12 décembre 2026. Demande du propriétaire : insérer les castes, armes, archétypes, factions et cartes manquants des films, des jeux et des comics, et mener en parallèle les trois chantiers de code de la campagne. Rien de ce chapitre n'est implémenté. Les listes sont dressées de mémoire des œuvres : chaque nom est **à vérifier sur l'œuvre** avant d'entrer dans un registre.
+**Statut :** plan, 12 décembre 2026. Demande du propriétaire : insérer les castes, armes, archétypes, factions et cartes manquants des films, des jeux et des comics, et mener en parallèle les trois chantiers de code de la campagne. Un premier lot est codé : voir [178](178_V142_CONTENU_INSERE.md). Le reste du chapitre demeure un plan. Les listes sont dressées de mémoire des œuvres : chaque nom est **à vérifier sur l'œuvre** avant d'entrer dans un registre.
 
 ## 1. Limite de la fidélité visuelle
 

@@ -1,0 +1,122 @@
+# 178 — Contenu inséré en v1.42 : castes, armes, archétypes, factions, cartes
+
+**Statut :** code fusionné le 12 décembre 2026. Premier lot d'insertion du plan [176](176_PLAN_INSERTION_CONTENU_V142.md) (tickets BL-LORE-16, 22 et 23). Preuves : 1 218 tests Node réussis sur 1 218 et 63 validateurs. **Aucun de ces contenus n'a été vu dans un navigateur par un joueur. Aucun équilibrage n'a été mesuré.** Tous les noms, sources, époques et plans sont rappelés de mémoire des œuvres et portent la mention « à vérifier sur l'œuvre » dans leur registre : l'inventaire vérifié (BL-LORE-21) reste à faire.
+
+## 1. Règle commune
+
+Chaque entrée porte deux statuts séparés ([176 §1](176_PLAN_INSERTION_CONTENU_V142.md)). Le statut de règles est `tested` quand un test Node le couvre. Le statut visuel est `BLOCKOUT` : formes simples originales, ou dessin déjà présent dans le projet. Aucune entrée n'est déclarée fidèle à l'image. Les registres historiques ne sont pas modifiés : chaque lot a son registre `data/content-*.v142.json` et son validateur `scripts/validate_content_*_v142.py`, lancés en CI.
+
+Un nouveau code d'œuvre est employé par trois lots : **G23**, *Aliens: Dark Descent* (2023), jeu sous licence. Il reste à inscrire dans [06](06_CANON.md).
+
+## 2. Castes (16)
+
+Registre `data/content-castes.v142.json`, module `prototype/castes-v142.mjs`.
+
+| Source | Entrées |
+| --- | --- |
+| F97 (film) | Reine clonée, clone raté |
+| P12 (film) | Ingénieur |
+| F24 (film) | Facehugger en essaim |
+| G21 (jeu) | Drone, cracheur, guerrier |
+| G23 (jeu) | Drone, guerrier, prétorien, chargeur, adepte |
+| G13 (jeu) | Mercenaire lourd de la Compagnie |
+| G14 (jeu) | Working Joe en combinaison de protection |
+| EXT (comics) | Roi, guerrier rouge |
+
+Deux comportements nouveaux, codés et testés : **pondeuse** (dépose des œufs à intervalle, trois au plus près d'elle) et **frappe et repli** (bond, coup, recul). Les quatorze autres entrées réutilisent les comportements existants.
+
+Présence en jeu : dans la Survie de leur film pour F97, P12 et F24 ; toutes dans les Archives (cadre « Simulation ») à partir de cinq minutes.
+
+Points à trancher :
+
+- Le clone raté est rendu hostile pour la simulation ; le film ne le montre pas comme un adversaire.
+- La Reine clonée peut naître en groupe : aucun plafond n'est codé.
+- Aucune fiche de Dossier : le nombre de fiches est verrouillé par un registre antérieur.
+
+## 3. Armes (20)
+
+Registre `data/content-armes.v142.json`, module `prototype/armes-v142.mjs`. Aucun motif de tir nouveau.
+
+| Source | Armes | Motif |
+| --- | --- | --- |
+| F86 | Couteau de combat, pistolet d'appoint, chalumeau portatif | Contact, perforant, cône |
+| F79 | Lance-harpon | Perforant |
+| F92 | Torche, hache d'incendie | Contact |
+| F97 | Pistolets de manche, fusil et lance-flammes du bord | Rafale, cône |
+| P12 | Carabine de la sécurité | Rafale |
+| G14 | Fusil à pompe, lance-flammes, clé de maintenance | Dispersion, cône, contact |
+| G13 | M39, MK221, NSG 23 | Rafale, dispersion |
+| G21 | OCAP-91, DT-57 | Cône, dispersion |
+| G23 | XM99A | Perforant |
+| EXT | AK-4047 de l'UPP | Rafale |
+
+Règle d'époque appliquée à ce lot : à Hadley en 2179, seules les six armes F86 et G13 sortent ; chaque Survie de film reçoit les armes de son film ; les vingt armes sortent dans les Archives, sous le cadre « Simulation ».
+
+Points à trancher :
+
+- Le chalumeau est une arme ici, alors que [25 §1](25_ARSENAL_EQUIPMENT.md) range les outils à part.
+- Aucune charge de démolition : aucune n'a pu être nommée avec certitude.
+- Les fiches de Dossier existent mais sont hors du décompte verrouillé.
+
+## 4. Archétypes jouables (11) et factions (11)
+
+Registre `data/content-archetypes.v142.json`, module `prototype/archetypes-v142.mjs`.
+
+Archétypes, tous aux noms génériques, dessin de Marine existant :
+
+| Groupe | Archétypes |
+| --- | --- |
+| Marines, rôles de bord (ORI, 2179) | Conducteur de blindé, armurier de bord |
+| Synthétiques par époque | Synthétique de bord (F79), d'expédition (P12), de station (F24) |
+| Survivants par époque | Détenu (F92), équipier de remorqueur (F79), scientifique d'expédition (P12), récupérateur (F24), colon (C17) |
+| Compagnie | Scientifique de la Compagnie (G13) |
+
+Chacun a une classe, un passif, une capacité et une condition de déblocage, toutes créées pour le jeu. Les trois archétypes de 2179 sont proposés à Hadley ; les autres dans la Survie de leur film ; tous dans les Archives.
+
+Factions adverses par rôle : officier et mitrailleur de l'UPP (EXT) ; officier de la force privée de la Compagnie (G13) ; chef et technicien d'équipe de récupération (F92) ; agent de sécurité de Seegson (G14) ; deux mercenaires indépendants (F97) ; deux adeptes de la secte de Lethe (G23) ; agent de l'administration coloniale (ORI). Elles forment sept escouades, avec le comportement d'escouade humaine existant, et ne sortent que dans les Archives.
+
+Points à trancher :
+
+- Aucune faction alliée. Le Working Joe jouable ou allié reste ouvert.
+- Un test existant des Archives a été élargi pour admettre les factions.
+
+## 5. Cartes
+
+### Fermées (3)
+
+Registre `data/content-cartes-fermees.v142.json`, module `prototype/cartes-fermees-v142.mjs`.
+
+| Carte | Lieu | Arme de départ | Horde |
+| --- | --- | --- | --- |
+| Pont du hangar | Sulaco (F86) | M41A | Guerriers, puis facehuggers |
+| Fonderie | Fiorina 161 (F92) | Plomb en fusion | Coureurs |
+| Ponts du navire | Betty (F97) | Fusil d'un mercenaire | Guerriers clonés, puis facehuggers |
+
+Trois balises à tenir tour à tour, deux élites, un chef, puis l'extraction. Plans originaux, déclarés `ADAPTED` et non fidèles. Cadre « Simulation » pour les trois. Pilote scripté sur douze graines : Sulaco 12 victoires, fonderie 9, Betty 8. Partie d'environ trois minutes. La navette de 1979 n'est pas faite.
+
+### Sans fin (6)
+
+Registre `data/content-cartes-sans-fin.v142.json`, module `prototype/cartes-sans-fin-v142.mjs`. Une variante par Survie de film (F79, F92, F97, P12, C17, F24) : même lieu, aucune victoire, score par temps tenu et par élimination, meilleur score gardé par lieu sur l'appareil. Un palier toutes les deux minutes : densité et cadence jusqu'au palier 20, puis robustesse et élites en alternance, sans limite. Fin à la mort ou à l'abandon. Cadre « Simulation ». Pas de sauvegarde en cours de partie, pas de récompense hors score.
+
+### Semi-ouverte de campagne : « Après » (BL-LORE-16)
+
+Registre `data/content-campagne-apres.v142.json`, modules `prototype/world-apres.mjs` et `prototype/campagne-apres-v142.mjs`. Trois secteurs reliés — Hadley en ruine, soute du Derelict, pont du hangar du Sulaco — et trois sorties enchaînées, deux objectifs chacune, extraction à l'aire de pose. Escouade originale de trois équipiers. Niveau, XP et équipe suivent d'une sortie à l'autre ; difficulté et mode de mort repris de la campagne de Hadley. Cadre affiché : « Après le film ». Lancement par adresse seulement (`expedition.html?campagne=apres`) : aucun lien à l'accueil.
+
+Limites : sorties d'une à deux minutes pour le pilote scripté ; ni base, ni alerte, ni terminal ; aucune caste propre à la période ; Cheyenne et créatures aux dessins existants.
+
+## 6. Défauts relevés pendant ce lot, non corrigés
+
+| Défaut | Constat |
+| --- | --- |
+| Sauvegarde des Archives | La sauvegarde refuse plus de 40 types d'ennemis éliminés ; une partie d'Archives dépasse ce nombre avant même ce lot, qui l'aggrave |
+| Rafale de deux ennemis humains | Le champ de rafale n'est pas transmis : ils tirent une balle au lieu de trois |
+| Fiches de Dossier | Castes, factions, armes et cartes de ce lot n'entrent pas dans le décompte verrouillé |
+
+## 7. Reste à faire
+
+1. Vérifier chaque nom, source et époque sur l'œuvre (BL-LORE-21) et inscrire G23 dans le canon.
+2. Voir chaque contenu dans un navigateur et régler les valeurs en jeu.
+3. Trancher les points ouverts des §2 à §4.
+4. Compléter les familles non couvertes : stades de F79 et F92, équipage infecté de P12, reste de G13, G21 et G23, armes de C17, lieux de jeux et de comics.
+5. Donner à la campagne « Après » un écran de lancement, un lien à l'accueil et des sorties plus longues.
+6. Corriger les trois défauts du §6.

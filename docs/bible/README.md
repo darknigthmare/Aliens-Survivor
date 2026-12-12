@@ -44,6 +44,7 @@ Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) �
 | 175 | [Audit de la bible face au lore et au concept (v1.41)](175_AUDIT_LORE_CONCEPT_V141.md) | 205 |
 | 176 | [Plan d'insertion du contenu manquant (v1.42)](176_PLAN_INSERTION_CONTENU_V142.md) | 97 |
 | 177 | [Code v1.42 : lore appliqué, campagne de rang 1, fin de campagne](177_V142_CODE_LORE_CAMPAGNE.md) | 113 |
+| 178 | [Contenu inséré en v1.42 : castes, armes, archétypes, factions, cartes](178_V142_CONTENU_INSERE.md) | 122 |
 
 ## B — Approfondissements de conception
 
