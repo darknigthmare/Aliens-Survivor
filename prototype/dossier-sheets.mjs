@@ -87,6 +87,9 @@ function buildSheets() {
     if (w.evolution) add(sheet("evolution:" + id, w.evolution, "ORI", `Évolution de jeu de ${w.label} (rang 8 + passif associé). Mécanique originale, non canonique.`));
   }
   for (const [id, m] of Object.entries(MISSION_DEFS)) {
+    // v1.42 (BL-LORE-23) : pas encore de fiche de lieu pour les cartes fermées ; les décomptes de Dossiers
+    // des registres v1.26 à v1.31 sont verrouillés par empreinte.
+    if (id.startsWith("mission_carte_")) continue;
     if(isEndless(id))continue; // Infini grants score only; no unreachable Dossier sheet.
     const src = MISSION_PLACES[id] ?? "ORI";
     const text = id === "mission_betty_route"

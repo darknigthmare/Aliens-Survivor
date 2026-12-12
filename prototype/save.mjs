@@ -29,6 +29,7 @@ import {validSector} from "./survival-sector.mjs";
 import {planOfSector} from "./film-sectors.mjs";
 import {validChamber} from "./queen-chamber.mjs";
 import {BETTY_MISSION,BETTY} from "./betty.mjs";
+import {validClosedState} from "./cartes-fermees-v142.mjs";
 import {layout,eligibleEvolutions,chestChoiceOptions,chestRewardOptions,canUseChestCredits,buildAtMaximum,enemyCap,levelTools,banishable,ARC_FLIGHT_MAX,ARC_BLAST_MAX} from "./core.mjs";
 import {META_MISSIONS,META_CAPS,emptyMeta,validRunMeta} from "./meta.mjs";
 import {emptyRules,validRules,rulesAllowKit} from "./rules.mjs";
@@ -202,6 +203,8 @@ export function restoreRun(raw){
       (b.holdUntil===0||(b.step<BETTY.objectives.length&&b.holdUntil>d.tick-1&&b.holdUntil<=d.tick+BETTY.objectives[b.step].hold))&&
       d.terminal.activated===(b.step>0||b.holdUntil>0)&&(d.state!=="won"||b.step===BETTY.objectives.length),"route de la Betty");
   } else require(d.betty===null,"route de la Betty");
+  // v1.42 (BL-LORE-23) : état propre aux cartes fermées, absent des autres contrats.
+  require(validClosedState(d),"carte fermée");
   require(Array.isArray(d.ventAlerts)&&d.ventAlerts.length<=AMBUSH.pending&&d.ventAlerts.every(a=>record(a)&&Object.keys(a).length===4&&point(a)&&
     integer(a.at)&&a.at>=d.tick-1&&a.at<=d.tick+AMBUSH.warning+awarenessTicks(d)&&integer(a.count)&&a.count>=1&&a.count<=8),"embuscades");
   require(Array.isArray(d.crates)&&d.crates.length<=CRATE.cap&&d.crates.every(c=>lootPoint(c)&&Object.keys(c).length===3&&["heal","magnet"].includes(c.kind)),"caisses");

@@ -578,3 +578,21 @@ jobs:
 
       - name: Validate v1.29 motion provenance and active performance evidence
         run: python3 scripts/validate_motion_performance_v129.py
+
+      - name: Validate v1.42 content registry (castes)
+        run: python3 scripts/validate_content_castes_v142.py
+
+      - name: Validate v1.42 content registry (armes)
+        run: python3 scripts/validate_content_armes_v142.py
+
+      - name: Validate v1.42 content registry (archetypes)
+        run: python3 scripts/validate_content_archetypes_v142.py
+
+      - name: Validate v1.42 content registry (cartes_fermees)
+        run: python3 scripts/validate_content_cartes_fermees_v142.py
+
+      - name: Validate v1.42 content registry (cartes_sans_fin)
+        run: python3 scripts/validate_content_cartes_sans_fin_v142.py
+
+      - name: Validate v1.42 content registry (campagne_apres)
+        run: python3 scripts/validate_content_campagne_apres_v142.py

@@ -13,6 +13,7 @@ import {ENDLESS_MISSION,ENDLESS,isEndless,endlessDue,advanceEndlessCycle,boundEn
 import {usesExtractionHold,stepExtractionHold,insideExtractionPad} from "./extraction-hold.mjs";
 import {usesDoorPressure,newDoorPressure,pressingDoor,stepDoorPressure,doorApproachField} from "./door-pressure.mjs";
 import {BETTY_MISSION,BETTY,bettyGrid,bettyState,bettyPack,bettyInterval,bettyReady} from "./betty.mjs";
+import {CLOSED_MISSION_DEFS,isClosedMap,closedMap,closedGrid,closedState,closedCanExtract,closedHoldPoint,stepClosedMap} from "./cartes-fermees-v142.mjs";
 import {generateChamber,chamberGrid,chamberMouths} from "./queen-chamber.mjs";
 import {QUEEN_MISSION,QUEEN_OPERATION,isQueenSite,OPERATION,queenDefenseTicks,operationPack,operationInterval,NEST,queenEscapeTicks,broodGrid,broodState,queenBody} from "./queen-site.mjs";
 import {SEEGSON_MISSION, BATON, SEEGSON_UPGRADES, STATION, stationGrid, stationInitial,
@@ -114,7 +115,8 @@ export const MISSION_DEFS=Object.freeze({
   mission_egg_drill:{label:"Exercice d’éclosion",requiredCaches:0,starter:"weapon_motion_tracker"},
   mission_sentry_drill:{label:"Défense du hangar",requiredCaches:0,starter:"weapon_motion_tracker"},
   mission_warrior_drill:{label:"Esquive du Guerrier",requiredCaches:0,starter:"weapon_motion_tracker"},
-  mission_containment:{label:"Confinement du Chestburster",requiredCaches:0,starter:"weapon_motion_tracker"}
+  mission_containment:{label:"Confinement du Chestburster",requiredCaches:0,starter:"weapon_motion_tracker"},
+  ...CLOSED_MISSION_DEFS // v1.42 (BL-LORE-23) : cartes fermées, cartes-fermees-v142.mjs.
 });
 export const PASSIVE_IDS=Object.freeze([...new Set([...Object.values(WEAPON_DEFS).map(w=>w.passive),"passive_armor",...GENERAL_PASSIVE_IDS])]);
 export const PASSIVE_LABELS=Object.freeze({...Object.fromEntries(Object.values(WEAPON_DEFS).map(w=>[w.passive,w.passiveLabel])),passive_armor:"Blindage",...Object.fromEntries(GENERAL_PASSIVES.map(d=>[d.id,d.label]))});
@@ -264,6 +266,11 @@ export function restoreGrid(s){
     rebuildNav(s);
     return;
   }
+  if (isClosedMap(s.missionId)) {
+    s.grid=closedGrid(s.missionId,s.closed.step);
+    rebuildNav(s);
+    return;
+  }
   if (isQueenSite(s.missionId)) {
     s.grid=s.chamber ? chamberGrid(s.chamber,s.queen.phase==="escape") : broodGrid(COLS,ROWS,s.queen.phase==="escape");
     rebuildNav(s);
@@ -287,7 +294,7 @@ function overlapsDoor(e,def){
   const r=e.r??12;return e.x+r>def.x*TILE&&e.x-r<(def.x+def.w)*TILE&&e.y+r>def.y*TILE&&e.y-r<(def.y+def.h)*TILE;
 }
 export function toggleDoor(s,id){
-  if (isQueenSite(s.missionId) || s.missionId===SEEGSON_MISSION || s.missionId===BETTY_MISSION) return false;
+  if (isQueenSite(s.missionId) || s.missionId===SEEGSON_MISSION || s.missionId===BETTY_MISSION || isClosedMap(s.missionId)) return false;
   const def=sceneOf(s).doors.find(d=>d.id===id);
   if(!def||s.state!=="run"||s.paused||dist(s.p,doorCenter(def))>88)return false;
   // A closed bulkhead always remains locally reopenable from either side.
@@ -308,6 +315,7 @@ export const cacheCount=s=>s.cacheTerminals.filter(c=>c.claimed).length;
 export function canExtract(s){
   if (s.missionId===SEEGSON_MISSION) return s.terminal.activated;
   if (s.missionId===BETTY_MISSION) return bettyReady(s);
+  if (isClosedMap(s.missionId)) return closedCanExtract(s);
   if (isQueenSite(s.missionId)) return s.queen.phase==="escape" && s.queen.freed && s.tick<s.queen.deadline && (!isHunt(s.missionId)||s.bossDefeated);
   if (s.missionId === "mission_hangar_patrol") return s.terminal.activated && s.enemies.length === 0;
   if (s.missionId === "mission_warrior_drill") return s.warriorDrill !== "engaged";
@@ -401,6 +409,16 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
     s.exit={...BETTY.exit};
     Object.assign(s.terminal,BETTY.objectives[0].point);
     Object.assign(p,BETTY.start);
+    s.cacheTerminals=[];
+  }
+  if (isClosedMap(missionId)) {
+    // v1.42 (BL-LORE-23) : carte fermée ; l'état propre n'existe que sur ces contrats.
+    const card=closedMap(missionId);
+    s.closed=closedState();
+    s.grid=closedGrid(missionId,0);
+    s.exit={...card.exit};
+    Object.assign(s.terminal,card.objectives[0].point);
+    Object.assign(p,card.start);
     s.cacheTerminals=[];
   }
   if (missionId === "mission_hangar_patrol") {
@@ -1104,6 +1122,7 @@ export const reloadTicks=(s,w,id=s.weaponId)=>Math.max(1,Math.round(w.reload*rel
 function defendedPoint(s){
   if(s.extractionHold>=0&&insideExtractionPad(s)&&canExtract(s))return s.exit;
   if(s.betty?.holdUntil>s.tick)return BETTY.objectives[s.betty.step].point;
+  if(s.closed)return closedHoldPoint(s);
   if(!s.sasDefense?.ticks)return null;
   const door=sceneOf(s).doors.find(d=>d.id===s.sasDefense.doorId);
   if(!door)return null;
@@ -1608,6 +1627,9 @@ function stepBetty(s,interact) {
     addEnemy(s,type,mouth.x+Math.cos(a)*r,mouth.y+Math.sin(a)*r);
   }
 }
+// v1.42 (BL-LORE-23) : outils prêtés au directeur des cartes fermées (cartes-fermees-v142.mjs).
+const CLOSED_API=Object.freeze({floor,dist,clearLine,random,roll:s=>difficultyRoll(s,random(s)),reachable:(s,m)=>s.nav[cell(m.x,m.y)]>=0,
+  addEnemy,event,signal:signalField,restoreGrid,evolve,eliteTimes:s=>difficultyEliteTimes(s,ELITE_TIMES),spawnFactor:s=>difficultyOf(s).spawn});
 function operationMouth(s) {
   const options=[...OPERATION.mouths,...(s.chamber?chamberMouths(s.chamber):[])].filter(m=>floor(s.grid,m.x,m.y) && dist(m,s.p)>=OPERATION.minDistance && s.nav[cell(m.x,m.y)]>=0);
   return options.length ? options[Math.floor(random(s)*options.length)] : null;
@@ -1768,6 +1790,7 @@ export function step(s,input={}){
     if (s.state==="dead") {finishDeadStep(s);return;}
   }
   if (s.missionId===BETTY_MISSION && s.state==="run") stepBetty(s,input.interact);
+  if (s.closed && s.state==="run") stepClosedMap(s,input.interact,CLOSED_API);
   if(s.state==="upgrade"){finishChestStep(s);return;}
   const station=s.missionId===SEEGSON_MISSION;
   if (station) stationStep(s,input,clearLine,restoreGrid);
