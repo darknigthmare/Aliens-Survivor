@@ -5,6 +5,8 @@
 // « Simulation » : Survies de film, Route de la Betty, Archives et expéditions hors de Hadley.
 // Le cadre « Après » (période du jeu de 2013) n'existe pas encore dans le prototype.
 
+import {CLOSED_MISSIONS} from "./cartes-fermees-v142.mjs";
+
 export const FRAMES = Object.freeze({
   film: Object.freeze({id: "film", label: "Le film",
     detail: "Hadley’s Hope à l’arrivée de l’unité du film."}),
@@ -20,7 +22,8 @@ const HADLEY_MISSIONS = new Set([
   "mission_hunt_lv426", "mission_queen_operation", "mission_queen_lv426",
   "mission_hangar_patrol", "mission_egg_drill", "mission_sentry_drill", "mission_warrior_drill", "mission_containment"
 ]);
-const SIMULATED_MISSIONS = new Set(["mission_betty_route", "mission_salvage"]);
+// v1.42 (BL-LORE-23) : les cartes fermées jouent un scénario original, donc « Simulation ».
+const SIMULATED_MISSIONS = new Set(["mission_betty_route", "mission_salvage", ...CLOSED_MISSIONS]);
 const HADLEY_WORLDS = new Set(["hadley", "hadley-horde"]);
 
 // mission : identifiant de contrat ; world : identifiant de monde ; campaign : campagne de Hadley.
