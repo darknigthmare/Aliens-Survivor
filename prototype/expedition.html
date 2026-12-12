@@ -7,6 +7,7 @@
   <title>Expéditions · Aliens: Survivor</title>
   <link rel="stylesheet" href="./expedition-hud.css">
   <link rel="stylesheet" href="./expedition-career.css">
+  <link rel="stylesheet" href="./campagne-apres-panel.css">
   <link rel="stylesheet" href="./expedition-base.css">
 
 </head>
@@ -422,6 +423,28 @@
       <button class="primary" id="career-frontier" hidden>Répondre à Sacha</button>
       <button class="primary" id="career-free" hidden>Sortie libre</button>
     </div>
+  </footer>
+</dialog>
+<dialog id="apres-panel" aria-labelledby="apres-title">
+  <header><div><small>Après le film &nbsp; / &nbsp; Campagne « Après »</small><h2 id="apres-title"></h2></div><button id="apres-close" hidden>Fermer</button></header>
+  <section class="apres-sheet">
+    <p id="apres-brief"></p>
+    <div id="apres-launch" role="group" aria-labelledby="apres-launch-title" hidden>
+      <h3 id="apres-launch-title">Réglages définitifs pour cette campagne</h3>
+      <p>Mort du joueur</p>
+      <div id="apres-death-modes"></div>
+      <p>Difficulté · la horde grossit d’une sortie à l’autre</p>
+      <div id="apres-difficulty-modes"></div>
+    </div>
+    <div id="apres-bilan" hidden>
+      <p id="apres-figures"></p>
+      <h3>Équipe</h3>
+      <ul id="apres-team"></ul>
+    </div>
+  </section>
+  <footer>
+    <p id="apres-feedback" role="status"></p>
+    <div class="career-actions"><a href="./accueil.html?menu=1">Retour au menu</a><button class="primary" id="apres-go"></button></div>
   </footer>
 </dialog>
 <dialog id="atlas" class="atlas" aria-labelledby="chart-title">

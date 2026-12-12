@@ -50,7 +50,8 @@ import {commandConsole} from "./expedition-base.mjs";
 import {baseAction,PACKAGES} from "./world-base.mjs";
 // BL-LORE-16/23 : campagne « Après », lancée par « ?campagne=apres » (options « mort » et « difficulte »).
 import {APRES_WORLDS} from "./world-apres.mjs";
-import {APRES_KEY,beginApres,advanceApres,readApres,writeApres,apresCard,apresOutcome,apresNextLabel,apresSummary} from "./campagne-apres-v142.mjs";
+import {APRES_KEY,beginApres,advanceApres,readApres,writeApres,apresCard,apresOutcome,apresNextLabel,apresSummary,apresLaunch,apresBilan,apresText,decodeApres,APRES_MIGRATION_NOTE} from "./campagne-apres-v142.mjs";
+import {apresConsole} from "./campagne-apres-panel.mjs";
 const apresMode=new URL(location.href).searchParams.get("campagne")==="apres";
 function apresFirst(){try{return readApres(localStorage)?.world??APRES_WORLDS[0];}catch{return APRES_WORLDS[0];}}
 
@@ -99,8 +100,15 @@ let receipt=null,wasHolding=false,shownRecipes="",shownChests="";
 let world,s,camera,paused=false,choice="next",custom=null,points=[],lastTime=0,acc=0,lastHud=0,lastSave=0,toastUntil=0,pointer=null,mouseFire=false;
 const key=id=>"aliens-survivor-expedition-1-"+id;
 const slot=site=>campaignMode&&site===hadley?CAREER_KEY:apresMode&&site.apres?APRES_KEY:key(site.id);
+// Campagne « Après » : textes du point à tenir, à la place de ceux de la console de Hadley.
+const worded=text=>s?.apres?apresText(world,text):text;
 function savedWorld(site){
   try{
+    if(apresMode&&site.apres){
+      // decodeApres migre une sauvegarde de la première version (campagne-apres-v142.mjs).
+      const raw=localStorage.getItem(APRES_KEY),saved=raw===null?null:decodeApres(raw);
+      return {raw,run:saved?.world===site?saved.s:null,migrated:!!saved?.migrated};
+    }
     const raw=localStorage.getItem(slot(site)),run=raw===null?null:decodeWorld(raw,site);
     return {raw,run:!!run?.career===(slot(site)===CAREER_KEY)?run:null};
   }catch{return {raw:null,run:null};}
@@ -152,7 +160,23 @@ function apresNext(){
   load(APRES_WORLDS[next.apres.sortie],false,true);
   note(apresCard(s).title+" · E pour recruter au départ");
 }
-$("career-open").onclick=$("career-review").onclick=()=>apresMode?apresNext():openCareer();
+// Écran de lancement et bilan de sortie de la campagne « Après » (campagne-apres-panel.mjs).
+const apresUI=apresConsole(apresStart,()=>{apresUI.panel.close();apresNext();});
+let apresShown=false;
+function apresStart(death,difficulty){
+  const next=apresMode&&awaitingLaunch?beginApres({death,difficulty}):null;
+  if(!next)return;
+  s=next;awaitingLaunch=false;persist();
+  // Stockage refusé : l'écran reste ouvert, la campagne n'est pas lancée.
+  if(storageFailed){awaitingLaunch=true;apresUI.error("Journal indisponible. Libérez de l’espace ou autorisez le stockage, puis réessayez.");return;}
+  apresUI.panel.close();hud();
+  if(!saveProblem)note(apresCard(s).title+" · E pour recruter au départ");
+}
+function apresReview(){
+  const view=s.apres&&!saveProblem?apresBilan(s):null;
+  if(view)apresUI.bilan(view);
+}
+$("career-open").onclick=$("career-review").onclick=()=>apresMode?apresReview():openCareer();
 function commitBase(room,id){
   if(!baseUI.panel.open||saveProblem||!checkWorldAccess())return "Journal indisponible.";
   const next=structuredClone(s),message=baseAction(world,next,room,id);
@@ -259,8 +283,11 @@ function load(worldNext,reset=false,reload=false){
   $("toast").textContent="";toastUntil=0;
   saveProblem="";saveBaseline=null;
   saveBaseline=saved.raw;
-  s=restored||(campaignMode?startCareer(world):apresMode?beginApres({death:query.get("mort")||undefined,difficulty:query.get("difficulte")||undefined})??beginApres():beginWorld(world));choice="next";custom=null;paused=false;pointer=null;acc=0;
-  awaitingLaunch=campaignMode&&(saved.raw===null||awaitingSettings(restored));
+  const apresSetup=apresMode?apresLaunch(query):null;
+  s=restored||(campaignMode?startCareer(world):apresMode?beginApres(apresSetup):beginWorld(world));choice="next";custom=null;paused=false;pointer=null;acc=0;
+  awaitingLaunch=campaignMode&&(saved.raw===null||awaitingSettings(restored))||
+    apresMode&&!restored&&!apresSetup.direct&&(saved.raw===null||reset);
+  apresShown=false;apresUI.panel.close();
   $("career-review").hidden=!campaignMode&&!apresMode;
   if(apresMode)$("restart").textContent="Nouvelle campagne";
   $("base-open").hidden=$("base-review").hidden=!s.base;
@@ -318,8 +345,9 @@ function load(worldNext,reset=false,reload=false){
   }
   if(!reset && saveBaseline!==null && !restored)protectSave("invalid");
   else if(reset || (world.horde && s.result!=="playing"))persist();
-  else if(restored)note(restored.result==="playing"?"Expédition reprise.":"Bilan de l’expédition.");
-  if(awaitingLaunch)openCareer();
+  else if(restored)note(saved.migrated?APRES_MIGRATION_NOTE:restored.result==="playing"?"Expédition reprise.":"Bilan de l’expédition.");
+  if(awaitingLaunch&&apresMode)apresUI.launch(apresCard(s),apresSetup);
+  else if(awaitingLaunch)openCareer();
   hud();
   return true;
 }
@@ -336,7 +364,7 @@ function destinations(){
   if(incident)points.push(incident);
   for(let i=0;!world.horde && i<world.objectives.length;i++){
     if(s.career&&(s.career.stage!==2||i>0))break;
-    if(!s.checked.includes(i))points.push(objectivePoint(world,s,i));
+    if(!s.checked.includes(i)){const o=objectivePoint(world,s,i);points.push(s.apres?{...o,label:worded(o.label)}:o);}
   }
   for(const zone of world.zones)for(const lm of zone.landmarks||[])points.push({...lm,label:placeLabel(lm.label,!!s.career),zone:zone.id});
   points.push(world.extraction,...chestPoints());
@@ -771,7 +799,7 @@ function hud(){
   $("health-gauge").value=s.hp;
   $("health").closest(".vitals").classList.toggle("critical",s.hp<=30);
 
-  $("objective").textContent=s.result==="complete" ? "Extraction réussie" : orders && (orders.holding || (choice==="next"&&!goal.route)) ? orders.objective : goal.label;
+  $("objective").textContent=s.result==="complete" ? "Extraction réussie" : orders && (orders.holding || (choice==="next"&&!goal.route)) ? orders.objective : worded(goal.label);
   const metres=via?Math.hypot(via.x-pos.x,via.y-pos.y):null;
   $("bearing").dataset.metres=via?metres.toFixed(1):"";
   const leg=via?.detour?"Détour":goal.zone===s.zone?"Destination":via?"Passage vers "+getZone(world,via.to).name:"";
@@ -828,7 +856,7 @@ function hud(){
     const warning=world.operations.vents.find(vent=>vent.at>s.operations.elapsed && vent.at-s.operations.elapsed<=2);
     const status=!operationsLinked(world,s)?"Signal interrompu. Revenez dans le périmètre de la console.":
       warning?"Bruit dans le conduit. Surveillez la grille ambre.":"Liaison établie. Couvrez les conduits.";
-    if($("uplink-hint").textContent!==status)$("uplink-hint").textContent=status;
+    if($("uplink-hint").textContent!==worded(status))$("uplink-hint").textContent=worded(status);
   }
   const carrying=stretcherActive(s),atDock=atDriverDock(s);
   const action=!v||v.kind==="loader"||s.medevac?.carrier?nearbyAction(world,s):null,near=v||carrying?null:vehicleNear(s);
@@ -888,8 +916,8 @@ function hud(){
   }
   if(s.apres){
     textAt("progress",apresCard(s).title+" · "+apresSummary(s));
-    textAt("career-review",apresNextLabel(s)||"Campagne « Après »");
-    $("career-review").disabled=!!saveProblem||!apresNextLabel(s);
+    textAt("career-review",s.result==="playing"?"Campagne « Après »":"Bilan de sortie");
+    $("career-review").disabled=!!saveProblem||s.result==="playing";
     $("career-review").classList.toggle("primary",!!apresNextLabel(s));
   }
   const outcome=saveProblem==="changed"?"Un autre onglet a modifié cette expédition. Rechargez la sauvegarde pour continuer.":
@@ -916,6 +944,8 @@ function hud(){
   const title=saveProblem?"Journal verrouillé":s.result==="complete"?"Extraction réussie":s.result==="lost"?"Signal perdu":"En pause";
   if($("pause-title").textContent!==title)$("pause-title").textContent=title;
   if((saveProblem || s.result!=="playing") && !pauseMenu.open && !$("atlas").open && !$("confirm").open)openPause();
+  // Campagne « Après » : le bilan par équipier s'ouvre une fois, par-dessus la pause.
+  if(s.apres&&s.result!=="playing"&&!saveProblem&&!apresShown&&!$("atlas").open&&!$("confirm").open){apresShown=true;apresReview();}
   $("telemetry").textContent=v?Math.round(Math.abs(v.speed)*3.6)+" km/h":Math.round(pos.x)+" E / "+Math.round(pos.y)+" S";
 }
 function action(name){
@@ -928,7 +958,7 @@ function action(name){
   const rescued=s.career&&name==="interact"?civilianSummary(s).evacuated:null;
   const msg=name==="board"&&atDriverDock(s)?issueIntervention(world,s,"driver","unload"):
     name==="board"?boardOrLeave(world,s):name==="fly"?flight(world,s):name==="tracker"?toggleTracker(world,s):name==="service"?serviceVehicle(world,s):interact(world,s);
-  if(msg)note(msg);
+  if(msg)note(worded(msg));
   if(s.zone!==before){pointer=null;clearInputs();}
   if(!wasCarrying&&stretcherActive(s)){
     choice="next";
@@ -1380,7 +1410,7 @@ function frame(now){
  if(!awaitingLaunch)recordPlaces();
  pollFieldPad();
  const dt=Math.min(.08,(now-(lastTime||now))/1000);lastTime=now;
- const live=activeAccess.allowed&&!paused&&!document.hidden&&!baseUI.panel.open&&!careerUI.panel.open&&!awaitingLaunch&&!squadPanel.open&&!$("atlas").open&&!$("confirm").open&&!hordeChoosing(s)&&s.result==="playing";
+ const live=activeAccess.allowed&&!paused&&!document.hidden&&!baseUI.panel.open&&!careerUI.panel.open&&!apresUI.panel.open&&!awaitingLaunch&&!squadPanel.open&&!$("atlas").open&&!$("confirm").open&&!hordeChoosing(s)&&s.result==="playing";
  if(live){
    acc+=dt;const cmd=command(),phase=s.operations?.phase,supported=s.base?.used,convoy=s.relief?.phase;
    const route=s.convoy?.mode,step=s.convoy?.index,works=s.works?.phase,block=s.colony?.phase;
@@ -1400,7 +1430,7 @@ function frame(now){
    }
    if(!supported&&s.base?.used){note(PACKAGES[s.base.prep]+" · Soutien reçu.");persist();}
    if(phase==="transferring" && s.operations.phase==="complete"){
-     destinations();note("Plan d’Opérations transmis. Coordonnées enregistrées.");persist();
+     destinations();note(worded("Plan d’Opérations transmis. Coordonnées enregistrées."));persist();
    }
  }else {acc=0;pacing.suspend();}
  fieldBed(live,getZone(world,s.zone).exterior,world.id==="renaissance"?"renaissanceAir":getZone(world,s.zone).airWells?"aurigaFlooded":undefined);

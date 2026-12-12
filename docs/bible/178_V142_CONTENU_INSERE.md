@@ -104,6 +104,16 @@ Registre `data/content-campagne-apres.v142.json`, modules `prototype/world-apres
 
 Limites : sorties d'une à deux minutes pour le pilote scripté ; ni base, ni alerte, ni terminal ; aucune caste propre à la période ; Cheyenne et créatures aux dessins existants.
 
+**Étoffée le 12 décembre** (testé en Node, non vu en navigateur) :
+
+- **Accès** : lien à l'accueil sous le cadre « Après le film », puis écran de lancement (mode de mort, difficulté) avant la première sortie.
+- **Bilan de sortie** : une ligne par équipier (rentré, blessé, perdu, en réserve), niveau, éliminations ; il se rouvre depuis la pause.
+- **Sorties** : secteurs agrandis, quatre objectifs par sortie dont une position à tenir (95, 100 et 110 s), première élite à heure fixe puis toutes les 180 s. Valeurs provisoires.
+- **Durée** : un pilote automatique qui court sans arrêt termine les sorties en 5,1, 5,7 et 5,5 minutes ; c'est un plancher, pas une durée de joueur.
+- **Pertes** : à 60 pas par seconde, le pilote perd un équipier en Colonial Marine et les trois en Vétéran à la première sortie ; aucune perte à 30 pas par seconde. Écart non expliqué, à régler en jeu.
+- **Anciennes sauvegardes** : une sauvegarde de la première forme est convertie ; la sortie en cours repart de l'aire de pose, équipe et progression gardées.
+- **Non fait** : quatrième sortie et bilan final de campagne.
+
 ## 6. Défauts relevés pendant ce lot
 
 | Défaut | Constat |
@@ -123,7 +133,7 @@ Limites : sorties d'une à deux minutes pour le pilote scripté ; ni base, ni al
 2. Voir chaque contenu dans un navigateur et régler les valeurs en jeu.
 3. Trancher les points ouverts des §2 à §4.
 4. Compléter les familles non couvertes : stades de F79 et F92, équipage infecté de P12, reste de G13, G21 et G23, armes de C17, lieux de jeux et de comics.
-5. Donner à la campagne « Après » un écran de lancement, un lien à l'accueil et des sorties plus longues.
+5. Voir la campagne « Après » étoffée dans un navigateur, régler ses valeurs, lui donner une quatrième sortie et un bilan final.
 6. Faire entrer le contenu de ce lot dans les fiches de Dossier (seul défaut du §6 encore ouvert).
 
 ## 8. Constat en navigateur (12 décembre 2026)

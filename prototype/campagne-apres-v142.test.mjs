@@ -2,10 +2,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {APRES_WORLDS} from "./world-apres.mjs";
+import {APRES_WORLDS_V1} from "./world-apres-v1.mjs";
 import {APRES_KEY,beginApres,advanceApres,apresReport,apresClosed,apresFinished,decodeApres,readApres,writeApres,
-  apresCard,apresOutcome,apresNextLabel,apresSummary} from "./campagne-apres-v142.mjs";
-import {beginWorld,encodeWorld,decodeWorld,interact,stepWorld} from "./world-engine.mjs";
-import {chooseHorde,hadleyHorde} from "./world-horde.mjs";
+  apresCard,apresOutcome,apresNextLabel,apresSummary,apresText,APRES_VERSION,APRES_MIGRATION_NOTE} from "./campagne-apres-v142.mjs";
+import {beginWorld,encodeWorld,decodeWorld,interact,stepWorld,objectivePoint} from "./world-engine.mjs";
+import {chooseHorde,hadleyHorde,hordeState} from "./world-horde.mjs";
 import {campaignTuning,campaignProfile} from "./world-progression.mjs";
 import {startCareer,CAREER_KEY} from "./world-career.mjs";
 import {hadley} from "./world-hadley.mjs";
@@ -32,13 +33,22 @@ test("Le pilote scripté enchaîne les trois sorties par les commandes du jeu, s
     assert.equal(route.finished,true);
     assert.deepEqual(route.sorties.map(r=>r.sortie),[1,2,3]);
     assert.ok(route.restores>=15,"relectures : "+route.restores);
-    for(const r of route.sorties){assert.equal(r.home,3);assert.equal(r.lost,0);assert.ok(r.kills>0);}
+    for(const r of route.sorties){
+      // Sorties plus longues : un équipier peut tomber (mesuré à 60 pas par seconde). Personne n'est compté deux fois.
+      assert.ok(r.home>=1&&r.lost<=1&&r.home+r.lost<=3,"équipe : "+r.home+" rentrés, "+r.lost+" perdus");assert.ok(r.kills>0);
+      // Quatre objectifs, dont un tenu jusqu'au bout ; la première élite est venue ; cinq à huit minutes.
+      assert.equal(r.objectives,4);
+      assert.ok(r.held>=APRES_WORLDS[r.sortie-1].operations.duration-.1,"tenue : "+r.held);
+      assert.equal(r.elapsedElite,true);assert.ok(r.nextElite>APRES_WORLDS[r.sortie-1].apres.eliteAt);
+      assert.ok(r.time>=300&&r.time<=480,"durée : "+r.time);
+    }
     // Les trois secteurs ont été parcourus : Hadley seul, puis l'épave, puis le Sulaco.
     assert.deepEqual(route.sorties.map(r=>r.sectors),[1,2,2]);
     // La progression suit le joueur : niveau et éliminations cumulés d'une sortie à l'autre.
     assert.equal(route.final.kills,route.sorties.reduce((n,r)=>n+r.kills,0));
     assert.equal(route.final.level,1+route.sorties.reduce((n,r)=>n+r.levels,0));
     assert.ok(route.final.level>1);
+    assert.equal(Object.values(route.final.roster).filter(m=>m.lost).length,route.sorties.slice(0,2).reduce((n,r)=>n+r.lost,0));
     assert.equal(state.apres.sorties,2);
     assert.deepEqual(state.apres.history.map(r=>[r.sortie,r.won]),[[0,true],[1,true]]);
     const saved=readApres(storage);
@@ -48,6 +58,105 @@ test("Le pilote scripté enchaîne les trois sorties par les commandes du jeu, s
     assert.match(apresOutcome(saved.s),/accomplie/);
     assert.equal(apresNextLabel(saved.s),"");
   }
+});
+
+test("Le pilote termine les trois sorties dans les quatre difficultés",()=>{
+  for(const difficulty of ["recruit","colonial","veteran","nightmare"]){
+    const {route}=apresTour(30,{difficulty});
+    assert.equal(route.finished,true,difficulty);
+    for(const r of route.sorties)assert.ok(r.time>=300&&r.time<=480,difficulty+" : "+r.time);
+  }
+});
+
+test("Point à tenir : mise sous tension, tenue à portée, textes de la campagne ; élite à l’heure dite",()=>{
+  const s=beginApres(),w=APRES_WORLDS[0],op=w.operations,centre=w.objectives[op.objective];
+  assert.deepEqual(s.operations,{phase:"idle",elapsed:0});
+  assert.equal(s.horde.nextElite,w.apres.eliteAt);
+  // Les textes du moteur (console de Hadley) sont remplacés.
+  s.player.x=op.breaker.x;s.player.y=op.breaker.y;
+  const powered=interact(w,s);
+  assert.equal(s.operations.phase,"powered");
+  assert.notEqual(apresText(w,powered),powered);assert.doesNotMatch(apresText(w,powered),/Opérations/);
+  s.player.x=centre.x+2;s.player.y=centre.y;
+  const started=interact(w,s);
+  assert.equal(s.operations.phase,"transferring");
+  assert.notEqual(apresText(w,started),started);assert.doesNotMatch(apresText(w,started),/console/);
+  assert.equal(apresText(w,objectivePoint(w,s,op.objective).label),centre.label);
+  assert.equal(apresText(w,"Extraction réussie."),"Extraction réussie.");
+  // Hors de portée, le décompte s'arrête ; à portée, il avance.
+  stepWorld(w,s,{},1/30);
+  const held=s.operations.elapsed;assert.ok(held>0);
+  s.player.x=centre.x+op.range+3;
+  stepWorld(w,s,{},1/30);
+  assert.equal(s.operations.elapsed,held);
+  assert.ok(!s.checked.includes(op.objective));
+  assert.ok(load(s),"une tenue en cours se recharge");
+  // Une élite décalée hors du rythme est refusée.
+  const forge=(base,edit)=>{const x=JSON.parse(encodeWorld(base));edit(x);return decodeApres(JSON.stringify(x));};
+  assert.equal(forge(s,x=>{x.horde.nextElite+=7;}),null);
+  assert.equal(forge(s,x=>{x.horde.nextElite=1;}),null);
+  // À la sortie suivante, l'heure de l'élite est celle de cette sortie.
+  const {state:won}=apresTour(30,{stopAfter:1});
+  assert.equal(advanceApres(won).horde.nextElite,APRES_WORLDS[1].apres.eliteAt);
+});
+
+// Sauvegarde telle que l'écrivait la première version : carte d'origine, dossier « version 1 ».
+function v1Save(sortie=0,{death="normal",difficulty="veteran",seconds=20}={}){
+  const w=APRES_WORLDS_V1[sortie],s=beginWorld(w);
+  s.horde=hordeState();s.campaign={death,difficulty};
+  s.apres={version:1,sortie,palier:w.apres.palier,sorties:0,
+    roster:Object.fromEntries(s.squad.members.map(m=>[m.id,{lost:false,injured:false}])),history:[]};
+  for(let i=0;i<seconds*30&&s.result==="playing";i++){stepWorld(w,s,{x:1,y:0},1/30);while(s.horde.offers.length)chooseHorde(s,0);}
+  return {w,s};
+}
+
+test("Anciennes sauvegardes (version 1) : migrées à la lecture, jamais perdues ni corrompues",()=>{
+  // Première sortie en cours : réglages conservés, sortie reprise au départ sur la nouvelle carte.
+  const {w,s}=v1Save();
+  assert.ok(decodeWorld(encodeWorld(s),w),"la sauvegarde d’origine est valide sur sa carte");
+  assert.ok(s.time>10);
+  const moved=decodeApres(encodeWorld(s));
+  assert.ok(moved&&moved.migrated);
+  assert.equal(moved.world,APRES_WORLDS[0]);
+  assert.equal(moved.s.apres.version,APRES_VERSION);
+  assert.deepEqual(moved.s.campaign,{death:"normal",difficulty:"veteran"});
+  assert.equal(moved.s.time,0);assert.equal(moved.s.result,"playing");assert.deepEqual(moved.s.checked,[]);
+  assert.deepEqual(moved.s.operations,{phase:"idle",elapsed:0});
+  assert.match(APRES_MIGRATION_NOTE,/version précédente/);
+  // L'état migré s'écrit, se relit sans nouvelle migration, et se joue.
+  const storage=memoryStorage();storage.setItem(APRES_KEY,encodeWorld(s));
+  const read=readApres(storage);
+  assert.ok(read.migrated);
+  assert.equal(writeApres(storage,read.s,encodeWorld(s)),"saved");
+  const again=readApres(storage);
+  assert.ok(again&&!again.migrated);assert.equal(again.s.apres.version,APRES_VERSION);
+  stepWorld(again.world,again.s,{x:1,y:0},1/30);assert.ok(again.s.time>0);
+  // Campagne avancée : rang de sortie, journal, équipe et progression conservés.
+  const later=v1Save(1,{difficulty:"nightmare",seconds:0}).s;
+  later.apres.sorties=1;later.apres.history=[{sortie:0,won:true,level:3,kills:40,home:1,lost:1}];
+  later.apres.roster.medic.lost=true;later.apres.roster.scout.injured=true;
+  Object.assign(later.horde,{level:3,levelUps:2,kills:40,xp:5});later.horde.ranks.damage=2;
+  assert.ok(decodeWorld(encodeWorld(later),APRES_WORLDS_V1[1]),"sauvegarde avancée valide sur sa carte");
+  const kept=decodeApres(encodeWorld(later));
+  assert.ok(kept?.migrated);assert.equal(kept.world,APRES_WORLDS[1]);
+  assert.deepEqual({...kept.s.apres,version:1},later.apres);
+  assert.equal(kept.s.horde.level,3);assert.equal(kept.s.horde.kills,40);assert.equal(kept.s.horde.xp,5);assert.equal(kept.s.horde.ranks.damage,2);
+  assert.deepEqual(kept.s.campaign,later.campaign);
+  assert.equal(kept.s.horde.nextElite,APRES_WORLDS[1].apres.eliteAt);
+  // Campagne close par une mort définitive : elle reste close après migration.
+  const dead=v1Save(0,{death:"permanent",seconds:0}).s;
+  idle(APRES_WORLDS_V1[0],dead);
+  const closed=decodeApres(encodeWorld(dead));
+  assert.ok(closed?.migrated&&apresClosed(closed.s));assert.equal(advanceApres(closed.s),null);
+  // Une version 1 fabriquée reste refusée ; une version inconnue aussi ; un dossier version 1 sur la nouvelle carte aussi.
+  const bad=JSON.parse(encodeWorld(s));bad.apres.sortie=2;
+  assert.equal(decodeApres(JSON.stringify(bad)),null);
+  const future=JSON.parse(encodeWorld(beginApres()));future.apres.version=3;
+  assert.equal(decodeApres(JSON.stringify(future)),null);
+  const mixed=JSON.parse(encodeWorld(beginApres()));mixed.apres.version=1;
+  assert.equal(decodeApres(JSON.stringify(mixed)),null);
+  // La clé de la campagne de Hadley n'est ni lue ni écrite.
+  assert.equal(storage.getItem(CAREER_KEY),null);
 });
 
 test("Le pilote passe aussi seul, et en mort définitive à la difficulté la plus haute",()=>{
@@ -138,7 +247,8 @@ test("Les sauvegardes fabriquées sont refusées",()=>{
     "dossier de Hadley greffé":s=>{s.career=startCareer(hadley).career;},
     "horloge de horde en avance":s=>{s.horde.elapsed=600;},
     "horloge de horde en retard":s=>{s.time=600;},
-    "objectif coché d’un autre monde":s=>{s.checked=[0,1,2];},
+    "objectif coché d’un autre monde":s=>{s.checked=[0,1,4];},
+    "point à tenir coché sans tenue":s=>{s.checked=[3];},
     "PV hors bornes":s=>{s.hp=500;},
     "extraction sans objectif":s=>{s.result="complete";},
     "chute avec des PV":s=>{s.result="lost";},
