@@ -1,0 +1,42 @@
+{
+  "version": "1.42",
+  "note": "Héros ajoutés en v1.42 (BL-LORE-20). Les noms viennent d'Aliens (1986) ; passifs et capacités sont des règles originales du jeu. Aucun dessin propre : le dessin de Marine existant est réutilisé. Non équilibré, non vérifié en partie complète.",
+  "heroAbilities": [
+    {
+      "crewId": "carter_burke",
+      "canon": "film_character_gameplay_adaptation",
+      "passive": "+8 % d'XP",
+      "activeId": "calculated_retreat",
+      "cooldownSeconds": 45,
+      "durationSeconds": 4,
+      "prototype_status": "prototype_coded"
+    },
+    {
+      "crewId": "spunkmeyer",
+      "canon": "film_character_gameplay_adaptation",
+      "passive": "rechargement 12 % plus rapide",
+      "activeId": "loadmaster",
+      "cooldownSeconds": 50,
+      "durationSeconds": 6,
+      "prototype_status": "prototype_coded"
+    },
+    {
+      "crewId": "wierzbowski",
+      "canon": "film_character_gameplay_adaptation",
+      "passive": "−10 % de dégâts reçus",
+      "activeId": "barrage",
+      "cooldownSeconds": 50,
+      "durationSeconds": 6,
+      "prototype_status": "prototype_coded"
+    },
+    {
+      "crewId": "crowe",
+      "canon": "film_character_gameplay_adaptation",
+      "passive": "rayon des explosions +10 %",
+      "activeId": "vanguard",
+      "cooldownSeconds": 45,
+      "durationSeconds": 5,
+      "prototype_status": "prototype_coded"
+    }
+  ]
+}

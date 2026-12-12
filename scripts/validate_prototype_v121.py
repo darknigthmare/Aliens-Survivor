@@ -89,7 +89,8 @@ crew_ids = set(re.findall(r"^\s+(\w+): \"[^\"]+\"", crew[crew.index("COLONIAL_CR
 seen = set()
 v125_baseline = json.loads((ROOT / "data/prototype-v125.json").read_text(encoding="utf8"))
 v125_heroes = v125_baseline["heroAbilities"]
-for hero in data["heroAbilities"] + v125_heroes:
+v142_heroes = json.loads((ROOT / "data/prototype-v142.json").read_text(encoding="utf8"))["heroAbilities"]
+for hero in data["heroAbilities"] + v125_heroes + v142_heroes:
     cid = hero["crewId"]; seen.add(cid)
     if hero["canon"] not in CANON:
         errors.append(f"UNCLASSIFIED HERO: {cid}")
