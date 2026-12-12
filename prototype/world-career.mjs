@@ -15,6 +15,7 @@ import {gridReady,gridReserves,gridGoal,inheritGrid} from "./world-grid.mjs";
 import {inheritWorks} from "./world-works.mjs";
 import {inheritColony} from "./world-colony.mjs";
 import {endingClosed,inheritEnding} from "./world-ending.mjs";
+import {beginProgression,inheritProgression,campaignClosed} from "./world-progression.mjs";
 import {PASSAGE,isBlocker,blocksPassage,passageBlocked,heldCrate,stowedFreight,freightCount} from "./world-freight.mjs";
 
 export const CAREER_KEY="aliens-survivor-career-1-hadley";
@@ -47,7 +48,7 @@ export function startCareer(world){
   s.base=newBase();
   const roster=Object.fromEntries(s.squad.members.map(m=>[m.id,{xp:0,injured:false,lost:false,specialty:""}]));
   s.career={version:1,stage:0,sorties:0,kits:0,safe:0,roster,history:[]};
-  return s;
+  return beginProgression(s);
 }
 
 export function careerReady(s){
@@ -173,7 +174,7 @@ export function careerReport(world,s){
 
 export function advanceCareer(world,s,extend=false){
   const report=careerReport(world,s);
-  if(!report||endingClosed(s))return null;
+  if(!report||endingClosed(s)||campaignClosed(s))return null; // BL-LORE-15 et 18 : une campagne close ne repart pas.
   if(extend==="frontier"?!canContinue(s):extend===true?!canExtend(s):extend!==false||report.finished)return null;
   if(extend)report.income=baseIncome(s,report.log);
   const next=beginWorld(world);
@@ -195,6 +196,7 @@ export function advanceCareer(world,s,extend=false){
   inheritColony(world,s,next);
   inheritFrontier(s,next,gridReserves(next));
   inheritEnding(s,next);
+  inheritProgression(s,next);
   // The depot empties the transport at shift change. Keep the route clear on
   // subsequent visits, without spawning a parked vehicle on top of a reel.
   if(next.career.stage>=2)next.freight.blockers.forEach((c,i)=>{c.x=PASSAGE.x+6+2.5*i;});

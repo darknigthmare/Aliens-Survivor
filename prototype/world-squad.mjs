@@ -590,7 +590,7 @@ export function stepSquad(world,s,dt){
   const zone=getZone(world,s.zone);
   const contacts=[...worldContacts(s)].filter(({enemy:e})=>e.zone===s.zone&&e.hp>0);
   const rally=!!s.morale&&s.seat===-1&&s.zone===world.extraction.zone&&distance(s.player,world.extraction)<=8&&
-    (s.horde?s.horde.hold>0:s.career?careerReady(s):s.checked.length===world.objectives.length);
+    (world.horde?s.horde.hold>0:s.career?careerReady(s):s.checked.length===world.objectives.length);
   const party=rescueParty(s,zone,rally);
   let index=0;
   for(const [i,m] of s.squad.members.entries()){

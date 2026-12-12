@@ -29,6 +29,7 @@ import {newStretcher,restoreStretcher,stepStretcher,stretcherActive,stretcherSpe
 import {newSquad,restoreSquad,squadVehicle,stepSquad,nearbySquad,commandSquad} from "./world-squad.mjs";
 import {WARRIOR, WARRIOR_DIRECTIONS, TICK, initialWarriorMotion, warriorDirection} from "./core.mjs";
 import {HORDE,hordeState,stepHorde,validHorde,migrateHorde,hordeChoosing,onHordePad} from "./world-horde.mjs";
+import {restoreProgression} from "./world-progression.mjs";
 import {nearbyChest,openChest,validChestContext} from "./world-rewards.mjs";
 import {worldContacts,damageWorldContact} from "./world-contacts.mjs";
 import {validEnding,latchEnding} from "./world-ending.mjs";
@@ -232,7 +233,7 @@ export function decodeWorld(text, world) {
             distance(actor(s),world.extraction)>=HORDE.extractRadius) return null;
       } else if (h.hold!==HORDE.holdDuration) return null;
     } else if (h.hold===HORDE.holdDuration) return null;
-  } else if (Object.hasOwn(s,"horde")) return null;
+  } else if (!restoreProgression(world,s)) return null;
   if (s.trackerOn===undefined) s.trackerOn=false;
   if (typeof s.trackerOn!=="boolean" || (s.trackerOn && (s.seat!==-1 || world.survey || world.unarmed))) return null;
   // Access-policy provenance is assigned only after the complete world save has
@@ -357,8 +358,8 @@ export function nearbyAction(world,s) {
   }
   const civilian=nearbyCivilian(world,s);
   if(civilian)choices.push(civilian);
-  if (world.horde) {
-    if (!s.horde.hold && onHordePad(world,s)) return {...world.extraction,type:"hordeExtract",
+  if (s.horde) {
+    if (world.horde && !s.horde.hold && onHordePad(world,s)) return {...world.extraction,type:"hordeExtract",
       d:distance(pos,world.extraction),label:"Appeler le dropship · tenir 30 s"};
     const chest=nearbyChest(s,c=>clearSight(zone,pos,c));
     if (chest) choices.push({...chest,type:"hordeChest",label:"Ouvrir le coffre d’élite"});
@@ -697,7 +698,7 @@ export function stepWorld(world,s,input,dt) {
       }
     }
   }
-  if (world.horde && s.result==="playing") {
+  if (s.horde && s.result==="playing") {
     const occupied=s.freight?(z,x,y,r=RADIUS)=>blocked(z,x,y,r)||freightBlocked(s,z,x,y,r):blocked;
     s.tracers=stepHorde(world,s,dt,{blocked:occupied,clearSight});
   }

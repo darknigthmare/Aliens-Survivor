@@ -116,7 +116,7 @@ export function drawHordeSignals(ctx, s, pad, camera, reduced) {
   const pulse = reduced ? .5 : .5 + .5 * Math.sin(s.horde.elapsed * 3);
   const near = (p, margin) => p.zone === s.zone && p.x >= x - margin && p.x <= x + w + margin &&
     p.y >= y - margin && p.y <= y + h + margin;
-  if (near(pad, HORDE.extractRadius + 32 / scale)) drawPad(ctx, s, pad, scale, pulse);
+  if (pad && near(pad, HORDE.extractRadius + 32 / scale)) drawPad(ctx, s, pad, scale, pulse);
   for (const chest of s.horde.rewards.chests) {
     if (near(chest, 38 / scale)) drawCase(ctx, chest, scale, pulse);
   }

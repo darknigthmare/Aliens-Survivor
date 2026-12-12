@@ -5,6 +5,8 @@ import {reliefSummary,transferDuration,convoyCount} from "./world-relief.mjs";
 import {roleName} from "./expedition-briefing.mjs";
 import {steerDialog} from "./expedition-pad.mjs";
 import {interimReview,finalReview,endingTerminal} from "./world-ending.mjs";
+import {DEATH_MODES,CAMPAIGN_DIFFICULTIES,awaitingLaunch,campaignClosed,closureReason,progressionSummary} from "./world-progression.mjs";
+import {DEFAULT_DIFFICULTY} from "./difficulty.mjs";
 
 const $=id=>document.getElementById("career-"+id);
 const element=(type,text)=>{
@@ -96,7 +98,21 @@ export function careerConsole(onAction){
   panel.oncancel=e=>{e.preventDefault();close();};
   $("close").onclick=$("cancel").onclick=close;
   $("confirm").onclick=()=>pending?.();
-  $("launch").onclick=()=>onAction("launch");
+  // BL-LORE-18 : mort du joueur et difficulté de la horde, choisies une fois au lancement.
+  const launch={death:"normal",difficulty:DEFAULT_DIFFICULTY};
+  function options(key,host,entries){
+    const buttons=entries.map(([id,text])=>{
+      const button=element("button",text);
+      button.type="button";button.dataset.value=id;
+      button.onclick=()=>{launch[key]=id;for(const b of buttons)b.setAttribute("aria-pressed",String(b.dataset.value===id));};
+      return button;
+    });
+    $(host).replaceChildren(...buttons);
+    buttons.find(b=>b.dataset.value===launch[key]).onclick();
+  }
+  options("death","death-modes",Object.entries(DEATH_MODES).map(([id,mode])=>[id,mode.label+" · "+mode.effect]));
+  options("difficulty","difficulty-modes",CAMPAIGN_DIFFICULTIES.map(d=>[d.id,d.label]));
+  $("launch").onclick=()=>onAction("launch",launch.death,launch.difficulty);
   $("advance").onclick=()=>onAction("advance");
   $("frontier").onclick=()=>showChoice("Poursuivre la campagne avec cette équipe ? La sortie 6 remplacera le bilan du convoi dans la sauvegarde.",()=>onAction("frontier"));
   $("extend").onclick=()=>showChoice("Poursuivre avec cette équipe et sa base ? La sortie 4 remplacera ce bilan dans la sauvegarde.",()=>onAction("extend"));
@@ -112,7 +128,10 @@ export function careerConsole(onAction){
     $("close").hidden=intro;
     $("base").hidden=!s.base||!!final||!!report&&!terminal;
     $("base").textContent=intro?"Préparer à la base":report?"Terminal de fin · Opérations":"Consulter la base";
-    $("advance").hidden=!report||report.finished||!!final;
+    const closed=!final&&campaignClosed(s);
+    $("death").hidden=!intro||!awaitingLaunch(s);
+    $("progress").textContent=progressionSummary(s);
+    $("advance").hidden=!report||report.finished||!!final||closed;
     $("advance").textContent=report?.log.won?"Déployer · "+MISSIONS[c.stage+1]?.title:"Repartir avec les survivants";
     $("title").textContent=final?final.title:report?.finished?(s.frontier?"Bilan intermédiaire · Dixième sortie":"Campagne accomplie"):report?.log.won?"Extraction réussie":
       report?"Liaison perdue":mission.title;
@@ -121,6 +140,10 @@ export function careerConsole(onAction){
         ((s.relief||s.frontier)&&!report.log.rescued?". ":" · "+plur(report.log.rescued,"civil")+" à l’abri sur cette sortie. ")+
         (report.finished?(s.frontier?"Les dix sorties sont terminées. Ce bilan est intermédiaire : seul le terminal de fin, aux Opérations de la base, clôt la campagne. Le journal radio reste accessible ici.":s.relief?"Le poste médical a pris le relais. Les cinq sorties sont terminées.":"La transmission est passée. Le dossier reste consultable depuis le journal."):
           MISSIONS[records.stage].brief):mission.brief;
+    if(closed){
+      $("title").textContent="Campagne close · "+closureReason(s);
+      $("brief").textContent="Le dossier de cette équipe est clos et ne peut plus repartir. Il reste consultable. « Nouvelle campagne », dans le menu de pause, en ouvre un autre.";
+    }
     $("risk").hidden=!!report;
     $("track").replaceChildren(...MISSIONS.slice(0,missionCount(s)).map((m,i)=>{
       const li=element("li",m.title);
