@@ -56,7 +56,8 @@ export const INCENDIARY_WEAPONS = Object.freeze(Object.keys(WEAPON_SOURCES).filt
 export const CREW_SOURCES = Object.freeze({
   marine: "ORI", dwayne_hicks: "F86", jenette_vasquez: "F86", mark_drake: "F86", william_hudson: "F86", ellen_ripley: "F86",
   sergeant_apone: "F86", robert_frost: "F86", cpl_dietrich: "F86", lieutenant_gorman: "F86", cpl_ferro: "F86", bishop: "F86",
-  rain_carradine: "F24", annalee_call: "F97", walter: "C17", class_scout: "ORI", class_tech: "ORI"
+  rain_carradine: "F24", annalee_call: "F97", walter: "C17", class_scout: "ORI", class_tech: "ORI",
+  carter_burke: "F86", spunkmeyer: "F86", wierzbowski: "F86", crowe: "F86"
 });
 
 // L'univers d'Aliens (1986) : film, manuel technique (EXT) et jeux qui le prolongent (G13, G21).

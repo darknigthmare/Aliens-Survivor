@@ -72,6 +72,11 @@ export const UNLOCKS = Object.freeze([
   {id: "crew:walter", label: "Walter", condition: "Gagner la Survie de Planète 4 (C17)"},
   {id: "crew:class_scout", label: "Éclaireur (classe)", condition: "Éliminer 1 500 contacts en une partie"},
   {id: "crew:class_tech", label: "Technicien (classe)", condition: "Porter une arme de soutien au rang 8"},
+  // BL-LORE-20 : conditions ORIGINALES (ORI) des quatre héros ajoutés ; aucune n'est un fait de film.
+  {id: "crew:carter_burke", label: "Carter Burke", condition: "Atteindre le niveau 30"},
+  {id: "crew:spunkmeyer", label: "Spunkmeyer", condition: "Ouvrir 5 caisses en une partie"},
+  {id: "crew:wierzbowski", label: "Wierzbowski", condition: "Survivre 15 min en Survie"},
+  {id: "crew:crowe", label: "Crowe", condition: "Détruire 25 œufs en une partie"},
   // v1.24 : directives (22 §5), débloquées par succès.
   ...DIRECTIVES.map(d => ({id: "directive:" + d.id, label: "Directive · " + d.label, condition: d.unlock}))
 ]);
@@ -233,6 +238,11 @@ export function earnedUnlocks(s) {
   if (s.missionId === "mission_survival_c17" && won) got.push("crew:walter");
   if (s.kills >= 1500) got.push("crew:class_scout");
   if ((s.supportWeapons ?? []).some(w => w.rank >= 8)) got.push("crew:class_tech");
+  // BL-LORE-20 (ORI).
+  if (s.p.level >= 30) got.push("crew:carter_burke");
+  if ((s.stats?.crates ?? 0) >= 5) got.push("crew:spunkmeyer");
+  if (metaRun && s.tick >= 900 * 60) got.push("crew:wierzbowski");
+  if ((s.stats?.eggs ?? 0) >= 25) got.push("crew:crowe");
   if (s.p.level >= 20) got.push("weapon:weapon_m56");
   if ((s.stats?.burnedEggs ?? 0) >= 30) got.push("weapon:weapon_m240");
   if (usesDoorPressure(s.missionId) && s.sasDefense?.bestTicks===SAS_DEFENSE.ticks) got.push("weapon:weapon_sentry");

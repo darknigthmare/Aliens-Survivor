@@ -7,7 +7,7 @@ import {create, step, choose, addEnemy, equipWeapon, upgradeOffers, useHeroAbili
 import {serializeRun, restoreRun} from "./save.mjs";
 import {ROSTER, ROSTER_IDS, ROSTER_STATS, FILM_SURVIVALS, FILM_MISSIONS, ARCHIVE_ROSTER, archiveRosterType, filmTypes, rosterHurtFactor} from "./franchise-roster.mjs";
 import {NEW_WEAPON_DEFS, WEAPON_SOURCES, CREW_SOURCES, FILM_STARTERS} from "./franchise-arsenal.mjs";
-import {HERO_DEFS, USCM_CLASSES, heroActive} from "./heroes.mjs";
+import {HERO_DEFS, USCM_CLASSES, heroActive, heroSpeedFactor, heroDamageTakenFactor, heroIntervalFactor, heroEnemySpeedFactor, heroDamageFactor, heroXpFactor, heroReloadFactor, heroBlastFactor} from "./heroes.mjs";
 import {COLONIAL_CREW, crewAllowed} from "./smartgun-crew.mjs";
 import {isSurvival, weaponAllowedIn, crewAllowedIn, starterWeapon, SURVIVAL, RUN_MISSIONS} from "./survival.mjs";
 import {META_MISSIONS, crewLocked, newProfile, UNLOCKS, earnedUnlocks} from "./meta.mjs";
@@ -181,6 +181,78 @@ test("héros : 10 classes et personnages, chacun avec une capacité qui agit", (
     const text = serializeRun(s);
     assert.equal(serializeRun(restoreRun(text)), text, id + " : sauvegarde");
   }
+});
+
+// BL-LORE-20 : même modèle que les dix héros v1.25. Capacités, armes et déblocages sont des règles ORI.
+test("BL-LORE-20 : Burke, Spunkmeyer, Wierzbowski et Crowe jouables, chacun avec une capacité qui agit", () => {
+  const fresh = ["carter_burke", "spunkmeyer", "wierzbowski", "crowe"];
+  for (const id of fresh) {
+    assert.ok(HERO_DEFS[id] && COLONIAL_CREW[id], id);
+    assert.equal(CREW_SOURCES[id], "F86", id);
+    assert.equal(HERO_DEFS[id].name, COLONIAL_CREW[id], id);
+    assert.ok(Object.values(USCM_CLASSES).some(c => c.heroes.includes(id)) && USCM_CLASSES[HERO_DEFS[id].classId].heroes.includes(id), id);
+  }
+  const ids = Object.values(HERO_DEFS).map(h => h.active.id);
+  assert.equal(new Set(ids).size, ids.length, "identifiants de capacité uniques");
+  const weapons = {carter_burke: "weapon_pistol", spunkmeyer: "weapon_pistol", wierzbowski: "weapon_m41a", crowe: "weapon_m41a"};
+  const active = {carter_burke: "calculated_retreat", spunkmeyer: "loadmaster", wierzbowski: "barrage", crowe: "vanguard"};
+  for (const id of fresh) {
+    assert.ok(crewAllowed(id, weapons[id]) && weaponAllowedIn("mission_survival", weapons[id]), id);
+    assert.ok(WEAPON_DEFS[weapons[id]].damage > 0, id + " : arme de départ létale");
+    for (const mission of ["mission_survival", "mission_extract", "mission_salvage"]) {
+      const s = create(6, weapons[id], mission, id);
+      assert.equal(s.crewId, id);
+      const e = near(s, "warrior", 120);
+      const before = {
+        speed: heroSpeedFactor(s), taken: heroDamageTakenFactor(s), interval: heroIntervalFactor(s, weapons[id]),
+        enemy: heroEnemySpeedFactor(s, e), damage: heroDamageFactor(s, e, s.p)
+      };
+      assert.ok(useHeroAbility(s), id);
+      assert.ok(heroActive(s, active[id]), id);
+      assert.equal(useHeroAbility(s), false, id + " : rechargement");
+      if (id === "carter_burke") assert.ok(heroSpeedFactor(s) > before.speed && heroDamageTakenFactor(s) < before.taken);
+      if (id === "spunkmeyer") assert.ok(heroIntervalFactor(s, weapons[id]) < before.interval);
+      if (id === "wierzbowski") assert.ok(heroEnemySpeedFactor(s, e) < before.enemy);
+      if (id === "crowe") assert.ok(heroDamageFactor(s, e, s.p) > before.damage);
+      for (let i = 0; i < 30; i++) step(s);
+      const text = serializeRun(s);
+      assert.equal(serializeRun(restoreRun(text)), text, id + " : sauvegarde " + mission);
+      s.tick = s.hero.until;
+      assert.ok(!heroActive(s, active[id]), id + " : fin de l'effet");
+    }
+  }
+  // Passifs permanents.
+  const idle = id => create(6, weapons[id], "mission_extract", id);
+  assert.equal(heroXpFactor(idle("carter_burke")), 1.08);
+  assert.equal(heroReloadFactor(idle("spunkmeyer")), .88);
+  assert.equal(heroDamageTakenFactor(idle("wierzbowski")), .9);
+  assert.equal(heroBlastFactor(idle("crowe")), 1.1);
+  // Hors de la sphère d'Aliens (1986) : refusés dans une Survie d'un autre film.
+  for (const id of fresh) assert.throws(() => create(6, weapons[id], "mission_survival_f79", id), id);
+});
+
+test("BL-LORE-20 : les quatre héros ont une condition de déblocage vérifiable (ORI)", () => {
+  const profile = newProfile();
+  const ids = ["carter_burke", "spunkmeyer", "wierzbowski", "crowe"];
+  for (const id of ids) {
+    assert.ok(UNLOCKS.some(u => u.id === "crew:" + id), id);
+    assert.ok(crewLocked(profile, "mission_survival", id), id);
+    assert.equal(crewLocked(profile, "mission_extract", id), false, id);
+    assert.ok(!profile.unlocks.includes("crew:" + id), id);
+  }
+  const st = extra => ({tier: 0, elites: 0, eggs: 0, kinds: [], explosive: 0, healed: 0, crates: 0, acid: 0, ...extra});
+  const got = (over = {}) => earnedUnlocks({missionId: "mission_survival", state: "dead", tick: 60, kills: 0, weaponId: "weapon_m41a",
+    supportWeapons: [], stats: st(), p: {level: 1, rank: 1, hp: 0, maxHp: 100}, ...over});
+  assert.deepEqual(got().filter(u => ids.includes(u.slice(5))), []);
+  assert.ok(got({p: {level: 30, rank: 1, hp: 0, maxHp: 100}}).includes("crew:carter_burke"));
+  assert.ok(!got({p: {level: 29, rank: 1, hp: 0, maxHp: 100}}).includes("crew:carter_burke"));
+  assert.ok(got({stats: st({crates: 5})}).includes("crew:spunkmeyer"));
+  assert.ok(!got({stats: st({crates: 4})}).includes("crew:spunkmeyer"));
+  assert.ok(got({tick: 900 * 60}).includes("crew:wierzbowski"));
+  assert.ok(!got({tick: 900 * 60 - 1}).includes("crew:wierzbowski"));
+  assert.ok(!got({missionId: "mission_betty_route", tick: 900 * 60}).includes("crew:wierzbowski"));
+  assert.ok(got({stats: st({eggs: 25})}).includes("crew:crowe"));
+  assert.ok(!got({stats: st({eggs: 24})}).includes("crew:crowe"));
 });
 
 test("sauvegarde : ennemis de la franchise restaurés, falsifications refusées", () => {
