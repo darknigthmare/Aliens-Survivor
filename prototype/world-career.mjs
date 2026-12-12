@@ -12,6 +12,8 @@ import {FRONTIER_SHIFTS,frontierReady,frontierGoal,inheritFrontier} from "./worl
 import {stretcherReady,stretcherGoal} from "./world-stretcher.mjs";
 import {driverReady,driverGoal} from "./world-driver.mjs";
 import {gridReady,gridReserves,gridGoal,inheritGrid} from "./world-grid.mjs";
+import {inheritWorks} from "./world-works.mjs";
+import {inheritColony} from "./world-colony.mjs";
 import {PASSAGE,isBlocker,blocksPassage,passageBlocked,heldCrate,stowedFreight,freightCount} from "./world-freight.mjs";
 
 export const CAREER_KEY="aliens-survivor-career-1-hadley";
@@ -188,6 +190,8 @@ export function advanceCareer(world,s,extend=false){
   transferBase(s,next,report.income);
   inheritRecovery(world,s,next);
   inheritGrid(world,s,next);
+  inheritWorks(world,s,next);
+  inheritColony(world,s,next);
   inheritFrontier(s,next,gridReserves(next));
   // The depot empties the transport at shift change. Keep the route clear on
   // subsequent visits, without spawning a parked vehicle on top of a reel.

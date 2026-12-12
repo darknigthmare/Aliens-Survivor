@@ -36,7 +36,11 @@ function change(s,h,v,enter){
   for(const [person,at] of h.people){
     if(at.zone!==s.zone||person.zone!==s.zone||at.aboard===person.aboard||person.aboard!==enter)continue;
     const position=enter?at:person;
-    riders.set(person,{x:position.x,y:position.y});
+    const own=boardingGate(v,position);
+    // Deux groupes arrivant par des flancs opposés utilisent chacun leur
+    // accès. Un coéquipier ne doit pas traverser tout le toit en marchant.
+    const entry=v.kind!=="loader"&&Math.cos(own.angle-gate.angle)<.5?own:gate;
+    riders.set(person,{x:position.x,y:position.y,gate:entry});
   }
   return {v,enter,gate,riders,x:end.x,y:end.y,from:h.camera,start:s.time,duration:enter?.58:.48};
 }
@@ -84,26 +88,41 @@ function threshold(ctx,tr,heading){
   ctx.scale(span,span);
   // Marches sur vérins, rainures antidérapantes et deux feux de position.
   const len=open*(loader?.72:1.18);
+  const lamp=tr.enter?"#aff8ce":"#ffdc87";
+  ctx.save();ctx.globalAlpha=.17*open;ctx.fillStyle=lamp;
+  ctx.beginPath();ctx.moveTo(0,-.64);ctx.lineTo(len+.84,-1.03);
+  ctx.lineTo(len+.84,1.03);ctx.lineTo(0,.64);ctx.fill();ctx.restore();
   ctx.fillStyle="#091518";ctx.fillRect(-.3,-.88,len+.37,1.76);
   ctx.fillStyle="#514f43";ctx.fillRect(0,-.8,len,1.6);
   ctx.fillStyle="#8f9587";
   for(let i=0;i<4;i++)ctx.fillRect((i+.35)*len/4,-.72,.1*len,1.44);
   for(const sign of [-1,1]){
     ctx.fillStyle="#c69f58";ctx.fillRect(-.28,sign*.77-.065,len+.4,.13);
-    ctx.fillStyle=tr.enter?"#aff8ce":"#ffdc87";ctx.fillRect(len-.09,sign*.77-.085,.2,.17);
+    ctx.fillStyle=lamp;ctx.fillRect(len-.09,sign*.77-.085,.2,.17);
     ctx.fillStyle="#7d8c84";
     ctx.fillRect(-.34,sign>0?open*.71:-.75,.41,.75-open*.71);
   }
   ctx.restore();
 }
 
+// Une trajectoire quadratique amène les deux pieds dans l’axe de la
+// passerelle à l’arrivée. Inverser le parcours à la descente du véhicule.
+export function rampPose(x,y,normal,t,enter){
+  const u=1-t,lane=Math.min(.91,Math.hypot(x,y)*.46);
+  const a=lane*Math.cos(normal),b=lane*Math.sin(normal);
+  const dx=(a-x)*u-a*t,dy=(b-y)*u-b*t;
+  return {x:x*u*u+2*u*t*a,y:y*u*u+2*u*t*b,
+    heading:Math.atan2(dy,dx)+(enter?0:Math.PI)};
+}
+
 function passenger(ctx,marine,p,target,progress,lead=false){
   const {x,y}=p;
   const alpha=1-ease((progress-.64)/.31);
   if(alpha<.01)return;
-  const t=ease(progress),heading=Math.atan2(-y,-x)+(target.enter?0:Math.PI);
+  const t=ease(progress),normal=target.v.heading+(p.gate??target.gate).angle;
+  const pose=rampPose(x,y,normal,t,target.enter),heading=pose.heading;
   const stride=(t*Math.hypot(x,y)*22)%40;
-  ctx.save();ctx.translate(x*(1-t),y*(1-t));
+  ctx.save();ctx.translate(pose.x,pose.y);
   ctx.globalAlpha=alpha;
   if(p.person?.state){
     drawPassenger(ctx,p.person,heading,stride);
@@ -126,10 +145,16 @@ export function drawBoarding(ctx,tr,marine){
   const x=v.x+gate.x*c-gate.y*d,y=v.y+gate.x*d+gate.y*c;
   ctx.save();ctx.translate(x,y);
   if(tr.open>.01)threshold(ctx,tr,v.heading+gate.angle);
+  const interval=.35/Math.max(1,tr.riders.size-1);
   let i=0;
   for(const [person,at] of tr.riders){
-    const time=(t-.025*i++)/.79;
-    passenger(ctx,marine,{x:at.x-x,y:at.y-y,person},tr,enter?time:1-time);
+    const time=(t-interval*i++)/.61;
+    const dx=at.gate.x-gate.x,dy=at.gate.y-gate.y;
+    const rx=dx*c-dy*d,ry=dx*d+dy*c;
+    ctx.save();ctx.translate(rx,ry);
+    if(at.gate!==gate&&tr.open>.01)threshold(ctx,tr,v.heading+at.gate.angle);
+    passenger(ctx,marine,{x:at.x-x-rx,y:at.y-y-ry,person,gate:at.gate},tr,enter?time:1-time);
+    ctx.restore();
   }
   const phase=(t-.1)/.83;
   passenger(ctx,marine,{x:tr.x-x,y:tr.y-y},tr,enter?phase:1-phase,true);

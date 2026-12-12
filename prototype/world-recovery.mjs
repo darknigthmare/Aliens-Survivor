@@ -5,6 +5,7 @@ import {hordeChoosing} from "./world-horde.mjs";
 import {heldCrate,stowedFreight,freightObstacles} from "./world-freight.mjs";
 import {vehicleDistance,winchStep} from "./world-vehicles.mjs";
 import {signalField} from "./field-cues.mjs";
+import {worksLoad} from "./world-works.mjs";
 
 export const LIV=Object.freeze({zone:"lv426",x:1027,y:451,label:"Secourir Liv",route:"rescue-liv"});
 const DOCK={zone:"lv426",x:1019,y:451,label:"Soigner Liv au quai",route:"rescue-dock"};
@@ -78,13 +79,13 @@ export function recoveryGoal(world,s){
   if(!target)return null;
   const v=loader(s);
   if(riding(s)!==v)return {...v,label:"Rejoindre le Power Loader"};
-  if(heldCrate(s))return {...DOCK,label:"Libérer les pinces du chargeur"};
+  if(heldCrate(s)||worksLoad(s))return {...DOCK,label:"Libérer les pinces du chargeur"};
   return target;
 }
 
 export function nearbyRecovery(world,s){
   const v=riding(s);
-  if(!ready(s)||v?.kind!=="loader"||!includesLiv(s)||recoveryReady(s)||heldCrate(s))return null;
+  if(!ready(s)||v?.kind!=="loader"||!includesLiv(s)||recoveryReady(s)||heldCrate(s)||worksLoad(s))return null;
   const carrying=s.recovery.patient==="carried",at=carrying?DOCK:LIV,d=dist(at,v);
   const close=at.zone===s.zone&&d<=(carrying?3:3.3)&&clearSight(getZone(world,s.zone),at,v);
   if(!carrying&&!close&&s.career?.stage!==4)return null;
@@ -124,7 +125,7 @@ function towVehicle(world,s,kind){
   if(!stopped(cab)||cab.kind==="loader"||!stopped(v)||v===cab||v.kind==="dropship"||
     v.zone!==cab.zone||v.zone!==s.zone||stowedFreight(s,v)||
     (s.relief?.phase==="transit"&&s.relief.carrier===v.kind)||
-    v.kind==="loader"&&(heldCrate(s)||s.recovery.patient==="carried"))return;
+    v.kind==="loader"&&(heldCrate(s)||worksLoad(s)||s.recovery.patient==="carried"))return;
   const z=getZone(world,s.zone);
   if(vehicleDistance(cab,v.x,v.y)>18||!clearSight(z,cab,v))return;
   return v;
@@ -230,7 +231,7 @@ export function stepRecovery(world,s,dt){
   const v=towVehicle(world,s,r.tow),cab=riding(s);
   if(!v){r.tow=null;return;}
   const z=getZone(world,s.zone),d=dist(cab,v),step=dt*2;
-  const obstacles=freightObstacles(s,z),cargo=heldCrate(s);
+  const obstacles=freightObstacles(s,z),cargo=heldCrate(s)??worksLoad(s);
   if(cargo)obstacles.push(cargo);
   const state=d>step?winchStep(v,v.x+(cab.x-v.x)*step/d,v.y+(cab.y-v.y)*step/d,z,s.vehicles,obstacles,cab):"blocked";
   if(state==="moving")return;

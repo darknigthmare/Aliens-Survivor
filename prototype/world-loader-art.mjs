@@ -183,11 +183,11 @@ function cockpit(ctx,pilot,occupied,handling){
   link(ctx,INK,12,27,-19,27,19);link(ctx,STEEL,6,27,-19,27,19);
 }
 
-export function drawLoader(ctx,v,offset,{occupied=false,held=false,pilot,freightCase,reduced=false}={}){
+export function drawLoader(ctx,v,offset,{occupied=false,held=false,clamp=false,pilot,freightCase,reduced=false}={}){
   // La foulée simulée évolue également pendant le pivot sur place.
   const gait=reduced?0:Math.sin(v.stride??0);
   const action=reduced?0:Math.min(1,Math.max(0,(v.flash??0)/.18));
-  const grip=held?1-action*.25:action*.55;
+  const grip=held||clamp?1-action*.25:action*.55;
   ctx.save();ctx.translate(v.x,v.y);ctx.rotate(v.heading);ctx.scale(.01,.01);
   ctx.lineJoin="round";ctx.lineCap="butt";
   ctx.beginPath();ctx.ellipse(-10,9,112,84,0,0,TURN);ctx.fillStyle="#040e13a8";ctx.fill();

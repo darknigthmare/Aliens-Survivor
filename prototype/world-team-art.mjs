@@ -13,6 +13,9 @@ import {gridPoints} from "./world-grid.mjs";
 import {driverPoints} from "./world-driver.mjs";
 import {frontierPoints} from "./world-frontier.mjs";
 import {stretcherPoints} from "./world-stretcher.mjs";
+import {colonyPoints} from "./world-colony.mjs";
+import {worksPoints} from "./world-works.mjs";
+import {convoyPoints as routePoints} from "./world-convoy.mjs";
 import {crewShadow} from "./world-storm-art.mjs";
 
 const TURN=2*Math.PI;
@@ -226,6 +229,8 @@ export function expeditionPins(world,s,z,w,h,projection){
   const vent=ventPin(s,z,projection);
   const incident=s.incident&&incidentPin(s,z,projection);
   if(incident)occupied.push(incident);
+  for(const p of routePoints(s))if(p.zone===z.id)
+    occupied.push({x:ox+p.x*scale,y:oy+p.y*scale,gap:17});
   if(s.recovery)occupied.push(...recoveryPins(s,z,projection));
   if(s.defense?.items.length)occupied.push(...defensePins(s,z,projection));
   if(s.zone===z.id){
@@ -242,7 +247,7 @@ export function expeditionPins(world,s,z,w,h,projection){
       const ax=px+dx*16,ay=py+dy*16;
       if(ax<7||ax>w-7||ay<7||ay>h-7||(ay>h-27&&ax<100))continue;
       if(vent&&Math.hypot(vent.x-ax,vent.y-ay)<20)continue;
-      if(occupied.some(o=>Math.abs(o.x-ax)<14&&Math.abs(o.y-ay)<14))continue;
+      if(occupied.some(o=>Math.abs(o.x-ax)<(o.gap??14)&&Math.abs(o.y-ay)<(o.gap??14)))continue;
       x=ax;y=ay;break;
     }
     const pin={kind,point,x,y,px,py};
@@ -250,6 +255,8 @@ export function expeditionPins(world,s,z,w,h,projection){
   }
   if(s.relief)for(const p of convoyPoints(s))add(p.route,p);
   if(s.frontier)for(const p of frontierPoints(s))add(p.route,p);
+  if(s.colony)for(const p of colonyPoints(s))add(p.route,p);
+  if(s.works)for(const p of worksPoints(s))add(p.route,p);
   if(s.grid)for(const p of gridPoints(s))add(p.route,p);
   if(s.driver)for(const p of driverPoints(s))add(p.route,p);
   if(s.stretcher)for(const p of stretcherPoints(s))add(p.route,p);
@@ -267,7 +274,18 @@ export function expeditionPins(world,s,z,w,h,projection){
 function stationPin(ctx,id){
   ctx.fillStyle=INK;ctx.fillRect(-7,-7,14,14);
   ctx.lineWidth=1.6;ctx.lineJoin="round";ctx.lineCap="round";
-  if(id==="grid"){
+  if(id==="works"){
+    ctx.strokeStyle="#ffcc72";ctx.beginPath();
+    ctx.moveTo(-4,-5);ctx.lineTo(-4,1);ctx.lineTo(-2,3);
+    ctx.moveTo(4,-5);ctx.lineTo(4,1);ctx.lineTo(2,3);
+    ctx.moveTo(-4,-3);ctx.lineTo(4,-3);ctx.stroke();
+    ctx.fillStyle="#ffcc72";ctx.fillRect(-1.6,-1.2,3.2,3.2);
+  }else if(id==="colony"){
+    ctx.strokeStyle="#91f1cd";ctx.beginPath();
+    ctx.moveTo(-5,-1);ctx.lineTo(0,-5);ctx.lineTo(5,-1);
+    ctx.moveTo(-4,0);ctx.lineTo(-4,4);ctx.lineTo(4,4);ctx.lineTo(4,0);
+    ctx.moveTo(0,4);ctx.lineTo(0,1);ctx.stroke();
+  }else if(id==="grid"){
     ctx.strokeStyle="#ffd56c";ctx.beginPath();ctx.moveTo(1,-5);ctx.lineTo(-3,0);
     ctx.lineTo(3,0);ctx.lineTo(-1,5);ctx.stroke();
   }else if(id.startsWith("stretcher-")){
@@ -299,7 +317,7 @@ export function drawExpeditionPins(ctx,pins,placed){
   for(const {kind,point,x,y} of pins){
     ctx.save();ctx.translate(x,y);
     if(colours[kind])badge(ctx,kind,point.hp===0);
-    else if(kind==="grid"||kind.startsWith("stretcher-")||kind.startsWith("driver-")||kind.startsWith("frontier-"))
+    else if(kind==="works"||kind==="colony"||kind==="grid"||kind.startsWith("stretcher-")||kind.startsWith("driver-")||kind.startsWith("frontier-"))
       stationPin(ctx,kind);
     else if(kind==="relief-load"||kind==="relief-drop"){
       ctx.fillStyle=INK;ctx.fillRect(-7,-7,14,14);

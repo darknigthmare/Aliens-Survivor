@@ -1,6 +1,6 @@
 # 26 — Escouades, compagnons et civils
 
-## Périmètre du prototype v1.40
+## Périmètre du prototype v1.41
 
 Un joueur peut diriger jusqu’à six équipiers à Hadley’s Hope en Exploration libre, en Expédition de survie et en campagne. Sur Fiorina 161 et Planète 4, il dispose des trois premières recrues. Le recrutement reste facultatif. Les recrues, les civils et leurs missions sont des créations originales **ORI**. Les [escouades humaines adverses](159_V126_SECTEURS_ESCOUADES_DOSSIERS.md) gardent leur fonctionnement propre.
 
@@ -92,6 +92,12 @@ Deux équipiers en **Suivre**, debout, à pied et en vue à 16 m au maximum du b
 | Transfert à l’arrêt au poste de soins | 3 s | 3 s |
 
 Un obstacle peut bloquer une extrémité de la civière. Revenir près du blessé permet de changer de direction. Les soins directs et le secours de dernier recours restent suspendus pour la personne transportée. Après un transfert réussi, une recrue récupère la moitié de ses PV maximaux, plus une part qui peut atteindre un quart supplémentaire selon sa stabilité. Le portage ne rétablit aucune perte définitive. [Parcours de Sacha](173_V140_DERNIERE_FREQUENCE.md)
+
+### Médecin en transport
+
+Le [brancard médicalisé](174_V141_INTERVENTIONS_DE_HADLEY.md#du-brancard-au-poste-de-soins) accepte une recrue à terre ou Sacha. Lors du chargement, les volontaires lâchent les poignées et peuvent embarquer. Un blessé à bord reste indisponible pour les postes de bord et la conduite. À la livraison, la recrue soignée descend avec les autres passagers. Un débarquement d’urgence avant la livraison rend la civière au joueur.
+
+Ilyas doit être en état d’agir et à bord. Sa présence suffit pour surveiller le brancard, indépendamment de l’affectation au poste **Secours** qui soigne le pilote. Si Ilyas est lui-même le patient, il faut compter sur la conduite douce et les arrêts au sol.
 
 ## Secours aux civils
 

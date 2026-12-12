@@ -4,8 +4,10 @@ import {boardOrLeave,getZone} from "./world-engine.mjs";
 import {vehicleDistance,vehicleFits,VEHICLE_TYPES,LOADER_LOAD} from "./world-vehicles.mjs";
 import {driveFactor} from "./world-maintenance.mjs";
 import {freightObstacles,heldCrate} from "./world-freight.mjs";
+import {worksLoad} from "./world-works.mjs";
 import {hordeChoosing} from "./world-horde.mjs";
 import {signalField} from "./field-cues.mjs";
+import {convoyAction,convoyLeave} from "./world-convoy.mjs";
 
 const ZONE="lv426",LOAD=2.5,BAY=7;
 const point=(x,label,id)=>Object.freeze({x,y:445,zone:ZONE,label,route:"driver-"+id});
@@ -63,6 +65,7 @@ function mode(d,id,route="",memberId=""){
 }
 export function driverLeave(s){
   if(!s.driver)return;
+  convoyLeave(s);
   mode(s.driver,"manual");
   s.driver.elapsed=0;
 }
@@ -128,12 +131,14 @@ export function driverAction(world,s,id,memberId=""){
   if(!allowed(s))return "Ordre indisponible.";
   const d=s.driver,v=cab(s);
   if(!v)return "Montez dans l’APC.";
+  if((id==="stop"||id==="manual")&&["auto","stopping"].includes(s.convoy?.mode))return convoyAction(world,s,id);
   if(id==="manual"){mode(d,"manual");return "Vous avez le volant.";}
   if(s.recovery?.tow)return "Libérez le treuil.";
   if(id==="stop"){mode(d,"stopping");return "Arrêt demandé.";}
   if(id==="escort"){
     if(!supports(s)||d.phase!=="idle")return "Convoi indisponible.";
     if(!stopped(v)||!within(v,STOPS.home))return "Arrêtez l’APC au dépôt.";
+    convoyLeave(s);
     mode(d,"manual");d.phase="convoy";
     signalField(s,"radio",v.x,v.y);
     return "Navette chargée. Escortez-la jusqu’au poste Est.";
@@ -156,6 +161,7 @@ export function driverAction(world,s,id,memberId=""){
   const m=pilot(s,memberId);
   if(!m)return "Choisissez un équipier à bord.";
   if(!mayDrive(s,id))return onTrack(v)?"Formez d’abord le convoi au dépôt.":"Rejoignez la piste Est manuellement.";
+  convoyLeave(s);
   mode(d,"auto",id,m.id);
   signalField(s,"radio",v.x,v.y);
   return m.name+" prend le volant · "+STOPS[id].label;
@@ -167,7 +173,7 @@ const braking=input=>({...input,forward:0,turn:0,brake:true});
 // engins et les charges de manutention sans déplacer de véhicule ici.
 function freeAhead(world,s,v,dir,range){
   const z=getZone(world,v.zone),rest=s.vehicles.filter(other=>other!==v);
-  const hull={...v},loads=freightObstacles(s,z),cargo=heldCrate(s);
+  const hull={...v},loads=freightObstacles(s,z),cargo=heldCrate(s)??worksLoad(s);
   if(cargo)loads.push(cargo);
   const count=Math.ceil(range/.8);
   for(let i=1;i<=count;i++){

@@ -2,6 +2,7 @@
 // ombres passent sous les acteurs. Seule la brume haute passe au premier plan.
 const TURN=2*Math.PI;
 const ramps=new WeakMap();
+const fogBanks=new WeakMap();
 const near=(p,c,d)=>p.x>c.x-d&&p.x<c.x+c.w+d&&p.y>c.y-d&&p.y<c.y+c.h+d;
 function bloom(ctx,x,y,w,h,tint,alpha){
   ctx.save();ctx.translate(x,y);ctx.scale(w,h);
@@ -19,8 +20,14 @@ function bloom(ctx,x,y,w,h,tint,alpha){
 
 // Deux nappes de rideaux irréguliers. Coordonnées en pixels, vent intégré et
 // parallaxe propre à la couche, coût borné même à l’altitude de la navette.
-export function drawMist(ctx,c,sky,high=false){
-  if(high&&sky.reduced)return;
+function shadowEdges(ctx,c,p,strength){
+  const r=Math.max(c.w,c.h)*.74;
+  const shade=ctx.createRadialGradient(p.x,p.y,Math.min(3,r*.25),p.x,p.y,r);
+  shade.addColorStop(0,"#081d2800");shade.addColorStop(1,"#05101e");
+  ctx.globalAlpha=strength;ctx.fillStyle=shade;ctx.fillRect(c.x,c.y,c.w,c.h);ctx.globalAlpha=1;
+}
+function mistClouds(ctx,c,sky,high,focus){
+  if(focus)shadowEdges(ctx,c,focus,.23+sky.rain*.31+.12*sky.cloud);
   const w=c.w*c.scale,h=c.h*c.scale,depth=high?.41:.78;
   const alpha=(high?.083:.17)*sky.mist;
   ctx.save();ctx.translate(c.x,c.y);ctx.scale(1/c.scale,1/c.scale);
@@ -34,6 +41,30 @@ export function drawMist(ctx,c,sky,high=false){
     bloom(ctx,x,y,rx,ry,i%2?"#b1d3d3":"#7ba1b5",alpha);
   }
   ctx.restore();
+}
+
+// Les nappes n'ont pas de contours nets. Calculer leurs dégradés sur une
+// grille de quatre pixels CSS, puis les interpoler avant composition. La
+// résolution des lampes, acteurs, ombres, gouttes et fumées reste native.
+export function drawMist(ctx,c,sky,high=false,focus){
+  if(high&&sky.reduced)return;
+  if(typeof OffscreenCanvas==="undefined")return mistClouds(ctx,c,sky,high,focus);
+  const w=Math.ceil(c.w*c.scale/4),h=Math.ceil(c.h*c.scale/4);
+  if(w<1||h<1||w*h>256000)return mistClouds(ctx,c,sky,high,focus);
+  let layers=fogBanks.get(ctx);
+  if(!layers){layers=[];fogBanks.set(ctx,layers);}
+  const index=Number(high);
+  let fog=layers[index];
+  if(!fog||fog.canvas.width!==w||fog.canvas.height!==h||fog.isContextLost?.()){
+    fog=new OffscreenCanvas(w,h).getContext("2d");
+    if(!fog)return mistClouds(ctx,c,sky,high,focus);
+    layers[index]=fog;
+  }
+  fog.setTransform(1,0,0,1,0,0);fog.clearRect(0,0,w,h);
+  fog.setTransform(w/c.w,0,0,h/c.h,-c.x*w/c.w,-c.y*h/c.h);
+  mistClouds(fog,c,sky,high,focus);
+  ctx.save();ctx.imageSmoothingEnabled=true;
+  ctx.drawImage(fog.canvas,c.x,c.y,c.w,c.h);ctx.restore();
 }
 
 function steam(ctx,p,sky,hot=false){
@@ -79,15 +110,10 @@ export function drawHadleyLight(ctx,s,zone,c,sky,scenery=zone){
   const power=zone.id!=="operations"||s.operations?.phase!=="idle";
   const pulse=.5+.5*Math.sin(3*sky.t);
   ctx.save();
-  // Le bord du cadre est plus sombre sous la pluie ou hors tension.
-  const r=Math.max(c.w,c.h)*.74;
-  const shade=ctx.createRadialGradient(p.x,p.y,Math.min(3,r*.25),p.x,p.y,r);
-  shade.addColorStop(0,"#081d2800");shade.addColorStop(1,"#05101e");
   // Le passage d'un nuage éteint doucement la lumière diffuse et accentue
   // les projecteurs. La zone centrale et les acteurs restent lisibles.
-  ctx.globalAlpha=out?.23+sky.rain*.31+.12*sky.cloud:power?.45:.64;
-  ctx.fillStyle=shade;ctx.fillRect(c.x,c.y,c.w,c.h);ctx.globalAlpha=1;
-  if(out)drawMist(ctx,c,sky);
+  if(out)drawMist(ctx,c,sky,false,p);
+  else shadowEdges(ctx,c,p,power?.45:.64);
   for(const item of scenery.props){
     if(!near(item,c,9))continue;
     const {x,y,kind}=item;
@@ -116,7 +142,14 @@ export function drawHadleyLight(ctx,s,zone,c,sky,scenery=zone){
       steam(ctx,{x:vehicle.x-Math.cos(a)*size,y:vehicle.y-Math.sin(a)*size},sky);
     }
   }
-  if(!v?.airborne)beam(ctx,scenery,p,v?.kind==="apc"?21:v?.kind==="dropship"?32:10,v?.kind==="apc"?.29:.46);
+  if(v?.kind==="apc"){
+    const dx=Math.cos(v.heading),dy=Math.sin(v.heading);
+    for(const side of [-1,1]){
+      const x=v.x+4.19*dx-.91*side*dy,y=v.y+4.19*dy+.91*side*dx;
+      bloom(ctx,x,y,.92,.92,"#ecffca",.29);
+      beam(ctx,scenery,{x,y,heading:v.heading+.038*side},17,.23);
+    }
+  }else if(!v?.airborne)beam(ctx,scenery,p,v?.kind==="dropship"?32:10,.46);
   else bloom(ctx,p.x,p.y,21,21,"#a8cdc4",.23);
   ctx.restore();
 }

@@ -11,10 +11,16 @@ import {drawHadleyLight,drawMist,drawVentWarning,drawVentPin,ventPin} from "./wo
 import {drawDefense,drawDefenseMap} from "./world-defense-art.mjs";
 import {boardingFrame,drawBoarding} from "./world-boarding-art.mjs";
 import {drawFieldMarine} from "./world-crew-art.mjs";
+import {drawCrowd} from "./world-crowd-art.mjs";
 import {drawConvoy} from "./world-relief-art.mjs";
+import {drawConvoyRoute,drawConvoyRouteMap} from "./world-convoy-art.mjs";
 import {drawDriver} from "./world-driver-art.mjs";
 import {drawGrid} from "./world-grid-art.mjs";
 import {drawStretcher} from "./world-stretcher-art.mjs";
+import {drawColony} from "./world-colony-art.mjs";
+import {drawWorks,drawWorksFloor} from "./world-works-art.mjs";
+import {worksLoad} from "./world-works.mjs";
+import {drawMedevac} from "./world-medevac-art.mjs";
 import {drawFrontier} from "./world-frontier-art.mjs";
 import {crewShadow,drawRunningLights,drawVehicleGround,drawWetGround,shadowSource} from "./world-storm-art.mjs";
 import {drawRecovery,drawRecoveryMap} from "./world-recovery.mjs";
@@ -400,9 +406,11 @@ export function drawScene(ctx,width,height,world,s,art,destination){
     const liftClosed=world.id==="renaissance" && (!s.checked.includes(2) || liftWait(s)>0);
     marker(ctx,ex.x,ex.y,liftClosed?"#b99167":"#a0e67e",c.scale,8);
   }
+  if(s.works)drawWorksFloor(ctx,s,c,sky.reduced);
   if(s.freight)drawFreight(ctx,world,s,c,art.props.freightCase,refreshFieldSettings());
   if(s.defense)drawDefense(ctx,world,s,zone,c,refreshFieldSettings());
   if(s.incident)drawIncident(ctx,world,s,zone,c,refreshFieldSettings());
+  if(s.colony)drawColony(ctx,world,s,zone,c,sky.reduced);
   if(s.grid)drawGrid(ctx,s,c,refreshFieldSettings());
   if(s.frontier)drawFrontier(ctx,s,c,refreshFieldSettings());
   if(sky&&s.pack?.warning?.zone===s.zone)drawVentWarning(ctx,s.pack.warning,c,sky);
@@ -411,13 +419,7 @@ export function drawScene(ctx,width,height,world,s,art,destination){
   s.pack?.enemies.forEach(drawContact);
   // v1.24 Expédition de survie : contacts de la horde et traceurs du tir automatique.
   if (s.horde) {
-    s.horde.enemies.forEach((e,i)=>{
-      if(e.zone!==s.zone||!visible(e.x,e.y,6,6,c))return;
-      if(e.elite){ctx.save();ctx.strokeStyle="#ff8a5c";ctx.lineWidth=Math.max(.08,2/c.scale);ctx.beginPath();ctx.arc(e.x,e.y,1.3,0,Math.PI*2);ctx.stroke();ctx.restore();}
-      if(e.elite){ctx.save();ctx.translate(e.x,e.y);ctx.scale(1.7,1.7);ctx.translate(-e.x,-e.y);}
-      enemy(ctx,e,s,art,i);
-      if(e.elite)ctx.restore();
-    });
+    drawCrowd(ctx,s,art,c,enemy);
     ctx.save();ctx.strokeStyle="rgba(255,214,120,.85)";ctx.lineWidth=Math.max(.05,1.2/c.scale);
     for(const t of s.tracers??[]){ctx.beginPath();ctx.moveTo(t.x1,t.y1);ctx.lineTo(t.x2,t.y2);ctx.stroke();}
     ctx.restore();
@@ -429,12 +431,15 @@ export function drawScene(ctx,width,height,world,s,art,destination){
     if(vehicle.zone!==s.zone||!visible(vehicle.x,vehicle.y,extent,extent,c))continue;
     drawVehicle(ctx,vehicle,art.vehicles,vehicle.kind==="loader"?{
       occupied:transition?.v===vehicle?(transition.enter?transition.t>.77:transition.t<.27):v===vehicle,
-      held:heldCrate(s),pilot:art.marine.torso.unarmed,
+      held:heldCrate(s),clamp:!!worksLoad(s),pilot:art.marine.torso.unarmed,
       freightCase:art.props.freightCase,reduced:refreshFieldSettings()
     }:undefined);
     if(sky)drawRunningLights(ctx,vehicle,v===vehicle,sky);
     if(s.freight&&vehicle.kind!=="loader")drawHold(ctx,s,vehicle,c,refreshFieldSettings());
   }
+  if(s.works)drawWorks(ctx,s,c,sky.reduced);
+  if(s.medevac)drawMedevac(ctx,s,c,sky.reduced);
+  if(s.convoy)drawConvoyRoute(ctx,s,c);
   if(s.recovery)drawRecovery(ctx,world,s,zone,c,refreshFieldSettings());
   if(transition)drawBoarding(ctx,transition,art.marine);
   if(s.civilians)drawCivilians(ctx,world,s,zone,c,refreshFieldSettings(),transition);
@@ -532,6 +537,10 @@ export function drawChart(ctx,w,h,world,s,z,goal,view,labels=false){
   ctx.restore();
   ctx.font="11px monospace";ctx.fillStyle="#d0e2d8";
   const placed=[];
+  if(s.convoy&&z.id==="lv426"){
+    drawConvoyRouteMap(ctx,s,z,{scale,ox,oy});
+    for(const point of s.convoy.points)placed.push({x:ox+point.x*scale-10,y:oy+point.y*scale+4,len:20});
+  }
   if(s.recovery)drawRecoveryMap(ctx,world,s,z,{scale,ox,oy});
   if(s.incident)drawIncidentMap(ctx,world,s,z,{scale,ox,oy});
   if(s.defense)drawDefenseMap(ctx,world,s,z,{scale,ox,oy});

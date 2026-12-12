@@ -3,6 +3,7 @@
 import {blocked,clearSight,getZone} from "./world-engine.mjs";
 import {makeVehicle,vehicleDistance,vehicleFits,LOADER_LOAD,VEHICLE_TYPES} from "./world-vehicles.mjs";
 import {signalField} from "./field-cues.mjs";
+import {worksLoad} from "./world-works.mjs";
 import {PASSAGE,newBlockers,reelIds,isBlocker,cargoName,blocksPassage} from "./world-freight-passage.mjs";
 export {PASSAGE,isBlocker,cargoName,blocksPassage,passageBlocked} from "./world-freight-passage.mjs";
 
@@ -193,6 +194,7 @@ function transfer(s,zone,v,held){
 
 function handling(world,s){
   const v=s.vehicles[s.seat],zone=getZone(world,v.zone);
+  if(worksLoad(s))return {hint:"Rejoignez le chantier pour déposer la charge"};
   if(Math.abs(v.speed)>FREIGHT.stop)return {hint:"Freiner pour utiliser les pinces"};
   const crate=heldCrate(s),dock=world.freight.dock;
   if(crate){

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Contrôle local avec Git et Node 22 ou 24. --frontier inclut les révisions jusqu’à la v1.39."""
+"""Contrôle local avec Git et Node 22 ou 24. --response inclut les révisions jusqu’à la v1.40."""
 import argparse
 import hashlib
 import io
@@ -13,9 +13,11 @@ ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "data/command-migrations.v138.json"
 RELIEF_REPORT = ROOT / "data/relief-migrations.v139.json"
 FRONTIER_REPORT = ROOT / "data/frontier-migrations.v140.json"
+RESPONSE_REPORT = ROOT / "data/response-migrations.v141.json"
 COMMAND_MODULES = "engine base career squad specialists defense pack horde civilians freight vehicles maintenance"
 RELIEF_MODULES = COMMAND_MODULES + " relief recovery incident morale"
 FRONTIER_MODULES = RELIEF_MODULES + " frontier grid driver stretcher"
+RESPONSE_MODULES = FRONTIER_MODULES + " works colony convoy medevac"
 REVISIONS = {
     "1.26": "63aa706b67f143312f61496408d68d0d442de857",
     "1.27": "12dfa7e5569ea317203f2df1878fcf21be80a707",
@@ -51,7 +53,8 @@ function historical(name){
 }
 const old={};
 for(const name of ["engine","hadley","horde","sites","career",...(sources["./world-specialists.mjs"]?["specialists"]:[]),
-  ...(sources["./world-relief.mjs"]?["morale","recovery"]:[])]){
+  ...(sources["./world-relief.mjs"]?["morale","recovery"]:[]),
+  ...(sources["./world-frontier.mjs"]?["frontier","driver","grid","stretcher","squad"]:[])]){
   if(name==="career"&&!sources["./world-career.mjs"])continue;
   const mod=historical("./world-"+name+".mjs");
   if(mod.status==="unlinked")await mod.link(historical);
@@ -68,12 +71,25 @@ function check(site,s,kind){
   assert.equal(migrated.commandVersion,138,tag);
   assert.equal(migrated.reliefVersion,139,tag);
   assert.equal(migrated.frontierVersion,140,tag);
-  for(const key of ["morale","incident","recovery","grid","driver","stretcher"])
+  assert.equal(migrated.responseVersion,141,tag);
+  for(const key of ["morale","incident","recovery","grid","driver","stretcher","works","convoy","colony","medevac"])
     assert.equal(!!migrated[key],world===hadley||world===hadleyHorde,tag+" · "+key);
-  assert.ok(!Object.hasOwn(migrated,"frontier"),tag+" · suite activée sans choix");
+  assert.equal(Object.hasOwn(migrated,"frontier"),Object.hasOwn(before,"frontier"),tag);
   assert.equal(Object.hasOwn(migrated,"relief"),Object.hasOwn(before,"relief"),tag);
-  for(const key of ["base","defense","pack","bonds","morale","incident","recovery","relief"])if(Object.hasOwn(before,key))
+  for(const key of ["base","defense","pack","bonds","morale","incident","recovery","relief",
+    "grid","driver","stretcher","frontier"])if(Object.hasOwn(before,key))
     assert.deepEqual(migrated[key],before[key],tag+" · "+key);
+  if(migrated.colony){
+    assert.equal(migrated.colony.phase,"idle",tag);
+    assert.equal(migrated.convoy.mode,"idle",tag);
+    assert.equal(migrated.works.phase,"idle",tag);
+    assert.equal(migrated.medevac.carrier,"",tag);
+  }
+  if(kind==="campaignTenthEnd"){
+    assert.equal(migrated.result,"complete");
+    assert.equal(advanceCareer(world,migrated),null);
+    assert.equal(advanceCareer(world,migrated,"frontier"),null);
+  }
   if(kind==="campaignEnd"){
     assert.ok(canExtend(migrated));assert.equal(advanceCareer(world,migrated),null);
     assert.equal(advanceCareer(world,migrated,"frontier"),null);
@@ -94,7 +110,7 @@ function check(site,s,kind){
     assert.equal(extended.recovery.patient,"safe");
     const reopened=decodeWorld(encodeWorld(extended),world);
     assert.equal(reopened?.career.stage,5,tag);
-    for(const key of ["career","frontier","grid","driver","stretcher","morale","recovery"])
+    for(const key of ["career","frontier","grid","driver","stretcher","morale","recovery","works","colony","medevac","convoy"])
       assert.deepEqual(reopened[key],extended[key],tag+" · nouveau départ · "+key);
     assert.equal(encodeWorld(migrated),encodeWorld(decodeWorld(raw,world)),tag+" · bilan modifié");
   }
@@ -191,6 +207,101 @@ function reliefCampaign(w,final){
   old.boardOrLeave(w,s);
   use(w.extraction.x,w.extraction.y,"extract");assert.equal(s.result,"complete");
   check(w,s,"campaignReliefEnd");
+  if(!sources["./world-frontier.mjs"])return;
+
+  // From the fifth debrief onwards, continue in the original v1.40 engine.
+  // Keep the historical crew and check each intermediate save independently.
+  function prepare(stage,name){
+    s=old.advanceCareer(w,s,stage===5?"frontier":undefined);
+    assert.equal(s.career.stage,stage);
+    check(w,s,"campaign"+name);
+    for(let i=0;i<3;i++)old.interact(w,s);
+    old.mobilize(w,s);
+    old.commandSquad(w,s,"rally");
+    assert.equal(old.squadSummary(s).recruited,6);
+  }
+  function finish(name){
+    assert.ok(old.careerReady(s));
+    old.commandSquad(w,s,"rally");
+    walk(w.extraction.x,w.extraction.y);
+    advance(w,s,360,{});
+    old.interact(w,s);assert.equal(s.result,"complete");
+    check(w,s,"campaign"+name+"End");
+  }
+  function waitUntil(ready,seconds){
+    for(let i=0;i<60*seconds&&!ready();i++)advance(w,s,1,{});
+    assert.ok(ready(),"Délai dépassé, sortie "+(s.career.stage+1));
+  }
+  prepare(5,"Sixth");
+  use(old.SACHA.x,old.SACHA.y,"start");
+  waitUntil(()=>s.stretcher.phase==="carry",12);
+  walk(1024,458);
+  assert.equal(s.stretcher.carriers.length,2);
+  assert.ok(s.stretcher.stability<100);
+  check(w,s,"campaignStretcher");
+  walk(old.AID_POST.x,old.AID_POST.y);
+  waitUntil(()=>s.stretcher.phase==="handoff",8);
+  advance(w,s,60,{});check(w,s,"campaignHandoff");
+  waitUntil(()=>old.stretcherReady(s),4);
+  finish("Sixth");
+
+  prepare(6,"Seventh");
+  old.boardOrLeave(w,s);
+  waitUntil(()=>s.squad.members.every(m=>m.aboard),6);
+  const pilot=s.squad.members.find(m=>m.role==="pilot");
+  old.driverAction(w,s,"escort");old.driverAction(w,s,"east",pilot.id);
+  advance(w,s,240,{});
+  assert.equal(s.driver.mode,"auto");
+  assert.ok(s.driver.flight>0&&s.driver.flight<old.RAIL.length);
+  check(w,s,"campaignConvoy");
+  waitUntil(()=>s.driver.phase==="delivered",36);
+  old.driverAction(w,s,"unload");assert.ok(old.driverReady(s));
+  old.boardOrLeave(w,s);advance(w,s,180,{});
+  old.driverAction(w,s,"home",pilot.id);
+  advance(w,s,180,{});assert.equal(s.driver.mode,"auto");
+  check(w,s,"campaignReturn");
+  waitUntil(()=>s.driver.mode==="parked",25);
+  old.driverAction(w,s,"unload");finish("Seventh");
+
+  prepare(7,"Eighth");
+  walk(1054,447);use(1054,431,"start");walk(1056,431);
+  assert.ok(s.grid.cells[0].heat>0&&s.grid.cells[2].pressure<100);
+  check(w,s,"campaignFault");
+  use(1056,423,"valve0");use(1064,423,"lock0");
+  use(1080,423,"lock1");use(1088,423,"valve2");
+  use(1088,418.3,"break2");
+  assert.equal(s.grid.cells[2].breach,"open");
+  check(w,s,"campaignBreach");
+  use(1088,418.3,"patch2");
+  for(const [n,x] of [[2,1088],[1,1072],[0,1056]]){
+    if(n!==2)walk(x,423);
+    if(old.nearbyAction(w,s)?.id==="valve"+n)use(x,423,"valve"+n);
+    use(x,409,"fix"+n);walk(x,423);
+  }
+  walk(1056,431);use(1054,431,"restart");
+  assert.equal(old.gridReserves(s),3);
+  check(w,s,"campaignRestart");walk(1054,447);finish("Eighth");
+
+  function radio(id){
+    const p=old.RADIO_SITES[id];use(p.x,p.y,id);
+  }
+  prepare(8,"Ninth");radio("relay");radio("shelter");
+  advance(w,s,120,{});assert.equal(s.frontier.phase,"link");check(w,s,"campaignLink");
+  advance(w,s,120,{});assert.equal(s.frontier.phase,"window");check(w,s,"campaignWindow");
+  radio("tower");advance(w,s,180,{});assert.equal(s.frontier.links,3);
+  finish("Ninth");
+
+  prepare(9,"Tenth");radio("beacon");
+  advance(w,s,60,{fire:true});assert.ok(s.pack.warning);
+  check(w,s,"campaignWarning");
+  let arrived=false;
+  for(let i=60;i<60*old.holdDuration(s.frontier);i++){
+    advance(w,s,1,{fire:true});
+    if(!arrived&&s.pack.enemies.length){arrived=true;check(w,s,"campaignHold");}
+  }
+  assert.ok(arrived);
+  finish("Tenth");
+  assert.ok(old.careerFinished(s));
 }
 for(const site of [old.hadley,old.hadleyHorde,...old.otherWorlds]){
   const s=old.beginWorld(site);
@@ -269,11 +380,12 @@ def check(version, commit):
         raise SystemExit(f"Échec de reprise depuis v{version} ({commit})\n{run.stderr}")
     result = json.loads(run.stdout)
     total = sum(result["counts"].values())
-    if total != {"1.36": 30, "1.37": 34, "1.38": 36, "1.39": 46}.get(version, 26):
+    if total != {"1.36": 30, "1.37": 34, "1.38": 36, "1.39": 46, "1.40": 67}.get(version, 26):
         raise SystemExit(f"Couverture incomplète pour v{version} ({total} cas)")
-    if version == "1.39":
+    if version in ("1.39", "1.40"):
+        names = RELIEF_MODULES if version == "1.39" else FRONTIER_MODULES
         result["hashes"] = {f"world-{n}.mjs": hashlib.sha256(sources[f"./world-{n}.mjs"].encode()).hexdigest()
-                            for n in RELIEF_MODULES.split()}
+                            for n in names.split()}
     return {"source": version, "commit": commit, "passed": total, **result}
 
 
@@ -282,7 +394,10 @@ def main():
     parser.add_argument("--write", action="store_true", help="Actualiser le rapport de la version sélectionnée")
     parser.add_argument("--relief", action="store_true", help="Inclure la campagne de la v1.38 et le choix de la relève")
     parser.add_argument("--frontier", action="store_true", help="Inclure --relief, la v1.39 et le passage à la sixième sortie")
+    parser.add_argument("--response", action="store_true", help="Inclure --frontier, la v1.40 et les sorties 6 à 10")
     args = parser.parse_args()
+    if args.response:
+        args.frontier = True
     revisions = dict(REVISIONS)
     version, dest, names = "1.38", REPORT, COMMAND_MODULES
     if args.relief or args.frontier:
@@ -291,6 +406,9 @@ def main():
     if args.frontier:
         revisions["1.39"] = "5a053e38c2a50ad018f960779dfb67e54c5b7262"
         version, dest, names = "1.40", FRONTIER_REPORT, FRONTIER_MODULES
+    if args.response:
+        revisions["1.40"] = "dee131a121a640185c9de2da4adaecd2eeb91600"
+        version, dest, names = "1.41", RESPONSE_REPORT, RESPONSE_MODULES
     runs = [check(v, sha) for v, sha in revisions.items()]
     hashes = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
               for p in (ROOT / f"prototype/world-{n}.mjs" for n in names.split())}
@@ -311,6 +429,10 @@ def main():
         report["method"] += (" Depuis le bilan 3 préparé dans la v1.39, les commandes de cette version jouent les "
                              "sorties 4 et 5. Après migration, les bilans 3 et 5 proposent chacun une suite facultative. "
                              "Les départs 4 et 6 sont sauvegardés et relus.")
+    if args.response:
+        report["method"] += (" Dans la v1.40, les commandes jouent les sorties 4 à 10 depuis le bilan 3. "
+                             "Reprises en cours de portage, de convoi, de panne, de liaison et de défense, "
+                             "avec vérification des départs et des bilans jusqu’au dixième.")
     if args.write:
         dest.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"PASS v{version} · {report['passed']} reprises sur {len(runs)} révisions Git")

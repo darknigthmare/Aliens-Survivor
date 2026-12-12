@@ -50,13 +50,19 @@ Chaque asset a une fiche avec :
 - Mix dynamique : radar et télégraphies audibles par-dessus tirs, atténuation de la masse, stop/ducking à l'extraction. Option réduction des fréquences agressives et sous-titres d'événements.
 - Boucles musicales originales inspirées de l'horreur industrielle, sans reprendre les thèmes protégés.
 
-## Repères de Hadley en v1.40
+## Repères de Hadley en v1.41
 
 Le [brancard](../../prototype/world-stretcher-art.mjs) et les [gestes des porteurs](../../prototype/world-team-art.mjs) partagent un même axe. Vérifier au départ, en virage et à la reprise que les mains atteignent les poignées, que le blessé apparaît une seule fois et que le cartouche du quai laisse la croix du poste visible.
 
 Les [effets de pluie](../../prototype/world-storm-art.mjs) associent aux feux de position des reflets au sol. Les ombres des équipiers tiennent compte de la lumière de chantier ou du générateur proche. Examiner les transitions au faible zoom et avec **Réduire les effets**, en particulier près du [rail](../../prototype/world-driver-art.mjs), des [cellules](../../prototype/world-grid-art.mjs) et des [postes radio](../../prototype/world-frontier-art.mjs).
 
 Les [annonces de terrain](../../prototype/world-atmosphere.mjs) distinguent la panne du réseau, une brèche et le retour du courant. Les transmissions de la [suite de campagne](173_V140_DERNIERE_FREQUENCE.md) restent consultables dans le Journal radio. Ces repères et les scènes de secours sont des créations originales **ORI**.
+
+### Interventions et lecture du terrain
+
+Le [caisson de soins](../../prototype/world-medevac-art.mjs) remplace la civière visible pendant le transport. Contrôler que la croix, la jauge de stabilité et la barre de transfert restent distinctes du poste de soins aux deux niveaux de zoom des véhicules. Les [repères du convoi](../../prototype/world-convoy-art.mjs) doivent permettre de suivre l’escorte avant et après un détour. Au [chantier](../../prototype/world-works-art.mjs), comparer la position de la charge entre les pinces avec celle de son berceau lors de la reprise.
+
+Dans les [logements](../../prototype/world-colony-art.mjs), examiner les sources de danger, les ventilateurs et les départs des habitants, y compris sans son. La radio signale l’alerte et la mise à l’abri des six personnes. Dans **Pause → Fluidité de l’appareil**, comparer la même scène avant et après activation de **Résolution allégée**. Vérifier que la carte et les jauges gardent leur netteté. [Protocole sur appareil](174_V141_INTERVENTIONS_DE_HADLEY.md#mesurer-la-fluidité)
 
 ## QA visuelle
 Comparer (A) référence approuvée, (B) turnaround, (C) sprites en atlas, (D) capture en jeu à zoom nominal. Relever erreurs de silhouette, couleur, arme, sangle, sens du casque, bras inversés, lignes des pieds, alpha, ombre et échelle. Une image IA générée peut servir de brouillon mais **jamais de preuve** de conformité.

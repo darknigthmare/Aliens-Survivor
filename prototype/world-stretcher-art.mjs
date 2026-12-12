@@ -27,7 +27,7 @@ function timer(ctx,r,fraction){
   ctx.arc(0,0,r,-Math.PI/2,TAU*fraction-Math.PI/2);ctx.stroke();
 }
 
-function station(ctx,c,b){
+function station(ctx,c,b,offset){
   ctx.save();ctx.translate(AID_POST.x,AID_POST.y);
   lens(ctx,"#62e3be18",0,0,2.8);
   ctx.lineWidth=.075;ctx.strokeStyle="#93e9bdac";
@@ -48,7 +48,7 @@ function station(ctx,c,b){
   }
   cross(ctx,0,1.5,.4,MINT);
   ctx.restore();
-  tag(ctx,c,AID_POST,3.54,"POSTE DE SOINS",MINT);
+  tag(ctx,c,AID_POST,offset,"POSTE DE SOINS",MINT);
 }
 
 function litter(ctx,c,b){
@@ -87,7 +87,9 @@ export function drawStretcher(ctx,s,c){
   if(!s.stretcher||s.zone!==AID_POST.zone)return;
   const b=s.stretcher,active=stretcherActive(s),sacha=!b.done&&(!s.career||s.career.stage===5);
   if(!active&&!sacha)return;
-  if(visible(AID_POST,c,4))station(ctx,c,b);
+  const near=b.phase==="aboard"&&Math.hypot(b.x-AID_POST.x,b.y-AID_POST.y)<16;
+  const offset=near?(s.medevac?.carrier==="dropship"?11:8):3.54;
+  if(visible(AID_POST,c,4))station(ctx,c,b,offset);
   if(sacha&&b.patient!=="sacha"&&visible(b.sacha,c,3)){
     const p=b.sacha;
     ctx.save();ctx.translate(p.x,p.y);ctx.rotate(-.43);
@@ -97,7 +99,9 @@ export function drawStretcher(ctx,s,c){
     box(ctx,"#e7bb83",-.13,-.27,.08,.54);
     lens(ctx,"#463630",.49,0,.22);lens(ctx,"#d49870",.44,0,.15);
     ctx.restore();
-    tag(ctx,c,p,-1.64,"SACHA",AMBER);
+    // Au recul de la caméra en véhicule, réserver la ligne du poste.
+    const overlap=Math.abs(p.x-AID_POST.x)*c.scale<91&&Math.abs(p.y-1.64-AID_POST.y-offset)*c.scale<22;
+    tag(ctx,c,p,overlap?Math.max(1.7,AID_POST.y+offset-p.y+22/c.scale):-1.64,"SACHA",AMBER);
   }
-  if(active&&visible(b,c,3))litter(ctx,c,b);
+  if(active&&b.phase!=="aboard"&&visible(b,c,3))litter(ctx,c,b);
 }

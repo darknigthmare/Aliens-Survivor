@@ -2,6 +2,7 @@
 // node scripts/sim_solo_v136.mjs --command > data/command-horde.v138.json
 // node scripts/sim_solo_v136.mjs --relief > data/relief-horde.v139.json
 // node scripts/sim_solo_v136.mjs --frontier > data/frontier-horde.v140.json
+// node scripts/sim_solo_v136.mjs --response > data/response-horde.v141.json
 // Control-only expedition comparison, using the same walking loop in every case.
 // Set only the initial random seed. No health edits, jumps or free unlocks.
 import assert from "node:assert/strict";
@@ -13,7 +14,8 @@ import {hadleyHorde as world,chooseHorde,HORDE,onHordePad} from "../prototype/wo
 import {chooseChest,nearbyChest} from "../prototype/world-rewards.mjs";
 import {mobilize} from "../prototype/world-specialists.mjs";
 
-const frontier=process.argv.includes("--frontier"),relief=frontier||process.argv.includes("--relief");
+const response=process.argv.includes("--response");
+const frontier=response||process.argv.includes("--frontier"),relief=frontier||process.argv.includes("--relief");
 const command=relief||process.argv.includes("--command");
 function checkFrontier(s,restored){
   assert.equal(restored.frontierVersion,140);
@@ -23,6 +25,13 @@ function checkFrontier(s,restored){
   }
   // La radio de campagne ne doit pas s’introduire dans les hordes libres.
   for(const state of [s,restored])assert.ok(!Object.hasOwn(state,"frontier"));
+  if(response){
+    assert.equal(restored.responseVersion,141);
+    for(const key of ["medevac","works","convoy","colony"]){
+      assert.ok(s[key],key);
+      assert.deepEqual(restored[key],s[key],key);
+    }
+  }
 }
 const seeds=[11,7930,15849],formations=[null,"file","line","triangle"];
 function attempt(seed,formation,hz,defendPad=false,crew=formation?3:0){
@@ -111,9 +120,10 @@ const retries=rows.filter(r=>r.result==="playing").map(r=>attempt(r.seed,r.forma
 const extra=command?["world-specialists","world-base","world-defense","world-pack","world-contacts"]:[];
 if(relief)extra.push("world-incident","world-recovery","world-morale","world-maintenance","world-relief");
 if(frontier)extra.push("world-driver","world-grid","world-stretcher","world-frontier","world-career","world-civilians");
+if(response)extra.push("world-medevac","world-works","world-convoy","world-colony");
 const hashes=Object.fromEntries(["world-squad","world-engine","world-horde","world-freight","world-vehicles",...extra].map(name=>
   [name,createHash("sha256").update(readFileSync(new URL("../prototype/"+name+".mjs",import.meta.url))).digest("hex")]));
-console.log(JSON.stringify({version:frontier?"1.40":relief?"1.39":command?"1.38":"1.36",node:process.version,hashes,
+console.log(JSON.stringify({version:response?"1.41":frontier?"1.40":relief?"1.39":command?"1.38":"1.36",node:process.version,hashes,
   method:"Expédition de survie de Hadley. Même trajet à pied sur trois graines, en solo puis avec "+
     (command?"trois ou six recrues":"les trois volontaires")+" en ordre Suivre. Premier choix de niveau ou de coffre. Secours à portée. Reprise depuis une vraie sauvegarde toutes les trois minutes.",
   limits:"Simulation avec accès aux positions des contacts. Aucun soin injecté. Les fréquences indiquent les pas de simulation par seconde. Aucun rendu ni joueur humain.",

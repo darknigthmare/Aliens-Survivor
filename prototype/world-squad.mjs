@@ -5,6 +5,7 @@ import {worldContacts,damageWorldContact} from "./world-contacts.mjs";
 import {VEHICLE_TYPES,vehicleDistance,LOADER_LOAD} from "./world-vehicles.mjs";
 import {freightBlocked} from "./world-freight.mjs";
 import {roles,squadMembers,advanceBonds,bondStatus,helped,specialistAid,supportsSpecialists} from "./world-specialists.mjs";
+import {colonyDoorClosed} from "./world-colony.mjs";
 import {doorSealed,defenseShields} from "./world-defense.mjs";
 import {hordeChoosing} from "./world-horde.mjs";
 import {careerReady} from "./world-career.mjs";
@@ -222,7 +223,8 @@ export function restoreSquad(world,s,legacy=false){
     if(!m.recruited && Object.keys(original).some(key=>m[key]!==original[key]))return false;
     if(!m.hp&&(m.moving||m.via!==null))return false;
     if(m.aboard){
-      if(!m.hp||m.moving||m.via!==null||!v||!["apc","dropship"].includes(v.kind)||
+      const patient=s.stretcher?.phase==="aboard"&&s.stretcher.patient===m.id&&s.medevac?.carrier===v?.kind;
+      if((!m.hp&&!patient)||m.moving||m.via!==null||!v||!["apc","dropship"].includes(v.kind)||
         m.zone!==v.zone||m.x!==v.x||m.y!==v.y)return false;
     }else if(blocked(zone,m.x,m.y,RADIUS)||(!memberLost(s,m)&&freightBlocked(s,zone,m.x,m.y,RADIUS)))return false;
     if(m.via!==null&&(!m.via||Object.keys(m.via).length!==2||!inRange(m.via.x,zone.w)||!inRange(m.via.y,zone.h)||
@@ -387,7 +389,7 @@ export function nextDoor(world,s,m,targetZone=s.zone,restoring=false){
     let doors=getZone(world,id).portals;
     if(!first)doors=[...doors].sort((a,b)=>distance(m,a)-distance(m,b));
     for(const door of doors){
-      if(seen.has(door.to)||!s.visited.includes(door.to)||(!restoring&&doorSealed(s,id,door))||
+      if(seen.has(door.to)||!s.visited.includes(door.to)||(!restoring&&(doorSealed(s,id,door)||colonyDoorClosed(s,id,door)))||
         (door.requires!==undefined&&!s.checked.includes(door.requires)))continue;
       const dest=getZone(world,door.to);
       if(!dest||blocked(dest,door.exitX,door.exitY,RADIUS)||freightBlocked(s,dest,door.exitX,door.exitY,RADIUS))continue;

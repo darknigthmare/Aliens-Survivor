@@ -104,6 +104,10 @@ select { display: block; width: 100%; min-width: 0; margin: .42rem 0; color: #ec
 details, .contract-link { border-top: 1px solid var(--line); }
 summary { cursor: pointer; padding: .65rem 0; }
 details p { padding-bottom: .7rem; }
+#frame-report { display:block; white-space:pre-line; padding:.7rem; margin:.2rem 0 .6rem; color:#bfead5; background:#0b201f; font:.85rem/1.65 var(--mono); border-left:2px solid #79b99e; }
+#performance-panel p { color:#b6cac4; font-size:.84rem; line-height:1.45; }
+#performance-panel .check { margin-bottom:.55rem; }
+#frame-clear { margin-bottom:.8rem; }
 .setting, .check { display: flex; align-items: center; color: var(--ice); font-size: .88rem; }
 .check { gap: .4em; margin: .55rem 0; }
 input { accent-color: #c1ceb1; }
@@ -550,4 +554,56 @@ input[type=range] { width: 100%; }
   #aid-tools,.aid-actions{gap:.3rem;margin:.42rem 0}
   #squad-panel #aid-tools small{display:inline-block;margin-left:.72rem}
   .aid-panel :is(.aid-hint,.aid-feedback:not(:empty)){padding:.25rem .4rem}
+}
+
+/* La feuille de route et son plan gardent les mêmes repères que les ordres. */
+#squad-panel :is(#convoy-heading,#medevac-heading){margin:0 0 .28rem;color:#c5f3e8}
+#squad-panel #aid-tools #convoy-open{border-left-color:#e1c393;background:#302a21;color:#f6d29a}
+#squad-panel #aid-tools :is(#works-guide,#colony-guide){background:#152c34;color:#c9ecf8;border-left-color:#8ec3dc}
+#works-progress{margin-top:.3rem}
+#route-edit,#route-edit-actions{display:flex;align-items:center;gap:.45rem}
+#route-edit{margin-top:.6rem;flex-wrap:wrap}
+#route-edit-actions{margin-left:auto}
+#route-edit-actions button{font-size:.77rem}
+#route-count{font:.75rem var(--mono);color:#c3d6d1}
+#squad-panel #convoy-map,#chart-convoy-add{background:#efd198;color:#111d1d;font-weight:650}
+#chart-convoy-undo{margin-left:auto}
+#atlas[data-assignment] #map-convoy{display:none}
+#map-convoy{border-color:#ad905c;color:#ffe0a6}
+#convoy-member{padding:.32rem .48rem;min-height:40px}
+.route-config{display:grid;grid-template-columns:1fr 1.18fr;gap:.65rem;margin-top:.65rem}
+.route-config strong{display:block;color:#b5cbc7;font:.72rem var(--mono);margin:.42rem 0}
+.route-config [role=group]>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.2rem}
+#squad-panel .route-config button{padding:.28rem .4rem;font-size:.81rem}
+#squad-panel #route-actions{grid-template-columns:repeat(4,minmax(0,1fr))}
+#squad-panel #route-actions [data-convoy="cancel"]:enabled{border-color:#b9866a;color:#ffcbab}
+#atlas[data-assignment="convoy"] .chart-options{display:block}
+#atlas[data-assignment="convoy"] :is(.chart-options label,#fit-map){display:none}
+#atlas[data-assignment="convoy"] #chart-convoy-done{color:#bdeddc;border-color:#85b4a1}
+#atlas[data-assignment="convoy"] #chart-label{overflow-wrap:anywhere}
+@media(min-width:621px){
+  #aid-tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:620px){
+  #squad-panel #route-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .route-config{grid-template-columns:1fr;gap:.15rem;margin-top:.4rem}
+  #route-edit-actions{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  #squad-panel #route-edit-actions button{padding:.3rem .24rem}
+  #convoy-member{font-size:1rem}
+  #atlas[data-assignment="convoy"] #chart-title{font-size:1.12rem}
+}
+@media(max-height:520px) and (min-width:621px){
+  #squad-panel #aid-tools button small{display:block;margin-left:0;font-size:.65rem}
+  #atlas:not([data-assignment]){padding:.52rem .88rem}
+  #atlas:not([data-assignment]) .label{display:none}
+  #atlas:not([data-assignment]) h2{font-size:1.26rem}
+  #atlas:not([data-assignment]) :is(.chart-options,.map-toolbar){margin:.34rem 0}
+  #atlas:not([data-assignment]) .chart-options label{display:flex;align-items:center;gap:.45rem}
+  #atlas:not([data-assignment]) select{margin:0;padding:.4rem;font-size:.81rem}
+  #atlas:not([data-assignment]) #chart{height:max(110px,calc(100dvh - 222px))}
+  #atlas:not([data-assignment]) button{min-height:36px;padding:.29rem .7rem}
+  #atlas:not([data-assignment]) :is(.legend,#chart-label){margin-top:.18rem;font-size:.71rem}
+  #atlas[data-assignment="convoy"] #chart{height:max(115px,calc(100dvh - 185px))}
+  #route-edit,.route-config{margin-top:.34rem}
+  #convoy-member{min-height:32px;padding:.2rem .42rem}
 }

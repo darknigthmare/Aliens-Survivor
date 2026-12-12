@@ -148,14 +148,14 @@ function panel(id,state,live){
   return el;
 }
 
-export function interventionHud(world,s,goal){
+export function interventionHud(world,s,goal,active){
   const live=s.result==="playing";
   const aid=live&&stretcherActive(s)&&stretcherStatus(world,s);
   const mode=s.driver?.mode||"";
   const showDriver=mode==="auto"||mode==="blocked"||["convoy","delivered"].includes(s.driver?.phase)||
     (s.career?.stage===6&&s.driver?.phase==="idle");
-  const pilot=live&&!aid&&showDriver&&driverStatus(world,s);
-  const grid=live&&gridStatus(s);
+  const pilot=live&&active==="driver"&&showDriver&&driverStatus(world,s);
+  const grid=live&&active==="grid"&&gridStatus(s);
   const litter=panel("stretcher",s.stretcher,aid);
   const done=String(!!s.stretcher?.done);
   if(litter.dataset.done!==done)litter.dataset.done=done;

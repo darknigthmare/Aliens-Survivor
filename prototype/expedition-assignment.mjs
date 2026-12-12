@@ -2,6 +2,12 @@
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const clamp=(n,max)=>Math.max(0,Math.min(n,max));
 
+export function convoyView(zone,width,height,apc){
+  const fit=Math.min((width-32)/zone.w,(height-32)/zone.h);
+  const local=Math.min((width-32)/170,(height-32)/100);
+  return {x:apc.x+35,y:apc.y-12,zoom:Math.max(1,Math.min(160,local/fit))};
+}
+
 export function assignmentPoint(zone,order,at){
   const origin=at?.zone===zone.id?at:{x:zone.w/2,y:zone.h/2};
   if(order==="guard"){

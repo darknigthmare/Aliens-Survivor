@@ -1,4 +1,5 @@
 // node scripts/bench_relief_v139.mjs --frontier > data/frontier-cost.v140.json
+// node scripts/bench_relief_v139.mjs --response > data/response-cost.v141.json
 import {execFileSync} from "node:child_process";
 import {createHash} from "node:crypto";
 import {readFileSync} from "node:fs";
@@ -42,9 +43,11 @@ function sample(){
     rows:report};
 }
 
-function frontierCost(){
-  const baseline=JSON.parse(readFileSync(new URL("../data/relief-cost.v139.json",import.meta.url),"utf8"));
-  assert.equal(baseline.version,"1.39");
+function frontierCost(response){
+  const reference=response?"data/frontier-cost.v140.json":"data/relief-cost.v139.json";
+  const version=response?"1.41":"1.40";
+  const baseline=JSON.parse(readFileSync(new URL("../"+reference,import.meta.url),"utf8"));
+  assert.equal(baseline.version,response?"1.40":"1.39");
   assert.equal(baseline.repeats,3);
   // Chaque répétition a son propre échauffement et son propre processus,
   // comme les mesures publiées en 1.39. Ne pas remesurer en tâche parallèle.
@@ -58,13 +61,15 @@ function frontierCost(){
   });
   const modules=["engine","horde","squad","specialists","defense","pack","contacts","morale","recovery",
     "incident","driver","grid","stretcher","frontier","career","civilians"];
+  if(response)modules.push("medevac","works","convoy","colony");
   const hashes=Object.fromEntries(modules.map(id=>["world-"+id,createHash("sha256")
     .update(readFileSync(new URL("../prototype/world-"+id+".mjs",import.meta.url))).digest("hex")]));
-  return {version:"1.40",node:process.version,hashes,
-    method:runs[0].method+" Trois processus indépendants. Les colonnes p50 et p95 donnent la médiane des trois mesures en version 1.40.",
-    limits:runs[0].limits+" Les mesures de la 1.39 proviennent du rapport publié, sur une autre session. Les variations ne sont pas attribuables au seul code.",
-    rows,reference:"data/relief-cost.v139.json",repeats:runs.length,
-    samplesByVersion:{"1.39":baseline.samplesByVersion["1.39"],"1.40":runs.map(r=>r.rows)}};
+  return {version,node:process.version,hashes,
+    method:runs[0].method+" Trois processus indépendants. Les colonnes p50 et p95 donnent la médiane des trois mesures en version "+version+".",
+    limits:runs[0].limits+" Les mesures de la "+baseline.version+" proviennent du rapport publié, sur une autre session. Les variations ne sont pas attribuables au seul code.",
+    rows,reference,repeats:runs.length,
+    samplesByVersion:{[baseline.version]:baseline.samplesByVersion[baseline.version],[version]:runs.map(r=>r.rows)}};
 }
 
-console.log(JSON.stringify(process.argv.includes("--frontier")?frontierCost():sample(),null,2));
+const response=process.argv.includes("--response");
+console.log(JSON.stringify(response||process.argv.includes("--frontier")?frontierCost(response):sample(),null,2));

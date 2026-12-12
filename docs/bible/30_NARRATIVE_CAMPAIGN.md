@@ -45,6 +45,12 @@ Le premier poste est celui que le joueur active après avoir écouté le relais.
 
 La base partage la sauvegarde de la campagne. Les niveaux de salle, les liens, le moral, la posture, les postes à bord, l’état des engins, les évacuations et les dossiers des recrues passent à la sortie suivante. Les engins reviennent au départ, soutes vides. Les défenses et les soutiens sont propres à la sortie. Les dix missions conservent leurs objectifs si le joueur décline les spécialistes. La composition de l’équipe peut changer le bilan du convoi et le dénouement.
 
+## Interventions facultatives de Hadley en v1.41
+
+Le [chantier et les logements](174_V141_INTERVENTIONS_DE_HADLEY.md) peuvent s’intégrer à une sortie de campagne. La relève conserve les travaux terminés, les dommages des blocs et la progression des six habitants. Les berceaux reprennent leurs charges inachevées et les véhicules reviennent à leur point de départ. Le trajet libre de l’APC appartient à la sortie en cours.
+
+Sacha peut atteindre le poste à pied sur la civière ou en transport médical. Sa stabilité finale reste celle du transfert au poste. Les habitants des logements ont leur propre décompte et les conditions des quatre fins restent celles de [Dernière fréquence](173_V140_DERNIERE_FREQUENCE.md).
+
 ## Radio et continuité
 
 Les messages de [radio](../../prototype/world-atmosphere.mjs) sont écrits pour le jeu. Les alertes de conduit priment sur les annonces de la navette, les appels de secours et les messages courants. La voix française locale est optionnelle et dépend de l’appareil. Les sous-titres indiquent l’émetteur. Une reprise conserve les événements de la partie sans rejouer les annonces antérieures.

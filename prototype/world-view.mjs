@@ -3,6 +3,7 @@ import {bearingName,civilianReadout,convoyPrompt,defensePoints,driverPrompt,emer
 import {atDriverDock,interventionGoal,interventionHud,interventionMenu,interventionPoints,issueIntervention,renderIntervention,sectorPassage} from "./expedition-interventions.mjs";
 import {stretcherActive} from "./world-stretcher.mjs";
 import {fieldAlerts,renderFortifications,showSquadSection,squadTools} from "./expedition-support.mjs";
+import {fieldPoints,fieldGoal,fieldMenu,fieldAction,renderFieldPanel,fieldHud,fieldContext,resumeFieldRoute} from "./expedition-hadley.mjs";
 import {renderRecovery} from "./expedition-rescue.mjs";
 import {recoveryAction,recoveryGoal,recoveryHint,recoveryPoints,recoveryPins} from "./world-recovery.mjs";
 import {incidentGoal} from "./world-incident.mjs";
@@ -12,7 +13,7 @@ import {moraleState,setStance} from "./world-morale.mjs";
 import {defenseAction} from "./world-defense.mjs";
 import {defensePins} from "./world-defense-art.mjs";
 import {mobilize} from "./world-specialists.mjs";
-import {assignmentPoint,assignmentLabel,shiftAssignment,drawAssignment} from "./expedition-assignment.mjs";
+import {convoyView,assignmentPoint,assignmentLabel,shiftAssignment,drawAssignment} from "./expedition-assignment.mjs";
 import {commandSquad,memberLost,nearbySquad,orderMember,squadSummary} from "./world-squad.mjs";
 import {civilianPoints,civilianSummary,civilianTarget} from "./world-civilians.mjs";
 import {maintenanceAction,maintenanceStatus,serviceVehicle} from "./world-maintenance.mjs";
@@ -54,7 +55,22 @@ prepareOfflineNavigation(()=>{
   return results;
 });
 prepareFieldAudio();
+import {frameHistory,frameReport,fieldDensity,LIGHT_KEY} from "./expedition-performance.mjs";
 const worlds=[hadley,hadleyHorde,...otherWorlds], $=id=>document.getElementById(id);
+const pacing=frameHistory();
+let lightCanvas=false;
+try{lightCanvas=localStorage.getItem(LIGHT_KEY)==="1";}catch{}
+function showPacing(){
+  $("frame-report").textContent=frameReport(pacing.read());
+  $("light-canvas").checked=lightCanvas;
+}
+$("frame-clear").onclick=()=>{pacing.reset();showPacing();};
+$("light-canvas").onchange=e=>{
+  lightCanvas=e.target.checked;
+  try{localStorage.setItem(LIGHT_KEY,lightCanvas?"1":"0");}
+  catch{note("Résolution appliquée pour cette session uniquement.");}
+  pacing.reset();showPacing();
+};
 function accessProfile(){try{return loadProfile(localStorage).profile;}catch{return loadProfile(null).profile;}}
 let profile=accessProfile(),activeAccess={allowed:true,reason:"",legacyResume:false},accessNotice="";
 const worldGate=(site,run=null)=>worldAccess(profile,site.id,{legacyResume:run?.worldId===site.id&&run.accessVersion===LEGACY_WORLD_ACCESS_VERSION});
@@ -152,6 +168,8 @@ baseUI.panel.addEventListener("close",()=>{
     else if(!$("recovery-panel").hidden)openRecovery();
     else if(!$("driver-panel").hidden)openIntervention("driver");
     else if(!$("stretcher-panel").hidden)openIntervention("stretcher");
+    else if(!$("convoy-panel").hidden)openFieldPanel("convoy");
+    else if(!$("medevac-panel").hidden)openFieldPanel("medevac");
   }
 });
 function refreshWorldChoices(){
@@ -199,6 +217,7 @@ function persist(report=false){
   }
 }
 function load(worldNext,reset=false,reload=false){
+  pacing.reset();
   if(campaignMode&&worldNext!==hadley)return false;
   profile=accessProfile();
   const saved=savedWorld(worldNext),gate=worldGate(worldNext,reset?null:saved.run);
@@ -266,6 +285,11 @@ function load(worldNext,reset=false,reload=false){
   try{history.replaceState(null,"",url);}catch{}
   $("zone-select").replaceChildren();for(const z of world.zones)option($("zone-select"),z.id,z.name);
   destinations();refreshWorldChoices();
+  if(restored){
+    const route=resumeFieldRoute(s);
+    const index=route?points.findIndex(p=>p.route===route):-1;
+    if(index>=0)$("waypoint").value=choice=String(index);
+  }
   if(!reset && saveBaseline!==null && !restored)protectSave("invalid");
   else if(reset || (world.horde && s.result!=="playing"))persist();
   else if(restored)note(restored.result==="playing"?"Expédition reprise.":"Bilan de l’expédition.");
@@ -281,7 +305,7 @@ function destinations(){
   points=[];
   for(const [i,v] of s.vehicles.entries())points.push({zone:v.zone,x:v.x,y:v.y,label:VEHICLE_TYPES[v.kind].label,vehicle:i,route:v.kind});
   points.push(...logisticsPoints(world,s),...civilianPoints(world,s),...defensePoints(s),...recoveryPoints(world,s),...convoyPoints(s));
-  points.push(...interventionPoints(s));
+  points.push(...interventionPoints(s),...fieldPoints(s));
   const incident=incidentGoal(s);
   if(incident)points.push(incident);
   for(let i=0;!world.horde && i<world.objectives.length;i++){
@@ -307,7 +331,8 @@ function destinations(){
 function target(){
   if(choice==="custom"&&custom)return custom;
   if(choice==="rescue")return civilianTarget(world,s)??nextGoal(world,s);
-  const task=interventionGoal(world,s,choice==="next"?"next":points[Number(choice)]?.route);
+  const route=choice==="next"?"next":points[Number(choice)]?.route;
+  const task=fieldGoal(world,s,route)??interventionGoal(world,s,route);
   if(task)return task;
   if(choice==="next"){
     if(s.career)return nextGoal(world,s);
@@ -486,7 +511,26 @@ function openRecovery(){
   if(!s.recovery||paused||!squadPanel.open)return;
   showSquadSection("recovery");
   interventionMenu(world,s);
+  fieldMenu(world,s);
   renderRecovery(world,s,padInUse,"",issueRecovery,routeTo);
+}
+function openFieldPanel(group,message="",keep=false){
+  if(paused||!squadPanel.open||$(group+"-open").hidden)return;
+  showSquadSection(group);
+  renderFieldPanel(world,s,group,padInUse,message,sendFieldOrder,routeTo,keep);
+}
+function sendFieldOrder(group,id,value){
+  if(!squadPanel.open||$(group+"-panel").hidden||paused||!checkWorldAccess())return;
+  const seat=s.seat;
+  const message=fieldAction(world,s,group,id,value);
+  if(seat!==s.seat||id==="start"&&s.convoy?.mode==="auto"){
+    choice="next";clearInputs();$("run").setAttribute("aria-pressed","false");
+  }
+  destinations();persist();hud();
+  if(!squadPanel.open)return;
+  fieldMenu(world,s);
+  if($(group+"-open").hidden){openRecovery();textAt("recovery-feedback",message);return;}
+  openFieldPanel(group,message,true);
 }
 function openIntervention(group){
   if(!s.recovery||paused||!squadPanel.open||$(group+"-open").hidden)return;
@@ -534,6 +578,11 @@ $("defense-open").onclick=openFortifications;
 $("defense-back").onclick=returnToOrders;
 $("recovery-open").onclick=openRecovery;
 $("recovery-back").onclick=returnToOrders;
+for(const name of ["colony","works"])$(name+"-guide").onclick=()=>routeTo(name);
+for(const name of ["convoy","medevac"]){
+  $(name+"-open").onclick=()=>openFieldPanel(name);
+  $(name+"-back").onclick=()=>{openRecovery();$(name+"-open").focus();};
+}
 for(const group of ["stretcher","driver"]){
   $(group+"-open").onclick=()=>openIntervention(group);
   $(group+"-back").onclick=()=>{openRecovery();$(group+"-open").focus();};
@@ -677,8 +726,9 @@ function hud(){
   hordeHud(orders);
   squadHud();
   const z=getZone(world,s.zone),v=activeVehicle(s),pos=actor(s),goal=target(),via=direction(goal);
-  fieldAlerts(s,pos,orders?.holding?null:goal);
-  interventionHud(world,s,goal);
+  const activeTask=fieldHud(world,s,pos,goal);
+  fieldAlerts(s,pos,orders?.holding?null:goal,activeTask);
+  interventionHud(world,s,goal,activeTask);
   $("sector").textContent=z.name;$("mode").textContent=v?VEHICLE_TYPES[v.kind].label+(v.kind==="dropship"?(v.airborne?" · En vol":" · Au sol"):""):world.id==="renaissance"?"Rain · Récupération":world.survey?"Équipe scientifique · 2093":world.unarmed?(z.airWells?"Technicien · Nage":"Technicien · À pied"):"Marine · À pied";
   $("tracker").hidden=!!world.survey || !!world.unarmed || !!v;
   $("tracker").disabled=!!world.survey||!!v||s.result!=="playing"||paused;
@@ -753,16 +803,17 @@ function hud(){
     if($("uplink-hint").textContent!==status)$("uplink-hint").textContent=status;
   }
   const carrying=stretcherActive(s),atDock=atDriverDock(s);
-  const action=!v||v.kind==="loader"?nearbyAction(world,s):null,near=v||carrying?null:vehicleNear(s);
+  const action=!v||v.kind==="loader"||s.medevac?.carrier?nearbyAction(world,s):null,near=v||carrying?null:vehicleNear(s);
   const pilotable=!world.unarmed&&!world.survey;
   const board=document.querySelector('[data-act="board"]'), fly=document.querySelector('[data-act="fly"]');
-  board.hidden=!pilotable||(!v&&!near)||atDock&&s.driver.phase==="convoy";
+  board.hidden=!!s.medevac?.carrier||action?.type==="medevac"||!pilotable||(!v&&!near)||atDock&&s.driver.phase==="convoy";
   board.textContent=atDock?"Débarquer":v?"Descendre":"Monter";
   fly.hidden=v?.kind!=="dropship"||!!s.recovery?.tow;fly.textContent=v?.airborne?"Atterrir":"Décoller";
   const interactButton=document.querySelector('[data-act="interact"]');
   const blockedByAid=carrying&&["portal","extract","hordeExtract"].includes(action?.type);
   interactButton.hidden=blockedByAid||!action||action.type==="recovery"&&!["rescue","admit"].includes(action.id);
-  interactButton.textContent=["freight","civilian","incident","recovery","stretcher","grid","frontier"].includes(action?.type)?action.label.split(" ")[0]:
+  interactButton.textContent=action?.type==="medevac"&&action.id==="unload"?"Déposer":
+    ["freight","civilian","incident","recovery","stretcher","grid","frontier","works","colony","medevac"].includes(action?.type)?action.label.split(" ")[0]:
     ({recruit:"Recruter",rescue:"Secourir",supply:"Soin",unseal:"Déverrouiller"})[action?.type]||"Interagir";
   $("run").hidden=!!v||carrying;
   const brake=document.querySelector('[data-hold="brake"]'),vehicleStatus=$("vehicle-status");
@@ -784,7 +835,7 @@ function hud(){
   $("tracker").querySelector("kbd").textContent=padInUse?"Y / △":"T";
   $("quiet").querySelector("kbd").textContent=padInUse?"LB / L1":"C";
   const device=padInUse?"pad":touch?"touch":"keyboard";
-  const prompt=blockedByAid?"Terminez ou interrompez le portage.":driverPrompt(device,s,atDock)||convoyPrompt(device,s)||fieldPrompt(device,v,action,near&&VEHICLE_TYPES[near.v.kind].label,
+  const prompt=blockedByAid?"Terminez ou interrompez le portage.":fieldContext(s,device,action,activeTask)||driverPrompt(device,s,atDock)||convoyPrompt(device,s)||fieldPrompt(device,v,action,near&&VEHICLE_TYPES[near.v.kind].label,
     recoveryHint(world,s)||freightHint(world,s,choice!=="next"||!!s.career),service,s.recovery?.tow);
   textAt("prompt",s.result!=="playing"||paused||squadPanel.open||hordeChoosing(s)?"":[mechanics?.warning,emergencyReadout(s),prompt].filter(Boolean).join(" / "));
   const report=!!world.horde && !saveProblem && s.result!=="playing";
@@ -835,6 +886,7 @@ function action(name){
   const before=s.zone,count=s.checked.length,phase=s.operations?.phase,seat=s.seat;
   const beacon=s.incident?.phase==="idle"&&!s.career&&choice==="next";
   const network=s.grid?.phase==="idle"&&!s.career&&choice==="next";
+  const local=name==="interact"?nearbyAction(world,s)?.type:null;
   const wasCarrying=stretcherActive(s);
   const rescued=s.career&&name==="interact"?civilianSummary(s).evacuated:null;
   const msg=name==="board"&&atDriverDock(s)?issueIntervention(world,s,"driver","unload"):
@@ -851,14 +903,14 @@ function action(name){
     clearInputs();
   }
   const route=points[Number(choice)]?.route;
-  if(name==="interact"&&activeVehicle(s)?.kind==="loader"&&route&&!route.startsWith("rescue-")&&route!=="incident")choice="next";
+  if(name==="interact"&&activeVehicle(s)?.kind==="loader"&&route&&!route.startsWith("rescue-")&&!["incident","works","colony"].includes(route))choice="next";
   if(name==="interact"&&points[Number(choice)]?.route?.startsWith("civilian-")){
     const c=s.civilians.find(c=>"civilian-"+c.id===points[Number(choice)].route);
     if(c?.state==="escorted")choice="rescue";
   }
   if(rescued!==null&&civilianSummary(s).evacuated>rescued&&(choice==="rescue"||points[Number(choice)]?.route==="shelter"))choice="next";
   if(s.checked.length!==count||s.zone!==before||s.operations?.phase!==phase||seat!==s.seat||name==="interact"&&(s.freight||s.civilians))destinations();
-  const activated=network&&s.grid.phase==="fault"?"grid":beacon&&s.incident.phase==="crisis"?"incident":"";
+  const activated=["works","colony"].includes(local)?local:network&&s.grid.phase==="fault"?"grid":beacon&&s.incident.phase==="crisis"?"incident":"";
   if(activated){
     const index=points.findIndex(p=>p.route===activated);
     if(index>=0)$("waypoint").value=choice=String(index);
@@ -871,6 +923,7 @@ function openPause(){
   if(squadPanel.open)closeSquad();
   closeOffers();
   paused=true;clearInputs();acc=0;
+  pacing.suspend();showPacing();
   $("pause-feedback").textContent="";
   for(const panel of pauseMenu.querySelectorAll("details"))panel.open=false;
   refreshOptions();
@@ -905,7 +958,7 @@ function saveOption(key,value){
   refreshOptions();
 }
 $("volume").oninput=e=>saveOption("as-volume",String(Number(e.target.value)/100));
-$("reduced").onchange=e=>saveOption("as-reduced-fx",e.target.checked?"1":"0");
+$("reduced").onchange=e=>{saveOption("as-reduced-fx",e.target.checked?"1":"0");pacing.reset();showPacing();};
 $("radio-voice").onchange=e=>saveOption("as-radio-voice",e.target.checked?"1":"0");
 bindFullscreen($("fullscreen"));
 let chartView,drag=null,ignoreClick=false,assignment=null;
@@ -913,7 +966,11 @@ function closeMap(){
   $("atlas").close();
   drag=null;
   if(!assignment)return;
+  const route=assignment.order==="convoy";
   assignment=null;
+  $("close-map").hidden=false;
+  $("zone-select").disabled=false;
+  for(const id of ["chart-convoy-done","chart-convoy-add","chart-convoy-undo"])$(id).hidden=true;
   delete $("atlas").dataset.assignment;
   $("chart-title").textContent="Plan du secteur";
   $("close-map").textContent="Fermer";
@@ -923,11 +980,49 @@ function closeMap(){
   $("waypoint-label").hidden=$("center-map").hidden=false;
   for(const id of ["order-hint","door-prev","door-next","chart-order-confirm"])$(id).hidden=true;
   for(const opt of $("zone-select").options)opt.disabled=false;
+  if(route&&squadPanel.open)openFieldPanel("convoy","",true);
 }
+function editRoute(id){
+  if(assignment?.order!=="convoy"||!squadPanel.open||!checkWorldAccess())return;
+  const message=fieldAction(world,s,"convoy",id,assignment.point);
+  destinations();persist();hud();
+  if(!assignment)return;
+  setAssignmentPoint(assignment.point);
+  textAt("chart-label",message.replace(/\.$/,"")+" · "+s.convoy.points.length+" / 8");
+  $("chart").focus({preventScroll:true});
+}
+$("chart-convoy-add").onclick=()=>editRoute("add");
+$("chart-convoy-undo").onclick=()=>editRoute("undo");
+$("chart-convoy-done").onclick=closeMap;
+$("convoy-map").onclick=()=>{
+  if(!s.convoy||!squadPanel.open||$("atlas").open||$("convoy-panel").hidden)return;
+  const apc=s.vehicles.find(v=>v.kind==="apc"),z=getZone(world,"lv426");
+  assignment={order:"convoy",point:null};
+  $("atlas").dataset.assignment="convoy";
+  $("chart-title").textContent="Trajet du convoi";
+  $("close-map").hidden=$("waypoint-label").hidden=$("center-map").hidden=$("zone-select").disabled=true;
+  $("zone-select").value=z.id;
+  for(const id of ["chart-convoy-done","chart-convoy-add","chart-convoy-undo","order-hint"])$(id).hidden=false;
+  $("order-hint").textContent=padInUse?"Flèches · Viser   A · Ajouter   X · Retirer   B · Terminer   LB/RB · Zoom":
+    "Touchez un point ou utilisez les flèches. Entrée ajoute une étape. Gardez 6 m de dégagement.";
+  const chart=$("chart");
+  chart.tabIndex=0;
+  chart.setAttribute("aria-label","Choisir une étape pour le convoi");
+  clearInputs();$("atlas").showModal();
+  const last=s.convoy.points.at(-1)??apc;
+  chartView=convoyView(z,chart.clientWidth,chart.clientHeight,last);
+  setAssignmentPoint(assignmentPoint(z,"convoy",{zone:z.id,x:last.x+12,y:last.y}));
+  chart.focus({preventScroll:true});$("atlas").scrollTop=0;
+};
 function setAssignmentPoint(point){
   assignment.point=point;
   $("chart-order-confirm").disabled=!point;
-  textAt("chart-label",assignmentLabel(point));
+  if(assignment.order==="convoy"){
+    const n=s.convoy.points.length;
+    $("chart-convoy-add").disabled=n>=8||!point;
+    $("chart-convoy-undo").disabled=n===0;
+    textAt("chart-label",n+" / 8 · "+assignmentLabel(point));
+  }else textAt("chart-label",assignmentLabel(point));
   if(point){
     const z=getZone(world,point.zone),{clientWidth:w,clientHeight:h}=$("chart");
     const p=mapProjection(z,w,h,chartView),x=p.ox+p.scale*point.x,y=p.oy+p.scale*point.y;
@@ -979,12 +1074,18 @@ function fitMap(){const z=getZone(world,$("zone-select").value);chartView={zoom:
 function openMap(){
   if($("atlas").open||squadPanel.open)return;
   destinations();
+  $("map-convoy").hidden=!s.convoy||paused||s.result!=="playing";
   $("zone-select").value=s.zone;
   $("chart-label").textContent="Glissez pour déplacer le plan. Cliquez pour placer un repère.";
   $("atlas").showModal();clearInputs();fitMap();
 }
+$("map-convoy").onclick=()=>{
+  if(!s.convoy||paused||s.result!=="playing")return;
+  closeMap();openSquad("recovery");openFieldPanel("convoy");
+  if(!$("convoy-map").disabled)$("convoy-map").click();
+};
 function size(canvas){
-  const w=Math.max(1,Math.round(canvas.clientWidth)),h=Math.max(1,Math.round(canvas.clientHeight)),r=Math.min(2,devicePixelRatio||1);
+  const w=Math.max(1,Math.round(canvas.clientWidth)),h=Math.max(1,Math.round(canvas.clientHeight)),r=fieldDensity(devicePixelRatio,canvas===screen&&lightCanvas);
   if(canvas.width!==Math.round(w*r)||canvas.height!==Math.round(h*r)){canvas.width=Math.round(w*r);canvas.height=Math.round(h*r);}
   const context=canvas.getContext("2d");context.setTransform(r,0,0,r,0,0);return [context,w,h];
 }
@@ -996,7 +1097,11 @@ function chartOn(canvas,z){const [con,w,h]=size(canvas),g=target();const isFull=
   const view=isFull?chartView:(z.exterior?{x:pos.x,y:pos.y,zoom:Math.max(1,z.w/400)}:undefined);
   const assigning=isFull&&assignment;
   drawChart(con,w,h,world,s,z,!assigning&&z.id===g.zone?g:null,view,isFull);
-  if(assigning)drawAssignment(con,assignment.point,mapProjection(z,w,h,view));
+  if(assigning){
+    const p=mapProjection(z,w,h,view);
+    if(assignment.order==="convoy")Object.assign(canvas.dataset,p);
+    drawAssignment(con,assignment.point,p);
+  }
 }
 function paintChart(){if($("atlas").open)chartOn($("chart"),getZone(world,$("zone-select").value));}
 function zoomChart(factor){
@@ -1022,6 +1127,8 @@ $("chart").addEventListener("click",e=>{
   }
   const d=pin=>Math.hypot(pin.x-(e.clientX-b.left),pin.y-(e.clientY-b.top));
   const pins=expeditionPins(world,s,z,b.width,b.height,p);
+  for(const point of points)if(point.zone===z.id&&point.route?.startsWith("convoy-"))
+    pins.push({point,x:p.ox+p.scale*point.x,y:p.oy+p.scale*point.y});
   const incident=incidentPin(s,z,p);
   if(incident)pins.push(incident);
   pins.push(...recoveryPins(s,z,p));
@@ -1087,12 +1194,15 @@ addEventListener("keydown",e=>{
  if($("atlas").open){
    if(k==="m"||k==="Escape"){e.preventDefault();if(!e.repeat)closeMap();return;}
    if(assignment&&e.target!==$("zone-select")){
+     if(assignment.order==="convoy"&&k==="Backspace"){
+       e.preventDefault();if(!e.repeat)$("chart-convoy-undo").click();return;
+     }
      if(k.startsWith("Arrow")){
        e.preventDefault();
        moveAssignment(Number(k==="ArrowRight")-Number(k==="ArrowLeft"),Number(k==="ArrowDown")-Number(k==="ArrowUp"));
      }
      if(k==="Enter"&&!e.target.matches("button")){
-       e.preventDefault();if(!e.repeat)$("chart-order-confirm").click();
+       e.preventDefault();if(!e.repeat)$(assignment.order==="convoy"?"chart-convoy-add":"chart-order-confirm").click();
      }
    }
    return;
@@ -1153,7 +1263,7 @@ addEventListener("storage",event=>{
   if(event.key===null||event.key===PROFILE_KEY||event.key===PROFILE_BACKUP_KEY){checkWorldAccess();hud();}
 });
 for(const name of ["focus","pageshow"])addEventListener(name,()=>{checkWorldAccess();hud();});
-document.addEventListener("visibilitychange",()=>{clearInputs();if(document.hidden){persist();acc=0;}});
+document.addEventListener("visibilitychange",()=>{pacing.suspend();clearInputs();if(document.hidden){persist();acc=0;}});
 function pollFieldPad(){
   fieldPad=readExpeditionPad();
   if(!fieldPad){padInUse=false;return;}
@@ -1163,8 +1273,9 @@ function pollFieldPad(){
   if(edges.size || fieldPad.x || fieldPad.y || fieldPad.aim!==undefined || fieldPad.fire)padInUse=true;
   if(assignment){
     if(edges.has("door")||edges.has("pause")||edges.has("map")){closeMap();return;}
-    if(edges.has("confirm")){$("chart-order-confirm").click();return;}
+    if(edges.has("confirm")){$(assignment.order==="convoy"?"chart-convoy-add":"chart-order-confirm").click();return;}
     if(edges.has("reload")){
+      if(assignment.order==="convoy"){$("chart-convoy-undo").click();return;}
       const sectors=[...$("zone-select").options].filter(o=>!o.disabled);
       const i=sectors.findIndex(o=>o.selected);
       sectors[(i+1)%sectors.length].selected=true;assignmentSector();return;
@@ -1234,6 +1345,7 @@ function frame(now){
  const live=activeAccess.allowed&&!paused&&!document.hidden&&!baseUI.panel.open&&!careerUI.panel.open&&!awaitingLaunch&&!squadPanel.open&&!$("atlas").open&&!$("confirm").open&&!hordeChoosing(s)&&s.result==="playing";
  if(live){
    acc+=dt;const cmd=command(),phase=s.operations?.phase,supported=s.base?.used,convoy=s.relief?.phase;
+   const route=s.convoy?.mode,step=s.convoy?.index,works=s.works?.phase,block=s.colony?.phase;
    const driver=s.driver?.phase,mode=s.driver?.mode,carry=s.stretcher?.phase,grid=s.grid?.phase,story=s.frontier?.phase;
    while(acc>=1/60){
      stepWorld(world,s,cmd,1/60);acc-=1/60;
@@ -1244,18 +1356,20 @@ function frame(now){
    if(convoy!==s.relief?.phase){
      destinations();note(s.relief.phase==="transit"?"Équipe à bord. Rejoignez le poste médical Est.":"Transfert terminé. Regroupez l’équipe sur la plateforme.");persist();
    }
-   if(driver!==s.driver?.phase||mode!==s.driver?.mode||carry!==s.stretcher?.phase||grid!==s.grid?.phase||story!==s.frontier?.phase){
+   if(route!==s.convoy?.mode||step!==s.convoy?.index||works!==s.works?.phase||block!==s.colony?.phase||
+      driver!==s.driver?.phase||mode!==s.driver?.mode||carry!==s.stretcher?.phase||grid!==s.grid?.phase||story!==s.frontier?.phase){
      destinations();persist();
    }
    if(!supported&&s.base?.used){note(PACKAGES[s.base.prep]+" · Soutien reçu.");persist();}
    if(phase==="transferring" && s.operations.phase==="complete"){
      destinations();note("Plan d’Opérations transmis. Coordonnées enregistrées.");persist();
    }
- }else acc=0;
+ }else {acc=0;pacing.suspend();}
  fieldBed(live,getZone(world,s.zone).exterior,world.id==="renaissance"?"renaissanceAir":getZone(world,s.zone).airWells?"aurigaFlooded":undefined);
  // A suspended world only needs an occasional repaint for resizing and pending textures.
  if(!document.hidden && (live || now-lastPaint>=350)){
    const [context,w,h]=size(screen);camera=drawScene(context,w,h,world,s,art,direction());lastPaint=now;
+   if(live)pacing.sample(now,screen.width,screen.height);
  }
  if(now-lastHud>150){hud();if($("radar").offsetWidth)chartOn($("radar"),getZone(world,s.zone));lastHud=now;}
  if(now-lastSave>6000&&!document.hidden){persist();lastSave=now;}

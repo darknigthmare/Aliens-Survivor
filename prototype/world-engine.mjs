@@ -19,6 +19,10 @@ import {newRecovery,restoreRecovery,recoveryDrive,nearbyRecovery,recoveryAction,
 import {newIncident,restoreIncident,nearbyIncident,interactIncident,incidentBlocked,stepIncident} from "./world-incident.mjs";
 import {stepConvoy,validRelief} from "./world-relief.mjs";
 import {newDriver,restoreDriver,driverInput,stepDriver,driverLeave} from "./world-driver.mjs";
+import {newMedevac,restoreMedevac,nearbyMedevac,medevacAction,stepMedevac} from "./world-medevac.mjs";
+import {newConvoy,restoreConvoy,convoyInput,stepConvoyRoute} from "./world-convoy.mjs";
+import {newColony,restoreColony,nearbyColony,colonyAction,colonyDoorClosed,stepColony} from "./world-colony.mjs";
+import {newWorks,restoreWorks,worksLoad,worksAction,stepWorks,nearbyWorks,interruptWorks} from "./world-works.mjs";
 import {nearbyFrontier,frontierAction,stepFrontier,validFrontier} from "./world-frontier.mjs";
 import {newGrid,restoreGrid,stepGrid,nearbyGrid,gridAction,gridBlocked,gridReserves} from "./world-grid.mjs";
 import {newStretcher,restoreStretcher,stepStretcher,stretcherActive,stretcherSpeed,nearbyStretcher,stretcherAction} from "./world-stretcher.mjs";
@@ -130,8 +134,10 @@ export function beginWorld(world) {
   const bonds=newBonds(world),defense=newDefense(world),pack=newPack(world);
   const morale=newMorale(world,{squad}),recovery=newRecovery(world),incident=newIncident(world);
   const driver=newDriver(world),grid=newGrid(world),stretcher=newStretcher(world);
+  const medevac=newMedevac(world),convoy=newConvoy(world),works=newWorks(world),colony=newColony(world);
   return {version:1,accessVersion:WORLD_ACCESS_VERSION,worldId:world.id,zone,player:{x,y,heading:0,travelHeading:0,stride:0,moving:false},
     hp:100,seat:-1,trackerOn:false,time:0,tick:0,cooldown:0,hurt:0,shotAt:-100,vehicles:world.vehicles.map(makeVehicle),
+    responseVersion:141,...(medevac?{medevac}:{}),...(convoy?{convoy}:{}),...(works?{works}:{}),...(colony?{colony}:{}),
     frontierVersion:140,...(driver?{driver}:{}),...(grid?{grid}:{}),...(stretcher?{stretcher}:{}),
     reliefVersion:139,...(morale?{morale}:{}),...(recovery?{recovery}:{}),...(incident?{incident}:{}),
     commandVersion:138,...(bonds?{bonds}:{}),...(defense?{defense}:{}),...(pack?{pack}:{}),
@@ -163,6 +169,8 @@ export function decodeWorld(text, world) {
   if(pre138?["base","bonds","defense","pack"].some(k=>Object.hasOwn(s,k)):s.commandVersion!==138)return null;
   const pre139=!Object.hasOwn(s,"reliefVersion");
   const pre140=!Object.hasOwn(s,"frontierVersion");
+  const pre141=!Object.hasOwn(s,"responseVersion");
+  if(pre141?["medevac","convoy","works","colony"].some(k=>Object.hasOwn(s,k)):s.responseVersion!==141)return null;
   if(pre140?["driver","stretcher","grid","frontier"].some(k=>Object.hasOwn(s,k))||s.career?.stage>=5:s.frontierVersion!==140)return null;
   if(pre139?["morale","recovery","incident","relief"].some(k=>Object.hasOwn(s,k))||s.career?.stage>=3:s.reliefVersion!==139)return null;
   if ((pre137?Object.hasOwn(s,"career"):s.fieldVersion!==FIELD_VERSION) ||
@@ -236,6 +244,9 @@ export function decodeWorld(text, world) {
      !validRelief(s)||!restoreDefense(world,s,pre138)||!restorePack(world,s,pre138)||!restoreBase(world,s,pre138))return null;
   if(!restoreDriver(world,s,pre140)||!restoreGrid(world,s,pre140)||!restoreStretcher(world,s,pre140)||
      !validFrontier(s,gridReserves(s)))return null;
+  if(!restoreWorks(world,s,pre141)||!restoreColony(world,s,pre141)||!restoreMedevac(world,s,pre141)||
+     !restoreConvoy(world,s,pre141))return null;
+  s.responseVersion=141;
   s.frontierVersion=140;
   s.reliefVersion=139;
   s.commandVersion=138;
@@ -258,7 +269,7 @@ export function vehicleNear(s) {
 function groundBlocked(zone,s,v,walking=false){
   // Keep the carried crate clear even if the operator has parked the loader
   // to board another vehicle. Ground crates never obstruct a walking route.
-  const load=v.kind==="loader"?null:heldCrate(s);
+  const load=v.kind==="loader"?null:heldCrate(s)??worksLoad(s);
   const test=(x,y,r)=>blocked(zone,x,y,r)||freightBlocked(s,zone,x,y,r)||
     (walking&&(incidentBlocked(s,zone,x,y,r)||gridBlocked(s,zone,x,y,r)))||
     !!(load && Math.hypot(load.x-x,load.y-y)<r+LOADER_LOAD.radius);
@@ -269,11 +280,18 @@ function groundBlocked(zone,s,v,walking=false){
 
 export function boardOrLeave(world,s) {
   if (s.result!=="playing" || hordeChoosing(s)) return "";
-  if(stretcherActive(s))return "Terminez ou interrompez le portage.";
+  if(stretcherActive(s))return medevacAction(world,s,s.seat<0?"load":"unload");
+  return transferVehicle(world,s);
+}
+
+export function transferVehicle(world,s,acceptExit=null){
+  if(s.result!=="playing"||hordeChoosing(s))return "";
   const v=activeVehicle(s), zone=getZone(world,s.zone);
   if (v) {
     const exit=findExit(v,zone,groundBlocked(zone,s,v,true),s.vehicles);
     if (!exit) return v.airborne?"Posez le dropship avant de descendre.":"Immobilisez le véhicule près d’un espace dégagé.";
+    if(acceptExit&&!acceptExit(exit))return "Espace insuffisant pour déposer la civière. Déplacez le véhicule.";
+    interruptWorks(s);
     Object.assign(s.player,exit,{moving:false,heading:v.heading,travelHeading:v.heading});
     s.seat=-1;v.flash=0;
     if(s.driver)driverLeave(s);
@@ -286,6 +304,7 @@ export function boardOrLeave(world,s) {
   }
   const near=vehicleNear(s);
   if (!near || !clearSight(zone,s.player,near.v)) return "Approchez-vous d’un véhicule.";
+  interruptWorks(s);
   s.seat=near.i;
   if (world.horde) s.horde.hold=0;
   stowTracker(s);
@@ -303,6 +322,7 @@ export function flight(world,s) {
   if(!v.airborne&&v.maintenance?.fuel===0)return "Ravitaillez le Cheyenne à pied avant le décollage.";
   const zone=getZone(world,s.zone);
   if (!toggleFlight(v,zone,groundBlocked(zone,s,v),s.vehicles)) return "Ralentissez au-dessus d’une aire dégagée.";
+  if(s.medevac)s.medevac.elapsed=0;
   if(s.relief)s.relief.elapsed=0;
   signalField(s,v.airborne?"jetLift":"jetSettle",v.x,v.y);
   return v.airborne?"En vol.":"Dropship posé.";
@@ -311,13 +331,19 @@ export function flight(world,s) {
 export function nearbyAction(world,s) {
   const zone=getZone(world,s.zone), pos=actor(s);
   if(s.result!=="playing" || hordeChoosing(s))return;
-  if(activeVehicle(s)?.kind==="loader")return nearbyRecovery(world,s)??freightAction(world,s);
+  const evac=s.medevac&&nearbyMedevac(world,s);
+  if(evac)return evac;
+  if(activeVehicle(s)?.kind==="loader")return nearbyWorks(world,s)??nearbyRecovery(world,s)??freightAction(world,s);
   const choices=[];
   if(s.seat<0){
     const care=s.stretcher&&nearbyStretcher(world,s);
     if(care)choices.push(care);
     const cell=s.grid&&nearbyGrid(world,s);
     if(cell)choices.push(cell);
+    const bay=s.works&&nearbyWorks(world,s);
+    if(bay)choices.push(bay);
+    const building=s.colony&&nearbyColony(world,s);
+    if(building)choices.push(building);
   }
   if(s.frontier&&s.seat<0){
     const radio=nearbyFrontier(s);
@@ -352,6 +378,7 @@ export function nearbyAction(world,s) {
       choices.push({...portal,type:"unseal",label:"Décondamner le passage"});
       continue;
     }
+    if(s.colony&&colonyDoorClosed(s,zone,portal))continue;
     const locked=portal.requires!==undefined && !s.checked.includes(portal.requires);
     choices.push(locked ? {...portal,type:"locked",label:"Passage verrouillé · "+world.objectives[portal.requires].label} : {type:"portal",...portal});
   }
@@ -363,6 +390,9 @@ export function nearbyAction(world,s) {
 export function interact(world,s) {
   if (s.result!=="playing" || hordeChoosing(s)) return "";
   const action=nearbyAction(world,s);
+  if(action?.type==="medevac")return medevacAction(world,s,action.id);
+  if(action?.type==="works")return worksAction(world,s,action.id);
+  if(action?.type==="colony")return colonyAction(world,s,action.id);
   if(action?.type==="stretcher")return stretcherAction(world,s,action.id,action.memberId);
   if(action?.type==="grid")return gridAction(world,s,action.id);
   if(stretcherActive(s)&&["portal","extract","hordeExtract"].includes(action?.type))return "Terminez ou interrompez le portage.";
@@ -577,11 +607,13 @@ export function stepWorld(world,s,input,dt) {
   const contacts=s.pack?.enemies.length?s.enemies.concat(s.pack.enemies):s.enemies;
   const nearby=contacts.filter(e=>e.zone===zone.id && e.hp>0 && distance(e,actor(s))<65);
   if (v) {
+    if(s.convoy)input=convoyInput(world,s,input,dt);
     if(s.driver)input=driverInput(world,s,input,dt);
+    if(s.works?.phase==="secure"&&(input.turn||input.forward&&!input.brake))interruptWorks(s);
     const load=v.kind==="loader" && heldCrate(s);
     const stride=v.stride, speed=Math.abs(v.speed),fuelBefore=v.maintenance.fuel;
     const bullet=stepVehicle(v,{forward:input.forward||0,turn:input.turn||0,fire:!!input.fire,
-      brake:!!input.brake,loaded:!!load,...recoveryDrive(s)},dt,zone,groundBlocked(zone,s,v),s.vehicles);
+      brake:!!input.brake,loaded:!!load||v.kind==="loader"&&!!worksLoad(s),...recoveryDrive(s)},dt,zone,groundBlocked(zone,s,v),s.vehicles);
     pilotEconomy(s,v,fuelBefore);
     carryFreight(v,load||stowedFreight(s,v));
     if(v.kind==="loader" && Math.floor(stride/Math.PI)!==Math.floor(v.stride/Math.PI))
@@ -629,6 +661,8 @@ export function stepWorld(world,s,input,dt) {
   if(s.pack && s.result==="playing")stepPack(world,s,input,dt);
   if(s.squad && s.result==="playing")stepSquad(world,s,dt);
   if(s.stretcher&&s.result==="playing")stepStretcher(world,s,dt);
+  if(s.medevac&&s.result==="playing")stepMedevac(world,s,dt);
+  if(s.works&&s.result==="playing")stepWorks(world,s,dt);
   if(s.civilians && s.result==="playing")stepCivilians(world,s,dt);
   advanceShots(s,zone,dt);
   for(const e of nearby){
@@ -668,10 +702,12 @@ export function stepWorld(world,s,input,dt) {
   if(s.defense&&s.result==="playing")stepDefense(world,s,dt);
   if(s.incident&&s.result==="playing")stepIncident(world,s,dt);
   if(s.grid&&s.result==="playing")stepGrid(world,s,dt);
+  if(s.colony&&s.result==="playing")stepColony(world,s,dt);
   if(s.recovery&&s.result==="playing")stepRecovery(world,s,dt);
   if(s.driver&&s.result==="playing")stepDriver(world,s,dt);
   if(s.frontier&&s.result==="playing")stepFrontier(world,s,dt,warnFrontier);
-  if(s.relief&&s.result==="playing")stepConvoy(s,dt);
+  if(s.convoy&&s.result==="playing")stepConvoyRoute(world,s,dt);
+  if(s.relief&&!s.medevac?.carrier&&s.result==="playing")stepConvoy(s,dt);
   if(world.horde&&s.result==="lost")s.horde.hold=0;
   if(s.base&&s.result==="playing")stepBase(world,s);
   if (s.result==="playing") advanceOperations(world,s,dt);

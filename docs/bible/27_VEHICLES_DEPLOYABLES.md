@@ -11,7 +11,7 @@
 
 La conception initiale prévoyait d’abord les trajets scénarisés. Les [premières expéditions](147_EXPEDITIONS_V114.md) ont introduit la conduite et le vol libres des deux véhicules de transport. Le [chapitre 169](169_V136_ESCOUADE_VEHICULES.md) détaille les commandes de la v1.36 et le parcours de fret.
 
-## Gabarits du prototype v1.40
+## Gabarits du prototype v1.41
 
 | Engin | Longueur × largeur en jeu | Usage |
 | --- | --- | --- |
@@ -69,6 +69,16 @@ Pour Liv, l’engin doit être à l’arrêt avec les pinces libres. La nacelle 
 L’action **Arrêter l’APC** freine jusqu’à l’arrêt. Les commandes de déplacement et de freinage rendent la main au joueur. Un obstacle détecté sur la trajectoire interrompt la conduite déléguée. Dégager l’itinéraire puis redonner la destination permet de repartir.
 
 En [sortie 7](173_V140_DERNIERE_FREQUENCE.md), en exploration ou en horde, **Former le convoi** au dépôt lance une navette de fret sur le rail parallèle à la piste. L’APC doit rester sur la piste pour accompagner sa progression. La navette avance jusqu’à 14 m/s. La livraison exige son arrivée au terme des 103 m et un arrêt continu de 2,5 secondes de l’APC à 7 m au maximum du poste Est. Pour conclure, utiliser **Débarquer** dans le panneau Conduite, au poste Est après la livraison.
+
+## Interventions de terrain en v1.41
+
+| Panneau de Secours | Véhicule | Règle de terrain |
+| --- | --- | --- |
+| Évacuation | APC ou Cheyenne | Après la stabilisation, approcher la coque à 2 m. Garder le véhicule au sol et à l’arrêt à 3 m du poste de soins pendant 3 s. Un espace dégagé permet une dépose d’urgence. |
+| Convoi | APC avec conducteur à bord | Tracer jusqu’à huit étapes à l’extérieur. Choisir l’escorte en file, à gauche ou à droite. Les trois allures visent 7, 13 ou 20 m/s. La direction et le frein rendent le volant au joueur. |
+| Chantier | Power Loader | Saisir puis déposer les décombres, le générateur et l’étai. La pose exige 2 s à l’arrêt. À pied, rester 10 s près du treuil de chaque berceau libre donne accès au même résultat. |
+
+Les [commandes et conditions de reprise](174_V141_INTERVENTIONS_DE_HADLEY.md) distinguent le convoi libre, le rail de fret et les livraisons médicales. Le [conducteur](../../prototype/world-convoy.mjs) tient compte de l’espace disponible autour du véhicule. Si la voie est bloquée, le joueur peut corriger son trajet et demander un nouveau calcul. La navette aérienne accompagne l’APC et rejoint son aire quand le joueur descend.
 
 ## Défenses de proximité à Hadley
 

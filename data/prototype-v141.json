@@ -1,0 +1,84 @@
+{
+  "version": "v1.41",
+  "classification": "original_gameplay_adaptation",
+  "prototype_status": "prototype_tested",
+  "productionReady": false,
+  "balance_status": "not_measured_with_players",
+  "previousRegistrySha256": "cfd74fe93dd410dd92532715ac13ab6de5aecadaadfc2f5f54ed1f96d1449626",
+  "validation": {
+    "method": "control_only_simulation_and_fixtures",
+    "humanPlaytests": 0,
+    "artistic1to1": "not_assessed"
+  },
+  "parameters": {
+    "responseVersion": 141,
+    "frontierVersion": 140,
+    "initialShifts": 3,
+    "missions": [
+      "Signaux de détresse",
+      "La voie de service",
+      "Dernière transmission",
+      "Sous pression",
+      "Le dernier convoi",
+      "À bout de bras",
+      "Le rail nord",
+      "Les trois cellules",
+      "Deux appels",
+      "Dernière fréquence"
+    ],
+    "sites": [
+      "hadley",
+      "hadley-horde"
+    ],
+    "formations": [
+      "file",
+      "left",
+      "right"
+    ],
+    "speeds": [
+      "Prudente · 7 m/s",
+      "Croisière · 13 m/s",
+      "Rapide · 20 m/s"
+    ],
+    "stations": [
+      [
+        "salvage",
+        1040,
+        1051
+      ],
+      [
+        "power",
+        1059,
+        1070
+      ],
+      [
+        "brace",
+        1078,
+        1089
+      ]
+    ],
+    "seconds": [
+      2,
+      10
+    ],
+    "housing": [
+      "A",
+      "B",
+      "D"
+    ],
+    "density": [
+      2,
+      1
+    ],
+    "hordeLimit": 110
+  },
+  "minimumTests": {
+    "world-medevac": 8,
+    "world-convoy": 16,
+    "world-colony": 12,
+    "world-works": 12,
+    "expedition-hadley": 6,
+    "expedition-performance": 5,
+    "world-response-render": 7
+  }
+}

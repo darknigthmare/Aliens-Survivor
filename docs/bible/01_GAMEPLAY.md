@@ -1,6 +1,6 @@
 # 01 — Boucle de jeu, combat et progression
 
-**Version v1.40.** Les valeurs **[proto]** de la base v1.21 viennent du moteur principal. Les variantes plus récentes précisent leur périmètre et leur version. Les autres valeurs sont des **cibles de design** à mesurer en jeu.
+**Version v1.41.** Les valeurs **[proto]** de la base v1.21 viennent du moteur principal. Les variantes plus récentes précisent leur périmètre et leur version. Les autres valeurs sont des **cibles de design** à mesurer en jeu.
 
 ## 1. Les trois boucles
 
@@ -138,7 +138,7 @@ Dans le monde ouvert, le tir à pied est automatique. L’expérience va directe
 
 Après 15 min, rejoindre la plateforme à pied et utiliser **Interagir** lance la défense de 30 s. Rester à moins de 5 m du centre jusqu’à la fin. Sortir ou embarquer annule l’appel. Une pause ou un choix de carte fige la défense. [Commandes, phases, évolutions et reprise](167_V134_EXPEDITION_HADLEY.md).
 
-### Expéditions en solo v1.40
+### Expéditions en solo v1.41
 
 **Solo · Escouade** reprend l’Exploration libre de Hadley. Trois [équipiers](26_SQUADS_COMPANIONS.md) sont disponibles à Hadley, sur Fiorina et sur Planète 4. À Hadley, le joueur peut appeler trois spécialistes supplémentaires depuis la plateforme. Les équipiers qui restent proches ou qui se portent secours développent des liens. Les commandes de l’expédition diffèrent de celles des contrats de Survie. **E** sert à recruter ou à secourir un équipier à pied. **R** ouvre les ordres d’escouade. **V** permet de monter ou de descendre d’un engin.
 
@@ -151,6 +151,8 @@ Le joueur peut ensuite **Accepter la relève** depuis le bilan et poursuivre ave
 Après le transfert médical, **Répondre à Sacha** ajoute [cinq sorties facultatives](173_V140_DERNIERE_FREQUENCE.md). Le joueur accompagne un brancard, escorte une navette de fret en APC puis rétablit trois cellules du réseau. Les circuits préservés donnent du temps pour répondre à deux appels. La dixième sortie demande de tenir la liaison depuis la balise avant d’extraire. Le bilan et les postes rétablis déterminent l’une des quatre fins.
 
 Les panneaux **Secours → Brancard** et **Secours → Conduite** permettent aussi de prendre en charge un équipier à terre ou de déléguer le volant de l’APC. Le secours de Sacha, le fret sur rail et le diagnostic du réseau restent facultatifs en Exploration libre et en Expédition de survie à Hadley.
+
+Les [interventions de Hadley](174_V141_INTERVENTIONS_DE_HADLEY.md) ajoutent quatre choix à **Secours**. **Évacuation** permet de charger la civière dans un transport. **Convoi** confie un trajet libre à un équipier dans l’APC. **Chantier** et **Logements** donnent une destination à suivre. Terminer le chantier avant l’alerte permet de ventiler plus vite et de limiter les effets des fuites. Les interventions laissent inchangées les conditions d’extraction du mode choisi.
 
 En campagne, l’extraction rapporte de l’expérience aux équipiers rassemblés. Les retardataires reviennent blessés. Une recrue encore à terre à la fin de la sortie est perdue définitivement pour cette campagne, même en cas d’échec. La mission en cours reste jouable avec les survivants. L’usure des engins et les évacuations civiles persistent entre les sorties.
 

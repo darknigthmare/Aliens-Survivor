@@ -1,8 +1,8 @@
 # Index de la bible
 
-**Version v1.40.** Cet index classe les chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception. En cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
+**Version v1.41.** Cet index classe les chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception. En cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
 
-[Dernière fréquence](173_V140_DERNIERE_FREQUENCE.md) · [Dossier de campagne](30_NARRATIVE_CAMPAIGN.md) · [Brancard et secours](26_SQUADS_COMPANIONS.md) · [APC et rail nord](27_VEHICLES_DEPLOYABLES.md) · [Meute et réseau](23_AI_DIRECTOR_MISSIONS.md) · [Suivi BL-COH-139 à 148](14_BACKLOG_EXECUTION.md#suivi-v140--12-décembre-2026)
+[Interventions de Hadley](174_V141_INTERVENTIONS_DE_HADLEY.md) · [Dernière fréquence](173_V140_DERNIERE_FREQUENCE.md) · [Dossier de campagne](30_NARRATIVE_CAMPAIGN.md) · [Transport médical](26_SQUADS_COMPANIONS.md) · [Convois et chantier](27_VEHICLES_DEPLOYABLES.md) · [Logements](23_AI_DIRECTOR_MISSIONS.md) · [Suivi BL-COH-149 à 158](14_BACKLOG_EXECUTION.md#suivi-v141--12-décembre-2026)
 
 Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) → [07_ABILITIES](07_ABILITIES.md) → [11_SYSTEMES_EQUILIBRAGE](11_SYSTEMES_EQUILIBRAGE.md) → [22_MODES_META_ECONOMY](22_MODES_META_ECONOMY.md) → [153 audit de cohérence](153_AUDIT_COHERENCE_CONCEPT_V121.md).
 
@@ -11,11 +11,11 @@ Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) �
 | Ch. | Titre | Lignes |
 | ---: | --- | ---: |
 | 0 | [Vision et périmètre](00_VISION.md) | 123 |
-| 1 | [Boucle de jeu, combat et progression](01_GAMEPLAY.md) | 179 |
+| 1 | [Boucle de jeu, combat et progression](01_GAMEPLAY.md) | 181 |
 | 2 | [Bible de contenu : personnages, ennemis, lieux et modes](02_CONTENT.md) | 98 |
-| 3 | [Bible visuelle, animations, VFX, SFX et conformité 1:1](03_ART_AUDIO.md) | 62 |
+| 3 | [Bible visuelle, animations, VFX, SFX et conformité 1:1](03_ART_AUDIO.md) | 68 |
 | 4 | [Architecture technique et contrats de données](04_TECH.md) | 52 |
-| 5 | [Roadmap, backlog, audit et définition de livraison](05_ROADMAP.md) | 197 |
+| 5 | [Roadmap, backlog, audit et définition de livraison](05_ROADMAP.md) | 209 |
 | 6 | [Sources, continuités, provenance et fidélité](06_CANON.md) | 58 |
 | 7 | [Armes, passifs, évolutions et héros (gameplay)](07_ABILITIES.md) | 138 |
 | 8 | [Liaison bidirectionnelle avec ALIEN_BASE](08_ALIEN_BASE.md) | 52 |
@@ -24,7 +24,7 @@ Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) �
 | 11 | [Simulation, director, builds, économie et équilibre](11_SYSTEMES_EQUILIBRAGE.md) | 153 |
 | 12 | [Pipeline art 2D HD et protocole de fidélité visuelle 1:1](12_PIPELINE_VISUEL_1_1.md) | 67 |
 | 13 | [Méga-extension originale : PROTOCOLE KESTREL](13_EXTENSION_ORIGINALE.md) | 65 |
-| 14 | [Backlog d'implémentation traçable et critères d'acceptation](14_BACKLOG_EXECUTION.md) | 451 |
+| 14 | [Backlog d'implémentation traçable et critères d'acceptation](14_BACKLOG_EXECUTION.md) | 470 |
 | 15 | [Plan de chapitres et extensions de l'univers Alien](15_CONTINUITES_DLC.md) | 36 |
 | 16 | [Interface, son, atmosphère et accessibilité](16_UI_AUDIO_ACCESSIBILITE.md) | 37 |
 
@@ -52,14 +52,14 @@ Une **ébauche** (≤ 5 lignes) ne fait pas autorité : la règle se trouve dans
 | 20 | [VFX, SFX et musique](20_VFX_SFX_MUSIC.md) | 11 | Spécification | 03 |
 | 21 | [Catalogue de production et couverture](21_CONTENT_PRODUCTION.md) | 10 | Spécification | 03, 12 |
 | 22 | [Modes, progression méta et économie](22_MODES_META_ECONOMY.md) | 162 | Actualisé v1.34 | — |
-| 23 | [IA, événements et missions dynamiques](23_AI_DIRECTOR_MISSIONS.md) | 67 | Meute et réseau v1.40 | 09, 11, 171–173 |
+| 23 | [IA, événements et missions dynamiques](23_AI_DIRECTOR_MISSIONS.md) | 75 | Meute et réseau v1.41 | 09, 11, 171–174 |
 | 24 | [Architecture, performance, QA et release](24_TECH_QA_RELEASE.md) | 5 | Ébauche | 04 |
 | 25 | [Arsenal et équipements](25_ARSENAL_EQUIPMENT.md) | 3 | Ébauche | 07 |
-| 26 | [Escouades, compagnons et civils](26_SQUADS_COMPANIONS.md) | 120 | Prototype solo v1.40 | 01, 169–173 |
-| 27 | [Véhicules et déployables](27_VEHICLES_DEPLOYABLES.md) | 100 | Véhicules et défenses v1.40 | 07, 169–173 |
+| 26 | [Escouades, compagnons et civils](26_SQUADS_COMPANIONS.md) | 126 | Prototype solo v1.41 | 01, 169–174 |
+| 27 | [Véhicules et déployables](27_VEHICLES_DEPLOYABLES.md) | 110 | Véhicules et défenses v1.41 | 07, 169–174 |
 | 28 | [Biologie et écologie de la ruche](28_HIVE_ECOLOGY.md) | 2 | Ébauche | 09 |
 | 29 | [Biomes, props et simulation environnementale](29_BIOMES_PROPS_INTERACTION.md) | 2 | Ébauche | 10 |
-| 30 | [Campagne, narration et événements](30_NARRATIVE_CAMPAIGN.md) | 59 | Campagne v1.40 | 15, 170–173 |
+| 30 | [Campagne, narration et événements](30_NARRATIVE_CAMPAIGN.md) | 65 | Campagne v1.41 | 15, 170–174 |
 | 31 | [Animation, caméra et production visuelle](31_ANIMATION_CAMERA_ART.md) | 2 | Ébauche | 03, 12 |
 | 32 | [Éditeur et outils de contenu](32_EDITOR_MODDING.md) | 2 | Ébauche | 04 |
 | 33 | [Équilibrage, accessibilité et plateformes](33_BALANCE_ACCESSIBILITY_PLATFORM.md) | 2 | Ébauche | 11, 16 |
@@ -224,3 +224,5 @@ Recherche documentaire sur les films, jeux, comics et objets. Ils servent à la 
 - [172 — v1.39 · Relève et convoi médical de Hadley](172_V139_RELEVE_ET_CONVOI.md)
 
 - [173 — v1.40 · Dernière fréquence, les sorties 6 à 10 de Hadley](173_V140_DERNIERE_FREQUENCE.md)
+
+- [174 — v1.41 · Interventions de Hadley, évacuation, itinéraires et logements](174_V141_INTERVENTIONS_DE_HADLEY.md)

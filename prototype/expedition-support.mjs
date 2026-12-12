@@ -24,9 +24,9 @@ export function incidentReadout(s,goal){
   return hint?{...alert,hint}:alert;
 }
 
-export function fieldAlerts(s,pos,goal){
+export function fieldAlerts(s,pos,goal,active){
   const live=s.result==="playing"&&!!s.pack;
-  const incident=live&&incidentReadout(s,goal);
+  const incident=live&&active==="incident"&&incidentReadout(s,goal);
   $("incident-status").hidden=!incident;
   if(incident){
     text("incident-title",incident.title);
@@ -122,7 +122,9 @@ export function showSquadSection(section="orders"){
   $("recovery-panel").hidden=section!=="recovery";
   $("stretcher-panel").hidden=section!=="stretcher";
   $("driver-panel").hidden=section!=="driver";
-  text("squad-heading",{defense:"Défenses",recovery:"Secours",orders:"Escouade",stretcher:"Brancard",driver:"Conduite"}[section]);
+  $("convoy-panel").hidden=section!=="convoy";
+  $("medevac-panel").hidden=section!=="medevac";
+  text("squad-heading",{defense:"Défenses",recovery:"Secours",orders:"Escouade",stretcher:"Brancard",driver:"Conduite",convoy:"Convoi",medevac:"Évacuation"}[section]);
   $("squad-body").scrollTop=0;
 }
 

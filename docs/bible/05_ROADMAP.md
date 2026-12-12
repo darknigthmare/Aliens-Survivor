@@ -1,5 +1,17 @@
 # 05 — Roadmap, backlog, audit et définition de livraison
 
+## Suivi v1.41 — 12 décembre 2026
+
+Les [interventions de Hadley](174_V141_INTERVENTIONS_DE_HADLEY.md) ajoutent le transport médical, le trajet libre de l’APC, trois travaux et une évacuation de six habitants. La cadence est consultable en jeu. Les [tickets BL-COH-149 à 158](14_BACKLOG_EXECUTION.md#suivi-v141--12-décembre-2026) distinguent la couverture du prototype et les essais sur appareils physiques.
+
+### Cinq priorités proposées après Interventions de Hadley
+
+1. **Après la dixième sortie.** Proposer une nouvelle mission depuis chacun des quatre bilans, en tenant compte des liaisons, des logements et des pertes. Tester le refus, la reprise et la première extraction sans remplacer le bilan avant confirmation.
+2. **Médecins et évacuation aérienne d’un groupe.** Laisser un médecin établir l’ordre des soins entre plusieurs blessés, proposer un choix au joueur puis suivre les personnes jusqu’au Cheyenne. Simuler une aire d’atterrissage occupée, un médecin blessé et un retour en deux rotations.
+3. **Chantier à plusieurs étages.** Acheminer une charge depuis le quai jusqu’à un niveau supérieur avec un monte-charge. Reprendre une partie en cours de transfert, vérifier les dégagements à chaque palier et maintenir une commande de secours à pied.
+4. **Mobilité en formation.** Coordonner deux engins au sol et une équipe à pied dans un passage étroit. Ordonner une mise en file, une halte et un regroupement après franchissement. Mesurer les collisions et les retardataires à la sortie.
+5. **Audit sur appareils physiques.** Sur Android et iOS, comparer deux séquences de 30 secondes après dix minutes de jeu sous la pluie. Relever cadence, intervalles longs, lisibilité, erreurs tactiles et reprise après rotation, avec puis sans résolution allégée. Refaire le trajet avec une manette physique et le son coupé.
+
 ## Suivi v1.40 — 12 décembre 2026
 
 [Dernière fréquence](173_V140_DERNIERE_FREQUENCE.md) propose cinq sorties après le bilan du convoi médical. Les [tickets BL-COH-139 à 148](14_BACKLOG_EXECUTION.md#suivi-v140--12-décembre-2026) couvrent le brancard, l’escorte sur rail, le réseau, les choix radio et les dénouements. La campagne se joue toujours seul. L’absence de recrues laisse possibles le portage et la conduite manuels.

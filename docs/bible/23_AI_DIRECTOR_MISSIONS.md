@@ -56,6 +56,14 @@ Les vannes sécurisent les cellules instables. Le joueur doit ensuite dégager e
 
 Lors de **Dernière fréquence**, les tentatives d’embuscade suivent le temps de transmission actif. Une [alerte de la meute](../../prototype/world-pack.mjs) exige un point libre et respecte la limite des renforts locaux. Une alerte en cours empêche de superposer un deuxième décompte. Le temps de liaison s’arrête si le joueur quitte le cercle ou embarque.
 
+## Propagation et évacuation dans les logements en v1.41
+
+Le [réseau d’air](../../prototype/world-colony.mjs) relie le bloc A, la poste, le bloc B et le bloc D. Une alerte volontaire amorce un feu en A et une dépression en D. Les échanges se calculent chaque seconde à partir de l’état précédent des pièces. Fermer un sas ou condamner une porte interrompt les échanges sur cette liaison. La fermeture affecte aussi les chemins des équipiers. La réouverture locale permet de franchir le passage.
+
+Une chaleur d’au moins 40 ou une pression sous 50 fait augmenter les dégâts du bloc. Un circuit intact après redémarrage du réseau réduit cette progression de moitié. Le ventilateur rétablit 10 points de pression et retire 10 points de chaleur par seconde. Le générateur du chantier et le circuit local préservé ajoutent chacun 10 points par seconde. L’étai réduit de moitié les pertes de pression et l’attraction vers une fuite. Dans le bloc D, il réduit également de moitié les dégâts dus au manque d’air tant que la chaleur reste sous 40.
+
+À chaleur nulle et pression maximale, les habitants peuvent partir. À partir de 75 points de dégâts, une intervention de soin est nécessaire. Chaque personne marche vers sa sortie. Un verrou sur l’accès extérieur suspend le passage. [Parcours des logements](174_V141_INTERVENTIONS_DE_HADLEY.md#sauver-les-habitants)
+
 ## Cibles de conception à suivre
 
 - Poursuivre la navigation par graphe de salles et chemins locaux, la réservation de passages et la séparation des groupes. Examiner les conduits connectés et les obstacles hors écran.

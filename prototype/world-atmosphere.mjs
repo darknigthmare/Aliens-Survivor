@@ -40,6 +40,7 @@ export function updateRadio(s){
   const supplies=s.freight?.supplies??0;
   const patient=s.recovery?.patient,incident=s.incident?.phase;
   const message=s.frontier?.message,grid=s.grid?.phase;
+  const colony=s.colony?.phase,transport=s.stretcher?.phase==="aboard";
   let jam=0;
   if(grid==="fault")for(const cell of s.grid.cells??[])if(cell.breach==="jammed")jam++;
   let priority=0,speaker,text,signal;
@@ -49,6 +50,11 @@ export function updateRadio(s){
   if(r.zone!==s.zone||r.warning&&!warning){r.zone=s.zone;r.until=0;}
   if(warning&&warning!==r.vent)offer(4,"Veille","Mouvement dans le conduit.");
   if(!opening){
+    if(colony!==r.colony){
+      if(colony==="alert")offer(3,"Colonie","Feu en A, dépression en D. Fermez les sas de liaison.","gridAlarm");
+      if(colony==="safe")offer(2,"Colonie","Six habitants à l’abri. La colonie respire.","sectorClear");
+    }
+    if(transport&&!r.transport)offer(2,"Secours","Patient à bord. Rejoignez le poste de soins.");
     if(grid==="fault"&&r.grid!=="fault")offer(3,"Réseau","Panne secteur. Rejoignez les relais.","gridAlarm");
     else if(grid==="fault"&&jam>r.jam)offer(3,"Réseau","Circuit bloqué. Vérifiez le relais.","gridBreach");
     else if(grid==="stable"&&r.grid!=="stable")offer(2,"Réseau","Courant rétabli. Réseau stable.","gridReady");
@@ -93,6 +99,7 @@ export function updateRadio(s){
   r.vent=warning;r.low=low;r.phase=phase;r.ready=ready;r.holding=holding;r.items=items;
   r.supplies=supplies;r.patient=patient;r.incident=incident;
   r.grid=grid;r.jam=jam;
+  r.colony=colony;r.transport=transport;
   const dispatch=signal==="fieldDispatch",gridSignal=signal?.startsWith("grid");
   if(!priority||priority<4&&s.time<r.until&&(priority<r.priority||
      priority===r.priority&&!dispatch&&!gridSignal))return;

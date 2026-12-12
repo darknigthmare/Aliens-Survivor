@@ -35,6 +35,9 @@ test("chargeur vide ou piloté, pinces, position de la charge, huit caps et mouv
   const render=options=>paint(ctx=>drawVehicle(ctx,v,{}, {pilot,freightCase,...options}));
   assert.deepEqual(images(render()),[]);
   assert.deepEqual(images(render({occupied:true})),["unarmed"]);
+  const clamped=render({occupied:true,clamp:true});
+  assert.deepEqual(images(clamped),["unarmed"]);
+  assert.notDeepEqual(clamped,render({occupied:true}));
   const carried={occupied:true,held:true};
   for(let i=0;i<8;i++){
     v.heading=i*Math.PI/4;
@@ -75,7 +78,9 @@ test("plan et mini-carte séparent les repères sans déplacer les points, le qu
   const s=beginWorld(hadley),zone=getZone(hadley,s.zone);
   const pins=(w,h,view)=>expeditionPins(hadley,s,zone,w,h,mapProjection(zone,w,h,view));
   for(const list of [pins(820,460),pins(164,140,{x:s.player.x,y:s.player.y,zoom:10})]){
-    assert.equal(list.length,17);
+    assert.equal(list.length,19);
+    assert.equal(list.filter(p=>p.kind==="works").length,1);
+    assert.equal(list.filter(p=>p.kind==="colony").length,1);
     assert.equal(list.filter(p=>p.kind==="grid").length,1);
     assert.equal(list.filter(p=>p.kind==="stretcher-patient").length,1);
     assert.deepEqual(list.filter(p=>p.kind==="civilian").map(p=>p.point.route),["civilian-mina","civilian-ivo"]);

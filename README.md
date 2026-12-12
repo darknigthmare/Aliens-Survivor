@@ -2,6 +2,8 @@
 
 **[Jouer en ligne](https://aliens-survivor-nine.vercel.app/)**
 
+**Prototype v1.41 — Interventions de Hadley.** Dans **Solo · Escouade — Exploration libre**, ouvrez **Secours** avec **L**. Transportez un blessé en APC ou en Cheyenne, tracez un convoi sur le plan, préparez les logements au Power Loader et évacuez six habitants. Sur téléphone, **Pause → Fluidité de l’appareil** permet de mesurer la cadence et d’alléger le rendu du terrain. [Guide des interventions et commandes](docs/bible/174_V141_INTERVENTIONS_DE_HADLEY.md)
+
 **Prototype v1.40 — Dernière fréquence.** Au terme de la cinquième sortie de Hadley, choisissez **Bilan de campagne → Répondre à Sacha** pour prolonger la campagne jusqu’à dix sorties. Guidez un brancard, confiez l’APC à un équipier, rétablissez trois cellules et décidez à quel appel répondre en premier. Le bilan et les liaisons rétablies déterminent l’une des quatre fins. [Guide des sorties 6 à 10 et des commandes](docs/bible/173_V140_DERNIERE_FREQUENCE.md)
 
 **Relève et convoi médical.** Après la troisième sortie de Hadley, ouvrez **Bilan de campagne → Accepter la relève** pour jouer deux missions supplémentaires avec vos survivants. Sauvez les occupants du monte-charge, ramenez Liv au quai puis conduisez le convoi au poste médical Est. **R** ouvre les postures de l’équipe, **L** les secours et les postes de bord. [Guide des sorties 4 et 5, commandes manette et tactiles](docs/bible/172_V139_RELEVE_ET_CONVOI.md)
@@ -10,7 +12,7 @@
 
 **Campagne · Hadley.** Dans le menu principal, choisissez **Campagne · Hadley** pour jouer les trois premières missions. Escortez un civil jusqu’à l’abri, dégagez le passage sud au Power Loader et défendez la liaison d’Opérations. La campagne utilise sa propre sauvegarde. **Tout équipier encore à terre en fin de sortie est perdu pour cette campagne.** [Guide des trois missions, ordres et entretien](docs/bible/170_V137_CAMPAGNE_SECOURS.md)
 
-**Jouer hors ligne avec le même profil sur les cinq pages.** Depuis la racine du dépôt, lancez `python3 scripts/package_offline.py dist/Aliens-Survivor-v1.40.zip`. Décompressez l’archive, puis exécutez `python3 Jouer.py` ou `py Jouer.py` sous Windows. Laissez le lanceur ouvert et utilisez toujours le même navigateur à l’adresse `http://127.0.0.1:8134/`. Le profil local est séparé du profil du site en ligne.
+**Jouer hors ligne avec le même profil sur les cinq pages.** Depuis la racine du dépôt, lancez `python3 scripts/package_offline.py dist/Aliens-Survivor-v1.41.zip`. Décompressez l’archive, puis exécutez `python3 Jouer.py` ou `py Jouer.py` sous Windows. Laissez le lanceur ouvert et utilisez toujours le même navigateur à l’adresse `http://127.0.0.1:8134/`. Le profil local est séparé du profil du site en ligne.
 
 **Solo · Escouade — Exploration libre.** Cette entrée conserve votre expédition de Hadley sans pertes définitives. Utilisez **E** pour recruter ou secourir, **R** pour donner des ordres et **H** à pied près d’un engin pour l’entretenir. [Commandes de base et première livraison en v1.36](docs/bible/169_V136_ESCOUADE_VEHICULES.md)
 

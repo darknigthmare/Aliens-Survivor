@@ -449,3 +449,22 @@ Le [guide de Dernière fréquence](173_V140_DERNIERE_FREQUENCE.md) décrit les s
 | BL-COH-148 | Repères et vérification | Vérifier les gestes, les indices d’intervention et la lecture sans son. Contrôler les commandes, les migrations et le parcours sur le web et hors ligne. Distinguer simulations, états préparés et essais humains | Automatisation validée · essais humains à faire |
 
 Les [résultats de vérification](173_V140_DERNIERE_FREQUENCE.md#vérification) précisent les contrôles réellement exécutés. Les [priorités suivantes](05_ROADMAP.md#cinq-priorités-proposées-après-dernière-fréquence) restent des propositions.
+
+## Suivi v1.41 — 12 décembre 2026
+
+Le [guide des interventions de Hadley](174_V141_INTERVENTIONS_DE_HADLEY.md) relie les objectifs de terrain, les commandes et les limites de la simulation. Les essais du prototype portent sur les règles de jeu. L’évaluation en main et l’examen artistique restent distincts.
+
+| ID | Livrable | Critère d’acceptation | État |
+| --- | --- | --- | --- |
+| BL-COH-149 | Ambulance et Cheyenne | Embarquer une civière prête avec Sacha ou une recrue, libérer les porteurs et conserver un seul blessé pendant le trajet et à la reprise | Prototype testé |
+| BL-COH-150 | Soins en route et repli | Mesurer l’effet des virages et du médecin. Permettre le vol, la livraison à l’arrêt et la dépose d’urgence, y compris sans carburant. Refuser une pose obstruée | Prototype testé |
+| BL-COH-151 | Tracé de l’APC | Ajouter, retirer et enregistrer jusqu’à huit étapes sur le plan. Vérifier le dégagement et la présence du conducteur. Permettre la reprise en main et l’annulation | Prototype testé |
+| BL-COH-152 | Escorte aérienne et détours | Attendre la navette, changer d’allure et de formation, réagir à un obstacle nouveau puis rappeler l’escorte. Préserver la mission de fret sur rail | Prototype testé |
+| BL-COH-153 | Chantier au Power Loader | Transporter trois charges distinctes en respectant leur emprise et l’occupation des pinces. Exiger une pose à l’arrêt, autoriser le retour au berceau et reprendre en charge | Prototype testé |
+| BL-COH-154 | Treuil et installations | Réaliser les trois travaux à pied, vérifier les interruptions puis retrouver les installations à la relève. Comparer les effets du générateur et de l’étai sur les logements | Prototype testé |
+| BL-COH-155 | Propagation dans les quartiers | Déclencher le feu et la fuite. Fermer puis rouvrir les liaisons, vérifier la propagation par la poste, les dégâts et les effets des circuits préservés | Prototype testé |
+| BL-COH-156 | Six habitants | Ventiler trois blocs, stabiliser les groupes exposés et compter les personnes arrivées à leur sortie. Vérifier le suivi hors champ, la porte condamnée et la continuité en campagne | Prototype testé |
+| BL-COH-157 | Repères et commandes | Comparer les alertes et les gestes avec ou sans son et effets réduits. Contrôler le tracé, les soins, les manœuvres et la lecture des logements au clavier, à la manette et au toucher | Prototype intégré · essais humains à faire |
+| BL-COH-158 | Fluidité et compatibilité | Mesurer en jeu la cadence et les intervalles longs. Contrôler la résolution allégée, les anciennes sauvegardes, le navigateur et le hors ligne. Refaire les parcours sur appareils physiques | Prototype intégré · audit sur appareil à faire |
+
+Les [résultats de vérification](174_V141_INTERVENTIONS_DE_HADLEY.md#vérification) distinguent les parcours par commandes, les situations préparées et les contrôles de rendu. La [feuille de route](05_ROADMAP.md#cinq-priorités-proposées-après-interventions-de-hadley) propose les suites.
