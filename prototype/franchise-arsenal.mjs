@@ -7,6 +7,8 @@
 // Motifs de tir (`pattern`) : spread (gerbe), pierce (perforant), burst (rafale), rocket (projectile
 // explosif), cone (flammes), melee (arc au contact, étourdit), zone (flaque persistante).
 
+import {ARMES_V142_SOURCES, ARMES_V142_INCENDIARY} from "./armes-v142.mjs";
+
 export const NEW_WEAPON_DEFS = Object.freeze({
   weapon_ithaca37: {label: "Fusil à pompe Ithaca 37", source: "F86", canon: "canon_film", sourceStatus: "film_seen", pattern: "spread",
     mag: 4, interval: 46, reload: 150, range: 210, damage: 7, bonus: 2, pellets: 5, arc: .5, passive: "passive_precision", passiveLabel: "Précision", evolution: "Chevrotine lourde"},
@@ -48,9 +50,10 @@ export const WEAPON_SOURCES = Object.freeze({
   weapon_sentry: ["F86"], weapon_motion_tracker: ["F86", "F79"], weapon_apc_support: ["F86"],
   weapon_flare: ["ORI"], weapon_mines: ["ORI"], weapon_em_pulse: ["ORI"], weapon_acid_neutralizer: ["ORI"],
   weapon_f44aa: ["F24"],
-  ...Object.fromEntries(Object.entries(NEW_WEAPON_DEFS).map(([id, w]) => [id, [w.source]]))
+  ...Object.fromEntries(Object.entries(NEW_WEAPON_DEFS).map(([id, w]) => [id, [w.source]])),
+  ...ARMES_V142_SOURCES
 });
-export const INCENDIARY_WEAPONS = Object.freeze(Object.keys(WEAPON_SOURCES).filter(id => id === "weapon_m240" || NEW_WEAPON_DEFS[id]?.pattern === "cone" || id === "weapon_molotov"));
+export const INCENDIARY_WEAPONS = Object.freeze(Object.keys(WEAPON_SOURCES).filter(id => id === "weapon_m240" || NEW_WEAPON_DEFS[id]?.pattern === "cone" || id === "weapon_molotov" || ARMES_V142_INCENDIARY.includes(id)));
 
 // Héros : source de chaque personnage ou classe (bible 07 §5).
 export const CREW_SOURCES = Object.freeze({

@@ -3,6 +3,7 @@
 
 import {FILM_MISSIONS, isFilmSurvival, filmOf} from "./franchise-roster.mjs";
 import {WEAPON_SOURCES, CREW_SOURCES, F86_SPHERE, FILM_STARTERS} from "./franchise-arsenal.mjs";
+import {armeAdmiseParEpoque} from "./armes-v142.mjs";
 import {ENDLESS_MISSION,ENDLESS,ENDLESS_ELITE_TIMES,isEndless,endlessClock,endlessPressure} from "./endless.mjs";
 export {isFilmSurvival};
 
@@ -52,6 +53,7 @@ export const singleContinuity = missionId => missionId === "mission_extract" || 
 export function weaponAllowedIn(missionId, weaponId) {
   const sources = WEAPON_SOURCES[weaponId];
   if (!sources) return true;
+  if (!armeAdmiseParEpoque(missionId, weaponId)) return false; // v1.42 : règle d'époque du lot « Armes »
   if (isFilmSurvival(missionId)) return sources.includes(filmOf(missionId)) || sources.includes("ORI");
   if (singleContinuity(missionId)) return sources.some(c => F86_SPHERE.has(c));
   return true;

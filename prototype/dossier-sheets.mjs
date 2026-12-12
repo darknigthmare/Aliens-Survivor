@@ -123,4 +123,6 @@ const ORI_TYPES = Object.freeze(["ori_hatchling_cluster", "ori_pressure_hunter",
 let cache;
 export const DOSSIER_SHEETS = () => (cache ??= buildSheets());
 export const dossierSheet = id => DOSSIER_SHEETS().get(id) ?? null;
-export const reachableDossiers = () => [...DOSSIER_SHEETS().keys()];
+// v1.42 : les armes BLOCKOUT du lot BL-LORE-22 ont une fiche, mais restent hors de ce décompte, figé par les
+// registres v1.26 à v1.31 (scripts/validate_prototype_v121.py). À rouvrir avec un registre v1.42.
+export const reachableDossiers = () => [...DOSSIER_SHEETS().keys()].filter(id => WEAPON_DEFS[id.replace(/^(weapon|evolution):/, "")]?.visual !== "BLOCKOUT");

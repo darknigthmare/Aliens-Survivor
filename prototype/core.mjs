@@ -38,6 +38,7 @@ import {sectorPlanFor,planOfSector} from "./film-sectors.mjs";
 import {filmLayoutFor,filmLayoutGrid} from "./film-layouts.mjs";
 import {ROSTER_STATS,isRoster,rosterRuntime,rosterConcealed,rosterHurtFactor,stepRoster,FILM_SURVIVALS,isFilmSurvival,filmType,filmBase,archiveRosterType,ROSTER_PREFIX} from "./franchise-roster.mjs";
 import {NEW_WEAPON_DEFS} from "./franchise-arsenal.mjs";
+import {ARMES_V142_DEFS} from "./armes-v142.mjs";
 import {crewAllowedIn,weaponAllowedIn,starterWeapon} from "./survival.mjs";
 export const EGG_HATCH_TICKS = 75;
 export const HUGGER_MOTION = Object.freeze({
@@ -86,7 +87,9 @@ export const WEAPON_DEFS=Object.freeze({
   weapon_acid_neutralizer:{label:"Neutralisant acide",mag:2,interval:180,reload:240,range:100,damage:0,bonus:0,passive:"passive_filter",passiveLabel:"Filtre anticorrosion",evolution:"Voile anti-corrosion"},
   weapon_f44aa:{label:"F44AA",mag:40,interval:12,reload:105,range:360,damage:7,bonus:3,passive:"passive_acquisition",passiveLabel:"Optique de poursuite",evolution:"Poursuite continue"},
   // v1.25 : armes manquantes des films et des jeux licenciés (franchise-arsenal.mjs).
-  ...NEW_WEAPON_DEFS
+  ...NEW_WEAPON_DEFS,
+  // v1.42 : lot « Armes » (BL-LORE-22, armes-v142.mjs). Visuel BLOCKOUT.
+  ...ARMES_V142_DEFS
 });
 const batonDefinition=Object.freeze({label:"Matraque électrique",mag:0});
 export const weaponDefinition=id=>id===BATON ? batonDefinition : WEAPON_DEFS[id];
