@@ -1,0 +1,68 @@
+#career-panel{
+  --edge:clamp(14px,3vw,30px);
+  width:min(820px,96vw);padding:0;border-top:3px solid #b5dacd;
+  background:linear-gradient(115deg,#203435 0%,#101d20 48%,#101a1c 100%);
+}
+#career-panel[open]{display:flex;flex-direction:column;max-height:calc(100dvh - 24px)}
+#career-panel :is(h2,h3,p,ol){margin:0}
+#career-panel header,.career-heading,.career-actions{display:flex;align-items:center;justify-content:space-between;gap:.65rem}
+#career-panel header{padding:1rem var(--edge);border-bottom:1px solid var(--line);background:#0b141766}
+#career-panel header small,.career-heading,#career-track li::before{
+  font:600 .68rem/1.4 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--ice)}
+#career-panel h2{font-size:clamp(1.45rem,3vw,2.1rem);letter-spacing:-.03em;line-height:1.12;margin-top:.16rem}
+.career-sheet{overflow:auto;overscroll-behavior:contain;min-height:0;padding:1.1rem var(--edge);scrollbar-color:#627870 #132323}
+#career-track{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;list-style:none;padding:0;counter-reset:sortie}
+#career-track li{padding:.58rem .75rem;counter-increment:sortie;color:#aec1bd;background:#0914165c;border-top:2px solid #69847e7a;font-size:.9rem}
+#career-track li::before{content:"0" counter(sortie);display:block;opacity:.8;margin-bottom:.3rem}
+#career-track li.past{border-color:#86c5a5;color:#b1e6cd}
+#career-track li.past::before{content:"0" counter(sortie) "  ✓"}
+#career-track li[aria-current]{background:#e8c78012;border-color:var(--signal);color:var(--signal)}
+#career-panel #career-brief{font-size:1rem;line-height:1.48;margin:1rem 0 .7rem}
+#career-risk{border-left:2px solid var(--signal);padding-left:.8rem;color:#f0d7ab;font-size:.87rem;line-height:1.4}
+.career-heading{margin:1rem 0 .55rem;flex-wrap:wrap}
+.career-heading h3{font:inherit}
+#career-stores{letter-spacing:0;text-transform:none;font-weight:400}
+#career-roster article{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;padding:.7rem 0;border-top:1px solid var(--line)}
+#career-roster article>div{flex:1;min-width:190px}
+#career-roster article strong,#career-roster article small{display:block}
+#career-roster article strong{font-size:1rem;color:#f3f6eb}
+#career-roster article small{font:.76rem/1.45 var(--mono);color:var(--ice);margin-top:.22rem}
+#career-roster .casualty :is(strong,small){color:#f3a292}
+#career-roster button{min-height:40px;padding:.5rem .7rem;font-size:.86rem}
+#career-panel :is(#career-benefits,#career-history){font-size:.84rem;line-height:1.47;color:#bad0c9;margin-top:.55rem}
+#career-history summary{cursor:pointer;padding:.4rem 0;font-weight:600}
+#career-history ol{padding-left:1.3rem}
+#career-panel footer{padding:.85rem var(--edge);background:#0c181b;border-top:1px solid var(--line)}
+#career-panel .primary{color:#0e2320;font-weight:700;background:#b8d7c7}
+#career-panel .primary:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+#career-feedback{color:var(--signal);font-size:.87rem;line-height:1.35}
+#career-panel #career-feedback:not(:empty){margin-bottom:.65rem}
+.career-actions{justify-content:flex-end;flex-wrap:wrap}
+.career-actions:empty,#career-panel footer:not(:has(.career-actions>:not([hidden]))):has(#career-feedback:empty){display:none}
+.career-actions a{font-size:.88rem;margin-right:auto;padding-block:.5rem}
+#career-review:not(.primary){color:#b4edcf}
+#career-review.primary{color:#0e2320}
+#career-back{color:#d4e7df}
+@media(max-width:570px){
+  #career-panel header{padding-block:.65rem}
+  #career-panel h2{font-size:1.25rem}
+  #career-panel header small{font-size:.6rem;letter-spacing:.04em}
+  #career-track{gap:4px}
+  #career-track li{padding:.45rem .3rem;font-size:.78rem}
+  .career-sheet{padding-block:.7rem}
+  #career-panel #career-brief{font-size:.9rem;margin-top:.65rem}
+  #career-roster article>div{flex-basis:100%}
+  #career-roster button{flex:auto}
+  #career-panel footer{padding-block:.6rem}
+  .career-actions{gap:.4rem}
+  .career-actions>:is(button,a){font-size:.8rem;padding:.54rem .5rem}
+}
+@media(max-height:490px){
+  #career-panel header,#career-panel footer{padding-block:.42rem}
+  #career-panel header>div{display:flex;gap:.8rem;align-items:center}
+  #career-panel h2{font-size:1.22rem}
+  .career-sheet{padding-block:.65rem}
+  #career-track li::before{display:inline;margin-right:.65rem}
+  #career-panel #career-brief{margin-block:.45rem;font-size:.88rem}
+  #career-risk{font-size:.81rem}
+}

@@ -1,0 +1,224 @@
+{
+  "version": "1.37",
+  "node": "v24.22.3",
+  "scope": "Temps des équipiers et de deux civils en escorte dans Node. Une seconde de chauffe puis 240 pas. Contacts de test immobiles. CPU et mémoire du processus entier sur machine partagée.",
+  "limits": "Les charges de 500 et 1 500 contacts dépassent le plafond en jeu. Aucun rendu, déplacement ennemi, contrôle sur appareil physique ou mesure de fréquence d’affichage.",
+  "rows": [
+    {
+      "contacts": 1,
+      "formation": "file",
+      "hz": 30,
+      "medianMs": 0.0326,
+      "p95Ms": 0.2426,
+      "cpuMs": 24.06,
+      "rssMiB": 46.96
+    },
+    {
+      "contacts": 1,
+      "formation": "file",
+      "hz": 60,
+      "medianMs": 0.0219,
+      "p95Ms": 0.0499,
+      "cpuMs": 9.95,
+      "rssMiB": 47.46
+    },
+    {
+      "contacts": 1,
+      "formation": "line",
+      "hz": 30,
+      "medianMs": 0.042,
+      "p95Ms": 0.121,
+      "cpuMs": 15.57,
+      "rssMiB": 47.46
+    },
+    {
+      "contacts": 1,
+      "formation": "line",
+      "hz": 60,
+      "medianMs": 0.0393,
+      "p95Ms": 0.1062,
+      "cpuMs": 12.22,
+      "rssMiB": 47.59
+    },
+    {
+      "contacts": 1,
+      "formation": "triangle",
+      "hz": 30,
+      "medianMs": 0.04,
+      "p95Ms": 0.1138,
+      "cpuMs": 12.17,
+      "rssMiB": 47.59
+    },
+    {
+      "contacts": 1,
+      "formation": "triangle",
+      "hz": 60,
+      "medianMs": 0.0398,
+      "p95Ms": 0.1257,
+      "cpuMs": 22.07,
+      "rssMiB": 50.18
+    },
+    {
+      "contacts": 100,
+      "formation": "file",
+      "hz": 30,
+      "medianMs": 0.0551,
+      "p95Ms": 0.2012,
+      "cpuMs": 26.98,
+      "rssMiB": 48.19
+    },
+    {
+      "contacts": 100,
+      "formation": "file",
+      "hz": 60,
+      "medianMs": 0.0577,
+      "p95Ms": 0.1505,
+      "cpuMs": 23.67,
+      "rssMiB": 48.19
+    },
+    {
+      "contacts": 100,
+      "formation": "line",
+      "hz": 30,
+      "medianMs": 0.059,
+      "p95Ms": 0.1554,
+      "cpuMs": 18.38,
+      "rssMiB": 48.19
+    },
+    {
+      "contacts": 100,
+      "formation": "line",
+      "hz": 60,
+      "medianMs": 0.06,
+      "p95Ms": 0.1766,
+      "cpuMs": 27.99,
+      "rssMiB": 47.91
+    },
+    {
+      "contacts": 100,
+      "formation": "triangle",
+      "hz": 30,
+      "medianMs": 0.0688,
+      "p95Ms": 0.1666,
+      "cpuMs": 25.41,
+      "rssMiB": 48.04
+    },
+    {
+      "contacts": 100,
+      "formation": "triangle",
+      "hz": 60,
+      "medianMs": 0.0668,
+      "p95Ms": 0.1699,
+      "cpuMs": 23.55,
+      "rssMiB": 48.18
+    },
+    {
+      "contacts": 500,
+      "formation": "file",
+      "hz": 30,
+      "medianMs": 0.0989,
+      "p95Ms": 0.2563,
+      "cpuMs": 37.79,
+      "rssMiB": 48.3
+    },
+    {
+      "contacts": 500,
+      "formation": "file",
+      "hz": 60,
+      "medianMs": 0.0983,
+      "p95Ms": 0.255,
+      "cpuMs": 31.36,
+      "rssMiB": 48.3
+    },
+    {
+      "contacts": 500,
+      "formation": "line",
+      "hz": 30,
+      "medianMs": 0.1124,
+      "p95Ms": 0.3242,
+      "cpuMs": 35.69,
+      "rssMiB": 56.3
+    },
+    {
+      "contacts": 500,
+      "formation": "line",
+      "hz": 60,
+      "medianMs": 0.1094,
+      "p95Ms": 0.2716,
+      "cpuMs": 32.15,
+      "rssMiB": 56.43
+    },
+    {
+      "contacts": 500,
+      "formation": "triangle",
+      "hz": 30,
+      "medianMs": 0.1367,
+      "p95Ms": 0.5402,
+      "cpuMs": 53.02,
+      "rssMiB": 56.43
+    },
+    {
+      "contacts": 500,
+      "formation": "triangle",
+      "hz": 60,
+      "medianMs": 0.1804,
+      "p95Ms": 0.841,
+      "cpuMs": 95.22,
+      "rssMiB": 56.55
+    },
+    {
+      "contacts": 1500,
+      "formation": "file",
+      "hz": 30,
+      "medianMs": 0.2498,
+      "p95Ms": 0.4916,
+      "cpuMs": 66.73,
+      "rssMiB": 56.68
+    },
+    {
+      "contacts": 1500,
+      "formation": "file",
+      "hz": 60,
+      "medianMs": 0.2662,
+      "p95Ms": 0.5236,
+      "cpuMs": 90.23,
+      "rssMiB": 57.02
+    },
+    {
+      "contacts": 1500,
+      "formation": "line",
+      "hz": 30,
+      "medianMs": 0.2276,
+      "p95Ms": 0.4981,
+      "cpuMs": 68.05,
+      "rssMiB": 73.27
+    },
+    {
+      "contacts": 1500,
+      "formation": "line",
+      "hz": 60,
+      "medianMs": 0.2575,
+      "p95Ms": 0.5147,
+      "cpuMs": 72.27,
+      "rssMiB": 73.39
+    },
+    {
+      "contacts": 1500,
+      "formation": "triangle",
+      "hz": 30,
+      "medianMs": 0.379,
+      "p95Ms": 0.8138,
+      "cpuMs": 93.54,
+      "rssMiB": 73.64
+    },
+    {
+      "contacts": 1500,
+      "formation": "triangle",
+      "hz": 60,
+      "medianMs": 0.2291,
+      "p95Ms": 0.4721,
+      "cpuMs": 59.75,
+      "rssMiB": 73.77
+    }
+  ]
+}

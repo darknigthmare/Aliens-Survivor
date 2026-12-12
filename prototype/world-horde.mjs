@@ -4,6 +4,7 @@
 // Se termine sans touche de tir : le tir automatique vise le contact visible le plus proche.
 // Unités : mètres et secondes (moteur d'expédition). Classement : mécanique ORIGINALE sur un lieu du film.
 import {hadley} from "./world-hadley.mjs";
+import {damageVehicle} from "./world-maintenance.mjs";
 import {worldContacts,damageWorldContact} from "./world-contacts.mjs";
 import {HORDE_UPGRADES,hordeBurst,newHordeRewards,validHordeRewards} from "./world-rewards.mjs";
 import {hordePhase} from "./world-director.mjs";
@@ -138,6 +139,7 @@ export function stepHorde(world, s, dt, {blocked, clearSight}) {
     e.moving = e.x !== ox || e.y !== oy;
     if (d < k.r + (loader?1:.6) && !s.hurt && (s.seat<0 || loader) && clearSight(zone,p,e)) {
       const damage=loader?Math.ceil(k.damage*.6):k.damage;
+      if(loader)damageVehicle(p,e,3);
       s.hp = Math.max(0, s.hp - Math.max(1, damage - h.ranks.armor));
       s.hurt = .5;
       if (!s.hp) {s.result = "lost"; h.hold=0; return [];}

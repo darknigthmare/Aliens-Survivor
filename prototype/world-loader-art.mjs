@@ -1,5 +1,6 @@
 // Prototype original en plongée. Repère local en centimètres, avant vers +x.
 // Les deux images optionnelles (opérateur et caisse) sont déjà chargées par Hadley.
+import {isBlocker} from "./world-freight-passage.mjs";
 const TURN=Math.PI*2;
 const INK="#101617", STEEL="#98a39e", JAUNE="#e6ab30", EDGE="#ffe085";
 const ready=image=>image?.complete && image.naturalWidth>0;
@@ -53,6 +54,34 @@ export function drawFreightCase(ctx,image,delivered=false){
   box(ctx,"#101a1acd",-22,-25,44,44);
   const c=delivered?"#9dffd8":"#ffe6a4";
   box(ctx,c,-15,-9,30,11);box(ctx,c,-5,-19,10,31);
+}
+
+// Touret de câble ORI. Deux flasques en acier, des spires cuivrées et six
+// rayons peints sur un disque de 1,4 m. Même dessin au sol et dans les pinces.
+export function drawReel(ctx,id,scale=22){
+  const disc=(r,fill)=>{
+    ctx.beginPath();ctx.arc(0,0,r,0,TURN);ctx.fillStyle=fill;ctx.fill();
+  };
+  ctx.save();
+  ctx.translate(4,8);disc(70,"#060a10a6");ctx.translate(-4,-8);
+  disc(70,INK);disc(65,bevel(ctx,-65,130,true));disc(59,"#1a2426");
+  for(let i=0;i<5;i++){
+    const r=54-i*6;
+    ctx.beginPath();ctx.arc(0,0,r,.12,TURN-.08);
+    ctx.strokeStyle=i%2?"#b86536":"#f39c52";ctx.lineWidth=4;ctx.stroke();
+  }
+  for(let i=0;i<6;i++){
+    ctx.rotate(TURN/6);
+    box(ctx,INK,18,-10,42,20);
+    box(ctx,"#c64c26",23,-7,42,14);
+    box(ctx,"#ffab69",23,-7,42,5);
+    box(ctx,INK,54,-3,6,6);
+  }
+  const radius=Math.max(24,Math.min(37,460/scale));
+  disc(radius+4,"#f79457");disc(radius,INK);
+  ctx.font="bold "+Math.round(radius*2)+"px monospace";ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillStyle="#fff0bd";ctx.fillText(id,0,2);
+  ctx.restore();
 }
 
 function foot(ctx,phase){
@@ -166,8 +195,17 @@ export function drawLoader(ctx,v,offset,{occupied=false,held=false,pilot,freight
     ctx.save();ctx.scale(1,side);foot(ctx,side*gait);ctx.restore();
   }
   if(held){
-    ctx.save();ctx.translate(offset*100,0);ctx.rotate(Math.PI/2);
-    drawFreightCase(ctx,freightCase);ctx.restore();
+    ctx.save();ctx.translate(offset*100,0);
+    if(isBlocker(held)){
+      // L'enrouleur se redresse à la fermeture des mâchoires.
+      ctx.rotate(-v.heading+action*.28);
+      ctx.scale(1-action*.1,1-action*.1);
+      drawReel(ctx,held.id);
+    }else{
+      ctx.rotate(Math.PI/2);
+      drawFreightCase(ctx,freightCase);
+    }
+    ctx.restore();
   }
   ctx.translate(0,gait*2);
   for(const side of [-1,1]){

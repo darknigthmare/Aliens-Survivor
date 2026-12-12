@@ -2,9 +2,11 @@
 
 **[Jouer en ligne](https://aliens-survivor-nine.vercel.app/)**
 
-**Prototype v1.36 — Solo · Escouade.** Depuis le menu principal, partez pour Hadley’s Hope. Recrutez jusqu’à trois équipiers et emmenez-les en APC ou en Cheyenne. Près de la plateforme, utilisez le Power Loader pour livrer des caisses de soins. [Commandes et première livraison](docs/bible/169_V136_ESCOUADE_VEHICULES.md)
+**Prototype v1.37 — Campagne · Hadley.** Dans le menu principal, choisissez **Campagne · Hadley** pour enchaîner trois missions. Escortez un civil jusqu’à l’abri, dégagez le passage sud au Power Loader et défendez la liaison d’Opérations. La campagne utilise sa propre sauvegarde. **Tout équipier encore à terre en fin de sortie est perdu pour cette campagne.** [Guide des trois missions, ordres et entretien](docs/bible/170_V137_CAMPAGNE_SECOURS.md)
 
-**Jouer hors ligne avec le même profil sur les cinq pages.** Depuis la racine du dépôt, lancez `python3 scripts/package_offline.py dist/Aliens-Survivor-v1.36.zip`. Décompressez l’archive, puis exécutez `python3 Jouer.py` ou `py Jouer.py` sous Windows. Laissez le lanceur ouvert et utilisez toujours le même navigateur à l’adresse `http://127.0.0.1:8134/`. Le profil local est séparé du profil du site en ligne.
+**Jouer hors ligne avec le même profil sur les cinq pages.** Depuis la racine du dépôt, lancez `python3 scripts/package_offline.py dist/Aliens-Survivor-v1.37.zip`. Décompressez l’archive, puis exécutez `python3 Jouer.py` ou `py Jouer.py` sous Windows. Laissez le lanceur ouvert et utilisez toujours le même navigateur à l’adresse `http://127.0.0.1:8134/`. Le profil local est séparé du profil du site en ligne.
+
+**Solo · Escouade — Exploration libre.** Cette entrée conserve votre expédition de Hadley sans pertes définitives. Utilisez **E** pour recruter ou secourir, **R** pour donner des ordres et **H** à pied près d’un engin pour l’entretenir. [Commandes de base et première livraison en v1.36](docs/bible/169_V136_ESCOUADE_VEHICULES.md)
 
 **Prototype v1.35 — retrouver son chemin en Survie.** Suivez la flèche jusqu’au relais puis, après la chute du chef, jusqu’à la plateforme. Pendant les accalmies, les échantillons ambrés viennent à vous de plus loin. En cas de défaite, le bilan explique le dernier coup et permet de rejouer le même secteur. [Commandes, choix de niveau et coffres](docs/bible/168_V135_SURVIE_GUIDAGE.md)
 

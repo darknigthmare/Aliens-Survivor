@@ -1,0 +1,90 @@
+import {SHIFTS,SPECIALTY_XP,SPECIALTIES,careerReport} from "./world-career.mjs";
+import {roleName} from "./expedition-briefing.mjs";
+import {steerDialog} from "./expedition-pad.mjs";
+
+const $=id=>document.getElementById("career-"+id);
+const element=(type,text)=>{
+  const node=document.createElement(type);node.textContent=text;return node;
+};
+const plur=(n,label)=>n+" "+label+(n>1?"s":"");
+
+export function careerConsole(onAction){
+  const panel=$("panel");
+  let opening=false,pending=null;
+  function showChoice(text="",callback=null){
+    pending=callback;$("feedback").textContent=text;
+    $("cancel").hidden=$("confirm").hidden=!callback;
+    if(callback)$("cancel").focus();
+  }
+  function close(){
+    if(pending){showChoice();$("close").focus();}
+    else if(!opening)panel.close();
+    else $("back").focus();
+  }
+  panel.oncancel=e=>{e.preventDefault();close();};
+  $("close").onclick=$("cancel").onclick=close;
+  $("confirm").onclick=()=>pending?.();
+  $("launch").onclick=()=>onAction("launch");
+  $("advance").onclick=()=>onAction("advance");
+  function paint(world,s,intro=false,notice=""){
+    opening=intro;
+    const c=s.career,report=careerReport(world,s),records=report?.next??c,mission=SHIFTS[c.stage];
+    $("back").hidden=$("launch").hidden=!intro;
+    $("close").hidden=intro;
+    $("advance").hidden=!report||report.finished;
+    $("advance").textContent=report?.log.won?"Déployer · "+SHIFTS[c.stage+1]?.title:"Repartir avec les survivants";
+    $("title").textContent=report?.finished?"Campagne accomplie":report?.log.won?"Extraction réussie":
+      report?"Liaison perdue":mission.title;
+    $("brief").textContent=report?
+      plur(report.log.home,"équipier")+" à bord · "+plur(report.log.lost,"perte")+" · "+plur(report.log.rescued,"civil")+" à l’abri sur cette sortie. "+
+        (report.finished?"La transmission est passée. Le dossier reste consultable depuis le journal.":
+          SHIFTS[records.stage].brief):mission.brief;
+    $("risk").hidden=!!report;
+    $("track").replaceChildren(...SHIFTS.map((m,i)=>{
+      const li=element("li",m.title);
+      if(i<records.stage)li.className="past";
+      else if(i===records.stage)li.setAttribute("aria-current","step");
+      return li;
+    }));
+    $("stores").textContent=plur(records.kits,"soin")+" en réserve";
+    $("roster").replaceChildren(...s.squad.members.map(m=>{
+      const r=records.roster[m.id],row=element("article",""),main=element("div","");
+      const result=report?.team.find(t=>t.id===m.id);
+      if(r.lost)row.className="casualty";
+      const status=r.lost?"Perte définitive":result?.status??(!m.recruited?"Disponible":m.hp?m.hp+" PV":"À terre");
+      const specialty=r.specialty==="veteran"?SPECIALTIES[m.id]:SPECIALTIES[r.specialty];
+      main.append(element("strong",m.name+" · "+roleName[m.id]),element("small",
+        [status,r.injured?"Blessure persistante":"",r.xp+" XP"+(result?.gain?" (+"+result.gain+")":""),specialty].filter(Boolean).join(" · ")));
+      row.append(main);
+      function choice(skill,label,detail){
+        const button=element("button",label);button.id="career-"+m.id+"-"+skill;
+        button.onclick=()=>showChoice(m.name+" · "+detail,()=>onAction("train",m.id,skill));
+        row.append(button);
+      }
+      if(!r.lost&&!report&&!intro){
+        if(!r.specialty&&r.xp>=SPECIALTY_XP){
+          choice("veteran","Vétéran",SPECIALTIES[m.id]+". Spécialisation définitive.");
+          choice("survivor","Survivant",SPECIALTIES.survivor+". Spécialisation définitive.");
+        }
+        if(r.injured&&records.kits&&(!m.recruited||m.hp))choice("heal","Traiter","Soigner la blessure avec une réserve médicale ?");
+      }
+      return row;
+    }));
+    $("benefits").textContent=intro?"Sauvegarde distincte de l’exploration libre. Recrutez avec E à chaque départ. Une extraction rapporte 60 XP et ouvre le choix d’une spécialisation dans le dossier.":
+      "Vétéran renforce le rôle de l’équipier. Survivant réduit les dégâts reçus. Une blessure réduit les PV de départ, la vitesse et les dégâts. Traitez-la ou laissez l’équipier en réserve une sortie réussie. Chaque civil évacué et chaque soin inutilisé au quai fournissent une réserve à l’extraction.";
+    $("history").hidden=!records.history.length;
+    $("history").querySelector("ol").replaceChildren(...records.history.map(r=>
+      element("li",SHIFTS[r.stage].title+" · "+(r.won?"Extraction":"Échec")+" · "+r.home+" à bord · "+plur(r.lost,"perte"))));
+    $("history").querySelector("ol").start=records.sorties-records.history.length+1;
+    showChoice(notice);
+    if(!panel.open){$("history").open=false;panel.showModal();panel.querySelector(".career-sheet").scrollTop=0;}
+    (intro?$("launch"):!$("advance").hidden?$("advance"):$("close")).focus({preventScroll:true});
+  }
+  function steer(edges){
+    if(edges.has("door")||edges.has("pause"))return close();
+    if(edges.has("left"))edges.add("up");
+    if(edges.has("right"))edges.add("down");
+    steerDialog(panel,edges);
+  }
+  return {panel,paint,steer,error:text=>showChoice(text)};
+}

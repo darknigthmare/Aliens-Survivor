@@ -9,8 +9,9 @@ import {drawFieldFx,drawHadleyRain} from "./field-fx.mjs";
 import {actor, activeVehicle, getZone, objectivePoint, WARRIOR_METRES_PER_PIXEL} from "./world-engine.mjs";
 import {drawWarrior,loadWarriorSprites} from "./warrior.mjs";
 import {drawHordeSignals,drawChestPin} from "./world-signals.mjs";
-import {drawSquad,drawLeader,expeditionPins,drawExpeditionPins} from "./world-team-art.mjs";
-import {drawFreight} from "./world-freight-art.mjs";
+import {drawSquad,drawLeader,drawAssignments,expeditionPins,drawExpeditionPins} from "./world-team-art.mjs";
+import {drawCivilians} from "./world-civilian-art.mjs";
+import {drawFreight,drawHold} from "./world-freight-art.mjs";
 import {heldCrate} from "./world-freight.mjs";
 import {drawFilmCreature,filmCreatureForWorld} from "./film-creatures.mjs";
 import {loadFilmCreature} from "./film-creature-loader.mjs";
@@ -317,7 +318,7 @@ export function drawScene(ctx,width,height,world,s,art,destination){
     const liftClosed=world.id==="renaissance" && (!s.checked.includes(2) || liftWait(s)>0);
     marker(ctx,ex.x,ex.y,liftClosed?"#b99167":"#a0e67e",c.scale,8);
   }
-  if(s.freight)drawFreight(ctx,world,s,c,art.props.freightCase);
+  if(s.freight)drawFreight(ctx,world,s,c,art.props.freightCase,refreshFieldSettings());
   s.enemies.forEach((e,i)=>{if(e.hp>0&&e.zone===s.zone&&e.hunt?.phase!=="attached"&&visible(e.x,e.y,6,6,c))enemy(ctx,e,s,art,i);});
   // v1.24 Expédition de survie : contacts de la horde et traceurs du tir automatique.
   if (s.horde) {
@@ -334,10 +335,12 @@ export function drawScene(ctx,width,height,world,s,art,destination){
     const extent=vehicle.kind==="loader"?6:40;
     if(vehicle.zone!==s.zone||!visible(vehicle.x,vehicle.y,extent,extent,c))continue;
     drawVehicle(ctx,vehicle,art.vehicles,vehicle.kind==="loader"?{
-      occupied:v===vehicle,held:!!heldCrate(s),pilot:art.marine.torso.unarmed,
+      occupied:v===vehicle,held:heldCrate(s),pilot:art.marine.torso.unarmed,
       freightCase:art.props.freightCase,reduced:refreshFieldSettings()
     }:undefined);
+    if(s.freight&&vehicle.kind!=="loader")drawHold(ctx,s,vehicle,c,refreshFieldSettings());
   }
+  if(s.civilians)drawCivilians(ctx,world,s,zone,c,refreshFieldSettings());
   if(s.squad)drawSquad(ctx,s,zone,c,art.marine,refreshFieldSettings());
   if(!v){
     const p=s.player;
@@ -424,6 +427,7 @@ export function drawChart(ctx,w,h,world,s,z,goal,view,labels=false){
   ctx.restore();
   ctx.font="11px monospace";ctx.fillStyle="#d0e2d8";
   const placed=[];
+  if(s.squad)drawAssignments(ctx,s,z,{scale,ox,oy});
   if(teamPlan)drawExpeditionPins(ctx,expeditionPins(world,s,z,w,h,{scale,ox,oy}),placed);
   if(world.horde)for(const chest of s.horde.rewards.chests){
     if(chest.zone!==z.id)continue;

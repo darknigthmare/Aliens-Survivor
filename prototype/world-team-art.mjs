@@ -1,5 +1,8 @@
 import {drawMarine} from "./marine.mjs";
 import {actor,clearSight} from "./world-engine.mjs";
+import {memberLost} from "./world-squad.mjs";
+import {civilianPoints} from "./world-civilians.mjs";
+import {rescuePin} from "./world-civilian-art.mjs";
 
 const TURN=2*Math.PI;
 const INK="#061516", AMBER="#ffd276", RESCUE="#ff8c76";
@@ -80,9 +83,25 @@ function memberBadge(ctx,m,scale,team,observer,placed){
   ctx.restore();
 }
 
+function assignment(ctx,m,x,y,unit){
+  const guard=m.task.order==="guard";
+  ctx.save();ctx.translate(x,y);ctx.scale(unit,unit);
+  ctx.beginPath();
+  if(guard)ctx.rect(-8,-8,16,16);
+  else{ctx.moveTo(-8,-4);ctx.lineTo(0,5);ctx.lineTo(8,-4);}
+  ctx.lineWidth=4;ctx.strokeStyle=INK;ctx.stroke();
+  ctx.lineWidth=2;ctx.strokeStyle=colours[m.role];ctx.stroke();
+  ctx.restore();
+}
+
 export function drawSquad(ctx,s,zone,camera,marine,reduced){
   const observer=actor(s),team=[],placed=[];
   for(const m of s.squad.members){
+    if(memberLost(s,m))continue;
+    const task=m.task;
+    if(task?.zone===s.zone && task.x>=camera.x && task.x<=camera.x+camera.w &&
+      task.y>=camera.y && task.y<=camera.y+camera.h && clearSight(zone,observer,task))
+      assignment(ctx,m,task.x,task.y,1/camera.scale);
     if(m.aboard||m.zone!==s.zone||m.x<camera.x-3||m.x>camera.x+camera.w+3||
        m.y<camera.y-3||m.y>camera.y+camera.h+3||!clearSight(zone,observer,m))continue;
     team.push(m);
@@ -102,7 +121,17 @@ export function drawLeader(ctx,heading,scale){
 // Plan et clics emploient exactement la même projection. À faible zoom les objets
 // de la plateforme occuperaient un unique pixel. Décaler l'icône, jamais la destination.
 const SLOTS=[[0,0],[0,-1],[1,0],[0,1],[-1,0],[1,-1],[1,1],[-1,1],[-1,-1],
-  [0,-2],[2,0],[0,2],[-2,0],[1,-2],[2,1],[-1,2],[-2,-1],[-1,-2],[2,-1],[1,2],[-2,1]];
+  [0,-2],[2,0],[0,2],[-2,0],[1,-2],[2,1],[-1,2],[-2,-1],[-1,-2],[2,-1],[1,2],[-2,1],
+  [-2,-2],[2,-2],[-2,2],[2,2]];
+for(let r=3;r<=4;r++)for(let d=-r;d<r;d++)SLOTS.push([d,-r],[r,d],[-d,r],[-r,-d]);
+
+export function drawAssignments(ctx,s,z,{scale,ox,oy}){
+  for(const m of s.squad?.members??[]){
+    if(memberLost(s,m)||m.task?.zone!==z.id)continue;
+    const {x,y}=m.task;
+    assignment(ctx,m,ox+x*scale,oy+y*scale,1);
+  }
+}
 export function expeditionPins(world,s,z,w,h,projection){
   const {scale,ox,oy}=projection,pins=[],occupied=[];
   if(s.zone===z.id){
@@ -124,12 +153,14 @@ export function expeditionPins(world,s,z,w,h,projection){
     const pin={kind,point,x,y,px,py};
     pins.push(pin);occupied.push(pin);
   }
-  for(const m of s.squad?.members??[])if(!m.aboard)add(m.role,m);
+  for(const m of s.squad?.members??[])if(!m.aboard&&!memberLost(s,m))add(m.role,m);
   if(s.freight){
     add("dock",world.freight.dock);
     for(const box of s.freight.crates)if(box.state==="waiting")add("crate",box);
+    for(const reel of s.freight.blockers??[])if(reel.state==="waiting")add("blocker",{...reel,route:"blocker-"+reel.id});
   }
   for(const v of s.vehicles)add(v.kind,v);
+  for(const p of civilianPoints(world,s))add(p.route==="shelter"?"shelter":"civilian",p);
   return pins;
 }
 
@@ -144,6 +175,11 @@ export function drawExpeditionPins(ctx,pins,placed){
   for(const {kind,point,x,y} of pins){
     ctx.save();ctx.translate(x,y);
     if(colours[kind])badge(ctx,kind,point.hp===0);
+    else if(kind==="civilian"||kind==="shelter")rescuePin(ctx,point);
+    else if(kind==="blocker"){
+      ctx.beginPath();ctx.arc(0,0,6,0,TURN);ctx.fillStyle="#ff9963";ctx.fill();
+      ctx.strokeStyle=INK;ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle=INK;ctx.fillText(point.id,0,.7);
+    }
     else if(kind==="apc"||kind==="dropship"){
       ctx.rotate(Math.PI/4);ctx.fillStyle=INK;ctx.fillRect(-4,-4,8,8);
       ctx.fillStyle="#a4b9ee";ctx.fillRect(-3,-3,6,6);

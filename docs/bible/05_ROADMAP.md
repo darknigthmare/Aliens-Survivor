@@ -1,10 +1,16 @@
 # 05 — Roadmap, backlog, audit et définition de livraison
 
+## Suivi v1.37 — 12 décembre 2026
+
+La [campagne facultative de Hadley](170_V137_CAMPAGNE_SECOURS.md) relie trois missions par un dossier d’équipe. Chaque bilan indique les évacuations, les pertes et les blessures. Les expéditions avec escouade accueillent les ordres individuels, le secours aux civils et l’entretien des engins. À Hadley, le Power Loader peut aussi dégager le passage sud et charger les soutes.
+
+Les [tickets BL-COH-109 à 118](14_BACKLOG_EXECUTION.md#suivi-v137--12-décembre-2026) couvrent les règles, leur reprise et les contrôles du parcours. Les prochains essais humains doivent vérifier le rappel des retardataires, la lisibilité de l’avertissement de perte, les manœuvres en espace étroit et la difficulté après un échec. La coopération, la destruction des engins et la validation artistique restent ouvertes.
+
 ## Suivi v1.36 — 12 décembre 2026
 
 Le [mode solo des expéditions](169_V136_ESCOUADE_VEHICULES.md) permet de recruter une escouade et de lui donner des ordres à Hadley, sur Fiorina et sur Planète 4. Les véhicules transportent les équipiers qui les rejoignent. Le Power Loader ajoute à Hadley un trajet de fret facultatif pour constituer une réserve de soins.
 
-Les [tickets BL-COH-99 à 108](14_BACKLOG_EXECUTION.md#suivi-v136--12-décembre-2026) couvrent ce premier périmètre solo. Il reste à observer les regroupements dans les couloirs et la difficulté de la horde avec une équipe complète. La [coopération et les civils](26_SQUADS_COMPANIONS.md) ainsi que les [états de dégâts des véhicules](27_VEHICLES_DEPLOYABLES.md) restent à développer.
+Les [tickets BL-COH-99 à 108](14_BACKLOG_EXECUTION.md#suivi-v136--12-décembre-2026) couvrent ce premier périmètre solo. Il reste à observer les regroupements dans les couloirs et la difficulté de la horde avec une équipe complète. La v1.37 ajoute les [civils](26_SQUADS_COMPANIONS.md) et les [dégâts des véhicules](27_VEHICLES_DEPLOYABLES.md).
 
 ## Suivi v1.35 — 12 décembre 2026
 

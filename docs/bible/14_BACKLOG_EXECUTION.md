@@ -372,4 +372,23 @@ Le [chapitre 169](169_V136_ESCOUADE_VEHICULES.md) décrit le parcours du joueur 
 | BL-COH-107 | Repères visuels et sonores | Différencier les rôles et les secours sur le terrain et sur le plan. Conserver la destination exacte au faible zoom. Animer les pas du chargeur et montrer la caisse dans les pinces. Déclencher les six sons de manœuvre | Prototype testé |
 | BL-COH-108 | Vérification du parcours solo | Contrôler le départ depuis l’accueil, le recrutement, les ordres, les véhicules et la reprise sur les versions web et hors ligne. Distinguer les essais préparés des parties jouées | Prototype testé |
 
-La coopération, les civils et les dommages persistants des engins restent ouverts. La validation par des joueurs et la revue visuelle 1:1 demandent des essais distincts.
+La v1.37 reprend le secours aux civils et les dommages persistants des engins. La coopération, la validation par des joueurs et la revue visuelle 1:1 restent ouvertes.
+
+## Suivi v1.37 — 12 décembre 2026
+
+Le [chapitre 170](170_V137_CAMPAGNE_SECOURS.md) décrit les trois missions de Hadley. Le [chapitre 26](26_SQUADS_COMPANIONS.md) précise les règles d’équipe et le [chapitre 27](27_VEHICLES_DEPLOYABLES.md) celles des engins. Les pertes définitives exigent le choix explicite de la campagne.
+
+| ID | Livrable | Critère d’acceptation | État |
+| --- | --- | --- | --- |
+| BL-COH-109 | Campagne de Hadley | Expliquer les risques avant le départ. Enchaîner secours, dégagement du passage et protection de la liaison de 18 s. Revenir à pied sur la plateforme à chaque mission. Retenter la mission en cas d’échec | Prototype testé |
+| BL-COH-110 | Dossier et bilan | Distinguer les évacués, blessés, réservistes et pertes définitives. Compter une fois les soins et l’XP. Confirmer le choix de spécialisation à 60 XP. Conserver les six derniers comptes rendus | Prototype testé |
+| BL-COH-111 | Ordres individuels | Préserver les consignes individuelles lors des changements de formation. Rappeler une recrue ou annuler toutes les affectations avant de partir | Prototype testé |
+| BL-COH-112 | Affectations sur le plan | Rejoindre un point libre ou garder une porte dans un secteur visité et accessible. Refuser les points bloqués. Permettre le choix et l’annulation au clavier, à la manette et au toucher | Prototype testé |
+| BL-COH-113 | Secours civils | Guider vers la balise avant de révéler la personne. Assurer escorte, embarquement, secours et évacuation à pied à Hadley, sur Fiorina et sur Planète 4 | Prototype testé |
+| BL-COH-114 | Passage sud et soutes | Dégager les trois bobines sans obstruer les accès. Charger et décharger une seule pièce par transport. Distinguer les soins du quai des charges en soute | Prototype testé |
+| BL-COH-115 | Dégâts et entretien | Appliquer les effets des chocs, de l’usure et du manque d’énergie aux trois engins. Permettre l’atterrissage de secours et la remise en état à pied, une jauge à la fois | Prototype testé |
+| BL-COH-116 | Sauvegarde et migration | Conserver les anciennes expéditions compatibles. Isoler la campagne, protéger une sauvegarde modifiée ailleurs et refuser les états incohérents. Retrouver l’usure et les personnes évacuées entre sorties | Prototype testé |
+| BL-COH-117 | Interface et repères | Identifier les civils, les balises, l’abri, le fret et les pannes. Retrouver les consignes sur le terrain, sur le plan et depuis Escouade. Signaler les pertes au moment d’extraire | Prototype testé |
+| BL-COH-118 | Vérification du parcours | Contrôler départ, commandes, bilan, reprise et isolement des sauvegardes sur le web et hors ligne. Distinguer les parcours en navigateur, les parties simulées et les états de départ préparés | Prototype testé |
+
+Les contrôles locaux ne mesurent ni la difficulté perçue ni la conformité artistique. Vérifier en partie humaine les évacuations partielles, les passages encombrés et la compréhension des pertes avant de conclure sur l’équilibre.

@@ -1,6 +1,8 @@
 # Index de la bible
 
-**Version v1.36.** Cet index classe les chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception. En cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
+**Version v1.37.** Cet index classe les chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception. En cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
+
+[Guide de la campagne de Hadley](170_V137_CAMPAGNE_SECOURS.md) · [Ordres et secours](26_SQUADS_COMPANIONS.md) · [Fret et entretien](27_VEHICLES_DEPLOYABLES.md) · [Suivi BL-COH-109 à 118](14_BACKLOG_EXECUTION.md#suivi-v137--12-décembre-2026)
 
 Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) → [07_ABILITIES](07_ABILITIES.md) → [11_SYSTEMES_EQUILIBRAGE](11_SYSTEMES_EQUILIBRAGE.md) → [22_MODES_META_ECONOMY](22_MODES_META_ECONOMY.md) → [153 audit de cohérence](153_AUDIT_COHERENCE_CONCEPT_V121.md).
 
@@ -9,11 +11,11 @@ Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) �
 | Ch. | Titre | Lignes |
 | ---: | --- | ---: |
 | 0 | [Vision et périmètre](00_VISION.md) | 123 |
-| 1 | [Boucle de jeu, combat et progression](01_GAMEPLAY.md) | 163 |
+| 1 | [Boucle de jeu, combat et progression](01_GAMEPLAY.md) | 167 |
 | 2 | [Bible de contenu : personnages, ennemis, lieux et modes](02_CONTENT.md) | 98 |
 | 3 | [Bible visuelle, animations, VFX, SFX et conformité 1:1](03_ART_AUDIO.md) | 54 |
 | 4 | [Architecture technique et contrats de données](04_TECH.md) | 52 |
-| 5 | [Roadmap, backlog, audit et définition de livraison](05_ROADMAP.md) | 153 |
+| 5 | [Roadmap, backlog, audit et définition de livraison](05_ROADMAP.md) | 159 |
 | 6 | [Sources, continuités, provenance et fidélité](06_CANON.md) | 58 |
 | 7 | [Armes, passifs, évolutions et héros (gameplay)](07_ABILITIES.md) | 138 |
 | 8 | [Liaison bidirectionnelle avec ALIEN_BASE](08_ALIEN_BASE.md) | 52 |
@@ -22,7 +24,7 @@ Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) �
 | 11 | [Simulation, director, builds, économie et équilibre](11_SYSTEMES_EQUILIBRAGE.md) | 153 |
 | 12 | [Pipeline art 2D HD et protocole de fidélité visuelle 1:1](12_PIPELINE_VISUEL_1_1.md) | 67 |
 | 13 | [Méga-extension originale : PROTOCOLE KESTREL](13_EXTENSION_ORIGINALE.md) | 65 |
-| 14 | [Backlog d'implémentation traçable et critères d'acceptation](14_BACKLOG_EXECUTION.md) | 375 |
+| 14 | [Backlog d'implémentation traçable et critères d'acceptation](14_BACKLOG_EXECUTION.md) | 394 |
 | 15 | [Plan de chapitres et extensions de l'univers Alien](15_CONTINUITES_DLC.md) | 36 |
 | 16 | [Interface, son, atmosphère et accessibilité](16_UI_AUDIO_ACCESSIBILITE.md) | 37 |
 
@@ -53,8 +55,8 @@ Une **ébauche** (≤ 5 lignes) ne fait pas autorité : la règle se trouve dans
 | 23 | [IA, événements et missions dynamiques](23_AI_DIRECTOR_MISSIONS.md) | 5 | Ébauche | 09, 11 |
 | 24 | [Architecture, performance, QA et release](24_TECH_QA_RELEASE.md) | 5 | Ébauche | 04 |
 | 25 | [Arsenal et équipements](25_ARSENAL_EQUIPMENT.md) | 3 | Ébauche | 07 |
-| 26 | [Escouades, compagnons et civils](26_SQUADS_COMPANIONS.md) | 35 | Prototype solo v1.36 | 01, 169 |
-| 27 | [Véhicules et déployables](27_VEHICLES_DEPLOYABLES.md) | 38 | Véhicules v1.36 | 07, 169 |
+| 26 | [Escouades, compagnons et civils](26_SQUADS_COMPANIONS.md) | 55 | Prototype solo v1.37 | 01, 169, 170 |
+| 27 | [Véhicules et déployables](27_VEHICLES_DEPLOYABLES.md) | 58 | Véhicules v1.37 | 07, 169, 170 |
 | 28 | [Biologie et écologie de la ruche](28_HIVE_ECOLOGY.md) | 2 | Ébauche | 09 |
 | 29 | [Biomes, props et simulation environnementale](29_BIOMES_PROPS_INTERACTION.md) | 2 | Ébauche | 10 |
 | 30 | [Campagne, narration et événements](30_NARRATIVE_CAMPAIGN.md) | 2 | Ébauche | 15 |
@@ -214,3 +216,5 @@ Recherche documentaire sur les films, jeux, comics et objets. Ils servent à la 
 - [168 — v1.35 · Survie, guidage et bilan de mission](168_V135_SURVIE_GUIDAGE.md)
 
 - [169 — v1.36 · Expéditions en solo, escouade et véhicules](169_V136_ESCOUADE_VEHICULES.md)
+
+- [170 — v1.37 · Campagne de Hadley et secours sur le terrain](170_V137_CAMPAGNE_SECOURS.md)

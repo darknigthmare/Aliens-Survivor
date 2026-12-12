@@ -1,16 +1,17 @@
 # 27 — Véhicules et déployables
 
-## Trois usages dans le jeu
+## Usages dans le jeu
 
 | Mode | Rôle du véhicule |
 | --- | --- |
 | Survie du convoi APC | Le M577 est un [soutien du personnage](07_ABILITIES.md) et le point d’embarquement à la fin du contrat. Le joueur reste à pied. |
 | Exploration libre | Le joueur peut conduire les engins présents sur le site. Les accès entre secteurs et les objectifs de reconnaissance se font à pied. |
 | Expédition de survie de Hadley | Conduire est facultatif. Le joueur descend pour ouvrir un coffre, appeler le dropship et tenir la plateforme pendant 30 s. |
+| Campagne de Hadley | La deuxième mission exige de dégager le passage sud au Power Loader et de laisser une charge en soute. L’état mécanique et l’énergie des engins persistent entre les sorties. |
 
 La conception initiale prévoyait d’abord les trajets scénarisés. Les [premières expéditions](147_EXPEDITIONS_V114.md) ont introduit la conduite et le vol libres des deux véhicules de transport. Le [chapitre 169](169_V136_ESCOUADE_VEHICULES.md) détaille les commandes de la v1.36 et le parcours de fret.
 
-## Gabarits du prototype v1.36
+## Gabarits du prototype v1.37
 
 | Engin | Longueur × largeur en jeu | Usage |
 | --- | --- | --- |
@@ -20,9 +21,28 @@ La conception initiale prévoyait d’abord les trajets scénarisés. Les [premi
 
 Le moteur vérifie l’emprise orientée des engins au sol pendant les déplacements et les virages. Le Cheyenne peut survoler une paroi ou un véhicule. Pour se poser, il lui faut une surface dégagée et un accès libre pour sortir. En cas de refus, le pilote peut changer de position et réessayer.
 
-Le Power Loader transporte une seule caisse. La vitesse maximale en charge atteint 65 % de la vitesse à vide, et le pivot ralentit à 75 % de sa vitesse habituelle. Le moteur vérifie aussi le dégagement de la caisse pendant les virages. Les caisses au sol laissent le chemin libre aux piétons.
+Le Power Loader transporte une seule caisse ou bobine. La vitesse maximale en charge atteint 65 % de la vitesse à vide, et le pivot ralentit à 75 % de sa vitesse habituelle. Le moteur vérifie aussi le dégagement de la charge pendant les virages. Les caisses au sol laissent le chemin libre aux piétons.
 
-La manutention demande une vitesse de 0,1 m/s au plus. Les livraisons restent propres à la partie. Elles donnent des soins au quai sans accorder de crédits, d’XP ou de progression dans les objectifs.
+## Passage sud, soutes et soins
+
+À Hadley, les trois [bobines du passage sud](../../prototype/world-freight-passage.mjs) bloquent la marche et la conduite au sol. Leur rayon atteint 0,7 m. Pour dégager les 4,8 × 5 m du passage, il faut sortir chaque bobine en entier. La pose demande un espace libre, à distance des accès, de la plateforme, du quai et des personnes.
+
+La [manutention](../../prototype/world-freight.mjs) demande une vitesse de 0,1 m/s au plus. Le pilote du chargeur vise le bord d’un transport posé à 3,3 m au maximum. Chaque soute de l’APC et du Cheyenne accepte une charge. Pour reprendre celle-ci, vider les pinces et prévoir assez de place entre les deux engins. La charge suit son transport, y compris en vol.
+
+Seules les caisses A et B livrées au quai fournissent chacune un soin de 35 PV au maximum. Une charge en soute ne compte pas comme livraison au quai. Lors d’une extraction réussie en [campagne](170_V137_CAMPAGNE_SECOURS.md), les livraisons rapportent de l’expérience aux équipiers évacués et les soins du quai encore disponibles rejoignent le dossier, dans la limite de six réserves.
+
+## Usure et entretien des engins pilotables
+
+Les [jauges du moteur](../../prototype/world-maintenance.mjs) vont de 0 à 100 %. Les déplacements consomment du carburant ou de la batterie et usent la motricité. Les virages consomment aussi de l’énergie et usent la direction. La consommation liée à la distance du Power Loader augmente de 35 % en charge. Le Cheyenne consomme encore 0,08 point par seconde en vol stationnaire.
+
+| État | Effet en jeu |
+| --- | --- |
+| Choc à partir de 25 % de la vitesse maximale du sens de marche | La marche avant endommage la direction, la marche arrière touche la motricité. Les dégâts augmentent avec la vitesse. |
+| Contact hostile qui blesse le pilote au sol | Le véhicule perd 3 points de direction si le contact vient de l’avant, ou de motricité s’il vient de l’arrière. |
+| Motricité ou direction sous 35 % | La vitesse ou la rotation baisse progressivement. À zéro, il reste respectivement 28 % de la vitesse ou 35 % de la rotation. |
+| Énergie à 20 % ou moins | Le pilote reçoit une alerte. À zéro, la vitesse se limite à 18 %. Le Cheyenne ne peut plus décoller. En vol, il conserve une commande de secours pour se poser. |
+
+À pied, à 2 m au maximum du bord d’un engin posé et arrêté, avec son centre en vue, **H** ou **LT / L2** restaure une jauge par pression. Le dépannage d’une panne passe en premier, suivi du plein puis de la révision. Dans **Escouade → Entretien**, **Réparer** traite la pièce la plus atteinte. **Ravitailler** ou **Recharger** rétablit l’énergie. Ces opérations sont immédiates et ne consomment aucun soin.
 
 ## Sources et part originale
 
@@ -33,6 +53,6 @@ Le M577 et le Cheyenne relèvent du cadre d’*Aliens* (F86). Leur affectation r
 ## Cibles de conception à suivre
 
 - Décliner les engins selon chaque œuvre et distinguer les trajets d’insertion ou d’extraction scénarisés du pilotage libre. Pour l’APC, vérifier l’inertie, le rayon de braquage, les accès et les animations de tourelle selon la configuration retenue.
-- Étudier les états endommagé, immobilisé et évacué. Tester la destruction pendant l’embarquement et les sorties en espace encombré. Élargir la caméra sans changer la portée de jeu.
+- Étudier l’immobilisation complète, la destruction et l’évacuation de l’équipage sans bloquer une mission. Tester les sorties en espace encombré. Élargir la caméra sans changer la portée de jeu.
 - Conserver des couches distinctes pour coque, roues, tourelle, portes, ombre, effets et épave. Le chariot cargo, le rover et la plateforme de maintenance restent des pistes originales.
 - Pour chaque déployable, spécifier sol valide, coût, durée, démontage, limite par joueur et protection du chemin critique. Le catalogue cible couvre sentinelle, barricade, balise, mine fictive, relais, kit médical et projecteur. Leurs états d’avancement dépendent du contrat.

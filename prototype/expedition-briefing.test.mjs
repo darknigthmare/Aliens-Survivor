@@ -1,12 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {fieldPrompt,freightReadout,loaderTarget,logisticsPoints,pilotInstructions,squadReadout,vehicleReadout} from "./expedition-briefing.mjs";
+import {civilianReadout,energyReadout,fieldPrompt,freightReadout,loaderTarget,logisticsPoints,passageReadout,pilotInstructions,roster,squadReadout,vehicleReadout} from "./expedition-briefing.mjs";
 import {beginWorld,boardOrLeave,interact,nearbyAction,stepWorld,encodeWorld} from "./world-engine.mjs";
 import {freightHint,freightCount} from "./world-freight.mjs";
 import {squadSummary} from "./world-squad.mjs";
 import {hadley} from "./world-hadley.mjs";
 import {hadleyHorde} from "./world-horde.mjs";
 import {otherWorlds} from "./world-sites.mjs";
+import {civilianSummary,civilianTarget} from "./world-civilians.mjs";
+import {startCareer} from "./world-career.mjs";
+import {maintenanceAction,maintenanceStatus} from "./world-maintenance.mjs";
 
 test("les expéditions sans groupe ne reçoivent aucun repère d’escouade ou de fret",()=>{
   for(const world of otherWorlds){
@@ -70,4 +73,49 @@ test("les invites distinguent chaque commande du clavier, du tactile et de la ma
   assert.match(vehicleReadout(drop,true),/14 km\/h · Frein/);
   assert.match(vehicleReadout(drop,false),/Cap O/);
   drop.speed=-1;assert.match(vehicleReadout(drop,false),/Recul/);
+});
+
+test("les pertes de campagne sont retirées des effectifs et du guidage",()=>{
+  const s=startCareer(hadley);
+  s.career.roster.medic.lost=true;
+  assert.deepEqual(roster(s).map(m=>m.id),["marine","scout"]);
+  assert.deepEqual(logisticsPoints(hadley,s).filter(p=>p.member).map(p=>p.member),["marine","scout"]);
+  assert.equal(s.squad.members.length,3);
+});
+
+test("le bulletin d’escorte distingue les recherches, les blessés et la mise à l’abri",()=>{
+  const s=beginWorld(hadley),c=s.civilians[0],read=()=>civilianReadout(civilianSummary(s));
+  assert.match(read(),/2 à localiser/);
+  assert.notEqual(civilianTarget(hadley,s).x,c.x);
+  c.state="located";assert.match(read(),/1 à rejoindre/);
+  c.state="escorted";c.aboard=true;assert.match(read(),/1 sous escorte · 1 à bord/);
+  c.aboard=false;c.state="down";assert.match(read(),/1 à relever/);
+  c.state="evacuated";assert.equal(read(),"1/2 à l’abri · 1 à localiser");
+});
+
+test("le guidage du chargeur suit les bobines restantes, la zone de pose et les soutes",()=>{
+  const s=beginWorld(hadley),v=s.vehicles.find(v=>v.kind==="loader");
+  const point=()=>loaderTarget(hadley,s,v),reels=s.freight.blockers;
+  const routes=()=>logisticsPoints(hadley,s).filter(p=>p.route.startsWith("blocker-"));
+  assert.equal(routes().length,3);assert.match(passageReadout(s),/3 bobines/);
+  for(const c of s.freight.crates)c.state="delivered";
+  assert.match(point().route,/^blocker-/);
+  reels[0].state="held";assert.equal(point().route,"clear");
+  assert.match(freightReadout(s.freight,2),/bobine 1 chargée/);
+  assert.equal(routes().length,2);
+  reels[0].state="apc";assert.match(passageReadout(s),/2 bobines.*APC · bobine 1/);
+  reels[1].x+=8;reels[2].x+=12;
+  assert.match(passageReadout(s),/dégagé/);
+  assert.equal(point().route,"apc");
+});
+
+test("l’entretien ne remplace ni le recrutement ni l’embarquement et précise la commande de chaque entrée",()=>{
+  const s=beginWorld(hadley),v=s.vehicles[0],near=nearbyAction(hadley,s);
+  const prompt=input=>fieldPrompt(input,null,near,"APC",null,maintenanceAction(hadley,s));
+  assert.doesNotMatch(prompt("keyboard"),/H ·/);
+  Object.assign(v.maintenance,{fuel:5.1,drive:85,steering:32.6});
+  assert.equal(energyReadout(maintenanceStatus(v)),"Carburant 6 % · État 33 %");
+  assert.match(prompt("keyboard"),/E · Recruter.*V · Monter.*H · Ravitailler/);
+  assert.match(prompt("touch"),/Escouade · Entretien/);
+  assert.match(prompt("pad"),/LT \/ L2 · Ravitailler/);
 });

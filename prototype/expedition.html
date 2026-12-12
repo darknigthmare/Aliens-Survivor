@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#10191a">
   <title>Expéditions · Aliens: Survivor</title>
   <link rel="stylesheet" href="./expedition-hud.css">
+  <link rel="stylesheet" href="./expedition-career.css">
 
 </head>
 <body>
@@ -46,6 +47,7 @@
     </div>
     <span id="telemetry"></span>
     <span id="vehicle-status" hidden></span>
+    <span id="vehicle-energy" hidden></span>
   </div>
   <div class="instruments">
     <div class="scope"><canvas id="radar" aria-label="Plan miniature du secteur"></canvas><p id="tracker-readout" hidden></p></div>
@@ -61,17 +63,18 @@
 <dialog id="squad-panel" aria-labelledby="squad-heading" aria-describedby="squad-summary">
   <div class="dialog-head">
     <div><span class="console-label">Liaison locale · Jeu en pause</span><h2 id="squad-heading">Escouade</h2></div>
-    <button id="squad-close">Fermer</button>
+    <div class="squad-actions"><button id="career-open" hidden>Campagne</button><button id="squad-close">Fermer</button></div>
   </div>
   <p id="squad-summary"></p>
+  <div id="squad-body">
   <div class="squad-grid">
     <section>
-      <h3>Équipiers</h3>
+      <h3>Équipiers <span id="member-tip">· Sélectionner</span></h3>
       <div id="squad-members"></div>
       <button id="squad-near" hidden></button>
       <p id="squad-feedback" role="status"></p>
     </section>
-    <section>
+    <section id="group-panel">
       <h3>Ordre collectif</h3>
       <div class="squad-orders">
         <button data-order="follow">Suivre<small>Derrière vous</small></button>
@@ -85,20 +88,48 @@
         <button data-formation="line"><i aria-hidden="true"></i>Ligne</button>
         <button data-formation="triangle"><i aria-hidden="true"></i>Triangle</button>
       </div>
+      <button data-order="rally">Rassembler toute l’équipe</button>
+    </section>
+    <section id="member-panel" hidden aria-labelledby="member-heading">
+      <h3 id="member-heading"></h3>
+      <div class="squad-orders">
+        <button data-member-order="move">Aller au point<small>Sur le plan</small></button>
+        <button data-member-order="guard">Garder une porte<small>Sur le plan</small></button>
+        <button data-member-order="follow">Suivre</button>
+        <button data-member-order="hold">Tenir</button>
+        <button data-member-order="cover">Couvrir</button>
+        <button data-member-order="retreat">Repli</button>
+        <button data-member-order="rally">Rappeler</button>
+        <button data-member-order="group">Ordre du groupe</button>
+      </div>
+      <div class="squad-actions"><button id="member-guide">Localiser</button><button id="collective-orders">Ordres collectifs</button></div>
     </section>
   </div>
+  <section id="maintenance-panel" hidden aria-labelledby="maintenance-heading">
+    <div><h3 id="maintenance-heading">Entretien</h3><p id="maintenance-status" role="status"></p></div>
+    <div class="squad-actions"><button data-service="refuel">Ravitailler</button><button data-service="repair">Réparer</button></div>
+  </section>
+  <section id="civilian-panel" hidden>
+    <div><h3>Secours civils</h3><p id="civilian-summary"></p></div>
+    <button id="civilian-guide">Guider les secours</button>
+  </section>
   <section id="transport">
     <h3>Véhicules et destinations</h3>
     <p id="cargo-summary" hidden></p>
+    <p id="passage-summary" hidden></p>
     <div id="squad-routes"></div>
-    <p class="squad-hint">Choisissez une destination ou un équipier pour le suivre sur le terrain.</p>
+    <p class="squad-hint">Sélectionnez un repère pour le suivre sur le terrain.</p>
   </section>
   <details id="pilot-guide">
-    <summary>Pilotage et secours</summary>
+    <summary>Ordres, secours et pilotage</summary>
     <p>À pied, approchez-vous en vue d’un équipier à moins de 2,8 m. Interagir permet de le recruter ou de le relever. L’ordre Tenir le laisse sur place, même si vous montez à bord.</p>
+    <p>Sélectionnez une recrue pour lui donner un ordre individuel. Sur le plan, choisissez un point libre ou une porte d’un secteur visité. Rappeler fait revenir l’équipier avant de reprendre l’ordre du groupe. Rassembler toute l’équipe annule les affectations individuelles.</p>
+    <p id="civilian-controls" hidden>À pied, lisez les balises ambrées puis secourez les civils en vue à moins de 2,8 m. Escortez-les jusqu’à l’abri vert. Ils peuvent embarquer à l’arrêt dans les transports. Revenez à pied et évacuez chaque civil à moins de 5 m de l’abri. Relevez les blessés au passage.</p>
     <p id="pilot-controls"></p>
-    <p id="loader-controls" hidden>Avec le Power Loader, placez-vous face à une caisse à 3,3 m ou moins. Immobilisez-vous puis utilisez Interagir. Rejoignez le quai ambré à moins de 3 m et répétez la manœuvre. Sur le quai, revenez à pied pour utiliser un soin si vous êtes blessé.</p>
+    <p>Pour l’entretien, descendez près du véhicule arrêté et ouvrez Escouade. H ou LT / L2 traite d’abord les pannes, puis l’énergie et les réparations.</p>
+    <p id="loader-controls" hidden>Avec le Power Loader, placez-vous face à une charge à 3,3 m ou moins. Immobilisez-vous puis utilisez Interagir. Livrez les caisses à moins de 3 m du quai pour y obtenir des soins à pied. Déplacez les bobines sur le côté pour libérer le passage sud. Face à un transport arrêté au sol, Interagir charge ou décharge sa soute.</p>
   </details>
+  </div>
 </dialog>
 <dialog id="horde-offers" aria-labelledby="horde-choice-title" hidden>
   <p id="horde-choice-source" class="console-label"></p>
@@ -122,6 +153,7 @@
       <p id="outcome" role="status"></p>
       <p id="expedition-logistics" hidden></p>
       <div class="pause-actions">
+        <button id="career-review" hidden>Dossier de campagne</button>
         <button id="resume" class="primary" autofocus>Reprendre <span aria-hidden="true">▸</span></button>
         <button id="pause-map">Carte du secteur</button>
         <button id="save">Sauvegarder</button>
@@ -151,13 +183,42 @@
     </section>
   </div>
 </dialog>
+<dialog id="career-panel" aria-labelledby="career-title">
+  <header>
+    <div><small>LV-426 &nbsp; / &nbsp; Campagne de Hadley</small><h2 id="career-title"></h2></div>
+    <button id="career-close">Fermer</button>
+  </header>
+  <section class="career-sheet">
+    <ol id="career-track" aria-label="Sorties"></ol>
+    <p id="career-brief"></p>
+    <p id="career-risk">Une perte est définitive pour cette campagne. Relevez les équipiers à terre et rassemblez l’équipe à moins de 7 m, en vue, avant d’extraire. Un retardataire revient blessé.</p>
+    <div class="career-heading"><h3>État du personnel</h3><span id="career-stores"></span></div>
+    <div id="career-roster"></div>
+    <p id="career-benefits"></p>
+    <details id="career-history"><summary>Journal des sorties</summary><ol></ol></details>
+  </section>
+  <footer>
+    <p id="career-feedback" role="status"></p>
+    <div class="career-actions">
+      <a id="career-back" href="./accueil.html?menu=1">Retour au menu</a>
+      <button id="career-cancel" hidden>Annuler</button>
+      <button class="primary" id="career-confirm" hidden>Confirmer</button>
+      <button class="primary" id="career-launch">Commencer la campagne</button>
+      <button class="primary" id="career-advance" hidden>Sortie suivante</button>
+    </div>
+  </footer>
+</dialog>
 <dialog id="atlas" class="atlas" aria-labelledby="chart-title">
   <div class="dialog-head"><div><span class="label">Cartographie</span><h2 id="chart-title">Plan du secteur</h2></div><button id="close-map">Fermer</button></div>
-  <div class="chart-options"><label>Secteur<select id="zone-select" aria-label="Secteur à examiner"></select></label><label>Destination<select id="waypoint"></select></label></div>
-  <canvas id="chart" aria-label="Plan. Glissez pour déplacer, cliquez pour placer un repère."></canvas>
-  <div class="map-toolbar"><button id="zoom-in" aria-label="Agrandir le plan">+</button><button id="zoom-out" aria-label="Réduire le plan">−</button><button id="center-map">Ma position</button><button id="fit-map">Vue entière</button></div>
-  <p class="legend"><b class="you">● Position</b> · <b class="doors">◆ Passage</b> · <b class="goal">◆ Objectif</b> · <b class="car">◆ Véhicule</b><span id="horde-legend" hidden> · <b class="goal">Caisse ambrée · coffre d’élite</b></span><span id="squad-legend" hidden> · Équipiers</span><span id="cargo-legend" hidden> · <b class="goal">Fret A / B et quai</b></span></p>
-  <p id="chart-label">Glissez pour déplacer le plan. Cliquez pour placer un repère.</p>
+  <div class="chart-options"><label>Secteur<select id="zone-select" aria-label="Secteur à examiner"></select></label><label id="waypoint-label">Destination<select id="waypoint"></select></label><p id="order-hint" hidden></p></div>
+  <canvas id="chart" tabindex="-1" aria-label="Plan. Glissez pour déplacer, cliquez pour placer un repère." aria-describedby="order-hint chart-label"></canvas>
+  <div class="map-toolbar">
+    <button id="zoom-in" aria-label="Agrandir le plan">+</button><button id="zoom-out" aria-label="Réduire le plan">−</button><button id="center-map">Ma position</button><button id="fit-map">Vue entière</button>
+    <button id="door-prev" aria-label="Porte précédente" hidden>‹</button><button id="door-next" aria-label="Porte suivante" hidden>›</button>
+    <button id="chart-order-confirm" hidden>Confirmer</button>
+  </div>
+  <p class="legend"><b class="you">● Position</b> · <b class="doors">◆ Passage</b> · <b class="goal">◆ Objectif</b> · <b class="car">◆ Véhicule</b><span id="horde-legend" hidden> · <b class="goal">Caisse ambrée · coffre d’élite</b></span><span id="squad-legend" hidden> · Équipiers</span><span id="cargo-legend" hidden> · <b class="goal">Fret, bobines et quai</b></span><span id="civilian-legend" hidden> · ? Balise · Civil · Abri</span></p>
+  <p id="chart-label" role="status">Glissez pour déplacer le plan. Cliquez pour placer un repère.</p>
 </dialog>
 <dialog id="confirm" aria-labelledby="restart-heading"><span class="label">Journal de terrain</span><h2 id="restart-heading">Recommencer cette expédition ?</h2><p>La nouvelle partie remplacera la sauvegarde de cette carte.</p><div class="map-toolbar"><button id="cancel" autofocus>Annuler</button><button id="reset">Recommencer</button></div></dialog>
 <script type="module" src="./world-view.mjs"></script>

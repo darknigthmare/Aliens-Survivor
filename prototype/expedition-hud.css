@@ -242,8 +242,10 @@ input[type=range] { width: 100%; }
 #squad-panel{
   width:min(780px,calc(100vw - 24px));padding:clamp(16px,2.4vw,27px);border-top:3px solid #b3dbca;
   background:linear-gradient(125deg,#14282b,#0d181aed 56%,#0b171b);
-  font-size:.91rem;overflow:auto;scroll-padding-block:1rem;
+  font-size:.91rem;overflow:hidden;
 }
+#squad-panel[open]{display:flex;flex-direction:column}
+#squad-body{overflow:auto;overscroll-behavior:contain;scroll-padding-block:1rem;scrollbar-color:#46635e #0c1719;scrollbar-width:thin;padding:0 4px}
 #squad-panel h2{margin-top:.25rem}
 #squad-panel h3{margin:.8rem 0 .45rem;font:600 .68rem/1.4 var(--mono);color:var(--ice);text-transform:uppercase;letter-spacing:.11em}
 #squad-summary,#cargo-summary{font:.75rem/1.45 var(--mono);color:#e2eee2}
@@ -309,4 +311,63 @@ input[type=range] { width: 100%; }
   #cargo-summary,#transport h3{display:inline-block;margin-right:.55rem}
   #pilot-guide summary{padding-top:.4rem}
   .messages #toast,.messages #prompt{font-size:.75rem;line-height:1.3;padding:.38rem .5rem}
+}
+
+/* Roster and logistics share the radio, while the close control remains in reach. */
+#vehicle-energy{display:block;color:#d4e5e0;font:.69rem/1.35 var(--mono);padding-left:.6rem;text-shadow:0 1px 3px #041110}
+#vehicle-energy.distress{color:#ffb887}
+.squad-actions{display:flex;gap:.32rem}
+#member-tip{font-weight:400;text-transform:none;letter-spacing:0}
+#member-panel h3{color:var(--signal)}
+#member-panel .squad-actions,[data-order=rally]{margin-top:.35rem;width:100%}
+#member-panel .squad-actions button{flex:auto}
+#squad-panel :is([data-member-order=move],[data-member-order=guard],#civilian-guide,#career-open){color:#ffe1a3;border-color:#96794e}
+#squad-members button strong,#squad-members button small{margin-right:.45rem}
+#squad-panel :is(#maintenance-panel,#civilian-panel){
+  display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap;
+  border-top:1px solid var(--line);margin-top:.78rem;padding-top:.78rem;
+}
+#squad-panel :is(#maintenance-panel,#civilian-panel) h3{margin:0 0 .26rem}
+#maintenance-status,#civilian-summary,#passage-summary{font:.74rem/1.45 var(--mono);color:#c3d6d1;white-space:pre-line}
+#civilian-summary{color:#a6e9d8}
+#squad-panel :is(#civilian-guide,[data-service]){font-size:.8rem}
+#atlas[data-assignment] .legend{display:none}
+#atlas[data-assignment] .chart-options{align-items:center}
+#atlas[data-assignment] .map-toolbar button{min-width:40px;min-height:40px}
+#atlas[data-assignment] #chart:focus-visible{outline:1px solid var(--signal)}
+#chart-order-confirm{margin-left:auto;background:#efd198;color:#111d1d;font-weight:bold}
+#order-hint,#atlas[data-assignment] #chart-label{font:.78rem/1.45 var(--mono);color:#c5dcd5}
+#atlas[data-assignment] #chart-label{color:var(--signal)}
+@media(max-width:620px){
+  #squad-panel .console-label{letter-spacing:.07em;font-size:.57rem}
+  #squad-panel .dialog-head button{font-size:.75rem}
+  #squad-panel .dialog-head{flex-wrap:wrap}
+  #squad-panel :is(#maintenance-panel,#civilian-panel){margin-top:.58rem;padding-top:.58rem}
+  #civilian-guide,#maintenance-panel .squad-actions{width:100%}
+  #maintenance-panel button{flex:1}
+  #squad-panel :is(#maintenance-status,#civilian-summary,#passage-summary){font-size:.68rem}
+  #squad-panel #maintenance-status{font-size:.65rem}
+  #vehicle-energy{font-size:.65rem}
+  #atlas[data-assignment]{padding:14px}
+  #atlas[data-assignment] h2{font-size:1.23rem}
+  #atlas[data-assignment] .chart-options{grid-template-columns:1fr;gap:0}
+  #atlas[data-assignment] .map-toolbar{gap:4px}
+  #atlas[data-assignment] .map-toolbar button{padding:.35rem;font-size:.81rem}
+  #atlas[data-assignment] #chart-order-confirm{flex:auto}
+  #atlas[data-assignment=guard] #fit-map{display:none}
+}
+@media(max-height:520px) and (min-width:621px){
+  #squad-panel :is(#maintenance-panel,#civilian-panel){margin-top:.45rem;padding-top:.45rem}
+  #squad-summary{left:36%;font-size:.65rem}
+  #squad-panel:has(#career-open:not([hidden])) #squad-summary{position:static}
+  #atlas[data-assignment]{padding:.58rem .85rem}
+  #atlas[data-assignment] .label{display:none}
+  #atlas[data-assignment] h2{font-size:1.3rem}
+  #atlas[data-assignment] .dialog-head button{padding:.33rem .65rem}
+  #atlas[data-assignment] .chart-options{margin:.32rem 0}
+  #atlas[data-assignment] .chart-options label{display:flex;align-items:center;gap:.55rem}
+  #atlas[data-assignment] select{margin:0;padding:.35rem}
+  #atlas[data-assignment] #chart{height:max(120px,calc(100dvh - 211px))}
+  #atlas[data-assignment] .map-toolbar{margin:.32rem 0}
+  #order-hint,#atlas[data-assignment] #chart-label{font-size:.7rem}
 }

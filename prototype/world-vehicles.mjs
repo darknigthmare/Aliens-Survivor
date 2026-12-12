@@ -1,4 +1,5 @@
 // Distances use world metres. Speeds, handling and weapon values are expedition game rules.
+import {newMaintenance,validMaintenance,travelWear,impactVehicle,driveFactor,steeringFactor} from "./world-maintenance.mjs";
 export const VEHICLE_TYPES = Object.freeze({
   apc: {label:"APC M577", length:9.2, width:3.65, forward:33, reverse:8, acceleration:10, brake:18, turn:1.25, interval:.22, shotSpeed:86, damage:28},
   loader: {label:"Power Loader", length:2.4, width:1.9, forward:4.2, reverse:2, acceleration:5, brake:9, turn:2},
@@ -9,7 +10,7 @@ const TAU=2*Math.PI, BOARD_SPEED=.65;
 
 export function makeVehicle(def) {
   return {kind:def.kind, zone:def.zone, x:def.x, y:def.y, heading:def.heading ?? 0,
-    speed:0, airborne:false, cooldown:0, flash:0,...(def.kind==="loader"?{stride:0}:{})};
+    speed:0, airborne:false, cooldown:0, flash:0,maintenance:newMaintenance(),...(def.kind==="loader"?{stride:0}:{})};
 }
 
 // Distance to the footprint, in metres. A point inside the hull has zero clearance.
@@ -50,6 +51,7 @@ function diskBlocked(v,zone,x,y,r,blocked,vehicles) {
   if(x<r || y<r || x>zone.w-r || y>zone.h-r || blocked?.(x,y,r)) return true;
   const cargo=blocked?.cargo;
   if(cargo && Math.hypot(cargo.x-x,cargo.y-y)<r+LOADER_LOAD.radius) return true;
+  if(blocked?.obstacles?.some(o=>Math.hypot(o.x-x,o.y-y)<r+LOADER_LOAD.radius)) return true;
   for(const [left,top,w,h] of zone.walls??[]) {
     const dx=Math.max(left-x,0,x-left-w),dy=Math.max(top-y,0,y-top-h);
     if(dx*dx+dy*dy<r*r) return true;
@@ -67,6 +69,7 @@ function canOccupy(v,zone,x,y,heading,airborne,blocked,vehicles,loaded=false) {
   if (airborne) return v.kind==="dropship";
   const cargo=blocked?.cargo;
   if(cargo && clearance(cargo.x-x,cargo.y-y,cos,sin,a,b)<LOADER_LOAD.radius) return false;
+  if(blocked?.obstacles?.some(o=>clearance(o.x-x,o.y-y,cos,sin,a,b)<LOADER_LOAD.radius)) return false;
 
   // Check the oriented vehicle envelope against axis-aligned walls, including wing tips.
   for (const [left,top,width,height] of zone.walls ?? []) {
@@ -94,7 +97,7 @@ export function vehicleFits(v,zone,vehicles=[],loaded=false) {
 
 export function validVehicle(v,def,zone) {
   if(!v || !def || !zone?.exterior || v.kind!==def.kind || v.zone!==def.zone || v.zone!==zone.id ||
-     !Object.hasOwn(VEHICLE_TYPES,v.kind) || typeof v.airborne!=="boolean" ||
+     !Object.hasOwn(VEHICLE_TYPES,v.kind) || typeof v.airborne!=="boolean" || !validMaintenance(v.maintenance) ||
      ![v.x,v.y,v.speed,v.heading,v.cooldown,v.flash].every(Number.isFinite)) return false;
   const k=VEHICLE_TYPES[v.kind];
   const maxFlash=v.kind==="loader" ? .18 : .095;
@@ -109,6 +112,7 @@ export function validVehicle(v,def,zone) {
 
 export function toggleFlight(v,zone,blocked,vehicles=[]) {
   if(v.kind!=="dropship" || !zone.exterior || Math.abs(v.speed)>2) return false;
+  if(!v.airborne && !v.maintenance.fuel) return false;
   // Lift vertically out of a legacy APC overlap, never land on it.
   const ground=v.airborne ? vehicles : vehicles.filter(other=>other.kind!=="apc");
   if(!canOccupy(v,zone,v.x,v.y,v.heading,false,blocked,ground)) return false;
@@ -124,25 +128,32 @@ const axis=value=>Math.max(-1,Math.min(1,Number(value)||0));
 function moveTick(v,input,dt,zone,blocked,vehicles) {
   const k=VEHICLE_TYPES[v.kind], loader=v.kind==="loader", loaded=loader && !!input.loaded;
   const forward=input.brake?0:axis(input.forward);
-  const target=forward*(forward<0?k.reverse:k.forward)*(loaded ? .65 : 1);
+  const target=forward*(forward<0?k.reverse:k.forward)*(loaded ? .65 : 1)*driveFactor(v.maintenance);
   const slowing=v.speed*target<=0 || Math.abs(target)<Math.abs(v.speed);
   const change=(input.brake?k.brake*1.7:slowing?k.brake:k.acceleration)*dt;
   v.speed+=Math.sign(target-v.speed)*Math.min(Math.abs(target-v.speed),change);
 
   const steering=loader||v.airborne?1:Math.sign(v.speed)*Math.min(1,Math.abs(v.speed)/3);
-  const turn=axis(input.turn)*k.turn*steering*dt*(loaded ? .75 : 1),angle=v.heading+turn;
+  const turn=axis(input.turn)*k.turn*steering*dt*(loaded ? .75 : 1)*steeringFactor(v.maintenance),angle=v.heading+turn;
+  let radians=0,metres=0;
   if (turn && canOccupy(v,zone,v.x,v.y,angle,v.airborne,blocked,vehicles,loaded)) {
     v.heading=Math.atan2(Math.sin(angle),Math.cos(angle));
-    if(loader) v.stride=(v.stride+Math.abs(turn)*2)%TAU;
+    radians=Math.abs(turn);
+    if(loader) v.stride=(v.stride+radians*2)%TAU;
   }
-  if (!v.speed) return;
-  const nx=v.x+Math.cos(v.heading)*v.speed*dt, ny=v.y+Math.sin(v.heading)*v.speed*dt;
-  if (canOccupy(v,zone,nx,ny,v.heading,v.airborne,blocked,vehicles,loaded)) {
-    v.x=nx;v.y=ny;
-    // A pair of alternating steps covers 1.6 m. Reverse plays the same cycle back.
-    if(loader) v.stride=(v.stride+TAU+v.speed*dt*TAU/1.6)%TAU;
+  if (v.speed) {
+    const nx=v.x+Math.cos(v.heading)*v.speed*dt, ny=v.y+Math.sin(v.heading)*v.speed*dt;
+    if (canOccupy(v,zone,nx,ny,v.heading,v.airborne,blocked,vehicles,loaded)) {
+      v.x=nx;v.y=ny;
+      metres=Math.abs(v.speed)*dt;
+      // A pair of alternating steps covers 1.6 m. Reverse plays the same cycle back.
+      if(loader) v.stride=(v.stride+TAU+v.speed*dt*TAU/1.6)%TAU;
+    } else {
+      impactVehicle(v,k);
+      v.speed=0;
+    }
   }
-  else v.speed=0;
+  travelWear(v,metres,radians,dt,loaded);
 }
 
 export function stepVehicle(v,input,dt,zone,blocked,vehicles=[]) {
@@ -210,8 +221,54 @@ export function loadVehicleArt() {
   return art;
 }
 
+// Damage follows the affected end of the chassis. Fixed marks stay legible in
+// reduced-motion mode and do not replay a collision when a save is loaded.
+function drawServiceMarks(ctx,v) {
+  const m=v.maintenance;
+  if(!m || (m.drive>=85 && m.steering>=85 && m.fuel>20)) return;
+  const {length,width}=VEHICLE_TYPES[v.kind];
+  const size=Math.max(.22,Math.min(.7,width*.16));
+  ctx.save();
+  ctx.translate(v.x,v.y);
+  ctx.rotate(v.heading);
+  for(const end of [-1,1]) {
+    const integrity=end<0?m.drive:m.steering;
+    if(integrity>=85) continue;
+    ctx.save();
+    ctx.translate(end*length*.32,end*width*.24);
+    ctx.scale(size,size);
+    ctx.fillStyle="#130f0ae0";
+    ctx.beginPath();ctx.ellipse(0,0,1.3,1,.3,0,TAU);ctx.fill();
+    ctx.strokeStyle=!integrity?"#ff8b67":integrity<35?"#ffbd56":"#d6b38a";
+    ctx.lineWidth=!integrity ? .42 : .25;
+    ctx.beginPath();
+    ctx.moveTo(-.7,-.65);ctx.lineTo(.7,.65);
+    if(!integrity) {ctx.moveTo(-.7,.65);ctx.lineTo(.7,-.65);}
+    else {ctx.moveTo(.05,-.65);ctx.lineTo(.85,.08);}
+    ctx.stroke();
+    ctx.restore();
+  }
+  if(m.fuel<=20) {
+    ctx.translate(-length*.23,width*.36);
+    ctx.scale(size,size);
+    ctx.fillStyle="#101816";
+    ctx.fillRect(-1.5,-.85,3,1.7);
+    ctx.strokeStyle=m.fuel?"#f6c362":"#ff8b67";
+    ctx.lineWidth=.2;
+    ctx.strokeRect(-1.1,-.55,2,.95);
+    ctx.fillStyle=ctx.strokeStyle;
+    ctx.fillRect(1,-.28,.25,.42);
+    if(m.fuel) ctx.fillRect(-.9,-.35,.35,.55);
+  }
+  ctx.restore();
+}
+
 export function drawVehicle(ctx,v,art,operation) {
-  if(v.kind==="loader")return drawLoader(ctx,v,LOADER_LOAD.offset,operation);
+  if(v.kind==="loader"){
+    drawLoader(ctx,v,LOADER_LOAD.offset,operation);
+    drawServiceMarks(ctx,v);
+    return;
+  }
   const k=VEHICLE_TYPES[v.kind], image=art[v.kind];
   ctx.save();
   ctx.translate(v.x,v.y);
@@ -246,4 +303,5 @@ export function drawVehicle(ctx,v,art,operation) {
     ctx.lineTo(k.length/2+1.8,side);ctx.lineTo(k.length/2,side+.25);ctx.fill();
   }
   ctx.restore();
+  drawServiceMarks(ctx,v);
 }

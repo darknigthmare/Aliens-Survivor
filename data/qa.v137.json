@@ -1,0 +1,116 @@
+{
+  "version": "1.37",
+  "date": "2026-12-12",
+  "reference": "2a77b95cf86260626afec51cee58cb474da76421",
+  "scope": "BL-COH-109 à 118. Campagne de Hadley, ordres individuels, escortes, opérations de levage et entretien.",
+  "node": {
+    "command": "node --test --test-isolation=none prototype/*.test.mjs",
+    "version": "v24.22.3",
+    "summary": {
+      "tests": 803,
+      "pass": 803,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "subset137": 65
+  },
+  "validators": {
+    "python": "3.12.14",
+    "passed": 53,
+    "command": "python3 scripts/validate_career_v137.py",
+    "registry": "data/prototype-v137.json",
+    "umbrella": "scripts/validate_prototype_v121.py"
+  },
+  "simulation": {
+    "report": "data/career-simulation.v137.json",
+    "script": "scripts/sim_career_v137.mjs",
+    "hz": [
+      30,
+      60
+    ],
+    "tours": 2,
+    "shifts": 6,
+    "restores": 32,
+    "fullSquadExtractions": 6,
+    "horde": {
+      "report": "data/horde-regression.v137.json",
+      "script": "scripts/sim_solo_v136.mjs",
+      "runs": 24,
+      "restores": 116,
+      "completed": 23,
+      "withThree": 17,
+      "withTwo": 1,
+      "alone": 5,
+      "losses": 1
+    },
+    "cost": "data/escort-cost.v137.json"
+  },
+  "browser": {
+    "chromium": "156.0.8078.79",
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        844,
+        390
+      ]
+    ],
+    "web": "data/rescue-browser.v137.json",
+    "offline": "data/rescue-offline.v137.json",
+    "script": "scripts/test_rescue_v137.cjs",
+    "routesPassed": 6,
+    "webCaptures": 72,
+    "standaloneCaptures": 69,
+    "regressions": {
+      "test_gameplay_v133.cjs": 27,
+      "test_world_gate_v133.cjs": 18,
+      "test_expedition_v134.cjs": {
+        "web": 3,
+        "standalone": 3
+      },
+      "test_solo_v136.cjs": {
+        "web": 3
+      },
+      "test_offline_bundle.cjs": {
+        "rows": 15,
+        "endlessRows": 3,
+        "huntRows": 3,
+        "chestRows": 3,
+        "protocolRows": 3,
+        "gateRows": 6
+      },
+      "test_offline_launcher.cjs": [
+        "Aliens-Survivor-Accueil.html",
+        "Aliens-Survivor.html",
+        "Aliens-Survivor-Expeditions.html",
+        "Aliens-Survivor-Marine.html",
+        "Aliens-Survivor-Creatures.html"
+      ]
+    }
+  },
+  "package": {
+    "sha256": "eb60c4ef10af6a3b22904a66d9fa66b342864a1fee24582245eece9c532bcec1",
+    "standaloneHtmlSha256": {
+      "Aliens-Survivor-Accueil.html": "cd7877372818ea38e1aaea94c0ede46a9342a1e7e73b00b866a874b94461f15d",
+      "Aliens-Survivor-Creatures.html": "978efb0a7b2ef85565b98441776119af6eaf1d1643506ed0ad2a98c96e641c71",
+      "Aliens-Survivor-Expeditions.html": "0a9da436f696a8de470b954ca153786217e0d3e7b42976dc513f632653446bdd",
+      "Aliens-Survivor-Marine.html": "35b2e0e502c152423541486d64076e88d46ea7c28d4dc3d1d3bd8470d0616b08",
+      "Aliens-Survivor.html": "7652cd41b2b808b8677db7477235427b1866e0e1016e559d03086e7332ab1cc3"
+    },
+    "launcherSha256": "603a85bdc49f8af0fc6d24e8e73e72ed6a77e6f9410207fca68a75db96ec3ad4"
+  },
+  "limits": [
+    "Campagne complète pilotée par commandes dans le moteur, avec accès aux positions. Les essais du navigateur jouent la première sortie et le début de la deuxième.",
+    "Chromium automatisé avec tactile et manette simulés. Des sauvegardes préparées servent aux ordres de porte, aux pannes et aux manutentions.",
+    "HTML autonome chargé sur HTTP local avant déconnexion à chaque ouverture, hors protocole file. Le ZIP extrait a aussi été testé avec son lanceur Python.",
+    "Les durées de calcul des équipiers excluent le rendu et les mouvements de la horde. Les mesures sur appareil physique, les essais humains et la revue artistique 1:1 restent à faire."
+  ]
+}

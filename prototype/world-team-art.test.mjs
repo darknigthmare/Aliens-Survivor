@@ -4,7 +4,7 @@ import {beginWorld,getZone,interact,encodeWorld} from "./world-engine.mjs";
 import {hadley} from "./world-hadley.mjs";
 import {drawVehicle,LOADER_LOAD} from "./world-vehicles.mjs";
 import {cameraFor,mapProjection} from "./world-render.mjs";
-import {drawSquad,expeditionPins} from "./world-team-art.mjs";
+import {drawAssignments,drawSquad,expeditionPins} from "./world-team-art.mjs";
 import {drawFreight} from "./world-freight-art.mjs";
 
 const sprite=id=>({id,complete:true,naturalWidth:512});
@@ -75,7 +75,10 @@ test("plan et mini-carte séparent les repères sans déplacer les points, le qu
   const s=beginWorld(hadley),zone=getZone(hadley,s.zone);
   const pins=(w,h,view)=>expeditionPins(hadley,s,zone,w,h,mapProjection(zone,w,h,view));
   for(const list of [pins(820,460),pins(164,140,{x:s.player.x,y:s.player.y,zoom:10})]){
-    assert.equal(list.length,9);
+    assert.equal(list.length,15);
+    assert.deepEqual(list.filter(p=>p.kind==="civilian").map(p=>p.point.route),["civilian-mina","civilian-ivo"]);
+    assert.deepEqual(list.filter(p=>p.kind==="blocker").map(p=>p.point.id),["1","2","3"]);
+    assert.equal(list.filter(p=>p.kind==="shelter").length,1);
     for(const [index,p] of list.entries()){
       assert.ok(list.slice(0,index).every(q=>Math.hypot(p.x-q.x,p.y-q.y)>=14));
       if(p.kind==="loader")assert.equal(p.point,s.vehicles.at(-1));
@@ -85,7 +88,7 @@ test("plan et mini-carte séparent les repères sans déplacer les points, le qu
   const camera=cameraFor(zone,s,800,400);
   assert.equal(camera.scale,22);
   const labels=()=>paint(ctx=>drawFreight(ctx,hadley,s,camera,freightCase))
-    .filter(([op])=>op==="fillText").map(([,text])=>text);
+    .filter(([op,text])=>op==="fillText"&&/^(QUAI |[AB]$)/.test(text)).map(([,text])=>text);
   assert.deepEqual(labels(),["QUAI · 0 SOIN","A","B"]);
   interact(hadley,s);
   assert.deepEqual(pins(820,460).filter(p=>p.kind==="crate").map(p=>p.point.id),["B"]);
@@ -93,4 +96,20 @@ test("plan et mini-carte séparent les repères sans déplacer les points, le qu
   s.vehicles[s.seat].x=hadley.freight.dock.x-2;
   interact(hadley,s);
   assert.deepEqual(labels(),["QUAI · 1 SOIN","B"]);
+});
+
+test("le plan conserve la destination d’un ordre et masque un équipier perdu de la carrière",()=>{
+  const s=beginWorld(hadley),zone=getZone(hadley,s.zone),camera=cameraFor(zone,s,640,380);
+  const projection=mapProjection(zone,640,380),m=s.squad.members[0];
+  m.recruited=true;m.task={order:"guard",zone:s.zone,x:1011,y:441};
+  const marks=()=>paint(ctx=>drawAssignments(ctx,s,zone,projection));
+  assert.ok(marks().some(([op,x,y])=>op==="translate"&&x===projection.ox+m.task.x*projection.scale&&
+    y===projection.oy+m.task.y*projection.scale));
+  assert.ok(marks().some(([op])=>op==="rect"));
+  m.task.order="move";assert.ok(marks().some(([op])=>op==="lineTo"));
+  s.career={roster:{marine:{lost:true}}};m.recruited=false;
+  assert.deepEqual(marks(),[]);
+  assert.equal(expeditionPins(hadley,s,zone,640,380,projection).some(pin=>pin.kind==="marine"),false);
+  assert.deepEqual(images(paint(ctx=>drawSquad(ctx,s,zone,camera,marine,true))),
+    ["idle","service_pistol","idle","tracker_read"]);
 });

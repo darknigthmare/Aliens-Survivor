@@ -1,6 +1,9 @@
 import {readExpeditionPad,steerDialog} from "./expedition-pad.mjs";
-import {fieldPrompt,freightReadout,loaderTarget,logisticsPoints,orderName,pilotInstructions,roleName,squadReadout,vehicleReadout} from "./expedition-briefing.mjs";
-import {commandSquad,nearbySquad,squadSummary} from "./world-squad.mjs";
+import {civilianReadout,energyReadout,fieldPrompt,freightReadout,loaderTarget,logisticsPoints,orderName,passageReadout,pilotInstructions,roleName,roster,squadReadout,vehicleReadout} from "./expedition-briefing.mjs";
+import {assignmentPoint,assignmentLabel,shiftAssignment,drawAssignment} from "./expedition-assignment.mjs";
+import {commandSquad,memberLost,nearbySquad,orderMember,squadSummary} from "./world-squad.mjs";
+import {civilianPoints,civilianSummary,civilianTarget} from "./world-civilians.mjs";
+import {maintenanceAction,maintenanceStatus,serviceVehicle} from "./world-maintenance.mjs";
 import {freightHint,freightCount} from "./world-freight.mjs";
 import {expeditionPins} from "./world-team-art.mjs";
 import {bindFullscreen} from "./display-mode.mjs";
@@ -25,11 +28,13 @@ import {loadProfile,saveProfile,recordPlaceDossiers,PROFILE_KEY,PROFILE_BACKUP_K
 import {worldAccess} from "./progression.mjs";
 import {worldDossier,zoneDossier} from "./dossier-sheets.mjs";
 import {hordeOrders,hordeClock} from "./horde-navigation.mjs";
+import {CAREER_KEY,SHIFTS,startCareer,advanceCareer,careerFinished,trainMember,writeCareer} from "./world-career.mjs";
+import {careerConsole} from "./expedition-career.mjs";
 
 prepareOfflineNavigation(()=>{
   const results = {};
   for (const site of worlds.filter(site => site.id === "hadley" || site.id === "lv223" || site.id === "auriga" || site.id === "renaissance")) {
-    const run = world === site && !saveProblem ? s : decodeWorld(localStorage.getItem(key(site.id)), site);
+    const run = !campaignMode && world === site && !saveProblem ? s : decodeWorld(localStorage.getItem(key(site.id)), site);
     results[site.id] = run && (run.tick > 0 || run.result !== "playing") ? run.result : "new";
   }
   return results;
@@ -39,7 +44,11 @@ const worlds=[hadley,hadleyHorde,...otherWorlds], $=id=>document.getElementById(
 function accessProfile(){try{return loadProfile(localStorage).profile;}catch{return loadProfile(null).profile;}}
 let profile=accessProfile(),activeAccess={allowed:true,reason:"",legacyResume:false},accessNotice="";
 const worldGate=(site,run=null)=>worldAccess(profile,site.id,{legacyResume:run?.worldId===site.id&&run.accessVersion===LEGACY_WORLD_ACCESS_VERSION});
-const firstWorld=worlds.find(w=>w.id===new URL(location.href).searchParams.get("monde"))||hadley;
+const query=new URL(location.href).searchParams;
+const firstWorld=worlds.find(w=>w.id===query.get("monde"))||hadley;
+const campaignMode=firstWorld===hadley&&query.get("campagne")==="1";
+const careerUI=careerConsole(careerAction);
+let awaitingLaunch=false;
 const screen=$("screen"),ctx=screen.getContext("2d"),keys=new Set(),touches=new Map(),art=loadWorldArt(firstWorld);
 const pauseMenu=$("field-pause");
 const squadPanel=$("squad-panel");
@@ -50,8 +59,48 @@ let saveBaseline=null, saveProblem="", storageFailed=false;
 let receipt=null,wasHolding=false,shownRecipes="",shownChests="";
 let world,s,camera,paused=false,choice="next",custom=null,points=[],lastTime=0,acc=0,lastHud=0,lastSave=0,toastUntil=0,pointer=null,mouseFire=false;
 const key=id=>"aliens-survivor-expedition-1-"+id;
-function savedWorld(site){try{const raw=localStorage.getItem(key(site.id));return {raw,run:raw===null?null:decodeWorld(raw,site)};}catch{return {raw:null,run:null};}}
+const slot=site=>campaignMode&&site===hadley?CAREER_KEY:key(site.id);
+function savedWorld(site){
+  try{
+    const raw=localStorage.getItem(slot(site)),run=raw===null?null:decodeWorld(raw,site);
+    return {raw,run:!!run?.career===(slot(site)===CAREER_KEY)?run:null};
+  }catch{return {raw:null,run:null};}
+}
+function openCareer(){
+  if(!s.career||saveProblem)return;
+  clearInputs();acc=0;
+  careerUI.paint(world,s,awaitingLaunch);
+}
+function careerAction(action,id,skill){
+  if(!s.career||saveProblem&&!(action==="reset"&&saveProblem==="invalid"))return;
+  const next=action==="reset"?startCareer(world):action==="advance"?advanceCareer(world,s):
+    action==="train"?structuredClone(s):awaitingLaunch?s:null;
+  if(!next||action==="train"&&!trainMember(next,id,skill))return;
+  try{
+    const status=writeCareer(localStorage,world,next,saveBaseline);
+    if(status==="changed"){
+      careerUI.panel.close();protectSave("changed");return;
+    }
+    if(status!=="saved")throw Error("Invalid campaign state");
+  }catch{
+    const error="Journal indisponible. Libérez de l’espace ou autorisez le stockage, puis réessayez.";
+    if(careerUI.panel.open)careerUI.error(error);else note(error);
+    return;
+  }
+  if(action==="train"){
+    const member=team=>team.squad.members.find(m=>m.id===id);
+    s.career=next.career;member(s).hp=member(next).hp;
+    if(squadPanel.open)squadControls();
+    saveBaseline=encodeWorld(s);hud();
+    careerUI.paint(world,s,false,skill==="heal"?"Blessure traitée.":"Spécialisation enregistrée.");
+    return;
+  }
+  careerUI.panel.close();load(world,false,true);
+  note(SHIFTS[s.career.stage].title+" · E pour recruter au départ");
+}
+$("career-open").onclick=$("career-review").onclick=openCareer;
 function refreshWorldChoices(){
+  if(campaignMode){$("world-access-note").hidden=true;return;}
   const freshHorde=worldGate(hadleyHorde);
   if(freshHorde.allowed)accessNotice="";
   for(const opt of $("world-select").options){
@@ -78,9 +127,9 @@ function protectSave(reason){
   saveProblem=reason;paused=true;clearInputs();hud();
 }
 function persist(report=false){
-  if(saveProblem||!checkWorldAccess())return;
+  if(awaitingLaunch||saveProblem||!checkWorldAccess())return;
   try{
-    const id=key(world.id);
+    const id=slot(world);
     if(localStorage.getItem(id)!==saveBaseline){protectSave("changed");return;}
     const settle=world.horde && s.result!=="playing" && !receipt;
     if(settle)prepareExpeditionReceipt(localStorage,s);
@@ -95,6 +144,7 @@ function persist(report=false){
   }
 }
 function load(worldNext,reset=false,reload=false){
+  if(campaignMode&&worldNext!==hadley)return false;
   profile=accessProfile();
   const saved=savedWorld(worldNext),gate=worldGate(worldNext,reset?null:saved.run);
   if(!gate.allowed){
@@ -103,17 +153,29 @@ function load(worldNext,reset=false,reload=false){
   }
   if(s&&!reset&&!reload)persist();
   world=worldNext;const restored=reset?null:saved.run;activeAccess=gate;accessNotice="";
+  careerUI.panel.close();
   squadPanel.close();
   pauseMenu.close();
   $("pause-feedback").textContent="";
   $("toast").textContent="";toastUntil=0;
   saveProblem="";saveBaseline=null;
   saveBaseline=saved.raw;
-  s=restored||beginWorld(world);choice="next";custom=null;paused=false;pointer=null;acc=0;
+  s=restored||(campaignMode?startCareer(world):beginWorld(world));choice="next";custom=null;paused=false;pointer=null;acc=0;
+  awaitingLaunch=campaignMode&&saved.raw===null;
+  $("career-review").hidden=!campaignMode;
+  $("world-select").hidden=document.querySelector('label[for="world-select"]').hidden=campaignMode;
+  if(campaignMode){
+    $("restart").textContent="Nouvelle campagne";
+    $("restart-heading").textContent="Effacer cette campagne ?";
+    $("confirm").querySelector("p").textContent="La nouvelle campagne remplacera les trois sorties, l’expérience, les spécialisations et les pertes de cette équipe. L’exploration libre restera intacte.";
+    $("reset").textContent="Effacer et recommencer";
+  }
   receipt=null;wasHolding=false;shownRecipes="";shownChests=s.horde?.rewards.chests.map(c=>c.id).join()??"";
   $("horde-legend").hidden=!world.horde;
   $("squad").hidden=$("squad-legend").hidden=!s.squad;
   $("cargo-legend").hidden=$("loader-controls").hidden=!s.freight;
+  $("civilian-legend").hidden=$("civilian-controls").hidden=!s.civilians;
+  $("career-open").hidden=!s.career;
   $("pilot-controls").textContent=pilotInstructions(s.vehicles);
   document.querySelector('[data-hold="fire"]').hidden=!!world.unarmed||!!world.horde;
   document.querySelector('[data-hold="fire"]').textContent=world.survey?"Sonde PUP":"Tirer";
@@ -126,19 +188,22 @@ function load(worldNext,reset=false,reload=false){
     :standardCommands;
   $("field-pad-commands").textContent=world.horde?"Manette · Stick gauche pour avancer, RB / R1 pour courir. A / Croix pour interagir et valider, croix directionnelle pour choisir. B / Rond referme le coffre ou pilote le décollage. X / Carré pour embarquer, Y / Triangle pour le détecteur, Affichage / Create pour le plan et Menu / Options pour la pause.":standardPadCommands;
   if(s.squad){
-    $("field-commands").textContent+=" R ouvre l’escouade et les repères de transport. À pied, E recrute ou secourt un équipier. Maintenez Maj au volant pour freiner."+
+    $("field-commands").textContent+=" R ouvre les ordres et les repères. Sélectionnez une recrue pour lui donner une consigne. À pied, E recrute ou porte secours, H entretient le véhicule proche. Maintenez Maj au volant pour freiner."+
       (s.freight?" Avec le Power Loader, E charge une caisse ou la dépose. Le quai fournit des soins à pied.":"");
-    $("field-pad-commands").textContent+=" LB / L1 ouvre l’escouade. A / Croix recrute ou porte secours. Maintenez RB / R1 pour freiner.";
+    $("field-pad-commands").textContent+=" LB / L1 ouvre l’escouade. A / Croix recrute ou porte secours. LT / L2 entretient le véhicule à pied. Maintenez RB / R1 pour freiner.";
   }
   shownOffers="";
   clearInputs();$("run").setAttribute("aria-pressed","false");$("world-select").value=world.id;$("world-name").textContent=world.name;$("description").textContent=world.description;
+  if(s.career)$("description").textContent=SHIFTS[s.career.stage].brief;
   const url=new URL(location.href);url.searchParams.set("monde",world.id);
+  if(!campaignMode)url.searchParams.delete("campagne");
   try{history.replaceState(null,"",url);}catch{}
   $("zone-select").replaceChildren();for(const z of world.zones)option($("zone-select"),z.id,z.name);
   destinations();refreshWorldChoices();
   if(!reset && saveBaseline!==null && !restored)protectSave("invalid");
   else if(reset || (world.horde && s.result!=="playing"))persist();
   else if(restored)note(restored.result==="playing"?"Expédition reprise.":"Bilan de l’expédition.");
+  if(awaitingLaunch)openCareer();
   hud();
   return true;
 }
@@ -146,30 +211,47 @@ function chestPoints(){
   return s.horde?.rewards.chests.map(c=>({...c,label:"Coffre d’élite "+c.id}))??[];
 }
 function destinations(){
+  const previousRoute=points[Number(choice)]?.route;
   points=[];
   for(const [i,v] of s.vehicles.entries())points.push({zone:v.zone,x:v.x,y:v.y,label:VEHICLE_TYPES[v.kind].label,vehicle:i,route:v.kind});
-  points.push(...logisticsPoints(world,s));
-  for(let i=0;!world.horde && i<world.objectives.length;i++)if(!s.checked.includes(i))points.push(objectivePoint(world,s,i));
+  points.push(...logisticsPoints(world,s),...civilianPoints(world,s));
+  for(let i=0;!world.horde && i<world.objectives.length;i++){
+    if(s.career&&(s.career.stage!==2||i>0))break;
+    if(!s.checked.includes(i))points.push(objectivePoint(world,s,i));
+  }
   for(const zone of world.zones)for(const lm of zone.landmarks||[])points.push({...lm,zone:zone.id});
   points.push(world.extraction,...chestPoints());
   const select=$("waypoint"),previous=select.selectedOptions[0]?.textContent;
   select.replaceChildren();option(select,"next",world.horde?"Repli vers la plateforme":"Suivre les objectifs");
+  if(civilianTarget(world,s))option(select,"rescue","Guider les secours civils");
+  else if(choice==="rescue")choice="next";
   points.forEach((p,i)=>option(select,String(i),p.label+" · "+getZone(world,p.zone).name));
   if(custom)option(select,"custom","Repère personnel");
-  if(choice!=="next" && choice!=="custom"){
+  if(previousRoute){
+    const index=points.findIndex(p=>p.route===previousRoute);
+    choice=index<0?"next":String(index);
+  }else if(choice!=="next" && choice!=="custom" && choice!=="rescue"){
     const idx=[...select.options].find(o=>o.textContent===previous);choice=idx?.value||"next";
   }
   select.value=choice;
 }
 function target(){
   if(choice==="custom"&&custom)return custom;
+  if(choice==="rescue")return civilianTarget(world,s)??nextGoal(world,s);
   if(choice==="next"){
+    if(s.career)return nextGoal(world,s);
     const cargo=loaderTarget(world,s,activeVehicle(s));
     if(cargo)return cargo;
   }
   const p=choice==="next"?nextGoal(world,s):points[Number(choice)];
   if(!p)return world.extraction;
-  if(p.member!==undefined)return {...p,...s.squad.members.find(m=>m.id===p.member)};
+  if(p.member!==undefined){
+    const member=s.squad.members.find(m=>m.id===p.member);
+    return member&&!memberLost(s,member)?{...p,...member}:nextGoal(world,s);
+  }
+  if(p.route?.startsWith("civilian-")){
+    return civilianPoints(world,s).find(c=>c.route===p.route)??civilianTarget(world,s)??nextGoal(world,s);
+  }
   return p.vehicle===undefined?p:{...p,...s.vehicles[p.vehicle]};
 }
 function direction(){
@@ -179,50 +261,108 @@ const meters=n=>n>=1000?(n/1000).toLocaleString("fr-FR",{maximumFractionDigits:2
 const textAt=(id,value)=>{const node=$(id);if(node.textContent!==value)node.textContent=value;};
 function routeTo(route){
   const index=points.findIndex(p=>p.route===route);
-  choice=index<0?"next":String(index);
+  choice=route==="rescue"?"rescue":index<0?"next":String(index);
   $("waypoint").value=choice;
   closeSquad();hud();
 }
 function squadHud(){
   $("expedition-logistics").hidden=!s.squad;
   if(!s.squad)return;
-  const summary=squadSummary(s,world),total=s.squad.members.length;
+  const summary=squadSummary(s,world),total=roster(s).length;
   const {down,aboard,recruited}=summary;
-  const state=down?down+" à secourir":aboard?aboard+" à bord":recruited+"/"+total+" · "+(recruited?orderName[s.squad.order]:"Recruter");
+  const state=!total?"Aucun renfort":down?down+" à secourir":aboard?aboard+" à bord":recruited+"/"+total+" · "+(recruited?orderName[s.squad.order]:"Recruter");
   textAt("squad-count",state);
   $("squad").classList.toggle("distress",down>0);
   $("squad").querySelector("kbd").textContent=padInUse?"LB":"R";
   const crew=squadReadout(summary,total,s.result!=="playing");
   const cargo=s.freight?freightReadout(s.freight,freightCount(s)):"";
-  textAt("expedition-logistics",crew+(cargo?"\n"+cargo:""));
+  const passage=s.freight?passageReadout(s):"";
+  const civilians=s.civilians?civilianReadout(civilianSummary(s)):"";
+  textAt("expedition-logistics",[crew,civilians&&"Civils · "+civilians,cargo,passage].filter(Boolean).join("\n"));
   textAt("squad-summary",crew);
-  $("cargo-summary").hidden=!s.freight;
+  $("cargo-summary").hidden=$("passage-summary").hidden=!s.freight;
   textAt("cargo-summary",cargo);
+  textAt("passage-summary",passage);
+  $("civilian-panel").hidden=!s.civilians;
+  textAt("civilian-summary",civilians);
+}
+let selectedMember=null;
+function servicePanel(message=""){
+  const service=maintenanceAction(world,s),v=service?.v??activeVehicle(s);
+  $("maintenance-panel").hidden=!v;
+  if(!v)return;
+  const status=maintenanceStatus(v);
+  textAt("maintenance-heading","Entretien · "+VEHICLE_TYPES[v.kind].label);
+  textAt("maintenance-status",[status.summary.replaceAll(" %","\u00a0%"),message||(!service?"Descendez pour intervenir.":"")].filter(Boolean).join("\n"));
+  for(const button of squadPanel.querySelectorAll("[data-service]")){
+    button.disabled=!service?.[button.dataset.service];
+    if(button.dataset.service==="refuel")button.textContent=v.kind==="loader"?"Recharger":"Ravitailler";
+  }
+}
+function serviceFromPanel(mode){
+  if(!squadPanel.open||paused||!checkWorldAccess())return;
+  const message=serviceVehicle(world,s,mode);
+  persist();hud();servicePanel(message);
+  if(!squadPanel.contains(document.activeElement))squadPanel.querySelector("[data-service]:enabled")?.focus();
 }
 function squadControls(message){
-  const squad=s.squad,near=nearbySquad(world,s),none=!squad.members.some(m=>m.recruited);
+  const squad=s.squad,near=nearbySquad(world,s),members=roster(s),none=!members.some(m=>m.recruited);
   const recruits=$("squad-near");
   recruits.hidden=!near;
   recruits.textContent=near?.label||"";
-  textAt("squad-feedback",message||(none?"Recrutez les équipiers à pied près du point de départ.":""));
+  const reminder=!members.length?"Aucun équipier disponible.":none?"Recrutez les équipiers à pied près du départ.":
+    members.some(m=>m.task)?"Rassembler annule les ordres individuels.":"";
+  textAt("squad-feedback",message||reminder);
+  $("member-tip").hidden=none;
+  $("group-panel").hidden=!!selectedMember;
+  $("member-panel").hidden=!selectedMember;
+  if(selectedMember){
+    textAt("member-heading",selectedMember.name+" · Ordre individuel");
+    for(const b of squadPanel.querySelectorAll("[data-member-order]")){
+      b.setAttribute("aria-pressed",String((selectedMember.task?.order??"group")===b.dataset.memberOrder));
+    }
+  }
   for(const b of squadPanel.querySelectorAll("[data-order],[data-formation]")){
     b.disabled=none;
+    if(b.dataset.order==="rally")continue;
     b.setAttribute("aria-pressed",String(b.dataset.order===squad.order||b.dataset.formation===squad.formation));
   }
-  $("squad-members").replaceChildren(...squad.members.map(m=>{
+  $("squad-members").replaceChildren(...members.map(m=>{
     const b=document.createElement("button"),title=document.createElement("strong"),status=document.createElement("small");
     const pos=actor(s),distance=m.zone===s.zone?meters(Math.hypot(m.x-pos.x,m.y-pos.y)):getZone(world,m.zone).name;
     const state=!m.recruited?"Disponible":!m.hp?"À secourir":m.aboard?"À bord":m.hp+"/"+m.maxHp+" PV";
     b.dataset.member=m.id;b.dataset.role=m.role;b.disabled=m.aboard;b.classList.toggle("distress",!m.hp);
     title.textContent=m.name+" · "+roleName[m.role];
-    status.textContent=state+(m.aboard?"":" · "+distance);
-    b.append(title,status);b.onclick=()=>routeTo("ally-"+m.id);
+    const available=m.recruited&&m.hp>0&&!m.aboard;
+    status.textContent=state+(m.aboard?"":" · "+distance)+(available&&m.task?" · "+orderName[m.task.order]:"");
+    if(available)b.setAttribute("aria-pressed",String(selectedMember===m));
+    b.append(title,status);b.onclick=()=>available?selectMember(m):routeTo("ally-"+m.id);
     return b;
   }));
 }
+function selectMember(member){
+  selectedMember=member;
+  squadControls();
+  const first=member?"[data-member-order]":"[data-order]";
+  squadPanel.querySelector(first).focus();
+}
+function sendMemberOrder(order,point){
+  if(!selectedMember||!squadPanel.open||paused||!checkWorldAccess())return;
+  if(!point&&(order==="move"||order==="guard")){openAssignment(order);return;}
+  const old=selectedMember.task;
+  const message=orderMember(world,s,selectedMember.id,order,point);
+  if(point&&old===selectedMember.task){textAt("chart-label",message);return;}
+  if(point)closeMap();
+  persist();hud();
+  if(squadPanel.open)squadControls(message);
+}
 function openSquad(){
   if(!s.squad||paused||s.result!=="playing"||hordeChoosing(s)||document.querySelector("dialog[open]")||!checkWorldAccess())return;
-  clearInputs();acc=0;destinations();squadHud();squadControls();
+  selectedMember=null;
+  clearInputs();acc=0;destinations();squadHud();squadControls();servicePanel();
+  const rescue=civilianTarget(world,s);
+  $("civilian-guide").hidden=!rescue;
+  if(rescue)$("civilian-guide").textContent="Guider · "+rescue.label;
   $("squad-routes").replaceChildren(...[...points.filter(p=>p.route&&p.member===undefined),{label:"Objectif de mission",route:"next"}].map(p=>{
     const b=document.createElement("button");
     b.dataset.route=p.route;b.textContent=p.label;
@@ -231,10 +371,12 @@ function openSquad(){
   $("pilot-guide").open=false;
   squadPanel.showModal();
   const first=$("squad-near").hidden?squadPanel.querySelector('[data-order][aria-pressed="true"]:enabled'):$("squad-near");
-  (first||$("squad-close")).focus({preventScroll:true});squadPanel.scrollTop=0;
+  (first||$("squad-close")).focus({preventScroll:true});$("squad-body").scrollTop=0;
   hud();
 }
 function closeSquad(){
+  if(assignment)closeMap();
+  selectedMember=null;
   clearInputs();acc=0;squadPanel.close();
 }
 function sendOrder(id){
@@ -249,6 +391,11 @@ function sendOrder(id){
 $("squad").onclick=openSquad;
 $("squad-close").onclick=closeSquad;
 $("squad-near").onclick=()=>sendOrder(nearbySquad(world,s)?.type);
+$("civilian-guide").onclick=()=>routeTo("rescue");
+$("member-guide").onclick=()=>routeTo("ally-"+selectedMember.id);
+$("collective-orders").onclick=()=>selectMember(null);
+for(const b of squadPanel.querySelectorAll("[data-member-order]"))b.onclick=()=>sendMemberOrder(b.dataset.memberOrder);
+for(const b of squadPanel.querySelectorAll("[data-service]"))b.onclick=()=>serviceFromPanel(b.dataset.service);
 for(const b of squadPanel.querySelectorAll("[data-order],[data-formation]"))b.onclick=()=>sendOrder(b.dataset.order||b.dataset.formation);
 squadPanel.addEventListener("cancel",e=>{e.preventDefault();closeSquad();});
 // A chest reserves its own offers. The pause menu can cover either kind of
@@ -325,7 +472,8 @@ function hordeHud(orders){
   $("horde-status").hidden=!h || s.result!=="playing";
   $("horde-protocols").hidden=!h;
   $("horde-orders").hidden=!h || s.result!=="playing";
-  $("expedition-kind").textContent=h?"Tir automatique à pied · Coffres d’élite sur le plan":"Exploration libre · mode bonus · ni XP ni crédits";
+  $("expedition-kind").textContent=s.career?"Campagne · "+(s.career.stage+1)+"/3 · "+SHIFTS[s.career.stage].title:
+    h?"Tir automatique à pied · Coffres d’élite sur le plan":"Exploration libre · mode bonus · ni XP ni crédits";
   showOffers();
   if(!h)return;
   const chestKey=h.rewards.chests.map(c=>c.id).join();
@@ -440,12 +588,13 @@ function hud(){
   fly.hidden=v?.kind!=="dropship";fly.textContent=v?.airborne?"Atterrir":"Décoller";
   const interactButton=document.querySelector('[data-act="interact"]');
   interactButton.hidden=!action;
-  interactButton.textContent=action?.type==="freight"?action.label.split(" ")[0]:
+  interactButton.textContent=action?.type==="freight"||action?.type==="civilian"?action.label.split(" ")[0]:
     ({recruit:"Recruter",rescue:"Secourir",supply:"Soin"})[action?.type]||"Interagir";
   $("run").hidden=!!v;
   const brake=document.querySelector('[data-hold="brake"]'),vehicleStatus=$("vehicle-status");
-  brake.hidden=vehicleStatus.hidden=!v;
+  brake.hidden=vehicleStatus.hidden=$("vehicle-energy").hidden=!v;
   $("telemetry").hidden=!!v;
+  const service=v?null:near&&maintenanceAction(world,s),mechanics=v&&maintenanceStatus(v);
   document.querySelector('[data-hold="fire"]').hidden=v?v.kind==="loader"||v.kind==="dropship"&&!v.airborne:!!world.unarmed||!!world.horde;
   if(v){
     const braking=keys.has("sprint")||!!fieldPad?.brake||[...touches.values()].includes("brake");
@@ -453,12 +602,16 @@ function hud(){
     vehicleStatus.dataset.braking=String(braking);
     brake.classList.toggle("braking",braking);
     textAt("vehicle-status",vehicleReadout(v,braking));
+    textAt("vehicle-energy",energyReadout(mechanics));
+    $("vehicle-energy").classList.toggle("distress",!!mechanics.warning);
+    $("vehicle-energy").title=mechanics.summary;
   }
   const touch=!padInUse && matchMedia("(pointer: coarse)").matches;
   $("tracker").querySelector("kbd").textContent=padInUse?"Y / △":"T";
   $("quiet").querySelector("kbd").textContent=padInUse?"LB / L1":"C";
-  textAt("prompt",s.result!=="playing"||paused||squadPanel.open||hordeChoosing(s)?"":fieldPrompt(
-    padInUse?"pad":touch?"touch":"keyboard",v,action,near&&VEHICLE_TYPES[near.v.kind].label,freightHint(world,s)));
+  const prompt=fieldPrompt(padInUse?"pad":touch?"touch":"keyboard",v,action,near&&VEHICLE_TYPES[near.v.kind].label,
+    freightHint(world,s,choice!=="next"||!!s.career),service);
+  textAt("prompt",s.result!=="playing"||paused||squadPanel.open||hordeChoosing(s)?"":[mechanics?.warning,prompt].filter(Boolean).join(" / "));
   const report=!!world.horde && !saveProblem && s.result!=="playing";
   $("horde-report").hidden=!report;
   $("resume").hidden=report;
@@ -470,8 +623,17 @@ function hud(){
     $("progress").textContent=s.visited.length+" / "+world.zones.length+" secteurs visités";
   }
   pauseMenu.dataset.result=report?s.result:"";
+  if(s.career){
+    textAt("progress","Sortie "+(s.career.stage+1)+" / 3 · "+SHIFTS[s.career.stage].title);
+    textAt("career-review",s.result==="playing"?"Dossier de campagne":careerFinished(s)?"Bilan de campagne":"Bilan et sortie suivante");
+    $("career-review").disabled=!!saveProblem;
+    $("career-review").classList.toggle("primary",s.result!=="playing");
+    $("resume").hidden=s.result!=="playing";
+  }
   const outcome=saveProblem==="changed"?"Un autre onglet a modifié cette expédition. Rechargez la sauvegarde pour continuer.":
     saveProblem==="invalid"?"Impossible de lire cette sauvegarde. Recommencer permet de la remplacer après confirmation.":
+    careerFinished(s)?"Campagne accomplie. Consultez le bilan de l’équipe.":
+    s.career&&s.result==="lost"?"Sortie interrompue. Consultez les pertes avant de repartir.":
     world.horde && s.result!=="playing"?hordeOutcome():
     s.result==="complete"&&world.id==="renaissance"?"Portes fermées. Le cryocarburant est à bord de la cabine.":
     s.result==="lost"&&world.id==="renaissance"&&s.enemies.some(e=>e.hunt?.phase==="attached")?"Un facehugger a saisi Rain. Recommencez l’expédition.":
@@ -482,7 +644,7 @@ function hud(){
   $("save").textContent=saveProblem==="changed"?"Recharger la sauvegarde":"Sauvegarder";
   $("save").disabled=saveProblem==="invalid"||!activeAccess.allowed;
   $("resume").disabled=!!saveProblem || s.result!=="playing"||!activeAccess.allowed;
-  $("restart").disabled=!worldGate(world).allowed;
+  $("restart").disabled=!worldGate(world).allowed||(campaignMode&&saveProblem==="changed");
   $("restart").title=worldGate(world).reason;
   const title=saveProblem?"Journal verrouillé":s.result==="complete"?"Extraction réussie":s.result==="lost"?"Signal perdu":"En pause";
   if($("pause-title").textContent!==title)$("pause-title").textContent=title;
@@ -492,7 +654,8 @@ function hud(){
 function action(name){
   if($("atlas").open||$("confirm").open||squadPanel.open||paused||hordeChoosing(s)||!checkWorldAccess())return;
   const before=s.zone,count=s.checked.length,phase=s.operations?.phase,seat=s.seat;
-  const msg=name==="board"?boardOrLeave(world,s):name==="fly"?flight(world,s):name==="tracker"?toggleTracker(world,s):interact(world,s);
+  const rescued=s.career&&name==="interact"?civilianSummary(s).evacuated:null;
+  const msg=name==="board"?boardOrLeave(world,s):name==="fly"?flight(world,s):name==="tracker"?toggleTracker(world,s):name==="service"?serviceVehicle(world,s):interact(world,s);
   if(msg)note(msg);
   if(s.zone!==before){pointer=null;clearInputs();}
   if(seat!==s.seat){
@@ -501,7 +664,12 @@ function action(name){
     clearInputs();
   }
   if(name==="interact"&&activeVehicle(s)?.kind==="loader"&&points[Number(choice)]?.route)choice="next";
-  if(s.checked.length!==count||s.zone!==before||s.operations?.phase!==phase||seat!==s.seat||name==="interact"&&s.freight)destinations();
+  if(name==="interact"&&points[Number(choice)]?.route?.startsWith("civilian-")){
+    const c=s.civilians.find(c=>"civilian-"+c.id===points[Number(choice)].route);
+    if(c?.state==="escorted")choice="rescue";
+  }
+  if(rescued!==null&&civilianSummary(s).evacuated>rescued&&(choice==="rescue"||points[Number(choice)]?.route==="shelter"))choice="next";
+  if(s.checked.length!==count||s.zone!==before||s.operations?.phase!==phase||seat!==s.seat||name==="interact"&&(s.freight||s.civilians))destinations();
   persist();hud();
 }
 function clearInputs(){keys.clear();touches.clear();fieldPad=null;mouseFire=false;pointer=null;}
@@ -518,7 +686,7 @@ function openPause(){
   if(!$("horde-report").hidden){
     $("pause-title").focus({preventScroll:true});
     pauseMenu.scrollTop=0;
-  }else if($("resume").disabled)$("world-select").focus();
+  }else if($("resume").disabled)(campaignMode?$(saveProblem?"save":"career-review"):$("world-select")).focus();
 }
 function resume(){
   if(saveProblem || s.result!=="playing"||!checkWorldAccess())return;
@@ -545,7 +713,73 @@ function saveOption(key,value){
 $("volume").oninput=e=>saveOption("as-volume",String(Number(e.target.value)/100));
 $("reduced").onchange=e=>saveOption("as-reduced-fx",e.target.checked?"1":"0");
 bindFullscreen($("fullscreen"));
-let chartView,drag=null,ignoreClick=false;
+let chartView,drag=null,ignoreClick=false,assignment=null;
+function closeMap(){
+  $("atlas").close();
+  drag=null;
+  if(!assignment)return;
+  assignment=null;
+  delete $("atlas").dataset.assignment;
+  $("chart-title").textContent="Plan du secteur";
+  $("close-map").textContent="Fermer";
+  $("order-hint").textContent="";
+  $("chart").tabIndex=-1;
+  $("chart").setAttribute("aria-label","Plan. Glissez pour déplacer, cliquez pour placer un repère.");
+  $("waypoint-label").hidden=$("center-map").hidden=false;
+  for(const id of ["order-hint","door-prev","door-next","chart-order-confirm"])$(id).hidden=true;
+  for(const opt of $("zone-select").options)opt.disabled=false;
+}
+function setAssignmentPoint(point){
+  assignment.point=point;
+  $("chart-order-confirm").disabled=!point;
+  textAt("chart-label",assignmentLabel(point));
+  if(point){
+    const z=getZone(world,point.zone),{clientWidth:w,clientHeight:h}=$("chart");
+    const p=mapProjection(z,w,h,chartView),x=p.ox+p.scale*point.x,y=p.oy+p.scale*point.y;
+    if(x<16||y<16||x>w-16||y>h-16){
+      chartView.x=point.x;chartView.y=point.y;
+    }
+  }
+  paintChart();
+}
+function assignmentSector(){
+  const z=getZone(world,$("zone-select").value);
+  const origin=selectedMember.zone===z.id?selectedMember:s.zone===z.id?{...actor(s),zone:z.id}:null;
+  const point=assignmentPoint(z,assignment.order,origin);
+  if(point)chartView={zoom:Math.max(1,z.w/(assignment.order==="guard"?200:90)),x:point.x,y:point.y};
+  else chartView={zoom:1,x:z.w/2,y:z.h/2};
+  setAssignmentPoint(point);
+}
+function openAssignment(order){
+  if($("atlas").open)return;
+  assignment={order,point:null};
+  const guard=order==="guard";
+  $("atlas").dataset.assignment=order;
+  $("chart-title").textContent=selectedMember.name+" · "+(guard?"Garder une porte":"Aller au point");
+  $("chart").setAttribute("aria-label",$("chart-title").textContent);
+  $("close-map").textContent="Annuler";
+  $("waypoint-label").hidden=$("center-map").hidden=true;
+  $("chart-order-confirm").hidden=$("order-hint").hidden=false;
+  $("door-prev").hidden=$("door-next").hidden=!guard;
+  $("order-hint").textContent=padInUse?"Croix · Choisir   A · Confirmer   X · Secteur   LB / RB · Zoom":
+    (guard?"Touchez une porte":"Touchez un point libre")+" ou utilisez les flèches. Entrée pour confirmer.";
+  for(const opt of $("zone-select").options)opt.disabled=!s.visited.includes(opt.value);
+  $("zone-select").value=selectedMember.zone;
+  clearInputs();
+  $("chart").tabIndex=0;
+  $("atlas").showModal();assignmentSector();
+  $("chart").focus({preventScroll:true});$("atlas").scrollTop=0;
+}
+function moveAssignment(dx,dy){
+  const z=getZone(world,$("zone-select").value),chart=$("chart");
+  const {scale}=mapProjection(z,chart.clientWidth,chart.clientHeight,chartView);
+  setAssignmentPoint(shiftAssignment(z,assignment.order,assignment.point,dx,dy,scale));
+}
+$("chart-order-confirm").onclick=()=>sendMemberOrder(assignment.order,assignment.point);
+$("door-prev").onclick=()=>moveAssignment(-1,0);
+$("door-next").onclick=()=>moveAssignment(1,0);
+$("atlas").addEventListener("cancel",e=>{e.preventDefault();closeMap();});
+addEventListener("resize",()=>{if($("atlas").open)paintChart();});
 function fitMap(){const z=getZone(world,$("zone-select").value);chartView={zoom:1,x:z.w/2,y:z.h/2};paintChart();}
 function openMap(){
   if($("atlas").open||squadPanel.open)return;
@@ -565,9 +799,16 @@ function chartOn(canvas,z){const [con,w,h]=size(canvas),g=target();const isFull=
     drawTrackerScope(con,w,h,trackerViewer,trackerScan(s),refreshFieldSettings());return;
   }
   const view=isFull?chartView:(z.exterior?{x:pos.x,y:pos.y,zoom:Math.max(1,z.w/400)}:undefined);
-  drawChart(con,w,h,world,s,z,z.id===g.zone?g:null,view,isFull);}
+  const assigning=isFull&&assignment;
+  drawChart(con,w,h,world,s,z,!assigning&&z.id===g.zone?g:null,view,isFull);
+  if(assigning)drawAssignment(con,assignment.point,mapProjection(z,w,h,view));
+}
 function paintChart(){if($("atlas").open)chartOn($("chart"),getZone(world,$("zone-select").value));}
-function zoomChart(factor){chartView.zoom=Math.max(1,Math.min(40,chartView.zoom*factor));if(chartView.zoom===1)fitMap();else paintChart();}
+function zoomChart(factor){
+  chartView.zoom=Math.max(1,Math.min(assignment?160:40,chartView.zoom*factor));
+  if(assignment?.point&&factor>1){chartView.x=assignment.point.x;chartView.y=assignment.point.y;}
+  if(chartView.zoom===1)fitMap();else paintChart();
+}
 $("zoom-in").onclick=()=>zoomChart(2);$("zoom-out").onclick=()=>zoomChart(.5);$("fit-map").onclick=fitMap;
 $("center-map").onclick=()=>{const z=getZone(world,s.zone),p=actor(s);$("zone-select").value=z.id;chartView={x:p.x,y:p.y,zoom:Math.max(1,z.w/300)};paintChart();};
 $("chart").onwheel=e=>{e.preventDefault();zoomChart(e.deltaY<0?1.5:1/1.5);};
@@ -579,10 +820,15 @@ $("chart").onpointerup=$("chart").onpointercancel=()=>{drag=null;};
 $("chart").addEventListener("click",e=>{
   if(ignoreClick)return;
   const z=getZone(world,$("zone-select").value),b=e.target.getBoundingClientRect(),p=mapProjection(z,b.width,b.height,chartView);
+  const x=(e.clientX-b.left-p.ox)/p.scale,y=(e.clientY-b.top-p.oy)/p.scale;
+  if(assignment){
+    if(x>=0&&y>=0&&x<=z.w&&y<=z.h)setAssignmentPoint(assignmentPoint(z,assignment.order,{zone:z.id,x,y}));
+    return;
+  }
   const d=pin=>Math.hypot(pin.x-(e.clientX-b.left),pin.y-(e.clientY-b.top));
   const pin=expeditionPins(world,s,z,b.width,b.height,p).filter(pin=>d(pin)<10).sort((a,b)=>d(a)-d(b))[0];
   if(pin){
-    const route=pin.kind==="crate"?"crate-"+pin.point.id:pin.point.role?"ally-"+pin.point.id:pin.kind;
+    const route=pin.point.route??(pin.kind==="crate"?"crate-"+pin.point.id:pin.point.role?"ally-"+pin.point.id:pin.kind);
     const index=points.findIndex(point=>point.route===route);
     if(index>=0){
       choice=String(index);$("waypoint").value=choice;
@@ -590,7 +836,6 @@ $("chart").addEventListener("click",e=>{
       hud();paintChart();return;
     }
   }
-  const x=(e.clientX-b.left-p.ox)/p.scale,y=(e.clientY-b.top-p.oy)/p.scale;
   if(x<0||y<0||x>z.w||y>z.h)return;
   const known=[...chestPoints().filter(c=>c.zone===z.id),...z.landmarks,...z.portals].filter(o=>Math.hypot(o.x-x,o.y-y)*p.scale<13).sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y))[0];
   if(known && s.horde?.rewards.chests.some(c=>c.id===known.id && c.zone===z.id)){
@@ -602,12 +847,12 @@ $("chart").addEventListener("click",e=>{
   custom={zone:z.id,x:known?.x??x,y:known?.y??y,label:known?.label||"Repère personnel"};choice="custom";destinations();
   $("chart-label").textContent=custom.label+" · "+Math.round(custom.x)+" E / "+Math.round(custom.y)+" S";hud();paintChart();
 });
-$("zone-select").onchange=fitMap;$("waypoint").onchange=e=>{choice=e.target.value;hud();paintChart();};
+$("zone-select").onchange=()=>assignment?assignmentSector():fitMap();$("waypoint").onchange=e=>{choice=e.target.value;hud();paintChart();};
 $("world-select").onchange=e=>load(worlds.find(w=>w.id===e.target.value));
-$("resume").onclick=resume;$("pause-map").onclick=openMap;$("map").onclick=openMap;$("close-map").onclick=()=>$("atlas").close();$("pause").onclick=togglePause;
+$("resume").onclick=resume;$("pause-map").onclick=openMap;$("map").onclick=openMap;$("close-map").onclick=closeMap;$("pause").onclick=togglePause;
 $("save").onclick=()=>{if(saveProblem==="changed")load(world,false,true);else persist(true);};
 $("restart").onclick=()=>{profile=accessProfile();if(!worldGate(world).allowed){accessNotice=worldGate(world).reason;refreshWorldChoices();return;}clearInputs();$("confirm").showModal();};$("cancel").onclick=()=>$("confirm").close();
-$("reset").onclick=()=>{$("confirm").close();load(world,true);};
+$("reset").onclick=()=>{$("confirm").close();if(campaignMode)careerAction("reset");else load(world,true);};
 pauseMenu.addEventListener("cancel",e=>{e.preventDefault();resume();});
 for(const d of document.querySelectorAll("dialog"))d.addEventListener("close",()=>{
   // close arrives asynchronously. Inputs were cleared on entry, so keep
@@ -627,7 +872,26 @@ const normalize=k=>k.length===1?k.toLowerCase():k;
 addEventListener("keydown",e=>{
  padInUse=false;
  const k=normalize(e.key);
- if($("atlas").open||$("confirm").open){if(k==="m"&&$("atlas").open){e.preventDefault();$("atlas").close();}return;}
+ if(careerUI.panel.open){
+   if(e.repeat&&(k==="Enter"||k===" "))e.preventDefault();
+   const dir={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right"}[k];
+   if(dir){e.preventDefault();careerUI.steer(new Set([dir]));}
+   return;
+ }
+ if($("atlas").open){
+   if(k==="m"||k==="Escape"){e.preventDefault();if(!e.repeat)closeMap();return;}
+   if(assignment&&e.target!==$("zone-select")){
+     if(k.startsWith("Arrow")){
+       e.preventDefault();
+       moveAssignment(Number(k==="ArrowRight")-Number(k==="ArrowLeft"),Number(k==="ArrowDown")-Number(k==="ArrowUp"));
+     }
+     if(k==="Enter"&&!e.target.matches("button")){
+       e.preventDefault();if(!e.repeat)$("chart-order-confirm").click();
+     }
+   }
+   return;
+ }
+ if($("confirm").open)return;
  if(pauseMenu.open)return;
  if(squadPanel.open){
    if(k==="Escape"||k==="r"){e.preventDefault();if(!e.repeat)closeSquad();return;}
@@ -662,6 +926,7 @@ addEventListener("keydown",e=>{
  if(e.repeat)return;
  if(k==="m"){e.preventDefault();openMap();}
  if(k==="r"&&s.squad){e.preventDefault();openSquad();}
+ if(k==="h"&&s.squad&&!activeVehicle(s))action("service");
  if(k==="e")action("interact");if(k==="v")action("board");if(k==="f")action("fly");
  if(k==="t")action("tracker");
 });
@@ -672,8 +937,8 @@ screen.onpointerleave=()=>{if(!mouseFire)pointer=null;};screen.onpointerup=()=>{
 addEventListener("pointerdown",()=>{padInUse=false;},{capture:true,passive:true});
 addEventListener("blur",clearInputs);addEventListener("pagehide",()=>persist());
 addEventListener("storage",event=>{
-  if(event.storageArea===localStorage && (event.key===null || event.key===key(world.id)) &&
-     localStorage.getItem(key(world.id))!==saveBaseline)protectSave("changed");
+  if(event.storageArea===localStorage && (event.key===null || event.key===slot(world)) &&
+     localStorage.getItem(slot(world))!==saveBaseline){careerUI.panel.close();protectSave("changed");}
   if(event.key===null||event.key===PROFILE_KEY||event.key===PROFILE_BACKUP_KEY){checkWorldAccess();hud();}
 });
 for(const name of ["focus","pageshow"])addEventListener(name,()=>{checkWorldAccess();hud();});
@@ -682,7 +947,22 @@ function pollFieldPad(){
   fieldPad=readExpeditionPad();
   if(!fieldPad){padInUse=false;return;}
   const {edges}=fieldPad;
+  if(careerUI.panel.open){if(edges.size)careerUI.steer(edges);return;}
   if(edges.size || fieldPad.x || fieldPad.y || fieldPad.aim!==undefined || fieldPad.fire)padInUse=true;
+  if(assignment){
+    if(edges.has("door")||edges.has("pause")||edges.has("map")){closeMap();return;}
+    if(edges.has("confirm")){$("chart-order-confirm").click();return;}
+    if(edges.has("reload")){
+      const sectors=[...$("zone-select").options].filter(o=>!o.disabled);
+      const i=sectors.findIndex(o=>o.selected);
+      sectors[(i+1)%sectors.length].selected=true;assignmentSector();return;
+    }
+    if(edges.has("noisemaker"))zoomChart(.5);
+    if(edges.has("medical"))zoomChart(2);
+    const dx=Number(edges.has("right"))-Number(edges.has("left")),dy=Number(edges.has("down"))-Number(edges.has("up"));
+    if(dx||dy)moveAssignment(dx,dy);
+    return;
+  }
   if(squadPanel.open){
     if(edges.has("pause")){togglePause();return;}
     if(edges.has("door")||edges.has("squad")){closeSquad();return;}
@@ -710,6 +990,7 @@ function pollFieldPad(){
   }
   if(edges.has("map")){openMap();return;}
   if(edges.has("squad")&&s.squad){openSquad();return;}
+  if(edges.has("ability")&&s.squad&&!activeVehicle(s)){action("service");return;}
   if(edges.has("confirm"))action("interact");
   if(edges.has("reload"))action("board");
   if(edges.has("door") && activeVehicle(s)?.kind==="dropship")action("fly");
@@ -729,15 +1010,15 @@ function recordPlaces(){
  try{const {profile}=loadProfile(localStorage);if(recordPlaceDossiers(profile,[worldDossier(world.id),zoneDossier(s.zone)]).length)saveProfile(localStorage,profile);}catch{}
 }
 function frame(now){
- recordPlaces();
+ if(!awaitingLaunch)recordPlaces();
  pollFieldPad();
  const dt=Math.min(.08,(now-(lastTime||now))/1000);lastTime=now;
- const live=activeAccess.allowed&&!paused&&!document.hidden&&!squadPanel.open&&!$("atlas").open&&!$("confirm").open&&!hordeChoosing(s)&&s.result==="playing";
+ const live=activeAccess.allowed&&!paused&&!document.hidden&&!careerUI.panel.open&&!awaitingLaunch&&!squadPanel.open&&!$("atlas").open&&!$("confirm").open&&!hordeChoosing(s)&&s.result==="playing";
  if(live){
    acc+=dt;const cmd=command(),phase=s.operations?.phase;
    while(acc>=1/60){
      stepWorld(world,s,cmd,1/60);acc-=1/60;
-     if(world.horde && (hordeChoosing(s) || s.result!=="playing")){
+     if(s.result!=="playing"||hordeChoosing(s)){
        acc=0;persist();hud();break;
      }
    }
