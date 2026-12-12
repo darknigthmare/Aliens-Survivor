@@ -26,6 +26,7 @@ import {f44Contact,deferredChest} from "./core.mjs";
 import {drawF44Reticle} from "./rain.mjs";
 import {fillCrewSelect, COLONIAL_CREW} from "./smartgun-crew.mjs";
 import {missionFrame,frameBanner} from "./mission-frame.mjs";
+import {crewDisplayName,filmHero} from "./era-labels.mjs";
 import {BATON,SEEGSON_MISSION,SEEGSON_UPGRADES,batonDelay,stationGoal,stationInstruction} from "./seegson-contract.mjs";
 import {QUEEN_MISSION,isQueenSite,NEST,queenInstruction,queenObjective} from "./queen-site.mjs";
 import {loadBroodSprites,drawBroodTile,drawBroodSite,drawBroodQueen,drawBroodEgg,drawBroodGuide} from "./queen-art.mjs";
@@ -395,7 +396,7 @@ function updateSurvivalGuide(guide){
 function updateInstruments(batonReady,t) {
   const p=s.p, station=s.missionId===SEEGSON_MISSION;
   write(instruments["field-clock"],t);
-  write(instruments["field-operator"],station ? "Technicienne" : COLONIAL_CREW[s.crewId] || "Marine colonial");
+  write(instruments["field-operator"],station ? "Technicienne" : crewDisplayName(s.missionId,s.crewId));
   write(instruments["vital-number"],p.hp+"/"+p.maxHp);
   const hpPercent=100*Math.max(0,p.hp)/p.maxHp+"%";
   if (healthTrack.style.width!==hpPercent) healthTrack.style.width=hpPercent;
@@ -533,6 +534,12 @@ function syncCrew(preferred = crewSelect.value) {
   // v1.25 : un héros hors de la continuité du contrat n'est pas proposé (bible 06).
   for (const option of [...crewSelect.options]) if (!crewAllowedIn(missionSelect.value, option.value)) option.remove();
   if (!crewSelect.value && crewSelect.options.length) crewSelect.value = crewSelect.options[0].value;
+  // BL-LORE-04 : dans une Survie de film, le héros du film passe en tête et le héros par défaut
+  // porte le libellé d'époque (nom affiché seulement ; identifiant et statistiques inchangés).
+  const defaultOption = crewSelect.querySelector('option[value="marine"]');
+  if (defaultOption) defaultOption.textContent = crewDisplayName(missionSelect.value, "marine");
+  const heroOption = filmHero(missionSelect.value) && crewSelect.querySelector('option[value="' + filmHero(missionSelect.value) + '"]');
+  if (heroOption) crewSelect.prepend(heroOption);
   for (const option of crewSelect.options) if (crewLocked(profile, missionSelect.value, option.value)||profileAccessReason(profile,missionSelect.value,{crewId:option.value,weaponId:loadoutSelect.value})) {
     option.disabled = true; option.textContent += " · verrouillé";
   }
