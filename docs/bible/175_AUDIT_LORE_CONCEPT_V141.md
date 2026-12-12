@@ -170,6 +170,10 @@ Décision du propriétaire pour LORE-05 : **selon le contexte joué**. Quand la 
 | 18 | Véhicules hors d'époque | **Admis en simulation** ; matériel d'époque quand la mission reproduit fidèlement l'œuvre |
 | 19 | Burke, Spunkmeyer, Wierzbowski, Crowe | **Tous jouables** |
 | 20 | Suite du travail | Trois chantiers de code en parallèle, puis insertion du contenu manquant ([176](176_PLAN_INSERTION_CONTENU_V142.md)) |
+| 21 | Tir en campagne | **Manuel et automatique** |
+| 22 | Horde en campagne | **Selon la difficulté et croissante** de la première à la dixième sortie |
+| 23 | Progression en campagne | **Étalée sur dix sorties** |
+| 24 | Élites, coffres, évolutions en campagne | **Dès maintenant** |
 | 16 | Point de vue | **Vue de dessus par défaut**, avec un réglage avant la partie pour passer en trois quarts |
 
 Questions encore ouvertes : valeurs chiffrées des conditions du terminal (playtest) ; noms des personnages du jeu de 2013 à relever sur le jeu.

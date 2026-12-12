@@ -1,6 +1,6 @@
 # Index de la bible
 
-**Version v1.42 (bible) sur prototype v1.41.** Cet index classe les chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception. En cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
+**Version v1.42 (bible et code).** Cet index classe les chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception. En cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
 
 [Interventions de Hadley](174_V141_INTERVENTIONS_DE_HADLEY.md) · [Dernière fréquence](173_V140_DERNIERE_FREQUENCE.md) · [Dossier de campagne](30_NARRATIVE_CAMPAIGN.md) · [Transport médical](26_SQUADS_COMPANIONS.md) · [Convois et chantier](27_VEHICLES_DEPLOYABLES.md) · [Logements](23_AI_DIRECTOR_MISSIONS.md) · [Suivi BL-COH-149 à 158](14_BACKLOG_EXECUTION.md#suivi-v141--12-décembre-2026)
 
@@ -41,8 +41,9 @@ Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) �
 | 157 | [Prototype v1.24 : convoi APC, Route de la Betty, horde en monde ouvert, méta complète, chambre par seed](157_V124_CONTRATS_META.md) | 164 |
 | 158 | [Prototype v1.25 : franchise complète en ennemis, classes USCM, armes manquantes, Survie par film](158_V125_FRANCHISE.md) | 203 |
 | 159 | [Prototype v1.26 : secteurs de film, escouades humaines, sons par motif, déblocages, fiches de Dossiers](159_V126_SECTEURS_ESCOUADES_DOSSIERS.md) | 170 |
-| 175 | [Audit de la bible face au lore et au concept (v1.41)](175_AUDIT_LORE_CONCEPT_V141.md) | 189 |
+| 175 | [Audit de la bible face au lore et au concept (v1.41)](175_AUDIT_LORE_CONCEPT_V141.md) | 193 |
 | 176 | [Plan d'insertion du contenu manquant (v1.42)](176_PLAN_INSERTION_CONTENU_V142.md) | 97 |
+| 177 | [Code v1.42 : lore appliqué, campagne de rang 1, fin de campagne](177_V142_CODE_LORE_CAMPAGNE.md) | 89 |
 
 ## B — Approfondissements de conception
 

@@ -16,7 +16,7 @@ Quatre niveaux existent (`difficulty.mjs`). Ce sont des règles originales du je
 | Cauchemar | +30 % | ×1,45 | Élites intercalaires partout | ×1,5 | Divisés par deux | ×1,5 |
 
 - La difficulté change le budget et la composition, jamais la lisibilité d'une attaque annoncée.
-- Elle s'applique aux Survies, aux Opérations et aux Survies de film. **Elle ne s'applique pas à la campagne**, qui recevra son propre réglage avec le choix de mort définitive (BL-LORE-18).
+- Elle s'applique aux Survies, aux Opérations et aux Survies de film. Depuis la v1.42, la campagne a sa propre table : la difficulté se choisit au lancement avec le mode de mort, fixe le plafond et la cadence de la horde, et ne change plus ensuite ([177 §2](177_V142_CODE_LORE_CAMPAGNE.md)).
 - Aucun contenu narratif n'est réservé à une difficulté.
 
 ## 2. Mesures d'équilibrage
