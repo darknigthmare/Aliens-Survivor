@@ -26,6 +26,7 @@ import {f44Contact,deferredChest} from "./core.mjs";
 import {drawF44Reticle} from "./rain.mjs";
 import {fillCrewSelect, COLONIAL_CREW} from "./smartgun-crew.mjs";
 import {missionFrame,frameBanner} from "./mission-frame.mjs";
+import {carteDuLien,ouvrirSansFin,avancerSansFin,abandonnerSansFin,cloreSansFin,bilanSansFin,guideSansFin,etiquetteSansFin} from "./cartes-sans-fin-v142.mjs";
 import {crewDisplayName,filmHero} from "./era-labels.mjs";
 import {BATON,SEEGSON_MISSION,SEEGSON_UPGRADES,batonDelay,stationGoal,stationInstruction} from "./seegson-contract.mjs";
 import {QUEEN_MISSION,isQueenSite,NEST,queenInstruction,queenObjective} from "./queen-site.mjs";
@@ -110,6 +111,7 @@ function startDaily(date){
 function settle(){
   if(densityBench)return; // A debug stress scene never grants credits, unlocks or Dossiers.
   settledRun=s;
+  if(enSansFin()){sansFinBilan=bilanSansFin(cloreSansFin(sansFin,storage??{getItem:()=>null,setItem(){throw new Error("stockage indisponible");}}),sansFin.variante);runReport.textContent=sansFinBilan.resume;return;}
   const result=settleRun(profile,s);
   if (!result) {runReport.textContent="Résultat déjà enregistré sur ce profil.";return;}
   persistProfile();
@@ -166,6 +168,12 @@ let s=Object.hasOwn(MISSION_DEFS,requestedContract) ? create(12345,MISSION_DEFS[
 const densityCount=Number(entryParams.get("densite"));
 const densityBench=Number.isInteger(densityCount)&&densityCount>0&&densityCount<=3000 ? {count:densityCount,frames:[],workFrames:[],terrain:terrainCache.stats} : null;
 if (densityBench) { const {benchRun}=await import("./density-bench.mjs"); s=benchRun(densityCount,{franchise:entryParams.get("franchise")==="1"}); densityBench.count=s.enemies.length; window.densityBench=densityBench; }
+// BL-LORE-23 : « ?contrat=…&sansfin=1 » enrobe la Survie de film en carte sans fin. La séance ne
+// vaut que pour sa propre partie : tout autre déploiement redevient un contrat ordinaire.
+let sansFin=null,sansFinBilan=null;
+const enSansFin=()=>sansFin?.run===s;
+function armerSansFin(){sansFinBilan=null;sansFin=ouvrirSansFin(s,sansFin?.variante??carteDuLien(entryParams));}
+if(!entryRun&&!densityBench&&carteDuLien(entryParams)?.mission===requestedContract)armerSansFin();
 if(entryRun){
   s=entryRun;if(s.state==="run")s.paused=true;
   document.querySelector("#save-status").textContent="Partie restaurée.";
@@ -254,7 +262,8 @@ refreshOptions();
 
 function openScreen(name) {
   const returningFromArsenal=consoleScreen==="arsenal" && name==="pause";
-  if(name==="pause") arsenalButton.hidden=!hasArsenal(s.missionId);
+  if(name==="pause"){arsenalButton.hidden=!hasArsenal(s.missionId);element("abandon-sans-fin").hidden=!enSansFin();}
+  if(name==="report"&&enSansFin()&&settledRun!==s)settle();
   if(name==="arsenal") {
     if(!hasArsenal(s.missionId)) return;
     renderArsenal(element("arsenal"),s);
@@ -268,7 +277,7 @@ function openScreen(name) {
   consoleScreen=name;
   if(name==="settings") refreshOptions();
   const report=name==="report";
-  const title = report ? (s.state==="won" ? (isEndless(s.missionId)?"Retrait confirmé":"Extraction réussie") : "Signal perdu") : titles[name];
+  const title = report&&enSansFin()&&sansFinBilan ? sansFinBilan.titre : report ? (s.state==="won" ? (isEndless(s.missionId)?"Retrait confirmé":"Extraction réussie") : "Signal perdu") : titles[name];
   write(element("console-title"),title);
   panes.forEach(pane=>pane.hidden=pane.dataset.pane!==name);
   if(name==="deployment") refreshAssignment();
@@ -290,6 +299,10 @@ function openScreen(name) {
       write(element("report-cause"),recap.cause);
       write(element("report-tip"),recap.tip);
       rows.push(["Élites éliminées",recap.elites],["Évolutions",recap.evolutions],["Graine du secteur",recap.sector]);
+    }
+    if(enSansFin()&&sansFinBilan){
+      write(element("report-heading"),sansFinBilan.entete);write(element("report-cause"),sansFinBilan.cause);write(element("report-tip"),sansFinBilan.conseil);
+      rows.push(...sansFinBilan.lignes);
     }
     for (const [label,value] of rows) {
       const term=document.createElement("dt"),detail=document.createElement("dd");
@@ -347,6 +360,7 @@ for (const button of consolePanel.querySelectorAll("[data-screen]")) {
   button.onclick=()=>{saveStatus.textContent="";openScreen(button.dataset.screen);};
 }
 element("resume").onclick=()=>toggle();
+element("abandon-sans-fin").onclick=()=>{if(enSansFin()&&abandonnerSansFin(sansFin)){saveStatus.textContent="";closeConsole();}};
 element("retry-survival").onclick=()=>{
   if(consoleScreen!=="report")return;
   refreshProfileAccess();
@@ -355,7 +369,9 @@ element("retry-survival").onclick=()=>{
     entryAccessNotice="Ce départ n’est plus disponible avec votre profil actuel.";
     syncLoadout();openScreen("deployment");return;
   }
+  const encore=enSansFin();
   s=create(s.seed,s.weaponId,s.missionId,s.crewId,options);
+  if(encore)armerSansFin();
   releaseInputs();banishMode=false;preflight=false;previous="";entryAccessNotice="";
   saveStatus.textContent="";runReport.textContent="";
   showRunLoadout();closeConsole();
@@ -613,7 +629,7 @@ const showViewer=()=>{
 };
 showViewer();
 addEventListener("hashchange",showViewer);
-document.querySelector("#save").onclick=()=>{try{localStorage.setItem(SAVE_KEY,serializeRun(s));saveStatus.textContent="Partie enregistrée sur cet appareil.";}catch(err){saveStatus.textContent="Enregistrement impossible : "+err.message;}};
+document.querySelector("#save").onclick=()=>{if(enSansFin()){saveStatus.textContent="Carte sans fin : pas de sauvegarde en cours de partie.";return;}try{localStorage.setItem(SAVE_KEY,serializeRun(s));saveStatus.textContent="Partie enregistrée sur cet appareil.";}catch(err){saveStatus.textContent="Enregistrement impossible : "+err.message;}};
 document.querySelector("#load").onclick=()=>{try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)throw new Error("Aucune partie enregistrée.");const restored=restoreRun(raw);const reason=profileAccessReason(profile,restored.missionId,{run:restored,crewId:restored.crewId,weaponId:restored.weaponId});if(reason)throw new Error(reason);s=restored;preflight=false;closeConsole();showRunLoadout();if(s.state==="run")s.paused=true;keys.clear();reload=interact=deploy=door=noisemaker=medical=ability=false;acc=0;previous="";saveStatus.textContent="Partie restaurée.";}catch(err){saveStatus.textContent="Reprise impossible : "+err.message;}};
 medicalButton.onclick=()=>medical=true;
 lureButton.onclick=()=>noisemaker=true;
@@ -1143,7 +1159,7 @@ function render(){
   }
   const batonReady=station && (s.station.batonAt<0 || s.tick-s.station.batonAt>=batonDelay);
   updateInstruments(batonReady,t);
-  const guide=survivalGuide(s);
+  const guide=enSansFin()?guideSansFin(sansFin):survivalGuide(s);
   updateSurvivalGuide(guide);
   if(consoleScreen==="log"){
     const h=station ? [
@@ -1152,7 +1168,7 @@ function render(){
     ] : brood ? [
       "PV "+p.hp+"/"+p.maxHp,WEAPON_DEFS[s.weaponId].label+" · "+(p.reload?"RECHARGE":p.ammo+"/"+p.mag),
       "Contacts "+s.enemies.length,...queenTelemetry
-    ] : [isSurvival(s.missionId)?t+(isEndless(s.missionId)?" · INFINI · cycle "+(endlessCycle(secs)+1):" / "+String(survivalTimeline(s.missionId).duration/60).padStart(2,"0")+":00")+" · "+breathPhase(secs,survivalTimeline(s.missionId)).toUpperCase():t,...(s.missionId==="mission_salvage"?["SIMULATION"]:[]),...(s.crewId==="marine"?[]:[COLONIAL_CREW[s.crewId]]),WEAPON_DEFS[s.weaponId].label,"PV "+p.hp+"/"+p.maxHp,"Chargeur "+(p.reload?"RECHARGE":p.ammo+"/"+p.mag),"Niv. "+p.level,"XP "+p.xp+"/"+xpNeeded(s),abilityLabel(s),"Éliminations "+s.kills,"Menaces "+s.enemies.length,...(singleContinuity(s.missionId)||isFilmSurvival(s.missionId)?[]:["KESTREL "+s.enemies.filter(e=>e.type.startsWith("ori_")).length]),...(s.enemies.some(e=>e.type.startsWith("fr_"))?["Franchise "+s.enemies.filter(e=>e.type.startsWith("fr_")).length]:[]),"Coffres "+s.chests.length,...(containment ? ["Clapet "+(s.containment.shutterClosed?"fermé":"ouvert")] : []),...(sentryDrill ? ["Assaut "+s.drillWave+"/2"] : []),...(drill ? ["Issue "+(canExtract(s)?"ouverte":"verrouillée")] : [(s.betty?"Objectif "+(s.betty.step+(bettyReady(s)?0:1))+"/3 · "+bettyObjective(s):"Relais "+(s.terminal.activated?"OK":"À ACTIVER")),...(s.missionId==="mission_salvage"?["Archives "+cacheCount(s)+"/"+s.cacheTerminals.length]:[]),"Alarme "+Math.max(0,Math.ceil((s.alarmUntil-s.tick)/TICK))+"s"]),"Mission "+MISSION_DEFS[s.missionId].label,s.tick>=s.deployReady?"Pose disponible":"Prochaine pose "+Math.ceil((s.deployReady-s.tick)/TICK)+" s",s.evolved?"ÉVOLUTION":"Arme "+p.rank+"/8"];if(supportsDynamicAlert(s)){const risk=alertSummary(s);h.push("Alerte "+risk.current+"/5 · départ "+risk.initial+" · objectifs "+risk.objectives);}const sasLog=sasDefenseStatus(s);if(sasLog.available)h.push("Défense de sas "+sasLog.seconds+"/60 s · meilleur "+Math.floor(sasLog.bestTicks/TICK)+" s");const html=h.map(v=>"<span>"+v+"</span>").join("");if(hud.innerHTML!==html)hud.innerHTML=html;
+    ] : [isSurvival(s.missionId)?t+(isEndless(s.missionId)?" · INFINI · cycle "+(endlessCycle(secs)+1)+" · "+breathPhase(secs,survivalTimeline(s.missionId)).toUpperCase():enSansFin()?" · "+etiquetteSansFin(sansFin):" / "+String(survivalTimeline(s.missionId).duration/60).padStart(2,"0")+":00 · "+breathPhase(secs,survivalTimeline(s.missionId)).toUpperCase()):t,...(s.missionId==="mission_salvage"?["SIMULATION"]:[]),...(s.crewId==="marine"?[]:[COLONIAL_CREW[s.crewId]]),WEAPON_DEFS[s.weaponId].label,"PV "+p.hp+"/"+p.maxHp,"Chargeur "+(p.reload?"RECHARGE":p.ammo+"/"+p.mag),"Niv. "+p.level,"XP "+p.xp+"/"+xpNeeded(s),abilityLabel(s),"Éliminations "+s.kills,"Menaces "+s.enemies.length,...(singleContinuity(s.missionId)||isFilmSurvival(s.missionId)?[]:["KESTREL "+s.enemies.filter(e=>e.type.startsWith("ori_")).length]),...(s.enemies.some(e=>e.type.startsWith("fr_"))?["Franchise "+s.enemies.filter(e=>e.type.startsWith("fr_")).length]:[]),"Coffres "+s.chests.length,...(containment ? ["Clapet "+(s.containment.shutterClosed?"fermé":"ouvert")] : []),...(sentryDrill ? ["Assaut "+s.drillWave+"/2"] : []),...(drill ? ["Issue "+(canExtract(s)?"ouverte":"verrouillée")] : [(s.betty?"Objectif "+(s.betty.step+(bettyReady(s)?0:1))+"/3 · "+bettyObjective(s):"Relais "+(s.terminal.activated?"OK":"À ACTIVER")),...(s.missionId==="mission_salvage"?["Archives "+cacheCount(s)+"/"+s.cacheTerminals.length]:[]),"Alarme "+Math.max(0,Math.ceil((s.alarmUntil-s.tick)/TICK))+"s"]),"Mission "+MISSION_DEFS[s.missionId].label,s.tick>=s.deployReady?"Pose disponible":"Prochaine pose "+Math.ceil((s.deployReady-s.tick)/TICK)+" s",s.evolved?"ÉVOLUTION":"Arme "+p.rank+"/8"];if(supportsDynamicAlert(s)){const risk=alertSummary(s);h.push("Alerte "+risk.current+"/5 · départ "+risk.initial+" · objectifs "+risk.objectives);}const sasLog=sasDefenseStatus(s);if(sasLog.available)h.push("Défense de sas "+sasLog.seconds+"/60 s · meilleur "+Math.floor(sasLog.bestTicks/TICK)+" s");const html=h.map(v=>"<span>"+v+"</span>").join("");if(hud.innerHTML!==html)hud.innerHTML=html;
   }
   const charging = eggDrill && s.enemies.some(e => e.type === "hugger" && e.motion.phase === "coil");
   let drillInstruction = "";
@@ -1167,7 +1183,7 @@ function render(){
       drillInstruction = side+" · arrivée des contacts dans "+Math.ceil((s.nextSpawn-s.tick)/TICK)+" s";
     } else if (s.enemies.length) drillInstruction = "Assaut "+s.drillWave+"/2 · attirez les contacts dans la ligne de tir.";
   }
-  const msg=s.state==="dead"?"Échec — relancer":s.state==="won"?(isEndless(s.missionId)?"Retrait confirmé · score enregistré":"Extraction réussie"):s.state==="upgrade"?"Choisir une amélioration":s.paused?"En pause":charging?"Le Facehugger se ramasse. Écartez-vous de la flèche.":canExtract(s)?(isEndless(s.missionId)?"Retrait disponible — rejoignez le pad et utilisez Interagir pour arrêter, ou continuez.":drill?"Évacuez par le cercle vert à l’ouest du hangar (Interagir).":"Extraction ouverte — rejoindre le cercle vert et appuyer E"):s.missionId==="mission_salvage"&&s.bossDefeated&&s.terminal.activated&&secs>=DURATION&&cacheCount(s)<MISSION_DEFS[s.missionId].requiredCaches?"Archives manquantes : 2 caisses requises avant l'extraction.":drillInstruction||s.events.at(-1)?.text||"Survivre à l'incident";
+  const msg=s.state==="dead"?(enSansFin()?"Carte sans fin terminée · bilan":"Échec — relancer"):s.state==="won"?(isEndless(s.missionId)?"Retrait confirmé · score enregistré":"Extraction réussie"):s.state==="upgrade"?"Choisir une amélioration":s.paused?"En pause":charging?"Le Facehugger se ramasse. Écartez-vous de la flèche.":canExtract(s)?(isEndless(s.missionId)?"Retrait disponible — rejoignez le pad et utilisez Interagir pour arrêter, ou continuez.":drill?"Évacuez par le cercle vert à l’ouest du hangar (Interagir).":"Extraction ouverte — rejoindre le cercle vert et appuyer E"):s.missionId==="mission_salvage"&&s.bossDefeated&&s.terminal.activated&&secs>=DURATION&&cacheCount(s)<MISSION_DEFS[s.missionId].requiredCaches?"Archives manquantes : 2 caisses requises avant l'extraction.":drillInstruction||s.events.at(-1)?.text||"Survivre à l'incident";
   let instruction = msg;
   if (containment && !s.paused) instruction = containmentMessage(s);
   if (warriorDrill && drillInstruction) instruction = drillInstruction;
@@ -1241,10 +1257,11 @@ function frame(now){
   let iterations=0;
   while(acc>=1/TICK&&iterations<6){
     iterations++;
-    step(s,{x:(Number(keys.has("right"))-Number(keys.has("left"))) || padSample?.x || 0,y:(Number(keys.has("down"))-Number(keys.has("up"))) || padSample?.y || 0,reload,interact,deploy,door,noisemaker,medical,ability});
+    const entree={x:(Number(keys.has("right"))-Number(keys.has("left"))) || padSample?.x || 0,y:(Number(keys.has("down"))-Number(keys.has("up"))) || padSample?.y || 0,reload,interact,deploy,door,noisemaker,medical,ability};
+    if(enSansFin())avancerSansFin(sansFin,entree,step);else step(s,entree);
     ability=false;reload=false;interact=false;deploy=false;door=false;noisemaker=false;medical=false;acc-=1/TICK;
   }
-  if(!densityBench&&!s.paused&&["run","upgrade"].includes(s.state)&&s.tick>=OPERATION_UNLOCK_TICKS){
+  if(!densityBench&&!s.paused&&["run","upgrade"].includes(s.state)&&s.tick>=OPERATION_UNLOCK_TICKS&&!enSansFin()){
     const progress=recordProgress(profile,s);if(progress.changed){entryAccessNotice="";persistProfile();}
   }
   if(densityBench){
