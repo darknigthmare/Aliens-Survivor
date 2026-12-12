@@ -1,0 +1,102 @@
+{
+  "version": "1.44",
+  "bible": "docs/bible/181_LEVEL_DESIGN_QUARTIERS.md",
+  "decision": 59,
+  "notes": "Terrain utilisable, indépendant du plan de carte : le module consomme un descripteur en coordonnées de cases. Toutes les valeurs sont PROVISOIRES : choisies pour un premier essai, jamais mesurées avec des joueurs. Visuel = formes géométriques et libellés originaux BLOCKOUT ; aucune fidélité visuelle n'est déclarée. Textes originaux.",
+  "balance_status": "not_measured_with_players",
+  "productionReady": false,
+  "browser_status": "not_seen_in_browser",
+  "missions": {"rule": "mission_survival et Survies de film, hors défi quotidien", "excluded": ["mission_survival_apc", "mission_survival_endless", "mission_extract"]},
+  "modules": ["prototype/terrain-v144.mjs"],
+  "tests": ["prototype/terrain-v144.test.mjs"],
+  "activation": "Option de création `terrain` (false, true ou un descripteur), activée par la vue (activerTerrainVue ; paramètre d'adresse &terrain=0 pour s'en passer). Un plan se branche par activerTerrain(s => descripteur). Sans l'option, s.terrain vaut null et aucun crochet n'agit : les parties de référence ne changent pas.",
+  "descriptor": {
+    "shape": "{quartiers:[{id, grammaire, cases:[x,y,w,h], eteint, ouvert}], portes:[{x,y,axe,quartier}], bouches:[{x,y,quartier}], cuves:[{x,y,quartier}], conduites:[{x,y,dx,dy,quartier}], generateurs:[{x,y,quartier}], appuis:[{id,nom,x,y,w,h,socle:[x,y]|null,quartier}]}",
+    "conventions": [
+      "coordonnées en cases de la grille du moteur (64 × 44)",
+      "le premier quartier est le noyau : il est toujours éclairé",
+      "axe \"h\" = battant horizontal (passage traversé du nord au sud), axe \"v\" = battant vertical",
+      "(dx,dy) = sens du jet d'une conduite, un seul des deux vaut ±1",
+      "portes, bouches, cuves, conduites, générateurs et socles sont sur des cases de sol ; sinon la création échoue",
+      "une conduite hors d'un quartier « dedale » et un générateur de « ruche » ou d'« epave » sont écartés à la création",
+      "une bouche du descripteur correspond à une bouche du moteur quand elles occupent la même case",
+      "les sentinelles fixes d'un quartier sont les socles de ses points d'appui"
+    ]
+  },
+  "grammaires": ["bloc", "exterieur", "dedale", "ruche", "epave"],
+  "bornes": {"quartiers": 12, "portes": 64, "bouches": 64, "cuves": 32, "conduites": 32, "generateurs": 12, "appuis": 16, "sentinelles": 16},
+  "hooks": {
+    "prototype/core.mjs": ["s.terrain=terrainCreer(s,options,", "if(s.terrain)terrainMurs(s)", "terrainApproche(s)??nav", "terrainMort(s,e,sceneOf(s).doors)", "if(s.terrain)terrainImpact(s,b)", "if(s.terrain)terrainStep(s,input,", "!(s.terrain&&boucheSoudee(s,v))", "if(s.terrain&&boucheSoudee(s,a))"],
+    "prototype/save.mjs": ["terrainValide(d)"],
+    "prototype/view.mjs": ["activerTerrainVue()", "dessinerTerrain(ctx,s)", "dessinerTerrainEcran(ctx,s,ox,oy,W,H)", "terrain:terrainEntree()"]
+  },
+  "determinism": "Générateur dérivé de la graine, propre au module (s.terrain.rng) : placement du descripteur dérivé et tirage des flaques. Aucun tirage dans s.rng, ni à la création ni dans le pas.",
+  "save": {"fields": ["terrain"], "legacy": "Une sauvegarde antérieure reçoit terrain = null : aucun terrain utilisable."},
+  "elements": [
+    {
+      "id": "porte", "name": "Porte à sceller", "status": "PROVISOIRE", "visual_status": "BLOCKOUT", "rules_status": "tested",
+      "rule": "Geste au contact (touche T) : la porte devient un mur pour la navigation. Les ennemis coupés du joueur marchent vers elle et s'y pressent ; chacun retire un point de structure par pas, trois comptés au plus. Elle cède, ou se déverrouille seule après la tenue maximale, ou le joueur la rouvre par le même geste ; elle reste alors ouverte un délai avant de pouvoir être scellée à nouveau.",
+      "limit": "Scellement refusé si le passage est occupé, ou si un parcours en largeur depuis le joueur ne rejoint plus l'extraction (si elle était déjà hors d'atteinte : s'il lui reste moins de pocheMin cases).",
+      "values": {"key": "t", "gestePortee": 56, "portePv": 480, "portePressionMax": 3, "portePressionPortee": 14, "porteTenueTicks": 1800, "porteDelaiTicks": 600, "pocheMin": 40}
+    },
+    {
+      "id": "bouche", "name": "Bouche à souder", "status": "PROVISOIRE", "visual_status": "BLOCKOUT", "rules_status": "tested",
+      "rule": "Même geste : tant que la soudure tient, la bouche n'est plus choisie pour une embuscade par conduit et une embuscade déjà annoncée n'y passe pas. La soudure lâche seule, puis un délai avant de souder la même bouche.",
+      "limit": "Une bouche au moins reste ouverte par quartier ouvert.",
+      "values": {"soudureTicks": 2700, "soudureDelaiTicks": 900}
+    },
+    {
+      "id": "flaque", "name": "Flaque d'acide", "status": "PROVISOIRE", "visual_status": "BLOCKOUT", "rules_status": "tested",
+      "rule": "Une part des xénomorphes tués laisse une flaque durable (en plus de la tache d'acide brève du moteur). Elle blesse quiconque s'y tient, joueur compris, puis s'évapore. Une mort causée par une flaque n'en laisse pas une autre.",
+      "limit": "Jamais sur un sas, une porte ou près de l'extraction ; nombre plafonné.",
+      "values": {"flaqueChance": 0.25, "flaqueMax": 14, "flaqueRayon": 26, "flaqueTicks": 720, "flaqueIntervalle": 20, "flaqueDegatsJoueur": 3, "flaqueDegatsEnnemi": 4, "flaqueExclusion": 72}
+    },
+    {
+      "id": "vapeur", "name": "Jet de vapeur", "status": "PROVISOIRE", "visual_status": "BLOCKOUT", "rules_status": "tested",
+      "rule": "Un projectile allié qui entre dans une conduite la perce : cône court qui blesse et repousse ennemis et joueur quelques secondes, puis un délai avant de la percer à nouveau. Le projectile n'est pas arrêté.",
+      "limit": "Grammaire « dedale » seulement.",
+      "values": {"vapeurTicks": 240, "vapeurDelaiTicks": 600, "vapeurPortee": 112, "vapeurDemiAngle": 0.5, "vapeurIntervalle": 15, "vapeurDegatsJoueur": 4, "vapeurDegatsEnnemi": 6, "vapeurPoussee": 14, "conduiteDemi": 14}
+    },
+    {
+      "id": "cuve", "name": "Cuve inflammable", "status": "PROVISOIRE", "visual_status": "BLOCKOUT", "rules_status": "tested",
+      "rule": "Un projectile allié qui entre dans la cuve, ou une zone de feu qui la touche, la fait exploser : souffle qui blesse tout le monde dans le rayon, en vue directe.",
+      "limit": "Une seule explosion.",
+      "values": {"cuveRayon": 120, "cuveDegatsJoueur": 25, "cuveDegatsEnnemi": 60, "cuveDemi": 13, "cuveEclatTicks": 30}
+    },
+    {
+      "id": "obscurite", "name": "Zone éteinte", "status": "PROVISOIRE", "visual_status": "BLOCKOUT", "rules_status": "tested",
+      "rule": "Quand le joueur se tient dans un quartier éteint, la vue assombrit tout au-delà d'un rayon autour de lui. Le détecteur a son propre affichage et garde sa portée. Effet de vue seulement : ni les ennemis ni les sentinelles ne sont gênés.",
+      "limit": "Le noyau est toujours éclairé.",
+      "values": {"obscurRayon": 150}
+    },
+    {
+      "id": "generateur", "name": "Générateur", "status": "PROVISOIRE", "visual_status": "BLOCKOUT", "rules_status": "tested",
+      "rule": "Rester à côté, en vue directe, sans interruption : le générateur repart, le quartier est rallumé et une sentinelle fixe s'éveille sur chaque socle des points d'appui du quartier. Elle suit les règles de tir de la sentinelle du moteur, sans occuper un canal du joueur.",
+      "limit": "La ruche et l'épave n'ont pas de générateur.",
+      "values": {"generateurTicks": 180, "generateurPortee": 56, "sentinelleTicks": 3600, "sentinelleMunitions": 45}
+    },
+    {
+      "id": "appui", "name": "Point d'appui", "status": "PROVISOIRE", "visual_status": "BLOCKOUT", "rules_status": "tested",
+      "rule": "Choix retenu : une sentinelle posée sur un socle tire plus loin (420 px au lieu de 300). La durée de la sentinelle ne change pas.",
+      "limit": "Une sentinelle dont la portée est déjà fixée par une autre règle n'est pas modifiée.",
+      "values": {"soclePortee": 420, "socleRayon": 22}
+    }
+  ],
+  "derive": {
+    "rule": "terrainDepuisGrille(s, {bouches, sas}) : descripteur modeste tiré d'une carte existante, pour essayer le terrain sans le nouveau plan. Trois bandes verticales : celle du joueur est le noyau, la voisine un dédale, la dernière un bloc éteint avec son générateur. Portes aux passages d'une case de large, bouches existantes, cuves et conduites posées par le générateur dérivé, points d'appui aux lieux nommés de la v1.43 s'ils existent.",
+    "values": {"derivePortes": 6, "deriveCuvesMin": 2, "deriveCuvesMax": 3, "deriveConduitesMin": 2, "deriveConduitesMax": 3, "deriveEcart": 6, "derivePres": 5}
+  },
+  "limits": [
+    "Rien n'a été vu dans un navigateur ; aucune valeur n'est équilibrée.",
+    "Le dessin est un BLOCKOUT : cadres, disques, jauges et libellés ; aucun sprite.",
+    "Geste au clavier seulement (touche T) : ni bouton tactile, ni manette, ni mention dans l'aide de la page.",
+    "Bouche soudée : seules les embuscades par conduit de la Survie sont bloquées ; les apparitions ordinaires de la horde et les événements de la v1.43 ne passent pas par les bouches.",
+    "Porte scellée : les projectiles s'y arrêtent comme sur un mur ; un échantillon ou une caisse resté dans la case attend la réouverture.",
+    "Porte scellée : la tenue maximale et la réouverture par le joueur sont des ajouts d'implémentation à valider par la conception.",
+    "Flaque : les xénomorphes y sont blessés comme le demande la règle, bien que leur sang soit acide ; à confirmer par la conception. Les morts par flaque, vapeur ou cuve comptent pour le joueur (éliminations, échantillons).",
+    "Vapeur et cuve : un coup fatal est rangé sous « contact rapproché » dans le bilan, faute de catégorie propre.",
+    "Vapeur et cuve : tout projectile allié les déclenche, sentinelles comprises ; les grenades et les souffles ne percent pas une conduite.",
+    "Zone éteinte : effet de vue seulement ; coût en performance non mesuré.",
+    "Descripteur dérivé : bandes arbitraires, sans rapport avec les quartiers du futur plan ; il ne sert qu'à l'essai."
+  ]
+}

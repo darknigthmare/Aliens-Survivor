@@ -29,6 +29,7 @@ import {LOT4_CASTE_IDS,lot4PosteContract,lot4PosteAbsent,lot4PosteValid} from ".
 import {v143Valide} from "./survie-evenements-v143.mjs";
 import {survieV143Valide,survieV143Reprise} from "./survie-butin-v143.mjs";
 import {genre2Valide} from "./survie-genre2-v143.mjs";
+import {terrainValide} from "./terrain-v144.mjs";
 // Types d'ennemis éliminés gardés dans les statistiques : les 40 d'avant la franchise, plus tout le registre
 // (v1.25, castes, factions et second lot v1.42). L'ancienne borne de 40 refusait toute partie longue des Archives.
 const KIND_LIMIT=40+ROSTER_IDS.length+FACTION_IDS.length+LOT2_CASTE_IDS.length+LOT3_CASTE_IDS.length+LOT4_CASTE_IDS.length;
@@ -199,6 +200,7 @@ export function restoreRun(raw){
   if(!Object.hasOwn(d,"v143"))d.v143=null;require(v143Valide(d),"événements v1.43"); // sauvegarde antérieure : sans événements ni ordres
   require(survieV143Valide(survieV143Reprise(d)),"butin ou purge de Survie"); // v1.43 : une ancienne sauvegarde reçoit un état vide
   if(!Object.hasOwn(d,"genre2"))d.genre2=null;require(genre2Valide(d),"second lot de mécaniques v1.43"); // sauvegarde antérieure : sans lieux, largage ni Survie courte
+  if(!Object.hasOwn(d,"terrain"))d.terrain=null;require(terrainValide(d),"terrain utilisable v1.44"); // sauvegarde antérieure : sans terrain utilisable
   // Montages de terrain v1.43 : champ présent seulement après un premier montage ; écarté le temps du contrôle des champs.
   const montages=Object.hasOwn(d,"montages")?d.montages:null;if(montages!==null){require(montagesValides(d,weaponMagazine),"montages de terrain");delete d.montages;}
   const base=create(1,d.weaponId,d.missionId,d.crewId,{meta:d.meta,rules:d.rules,difficulty:d.difficulty,sectorRevision:d.sector?.revision??1}),expected=Object.keys(plain(base));

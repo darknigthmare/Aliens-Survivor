@@ -47,6 +47,7 @@ import {LOT3_ARMES_DEFS,lot3ArchiveType,lot3PnjCreate,lot3PnjStep,lot3PnjExtract
 import {LOT4_ARMES_DEFS,lot4ArchiveType,lot4PosteCreate,lot4PosteStep} from "./contenu-lot4-v143.mjs";
 import {survieV143Creer,butinImpact,survieV143Step} from "./survie-butin-v143.mjs"; // v1.43 : casiers à butin, purge létale, mitraillage
 import {genre2Creer,genre2Step,genre2Choix} from "./survie-genre2-v143.mjs";import {courteHorloge,courteTick,courteHeure} from "./survie-courte-v143.mjs"; // v1.43, second lot : Survie de 15 minutes, lieux nommés, largage payant
+import {terrainCreer,terrainMurs,terrainApproche,terrainMort,terrainImpact,terrainStep,boucheSoudee} from "./terrain-v144.mjs"; // v1.44 : terrain utilisable (bible 181 §5)
 import {factionSquadFor,spawnFactionSquad} from "./archetypes-v142.mjs";
 import {crewAllowedIn,weaponAllowedIn,starterWeapon} from "./survival.mjs";
 export const EGG_HATCH_TICKS = 75;
@@ -291,6 +292,7 @@ export function restoreGrid(s){
   rebuildNav(s);
 }
 export function rebuildNav(s){
+  if(s.terrain)terrainMurs(s); // v1.44 : une porte scellée est un mur
   const origin=cell(s.p.x,s.p.y);
   s.nav=field(s.grid,origin);
   // The elite is wider than a tile. Find its nearest traversable goal in the player's connected component.
@@ -496,7 +498,9 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
   }
   if (s.rules?.directives.includes("escouade")) placeSentry(s,0);
   s.v143=v143Creer(s,options); // v1.43 : null sans l'option evenementsV143
-  rebuildNav(s);lot3PnjCreate(s,fits);lot4PosteCreate(s,fits);survieV143Creer(s,fits);s.genre2=genre2Creer(s,options,fits);return s; // troisième lot : PNJ à secourir, placé sans tirage aléatoire
+  rebuildNav(s);lot3PnjCreate(s,fits);lot4PosteCreate(s,fits);survieV143Creer(s,fits);s.genre2=genre2Creer(s,options,fits);
+  s.terrain=terrainCreer(s,options,()=>({bouches:[...sceneOf(s).vents,...(s.sector?moduleVents(s.sector.modules,planOfSector(s.missionId,s.sector)):[])],sas:sceneOf(s).doors})); // v1.44 : null sans l'option terrain
+  return s; // troisième lot : PNJ à secourir, placé sans tirage aléatoire
 }
 export const BACKUP_RANK=3;
 export const BISHOP_BACKUP="weapon_sentry";
@@ -884,7 +888,7 @@ function survivalSpawn(s,kind,seconds){
   const size=kind==="egg"?1:survivalPackSize(seconds,survivalTimeline(s.missionId));
   if(seconds>=AMBUSH.from&&kind===ambushType(s)&&s.ventAlerts.length<AMBUSH.pending&&random(s)<AMBUSH.chance*difficultyOf(s).ambush){
     const vents=[...sceneOf(s).vents,...(s.sector?moduleVents(s.sector.modules,planOfSector(s.missionId,s.sector)):[])].filter(v=>{
-      const d=dist(v,s.p);return d>=AMBUSH.minDistance&&d<=AMBUSH.maxDistance&&s.nav[cell(v.x,v.y)]>=0&&!s.ventAlerts.some(a=>a.x===v.x&&a.y===v.y);});
+      const d=dist(v,s.p);return d>=AMBUSH.minDistance&&d<=AMBUSH.maxDistance&&s.nav[cell(v.x,v.y)]>=0&&!s.ventAlerts.some(a=>a.x===v.x&&a.y===v.y)&&!(s.terrain&&boucheSoudee(s,v));});
     if(vents.length){
       const v=vents[Math.floor(random(s)*vents.length)];
       s.ventAlerts.push({x:v.x,y:v.y,at:s.tick+AMBUSH.warning+awarenessTicks(s),count:Math.max(2,size)});
@@ -899,6 +903,7 @@ function stepSurvivalSector(s){
   const p=s.p;
   s.ventAlerts=s.ventAlerts.filter(a=>{
     if(s.tick<a.at)return true;
+    if(s.terrain&&boucheSoudee(s,a)){event(s,"Conduit soudé : l’embuscade ne passe pas.");return false;} // v1.44
     if(spawnPack(s,ambushType(s),a.count,a))event(s,"Conduit : "+a.count+" contacts au plafond.");
     return false;
   });
@@ -1006,7 +1011,7 @@ function kill(s,e,sourceWeapon=null){
   if(isSurvival(s.missionId)&&e.type!=="egg"&&s.crates.length<CRATE.cap&&random(s)<CRATE.chance*logisticsCrateFactor(passiveRank(s,"passive_logistics")))
     s.crates.push({x:e.x,y:e.y,kind:random(s)<.5?"magnet":"heal"});
   // v1.25 : seuls les xénomorphes ont le sang acide ; synthétiques, humains et pathogène n'en laissent pas.
-  if(e.type!=="egg"&&e.type!=="hugger"&&e.type!=="security_synth"&&(!isRoster(e.type)||e.family==="xeno"))s.acid.push({x:e.x,y:e.y,r:e.type==="elite"?35:23,until:s.tick+240});
+  if(e.type!=="egg"&&e.type!=="hugger"&&e.type!=="security_synth"&&(!isRoster(e.type)||e.family==="xeno")){s.acid.push({x:e.x,y:e.y,r:e.type==="elite"?35:23,until:s.tick+240});if(s.terrain)terrainMort(s,e,sceneOf(s).doors);} // v1.44 : flaque durable
   if(e.type==="elite"){if(e.finalElite!==false)s.bossDefeated=true;s.chests.push({x:e.x,y:e.y,kind:e.finalElite===false?"elite":"boss"});event(s,e.finalElite===false?"Élite intermédiaire neutralisée. Coffre disponible.":"Chef neutralisé. Coffre disponible.");}
 }
 // The acid-gland reaction is triggered by DAMAGE DURING WINDUP, never by mere proximity.
@@ -1909,6 +1914,7 @@ export function step(s,input={}){
     if(b.kind==="grenade"){if(!floor(s.grid,b.x,b.y)){b.x=px;b.y=py;b.life=0;}if(s.enemies.some(e=>!e.dead&&dist(b,e)<e.r+3))b.life=0;if(b.life<=0)explode(s,b);continue;}
     if(!floor(s.grid,b.x,b.y)){signalField(s,"metal",px,py,Math.atan2(b.vy,b.vx));if(tryRicochet(s,b,px,py))continue;b.life=0;continue;}
     if(s.butin)butinImpact(s,b,event); // v1.43 : un projectile entame un casier sans être arrêté
+    if(s.terrain)terrainImpact(s,b); // v1.44 : conduite percée, cuve allumée
     for(const e of s.enemies)if(!e.dead&&dist(b,e)<e.r+3&&!(b.hitIds||[]).includes(e.id)){signalField(s,e.type==="security_synth"?"metal":"acid",e.x,e.y,Math.atan2(b.vy,b.vx));hurtEnemy(s,e,b.damage,{x:e.x-b.vx,y:e.y-b.vy},b.sourceWeapon);if(b.kind==="fragment"&&e.dead&&s.stats)s.stats.explosive++;if(b.pierce>0){b.pierce--;b.hitIds.push(e.id);}else b.life=0;break;}
   }
   s.bullets=s.bullets.filter(b=>b.life>0);
@@ -2296,6 +2302,7 @@ export function step(s,input={}){
       const i=cell(e.x,e.y);
       let nav=investigates?lureNav:e.r>16?s.navLarge:s.nav;
       if(closedBulkhead&&!investigates&&e.type==="warrior"&&nav[i]<0)nav=doorApproachField(s,e,bulkheadDefs,field)??nav;
+      if(s.terrain&&!investigates&&nav[i]<0)nav=terrainApproche(s)??nav; // v1.44 : vers la porte scellée
       const here=center(i%COLS,Math.floor(i/COLS));
       const valid=adjacent(i).filter(n=>n>=0&&nav[n]>=0&&(nav[i]<0||nav[n]<nav[i]));
       valid.sort((a,b)=>nav[a]-nav[b]);
@@ -2392,6 +2399,7 @@ export function step(s,input={}){
   }
   if(s.butin)survieV143Step(s,{event,heal:healPlayer,hurt:hurtEnemy,clearLine,sync:syncCounterfire}); // v1.43 : ramassages, mitraillage, onde de purge
   if(s.genre2)genre2Step(s,{event,clearLine,passif:raisePassive,passifs:s=>[WEAPON_DEFS[s.weaponId].passive,"passive_armor"]}); // v1.43, second lot : lieux nommés, largage, purge courte
+  if(s.terrain)terrainStep(s,input,{event,hurt:hurtEnemy,blesser:(n,source)=>damage(s,n,source),acide:n=>{if(!heroAcidImmune(s)&&!acidShieldActive(s))recordAcidTaken(s,damage(s,n,"acid"));},pousser:(e,x,y)=>move(s.grid,e,x,y),clearLine,sync:syncCounterfire,tirer:trackAndFireSentry}); // v1.44 : terrain utilisable
   if(s.drops.length)collectSamples(s,SAMPLE.reach*(1+permanentBonus(s,"magnet"))*pickupFactor(s),longRun,TICK,clearLine);
   if(s.state==="dead"){finishDeadStep(s);return;}
   stepSasDefense(s,bulkheadDefs,(a,b)=>clearLine(s.grid,a,b));

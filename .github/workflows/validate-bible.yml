@@ -620,3 +620,6 @@ jobs:
 
       - name: Validate v1.43 dossier sheets
         run: python3 scripts/validate_dossier_fiches_v143.py
+
+      - name: Validate v1.44 level registry (terrain)
+        run: python3 scripts/validate_level_terrain_v144.py

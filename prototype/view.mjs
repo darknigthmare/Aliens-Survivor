@@ -74,6 +74,7 @@ import {avisContratVerrouille,canalCarteFermee,dessinerFlecheObjectif,titreContr
 import {ARCHETYPE_EQUIPMENT} from "./archetypes-v142.mjs";
 import {dessinerPurge} from "./survie-purge-v143.mjs";
 import {activerGenre2Vue,dessinerGenre2,dessinerGenre2Ecran,panneauGenre2,genre2Lignes} from "./survie-genre2-v143.mjs";import {courteDuree} from "./survie-courte-v143.mjs";import {runScore as scoreGenre2} from "./meta.mjs";activerGenre2Vue(); // v1.43, second lot
+import {activerTerrainVue,terrainEntree,dessinerTerrain,dessinerTerrainEcran} from "./terrain-v144.mjs";activerTerrainVue(); // v1.44 : terrain utilisable (touche T)
 
 import {drawAcid, loadAcidSprites} from "./acid.mjs";
 prepareOfflineNavigation(()=>{
@@ -1057,6 +1058,7 @@ function render(){
   for (const crate of s.crates) drawCommonCrate(crate);
   dessinerButin(ctx,s); // v1.43 : casiers et ramassages (BLOCKOUT)
   dessinerGenre2(ctx,s); // v1.43, second lot : lieux nommés et largage (BLOCKOUT)
+  dessinerTerrain(ctx,s); // v1.44 : portes, soudures, flaques, vapeur, cuves, générateurs (BLOCKOUT)
   for (const alert of s.ventAlerts) drawVentAlert(alert);
   dessinerVaguesV143(ctx,s);
   if(s.closed)dessinerFlecheObjectif(ctx,s); // flèche vers la balise en cours (BLOCKOUT)
@@ -1151,6 +1153,7 @@ function render(){
   fieldBed(s.state==="run" && !s.paused && !document.hidden,false,station?"seegson":brood?"hive":undefined);
   ctx.restore();
   drawDarkness(ctx,s,ox,oy,W,H,(a,b)=>clearLine(s.grid,a,b));
+  dessinerTerrainEcran(ctx,s,ox,oy,W,H); // v1.44 : voile d'un quartier éteint
   dessinerPurge(ctx,s,W,H); // v1.43 : compte à rebours et onde de purge (BLOCKOUT)
   dessinerGenre2Ecran(ctx,s,W); // v1.43, second lot : purge de la Survie de 15 minutes
   if (!station) {
@@ -1288,7 +1291,7 @@ function frame(now){
   let iterations=0;
   while(acc>=1/TICK&&iterations<6){
     iterations++;
-    const entree={x:(Number(keys.has("right"))-Number(keys.has("left"))) || padSample?.x || 0,y:(Number(keys.has("down"))-Number(keys.has("up"))) || padSample?.y || 0,reload,interact,deploy,door,noisemaker,medical,ability};
+    const entree={x:(Number(keys.has("right"))-Number(keys.has("left"))) || padSample?.x || 0,y:(Number(keys.has("down"))-Number(keys.has("up"))) || padSample?.y || 0,reload,interact,deploy,door,noisemaker,medical,ability,terrain:terrainEntree()};
     if(enSansFin())avancerSansFin(sansFin,entree,step);else step(s,entree);
     ability=false;reload=false;interact=false;deploy=false;door=false;noisemaker=false;medical=false;acc-=1/TICK;
   }
