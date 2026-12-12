@@ -17,6 +17,7 @@ import {drawConvoy} from "./world-relief-art.mjs";
 import {drawConvoyRoute,drawConvoyRouteMap} from "./world-convoy-art.mjs";
 import {drawDriver} from "./world-driver-art.mjs";
 import {drawGrid} from "./world-grid-art.mjs";
+import {drawGenerator} from "./world-generator-art.mjs";
 import {drawStretcher} from "./world-stretcher-art.mjs";
 import {drawColony} from "./world-colony-art.mjs";
 import {drawWorks,drawWorksFloor} from "./world-works-art.mjs";
@@ -414,6 +415,7 @@ export function drawScene(ctx,width,height,world,s,art,destination){
   if(s.incident)drawIncident(ctx,world,s,zone,c,refreshFieldSettings());
   if(s.colony)drawColony(ctx,world,s,zone,c,sky.reduced);
   if(s.grid)drawGrid(ctx,s,c,refreshFieldSettings());
+  if(s.career)drawGenerator(ctx,s,c,sky.reduced); // BL-LORE-25 : générateur principal de la base.
   if(s.frontier)drawFrontier(ctx,s,c,refreshFieldSettings());
   if(sky&&s.pack?.warning?.zone===s.zone)drawVentWarning(ctx,s.pack.warning,c,sky);
   const drawContact=(e,i)=>{if(e.hp>0&&e.zone===s.zone&&e.hunt?.phase!=="attached"&&visible(e.x,e.y,6,6,c))enemy(ctx,e,s,art,i);};
