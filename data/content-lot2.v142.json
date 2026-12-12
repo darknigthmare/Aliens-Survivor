@@ -28,13 +28,6 @@
     ],
     "presence": {
       "filmSurvivals": {
-        "F79": [
-          {
-            "type": "fr_f79_chestburster",
-            "from": 420,
-            "weight": 0.08
-          }
-        ],
         "F92": [
           {
             "type": "fr_f92_young_runner",
@@ -49,11 +42,7 @@
         "bandFrom": 0.5,
         "bandTo": 0.62
       },
-      "closedMaps": {
-        "mission_carte_navette": [
-          "fr_f79_chestburster"
-        ]
-      }
+      "closedMaps": {}
     },
     "entries": [
       {
@@ -803,7 +792,7 @@
       ],
       "horde": [
         {
-          "type": "fr_f79_chestburster",
+          "type": "hugger",
           "from": 0,
           "weight": 1
         },
@@ -831,16 +820,16 @@
         "note": "Preuve de jouabilité déterministe, pas un équilibrage. Pilote propre à cette carte : il marche au chef jusqu’à portée de l’arme de départ (150 px).",
         "reference": {
           "state": "won",
-          "seconds": 180,
-          "kills": 157,
-          "level": 5,
-          "minHp": 37,
+          "seconds": 178,
+          "kills": 151,
+          "level": 7,
+          "minHp": 97,
           "elites": 1,
           "bossDefeated": true,
           "seenTypes": [
             "elite",
             "fr_big_chap",
-            "fr_f79_chestburster"
+            "hugger"
           ]
         },
         "seeds": {

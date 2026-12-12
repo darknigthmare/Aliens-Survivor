@@ -208,7 +208,8 @@ test("carte de la navette : fusionnée aux cartes fermées sans toucher la liste
   assert.equal(def.source, "F79");
   assert.ok(WEAPON_SOURCES[def.starter].includes("F79"), "arme de départ de l'époque du lieu");
   assert.equal(create(1, "weapon_m56", LOT2_CARTE).weaponId, def.starter, "l'arme de départ est imposée");
-  for (const h of def.horde) assert.equal(ROSTER_BY_ID[h.type].source, "F79", h.type + " hors époque");
+  // Un type du socle (sans source propre, comme sur les cartes du premier lot) est admis ; un type de la franchise doit être F79.
+  for (const h of def.horde) assert.equal(ROSTER_BY_ID[h.type]?.source ?? "F79", "F79", h.type + " hors époque");
   assert.equal(def.horde[0].from, 0); assert.equal(closedType(LOT2_CARTE, 0, .999), def.horde[0].type);
   assert.deepEqual([...new Set(Array.from({length: 200}, (_, i) => closedType(LOT2_CARTE, 600, i / 200)))].sort(), def.horde.map(h => h.type).sort());
   assert.ok(CLOSED_PALETTES[def.palette]);

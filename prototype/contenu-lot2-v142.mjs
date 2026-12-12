@@ -78,7 +78,7 @@ export const LOT2_ARCHETYPES = Object.freeze(["chaser", "swarm", "stalker", "cha
 // Survie de film : une caste de film ne rejoint que la horde de SON film, tard et à faible poids, en
 // fin de composition (les tirages antérieurs à `from` sont inchangés).
 export const LOT2_FILM_HORDE = Object.freeze({
-  F79: Object.freeze([Object.freeze({type: "fr_f79_chestburster", from: 420, weight: .08})]),
+  // Le stade jeune de F79, hostile par invention de jeu, ne sort que dans les Archives (décision du propriétaire).
   F92: Object.freeze([Object.freeze({type: "fr_f92_young_runner", from: 420, weight: .1})])
 });
 export const lot2FilmHorde = film => LOT2_FILM_HORDE[film] ?? [];
@@ -173,7 +173,7 @@ export const LOT2_CARTES = deep({
       objective("refroidissement", "Vanne de refroidissement", [22, 8], 50, "Circuit purgé : sas de la navette ouvert."),
       objective("amarres", "Pupitre des amarres", [51, 10], 60, "Amarres libérées : embarquez dans la navette.")
     ],
-    horde: [{type: "fr_f79_chestburster", from: 0, weight: 1}, {type: "fr_big_chap", from: 60, weight: .2}]
+    horde: [{type: "hugger", from: 0, weight: 1}, {type: "fr_big_chap", from: 60, weight: .2}]
   }
 });
 export const LOT2_CARTE_IDS = Object.freeze(Object.keys(LOT2_CARTES));
@@ -187,7 +187,7 @@ export function lot2Registry() {
     sources: LOT2_SOURCES,
     castes: {
       newArchetypes: {}, reusedArchetypes: LOT2_ARCHETYPES,
-      presence: {filmSurvivals: LOT2_FILM_HORDE, archives: LOT2_ARCHIVE, closedMaps: {mission_carte_navette: ["fr_f79_chestburster"]}},
+      presence: {filmSurvivals: LOT2_FILM_HORDE, archives: LOT2_ARCHIVE, closedMaps: {}},
       entries: LOT2_CASTES.map(x => ({
         id: x.id, name: x.name, family: x.family, source: x.source, work: x.work, era: x.era, edition: x.edition,
         canon: x.canon, sourceStatus: x.sourceStatus, verification: x.verification,

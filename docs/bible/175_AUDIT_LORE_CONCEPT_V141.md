@@ -190,6 +190,10 @@ Décision du propriétaire pour LORE-05 : **selon le contexte joué**. Quand la 
 | 38 | Outils du film | **Utilisables comme armes**, marqués « outil détourné » ; efficacité = adaptation de jeu |
 | 39 | Défauts de sauvegarde et de rafale | **Corrigés tous les deux** |
 | 40 | Suite | **Trois chantiers en parallèle** : vérification en navigateur, campagne « Après » étoffée, second lot de contenu |
+| 41 | Stade jeune de 1979, hostile par invention | **Archives seulement** : retiré de la Survie du film et de la carte du Nostromo |
+| 42 | Verrou de progression du nouveau contenu | **Gardé** ; un message clair reste à ajouter quand une adresse est verrouillée |
+| 43 | PNJ | **Quatre familles** : survivants à secourir, alliés combattants, personnel de service, humains neutres ou ambigus |
+| 44 | Pertes d'équipiers en campagne « Après » | **Acceptées** : elles font partie du ton ; l'écart entre cadences de simulation reste à expliquer |
 | 16 | Point de vue | **Vue de dessus par défaut**, avec un réglage avant la partie pour passer en trois quarts |
 
 Questions encore ouvertes : valeurs chiffrées des conditions du terminal (playtest) ; noms des personnages du jeu de 2013 à relever sur le jeu.

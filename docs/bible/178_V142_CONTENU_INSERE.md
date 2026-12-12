@@ -171,13 +171,13 @@ Registre `data/content-lot2.v142.json`, module `prototype/contenu-lot2-v142.mjs`
 | Armes (7) | Trois de G13 (époque 2179), quatre de G21 (époque 2202) ; motifs perforant, rafale, roquette déjà codés | Jeu sous licence |
 | Carte fermée (1) | « Nostromo, coursives et navette » : trois balises, deux sas, deux élites, un chef, extraction à la navette | Lieu de film, plan original non fidèle, scénario ORI, cadre « Simulation » |
 
-Présence : le stade jeune de F79 et le jeune coureur de F92 dans la Survie de leur film à partir de sept minutes ; les douze castes dans les Archives après cinq minutes ; trois armes à Hadley, les sept dans les Archives.
+Présence : le jeune coureur de F92 dans la Survie de son film à partir de sept minutes ; le stade jeune de F79 dans les Archives seulement (décision 41) ; les douze castes dans les Archives après cinq minutes ; trois armes à Hadley, les sept dans les Archives.
 
 Mesure : un pilote automatique gagne la carte sur douze graines sur douze ; ce n'est pas un test de jeu.
 
 Points à trancher :
 
-- Le stade jeune de F79 est hostile par invention de jeu ; de mémoire, il fuit dans le film. Même cas que le clone raté, limité aux Archives par la décision 37 ; ici il sort aussi dans la Survie du film et sur la carte.
+- Tranché le 12 décembre (décision 41) : le stade jeune de F79, hostile par invention de jeu, ne sort que dans les Archives. La horde de base de la carte du Nostromo devient le parasite du socle, avec l'adulte à partir d'une minute ; le pilote gagne encore sur les douze graines.
 - L'éclatement d'une forme du pathogène et la longue portée du tireur d'élite ne sont pas codés.
 - La quatrième carte est ajoutée hors de la liste du premier lot, par contournement, parce que le test de ce lot est lié à son registre.
 
