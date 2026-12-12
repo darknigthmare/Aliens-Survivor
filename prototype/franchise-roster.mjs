@@ -120,12 +120,13 @@ export const ALL_ROSTER = Object.freeze([...ROSTER, ...CASTES]);
 export const ALL_ROSTER_IDS = Object.freeze([...ROSTER.map(r => r.id), ...CASTE_IDS]);
 // BL-LORE-22 : les factions humaines par rôle (archetypes-v142.mjs) partagent le comportement, les statistiques
 // et le dessin du registre, sans entrer dans ROSTER, ROSTER_IDS ni ALL_ROSTER (tirages inchangés).
-const WITH_FACTIONS = Object.freeze([...ALL_ROSTER, ...FACTION_ROSTER, ...LOT2_CASTES, ...LOT3_CASTES]); // + second lot (contenu-lot2-v142.mjs)
+const WITH_FACTIONS = Object.freeze([...ALL_ROSTER, ...FACTION_ROSTER, ...LOT2_CASTES, ...LOT3_CASTES, ...LOT4_CASTES]); // + second lot (contenu-lot2-v142.mjs)
 export const ROSTER_BY_ID = Object.freeze(Object.fromEntries(WITH_FACTIONS.map(r => [r.id, r])));
 import {stepSquad} from "./human-squad.mjs";
 import {FACTION_ROSTER} from "./archetypes-v142.mjs";
 import {LOT2_CASTES,lot2FilmHorde} from "./contenu-lot2-v142.mjs";
 import {LOT3_CASTES} from "./contenu-lot3-v142.mjs";
+import {LOT4_CASTES} from "./contenu-lot4-v143.mjs";
 export const ROSTER_IDS = Object.freeze(ROSTER.map(r => r.id));
 export const isRoster = type => Object.hasOwn(ROSTER_BY_ID, type);
 export const rosterFamily = type => ROSTER_BY_ID[type]?.family ?? null;

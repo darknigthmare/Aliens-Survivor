@@ -44,6 +44,7 @@ import {ARMES_V142_DEFS} from "./armes-v142.mjs";
 import {LOT2_ARMES_DEFS,lot2ArchiveType} from "./contenu-lot2-v142.mjs";
 import {montageTient,montagesTenus,appliquerMontage} from "./montages-v143.mjs"; // montages de terrain v1.43
 import {LOT3_ARMES_DEFS,lot3ArchiveType,lot3PnjCreate,lot3PnjStep,lot3PnjExtract,lot3PnjLure} from "./contenu-lot3-v142.mjs";
+import {LOT4_ARMES_DEFS,lot4ArchiveType,lot4PosteCreate,lot4PosteStep} from "./contenu-lot4-v143.mjs";
 import {survieV143Creer,butinImpact,survieV143Step} from "./survie-butin-v143.mjs"; // v1.43 : casiers à butin, purge létale, mitraillage
 import {genre2Creer,genre2Step,genre2Choix} from "./survie-genre2-v143.mjs";import {courteHorloge,courteTick,courteHeure} from "./survie-courte-v143.mjs"; // v1.43, second lot : Survie de 15 minutes, lieux nommés, largage payant
 import {factionSquadFor,spawnFactionSquad} from "./archetypes-v142.mjs";
@@ -99,7 +100,8 @@ export const WEAPON_DEFS=Object.freeze({
   // v1.42 : lot « Armes » (BL-LORE-22, armes-v142.mjs). Visuel BLOCKOUT.
   ...ARMES_V142_DEFS,
   ...LOT2_ARMES_DEFS, // second lot (contenu-lot2-v142.mjs). Visuel BLOCKOUT.
-  ...LOT3_ARMES_DEFS // troisième lot (contenu-lot3-v142.mjs). Visuel BLOCKOUT.
+  ...LOT3_ARMES_DEFS, // troisième lot (contenu-lot3-v142.mjs). Visuel BLOCKOUT.
+  ...LOT4_ARMES_DEFS // quatrième lot (contenu-lot4-v143.mjs). Visuel BLOCKOUT.
 });
 const batonDefinition=Object.freeze({label:"Matraque électrique",mag:0});
 export const weaponDefinition=id=>id===BATON ? batonDefinition : WEAPON_DEFS[id];
@@ -494,7 +496,7 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
   }
   if (s.rules?.directives.includes("escouade")) placeSentry(s,0);
   s.v143=v143Creer(s,options); // v1.43 : null sans l'option evenementsV143
-  rebuildNav(s);lot3PnjCreate(s,fits);survieV143Creer(s,fits);s.genre2=genre2Creer(s,options,fits);return s; // troisième lot : PNJ à secourir, placé sans tirage aléatoire
+  rebuildNav(s);lot3PnjCreate(s,fits);lot4PosteCreate(s,fits);survieV143Creer(s,fits);s.genre2=genre2Creer(s,options,fits);return s; // troisième lot : PNJ à secourir, placé sans tirage aléatoire
 }
 export const BACKUP_RANK=3;
 export const BISHOP_BACKUP="weapon_sentry";
@@ -1802,6 +1804,7 @@ export function step(s,input={}){
   if (s.missionId===BETTY_MISSION && s.state==="run") stepBetty(s,input.interact);
   if (s.closed && s.state==="run") stepClosedMap(s,input.interact,CLOSED_API);
   if (s.pnj) lot3PnjStep(s,{move,event,heal:healPlayer,hurt:hurtEnemy,clear:clearLine}); // troisième lot : PNJ à secourir, vulnérable
+  if (s.poste && s.state==="run") lot4PosteStep(s,{event,spawn:addEnemy}); // quatrième lot : PNJ à poste fixe
   if(s.state==="upgrade"){finishChestStep(s);return;}
   const station=s.missionId===SEEGSON_MISSION;
   if (station) stationStep(s,input,clearLine,restoreGrid);
@@ -1866,7 +1869,7 @@ export function step(s,input={}){
     let archiveRolls=null;
     const kind=isFilmSurvival(s.missionId)?filmType(s.missionId,seconds,roll,eggsLive,eggCap(seconds,longRun)):
       singleContinuity(s.missionId)?f86Type(seconds,roll,eggsLive,alarm,longRun):
-      archiveRoll<.3?lot2ArchiveType(s.missionId,...(archiveRolls=[random(s),random(s)]),seconds)??lot3ArchiveType(s.missionId,...archiveRolls,seconds)??archiveRosterType(...archiveRolls,seconds):type; // second lot : mêmes deux tirages
+      archiveRoll<.3?lot2ArchiveType(s.missionId,...(archiveRolls=[random(s),random(s)]),seconds)??lot3ArchiveType(s.missionId,...archiveRolls,seconds)??lot4ArchiveType(s.missionId,...archiveRolls,seconds)??archiveRosterType(...archiveRolls,seconds):type; // second lot : mêmes deux tirages
     // BL-LORE-22 : dans les Archives (cadre « Simulation »), une part des tirages du registre fait naître une
     // escouade de faction humaine (archetypes-v142.mjs). Mêmes deux tirages : la suite aléatoire est inchangée.
     const squad=archiveRolls?factionSquadFor(s.missionId,archiveRolls[0],archiveRolls[1]):null;

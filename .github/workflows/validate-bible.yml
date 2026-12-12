@@ -614,3 +614,9 @@ jobs:
 
       - name: Validate v1.43 gameplay registry (genre 2)
         run: python3 scripts/validate_gameplay_genre2_v143.py
+
+      - name: Validate v1.43 content registry (lot 4)
+        run: python3 scripts/validate_content_lot4_v143.py
+
+      - name: Validate v1.43 dossier sheets
+        run: python3 scripts/validate_dossier_fiches_v143.py

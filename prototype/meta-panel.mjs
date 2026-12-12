@@ -1,6 +1,7 @@
 import {CHAPTERS,missionAccess,worldAccess,isLegacyAccess} from "./progression.mjs";
 // Panneau « Dossier du Marine » : crédits, réquisitions permanentes, déblocages (bible 22, prototype v1.23).
 import {dossierSheet} from "./dossier-sheets.mjs";
+import {ficheV143ParDossier, repertoireV143} from "./dossier-fiches-v143.mjs";
 const CANON_NAMES = {canon_film: "film", licensed_game: "jeu licencié", extended: "univers étendu", ori: "création originale"};
 import {REQUISITIONS,UNLOCKS,rankCost,canBuy,buyRequisition,refundRequisition,refundAll,metaPower,runMeta,isUnlocked,totalSpent} from "./meta.mjs";
 import {DIRECTIVES,MAX_DIRECTIVES,MAX_ALERT,ALERT,dailyDate} from "./rules.mjs";
@@ -87,7 +88,8 @@ export function renderMetaPanel(root, profile, onChange, actions = {}) {
   root.append(el("h3", `Dossiers · ${profile.dossiers.length}`));
   root.append(el("p", Object.entries(groups).map(([k, label]) => `${label} ${counts[k]}`).join(" · "), {class: "meta-note"}));
   // v1.26 (BL-COH-34) : fiches rédigées des Dossiers découverts, avec classement canon.
-  const sheets = profile.dossiers.map(dossierSheet).filter(Boolean);
+  const sheets = profile.dossiers.map(id => ficheV143ParDossier(id) ?? dossierSheet(id)).filter(Boolean); // v1.43 : fiches du contenu v1.42 et v1.43
+  root.append(repertoireV143(el));
   if (sheets.length) {
     const details = el("details", undefined, {class: "meta-sheets"});
     details.append(el("summary", `Fiches (${sheets.length}) · classement : film, jeu licencié, univers étendu, création originale`));

@@ -67,6 +67,7 @@ import {armesV142MenuOptions, drawArmeBlockout} from "./armes-v142.mjs";
 import {lot2MenuOptions, drawLot2Arme} from "./contenu-lot2-v142.mjs";
 import {etiquettesMontages} from "./montages-v143.mjs";
 import {lot3MenuOptions, drawLot3Arme, drawLot3Pnj, lot3PnjBilan} from "./contenu-lot3-v142.mjs";
+import {lot4MenuOptions, drawLot4Arme, drawLot4Poste, lot4PosteBilan} from "./contenu-lot4-v143.mjs";
 import {activerEvenementsV143} from "./survie-evenements-v143.mjs";import {dessinerVaguesV143,panneauOrdresV143} from "./survie-v143-panel.mjs";activerEvenementsV143(true); // v1.43
 import {dessinerButin, butinLignes} from "./survie-butin-v143.mjs";
 import {avisContratVerrouille,canalCarteFermee,dessinerFlecheObjectif,titreContrat,indiceOperateurs,afficherIndiceOperateurs} from "./lisibilite-v143.mjs"; // v1.43 : lisibilité (bible 178 §8)
@@ -317,7 +318,7 @@ function openScreen(name) {
       write(element("report-heading"),sansFinBilan.entete);write(element("report-cause"),sansFinBilan.cause);write(element("report-tip"),sansFinBilan.conseil);
       rows.push(...sansFinBilan.lignes);
     }
-    {const pnjRow=lot3PnjBilan(s);if(pnjRow)rows.push(pnjRow);} // troisième lot : sort du PNJ à secourir
+    {const pnjRow=lot3PnjBilan(s);if(pnjRow)rows.push(pnjRow);const posteRow=lot4PosteBilan(s);if(posteRow)rows.push(posteRow);} // troisième lot : sort du PNJ à secourir
     for (const [label,value] of rows) {
       const term=document.createElement("dt"),detail=document.createElement("dd");
       term.textContent=label;detail.textContent=value;stats.append(term,detail);
@@ -526,7 +527,7 @@ document.querySelector("#door").onclick=()=>door=true;
 const saveStatus=document.querySelector("#save-status");
 const missionSelect = document.querySelector("#mission"), loadoutSelect = document.querySelector("#loadout");
 // v1.42 : armes du lot BL-LORE-22, ajoutées au menu (visuel BLOCKOUT).
-for (const o of [...armesV142MenuOptions(), ...lot2MenuOptions(), ...lot3MenuOptions()]) if (!loadoutSelect.querySelector('option[value="' + o.id + '"]')) loadoutSelect.add(new Option(o.label, o.id));
+for (const o of [...armesV142MenuOptions(), ...lot2MenuOptions(), ...lot3MenuOptions(), ...lot4MenuOptions()]) if (!loadoutSelect.querySelector('option[value="' + o.id + '"]')) loadoutSelect.add(new Option(o.label, o.id));
 const crewSelect = document.querySelector("#crew");
 const difficultySelect=document.getElementById("difficulty");
 for(const definition of DIFFICULTIES)difficultySelect.add(new Option(definition.label,definition.id));
@@ -1142,7 +1143,7 @@ function render(){
     ctx.globalAlpha=beforeAlpha;}
   if (brood) drawBroodQueen(ctx,s,broodSprites);
   if (station) drawStationPeopleAndProps(ctx,s,stationSprites);
-  else {drawLot3Pnj(ctx,s);drawMarine(ctx,s,marineSprites);drawArmeBlockout(ctx,s)||drawLot2Arme(ctx,s)||drawLot3Arme(ctx,s);}
+  else {drawLot3Pnj(ctx,s);drawLot4Poste(ctx,s);drawMarine(ctx,s,marineSprites);drawArmeBlockout(ctx,s)||drawLot2Arme(ctx,s)||drawLot3Arme(ctx,s)||drawLot4Arme(ctx,s);}
   drawAcidShield(ctx,s,reducedOrdnance);
   drawHuggerGrab(ctx,s,facehuggerSprites);
   if (s.weaponId==="weapon_f44aa") drawF44Reticle(ctx,f44Contact(s));

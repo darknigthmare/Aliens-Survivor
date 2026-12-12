@@ -210,3 +210,40 @@ Points à trancher :
 
 - Un PNJ invulnérable ne crée aucune tension d'escorte.
 - Les « neutres » se comportent pour l'instant comme des survivants ; rien ne les rend ambigus.
+
+## 11. Quatrième lot et fiches de Dossier (12 décembre 2026)
+
+Registres `data/content-lot4.v143.json` et `data/dossier-fiches.v143.json`. Noms et sources rappelés de mémoire, **à vérifier sur l'œuvre** ; visuel BLOCKOUT ; rien vu en navigateur, aucun équilibrage mesuré.
+
+**Castes (6)**, Archives seulement, après cinq minutes, sur des comportements déjà codés :
+
+| Nom | Source | Classement | Comportement |
+| --- | --- | --- | --- |
+| Facehugger de l'Auriga | F97 | film | nuée |
+| Soldat de l'Auriga | F97 | film, hostile par adaptation de jeu | tir |
+| Facehugger du Covenant | C17 | film | nuée |
+| Facehugger (jeu de 2013) | G13 | jeu sous licence | nuée |
+| Synthétique de combat Guardian | G21 | jeu sous licence | tir |
+| Synthétique de combat Incinerator | G21 | jeu sous licence | masse au contact |
+
+Non codés : la prise au visage des trois facehuggers, le jet de flammes de l'Incinerator.
+
+**Armes (3)**, sur des motifs existants :
+
+| Nom | Source | Classement | Motif | Présence |
+| --- | --- | --- | --- | --- |
+| Exosquelette de manutention P-5000 | F86 | film, outil détourné | mêlée | Hadley et Archives |
+| Chalumeau ionique de Sévastopol | G14 | jeu sous licence, outil détourné | cône | Archives |
+| Fusil L33 Pike | G21 | jeu sous licence | rafale | Archives |
+
+**PNJ (3)** : les trois rôles laissés « spécifiés » au §10 sont codés et testés sous des identifiants neufs (le registre du troisième lot est gelé et les garde « spécifiés ») :
+
+- **Technicien de poste** (ORI) : remet à plein les munitions des sentinelles proches du poste, trois fois par partie.
+- **Armurier de comptoir** (ORI) : recharge les armes, trois fois, dix secondes entre deux services.
+- **Pillard guetteur** (G14) : neutre si le joueur l'approche sans avoir tiré ni frappé depuis deux secondes, hostile sinon. « Arme sortie » est ainsi interprété parce que le tir est automatique : **à confirmer**.
+
+Un poste par partie des Archives, placé par la graine sans tirage, absent du défi quotidien. Le PNJ de poste ne bouge pas et n'est ni visé ni blessé. Non codé : la réparation d'une porte.
+
+**Fiches de Dossier** : 131 fiches (41 castes, 34 armes, 13 archétypes, 18 entrées de faction, 10 cartes, 15 PNJ), chacune avec nom, source, classement, statut et deux ou trois phrases originales sur le rôle de jeu. Le décompte verrouillé des Dossiers existants n'est pas modifié. Un Dossier découvert affiche la nouvelle fiche ; un bloc repliable « Répertoire v1.42 et v1.43 » liste les 51 fiches sans Dossier à découvrir.
+
+Écartés : matraque électrique de Sévastopol (identifiant déjà pris par le contrat Seegson) ; plusieurs ennemis et armes de G21 aux noms incertains ; tout G23 ; le facehugger royal de F92 (édition longue seulement) ; les jeux sans code d'œuvre au projet ; l'autre continuité.

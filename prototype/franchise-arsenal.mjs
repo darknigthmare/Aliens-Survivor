@@ -11,6 +11,7 @@ import {ARCHETYPE_CREW_SOURCES} from "./archetypes-v142.mjs";
 import {ARMES_V142_SOURCES, ARMES_V142_INCENDIARY} from "./armes-v142.mjs";
 import {LOT2_ARMES_SOURCES} from "./contenu-lot2-v142.mjs";
 import {LOT3_ARMES_SOURCES} from "./contenu-lot3-v142.mjs";
+import {LOT4_ARMES_SOURCES} from "./contenu-lot4-v143.mjs";
 
 export const NEW_WEAPON_DEFS = Object.freeze({
   weapon_ithaca37: {label: "Fusil à pompe Ithaca 37", source: "F86", canon: "canon_film", sourceStatus: "film_seen", pattern: "spread",
@@ -56,7 +57,8 @@ export const WEAPON_SOURCES = Object.freeze({
   ...Object.fromEntries(Object.entries(NEW_WEAPON_DEFS).map(([id, w]) => [id, [w.source]])),
   ...ARMES_V142_SOURCES,
   ...LOT2_ARMES_SOURCES,
-  ...LOT3_ARMES_SOURCES
+  ...LOT3_ARMES_SOURCES,
+  ...LOT4_ARMES_SOURCES
 });
 export const INCENDIARY_WEAPONS = Object.freeze(Object.keys(WEAPON_SOURCES).filter(id => id === "weapon_m240" || NEW_WEAPON_DEFS[id]?.pattern === "cone" || id === "weapon_molotov" || ARMES_V142_INCENDIARY.includes(id)));
 
