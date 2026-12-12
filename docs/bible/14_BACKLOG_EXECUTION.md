@@ -498,5 +498,9 @@ L'[audit 175](175_AUDIT_LORE_CONCEPT_V141.md) compare la bible et le code v1.41 
 | BL-LORE-21 | Inventaire vérifié | Liste par source des castes, armes, archétypes, factions et lieux manquants, chaque nom contrôlé sur l'œuvre ([176](176_PLAN_INSERTION_CONTENU_V142.md)) | À faire |
 | BL-LORE-22 | Insertion par lots | Entrées ajoutées source par source : règles testées, visuel en BLOCKOUT, statuts séparés | À faire |
 | BL-LORE-23 | Cartes | Variante sans fin par lieu fermé ; campagnes semi-ouvertes par œuvre ; matériel d'époque en reproduction fidèle | À concevoir |
+| BL-LORE-24 | Power Loader sous la horde | En campagne, l'engin se bat avec ses propres attaques ; le pilote ne tire pas ; l'escouade continue de tirer. La deuxième sortie reste jouable dans les quatre difficultés | À faire · décidé |
+| BL-LORE-25 | Générateur principal | Objet fixe de la base, points de vie persistants d'une sortie à l'autre, attaqué par les ennemis, réparable. Détruit : condition « base tombée » du terminal | À faire · décidé |
+| BL-LORE-26 | Niveau d'alerte de campagne | Monte avec le bruit et les pertes, baisse un peu après une sortie réussie, persiste. Au maximum : condition « alerte » du terminal | À faire · décidé |
+| BL-LORE-27 | Sorties libres sans fin | Après la dixième sortie, sorties de horde illimitées à Hadley, de plus en plus dures, jusqu'au terminal ou à la mort | À faire · décidé |
 
 Décisions du propriétaire et questions restantes : [175 §7](175_AUDIT_LORE_CONCEPT_V141.md).

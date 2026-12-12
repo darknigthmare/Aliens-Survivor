@@ -174,6 +174,10 @@ Décision du propriétaire pour LORE-05 : **selon le contexte joué**. Quand la 
 | 22 | Horde en campagne | **Selon la difficulté et croissante** de la première à la dixième sortie |
 | 23 | Progression en campagne | **Étalée sur dix sorties** |
 | 24 | Élites, coffres, évolutions en campagne | **Dès maintenant** |
+| 25 | Power Loader sous la horde | **L'engin se bat avec ses propres attaques** ; pas de tir du pilote ; l'escouade continue de tirer autour |
+| 26 | Générateur principal | **Objet fixe à défendre**, points de vie persistants, réparable |
+| 27 | Niveau d'alerte de campagne | **Bruit et pertes** le font monter ; il baisse un peu après une sortie réussie |
+| 28 | Après la dixième sortie | **Sorties libres sans fin**, de plus en plus dures, tant que le joueur survit |
 | 16 | Point de vue | **Vue de dessus par défaut**, avec un réglage avant la partie pour passer en trois quarts |
 
 Questions encore ouvertes : valeurs chiffrées des conditions du terminal (playtest) ; noms des personnages du jeu de 2013 à relever sur le jeu.

@@ -53,7 +53,7 @@ Autres points :
 - Niveau, rangs, évolutions et éliminations passent d'une sortie à la suivante. L'horloge de horde repart de zéro à chaque sortie.
 - Une sauvegarde ancienne se charge au niveau 1, en campagne normale, difficulté Colonial Marine.
 - Ordre d'escouade contextuel sur la touche X du clavier. Pas de bouton manette ni tactile.
-- **Choix pris sans le propriétaire, à valider** : en campagne, le tir automatique continue aux commandes du Power Loader. Sans cela, le joueur mourait sans défense à la deuxième sortie, qui impose cet engin.
+- **Power Loader : décidé, à recoder (BL-LORE-24).** Le code actuel laisse le tir automatique continuer aux commandes de l'engin. Le propriétaire a retenu autre chose : le Power Loader se bat avec ses propres attaques, le pilote ne tire pas, l'escouade continue de tirer autour.
 
 ## 3. Lot C — fin de campagne (BL-LORE-15)
 
@@ -79,7 +79,16 @@ Une campagne se ferme donc par deux voies : le terminal, ou la mort définitive.
 - Une sauvegarde de campagne ancienne en cours de sortie voit la horde démarrer dès le chargement.
 - « Nouvelle campagne » écrase une campagne close, bilan compris.
 
-## 5. Reste à faire
+## 5. Décisions du 12 décembre, à coder
+
+| Ticket | Décision | État |
+| --- | --- | --- |
+| BL-LORE-24 | Power Loader : attaques propres à l'engin, sans tir du pilote ; l'escouade tire autour | À faire |
+| BL-LORE-25 | Générateur principal : objet fixe de la base, points de vie persistants, attaqué par les ennemis, réparable ; détruit, il débloque le terminal | À faire |
+| BL-LORE-26 | Niveau d'alerte de campagne : monte avec le bruit et les pertes, baisse un peu après une sortie réussie, persiste ; au maximum, il débloque le terminal | À faire |
+| BL-LORE-27 | Sorties libres sans fin après la dixième sortie, de plus en plus dures | À faire |
+
+## 6. Reste à faire
 
 1. Voir chaque écran dans un navigateur : cadres, écran de lancement, panneau de choix, jauge d'XP, terminal, bilan final.
 2. Créer un générateur principal de base et un niveau d'alerte de campagne, puis brancher les deux conditions.
