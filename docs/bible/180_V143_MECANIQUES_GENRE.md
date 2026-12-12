@@ -90,7 +90,7 @@ Limites : un équipier resté en réserve toute la campagne est compté rentré 
 ## 6. Reste à faire
 
 1. Voir tout ce chapitre dans un navigateur et le régler en jeu.
-2. Lever le plafond de puissance permanente en mode sans fin (décision 52), non codé.
+2. Lever le plafond des réglages d'armurier en mode sans fin (décision 52) : **non codé, bloqué**. Un essai a été retiré : la preuve verrouillée de la v1.31 établit que le contrat Infini est plafonné et propose des munitions une fois le plafond atteint. Le lever demande l'accord du propriétaire pour régénérer cette preuve.
 3. Message clair quand une adresse est verrouillée (décision 42), non codé.
 4. Faire viser les casiers, ou les rendre sensibles aux zones.
 5. Afficher les ordres en vigueur à l'écran ; manette pour le panneau.
