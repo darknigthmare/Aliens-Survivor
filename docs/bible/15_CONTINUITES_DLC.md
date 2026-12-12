@@ -1,6 +1,8 @@
 # 15 — Plan de chapitres et extensions de l'univers Alien
 
-Aucune œuvre ci-dessous n'est annoncée intégrée : **catalogue de préparation**. Les personnages, créatures, lieux, équipements et événements doivent être suivis par **œuvre et version**, avec source primaire ou licenciée. Le jeu principal prend *Aliens* (1986) comme P0 ; le reste ne modifie pas son histoire.
+**Version v1.42 (12 décembre 2026).** Le tableau de priorités ci-dessous date de la préparation. L'état réel de chaque œuvre dans le prototype v1.41 est donné plus bas. « Présent » ne signifie ni fidèle ni validé : silhouettes en partie procédurales, aucun playtest humain.
+
+À l'origine : **catalogue de préparation**. Les personnages, créatures, lieux, équipements et événements doivent être suivis par **œuvre et version**, avec source primaire ou licenciée. Le jeu principal prend *Aliens* (1986) comme P0 ; le reste ne modifie pas son histoire.
 
 | Corpus | Type de gameplay proposé | Priorité | Précaution |
 | --- | --- | --- | --- |
@@ -19,6 +21,26 @@ Aucune œuvre ci-dessous n'est annoncée intégrée : **catalogue de préparatio
 | Alien: Earth / courts / romans / comics | corpus documentaire priorisé | P3 | vérifier œuvre précise et disponibilité des droits |
 | DLC Aliens: Tantalus Frontier | idées de systèmes inter-jeux, jamais contenu automatiquement transféré | recherche | docs, IDs, droits et moteur différents |
 | Original KESTREL-9 | 10+20+20+20 créations du jeu | P3 | original, aucun statut canon implicite |
+
+## État par œuvre dans le prototype v1.41
+
+| Œuvre | Année de fiction | Présent dans le prototype | Manque |
+| --- | ---: | --- | --- |
+| *Alien* (1979) | 2122 | Survie Nostromo, expédition des ponts, incinérateur, aiguillon, adulte, Ash | Mode traque à un seul adulte ; personnage d'équipage |
+| *Aliens* (1986) | 2179 | Survie, convoi, Infini, Chasse, Opération de la Reine, expédition et campagne de Hadley, 12 héros | Sulaco jouable ; Burke ; boss à phases hors Reine |
+| *Alien 3* (1992) | 2179 | Survie Fiorina, expédition, Runner, commandos | Poursuite du Runner dans la fonderie ; détenus |
+| *Alien Resurrection* (1997) | 2381 | Survie Auriga, expédition, Route de la Betty, Call, nageur | Horde propre au film dans l'Opération ; Newborn à phases |
+| *Prometheus* (2012) | 2093 | Survie LV-223, expédition scientifique | Dangers du liquide noir en expédition |
+| *Alien: Covenant* (2017) | 2104 | Survie Planète 4, expédition, Walter, David | Spores comme danger de terrain en expédition |
+| *Alien: Romulus* (2024) | 2142 | Survie Renaissance, expédition, Rain, Andy, F44AA | Apesanteur ; cocon |
+| *Alien: Isolation* (2014) | 2137 | Transit, expédition, 4 armes, 3 adversaires en Archives | Survie Sévastopol ; traque |
+| *Aliens: Colonial Marines* (2013) | 2179 | 5 adversaires en Archives, M41A-E2 | Sources à ficher pour deux castes |
+| *Aliens: Fireteam Elite* (2021) | 2202 (à vérifier) | 4 adversaires en Archives | Idem |
+| *Aliens: Dark Descent* (2023) | 2198 (à vérifier) | Rien | Référence de design pour l'escouade et le stress, à déclarer |
+| *Alien: Earth* (2025), AVP, romans, comics | — | Rien | Hors périmètre tant que les films ne sont pas stabilisés |
+| KESTREL-9 (ORI) | — | 20 rôles en Archives | Campagne propre : P3 |
+
+**Remarque.** Le moral, le stress, les blessures durables et la base de la campagne de Hadley ressemblent aux systèmes d'*Aliens: Dark Descent*. C'est un précédent de gameplay (EXT), pas une source de lore : aucun personnage, lieu ou événement de ce jeu n'est repris. La parenté doit être déclarée dans [26](26_SQUADS_COMPANIONS.md) (BL-LORE-12).
 
 ## Fiche à établir pour chaque œuvre
 
