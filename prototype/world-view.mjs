@@ -1290,6 +1290,8 @@ addEventListener("keydown",e=>{
  }
  if(k==="Escape"){
    e.preventDefault();
+   // Écran de lancement ou bilan « Après » ouvert : la pause ne s'ouvre pas par-dessus.
+   if(apresUI.panel.open)return;
    if(!e.repeat){
      if(offerPanel.open && s.horde.rewards.pending)resolveOffer(null);
      else togglePause();

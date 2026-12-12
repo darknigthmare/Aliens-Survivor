@@ -151,7 +151,7 @@ Constat automatisé, partiel : Chromium piloté par script, fichiers servis par 
 | Campagne « Après » | Vu : première sortie, objectif, escouade à recruter, sauvegarde. Sorties 2 et 3 non vues |
 | Campagne de Hadley | Vu : écran de lancement (mort, difficulté), horde, générateur principal affiché. Dégâts au générateur non vus |
 
-Défauts relevés, non corrigés :
+Défauts relevés. Les défauts 2 à 6, et le 7 hors texture du sol, ont reçu un correctif le 12 décembre (chapitre 180 §8) ; ces correctifs sont testés hors navigateur et **pas encore revus à l'écran**. Le défaut 1 attend une décision ; la texture du sol reste en l'état :
 
 1. **Accès** : sur un profil neuf, les cartes sans fin et les Archives sont verrouillées par la progression. Quatorze armes sur vingt, les seize castes, les escouades de faction et la plupart des archétypes sont donc hors d'atteinte d'un nouveau joueur. À trancher : voulu ou non.
 2. **Adresse d'un contrat verrouillé** : la page ouvre un autre contrat (Extraction) ; seul le message de verrou l'explique.

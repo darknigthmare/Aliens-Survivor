@@ -114,8 +114,8 @@ export function v143Step(s, api) {
   if (s.tick >= e.at) {
     const poses = declencherVague(s, e, api);
     w.prochain++; w.annoncee = false;
-    journal(s, e.type === "encerclement" ? "Encerclement : " + poses + " contacts par les conduits. Brèche : " + cap + "."
-      : "Ruée : " + poses + " parasites, côté " + cap + ".");
+    journal(s, e.type === "encerclement" ? "Encerclement : " + poses + (poses > 1 ? " contacts" : " contact") + " par les conduits. Brèche : " + cap + "."
+      : "Ruée : " + poses + (poses > 1 ? " parasites" : " parasite") + ", côté " + cap + ".");
   }
 }
 

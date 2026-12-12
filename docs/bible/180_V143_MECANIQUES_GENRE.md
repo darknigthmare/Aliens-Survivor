@@ -89,9 +89,65 @@ Limites : un équipier resté en réserve toute la campagne est compté rentré 
 
 ## 6. Reste à faire
 
-1. Voir tout ce chapitre dans un navigateur et le régler en jeu.
+1. Revoir en navigateur ce que le §7 n'a pas vu, les correctifs du §8 et tout le §9, puis régler en jeu.
 2. Fait le 12 décembre (décisions 52 et 53) : dans le mode Infini, le réglage d'armurier reste proposé au-delà de dix rangs. Le plafond tient partout ailleurs, Archives comprises. La preuve de la v1.31 a été refaite dans son scénario seulement : le repli sur les munitions se prouve désormais aux Archives ; aucun registre historique n'a été modifié.
-3. Message clair quand une adresse est verrouillée (décision 42), non codé.
-4. Faire viser les casiers, ou les rendre sensibles aux zones.
-5. Afficher les ordres en vigueur à l'écran ; manette pour le panneau.
-6. Coder les PNJ de service et ambigus restants.
+3. Défauts D1, D3, D4, D5, D7, D8 et D9 du §7.
+4. Carte retournée : non codée.
+5. Survie de quinze minutes : points de vie des élites et du chef, calendrier des événements et des ordres, guide et libellé de phase.
+6. Largage : panneau propre (celui de la montée de niveau est réutilisé), manette.
+7. Coder les PNJ de service et ambigus restants.
+
+## 7. Constat en navigateur (12 décembre 2026)
+
+Constat automatisé, partiel, fait **avant** les correctifs du §8 et le lot du §9 : Chromium piloté par script, fichiers servis par interception, fenêtre 1280×800, graine 12345. Aucune erreur de console ni requête en échec. Ce n'est ni un test de jeu par un joueur ni un équilibrage. Les captures restent hors du dépôt.
+
+Conditions à connaître : le pilote sans aide meurt à 2:45 en Vétéran et vivait encore à 11:08 en Recrue quand le script s'est arrêté. Tout ce qui est vu après 11:08, purge comprise, vient d'une partie **assistée** (points de vie remis au maximum à chaque pas). Le contact avec le PNJ vient lui aussi d'une partie assistée. Les sauvegardes avancées de la campagne « Après » viennent du pilote scripté, pas d'une partie jouée à l'écran. L'état du moteur a été lu par une ligne ajoutée en mémoire à la vue ; le dépôt n'est pas modifié.
+
+| Point | Résultat |
+| --- | --- |
+| Casiers, objets au sol, ligne de bilan des plaques | Vu |
+| Passage de mitraillage | **Non vu** : aucun casier n'a donné le signal sur cette graine |
+| Annonce d'un événement de vague | Vu avec défauts (D3, D5) : anneau, brèche, compte à rebours, message |
+| Vague déclenchée | Vu avec défaut (D1) |
+| Ordres : régime libre, sanction, imposé | Vu : panneau, touches 1 et X, refus consigné, ordre imposé à un seul bouton. Touche 2 non essayée |
+| Purge | Bandeau et rappels vus (partie assistée) ; **l'onde à 30:45 n'est pas vue**, seul son bilan l'est |
+| Montages | **Non vu à l'écran** ; lu dans le journal du moteur seulement |
+| PNJ | Vu après contact, avec défaut (D4). Mort du PNJ, prime de sauvetage et silhouette avant contact non vues |
+| « Après » : lancement, départ de la sortie 4, bilan final | Vu avec défauts (D2, D7). La baie d'hypersommeil n'a pas été visitée |
+| Accueil | Vu : lien de la campagne « Après », quatre cartes fermées. Cartes sans fin : six liens lus dans la page, capture non regardée |
+
+Défauts relevés (aucun bloquant) :
+
+- **D1** : l'effectif posé est très inférieur à la règle. Relevé : 5 contacts en Recrue à 6:00 ; 6 au lieu de 20 en Vétéran à 22:00 avec 173 ennemis présents ; 1 au lieu de 15 à 28:00 avec 259 présents. Cause lue dans le code : chaque pose exige une case libre et de la place sous le plafond d'ennemis. En fin de partie l'événement annoncé ne se voit plus. Non corrigé.
+- **D2** : Échap sur l'écran de lancement « Après » ouvrait la pause par-dessus et bloquait le bouton. Corrigé le 12 décembre, non revu à l'écran.
+- **D3** : le libellé de la ruée est recouvert par les ennemis et ses flèches passent sous le journal. Non corrigé.
+- **D4** : la jauge de vie du PNJ ne se distingue pas. Non corrigé.
+- **D5** : le message dit « Détecteur » quand le cadran affiche qu'aucun détecteur n'est porté. Non corrigé.
+- **D6** : accord (« 1 parasites »). Corrigé le 12 décembre.
+- **D7** : au bilan final l'équipe est listée deux fois, avec deux libellés pour un même équipier. Non corrigé.
+- **D8** : accueil, titres coupés sur quatre ou cinq lignes dans la colonne Cartographie. Non corrigé.
+- **D9** : le refus est numéroté 3 alors que la règle parle des touches 1, 2 et X. Non corrigé.
+
+## 8. Correctifs des défauts du chapitre 178 (12 décembre 2026)
+
+Codés et testés hors navigateur ; **aucun n'a été revu à l'écran**.
+
+- **Casiers** : ouverts au contact (décision 55), l'ouverture par projectile est gardée.
+- **Contrat verrouillé** : le message nomme le contrat demandé, sa condition, et dit qu'Extraction est proposé à la place.
+- **Cartes fermées** : bandeau « Simulation · lieu », flèche BLOCKOUT vers la balise puis vers l'extraction (pas de flèche pendant le combat contre le chef).
+- **Carte sans fin** : titre « Sans fin : lieu ».
+- **Ordres en vigueur** : encart en haut à droite, jusqu'à quatre ordres. Position choisie sans l'avoir vue ; un chevauchement est possible.
+- **Archétypes** : une ligne indique les opérateurs liés à une autre arme.
+- **Couteau** : arc de coup bref.
+- **Campagne « Après »** : note hors sujet retirée de la pause ; mode de mort et difficulté dans le bandeau de terrain.
+
+## 9. Second lot de mécaniques de genre (12 décembre 2026)
+
+Registre `data/gameplay-genre2.v143.json`. Activation explicite par la vue : sans elle, les parties de référence sont inchangées (comparaison sur 600 pas). Contrats admis : Hadley et Survies de film, hors défi quotidien. Valeurs PROVISOIRES, visuel BLOCKOUT, **rien vu en navigateur**.
+
+- **Survie de quinze minutes** : la chronologie de 30 minutes jouée à une horloge de direction doublée (chef à 12:00, extraction à 12:30, purge à 15:00, onde à 15:45 en Vétéran et Cauchemar). Choix au déploiement ou par l'adresse. Bilan à part : crédits versés, mais ni meilleur score, ni déblocage, ni progression.
+- **Lieux nommés** : deux ou trois par carte parmi armurerie (+1 rang d'arme), infirmerie (soin complet), atelier (+1 rang de passif), posés par un générateur dérivé de la graine. Ce sont des emplacements, pas des salles dessinées.
+- **Largage de réquisition** : une fois par partie, près du relais, touche L ; 40 crédits de la partie ; arrivée annoncée après 20 s ; choix de trois améliorations.
+- **Carte retournée** : non codée.
+
+Limites : en Survie courte, élites et chef gardent leurs points de vie de 30 minutes ; événements et ordres gardent leurs minutes, donc une partie n'arrive pas ; le guide et le libellé de phase lisent l'horloge réelle ; « Rejouer » suit le réglage courant. Le largage ne demande pas un relais activé et réutilise le panneau de montée de niveau, dont les boutons Renouveler, Passer et Écarter n'ont pas été vérifiés dans ce cas.
