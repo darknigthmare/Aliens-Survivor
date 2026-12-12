@@ -623,3 +623,6 @@ jobs:
 
       - name: Validate v1.44 level registry (terrain)
         run: python3 scripts/validate_level_terrain_v144.py
+
+      - name: Validate v1.44 level registry (quartiers)
+        run: python3 scripts/validate_level_quartiers_v144.py

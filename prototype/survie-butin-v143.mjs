@@ -10,6 +10,7 @@
 // géométriques originales. Textes originaux. Registre : data/gameplay-survie.v143.json.
 import {survie30, purgeCreer, purgeAncienne, purgeStep, purgeValide} from "./survie-purge-v143.mjs";
 
+import {grilleDe} from "./grille-v144.mjs"; // v1.44 : la grille fait 128 × 88 cases avec le plan en quartiers
 const TICK = 60, TILE = 32, COLS = 64, ROWS = 44; // identiques à core.mjs (vérifié par le test du module)
 export const BUTIN_GRILLE = Object.freeze({TICK, TILE, COLS, ROWS});
 
@@ -55,7 +56,7 @@ const ecart = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 // `fits` est celui de core.mjs. Les casiers ne tombent que sur des cases atteignables et dégagées.
 export function butinCreer(s, fits) {
   const k = {rng: butinGraine(s.seed), casiers: [], objets: [], credits: 0, signal: "aucun", frappeAt: 0};
-  const cases = [], repere = [s.exit, s.terminal, ...(s.cacheTerminals ?? []), ...(s.pnj?.type ? [s.pnj] : [])].filter(Boolean);
+  const {COLS, ROWS} = grilleDe(s), cases = [], repere = [s.exit, s.terminal, ...(s.cacheTerminals ?? []), ...(s.pnj?.type ? [s.pnj] : [])].filter(Boolean);
   for (let i = 0; i < COLS * ROWS; i++) {
     const x = (i % COLS + .5) * TILE, y = (Math.floor(i / COLS) + .5) * TILE;
     if ((s.nav?.[i] ?? -1) >= BUTIN.nearCells && fits(s.grid, x, y, BUTIN.lockerHalf + 2) && repere.every(r => ecart(r, {x, y}) >= BUTIN.clearance)) cases.push({x, y});
@@ -183,11 +184,11 @@ export function survieV143Reprise(d) {
   return d;
 }
 const entier = v => Number.isSafeInteger(v) && v >= 0;
-const sur = v => v !== null && typeof v === "object" && !Array.isArray(v) && Number.isFinite(v.x) && Number.isFinite(v.y) &&
+const surGrille = ({COLS, ROWS}) => v => v !== null && typeof v === "object" && !Array.isArray(v) && Number.isFinite(v.x) && Number.isFinite(v.y) &&
   v.x >= 0 && v.x < COLS * TILE && v.y >= 0 && v.y < ROWS * TILE;
 export function butinValide(d) {
   if (!survie30(d.missionId)) return !Object.hasOwn(d, "butin");
-  const k = d.butin;
+  const k = d.butin, sur = surGrille(grilleDe(d));
   if (!k || typeof k !== "object" || Array.isArray(k) ||
       Object.keys(k).sort().join() !== "casiers,credits,frappeAt,objets,rng,signal") return false;
   if (!entier(k.rng) || k.rng < 1 || k.rng > 0xffffffff || !Array.isArray(k.casiers) || !Array.isArray(k.objets)) return false;

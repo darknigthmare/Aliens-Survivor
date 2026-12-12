@@ -1,0 +1,323 @@
+{
+  "version": "1.44",
+  "bible": "docs/bible/181_LEVEL_DESIGN_QUARTIERS.md",
+  "decisions": [
+    "57 : une carte est un assemblage de quartiers",
+    "58 : les zones s'ouvrent",
+    "59 : terrain utilisable (descripteur seulement, dans ce lot)",
+    "60 : toutes les cartes, Hadley d'abord"
+  ],
+  "notes": "Nouveau plan de la Survie de Hadley en cinq quartiers. Plan ORIGINAL : il suit la fonction des lieux, pas un plan publié ni un décor ; toute correspondance précise avec une œuvre reste à vérifier. Toutes les valeurs sont PROVISOIRES : jamais jouées, jamais mesurées. Visuel = aplats, cadres et libellés BLOCKOUT.",
+  "status": "PROVISOIRE",
+  "visual_status": "BLOCKOUT",
+  "rules_status": "tested",
+  "balance_status": "not_measured_with_players",
+  "performance_status": "not_measured",
+  "productionReady": false,
+  "browser_status": "not_seen_in_browser",
+  "missions": {
+    "rule": "mission_survival seulement, hors défi quotidien",
+    "excluded": [
+      "mission_survival_apc",
+      "mission_survival_endless",
+      "mission_extract",
+      "Survies de film"
+    ]
+  },
+  "map": {
+    "cols": 128,
+    "rows": 88,
+    "tile": 32,
+    "previous": {
+      "cols": 64,
+      "rows": 44
+    },
+    "note": "Taille fixée au code (bible 181 §8), PROVISOIRE."
+  },
+  "modules": [
+    "prototype/quartiers-v144.mjs",
+    "prototype/grille-v144.mjs"
+  ],
+  "tests": [
+    "prototype/quartiers-v144.test.mjs"
+  ],
+  "activation": "Option de création `quartiers` (true ou false), activée par la vue (activerQuartiersVue) ; `&plan=ancien` dans l'adresse garde l'ancien plan. Sans elle, s.quartiers vaut null et aucun crochet n'agit : les parties de référence ne changent pas.",
+  "hooks": {
+    "prototype/core.mjs": [
+      "quartiersCreer(seed,missionId,options)",
+      "s.quartiers=qz?.etat??null",
+      "quartiersScene(s)??",
+      "quartiersGrille(s)",
+      "quartiersApparitions(s)",
+      "quartiersInstaller(s)",
+      "quartiersStep(s,{event,clearLine,restoreGrid})",
+      "colonnesDe(grid)"
+    ],
+    "prototype/save.mjs": [
+      "quartiersValide(d)",
+      "quartiers:d.quartiers!==null",
+      "grilleDe(d)"
+    ],
+    "prototype/view.mjs": [
+      "activerQuartiersVue()",
+      "dessinerCaseQuartier(target,s,x,y)",
+      "dessinerQuartiers(ctx,s)",
+      "grilleDe(s)"
+    ]
+  },
+  "grid_size_readers": [
+    "prototype/survival-guide.mjs",
+    "prototype/survie-butin-v143.mjs",
+    "prototype/survie-lieux-v143.mjs",
+    "prototype/survie-largage-v143.mjs",
+    "prototype/contenu-lot3-v142.mjs",
+    "prototype/contenu-lot4-v143.mjs"
+  ],
+  "determinism": "Le plan vient d'un générateur dérivé de la graine, propre au module ; aucun tirage dans s.rng. Seize essais validés au plus, puis repli déterministe (plan régulier construit sans tirage). Le plan n'est pas sauvegardé : il se reconstruit de la graine et de la révision.",
+  "save": {
+    "fields": [
+      "quartiers"
+    ],
+    "shape": {
+      "revision": 1,
+      "ouverts": "quatre booléens (quartiers 1 à 4)",
+      "tenue": "quatre comptes de ticks près d'une commande"
+    },
+    "legacy": "Une sauvegarde antérieure reçoit quartiers = null et reprend sur l'ancien plan."
+  },
+  "values": {
+    "revision": 1,
+    "cols": 128,
+    "rows": 88,
+    "tile": 32,
+    "minutes": [
+      4,
+      10,
+      16,
+      22
+    ],
+    "annonceSecondes": 30,
+    "commandeSecondes": 3,
+    "commandePortee": 56,
+    "essais": 16,
+    "largeurPorte": 3,
+    "culDeSac": 8,
+    "apparitionMax": 960,
+    "casiers": [
+      2,
+      3,
+      3,
+      2,
+      2
+    ]
+  },
+  "quartiers": [
+    {
+      "id": "operations",
+      "name": "Bloc des opérations",
+      "grammar": "bloc",
+      "cells": [
+        47,
+        3,
+        34,
+        41
+      ],
+      "opens": "ouvert au départ",
+      "role": "noyau : commandement, relais, poste de contrôle (point d'appui)",
+      "status": "PROVISOIRE",
+      "visual_status": "BLOCKOUT"
+    },
+    {
+      "id": "habitation",
+      "name": "Blocs d’habitation et infirmerie",
+      "grammar": "bloc",
+      "cells": [
+        3,
+        3,
+        41,
+        41
+      ],
+      "opens": "4:00",
+      "role": "cabines et infirmerie (point d'appui) ; générateur",
+      "status": "PROVISOIRE",
+      "visual_status": "BLOCKOUT"
+    },
+    {
+      "id": "exterieur",
+      "name": "Extérieur et garage",
+      "grammar": "exterieur",
+      "cells": [
+        3,
+        47,
+        78,
+        38
+      ],
+      "opens": "10:00",
+      "role": "sol ouvert, épaves, réservoirs, garage et atelier (point d'appui) ; pad d'extraction",
+      "status": "PROVISOIRE",
+      "visual_status": "BLOCKOUT"
+    },
+    {
+      "id": "processeur",
+      "name": "Processeur atmosphérique",
+      "grammar": "dedale",
+      "cells": [
+        84,
+        3,
+        41,
+        48
+      ],
+      "opens": "16:00",
+      "role": "coursives de trois cases, deux halls : armurerie (point d'appui) et salle du générateur ; conduites de vapeur",
+      "status": "PROVISOIRE",
+      "visual_status": "BLOCKOUT"
+    },
+    {
+      "id": "ruche",
+      "name": "Ruche",
+      "grammar": "ruche",
+      "cells": [
+        84,
+        54,
+        41,
+        31
+      ],
+      "opens": "22:00",
+      "role": "chambres et galeries irrégulières, colonnes de résine ; ni porte ni générateur",
+      "status": "PROVISOIRE",
+      "visual_status": "BLOCKOUT"
+    }
+  ],
+  "sas": [
+    {
+      "opens": "habitation",
+      "cells": [
+        44,
+        21,
+        3,
+        3
+      ],
+      "command": [
+        48,
+        22
+      ]
+    },
+    {
+      "opens": "exterieur",
+      "cells": [
+        62,
+        44,
+        3,
+        3
+      ],
+      "command": [
+        63,
+        42
+      ]
+    },
+    {
+      "opens": "exterieur",
+      "cells": [
+        20,
+        44,
+        3,
+        3
+      ],
+      "command": [
+        21,
+        42
+      ]
+    },
+    {
+      "opens": "processeur",
+      "cells": [
+        81,
+        23,
+        3,
+        3
+      ],
+      "command": [
+        79,
+        24
+      ]
+    },
+    {
+      "opens": "processeur",
+      "cells": [
+        81,
+        47,
+        3,
+        3
+      ],
+      "command": [
+        79,
+        48
+      ]
+    },
+    {
+      "opens": "ruche",
+      "cells": [
+        102,
+        51,
+        3,
+        3
+      ],
+      "command": [
+        103,
+        49
+      ]
+    },
+    {
+      "opens": "ruche",
+      "cells": [
+        81,
+        68,
+        3,
+        3
+      ],
+      "command": [
+        79,
+        69
+      ]
+    }
+  ],
+  "opening": {
+    "rule": "Chaque quartier hors noyau est muré, sas compris, tant qu'il est fermé. Il s'ouvre à sa minute (divisée par deux en Survie de quinze minutes), annoncée 30 s avant dans le journal, ou plus tôt si le joueur reste 3 s près de l'une de ses commandes. À l'ouverture : grille et navigation recalculées, bouches, casiers et lieux nommés du quartier joignables. Aucun quartier ne se referme."
+  },
+  "terrain": {
+    "consumer": "prototype/terrain-v144.mjs (autre lot)",
+    "access": "quartiersTerrain(s), ou quartiersPlan(seed).terrain",
+    "shape": "{quartiers:[{id,grammaire,cases,eteint,ouvert}],portes:[{x,y,axe,quartier}],bouches:[{x,y,quartier}],cuves:[{x,y,quartier}],conduites:[{x,y,dx,dy,quartier}],generateurs:[{x,y,quartier}],appuis:[{id,nom,x,y,w,h,socle,quartier}]}",
+    "conventions": [
+      "coordonnées en cases ; `quartier` est l'identifiant du quartier",
+      "porte : (x,y) est la case du milieu d'une ouverture de trois cases ; axe h = ouverture horizontale, v = verticale",
+      "conduite : (x,y) est une case de sol contre la paroi ; (dx,dy) est la direction du jet, en travers de la coursive",
+      "cuve, générateur, socle : cases de sol, non solides dans la grille"
+    ],
+    "status": "descripteur seulement : aucune règle de terrain n'est codée dans ce lot"
+  },
+  "validation": {
+    "rule": "bible 181 §7",
+    "checks": [
+      "connexité de tout le sol depuis le départ, pour chaque état d'ouverture atteignable (à l'heure ou par commande)",
+      "aucune poche où un grand corps tient sans être relié",
+      "toute salle de plus de 6 × 6 cases a deux sorties ; tout point d'appui aussi",
+      "aucun cul-de-sac de plus de huit cases dans un bloc de vie",
+      "chemin du noyau au pad, toutes portes scellées, dès que l'extérieur est ouvert",
+      "deux bouches au moins par quartier ; la ruche sans porte ni générateur ; noyau ouvert et éclairé"
+    ],
+    "seeds": 1000,
+    "fallbacks_in_1000": 0
+  },
+  "limits": [
+    "Rien n'a été vu dans un navigateur ; aucune valeur n'est équilibrée ; le coût d'une grille de 128 × 88 cases n'est pas mesuré.",
+    "Terrain utilisable (décision 59) : seul le descripteur existe ici ; portes à sceller, bouches à souder, vapeur, cuves, zones éteintes et générateurs relèvent de terrain-v144.mjs.",
+    "Les deux cloisons manœuvrables de l'ancien avant-poste n'existent pas sur le nouveau plan ; la sauvegarde garde leurs deux clés, ouvertes.",
+    "Nids d'œufs : le nouveau plan n'a pas de salle de nid ; les œufs apparaissent un par un. La ruche n'a pas encore de règle propre.",
+    "Le pad d'extraction est dans l'extérieur : il n'est joignable qu'une fois ce quartier ouvert (10:00 au plus tard, extraction à 28:00). Le guide affiche « Itinéraire indisponible » avant.",
+    "Le PNJ à secourir et le poste de service gardent leur placement par distance au départ : ils tombent dans le noyau.",
+    "Le défi quotidien, le convoi, l'Infini et les Survies de film gardent l'ancien plan.",
+    "Les autres cartes de la décision 60 ne sont pas faites.",
+    "Les points d'apparition sont limités à 960 px du joueur pour garder la pression sur une grande carte : valeur jamais jouée."
+  ]
+}

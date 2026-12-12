@@ -152,6 +152,7 @@ export const LOT4_PNJ_BY_ID = Object.freeze(Object.fromEntries(LOT4_PNJ.map(x =>
 export const LOT4_PNJ_RULES = Object.freeze({radius: 9, reach: 44, bench: 96, sentryAmmo: 45, period: 600, uses: 3, watch: 130, calm: 120,
   nearCells: 8, farCells: 30, hostileType: "fr_sevastopol_survivor"});
 export const LOT4_POSTE_STATES = Object.freeze(["attente", "service", "epuise", "neutre", "hostile", "absent"]);
+import {grilleDe} from "./grille-v144.mjs"; // v1.44 : la grille fait 128 × 88 cases avec le plan en quartiers
 const TILE = 32, COLS = 64, ROWS = 44;
 
 export const lot4PosteFor = missionId => LOT4_PNJ.filter(x => x.contracts.includes(missionId));
@@ -163,7 +164,7 @@ export const lot4PosteAbsent = () => ({type: null, x: 0, y: 0, state: "absent", 
 export function lot4PosteCreate(s, fits, type) {
   const list = lot4PosteFor(s.missionId);
   if (!list.length || s.rules?.daily) return null;
-  const seed = Number.isFinite(s.seed) ? Math.abs(Math.trunc(s.seed)) : 0, R = LOT4_PNJ_RULES;
+  const seed = Number.isFinite(s.seed) ? Math.abs(Math.trunc(s.seed)) : 0, R = LOT4_PNJ_RULES, {COLS, ROWS} = grilleDe(s);
   const def = type ? list.find(x => x.id === type) : list[(seed + 1) % list.length];
   if (!def) return null;
   const cells = [];
@@ -221,7 +222,8 @@ export function lot4PosteBilan(s) {
 }
 
 // Sauvegarde : forme stricte, type admis par le contrat, position dans la carte.
-export function lot4PosteValid(k, missionId) {
+export function lot4PosteValid(k, missionId, etat) {
+  const {COLS, ROWS} = grilleDe(etat);
   const keys = k && typeof k === "object" && !Array.isArray(k) ? Object.keys(k).sort().join() : "";
   if (keys !== "armed,next,shot,state,type,uses,x,y") return false;
   const int = v => Number.isSafeInteger(v) && v >= 0;

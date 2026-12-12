@@ -6,6 +6,7 @@
 // TOUTES LES VALEURS SONT PROVISOIRES (jamais mesurées avec des joueurs). Visuel BLOCKOUT : cadres et
 // libellés. Noms et textes originaux. Registre : data/gameplay-genre2.v143.json.
 
+import {grilleDe} from "./grille-v144.mjs"; // v1.44 : la grille fait 128 × 88 cases avec le plan en quartiers
 const TILE = 32, COLS = 64, ROWS = 44; // identiques à core.mjs (vérifié par le test du module)
 export const LIEUX_GRILLE = Object.freeze({TILE, COLS, ROWS});
 
@@ -37,7 +38,7 @@ const ecart = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 
 // Création, après la navigation (s.nav) et les casiers (s.butin). `fits` est celui de core.mjs.
 export function lieuxCreer(s, fits) {
-  const k = {rng: lieuxGraine(s.seed)};
+  const k = {rng: lieuxGraine(s.seed)}, {COLS, ROWS} = grilleDe(s);
   const tirer = () => { let x = k.rng >>> 0; x ^= x << 13; x ^= x >>> 17; x ^= x << 5; k.rng = (x >>> 0) || 1; return k.rng / 4294967296; };
   const nombre = LIEUX.min + Math.floor(tirer() * (LIEUX.max - LIEUX.min + 1));
   const ordre = [...LIEU_IDS];
@@ -88,7 +89,7 @@ export function lieuxStep(s, api) {
 }
 
 export function lieuxValide(d) {
-  const lieux = d.genre2.lieux;
+  const lieux = d.genre2.lieux, {COLS, ROWS} = grilleDe(d);
   if (!Array.isArray(lieux) || lieux.length > LIEUX.max || new Set(lieux.map(l => l?.id)).size !== lieux.length) return false;
   return lieux.every(l => l && typeof l === "object" && !Array.isArray(l) && Object.keys(l).sort().join() === "id,pris,x,y" &&
     LIEU_IDS.includes(l.id) && typeof l.pris === "boolean" && Number.isFinite(l.x) && Number.isFinite(l.y) &&

@@ -73,7 +73,7 @@ import {dessinerButin, butinLignes} from "./survie-butin-v143.mjs";
 import {avisContratVerrouille,canalCarteFermee,dessinerFlecheObjectif,titreContrat,indiceOperateurs,afficherIndiceOperateurs} from "./lisibilite-v143.mjs"; // v1.43 : lisibilité (bible 178 §8)
 import {ARCHETYPE_EQUIPMENT} from "./archetypes-v142.mjs";
 import {dessinerPurge} from "./survie-purge-v143.mjs";
-import {activerGenre2Vue,dessinerGenre2,dessinerGenre2Ecran,panneauGenre2,genre2Lignes} from "./survie-genre2-v143.mjs";import {courteDuree} from "./survie-courte-v143.mjs";import {runScore as scoreGenre2} from "./meta.mjs";activerGenre2Vue(); // v1.43, second lot
+import {activerGenre2Vue,dessinerGenre2,dessinerGenre2Ecran,panneauGenre2,genre2Lignes} from "./survie-genre2-v143.mjs";import {courteDuree} from "./survie-courte-v143.mjs";import {runScore as scoreGenre2} from "./meta.mjs";activerGenre2Vue();import {grilleDe} from "./grille-v144.mjs";import {activerQuartiersVue,dessinerCaseQuartier,dessinerQuartiers} from "./quartiers-v144.mjs";activerQuartiersVue(); /* v1.44 : plan en quartiers, &plan=ancien pour l’ancien */ // v1.43, second lot
 import {activerTerrainVue,terrainEntree,dessinerTerrain,dessinerTerrainEcran} from "./terrain-v144.mjs";activerTerrainVue(); // v1.44 : terrain utilisable (touche T)
 
 import {drawAcid, loadAcidSprites} from "./acid.mjs";
@@ -977,6 +977,7 @@ function render(){
   if(canvas.width!==viewWidth || canvas.height!==viewHeight) {
     canvas.width=viewWidth;canvas.height=viewHeight;
   }
+  const {COLS,ROWS}=grilleDe(s); // v1.44 : 128 × 88 cases avec le plan en quartiers
   const p=s.p,W=canvas.width,H=canvas.height,ox=Math.max(0,Math.min(COLS*TILE-W,p.x-W/2)),oy=Math.max(0,Math.min(ROWS*TILE-H,p.y-H/2));
   // v1.26 (BL-COH-35) : une Survie de film a son propre décor procédural (prototype).
   const filmDef=s.sector&&planOfSector(s.missionId,s.sector).id!=="hadley"?filmSectorDef(s.missionId,s.sector):null;
@@ -986,10 +987,11 @@ function render(){
       if(station)drawStationTile(target,s.grid,COLS,x,y,stationSprites);
       else if(brood)drawBroodTile(target,s.grid,COLS,x,y,broodSprites);
       else if(s.closed)drawClosedTile(target,s.grid,COLS,x,y,s.missionId); // v1.42 : carte fermée, tuiles BLOCKOUT.
+      else if(s.quartiers)dessinerCaseQuartier(target,s,x,y); // v1.44 : sols par grammaire (BLOCKOUT)
       else if(filmDef)drawFilmTile(target,s.grid,COLS,x,y,filmDef);
       else drawDeckTile(target,s.grid[y*COLS+x],x,y,hangarSprites);
     }
-    if(!station && !brood && !s.betty && !s.closed){
+    if(!station && !brood && !s.betty && !s.closed && !s.quartiers){
       if(filmDef?.site)drawFilmFixtures(target,filmDef.site,outpostFixtures,serviceStructures);
       else {drawFloorZones(target,outpostFixtures);drawOutpostFixtures(target,outpostFixtures,containment);drawServiceStructures(target,serviceStructures);}
       for(const def of sceneOf(s).doors)drawBulkhead(target,def,s.doors[def.id],hangarSprites);
@@ -1006,7 +1008,7 @@ function render(){
     hangarSprites.bulkhead_closed,hangarSprites.bulkhead_open,hangarSprites.modular?.door_frame,hangarSprites.modular?.door_leaf);
   ctx.save();
   if(entryParams.get("terrain")==="direct" || !terrainCache.draw(ctx,{grid:s.grid,cols:COLS,rows:ROWS,tile:TILE,ox,oy,width:W,height:H,
-    mode:s.closed?s.missionId:station?stationSprites:brood?broodSprites:filmDef??hangarSprites,assets:terrainAssets,paint:paintTiles}))
+    mode:s.quartiers?"quartiers":s.closed?s.missionId:station?stationSprites:brood?broodSprites:filmDef??hangarSprites,assets:terrainAssets,paint:paintTiles}))
     paintTiles(ctx,{x0:Math.floor(ox/TILE),y0:Math.floor(oy/TILE),x1:Math.min(COLS,Math.ceil((ox+W)/TILE)),y1:Math.min(ROWS,Math.ceil((oy+H)/TILE))});
   ctx.restore();
   if (station) drawStationSite(ctx,s,stationSprites);
@@ -1059,6 +1061,7 @@ function render(){
   dessinerButin(ctx,s); // v1.43 : casiers et ramassages (BLOCKOUT)
   dessinerGenre2(ctx,s); // v1.43, second lot : lieux nommés et largage (BLOCKOUT)
   dessinerTerrain(ctx,s); // v1.44 : portes, soudures, flaques, vapeur, cuves, générateurs (BLOCKOUT)
+  dessinerQuartiers(ctx,s); // v1.44 : voile des quartiers fermés, sas, commandes, libellés (BLOCKOUT)
   for (const alert of s.ventAlerts) drawVentAlert(alert);
   dessinerVaguesV143(ctx,s);
   if(s.closed)dessinerFlecheObjectif(ctx,s); // flèche vers la balise en cours (BLOCKOUT)

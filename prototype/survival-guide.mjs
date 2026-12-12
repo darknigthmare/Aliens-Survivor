@@ -1,11 +1,12 @@
 // Read-only guidance for Survie. No contacts or sensor returns enter the route.
-import {COLS,TICK,TILE,canExtract,clearLine,deferredChest,doorCenter,field,pathClear,sceneOf} from "./core.mjs";
+import {TICK,TILE,canExtract,clearLine,deferredChest,doorCenter,field,pathClear,sceneOf} from "./core.mjs";
 import {extractionStatus,insideExtractionPad} from "./extraction-hold.mjs";
+import {colonnesDe} from "./grille-v144.mjs"; // v1.44 : 64 colonnes, ou 128 avec le plan en quartiers
 import {endlessClock} from "./endless.mjs";
 import {SURVIVAL_APC_MISSION,breathPhase,isSurvival,survivalTimeline} from "./survival.mjs";
 
-const cell=p=>Math.floor(p.y/TILE)*COLS+Math.floor(p.x/TILE);
-const centre=i=>({x:(i%COLS+.5)*TILE,y:(Math.floor(i/COLS)+.5)*TILE});
+const cell=(p,COLS)=>Math.floor(p.y/TILE)*COLS+Math.floor(p.x/TILE);
+const centre=(i,COLS)=>({x:(i%COLS+.5)*TILE,y:(Math.floor(i/COLS)+.5)*TILE});
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const clock=sec=>String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0");
 
@@ -18,7 +19,7 @@ function route(s,goal,at){
     route={goal,real:field(s.grid,goal,s.p.r)};
     const closed=sceneOf(s).doors.filter(d=>!s.doors[d.id]);
     if(closed.length){
-      const grid=s.grid.slice();
+      const grid=s.grid.slice(),COLS=colonnesDe(grid);
       // Only approach the central panel. The end of a five-tile door can be
       // reached from the side without ever coming within 88 px of its switch.
       for(const d of closed){
@@ -36,7 +37,7 @@ function route(s,goal,at){
   return open&&open[at]>=0&&(real[at]<0||real[at]>open[at]+2)?open:real;
 }
 
-function nextCell(nav,i,goal){
+function nextCell(nav,i,goal,COLS){
   const d=nav[i]-1;
   const x=goal%COLS>i%COLS?1:-1,y=goal>i?COLS:-COLS;
   // Prefer long straight segments over alternating horizontal/vertical steps.
@@ -44,9 +45,9 @@ function nextCell(nav,i,goal){
 }
 
 function guideTo(s,target,objective){
-  const p=s.p,at=cell(p),goal=cell(target),nav=route(s,goal,at);
+  const COLS=colonnesDe(s.grid),p=s.p,at=cell(p,COLS),goal=cell(target,COLS),nav=route(s,goal,at);
   if(!(nav[at]>0))return {objective:"Itinéraire indisponible"};
-  const next=nextCell(nav,at,goal);
+  const next=nextCell(nav,at,goal,COLS);
   if(!s.grid[next]){
     const door=sceneOf(s).doors.find(d=>!s.doors[d.id]&&next%COLS>=d.x&&next%COLS<d.x+d.w&&
       Math.floor(next/COLS)>=d.y&&Math.floor(next/COLS)<d.y+d.h);
@@ -54,7 +55,7 @@ function guideTo(s,target,objective){
   }
   // At a bend, align the Marine with the corridor before indicating the turn.
   // An arrow through the tile centre alone can catch his radius on the corner.
-  const here=centre(at),there=centre(next),horizontal=here.y===there.y;
+  const here=centre(at,COLS),there=centre(next,COLS),horizontal=here.y===there.y;
   let waypoint=horizontal?{x:there.x,y:p.y}:{x:p.x,y:there.y};
   if(!pathClear(s.grid,p,waypoint,p.r))
     waypoint=horizontal?{x:p.x,y:here.y}:{x:here.x,y:p.y};

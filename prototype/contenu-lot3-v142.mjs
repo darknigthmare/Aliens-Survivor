@@ -203,6 +203,7 @@ export const LOT3_PNJ_RULES = Object.freeze({radius: 9, speed: 132, reach: 44, k
   shotRange: 220, shotGap: 30, shotDamage: 4});
 export const LOT3_PNJ_STATES = Object.freeze(["attente", "suit", "sauve", "mort", "absent"]);
 export const lot3PnjMaxHp = def => def?.behavior === "combat" ? LOT3_PNJ_RULES.hpCombat : LOT3_PNJ_RULES.hp;
+import {grilleDe} from "./grille-v144.mjs"; // v1.44 : la grille fait 128 × 88 cases avec le plan en quartiers
 const TILE = 32, COLS = 64, ROWS = 44, TICK = 60;
 
 export const lot3PnjFor = missionId => LOT3_PNJ.filter(x => x.coded && x.contracts.includes(missionId));
@@ -215,7 +216,7 @@ export const lot3PnjAbsent = () => ({type: null, x: 0, y: 0, state: "absent", ne
 export function lot3PnjCreate(s, fits, type) {
   const list = lot3PnjFor(s.missionId);
   if (!list.length || s.rules?.daily) return null;
-  const seed = Number.isFinite(s.seed) ? Math.abs(Math.trunc(s.seed)) : 0, R = LOT3_PNJ_RULES;
+  const seed = Number.isFinite(s.seed) ? Math.abs(Math.trunc(s.seed)) : 0, R = LOT3_PNJ_RULES, {COLS, ROWS} = grilleDe(s);
   const def = type ? list.find(x => x.id === type) : list[seed % list.length];
   if (!def) return null;
   const cells = [];
@@ -268,7 +269,7 @@ export function lot3PnjStep(s, api) {
   if (threat && def.behavior === "panique") { tx = k.x * 2 - threat.x; ty = k.y * 2 - threat.y; speed *= R.panicSpeed; }
   else if (d > R.keep) {
     tx = p.x; ty = p.y;
-    const i = Math.floor(k.y / TILE) * COLS + Math.floor(k.x / TILE), here = s.nav?.[i] ?? -1;
+    const {COLS, ROWS} = grilleDe(s), i = Math.floor(k.y / TILE) * COLS + Math.floor(k.x / TILE), here = s.nav?.[i] ?? -1;
     if (here > 0) for (const j of [i - 1, i + 1, i - COLS, i + COLS]) {
       if (j >= 0 && j < COLS * ROWS && s.nav[j] >= 0 && s.nav[j] < here) { tx = (j % COLS + .5) * TILE; ty = (Math.floor(j / COLS) + .5) * TILE; break; }
     }
@@ -303,7 +304,7 @@ export function lot3PnjBilan(s) {
 }
 
 // Sauvegarde : forme stricte, type admis par le contrat, position dans la carte.
-export function lot3PnjValid(k, missionId) {
+export function lot3PnjValid(k, missionId, etat) {
   // Deux formes admises : l'ancienne (sans points de vie, antérieure à la vulnérabilité) et l'actuelle.
   const keys = k && typeof k === "object" && !Array.isArray(k) ? Object.keys(k).sort().join() : "";
   if (keys !== "next,state,type,x,y" && keys !== "hit,hp,next,state,type,x,y") return false;
@@ -315,6 +316,7 @@ export function lot3PnjValid(k, missionId) {
   }
   if (!LOT3_PNJ_STATES.includes(k.state) || !Number.isSafeInteger(k.next) || k.next < 0 || !Number.isFinite(k.x) || !Number.isFinite(k.y)) return false;
   if (k.state === "absent") return k.type === null && k.x === 0 && k.y === 0 && k.next === 0;
+  const {COLS, ROWS} = grilleDe(etat);
   return lot3PnjFor(missionId).some(x => x.id === k.type) && k.x > 0 && k.y > 0 && k.x < COLS * TILE && k.y < ROWS * TILE;
 }
 

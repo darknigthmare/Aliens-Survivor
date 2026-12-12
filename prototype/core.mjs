@@ -50,6 +50,7 @@ import {genre2Creer,genre2Step,genre2Choix} from "./survie-genre2-v143.mjs";impo
 import {terrainCreer,terrainMurs,terrainApproche,terrainMort,terrainImpact,terrainStep,boucheSoudee} from "./terrain-v144.mjs"; // v1.44 : terrain utilisable (bible 181 §5)
 import {factionSquadFor,spawnFactionSquad} from "./archetypes-v142.mjs";
 import {crewAllowedIn,weaponAllowedIn,starterWeapon} from "./survival.mjs";
+import {colonnesDe} from "./grille-v144.mjs";import {quartiersCreer,quartiersGrille,quartiersScene,quartiersApparitions,quartiersInstaller,quartiersStep} from "./quartiers-v144.mjs"; // v1.44 : plan de Hadley en quartiers (bible 181) ; grille de 128 × 88 cases
 export const EGG_HATCH_TICKS = 75;
 export const HUGGER_MOTION = Object.freeze({
   coil: 30, leap: 14, recover: 30, attached:HUGGER_GRAB.ticks, leapStep: 6, readyDistance: 82, strideTicks: 16
@@ -226,19 +227,22 @@ const OUTPOST_SCENE=Object.freeze({rooms:ROOMS,doors:DOOR_DEFS,vents:VENT_NODES,
   scaffolds:SCAFFOLD_POSTS,rails:RAIL_TRACKS,hatch:HULL_HATCH,caches:CACHE_DEFS,
   flood:FLOODED_ZONES,coolant:COOLANT_BANKS,heat:HEAT_ZONES,freight:FREIGHT_STACKS});
 // Derived from the saved sector revision; no duplicated mutable geometry is stored in a run.
-export const sceneOf=s=>filmLayoutFor(s?.missionId,s?.sector)??OUTPOST_SCENE;
+export const sceneOf=s=>quartiersScene(s)??filmLayoutFor(s?.missionId,s?.sector)??OUTPOST_SCENE;
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
-const cell=(x,y)=>Math.floor(y/TILE)*COLS+Math.floor(x/TILE);
+// v1.44 : la largeur vient de la grille (64 colonnes, ou 128 pour le plan en quartiers).
+const cell=(x,y,grid)=>Math.floor(y/TILE)*(grid?colonnesDe(grid):COLS)+Math.floor(x/TILE);
 export function floor(grid,x,y){
-  return x>=0&&y>=0&&x<COLS*TILE&&y<ROWS*TILE&&grid[cell(x,y)]===1;
+  const cols=colonnesDe(grid);
+  return x>=0&&y>=0&&x<cols*TILE&&y<grid.length/cols*TILE&&grid[Math.floor(y/TILE)*cols+Math.floor(x/TILE)]===1;
 }
 export function fits(grid,x,y,r=9){
   if(!floor(grid,x,y))return false;
   const left=x-r,right=x+r,top=y-r,bottom=y+r;
-  if(!(left>=0&&right>=0&&top>=0&&bottom>=0&&left<COLS*TILE&&right<COLS*TILE&&top<ROWS*TILE&&bottom<ROWS*TILE))return false;
+  const cols=colonnesDe(grid),width=cols*TILE,height=grid.length/cols*TILE;
+  if(!(left>=0&&right>=0&&top>=0&&bottom>=0&&left<width&&right<width&&top<height&&bottom<height))return false;
   // Four corners share two columns and two rows. Preserve the same cell tests while
   // avoiding duplicate floor/index calculations in pathClear's hottest inner loop.
-  const a=Math.floor(left/TILE),b=Math.floor(right/TILE),c=Math.floor(top/TILE)*COLS,d=Math.floor(bottom/TILE)*COLS;
+  const a=Math.floor(left/TILE),b=Math.floor(right/TILE),c=Math.floor(top/TILE)*cols,d=Math.floor(bottom/TILE)*cols;
   return grid[c+a]===1&&grid[c+b]===1&&grid[d+a]===1&&grid[d+b]===1;
 }
 export function move(grid,e,dx,dy){
@@ -250,13 +254,13 @@ export function clearLine(grid,a,b){
   for(let i=0;i<=n;i++)if(!floor(grid,a.x+(b.x-a.x)*i/n,a.y+(b.y-a.y)*i/n))return false;
   return true;
 }
-const adjacent=i=>[i%COLS>0?i-1:-1,i%COLS<COLS-1?i+1:-1,i>=COLS?i-COLS:-1,i<COLS*(ROWS-1)?i+COLS:-1];
+const adjacent=(i,cols=COLS,size=COLS*ROWS)=>[i%cols>0?i-1:-1,i%cols<cols-1?i+1:-1,i>=cols?i-cols:-1,i<size-cols?i+cols:-1];
 export function field(grid,origin,radius=0){
-  const d=new Int16Array(grid.length).fill(-1),q=[origin];
-  const pass=i=>{if(!grid[i])return false;if(!radius)return true;const c=center(i%COLS,Math.floor(i/COLS));return fits(grid,c.x,c.y,radius);};
+  const d=new Int16Array(grid.length).fill(-1),q=[origin],cols=colonnesDe(grid);
+  const pass=i=>{if(!grid[i])return false;if(!radius)return true;const c=center(i%cols,Math.floor(i/cols));return fits(grid,c.x,c.y,radius);};
   if(!pass(origin))return d;
   d[origin]=0;
-  for(let head=0;head<q.length;head++)for(const n of adjacent(q[head]))if(n>=0&&d[n]<0&&pass(n)){d[n]=d[q[head]]+1;q.push(n);}
+  for(let head=0;head<q.length;head++)for(const n of adjacent(q[head],cols,grid.length))if(n>=0&&d[n]<0&&pass(n)){d[n]=d[q[head]]+1;q.push(n);}
   return d;
 }
 export function pathClear(grid,a,b,radius){
@@ -287,13 +291,13 @@ export function restoreGrid(s){
     rebuildNav(s);
     return;
   }
-  s.grid=s.sector ? buildSector(layout(),s.sector.modules,s.sector.barricades,planOfSector(s.missionId,s.sector)) : layout();
+  s.grid=s.quartiers ? quartiersGrille(s) : s.sector ? buildSector(layout(),s.sector.modules,s.sector.barricades,planOfSector(s.missionId,s.sector)) : layout();
   for(const def of sceneOf(s).doors)if(!s.doors[def.id])for(const i of doorTiles(def))s.grid[i]=0;
   rebuildNav(s);
 }
 export function rebuildNav(s){
   if(s.terrain)terrainMurs(s); // v1.44 : une porte scellée est un mur
-  const origin=cell(s.p.x,s.p.y);
+  const origin=cell(s.p.x,s.p.y,s.grid),COLS=colonnesDe(s.grid);
   s.nav=field(s.grid,origin);
   // The elite is wider than a tile. Find its nearest traversable goal in the player's connected component.
   const largeRadius = isQueenSite(s.missionId) ? NEST.queenRadius : 17;
@@ -363,10 +367,10 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
   if(!difficultyDefinition(selectedDifficulty))throw new Error("Difficulté invalide");
   const difficulty=difficultySupported(missionId)&&!options.rules?.daily?selectedDifficulty:DEFAULT_DIFFICULTY;
   const w=weaponDefinition(weaponId),plan=isSurvival(missionId)?sectorPlanFor(missionId,options.sectorRevision):null;
-  const site=plan?.site;
-  const grid=site?filmLayoutGrid(site):layout(),p={...(site?.start??center(7,21)),r:10,hp:100,maxHp:100,ammo:w.mag,mag:w.mag,reload:0,cooldown:0,invuln:0,rank:1,cadence:0,armor:0,level:1,xp:0,angle:0,slow:0,marineHeading:0,marineTravelHeading:0,marineStride:0,marineLastStep:-1,marineLastShot:-1};
+  const qz=quartiersCreer(seed,missionId,options),site=qz?.site??plan?.site; // v1.44 : null sans l'option `quartiers`
+  const grid=qz?qz.grille:site?filmLayoutGrid(site):layout(),p={...(site?.start??center(7,21)),r:10,hp:100,maxHp:100,ammo:w.mag,mag:w.mag,reload:0,cooldown:0,invuln:0,rank:1,cadence:0,armor:0,level:1,xp:0,angle:0,slow:0,marineHeading:0,marineTravelHeading:0,marineStride:0,marineLastStep:-1,marineLastShot:-1};
   const s={grid,p,crewId,seed:seed>>>0,rng:(seed>>>0)||1,tick:0,nextId:1,enemies:[],bullets:[],drops:[],acid:[],state:"run",paused:false,offers:[],kills:0,bossSpawned:false,bossDefeated:false,exit:center(57,20),nextSpawn:60,events:[],shot:0,sentries:[],deployReady:0,chests:[],evolved:false,terminal:{...center(31,10),activated:false},doors:Object.fromEntries(DOOR_DEFS.map(d=>[d.id,true])),weaponId,specialization:0,enemyShots:[],effects:[],supportWeapons:[],extraPassives:{},zones:[],mines:[],strikes:[],radarUntil:0,radarRange:0,eliteMilestones:[],missionId,difficulty,cacheTerminals:CACHE_DEFS.map(c=>({...c,claimed:false})),alarmUntil:0};
-  s.accessVersion=ACCESS_VERSION;
+  s.accessVersion=ACCESS_VERSION;s.quartiers=qz?.etat??null;
   s.chestRewards=newChestRewards();s.pendingChest=null;
   s.acidShieldUntil=0;
   if(site){s.exit={...site.exit};s.terminal={...site.terminal,activated:false};s.doors=Object.fromEntries(site.doors.map(d=>[d.id,true]));s.cacheTerminals=site.caches.map(c=>({...c,claimed:false}));}
@@ -469,9 +473,9 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
   if (isSurvival(missionId)) {
     s.fatalHit=null;
     // v1.26 (BL-COH-35) : une Survie de film tire ses modules dans le catalogue de son film.
-    const {version,modules,barricades}=generateSector(s.grid,s.seed,plan);
+    const {version,modules,barricades}=qz?{version:2,modules:[],barricades:[]}:generateSector(s.grid,s.seed,plan); // quartiers : ni module ni barricade
     s.sector={revision:version,modules,barricades};
-    s.grid=buildSector(s.grid,modules,barricades,plan);
+    if(!qz)s.grid=buildSector(s.grid,modules,barricades,plan);
   }
   // v1.24: the APC convoy starts with the APC support already on the field (rank 1).
   if (missionId===SURVIVAL_APC_MISSION) equipWeapon(s,"weapon_apc_support");
@@ -498,8 +502,9 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
   }
   if (s.rules?.directives.includes("escouade")) placeSentry(s,0);
   s.v143=v143Creer(s,options); // v1.43 : null sans l'option evenementsV143
-  rebuildNav(s);lot3PnjCreate(s,fits);lot4PosteCreate(s,fits);survieV143Creer(s,fits);s.genre2=genre2Creer(s,options,fits);
-  s.terrain=terrainCreer(s,options,()=>({bouches:[...sceneOf(s).vents,...(s.sector?moduleVents(s.sector.modules,planOfSector(s.missionId,s.sector)):[])],sas:sceneOf(s).doors})); // v1.44 : null sans l'option terrain
+  rebuildNav(s);lot3PnjCreate(s,fits);lot4PosteCreate(s,fits);survieV143Creer(s,fits);s.genre2=genre2Creer(s,options,fits);quartiersInstaller(s);
+  // v1.44 : null sans l'option terrain. Sur le plan en quartiers, le terrain reste coupé tant que son module ne lit pas la taille de grille.
+  s.terrain=null;if(!s.quartiers)s.terrain=terrainCreer(s,options,()=>({bouches:[...sceneOf(s).vents,...(s.sector?moduleVents(s.sector.modules,planOfSector(s.missionId,s.sector)):[])],sas:sceneOf(s).doors}));
   return s; // troisième lot : PNJ à secourir, placé sans tirage aléatoire
 }
 export const BACKUP_RANK=3;
@@ -569,6 +574,7 @@ export function addHatchlingCluster(s,x,y){
 }
 function event(s,text){s.events.push({tick:s.tick,text});if(s.events.length>8)s.events.shift();}
 function spawnCandidates(s){
+  if(s.quartiers)return quartiersApparitions(s); // v1.44 : points des quartiers ouverts
   const rooms=sceneOf(s).rooms.flatMap(([x,y,w,h])=>[center(x+2,y+2),center(x+w-3,y+h-3),center(x+w-3,y+2)]);
   return s.sector ? [...rooms,...moduleSpawnPoints(s.sector.modules,planOfSector(s.missionId,s.sector))] : rooms;
 }
@@ -576,14 +582,14 @@ function spawnCandidates(s){
 function spawnPack(s,type,count,origin=null,extra={}){
   let v=origin;
   if(!v){
-    const safe=spawnCandidates(s).filter(c=>dist(c,s.p)>330&&fits(s.grid,c.x,c.y,stats[type].r)&&s.nav[cell(c.x,c.y)]>=0);
+    const safe=spawnCandidates(s).filter(c=>dist(c,s.p)>330&&fits(s.grid,c.x,c.y,stats[type].r)&&s.nav[cell(c.x,c.y,s.grid)]>=0);
     if(!safe.length)return 0;
     v=safe[Math.floor(random(s)*safe.length)];
   }
   let placed=0;
   for(let k=0;k<count*3&&placed<count&&s.enemies.length<enemyCap(s.missionId)-1;k++){
     const a=k*2.399,r=k?14+7*Math.sqrt(k):0,x=v.x+Math.cos(a)*r,y=v.y+Math.sin(a)*r;
-    if(!fits(s.grid,x,y,stats[type].r)||s.nav[cell(x,y)]<0)continue;
+    if(!fits(s.grid,x,y,stats[type].r)||s.nav[cell(x,y,s.grid)]<0)continue;
     const e=addEnemy(s,type,x,y);if(!e)continue;Object.assign(e,extra);placed++;
   }
   return placed;
@@ -595,7 +601,7 @@ function freeSlotForBoss(s){
 }
 function spawn(s,type,extra={}){
   const candidates=spawnCandidates(s);
-  let safe=candidates.filter(v=>dist(v,s.p)>330&&fits(s.grid,v.x,v.y,stats[type].r)&&(type==="elite"||stats[type].r>16?s.navLarge:s.nav)[cell(v.x,v.y)]>=0);
+  let safe=candidates.filter(v=>dist(v,s.p)>330&&fits(s.grid,v.x,v.y,stats[type].r)&&(type==="elite"||stats[type].r>16?s.navLarge:s.nav)[cell(v.x,v.y,s.grid)]>=0);
   // v1.26 : Marine dans une poche que les grands contacts ne peuvent pas rejoindre (passage de 2 cases) :
   // l'élite apparaît quand même à son heure, sur un point valide hors de vue, et attend à l'entrée de la poche.
   if(!safe.length&&type==="elite")safe=candidates.filter(v=>dist(v,s.p)>330&&fits(s.grid,v.x,v.y,stats[type].r));
@@ -824,7 +830,7 @@ const acousticFields=new WeakMap();
 function acousticNavigation(s,device) {
   const cached=acousticFields.get(s);
   if (cached?.grid===s.grid && cached.device===device) return cached.nav;
-  const nav=field(s.grid,cell(device.x,device.y));
+  const nav=field(s.grid,cell(device.x,device.y,s.grid));
   acousticFields.set(s,{grid:s.grid,device,nav});
   return nav;
 }
@@ -888,7 +894,7 @@ function survivalSpawn(s,kind,seconds){
   const size=kind==="egg"?1:survivalPackSize(seconds,survivalTimeline(s.missionId));
   if(seconds>=AMBUSH.from&&kind===ambushType(s)&&s.ventAlerts.length<AMBUSH.pending&&random(s)<AMBUSH.chance*difficultyOf(s).ambush){
     const vents=[...sceneOf(s).vents,...(s.sector?moduleVents(s.sector.modules,planOfSector(s.missionId,s.sector)):[])].filter(v=>{
-      const d=dist(v,s.p);return d>=AMBUSH.minDistance&&d<=AMBUSH.maxDistance&&s.nav[cell(v.x,v.y)]>=0&&!s.ventAlerts.some(a=>a.x===v.x&&a.y===v.y)&&!(s.terrain&&boucheSoudee(s,v));});
+      const d=dist(v,s.p);return d>=AMBUSH.minDistance&&d<=AMBUSH.maxDistance&&s.nav[cell(v.x,v.y,s.grid)]>=0&&!s.ventAlerts.some(a=>a.x===v.x&&a.y===v.y)&&!(s.terrain&&boucheSoudee(s,v));});
     if(vents.length){
       const v=vents[Math.floor(random(s)*vents.length)];
       s.ventAlerts.push({x:v.x,y:v.y,at:s.tick+AMBUSH.warning+awarenessTicks(s),count:Math.max(2,size)});
@@ -1797,7 +1803,7 @@ export function step(s,input={}){
     const before=s.p.hp;treatAtCase(s,visible);if(s.p.hp>before){const dose=s.p.hp-before;s.p.hp=before;healPlayer(s,dose,true);}
   }
   if (input.noisemaker) throwNoisemaker(s);
-  if(s.navOrigin!==cell(p.x,p.y)||s.tick%60===1)rebuildNav(s);
+  if(s.navOrigin!==cell(p.x,p.y,s.grid)||s.tick%60===1)rebuildNav(s);
   if(input.door)interactDoor(s);
   const closedBulkhead=usesDoorPressure(s.missionId)&&bulkheadDefs.some(d=>!s.doors[d.id]);
   const bulkheadVisible=closedBulkhead?(a,b)=>clearLine(s.grid,a,b):null;
@@ -1814,7 +1820,7 @@ export function step(s,input={}){
   const station=s.missionId===SEEGSON_MISSION;
   if (station) stationStep(s,input,clearLine,restoreGrid);
   const lureNav=stepNoisemaker(s);
-  if(s.v143)v143Step(s,{addEnemy,plafond:enemyCap(s.missionId),libre:(x,y,type)=>fits(s.grid,x,y,stats[type].r)&&s.nav[cell(x,y)]>=0}); // v1.43
+  if(s.v143)v143Step(s,{addEnemy,plafond:enemyCap(s.missionId),libre:(x,y,type)=>fits(s.grid,x,y,stats[type].r)&&s.nav[cell(x,y,s.grid)]>=0}); // v1.43
   const seconds=courteHorloge(s,s.tick/TICK); // v1.43 : horloge du directeur (doublée en Survie de 15 minutes)
   const eggDrill = s.missionId === "mission_egg_drill";
   const sentryDrill = s.missionId === "mission_sentry_drill";
@@ -1948,7 +1954,7 @@ export function step(s,input={}){
     const e=s.enemies[actingIndex];
     if(e.dead)continue;
     const d=dist(e,p);
-    const soundSteps=lureNav?.[cell(e.x,e.y)] ?? -1;
+    const soundSteps=lureNav?.[cell(e.x,e.y,s.grid)] ?? -1;
     const investigates=soundSteps>=0 && soundSteps<=8 &&
       investigatesLure(e,d<=64 && clearLine(s.grid,e,p));
     if (investigates && e.type==="working_joe" && !e.motion.awake) {
@@ -2299,12 +2305,12 @@ export function step(s,input={}){
     if(closedBulkhead&&e.type==="warrior"&&pressingDoor(s,e,bulkheadDefs,bulkheadVisible)&&!clearLine(s.grid,e,dest))dest=e;
     if(s.pnj){const lure=lot3PnjLure(s,e);if(lure&&pathClear(s.grid,e,lure,e.r))dest=lure;} // PNJ vulnérable : une part des ennemis proches le vise
     if(!pathClear(s.grid,e,dest,e.r)){
-      const i=cell(e.x,e.y);
+      const i=cell(e.x,e.y,s.grid),COLS=colonnesDe(s.grid);
       let nav=investigates?lureNav:e.r>16?s.navLarge:s.nav;
       if(closedBulkhead&&!investigates&&e.type==="warrior"&&nav[i]<0)nav=doorApproachField(s,e,bulkheadDefs,field)??nav;
       if(s.terrain&&!investigates&&nav[i]<0)nav=terrainApproche(s)??nav; // v1.44 : vers la porte scellée
       const here=center(i%COLS,Math.floor(i/COLS));
-      const valid=adjacent(i).filter(n=>n>=0&&nav[n]>=0&&(nav[i]<0||nav[n]<nav[i]));
+      const valid=adjacent(i,COLS,s.grid.length).filter(n=>n>=0&&nav[n]>=0&&(nav[i]<0||nav[n]<nav[i]));
       valid.sort((a,b)=>nav[a]-nav[b]);
       dest=e;
       // Prefer a forward traversable waypoint; only recenter if no forward step is safe.
@@ -2400,6 +2406,7 @@ export function step(s,input={}){
   if(s.butin)survieV143Step(s,{event,heal:healPlayer,hurt:hurtEnemy,clearLine,sync:syncCounterfire}); // v1.43 : ramassages, mitraillage, onde de purge
   if(s.genre2)genre2Step(s,{event,clearLine,passif:raisePassive,passifs:s=>[WEAPON_DEFS[s.weaponId].passive,"passive_armor"]}); // v1.43, second lot : lieux nommés, largage, purge courte
   if(s.terrain)terrainStep(s,input,{event,hurt:hurtEnemy,blesser:(n,source)=>damage(s,n,source),acide:n=>{if(!heroAcidImmune(s)&&!acidShieldActive(s))recordAcidTaken(s,damage(s,n,"acid"));},pousser:(e,x,y)=>move(s.grid,e,x,y),clearLine,sync:syncCounterfire,tirer:trackAndFireSentry}); // v1.44 : terrain utilisable
+  if(s.quartiers)quartiersStep(s,{event,clearLine,restoreGrid}); // v1.44 : ouverture des quartiers
   if(s.drops.length)collectSamples(s,SAMPLE.reach*(1+permanentBonus(s,"magnet"))*pickupFactor(s),longRun,TICK,clearLine);
   if(s.state==="dead"){finishDeadStep(s);return;}
   stepSasDefense(s,bulkheadDefs,(a,b)=>clearLine(s.grid,a,b));

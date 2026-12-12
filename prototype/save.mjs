@@ -30,6 +30,7 @@ import {v143Valide} from "./survie-evenements-v143.mjs";
 import {survieV143Valide,survieV143Reprise} from "./survie-butin-v143.mjs";
 import {genre2Valide} from "./survie-genre2-v143.mjs";
 import {terrainValide} from "./terrain-v144.mjs";
+import {grilleDe} from "./grille-v144.mjs";import {quartiersValide} from "./quartiers-v144.mjs";
 // Types d'ennemis éliminés gardés dans les statistiques : les 40 d'avant la franchise, plus tout le registre
 // (v1.25, castes, factions et second lot v1.42). L'ancienne borne de 40 refusait toute partie longue des Archives.
 const KIND_LIMIT=40+ROSTER_IDS.length+FACTION_IDS.length+LOT2_CASTE_IDS.length+LOT3_CASTE_IDS.length+LOT4_CASTE_IDS.length;
@@ -59,7 +60,8 @@ const finite=v=>typeof v==="number"&&Number.isFinite(v);
 const integer=v=>Number.isSafeInteger(v)&&v>=0;
 function require(ok,message){if(!ok)throw new Error("Sauvegarde invalide : "+message);}
 function point(v){return record(v)&&finite(v.x)&&finite(v.y);}
-const lootPoint=v=>point(v)&&v.x>=0&&v.x<COLS*TILE&&v.y>=0&&v.y<ROWS*TILE;
+let largeur=COLS,hauteur=ROWS; // v1.44 : taille de la grille de la sauvegarde en cours de contrôle (128 × 88 avec les quartiers)
+const lootPoint=v=>point(v)&&v.x>=0&&v.x<largeur*TILE&&v.y>=0&&v.y<hauteur*TILE;
 // Legacy saves can contain actors inside the two new cargo-blocker footprints.
 const overlapsFreight=(e,r)=>FREIGHT_STACKS.some(z=>
   e.x+r>z.x*TILE&&e.x-r<(z.x+z.w)*TILE&&
@@ -194,16 +196,17 @@ export function restoreRun(raw){
   }
   // Troisième lot : PNJ à secourir. Une sauvegarde antérieure reprend sans PNJ.
   if(lot3PnjContract(d.missionId)&&!d.rules?.daily&&!Object.hasOwn(d,"pnj"))d.pnj=lot3PnjAbsent();
-  if(Object.hasOwn(d,"pnj"))require(lot3PnjValid(d.pnj,d.missionId),"PNJ");
+  if(Object.hasOwn(d,"pnj"))require(lot3PnjValid(d.pnj,d.missionId,d),"PNJ");
   if(lot4PosteContract(d.missionId)&&!d.rules?.daily&&!Object.hasOwn(d,"poste"))d.poste=lot4PosteAbsent(); // quatrième lot : une sauvegarde antérieure reprend sans poste
-  if(Object.hasOwn(d,"poste"))require(lot4PosteValid(d.poste,d.missionId),"poste de service");
+  if(Object.hasOwn(d,"poste"))require(lot4PosteValid(d.poste,d.missionId,d),"poste de service");
   if(!Object.hasOwn(d,"v143"))d.v143=null;require(v143Valide(d),"événements v1.43"); // sauvegarde antérieure : sans événements ni ordres
   require(survieV143Valide(survieV143Reprise(d)),"butin ou purge de Survie"); // v1.43 : une ancienne sauvegarde reçoit un état vide
+  if(!Object.hasOwn(d,"quartiers"))d.quartiers=null;require(quartiersValide(d),"quartiers v1.44");({COLS:largeur,ROWS:hauteur}=grilleDe(d)); // sauvegarde antérieure : ancien plan
   if(!Object.hasOwn(d,"genre2"))d.genre2=null;require(genre2Valide(d),"second lot de mécaniques v1.43"); // sauvegarde antérieure : sans lieux, largage ni Survie courte
   if(!Object.hasOwn(d,"terrain"))d.terrain=null;require(terrainValide(d),"terrain utilisable v1.44"); // sauvegarde antérieure : sans terrain utilisable
   // Montages de terrain v1.43 : champ présent seulement après un premier montage ; écarté le temps du contrôle des champs.
   const montages=Object.hasOwn(d,"montages")?d.montages:null;if(montages!==null){require(montagesValides(d,weaponMagazine),"montages de terrain");delete d.montages;}
-  const base=create(1,d.weaponId,d.missionId,d.crewId,{meta:d.meta,rules:d.rules,difficulty:d.difficulty,sectorRevision:d.sector?.revision??1}),expected=Object.keys(plain(base));
+  const base=create(1,d.weaponId,d.missionId,d.crewId,{meta:d.meta,rules:d.rules,difficulty:d.difficulty,sectorRevision:d.sector?.revision??1,quartiers:d.quartiers!==null}),expected=Object.keys(plain(base));
   require(expected.every(k=>Object.hasOwn(d,k))&&Object.keys(d).length===expected.length,"champs");
   if(montages!==null)d.montages=montages;
   require(validHeroState(d.hero,d.tick),"capacité du héros");
@@ -288,7 +291,7 @@ export function restoreRun(raw){
   if(d.pendingChest!==null){
     const c=d.pendingChest;
     require(record(c)&&Object.keys(c).sort().join()==="kind,page,type,x,y"&&point(c)&&["elite","boss"].includes(c.kind)&&["evolution","complete"].includes(c.type)&&integer(c.page)&&c.page<=1&&
-      c.x>=0&&c.x<COLS*TILE&&c.y>=0&&c.y<ROWS*TILE&&d.state==="upgrade"&&d.chests.length<100,"choix de coffre");
+      c.x>=0&&c.x<largeur*TILE&&c.y>=0&&c.y<hauteur*TILE&&d.state==="upgrade"&&d.chests.length<100,"choix de coffre");
     require((c.type==="evolution"?eligibleEvolutions(s).length>1:eligibleEvolutions(s).length===0&&c.page===0)&&
       JSON.stringify(d.offers)===JSON.stringify(chestChoiceOptions(s)),"page de coffre");
   }
@@ -431,13 +434,13 @@ export function restoreRun(raw){
   for(const e of d.enemies)if(e.sensorMotion!==undefined){
     const m=e.sensorMotion;
     require(record(m)&&Object.keys(m).sort().join()==="tick,vx,vy"&&integer(m.tick)&&m.tick<=d.tick&&
-      finite(m.vx)&&finite(m.vy)&&Math.abs(m.vx)<=COLS*TILE&&Math.abs(m.vy)<=ROWS*TILE,"mouvement du détecteur");
+      finite(m.vx)&&finite(m.vy)&&Math.abs(m.vx)<=largeur*TILE&&Math.abs(m.vy)<=hauteur*TILE,"mouvement du détecteur");
   }
   require(Array.isArray(s.warriorRemains) && s.warriorRemains.length<=Math.min(WARRIOR_REMAINS.cap,s.kills),"dépouilles du Guerrier");
   let previousWarriorTick=-1;
   for (const body of s.warriorRemains) {
     require(record(body) && Object.keys(body).sort().join()==="at,heading,id,x,y" && point(body) &&
-      body.x>=0 && body.y>=0 && body.x<COLS*TILE && body.y<ROWS*TILE &&
+      body.x>=0 && body.y>=0 && body.x<largeur*TILE && body.y<hauteur*TILE &&
       integer(body.id) && body.id>0 && body.id<s.nextId && !enemyIds.has(body.id) &&
       finite(body.heading) && Math.abs(body.heading)<=Math.PI && integer(body.at) &&
       body.at>=previousWarriorTick && body.at<=s.tick && s.tick-body.at<WARRIOR_REMAINS.lifetime,"dépouille du Guerrier");
@@ -449,7 +452,7 @@ export function restoreRun(raw){
     require(Array.isArray(bodies) && bodies.length<=Math.min(ARCHIVE_REMAINS.cap,s.kills),"dépouilles du dépôt");
     let previousTick=-1;
     for (const body of bodies) {
-      require(point(body) && body.x>=0 && body.y>=0 && body.x<COLS*TILE && body.y<ROWS*TILE &&
+      require(point(body) && body.x>=0 && body.y>=0 && body.x<largeur*TILE && body.y<hauteur*TILE &&
         integer(body.id) && body.id>0 && body.id<s.nextId && !enemyIds.has(body.id) &&
         finite(body.heading) && Math.abs(body.heading)<=Math.PI && integer(body.at) &&
         body.at>=previousTick && body.at<=s.tick && s.tick-body.at<ARCHIVE_REMAINS.lifetime,"dépouille du Drone");

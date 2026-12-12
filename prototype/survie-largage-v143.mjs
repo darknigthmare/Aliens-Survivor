@@ -8,6 +8,7 @@
 // Registre : data/gameplay-genre2.v143.json.
 import {butinCredits} from "./survie-butin-v143.mjs";
 
+import {grilleDe} from "./grille-v144.mjs"; // v1.44 : la grille fait 128 × 88 cases avec le plan en quartiers
 const TICK = 60, TILE = 32, COLS = 64, ROWS = 44; // identiques à core.mjs (vérifié par le test du module)
 
 export const LARGAGE = Object.freeze({
@@ -81,7 +82,7 @@ export function largageChoix(s, offres, event) {
 }
 
 export function largageValide(d) {
-  const k = d.genre2.largage;
+  const k = d.genre2.largage, {COLS, ROWS} = grilleDe(d);
   if (!k || typeof k !== "object" || Array.isArray(k) || Object.keys(k).sort().join() !== "at,etat,paye,x,y") return false;
   if (!LARGAGE_ETATS.includes(k.etat) || ![k.at, k.paye].every(v => Number.isSafeInteger(v) && v >= 0) || !Number.isFinite(k.x) || !Number.isFinite(k.y)) return false;
   if (k.etat === "pret") return k.at === 0 && k.x === 0 && k.y === 0 && k.paye === 0;
