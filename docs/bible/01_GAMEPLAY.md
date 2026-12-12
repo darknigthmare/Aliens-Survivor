@@ -1,6 +1,6 @@
 # 01 — Boucle de jeu, combat et progression
 
-**Version v1.35.** Les valeurs **[proto]** de la base v1.21 viennent du moteur principal. Les variantes plus récentes précisent leur périmètre et leur version. Les autres valeurs sont des **cibles de design** à mesurer en jeu.
+**Version v1.36.** Les valeurs **[proto]** de la base v1.21 viennent du moteur principal. Les variantes plus récentes précisent leur périmètre et leur version. Les autres valeurs sont des **cibles de design** à mesurer en jeu.
 
 ## 1. Les trois boucles
 
@@ -137,6 +137,12 @@ Treize passifs généraux, Chargeur tactique, Logistique, cinq évolutions à pa
 Dans le monde ouvert, le tir à pied est automatique. L’expérience va directement au compteur à chaque élimination. Les accalmies donnent le temps de rejoindre les coffres d’élite. Les trois recettes de l’expédition utilisent ses propres rangs. Le joueur peut refermer un coffre et revenir le chercher.
 
 Après 15 min, rejoindre la plateforme à pied et utiliser **Interagir** lance la défense de 30 s. Rester à moins de 5 m du centre jusqu’à la fin. Sortir ou embarquer annule l’appel. Une pause ou un choix de carte fige la défense. [Commandes, phases, évolutions et reprise](167_V134_EXPEDITION_HADLEY.md).
+
+### Expéditions en solo v1.36
+
+**Solo · Escouade** reprend l’Exploration libre de Hadley. Le joueur peut recruter jusqu’à trois [équipiers](26_SQUADS_COMPANIONS.md) à Hadley, sur Fiorina et sur Planète 4. Les commandes de l’expédition diffèrent de celles des contrats de Survie. **E** sert à recruter ou à secourir un équipier à pied. **R** ouvre les ordres d’escouade. **V** permet de monter ou de descendre d’un engin.
+
+À Hadley, les [véhicules](27_VEHICLES_DEPLOYABLES.md) assurent le transport ou le ravitaillement. Le Power Loader permet de livrer des caisses au quai puis de s’y soigner à pied. En Expédition de survie, ces actions restent facultatives et ne remplacent ni les évolutions ni la défense de la plateforme. [Commandes et parcours de fret](169_V136_ESCOUADE_VEHICULES.md).
 
 ## 13. HUD
 

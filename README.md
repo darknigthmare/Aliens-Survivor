@@ -2,9 +2,11 @@
 
 **[Jouer en ligne](https://aliens-survivor-nine.vercel.app/)**
 
-**Prototype v1.35 — retrouver son chemin en Survie.** Suivez la flèche jusqu’au relais puis, après la chute du chef, jusqu’à la plateforme. Pendant les accalmies, les échantillons ambrés viennent à vous de plus loin. En cas de défaite, le bilan explique le dernier coup et permet de rejouer le même secteur. [Commandes, choix de niveau et coffres](docs/bible/168_V135_SURVIE_GUIDAGE.md)
+**Prototype v1.36 — Solo · Escouade.** Depuis le menu principal, partez pour Hadley’s Hope. Recrutez jusqu’à trois équipiers et emmenez-les en APC ou en Cheyenne. Près de la plateforme, utilisez le Power Loader pour livrer des caisses de soins. [Commandes et première livraison](docs/bible/169_V136_ESCOUADE_VEHICULES.md)
 
-**Jouer hors ligne avec le même profil sur les cinq pages.** Depuis la racine du dépôt, lancez `python3 scripts/package_offline.py dist/Aliens-Survivor-v1.35.zip`. Décompressez l’archive, puis exécutez `python3 Jouer.py` ou `py Jouer.py` sous Windows. Laissez le lanceur ouvert et utilisez toujours le même navigateur à l’adresse `http://127.0.0.1:8134/`. Le profil local est séparé du profil du site en ligne.
+**Jouer hors ligne avec le même profil sur les cinq pages.** Depuis la racine du dépôt, lancez `python3 scripts/package_offline.py dist/Aliens-Survivor-v1.36.zip`. Décompressez l’archive, puis exécutez `python3 Jouer.py` ou `py Jouer.py` sous Windows. Laissez le lanceur ouvert et utilisez toujours le même navigateur à l’adresse `http://127.0.0.1:8134/`. Le profil local est séparé du profil du site en ligne.
+
+**Prototype v1.35 — retrouver son chemin en Survie.** Suivez la flèche jusqu’au relais puis, après la chute du chef, jusqu’à la plateforme. Pendant les accalmies, les échantillons ambrés viennent à vous de plus loin. En cas de défaite, le bilan explique le dernier coup et permet de rejouer le même secteur. [Commandes, choix de niveau et coffres](docs/bible/168_V135_SURVIE_GUIDAGE.md)
 
 **Prototype v1.34 — défendre Hadley’s Hope.** En expédition de survie, profitez des accalmies pour récupérer les coffres d’élite et choisir vos évolutions. Dès 15 min, appelez le dropship à pied sur la plateforme et tenez le cercle pendant 30 secondes. [Accès, commandes et recettes](docs/bible/167_V134_EXPEDITION_HADLEY.md)
 
@@ -88,7 +90,7 @@ L’accueil propose aussi la chambre de la Reine, le bloc E de Hadley’s Hope e
 
 **[Partir en expédition sur LV-426](https://aliens-survivor-nine.vercel.app/prototype/expedition.html?monde=hadley)**
 
-Démarrez sur la plateforme de Hadley’s Hope. Les cinq blocs de la colonie, le processeur, le tunnel de service et les trois niveaux de l’épave forment une expédition de 17 secteurs. À pied, en APC M577 ou en dropship UD-4L, on peut explorer, combattre, s’orienter sur le plan et revenir à l’extraction. Le sélecteur propose aussi Fiorina 161, Planète 4, le Nostromo et Sévastopol. [Parcours, commandes et dimensions](docs/bible/147_EXPEDITIONS_V114.md) · [Sources et reconstruction de Hadley](docs/art/HADLEY_WORLD.md)
+Démarrez sur la plateforme de Hadley’s Hope. Les cinq blocs de la colonie, le processeur, le tunnel de service et les trois niveaux de l’épave forment une expédition de 17 secteurs. À pied, en APC M577 ou en dropship UD-4L, on peut explorer, combattre, s’orienter sur le plan et revenir à l’extraction. Le sélecteur propose aussi Fiorina 161, Planète 4, le Nostromo et Sévastopol. [Escouade et fret](docs/bible/169_V136_ESCOUADE_VEHICULES.md) · [Parcours et dimensions des premières expéditions](docs/bible/147_EXPEDITIONS_V114.md) · [Sources et reconstruction de Hadley](docs/art/HADLEY_WORLD.md)
 
 Le Marine porte désormais le M56 sur son harnais. Les zones d’eau, de refroidissement et de chaleur, les piles de fret et les bouches de ventilation ont leurs propres sprites. La visionneuse du M577 permet de tourner sa tourelle arrière indépendamment de la caisse. [Voir les neuf sprites](docs/art/SPRITES_V114.webp) · [Les essayer dans le prototype](docs/art/SPRITES_V114.md) · [Calques du Marine v1.13](docs/art/SPRITES_V113.md)
 

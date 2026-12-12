@@ -1,4 +1,5 @@
 import {HORDE_SOUNDS,isFieldAlert} from "./field-cues.mjs";
+import {mechanicalBank} from "./mobility-audio.mjs";
 
 // Offsets are in source samples, independent of the device's AudioContext rate.
 // This original 24 kHz mono bank is addressed in seconds after decoding.
@@ -146,7 +147,7 @@ export function prepareFieldAudio() {
 export function playFieldSound(name, pan = 0, strength = 1) {
   const horde = Object.hasOwn(HORDE_SOUNDS,name);
   const sample = horde ? HORDE_SOUNDS[name] : name;
-  const bank = bankFor(sample);
+  const bank = mechanicalBank(context,sample) ?? bankFor(sample);
   if (!bank.buffer || !Object.hasOwn(bank.cues, sample) || context.state !== "running" || document.hidden || !volume || strength < .025) return;
   const now = context.currentTime;
   const minGap = horde ? .65 : name === "acid" ? .085 : (name === "step" || name === "gravel") ? .15 : .028;

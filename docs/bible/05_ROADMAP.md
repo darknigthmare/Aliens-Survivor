@@ -1,5 +1,11 @@
 # 05 — Roadmap, backlog, audit et définition de livraison
 
+## Suivi v1.36 — 12 décembre 2026
+
+Le [mode solo des expéditions](169_V136_ESCOUADE_VEHICULES.md) permet de recruter une escouade et de lui donner des ordres à Hadley, sur Fiorina et sur Planète 4. Les véhicules transportent les équipiers qui les rejoignent. Le Power Loader ajoute à Hadley un trajet de fret facultatif pour constituer une réserve de soins.
+
+Les [tickets BL-COH-99 à 108](14_BACKLOG_EXECUTION.md#suivi-v136--12-décembre-2026) couvrent ce premier périmètre solo. Il reste à observer les regroupements dans les couloirs et la difficulté de la horde avec une équipe complète. La [coopération et les civils](26_SQUADS_COMPANIONS.md) ainsi que les [états de dégâts des véhicules](27_VEHICLES_DEPLOYABLES.md) restent à développer.
+
 ## Suivi v1.35 — 12 décembre 2026
 
 Le [guide de Survie](168_V135_SURVIE_GUIDAGE.md) accompagne le joueur du relais à l’extraction. L’accalmie facilite la collecte d’XP. Les réquisitions tiennent compte de l’équipement, des blessures et des réserves. Fermer un coffre laisse le joueur repartir. Le bilan explique le coup fatal et propose de rejouer le même secteur si le profil y donne encore accès.

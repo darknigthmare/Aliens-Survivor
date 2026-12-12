@@ -423,7 +423,7 @@ function highlightMenu(item) {
     menuPlate.classList.remove("on-air");
     menuPlate = next;
   }
-  get("main-caption").textContent = captions[key];
+  get("main-caption").textContent = item.id==="main-solo" ? "Hadley’s Hope / Escouade et véhicules" : captions[key];
 }
 for (const item of document.querySelectorAll("[data-cover]")) {
   item.addEventListener("focus", () => highlightMenu(item));

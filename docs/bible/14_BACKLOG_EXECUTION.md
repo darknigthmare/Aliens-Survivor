@@ -354,3 +354,22 @@ Le [chapitre 168](168_V135_SURVIE_GUIDAGE.md) détaille les neuf contrats de Sur
 | BL-COH-98 | Vérification de la Survie | Séparer parcours préparés, essais de navigation et parties du bot vulnérable. Contrôler le navigateur et la version hors ligne, dont le relâchement tactile et le sas, sur trois formats d’écran | Prototype testé |
 
 La validation du rythme par des joueurs, les essais sur appareils physiques et la fidélité visuelle 1:1 restent à traiter.
+
+## Suivi v1.36 — 12 décembre 2026
+
+Le [chapitre 169](169_V136_ESCOUADE_VEHICULES.md) décrit le parcours du joueur en solo. Les [équipiers](26_SQUADS_COMPANIONS.md) et les [véhicules](27_VEHICLES_DEPLOYABLES.md) restent facultatifs. Les règles de fret s’appliquent aux deux expéditions de Hadley.
+
+| ID | Livrable | Critère d’acceptation | État |
+| --- | --- | --- | --- |
+| BL-COH-99 | Départ solo et recrutement | Retrouver la partie de Hadley depuis le menu principal. À pied, recruter jusqu’à trois équipiers visibles en approchant chacun à 2,8 m au maximum. Préserver les parcours sans escouade | Prototype testé |
+| BL-COH-100 | Ordres et formations | Appliquer Suivre, Tenir, Couvrir ou Repli au groupe recruté. Passer de File à Ligne ou Triangle et adapter la marche aux obstacles | Prototype testé |
+| BL-COH-101 | Entraide | Respecter la ligne de vue, apporter des soins et permettre de relever à pied un équipier à terre. Éviter les doubles récompenses en horde | Prototype testé |
+| BL-COH-102 | Passages et évacuation | Faire rejoindre les accès et les transports aux alliés disponibles. Respecter l’ordre de tenir. Distinguer les équipiers évacués de ceux restés sur le terrain | Prototype testé |
+| BL-COH-103 | Commandes et plan | Consulter l’état du groupe en pause. Donner les ordres et sélectionner une destination au clavier, à la manette et au toucher. Distinguer le frein du recul | Prototype testé |
+| BL-COH-104 | Conduite et vol | Contrôler la distance au bord des engins, le freinage, les collisions entre véhicules, les sorties et la place disponible pour poser le Cheyenne | Prototype testé |
+| BL-COH-105 | Power Loader et fret | Charger à l’arrêt, pivoter sans traverser les obstacles, poser ou livrer une caisse et récupérer à pied un soin par livraison. Ne pas dépenser de réserve à pleine santé | Prototype testé |
+| BL-COH-106 | Reprise des expéditions | Conserver le groupe, les positions des engins, les passagers, la caisse transportée et les réserves. Migrer une ancienne partie et rejeter les états incohérents | Prototype testé |
+| BL-COH-107 | Repères visuels et sonores | Différencier les rôles et les secours sur le terrain et sur le plan. Conserver la destination exacte au faible zoom. Animer les pas du chargeur et montrer la caisse dans les pinces. Déclencher les six sons de manœuvre | Prototype testé |
+| BL-COH-108 | Vérification du parcours solo | Contrôler le départ depuis l’accueil, le recrutement, les ordres, les véhicules et la reprise sur les versions web et hors ligne. Distinguer les essais préparés des parties jouées | Prototype testé |
+
+La coopération, les civils et les dommages persistants des engins restent ouverts. La validation par des joueurs et la revue visuelle 1:1 demandent des essais distincts.

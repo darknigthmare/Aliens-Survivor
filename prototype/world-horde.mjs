@@ -121,7 +121,9 @@ export function stepHorde(world, s, dt, {blocked, clearSight}) {
     }
     if (h.enemies.length < HORDE.cap && spawn(h, zone, p, "elite", blocked)) signalField(s,"alarm",p.x,p.y);
   }
-  // Poursuite et contact.
+  // The open-frame industrial loader slows the horde's damage. It does not
+  // provide the enclosed crew compartment of the expedition vehicles.
+  const loader=p.kind==="loader";
   for (const e of h.enemies) {
     const k = KINDS[e.kind], dx = p.x - e.x, dy = p.y - e.y, d = Math.hypot(dx, dy) || 1;
     e.heading = Math.atan2(dy, dx);
@@ -134,8 +136,9 @@ export function stepHorde(world, s, dt, {blocked, clearSight}) {
       if (!blocked(zone, sx, sy, k.r)) { e.x = sx; e.y = sy; }
     }
     e.moving = e.x !== ox || e.y !== oy;
-    if (d < k.r + .6 && !s.hurt && s.seat < 0 && clearSight(zone,p,e)) {
-      s.hp = Math.max(0, s.hp - Math.max(1, k.damage - h.ranks.armor));
+    if (d < k.r + (loader?1:.6) && !s.hurt && (s.seat<0 || loader) && clearSight(zone,p,e)) {
+      const damage=loader?Math.ceil(k.damage*.6):k.damage;
+      s.hp = Math.max(0, s.hp - Math.max(1, damage - h.ranks.armor));
       s.hurt = .5;
       if (!s.hp) {s.result = "lost"; h.hold=0; return [];}
     }

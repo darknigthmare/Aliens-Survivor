@@ -12,6 +12,8 @@ export function readExpeditionPad(){
   const pad=live.find(pad=>pad.index===previous?.index) || live[0];
   if(!pad){previous=null;return null;}
   const sample=sampleGamepad(pad,previous);
+  if(sample.edges.has("noisemaker"))sample.edges.add("squad");
+  sample.brake=sample.pressed.has("medical");
   const mapHeld=!!pad.buttons[8]?.pressed;
   if(previous?.index===pad.index && mapHeld&&!previous.mapHeld)sample.edges.add("map");
   sample.mapHeld=mapHeld;

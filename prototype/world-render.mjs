@@ -9,6 +9,9 @@ import {drawFieldFx,drawHadleyRain} from "./field-fx.mjs";
 import {actor, activeVehicle, getZone, objectivePoint, WARRIOR_METRES_PER_PIXEL} from "./world-engine.mjs";
 import {drawWarrior,loadWarriorSprites} from "./warrior.mjs";
 import {drawHordeSignals,drawChestPin} from "./world-signals.mjs";
+import {drawSquad,drawLeader,expeditionPins,drawExpeditionPins} from "./world-team-art.mjs";
+import {drawFreight} from "./world-freight-art.mjs";
+import {heldCrate} from "./world-freight.mjs";
 import {drawFilmCreature,filmCreatureForWorld} from "./film-creatures.mjs";
 import {loadFilmCreature} from "./film-creature-loader.mjs";
 import {drawFranchiseEnemy} from "./franchise-art.mjs";
@@ -119,7 +122,7 @@ export function cameraFor(zone,state,width,height){
   const v=activeVehicle(state),subject=actor(state);
   // Fill the viewport with the illustrated room and follow the actor on its cropped axis.
   const scale=zone.backdrop ? Math.max(32,width/zone.w,height/zone.h) :
-    v?.airborne?2.7:v?7:zone.exterior?14:25;
+    v?.airborne?2.7:v?.kind==="loader"?Math.max(14,Math.min(22,width/16)):v?7:zone.exterior?14:25;
   const w=width/scale,h=height/scale;
   function edge(position,range,full){return full<range?(full-range)/2:Math.max(0,Math.min(full-range,position-range/2));}
   return {x:edge(subject.x,w,zone.w),y:edge(subject.y,h,zone.h),w,h,scale};
@@ -314,6 +317,7 @@ export function drawScene(ctx,width,height,world,s,art,destination){
     const liftClosed=world.id==="renaissance" && (!s.checked.includes(2) || liftWait(s)>0);
     marker(ctx,ex.x,ex.y,liftClosed?"#b99167":"#a0e67e",c.scale,8);
   }
+  if(s.freight)drawFreight(ctx,world,s,c,art.props.freightCase);
   s.enemies.forEach((e,i)=>{if(e.hp>0&&e.zone===s.zone&&e.hunt?.phase!=="attached"&&visible(e.x,e.y,6,6,c))enemy(ctx,e,s,art,i);});
   // v1.24 Expédition de survie : contacts de la horde et traceurs du tir automatique.
   if (s.horde) {
@@ -326,7 +330,15 @@ export function drawScene(ctx,width,height,world,s,art,destination){
     for(const t of s.tracers??[]){ctx.beginPath();ctx.moveTo(t.x1,t.y1);ctx.lineTo(t.x2,t.y2);ctx.stroke();}
     ctx.restore();
   }
-  for(const vehicle of s.vehicles)if(vehicle.zone===s.zone&&visible(vehicle.x,vehicle.y,40,40,c))drawVehicle(ctx,vehicle,art.vehicles);
+  for(const vehicle of s.vehicles){
+    const extent=vehicle.kind==="loader"?6:40;
+    if(vehicle.zone!==s.zone||!visible(vehicle.x,vehicle.y,extent,extent,c))continue;
+    drawVehicle(ctx,vehicle,art.vehicles,vehicle.kind==="loader"?{
+      occupied:v===vehicle,held:!!heldCrate(s),pilot:art.marine.torso.unarmed,
+      freightCase:art.props.freightCase,reduced:refreshFieldSettings()
+    }:undefined);
+  }
+  if(s.squad)drawSquad(ctx,s,zone,c,art.marine,refreshFieldSettings());
   if(!v){
     const p=s.player;
     ctx.save();ctx.translate(p.x,p.y);
@@ -340,6 +352,7 @@ export function drawScene(ctx,width,height,world,s,art,destination){
     else if (world.id==="auriga") drawTechnician(ctx,s,zone,art);
     else if (world.survey) drawSurveyCrew(ctx,s,art);
     else {
+      if(s.squad)drawLeader(ctx,p.heading,c.scale);
       ctx.scale(.052,.052);
       const strike=trackerScan(s);
       const cooldown=s.trackerOn && strike && strike.elapsed<.25?WEAPON_DEFS.weapon_motion_tracker.interval:Number(s.cooldown>0);
@@ -404,12 +417,14 @@ export function drawChart(ctx,w,h,world,s,z,goal,view,labels=false){
   for(let i=0;!world.horde && i<world.objectives.length;i++){
     const o=objectivePoint(world,s,i);if(!s.checked.includes(i)&&o.zone===z.id)marker(ctx,o.x,o.y,"#f0b566",scale,4);
   }
-  for(const v of s.vehicles)if(v.zone===z.id)marker(ctx,v.x,v.y,"#a4b9ee",scale,4);
+  const teamPlan=s.squad||s.freight;
+  if(!teamPlan)for(const v of s.vehicles)if(v.zone===z.id)marker(ctx,v.x,v.y,"#a4b9ee",scale,4);
   if(goal) {ctx.strokeStyle="#ffd086";ctx.lineWidth=1.4/scale;ctx.beginPath();ctx.arc(goal.x,goal.y,7/scale,0,2*Math.PI);ctx.stroke();}
   if(s.zone===z.id){const pos=actor(s);ctx.fillStyle="#d7ffae";ctx.beginPath();ctx.arc(pos.x,pos.y,4.5/scale,0,2*Math.PI);ctx.fill();}
   ctx.restore();
   ctx.font="11px monospace";ctx.fillStyle="#d0e2d8";
   const placed=[];
+  if(teamPlan)drawExpeditionPins(ctx,expeditionPins(world,s,z,w,h,{scale,ox,oy}),placed);
   if(world.horde)for(const chest of s.horde.rewards.chests){
     if(chest.zone!==z.id)continue;
     const x=ox+chest.x*scale,y=oy+chest.y*scale;

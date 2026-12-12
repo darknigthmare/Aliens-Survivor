@@ -1,0 +1,24 @@
+{
+  "version": "v1.36",
+  "classification": "original_gameplay_adaptation",
+  "prototype_status": "prototype_tested",
+  "productionReady": false,
+  "balance_status": "not_measured_with_players",
+  "previousRegistrySha256": "fdf93e2c0a83e76419bc6a6f911af32d8657bdb8e68a9c5bedca338229fd5ce2",
+  "validation": {"method": "node_fixtures", "humanPlaytests": 0, "artistic1to1": "not_assessed"},
+  "parameters": {
+    "sites": ["hadley", "hadley-horde", "fury161", "planet4"],
+    "soloVersion": 136,
+    "roles": ["marine", "medic", "scout"],
+    "recruited": 3,
+    "formation": "file",
+    "vehicles": ["apc", "dropship", "loader"],
+    "driving": "loader",
+    "freight": {"reach": 3.3, "delivery": 3, "care": 2.8, "healing": 35, "stop": 0.1},
+    "supplies": 1
+  },
+  "minimumTests": {
+    "world-squad": 13, "world-mobility": 11, "world-freight": 7,
+    "expedition-briefing": 4, "world-team-art": 3, "mobility-audio": 2
+  }
+}
