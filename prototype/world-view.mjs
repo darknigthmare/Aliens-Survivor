@@ -48,6 +48,11 @@ import {freeplayCard,freeplayOutcome,freeplayCountdown} from "./world-freeplay.m
 import {hordeNeed,campaignClosed,awaitingLaunch as awaitingSettings,launchCampaign,contextCommand,CAMPAIGN_ORDERS,CAMPAIGN_COMMANDS} from "./world-progression.mjs";
 import {commandConsole} from "./expedition-base.mjs";
 import {baseAction,PACKAGES} from "./world-base.mjs";
+// BL-LORE-16/23 : campagne « Après », lancée par « ?campagne=apres » (options « mort » et « difficulte »).
+import {APRES_WORLDS} from "./world-apres.mjs";
+import {APRES_KEY,beginApres,advanceApres,readApres,writeApres,apresCard,apresOutcome,apresNextLabel,apresSummary} from "./campagne-apres-v142.mjs";
+const apresMode=new URL(location.href).searchParams.get("campagne")==="apres";
+function apresFirst(){try{return readApres(localStorage)?.world??APRES_WORLDS[0];}catch{return APRES_WORLDS[0];}}
 
 prepareOfflineNavigation(()=>{
   const results = {};
@@ -59,7 +64,7 @@ prepareOfflineNavigation(()=>{
 });
 prepareFieldAudio();
 import {frameHistory,frameReport,fieldDensity,LIGHT_KEY} from "./expedition-performance.mjs";
-const worlds=[hadley,hadleyHorde,...otherWorlds], $=id=>document.getElementById(id);
+const worlds=[hadley,hadleyHorde,...otherWorlds,...(apresMode?APRES_WORLDS:[])], $=id=>document.getElementById(id);
 const pacing=frameHistory();
 let lightCanvas=false;
 try{lightCanvas=localStorage.getItem(LIGHT_KEY)==="1";}catch{}
@@ -78,7 +83,7 @@ function accessProfile(){try{return loadProfile(localStorage).profile;}catch{ret
 let profile=accessProfile(),activeAccess={allowed:true,reason:"",legacyResume:false},accessNotice="";
 const worldGate=(site,run=null)=>worldAccess(profile,site.id,{legacyResume:run?.worldId===site.id&&run.accessVersion===LEGACY_WORLD_ACCESS_VERSION});
 const query=new URL(location.href).searchParams;
-const firstWorld=worlds.find(w=>w.id===query.get("monde"))||hadley;
+const firstWorld=apresMode?apresFirst():worlds.find(w=>w.id===query.get("monde"))||hadley;
 const campaignMode=firstWorld===hadley&&query.get("campagne")==="1";
 const careerUI=careerConsole(careerAction);
 const baseUI=commandConsole(commitBase);
@@ -93,7 +98,7 @@ let saveBaseline=null, saveProblem="", storageFailed=false;
 let receipt=null,wasHolding=false,shownRecipes="",shownChests="";
 let world,s,camera,paused=false,choice="next",custom=null,points=[],lastTime=0,acc=0,lastHud=0,lastSave=0,toastUntil=0,pointer=null,mouseFire=false;
 const key=id=>"aliens-survivor-expedition-1-"+id;
-const slot=site=>campaignMode&&site===hadley?CAREER_KEY:key(site.id);
+const slot=site=>campaignMode&&site===hadley?CAREER_KEY:apresMode&&site.apres?APRES_KEY:key(site.id);
 function savedWorld(site){
   try{
     const raw=localStorage.getItem(slot(site)),run=raw===null?null:decodeWorld(raw,site);
@@ -135,7 +140,19 @@ function careerAction(action,id,skill){
   careerUI.panel.close();load(world,false,true);
   note((freeplayCard(s)??MISSIONS[s.career.stage]).title+" · E pour recruter au départ");
 }
-$("career-open").onclick=$("career-review").onclick=openCareer;
+// Campagne « Après » : le même bouton passe à la sortie suivante, ou refait la sortie perdue.
+function apresNext(){
+  if(!s.apres||saveProblem)return;
+  const next=advanceApres(s);
+  if(!next)return;
+  try{
+    persist();
+    if(writeApres(localStorage,next,saveBaseline)!=="saved")throw Error("Invalid campaign state");
+  }catch{note("Journal indisponible. Libérez de l’espace ou autorisez le stockage, puis réessayez.");return;}
+  load(APRES_WORLDS[next.apres.sortie],false,true);
+  note(apresCard(s).title+" · E pour recruter au départ");
+}
+$("career-open").onclick=$("career-review").onclick=()=>apresMode?apresNext():openCareer();
 function commitBase(room,id){
   if(!baseUI.panel.open||saveProblem||!checkWorldAccess())return "Journal indisponible.";
   const next=structuredClone(s),message=baseAction(world,next,room,id);
@@ -224,6 +241,8 @@ function persist(report=false){
 function load(worldNext,reset=false,reload=false){
   pacing.reset();
   if(campaignMode&&worldNext!==hadley)return false;
+  if(apresMode&&!worldNext.apres)return false;
+  if(apresMode&&reset)worldNext=APRES_WORLDS[0];
   profile=accessProfile();
   const saved=savedWorld(worldNext),gate=worldGate(worldNext,reset?null:saved.run);
   if(!gate.allowed){
@@ -240,11 +259,12 @@ function load(worldNext,reset=false,reload=false){
   $("toast").textContent="";toastUntil=0;
   saveProblem="";saveBaseline=null;
   saveBaseline=saved.raw;
-  s=restored||(campaignMode?startCareer(world):beginWorld(world));choice="next";custom=null;paused=false;pointer=null;acc=0;
+  s=restored||(campaignMode?startCareer(world):apresMode?beginApres({death:query.get("mort")||undefined,difficulty:query.get("difficulte")||undefined})??beginApres():beginWorld(world));choice="next";custom=null;paused=false;pointer=null;acc=0;
   awaitingLaunch=campaignMode&&(saved.raw===null||awaitingSettings(restored));
-  $("career-review").hidden=!campaignMode;
+  $("career-review").hidden=!campaignMode&&!apresMode;
+  if(apresMode)$("restart").textContent="Nouvelle campagne";
   $("base-open").hidden=$("base-review").hidden=!s.base;
-  $("world-select").hidden=document.querySelector('label[for="world-select"]').hidden=campaignMode;
+  $("world-select").hidden=document.querySelector('label[for="world-select"]').hidden=campaignMode||apresMode;
   if(campaignMode){
     $("restart").textContent="Nouvelle campagne";
     $("restart-heading").textContent="Effacer cette campagne ?";
@@ -287,7 +307,7 @@ function load(worldNext,reset=false,reload=false){
   clearInputs();$("run").setAttribute("aria-pressed","false");$("world-select").value=world.id;$("world-name").textContent=world.name;$("description").textContent=world.description;
   if(s.career)$("description").textContent=(freeplayCard(s)??MISSIONS[s.career.stage]).brief;
   const url=new URL(location.href);url.searchParams.set("monde",world.id);
-  if(!campaignMode)url.searchParams.delete("campagne");
+  if(!campaignMode&&!apresMode)url.searchParams.delete("campagne");
   try{history.replaceState(null,"",url);}catch{}
   $("zone-select").replaceChildren();for(const z of world.zones)option($("zone-select"),z.id,z.name);
   destinations();refreshWorldChoices();
@@ -694,7 +714,7 @@ function hordeHud(orders){
   $("horde-orders").hidden=!h || s.result!=="playing";
   // BL-LORE-01/03 : cadre de la mission, affiché en tête du bandeau de terrain.
   $("expedition-kind").textContent=frameBanner(missionFrame({world:world.id,campaign:!!s.career}))+" · "+(s.career?"Campagne · "+(freeplayCard(s)?.title??(s.career.stage+1)+"/"+missionCount(s)+" · "+MISSIONS[s.career.stage].title):
-    h?"Tir automatique à pied · Coffres d’élite sur le plan":"Exploration libre · mode bonus · ni XP ni crédits");
+    s.apres?"Campagne · "+apresCard(s).title:h?"Tir automatique à pied · Coffres d’élite sur le plan":"Exploration libre · mode bonus · ni XP ni crédits");
   showOffers();
   if(!h)return;
   const chestKey=h.rewards.chests.map(c=>c.id).join();
@@ -866,6 +886,12 @@ function hud(){
     $("career-review").classList.toggle("primary",s.result!=="playing");
     $("resume").hidden=s.result!=="playing";
   }
+  if(s.apres){
+    textAt("progress",apresCard(s).title+" · "+apresSummary(s));
+    textAt("career-review",apresNextLabel(s)||"Campagne « Après »");
+    $("career-review").disabled=!!saveProblem||!apresNextLabel(s);
+    $("career-review").classList.toggle("primary",!!apresNextLabel(s));
+  }
   const outcome=saveProblem==="changed"?"Un autre onglet a modifié cette expédition. Rechargez la sauvegarde pour continuer.":
     saveProblem==="invalid"?"Impossible de lire cette sauvegarde. Recommencer permet de la remplacer après confirmation.":
     canExtend(s)?"Campagne accomplie. Deux sorties de secours vous attendent dans le bilan.":
@@ -874,6 +900,7 @@ function hud(){
     careerFinished(s)?freeplayOutcome(s):
     campaignClosed(s)?"Campagne close. Consultez le bilan, puis lancez une nouvelle campagne.":
     s.career&&s.result==="lost"?"Sortie interrompue. Consultez les pertes avant de repartir.":
+    s.apres&&s.result!=="playing"?apresOutcome(s):
     world.horde && s.result!=="playing"?hordeOutcome():
     s.result==="complete"&&world.id==="renaissance"?"Portes fermées. Le cryocarburant est à bord de la cabine.":
     s.result==="lost"&&world.id==="renaissance"&&s.enemies.some(e=>e.hunt?.phase==="attached")?"Un facehugger a saisi Rain. Recommencez l’expédition.":

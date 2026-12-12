@@ -3,13 +3,15 @@
 // « Le film » : missions de Hadley qui suivent Aliens (1986).
 // « Avant le film » : campagne de Hadley, détachement original arrivé avant l'unité du film.
 // « Simulation » : Survies de film, Route de la Betty, Archives et expéditions hors de Hadley.
-// Le cadre « Après » (période du jeu de 2013) n'existe pas encore dans le prototype.
+// « Après le film » : campagne « Après » (période du jeu sous licence de 2013), escouade originale.
 
 export const FRAMES = Object.freeze({
   film: Object.freeze({id: "film", label: "Le film",
     detail: "Hadley’s Hope à l’arrivée de l’unité du film."}),
   before: Object.freeze({id: "before", label: "Avant le film",
     detail: "Détachement original, entre la perte de la colonie et l’arrivée de l’unité du film."}),
+  after: Object.freeze({id: "after", label: "Après le film",
+    detail: "Escouade originale, dans la période du jeu sous licence de 2013 : Hadley en ruine, Derelict, Sulaco."}),
   simulation: Object.freeze({id: "simulation", label: "Simulation",
     detail: "Exercice hors chronologie : ce n’est pas un événement des œuvres."})
 });
@@ -27,6 +29,7 @@ const HADLEY_WORLDS = new Set(["hadley", "hadley-horde"]);
 // Retourne null quand aucun cadre n'est décidé (par exemple le Transit de Sévastopol, G14).
 export function missionFrame({mission = null, world = null, campaign = false} = {}) {
   if (typeof world === "string" && world) {
+    if (/^apres-[1-3]$/.test(world)) return FRAMES.after;
     if (!HADLEY_WORLDS.has(world)) return FRAMES.simulation;
     return campaign && world === "hadley" ? FRAMES.before : FRAMES.film;
   }

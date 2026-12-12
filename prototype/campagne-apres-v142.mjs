@@ -1,0 +1,170 @@
+// BL-LORE-16 / BL-LORE-23 — Campagne « Après » : trois sorties enchaînées sur la carte de
+// world-apres.mjs. Module pur : ni DOM ni canvas. État propre (« s.apres ») et clé de sauvegarde
+// propre ; la campagne de Hadley (world-career.mjs) n'est pas touchée.
+// Réutilisé tel quel : horde, XP, cartes de niveau, coffres d'élite (world-horde.mjs,
+// world-rewards.mjs), difficulté et mode de mort (world-progression.mjs), escouade (world-squad.mjs).
+// Classement : mécanique ORIGINALE (ORI) sur des lieux du film et du jeu sous licence de 2013.
+// Toutes les valeurs sont PROVISOIRES : aucune n'a été réglée en jeu.
+import {beginWorld,encodeWorld,decodeWorld,getZone,clearSight} from "./world-engine.mjs";
+import {hordeState} from "./world-horde.mjs";
+import {HORDE_UPGRADES} from "./world-rewards.mjs";
+import {inheritProgression,campaignNeeded,DEATH_MODES,CAMPAIGN_DIFFICULTY,CAMPAIGN_DIFFICULTIES} from "./world-progression.mjs";
+import {DEFAULT_DIFFICULTY} from "./difficulty.mjs";
+import {APRES_WORLDS,APRES_SORTIES} from "./world-apres.mjs";
+
+export const APRES_KEY="aliens-survivor-campagne-apres-1";
+export const APRES_HISTORY=6;
+// Bornes de vraisemblance d'une sauvegarde : au plus 18 XP par élimination (élite), et un débit
+// d'éliminations borné par la cadence maximale du directeur de horde (moins de 5 contacts par seconde).
+const XP_PER_KILL=18, KILLS_PER_SECOND=6, RALLY=7, REACH=2.8;
+const own=(o,keys)=>!!o&&typeof o==="object"&&!Array.isArray(o)&&Object.keys(o).length===keys.length&&keys.every(k=>Object.hasOwn(o,k));
+const count=(n,max)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
+const last=APRES_WORLDS.length-1;
+
+export const apresWorld=s=>APRES_WORLDS[s?.apres?.sortie]??null;
+export const apresFinished=s=>!!s?.apres&&s.apres.sortie===last&&s.result==="complete";
+// Deux clôtures : la troisième sortie accomplie, ou la chute du joueur en mort définitive.
+export const apresClosed=s=>!!s?.apres&&(apresFinished(s)||(s.campaign?.death==="permanent"&&s.result==="lost"));
+
+// Mode de mort et difficulté se choisissent au lancement, une seule fois.
+export function beginApres({death="normal",difficulty=DEFAULT_DIFFICULTY}={}){
+  if(typeof death!=="string"||!Object.hasOwn(DEATH_MODES,death)||
+     typeof difficulty!=="string"||!Object.hasOwn(CAMPAIGN_DIFFICULTY,difficulty))return null;
+  const world=APRES_WORLDS[0],s=beginWorld(world);
+  s.horde=hordeState();
+  s.campaign={death,difficulty};
+  s.apres={version:1,sortie:0,palier:world.apres.palier,sorties:0,
+    roster:Object.fromEntries(s.squad.members.map(m=>[m.id,{lost:false,injured:false}])),history:[]};
+  return s;
+}
+
+const atRally=(world,s,m)=>m.zone===s.zone&&!m.aboard&&Math.hypot(m.x-s.player.x,m.y-s.player.y)<=RALLY&&
+  clearSight(getZone(world,s.zone),s.player,m);
+
+// Bilan d'une sortie terminée : projection pure, rien n'est écrit. « next » est le dossier de la
+// sortie suivante (ou de la même sortie, à refaire, après une chute en campagne normale).
+export function apresReport(s){
+  const world=apresWorld(s);
+  if(!world||s.result==="playing")return null;
+  const a=structuredClone(s.apres),won=s.result==="complete",team=[];
+  const log={sortie:a.sortie,won,level:s.horde.level,kills:s.horde.kills,home:0,lost:0};
+  for(const m of s.squad.members){
+    const r=a.roster[m.id];
+    if(r.lost)continue;
+    let status="En réserve";
+    if(!m.recruited){
+      if(won)r.injured=false; // Une sortie complète à l'infirmerie soigne aussi une blessure.
+    }else if(!m.hp){
+      r.lost=true;r.injured=false;log.lost++;status="Perdu définitivement";
+    }else if(won&&atRally(world,s,m)){
+      log.home++;r.injured=r.injured||m.hp<m.maxHp*.5;status=r.injured?"Évacué blessé":"Évacué";
+    }else{
+      r.injured=true;status="Récupéré blessé";
+    }
+    team.push({id:m.id,name:m.name,status});
+  }
+  a.sorties++;a.history=[...a.history.slice(1-APRES_HISTORY),log];
+  if(won&&a.sortie<last)a.sortie++;
+  a.palier=APRES_WORLDS[a.sortie].apres.palier;
+  return {next:a,team,log,won,finished:apresFinished(s),closed:apresClosed(s)};
+}
+
+// Sortie suivante après une réussite ; même sortie après une chute en campagne normale ; null si
+// la campagne est close (troisième sortie accomplie, ou mort définitive).
+export function advanceApres(s){
+  const report=apresReport(s);
+  if(!report||report.closed)return null;
+  const next=beginWorld(APRES_WORLDS[report.next.sortie]);
+  next.apres=report.next;
+  return inheritProgression(s,next); // niveau, XP, rangs, évolutions, éliminations, difficulté, mode de mort
+}
+
+const cumulative=level=>{let total=0;for(let l=1;l<level;l++)total+=campaignNeeded(l);return total;};
+
+// Appelé par decodeWorld après les validations du moteur (horde, coffres, escouade, véhicules).
+// Hors des mondes « Après », le champ est refusé. Dans ces mondes, tout doit concorder.
+export function validApres(world,s){
+  const has=key=>Object.hasOwn(s,key);
+  if(!world.apres)return !has("apres");
+  const a=s.apres,h=s.horde,c=s.campaign,team=s.squad?.members;
+  if(!has("horde")||!has("campaign")||!team||has("career")||!c||!Object.hasOwn(DEATH_MODES,c.death)||
+     !own(a,["version","sortie","palier","sorties","roster","history"])||a.version!==1||
+     a.sortie!==world.apres.sortie||a.palier!==world.apres.palier||!count(a.sorties,1e6)||a.sorties<a.sortie||
+     !own(a.roster,team.map(m=>m.id))||!Array.isArray(a.history)||a.history.length!==Math.min(a.sorties,APRES_HISTORY))return false;
+  // Journal : en le remontant, chaque réussite recule d'une sortie ; niveau et éliminations ne décroissent jamais.
+  let stage=a.sortie,level=h.level,kills=h.kills,lost=0;
+  const prior=a.history.at(-1)?.kills??0;
+  for(let i=a.history.length-1;i>=0;i--){
+    const r=a.history[i];
+    if(!own(r,["sortie","won","level","kills","home","lost"])||typeof r.won!=="boolean"||!count(r.sortie,last)||
+       !count(r.level,level)||r.level<1||!count(r.kills,kills)||!count(r.home,team.length)||!count(r.lost,team.length-r.home)||
+       (!r.won&&r.home)||(!r.won&&c.death==="permanent")||(r.won&&r.sortie===last))return false;
+    if(r.won)stage--;
+    if(r.sortie!==stage)return false;
+    level=r.level;kills=r.kills;lost+=r.lost;
+  }
+  if(stage<0||(a.sorties<=APRES_HISTORY&&stage!==0))return false;
+  for(const m of team){
+    const r=a.roster[m.id];
+    if(!own(r,["lost","injured"])||typeof r.lost!=="boolean"||typeof r.injured!=="boolean"||
+       (r.lost&&(r.injured||m.recruited))||(!a.sorties&&(r.lost||r.injured)))return false;
+    if(r.lost)lost--;
+  }
+  if(lost<0||(a.sorties<=APRES_HISTORY&&lost!==0))return false;
+  // Horloge de horde et temps de sortie avancent ensemble ; éliminations et XP bornées par ce temps.
+  if(h.elapsed>s.time+1e-6||h.elapsed<s.time-.051||!count(s.kills,KILLS_PER_SECOND*s.time+2)||
+     h.kills<prior+s.kills||(!a.sorties&&h.kills!==s.kills)||
+     cumulative(h.level)+h.xp>XP_PER_KILL*h.kills)return false;
+  const ranks=Object.keys(HORDE_UPGRADES).filter(id=>id!=="heal").reduce((n,id)=>n+h.ranks[id],0);
+  if(ranks+h.rewards.evolutions.length>h.levelUps+h.kills)return false;
+  if(s.result==="lost")return s.hp===0;
+  if(s.hp<=0)return false;
+  return s.result!=="complete"||(s.checked.length===world.objectives.length&&s.seat<0&&s.zone===world.extraction.zone&&
+    Math.hypot(s.player.x-world.extraction.x,s.player.y-world.extraction.y)<=REACH);
+}
+
+// Lecture de la sauvegarde : la sortie en cours désigne le monde, puis le moteur valide tout.
+export function decodeApres(text){
+  let raw;
+  try{raw=JSON.parse(text);}catch{return null;}
+  const world=APRES_WORLDS.find(w=>w.id===raw?.worldId);
+  const s=world?decodeWorld(text,world):null;
+  return s?{world,s}:null;
+}
+export function readApres(storage){
+  const raw=storage.getItem(APRES_KEY);
+  return raw===null?null:decodeApres(raw);
+}
+// Valider avant une écriture unique : l'état précédent reste lisible si le stockage est plein
+// ou si un autre onglet a déjà avancé la campagne.
+export function writeApres(storage,s,baseline){
+  const text=encodeWorld(s);
+  if(!decodeApres(text))return "invalid";
+  if(storage.getItem(APRES_KEY)!==baseline)return "changed";
+  storage.setItem(APRES_KEY,text);
+  return "saved";
+}
+
+// Textes de l'interface, sans accès au DOM.
+export function apresCard(s){
+  const i=s?.apres?.sortie;
+  return Number.isInteger(i)&&APRES_SORTIES[i]?{title:"Sortie "+(i+1)+" / "+APRES_SORTIES.length+" · "+APRES_SORTIES[i].title,brief:APRES_SORTIES[i].brief}:null;
+}
+export function apresOutcome(s){
+  if(!s?.apres||s.result==="playing")return "";
+  if(apresFinished(s))return "Campagne « Après » accomplie. Les trois secteurs sont relevés.";
+  if(apresClosed(s))return "Mort définitive. La campagne est close ; lancez-en une nouvelle.";
+  return s.result==="complete"?"Sortie accomplie. Niveau, équipe et équipement vous suivent à la sortie suivante.":
+    "Sortie interrompue. Elle est à refaire ; les équipiers à terre sont perdus.";
+}
+export function apresNextLabel(s){
+  if(!s?.apres||s.result==="playing"||apresClosed(s))return "";
+  return s.result==="complete"?"Sortie suivante":"Refaire la sortie";
+}
+export function apresSummary(s){
+  if(!s?.apres)return "";
+  const mode=DEATH_MODES[s.campaign.death],difficulty=CAMPAIGN_DIFFICULTIES.find(d=>d.id===s.campaign.difficulty);
+  const lost=Object.values(s.apres.roster).filter(r=>r.lost).length;
+  return "Niveau "+s.horde.level+" · "+s.horde.kills+" élimination"+(s.horde.kills>1?"s":"")+" · Campagne "+mode.label.toLowerCase()+
+    (difficulty?" · "+difficulty.label:"")+(lost?" · "+lost+" perte"+(lost>1?"s":""):"");
+}

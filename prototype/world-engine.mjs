@@ -36,6 +36,7 @@ import {validEnding,latchEnding} from "./world-ending.mjs";
 import {validFreeplay} from "./world-freeplay.mjs";
 import {restoreGenerator,stepGenerator,nearbyGenerator,generatorAction,generatorBlocked} from "./world-generator.mjs";
 import {restoreAlert,stepAlert} from "./world-alert.mjs";
+import {validApres} from "./campagne-apres-v142.mjs";
 
 const RADIUS = 0.43;
 export const WARRIOR_METRES_PER_PIXEL = .048;
@@ -251,7 +252,7 @@ export function decodeWorld(text, world) {
      !validFrontier(s,gridReserves(s)))return null;
   if(!restoreWorks(world,s,pre141)||!restoreColony(world,s,pre141)||!restoreMedevac(world,s,pre141)||
      !restoreConvoy(world,s,pre141))return null;
-  if(!restoreGenerator(world,s)||!restoreAlert(world,s)||!validEnding(s)||!validFreeplay(s))return null;
+  if(!restoreGenerator(world,s)||!restoreAlert(world,s)||!validEnding(s)||!validFreeplay(s)||!validApres(world,s))return null;
   s.responseVersion=141;
   s.frontierVersion=140;
   s.reliefVersion=139;

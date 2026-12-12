@@ -37,7 +37,7 @@ const zones=new WeakMap();
 export function squadMembers(world,count=3){
   const origin=world.start,side=origin.zone==="lv426"?1:-1;
   return [[-2.2,.3],[-1.6,1.8],[.6,2.52],[-2.64,-.55],[-.75,2.61],[2.16,1.69]].slice(0,count).map(([dx,dy],i)=>{
-    const {role,name,maxHp}=roles[i], x=origin.x+dx,y=origin.y+side*dy;
+    const {role,maxHp}=roles[i],name=world.squadNames?.[i]??roles[i].name, x=origin.x+dx,y=origin.y+side*dy;
     return {id:role,role,name,zone:origin.zone,x,y,heading:0,moving:false,stride:0,
       hp:maxHp,maxHp,recruited:false,aboard:false,hurt:0,cooldown:0,aid:0,
       shotAt:-100,aimX:x,aimY:y,via:null,repath:0};

@@ -1,0 +1,220 @@
+{
+  "id": "content_campagne_apres_v142",
+  "version": "1.42",
+  "tickets": [
+    "BL-LORE-16",
+    "BL-LORE-23"
+  ],
+  "title": "Campagne semi-ouverte « Après »",
+  "status": "tested",
+  "note": "Première version jouable. Valeurs provisoires, aucun équilibrage mesuré, aucun playtest humain. Plans non fidèles, dressés de mémoire.",
+  "frame": {
+    "id": "after",
+    "label": "Après le film",
+    "period": "période du jeu sous licence de 2013"
+  },
+  "classification": {
+    "lieux": "film / jeu sous licence",
+    "scenario": "ORI",
+    "escouade": "ORI",
+    "objectifs": "ORI"
+  },
+  "save_key": "aliens-survivor-campagne-apres-1",
+  "launch": "prototype/expedition.html?campagne=apres&mort=normal|permanent&difficulte=recruit|colonial|veteran|nightmare",
+  "modules": [
+    "prototype/world-apres.mjs",
+    "prototype/campagne-apres-v142.mjs"
+  ],
+  "tests": [
+    "prototype/world-apres.test.mjs",
+    "prototype/campagne-apres-v142.test.mjs",
+    "scripts/sim_campagne_apres_v142.mjs"
+  ],
+  "sectors": [
+    {
+      "id": "apres-hadley",
+      "name": "Hadley en ruine · aire de pose",
+      "source": "Aliens (1986) ; jeu sous licence de 2013",
+      "classification": "ADAPTED",
+      "verification": "à vérifier sur l'œuvre",
+      "fidelity": "plan non fidèle, dressé de mémoire",
+      "visual": "BLOCKOUT",
+      "status": "tested",
+      "exterior": true,
+      "width": 240,
+      "height": 170,
+      "links": [
+        "apres-derelict",
+        "apres-sulaco"
+      ]
+    },
+    {
+      "id": "apres-derelict",
+      "name": "Épave du Derelict · soute",
+      "source": "Alien (1979) ; Aliens (1986) ; jeu sous licence de 2013",
+      "classification": "ADAPTED",
+      "verification": "à vérifier sur l'œuvre",
+      "fidelity": "plan non fidèle, dressé de mémoire",
+      "visual": "BLOCKOUT",
+      "status": "tested",
+      "exterior": false,
+      "width": 150,
+      "height": 110,
+      "links": [
+        "apres-hadley"
+      ]
+    },
+    {
+      "id": "apres-sulaco",
+      "name": "Sulaco · pont du hangar",
+      "source": "Aliens (1986) ; jeu sous licence de 2013",
+      "classification": "ADAPTED",
+      "verification": "à vérifier sur l'œuvre",
+      "fidelity": "plan non fidèle, dressé de mémoire",
+      "visual": "BLOCKOUT",
+      "status": "tested",
+      "exterior": false,
+      "width": 180,
+      "height": 80,
+      "links": [
+        "apres-hadley"
+      ]
+    }
+  ],
+  "sorties": [
+    {
+      "id": "sortie_apres_1",
+      "world": "apres-1",
+      "order": 1,
+      "title": "Ce qui reste",
+      "sector": "apres-hadley",
+      "classification": "ORI",
+      "status": "tested",
+      "palier": 0,
+      "brief": "Fouillez Hadley en ruine : relevez la balise de détresse et récupérez l’enregistreur du poste de contrôle, puis regagnez l’aire de pose.",
+      "objectives": [
+        {
+          "id": "sortie_apres_1_objectif_1",
+          "label": "Relever la balise de détresse",
+          "zone": "apres-hadley",
+          "x": 125,
+          "y": 62
+        },
+        {
+          "id": "sortie_apres_1_objectif_2",
+          "label": "Récupérer l’enregistreur du poste de contrôle",
+          "zone": "apres-hadley",
+          "x": 192,
+          "y": 84
+        }
+      ],
+      "extraction": {
+        "zone": "apres-hadley",
+        "x": 44,
+        "y": 100,
+        "label": "Rejoindre l’aire de pose"
+      }
+    },
+    {
+      "id": "sortie_apres_2",
+      "world": "apres-2",
+      "order": 2,
+      "title": "La soute",
+      "sector": "apres-derelict",
+      "classification": "ORI",
+      "status": "tested",
+      "palier": 4,
+      "brief": "Suivez la piste jusqu’à l’épave du Derelict. Posez la sonde au fond de la soute, prélevez un fragment de coque, puis revenez à l’aire de pose.",
+      "objectives": [
+        {
+          "id": "sortie_apres_2_objectif_1",
+          "label": "Poser la sonde au fond de la soute",
+          "zone": "apres-derelict",
+          "x": 75,
+          "y": 36
+        },
+        {
+          "id": "sortie_apres_2_objectif_2",
+          "label": "Prélever un fragment de coque",
+          "zone": "apres-derelict",
+          "x": 138,
+          "y": 96
+        }
+      ],
+      "extraction": {
+        "zone": "apres-hadley",
+        "x": 44,
+        "y": 100,
+        "label": "Rejoindre l’aire de pose"
+      }
+    },
+    {
+      "id": "sortie_apres_3",
+      "world": "apres-3",
+      "order": 3,
+      "title": "Pont du hangar",
+      "sector": "apres-sulaco",
+      "classification": "ORI",
+      "status": "tested",
+      "palier": 8,
+      "brief": "Prenez la navette de liaison jusqu’au Sulaco. Rétablissez l’alimentation du pont, copiez le journal de quart, puis redescendez à l’aire de pose.",
+      "objectives": [
+        {
+          "id": "sortie_apres_3_objectif_1",
+          "label": "Rétablir l’alimentation du pont",
+          "zone": "apres-sulaco",
+          "x": 95,
+          "y": 12
+        },
+        {
+          "id": "sortie_apres_3_objectif_2",
+          "label": "Copier le journal de quart",
+          "zone": "apres-sulaco",
+          "x": 168,
+          "y": 68
+        }
+      ],
+      "extraction": {
+        "zone": "apres-hadley",
+        "x": 44,
+        "y": 100,
+        "label": "Rejoindre l’aire de pose"
+      }
+    }
+  ],
+  "squad": [
+    {
+      "id": "escouade_apres_marine",
+      "name": "Sorel",
+      "role": "marine",
+      "label": "Marine",
+      "classification": "ORI",
+      "visual": "BLOCKOUT"
+    },
+    {
+      "id": "escouade_apres_medic",
+      "name": "Adjoa",
+      "role": "medic",
+      "label": "Médecin",
+      "classification": "ORI",
+      "visual": "BLOCKOUT"
+    },
+    {
+      "id": "escouade_apres_scout",
+      "name": "Lindqvist",
+      "role": "scout",
+      "label": "Éclaireur",
+      "classification": "ORI",
+      "visual": "BLOCKOUT"
+    }
+  ],
+  "rules": {
+    "horde": "world-horde.mjs, profil de world-progression.mjs selon la difficulté et le palier de la sortie",
+    "progression": "niveau, XP, rangs, évolutions et éliminations reportés ; horloge de horde remise à zéro à chaque sortie",
+    "team": "équipier à terre en fin de sortie : perdu ; équipier loin du point de rassemblement ou sortie perdue : blessé",
+    "death": {
+      "normal": "sortie à refaire",
+      "permanent": "campagne close"
+    }
+  }
+}

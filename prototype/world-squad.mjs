@@ -17,11 +17,12 @@ import {moraleState,moraleHit,moraleAid,stepMorale} from "./world-morale.mjs";
 const RADIUS=.34, REACH=2.8;
 const orders={follow:"Suivre",hold:"Tenir la position",cover:"Couvrir",retreat:"Repli"};
 const formations={file:"File",line:"Ligne",triangle:"Triangle"};
-const starts={hadley:"lv426","hadley-horde":"lv426",fury161:"fury-coast",planet4:"p4-valley"};
+const starts={hadley:"lv426","hadley-horde":"lv426",fury161:"fury-coast",planet4:"p4-valley",
+  "apres-1":"apres-hadley","apres-2":"apres-hadley","apres-3":"apres-hadley"};
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const ready=s=>s.squad && s.result==="playing" && !hordeChoosing(s);
 const sectorMaps=new WeakMap();
-const record=(s,m)=>s.career?.roster?.[m.id];
+const record=(s,m)=>(s.career??s.apres)?.roster?.[m.id];
 export const memberLost=(s,m)=>record(s,m)?.lost===true;
 export const memberOrder=(s,m)=>m.task?.order??s.squad.order;
 const assigned=m=>m.task?.order==="move"||m.task?.order==="guard";
