@@ -66,7 +66,7 @@ export const UNLOCKS = Object.freeze([
   {id: "crew:robert_frost", label: "Robert Frost", condition: "Tuer 200 ennemis avec des explosifs en une partie"},
   {id: "crew:cpl_dietrich", label: "Caporale Dietrich", condition: "Soigner 300 PV avec la mallette ou la trousse en une partie"},
   {id: "crew:lieutenant_gorman", label: "Lieutenant Gorman", condition: "Ouvrir 3 caisses en une partie"},
-  {id: "crew:cpl_ferro", label: "Caporale Ferro", condition: "Terminer la Route de la Betty"},
+  {id: "crew:cpl_ferro", label: "Caporale Ferro", condition: "Gagner la Survie : convoi APC"},
   {id: "crew:bishop", label: "Bishop", condition: "Terminer une Opération sans perdre de PV à l'acide"},
   {id: "crew:annalee_call", label: "Annalee Call", condition: "Gagner la Survie de l'Auriga (F97)"},
   {id: "crew:walter", label: "Walter", condition: "Gagner la Survie de Planète 4 (C17)"},
@@ -232,7 +232,9 @@ export function earnedUnlocks(s) {
   if ((s.stats?.explosive ?? 0) >= 200) got.push("crew:robert_frost");
   if ((s.stats?.healed ?? 0) >= 300) got.push("crew:cpl_dietrich");
   if ((s.stats?.crates ?? 0) >= 3) got.push("crew:lieutenant_gorman");
-  if (s.missionId === "mission_betty_route" && won) got.push("crew:cpl_ferro");
+  // BL-LORE-05 : Ferro (F86) se débloque par un contrat de la sphère d'Aliens (1986), plus par la Route de la
+  // Betty (Auriga, 2381). Un profil qui l'a déjà la conserve : l'identifiant ne change pas.
+  if (s.missionId === "mission_survival_apc" && won) got.push("crew:cpl_ferro");
   if (cleanOperation(s)) got.push("crew:bishop");
   if (s.missionId === "mission_survival_f97" && won) got.push("crew:annalee_call");
   if (s.missionId === "mission_survival_c17" && won) got.push("crew:walter");

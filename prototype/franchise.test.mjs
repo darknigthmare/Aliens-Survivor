@@ -11,7 +11,7 @@ import {HERO_DEFS, USCM_CLASSES, heroActive, heroSpeedFactor, heroDamageTakenFac
 import {COLONIAL_CREW, crewAllowed} from "./smartgun-crew.mjs";
 import {BATON_SOURCE} from "./seegson-contract.mjs";
 import {isSurvival, weaponAllowedIn, crewAllowedIn, starterWeapon, SURVIVAL, RUN_MISSIONS} from "./survival.mjs";
-import {META_MISSIONS, crewLocked, newProfile, UNLOCKS, earnedUnlocks} from "./meta.mjs";
+import {META_MISSIONS, crewLocked, newProfile, UNLOCKS, earnedUnlocks, saveProfile, loadProfile} from "./meta.mjs";
 
 const read = f => JSON.parse(fs.readFileSync(new URL("../data/" + f + ".json", import.meta.url), "utf8"));
 const CANON = new Set(["canon_film", "licensed_game", "extended", "ori"]);
@@ -341,7 +341,16 @@ test("méta v1.26 : les 10 héros v1.25 ont une condition de déblocage vérifia
   assert.ok(!got({stats: st({explosive: 199})}).includes("crew:robert_frost"));
   assert.ok(got({stats: st({healed: 300})}).includes("crew:cpl_dietrich"));
   assert.ok(got({stats: st({crates: 3})}).includes("crew:lieutenant_gorman"));
-  assert.ok(got({missionId: "mission_betty_route", state: "won"}).includes("crew:cpl_ferro"));
+  // BL-LORE-05 : contrat de la sphère d'Aliens (1986), et non plus la Route de la Betty.
+  assert.ok(got({missionId: "mission_survival_apc", state: "won"}).includes("crew:cpl_ferro"));
+  assert.ok(!got({missionId: "mission_survival_apc", state: "dead"}).includes("crew:cpl_ferro"));
+  assert.ok(!got({missionId: "mission_betty_route", state: "won"}).includes("crew:cpl_ferro"));
+  assert.match(UNLOCKS.find(u => u.id === "crew:cpl_ferro").condition, /convoi APC/);
+  // Un profil qui possède déjà Ferro reste valide et la conserve après une nouvelle partie.
+  const veteran = newProfile(); veteran.unlocks.push("crew:cpl_ferro");
+  const storage = {data: {}, getItem(k) { return this.data[k] ?? null; }, setItem(k, v) { this.data[k] = v; }};
+  assert.ok(saveProfile(storage, veteran));
+  assert.ok(loadProfile(storage).profile.unlocks.includes("crew:cpl_ferro"));
   assert.ok(got({missionId: "mission_queen_operation", state: "won", operationStats: {acid: 0, tracked: true}}).includes("crew:bishop"));
   assert.ok(got({missionId: "mission_survival_f97", state: "won"}).includes("crew:annalee_call"));
   assert.ok(got({missionId: "mission_survival_c17", state: "won"}).includes("crew:walter"));
