@@ -1,0 +1,641 @@
+{
+  "version": "1.42",
+  "ticket": "BL-LORE-22",
+  "lot": "castes",
+  "notes": "Castes et créatures manquantes (bible 176 §2). Noms, sources, époques et éditions rappelés de mémoire : à vérifier sur l'œuvre. Statistiques et comportements = adaptation de jeu. Visuel = silhouettes géométriques originales BLOCKOUT ; aucune fidélité visuelle n'est déclarée.",
+  "balance_status": "not_measured_with_players",
+  "productionReady": false,
+  "sources": {
+    "F97": "Alien Resurrection (1997)",
+    "P12": "Prometheus (2012)",
+    "F24": "Alien: Romulus (2024)",
+    "G13": "Aliens: Colonial Marines (2013)",
+    "G14": "Alien: Isolation (2014)",
+    "G21": "Aliens: Fireteam Elite (2021)",
+    "G23": "Aliens: Dark Descent (2023)",
+    "EXT": "Univers étendu : comics (série nommée par entrée)"
+  },
+  "newArchetypes": {
+    "layer": "Pondeuse : dépose des ovomorphes près d'elle, repousse au contact",
+    "skirmisher": "Frappe et repli : bond télégraphié, puis recule hors de portée avant de revenir"
+  },
+  "reusedArchetypes": [
+    "chaser",
+    "swarm",
+    "stalker",
+    "charger",
+    "brute",
+    "ranged"
+  ],
+  "presence": {
+    "filmSurvivals": {
+      "F97": [
+        {
+          "type": "fr_failed_clone",
+          "from": 600,
+          "weight": 0.06
+        },
+        {
+          "type": "fr_cloned_queen",
+          "from": 1200,
+          "weight": 0.01
+        }
+      ],
+      "P12": [
+        {
+          "type": "fr_engineer",
+          "from": 900,
+          "weight": 0.04
+        }
+      ],
+      "F24": [
+        {
+          "type": "fr_facehugger_swarm",
+          "from": 600,
+          "weight": 0.08
+        }
+      ]
+    },
+    "archives": {
+      "from": 300,
+      "heavyShare": 0.02,
+      "share": 0.32,
+      "heavy": [
+        "fr_cloned_queen",
+        "fr_rogue_king"
+      ],
+      "light": [
+        "fr_failed_clone",
+        "fr_engineer",
+        "fr_facehugger_swarm",
+        "fr_fte_drone",
+        "fr_fte_spitter",
+        "fr_fte_warrior",
+        "fr_dd_drone",
+        "fr_dd_warrior",
+        "fr_dd_praetorian",
+        "fr_dd_charger",
+        "fr_dd_cultist",
+        "fr_wy_heavy_pmc",
+        "fr_joe_hazard",
+        "fr_red_warrior"
+      ]
+    }
+  },
+  "castes": [
+    {
+      "id": "fr_cloned_queen",
+      "name": "Reine clonée de l'Auriga",
+      "family": "xeno",
+      "source": "F97",
+      "work": "Alien Resurrection",
+      "era": "2381",
+      "edition": "sortie cinéma",
+      "canon": "canon_film",
+      "sourceStatus": "to_verify",
+      "verification": "à vérifier sur l'œuvre",
+      "behavior": {
+        "archetype": "layer",
+        "new": true,
+        "status": "ADAPTED_GAMEPLAY",
+        "note": "Ponte d'ovomorphes : adaptation de jeu d'un rôle de reproductrice."
+      },
+      "stats": {
+        "hp": 240,
+        "r": 17,
+        "speed": 40,
+        "damage": 18,
+        "xp": 16
+      },
+      "rules_status": "tested",
+      "visual_status": "BLOCKOUT",
+      "look": {
+        "shape": "blk_hex",
+        "body": "#3a2f4a",
+        "accent": "#b9a3e0",
+        "blockout": true
+      },
+      "productionReady": false
+    },
+    {
+      "id": "fr_failed_clone",
+      "name": "Clone raté (série 1 à 7)",
+      "family": "clone",
+      "source": "F97",
+      "work": "Alien Resurrection",
+      "era": "2381",
+      "edition": "sortie cinéma",
+      "canon": "canon_film",
+      "sourceStatus": "to_verify",
+      "verification": "à vérifier sur l'œuvre",
+      "behavior": {
+        "archetype": "chaser",
+        "new": false,
+        "status": "ADAPTED_GAMEPLAY",
+        "note": "Hostilité inventée pour la simulation : de mémoire, ces sujets ne sont pas des adversaires dans le film."
+      },
+      "stats": {
+        "hp": 30,
+        "r": 9,
+        "speed": 52,
+        "damage": 5,
+        "xp": 2
+      },
+      "rules_status": "tested",
+      "visual_status": "BLOCKOUT",
+      "look": {
+        "shape": "blk_square",
+        "body": "#7d6a70",
+        "accent": "#d8bcc4",
+        "blockout": true
+      },
+      "productionReady": false
+    },
+    {
+      "id": "fr_engineer",
+      "name": "Ingénieur",
+      "family": "engineer",
+      "source": "P12",
+      "work": "Prometheus",
+      "era": "2093",
+      "edition": "sortie cinéma",
+      "canon": "canon_film",
+      "sourceStatus": "to_verify",
+      "verification": "à vérifier sur l'œuvre",
+      "behavior": {
+        "archetype": "brute",
+        "new": false,
+        "status": "ADAPTED_GAMEPLAY",
+        "note": "Réutilise l'archétype lourd existant."
+      },
+      "stats": {
+        "hp": 180,
+        "r": 14,
+        "speed": 60,
+        "damage": 18,
+        "xp": 12
+      },
+      "rules_status": "tested",
+      "visual_status": "BLOCKOUT",
+      "look": {
+        "shape": "blk_pentagon",
+        "body": "#c9d2d6",
+        "accent": "#5f7078",
+        "blockout": true
+      },
+      "productionReady": false
+    },
+    {
+      "id": "fr_facehugger_swarm",
+      "name": "Facehugger en essaim de Renaissance",
+      "family": "xeno",
+      "source": "F24",
+      "work": "Alien: Romulus",
+      "era": "2142",
+      "edition": "sortie cinéma",
+      "canon": "canon_film",
+      "sourceStatus": "to_verify",
+      "verification": "à vérifier sur l'œuvre",
+      "behavior": {
+        "archetype": "swarm",
+        "new": false,
+        "status": "ADAPTED_GAMEPLAY",
+        "note": "Nuée au contact (archétype existant) ; pas de saisie, contrairement au facehugger de base."
+      },
+      "stats": {
+        "hp": 9,
+        "r": 6,
+        "speed": 112,
+        "damage": 3,
+        "xp": 1
+      },
+      "rules_status": "tested",
+      "visual_status": "BLOCKOUT",
+      "look": {
+        "shape": "blk_cluster",
+        "body": "#c8b48a",
+        "accent": "#6e5a36",
+        "blockout": true
+      },
+      "productionReady": false
+    },
+    {
+      "id": "fr_fte_drone",
+      "name": "Drone (Fireteam Elite)",
+      "family": "xeno",
+      "source": "G21",
+      "work": "Aliens: Fireteam Elite",
+      "era": "2202",
+      "edition": "jeu de base",
+      "canon": "licensed_game",
+      "sourceStatus": "to_verify",
+      "verification": "à vérifier sur l'œuvre",
+      "behavior": {
+        "archetype": "skirmisher",
+        "new": true,
+        "status": "ADAPTED_GAMEPLAY",
+        "note": "Frappe puis repli : nouveau comportement."
+      },
+      "stats": {
+        "hp": 44,
+        "r": 10,
+        "speed": 84,
+        "damage": 10,
+        "xp": 4
+      },
+      "rules_status": "tested",
+      "visual_status": "BLOCKOUT",
+      "look": {
+        "shape": "blk_chevron",
+        "body": "#27323a",
+        "accent": "#7fb2c8",
+        "blockout": true
+      },
+      "productionReady": false
+    },
+    {
+      "id": "fr_fte_spitter",
+      "name": "Cracheur (Fireteam Elite)",
+      "family": "xeno",
+      "source": "G21",
+      "work": "Aliens: Fireteam Elite",
+      "era": "2202",
+      "edition": "jeu de base",
+      "canon": "licensed_game",
+      "sourceStatus": "to_verify",
+      "verification": "à vérifier sur l'œuvre",
+      "behavior": {
+        "archetype": "ranged",
+        "new": false,
+        "status": "ADAPTED_GAMEPLAY",
+        "note": "Réutilise le tir à distance existant, projectile acide.",
+        "shot": "acid",
+        "shotDamage": 8
+      },
+      "stats": {
+        "hp": 38,
+        "r": 10,
+        "speed": 60,
+        "damage": 6,
+        "xp": 4
+      },
+      "rules_status": "tested",
+      "visual_status": "BLOCKOUT",
+      "look": {
+        "shape": "blk_triangle",
+        "body": "#39401f",
+        "accent": "#cfe05a",
+        "blockout": true
+      },
+      "productionReady": false
+    },
+    {
+      "id": "fr_fte_warrior",
+      "name": "Guerrier (Fireteam Elite)",
+      "family": "xeno",
+      "source": "G21",
+      "work": "Aliens: Fireteam Elite",
+      "era": "2202",
+      "edition": "jeu de base",
+      "canon": "licensed_game",
+      "sourceStatus": "to_verify",
+      "verification": "à vérifier sur l'œuvre",
+      "behavior": {
+        "archetype": "brute",
+        "new": false,
+        "status": "ADAPTED_GAMEPLAY",
+        "note": "Réutilise l'archétype lourd existant."
+      },
+      "stats": {
+        "hp": 110,
+        "r": 13,
+        "speed": 64,
+        "damage": 14,
+        "xp": 7
+      },
+      "rules_status": "tested",
+      "visual_status": "BLOCKOUT",
+      "look": {
+        "shape": "blk_diamond",
+        "body": "#22282c",
+        "accent": "#8f9da3",
+        "blockout": true
+      },
+      "productionReady": false
+    },
+    {
+      "id": "fr_dd_drone",
+      "name": "Drone (Dark Descent)",
+      "family": "xeno",
+      "source": "G23",
+      "work": "Aliens: Dark Descent",
+      "era": "2198",
+      "edition": "jeu de base",
+      "canon": "licensed_game",
+      "sourceStatus": "to_verify",
+      "verification": "à vérifier sur l'œuvre",
+      "behavior": {
+        "archetype": "stalker",
+        "new": false,
+        "status": "ADAPTED_GAMEPLAY",
+        "note": "Réutilise l'embuscade existante."
+      },
+      "stats": {
+        "hp": 40,
+        "r": 10,
+        "speed": 82,
+        "damage": 9,
+        "xp": 4
+      },
+      "rules_status": "tested",
+      "visual_status": "BLOCKOUT",
+      "look": {
+        "shape": "blk_chevron",
+        "body": "#1c2420",
+        "accent": "#6f9a80",
+        "blockout": true
+      },
+      "productionReady": false
+    },
+    {
+      "id": "fr_dd_warrior",
+      "name": "Guerrier (Dark Descent)",
+      "family": "xeno",
+      "source": "G23",
+      "work": "Aliens: Dark Descent",
+      "era": "2198",
+      "edition": "jeu de base",
+      "canon": "licensed_game",
+      "sourceStatus": "to_verify",
+      "verification": "à vérifier sur l'œuvre",
+      "behavior": {
+        "archetype": "chaser",
+        "new": false,
+        "status": "ADAPTED_GAMEPLAY",
+        "note": "Réutilise la poursuite existante."
+      },
+      "stats": {
+        "hp": 48,
+        "r": 11,
+        "speed": 76,
+        "damage": 10,
+        "xp": 4
+      },
+      "rules_status": "tested",
+      "visual_status": "BLOCKOUT",
+      "look": {
+        "shape": "blk_diamond",
+        "body": "#1f2a26",
+        "accent": "#7fae92",
+        "blockout": true
+      },
+      "productionReady": false
+    },
+    {
+      "id": "fr_dd_praetorian",
+      "name": "Prétorien (Dark Descent)",
+      "family": "xeno",
+      "source": "G23",
+      "work": "Aliens: Dark Descent",
+      "era": "2198",
+      "edition": "jeu de base",
+      "canon": "licensed_game",
+      "sourceStatus": "to_verify",
+      "verification": "à vérifier sur l'œuvre",
+      "behavior": {
+        "archetype": "brute",
+        "new": false,
+        "status": "ADAPTED_GAMEPLAY",
+        "note": "Réutilise l'archétype lourd et la garde frontale existants.",
+        "guard": true
+      },
+      "stats": {
+        "hp": 130,
+        "r": 15,
+        "speed": 56,
+        "damage": 15,
+        "xp": 9
+      },
+      "rules_status": "tested",
+      "visual_status": "BLOCKOUT",
+      "look": {
+        "shape": "blk_hex",
+        "body": "#18211d",
+        "accent": "#86b89a",
+        "blockout": true
+      },
+      "productionReady": false
+    },
+    {
+      "id": "fr_dd_charger",
+      "name": "Chargeur (Dark Descent)",
+      "family": "xeno",
+      "source": "G23",
+      "work": "Aliens: Dark Descent",
+      "era": "2198",
+      "edition": "jeu de base",
+      "canon": "licensed_game",
+      "sourceStatus": "to_verify",
+      "verification": "à vérifier sur l'œuvre",
+      "behavior": {
+        "archetype": "charger",
+        "new": false,
+        "status": "ADAPTED_GAMEPLAY",
+        "note": "Réutilise la charge et la garde frontale existantes.",
+        "guard": true
+      },
+      "stats": {
+        "hp": 100,
+        "r": 14,
+        "speed": 58,
+        "damage": 15,
+        "xp": 7
+      },
+      "rules_status": "tested",
+      "visual_status": "BLOCKOUT",
+      "look": {
+        "shape": "blk_triangle",
+        "body": "#202b25",
+        "accent": "#9cc7ad",
+        "blockout": true
+      },
+      "productionReady": false
+    },
+    {
+      "id": "fr_dd_cultist",
+      "name": "Adepte de Darwin Era",
+      "family": "human",
+      "source": "G23",
+      "work": "Aliens: Dark Descent",
+      "era": "2198",
+      "edition": "jeu de base",
+      "canon": "licensed_game",
+      "sourceStatus": "to_verify",
+      "verification": "à vérifier sur l'œuvre",
+      "behavior": {
+        "archetype": "ranged",
+        "new": false,
+        "status": "ADAPTED_GAMEPLAY",
+        "note": "Réutilise le tir d'escouade humaine existant.",
+        "shot": "kinetic",
+        "shotDamage": 6
+      },
+      "stats": {
+        "hp": 34,
+        "r": 9,
+        "speed": 62,
+        "damage": 5,
+        "xp": 3
+      },
+      "rules_status": "tested",
+      "visual_status": "BLOCKOUT",
+      "look": {
+        "shape": "blk_square",
+        "body": "#5a3a2c",
+        "accent": "#e0a070",
+        "blockout": true
+      },
+      "productionReady": false
+    },
+    {
+      "id": "fr_wy_heavy_pmc",
+      "name": "Mercenaire lourd Weyland-Yutani",
+      "family": "human",
+      "source": "G13",
+      "work": "Aliens: Colonial Marines",
+      "era": "2179",
+      "edition": "jeu de base",
+      "canon": "licensed_game",
+      "sourceStatus": "to_verify",
+      "verification": "à vérifier sur l'œuvre",
+      "behavior": {
+        "archetype": "ranged",
+        "new": false,
+        "status": "ADAPTED_GAMEPLAY",
+        "note": "Réutilise le tir d'escouade et la garde frontale existants. Nom de rôle exact à relever dans le jeu.",
+        "guard": true,
+        "shot": "kinetic",
+        "shotDamage": 9
+      },
+      "stats": {
+        "hp": 80,
+        "r": 11,
+        "speed": 48,
+        "damage": 7,
+        "xp": 6
+      },
+      "rules_status": "tested",
+      "visual_status": "BLOCKOUT",
+      "look": {
+        "shape": "blk_square",
+        "body": "#2a2a2a",
+        "accent": "#d6a83a",
+        "blockout": true
+      },
+      "productionReady": false
+    },
+    {
+      "id": "fr_joe_hazard",
+      "name": "Working Joe en combinaison de protection",
+      "family": "synthetic",
+      "source": "G14",
+      "work": "Alien: Isolation",
+      "era": "2137",
+      "edition": "jeu de base",
+      "canon": "licensed_game",
+      "sourceStatus": "to_verify",
+      "verification": "à vérifier sur l'œuvre",
+      "behavior": {
+        "archetype": "brute",
+        "new": false,
+        "status": "ADAPTED_GAMEPLAY",
+        "note": "Réutilise l'archétype lourd existant ; la résistance aux étourdissements du jeu n'est PAS codée."
+      },
+      "stats": {
+        "hp": 95,
+        "r": 11,
+        "speed": 54,
+        "damage": 16,
+        "xp": 6
+      },
+      "rules_status": "tested",
+      "visual_status": "BLOCKOUT",
+      "look": {
+        "shape": "blk_disc",
+        "body": "#b8862c",
+        "accent": "#f2e6c8",
+        "blockout": true
+      },
+      "productionReady": false
+    },
+    {
+      "id": "fr_rogue_king",
+      "name": "Roi (Aliens: Rogue)",
+      "family": "xeno",
+      "source": "EXT",
+      "work": "Aliens: Rogue (comics)",
+      "era": "non datée ici",
+      "edition": "série d'origine",
+      "canon": "extended",
+      "sourceStatus": "to_verify",
+      "verification": "à vérifier sur l'œuvre",
+      "behavior": {
+        "archetype": "brute",
+        "new": false,
+        "status": "ADAPTED_GAMEPLAY",
+        "note": "Réutilise l'archétype lourd et la garde frontale existants.",
+        "guard": true
+      },
+      "stats": {
+        "hp": 260,
+        "r": 17,
+        "speed": 50,
+        "damage": 20,
+        "xp": 16
+      },
+      "rules_status": "tested",
+      "visual_status": "BLOCKOUT",
+      "look": {
+        "shape": "blk_pentagon",
+        "body": "#3b1f1f",
+        "accent": "#d98a6a",
+        "blockout": true
+      },
+      "productionReady": false
+    },
+    {
+      "id": "fr_red_warrior",
+      "name": "Guerrier rouge (Aliens: Genocide)",
+      "family": "xeno",
+      "source": "EXT",
+      "work": "Aliens: Genocide (comics)",
+      "era": "non datée ici",
+      "edition": "série d'origine",
+      "canon": "extended",
+      "sourceStatus": "to_verify",
+      "verification": "à vérifier sur l'œuvre",
+      "behavior": {
+        "archetype": "chaser",
+        "new": false,
+        "status": "ADAPTED_GAMEPLAY",
+        "note": "Réutilise la poursuite existante."
+      },
+      "stats": {
+        "hp": 36,
+        "r": 10,
+        "speed": 78,
+        "damage": 8,
+        "xp": 3
+      },
+      "rules_status": "tested",
+      "visual_status": "BLOCKOUT",
+      "look": {
+        "shape": "blk_diamond",
+        "body": "#7a2420",
+        "accent": "#f0a090",
+        "blockout": true
+      },
+      "productionReady": false
+    }
+  ]
+}

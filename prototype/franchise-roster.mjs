@@ -1,4 +1,6 @@
 import {sensorDetects,sensingRange} from "./sensing.mjs";
+// v1.42 (BL-LORE-22) : castes ajoutées hors du registre v1.25 verrouillé ; fusionnées plus bas.
+import {CASTES,CASTE_IDS,CASTE_STEPS,stepCaste,casteFilmHorde,casteOffspring,casteArchiveType} from "./castes-v142.mjs";
 // Registre de la franchise (prototype v1.25) : xénomorphes, organismes du pathogène, synthétiques et
 // humains hostiles des films et des jeux licenciés, intégrés comme ENNEMIS par archétypes de comportement.
 //
@@ -112,14 +114,18 @@ export const ROSTER = Object.freeze([
     archetype: "chaser", hp: 28, r: 9, speed: 70, damage: 6, xp: 2, look: {shape: "humanoid", body: "#5b4c3e", accent: "#a89580"}})
 ]);
 
-export const ROSTER_BY_ID = Object.freeze(Object.fromEntries(ROSTER.map(r => [r.id, r])));
+// ROSTER et ROSTER_IDS restent le registre v1.25 (36 entrées, data/franchise-roster.v125.json).
+// ALL_ROSTER ajoute les castes v1.42 : toute recherche par id, statistique et dessin les voit.
+export const ALL_ROSTER = Object.freeze([...ROSTER, ...CASTES]);
+export const ALL_ROSTER_IDS = Object.freeze([...ROSTER.map(r => r.id), ...CASTE_IDS]);
+export const ROSTER_BY_ID = Object.freeze(Object.fromEntries(ALL_ROSTER.map(r => [r.id, r])));
 import {stepSquad} from "./human-squad.mjs";
 export const ROSTER_IDS = Object.freeze(ROSTER.map(r => r.id));
 export const isRoster = type => Object.hasOwn(ROSTER_BY_ID, type);
 export const rosterFamily = type => ROSTER_BY_ID[type]?.family ?? null;
 
 // Statistiques fusionnées dans `stats` de core.mjs (mêmes clés que les ennemis existants).
-export const ROSTER_STATS = Object.freeze(Object.fromEntries(ROSTER.map(r => [r.id, Object.freeze({
+export const ROSTER_STATS = Object.freeze(Object.fromEntries(ALL_ROSTER.map(r => [r.id, Object.freeze({
   hp: r.hp, r: r.r, speed: r.speed, damage: r.damage, xp: r.xp, family: r.family, archetype: r.archetype,
   ...(r.cloak || r.archetype === "stalker" ? {cloak: true} : {}), ...(r.guard ? {guard: true} : {})
 })])));
@@ -160,6 +166,7 @@ export function rosterHurtFactor(s, e, source) {
 export function stepRoster(s, e, d, ctx) {
   const p = s.p, kind = e.archetype, contact = () => d < e.r + p.r + 3 && s.tick >= e.nextHit && ctx.clearLine(e, p);
   const t = TIMINGS[kind];
+  if (Object.hasOwn(CASTE_STEPS, kind)) return stepCaste(s, e, d, ctx); // v1.42 : pondeuse, frappe et repli
   if (kind === "leaper" || kind === "stalker" || kind === "charger") {
     if (e.rTicks > 0) {
       e.rTicks--;
@@ -233,7 +240,7 @@ export function stepRoster(s, e, d, ctx) {
 // ---- Survie par film (v1.25) ------------------------------------------------------------------
 // Composition : chaque entrée {type, from (s), weight}. Le premier type est la base de la horde et
 // le type des embuscades par conduit. Œufs et facehuggers ne figurent que là où le film les montre.
-export const FILM_SURVIVALS = Object.freeze({
+const FILM_SURVIVALS_V125 = Object.freeze({
   mission_survival_f79: {film: "F79", label: "Survie : Nostromo (Alien, 1979)", boss: {name: "Big Chap", look: "big_chap"},
     horde: [{type: "fr_big_chap", from: 0, weight: 1}, {type: "egg", from: 120, weight: .14}, {type: "hugger", from: 300, weight: .1}, {type: "fr_ash", from: 600, weight: .04}]},
   mission_survival_f92: {film: "F92", label: "Survie : Fiorina 161 (Alien 3, 1992)", boss: {name: "Dragon", look: "runner"},
@@ -248,11 +255,13 @@ export const FILM_SURVIVALS = Object.freeze({
   mission_survival_f24: {film: "F24", label: "Survie : Renaissance (Alien: Romulus, 2024)", boss: {name: "Offspring", look: "offspring"},
     horde: [{type: "fr_romulus_warrior", from: 0, weight: 1}, {type: "hugger", from: 0, weight: .35}, {type: "egg", from: 180, weight: .1}, {type: "fr_andy_reprogrammed", from: 600, weight: .03}, {type: "fr_rook", from: 900, weight: .03}]}
 });
+// v1.42 : les castes de film rejoignent la horde de leur film, en fin de liste (tirages antérieurs inchangés).
+export const FILM_SURVIVALS = Object.freeze(Object.fromEntries(Object.entries(FILM_SURVIVALS_V125).map(([id, m]) => [id, {...m, horde: [...m.horde, ...casteFilmHorde(m.film)]}])));
 export const FILM_MISSIONS = Object.freeze(Object.keys(FILM_SURVIVALS));
 export const isFilmSurvival = missionId => Object.hasOwn(FILM_SURVIVALS, missionId);
 export const filmOf = missionId => FILM_SURVIVALS[missionId]?.film ?? null;
 export const filmBase = missionId => FILM_SURVIVALS[missionId].horde.find(h => h.from === 0 && h.type.startsWith(ROSTER_PREFIX))?.type ?? FILM_SURVIVALS[missionId].horde[0].type;
-export const filmTypes = missionId => new Set([...FILM_SURVIVALS[missionId].horde.map(h => h.type), "elite", "chestburster", ...FILM_SURVIVALS[missionId].horde.map(h => h.type).filter(t => isRoster(t) && ROSTER_BY_ID[t].minion).map(t => ROSTER_PREFIX + ROSTER_BY_ID[t].minion)]);
+export const filmTypes = missionId => new Set([...FILM_SURVIVALS[missionId].horde.map(h => h.type), "elite", "chestburster", ...FILM_SURVIVALS[missionId].horde.map(h => h.type).filter(t => isRoster(t) && ROSTER_BY_ID[t].minion).map(t => ROSTER_PREFIX + ROSTER_BY_ID[t].minion), ...FILM_SURVIVALS[missionId].horde.flatMap(h => casteOffspring(h.type))]);
 
 // Tirage de la composition ; le temps est compressé comme f86Type (30 min de montée).
 export function filmType(missionId, seconds, roll, eggs, eggLimit) {
@@ -269,7 +278,9 @@ export function filmType(missionId, seconds, roll, eggs, eggLimit) {
 // élites ou aux pics rares.
 const ARCHIVE_HEAVY = new Set(["fr_trilobite", "fr_raven", "fr_offspring", "fr_newborn"]);
 export const ARCHIVE_ROSTER = Object.freeze(ROSTER_IDS.filter(id => !ARCHIVE_HEAVY.has(id)));
-export function archiveRosterType(roll, heavyRoll) {
+export function archiveRosterType(roll, heavyRoll, seconds = 0) {
   if (heavyRoll < .04) return [...ARCHIVE_HEAVY][Math.floor(roll * ARCHIVE_HEAVY.size)];
+  const caste = casteArchiveType(roll, heavyRoll - .04, seconds); // v1.42 : castes après 5 min, mêmes tirages
+  if (caste) return caste;
   return ARCHIVE_ROSTER[Math.floor(roll * ARCHIVE_ROSTER.length)];
 }

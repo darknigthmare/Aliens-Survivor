@@ -2,6 +2,7 @@
 // PROTOTYPE : silhouettes lisibles par forme (`look.shape`), couleurs de famille, aucune image, aucun
 // sprite de référence. Rien ici n'est une validation de fidélité visuelle (bible 03, 04).
 import {ROSTER_BY_ID} from "./franchise-roster.mjs";
+import {CASTE_SHAPES} from "./castes-v142.mjs"; // v1.42 : silhouettes géométriques BLOCKOUT
 import {drawFilmCreature,filmCreatureForType} from "./film-creatures.mjs";
 import {loadFilmCreature} from "./film-creature-loader.mjs";
 import {refreshFieldSettings} from "./field-audio.mjs";
@@ -131,7 +132,7 @@ export function drawFranchiseEnemy(ctx, e, target, tick, options = NO_OVERRIDES)
   const painted = frames && drawFilmCreature(ctx,e,tick,frames,creatureId,{width:r*7,heading:a,reduced:refreshFieldSettings()});
   if (!painted) {
     ctx.translate(e.x, e.y); ctx.rotate(a); ctx.lineWidth = 1.5;
-    (SHAPES[L.shape] ?? SHAPES.xeno)(ctx, r, L, tick + (e.id ?? 0) * 7);
+    (SHAPES[L.shape] ?? CASTE_SHAPES[L.shape] ?? SHAPES.xeno)(ctx, r, L, tick + (e.id ?? 0) * 7);
   }
   ctx.restore();
   // Télégraphie : bond, charge ou tir (rWindup) ; ligne et anneau lisibles avant l'impact.

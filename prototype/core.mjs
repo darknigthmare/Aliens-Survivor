@@ -1814,7 +1814,7 @@ export function step(s,input={}){
     const archiveRoll=s.missionId==="mission_salvage"&&seconds>45?difficultyRoll(s,random(s)):1;
     const kind=isFilmSurvival(s.missionId)?filmType(s.missionId,seconds,roll,eggsLive,eggCap(seconds,longRun)):
       singleContinuity(s.missionId)?f86Type(seconds,roll,eggsLive,alarm,longRun):
-      archiveRoll<.3?archiveRosterType(random(s),random(s)):type;
+      archiveRoll<.3?archiveRosterType(random(s),random(s),seconds):type;
     if(s.enemies.length>=enemyCap(s.missionId)-1){}
     else if(!longRun)spawn(s,kind);
     else survivalSpawn(s,kind,seconds);

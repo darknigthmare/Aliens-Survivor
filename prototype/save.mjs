@@ -20,7 +20,7 @@ import {carriesNoisemaker,noisemakerKit,lureFlight,lureDuration,reinforcedDurati
 import {crewAllowed} from "./smartgun-crew.mjs";
 // v1.25 : armes perforantes de la franchise (goujon évolué : 3 + 2 cibles traversées).
 const PIERCE_MAX=5;
-import {ROSTER_IDS,ROSTER_STATS,ROSTER_LIMITS,isRoster,isFilmSurvival} from "./franchise-roster.mjs";
+import {ALL_ROSTER_IDS as ROSTER_IDS,ROSTER_STATS,ROSTER_LIMITS,isRoster,isFilmSurvival} from "./franchise-roster.mjs";
 import {crewAllowedIn,weaponAllowedIn} from "./survival.mjs";
 import {heroState,validHeroState} from "./heroes.mjs";
 import {SURVIVAL_MISSION,SURVIVAL_ELITE_TIMES,AMBUSH,CRATE,isSurvival,survivalEliteTimes} from "./survival.mjs";
