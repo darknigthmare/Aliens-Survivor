@@ -16,7 +16,7 @@ La campagne de Hadley est un scénario original **ORI** dans le cadre F86.
 
 Règles : aucun personnage du film n'est recruté, secouru, nommé ou entendu ; les lieux nommés d'après l'un d'eux changent de nom en campagne ; aucune évacuation n'est un sauvetage définitif ; chaque mission affiche son cadre (BL-LORE-01, BL-LORE-02). 
 
-**Équipe et matériel.** L'équipe est un détachement de Marines arrivé avant l'unité du film. À la fin, l'outillage de la colonie (Power Loader, treuil, générateur) reste sur place, le Cheyenne repart sans passager avant l'événement final, et l'APC comme les défenses sont détruits par cet événement. Le silence du film sur ce détachement reçoit une explication originale, à confirmer : [175 §3](175_AUDIT_LORE_CONCEPT_V141.md).
+**Équipe et matériel.** L'équipe est un détachement de Marines arrivé avant l'unité du film. À la fin, l'outillage de la colonie (Power Loader, treuil, générateur) reste sur place, le Cheyenne repart sans passager avant l'événement final, et l'APC comme les défenses sont détruits par cet événement. Le film ne parle pas de ce détachement parce que son envoi n'a jamais été déclaré au commandement de l'unité du film (création du jeu). Le terminal de fin se débloque sous condition : dixième sortie ou situation perdue. Détail : [175 §3](175_AUDIT_LORE_CONCEPT_V141.md).
 
 **Rang.** La campagne est un mode de **rang 1** ([00 §6](00_VISION.md)) : une carte de campagne qui dure plusieurs sessions tant que le joueur survit. La mort du joueur se règle au lancement : sortie à refaire, ou mort définitive qui arrête la campagne. Elle doit donc recevoir la horde continue, l'XP et la montée de niveau du joueur, qu'elle n'a pas encore (BL-LORE-18).
 

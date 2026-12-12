@@ -41,7 +41,7 @@ Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) �
 | 157 | [Prototype v1.24 : convoi APC, Route de la Betty, horde en monde ouvert, méta complète, chambre par seed](157_V124_CONTRATS_META.md) | 164 |
 | 158 | [Prototype v1.25 : franchise complète en ennemis, classes USCM, armes manquantes, Survie par film](158_V125_FRANCHISE.md) | 203 |
 | 159 | [Prototype v1.26 : secteurs de film, escouades humaines, sons par motif, déblocages, fiches de Dossiers](159_V126_SECTEURS_ESCOUADES_DOSSIERS.md) | 170 |
-| 175 | [Audit de la bible face au lore et au concept (v1.41)](175_AUDIT_LORE_CONCEPT_V141.md) | 154 |
+| 175 | [Audit de la bible face au lore et au concept (v1.41)](175_AUDIT_LORE_CONCEPT_V141.md) | 170 |
 
 ## B — Approfondissements de conception
 
@@ -56,17 +56,17 @@ Une **ébauche** (≤ 5 lignes) ne fait pas autorité : la règle se trouve dans
 | 21 | [Catalogue de production et couverture](21_CONTENT_PRODUCTION.md) | 10 | Spécification | 03, 12 |
 | 22 | [Modes, progression méta et économie](22_MODES_META_ECONOMY.md) | 162 | Actualisé v1.34 | — |
 | 23 | [IA, événements et missions dynamiques](23_AI_DIRECTOR_MISSIONS.md) | 75 | Meute et réseau v1.41 | 09, 11, 171–174 |
-| 24 | [Architecture, performance, QA et release](24_TECH_QA_RELEASE.md) | 5 | Ébauche | 04 |
+| 24 | [Architecture, performance, QA et release](24_TECH_QA_RELEASE.md) | 51 | Complété v1.42 | 04 |
 | 25 | [Arsenal et équipements](25_ARSENAL_EQUIPMENT.md) | 79 | Actualisé v1.42 | 07, 175 |
 | 26 | [Escouades, compagnons et civils](26_SQUADS_COMPANIONS.md) | 126 | Prototype solo v1.41 | 01, 169–174 |
 | 27 | [Véhicules et déployables](27_VEHICLES_DEPLOYABLES.md) | 110 | Véhicules et défenses v1.41 | 07, 169–174 |
 | 28 | [Biologie et écologie de la ruche](28_HIVE_ECOLOGY.md) | 58 | Actualisé v1.42 | 09, 06 |
-| 29 | [Biomes, props et simulation environnementale](29_BIOMES_PROPS_INTERACTION.md) | 2 | Ébauche | 10 |
+| 29 | [Biomes, props et simulation environnementale](29_BIOMES_PROPS_INTERACTION.md) | 55 | Complété v1.42 | 10 |
 | 30 | [Campagne, narration et événements](30_NARRATIVE_CAMPAIGN.md) | 79 | Campagne v1.41, cadres v1.42 | 15, 170–175 |
-| 31 | [Animation, caméra et production visuelle](31_ANIMATION_CAMERA_ART.md) | 2 | Ébauche | 03, 12 |
-| 32 | [Éditeur et outils de contenu](32_EDITOR_MODDING.md) | 2 | Ébauche | 04 |
-| 33 | [Équilibrage, accessibilité et plateformes](33_BALANCE_ACCESSIBILITY_PLATFORM.md) | 2 | Ébauche | 11, 16 |
-| 34 | [Matrice de production et jalons](34_PRODUCTION_MATRIX.md) | 2 | Ébauche | 05 |
+| 31 | [Animation, caméra et production visuelle](31_ANIMATION_CAMERA_ART.md) | 39 | Complété v1.42 | 03, 12 |
+| 32 | [Éditeur et outils de contenu](32_EDITOR_MODDING.md) | 48 | Complété v1.42 | 04 |
+| 33 | [Équilibrage, accessibilité et plateformes](33_BALANCE_ACCESSIBILITY_PLATFORM.md) | 58 | Complété v1.42 | 11, 16 |
+| 34 | [Matrice de production et jalons](34_PRODUCTION_MATRIX.md) | 48 | Complété v1.42 | 05 |
 
 ## D — Notes de version du prototype
 

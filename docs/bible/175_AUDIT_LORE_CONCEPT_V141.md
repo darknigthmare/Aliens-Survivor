@@ -75,9 +75,21 @@ Règles :
 - **Mort du joueur : au choix au lancement.** Campagne normale (la sortie est à refaire, comme aujourd'hui) ou mort définitive (la campagne s'arrête).
 - **Les quatre dénouements sont des bilans intermédiaires.** Ils notent la dixième sortie ; le terminal reste la seule fin qui raccorde au film.
 
-**Tension de lore qui reste.** Le film ne mentionne aucun détachement envoyé avant son unité. La bible doit donc dire pourquoi personne n'en parle. Proposition originale, à confirmer : l'envoi n'a jamais été déclaré au commandement qui dépêche l'unité du film, et le Cheyenne reparti ne rend compte à personne que le film montre. Cette explication est une création du jeu (ORI) ; elle ne doit être attribuée à aucune œuvre.
+**Silence du film : décidé.** Le film ne mentionne aucun détachement envoyé avant son unité. Explication retenue par le propriétaire : l'envoi n'a jamais été déclaré au commandement qui dépêche l'unité du film, et le Cheyenne reparti ne rend compte à personne que le film montre. Cette explication est une création du jeu (ORI) ; elle ne doit être attribuée à aucune œuvre.
+
+**Terminal de fin : sous condition.** Le terminal n'est pas offert d'emblée. Il se débloque après la dixième sortie, ou plus tôt quand la situation est perdue. Seuils proposés, à régler au playtest : base tombée, équipe réduite à un seul membre valide, ou niveau d'alerte au maximum. Une fois débloqué, il reste facultatif : le joueur choisit le moment.
 
 ### Cadre « Après » : période d'*Aliens: Colonial Marines*
+
+**Contenu décidé : trois formes en parallèle.**
+
+| Forme | Contenu | Rang dans la hiérarchie des modes |
+| --- | --- | --- |
+| Survie de horde | Contrats de Survie dans les ruines, bestiaire G13 | Survie (boucle centrale) |
+| Seconde campagne | Carte de campagne distincte, nouvelle équipe, plusieurs sessions | Campagne |
+| Expéditions libres | Sorties en monde ouvert dans les ruines, sans structure de campagne | Expédition |
+
+Les trois partagent le même lieu, la même source G13 et le même bandeau « Après ». Aucune n'existe dans le prototype.
 
 Source G13, jamais présentée comme un film. Ce jeu situe son action quelques mois après *Aliens* et montre Hadley's Hope encore debout malgré l'explosion du processeur, ce que le film ne confirme pas. La suite de campagne hérite de ce choix et le signale. Contenu déjà présent dans le prototype et réutilisable : Lurker, Crusher, Boiler, Raven, mercenaires Weyland-Yutani, M41A-E2 (aujourd'hui en Archives). Rien d'autre n'est conçu.
 
@@ -122,7 +134,7 @@ Décision du propriétaire pour LORE-05 : **selon le contexte joué**. Quand la 
 | [28](28_HIVE_ECOLOGY.md) | 2 lignes | Cycle par œuvre, comportements retenus, inventions |
 | [30](30_NARRATIVE_CAMPAIGN.md) | Sans cadre | Trois cadres de Hadley, fin qui rejoint le film, rang 1 |
 
-**Toujours manquant** (ébauches non traitées) : 24, 29, 31, 32, 33 et 34. Fiches absentes : Burke, Spunkmeyer, Wierzbowski et Crowe (prévus, sans fiche de capacité), Newt en mode Récit.
+**Ébauches 24, 29, 31, 32, 33 et 34** : complétées en v1.42 (état réel et cibles). **Toujours manquant.** Fiches absentes : Burke, Spunkmeyer, Wierzbowski et Crowe (prévus, sans fiche de capacité), Newt en mode Récit.
 
 ## 7. Décisions du propriétaire (12 décembre 2026)
 
@@ -136,8 +148,12 @@ Décision du propriétaire pour LORE-05 : **selon le contexte joué**. Quand la 
 | 6 | Matériel de l'équipe | **Trois sorts cohérents** : outillage de la colonie laissé sur place, Cheyenne reparti avant la fin, APC et défenses détruits par l'événement final (§3) |
 | 7 | Mort du joueur en campagne | **Au choix au lancement** : sortie à refaire ou mort définitive |
 | 8 | Quatre dénouements | **Bilans intermédiaires** ; le terminal est la seule fin |
+| 9 | Silence du film sur le détachement | **Envoi non déclaré** au commandement de l'unité du film (ORI) |
+| 10 | Contenu du cadre « après » | **Trois formes en parallèle** : Survie de horde, seconde campagne, expéditions libres |
+| 11 | Disponibilité du terminal de fin | **Sous condition** : dixième sortie ou situation perdue (§3) |
+| 12 | Ébauches 24, 29, 31 à 34 | **Toutes complétées** en v1.42 |
 
-Questions encore ouvertes : explication du silence du film sur le détachement (proposition en §3, à confirmer) ; contenu du cadre « après ».
+Questions encore ouvertes : seuils exacts du terminal de fin (à régler au playtest) ; équipe et lieux précis du cadre « après ».
 
 ## 8. Conditions d'acceptation
 
