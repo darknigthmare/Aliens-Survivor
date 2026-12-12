@@ -817,3 +817,4 @@ print("Statuts = tests Node du prototype. Équilibrage, ressenti et fidélité v
 
 sys.stdout.flush()
 subprocess.run([sys.executable, str(ROOT / "scripts/validate_expedition_v134.py")], cwd=ROOT, check=True)
+subprocess.run([sys.executable, str(ROOT / "scripts/validate_survival_v135.py")], cwd=ROOT, check=True)

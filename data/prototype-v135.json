@@ -1,0 +1,30 @@
+{
+  "version": "v1.35",
+  "classification": "original_gameplay_adaptation",
+  "prototype_status": "prototype_tested",
+  "productionReady": false,
+  "balance_status": "not_measured_with_players",
+  "previousRegistrySha256": "71954e143e383f95e627c0108741a7774347f178a3012cec74e0e82199a606f0",
+  "validation": {"method": "node_fixtures", "humanPlaytests": 0, "artistic1to1": "not_assessed"},
+  "parameters": {
+    "samplePixels": {"reach": 48, "speed": 240, "attraction": 96, "lull": 192, "recruitBonus": 48},
+    "missions": [
+      "mission_survival", "mission_survival_apc", "mission_survival_endless",
+      "mission_survival_f79", "mission_survival_f92", "mission_survival_f97",
+      "mission_survival_p12", "mission_survival_c17", "mission_survival_f24"
+    ],
+    "hadleySeed135": {
+      "firstStage": "relay",
+      "tiles": 35,
+      "levelTwo": ["damage", "equip:weapon_m56", "cadence"]
+    }
+  },
+  "minimumTests": {
+    "survival-samples": 5,
+    "survival-offers": 6,
+    "chest-contact": 9,
+    "survival-guide": 9,
+    "survival-report": 4,
+    "render-bounds": 4
+  }
+}

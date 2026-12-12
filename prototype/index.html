@@ -18,6 +18,12 @@
     <button id="pause" aria-label="Pause" aria-keyshortcuts="Escape P" title="Menu de pause (Échap)"><i aria-hidden="true"></i></button>
   </header>
   <section class="tracker-scope" aria-label="Détecteur de mouvements"><canvas id="motion-display" width="164" height="164"></canvas></section>
+  <section id="survival-guide" aria-label="Guidage de survie" hidden>
+    <span id="survival-direction" role="img" hidden></span>
+    <div><span id="survival-phase"></span>
+      <div class="survival-order"><strong id="survival-objective" aria-live="polite"></strong><span id="survival-distance"></span><span id="survival-command" aria-live="polite"></span></div>
+    </div>
+  </section>
   <section id="nest-readout" aria-label="Ordres de mission" hidden><span id="nest-phase"></span><strong id="nest-target"></strong><div id="nest-timer" hidden><em>Départ</em> <span></span></div></section>
   <section id="sentry-monitor" aria-label="Moniteur des sentinelles" hidden><div class="sentry-ident"><strong>UA 571-C</strong></div><div id="sentry-channels"></div></section>
   <div id="status" role="status"></div>
@@ -91,7 +97,19 @@
           <input id="volume" type="range" min="0" max="100" step="5">
           <label class="scheme-switch"><input id="reduced" type="checkbox"> Réduire les mouvements et les effets</label>
         </section>
-        <section data-pane="report" hidden><dl id="report-stats"></dl><div class="buttons-line"><button data-screen="deployment" class="primary">Choisir un contrat <i>▷</i></button><a href="./accueil.html?menu=1">Menu principal</a></div></section>
+        <section data-pane="report" hidden>
+          <div id="survival-report" hidden>
+            <small id="report-heading"></small>
+            <strong id="report-cause"></strong>
+            <p id="report-tip"></p>
+          </div>
+          <dl id="report-stats"></dl>
+          <div class="buttons-line">
+            <button type="button" class="primary" id="retry-survival" hidden>Rejouer ce secteur <i aria-hidden="true">▷</i></button>
+            <button data-screen="deployment" class="primary">Choisir un contrat <i>▷</i></button>
+            <a href="./accueil.html?menu=1">Menu principal</a>
+          </div>
+        </section>
         <p id="save-status" role="status"></p>
         <p id="run-report" role="status"></p>
       </div>

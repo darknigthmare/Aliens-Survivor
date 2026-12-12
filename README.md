@@ -2,9 +2,11 @@
 
 **[Jouer en ligne](https://aliens-survivor-nine.vercel.app/)**
 
-**Prototype v1.34 — défendre Hadley’s Hope.** En expédition de survie, profitez des accalmies pour récupérer les coffres d’élite et choisir vos évolutions. Dès 15 min, appelez le dropship à pied sur la plateforme et tenez le cercle pendant 30 secondes. [Accès, commandes et recettes](docs/bible/167_V134_EXPEDITION_HADLEY.md)
+**Prototype v1.35 — retrouver son chemin en Survie.** Suivez la flèche jusqu’au relais puis, après la chute du chef, jusqu’à la plateforme. Pendant les accalmies, les échantillons ambrés viennent à vous de plus loin. En cas de défaite, le bilan explique le dernier coup et permet de rejouer le même secteur. [Commandes, choix de niveau et coffres](docs/bible/168_V135_SURVIE_GUIDAGE.md)
 
-**Jouer hors ligne avec le même profil sur les cinq pages.** Depuis la racine du dépôt, lancez `python3 scripts/package_offline.py dist/Aliens-Survivor-v1.34.zip`. Décompressez l’archive, puis exécutez `python3 Jouer.py` ou `py Jouer.py` sous Windows. Laissez le lanceur ouvert et utilisez toujours le même navigateur à l’adresse `http://127.0.0.1:8134/`. Le profil local est séparé du profil du site en ligne.
+**Jouer hors ligne avec le même profil sur les cinq pages.** Depuis la racine du dépôt, lancez `python3 scripts/package_offline.py dist/Aliens-Survivor-v1.35.zip`. Décompressez l’archive, puis exécutez `python3 Jouer.py` ou `py Jouer.py` sous Windows. Laissez le lanceur ouvert et utilisez toujours le même navigateur à l’adresse `http://127.0.0.1:8134/`. Le profil local est séparé du profil du site en ligne.
+
+**Prototype v1.34 — défendre Hadley’s Hope.** En expédition de survie, profitez des accalmies pour récupérer les coffres d’élite et choisir vos évolutions. Dès 15 min, appelez le dropship à pied sur la plateforme et tenez le cercle pendant 30 secondes. [Accès, commandes et recettes](docs/bible/167_V134_EXPEDITION_HADLEY.md)
 
 **Prototype v1.33 — alerte, succès et progression implémentés et testés.** Les objectifs relèvent l'alerte sans gains rétroactifs ; les œufs réellement brûlés et les défenses de sas valident leurs succès. Le profil v4 relie Opérations, Archives, chapitres, Rain et horde de Hadley aux preuves de jeu, en conservant les anciens accès séparément. **629 tests Node, 49 validateurs Python et 16 contrôles intégrés réussis** ; les 18 replays de 30 s utilisent des fixtures explicites. 27 groupes navigateur, 18 contrôles monde/menu et 33 contextes hors ligne passent ; A/B de 20 mesures publié, plafond 260 conservé. Équilibre humain et fidélité artistique 1:1 restent ouverts. [Règles, preuves et limites](docs/bible/166_V133_ALERTE_SUCCES_PROGRESSION.md)
 

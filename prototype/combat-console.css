@@ -53,6 +53,43 @@ a{text-underline-offset:3px}
 #nest-timer em{font:inherit}
 #sentry-monitor{color:#f2d395;font:11px var(--mono);border-color:#be9d66}
 #nest-readout:not([hidden])~#sentry-monitor{top:calc(max(env(safe-area-inset-top),var(--edge)) + 158px)}
+/* Survie keeps its route at the field edge, clear of the detector and reticle. */
+#survival-guide{
+  --route:var(--phosphor);position:absolute;z-index:1;pointer-events:none;
+  top:calc(max(env(safe-area-inset-top),var(--edge)) + 62px);left:max(env(safe-area-inset-left),var(--edge));
+  display:flex;align-items:center;gap:10px;padding:7px 12px 8px 10px;
+  color:var(--ink);background:linear-gradient(100deg,#071613f5,#0b1919df);
+  border-left:2px solid var(--route);box-shadow:0 2px 6px #0003;
+}
+#survival-guide[data-phase=pic]{--route:var(--amber)}
+#survival-guide[data-phase=accalmie]{--route:#aee4e9}
+#survival-guide[data-stage=boss]{--route:#ffb596}
+#survival-guide[data-stage=hold]{--route:var(--phosphor)}
+#survival-direction{font:700 25px/1 var(--mono);color:var(--route)}
+#survival-phase{display:block;color:var(--route);font:600 10px/1.35 var(--mono);text-transform:uppercase;letter-spacing:.085em}
+.survival-order{display:flex;align-items:baseline;gap:10px;font:14px/1.35 var(--sans);margin-top:2px}
+#survival-distance,#survival-command{font:600 12px/1.3 var(--mono);color:var(--route);white-space:nowrap}
+#survival-command{color:var(--phosphor)}
+.survival-order span:empty{display:none}
+#survival-guide:not([hidden])~#sentry-monitor{top:calc(max(env(safe-area-inset-top),var(--edge)) + 120px)}
+#survival-guide:not([hidden])[data-command=door]~.touch-deck #door,
+#survival-guide:not([hidden])[data-command=interact]~.touch-deck #interact{background:#173928ee;border-color:var(--phosphor);color:#e4ffea}
+@media(max-width:700px),(max-height:490px){
+  #survival-guide{top:calc(max(env(safe-area-inset-top),var(--edge)) + 48px);gap:7px;padding:6px 9px}
+  #survival-phase{letter-spacing:.05em}
+  .survival-order{font-size:13px;gap:7px}
+  #survival-distance,#survival-command{font-size:11px}
+  #survival-guide:not([hidden])~#sentry-monitor{top:calc(max(env(safe-area-inset-top),var(--edge)) + 107px)}
+}
+@media(max-width:700px){
+  .field-header:has(~#survival-guide:not([hidden])) .mission-ident>div{max-width:calc(100vw - 2*var(--edge) - 72px)}
+  .field-header:has(~#survival-guide:not([hidden])) :is(h1,small){display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #survival-guide{max-width:calc(100vw - 2*var(--edge) - 76px)}
+}
+@media(max-height:490px) and (min-width:701px){
+  #survival-guide:not([hidden])~#sentry-monitor{left:calc(max(env(safe-area-inset-left),var(--edge)) + 260px);top:calc(max(env(safe-area-inset-top),var(--edge)) + 48px);max-width:42vw}
+  body.show-controls #survival-guide:not([hidden])~#status{bottom:calc(70px + env(safe-area-inset-bottom));max-width:calc(100vw - 360px)}
+}
 #sentry-channels,.sentry-channel,.sentry-reading{display:flex;align-items:center;gap:5px}.sentry-reading{flex-direction:column;align-items:start;gap:0}.sentry-reading small{font-size:7px}.sentry-number{font-size:14px}
 #sentry-channels{flex-wrap:wrap}
 .seegson-contract .tracker-scope,.queen-contract #door,.seegson-contract #door{display:none}
@@ -120,7 +157,24 @@ button.primary{color:#17241a;background:#bbdcba;border:1px solid #d4efd2;font-we
   #arsenal li{grid-template-columns:33px minmax(0,1fr) auto;column-gap:7px;padding:7px}
 }
 #m577 canvas{width:100%;height:auto}#m577 summary{cursor:pointer}#m577 select{width:auto}
-#report-stats{margin:0;display:grid;grid-template-columns:1fr auto;gap:8px;color:var(--muted)}#report-stats dd{margin:0;color:var(--ink);font:600 15px var(--mono)}
+#report-stats{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:8px;color:var(--muted)}
+#report-stats dd{margin:0;color:var(--ink);font:600 15px var(--mono);text-align:right;overflow-wrap:anywhere}
+#survival-report{border-left:3px solid #e59564;padding:10px 14px;background:#d4784614;margin-bottom:16px}
+#survival-report small{display:block;color:#ffbe8e;font:600 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+#survival-report strong{display:block;font-size:20px;line-height:1.2;margin:.2em 0}
+#survival-report #report-tip{font-size:14px;line-height:1.4;margin:0;color:#d4ded7}
+#survival-report[data-result="won"]{border-color:var(--phosphor);background:#8ff0ad0c}
+#survival-report[data-result="won"] small{color:var(--phosphor)}
+#retry-survival{width:100%;min-height:44px}
+[data-pane="report"] .buttons-line{justify-content:space-between}
+@media(max-height:500px) and (orientation:landscape){
+  [data-pane="report"]:has(#survival-report:not([hidden])){display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
+  [data-pane="report"] .buttons-line{grid-column:1/-1;margin-top:8px}
+  #retry-survival{width:auto}
+  #report-stats{gap:4px;font-size:13px}
+  #report-stats dd{font-size:13px}
+  #survival-report{margin-bottom:0}
+}
 .rank-panel{width:min(840px,calc(100vw - 26px));max-width:none;padding:clamp(16px,2.1vw,28px);border-top:3px solid var(--phosphor)}#choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:9px}
 #choices button{display:grid;align-content:start;gap:8px;text-align:left;min-width:0;background:#1b2a22;border:1px solid #546b59}
 #choices img{width:100%;height:clamp(65px,13vh,120px);object-fit:contain;background:#111b17}#choices small{line-height:1.35;color:var(--muted)}
@@ -160,6 +214,12 @@ body.show-controls #status{bottom:calc(max(calc(86px + env(safe-area-inset-botto
   body.show-controls .touch-deck{bottom:calc(63px + env(safe-area-inset-bottom))}
   body.show-controls #status{bottom:calc(196px + env(safe-area-inset-bottom));max-width:60vw}
   .field-actions button{min-height:28px}
+}
+@media(max-height:490px) and (orientation:landscape){
+  /* With seven actions the spare cell belongs next to the play area.
+     Leave Interagir and the other five buttons in their familiar positions. */
+  .field-actions:has(> :nth-child(7 of button:not([hidden]))) #reload{grid-area:4/2}
+  .field-actions:has(> :nth-child(7 of button:not([hidden]))) #interact{grid-column:2}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .scheme-switch{display:inline-flex;align-items:center;gap:7px;margin-bottom:8px}.scheme-switch input{accent-color:var(--phosphor);width:17px;height:17px}

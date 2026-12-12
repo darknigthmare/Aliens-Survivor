@@ -1,7 +1,7 @@
 // v1.24 (BL-COH-30) : directives, niveau d'alerte, défi quotidien, dossiers, migration du profil ; Marquage (BL-COH-29).
 import test from "node:test";
 import assert from "node:assert/strict";
-import {create, step, upgradeOffers, trackerMark, MARK, TICK} from "./core.mjs";
+import {create, step, choose, upgradeOffers, trackerMark, MARK, TICK} from "./core.mjs";
 import {serializeRun, restoreRun} from "./save.mjs";
 import {validRules, rulesAllowKit, dailySeed, dailyDate, xpFactor, spawnFactor, enemyHpFactor, damageFactor, reloadFactor, eggCapFactor, emptyRules} from "./rules.mjs";
 import {newProfile, migrateProfile, validProfile, settleRun, runCredits, runScore, runDossiers, earnedUnlocks, PROFILE_VERSION} from "./meta.mjs";
@@ -56,7 +56,11 @@ test("alerte : plus d'apparitions qu'au niveau 0 sur la même seed", () => {
     const s = create(11, "weapon_m41a", "mission_survival", "marine", {rules: rules([], alert)});
     s.terminal.activated = true;
     let spawned = 0, before = 0;
-    for (let i = 0; i < 90 * TICK; i++) { before = s.nextId; step(s, {x: 0, y: 0}); spawned += s.nextId - before; s.p.hp = s.p.maxHp; }
+    for (let i = 0; i < 90 * TICK; i++) {
+      if(s.state==="upgrade")assert.ok(choose(s,s.offers[0]));
+      before = s.nextId; step(s, {x: 0, y: 0}); spawned += s.nextId - before; s.p.hp = s.p.maxHp;
+    }
+    assert.equal(s.tick,90*TICK,"les deux niveaux d’alerte doivent simuler les mêmes 90 secondes");
     return spawned;
   };
   assert.ok(count(5) > count(0));

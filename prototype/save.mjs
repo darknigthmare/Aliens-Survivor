@@ -10,7 +10,7 @@ import {EVOLUTION_LIMITS} from "./weapon-evolutions.mjs";
 import {ENDLESS,isEndless} from "./endless.mjs";
 import {EXTRACTION_HOLD,usesExtractionHold,validExtractionHold,insideExtractionPad} from "./extraction-hold.mjs";
 import {usesDoorPressure,newDoorPressure,validDoorPressure} from "./door-pressure.mjs";
-import {sceneOf,canExtract,clearLine} from "./core.mjs";
+import {sceneOf,canExtract,clearLine,automaticChestContact} from "./core.mjs";
 // Versioned local save. Never stores API credentials or external assets.
 import {WARRIOR_REMAINS,ARCHIVE_REMAINS,COLS,ROWS,weaponDefinition,SPITTER_STRIDE,initialSpitterMotion,WARRIOR,WARRIOR_DIRECTIONS,warriorDirection,initialWarriorMotion,CONTAINMENT,HUGGER_MOTION,initialHuggerMotion,create,restoreGrid,fits,floor,DOOR_DEFS,WEAPON_DEFS,ENEMY_CAP,SLOT_CAP,PASSIVE_IDS,passiveSlots,passiveRank,ELITE_TIMES,TICK,TILE,MISSION_DEFS,CACHE_DEFS,FREIGHT_STACKS,RAIL_TRACKS,rebuildNav} from "./core.mjs";
 import {QUEEN_MISSION,QUEEN_OPERATION,isQueenSite,OPERATION,queenDefenseTicks,queenEscapeTicks,NEST} from "./queen-site.mjs";
@@ -35,6 +35,7 @@ import {isOperation,newOperationStats,validOperationStats} from "./operation-sta
 import {DEFAULT_DIFFICULTY,difficultyDefinition,difficultySupported,difficultyEliteTimes,permanentCount} from "./difficulty.mjs";
 import {initialPassiveState,validPassiveState,enduranceBonus,awarenessTicks,generalRank} from "./passives.mjs";
 import {weaponMagazine} from "./core.mjs";
+import {validFatalHit} from "./survival-report.mjs";
 import {ACCESS_VERSION,LEGACY_ACCESS_VERSION} from "./progression.mjs";
 export const SAVE_KEY="aliens-survivor-prototype-v1";
 const VERSION=5,LAYOUT_REVISION=2,MAX_CHARS=2000000;
@@ -45,6 +46,7 @@ const finite=v=>typeof v==="number"&&Number.isFinite(v);
 const integer=v=>Number.isSafeInteger(v)&&v>=0;
 function require(ok,message){if(!ok)throw new Error("Sauvegarde invalide : "+message);}
 function point(v){return record(v)&&finite(v.x)&&finite(v.y);}
+const lootPoint=v=>point(v)&&v.x>=0&&v.x<COLS*TILE&&v.y>=0&&v.y<ROWS*TILE;
 // Legacy saves can contain actors inside the two new cargo-blocker footprints.
 const overlapsFreight=(e,r)=>FREIGHT_STACKS.some(z=>
   e.x+r>z.x*TILE&&e.x-r<(z.x+z.w)*TILE&&
@@ -173,6 +175,10 @@ export function restoreRun(raw){
   require(validAcidShield(d),"protection anti-acide");
   if(!Object.hasOwn(d,"pendingChest"))d.pendingChest=d.state==="upgrade"&&Array.isArray(d.offers)&&d.offers.length&&d.offers.every(id=>typeof id==="string"&&id.startsWith("evolve:"))&&d.chests.length<100?{x:d.p.x,y:d.p.y,kind:"elite",type:"evolution",page:0}:null;
   require(validChestRewards(d.chestRewards)&&(canUseChestCredits(d)||d.chestRewards.credits===0),"récompenses de coffres");
+  if(isSurvival(d.missionId)){
+    if(!Object.hasOwn(d,"fatalHit"))d.fatalHit=null;
+    require(validFatalHit(d),"origine du dernier coup");
+  }
   const base=create(1,d.weaponId,d.missionId,d.crewId,{meta:d.meta,rules:d.rules,difficulty:d.difficulty,sectorRevision:d.sector?.revision??1}),expected=Object.keys(plain(base));
   require(expected.every(k=>Object.hasOwn(d,k))&&Object.keys(d).length===expected.length,"champs");
   require(validHeroState(d.hero,d.tick),"capacité du héros");
@@ -197,7 +203,7 @@ export function restoreRun(raw){
   } else require(d.betty===null,"route de la Betty");
   require(Array.isArray(d.ventAlerts)&&d.ventAlerts.length<=AMBUSH.pending&&d.ventAlerts.every(a=>record(a)&&Object.keys(a).length===4&&point(a)&&
     integer(a.at)&&a.at>=d.tick-1&&a.at<=d.tick+AMBUSH.warning+awarenessTicks(d)&&integer(a.count)&&a.count>=1&&a.count<=8),"embuscades");
-  require(Array.isArray(d.crates)&&d.crates.length<=CRATE.cap&&d.crates.every(c=>record(c)&&Object.keys(c).length===3&&point(c)&&["heal","magnet"].includes(c.kind)),"caisses");
+  require(Array.isArray(d.crates)&&d.crates.length<=CRATE.cap&&d.crates.every(c=>lootPoint(c)&&Object.keys(c).length===3&&["heal","magnet"].includes(c.kind)),"caisses");
   require(integer(d.magnetUntil)&&d.magnetUntil<=d.tick+CRATE.magnetTicks,"aimant");
   if (!isSurvival(d.missionId)) require(!d.ventAlerts.length&&!d.crates.length&&d.magnetUntil===0,"secteur hors Survie");
   for(const k of ["seed","rng","tick","nextId","nextSpawn","kills","shot","deployReady","radarUntil","radarRange","alarmUntil"])require(integer(d[k]),k);
@@ -523,7 +529,13 @@ export function restoreRun(raw){
     require(finite(t.heading) && Math.abs(t.heading) <= Math.PI, "orientation de sentinelle");
     require(t.lastShot === -1 || (integer(t.lastShot) && t.lastShot <= d.tick), "tir de sentinelle");
   }
-  for(const c of d.chests)require(point(c)&&(c.kind===undefined||["elite","boss"].includes(c.kind)),"coffre");
+  for(const c of d.chests){
+    // Older runs have plain {x,y} boxes. A deferred box is always typed and
+    // remains in contact even if a door has since blocked the line of sight.
+    require(lootPoint(c)&&Object.keys(c).every(k=>["x","y","kind","deferred"].includes(k))&&
+      (c.kind===undefined||["elite","boss"].includes(c.kind)),"coffre");
+    if(Object.hasOwn(c,"deferred"))require(c.deferred===true&&c.kind!==undefined&&automaticChestContact(s,c),"coffre différé");
+  }
   for(const ev of d.events)require(record(ev)&&integer(ev.tick)&&typeof ev.text==="string"&&ev.text.length<=200,"événement");
   return s;
 }

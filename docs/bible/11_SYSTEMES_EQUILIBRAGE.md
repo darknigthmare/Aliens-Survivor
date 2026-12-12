@@ -1,6 +1,6 @@
 # 11 — Simulation, director, builds, économie et équilibre
 
-**Tous les chiffres ci-dessous sont des valeurs de test P0, à mesurer**, jamais des statistiques canon de l'univers Alien ni des paramètres déjà implémentés.
+Les chiffres sans mention **[proto]** sont des cibles de conception à mesurer. Les valeurs du prototype décrivent ses règles de jeu à la version indiquée.
 
 ## Tick et déterminisme
 
@@ -59,6 +59,8 @@ Chaque montée de niveau affiche trois offres de catégorie équilibrée et leur
 
 Exemples : M41A/cadence → suppression ; M56/stabilisateur → traçage balistique ; M240/réservoir → rideau de feu ; sentinelle/circuits → réseau ; grenades/chargeur → fragmentation. Les noms sont propres au jeu, pas des produits de l'univers officiel.
 
+**[proto v1.35]** En Survie, la rotation des cartes dépend du niveau. Elle respecte les emplacements libres, les restrictions du contrat, les directives et les cartes écartées. Les réserves épuisées et les passifs manquants d’une recette au rang 8 passent en priorité. Quand il reste une place, perdre au moins 25 PV ou tomber à la moitié des PV favorise un soin. Une blessure légère favorise une protection. Renouveler privilégie les alternatives disponibles sans modifier la suite des tirages de la partie. [Sélection des offres](../../prototype/survival-offers.mjs)
+
 ## Objectifs, déverrouillages et balises
 
 Les ressources en partie = XP, soins, munitions d'équipement, dispositifs tactiques. Les ressources méta = dossiers, crédits de réquisition et complétions de mission. Récompenses sur objectifs et extraction, et non sur spam de mort d'ennemis. Si le héros tombe avant extraction : conserver seulement les jalons de méta acquis selon le règlement explicite, sans garder une progression de niveaux qui ruine les futures premières minutes.
@@ -78,13 +80,13 @@ Cette section remplace l'hypothèse de 25 min par le format de 00_VISION §9. Le
 
 ### 1. Courbe d'XP
 
-Seuil actuel **[proto]** : `needed(L) = 8 + 6(L−1) + 4·max(0, L−3)`. Il est conservé jusqu'au niveau 20 pour garder des montées rapides en début de partie. Au-delà, proposition :
+Les contrats courts utilisent la base `8 + 6(L−1) + 4·max(0, L−3)`. En **Survie [proto]**, le [seuil du niveau L](../../prototype/survival.mjs) suit la formule ci-dessous avant les bonus du profil, de l’alerte, du héros et du mentorat. La colonne cumulée inclut le coût pour quitter le niveau L.
 
 ```text
 needed(L) = 8 + 6(L−1) + 4·max(0, L−3) + 12·max(0, L−20) + floor(0,5·max(0, L−40)²)
 ```
 
-| Niveau | Seuil actuel | Seuil proposé | XP cumulée proposée | Moment visé |
+| Niveau | Seuil court | Seuil de Survie | XP cumulée de Survie | Moment visé |
 | ---: | ---: | ---: | ---: | --- |
 | 5 | 40 | 40 | 112 | 1:30 |
 | 10 | 90 | 90 | 462 | 5:00 |
@@ -107,6 +109,8 @@ Un build complet (5 armes ajoutées, 42 rangs d'armes, 30 rangs de passifs) dema
 | Boss | Reine | 150 + caisse boss | **[proto]** Reine `xp:8` en Chambre de la Reine |
 
 L'XP des ennemis augmente de +1 toutes les 10 minutes pour compenser l'allongement de la courbe sans inflation de PV.
+
+**[proto v1.35]** En Survie, le rayon de collecte vaut `R = 48 × (1 + bonus permanent d’aimant) × (1 + 0,2 × rang de Ramassage)` en pixels. Les échantillons visibles à moins de `R + 48` px se rapprochent à 240 px/s. En accalmie le seuil passe à `R + 144` px. En Recrue, ajouter 48 px à ces deux seuils d’attraction. L’XP est créditée une fois la distance inférieure à R, y compris les fractions liées à l’alerte. L’aimant temporaire de caisse ramasse directement tous les échantillons. [Calcul et tests](../../prototype/survival-samples.test.mjs)
 
 ### 3. Densité cible
 
@@ -142,4 +146,8 @@ Pendant l'accalmie, le détecteur continue d'afficher des contacts lointains et 
 | Réquisition | Largage à 10:00 et 20:00 sur balise | Choix parmi 3 objets tactiques | 2 |
 | Boss | Reine | Évolution + déblocage | 1 |
 
-**[proto v1.22]** en Survie : caisses communes (soins ou aimant d'échantillons, 0,16 % des éliminations, 6–16 par partie simulée) et coffres d'élite au contact (évolution, choix si plusieurs, sinon 1–3 rangs) — [155 §4](155_SECTEUR_HORDE_V122.md). Les autres contrats gardent les coffres à ouvrir avec Interagir. La caisse de réquisition et la caisse de boss restent à faire.
+**[proto v1.22]** en Survie : caisses communes (soins ou aimant d'échantillons, 0,16 % des éliminations, 6–16 par partie simulée) et coffres d'élite au contact (évolution, choix si plusieurs, sinon 1–3 rangs) — [155 §4](155_SECTEUR_HORDE_V122.md). À cette version, les autres contrats gardent les coffres à ouvrir avec Interagir. La caisse de réquisition et la caisse de boss restent alors à faire.
+
+**[proto v1.35]** Une caisse de soins visible reste au sol tant que les PV sont au maximum. Une deuxième caisse d’aimant attend la fin de l’effet en cours, qui dure 120 ticks. Seules les caisses ramassées comptent pour les statistiques. Jusqu’à quatre caisses communes peuvent coexister.
+
+Le coffre d’élite s’ouvre au contact en Survie, en Chasse et dans les deux Opérations à horde. Extraction et Archives conservent l’ouverture manuelle. Un coffre de boss peut attribuer une évolution ou jusqu’à trois rangs disponibles, puis une prime selon le contrat. Les [règles de choix, fermeture et reprise](168_V135_SURVIE_GUIDAGE.md) conservent la distinction avec les caisses de réquisition prévues dans le tableau.

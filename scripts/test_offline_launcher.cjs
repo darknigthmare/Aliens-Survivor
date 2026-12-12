@@ -29,7 +29,7 @@ const assert=require('node:assert/strict');
  assert.equal((await context.request.get(url+'Jouer.py')).status(),404);
  assert.equal((await context.request.get(url+'LIRE-MOI.txt')).status(),404);
  assert.equal((await context.request.head(url)).status(),200);
- console.log(JSON.stringify({version:"1.34",browser:browser.version(),go,rows,errors}));
+ console.log(JSON.stringify({version:"1.35",browser:browser.version(),go,rows,errors}));
  assert.deepEqual(errors,[]);
  }finally{await browser.close()}
 })().catch(err=>{console.error(err.message.slice(0,650));process.exitCode=1});

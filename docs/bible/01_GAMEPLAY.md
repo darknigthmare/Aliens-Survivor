@@ -1,6 +1,6 @@
 # 01 — Boucle de jeu, combat et progression
 
-**Version v1.34.** Les valeurs **[proto]** de la base v1.21 viennent du moteur principal. Les variantes plus récentes précisent leur périmètre et leur version. Les autres valeurs sont des **cibles de design** à mesurer en jeu.
+**Version v1.35.** Les valeurs **[proto]** de la base v1.21 viennent du moteur principal. Les variantes plus récentes précisent leur périmètre et leur version. Les autres valeurs sont des **cibles de design** à mesurer en jeu.
 
 ## 1. Les trois boucles
 
@@ -33,16 +33,17 @@ Les cycles montée → pic → accalmie (00_VISION §5) se superposent à ce tab
 
 | Action | Clavier | Manette | Tactile | Note |
 | --- | --- | --- | --- | --- |
-| Se déplacer | ZQSD/WASD/flèches | Stick gauche, croix | Stick virtuel | 8 directions normalisées |
-| Tirer | — | — | — | Automatique. Visée manuelle : option Vétéran / accessibilité |
-| Interagir | E | Bas | Bouton | Relais, caisses, extraction, sas |
-| Capacité du héros | Espace | Droite | Bouton | Recharge 20–60 s (cible) |
+| Se déplacer | ZQSD/WASD/flèches | Stick gauche, croix | Croix tactile | 8 directions normalisées |
+| Tirer | — | — | — | Tir automatique. Visée manuelle envisagée en Vétéran et pour l’accessibilité |
+| Interagir | E | A / Croix | Interagir | Relais, coffres, extraction |
+| Ouvrir ou fermer un sas | G | B / Rond | Sas | **[proto]** Sas le plus proche à portée |
+| Capacité du héros | Espace | LT / L2 | Bouton | Recharge 20–60 s (cible) |
 | Objet tactique | F | Haut | Bouton | Sentinelle **[proto]** |
 | Mallette de soins | H | RB/R1 | Bouton | **[proto]** v1.20 |
 | Bruiteur | V | LB/L1 | Bouton | **[proto]** v1.19 |
 | Pause / choix | Échap | Start | Bouton | La montée de niveau met la simulation en pause en solo |
 
-Au maximum **quatre touches d'action** au-delà du déplacement. Toute nouvelle touche doit en remplacer une.
+La cible de conception reste de **quatre touches d’action** au-delà du déplacement. Le prototype dépasse cette cible. Toute nouvelle touche doit en remplacer une. Au toucher, relâcher une direction après l’ouverture d’un choix ne doit sélectionner aucune carte.
 
 ## 5. Ciblage automatique
 
@@ -61,10 +62,10 @@ Hystérésis de 250 ms pour éviter le tremblement de cible. Jamais de tir à tr
 
 ## 6. Montée de niveau
 
-- **XP** : chaque ennemi lâche un orbe ambré (« échantillon »). Rayon de ramassage **[proto]** 48 px, augmenté par le passif Acquisition.
-- **Seuil** **[proto]** : `needed(niveau) = 8 + 6 × (niveau − 1) + 4 × max(0, niveau − 3)`. Soit 8, 14, 20, 30, 40, 50… Cible de design : niveau 10 vers 5 min, niveau 25 vers 15 min, niveau 40+ à l'extraction. La courbe devra être allongée pour une partie de 30 min (voir 11_SYSTEMES §3).
-- **Offres** : 3 cartes. Au moins une est utilisable. Catégories équilibrées : nouvelle arme, rang d'arme, passif, soin/ravitaillement.
-- **Renouvellement** **[proto]** : 1 par partie. Cible : 1 + bonus méta (max 3). Ajouter **Écarter** (retirer définitivement une carte de la partie) et **Passer** (gagner 10 % d'XP).
+- En **Survie v1.35**, les échantillons ambrés visibles se rapprochent dès que le joueur est à moins de 96 px, ou de 192 px en accalmie. Le ramassage de base se fait à moins de 48 px. Ramassage et Aimant de terrain étendent ces portées.
+- Le seuil de base **[proto]** suit `8 + 6 × (niveau − 1) + 4 × max(0, niveau − 3)`, soit 8, 14, 20, 30, 40, 50… La [courbe des contrats longs](11_SYSTEMES_EQUILIBRAGE.md#1-courbe-dxp) augmente les seuils après les niveaux 20 et 40. Les cibles restent le niveau 10 vers 5 min, 25 vers 15 min et 40 ou plus à l’extraction.
+- En Survie, le premier choix à pleine santé sans arme de soutien favorise une seconde arme offensive et le passif lié. Les choix suivants tiennent compte des blessures, des réserves et des recettes à compléter. Le [chapitre 168](168_V135_SURVIE_GUIDAGE.md) détaille les contraintes de cette sélection.
+- **Renouveler** propose d’autres cartes dans la limite des charges disponibles. **Écarter** retire une carte admissible pour le reste de la partie. **Passer** donne 10 % du seuil d’XP du niveau en cours, arrondis à l’entier supérieur.
 - **Quand tout est au maximum** : soins, crédits de réquisition, ou « +1 % dégâts » plafonné.
 - La carte d'une arme au rang 7 affiche la recette de son évolution **[proto]**.
 
@@ -80,7 +81,8 @@ Hystérésis de 250 ms pour éviter le tremblement de cible. Jamais de tir à tr
 ## 8. Évolutions (« protocoles de terrain »)
 
 Recette générale : **arme au rang 8 + passif lié au rang ≥ 3 + caisse d'élite ouverte**. Si plusieurs armes sont admissibles, le joueur choisit. Une évolution change le **patron de tir**, pas seulement les chiffres, et garde la silhouette de l'arme. La liste complète est dans [07_ABILITIES](07_ABILITIES.md).
-**[proto]** Une évolution par caisse ; l'arme principale est prioritaire.
+
+**[proto v1.35]** Le coffre accorde une seule évolution. Si plusieurs armes remplissent les conditions, le joueur peut consulter toutes les pages avant de choisir. Fermer un coffre ouvert au contact permet de repartir. **Interagir** le rouvre sur place, ou le joueur peut quitter son rayon puis revenir.
 
 ## 9. Combat
 
@@ -142,9 +144,13 @@ PV et armure, barre d'XP et niveau, chronomètre, 6 icônes d'armes + 6 de passi
 
 En v1.34, **Pause → Arsenal et passifs** détaille les emplacements et recettes des contrats à progression du moteur principal. La consultation en pause couvre une partie de la cible d’affichage ci-dessus. L’expédition a son propre panneau de recettes et suit à l’écran la phase, les contacts, l’XP et le temps de défense.
 
+En Survie v1.35, le guide affiche l’objectif, la phase de la horde et la direction du prochain passage vers le relais ou la plateforme. Un sas fermé exige une action du joueur. Le bilan de défaite identifie le coup fatal quand la sauvegarde en conserve l’origine.
+
 ## 14. Sauvegarde
 
 Seed + états des générateurs aléatoires + tick + inventaire + PV + objectifs + sas + ennemis + phase du boss. **[proto]** versionnée et migrée à chaque contrat.
+
+**Rejouer ce secteur** lance une nouvelle partie de Survie avec la même graine et les accès actuels du profil. La sauvegarde manuelle précédente reste disponible jusqu’au prochain enregistrement.
 
 ## 15. Définition de « intégré »
 

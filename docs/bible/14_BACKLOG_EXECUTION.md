@@ -336,3 +336,21 @@ Le [chapitre 167](167_V134_EXPEDITION_HADLEY.md) détaille les règles et les li
 | BL-COH-89 | Collisions et visibilité des grandes cartes | Limiter les recherches locales de parois et vérifier la parité géométrique aux angles, tangences, frontières de cellule et sur les longs segments | Prototype testé |
 
 Les réglages ORI de l’expédition restent à équilibrer en conditions réelles. La vue détaillée de l’arsenal en pause ne couvre qu’une partie des objectifs du HUD. Les mesures sur matériel cible, la revue du mixage et les validations graphiques par pose et direction restent ouvertes.
+
+## Suivi v1.35 — 12 décembre 2026
+
+Le [chapitre 168](168_V135_SURVIE_GUIDAGE.md) détaille les neuf contrats de Survie du moteur principal. Les règles propres à l’expédition en monde ouvert restent dans le [chapitre 167](167_V134_EXPEDITION_HADLEY.md).
+
+| ID | Livrable | Critère d’acceptation | État |
+| --- | --- | --- | --- |
+| BL-COH-90 | Collecte d’XP | Attirer les échantillons visibles, étendre la portée en accalmie et en Recrue, conserver les fractions et la position à la reprise, exclure tout gain sur le coup fatal | Prototype testé |
+| BL-COH-91 | Choix de niveau | Proposer une deuxième arme et un passif utile au départ standard, respecter les directives et les places libres, anticiper les recettes et renouveler sans perturber les tirages de la partie | Prototype testé |
+| BL-COH-92 | Soins et ravitaillement | Adapter les offres aux blessures et aux réserves. Laisser au sol les soins à pleine santé et les aimants déjà actifs. Respecter les obstacles | Prototype testé |
+| BL-COH-93 | Coffres au contact | Fermer sans gain ni réouverture immédiate. Retrouver le coffre après sauvegarde, par Interagir ou en revenant. Relâcher une direction tactile sans sélectionner une carte | Prototype testé |
+| BL-COH-94 | Guidage vers le relais et le pad | Suivre les couloirs jusqu’aux objectifs. Guider vers le panneau d’un sas fermé, afficher la bonne commande et actualiser la route à l’ouverture. Annoncer la phase et suivre le maintien | Prototype testé |
+| BL-COH-95 | Bilan de défaite | Identifier la source du coup fatal, afficher un conseil, laisser l’origine inconnue pour une ancienne partie et ne pas inscrire de décès après une réanimation | Prototype testé |
+| BL-COH-96 | Rejouer ce secteur | Relancer avec la graine et les règles de départ, vérifier les accès du profil et la date du défi, réinitialiser la progression de partie et préserver la sauvegarde manuelle | Prototype testé |
+| BL-COH-97 | Rendu des hordes | Éviter les dessins hors champ en conservant les alertes visibles. Comparer les pixels de la couche procédurale sur des états de jeu identiques | Prototype testé |
+| BL-COH-98 | Vérification de la Survie | Séparer parcours préparés, essais de navigation et parties du bot vulnérable. Contrôler le navigateur et la version hors ligne, dont le relâchement tactile et le sas, sur trois formats d’écran | Prototype testé |
+
+La validation du rythme par des joueurs, les essais sur appareils physiques et la fidélité visuelle 1:1 restent à traiter.

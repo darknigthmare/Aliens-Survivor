@@ -1,6 +1,6 @@
 # Index de la bible
 
-**Version v1.34.** Cet index classe les chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception. En cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
+**Version v1.35.** Cet index classe les chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception. En cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
 
 Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) → [07_ABILITIES](07_ABILITIES.md) → [11_SYSTEMES_EQUILIBRAGE](11_SYSTEMES_EQUILIBRAGE.md) → [22_MODES_META_ECONOMY](22_MODES_META_ECONOMY.md) → [153 audit de cohérence](153_AUDIT_COHERENCE_CONCEPT_V121.md).
 
@@ -9,20 +9,20 @@ Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) �
 | Ch. | Titre | Lignes |
 | ---: | --- | ---: |
 | 0 | [Vision et périmètre](00_VISION.md) | 123 |
-| 1 | [Boucle de jeu, combat et progression](01_GAMEPLAY.md) | 151 |
+| 1 | [Boucle de jeu, combat et progression](01_GAMEPLAY.md) | 157 |
 | 2 | [Bible de contenu : personnages, ennemis, lieux et modes](02_CONTENT.md) | 98 |
 | 3 | [Bible visuelle, animations, VFX, SFX et conformité 1:1](03_ART_AUDIO.md) | 54 |
 | 4 | [Architecture technique et contrats de données](04_TECH.md) | 52 |
-| 5 | [Roadmap, backlog, audit et définition de livraison](05_ROADMAP.md) | 141 |
+| 5 | [Roadmap, backlog, audit et définition de livraison](05_ROADMAP.md) | 147 |
 | 6 | [Sources, continuités, provenance et fidélité](06_CANON.md) | 58 |
 | 7 | [Armes, passifs, évolutions et héros (gameplay)](07_ABILITIES.md) | 138 |
 | 8 | [Liaison bidirectionnelle avec ALIEN_BASE](08_ALIEN_BASE.md) | 52 |
 | 9 | [Bestiaire, adversaires et boss : conception avancée](09_ENEMIES_BOSSES.md) | 78 |
 | 10 | [Architecture des niveaux, missions et échelles](10_STAGES_MISSIONS.md) | 64 |
-| 11 | [Simulation, director, builds, économie et équilibre](11_SYSTEMES_EQUILIBRAGE.md) | 145 |
+| 11 | [Simulation, director, builds, économie et équilibre](11_SYSTEMES_EQUILIBRAGE.md) | 153 |
 | 12 | [Pipeline art 2D HD et protocole de fidélité visuelle 1:1](12_PIPELINE_VISUEL_1_1.md) | 67 |
 | 13 | [Méga-extension originale : PROTOCOLE KESTREL](13_EXTENSION_ORIGINALE.md) | 65 |
-| 14 | [Backlog d'implémentation traçable et critères d'acceptation](14_BACKLOG_EXECUTION.md) | 338 |
+| 14 | [Backlog d'implémentation traçable et critères d'acceptation](14_BACKLOG_EXECUTION.md) | 356 |
 | 15 | [Plan de chapitres et extensions de l'univers Alien](15_CONTINUITES_DLC.md) | 36 |
 | 16 | [Interface, son, atmosphère et accessibilité](16_UI_AUDIO_ACCESSIBILITE.md) | 37 |
 
@@ -210,3 +210,5 @@ Recherche documentaire sur les films, jeux, comics et objets. Ils servent à la 
 - [166 — v1.33 : alerte, succès et progression](166_V133_ALERTE_SUCCES_PROGRESSION.md)
 
 - [167 — v1.34 · Expédition de survie de Hadley, ciblage et arsenal](167_V134_EXPEDITION_HADLEY.md)
+
+- [168 — v1.35 · Survie, guidage et bilan de mission](168_V135_SURVIE_GUIDAGE.md)

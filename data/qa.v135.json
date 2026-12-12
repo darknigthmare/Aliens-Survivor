@@ -1,0 +1,166 @@
+{
+  "version": "1.35",
+  "date": "2026-12-12",
+  "reference": "e401780686282119e59e4a32c0c1ad5a8745510e",
+  "scope": "BL-COH-90 à 98. Tests locaux automatisés du prototype de Survie.",
+  "node": {
+    "command": "node --test --test-isolation=none prototype/*.test.mjs",
+    "version": "v24.22.3",
+    "summary": {
+      "tests": 705,
+      "pass": 705,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "subset135": 37
+  },
+  "python": {
+    "scripts": "scripts/validate_*.py",
+    "passed": 51,
+    "failed": 0,
+    "integrated": "scripts/validate_survival_v135.py"
+  },
+  "chromium": {
+    "version": "156.0.8078.79",
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        844,
+        390
+      ]
+    ],
+    "survival": {
+      "browser": {
+        "report": "data/survival-browser.v135.json",
+        "passed": 3,
+        "captures": 39,
+        "padClearancePx": [
+          150.6,
+          12.37
+        ]
+      },
+      "offline": {
+        "report": "data/survival-offline.v135.json",
+        "passed": 3,
+        "captures": 39,
+        "padClearancePx": [
+          150.6,
+          12.37
+        ]
+      },
+      "win": {
+        "report": "data/survival-win.v135.json",
+        "passed": 1,
+        "captures": 2,
+        "fixture": "Évacuation à Hadley après les 60 derniers ticks et rechargement du point de contrôle. Un versement de 700 crédits et une victoire F86."
+      }
+    },
+    "regression": {
+      "script": "scripts/test_gameplay_v133.cjs",
+      "passed": 27
+    },
+    "standalone": {
+      "script": "scripts/test_offline_bundle.cjs",
+      "contexts": {
+        "rows": 15,
+        "endlessRows": 3,
+        "huntRows": 3,
+        "chestRows": 3,
+        "protocolRows": 3,
+        "gateRows": 6
+      },
+      "passed": 33
+    },
+    "launcher": {
+      "script": "scripts/test_offline_launcher.cjs",
+      "pages": [
+        "Aliens-Survivor-Accueil.html",
+        "Aliens-Survivor.html",
+        "Aliens-Survivor-Expeditions.html",
+        "Aliens-Survivor-Marine.html",
+        "Aliens-Survivor-Creatures.html"
+      ],
+      "sharedStorage": true,
+      "archiveCrcChecked": true,
+      "comparisonToStandalone": "Tous les HTML extraits sont identiques aux cinq pages testées."
+    }
+  },
+  "simulation": {
+    "report": "data/survival-bot.v135.json",
+    "seeds": [
+      2000,
+      9919,
+      17838
+    ],
+    "before": {
+      "hadleyExtracted": 2,
+      "hadleySeconds": [
+        null,
+        1552,
+        1602
+      ],
+      "variantsAliveAt600": 18
+    },
+    "after": {
+      "hadleyExtracted": 3,
+      "hadleySeconds": [
+        1543,
+        1530,
+        1538
+      ],
+      "variantsAliveAt600": 18
+    },
+    "historicalPilot": {
+      "report": "data/vulnerable-bot.v135.json",
+      "survivalAt1501": "0/21",
+      "worldEvacuation": "5/5"
+    }
+  },
+  "rendering": {
+    "parity": "data/renderer-parity.v135.json",
+    "proceduralViewsIdentical": 21,
+    "densityViews": 18,
+    "proceduralSubmissions": {
+      "previousSubmissions": 11702,
+      "currentSubmissions": 9757
+    },
+    "comparison": "data/render-comparison.v135.json",
+    "activeMeasurements": 20,
+    "meanFpsOverTwoTrials": {
+      "100Still": {
+        "before": 58.7,
+        "after": 58.4
+      },
+      "260Still": {
+        "before": 57.4,
+        "after": 57.9
+      },
+      "500Still": {
+        "before": 35.8,
+        "after": 36.4
+      },
+      "1500Still": {
+        "before": 10.5,
+        "after": 10.5
+      },
+      "500Moving": {
+        "before": 30.9,
+        "after": 30.9
+      }
+    }
+  },
+  "limits": [
+    "0 test humain. Profils et points de départ préparés pour les tests Chromium, commandes tactiles émulées. Le réseau est coupé après ouverture de l’HTML autonome.",
+    "Le pilote comparatif commence une nouvelle partie sans modifier le moteur, avec accès à la grille et aux positions. Seul Hadley est suivi jusqu’à 30 min. Les six variantes s’arrêtent à 10 min. Le pilote historique démarre avec un relais déjà activé.",
+    "Machine partagée, tests de densité courts dans Chromium sans affichage. Les 21 vues excluent les sprites décodés. Les performances sur le matériel cible et la conformité artistique restent à évaluer."
+  ]
+}

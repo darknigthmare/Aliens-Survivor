@@ -79,12 +79,12 @@ const films = FILM_SEEDS===0 ? [] : ["mission_survival", ...FILM_MISSIONS].filte
 const hordeRuns = ONLY ? [] : Array.from({length: HORDE_SEEDS}, (_, i) => horde(11 + i * 7919));
 const hordeDone = hordeRuns.filter(r => r.result === "complete").length;
 console.log(JSON.stringify({
-  version: "v1.34", node: process.version, seedsPerFilm: FILM_SEEDS, hordeSeeds: HORDE_SEEDS,
+  version: "v1.35", node: process.version, seedsPerFilm: FILM_SEEDS, hordeSeeds: HORDE_SEEDS,
   expeditionMethod:"60 Hz, sans soin injecté, première offre de niveau et premier choix des coffres à portée, appel à pied après 15 min, maintien de 30 s sous la horde.",
   method: "Bot vulnérable (jamais soigné par le script), pas de côté sur télégraphie (bond, charge, tir), répulsion des contacts à moins de 220 px (6 unités en monde ouvert), ramassage quand la voie est dégagée, capacité toutes les 50 s, offres classées vers l'évolution, tir automatique seul.",
   limits: "Un bot n'est pas un joueur : il ne vise pas, n'utilise ni portes ni objets, et son esquive est grossière. Le résultat indique un ordre de grandeur de difficulté, pas un équilibrage. Les playtests humains restent à faire (BL-COH-24/31/33).",
   acceptance: {
-    "BL-COH-32 (bot)": {criterion: "horde en monde ouvert : au moins 3 seeds sur 5 terminées par le bot vulnérable", passed: hordeDone >= 3, measured: hordeDone + "/" + HORDE_SEEDS},
+    "BL-COH-32 (bot)": {criterion: "horde en monde ouvert : au moins 3 seeds sur 5 terminées par le bot vulnérable", passed: hordeRuns.length ? hordeDone >= 3 : null, measured: hordeRuns.length ? hordeDone + "/" + HORDE_SEEDS : "Non exécuté"},
     "BL-COH-37 (bot)": {criterion: "mesure rapportée sur 3 seeds par Survie de film (pas de seuil fixé par la bible)", passed: films.length ? films.every(f => f.runs.length === FILM_SEEDS) : null, measured: films.length ? films.map(f => f.film + " " + f.survived + "/" + FILM_SEEDS).join(", ") : "Non exécuté"}
   },
   films, horde: hordeRuns

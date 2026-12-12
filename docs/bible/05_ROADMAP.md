@@ -1,5 +1,11 @@
 # 05 — Roadmap, backlog, audit et définition de livraison
 
+## Suivi v1.35 — 12 décembre 2026
+
+Le [guide de Survie](168_V135_SURVIE_GUIDAGE.md) accompagne le joueur du relais à l’extraction. L’accalmie facilite la collecte d’XP. Les réquisitions tiennent compte de l’équipement, des blessures et des réserves. Fermer un coffre laisse le joueur repartir. Le bilan explique le coup fatal et propose de rejouer le même secteur si le profil y donne encore accès.
+
+Les [tickets BL-COH-90 à 98](14_BACKLOG_EXECUTION.md#suivi-v135--12-décembre-2026) couvrent aussi les commandes tactiles, les sas, le rendu des hordes et les essais automatisés. Les prochaines validations concernent la lisibilité sous pression, la difficulté en partie réelle et la fluidité sur les appareils visés. La conformité graphique par pose et direction reste ouverte.
+
 ## Suivi v1.34 — 12 décembre 2026
 
 L’[expédition de survie de Hadley](167_V134_EXPEDITION_HADLEY.md) alterne assauts et accalmies. Le joueur récupère des coffres, active trois évolutions possibles et défend la plateforme avant l’évacuation. Le profil reçoit les crédits de fin de partie. Les [tickets BL-COH-81 à 89](14_BACKLOG_EXECUTION.md) couvrent aussi les repères visuels et sonores, le ciblage du moteur principal, la consultation de l’arsenal en pause et le coût des collisions sur les grandes cartes.

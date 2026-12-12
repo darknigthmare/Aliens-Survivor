@@ -1,0 +1,114 @@
+// Read-only guidance for Survie. No contacts or sensor returns enter the route.
+import {COLS,TICK,TILE,canExtract,clearLine,deferredChest,doorCenter,field,pathClear,sceneOf} from "./core.mjs";
+import {extractionStatus,insideExtractionPad} from "./extraction-hold.mjs";
+import {endlessClock} from "./endless.mjs";
+import {SURVIVAL_APC_MISSION,breathPhase,isSurvival,survivalTimeline} from "./survival.mjs";
+
+const cell=p=>Math.floor(p.y/TILE)*COLS+Math.floor(p.x/TILE);
+const centre=i=>({x:(i%COLS+.5)*TILE,y:(Math.floor(i/COLS)+.5)*TILE});
+const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const clock=sec=>String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0");
+
+// The core replaces the grid on every door change, breach and restore. Build
+// one reverse field per destination, never one search per frame or player tile.
+const routes=new WeakMap();
+function route(s,goal,at){
+  let route=routes.get(s.grid);
+  if(route?.goal!==goal){
+    route={goal,real:field(s.grid,goal,s.p.r)};
+    const closed=sceneOf(s).doors.filter(d=>!s.doors[d.id]);
+    if(closed.length){
+      const grid=s.grid.slice();
+      // Only approach the central panel. The end of a five-tile door can be
+      // reached from the side without ever coming within 88 px of its switch.
+      for(const d of closed){
+        const insetX=Math.floor((d.w-1)/2),insetY=Math.floor((d.h-1)/2);
+        for(let y=d.y+insetY;y<d.y+d.h-insetY;y++)
+          grid.fill(1,y*COLS+d.x+insetX,y*COLS+d.x+d.w-insetX);
+      }
+      route.open=field(grid,goal,s.p.r);
+    }
+    routes.set(s.grid,route);
+  }
+  // Keep the player's seal when walking around it costs at most two tiles.
+  // Otherwise lead to the bulkhead, without changing its state.
+  const {real,open}=route;
+  return open&&open[at]>=0&&(real[at]<0||real[at]>open[at]+2)?open:real;
+}
+
+function nextCell(nav,i,goal){
+  const d=nav[i]-1;
+  const x=goal%COLS>i%COLS?1:-1,y=goal>i?COLS:-COLS;
+  // Prefer long straight segments over alternating horizontal/vertical steps.
+  for(const n of [i+x,i+y,i-x,i-y])if(nav[n]===d)return n;
+}
+
+function guideTo(s,target,objective){
+  const p=s.p,at=cell(p),goal=cell(target),nav=route(s,goal,at);
+  if(!(nav[at]>0))return {objective:"Itinéraire indisponible"};
+  const next=nextCell(nav,at,goal);
+  if(!s.grid[next]){
+    const door=sceneOf(s).doors.find(d=>!s.doors[d.id]&&next%COLS>=d.x&&next%COLS<d.x+d.w&&
+      Math.floor(next/COLS)>=d.y&&Math.floor(next/COLS)<d.y+d.h);
+    if(door&&distance(p,doorCenter(door))<=88)return {objective:"Ouvrir le sas",command:"door"};
+  }
+  // At a bend, align the Marine with the corridor before indicating the turn.
+  // An arrow through the tile centre alone can catch his radius on the corner.
+  const here=centre(at),there=centre(next),horizontal=here.y===there.y;
+  let waypoint=horizontal?{x:there.x,y:p.y}:{x:p.x,y:there.y};
+  if(!pathClear(s.grid,p,waypoint,p.r))
+    waypoint=horizontal?{x:p.x,y:here.y}:{x:here.x,y:p.y};
+  return {objective,waypoint,distance:nav[at]};
+}
+
+function waveSignal(s,timeline,elapsed,phase){
+  const time=timeline.endless?endlessClock(elapsed):elapsed;
+  if(!timeline.endless&&time>=timeline.duration)return "Purge";
+  if(s.bossSpawned&&!s.bossDefeated)return "Chef actif";
+  const untilBoss=Math.ceil(timeline.bossAt-time);
+  if(untilBoss>0&&untilBoss<=10)return "Pic · Chef dans "+untilBoss+" s";
+  if(phase==="accalmie")return "Accalmie · XP proche à vue";
+  const cycle=time%timeline.cycle;
+  if(phase==="montée"){
+    const left=Math.ceil(Math.min(timeline.peakAt-cycle,timeline.bossAt-60-time));
+    return left<=10?"Montée · Pic dans "+left+" s":"Montée";
+  }
+  const left=Math.ceil(timeline.lullAt-cycle);
+  return time+left<timeline.bossAt-60 && left<=10?"Pic · Accalmie dans "+left+" s":"Pic";
+}
+
+function orders(s,timeline,elapsed,hold){
+  const apc=s.missionId===SURVIVAL_APC_MISSION;
+  const departure=timeline.endless?"Retrait":apc?"APC":"Extraction";
+  if(hold.active)return {stage:"hold",signal:apc?"Embarquement APC":departure+" en cours",objective:"Rester sur le pad",seconds:hold.secondsRemaining};
+  if(!s.terminal.activated){
+    const near=distance(s.p,s.terminal)<48&&clearLine(s.grid,s.p,s.terminal);
+    return {stage:"relay",...near?{objective:"Activer le relais",command:"interact"}:guideTo(s,s.terminal,"Activer le relais")};
+  }
+  if(!s.bossDefeated){
+    if(s.bossSpawned)return {stage:"boss",objective:"Neutraliser le chef"};
+    return {stage:"survive",objective:elapsed<timeline.bossAt?"Survivre · Chef à "+clock(timeline.bossAt):"Survivre · Chef imminent"};
+  }
+  const atExit=insideExtractionPad(s);
+  if(!canExtract(s))return {stage:"wait",signal:departure+" dans "+Math.ceil(timeline.extractAt-elapsed)+" s",
+    ...atExit?{objective:"Pad atteint"}:guideTo(s,s.exit,"Rejoindre le pad")};
+  const label=timeline.endless?"Retrait facultatif":apc?"Rejoindre l’APC":"Rejoindre le pad";
+  return {stage:"extract",...atExit?{objective:departure+" · "+hold.secondsRemaining+" s",command:"interact"}:guideTo(s,s.exit,label)};
+}
+
+export function survivalGuide(s){
+  if(!isSurvival(s.missionId)||s.state==="dead"||s.state==="won")return null;
+  const timeline=survivalTimeline(s.missionId),elapsed=s.tick/TICK,phase=breathPhase(elapsed,timeline);
+  const order=orders(s,timeline,elapsed,extractionStatus(s));
+  // The core reopens an overlapping deferred choice before testing the relay
+  // or pad. Do not promise that the same press will activate both.
+  if(order.command==="interact"&&deferredChest(s))order.objective="Rouvrir le coffre";
+  return {phase,signal:waveSignal(s,timeline,elapsed,phase),...order};
+}
+
+export function guideCommand(command,input){
+  if(!command)return "";
+  const door=command==="door",action=door?"Sas":"Interagir";
+  if(input==="touch")return action;
+  return (input==="gamepad"?(door?"B / ○":"A / ×"):(door?"G":"E"))+" · "+action;
+}
