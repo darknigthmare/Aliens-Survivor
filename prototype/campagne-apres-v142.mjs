@@ -207,6 +207,12 @@ export function apresSummary(s){
   return "Niveau "+s.horde.level+" · "+s.horde.kills+" élimination"+(s.horde.kills>1?"s":"")+" · Campagne "+mode.label.toLowerCase()+
     (difficulty?" · "+difficulty.label:"")+(lost?" · "+lost+" perte"+(lost>1?"s":""):"");
 }
+// Réglages de la campagne pour le bandeau de sortie : mode de mort et difficulté, toujours visibles en jeu.
+export function apresReglages(s){
+  if(!s?.apres)return "";
+  const mode=DEATH_MODES[s.campaign.death],difficulty=CAMPAIGN_DIFFICULTIES.find(d=>d.id===s.campaign.difficulty);
+  return (s.campaign.death==="permanent"?mode.label:"Mort non définitive")+(difficulty?" · Difficulté "+difficulty.label:"");
+}
 
 // Écran de lancement. Les paramètres d'adresse « mort » et « difficulte » restent acceptés : une
 // valeur valide lance la campagne sans passer par l'écran ; sinon l'écran s'ouvre sur les défauts.

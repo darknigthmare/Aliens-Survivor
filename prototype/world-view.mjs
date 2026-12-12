@@ -50,7 +50,7 @@ import {commandConsole} from "./expedition-base.mjs";
 import {baseAction,PACKAGES} from "./world-base.mjs";
 // BL-LORE-16/23 : campagne « Après », lancée par « ?campagne=apres » (options « mort » et « difficulte »).
 import {APRES_WORLDS} from "./world-apres.mjs";
-import {APRES_KEY,beginApres,advanceApres,readApres,writeApres,apresCard,apresOutcome,apresNextLabel,apresSummary,apresLaunch,apresBilan,apresText,decodeApres,APRES_MIGRATION_NOTE} from "./campagne-apres-v142.mjs";
+import {APRES_KEY,beginApres,advanceApres,readApres,writeApres,apresCard,apresOutcome,apresNextLabel,apresSummary,apresReglages,apresLaunch,apresBilan,apresText,decodeApres,APRES_MIGRATION_NOTE} from "./campagne-apres-v142.mjs";
 import {apresConsole} from "./campagne-apres-panel.mjs";
 const apresMode=new URL(location.href).searchParams.get("campagne")==="apres";
 function apresFirst(){try{return readApres(localStorage)?.world??APRES_WORLDS[0];}catch{return APRES_WORLDS[0];}}
@@ -220,6 +220,8 @@ baseUI.panel.addEventListener("close",()=>{
 });
 function refreshWorldChoices(){
   if(campaignMode){$("world-access-note").hidden=true;return;}
+  // Campagne « Après » : la note sur l'expédition de survie ne la concerne pas (bible 178 §8, défaut 7).
+  if(apresMode){$("world-access-note").textContent=accessNotice;$("world-access-note").hidden=!accessNotice;return;}
   const freshHorde=worldGate(hadleyHorde);
   if(freshHorde.allowed)accessNotice="";
   for(const opt of $("world-select").options){
@@ -742,7 +744,7 @@ function hordeHud(orders){
   $("horde-orders").hidden=!h || s.result!=="playing";
   // BL-LORE-01/03 : cadre de la mission, affiché en tête du bandeau de terrain.
   $("expedition-kind").textContent=frameBanner(missionFrame({world:world.id,campaign:!!s.career}))+" · "+(s.career?"Campagne · "+(freeplayCard(s)?.title??(s.career.stage+1)+"/"+missionCount(s)+" · "+MISSIONS[s.career.stage].title):
-    s.apres?"Campagne · "+apresCard(s).title:h?"Tir automatique à pied · Coffres d’élite sur le plan":"Exploration libre · mode bonus · ni XP ni crédits");
+    s.apres?"Campagne · "+apresCard(s).title+" · "+apresReglages(s):h?"Tir automatique à pied · Coffres d’élite sur le plan":"Exploration libre · mode bonus · ni XP ni crédits");
   showOffers();
   if(!h)return;
   const chestKey=h.rewards.chests.map(c=>c.id).join();

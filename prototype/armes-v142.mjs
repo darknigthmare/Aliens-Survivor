@@ -81,6 +81,8 @@ export const armesV142MenuOptions = () => ARMES_V142_IDS.map(id => ({id, label: 
 
 // Tracé BLOCKOUT : un rectangle plein devant le porteur, orienté selon sa visée. « lame » et « barre »
 // finissent par un petit carré, « tube » par un trait d'embouchure. Rien d'autre : ce n'est pas un sprite.
+// Arc de coup des lames (BLOCKOUT) : durée de référence en ticks, épaisseur, part de la portée.
+export const LAME_ARC = Object.freeze({ticks: 10, width: 4, radius: .85});
 export function drawArmeBlockout(ctx, run) {
   const forme = ARMES_V142_BLOCKOUT[run?.weaponId], p = run?.p;
   if (!forme || !p) return false;
@@ -96,6 +98,20 @@ export function drawArmeBlockout(ctx, run) {
   ctx.lineWidth = 1;
   ctx.strokeRect(depart, -epaisseur / 2, longueur, epaisseur);
   if (forme.forme === "tube") { ctx.beginPath(); ctx.moveTo(depart + longueur, -epaisseur / 2 - 1); ctx.lineTo(depart + longueur, epaisseur / 2 + 1); ctx.stroke(); }
+  // Arme blanche à lame : arc de coup bref, tant que dure l'effet de mêlée posé par le moteur.
+  if (forme.forme === "lame") for (const e of run.effects ?? []) {
+    if (e.kind !== "prod" || !(e.until > run.tick)) continue;
+    const reste = Math.min(1, (e.until - run.tick) / LAME_ARC.ticks), ecart = e.angle - cap;
+    ctx.globalAlpha = .35 + .65 * reste;
+    ctx.lineCap = "round";
+    for (const [largeur, couleur] of [[LAME_ARC.width + 3, "#101418"], [LAME_ARC.width, "#f2f6f8"]]) {
+      ctx.strokeStyle = couleur; ctx.lineWidth = largeur;
+      ctx.beginPath(); ctx.arc(0, 0, e.range * LAME_ARC.radius, ecart - e.half, ecart - e.half + e.half * 2 * (1 - reste * .6)); ctx.stroke();
+    }
+    ctx.strokeStyle = teinte; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(depart, 0); ctx.lineTo(e.range * LAME_ARC.radius, 0); ctx.stroke();
+    ctx.globalAlpha = 1;
+  }
   ctx.restore();
   return true;
 }

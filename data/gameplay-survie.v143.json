@@ -29,6 +29,7 @@
       "nearCells": 6,
       "spacing": 176,
       "clearance": 96,
+      "contactOpen": true,
       "reach": 26,
       "heal": 30,
       "tagCredits": 12,
@@ -60,7 +61,7 @@
     "outcome": "Mort certaine si non extrait à la fin du compte à rebours ; score conservé ; le bilan indique la purge."
   },
   "limits": [
-    "Les armes visent les ennemis : un casier n'est entamé que par un projectile qui le traverse. Grenades, flammes et zones ne l'entament pas.",
+    "Un casier s'ouvre au contact du joueur, à portée de ramassage et sans mur entre eux, ou sous les projectiles qui le traversent. Les armes visent les ennemis ; grenades, flammes et zones n'entament pas un casier.",
     "« À l'écran » est un rectangle fixe centré sur le joueur, non la vue réelle du navigateur.",
     "Le compte à rebours part de 30:00 ; l'onde frappe 45 s plus tard (à confirmer par le propriétaire).",
     "Rien n'a été vu en navigateur."

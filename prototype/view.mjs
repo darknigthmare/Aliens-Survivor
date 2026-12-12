@@ -69,6 +69,8 @@ import {etiquettesMontages} from "./montages-v143.mjs";
 import {lot3MenuOptions, drawLot3Arme, drawLot3Pnj, lot3PnjBilan} from "./contenu-lot3-v142.mjs";
 import {activerEvenementsV143} from "./survie-evenements-v143.mjs";import {dessinerVaguesV143,panneauOrdresV143} from "./survie-v143-panel.mjs";activerEvenementsV143(true); // v1.43
 import {dessinerButin, butinLignes} from "./survie-butin-v143.mjs";
+import {avisContratVerrouille,canalCarteFermee,dessinerFlecheObjectif,titreContrat,indiceOperateurs,afficherIndiceOperateurs} from "./lisibilite-v143.mjs"; // v1.43 : lisibilité (bible 178 §8)
+import {ARCHETYPE_EQUIPMENT} from "./archetypes-v142.mjs";
 import {dessinerPurge} from "./survie-purge-v143.mjs";
 
 import {drawAcid, loadAcidSprites} from "./acid.mjs";
@@ -168,7 +170,7 @@ if(Object.hasOwn(MISSION_DEFS,rawContract)&&entryParams.get("reprendre")==="1"){
     else if(old.missionId===rawContract)entryAccessNotice=reason;
   }catch{/* The save is kept untouched if it cannot be decoded. */}
 }
-if(Object.hasOwn(MISSION_DEFS,rawContract)&&!entryRun&&modeLocked(rawContract))entryAccessNotice=missionAccess(profile,rawContract).reason;
+if(Object.hasOwn(MISSION_DEFS,rawContract)&&!entryRun&&modeLocked(rawContract))entryAccessNotice=avisContratVerrouille(MISSION_DEFS[rawContract].label,missionAccess(profile,rawContract).reason,MISSION_DEFS.mission_extract.label);
 const requestedContract=entryRun?rawContract:modeLocked(rawContract)?null:rawContract;
 let broodSprites, stationSprites;
 let s=Object.hasOwn(MISSION_DEFS,requestedContract) ? create(12345,MISSION_DEFS[requestedContract].starter??starterWeapon(requestedContract),requestedContract,undefined,{difficulty:profile.choices.difficulty,meta:runMeta(profile,requestedContract),rules:runRules(requestedContract,MISSION_DEFS[requestedContract].starter??starterWeapon(requestedContract),"marine")}) : create(12345,"weapon_m41a","mission_extract",undefined,{difficulty:profile.choices.difficulty,meta:runMeta(profile,"mission_extract"),rules:runRules("mission_extract","weapon_m41a","marine")}),keys=new Set(),last=performance.now(),acc=0,previous="",reload=false,interact=false,deploy=false,door=false,noisemaker=false,medical=false,ability=false;
@@ -226,7 +228,8 @@ function write(node,text) {
   if (node.textContent!==text) node.textContent=text;
 }
 function channel(mission) {
-  const film=filmSectorDef(mission,s.sector);
+  const film=filmSectorDef(mission,s.sector),ferme=canalCarteFermee(mission);
+  if(ferme)return ferme;
   if(film)return film.place.split(/[,(]/,1)[0].trim()+" / Survie";
   return mission===SEEGSON_MISSION ? "Sévastopol / Maintenance" : isQueenSite(mission) ? "LV-426 / Processeur" : "Réseau tactique / Avant-poste";
 }
@@ -555,6 +558,9 @@ function filterLoadouts() {
 }
 function syncCrew(preferred = crewSelect.value) {
   const available = fillCrewSelect(crewSelect,loadoutSelect.value,preferred);
+  // Les archétypes n'apparaissent qu'avec leur arme : la ligne dit lesquels, sans changer la règle.
+  afficherIndiceOperateurs(crewSelect,indiceOperateurs(loadoutSelect.value,Object.entries(ARCHETYPE_EQUIPMENT),id=>COLONIAL_CREW[id]??id,id=>weaponDefinition(id).label,
+    (crew,arme)=>crewAllowedIn(missionSelect.value,crew)&&weaponAllowedIn(missionSelect.value,arme)));
   if (lethalStartOnly(missionSelect.value) && loadoutSelect.value === "weapon_motion_tracker") {
     crewSelect.querySelector('option[value="marine"]')?.remove();
     if (crewSelect.value === "marine" || !crewSelect.value) crewSelect.value = "william_hudson";
@@ -933,15 +939,16 @@ function stationChoice(button,id,index) {
   button.append(image,name,description);
 }
 const phaseNames={approach:"Chambre de ponte",defense:"Défense du nid",rupture:"Rupture",escape:"Évacuation"};
-let displayedMission = "",displayedDifficulty = "";
+let displayedMission = "",displayedDifficulty = "",displayedSansFin = false;
 function render(){
   const station=s.missionId===SEEGSON_MISSION;
-  if (displayedMission !== s.missionId || displayedDifficulty !== s.difficulty) {
-    displayedMission = s.missionId;displayedDifficulty=s.difficulty;
+  if (displayedMission !== s.missionId || displayedDifficulty !== s.difficulty || displayedSansFin !== enSansFin()) {
+    displayedMission = s.missionId;displayedDifficulty=s.difficulty;displayedSansFin=enSansFin();
+    const contractTitle=titreContrat(MISSION_DEFS[s.missionId].label,enSansFin()?sansFin.variante:null);
     lureButton.hidden=lureControls.hidden=!s.noisemaker;
     medicalButton.hidden=medicalControls.hidden=!s.fieldCase;
-    write(instruments["contract-name"],MISSION_DEFS[s.missionId].label+(difficultySupported(s.missionId)?" · "+difficultyOf(s).label:""));
-    write(instruments["console-operation"],MISSION_DEFS[s.missionId].label);
+    write(instruments["contract-name"],contractTitle+(difficultySupported(s.missionId)?" · "+difficultyOf(s).label:""));
+    write(instruments["console-operation"],contractTitle);
     write(instruments["field-channel"],channel(s.missionId));
     const inNest=isQueenSite(s.missionId);
     document.body.classList.toggle("queen-contract",inNest);
@@ -1049,6 +1056,7 @@ function render(){
   dessinerButin(ctx,s); // v1.43 : casiers et ramassages (BLOCKOUT)
   for (const alert of s.ventAlerts) drawVentAlert(alert);
   dessinerVaguesV143(ctx,s);
+  if(s.closed)dessinerFlecheObjectif(ctx,s); // flèche vers la balise en cours (BLOCKOUT)
   if (!drill) for (const cache of s.cacheTerminals) drawArchive(ctx,cache,hangarSprites);
   for (const sentry of s.sentries) drawSentry(ctx, sentry, sentrySprites, s.tick);
   for (const pool of s.acid) drawAcid(ctx,pool,s.tick,acidSprites);

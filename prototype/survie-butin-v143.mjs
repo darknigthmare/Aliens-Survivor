@@ -1,5 +1,6 @@
 // v1.43 — Casiers de matériel cassables et ramassages de la Survie de 30 minutes (bible 179 §3,
-// §4 points 1, 4, 5 et 7, §6). Casiers posés par la graine, détruits par les tirs du joueur, qui lâchent
+// §4 points 1, 4, 5 et 7, §6). Casiers posés par la graine, ouverts au contact du joueur (comme une
+// caisse commune) ou forcés par ses tirs, qui lâchent
 // selon une table : soin, balise de collecte, plaque d'identité, rarement le signal de mitraillage
 // (nettoyage d'écran annoncé, une seule fois par partie).
 // Déterminisme : ce module ne tire JAMAIS dans le générateur de la partie (s.rng). Il porte son propre
@@ -21,7 +22,8 @@ export const BUTIN = Object.freeze({
   nearCells: 6,         // distance de marche minimale au départ, en cases
   spacing: 176,         // écart minimal entre deux casiers, en pixels
   clearance: 96,        // écart minimal au relais, au pad, aux caches
-  reach: 26,            // portée de ramassage (comme les caisses communes)
+  contactOpen: true,    // un casier s'ouvre quand le joueur passe dessus (décision du propriétaire, bible 180 §6)
+  reach: 26,            // portée de ramassage et d'ouverture au contact (comme les caisses communes)
   heal: 30,             // PV rendus par la trousse
   tagCredits: 12,       // crédits par plaque d'identité
   // Table de butin, en poids. Le signal ne sort qu'une fois par partie ; ensuite son poids revient à la plaque.
@@ -91,12 +93,25 @@ export function butinImpact(s, b, event) {
     const c = k.casiers[i], dans = (x, y) => Math.abs(x - c.x) < h && Math.abs(y - c.y) < h;
     if (dans(px, py) || !(dans(b.x, b.y) || dans(mx, my))) continue;
     if (--c.hp > 0) return;
-    k.casiers.splice(i, 1);
-    const kind = butinTirage(k);
-    if (kind === "signal") k.signal = "sol";
-    k.objets.push({x: c.x, y: c.y, kind});
-    event(s, "Casier forcé : " + LIBELLES[kind] + ".");
+    butinOuvrir(s, i, event, "Casier forcé : ");
     return;
+  }
+}
+// Ouverture d'un casier : il disparaît et laisse un ramassage tiré dans le générateur dérivé.
+function butinOuvrir(s, i, event, annonce) {
+  const k = s.butin, c = k.casiers.splice(i, 1)[0], kind = butinTirage(k);
+  if (kind === "signal") k.signal = "sol";
+  k.objets.push({x: c.x, y: c.y, kind});
+  event(s, annonce + LIBELLES[kind] + ".");
+}
+// Ouverture au contact : le joueur passe sur un casier, à portée de ramassage et sans mur entre eux.
+// Le ramassage tombe sur place et suit ses règles habituelles dès ce même pas.
+export function butinContact(s, api) {
+  const k = s.butin, p = s.p;
+  if (!BUTIN.contactOpen) return;
+  for (let i = k.casiers.length - 1; i >= 0; i--) {
+    const c = k.casiers[i];
+    if (ecart(c, p) <= BUTIN.reach + p.r && api.clearLine(s.grid, p, c)) butinOuvrir(s, i, api.event, "Casier ouvert : ");
   }
 }
 
@@ -117,6 +132,7 @@ export function butinFrappe(s, api) {
 // Un pas de butin. `api` = {event, heal, hurt, clearLine, sync} de core.mjs.
 export function butinStep(s, api) {
   const k = s.butin, p = s.p;
+  if (k.casiers.length) butinContact(s, api);
   if (k.objets.length) k.objets = k.objets.filter(o => {
     if (ecart(o, p) > BUTIN.reach + p.r || !api.clearLine(s.grid, p, o)) return true;
     if (o.kind === "soin") {

@@ -7,7 +7,7 @@ import {serializeRun, restoreRun} from "./save.mjs";
 import {runCredits} from "./meta.mjs";
 import {FILM_MISSIONS} from "./franchise-roster.mjs";
 import {starterWeapon} from "./survival.mjs";
-import {BUTIN, BUTIN_GRILLE, BUTIN_KINDS, SIGNAL_ETATS, butinGraine, butinCreer, butinTirage, butinImpact, butinStep,
+import {BUTIN, BUTIN_GRILLE, BUTIN_KINDS, SIGNAL_ETATS, butinGraine, butinCreer, butinTirage, butinImpact, butinStep, butinContact,
   butinFrappe, butinCredits, butinLignes, butinValide, butinProtege, dessinerButin} from "./survie-butin-v143.mjs";
 
 const data = JSON.parse(fs.readFileSync(new URL("../data/gameplay-survie.v143.json", import.meta.url), "utf8"));
@@ -224,4 +224,33 @@ test("vue BLOCKOUT : le tracé n'utilise que des formes simples et ne lève pas 
   assert.ok(appels.includes("fillRect") && appels.includes("arc") && appels.includes("strokeRect"));
   assert.equal(appels.includes("drawImage"), false, "aucune image");
   dessinerButin(ctx, create(7, "weapon_m41a", "mission_extract"));
+});
+
+test("ouverture au contact : le joueur qui passe sur un casier l'ouvre, comme une caisse ; un mur l'en empêche", () => {
+  assert.equal(BUTIN.contactOpen, true); assert.equal(data.butin.values.contactOpen, true);
+  const s = survie(7), c = {...s.butin.casiers[0]}, n = s.butin.casiers.length, log = [], rng = s.rng;
+  butinContact(s, api(log));
+  assert.equal(s.butin.casiers.length, n, "hors de portée : rien ne s'ouvre");
+  s.p.x = c.x + BUTIN.reach + s.p.r - 1; s.p.y = c.y;
+  butinContact(s, {...api(log), clearLine: () => false});
+  assert.equal(s.butin.casiers.length, n, "un mur entre le joueur et le casier bloque l'ouverture");
+  butinContact(s, api(log));
+  assert.equal(s.butin.casiers.length, n - 1);
+  assert.deepEqual({x: s.butin.objets[0].x, y: s.butin.objets[0].y}, {x: c.x, y: c.y});
+  assert.match(log.at(-1), /^Casier ouvert : /);
+  assert.equal(s.rng, rng, "aucun tirage dans le générateur de la partie");
+  assert.ok(butinValide(JSON.parse(JSON.stringify(s))), "état valide après ouverture");
+});
+
+test("intégration : marcher sur un casier dans la boucle du moteur l'ouvre, et les tirs l'entament toujours", () => {
+  const s = survie(12345), c = {...s.butin.casiers[0]}, n = s.butin.casiers.length;
+  s.bullets.push(balle(c));
+  for (let i = 0; i < 20; i++) { keep(s); step(s, {}); }
+  assert.equal(s.butin.casiers[0].hp, BUTIN.lockerHits - 1, "ouverture par projectiles conservée");
+  s.p.x = c.x; s.p.y = c.y; s.p.hp = s.p.maxHp;
+  step(s, {});
+  assert.equal(s.butin.casiers.length, n - 1);
+  assert.ok(s.events.some(e => e.text.startsWith("Casier ouvert : ")));
+  const back = restoreRun(serializeRun(s));
+  assert.equal(serializeRun(back), serializeRun(s), "relecture à l'identique");
 });

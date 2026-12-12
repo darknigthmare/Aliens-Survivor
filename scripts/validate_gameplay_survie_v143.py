@@ -44,6 +44,8 @@ table = values.get("table", {})
 if list(table) != ids: errors.append("TABLE DE BUTIN : MÊMES IDS QUE LES RAMASSAGES")
 elif not all(isinstance(v, int) and v > 0 for v in table.values()) or table["signal"] >= min(table["soin"], table["balise"], table["plaque"]):
     errors.append("TABLE DE BUTIN : POIDS ENTIERS POSITIFS, SIGNAL LE PLUS RARE")
+if values.get("contactOpen") is not True: errors.append("CASIERS : OUVERTURE AU CONTACT ATTENDUE (contactOpen)")
+if not any("contact" in l and "projectile" in l for l in data.get("limits", [])): errors.append("LIMITES : OUVERTURE AU CONTACT ET PAR PROJECTILES À DÉCRIRE")
 if not 0 < values.get("strikeEliteRatio", 0) < 1: errors.append("MITRAILLAGE : LES ÉLITES NE DOIVENT PAS ÊTRE ÉLIMINÉES")
 purge = data.get("purge", {})
 if purge.get("values", {}).get("difficulties") != ["veteran", "nightmare"] or purge.get("unchanged") != ["recruit", "colonial"]:
@@ -88,7 +90,7 @@ for path in data.get("modules", []):
     if "drawImage" in text: errors.append(f"{path} : AUCUNE IMAGE, FORMES SIMPLES SEULEMENT")
 if data.get("save", {}).get("fields") != ["butin", "purge"]: errors.append("SAUVEGARDE : CHAMPS butin ET purge")
 tests = "".join((ROOT / p).read_text(encoding="utf8") for p in data.get("tests", []) if (ROOT / p).is_file())
-for needle in ("ancienne sauvegarde", "restoreRun(serializeRun(", "une fois par partie", "score conservé", "comportement antérieur"):
+for needle in ("ouverture au contact", "ouverture par projectiles conservée", "ancienne sauvegarde", "restoreRun(serializeRun(", "une fois par partie", "score conservé", "comportement antérieur"):
     if needle not in tests: errors.append(f"TESTS : « {needle} » NON COUVERT")
 if not data.get("limits"): errors.append("LIMITES NON DÉCLARÉES")
 

@@ -131,7 +131,7 @@ export const NEST_FROM = 900;
 export const eggCap = (seconds, longRun) => longRun && seconds >= NEST_FROM ? 15 : 6;
 // Elites become frenzied under 40 % health: faster and harder-hitting, with a warning.
 export const ENRAGE = Object.freeze({ratio: .4, speed: 1.35, damage: 4});
-// Common crates (bible 11 §5): 0.5 % of kills, soin or aimant d’XP.
+// Common crates (bible 11 §5): 0.16 % of kills (CRATE.chance), soin or aimant d’XP.
 // Render benchmark v1.22: 300 Warriors hold 60 fps (p95) in headless Chromium; 260 keeps a margin
 // for bullets, acid and effects (bible 155 §5).
 export const SURVIVAL_ENEMY_CAP = 260;

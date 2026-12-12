@@ -62,7 +62,34 @@ function bouton(texte, sousTexte, id, rang) {
   return b;
 }
 // Appelé à chaque image par la vue : ouvre, tient à jour ou ferme le panneau de l'ordre en attente.
+// Ordres en vigueur, affichés en permanence dans le HUD (liste courte). Texte seul, sans effet de jeu.
+export const ORDRES_HUD_MAX = 4;
+export function lignesOrdresEnVigueur(s, max = ORDRES_HUD_MAX) {
+  const defs = ordresAcceptes(s).map(ordreDef).filter(Boolean);
+  const lignes = defs.slice(0, max).map(d => d.label + " · " + d.avantage + " · " + d.cout);
+  if (defs.length > max) lignes.push("+ " + (defs.length - max) + " autre(s) : voir le journal");
+  return lignes;
+}
+let bandeau = null, cleBandeau = "";
+function bandeauOrdres(s) {
+  const lignes = s.state === "dead" || s.state === "won" ? [] : lignesOrdresEnVigueur(s), signature = lignes.join("|");
+  if (signature === cleBandeau) return;
+  cleBandeau = signature;
+  if (!bandeau) {
+    if (!lignes.length) return;
+    bandeau = document.createElement("aside");
+    bandeau.id = "ordres-v143-vigueur"; bandeau.setAttribute("aria-label", "Ordres de la Compagnie en vigueur");
+    bandeau.style.cssText = "position:fixed;right:12px;top:76px;z-index:5;max-width:300px;padding:6px 10px;background:rgba(11,16,19,.82);border:1px solid #6d5a2c;color:#e9dcb8;font:11px/1.45 monospace;pointer-events:none";
+    document.body.append(bandeau);
+  }
+  bandeau.hidden = !lignes.length;
+  const titre = document.createElement("strong"); titre.textContent = "ORDRES EN VIGUEUR (" + ordresAcceptes(s).length + ")";
+  const liste = document.createElement("ul"); liste.style.cssText = "margin:4px 0 0;padding:0 0 0 14px";
+  liste.append(...lignes.map(t => { const li = document.createElement("li"); li.textContent = t; return li; }));
+  bandeau.replaceChildren(titre, liste);
+}
 export function panneauOrdresV143(s) {
+  bandeauOrdres(s);
   const offre = s.v143?.ordres.offre, ouvert = !!offre && s.state === "run" && !s.paused;
   const signature = ouvert ? s.seed + ":" + s.v143.ordres.prochain + ":" + offre.ids.join() : "";
   partie = s;
