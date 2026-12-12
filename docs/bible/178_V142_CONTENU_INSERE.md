@@ -132,7 +132,7 @@ Limites : sorties d'une à deux minutes pour le pilote scripté ; ni base, ni al
 1. Vérifier chaque nom, source et époque sur l'œuvre (BL-LORE-21) et inscrire G23 dans le canon.
 2. Voir chaque contenu dans un navigateur et régler les valeurs en jeu.
 3. Trancher les points ouverts des §2 à §4.
-4. Compléter les familles non couvertes : stades de F79 et F92, équipage infecté de P12, reste de G13, G21 et G23, armes de C17, lieux de jeux et de comics.
+4. Compléter ce que le second lot (§9) a laissé de côté : équipage infecté de P12, reste de G13, G21 et G23, lieux de jeux et de comics.
 5. Voir la campagne « Après » étoffée dans un navigateur, régler ses valeurs, lui donner une quatrième sortie et un bilan final.
 6. Faire entrer le contenu de ce lot dans les fiches de Dossier (seul défaut du §6 encore ouvert).
 
@@ -160,3 +160,25 @@ Défauts relevés, non corrigés :
 5. **Couteau** : tracé de quelques pixels, peu lisible.
 6. **Carte sans fin** : le titre garde « Survie : … ».
 7. **Campagne « Après »** : sol en texture miroir répétée ; une phrase sur l'expédition de survie, hors sujet, dans le menu Pause ; mort définitive et Cauchemar signalés seulement dans le menu Pause.
+
+## 9. Second lot (12 décembre 2026)
+
+Registre `data/content-lot2.v142.json`, module `prototype/contenu-lot2-v142.mjs`, validateur `scripts/validate_content_lot2_v142.py`. Même règle qu'au §1 : testé en Node, visuel BLOCKOUT, noms et sources rappelés de mémoire, à vérifier sur l'œuvre. Rien n'a été vu dans un navigateur.
+
+| Famille | Contenu | Classement |
+| --- | --- | --- |
+| Castes (12) | Stade jeune de F79 ; jeune coureur de F92 ; un mercenaire de la Compagnie (G13) ; un pillard de Sévastopol (G14) ; six ennemis de G21 (deux synthétiques, un Working Joe, trois formes du pathogène) ; deux de G23 | Film ou jeu sous licence ; aucun comportement nouveau |
+| Armes (7) | Trois de G13 (époque 2179), quatre de G21 (époque 2202) ; motifs perforant, rafale, roquette déjà codés | Jeu sous licence |
+| Carte fermée (1) | « Nostromo, coursives et navette » : trois balises, deux sas, deux élites, un chef, extraction à la navette | Lieu de film, plan original non fidèle, scénario ORI, cadre « Simulation » |
+
+Présence : le stade jeune de F79 et le jeune coureur de F92 dans la Survie de leur film à partir de sept minutes ; les douze castes dans les Archives après cinq minutes ; trois armes à Hadley, les sept dans les Archives.
+
+Mesure : un pilote automatique gagne la carte sur douze graines sur douze ; ce n'est pas un test de jeu.
+
+Points à trancher :
+
+- Le stade jeune de F79 est hostile par invention de jeu ; de mémoire, il fuit dans le film. Même cas que le clone raté, limité aux Archives par la décision 37 ; ici il sort aussi dans la Survie du film et sur la carte.
+- L'éclatement d'une forme du pathogène et la longue portée du tireur d'élite ne sont pas codés.
+- La quatrième carte est ajoutée hors de la liste du premier lot, par contournement, parce que le test de ce lot est lié à son registre.
+
+Écartés par doute sur les noms ou les rôles : équipage infecté de P12, autres rôles de G13 et de G21, toute arme de G23.

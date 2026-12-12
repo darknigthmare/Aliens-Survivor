@@ -27,7 +27,8 @@ export const CLOSED = Object.freeze({
   packEvery: 150, packMax: 3, intervalHold: 80, intervalWalk: 100, intervalFloor: 50, reach: 48
 });
 
-export const CLOSED_MAPS = deep({
+import {LOT2_CARTES} from "./contenu-lot2-v142.mjs";
+const CARTES_LOT1 = deep({
   // ---- Aliens (1986) : un pont de l'USS Sulaco -------------------------------------------------
   mission_carte_sulaco: {
     id: "mission_carte_sulaco", cardId: "carte_fermee_sulaco_hangar", label: "Carte fermée : Sulaco, pont du hangar",
@@ -87,11 +88,17 @@ export const CLOSED_MAPS = deep({
   }
 });
 
-export const CLOSED_MISSIONS = Object.freeze(Object.keys(CLOSED_MAPS));
+// Second lot (contenu-lot2-v142.mjs) : CLOSED_MAPS répond aussi pour ses cartes (propriétés non énumérables),
+// mais son énumération et CLOSED_MISSIONS restent celles du premier lot, que contrôlent le registre
+// content-cartes-fermees.v142.json et son validateur. CLOSED_MISSIONS_ALL ajoute les cartes du second lot.
+export const CLOSED_MAPS = Object.freeze(Object.defineProperties({...CARTES_LOT1},
+  Object.fromEntries(Object.entries(LOT2_CARTES).map(([id, value]) => [id, {value, enumerable: false}]))));
+export const CLOSED_MISSIONS = Object.freeze(Object.keys(CARTES_LOT1));
+export const CLOSED_MISSIONS_ALL = Object.freeze([...CLOSED_MISSIONS, ...Object.keys(LOT2_CARTES)]);
 export const isClosedMap = missionId => typeof missionId === "string" && Object.hasOwn(CLOSED_MAPS, missionId);
 export const closedMap = missionId => isClosedMap(missionId) ? CLOSED_MAPS[missionId] : null;
 // Entrées de MISSION_DEFS (core.mjs) : arme de départ imposée, celle de l'époque du lieu.
-export const CLOSED_MISSION_DEFS = Object.freeze(Object.fromEntries(CLOSED_MISSIONS.map(id =>
+export const CLOSED_MISSION_DEFS = Object.freeze(Object.fromEntries(CLOSED_MISSIONS_ALL.map(id =>
   [id, Object.freeze({label: CLOSED_MAPS[id].label, requiredCaches: 0, starter: CLOSED_MAPS[id].starter})])));
 
 // Grille 64 × 44 : 1 = sol. Les sas d'indice ≥ step restent pleins.

@@ -1,0 +1,879 @@
+{
+  "version": "1.42",
+  "tickets": [
+    "BL-LORE-22",
+    "BL-LORE-23"
+  ],
+  "lot": "second lot de contenu",
+  "notes": "Familles laissées de côté par le premier lot (bible 178 §7 point 4). Noms, sources, époques et éditions rappelés de mémoire : à vérifier sur l'œuvre. Statistiques, comportements et motifs = adaptation de jeu. Visuel = formes géométriques originales BLOCKOUT ; aucune fidélité visuelle n'est déclarée.",
+  "balance_status": "not_measured_with_players",
+  "productionReady": false,
+  "sources": {
+    "F79": "Alien (1979)",
+    "F92": "Alien 3 (1992)",
+    "G13": "Aliens: Colonial Marines (2013)",
+    "G14": "Alien: Isolation (2014)",
+    "G21": "Aliens: Fireteam Elite (2021)",
+    "G23": "Aliens: Dark Descent (2023)"
+  },
+  "castes": {
+    "newArchetypes": {},
+    "reusedArchetypes": [
+      "chaser",
+      "swarm",
+      "stalker",
+      "charger",
+      "brute",
+      "ranged"
+    ],
+    "presence": {
+      "filmSurvivals": {
+        "F79": [
+          {
+            "type": "fr_f79_chestburster",
+            "from": 420,
+            "weight": 0.08
+          }
+        ],
+        "F92": [
+          {
+            "type": "fr_f92_young_runner",
+            "from": 420,
+            "weight": 0.1
+          }
+        ]
+      },
+      "archives": {
+        "mission": "mission_salvage",
+        "from": 300,
+        "bandFrom": 0.5,
+        "bandTo": 0.62
+      },
+      "closedMaps": {
+        "mission_carte_navette": [
+          "fr_f79_chestburster"
+        ]
+      }
+    },
+    "entries": [
+      {
+        "id": "fr_f79_chestburster",
+        "name": "Chestburster du Nostromo",
+        "family": "xeno",
+        "source": "F79",
+        "work": "Alien",
+        "era": "2122",
+        "edition": "sortie cinéma",
+        "canon": "canon_film",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "behavior": {
+          "archetype": "swarm",
+          "new": false,
+          "status": "ADAPTED_GAMEPLAY",
+          "note": "Nuée au contact (archétype existant). De mémoire, le film le montre en fuite : l'hostilité est une adaptation de jeu."
+        },
+        "stats": {
+          "hp": 10,
+          "r": 6,
+          "speed": 104,
+          "damage": 3,
+          "xp": 1
+        },
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "look": {
+          "shape": "blk_triangle",
+          "body": "#b9a48c",
+          "accent": "#5e4a3a",
+          "blockout": true
+        },
+        "productionReady": false
+      },
+      {
+        "id": "fr_f92_young_runner",
+        "name": "Jeune coureur de Fiorina (stade naissant)",
+        "family": "xeno",
+        "source": "F92",
+        "work": "Alien 3",
+        "era": "2179",
+        "edition": "sortie cinéma ; l'hôte diffère dans l'édition longue (F92-AC)",
+        "canon": "canon_film",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "behavior": {
+          "archetype": "chaser",
+          "new": false,
+          "status": "ADAPTED_GAMEPLAY",
+          "note": "Réutilise la poursuite existante."
+        },
+        "stats": {
+          "hp": 14,
+          "r": 7,
+          "speed": 98,
+          "damage": 4,
+          "xp": 1
+        },
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "look": {
+          "shape": "blk_chevron",
+          "body": "#8a6a4a",
+          "accent": "#e2c79c",
+          "blockout": true
+        },
+        "productionReady": false
+      },
+      {
+        "id": "fr_wy_pmc_shotgunner",
+        "name": "Mercenaire Weyland-Yutani au fusil à pompe",
+        "family": "human",
+        "source": "G13",
+        "work": "Aliens: Colonial Marines",
+        "era": "2179",
+        "edition": "jeu de base",
+        "canon": "licensed_game",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "behavior": {
+          "archetype": "ranged",
+          "new": false,
+          "status": "ADAPTED_GAMEPLAY",
+          "note": "Réutilise le tir d'escouade humaine existant (une balle par tir). Nom de rôle exact à relever dans le jeu.",
+          "shot": "kinetic",
+          "shotDamage": 8
+        },
+        "stats": {
+          "hp": 50,
+          "r": 10,
+          "speed": 70,
+          "damage": 7,
+          "xp": 5
+        },
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "look": {
+          "shape": "blk_square",
+          "body": "#2c2c30",
+          "accent": "#c79a36",
+          "blockout": true
+        },
+        "productionReady": false
+      },
+      {
+        "id": "fr_sevastopol_looter",
+        "name": "Pillard armé de Sévastopol",
+        "family": "human",
+        "source": "G14",
+        "work": "Alien: Isolation",
+        "era": "2137",
+        "edition": "jeu de base",
+        "canon": "licensed_game",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "behavior": {
+          "archetype": "ranged",
+          "new": false,
+          "status": "ADAPTED_GAMEPLAY",
+          "note": "Réutilise le tir d'escouade humaine existant. Complète le survivant hostile au contact du registre v1.25.",
+          "shot": "kinetic",
+          "shotDamage": 7
+        },
+        "stats": {
+          "hp": 32,
+          "r": 9,
+          "speed": 62,
+          "damage": 5,
+          "xp": 3
+        },
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "look": {
+          "shape": "blk_square",
+          "body": "#5a5046",
+          "accent": "#c8b69a",
+          "blockout": true
+        },
+        "productionReady": false
+      },
+      {
+        "id": "fr_fte_working_joe",
+        "name": "Working Joe (Fireteam Elite)",
+        "family": "synthetic",
+        "source": "G21",
+        "work": "Aliens: Fireteam Elite",
+        "era": "2202",
+        "edition": "jeu de base",
+        "canon": "licensed_game",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "behavior": {
+          "archetype": "chaser",
+          "new": false,
+          "status": "ADAPTED_GAMEPLAY",
+          "note": "Réutilise la poursuite existante."
+        },
+        "stats": {
+          "hp": 52,
+          "r": 10,
+          "speed": 58,
+          "damage": 11,
+          "xp": 4
+        },
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "look": {
+          "shape": "blk_disc",
+          "body": "#9aa3a8",
+          "accent": "#f0ead8",
+          "blockout": true
+        },
+        "productionReady": false
+      },
+      {
+        "id": "fr_fte_synth_warden",
+        "name": "Synthétique de combat Warden",
+        "family": "synthetic",
+        "source": "G21",
+        "work": "Aliens: Fireteam Elite",
+        "era": "2202",
+        "edition": "jeu de base",
+        "canon": "licensed_game",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "behavior": {
+          "archetype": "brute",
+          "new": false,
+          "status": "ADAPTED_GAMEPLAY",
+          "note": "Réutilise l'archétype lourd et la garde frontale existants. Nom de rôle à relever dans le jeu.",
+          "guard": true
+        },
+        "stats": {
+          "hp": 120,
+          "r": 12,
+          "speed": 50,
+          "damage": 14,
+          "xp": 8
+        },
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "look": {
+          "shape": "blk_hex",
+          "body": "#3c4650",
+          "accent": "#e8eef2",
+          "blockout": true
+        },
+        "productionReady": false
+      },
+      {
+        "id": "fr_fte_synth_sniper",
+        "name": "Synthétique de combat tireur d'élite",
+        "family": "synthetic",
+        "source": "G21",
+        "work": "Aliens: Fireteam Elite",
+        "era": "2202",
+        "edition": "jeu de base",
+        "canon": "licensed_game",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "behavior": {
+          "archetype": "ranged",
+          "new": false,
+          "status": "ADAPTED_GAMEPLAY",
+          "note": "Réutilise le tir à distance existant ; la portée longue du jeu n'est PAS codée.",
+          "shot": "kinetic",
+          "shotDamage": 12
+        },
+        "stats": {
+          "hp": 36,
+          "r": 9,
+          "speed": 52,
+          "damage": 5,
+          "xp": 5
+        },
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "look": {
+          "shape": "blk_diamond",
+          "body": "#46505a",
+          "accent": "#f2d06a",
+          "blockout": true
+        },
+        "productionReady": false
+      },
+      {
+        "id": "fr_fte_pathogen_popper",
+        "name": "Popper du pathogène",
+        "family": "pathogen",
+        "source": "G21",
+        "work": "Aliens: Fireteam Elite",
+        "era": "2202",
+        "edition": "jeu de base",
+        "canon": "licensed_game",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "behavior": {
+          "archetype": "swarm",
+          "new": false,
+          "status": "ADAPTED_GAMEPLAY",
+          "note": "Nuée au contact (archétype existant) ; l'éclatement à la mort du jeu n'est PAS codé."
+        },
+        "stats": {
+          "hp": 12,
+          "r": 7,
+          "speed": 100,
+          "damage": 5,
+          "xp": 1
+        },
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "look": {
+          "shape": "blk_cluster",
+          "body": "#6a5a70",
+          "accent": "#d9c2e6",
+          "blockout": true
+        },
+        "productionReady": false
+      },
+      {
+        "id": "fr_fte_pathogen_stalker",
+        "name": "Stalker du pathogène",
+        "family": "pathogen",
+        "source": "G21",
+        "work": "Aliens: Fireteam Elite",
+        "era": "2202",
+        "edition": "jeu de base",
+        "canon": "licensed_game",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "behavior": {
+          "archetype": "stalker",
+          "new": false,
+          "status": "ADAPTED_GAMEPLAY",
+          "note": "Réutilise l'embuscade existante."
+        },
+        "stats": {
+          "hp": 42,
+          "r": 10,
+          "speed": 84,
+          "damage": 9,
+          "xp": 4
+        },
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "look": {
+          "shape": "blk_chevron",
+          "body": "#4c4456",
+          "accent": "#c7b0e0",
+          "blockout": true
+        },
+        "productionReady": false
+      },
+      {
+        "id": "fr_fte_pathogen_brute",
+        "name": "Brute du pathogène",
+        "family": "pathogen",
+        "source": "G21",
+        "work": "Aliens: Fireteam Elite",
+        "era": "2202",
+        "edition": "jeu de base",
+        "canon": "licensed_game",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "behavior": {
+          "archetype": "brute",
+          "new": false,
+          "status": "ADAPTED_GAMEPLAY",
+          "note": "Réutilise l'archétype lourd existant."
+        },
+        "stats": {
+          "hp": 125,
+          "r": 14,
+          "speed": 56,
+          "damage": 15,
+          "xp": 8
+        },
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "look": {
+          "shape": "blk_pentagon",
+          "body": "#3e3848",
+          "accent": "#b9a2d6",
+          "blockout": true
+        },
+        "productionReady": false
+      },
+      {
+        "id": "fr_dd_runner",
+        "name": "Coureur (Dark Descent)",
+        "family": "xeno",
+        "source": "G23",
+        "work": "Aliens: Dark Descent",
+        "era": "2198",
+        "edition": "jeu de base",
+        "canon": "licensed_game",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "behavior": {
+          "archetype": "chaser",
+          "new": false,
+          "status": "ADAPTED_GAMEPLAY",
+          "note": "Réutilise la poursuite existante."
+        },
+        "stats": {
+          "hp": 26,
+          "r": 9,
+          "speed": 100,
+          "damage": 7,
+          "xp": 3
+        },
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "look": {
+          "shape": "blk_chevron",
+          "body": "#26302a",
+          "accent": "#a8d0b8",
+          "blockout": true
+        },
+        "productionReady": false
+      },
+      {
+        "id": "fr_dd_crusher",
+        "name": "Crusher (Dark Descent)",
+        "family": "xeno",
+        "source": "G23",
+        "work": "Aliens: Dark Descent",
+        "era": "2198",
+        "edition": "jeu de base",
+        "canon": "licensed_game",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "behavior": {
+          "archetype": "charger",
+          "new": false,
+          "status": "ADAPTED_GAMEPLAY",
+          "note": "Réutilise la charge et la garde frontale existantes.",
+          "guard": true
+        },
+        "stats": {
+          "hp": 140,
+          "r": 15,
+          "speed": 54,
+          "damage": 17,
+          "xp": 9
+        },
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "look": {
+          "shape": "blk_hex",
+          "body": "#1c2622",
+          "accent": "#b4dcc4",
+          "blockout": true
+        },
+        "productionReady": false
+      }
+    ]
+  },
+  "armes": {
+    "newPatterns": [],
+    "eraRule": {
+      "year": 2179,
+      "hadleySources": [
+        "F86",
+        "G13"
+      ]
+    },
+    "entries": [
+      {
+        "id": "weapon_m4ra",
+        "name": "Fusil de combat M4RA",
+        "source": "G13",
+        "work": "Aliens: Colonial Marines (2013)",
+        "era": 2179,
+        "canon": "licensed_game",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "pattern": {
+          "id": "pierce",
+          "new": false,
+          "status": "ADAPTED_GAMEPLAY"
+        },
+        "stats": {
+          "mag": 15,
+          "interval": 22,
+          "reload": 105,
+          "range": 430,
+          "damage": 14,
+          "bonus": 4,
+          "pierce": 1
+        },
+        "passive": "passive_precision",
+        "passiveLabel": "Précision",
+        "evolution": {
+          "weaponId": "weapon_m4ra",
+          "passiveId": "passive_precision",
+          "name": "Tir ajusté"
+        },
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "blockout": {
+          "forme": "bloc",
+          "longueur": 18,
+          "epaisseur": 4,
+          "teinte": "#6f7a64"
+        },
+        "productionReady": false
+      },
+      {
+        "id": "weapon_88mod4",
+        "name": "Pistolet de combat 88 Mod 4",
+        "source": "G13",
+        "work": "Aliens: Colonial Marines (2013)",
+        "era": 2179,
+        "canon": "licensed_game",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "pattern": {
+          "id": "pierce",
+          "new": false,
+          "status": "ADAPTED_GAMEPLAY"
+        },
+        "stats": {
+          "mag": 18,
+          "interval": 17,
+          "reload": 70,
+          "range": 300,
+          "damage": 10,
+          "bonus": 3,
+          "pierce": 0
+        },
+        "passive": "passive_magazine",
+        "passiveLabel": "Chargeur tactique",
+        "evolution": {
+          "weaponId": "weapon_88mod4",
+          "passiveId": "passive_magazine",
+          "name": "Double détente"
+        },
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "blockout": {
+          "forme": "bloc",
+          "longueur": 9,
+          "epaisseur": 4,
+          "teinte": "#858c92"
+        },
+        "productionReady": false
+      },
+      {
+        "id": "weapon_m5_rpg",
+        "name": "Lance-roquettes M5 RPG",
+        "source": "G13",
+        "work": "Aliens: Colonial Marines (2013)",
+        "era": 2179,
+        "canon": "licensed_game",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "pattern": {
+          "id": "rocket",
+          "new": false,
+          "status": "ADAPTED_GAMEPLAY"
+        },
+        "stats": {
+          "mag": 1,
+          "interval": 200,
+          "reload": 230,
+          "range": 400,
+          "damage": 44,
+          "bonus": 9,
+          "blast": 72
+        },
+        "passive": "passive_magazine",
+        "passiveLabel": "Chargeur tactique",
+        "evolution": {
+          "weaponId": "weapon_m5_rpg",
+          "passiveId": "passive_magazine",
+          "name": "Charge creuse"
+        },
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "blockout": {
+          "forme": "tube",
+          "longueur": 20,
+          "epaisseur": 6,
+          "teinte": "#5c6650"
+        },
+        "productionReady": false
+      },
+      {
+        "id": "weapon_kramer_magnum",
+        "name": "Magnum Kramer .50",
+        "source": "G21",
+        "work": "Aliens: Fireteam Elite (2021)",
+        "era": 2202,
+        "canon": "licensed_game",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "pattern": {
+          "id": "pierce",
+          "new": false,
+          "status": "ADAPTED_GAMEPLAY"
+        },
+        "stats": {
+          "mag": 6,
+          "interval": 34,
+          "reload": 110,
+          "range": 340,
+          "damage": 24,
+          "bonus": 6,
+          "pierce": 1
+        },
+        "passive": "passive_precision",
+        "passiveLabel": "Précision",
+        "evolution": {
+          "weaponId": "weapon_kramer_magnum",
+          "passiveId": "passive_precision",
+          "name": "Balle lourde"
+        },
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "blockout": {
+          "forme": "bloc",
+          "longueur": 10,
+          "epaisseur": 5,
+          "teinte": "#9a8f80"
+        },
+        "productionReady": false
+      },
+      {
+        "id": "weapon_kramer_ar",
+        "name": "Fusil d'assaut Kramer",
+        "source": "G21",
+        "work": "Aliens: Fireteam Elite (2021)",
+        "era": 2202,
+        "canon": "licensed_game",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "pattern": {
+          "id": "burst",
+          "new": false,
+          "status": "ADAPTED_GAMEPLAY"
+        },
+        "stats": {
+          "mag": 30,
+          "interval": 22,
+          "reload": 105,
+          "range": 360,
+          "damage": 6,
+          "bonus": 2,
+          "burst": 3
+        },
+        "passive": "passive_stabilizer",
+        "passiveLabel": "Stabilisateur",
+        "evolution": {
+          "weaponId": "weapon_kramer_ar",
+          "passiveId": "passive_stabilizer",
+          "name": "Rafale de contrat"
+        },
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "blockout": {
+          "forme": "bloc",
+          "longueur": 17,
+          "epaisseur": 4,
+          "teinte": "#4e5660"
+        },
+        "productionReady": false
+      },
+      {
+        "id": "weapon_type88_har",
+        "name": "Fusil d'assaut lourd Type 88",
+        "source": "G21",
+        "work": "Aliens: Fireteam Elite (2021)",
+        "era": 2202,
+        "canon": "licensed_game",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "pattern": {
+          "id": "burst",
+          "new": false,
+          "status": "ADAPTED_GAMEPLAY"
+        },
+        "stats": {
+          "mag": 40,
+          "interval": 26,
+          "reload": 130,
+          "range": 380,
+          "damage": 8,
+          "bonus": 2,
+          "burst": 2
+        },
+        "passive": "passive_stabilizer",
+        "passiveLabel": "Stabilisateur",
+        "evolution": {
+          "weaponId": "weapon_type88_har",
+          "passiveId": "passive_stabilizer",
+          "name": "Feu d'appui"
+        },
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "blockout": {
+          "forme": "bloc",
+          "longueur": 19,
+          "epaisseur": 5,
+          "teinte": "#6a5848"
+        },
+        "productionReady": false
+      },
+      {
+        "id": "weapon_m42a3",
+        "name": "Fusil de précision M42A3",
+        "source": "G21",
+        "work": "Aliens: Fireteam Elite (2021)",
+        "era": 2202,
+        "canon": "licensed_game",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "pattern": {
+          "id": "pierce",
+          "new": false,
+          "status": "ADAPTED_GAMEPLAY"
+        },
+        "stats": {
+          "mag": 5,
+          "interval": 70,
+          "reload": 150,
+          "range": 520,
+          "damage": 32,
+          "bonus": 7,
+          "pierce": 3
+        },
+        "passive": "passive_precision",
+        "passiveLabel": "Précision",
+        "evolution": {
+          "weaponId": "weapon_m42a3",
+          "passiveId": "passive_precision",
+          "name": "Tir traversant"
+        },
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "blockout": {
+          "forme": "tube",
+          "longueur": 22,
+          "epaisseur": 3,
+          "teinte": "#7a8a70"
+        },
+        "productionReady": false
+      }
+    ]
+  },
+  "cartes": [
+    {
+      "id": "carte_fermee_nostromo_navette",
+      "missionId": "mission_carte_navette",
+      "name": "Carte fermée : Nostromo, coursives et navette",
+      "place": "Nostromo · coursives et navette de secours Narcissus",
+      "source": "F79",
+      "work": "Alien (1979)",
+      "placeCanon": "canon_film",
+      "scenarioCanon": "ori",
+      "layoutCanon": "ori",
+      "fidelity": "ADAPTED",
+      "faithful": false,
+      "sourceStatus": "to_verify",
+      "verification": "à vérifier sur l'œuvre",
+      "frame": "simulation",
+      "starterWeapon": "weapon_nostromo_incinerator",
+      "hero": null,
+      "objectives": [
+        {
+          "id": "alimentation",
+          "label": "Tableau d’alimentation",
+          "holdSeconds": 40
+        },
+        {
+          "id": "refroidissement",
+          "label": "Vanne de refroidissement",
+          "holdSeconds": 50
+        },
+        {
+          "id": "amarres",
+          "label": "Pupitre des amarres",
+          "holdSeconds": 60
+        }
+      ],
+      "horde": [
+        {
+          "type": "fr_f79_chestburster",
+          "from": 0,
+          "weight": 1
+        },
+        {
+          "type": "fr_big_chap",
+          "from": 60,
+          "weight": 0.2
+        }
+      ],
+      "exitLabel": "NAVETTE",
+      "zones": [
+        "PONT INFÉRIEUR",
+        "SALLE COMMUNE",
+        "COURSIVES TECHNIQUES",
+        "SAS DE LA NAVETTE",
+        "NAVETTE NARCISSUS",
+        "RÉSERVE"
+      ],
+      "rules_status": "tested",
+      "visual_status": "BLOCKOUT",
+      "productionReady": false,
+      "pilot": {
+        "seed": 7,
+        "script": "prototype/contenu-lot2-v142-pilote.mjs",
+        "note": "Preuve de jouabilité déterministe, pas un équilibrage. Pilote propre à cette carte : il marche au chef jusqu’à portée de l’arme de départ (150 px).",
+        "reference": {
+          "state": "won",
+          "seconds": 180,
+          "kills": 157,
+          "level": 5,
+          "minHp": 37,
+          "elites": 1,
+          "bossDefeated": true,
+          "seenTypes": [
+            "elite",
+            "fr_big_chap",
+            "fr_f79_chestburster"
+          ]
+        },
+        "seeds": {
+          "played": [
+            7,
+            1986,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8,
+            9,
+            10,
+            11
+          ],
+          "won": [
+            7,
+            1986,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8,
+            9,
+            10,
+            11
+          ]
+        }
+      }
+    }
+  ]
+}

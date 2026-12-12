@@ -9,6 +9,7 @@ import {ARCHETYPE_CREW_SOURCES} from "./archetypes-v142.mjs";
 // explosif), cone (flammes), melee (arc au contact, étourdit), zone (flaque persistante).
 
 import {ARMES_V142_SOURCES, ARMES_V142_INCENDIARY} from "./armes-v142.mjs";
+import {LOT2_ARMES_SOURCES} from "./contenu-lot2-v142.mjs";
 
 export const NEW_WEAPON_DEFS = Object.freeze({
   weapon_ithaca37: {label: "Fusil à pompe Ithaca 37", source: "F86", canon: "canon_film", sourceStatus: "film_seen", pattern: "spread",
@@ -52,7 +53,8 @@ export const WEAPON_SOURCES = Object.freeze({
   weapon_flare: ["ORI"], weapon_mines: ["ORI"], weapon_em_pulse: ["ORI"], weapon_acid_neutralizer: ["ORI"],
   weapon_f44aa: ["F24"],
   ...Object.fromEntries(Object.entries(NEW_WEAPON_DEFS).map(([id, w]) => [id, [w.source]])),
-  ...ARMES_V142_SOURCES
+  ...ARMES_V142_SOURCES,
+  ...LOT2_ARMES_SOURCES
 });
 export const INCENDIARY_WEAPONS = Object.freeze(Object.keys(WEAPON_SOURCES).filter(id => id === "weapon_m240" || NEW_WEAPON_DEFS[id]?.pattern === "cone" || id === "weapon_molotov" || ARMES_V142_INCENDIARY.includes(id)));
 

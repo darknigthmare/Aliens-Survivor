@@ -5,7 +5,7 @@
 // « Simulation » : Survies de film, Route de la Betty, Archives et expéditions hors de Hadley.
 // « Après le film » : campagne « Après » (période du jeu sous licence de 2013), escouade originale.
 
-import {CLOSED_MISSIONS} from "./cartes-fermees-v142.mjs";
+import {CLOSED_MISSIONS_ALL as CLOSED_MISSIONS} from "./cartes-fermees-v142.mjs";
 
 export const FRAMES = Object.freeze({
   film: Object.freeze({id: "film", label: "Le film",

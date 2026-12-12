@@ -40,6 +40,7 @@ import {filmLayoutFor,filmLayoutGrid} from "./film-layouts.mjs";
 import {ROSTER_STATS,isRoster,rosterRuntime,rosterConcealed,rosterHurtFactor,stepRoster,FILM_SURVIVALS,isFilmSurvival,filmType,filmBase,archiveRosterType,ROSTER_PREFIX} from "./franchise-roster.mjs";
 import {NEW_WEAPON_DEFS} from "./franchise-arsenal.mjs";
 import {ARMES_V142_DEFS} from "./armes-v142.mjs";
+import {LOT2_ARMES_DEFS,lot2ArchiveType} from "./contenu-lot2-v142.mjs";
 import {factionSquadFor,spawnFactionSquad} from "./archetypes-v142.mjs";
 import {crewAllowedIn,weaponAllowedIn,starterWeapon} from "./survival.mjs";
 export const EGG_HATCH_TICKS = 75;
@@ -91,7 +92,8 @@ export const WEAPON_DEFS=Object.freeze({
   // v1.25 : armes manquantes des films et des jeux licenciés (franchise-arsenal.mjs).
   ...NEW_WEAPON_DEFS,
   // v1.42 : lot « Armes » (BL-LORE-22, armes-v142.mjs). Visuel BLOCKOUT.
-  ...ARMES_V142_DEFS
+  ...ARMES_V142_DEFS,
+  ...LOT2_ARMES_DEFS // second lot (contenu-lot2-v142.mjs). Visuel BLOCKOUT.
 });
 const batonDefinition=Object.freeze({label:"Matraque électrique",mag:0});
 export const weaponDefinition=id=>id===BATON ? batonDefinition : WEAPON_DEFS[id];
@@ -1854,7 +1856,7 @@ export function step(s,input={}){
     let archiveRolls=null;
     const kind=isFilmSurvival(s.missionId)?filmType(s.missionId,seconds,roll,eggsLive,eggCap(seconds,longRun)):
       singleContinuity(s.missionId)?f86Type(seconds,roll,eggsLive,alarm,longRun):
-      archiveRoll<.3?archiveRosterType(...(archiveRolls=[random(s),random(s)]),seconds):type;
+      archiveRoll<.3?lot2ArchiveType(s.missionId,...(archiveRolls=[random(s),random(s)]),seconds)??archiveRosterType(...archiveRolls,seconds):type; // second lot : mêmes deux tirages
     // BL-LORE-22 : dans les Archives (cadre « Simulation »), une part des tirages du registre fait naître une
     // escouade de faction humaine (archetypes-v142.mjs). Mêmes deux tirages : la suite aléatoire est inchangée.
     const squad=archiveRolls?factionSquadFor(s.missionId,archiveRolls[0],archiveRolls[1]):null;

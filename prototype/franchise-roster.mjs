@@ -120,10 +120,11 @@ export const ALL_ROSTER = Object.freeze([...ROSTER, ...CASTES]);
 export const ALL_ROSTER_IDS = Object.freeze([...ROSTER.map(r => r.id), ...CASTE_IDS]);
 // BL-LORE-22 : les factions humaines par rôle (archetypes-v142.mjs) partagent le comportement, les statistiques
 // et le dessin du registre, sans entrer dans ROSTER, ROSTER_IDS ni ALL_ROSTER (tirages inchangés).
-const WITH_FACTIONS = Object.freeze([...ALL_ROSTER, ...FACTION_ROSTER]);
+const WITH_FACTIONS = Object.freeze([...ALL_ROSTER, ...FACTION_ROSTER, ...LOT2_CASTES]); // + second lot (contenu-lot2-v142.mjs)
 export const ROSTER_BY_ID = Object.freeze(Object.fromEntries(WITH_FACTIONS.map(r => [r.id, r])));
 import {stepSquad} from "./human-squad.mjs";
 import {FACTION_ROSTER} from "./archetypes-v142.mjs";
+import {LOT2_CASTES,lot2FilmHorde} from "./contenu-lot2-v142.mjs";
 export const ROSTER_IDS = Object.freeze(ROSTER.map(r => r.id));
 export const isRoster = type => Object.hasOwn(ROSTER_BY_ID, type);
 export const rosterFamily = type => ROSTER_BY_ID[type]?.family ?? null;
@@ -260,7 +261,7 @@ const FILM_SURVIVALS_V125 = Object.freeze({
     horde: [{type: "fr_romulus_warrior", from: 0, weight: 1}, {type: "hugger", from: 0, weight: .35}, {type: "egg", from: 180, weight: .1}, {type: "fr_andy_reprogrammed", from: 600, weight: .03}, {type: "fr_rook", from: 900, weight: .03}]}
 });
 // v1.42 : les castes de film rejoignent la horde de leur film, en fin de liste (tirages antérieurs inchangés).
-export const FILM_SURVIVALS = Object.freeze(Object.fromEntries(Object.entries(FILM_SURVIVALS_V125).map(([id, m]) => [id, {...m, horde: [...m.horde, ...casteFilmHorde(m.film)]}])));
+export const FILM_SURVIVALS = Object.freeze(Object.fromEntries(Object.entries(FILM_SURVIVALS_V125).map(([id, m]) => [id, {...m, horde: [...m.horde, ...casteFilmHorde(m.film), ...lot2FilmHorde(m.film)]}])));
 export const FILM_MISSIONS = Object.freeze(Object.keys(FILM_SURVIVALS));
 export const isFilmSurvival = missionId => Object.hasOwn(FILM_SURVIVALS, missionId);
 export const filmOf = missionId => FILM_SURVIVALS[missionId]?.film ?? null;
