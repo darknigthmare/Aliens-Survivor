@@ -1,7 +1,7 @@
 // Rendu BLOCKOUT des cartes fermées v1.42 (BL-LORE-23). Formes ORIGINALES simples dessinées par code :
 // aplats, hachures, rectangles. Aucun décor des œuvres n'est reproduit ; statut visuel : BLOCKOUT.
 // Fonctions pures sur un contexte Canvas 2D ; aucune image, aucun accès au document.
-import {CLOSED_MAPS} from "./cartes-fermees-v142.mjs";
+import {CLOSED_MAPS, closedDef} from "./cartes-fermees-v142.mjs";
 
 const TILE = 32;
 export const CLOSED_ART_STATUS = "BLOCKOUT";
@@ -30,7 +30,7 @@ export function drawClosedTile(target, grid, cols, x, y, missionId) {
 
 // Décor vivant : noms des salles, blocs d'encombrement, sas fermés, balises d'objectif, mention BLOCKOUT.
 export function drawClosedMap(ctx, run) {
-  const def = CLOSED_MAPS[run.missionId], pal = closedPalette(run.missionId), c = run.closed;
+  const def = closedDef(run), pal = closedPalette(run.missionId), c = run.closed;
   ctx.save();
   ctx.font = "13px monospace"; ctx.textAlign = "left"; ctx.fillStyle = pal.label;
   for (const z of def.zones) ctx.fillText(z.label, z.rect[0] * TILE + 10, z.rect[1] * TILE + 20);

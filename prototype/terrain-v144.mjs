@@ -273,7 +273,7 @@ export function terrainDepuisGrille(s, sources = {}) {
 // remplace le descripteur dérivé (le plan en quartiers fournit le sien).
 export function terrainCreer(s, options = {}, sources = () => ({}), plan = null) {
   const reglage = options.terrain ?? parDefaut;
-  if (!reglage || !terrainAdmis(s.missionId, s.rules)) return null;
+  if (!reglage || !(terrainAdmis(s.missionId, s.rules) || (plan && s.quartiers))) return null; // un plan en quartiers porte son terrain
   const t = reglage === true ? (plan ? plan(s) : terrainDepuisGrille(s, sources())) : typeof reglage === "function" ? reglage(s) : reglage;
   if (!t) return null;
   const refus = terrainDescripteurRefus(t, s.grid);
@@ -556,7 +556,7 @@ export function terrainValide(d) {
   const k = d.terrain;
   if (k === null) return true;
   if (!cles(k, "appuis,bouches,conduites,cuves,flaques,generateurs,portes,quartiers,rng,sentinelles")) return false;
-  if (!terrainAdmis(d.missionId, d.rules) || !entier(d.tick) || !entier(k.rng) || k.rng < 1 || k.rng > 0xffffffff) return false;
+  if (!(terrainAdmis(d.missionId, d.rules) || d.quartiers) || !entier(d.tick) || !entier(k.rng) || k.rng < 1 || k.rng > 0xffffffff) return false;
   const grille = grilleDe(d), pixel = v => objet(v) && Number.isFinite(v.x) && Number.isFinite(v.y) && v.x >= 0 && v.x < grille.COLS * TILE && v.y >= 0 && v.y < grille.ROWS * TILE;
   const nu = (liste, champs) => Array.isArray(liste) && liste.map(o => objet(o) ? Object.fromEntries(champs.filter(c => c !== "largeur" || Object.hasOwn(o, c)).map(c => [c, o[c]])) : null);
   const statique = {quartiers: k.quartiers, portes: nu(k.portes, ["x", "y", "axe", "quartier", "largeur"]), bouches: nu(k.bouches, ["x", "y", "quartier"]),

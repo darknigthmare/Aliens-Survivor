@@ -73,7 +73,7 @@ import {dessinerButin, butinLignes} from "./survie-butin-v143.mjs";
 import {avisContratVerrouille,canalCarteFermee,dessinerFlecheObjectif,titreContrat,indiceOperateurs,afficherIndiceOperateurs} from "./lisibilite-v143.mjs"; // v1.43 : lisibilité (bible 178 §8)
 import {ARCHETYPE_EQUIPMENT} from "./archetypes-v142.mjs";
 import {dessinerPurge} from "./survie-purge-v143.mjs";
-import {activerGenre2Vue,dessinerGenre2,dessinerGenre2Ecran,panneauGenre2,genre2Lignes} from "./survie-genre2-v143.mjs";import {courteDuree} from "./survie-courte-v143.mjs";import {runScore as scoreGenre2} from "./meta.mjs";activerGenre2Vue();import {grilleDe} from "./grille-v144.mjs";import {activerQuartiersVue,dessinerCaseQuartier,dessinerQuartiers} from "./quartiers-v144.mjs";activerQuartiersVue(); /* v1.44 : plan en quartiers, &plan=ancien pour l’ancien */ // v1.43, second lot
+import {activerGenre2Vue,dessinerGenre2,dessinerGenre2Ecran,panneauGenre2,genre2Lignes} from "./survie-genre2-v143.mjs";import {courteDuree} from "./survie-courte-v143.mjs";import {runScore as scoreGenre2} from "./meta.mjs";activerGenre2Vue();import {grilleDe} from "./grille-v144.mjs";import {activerQuartiersVue,dessinerCaseQuartier,dessinerQuartiers} from "./quartiers-v144.mjs";activerQuartiersVue();import {activerQuartiersCartesVue} from "./quartiers-cartes-v144.mjs";activerQuartiersCartesVue(); /* v1.44 : plan en quartiers, &plan=ancien pour l’ancien */ // v1.43, second lot
 import {activerTerrainVue,terrainEntree,dessinerTerrain,dessinerTerrainEcran} from "./terrain-v144.mjs";activerTerrainVue(); // v1.44 : terrain utilisable (touche T)
 
 import {drawAcid, loadAcidSprites} from "./acid.mjs";
@@ -986,8 +986,8 @@ function render(){
     for(let y=bounds.y0;y<bounds.y1;y++)for(let x=bounds.x0;x<bounds.x1;x++){
       if(station)drawStationTile(target,s.grid,COLS,x,y,stationSprites);
       else if(brood)drawBroodTile(target,s.grid,COLS,x,y,broodSprites);
+      else if(s.quartiers)dessinerCaseQuartier(target,s,x,y); // v1.44 : sols par grammaire (BLOCKOUT), Hadley et cartes fermées
       else if(s.closed)drawClosedTile(target,s.grid,COLS,x,y,s.missionId); // v1.42 : carte fermée, tuiles BLOCKOUT.
-      else if(s.quartiers)dessinerCaseQuartier(target,s,x,y); // v1.44 : sols par grammaire (BLOCKOUT)
       else if(filmDef)drawFilmTile(target,s.grid,COLS,x,y,filmDef);
       else drawDeckTile(target,s.grid[y*COLS+x],x,y,hangarSprites);
     }

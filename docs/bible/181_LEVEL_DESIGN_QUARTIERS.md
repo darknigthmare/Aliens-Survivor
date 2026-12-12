@@ -1,6 +1,6 @@
 # 181 — Level design : quartiers, zones qui s'ouvrent, terrain utilisable
 
-Statut : décidé le 12 décembre 2026 ; Hadley et le terrain sont codés (§8), les autres cartes non. Rien de ce chapitre n'est encore joué ni vu en navigateur. Valeurs provisoires, visuel BLOCKOUT. Il applique les décisions 57 à 60 du [chapitre 175 §7](175_AUDIT_LORE_CONCEPT_V141.md) et prolonge le [chapitre 18](18_PROCEDURAL_LEVEL_DESIGN.md).
+Statut : décidé le 12 décembre 2026 ; Hadley, le terrain (§8) et les quatre cartes fermées (§10) sont codés ; Survies de film, cartes sans fin et campagnes ne le sont pas. Rien de ce chapitre n'est encore joué ni vu en navigateur. Valeurs provisoires, visuel BLOCKOUT. Il applique les décisions 57 à 60 du [chapitre 175 §7](175_AUDIT_LORE_CONCEPT_V141.md) et prolonge le [chapitre 18](18_PROCEDURAL_LEVEL_DESIGN.md).
 
 ## 1. Constat de départ
 
@@ -80,7 +80,7 @@ Ordre de travail : Hadley d'abord (cinq quartiers), puis les quatre cartes ferm�
 
 ## 8. État du code (12 décembre 2026)
 
-Codé et testé hors navigateur (1 576 tests, 73 validateurs). **Rien n'a été vu à l'écran ni joué.**
+Codé et testé hors navigateur (1 590 tests, 74 validateurs avec le §10). **Rien n'a été vu à l'écran ni joué.**
 
 **Plan de Hadley en quartiers** (`prototype/quartiers-v144.mjs`, registre `data/level-quartiers.v144.json`) :
 
@@ -133,8 +133,26 @@ Défauts relevés (aucun bloquant), non corrigés :
 
 Constat du rédacteur sur trois captures (noyau, porte scellée, processeur) : le nouveau plan est un damier nu aux murs noirs, sans le décor de l'ancien avant-poste ; il est nettement moins habillé que la carte qu'il remplace par défaut.
 
-## 10. Reste ouvert
+## 10. Cartes fermées en quartiers (12 décembre 2026)
+
+Module `prototype/quartiers-cartes-v144.mjs`, registre `data/level-quartiers-cartes.v144.json`. Codé et testé hors navigateur ; **rien vu à l'écran, aucune victoire rejouée sur ces plans**.
+
+| Carte | Taille | Noyau | Quartier 2 | Quartier 3 | Extraction |
+| --- | --- | --- | --- | --- | --- |
+| Sulaco | 96 × 64 | hangar | coursives et armurerie | baie d'hypersommeil (éteinte) | retour au hangar |
+| Fiorina 161 | 104 × 70 | réfectoire | quartiers et infirmerie | fonderie (dédale, éteinte) | monte-charge de la fonderie |
+| Betty et Auriga | 96 × 58 | pont de la Betty | soute | coursives de l'Auriga (dédale, éteintes) | retour au pont |
+| Nostromo | 88 × 58 | pont et mess | coursives et conduits (dédale) | salle des machines (éteinte) | retour au pont |
+
+- La balise tenue dans un quartier ouvre les deux sas du suivant ; une minute limite les ouvre aussi, à **5:00 et 10:00**, annoncée 30 s avant.
+- La structure v1.42 est gardée : trois balises, deux élites, chef au dernier maintien, extraction, même horde et même arme de départ. Les libellés des balises ont été réécrits pour suivre l'ordre des quartiers : **à valider**.
+- 1 000 graines valides par carte, sans repli ; une vingtaine de cas négatifs par carte.
+- Nouveau plan par défaut dans la vue, ancien plan par `&plan=ancien`. Le pilote des cartes fermées et les registres v1.42 ne changent pas.
+
+Limites : hangar, soute et salle des machines empruntent la grammaire « extérieur », faute de grammaire de grand hall ; les palettes et tuiles v1.42 de ces cartes ne servent pas sur le nouveau plan ; les règles de terrain n'y sont pas rejouées (seules la création, l'ouverture d'un quartier et la reprise le sont) ; une bouche soudée n'arrête pas la horde ordinaire.
+
+## 11. Reste ouvert
 
 - Corriger les défauts du §9 et voir ce qui ne l'a pas été ; habiller le nouveau plan.
-- Les autres cartes de la décision 60 : cartes fermées, Survies de film, cartes sans fin, campagnes.
+- Les autres cartes de la décision 60 : Survies de film, cartes sans fin, campagnes.
 - Tout réglage chiffré attend un test de jeu.

@@ -79,15 +79,17 @@ export function quartiersGraine(seed, essai = 0) {
   x ^= x >>> 16; x = Math.imul(x, 0x7feb352d) >>> 0; x ^= x >>> 15;
   return (x >>> 0) || 1;
 }
-const generateur = g => () => { let x = g >>> 0; x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; g = (x >>> 0) || 1; return g / 4294967296; };
+export const generateur = g => () => { let x = g >>> 0; x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; g = (x >>> 0) || 1; return g / 4294967296; };
 
 // ---- Construction d'un plan -----------------------------------------------------------------------------
-function construire(tirer) {
-  const G = new Uint8Array(N), Z = new Uint8Array(N);
+// Atelier de plan : grille, listes du descripteur de terrain et outils de construction (bloc de vie, dédale,
+// sites). Il sert au plan de Hadley et aux plans des cartes fermées (quartiers-cartes-v144.mjs) ; l'ordre des
+// tirages du plan de Hadley est inchangé. `DEFS` : quartiers du plan ; `occupe` : cases déjà prises (ancres).
+export function atelierDePlan(tirer, COLS, ROWS, DEFS, occupe) {
+  const N = COLS * ROWS, G = new Uint8Array(N), Z = new Uint8Array(N);
   const salles = [], portes = [], bouches = [], cuves = [], conduites = [], generateurs = [], appuis = [], semis = [], casiers = [];
   // Toute porte du plan ferme un passage de `largeur` cases, centré sur (x,y) le long de son axe.
   const largeur = QUARTIERS.largeurPorte;
-  const occupe = [DEPART, RELAIS, SORTIE, ...ARCHIVES.map(a => [a[1], a[2]]), ...SAS_DEFS.map(a => a.commande)];
   const ent = n => Math.floor(tirer() * n);
   const melanger = a => { for (let i = a.length - 1; i > 0; i--) { const j = ent(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const creuser = (k, x, y, w, h) => { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) { G[j * COLS + i] = 1; Z[j * COLS + i] = k + 1; } };
@@ -108,7 +110,7 @@ function construire(tirer) {
     occupe.push(...pris);
     return pris;
   };
-  const id = k => QUARTIER_DEFS[k].id;
+  const id = k => DEFS[k].id;
 
   // -- Bloc de vie : un treillis de couloirs de trois cases (anneau compris) dessert des îlots de pièces.
   const coupe1 = (debut, longueur) => { // découpe une longueur en tronçons de 4 à 9 cases, cloisons d'une case
@@ -174,6 +176,64 @@ function construire(tirer) {
     for (const p of melanger([...pieces]).slice(0, n)) { const t = [p.x + p.w - 2, p.y + 1]; bouches.push({x: t[0], y: t[1], quartier: id(k)}); occupe.push(t); }
   };
 
+  // -- Dédale industriel : coursives de trois cases sur un treillis de ni × nj nœuds espacés de six cases.
+  // `ancres` : nœuds [i, j] qu'aucun hall ne recouvre et qui ne reçoivent pas de bouche. `hall(x, y, n)` est
+  // appelé pour chaque hall de 9 × 9 cases, déjà creusé et inscrit comme salle.
+  function dedale(k, {x0, y0, ni: NI, nj: NJ, ancres: fixes, halls: voulus = 2, bouches: nb = 3, conduites: nc = 6, hall}) {
+    const nx = i => x0 + 6 * i, ny = j => y0 + 6 * j, cle = (i, j) => j * NI + i;
+    const ancres = new Set(fixes.map(([i, j]) => cle(i, j)));
+    const halls = [];
+    for (let e = 0; e < 60 && halls.length < voulus; e++) {
+      const i = ent(NI - 1), j = ent(NJ - 1), coins = [cle(i, j), cle(i + 1, j), cle(i, j + 1), cle(i + 1, j + 1)];
+      if (coins.some(c => ancres.has(c)) || halls.some(h => Math.abs(h.i - i) < 3 && Math.abs(h.j - j) < 3)) continue;
+      halls.push({i, j, coins});
+    }
+    const groupe = Array.from({length: NI * NJ}, (_, n) => n), racine = n => { while (groupe[n] !== n) n = groupe[n] = groupe[groupe[n]]; return n; };
+    const hallDe = new Map();
+    halls.forEach((h, n) => { for (const c of h.coins) { hallDe.set(c, n); groupe[racine(c)] = racine(h.coins[0]); } });
+    const aretes = [];
+    for (let j = 0; j < NJ; j++) for (let i = 0; i < NI; i++) {
+      if (i + 1 < NI) aretes.push([cle(i, j), cle(i + 1, j)]);
+      if (j + 1 < NJ) aretes.push([cle(i, j), cle(i, j + 1)]);
+    }
+    const interne = ([a, b]) => hallDe.has(a) && hallDe.get(a) === hallDe.get(b);
+    const libres = melanger(aretes.filter(a => !interne(a))), choisies = [], reste = [];
+    for (const a of libres) { const ra = racine(a[0]), rb = racine(a[1]); if (ra !== rb) { groupe[ra] = rb; choisies.push(a); } else reste.push(a); }
+    for (let n = reste.length - 1; n >= 0; n--) if (tirer() < .25) choisies.push(reste.splice(n, 1)[0]);
+    // Aucune impasse : tout nœud isolé au bout d'une coursive, et tout hall à une seule issue, reçoit une arête de plus.
+    const unite = c => hallDe.has(c) ? "h" + hallDe.get(c) : c;
+    for (let tour = 0; tour < 8; tour++) {
+      const degre = new Map();
+      for (const [a, b] of choisies) for (const u of [unite(a), unite(b)]) degre.set(u, (degre.get(u) ?? 0) + 1);
+      const pauvres = new Set([...degre].filter(([, d]) => d < 2).map(([u]) => u));
+      if (!pauvres.size) break;
+      for (const u of pauvres) {
+        const n = reste.findIndex(([a, b]) => unite(a) === u || unite(b) === u);
+        if (n >= 0) choisies.push(reste.splice(n, 1)[0]);
+      }
+    }
+    for (let j = 0; j < NJ; j++) for (let i = 0; i < NI; i++) creuser(k, nx(i), ny(j), 3, 3);
+    for (const [a, b] of choisies) {
+      const i = a % NI, j = Math.floor(a / NI);
+      if (b === a + 1) creuser(k, nx(i) + 3, ny(j), 3, 3); else creuser(k, nx(i), ny(j) + 3, 3, 3);
+    }
+    halls.forEach((h, n) => { const x = nx(h.i), y = ny(h.j); creuser(k, x, y, 9, 9); salles.push({quartier: k, x, y, w: 9, h: 9}); hall(x, y, n); });
+    const noeuds = [];
+    for (let j = 0; j < NJ; j++) for (let i = 0; i < NI; i++) { semis.push([k, nx(i) + 1, ny(j) + 1]); if (!ancres.has(cle(i, j)) && !hallDe.has(cle(i, j))) noeuds.push([nx(i) + 1, ny(j) + 1]); }
+    for (const t of melanger(noeuds).slice(0, nb)) { bouches.push({x: t[0], y: t[1], quartier: id(k)}); occupe.push(t); }
+    for (const [a, b] of melanger(choisies.filter(([a, b]) => !hallDe.has(a) && !hallDe.has(b))).slice(0, nc)) {
+      const i = a % NI, j = Math.floor(a / NI);
+      conduites.push(b === a + 1 ? {x: nx(i) + 4, y: ny(j), dx: 0, dy: 1, quartier: id(k)} : {x: nx(i), y: ny(j) + 4, dx: 1, dy: 0, quartier: id(k)});
+    }
+  }
+  return {G, Z, salles, portes, bouches, cuves, conduites, generateurs, appuis, semis, casiers, occupe, largeur, ent, melanger, creuser, murer, degage, sites, id, bloc, bouchesDe, dedale};
+}
+
+// ---- Plan de Hadley --------------------------------------------------------------------------------------
+function construire(tirer) {
+  const {G, Z, salles, portes, bouches, cuves, conduites, generateurs, appuis, semis, casiers, occupe, largeur, ent, melanger, creuser, murer, degage, sites, id, bloc, bouchesDe, dedale} =
+    atelierDePlan(tirer, COLS, ROWS, QUARTIER_DEFS, [DEPART, RELAIS, SORTIE, ...ARCHIVES.map(a => [a[1], a[2]]), ...SAS_DEFS.map(a => a.commande)]);
+
   // 0. Bloc des opérations (noyau) : anneau, croix centrale, quatre îlots. Le poste de contrôle est fixe.
   const noyau = bloc(0, QUARTIER_DEFS[0].cases, [62], [21], (a, b) => a === 0 && b === 0 ? {fixe: true, cotes: ["E", "S"], id: "poste_controle", nom: "Poste de contrôle"} : null);
   bouchesDe(0, noyau, 2);
@@ -214,59 +274,11 @@ function construire(tirer) {
   for (let y = 51; y < 84; y += 7) for (let x = 7; x < 80; x += 7) semis.push([2, x, y]);
 
   // 3. Processeur atmosphérique : dédale de coursives de trois cases sur un treillis de 7 × 8 nœuds.
-  {
-    const X0 = 84, Y0 = 5, NI = 7, NJ = 8, nx = i => X0 + 6 * i, ny = j => Y0 + 6 * j, cle = (i, j) => j * NI + i;
-    const ancres = new Set([cle(0, 3), cle(0, 7), cle(3, 7), cle(6, 0)]);
-    const halls = [];
-    for (let e = 0; e < 60 && halls.length < 2; e++) {
-      const i = ent(NI - 1), j = ent(NJ - 1), coins = [cle(i, j), cle(i + 1, j), cle(i, j + 1), cle(i + 1, j + 1)];
-      if (coins.some(c => ancres.has(c)) || halls.some(h => Math.abs(h.i - i) < 3 && Math.abs(h.j - j) < 3)) continue;
-      halls.push({i, j, coins});
-    }
-    const groupe = Array.from({length: NI * NJ}, (_, n) => n), racine = n => { while (groupe[n] !== n) n = groupe[n] = groupe[groupe[n]]; return n; };
-    const hallDe = new Map();
-    halls.forEach((h, n) => { for (const c of h.coins) { hallDe.set(c, n); groupe[racine(c)] = racine(h.coins[0]); } });
-    const aretes = [];
-    for (let j = 0; j < NJ; j++) for (let i = 0; i < NI; i++) {
-      if (i + 1 < NI) aretes.push([cle(i, j), cle(i + 1, j)]);
-      if (j + 1 < NJ) aretes.push([cle(i, j), cle(i, j + 1)]);
-    }
-    const interne = ([a, b]) => hallDe.has(a) && hallDe.get(a) === hallDe.get(b);
-    const libres = melanger(aretes.filter(a => !interne(a))), choisies = [], reste = [];
-    for (const a of libres) { const ra = racine(a[0]), rb = racine(a[1]); if (ra !== rb) { groupe[ra] = rb; choisies.push(a); } else reste.push(a); }
-    for (let n = reste.length - 1; n >= 0; n--) if (tirer() < .25) choisies.push(reste.splice(n, 1)[0]);
-    // Aucune impasse : tout nœud isolé au bout d'une coursive, et tout hall à une seule issue, reçoit une arête de plus.
-    const unite = c => hallDe.has(c) ? "h" + hallDe.get(c) : c;
-    for (let tour = 0; tour < 8; tour++) {
-      const degre = new Map();
-      for (const [a, b] of choisies) for (const u of [unite(a), unite(b)]) degre.set(u, (degre.get(u) ?? 0) + 1);
-      const pauvres = new Set([...degre].filter(([, d]) => d < 2).map(([u]) => u));
-      if (!pauvres.size) break;
-      for (const u of pauvres) {
-        const n = reste.findIndex(([a, b]) => unite(a) === u || unite(b) === u);
-        if (n >= 0) choisies.push(reste.splice(n, 1)[0]);
-      }
-    }
-    for (let j = 0; j < NJ; j++) for (let i = 0; i < NI; i++) creuser(3, nx(i), ny(j), 3, 3);
-    for (const [a, b] of choisies) {
-      const i = a % NI, j = Math.floor(a / NI);
-      if (b === a + 1) creuser(3, nx(i) + 3, ny(j), 3, 3); else creuser(3, nx(i), ny(j) + 3, 3, 3);
-    }
-    creuser(3, 102, 50, 3, 1); // la coursive rejoint le sas de la ruche
-    halls.forEach((h, n) => {
-      const x = nx(h.i), y = ny(h.j);
-      creuser(3, x, y, 9, 9); salles.push({quartier: 3, x, y, w: 9, h: 9});
-      if (n === 0) { appuis.push({id: "armurerie", nom: "Armurerie", x, y, w: 9, h: 9, socle: [x + 2, y + 4], quartier: id(3)}); occupe.push([x + 4, y + 4], [x + 2, y + 4]); }
-      else { generateurs.push({x: x + 4, y: y + 4, quartier: id(3)}); occupe.push([x + 4, y + 4]); }
-    });
-    const noeuds = [];
-    for (let j = 0; j < NJ; j++) for (let i = 0; i < NI; i++) { semis.push([3, nx(i) + 1, ny(j) + 1]); if (!ancres.has(cle(i, j)) && !hallDe.has(cle(i, j))) noeuds.push([nx(i) + 1, ny(j) + 1]); }
-    for (const t of melanger(noeuds).slice(0, 3)) { bouches.push({x: t[0], y: t[1], quartier: id(3)}); occupe.push(t); }
-    for (const [a, b] of melanger(choisies.filter(([a, b]) => !hallDe.has(a) && !hallDe.has(b))).slice(0, 6)) {
-      const i = a % NI, j = Math.floor(a / NI);
-      conduites.push(b === a + 1 ? {x: nx(i) + 4, y: ny(j), dx: 0, dy: 1, quartier: id(3)} : {x: nx(i), y: ny(j) + 4, dx: 1, dy: 0, quartier: id(3)});
-    }
-  }
+  dedale(3, {x0: 84, y0: 5, ni: 7, nj: 8, ancres: [[0, 3], [0, 7], [3, 7], [6, 0]], hall: (x, y, n) => {
+    if (n === 0) { appuis.push({id: "armurerie", nom: "Armurerie", x, y, w: 9, h: 9, socle: [x + 2, y + 4], quartier: id(3)}); occupe.push([x + 4, y + 4], [x + 2, y + 4]); }
+    else { generateurs.push({x: x + 4, y: y + 4, quartier: id(3)}); occupe.push([x + 4, y + 4]); }
+  }});
+  creuser(3, 102, 50, 3, 1); // la coursive rejoint le sas de la ruche
 
   // 4. Ruche : chambres irrégulières reliées par des galeries, colonnes de résine. Ni porte ni générateur.
   {
@@ -350,56 +362,60 @@ function construire(tirer) {
 }
 
 // ---- Grille selon les sas ouverts -----------------------------------------------------------------------
-// `ouverts` : quatre booléens, pour les quartiers 1 à 4. Un quartier fermé est entièrement muré, sas compris.
+// `ouverts` : un booléen par quartier hors noyau (quatre à Hadley). Un quartier fermé est entièrement muré, sas compris.
 export function grilleDuPlan(plan, ouverts) {
-  const g = new Uint8Array(N), {base, zone} = plan;
-  for (let i = 0; i < N; i++) if (base[i] && (zone[i] === 1 || ouverts[zone[i] - 2])) g[i] = 1;
+  const {base, zone} = plan, g = new Uint8Array(base.length);
+  for (let i = 0; i < base.length; i++) if (base[i] && (zone[i] === 1 || ouverts[zone[i] - 2])) g[i] = 1;
   return g;
 }
+// Quartiers d'un plan : ceux de Hadley, ou ceux que le plan porte (cartes fermées : plan.defs, plan.sortieQuartier).
+const defsDe = plan => plan.defs ?? QUARTIER_DEFS;
 
 // ---- Validation (bible 181 §7) --------------------------------------------------------------------------
-const grand = (g, x, y) => x > 0 && y > 0 && x < COLS - 1 && y < ROWS - 1 && g[y * COLS + x] && g[(y - 1) * COLS + x - 1] &&
-  g[(y - 1) * COLS + x + 1] && g[(y + 1) * COLS + x - 1] && g[(y + 1) * COLS + x + 1];
-const plein = (g, x, y) => { for (let j = y - 1; j <= y + 1; j++) for (let i = x - 1; i <= x + 1; i++) if (i < 0 || j < 0 || i >= COLS || j >= ROWS || !g[j * COLS + i]) return false; return true; };
-function atteint(g, [sx, sy], large) {
-  const vu = new Uint8Array(N), ok = (x, y) => large ? grand(g, x, y) : g[y * COLS + x] === 1;
+// La taille de grille est celle du plan (plan.cols, plan.rows) ; par défaut, celle de Hadley.
+const grand = (g, x, y, C = COLS, R = ROWS) => x > 0 && y > 0 && x < C - 1 && y < R - 1 && g[y * C + x] && g[(y - 1) * C + x - 1] &&
+  g[(y - 1) * C + x + 1] && g[(y + 1) * C + x - 1] && g[(y + 1) * C + x + 1];
+const plein = (g, x, y, C = COLS, R = ROWS) => { for (let j = y - 1; j <= y + 1; j++) for (let i = x - 1; i <= x + 1; i++) if (i < 0 || j < 0 || i >= C || j >= R || !g[j * C + i]) return false; return true; };
+function atteint(g, [sx, sy], large, C = COLS, R = ROWS) {
+  const N = C * R, vu = new Uint8Array(N), ok = (x, y) => large ? grand(g, x, y, C, R) : g[y * C + x] === 1;
   if (!ok(sx, sy)) return vu;
   const file = new Int32Array(N); let fin = 0;
-  file[fin++] = sy * COLS + sx; vu[sy * COLS + sx] = 1;
+  file[fin++] = sy * C + sx; vu[sy * C + sx] = 1;
   for (let tete = 0; tete < fin; tete++) {
-    const i = file[tete], x = i % COLS, y = (i - x) / COLS;
+    const i = file[tete], x = i % C, y = (i - x) / C;
     if (x > 0 && !vu[i - 1] && ok(x - 1, y)) { vu[i - 1] = 1; file[fin++] = i - 1; }
-    if (x < COLS - 1 && !vu[i + 1] && ok(x + 1, y)) { vu[i + 1] = 1; file[fin++] = i + 1; }
-    if (y > 0 && !vu[i - COLS] && ok(x, y - 1)) { vu[i - COLS] = 1; file[fin++] = i - COLS; }
-    if (y < ROWS - 1 && !vu[i + COLS] && ok(x, y + 1)) { vu[i + COLS] = 1; file[fin++] = i + COLS; }
+    if (x < C - 1 && !vu[i + 1] && ok(x + 1, y)) { vu[i + 1] = 1; file[fin++] = i + 1; }
+    if (y > 0 && !vu[i - C] && ok(x, y - 1)) { vu[i - C] = 1; file[fin++] = i - C; }
+    if (y < R - 1 && !vu[i + C] && ok(x, y + 1)) { vu[i + C] = 1; file[fin++] = i + C; }
   }
   return vu;
 }
 // Sorties d'une salle : suites de cases de sol sur l'anneau qui l'entoure. Un anneau tout en sol vaut un espace ouvert.
-export function sortiesDeSalle(g, {x, y, w, h}) {
+export function sortiesDeSalle(g, {x, y, w, h}, C = COLS, R = ROWS) {
   const anneau = [];
   for (let i = x - 1; i <= x + w; i++) anneau.push([i, y - 1]);
   for (let j = y; j < y + h; j++) anneau.push([x + w, j]);
   for (let i = x + w; i >= x - 1; i--) anneau.push([i, y + h]);
   for (let j = y + h - 1; j >= y; j--) anneau.push([x - 1, j]);
-  const sol = anneau.map(([i, j]) => i >= 0 && j >= 0 && i < COLS && j < ROWS && g[j * COLS + i] === 1);
+  const sol = anneau.map(([i, j]) => i >= 0 && j >= 0 && i < C && j < R && g[j * C + i] === 1);
   if (sol.every(Boolean)) return Infinity;
   return sol.filter((v, n) => v && !sol[(n + sol.length - 1) % sol.length]).length;
 }
 // Plus long cul-de-sac d'un bloc de vie, en cases : on élague l'axe des couloirs (cases entourées de sol,
 // hors des salles) depuis ses extrémités ; les seuils de salle et de sas ne s'élaguent pas.
 export function culDeSacMax(plan, k) {
-  const g = plan.base, [rx, ry, rw, rh] = QUARTIER_DEFS[k].cases, salles = plan.salles.filter(s => s.quartier === k);
+  const C = plan.cols, R = plan.rows, N = C * R;
+  const g = plan.base, [rx, ry, rw, rh] = defsDe(plan)[k].cases, salles = plan.salles.filter(s => s.quartier === k);
   const dansSalle = (x, y) => salles.some(s => x >= s.x && x < s.x + s.w && y >= s.y && y < s.y + s.h);
   const dedans = (x, y) => x >= rx && x < rx + rw && y >= ry && y < ry + rh;
-  const axe = new Uint8Array(N), degre = new Uint8Array(N), ancre = new Uint8Array(N), longueur = new Uint16Array(N), voisins = i => [i - 1, i + 1, i - COLS, i + COLS];
-  for (let y = ry; y < ry + rh; y++) for (let x = rx; x < rx + rw; x++) if (plein(g, x, y) && !dansSalle(x, y)) axe[y * COLS + x] = 1;
+  const axe = new Uint8Array(N), degre = new Uint8Array(N), ancre = new Uint8Array(N), longueur = new Uint16Array(N), voisins = i => [i - 1, i + 1, i - C, i + C];
+  for (let y = ry; y < ry + rh; y++) for (let x = rx; x < rx + rw; x++) if (plein(g, x, y, C, R) && !dansSalle(x, y)) axe[y * C + x] = 1;
   const file = [];
   for (let i = 0; i < N; i++) if (axe[i]) {
     for (const j of voisins(i)) {
-      const x = j % COLS, y = Math.floor(j / COLS);
+      const x = j % C, y = Math.floor(j / C);
       if (axe[j]) degre[i]++;
-      else if (plein(g, x, y) && (dansSalle(x, y) || !dedans(x, y))) ancre[i] = 1;
+      else if (plein(g, x, y, C, R) && (dansSalle(x, y) || !dedans(x, y))) ancre[i] = 1;
     }
     if (degre[i] <= 1 && !ancre[i]) { longueur[i] = 1; file.push(i); }
   }
@@ -416,16 +432,16 @@ export function culDeSacMax(plan, k) {
 // États d'ouverture atteignables : un quartier s'ouvre à son heure (tous les précédents sont alors
 // ouverts) ou plus tôt, si le joueur peut rejoindre l'une de ses commandes.
 export function etatsAtteignables(plan) {
-  const vus = new Map(), file = [0];
-  const ouvertsDe = m => [0, 1, 2, 3].map(k => !!(m & (1 << k)));
+  const n = defsDe(plan).length - 1, C = plan.cols, R = plan.rows, vus = new Map(), file = [0];
+  const ouvertsDe = m => Array.from({length: n}, (_, k) => !!(m & (1 << k)));
   vus.set(0, null);
   for (let tete = 0; tete < file.length; tete++) {
-    const m = file[tete], g = grilleDuPlan(plan, ouvertsDe(m)), petit = atteint(g, plan.depart, false);
+    const m = file[tete], g = grilleDuPlan(plan, ouvertsDe(m)), petit = atteint(g, plan.depart, false, C, R);
     vus.set(m, {grille: g, petit});
-    for (let k = 0; k < 4; k++) {
+    for (let k = 0; k < n; k++) {
       if (m & (1 << k)) continue;
       const heure = (m & ((1 << k) - 1)) === (1 << k) - 1;
-      const commande = plan.sas.some(a => a.quartier === k + 1 && petit[a.commande[1] * COLS + a.commande[0]]);
+      const commande = plan.sas.some(a => a.quartier === k + 1 && petit[a.commande[1] * C + a.commande[0]]);
       const suite = m | (1 << k);
       if ((heure || commande) && !vus.has(suite)) { vus.set(suite, null); file.push(suite); }
     }
@@ -434,28 +450,29 @@ export function etatsAtteignables(plan) {
 }
 export function validerPlan(plan) {
   const raisons = [], dire = t => { if (!raisons.includes(t)) raisons.push(t); };
-  const {base, zone} = plan, sol = (x, y) => base[y * COLS + x] === 1;
+  const {base, zone} = plan, C = plan.cols, R = plan.rows, N = C * R, defs = defsDe(plan), ids = defs.map(q => q.id), n = defs.length - 1;
+  const ks = plan.sortieQuartier ?? 2, sol = (x, y) => base[y * C + x] === 1; // quartier de l'extraction : l'extérieur à Hadley
   if (base.length !== N || zone.length !== N) return {ok: false, raisons: ["taille de grille"]};
   for (let i = 0; i < N; i++) {
     if (base[i] && !zone[i]) dire("sol hors de tout quartier");
-    const x = i % COLS, y = Math.floor(i / COLS);
-    if (base[i] && (x < 1 || y < 1 || x >= COLS - 1 || y >= ROWS - 1)) dire("sol au bord de la carte");
+    const x = i % C, y = Math.floor(i / C);
+    if (base[i] && (x < 1 || y < 1 || x >= C - 1 || y >= R - 1)) dire("sol au bord de la carte");
   }
   // Ancres et éléments de terrain sur du sol, dans leur quartier.
-  const dans = (k, x, y) => sol(x, y) && zone[y * COLS + x] === k + 1;
-  if (!dans(0, ...plan.depart) || !dans(0, ...plan.relais) || !grand(base, ...plan.depart)) dire("départ ou relais hors du noyau");
-  if (!dans(2, ...plan.sortie) || !plein(base, ...plan.sortie)) dire("extraction hors de l'extérieur");
-  const T = plan.terrain, indice = q => QUARTIER_IDS.indexOf(q);
+  const dans = (k, x, y) => sol(x, y) && zone[y * C + x] === k + 1;
+  if (!dans(0, ...plan.depart) || !dans(0, ...plan.relais) || !grand(base, plan.depart[0], plan.depart[1], C, R)) dire("départ ou relais hors du noyau");
+  if (!dans(ks, ...plan.sortie) || !plein(base, plan.sortie[0], plan.sortie[1], C, R)) dire(plan.defs ? "extraction hors de son quartier" : "extraction hors de l'extérieur");
+  const T = plan.terrain, indice = q => ids.indexOf(q);
   for (const nom of ["portes", "bouches", "cuves", "conduites", "generateurs"]) for (const e of T[nom]) if (indice(e.quartier) < 0 || !dans(indice(e.quartier), e.x, e.y)) dire(nom + " hors du sol de leur quartier");
   for (const a of T.appuis) {
     if (indice(a.quartier) < 0 || !dans(indice(a.quartier), a.x + (a.w >> 1), a.y + (a.h >> 1)) || (a.socle && !dans(indice(a.quartier), ...a.socle))) dire("point d'appui hors du sol");
-    if (sortiesDeSalle(base, a) < 2) dire("point d'appui sans deux sorties");
+    if (sortiesDeSalle(base, a, C, R) < 2) dire("point d'appui sans deux sorties");
   }
   // Le descripteur doit être accepté par le terrain utilisable (forme, bornes, tout au sol une fois tout ouvert) :
   // sinon la création d'une partie avec terrain échouerait sur cette graine.
   if (terrainDescripteurRefus({...T, quartiers: T.quartiers.map(q => ({...q, ouvert: true}))}, base)) dire("descripteur de terrain refusé");
   if (T.quartiers[0].eteint || !T.quartiers[0].ouvert) dire("le noyau doit être ouvert et éclairé");
-  QUARTIER_IDS.forEach((q, k) => { if (T.bouches.filter(b => b.quartier === q).length < 2) dire("moins de deux bouches dans un quartier"); });
+  ids.forEach(q => { if (T.bouches.filter(b => b.quartier === q).length < 2) dire("moins de deux bouches dans un quartier"); });
   if (T.generateurs.some(g => g.quartier === "ruche") || T.portes.some(p => p.quartier === "ruche")) dire("la ruche n'a ni porte ni générateur");
   if (T.quartiers.some(q => q.grammaire === "ruche" && !q.eteint)) dire("la ruche est toujours éteinte");
   // Chaque porte a la largeur des passages du plan, et tout son passage est du sol de son quartier.
@@ -464,33 +481,33 @@ export function validerPlan(plan) {
     if (p.largeur !== QUARTIERS.largeurPorte) { dire("porte sans la largeur du passage"); continue; }
     for (let d = -demi; d <= demi; d++) if (!dans(indice(p.quartier), p.x + (p.axe === "h" ? d : 0), p.y + (p.axe === "v" ? d : 0))) dire("passage de porte hors du sol");
   }
-  if (T.conduites.some(c => QUARTIER_DEFS[indice(c.quartier)]?.grammaire !== "dedale")) dire("conduite hors du dédale");
-  for (const a of plan.sas) if (!sol(...a.commande) || zone[a.commande[1] * COLS + a.commande[0]] === a.quartier + 1) dire("commande de sas mal placée");
+  if (T.conduites.some(c => defs[indice(c.quartier)]?.grammaire !== "dedale")) dire("conduite hors du dédale");
+  for (const a of plan.sas) if (!sol(...a.commande) || zone[a.commande[1] * C + a.commande[0]] === a.quartier + 1) dire("commande de sas mal placée");
   // Salles de plus de 6 × 6 : deux sorties.
-  for (const s of plan.salles) if (s.w > 6 && s.h > 6 && sortiesDeSalle(base, s) < 2) dire("salle de plus de 6 × 6 sans deux sorties");
+  for (const s of plan.salles) if (s.w > 6 && s.h > 6 && sortiesDeSalle(base, s, C, R) < 2) dire("salle de plus de 6 × 6 sans deux sorties");
   // Culs-de-sac des blocs de vie.
-  QUARTIER_DEFS.forEach((q, k) => { if (q.grammaire === "bloc" && culDeSacMax(plan, k) > QUARTIERS.culDeSac) dire("cul-de-sac de plus de huit cases en bloc de vie"); });
+  defs.forEach((q, k) => { if (q.grammaire === "bloc" && culDeSacMax(plan, k) > QUARTIERS.culDeSac) dire("cul-de-sac de plus de huit cases en bloc de vie"); });
   // Connexité, quartier par quartier, pour chaque état d'ouverture atteignable.
   const etats = etatsAtteignables(plan);
-  if (!etats.has(15)) dire("tous les quartiers ne peuvent pas s'ouvrir");
+  if (!etats.has((1 << n) - 1)) dire("tous les quartiers ne peuvent pas s'ouvrir");
   const scelle = new Uint8Array(N);
-  for (const p of T.portes) for (let d = -(p.largeur - 1) / 2; d <= (p.largeur - 1) / 2; d++) scelle[(p.y + (p.axe === "v" ? d : 0)) * COLS + p.x + (p.axe === "h" ? d : 0)] = 1;
+  for (const p of T.portes) for (let d = -(p.largeur - 1) / 2; d <= (p.largeur - 1) / 2; d++) scelle[(p.y + (p.axe === "v" ? d : 0)) * C + p.x + (p.axe === "h" ? d : 0)] = 1;
   for (const [m, e] of etats) {
-    const {grille, petit} = e, large = atteint(grille, plan.depart, true);
+    const {grille, petit} = e, large = atteint(grille, plan.depart, true, C, R);
     for (let i = 0; i < N; i++) {
       if (grille[i] && !petit[i]) { dire("poche isolée"); break; }
     }
-    for (let y = 1; y < ROWS - 1; y++) for (let x = 1; x < COLS - 1; x++) if (grand(grille, x, y) && !large[y * COLS + x]) { dire("poche isolée pour un grand corps"); y = ROWS; break; }
-    for (let k = 0; k < 4; k++) if (m & (1 << k)) {
-      const b = T.bouches.find(v => v.quartier === QUARTIER_IDS[k + 1]);
-      if (b && !petit[b.y * COLS + b.x]) dire("quartier ouvert non relié au noyau");
+    for (let y = 1; y < R - 1; y++) for (let x = 1; x < C - 1; x++) if (grand(grille, x, y, C, R) && !large[y * C + x]) { dire("poche isolée pour un grand corps"); y = R; break; }
+    for (let k = 0; k < n; k++) if (m & (1 << k)) {
+      const b = T.bouches.find(v => v.quartier === ids[k + 1]);
+      if (b && !petit[b.y * C + b.x]) dire("quartier ouvert non relié au noyau");
     }
-    // Chemin du noyau à l'extraction, toutes portes scellées, dès que l'extérieur est ouvert.
-    if (m & 2) {
+    // Chemin du noyau à l'extraction, toutes portes scellées, dès que le quartier de l'extraction est ouvert.
+    if (ks === 0 || m & (1 << (ks - 1))) {
       const ferme = grille.slice();
       for (let i = 0; i < N; i++) if (scelle[i]) ferme[i] = 0;
       const [x, y] = plan.sortie;
-      if (!atteint(ferme, plan.depart, false)[y * COLS + x] || !large[y * COLS + x]) dire("pas de chemin du noyau à l'extraction");
+      if (!atteint(ferme, plan.depart, false, C, R)[y * C + x] || !large[y * C + x]) dire("pas de chemin du noyau à l'extraction");
     }
   }
   if (plan.points.filter(p => p.q === 0).length < 6) dire("trop peu de points d'apparition dans le noyau");
@@ -522,18 +539,25 @@ export function quartiersPlan(seed) {
 
 // ---- État d'une partie ----------------------------------------------------------------------------------
 let parDefaut = false;
+// Autres cartes en quartiers (quartiers-cartes-v144.mjs s'inscrit ici) : {admet, creer, plan, pas, valide, libelle}.
+// Sans inscription, ou pour un contrat que l'extension n'admet pas, tout ce qui suit vaut pour Hadley seul.
+let extension = null;
+export const etendreQuartiers = e => { extension = e; };
+const planDe = s => extension?.plan(s) ?? quartiersPlan(s.seed);
 // La vue appelle activerQuartiers(true). Les tests et les preuves anciennes restent sans (null).
 export const activerQuartiers = v => { parDefaut = !!v; };
 export const quartiersParDefaut = () => parDefaut;
 
 // Crochet de création du moteur, avant la grille. Renvoie null (ancien plan) ou {etat, grille, site}.
 export function quartiersCreer(seed, missionId, options = {}) {
+  const autre = extension?.creer(seed, missionId, options);
+  if (autre) return autre;
   if (!(options.quartiers ?? parDefaut) || !quartiersAdmis(missionId, options.rules)) return null;
   const plan = quartiersPlan(seed), etat = {revision: QUARTIERS.revision, ouverts: [false, false, false, false], tenue: [0, 0, 0, 0]};
   return {etat, grille: grilleDuPlan(plan, etat.ouverts), site: plan.site};
 }
-export const quartiersGrille = s => grilleDuPlan(quartiersPlan(s.seed), s.quartiers.ouverts);
-export const quartiersScene = s => s?.quartiers ? quartiersPlan(s.seed).scene : null;
+export const quartiersGrille = s => grilleDuPlan(planDe(s), s.quartiers.ouverts);
+export const quartiersScene = s => s?.quartiers ? planDe(s).scene : null;
 export const ouvertureTick = (s, k) => courteTick(s, QUARTIERS.minutes[k] * 60);
 export const quartierOuvert = (s, k) => k === 0 || !!s.quartiers?.ouverts[k - 1];
 
@@ -541,7 +565,7 @@ export const quartierOuvert = (s, k) => k === 0 || !!s.quartiers?.ouverts[k - 1]
 // Le moteur le passe à terrainCreer quand la partie est créée avec l'option terrain.
 export function quartiersTerrain(s) {
   if (!s?.quartiers) return null;
-  const t = quartiersPlan(s.seed).terrain;
+  const t = planDe(s).terrain;
   return {...t, quartiers: t.quartiers.map((q, k) => ({...q, ouvert: quartierOuvert(s, k)}))};
 }
 
@@ -549,7 +573,7 @@ export function quartiersTerrain(s) {
 // d'appui, les casiers sont répartis par quartier. Rien n'est tiré dans le générateur de la partie.
 export function quartiersInstaller(s) {
   if (!s.quartiers) return;
-  const plan = quartiersPlan(s.seed);
+  const plan = planDe(s);
   // Le plan n'a pas les deux cloisons de l'avant-poste ; la sauvegarde garde leurs deux clés, ouvertes.
   s.doors = {hangar_bulkhead: true, operations_bulkhead: true};
   if (s.genre2) s.genre2.lieux = plan.terrain.appuis.filter(a => LIEU_IDS.includes(a.id))
@@ -559,7 +583,7 @@ export function quartiersInstaller(s) {
 
 // Points d'apparition : ceux des quartiers ouverts, pas trop loin du joueur (la carte est grande).
 export function quartiersApparitions(s) {
-  const ouverts = quartiersPlan(s.seed).points.filter(v => quartierOuvert(s, v.q));
+  const ouverts = planDe(s).points.filter(v => quartierOuvert(s, v.q));
   const proches = ouverts.filter(v => Math.hypot(v.x - s.p.x, v.y - s.p.y) <= QUARTIERS.apparitionMax);
   return proches.length >= 6 ? proches : ouverts;
 }
@@ -571,6 +595,7 @@ const horloge = tick => { const sec = Math.max(0, Math.ceil(tick / TICK)); retur
 export function quartiersStep(s, api) {
   const q = s.quartiers;
   if (!q || s.state !== "run") return;
+  if (extension?.pas(s, api)) return; // cartes fermées : l'objectif ouvre le sas
   const plan = quartiersPlan(s.seed);
   let change = false;
   for (let k = 0; k < 4; k++) {
@@ -591,6 +616,7 @@ export function quartiersStep(s, api) {
 export function quartiersValide(d) {
   const q = d.quartiers;
   if (q === null) return true;
+  if (extension?.admet(d.missionId)) return extension.valide(d);
   if (!q || typeof q !== "object" || Array.isArray(q) || Object.keys(q).sort().join() !== "ouverts,revision,tenue") return false;
   if (q.revision !== QUARTIERS.revision || !quartiersAdmis(d.missionId, d.rules) || !Number.isSafeInteger(d.tick) || d.tick < 0) return false;
   if (!Array.isArray(q.ouverts) || q.ouverts.length !== 4 || !q.ouverts.every(v => typeof v === "boolean")) return false;
@@ -609,15 +635,15 @@ export function quartiersValide(d) {
 
 // Lignes de bilan pour la vue.
 export const quartiersLignes = s => s.quartiers
-  ? [["Quartiers ouverts", (1 + s.quartiers.ouverts.filter(Boolean).length) + "/5"]] : [];
+  ? [["Quartiers ouverts", (1 + s.quartiers.ouverts.filter(Boolean).length) + "/" + (1 + s.quartiers.ouverts.length)]] : [];
 
 // ---- Vue (BLOCKOUT) -------------------------------------------------------------------------------------
 const SOLS = Object.freeze({bloc: ["#27313a", "#2b3640"], exterieur: ["#3a342a", "#3f392e"], dedale: ["#302a23", "#383026"], ruche: ["#1b2622", "#20302a"]});
 // Une case du terrain : sol distinct par grammaire, mur, sas fermé hachuré.
 export function dessinerCaseQuartier(ctx, s, x, y) {
-  const plan = quartiersPlan(s.seed), i = y * COLS + x, px = x * TILE, py = y * TILE;
+  const plan = planDe(s), i = y * plan.cols + x, px = x * TILE, py = y * TILE;
   if (s.grid[i]) {
-    const g = QUARTIER_DEFS[plan.zone[i] - 1].grammaire, teintes = SOLS[g];
+    const g = defsDe(plan)[plan.zone[i] - 1].grammaire, teintes = SOLS[g];
     ctx.fillStyle = teintes[(x + y) & 1]; ctx.fillRect(px, py, TILE, TILE);
     if (g === "dedale") { ctx.fillStyle = "#00000030"; ctx.fillRect(px, py + 15, TILE, 2); }
     if (plan.sasCases[i]) { ctx.fillStyle = "#7fe0a030"; ctx.fillRect(px, py, TILE, TILE); }
@@ -634,24 +660,24 @@ export function dessinerCaseQuartier(ctx, s, x, y) {
 export function dessinerQuartiers(ctx, s) {
   const q = s.quartiers;
   if (!q) return;
-  const plan = quartiersPlan(s.seed);
+  const plan = planDe(s), defs = defsDe(plan);
   ctx.save();
   ctx.textAlign = "left";
-  QUARTIER_DEFS.forEach((def, k) => {
+  defs.forEach((def, k) => {
     const [x, y, w, h] = def.cases, ouvert = quartierOuvert(s, k);
     if (!ouvert) { ctx.fillStyle = "#0c1114"; ctx.fillRect(x * TILE, y * TILE, w * TILE, h * TILE); }
     ctx.fillStyle = ouvert ? "#93aaa6" : "#ffbf43"; ctx.font = "bold 13px monospace";
-    ctx.fillText(def.nom.toUpperCase() + (ouvert ? "" : " — FERMÉ, OUVERTURE À " + horloge(ouvertureTick(s, k - 1))), x * TILE + 10, y * TILE + 20);
+    ctx.fillText(def.nom.toUpperCase() + (ouvert ? "" : extension?.libelle(s, k) ?? " — FERMÉ, OUVERTURE À " + horloge(ouvertureTick(s, k - 1))), x * TILE + 10, y * TILE + 20);
   });
   for (const a of plan.terrain.appuis) {
-    if (!quartierOuvert(s, QUARTIER_IDS.indexOf(a.quartier))) continue;
+    if (!quartierOuvert(s, defs.findIndex(d => d.id === a.quartier))) continue;
     ctx.strokeStyle = "#d9a441"; ctx.lineWidth = 2; ctx.setLineDash([6, 6]);
     ctx.strokeRect(a.x * TILE + 3, a.y * TILE + 3, a.w * TILE - 6, a.h * TILE - 6); ctx.setLineDash([]);
     ctx.fillStyle = "#d9a441"; ctx.font = "bold 11px monospace";
     ctx.fillText(a.nom.toUpperCase(), a.x * TILE + 10, a.y * TILE + a.h * TILE - 10);
     if (a.socle) { ctx.strokeRect(a.socle[0] * TILE + 6, a.socle[1] * TILE + 6, TILE - 12, TILE - 12); }
   }
-  for (const a of plan.sas) {
+  for (const a of q.tenue ? plan.sas : []) { // les cartes fermées n'ont pas de commande : la balise d'objectif en tient lieu
     const k = a.quartier - 1, {x, y} = a.point;
     if (q.ouverts[k]) continue;
     ctx.fillStyle = "#10161a"; ctx.fillRect(x - 11, y - 11, 22, 22);

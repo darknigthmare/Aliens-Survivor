@@ -97,12 +97,19 @@ export const CLOSED_MISSIONS = Object.freeze(Object.keys(CARTES_LOT1));
 export const CLOSED_MISSIONS_ALL = Object.freeze([...CLOSED_MISSIONS, ...Object.keys(LOT2_CARTES)]);
 export const isClosedMap = missionId => typeof missionId === "string" && Object.hasOwn(CLOSED_MAPS, missionId);
 export const closedMap = missionId => isClosedMap(missionId) ? CLOSED_MAPS[missionId] : null;
+// v1.44 (bible 181) : une partie créée sur le plan en quartiers lit sa carte (ancres, balises, bouches) et sa
+// grille dans quartiers-cartes-v144.mjs, qui s'inscrit ici. Sans inscription ou sans l'option, rien ne change.
+let planSource = null;
+export const closedPlanSource = source => { planSource = source; };
+export const closedDef = run => planSource?.def(run) ?? CLOSED_MAPS[run.missionId];
 // Entrées de MISSION_DEFS (core.mjs) : arme de départ imposée, celle de l'époque du lieu.
 export const CLOSED_MISSION_DEFS = Object.freeze(Object.fromEntries(CLOSED_MISSIONS_ALL.map(id =>
   [id, Object.freeze({label: CLOSED_MAPS[id].label, requiredCaches: 0, starter: CLOSED_MAPS[id].starter})])));
 
 // Grille 64 × 44 : 1 = sol. Les sas d'indice ≥ step restent pleins.
-export function closedGrid(missionId, step = 0) {
+export function closedGrid(missionId, step = 0, run = null) {
+  const plan = run && planSource?.grid(run);
+  if (plan) return plan; // v1.44 : grille du plan en quartiers
   const def = CLOSED_MAPS[missionId], map = new Uint8Array(COLS * ROWS);
   const rect = ([x, y, w, h], v = 1) => { for (let r = y; r < y + h; r++) map.fill(v, r * COLS + x, r * COLS + x + w); };
   for (const z of def.zones) rect(z.rect);
@@ -113,20 +120,20 @@ export function closedGrid(missionId, step = 0) {
 }
 
 export const closedState = () => ({step: 0, holdUntil: 0});
-export const closedReady = run => run.closed.step >= CLOSED_MAPS[run.missionId].objectives.length;
+export const closedReady = run => run.closed.step >= closedDef(run).objectives.length;
 // Extraction : tous les objectifs tenus et le chef de la carte neutralisé.
 export const closedCanExtract = run => closedReady(run) && run.bossDefeated;
-export const closedHoldPoint = run => run.closed?.holdUntil > run.tick ? CLOSED_MAPS[run.missionId].objectives[run.closed.step].point : null;
+export const closedHoldPoint = run => run.closed?.holdUntil > run.tick ? closedDef(run).objectives[run.closed.step].point : null;
 
 const left = (run, o) => Math.max(0, Math.ceil((run.closed.holdUntil - run.tick) / TICK));
 export function closedObjective(run) {
-  const def = CLOSED_MAPS[run.missionId], c = run.closed;
+  const def = closedDef(run), c = run.closed;
   if (closedReady(run)) return run.bossDefeated ? "Extraction : " + def.exitLabel : "Neutraliser le chef";
   const o = def.objectives[c.step];
   return c.holdUntil ? o.label + " · " + left(run, o) + " s" : o.label;
 }
 export function closedInstruction(run) {
-  const def = CLOSED_MAPS[run.missionId], c = run.closed;
+  const def = closedDef(run), c = run.closed;
   if (closedReady(run)) return run.bossDefeated
     ? "Voie libre : rejoignez le point d’extraction (" + def.exitLabel + ") et interagissez (E)."
     : "Dernier objectif tenu. Neutralisez le chef pour ouvrir l’extraction.";
@@ -147,13 +154,13 @@ export const closedPack = seconds => Math.min(CLOSED.packMax, 1 + Math.floor(sec
 export const closedInterval = (seconds, holding) => Math.max(CLOSED.intervalFloor, (holding ? CLOSED.intervalHold : CLOSED.intervalWalk) - Math.floor(seconds / 10));
 
 function mouth(s, api) {
-  const options = CLOSED_MAPS[s.missionId].mouths.filter(m => api.floor(s.grid, m.x, m.y) && api.dist(m, s.p) >= CLOSED.minDistance && api.reachable(s, m));
+  const options = closedDef(s).mouths.filter(m => api.floor(s.grid, m.x, m.y) && api.dist(m, s.p) >= CLOSED.minDistance && api.reachable(s, m));
   return options.length ? options[Math.floor(api.random(s) * options.length)] : null;
 }
 
 // Un pas de la carte. `api` : outils de core.mjs (aléa de la partie, apparition, événements, grille).
 export function stepClosedMap(s, interact, api) {
-  const def = CLOSED_MAPS[s.missionId], c = s.closed;
+  const def = closedDef(s), c = s.closed;
   let o = def.objectives[c.step];
   if (interact) {
     if (o && !c.holdUntil && api.dist(s.p, o.point) < CLOSED.reach && api.clearLine(s.grid, s.p, o.point)) {

@@ -13,7 +13,7 @@ import {ENDLESS_MISSION,ENDLESS,isEndless,endlessDue,advanceEndlessCycle,boundEn
 import {usesExtractionHold,stepExtractionHold,insideExtractionPad} from "./extraction-hold.mjs";
 import {usesDoorPressure,newDoorPressure,pressingDoor,stepDoorPressure,doorApproachField} from "./door-pressure.mjs";
 import {BETTY_MISSION,BETTY,bettyGrid,bettyState,bettyPack,bettyInterval,bettyReady} from "./betty.mjs";
-import {CLOSED_MISSION_DEFS,isClosedMap,closedMap,closedGrid,closedState,closedCanExtract,closedHoldPoint,stepClosedMap} from "./cartes-fermees-v142.mjs";
+import {CLOSED_MISSION_DEFS,isClosedMap,closedMap,closedDef,closedGrid,closedState,closedCanExtract,closedHoldPoint,stepClosedMap} from "./cartes-fermees-v142.mjs";
 import {generateChamber,chamberGrid,chamberMouths} from "./queen-chamber.mjs";
 import {QUEEN_MISSION,QUEEN_OPERATION,isQueenSite,OPERATION,queenDefenseTicks,operationPack,operationInterval,NEST,queenEscapeTicks,broodGrid,broodState,queenBody} from "./queen-site.mjs";
 import {SEEGSON_MISSION, BATON, SEEGSON_UPGRADES, STATION, stationGrid, stationInitial,
@@ -50,7 +50,7 @@ import {genre2Creer,genre2Step,genre2Choix} from "./survie-genre2-v143.mjs";impo
 import {terrainCreer,terrainMurs,terrainApproche,terrainMort,terrainImpact,terrainStep,boucheSoudee} from "./terrain-v144.mjs"; // v1.44 : terrain utilisable (bible 181 §5)
 import {factionSquadFor,spawnFactionSquad} from "./archetypes-v142.mjs";
 import {crewAllowedIn,weaponAllowedIn,starterWeapon} from "./survival.mjs";
-import {colonnesDe} from "./grille-v144.mjs";import {quartiersCreer,quartiersGrille,quartiersScene,quartiersApparitions,quartiersInstaller,quartiersStep,quartiersTerrain} from "./quartiers-v144.mjs"; // v1.44 : plan de Hadley en quartiers (bible 181) ; grille de 128 × 88 cases
+import {colonnesDe} from "./grille-v144.mjs";import {quartiersCreer,quartiersGrille,quartiersScene,quartiersApparitions,quartiersInstaller,quartiersStep,quartiersTerrain} from "./quartiers-v144.mjs";import "./quartiers-cartes-v144.mjs"; // v1.44 : plan de Hadley en quartiers (bible 181) ; grille de 128 × 88 cases
 export const EGG_HATCH_TICKS = 75;
 export const HUGGER_MOTION = Object.freeze({
   coil: 30, leap: 14, recover: 30, attached:HUGGER_GRAB.ticks, leapStep: 6, readyDistance: 82, strideTicks: 16
@@ -282,7 +282,7 @@ export function restoreGrid(s){
     return;
   }
   if (isClosedMap(s.missionId)) {
-    s.grid=closedGrid(s.missionId,s.closed.step);
+    s.grid=closedGrid(s.missionId,s.closed.step,s);
     rebuildNav(s);
     return;
   }
@@ -429,9 +429,9 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
   }
   if (isClosedMap(missionId)) {
     // v1.42 (BL-LORE-23) : carte fermée ; l'état propre n'existe que sur ces contrats.
-    const card=closedMap(missionId);
+    const card=closedDef(s); // v1.44 : la carte du plan en quartiers si la partie le porte
     s.closed=closedState();
-    s.grid=closedGrid(missionId,0);
+    if(!qz)s.grid=closedGrid(missionId,0);
     s.exit={...card.exit};
     Object.assign(s.terminal,card.objectives[0].point);
     Object.assign(p,card.start);
