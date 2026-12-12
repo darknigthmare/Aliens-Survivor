@@ -53,13 +53,15 @@ Boucle de 30 minutes avec chef tardif et extraction ; armes automatiques à huit
 
 Chaque ramassage fort augmente la puissance du joueur, contre la rareté et la peur qui portent l'univers. Règle proposée : un effet fort reste rare, annoncé, et justifié par un matériel ou un lieu de l'univers.
 
-## 6. Questions ouvertes pour le propriétaire
+## 6. Décisions du propriétaire (12 décembre 2026)
 
-1. Fréquence d'un nettoyage d'écran : une fois par partie, ou plusieurs ?
-2. La purge à 30:00 tue-t-elle à coup sûr, ou reste-t-elle une pression à laquelle on peut survivre ?
-3. Les ordres de la Compagnie remplacent-ils les directives ou s'y ajoutent-ils, et peuvent-ils nuire au joueur ?
-4. Le plafond de puissance permanent reste-t-il intangible ?
-5. Le prochain lot de code revient-il à la Survie de rang 1 plutôt qu'à la campagne ?
+| Question | Décision |
+| --- | --- |
+| Mécaniques à adapter d'abord | Les quatre : objets cassables et ramassages, événements de vague annoncés, ordres de la Compagnie, montages de terrain |
+| Purge à 30:00 | Selon la difficulté : mort certaine en Vétéran et Cauchemar, pression seulement en dessous |
+| Nettoyage d'écran | Une fois par partie, rare et annoncé |
+
+Restent ouverts : les ordres de la Compagnie remplacent-ils les directives ou s'y ajoutent-ils, et peuvent-ils nuire au joueur ; le plafond de puissance permanent reste-t-il intangible.
 
 ## 7. Écart relevé en passant
 

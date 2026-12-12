@@ -194,6 +194,10 @@ Décision du propriétaire pour LORE-05 : **selon le contexte joué**. Quand la 
 | 42 | Verrou de progression du nouveau contenu | **Gardé** ; un message clair reste à ajouter quand une adresse est verrouillée |
 | 43 | PNJ | **Quatre familles** : survivants à secourir, alliés combattants, personnel de service, humains neutres ou ambigus |
 | 44 | Pertes d'équipiers en campagne « Après » | **Acceptées** : elles font partie du ton ; l'écart entre cadences de simulation reste à expliquer |
+| 45 | Mécaniques de genre à adapter d'abord ([chapitre 179](179_ECART_GENRE_SURVIVOR.md)) | **Les quatre** : objets cassables et ramassages, événements de vague annoncés, ordres de la Compagnie, montages de terrain |
+| 46 | Purge à 30:00 | **Selon la difficulté** : mort certaine en Vétéran et Cauchemar, pression seulement en dessous |
+| 47 | Nettoyage d'écran | **Une fois par partie**, rare et annoncé |
+| 48 | PNJ à secourir | **Vulnérables** : les ennemis les attaquent, la prime est perdue s'ils meurent |
 | 16 | Point de vue | **Vue de dessus par défaut**, avec un réglage avant la partie pour passer en trois quarts |
 
 Questions encore ouvertes : valeurs chiffrées des conditions du terminal (playtest) ; noms des personnages du jeu de 2013 à relever sur le jeu.
