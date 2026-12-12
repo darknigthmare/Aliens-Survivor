@@ -8,7 +8,7 @@ import {refreshFieldSettings} from "./field-audio.mjs";
 import {drawFieldFx,drawHadleyRain} from "./field-fx.mjs";
 import {actor, activeVehicle, getZone, objectivePoint, WARRIOR_METRES_PER_PIXEL} from "./world-engine.mjs";
 import {drawWarrior,loadWarriorSprites} from "./warrior.mjs";
-import {hordeReady} from "./world-horde.mjs";
+import {drawHordeSignals,drawChestPin} from "./world-signals.mjs";
 import {drawFilmCreature,filmCreatureForWorld} from "./film-creatures.mjs";
 import {loadFilmCreature} from "./film-creature-loader.mjs";
 import {drawFranchiseEnemy} from "./franchise-art.mjs";
@@ -308,8 +308,10 @@ export function drawScene(ctx,width,height,world,s,art,destination){
     }
   }
   const ex=world.extraction;
-  if(ex.zone===s.zone) {
-    const liftClosed=world.horde ? !hordeReady(s) : world.id==="renaissance" && (!s.checked.includes(2) || liftWait(s)>0);
+  if(world.horde) {
+    drawHordeSignals(ctx,s,ex,c,refreshFieldSettings());
+  } else if(ex.zone===s.zone) {
+    const liftClosed=world.id==="renaissance" && (!s.checked.includes(2) || liftWait(s)>0);
     marker(ctx,ex.x,ex.y,liftClosed?"#b99167":"#a0e67e",c.scale,8);
   }
   s.enemies.forEach((e,i)=>{if(e.hp>0&&e.zone===s.zone&&e.hunt?.phase!=="attached"&&visible(e.x,e.y,6,6,c))enemy(ctx,e,s,art,i);});
@@ -407,8 +409,15 @@ export function drawChart(ctx,w,h,world,s,z,goal,view,labels=false){
   if(s.zone===z.id){const pos=actor(s);ctx.fillStyle="#d7ffae";ctx.beginPath();ctx.arc(pos.x,pos.y,4.5/scale,0,2*Math.PI);ctx.fill();}
   ctx.restore();
   ctx.font="11px monospace";ctx.fillStyle="#d0e2d8";
+  const placed=[];
+  if(world.horde)for(const chest of s.horde.rewards.chests){
+    if(chest.zone!==z.id)continue;
+    const x=ox+chest.x*scale,y=oy+chest.y*scale;
+    if(x<0||x>w||y<0||y>h)continue;
+    drawChestPin(ctx,x,y);
+    if(labels)placed.push({x:x-7,y:y-5,len:14});
+  }
   if(labels){
-    const placed=[];
     for(const lm of z.landmarks){
       const x=ox+lm.x*scale+5,y=oy+lm.y*scale-5,len=ctx.measureText(lm.label).width;
       if(x<3||x+len>w-2||y<18||y>h-20||placed.some(p=>Math.abs(y-p.y)<14&&x<p.x+p.len&&p.x<x+len))continue;

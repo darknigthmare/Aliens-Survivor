@@ -46,7 +46,7 @@ test("horde : les cartes améliorent dégâts et cadence, plafonnées", () => {
   for (const [id, u] of Object.entries(HORDE_UPGRADES)) assert.ok(u.max >= 1, id);
 });
 
-test("horde : l'extraction n'ouvre qu'à 15:00, sur la plateforme, sans touche", () => {
+test("horde : à 15:00 la plateforme demande l’appel puis 30 secondes de défense à pied", () => {
   const s = beginWorld(hadleyHorde), ex = hadleyHorde.extraction;
   Object.assign(s.player, {x: ex.x, y: ex.y});
   s.zone = ex.zone;
@@ -56,8 +56,18 @@ test("horde : l'extraction n'ouvre qu'à 15:00, sur la plateforme, sans touche",
   assert.equal(s.result, "playing", "la touche E ne termine pas une horde");
   s.horde.elapsed = HORDE.duration;
   s.horde.enemies = [];
+  s.horde.nextSpawn=s.horde.nextElite=1e6;
   stepWorld(hadleyHorde, s, {}, 1 / 60);
+  assert.equal(s.result, "playing");
+  assert.equal(s.horde.hold,0);
+  interact(hadleyHorde,s);
+  for(let n=0;n<1799;n++)stepWorld(hadleyHorde,s,{},1/60);
+  assert.equal(s.result,"playing");
+  assert.ok(s.horde.hold>29.98);
+  stepWorld(hadleyHorde,s,{},1/60);
   assert.equal(s.result, "complete");
+  assert.equal(s.horde.hold,30);
+  assert.ok(decodeWorld(encodeWorld(s),hadleyHorde));
 });
 
 test("horde : la sauvegarde se recharge, une horde falsifiée est refusée", () => {

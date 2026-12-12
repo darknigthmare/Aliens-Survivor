@@ -318,3 +318,21 @@ Le [registre intégré](../../data/prototype-v132.json), le [rapport QA](../../d
 | BL-COH-80 | Profil 4 et compatibilité des accès/sauvegardes 132/133 | Migration validée des profils 1–3, crédits/rangs/préférences/acquis conservés ; permissions historiques bornées dont sentinelle de départ, aucune victoire/tenue de sas/œuf brûlé inventé ; anciennes reprises permises pour nouveaux verrous seulement, prérequis Chasse/Infini maintenus | Prototype testé |
 
 Le [registre intégré](../../data/prototype-v133.json), le [rapport QA](../../data/qa.v133.json), la [simulation](../../data/gameplay-simulation.v133.json) et sa [méthode](../qa/GAMEPLAY_SIMULATION_V133.md) conservent les preuves. Neuf registres historiques et six références de cartes de film sont inchangés. Les 18 replays de 30 s et dix fixtures explicitent les interventions ; 27 groupes navigateur, 18 contrôles monde/menu, 33 contextes hors ligne et l’A/B de 20 mesures sont consolidés dans le chapitre 166, avec leurs limites. L'alerte, les distances du sas et l'ordre des chapitres sont des adaptations ORI ; aucun de ces tickets ne promeut un asset au statut 1:1. Les playtests humains, l'équilibre, les autres écarts d'expédition et les tâches artistiques gardent leur suivi propre.
+
+## Suivi v1.34 — 12 décembre 2026
+
+Le [chapitre 167](167_V134_EXPEDITION_HADLEY.md) détaille les règles et les limites du prototype. Les critères ci-dessous portent sur les comportements vérifiables en jeu. Le suivi des parties humaines et de la fidélité visuelle reste distinct.
+
+| ID | Livrable | Critère d’acceptation | État |
+| --- | --- | --- | --- |
+| BL-COH-81 | Directeur de la horde et préavis | Six accalmies avant l’ouverture de la plateforme, élites programmées toutes les trois minutes, alerte jusqu’à 8 s avant les pics, ruée finale et reprise déterministe | Prototype testé |
+| BL-COH-82 | Coffres d’élite de Hadley | Une caisse par élite éliminée, y compris depuis un véhicule. Récupération à pied avec visibilité, annulation et reprise du choix sans double gain. Plafond de 16 caisses | Prototype testé |
+| BL-COH-83 | Éventail, Relais et Relève | Recettes accessibles avec les rangs de l’expédition, une évolution par coffre, impacts distincts, soin plafonné. Rang ou soin de repli selon l’équipement | Prototype testé |
+| BL-COH-84 | Défense de la plateforme | À partir de 15 min, appel à pied dans les 5 m et défense de 30 s. Sortie ou embarquement annule, pause et choix suspendent, mort prioritaire au dernier instant | Prototype testé |
+| BL-COH-85 | Crédits d’expédition et reprise | Coefficient ×1,2, évacuation ×2, bonus de temps limité à 15 min. Reçu local, nouvelle tentative après erreur, aucun double paiement ni crédit rétroactif | Prototype testé |
+| BL-COH-86 | Instruments, carte et accessibilité | Phases, XP et défense lisibles, coffres repérables sur le plan, signaux sonores accompagnés d’indications visuelles, effets réduits et choix au clavier, au toucher et à la manette | Prototype testé |
+| BL-COH-87 | Ciblage du moteur principal | Dans la bande de proximité de 32 px, priorité à l’élite marquée puis à une menace en vue à 96 px au plus d’un point défendu. Conserver les urgences, le verrou et les patrons spécialisés | Prototype testé |
+| BL-COH-88 | Arsenal de pause | Six emplacements d’armes et six de passifs, rangs et places libres, conditions d’évolution, passif écarté et consultation sans modifier la partie | Prototype testé |
+| BL-COH-89 | Collisions et visibilité des grandes cartes | Limiter les recherches locales de parois et vérifier la parité géométrique aux angles, tangences, frontières de cellule et sur les longs segments | Prototype testé |
+
+Les réglages ORI de l’expédition restent à équilibrer en conditions réelles. La vue détaillée de l’arsenal en pause ne couvre qu’une partie des objectifs du HUD. Les mesures sur matériel cible, la revue du mixage et les validations graphiques par pose et direction restent ouvertes.

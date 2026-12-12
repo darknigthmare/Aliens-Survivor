@@ -1,4 +1,4 @@
-import {isFieldAlert} from "./field-cues.mjs";
+import {HORDE_SOUNDS,isFieldAlert} from "./field-cues.mjs";
 
 // Offsets are in source samples, independent of the device's AudioContext rate.
 // This original 24 kHz mono bank is addressed in seconds after decoding.
@@ -36,7 +36,7 @@ const rainRifleBank={cues:{f44aa:[0,6720]},url:()=>new URL("../assets/audio/f44a
 const additionalBanks=[rainRifleBank,hive,stationBank,floodedBank,pursuitBank,lureBank,renaissanceBank];
 const bankFor=name=>additionalBanks.find(bank=>Object.hasOwn(bank.cues,name)) || field;
 const sampleRate = 24000;
-const voices = new Set(), lastCue = new Map();
+const voices = new Set(), nextCue = new Map();
 let context, master, limiter, background, ambient, ambientName, requestedBed;
 let volume = .65, reduced = false, nextSettings = -Infinity;
 let initialized = false, interfaceGeneration = 0, interfaceVoice;
@@ -144,15 +144,20 @@ export function prepareFieldAudio() {
   addEventListener("storage",() => refreshFieldSettings(true));
 }
 export function playFieldSound(name, pan = 0, strength = 1) {
-  const bank = bankFor(name);
-  if (!bank.buffer || !Object.hasOwn(bank.cues, name) || context.state !== "running" || document.hidden || !volume || strength < .025) return;
+  const horde = Object.hasOwn(HORDE_SOUNDS,name);
+  const sample = horde ? HORDE_SOUNDS[name] : name;
+  const bank = bankFor(sample);
+  if (!bank.buffer || !Object.hasOwn(bank.cues, sample) || context.state !== "running" || document.hidden || !volume || strength < .025) return;
   const now = context.currentTime;
-  const minGap = name === "acid" ? .085 : (name === "step" || name === "gravel") ? .15 : .028;
+  const minGap = horde ? .65 : name === "acid" ? .085 : (name === "step" || name === "gravel") ? .15 : .028;
   const alert = isFieldAlert(name);
-  if (now - (lastCue.get(name) ?? -Infinity) < minGap || voices.size >= (alert ? 16 : 13)) return;
-  lastCue.set(name, now);
-  const [offset, length] = bank.cues[name], src = context.createBufferSource(), gain = context.createGain();
+  // Aliases share a sample cooldown, including simultaneous elite/finale alarms.
+  if (now < (nextCue.get(sample) ?? -Infinity) || voices.size >= (alert ? 16 : 13)) return;
+  nextCue.set(sample, now + minGap);
+  const [offset, length] = bank.cues[sample], src = context.createBufferSource(), gain = context.createGain();
   src.buffer = bank.buffer; gain.gain.value = Math.min(1,strength);
+  const rate = name === "hordeFinale" ? 1.2 : 1;
+  if (rate !== 1) src.playbackRate.value = rate;
   const bus = alert ? limiter : background;
   if (alert && strength > .12) {
     // Reserve headroom in rapid gunfire. Leave the critical sound itself dry.
@@ -160,7 +165,7 @@ export function playFieldSound(name, pan = 0, strength = 1) {
     if (duck.cancelAndHoldAtTime) duck.cancelAndHoldAtTime(now);
     else { duck.cancelScheduledValues(now); duck.setValueAtTime(duck.value, now); }
     duck.linearRampToValueAtTime(.57, now + .025);
-    duck.setTargetAtTime(1, now + Math.min(length / sampleRate * .62, .50), .13);
+    duck.setTargetAtTime(1, now + Math.min(length / sampleRate / rate * .62, .50), .13);
   }
   const stereo = context.createStereoPanner?.();
   src.connect(gain);

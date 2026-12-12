@@ -7,7 +7,8 @@ import {signalField} from "./field-cues.mjs";
 import {advanceTracker,stowTracker} from "./world-tracker.mjs";
 import {VEHICLE_TYPES, makeVehicle, stepVehicle, findExit, toggleFlight} from "./world-vehicles.mjs";
 import {WARRIOR, WARRIOR_DIRECTIONS, TICK, initialWarriorMotion, warriorDirection} from "./core.mjs";
-import {hordeState,stepHorde,validHorde} from "./world-horde.mjs";
+import {HORDE,hordeState,stepHorde,validHorde,migrateHorde,hordeChoosing,onHordePad} from "./world-horde.mjs";
+import {nearbyChest,openChest,validChestContext} from "./world-rewards.mjs";
 import {worldContacts,damageWorldContact} from "./world-contacts.mjs";
 
 const RADIUS = 0.43;
@@ -19,9 +20,37 @@ export const getZone = (world,id) => world.zones.find(zone=>zone.id===id);
 export const activeVehicle = state => state.vehicles[state.seat] ?? null;
 export const actor = state => activeVehicle(state) ?? state.player;
 
+// Large exterior maps have hundreds of immutable rectangles. Index them once
+// by the cells they overlap. A query inside a single cell uses the same exact
+// narrow-phase tests on a short list. Cross-cell queries use the full list.
+const wallGrids=new WeakMap(), CELL=32;
+function localWalls(zone,left,top,right,bottom) {
+  const walls=zone.walls;
+  if (walls.length<64) return walls;
+  const ix=Math.floor(left/CELL), iy=Math.floor(top/CELL);
+  if(ix!==Math.floor(right/CELL) || iy!==Math.floor(bottom/CELL)) return walls;
+  let grid=wallGrids.get(walls);
+  if(!grid || grid.count!==walls.length) {
+    const cells=new Map();
+    for (const rect of walls) {
+      const [x,y,w,h]=rect;
+      for (let cx=Math.floor(x/CELL);cx<=Math.floor((x+w)/CELL);cx++) {
+        for (let cy=Math.floor(y/CELL);cy<=Math.floor((y+h)/CELL);cy++) {
+          const key=cx+cy*65536;
+          if(!cells.has(key)) cells.set(key,[]);
+          cells.get(key).push(rect);
+        }
+      }
+    }
+    grid={count:walls.length,cells};
+    wallGrids.set(walls,grid);
+  }
+  return grid.cells.get(ix+iy*65536)??[];
+}
+
 export function blocked(zone,x,y,r=RADIUS) {
   if (x-r<0 || y-r<0 || x+r>zone.w || y+r>zone.h) return true;
-  return zone.walls.some(([left,top,w,h]) => {
+  return localWalls(zone,x-r,y-r,x+r,y+r).some(([left,top,w,h]) => {
     const dx=x-clamp(x,left,left+w), dy=y-clamp(y,top,top+h);
     return dx*dx+dy*dy < r*r;
   });
@@ -29,7 +58,9 @@ export function blocked(zone,x,y,r=RADIUS) {
 
 export function clearSight(zone,a,b) {
   // Intersect the segment against each solid rectangle. Thin interior partitions also block fire.
-  return !zone.walls.some(([x,y,w,h])=>{
+  const minX=Math.min(a.x,b.x),minY=Math.min(a.y,b.y),maxX=Math.max(a.x,b.x),maxY=Math.max(a.y,b.y);
+  return !localWalls(zone,minX,minY,maxX,maxY).some(([x,y,w,h])=>{
+    if(x>maxX || x+w<minX || y>maxY || y+h<minY) return false;
     let enter=0, leave=1;
     for (const [start,delta,low,high] of [[a.x,b.x-a.x,x,x+w],[a.y,b.y-a.y,y,y+h]]) {
       if (Math.abs(delta)<1e-9) {
@@ -123,7 +154,21 @@ export function decodeWorld(text, world) {
       (s.result==="complete" && (s.checked.length!==world.objectives.length || s.zone!==world.extraction.zone)))) return null;
   if (world.id==="renaissance" && !validRenaissanceSave(s)) return null;
   if (world.survey && !validSurveySave(world,s)) return null;
-  if (world.horde ? !validHorde(s.horde,world.zones.map(z=>z.id)) : Object.hasOwn(s,"horde")) return null;
+  if (world.horde) {
+    migrateHorde(s);
+    const h=s.horde, zone=getZone(world,s.zone);
+    if (!validHorde(h,world.zones.map(z=>z.id),s.result) || (s.result==="lost")!==(s.hp===0)) return null;
+    if (h.rewards.chests.some(c=>blocked(getZone(world,c.zone),c.x,c.y,.01)) ||
+        !validChestContext(s,c=>clearSight(zone,s.player,c))) return null;
+    if (h.hold && !onHordePad(world,s)) return null;
+    if (s.result==="complete") {
+      // Old terminal saves are viewable, including the former vehicle extraction.
+      if (h.receipt===0) {
+        if (h.hold || h.elapsed<HORDE.duration || s.zone!==world.extraction.zone ||
+            distance(actor(s),world.extraction)>=HORDE.extractRadius) return null;
+      } else if (h.hold!==HORDE.holdDuration) return null;
+    } else if (h.hold===HORDE.holdDuration) return null;
+  } else if (Object.hasOwn(s,"horde")) return null;
   if (s.trackerOn===undefined) s.trackerOn=false;
   if (typeof s.trackerOn!=="boolean" || (s.trackerOn && (s.seat!==-1 || world.survey || world.unarmed))) return null;
   // Access-policy provenance is assigned only after the complete world save has
@@ -146,7 +191,7 @@ export function vehicleNear(s) {
 }
 
 export function boardOrLeave(world,s) {
-  if (s.result!=="playing") return "";
+  if (s.result!=="playing" || hordeChoosing(s)) return "";
   const v=activeVehicle(s), zone=getZone(world,s.zone);
   if (v) {
     const exit=findExit(v,zone,(x,y,r)=>blocked(zone,x,y,r));
@@ -158,6 +203,7 @@ export function boardOrLeave(world,s) {
   const near=vehicleNear(s);
   if (!near || !clearSight(zone,s.player,near.v)) return "Approchez-vous d’un véhicule.";
   s.seat=near.i;
+  if (world.horde) s.horde.hold=0;
   stowTracker(s);
   s.player.moving=false;
   return VEHICLE_TYPES[near.v.kind].label;
@@ -165,7 +211,7 @@ export function boardOrLeave(world,s) {
 
 export function flight(world,s) {
   const v=activeVehicle(s);
-  if (s.result!=="playing" || v?.kind!=="dropship") return "";
+  if (s.result!=="playing" || hordeChoosing(s) || v?.kind!=="dropship") return "";
   const zone=getZone(world,s.zone);
   if (!toggleFlight(v,zone,(x,y,r)=>blocked(zone,x,y,r))) return "Ralentissez au-dessus d’une aire dégagée.";
   return v.airborne?"En vol.":"Dropship posé.";
@@ -174,6 +220,13 @@ export function flight(world,s) {
 export function nearbyAction(world,s) {
   const zone=getZone(world,s.zone), pos=actor(s);
   const choices=[];
+  if (world.horde) {
+    if (hordeChoosing(s) || s.result!=="playing") return;
+    if (!s.horde.hold && onHordePad(world,s)) return {...world.extraction,type:"hordeExtract",
+      d:distance(pos,world.extraction),label:"Appeler le dropship · tenir 30 s"};
+    const chest=nearbyChest(s,c=>clearSight(zone,pos,c));
+    if (chest) choices.push({...chest,type:"hordeChest",label:"Ouvrir le coffre d’élite"});
+  }
   for (const [i] of (world.horde ? [] : world.objectives).entries()) {
     if ((world.survey || world.id==="auriga" || world.orderedObjectives) && i!==s.checked.length) continue;
     if (s.checked.includes(i) || (world.operations?.objective===i && s.operations.phase==="transferring")) continue;
@@ -188,19 +241,32 @@ export function nearbyAction(world,s) {
     const locked=portal.requires!==undefined && !s.checked.includes(portal.requires);
     choices.push(locked ? {...portal,type:"locked",label:"Passage verrouillé · "+world.objectives[portal.requires].label} : {type:"portal",...portal});
   }
-  return choices.map(a=>({...a,d:distance(pos,a)})).filter(a=>a.d<=2.8 && clearSight(zone,pos,a)).sort((a,b)=>a.d-b.d)[0];
+  return choices.map(a=>({...a,d:distance(pos,a)})).filter(a=>a.d<=2.8 && clearSight(zone,pos,a))
+    .sort((a,b)=>a.d-b.d || Number(a.type==="hordeChest")-Number(b.type==="hordeChest"))[0];
 }
 
 export function interact(world,s) {
-  if (s.result!=="playing") return "";
+  if (s.result!=="playing" || hordeChoosing(s)) return "";
   const action=nearbyAction(world,s);
   if (activeVehicle(s)) return "Descendez du véhicule pour interagir.";
   if (!action) return "Rejoignez un accès ou un objectif signalé sur la carte.";
   if (action.type==="locked") return action.label;
+  if (action.type==="hordeExtract") {
+    // Reserve zero for inactive. No simulation step is credited by the input itself.
+    s.horde.hold=Number.EPSILON;
+    signalField(s,"alarm",s.player.x,s.player.y);
+    return "Signal envoyé. Restez dans le cercle pendant 30 s.";
+  }
+  if (action.type==="hordeChest") {
+    if (!openChest(s,c=>clearSight(getZone(world,s.zone),s.player,c))) return "PV au maximum. Le coffre reste disponible.";
+    signalField(s,"radio",action.x,action.y);
+    return "Coffre d’élite récupéré. Choisissez une amélioration.";
+  }
   if (action.type==="portal") {
     const dest=getZone(world,action.to);
     if (!dest || blocked(dest,action.exitX,action.exitY)) return "Passage impraticable.";
     s.zone=dest.id;
+    if(world.horde) s.horde.hold=0;
     Object.assign(s.player,{x:action.exitX,y:action.exitY,moving:false});
     if (!s.visited.includes(s.zone)) s.visited.push(s.zone);
     s.shots=[]; s.impacts=[];
@@ -243,8 +309,7 @@ export function interact(world,s) {
     signalField(s,"radio",action.x,action.y);
     return action.label+" ✓";
   }
-  // Expédition de survie : seule la horde (15:00 puis plateforme) termine la partie.
-  if (world.horde) return "Tenez jusqu’à 15:00 : le dropship ne descendra pas avant.";
+  if (world.horde) return "";
   s.result="complete";
   signalField(s,"extract",s.player.x,s.player.y);
   return "Extraction réussie.";
@@ -369,7 +434,7 @@ function advanceShots(s,zone,dt) {
 export function stepWorld(world,s,input,dt) {
   if (s.result!=="playing" || !Number.isFinite(dt) || dt<=0) return;
   // Expédition de survie : le monde attend le choix d'une carte de niveau.
-  if (world.horde && s.horde.offers.length) return;
+  if (hordeChoosing(s)) return;
   dt=Math.min(dt,.05);
   const zone=getZone(world,s.zone), v=activeVehicle(s), p=s.player;
   const awaitingCabin=world.id==="renaissance" && liftWait(s)>0;
@@ -406,7 +471,7 @@ export function stepWorld(world,s,input,dt) {
       s.cooldown=2.8;s.survey.scannedAt=s.time;
       s.survey.origin={x:p.x,y:p.y,zone:s.zone,heading:p.heading};
       signalField(s,"probe",p.x,p.y);
-    } else if(!world.unarmed && !world.survey && input.fire && !s.cooldown){
+    } else if(!world.horde && !world.unarmed && !world.survey && input.fire && !s.cooldown){
       const a=p.heading;s.cooldown=.15;s.shotAt=s.time;
       signalField(s,"pulse",p.x,p.y,a);
       s.shots.push({x:p.x,y:p.y,vx:Math.cos(a)*65,vy:Math.sin(a)*65,life:.72,damage:15});
@@ -446,6 +511,7 @@ export function stepWorld(world,s,input,dt) {
     }
   }
   if (world.horde && s.result==="playing") s.tracers=stepHorde(world,s,dt,{blocked,clearSight});
+  if (world.horde && s.result==="lost") s.horde.hold=0;
   if (s.result==="playing") advanceOperations(world,s,dt);
   if (s.result==="playing") advanceTracker(s,dt);
 }

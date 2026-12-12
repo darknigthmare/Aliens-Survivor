@@ -1,0 +1,147 @@
+{
+  "version": "v1.34",
+  "node": "v24.22.3",
+  "seeds": 5,
+  "world": "hadley-horde",
+  "duration": 900,
+  "method": "Bot invulnérable sans touche de tir, tourne autour de la plateforme, prend la première carte, ignore les coffres et appelle le dropship après 15:00. Maintien de 30 s.",
+  "limits": "Ne mesure ni la difficulté (le bot ne meurt pas), ni la lisibilité, ni le plaisir ; une seule zone extérieure parcourue.",
+  "acceptance": {
+    "BL-COH-03": {
+      "criterion": "partie terminée sans touche de tir, au moins 15 montées de niveau, sur chaque seed",
+      "passed": true
+    }
+  },
+  "rows": [
+    {
+      "seed": 1,
+      "result": "complete",
+      "seconds": 932,
+      "levelUps": 21,
+      "level": 22,
+      "kills": 1806,
+      "peakEnemies": 30,
+      "damageTaken": 145,
+      "ranks": {
+        "damage": 6,
+        "cadence": 2,
+        "range": 3,
+        "multishot": 2,
+        "armor": 4,
+        "regen": 4,
+        "heal": 0
+      },
+      "levelAt": {
+        "180": 8,
+        "360": 12,
+        "540": 15,
+        "720": 18,
+        "900": 21
+      }
+    },
+    {
+      "seed": 7920,
+      "result": "complete",
+      "seconds": 932,
+      "levelUps": 21,
+      "level": 22,
+      "kills": 1778,
+      "peakEnemies": 56,
+      "damageTaken": 159,
+      "ranks": {
+        "damage": 4,
+        "cadence": 5,
+        "range": 3,
+        "multishot": 2,
+        "armor": 4,
+        "regen": 3,
+        "heal": 0
+      },
+      "levelAt": {
+        "180": 8,
+        "360": 12,
+        "540": 15,
+        "720": 18,
+        "900": 21
+      }
+    },
+    {
+      "seed": 15839,
+      "result": "complete",
+      "seconds": 932,
+      "levelUps": 21,
+      "level": 22,
+      "kills": 1824,
+      "peakEnemies": 43,
+      "damageTaken": 828,
+      "ranks": {
+        "damage": 6,
+        "cadence": 5,
+        "range": 2,
+        "multishot": 2,
+        "armor": 2,
+        "regen": 4,
+        "heal": 0
+      },
+      "levelAt": {
+        "180": 8,
+        "360": 12,
+        "540": 15,
+        "720": 18,
+        "900": 21
+      }
+    },
+    {
+      "seed": 23758,
+      "result": "complete",
+      "seconds": 932,
+      "levelUps": 21,
+      "level": 22,
+      "kills": 1826,
+      "peakEnemies": 16,
+      "damageTaken": 9,
+      "ranks": {
+        "damage": 6,
+        "cadence": 5,
+        "range": 4,
+        "multishot": 2,
+        "armor": 1,
+        "regen": 3,
+        "heal": 0
+      },
+      "levelAt": {
+        "180": 8,
+        "360": 12,
+        "540": 15,
+        "720": 18,
+        "900": 21
+      }
+    },
+    {
+      "seed": 31677,
+      "result": "complete",
+      "seconds": 932,
+      "levelUps": 21,
+      "level": 22,
+      "kills": 1826,
+      "peakEnemies": 12,
+      "damageTaken": 140,
+      "ranks": {
+        "damage": 6,
+        "cadence": 4,
+        "range": 4,
+        "multishot": 2,
+        "armor": 1,
+        "regen": 4,
+        "heal": 0
+      },
+      "levelAt": {
+        "180": 8,
+        "360": 12,
+        "540": 15,
+        "720": 18,
+        "900": 21
+      }
+    }
+  ]
+}

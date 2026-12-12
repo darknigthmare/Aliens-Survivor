@@ -9,7 +9,10 @@ import {loadTrackerViewer} from "./radar.mjs";
 import {toggleTracker,trackerScan,trackerReadout,drawTrackerScope} from "./world-tracker.mjs";
 import {fieldBed} from "./field-fx.mjs";
 import {hadley} from "./world-hadley.mjs";
-import {hadleyHorde,chooseHorde,HORDE_UPGRADES,hordeNeeded,HORDE} from "./world-horde.mjs";
+import {hadleyHorde,chooseHorde,hordeChoosing,HORDE_UPGRADES,hordeNeeded,HORDE} from "./world-horde.mjs";
+import {hordePhase} from "./world-director.mjs";
+import {rewardCards,chooseChest,cancelChest,HORDE_PROTOCOLS} from "./world-rewards.mjs";
+import {prepareExpeditionReceipt,settleExpedition,expeditionCredits} from "./world-settlement.mjs";
 import {otherWorlds} from "./world-sites.mjs";
 import {VEHICLE_TYPES} from "./world-vehicles.mjs";
 import {beginWorld,decodeWorld,encodeWorld,LEGACY_WORLD_ACCESS_VERSION,activeVehicle,actor,getZone,interact,boardOrLeave,flight,stepWorld,nearbyAction,vehicleNear,nextGoal,routePortal,objectivePoint,operationsLinked} from "./world-engine.mjs";
@@ -17,7 +20,7 @@ import {loadWorldArt,drawScene,drawChart,mapProjection} from "./world-render.mjs
 import {loadProfile,saveProfile,recordPlaceDossiers,PROFILE_KEY,PROFILE_BACKUP_KEY} from "./meta.mjs";
 import {worldAccess} from "./progression.mjs";
 import {worldDossier,zoneDossier} from "./dossier-sheets.mjs";
-import {hordeOrders} from "./horde-navigation.mjs";
+import {hordeOrders,hordeClock} from "./horde-navigation.mjs";
 
 prepareOfflineNavigation(()=>{
   const results = {};
@@ -39,6 +42,7 @@ const standardCommands=$("field-commands").textContent;
 const standardPadCommands=$("field-pad-commands").textContent;
 let trackerViewer,fieldPad=null,padInUse=false,lastPaint=-Infinity;
 let saveBaseline=null, saveProblem="", storageFailed=false;
+let receipt=null,wasHolding=false,shownRecipes="",shownChests="";
 let world,s,camera,paused=false,choice="next",custom=null,points=[],lastTime=0,acc=0,lastHud=0,lastSave=0,toastUntil=0,pointer=null,mouseFire=false;
 const key=id=>"aliens-survivor-expedition-1-"+id;
 function savedWorld(site){try{const raw=localStorage.getItem(key(site.id));return {raw,run:raw===null?null:decodeWorld(raw,site)};}catch{return {raw:null,run:null};}}
@@ -73,10 +77,13 @@ function persist(report=false){
   try{
     const id=key(world.id);
     if(localStorage.getItem(id)!==saveBaseline){protectSave("changed");return;}
+    const settle=world.horde && s.result!=="playing" && !receipt;
+    if(settle)prepareExpeditionReceipt(localStorage,s);
     const encoded=encodeWorld(s);
     if(encoded!==saveBaseline){localStorage.setItem(id,encoded);saveBaseline=encoded;}
+    if(settle)receipt=settleExpedition(localStorage,s);
     storageFailed=false;
-    if(report)note("Expédition sauvegardée.");
+    if(report)note(settle && !receipt && expeditionCredits(s)>0 ? "Versement en attente. Réessayez de sauvegarder." : "Expédition sauvegardée.");
   }catch{
     if(report||!storageFailed)note("Sauvegarde indisponible dans ce navigateur.");
     storageFailed=true;
@@ -97,33 +104,39 @@ function load(worldNext,reset=false,reload=false){
   saveProblem="";saveBaseline=null;
   saveBaseline=saved.raw;
   s=restored||beginWorld(world);choice="next";custom=null;paused=false;pointer=null;acc=0;
+  receipt=null;wasHolding=false;shownRecipes="";shownChests=s.horde?.rewards.chests.map(c=>c.id).join()??"";
+  $("horde-legend").hidden=!world.horde;
   document.querySelector('[data-hold="fire"]').hidden=!!world.unarmed||!!world.horde;
   document.querySelector('[data-hold="fire"]').textContent=world.survey?"Sonde PUP":"Tirer";
   $("quiet").hidden=world.id!=="renaissance";
   if(world.id==="renaissance" && !$("andy-portrait").getAttribute("src"))
     $("andy-portrait").src=new URL("../assets/characters/andy_renaissance/portrait.webp",import.meta.url);
   $("quiet").setAttribute("aria-pressed","false");
-  $("field-commands").textContent=world.horde?"Flèches, ZQSD ou WASD pour avancer. Maj pour courir. Le M41A tire automatiquement à pied. Choisissez une amélioration avec 1–3, les flèches puis Entrée, ou un clic. Tenez 15:00 puis rejoignez la plateforme coloniale pour une extraction automatique. E franchit les accès ; M ouvre le plan, Échap met en pause.":world.id==="renaissance"?"Flèches, ZQSD ou WASD pour avancer, Maj pour courir. E actionne les commandes et franchit les sas. Après le réglage thermique, maintenez C ou activez Pas feutrés pour avancer en silence. Évitez de toucher les facehuggers.":world.unarmed?"Déplacez-vous avec ZQSD, WASD ou les flèches. Maj accélère la nage. E active les commandes et franchit les passages. Dans les cuisines, rejoignez les puits d’air avant de manquer de souffle. Quand le xénomorphe replie sa queue, nagez de côté ou passez derrière un îlot. M ouvre le plan.":world.survey
+  $("field-commands").textContent=world.horde?"Flèches, ZQSD ou WASD pour avancer. Maj pour courir. Tir automatique à pied. E franchit un accès, ouvre un coffre ou appelle le dropship sur la plateforme. Choisissez avec 1–3, les flèches et Entrée ou un clic. Échap referme le coffre sans le perdre ou met en pause. V pour monter et descendre, F pour décoller et atterrir, T pour le détecteur, M pour le plan.":world.id==="renaissance"?"Flèches, ZQSD ou WASD pour avancer, Maj pour courir. E actionne les commandes et franchit les sas. Après le réglage thermique, maintenez C ou activez Pas feutrés pour avancer en silence. Évitez de toucher les facehuggers.":world.unarmed?"Déplacez-vous avec ZQSD, WASD ou les flèches. Maj accélère la nage. E active les commandes et franchit les passages. Dans les cuisines, rejoignez les puits d’air avant de manquer de souffle. Quand le xénomorphe replie sa queue, nagez de côté ou passez derrière un îlot. M ouvre le plan.":world.survey
     ?"Déplacez-vous avec les flèches, ZQSD ou WASD. Maj pour courir. Clic ou Espace pour sonder. E pour enregistrer un relevé ou franchir un sas. M ouvre la carte, Échap met en pause."
     :standardCommands;
-  $("field-pad-commands").textContent=world.horde?"Manette · Stick gauche pour avancer, RB / R1 pour courir. Tir automatique à pied. À la montée de niveau, croix directionnelle pour choisir puis A / Croix pour valider. Affichage / Create ouvre la carte, Menu / Options la pause. A / Croix franchit les accès, X / Carré embarque, Y / Triangle sort le détecteur.":standardPadCommands;
+  $("field-pad-commands").textContent=world.horde?"Manette · Stick gauche pour avancer, RB / R1 pour courir. A / Croix pour interagir et valider, croix directionnelle pour choisir. B / Rond referme le coffre ou pilote le décollage. X / Carré pour embarquer, Y / Triangle pour le détecteur, Affichage / Create pour le plan et Menu / Options pour la pause.":standardPadCommands;
   shownOffers="";
   clearInputs();$("run").setAttribute("aria-pressed","false");$("world-select").value=world.id;$("world-name").textContent=world.name;$("description").textContent=world.description;
   const url=new URL(location.href);url.searchParams.set("monde",world.id);
   try{history.replaceState(null,"",url);}catch{}
   $("zone-select").replaceChildren();for(const z of world.zones)option($("zone-select"),z.id,z.name);
-  destinations();refreshWorldChoices();hud();
+  destinations();refreshWorldChoices();
   if(!reset && saveBaseline!==null && !restored)protectSave("invalid");
-  else if(reset)persist();
+  else if(reset || (world.horde && s.result!=="playing"))persist();
   else if(restored)note(restored.result==="playing"?"Expédition reprise.":"Bilan de l’expédition.");
+  hud();
   return true;
+}
+function chestPoints(){
+  return s.horde?.rewards.chests.map(c=>({...c,label:"Coffre d’élite "+c.id}))??[];
 }
 function destinations(){
   points=[];
   for(const [i,v] of s.vehicles.entries())points.push({zone:v.zone,x:v.x,y:v.y,label:VEHICLE_TYPES[v.kind].label,vehicle:i});
   for(let i=0;!world.horde && i<world.objectives.length;i++)if(!s.checked.includes(i))points.push(objectivePoint(world,s,i));
   for(const zone of world.zones)for(const lm of zone.landmarks||[])points.push({...lm,zone:zone.id});
-  points.push(world.extraction);
+  points.push(world.extraction,...chestPoints());
   const select=$("waypoint"),previous=select.selectedOptions[0]?.textContent;
   select.replaceChildren();option(select,"next",world.horde?"Repli vers la plateforme":"Suivre les objectifs");
   points.forEach((p,i)=>option(select,String(i),p.label+" · "+getZone(world,p.zone).name));
@@ -143,26 +156,117 @@ function direction(){
   const goal=target();return goal.zone===s.zone?goal:routePortal(world,s.zone,goal.zone);
 }
 const meters=n=>n>=1000?(n/1000).toLocaleString("fr-FR",{maximumFractionDigits:2})+" km":Math.round(n)+" m";
-// v1.24 Expédition de survie : chrono, niveau, XP et cartes de montée de niveau (touches 1, 2, 3).
+// A chest reserves its own offers. The pause menu can cover either kind of
+// choice without settling it, losing the focus target or advancing the clock.
+const offerPanel=$("horde-offers");
 let shownOffers="";
-function hordeHud(){
-  const panel=$("horde-offers"),status=$("horde-status");
-  status.hidden=!world.horde;panel.hidden=!world.horde||!s.horde?.offers.length;
-  $("expedition-kind").textContent=world.horde?"Expédition de survie · horde, XP et montée de niveau · tir automatique":"Exploration libre · mode bonus · ni XP ni crédits";
-  if(!world.horde){shownOffers="";return;}
-  const h=s.horde,clock=t=>String(Math.floor(t/60)).padStart(2,"0")+":"+String(Math.floor(t%60)).padStart(2,"0");
-  const text=(h.elapsed>=HORDE.duration?"Dropship en attente · rejoignez la plateforme coloniale":"Horde "+clock(h.elapsed)+" / "+clock(HORDE.duration))+" · Niv. "+h.level+" · XP "+h.xp+"/"+hordeNeeded(h.level)+" · Éliminations "+h.kills+" · Contacts "+h.enemies.length;
-  if(status.textContent!==text)status.textContent=text;
-  const key=h.level+"|"+h.offers.map(id=>id+":"+h.ranks[id]).join();
-  if(key===shownOffers)return;
-  shownOffers=key;panel.replaceChildren();
-  h.offers.forEach((id,i)=>{const u=HORDE_UPGRADES[id],b=document.createElement("button");b.type="button";
-    b.append((i+1)+" · "+u.label);const small=document.createElement("small");small.textContent=u.effect+(id==="heal"?"":" · rang "+(h.ranks[id]+1)+"/"+u.max);b.append(small);
-    b.onclick=()=>{chooseHorde(s,i);clearInputs();hordeHud();persist();if(!s.horde.offers.length)screen.focus({preventScroll:true});};panel.append(b);});
-  if(h.offers.length && !paused && !$("atlas").open)panel.querySelector("button")?.focus({preventScroll:true});
+function closeOffers(){
+  if(offerPanel.open)offerPanel.close();
+  offerPanel.hidden=true;
+}
+function resolveOffer(index){
+  if(!offerPanel.open || paused || s.result!=="playing" || !checkWorldAccess())return;
+  const chest=s.horde.rewards.pending;
+  const card=chest && rewardCards(s)[index];
+  const changed=chest ? (index===null?cancelChest(s):chooseChest(s,index)) : chooseHorde(s,index);
+  if(!changed)return;
+  clearInputs();acc=0;
+  if(chest)note(card?"Équipement · "+card.label:"Coffre refermé. Vous pouvez revenir.");
+  persist();hud();
+  if(!hordeChoosing(s) && !pauseMenu.open)screen.focus({preventScroll:true});
+}
+function showOffers(){
+  if(!hordeChoosing(s) || s.result!=="playing" || paused || $("atlas").open || $("confirm").open){
+    closeOffers();return;
+  }
+  const h=s.horde,chest=h.rewards.pending;
+  const stamp=chest?"chest-"+chest.id:"level-"+h.level;
+  if(shownOffers===stamp && offerPanel.open)return;
+  shownOffers=stamp;
+  const cards=chest?rewardCards(s):h.offers.map(id=>{
+    const u=HORDE_UPGRADES[id];
+    return {id,label:u.label,effect:u.effect+(id==="heal"?"":" · Rang "+(h.ranks[id]+1)+"/"+u.max)};
+  });
+  const evolution=chest && Object.hasOwn(HORDE_PROTOCOLS,cards[0].id);
+  $("horde-choice-source").textContent=chest?"Coffre d’élite":"Niveau "+h.level+" atteint";
+  $("horde-choice-title").textContent=evolution?"Activer une évolution":"Choisir une amélioration";
+  $("horde-cancel").hidden=!chest;
+  $("horde-cards").replaceChildren(...cards.map((card,i)=>{
+    const b=document.createElement("button"),title=document.createElement("strong"),small=document.createElement("small");
+    b.type="button";b.dataset.choice=i;
+    title.textContent=(i+1)+" · "+card.label;small.textContent=card.effect;b.append(title,small);
+    if(evolution){
+      const recipe=document.createElement("span");recipe.textContent=HORDE_PROTOCOLS[card.id].recipe;b.append(recipe);
+    }
+    b.onclick=()=>resolveOffer(i);
+    return b;
+  }));
+  clearInputs();acc=0;offerPanel.hidden=false;
+  if(!offerPanel.open)offerPanel.showModal();
+  $("horde-cards").firstElementChild.focus({preventScroll:true});
+}
+$("horde-cancel").onclick=()=>resolveOffer(null);
+$("horde-pause").onclick=togglePause;
+offerPanel.addEventListener("cancel",e=>{
+  e.preventDefault();
+  if(s.horde.rewards.pending)resolveOffer(null);
+  else togglePause();
+});
+function renderRecipes(h){
+  const stamp=h.rewards.evolutions.join()+"|"+Object.values(h.ranks).join();
+  if(stamp===shownRecipes)return;
+  shownRecipes=stamp;
+  $("horde-recipes").replaceChildren(...Object.entries(HORDE_PROTOCOLS).map(([id,u])=>{
+    const p=document.createElement("p"),title=document.createElement("strong"),cost=document.createElement("small");
+    const needs=Object.entries(u.requires),active=h.rewards.evolutions.includes(id);
+    const ready=needs.every(([key,min])=>h.ranks[key]>=min);
+    title.textContent=u.label+(active?" · Activée":ready?" · Disponible en coffre":"");
+    cost.textContent=needs.map(([key,min])=>HORDE_UPGRADES[key].label+" "+Math.min(min,h.ranks[key])+"/"+min).join(" + ");
+    p.append(title,u.effect,cost);return p;
+  }));
+}
+function hordeHud(orders){
+  const h=s.horde;
+  $("horde-status").hidden=!h || s.result!=="playing";
+  $("horde-protocols").hidden=!h;
+  $("horde-orders").hidden=!h || s.result!=="playing";
+  $("expedition-kind").textContent=h?"Tir automatique à pied · Coffres d’élite sur le plan":"Exploration libre · mode bonus · ni XP ni crédits";
+  showOffers();
+  if(!h)return;
+  const chestKey=h.rewards.chests.map(c=>c.id).join();
+  if(chestKey!==shownChests){
+    if(h.rewards.chests.length && !paused && !hordeChoosing(s) &&
+      !shownChests.split(",").includes(String(h.rewards.chests.at(-1).id)))note("Coffre d’élite repéré sur le plan.");
+    shownChests=chestKey;destinations();
+  }
+  renderRecipes(h);
+  if(s.result!=="playing")return;
+  const phase=hordePhase(h);
+  if(wasHolding && !orders.holding)note("Appel interrompu. Revenez dans le cercle à pied pour relancer l’extraction.");
+  wasHolding=orders.holding;
+  $("horde-orders").textContent=orders.instruction;
+  $("horde-status").dataset.phase=phase.id;
+  $("horde-phase").textContent=phase.label+" · "+hordeClock(orders.holding?orders.holdRemaining:phase.remaining);
+  const contacts=h.enemies.filter(e=>e.zone===s.zone).length+s.enemies.filter(e=>e.zone===s.zone && e.hp>0).length;
+  $("horde-count").textContent=contacts+(contacts>1?" contacts":" contact");
+  $("horde-level").textContent="Niv. "+h.level+" · "+h.kills+" élim.";
+  $("horde-xp-label").textContent="XP "+h.xp+"/"+hordeNeeded(h.level);
+  $("horde-xp").max=hordeNeeded(h.level);$("horde-xp").value=h.xp;
+  $("horde-hold").hidden=!orders.holding;
+  $("horde-hold").max=HORDE.holdDuration;$("horde-hold").value=h.hold;
+  if($("horde-warning").textContent!==phase.warning)$("horde-warning").textContent=phase.warning;
+}
+function hordeOutcome(){
+  const protocols=s.horde.rewards.evolutions.map(id=>HORDE_PROTOCOLS[id].label);
+  const credits=expeditionCredits(s);
+  const paid=!credits ? "Aucun crédit." : receipt ? credits+" crédit"+(credits>1?"s":"")+" de réquisition." :
+    "Versement en attente. Sauvegardez pour réessayer.";
+  return (s.result==="complete"?"Équipe évacuée. ":"Équipe hors de combat. ")+paid+
+    (protocols.length?" Évolutions · "+protocols.join(", "):"");
 }
 function hud(){
-  hordeHud();
+  const orders=hordeOrders(world,s);
+  hordeHud(orders);
   const z=getZone(world,s.zone),v=activeVehicle(s),pos=actor(s),goal=target(),via=direction();
   $("sector").textContent=z.name;$("mode").textContent=v?VEHICLE_TYPES[v.kind].label+(v.kind==="dropship"?(v.airborne?" · En vol":" · Au sol"):""):world.id==="renaissance"?"Rain · Récupération":world.survey?"Équipe scientifique · 2093":world.unarmed?(z.airWells?"Technicien · Nage":"Technicien · À pied"):"Marine · À pied";
   $("tracker").hidden=!!world.survey || !!world.unarmed;
@@ -174,14 +278,13 @@ function hud(){
   $("tracker-readout").hidden=!s.trackerOn;
   if(s.trackerOn)$("tracker-readout").textContent=trackerReadout(trackerScan(s));
   const oldBoarding=world.id==="auriga" && s.result==="complete" && s.zone==="auriga-dock" && s.checked.length===4;
-  $("health").textContent=s.hp+" %";
+  $("health").textContent=Math.ceil(s.hp)+" %";
   $("health-gauge").value=s.hp;
   $("health").closest(".vitals").classList.toggle("critical",s.hp<=30);
-  const orders=hordeOrders(world,s);
-  $("horde-orders").hidden=!orders;
-  if(orders)$("horde-orders").textContent=orders.instruction;
-  $("objective").textContent=s.result==="complete" ? "Extraction réussie" : orders && choice==="next" ? orders.objective : goal.label;
+
+  $("objective").textContent=s.result==="complete" ? "Extraction réussie" : orders && (orders.holding || choice==="next") ? orders.objective : goal.label;
   $("bearing").textContent=via?(goal.zone===s.zone?"Destination":"Passage vers "+getZone(world,via.to).name)+" · "+meters(Math.hypot(via.x-pos.x,via.y-pos.y)):"";
+  if(orders?.holding)$("bearing").textContent="Restez dans le cercle à pied";
   if(s.result==="complete") $("bearing").textContent="";
   $("progress").textContent=orders?orders.progress:s.checked.length+" / "+(oldBoarding?4:world.objectives.length)+" objectifs · "+s.visited.length+" / "+(oldBoarding?4:world.zones.length)+" secteurs visités";
   $("breath").hidden=!z.airWells;
@@ -241,30 +344,44 @@ function hud(){
   const touch=!padInUse && matchMedia("(pointer: coarse)").matches;
   $("tracker").querySelector("kbd").textContent=padInUse?"Y / △":"T";
   $("quiet").querySelector("kbd").textContent=padInUse?"LB / L1":"C";
-  $("prompt").textContent=s.result!=="playing"||paused||s.horde?.offers.length?"":v?(v.kind==="dropship"?(v.airborne?"Atterrir":"Décoller"):"Descendre"):action?action.label:near?"Monter dans "+VEHICLE_TYPES[near.v.kind].label:"";
+  $("prompt").textContent=s.result!=="playing"||paused||hordeChoosing(s)?"":v?(v.kind==="dropship"?(v.airborne?"Atterrir":"Décoller"):"Descendre"):action?action.label:near?"Monter dans "+VEHICLE_TYPES[near.v.kind].label:"";
   if($("prompt").textContent && !touch){
     const shortcut=padInUse?(v?.kind==="dropship"?"B / ○":v||!action?"X / □":"A / ×"):
       v?(v.kind==="dropship"?"F":"V"):action?"E":"V";
     $("prompt").textContent=shortcut+" · "+$("prompt").textContent;
   }
-  $("outcome").textContent=saveProblem==="changed"?"Un autre onglet a modifié cette expédition. Rechargez la sauvegarde pour continuer.":
+  const report=!!world.horde && !saveProblem && s.result!=="playing";
+  $("horde-report").hidden=!report;
+  $("resume").hidden=report;
+  $("restart").classList.toggle("primary",report && activeAccess.allowed && !activeAccess.legacyResume);
+  if(report){
+    $("report-time").textContent=hordeClock(Math.floor(s.horde.elapsed));
+    $("report-level").textContent=s.horde.level;
+    $("report-kills").textContent=s.horde.kills;
+    $("progress").textContent=s.visited.length+" / "+world.zones.length+" secteurs visités";
+  }
+  pauseMenu.dataset.result=report?s.result:"";
+  const outcome=saveProblem==="changed"?"Un autre onglet a modifié cette expédition. Rechargez la sauvegarde pour continuer.":
     saveProblem==="invalid"?"Impossible de lire cette sauvegarde. Recommencer permet de la remplacer après confirmation.":
+    world.horde && s.result!=="playing"?hordeOutcome():
     s.result==="complete"&&world.id==="renaissance"?"Portes fermées. Le cryocarburant est à bord de la cabine.":
     s.result==="lost"&&world.id==="renaissance"&&s.enemies.some(e=>e.hunt?.phase==="attached")?"Un facehugger a saisi Rain. Recommencez l’expédition.":
     oldBoarding?"Embarquement réussi sur la Betty.":
     s.result==="complete"&&s.zone==="betty-cockpit"?"Attaches rétractées. La Betty s’est séparée de l’Auriga.":
     s.result==="complete"?"Expédition terminée.":s.result==="lost"?"Équipe hors de combat. Recommencez l’expédition.":"";
+  if($("outcome").textContent!==outcome)$("outcome").textContent=outcome;
   $("save").textContent=saveProblem==="changed"?"Recharger la sauvegarde":"Sauvegarder";
   $("save").disabled=saveProblem==="invalid"||!activeAccess.allowed;
   $("resume").disabled=!!saveProblem || s.result!=="playing"||!activeAccess.allowed;
   $("restart").disabled=!worldGate(world).allowed;
   $("restart").title=worldGate(world).reason;
+  const title=saveProblem?"Journal verrouillé":s.result==="complete"?"Extraction réussie":s.result==="lost"?"Signal perdu":"En pause";
+  if($("pause-title").textContent!==title)$("pause-title").textContent=title;
   if((saveProblem || s.result!=="playing") && !pauseMenu.open && !$("atlas").open && !$("confirm").open)openPause();
-  $("pause-title").textContent=saveProblem?"Journal verrouillé":s.result==="complete"?"Extraction réussie":s.result==="lost"?"Signal perdu":"En pause";
   $("telemetry").textContent=v?Math.round(Math.abs(v.speed)*3.6)+" km/h":Math.round(pos.x)+" E / "+Math.round(pos.y)+" S";
 }
 function action(name){
-  if($("atlas").open||$("confirm").open||paused||s.horde?.offers.length||!checkWorldAccess())return;
+  if($("atlas").open||$("confirm").open||paused||hordeChoosing(s)||!checkWorldAccess())return;
   const before=s.zone,count=s.checked.length,phase=s.operations?.phase;
   const msg=name==="board"?boardOrLeave(world,s):name==="fly"?flight(world,s):name==="tracker"?toggleTracker(world,s):interact(world,s);
   if(msg)note(msg);
@@ -275,18 +392,22 @@ function action(name){
 function clearInputs(){keys.clear();touches.clear();fieldPad=null;mouseFire=false;pointer=null;}
 function openPause(){
   if(pauseMenu.open)return;
+  closeOffers();
   paused=true;clearInputs();acc=0;
   $("pause-feedback").textContent="";
   for(const panel of pauseMenu.querySelectorAll("details"))panel.open=false;
   refreshOptions();
   refreshWorldChoices();
   pauseMenu.showModal();
-  if($("resume").disabled)$("world-select").focus();
+  if(!$("horde-report").hidden){
+    $("pause-title").focus({preventScroll:true});
+    pauseMenu.scrollTop=0;
+  }else if($("resume").disabled)$("world-select").focus();
 }
 function resume(){
   if(saveProblem || s.result!=="playing"||!checkWorldAccess())return;
   paused=false;clearInputs();acc=0;
-  pauseMenu.close();hud();screen.focus({preventScroll:true});
+  pauseMenu.close();hud();if(!offerPanel.open)screen.focus({preventScroll:true});
 }
 function togglePause(){
   if(pauseMenu.open){resume();return;}
@@ -343,7 +464,13 @@ $("chart").addEventListener("click",e=>{
   const z=getZone(world,$("zone-select").value),b=e.target.getBoundingClientRect(),p=mapProjection(z,b.width,b.height,chartView);
   const x=(e.clientX-b.left-p.ox)/p.scale,y=(e.clientY-b.top-p.oy)/p.scale;
   if(x<0||y<0||x>z.w||y>z.h)return;
-  const known=[...z.landmarks,...z.portals].filter(o=>Math.hypot(o.x-x,o.y-y)*p.scale<13).sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y))[0];
+  const known=[...chestPoints().filter(c=>c.zone===z.id),...z.landmarks,...z.portals].filter(o=>Math.hypot(o.x-x,o.y-y)*p.scale<13).sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y))[0];
+  if(known && s.horde?.rewards.chests.some(c=>c.id===known.id && c.zone===z.id)){
+    choice=String(points.findIndex(p=>p.id===known.id && p.zone===z.id));
+    $("waypoint").value=choice;
+    $("chart-label").textContent=known.label+" · "+z.name;
+    hud();paintChart();return;
+  }
   custom={zone:z.id,x:known?.x??x,y:known?.y??y,label:known?.label||"Repère personnel"};choice="custom";destinations();
   $("chart-label").textContent=custom.label+" · "+Math.round(custom.x)+" E / "+Math.round(custom.y)+" S";hud();paintChart();
 });
@@ -355,7 +482,8 @@ $("restart").onclick=()=>{profile=accessProfile();if(!worldGate(world).allowed){
 $("reset").onclick=()=>{$("confirm").close();load(world,true);};
 pauseMenu.addEventListener("cancel",e=>{e.preventDefault();resume();});
 for(const d of document.querySelectorAll("dialog"))d.addEventListener("close",()=>{
-  clearInputs();acc=0;
+  // close arrives asynchronously. Inputs were cleared on entry, so keep
+  // the first movement pressed immediately after a choice or resume.
   if(!document.querySelector("dialog[open]"))screen.focus({preventScroll:true});
 });
 $("quiet").onclick=()=>{const b=$("quiet");b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));hud();};
@@ -372,12 +500,26 @@ addEventListener("keydown",e=>{
  const k=normalize(e.key);
  if($("atlas").open||$("confirm").open){if(k==="m"&&$("atlas").open){e.preventDefault();$("atlas").close();}return;}
  if(pauseMenu.open)return;
- if(k==="Escape" && !e.repeat){e.preventDefault();togglePause();return;}
- if(world.horde && s.horde.offers.length){
-   if(["1","2","3"].includes(k)){e.preventDefault();$("horde-offers").children[Number(k)-1]?.click();return;}
-   if(k==="Tab"){e.preventDefault();steerDialog($("horde-offers"),new Set([e.shiftKey?"up":"down"]));return;}
+ if(k==="Escape"){
+   e.preventDefault();
+   if(!e.repeat){
+     if(offerPanel.open && s.horde.rewards.pending)resolveOffer(null);
+     else togglePause();
+   }
+   return;
+ }
+ if(offerPanel.open){
+   const number=/^Digit[123]$/.test(e.code)?e.code.at(-1):k;
+   if(["1","2","3"].includes(number)){
+     e.preventDefault();
+     if(!e.repeat)$("horde-cards").children[Number(number)-1]?.click();
+     return;
+   }
+   if(e.repeat && (k==="Enter" || k===" "))e.preventDefault();
+   if(k==="Tab"){e.preventDefault();steerDialog(offerPanel,new Set([e.shiftKey?"up":"down"]));return;}
    const move={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"up",ArrowRight:"down"}[k];
-   if(move){e.preventDefault();steerDialog($("horde-offers"),new Set([move]));return;}
+   if(move){e.preventDefault();steerDialog(offerPanel,new Set([move]));}
+   return;
  }
  if(e.target.matches("select,input")||((e.target.matches("button,summary,a"))&&[" ","Enter"].includes(k)))return;
  if(binding[k]){e.preventDefault();keys.add(binding[k]);return;}
@@ -385,7 +527,6 @@ addEventListener("keydown",e=>{
  if(k==="m"){e.preventDefault();openMap();}
  if(k==="e")action("interact");if(k==="v")action("board");if(k==="f")action("fly");
  if(k==="t")action("tracker");
- if(world.horde && s.horde.offers.length && ["1","2","3"].includes(k)){chooseHorde(s,Number(k)-1);hordeHud();persist();}
 });
 addEventListener("keyup",e=>keys.delete(binding[normalize(e.key)]));
 screen.onpointermove=e=>{if(e.pointerType==="mouse"){const b=screen.getBoundingClientRect();pointer={x:e.clientX-b.left,y:e.clientY-b.top};}};
@@ -413,11 +554,13 @@ function pollFieldPad(){
     return;
   }
   if(edges.has("pause")){togglePause();return;}
-  if(world.horde && s.horde.offers.length){
+  if(offerPanel.open){
+    if(edges.has("door") && s.horde.rewards.pending){resolveOffer(null);return;}
     const choices=new Set(edges);
     if(edges.has("left"))choices.add("up");
     if(edges.has("right"))choices.add("down");
-    steerDialog($("horde-offers"),choices);return;
+    if(choices.size)steerDialog(offerPanel,choices);
+    return;
   }
   if(edges.has("map")){openMap();return;}
   if(edges.has("confirm"))action("interact");
@@ -441,10 +584,15 @@ function frame(now){
  recordPlaces();
  pollFieldPad();
  const dt=Math.min(.08,(now-(lastTime||now))/1000);lastTime=now;
- const live=activeAccess.allowed&&!paused&&!document.hidden&&!$("atlas").open&&!$("confirm").open&&s.result==="playing";
+ const live=activeAccess.allowed&&!paused&&!document.hidden&&!$("atlas").open&&!$("confirm").open&&!hordeChoosing(s)&&s.result==="playing";
  if(live){
    acc+=dt;const cmd=command(),phase=s.operations?.phase;
-   while(acc>=1/60){stepWorld(world,s,cmd,1/60);acc-=1/60;}
+   while(acc>=1/60){
+     stepWorld(world,s,cmd,1/60);acc-=1/60;
+     if(world.horde && (hordeChoosing(s) || s.result!=="playing")){
+       acc=0;persist();hud();break;
+     }
+   }
    if(phase==="transferring" && s.operations.phase==="complete"){
      destinations();note("Plan d’Opérations transmis. Coordonnées enregistrées.");persist();
    }

@@ -118,7 +118,9 @@ export function validProfile(p) {
 }
 function validProfileFields(p,legacy) {
   if (!p || typeof p !== "object" || Array.isArray(p)) return false;
-  if (Object.keys(p).sort().join() !== (legacy?"bestScore,choices,credits,daily,dossiers,earned,lastRun,ranks,runs,unlocks,version":"bestScore,choices,credits,daily,dossiers,earned,lastRun,progression,ranks,runs,unlocks,version")) return false;
+  const receipt=!legacy && Object.hasOwn(p,"expeditionSerial");
+  if (receipt && (!integer(p.expeditionSerial) || p.expeditionSerial===0)) return false;
+  if (Object.keys(p).filter(k=>!receipt||k!=="expeditionSerial").sort().join() !== (legacy?"bestScore,choices,credits,daily,dossiers,earned,lastRun,ranks,runs,unlocks,version":"bestScore,choices,credits,daily,dossiers,earned,lastRun,progression,ranks,runs,unlocks,version")) return false;
   if(!legacy&&!validProgression(p.progression))return false;
   if (!Array.isArray(p.dossiers) || p.dossiers.length > DOSSIER_CAP || new Set(p.dossiers).size !== p.dossiers.length || !p.dossiers.every(id => typeof id === "string" && DOSSIER_RE.test(id))) return false;
   const d = p.daily, c = p.choices;
@@ -321,7 +323,15 @@ export function saveProfile(storage, profile) {
   if (!validProfile(profile)) return false;
   try {
     const previous = storage.getItem(PROFILE_KEY);
-    if (previous !== null) storage.setItem(PROFILE_BACKUP_KEY, previous);
+    if (previous !== null) {
+      // Do not replace the only usable backup with a corrupt primary during recovery.
+      let prior;
+      try { prior=migrateProfile(JSON.parse(previous)); } catch { prior=null; }
+      if (validProfile(prior)) {
+        if ((prior.expeditionSerial??0)>(profile.expeditionSerial??0)) return false;
+        storage.setItem(PROFILE_BACKUP_KEY, previous);
+      }
+    }
     storage.setItem(PROFILE_KEY, JSON.stringify(profile));
     return true;
   } catch { return false; }

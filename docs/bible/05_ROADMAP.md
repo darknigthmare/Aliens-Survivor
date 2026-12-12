@@ -1,5 +1,11 @@
 # 05 — Roadmap, backlog, audit et définition de livraison
 
+## Suivi v1.34 — 12 décembre 2026
+
+L’[expédition de survie de Hadley](167_V134_EXPEDITION_HADLEY.md) alterne assauts et accalmies. Le joueur récupère des coffres, active trois évolutions possibles et défend la plateforme avant l’évacuation. Le profil reçoit les crédits de fin de partie. Les [tickets BL-COH-81 à 89](14_BACKLOG_EXECUTION.md) couvrent aussi les repères visuels et sonores, le ciblage du moteur principal, la consultation de l’arsenal en pause et le coût des collisions sur les grandes cartes.
+
+La difficulté reste à mesurer en conditions de jeu, notamment à pied pendant la dernière ruée. Les tests sur appareils cibles, la revue du mixage et les validations artistiques par pose et direction restent ouverts.
+
 ## Suivi v1.33 — 10 décembre 2026
 
 [Alerte, succès et progression](166_V133_ALERTE_SUCCES_PROGRESSION.md) : BL-COH-72 à 80 implémentés et testés dans le prototype. Alerte par objectifs sans revalorisation rétroactive, compteurs de brûlure/défense, accès aux Opérations et Archives, ordre ORI des chapitres, Rain et Horde Hadley sont reliés au profil 4. Les permissions historiques restent distinctes des nouvelles preuves ; Betty demande aussi F97. **629 tests Node, 49 validateurs Python, 58 sous-tests ciblés et 16 contrôles intégrés passent** ; neuf registres historiques et six références de film sont conservés. Les 18 replays de 30 s et les dix fixtures déclarent les kits/PV, positions et ennemis injectés. 27 groupes navigateur, 18 contrôles monde/menu et 33 contextes hors ligne passent ; les cinq exports sont vérifiés après le correctif portrait du profil. L’A/B de 20 mesures reste non conclusif sur un gain par système, sans garantie de 60 FPS ; plafond 260 conservé. L'équilibre humain et la fidélité artistique 1:1 ne sont pas homologués.

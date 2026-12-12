@@ -95,7 +95,12 @@ dialog::backdrop { background: #040a10ae; backdrop-filter: blur(5px); }
 select { display: block; width: 100%; min-width: 0; margin: .42rem 0; color: #ecf3e8; }
 #description, #field-commands, #confirm p { color: #b9cbc3; font-size: .91rem; line-height: 1.5; }
 .readout { padding: .62rem 0 .85rem; font-size: .7rem; color: #e4d1a9; }
-#outcome:not(:empty) { padding: .6em .75em; border-left: 2px solid var(--signal); background: #cda56e13; margin-bottom: .7rem; }
+#horde-report:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr 1.25fr; margin: 0 0 .75rem; border-block: 1px solid var(--line); padding-block: .6rem; }
+#horde-report dt { font: .67rem var(--mono); color: var(--ice); }
+#horde-report dd { font: bold 1.15rem var(--mono); margin: .18rem 0 0; }
+#outcome:not(:empty) { padding: .6em .75em; border-left: 2px solid var(--signal); background: #cda56e13; margin-bottom: .7rem; line-height: 1.4; }
+.console[data-result="complete"] #outcome { border-color: #9dd5b7; background: #70ce971a; }
+.console[data-result="lost"] #outcome { border-color: #ff916a; background: #d766471a; }
 details, .contract-link { border-top: 1px solid var(--line); }
 summary { cursor: pointer; padding: .65rem 0; }
 details p { padding-bottom: .7rem; }
@@ -104,7 +109,8 @@ details p { padding-bottom: .7rem; }
 input { accent-color: #c1ceb1; }
 input[type=range] { width: 100%; }
 #fullscreen { margin: .3rem 0 .75rem; }
-.contract-link { display: block; text-decoration: none; padding: .75rem 0 0; font-size: .87rem; }
+.contract-link { display: flex; align-items: center; gap: .75rem; min-height: 44px; text-decoration: none; font-size: .87rem; }
+.contract-link::after { content: ""; width: .42rem; height: .42rem; border: solid var(--signal); border-width: 1px 1px 0 0; transform: rotate(45deg); }
 .atlas { width: min(900px,94vw); }
 .atlas::before { position: absolute; inset: 0 auto auto 0; }
 .dialog-head, .map-toolbar { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
@@ -171,14 +177,53 @@ input[type=range] { width: 100%; }
 
 .signal-acquire{position:fixed;inset:0;z-index:8;display:grid;place-items:center;background:#080e10;color:#b9ccbc;font:600 12px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase}.signal-acquire span{padding:12px 18px;border-left:2px solid #b9cc91}
 
-/* Les cartes suspendent la horde : sélection clavier, manette et tactile. */
-#horde-offers { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; gap: 8px; background: rgba(8,14,14,.96); border: 1px solid #6f8f7c; padding: 12px; border-radius: 6px; z-index: 5; width: min(660px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); overflow-y: auto; }
-#horde-offers button { flex: 1; min-width: 0; padding: 10px; text-align: left; white-space: normal; }
-#horde-offers small { display: block; opacity: .8; }
-#expedition-kind { display: block; font-size: .72rem; opacity: .85; }
-#horde-offers button:focus-visible { background: #293a32; outline-offset: -3px; }
-#horde-orders { font-size: .75rem; line-height: 1.35; }
+/* Expedition HUD. The center stays open for movement, even in a short viewport. */
+#expedition-kind { display: block; font-size: .72rem; color: var(--ice); margin-top: .2rem; }
+.transmissions #horde-status { font: .74rem/1.35 var(--mono); background: linear-gradient(110deg, #0b181ce8, #0b181cbe); border-color: var(--ice); }
+.horde-line { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .12em .65em; color: var(--ice); }
+#horde-phase { font-weight: 700; color: #e6f4ec; }
+#horde-hold { --gauge: var(--signal); margin: .35rem 0; height: .42rem; }
+#horde-level, #horde-xp-label { margin-top: .22rem; }
+#horde-xp { margin-top: .36rem; height: .24rem; }
+#horde-warning:not(:empty) { display: block; margin-top: .42rem; font-weight: 700; color: #ffd59b; }
+#horde-status:is([data-phase="surge"],[data-phase="finale"]) { border-color: #ff955d; }
+#horde-status:is([data-phase="surge"],[data-phase="finale"]) #horde-phase { color: #ffbb88; }
+#horde-orders, #horde-protocols p { font-size: .88rem; line-height: 1.4; color: #bed4ce; padding-bottom: .75rem; }
+#horde-recipes strong, #horde-recipes small { display: block; }
+#horde-recipes strong { color: var(--signal); }
+#horde-recipes small { font: .73rem/1.4 var(--mono); margin-top: .2rem; }
+
+/* The native dialog owns focus and isolates the choice from the touch controls. */
+#horde-offers { width: min(45rem, calc(100vw - 28px)); padding: clamp(16px,2.4vw,30px); border-top: 3px solid var(--signal); }
+#horde-choice-source { color: var(--signal); }
+#horde-choice-title { font-size: clamp(1.38rem,3.2vw,2.1rem); margin: .25em 0 .65em; letter-spacing: -.025em; }
+#horde-cards { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); gap: .6rem; }
+#horde-cards button { display: flex; flex-direction: column; gap: .45rem; align-items: start; text-align: left; min-width: 0; padding: 1rem; border-left: 2px solid #85b59e; background: #192b29; }
+#horde-cards button:is(:hover,:focus-visible) { background: #263d36; border-color: var(--signal); }
+#horde-cards button strong { line-height: 1.25; }
+#horde-cards button small { line-height: 1.35; color: #d3e2dd; font-size: .89rem; }
+#horde-cards button span { color: var(--signal); font: .75rem/1.35 var(--mono); margin-top: auto; padding-top: .25rem; }
+.horde-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; justify-content: space-between; }
+.horde-actions button { padding: .62rem .85rem; min-height: 40px; background: transparent; font-size: .86rem; }
+#horde-pause { margin-left: auto; }
+@media (max-width: 900px) {
+  .transmissions:has(#horde-status:not([hidden])) { width: min(15rem, 34vw); }
+  .transmissions #horde-status { padding: .52rem .6rem; font-size: .7rem; }
+}
 @media (max-width: 620px) and (min-height: 521px) {
-  #horde-offers { flex-direction: column; }
+  .transmissions:has(#horde-status:not([hidden])) { top: calc(var(--top) + 10rem); left: var(--left); width: min(18rem, 84vw); }
+  #horde-cards { grid-auto-flow: row; }
+  #horde-cards button { padding: .75rem; gap: .25rem; }
+  .horde-actions button { flex: 1 1 8rem; }
+  .field:has(#horde-status:not([hidden])) #sector { display: none; }
+  .field:has(#horde-status:not([hidden])) .objective { margin-top: .45rem; }
+}
+@media (max-height: 520px) {
+  .field:has(#horde-status:not([hidden])) #expedition-kind { display: none; }
+  #horde-offers { padding: .85rem 1rem; }
+  #horde-choice-title { margin-bottom: .45em; }
+  #horde-cards button { padding: .66rem; gap: .22rem; }
+  #horde-cards button small { font-size: .8rem; }
+  .horde-actions { margin-top: .65rem; }
 }
 .access-condition{padding:.65rem;border-left:2px solid #bba56d;color:#e3d4b2;background:#20241f;line-height:1.45}

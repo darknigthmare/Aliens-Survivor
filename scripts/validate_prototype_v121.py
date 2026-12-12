@@ -263,8 +263,9 @@ for did in v124["rules"]["directives"]:
 for m in v124["queenChamber"]["modules"]:
     if f"{m}:" not in chamber_src and f'"{m}"' not in chamber_src:
         errors.append(f"CHAMBER MODULE MISSING: {m}")
+reward_src = (ROOT / "prototype/world-rewards.mjs").read_text(encoding="utf8")
 for u in hz["upgrades"]:
-    if f"  {u}: {{" not in horde_src:
+    if f"  {u}: {{" not in reward_src:
         errors.append(f"HORDE UPGRADE MISSING: {u}")
 for mid in [ap["id"], bt["id"]]:
     if f'value="{mid}"' not in index or f'data-briefing="{mid}"' not in index:
@@ -813,3 +814,6 @@ print(f"Coffres v1.31 : {v131['chests']['status']} — {v131['chests']['proof']}
 print(f"PASS prototype v1.32: 11 tickets, paramètres par rang, migration neutre, {tests_passed132} fixtures ciblées d'effets réels/sauvegarde, 8 registres historiques intacts.")
 print(f"PASS prototype v1.33: 9 probes d'effets/méta/reprise, {tests_passed133} fixtures ciblées, profil v3 migré vers v4, 9 registres historiques intacts.")
 print("Statuts = tests Node du prototype. Équilibrage, ressenti et fidélité visuelle : NON MESURÉS.")
+
+sys.stdout.flush()
+subprocess.run([sys.executable, str(ROOT / "scripts/validate_expedition_v134.py")], cwd=ROOT, check=True)

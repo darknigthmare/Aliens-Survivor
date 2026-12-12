@@ -1,6 +1,9 @@
 // Bible 01 §5: original combat rules, not properties of film equipment.
 // Callers supply only living, visible, in-range candidates. Selection consumes no RNG.
 export const TARGETING = Object.freeze({holdTicks:15, dangerRadius:160});
+// Bible 01 §5, ORI. Treat contacts within one tile of the nearest as a
+// proximity band. A distant marked elite must not divert fire across a room.
+export const TACTICAL_FOCUS = Object.freeze({proximity:32, defenseRadius:96});
 const TAU=Math.PI*2;
 const distance2=(a,b)=>(a.x-b.x)**2+(a.y-b.y)**2;
 const windups=["windup","rWindup","chargeWindup","resinWindup","debrisWindup","ambushWindup","tailWindup","ashWindup","floodWindup","shoreWindup","freightWindup","ventWindup","foldWindup","tremorWindup","scaffoldWindup","railWindup","hatchWindup"];
@@ -39,15 +42,42 @@ function denseGroup(origin,pool,radius,visible){
   }
   return best;
 }
-export function selectTacticalTarget(origin,slot,pool,tick,{kind="nearest",radius=42,half=.45,visible=()=>true}={}){
+function threatensObjective(e,point,tick,visible){
+  return e.speed>0&&e.damage>0&&!(e.stunUntil>tick)&&!(e.staggerUntil>tick)&&
+    !(e.motion?.phase==="stunned"&&e.motion.until>tick)&&
+    distance2(e,point)<=TACTICAL_FOCUS.defenseRadius**2&&visible(point,e);
+}
+export function selectTacticalTarget(origin,slot,pool,tick,{kind="nearest",radius=42,half=.45,visible=()=>true,marked=null,objective=null}={}){
   if(!pool.length)return null;
-  const tier=Math.min(...pool.map(e=>threatTier(origin,e)));
-  const eligible=pool.filter(e=>threatTier(origin,e)===tier);
-  const retained=slot.aimLock?.until>tick?eligible.find(e=>e.id===slot.aimLock.id):null;
+  // Classify once per contact. Preserve pool order for the two area selectors.
+  const eligible=[];
+  const lock=slot.aimLock?.until>tick?slot.aimLock.id:null;
+  let tier=Infinity,nearest=null,retained=null;
+  for(const e of pool){
+    const danger=threatTier(origin,e);
+    if(danger>tier)continue;
+    if(danger<tier){tier=danger;eligible.length=0;nearest=retained=null;}
+    if(e.id===lock)retained=e;
+    if(!nearest||compareTargets(origin,e,nearest)<0)nearest=e;
+    eligible.push(e);
+  }
   if(retained)return retained; // Higher danger, death, obstruction and lost range interrupt immediately.
-  if(tier===4&&kind==="cone")return denseCone(origin,eligible,half);
-  if(tier===4&&kind==="group")return denseGroup(origin,eligible,radius,visible);
-  return eligible.reduce((best,e)=>!best||compareTargets(origin,e,best)<0?e:best,null);
+  if(tier!==4||eligible.length===1)return nearest;
+  if(kind==="cone")return denseCone(origin,eligible,half);
+  if(kind==="group")return denseGroup(origin,eligible,radius,visible);
+  if(!marked&&!objective)return nearest;
+  // Anchor the entire band to the absolute nearest, never to the last winner.
+  const limit=(Math.sqrt(distance2(origin,nearest))+TACTICAL_FOCUS.proximity)**2;
+  let elite=null,threat=null;
+  for(const e of eligible){
+    if(distance2(origin,e)>limit)continue;
+    if(marked&&e.type==="elite"&&marked(e)){
+      if(!elite||compareTargets(origin,e,elite)<0)elite=e;
+    }else if(!elite&&objective&&threatensObjective(e,objective,tick,visible)){
+      if(!threat||compareTargets(origin,e,threat)<0)threat=e;
+    }
+  }
+  return elite??threat??nearest;
 }
 export function rememberTacticalTarget(slot,target,tick){
   if(slot.aimLock?.id===target.id&&slot.aimLock.until>tick)return;

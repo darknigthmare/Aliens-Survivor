@@ -1,6 +1,6 @@
 # 22 — Modes, progression méta et économie
 
-**Version :** v1.33 (alerte, succès, profil et accès ; base v1.24).
+**Version v1.34.** L’économie de l’expédition de survie de Hadley est décrite au §11.
 Les sections marquées **[proto v1.23]** ou **[proto v1.24]** existent dans le prototype : profil, crédits, réquisitions, déblocages, score, Écarter et Passer (v1.23) ; dossiers, directives, niveau d'alerte et défi quotidien (v1.24). Le détail et les écarts sont en [156](156_META_OPERATION_V123.md) et [157](157_V124_CONTRATS_META.md). Les difficultés et l'Infini v1.30 sont documentés dans [163](163_V130_DIFFICULTES_INFINI.md). La Chasse et les coffres v1.31 sont implémentés et testés dans le moteur principal, avec preuves et limites dans [164](164_V131_GAMEPLAY_COMPLET.md). Le lot alerte/succès/progression v1.33 est implémenté et testé dans le prototype ; preuves et contrôles de présentation/charge sont documentés dans [166](166_V133_ALERTE_SUCCES_PROGRESSION.md). Les autres règles non marquées restent une **spécification**.
 
 ## 1. Modes
@@ -150,9 +150,13 @@ Les nouveaux saves portent `accessVersion: 133`. Une ancienne partie complèteme
 
 | Forme | Déblocage | Récompenses |
 | --- | --- | --- |
-| Expédition de survie de Hadley **[accès lot v1.33]** | Gagner la Survie de Hadley ou du convoi APC (F86), ou accès historique conservé | Cible de conception : comme la Survie, ×1,2 crédits pour la durée plus longue |
+| Expédition de survie de Hadley **[v1.34]** | Gagner la Survie de Hadley ou du convoi APC (F86), ou accès historique conservé | Crédits ×1,2 sur la base de l’expédition, doublés si l’équipe est évacuée |
 | Carte de campagne | Dès le départ | Aucune : c'est le menu des secteurs |
 | Exploration libre | Dès le départ | Dossiers de lieux uniquement ; ni XP ni crédits |
 
 
-Le lot v1.33 porte sur l'accès de `hadley-horde`, pas une homologation de son économie, de son directeur, de ses coffres ou de ses évolutions. Exploration libre et carte de campagne restent accessibles. L'entrée affiche sa condition et la garde couvre URL, sélection, lancement, reset, reprise et changement de profil. Un ancien save 132 valide peut continuer même sans preuve dans un nouveau profil 4 ; le reset exige l'accès actuel, et une sauvegarde 133 verrouillée est conservée. Un libellé hors ligne d'Exploration « complete » ne prouve jamais une victoire de Survie.
+**Accès depuis la v1.33.** L’entrée de `hadley-horde` affiche sa condition. Les contrôles couvrent l’URL, la sélection, le lancement, la reprise, le redémarrage et le changement de profil. Une sauvegarde 132 valide peut continuer sur un profil neuf. Recommencer exige l’accès actuel. Une sauvegarde 133 verrouillée reste conservée. Terminer l’Exploration libre ne prouve aucune victoire de Survie.
+
+**Règlement v1.34.** Compter 1 crédit par groupe de 5 éliminations et 10 crédits par minute entière, jusqu’à 15 minutes pour la part de temps. Multiplier la somme par 1,2 puis par 2 en cas d’évacuation. Arrondir le résultat final à l’entier inférieur. Avec 100 éliminations à 15 min 30 s, la base de 170 donne 204 crédits à la mort ou 408 après la défense réussie. La fin de l’expédition ne valide aucune victoire de chapitre.
+
+La sauvegarde de fin porte un reçu. Le profil v4 garde le dernier numéro réglé dans le champ facultatif `expeditionSerial`, avec le solde et le total gagné. Recharger un reçu déjà réglé ne paie rien de plus. Si l’écriture du profil échoue, le résultat enregistré permet de réessayer. Les parties terminées avant cette version restent lisibles avec un reçu nul, sans paiement rétroactif. [Règles de reprise et limites](167_V134_EXPEDITION_HADLEY.md).

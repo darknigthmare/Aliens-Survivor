@@ -16,6 +16,7 @@ import {loadOutpostStructure,drawServiceStructures,drawOutpostElite} from "./out
 import {drawKestrel} from "./kestrel-art.mjs";
 import {drawFranchiseEnemy,drawFranchiseElite} from "./franchise-art.mjs";
 import {drawRequisitionButton} from "./requisitions.mjs";
+import {hasArsenal,renderArsenal} from "./arsenal-panel.mjs";
 import {loadProfile,saveProfile,runMeta,settleRun,crewLocked,weaponLocked,META_MISSIONS,PROFILE_KEY} from "./meta.mjs";
 import {renderMetaPanel} from "./meta-panel.mjs";
 import {rulesAllowKit,dailySeed,RULE_MISSIONS,has as hasDirective} from "./rules.mjs";
@@ -179,7 +180,8 @@ const instruments=Object.fromEntries(["contract-name","field-channel","field-ope
   "ammo-label","ammo-number","vital-number","console-operation"].map(id=>[id,element(id)]));
 let consoleScreen="";
 let preflight=!densityBench && !Object.hasOwn(MISSION_DEFS,requestedContract);
-const titles={pause:"Pause",log:"Journal de terrain",controls:"Commandes",settings:"Réglages",deployment:"Déploiement"};
+const titles={pause:"Pause",arsenal:"Arsenal et passifs",log:"Journal de terrain",controls:"Commandes",settings:"Réglages",deployment:"Déploiement"};
+const arsenalButton=consolePanel.querySelector('[data-screen="arsenal"]');
 if (preflight) s.paused=true;
 bindFullscreen(element("fullscreen"));
 const showControls=element("on-screen-controls");
@@ -244,6 +246,18 @@ addEventListener("storage",refreshOptions);
 refreshOptions();
 
 function openScreen(name) {
+  const returningFromArsenal=consoleScreen==="arsenal" && name==="pause";
+  if(name==="pause") arsenalButton.hidden=!hasArsenal(s.missionId);
+  if(name==="arsenal") {
+    if(!hasArsenal(s.missionId)) return;
+    renderArsenal(element("arsenal"),s);
+  }
+  if(name==="log") {
+    const build=[weaponDefinition(s.weaponId).label+" "+s.p.rank+"/8"+(s.evolved?" ★":""),...s.supportWeapons.map(w=>WEAPON_DEFS[w.weaponId].label+" "+w.rank+"/8"+(w.evolved?" ★":""))].join(" · ");
+    const perks=PASSIVE_IDS.filter(id=>passiveRank(s,id)>0).map(id=>PASSIVE_LABELS[id]+" "+passiveRank(s,id)+"/5").join(" · ");
+    const loadoutText=s.station ? (s.station.upgrade ? "Spécialisation · "+SEEGSON_UPGRADES[s.station.upgrade] : "") : "Armes "+(1+s.supportWeapons.length)+"/6 : "+build+" | Passifs "+passiveSlots(s)+"/6 : "+(perks||"—");
+    write(element("build"),loadoutText);
+  }
   consoleScreen=name;
   if(name==="settings") refreshOptions();
   const report=name==="report";
@@ -264,7 +278,8 @@ function openScreen(name) {
   if(!consolePanel.open) consolePanel.showModal();
   const pane=panes.find(pane=>!pane.hidden);
   const first=pane.querySelector("button:not([disabled]),select:not([disabled]),input:not([disabled]),a,summary") || element("console-back");
-  first.focus({preventScroll:true});
+  if(returningFromArsenal || name==="arsenal") consolePanel.scrollTop=0;
+  (returningFromArsenal ? arsenalButton : first).focus({preventScroll:true});
 }
 const gearDialog=element("equipment-viewer");
 const gearLink=element("inspect-marine");
@@ -541,6 +556,12 @@ document.querySelector("#deploy").onclick=()=>deploy=true;document.querySelector
 // Up/down selects a menu control. Left/right changes a select's value
 // without opening a browser-owned popup that would require a keyboard.
 function handlePadMenu(edges) {
+  if(consoleScreen==="arsenal") {
+    if(edges.has("confirm") || edges.has("door")) return returnFromScreen();
+    const direction=Number(edges.has("down"))-Number(edges.has("up"));
+    if(direction) consolePanel.scrollBy(0,direction*consolePanel.clientHeight*.5);
+    return;
+  }
   const upgrading = s.state === "upgrade";
   if (upgrading && edges.has("reload")) {if(s.pendingChest)nextChestPage(s);else refreshRequisitions(s);return;}
   if(upgrading&&s.pendingChest&&edges.has("door")){cancelChestChoice(s);return;}
@@ -1049,10 +1070,6 @@ function render(){
       "PV "+p.hp+"/"+p.maxHp,WEAPON_DEFS[s.weaponId].label+" · "+(p.reload?"RECHARGE":p.ammo+"/"+p.mag),
       "Contacts "+s.enemies.length,...queenTelemetry
     ] : [isSurvival(s.missionId)?t+(isEndless(s.missionId)?" · INFINI · cycle "+(endlessCycle(secs)+1):" / "+String(survivalTimeline(s.missionId).duration/60).padStart(2,"0")+":00")+" · "+breathPhase(secs,survivalTimeline(s.missionId)).toUpperCase():t,...(s.missionId==="mission_salvage"?["SIMULATION"]:[]),...(s.crewId==="marine"?[]:[COLONIAL_CREW[s.crewId]]),WEAPON_DEFS[s.weaponId].label,"PV "+p.hp+"/"+p.maxHp,"Chargeur "+(p.reload?"RECHARGE":p.ammo+"/"+p.mag),"Niv. "+p.level,"XP "+p.xp+"/"+xpNeeded(s),abilityLabel(s),"Éliminations "+s.kills,"Menaces "+s.enemies.length,...(singleContinuity(s.missionId)||isFilmSurvival(s.missionId)?[]:["KESTREL "+s.enemies.filter(e=>e.type.startsWith("ori_")).length]),...(s.enemies.some(e=>e.type.startsWith("fr_"))?["Franchise "+s.enemies.filter(e=>e.type.startsWith("fr_")).length]:[]),"Coffres "+s.chests.length,...(containment ? ["Clapet "+(s.containment.shutterClosed?"fermé":"ouvert")] : []),...(sentryDrill ? ["Assaut "+s.drillWave+"/2"] : []),...(drill ? ["Issue "+(canExtract(s)?"ouverte":"verrouillée")] : [(s.betty?"Objectif "+(s.betty.step+(bettyReady(s)?0:1))+"/3 · "+bettyObjective(s):"Relais "+(s.terminal.activated?"OK":"À ACTIVER")),...(s.missionId==="mission_salvage"?["Archives "+cacheCount(s)+"/"+s.cacheTerminals.length]:[]),"Alarme "+Math.max(0,Math.ceil((s.alarmUntil-s.tick)/TICK))+"s"]),"Mission "+MISSION_DEFS[s.missionId].label,s.tick>=s.deployReady?"Pose disponible":"Prochaine pose "+Math.ceil((s.deployReady-s.tick)/TICK)+" s",s.evolved?"ÉVOLUTION":"Arme "+p.rank+"/8"];if(supportsDynamicAlert(s)){const risk=alertSummary(s);h.push("Alerte "+risk.current+"/5 · départ "+risk.initial+" · objectifs "+risk.objectives);}const sasLog=sasDefenseStatus(s);if(sasLog.available)h.push("Défense de sas "+sasLog.seconds+"/60 s · meilleur "+Math.floor(sasLog.bestTicks/TICK)+" s");const html=h.map(v=>"<span>"+v+"</span>").join("");if(hud.innerHTML!==html)hud.innerHTML=html;
-    const build=[weaponDefinition(s.weaponId).label+" "+p.rank+"/8"+(s.evolved?" ★":""),...s.supportWeapons.map(w=>WEAPON_DEFS[w.weaponId].label+" "+w.rank+"/8"+(w.evolved?" ★":""))].join(" · ");
-    const perks=PASSIVE_IDS.filter(id=>passiveRank(s,id)>0).map(id=>PASSIVE_LABELS[id]+" "+passiveRank(s,id)+"/5").join(" · ");
-    const loadoutText=station ? (s.station.upgrade ? "Spécialisation · "+SEEGSON_UPGRADES[s.station.upgrade] : "") : "Armes "+(1+s.supportWeapons.length)+"/6 : "+build+" | Passifs "+passiveSlots(s)+"/6 : "+(perks||"—");
-    const buildHud=document.querySelector("#build");if(buildHud.textContent!==loadoutText)buildHud.textContent=loadoutText;
   }
   const charging = eggDrill && s.enemies.some(e => e.type === "hugger" && e.motion.phase === "coil");
   let drillInstruction = "";

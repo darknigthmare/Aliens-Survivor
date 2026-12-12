@@ -125,11 +125,27 @@ async function profileStorage(page,w,h,context){
  }finally{await other.close();}
  return {realCrossTabStorageEvent:true,pausedRunUnchanged:true,modern133ResumeDeniedWithReason:true,modernSavePreserved:true,legacy132Resumed:true,noInventedGrantsOrWins:true,newDeploymentLocked:true,capture:await image(page,'storage',w,h)};
 }
-async function interactOnce(page){await resume(page);await page.keyboard.press('e');return savePaused(page);}
+async function interactOnce(page){
+ await resume(page);await page.keyboard.press('e');
+ // Une image peut ne traiter aucun pas de 1/60 s. Laisser au moteur
+ // le temps de consommer l’appui avant de remettre la partie en pause.
+ await page.evaluate(()=>new Promise(resolve=>{
+   const start=performance.now();
+   function frame(now){if(now-start>=34)resolve();else requestAnimationFrame(frame);}
+   requestAnimationFrame(frame);
+ }));
+ return savePaused(page);
+}
 async function alertHud(page,w,h){
  const fixture=await load(page,'alert');assert.match(await page.locator('#field-alert').textContent(),/2\/5/);assert.equal(await page.locator('#field-xp').evaluate(el=>el.max),fixture.threshold);assert.equal(await page.locator('#field-xp').evaluate(el=>el.value),fixture.xp);
  let run=(await interactOnce(page)).run;assert.equal(run.alertState.current,3);assert.equal(run.alertState.events.length,1);run=(await interactOnce(page)).run;assert.equal(run.alertState.events.length,1);
- for(const point of fixture.caches){await alterSave(page,'point',{x:point.x,y:point.y});await go(page,'?contrat=mission_extract&reprendre=1');await page.locator('#resume').waitFor({state:'visible'});run=(await interactOnce(page)).run;const length=run.alertState.events.length;run=(await interactOnce(page)).run;assert.equal(run.alertState.events.length,length);}
+ for(const point of fixture.caches){
+   const length=run.alertState.events.length+1;
+   await alterSave(page,'point',{x:point.x,y:point.y});
+   await go(page,'?contrat=mission_extract&reprendre=1');await page.locator('#resume').waitFor({state:'visible'});
+   run=(await interactOnce(page)).run;assert.equal(run.alertState.events.length,length);
+   run=(await interactOnce(page)).run;assert.equal(run.alertState.events.length,length);
+ }
  assert.equal(run.alertState.current,5);assert.equal(run.rules.alert,2);assert.equal(run.alertState.events.length,4);assert.equal(new Set(run.alertState.events.map(e=>e.id)).size,4);
  await resume(page);await page.waitForFunction(()=>document.querySelector('#field-alert').textContent.includes('5/5'));await inside(page,'#field-alert',w,h);const capture=await image(page,'alert',w,h);run=(await savePaused(page)).run;const held=JSON.stringify(run.alertState);await page.locator('#load').click();await page.locator('#resume').waitFor({state:'visible'});assert.equal(JSON.stringify((await savePaused(page)).run.alertState),held);
  return {relayOnce:true,threeAuthoredCachesOnce:true,currentCappedAt5:true,initialRemains2:true,xpMeterUsesActualThreshold:fixture.threshold,mentorFixtureRank:3,saveAndResume:true,positionedCacheFixtures:true,capture};

@@ -24,6 +24,19 @@ const equipment = {
   weapon_acid_neutralizer:"Dissipe les flaques d’acide à portée."
 };
 
+function passivePicture(id) {
+  if (id==="passive_acquisition") return "f44aa";
+  if (id==="passive_armor") return "protection";
+  if (id==="passive_logistics" || id==="passive_magazine") return "supply";
+  if (id==="passive_stabilizer" || id==="passive_processor") return "circuit";
+  return "cell";
+}
+
+export function equipmentIllustration(id) {
+  const picture=id.startsWith("weapon_") ? id.slice(7) : passivePicture(id);
+  return illustrations[picture]??illustrations.supply;
+}
+
 export function requisition(run,id) {
   const [action,key] = id.split(":");
   if(action==="evolve"){
@@ -79,11 +92,9 @@ export function requisition(run,id) {
   const passive = id === "armor" ? "passive_armor" : key || WEAPON_DEFS[run.weaponId].passive;
   const current = passiveRank(run,passive);
   const slot = current ? "" : ` · Emplacement ${passiveSlots(run)+1}/${SLOT_CAP}`;
-  const picture = passive === "passive_armor" ? "protection"
-    : passive==="passive_logistics" || passive==="passive_magazine" ? "supply"
-    : passive==="passive_stabilizer" || passive==="passive_processor" ? "circuit" : "cell";
+  const picture = passivePicture(passive);
   if (passive==="passive_acquisition") {
-    return {picture:"f44aa",detail:`Optique · Rang ${current} → ${current+1} / 5 · Portée ${f44Range(current)} → ${f44Range(current+1)} px.`};
+    return {picture,detail:`Optique · Rang ${current} → ${current+1} / 5 · Portée ${f44Range(current)} → ${f44Range(current+1)} px.`};
   }
   const effect=passiveEffectText(passive,current+1),previous=passiveEffectText(passive,current);
   if(effect)return {picture,detail:`Passif · Rang ${current} → ${current+1} / 5${slot} · ${previous} → ${effect}`};

@@ -17,8 +17,34 @@ test("horde : ordres chronométrés et repli, sans imposer les relevés d'explor
   const orders = hordeOrders(hadleyHorde, s);
   assert.ok(orders.ready);
   assert.equal(orders.objective, hadleyHorde.extraction.label);
-  assert.match(orders.instruction, /automatique/);
+  assert.match(orders.instruction, /Interagir.*30 s/);
+  assert.doesNotMatch(orders.instruction, /automatique/);
   assert.doesNotMatch(orders.progress, /objectifs/);
+  s.horde.kills=1;
+  assert.match(hordeOrders(hadleyHorde,s).progress,/1 élimination ·/);
+  s.horde.kills=2;
+  assert.match(hordeOrders(hadleyHorde,s).progress,/2 éliminations ·/);
+});
+
+test("horde : ordres à pied, en véhicule, en défense et après interruption", () => {
+  const s = beginWorld(hadleyHorde), orders = () => hordeOrders(hadleyHorde, s);
+  s.horde.elapsed = HORDE.duration;
+  s.zone = hadleyHorde.extraction.zone;
+  Object.assign(s.player, {x:hadleyHorde.extraction.x, y:hadleyHorde.extraction.y});
+  s.seat = 0;
+  assert.match(orders().objective, /descendre/);
+  s.seat = -1;
+  assert.match(orders().objective, /Appeler/);
+  s.horde.hold = 29.01;
+  const saved = encodeWorld(s);
+  assert.equal(orders().holding, true);
+  assert.equal(orders().holdRemaining, 1);
+  assert.match(orders().instruction, /annule/);
+  assert.equal(encodeWorld(s), saved);
+  s.horde.hold = 0;
+  s.player.x += HORDE.extractRadius;
+  assert.equal(orders().holding, false);
+  assert.equal(orders().objective, hadleyHorde.extraction.label);
 });
 
 test("horde : la console d'Opérations ne détourne plus la mission de survie", () => {

@@ -1,6 +1,6 @@
 # 01 — Boucle de jeu, combat et progression
 
-**Version :** v1.21. Les valeurs marquées **[proto]** sont lues dans `prototype/core.mjs` (v1.20). Les autres sont des **cibles de design** à mesurer en playtest. Aucune n'est un équilibrage validé.
+**Version v1.34.** Les valeurs **[proto]** de la base v1.21 viennent du moteur principal. Les variantes plus récentes précisent leur périmètre et leur version. Les autres valeurs sont des **cibles de design** à mesurer en jeu.
 
 ## 1. Les trois boucles
 
@@ -57,7 +57,7 @@ Hystérésis de 250 ms pour éviter le tremblement de cible. Jamais de tir à tr
 
 **Prototype v1.32 — moteur principal testé** : parasite agrippé en priorité absolue ; dans 160 px, bond puis préparation du facehugger et attaque annoncée passent avant la cible ordinaire. Le verrou est retenu 15 ticks (250 ms) tant que sa cible reste admissible, avec interruption immédiate pour danger plus urgent, décès, obstruction ou perte de portée. Le M240 choisit son cône dense et la grenade son groupe visible ; égalités départagées par distance/ID, sans tirage RNG. L'alternance M56, le verrou F44AA et la file de riposte du pistolet ont leurs règles spécifiques. [Détail et preuves](165_V132_CIBLAGE_PROTOCOLES.md).
 
-Les lignes « élite marqué » et « menace sur un objectif » ci-dessus restent des priorités de conception sans étage dédié dans le sélecteur général v1.32. Le marquage de dégâts du détecteur est une mécanique distincte. L'expédition partage ses contacts entre radar, auto-tir et canon, avec son propre modèle de combat et ses filtres.
+**Moteur principal v1.34.** Pour départager les contacts ordinaires, le sélecteur considère les cibles jusqu’à 32 px au-delà de la plus proche. Dans cette bande, il privilégie une élite marquée par le détecteur, puis une menace mobile capable d’infliger des dégâts dans un rayon de 96 px du point défendu, en vue de ce point. Le contexte dépend d’une défense en cours sur la plateforme, la Route de la Betty ou un sas. Les urgences, le verrou encore valable et les patrons spécialisés conservent leurs règles. [Détails du ciblage](167_V134_EXPEDITION_HADLEY.md#ciblage-et-arsenal-du-moteur-principal).
 
 ## 6. Montée de niveau
 
@@ -114,7 +114,7 @@ Chaque ennemi a une **seule** télégraphie lisible sans son. Fiches détaillée
 | Acide | Anti-stationnement, voir §9. | **[proto]** |
 | Pénombre | Les zones sans courant réduisent la portée de détection et de ciblage de 30 %. Fusées et projecteurs la rétablissent. | **[proto v1.31] testé** : −30 % sous Panne générale, sources lumineuses avec visibilité (BL-COH-51) |
 | Sas | Fermer un sas coupe une voie d'arrivée pendant un temps limité ; les Guerriers finissent par le forcer. | **[proto v1.31] testé** : sas normaux forcés après 4 s de contact continu du Guerrier ; cloisons scénarisées exclues (BL-COH-53) |
-| Niveau d'alerte | Monte avec les objectifs bruyants (caisses, relais). Plus d'apparitions, plus d'XP. | **[proto]** alarme de 10 s |
+| Niveau d'alerte | Le relais et les trois caches fixes peuvent augmenter l’alerte jusqu’à 5. | [Prototype v1.33](166_V133_ALERTE_SUCCES_PROGRESSION.md). L’alarme locale des Archives conserve ses 10 s. |
 
 ## 12. Difficulté
 
@@ -130,9 +130,17 @@ Dans les contrats utilisant `core.mjs`, les extractions concernées demandent In
 
 Treize passifs généraux, Chargeur tactique, Logistique, cinq évolutions à patrons distincts et les choix de coffre de toutes les armes sont implémentés et testés dans le moteur principal. Les récompenses de fin de build comprennent soin, crédits si permis ou score, dégâts plafonnés puis munitions. L'Infini conserve strictement ses restrictions de profil. [Périmètre précis, migrations, valeurs et preuves](164_V131_GAMEPLAY_COMPLET.md). Ces adaptations ORI ne modifient pas les statuts artistiques 1:1.
 
+### Expédition de survie de Hadley v1.34
+
+Dans le monde ouvert, le tir à pied est automatique. L’expérience va directement au compteur à chaque élimination. Les accalmies donnent le temps de rejoindre les coffres d’élite. Les trois recettes de l’expédition utilisent ses propres rangs. Le joueur peut refermer un coffre et revenir le chercher.
+
+Après 15 min, rejoindre la plateforme à pied et utiliser **Interagir** lance la défense de 30 s. Rester à moins de 5 m du centre jusqu’à la fin. Sortir ou embarquer annule l’appel. Une pause ou un choix de carte fige la défense. [Commandes, phases, évolutions et reprise](167_V134_EXPEDITION_HADLEY.md).
+
 ## 13. HUD
 
 PV et armure, barre d'XP et niveau, chronomètre, 6 icônes d'armes + 6 de passifs avec rangs, capacité et objet tactique avec recharge, détecteur (coin ou boîtier plein écran), objectif courant, alertes d'acide et de conduit. Rien d'opaque au centre de l'écran.
+
+En v1.34, **Pause → Arsenal et passifs** détaille les emplacements et recettes des contrats à progression du moteur principal. La consultation en pause couvre une partie de la cible d’affichage ci-dessus. L’expédition a son propre panneau de recettes et suit à l’écran la phase, les contacts, l’XP et le temps de défense.
 
 ## 14. Sauvegarde
 

@@ -3,12 +3,12 @@ import {CHEST_REWARDS,newChestRewards,completeBuildRewards,chestChoicePage} from
 import {newAlertState,recordNoisyObjective,supportsDynamicAlert,enemyBirthAlert,enemyBirthHpFactor} from "./dynamic-alert.mjs";
 import {DEPLOYMENTS,sentryCapacity,circuitLifetime,circuitInterval,freeSentryChannel,sentryNetwork,canSeedMine,barrageLine,corrodeSentries} from "./deployment-evolutions.mjs";
 import {HUNT,HUNT_MISSION,isHunt} from "./hunt.mjs";
-import {isIncendiarySource,newSasDefense,stepSasDefense,resetSasDefense} from "./success-stats.mjs";
+import {isIncendiarySource,newSasDefense,stepSasDefense,resetSasDefense,SAS_DEFENSE} from "./success-stats.mjs";
 import {HUGGER_GRAB,attachedHugger,attachHugger,releaseHugger} from "./hugger-grab.mjs";
 import {queueCounterfire,pruneCounterfire,counterfireTarget,consumeCounterfire} from "./counterfire.mjs";
 import {EVOLUTION_LIMITS,nextSmartgunTarget,layFireWall,launchFlareOrbit,syncFlareOrbits,releaseFragments,ballisticSlots} from "./weapon-evolutions.mjs";
 import {ENDLESS_MISSION,ENDLESS,isEndless,endlessDue,advanceEndlessCycle,boundEndlessLoot} from "./endless.mjs";
-import {usesExtractionHold,stepExtractionHold} from "./extraction-hold.mjs";
+import {usesExtractionHold,stepExtractionHold,insideExtractionPad} from "./extraction-hold.mjs";
 import {usesDoorPressure,newDoorPressure,pressingDoor,stepDoorPressure,doorApproachField} from "./door-pressure.mjs";
 import {BETTY_MISSION,BETTY,bettyGrid,bettyState,bettyPack,bettyInterval,bettyReady} from "./betty.mjs";
 import {generateChamber,chamberGrid,chamberMouths} from "./queen-chamber.mjs";
@@ -1058,6 +1058,22 @@ export function utilityProfile(id,weaponRank,passive,evolved=false) {
 }
 const SUPPORT_RELOAD_IDS=new Set(["weapon_sentry","weapon_mines","weapon_apc_support","weapon_motion_tracker","weapon_em_pulse","weapon_acid_neutralizer"]);
 export const reloadTicks=(s,w,id=s.weaponId)=>Math.max(1,Math.round(w.reload*reloadFactor(s)*heroReloadFactor(s)*((id!==s.weaponId||SUPPORT_RELOAD_IDS.has(id))?logisticsReloadFactor(passiveRank(s,"passive_logistics")):1)));
+// Derive the point from a live hold. A waypoint on its own is not a defense.
+function defendedPoint(s){
+  if(s.extractionHold>=0&&insideExtractionPad(s)&&canExtract(s))return s.exit;
+  if(s.betty?.holdUntil>s.tick)return BETTY.objectives[s.betty.step].point;
+  if(!s.sasDefense?.ticks)return null;
+  const door=sceneOf(s).doors.find(d=>d.id===s.sasDefense.doorId);
+  if(!door)return null;
+  const point=doorCenter(door);
+  if(dist(s.p,point)>SAS_DEFENSE.playerRadius)return null;
+  // The center of a closed door is solid. Only its near face can be defended.
+  if(!s.doors[door.id]){
+    if(door.h>door.w)point.x+=(s.p.x<point.x?-1:1)*(door.w*TILE/2+1);
+    else point.y+=(s.p.y<point.y?-1:1)*(door.h*TILE/2+1);
+  }
+  return point;
+}
 function fireWeapon(s,id,state,evolved,manualReload=false){
   const p=s.p,w=WEAPON_DEFS[id],rank=passiveRank(s,w.passive);
   if (state===p && state.reload===reloadTicks(s,w,id)) signalField(s,"reload",p.x,p.y);
@@ -1097,7 +1113,11 @@ function fireWeapon(s,id,state,evolved,manualReload=false){
     if(multi&&candidates.every(e=>threatTier(p,e)===4)){
       candidates.sort((a,b)=>dist(p,a)-dist(p,b)||a.id-b.id);
       target=nextSmartgunTarget(candidates,state.smartgunTarget,smartgunTargetCount(evolved,rank));
-    }else target=selectTacticalTarget(p,state,candidates,s.tick,{kind:id==="weapon_m240"?"cone":id==="weapon_grenades"?"group":"nearest",radius:42+rank*3,visible:(a,b)=>clearLine(s.grid,a,b)});
+    }else target=selectTacticalTarget(p,state,candidates,s.tick,{
+      kind:id==="weapon_m240"?"cone":id==="weapon_grenades"?"group":"nearest",
+      radius:42+rank*3,visible:(a,b)=>clearLine(s.grid,a,b),
+      marked:s.tick<s.radarUntil?e=>trackerMark(s,e)>1:null,objective:defendedPoint(s)
+    });
   }
   if(ready && id==="weapon_pistol" && evolved && state.counterfire && !attachedHugger(s)){
     const reaction=counterfireTarget(state.counterfire,s.enemies,e=>!isEnemyConcealed(s,e,p)&&dist(p,e)<sensingRange(s,range,e,(a,b)=>clearLine(s.grid,a,b))&&clearLine(s.grid,p,e));
