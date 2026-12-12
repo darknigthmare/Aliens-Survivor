@@ -112,7 +112,7 @@ Limites : sorties d'une à deux minutes pour le pilote scripté ; ni base, ni al
 - **Durée** : un pilote automatique qui court sans arrêt termine les sorties en 5,1, 5,7 et 5,5 minutes ; c'est un plancher, pas une durée de joueur.
 - **Pertes** : à 60 pas par seconde, le pilote perd un équipier en Colonial Marine et les trois en Vétéran à la première sortie ; aucune perte à 30 pas par seconde. Écart non expliqué, à régler en jeu.
 - **Anciennes sauvegardes** : une sauvegarde de la première forme est convertie ; la sortie en cours repart de l'aire de pose, équipe et progression gardées.
-- **Non fait** : quatrième sortie et bilan final de campagne.
+- **Quatrième sortie et bilan final** : faits en v1.43 ([chapitre 180 §5](180_V143_MECANIQUES_GENRE.md)), qui explique aussi l'écart de pertes entre cadences.
 
 ## 6. Défauts relevés pendant ce lot
 
@@ -204,7 +204,7 @@ Les PNJ sont des archétypes génériques, jamais les personnages nommés des fi
 | Personnel de service | Médecin de colonie et synthétique de service (ORI) : codés ; technicien et armurier de poste (ORI) : spécifiés | Partiel |
 | Humains neutres ou ambigus | Employé de la Compagnie (ORI) et détenu de la fonderie (F92) : codés comme suiveurs ; pillard sur ses gardes (G14) : spécifié | Partiel |
 
-Mécanisme codé, création ORI : le joueur touche le PNJ, qui le suit alors jusqu'à l'extraction et rapporte une prime de score. Quatre comportements : suit, se cache tant qu'un ennemi est proche, panique et fuit l'ennemi, soigne le joueur à courte distance. **Limite forte : les ennemis ignorent le PNJ, il ne peut pas être blessé.** Combat, réparation, ravitaillement et trahison ne sont pas codés.
+Mécanisme codé, création ORI : le joueur touche le PNJ, qui le suit alors jusqu'à l'extraction et rapporte une prime de score. Quatre comportements : suit, se cache tant qu'un ennemi est proche, panique et fuit l'ennemi, soigne le joueur à courte distance. **Depuis la v1.43, le PNJ est vulnérable** ([chapitre 180 §4](180_V143_MECANIQUES_GENRE.md)). Combat, réparation, ravitaillement et trahison ne sont pas codés.
 
 Points à trancher :
 
