@@ -1,3 +1,4 @@
+import {placeLabel} from "./mission-frame.mjs";
 import {loadHiveModules,drawHiveModule} from "./hive-modules.mjs";
 import {andyStation,andyAtConsole,liftWait} from "./world-renaissance.mjs";
 import {loadRainSprites,drawRainExplorer} from "./rain.mjs";
@@ -559,9 +560,11 @@ export function drawChart(ctx,w,h,world,s,z,goal,view,labels=false){
   }
   if(labels){
     for(const lm of z.landmarks){
-      const x=ox+lm.x*scale+5,y=oy+lm.y*scale-5,len=ctx.measureText(lm.label).width;
+      // BL-LORE-02 : nom neutre des lieux en campagne (cadre « Avant le film »).
+      const label=placeLabel(lm.label,!!s.career);
+      const x=ox+lm.x*scale+5,y=oy+lm.y*scale-5,len=ctx.measureText(label).width;
       if(x<3||x+len>w-2||y<18||y>h-20||placed.some(p=>Math.abs(y-p.y)<14&&x<p.x+p.len&&p.x<x+len))continue;
-      ctx.fillStyle="#142326dc";ctx.fillRect(x-2,y-10,len+4,13);ctx.fillStyle="#dfebde";ctx.fillText(lm.label,x,y);placed.push({x,y,len});
+      ctx.fillStyle="#142326dc";ctx.fillRect(x-2,y-10,len+4,13);ctx.fillStyle="#dfebde";ctx.fillText(label,x,y);placed.push({x,y,len});
     }
   }
   const magnitude=10**Math.floor(Math.log10(70/scale));

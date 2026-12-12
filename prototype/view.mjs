@@ -25,6 +25,7 @@ import {loadStationSprites,drawStationTile,drawStationSite,drawStationPeopleAndP
 import {f44Contact,deferredChest} from "./core.mjs";
 import {drawF44Reticle} from "./rain.mjs";
 import {fillCrewSelect, COLONIAL_CREW} from "./smartgun-crew.mjs";
+import {missionFrame,frameBanner} from "./mission-frame.mjs";
 import {BATON,SEEGSON_MISSION,SEEGSON_UPGRADES,batonDelay,stationGoal,stationInstruction} from "./seegson-contract.mjs";
 import {QUEEN_MISSION,isQueenSite,NEST,queenInstruction,queenObjective} from "./queen-site.mjs";
 import {loadBroodSprites,drawBroodTile,drawBroodSite,drawBroodQueen,drawBroodEgg,drawBroodGuide} from "./queen-art.mjs";
@@ -218,7 +219,9 @@ function timecode(ticks) {
 function refreshAssignment() {
   const id=missionSelect.value;
   const brief=document.querySelector('[data-briefing="'+id+'"]').textContent;
-  write(element("assignment-summary"),brief.slice(brief.indexOf("·")+1).trim());
+  // BL-LORE-01/05 : le cadre de la mission précède le résumé du contrat.
+  const banner=frameBanner(missionFrame({mission:id}),id);
+  write(element("assignment-summary"),(banner?"["+banner+"] ":"")+brief.slice(brief.indexOf("·")+1).trim());
   showScene(id);
   write(instruments["console-operation"],MISSION_DEFS[id].label);
 }

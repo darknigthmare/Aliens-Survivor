@@ -1,4 +1,5 @@
 import {readExpeditionPad,steerDialog} from "./expedition-pad.mjs";
+import {missionFrame,frameBanner,placeLabel} from "./mission-frame.mjs";
 import {bearingName,civilianReadout,convoyPrompt,defensePoints,driverPrompt,emergencyReadout,energyReadout,fieldPrompt,freightReadout,loaderTarget,logisticsPoints,orderName,passageReadout,pilotInstructions,roleName,roster,squadReadout,vehicleReadout} from "./expedition-briefing.mjs";
 import {atDriverDock,interventionGoal,interventionHud,interventionMenu,interventionPoints,issueIntervention,renderIntervention,sectorPassage} from "./expedition-interventions.mjs";
 import {stretcherActive} from "./world-stretcher.mjs";
@@ -312,7 +313,7 @@ function destinations(){
     if(s.career&&(s.career.stage!==2||i>0))break;
     if(!s.checked.includes(i))points.push(objectivePoint(world,s,i));
   }
-  for(const zone of world.zones)for(const lm of zone.landmarks||[])points.push({...lm,zone:zone.id});
+  for(const zone of world.zones)for(const lm of zone.landmarks||[])points.push({...lm,label:placeLabel(lm.label,!!s.career),zone:zone.id});
   points.push(world.extraction,...chestPoints());
   const select=$("waypoint"),previous=select.selectedOptions[0]?.textContent;
   select.replaceChildren();option(select,"next",world.horde?"Repli vers la plateforme":"Suivre les objectifs");
@@ -686,8 +687,9 @@ function hordeHud(orders){
   $("horde-status").hidden=!h || s.result!=="playing";
   $("horde-protocols").hidden=!h;
   $("horde-orders").hidden=!h || s.result!=="playing";
-  $("expedition-kind").textContent=s.career?"Campagne · "+(s.career.stage+1)+"/"+missionCount(s)+" · "+MISSIONS[s.career.stage].title:
-    h?"Tir automatique à pied · Coffres d’élite sur le plan":"Exploration libre · mode bonus · ni XP ni crédits";
+  // BL-LORE-01/03 : cadre de la mission, affiché en tête du bandeau de terrain.
+  $("expedition-kind").textContent=frameBanner(missionFrame({world:world.id,campaign:!!s.career}))+" · "+(s.career?"Campagne · "+(s.career.stage+1)+"/"+missionCount(s)+" · "+MISSIONS[s.career.stage].title:
+    h?"Tir automatique à pied · Coffres d’élite sur le plan":"Exploration libre · mode bonus · ni XP ni crédits");
   showOffers();
   if(!h)return;
   const chestKey=h.rewards.chests.map(c=>c.id).join();
