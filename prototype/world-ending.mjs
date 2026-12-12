@@ -151,9 +151,18 @@ export function validEnding(s){
 
 // Les quatre dénouements de la dixième sortie : même calcul, mais ce sont des
 // bilans intermédiaires. Ils ne ferment pas la campagne.
+// Textes des bilans intermédiaires (décision du propriétaire : sursis et rapport militaire). Le
+// calcul du dénouement reste celui de frontierEnding ; seuls le titre et le texte changent. Aucun
+// bilan n'annonce une évacuation réussie : la campagne se place avant le film, la colonie est perdue.
+export const INTERIM_TEXTS=Object.freeze({
+  refuge:Object.freeze({title:"Abri tenu",text:"Rapport de sortie. Liaison établie avec l’abri seul ; la tour est perdue. Les civils regroupés sont à couvert et l’air circule. Aucun départ n’est engagé. Ce répit dure tant que l’abri tient."}),
+  passage:Object.freeze({title:"Couloir tenu",text:"Rapport de sortie. Liaison établie avec la tour seule ; l’abri ne répond plus. Le couloir de sortie est balisé et la navette peut se guider. Le détachement reste engagé : le couloir ne restera pas ouvert longtemps."}),
+  dawn:Object.freeze({title:"Deux lignes, effectif complet",text:"Rapport de sortie. Tour et abri en liaison, détachement au complet, réserves pleines, matériel en état. Les civils sont à couvert et la piste est praticable. Rien n’est acquis : la colonie gagne du temps, pas une issue."}),
+  echo:Object.freeze({title:"Deux lignes tenues",text:"Rapport de sortie. Tour et abri en liaison. Des pertes ou des manques sont inscrits au dossier. Les civils sont à couvert pour l’instant. Le détachement tient la base avec ce qu’il lui reste."})
+});
 export function interimReview(s){
   const review=frontierEnding(s);
-  return review?{...review,label:"Bilan intermédiaire",closes:false}:null;
+  return review?{...review,...INTERIM_TEXTS[review.id],label:"Bilan intermédiaire",closes:false}:null;
 }
 
 const list=names=>names.length>1?names.slice(0,-1).join(", ")+" et "+names.at(-1):names[0];

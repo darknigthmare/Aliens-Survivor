@@ -8,7 +8,7 @@ import {atBase,baseAction,baseOptions} from "./world-base.mjs";
 import {frontierEnding} from "./world-frontier.mjs";
 import {mobilize} from "./world-specialists.mjs";
 import {TENTH_STAGE,ENDING_SOURCES,ENDING_MATERIAL,endingFacts,endingReason,endingUnlocked,endingTerminal,endingClosed,
-  latchEnding,triggerEnding,validEnding,validCrew,interimReview,finalReview} from "./world-ending.mjs";
+  latchEnding,triggerEnding,validEnding,validCrew,interimReview,finalReview,INTERIM_TEXTS} from "./world-ending.mjs";
 import {drawEndingTerminal} from "./world-ending-art.mjs";
 import {fifthDebrief,frontierTour} from "../scripts/sim_frontier_v140.mjs";
 
@@ -68,10 +68,17 @@ test("les quatre dénouements sont des bilans intermédiaires : même calcul, ca
   for(const links of [1,2,3]){
     s.frontier.links=links;
     const review=interimReview(s),old=frontierEnding(s);
-    assert.equal(review.id,old.id);assert.equal(review.title,old.title);assert.equal(review.text,old.text);
+    assert.equal(review.id,old.id);
+    // Textes réécrits : sursis et rapport militaire, sans évacuation annoncée.
+    assert.equal(review.title,INTERIM_TEXTS[old.id].title);assert.equal(review.text,INTERIM_TEXTS[old.id].text);
     assert.equal(review.label,"Bilan intermédiaire");assert.equal(review.closes,false);
   }
   s.frontier.reserves=2;assert.equal(interimReview(s).id,"echo");
+  assert.deepEqual(Object.keys(INTERIM_TEXTS).sort(),["dawn","echo","passage","refuge"]);
+  for(const t of Object.values(INTERIM_TEXTS)){
+    assert.match(t.text,/^Rapport de sortie\. /);
+    assert.doesNotMatch(t.title+" "+t.text,/famill|évacu|montent à bord|sauvé/i);
+  }
   s.result="lost";assert.equal(interimReview(s),null);
   const end=read("10complete");
   assert.ok(careerFinished(end));

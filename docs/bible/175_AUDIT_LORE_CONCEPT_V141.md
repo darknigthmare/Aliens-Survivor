@@ -182,6 +182,10 @@ Décision du propriétaire pour LORE-05 : **selon le contexte joué**. Quand la 
 | 30 | Sortie libre : quand rentrer | **Temps minimal** avant l'ouverture de l'extraction, qui s'allonge à chaque sortie libre |
 | 31 | Sortie libre : après le plafond | **Les deux** : ennemis plus forts et élites plus fréquentes, en alternance |
 | 32 | Frappe du Power Loader | **Mêmes améliorations** que le tir à pied : dégâts, cadence, portée |
+| 33 | Insertion du contenu manquant | **Les quatre familles en parallèle** : castes, armes, archétypes et factions, cartes |
+| 34 | Cartes | **Les trois formes en parallèle** : fermée, sans fin, semi-ouverte de campagne |
+| 35 | Ton des bilans intermédiaires | **Sursis et rapport militaire** : ce qui est tenu pour un temps, dit comme un compte rendu de détachement |
+| 36 | Véhicule contre le générateur | **Bloqué, avec dégâts** au générateur |
 | 16 | Point de vue | **Vue de dessus par défaut**, avec un réglage avant la partie pour passer en trois quarts |
 
 Questions encore ouvertes : valeurs chiffrées des conditions du terminal (playtest) ; noms des personnages du jeu de 2013 à relever sur le jeu.

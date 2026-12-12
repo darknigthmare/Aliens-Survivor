@@ -9,7 +9,7 @@ import {atBase,baseAction} from "./world-base.mjs";
 import {launchCampaign} from "./world-progression.mjs";
 import {ENDING_SOURCES,endingFacts,endingUnlocked,endingTerminal,endingClosed,finalReview} from "./world-ending.mjs";
 import {GENERATOR,newGenerator,generatorState,generatorDestroyed,restoreGenerator,inheritGenerator,stepGenerator,
-  nearbyGenerator,generatorAction,generatorPercent,generatorStatus,generatorReadout,generatorBlocked,generatorLure} from "./world-generator.mjs";
+  nearbyGenerator,generatorAction,generatorPercent,generatorStatus,generatorReadout,generatorBlocked,generatorLure,generatorImpact} from "./world-generator.mjs";
 import {drawGenerator} from "./world-generator-art.mjs";
 import {campaignReadout} from "./expedition-briefing.mjs";
 import {fifthDebrief,frontierTour} from "../scripts/sim_frontier_v140.mjs";
@@ -310,4 +310,29 @@ test("cible de la horde : un contact sur quatre, à moins de 40 m, marche sur le
   }
   assert.ok(at||s.generator.hp<GENERATOR.maxHp,"le contact détourné a atteint le générateur ou a été abattu en chemin");
   assert.ok(reload(s));
+});
+
+test("véhicule : le choc l'arrête et abîme le générateur ; il peut repartir en arrière (BL-LORE-32)",()=>{
+  const s=career(),seat=s.vehicles.findIndex(v=>v.kind==="apc"),v=s.vehicles[seat];
+  assert.ok(seat>=0);
+  s.horde.nextSpawn=1e6;s.horde.nextElite=1e6;s.seat=seat;
+  // L'engin est posé à l'est du générateur, cap à l'ouest, puis lancé droit dessus.
+  Object.assign(v,{x:GENERATOR.x+12,y:GENERATOR.y,heading:Math.PI,speed:0});
+  Object.assign(s.player,{x:v.x,y:v.y});
+  let top=0;
+  for(let i=0;i<30*8;i++){stepWorld(world,s,{forward:1},1/30);top=Math.max(top,Math.abs(v.speed));}
+  assert.ok(top>GENERATOR.ram.minSpeed,"l'engin a pris de la vitesse : "+top);
+  assert.ok(v.x>GENERATOR.x+GENERATOR.radius,"arrêté avant le centre : "+(v.x-GENERATOR.x));
+  assert.ok(s.generator.hp<GENERATOR.maxHp&&s.generator.hp>0,"générateur entamé : "+s.generator.hp);
+  assert.ok(reload(s));
+  // Marche arrière : l'engin se dégage.
+  const x=v.x;
+  for(let i=0;i<30*3;i++)stepWorld(world,s,{forward:-1},1/30);
+  assert.ok(v.x>x+1,"dégagé en marche arrière");
+  // Règle de dégâts : rien sous la vitesse minimale, proportionnel au-delà, jamais sous zéro.
+  const t=career();t.generator={version:1,hp:100};
+  assert.equal(generatorImpact(t,GENERATOR.ram.minSpeed/2),0);
+  assert.equal(generatorImpact(t,5),5*GENERATOR.ram.perSpeed);
+  assert.equal(generatorImpact(t,100),100-5*GENERATOR.ram.perSpeed);assert.equal(t.generator.hp,0);
+  assert.equal(generatorImpact(t,5),0,"détruit : plus rien à abîmer");
 });

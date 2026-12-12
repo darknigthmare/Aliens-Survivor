@@ -21,7 +21,9 @@ export const GENERATOR=Object.freeze({
   harm:Object.freeze({warrior:2,hugger:1,elite:6}),
   // Réparation : une interaction à pied, payée sur le stock de la base.
   repair:Object.freeze({cost:2,points:150}),
-  low:.35                     // part de points de vie sous laquelle l'état est « critique »
+  low:.35,                    // part de points de vie sous laquelle l'état est « critique »
+  // BL-LORE-32 : un véhicule au sol qui le percute s'arrête et l'abîme, selon sa vitesse au choc.
+  ram:Object.freeze({minSpeed:1,perSpeed:8})
 });
 
 const own=(o,keys)=>!!o&&typeof o==="object"&&!Array.isArray(o)&&
@@ -63,6 +65,29 @@ export function generatorBlocked(s,zone,x,y,r=.32,body=null){
   if(d>=GENERATOR.radius+r)return false;
   return !body||Math.hypot(body.x-GENERATOR.x,body.y-GENERATOR.y)>d;
 }
+// BL-LORE-32 : obstacle pour un véhicule au sol. Seul un véhicule qui s'en approche est arrêté, pour
+// qu'un engin garé contre lui puisse toujours repartir. `hit` reçoit la vitesse du choc.
+export function generatorRam(s,zone,v,terrain,hit){
+  if(!s.career||zone.id!==GENERATOR.zone||v.airborne)return terrain;
+  // Même forme que le test de terrain des véhicules : (x,y,r), avec ses propriétés annexes.
+  const test=(x,y,r)=>{
+    if(terrain(x,y,r))return true;
+    const toward=(GENERATOR.x-v.x)*Math.cos(v.heading)+(GENERATOR.y-v.y)*Math.sin(v.heading);
+    if(toward*v.speed<=0||!generatorBlocked(s,zone,x,y,r))return false;
+    hit.speed=Math.max(hit.speed,Math.abs(v.speed));
+    return true;
+  };
+  return Object.assign(test,terrain);
+}
+export function generatorImpact(s,speed){
+  const g=s.generator??=newGenerator(),{minSpeed,perSpeed}=GENERATOR.ram;
+  if(!g.hp||!(speed>=minSpeed))return 0;
+  const before=g.hp,floor=GENERATOR.maxHp*GENERATOR.low;
+  g.hp=Math.max(0,g.hp-perSpeed*speed);
+  if(!g.hp||(before>floor&&g.hp<=floor))signalField(s,"alarm",GENERATOR.x,GENERATOR.y);
+  return before-g.hp;
+}
+
 // BL-LORE-28 : part de la horde qui se détourne vers le générateur tant qu'il tient. Le choix
 // dépend du seul numéro du contact : aucun tirage, aucun champ sauvegardé.
 export function generatorLure(s,zone,e){

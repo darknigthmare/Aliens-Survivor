@@ -67,7 +67,7 @@ Module `world-ending.mjs`.
 | Déblocage : générateur principal détruit | Codé | Voir §5, BL-LORE-25 et 28 |
 | Déblocage : alerte maximale | Codé | Voir §5, BL-LORE-26 |
 | Effet | Codé dans la sauvegarde | Campagne close ; sort du matériel inscrit ([175 §3](175_AUDIT_LORE_CONCEPT_V141.md)). La scène derrière le panneau montre encore l'APC et l'escouade |
-| Bilans intermédiaires | Codé en partie | Les quatre dénouements changent de titre et ne ferment plus la campagne. Leurs textes parlent encore de familles évacuées : à réécrire |
+| Bilans intermédiaires | Codé | Les quatre dénouements ne ferment plus la campagne. Textes réécrits en rapport de sortie : ce qui est tenu pour un temps, sans évacuation annoncée (`INTERIM_TEXTS`). Un message radio de la dixième sortie parle encore de familles rejoignant la piste : à reprendre |
 | Bilan final | Codé | Texte original, sans nom de personnage du film |
 | Après la dixième sortie | Codé | Sorties libres sans fin : voir §5, BL-LORE-27, 29 et 31 |
 
@@ -89,6 +89,7 @@ Toutes ces mécaniques sont des créations du jeu (ORI). Toutes les valeurs sont
 | BL-LORE-30 | Les améliorations de niveau s'appliquent à la frappe | `world-loader-combat.mjs` | Dégâts, cadence et portée de la frappe suivent les mêmes rangs que le tir à pied, dans la même proportion (+25 % de dégâts, −12 % d'intervalle, +13 % de portée par rang) |
 | BL-LORE-25 | Générateur principal : objet fixe, points de vie persistants, réparable ; détruit, il débloque le terminal | `world-generator.mjs` | Un seul générateur, près de la plateforme. 600 points de vie, reportés d'une sortie à l'autre. Réparation à pied : 2 unités de stock pour 150 points. Destruction définitive |
 | BL-LORE-28 | Le générateur est une cible de la horde et un obstacle | `world-generator.mjs`, `world-horde.mjs` | Un contact de horde sur quatre, à moins de 40 m du générateur, marche sur lui au lieu du Marine. Dégâts par seconde au contact : 2 (guerrier), 1 (facehugger), 6 (élite). Ni les contacts ni les personnages à pied ne le traversent |
+| BL-LORE-32 | Un véhicule qui percute le générateur s'arrête et l'abîme | `world-generator.mjs`, `world-engine.mjs` | Au sol, un véhicule qui s'approche est arrêté au contact. Au-dessus de 1 m/s, le choc retire 8 points de vie par m/s. L'engin peut toujours repartir en arrière |
 | BL-LORE-26 | Niveau d'alerte de campagne : bruit et pertes | `world-alert.mjs` | De 0 à 100. +1 par 20 s de bruit fort (15 au plus par sortie), +8 par équipier perdu, −5 après une sortie réussie. À 100, il débloque le terminal |
 | BL-LORE-27 | Sorties libres sans fin après la dixième sortie | `world-freeplay.mjs` | Bouton au bilan de la dixième sortie. Chaque sortie libre accomplie ajoute 5 contacts au plafond (110 au plus) et 0,05 à la cadence (×2 au plus). Une sortie perdue se rejoue au même rang |
 | BL-LORE-31 | Temps minimal en sortie libre | `world-freeplay.mjs` | L'extraction s'ouvre après 2 min à la première sortie libre, 15 s de plus à chaque sortie suivante, 5 min au plus. Le compte à rebours s'affiche à côté du titre de la sortie |
@@ -96,7 +97,7 @@ Toutes ces mécaniques sont des créations du jeu (ORI). Toutes les valeurs sont
 
 Limites connues de ces lots :
 
-- Les véhicules traversent encore le générateur ; seuls les personnages à pied et la horde sont arrêtés.
+- Un véhicule en vol passe au-dessus du générateur.
 - Les contacts de la meute (hors horde) ne visent pas le générateur et ne savent pas le contourner proprement.
 - Les sorties libres n'entrent pas dans le journal des sorties. Le terminal n'est pas accessible après une sortie libre perdue.
 - L'ordre contextuel (touche X) n'a ni bouton tactile ni touche de manette.
@@ -106,7 +107,7 @@ Limites connues de ces lots :
 
 1. Voir chaque écran dans un navigateur : cadres, écran de lancement, panneau de choix, jauge d'XP, terminal, bilan final.
 2. Régler en jeu les valeurs du générateur, de l'alerte, de la frappe du Power Loader et des sorties libres.
-3. Réécrire les textes des quatre bilans.
+3. Reprendre le message radio de la dixième sortie qui annonce encore un départ des familles.
 4. Rejouer une partie complète pour Bishop et pour chacun des quatre héros.
 5. Équilibrer les dix sorties aux quatre difficultés.
 6. Trancher la source de la fusée éclairante avec une migration de sauvegarde.

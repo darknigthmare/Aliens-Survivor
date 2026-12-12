@@ -34,7 +34,7 @@ import {nearbyChest,openChest,validChestContext} from "./world-rewards.mjs";
 import {worldContacts,damageWorldContact} from "./world-contacts.mjs";
 import {validEnding,latchEnding} from "./world-ending.mjs";
 import {validFreeplay} from "./world-freeplay.mjs";
-import {restoreGenerator,stepGenerator,nearbyGenerator,generatorAction,generatorBlocked} from "./world-generator.mjs";
+import {restoreGenerator,stepGenerator,nearbyGenerator,generatorAction,generatorBlocked,generatorRam,generatorImpact} from "./world-generator.mjs";
 import {restoreAlert,stepAlert} from "./world-alert.mjs";
 
 const RADIUS = 0.43;
@@ -620,9 +620,10 @@ export function stepWorld(world,s,input,dt) {
     if(s.driver)input=driverInput(world,s,input,dt);
     if(s.works?.phase==="secure"&&(input.turn||input.forward&&!input.brake))interruptWorks(s);
     const load=v.kind==="loader" && heldCrate(s);
-    const stride=v.stride, speed=Math.abs(v.speed),fuelBefore=v.maintenance.fuel;
+    const stride=v.stride, speed=Math.abs(v.speed),fuelBefore=v.maintenance.fuel,ram={speed:0};
     const bullet=stepVehicle(v,{forward:input.forward||0,turn:input.turn||0,fire:!!input.fire,
-      brake:!!input.brake,loaded:!!load||v.kind==="loader"&&!!worksLoad(s),...recoveryDrive(s)},dt,zone,groundBlocked(zone,s,v),s.vehicles);
+      brake:!!input.brake,loaded:!!load||v.kind==="loader"&&!!worksLoad(s),...recoveryDrive(s)},dt,zone,generatorRam(s,zone,v,groundBlocked(zone,s,v),ram),s.vehicles);
+    if(ram.speed)generatorImpact(s,ram.speed); // BL-LORE-32 : le choc abîme le générateur.
     pilotEconomy(s,v,fuelBefore);
     carryFreight(v,load||stowedFreight(s,v));
     if(v.kind==="loader" && Math.floor(stride/Math.PI)!==Math.floor(v.stride/Math.PI))
