@@ -82,7 +82,7 @@ export const HERO_DEFS = Object.freeze({
   },
   bishop: {
     name: "Bishop", classId: "synthetique",
-    passive: "Synthétique : insensible à l'acide au sol. Part avec un M41A de secours.",
+    passive: "Synthétique : insensible à l'acide au sol. Part avec une sentinelle automatique en soutien.",
     active: {id: "diagnostic", label: "Diagnostic", cooldown: 45 * HERO_TICK, duration: 6 * HERO_TICK,
       effect: "6 s : détection à 900 px et +20 % de dégâts."}
   },

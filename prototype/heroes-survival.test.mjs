@@ -186,3 +186,39 @@ test("Survie and Extraction stay inside Aliens (1986); Archives may mix", () => 
   }
   for (const type of seen) assert.ok(["warrior", "hugger", "egg", "elite"].includes(type), type);
 });
+
+// BL-LORE-17 (bible 175, LORE-10) : Bishop n'est jamais armé d'un fusil dans le film.
+test("BL-LORE-17 : Bishop part avec la sentinelle en soutien, Hudson garde le M41A", async () => {
+  const {create, step, BACKUP_RANK, BISHOP_BACKUP} = await import("./core.mjs");
+  const {serializeRun, restoreRun} = await import("./save.mjs");
+  const {heroDefinition} = await import("./heroes.mjs");
+  assert.equal(BISHOP_BACKUP, "weapon_sentry");
+  for (const mission of ["mission_survival", "mission_survival_apc", "mission_extract"]) {
+    const s = create(7, "weapon_motion_tracker", mission, "bishop");
+    assert.ok(!s.supportWeapons.some(w => w.weaponId === "weapon_m41a"), mission + " : aucun fusil");
+    const sentry = s.supportWeapons.find(w => w.weaponId === "weapon_sentry");
+    assert.equal(sentry?.rank, BACKUP_RANK, mission);
+  }
+  const hudson = create(7, "weapon_motion_tracker", "mission_survival", "william_hudson");
+  assert.equal(hudson.supportWeapons[0].weaponId, "weapon_m41a");
+  assert.doesNotMatch(heroDefinition("bishop").passive, /M41A/);
+  assert.match(heroDefinition("bishop").passive, /sentinelle/);
+
+  // Une partie neuve se sauvegarde et se recharge à l'identique pendant le jeu.
+  const s = create(11, "weapon_motion_tracker", "mission_survival", "bishop");
+  for (let i = 0; i < 600; i++) {
+    step(s); s.p.hp = s.p.maxHp; if (s.state === "upgrade") s.state = "run";
+    if (i % 97 === 0) { const text = serializeRun(s); assert.equal(serializeRun(restoreRun(text)), text, "tick " + i); }
+  }
+
+  // Sauvegarde antérieure : Bishop avec son M41A de rang 3. Elle se recharge sans être modifiée.
+  const old = create(11, "weapon_motion_tracker", "mission_survival", "bishop");
+  const slot = old.supportWeapons.find(w => w.weaponId === "weapon_sentry");
+  const rifle = create(11, "weapon_motion_tracker", "mission_survival", "william_hudson").supportWeapons[0];
+  Object.assign(slot, structuredClone(rifle));
+  const legacy = serializeRun(old);
+  const restored = restoreRun(legacy);
+  assert.equal(restored.crewId, "bishop");
+  assert.equal(restored.supportWeapons[0].weaponId, "weapon_m41a");
+  assert.equal(serializeRun(restored), legacy);
+});
