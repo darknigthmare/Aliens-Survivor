@@ -168,3 +168,34 @@ export function apresSummary(s){
   return "Niveau "+s.horde.level+" · "+s.horde.kills+" élimination"+(s.horde.kills>1?"s":"")+" · Campagne "+mode.label.toLowerCase()+
     (difficulty?" · "+difficulty.label:"")+(lost?" · "+lost+" perte"+(lost>1?"s":""):"");
 }
+
+// Écran de lancement. Les paramètres d'adresse « mort » et « difficulte » restent acceptés : une
+// valeur valide lance la campagne sans passer par l'écran ; sinon l'écran s'ouvre sur les défauts.
+export function apresLaunch(query){
+  const read=key=>{const v=query?.get?.(key);return typeof v==="string"?v:"";};
+  const death=read("mort"),difficulty=read("difficulte");
+  const okDeath=Object.hasOwn(DEATH_MODES,death),okDifficulty=Object.hasOwn(CAMPAIGN_DIFFICULTY,difficulty);
+  return {death:okDeath?death:"normal",difficulty:okDifficulty?difficulty:DEFAULT_DIFFICULTY,direct:okDeath||okDifficulty};
+}
+export const apresChoices=()=>({
+  death:Object.entries(DEATH_MODES).map(([id,mode])=>[id,mode.label+" · "+mode.effect]),
+  difficulty:CAMPAIGN_DIFFICULTIES.map(d=>[d.id,d.label])
+});
+// Bilan affiché en fin de sortie : un équipier par ligne (rentré, blessé, perdu, en réserve),
+// niveau, éliminations, et libellé du bouton de suite ("" quand la campagne est close).
+const BILAN_STATES={"Évacué":"rentre","Évacué blessé":"blesse","Récupéré blessé":"blesse","Perdu définitivement":"perdu","En réserve":"reserve"};
+const BILAN_LABELS={rentre:"Rentré",blesse:"Blessé",perdu:"Perdu",reserve:"En réserve"};
+export function apresBilan(s){
+  const report=apresReport(s);
+  if(!report)return null;
+  const plural=(n,word)=>n+" "+word+(n>1?"s":"");
+  const team=s.squad.members.map(m=>{
+    const line=report.team.find(t=>t.id===m.id);
+    const state=line?BILAN_STATES[line.status]:"perdu";
+    return {id:m.id,name:m.name,state,label:line?BILAN_LABELS[state]+(state==="blesse"?" · "+line.status.toLowerCase():""):"Perdu lors d’une sortie précédente"};
+  });
+  return {title:apresCard(s).title+(report.won?" · accomplie":" · interrompue"),outcome:apresOutcome(s),won:report.won,
+    closed:report.closed,finished:report.finished,level:s.horde.level,kills:s.horde.kills,sortieKills:s.kills,team,
+    figures:"Niveau "+s.horde.level+" · "+plural(s.kills,"élimination")+" dans la sortie · "+plural(s.horde.kills,"élimination")+" en campagne",
+    next:apresNextLabel(s)};
+}

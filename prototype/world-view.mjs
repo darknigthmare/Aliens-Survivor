@@ -50,7 +50,8 @@ import {commandConsole} from "./expedition-base.mjs";
 import {baseAction,PACKAGES} from "./world-base.mjs";
 // BL-LORE-16/23 : campagne « Après », lancée par « ?campagne=apres » (options « mort » et « difficulte »).
 import {APRES_WORLDS} from "./world-apres.mjs";
-import {APRES_KEY,beginApres,advanceApres,readApres,writeApres,apresCard,apresOutcome,apresNextLabel,apresSummary} from "./campagne-apres-v142.mjs";
+import {APRES_KEY,beginApres,advanceApres,readApres,writeApres,apresCard,apresOutcome,apresNextLabel,apresSummary,apresLaunch,apresBilan} from "./campagne-apres-v142.mjs";
+import {apresConsole} from "./campagne-apres-panel.mjs";
 const apresMode=new URL(location.href).searchParams.get("campagne")==="apres";
 function apresFirst(){try{return readApres(localStorage)?.world??APRES_WORLDS[0];}catch{return APRES_WORLDS[0];}}
 
@@ -152,7 +153,23 @@ function apresNext(){
   load(APRES_WORLDS[next.apres.sortie],false,true);
   note(apresCard(s).title+" · E pour recruter au départ");
 }
-$("career-open").onclick=$("career-review").onclick=()=>apresMode?apresNext():openCareer();
+// Écran de lancement et bilan de sortie de la campagne « Après » (campagne-apres-panel.mjs).
+const apresUI=apresConsole(apresStart,()=>{apresUI.panel.close();apresNext();});
+let apresShown=false;
+function apresStart(death,difficulty){
+  const next=apresMode&&awaitingLaunch?beginApres({death,difficulty}):null;
+  if(!next)return;
+  s=next;awaitingLaunch=false;persist();
+  // Stockage refusé : l'écran reste ouvert, la campagne n'est pas lancée.
+  if(storageFailed){awaitingLaunch=true;apresUI.error("Journal indisponible. Libérez de l’espace ou autorisez le stockage, puis réessayez.");return;}
+  apresUI.panel.close();hud();
+  if(!saveProblem)note(apresCard(s).title+" · E pour recruter au départ");
+}
+function apresReview(){
+  const view=s.apres&&!saveProblem?apresBilan(s):null;
+  if(view)apresUI.bilan(view);
+}
+$("career-open").onclick=$("career-review").onclick=()=>apresMode?apresReview():openCareer();
 function commitBase(room,id){
   if(!baseUI.panel.open||saveProblem||!checkWorldAccess())return "Journal indisponible.";
   const next=structuredClone(s),message=baseAction(world,next,room,id);
@@ -259,8 +276,11 @@ function load(worldNext,reset=false,reload=false){
   $("toast").textContent="";toastUntil=0;
   saveProblem="";saveBaseline=null;
   saveBaseline=saved.raw;
-  s=restored||(campaignMode?startCareer(world):apresMode?beginApres({death:query.get("mort")||undefined,difficulty:query.get("difficulte")||undefined})??beginApres():beginWorld(world));choice="next";custom=null;paused=false;pointer=null;acc=0;
-  awaitingLaunch=campaignMode&&(saved.raw===null||awaitingSettings(restored));
+  const apresSetup=apresMode?apresLaunch(query):null;
+  s=restored||(campaignMode?startCareer(world):apresMode?beginApres(apresSetup):beginWorld(world));choice="next";custom=null;paused=false;pointer=null;acc=0;
+  awaitingLaunch=campaignMode&&(saved.raw===null||awaitingSettings(restored))||
+    apresMode&&!restored&&!apresSetup.direct&&(saved.raw===null||reset);
+  apresShown=false;apresUI.panel.close();
   $("career-review").hidden=!campaignMode&&!apresMode;
   if(apresMode)$("restart").textContent="Nouvelle campagne";
   $("base-open").hidden=$("base-review").hidden=!s.base;
@@ -319,7 +339,8 @@ function load(worldNext,reset=false,reload=false){
   if(!reset && saveBaseline!==null && !restored)protectSave("invalid");
   else if(reset || (world.horde && s.result!=="playing"))persist();
   else if(restored)note(restored.result==="playing"?"Expédition reprise.":"Bilan de l’expédition.");
-  if(awaitingLaunch)openCareer();
+  if(awaitingLaunch&&apresMode)apresUI.launch(apresCard(s),apresSetup);
+  else if(awaitingLaunch)openCareer();
   hud();
   return true;
 }
@@ -888,8 +909,8 @@ function hud(){
   }
   if(s.apres){
     textAt("progress",apresCard(s).title+" · "+apresSummary(s));
-    textAt("career-review",apresNextLabel(s)||"Campagne « Après »");
-    $("career-review").disabled=!!saveProblem||!apresNextLabel(s);
+    textAt("career-review",s.result==="playing"?"Campagne « Après »":"Bilan de sortie");
+    $("career-review").disabled=!!saveProblem||s.result==="playing";
     $("career-review").classList.toggle("primary",!!apresNextLabel(s));
   }
   const outcome=saveProblem==="changed"?"Un autre onglet a modifié cette expédition. Rechargez la sauvegarde pour continuer.":
@@ -916,6 +937,8 @@ function hud(){
   const title=saveProblem?"Journal verrouillé":s.result==="complete"?"Extraction réussie":s.result==="lost"?"Signal perdu":"En pause";
   if($("pause-title").textContent!==title)$("pause-title").textContent=title;
   if((saveProblem || s.result!=="playing") && !pauseMenu.open && !$("atlas").open && !$("confirm").open)openPause();
+  // Campagne « Après » : le bilan par équipier s'ouvre une fois, par-dessus la pause.
+  if(s.apres&&s.result!=="playing"&&!saveProblem&&!apresShown&&!$("atlas").open&&!$("confirm").open){apresShown=true;apresReview();}
   $("telemetry").textContent=v?Math.round(Math.abs(v.speed)*3.6)+" km/h":Math.round(pos.x)+" E / "+Math.round(pos.y)+" S";
 }
 function action(name){
@@ -1380,7 +1403,7 @@ function frame(now){
  if(!awaitingLaunch)recordPlaces();
  pollFieldPad();
  const dt=Math.min(.08,(now-(lastTime||now))/1000);lastTime=now;
- const live=activeAccess.allowed&&!paused&&!document.hidden&&!baseUI.panel.open&&!careerUI.panel.open&&!awaitingLaunch&&!squadPanel.open&&!$("atlas").open&&!$("confirm").open&&!hordeChoosing(s)&&s.result==="playing";
+ const live=activeAccess.allowed&&!paused&&!document.hidden&&!baseUI.panel.open&&!careerUI.panel.open&&!apresUI.panel.open&&!awaitingLaunch&&!squadPanel.open&&!$("atlas").open&&!$("confirm").open&&!hordeChoosing(s)&&s.result==="playing";
  if(live){
    acc+=dt;const cmd=command(),phase=s.operations?.phase,supported=s.base?.used,convoy=s.relief?.phase;
    const route=s.convoy?.mode,step=s.convoy?.index,works=s.works?.phase,block=s.colony?.phase;
