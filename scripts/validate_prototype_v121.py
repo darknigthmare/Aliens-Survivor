@@ -547,8 +547,10 @@ for(const mission of ['mission_salvage','mission_survival_endless']){
   const before=runScore(s);choose(s,'reward:score');scoreReward=s.chestRewards.score;
   if(runScore(s)-before!==CHEST_REWARDS.score)throw Error('score fixture did not affect runScore');
   s.chestRewards.damage=10;for(const slot of [s.p,...s.supportWeapons]){slot.ammo=0;slot.reload=100;}
-  box(s);evolve(s);const ammoOffered=s.offers.includes('reward:ammo');choose(s,'reward:ammo');
-  ammoFallback=ammoOffered&&[s.p,...s.supportWeapons].every(slot=>slot.ammo===slot.mag&&slot.reload===0);
+  // Décision 52 (v1.43) : le mode Infini n'est plus plafonné ; le repli sur les munitions se prouve aux Archives, toujours plafonnées.
+  box(s);evolve(s);const ammoOffered=s.offers.includes('reward:ammo');
+  if(mission==='mission_salvage'){choose(s,'reward:ammo');ammoFallback=ammoOffered&&[s.p,...s.supportWeapons].every(slot=>slot.ammo===slot.mag&&slot.reload===0);}
+  else if(ammoOffered||!s.offers.includes('reward:damage')||!choose(s,'reward:damage')||s.chestRewards.damage!==11)throw Error('Infini : reglage de l armurier attendu sans plafond');
   if(mission==='mission_survival_endless'){
     const forged=JSON.parse(serializeRun(s));forged.run.chestRewards.credits=25;forbiddenCreditsRejected=rejected(forged);
     s.state='dead';const p=newProfile(),before=JSON.stringify({credits:p.credits,unlocks:p.unlocks,dossiers:p.dossiers});

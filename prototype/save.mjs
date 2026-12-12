@@ -184,7 +184,7 @@ export function restoreRun(raw){
   if(legacyAlert)d.alertState=newAlertState(d);
   require(validAcidShield(d),"protection anti-acide");
   if(!Object.hasOwn(d,"pendingChest"))d.pendingChest=d.state==="upgrade"&&Array.isArray(d.offers)&&d.offers.length&&d.offers.every(id=>typeof id==="string"&&id.startsWith("evolve:"))&&d.chests.length<100?{x:d.p.x,y:d.p.y,kind:"elite",type:"evolution",page:0}:null;
-  require(validChestRewards(d.chestRewards)&&(canUseChestCredits(d)||d.chestRewards.credits===0),"récompenses de coffres");
+  require(validChestRewards(d.chestRewards,isEndless(d.missionId))&&(canUseChestCredits(d)||d.chestRewards.credits===0),"récompenses de coffres");
   if(isSurvival(d.missionId)){
     if(!Object.hasOwn(d,"fatalHit"))d.fatalHit=null;
     require(validFatalHit(d),"origine du dernier coup");

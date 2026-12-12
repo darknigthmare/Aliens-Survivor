@@ -928,7 +928,7 @@ function applyEvolution(s,id){
 // Bible 11 §5: an elite chest grants an eligible evolution, a choice when several qualify
 // (BL-COH-19), otherwise one to three weapon ranks.
 export const canUseChestCredits=s=>!isEndless(s.missionId)&&!s.rules?.daily&&(META_MISSIONS.has(s.missionId)||isHunt(s.missionId));
-export const chestRewardOptions=s=>completeBuildRewards(s.chestRewards,canUseChestCredits(s));
+export const chestRewardOptions=s=>completeBuildRewards(s.chestRewards,canUseChestCredits(s),isEndless(s.missionId));
 export const buildAtMaximum=s=>s.p.rank===8&&s.supportWeapons.length===SLOT_CAP-1&&s.supportWeapons.every(w=>w.rank===8)&&
   passiveSlots(s)===SLOT_CAP&&PASSIVE_IDS.filter(id=>passiveRank(s,id)>0).every(id=>passiveRank(s,id)===5);
 export function chestChoiceOptions(s){

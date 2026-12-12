@@ -17,7 +17,7 @@ Registre `data/gameplay-survie.v143.json`, modules `prototype/survie-butin-v143.
 
 Limites : un casier n'est entamé que par un projectile qui le traverse (les armes ne le visent pas ; grenades, flammes et zones ne l'entament pas) ; « proches » est un rectangle fixe autour du joueur, pas la vue réelle ; le signal se déclenche au ramassage, sans touche ; une ancienne sauvegarde n'a ni casiers ni purge létale.
 
-Point à trancher : l'onde part à 30:45 après une annonce à 30:00, ce qui laisse aboutir une extraction engagée à l'annonce. L'autre lecture serait une onde à 30:00 précises.
+Tranché (décision 54) : l'onde part à 30:45 après une annonce à 30:00, ce qui laisse aboutir une extraction engagée à l'annonce.
 
 ## 2. Survie : événements de vague et ordres de la Compagnie
 
@@ -90,7 +90,7 @@ Limites : un équipier resté en réserve toute la campagne est compté rentré 
 ## 6. Reste à faire
 
 1. Voir tout ce chapitre dans un navigateur et le régler en jeu.
-2. Lever le plafond des réglages d'armurier en mode sans fin (décision 52) : **non codé, bloqué**. Un essai a été retiré : la preuve verrouillée de la v1.31 établit que le contrat Infini est plafonné et propose des munitions une fois le plafond atteint. Le lever demande l'accord du propriétaire pour régénérer cette preuve.
+2. Fait le 12 décembre (décisions 52 et 53) : dans le mode Infini, le réglage d'armurier reste proposé au-delà de dix rangs. Le plafond tient partout ailleurs, Archives comprises. La preuve de la v1.31 a été refaite dans son scénario seulement : le repli sur les munitions se prouve désormais aux Archives ; aucun registre historique n'a été modifié.
 3. Message clair quand une adresse est verrouillée (décision 42), non codé.
 4. Faire viser les casiers, ou les rendre sensibles aux zones.
 5. Afficher les ordres en vigueur à l'écran ; manette pour le panneau.

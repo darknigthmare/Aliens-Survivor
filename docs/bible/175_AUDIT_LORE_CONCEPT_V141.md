@@ -202,6 +202,10 @@ Décision du propriétaire pour LORE-05 : **selon le contexte joué**. Quand la 
 | 50 | Ordres de la Compagnie et directives | **Ils s'ajoutent** aux directives choisies avant le départ |
 | 51 | Ordre nuisible | **Trois régimes selon la situation** : refusable, refusable avec sanction, imposé |
 | 52 | Plafond de puissance permanente | **Levé en mode sans fin** seulement ; intangible ailleurs |
+| 53 | Plafond du mode Infini contre la preuve de la v1.31 | **Refaire la preuve** : plafond levé dans le mode Infini |
+| 54 | Moment de l'onde de purge | **30:45**, après l'annonce à 30:00 |
+| 55 | Ouverture des casiers à butin | **Au contact** du joueur |
+| 56 | Suite | **Quatre chantiers** : vérification en navigateur, défauts relevés, quatrième lot et fiches de Dossier, autres mécaniques de genre |
 | 16 | Point de vue | **Vue de dessus par défaut**, avec un réglage avant la partie pour passer en trois quarts |
 
 Questions encore ouvertes : valeurs chiffrées des conditions du terminal (playtest) ; noms des personnages du jeu de 2013 à relever sur le jeu.
