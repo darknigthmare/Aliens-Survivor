@@ -3,11 +3,13 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import {hadley} from "./world-hadley.mjs";
-import {beginWorld,stepWorld,encodeWorld,decodeWorld} from "./world-engine.mjs";
+import {beginWorld,stepWorld,encodeWorld,decodeWorld,nearbyAction,interact} from "./world-engine.mjs";
+import {chooseChest,cancelChest,rewardCards,HORDE_PROTOCOLS} from "./world-rewards.mjs";
+import {DIFFICULTIES} from "./difficulty.mjs";
 import {startCareer,advanceCareer,careerReport,writeCareer,CAREER_KEY} from "./world-career.mjs";
 import {HORDE,HORDE_UPGRADES,hordeNeeded,hordeNeed,hordeChoosing,chooseHorde,hadleyHorde} from "./world-horde.mjs";
-import {CAMPAIGN_HORDE,DEATH_MODES,campaignNeeded,campaignTuning,awaitingDeathMode,setDeathMode,
-  campaignClosed,closureReason,addClosure,inheritProgression,progressionSummary,contextOrder,contextCommand,
+import {CAMPAIGN_DIFFICULTY,CAMPAIGN_DIFFICULTIES,CAMPAIGN_SORTIES,campaignProfile,DEATH_MODES,campaignNeeded,campaignTuning,
+  awaitingLaunch,launchCampaign,campaignClosed,closureReason,addClosure,inheritProgression,progressionSummary,contextOrder,contextCommand,
   CONTEXT_REACH} from "./world-progression.mjs";
 
 const reload=s=>decodeWorld(encodeWorld(s),hadley);
@@ -22,9 +24,9 @@ function play(s,seconds,{choose=true}={}){
   }
   return log;
 }
-function campaign(mode="normal"){
+function campaign(mode="normal",difficulty="colonial"){
   const s=startCareer(hadley);
-  assert.ok(setDeathMode(s,mode));
+  assert.ok(launchCampaign(s,mode,difficulty));
   return s;
 }
 function fall(s){s.hp=0;s.result="lost";return s;}
@@ -33,8 +35,9 @@ test("campagne : une campagne neuve porte la horde au niveau 1 et attend son ré
   const s=startCareer(hadley);
   assert.equal(s.horde.level,1);
   assert.equal(s.horde.xp,0);
-  assert.ok(awaitingDeathMode(s));
-  assert.equal(campaignTuning(s),CAMPAIGN_HORDE);
+  assert.ok(awaitingLaunch(s));
+  assert.deepEqual(s.campaign,{death:"",difficulty:""});
+  assert.equal(campaignTuning(s),campaignProfile("colonial",0),"avant le lancement, difficulté de référence");
   assert.ok(reload(s),"la campagne neuve se sauvegarde avant le choix du réglage");
   // L'exploration libre reste sans horde ni progression.
   const free=beginWorld(hadley);
@@ -42,7 +45,7 @@ test("campagne : une campagne neuve porte la horde au niveau 1 et attend son ré
   assert.equal(free.campaign,undefined);
   assert.equal(campaignTuning(free),null);
   assert.equal(decodeWorld(JSON.stringify({...free,horde:s.horde}),hadley),null);
-  assert.equal(decodeWorld(JSON.stringify({...free,campaign:{death:"normal"}}),hadley),null);
+  assert.equal(decodeWorld(JSON.stringify({...free,campaign:{death:"normal",difficulty:"colonial"}}),hadley),null);
 });
 
 test("campagne : horde continue, tir automatique, XP par élimination et trois offres",()=>{
@@ -52,10 +55,8 @@ test("campagne : horde continue, tir automatique, XP par élimination et trois o
   assert.ok(s.horde.kills>0,"le tir automatique tue sans touche de tir");
   assert.ok(s.horde.levelUps>=1,"au moins un niveau en deux minutes et demie");
   assert.ok(log.offers.every(o=>o.length===3&&new Set(o).size===3&&o.every(id=>Object.hasOwn(HORDE_UPGRADES,id))));
-  assert.ok(log.peak>0&&log.peak<=CAMPAIGN_HORDE.cap);
-  assert.ok(s.horde.enemies.every(e=>!e.elite),"aucune élite dans ce lot");
-  assert.equal(s.horde.rewards.chests.length,0);
-  assert.equal(s.horde.hold,0);
+  assert.ok(log.peak>0&&log.peak<=campaignTuning(s).cap);
+  assert.equal(s.horde.hold,0,"la plateforme d'expédition n'existe pas en campagne");
   assert.ok(reload(s),"la sortie en cours se recharge");
 });
 
@@ -93,7 +94,76 @@ test("campagne : courbe d'XP propre, plus raide que celle de l'expédition",()=>
   assert.equal(hordeNeed(free),hordeNeeded(1));
   // Le profil d'expédition n'est pas modifié par la campagne.
   assert.equal(HORDE.cap,110);
-  assert.ok(CAMPAIGN_HORDE.cap<HORDE.cap&&CAMPAIGN_HORDE.rate<1&&!CAMPAIGN_HORDE.vents);
+});
+
+test("campagne : l'intensité suit la difficulté et croît de la sortie 1 à la sortie 10",()=>{
+  assert.deepEqual(CAMPAIGN_DIFFICULTIES.map(d=>d.id),DIFFICULTIES.map(d=>d.id));
+  assert.deepEqual(Object.keys(CAMPAIGN_DIFFICULTY),DIFFICULTIES.map(d=>d.id));
+  const ids=Object.keys(CAMPAIGN_DIFFICULTY);
+  for(const [i,id] of ids.entries())for(let stage=0;stage<CAMPAIGN_SORTIES;stage++){
+    const p=campaignProfile(id,stage);
+    assert.ok(Number.isSafeInteger(p.cap)&&p.cap>0&&p.cap<=HORDE.cap&&p.rate>0&&p.rate<=1&&!p.vents);
+    assert.equal(p.needed,campaignNeeded);
+    assert.equal(campaignProfile(id,stage),p,"profil stable pour une même sortie");
+    if(stage)assert.ok(p.cap>campaignProfile(id,stage-1).cap&&p.rate>campaignProfile(id,stage-1).rate);
+    if(i)assert.ok(p.cap>=campaignProfile(ids[i-1],stage).cap&&p.rate>=campaignProfile(ids[i-1],stage).rate);
+  }
+  assert.deepEqual({...campaignProfile("recruit",0)},{cap:30,rate:.4,vents:false,needed:campaignNeeded});
+  // La dixième sortie en Cauchemar atteint le profil plein de l'Expédition de survie.
+  assert.deepEqual({...campaignProfile("nightmare",9)},{cap:HORDE.cap,rate:1,vents:false,needed:campaignNeeded});
+  assert.equal(campaignProfile("nightmare",40),campaignProfile("nightmare",9));
+  assert.equal(campaignProfile("facile",0),campaignProfile("colonial",0));
+  // En jeu : plus de contacts envoyés en Cauchemar qu'en Recrue, et à la sortie 10 qu'à la sortie 1.
+  const sent=(difficulty,stage)=>{
+    const s=campaign("normal",difficulty);
+    s.career.stage=stage;
+    assert.equal(campaignTuning(s),campaignProfile(difficulty,stage));
+    play(s,120);
+    return s.horde.nextId;
+  };
+  const low=sent("recruit",0);
+  assert.ok(sent("nightmare",0)>low);
+  assert.ok(sent("recruit",9)>low);
+});
+
+test("campagne : une élite laisse un coffre, qui donne un rang puis une évolution gardée",()=>{
+  const s=campaign();
+  const elite=(id)=>{
+    s.horde.enemies.push({id,kind:"elite",zone:s.zone,x:s.player.x+3,y:s.player.y,hp:1,heading:0,moving:false,elite:true});
+    s.horde.nextId=Math.max(s.horde.nextId,id+1);
+    for(let i=0;i<120&&!s.horde.rewards.chests.some(c=>c.id===id);i++)stepWorld(hadley,s,{},1/60);
+    const chest=s.horde.rewards.chests.find(c=>c.id===id);
+    assert.ok(chest,"le tir automatique abat l'élite et le coffre tombe");
+    Object.assign(s.player,{x:chest.x,y:chest.y});
+    assert.equal(nearbyAction(hadley,s)?.type,"hordeChest");
+    assert.match(interact(hadley,s),/Coffre d’élite/);
+    assert.ok(hordeChoosing(s));
+    assert.ok(reload(s),"le coffre ouvert se sauvegarde");
+  };
+  elite(900);
+  const first=rewardCards(s)[0].id;
+  assert.ok(Object.hasOwn(HORDE_UPGRADES,first),"sans recette prête, le coffre offre des rangs");
+  assert.ok(cancelChest(s));
+  assert.equal(s.horde.rewards.chests.length,1,"refermer ne perd pas le coffre");
+  assert.match(interact(hadley,s),/Coffre d’élite/);
+  assert.ok(chooseChest(s,0));
+  assert.equal(s.horde.ranks[first],1);
+  assert.equal(s.horde.rewards.chests.length,0);
+  // Recette de l'Éventail : Munitions perforantes 2 + Second canon 1.
+  Object.assign(s.horde.ranks,{damage:2,multishot:1});
+  elite(901);
+  assert.deepEqual(rewardCards(s).map(c=>c.id),["fan"]);
+  assert.ok(chooseChest(s,0));
+  assert.deepEqual(s.horde.rewards.evolutions,["fan"]);
+  assert.ok(reload(s));
+  // L'évolution suit le joueur ; un coffre non ramassé reste sur la sortie.
+  s.horde.rewards.chests.push({id:902,zone:s.zone,x:s.player.x+10,y:s.player.y});
+  s.horde.kills++;s.horde.nextId=903;
+  const next=advanceCareer(hadley,fall(s));
+  assert.deepEqual(next.horde.rewards,{chests:[],pending:null,evolutions:["fan"]});
+  assert.equal(next.horde.ranks.damage,2);
+  assert.ok(reload(next));
+  assert.equal(Object.keys(HORDE_PROTOCOLS).includes("fan"),true);
 });
 
 test("campagne : la progression passe à la sortie suivante, l'horloge repart de zéro",()=>{
@@ -111,7 +181,7 @@ test("campagne : la progression passe à la sortie suivante, l'horloge repart de
   assert.equal(next.horde.elapsed,0);
   assert.deepEqual(next.horde.enemies,[]);
   assert.deepEqual(next.horde.offers,[]);
-  assert.deepEqual(next.campaign,{death:"normal"});
+  assert.deepEqual(next.campaign,{death:"normal",difficulty:"colonial"});
   assert.equal(next.hp,100);
   const again=reload(next);
   assert.ok(again);
@@ -142,8 +212,8 @@ test("campagne : une sauvegarde antérieure se charge au niveau 1, en campagne n
     assert.ok(restored,"sauvegarde antérieure refusée · "+result);
     assert.equal(restored.horde.level,1);
     assert.equal(restored.horde.xp,0);
-    assert.deepEqual(restored.campaign,{death:"normal"});
-    assert.ok(!awaitingDeathMode(restored));
+    assert.deepEqual(restored.campaign,{death:"normal",difficulty:"colonial"});
+    assert.ok(!awaitingLaunch(restored));
     assert.ok(!campaignClosed(restored),"une ancienne campagne perdue reste à refaire");
     assert.ok(reload(restored));
     if(result==="playing"){play(restored,30);assert.ok(reload(restored));}
@@ -160,27 +230,47 @@ test("campagne : une progression incomplète ou falsifiée est refusée",()=>{
   assert.equal(tamper(c=>{delete c.campaign;}),null);
   assert.equal(tamper(c=>{c.campaign.death="facile";}),null);
   assert.equal(tamper(c=>{c.campaign.closed=false;}),null);
-  assert.equal(tamper(c=>{c.horde.ranks.damage=c.horde.levelUps+1;}),null);
+  assert.equal(tamper(c=>{c.campaign.difficulty="facile";}),null);
+  assert.equal(tamper(c=>{c.campaign.difficulty="";}),null);
+  assert.equal(tamper(c=>{c.campaign.death="";}),null);
+  assert.equal(tamper(c=>{delete c.campaign.difficulty;}),null);
+  assert.equal(tamper(c=>{c.horde.ranks.damage=99;}),null);
+  assert.equal(tamper(c=>{c.horde.ranks.heal=1;}),null);
   assert.equal(tamper(c=>{c.horde.level++;}),null);
-  assert.equal(tamper(c=>{c.horde.nextElite=180;}),null);
+  assert.equal(tamper(c=>{c.horde.rewards.evolutions=["fan"];}),null,"évolution sans sa recette");
   assert.equal(tamper(c=>{c.horde.hold=1;}),null);
   assert.equal(tamper(c=>{c.horde.receipt=0;}),null);
   assert.equal(tamper(c=>{c.horde.xp=campaignNeeded(c.horde.level);c.horde.offers=[];}),null);
-  assert.equal(tamper(c=>{c.horde.kills=5;c.horde.nextId=9;c.horde.rewards.chests=[{id:8,zone:c.zone,x:c.player.x,y:c.player.y}];}),null);
-  assert.equal(tamper(c=>{c.horde.nextId=9;c.horde.enemies=[{id:8,kind:"elite",zone:c.zone,x:c.player.x+20,y:c.player.y,hp:320,heading:0,moving:false,elite:true}];}),null);
+  assert.equal(tamper(c=>{c.horde.rewards.chests=[{id:c.horde.nextId,zone:c.zone,x:c.player.x,y:c.player.y}];}),null);
+  assert.equal(tamper(c=>{c.horde.rewards.chests=[{id:1,zone:c.zone,x:0,y:0}];c.horde.enemies=[];}),null,"coffre dans un mur");
+  assert.equal(tamper(c=>{
+    const cap=campaignProfile("colonial",0).cap;
+    c.horde.enemies=Array.from({length:cap+1},(_,i)=>({id:i+1,kind:"warrior",zone:c.zone,x:c.player.x+20,y:c.player.y,hp:30,heading:0,moving:false,elite:false}));
+    c.horde.nextId=cap+2;
+  }),null,"plafond de la sortie dépassé");
 });
 
 test("campagne : le réglage de mort se choisit une fois, au lancement",()=>{
   const s=startCareer(hadley);
   assert.deepEqual(Object.keys(DEATH_MODES),["normal","permanent"]);
-  for(const bad of ["","facile",null,undefined,1,"toString"])assert.equal(setDeathMode(s,bad),false);
-  assert.ok(awaitingDeathMode(s));
-  assert.ok(setDeathMode(s,"permanent"));
-  assert.equal(setDeathMode(s,"normal"),false,"non modifiable en cours de campagne");
-  assert.equal(s.campaign.death,"permanent");
-  assert.equal(reload(s).campaign.death,"permanent");
-  assert.match(progressionSummary(s),/Niveau 1 · XP 0\/\d+ · 0 élimination · Campagne mort définitive/);
-  assert.equal(setDeathMode(beginWorld(hadley),"normal"),false);
+  for(const bad of ["","facile",null,undefined,1,"toString"]){
+    assert.equal(launchCampaign(s,bad,"colonial"),false);
+    if(bad!==undefined)assert.equal(launchCampaign(s,"normal",bad),false);
+  }
+  assert.ok(awaitingLaunch(s));
+  assert.deepEqual(s.campaign,{death:"",difficulty:""});
+  assert.ok(launchCampaign(s,"permanent","veteran"));
+  assert.equal(launchCampaign(s,"normal","recruit"),false,"non modifiable en cours de campagne");
+  assert.deepEqual(s.campaign,{death:"permanent",difficulty:"veteran"});
+  assert.deepEqual(reload(s).campaign,{death:"permanent",difficulty:"veteran"});
+  assert.match(progressionSummary(s),/Niveau 1 · XP 0\/\d+ · 0 élimination · Campagne mort définitive · Vétéran/);
+  assert.equal(launchCampaign(beginWorld(hadley),"normal","colonial"),false);
+  // Sans difficulté précisée, celle de référence.
+  const plain=startCareer(hadley);
+  assert.ok(launchCampaign(plain,"normal"));
+  assert.equal(plain.campaign.difficulty,"colonial");
+  // Les deux réglages suivent la campagne d'une sortie à l'autre.
+  assert.deepEqual(advanceCareer(hadley,fall(campaign("normal","nightmare"))).campaign,{death:"normal",difficulty:"nightmare"});
 });
 
 test("campagne : en mort définitive, la mort du joueur clôt la campagne et sa sauvegarde",()=>{

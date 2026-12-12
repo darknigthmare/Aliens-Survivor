@@ -6,41 +6,68 @@
 // boucle complète dans le moteur en mètres (HORDE_UPGRADES, tir automatique, trois cartes). Les
 // offres de progression.mjs et survival-offers.mjs dépendent de l'état de core.mjs (pixels,
 // emplacements d'armes) et ne se branchent pas ici. Ce module ne fait donc que le raccord de
-// campagne : profil de horde, report entre sorties, migration, mort définitive, ordre contextuel.
+// campagne : profil de horde selon la difficulté et la sortie, report entre sorties, migration,
+// mort définitive, ordre contextuel. Élites, coffres et évolutions sont ceux de world-rewards.mjs.
 // Classement : mécanique ORIGINALE. Aucun visuel nouveau.
-import {HORDE_UPGRADES,hordeState,hordeNeed,validHorde} from "./world-horde.mjs";
+import {hordeState,hordeNeed,validHorde} from "./world-horde.mjs";
+import {validChestContext} from "./world-rewards.mjs";
+import {blocked,clearSight,getZone} from "./world-engine.mjs";
 import {commandSquad,memberLost} from "./world-squad.mjs";
+import {DIFFICULTIES,DEFAULT_DIFFICULTY} from "./difficulty.mjs";
 export {hordeNeed};
 
 // Valeurs PROVISOIRES, à régler au playtest. La courbe d'expédition donne le niveau 6 en deux
 // minutes ; celle-ci étale les 25 rangs sur une dizaine de sorties (environ 10 000 XP au total).
 export const campaignNeeded=level=>40+18*level+Math.floor(level*level*.6);
-// Profil réduit : les sorties ont des objectifs (escorte, fret, brancard) que la horde d'expédition
-// écraserait. Pas de conduit de horde : les embuscades de world-pack.mjs gardent les leurs.
-export const CAMPAIGN_HORDE=Object.freeze({cap:40,rate:.5,vents:false,needed:campaignNeeded});
-// Élites, coffres et évolutions sont hors de ce lot : l'heure de l'élite n'arrive jamais.
-const NO_ELITE=Number.MAX_SAFE_INTEGER;
+// Intensité de la horde : fixée par la difficulté choisie au lancement, et croissante de la
+// sortie 1 à la sortie 10. Chaque couple donne la valeur à la première puis à la dixième sortie ;
+// entre les deux, l'interpolation est linéaire. « cap » est le plafond de contacts, « rate » la
+// cadence d'apparition rapportée à celle de l'Expédition de survie (plafond 110, cadence 1).
+// Les quatre niveaux sont ceux de difficulty.mjs. Valeurs PROVISOIRES, à régler au playtest : du
+// profil réduit (les sorties ont des objectifs : escorte, fret, brancard) au profil plein.
+export const CAMPAIGN_DIFFICULTY=Object.freeze({
+  recruit:Object.freeze({cap:[30,60],rate:[.4,.7]}),
+  colonial:Object.freeze({cap:[40,80],rate:[.5,.85]}),
+  veteran:Object.freeze({cap:[50,95],rate:[.6,.95]}),
+  nightmare:Object.freeze({cap:[60,110],rate:[.7,1]}) // 110 : HORDE.cap de world-horde.mjs, vérifié par test
+});
+export const CAMPAIGN_SORTIES=10;
+export const CAMPAIGN_DIFFICULTIES=Object.freeze(DIFFICULTIES.filter(d=>Object.hasOwn(CAMPAIGN_DIFFICULTY,d.id))
+  .map(({id,label})=>Object.freeze({id,label})));
+const profiles=new Map();
+// Pas de conduit de horde en campagne : les embuscades de world-pack.mjs gardent les leurs.
+export function campaignProfile(difficulty,stage){
+  const id=Object.hasOwn(CAMPAIGN_DIFFICULTY,difficulty)?difficulty:DEFAULT_DIFFICULTY;
+  const step=Math.min(CAMPAIGN_SORTIES-1,Math.max(0,Number.isInteger(stage)?stage:0)),key=id+":"+step;
+  if(!profiles.has(key)){
+    const {cap,rate}=CAMPAIGN_DIFFICULTY[id],k=step/(CAMPAIGN_SORTIES-1);
+    profiles.set(key,Object.freeze({cap:Math.round(cap[0]+(cap[1]-cap[0])*k),rate:rate[0]+(rate[1]-rate[0])*k,
+      vents:false,needed:campaignNeeded}));
+  }
+  return profiles.get(key);
+}
 export const DEATH_MODES=Object.freeze({
   normal:{label:"Normale",effect:"Si vous tombez, la sortie est à refaire."},
   permanent:{label:"Mort définitive",effect:"Si vous tombez, la campagne s’arrête et son dossier est clos."}
 });
-const RANK_IDS=Object.keys(HORDE_UPGRADES).filter(id=>id!=="heal");
 const own=(o,keys)=>!!o&&typeof o==="object"&&!Array.isArray(o)&&Object.keys(o).length===keys.length&&keys.every(k=>Object.hasOwn(o,k));
 
-export const campaignTuning=s=>s.campaign?CAMPAIGN_HORDE:null;
-export const newCampaignHorde=()=>({...hordeState(),nextElite:NO_ELITE});
+export const campaignTuning=s=>s.campaign?campaignProfile(s.campaign.difficulty,s.career?.stage):null;
 
-// Une campagne neuve attend son réglage : « death » reste vide jusqu'au lancement.
+// Une campagne neuve attend ses réglages : ils restent vides jusqu'au lancement. D'ici là, la
+// horde suit la difficulté de référence.
 export function beginProgression(s){
-  s.horde=newCampaignHorde();
-  s.campaign={death:""};
+  s.horde=hordeState();
+  s.campaign={death:"",difficulty:""};
   return s;
 }
-export const awaitingDeathMode=s=>s?.campaign?.death==="";
-// Le réglage ne se choisit qu'une fois : il n'existe aucun chemin pour le changer ensuite.
-export function setDeathMode(s,mode){
-  if(!awaitingDeathMode(s)||typeof mode!=="string"||!Object.hasOwn(DEATH_MODES,mode))return false;
-  s.campaign.death=mode;
+export const awaitingLaunch=s=>s?.campaign?.death==="";
+// Mode de mort et difficulté se choisissent ensemble, une seule fois : il n'existe aucun chemin
+// pour les changer ensuite.
+export function launchCampaign(s,death,difficulty=DEFAULT_DIFFICULTY){
+  if(!awaitingLaunch(s)||typeof death!=="string"||!Object.hasOwn(DEATH_MODES,death)||
+     typeof difficulty!=="string"||!Object.hasOwn(CAMPAIGN_DIFFICULTY,difficulty))return false;
+  s.campaign.death=death;s.campaign.difficulty=difficulty;
   return true;
 }
 
@@ -61,45 +88,50 @@ export function closureReason(s){
 }
 export const campaignClosed=s=>closureReason(s)!=="";
 
-// Niveau, XP, rangs, éliminations et graine suivent le joueur. L'horloge, les contacts et les
-// offres appartiennent à la sortie : la pression repart de zéro à chaque départ.
+// Niveau, XP, rangs, évolutions, éliminations et graine suivent le joueur. L'horloge, les
+// contacts, les coffres et les offres appartiennent à la sortie : la pression repart de zéro.
 export function inheritProgression(s,next){
-  const h=s.horde,n=newCampaignHorde();
+  const h=s.horde,n=hordeState();
   if(h){
     Object.assign(n,{level:h.level,levelUps:h.levelUps,kills:h.kills,rng:h.rng,ranks:{...h.ranks}});
+    n.rewards.evolutions=[...h.rewards.evolutions];
     // Une sortie peut s'achever sur l'élimination qui remplit la jauge : la carte n'a pas été
     // tirée. Le reliquat est plafonné juste sous le seuil ; la prochaine élimination la déclenche.
     n.xp=Math.min(h.xp,campaignNeeded(h.level)-1);
   }
   next.horde=n;
-  next.campaign={death:s.campaign?.death??"normal"};
+  next.campaign={death:s.campaign?.death??"normal",difficulty:s.campaign?.difficulty??DEFAULT_DIFFICULTY};
   return next;
 }
 
 // Appelé par decodeWorld pour tout monde sans règle de horde. Hors campagne, aucun des deux
-// champs n'est admis. Une sauvegarde de campagne antérieure se charge au niveau 1, en « normale ».
+// champs n'est admis. Une sauvegarde de campagne antérieure se charge au niveau 1, en campagne
+// normale, à la difficulté de référence.
 export function restoreProgression(world,s){
   const has=key=>Object.hasOwn(s,key);
   if(!s.career)return !has("horde")&&!has("campaign");
   if(!has("horde")&&!has("campaign"))inheritProgression({},s);
   const c=s.campaign,h=s.horde;
-  if(!own(c,["death"])||(c.death!==""&&!Object.hasOwn(DEATH_MODES,c.death)))return false;
+  if(!own(c,["death","difficulty"])||(c.death===""?c.difficulty!=="":
+    !Object.hasOwn(DEATH_MODES,c.death)||!Object.hasOwn(CAMPAIGN_DIFFICULTY,c.difficulty)))return false;
   if(!validHorde(h,world.zones.map(z=>z.id),s.result,campaignNeeded))return false;
-  const r=h.rewards,ranks=RANK_IDS.reduce((sum,id)=>sum+h.ranks[id],0);
-  return h.hold===0&&h.receipt===null&&h.nextElite===NO_ELITE&&h.enemies.length<=CAMPAIGN_HORDE.cap&&
-    h.enemies.every(e=>!e.elite)&&!r.chests.length&&!r.evolutions.length&&r.pending===null&&
-    ranks<=h.levelUps&&h.ranks.heal===0;
+  // La plateforme de l'Expédition de survie n'existe pas en campagne : ni appel, ni versement.
+  if(h.hold!==0||h.receipt!==null||h.ranks.heal!==0||h.enemies.length>campaignTuning(s).cap)return false;
+  const zone=getZone(world,s.zone);
+  return !h.rewards.chests.some(chest=>blocked(getZone(world,chest.zone),chest.x,chest.y,.01))&&
+    validChestContext(s,chest=>clearSight(zone,s.player,chest));
 }
 
 // Textes de l'interface, sans accès au DOM.
 export const CAMPAIGN_ORDERS=Object.freeze({holding:false,holdRemaining:0,
-  instruction:"Horde continue. Tir automatique à pied, tir manuel conservé. Chaque niveau propose trois améliorations, gardées d’une sortie à l’autre."});
-export const CAMPAIGN_COMMANDS=" En campagne, le tir automatique s’ajoute à pied. À chaque niveau, choisissez une amélioration avec 1–3, les flèches et Entrée ou un clic. X donne l’ordre d’escouade adapté à la situation.";
+  instruction:"Horde continue. Tir automatique à pied, tir manuel conservé. Chaque niveau propose trois améliorations, gardées d’une sortie à l’autre. Les élites laissent un coffre."});
+export const CAMPAIGN_COMMANDS=" En campagne, le tir automatique s’ajoute à pied. À chaque niveau, choisissez une amélioration avec 1–3, les flèches et Entrée ou un clic. E ouvre un coffre d’élite, Échap le referme sans le perdre. X donne l’ordre d’escouade adapté à la situation.";
 export function progressionSummary(s){
   if(!s?.campaign||!s.horde)return "";
   const h=s.horde,mode=DEATH_MODES[s.campaign.death];
+  const difficulty=CAMPAIGN_DIFFICULTIES.find(d=>d.id===s.campaign.difficulty);
   return "Niveau "+h.level+" · XP "+h.xp+"/"+campaignNeeded(h.level)+" · "+h.kills+" élimination"+(h.kills>1?"s":"")+
-    (mode?" · Campagne "+mode.label.toLowerCase():"");
+    (mode?" · Campagne "+mode.label.toLowerCase():"")+(difficulty?" · "+difficulty.label:"");
 }
 
 // Ordre contextuel, une seule touche : rassemblement si un équipier est affecté ailleurs ou trop

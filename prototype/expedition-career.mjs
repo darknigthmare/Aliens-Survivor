@@ -4,7 +4,8 @@ import {gridSummary} from "./world-grid.mjs";
 import {reliefSummary,transferDuration,convoyCount} from "./world-relief.mjs";
 import {roleName} from "./expedition-briefing.mjs";
 import {steerDialog} from "./expedition-pad.mjs";
-import {DEATH_MODES,awaitingDeathMode,campaignClosed,closureReason,progressionSummary} from "./world-progression.mjs";
+import {DEATH_MODES,CAMPAIGN_DIFFICULTIES,awaitingLaunch,campaignClosed,closureReason,progressionSummary} from "./world-progression.mjs";
+import {DEFAULT_DIFFICULTY} from "./difficulty.mjs";
 
 const $=id=>document.getElementById("career-"+id);
 const element=(type,text)=>{
@@ -87,17 +88,21 @@ export function careerConsole(onAction){
   panel.oncancel=e=>{e.preventDefault();close();};
   $("close").onclick=$("cancel").onclick=close;
   $("confirm").onclick=()=>pending?.();
-  // BL-LORE-18 : réglage de la mort du joueur, choisi une fois au lancement.
-  let death="normal";
-  const modes=Object.entries(DEATH_MODES).map(([id,mode])=>{
-    const button=element("button",mode.label+" · "+mode.effect);
-    button.type="button";
-    button.onclick=()=>{death=id;for(const [i,b] of modes.entries())b.setAttribute("aria-pressed",String(Object.keys(DEATH_MODES)[i]===id));};
-    return button;
-  });
-  $("death-modes").replaceChildren(...modes);
-  modes[0].onclick();
-  $("launch").onclick=()=>onAction("launch",death);
+  // BL-LORE-18 : mort du joueur et difficulté de la horde, choisies une fois au lancement.
+  const launch={death:"normal",difficulty:DEFAULT_DIFFICULTY};
+  function options(key,host,entries){
+    const buttons=entries.map(([id,text])=>{
+      const button=element("button",text);
+      button.type="button";button.dataset.value=id;
+      button.onclick=()=>{launch[key]=id;for(const b of buttons)b.setAttribute("aria-pressed",String(b.dataset.value===id));};
+      return button;
+    });
+    $(host).replaceChildren(...buttons);
+    buttons.find(b=>b.dataset.value===launch[key]).onclick();
+  }
+  options("death","death-modes",Object.entries(DEATH_MODES).map(([id,mode])=>[id,mode.label+" · "+mode.effect]));
+  options("difficulty","difficulty-modes",CAMPAIGN_DIFFICULTIES.map(d=>[d.id,d.label]));
+  $("launch").onclick=()=>onAction("launch",launch.death,launch.difficulty);
   $("advance").onclick=()=>onAction("advance");
   $("frontier").onclick=()=>showChoice("Poursuivre la campagne avec cette équipe ? La sortie 6 remplacera le bilan du convoi dans la sauvegarde.",()=>onAction("frontier"));
   $("extend").onclick=()=>showChoice("Poursuivre avec cette équipe et sa base ? La sortie 4 remplacera ce bilan dans la sauvegarde.",()=>onAction("extend"));
@@ -113,7 +118,7 @@ export function careerConsole(onAction){
     $("base").hidden=!s.base||!!report;
     $("base").textContent=intro?"Préparer à la base":"Consulter la base";
     const closed=campaignClosed(s);
-    $("death").hidden=!intro||!awaitingDeathMode(s);
+    $("death").hidden=!intro||!awaitingLaunch(s);
     $("progress").textContent=progressionSummary(s);
     $("advance").hidden=!report||report.finished||closed;
     $("advance").textContent=report?.log.won?"Déployer · "+MISSIONS[c.stage+1]?.title:"Repartir avec les survivants";

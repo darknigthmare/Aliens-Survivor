@@ -356,8 +356,8 @@ export function nearbyAction(world,s) {
   }
   const civilian=nearbyCivilian(world,s);
   if(civilian)choices.push(civilian);
-  if (world.horde) {
-    if (!s.horde.hold && onHordePad(world,s)) return {...world.extraction,type:"hordeExtract",
+  if (s.horde) {
+    if (world.horde && !s.horde.hold && onHordePad(world,s)) return {...world.extraction,type:"hordeExtract",
       d:distance(pos,world.extraction),label:"Appeler le dropship · tenir 30 s"};
     const chest=nearbyChest(s,c=>clearSight(zone,pos,c));
     if (chest) choices.push({...chest,type:"hordeChest",label:"Ouvrir le coffre d’élite"});

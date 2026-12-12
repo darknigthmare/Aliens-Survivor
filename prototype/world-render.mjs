@@ -406,6 +406,7 @@ export function drawScene(ctx,width,height,world,s,art,destination){
     const liftClosed=world.id==="renaissance" && (!s.checked.includes(2) || liftWait(s)>0);
     marker(ctx,ex.x,ex.y,liftClosed?"#b99167":"#a0e67e",c.scale,8);
   }
+  if(s.campaign)drawHordeSignals(ctx,s,null,c,refreshFieldSettings()); // BL-LORE-18 : coffres d'élite de la campagne.
   if(s.works)drawWorksFloor(ctx,s,c,sky.reduced);
   if(s.freight)drawFreight(ctx,world,s,c,art.props.freightCase,refreshFieldSettings());
   if(s.defense)drawDefense(ctx,world,s,zone,c,refreshFieldSettings());
@@ -546,7 +547,7 @@ export function drawChart(ctx,w,h,world,s,z,goal,view,labels=false){
   if(s.defense)drawDefenseMap(ctx,world,s,z,{scale,ox,oy});
   if(s.squad)drawAssignments(ctx,s,z,{scale,ox,oy});
   if(teamPlan)drawExpeditionPins(ctx,expeditionPins(world,s,z,w,h,{scale,ox,oy}),placed);
-  if(world.horde)for(const chest of s.horde.rewards.chests){
+  if(s.horde)for(const chest of s.horde.rewards.chests){
     if(chest.zone!==z.id)continue;
     const x=ox+chest.x*scale,y=oy+chest.y*scale;
     if(x<0||x>w||y<0||y>h)continue;

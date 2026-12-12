@@ -43,7 +43,7 @@ import {worldDossier,zoneDossier} from "./dossier-sheets.mjs";
 import {hordeOrders,hordeClock} from "./horde-navigation.mjs";
 import {CAREER_KEY,MISSIONS,missionCount,canExtend,canContinue,startCareer,advanceCareer,careerFinished,trainMember,writeCareer} from "./world-career.mjs";
 import {careerConsole,convoyHud,frontierHud} from "./expedition-career.mjs";
-import {hordeNeed,campaignClosed,awaitingDeathMode,setDeathMode,contextCommand,CAMPAIGN_ORDERS,CAMPAIGN_COMMANDS} from "./world-progression.mjs";
+import {hordeNeed,campaignClosed,awaitingLaunch as awaitingSettings,launchCampaign,contextCommand,CAMPAIGN_ORDERS,CAMPAIGN_COMMANDS} from "./world-progression.mjs";
 import {commandConsole} from "./expedition-base.mjs";
 import {baseAction,PACKAGES} from "./world-base.mjs";
 
@@ -110,7 +110,7 @@ function careerAction(action,id,skill){
     action==="frontier"?advanceCareer(world,s,"frontier"):
     action==="train"?structuredClone(s):awaitingLaunch?s:null;
   if(!next||action==="train"&&!trainMember(next,id,skill))return;
-  if(action==="launch"&&awaitingDeathMode(next)&&!setDeathMode(next,id))return;
+  if(action==="launch"&&awaitingSettings(next)&&!launchCampaign(next,id,skill))return;
   try{
     const status=writeCareer(localStorage,world,next,saveBaseline);
     if(status==="changed"){
@@ -238,7 +238,7 @@ function load(worldNext,reset=false,reload=false){
   saveProblem="";saveBaseline=null;
   saveBaseline=saved.raw;
   s=restored||(campaignMode?startCareer(world):beginWorld(world));choice="next";custom=null;paused=false;pointer=null;acc=0;
-  awaitingLaunch=campaignMode&&(saved.raw===null||awaitingDeathMode(restored));
+  awaitingLaunch=campaignMode&&(saved.raw===null||awaitingSettings(restored));
   $("career-review").hidden=!campaignMode;
   $("base-open").hidden=$("base-review").hidden=!s.base;
   $("world-select").hidden=document.querySelector('label[for="world-select"]').hidden=campaignMode;
@@ -249,7 +249,7 @@ function load(worldNext,reset=false,reload=false){
     $("reset").textContent="Effacer et recommencer";
   }
   receipt=null;wasHolding=false;shownRecipes="";shownChests=s.horde?.rewards.chests.map(c=>c.id).join()??"";
-  $("horde-legend").hidden=!world.horde;
+  $("horde-legend").hidden=!s.horde;
   $("squad").hidden=$("squad-legend").hidden=!s.squad;
   $("radio-option").hidden=!s.pack;
   $("cargo-legend").hidden=$("loader-controls").hidden=!s.freight;
@@ -687,7 +687,7 @@ function renderRecipes(h){
 function hordeHud(orders){
   const h=s.horde;
   $("horde-status").hidden=!h || s.result!=="playing";
-  $("horde-protocols").hidden=!h||!!s.campaign;
+  $("horde-protocols").hidden=!h;
   $("horde-orders").hidden=!h || s.result!=="playing";
   $("expedition-kind").textContent=s.career?"Campagne · "+(s.career.stage+1)+"/"+missionCount(s)+" · "+MISSIONS[s.career.stage].title:
     h?"Tir automatique à pied · Coffres d’élite sur le plan":"Exploration libre · mode bonus · ni XP ni crédits";

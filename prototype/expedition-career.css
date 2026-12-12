@@ -39,7 +39,11 @@
 .career-heading{margin:1rem 0 .55rem;flex-wrap:wrap}
 #career-death{border:1px solid var(--line);padding:.7rem .8rem;margin:.8rem 0}
 #career-death h3{font-size:.84rem;margin:0 0 .5rem}
+#career-death p{font-size:.82rem;margin:.55rem 0 .35rem;color:#bad0c9}
 #career-death-modes{display:grid;gap:.45rem}
+#career-difficulty-modes{display:flex;flex-wrap:wrap;gap:.45rem}
+#career-difficulty-modes button{min-height:44px;padding:.5rem .7rem;font-size:.88rem}
+#career-difficulty-modes button[aria-pressed="true"]{border-color:var(--signal);color:#f0d7ab}
 #career-death-modes button{min-height:44px;text-align:left;padding:.55rem .7rem;font-size:.88rem;line-height:1.35}
 #career-death-modes button[aria-pressed="true"]{border-color:var(--signal);color:#f0d7ab}
 #career-progress{font:.8rem/1.45 var(--mono);color:var(--ice);margin:.4rem 0}
