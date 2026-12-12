@@ -168,7 +168,9 @@ export const stepCaste = (s, e, d, ctx) => CASTE_STEPS[e.archetype](s, e, d, ctx
 // Survie de film : une caste de film ne rejoint que la horde de SON film (bible 176 §7.3), tard dans
 // la partie et à faible poids. Ajoutées en fin de composition : les tirages antérieurs sont inchangés.
 export const CASTE_FILM_HORDE = Object.freeze({
-  F97: Object.freeze([{type: "fr_failed_clone", from: 600, weight: .06}, {type: "fr_cloned_queen", from: 1200, weight: .01}]),
+  // Décision du propriétaire : le clone raté n'est pas un adversaire dans le film ; il ne sort que dans les
+  // Archives (cadre « Simulation »), plus dans la Survie du film.
+  F97: Object.freeze([{type: "fr_cloned_queen", from: 1200, weight: .01}]),
   P12: Object.freeze([{type: "fr_engineer", from: 900, weight: .04}]),
   F24: Object.freeze([{type: "fr_facehugger_swarm", from: 600, weight: .08}])
 });

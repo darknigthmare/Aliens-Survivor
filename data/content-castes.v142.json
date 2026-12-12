@@ -31,11 +31,6 @@
     "filmSurvivals": {
       "F97": [
         {
-          "type": "fr_failed_clone",
-          "from": 600,
-          "weight": 0.06
-        },
-        {
           "type": "fr_cloned_queen",
           "from": 1200,
           "weight": 0.01

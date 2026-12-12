@@ -22,6 +22,9 @@ import {crewAllowed} from "./smartgun-crew.mjs";
 const PIERCE_MAX=5;
 import {ALL_ROSTER_IDS as ROSTER_IDS,ROSTER_STATS,ROSTER_LIMITS,isRoster,isFilmSurvival} from "./franchise-roster.mjs";
 import {FACTION_IDS} from "./archetypes-v142.mjs";
+// Types d'ennemis éliminés gardés dans les statistiques : les 40 d'avant la franchise, plus tout le registre
+// (v1.25, castes et factions v1.42). L'ancienne borne de 40 refusait toute partie longue des Archives.
+const KIND_LIMIT=40+ROSTER_IDS.length+FACTION_IDS.length;
 import {crewAllowedIn,weaponAllowedIn} from "./survival.mjs";
 import {heroState,validHeroState} from "./heroes.mjs";
 import {SURVIVAL_MISSION,SURVIVAL_ELITE_TIMES,AMBUSH,CRATE,isSurvival,survivalEliteTimes} from "./survival.mjs";
@@ -122,7 +125,7 @@ export function restoreRun(raw){
     if (record(d.stats) && !Object.hasOwn(d.stats,"burnedEggs")) d.stats.burnedEggs=0;
     require(record(d.stats)&&Object.keys(d.stats).sort().join()==="acid,burnedEggs,crates,eggs,elites,explosive,healed,kinds,tier"&&integer(d.stats.tier)&&integer(d.stats.elites)&&integer(d.stats.eggs)&&integer(d.stats.burnedEggs)&&d.stats.burnedEggs<=d.stats.eggs
       &&["explosive","crates"].every(k=>integer(d.stats[k]))&&["healed","acid"].every(k=>finite(d.stats[k])&&d.stats[k]>=0&&d.stats[k]<=Number.MAX_SAFE_INTEGER)&&d.stats.explosive<=d.kills
-      &&d.stats.elites+d.stats.eggs<=d.kills&&Array.isArray(d.stats.kinds)&&d.stats.kinds.length<=40&&new Set(d.stats.kinds).size===d.stats.kinds.length
+      &&d.stats.elites+d.stats.eggs<=d.kills&&Array.isArray(d.stats.kinds)&&d.stats.kinds.length<=KIND_LIMIT&&new Set(d.stats.kinds).size===d.stats.kinds.length
       &&d.stats.kinds.every(k=>typeof k==="string"&&k.length<=40),"statistiques de partie");
     // v1.24: directives, alert level, daily challenge. Older saves play without them.
     if (!Object.hasOwn(d,"rules")) d.rules=emptyRules();

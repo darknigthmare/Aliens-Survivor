@@ -191,13 +191,13 @@ export function stepRoster(s, e, d, ctx) {
     return false;
   }
   if (kind === "ranged" && e.family === "human") {
-    const n = e.burst ?? 1, def = ROSTER_BY_ID[e.type];
+    const def = ROSTER_BY_ID[e.type], n = def.burst ?? 1; // la rafale se lit dans le registre : l'ennemi ne la porte pas
     return stepSquad(s, e, d, ctx, t, () => { for (let k = 0; k < n; k++) ctx.shoot(e, e.rAngle + (k - (n - 1) / 2) * .09, def.shotDamage ?? 6, def.shot ?? "kinetic"); });
   }
   if (kind === "ranged") {
     if (e.rWindup > 0) {
       if (--e.rWindup === 0 && ctx.clearLine(e, p)) {
-        const n = e.burst ?? 1, def = ROSTER_BY_ID[e.type];
+        const def = ROSTER_BY_ID[e.type], n = def.burst ?? 1; // la rafale se lit dans le registre : l'ennemi ne la porte pas
         for (let k = 0; k < n; k++) ctx.shoot(e, e.rAngle + (k - (n - 1) / 2) * .09, def.shotDamage ?? 6, def.shot ?? "kinetic");
         e.rReady = s.tick + t.cooldown;
       }

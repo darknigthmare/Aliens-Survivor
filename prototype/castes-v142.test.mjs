@@ -286,12 +286,14 @@ test("Survie de film : partie réelle sur l'Auriga, le clone raté et la Reine c
   const s = create(11, starterWeapon("mission_survival_f97"), "mission_survival_f97");
   s.terminal.activated = true; s.tick = 1200 * TICK;
   const allowed = new Set([...filmTypes("mission_survival_f97"), "elite"]), seen = new Set();
-  for (let i = 0; i < 400 * TICK && seen.size < 2; i++) {
+  for (let i = 0; i < 400 * TICK && seen.size < 1; i++) {
     step(s, {x: Math.sin(i / 200), y: Math.cos(i / 300)}); s.p.hp = s.p.maxHp;
     if (s.state === "upgrade") choose(s, s.offers[0]);
     for (const e of s.enemies) { assert.ok(allowed.has(e.type), e.type); if (isCaste(e.type)) seen.add(e.type); }
   }
-  assert.deepEqual([...seen].sort(), ["fr_cloned_queen", "fr_failed_clone"]);
+  // Le clone raté ne sort plus dans la Survie du film : Archives seulement.
+  assert.deepEqual([...seen].sort(), ["fr_cloned_queen"]);
+  assert.ok(!filmTypes("mission_survival_f97").has("fr_failed_clone"));
   const text = serializeRun(s);
   assert.equal(serializeRun(restoreRun(text)), text);
 });
