@@ -58,7 +58,7 @@ export const DEATH_MODES=Object.freeze({
 });
 const own=(o,keys)=>!!o&&typeof o==="object"&&!Array.isArray(o)&&Object.keys(o).length===keys.length&&keys.every(k=>Object.hasOwn(o,k));
 
-export const campaignTuning=s=>s.campaign?campaignProfile(s.campaign.difficulty,s.career?.stage,s.freeplay?.sortie):null;
+export const campaignTuning=s=>s.campaign?campaignProfile(s.campaign.difficulty,s.career?.stage??s.apres?.palier,s.freeplay?.sortie):null;
 
 // Une campagne neuve attend ses réglages : ils restent vides jusqu'au lancement. D'ici là, la
 // horde suit la difficulté de référence.
@@ -115,7 +115,8 @@ export function inheritProgression(s,next){
 // normale, à la difficulté de référence.
 export function restoreProgression(world,s){
   const has=key=>Object.hasOwn(s,key);
-  if(!s.career)return !has("horde")&&!has("campaign");
+  // Campagne « Après » (campagne-apres-v142.mjs) : même horde et mêmes réglages, sans dossier de Hadley.
+  if(!s.career&&!(world.apres&&has("horde")&&has("campaign")))return !has("horde")&&!has("campaign");
   if(!has("horde")&&!has("campaign"))inheritProgression({},s);
   const c=s.campaign,h=s.horde;
   if(!own(c,["death","difficulty"])||(c.death===""?c.difficulty!=="":
