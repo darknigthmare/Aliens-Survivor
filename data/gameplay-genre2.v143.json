@@ -1,0 +1,57 @@
+{
+  "version": "1.43",
+  "bible": "docs/bible/179_ECART_GENRE_SURVIVOR.md",
+  "decisions": ["Survie de quinze minutes", "objets posés dans des lieux nommés", "largage de réquisition payant, unique"],
+  "deferred": [{"id": "carte_retournee", "name": "Carte « après la purge »", "status": "non codé", "reason": "avis « plus tard » de la bible 179 §3 ; aucun code, aucun réglage, aucune option ne l'expose"}],
+  "notes": "Second lot de mécaniques de genre adaptées à la Survie. Toutes les valeurs sont PROVISOIRES : choisies pour un premier essai, jamais mesurées avec des joueurs. Visuel = formes géométriques et libellés originaux BLOCKOUT ; aucune fidélité visuelle n'est déclarée. Noms et textes originaux.",
+  "balance_status": "not_measured_with_players",
+  "productionReady": false,
+  "browser_status": "not_seen_in_browser",
+  "missions": {"rule": "mission_survival et Survies de film, hors défi quotidien", "excluded": ["mission_survival_apc", "mission_survival_endless", "mission_extract"]},
+  "modules": ["prototype/survie-genre2-v143.mjs", "prototype/survie-courte-v143.mjs", "prototype/survie-lieux-v143.mjs", "prototype/survie-largage-v143.mjs"],
+  "tests": ["prototype/survie-genre2-v143.test.mjs"],
+  "activation": "Option de création `genre2` (false, true ou {duree}), activée par la vue (activerGenre2Vue). Sans elle, s.genre2 vaut null et aucun crochet n'agit : les parties de référence ne changent pas.",
+  "hooks": {
+    "prototype/core.mjs": ["s.genre2=genre2Creer(s,options,fits)", "genre2Step(s,", "genre2Choix(s,upgradeOffers,event)", "courteHorloge(s,s.tick/TICK)", "courteHeure(s,sec)", "courteTick(s,timeline.extractAt)", "courteTick(s,timeline.duration)", "courteTick(s,survivalTimeline(s.missionId).extractAt)"],
+    "prototype/save.mjs": ["genre2Valide(d)"],
+    "prototype/view.mjs": ["activerGenre2Vue()", "dessinerGenre2(ctx,s)", "dessinerGenre2Ecran(ctx,s,W)", "panneauGenre2(s,scoreGenre2)", "genre2Lignes(s)", "courteDuree(s,"],
+    "prototype/meta.mjs": ["largagePaye(s)", "courteSolde(profile,s,sig,credits,score)"],
+    "prototype/index.html": ["id=\"duree-survie\""]
+  },
+  "determinism": "Lieux posés par un générateur dérivé de la graine, propre au module ; aucun tirage dans s.rng à la création ni dans le pas. Le choix du largage passe par le tirage d'offres du moteur, dans une partie où le lot est actif seulement.",
+  "save": {"fields": ["genre2"], "legacy": "Une sauvegarde antérieure reçoit genre2 = null : ni lieux, ni largage, Survie de 30 minutes."},
+  "courte": {
+    "status": "PROVISOIRE", "visual_status": "BLOCKOUT", "rules_status": "tested",
+    "rule": "La chronologie de 30 minutes est jouée à une horloge de direction doublée : élites de 1:30 à 11:30, chef à 12:00, extraction à 12:30, purge à 15:00 (onde létale 45 s plus tard en Vétéran et Cauchemar).",
+    "selection": ["option de création genre2.duree", "réglage « Durée de la Survie » du menu de déploiement", "paramètre d'adresse &duree=15"],
+    "records": {"storageKey": "aliens-survivor-survie15-v143", "rule": "Un meilleur résultat par contrat, à part du profil. La partie crédite le profil mais ne touche ni à son meilleur score, ni aux déblocages, ni à la progression."},
+    "values": {"minutes": 15, "facteur": 2, "duration": 900, "bossAt": 720, "extractAt": 750, "eliteTimes": [90, 150, 210, 270, 330, 390, 450, 510, 570, 630, 690], "purgeCountdown": 45}
+  },
+  "lieux": {
+    "status": "PROVISOIRE", "visual_status": "BLOCKOUT", "rules_status": "tested",
+    "rule": "Deux ou trois lieux par carte, posés par la graine sur des cases atteignables. Chaque objet se prend une seule fois, en passant dessus ; il reste en place tant qu'il ne servirait à rien.",
+    "places": [
+      {"id": "armurerie", "name": "Armurerie", "effect": "un rang d'arme (arme principale, sinon une arme de soutien)", "status": "PROVISOIRE", "visual_status": "BLOCKOUT"},
+      {"id": "infirmerie", "name": "Infirmerie", "effect": "soin complet", "status": "PROVISOIRE", "visual_status": "BLOCKOUT"},
+      {"id": "atelier", "name": "Atelier", "effect": "un rang de passif (celui de l'arme principale, sinon le blindage)", "status": "PROVISOIRE", "visual_status": "BLOCKOUT"}
+    ],
+    "values": {"min": 2, "max": 3, "nearCells": 10, "spacing": 380, "clearance": 120, "half": 22, "reach": 30, "rankCap": 8}
+  },
+  "largage": {
+    "status": "PROVISOIRE", "visual_status": "BLOCKOUT", "rules_status": "tested",
+    "rule": "Une fois par partie, à portée du relais : coûte des crédits de la partie (plaques d'identité et crédits de coffre), est annoncé, arrive après un délai au point d'appel, puis ouvre un choix de trois améliorations.",
+    "oncePerRun": true,
+    "states": ["pret", "appel", "sol", "choix", "fait"],
+    "values": {"cost": 40, "delaySeconds": 20, "reminders": [10, 5], "callRange": 48, "reach": 26, "choices": 3, "key": "l"}
+  },
+  "limits": [
+    "Rien n'a été vu dans un navigateur ; aucune valeur n'est équilibrée.",
+    "Survie de quinze minutes : élites et chef gardent les points de vie de la Survie de 30 minutes, alors que le joueur a eu moitié moins de temps pour monter ; à régler en jeu.",
+    "Survie de quinze minutes : les événements de vague et les ordres de la Compagnie gardent leurs minutes de la Survie de 30 minutes ; ceux prévus après 15:00 n'arrivent pas.",
+    "Survie de quinze minutes : le guide de Survie et l'indication de phase de l'affichage lisent l'horloge réelle, pas l'horloge doublée du directeur.",
+    "Survie de quinze minutes : aucun déblocage ni progression ; les seuils de durée des déblocages ne sont pas recalés.",
+    "Lieux : posés par la graine, pas dans des salles dessinées pour eux ; le libellé seul les nomme.",
+    "Largage : le relais n'a pas besoin d'être activé ; le choix ne propose pas le renouvellement propre au largage ; pas de prise en charge de la manette.",
+    "Carte « après la purge » : non codée."
+  ]
+}

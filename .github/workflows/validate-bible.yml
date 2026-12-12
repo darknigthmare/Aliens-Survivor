@@ -611,3 +611,6 @@ jobs:
 
       - name: Validate v1.43 gameplay registry (montages)
         run: python3 scripts/validate_gameplay_montages_v143.py
+
+      - name: Validate v1.43 gameplay registry (genre 2)
+        run: python3 scripts/validate_gameplay_genre2_v143.py

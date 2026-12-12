@@ -45,6 +45,7 @@ import {LOT2_ARMES_DEFS,lot2ArchiveType} from "./contenu-lot2-v142.mjs";
 import {montageTient,montagesTenus,appliquerMontage} from "./montages-v143.mjs"; // montages de terrain v1.43
 import {LOT3_ARMES_DEFS,lot3ArchiveType,lot3PnjCreate,lot3PnjStep,lot3PnjExtract,lot3PnjLure} from "./contenu-lot3-v142.mjs";
 import {survieV143Creer,butinImpact,survieV143Step} from "./survie-butin-v143.mjs"; // v1.43 : casiers à butin, purge létale, mitraillage
+import {genre2Creer,genre2Step,genre2Choix} from "./survie-genre2-v143.mjs";import {courteHorloge,courteTick,courteHeure} from "./survie-courte-v143.mjs"; // v1.43, second lot : Survie de 15 minutes, lieux nommés, largage payant
 import {factionSquadFor,spawnFactionSquad} from "./archetypes-v142.mjs";
 import {crewAllowedIn,weaponAllowedIn,starterWeapon} from "./survival.mjs";
 export const EGG_HATCH_TICKS = 75;
@@ -329,7 +330,7 @@ export function canExtract(s){
   if (s.missionId === "mission_containment") return s.containment.phase === "secured";
   if (s.missionId === "mission_sentry_drill") return s.drillWave === 2 && s.enemies.length === 0;
   if (s.missionId === "mission_egg_drill") return !s.enemies.some(enemy => enemy.type === "egg");
-  if (isSurvival(s.missionId)) return s.tick>=survivalTimeline(s.missionId).extractAt*TICK&&s.bossDefeated&&s.terminal.activated;
+  if (isSurvival(s.missionId)) return s.tick>=courteTick(s,survivalTimeline(s.missionId).extractAt)&&s.bossDefeated&&s.terminal.activated;
   return s.tick>=DURATION*TICK&&s.bossDefeated&&s.terminal.activated&&
     cacheCount(s)>=MISSION_DEFS[s.missionId].requiredCaches;
 }
@@ -493,7 +494,7 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
   }
   if (s.rules?.directives.includes("escouade")) placeSentry(s,0);
   s.v143=v143Creer(s,options); // v1.43 : null sans l'option evenementsV143
-  rebuildNav(s);lot3PnjCreate(s,fits);survieV143Creer(s,fits);return s; // troisième lot : PNJ à secourir, placé sans tirage aléatoire
+  rebuildNav(s);lot3PnjCreate(s,fits);survieV143Creer(s,fits);s.genre2=genre2Creer(s,options,fits);return s; // troisième lot : PNJ à secourir, placé sans tirage aléatoire
 }
 export const BACKUP_RANK=3;
 export const BISHOP_BACKUP="weapon_sentry";
@@ -1806,16 +1807,16 @@ export function step(s,input={}){
   if (station) stationStep(s,input,clearLine,restoreGrid);
   const lureNav=stepNoisemaker(s);
   if(s.v143)v143Step(s,{addEnemy,plafond:enemyCap(s.missionId),libre:(x,y,type)=>fits(s.grid,x,y,stats[type].r)&&s.nav[cell(x,y)]>=0}); // v1.43
-  const seconds=s.tick/TICK;
+  const seconds=courteHorloge(s,s.tick/TICK); // v1.43 : horloge du directeur (doublée en Survie de 15 minutes)
   const eggDrill = s.missionId === "mission_egg_drill";
   const sentryDrill = s.missionId === "mission_sentry_drill";
   const containment = s.missionId === "mission_containment";
   const survival = s.missionId === "mission_extract" || s.missionId === "mission_salvage" || isSurvival(s.missionId);
   const longRun = isSurvival(s.missionId);
-  const timeline = survivalTimeline(s.missionId), clock = sec => String(sec/60).padStart(2,"0")+":00";
+  const timeline = survivalTimeline(s.missionId), clock = sec => courteHeure(s,sec);
   const apc = s.missionId === SURVIVAL_APC_MISSION;
-  if (longRun && s.tick===timeline.extractAt*TICK) event(s,clock(timeline.extractAt)+(apc?" — l’APC rejoint le pad : embarquez si le chef est neutralisé.":" — fenêtre d’extraction ouverte si le chef est neutralisé."));
-  if (longRun && !isEndless(s.missionId) && s.tick===timeline.duration*TICK) event(s,clock(timeline.duration)+" — PURGE : la colonie est perdue. Évacuez.");
+  if (longRun && s.tick===courteTick(s,timeline.extractAt)) event(s,clock(timeline.extractAt)+(apc?" — l’APC rejoint le pad : embarquez si le chef est neutralisé.":" — fenêtre d’extraction ouverte si le chef est neutralisé."));
+  if (longRun && !isEndless(s.missionId) && s.tick===courteTick(s,timeline.duration)) event(s,clock(timeline.duration)+" — PURGE : la colonie est perdue. Évacuez.");
   if (s.missionId === "mission_hangar_patrol" && input.interact && !s.terminal.activated &&
       dist(p,s.terminal) < 48 && clearLine(s.grid,p,s.terminal)) {
     s.terminal.activated = true;
@@ -2387,6 +2388,7 @@ export function step(s,input={}){
     recordAcidTaken(s,damage(s,Math.max(1,3-Math.floor(passiveRank(s,"passive_filter")/2)),"acid"));
   }
   if(s.butin)survieV143Step(s,{event,heal:healPlayer,hurt:hurtEnemy,clearLine,sync:syncCounterfire}); // v1.43 : ramassages, mitraillage, onde de purge
+  if(s.genre2)genre2Step(s,{event,clearLine,passif:raisePassive,passifs:s=>[WEAPON_DEFS[s.weaponId].passive,"passive_armor"]}); // v1.43, second lot : lieux nommés, largage, purge courte
   if(s.drops.length)collectSamples(s,SAMPLE.reach*(1+permanentBonus(s,"magnet"))*pickupFactor(s),longRun,TICK,clearLine);
   if(s.state==="dead"){finishDeadStep(s);return;}
   stepSasDefense(s,bulkheadDefs,(a,b)=>clearLine(s.grid,a,b));
@@ -2398,6 +2400,7 @@ export function step(s,input={}){
   if(extraction==="cancelled")event(s,"Extraction interrompue : retournez dans le pad et relancez-la.");
   if(extraction==="complete"||(!usesExtractionHold(s.missionId)&&canExtract(s)&&dist(p,s.exit)<40&&input.interact)){releaseHuggerGrab(s);lot3PnjExtract(s,event);s.state="won";signalField(s,"extract",s.exit.x,s.exit.y);event(s,"Extraction réussie.");return;}
   // v1.26 : un coffre qui ouvre un choix d'évolution ce tick-ci passe avant ; la montée de niveau suit au tick suivant.
+  if(s.genre2)genre2Choix(s,upgradeOffers,event); // v1.43, second lot : la caisse du largage ouvre un choix de trois améliorations
   if(s.state!=="upgrade"&&p.xp>=xpNeeded(s)){p.xp-=xpNeeded(s);p.level++;
     s.offers=upgradeOffers(s);
     signalField(s,"rankUp",p.x,p.y);
