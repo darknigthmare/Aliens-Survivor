@@ -1,5 +1,7 @@
 # 10 — Architecture des niveaux, missions et échelles
 
+**Version v1.42 (12 décembre 2026).** Les principes et dimensions ci-dessous restent des cibles de conception. L'état réel du prototype v1.41 est en fin de chapitre.
+
 **Principe ferme : chaque carte est un lieu crédible, pas une arène carrée repeinte.** Topographie jouable = salles de tailles différentes, corridors, portes fonctionnelles et connexions physiques, cohérentes avec bâtiment, vaisseau ou installation. Statut des plans film : **NON VÉRIFIÉ** tant qu'un dossier de plans réels n'est pas constitué.
 
 ## Dimensions de conception (hypothèses de gameplay)
@@ -62,3 +64,48 @@ Le mode « Archive » autorise des défis croisés **explicitement non canonique
 
 Les **20 cartes inédites** (station KESTREL-9, lune non nommée) et leurs boss locaux sont définies dans [data/original-expansion.json](../../data/original-expansion.json) et [13_EXTENSION_ORIGINALE.md](13_EXTENSION_ORIGINALE.md). Aucune ne prétend être une carte de film officielle.
 
+
+## État réel du prototype v1.41
+
+Sources : `world-hadley.mjs`, `world-sites.mjs`, `world-prometheus.mjs`, `world-auriga.mjs`, `world-renaissance.mjs`, `core.mjs:97-114`, `dossier-sheets.mjs:42-55`. Les cartes sont des **reconstitutions jouables**, jamais des plans officiels.
+
+### Mondes d'expédition
+
+| Monde | Source | Zones | Lieux principaux | Véhicules | Cadre |
+| --- | --- | ---: | --- | --- | --- |
+| Hadley's Hope, LV-426 | F86, F86-SE, scénario de 1985, jeu de rôle Free League (EXT) | 17 | Surface de 4 000 × 3 100 m, blocs A à E, Opérations, Medlab, processeur, ruche, Derelict | M577, UD-4L, Power Loader | Lieu de film ; campagne en variante ORI |
+| Hadley's Hope · Expédition de survie | F86 + mécanique ORI | 17 | Mêmes lieux, horde continue | Idem | Rang 1 |
+| Fiorina 161 | F92 | 4 | Littoral et épave de la capsule, cour, infirmerie, fonderie | M577 (ORI) | Simulation |
+| Planète 4 | C17 | 4 | Vallée, cité des Ingénieurs, laboratoire de David, épave | UD-4L (ORI) | Simulation |
+| USCSS Nostromo | F79 | 4 | Ponts A, B et C, navette | Aucun | Simulation tant que le personnage est un Marine (LORE-03) |
+| Sévastopol | G14 | 3 | Transit, hôpital, usine de synthétiques | Aucun | Idem |
+| LV-223 | P12 | 4 | Sas, vallée, galerie, chambre des ampoules | Aucun | Équipe scientifique de 2093, non armée |
+| USM Auriga | F97 | 6 | Laboratoire, détention, cuisines inondées, Betty | Aucun | Technicien non armé |
+| Station Renaissance | F24 | 3 | Dépôt, jonction, monte-charge | Aucun | Rain non armée, Andy à la radio |
+
+### Contrats de combat
+
+| Contrat | Lieu | Règle de continuité | Durée codée | Fin |
+| --- | --- | --- | --- | --- |
+| Survie | Hadley, secteur modulaire | Sphère d'*Aliens* | 30 min, élite à 24:00, extraction à 25:00 | Extraction |
+| Survie : convoi APC | Hadley | Idem | 40 min | Extraction |
+| Infini | Hadley | Idem | Cycles de 30 min | Retrait ou mort |
+| Extraction (banc d'essai) | Hadley | Idem | 6 min | Extraction |
+| Six Survies de film | Nostromo, Fiorina, Auriga, LV-223, Planète 4, Renaissance | Film + ORI | 30 min | Élite finale puis extraction |
+| Chasse : Reine de LV-426 | Chambre de la Reine | Sphère d'*Aliens* | 8 à 15 min | Reine abattue et fuite |
+| Opération : Chambre de la Reine | Processeur | Aucun filtre, M41A imposé | 12 min de descente puis Reine | Fuite par le monte-charge |
+| Opération : Route de la Betty | Auriga | Aucun filtre, M41A imposé, horde de 1986 | 11 min de maintiens | Rampe de la Betty ; **simulation** (LORE-06) |
+| Archives | Site ORI | Aucun filtre | 6 min, 2 caisses | Simulation annoncée |
+| Transit de maintenance | Sévastopol | Aucun filtre, matraque imposée | Non chronométré | Quai |
+| Cinq exercices | Hangar | Arme imposée | Moins de 3 min | Tutoriel |
+
+### Écarts d'échelle assumés
+
+- **Derelict.** Le film le place au-delà d'une chaîne de montagnes, à une distance non donnée. La carte le rend accessible par une route secondaire : compression de gameplay, pas une distance canonique.
+- **Processeur.** Le repère du processeur est à 2 000 m du bloc B, d'après le scénario de 1985 (EXT), non d'après une mesure à l'écran.
+- **Blocs, bar et casino.** La disposition suit la carte du jeu de rôle Free League (EXT). Le film n'en montre qu'une partie.
+- **Sulaco.** Le hangar sert aux exercices. Aucun plan de pont n'est présenté comme officiel.
+
+### Règle par site
+
+Un site hors de 2179 ne reçoit de matériel des Colonial Marines que sous bandeau « Simulation » ([06](06_CANON.md)). Fiorina 161 n'a ni arme ni civil libre dans le film ; Planète 4 n'a aucun habitant humain. Tout PNJ ajouté y est ORI et déclaré comme tel.

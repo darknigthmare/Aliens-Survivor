@@ -468,3 +468,26 @@ Le [guide des interventions de Hadley](174_V141_INTERVENTIONS_DE_HADLEY.md) reli
 | BL-COH-158 | Fluidité et compatibilité | Mesurer en jeu la cadence et les intervalles longs. Contrôler la résolution allégée, les anciennes sauvegardes, le navigateur et le hors ligne. Refaire les parcours sur appareils physiques | Prototype intégré · audit sur appareil à faire |
 
 Les [résultats de vérification](174_V141_INTERVENTIONS_DE_HADLEY.md#vérification) distinguent les parcours par commandes, les situations préparées et les contrôles de rendu. La [feuille de route](05_ROADMAP.md#cinq-priorités-proposées-après-interventions-de-hadley) propose les suites.
+
+## Suivi v1.42 — audit de lore et de concept, 12 décembre 2026
+
+L'[audit 175](175_AUDIT_LORE_CONCEPT_V141.md) compare la bible et le code v1.41 à la franchise et au concept. Cette passe ne touche que la documentation. Les tickets ci-dessous sont **ouverts** ; aucun n'est implémenté.
+
+| ID | Livrable | Critère d'acceptation | État |
+| --- | --- | --- | --- |
+| BL-LORE-01 | Cadre affiché | Le premier écran de la campagne annonce une variante originale. Chaque Survie de film et chaque expédition hors de Hadley affiche « Simulation ». Test navigateur sur les trois formats | À faire · cadre à confirmer par le propriétaire |
+| BL-LORE-02 | Lieux de la variante | En campagne, « Laboratoire de Bishop » et « conduit de Bishop » portent un nom neutre. Aucun texte ni message radio de la campagne ne cite un personnage du film. Test de recherche sur les chaînes affichées | À faire |
+| BL-LORE-03 | Époque des expéditions | Sur le Nostromo et à Sévastopol, le personnage est d'époque et son équipement aussi, ou le bandeau « Simulation » est affiché. Même bandeau sur Fiorina et Planète 4 | À faire |
+| BL-LORE-04 | Héros par défaut d'époque | En Survie de film, le héros par défaut porte le libellé du chapitre ([175 §4](175_AUDIT_LORE_CONCEPT_V141.md)) sans changer de statistiques. Sauvegardes inchangées | À faire · à confirmer |
+| BL-LORE-05 | Route de la Betty | Bandeau « Simulation ». Ferro se débloque par un contrat de la sphère d'*Aliens*. Les profils qui l'ont déjà le conservent | À faire |
+| BL-LORE-06 | Statuts de source | Aucune entrée ORI en `film_seen`. Statut du personnage et statut du comportement séparés pour Rook, Andy, David et Ash. Source du Drone tranchée | À faire |
+| BL-LORE-07 | Registres alignés | Une seule source par arme dans `data/`, le code et le Dossier. Matraque déclarée G14. `data/characters.json` couvre les 17 héros et classes, sans casser les audits v75 | À faire |
+| BL-LORE-08 | Armes vues des Marines | Fiche par Marine du film : arme portée, séquence, plan. Les classes inventées restent marquées ADAPTED | À faire · demande une source image licite |
+| BL-LORE-09 | Reine et œufs | Détruire une grappe d'œufs à portée de la Reine déclenche une charge télégraphiée. Test déterministe sur graine | À faire |
+| BL-LORE-10 | Libellés et code | Seuil de frénésie, durées de l'Opération et de la Betty, conditions de Ripley et de Hicks identiques à l'écran et dans le code | À faire |
+| BL-LORE-11 | Rééquilibrage des lots | Un lot sur deux fait progresser un mode de rang 1 à 3. Vérifié dans la feuille de route | Règle proposée · à confirmer |
+| BL-LORE-12 | Précédents de gameplay | [26](26_SQUADS_COMPANIONS.md) et [27](27_VEHICLES_DEPLOYABLES.md) déclarent les jeux qui ont servi de précédent pour l'escouade, le moral et la base, sans en reprendre le lore | À faire |
+| BL-LORE-13 | Décision d'architecture | Note de décision : un ou deux moteurs, contenu chargé depuis `data/`, cible de rendu. Avant tout nouveau mode | À faire |
+| BL-LORE-14 | Ébauches restantes | Chapitres 24, 29, 31, 32, 33 et 34 réécrits ou fusionnés dans leur chapitre de rattachement | À faire |
+
+Questions ouvertes au propriétaire : [175 §7](175_AUDIT_LORE_CONCEPT_V141.md).
