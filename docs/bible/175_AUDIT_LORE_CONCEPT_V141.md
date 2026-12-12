@@ -59,11 +59,23 @@ Règles :
 1. L'événement n'est jamais automatique. Le joueur peut continuer à jouer tant qu'il survit.
 2. Après l'événement, rien de ce que la campagne a construit ne subsiste dans le cadre « Le film » : ni civil sauvé, ni réseau rétabli, ni engin.
 3. Aucun personnage du film n'est recruté, secouru, nommé ou entendu dans la campagne. Les lieux nommés d'après l'un d'eux changent de nom (LORE-02).
-4. La campagne ne peut pas sauver durablement un civil. Les évacuations sont des sursis, et le bilan le dit.
+4. La campagne ne peut pas sauver durablement un civil. Les évacuations sont des sursis, et le bilan le dit. Le Cheyenne qui repart n'emporte aucun passager.
 
-**Tensions de lore qui restent ouvertes.**
-- Le film ne mentionne aucune unité envoyée avant la sienne et ne montre aucune épave d'APC ou de dropship. L'événement du terminal doit donc expliquer aussi la disparition du matériel, ou l'équipe doit employer les engins de la colonie.
-- La nature de l'équipe reste à fixer : détachement militaire, sécurité de la colonie ou équipe de secours civile. Le libellé « USCM · Commandement colonial » de l'écran d'accueil engage la première lecture.
+**Équipe et matériel : décisions du propriétaire (12 décembre 2026).**
+
+- **L'équipe est un détachement de Marines** arrivé avant l'unité du film. Les libellés actuels (« USCM · Commandement colonial », Marine, médecin, éclaireur, pilote) sont conservés.
+- **Le matériel se répartit en trois sorts**, pour que la colonie soit à la fin telle que le film la montre :
+
+| Matériel | Origine | Sort à la fin de la campagne |
+| --- | --- | --- |
+| Power Loader, treuil, groupe électrogène, berceaux du chantier | Colonie | Restent sur place : la colonie du film a son propre outillage |
+| UD-4L Cheyenne | Détachement | Repart avant l'événement final avec le matériel embarqué, sans passager. L'équipe reste au sol |
+| APC M577, défenses posées, postes de secours | Détachement | Détruits par l'événement final ; rien d'identifiable ne subsiste |
+
+- **Mort du joueur : au choix au lancement.** Campagne normale (la sortie est à refaire, comme aujourd'hui) ou mort définitive (la campagne s'arrête).
+- **Les quatre dénouements sont des bilans intermédiaires.** Ils notent la dixième sortie ; le terminal reste la seule fin qui raccorde au film.
+
+**Tension de lore qui reste.** Le film ne mentionne aucun détachement envoyé avant son unité. La bible doit donc dire pourquoi personne n'en parle. Proposition originale, à confirmer : l'envoi n'a jamais été déclaré au commandement qui dépêche l'unité du film, et le Cheyenne reparti ne rend compte à personne que le film montre. Cette explication est une création du jeu (ORI) ; elle ne doit être attribuée à aucune œuvre.
 
 ### Cadre « Après » : période d'*Aliens: Colonial Marines*
 
@@ -120,8 +132,12 @@ Décision du propriétaire pour LORE-05 : **selon le contexte joué**. Quand la 
 | 2 | Place de la campagne | **Rang 1.** Carte de campagne : mode propre, sur plusieurs sessions, tant que le joueur survit |
 | 3 | Bishop | **Sentinelle** à la place du M41A de secours |
 | 4 | Héros par défaut des Survies de film | **Selon le contexte** : héros du film ou libellé d'époque (§4) |
+| 5 | Équipe « avant » | **Détachement de Marines** arrivé avant l'unité du film |
+| 6 | Matériel de l'équipe | **Trois sorts cohérents** : outillage de la colonie laissé sur place, Cheyenne reparti avant la fin, APC et défenses détruits par l'événement final (§3) |
+| 7 | Mort du joueur en campagne | **Au choix au lancement** : sortie à refaire ou mort définitive |
+| 8 | Quatre dénouements | **Bilans intermédiaires** ; le terminal est la seule fin |
 
-Questions encore ouvertes : nature de l'équipe « avant » et sort de son matériel (§3) ; la mort du joueur met-elle fin à toute la campagne ou à la sortie en cours ; contenu du cadre « après ».
+Questions encore ouvertes : explication du silence du film sur le détachement (proposition en §3, à confirmer) ; contenu du cadre « après ».
 
 ## 8. Conditions d'acceptation
 
