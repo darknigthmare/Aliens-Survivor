@@ -54,22 +54,25 @@ probe = subprocess.run(["node", "--input-type=module", "-e", """
 import {QUARTIERS, QUARTIER_DEFS, QUARTIER_IDS, SAS_DEFS, genererPlan, planDeRepli, validerPlan, quartiersParDefaut, quartiersAdmis, etatsAtteignables, quartiersTerrain} from "./prototype/quartiers-v144.mjs";
 import {GRILLE_BASE, GRILLE_QUARTIERS} from "./prototype/grille-v144.mjs";
 import {create, COLS, ROWS, TILE} from "./prototype/core.mjs";
-let invalides = [], replis = 0, essais = 0, formes = new Set(), etats = 0;
+let invalides = [], replis = 0, essais = 0, formes = new Set(), etats = 0, ruche = 0, largeurs = new Set();
 for (let seed = 1; seed <= 1000; seed++) {
   const plan = genererPlan(seed), v = validerPlan(plan);
   if (!v.ok) invalides.push([seed, v.raisons]);
   replis += plan.repli ? 1 : 0; essais = Math.max(essais, plan.essais);
   formes.add(Object.keys(plan.terrain).join() + "|" + ["quartiers", "portes", "bouches", "cuves", "conduites", "generateurs", "appuis"].map(k => Object.keys(plan.terrain[k][0] ?? {}).join()).join("|"));
   if (seed <= 20) etats = Math.max(etats, etatsAtteignables(plan).size);
+  const r = plan.terrain.quartiers[4];
+  if (r.id !== "ruche" || r.eteint !== true || plan.terrain.portes.some(p => p.quartier === "ruche") || plan.terrain.generateurs.some(g => g.quartier === "ruche")) ruche++;
+  for (const p of plan.terrain.portes) largeurs.add(p.largeur);
 }
 const reference = create(12345, "weapon_m41a", "mission_survival"), neuve = create(12345, "weapon_m41a", "mission_survival", undefined, {quartiers: true});
 console.log(JSON.stringify({values: QUARTIERS, defs: QUARTIER_DEFS.map(q => [q.id, q.nom, q.grammaire, q.cases]), sas: SAS_DEFS.map(a => [QUARTIER_IDS[a.quartier], a.cases, a.commande]),
-  invalides: invalides.slice(0, 5), replis, essais, formes: [...formes], etats, repli: validerPlan(planDeRepli()), defaut: quartiersParDefaut(),
+  invalides: invalides.slice(0, 5), replis, essais, ruche, largeurs: [...largeurs], formes: [...formes], etats, repli: validerPlan(planDeRepli()), defaut: quartiersParDefaut(),
   reference: reference.quartiers, referenceGrille: reference.grid.length, neuve: neuve.quartiers, neuveGrille: neuve.grid.length, terrain: Object.keys(quartiersTerrain(neuve)),
   base: [GRILLE_BASE.COLS, GRILLE_BASE.ROWS, COLS, ROWS, TILE], grande: [GRILLE_QUARTIERS.COLS, GRILLE_QUARTIERS.ROWS],
   admis: quartiersAdmis("mission_survival"), exclus: ["mission_survival_apc", "mission_survival_endless", "mission_extract", "mission_survival_f79"].some(m => quartiersAdmis(m)) || quartiersAdmis("mission_survival", {daily: "2026-12-12"})}));
 """], cwd=ROOT, capture_output=True, text=True)
-FORME = "quartiers,portes,bouches,cuves,conduites,generateurs,appuis|id,grammaire,cases,eteint,ouvert|x,y,axe,quartier|x,y,quartier|x,y,quartier|x,y,dx,dy,quartier|x,y,quartier|id,nom,x,y,w,h,socle,quartier"
+FORME = "quartiers,portes,bouches,cuves,conduites,generateurs,appuis|id,grammaire,cases,eteint,ouvert|x,y,axe,quartier,largeur|x,y,quartier|x,y,quartier|x,y,dx,dy,quartier|x,y,quartier|id,nom,x,y,w,h,socle,quartier"
 if probe.returncode != 0:
     errors.append("LES MODULES NE SE CHARGENT PAS : " + probe.stderr.strip()[-300:])
 else:
@@ -86,6 +89,8 @@ else:
     if code["repli"] != {"ok": True, "raisons": []}: errors.append("REPLI DÉTERMINISTE : REFUSÉ PAR LE VALIDATEUR")
     if code["formes"] != [FORME]: errors.append(f"DESCRIPTEUR DE TERRAIN : FORME INATTENDUE {code['formes']}")
     if code["terrain"] != FORME.split("|")[0].split(","): errors.append("DESCRIPTEUR DE TERRAIN DE LA PARTIE")
+    if code["ruche"]: errors.append(f"RUCHE : NI PORTE, NI GÉNÉRATEUR, TOUJOURS ÉTEINTE ({code['ruche']} GRAINES EN DÉFAUT)")
+    if code["largeurs"] != [values.get("largeurPorte")]: errors.append(f"PORTES : LARGEUR DES PASSAGES ATTENDUE {code['largeurs']}")
     if code["etats"] < 5: errors.append("ÉTATS D'OUVERTURE : MOINS DE CINQ ÉTATS ATTEIGNABLES")
     if code["defaut"] is not False or code["reference"] is not None or code["referenceGrille"] != 64 * 44: errors.append("ACTIVATION : UNE PARTIE DE RÉFÉRENCE NE DOIT PAS PORTER LES QUARTIERS")
     if code["neuve"] != {"revision": values.get("revision"), "ouverts": [False] * 4, "tenue": [0] * 4} or code["neuveGrille"] != 128 * 88: errors.append("CRÉATION : ÉTAT INITIAL DES QUARTIERS")
@@ -118,7 +123,8 @@ if "BLOCKOUT" not in module or "ORIGINAL" not in module: errors.append("MODULE :
 if (ROOT / "prototype/grille-v144.mjs").read_text(encoding="utf8").count("import ") != 0: errors.append("grille-v144.mjs NE DOIT RIEN IMPORTER")
 tests = "".join((ROOT / p).read_text(encoding="utf8") for p in data.get("tests", []) if (ROOT / p).is_file())
 for needle in ("seed <= 1000", "planDeRepli()", "ancienne sauvegarde", "restoreRun(serializeRun(", "parties de référence", "snapshot(b), snapshot(a)", "assert.throws",
-               "cul-de-sac de plus de huit cases", "poche isolée", "sans deux sorties", "pas de chemin du noyau à l'extraction", "plan=ancien", "ouverture du sas dans 30 s", "divisées par deux"):
+               "cul-de-sac de plus de huit cases", "poche isolée", "sans deux sorties", "pas de chemin du noyau à l'extraction", "plan=ancien", "ouverture du sas dans 30 s", "divisées par deux",
+               "la ruche est toujours éteinte", "porte sans la largeur du passage", "descripteur de terrain refusé"):
     if needle not in tests: errors.append(f"TESTS : « {needle} » NON COUVERT")
 
 if errors:

@@ -4,7 +4,7 @@
   "decisions": [
     "57 : une carte est un assemblage de quartiers",
     "58 : les zones s'ouvrent",
-    "59 : terrain utilisable (descripteur seulement, dans ce lot)",
+    "59 : terrain utilisable (descripteur fourni par ce module ; règles dans terrain-v144.mjs, branchées sur ce plan)",
     "60 : toutes les cartes, Hadley d'abord"
   ],
   "notes": "Nouveau plan de la Survie de Hadley en cinq quartiers. Plan ORIGINAL : il suit la fonction des lieux, pas un plan publié ni un décor ; toute correspondance précise avec une œuvre reste à vérifier. Toutes les valeurs sont PROVISOIRES : jamais jouées, jamais mesurées. Visuel = aplats, cadres et libellés BLOCKOUT.",
@@ -13,6 +13,7 @@
   "rules_status": "tested",
   "balance_status": "not_measured_with_players",
   "performance_status": "not_measured",
+  "performance_note": "Aucun benchmark, rien en navigateur. Un indice hors navigateur (temps moyen d'un pas, sans rendu) est consigné dans data/level-terrain.v144.json, champ performance.",
   "productionReady": false,
   "browser_status": "not_seen_in_browser",
   "missions": {
@@ -285,16 +286,18 @@
     "rule": "Chaque quartier hors noyau est muré, sas compris, tant qu'il est fermé. Il s'ouvre à sa minute (divisée par deux en Survie de quinze minutes), annoncée 30 s avant dans le journal, ou plus tôt si le joueur reste 3 s près de l'une de ses commandes. À l'ouverture : grille et navigation recalculées, bouches, casiers et lieux nommés du quartier joignables. Aucun quartier ne se referme."
   },
   "terrain": {
-    "consumer": "prototype/terrain-v144.mjs (autre lot)",
+    "consumer": "prototype/terrain-v144.mjs : le moteur lui passe quartiersTerrain à la création (option terrain) ; quartiersStep appelle terrainOuvrirQuartier(s, id) à chaque ouverture",
     "access": "quartiersTerrain(s), ou quartiersPlan(seed).terrain",
-    "shape": "{quartiers:[{id,grammaire,cases,eteint,ouvert}],portes:[{x,y,axe,quartier}],bouches:[{x,y,quartier}],cuves:[{x,y,quartier}],conduites:[{x,y,dx,dy,quartier}],generateurs:[{x,y,quartier}],appuis:[{id,nom,x,y,w,h,socle,quartier}]}",
+    "shape": "{quartiers:[{id,grammaire,cases,eteint,ouvert}],portes:[{x,y,axe,quartier,largeur}],bouches:[{x,y,quartier}],cuves:[{x,y,quartier}],conduites:[{x,y,dx,dy,quartier}],generateurs:[{x,y,quartier}],appuis:[{id,nom,x,y,w,h,socle,quartier}]}",
     "conventions": [
       "coordonnées en cases ; `quartier` est l'identifiant du quartier",
-      "porte : (x,y) est la case du milieu d'une ouverture de trois cases ; axe h = ouverture horizontale, v = verticale",
+      "porte : (x,y) est la case du milieu d'une ouverture de trois cases ; `largeur` = 3 (largeurPorte) ; axe h = ouverture horizontale, v = verticale",
+      "les sas de quartier sont dans la bande de mur entre deux quartiers, hors de tout rectangle de quartier",
+      "éclairage : noyau toujours éclairé, habitation selon la graine, processeur éteint jusqu'à son générateur, ruche toujours éteinte",
       "conduite : (x,y) est une case de sol contre la paroi ; (dx,dy) est la direction du jet, en travers de la coursive",
       "cuve, générateur, socle : cases de sol, non solides dans la grille"
     ],
-    "status": "descripteur seulement : aucune règle de terrain n'est codée dans ce lot"
+    "status": "descripteur seulement dans ce module : les règles sont celles de terrain-v144.mjs, branchées sur ce plan et testées hors navigateur (prototype/terrain-v144.test.mjs)"
   },
   "validation": {
     "rule": "bible 181 §7",
@@ -304,14 +307,16 @@
       "toute salle de plus de 6 × 6 cases a deux sorties ; tout point d'appui aussi",
       "aucun cul-de-sac de plus de huit cases dans un bloc de vie",
       "chemin du noyau au pad, toutes portes scellées, dès que l'extérieur est ouvert",
-      "deux bouches au moins par quartier ; la ruche sans porte ni générateur ; noyau ouvert et éclairé"
+      "deux bouches au moins par quartier ; la ruche sans porte ni générateur, toujours éteinte ; noyau ouvert et éclairé",
+      "chaque porte a la largeur des passages (trois cases), toutes au sol de son quartier",
+      "le descripteur est accepté par le terrain utilisable (forme, bornes, éléments au sol une fois tout ouvert)"
     ],
     "seeds": 1000,
     "fallbacks_in_1000": 0
   },
   "limits": [
-    "Rien n'a été vu dans un navigateur ; aucune valeur n'est équilibrée ; le coût d'une grille de 128 × 88 cases n'est pas mesuré.",
-    "Terrain utilisable (décision 59) : seul le descripteur existe ici ; portes à sceller, bouches à souder, vapeur, cuves, zones éteintes et générateurs relèvent de terrain-v144.mjs.",
+    "Rien n'a été vu dans un navigateur ; aucune valeur n'est équilibrée ; le coût d'une grille de 128 × 88 cases n'est connu que par un indice hors navigateur, sans rendu (data/level-terrain.v144.json, champ performance).",
+    "Terrain utilisable (décision 59) : ce module ne fournit que le descripteur ; portes à sceller, bouches à souder, vapeur, cuves, zones éteintes et générateurs relèvent de terrain-v144.mjs, branché sur ce plan mais jamais joué.",
     "Les deux cloisons manœuvrables de l'ancien avant-poste n'existent pas sur le nouveau plan ; la sauvegarde garde leurs deux clés, ouvertes.",
     "Nids d'œufs : le nouveau plan n'a pas de salle de nid ; les œufs apparaissent un par un. La ruche n'a pas encore de règle propre.",
     "Le pad d'extraction est dans l'extérieur : il n'est joignable qu'une fois ce quartier ouvert (10:00 au plus tard, extraction à 28:00). Le guide affiche « Itinéraire indisponible » avant.",

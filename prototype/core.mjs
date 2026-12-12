@@ -50,7 +50,7 @@ import {genre2Creer,genre2Step,genre2Choix} from "./survie-genre2-v143.mjs";impo
 import {terrainCreer,terrainMurs,terrainApproche,terrainMort,terrainImpact,terrainStep,boucheSoudee} from "./terrain-v144.mjs"; // v1.44 : terrain utilisable (bible 181 §5)
 import {factionSquadFor,spawnFactionSquad} from "./archetypes-v142.mjs";
 import {crewAllowedIn,weaponAllowedIn,starterWeapon} from "./survival.mjs";
-import {colonnesDe} from "./grille-v144.mjs";import {quartiersCreer,quartiersGrille,quartiersScene,quartiersApparitions,quartiersInstaller,quartiersStep} from "./quartiers-v144.mjs"; // v1.44 : plan de Hadley en quartiers (bible 181) ; grille de 128 × 88 cases
+import {colonnesDe} from "./grille-v144.mjs";import {quartiersCreer,quartiersGrille,quartiersScene,quartiersApparitions,quartiersInstaller,quartiersStep,quartiersTerrain} from "./quartiers-v144.mjs"; // v1.44 : plan de Hadley en quartiers (bible 181) ; grille de 128 × 88 cases
 export const EGG_HATCH_TICKS = 75;
 export const HUGGER_MOTION = Object.freeze({
   coil: 30, leap: 14, recover: 30, attached:HUGGER_GRAB.ticks, leapStep: 6, readyDistance: 82, strideTicks: 16
@@ -503,8 +503,8 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
   if (s.rules?.directives.includes("escouade")) placeSentry(s,0);
   s.v143=v143Creer(s,options); // v1.43 : null sans l'option evenementsV143
   rebuildNav(s);lot3PnjCreate(s,fits);lot4PosteCreate(s,fits);survieV143Creer(s,fits);s.genre2=genre2Creer(s,options,fits);quartiersInstaller(s);
-  // v1.44 : null sans l'option terrain. Sur le plan en quartiers, le terrain reste coupé tant que son module ne lit pas la taille de grille.
-  s.terrain=null;if(!s.quartiers)s.terrain=terrainCreer(s,options,()=>({bouches:[...sceneOf(s).vents,...(s.sector?moduleVents(s.sector.modules,planOfSector(s.missionId,s.sector)):[])],sas:sceneOf(s).doors}));
+  // v1.44 : null sans l'option terrain. Sur le plan en quartiers, le descripteur est celui du plan ; ailleurs, il est dérivé de la carte.
+  s.terrain=terrainCreer(s,options,()=>({bouches:[...sceneOf(s).vents,...(s.sector?moduleVents(s.sector.modules,planOfSector(s.missionId,s.sector)):[])],sas:sceneOf(s).doors}),s.quartiers?quartiersTerrain:null);
   return s; // troisième lot : PNJ à secourir, placé sans tirage aléatoire
 }
 export const BACKUP_RANK=3;

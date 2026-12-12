@@ -1,13 +1,17 @@
 // v1.44 — Terrain utilisable (bible 181 §5, décision 59) : porte à sceller, bouche à souder, flaque
 // d'acide, jet de vapeur, cuve inflammable, zone éteinte, générateur, point d'appui.
 // Ce module est indépendant du plan de carte. Il consomme un descripteur en coordonnées de cases :
-//   {quartiers:[{id, grammaire, cases:[x,y,w,h], eteint, ouvert}], portes:[{x,y,axe,quartier}],
+//   {quartiers:[{id, grammaire, cases:[x,y,w,h], eteint, ouvert}], portes:[{x,y,axe,quartier,largeur?}],
 //    bouches:[{x,y,quartier}], cuves:[{x,y,quartier}], conduites:[{x,y,dx,dy,quartier}],
 //    generateurs:[{x,y,quartier}], appuis:[{id,nom,x,y,w,h,socle:[x,y]|null,quartier}]}
 // Conventions : le premier quartier est le noyau (jamais éteint) ; axe "h" = battant horizontal (le
 // passage se traverse du nord au sud), axe "v" = battant vertical ; (dx,dy) = sens du jet d'une conduite ;
 // portes, cuves, conduites, générateurs et socles sont posés sur des cases de sol et ne sont pas solides
-// (seule une porte scellée devient un mur).
+// (seule une porte scellée devient un mur). `largeur` (facultatif, impair, 1 par défaut) : nombre de cases
+// du passage, centrées sur (x,y) le long de l'axe ; une porte scellée mure toute cette largeur.
+// Grille : sa taille est lue sur la grille de la partie (64 × 44, ou 128 × 88 sur le plan en quartiers),
+// jamais supposée. Un quartier fermé (ouvert = false) est inerte : ses éléments ne sont ni contrôlés au
+// sol (le plan le mure), ni visés, ni déclenchés, ni dessinés, jusqu'à terrainOuvrirQuartier.
 // Activation : s.terrain n'existe que si la partie est créée avec l'option `terrain` (true, un
 // descripteur, ou le réglage posé par la vue avec activerTerrain). Sans elle, s.terrain vaut null et
 // aucun crochet n'agit : les parties de référence ne changent pas.
@@ -17,9 +21,11 @@
 // géométriques et libellés originaux. Registre : data/level-terrain.v144.json.
 import {survie30} from "./survie-purge-v143.mjs";
 import {LIEU_DEFS} from "./survie-lieux-v143.mjs";
+import {GRILLE_BASE, grilleDe, colonnesDe} from "./grille-v144.mjs";
 
-const TICK = 60, TILE = 32, COLS = 64, ROWS = 44; // identiques à core.mjs (vérifié par le test du module)
-export const TERRAIN_GRILLE = Object.freeze({TICK, TILE, COLS, ROWS});
+const TICK = 60, TILE = 32; // identiques à core.mjs (vérifié par le test du module)
+// Grille historique du moteur. La taille réelle d'une partie se lit sur sa grille (tailleDe).
+export const TERRAIN_GRILLE = Object.freeze({TICK, TILE, COLS: GRILLE_BASE.COLS, ROWS: GRILLE_BASE.ROWS});
 export const GRAMMAIRES = Object.freeze(["bloc", "exterieur", "dedale", "ruche", "epave"]);
 const SANS_GENERATEUR = new Set(["ruche", "epave"]);
 
@@ -34,6 +40,7 @@ export const TERRAIN = Object.freeze({
   portePressionPortee: 14,  // distance au battant, en plus du rayon de l'ennemi
   porteTenueTicks: 1800,    // même sans coups, la porte se déverrouille après 30 s
   porteDelaiTicks: 600,     // délai de 10 s avant de pouvoir la sceller à nouveau
+  porteLargeurMax: 5,       // largeur maximale d'un passage, en cases (impaire ; 3 sur le plan en quartiers)
   pocheMin: 40,             // si l'extraction était déjà hors d'atteinte : cases que le joueur doit garder
   // Bouche à souder
   soudureTicks: 2700,       // la soudure tient 45 s
@@ -97,36 +104,45 @@ export function terrainGraine(seed) {
 function tirer(k) { let x = k.rng >>> 0; x ^= x << 13; x ^= x >>> 17; x ^= x << 5; k.rng = (x >>> 0) || 1; return k.rng / 4294967296; }
 
 // ---- Géométrie ---------------------------------------------------------------------------------------
-const idx = (x, y) => y * COLS + x;
-const dansCarte = (x, y) => Number.isInteger(x) && Number.isInteger(y) && x >= 0 && y >= 0 && x < COLS && y < ROWS;
-const sol = (grid, x, y) => dansCarte(x, y) && grid[idx(x, y)] === 1;
+// Taille d'une grille, lue sur sa longueur : {C: colonnes, R: lignes}.
+const tailleDe = grid => { const C = colonnesDe(grid); return {C, R: grid.length / C}; };
+const dansCarte = (x, y, C, R) => Number.isInteger(x) && Number.isInteger(y) && x >= 0 && y >= 0 && x < C && y < R;
+const sol = (grid, x, y) => { const C = colonnesDe(grid); return dansCarte(x, y, C, grid.length / C) && grid[y * C + x] === 1; };
 const milieu = c => ({x: (c.x + .5) * TILE, y: (c.y + .5) * TILE});
 const caseDe = o => ({x: Math.floor(o.x / TILE), y: Math.floor(o.y / TILE)});
 const ecart = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const ecartCases = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
 const VOISINS = Object.freeze([[1, 0], [-1, 0], [0, 1], [0, -1]]);
-// Distance d'un point au carré d'une case.
-const versCase = (o, c) => Math.hypot(o.x - Math.max(c.x * TILE, Math.min(o.x, (c.x + 1) * TILE)), o.y - Math.max(c.y * TILE, Math.min(o.y, (c.y + 1) * TILE)));
-const chevauche = (o, r, c) => o.x + r > c.x * TILE && o.x - r < (c.x + 1) * TILE && o.y + r > c.y * TILE && o.y - r < (c.y + 1) * TILE;
+// Porte : `largeur` cases centrées sur (x,y) le long de l'axe (axe "h" : alignées en x ; "v" : en y).
+const demiPorte = p => ((p.largeur ?? 1) - 1) >> 1;
+// Rectangle des cases d'une porte : {x, y, w, h}.
+const rectPorte = p => { const d = demiPorte(p); return p.axe === "h" ? {x: p.x - d, y: p.y, w: 2 * d + 1, h: 1} : {x: p.x, y: p.y - d, w: 1, h: 2 * d + 1}; };
+const casesPorte = p => { const d = demiPorte(p), cases = []; for (let n = -d; n <= d; n++) cases.push(p.axe === "h" ? {x: p.x + n, y: p.y} : {x: p.x, y: p.y + n}); return cases; };
+const surPorte = (p, c) => { const d = demiPorte(p); return p.axe === "h" ? c.y === p.y && Math.abs(c.x - p.x) <= d : c.x === p.x && Math.abs(c.y - p.y) <= d; };
+// Distance d'un point au rectangle de cases d'une porte.
+const versPorte = (o, p) => { const c = rectPorte(p); return Math.hypot(o.x - Math.max(c.x * TILE, Math.min(o.x, (c.x + c.w) * TILE)), o.y - Math.max(c.y * TILE, Math.min(o.y, (c.y + c.h) * TILE))); };
+const chevauche = (o, r, p) => { const c = rectPorte(p); return o.x + r > c.x * TILE && o.x - r < (c.x + c.w) * TILE && o.y + r > c.y * TILE && o.y - r < (c.y + c.h) * TILE; };
 // Un disque de rayon r tient-il en (x,y) ? Même test à quatre coins que le moteur.
 function tient(grid, x, y, r) {
   return [[0, 0], [-r, -r], [r, -r], [-r, r], [r, r]].every(([a, b]) => sol(grid, Math.floor((x + a) / TILE), Math.floor((y + b) / TILE)));
 }
 // Parcours en largeur sur les cases de sol, depuis une ou plusieurs cases. Renvoie les distances (-1 : hors d'atteinte).
 export function parcours(grid, origines) {
-  const d = new Int16Array(COLS * ROWS).fill(-1), q = [];
+  const {C, R} = tailleDe(grid), d = new Int16Array(grid.length).fill(-1), q = [];
   for (const i of origines) if (grid[i] === 1 && d[i] < 0) { d[i] = 0; q.push(i); }
   for (let t = 0; t < q.length; t++) {
-    const i = q[t], x = i % COLS, y = (i - x) / COLS;
+    const i = q[t], x = i % C, y = (i - x) / C;
     for (const [a, b] of VOISINS) {
-      const n = idx(x + a, y + b);
-      if (dansCarte(x + a, y + b) && grid[n] === 1 && d[n] < 0) { d[n] = d[i] + 1; q.push(n); }
+      const n = (y + b) * C + x + a;
+      if (dansCarte(x + a, y + b, C, R) && grid[n] === 1 && d[n] < 0) { d[n] = d[i] + 1; q.push(n); }
     }
   }
   return d;
 }
 const quartierDe = (k, c) => k.quartiers.find(q => c.x >= q.cases[0] && c.y >= q.cases[1] && c.x < q.cases[0] + q.cases[2] && c.y < q.cases[1] + q.cases[3]) ?? null;
 const quartier = (k, id) => k.quartiers.find(q => q.id === id) ?? null;
+// Un élément n'agit que si son quartier est ouvert (bible 181 §4 : un quartier fermé est muré).
+const actif = (k, o) => quartier(k, o.quartier).ouvert;
 
 // ---- Descripteur -------------------------------------------------------------------------------------
 const texte = v => typeof v === "string" && v.length > 0 && v.length <= 40;
@@ -134,9 +150,12 @@ const objet = v => v !== null && typeof v === "object" && !Array.isArray(v);
 const cles = (v, liste) => objet(v) && Object.keys(v).sort().join() === liste;
 const CLES_DESCRIPTEUR = "appuis,bouches,conduites,cuves,generateurs,portes,quartiers";
 
-// Raison du refus d'un descripteur, ou null s'il est conforme. `grid` (facultatif) : les éléments doivent être au sol.
-export function terrainDescripteurRefus(t, grid = null) {
+// Raison du refus d'un descripteur, ou null s'il est conforme. `grid` (facultatif) : les éléments des
+// quartiers ouverts doivent être au sol (un quartier fermé est muré par le plan). Sans grille, `grille`
+// ({COLS, ROWS}) donne la taille de la carte ; à défaut, la grille historique.
+export function terrainDescripteurRefus(t, grid = null, grille = GRILLE_BASE) {
   if (!cles(t, CLES_DESCRIPTEUR)) return "champs du descripteur";
+  const {C, R} = grid ? tailleDe(grid) : {C: grille.COLS, R: grille.ROWS}, ouverts = new Set();
   for (const [nom, max] of Object.entries(TERRAIN_BORNES)) if (nom !== "sentinelles" && (!Array.isArray(t[nom]) || t[nom].length > max)) return nom;
   if (!t.quartiers.length) return "aucun quartier";
   const ids = new Set();
@@ -144,28 +163,37 @@ export function terrainDescripteurRefus(t, grid = null) {
     if (!cles(q, "cases,eteint,grammaire,id,ouvert") || !texte(q.id) || ids.has(q.id) || !GRAMMAIRES.includes(q.grammaire) ||
         typeof q.eteint !== "boolean" || typeof q.ouvert !== "boolean" || !Array.isArray(q.cases) || q.cases.length !== 4) return "quartier";
     const [x, y, w, h] = q.cases;
-    if (!dansCarte(x, y) || !Number.isInteger(w) || !Number.isInteger(h) || w < 1 || h < 1 || x + w > COLS || y + h > ROWS) return "cases du quartier " + q.id;
+    if (!dansCarte(x, y, C, R) || !Number.isInteger(w) || !Number.isInteger(h) || w < 1 || h < 1 || x + w > C || y + h > R) return "cases du quartier " + q.id;
     ids.add(q.id);
+    if (q.ouvert) ouverts.add(q.id);
   }
-  const pose = (o, liste, nom) => !cles(o, liste) || !dansCarte(o.x, o.y) || !ids.has(o.quartier) ? nom
-    : grid && !sol(grid, o.x, o.y) ? nom + " hors sol en " + o.x + "," + o.y : null;
+  const auSol = (o, x, y) => !grid || !ouverts.has(o.quartier) || sol(grid, x, y);
+  const pose = (o, liste, nom) => !cles(o, liste) || !dansCarte(o.x, o.y, C, R) || !ids.has(o.quartier) ? nom
+    : !auSol(o, o.x, o.y) ? nom + " hors sol en " + o.x + "," + o.y : null;
   const vus = new Set();
   for (const [nom, liste] of [["portes", "axe,quartier,x,y"], ["bouches", "quartier,x,y"], ["cuves", "quartier,x,y"], ["conduites", "dx,dy,quartier,x,y"], ["generateurs", "quartier,x,y"]]) {
     for (const o of t[nom]) {
-      const refus = pose(o, liste, nom);
+      const large = nom === "portes" && objet(o) && Object.hasOwn(o, "largeur");
+      const refus = pose(o, large ? "axe,largeur,quartier,x,y" : liste, nom);
       if (refus) return refus;
-      if (vus.has(nom + idx(o.x, o.y))) return nom + " en double";
-      vus.add(nom + idx(o.x, o.y));
       if (nom === "portes" && !["h", "v"].includes(o.axe)) return "axe de porte";
+      if (large && !(Number.isInteger(o.largeur) && o.largeur >= 1 && o.largeur <= TERRAIN.porteLargeurMax && o.largeur % 2 === 1)) return "largeur de porte";
+      // Une porte occupe toutes les cases de son passage ; les autres éléments, une seule.
+      for (const c of nom === "portes" ? casesPorte(o) : [o]) {
+        if (!dansCarte(c.x, c.y, C, R)) return nom;
+        if (!auSol(o, c.x, c.y)) return nom + " hors sol en " + c.x + "," + c.y;
+        if (vus.has(nom + (c.y * C + c.x))) return nom + " en double";
+        vus.add(nom + (c.y * C + c.x));
+      }
       if (nom === "conduites" && !([-1, 0, 1].includes(o.dx) && [-1, 0, 1].includes(o.dy) && Math.abs(o.dx) + Math.abs(o.dy) === 1)) return "sens de conduite";
     }
   }
   const appuis = new Set();
   for (const a of t.appuis) {
-    if (!cles(a, "h,id,nom,quartier,socle,w,x,y") || !texte(a.id) || appuis.has(a.id) || !texte(a.nom) || !ids.has(a.quartier) || !dansCarte(a.x, a.y) ||
-        !Number.isInteger(a.w) || !Number.isInteger(a.h) || a.w < 1 || a.h < 1 || a.x + a.w > COLS || a.y + a.h > ROWS) return "point d'appui";
-    if (a.socle !== null && !(Array.isArray(a.socle) && a.socle.length === 2 && dansCarte(a.socle[0], a.socle[1]))) return "socle";
-    if (a.socle && grid && !sol(grid, a.socle[0], a.socle[1])) return "socle hors sol en " + a.socle.join();
+    if (!cles(a, "h,id,nom,quartier,socle,w,x,y") || !texte(a.id) || appuis.has(a.id) || !texte(a.nom) || !ids.has(a.quartier) || !dansCarte(a.x, a.y, C, R) ||
+        !Number.isInteger(a.w) || !Number.isInteger(a.h) || a.w < 1 || a.h < 1 || a.x + a.w > C || a.y + a.h > R) return "point d'appui";
+    if (a.socle !== null && !(Array.isArray(a.socle) && a.socle.length === 2 && dansCarte(a.socle[0], a.socle[1], C, R))) return "socle";
+    if (a.socle && !auSol(a, a.socle[0], a.socle[1])) return "socle hors sol en " + a.socle.join();
     appuis.add(a.id);
   }
   return null;
@@ -175,7 +203,7 @@ export function terrainDescripteurRefus(t, grid = null) {
 // Trois bandes verticales : celle du joueur est le noyau, la bande voisine un dédale, la dernière un
 // bloc éteint avec son générateur. `sources` = {bouches:[points en pixels], sas:[{x,y,w,h} en cases]}.
 export function terrainDepuisGrille(s, sources = {}) {
-  const k = {rng: terrainGraine(s.seed)}, grid = s.grid, nav = s.nav, depart = caseDe(s.p);
+  const k = {rng: terrainGraine(s.seed)}, grid = s.grid, nav = s.nav, depart = caseDe(s.p), {C: COLS, R: ROWS} = tailleDe(grid), idx = (x, y) => y * COLS + x;
   const largeur = Math.ceil(COLS / 3), bande = c => Math.min(2, Math.floor(c.x / largeur)), noyau = bande(depart);
   const ordre = [noyau, ...[0, 1, 2].filter(b => b !== noyau).sort((a, b) => Math.abs(a - noyau) - Math.abs(b - noyau) || a - b)];
   const fiches = [["noyau", "bloc", false], ["coursives", "dedale", false], ["annexe", "bloc", true]];
@@ -241,10 +269,12 @@ export function terrainDepuisGrille(s, sources = {}) {
 // ---- Création ----------------------------------------------------------------------------------------
 // Crochet de création du moteur, après la navigation. options.terrain : absent, false, true ou un
 // descripteur. `sources` : fonction qui renvoie {bouches, sas} de la carte en cours (pour le descripteur dérivé).
-export function terrainCreer(s, options = {}, sources = () => ({})) {
+// `plan` (facultatif) : fonction s => descripteur du plan de la partie ; avec le réglage `true`, il
+// remplace le descripteur dérivé (le plan en quartiers fournit le sien).
+export function terrainCreer(s, options = {}, sources = () => ({}), plan = null) {
   const reglage = options.terrain ?? parDefaut;
   if (!reglage || !terrainAdmis(s.missionId, s.rules)) return null;
-  const t = reglage === true ? terrainDepuisGrille(s, sources()) : typeof reglage === "function" ? reglage(s) : reglage;
+  const t = reglage === true ? (plan ? plan(s) : terrainDepuisGrille(s, sources())) : typeof reglage === "function" ? reglage(s) : reglage;
   if (!t) return null;
   const refus = terrainDescripteurRefus(t, s.grid);
   if (refus) throw new Error("Descripteur de terrain invalide : " + refus);
@@ -253,7 +283,8 @@ export function terrainCreer(s, options = {}, sources = () => ({})) {
     rng: terrainGraine(s.seed),
     // Le noyau (premier quartier) est toujours éclairé.
     quartiers: t.quartiers.map((q, i) => ({id: q.id, grammaire: q.grammaire, cases: [...q.cases], eteint: i > 0 && q.eteint, ouvert: q.ouvert})),
-    portes: t.portes.map(p => ({x: p.x, y: p.y, axe: p.axe, quartier: p.quartier, pv: TERRAIN.portePv, depuis: 0, pret: 0})),
+    // `largeur` n'est gardée que si elle dépasse une case : l'état d'une porte simple ne change pas.
+    portes: t.portes.map(p => ({x: p.x, y: p.y, axe: p.axe, quartier: p.quartier, ...(p.largeur > 1 ? {largeur: p.largeur} : {}), pv: TERRAIN.portePv, depuis: 0, pret: 0})),
     bouches: t.bouches.map(b => ({x: b.x, y: b.y, quartier: b.quartier, jusqua: 0, pret: 0})),
     flaques: [],
     // Le jet de vapeur n'existe que dans un dédale ; la ruche et l'épave n'ont pas de générateur.
@@ -294,13 +325,15 @@ export function terrainOuvrirQuartier(s, id) {
 // Crochet de rebuildNav : une porte scellée est un mur. Le moteur reconstruit parfois sa grille ; on y
 // repose alors les murs avant le calcul des distances.
 export function terrainMurs(s) {
-  for (const p of s.terrain.portes) if (p.depuis > 0 && s.grid[idx(p.x, p.y)] !== 0) s.grid[idx(p.x, p.y)] = 0;
+  const C = colonnesDe(s.grid);
+  for (const p of s.terrain.portes) if (p.depuis > 0) for (const c of casesPorte(p)) if (s.grid[c.y * C + c.x] !== 0) s.grid[c.y * C + c.x] = 0;
 }
-// Change une case et impose au moteur de recalculer la navigation au pas suivant. La grille est
-// remplacée, pas modifiée en place : les champs dérivés du moteur se repèrent à l'identité de la grille.
-function poser(s, c, valeur) {
+// Change les cases d'une porte et impose au moteur de recalculer la navigation au pas suivant. La grille
+// est remplacée, pas modifiée en place : les champs dérivés du moteur se repèrent à l'identité de la grille.
+function poser(s, porte, valeur) {
+  const C = colonnesDe(s.grid);
   s.grid = s.grid.slice();
-  s.grid[idx(c.x, c.y)] = valeur;
+  for (const c of casesPorte(porte)) s.grid[c.y * C + c.x] = valeur;
   s.navOrigin = -1;
 }
 const approches = new WeakMap();
@@ -311,10 +344,10 @@ export function terrainApproche(s) {
   if (!k.portes.some(porteScellee)) return null;
   const cache = approches.get(s);
   if (cache && cache.grid === s.grid && cache.nav === s.nav) return cache.champ;
-  const faces = [];
-  for (const p of k.portes) if (p.depuis > 0) for (const [a, b] of VOISINS) {
-    const x = p.x + a, y = p.y + b;
-    if (sol(s.grid, x, y) && s.nav[idx(x, y)] < 0) faces.push(idx(x, y));
+  const faces = [], C = colonnesDe(s.grid);
+  for (const p of k.portes) if (p.depuis > 0) for (const c of casesPorte(p)) for (const [a, b] of VOISINS) {
+    const x = c.x + a, y = c.y + b;
+    if (sol(s.grid, x, y) && s.nav[y * C + x] < 0) faces.push(y * C + x);
   }
   const champ = faces.length ? parcours(s.grid, faces) : null;
   approches.set(s, {grid: s.grid, nav: s.nav, champ});
@@ -322,22 +355,27 @@ export function terrainApproche(s) {
 }
 
 // ---- Geste de terrain --------------------------------------------------------------------------------
-// Raison du refus d'un scellement, ou null. Garde-fou (bible 181 §5 et §7) : parcours en largeur depuis
-// le joueur, porte supposée scellée ; l'extraction doit rester atteignable si elle l'était, sinon le
+// Le scellement couperait-il le joueur de toute issue ? Parcours en largeur depuis le joueur, toute la
+// largeur de la porte supposée murée : l'extraction doit rester atteignable si elle l'était, sinon le
 // joueur doit garder une poche d'au moins TERRAIN.pocheMin cases.
-export function scellementRefus(s, porte) {
+function sansIssue(s, porte) {
+  const {C, R} = tailleDe(s.grid), moi = caseDe(s.p), origine = moi.y * C + moi.x, issue = caseDe(s.exit), cible = dansCarte(issue.x, issue.y, C, R) ? issue.y * C + issue.x : -1;
+  const avant = parcours(s.grid, [origine]), essai = s.grid.slice();
+  for (const c of casesPorte(porte)) essai[c.y * C + c.x] = 0;
+  const apres = parcours(essai, [origine]);
+  if (cible >= 0 && avant[cible] >= 0) return apres[cible] < 0;
+  let poche = 0;
+  for (let i = 0; i < apres.length; i++) if (apres[i] >= 0) poche++;
+  return poche < TERRAIN.pocheMin;
+}
+// Raison du refus d'un scellement, ou null. Garde-fou (bible 181 §5 et §7) : voir sansIssue. `issue`
+// (facultatif) remplace le parcours ; seul le dessin s'en sert, pour ne pas le refaire à chaque image.
+export function scellementRefus(s, porte, issue = sansIssue) {
   if (porte.depuis > 0) return "déjà scellée";
   if (s.tick < porte.pret) return "le mécanisme se réarme (" + Math.ceil((porte.pret - s.tick) / TICK) + " s)";
   const corps = [[s.p, s.p.r], ...s.enemies.filter(e => !e.dead).map(e => [e, e.r]), ...s.sentries.map(t => [t, 12]), ...s.terrain.sentinelles.map(t => [t, 12])];
   if (corps.some(([o, r]) => chevauche(o, r, porte))) return "passage occupé";
-  const moi = caseDe(s.p), origine = idx(moi.x, moi.y), issue = caseDe(s.exit), cible = dansCarte(issue.x, issue.y) ? idx(issue.x, issue.y) : -1;
-  const avant = parcours(s.grid, [origine]), essai = s.grid.slice();
-  essai[idx(porte.x, porte.y)] = 0;
-  const apres = parcours(essai, [origine]);
-  if (cible >= 0 && avant[cible] >= 0) return apres[cible] >= 0 ? null : "aucune issue ne resterait";
-  let poche = 0;
-  for (let i = 0; i < apres.length; i++) if (apres[i] >= 0) poche++;
-  return poche >= TERRAIN.pocheMin ? null : "aucune issue ne resterait";
+  return issue(s, porte) ? "aucune issue ne resterait" : null;
 }
 // Raison du refus d'une soudure, ou null. Une bouche au moins reste ouverte par quartier ouvert.
 export function soudureRefus(s, bouche) {
@@ -354,7 +392,7 @@ export function terrainCible(s, clearLine = null) {
   let cible = null, mieux = TERRAIN.gestePortee;
   for (const [genre, liste] of [["porte", k.portes], ["bouche", k.bouches]]) for (const o of liste) {
     const c = milieu(o), d = ecart(s.p, c);
-    if (d > mieux) continue;
+    if (d > mieux || !actif(k, o)) continue;
     // Une porte scellée est un mur : on ne teste la vue que pour ce qui reste au sol.
     if (clearLine && !(genre === "porte" && o.depuis > 0) && !clearLine(s.grid, s.p, c)) continue;
     cible = {genre, objet: o}; mieux = d;
@@ -390,13 +428,14 @@ function ouvrirPorte(s, porte) {
 
 // ---- Crochets du combat ------------------------------------------------------------------------------
 // Crochet de la mort d'un xénomorphe (le moteur ne l'appelle que pour le sang acide). `sas` : sas de la
-// carte, en cases. Une part des morts laisse une flaque ; jamais sur un sas, une porte ou l'extraction.
+// carte, en cases. Une part des morts laisse une flaque ; jamais sur un sas, une porte ou l'extraction,
+// ni hors de tout quartier (les sas de quartier d'un plan sont dans la bande de mur entre deux quartiers).
 let muet = false; // vrai le temps des blessures de flaque : une mort par flaque n'en laisse pas une autre
 export function terrainMort(s, e, sas = []) {
   const k = s.terrain;
   if (muet || tirer(k) >= TERRAIN.flaqueChance || k.flaques.length >= TERRAIN.flaqueMax) return false;
   const c = caseDe(e);
-  if (ecart(e, s.exit) < TERRAIN.flaqueExclusion || k.portes.some(p => p.x === c.x && p.y === c.y) ||
+  if (ecart(e, s.exit) < TERRAIN.flaqueExclusion || !quartierDe(k, c) || k.portes.some(p => surPorte(p, c)) ||
       sas.some(d => c.x >= d.x && c.y >= d.y && c.x < d.x + d.w && c.y < d.y + d.h)) return false;
   k.flaques.push({x: e.x, y: e.y, until: s.tick + TERRAIN.flaqueTicks});
   return true;
@@ -411,10 +450,10 @@ export function terrainImpact(s, b) {
     const c = milieu(o), dans = (x, y) => Math.abs(x - c.x) < h && Math.abs(y - c.y) < h;
     return !dans(px, py) && (dans(b.x, b.y) || dans(mx, my));
   };
-  for (const c of k.conduites) if (c.jusqua <= s.tick && s.tick >= c.pret && entre(c, TERRAIN.conduiteDemi)) {
+  for (const c of k.conduites) if (c.jusqua <= s.tick && s.tick >= c.pret && actif(k, c) && entre(c, TERRAIN.conduiteDemi)) {
     c.jusqua = s.tick + TERRAIN.vapeurTicks; c.pret = c.jusqua + TERRAIN.vapeurDelaiTicks;
   }
-  for (const c of k.cuves) if (!c.at && entre(c, TERRAIN.cuveDemi + 2)) c.at = s.tick;
+  for (const c of k.cuves) if (!c.at && actif(k, c) && entre(c, TERRAIN.cuveDemi + 2)) c.at = s.tick;
 }
 
 const dansCone = (c, o, r) => {
@@ -432,16 +471,16 @@ export function terrainStep(s, input, api) {
   const k = s.terrain, p = s.p;
   if (s.state !== "run") return;
   if (input?.terrain) terrainGeste(s, api);
-  const morts = s.kills;
+  const morts = s.kills, C = colonnesDe(s.grid);
   // Portes : les ennemis coupés du joueur qui se pressent contre le battant l'entament.
   for (const porte of k.portes) {
     if (!porte.depuis) continue;
     let presse = 0;
     for (const e of s.enemies) {
       if (presse >= TERRAIN.portePressionMax) break;
-      if (!mobile(e) || (e.stunUntil ?? 0) > s.tick || versCase(e, porte) > e.r + TERRAIN.portePressionPortee) continue;
+      if (!mobile(e) || (e.stunUntil ?? 0) > s.tick || versPorte(e, porte) > e.r + TERRAIN.portePressionPortee) continue;
       const c = caseDe(e);
-      if ((e.r > 16 ? s.navLarge : s.nav)[idx(c.x, c.y)] < 0) presse++;
+      if ((e.r > 16 ? s.navLarge : s.nav)[c.y * C + c.x] < 0) presse++;
     }
     porte.pv -= presse;
     if (porte.pv <= 0) { ouvrirPorte(s, porte); api.event(s, "Une porte scellée a cédé."); }
@@ -470,6 +509,7 @@ export function terrainStep(s, input, api) {
   }
   // Cuves : une zone de feu les allume aussi ; une seule explosion, souffle sur tout le monde.
   for (const c of k.cuves) {
+    if (!c.at && !actif(k, c)) continue;
     const centre = milieu(c);
     if (!c.at && s.zones.some(z => z.kind === "fire" && z.until > s.tick && ecart(z, centre) <= z.r + TERRAIN.cuveDemi)) c.at = s.tick;
     if (c.at !== s.tick) continue;
@@ -479,7 +519,7 @@ export function terrainStep(s, input, api) {
   }
   // Générateurs : rester à côté le relance, rallume le quartier et réveille ses sentinelles fixes.
   for (const g of k.generateurs) {
-    if (g.relance) continue;
+    if (g.relance || !actif(k, g)) continue;
     const centre = milieu(g);
     if (ecart(centre, p) > TERRAIN.generateurPortee || !api.clearLine(s.grid, centre, p)) { g.charge = 0; continue; }
     if (++g.charge < TERRAIN.generateurTicks) continue;
@@ -510,21 +550,23 @@ export function terrainStep(s, input, api) {
 
 // ---- Sauvegarde --------------------------------------------------------------------------------------
 const entier = v => Number.isSafeInteger(v) && v >= 0;
-const pixel = v => objet(v) && Number.isFinite(v.x) && Number.isFinite(v.y) && v.x >= 0 && v.x < COLS * TILE && v.y >= 0 && v.y < ROWS * TILE;
-// null (partie sans terrain, ou sauvegarde antérieure) ou forme stricte et bornée.
+// null (partie sans terrain, ou sauvegarde antérieure) ou forme stricte et bornée. La taille de la carte
+// est celle de la grille de la sauvegarde (128 × 88 si elle porte les quartiers).
 export function terrainValide(d) {
   const k = d.terrain;
   if (k === null) return true;
   if (!cles(k, "appuis,bouches,conduites,cuves,flaques,generateurs,portes,quartiers,rng,sentinelles")) return false;
   if (!terrainAdmis(d.missionId, d.rules) || !entier(d.tick) || !entier(k.rng) || k.rng < 1 || k.rng > 0xffffffff) return false;
-  const nu = (liste, champs) => Array.isArray(liste) && liste.map(o => objet(o) ? Object.fromEntries(champs.map(c => [c, o[c]])) : null);
-  const statique = {quartiers: k.quartiers, portes: nu(k.portes, ["x", "y", "axe", "quartier"]), bouches: nu(k.bouches, ["x", "y", "quartier"]),
+  const grille = grilleDe(d), pixel = v => objet(v) && Number.isFinite(v.x) && Number.isFinite(v.y) && v.x >= 0 && v.x < grille.COLS * TILE && v.y >= 0 && v.y < grille.ROWS * TILE;
+  const nu = (liste, champs) => Array.isArray(liste) && liste.map(o => objet(o) ? Object.fromEntries(champs.filter(c => c !== "largeur" || Object.hasOwn(o, c)).map(c => [c, o[c]])) : null);
+  const statique = {quartiers: k.quartiers, portes: nu(k.portes, ["x", "y", "axe", "quartier", "largeur"]), bouches: nu(k.bouches, ["x", "y", "quartier"]),
     cuves: nu(k.cuves, ["x", "y", "quartier"]), conduites: nu(k.conduites, ["x", "y", "dx", "dy", "quartier"]),
     generateurs: nu(k.generateurs, ["x", "y", "quartier"]), appuis: k.appuis};
-  if (Object.values(statique).some(v => !Array.isArray(v) || v.includes(null)) || terrainDescripteurRefus(statique)) return false;
+  if (Object.values(statique).some(v => !Array.isArray(v) || v.includes(null)) || terrainDescripteurRefus(statique, null, grille)) return false;
   const T = TERRAIN, t = d.tick, grammaire = id => quartier(k, id).grammaire;
   if (k.quartiers[0].eteint) return false;
-  if (!k.portes.every(p => Object.keys(p).length === 7 && entier(p.pv) && entier(p.depuis) && entier(p.pret) && p.pv >= 1 && p.pv <= T.portePv && p.depuis <= t &&
+  // Une porte simple n'a pas de champ `largeur` ; une porte large le porte (3 cases ou plus).
+  if (!k.portes.every(p => Object.keys(p).length === (Object.hasOwn(p, "largeur") ? 8 : 7) && p.largeur !== 1 && entier(p.pv) && entier(p.depuis) && entier(p.pret) && p.pv >= 1 && p.pv <= T.portePv && p.depuis <= t &&
       p.pret <= t + T.porteDelaiTicks && (p.depuis > 0 ? t - p.depuis < T.porteTenueTicks : p.pv === T.portePv))) return false;
   if (!k.bouches.every(b => Object.keys(b).length === 5 && entier(b.jusqua) && entier(b.pret) && b.jusqua <= t + T.soudureTicks &&
       (b.jusqua === 0 ? b.pret === 0 : b.pret === b.jusqua + T.soudureDelaiTicks))) return false;
@@ -554,15 +596,27 @@ export function activerTerrainVue(doc = globalThis.document, loc = globalThis.lo
 // Lu par la vue à chaque pas simulé : le geste demandé depuis le dernier pas.
 export function terrainEntree() { const v = geste; geste = false; return v; }
 
+// Garde-fou d'issue pour le libellé du geste : le parcours n'est refait que si la grille, la case du
+// joueur, l'extraction ou la porte visée changent (sur 128 × 88 cases, il coûterait à chaque image).
+// Le geste lui-même (terrainGeste) refait toujours le parcours.
+let memo = null;
+function sansIssueVue(s, porte) {
+  const c = caseDe(s.p);
+  if (!memo || memo.grid !== s.grid || memo.porte !== porte || memo.x !== c.x || memo.y !== c.y || memo.ex !== s.exit.x || memo.ey !== s.exit.y)
+    memo = {grid: s.grid, porte, x: c.x, y: c.y, ex: s.exit.x, ey: s.exit.y, refus: sansIssue(s, porte)};
+  return memo.refus;
+}
 // En coordonnées du monde : portes, bouches, flaques, conduites, cuves, générateurs, points d'appui.
+// Les éléments d'un quartier fermé ne sont pas dessinés.
 export function dessinerTerrain(ctx, s) {
   courante = s;
   const k = s.terrain;
   if (!k) return;
-  const T = TERRAIN;
+  const T = TERRAIN, vu = o => actif(k, o);
   ctx.save();
   ctx.font = "bold 10px monospace"; ctx.textAlign = "center";
   for (const a of k.appuis) {
+    if (!vu(a)) continue;
     ctx.strokeStyle = "#7fb8e0"; ctx.lineWidth = 1; ctx.setLineDash([6, 6]);
     ctx.strokeRect(a.x * TILE, a.y * TILE, a.w * TILE, a.h * TILE); ctx.setLineDash([]);
     ctx.fillStyle = "#7fb8e0"; ctx.fillText(a.nom.toUpperCase(), (a.x + a.w / 2) * TILE, a.y * TILE + 12);
@@ -575,6 +629,7 @@ export function dessinerTerrain(ctx, s) {
     ctx.strokeStyle = "rgba(214,240,120," + (.3 + .5 * reste).toFixed(3) + ")"; ctx.lineWidth = 2; ctx.stroke();
   }
   for (const b of k.bouches) {
+    if (!vu(b)) continue;
     const c = milieu(b);
     ctx.strokeStyle = "#8a959b"; ctx.lineWidth = 2; ctx.strokeRect(c.x - 11, c.y - 11, 22, 22);
     if (b.jusqua > s.tick) {
@@ -584,18 +639,21 @@ export function dessinerTerrain(ctx, s) {
     }
   }
   for (const p of k.portes) {
-    const x = p.x * TILE, y = p.y * TILE, h = p.axe === "h";
+    if (!vu(p)) continue;
+    // Le battant couvre toute la largeur du passage ; la jauge reste au-dessus de la case du milieu.
+    const r = rectPorte(p), x = r.x * TILE, y = r.y * TILE, w = r.w * TILE, l = r.h * TILE, h = p.axe === "h", mx = p.x * TILE, my = p.y * TILE;
     if (p.depuis > 0) {
-      ctx.fillStyle = "#3d4a52"; ctx.fillRect(x, y, TILE, TILE);
-      ctx.fillStyle = "#c9a646"; ctx.fillRect(h ? x : x + 12, h ? y + 12 : y, h ? TILE : 8, h ? 8 : TILE);
-      ctx.fillStyle = "#10161a"; ctx.fillRect(x + 2, y - 7, TILE - 4, 4);
-      ctx.fillStyle = p.pv < T.portePv / 3 ? "#ff8a5c" : "#7fe0a0"; ctx.fillRect(x + 2, y - 7, (TILE - 4) * p.pv / T.portePv, 4); // jauge de structure
+      ctx.fillStyle = "#3d4a52"; ctx.fillRect(x, y, w, l);
+      ctx.fillStyle = "#c9a646"; ctx.fillRect(h ? x : x + 12, h ? y + 12 : y, h ? w : 8, h ? 8 : l);
+      ctx.fillStyle = "#10161a"; ctx.fillRect(mx + 2, my - 7, TILE - 4, 4);
+      ctx.fillStyle = p.pv < T.portePv / 3 ? "#ff8a5c" : "#7fe0a0"; ctx.fillRect(mx + 2, my - 7, (TILE - 4) * p.pv / T.portePv, 4); // jauge de structure
     } else {
       ctx.strokeStyle = s.tick < p.pret ? "#7a6a3a" : "#c9a646"; ctx.lineWidth = 2;
-      ctx.strokeRect(h ? x : x + 12, h ? y + 12 : y, h ? TILE : 8, h ? 8 : TILE);
+      ctx.strokeRect(h ? x : x + 12, h ? y + 12 : y, h ? w : 8, h ? 8 : l);
     }
   }
   for (const c of k.conduites) {
+    if (!vu(c)) continue;
     const o = milieu(c);
     ctx.fillStyle = "#6f7d85"; ctx.fillRect(o.x - (c.dx ? 4 : 14), o.y - (c.dy ? 4 : 14), c.dx ? 8 : 28, c.dy ? 8 : 28);
     if (c.jusqua > s.tick) {
@@ -605,6 +663,7 @@ export function dessinerTerrain(ctx, s) {
     }
   }
   for (const c of k.cuves) {
+    if (!vu(c)) continue;
     const o = milieu(c);
     if (!c.at) {
       ctx.fillStyle = "#b5532a"; ctx.beginPath(); ctx.arc(o.x, o.y, T.cuveDemi, 0, Math.PI * 2); ctx.fill();
@@ -619,6 +678,7 @@ export function dessinerTerrain(ctx, s) {
     }
   }
   for (const g of k.generateurs) {
+    if (!vu(g)) continue;
     const o = milieu(g);
     ctx.fillStyle = "#2c363c"; ctx.fillRect(o.x - 13, o.y - 13, 26, 26);
     ctx.fillStyle = g.relance ? "#7fe0a0" : "#ff8a5c"; ctx.fillRect(o.x - 4, o.y - 4, 8, 8);
@@ -631,7 +691,7 @@ export function dessinerTerrain(ctx, s) {
   }
   const cible = s.state === "run" ? terrainCible(s) : null;
   if (cible) {
-    const o = cible.objet, c = milieu(o), refus = cible.genre === "bouche" ? soudureRefus(s, o) : o.depuis > 0 ? null : scellementRefus(s, o);
+    const o = cible.objet, c = milieu(o), refus = cible.genre === "bouche" ? soudureRefus(s, o) : o.depuis > 0 ? null : scellementRefus(s, o, sansIssueVue);
     ctx.fillStyle = refus ? "#ff8a5c" : "#fff0c8";
     ctx.fillText(T.key.toUpperCase() + " · " + (refus ?? (cible.genre === "bouche" ? "souder" : o.depuis > 0 ? "rouvrir" : "sceller")), c.x, c.y - 24);
   }

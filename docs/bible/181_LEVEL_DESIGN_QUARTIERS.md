@@ -80,7 +80,7 @@ Ordre de travail : Hadley d'abord (cinq quartiers), puis les quatre cartes ferm�
 
 ## 8. État du code (12 décembre 2026)
 
-Codé et testé hors navigateur (1 568 tests, 73 validateurs). **Rien n'a été vu à l'écran ni joué.**
+Codé et testé hors navigateur (1 576 tests, 73 validateurs). **Rien n'a été vu à l'écran ni joué.**
 
 **Plan de Hadley en quartiers** (`prototype/quartiers-v144.mjs`, registre `data/level-quartiers.v144.json`) :
 
@@ -93,15 +93,17 @@ Codé et testé hors navigateur (1 568 tests, 73 validateurs). **Rien n'a été 
 
 Limites connues :
 
-- **Le terrain est coupé sur le plan en quartiers** : son module suppose une grille de 64 × 44 et ne mure qu'une case par porte, alors que les passages du plan en font trois. Branchement en cours. D'ici là il n'agit que sur les anciennes cartes, avec un découpage d'essai en trois bandes.
+- Terrain et plan sont branchés : le plan fournit son descripteur, une porte scellée mure les trois cases du passage, et l'ouverture d'un quartier rend ses bouches, cuves et générateur utilisables (un quartier fermé est inerte). Sur les anciennes cartes le terrain garde un découpage d'essai en trois bandes.
 - Le pad d'extraction est dans l'extérieur : injoignable avant l'ouverture de ce quartier.
 - La ruche n'a pas de règle propre ; pas de salle de nid sur ce plan.
 - Soudure : seules les embuscades par conduit sont bloquées, pas les apparitions ordinaires ni les événements de vague.
 - Geste au clavier seulement ; une mort par vapeur ou cuve est rangée sous « contact rapproché » au bilan.
-- Performance de la grande carte et des zones éteintes non mesurée.
+- Coût, indice sans rendu et non un benchmark : pas de surcoût tant que seul le noyau est ouvert ; tous quartiers ouverts, le recalcul de navigation passe d'environ 0,2 ms à 0,8 ms et le pas le plus lent observé de 3,6 ms à 13,6 ms. Le rendu de la grande carte et du voile d'obscurité n'est pas mesuré.
+- Avant l'ouverture de l'extérieur, s'enfermer dans une salle à une porte reste permis si la poche fait au moins 40 cases : à confirmer.
+- Une sauvegarde du plan en quartiers antérieure au branchement reprend sans terrain.
 
 ## 9. Reste ouvert
 
-- Brancher terrain et quartiers, puis voir le tout en navigateur.
+- Voir le tout en navigateur.
 - Les autres cartes de la décision 60 : cartes fermées, Survies de film, cartes sans fin, campagnes.
 - Tout réglage chiffré attend un test de jeu.

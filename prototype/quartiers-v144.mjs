@@ -25,6 +25,7 @@ import {GRILLE_QUARTIERS} from "./grille-v144.mjs";
 import {courteTick} from "./survie-courte-v143.mjs";
 import {BUTIN} from "./survie-butin-v143.mjs";
 import {LIEU_IDS} from "./survie-lieux-v143.mjs";
+import {terrainOuvrirQuartier, terrainDescripteurRefus} from "./terrain-v144.mjs"; // un quartier qui s'ouvre rend son terrain utilisable
 
 const TILE = 32, TICK = 60, {COLS, ROWS} = GRILLE_QUARTIERS, N = COLS * ROWS;
 
@@ -84,6 +85,8 @@ const generateur = g => () => { let x = g >>> 0; x ^= x << 13; x >>>= 0; x ^= x 
 function construire(tirer) {
   const G = new Uint8Array(N), Z = new Uint8Array(N);
   const salles = [], portes = [], bouches = [], cuves = [], conduites = [], generateurs = [], appuis = [], semis = [], casiers = [];
+  // Toute porte du plan ferme un passage de `largeur` cases, centré sur (x,y) le long de son axe.
+  const largeur = QUARTIERS.largeurPorte;
   const occupe = [DEPART, RELAIS, SORTIE, ...ARCHIVES.map(a => [a[1], a[2]]), ...SAS_DEFS.map(a => a.commande)];
   const ent = n => Math.floor(tirer() * n);
   const melanger = a => { for (let i = a.length - 1; i > 0; i--) { const j = ent(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -140,10 +143,10 @@ function construire(tirer) {
         const porte = (c, place) => {
           if (c === "N" || c === "S") {
             const cx = place === "a" ? x + 1 : place === "b" ? x + w - 2 : place === "m" ? x + (w >> 1) : x + 1 + ent(w - 2), py = c === "N" ? y - 1 : y + h;
-            creuser(k, cx - 1, py, 3, 1); portes.push({x: cx, y: py, axe: "h", quartier: id(k)});
+            creuser(k, cx - 1, py, 3, 1); portes.push({x: cx, y: py, axe: "h", quartier: id(k), largeur});
           } else {
             const cy = place === "a" ? y + 1 : place === "b" ? y + h - 2 : place === "m" ? y + (h >> 1) : y + 1 + ent(h - 2), px = c === "O" ? x - 1 : x + w;
-            creuser(k, px, cy - 1, 1, 3); portes.push({x: px, y: cy, axe: "v", quartier: id(k)});
+            creuser(k, px, cy - 1, 1, 3); portes.push({x: px, y: cy, axe: "v", quartier: id(k), largeur});
           }
         };
         const cotes = [];
@@ -190,8 +193,8 @@ function construire(tirer) {
   murer(50, 62, 26, 16);
   creuser(2, 51, 63, 14, 14); creuser(2, 66, 63, 9, 14);       // hall du garage, atelier
   creuser(2, 50, 67, 1, 6); creuser(2, 55, 77, 6, 1);           // deux baies ouvertes
-  creuser(2, 65, 68, 1, 3); portes.push({x: 65, y: 69, axe: "v", quartier: id(2)});
-  creuser(2, 69, 62, 3, 1); portes.push({x: 70, y: 62, axe: "h", quartier: id(2)});
+  creuser(2, 65, 68, 1, 3); portes.push({x: 65, y: 69, axe: "v", quartier: id(2), largeur});
+  creuser(2, 69, 62, 3, 1); portes.push({x: 70, y: 62, axe: "h", quartier: id(2), largeur});
   salles.push({quartier: 2, x: 51, y: 63, w: 14, h: 14}, {quartier: 2, x: 66, y: 63, w: 9, h: 14});
   appuis.push({id: "atelier", nom: "Atelier du garage", x: 66, y: 63, w: 9, h: 14, socle: [68, 70], quartier: id(2)});
   occupe.push([70, 70], [68, 70]);
@@ -326,6 +329,8 @@ function construire(tirer) {
   const points = semis.filter(([, x, y]) => degage(x, y, 1)).map(([q, x, y]) => Object.freeze({q, ...centre([x, y])}));
 
   const sas = SAS_DEFS.map(a => Object.freeze({quartier: a.quartier, cases: a.cases, commande: a.commande, point: Object.freeze(centre(a.commande))}));
+  // Éclairage : noyau toujours éclairé ; habitation selon la graine ; processeur éteint jusqu'à son
+  // générateur ; ruche toujours éteinte (bible 181 §3 : ni lumière, ni porte, ni générateur).
   const quartiers = QUARTIER_DEFS.map((q, k) => ({id: q.id, grammaire: q.grammaire, cases: [...q.cases], eteint: k === 1 ? eteintHabitation : k >= 3, ouvert: k === 0}));
   const terrain = {quartiers, portes, bouches, cuves, conduites, generateurs, appuis};
   const noeud = (nom, t) => Object.freeze({id: nom, ...centre(t)});
@@ -446,9 +451,19 @@ export function validerPlan(plan) {
     if (indice(a.quartier) < 0 || !dans(indice(a.quartier), a.x + (a.w >> 1), a.y + (a.h >> 1)) || (a.socle && !dans(indice(a.quartier), ...a.socle))) dire("point d'appui hors du sol");
     if (sortiesDeSalle(base, a) < 2) dire("point d'appui sans deux sorties");
   }
+  // Le descripteur doit être accepté par le terrain utilisable (forme, bornes, tout au sol une fois tout ouvert) :
+  // sinon la création d'une partie avec terrain échouerait sur cette graine.
+  if (terrainDescripteurRefus({...T, quartiers: T.quartiers.map(q => ({...q, ouvert: true}))}, base)) dire("descripteur de terrain refusé");
   if (T.quartiers[0].eteint || !T.quartiers[0].ouvert) dire("le noyau doit être ouvert et éclairé");
   QUARTIER_IDS.forEach((q, k) => { if (T.bouches.filter(b => b.quartier === q).length < 2) dire("moins de deux bouches dans un quartier"); });
   if (T.generateurs.some(g => g.quartier === "ruche") || T.portes.some(p => p.quartier === "ruche")) dire("la ruche n'a ni porte ni générateur");
+  if (T.quartiers.some(q => q.grammaire === "ruche" && !q.eteint)) dire("la ruche est toujours éteinte");
+  // Chaque porte a la largeur des passages du plan, et tout son passage est du sol de son quartier.
+  for (const p of T.portes) {
+    const demi = (p.largeur - 1) / 2;
+    if (p.largeur !== QUARTIERS.largeurPorte) { dire("porte sans la largeur du passage"); continue; }
+    for (let d = -demi; d <= demi; d++) if (!dans(indice(p.quartier), p.x + (p.axe === "h" ? d : 0), p.y + (p.axe === "v" ? d : 0))) dire("passage de porte hors du sol");
+  }
   if (T.conduites.some(c => QUARTIER_DEFS[indice(c.quartier)]?.grammaire !== "dedale")) dire("conduite hors du dédale");
   for (const a of plan.sas) if (!sol(...a.commande) || zone[a.commande[1] * COLS + a.commande[0]] === a.quartier + 1) dire("commande de sas mal placée");
   // Salles de plus de 6 × 6 : deux sorties.
@@ -459,7 +474,7 @@ export function validerPlan(plan) {
   const etats = etatsAtteignables(plan);
   if (!etats.has(15)) dire("tous les quartiers ne peuvent pas s'ouvrir");
   const scelle = new Uint8Array(N);
-  for (const p of T.portes) for (let d = -1; d <= 1; d++) scelle[(p.y + (p.axe === "v" ? d : 0)) * COLS + p.x + (p.axe === "h" ? d : 0)] = 1;
+  for (const p of T.portes) for (let d = -(p.largeur - 1) / 2; d <= (p.largeur - 1) / 2; d++) scelle[(p.y + (p.axe === "v" ? d : 0)) * COLS + p.x + (p.axe === "h" ? d : 0)] = 1;
   for (const [m, e] of etats) {
     const {grille, petit} = e, large = atteint(grille, plan.depart, true);
     for (let i = 0; i < N; i++) {
@@ -523,6 +538,7 @@ export const ouvertureTick = (s, k) => courteTick(s, QUARTIERS.minutes[k] * 60);
 export const quartierOuvert = (s, k) => k === 0 || !!s.quartiers?.ouverts[k - 1];
 
 // Descripteur de terrain de la partie (forme fixée avec prototype/terrain-v144.mjs), avec l'ouverture réelle.
+// Le moteur le passe à terrainCreer quand la partie est créée avec l'option terrain.
 export function quartiersTerrain(s) {
   if (!s?.quartiers) return null;
   const t = quartiersPlan(s.seed).terrain;
@@ -565,6 +581,7 @@ export function quartiersStep(s, api) {
     q.tenue[k] = pres ? q.tenue[k] + 1 : 0;
     if (s.tick < at && q.tenue[k] < QUARTIERS.commandeSecondes * TICK) continue;
     q.ouverts[k] = true; q.tenue[k] = 0; change = true;
+    terrainOuvrirQuartier(s, QUARTIER_IDS[k + 1]); // sans effet si la partie n'a pas le terrain utilisable
     api.event(s, "Sas ouvert : " + nom + ". Nouvelles bouches de conduit actives.");
   }
   if (change) api.restoreGrid(s);
@@ -585,6 +602,8 @@ export function quartiersValide(d) {
     if (!q.ouverts[k] && d.tick > ouvertureTick(d, k)) return false; // l'heure est passée : le quartier est ouvert
     if (q.ouverts[k]) masque |= 1 << k;
   }
+  // Terrain utilisable présent : ses quartiers du plan portent la même ouverture que la partie.
+  if (d.terrain && Array.isArray(d.terrain.quartiers) && d.terrain.quartiers.some(t => { const k = QUARTIER_IDS.indexOf(t?.id); return k >= 0 && t.ouvert !== (k === 0 || q.ouverts[k - 1]); })) return false;
   return etatsAtteignables(quartiersPlan(d.seed)).has(masque);
 }
 

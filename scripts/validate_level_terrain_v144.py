@@ -6,7 +6,8 @@ Vérifie le schéma de data/level-terrain.v144.json, que chaque valeur du regist
 en exécutant le module), les statuts PROVISOIRE et BLOCKOUT, qu'une partie de référence ne porte pas le
 terrain, que les crochets annoncés existent dans les fichiers du moteur et y restent peu nombreux, que
 le module ne tire jamais dans le générateur de la partie et ne dépend pas du moteur, et que les tests
-existent. Aucune dépendance externe.
+existent ; que sur le plan en quartiers le terrain est créé depuis le descripteur du plan, sur la grille de
+128 × 88 cases, avec des portes de trois cases, et qu'il suit l'ouverture des quartiers. Aucune dépendance externe.
 Ce validateur ne déclare ni équilibrage, ni fidélité visuelle, ni essai en navigateur.
 """
 import json, re, subprocess, sys
@@ -54,9 +55,19 @@ for k, v in registre.items():
 probe = subprocess.run(["node", "--input-type=module", "-e", """
 import {TERRAIN, TERRAIN_BORNES, GRAMMAIRES, terrainAdmis, terrainParDefaut} from "./prototype/terrain-v144.mjs";
 import {FILM_MISSIONS} from "./prototype/franchise-roster.mjs";
-import {create} from "./prototype/core.mjs";
+import {create, step} from "./prototype/core.mjs";
+import {GRILLE_BASE, GRILLE_QUARTIERS} from "./prototype/grille-v144.mjs";
 const actif = create(12345, "weapon_m41a", "mission_survival", undefined, {terrain: true});
+const grand = create(12345, "weapon_m41a", "mission_survival", undefined, {quartiers: true, terrain: true});
+const pas = (s, n) => { for (let i = 0; i < n; i++) { s.p.hp = s.p.maxHp; if (s.state === "upgrade") { s.state = "run"; s.offers = []; } step(s, {terrain: i % 60 === 0}); } return s; };
+const joue = pas(create(12345, "weapon_m41a", "mission_survival", undefined, {quartiers: true, terrain: true, genre2: {duree: 15}}), 125 * 60);
 console.log(JSON.stringify({terrain: TERRAIN, bornes: TERRAIN_BORNES, grammaires: GRAMMAIRES, defaut: terrainParDefaut(),
+  quartiers: {grille: grand.grid.length, attendue: GRILLE_QUARTIERS.COLS * GRILLE_QUARTIERS.ROWS, base: actif.grid.length === GRILLE_BASE.COLS * GRILLE_BASE.ROWS,
+    ids: grand.terrain?.quartiers.map(q => q.id), ouverts: grand.terrain?.quartiers.map(q => q.ouvert), largeurs: [...new Set(grand.terrain?.portes.map(p => p.largeur))],
+    simples: actif.terrain.portes.every(p => !("largeur" in p)), horsAncienne: grand.terrain?.cuves.some(c => c.y >= GRILLE_BASE.ROWS),
+    ruche: [grand.terrain?.quartiers[4].eteint, grand.terrain?.portes.some(p => p.quartier === "ruche"), grand.terrain?.generateurs.some(g => g.quartier === "ruche")],
+    sansOption: create(12345, "weapon_m41a", "mission_survival", undefined, {quartiers: true}).terrain,
+    joue: [joue.tick, joue.state, joue.quartiers.ouverts[0], joue.terrain.quartiers[1].ouvert]},
   reference: create(12345, "weapon_m41a", "mission_survival").terrain, champs: Object.keys(actif.terrain).sort(),
   rng: actif.rng === create(12345, "weapon_m41a", "mission_survival").rng, noyau: actif.terrain.quartiers[0].eteint,
   admis: ["mission_survival", ...FILM_MISSIONS].every(m => terrainAdmis(m)),
@@ -72,6 +83,14 @@ else:
     if code["bornes"] != data.get("bornes"): errors.append("BORNES : REGISTRE ET CODE DIFFÈRENT")
     if code["grammaires"] != data.get("grammaires"): errors.append("GRAMMAIRES : REGISTRE ET CODE DIFFÈRENT")
     if code["defaut"] is not None or code["reference"] is not None: errors.append("ACTIVATION : UNE PARTIE DE RÉFÉRENCE NE DOIT PAS PORTER LE TERRAIN")
+    q = code["quartiers"]
+    if q["grille"] != q["attendue"] or not q["base"]: errors.append("GRILLE : 128 × 88 SUR LE PLAN EN QUARTIERS, 64 × 44 AILLEURS")
+    if q["ids"] != ["operations", "habitation", "exterieur", "processeur", "ruche"] or q["ouverts"] != [True, False, False, False, False]: errors.append("PLAN EN QUARTIERS : LE TERRAIN DOIT VENIR DU DESCRIPTEUR DU PLAN, NOYAU SEUL OUVERT")
+    if q["largeurs"] != [3] or not q["simples"]: errors.append("PORTES : TROIS CASES SUR LE PLAN EN QUARTIERS, SANS CHAMP largeur SUR LES ANCIENNES CARTES")
+    if not q["horsAncienne"]: errors.append("PLAN EN QUARTIERS : AUCUN ÉLÉMENT AU-DELÀ DE L'ANCIENNE GRILLE")
+    if q["ruche"] != [True, False, False]: errors.append("RUCHE : NI PORTE, NI GÉNÉRATEUR, TOUJOURS ÉTEINTE")
+    if q["sansOption"] is not None: errors.append("PLAN EN QUARTIERS : PAS DE TERRAIN SANS L'OPTION")
+    if q["joue"] != [125 * 60, "run", True, True]: errors.append(f"PLAN EN QUARTIERS : PARTIE JOUÉE AVEC TERRAIN, OUVERTURE NON SUIVIE {q['joue']}")
     if not code["rng"]: errors.append("DÉTERMINISME : LA CRÉATION DU TERRAIN TOUCHE AU GÉNÉRATEUR DE LA PARTIE")
     if code["noyau"] is not False: errors.append("NOYAU : DOIT ÊTRE ÉCLAIRÉ")
     if not code["admis"] or code["exclus"]: errors.append("CONTRATS : SURVIE DE HADLEY ET SURVIES DE FILM SEULEMENT, HORS DÉFI QUOTIDIEN")
@@ -80,6 +99,7 @@ else:
     if t.get("key") in ("g", "l", "e", "f", "r", "v", "h", "p"): errors.append("TOUCHE DÉJÀ PRISE PAR LA VUE")
     if not 0 < t.get("flaqueChance", 0) < 1: errors.append("FLAQUE : PROBABILITÉ ENTRE 0 ET 1")
     if t.get("porteDelaiTicks", 0) <= 0 or t.get("porteTenueTicks", 0) <= t.get("portePv", 0) / max(1, t.get("portePressionMax", 1)): errors.append("PORTE : DÉLAI ET TENUE INCOHÉRENTS")
+    if not (isinstance(t.get("porteLargeurMax"), int) and t["porteLargeurMax"] >= 3 and t["porteLargeurMax"] % 2 == 1): errors.append("PORTE : LARGEUR MAXIMALE IMPAIRE, TROIS AU MOINS")
     if t.get("soclePortee", 0) <= 300: errors.append("POINT D'APPUI : LA PORTÉE SUR SOCLE DOIT DÉPASSER 300")
 
 # ---- Crochets : présents, peu nombreux, dans les fichiers annoncés --------------------------------------
@@ -108,9 +128,15 @@ if data.get("save", {}).get("fields") != ["terrain"]: errors.append("SAUVEGARDE 
 tests = "".join((ROOT / p).read_text(encoding="utf8") for p in data.get("tests", []) if (ROOT / p).is_file())
 for needle in ("parties de référence", "i < 600", "snapshot(c), snapshot(a)", "Ancienne sauvegarde", "restoreRun(serializeRun(", "assert.throws",
                "aucune issue ne resterait", "une bouche doit rester ouverte", "jamais sur un sas", "Une seule explosion", "le noyau est éclairé",
-               "sentinelles fixes", "tire plus loin", "terrainDepuisGrille"):
+               "sentinelles fixes", "tire plus loin", "terrainDepuisGrille",
+               "plan en quartiers", "i < 130 * TICK", "les trois cases du passage sont des murs", "garde-fou d'issue", "un quartier fermé est inerte",
+               "aller-retour de sauvegarde", "la ruche est toujours éteinte", "largeur de porte", "rien ne change au branchement"):
     if needle not in tests: errors.append(f"TESTS : « {needle} » NON COUVERT")
 if len(data.get("limits", [])) < 6: errors.append("LIMITES NON DÉCLARÉES")
+if "pas un benchmark" not in data.get("performance", {}).get("status", "") or not data.get("performance", {}).get("machine"): errors.append("COÛT : UN INDICE DATÉ, AVEC SA MACHINE, QUI N'EST PAS UN BENCHMARK")
+if "jamais joué" not in data.get("quartiers", {}).get("status", ""): errors.append("PLAN EN QUARTIERS : LE BRANCHEMENT N'A JAMAIS ÉTÉ JOUÉ")
+if "terrainOuvrirQuartier(s, QUARTIER_IDS[k + 1])" not in (ROOT / "prototype/quartiers-v144.mjs").read_text(encoding="utf8"): errors.append("BRANCHEMENT : quartiersStep DOIT PRÉVENIR LE TERRAIN À L'OUVERTURE")
+if "quartiers-v144.mjs\"" in (ROOT / "prototype/terrain-v144.mjs").read_text(encoding="utf8"): errors.append("BRANCHEMENT : LE TERRAIN NE DOIT PAS IMPORTER LE PLAN")
 if not any("navigateur" in l for l in data.get("limits", [])): errors.append("LIMITES : L'ABSENCE D'ESSAI EN NAVIGATEUR DOIT ÊTRE DITE")
 
 if errors:

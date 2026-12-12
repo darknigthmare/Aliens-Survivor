@@ -107,7 +107,7 @@ test("descripteur de terrain : forme fixée avec terrain-v144.mjs", () => {
   assert.equal(t.quartiers[0].eteint, false, "le noyau est toujours éclairé");
   assert.ok(t.quartiers[3].eteint && t.quartiers[4].eteint);
   const dans = (e, x = e.x, y = e.y) => { const [a, b, w, h] = QUARTIER_DEFS[QUARTIER_IDS.indexOf(e.quartier)].cases; return x >= a - 1 && x <= a + w && y >= b - 1 && y <= b + h; };
-  for (const p of t.portes) { assert.deepEqual(Object.keys(p), ["x", "y", "axe", "quartier"]); assert.ok(["h", "v"].includes(p.axe) && dans(p)); }
+  for (const p of t.portes) { assert.deepEqual(Object.keys(p), ["x", "y", "axe", "quartier", "largeur"]); assert.ok(["h", "v"].includes(p.axe) && dans(p)); assert.equal(p.largeur, QUARTIERS.largeurPorte); }
   for (const nom of ["bouches", "cuves", "generateurs"]) for (const e of t[nom]) { assert.deepEqual(Object.keys(e), ["x", "y", "quartier"], nom); assert.ok(dans(e) && plan.base[e.y * C + e.x] === 1, nom); }
   for (const c of t.conduites) { assert.deepEqual(Object.keys(c), ["x", "y", "dx", "dy", "quartier"]); assert.equal(c.quartier, "processeur"); assert.equal(Math.abs(c.dx) + Math.abs(c.dy), 1); assert.equal(plan.base[(c.y + c.dy) * C + c.x + c.dx], 1, "le jet part dans la coursive"); }
   for (const a of t.appuis) {
@@ -121,6 +121,13 @@ test("descripteur de terrain : forme fixée avec terrain-v144.mjs", () => {
   for (const q of QUARTIER_IDS) assert.ok(t.bouches.filter(b => b.quartier === q).length >= 2, q);
   assert.ok(t.bouches.filter(b => b.quartier === "ruche").length >= 6, "bouches nombreuses dans la ruche");
   assert.ok(!t.portes.some(p => p.quartier === "ruche") && !t.generateurs.some(g => g.quartier === "ruche"));
+  // Bible 181 §3 : la ruche n'a ni porte ni générateur et reste éteinte, quelle que soit la graine.
+  for (let seed = 1; seed <= 200; seed++) {
+    const r = quartiersPlan(seed).terrain;
+    assert.deepEqual(r.quartiers[4], {id: "ruche", grammaire: "ruche", cases: [84, 54, 41, 31], eteint: true, ouvert: false}, "graine " + seed);
+    assert.ok(!r.portes.some(p => p.quartier === "ruche") && !r.generateurs.some(g => g.quartier === "ruche") && !r.appuis.some(a => a.quartier === "ruche"), "graine " + seed);
+    assert.ok(r.portes.every(p => p.largeur === 3), "graine " + seed);
+  }
   assert.deepEqual(t.generateurs.map(g => g.quartier).sort(), ["habitation", "processeur"]);
   assert.ok(t.cuves.length >= 4 && t.cuves.every(c => c.quartier === "exterieur"));
   // Après ouverture, le descripteur suit l'état de la partie.
@@ -171,6 +178,13 @@ test("validateur de plan : chaque contrainte est réellement contrôlée", () =>
   assert.match(raisons(p => { p.terrain = {...p.terrain, bouches: [...p.terrain.bouches, {x: 1, y: 1, quartier: "ruche"}]}; }), /bouches hors du sol/);
   assert.match(raisons(p => { p.sas = p.sas.map((a, n) => n ? a : {...a, commande: [42, 22]}); }), /commande de sas mal placée/);
   assert.match(raisons(p => creuser(p, 0, 0, 10, 1, 1)), /sol au bord de la carte/);
+  // Ruche éteinte ; portes à la largeur des passages ; descripteur accepté par le terrain utilisable.
+  const terrain = f => p => { p.terrain = {...p.terrain, ...f(p.terrain)}; };
+  assert.match(raisons(terrain(t => ({quartiers: t.quartiers.map(q => q.id === "ruche" ? {...q, eteint: false} : q)}))), /la ruche est toujours éteinte/);
+  assert.match(raisons(terrain(t => ({generateurs: [...t.generateurs, {x: t.bouches.at(-1).x, y: t.bouches.at(-1).y, quartier: "ruche"}]}))), /la ruche n'a ni porte ni générateur/);
+  assert.match(raisons(terrain(t => ({portes: t.portes.map((d, n) => n ? d : {...d, largeur: 1})}))), /porte sans la largeur du passage/);
+  assert.match(raisons(p => { const d = p.terrain.portes[0]; murer(p, d.x - (d.axe === "h"), d.y - (d.axe === "v"), 1, 1); }), /passage de porte hors du sol/);
+  assert.match(raisons(terrain(t => ({cuves: [...t.cuves, {...t.cuves[0]}]}))), /descripteur de terrain refusé/);
 });
 
 test("états d'ouverture : connexité quartier par quartier, quel que soit l'ordre atteignable", () => {

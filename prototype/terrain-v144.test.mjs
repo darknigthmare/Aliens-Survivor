@@ -2,13 +2,16 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import {create, step, snapshot, addEnemy, rebuildNav, restoreGrid, deploy, sceneOf, floor, TICK, TILE, COLS, ROWS} from "./core.mjs";
+import {create, step, snapshot, addEnemy, rebuildNav, restoreGrid, deploy, sceneOf, floor, fits, TICK, TILE, COLS, ROWS} from "./core.mjs";
 import {serializeRun, restoreRun} from "./save.mjs";
 import {FILM_MISSIONS} from "./franchise-roster.mjs";
 import {starterWeapon} from "./survival.mjs";
 import {TERRAIN, TERRAIN_GRILLE, TERRAIN_BORNES, GRAMMAIRES, terrainAdmis, activerTerrain, terrainParDefaut, terrainGraine, parcours,
   terrainDescripteurRefus, terrainDepuisGrille, terrainCreer, boucheSoudee, terrainObscurite, terrainOuvrirQuartier, terrainApproche,
   scellementRefus, soudureRefus, terrainCible, terrainMort, terrainValide, activerTerrainVue, terrainEntree, dessinerTerrain, dessinerTerrainEcran} from "./terrain-v144.mjs";
+
+import {GRILLE_QUARTIERS} from "./grille-v144.mjs";
+import {QUARTIER_IDS, quartiersPlan, quartiersTerrain, grilleDuPlan, activerQuartiers} from "./quartiers-v144.mjs";
 
 const data = JSON.parse(fs.readFileSync(new URL("../data/level-terrain.v144.json", import.meta.url), "utf8"));
 const T = TERRAIN;
@@ -492,4 +495,301 @@ test("vue BLOCKOUT : dessin sans erreur, voile du quartier éteint, touche du ge
   s.paused = false;
   dessinerTerrain(ctx, survie(7, {})); ecoutes[1]({key: "t"}); assert.equal(terrainEntree(), false, "pas de geste sans terrain");
   assert.equal(T.key, "t");
+});
+
+// ---- Largeur de porte (champ facultatif) ----------------------------------------------------------------
+test("largeur de porte : facultative, impaire et bornée ; une porte simple garde son état d'avant", () => {
+  const s = arene();
+  // Sans le champ : sept champs d'état, comme avant ; avec largeur 1 dans le descripteur : idem.
+  assert.deepEqual(Object.keys(porteA(s)), ["x", "y", "axe", "quartier", "pv", "depuis", "pret"]);
+  const un = terrainCreer(s, {terrain: descripteur({portes: [{x: 10, y: 7, axe: "v", quartier: "noyau", largeur: 1}]})});
+  assert.deepEqual(Object.keys(un.portes[0]), ["x", "y", "axe", "quartier", "pv", "depuis", "pret"]);
+  const refus = portes => terrainDescripteurRefus(descripteur({portes}), s.grid);
+  for (const largeur of [0, 2, 4, 7, 1.5, "3", null]) assert.equal(refus([{x: 7, y: 7, axe: "h", quartier: "noyau", largeur}]), "largeur de porte", String(largeur));
+  assert.ok(T.porteLargeurMax >= 3 && T.porteLargeurMax % 2 === 1);
+  // Trois cases centrées sur (x,y) le long de l'axe : toutes au sol, sans recouvrir une autre porte.
+  assert.equal(refus([{x: 7, y: 7, axe: "h", quartier: "noyau", largeur: 3}]), null);
+  assert.equal(refus([{x: 7, y: 7, axe: "v", quartier: "noyau", largeur: 5}]), null);
+  assert.equal(refus([{x: 10, y: 7, axe: "v", quartier: "noyau", largeur: 3}]), "portes hors sol en 10,6", "le couloir ne fait qu'une case");
+  assert.equal(refus([{x: 7, y: 7, axe: "h", quartier: "noyau", largeur: 3}, {x: 8, y: 6, axe: "v", quartier: "noyau", largeur: 3}]), "portes en double");
+  assert.equal(terrainDescripteurRefus(descripteur({portes: [{x: 0, y: 7, axe: "h", quartier: "noyau", largeur: 3}]})), "portes", "passage hors de la carte");
+  // Une porte de trois cases dans la salle de l'arène : les trois cases sont murées, puis rendues.
+  const t = arene({portes: [{x: 7, y: 7, axe: "h", quartier: "noyau", largeur: 3}]});
+  placer(t, 7, 6);
+  assert.deepEqual(Object.keys(t.terrain.portes[0]), ["x", "y", "axe", "quartier", "largeur", "pv", "depuis", "pret"]);
+  geste(t);
+  assert.deepEqual([6, 7, 8].map(x => t.grid[idx(x, 7)]), [0, 0, 0]);
+  assert.deepEqual([5, 9].map(x => t.grid[idx(x, 7)]), [1, 1], "pas au-delà de la largeur");
+  geste(t);
+  assert.deepEqual([6, 7, 8].map(x => t.grid[idx(x, 7)]), [1, 1, 1]);
+});
+
+// ---- Terrain utilisable sur le plan en quartiers (128 × 88 cases, passages de trois cases) --------------
+const CQ = GRILLE_QUARTIERS.COLS, RQ = GRILLE_QUARTIERS.ROWS, iq = (x, y) => y * CQ + x;
+const partie = (seed = 7, plus = {}) => { const s = create(seed, "weapon_m41a", "mission_survival", undefined, {quartiers: true, terrain: true, ...plus}); tenir(s); return s; };
+const passage = p => [-1, 0, 1].map(d => p.axe === "h" ? [p.x + d, p.y] : [p.x, p.y + d]);
+// Les deux cases qui font face au milieu d'une porte. « dehors » reste relié au départ quand le passage
+// est muré ; `coupe` dit si l'autre côté ne l'est plus (salle à une seule porte), `poche` compte ses cases.
+function cotes(s, p) {
+  const g = s.grid.slice();
+  for (const [x, y] of passage(p)) g[iq(x, y)] = 0;
+  const d = parcours(g, [iq(...quartiersPlan(s.seed).depart)]);
+  const [a, b] = p.axe === "h" ? [[p.x, p.y - 1], [p.x, p.y + 1]] : [[p.x - 1, p.y], [p.x + 1, p.y]];
+  const [dehors, dedans] = d[iq(...a)] >= 0 ? [a, b] : [b, a];
+  return {dehors, dedans, coupe: d[iq(...dedans)] < 0, poche: parcours(g, [iq(...dedans)]).filter(v => v >= 0).length};
+}
+const portesSeules = s => s.terrain.portes.filter(p => p.quartier === "operations" && cotes(s, p).coupe);
+// Ouvre un quartier par sa commande de sas (trois secondes à côté), comme le ferait le joueur.
+const ouvrir = (s, sas) => { Object.assign(s.p, quartiersPlan(s.seed).sas[sas].point); rebuildNav(s); avancer(s, 3 * TICK); };
+const feu = (s, c) => s.zones.push({...milieu(c.x, c.y), r: 30, kind: "fire", until: s.tick + 60, nextTick: s.tick + 600, damage: 1});
+
+test("plan en quartiers : le terrain est créé depuis le descripteur du plan, sur la grille de 128 × 88", () => {
+  const s = partie(7), k = s.terrain, plan = quartiersPlan(7);
+  assert.ok(k, "le terrain n'est plus coupé sur le plan en quartiers");
+  assert.equal(s.grid.length, CQ * RQ);
+  assert.deepEqual(k.quartiers.map(q => [q.id, q.ouvert]), QUARTIER_IDS.map((id, n) => [id, n === 0]));
+  assert.equal(k.portes.length, plan.terrain.portes.length); assert.ok(k.portes.length > 0 && k.portes.every(p => p.largeur === 3));
+  assert.deepEqual(k.bouches.map(b => [b.x, b.y]), plan.terrain.bouches.map(b => [b.x, b.y]));
+  assert.ok(k.cuves.some(c => c.y >= ROWS) && k.bouches.some(b => b.x >= COLS), "des éléments au-delà de l'ancienne grille");
+  assert.equal(create(7, "weapon_m41a", "mission_survival", undefined, {quartiers: true}).terrain, null, "sans l'option terrain : pas de terrain");
+  assert.equal(create(7, "weapon_m41a", "mission_survival", undefined, {quartiers: true, terrain: true}).rng, create(7, "weapon_m41a", "mission_survival", undefined, {quartiers: true}).rng);
+  // Réglage de la vue (activerTerrain(true)) : même descripteur du plan, pas le découpage d'essai en trois bandes.
+  try { activerTerrain(true); assert.deepEqual(create(7, "weapon_m41a", "mission_survival", undefined, {quartiers: true}).terrain, create(7, "weapon_m41a", "mission_survival", undefined, {quartiers: true, terrain: true}).terrain); }
+  finally { activerTerrain(null); }
+  // Cent graines : le descripteur du plan est accepté, tout ouvert, sur sa grille ; bornes respectées.
+  for (let seed = 1; seed <= 100; seed++) {
+    const p = quartiersPlan(seed), t = {...p.terrain, quartiers: p.terrain.quartiers.map(q => ({...q, ouvert: true}))};
+    assert.equal(terrainDescripteurRefus(t, grilleDuPlan(p, [true, true, true, true])), null, "graine " + seed);
+    assert.ok(create(seed, "weapon_m41a", "mission_survival", undefined, {quartiers: true, terrain: true}).terrain, "graine " + seed);
+  }
+  // Hors de la grande grille, ou jugé sur l'ancienne taille : refusé.
+  const t = quartiersTerrain(s);
+  assert.equal(terrainDescripteurRefus(t, null, GRILLE_QUARTIERS), null);
+  assert.ok(terrainDescripteurRefus(t), "64 × 44 par défaut : les quartiers n'y tiennent pas");
+  assert.ok(terrainDescripteurRefus({...t, cuves: [{x: CQ, y: 50, quartier: "exterieur"}]}, null, GRILLE_QUARTIERS));
+});
+
+test("plan en quartiers : une partie avec terrain actif, jouée 130 secondes, sans erreur", () => {
+  const s = create(21, "weapon_m41a", "mission_survival", undefined, {quartiers: true, terrain: true, genre2: {duree: 15}});
+  let gestes = 0;
+  for (let i = 0; i < 130 * TICK && s.state !== "dead"; i++) {
+    s.p.hp = s.p.maxHp; if (s.state === "upgrade") { s.state = "run"; s.offers = []; }
+    const terrain = i % 45 === 0; gestes += terrain;
+    step(s, {x: i % 240 < 120 ? 1 : -1, y: 0, terrain});
+  }
+  assert.ok(s.tick >= 600, "au moins 600 pas : " + s.tick); assert.equal(s.tick, 130 * TICK); assert.notEqual(s.state, "dead");
+  assert.ok(gestes > 100 && s.kills > 0, "gestes demandés, horde présente");
+  assert.deepEqual(s.quartiers.ouverts, [true, false, false, false]);
+  assert.deepEqual(s.terrain.quartiers.map(q => q.ouvert), [true, true, false, false, false], "le terrain suit l'ouverture du plan");
+  assert.notEqual(s.terrain.rng, terrainGraine(21), "des morts ont tiré dans le générateur dérivé du terrain");
+  for (const e of s.enemies) assert.ok(fits(s.grid, e.x, e.y, 5), "ennemi sur du sol");
+  assert.ok(fits(s.grid, s.p.x, s.p.y, s.p.r));
+  const r = restoreRun(serializeRun(s));
+  assert.deepEqual(r.terrain, JSON.parse(JSON.stringify(s.terrain))); assert.deepEqual(r.quartiers, s.quartiers);
+});
+
+test("plan en quartiers : sceller un passage de trois cases coupe réellement la navigation ; les ennemis coupés le forcent", () => {
+  const s = partie(7), porte = portesSeules(s)[0];
+  assert.ok(porte, "une salle du noyau n'a qu'une porte");
+  const {dehors, dedans} = cotes(s, porte), cases = passage(porte).map(c => iq(...c));
+  // Murer la seule case du milieu ne couperait rien : c'est la largeur qui ferme le passage.
+  const milieuSeul = s.grid.slice(); milieuSeul[iq(porte.x, porte.y)] = 0;
+  assert.ok(parcours(milieuSeul, [iq(...dehors)])[iq(...dedans)] >= 0);
+  placer(s, ...dehors);
+  assert.ok(s.nav[iq(...dedans)] >= 0, "la salle est joignable avant");
+  assert.equal(terrainCible(s).objet, porte);
+  geste(s);
+  assert.ok(porte.depuis > 0); assert.match(journal(s), /Porte scellée/);
+  assert.deepEqual(cases.map(i => s.grid[i]), [0, 0, 0], "les trois cases du passage sont des murs");
+  avancer(s, 1);
+  assert.equal(s.nav[iq(...dedans)], -1, "la salle n'est plus joignable"); assert.equal(s.navLarge[iq(...dedans)], -1);
+  for (const i of cases) assert.equal(s.nav[i], -1);
+  // Le moteur reconstruit la grille du plan (ouverture d'un sas) : les trois murs sont reposés.
+  restoreGrid(s);
+  assert.deepEqual(cases.map(i => s.grid[i]), [0, 0, 0]);
+  // Un ennemi enfermé marche vers le passage, s'y presse, et la porte cède sur toute sa largeur.
+  const e = ennemi(s, ...dedans);
+  assert.equal(terrainApproche(s)[iq(...dedans)], 0, "la face intérieure du passage est son but");
+  avancer(s, 30);
+  assert.ok(porte.pv < T.portePv, "la porte encaisse : " + porte.pv);
+  for (let i = 0; i < 600 && porte.depuis > 0; i++) avancer(s, 1);
+  assert.equal(porte.depuis, 0); assert.match(journal(s), /Une porte scellée a cédé/);
+  assert.deepEqual(cases.map(i => s.grid[i]), [1, 1, 1]);
+  avancer(s, 2);
+  assert.ok(s.nav[iq(...dedans)] >= 0, "la navigation est rétablie");
+  assert.ok(e.hp > 0);
+  // Passage occupé : un corps sur une case latérale suffit à refuser.
+  avancer(s, T.porteDelaiTicks);
+  s.enemies = [];
+  const [bx, by] = passage(porte)[0];
+  ennemi(s, bx, by);
+  assert.equal(scellementRefus(s, porte), "passage occupé");
+});
+
+test("plan en quartiers : garde-fou d'issue, extraction joignable ou poche minimale", () => {
+  // Extérieur fermé : le pad est hors d'atteinte ; s'enfermer n'est permis que dans une poche assez grande.
+  const s = partie(7), seules = portesSeules(s);
+  let permis = 0, refuses = 0;
+  for (const p of seules) {
+    const {dedans, poche} = cotes(s, p);
+    placer(s, ...dedans);
+    assert.equal(scellementRefus(s, p), poche >= T.pocheMin ? null : "aucune issue ne resterait", "poche de " + poche + " cases");
+    poche >= T.pocheMin ? permis++ : refuses++;
+  }
+  assert.ok(permis > 0 && refuses > 0, "les deux cas sont couverts : " + permis + " permis, " + refuses + " refusés");
+  // Extérieur ouvert : le pad est joignable, aucun scellement ne doit en couper le joueur.
+  ouvrir(s, 1);
+  assert.deepEqual(s.quartiers.ouverts, [false, true, false, false]);
+  const sortie = iq(Math.floor(s.exit.x / TILE), Math.floor(s.exit.y / TILE));
+  assert.ok(s.nav[sortie] > 0);
+  for (const p of seules) {
+    const {dehors, dedans} = cotes(s, p);
+    placer(s, ...dedans);
+    assert.equal(scellementRefus(s, p), "aucune issue ne resterait", "de l'intérieur d'une salle à une porte");
+    placer(s, ...dehors);
+    assert.equal(scellementRefus(s, p), null, "de l'extérieur de la salle");
+  }
+  const p = seules[0], {dedans} = cotes(s, p);
+  placer(s, ...dedans); geste(s);
+  assert.equal(p.depuis, 0); assert.deepEqual(passage(p).map(c => s.grid[iq(...c)]), [1, 1, 1]);
+  assert.match(journal(s), /Scellement refusé : aucune issue ne resterait/);
+  // Salle à deux portes (le poste de contrôle) : la première se scelle de l'intérieur, la seconde est refusée.
+  const a = s.terrain.appuis[0], est = s.terrain.portes.find(d => d.axe === "v" && d.x === a.x + a.w && d.y >= a.y && d.y < a.y + a.h),
+    sud = s.terrain.portes.find(d => d.axe === "h" && d.y === a.y + a.h && d.x >= a.x && d.x < a.x + a.w);
+  assert.equal(a.id, "poste_controle"); assert.ok(est && sud);
+  placer(s, est.x - 1, est.y); geste(s);
+  assert.ok(est.depuis > 0);
+  placer(s, sud.x, sud.y - 1);
+  assert.equal(scellementRefus(s, sud), "aucune issue ne resterait");
+  geste(s);
+  assert.equal(sud.depuis, 0);
+  assert.ok(parcours(s.grid, [iq(sud.x, sud.y - 1)])[sortie] >= 0, "le pad reste joignable");
+  // Bible 181 §7 : depuis le départ, toutes les portes du plan scellées, le pad reste joignable.
+  const tout = s.grid.slice();
+  for (const d of s.terrain.portes) if (s.terrain.quartiers.find(q => q.id === d.quartier).ouvert) for (const c of passage(d)) tout[iq(...c)] = 0;
+  assert.ok(parcours(tout, [iq(...quartiersPlan(7).depart)])[sortie] >= 0);
+});
+
+test("plan en quartiers : un quartier fermé est inerte ; son ouverture rend bouches, cuves et générateur utilisables", () => {
+  const s = partie(7), k = s.terrain, plan = quartiersPlan(7), q = id => k.quartiers.find(v => v.id === id);
+  const bouches = k.bouches.filter(b => b.quartier === "habitation"), g = k.generateurs.find(v => v.quartier === "habitation"), cuve = k.cuves.find(c => c.quartier === "exterieur");
+  assert.ok(bouches.length >= 2 && g && cuve && q("habitation").eteint, "graine 7 : habitation éteinte, avec générateur");
+  // Fermé : ni cible du geste, ni explosion, ni relance ; rien n'est dessiné dans le quartier.
+  const depart = {x: s.p.x, y: s.p.y};
+  Object.assign(s.p, milieu(bouches[0].x, bouches[0].y));
+  assert.equal(terrainCible(s), null, "bouche d'un quartier fermé : pas de geste");
+  Object.assign(s.p, depart);
+  feu(s, cuve); avancer(s, 2);
+  assert.equal(cuve.at, 0, "cuve d'un quartier fermé : inerte"); s.zones = [];
+  const libelles = ctx => { const vus = []; dessinerTerrain(new Proxy({}, {get: (t, n) => n === "fillText" ? v => vus.push(v) : () => {}, set: () => true}), s); return vus; };
+  assert.ok(!libelles().includes("GÉNÉRATEUR") && !libelles().includes("INFIRMERIE"));
+  // Ouverture par la commande de sas : le plan prévient le terrain.
+  ouvrir(s, 0);
+  assert.deepEqual(s.quartiers.ouverts, [true, false, false, false]);
+  assert.deepEqual(k.quartiers.map(v => v.ouvert), [true, true, false, false, false]);
+  assert.ok(libelles().includes("GÉNÉRATEUR") && libelles().includes("INFIRMERIE"));
+  // Bouches : soudables, et la limite « une bouche ouverte par quartier » s'applique.
+  placer(s, bouches[0].x, bouches[0].y);
+  assert.equal(terrainObscurite(s), T.obscurRayon, "quartier sans courant");
+  assert.equal(terrainCible(s).objet, bouches[0]);
+  geste(s);
+  assert.equal(bouches[0].jusqua, s.tick + T.soudureTicks);
+  assert.ok(boucheSoudee(s, sceneOf(s).vents[k.bouches.indexOf(bouches[0])]), "la bouche du moteur est celle du terrain");
+  for (const b of bouches.slice(1, -1)) { b.jusqua = s.tick + 100; b.pret = b.jusqua + T.soudureDelaiTicks; }
+  assert.equal(soudureRefus(s, bouches.at(-1)), "une bouche doit rester ouverte dans ce quartier");
+  // Générateur : relancé en restant à côté ; rallume le quartier et réveille la sentinelle de l'infirmerie.
+  placer(s, g.x + 1, g.y);
+  avancer(s, T.generateurTicks);
+  assert.equal(g.relance, true); assert.equal(q("habitation").eteint, false); assert.equal(terrainObscurite(s), null);
+  const socle = k.appuis.find(a => a.id === "infirmerie").socle;
+  assert.deepEqual(k.sentinelles.map(t => [t.x, t.y]), [[milieu(...socle).x, milieu(...socle).y]]);
+  // Cuves de l'extérieur : inertes jusqu'à l'ouverture, puis une seule explosion sous le feu.
+  feu(s, cuve); avancer(s, 2);
+  assert.equal(cuve.at, 0); s.zones = [];
+  ouvrir(s, 1);
+  assert.equal(q("exterieur").ouvert, true);
+  feu(s, cuve); avancer(s, 1);
+  assert.equal(cuve.at, s.tick); assert.match(journal(s), /Une cuve explose/);
+  // Processeur puis ruche : la ruche n'a ni porte ni générateur et reste éteinte, générateurs relancés ou non.
+  ouvrir(s, 3); ouvrir(s, 5);
+  assert.deepEqual(k.quartiers.map(v => v.ouvert), [true, true, true, true, true]);
+  assert.ok(!k.portes.some(p => p.quartier === "ruche") && !k.generateurs.some(v => v.quartier === "ruche"));
+  const gp = k.generateurs.find(v => v.quartier === "processeur");
+  placer(s, gp.x + 1, gp.y);
+  assert.equal(terrainObscurite(s), T.obscurRayon);
+  avancer(s, T.generateurTicks);
+  assert.ok(gp.relance && k.generateurs.every(v => v.relance) && !q("processeur").eteint);
+  const br = k.bouches.find(b => b.quartier === "ruche");
+  placer(s, br.x, br.y);
+  assert.equal(q("ruche").eteint, true); assert.equal(terrainObscurite(s), T.obscurRayon, "la ruche est toujours éteinte");
+  assert.equal(plan.terrain.quartiers[4].eteint, true);
+  // Les sas de quartier sont entre les quartiers : aucune flaque ne s'y pose (bible 181 §5).
+  const [sx, sy] = plan.sas[0].cases;
+  assert.equal(s.grid[iq(sx + 1, sy + 1)], 1);
+  k.flaques = [];
+  for (let i = 0; i < 400; i++) terrainMort(s, milieu(sx + 1, sy + 1));
+  assert.equal(k.flaques.length, 0, "jamais sur un sas de quartier");
+  for (let i = 0; i < 400; i++) terrainMort(s, milieu(...plan.depart));
+  assert.equal(k.flaques.length, T.flaqueMax, "mais bien dans un quartier");
+});
+
+test("plan en quartiers : aller-retour de sauvegarde avec les deux états, formes invalides refusées", () => {
+  const s = partie(7), k = s.terrain;
+  ouvrir(s, 1);
+  const porte = portesSeules(s)[0], {dehors} = cotes(s, porte);
+  placer(s, ...dehors); geste(s);
+  assert.ok(porte.depuis > 0 && porte.largeur === 3);
+  const b = k.bouches.find(v => v.quartier === "exterieur"), cuve = k.cuves[0];
+  b.jusqua = s.tick + 100; b.pret = b.jusqua + T.soudureDelaiTicks;
+  cuve.at = s.tick;
+  k.flaques.push({...milieu(100, 70), until: s.tick + 50}); // au-delà de l'ancienne grille de 64 × 44
+  avancer(s, 5);
+  const brut = serializeRun(s), r = restoreRun(brut);
+  assert.deepEqual(r.terrain, JSON.parse(JSON.stringify(k))); assert.deepEqual(r.quartiers, s.quartiers);
+  assert.equal(r.grid.length, CQ * RQ); assert.deepEqual(r.grid, s.grid);
+  assert.deepEqual(passage(porte).map(c => r.grid[iq(...c)]), [0, 0, 0], "le passage scellé est muré dès la reprise");
+  assert.equal(serializeRun(r), brut);
+  assert.equal(snapshot(r), snapshot(s));
+  for (let i = 0; i < 120; i++) { tenir(s); tenir(r); step(s, {}); step(r, {}); }
+  assert.equal(snapshot(r), snapshot(s)); assert.deepEqual(r.terrain, s.terrain); assert.deepEqual(r.quartiers, s.quartiers);
+  // La reprise ne dépend pas des réglages posés par la vue.
+  try { activerTerrain(true); activerQuartiers(true); assert.equal(serializeRun(restoreRun(brut)), brut); }
+  finally { activerTerrain(null); activerQuartiers(false); }
+  // Sauvegarde du plan en quartiers d'avant le branchement (champ terrain absent ou nul) : reprise sans terrain.
+  const sans = JSON.parse(serializeRun(create(7, "weapon_m41a", "mission_survival", undefined, {quartiers: true})));
+  assert.equal(sans.run.terrain, null);
+  assert.equal(restoreRun(JSON.stringify(sans)).terrain, null);
+  delete sans.run.terrain;
+  const vieux = restoreRun(JSON.stringify(sans));
+  assert.equal(vieux.terrain, null); assert.ok(vieux.quartiers);
+  // Formes invalides.
+  const casse = f => { const d = JSON.parse(brut); f(d.run.terrain, d.run); return JSON.stringify(d); };
+  const n = k.portes.indexOf(porte);
+  assert.doesNotThrow(() => restoreRun(casse(() => {})));
+  for (const [nom, f] of [
+    ["quartier du terrain fermé alors que le plan l'a ouvert", t => { t.quartiers[2].ouvert = false; }],
+    ["quartier du terrain ouvert alors que le plan le garde fermé", t => { t.quartiers[4].ouvert = true; }],
+    ["largeur paire", t => { t.portes[n].largeur = 2; }], ["largeur 1 écrite", t => { t.portes[n].largeur = 1; }],
+    ["largeur hors borne", t => { t.portes[n].largeur = T.porteLargeurMax + 2; }],
+    ["passage qui sort de la carte", t => { const p = t.portes[n]; if (p.axe === "h") p.x = CQ - 1; else p.y = RQ - 1; }],
+    ["porte hors de la grande grille", t => { t.portes[n].x = CQ; }],
+    ["flaque hors de la grande grille", t => { t.flaques[0].x = CQ * TILE; }],
+    ["cuve hors de la grande grille", t => { t.cuves[0].y = RQ; }],
+    ["terrain des quartiers sur l'ancien plan", (t, d) => { d.quartiers = null; }]
+  ]) assert.throws(() => restoreRun(casse(f)), undefined, nom);
+});
+
+test("parties de référence : sans option, ni quartiers ni terrain, et rien ne change au branchement", () => {
+  for (const seed of [7, 12345]) {
+    const a = create(seed, "weapon_m41a", "mission_survival"), b = create(seed, "weapon_m41a", "mission_survival", undefined, {quartiers: false, terrain: false});
+    assert.equal(a.terrain, null); assert.equal(a.quartiers, null); assert.equal(a.grid.length, COLS * ROWS);
+    for (let i = 0; i < 600; i++) { step(a, {}); step(b, {}); }
+    assert.equal(snapshot(a), snapshot(b)); assert.equal(a.rng, b.rng); assert.equal(serializeRun(a), serializeRun(b));
+    assert.equal(a.terrain, null); assert.equal(a.quartiers, null);
+  }
+  // Ancienne carte avec terrain : descripteur dérivé comme avant (trois bandes, portes d'une case, sans champ largeur).
+  const c = survie(7);
+  assert.deepEqual(c.terrain.quartiers.map(v => v.id), ["noyau", "coursives", "annexe"]);
+  assert.ok(c.terrain.portes.length > 0 && c.terrain.portes.every(p => Object.keys(p).length === 7 && !("largeur" in p)));
+  assert.ok(!JSON.parse(serializeRun(c)).run.terrain.portes.some(p => "largeur" in p));
 });
