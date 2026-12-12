@@ -182,3 +182,31 @@ Points à trancher :
 - La quatrième carte est ajoutée hors de la liste du premier lot, par contournement, parce que le test de ce lot est lié à son registre.
 
 Écartés par doute sur les noms ou les rôles : équipage infecté de P12, autres rôles de G13 et de G21, toute arme de G23.
+
+## 10. Troisième lot : castes, armes et PNJ (12 décembre 2026)
+
+Registre `data/content-lot3.v142.json`, module `prototype/contenu-lot3-v142.mjs`, validateur `scripts/validate_content_lot3_v142.py`. Même règle qu'au §1 : testé en Node, visuel BLOCKOUT, noms et sources rappelés de mémoire, à vérifier sur l'œuvre. Rien n'a été vu dans un navigateur.
+
+| Famille | Contenu | Présence |
+| --- | --- | --- |
+| Castes (7) | Stades naissants de F97, C17 et F24 ; un guerrier de G13 ; un parasite de G14 ; un Crusher de G21 ; un parasite de G23. Comportements déjà codés | Archives seulement, après cinq minutes (décision 41 appliquée aux stades naissants) |
+| Armes (4) | Trois de G13 (fusil à pompe, pistolet de service, variante du fusil à impulsion), une de G21. Motifs déjà codés | Règle d'époque du second lot |
+| PNJ (12) | Quatre familles (décision 43), voir ci-dessous | Un PNJ par partie, placé par la graine |
+
+### PNJ non hostiles
+
+Les PNJ sont des archétypes génériques, jamais les personnages nommés des films.
+
+| Famille | Entrées | État |
+| --- | --- | --- |
+| Survivants à secourir | Colon survivant (F86), équipier civil de remorqueur (F79), survivant de Sévastopol (G14) | Codés et testés |
+| Alliés combattants | Marine isolé (F86), garde armé de la colonie (ORI) | Spécifiés, non codés |
+| Personnel de service | Médecin de colonie et synthétique de service (ORI) : codés ; technicien et armurier de poste (ORI) : spécifiés | Partiel |
+| Humains neutres ou ambigus | Employé de la Compagnie (ORI) et détenu de la fonderie (F92) : codés comme suiveurs ; pillard sur ses gardes (G14) : spécifié | Partiel |
+
+Mécanisme codé, création ORI : le joueur touche le PNJ, qui le suit alors jusqu'à l'extraction et rapporte une prime de score. Quatre comportements : suit, se cache tant qu'un ennemi est proche, panique et fuit l'ennemi, soigne le joueur à courte distance. **Limite forte : les ennemis ignorent le PNJ, il ne peut pas être blessé.** Combat, réparation, ravitaillement et trahison ne sont pas codés.
+
+Points à trancher :
+
+- Un PNJ invulnérable ne crée aucune tension d'escorte.
+- Les « neutres » se comportent pour l'instant comme des survivants ; rien ne les rend ambigus.

@@ -41,6 +41,7 @@ import {ROSTER_STATS,isRoster,rosterRuntime,rosterConcealed,rosterHurtFactor,ste
 import {NEW_WEAPON_DEFS} from "./franchise-arsenal.mjs";
 import {ARMES_V142_DEFS} from "./armes-v142.mjs";
 import {LOT2_ARMES_DEFS,lot2ArchiveType} from "./contenu-lot2-v142.mjs";
+import {LOT3_ARMES_DEFS,lot3ArchiveType,lot3PnjCreate,lot3PnjStep,lot3PnjExtract} from "./contenu-lot3-v142.mjs";
 import {factionSquadFor,spawnFactionSquad} from "./archetypes-v142.mjs";
 import {crewAllowedIn,weaponAllowedIn,starterWeapon} from "./survival.mjs";
 export const EGG_HATCH_TICKS = 75;
@@ -93,7 +94,8 @@ export const WEAPON_DEFS=Object.freeze({
   ...NEW_WEAPON_DEFS,
   // v1.42 : lot « Armes » (BL-LORE-22, armes-v142.mjs). Visuel BLOCKOUT.
   ...ARMES_V142_DEFS,
-  ...LOT2_ARMES_DEFS // second lot (contenu-lot2-v142.mjs). Visuel BLOCKOUT.
+  ...LOT2_ARMES_DEFS, // second lot (contenu-lot2-v142.mjs). Visuel BLOCKOUT.
+  ...LOT3_ARMES_DEFS // troisième lot (contenu-lot3-v142.mjs). Visuel BLOCKOUT.
 });
 const batonDefinition=Object.freeze({label:"Matraque électrique",mag:0});
 export const weaponDefinition=id=>id===BATON ? batonDefinition : WEAPON_DEFS[id];
@@ -487,7 +489,7 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
     if(backup!==weaponId && equipWeapon(s,backup)) s.supportWeapons.find(w=>w.weaponId===backup).rank=BACKUP_RANK;
   }
   if (s.rules?.directives.includes("escouade")) placeSentry(s,0);
-  rebuildNav(s);return s;
+  rebuildNav(s);lot3PnjCreate(s,fits);return s; // troisième lot : PNJ à secourir, placé sans tirage aléatoire
 }
 export const BACKUP_RANK=3;
 export const BISHOP_BACKUP="weapon_sentry";
@@ -1793,6 +1795,7 @@ export function step(s,input={}){
   }
   if (s.missionId===BETTY_MISSION && s.state==="run") stepBetty(s,input.interact);
   if (s.closed && s.state==="run") stepClosedMap(s,input.interact,CLOSED_API);
+  if (s.pnj) lot3PnjStep(s,{move,event,heal:healPlayer}); // troisième lot : PNJ à secourir
   if(s.state==="upgrade"){finishChestStep(s);return;}
   const station=s.missionId===SEEGSON_MISSION;
   if (station) stationStep(s,input,clearLine,restoreGrid);
@@ -1856,7 +1859,7 @@ export function step(s,input={}){
     let archiveRolls=null;
     const kind=isFilmSurvival(s.missionId)?filmType(s.missionId,seconds,roll,eggsLive,eggCap(seconds,longRun)):
       singleContinuity(s.missionId)?f86Type(seconds,roll,eggsLive,alarm,longRun):
-      archiveRoll<.3?lot2ArchiveType(s.missionId,...(archiveRolls=[random(s),random(s)]),seconds)??archiveRosterType(...archiveRolls,seconds):type; // second lot : mêmes deux tirages
+      archiveRoll<.3?lot2ArchiveType(s.missionId,...(archiveRolls=[random(s),random(s)]),seconds)??lot3ArchiveType(s.missionId,...archiveRolls,seconds)??archiveRosterType(...archiveRolls,seconds):type; // second lot : mêmes deux tirages
     // BL-LORE-22 : dans les Archives (cadre « Simulation »), une part des tirages du registre fait naître une
     // escouade de faction humaine (archetypes-v142.mjs). Mêmes deux tirages : la suite aléatoire est inchangée.
     const squad=archiveRolls?factionSquadFor(s.missionId,archiveRolls[0],archiveRolls[1]):null;
@@ -2383,7 +2386,7 @@ export function step(s,input={}){
   if(s.pendingChest)return;
   if(extraction==="started")event(s,"Extraction engagée : restez 30 secondes dans le pad.");
   if(extraction==="cancelled")event(s,"Extraction interrompue : retournez dans le pad et relancez-la.");
-  if(extraction==="complete"||(!usesExtractionHold(s.missionId)&&canExtract(s)&&dist(p,s.exit)<40&&input.interact)){releaseHuggerGrab(s);s.state="won";signalField(s,"extract",s.exit.x,s.exit.y);event(s,"Extraction réussie.");return;}
+  if(extraction==="complete"||(!usesExtractionHold(s.missionId)&&canExtract(s)&&dist(p,s.exit)<40&&input.interact)){releaseHuggerGrab(s);lot3PnjExtract(s,event);s.state="won";signalField(s,"extract",s.exit.x,s.exit.y);event(s,"Extraction réussie.");return;}
   // v1.26 : un coffre qui ouvre un choix d'évolution ce tick-ci passe avant ; la montée de niveau suit au tick suivant.
   if(s.state!=="upgrade"&&p.xp>=xpNeeded(s)){p.xp-=xpNeeded(s);p.level++;
     s.offers=upgradeOffers(s);

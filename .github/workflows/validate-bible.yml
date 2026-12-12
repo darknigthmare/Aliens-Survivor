@@ -599,3 +599,6 @@ jobs:
 
       - name: Validate v1.42 content registry (lot 2)
         run: python3 scripts/validate_content_lot2_v142.py
+
+      - name: Validate v1.42 content registry (lot 3)
+        run: python3 scripts/validate_content_lot3_v142.py
