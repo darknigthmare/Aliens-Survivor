@@ -9,6 +9,7 @@ import {ROSTER, ROSTER_IDS, ROSTER_STATS, FILM_SURVIVALS, FILM_MISSIONS, ARCHIVE
 import {NEW_WEAPON_DEFS, WEAPON_SOURCES, CREW_SOURCES, FILM_STARTERS} from "./franchise-arsenal.mjs";
 import {HERO_DEFS, USCM_CLASSES, heroActive, heroSpeedFactor, heroDamageTakenFactor, heroIntervalFactor, heroEnemySpeedFactor, heroDamageFactor, heroXpFactor, heroReloadFactor, heroBlastFactor} from "./heroes.mjs";
 import {COLONIAL_CREW, crewAllowed} from "./smartgun-crew.mjs";
+import {BATON_SOURCE} from "./seegson-contract.mjs";
 import {isSurvival, weaponAllowedIn, crewAllowedIn, starterWeapon, SURVIVAL, RUN_MISSIONS} from "./survival.mjs";
 import {META_MISSIONS, crewLocked, newProfile, UNLOCKS, earnedUnlocks} from "./meta.mjs";
 
@@ -181,6 +182,31 @@ test("héros : 10 classes et personnages, chacun avec une capacité qui agit", (
     const text = serializeRun(s);
     assert.equal(serializeRun(restoreRun(text)), text, id + " : sauvegarde");
   }
+});
+
+// BL-LORE-06/07 (bible 175, LORE-07 et LORE-08).
+test("BL-LORE-06 : aucune entrée originale (ORI) ne porte le statut film_seen, dans le code comme dans data/", () => {
+  for (const r of ROSTER) if (r.source === "ORI" || r.canon === "ori") assert.equal(r.sourceStatus, "original", r.id);
+  const data = read("franchise-roster.v125").roster;
+  for (const r of data) {
+    const code = ROSTER.find(x => x.id === r.id);
+    assert.equal(r.sourceStatus, code.sourceStatus, r.id);
+    assert.equal(r.source, code.source, r.id);
+  }
+  for (const [id, w] of Object.entries(NEW_WEAPON_DEFS)) assert.ok(w.source !== "ORI" || w.sourceStatus !== "film_seen", id);
+});
+
+test("BL-LORE-07 : la source d'une arme est la même dans data/weapons.json et dans le code", () => {
+  const registry = Object.fromEntries(read("weapons").weapons.map(w => [w.id, w.continuity]));
+  const differing = Object.keys(WEAPON_SOURCES).filter(id => registry[id] && !WEAPON_SOURCES[id].includes(registry[id]));
+  // Écart restant, connu : la fusée éclairante (EXT au registre, ORI dans le code). La cible de la bible 25 est F86,
+  // mais passer le code en F86 retirerait l'arme des Survies de film et de leurs sauvegardes : décision à prendre.
+  assert.deepEqual(differing, ["weapon_flare"]);
+  assert.equal(registry.weapon_pistol, "F86");
+  assert.deepEqual(WEAPON_SOURCES.weapon_pistol, ["F86"]);
+  assert.equal(registry.weapon_mines, "ORI");
+  assert.deepEqual(WEAPON_SOURCES.weapon_mines, ["ORI"]);
+  assert.equal(BATON_SOURCE, "G14");
 });
 
 // BL-LORE-20 : même modèle que les dix héros v1.25. Capacités, armes et déblocages sont des règles ORI.
