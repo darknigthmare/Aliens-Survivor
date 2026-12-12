@@ -33,6 +33,7 @@ import {restoreProgression} from "./world-progression.mjs";
 import {nearbyChest,openChest,validChestContext} from "./world-rewards.mjs";
 import {worldContacts,damageWorldContact} from "./world-contacts.mjs";
 import {validEnding,latchEnding} from "./world-ending.mjs";
+import {validFreeplay} from "./world-freeplay.mjs";
 
 const RADIUS = 0.43;
 export const WARRIOR_METRES_PER_PIXEL = .048;
@@ -248,7 +249,7 @@ export function decodeWorld(text, world) {
      !validFrontier(s,gridReserves(s)))return null;
   if(!restoreWorks(world,s,pre141)||!restoreColony(world,s,pre141)||!restoreMedevac(world,s,pre141)||
      !restoreConvoy(world,s,pre141))return null;
-  if(!validEnding(s))return null;
+  if(!validEnding(s)||!validFreeplay(s))return null;
   s.responseVersion=141;
   s.frontierVersion=140;
   s.reliefVersion=139;

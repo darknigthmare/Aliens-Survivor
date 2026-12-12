@@ -7,6 +7,7 @@ import {steerDialog} from "./expedition-pad.mjs";
 import {interimReview,finalReview,endingTerminal} from "./world-ending.mjs";
 import {DEATH_MODES,CAMPAIGN_DIFFICULTIES,awaitingLaunch,campaignClosed,closureReason,progressionSummary} from "./world-progression.mjs";
 import {DEFAULT_DIFFICULTY} from "./difficulty.mjs";
+import {FREEPLAY_OFFER,canFreeplay,freeplayCard,freeplayPanel,freeplaySummary} from "./world-freeplay.mjs";
 
 const $=id=>document.getElementById("career-"+id);
 const element=(type,text)=>{
@@ -32,7 +33,7 @@ export function frontierHud(s){
 
 function story(s){
   const final=finalReview(s);
-  const f=s.frontier,offer=!final&&canContinue(s),ending=interimReview(s);
+  const f=s.frontier,offer=!final&&canContinue(s),ending=s.freeplay?null:interimReview(s);
   $("frontier").hidden=!offer;
   $("story").hidden=!offer&&!f&&!final;
   if($("story").hidden)return;
@@ -87,7 +88,7 @@ export function careerConsole(onAction){
     $("cancel").hidden=$("confirm").hidden=!callback;
     $("base").disabled=!!callback;
     $("extend").disabled=!!callback;
-    $("frontier").disabled=!!callback;
+    $("frontier").disabled=$("free").disabled=!!callback;
     if(callback)$("cancel").focus();
   }
   function close(){
@@ -116,9 +117,11 @@ export function careerConsole(onAction){
   $("advance").onclick=()=>onAction("advance");
   $("frontier").onclick=()=>showChoice("Poursuivre la campagne avec cette équipe ? La sortie 6 remplacera le bilan du convoi dans la sauvegarde.",()=>onAction("frontier"));
   $("extend").onclick=()=>showChoice("Poursuivre avec cette équipe et sa base ? La sortie 4 remplacera ce bilan dans la sauvegarde.",()=>onAction("extend"));
+  // BL-LORE-27 : sortie libre depuis le bilan de la dixième sortie, puis à chaque retour.
+  $("free").onclick=()=>showChoice(FREEPLAY_OFFER.confirm,()=>onAction("free"));
   function paint(world,s,intro=false,notice=""){
     opening=intro;
-    const c=s.career,report=careerReport(world,s),records=report?.next??c,mission=MISSIONS[c.stage];
+    const c=s.career,report=careerReport(world,s),records=report?.next??c,mission=freeplayCard(s)??MISSIONS[c.stage];
     const final=finalReview(s),terminal=!final&&!intro&&endingTerminal(s).visible;
     $("extend").hidden=!canExtend(s)||!!final;
     story(s);
@@ -130,7 +133,9 @@ export function careerConsole(onAction){
     $("base").textContent=intro?"Préparer à la base":report?"Terminal de fin · Opérations":"Consulter la base";
     const closed=!final&&campaignClosed(s);
     $("death").hidden=!intro||!awaitingLaunch(s);
-    $("progress").textContent=progressionSummary(s);
+    $("progress").textContent=[progressionSummary(s),s.frontier?freeplaySummary(s):""].filter(Boolean).join(" · ");
+    $("free").hidden=!canFreeplay(s)||!!final||closed;
+    $("free").textContent=s.freeplay?FREEPLAY_OFFER.next:FREEPLAY_OFFER.first;
     $("advance").hidden=!report||report.finished||!!final||closed;
     $("advance").textContent=report?.log.won?"Déployer · "+MISSIONS[c.stage+1]?.title:"Repartir avec les survivants";
     $("title").textContent=final?final.title:report?.finished?(s.frontier?"Bilan intermédiaire · Dixième sortie":"Campagne accomplie"):report?.log.won?"Extraction réussie":
@@ -144,6 +149,8 @@ export function careerConsole(onAction){
       $("title").textContent="Campagne close · "+closureReason(s);
       $("brief").textContent="Le dossier de cette équipe est clos et ne peut plus repartir. Il reste consultable. « Nouvelle campagne », dans le menu de pause, en ouvre un autre.";
     }
+    const free=!final&&!closed&&freeplayPanel(s);
+    if(free){$("title").textContent=free.title;$("brief").textContent=free.brief;}
     $("risk").hidden=!!report;
     $("track").replaceChildren(...MISSIONS.slice(0,missionCount(s)).map((m,i)=>{
       const li=element("li",m.title);
@@ -184,7 +191,7 @@ export function careerConsole(onAction){
     $("history").querySelector("ol").start=records.sorties-records.history.length+1;
     showChoice(notice);
     if(!panel.open){$("history").open=$("calls").open=false;panel.showModal();panel.querySelector(".career-sheet").scrollTop=0;}
-    (intro?$("launch"):final?$("close"):canContinue(s)?$("frontier"):canExtend(s)?$("extend"):!$("advance").hidden?$("advance"):$("close")).focus({preventScroll:true});
+    (intro?$("launch"):final?$("close"):canContinue(s)?$("frontier"):canExtend(s)?$("extend"):!$("free").hidden?$("free"):!$("advance").hidden?$("advance"):$("close")).focus({preventScroll:true});
   }
   function steer(edges){
     if(edges.has("door")||edges.has("pause"))return close();

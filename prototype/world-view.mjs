@@ -44,6 +44,7 @@ import {worldDossier,zoneDossier} from "./dossier-sheets.mjs";
 import {hordeOrders,hordeClock} from "./horde-navigation.mjs";
 import {CAREER_KEY,MISSIONS,missionCount,canExtend,canContinue,startCareer,advanceCareer,careerFinished,trainMember,writeCareer} from "./world-career.mjs";
 import {careerConsole,convoyHud,frontierHud} from "./expedition-career.mjs";
+import {freeplayCard,freeplayOutcome} from "./world-freeplay.mjs";
 import {hordeNeed,campaignClosed,awaitingLaunch as awaitingSettings,launchCampaign,contextCommand,CAMPAIGN_ORDERS,CAMPAIGN_COMMANDS} from "./world-progression.mjs";
 import {commandConsole} from "./expedition-base.mjs";
 import {baseAction,PACKAGES} from "./world-base.mjs";
@@ -108,7 +109,7 @@ function careerAction(action,id,skill){
   if(!s.career||saveProblem&&!(action==="reset"&&saveProblem==="invalid"))return;
   const next=action==="reset"?startCareer(world):action==="advance"?advanceCareer(world,s):
     action==="extend"?advanceCareer(world,s,true):
-    action==="frontier"?advanceCareer(world,s,"frontier"):
+    action==="frontier"?advanceCareer(world,s,"frontier"):action==="free"?advanceCareer(world,s,"free"):
     action==="train"?structuredClone(s):awaitingLaunch?s:null;
   if(!next||action==="train"&&!trainMember(next,id,skill))return;
   if(action==="launch"&&awaitingSettings(next)&&!launchCampaign(next,id,skill))return;
@@ -132,7 +133,7 @@ function careerAction(action,id,skill){
     return;
   }
   careerUI.panel.close();load(world,false,true);
-  note(MISSIONS[s.career.stage].title+" · E pour recruter au départ");
+  note((freeplayCard(s)??MISSIONS[s.career.stage]).title+" · E pour recruter au départ");
 }
 $("career-open").onclick=$("career-review").onclick=openCareer;
 function commitBase(room,id){
@@ -284,7 +285,7 @@ function load(worldNext,reset=false,reload=false){
   if(s.campaign)$("field-commands").textContent+=CAMPAIGN_COMMANDS;
   shownOffers="";
   clearInputs();$("run").setAttribute("aria-pressed","false");$("world-select").value=world.id;$("world-name").textContent=world.name;$("description").textContent=world.description;
-  if(s.career)$("description").textContent=MISSIONS[s.career.stage].brief;
+  if(s.career)$("description").textContent=(freeplayCard(s)??MISSIONS[s.career.stage]).brief;
   const url=new URL(location.href);url.searchParams.set("monde",world.id);
   if(!campaignMode)url.searchParams.delete("campagne");
   try{history.replaceState(null,"",url);}catch{}
@@ -692,7 +693,7 @@ function hordeHud(orders){
   $("horde-protocols").hidden=!h;
   $("horde-orders").hidden=!h || s.result!=="playing";
   // BL-LORE-01/03 : cadre de la mission, affiché en tête du bandeau de terrain.
-  $("expedition-kind").textContent=frameBanner(missionFrame({world:world.id,campaign:!!s.career}))+" · "+(s.career?"Campagne · "+(s.career.stage+1)+"/"+missionCount(s)+" · "+MISSIONS[s.career.stage].title:
+  $("expedition-kind").textContent=frameBanner(missionFrame({world:world.id,campaign:!!s.career}))+" · "+(s.career?"Campagne · "+(freeplayCard(s)?.title??(s.career.stage+1)+"/"+missionCount(s)+" · "+MISSIONS[s.career.stage].title):
     h?"Tir automatique à pied · Coffres d’élite sur le plan":"Exploration libre · mode bonus · ni XP ni crédits");
   showOffers();
   if(!h)return;
@@ -857,7 +858,7 @@ function hud(){
   }
   pauseMenu.dataset.result=report?s.result:"";
   if(s.career){
-    textAt("progress","Sortie "+(s.career.stage+1)+" / "+missionCount(s)+" · "+MISSIONS[s.career.stage].title);
+    textAt("progress",freeplayCard(s)?.title??"Sortie "+(s.career.stage+1)+" / "+missionCount(s)+" · "+MISSIONS[s.career.stage].title);
     textAt("career-review",s.ending?.closed?"Bilan final":s.result==="playing"?"Dossier de campagne":careerFinished(s)?"Bilan de campagne":"Bilan et sortie suivante");
     $("career-review").disabled=!!saveProblem;
     $("base-review").hidden=s.result!=="playing";
@@ -870,7 +871,7 @@ function hud(){
     canExtend(s)?"Campagne accomplie. Deux sorties de secours vous attendent dans le bilan.":
     canContinue(s)?"Le poste Est demande du renfort. Ouvrez le bilan pour répondre à Sacha.":
     s.ending?.closed?"Campagne close. La colonie reste silencieuse. Le bilan final reste consultable.":
-    careerFinished(s)?"Dixième sortie accomplie. Bilan intermédiaire : le terminal de fin attend à la base.":
+    careerFinished(s)?freeplayOutcome(s):
     campaignClosed(s)?"Campagne close. Consultez le bilan, puis lancez une nouvelle campagne.":
     s.career&&s.result==="lost"?"Sortie interrompue. Consultez les pertes avant de repartir.":
     world.horde && s.result!=="playing"?hordeOutcome():
