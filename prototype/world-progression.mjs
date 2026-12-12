@@ -14,6 +14,7 @@ import {validChestContext} from "./world-rewards.mjs";
 import {blocked,clearSight,getZone} from "./world-engine.mjs";
 import {commandSquad,memberLost} from "./world-squad.mjs";
 import {DIFFICULTIES,DEFAULT_DIFFICULTY} from "./difficulty.mjs";
+import {freeplayProfile} from "./world-freeplay.mjs";
 export {hordeNeed};
 
 // Valeurs PROVISOIRES, à régler au playtest. La courbe d'expédition donne le niveau 6 en deux
@@ -39,7 +40,9 @@ const profiles=new Map();
 // « loaderFire » : le tir automatique continue aux commandes du Power Loader, dont le châssis est
 // ouvert. Sans cela, la sortie 2 (obligatoirement au Power Loader) laisse le joueur sans défense
 // face à la horde : un pilote scripté y tombe en 40 secondes. Les véhicules fermés ne tirent pas.
-export function campaignProfile(difficulty,stage){
+// BL-LORE-27 : « free » est le rang de la sortie libre en cours (0 hors sortie libre). Au-delà de
+// la dixième sortie, la règle de world-freeplay.mjs prolonge le profil, sans toucher aux sorties 1 à 10.
+export function campaignProfile(difficulty,stage,free=0){
   const id=Object.hasOwn(CAMPAIGN_DIFFICULTY,difficulty)?difficulty:DEFAULT_DIFFICULTY;
   const step=Math.min(CAMPAIGN_SORTIES-1,Math.max(0,Number.isInteger(stage)?stage:0)),key=id+":"+step;
   if(!profiles.has(key)){
@@ -47,7 +50,7 @@ export function campaignProfile(difficulty,stage){
     profiles.set(key,Object.freeze({cap:Math.round(cap[0]+(cap[1]-cap[0])*k),rate:rate[0]+(rate[1]-rate[0])*k,
       vents:false,loaderFire:true,needed:campaignNeeded}));
   }
-  return profiles.get(key);
+  return freeplayProfile(profiles.get(key),free);
 }
 export const DEATH_MODES=Object.freeze({
   normal:{label:"Normale",effect:"Si vous tombez, la sortie est à refaire."},
@@ -55,7 +58,7 @@ export const DEATH_MODES=Object.freeze({
 });
 const own=(o,keys)=>!!o&&typeof o==="object"&&!Array.isArray(o)&&Object.keys(o).length===keys.length&&keys.every(k=>Object.hasOwn(o,k));
 
-export const campaignTuning=s=>s.campaign?campaignProfile(s.campaign.difficulty,s.career?.stage):null;
+export const campaignTuning=s=>s.campaign?campaignProfile(s.campaign.difficulty,s.career?.stage,s.freeplay?.sortie):null;
 
 // Une campagne neuve attend ses réglages : ils restent vides jusqu'au lancement. D'ici là, la
 // horde suit la difficulté de référence.
