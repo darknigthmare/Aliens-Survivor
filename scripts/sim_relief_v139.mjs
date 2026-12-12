@@ -16,7 +16,7 @@ import {setStance} from "../prototype/world-morale.mjs";
 import {advanceCareer,careerReady,careerFinished,careerReport,canExtend} from "../prototype/world-career.mjs";
 import {convoyCount} from "../prototype/world-relief.mjs";
 
-export function reliefTour(hz,alternate){
+export function reliefTour(hz,alternate,observe){
   let s,restores=0;
   const start=tour(hz,{crew:6,prepare(w,state){mobilize(w,state);},
     observe(w,state){if(canExtend(state))s=state;}});
@@ -110,6 +110,7 @@ export function reliefTour(hz,alternate){
   assert.ok(careerFinished(s));assert.ok(!canExtend(s));
   assert.equal(advanceCareer(world,s),null);
   assert.equal(advanceCareer(world,s,true),null);
+  observe?.(world,s);
   return {...start,restores:restores+start.restores};
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){

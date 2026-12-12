@@ -8,6 +8,10 @@ import {inheritMorale,restMorale} from "./world-morale.mjs";
 import {inheritRecovery,recoveryReady,recoveryGoal} from "./world-recovery.mjs";
 import {incidentReady,incidentGoal} from "./world-incident.mjs";
 import {RELIEF_SHIFTS,beginRelief,convoyGoal} from "./world-relief.mjs";
+import {FRONTIER_SHIFTS,frontierReady,frontierGoal,inheritFrontier} from "./world-frontier.mjs";
+import {stretcherReady,stretcherGoal} from "./world-stretcher.mjs";
+import {driverReady,driverGoal} from "./world-driver.mjs";
+import {gridReady,gridReserves,gridGoal,inheritGrid} from "./world-grid.mjs";
 import {PASSAGE,isBlocker,blocksPassage,passageBlocked,heldCrate,stowedFreight,freightCount} from "./world-freight.mjs";
 
 export const CAREER_KEY="aliens-survivor-career-1-hadley";
@@ -18,9 +22,11 @@ export const SHIFTS=Object.freeze([
 ]);
 // The original three missions remain a complete tour. Continuing from the
 // third debrief is an explicit choice, including for previously finished saves.
-export const MISSIONS=Object.freeze([...SHIFTS,...RELIEF_SHIFTS]);
+const reliefCount=SHIFTS.length+RELIEF_SHIFTS.length;
+export const MISSIONS=Object.freeze([...SHIFTS,...RELIEF_SHIFTS,...FRONTIER_SHIFTS]);
 export const canExtend=s=>s.career?.stage===SHIFTS.length-1&&s.result==="complete";
-export const missionCount=s=>s.relief?MISSIONS.length:SHIFTS.length;
+export const canContinue=s=>s.career?.stage===reliefCount-1&&s.result==="complete"&&!!s.relief;
+export const missionCount=s=>s.frontier?MISSIONS.length:s.relief?reliefCount:SHIFTS.length;
 export const SPECIALTIES=Object.freeze({
   engineer:"Répare 16 points",synthetic:"Relève à 40 PV",pilot:"Économise 30 % de carburant",
   marine:"Cadence accrue",medic:"Soins de 12 PV",scout:"Portée de 28 m",survivor:"Dégâts reçus réduits de 25 %"
@@ -49,6 +55,10 @@ export function careerReady(s){
     case 2:return s.checked.includes(0)&&s.operations.phase==="complete";
     case 3:return incidentReady(s);
     case 4:return recoveryReady(s)&&s.relief?.phase==="delivered";
+    case 5:return stretcherReady(s);
+    case 6:return driverReady(s);
+    case 7:return gridReady(s);
+    case 8:case 9:return frontierReady(s);
     default:return false;
   }
 }
@@ -59,6 +69,10 @@ export function careerGoal(world,s){
   if(s.career.stage===0)return civilianTarget(world,s)??world.extraction;
   if(s.career.stage===3)return incidentGoal(s);
   if(s.career.stage===4)return recoveryReady(s)?convoyGoal(s):recoveryGoal(world,s);
+  if(s.career.stage===5)return stretcherGoal(world,s);
+  if(s.career.stage===6)return driverGoal(world,s);
+  if(s.career.stage===7)return gridGoal(world,s);
+  if(s.career.stage>=8)return frontierGoal(s);
   if(s.career.stage!==1)return null;
   const loader=s.vehicles.find(v=>v.kind==="loader");
   if(s.vehicles[s.seat]!==loader)return {...loader,label:"Rejoindre le Power Loader"};
@@ -156,13 +170,14 @@ export function careerReport(world,s){
 
 export function advanceCareer(world,s,extend=false){
   const report=careerReport(world,s);
-  if(!report||(extend?!canExtend(s):report.finished))return null;
+  if(!report)return null;
+  if(extend==="frontier"?!canContinue(s):extend===true?!canExtend(s):extend!==false||report.finished)return null;
   if(extend)report.income=baseIncome(s,report.log);
   const next=beginWorld(world);
   next.career=report.next;
   inheritSpecialists(world,s,next);
   inheritMorale(s,next);
-  if(next.career.stage>=3){
+  if(next.career.stage>=3&&next.career.stage<reliefCount){
     const rescued=next.career.stage===3?0:s.career.stage===3?s.incident.saved:s.relief.rescued;
     next.relief=beginRelief(rescued);
     if(s.career.stage===3&&report.log.won)restMorale(next,rescued);
@@ -172,6 +187,8 @@ export function advanceCareer(world,s,extend=false){
   for(const v of next.vehicles)v.maintenance={...s.vehicles.find(o=>o.kind===v.kind).maintenance};
   transferBase(s,next,report.income);
   inheritRecovery(world,s,next);
+  inheritGrid(world,s,next);
+  inheritFrontier(s,next,gridReserves(next));
   // The depot empties the transport at shift change. Keep the route clear on
   // subsequent visits, without spawning a parked vehicle on top of a reel.
   if(next.career.stage>=2)next.freight.blockers.forEach((c,i)=>{c.x=PASSAGE.x+6+2.5*i;});

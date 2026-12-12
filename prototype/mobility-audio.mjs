@@ -4,6 +4,9 @@ const RATE=24000;
 const RECIPES=Object.freeze({
   ductHiss:    {seconds:1.12,from:176,to:148,air:.42,body:.026,click:2},
   groundMotor: {seconds:1.36,from:59,to:74,air:.17,body:.24,click:2},
+  gridHum:     {seconds:1.55,from:96,to:100,air:.08,body:.23,click:2},
+  railMotor:   {seconds:1.48,from:236,to:163,air:.14,body:.14,click:2},
+  flightWhine: {seconds:1.74,from:132,to:166,air:.32,body:.16,click:2},
   rainGust:    {seconds:1.68,from:118,to:61,air:.36,body:.044,click:2},
   loaderStep:  {seconds:.22,from:110,to:44,air:.10,body:.38,click:.018},
   loaderGrip:  {seconds:.39,from:240,to:670,air:.16,body:.11,click:.28},

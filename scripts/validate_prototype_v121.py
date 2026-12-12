@@ -822,3 +822,4 @@ subprocess.run([sys.executable, str(ROOT / "scripts/validate_solo_v136.py")], cw
 subprocess.run([sys.executable, str(ROOT / "scripts/validate_career_v137.py")], cwd=ROOT, check=True)
 subprocess.run([sys.executable, str(ROOT / "scripts/validate_command_v138.py")], cwd=ROOT, check=True)
 subprocess.run([sys.executable, str(ROOT / "scripts/validate_relief_v139.py")], cwd=ROOT, check=True)
+subprocess.run([sys.executable, str(ROOT / "scripts/validate_frontier_v140.py")], cwd=ROOT, check=True)

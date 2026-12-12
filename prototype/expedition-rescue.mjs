@@ -32,14 +32,15 @@ function stationControl(job,members,crew,onAction){
   return block;
 }
 
-function interventionControl(action,onAction){
+export function interventionControl(action,onAction,group="recovery"){
   const button=document.createElement("button"),title=document.createElement("strong"),hint=document.createElement("small");
-  button.dataset.recovery=action.id;
+  button.dataset[group]=action.id;
+  if(group==="stretcher")button.dataset.patient=action.memberId||"";
   button.disabled=!action.enabled;
   title.textContent=action.label;
   hint.textContent=action.hint;
   button.append(title,hint);
-  button.onclick=()=>onAction(action.id);
+  button.onclick=()=>onAction(action.id,action.memberId);
   return button;
 }
 

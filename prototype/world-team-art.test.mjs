@@ -75,7 +75,9 @@ test("plan et mini-carte séparent les repères sans déplacer les points, le qu
   const s=beginWorld(hadley),zone=getZone(hadley,s.zone);
   const pins=(w,h,view)=>expeditionPins(hadley,s,zone,w,h,mapProjection(zone,w,h,view));
   for(const list of [pins(820,460),pins(164,140,{x:s.player.x,y:s.player.y,zoom:10})]){
-    assert.equal(list.length,15);
+    assert.equal(list.length,17);
+    assert.equal(list.filter(p=>p.kind==="grid").length,1);
+    assert.equal(list.filter(p=>p.kind==="stretcher-patient").length,1);
     assert.deepEqual(list.filter(p=>p.kind==="civilian").map(p=>p.point.route),["civilian-mina","civilian-ivo"]);
     assert.deepEqual(list.filter(p=>p.kind==="blocker").map(p=>p.point.id),["1","2","3"]);
     assert.equal(list.filter(p=>p.kind==="shelter").length,1);
@@ -112,4 +114,42 @@ test("le plan conserve la destination d’un ordre et masque un équipier perdu 
   assert.equal(expeditionPins(hadley,s,zone,640,380,projection).some(pin=>pin.kind==="marine"),false);
   assert.deepEqual(images(paint(ctx=>drawSquad(ctx,s,zone,camera,marine,true))),
     ["idle","service_pistol","idle","tracker_read"]);
+});
+
+test("les quatre mains suivent les poignées, le patient ne double pas son portrait",()=>{
+  const s=beginWorld(hadley),zone=getZone(hadley,s.zone),camera=cameraFor(zone,s,640,380);
+  const [a,b,patient]=s.squad.members;
+  for(const m of [a,b,patient])m.recruited=true;
+  patient.hp=0;
+  const bed=Object.assign(s.stretcher,{phase:"carry",x:s.player.x,y:s.player.y,patient:patient.id,carriers:[a.id,b.id]});
+  const render=()=>paint(ctx=>drawSquad(ctx,s,zone,camera,marine,true));
+  for(let i=0;i<8;i++){
+    bed.heading=i*Math.PI/4;
+    for(const [m,end] of [[a,1],[b,-1]]){
+      m.x=bed.x+end*1.47*Math.cos(bed.heading);
+      m.y=bed.y+end*1.47*Math.sin(bed.heading);
+      m.heading=bed.heading+(end===1?Math.PI:0);
+    }
+    const calls=render();
+    assert.deepEqual(images(calls),["idle","unarmed","idle","unarmed"]);
+    const grips=calls.filter(([op,x,y,r])=>op==="arc"&&r===.085);
+    assert.equal(grips.length,4);
+    for(const [,x,y] of grips)assert.ok(Math.abs(Math.hypot(x,y)-Math.hypot(.31,.34))<1e-8);
+  }
+  bed.phase="approach";
+  assert.deepEqual(images(render()),["idle","m41a","idle","service_pistol"]);
+});
+
+test("les destinations de l’APC et des deux appels conservent leurs coordonnées de navigation",()=>{
+  const s=beginWorld(hadley),zone=getZone(hadley,s.zone),projection=mapProjection(zone,600,420);
+  const pins=()=>expeditionPins(hadley,s,zone,600,420,projection);
+  s.career={stage:6,roster:{}};
+  assert.equal(pins().find(p=>p.kind==="driver-home").point.route,"driver-home");
+  s.driver.phase="convoy";
+  assert.equal(pins().find(p=>p.kind==="driver-east").point.x,1108);
+  s.driver.phase="idle";s.career.stage=8;s.frontier={phase:"choose"};
+  const routes=pins().filter(p=>p.kind.startsWith("frontier-"));
+  assert.deepEqual(routes.map(p=>p.point.route),["frontier-shelter","frontier-tower"]);
+  for(const p of routes)assert.equal(p.px,projection.ox+p.point.x*projection.scale);
+  assert.ok(Math.hypot(routes[0].x-routes[1].x,routes[0].y-routes[1].y)>=14);
 });

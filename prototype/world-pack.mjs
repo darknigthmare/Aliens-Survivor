@@ -31,10 +31,13 @@ const ducts={
   hive:[[33,41],[66,58],[90,25]],
   pilot:[[56,47]]
 };
+// These vents are only powered by the evacuation beacon on shift ten.
+export const BEACON_VENTS=[[1046,459],[1034,472],[1021,465],[1043,450],[1047,468]];
+const atBeacon=s=>s.career?.stage===9&&["hold","done"].includes(s.frontier?.phase);
 const motionKeys=["phase","facing","stride","remaining","heading"];
 const bodyKeys=["x","y","zone","kind","hp","heading","moving"];
-function validHunter(world,e){
-  if(!e||typeof e.zone!=="string"||!Object.hasOwn(ducts,e.zone)||e.kind!=="warrior"||!range(e.hp,45)||
+function validHunter(world,s,e){
+  if(!e||typeof e.zone!=="string"||(!Object.hasOwn(ducts,e.zone)&&!(atBeacon(s)&&e.zone==="lv426"))||e.kind!=="warrior"||!range(e.hp,45)||
      typeof e.moving!=="boolean"||!Number.isFinite(e.heading)||!Number.isFinite(e.x)||!Number.isFinite(e.y))return false;
   const zone=getZone(world,e.zone);
   if(!zone||blocked(zone,e.x,e.y,.32))return false;
@@ -53,7 +56,7 @@ export function restorePack(world,s,legacy){
   if(!fields(p,Object.keys(newPack(world)))||!getZone(world,p.zone)||
      !Number.isInteger(p.noise)||!range(p.noise,100)||!range(p.decay,.1)||!range(p.pressure,3)||
      !range(p.cooldown,COOLDOWN)||!Array.isArray(p.enemies)||p.enemies.length>(world.horde?0:LIMIT)||
-     !p.enemies.every(e=>validHunter(world,e)))return false;
+     !p.enemies.every(e=>validHunter(world,s,e)))return false;
   // A save immediately after a door transition still has the old zone's
   // trail. The next simulation step changes the shared listening sector.
   const zone=getZone(world,p.zone);
@@ -68,7 +71,17 @@ export function restorePack(world,s,legacy){
   if(w.kind==="operations")return !world.horde&&world.operations&&w.zone===world.operations.breaker.zone&&
     world.operations.vents.some(v=>w.x===v.x&&w.y===v.y);
   if(world.horde)return w.kind==="horde";
-  return w.kind==="ambush"&&p.enemies.length<LIMIT&&!!ducts[w.zone]?.some(([x,y])=>x===w.x&&y===w.y);
+  const exits=w.zone==="lv426"&&atBeacon(s)?BEACON_VENTS:ducts[w.zone];
+  return w.kind==="ambush"&&p.enemies.length<LIMIT&&!!exits?.some(([x,y])=>x===w.x&&y===w.y);
+}
+
+export function warnFrontier(world,s,index){
+  if(!atBeacon(s)||s.zone!=="lv426"||s.pack.warning||s.pack.enemies.length>=LIMIT)return;
+  for(let i=0;i<BEACON_VENTS.length;i++){
+    const [x,y]=BEACON_VENTS[(i+index)%BEACON_VENTS.length];
+    if(!safeArrival(s,getZone(world,s.zone),{x,y}))continue;
+    warn(s,x,y,"ambush");return;
+  }
 }
 
 function listenHere(s){

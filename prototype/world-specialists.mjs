@@ -184,7 +184,7 @@ export function advanceBonds(s,zone,dt){
 // proche, sans annuler les pertes enregistrées par une précédente sortie.
 export function specialistAid(s,zone){
   const team=s.squad.members,engineer=team[3],synthetic=team[4];
-  if(engineer&&present(s,engineer)&&!engineer.aid){
+  if(engineer&&present(s,engineer)&&!engineer.aid&&!s.stretcher?.carriers.includes(engineer.id)){
     let lowest=100,job;
     for(const v of s.vehicles){
       if(v.zone!==engineer.zone||v.airborne||Math.abs(v.speed)>.65||
@@ -199,8 +199,8 @@ export function specialistAid(s,zone){
       signalField(s,"power",engineer.x,engineer.y);
     }
   }
-  if(!synthetic||!present(s,synthetic)||synthetic.aid)return;
-  const fallen=team.filter(m=>available(s,m)&&!m.hp&&!m.aboard&&m.zone===s.zone&&
+  if(!synthetic||!present(s,synthetic)||synthetic.aid||s.stretcher?.carriers.includes(synthetic.id))return;
+  const fallen=team.filter(m=>available(s,m)&&m.id!==s.stretcher?.patient&&!m.hp&&!m.aboard&&m.zone===s.zone&&
     dist(m,synthetic)<=4&&clearSight(zone,synthetic,m));
   if(!fallen.length)return;
   const partner=bondStatus(s,synthetic).partner;

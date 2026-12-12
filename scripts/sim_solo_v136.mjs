@@ -1,6 +1,7 @@
 // node scripts/sim_solo_v136.mjs > data/solo-simulation.v136.json
 // node scripts/sim_solo_v136.mjs --command > data/command-horde.v138.json
 // node scripts/sim_solo_v136.mjs --relief > data/relief-horde.v139.json
+// node scripts/sim_solo_v136.mjs --frontier > data/frontier-horde.v140.json
 // Control-only expedition comparison, using the same walking loop in every case.
 // Set only the initial random seed. No health edits, jumps or free unlocks.
 import assert from "node:assert/strict";
@@ -12,7 +13,17 @@ import {hadleyHorde as world,chooseHorde,HORDE,onHordePad} from "../prototype/wo
 import {chooseChest,nearbyChest} from "../prototype/world-rewards.mjs";
 import {mobilize} from "../prototype/world-specialists.mjs";
 
-const relief=process.argv.includes("--relief"),command=relief||process.argv.includes("--command");
+const frontier=process.argv.includes("--frontier"),relief=frontier||process.argv.includes("--relief");
+const command=relief||process.argv.includes("--command");
+function checkFrontier(s,restored){
+  assert.equal(restored.frontierVersion,140);
+  for(const key of ["driver","grid","stretcher"]){
+    assert.ok(s[key],key);
+    assert.deepEqual(restored[key],s[key],key);
+  }
+  // La radio de campagne ne doit pas s’introduire dans les hordes libres.
+  for(const state of [s,restored])assert.ok(!Object.hasOwn(state,"frontier"));
+}
 const seeds=[11,7930,15849],formations=[null,"file","line","triangle"];
 function attempt(seed,formation,hz,defendPad=false,crew=formation?3:0){
   let s=beginWorld(world);
@@ -71,11 +82,14 @@ function attempt(seed,formation,hz,defendPad=false,crew=formation?3:0){
       assert.deepEqual(restored.horde,s.horde);
       if(command)for(const key of ["pack","defense","bonds"])assert.deepEqual(restored[key],s[key]);
       if(relief)for(const key of ["morale","recovery","incident"])assert.deepEqual(restored[key],s[key]);
+      if(frontier)checkFrontier(s,restored);
       history.push([Math.round(s.time),h.level,s.hp,...s.squad.members.filter(m=>m.recruited).map(m=>m.hp)]);
       s=restored;checkpoints++;
     }
   }
-  assert.ok(decodeWorld(encodeWorld(s),world));
+  const end=decodeWorld(encodeWorld(s),world);
+  assert.ok(end);
+  if(frontier)checkFrontier(s,end);
   return {seed,formation,...(command?{crew}:{}),hz,result:s.result,seconds:Math.round(s.time),level:s.horde.level,
     ...(relief?{autonomousRevives:s.morale.saved,team:s.squad.members.filter(m=>m.recruited).map(m=>({
       role:m.id,hp:m.hp,...s.morale.crew[m.id],metresToPlayer:+Math.hypot(m.x-s.player.x,m.y-s.player.y).toFixed(2)
@@ -96,9 +110,10 @@ for(const hz of [30,60])for(const seed of seeds)for(const formation of formation
 const retries=rows.filter(r=>r.result==="playing").map(r=>attempt(r.seed,r.formation,r.hz,true,r.crew));
 const extra=command?["world-specialists","world-base","world-defense","world-pack","world-contacts"]:[];
 if(relief)extra.push("world-incident","world-recovery","world-morale","world-maintenance","world-relief");
+if(frontier)extra.push("world-driver","world-grid","world-stretcher","world-frontier","world-career","world-civilians");
 const hashes=Object.fromEntries(["world-squad","world-engine","world-horde","world-freight","world-vehicles",...extra].map(name=>
   [name,createHash("sha256").update(readFileSync(new URL("../prototype/"+name+".mjs",import.meta.url))).digest("hex")]));
-console.log(JSON.stringify({version:relief?"1.39":command?"1.38":"1.36",node:process.version,hashes,
+console.log(JSON.stringify({version:frontier?"1.40":relief?"1.39":command?"1.38":"1.36",node:process.version,hashes,
   method:"Expédition de survie de Hadley. Même trajet à pied sur trois graines, en solo puis avec "+
     (command?"trois ou six recrues":"les trois volontaires")+" en ordre Suivre. Premier choix de niveau ou de coffre. Secours à portée. Reprise depuis une vraie sauvegarde toutes les trois minutes.",
   limits:"Simulation avec accès aux positions des contacts. Aucun soin injecté. Les fréquences indiquent les pas de simulation par seconde. Aucun rendu ni joueur humain.",

@@ -29,6 +29,27 @@
     <button id="pause" aria-label="Menu de pause (Échap)" title="Menu de pause (Échap)"><i class="pause-icon" aria-hidden="true"></i></button>
   </nav>
   <aside class="transmissions" aria-label="Transmissions">
+    <div id="frontier-status" hidden>
+      <label for="frontier-value"><strong id="frontier-title"></strong><b id="frontier-count"></b></label>
+      <progress id="frontier-value" max="1" value="0"></progress>
+      <span id="frontier-hint"></span>
+    </div>
+    <div id="stretcher-status" class="field-task" hidden>
+      <div><strong id="stretcher-title"></strong><b id="stretcher-count"></b></div>
+      <progress id="stretcher-meter" aria-label="Stabilité du brancard" max="100" value="100"></progress>
+      <span id="stretcher-instruction"></span>
+    </div>
+    <div id="driver-status" class="field-task" hidden>
+      <strong id="driver-title"></strong> <span id="driver-instruction"></span>
+    </div>
+    <div id="grid-status" class="field-task" hidden>
+      <strong id="grid-title"></strong> <span id="grid-hint"></span>
+      <div id="grid-cells" hidden>
+        <label><span id="circuit-0"></span><progress id="circuit-meter-0" max="100"></progress></label>
+        <label><span id="circuit-1"></span><progress id="circuit-meter-1" max="100"></progress></label>
+        <label><span id="circuit-2"></span><progress id="circuit-meter-2" max="100"></progress></label>
+      </div>
+    </div>
     <div id="convoy-status" hidden>
       <label for="convoy-value"><strong id="convoy-title"></strong><b id="convoy-count"></b></label>
       <progress id="convoy-value" max="100" value="0"></progress>
@@ -161,6 +182,8 @@
     <p id="civilian-controls" hidden>À pied, lisez les balises ambrées puis secourez les civils en vue à moins de 2,8 m. Escortez-les jusqu’à l’abri vert. Ils peuvent embarquer à l’arrêt dans les transports. Revenez à pied et évacuez chaque civil à moins de 5 m de l’abri. Relevez les blessés au passage.</p>
     <p id="morale-controls" hidden>Sélectionnez une recrue pour consulter son moral et son stress. L’entraide favorise les soins. En campagne, le repos aux dortoirs réduit le stress et relève le moral selon le niveau de la salle. À l’extraction, restez à pied sur la plateforme. Un équipier en mode Suivre peut relever un blessé à moins de 35 m, une fois par personne et par sortie.</p>
     <p id="incident-controls" hidden>Sur la piste est, lisez la balise à pied. Isolez la fuite et éteignez le feu. Brisez le capot et remettez l’ascenseur sous tension. Rappelez la cabine, attendez 6 s, ouvrez puis escortez les occupants jusqu’à l’abri. Confirmez leur évacuation sur place.</p>
+    <p id="field-aid-controls" hidden>Dans Secours, ouvrez Brancard pour prendre en charge un blessé ou Conduite pour confier l’APC à un équipier. Sur la piste, la commande d’action permet de stabiliser le blessé après un choc. En véhicule, le frein ou une direction vous rend le volant.</p>
+    <p id="grid-controls" hidden>Au réseau nord, lancez le diagnostic à pied. Fermez les sas et réparez les relais avant que les circuits tombent à zéro. La galerie sud relie les trois cellules même quand les sas sont fermés.</p>
     <p id="pilot-controls"></p>
     <p>Pour l’entretien, descendez près du véhicule arrêté et ouvrez Escouade. H ou LT / L2 traite d’abord les pannes, puis l’énergie et les réparations.</p>
     <p id="loader-controls" hidden>Avec le Power Loader, placez-vous face à une charge à 3,3 m ou moins. Immobilisez-vous puis utilisez Interagir. Livrez les caisses à moins de 3 m du quai pour y obtenir des soins à pied. Déplacez les bobines sur le côté pour libérer le passage sud. Face à un transport arrêté au sol, Interagir charge ou décharge sa soute.</p>
@@ -180,6 +203,10 @@
   </section>
   <section id="recovery-panel" hidden aria-labelledby="recovery-title">
     <div class="defense-head"><div><h3 id="recovery-title">Équipage et dépannage</h3><p id="recovery-summary"></p></div><button id="recovery-back">Retour aux ordres</button></div>
+    <div id="aid-tools" hidden>
+      <button id="stretcher-open" aria-controls="stretcher-panel">Brancard<small id="stretcher-brief"></small></button>
+      <button id="driver-open" aria-controls="driver-panel">Conduite<small id="driver-brief"></small></button>
+    </div>
     <p id="recovery-hint"></p>
     <p id="recovery-feedback" role="status"></p>
     <div id="recovery-stations"></div>
@@ -187,6 +214,32 @@
     <div id="recovery-actions"></div>
     <button id="recovery-guide" hidden></button>
     <p class="squad-hint" id="recovery-controls"></p>
+  </section>
+  <section id="stretcher-panel" class="aid-panel" hidden aria-labelledby="stretcher-heading">
+    <div class="defense-head">
+      <div><h3 id="stretcher-heading">Transport médical</h3><p id="stretcher-summary"></p></div>
+      <button id="stretcher-back">Retour aux secours</button>
+    </div>
+    <p id="stretcher-hint" class="aid-hint"></p>
+    <p id="stretcher-feedback" class="aid-feedback" role="status"></p>
+    <div id="stretcher-actions" class="aid-actions"></div>
+    <button id="stretcher-guide" class="aid-guide" hidden></button>
+    <p id="stretcher-controls" class="squad-hint"></p>
+  </section>
+  <section id="driver-panel" class="aid-panel" hidden aria-labelledby="driver-heading">
+    <div class="defense-head">
+      <div><h3 id="driver-heading">Conduite et escorte</h3><p id="driver-summary"></p></div>
+      <button id="driver-back">Retour aux secours</button>
+    </div>
+    <p id="driver-hint" class="aid-hint"></p>
+    <p id="driver-feedback" class="aid-feedback" role="status"></p>
+    <div class="driver-selection">
+      <label for="driver-member">Conducteur</label>
+      <select id="driver-member" aria-describedby="driver-help"></select>
+      <small id="driver-help"></small>
+    </div>
+    <div id="driver-actions" class="aid-actions"></div>
+    <p id="driver-controls" class="squad-hint"></p>
   </section>
   </div>
 </dialog>
@@ -276,6 +329,12 @@
     <ol id="career-track" aria-label="Sorties"></ol>
     <p id="career-brief"></p>
     <p id="career-relief" hidden></p>
+    <aside id="career-story" hidden>
+      <h3 id="career-story-title"></h3>
+      <p id="career-story-line"></p>
+      <div id="career-story-ledger"></div>
+      <details id="career-calls"><summary>Journal radio</summary><ol></ol></details>
+    </aside>
     <p id="career-risk">Une perte est définitive pour cette campagne. Relevez les équipiers à terre et rassemblez l’équipe à moins de 7 m, en vue, avant d’extraire. Un retardataire revient blessé.</p>
     <div class="career-heading"><h3>État du personnel</h3><span id="career-stores"></span></div>
     <div id="career-roster"></div>
@@ -292,6 +351,7 @@
       <button class="primary" id="career-launch">Commencer la campagne</button>
       <button class="primary" id="career-advance" hidden>Sortie suivante</button>
       <button class="primary" id="career-extend" hidden>Accepter la relève</button>
+      <button class="primary" id="career-frontier" hidden>Répondre à Sacha</button>
     </div>
   </footer>
 </dialog>

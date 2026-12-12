@@ -223,7 +223,7 @@ export function spatialDetail(name,pan=0,strength=0){
     const call=playFieldSound(name,pan,strength);
     if(call){
       detail={...call,name};
-      nextDetail=now+(name==="groundMotor"?1.5:name==="ductHiss"?2.45:3.8);
+      nextDetail=now+(name==="groundMotor"?1.5:name==="ductHiss"?2.45:name==="rainGust"?3.8:1.9);
     }
   }
 }

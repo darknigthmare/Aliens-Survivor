@@ -25,7 +25,7 @@ const sites=[hadley,hadleyHorde,...otherWorlds].filter(w=>{
   return field.morale;
 }).map(w=>w.id);
 console.log(JSON.stringify({reliefVersion:s.reliefVersion, initialShifts:missionCount(s),
-  missions:MISSIONS.map(m=>m.title), stances:Object.keys(STANCES),
+  missions:MISSIONS.slice(0,5).map(m=>m.title), stances:Object.keys(STANCES),
   stations:Object.keys(s.recovery.stations),sides:Object.keys(s.recovery.sides),
   liftSeconds:INCIDENT.liftTime,sites,
   transport:{loadRadius:TRANSFER.radius,dropRadius:TRIAGE.radius,

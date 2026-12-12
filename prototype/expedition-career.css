@@ -83,3 +83,41 @@
   #career-panel #career-brief{margin-block:.45rem;font-size:.88rem}
   #career-risk{font-size:.81rem}
 }
+
+/* A fifth debrief stays complete until the player accepts the call. */
+#career-frontier:disabled{display:none}
+#career-track li:nth-child(10)::before{content:"10"}
+#career-track li.past:nth-child(10)::before{content:"10  ✓"}
+#career-track:has(li:nth-child(10)) li:nth-child(-n+5){font-size:0;padding:.28rem .7rem}
+#career-track:has(li:nth-child(10)) li:nth-child(-n+5)::before{margin:0}
+#career-story{
+  margin:.7rem 0;padding:.9rem 1rem;border:1px solid #47716a;border-left:3px solid #99d3bb;
+  background:linear-gradient(115deg,#153331dd,#0a1c20d9);color:#e5f5ec}
+#career-story h3{font-size:1.04rem;line-height:1.2;color:#b9f1d8}
+#career-story h3::before{
+  content:"";display:inline-block;width:15px;height:12px;margin-right:.55rem;
+  background:linear-gradient(90deg,currentColor 0 16%,transparent 16% 28%,currentColor 28% 44%,transparent 44% 56%,currentColor 56% 72%,transparent 72% 84%,currentColor 84%);
+  clip-path:polygon(0 40%,24% 40%,24% 0,50% 0,50% 22%,78% 22%,78% 42%,100% 42%,100% 67%,78% 67%,78% 85%,50% 85%,50% 100%,24% 100%,24% 70%,0 70%)}
+#career-story #career-story-line{font-size:.92rem;line-height:1.5;margin-top:.34rem}
+#career-story-ledger:not(:empty){display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.75rem}
+#career-story-ledger span{font:.77rem/1.5 var(--mono);padding:.26rem .46rem;background:#061719bf;border:1px solid #88b8af40;color:#d0eae0}
+#career-calls{margin-top:.65rem;color:#c1d5cd;font-size:.85rem}
+#career-calls summary{cursor:pointer;padding:.33rem 0}
+#career-calls ol{line-height:1.5;padding:.45rem .2rem .2rem 1.65rem;list-style-type:decimal-leading-zero}
+#career-calls li::marker{font:.75rem var(--mono);color:#8eaaa4}
+#frontier-status{border-left-color:#a1e2c4;line-height:1.35}
+#frontier-status label{display:flex;justify-content:space-between;align-items:center;gap:.52rem;color:#d2f3e5}
+#frontier-status b{font:600 .85em var(--mono);white-space:nowrap}
+#frontier-status progress{margin:.4rem 0}
+#frontier-hint{color:#d2e0dd;font-size:.94em}
+#frontier-status.warning{border-left-color:#f8bc74;--gauge:#ecc081}
+#frontier-status.warning label{color:#f9cc91}
+@media(max-width:720px),(max-height:490px){
+  #career-track:has(li:nth-child(10)) li:nth-child(-n+5){display:none}
+  #career-track:has(li:nth-child(10)){counter-reset:sortie 5}
+  #career-story{padding:.68rem}
+  #career-story h3{font-size:.95rem}
+  #career-story #career-story-line{font-size:.85rem}
+  .transmissions #frontier-status{padding:.4rem .6rem;font-size:.76rem}
+  .transmissions:has(#frontier-status:not([hidden])) #pack-warning:not(.imminent){display:none}
+}

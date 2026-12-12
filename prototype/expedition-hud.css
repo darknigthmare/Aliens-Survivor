@@ -384,11 +384,21 @@ input[type=range] { width: 100%; }
   background:linear-gradient(to right,currentColor var(--noise),#415655 var(--noise));
 }
 #noise-status.loud{color:#ffb780}
-.transmissions :is(#field-radio,#pack-warning,#incident-status){
+.transmissions :is(#field-radio,#pack-warning,#incident-status,.field-task){
   font-size:.8rem;line-height:1.35;padding:.42rem .62rem;background:#081619ed;
 }
 .transmissions #pack-warning{font:600 .74rem/1.4 var(--mono);color:var(--signal)}
-.transmissions #pack-warning.imminent,.transmissions #incident-status.danger{color:#ffbc9b;border-color:#ff9268}
+.transmissions #pack-warning.imminent,.transmissions #incident-status.danger,.transmissions .field-task.danger{color:#ffbc9b;border-color:#ff9268;--gauge:#ff9268}
+.transmissions .field-task{border-color:#9dd8c9}
+.transmissions .field-task strong{font:600 .72rem/1.35 var(--mono);color:#abebd9;margin-right:.45em}
+.transmissions .field-task.danger strong{color:#ffbc9b}
+#stretcher-status>div{display:flex;align-items:baseline;justify-content:space-between}
+#stretcher-count{white-space:nowrap;font:.72rem var(--mono)}
+#stretcher-meter{margin:.28rem 0}
+#grid-cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-top:.3rem}
+#grid-cells label{font:500 .68rem var(--mono);color:#e2eee2;white-space:nowrap}
+#grid-cells progress{margin-top:.18rem;--gauge:#9ed3c3}
+#grid-cells .low{--gauge:#ff9268}
 .transmissions #incident-title{display:inline-block;margin-right:.65em;color:var(--signal);font:600 .72rem/1.35 var(--mono)}
 .transmissions .danger #incident-title{color:#ffbc9b}
 .transmissions #field-radio{border-color:#9dd8c9}
@@ -482,16 +492,16 @@ input[type=range] { width: 100%; }
     left:var(--left);transform:none;
     width:calc(100% - var(--left) - var(--right) - 125px);
   }
-  .transmissions:has(:is(#field-radio,#pack-warning,#incident-status):not([hidden])){left:var(--left);width:min(90vw,22rem)}
-  .transmissions:not(:has(#horde-status:not([hidden]))):has(:is(#field-radio,#pack-warning,#incident-status):not([hidden])){top:calc(var(--top) + 11.6rem)}
+  .transmissions:has(:is(#field-radio,#pack-warning,#incident-status,.field-task):not([hidden])){left:var(--left);width:min(90vw,22rem)}
+  .transmissions:not(:has(#horde-status:not([hidden]))):has(:is(#field-radio,#pack-warning,#incident-status,.field-task):not([hidden])){top:calc(var(--top) + 11.6rem)}
 }
 @media(max-height:520px) and (min-width:621px){
   #squad-panel:has(#base-open:not([hidden])) #squad-summary{position:static}
   #field-tools{padding-top:.42rem}
   #field-tools button small{display:inline-block;margin-left:.65rem}
-  .transmissions :is(#field-radio,#pack-warning,#incident-status,#incident-title),#radio-speaker{font-size:.68rem}
-  .transmissions :is(#field-radio,#pack-warning,#incident-status){padding:.23rem .44rem}
-  .field:has(#tracker-readout:not([hidden])) .transmissions:has(:is(#horde-status,#uplink,#incident-status):not([hidden])) :is(#pack-warning,#field-radio){
+  .transmissions :is(#field-radio,#pack-warning,#incident-status,#incident-title,.field-task,.field-task strong),#radio-speaker{font-size:.68rem}
+  .transmissions :is(#field-radio,#pack-warning,#incident-status,.field-task){padding:.23rem .44rem}
+  .field:has(#tracker-readout:not([hidden])) .transmissions:has(:is(#horde-status,#uplink,#incident-status,.field-task):not([hidden])) :is(#pack-warning,#field-radio){
     max-width:calc(100% - 120px);overflow-wrap:anywhere;
   }
   .defense-head{margin:.32rem 0}
@@ -501,4 +511,43 @@ input[type=range] { width: 100%; }
   #recovery-stations label{padding:.36rem .46rem;gap:.19rem}
   #recovery-stations select{min-height:32px;padding:.2rem .42rem}
   #squad-panel [data-stance]{font-size:.8rem}
+}
+
+/* Secours. Chaque commande conserve son aide, y compris si elle est indisponible. */
+#aid-tools,.aid-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.42rem;margin:.7rem 0}
+#squad-panel #aid-tools button{border-left:2px solid #93d4c3;background:#152f30;color:#c5f3e8}
+#squad-panel #aid-tools #driver-open{border-left-color:#e1c393;background:#302a21;color:#f6d29a}
+#squad-panel #aid-tools button:hover{background:#23413d}
+#aid-tools button,.aid-actions button{text-align:left}
+#squad-panel #driver-heading,#squad-panel #stretcher-heading{margin:0 0 .28rem;color:#c5f3e8}
+.aid-panel :is(p,small){font-size:.81rem;line-height:1.42;color:#c3d6d1}
+.aid-panel .defense-head p{font:.76rem/1.4 var(--mono);text-wrap:balance}
+.aid-panel .defense-head button{flex-shrink:0}
+.aid-panel .aid-hint{background:#152c34;color:#dcf0e8;border-left:2px solid #729eaf;padding:.52rem .68rem}
+.aid-panel .aid-feedback:not(:empty){border-left:2px solid #e3bd78;background:#332c1e;color:#ffe0a6;padding:.52rem .68rem;margin-top:.36rem}
+.aid-panel .squad-hint{border-top:1px solid var(--line);margin-top:.7rem;padding:.65rem 0}
+.aid-panel .aid-guide{width:100%;border-color:#96794e;color:#ffe1a3}
+.aid-actions button{border-top:2px solid #89cdbd;background:#112629}
+.aid-actions button:disabled{opacity:.74;border-top-color:#506065;background:#0d1d1f}
+.aid-actions button:is([data-stretcher="cancel"],[data-driver="stop"]):enabled{border-color:#b9866a;color:#ffcbab}
+.aid-actions button:only-child{grid-column:1/-1}
+.driver-selection{display:grid;grid-template-columns:auto minmax(9rem,28%) 1fr;align-items:center;gap:.74rem;background:#0c1a1e;border:1px solid var(--line);padding:.55rem .68rem;margin-top:.65rem}
+.driver-selection label{font-weight:600}
+#driver-member{min-width:0;width:100%;min-height:40px;padding:.42rem .5rem}
+.driver-selection small{font-size:.76rem}
+@media(max-width:620px){
+  .aid-panel .defense-head button{font-size:.72rem}
+  .aid-panel .defense-head p{font-size:.7rem}
+  .driver-selection{grid-template-columns:auto 1fr;gap:.28rem .6rem}
+  .driver-selection small{grid-column:1/-1}
+  #driver-member{font-size:1rem}
+  #squad-panel #aid-tools button small{font-size:.71rem}
+}
+@media(max-height:520px) and (min-width:621px){
+  .aid-actions{grid-template-columns:repeat(auto-fit,minmax(12rem,1fr))}
+  .driver-selection{padding:.32rem .48rem;margin-top:.42rem}
+  #driver-member{min-height:32px;padding:.2rem .42rem}
+  #aid-tools,.aid-actions{gap:.3rem;margin:.42rem 0}
+  #squad-panel #aid-tools small{display:inline-block;margin-left:.72rem}
+  .aid-panel :is(.aid-hint,.aid-feedback:not(:empty)){padding:.25rem .4rem}
 }

@@ -83,14 +83,16 @@ export function drawHadleyLight(ctx,s,zone,c,sky,scenery=zone){
   const r=Math.max(c.w,c.h)*.74;
   const shade=ctx.createRadialGradient(p.x,p.y,Math.min(3,r*.25),p.x,p.y,r);
   shade.addColorStop(0,"#081d2800");shade.addColorStop(1,"#05101e");
-  ctx.globalAlpha=out?.28+sky.rain*.31:power?.45:.64;
+  // Le passage d'un nuage éteint doucement la lumière diffuse et accentue
+  // les projecteurs. La zone centrale et les acteurs restent lisibles.
+  ctx.globalAlpha=out?.23+sky.rain*.31+.12*sky.cloud:power?.45:.64;
   ctx.fillStyle=shade;ctx.fillRect(c.x,c.y,c.w,c.h);ctx.globalAlpha=1;
   if(out)drawMist(ctx,c,sky);
   for(const item of scenery.props){
     if(!near(item,c,9))continue;
     const {x,y,kind}=item;
     if(kind==="workLight"){
-      bloom(ctx,x,y,7.8,5.6,"#ffc879",.27);
+      bloom(ctx,x,y,7.8,5.6,"#ffc879",.25+.13*sky.cloud);
       bloom(ctx,x,y,.81,.56,"#ffefbb",.59);
       bloom(ctx,x,y+1.67,.31,2.4,"#ffe3aa",.17);
     }else if(kind==="beacon"||kind==="operationsBreaker"){

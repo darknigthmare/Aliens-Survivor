@@ -12,12 +12,16 @@ import {civilianVehicle,newCivilians,restoreCivilians,nearbyCivilian,interactCiv
 import {careerReady,careerGoal,validCareer,extractionLabel} from "./world-career.mjs";
 import {newBonds,restoreSpecialists,pilotEconomy} from "./world-specialists.mjs";
 import {newDefense,restoreDefense,defenseBlocked,defenseShields,doorSealed,defenseAction,stepDefense} from "./world-defense.mjs";
-import {newPack,restorePack,stepPack,packTarget} from "./world-pack.mjs";
+import {newPack,restorePack,stepPack,packTarget,warnFrontier} from "./world-pack.mjs";
 import {restoreBase,stepBase} from "./world-base.mjs";
 import {newMorale,restoreMorale} from "./world-morale.mjs";
 import {newRecovery,restoreRecovery,recoveryDrive,nearbyRecovery,recoveryAction,stepRecovery} from "./world-recovery.mjs";
 import {newIncident,restoreIncident,nearbyIncident,interactIncident,incidentBlocked,stepIncident} from "./world-incident.mjs";
 import {stepConvoy,validRelief} from "./world-relief.mjs";
+import {newDriver,restoreDriver,driverInput,stepDriver,driverLeave} from "./world-driver.mjs";
+import {nearbyFrontier,frontierAction,stepFrontier,validFrontier} from "./world-frontier.mjs";
+import {newGrid,restoreGrid,stepGrid,nearbyGrid,gridAction,gridBlocked,gridReserves} from "./world-grid.mjs";
+import {newStretcher,restoreStretcher,stepStretcher,stretcherActive,stretcherSpeed,nearbyStretcher,stretcherAction} from "./world-stretcher.mjs";
 import {newSquad,restoreSquad,squadVehicle,stepSquad,nearbySquad,commandSquad} from "./world-squad.mjs";
 import {WARRIOR, WARRIOR_DIRECTIONS, TICK, initialWarriorMotion, warriorDirection} from "./core.mjs";
 import {HORDE,hordeState,stepHorde,validHorde,migrateHorde,hordeChoosing,onHordePad} from "./world-horde.mjs";
@@ -109,7 +113,7 @@ export function clearSight(zone,a,b) {
 function slide(zone,body,dx,dy,radius,s) {
   const clear=(x,y)=>!blocked(zone,x,y,radius)&&(!s?.freight||!freightBlocked(s,zone,x,y,radius))&&
     (!s?.defense||body===s.player||!defenseBlocked(s,zone,x,y,radius))&&
-    (!s?.incident||!incidentBlocked(s,zone,x,y,radius));
+    (!s?.incident||!incidentBlocked(s,zone,x,y,radius))&&(!s?.grid||!gridBlocked(s,zone,x,y,radius,body));
   if (clear(body.x+dx,body.y)) body.x+=dx;
   if (clear(body.x,body.y+dy)) body.y+=dy;
 }
@@ -125,8 +129,10 @@ export function beginWorld(world) {
   const squad=newSquad(world),freight=newFreight(world),civilians=newCivilians(world);
   const bonds=newBonds(world),defense=newDefense(world),pack=newPack(world);
   const morale=newMorale(world,{squad}),recovery=newRecovery(world),incident=newIncident(world);
+  const driver=newDriver(world),grid=newGrid(world),stretcher=newStretcher(world);
   return {version:1,accessVersion:WORLD_ACCESS_VERSION,worldId:world.id,zone,player:{x,y,heading:0,travelHeading:0,stride:0,moving:false},
     hp:100,seat:-1,trackerOn:false,time:0,tick:0,cooldown:0,hurt:0,shotAt:-100,vehicles:world.vehicles.map(makeVehicle),
+    frontierVersion:140,...(driver?{driver}:{}),...(grid?{grid}:{}),...(stretcher?{stretcher}:{}),
     reliefVersion:139,...(morale?{morale}:{}),...(recovery?{recovery}:{}),...(incident?{incident}:{}),
     commandVersion:138,...(bonds?{bonds}:{}),...(defense?{defense}:{}),...(pack?{pack}:{}),
     fieldVersion:FIELD_VERSION,soloVersion:SOLO_VERSION,...(squad?{squad}:{}),...(freight?{freight}:{}),...(civilians?{civilians}:{}),
@@ -156,6 +162,8 @@ export function decodeWorld(text, world) {
   const legacy=!Object.hasOwn(s,"soloVersion"),pre137=!Object.hasOwn(s,"fieldVersion"),pre138=!Object.hasOwn(s,"commandVersion");
   if(pre138?["base","bonds","defense","pack"].some(k=>Object.hasOwn(s,k)):s.commandVersion!==138)return null;
   const pre139=!Object.hasOwn(s,"reliefVersion");
+  const pre140=!Object.hasOwn(s,"frontierVersion");
+  if(pre140?["driver","stretcher","grid","frontier"].some(k=>Object.hasOwn(s,k))||s.career?.stage>=5:s.frontierVersion!==140)return null;
   if(pre139?["morale","recovery","incident","relief"].some(k=>Object.hasOwn(s,k))||s.career?.stage>=3:s.reliefVersion!==139)return null;
   if ((pre137?Object.hasOwn(s,"career"):s.fieldVersion!==FIELD_VERSION) ||
       (!legacy && s.soloVersion!==SOLO_VERSION) || (legacy && Object.hasOwn(s,"squad")) ||
@@ -226,6 +234,9 @@ export function decodeWorld(text, world) {
   if(!restoreSquad(world,s,legacy)||!restoreCivilians(world,s,pre137)||!restoreSpecialists(world,s,pre138)||
      !validCareer(world,s)||!restoreMorale(world,s,pre139)||!restoreRecovery(world,s,pre139)||!restoreIncident(world,s,pre139)||
      !validRelief(s)||!restoreDefense(world,s,pre138)||!restorePack(world,s,pre138)||!restoreBase(world,s,pre138))return null;
+  if(!restoreDriver(world,s,pre140)||!restoreGrid(world,s,pre140)||!restoreStretcher(world,s,pre140)||
+     !validFrontier(s,gridReserves(s)))return null;
+  s.frontierVersion=140;
   s.reliefVersion=139;
   s.commandVersion=138;
   s.fieldVersion=FIELD_VERSION;
@@ -249,7 +260,7 @@ function groundBlocked(zone,s,v,walking=false){
   // to board another vehicle. Ground crates never obstruct a walking route.
   const load=v.kind==="loader"?null:heldCrate(s);
   const test=(x,y,r)=>blocked(zone,x,y,r)||freightBlocked(s,zone,x,y,r)||
-    (walking&&incidentBlocked(s,zone,x,y,r))||
+    (walking&&(incidentBlocked(s,zone,x,y,r)||gridBlocked(s,zone,x,y,r)))||
     !!(load && Math.hypot(load.x-x,load.y-y)<r+LOADER_LOAD.radius);
   if(s.freight)test.obstacles=freightObstacles(s,zone);
   if(load)test.cargo=load;
@@ -258,12 +269,14 @@ function groundBlocked(zone,s,v,walking=false){
 
 export function boardOrLeave(world,s) {
   if (s.result!=="playing" || hordeChoosing(s)) return "";
+  if(stretcherActive(s))return "Terminez ou interrompez le portage.";
   const v=activeVehicle(s), zone=getZone(world,s.zone);
   if (v) {
     const exit=findExit(v,zone,groundBlocked(zone,s,v,true),s.vehicles);
     if (!exit) return v.airborne?"Posez le dropship avant de descendre.":"Immobilisez le véhicule près d’un espace dégagé.";
     Object.assign(s.player,exit,{moving:false,heading:v.heading,travelHeading:v.heading});
     s.seat=-1;v.flash=0;
+    if(s.driver)driverLeave(s);
     if(s.recovery)s.recovery.tow=null;
     if(s.relief)s.relief.elapsed=0;
     squadVehicle(world,s);
@@ -300,6 +313,16 @@ export function nearbyAction(world,s) {
   if(s.result!=="playing" || hordeChoosing(s))return;
   if(activeVehicle(s)?.kind==="loader")return nearbyRecovery(world,s)??freightAction(world,s);
   const choices=[];
+  if(s.seat<0){
+    const care=s.stretcher&&nearbyStretcher(world,s);
+    if(care)choices.push(care);
+    const cell=s.grid&&nearbyGrid(world,s);
+    if(cell)choices.push(cell);
+  }
+  if(s.frontier&&s.seat<0){
+    const radio=nearbyFrontier(s);
+    if(radio)choices.push(radio);
+  }
   if(s.incident&&s.seat<0){
     const event=nearbyIncident(world,s);
     if(event)choices.push(event);
@@ -340,6 +363,10 @@ export function nearbyAction(world,s) {
 export function interact(world,s) {
   if (s.result!=="playing" || hordeChoosing(s)) return "";
   const action=nearbyAction(world,s);
+  if(action?.type==="stretcher")return stretcherAction(world,s,action.id,action.memberId);
+  if(action?.type==="grid")return gridAction(world,s,action.id);
+  if(stretcherActive(s)&&["portal","extract","hordeExtract"].includes(action?.type))return "Terminez ou interrompez le portage.";
+  if(action?.type==="frontier")return frontierAction(s);
   if(action?.type==="recovery")return recoveryAction(world,s,action.id);
   if(action?.type==="incident")return interactIncident(world,s);
   if(activeVehicle(s)?.kind==="loader"||action?.type==="supply")return useFreight(world,s);
@@ -550,6 +577,7 @@ export function stepWorld(world,s,input,dt) {
   const contacts=s.pack?.enemies.length?s.enemies.concat(s.pack.enemies):s.enemies;
   const nearby=contacts.filter(e=>e.zone===zone.id && e.hp>0 && distance(e,actor(s))<65);
   if (v) {
+    if(s.driver)input=driverInput(world,s,input,dt);
     const load=v.kind==="loader" && heldCrate(s);
     const stride=v.stride, speed=Math.abs(v.speed),fuelBefore=v.maintenance.fuel;
     const bullet=stepVehicle(v,{forward:input.forward||0,turn:input.turn||0,fire:!!input.fire,
@@ -567,7 +595,7 @@ export function stepWorld(world,s,input,dt) {
     const dx=input.x||0,dy=input.y||0,len=Math.max(1,Math.hypot(dx,dy));
     // BL-COH-05 (v1.23): « Pas feutrés » is a one-sector modifier (zone.quietSector), never a whole-mode rule.
     const quiet=!!zone.quietSector && !!input.quiet;
-    const oldX=p.x,oldY=p.y, speed=quiet?1.9:zone.airWells?(input.sprint?3.8:3.05):input.sprint?7:4.5;
+    const oldX=p.x,oldY=p.y,speed=Math.min(stretcherSpeed(s),quiet?1.9:zone.airWells?(input.sprint?3.8:3.05):input.sprint?7:4.5);
     slide(zone,p,dx/len*speed*dt,dy/len*speed*dt,RADIUS,s);
     const travel=Math.hypot(p.x-oldX,p.y-oldY);
     p.moving=travel>0.0001;
@@ -600,6 +628,7 @@ export function stepWorld(world,s,input,dt) {
   }
   if(s.pack && s.result==="playing")stepPack(world,s,input,dt);
   if(s.squad && s.result==="playing")stepSquad(world,s,dt);
+  if(s.stretcher&&s.result==="playing")stepStretcher(world,s,dt);
   if(s.civilians && s.result==="playing")stepCivilians(world,s,dt);
   advanceShots(s,zone,dt);
   for(const e of nearby){
@@ -638,7 +667,10 @@ export function stepWorld(world,s,input,dt) {
   }
   if(s.defense&&s.result==="playing")stepDefense(world,s,dt);
   if(s.incident&&s.result==="playing")stepIncident(world,s,dt);
+  if(s.grid&&s.result==="playing")stepGrid(world,s,dt);
   if(s.recovery&&s.result==="playing")stepRecovery(world,s,dt);
+  if(s.driver&&s.result==="playing")stepDriver(world,s,dt);
+  if(s.frontier&&s.result==="playing")stepFrontier(world,s,dt,warnFrontier);
   if(s.relief&&s.result==="playing")stepConvoy(s,dt);
   if(world.horde&&s.result==="lost")s.horde.hold=0;
   if(s.base&&s.result==="playing")stepBase(world,s);

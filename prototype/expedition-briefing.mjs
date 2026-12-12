@@ -42,7 +42,7 @@ export function defensePoints(s,zone=s.zone){
   });
 }
 
-const bearingName=angle=>["E","SE","S","SO","O","NO","N","NE"][(Math.round(angle/(Math.PI/4))+8)%8];
+export const bearingName=angle=>["E","SE","S","SO","O","NO","N","NE"][(Math.round(angle/(Math.PI/4))+8)%8];
 export function warningReadout(s,pos){
   const text=packReadout(s),warning=s.pack?.warning;
   if(!text||!warning||warning.zone!==s.zone)return text;
@@ -140,6 +140,24 @@ export function pilotInstructions(vehicles){
 
 const shortcuts={keyboard:{interact:"E",board:"V",fly:"F",brake:"Maj",service:"H",recovery:"L"},pad:{interact:"A / ×",board:"X / □",fly:"B / ○",brake:"RB / R1",service:"LT / L2",recovery:"L3"}};
 const fieldHint=(input,key,text)=>input==="touch"?text:shortcuts[input][key]+" · "+text;
+
+export function driverPrompt(input,s,atDock){
+  const d=s.driver,v=s.vehicles[s.seat];
+  if(!d||v?.kind!=="apc"||s.recovery?.tow)return "";
+  if(atDock){
+    if(Math.abs(v.speed)>.1&&d.mode!=="auto")return fieldHint(input,"brake","Freiner pour la livraison");
+    if(d.phase==="delivered")return fieldHint(input,"board","Débarquer");
+    if(d.mode!=="auto")return "Restez à bord pour la livraison";
+  }
+  if(d.mode==="auto")return fieldHint(input,"brake","Freiner pour reprendre le volant");
+  if(d.mode==="stopping")return "Arrêt en cours";
+  if(Math.abs(v.speed)<=.1&&(d.phase==="convoy"||(d.phase==="idle"&&s.career?.stage===6))){
+    if(d.phase==="convoy"&&!roster(s).some(m=>m.aboard&&m.hp>0))return "Conduisez jusqu’au poste Est";
+    const tip=d.phase==="idle"?"Former le convoi":"Choisir le conducteur";
+    return input==="touch"?"Escouade · Secours · Conduite":fieldHint(input,"recovery","Conduite · "+tip);
+  }
+  return "";
+}
 
 export function convoyPrompt(input,s){
   if(!s.relief||s.recovery.patient!=="safe")return "";

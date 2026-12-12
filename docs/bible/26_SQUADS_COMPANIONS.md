@@ -1,6 +1,6 @@
 # 26 — Escouades, compagnons et civils
 
-## Périmètre du prototype v1.39
+## Périmètre du prototype v1.40
 
 Un joueur peut diriger jusqu’à six équipiers à Hadley’s Hope en Exploration libre, en Expédition de survie et en campagne. Sur Fiorina 161 et Planète 4, il dispose des trois premières recrues. Le recrutement reste facultatif. Les recrues, les civils et leurs missions sont des créations originales **ORI**. Les [escouades humaines adverses](159_V126_SECTEURS_ESCOUADES_DOSSIERS.md) gardent leur fonctionnement propre.
 
@@ -77,6 +77,21 @@ Lors d’une extraction réussie, le bilan compte les alliés recrutés encore d
 Quand le joueur revient à pied à 8 m au maximum de la plateforme après avoir rempli ses objectifs, les alliés mobiles se regroupent autour de lui. En horde, le regroupement a lieu pendant les 30 secondes de défense. Les gardes et les affectations individuelles restent en place. **Rassembler toute l’équipe** permet de les rappeler avant le départ.
 
 Un volontaire en **Suivre** peut rejoindre une personne à terre qu’il voit dans le même secteur, à 35 m au maximum du joueur. Il doit rester en vue à 1,4 m au maximum pendant 1,5 seconde. Le blessé repart avec 20 PV, une seule fois par bénéficiaire et par sortie. Le groupe ne mène qu’un seul secours de ce type à la fois. Le joueur et Orin peuvent intervenir avant la fin. Un équipier relevé doit encore regagner le point d’extraction pour être compté.
+
+### Portage ciblé à Hadley
+
+Dans **Secours → Brancard**, le joueur peut choisir un équipier à terre dans le secteur extérieur. Il doit se trouver à pied à 2,8 m au maximum et en vue. Le secours direct reste disponible avant le portage. La [civière](../../prototype/world-stretcher.mjs) prend aussi en charge Sacha pendant la sortie 6 et dans les deux modes indépendants de Hadley.
+
+Deux équipiers en **Suivre**, debout, à pied et en vue à 16 m au maximum du blessé peuvent rejoindre les poignées. Ils restent exposés aux contacts et consacrent leur attention au portage. Les autres alliés continuent de protéger le groupe. Le joueur peut prendre le relais manuellement. Un porteur à terre entraîne une nouvelle stabilisation manuelle si personne ne l’a relevé.
+
+| Étape | Deux porteurs | Portage manuel |
+| --- | ---: | ---: |
+| Stabilisation à proximité | 2 s | 4 s |
+| Vitesse maximale du joueur | 3,2 m/s | 1,55 m/s |
+| Perte de stabilité par mètre parcouru par le brancard | 0,55 point | 1,1 point |
+| Transfert à l’arrêt au poste de soins | 3 s | 3 s |
+
+Un obstacle peut bloquer une extrémité de la civière. Revenir près du blessé permet de changer de direction. Les soins directs et le secours de dernier recours restent suspendus pour la personne transportée. Après un transfert réussi, une recrue récupère la moitié de ses PV maximaux, plus une part qui peut atteindre un quart supplémentaire selon sa stabilité. Le portage ne rétablit aucune perte définitive. [Parcours de Sacha](173_V140_DERNIERE_FREQUENCE.md)
 
 ## Secours aux civils
 

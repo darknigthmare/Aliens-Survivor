@@ -1,0 +1,29 @@
+{
+  "version": "v1.40",
+  "classification": "original_gameplay_adaptation",
+  "prototype_status": "prototype_tested",
+  "productionReady": false,
+  "balance_status": "not_measured_with_players",
+  "previousRegistrySha256": "5b0f7a4353d8e8da93efcede1d9fb9f27cc6b275cb3f06cee7d47e3e621cad55",
+  "validation": {"method": "control_only_simulation_and_fixtures", "humanPlaytests": 0, "artistic1to1": "not_assessed"},
+  "parameters": {
+    "frontierVersion": 140,
+    "initialShifts": 3,
+    "missions": ["Signaux de détresse", "La voie de service", "Dernière transmission", "Sous pression", "Le dernier convoi", "À bout de bras", "Le rail nord", "Les trois cellules", "Deux appels", "Dernière fréquence"],
+    "sites": ["hadley", "hadley-horde"],
+    "carrySpeed": [1.55,3.2],
+    "rail": {"metres":103,"speed":14,"stops":["east","home","transfer"]},
+    "cells": ["A","B","C"],
+    "locks": 2,
+    "radio": ["relay","shelter","tower","beacon"],
+    "linkSeconds": [4,3],
+    "ranges": [4,6],
+    "windowSeconds": [[6,7.5,9,10.5],[8,9.5,11,12.5]],
+    "holdSeconds": [[22,20,18,16],[19,17,15,13]],
+    "hordeLimit": 110
+  },
+  "minimumTests": {
+    "world-frontier":18, "world-stretcher":9, "world-driver":18,
+    "world-grid":14, "expedition-interventions":6, "world-storm":5, "world-team-art":6
+  }
+}

@@ -39,13 +39,19 @@ export function updateRadio(s){
   const phase=s.operations?.phase,items=s.defense?.items.length??0;
   const supplies=s.freight?.supplies??0;
   const patient=s.recovery?.patient,incident=s.incident?.phase;
+  const message=s.frontier?.message,grid=s.grid?.phase;
+  let jam=0;
+  if(grid==="fault")for(const cell of s.grid.cells??[])if(cell.breach==="jammed")jam++;
   let priority=0,speaker,text,signal;
   function offer(level,name,message,cue){
     if(level>priority&&message){priority=level;speaker=name;text=message;signal=cue;}
   }
-  if(r.zone!==s.zone){r.zone=s.zone;r.until=0;}
+  if(r.zone!==s.zone||r.warning&&!warning){r.zone=s.zone;r.until=0;}
   if(warning&&warning!==r.vent)offer(4,"Veille","Mouvement dans le conduit.");
   if(!opening){
+    if(grid==="fault"&&r.grid!=="fault")offer(3,"Réseau","Panne secteur. Rejoignez les relais.","gridAlarm");
+    else if(grid==="fault"&&jam>r.jam)offer(3,"Réseau","Circuit bloqué. Vérifiez le relais.","gridBreach");
+    else if(grid==="stable"&&r.grid!=="stable")offer(2,"Réseau","Courant rétabli. Réseau stable.","gridReady");
     if(incident!==r.incident){
       if(incident==="crisis")offer(3,"Piste","Cabine bloquée. Coupez la fuite et le feu.","incidentAlarm");
       if(incident==="arrived")offer(2,"Piste","Cabine à quai. Ouvrez la porte.","liftReady");
@@ -63,6 +69,10 @@ export function updateRadio(s){
     if(supplies>r.supplies)offer(2,"Fret","Caisse reçue. Soins prêts au quai.");
     if(s.squad?.members.length>r.team.length)offer(2,"Réserve","Paz, Orin et Vale sur le terrain.");
   }
+  // Un message de campagne peut attendre la fin d'un préavis plus urgent,
+  // mais ne doit jamais se rejouer après sa date d'expiration.
+  if(message&&s.time<message.until&&(message.id!==r.messageId||message.until!==r.messageUntil||r.pending&&s.time>0))
+    offer(2,message.speaker,message.text,"fieldDispatch");
   for(const [i,p] of (s.civilians??[]).entries()){
     if(!opening&&r.civilians[i]!==p.state)offer(p.state==="down"?3:2,"Secours",rescue[p.state]);
     r.civilians[i]=p.state;
@@ -82,11 +92,15 @@ export function updateRadio(s){
   r.greeted=s.time>0;
   r.vent=warning;r.low=low;r.phase=phase;r.ready=ready;r.holding=holding;r.items=items;
   r.supplies=supplies;r.patient=patient;r.incident=incident;
-  if(!priority||priority<4&&s.time<r.until&&priority<=r.priority)return;
+  r.grid=grid;r.jam=jam;
+  const dispatch=signal==="fieldDispatch",gridSignal=signal?.startsWith("grid");
+  if(!priority||priority<4&&s.time<r.until&&(priority<r.priority||
+     priority===r.priority&&!dispatch&&!gridSignal))return;
   r.line={speaker,text};r.priority=priority;r.warning=priority===4;
-  r.until=s.time+(r.warning?warning.remaining:3.8);
+  if(dispatch){r.messageId=message.id;r.messageUntil=message.until;r.pending=s.time===0;}
+  r.until=dispatch?message.until:s.time+(r.warning?warning.remaining:3.8);
   // Un préavis en cours reste lisible lors du rechargement sans rejouer le son.
-  if((!opening||s.time<2)&&(signal||priority>=3||s.time-r.last>=3.8)){
+  if((!opening||s.time<2&&!dispatch)&&(signal||priority>=3||s.time-r.last>=3.8)){
     const pan=r.warning?(warning.x-(v??s.player).x)/16:0;
     if(playFieldRadio(text,priority>=3,pan,signal)){
       r.last=s.time;
@@ -100,7 +114,7 @@ export function updateRadio(s){
 export function hadleyWeather(time,reduced=false){
   const t=reduced?0:time,front=t*.039,wind=t*.107;
   const rain=.55-.36*Math.cos(front)+.09*Math.sin(wind);
-  return {t,reduced,rain,mist:.54+.37*Math.sin(front-.6),
+  return {t,reduced,rain,mist:.54+.37*Math.sin(front-.6),cloud:.5+.5*Math.sin(t*.09+.35),
     velocity:65-34*Math.cos(front)+13*Math.sin(wind),
     drift:65*t-34/.039*Math.sin(front)+13/.107*(1-Math.cos(wind))};
 }

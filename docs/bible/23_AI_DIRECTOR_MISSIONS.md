@@ -1,6 +1,6 @@
 # 23 — IA, événements et missions dynamiques
 
-## Meute de Hadley en v1.39
+## Meute de Hadley en v1.40
 
 L’Exploration libre, la campagne et l’Expédition de survie de Hadley utilisent une [perception commune](../../prototype/world-pack.mjs). Les contacts du secteur peuvent s’orienter vers une dernière position entendue ou aperçue. L’indice sonore correspond à la source du bruit. Si un équipier intervient depuis une porte, la piste peut donc mener à cette porte. À un changement de secteur, les indices locaux s’effacent.
 
@@ -40,6 +40,21 @@ En [Expédition de survie](../../prototype/world-horde.mjs), un départ sans auc
 L’[intervention](../../prototype/world-incident.mjs) commence à la balise. Elle est obligatoire dans **Sous pression** et facultative en exploration et en horde. Les deux dangers actifs cumulent leurs effets sur la cabine. La fuite peut attirer le joueur à moins de 4,25 m. Le foyer s’étend de 2,3 m à 4,2 m de rayon. À pied, le joueur perd 5 PV près de la fuite ou 9 PV dans le feu, avec 0,8 seconde de répit.
 
 Le capot levé bloque les marcheurs. Une recrue déjà dessus peut en sortir. Si un ordre visait ce point, elle attend à côté jusqu’au dégagement. La remise sous tension exige la fermeture de la vanne, l’extinction du feu et la destruction du capot. Le [guide de la relève](172_V139_RELEVE_ET_CONVOI.md) précise les seuils d’exposition et la procédure d’évacuation.
+
+## Réseau nord et transmission de la balise
+
+Le [réseau de Hadley](../../prototype/world-grid.mjs) relie trois cellules alignées d’ouest en est. Au diagnostic, la chaleur de A passe à 64 et la pression de C tombe à 45. La brèche de C est encombrée. Chaque seconde, les trois cellules évoluent à partir du même état initial. Un incident se propage au plus à la cellule voisine lors de cette mise à jour. Fermer un sas coupe les échanges entre les deux cellules concernées.
+
+| Indicateur | Conséquence dans le prototype |
+| --- | --- |
+| Chaleur à 40 ou plus | Foyer actif, hausse de température et propagation de chaleur vers les voisins encore reliés |
+| Fuite ouverte ou pression sous 40 | Risque de perte de pression et attraction vers le cœur de la cellule |
+| Circuit atteint | Une cellule instable perd 3 points par seconde, auxquels peuvent s’ajouter les effets des circuits voisins endommagés |
+| Circuit à zéro | Nouvelle brèche, intervention locale puis remise en service en dérivation. La réserve correspondante est perdue |
+
+Les vannes sécurisent les cellules instables. Le joueur doit ensuite dégager et colmater les brèches signalées, fermer les sas adjacents et réparer les relais. La galerie sud reste le chemin de contournement. Le redémarrage demande les trois relais en service. Les [réserves restantes](30_NARRATIVE_CAMPAIGN.md) modifient les deux dernières sorties.
+
+Lors de **Dernière fréquence**, les tentatives d’embuscade suivent le temps de transmission actif. Une [alerte de la meute](../../prototype/world-pack.mjs) exige un point libre et respecte la limite des renforts locaux. Une alerte en cours empêche de superposer un deuxième décompte. Le temps de liaison s’arrête si le joueur quitte le cercle ou embarque.
 
 ## Cibles de conception à suivre
 

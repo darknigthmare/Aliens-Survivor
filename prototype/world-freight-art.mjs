@@ -74,7 +74,7 @@ export function drawHold(ctx,s,v,camera,reduced=false){
   ctx.stroke();ctx.fillStyle=tint;ctx.fillText(label,0,.5);ctx.restore();
 }
 
-function dock(ctx,at,scale,supplies,arriving){
+function dock(ctx,at,scale,supplies,arriving,station){
   const c=supplies||arriving?MINT:AMBER;
   const r=FREIGHT.delivery;
   ctx.save();ctx.translate(at.x,at.y);
@@ -99,7 +99,7 @@ function dock(ctx,at,scale,supplies,arriving){
     ctx.lineWidth=2/scale;ctx.strokeStyle=c;ctx.stroke();
   }
   if(scale>=10){
-    ctx.translate(0,r);ctx.scale(1/scale,1/scale);
+    ctx.translate(station?2:0,station?-r-25/scale:r);ctx.scale(1/scale,1/scale);
     const text="QUAI · "+supplies+(supplies>1?" SOINS":" SOIN");
     ctx.font="bold 11px monospace";ctx.textAlign="center";ctx.textBaseline="middle";
     const w=ctx.measureText(text).width+14;
@@ -137,7 +137,8 @@ export function drawFreight(ctx,world,s,camera,image,reduced=false){
   const near=(p,r)=>p.x>x-r&&p.x<x+w+r&&p.y>y-r&&p.y<y+h+r;
   const v=s.vehicles[s.seat],held=heldCrate(s);
   const pilot=v?.kind==="loader";
-  if(near(at,6))dock(ctx,at,scale,s.freight.supplies,pilot&&!!held&&!isBlocker(held));
+  const station=s.stretcher&&(s.stretcher.phase!=="idle"||!s.stretcher.done&&(!s.career||s.career.stage===5));
+  if(near(at,6))dock(ctx,at,scale,s.freight.supplies,pilot&&!!held&&!isBlocker(held),station);
   if(near(PASSAGE,3))serviceLane(ctx,s,scale,reduced);
   for(const c of s.freight.blockers){
     if(c.state==="waiting"&&c.zone===s.zone&&near(c,1))groundReel(ctx,c,scale,s.time,reduced);

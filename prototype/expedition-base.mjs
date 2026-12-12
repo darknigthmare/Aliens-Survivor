@@ -35,7 +35,7 @@ export function commandConsole(onAction){
   get("close").onclick=()=>panel.close();
   function paint(message=""){
     const s=current,b=s.base,c=s.career,team=s.squad.members,ready=atBase(site,s);
-    get("location").textContent="0"+(c.stage+1)+" / "+MISSIONS[c.stage].title;
+    get("location").textContent=String(c.stage+1).padStart(2,"0")+" / "+MISSIONS[c.stage].title;
     get("stock").textContent="Stock "+b.stock+" / 30";
     for(const t of plan.children){
       t.setAttribute("aria-pressed",String(t.dataset.room===room));

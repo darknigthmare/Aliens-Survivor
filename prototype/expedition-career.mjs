@@ -1,4 +1,6 @@
-import {MISSIONS,missionCount,canExtend,SPECIALTY_XP,SPECIALTIES,careerReport} from "./world-career.mjs";
+import {MISSIONS,missionCount,canExtend,canContinue,SPECIALTY_XP,SPECIALTIES,careerReport} from "./world-career.mjs";
+import {frontierEnding,frontierMeter,frontierLog} from "./world-frontier.mjs";
+import {gridSummary} from "./world-grid.mjs";
 import {reliefSummary,transferDuration,convoyCount} from "./world-relief.mjs";
 import {roleName} from "./expedition-briefing.mjs";
 import {steerDialog} from "./expedition-pad.mjs";
@@ -8,6 +10,41 @@ const element=(type,text)=>{
   const node=document.createElement(type);node.textContent=text;return node;
 };
 const plur=(n,label)=>n+" "+label+(n>1?"s":"");
+
+export function frontierHud(s){
+  const f=s.frontier,box=document.getElementById("frontier-status");
+  if(box.dataset.phase!==(f?.phase??""))box.dataset.phase=f?.phase??"";
+  const meter=frontierMeter(s);
+  box.hidden=!meter;
+  if(!meter)return;
+  const gauge=document.getElementById("frontier-value");
+  gauge.hidden=!meter.duration;
+  gauge.value=f.phase==="window"?1-meter.fraction:meter.fraction;
+  box.classList.toggle("warning",meter.interrupted||f.phase==="window");
+  for(const [id,value] of [["title",meter.title],["count",meter.duration?meter.left.toFixed(1).replace(".",",")+" s":""],["hint",meter.hint]]){
+    const node=document.getElementById("frontier-"+id);
+    if(node.textContent!==value)node.textContent=value;
+  }
+}
+
+function story(s){
+  const f=s.frontier,offer=canContinue(s),ending=frontierEnding(s);
+  $("frontier").hidden=!offer;
+  $("story").hidden=!offer&&!f;
+  if($("story").hidden)return;
+  $("story-title").textContent=offer?"Appel du poste Est · 5 nouvelles sorties":ending?.title??"Relève · Canal 06";
+  $("story-line").textContent=offer?"Sacha ne peut plus marcher. Le réseau de la colonie s’éteint secteur par secteur. Votre équipe peut encore intervenir.":ending?.text??f.message.text;
+  $("calls").hidden=offer;
+  $("story-ledger").replaceChildren();
+  if(!f)return;
+  const lines=[f.transferred+" patients · "+f.condition+" %"];
+  if(f.care||s.stretcher.done)lines.push("Sacha · "+(f.care||s.stretcher.care)+" %");
+  if(f.convoy||s.driver.phase==="complete")lines.push((f.convoy===2||s.driver.assisted>=55&&s.driver.landed>0)?"Convoi · Équipage":"Convoi · Manuel");
+  if(s.grid.phase!=="idle")lines.push(gridSummary(s));
+  if(f.links)lines.push(["","Abri alimenté","Tour alimentée","Deux lignes rétablies"][f.links]);
+  $("story-ledger").append(...lines.map(line=>element("span",line)));
+  $("calls").querySelector("ol").replaceChildren(...frontierLog(s).map(text=>element("li",text)));
+}
 
 export function convoyHud(s){
   const panel=document.getElementById("convoy-status"),b=s.relief;
@@ -38,6 +75,7 @@ export function careerConsole(onAction){
     $("cancel").hidden=$("confirm").hidden=!callback;
     $("base").disabled=!!callback;
     $("extend").disabled=!!callback;
+    $("frontier").disabled=!!callback;
     if(callback)$("cancel").focus();
   }
   function close(){
@@ -50,11 +88,13 @@ export function careerConsole(onAction){
   $("confirm").onclick=()=>pending?.();
   $("launch").onclick=()=>onAction("launch");
   $("advance").onclick=()=>onAction("advance");
+  $("frontier").onclick=()=>showChoice("Poursuivre la campagne avec cette équipe ? La sortie 6 remplacera le bilan du convoi dans la sauvegarde.",()=>onAction("frontier"));
   $("extend").onclick=()=>showChoice("Poursuivre avec cette équipe et sa base ? La sortie 4 remplacera ce bilan dans la sauvegarde.",()=>onAction("extend"));
   function paint(world,s,intro=false,notice=""){
     opening=intro;
     const c=s.career,report=careerReport(world,s),records=report?.next??c,mission=MISSIONS[c.stage];
     $("extend").hidden=!canExtend(s);
+    story(s);
     $("relief").hidden=!canExtend(s)&&!s.relief;
     $("relief").textContent=canExtend(s)?"Appel du quai · Deux sorties facultatives. Des civils sont bloqués dans le monte-charge. Dégagez-les, puis organisez un convoi médical. L’équipe, les pertes et les véhicules vous suivent.":reliefSummary(s);
     $("back").hidden=$("launch").hidden=!intro;
@@ -67,12 +107,13 @@ export function careerConsole(onAction){
       report?"Liaison perdue":mission.title;
     $("brief").textContent=report?
       plur(report.log.home,"équipier")+" à bord · "+plur(report.log.lost,"perte")+
-        (s.relief&&!report.log.rescued?". ":" · "+plur(report.log.rescued,"civil")+" à l’abri sur cette sortie. ")+
-        (report.finished?(s.relief?"Le poste médical a pris le relais. Les cinq sorties sont terminées.":"La transmission est passée. Le dossier reste consultable depuis le journal."):
+        ((s.relief||s.frontier)&&!report.log.rescued?". ":" · "+plur(report.log.rescued,"civil")+" à l’abri sur cette sortie. ")+
+        (report.finished?(s.frontier?"Les dix sorties sont terminées. Le journal radio reste accessible ici.":s.relief?"Le poste médical a pris le relais. Les cinq sorties sont terminées.":"La transmission est passée. Le dossier reste consultable depuis le journal."):
           MISSIONS[records.stage].brief):mission.brief;
     $("risk").hidden=!!report;
     $("track").replaceChildren(...MISSIONS.slice(0,missionCount(s)).map((m,i)=>{
       const li=element("li",m.title);
+      li.title=String(i+1)+" · "+m.title;
       if(i<records.stage)li.className="past";
       else if(i===records.stage)li.setAttribute("aria-current","step");
       return li;
@@ -108,8 +149,8 @@ export function careerConsole(onAction){
       element("li",MISSIONS[r.stage].title+" · "+(r.won?"Extraction":"Échec")+" · "+r.home+" à bord · "+plur(r.lost,"perte"))));
     $("history").querySelector("ol").start=records.sorties-records.history.length+1;
     showChoice(notice);
-    if(!panel.open){$("history").open=false;panel.showModal();panel.querySelector(".career-sheet").scrollTop=0;}
-    (intro?$("launch"):canExtend(s)?$("extend"):!$("advance").hidden?$("advance"):$("close")).focus({preventScroll:true});
+    if(!panel.open){$("history").open=$("calls").open=false;panel.showModal();panel.querySelector(".career-sheet").scrollTop=0;}
+    (intro?$("launch"):canContinue(s)?$("frontier"):canExtend(s)?$("extend"):!$("advance").hidden?$("advance"):$("close")).focus({preventScroll:true});
   }
   function steer(edges){
     if(edges.has("door")||edges.has("pause"))return close();

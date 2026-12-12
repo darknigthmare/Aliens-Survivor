@@ -1,0 +1,57 @@
+{
+  "version": "1.40",
+  "previous": "5a053e38c2a50ad018f960779dfb67e54c5b7262",
+  "browser": "156.0.8078.79",
+  "method": "Chromium sans écran, Canvas 2D logiciel et relecture d’un pixel par image. Ordre ABBA, 20 images de chauffe puis 80 mesures par passage. Six équipiers, deux défenses et 110 contacts mobiles visibles à chaque image sur la piste à 79 s, tous les visuels préchargés.",
+  "limits": "Temps de dessin seul sur machine partagée. Caméra et contacts animés par des trajectoires imposées, sans simulation, interface, mixage, cadence d’affichage ou garantie sur appareil mobile.",
+  "rows": [
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "reduced": false,
+      "base": {
+        "frames": 160,
+        "p50Ms": 38.6,
+        "p95Ms": 45.1
+      },
+      "current": {
+        "frames": 160,
+        "p50Ms": 32.7,
+        "p95Ms": 40.4
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "dpr": 2,
+      "reduced": true,
+      "base": {
+        "frames": 160,
+        "p50Ms": 40.5,
+        "p95Ms": 51.8
+      },
+      "current": {
+        "frames": 160,
+        "p50Ms": 27.5,
+        "p95Ms": 34.4
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "reduced": false,
+      "base": {
+        "frames": 160,
+        "p50Ms": 25.9,
+        "p95Ms": 29.2
+      },
+      "current": {
+        "frames": 160,
+        "p50Ms": 21.7,
+        "p95Ms": 27.3
+      }
+    }
+  ]
+}

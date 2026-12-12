@@ -430,3 +430,22 @@ Le [guide de la relève](172_V139_RELEVE_ET_CONVOI.md) explique quand prolonger 
 | BL-COH-138 | Parcours et difficulté | Contrôler les sauvegardes, les cinq sorties, le web et le hors ligne. Comparer les extractions en horde seul, à trois et à six aux deux fréquences. Distinguer les parties simulées des états préparés et des essais humains | Testé dans le prototype |
 
 Les [résultats de vérification](172_V139_RELEVE_ET_CONVOI.md#vérification) précisent les parcours effectués. Les [priorités de suivi](05_ROADMAP.md#cinq-priorités-proposées-après-la-relève) incluent les essais humains et l’examen visuel.
+
+## Suivi v1.40 — 12 décembre 2026
+
+Le [guide de Dernière fréquence](173_V140_DERNIERE_FREQUENCE.md) décrit les sorties 6 à 10. Les conditions des quatre fins sont regroupées dans une section repliable. Le [dossier de Hadley](30_NARRATIVE_CAMPAIGN.md) précise les effets des choix et les conditions de passage entre les prolongations.
+
+| ID | Livrable | Critère d’acceptation | État |
+| --- | --- | --- | --- |
+| BL-COH-139 | Prolongation de la campagne | Reprendre un ancien cinquième bilan compatible, annuler sans le remplacer puis confirmer. Conserver l’historique, les pertes, la base et les patients dans la suite | Prototype testé |
+| BL-COH-140 | À bout de bras | Faire rejoindre les poignées à deux volontaires. Stabiliser Sacha, déplacer la civière en tenant compte des obstacles et transférer au poste. Permettre le parcours sans recrue | Prototype testé |
+| BL-COH-141 | Secours ciblé | Sélectionner une recrue à terre. Éviter les secours simultanés sur une personne. Interrompre et reprendre sur place. Conserver la stabilité finale de Sacha après un second transfert | Prototype testé |
+| BL-COH-142 | Conduite déléguée | Confier le volant à un équipier à bord, freiner devant un obstacle et permettre une reprise manuelle. Conserver la destination et le conducteur à la reprise | Prototype testé |
+| BL-COH-143 | Le rail nord | Escorter le fret jusqu’au poste Est. Exiger l’arrivée de la navette, l’arrêt de l’APC puis le débarquement. Distinguer distance déléguée et conduite manuelle | Prototype testé |
+| BL-COH-144 | Les trois cellules | Faire évoluer la chaleur, les fuites et les circuits. Isoler les sas, maintenir un détour, dégager et colmater les brèches puis remettre les relais en service | Prototype testé |
+| BL-COH-145 | Conséquences de la panne | Préserver les réserves restantes et les dérivations après reprise ou échec. Conserver une voie de sortie avec zéro réserve. Répercuter le résultat sur les liaisons | Prototype testé |
+| BL-COH-146 | Deux appels | Laisser choisir le premier poste. Suspendre la liaison hors du cercle. Ouvrir une fenêtre pour le second appel et distinguer une ou deux réponses | Prototype testé |
+| BL-COH-147 | Dernière fréquence | Défendre la balise pendant la durée calculée. Rejoindre la plateforme, consulter le journal et déterminer l’une des quatre fins selon les choix et le bilan | Prototype testé |
+| BL-COH-148 | Repères et vérification | Vérifier les gestes, les indices d’intervention et la lecture sans son. Contrôler les commandes, les migrations et le parcours sur le web et hors ligne. Distinguer simulations, états préparés et essais humains | Automatisation validée · essais humains à faire |
+
+Les [résultats de vérification](173_V140_DERNIERE_FREQUENCE.md#vérification) précisent les contrôles réellement exécutés. Les [priorités suivantes](05_ROADMAP.md#cinq-priorités-proposées-après-dernière-fréquence) restent des propositions.

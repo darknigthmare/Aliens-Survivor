@@ -9,6 +9,11 @@ import {defensePins} from "./world-defense-art.mjs";
 import {recoveryPins} from "./world-recovery.mjs";
 import {incidentPin} from "./world-incident-art.mjs";
 import {convoyPoints} from "./world-relief.mjs";
+import {gridPoints} from "./world-grid.mjs";
+import {driverPoints} from "./world-driver.mjs";
+import {frontierPoints} from "./world-frontier.mjs";
+import {stretcherPoints} from "./world-stretcher.mjs";
+import {crewShadow} from "./world-storm-art.mjs";
 
 const TURN=2*Math.PI;
 const INK="#061516", AMBER="#ffd276", RESCUE="#ff8c76";
@@ -74,9 +79,11 @@ function specialistGear(ctx,m,heading){
 
 function drawMember(ctx,m,s,marine,scale,reduced){
   const down=m.hp===0, hit=!reduced && m.hurt>0, c=down||hit?RESCUE:colours[m.role];
+  const b=s.stretcher,porter=b?.carriers.includes(m.id)&&
+    (b.phase==="stabilize"||b.phase==="carry"||b.phase==="handoff");
   const age=s.time-m.shotAt;
-  const firing=!down && age>=0 && age<.08;
-  const weaponId=down?"unarmed":m.role==="marine"?"weapon_m41a":
+  const firing=!down&&!porter&&age>=0&&age<.08;
+  const weaponId=down||porter?"unarmed":m.role==="marine"?"weapon_m41a":
     m.role==="scout" && age>.35?"weapon_motion_tracker":"weapon_pistol";
   ctx.save();ctx.translate(m.x,m.y);
   if(firing && !reduced){
@@ -96,8 +103,29 @@ function drawMember(ctx,m,s,marine,scale,reduced){
     ctx.lineWidth=1.5/scale;ctx.strokeStyle=c;ctx.stroke();
   }
   const heading=drawFieldMarine(ctx,m,s,marine,weaponId,0,reduced);
+  if(porter)drawGrip(ctx,b,m,heading,reduced);
   if(!down)specialistGear(ctx,m,heading);
   ctx.restore();
+}
+
+// Épaules liées au torse et mains liées aux deux poignées du brancard.
+// En marche arrière, les pieds inversent leur cycle, le porteur regarde le lit.
+function drawGrip(ctx,b,m,heading,reduced){
+  const u=Math.cos(b.heading),v=Math.sin(b.heading);
+  const end=(m.x-b.x)*u+(m.y-b.y)*v>0?1:-1;
+  const dx=b.x-m.x+1.16*end*u,dy=b.y-m.y+1.16*end*v;
+  const c=Math.cos(heading),d=Math.sin(heading);
+  const swing=m.moving&&!reduced?.038*Math.sin(m.stride*TURN/40):0;
+  ctx.lineCap="round";
+  for(const side of [-1,1]){
+    const tx=dx+side*end*v*.34,ty=dy-side*end*u*.34;
+    const x=-side*.32*d,y=side*.32*c;
+    ctx.beginPath();ctx.moveTo(x,y);
+    ctx.lineTo((x+tx)*.5-d*(side*.13+swing),(y+ty)*.5+c*(side*.13+swing));
+    ctx.lineTo(tx,ty);ctx.strokeStyle="#121a16";ctx.lineWidth=.21;ctx.stroke();
+    ctx.strokeStyle="#79795c";ctx.lineWidth=.13;ctx.stroke();
+    ctx.fillStyle="#c8b083";ctx.beginPath();ctx.arc(tx,ty,.085,0,TURN);ctx.fill();
+  }
 }
 
 const SIDES=[[0,-1],[0,1],[-1,0],[1,0],[-.71,.71],[.71,.71],[-.71,-.71],[.71,-.71]];
@@ -146,10 +174,10 @@ function assignment(ctx,m,x,y,unit){
   ctx.restore();
 }
 
-export function drawSquad(ctx,s,zone,camera,marine,reduced,transition){
+export function drawSquad(ctx,s,zone,camera,marine,reduced,transition,light){
   const observer=actor(s),team=[],placed=[];
   for(const m of s.squad.members){
-    if(memberLost(s,m))continue;
+    if(memberLost(s,m)||s.stretcher?.patient===m.id)continue;
     const task=m.task;
     if(task?.zone===s.zone && task.x>=camera.x && task.x<=camera.x+camera.w &&
       task.y>=camera.y && task.y<=camera.y+camera.h && clearSight(zone,observer,task))
@@ -157,8 +185,9 @@ export function drawSquad(ctx,s,zone,camera,marine,reduced,transition){
     if(m.aboard||transition?.riders.has(m)||m.zone!==s.zone||m.x<camera.x-3||m.x>camera.x+camera.w+3||
        m.y<camera.y-3||m.y>camera.y+camera.h+3||!clearSight(zone,observer,m))continue;
     team.push(m);
-    drawMember(ctx,m,s,marine,camera.scale,reduced);
+    if(light)crewShadow(ctx,m,light);
   }
+  for(const m of team)drawMember(ctx,m,s,marine,camera.scale,reduced);
   for(const m of team)memberBadge(ctx,m,camera.scale,team,observer,placed,s);
   const rescue=s.morale?.rescue;
   if(rescue){
@@ -220,7 +249,11 @@ export function expeditionPins(world,s,z,w,h,projection){
     pins.push(pin);occupied.push(pin);
   }
   if(s.relief)for(const p of convoyPoints(s))add(p.route,p);
-  for(const m of s.squad?.members??[])if(!m.aboard&&!memberLost(s,m))add(m.role,m);
+  if(s.frontier)for(const p of frontierPoints(s))add(p.route,p);
+  if(s.grid)for(const p of gridPoints(s))add(p.route,p);
+  if(s.driver)for(const p of driverPoints(s))add(p.route,p);
+  if(s.stretcher)for(const p of stretcherPoints(s))add(p.route,p);
+  for(const m of s.squad?.members??[])if(!m.aboard&&!memberLost(s,m)&&s.stretcher?.patient!==m.id)add(m.role,m);
   if(s.freight){
     add("dock",world.freight.dock);
     for(const box of s.freight.crates)if(box.state==="waiting")add("crate",box);
@@ -229,6 +262,30 @@ export function expeditionPins(world,s,z,w,h,projection){
   for(const v of s.vehicles)add(v.kind,v);
   for(const p of civilianPoints(world,s))add(p.route==="shelter"?"shelter":"civilian",p);
   return pins;
+}
+
+function stationPin(ctx,id){
+  ctx.fillStyle=INK;ctx.fillRect(-7,-7,14,14);
+  ctx.lineWidth=1.6;ctx.lineJoin="round";ctx.lineCap="round";
+  if(id==="grid"){
+    ctx.strokeStyle="#ffd56c";ctx.beginPath();ctx.moveTo(1,-5);ctx.lineTo(-3,0);
+    ctx.lineTo(3,0);ctx.lineTo(-1,5);ctx.stroke();
+  }else if(id.startsWith("stretcher-")){
+    ctx.fillStyle=id==="stretcher-post"?"#9cefce":"#ff9b72";
+    if(id==="stretcher-post"){
+      ctx.fillRect(-5,-1.3,10,2.6);ctx.fillRect(-1.3,-5,2.6,10);
+    }else{
+      ctx.fillRect(-5,-3,10,1.3);ctx.fillRect(-5,2,10,1.3);ctx.fillRect(-3,-2,6,4);
+    }
+  }else if(id.startsWith("driver-")){
+    ctx.strokeStyle="#aad3ff";ctx.beginPath();ctx.arc(0,0,4.5,0,TURN);
+    ctx.moveTo(-4,-1);ctx.lineTo(4,-1);ctx.moveTo(0,-1);ctx.lineTo(0,4);ctx.stroke();
+  }else{
+    ctx.strokeStyle="#83eddd";ctx.beginPath();ctx.moveTo(-3,4);ctx.lineTo(3,4);
+    ctx.moveTo(0,4);ctx.lineTo(0,-3);ctx.arc(0,-2,1,-Math.PI/2,1.5*Math.PI);
+    for(const a of [0,Math.PI]){ctx.moveTo(5*Math.cos(a-.62),-2+5*Math.sin(a-.62));ctx.arc(0,-2,5,a-.62,a+.62);}
+    ctx.stroke();
+  }
 }
 
 export function drawExpeditionPins(ctx,pins,placed){
@@ -242,6 +299,8 @@ export function drawExpeditionPins(ctx,pins,placed){
   for(const {kind,point,x,y} of pins){
     ctx.save();ctx.translate(x,y);
     if(colours[kind])badge(ctx,kind,point.hp===0);
+    else if(kind==="grid"||kind.startsWith("stretcher-")||kind.startsWith("driver-")||kind.startsWith("frontier-"))
+      stationPin(ctx,kind);
     else if(kind==="relief-load"||kind==="relief-drop"){
       ctx.fillStyle=INK;ctx.fillRect(-7,-7,14,14);
       ctx.fillStyle=ctx.strokeStyle="#94ead4";ctx.lineWidth=1.6;

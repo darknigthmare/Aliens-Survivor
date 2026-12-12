@@ -9,6 +9,7 @@ import {doorSealed,defenseShields} from "./world-defense.mjs";
 import {hordeChoosing} from "./world-horde.mjs";
 import {careerReady} from "./world-career.mjs";
 import {incidentBlocked,INCIDENT} from "./world-incident.mjs";
+import {gridBlocked,gridCrosses} from "./world-grid.mjs";
 import {signalField} from "./field-cues.mjs";
 import {moraleState,moraleHit,moraleAid,stepMorale} from "./world-morale.mjs";
 
@@ -26,6 +27,7 @@ const assigned=m=>m.task?.order==="move"||m.task?.order==="guard";
 const independent={...orders,move:"Rejoindre et tenir",guard:"Garder une porte",rally:"Rallier le groupe"};
 const veteran=(s,m)=>record(s,m)?.specialty==="veteran";
 const injured=(s,m)=>record(s,m)?.injured===true;
+const carrying=(s,m)=>s.stretcher?.carriers.includes(m.id);
 const operating=(s,m)=>m.recruited&&m.hp>0&&!memberLost(s,m);
 
 export function newSquad(world){
@@ -58,7 +60,7 @@ export function nearbySquad(world,s){
   if(!ready(s)||s.seat!==-1)return null;
   let choice=null;
   for(const [i,m] of s.squad.members.entries()){
-    if(memberLost(s,m)||m.zone!==s.zone||m.aboard||(m.recruited&&m.hp))continue;
+    if(memberLost(s,m)||s.stretcher?.patient===m.id||m.zone!==s.zone||m.aboard||(m.recruited&&m.hp))continue;
     const d=distance(s.player,m);
     if(d>REACH||!clearSight(getZone(world,s.zone),s.player,m))continue;
     const type=m.recruited?"rescue":"recruit";
@@ -97,6 +99,7 @@ export function orderMember(world,s,id,order,point){
   if(!ready(s))return "Ordres indisponibles.";
   const m=s.squad.members.find(member=>member.id===id);
   if(!m||!operating(s,m))return "Équipier indisponible.";
+  if(carrying(s,m))return "Terminez le portage avant de réaffecter cet équipier.";
   if(order==="group"){
     delete m.task;
     stop(m);
@@ -106,6 +109,7 @@ export function orderMember(world,s,id,order,point){
   if(m.aboard)return "Faites descendre l’équipier avant de l’affecter.";
   const task=order==="move"||order==="guard"?spatialTask(world,s,m,order,point):{order};
   if(task?.zone&&freightBlocked(s,task.zone,task.x,task.y,RADIUS))return "Déplacez d’abord le fret qui bloque ce point.";
+  if(task?.zone&&gridBlocked(s,task.zone,task.x,task.y,RADIUS))return "Réseau inaccessible.";
   if(task?.zone&&incidentBlocked(s,task.zone,task.x,task.y,RADIUS))return "Le capot bloque ce point.";
   if(!task)return order==="guard"?"Choisissez une porte d’un secteur accessible.":"Choisissez un sol libre dans un secteur accessible.";
   stop(m);
@@ -237,6 +241,7 @@ function crosses(from,to,c,r){
 }
 
 function passable(s,zone,from,to){
+  if(s?.grid?.phase==="fault"&&gridCrosses(s,zone,from,to,RADIUS))return false;
   if(blocked(zone,to.x,to.y,RADIUS)||!clearSight(zone,from,to))return false;
   for(const c of s?.freight?.blockers??[])
     if(c.zone===zone.id&&c.state==="waiting"&&crosses(from,to,c,LOADER_LOAD.radius))return false;
@@ -424,7 +429,7 @@ function aidTarget(s,zone,m){
   const medic=m.role==="medic";
   let best,score=Infinity;
   for(const a of s.squad.members){
-    if(a===m||a.aboard||!a.recruited||a.zone!==m.zone||memberLost(s,a))continue;
+    if(a===m||a.aboard||!a.recruited||a.zone!==m.zone||memberLost(s,a)||s.stretcher?.patient===a.id)continue;
     if(medic?(!a.hp||a.hp>=a.maxHp*.6):a.hp>0)continue;
     const d=distance(m,a);
     if(d>12||!clearSight(zone,m,a))continue;
@@ -441,7 +446,7 @@ function aidTarget(s,zone,m){
 function rescueParty(s,zone,rally){
   const a=s.morale;
   if(!a)return;
-  if(!rally){a.rescue=null;return;}
+  if(!rally||s.stretcher?.patient){a.rescue=null;return;}
   const team=s.squad.members;
   const volunteer=m=>operating(s,m)&&!m.aboard&&m.zone===s.zone&&memberOrder(s,m)==="follow";
   const fallen=m=>m.recruited&&!memberLost(s,m)&&!m.hp&&m.zone===s.zone&&!a.saved.includes(m.id)&&
@@ -551,7 +556,7 @@ function engage(s,zone,m,role,contacts){
     moraleHit(s,zone,m);
     if(!m.hp){stop(m);delete m.task;return;}
   }
-  if(m.cooldown||order==="retreat"||order==="rally")return;
+  if(m.cooldown||order==="retreat"||order==="rally"||carrying(s,m))return;
   m.heading=Math.atan2(e.y-m.y,e.x-m.x);
   m.aimX=e.x;m.aimY=e.y;m.shotAt=s.time;
   m.cooldown=role.cooldown*(order==="cover"?.78:1)*(veteran(s,m)&&m.role==="marine"?.75:1)*
@@ -560,7 +565,7 @@ function engage(s,zone,m,role,contacts){
 }
 
 function tend(s,zone,medic){
-  if(!operating(s,medic)||medic.aboard||medic.zone!==s.zone||medic.aid)return;
+  if(!operating(s,medic)||medic.aboard||medic.zone!==s.zone||medic.aid||carrying(s,medic))return;
   const dose=veteran(s,medic)?12:8;
   const near=target=>distance(medic,target)<=4&&clearSight(zone,medic,target);
   if(s.seat===-1&&s.hp>0&&s.hp<100&&near(s.player)){
@@ -591,8 +596,10 @@ export function stepSquad(world,s,dt){
     for(const k of ["hurt","cooldown","aid","repath"])m[k]=Math.max(0,m[k]-dt);
     if(m.aid&&s.morale?.stance==="support"&&(m.role==="medic"||m.role==="synthetic"))
       m.aid=Math.max(0,m.aid-.25*dt);
-    follow(world,s,m,index,dt,rally,party);
-    if(!assigned(m)&&memberOrder(s,m)!=="hold")index++;
+    if(!carrying(s,m)){
+      follow(world,s,m,index,dt,rally,party);
+      if(!assigned(m)&&memberOrder(s,m)!=="hold")index++;
+    }
     if(!m.aboard&&m.zone===s.zone)engage(s,zone,m,roles[i],contacts);
   }
   tend(s,zone,s.squad.members[1]);

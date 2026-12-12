@@ -17,6 +17,20 @@ Le bilan de **Dernière transmission** reste une fin de campagne. **Accepter la 
 
 Les personnes issues de la cabine et Liv ont leurs propres compteurs. Les gains de soins et d’expérience liés aux évacuations de Mina et Ivo restent séparés. Les pertes et blessures de l’équipe conservent leurs effets si une mission doit être retentée.
 
+### Prolongation après Le dernier convoi
+
+Au cinquième bilan, **Répondre à Sacha** propose de poursuivre jusqu’à dix sorties. La confirmation conserve l’état de l’équipe, le nombre de patients transférés et leur stabilité. Les [sorties 6 à 10](173_V140_DERNIERE_FREQUENCE.md) introduisent un Journal radio qui garde jusqu’à seize transmissions de ce récit.
+
+| Sortie | Conséquence enregistrée |
+| --- | --- |
+| 6 · À bout de bras | La stabilité de Sacha au poste de soins est conservée au bilan |
+| 7 · Le rail nord | Un équipier conduit pendant au moins 55 m de progression du fret vers l’est et au moins un équipier débarque au poste pour obtenir le bilan **Convoi · Équipage** |
+| 8 · Les trois cellules | Chaque circuit préservé ajoute 1,5 seconde pour répondre au deuxième appel et réduit la dernière transmission de 2 secondes |
+| 9 · Deux appels | Après la première liaison, le joueur dispose de 6 secondes, des bonus des circuits et de 2 secondes supplémentaires avec **Convoi · Équipage** pour activer le deuxième poste |
+| 10 · Dernière fréquence | La tour réduit la durée de transmission de 3 secondes. Les postes rétablis, les bilans de secours et les pertes interviennent dans le dénouement |
+
+Le premier poste est celui que le joueur active après avoir écouté le relais. À la relève, la liaison de l’abri ajoute une réserve de soin dans la limite de six. La dixième mission reste accessible avec un seul poste. Les [quatre dénouements](../../prototype/world-frontier.mjs) sont déterminés après la dernière extraction. Les conditions détaillées sont repliées dans le guide.
+
 ### La relève
 
 À l’extraction, le [bilan de campagne](../../prototype/world-career.mjs) distingue les équipiers revenus en vue à 7 m au maximum, les retardataires et les personnes à terre. Un blessé peut être traité. Une perte dure jusqu’à la fin de cette campagne. Après un échec, la mission reste à reprendre. Le bilan conserve les six derniers comptes rendus.
@@ -29,7 +43,7 @@ Les personnes issues de la cabine et Liv ont leurs propres compteurs. Les gains 
 | Matériaux | 10 au départ de la sortie, avec un éventuel complément de Fortification | Poser, entretenir ou recycler les [défenses](27_VEHICLES_DEPLOYABLES.md) |
 | Liens | Proximité, entraide et repos | Former des [binômes](26_SQUADS_COMPANIONS.md) et profiter de leurs bonus à proximité |
 
-La base partage la sauvegarde de la campagne. Les niveaux de salle, les liens, le moral, la posture, les postes à bord, l’état des engins, les évacuations et les dossiers des recrues passent à la sortie suivante. Les engins reviennent au départ, soutes vides. Les défenses et les soutiens sont propres à la sortie. Les cinq missions conservent leurs objectifs si le joueur décline les spécialistes.
+La base partage la sauvegarde de la campagne. Les niveaux de salle, les liens, le moral, la posture, les postes à bord, l’état des engins, les évacuations et les dossiers des recrues passent à la sortie suivante. Les engins reviennent au départ, soutes vides. Les défenses et les soutiens sont propres à la sortie. Les dix missions conservent leurs objectifs si le joueur décline les spécialistes. La composition de l’équipe peut changer le bilan du convoi et le dénouement.
 
 ## Radio et continuité
 
@@ -40,6 +54,6 @@ Pour les futures campagnes, séparer les continuités et distinguer les scènes 
 ## Cibles de conception à suivre
 
 - Relier briefing, insertion, exploration, crise, objectif décisif et extraction à des choix de secours ou de repli. Donner aux objectifs secondaires des conséquences lisibles dans le journal.
-- Étudier l’historique des transmissions, les interruptions et la reprise des dialogues. Pour les cinématiques, vérifier que les ignorer conduit au même état final.
+- Étudier la recherche dans les transmissions, les interruptions et la reprise des dialogues. Pour les cinématiques, vérifier que les ignorer conduit au même état final.
 - Maintenir les quatre actes originaux de KESTREL-9 dans leur propre continuité, de la découverte au confinement, puis à la rupture et à l’évacuation. [Périmètre du protocole](13_EXTENSION_ORIGINALE.md)
 - Vérifier l’ordre des objectifs et la cohérence des survivants après défaite, reprise et changement de chapitre.

@@ -7,11 +7,11 @@
 | Survie du convoi APC | Le M577 est un [soutien du personnage](07_ABILITIES.md) et le point d’embarquement à la fin du contrat. Le joueur reste à pied. |
 | Exploration libre | Le joueur peut conduire les engins présents sur le site. Les accès entre secteurs et les objectifs de reconnaissance se font à pied. |
 | Expédition de survie de Hadley | Conduire est facultatif. Le joueur descend pour ouvrir un coffre, appeler le dropship et tenir la plateforme pendant 30 s. |
-| Campagne de Hadley | La deuxième mission exige de dégager le passage sud au Power Loader et de laisser une charge en soute. L’état mécanique et l’énergie des engins persistent entre les sorties. La cinquième sortie facultative requiert le chargeur puis l’APC ou le Cheyenne. |
+| Campagne de Hadley | La deuxième mission exige de dégager le passage sud au Power Loader et de laisser une charge en soute. L’état mécanique et l’énergie des engins persistent entre les sorties. La cinquième sortie requiert le chargeur puis l’APC ou le Cheyenne. La septième demande d’escorter le fret en APC. |
 
 La conception initiale prévoyait d’abord les trajets scénarisés. Les [premières expéditions](147_EXPEDITIONS_V114.md) ont introduit la conduite et le vol libres des deux véhicules de transport. Le [chapitre 169](169_V136_ESCOUADE_VEHICULES.md) détaille les commandes de la v1.36 et le parcours de fret.
 
-## Gabarits du prototype v1.39
+## Gabarits du prototype v1.40
 
 | Engin | Longueur × largeur en jeu | Usage |
 | --- | --- | --- |
@@ -61,6 +61,14 @@ Le treuil attire l’engin à 2 m/s et se libère au contact d’un obstacle. **
 ### Nacelle et transfert
 
 Pour Liv, l’engin doit être à l’arrêt avec les pinces libres. La nacelle transporte une personne jusqu’au quai. Le Power Loader subit les mêmes réductions de vitesse et de rotation qu’avec une charge de fret. Le [transfert médical](../../prototype/world-relief.mjs) se déroule ensuite en transport dans la cinquième sortie. Les patients restent attachés à l’engin qui les a embarqués. La stabilité passe de **Stable** à **Fragile** sous 80 %, puis à **Sous surveillance** sous 45 %.
+
+## Conduite de l’APC et rail nord
+
+À bord de l’APC de Hadley, **Secours → Conduite** permet de confier le volant à un équipier embarqué. Le pilote choisit le dépôt, la piste de transfert ou le poste Est. La délégation demande de rester à proximité de la piste et de libérer le treuil. Le conducteur utilise les [commandes du véhicule](../../prototype/world-driver.mjs) et adapte le freinage à la distance restante. La vitesse demandée en marche avant ne dépasse pas 12 m/s ou 15 m/s avec Vale.
+
+L’action **Arrêter l’APC** freine jusqu’à l’arrêt. Les commandes de déplacement et de freinage rendent la main au joueur. Un obstacle détecté sur la trajectoire interrompt la conduite déléguée. Dégager l’itinéraire puis redonner la destination permet de repartir.
+
+En [sortie 7](173_V140_DERNIERE_FREQUENCE.md), en exploration ou en horde, **Former le convoi** au dépôt lance une navette de fret sur le rail parallèle à la piste. L’APC doit rester sur la piste pour accompagner sa progression. La navette avance jusqu’à 14 m/s. La livraison exige son arrivée au terme des 103 m et un arrêt continu de 2,5 secondes de l’APC à 7 m au maximum du poste Est. Pour conclure, utiliser **Débarquer** dans le panneau Conduite, au poste Est après la livraison.
 
 ## Défenses de proximité à Hadley
 

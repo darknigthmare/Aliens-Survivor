@@ -1,5 +1,7 @@
 import {readExpeditionPad,steerDialog} from "./expedition-pad.mjs";
-import {civilianReadout,convoyPrompt,defensePoints,emergencyReadout,energyReadout,fieldPrompt,freightReadout,loaderTarget,logisticsPoints,orderName,passageReadout,pilotInstructions,roleName,roster,squadReadout,vehicleReadout} from "./expedition-briefing.mjs";
+import {bearingName,civilianReadout,convoyPrompt,defensePoints,driverPrompt,emergencyReadout,energyReadout,fieldPrompt,freightReadout,loaderTarget,logisticsPoints,orderName,passageReadout,pilotInstructions,roleName,roster,squadReadout,vehicleReadout} from "./expedition-briefing.mjs";
+import {atDriverDock,interventionGoal,interventionHud,interventionMenu,interventionPoints,issueIntervention,renderIntervention,sectorPassage} from "./expedition-interventions.mjs";
+import {stretcherActive} from "./world-stretcher.mjs";
 import {fieldAlerts,renderFortifications,showSquadSection,squadTools} from "./expedition-support.mjs";
 import {renderRecovery} from "./expedition-rescue.mjs";
 import {recoveryAction,recoveryGoal,recoveryHint,recoveryPoints,recoveryPins} from "./world-recovery.mjs";
@@ -38,8 +40,8 @@ import {loadProfile,saveProfile,recordPlaceDossiers,PROFILE_KEY,PROFILE_BACKUP_K
 import {worldAccess} from "./progression.mjs";
 import {worldDossier,zoneDossier} from "./dossier-sheets.mjs";
 import {hordeOrders,hordeClock} from "./horde-navigation.mjs";
-import {CAREER_KEY,MISSIONS,missionCount,canExtend,startCareer,advanceCareer,careerFinished,trainMember,writeCareer} from "./world-career.mjs";
-import {careerConsole,convoyHud} from "./expedition-career.mjs";
+import {CAREER_KEY,MISSIONS,missionCount,canExtend,canContinue,startCareer,advanceCareer,careerFinished,trainMember,writeCareer} from "./world-career.mjs";
+import {careerConsole,convoyHud,frontierHud} from "./expedition-career.mjs";
 import {commandConsole} from "./expedition-base.mjs";
 import {baseAction,PACKAGES} from "./world-base.mjs";
 
@@ -88,6 +90,7 @@ function careerAction(action,id,skill){
   if(!s.career||saveProblem&&!(action==="reset"&&saveProblem==="invalid"))return;
   const next=action==="reset"?startCareer(world):action==="advance"?advanceCareer(world,s):
     action==="extend"?advanceCareer(world,s,true):
+    action==="frontier"?advanceCareer(world,s,"frontier"):
     action==="train"?structuredClone(s):awaitingLaunch?s:null;
   if(!next||action==="train"&&!trainMember(next,id,skill))return;
   try{
@@ -147,6 +150,8 @@ baseUI.panel.addEventListener("close",()=>{
     squadControls();servicePanel();
     if(!$("defense-panel").hidden)openFortifications();
     else if(!$("recovery-panel").hidden)openRecovery();
+    else if(!$("driver-panel").hidden)openIntervention("driver");
+    else if(!$("stretcher-panel").hidden)openIntervention("stretcher");
   }
 });
 function refreshWorldChoices(){
@@ -249,7 +254,7 @@ function load(worldNext,reset=false,reload=false){
       $("field-pad-commands").textContent+=" R3 ouvre les fortifications.";
     }
     if(s.recovery){
-      $("field-commands").textContent+=" L ouvre les secours, les postes à bord et le treuil. R permet aussi de choisir la posture du groupe.";
+      $("field-commands").textContent+=" L ouvre les secours, le brancard, la conduite, les postes à bord et le treuil. R permet aussi de choisir la posture du groupe.";
       $("field-pad-commands").textContent+=" L3 ouvre les secours et le treuil. Utilisez gauche et droite pour choisir un équipier puis A / Croix pour valider.";
     }
   }
@@ -276,6 +281,7 @@ function destinations(){
   points=[];
   for(const [i,v] of s.vehicles.entries())points.push({zone:v.zone,x:v.x,y:v.y,label:VEHICLE_TYPES[v.kind].label,vehicle:i,route:v.kind});
   points.push(...logisticsPoints(world,s),...civilianPoints(world,s),...defensePoints(s),...recoveryPoints(world,s),...convoyPoints(s));
+  points.push(...interventionPoints(s));
   const incident=incidentGoal(s);
   if(incident)points.push(incident);
   for(let i=0;!world.horde && i<world.objectives.length;i++){
@@ -301,6 +307,8 @@ function destinations(){
 function target(){
   if(choice==="custom"&&custom)return custom;
   if(choice==="rescue")return civilianTarget(world,s)??nextGoal(world,s);
+  const task=interventionGoal(world,s,choice==="next"?"next":points[Number(choice)]?.route);
+  if(task)return task;
   if(choice==="next"){
     if(s.career)return nextGoal(world,s);
     if(s.recovery?.patient==="carried")return recoveryGoal(world,s)??nextGoal(world,s);
@@ -325,8 +333,8 @@ function target(){
   }
   return p.vehicle===undefined?p:{...p,...s.vehicles[p.vehicle]};
 }
-function direction(){
-  const goal=target();return goal.zone===s.zone?goal:routePortal(world,s.zone,goal.zone);
+function direction(goal=target()){
+  return goal.zone===s.zone?sectorPassage(s,goal):routePortal(world,s.zone,goal.zone);
 }
 const meters=n=>n>=1000?(n/1000).toLocaleString("fr-FR",{maximumFractionDigits:2})+" km":Math.round(n)+" m";
 const textAt=(id,value)=>{const node=$(id);if(node.textContent!==value)node.textContent=value;};
@@ -432,6 +440,7 @@ function sendMemberOrder(order,point){
 }
 function squadRoutes(){
   $("incident-controls").hidden=!incidentGoal(s);
+  interventionMenu(world,s);
   const rescue=civilianTarget(world,s);
   $("civilian-guide").hidden=!rescue;
   if(rescue)$("civilian-guide").textContent="Guider · "+rescue.label;
@@ -476,7 +485,32 @@ function openFortifications(){
 function openRecovery(){
   if(!s.recovery||paused||!squadPanel.open)return;
   showSquadSection("recovery");
+  interventionMenu(world,s);
   renderRecovery(world,s,padInUse,"",issueRecovery,routeTo);
+}
+function openIntervention(group){
+  if(!s.recovery||paused||!squadPanel.open||$(group+"-open").hidden)return;
+  showSquadSection(group);
+  renderIntervention(world,s,group,padInUse,"",sendIntervention,routeTo);
+}
+function sendIntervention(group,id,memberId){
+  if(!squadPanel.open||$(group+"-panel").hidden||paused||!checkWorldAccess())return;
+  const before=s.seat;
+  const message=issueIntervention(world,s,group,id,memberId);
+  if(stretcherActive(s)||s.driver?.mode==="auto"||s.seat!==before||(id==="escort"&&s.driver?.phase==="convoy"))choice="next";
+  if(s.seat!==before||stretcherActive(s)){
+    $("run").setAttribute("aria-pressed","false");
+    clearInputs();
+  }
+  destinations();persist();hud();
+  if(!squadPanel.open)return;
+  interventionMenu(world,s);
+  if($(group+"-open").hidden){
+    openRecovery();
+    textAt("recovery-feedback",message);
+    return;
+  }
+  renderIntervention(world,s,group,padInUse,message,sendIntervention,routeTo);
 }
 function issueRecovery(id,memberId){
   if(!squadPanel.open||$("recovery-panel").hidden||paused||!checkWorldAccess())return;
@@ -500,6 +534,10 @@ $("defense-open").onclick=openFortifications;
 $("defense-back").onclick=returnToOrders;
 $("recovery-open").onclick=openRecovery;
 $("recovery-back").onclick=returnToOrders;
+for(const group of ["stretcher","driver"]){
+  $(group+"-open").onclick=()=>openIntervention(group);
+  $(group+"-back").onclick=()=>{openRecovery();$(group+"-open").focus();};
+}
 for(const b of squadPanel.querySelectorAll("[data-stance]"))b.onclick=()=>{
   if(!squadPanel.open||paused||!checkWorldAccess())return;
   const message=setStance(s,b.dataset.stance);
@@ -638,8 +676,9 @@ function hud(){
   const orders=hordeOrders(world,s);
   hordeHud(orders);
   squadHud();
-  const z=getZone(world,s.zone),v=activeVehicle(s),pos=actor(s),goal=target(),via=direction();
+  const z=getZone(world,s.zone),v=activeVehicle(s),pos=actor(s),goal=target(),via=direction(goal);
   fieldAlerts(s,pos,orders?.holding?null:goal);
+  interventionHud(world,s,goal);
   $("sector").textContent=z.name;$("mode").textContent=v?VEHICLE_TYPES[v.kind].label+(v.kind==="dropship"?(v.airborne?" · En vol":" · Au sol"):""):world.id==="renaissance"?"Rain · Récupération":world.survey?"Équipe scientifique · 2093":world.unarmed?(z.airWells?"Technicien · Nage":"Technicien · À pied"):"Marine · À pied";
   $("tracker").hidden=!!world.survey || !!world.unarmed || !!v;
   $("tracker").disabled=!!world.survey||!!v||s.result!=="playing"||paused;
@@ -657,7 +696,9 @@ function hud(){
   $("objective").textContent=s.result==="complete" ? "Extraction réussie" : orders && (orders.holding || (choice==="next"&&!goal.route)) ? orders.objective : goal.label;
   const metres=via?Math.hypot(via.x-pos.x,via.y-pos.y):null;
   $("bearing").dataset.metres=via?metres.toFixed(1):"";
-  $("bearing").textContent=via?(goal.zone===s.zone?"Destination":"Passage vers "+getZone(world,via.to).name)+" · "+meters(metres):"";
+  const leg=via?.detour?"Détour":goal.zone===s.zone?"Destination":via?"Passage vers "+getZone(world,via.to).name:"";
+  const compass=via&&goal.route==="grid"&&metres>.5?" · "+bearingName(Math.atan2(via.y-pos.y,via.x-pos.x)):"";
+  $("bearing").textContent=via?leg+compass+" · "+meters(metres):"";
   if(orders?.holding)$("bearing").textContent="Restez dans le cercle à pied";
   if(s.result==="complete") $("bearing").textContent="";
   $("progress").textContent=orders?orders.progress:s.checked.length+" / "+(oldBoarding?4:world.objectives.length)+" objectifs · "+s.visited.length+" / "+(oldBoarding?4:world.zones.length)+" secteurs visités";
@@ -699,6 +740,7 @@ function hud(){
     $("survey-weather").textContent=states[stormConditions(world,s)];
   }
   convoyHud(s);
+  frontierHud(s);
   const transfer=s.operations?.phase==="transferring";
   $("uplink").hidden=!transfer;
   if(transfer){
@@ -710,16 +752,19 @@ function hud(){
       warning?"Bruit dans le conduit. Surveillez la grille ambre.":"Liaison établie. Couvrez les conduits.";
     if($("uplink-hint").textContent!==status)$("uplink-hint").textContent=status;
   }
-  const action=!v||v.kind==="loader"?nearbyAction(world,s):null,near=v?null:vehicleNear(s);
+  const carrying=stretcherActive(s),atDock=atDriverDock(s);
+  const action=!v||v.kind==="loader"?nearbyAction(world,s):null,near=v||carrying?null:vehicleNear(s);
   const pilotable=!world.unarmed&&!world.survey;
   const board=document.querySelector('[data-act="board"]'), fly=document.querySelector('[data-act="fly"]');
-  board.hidden=!pilotable||(!v&&!near);board.textContent=v?"Descendre":"Monter";
+  board.hidden=!pilotable||(!v&&!near)||atDock&&s.driver.phase==="convoy";
+  board.textContent=atDock?"Débarquer":v?"Descendre":"Monter";
   fly.hidden=v?.kind!=="dropship"||!!s.recovery?.tow;fly.textContent=v?.airborne?"Atterrir":"Décoller";
   const interactButton=document.querySelector('[data-act="interact"]');
-  interactButton.hidden=!action||action.type==="recovery"&&!["rescue","admit"].includes(action.id);
-  interactButton.textContent=["freight","civilian","incident","recovery"].includes(action?.type)?action.label.split(" ")[0]:
+  const blockedByAid=carrying&&["portal","extract","hordeExtract"].includes(action?.type);
+  interactButton.hidden=blockedByAid||!action||action.type==="recovery"&&!["rescue","admit"].includes(action.id);
+  interactButton.textContent=["freight","civilian","incident","recovery","stretcher","grid","frontier"].includes(action?.type)?action.label.split(" ")[0]:
     ({recruit:"Recruter",rescue:"Secourir",supply:"Soin",unseal:"Déverrouiller"})[action?.type]||"Interagir";
-  $("run").hidden=!!v;
+  $("run").hidden=!!v||carrying;
   const brake=document.querySelector('[data-hold="brake"]'),vehicleStatus=$("vehicle-status");
   brake.hidden=vehicleStatus.hidden=$("vehicle-energy").hidden=!v;
   $("telemetry").hidden=!!v;
@@ -739,7 +784,7 @@ function hud(){
   $("tracker").querySelector("kbd").textContent=padInUse?"Y / △":"T";
   $("quiet").querySelector("kbd").textContent=padInUse?"LB / L1":"C";
   const device=padInUse?"pad":touch?"touch":"keyboard";
-  const prompt=convoyPrompt(device,s)||fieldPrompt(device,v,action,near&&VEHICLE_TYPES[near.v.kind].label,
+  const prompt=blockedByAid?"Terminez ou interrompez le portage.":driverPrompt(device,s,atDock)||convoyPrompt(device,s)||fieldPrompt(device,v,action,near&&VEHICLE_TYPES[near.v.kind].label,
     recoveryHint(world,s)||freightHint(world,s,choice!=="next"||!!s.career),service,s.recovery?.tow);
   textAt("prompt",s.result!=="playing"||paused||squadPanel.open||hordeChoosing(s)?"":[mechanics?.warning,emergencyReadout(s),prompt].filter(Boolean).join(" / "));
   const report=!!world.horde && !saveProblem && s.result!=="playing";
@@ -765,6 +810,7 @@ function hud(){
   const outcome=saveProblem==="changed"?"Un autre onglet a modifié cette expédition. Rechargez la sauvegarde pour continuer.":
     saveProblem==="invalid"?"Impossible de lire cette sauvegarde. Recommencer permet de la remplacer après confirmation.":
     canExtend(s)?"Campagne accomplie. Deux sorties de secours vous attendent dans le bilan.":
+    canContinue(s)?"Le poste Est demande du renfort. Ouvrez le bilan pour répondre à Sacha.":
     careerFinished(s)?"Campagne accomplie. Consultez le bilan de l’équipe.":
     s.career&&s.result==="lost"?"Sortie interrompue. Consultez les pertes avant de repartir.":
     world.horde && s.result!=="playing"?hordeOutcome():
@@ -788,10 +834,17 @@ function action(name){
   if($("atlas").open||$("confirm").open||squadPanel.open||paused||hordeChoosing(s)||!checkWorldAccess())return;
   const before=s.zone,count=s.checked.length,phase=s.operations?.phase,seat=s.seat;
   const beacon=s.incident?.phase==="idle"&&!s.career&&choice==="next";
+  const network=s.grid?.phase==="idle"&&!s.career&&choice==="next";
+  const wasCarrying=stretcherActive(s);
   const rescued=s.career&&name==="interact"?civilianSummary(s).evacuated:null;
-  const msg=name==="board"?boardOrLeave(world,s):name==="fly"?flight(world,s):name==="tracker"?toggleTracker(world,s):name==="service"?serviceVehicle(world,s):interact(world,s);
+  const msg=name==="board"&&atDriverDock(s)?issueIntervention(world,s,"driver","unload"):
+    name==="board"?boardOrLeave(world,s):name==="fly"?flight(world,s):name==="tracker"?toggleTracker(world,s):name==="service"?serviceVehicle(world,s):interact(world,s);
   if(msg)note(msg);
   if(s.zone!==before){pointer=null;clearInputs();}
+  if(!wasCarrying&&stretcherActive(s)){
+    choice="next";
+    $("run").setAttribute("aria-pressed","false");
+  }
   if(seat!==s.seat){
     $("run").setAttribute("aria-pressed","false");
     if(points[Number(choice)]?.vehicle===s.seat)choice="next";
@@ -805,8 +858,9 @@ function action(name){
   }
   if(rescued!==null&&civilianSummary(s).evacuated>rescued&&(choice==="rescue"||points[Number(choice)]?.route==="shelter"))choice="next";
   if(s.checked.length!==count||s.zone!==before||s.operations?.phase!==phase||seat!==s.seat||name==="interact"&&(s.freight||s.civilians))destinations();
-  if(beacon&&s.incident.phase==="crisis"){
-    const index=points.findIndex(p=>p.route==="incident");
+  const activated=network&&s.grid.phase==="fault"?"grid":beacon&&s.incident.phase==="crisis"?"incident":"";
+  if(activated){
+    const index=points.findIndex(p=>p.route===activated);
     if(index>=0)$("waypoint").value=choice=String(index);
   }
   persist();hud();
@@ -1180,6 +1234,7 @@ function frame(now){
  const live=activeAccess.allowed&&!paused&&!document.hidden&&!baseUI.panel.open&&!careerUI.panel.open&&!awaitingLaunch&&!squadPanel.open&&!$("atlas").open&&!$("confirm").open&&!hordeChoosing(s)&&s.result==="playing";
  if(live){
    acc+=dt;const cmd=command(),phase=s.operations?.phase,supported=s.base?.used,convoy=s.relief?.phase;
+   const driver=s.driver?.phase,mode=s.driver?.mode,carry=s.stretcher?.phase,grid=s.grid?.phase,story=s.frontier?.phase;
    while(acc>=1/60){
      stepWorld(world,s,cmd,1/60);acc-=1/60;
      if(s.result!=="playing"||hordeChoosing(s)){
@@ -1188,6 +1243,9 @@ function frame(now){
    }
    if(convoy!==s.relief?.phase){
      destinations();note(s.relief.phase==="transit"?"Équipe à bord. Rejoignez le poste médical Est.":"Transfert terminé. Regroupez l’équipe sur la plateforme.");persist();
+   }
+   if(driver!==s.driver?.phase||mode!==s.driver?.mode||carry!==s.stretcher?.phase||grid!==s.grid?.phase||story!==s.frontier?.phase){
+     destinations();persist();
    }
    if(!supported&&s.base?.used){note(PACKAGES[s.base.prep]+" · Soutien reçu.");persist();}
    if(phase==="transferring" && s.operations.phase==="complete"){

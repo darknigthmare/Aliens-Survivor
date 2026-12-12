@@ -1,7 +1,8 @@
-// Création originale. Deux signatures très courtes, indicatif montant et alarme
-// descendante, avec souffle de bande étroite. Aucune piste ni voix téléchargée.
+// Création originale. Indicatifs et alarmes avec souffle de bande étroite.
+// Aucune piste ni voix téléchargée.
 const RATE=24000;
 const tones={radioLink:[580,780],radioAlarm:[930,670,530],
+  fieldDispatch:[440,554,660],gridAlarm:[784,523,392],gridBreach:[830,830,415,415],gridReady:[392,523,784],
   incidentAlarm:[760,520,760,520],liftReady:[485,650],sectorClear:[494,621,740,988]};
 const banks=new WeakMap();
 export function radioPcm(name){

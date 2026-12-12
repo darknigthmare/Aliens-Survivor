@@ -9,6 +9,7 @@ export const HORDE_SOUNDS = Object.freeze({
 });
 const stationAlerts=new Set(["huggerTap","huggerClasp","swimmerCoil","swimmerRush","joeWake","joeWindup","empArm","empPulse","seegsonRestore","rankUp"]);
 export function isFieldAlert(id) {
+  if(id==="gridAlarm"||id==="gridBreach"||id==="gridReady")return true;
   if(id==="incidentAlarm"||id==="liftReady"||id==="sectorClear")return true;
   return stationAlerts.has(id) || Object.hasOwn(HORDE_SOUNDS,id) || id.startsWith("queen") || id === "alarm" || id === "extract" || id === "tracker" || id === "trackerContact";
 }

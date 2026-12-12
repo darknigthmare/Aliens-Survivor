@@ -86,7 +86,10 @@ export function squadTools(world,s,members,selected,pad){
   $("recovery-open").hidden=!s.recovery;
   if(s.recovery){
     $("recovery-open").querySelector("kbd").textContent=pad?"L3":"L";
-    text("recovery-brief",s.recovery.patient==="carried"?"Liv · Quai médical":"Postes et dépannage");
+    const active=s.stretcher?.patient?"Brancard en service":s.driver?.mode==="auto"?"Conduite déléguée":
+      s.career?.stage===6?"Conduite et escorte":s.recovery.patient==="carried"?"Liv · Quai médical":
+      s.stretcher?"Brancard et conduite":"Postes et dépannage";
+    text("recovery-brief",active);
   }
   $("defense-open").hidden=!s.defense;
   $("reinforcement-guide").hidden=!s.bonds;
@@ -117,7 +120,9 @@ export function showSquadSection(section="orders"){
   $("squad-main").hidden=section!=="orders";
   $("defense-panel").hidden=section!=="defense";
   $("recovery-panel").hidden=section!=="recovery";
-  text("squad-heading",{defense:"Défenses",recovery:"Secours",orders:"Escouade"}[section]);
+  $("stretcher-panel").hidden=section!=="stretcher";
+  $("driver-panel").hidden=section!=="driver";
+  text("squad-heading",{defense:"Défenses",recovery:"Secours",orders:"Escouade",stretcher:"Brancard",driver:"Conduite"}[section]);
   $("squad-body").scrollTop=0;
 }
 

@@ -191,6 +191,6 @@ const assert=require('node:assert/strict');
    gateRows.push({type,viewport:[width,height],profileVersion:4,currentSaveDeniedAndPreserved:'PASS',legacySaveResumeOnly:'PASS',offlineResultGrantsNoAccess:'PASS',resumed,errors,externalOrCompanionRequests:requests});
    await context.close();
   }
-  console.log(JSON.stringify({version:'1.39',browser:browser.version(),scope:'Local HTTP load then disconnected context; direct file:// not tested. Legacy v3 compatibility profiles and synthetic v4 profiles/saves exercise access gates without inventing wins. Chest and protocol setups are synthetic through embedded modules. UI load/save/cancel/choice are exercised; protocol continuation is an embedded-module fixture.',rows,endlessRows,huntRows,chestRows,protocolRows,gateRows},null,2));
+  console.log(JSON.stringify({version:'1.40',browser:browser.version(),scope:'Local HTTP load then disconnected context; direct file:// not tested. Legacy v3 compatibility profiles and synthetic v4 profiles/saves exercise access gates without inventing wins. Chest and protocol setups are synthetic through embedded modules. UI load/save/cancel/choice are exercised; protocol continuation is an embedded-module fixture.',rows,endlessRows,huntRows,chestRows,protocolRows,gateRows},null,2));
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

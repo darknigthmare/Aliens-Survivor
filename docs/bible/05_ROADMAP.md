@@ -1,5 +1,17 @@
 # 05 — Roadmap, backlog, audit et définition de livraison
 
+## Suivi v1.40 — 12 décembre 2026
+
+[Dernière fréquence](173_V140_DERNIERE_FREQUENCE.md) propose cinq sorties après le bilan du convoi médical. Les [tickets BL-COH-139 à 148](14_BACKLOG_EXECUTION.md#suivi-v140--12-décembre-2026) couvrent le brancard, l’escorte sur rail, le réseau, les choix radio et les dénouements. La campagne se joue toujours seul. L’absence de recrues laisse possibles le portage et la conduite manuels.
+
+### Cinq priorités proposées après Dernière fréquence
+
+1. **Évacuation médicalisée.** Transférer le brancard dans l’APC ou le Cheyenne et laisser le médecin surveiller la stabilité en route. Vérifier la dépose d’urgence et la reprise sans duplication du blessé.
+2. **Convois hors piste.** Poser des étapes sur la carte, répartir plusieurs véhicules et demander au conducteur de recalculer son trajet si une voie se ferme. Comparer les détours et les reprises manuelles.
+3. **Travaux au Power Loader.** Enlever les décombres lourds, déplacer des groupes de secours et étayer une cloison. Vérifier l’encombrement de la charge en virage et conserver une solution à pied.
+4. **Propagation dans les bâtiments.** Relier le réseau aux salles habitées, aux portes et aux ventilateurs. Observer l’évacuation des civils après fermeture d’un sas et la persistance des dommages après un changement de secteur.
+5. **Lisibilité et fluidité sur appareil.** Mesurer les temps par image sur téléphones réels sous la pluie avec l’équipe complète. Observer les manœuvres au brancard et la compréhension des deux appels au toucher, à la manette et sans son.
+
 ## Suivi v1.39 — 12 décembre 2026
 
 Le [guide de la relève](172_V139_RELEVE_ET_CONVOI.md) relie deux sorties facultatives au bilan de la troisième. La première demande de maîtriser un incident puis de protéger une escorte. Le nombre de personnes secourues détermine l’effectif du convoi médical suivant. Le treuil, les postes à bord, le moral et les secours à l’extraction concernent aussi les expéditions indépendantes à Hadley.
