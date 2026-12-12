@@ -29,6 +29,12 @@
     <button id="pause" aria-label="Menu de pause (Échap)" title="Menu de pause (Échap)"><i class="pause-icon" aria-hidden="true"></i></button>
   </nav>
   <aside class="transmissions" aria-label="Transmissions">
+    <div id="convoy-status" hidden>
+      <label for="convoy-value"><strong id="convoy-title"></strong><b id="convoy-count"></b></label>
+      <progress id="convoy-value" max="100" value="0"></progress>
+      <span id="convoy-hint"></span>
+    </div>
+    <div id="incident-status" hidden role="status"><strong id="incident-title"></strong><span id="incident-hint"></span></div>
     <div id="uplink" hidden><label for="uplink-value">Liaison d’Opérations <b id="uplink-count"></b></label><progress id="uplink-value" max="100" value="0"></progress><p id="uplink-hint" aria-live="polite"></p></div>
     <div id="horde-status" hidden>
       <div class="horde-line"><strong id="horde-phase"></strong><span id="horde-count"></span></div>
@@ -74,6 +80,7 @@
   <div id="field-tools" hidden>
     <button id="mobilize">Appeler les renforts<small id="mobilize-hint"></small></button>
     <button id="defense-open" aria-keyshortcuts="G" aria-controls="defense-panel">Fortifications <kbd>G</kbd><small id="defense-brief"></small></button>
+    <button id="recovery-open" aria-keyshortcuts="L" aria-controls="recovery-panel" hidden>Secours <kbd>L</kbd><small id="recovery-brief"></small></button>
   </div>
   <div class="squad-grid">
     <section>
@@ -97,11 +104,27 @@
         <button data-formation="triangle"><i aria-hidden="true"></i>Triangle</button>
       </div>
       <button data-order="rally">Rassembler toute l’équipe</button>
+      <div id="stances" hidden>
+        <h3>Posture du groupe</h3>
+        <div class="squad-formations">
+          <button data-stance="balanced">Équilibre</button>
+          <button data-stance="quiet">Discrétion</button>
+          <button data-stance="support">Entraide</button>
+        </div>
+        <p id="stance-hint" class="squad-hint" role="status"></p>
+      </div>
     </section>
     <section id="member-panel" hidden aria-labelledby="member-heading">
       <h3 id="member-heading"></h3>
       <p id="member-profile"></p>
       <p id="member-bond"></p>
+      <div id="member-morale" hidden>
+        <div class="condition-meters">
+          <label>Moral <b id="morale-value"></b><progress id="morale-meter" max="100"></progress></label>
+          <label>Stress <b id="stress-value"></b><progress id="stress-meter" max="100"></progress></label>
+        </div>
+        <strong id="morale-state"></strong> <span id="morale-note"></span>
+      </div>
       <div class="squad-orders">
         <button data-member-order="move">Aller au point<small>Sur le plan</small></button>
         <button data-member-order="guard">Garder une porte<small>Sur le plan</small></button>
@@ -136,6 +159,8 @@
     <p>Sélectionnez une recrue pour lui donner un ordre individuel. Sur le plan, choisissez un point libre ou une porte d’un secteur visité. Rappeler fait revenir l’équipier avant de reprendre l’ordre du groupe. Rassembler toute l’équipe annule les affectations individuelles.</p>
     <p id="reinforcement-guide" hidden>À Hadley, demandez les renforts à pied à moins de 8 m du départ ou de la plateforme. Paz répare les engins, Orin relève les équipiers et Vale économise le carburant à bord. Les équipiers qui restent à vue à moins de 4 m renforcent leur lien. Dès 20 points, la confiance réduit les dégâts reçus. Dès 60, le binôme tire plus vite. Les deux doivent rester à vue à moins de 6 m pour garder ces bonus actifs.</p>
     <p id="civilian-controls" hidden>À pied, lisez les balises ambrées puis secourez les civils en vue à moins de 2,8 m. Escortez-les jusqu’à l’abri vert. Ils peuvent embarquer à l’arrêt dans les transports. Revenez à pied et évacuez chaque civil à moins de 5 m de l’abri. Relevez les blessés au passage.</p>
+    <p id="morale-controls" hidden>Sélectionnez une recrue pour consulter son moral et son stress. L’entraide favorise les soins. En campagne, le repos aux dortoirs réduit le stress et relève le moral selon le niveau de la salle. À l’extraction, restez à pied sur la plateforme. Un équipier en mode Suivre peut relever un blessé à moins de 35 m, une fois par personne et par sortie.</p>
+    <p id="incident-controls" hidden>Sur la piste est, lisez la balise à pied. Isolez la fuite et éteignez le feu. Brisez le capot et remettez l’ascenseur sous tension. Rappelez la cabine, attendez 6 s, ouvrez puis escortez les occupants jusqu’à l’abri. Confirmez leur évacuation sur place.</p>
     <p id="pilot-controls"></p>
     <p>Pour l’entretien, descendez près du véhicule arrêté et ouvrez Escouade. H ou LT / L2 traite d’abord les pannes, puis l’énergie et les réparations.</p>
     <p id="loader-controls" hidden>Avec le Power Loader, placez-vous face à une charge à 3,3 m ou moins. Immobilisez-vous puis utilisez Interagir. Livrez les caisses à moins de 3 m du quai pour y obtenir des soins à pied. Déplacez les bobines sur le côté pour libérer le passage sud. Face à un transport arrêté au sol, Interagir charge ou décharge sa soute.</p>
@@ -152,6 +177,16 @@
     </div>
     <p class="squad-hint">À pied, orientez-vous avant de construire. Approchez à moins de 3 m pour intervenir sur une installation ou à 2,8 m pour verrouiller une porte.</p>
     <p class="squad-hint">Les outils, les tirs, la course et les moteurs font du bruit. Marchez lentement ou restez immobile pour réduire la pression.</p>
+  </section>
+  <section id="recovery-panel" hidden aria-labelledby="recovery-title">
+    <div class="defense-head"><div><h3 id="recovery-title">Équipage et dépannage</h3><p id="recovery-summary"></p></div><button id="recovery-back">Retour aux ordres</button></div>
+    <p id="recovery-hint"></p>
+    <p id="recovery-feedback" role="status"></p>
+    <div id="recovery-stations"></div>
+    <p class="squad-hint" id="station-help"></p>
+    <div id="recovery-actions"></div>
+    <button id="recovery-guide" hidden></button>
+    <p class="squad-hint" id="recovery-controls"></p>
   </section>
   </div>
 </dialog>
@@ -240,6 +275,7 @@
   <section class="career-sheet">
     <ol id="career-track" aria-label="Sorties"></ol>
     <p id="career-brief"></p>
+    <p id="career-relief" hidden></p>
     <p id="career-risk">Une perte est définitive pour cette campagne. Relevez les équipiers à terre et rassemblez l’équipe à moins de 7 m, en vue, avant d’extraire. Un retardataire revient blessé.</p>
     <div class="career-heading"><h3>État du personnel</h3><span id="career-stores"></span></div>
     <div id="career-roster"></div>
@@ -255,6 +291,7 @@
       <button class="primary" id="career-confirm" hidden>Confirmer</button>
       <button class="primary" id="career-launch">Commencer la campagne</button>
       <button class="primary" id="career-advance" hidden>Sortie suivante</button>
+      <button class="primary" id="career-extend" hidden>Accepter la relève</button>
     </div>
   </footer>
 </dialog>

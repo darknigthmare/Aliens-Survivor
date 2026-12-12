@@ -2,9 +2,20 @@
 
 ## Le dossier de Hadley
 
-La campagne de Hadley est un scénario original **ORI** dans le cadre F86. Le [guide des missions](170_V137_CAMPAGNE_SECOURS.md) décrit les trois sorties, le risque de perte définitive et la reprise après une défaite. Le [guide de commandement](171_V138_BASE_ET_DEFENSE.md) décrit les décisions à la plateforme.
+La campagne de Hadley est un scénario original **ORI** dans le cadre F86. Le [guide des missions](170_V137_CAMPAGNE_SECOURS.md) décrit les trois premières sorties, le risque de perte définitive et la reprise après une défaite. Le [guide de commandement](171_V138_BASE_ET_DEFENSE.md) décrit les décisions à la plateforme.
 
 **Signaux de détresse** demande de confirmer l’évacuation d’au moins un civil. **La voie de service** demande de dégager les trois bobines du passage et de laisser une charge en soute. **Dernière transmission** demande de rétablir le courant de secours puis de protéger la liaison d’Opérations pendant 18 secondes de transfert effectif. Il faut regagner la plateforme à pied à chaque sortie.
+
+### Prolongation volontaire
+
+Le bilan de **Dernière transmission** reste une fin de campagne. **Accepter la relève** propose de prendre en charge [deux sorties supplémentaires](172_V139_RELEVE_ET_CONVOI.md) avec le dossier actuel. La confirmation remplace le bilan dans la sauvegarde. Une sauvegarde antérieure compatible qui se termine à la troisième victoire peut aussi ouvrir cette suite.
+
+| Sortie | Condition de retour | Conséquence |
+| --- | --- | --- |
+| 4 · Sous pression | Maîtriser les dangers, ouvrir la cabine et confirmer l’évacuation des occupants à l’abri | Une à trois personnes rejoignent le prochain convoi. Chaque personne apporte à la relève 1 unité de stock, 5 de moral et une réduction de 10 de stress, dans les limites des jauges |
+| 5 · Le dernier convoi | Secourir Liv, puis effectuer le chargement et le transfert au poste médical Est | Le bilan indique le nombre de patients, le transport et la stabilité à l’arrivée |
+
+Les personnes issues de la cabine et Liv ont leurs propres compteurs. Les gains de soins et d’expérience liés aux évacuations de Mina et Ivo restent séparés. Les pertes et blessures de l’équipe conservent leurs effets si une mission doit être retentée.
 
 ### La relève
 
@@ -18,7 +29,7 @@ La campagne de Hadley est un scénario original **ORI** dans le cadre F86. Le [g
 | Matériaux | 10 au départ de la sortie, avec un éventuel complément de Fortification | Poser, entretenir ou recycler les [défenses](27_VEHICLES_DEPLOYABLES.md) |
 | Liens | Proximité, entraide et repos | Former des [binômes](26_SQUADS_COMPANIONS.md) et profiter de leurs bonus à proximité |
 
-La base partage la sauvegarde de la campagne. Les niveaux de salle, les liens, l’état des engins, les évacuations et les dossiers des recrues passent à la sortie suivante. Les engins reviennent au départ, soutes vides. Les défenses et les soutiens sont propres à la sortie. Les trois missions conservent leurs objectifs si le joueur décline les spécialistes.
+La base partage la sauvegarde de la campagne. Les niveaux de salle, les liens, le moral, la posture, les postes à bord, l’état des engins, les évacuations et les dossiers des recrues passent à la sortie suivante. Les engins reviennent au départ, soutes vides. Les défenses et les soutiens sont propres à la sortie. Les cinq missions conservent leurs objectifs si le joueur décline les spécialistes.
 
 ## Radio et continuité
 

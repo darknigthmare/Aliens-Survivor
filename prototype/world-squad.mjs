@@ -7,6 +7,10 @@ import {freightBlocked} from "./world-freight.mjs";
 import {roles,squadMembers,advanceBonds,bondStatus,helped,specialistAid,supportsSpecialists} from "./world-specialists.mjs";
 import {doorSealed,defenseShields} from "./world-defense.mjs";
 import {hordeChoosing} from "./world-horde.mjs";
+import {careerReady} from "./world-career.mjs";
+import {incidentBlocked,INCIDENT} from "./world-incident.mjs";
+import {signalField} from "./field-cues.mjs";
+import {moraleState,moraleHit,moraleAid,stepMorale} from "./world-morale.mjs";
 
 const RADIUS=.34, REACH=2.8;
 const orders={follow:"Suivre",hold:"Tenir la position",cover:"Couvrir",retreat:"Repli"};
@@ -102,6 +106,7 @@ export function orderMember(world,s,id,order,point){
   if(m.aboard)return "Faites descendre l’équipier avant de l’affecter.";
   const task=order==="move"||order==="guard"?spatialTask(world,s,m,order,point):{order};
   if(task?.zone&&freightBlocked(s,task.zone,task.x,task.y,RADIUS))return "Déplacez d’abord le fret qui bloque ce point.";
+  if(task?.zone&&incidentBlocked(s,task.zone,task.x,task.y,RADIUS))return "Le capot bloque ce point.";
   if(!task)return order==="guard"?"Choisissez une porte d’un secteur accessible.":"Choisissez un sol libre dans un secteur accessible.";
   stop(m);
   m.task=task;
@@ -122,6 +127,8 @@ export function commandSquad(world,s,id){
     }
     m.hp=40;
     m.hurt=2;
+    moraleAid(s,null,m);
+    if(s.morale?.rescue?.target===m.id)s.morale.rescue=null;
     return m.name+" reprend le combat.";
   }
   const order=Object.hasOwn(orders,id);
@@ -156,6 +163,7 @@ function canBoard(world,s,m,v){
 // Appelé après la validation de la montée ou de la descente du joueur.
 export function squadVehicle(world,s){
   if(!s.squad)return;
+  if(s.morale)s.morale.rescue=null;
   const v=s.vehicles[s.seat],zone=getZone(world,s.zone);
   let slot=0;
   for(const m of s.squad.members){
@@ -222,15 +230,22 @@ export function restoreSquad(world,s,legacy=false){
 
 // Les couloirs et les portes ne sont jamais bloqués par un compagnon.
 // On emploie les mêmes solides que le Marine, y compris les cloisons minces.
+function crosses(from,to,c,r){
+  const dx=to.x-from.x,dy=to.y-from.y;
+  const t=Math.max(0,Math.min(1,((c.x-from.x)*dx+(c.y-from.y)*dy)/(dx*dx+dy*dy||1)));
+  return (c.x-from.x-dx*t)**2+(c.y-from.y-dy*t)**2<(RADIUS+r)**2;
+}
+
 function passable(s,zone,from,to){
   if(blocked(zone,to.x,to.y,RADIUS)||!clearSight(zone,from,to))return false;
-  if(s?.freight?.blockers){
-    const dx=to.x-from.x,dy=to.y-from.y;
-    for(const c of s.freight.blockers){
-      if(c.zone!==zone.id||c.state!=="waiting")continue;
-      const t=Math.max(0,Math.min(1,((c.x-from.x)*dx+(c.y-from.y)*dy)/(dx*dx+dy*dy||1)));
-      if((c.x-from.x-dx*t)**2+(c.y-from.y-dy*t)**2<(RADIUS+LOADER_LOAD.radius)**2)return false;
-    }
+  for(const c of s?.freight?.blockers??[])
+    if(c.zone===zone.id&&c.state==="waiting"&&crosses(from,to,c,LOADER_LOAD.radius))return false;
+  if(s?.incident?.phase==="crisis"&&incidentBlocked(s,zone,INCIDENT.cover.x,INCIDENT.cover.y)&&
+    crosses(from,to,INCIDENT.cover,INCIDENT.coverRadius)){
+    // Le capot peut se lever sous les pieds d’un équipier. Il doit pouvoir
+    // en sortir en s’éloignant du centre sans invalider la sauvegarde.
+    if(!incidentBlocked(s,zone,from.x,from.y,RADIUS)||distance(to,INCIDENT.cover)<=distance(from,INCIDENT.cover))
+      return false;
   }
   const scale=RADIUS/(distance(from,to)||1);
   const x=(to.y-from.y)*scale,y=(from.x-to.x)*scale;
@@ -331,8 +346,15 @@ export function walk(zone,m,target,speed,dt,s){
   m.x=pos.x;m.y=pos.y;
 }
 
-function formationPoint(zone,s,index,vehicle,order){
+function formationPoint(zone,s,index,vehicle,order,rally=false){
   const {formation}=s.squad,p=vehicle??s.player;
+  // À l’extraction la couronne garde son orientation, même si le joueur
+  // pivote sans cesse pour contrôler les alentours.
+  if(rally){
+    const angle=index*Math.PI/3;
+    const slot={x:p.x+1.75*Math.cos(angle),y:p.y+1.75*Math.sin(angle)};
+    if(passable(s,zone,p,slot))return slot;
+  }
   const heading=vehicle?vehicle.heading:p.travelHeading;
   const c=Math.cos(heading),d=Math.sin(heading);
   // Le chargeur est monoplace. Garder la formation derrière son châssis
@@ -383,17 +405,84 @@ function post(zone,s,m){
   }
   // Une bobine peut être posée après l’ordre. Patienter à côté du point
   // maintient la consigne et permet de le rejoindre dès qu’il est dégagé.
-  const occupied=freightBlocked(s,zone,at.x,at.y,RADIUS);
+  const occupied=freightBlocked(s,zone,at.x,at.y,RADIUS)||incidentBlocked(s,zone,at.x,at.y,RADIUS);
   if(!guard&&!prior&&!occupied)return at;
   let slot=guard||occupied?prior:prior-1;
   for(const [x,y] of [[0,-1],[-1,0],[1,0],[0,1],[-1,-1],[1,-1],[-1,1],[1,1]]){
     const place={x:at.x+x*1.3,y:at.y+y*1.3};
-    if(!freightBlocked(s,zone,place.x,place.y,RADIUS)&&passable(occupied?null:s,zone,at,place)&&slot--===0)return place;
+    if(!freightBlocked(s,zone,place.x,place.y,RADIUS)&&!incidentBlocked(s,zone,place.x,place.y,RADIUS)&&
+      passable(occupied?null:s,zone,at,place)&&slot--===0)return place;
   }
   return at;
 }
 
-function follow(world,s,m,index,dt){
+// En posture Entraide, seuls les soignants libres de suivre peuvent se
+// rapprocher. Ils restent dans le secteur et en vue de la personne blessée.
+function aidTarget(s,zone,m){
+  if(m.aid||s.morale?.stance!=="support"||m.zone!==s.zone||s.seat!==-1||
+    (m.role!=="medic"&&m.role!=="synthetic"))return;
+  const medic=m.role==="medic";
+  let best,score=Infinity;
+  for(const a of s.squad.members){
+    if(a===m||a.aboard||!a.recruited||a.zone!==m.zone||memberLost(s,a))continue;
+    if(medic?(!a.hp||a.hp>=a.maxHp*.6):a.hp>0)continue;
+    const d=distance(m,a);
+    if(d>12||!clearSight(zone,m,a))continue;
+    const priority=medic?a.hp/a.maxHp:d;
+    if(priority<score){score=priority;best=a;}
+  }
+  return best;
+}
+
+// Dernier recours sur la plateforme. Un seul volontaire en Suivre à la fois,
+// au plus une relève de ce type par blessé et par sortie. Ni garde détourné,
+// ni téléportation, ni réanimation à distance. Le joueur et Orin restent libres
+// d’intervenir avant lui, avec davantage de PV rendus.
+function rescueParty(s,zone,rally){
+  const a=s.morale;
+  if(!a)return;
+  if(!rally){a.rescue=null;return;}
+  const team=s.squad.members;
+  const volunteer=m=>operating(s,m)&&!m.aboard&&m.zone===s.zone&&memberOrder(s,m)==="follow";
+  const fallen=m=>m.recruited&&!memberLost(s,m)&&!m.hp&&m.zone===s.zone&&!a.saved.includes(m.id)&&
+    distance(m,s.player)<=35;
+  const r=a.rescue;
+  if(r){
+    const helper=team.find(m=>m.id===r.helper),target=team.find(m=>m.id===r.target);
+    if(volunteer(helper)&&fallen(target))return {helper,target};
+    a.rescue=null;
+  }
+  let best,score=Infinity;
+  for(const target of team){
+    if(!fallen(target))continue;
+    for(const helper of team){
+      if(!volunteer(helper))continue;
+      const d=distance(helper,target);
+      if(d>=score||!clearSight(zone,helper,target))continue;
+      best={helper,target};score=d;
+    }
+  }
+  if(best){
+    a.rescue={helper:best.helper.id,target:best.target.id,elapsed:0};
+    stop(best.helper);
+  }
+  return best;
+}
+
+function recover(s,zone,party,dt){
+  const {helper,target}=party,r=s.morale.rescue;
+  if(!helper.hp||target.hp){s.morale.rescue=null;return;}
+  if(distance(helper,target)>1.4||!clearSight(zone,helper,target)){r.elapsed=0;return;}
+  stop(helper);
+  if((r.elapsed+=dt)<1.5-1e-9)return;
+  target.hp=20;target.hurt=2;
+  s.morale.saved.push(target.id);
+  s.morale.rescue=null;
+  helped(s,helper,target);
+  signalField(s,"radio",target.x,target.y);
+}
+
+function follow(world,s,m,index,dt,rally,party){
   const v=s.vehicles[s.seat],zone=getZone(world,m.zone);
   if(m.aboard){ride(m,v);return;}
   let order=memberOrder(s,m);
@@ -404,7 +493,7 @@ function follow(world,s,m,index,dt){
     order=s.squad.order;
   }
   if(order==="hold"){stop(m);return;}
-  const haste=order==="retreat"||order==="rally";
+  const haste=order==="retreat"||order==="rally"||rally&&!assigned(m);
   const catchUp=m.zone!==targetZone||distance(m,s.player)>6;
   const speed=(haste||catchUp&&m.role==="pilot"?9:catchUp?8:7)*(injured(s,m)?.75:1);
   if(m.zone!==targetZone){
@@ -424,7 +513,9 @@ function follow(world,s,m,index,dt){
     // d’embarquement. Approcher le transport au lieu de rester en formation.
     walk(zone,m,v,speed,dt,s);
   }else{
-    const goal=order==="rally"&&!v?s.player:formationPoint(zone,s,index,v,order);
+    const patient=party?.helper===m?party.target:!rally&&order==="follow"?aidTarget(s,zone,m):null;
+    const goal=patient??(order==="rally"&&!v?s.player:formationPoint(zone,s,index,v,order,rally));
+    if(patient&&distance(m,patient)<=1.4&&clearSight(zone,m,patient)){stop(m);return;}
     if(goal)walk(zone,m,goal,speed,dt,s);
     else stop(m);
   }
@@ -433,7 +524,9 @@ function follow(world,s,m,index,dt){
 function engage(s,zone,m,role,contacts){
   const order=memberOrder(s,m);
   const guard=order==="guard"&&m.task.zone===m.zone&&distance(m,m.task)<=2;
-  const reach=role.range+(veteran(s,m)&&m.role==="scout"?7:0);
+  const state=moraleState(s,m);
+  const reach=s.morale?.stance==="quiet"?5:
+    (role.range+(veteran(s,m)&&m.role==="scout"?7:0))*(state==="strained"?.75:1);
   let nearest=null, range=Infinity, priority=Infinity;
   for(const contact of contacts){
     const e=contact.enemy;
@@ -455,13 +548,14 @@ function engage(s,zone,m,role,contacts){
     const taken=record(s,m)?.specialty==="survivor"?Math.round(harm*.75):harm;
     m.hp=Math.max(0,m.hp-taken+(bond.active?1:0));
     m.hurt=.8;
+    moraleHit(s,zone,m);
     if(!m.hp){stop(m);delete m.task;return;}
   }
   if(m.cooldown||order==="retreat"||order==="rally")return;
   m.heading=Math.atan2(e.y-m.y,e.x-m.x);
   m.aimX=e.x;m.aimY=e.y;m.shotAt=s.time;
   m.cooldown=role.cooldown*(order==="cover"?.78:1)*(veteran(s,m)&&m.role==="marine"?.75:1)*
-    (bond.active&&bond.score>=60?.9:1);
+    (bond.active&&bond.score>=60?.9:1)*(state==="inspired"&&bond.active?.95:1);
   damageWorldContact(s,nearest,injured(s,m)?Math.round(role.damage*.75):role.damage);
 }
 
@@ -469,7 +563,10 @@ function tend(s,zone,medic){
   if(!operating(s,medic)||medic.aboard||medic.zone!==s.zone||medic.aid)return;
   const dose=veteran(s,medic)?12:8;
   const near=target=>distance(medic,target)<=4&&clearSight(zone,medic,target);
-  if(s.seat===-1&&s.hp>0&&s.hp<100&&near(s.player))s.hp=Math.min(100,s.hp+dose);
+  if(s.seat===-1&&s.hp>0&&s.hp<100&&near(s.player)){
+    s.hp=Math.min(100,s.hp+dose);
+    moraleAid(s,medic,null);
+  }
   else{
     const ally=s.squad.members.filter(m=>operating(s,m)&&!m.aboard&&m.hp<m.maxHp&&m.zone===s.zone&&near(m))
       .sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp)[0];
@@ -485,15 +582,22 @@ export function stepSquad(world,s,dt){
   dt=Math.min(.05,dt);
   const zone=getZone(world,s.zone);
   const contacts=[...worldContacts(s)].filter(({enemy:e})=>e.zone===s.zone&&e.hp>0);
+  const rally=!!s.morale&&s.seat===-1&&s.zone===world.extraction.zone&&distance(s.player,world.extraction)<=8&&
+    (s.horde?s.horde.hold>0:s.career?careerReady(s):s.checked.length===world.objectives.length);
+  const party=rescueParty(s,zone,rally);
   let index=0;
   for(const [i,m] of s.squad.members.entries()){
     if(!operating(s,m))continue;
     for(const k of ["hurt","cooldown","aid","repath"])m[k]=Math.max(0,m[k]-dt);
-    follow(world,s,m,index,dt);
+    if(m.aid&&s.morale?.stance==="support"&&(m.role==="medic"||m.role==="synthetic"))
+      m.aid=Math.max(0,m.aid-.25*dt);
+    follow(world,s,m,index,dt,rally,party);
     if(!assigned(m)&&memberOrder(s,m)!=="hold")index++;
     if(!m.aboard&&m.zone===s.zone)engage(s,zone,m,roles[i],contacts);
   }
   tend(s,zone,s.squad.members[1]);
   if(s.squad.members.length===6)specialistAid(s,zone);
+  if(party)recover(s,zone,party,dt);
   advanceBonds(s,zone,dt);
+  stepMorale(s,zone,contacts,dt);
 }

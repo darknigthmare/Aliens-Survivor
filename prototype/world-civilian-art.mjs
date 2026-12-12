@@ -75,7 +75,7 @@ function beacon(ctx,p,scale,pulse){
   ctx.translate(0,-.8);ctx.scale(1/scale,1/scale);ctx.translate(0,-7);rescuePin(ctx,p);
 }
 
-function survivor(ctx,c,scale,reduced,pulse){
+function survivor(ctx,c,scale,reduced,pulse,passenger=false){
   const [coat,seam]=workwear[c.id],down=c.state==="down";
   const step=!reduced&&c.moving?Math.sin(c.stride*TURN/40):0;
   const wave=!reduced&&c.state==="located"?pulse:0;
@@ -99,6 +99,7 @@ function survivor(ctx,c,scale,reduced,pulse){
   disc(ctx,head-.054,-.02,.18,"#624239");
   segment(ctx,head-.16,-.075,head+.025,-.11,.045,"#bba181");
   ctx.restore();
+  if(passenger)return;
   ctx.translate(0,-.82);ctx.scale(1/scale,1/scale);ctx.translate(0,-6);
   rescuePin(ctx,c);
   if(!down&&c.hp<c.maxHp){
@@ -107,7 +108,11 @@ function survivor(ctx,c,scale,reduced,pulse){
   }
 }
 
-export function drawCivilians(ctx,world,s,zone,camera,reduced){
+export function drawPassenger(ctx,c,heading,stride){
+  survivor(ctx,{...c,heading,stride,moving:true},1,false,0,true);
+}
+
+export function drawCivilians(ctx,world,s,zone,camera,reduced,transition){
   const {x,y,w,h,scale}=camera,viewer=actor(s),pulse=reduced?.5:.5+.5*Math.sin(s.time*3);
   const near=(p,r)=>p.zone===s.zone&&p.x>x-r&&p.x<x+w+r&&p.y>y-r&&p.y<y+h+r;
   for(const p of civilianPoints(world,s)){
@@ -117,7 +122,10 @@ export function drawCivilians(ctx,world,s,zone,camera,reduced){
     if(isShelter)shelter(ctx,p,scale,{escorted:s.civilians.some(c=>c.state==="escorted"),
       evacuated:s.civilians.filter(c=>c.state==="evacuated").length,total:s.civilians.length});
     else if(p.state==="missing")beacon(ctx,p,scale,pulse);
-    else survivor(ctx,s.civilians.find(c=>"civilian-"+c.id===p.route),scale,reduced,pulse);
+    else {
+      const civilian=s.civilians.find(c=>"civilian-"+c.id===p.route);
+      if(!transition?.riders.has(civilian))survivor(ctx,civilian,scale,reduced,pulse);
+    }
     ctx.restore();
   }
 }

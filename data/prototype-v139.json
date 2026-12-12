@@ -1,0 +1,29 @@
+{
+  "version": "v1.39",
+  "classification": "original_gameplay_adaptation",
+  "prototype_status": "prototype_tested",
+  "productionReady": false,
+  "balance_status": "not_measured_with_players",
+  "previousRegistrySha256": "98c66c3b7e8a8e99b14ca430bffb2c74dd15d9200c4da7731cad57d716898ddb",
+  "validation": {"method": "control_only_simulation_and_fixtures", "humanPlaytests": 0, "artistic1to1": "not_assessed"},
+  "parameters": {
+    "reliefVersion": 139,
+    "initialShifts": 3,
+    "missions": ["Signaux de détresse", "La voie de service", "Dernière transmission", "Sous pression", "Le dernier convoi"],
+    "stances": ["balanced", "quiet", "support"],
+    "stations": ["navigation", "mechanic", "medic"],
+    "sides": ["apc", "dropship", "loader"],
+    "liftSeconds": 6,
+    "sites": ["hadley", "hadley-horde"],
+    "transport": {"loadRadius": 7, "dropRadius": 10, "distance": 89, "loadSeconds": 2.5, "triageSeconds": [5, 10]},
+    "hordeLimit": 110
+  },
+  "minimumTests": {
+    "world-relief": 12,
+    "world-recovery": 17,
+    "world-incident": 13,
+    "world-morale": 10,
+    "world-boarding": 7,
+    "expedition-rescue": 8
+  }
+}

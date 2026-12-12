@@ -214,13 +214,13 @@ function obstruction(s,zone,e,goal,slot){
   let best,score=Infinity;
   for(const item of defenseObstacles(s,zone)){
     const r=distance(e,item);
-    if(r>18||!clearSight(zone,e,item))continue;
+    if(r>18)continue;
     const t=span?((item.x-e.x)*dx+(item.y-e.y)*dy)/span:0;
     const across=shield&&t>0&&t<1&&Math.hypot(e.x+dx*t-item.x,e.y+dy*t-item.y)<=item.radius;
     const lure=item.kind==="generator"?10:item.kind==="seal"?6:0;
     if(!across&&(slot%3!==0||r>lure))continue;
     const grade=across?r:r+20;
-    if(grade<score){score=grade;best=item;}
+    if(grade<score&&clearSight(zone,e,item)){score=grade;best=item;}
   }
   return best;
 }

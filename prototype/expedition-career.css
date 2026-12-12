@@ -17,6 +17,23 @@
 #career-track li.past{border-color:#86c5a5;color:#b1e6cd}
 #career-track li.past::before{content:"0" counter(sortie) "  ✓"}
 #career-track li[aria-current]{background:#e8c78012;border-color:var(--signal);color:var(--signal)}
+#career-track:has(li:nth-child(5)){grid-template-columns:repeat(5,minmax(0,1fr))}
+#career-track:has(li:nth-child(5)) li{overflow-wrap:anywhere}
+#career-relief{padding:.75rem .9rem;border-left:3px solid #a8d7c3;background:#56887929;color:#d4f6e5;font-size:.92rem;line-height:1.45}
+#convoy-status label{display:flex;justify-content:space-between;gap:.45rem}
+#convoy-status progress{margin:.4rem 0}
+#convoy-status b{font:600 .85em var(--mono);white-space:nowrap}
+#convoy-hint{font-size:.92em;color:#d1e5df}
+#convoy-status.warning{--gauge:#ec9765}
+#convoy-status.warning :is(b,#convoy-hint){color:#ffb484}
+#career-extend:disabled{display:none}
+@media(max-width:720px){
+  #career-track:has(li:nth-child(5)) li{font-size:0;text-align:center;padding:.5rem .1rem}
+  #career-track:has(li:nth-child(5)) li::before{display:block;font-size:.73rem;margin:0}
+}
+@media(max-height:490px),(max-width:570px){
+  .transmissions:has(#convoy-status:not([hidden])) :is(#field-radio,#pack-warning:not(.imminent)){display:none}
+}
 #career-panel #career-brief{font-size:1rem;line-height:1.48;margin:1rem 0 .7rem}
 #career-risk{border-left:2px solid var(--signal);padding-left:.8rem;color:#f0d7ab;font-size:.87rem;line-height:1.4}
 .career-heading{margin:1rem 0 .55rem;flex-wrap:wrap}

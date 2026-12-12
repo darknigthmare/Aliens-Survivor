@@ -139,13 +139,17 @@ export function stepHorde(world, s, dt, {blocked:terrain, clearSight}) {
   // The open-frame industrial loader slows the horde's damage. It does not
   // provide the enclosed crew compartment of the expedition vehicles.
   const loader=p.kind==="loader";
+  // Give a lone survivor a gentler opening. Fade the difference out by the
+  // first elite. Recruiting anyone ends the grace period, even if they fall.
+  const pace=h.elapsed<HORDE.eliteEvery&&!s.squad?.members.some(m=>m.recruited)?
+    .88+.12*h.elapsed/HORDE.eliteEvery:1;
   for (let i=0;i<h.enemies.length;i++) {
     const e=h.enemies[i],k=KINDS[e.kind],range=Math.hypot(p.x-e.x,p.y-e.y);
     const goal=packTarget(zone,s,e,range,i,k.r);
     if(!goal){e.moving=false;continue;}
     const dx=goal.x-e.x,dy=goal.y-e.y,d=Math.hypot(dx,dy)||1;
     e.heading = Math.atan2(dy, dx);
-    const step = k.speed * dt, nx = e.x + dx / d * step, ny = e.y + dy / d * step;
+    const step = k.speed * dt * (e.kind==="elite"?1:pace), nx = e.x + dx / d * step, ny = e.y + dy / d * step;
     const ox = e.x, oy = e.y;
     if (!blocked(zone, nx, e.y, k.r)) e.x = nx;
     if (!blocked(zone, e.x, ny, k.r)) e.y = ny;
@@ -157,7 +161,7 @@ export function stepHorde(world, s, dt, {blocked:terrain, clearSight}) {
     if (range < k.r + (loader?1:.6) && !s.hurt && (s.seat<0 || loader) && clearSight(zone,p,e)&&
         !defenseShields(s,zone,p,e)) {
       const damage=loader?Math.ceil(k.damage*.6):k.damage;
-      if(loader)damageVehicle(p,e,3);
+      if(loader)damageVehicle(p,e,3,s);
       s.hp = Math.max(0, s.hp - Math.max(1, damage - h.ranks.armor));
       s.hurt = .5;
       if (!s.hp) {s.result = "lost"; h.hold=0; return [];}

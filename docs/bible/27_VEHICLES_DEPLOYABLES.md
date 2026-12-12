@@ -7,11 +7,11 @@
 | Survie du convoi APC | Le M577 est un [soutien du personnage](07_ABILITIES.md) et le point d’embarquement à la fin du contrat. Le joueur reste à pied. |
 | Exploration libre | Le joueur peut conduire les engins présents sur le site. Les accès entre secteurs et les objectifs de reconnaissance se font à pied. |
 | Expédition de survie de Hadley | Conduire est facultatif. Le joueur descend pour ouvrir un coffre, appeler le dropship et tenir la plateforme pendant 30 s. |
-| Campagne de Hadley | La deuxième mission exige de dégager le passage sud au Power Loader et de laisser une charge en soute. L’état mécanique et l’énergie des engins persistent entre les sorties. |
+| Campagne de Hadley | La deuxième mission exige de dégager le passage sud au Power Loader et de laisser une charge en soute. L’état mécanique et l’énergie des engins persistent entre les sorties. La cinquième sortie facultative requiert le chargeur puis l’APC ou le Cheyenne. |
 
 La conception initiale prévoyait d’abord les trajets scénarisés. Les [premières expéditions](147_EXPEDITIONS_V114.md) ont introduit la conduite et le vol libres des deux véhicules de transport. Le [chapitre 169](169_V136_ESCOUADE_VEHICULES.md) détaille les commandes de la v1.36 et le parcours de fret.
 
-## Gabarits du prototype v1.38
+## Gabarits du prototype v1.39
 
 | Engin | Longueur × largeur en jeu | Usage |
 | --- | --- | --- |
@@ -45,6 +45,22 @@ Les [jauges du moteur](../../prototype/world-maintenance.mjs) vont de 0 à 100 %
 À pied, à 2 m au maximum du bord d’un engin posé et arrêté, avec son centre en vue, **H** ou **LT / L2** restaure une jauge par pression. Le dépannage d’une panne passe en premier, suivi du plein puis de la révision. Dans **Escouade → Entretien**, **Réparer** traite la pièce la plus atteinte. **Ravitailler** ou **Recharger** rétablit l’énergie. Ces opérations sont immédiates et ne consomment aucun soin.
 
 À Hadley, les [spécialistes](26_SQUADS_COMPANIONS.md#spécialistes-de-hadley) permettent de réduire la consommation des transports ou de réparer les engins à proximité. En campagne, le [Hangar](171_V138_BASE_ET_DEFENSE.md) révise les trois engins contre du stock de base. Le niveau du Hangar détermine aussi le gain automatique à la relève.
+
+## Secours et postes de bord à Hadley
+
+Avec **L**, **L3** ou **Escouade → Secours**, le joueur accède aux [postes et interventions](../../prototype/world-recovery.mjs). Le pilote peut affecter trois recrues distinctes aux postes Navigation, Mécanique et Secours. Les affectations des survivants persistent en campagne et ne prennent effet qu’une fois les personnes à bord de l’APC ou du Cheyenne. Le [guide du convoi](172_V139_RELEVE_ET_CONVOI.md) précise les bonus et le rôle du médecin.
+
+### Flancs et treuil
+
+Un choc dans un virage ou une attaque latérale peut abîmer un flanc. Sous 50 % d’intégrité, tourner de ce côté devient progressivement plus lent. Un flanc à zéro conserve 40 % de son efficacité. L’entretien à pied, l’option **Réparer un flanc** et le Hangar permettent de rétablir les flancs.
+
+Pour engager le treuil, immobiliser l’APC ou le Cheyenne au sol, en vue de l’engin à tirer. Le centre de l’engin visé doit être à 18 m au maximum du bord du transport. Les deux vitesses doivent rester à 0,1 m/s au plus. Le treuil peut déplacer un Power Loader vide ou un APC sans fret ni patient. Le Cheyenne peut tracter un autre engin, mais il reste exclu des cibles.
+
+Le treuil attire l’engin à 2 m/s et se libère au contact d’un obstacle. **Libérer le treuil** permet aussi d’interrompre l’opération. Si la traction aboutit à proximité immédiate du transport, les jauges et les flancs de la cible remontent à 35 % au minimum. Un obstacle rencontré trop tôt peut imposer de déplacer le transport avant de réessayer.
+
+### Nacelle et transfert
+
+Pour Liv, l’engin doit être à l’arrêt avec les pinces libres. La nacelle transporte une personne jusqu’au quai. Le Power Loader subit les mêmes réductions de vitesse et de rotation qu’avec une charge de fret. Le [transfert médical](../../prototype/world-relief.mjs) se déroule ensuite en transport dans la cinquième sortie. Les patients restent attachés à l’engin qui les a embarqués. La stabilité passe de **Stable** à **Fragile** sous 80 %, puis à **Sous surveillance** sous 45 %.
 
 ## Défenses de proximité à Hadley
 

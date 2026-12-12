@@ -2,6 +2,9 @@
 // callbacks or timers running after the simulation has been paused.
 const RATE=24000;
 const RECIPES=Object.freeze({
+  ductHiss:    {seconds:1.12,from:176,to:148,air:.42,body:.026,click:2},
+  groundMotor: {seconds:1.36,from:59,to:74,air:.17,body:.24,click:2},
+  rainGust:    {seconds:1.68,from:118,to:61,air:.36,body:.044,click:2},
   loaderStep:  {seconds:.22,from:110,to:44,air:.10,body:.38,click:.018},
   loaderGrip:  {seconds:.39,from:240,to:670,air:.16,body:.11,click:.28},
   loaderLower: {seconds:.42,from:530,to:155,air:.12,body:.13,click:.32},
@@ -23,7 +26,8 @@ export function mechanicalPcm(id){
     const noise=seed/2147483648-1;
     low+=.2*(noise-low);
     const motor=Math.sin(phase)+.31*Math.sin(phase*2.013);
-    const envelope=Math.min(1,t/.018,(seconds-t)/.11)*(id==="loaderStep"?Math.exp(-14*t):.83-.27*u);
+    const envelope=seconds>1?Math.sin(u*Math.PI)**2*(.9+.08*Math.sin(23*u)):
+      Math.min(1,t/.018,(seconds-t)/.11)*(id==="loaderStep"?Math.exp(-14*t):.83-.27*u);
     const hit=t-click;
     const impact=hit<0?0:Math.min(1,hit/.003)*Math.exp(-37*hit)*(.25*Math.sin(2*Math.PI*157*hit)+.33*low);
     data[i]=((body*motor+air*(low+.26*noise))*envelope+impact)*Math.min(1,(data.length-1-i)/120);

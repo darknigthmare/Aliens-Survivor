@@ -1,6 +1,6 @@
 # 23 — IA, événements et missions dynamiques
 
-## Meute de Hadley en v1.38
+## Meute de Hadley en v1.39
 
 L’Exploration libre, la campagne et l’Expédition de survie de Hadley utilisent une [perception commune](../../prototype/world-pack.mjs). Les contacts du secteur peuvent s’orienter vers une dernière position entendue ou aperçue. L’indice sonore correspond à la source du bruit. Si un équipier intervient depuis une porte, la piste peut donc mener à cette porte. À un changement de secteur, les indices locaux s’effacent.
 
@@ -29,12 +29,24 @@ Lorsque trois contacts ou plus sont présents, certains cherchent à déborder l
 
 Les conduits d’embuscade sont placés dans les blocs D et E, à Opérations, au processeur, dans la ruche et dans la salle du pilote. Le départ, le quai et la piste de Mina restent hors de cette liste. À l’issue du préavis local, le point d’arrivée doit encore être praticable, à 5–30 m du joueur et à distance des équipiers et civils. Une arrivée peut donc être annulée. [Guide des alertes et de la défense](171_V138_BASE_ET_DEFENSE.md)
 
+### Première vague et retour à la plateforme
+
+En [Expédition de survie](../../prototype/world-horde.mjs), un départ sans aucune recrue ralentit temporairement l’approche des contacts ordinaires. L’effet disparaît progressivement avant la première élite et cesse dès le premier recrutement. Un équipier à terre reste une recrue. Le nombre de survivants, la durée de la défense et le calendrier des élites sont suivis séparément.
+
+À l’appel du dropship, les équipiers disponibles se rapprochent du joueur. Un volontaire peut quitter la formation pour un [secours de dernier recours](26_SQUADS_COMPANIONS.md#secours-de-dernier-recours). Le maintien se poursuit pendant l’aller-retour. Pour évaluer une partie, relever à la fois la sortie du joueur, les alliés évacués et les personnes laissées sur le terrain.
+
+## Incident de la piste est
+
+L’[intervention](../../prototype/world-incident.mjs) commence à la balise. Elle est obligatoire dans **Sous pression** et facultative en exploration et en horde. Les deux dangers actifs cumulent leurs effets sur la cabine. La fuite peut attirer le joueur à moins de 4,25 m. Le foyer s’étend de 2,3 m à 4,2 m de rayon. À pied, le joueur perd 5 PV près de la fuite ou 9 PV dans le feu, avec 0,8 seconde de répit.
+
+Le capot levé bloque les marcheurs. Une recrue déjà dessus peut en sortir. Si un ordre visait ce point, elle attend à côté jusqu’au dégagement. La remise sous tension exige la fermeture de la vanne, l’extinction du feu et la destruction du capot. Le [guide de la relève](172_V139_RELEVE_ET_CONVOI.md) précise les seuils d’exposition et la procédure d’évacuation.
+
 ## Cibles de conception à suivre
 
 - Poursuivre la navigation par graphe de salles et chemins locaux, la réservation de passages et la séparation des groupes. Examiner les conduits connectés et les obstacles hors écran.
 - Préserver les états de perception, d’investigation, de poursuite, de flanc, d’embuscade, de préavis, d’attaque, de récupération et de mort. Limiter les recalculs et interdire une apparition invisible au contact du joueur.
 - Garder les boss et les scènes fixes scriptés. Le directeur peut varier la composition et le rythme des groupes. Les règles de base restent constantes.
 - Mesurer la pression, la densité, les moments de récupération et les quotas d’attaques spéciales. Conserver des variations lisibles sans pénalité cachée liée à la santé du joueur.
-- Étudier les pannes, fuites de vapeur, détours, nids, civils isolés, ravitaillements, contaminations et extractions déplacées. Chaque événement demande des conditions d’entrée, un préavis, une durée, une issue, une récompense éventuelle et un itinéraire de secours.
+- Étudier les itinéraires de rechange, nids, ravitaillements, contaminations et extractions déplacées. Chaque événement demande des conditions d’entrée, un préavis, une durée, une issue, une récompense éventuelle et un itinéraire de secours.
 - Vérifier le passage du briefing à la mission, à l’extraction puis au bilan. Tester les événements simultanés, les sauvegardes à chaque phase et les objectifs bloqués. Un même bilan ne doit attribuer ses gains qu’une fois.
 - Tester les alarmes, les relais et les portes détruites avec les objectifs principaux. Définir les incompatibilités entre événements et garantir un trajet de secours sans dépendre d’un objet aléatoire.

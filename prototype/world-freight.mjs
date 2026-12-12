@@ -51,6 +51,8 @@ function reelFits(world,s,zone,at,ignore){
 
 function peopleClear(s,zone,at){
   if(s.seat<0 && s.zone===zone.id && range(s.player,at)<LOADER_LOAD.radius+.43)return false;
+  if(zone.id==="lv426"&&Array.isArray(s.incident?.people)&&
+      s.incident.people.some(p=>p&&range(p,at)<LOADER_LOAD.radius+.34))return false;
   const occupied=m=>m?.zone===zone.id&&!m.aboard&&m.state!=="evacuated"&&!s.career?.roster?.[m.id]?.lost&&
     Number.isFinite(m.x)&&Number.isFinite(m.y)&&range(m,at)<LOADER_LOAD.radius+.34;
   return !(Array.isArray(s.squad?.members)&&s.squad.members.some(occupied))&&

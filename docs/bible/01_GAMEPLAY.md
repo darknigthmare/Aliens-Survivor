@@ -1,6 +1,6 @@
 # 01 — Boucle de jeu, combat et progression
 
-**Version v1.38.** Les valeurs **[proto]** de la base v1.21 viennent du moteur principal. Les variantes plus récentes précisent leur périmètre et leur version. Les autres valeurs sont des **cibles de design** à mesurer en jeu.
+**Version v1.39.** Les valeurs **[proto]** de la base v1.21 viennent du moteur principal. Les variantes plus récentes précisent leur périmètre et leur version. Les autres valeurs sont des **cibles de design** à mesurer en jeu.
 
 ## 1. Les trois boucles
 
@@ -138,19 +138,23 @@ Dans le monde ouvert, le tir à pied est automatique. L’expérience va directe
 
 Après 15 min, rejoindre la plateforme à pied et utiliser **Interagir** lance la défense de 30 s. Rester à moins de 5 m du centre jusqu’à la fin. Sortir ou embarquer annule l’appel. Une pause ou un choix de carte fige la défense. [Commandes, phases, évolutions et reprise](167_V134_EXPEDITION_HADLEY.md).
 
-### Expéditions en solo v1.38
+### Expéditions en solo v1.39
 
 **Solo · Escouade** reprend l’Exploration libre de Hadley. Trois [équipiers](26_SQUADS_COMPANIONS.md) sont disponibles à Hadley, sur Fiorina et sur Planète 4. À Hadley, le joueur peut appeler trois spécialistes supplémentaires depuis la plateforme. Les équipiers qui restent proches ou qui se portent secours développent des liens. Les commandes de l’expédition diffèrent de celles des contrats de Survie. **E** sert à recruter ou à secourir un équipier à pied. **R** ouvre les ordres d’escouade. **V** permet de monter ou de descendre d’un engin.
 
 Sur ces sites, le joueur peut confier une porte à un équipier, guider un civil de sa balise à l’abri et entretenir les [véhicules](27_VEHICLES_DEPLOYABLES.md) à pied avec **H**. À Hadley, le Power Loader dégage le passage sud, charge les transports et livre des caisses de soins au quai. Ces activités restent facultatives en Exploration libre et en Expédition de survie. [Commandes et première livraison](169_V136_ESCOUADE_VEHICULES.md).
 
-**Campagne · Hadley** ouvre une [sauvegarde distincte de trois missions](170_V137_CAMPAGNE_SECOURS.md). Le joueur confirme son engagement avant le premier départ. Il évacue un civil, puis libère le passage et charge un transport lors de la deuxième sortie. La dernière mission demande de défendre la liaison d’Opérations pendant 18 s. Chaque mission se termine à pied sur la plateforme.
+**Campagne · Hadley** ouvre une sauvegarde distincte pour les [trois premières missions](170_V137_CAMPAGNE_SECOURS.md). Le joueur confirme son engagement avant le premier départ. Il évacue un civil, puis libère le passage et charge un transport lors de la deuxième sortie. La troisième mission demande de défendre la liaison d’Opérations pendant 18 s. Chaque mission se termine à pied sur la plateforme.
+
+Le joueur peut ensuite **Accepter la relève** depuis le bilan et poursuivre avec la même équipe. Dans [Sous pression](172_V139_RELEVE_ET_CONVOI.md), il doit maîtriser une fuite et un incendie puis guider les occupants d’un monte-charge à l’abri. Dans **Le dernier convoi**, il récupère Liv au Power Loader et conduit le groupe au poste médical en APC ou en Cheyenne. L’incident et le secours de Liv existent aussi comme activités facultatives en Exploration libre et en Expédition de survie.
 
 En campagne, l’extraction rapporte de l’expérience aux équipiers rassemblés. Les retardataires reviennent blessés. Une recrue encore à terre à la fin de la sortie est perdue définitivement pour cette campagne, même en cas d’échec. La mission en cours reste jouable avec les survivants. L’usure des engins et les évacuations civiles persistent entre les sorties.
 
 À la [base de campagne](171_V138_BASE_ET_DEFENSE.md), le joueur répartit le stock entre les quatre salles et choisit un soutien avant de partir. Les niveaux de salle et les liens passent à la sortie suivante. Les matériaux de fortification se renouvellent à chaque sortie.
 
 Dans les trois parcours de Hadley, **G** ouvre les fortifications à pied. Le joueur peut protéger un passage, mais un verrou bloque aussi ses équipiers et les civils. Le bruit attire la [meute](23_AI_DIRECTOR_MISSIONS.md). Un compte à rebours signale les conduits actifs pour que le joueur puisse se repositionner.
+
+À Hadley, la posture de groupe, les pertes et les soins influencent le [comportement des équipiers](26_SQUADS_COMPANIONS.md). **L** ouvre les secours, les affectations à bord et le treuil. Quand le retour est possible, un volontaire peut aller relever un blessé près de la plateforme. L’extraction reste un choix du joueur en campagne. En horde, la fin des 30 secondes de défense déclenche le départ.
 
 ## 13. HUD
 

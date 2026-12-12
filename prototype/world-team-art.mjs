@@ -1,10 +1,14 @@
-import {drawMarine} from "./marine.mjs";
+import {drawFieldMarine} from "./world-crew-art.mjs";
+import {moraleState} from "./world-morale.mjs";
 import {actor,clearSight} from "./world-engine.mjs";
 import {memberLost} from "./world-squad.mjs";
 import {civilianPoints} from "./world-civilians.mjs";
 import {rescuePin} from "./world-civilian-art.mjs";
 import {ventPin} from "./world-atmosphere-art.mjs";
 import {defensePins} from "./world-defense-art.mjs";
+import {recoveryPins} from "./world-recovery.mjs";
+import {incidentPin} from "./world-incident-art.mjs";
+import {convoyPoints} from "./world-relief.mjs";
 
 const TURN=2*Math.PI;
 const INK="#061516", AMBER="#ffd276", RESCUE="#ff8c76";
@@ -41,9 +45,9 @@ function badge(ctx,role,down){
 
 // Équipement original sur le torse existant, orienté avec les épaules. Le sac
 // de chantier dépasse dans le dos, la combinaison du pilote aux deux épaules.
-function specialistGear(ctx,m){
+function specialistGear(ctx,m,heading){
   if(m.role!=="engineer"&&m.role!=="synthetic"&&m.role!=="pilot")return;
-  ctx.rotate(m.heading);
+  ctx.rotate(heading);
   for(const side of [-1,1]){
     ctx.save();ctx.scale(1,side);
     if(m.role==="engineer"){
@@ -91,20 +95,13 @@ function drawMember(ctx,m,s,marine,scale,reduced){
     ctx.lineWidth=3.5/scale;ctx.strokeStyle="#071316ae";ctx.stroke();
     ctx.lineWidth=1.5/scale;ctx.strokeStyle=c;ctx.stroke();
   }
-  ctx.save();
-  ctx.scale(.052,.052);
-  drawMarine(ctx,{tick:s.tick,weaponId,p:{
-    x:0,y:0,r:8,marineHeading:m.heading,marineTravelHeading:m.heading,marineStride:m.stride%40,
-    marineLastStep:!down && m.moving && !reduced?s.tick:-1,
-    marineLastShot:firing&&!reduced?s.tick:-1,cooldown:0
-  }},marine);
-  ctx.restore();
-  if(!down)specialistGear(ctx,m);
+  const heading=drawFieldMarine(ctx,m,s,marine,weaponId,0,reduced);
+  if(!down)specialistGear(ctx,m,heading);
   ctx.restore();
 }
 
 const SIDES=[[0,-1],[0,1],[-1,0],[1,0],[-.71,.71],[.71,.71],[-.71,-.71],[.71,-.71]];
-function memberBadge(ctx,m,scale,team,observer,placed){
+function memberBadge(ctx,m,scale,team,observer,placed,s){
   const down=!m.hp,offset=.9+7/scale;
   let x,y,best=-1;
   for(const [dx,dy] of SIDES){
@@ -118,6 +115,17 @@ function memberBadge(ctx,m,scale,team,observer,placed){
   placed.push({x,y});
   ctx.save();ctx.translate(x,y);ctx.scale(1/scale,1/scale);
   badge(ctx,m.role,down);
+  const morale=!down&&m.recruited&&moraleState(s,m);
+  if(morale==="strained"||morale==="inspired"){
+    const side=x>m.x?1:-1;
+    ctx.fillStyle=INK;ctx.fillRect(side*9-3.5,-5,7,10);
+    if(morale==="strained"){
+      ctx.fillStyle="#ff986a";ctx.fillRect(side*9-1,-4,2,4.4);ctx.fillRect(side*9-1,2,2,2);
+    }else{
+      ctx.strokeStyle="#b7f19c";ctx.lineWidth=1.6;
+      ctx.beginPath();ctx.moveTo(side*9-2.5,1.8);ctx.lineTo(side*9,-2);ctx.lineTo(side*9+2.5,1.8);ctx.stroke();
+    }
+  }
   if(m.hp<m.maxHp){
     const top=y>m.y?7:-10;
     ctx.fillStyle=INK;ctx.fillRect(-10,top,20,4);
@@ -138,7 +146,7 @@ function assignment(ctx,m,x,y,unit){
   ctx.restore();
 }
 
-export function drawSquad(ctx,s,zone,camera,marine,reduced){
+export function drawSquad(ctx,s,zone,camera,marine,reduced,transition){
   const observer=actor(s),team=[],placed=[];
   for(const m of s.squad.members){
     if(memberLost(s,m))continue;
@@ -146,12 +154,20 @@ export function drawSquad(ctx,s,zone,camera,marine,reduced){
     if(task?.zone===s.zone && task.x>=camera.x && task.x<=camera.x+camera.w &&
       task.y>=camera.y && task.y<=camera.y+camera.h && clearSight(zone,observer,task))
       assignment(ctx,m,task.x,task.y,1/camera.scale);
-    if(m.aboard||m.zone!==s.zone||m.x<camera.x-3||m.x>camera.x+camera.w+3||
+    if(m.aboard||transition?.riders.has(m)||m.zone!==s.zone||m.x<camera.x-3||m.x>camera.x+camera.w+3||
        m.y<camera.y-3||m.y>camera.y+camera.h+3||!clearSight(zone,observer,m))continue;
     team.push(m);
     drawMember(ctx,m,s,marine,camera.scale,reduced);
   }
-  for(const m of team)memberBadge(ctx,m,camera.scale,team,observer,placed);
+  for(const m of team)memberBadge(ctx,m,camera.scale,team,observer,placed,s);
+  const rescue=s.morale?.rescue;
+  if(rescue){
+    const target=team.find(m=>m.id===rescue.target),helper=team.find(m=>m.id===rescue.helper);
+    if(!target||!helper)return;
+    ctx.save();ctx.strokeStyle="#98f1cf";ctx.lineWidth=1.8/camera.scale;
+    ctx.beginPath();ctx.arc(target.x,target.y,1.21,-Math.PI/2,TURN*(rescue.elapsed/1.5-.25));ctx.stroke();
+    ctx.restore();
+  }
 }
 
 export function drawLeader(ctx,heading,scale){
@@ -179,6 +195,9 @@ export function drawAssignments(ctx,s,z,{scale,ox,oy}){
 export function expeditionPins(world,s,z,w,h,projection){
   const {scale,ox,oy}=projection,pins=[],occupied=[];
   const vent=ventPin(s,z,projection);
+  const incident=s.incident&&incidentPin(s,z,projection);
+  if(incident)occupied.push(incident);
+  if(s.recovery)occupied.push(...recoveryPins(s,z,projection));
   if(s.defense?.items.length)occupied.push(...defensePins(s,z,projection));
   if(s.zone===z.id){
     const p=actor(s);occupied.push({x:ox+p.x*scale,y:oy+p.y*scale});
@@ -200,6 +219,7 @@ export function expeditionPins(world,s,z,w,h,projection){
     const pin={kind,point,x,y,px,py};
     pins.push(pin);occupied.push(pin);
   }
+  if(s.relief)for(const p of convoyPoints(s))add(p.route,p);
   for(const m of s.squad?.members??[])if(!m.aboard&&!memberLost(s,m))add(m.role,m);
   if(s.freight){
     add("dock",world.freight.dock);
@@ -222,6 +242,19 @@ export function drawExpeditionPins(ctx,pins,placed){
   for(const {kind,point,x,y} of pins){
     ctx.save();ctx.translate(x,y);
     if(colours[kind])badge(ctx,kind,point.hp===0);
+    else if(kind==="relief-load"||kind==="relief-drop"){
+      ctx.fillStyle=INK;ctx.fillRect(-7,-7,14,14);
+      ctx.fillStyle=ctx.strokeStyle="#94ead4";ctx.lineWidth=1.6;
+      if(kind==="relief-drop"){
+        ctx.fillRect(-4.5,-1.3,9,2.6);ctx.fillRect(-1.3,-4.5,2.6,9);
+      }else{
+        ctx.beginPath();
+        for(const n of [-1,0,1]){
+          ctx.moveTo(n*3.5-1,-3.6);ctx.lineTo(n*3.5+1,0);ctx.lineTo(n*3.5-1,3.6);
+        }
+        ctx.stroke();
+      }
+    }
     else if(kind==="civilian"||kind==="shelter")rescuePin(ctx,point);
     else if(kind==="blocker"){
       ctx.beginPath();ctx.arc(0,0,6,0,TURN);ctx.fillStyle="#ff9963";ctx.fill();

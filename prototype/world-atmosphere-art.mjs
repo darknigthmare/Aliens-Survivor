@@ -1,11 +1,18 @@
 // Éclairage de plateau et brouillard originaux. Les lumières rasantes et les
 // ombres passent sous les acteurs. Seule la brume haute passe au premier plan.
 const TURN=2*Math.PI;
+const ramps=new WeakMap();
 const near=(p,c,d)=>p.x>c.x-d&&p.x<c.x+c.w+d&&p.y>c.y-d&&p.y<c.y+c.h+d;
 function bloom(ctx,x,y,w,h,tint,alpha){
   ctx.save();ctx.translate(x,y);ctx.scale(w,h);
-  const ramp=ctx.createRadialGradient(0,0,0,0,0,1);
-  ramp.addColorStop(0,tint);ramp.addColorStop(.46,tint+"94");ramp.addColorStop(1,tint+"00");
+  let palette=ramps.get(ctx);
+  if(!palette){palette=new Map();ramps.set(ctx,palette);}
+  let ramp=palette.get(tint);
+  if(!ramp){
+    ramp=ctx.createRadialGradient(0,0,0,0,0,1);
+    ramp.addColorStop(0,tint);ramp.addColorStop(.46,tint+"94");ramp.addColorStop(1,tint+"00");
+    palette.set(tint,ramp);
+  }
   ctx.globalAlpha=alpha;ctx.fillStyle=ramp;ctx.fillRect(-1,-1,2,2);
   ctx.restore();
 }
@@ -66,7 +73,7 @@ function beam(ctx,zone,p,length,spread){
   ctx.restore();
 }
 
-export function drawHadleyLight(ctx,s,zone,c,sky){
+export function drawHadleyLight(ctx,s,zone,c,sky,scenery=zone){
   const v=s.vehicles[s.seat],p=v??s.player;
   const out=zone.exterior,alarm=s.operations?.phase==="transferring"&&zone.id==="operations";
   const power=zone.id!=="operations"||s.operations?.phase!=="idle";
@@ -79,7 +86,7 @@ export function drawHadleyLight(ctx,s,zone,c,sky){
   ctx.globalAlpha=out?.28+sky.rain*.31:power?.45:.64;
   ctx.fillStyle=shade;ctx.fillRect(c.x,c.y,c.w,c.h);ctx.globalAlpha=1;
   if(out)drawMist(ctx,c,sky);
-  for(const item of zone.props){
+  for(const item of scenery.props){
     if(!near(item,c,9))continue;
     const {x,y,kind}=item;
     if(kind==="workLight"){
@@ -107,7 +114,7 @@ export function drawHadleyLight(ctx,s,zone,c,sky){
       steam(ctx,{x:vehicle.x-Math.cos(a)*size,y:vehicle.y-Math.sin(a)*size},sky);
     }
   }
-  if(!v?.airborne)beam(ctx,zone,p,v?.kind==="apc"?21:v?.kind==="dropship"?32:10,v?.kind==="apc"?.29:.46);
+  if(!v?.airborne)beam(ctx,scenery,p,v?.kind==="apc"?21:v?.kind==="dropship"?32:10,v?.kind==="apc"?.29:.46);
   else bloom(ctx,p.x,p.y,21,21,"#a8cdc4",.23);
   ctx.restore();
 }

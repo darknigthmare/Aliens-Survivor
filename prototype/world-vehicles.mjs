@@ -95,6 +95,22 @@ export function vehicleFits(v,zone,vehicles=[],loaded=false) {
   return canOccupy(v,zone,v.x,v.y,v.heading,!!v.airborne,null,vehicles,loaded);
 }
 
+// A winch draws the disabled chassis without changing its orientation.
+// Test the same oriented footprint and clearances as a normally driven vehicle.
+export function winchStep(v,x,y,zone,vehicles,obstacles,cab){
+  const test=()=>false;
+  test.obstacles=obstacles;
+  if(v.airborne)return "blocked";
+  if(!canOccupy(v,zone,x,y,v.heading,false,test,vehicles)){
+    // At a sideways approach the centre distance alone can suggest contact
+    // even with a reel between both vehicles. Only the tug may stop the pull.
+    const rest=vehicles.filter(o=>o!==cab);
+    return canOccupy(v,zone,x,y,v.heading,false,test,rest)?"hitched":"blocked";
+  }
+  v.x=x;v.y=y;v.speed=0;
+  return "moving";
+}
+
 export function validVehicle(v,def,zone) {
   if(!v || !def || !zone?.exterior || v.kind!==def.kind || v.zone!==def.zone || v.zone!==zone.id ||
      !Object.hasOwn(VEHICLE_TYPES,v.kind) || typeof v.airborne!=="boolean" || !validMaintenance(v.maintenance) ||
@@ -128,13 +144,15 @@ const axis=value=>Math.max(-1,Math.min(1,Number(value)||0));
 function moveTick(v,input,dt,zone,blocked,vehicles) {
   const k=VEHICLE_TYPES[v.kind], loader=v.kind==="loader", loaded=loader && !!input.loaded;
   const forward=input.brake?0:axis(input.forward);
-  const target=forward*(forward<0?k.reverse:k.forward)*(loaded ? .65 : 1)*driveFactor(v.maintenance);
+  const target=forward*(forward<0?k.reverse:k.forward)*(loaded||input.rescuing ? .65 : 1)*driveFactor(v.maintenance);
   const slowing=v.speed*target<=0 || Math.abs(target)<Math.abs(v.speed);
-  const change=(input.brake?k.brake*1.7:slowing?k.brake:k.acceleration)*dt;
+  const change=(input.brake?k.brake*1.7:slowing?k.brake:k.acceleration)*dt*(input.navigation&&(slowing||input.brake)?1.3:1);
   v.speed+=Math.sign(target-v.speed)*Math.min(Math.abs(target-v.speed),change);
 
   const steering=loader||v.airborne?1:Math.sign(v.speed)*Math.min(1,Math.abs(v.speed)/3);
-  const turn=axis(input.turn)*k.turn*steering*dt*(loaded ? .75 : 1)*steeringFactor(v.maintenance),angle=v.heading+turn;
+  const side=input.turn<0?"left":"right",integrity=input.sides?.[side]??100;
+  const control=(input.navigation?1.15:1)*(.4+.6*Math.min(1,integrity/50));
+  const turn=axis(input.turn)*k.turn*steering*dt*(loaded||input.rescuing ? .75 : 1)*steeringFactor(v.maintenance)*control,angle=v.heading+turn;
   let radians=0,metres=0;
   if (turn && canOccupy(v,zone,v.x,v.y,angle,v.airborne,blocked,vehicles,loaded)) {
     v.heading=Math.atan2(Math.sin(angle),Math.cos(angle));
@@ -149,11 +167,11 @@ function moveTick(v,input,dt,zone,blocked,vehicles) {
       // A pair of alternating steps covers 1.6 m. Reverse plays the same cycle back.
       if(loader) v.stride=(v.stride+TAU+v.speed*dt*TAU/1.6)%TAU;
     } else {
-      impactVehicle(v,k);
+      impactVehicle(v,k,turn&&input.sides?{sides:input.sides,side}:null);
       v.speed=0;
     }
   }
-  travelWear(v,metres,radians,dt,loaded);
+  travelWear(v,metres,radians,dt,loaded||input.rescuing,input.mechanic);
 }
 
 export function stepVehicle(v,input,dt,zone,blocked,vehicles=[]) {

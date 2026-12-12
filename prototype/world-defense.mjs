@@ -64,7 +64,10 @@ export function defenseShields(s,zone,a,b){
   if(!s.defense?.items.length)return false;
   const dx=b.x-a.x,dy=b.y-a.y,len=dx*dx+dy*dy;
   if(!len)return false;
-  for(const f of defenseObstacles(s,zone)){
+  const id=zoneId(zone);
+  for(const item of s.defense.items){
+    const f=inZone(item,id);
+    if(!f)continue;
     const t=((f.x-a.x)*dx+(f.y-a.y)*dy)/len;
     if(t>0&&t<1&&Math.hypot(f.x-a.x-t*dx,f.y-a.y-t*dy)<=f.radius)return true;
   }

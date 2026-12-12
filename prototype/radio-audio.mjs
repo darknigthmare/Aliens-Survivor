@@ -1,7 +1,8 @@
 // Création originale. Deux signatures très courtes, indicatif montant et alarme
 // descendante, avec souffle de bande étroite. Aucune piste ni voix téléchargée.
 const RATE=24000;
-const tones={radioLink:[580,780],radioAlarm:[930,670,530]};
+const tones={radioLink:[580,780],radioAlarm:[930,670,530],
+  incidentAlarm:[760,520,760,520],liftReady:[485,650],sectorClear:[494,621,740,988]};
 const banks=new WeakMap();
 export function radioPcm(name){
   if(!Object.hasOwn(tones,name))return null;

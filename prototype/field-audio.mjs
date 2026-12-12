@@ -43,6 +43,15 @@ const radio=localRadio();
 let context, master, limiter, background, ambient, ambientName, requestedBed;
 let volume = .65, reduced = false, spoken = false, nextSettings = -Infinity;
 let initialized = false, interfaceGeneration = 0, interfaceVoice, radioVoice;
+let detail,nextDetail=0;
+function cancelDetail(){
+  nextDetail=0;
+  if(!detail)return;
+  const {source,gain}=detail;
+  detail=undefined;
+  gain.gain.setTargetAtTime(0,context.currentTime,.014);
+  source.stop(context.currentTime+.075);
+}
 
 function cancelRadio(){
   radio.stop();
@@ -75,7 +84,7 @@ export function refreshFieldSettings(force = false) {
     const n = storedVolume == null || storedVolume === "" ? .65 : Number(storedVolume);
     const nextVolume = Number.isFinite(n) ? Math.max(0, Math.min(1, n)) : .65;
     spoken=voice==="1";
-    if(!nextVolume)cancelRadio();
+    if(!nextVolume){cancelRadio();cancelDetail();}
     else if(!spoken||nextVolume!==volume)radio.stop();
     volume=nextVolume;
     reduced = fx === "1" || (fx !== "0" && !!globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
@@ -104,7 +113,7 @@ function syncBed() {
 }
 export function setFieldAmbience(name) {
   const next = name === "duct" || name === "wind" || name === "hive" || name === "seegson" || name === "aurigaFlooded" || name === "renaissanceAir" ? name : null;
-  if (requestedBed && next !== requestedBed) { cancelInterface(); cancelRadio(); }
+  if (requestedBed && next !== requestedBed) { cancelInterface(); cancelRadio(); cancelDetail(); }
   if (next && requestedBed!==next && context) loadBank(bankFor(next));
   requestedBed = next;
   syncBed();
@@ -144,7 +153,7 @@ function unlock(name=requestedBed) {
   return Promise.all([resume, ready]).then(syncBed);
 }
 function quiet() {
-  cancelInterface(); cancelRadio(); endBed();
+  cancelInterface(); cancelRadio(); cancelDetail(); endBed();
   for (const source of voices) source.stop();
   if (context?.state === "running") context.suspend().catch(() => {});
 }
@@ -194,14 +203,33 @@ export function playFieldSound(name, pan = 0, strength = 1) {
   src.onended = () => {
     if (interfaceVoice?.source === src) interfaceVoice = undefined;
     if (radioVoice?.source === src) radioVoice = undefined;
+    if (detail?.source === src) detail=undefined;
     voices.delete(src); src.disconnect(); gain.disconnect(); stereo?.disconnect();
   };
   src.start(now, offset / sampleRate, length / sampleRate);
-  return {source:src, gain};
+  return {source:src, gain, stereo};
 }
-export function playFieldRadio(text,alarm=false,pan=0){
+// Une seule texture de proximité en plus du fond. On déplace cette voix avec
+// l'auditeur, dans le budget d'ambiance et en amont du ducking des alertes.
+export function spatialDetail(name,pan=0,strength=0){
   if(!requestedBed||!fieldSynthBus()||!document.hasFocus())return;
-  const sample=alarm?"radioAlarm":"radioLink";
+  const now=context.currentTime;
+  if(detail&&detail.name!==name)cancelDetail();
+  if(!name)return;
+  if(detail){
+    detail.stereo?.pan.setTargetAtTime?.(pan,now,.08);
+    detail.gain.gain.setTargetAtTime(strength,now,.08);
+  }else if(now>=nextDetail&&voices.size<10&&context.createBuffer){
+    const call=playFieldSound(name,pan,strength);
+    if(call){
+      detail={...call,name};
+      nextDetail=now+(name==="groundMotor"?1.5:name==="ductHiss"?2.45:3.8);
+    }
+  }
+}
+export function playFieldRadio(text,alarm=false,pan=0,signal){
+  if(!requestedBed||!fieldSynthBus()||!document.hasFocus())return;
+  const sample=signal??(alarm?"radioAlarm":"radioLink");
   const call=playFieldSound(sample,pan,.8);
   if(!call)return;
   nextCue.set(sample,context.currentTime+(alarm?1.5:3.4));

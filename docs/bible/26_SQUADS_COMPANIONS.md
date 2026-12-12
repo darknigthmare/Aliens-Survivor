@@ -1,6 +1,6 @@
 # 26 — Escouades, compagnons et civils
 
-## Périmètre du prototype v1.38
+## Périmètre du prototype v1.39
 
 Un joueur peut diriger jusqu’à six équipiers à Hadley’s Hope en Exploration libre, en Expédition de survie et en campagne. Sur Fiorina 161 et Planète 4, il dispose des trois premières recrues. Le recrutement reste facultatif. Les recrues, les civils et leurs missions sont des créations originales **ORI**. Les [escouades humaines adverses](159_V126_SECTEURS_ESCOUADES_DOSSIERS.md) gardent leur fonctionnement propre.
 
@@ -42,6 +42,24 @@ Le jeu associe les partenaires en commençant par les liens les plus forts. Chac
 
 La séparation suspend les effets et conserve les scores. En campagne, les liens persistent entre les sorties. Un repos aux Dortoirs renforce toutes les paires encore en vie, y compris les réservistes.
 
+## Moral et stress à Hadley
+
+Chaque équipier commence avec 70 de moral et 0 de stress sur 100. Les [jauges du groupe](../../prototype/world-morale.mjs) figurent dans **Escouade**. Les blessures et les menaces visibles à 8 m au maximum font monter le stress. La chute d’un camarade affecte les témoins debout à pied en vue à 10 m au maximum. Les soins, le calme et la proximité d’un partenaire actif favorisent la récupération.
+
+| État | Condition | Effet |
+| --- | --- | --- |
+| Sous pression | Au moins 70 de stress ou au plus 35 de moral | Réduction de 25 % de la portée habituelle |
+| Confiant | Au moins 85 de moral et au plus 25 de stress | En présence d’un partenaire actif, réduction supplémentaire de 5 % du délai entre interventions au combat |
+| Stable | Autres valeurs | Comportement habituel |
+
+Au changement de sortie, le dossier conserve les jauges et la posture. Les pertes récentes éprouvent l’équipe, en particulier le partenaire de la personne perdue à partir de 20 points de lien. **Prendre un repos** aux [Dortoirs](171_V138_BASE_ET_DEFENSE.md) atténue le deuil. Les trois niveaux réduisent le stress de 10, 20 ou 30 points et ajoutent 5, 10 ou 15 points de moral aux survivants debout, y compris les réservistes.
+
+### Postures de groupe
+
+- **Équilibre** laisse les équipiers agir selon leurs rôles et les ordres reçus.
+- **Discrétion** limite leurs interventions au combat aux menaces à 5 m au maximum. Le joueur conserve ses propres automatismes.
+- **Entraide** réduit de 20 % le temps de récupération des soins d’Ilyas et des secours d’Orin. En Suivre à pied, ils peuvent se déplacer vers un allié en vue à 12 m au maximum. Ilyas cherche une recrue debout sous 60 % de ses PV et Orin une personne à terre.
+
 ## Ordres et transitions
 
 Dans un passage étroit, l’équipier qui ne peut pas rejoindre son emplacement essaie de passer en file puis de rejoindre le joueur. S’il change de secteur, il cherche un passage déjà accessible entre les zones visitées et rejoint la porte avant de franchir le seuil.
@@ -52,7 +70,13 @@ Les [ordres individuels](../../prototype/world-squad.mjs) persistent après un c
 
 Les équipiers valides montent dans le transport du joueur s’il est au sol à 0,65 m/s au plus. Ils doivent avoir le centre du véhicule en vue et se trouver à 8 m au maximum de celui de l’APC ou à 16 m de celui du Cheyenne. Les équipiers qui tiennent leur position ou qui ont une affectation sur le plan restent à pied. Les passagers descendent avec le pilote. Le [chapitre 27](27_VEHICLES_DEPLOYABLES.md) distingue ces transports du chargeur de fret monoplace.
 
-Lors d’une extraction réussie, le bilan compte les alliés recrutés encore debout, à pied, dans le même secteur, en vue et à 7 m au maximum du joueur. L’évacuation de tout le groupe reste facultative. Le nombre de recrues ne change pas la pression programmée de la horde.
+Lors d’une extraction réussie, le bilan compte les alliés recrutés encore debout, à pied, dans le même secteur, en vue et à 7 m au maximum du joueur. L’évacuation de tout le groupe reste facultative. Le [début de la horde](23_AI_DIRECTOR_MISSIONS.md) tient compte du premier recrutement.
+
+### Secours de dernier recours
+
+Quand le joueur revient à pied à 8 m au maximum de la plateforme après avoir rempli ses objectifs, les alliés mobiles se regroupent autour de lui. En horde, le regroupement a lieu pendant les 30 secondes de défense. Les gardes et les affectations individuelles restent en place. **Rassembler toute l’équipe** permet de les rappeler avant le départ.
+
+Un volontaire en **Suivre** peut rejoindre une personne à terre qu’il voit dans le même secteur, à 35 m au maximum du joueur. Il doit rester en vue à 1,4 m au maximum pendant 1,5 seconde. Le blessé repart avec 20 PV, une seule fois par bénéficiaire et par sortie. Le groupe ne mène qu’un seul secours de ce type à la fois. Le joueur et Orin peuvent intervenir avant la fin. Un équipier relevé doit encore regagner le point d’extraction pour être compté.
 
 ## Secours aux civils
 
@@ -63,6 +87,8 @@ Lors d’une extraction réussie, le bilan compte les alliés recrutés encore d
 | Planète 4 | Sora près des blés, au nord-est de sa balise. |
 
 Une [escorte](../../prototype/world-civilians.mjs) commence à pied après lecture de la balise et secours sur place. Les civils suivent le joueur par les accès disponibles ou embarquent dans les mêmes transports que les équipiers. Ils restent non combattants. À pied, un civil escorté dispose de 48 PV et perd 12 PV par contact hostile, avec une seconde de répit. Le joueur peut le relever avec 24 PV. Pour confirmer l’évacuation de chacun, le joueur doit se trouver à pied à 2,8 m au maximum de l’abri et le civil à 5 m au maximum, en vue.
+
+Les [occupants du monte-charge et Liv](172_V139_RELEVE_ET_CONVOI.md) suivent un parcours distinct. L’escorte de la cabine se fait à pied et la nacelle de Liv exige le Power Loader. Seule la cinquième sortie confie l’ensemble de ces patients à un convoi.
 
 ## Carrière des équipiers à Hadley
 

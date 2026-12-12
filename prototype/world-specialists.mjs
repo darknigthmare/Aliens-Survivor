@@ -5,6 +5,7 @@ import {hordeChoosing} from "./world-horde.mjs";
 import {vehicleDistance} from "./world-vehicles.mjs";
 import {freightBlocked} from "./world-freight.mjs";
 import {signalField} from "./field-cues.mjs";
+import {expandMorale,moraleAid} from "./world-morale.mjs";
 
 export const roles=[
   {role:"marine",name:"Neri",label:"Marine",maxHp:100,range:15,damage:8,cooldown:.86,aid:0},
@@ -86,6 +87,7 @@ export function mobilize(world,s){
   if(team.length===3){
     team.push(...squadMembers(world,6).slice(3));
     s.bonds.scores.push(...Array(12).fill(0));
+    expandMorale(s);
     if(s.career)for(const m of team.slice(3))
       s.career.roster[m.id]={xp:0,injured:false,lost:false,specialty:""};
   }
@@ -128,6 +130,7 @@ function reinforce(s,i,j,amount){
 export function helped(s,helper,ally){
   const team=s.squad.members;
   reinforce(s,team.indexOf(helper),team.indexOf(ally),8);
+  moraleAid(s,helper,ally);
 }
 
 function together(s,zone,a,b,reach){

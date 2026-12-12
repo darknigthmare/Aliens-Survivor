@@ -1,4 +1,5 @@
-import {SHIFTS,SPECIALTY_XP,SPECIALTIES,careerReport} from "./world-career.mjs";
+import {MISSIONS,missionCount,canExtend,SPECIALTY_XP,SPECIALTIES,careerReport} from "./world-career.mjs";
+import {reliefSummary,transferDuration,convoyCount} from "./world-relief.mjs";
 import {roleName} from "./expedition-briefing.mjs";
 import {steerDialog} from "./expedition-pad.mjs";
 
@@ -8,6 +9,27 @@ const element=(type,text)=>{
 };
 const plur=(n,label)=>n+" "+label+(n>1?"s":"");
 
+export function convoyHud(s){
+  const panel=document.getElementById("convoy-status"),b=s.relief;
+  panel.hidden=s.career?.stage!==4||s.recovery.patient!=="safe"||b.phase==="delivered"||s.result!=="playing";
+  if(panel.hidden)return;
+  const loading=b.phase==="awaiting",duration=transferDuration(b);
+  const v=s.vehicles[s.seat],active=v?.kind===b.carrier,stopped=b.elapsed>0;
+  const percent=loading||stopped?Math.floor(b.elapsed/duration*100):Math.ceil(b.stability);
+  const limit=v?.airborne?42:18;
+  const fast=active&&Math.abs(v.speed)>limit;
+  const n=convoyCount(s);
+  const title=stopped?(loading?"Embarquement":"Transfert"):loading?"Au quai · "+n+" personnes":n+" à bord · "+(b.carrier==="apc"?"APC":"Cheyenne");
+  const hint=stopped?"Restez à l’arrêt · "+(duration-b.elapsed).toFixed(1).replace(".",",")+" s":
+    loading?"Stationnez sur la piste pendant 2,5 s":!active?"Reprenez le transport médical":
+    (fast?"Ralentissez":"Stabilité")+" · "+Math.floor(limit*3.6)+" km/h max · arrêt "+duration+" s";
+  panel.classList.toggle("warning",fast||b.stability<45);
+  document.getElementById("convoy-title").textContent=title;
+  document.getElementById("convoy-count").textContent=percent+" %";
+  document.getElementById("convoy-hint").textContent=hint;
+  document.getElementById("convoy-value").value=percent;
+}
+
 export function careerConsole(onAction){
   const panel=$("panel");
   let opening=false,pending=null;
@@ -15,6 +37,7 @@ export function careerConsole(onAction){
     pending=callback;$("feedback").textContent=text;
     $("cancel").hidden=$("confirm").hidden=!callback;
     $("base").disabled=!!callback;
+    $("extend").disabled=!!callback;
     if(callback)$("cancel").focus();
   }
   function close(){
@@ -27,23 +50,28 @@ export function careerConsole(onAction){
   $("confirm").onclick=()=>pending?.();
   $("launch").onclick=()=>onAction("launch");
   $("advance").onclick=()=>onAction("advance");
+  $("extend").onclick=()=>showChoice("Poursuivre avec cette équipe et sa base ? La sortie 4 remplacera ce bilan dans la sauvegarde.",()=>onAction("extend"));
   function paint(world,s,intro=false,notice=""){
     opening=intro;
-    const c=s.career,report=careerReport(world,s),records=report?.next??c,mission=SHIFTS[c.stage];
+    const c=s.career,report=careerReport(world,s),records=report?.next??c,mission=MISSIONS[c.stage];
+    $("extend").hidden=!canExtend(s);
+    $("relief").hidden=!canExtend(s)&&!s.relief;
+    $("relief").textContent=canExtend(s)?"Appel du quai · Deux sorties facultatives. Des civils sont bloqués dans le monte-charge. Dégagez-les, puis organisez un convoi médical. L’équipe, les pertes et les véhicules vous suivent.":reliefSummary(s);
     $("back").hidden=$("launch").hidden=!intro;
     $("close").hidden=intro;
     $("base").hidden=!s.base||!!report;
     $("base").textContent=intro?"Préparer à la base":"Consulter la base";
     $("advance").hidden=!report||report.finished;
-    $("advance").textContent=report?.log.won?"Déployer · "+SHIFTS[c.stage+1]?.title:"Repartir avec les survivants";
+    $("advance").textContent=report?.log.won?"Déployer · "+MISSIONS[c.stage+1]?.title:"Repartir avec les survivants";
     $("title").textContent=report?.finished?"Campagne accomplie":report?.log.won?"Extraction réussie":
       report?"Liaison perdue":mission.title;
     $("brief").textContent=report?
-      plur(report.log.home,"équipier")+" à bord · "+plur(report.log.lost,"perte")+" · "+plur(report.log.rescued,"civil")+" à l’abri sur cette sortie. "+
-        (report.finished?"La transmission est passée. Le dossier reste consultable depuis le journal.":
-          SHIFTS[records.stage].brief):mission.brief;
+      plur(report.log.home,"équipier")+" à bord · "+plur(report.log.lost,"perte")+
+        (s.relief&&!report.log.rescued?". ":" · "+plur(report.log.rescued,"civil")+" à l’abri sur cette sortie. ")+
+        (report.finished?(s.relief?"Le poste médical a pris le relais. Les cinq sorties sont terminées.":"La transmission est passée. Le dossier reste consultable depuis le journal."):
+          MISSIONS[records.stage].brief):mission.brief;
     $("risk").hidden=!!report;
-    $("track").replaceChildren(...SHIFTS.map((m,i)=>{
+    $("track").replaceChildren(...MISSIONS.slice(0,missionCount(s)).map((m,i)=>{
       const li=element("li",m.title);
       if(i<records.stage)li.className="past";
       else if(i===records.stage)li.setAttribute("aria-current","step");
@@ -77,11 +105,11 @@ export function careerConsole(onAction){
       "Vétéran renforce le rôle de l’équipier. Survivant réduit les dégâts reçus. Une blessure réduit les PV de départ, la vitesse et les dégâts. Traitez-la ou laissez l’équipier en réserve une sortie réussie. Chaque civil évacué et chaque soin inutilisé au quai fournissent une réserve à l’extraction.";
     $("history").hidden=!records.history.length;
     $("history").querySelector("ol").replaceChildren(...records.history.map(r=>
-      element("li",SHIFTS[r.stage].title+" · "+(r.won?"Extraction":"Échec")+" · "+r.home+" à bord · "+plur(r.lost,"perte"))));
+      element("li",MISSIONS[r.stage].title+" · "+(r.won?"Extraction":"Échec")+" · "+r.home+" à bord · "+plur(r.lost,"perte"))));
     $("history").querySelector("ol").start=records.sorties-records.history.length+1;
     showChoice(notice);
     if(!panel.open){$("history").open=false;panel.showModal();panel.querySelector(".career-sheet").scrollTop=0;}
-    (intro?$("launch"):!$("advance").hidden?$("advance"):$("close")).focus({preventScroll:true});
+    (intro?$("launch"):canExtend(s)?$("extend"):!$("advance").hidden?$("advance"):$("close")).focus({preventScroll:true});
   }
   function steer(edges){
     if(edges.has("door")||edges.has("pause"))return close();

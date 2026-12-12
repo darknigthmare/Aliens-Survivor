@@ -411,3 +411,22 @@ Le [chapitre 171](171_V138_BASE_ET_DEFENSE.md) présente les commandes et un pre
 | BL-COH-128 | Contrôles de commandement | Vérifier les commandes clavier, manette et tactiles, la migration des anciennes parties et la reprise sur le web et hors ligne. Distinguer parcours simulés, états préparés et essais humains | Prototype testé |
 
 Les [résultats de vérification](171_V138_BASE_ET_DEFENSE.md#vérification) précisent le périmètre contrôlé. Dans la série automatisée, le joueur seul a réussi 2 extractions sur 6. Avec une équipe, il a réussi 36 extractions sur 36, dont 3 avec des retardataires en triangle et 1 en file. Rejouer ces situations avec des joueurs avant de fixer la difficulté. La [feuille de route](05_ROADMAP.md#cinq-axes-proposés-pour-la-suite) conserve les essais humains et la revue artistique parmi les prochaines priorités.
+
+## Suivi v1.39 — 12 décembre 2026
+
+Le [guide de la relève](172_V139_RELEVE_ET_CONVOI.md) explique quand prolonger la campagne et comment conduire les deux sorties. Le [dossier](30_NARRATIVE_CAMPAIGN.md) distingue les effets durables des états propres à une mission.
+
+| ID | Livrable | Critère d’acceptation | État |
+| --- | --- | --- | --- |
+| BL-COH-129 | Suite facultative de campagne | Rouvrir une ancienne troisième victoire. Annuler sans remplacer la sauvegarde. Confirmer pour retrouver la base, les recrues, les pertes et les engins en sortie 4 | Testé dans le prototype |
+| BL-COH-130 | Convoi médical | Transférer les personnes sauvées et Liv en APC ou en Cheyenne. Exiger deux arrêts continus au sol, retrouver les patients dans le transport choisi et mesurer la stabilité à l’arrivée | Testé dans le prototype |
+| BL-COH-131 | Incident de la piste est | Déclencher volontairement la crise. Distinguer les effets de la fuite, du feu et du capot. Réduire puis arrêter l’exposition. Autoriser le rappel après remise sous tension | Testé dans le prototype |
+| BL-COH-132 | Monte-charge et escorte | Attendre la remontée, ouvrir la cabine et guider une à trois personnes à pied. Vérifier leur présence à l’abri. Conserver l’effectif à la relève et appliquer les gains une fois | Testé dans le prototype |
+| BL-COH-133 | Nacelle et treuil | Réserver les pinces libres pour Liv, exiger un arrêt au quai et éviter les doubles chargements. Arrêter le treuil devant un obstacle et distinguer l’arrivée du dépannage interrompu | Testé dans le prototype |
+| BL-COH-134 | Équipage et flancs | Limiter les postes à un par recrue. Activer les effets à bord. Appliquer le dommage au côté touché, permettre sa réparation et conserver l’état du parc entre sorties | Testé dans le prototype |
+| BL-COH-135 | Moral, stress et postures | Différencier pression et confiance. Mesurer portée et délai de soin selon la posture. Réagir aux chutes visibles, au deuil, aux liens et au repos. Écarter les pertes définitives | Testé dans le prototype |
+| BL-COH-136 | Secours à l’extraction | Envoyer un volontaire en Suivre à pied. Reprendre le secours en cours, limiter la relève à une fois par personne, attendre le retour physique et respecter les gardes | Testé dans le prototype |
+| BL-COH-137 | Repères de secours | Distinguer sur le terrain les dangers, les rôles, la nacelle et les transports. Lire les consignes sans son. Gérer les postes et les postures au clavier, à la manette et au toucher | Testé dans le prototype |
+| BL-COH-138 | Parcours et difficulté | Contrôler les sauvegardes, les cinq sorties, le web et le hors ligne. Comparer les extractions en horde seul, à trois et à six aux deux fréquences. Distinguer les parties simulées des états préparés et des essais humains | Testé dans le prototype |
+
+Les [résultats de vérification](172_V139_RELEVE_ET_CONVOI.md#vérification) précisent les parcours effectués. Les [priorités de suivi](05_ROADMAP.md#cinq-priorités-proposées-après-la-relève) incluent les essais humains et l’examen visuel.

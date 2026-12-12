@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Contrôle local avec Git et Node 22 ou 24. Nécessite les révisions v1.26 à v1.37."""
+"""Contrôle local avec Git et Node 22 ou 24. Avec --relief, inclut la v1.38."""
 import argparse
 import hashlib
 import io
@@ -11,6 +11,7 @@ import tarfile
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "data/command-migrations.v138.json"
+RELIEF_REPORT = ROOT / "data/relief-migrations.v139.json"
 REVISIONS = {
     "1.26": "63aa706b67f143312f61496408d68d0d442de857",
     "1.27": "12dfa7e5569ea317203f2df1878fcf21be80a707",
@@ -37,6 +38,7 @@ import {encodeWorld,decodeWorld,stepWorld} from "./prototype/world-engine.mjs";
 import {hadley} from "./prototype/world-hadley.mjs";
 import {hadleyHorde} from "./prototype/world-horde.mjs";
 import {otherWorlds} from "./prototype/world-sites.mjs";
+import {advanceCareer,canExtend} from "./prototype/world-career.mjs";
 const sources=JSON.parse(readFileSync(0,"utf8")),context=createContext({structuredClone}),modules=new Map();
 function historical(name){
   if(!/^\.\/[\w-]+\.mjs$/.test(name)||!Object.hasOwn(sources,name))throw Error("Import hors révision "+name);
@@ -44,7 +46,7 @@ function historical(name){
   return modules.get(name);
 }
 const old={};
-for(const name of ["engine","hadley","horde","sites","career"]){
+for(const name of ["engine","hadley","horde","sites","career",...(sources["./world-specialists.mjs"]?["specialists"]:[])]){
   if(name==="career"&&!sources["./world-career.mjs"])continue;
   const mod=historical("./world-"+name+".mjs");
   if(mod.status==="unlinked")await mod.link(historical);
@@ -59,6 +61,16 @@ function check(site,s,kind){
   const migrated=decodeWorld(raw,world);
   assert.ok(migrated,tag+" · migration refusée");
   assert.equal(migrated.commandVersion,138,tag);
+  assert.equal(migrated.reliefVersion,139,tag);
+  for(const key of ["morale","incident","recovery"])assert.equal(!!migrated[key],world===hadley||world===hadleyHorde,tag);
+  for(const key of ["base","defense","pack","bonds"])if(Object.hasOwn(before,key))
+    assert.deepEqual(migrated[key],before[key],tag+" · "+key);
+  if(kind==="campaignEnd"){
+    assert.ok(canExtend(migrated));assert.equal(advanceCareer(world,migrated),null);
+    const extended=advanceCareer(world,migrated,true);
+    assert.equal(extended.career.stage,3);
+    assert.ok(decodeWorld(encodeWorld(extended),world));
+  }
   for(const key of ["worldId","zone","seat","time","hp","kills","result","tick"])
     assert.equal(migrated[key],s[key],tag+" · "+key);
   for(const key of ["checked","visited","squad","career","civilians","operations","accessVersion"])
@@ -118,6 +130,23 @@ if(old.startCareer){
   const next=old.advanceCareer(w,s);
   assert.ok(next.career.roster.marine.lost&&next.career.stage===1);
   check(w,next,"campaignNext");
+  if(old.mobilize){
+    const final=old.startCareer(w);
+    for(let i=0;i<3;i++)old.interact(w,final);
+    old.mobilize(w,final);
+    assert.equal(final.squad.members.length,6);
+    check(w,final,"sixRecruits");
+    // Prepare the third debrief in the historical engine, then verify both
+    // choices after migration. No v1.39 fields are written by this fixture.
+    final.base.rooms.hangar=2;final.base.stock=5;
+    Object.assign(final.civilians[0],{x:1021,y:434,state:"evacuated",heading:0});
+    Object.assign(final.career,{stage:2,sorties:2,safe:1,history:[0,1].map(stage=>
+      ({stage,won:true,home:6,lost:0,rescued:1-stage}))});
+    final.checked=[0];final.operations={phase:"complete",elapsed:w.operations.duration};
+    Object.assign(final.player,{x:w.extraction.x,y:w.extraction.y});
+    old.interact(w,final);assert.equal(final.result,"complete");
+    check(w,final,"campaignEnd");
+  }
 }
 console.log(JSON.stringify({counts,roundTripsSha256:digest.digest("hex"),node:process.version}));
 """
@@ -129,7 +158,7 @@ def check(version, commit):
         cwd=ROOT, capture_output=True, timeout=30, env={**os.environ, "GIT_NO_LAZY_FETCH": "1"})
     if archive.returncode:
         raise SystemExit(f"Historique Git indisponible pour v{version} ({commit}). "
-                         "Ce contrôle local nécessite les douze révisions. Vérifiez la profondeur du clone.\n"
+                         "Ce contrôle nécessite l’historique local. Vérifiez la profondeur du clone.\n"
                          + archive.stderr.decode(errors="replace"))
     with tarfile.open(fileobj=io.BytesIO(archive.stdout)) as files:
         sources = {"./" + Path(f.name).name: files.extractfile(f).read().decode()
@@ -141,34 +170,42 @@ def check(version, commit):
         raise SystemExit(f"Échec de reprise depuis v{version} ({commit})\n{run.stderr}")
     result = json.loads(run.stdout)
     total = sum(result["counts"].values())
-    if total != {"1.36": 30, "1.37": 34}.get(version, 26):
+    if total != {"1.36": 30, "1.37": 34, "1.38": 36}.get(version, 26):
         raise SystemExit(f"Couverture incomplète pour v{version} ({total} cas)")
     return {"source": version, "commit": commit, "passed": total, **result}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--write", action="store_true", help="Actualiser data/command-migrations.v138.json")
+    parser.add_argument("--write", action="store_true", help="Actualiser le rapport de la version sélectionnée")
+    parser.add_argument("--relief", action="store_true", help="Inclure la campagne de la v1.38 et le choix de la relève")
     args = parser.parse_args()
-    runs = [check(v, sha) for v, sha in REVISIONS.items()]
+    revisions = dict(REVISIONS)
+    if args.relief:
+        revisions["1.38"] = "48412e2513f0db9aed87a880065e17b8b36a1e53"
+    runs = [check(v, sha) for v, sha in revisions.items()]
+    version = "1.39" if args.relief else "1.38"
     names = "engine base career squad specialists defense pack horde civilians freight vehicles maintenance"
+    if args.relief:
+        names += " relief recovery incident morale"
     hashes = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
               for p in (ROOT / f"prototype/world-{n}.mjs" for n in names.split())}
     node = runs[0]["node"]
     for row in runs:
         del row["node"]
     report = {
-        "version": "1.38", "node": node,
+        "version": version, "node": node,
         "method": "Modules Git épinglés et chargés en mémoire. Chaque version écrit et relit son état. "
-                  "La v1.38 vérifie la migration, simule un pas de 1/60 s si la partie est active, puis sauvegarde et relit.",
+                  f"La v{version} vérifie la migration, simule un pas de 1/60 s si la partie est active, puis sauvegarde et relit.",
         "limits": "Neuf expéditions. Plusieurs révisions peuvent produire des sauvegardes identiques. "
-                  "Le bilan de campagne v1.37 utilise une évacuation, un retour et une perte préparés. "
-                  "Sans navigateur ni partie humaine. Contrôle local hors CI nécessitant les douze révisions.",
+                  "Les bilans de campagne sont préparés dans leur moteur d’origine. "
+                  "Sans navigateur ni partie humaine. Contrôle local hors CI nécessitant l’historique Git.",
         "hashes": hashes, "passed": sum(r["passed"] for r in runs), "runs": runs,
     }
     if args.write:
-        REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"PASS v1.38 · {report['passed']} reprises sur {len(runs)} révisions Git")
+        dest = RELIEF_REPORT if args.relief else REPORT
+        dest.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"PASS v{version} · {report['passed']} reprises sur {len(runs)} révisions Git")
 
 
 if __name__ == "__main__":

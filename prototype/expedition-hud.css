@@ -281,6 +281,8 @@ input[type=range] { width: 100%; }
   #squad kbd{display:none}
   .field:has(#squad:not([hidden])) .touch-actions{grid-template-columns:repeat(2,minmax(52px,80px))}
   .touch-actions [data-act="interact"]{border-color:#d6be88cc;color:#ffdea3}
+  /* L’apparition de la commande de secours ne déplace ni le frein ni la sortie. */
+  .touch-actions:has([data-hold="brake"]:not([hidden])) [data-act="board"]{grid-row:2;grid-column:1}
 }
 @media(max-width:620px){
   .field-menu:has(#squad:not([hidden])){display:grid;grid-template-columns:40px 40px;row-gap:5px}
@@ -382,11 +384,13 @@ input[type=range] { width: 100%; }
   background:linear-gradient(to right,currentColor var(--noise),#415655 var(--noise));
 }
 #noise-status.loud{color:#ffb780}
-.transmissions :is(#field-radio,#pack-warning){
+.transmissions :is(#field-radio,#pack-warning,#incident-status){
   font-size:.8rem;line-height:1.35;padding:.42rem .62rem;background:#081619ed;
 }
 .transmissions #pack-warning{font:600 .74rem/1.4 var(--mono);color:var(--signal)}
-.transmissions #pack-warning.imminent{color:#ffbc9b;border-color:#ff9268}
+.transmissions #pack-warning.imminent,.transmissions #incident-status.danger{color:#ffbc9b;border-color:#ff9268}
+.transmissions #incident-title{display:inline-block;margin-right:.65em;color:var(--signal);font:600 .72rem/1.35 var(--mono)}
+.transmissions .danger #incident-title{color:#ffbc9b}
 .transmissions #field-radio{border-color:#9dd8c9}
 #radio-speaker{font:600 .7rem var(--mono);color:#abebd9;letter-spacing:.04em;margin-right:.42rem;text-transform:uppercase}
 #squad-panel :is(#base-open,#defense-open){color:#ffe1a3;border-color:#96794e}
@@ -394,28 +398,53 @@ input[type=range] { width: 100%; }
 #field-tools button{flex:1;min-width:0;text-align:left;background:#182c30}
 #field-tools #mobilize{border-color:#81b7a4;color:#c2f0de}
 #field-tools #defense-open{background:#24271f}
-#defense-open kbd{float:right}
+#field-tools #recovery-open{border-color:#729eaf;color:#c7ecf8;background:#132932}
+#field-tools kbd{float:right}
 #squad-members [data-role=engineer]::before{
   background:#eebd69;clip-path:polygon(25% 7%,75% 7%,100% 50%,75% 93%,25% 93%,0 50%);
   mask:radial-gradient(circle,transparent 23%,black 26%);
 }
 #squad-members [data-role=synthetic]::before{box-sizing:border-box;border:3px solid #d5f3ff;transform:translateY(-50%) rotate(45deg);width:.7rem;height:.7rem}
 #squad-members [data-role=pilot]::before{background:#7edbed;clip-path:polygon(0 22%,50% 40%,100% 22%,84% 61%,50% 81%,16% 61%)}
-#member-profile,#member-bond,#defense-hint,#defense-feedback,#defense-summary{font-size:.81rem;line-height:1.4;color:#dcf0e8}
+#member-profile,#member-bond,#defense-hint,#defense-feedback,#defense-summary,#recovery-hint,#recovery-feedback,#recovery-summary{font-size:.81rem;line-height:1.4;color:#dcf0e8}
 #member-bond{color:#bbcdc9;font:500 .72rem/1.45 var(--mono);margin:.32rem 0 .58rem}
 #member-bond.active{color:#a1e8bd}
 .defense-head{display:flex;justify-content:space-between;align-items:center;gap:.58rem;margin:.75rem 0}
 #squad-panel #defense-title{margin:0 0 .28rem;color:#ffe1a3}
-#defense-summary{font-family:var(--mono)}
-#defense-hint{padding:.52rem .68rem;background:#213734;border-left:2px solid #97c5ad}
-#defense-feedback:not(:empty){margin:.52rem 0;color:#ffda90}
-#defense-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.42rem;margin:.72rem 0}
-#defense-actions button{text-align:left;min-height:4.7rem;border-top:2px solid #a1c9b7}
-#defense-actions button:disabled{opacity:.74;border-top-color:#506065}
+#defense-summary,#recovery-summary{font-family:var(--mono);text-wrap:balance}
+#defense-hint,#recovery-hint{padding:.52rem .68rem;background:#213734;border-left:2px solid #97c5ad}
+#defense-feedback:not(:empty),#recovery-feedback:not(:empty){margin:.52rem 0;color:#ffda90}
+#defense-actions,#recovery-stations,#recovery-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.42rem;margin:.72rem 0}
+#defense-actions button,#recovery-actions button{text-align:left;min-height:4.7rem;border-top:2px solid #a1c9b7}
+#defense-actions button:disabled,#recovery-actions button:disabled{opacity:.74;border-top-color:#506065}
 #defense-routes{display:flex;gap:.32rem;flex-wrap:wrap}
 #defense-routes button{flex:1 1 11rem;font-size:.81rem}
 #defense-field{padding:.22rem 0 .7rem;border-top:1px solid var(--line)}
-@media(pointer:coarse){#defense-open kbd{display:none}}
+#squad-panel #recovery-title{margin:0 0 .28rem;color:#c7ecf8}
+#recovery-hint{background:#152c34;border-color:#729eaf}
+#recovery-stations{margin-bottom:0}
+#recovery-stations label{display:grid;grid-template-columns:1fr auto;align-content:start;align-items:baseline;gap:.45rem;padding:.68rem;background:#0c1a1e;border:1px solid var(--line);font-size:.86rem}
+#recovery-stations span{font:.65rem var(--mono);color:#c3d6d1}
+#recovery-stations small,#recovery-stations select{grid-column:1/-1}
+#recovery-stations small{color:#c3d6d1;line-height:1.3}
+#recovery-stations select{width:100%;padding:.46rem .6rem;min-height:40px}
+#recovery-stations select:disabled{cursor:default}
+#recovery-stations .active{border-color:#80bfaa;background:#112825}
+#recovery-stations .active span{color:#b4f2dc}
+#recovery-actions{grid-template-columns:repeat(auto-fit,minmax(11rem,1fr))}
+#recovery-guide{width:100%;color:#ffe1a3;border-color:#96794e}
+#recovery-controls{padding-bottom:.5rem}
+#squad-panel [data-stance]{padding-inline:.26rem;font-size:.88rem}
+#member-morale{padding:.45rem .62rem;margin:.4rem 0 .65rem;background:#0c1a1e;font-size:.78rem;color:#b9d5cd}
+.condition-meters{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;color:#e5efeb}
+.condition-meters b{float:right;font:.72rem var(--mono)}
+.condition-meters progress{margin:.22rem 0 .4rem}
+#stress-meter{--gauge:#eebb7a}
+#member-morale[data-state=inspired] #morale-state{color:#adf0cc}
+#member-morale[data-state=strained] #morale-state,#squad-panel #squad-members .strained small{color:#ffbc9b}
+#member-morale[data-state=strained] #stress-meter{--gauge:#ff9e7a}
+#morale-note:not(:empty)::before{content:" · "}
+@media(pointer:coarse){#field-tools kbd{display:none}}
 @media(max-width:620px){
   .vitals:has(#noise-status:not([hidden])){min-width:min(51vw,11rem)}
   .vitals .label{letter-spacing:.07em}
@@ -424,17 +453,27 @@ input[type=range] { width: 100%; }
   #squad-panel .dialog-head:has(#base-open:not([hidden])) .console-label{letter-spacing:0;font-size:.54rem}
   #squad-panel .dialog-head:has(#base-open:not([hidden])) .squad-actions{flex:auto}
   #squad-panel .dialog-head:has(#base-open:not([hidden])) button{flex:auto;padding-inline:.35rem}
-  #field-tools{padding-top:.48rem}
+  #field-tools{padding-top:.48rem;display:grid;grid-template-columns:1fr 1fr}
+  #field-tools #mobilize{grid-column:1/-1}
+  #squad-panel #mobilize small{display:inline-block;margin-left:.6rem}
   #squad-panel #field-tools button small{font-size:.7rem}
   #squad-members.expanded{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #squad-panel #squad-members .strained small{margin-right:.92rem}
   #squad-panel #squad-members.expanded button{padding-left:1.6rem;font-size:.74rem}
   #squad-members.expanded button::before{left:.36rem}
   #squad-members.expanded button::after{right:.32rem}
   #squad-panel #squad-members.expanded button small{display:block;margin-left:0;font-size:.68rem}
   #defense-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
   #defense-routes button{flex:1 1 8rem}
-  #defense-summary{font-size:.69rem}
-  #squad-panel #defense-back{flex-shrink:0;font-size:.75rem}
+  #defense-summary,#recovery-summary{font-size:.69rem}
+  #squad-panel #defense-back,#squad-panel #recovery-back{flex-shrink:0;font-size:.75rem}
+  #recovery-stations{grid-template-columns:minmax(0,1fr);gap:.26rem;margin-top:.5rem}
+  #recovery-stations label{grid-template-columns:1fr 44%;padding:.35rem .5rem;gap:.14rem .5rem}
+  #recovery-stations span{grid-row:2}
+  #recovery-stations select{grid-column:2;grid-row:1/3;align-self:center;min-height:40px;font-size:1rem}
+  #recovery-actions{grid-template-columns:1fr 1fr}
+  #recovery-actions button:last-child:nth-child(odd){grid-column:1/-1;min-height:3.3rem}
+  #squad-panel [data-stance]{font-size:.79rem}
 }
 @media(max-width:620px) and (min-height:521px){
   /* The active M314 is taller than the mini-map. Leave the 115 px detector
@@ -443,20 +482,23 @@ input[type=range] { width: 100%; }
     left:var(--left);transform:none;
     width:calc(100% - var(--left) - var(--right) - 125px);
   }
-  .transmissions:has(:is(#field-radio,#pack-warning):not([hidden])){left:var(--left);width:min(90vw,22rem)}
-  .transmissions:not(:has(#horde-status:not([hidden]))):has(:is(#field-radio,#pack-warning):not([hidden])){top:calc(var(--top) + 11.6rem)}
+  .transmissions:has(:is(#field-radio,#pack-warning,#incident-status):not([hidden])){left:var(--left);width:min(90vw,22rem)}
+  .transmissions:not(:has(#horde-status:not([hidden]))):has(:is(#field-radio,#pack-warning,#incident-status):not([hidden])){top:calc(var(--top) + 11.6rem)}
 }
 @media(max-height:520px) and (min-width:621px){
   #squad-panel:has(#base-open:not([hidden])) #squad-summary{position:static}
   #field-tools{padding-top:.42rem}
   #field-tools button small{display:inline-block;margin-left:.65rem}
-  .transmissions :is(#field-radio,#pack-warning),#radio-speaker{font-size:.68rem}
-  .transmissions :is(#field-radio,#pack-warning){padding:.23rem .44rem}
-  .field:has(#tracker-readout:not([hidden])) .transmissions:has(:is(#horde-status,#uplink):not([hidden])) :is(#pack-warning,#field-radio){
+  .transmissions :is(#field-radio,#pack-warning,#incident-status,#incident-title),#radio-speaker{font-size:.68rem}
+  .transmissions :is(#field-radio,#pack-warning,#incident-status){padding:.23rem .44rem}
+  .field:has(#tracker-readout:not([hidden])) .transmissions:has(:is(#horde-status,#uplink,#incident-status):not([hidden])) :is(#pack-warning,#field-radio){
     max-width:calc(100% - 120px);overflow-wrap:anywhere;
   }
   .defense-head{margin:.32rem 0}
-  #defense-actions{gap:.25rem;margin:.38rem 0}
-  #defense-actions button{min-height:3.18rem}
-  #defense-hint{padding:.25rem .4rem}
+  #defense-actions,#recovery-stations,#recovery-actions{gap:.25rem;margin:.38rem 0}
+  #defense-actions button,#recovery-actions button{min-height:3.18rem}
+  #defense-hint,#recovery-hint{padding:.25rem .4rem}
+  #recovery-stations label{padding:.36rem .46rem;gap:.19rem}
+  #recovery-stations select{min-height:32px;padding:.2rem .42rem}
+  #squad-panel [data-stance]{font-size:.8rem}
 }

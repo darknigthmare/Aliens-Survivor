@@ -1,5 +1,5 @@
 import {ROOMS,PACKAGES,baseOptions,atBase} from "./world-base.mjs";
-import {SHIFTS} from "./world-career.mjs";
+import {MISSIONS} from "./world-career.mjs";
 import {bondStatus} from "./world-specialists.mjs";
 import {steerDialog} from "./expedition-pad.mjs";
 
@@ -35,7 +35,7 @@ export function commandConsole(onAction){
   get("close").onclick=()=>panel.close();
   function paint(message=""){
     const s=current,b=s.base,c=s.career,team=s.squad.members,ready=atBase(site,s);
-    get("location").textContent="0"+(c.stage+1)+" / "+SHIFTS[c.stage].title;
+    get("location").textContent="0"+(c.stage+1)+" / "+MISSIONS[c.stage].title;
     get("stock").textContent="Stock "+b.stock+" / 30";
     for(const t of plan.children){
       t.setAttribute("aria-pressed",String(t.dataset.room===room));
@@ -53,7 +53,8 @@ export function commandConsole(onAction){
     if(room==="hangar"){
       get("readout").textContent="Énergie, transmission et direction. La flotte revient à la plateforme entre deux sorties.";
       for(const v of s.vehicles)row(({apc:"APC",loader:"Power Loader",dropship:"Cheyenne"})[v.kind],
-        ["fuel","drive","steering"].map(k=>Math.floor(v.maintenance[k])+" %").join("  /  "));
+        ["fuel","drive","steering"].map(k=>Math.floor(v.maintenance[k])+" %").join("  /  ")+
+        " · Flancs G "+Math.floor(s.recovery.sides[v.kind].left)+" % / D "+Math.floor(s.recovery.sides[v.kind].right)+" %");
     }else if(room==="ops"){
       get("readout").textContent="Un seul soutien par sortie, choix définitif. Matériaux · "+s.defense.materials;
     }else{
@@ -65,7 +66,8 @@ export function commandConsole(onAction){
         const r=c.roster[m.id],pair=bondStatus(s,m);
         row(m.name,r.lost?"Perdu":!m.hp?"À terre":clinic?
           (r.injured?"Blessé · ":"")+Math.ceil(m.hp)+" / "+m.maxHp+" PV":
-          pair.partner?pair.partner.name+" · "+pair.score+" / 100":m.recruited?"En service":"Réserve");
+          (pair.partner?pair.partner.name+" · "+pair.score+" / 100":m.recruited?"En service":"Réserve")+
+          " · Moral "+s.morale.crew[m.id].morale+" · Stress "+s.morale.crew[m.id].stress);
       }
     }
     options.replaceChildren();

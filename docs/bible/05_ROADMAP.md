@@ -1,5 +1,19 @@
 # 05 — Roadmap, backlog, audit et définition de livraison
 
+## Suivi v1.39 — 12 décembre 2026
+
+Le [guide de la relève](172_V139_RELEVE_ET_CONVOI.md) relie deux sorties facultatives au bilan de la troisième. La première demande de maîtriser un incident puis de protéger une escorte. Le nombre de personnes secourues détermine l’effectif du convoi médical suivant. Le treuil, les postes à bord, le moral et les secours à l’extraction concernent aussi les expéditions indépendantes à Hadley.
+
+Les [tickets BL-COH-129 à 138](14_BACKLOG_EXECUTION.md#suivi-v139--12-décembre-2026) séparent le parcours des missions, les commandes, les conséquences pour l’équipe et les contrôles du prototype. Les mesures de la horde doivent distinguer la réussite du joueur du nombre d’équipiers effectivement évacués.
+
+### Cinq priorités proposées après la relève
+
+1. **Accueil et apprentissage.** Observer un premier départ sans aide. Mesurer si les joueurs trouvent le bouton de continuation et comprennent les risques d’une extraction précipitée.
+2. **Escorte et soins.** Comparer le temps de prise en charge en solo, avec le trio et à six. Observer les abandons de poste et les détours autour d’un obstacle mobile.
+3. **Convoi.** Vérifier les manœuvres en Cheyenne et en APC sur écran tactile. Évaluer comment mieux signaler la vitesse et la stabilité sans masquer le prochain virage.
+4. **Rythme et accessibilité.** Rejouer les phases chargées à 30 et 60 Hz. Comparer les temps par image et la lecture simultanée des sous-titres, du plan et des alertes sans son.
+5. **Direction artistique.** Filmer les transitions de marche, d’embarquement et de secours à la taille de jeu. Auditer les pivots, la lisibilité des rôles et les références autorisées.
+
 ## Suivi v1.38 — 12 décembre 2026
 
 Les [dix tickets BL-COH-119 à 128](14_BACKLOG_EXECUTION.md#suivi-v138--12-décembre-2026) couvrent cinq chantiers à Hadley. La base permet de préparer une sortie. Les spécialistes et les liens modifient les choix d’équipe. Les fortifications protègent les passages. La meute réagit au bruit. La radio et les indices visuels aident à anticiper les arrivées. Le [guide de commandement](171_V138_BASE_ET_DEFENSE.md) sépare les règles de campagne des fonctions accessibles dans les trois parcours.

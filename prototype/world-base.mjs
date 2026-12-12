@@ -4,6 +4,8 @@ import {clearSight,getZone} from "./world-engine.mjs";
 import {canMobilize,mobilize} from "./world-specialists.mjs";
 import {freightCount} from "./world-freight.mjs";
 import {signalField} from "./field-cues.mjs";
+import {restMorale} from "./world-morale.mjs";
+import {restoreSides} from "./world-recovery.mjs";
 
 export const ROOMS=Object.freeze({ops:"Opérations",clinic:"Infirmerie",hangar:"Hangar",quarters:"Dortoirs"});
 export const PACKAGES=Object.freeze({supply:"Fortification",medevac:"Secours",logistics:"Dépannage"});
@@ -83,13 +85,15 @@ export function baseOptions(world,s,room){
     add("heal","Traiter le groupe",5-level,"Rétablit vos PV et ceux des équipiers valides. Soigne leurs blessures persistantes.",
       !patients.length&&s.hp===100?"Aucun blessé à traiter.":"");
   }else if(room==="hangar"){
-    add("repair","Réviser le parc",3,"Répare et recharge les trois engins de "+[0,45,70,100][level]+" points.",
-      s.vehicles.every(v=>fleetKeys.every(k=>v.maintenance[k]===100))?"Le parc est opérationnel.":"");
+    const intact=Object.values(s.recovery.sides).every(parts=>parts.left===100&&parts.right===100);
+    add("repair","Réviser le parc",3,"Répare les jauges et les deux flancs des trois engins de "+[0,45,70,100][level]+" points.",
+      intact&&s.vehicles.every(v=>fleetKeys.every(k=>v.maintenance[k]===100))?"Le parc est opérationnel.":"");
   }else{
     add("mobilize","Appeler les spécialistes",0,"Paz, Orin et Vale rejoignent directement le groupe. Recrutez les trois autres au départ avec E.",
       canMobilize(world,s)?"":"Aucun renfort disponible.");
-    add("rest","Prendre un repos",2,"+"+level*10+" de lien entre équipiers valides, réserve comprise. Une fois par sortie.",
-      b.rested?"Repos effectué.":!bondPairs(s).some(i=>s.bonds.scores[i]<100)?"Aucun lien à renforcer.":"");
+    const tired=crew.some(m=>s.morale.crew[m.id].stress>0||s.morale.crew[m.id].morale<100);
+    add("rest","Prendre un repos",2,"+"+level*10+" de lien, +"+level*5+" de moral et −"+level*10+" de stress. Une fois par sortie.",
+      b.rested?"Repos effectué.":!tired&&!bondPairs(s).some(i=>s.bonds.scores[i]<100)?"Groupe reposé.":"");
   }
   if(level<3){
     const effects={ops:"Soutiens renforcés et +1 stock par victoire.",
@@ -113,8 +117,11 @@ export function baseAction(world,s,room,id){
   else if(id==="heal"){
     s.hp=100;
     for(const m of liveCrew(s)){m.hp=m.maxHp;s.career.roster[m.id].injured=false;}
-  }else if(id==="repair")restoreFleet(s.vehicles,[0,45,70,100][b.rooms.hangar]);
-  else if(id==="rest"){
+  }else if(id==="repair"){
+    const points=[0,45,70,100][b.rooms.hangar];
+    restoreFleet(s.vehicles,points);restoreSides(s,points);
+  }else if(id==="rest"){
+    restMorale(s,b.rooms.quarters);
     for(const i of bondPairs(s))s.bonds.scores[i]=Math.min(100,s.bonds.scores[i]+10*b.rooms.quarters);
     b.rested=true;
   }else{

@@ -25,13 +25,14 @@ function drain(m,key,amount) {
   m[key]=Math.max(0,m[key]-amount);
 }
 
-export function travelWear(v,metres,radians,dt,loaded) {
+export function travelWear(v,metres,radians,dt,loaded,mechanic=false) {
   if(!metres && !radians && !v.airborne) return;
   const m=v.maintenance;
   const travel=metres*100/RANGE[v.kind]*(loaded?1.35:1);
   drain(m,"fuel",travel+radians*.1+(v.airborne?dt*.08:0));
-  drain(m,"drive",travel*.32);
-  drain(m,"steering",radians*(loaded ? .22 : .16));
+  const wear=mechanic?.5:1;
+  drain(m,"drive",travel*.32*wear);
+  drain(m,"steering",radians*(loaded ? .22 : .16)*wear);
 }
 
 // Keep reduced control even if both parts fail. The operator must be able to
@@ -43,17 +44,22 @@ export function steeringFactor(m) {
   return .35+.65*Math.min(1,m.steering/CAUTION);
 }
 
-export function impactVehicle(v,spec) {
+export function impactVehicle(v,spec,lateral=null) {
   const reverse=v.speed<0;
   const fraction=Math.abs(v.speed)/(reverse?spec.reverse:spec.forward);
   if(fraction<.25) return;
-  drain(v.maintenance,reverse?"drive":"steering",Math.round(42*fraction*fraction));
+  const lost=Math.round(42*fraction*fraction);
+  drain(v.maintenance,reverse?"drive":"steering",lost);
+  if(lateral)drain(lateral.sides,lateral.side,lost);
 }
 
-export function damageVehicle(v,source,amount) {
+export function damageVehicle(v,source,amount,s) {
   if(!v?.maintenance || v.airborne || !Number.isFinite(amount) || amount<=0 ||
      !Number.isFinite(source?.x) || !Number.isFinite(source?.y)) return false;
   const ahead=(source.x-v.x)*Math.cos(v.heading)+(source.y-v.y)*Math.sin(v.heading);
+  const lateral=(source.y-v.y)*Math.cos(v.heading)-(source.x-v.x)*Math.sin(v.heading);
+  const sides=s?.recovery?.sides[v.kind];
+  if(sides&&Math.abs(lateral)>Math.abs(ahead))drain(sides,lateral<0?"left":"right",amount);
   const key=ahead<0?"drive":"steering";
   drain(v.maintenance,key,amount);
   return true;
@@ -80,9 +86,10 @@ export function maintenanceAction(world,s) {
   const near=vehicleNear(s);
   if(!near || !clearSight(getZone(world,s.zone),s.player,near.v)) return null;
   const {v,i}=near,{fuel,drive,steering}=v.maintenance;
-  const repair=drive<100 || steering<100,refuel=fuel<100;
-  const part=drive<=steering?"drive":"steering";
-  const failed=v.maintenance[part]===0;
+  const {left=100,right=100}=s.recovery?.sides[v.kind]??{};
+  const lowest=Math.min(drive,steering,left,right),repair=lowest<100,refuel=fuel<100;
+  const part=lowest===drive?"drive":lowest===steering?"steering":lowest===left?"left":"right";
+  const failed=lowest===0;
   const label=failed?"Dépanner":refuel?(v.kind==="loader"?"Recharger":"Ravitailler"):repair?"Réviser":"État optimal";
   return {v,i,repair,refuel,label,part,failed};
 }
@@ -101,8 +108,13 @@ export function serviceVehicle(world,s,mode="auto") {
     message=v.kind==="loader"?"Batterie rechargée.":"Plein effectué.";
   } else if(mode==="repair") {
     if(!repair) return "Aucune réparation nécessaire.";
-    v.maintenance[part]=100;
-    message=(part==="drive"?"Motricité":"Direction")+(failed?" rétablie.":" révisée.");
+    if(part==="left"||part==="right"){
+      s.recovery.sides[v.kind][part]=100;
+      message="Flanc "+(part==="left"?"gauche":"droit")+" réparé.";
+    }else{
+      v.maintenance[part]=100;
+      message=(part==="drive"?"Motricité":"Direction")+(failed?" rétablie.":" révisée.");
+    }
   } else return "";
   signalField(s,"power",v.x,v.y);
   return message;

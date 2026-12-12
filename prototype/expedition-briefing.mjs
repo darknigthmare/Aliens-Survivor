@@ -9,6 +9,17 @@ export const orderName={follow:"Suivre",hold:"Tenir",cover:"Couvrir",retreat:"Re
 export const roleName=Object.fromEntries(roles.map(role=>[role.role,role.label]));
 export const roster=s=>(s.squad?.members??[]).filter(m=>!memberLost(s,m));
 
+export function emergencyReadout(s){
+  const aid=s.morale?.rescue;
+  if(!aid||s.result!=="playing")return "";
+  const members=roster(s);
+  const helper=members.find(m=>m.id===aid.helper),target=members.find(m=>m.id===aid.target);
+  if(!helper?.hp||!target||target.hp)return "";
+  if(!aid.elapsed)return helper.name+" rejoint "+target.name;
+  const remaining=Math.ceil((1.5-aid.elapsed)*10)/10;
+  return helper.name+" secourt "+target.name+" · "+String(remaining).replace(".",",")+" s";
+}
+
 export function memberReadout(s,m){
   const {label,effect}=personality(m);
   const profile=label+" · "+effect;
@@ -127,15 +138,34 @@ export function pilotInstructions(vehicles){
     (kinds.has("loader")?" Le Power Loader pivote même à l’arrêt.":"");
 }
 
-const shortcuts={keyboard:{interact:"E",board:"V",fly:"F",brake:"Maj",service:"H"},pad:{interact:"A / ×",board:"X / □",fly:"B / ○",brake:"RB / R1",service:"LT / L2"}};
-export function fieldPrompt(input,v,action,nearLabel,freightHint,service){
-  const hint=(key,text)=>input==="touch"?text:shortcuts[input][key]+" · "+text;
+const shortcuts={keyboard:{interact:"E",board:"V",fly:"F",brake:"Maj",service:"H",recovery:"L"},pad:{interact:"A / ×",board:"X / □",fly:"B / ○",brake:"RB / R1",service:"LT / L2",recovery:"L3"}};
+const fieldHint=(input,key,text)=>input==="touch"?text:shortcuts[input][key]+" · "+text;
+
+export function convoyPrompt(input,s){
+  if(!s.relief||s.recovery.patient!=="safe")return "";
+  const v=s.vehicles[s.seat];
+  if(!v||s.recovery.tow)return "";
+  if(s.relief.elapsed>0)return fieldHint(input,"brake","Gardez le frein et restez à bord");
+  if(v.kind==="loader")return Math.abs(v.speed)>.65?fieldHint(input,"brake","Freiner"):fieldHint(input,"board","Descendre du chargeur");
+  if(s.relief.phase==="transit"&&s.relief.carrier===v.kind&&v.kind==="apc"&&Math.abs(v.speed)<=.65)
+    return "Conduisez les rescapés au poste médical";
+  return "";
+}
+
+export function fieldPrompt(input,v,action,nearLabel,freightHint,service,tow){
+  const hint=(key,text)=>fieldHint(input,key,text);
   if(!v){
     const board=nearLabel&&hint("board","Monter · "+nearLabel);
     const maintenance=service&&(service.repair||service.refuel)&&(input==="touch"?"Escouade · Entretien":hint("service",service.label));
     return [action&&hint("interact",action.label),board,maintenance].filter(Boolean).join("   /   ");
   }
   const speed=Math.abs(v.speed);
+  if(tow)return input==="touch"?"Escouade · Secours · Libérer le treuil":hint("recovery","Libérer le treuil");
+  if(v.kind==="loader"&&action?.type==="recovery"){
+    if(action.id==="brake")return hint("brake",action.label);
+    if(action.id==="approach"||action.id==="return")return freightHint||action.label;
+    return hint("interact",action.label);
+  }
   if(v.kind==="loader"&&freightHint){
     if(action?.type==="freight"){
       const direction=action.label===freightHint?"":"   /   "+freightHint;

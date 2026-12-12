@@ -2,6 +2,7 @@
 // uniquement, sans champ dans la sauvegarde ni tirage dans le moteur.
 import {playFieldRadio} from "./field-audio.mjs";
 import {HORDE} from "./world-horde.mjs";
+import {moraleState} from "./world-morale.mjs";
 
 const radios=new WeakMap();
 const rescue={
@@ -29,7 +30,7 @@ export function updateRadio(s){
   let r=radios.get(s);
   const opening=!r;
   if(!r){
-    r={zone:s.zone,civilians:[],team:[],until:0,last:-Infinity,priority:0};
+    r={zone:s.zone,civilians:[],team:[],stress:[],until:0,last:-Infinity,priority:0};
     radios.set(s,r);
   }
   const warning=s.pack?.warning?.zone===s.zone?s.pack.warning:null;
@@ -37,13 +38,23 @@ export function updateRadio(s){
   const holding=s.horde?.hold>0,ready=s.horde?.elapsed>=HORDE.duration;
   const phase=s.operations?.phase,items=s.defense?.items.length??0;
   const supplies=s.freight?.supplies??0;
-  let priority=0,speaker,text;
-  function offer(level,name,message){
-    if(level>priority&&message){priority=level;speaker=name;text=message;}
+  const patient=s.recovery?.patient,incident=s.incident?.phase;
+  let priority=0,speaker,text,signal;
+  function offer(level,name,message,cue){
+    if(level>priority&&message){priority=level;speaker=name;text=message;signal=cue;}
   }
   if(r.zone!==s.zone){r.zone=s.zone;r.until=0;}
   if(warning&&warning!==r.vent)offer(4,"Veille","Mouvement dans le conduit.");
   if(!opening){
+    if(incident!==r.incident){
+      if(incident==="crisis")offer(3,"Piste","Cabine bloquée. Coupez la fuite et le feu.","incidentAlarm");
+      if(incident==="arrived")offer(2,"Piste","Cabine à quai. Ouvrez la porte.","liftReady");
+      if(incident==="clear")offer(2,"Abri","Évacuation confirmée. Secteur sécurisé.","sectorClear");
+    }
+    if(patient!==r.patient){
+      if(patient==="carried")offer(2,"Secours","Nacelle arrimée. Ramenez Liv au quai.");
+      if(patient==="safe")offer(2,"Secours","Liv prise en charge au quai.");
+    }
     if(holding&&!r.holding)offer(3,"Navette","Approche engagée. Tenez la plateforme.");
     else if(ready&&!r.ready)offer(3,"Navette","Fenêtre ouverte. Appelez depuis la piste.");
     if(low&&!r.low)offer(2,"Garage","Réserve de carburant. Retour conseillé.");
@@ -58,6 +69,9 @@ export function updateRadio(s){
   }
   for(const [i,m] of (s.squad?.members??[]).entries()){
     const state=m.recruited?m.hp>0?"active":"down":"idle";
+    const strained=state==="active"&&moraleState(s,m)==="strained";
+    if(!opening&&strained&&!r.stress[i])offer(2,m.name,"Sous pression. Besoin de soutien.");
+    r.stress[i]=strained;
     if(!opening&&state!==r.team[i]){
       if(state==="down")offer(3,"Escouade",m.name+" à terre. Demande de soutien.");
       if(state==="active")offer(1,m.name,r.team[i]==="down"?"De retour sur pied.":"En liaison. Je vous reçois.");
@@ -67,16 +81,16 @@ export function updateRadio(s){
   if(s.time>0&&s.time<2&&!r.greeted)offer(1,"Veille","Liaison ouverte. Restez groupés.");
   r.greeted=s.time>0;
   r.vent=warning;r.low=low;r.phase=phase;r.ready=ready;r.holding=holding;r.items=items;
-  r.supplies=supplies;
+  r.supplies=supplies;r.patient=patient;r.incident=incident;
   if(!priority||priority<4&&s.time<r.until&&priority<=r.priority)return;
   r.line={speaker,text};r.priority=priority;r.warning=priority===4;
   r.until=s.time+(r.warning?warning.remaining:3.8);
   // Un préavis en cours reste lisible lors du rechargement sans rejouer le son.
-  if((!opening||s.time<2)&&(priority>=3||s.time-r.last>=3.8)){
+  if((!opening||s.time<2)&&(signal||priority>=3||s.time-r.last>=3.8)){
     const pan=r.warning?(warning.x-(v??s.player).x)/16:0;
-    if(playFieldRadio(text,priority>=3,pan)){
+    if(playFieldRadio(text,priority>=3,pan,signal)){
       r.last=s.time;
-      return true;
+      return signal??true;
     }
   }
 }

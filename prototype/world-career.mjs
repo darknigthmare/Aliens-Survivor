@@ -4,6 +4,10 @@ import {clearSight,getZone,beginWorld,encodeWorld,decodeWorld} from "./world-eng
 import {civilianTarget,civilianSummary} from "./world-civilians.mjs";
 import {newBase,transferBase,baseIncome} from "./world-base.mjs";
 import {inheritSpecialists} from "./world-specialists.mjs";
+import {inheritMorale,restMorale} from "./world-morale.mjs";
+import {inheritRecovery,recoveryReady,recoveryGoal} from "./world-recovery.mjs";
+import {incidentReady,incidentGoal} from "./world-incident.mjs";
+import {RELIEF_SHIFTS,beginRelief,convoyGoal} from "./world-relief.mjs";
 import {PASSAGE,isBlocker,blocksPassage,passageBlocked,heldCrate,stowedFreight,freightCount} from "./world-freight.mjs";
 
 export const CAREER_KEY="aliens-survivor-career-1-hadley";
@@ -12,12 +16,17 @@ export const SHIFTS=Object.freeze([
   {title:"La voie de service",brief:"Avec le Power Loader, sortez les trois bobines du passage sud. Placez une charge en soute dans l’APC ou le Cheyenne. Posez le reste hors du passage et rejoignez la plateforme à pied."},
   {title:"Dernière transmission",brief:"La voie est libre, le fret est rangé à l’est. Rétablissez le courant au bloc E. Défendez la console d’Opérations pendant 18 secondes, puis évacuez votre équipe sur la plateforme."}
 ]);
+// The original three missions remain a complete tour. Continuing from the
+// third debrief is an explicit choice, including for previously finished saves.
+export const MISSIONS=Object.freeze([...SHIFTS,...RELIEF_SHIFTS]);
+export const canExtend=s=>s.career?.stage===SHIFTS.length-1&&s.result==="complete";
+export const missionCount=s=>s.relief?MISSIONS.length:SHIFTS.length;
 export const SPECIALTIES=Object.freeze({
   engineer:"Répare 16 points",synthetic:"Relève à 40 PV",pilot:"Économise 30 % de carburant",
   marine:"Cadence accrue",medic:"Soins de 12 PV",scout:"Portée de 28 m",survivor:"Dégâts reçus réduits de 25 %"
 });
 export const SPECIALTY_XP=60;
-export const careerFinished=s=>s.career?.stage===SHIFTS.length-1 && s.result==="complete";
+export const careerFinished=s=>s.career?.stage===missionCount(s)-1 && s.result==="complete";
 const own=(o,keys)=>!!o&&typeof o==="object"&&!Array.isArray(o)&&Object.keys(o).length===keys.length&&keys.every(k=>Object.hasOwn(o,k));
 const count=(n,max)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
 const rescued=s=>civilianSummary(s).evacuated;
@@ -38,6 +47,8 @@ export function careerReady(s){
     case 0:return rescued(s)>0;
     case 1:return passageBlocked(s)===0&&cargoAboard(s)&&!heldCrate(s);
     case 2:return s.checked.includes(0)&&s.operations.phase==="complete";
+    case 3:return incidentReady(s);
+    case 4:return recoveryReady(s)&&s.relief?.phase==="delivered";
     default:return false;
   }
 }
@@ -46,6 +57,8 @@ export function careerReady(s){
 export function careerGoal(world,s){
   if(careerReady(s))return {...world.extraction,label:"Rassembler et extraire l’équipe"};
   if(s.career.stage===0)return civilianTarget(world,s)??world.extraction;
+  if(s.career.stage===3)return incidentGoal(s);
+  if(s.career.stage===4)return recoveryReady(s)?convoyGoal(s):recoveryGoal(world,s);
   if(s.career.stage!==1)return null;
   const loader=s.vehicles.find(v=>v.kind==="loader");
   if(s.vehicles[s.seat]!==loader)return {...loader,label:"Rejoindre le Power Loader"};
@@ -80,14 +93,14 @@ export function validCareer(world,s){
   const c=s.career,team=s.squad?.members;
   if(world.id!=="hadley"||!s.squad||!s.freight||!s.civilians||
     !own(c,["version","stage","sorties","kits","safe","roster","history"])||c.version!==1||
-    !count(c.stage,2)||!count(c.sorties,1e6)||c.sorties<c.stage||!count(c.kits,6)||
+    !count(c.stage,missionCount(s)-1)||!count(c.sorties,1e6)||c.sorties<c.stage||!count(c.kits,6)||
     !count(c.safe,rescued(s))||(c.stage>0&&!c.safe)||!own(c.roster,team.map(m=>m.id))||
     !Array.isArray(c.history)||c.history.length!==Math.min(c.sorties,6))return false;
   let stage=c.stage,safe=c.safe,lost=0;
   for(let i=c.history.length-1;i>=0;i--){
     const r=c.history[i];
     if(!own(r,["stage","won","home","lost","rescued"])||typeof r.won!=="boolean"||
-       !count(r.stage,2)||!count(r.home,team.length)||!count(r.lost,team.length-r.home)||!count(r.rescued,2)||
+       !count(r.stage,missionCount(s)-1)||!count(r.home,team.length)||!count(r.lost,team.length-r.home)||!count(r.rescued,2)||
        (!r.won&&r.home))return false;
     if(r.won)stage--;
     safe-=r.rescued;lost+=r.lost;
@@ -138,22 +151,30 @@ export function careerReport(world,s){
   c.history=[...c.history.slice(-5),log];
   if(won)c.stage++;
   return {next:c,team,log,finished:careerFinished(s),earned:c.kits-s.career.kits,
-    income:careerFinished(s)?0:baseIncome(s,log)};
+    income:careerFinished(s)?0:Math.min(30-s.base.stock,baseIncome(s,log)+(log.stage===3&&won?s.incident.saved:0))};
 }
 
-export function advanceCareer(world,s){
+export function advanceCareer(world,s,extend=false){
   const report=careerReport(world,s);
-  if(!report||report.finished)return null;
+  if(!report||(extend?!canExtend(s):report.finished))return null;
+  if(extend)report.income=baseIncome(s,report.log);
   const next=beginWorld(world);
   next.career=report.next;
   inheritSpecialists(world,s,next);
+  inheritMorale(s,next);
+  if(next.career.stage>=3){
+    const rescued=next.career.stage===3?0:s.career.stage===3?s.incident.saved:s.relief.rescued;
+    next.relief=beginRelief(rescued);
+    if(s.career.stage===3&&report.log.won)restMorale(next,rescued);
+  }
   // Retain evacuated civilians and vehicle wear. Each new sortie returns the
   // fleet to the pad, with a fresh work order and its own freight layout.
   for(const v of next.vehicles)v.maintenance={...s.vehicles.find(o=>o.kind===v.kind).maintenance};
   transferBase(s,next,report.income);
+  inheritRecovery(world,s,next);
   // The depot empties the transport at shift change. Keep the route clear on
   // subsequent visits, without spawning a parked vehicle on top of a reel.
-  if(next.career.stage===2)next.freight.blockers.forEach((c,i)=>{c.x=PASSAGE.x+6+2.5*i;});
+  if(next.career.stage>=2)next.freight.blockers.forEach((c,i)=>{c.x=PASSAGE.x+6+2.5*i;});
   next.civilians=next.civilians.map(p=>{
     const prior=s.civilians.find(o=>o.id===p.id);
     return prior?.state==="evacuated"?structuredClone(prior):p;
