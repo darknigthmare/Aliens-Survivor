@@ -77,7 +77,7 @@ Règles :
 
 **Silence du film : décidé.** Le film ne mentionne aucun détachement envoyé avant son unité. Explication retenue par le propriétaire : l'envoi n'a jamais été déclaré au commandement qui dépêche l'unité du film, et le Cheyenne reparti ne rend compte à personne que le film montre. Cette explication est une création du jeu (ORI) ; elle ne doit être attribuée à aucune œuvre.
 
-**Terminal de fin : sous condition.** Le terminal n'est pas offert d'emblée. Il se débloque après la dixième sortie, ou plus tôt dès que l'une des trois conditions retenues par le propriétaire est remplie : base tombée, équipe réduite à un seul membre valide, ou niveau d'alerte au maximum. Les valeurs chiffrées (ce qui compte comme « base tombée », le palier d'alerte) restent à régler au playtest. Une fois débloqué, il reste facultatif : le joueur choisit le moment.
+**Terminal de fin : sous condition.** Le terminal n'est pas offert d'emblée. Il se débloque après la dixième sortie, ou plus tôt dès que l'une des trois conditions retenues par le propriétaire est remplie : base tombée, équipe réduite à un seul membre valide, ou niveau d'alerte au maximum. « Base tombée » signifie : générateur principal détruit. Le palier d'alerte reste à régler au playtest. Une fois débloqué, il reste facultatif : le joueur choisit le moment.
 
 ### Cadre « Après » : période d'*Aliens: Colonial Marines*
 
@@ -166,6 +166,10 @@ Décision du propriétaire pour LORE-05 : **selon le contexte joué**. Quand la 
 | 13 | Conditions du terminal avant la dixième sortie | **Base tombée, un seul membre valide, alerte maximale** (une suffit) |
 | 14 | Personnages du cadre « après » | **Les deux** : Marines du jeu de 2013 en Survie, escouade originale en campagne et en expédition |
 | 15 | Lieux du cadre « après » | **Hadley, Derelict et Sulaco** |
+| 17 | « Base tombée » | **Générateur principal détruit** |
+| 18 | Véhicules hors d'époque | **Admis en simulation** ; matériel d'époque quand la mission reproduit fidèlement l'œuvre |
+| 19 | Burke, Spunkmeyer, Wierzbowski, Crowe | **Tous jouables** |
+| 20 | Suite du travail | Trois chantiers de code en parallèle, puis insertion du contenu manquant ([176](176_PLAN_INSERTION_CONTENU_V142.md)) |
 | 16 | Point de vue | **Vue de dessus par défaut**, avec un réglage avant la partie pour passer en trois quarts |
 
 Questions encore ouvertes : valeurs chiffrées des conditions du terminal (playtest) ; noms des personnages du jeu de 2013 à relever sur le jeu.

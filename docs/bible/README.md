@@ -4,7 +4,7 @@
 
 [Interventions de Hadley](174_V141_INTERVENTIONS_DE_HADLEY.md) · [Dernière fréquence](173_V140_DERNIERE_FREQUENCE.md) · [Dossier de campagne](30_NARRATIVE_CAMPAIGN.md) · [Transport médical](26_SQUADS_COMPANIONS.md) · [Convois et chantier](27_VEHICLES_DEPLOYABLES.md) · [Logements](23_AI_DIRECTOR_MISSIONS.md) · [Suivi BL-COH-149 à 158](14_BACKLOG_EXECUTION.md#suivi-v141--12-décembre-2026)
 
-**Audit en cours :** [175 — lore et concept](175_AUDIT_LORE_CONCEPT_V141.md) · [chronologie, éditions et noms](06_CANON.md) · [tickets BL-LORE-01 à 19](14_BACKLOG_EXECUTION.md#suivi-v142--audit-de-lore-et-de-concept-12-décembre-2026)
+**Audit en cours :** [175 — lore et concept](175_AUDIT_LORE_CONCEPT_V141.md) · [chronologie, éditions et noms](06_CANON.md) · [[176 — contenu manquant](176_PLAN_INSERTION_CONTENU_V142.md) · tickets BL-LORE-01 à 23](14_BACKLOG_EXECUTION.md#suivi-v142--audit-de-lore-et-de-concept-12-décembre-2026)
 
 Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) → [07_ABILITIES](07_ABILITIES.md) → [11_SYSTEMES_EQUILIBRAGE](11_SYSTEMES_EQUILIBRAGE.md) → [22_MODES_META_ECONOMY](22_MODES_META_ECONOMY.md) → [153 audit de cohérence](153_AUDIT_COHERENCE_CONCEPT_V121.md).
 
@@ -26,7 +26,7 @@ Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) �
 | 11 | [Simulation, director, builds, économie et équilibre](11_SYSTEMES_EQUILIBRAGE.md) | 153 |
 | 12 | [Pipeline art 2D HD et protocole de fidélité visuelle 1:1](12_PIPELINE_VISUEL_1_1.md) | 67 |
 | 13 | [Méga-extension originale : PROTOCOLE KESTREL](13_EXTENSION_ORIGINALE.md) | 65 |
-| 14 | [Backlog d'implémentation traçable et critères d'acceptation](14_BACKLOG_EXECUTION.md) | 498 |
+| 14 | [Backlog d'implémentation traçable et critères d'acceptation](14_BACKLOG_EXECUTION.md) | 502 |
 | 15 | [Plan de chapitres et extensions de l'univers Alien](15_CONTINUITES_DLC.md) | 58 |
 | 16 | [Interface, son, atmosphère et accessibilité](16_UI_AUDIO_ACCESSIBILITE.md) | 37 |
 
@@ -41,7 +41,8 @@ Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) �
 | 157 | [Prototype v1.24 : convoi APC, Route de la Betty, horde en monde ouvert, méta complète, chambre par seed](157_V124_CONTRATS_META.md) | 164 |
 | 158 | [Prototype v1.25 : franchise complète en ennemis, classes USCM, armes manquantes, Survie par film](158_V125_FRANCHISE.md) | 203 |
 | 159 | [Prototype v1.26 : secteurs de film, escouades humaines, sons par motif, déblocages, fiches de Dossiers](159_V126_SECTEURS_ESCOUADES_DOSSIERS.md) | 170 |
-| 175 | [Audit de la bible face au lore et au concept (v1.41)](175_AUDIT_LORE_CONCEPT_V141.md) | 185 |
+| 175 | [Audit de la bible face au lore et au concept (v1.41)](175_AUDIT_LORE_CONCEPT_V141.md) | 189 |
+| 176 | [Plan d'insertion du contenu manquant (v1.42)](176_PLAN_INSERTION_CONTENU_V142.md) | 97 |
 
 ## B — Approfondissements de conception
 
