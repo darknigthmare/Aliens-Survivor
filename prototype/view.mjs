@@ -60,6 +60,7 @@ import {drawWarrior,loadWarriorSprites,warriorDrillMessage,loadWarriorRemainsSpr
 import {drawSpitter, drawSpitterShot, loadSpitterSprites} from "./spitter-art.mjs";
 import {initM577Viewer} from "./m577-viewer.mjs";
 import {drawMarine, loadMarineSprites} from "./marine.mjs";
+import {armesV142MenuOptions, drawArmeBlockout} from "./armes-v142.mjs";
 
 import {drawAcid, loadAcidSprites} from "./acid.mjs";
 prepareOfflineNavigation(()=>{
@@ -495,6 +496,8 @@ function toggle(){
 document.querySelector("#door").onclick=()=>door=true;
 const saveStatus=document.querySelector("#save-status");
 const missionSelect = document.querySelector("#mission"), loadoutSelect = document.querySelector("#loadout");
+// v1.42 : armes du lot BL-LORE-22, ajoutées au menu (visuel BLOCKOUT).
+for (const o of armesV142MenuOptions()) if (!loadoutSelect.querySelector('option[value="' + o.id + '"]')) loadoutSelect.add(new Option(o.label, o.id));
 const crewSelect = document.querySelector("#crew");
 const difficultySelect=document.getElementById("difficulty");
 for(const definition of DIFFICULTIES)difficultySelect.add(new Option(definition.label,definition.id));
@@ -1100,7 +1103,7 @@ function render(){
     ctx.globalAlpha=beforeAlpha;}
   if (brood) drawBroodQueen(ctx,s,broodSprites);
   if (station) drawStationPeopleAndProps(ctx,s,stationSprites);
-  else drawMarine(ctx,s,marineSprites);
+  else {drawMarine(ctx,s,marineSprites);drawArmeBlockout(ctx,s);}
   drawAcidShield(ctx,s,reducedOrdnance);
   drawHuggerGrab(ctx,s,facehuggerSprites);
   if (s.weaponId==="weapon_f44aa") drawF44Reticle(ctx,f44Contact(s));

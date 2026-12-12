@@ -1,0 +1,1323 @@
+{
+ "version": "1.42",
+ "ticket": "BL-LORE-22 (part armes)",
+ "notes": "Armes ajoutées en v1.42. L'objet vient de la source indiquée ; cadence, dégâts, rangs et évolution sont une adaptation de jeu. Tous les faits sont rappelés de mémoire et restent à vérifier sur l'œuvre. Visuel : formes originales tracées par code (BLOCKOUT), aucun dessin d'arme de la franchise n'est reproduit. Aucune fidélité visuelle n'est déclarée.",
+ "balance_status": "not_measured_with_players",
+ "codesSource": {
+  "F79": "Alien (1979)",
+  "F86": "Aliens (1986)",
+  "F92": "Alien 3 (1992)",
+  "F97": "Alien Resurrection (1997)",
+  "P12": "Prometheus (2012)",
+  "G13": "Aliens: Colonial Marines (2013)",
+  "G14": "Alien: Isolation (2014)",
+  "G21": "Aliens: Fireteam Elite (2021)",
+  "G23": "Aliens: Dark Descent (2023) — NOUVEAU code créé par ce lot, à faire entériner dans la bible 06",
+  "EXT": "Univers étendu (à vérifier)"
+ },
+ "nouveauxCodes": [
+  "G23"
+ ],
+ "regleEpoque": {
+  "anneeMarines": 2179,
+  "sourcesHadley": [
+   "F86",
+   "G13"
+  ],
+  "texte": "Dans les cadres « Le film » et « Avant le film » (Hadley, 2179), seules les armes de 2179 issues de F86 ou G13 sont admises. Les autres ne sortent que dans leur propre Survie de film ou sous le cadre « Simulation »."
+ },
+ "motifsNouveaux": [],
+ "weapons": [
+  {
+   "id": "weapon_combat_knife",
+   "name": "Couteau de combat des Marines",
+   "source": "F86",
+   "canon": "canon_film",
+   "classement": "film",
+   "sourceStatus": "film_seen",
+   "epoque": {
+    "annee": 2179,
+    "libelle": "2179",
+    "verification": "à vérifier sur l'œuvre"
+   },
+   "pattern": "melee",
+   "passive": "passive_precision",
+   "maxRank": 8,
+   "stats": {
+    "mag": 1,
+    "interval": 26,
+    "reload": 1,
+    "range": 46,
+    "damage": 10,
+    "bonus": 3,
+    "half": 0.9,
+    "stun": 6
+   },
+   "rangs": [
+    10,
+    13,
+    16,
+    19,
+    22,
+    25,
+    28,
+    31
+   ],
+   "evolution": {
+    "name": "Taille en éventail",
+    "weaponId": "weapon_combat_knife",
+    "passiveId": "passive_precision",
+    "weaponRank": 8,
+    "passiveRank": 3,
+    "chest": "elite",
+    "canonStatus": "gameplay_adaptation_not_canon"
+   },
+   "statut": {
+    "regles": "tested",
+    "visuel": "BLOCKOUT"
+   },
+   "incendiaire": false,
+   "blockout": {
+    "forme": "lame",
+    "longueur": 12,
+    "epaisseur": 3,
+    "teinte": "#c9d2d6"
+   },
+   "faits": [
+    {
+     "texte": "Les Marines du film portent un couteau de combat ; l'un d'eux sert dans une scène de réfectoire.",
+     "verification": "à vérifier sur l'œuvre"
+    }
+   ],
+   "adaptation": "Le bref recul infligé (6 pas de simulation) est une adaptation de jeu.",
+   "production_status": "planned",
+   "productionReady": false
+  },
+  {
+   "id": "weapon_backup_pistol",
+   "name": "Pistolet d'appoint des Marines",
+   "source": "F86",
+   "canon": "canon_film",
+   "classement": "film",
+   "sourceStatus": "to_verify",
+   "epoque": {
+    "annee": 2179,
+    "libelle": "2179",
+    "verification": "à vérifier sur l'œuvre"
+   },
+   "pattern": "pierce",
+   "passive": "passive_magazine",
+   "maxRank": 8,
+   "stats": {
+    "mag": 8,
+    "interval": 20,
+    "reload": 64,
+    "range": 300,
+    "damage": 12,
+    "bonus": 4,
+    "pierce": 0
+   },
+   "rangs": [
+    12,
+    16,
+    20,
+    24,
+    28,
+    32,
+    36,
+    40
+   ],
+   "evolution": {
+    "name": "Tir de la dernière chance",
+    "weaponId": "weapon_backup_pistol",
+    "passiveId": "passive_magazine",
+    "weaponRank": 8,
+    "passiveRank": 3,
+    "chest": "elite",
+    "canonStatus": "gameplay_adaptation_not_canon"
+   },
+   "statut": {
+    "regles": "tested",
+    "visuel": "BLOCKOUT"
+   },
+   "incendiaire": false,
+   "blockout": {
+    "forme": "bloc",
+    "longueur": 9,
+    "epaisseur": 4,
+    "teinte": "#8f979c"
+   },
+   "faits": [
+    {
+     "texte": "Une Marine tire avec une arme de poing de secours dans les conduits d'aération.",
+     "verification": "à vérifier sur l'œuvre"
+    },
+    {
+     "texte": "Modèle réel attribué à l'accessoire : Smith & Wesson Model 39.",
+     "verification": "à vérifier sur l'œuvre"
+    }
+   ],
+   "adaptation": "Arme distincte du « Pistolet de service » déjà présent ; cadence et dégâts sont des hypothèses.",
+   "production_status": "planned",
+   "productionReady": false
+  },
+  {
+   "id": "weapon_hand_welder",
+   "name": "Chalumeau portatif des Marines",
+   "source": "F86",
+   "canon": "canon_film",
+   "classement": "film",
+   "sourceStatus": "film_seen",
+   "epoque": {
+    "annee": 2179,
+    "libelle": "2179",
+    "verification": "à vérifier sur l'œuvre"
+   },
+   "pattern": "cone",
+   "passive": "passive_fuel",
+   "maxRank": 8,
+   "stats": {
+    "mag": 18,
+    "interval": 14,
+    "reload": 100,
+    "range": 70,
+    "damage": 7,
+    "bonus": 2,
+    "half": 0.3
+   },
+   "rangs": [
+    7,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21
+   ],
+   "evolution": {
+    "name": "Cordon de soudure",
+    "weaponId": "weapon_hand_welder",
+    "passiveId": "passive_fuel",
+    "weaponRank": 8,
+    "passiveRank": 3,
+    "chest": "elite",
+    "canonStatus": "gameplay_adaptation_not_canon"
+   },
+   "statut": {
+    "regles": "tested",
+    "visuel": "BLOCKOUT"
+   },
+   "incendiaire": false,
+   "blockout": {
+    "forme": "tube",
+    "longueur": 10,
+    "epaisseur": 4,
+    "teinte": "#d9a441"
+   },
+   "faits": [
+    {
+     "texte": "Les Marines soudent des portes avec un chalumeau portatif pour barricader le complexe.",
+     "verification": "à vérifier sur l'œuvre"
+    }
+   ],
+   "adaptation": "OUTIL du film : son emploi comme arme est une ADAPTATION (bible 25 §1 range les outils hors des armes ; écart à trancher). Outil de soudure, non classé parmi les armes incendiaires.",
+   "production_status": "planned",
+   "productionReady": false
+  },
+  {
+   "id": "weapon_harpoon_gun",
+   "name": "Lance-harpon de la navette",
+   "source": "F79",
+   "canon": "canon_film",
+   "classement": "film",
+   "sourceStatus": "film_seen",
+   "epoque": {
+    "annee": 2122,
+    "libelle": "2122",
+    "verification": "à vérifier sur l'œuvre"
+   },
+   "pattern": "pierce",
+   "passive": "passive_precision",
+   "maxRank": 8,
+   "stats": {
+    "mag": 1,
+    "interval": 90,
+    "reload": 150,
+    "range": 420,
+    "damage": 34,
+    "bonus": 7,
+    "pierce": 3
+   },
+   "rangs": [
+    34,
+    41,
+    48,
+    55,
+    62,
+    69,
+    76,
+    83
+   ],
+   "evolution": {
+    "name": "Filin d'ancrage",
+    "weaponId": "weapon_harpoon_gun",
+    "passiveId": "passive_precision",
+    "weaponRank": 8,
+    "passiveRank": 3,
+    "chest": "elite",
+    "canonStatus": "gameplay_adaptation_not_canon"
+   },
+   "statut": {
+    "regles": "tested",
+    "visuel": "BLOCKOUT"
+   },
+   "incendiaire": false,
+   "blockout": {
+    "forme": "tube",
+    "longueur": 18,
+    "epaisseur": 3,
+    "teinte": "#b7b08f"
+   },
+   "faits": [
+    {
+     "texte": "Dans la navette de sauvetage, un lance-harpon est tiré sur la créature et la transperce.",
+     "verification": "à vérifier sur l'œuvre"
+    }
+   ],
+   "adaptation": "Le filin n'est pas simulé ; le harpon entre par le motif perforant existant.",
+   "production_status": "planned",
+   "productionReady": false
+  },
+  {
+   "id": "weapon_fiorina_torch",
+   "name": "Torche de Fiorina",
+   "source": "F92",
+   "canon": "canon_film",
+   "classement": "film",
+   "sourceStatus": "film_seen",
+   "epoque": {
+    "annee": 2179,
+    "libelle": "2179",
+    "verification": "à vérifier sur l'œuvre"
+   },
+   "pattern": "melee",
+   "passive": "passive_phosphor",
+   "maxRank": 8,
+   "stats": {
+    "mag": 1,
+    "interval": 34,
+    "reload": 1,
+    "range": 58,
+    "damage": 9,
+    "bonus": 3,
+    "half": 0.8,
+    "stun": 10
+   },
+   "rangs": [
+    9,
+    12,
+    15,
+    18,
+    21,
+    24,
+    27,
+    30
+   ],
+   "evolution": {
+    "name": "Brandon tournoyant",
+    "weaponId": "weapon_fiorina_torch",
+    "passiveId": "passive_phosphor",
+    "weaponRank": 8,
+    "passiveRank": 3,
+    "chest": "elite",
+    "canonStatus": "gameplay_adaptation_not_canon"
+   },
+   "statut": {
+    "regles": "tested",
+    "visuel": "BLOCKOUT"
+   },
+   "incendiaire": true,
+   "blockout": {
+    "forme": "barre",
+    "longueur": 16,
+    "epaisseur": 3,
+    "teinte": "#e8853a"
+   },
+   "faits": [
+    {
+     "texte": "Les détenus n'ont pas d'arme à feu et portent des torches enflammées dans les galeries.",
+     "verification": "à vérifier sur l'œuvre"
+    }
+   ],
+   "adaptation": "Dégâts de contact et recul devant la flamme : adaptation de jeu.",
+   "production_status": "planned",
+   "productionReady": false
+  },
+  {
+   "id": "weapon_fiorina_axe",
+   "name": "Hache d'incendie de Fiorina",
+   "source": "F92",
+   "canon": "canon_film",
+   "classement": "film",
+   "sourceStatus": "to_verify",
+   "epoque": {
+    "annee": 2179,
+    "libelle": "2179",
+    "verification": "à vérifier sur l'œuvre"
+   },
+   "pattern": "melee",
+   "passive": "passive_precision",
+   "maxRank": 8,
+   "stats": {
+    "mag": 1,
+    "interval": 50,
+    "reload": 1,
+    "range": 56,
+    "damage": 20,
+    "bonus": 5,
+    "half": 0.7,
+    "stun": 12
+   },
+   "rangs": [
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55
+   ],
+   "evolution": {
+    "name": "Coup de fendoir",
+    "weaponId": "weapon_fiorina_axe",
+    "passiveId": "passive_precision",
+    "weaponRank": 8,
+    "passiveRank": 3,
+    "chest": "elite",
+    "canonStatus": "gameplay_adaptation_not_canon"
+   },
+   "statut": {
+    "regles": "tested",
+    "visuel": "BLOCKOUT"
+   },
+   "incendiaire": false,
+   "blockout": {
+    "forme": "barre",
+    "longueur": 17,
+    "epaisseur": 4,
+    "teinte": "#a8483c"
+   },
+   "faits": [
+    {
+     "texte": "Un détenu manie une hache d'incendie dans la prison.",
+     "verification": "à vérifier sur l'œuvre"
+    }
+   ],
+   "adaptation": "Aucune scène ne montre la hache blesser la créature : l'efficacité est une adaptation de jeu.",
+   "production_status": "planned",
+   "productionReady": false
+  },
+  {
+   "id": "weapon_christie_sleeve_guns",
+   "name": "Pistolets de manche de Christie",
+   "source": "F97",
+   "canon": "canon_film",
+   "classement": "film",
+   "sourceStatus": "to_verify",
+   "epoque": {
+    "annee": 2381,
+    "libelle": "2381",
+    "verification": "à vérifier sur l'œuvre"
+   },
+   "pattern": "burst",
+   "passive": "passive_stabilizer",
+   "maxRank": 8,
+   "stats": {
+    "mag": 16,
+    "interval": 18,
+    "reload": 80,
+    "range": 300,
+    "damage": 6,
+    "bonus": 2,
+    "burst": 2
+   },
+   "rangs": [
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20
+   ],
+   "evolution": {
+    "name": "Double dégainé",
+    "weaponId": "weapon_christie_sleeve_guns",
+    "passiveId": "passive_stabilizer",
+    "weaponRank": 8,
+    "passiveRank": 3,
+    "chest": "elite",
+    "canonStatus": "gameplay_adaptation_not_canon"
+   },
+   "statut": {
+    "regles": "tested",
+    "visuel": "BLOCKOUT"
+   },
+   "incendiaire": false,
+   "blockout": {
+    "forme": "bloc",
+    "longueur": 8,
+    "epaisseur": 6,
+    "teinte": "#7d8791"
+   },
+   "faits": [
+    {
+     "texte": "Un mercenaire de la Betty porte deux pistolets montés sur rail sous les manches.",
+     "verification": "à vérifier sur l'œuvre"
+    }
+   ],
+   "adaptation": "Les deux armes tirent ensemble par le motif de rafale existant.",
+   "production_status": "planned",
+   "productionReady": false
+  },
+  {
+   "id": "weapon_auriga_rifle",
+   "name": "Fusil des soldats de l'Auriga",
+   "source": "F97",
+   "canon": "canon_film",
+   "classement": "film",
+   "sourceStatus": "to_verify",
+   "epoque": {
+    "annee": 2381,
+    "libelle": "2381",
+    "verification": "à vérifier sur l'œuvre"
+   },
+   "pattern": "burst",
+   "passive": "passive_stabilizer",
+   "maxRank": 8,
+   "stats": {
+    "mag": 30,
+    "interval": 24,
+    "reload": 110,
+    "range": 350,
+    "damage": 5,
+    "bonus": 2,
+    "burst": 3
+   },
+   "rangs": [
+    5,
+    7,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19
+   ],
+   "evolution": {
+    "name": "Tir de cordon",
+    "weaponId": "weapon_auriga_rifle",
+    "passiveId": "passive_stabilizer",
+    "weaponRank": 8,
+    "passiveRank": 3,
+    "chest": "elite",
+    "canonStatus": "gameplay_adaptation_not_canon"
+   },
+   "statut": {
+    "regles": "tested",
+    "visuel": "BLOCKOUT"
+   },
+   "incendiaire": false,
+   "blockout": {
+    "forme": "bloc",
+    "longueur": 17,
+    "epaisseur": 4,
+    "teinte": "#5f6f7a"
+   },
+   "faits": [
+    {
+     "texte": "Les soldats de l'Auriga portent un fusil réglementaire du bord.",
+     "verification": "à vérifier sur l'œuvre"
+    }
+   ],
+   "adaptation": "La désignation de l'arme n'est pas reprise faute de source vérifiée ; libellé descriptif.",
+   "production_status": "planned",
+   "productionReady": false
+  },
+  {
+   "id": "weapon_auriga_flamethrower",
+   "name": "Lance-flammes de l'Auriga",
+   "source": "F97",
+   "canon": "canon_film",
+   "classement": "film",
+   "sourceStatus": "to_verify",
+   "epoque": {
+    "annee": 2381,
+    "libelle": "2381",
+    "verification": "à vérifier sur l'œuvre"
+   },
+   "pattern": "cone",
+   "passive": "passive_fuel",
+   "maxRank": 8,
+   "stats": {
+    "mag": 20,
+    "interval": 17,
+    "reload": 130,
+    "range": 150,
+    "damage": 9,
+    "bonus": 3,
+    "half": 0.4
+   },
+   "rangs": [
+    9,
+    12,
+    15,
+    18,
+    21,
+    24,
+    27,
+    30
+   ],
+   "evolution": {
+    "name": "Double jet",
+    "weaponId": "weapon_auriga_flamethrower",
+    "passiveId": "passive_fuel",
+    "weaponRank": 8,
+    "passiveRank": 3,
+    "chest": "elite",
+    "canonStatus": "gameplay_adaptation_not_canon"
+   },
+   "statut": {
+    "regles": "tested",
+    "visuel": "BLOCKOUT"
+   },
+   "incendiaire": true,
+   "blockout": {
+    "forme": "tube",
+    "longueur": 16,
+    "epaisseur": 5,
+    "teinte": "#c7702e"
+   },
+   "faits": [
+    {
+     "texte": "Un lance-flammes du bord sert dans le laboratoire des clones.",
+     "verification": "à vérifier sur l'œuvre"
+    }
+   ],
+   "adaptation": "La désignation de l'arme n'est pas reprise faute de source vérifiée ; libellé descriptif.",
+   "production_status": "planned",
+   "productionReady": false
+  },
+  {
+   "id": "weapon_prometheus_carbine",
+   "name": "Carabine de la sécurité du Prometheus",
+   "source": "P12",
+   "canon": "canon_film",
+   "classement": "film",
+   "sourceStatus": "to_verify",
+   "epoque": {
+    "annee": 2093,
+    "libelle": "2093",
+    "verification": "à vérifier sur l'œuvre"
+   },
+   "pattern": "burst",
+   "passive": "passive_stabilizer",
+   "maxRank": 8,
+   "stats": {
+    "mag": 24,
+    "interval": 22,
+    "reload": 100,
+    "range": 340,
+    "damage": 7,
+    "bonus": 2,
+    "burst": 2
+   },
+   "rangs": [
+    7,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21
+   ],
+   "evolution": {
+    "name": "Tir de périmètre",
+    "weaponId": "weapon_prometheus_carbine",
+    "passiveId": "passive_stabilizer",
+    "weaponRank": 8,
+    "passiveRank": 3,
+    "chest": "elite",
+    "canonStatus": "gameplay_adaptation_not_canon"
+   },
+   "statut": {
+    "regles": "tested",
+    "visuel": "BLOCKOUT"
+   },
+   "incendiaire": false,
+   "blockout": {
+    "forme": "bloc",
+    "longueur": 15,
+    "epaisseur": 4,
+    "teinte": "#8a8f7a"
+   },
+   "faits": [
+    {
+     "texte": "L'équipe de sécurité de l'expédition tire à l'arme d'épaule lors de l'attaque du hangar.",
+     "verification": "à vérifier sur l'œuvre"
+    }
+   ],
+   "adaptation": "Type exact de l'arme inconnu : motif de rafale retenu par défaut.",
+   "production_status": "planned",
+   "productionReady": false
+  },
+  {
+   "id": "weapon_sevastopol_shotgun",
+   "name": "Fusil à pompe de Sévastopol",
+   "source": "G14",
+   "canon": "licensed_game",
+   "classement": "jeu sous licence",
+   "sourceStatus": "game_seen",
+   "epoque": {
+    "annee": 2137,
+    "libelle": "2137",
+    "verification": "à vérifier sur l'œuvre"
+   },
+   "pattern": "spread",
+   "passive": "passive_precision",
+   "maxRank": 8,
+   "stats": {
+    "mag": 4,
+    "interval": 50,
+    "reload": 160,
+    "range": 200,
+    "damage": 8,
+    "bonus": 2,
+    "pellets": 5,
+    "arc": 0.55
+   },
+   "rangs": [
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22
+   ],
+   "evolution": {
+    "name": "Décharge à bout portant",
+    "weaponId": "weapon_sevastopol_shotgun",
+    "passiveId": "passive_precision",
+    "weaponRank": 8,
+    "passiveRank": 3,
+    "chest": "elite",
+    "canonStatus": "gameplay_adaptation_not_canon"
+   },
+   "statut": {
+    "regles": "tested",
+    "visuel": "BLOCKOUT"
+   },
+   "incendiaire": false,
+   "blockout": {
+    "forme": "bloc",
+    "longueur": 16,
+    "epaisseur": 4,
+    "teinte": "#6e6258"
+   },
+   "faits": [
+    {
+     "texte": "Le jeu donne un fusil à pompe à la joueuse sur la station.",
+     "verification": "à vérifier sur l'œuvre"
+    }
+   ],
+   "adaptation": "Cadence, dégâts, rangs et évolution sont des hypothèses de simulation.",
+   "production_status": "planned",
+   "productionReady": false
+  },
+  {
+   "id": "weapon_sevastopol_flamethrower",
+   "name": "Lance-flammes de Sévastopol",
+   "source": "G14",
+   "canon": "licensed_game",
+   "classement": "jeu sous licence",
+   "sourceStatus": "game_seen",
+   "epoque": {
+    "annee": 2137,
+    "libelle": "2137",
+    "verification": "à vérifier sur l'œuvre"
+   },
+   "pattern": "cone",
+   "passive": "passive_fuel",
+   "maxRank": 8,
+   "stats": {
+    "mag": 20,
+    "interval": 16,
+    "reload": 120,
+    "range": 140,
+    "damage": 9,
+    "bonus": 3,
+    "half": 0.42
+   },
+   "rangs": [
+    9,
+    12,
+    15,
+    18,
+    21,
+    24,
+    27,
+    30
+   ],
+   "evolution": {
+    "name": "Jet continu",
+    "weaponId": "weapon_sevastopol_flamethrower",
+    "passiveId": "passive_fuel",
+    "weaponRank": 8,
+    "passiveRank": 3,
+    "chest": "elite",
+    "canonStatus": "gameplay_adaptation_not_canon"
+   },
+   "statut": {
+    "regles": "tested",
+    "visuel": "BLOCKOUT"
+   },
+   "incendiaire": true,
+   "blockout": {
+    "forme": "tube",
+    "longueur": 15,
+    "epaisseur": 5,
+    "teinte": "#d1812f"
+   },
+   "faits": [
+    {
+     "texte": "Le jeu donne un lance-flammes qui repousse la créature sans la tuer.",
+     "verification": "à vérifier sur l'œuvre"
+    }
+   ],
+   "adaptation": "Dans ce prototype l'arme inflige des dégâts : adaptation de jeu.",
+   "production_status": "planned",
+   "productionReady": false
+  },
+  {
+   "id": "weapon_maintenance_jack",
+   "name": "Clé de maintenance",
+   "source": "G14",
+   "canon": "licensed_game",
+   "classement": "jeu sous licence",
+   "sourceStatus": "game_seen",
+   "epoque": {
+    "annee": 2137,
+    "libelle": "2137",
+    "verification": "à vérifier sur l'œuvre"
+   },
+   "pattern": "melee",
+   "passive": "passive_circuits",
+   "maxRank": 8,
+   "stats": {
+    "mag": 1,
+    "interval": 44,
+    "reload": 1,
+    "range": 52,
+    "damage": 14,
+    "bonus": 4,
+    "half": 0.8,
+    "stun": 18
+   },
+   "rangs": [
+    14,
+    18,
+    22,
+    26,
+    30,
+    34,
+    38,
+    42
+   ],
+   "evolution": {
+    "name": "Levier de coursive",
+    "weaponId": "weapon_maintenance_jack",
+    "passiveId": "passive_circuits",
+    "weaponRank": 8,
+    "passiveRank": 3,
+    "chest": "elite",
+    "canonStatus": "gameplay_adaptation_not_canon"
+   },
+   "statut": {
+    "regles": "tested",
+    "visuel": "BLOCKOUT"
+   },
+   "incendiaire": false,
+   "blockout": {
+    "forme": "barre",
+    "longueur": 15,
+    "epaisseur": 3,
+    "teinte": "#9aa3a8"
+   },
+   "faits": [
+    {
+     "texte": "Le jeu donne une clé de maintenance qui ouvre des verrous et sert d'arme de contact.",
+     "verification": "à vérifier sur l'œuvre"
+    }
+   ],
+   "adaptation": "L'étourdissement reprend le motif de contact existant.",
+   "production_status": "planned",
+   "productionReady": false
+  },
+  {
+   "id": "weapon_m39_smg",
+   "name": "Pistolet-mitrailleur M39",
+   "source": "G13",
+   "canon": "licensed_game",
+   "classement": "jeu sous licence",
+   "sourceStatus": "game_seen",
+   "epoque": {
+    "annee": 2179,
+    "libelle": "2179",
+    "verification": "à vérifier sur l'œuvre"
+   },
+   "pattern": "burst",
+   "passive": "passive_stabilizer",
+   "maxRank": 8,
+   "stats": {
+    "mag": 48,
+    "interval": 20,
+    "reload": 95,
+    "range": 290,
+    "damage": 4,
+    "bonus": 2,
+    "burst": 4
+   },
+   "rangs": [
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18
+   ],
+   "evolution": {
+    "name": "Balayage rapproché",
+    "weaponId": "weapon_m39_smg",
+    "passiveId": "passive_stabilizer",
+    "weaponRank": 8,
+    "passiveRank": 3,
+    "chest": "elite",
+    "canonStatus": "gameplay_adaptation_not_canon"
+   },
+   "statut": {
+    "regles": "tested",
+    "visuel": "BLOCKOUT"
+   },
+   "incendiaire": false,
+   "blockout": {
+    "forme": "bloc",
+    "longueur": 12,
+    "epaisseur": 4,
+    "teinte": "#77806b"
+   },
+   "faits": [
+    {
+     "texte": "Le jeu de 2013 propose un pistolet-mitrailleur M39 aux Marines.",
+     "verification": "à vérifier sur l'œuvre"
+    }
+   ],
+   "adaptation": "Cadence, dégâts, rangs et évolution sont des hypothèses de simulation.",
+   "production_status": "planned",
+   "productionReady": false
+  },
+  {
+   "id": "weapon_mk221",
+   "name": "Fusil tactique MK221",
+   "source": "G13",
+   "canon": "licensed_game",
+   "classement": "jeu sous licence",
+   "sourceStatus": "game_seen",
+   "epoque": {
+    "annee": 2179,
+    "libelle": "2179",
+    "verification": "à vérifier sur l'œuvre"
+   },
+   "pattern": "spread",
+   "passive": "passive_magazine",
+   "maxRank": 8,
+   "stats": {
+    "mag": 6,
+    "interval": 40,
+    "reload": 150,
+    "range": 220,
+    "damage": 7,
+    "bonus": 2,
+    "pellets": 6,
+    "arc": 0.5
+   },
+   "rangs": [
+    7,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21
+   ],
+   "evolution": {
+    "name": "Cadence de brèche",
+    "weaponId": "weapon_mk221",
+    "passiveId": "passive_magazine",
+    "weaponRank": 8,
+    "passiveRank": 3,
+    "chest": "elite",
+    "canonStatus": "gameplay_adaptation_not_canon"
+   },
+   "statut": {
+    "regles": "tested",
+    "visuel": "BLOCKOUT"
+   },
+   "incendiaire": false,
+   "blockout": {
+    "forme": "bloc",
+    "longueur": 16,
+    "epaisseur": 5,
+    "teinte": "#6b745f"
+   },
+   "faits": [
+    {
+     "texte": "Le jeu de 2013 propose un fusil à pompe tactique MK221.",
+     "verification": "à vérifier sur l'œuvre"
+    }
+   ],
+   "adaptation": "Cadence, dégâts, rangs et évolution sont des hypothèses de simulation.",
+   "production_status": "planned",
+   "productionReady": false
+  },
+  {
+   "id": "weapon_nsg23",
+   "name": "Fusil d'assaut NSG 23",
+   "source": "G13",
+   "canon": "licensed_game",
+   "classement": "jeu sous licence",
+   "sourceStatus": "game_seen",
+   "epoque": {
+    "annee": 2179,
+    "libelle": "2179",
+    "verification": "à vérifier sur l'œuvre"
+   },
+   "pattern": "burst",
+   "passive": "passive_stabilizer",
+   "maxRank": 8,
+   "stats": {
+    "mag": 36,
+    "interval": 22,
+    "reload": 110,
+    "range": 370,
+    "damage": 6,
+    "bonus": 2,
+    "burst": 3
+   },
+   "rangs": [
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20
+   ],
+   "evolution": {
+    "name": "Rafale de contractuel",
+    "weaponId": "weapon_nsg23",
+    "passiveId": "passive_stabilizer",
+    "weaponRank": 8,
+    "passiveRank": 3,
+    "chest": "elite",
+    "canonStatus": "gameplay_adaptation_not_canon"
+   },
+   "statut": {
+    "regles": "tested",
+    "visuel": "BLOCKOUT"
+   },
+   "incendiaire": false,
+   "blockout": {
+    "forme": "bloc",
+    "longueur": 17,
+    "epaisseur": 4,
+    "teinte": "#4f5560"
+   },
+   "faits": [
+    {
+     "texte": "Dans le jeu de 2013, les forces privées de la Compagnie portent le fusil d'assaut NSG 23.",
+     "verification": "à vérifier sur l'œuvre"
+    }
+   ],
+   "adaptation": "Cadence, dégâts, rangs et évolution sont des hypothèses de simulation.",
+   "production_status": "planned",
+   "productionReady": false
+  },
+  {
+   "id": "weapon_ocap91_volcan",
+   "name": "Lance-flammes OCAP-91 Volcan",
+   "source": "G21",
+   "canon": "licensed_game",
+   "classement": "jeu sous licence",
+   "sourceStatus": "game_seen",
+   "epoque": {
+    "annee": 2202,
+    "libelle": "2202",
+    "verification": "à vérifier sur l'œuvre"
+   },
+   "pattern": "cone",
+   "passive": "passive_fuel",
+   "maxRank": 8,
+   "stats": {
+    "mag": 22,
+    "interval": 16,
+    "reload": 125,
+    "range": 155,
+    "damage": 10,
+    "bonus": 3,
+    "half": 0.42
+   },
+   "rangs": [
+    10,
+    13,
+    16,
+    19,
+    22,
+    25,
+    28,
+    31
+   ],
+   "evolution": {
+    "name": "Nappe ardente",
+    "weaponId": "weapon_ocap91_volcan",
+    "passiveId": "passive_fuel",
+    "weaponRank": 8,
+    "passiveRank": 3,
+    "chest": "elite",
+    "canonStatus": "gameplay_adaptation_not_canon"
+   },
+   "statut": {
+    "regles": "tested",
+    "visuel": "BLOCKOUT"
+   },
+   "incendiaire": true,
+   "blockout": {
+    "forme": "tube",
+    "longueur": 16,
+    "epaisseur": 6,
+    "teinte": "#cf6a2b"
+   },
+   "faits": [
+    {
+     "texte": "Le jeu de 2021 propose un lance-flammes OCAP-91 Volcan.",
+     "verification": "à vérifier sur l'œuvre"
+    }
+   ],
+   "adaptation": "Cadence, dégâts, rangs et évolution sont des hypothèses de simulation.",
+   "production_status": "planned",
+   "productionReady": false
+  },
+  {
+   "id": "weapon_dt57_medved",
+   "name": "DT-57 Medved",
+   "source": "G21",
+   "canon": "licensed_game",
+   "classement": "jeu sous licence",
+   "sourceStatus": "game_seen",
+   "epoque": {
+    "annee": 2202,
+    "libelle": "2202",
+    "verification": "à vérifier sur l'œuvre"
+   },
+   "pattern": "spread",
+   "passive": "passive_precision",
+   "maxRank": 8,
+   "stats": {
+    "mag": 5,
+    "interval": 44,
+    "reload": 140,
+    "range": 190,
+    "damage": 9,
+    "bonus": 2,
+    "pellets": 5,
+    "arc": 0.6
+   },
+   "rangs": [
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    23
+   ],
+   "evolution": {
+    "name": "Coup de bélier",
+    "weaponId": "weapon_dt57_medved",
+    "passiveId": "passive_precision",
+    "weaponRank": 8,
+    "passiveRank": 3,
+    "chest": "elite",
+    "canonStatus": "gameplay_adaptation_not_canon"
+   },
+   "statut": {
+    "regles": "tested",
+    "visuel": "BLOCKOUT"
+   },
+   "incendiaire": false,
+   "blockout": {
+    "forme": "bloc",
+    "longueur": 11,
+    "epaisseur": 5,
+    "teinte": "#7a6a5a"
+   },
+   "faits": [
+    {
+     "texte": "Le jeu de 2021 propose le DT-57 Medved, arme de combat rapproché à gerbe.",
+     "verification": "à vérifier sur l'œuvre"
+    }
+   ],
+   "adaptation": "Cadence, dégâts, rangs et évolution sont des hypothèses de simulation.",
+   "production_status": "planned",
+   "productionReady": false
+  },
+  {
+   "id": "weapon_xm99a",
+   "name": "Fusil à plasma XM99A",
+   "source": "G23",
+   "canon": "licensed_game",
+   "classement": "jeu sous licence",
+   "sourceStatus": "to_verify",
+   "epoque": {
+    "annee": 2198,
+    "libelle": "2198",
+    "verification": "à vérifier sur l'œuvre"
+   },
+   "pattern": "pierce",
+   "passive": "passive_precision",
+   "maxRank": 8,
+   "stats": {
+    "mag": 5,
+    "interval": 75,
+    "reload": 170,
+    "range": 480,
+    "damage": 28,
+    "bonus": 6,
+    "pierce": 2
+   },
+   "rangs": [
+    28,
+    34,
+    40,
+    46,
+    52,
+    58,
+    64,
+    70
+   ],
+   "evolution": {
+    "name": "Trait surchargé",
+    "weaponId": "weapon_xm99a",
+    "passiveId": "passive_precision",
+    "weaponRank": 8,
+    "passiveRank": 3,
+    "chest": "elite",
+    "canonStatus": "gameplay_adaptation_not_canon"
+   },
+   "statut": {
+    "regles": "tested",
+    "visuel": "BLOCKOUT"
+   },
+   "incendiaire": false,
+   "blockout": {
+    "forme": "tube",
+    "longueur": 19,
+    "epaisseur": 5,
+    "teinte": "#6fa8c9"
+   },
+   "faits": [
+    {
+     "texte": "Le jeu de 2023 propose un fusil à plasma XM99A comme arme spéciale.",
+     "verification": "à vérifier sur l'œuvre"
+    }
+   ],
+   "adaptation": "Le trait de plasma entre par le motif perforant existant.",
+   "production_status": "planned",
+   "productionReady": false
+  },
+  {
+   "id": "weapon_ak4047",
+   "name": "Fusil d'assaut AK-4047 de l'UPP",
+   "source": "EXT",
+   "canon": "extended",
+   "classement": "étendu",
+   "sourceStatus": "to_verify",
+   "epoque": {
+    "annee": null,
+    "libelle": "années 2180 (date à établir)",
+    "verification": "à vérifier sur l'œuvre"
+   },
+   "pattern": "burst",
+   "passive": "passive_stabilizer",
+   "maxRank": 8,
+   "stats": {
+    "mag": 32,
+    "interval": 21,
+    "reload": 105,
+    "range": 360,
+    "damage": 6,
+    "bonus": 2,
+    "burst": 3
+   },
+   "rangs": [
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20
+   ],
+   "evolution": {
+    "name": "Feu de section",
+    "weaponId": "weapon_ak4047",
+    "passiveId": "passive_stabilizer",
+    "weaponRank": 8,
+    "passiveRank": 3,
+    "chest": "elite",
+    "canonStatus": "gameplay_adaptation_not_canon"
+   },
+   "statut": {
+    "regles": "tested",
+    "visuel": "BLOCKOUT"
+   },
+   "incendiaire": false,
+   "blockout": {
+    "forme": "bloc",
+    "longueur": 17,
+    "epaisseur": 4,
+    "teinte": "#7c5a4a"
+   },
+   "faits": [
+    {
+     "texte": "L'univers étendu (jeu de rôle sous licence) attribue à l'UPP un fusil d'assaut AK-4047.",
+     "verification": "à vérifier sur l'œuvre"
+    }
+   ],
+   "adaptation": "Œuvre et édition précises à ficher avant toute production.",
+   "production_status": "planned",
+   "productionReady": false
+  }
+ ]
+}
