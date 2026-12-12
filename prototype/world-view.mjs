@@ -153,6 +153,7 @@ function commitBase(room,id){
   Object.assign(s,{...next,squad:s.squad,bonds:s.bonds});
   if(selectedMember)selectedMember=s.squad.members.find(m=>m.id===selectedMember.id)??null;
   destinations();hud();
+  if(s.ending?.closed){baseUI.panel.close();openCareer();}
   return message;
 }
 $("base-open").onclick=$("career-base").onclick=$("base-review").onclick=()=>{
@@ -851,7 +852,7 @@ function hud(){
   pauseMenu.dataset.result=report?s.result:"";
   if(s.career){
     textAt("progress","Sortie "+(s.career.stage+1)+" / "+missionCount(s)+" · "+MISSIONS[s.career.stage].title);
-    textAt("career-review",s.result==="playing"?"Dossier de campagne":careerFinished(s)?"Bilan de campagne":"Bilan et sortie suivante");
+    textAt("career-review",s.ending?.closed?"Bilan final":s.result==="playing"?"Dossier de campagne":careerFinished(s)?"Bilan de campagne":"Bilan et sortie suivante");
     $("career-review").disabled=!!saveProblem;
     $("base-review").hidden=s.result!=="playing";
     $("base-review").disabled=!!saveProblem;
@@ -862,7 +863,8 @@ function hud(){
     saveProblem==="invalid"?"Impossible de lire cette sauvegarde. Recommencer permet de la remplacer après confirmation.":
     canExtend(s)?"Campagne accomplie. Deux sorties de secours vous attendent dans le bilan.":
     canContinue(s)?"Le poste Est demande du renfort. Ouvrez le bilan pour répondre à Sacha.":
-    careerFinished(s)?"Campagne accomplie. Consultez le bilan de l’équipe.":
+    s.ending?.closed?"Campagne close. La colonie reste silencieuse. Le bilan final reste consultable.":
+    careerFinished(s)?"Dixième sortie accomplie. Bilan intermédiaire : le terminal de fin attend à la base.":
     s.career&&s.result==="lost"?"Sortie interrompue. Consultez les pertes avant de repartir.":
     world.horde && s.result!=="playing"?hordeOutcome():
     s.result==="complete"&&world.id==="renaissance"?"Portes fermées. Le cryocarburant est à bord de la cabine.":

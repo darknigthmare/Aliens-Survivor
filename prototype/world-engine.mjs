@@ -31,6 +31,7 @@ import {WARRIOR, WARRIOR_DIRECTIONS, TICK, initialWarriorMotion, warriorDirectio
 import {HORDE,hordeState,stepHorde,validHorde,migrateHorde,hordeChoosing,onHordePad} from "./world-horde.mjs";
 import {nearbyChest,openChest,validChestContext} from "./world-rewards.mjs";
 import {worldContacts,damageWorldContact} from "./world-contacts.mjs";
+import {validEnding,latchEnding} from "./world-ending.mjs";
 
 const RADIUS = 0.43;
 export const WARRIOR_METRES_PER_PIXEL = .048;
@@ -246,6 +247,7 @@ export function decodeWorld(text, world) {
      !validFrontier(s,gridReserves(s)))return null;
   if(!restoreWorks(world,s,pre141)||!restoreColony(world,s,pre141)||!restoreMedevac(world,s,pre141)||
      !restoreConvoy(world,s,pre141))return null;
+  if(!validEnding(s))return null;
   s.responseVersion=141;
   s.frontierVersion=140;
   s.reliefVersion=139;
@@ -710,6 +712,7 @@ export function stepWorld(world,s,input,dt) {
   if(s.relief&&!s.medevac?.carrier&&s.result==="playing")stepConvoy(s,dt);
   if(world.horde&&s.result==="lost")s.horde.hold=0;
   if(s.base&&s.result==="playing")stepBase(world,s);
+  if(s.career&&s.result==="playing")latchEnding(s);
   if (s.result==="playing") advanceOperations(world,s,dt);
   if (s.result==="playing") advanceTracker(s,dt);
 }

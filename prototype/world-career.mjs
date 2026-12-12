@@ -14,6 +14,7 @@ import {driverReady,driverGoal} from "./world-driver.mjs";
 import {gridReady,gridReserves,gridGoal,inheritGrid} from "./world-grid.mjs";
 import {inheritWorks} from "./world-works.mjs";
 import {inheritColony} from "./world-colony.mjs";
+import {endingClosed,inheritEnding} from "./world-ending.mjs";
 import {PASSAGE,isBlocker,blocksPassage,passageBlocked,heldCrate,stowedFreight,freightCount} from "./world-freight.mjs";
 
 export const CAREER_KEY="aliens-survivor-career-1-hadley";
@@ -172,7 +173,7 @@ export function careerReport(world,s){
 
 export function advanceCareer(world,s,extend=false){
   const report=careerReport(world,s);
-  if(!report)return null;
+  if(!report||endingClosed(s))return null;
   if(extend==="frontier"?!canContinue(s):extend===true?!canExtend(s):extend!==false||report.finished)return null;
   if(extend)report.income=baseIncome(s,report.log);
   const next=beginWorld(world);
@@ -193,6 +194,7 @@ export function advanceCareer(world,s,extend=false){
   inheritWorks(world,s,next);
   inheritColony(world,s,next);
   inheritFrontier(s,next,gridReserves(next));
+  inheritEnding(s,next);
   // The depot empties the transport at shift change. Keep the route clear on
   // subsequent visits, without spawning a parked vehicle on top of a reel.
   if(next.career.stage>=2)next.freight.blockers.forEach((c,i)=>{c.x=PASSAGE.x+6+2.5*i;});
