@@ -73,7 +73,7 @@ Sources : `world-hadley.mjs`, `world-sites.mjs`, `world-prometheus.mjs`, `world-
 
 | Monde | Source | Zones | Lieux principaux | Véhicules | Cadre |
 | --- | --- | ---: | --- | --- | --- |
-| Hadley's Hope, LV-426 | F86, F86-SE, scénario de 1985, jeu de rôle Free League (EXT) | 17 | Surface de 4 000 × 3 100 m, blocs A à E, Opérations, Medlab, processeur, ruche, Derelict | M577, UD-4L, Power Loader | Lieu de film ; campagne en variante ORI |
+| Hadley's Hope, LV-426 | F86, F86-SE, scénario de 1985, jeu de rôle Free League (EXT) | 17 | Surface de 4 000 × 3 100 m, blocs A à E, Opérations, Medlab, processeur, ruche, Derelict | M577, UD-4L, Power Loader | Trois cadres selon la mission : le film, avant (campagne), après (à concevoir) |
 | Hadley's Hope · Expédition de survie | F86 + mécanique ORI | 17 | Mêmes lieux, horde continue | Idem | Rang 1 |
 | Fiorina 161 | F92 | 4 | Littoral et épave de la capsule, cour, infirmerie, fonderie | M577 (ORI) | Simulation |
 | Planète 4 | C17 | 4 | Vallée, cité des Ingénieurs, laboratoire de David, épave | UD-4L (ORI) | Simulation |

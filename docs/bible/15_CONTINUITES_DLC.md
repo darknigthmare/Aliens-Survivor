@@ -34,7 +34,7 @@
 | *Alien: Covenant* (2017) | 2104 | Survie Planète 4, expédition, Walter, David | Spores comme danger de terrain en expédition |
 | *Alien: Romulus* (2024) | 2142 | Survie Renaissance, expédition, Rain, Andy, F44AA | Apesanteur ; cocon |
 | *Alien: Isolation* (2014) | 2137 | Transit, expédition, 4 armes, 3 adversaires en Archives | Survie Sévastopol ; traque |
-| *Aliens: Colonial Marines* (2013) | 2179 | 5 adversaires en Archives, M41A-E2 | Sources à ficher pour deux castes |
+| *Aliens: Colonial Marines* (2013) | 2179 | 5 adversaires en Archives, M41A-E2 | Sources à ficher pour deux castes ; **cadre « Après » de Hadley décidé, non conçu** (BL-LORE-16) |
 | *Aliens: Fireteam Elite* (2021) | 2202 (à vérifier) | 4 adversaires en Archives | Idem |
 | *Aliens: Dark Descent* (2023) | 2198 (à vérifier) | Rien | Référence de design pour l'escouade et le stress, à déclarer |
 | *Alien: Earth* (2025), AVP, romans, comics | — | Rien | Hors périmètre tant que les films ne sont pas stabilisés |

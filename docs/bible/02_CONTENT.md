@@ -21,7 +21,7 @@
 | Cpl. Dietrich | F86 | M41A | Infirmière de combat | 300 PV soignés | Arme vue à vérifier par plan (LORE-09) |
 | Lt. Gorman | F86 | Pistolet | Officier | 3 caisses ouvertes | Ne commande pas au contact dans le film |
 | Cpl. Ferro | F86 | Pistolet | Pilote de dropship | Route de la Betty (à déplacer, LORE-06) | Ne combat pas à pied dans le film |
-| Bishop | F86 | Détecteur + M41A de secours | Synthétique | Opération sans PV perdus à l'acide | Jamais armé dans le film (LORE-10) |
+| Bishop | F86 | Détecteur + M41A de secours (**décidé : sentinelle**, BL-LORE-17) | Synthétique | Opération sans PV perdus à l'acide | Jamais armé dans le film (LORE-10) |
 | Annalee Call | F97 | Pistolet de l'équipage de la Betty | Synthétique | Survie F97 gagnée | Survie F97 et Archives seulement |
 | Walter | C17 | Fusil d'assaut du Covenant | Synthétique | Survie C17 gagnée | Survie C17 et Archives seulement |
 | Rain Carradine | F24 | F44AA | Aucune | Chapitre F24 ouvert | Survie F24 et Archives seulement |
@@ -53,7 +53,7 @@ Tous sont **ORI**. Aucun n'est un colon ou un Marine nommé par une œuvre. Sour
 | Elio | Civil | Fiorina 161 | Expédition (simulation) |
 | Sora | Civile | Planète 4 | Expédition (simulation) |
 
-La présence de civils vivants à Hadley relève du cadre de **variante** ([30](30_NARRATIVE_CAMPAIGN.md)). Elio et Sora n'ont de sens que dans une simulation : Fiorina est une prison sans civils libres, Planète 4 n'a aucun habitant humain dans le film.
+La présence de civils vivants à Hadley relève du cadre **« Avant »** : aucun ne survit à l'événement final de la campagne ([30](30_NARRATIVE_CAMPAIGN.md)). Elio et Sora n'ont de sens que dans une simulation : Fiorina est une prison sans civils libres, Planète 4 n'a aucun habitant humain dans le film.
 
 **Registres.** `data/characters.json` compte 12 entrées et ignore Ferro, Call, Walter, Rain et les deux classes ORI (BL-LORE-07). Les personnages de la campagne n'ont pas de registre de données.
 

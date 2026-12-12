@@ -4,22 +4,19 @@
 
 La campagne de Hadley est un scénario original **ORI** dans le cadre F86.
 
-### Cadre : une variante, pas un épisode du film (v1.42, à confirmer)
+### Cadre : trois périodes selon la mission (décision du 12 décembre 2026)
 
-La campagne reprend la prémisse d'*Aliens* : la colonie ne répond plus et une navette demande à se poser. Elle s'en écarte ensuite sur tous les points que le film établit. Elle est donc classée **variante** au sens de [06](06_CANON.md), et non comme une marge du film.
-
-| Point | Film | Campagne |
+| Cadre | Période | Ce qui s'y joue |
 | --- | --- | --- |
-| Unité envoyée | Une section de Marines et ses passagers | Escouade originale de six recrues au plus |
-| Colons | Capturés avant l'arrivée, une enfant retrouvée | Groupes isolés encore en vie |
-| Réseau de la colonie | Hors service | Dégradé, réparable par secteurs |
-| Issue | Destruction du processeur | Quatre dénouements propres au jeu |
+| Le film | Arrivée de l'unité du film | Survie, Chasse, Opération de la Reine : même histoire que le film |
+| **Avant** | Après la perte de la colonie, avant l'unité du film | **Cette campagne** : escouade et civils ORI |
+| Après | Période d'*Aliens: Colonial Marines* (G13) | Suite à concevoir dans les ruines |
 
-Règles : aucun personnage du film n'est recruté, secouru, nommé ou entendu ; les lieux nommés d'après l'un d'eux changent de nom dans la campagne ; le premier écran annonce la variante (BL-LORE-01, BL-LORE-02). Les héros du film restent réservés à la Survie, aux Opérations et aux Archives. Détail et alternatives : [175 §3](175_AUDIT_LORE_CONCEPT_V141.md).
+**La fin qui rejoint le film.** En fin de campagne, un terminal propose un événement que le joueur déclenche lui-même. Il tue toute l'équipe et les personnes encore présentes, et laisse la colonie telle que le film la trouve. Les quatre dénouements actuels deviennent des bilans intermédiaires. Spécifié, non codé (BL-LORE-15).
 
-**Rang.** La campagne est un mode Récit de rang 4 ([00 §6](00_VISION.md)) : elle n'a ni build ni montée de niveau du joueur. Ses systèmes ne sont jamais exigés par une Survie ou une Opération. Le [guide des missions](170_V137_CAMPAGNE_SECOURS.md) décrit les trois premières sorties, le risque de perte définitive et la reprise après une défaite. Le [guide de commandement](171_V138_BASE_ET_DEFENSE.md) décrit les décisions à la plateforme.
+Règles : aucun personnage du film n'est recruté, secouru, nommé ou entendu ; les lieux nommés d'après l'un d'eux changent de nom en campagne ; aucune évacuation n'est un sauvetage définitif ; chaque mission affiche son cadre (BL-LORE-01, BL-LORE-02). Tensions restantes (unité inconnue du film, sort du matériel) : [175 §3](175_AUDIT_LORE_CONCEPT_V141.md).
 
-**Signaux de détresse** demande de confirmer l’évacuation d’au moins un civil. **La voie de service** demande de dégager les trois bobines du passage et de laisser une charge en soute. **Dernière transmission** demande de rétablir le courant de secours puis de protéger la liaison d’Opérations pendant 18 secondes de transfert effectif. Il faut regagner la plateforme à pied à chaque sortie.
+**Rang.** La campagne est un mode de **rang 1** ([00 §6](00_VISION.md)) : une carte de campagne qui dure plusieurs sessions tant que le joueur survit. Elle doit donc recevoir la horde continue, l'XP et la montée de niveau du joueur, qu'elle n'a pas encore (BL-LORE-18).
 
 ### Prolongation volontaire
 

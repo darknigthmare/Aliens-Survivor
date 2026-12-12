@@ -475,19 +475,23 @@ L'[audit 175](175_AUDIT_LORE_CONCEPT_V141.md) compare la bible et le code v1.41 
 
 | ID | Livrable | Critère d'acceptation | État |
 | --- | --- | --- | --- |
-| BL-LORE-01 | Cadre affiché | Le premier écran de la campagne annonce une variante originale. Chaque Survie de film et chaque expédition hors de Hadley affiche « Simulation ». Test navigateur sur les trois formats | À faire · cadre à confirmer par le propriétaire |
+| BL-LORE-01 | Cadre affiché | Chaque mission de Hadley affiche son cadre (le film, avant, après). Chaque Survie de film et chaque expédition hors de Hadley affiche « Simulation ». Test navigateur sur les trois formats | À faire · cadres décidés le 12 décembre |
 | BL-LORE-02 | Lieux de la variante | En campagne, « Laboratoire de Bishop » et « conduit de Bishop » portent un nom neutre. Aucun texte ni message radio de la campagne ne cite un personnage du film. Test de recherche sur les chaînes affichées | À faire |
 | BL-LORE-03 | Époque des expéditions | Sur le Nostromo et à Sévastopol, le personnage est d'époque et son équipement aussi, ou le bandeau « Simulation » est affiché. Même bandeau sur Fiorina et Planète 4 | À faire |
-| BL-LORE-04 | Héros par défaut d'époque | En Survie de film, le héros par défaut porte le libellé du chapitre ([175 §4](175_AUDIT_LORE_CONCEPT_V141.md)) sans changer de statistiques. Sauvegardes inchangées | À faire · à confirmer |
+| BL-LORE-04 | Héros selon le contexte | En Survie de film, le héros du film est proposé en premier quand le chapitre en a un ; sinon le héros par défaut porte le libellé du chapitre ([175 §4](175_AUDIT_LORE_CONCEPT_V141.md)) sans changer de statistiques. Sauvegardes inchangées | À faire · décidé |
 | BL-LORE-05 | Route de la Betty | Bandeau « Simulation ». Ferro se débloque par un contrat de la sphère d'*Aliens*. Les profils qui l'ont déjà le conservent | À faire |
 | BL-LORE-06 | Statuts de source | Aucune entrée ORI en `film_seen`. Statut du personnage et statut du comportement séparés pour Rook, Andy, David et Ash. Source du Drone tranchée | À faire |
 | BL-LORE-07 | Registres alignés | Une seule source par arme dans `data/`, le code et le Dossier. Matraque déclarée G14. `data/characters.json` couvre les 17 héros et classes, sans casser les audits v75 | À faire |
 | BL-LORE-08 | Armes vues des Marines | Fiche par Marine du film : arme portée, séquence, plan. Les classes inventées restent marquées ADAPTED | À faire · demande une source image licite |
 | BL-LORE-09 | Reine et œufs | Détruire une grappe d'œufs à portée de la Reine déclenche une charge télégraphiée. Test déterministe sur graine | À faire |
 | BL-LORE-10 | Libellés et code | Seuil de frénésie, durées de l'Opération et de la Betty, conditions de Ripley et de Hicks identiques à l'écran et dans le code | À faire |
-| BL-LORE-11 | Rééquilibrage des lots | Un lot sur deux fait progresser un mode de rang 1 à 3. Vérifié dans la feuille de route | Règle proposée · à confirmer |
+| BL-LORE-11 | Rééquilibrage des lots | — | Retiré : la campagne est de rang 1 par décision |
 | BL-LORE-12 | Précédents de gameplay | [26](26_SQUADS_COMPANIONS.md) et [27](27_VEHICLES_DEPLOYABLES.md) déclarent les jeux qui ont servi de précédent pour l'escouade, le moral et la base, sans en reprendre le lore | À faire |
 | BL-LORE-13 | Décision d'architecture | Note de décision : un ou deux moteurs, contenu chargé depuis `data/`, cible de rendu. Avant tout nouveau mode | À faire |
 | BL-LORE-14 | Ébauches restantes | Chapitres 24, 29, 31, 32, 33 et 34 réécrits ou fusionnés dans leur chapitre de rattachement | À faire |
+| BL-LORE-15 | Événement final de la campagne | Un terminal de fin de campagne propose un événement déclenché par le joueur. Toute l'équipe et les personnes présentes meurent ; aucun engin ne subsiste. Jamais automatique. Test de sauvegarde avant et après, et bilan qui annonce le raccord au film | À faire · décidé |
+| BL-LORE-16 | Cadre « Après » | Fiche de conception d'une suite de campagne dans la période d'*Aliens: Colonial Marines* : lieux, adversaires G13, équipe, raccord avec la fin du cadre « Avant ». Source G13 affichée | À concevoir · décidé |
+| BL-LORE-17 | Bishop sans fusil | L'arme de secours de Bishop devient la sentinelle. Parties complètes rejouées sur graines ; profils et sauvegardes existants migrés | À faire · décidé |
+| BL-LORE-18 | Campagne de rang 1 | La campagne reçoit la horde continue, l'XP et la montée de niveau à trois offres du joueur, sur plusieurs sessions. La mort du joueur met fin à la campagne. Ordres d'escouade réduits à une touche en jeu | À concevoir · décidé |
 
-Questions ouvertes au propriétaire : [175 §7](175_AUDIT_LORE_CONCEPT_V141.md).
+Décisions du propriétaire et questions restantes : [175 §7](175_AUDIT_LORE_CONCEPT_V141.md).

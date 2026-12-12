@@ -77,7 +77,7 @@ Un scénario ORI situé dans un lieu de film déclare, dans son premier écran e
 2. **Variante** : même prémisse, autre déroulement. Le texte dit explicitement que l'œuvre raconte autre chose.
 3. **Simulation** : exercice ou reconstitution, toutes époques permises.
 
-La campagne de Hadley est une **variante** ([30](30_NARRATIVE_CAMPAIGN.md), [175 §3](175_AUDIT_LORE_CONCEPT_V141.md)). Les expéditions hors de Hadley sont des **simulations**.
+**Hadley : décision du propriétaire (12 décembre 2026).** Trois cadres cohabitent selon la mission. *Le film* : les contrats de la sphère d'*Aliens* suivent le film. *Avant* : la campagne est une **marge** placée entre la perte de la colonie et l'arrivée de l'unité du film ; un événement déclenché à un terminal tue toute l'équipe et raccorde au film. *Après* : une suite dans la période d'*Aliens: Colonial Marines* (G13). Détail et tensions restantes : [30](30_NARRATIVE_CAMPAIGN.md), [175 §3](175_AUDIT_LORE_CONCEPT_V141.md). Les expéditions hors de Hadley sont des **simulations**.
 
 ## Sources publiques de départ
 - 20th Century Studios — Aliens : https://www.20thcenturystudios.com/movies/aliens
