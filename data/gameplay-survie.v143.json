@@ -1,0 +1,68 @@
+{
+  "version": "1.43",
+  "bible": "docs/bible/179_ECART_GENRE_SURVIVOR.md",
+  "decisions": ["objets cassables et ramassages", "purge à 30:00 selon la difficulté", "nettoyage d'écran une fois par partie"],
+  "notes": "Mécaniques de genre adaptées à la Survie de 30 minutes. Toutes les valeurs sont PROVISOIRES : choisies pour un premier essai, jamais mesurées avec des joueurs. Visuel = formes géométriques originales BLOCKOUT ; aucune fidélité visuelle n'est déclarée. Textes originaux.",
+  "balance_status": "not_measured_with_players",
+  "productionReady": false,
+  "browser_status": "not_seen_in_browser",
+  "missions": {"rule": "mission_survival et Survies de film", "excluded": ["mission_survival_apc", "mission_survival_endless"]},
+  "modules": ["prototype/survie-butin-v143.mjs", "prototype/survie-purge-v143.mjs"],
+  "tests": ["prototype/survie-butin-v143.test.mjs", "prototype/survie-purge-v143.test.mjs"],
+  "hooks": {
+    "prototype/core.mjs": ["survieV143Creer(s,fits)", "butinImpact(s,b,event)", "survieV143Step(s,"],
+    "prototype/save.mjs": ["survieV143Valide(survieV143Reprise(d))"],
+    "prototype/view.mjs": ["dessinerButin(ctx,s)", "butinLignes(s)", "dessinerPurge(ctx,s,W,H)"],
+    "prototype/survival-report.mjs": ["purgeBilan(s)"],
+    "prototype/meta.mjs": ["butinCredits(s)"]
+  },
+  "determinism": "Générateur dérivé de la graine (s.butin.rng) ; aucun tirage dans s.rng ; casiers non solides, projectiles non arrêtés.",
+  "save": {"fields": ["butin", "purge"], "legacy": "Une sauvegarde sans ces champs reste lisible : elle reçoit un butin vide (aucun casier) et la purge « sans » (comportement antérieur, jamais létale)."},
+  "butin": {
+    "status": "PROVISOIRE",
+    "visual_status": "BLOCKOUT",
+    "rules_status": "tested",
+    "values": {
+      "lockers": 12,
+      "lockerHits": 4,
+      "lockerHalf": 13,
+      "nearCells": 6,
+      "spacing": 176,
+      "clearance": 96,
+      "reach": 26,
+      "heal": 30,
+      "tagCredits": 12,
+      "table": {"soin": 40, "balise": 24, "plaque": 30, "signal": 6},
+      "strikeDelayTicks": 180,
+      "strikeHalfWidth": 520,
+      "strikeHalfHeight": 300,
+      "strikeEliteRatio": 0.5,
+      "strikeFlashTicks": 36
+    },
+    "kinds": [
+      {"id": "soin", "name": "Trousse de soins", "effect": "Rend des PV ; reste au sol à pleine santé.", "status": "PROVISOIRE", "visual_status": "BLOCKOUT"},
+      {"id": "balise", "name": "Balise de collecte", "effect": "Aspire toute l'expérience au sol ; attend s'il n'y en a pas.", "status": "PROVISOIRE", "visual_status": "BLOCKOUT"},
+      {"id": "plaque", "name": "Plaque d'identité", "effect": "Crédits ajoutés au bilan, victoire ou mort.", "status": "PROVISOIRE", "visual_status": "BLOCKOUT"},
+      {"id": "signal", "name": "Signal de mitraillage", "effect": "Annonce puis élimine les ennemis ordinaires à l'écran ; élites et chefs perdent une part de leurs PV sans en mourir. Une fois par partie.", "status": "PROVISOIRE", "visual_status": "BLOCKOUT", "oncePerRun": true}
+    ]
+  },
+  "purge": {
+    "status": "PROVISOIRE",
+    "visual_status": "BLOCKOUT",
+    "rules_status": "tested",
+    "values": {
+      "difficulties": ["veteran", "nightmare"],
+      "countdownSeconds": 45,
+      "reminders": [30, 10, 5],
+      "waveTicks": 90
+    },
+    "unchanged": ["recruit", "colonial"],
+    "outcome": "Mort certaine si non extrait à la fin du compte à rebours ; score conservé ; le bilan indique la purge."
+  },
+  "limits": [
+    "Les armes visent les ennemis : un casier n'est entamé que par un projectile qui le traverse. Grenades, flammes et zones ne l'entament pas.",
+    "« À l'écran » est un rectangle fixe centré sur le joueur, non la vue réelle du navigateur.",
+    "Le compte à rebours part de 30:00 ; l'onde frappe 45 s plus tard (à confirmer par le propriétaire).",
+    "Rien n'a été vu en navigateur."
+  ]
+}

@@ -1,5 +1,6 @@
 // BL-LORE-16 / BL-LORE-23 — Carte semi-ouverte de la campagne « Après » (bible 175 §3, 176 §5).
-// Trois secteurs reliés : Hadley en ruine, l'épave du Derelict, un pont du Sulaco.
+// Quatre secteurs reliés : Hadley en ruine, l'épave du Derelict, le pont du hangar du Sulaco et,
+// au bout de ce pont, sa baie d'hypersommeil (quatrième sortie, qui clôt la campagne).
 // Classement : les LIEUX viennent du film Aliens (1986) et du jeu sous licence de 2013 ; le
 // scénario, l'escouade et les objectifs sont des créations ORIGINALES du jeu (ORI).
 // Chaque secteur est ADAPTED : plan NON FIDÈLE, dressé de mémoire, à vérifier sur l'œuvre.
@@ -8,7 +9,9 @@
 // Les données de référence sont dans data/content-campagne-apres.v142.json (comparées par test).
 // Seconde version (sauvegardes « version 2 ») : secteurs agrandis, quatre objectifs par sortie,
 // un point à tenir et une élite par sortie. La carte de la première version reste dans
-// world-apres-v1.mjs pour relire ses sauvegardes. Toutes les valeurs sont PROVISOIRES.
+// world-apres-v1.mjs pour relire ses sauvegardes. La quatrième sortie s'ajoute sans changer le
+// format : une sauvegarde de version 2 à trois sorties reste lisible telle quelle.
+// Toutes les valeurs sont PROVISOIRES.
 import {prop,mark,point,sector,link} from "./world-site-layout.mjs";
 
 const ADAPTED=Object.freeze({classification:"ADAPTED",verification:"à vérifier sur l'œuvre",visual:"BLOCKOUT"});
@@ -37,23 +40,33 @@ const CRATES=[[40,20,12,6],[40,54,12,6],[80,34,10,12],[120,18,14,6],[120,56,14,6
 const deck=Object.assign(sector("apres-sulaco","Sulaco · pont du hangar","ship",false,280,100,CRATES,
   blocks("blockout_caisse",CRATES),
   [mark(11,44,"Sas de la navette"),mark(140,4,"Tableau d’alimentation"),mark(270,82,"Poste de quart"),
-   mark(100,84,"Soute à munitions"),mark(255,16,"Poste de transmission")]),
+   mark(100,84,"Soute à munitions"),mark(255,16,"Poste de transmission"),mark(210,44,"Verrou de cloison"),
+   mark(270,44,"Cloison de la baie")]),
+  {...ADAPTED,source:"Aliens (1986) ; jeu sous licence de 2013"});
+
+// Baie d'hypersommeil : deux rangées de capsules (blocs pleins), allée centrale dégagée.
+const CAPSULES=[40,70,100,130,160].flatMap(x=>[30,82].map(y=>[x,y,10,6]));
+const bay=Object.assign(sector("apres-cryo","Sulaco · baie d’hypersommeil","ship",false,200,120,CAPSULES,
+  blocks("blockout_capsule",CAPSULES),
+  [mark(9,54,"Cloison du hangar"),mark(185,14,"Registre des capsules"),mark(185,98,"Mémoire de bord"),
+   mark(110,54,"Poste de veille"),mark(30,98,"Tableau de la baie")]),
   {...ADAPTED,source:"Aliens (1986) ; jeu sous licence de 2013"});
 
 link(ruins,[412,60,-3,0],wreck,[6,75,3,0],"Piste vers l’épave du Derelict","Retour vers Hadley en ruine");
 link(ruins,[250,268,0,-3],deck,[8,50,3,0],"Navette de liaison · pont du Sulaco","Navette de liaison · Hadley en ruine");
+link(deck,[274,50,-3,0],bay,[6,60,3,0],"Cloison vers la baie d’hypersommeil","Cloison vers le pont du hangar");
 
-export const APRES_ZONES=Object.freeze([ruins,wreck,deck]);
+export const APRES_ZONES=Object.freeze([ruins,wreck,deck,bay]);
 // Escouade ORIGINALE du cadre « Après » : noms inventés, aucun personnage des œuvres.
 export const APRES_SQUAD=Object.freeze(["Sorel","Adjoa","Lindqvist"]);
 // Palier de horde de chaque sortie, sur l'échelle 0–9 de la campagne de Hadley (world-progression.mjs).
-export const APRES_PALIERS=Object.freeze([0,4,8]);
+export const APRES_PALIERS=Object.freeze([0,4,8,9]);
 // Point à tenir (un par sortie) : rester à « range » mètres et en vue pendant « duration » secondes.
 // Il réutilise la règle « operations » du moteur (mise sous tension, puis tenue, contacts de brèche).
 // Élite : première élite de la sortie à « APRES_ELITE_AT » secondes, puis au rythme de la horde.
 // Valeurs PROVISOIRES : aucune n'a été réglée en jeu.
-export const APRES_HOLD=Object.freeze({range:12,durations:Object.freeze([95,100,110])});
-export const APRES_ELITE_AT=Object.freeze([120,110,100]);
+export const APRES_HOLD=Object.freeze({range:12,durations:Object.freeze([95,100,110,120])});
+export const APRES_ELITE_AT=Object.freeze([120,110,100,90]);
 // Chaque sortie : quatre objectifs dans l'ordre du guidage. « hold » est celui à tenir ; « power »
 // est la mise sous tension qui le précède ; « breaches » sont les contacts qui surgissent pendant
 // la tenue ([x, y, fraction de la durée]).
@@ -72,7 +85,12 @@ export const APRES_SORTIES=Object.freeze([
    brief:"Prenez une cellule d’alimentation dans les ruines, puis la navette de liaison jusqu’au Sulaco. Copiez le journal de quart, scellez la soute à munitions, rétablissez l’alimentation du pont et tenez le poste de transmission pendant l’envoi. Une élite rôde. Redescendez à l’aire de pose.",
    objectives:[point(ruins,150,160,"Prendre une cellule d’alimentation dans les ruines"),point(deck,270,88,"Copier le journal de quart"),
      point(deck,100,90,"Sceller la soute à munitions"),point(deck,255,22,"Tenir le poste de transmission pendant l’envoi")],
-   hold:3,power:point(deck,140,8,"Rétablir l’alimentation du pont"),breaches:[[272,8,.3],[236,10,.65]]}
+   hold:3,power:point(deck,140,8,"Rétablir l’alimentation du pont"),breaches:[[272,8,.3],[236,10,.65]]},
+  {id:"sortie_apres_4",title:"Dernier relevé",secteur:"apres-cryo",
+   brief:"Reprenez la navette de liaison jusqu’au Sulaco et déverrouillez la cloison au bout du pont du hangar. Dans la baie d’hypersommeil, relevez le registre des capsules, récupérez la mémoire de bord, réarmez le tableau de la baie et tenez le poste de veille pendant le transfert. Une élite rôde. Redescendez à l’aire de pose : c’est la dernière sortie.",
+   objectives:[point(deck,210,50,"Déverrouiller la cloison de la baie"),point(bay,185,20,"Relever le registre des capsules"),
+     point(bay,185,104,"Récupérer la mémoire de bord"),point(bay,110,60,"Tenir le poste de veille pendant le transfert")],
+   hold:3,power:point(bay,30,104,"Réarmer le tableau de la baie"),breaches:[[110,10,.3],[110,112,.65]]}
 ].map(Object.freeze));
 
 // Une définition de monde par sortie : même carte, mêmes accès, objectifs propres. Le moteur

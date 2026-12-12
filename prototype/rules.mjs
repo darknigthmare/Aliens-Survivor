@@ -1,6 +1,7 @@
 import {INCENDIARY_WEAPONS} from "./franchise-arsenal.mjs";
 import {ALERT,MAX_ALERT,DYNAMIC_ALERT_MISSIONS,currentAlert,initialAlert} from "./dynamic-alert.mjs";
 export {ALERT,MAX_ALERT} from "./dynamic-alert.mjs";
+import {ordreFacteur} from "./survie-ordres-v143.mjs"; // v1.43 : les ordres de la Compagnie s'ajoutent aux directives
 // Règles de partie choisies avant le départ (bible 22 §5–§6, prototype v1.24, BL-COH-30) :
 // directives, niveau d'alerte, défi quotidien. Elles ne s'appliquent qu'en Survie et en Extraction.
 // Aucune dépendance : core.mjs, save.mjs et meta.mjs les importent.
@@ -56,8 +57,8 @@ export function dailySeed(date) {
 export const xpFactor = s => 1 + currentAlert(s) * ALERT.xp + (has(s, "silence") ? .25 : 0);
 export const initialXpFactor = s => 1 + initialAlert(s) * ALERT.xp + (has(s, "silence") ? .25 : 0);
 export const newDropXpFactor = s => xpFactor(s)/initialXpFactor(s);
-export const spawnFactor = s => 1 + currentAlert(s) * ALERT.spawn;
+export const spawnFactor = s => (1 + currentAlert(s) * ALERT.spawn) * ordreFacteur(s, "apparitions");
 export const enemyHpFactor = s => 1 + currentAlert(s) * ALERT.enemyHp;
-export const damageFactor = s => has(s, "munitions") ? 1.3 : 1;
-export const reloadFactor = s => has(s, "munitions") ? 2 : 1;
+export const damageFactor = s => (has(s, "munitions") ? 1.3 : 1) * ordreFacteur(s, "degats");
+export const reloadFactor = s => (has(s, "munitions") ? 2 : 1) * ordreFacteur(s, "recharge");
 export const eggCapFactor = s => has(s, "infestation") ? 1.5 : 1;

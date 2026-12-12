@@ -3,6 +3,7 @@ import {profileAccessReason} from "./progression.mjs";
 import {dailyDate,dailySeed} from "./rules.mjs";
 import {isSurvival} from "./survival.mjs";
 import {isEndless} from "./endless.mjs";
+import {purgeBilan} from "./survie-purge-v143.mjs";
 
 // Only a confirmed lethal hit receives a category. Old saves have no record
 // of that hit. Do not guess its source from enemies left on the map.
@@ -30,7 +31,7 @@ export function survivalReport(s){
   const won=s.state==="won";
   const [cause,tip]=won
     ? (isEndless(s.missionId)?["Retrait réussi","Votre score est enregistré localement."]:["Plateforme tenue","Votre équipe a défendu la plateforme jusqu’au départ."])
-    : feedback[s.fatalHit]??["Origine du dernier coup inconnue","Récupérez les échantillons ambrés pendant les accalmies pour progresser plus vite."];
+    : purgeBilan(s)??feedback[s.fatalHit]??["Origine du dernier coup inconnue","Récupérez les échantillons ambrés pendant les accalmies pour progresser plus vite."];
   const evolutions=Number(s.evolved)+s.supportWeapons.filter(w=>w.evolved).length;
   return {cause,tip,evolutions,elites:s.stats.elites,sector:s.seed,won};
 }

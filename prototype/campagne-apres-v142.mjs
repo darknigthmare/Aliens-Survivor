@@ -1,4 +1,4 @@
-// BL-LORE-16 / BL-LORE-23 — Campagne « Après » : trois sorties enchaînées sur la carte de
+// BL-LORE-16 / BL-LORE-23 — Campagne « Après » : quatre sorties enchaînées sur la carte de
 // world-apres.mjs. Module pur : ni DOM ni canvas. État propre (« s.apres ») et clé de sauvegarde
 // propre ; la campagne de Hadley (world-career.mjs) n'est pas touchée.
 // Réutilisé tel quel : horde, XP, cartes de niveau, coffres d'élite (world-horde.mjs,
@@ -17,6 +17,8 @@ export const APRES_KEY="aliens-survivor-campagne-apres-1";
 export const APRES_HISTORY=6;
 // Version du dossier « s.apres ». 1 : trois sorties à deux objectifs (première version). 2 : sorties
 // à quatre objectifs, point à tenir, élite. Une sauvegarde de version 1 est MIGRÉE à la lecture.
+// La quatrième sortie n'ajoute aucun champ : la version reste 2. Une campagne de version 2 achevée
+// à la troisième sortie se relit telle quelle et propose la quatrième (« Sortie suivante »).
 export const APRES_VERSION=2;
 export const APRES_MIGRATION_NOTE="Sauvegarde d’une version précédente : les sorties ont changé. La sortie en cours repart de l’aire de pose ; niveau, équipe et réglages sont conservés.";
 // Bornes de vraisemblance d'une sauvegarde : au plus 18 XP par élimination (élite), et un débit
@@ -28,7 +30,7 @@ const last=APRES_WORLDS.length-1;
 
 export const apresWorld=s=>APRES_WORLDS[s?.apres?.sortie]??null;
 export const apresFinished=s=>!!s?.apres&&s.apres.sortie===last&&s.result==="complete";
-// Deux clôtures : la troisième sortie accomplie, ou la chute du joueur en mort définitive.
+// Deux clôtures : la dernière sortie accomplie, ou la chute du joueur en mort définitive.
 export const apresClosed=s=>!!s?.apres&&(apresFinished(s)||(s.campaign?.death==="permanent"&&s.result==="lost"));
 
 // Départ d'une sortie : la première élite est attendue à l'heure fixée par la sortie.
@@ -81,7 +83,7 @@ export function apresReport(s){
 }
 
 // Sortie suivante après une réussite ; même sortie après une chute en campagne normale ; null si
-// la campagne est close (troisième sortie accomplie, ou mort définitive).
+// la campagne est close (dernière sortie accomplie, ou mort définitive).
 export function advanceApres(s){
   const report=apresReport(s);
   if(!report||report.closed)return null;
@@ -189,7 +191,7 @@ export function apresCard(s){
 }
 export function apresOutcome(s){
   if(!s?.apres||s.result==="playing")return "";
-  if(apresFinished(s))return "Campagne « Après » accomplie. Les trois secteurs sont relevés.";
+  if(apresFinished(s))return "Campagne « Après » accomplie. Les quatre secteurs sont relevés ; le compte rendu de détachement suit.";
   if(apresClosed(s))return "Mort définitive. La campagne est close ; lancez-en une nouvelle.";
   return s.result==="complete"?"Sortie accomplie. Niveau, équipe et équipement vous suivent à la sortie suivante.":
     "Sortie interrompue. Elle est à refaire ; les équipiers à terre sont perdus.";
@@ -234,7 +236,32 @@ export function apresBilan(s){
   return {title:apresCard(s).title+(report.won?" · accomplie":" · interrompue"),outcome:apresOutcome(s),won:report.won,
     closed:report.closed,finished:report.finished,level:s.horde.level,kills:s.horde.kills,sortieKills:s.kills,team,
     figures:"Niveau "+s.horde.level+" · "+plural(s.kills,"élimination")+" dans la sortie · "+plural(s.horde.kills,"élimination")+" en campagne",
-    next:apresNextLabel(s)};
+    next:apresNextLabel(s),final:apresFinal(s)};
+}
+
+// Bilan final de campagne, après la dernière sortie accomplie : projection pure du dossier.
+// Par équipier, l'état en fin de campagne (rentré, rentré blessé, perdu) ; totaux de la campagne.
+// Ton : compte rendu de détachement. Un sursis, ni victoire ni évacuation annoncée. Texte ORIGINAL.
+const FINAL_LABELS={rentre:"Rentré",blesse:"Rentré blessé",perdu:"Perdu"};
+export function apresFinal(s){
+  if(!apresFinished(s))return null;
+  const {next}=apresReport(s),n=(k,one,many)=>k+" "+(k>1?many:one);
+  const team=s.squad.members.map(m=>{
+    const r=next.roster[m.id],state=r.lost?"perdu":r.injured?"blesse":"rentre";
+    return {id:m.id,name:m.name,state,label:FINAL_LABELS[state]};
+  });
+  const lost=team.filter(m=>m.state==="perdu").length,injured=team.filter(m=>m.state==="blesse").length;
+  const home=team.length-lost,failed=next.sorties-APRES_WORLDS.length;
+  const lines=[
+    "Secteurs relevés : "+APRES_WORLDS.length+". Sorties engagées : "+next.sorties+(failed?", dont "+n(failed,"interrompue","interrompues"):"")+".",
+    "Effectif engagé : le chef de détachement et "+n(team.length,"équipier","équipiers")+". Rentrés : "+home+(injured?", dont "+n(injured,"blessé","blessés"):"")+". Perdus : "+lost+".",
+    "Contacts éliminés sur la campagne : "+s.horde.kills+". Niveau atteint : "+s.horde.level+".",
+    lost===team.length?"Le chef de détachement rentre seul. Les perdus restent sur place : aucune récupération n’est prévue.":
+      lost?"Les perdus restent sur place : aucune récupération n’est prévue.":"Tout l’effectif est rentré.",
+    "Les relevés sont transmis. Aucun des secteurs n’est tenu : le détachement les quitte, et ce qui s’y trouve y reste. Ce compte rendu vaut sursis, pas clôture."
+  ];
+  return {title:"Compte rendu de détachement · fin de campagne",lines,team,home,injured,lost,
+    sorties:next.sorties,failed,kills:s.horde.kills,level:s.horde.level};
 }
 
 // Point à tenir : le moteur parle de la console d'Opérations de Hadley (règle « operations »).

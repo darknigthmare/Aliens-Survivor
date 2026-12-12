@@ -602,3 +602,12 @@ jobs:
 
       - name: Validate v1.42 content registry (lot 3)
         run: python3 scripts/validate_content_lot3_v142.py
+
+      - name: Validate v1.43 gameplay registry (evenements, ordres)
+        run: python3 scripts/validate_gameplay_evenements_v143.py
+
+      - name: Validate v1.43 gameplay registry (survie)
+        run: python3 scripts/validate_gameplay_survie_v143.py
+
+      - name: Validate v1.43 gameplay registry (montages)
+        run: python3 scripts/validate_gameplay_montages_v143.py

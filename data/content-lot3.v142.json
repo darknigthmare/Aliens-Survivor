@@ -457,7 +457,7 @@
       "new": true,
       "module": "prototype/contenu-lot3-v142.mjs",
       "status": "ORI_GAMEPLAY",
-      "note": "Un PNJ par partie, placé par la graine sans tirage aléatoire. Contact, suite, extraction, prime de score. Les ennemis l'ignorent : il ne peut pas être blessé."
+      "note": "Un PNJ par partie, placé par la graine sans tirage aléatoire. Contact, suite, extraction, prime de score. Vulnérable dès qu'il suit : points de vie, une part des ennemis proches le vise, tout ennemi au contact le blesse ; mort, la prime est perdue et le bilan le dit. Tant qu'il attend le contact, il reste à l'abri. Valeurs provisoires."
     },
     "families": {
       "survivant": "Survivants à secourir",
@@ -467,10 +467,10 @@
     },
     "behaviors": {
       "suit": "Suit le joueur après le contact",
-      "se_cache": "Suit, mais reste immobile tant qu'un ennemi est proche",
-      "panique": "Suit, mais fuit l'ennemi proche au lieu de suivre",
-      "soigne": "Suit et rend quelques points de vie au joueur à intervalle, à courte distance",
-      "combat": "Tirerait sur les ennemis aux côtés du joueur (non codé)",
+      "se_cache": "Suit, mais reste immobile tant qu'un ennemi est proche : attire les ennemis de bien moins loin et encaisse moins",
+      "panique": "Suit, mais fuit l'ennemi proche, plus vite qu'il ne marche, et attire les ennemis de moins loin",
+      "soigne": "Suit et rend quelques points de vie au joueur à intervalle, à courte distance, tant qu'il vit",
+      "combat": "Suit et tire sur l'ennemi visible le plus proche, avec des dégâts modestes",
       "repare": "Remettrait en état une sentinelle ou une porte, à poste fixe (non codé)",
       "ravitaille": "Rendrait des munitions au joueur, à poste fixe (non codé)",
       "ambigu": "Resterait neutre ou deviendrait hostile selon l'approche du joueur (non codé)"
@@ -479,7 +479,8 @@
       "suit",
       "se_cache",
       "panique",
-      "soigne"
+      "soigne",
+      "combat"
     ],
     "rules": {
       "radius": 9,
@@ -492,7 +493,22 @@
       "heal": 4,
       "saveRange": 96,
       "nearCells": 12,
-      "farCells": 40
+      "farCells": 40,
+      "hp": 60,
+      "hpCombat": 90,
+      "share": 3,
+      "aggro": 150,
+      "panicAggro": 100,
+      "hideAggro": 48,
+      "touch": 4,
+      "hitGap": 60,
+      "hurtFactor": 0.4,
+      "hurtMin": 2,
+      "hideFactor": 0.5,
+      "panicSpeed": 1.3,
+      "shotRange": 220,
+      "shotGap": 30,
+      "shotDamage": 4
     },
     "entries": [
       {
@@ -611,13 +627,16 @@
         "verification": "à vérifier sur l'œuvre",
         "behavior": {
           "id": "combat",
-          "coded": false,
+          "coded": true,
           "status": "ORI_GAMEPLAY"
         },
-        "contracts": [],
-        "bonusScore": 0,
-        "note": "Rôle de film (section de Marines) ; individu original. Non codé : dans aucun contrat.",
-        "rules_status": "specified",
+        "contracts": [
+          "mission_extract",
+          "mission_salvage"
+        ],
+        "bonusScore": 300,
+        "note": "Rôle de film (section de Marines) ; individu original. Allié simple : suit et tire, sans ordre ni équipement.",
+        "rules_status": "tested",
         "visual_status": "BLOCKOUT",
         "look": {
           "shape": "carre",
@@ -642,13 +661,15 @@
         "verification": "à vérifier sur l'œuvre",
         "behavior": {
           "id": "combat",
-          "coded": false,
+          "coded": true,
           "status": "ORI_GAMEPLAY"
         },
-        "contracts": [],
-        "bonusScore": 0,
-        "note": "Rôle original. Non codé : dans aucun contrat.",
-        "rules_status": "specified",
+        "contracts": [
+          "mission_salvage"
+        ],
+        "bonusScore": 300,
+        "note": "Rôle original. Même comportement d'allié simple que le Marine isolé.",
+        "rules_status": "tested",
         "visual_status": "BLOCKOUT",
         "look": {
           "shape": "losange",

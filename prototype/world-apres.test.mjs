@@ -16,8 +16,8 @@ const texts=()=>[...APRES_ZONES.flatMap(z=>[z.name,...z.landmarks.map(l=>l.label
   ...APRES_SORTIES.flatMap(m=>[m.title,m.brief,...m.objectives.map(o=>o.label)]),
   ...APRES_WORLDS.flatMap(w=>[w.name,w.description,w.extraction.label]),...APRES_SQUAD,JSON.stringify(data)];
 
-test("Trois secteurs reliés, déclarés ADAPTED, à vérifier, en BLOCKOUT",()=>{
-  assert.deepEqual(APRES_ZONES.map(z=>z.id),["apres-hadley","apres-derelict","apres-sulaco"]);
+test("Quatre secteurs reliés, déclarés ADAPTED, à vérifier, en BLOCKOUT",()=>{
+  assert.deepEqual(APRES_ZONES.map(z=>z.id),["apres-hadley","apres-derelict","apres-sulaco","apres-cryo"]);
   for(const z of APRES_ZONES){
     assert.equal(z.classification,"ADAPTED");
     assert.equal(z.verification,"à vérifier sur l'œuvre");
@@ -59,7 +59,7 @@ test("Départ, accès, objectifs et extraction sont sur un sol libre et à port�
 });
 
 test("Une sortie par secteur, objectifs propres, palier de horde croissant",()=>{
-  assert.equal(APRES_WORLDS.length,3);
+  assert.equal(APRES_WORLDS.length,4);
   assert.deepEqual(APRES_SORTIES.map(m=>m.secteur),APRES_ZONES.map(z=>z.id));
   APRES_WORLDS.forEach((w,i)=>{
     assert.equal(w.id,"apres-"+(i+1));assert.equal(w.site,"apres");assert.ok(isApresWorld(w.id));

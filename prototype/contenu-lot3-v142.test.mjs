@@ -18,7 +18,8 @@ import {LOT2_CASTE_IDS, LOT2_ARMES_DEFS, LOT2_ARCHIVE, lot2ArchiveType} from "./
 import {LOT3_CASTES, LOT3_CASTE_IDS, LOT3_CASTE_BY_ID, LOT3_ARCHETYPES, LOT3_SOURCES, LOT3_ARCHIVE, LOT3_VERIFY, LOT3_VISUAL,
   LOT3_ARMES_DEFS, LOT3_ARMES_IDS, LOT3_ARMES_BLOCKOUT, LOT3_ERA_RULE, isLot3Caste, lot3ArchiveType, lot3MenuOptions, drawLot3Arme,
   LOT3_PNJ, LOT3_PNJ_IDS, LOT3_PNJ_BY_ID, LOT3_PNJ_FAMILIES, LOT3_PNJ_BEHAVIORS, LOT3_PNJ_CODED, LOT3_PNJ_RULES,
-  lot3PnjFor, lot3PnjContract, lot3PnjCreate, lot3PnjStep, lot3PnjExtract, lot3PnjValid, drawLot3Pnj, lot3Registry} from "./contenu-lot3-v142.mjs";
+  lot3PnjFor, lot3PnjContract, lot3PnjCreate, lot3PnjStep, lot3PnjExtract, lot3PnjValid, drawLot3Pnj, lot3Registry,
+  lot3PnjLure, lot3PnjBilan, lot3PnjMaxHp} from "./contenu-lot3-v142.mjs";
 import {lot3ArmeAdmise} from "./contenu-lot3-v142-epoque.mjs";
 
 const read = name => fs.readFileSync(new URL(name, import.meta.url), "utf8");
@@ -337,4 +338,115 @@ test("PNJ, sauvegarde : ancienne sauvegarde reprise sans PNJ, document falsifié
   const noPnj = JSON.parse(serializeRun(create(4, "weapon_m41a", "mission_survival")));
   noPnj.run.pnj = doc.run.pnj;
   assert.throws(() => restoreRun(JSON.stringify(noPnj)));
+});
+
+// ---- PNJ vulnérables (décision 48) ------------------------------------------------------------------
+const foeAt = (s, x, y, id) => { const e = addEnemy(s, "warrior", x, y); assert.ok(e); e.hp = 1e6; e.speed = 0; if (id) e.id = id; return e; };
+test("PNJ vulnérable : à l'abri tant qu'il attend, blessé au contact dès qu'il suit, mort = prime perdue et bilan", () => {
+  const R = LOT3_PNJ_RULES, def = LOT3_PNJ_BY_ID.pnj_colon_survivant;
+  const w = withPnj(def.id, "mission_extract");
+  assert.equal(w.pnj.hp, R.hp); assert.equal(lot3PnjMaxHp(def), R.hp);
+  foeAt(w, w.pnj.x, w.pnj.y);
+  for (let i = 0; i < 200; i++) { step(w); keep(w); }
+  assert.equal(w.pnj.hp, R.hp, "en attente : aucun dégât");
+  assert.equal(lot3PnjBilan(w)[1], def.name + " : jamais rejoint, aucune prime");
+  const s = contact(withPnj(def.id, "mission_extract"));
+  const e = foeAt(s, s.pnj.x, s.pnj.y), hit = Math.max(R.hurtMin, Math.round(e.damage * R.hurtFactor));
+  step(s); keep(s);
+  assert.equal(s.pnj.hp, R.hp - hit, "première blessure");
+  for (let i = 0; i < R.hitGap - 2; i++) { step(s); keep(s); s.pnj.x = e.x; s.pnj.y = e.y; }
+  assert.equal(s.pnj.hp, R.hp - hit, "délai entre deux blessures");
+  const live = restoreRun(serializeRun(s)); assert.deepEqual(live.pnj, s.pnj);
+  for (let i = 0; i < 6000 && s.pnj.state === "suit"; i++) { step(s); keep(s); s.pnj.x = e.x; s.pnj.y = e.y; }
+  assert.equal(s.pnj.state, "mort"); assert.equal(s.pnj.hp, 0);
+  assert.ok(s.events.some(ev => ev.text.includes("prime d'extraction est perdue")));
+  const score = s.chestRewards.score;
+  assert.equal(lot3PnjExtract(s), 0); assert.equal(s.chestRewards.score, score, "aucune prime pour un PNJ mort");
+  assert.match(lot3PnjBilan(s)[1], /mort en mission, prime d'extraction perdue/);
+  assert.equal(restoreRun(serializeRun(s)).pnj.state, "mort");
+  const frozen = {...s.pnj}; for (let i = 0; i < 30; i++) { step(s); keep(s); } assert.deepEqual(s.pnj, frozen, "un PNJ mort n'agit plus");
+  assert.equal(drawLot3Pnj({save() {}, restore() {}, translate() {}, beginPath() {}, moveTo() {}, lineTo() {}, stroke() {}, fillText() {}}, s), true);
+  assert.equal(lot3PnjBilan({pnj: {type: null, state: "absent"}}), null);
+  assert.match(lot3PnjBilan({pnj: {...s.pnj, state: "sauve"}})[1], new RegExp("prime de " + def.bonusScore));
+});
+
+test("PNJ vulnérable : une part seulement des ennemis le vise ; se cacher et paniquer réduisent l'exposition", () => {
+  const R = LOT3_PNJ_RULES, by = b => LOT3_PNJ.find(x => x.behavior === b && x.contracts.includes("mission_salvage"));
+  const s = contact(withPnj(by("suit").id)), k = s.pnj, at = (dx, id, type = "warrior") => ({x: k.x + dx, y: k.y, id, type});
+  assert.equal(lot3PnjLure(s, at(R.aggro - 5, R.share * 4)), k);
+  assert.equal(lot3PnjLure(s, at(R.aggro + 5, R.share * 4)), null, "trop loin");
+  for (let i = 1; i < R.share; i++) assert.equal(lot3PnjLure(s, at(20, R.share * 4 + i)), null, "les autres poursuivent le joueur");
+  assert.equal(lot3PnjLure(s, at(20, R.share, "queen")), null); assert.equal(lot3PnjLure(s, at(20, R.share, "hugger")), null);
+  assert.ok(R.hideAggro < R.panicAggro && R.panicAggro < R.aggro && R.hideFactor < 1 && R.panicSpeed > 1 && R.share >= 2);
+  const h = contact(withPnj(by("se_cache").id)), p = contact(withPnj(by("panique").id));
+  for (const [run, range] of [[h, R.hideAggro], [p, R.panicAggro]]) {
+    const q = dx => ({x: run.pnj.x + dx, y: run.pnj.y, id: R.share, type: "warrior"});
+    assert.equal(lot3PnjLure(run, q(range - 4)), run.pnj); assert.equal(lot3PnjLure(run, q(range + 4)), null, "exposition réduite");
+  }
+  const waiting = withPnj(by("suit").id);
+  assert.equal(lot3PnjLure(waiting, {x: waiting.pnj.x, y: waiting.pnj.y, id: R.share, type: "warrior"}), null, "en attente : jamais visé");
+  // Caché : la même griffe blesse moins qu'un PNJ qui suit à découvert.
+  const e = foeAt(h, h.pnj.x, h.pnj.y); step(h); keep(h);
+  assert.equal(R.hp - h.pnj.hp, Math.max(R.hurtMin, Math.round(e.damage * R.hurtFactor * R.hideFactor)));
+  assert.ok(R.hp - h.pnj.hp < Math.max(R.hurtMin, Math.round(e.damage * R.hurtFactor)));
+  // Panique : fuit plus vite que la marche normale.
+  walkAway(p, 6); const f = foeAt(p, p.pnj.x + 6, p.pnj.y); f.damage = 0;
+  let best = 0; for (let i = 0; i < 20; i++) { const o = {x: p.pnj.x, y: p.pnj.y}; step(p); keep(p); best = Math.max(best, far(p.pnj, o)); }
+  assert.ok(best > R.speed / TICK + 1e-6 && best <= R.speed * R.panicSpeed / TICK + 1e-6, "allure de fuite : " + best);
+});
+
+test("PNJ vulnérable : l'ennemi désigné marche vers le PNJ, son jumeau non désigné poursuit le joueur", () => {
+  const R = LOT3_PNJ_RULES, run = id => {
+    const s = contact(withPnj("pnj_colon_survivant", "mission_extract")), home = {x: s.pnj.x, y: s.pnj.y};
+    walkAway(s, 8);
+    const i = Math.floor(home.y / TILE) * COLS + Math.floor(home.x / TILE);
+    const j = s.nav.findIndex((v, n) => v === s.nav[i] + 2 && Math.hypot((n % COLS + .5) * TILE - home.x, (Math.floor(n / COLS) + .5) * TILE - home.y) <= 2 * TILE + 1);
+    assert.ok(j >= 0, "aucune case derrière le PNJ");
+    const e = addEnemy(s, "warrior", (j % COLS + .5) * TILE, (Math.floor(j / COLS) + .5) * TILE); assert.ok(e); e.hp = 1e6; e.id = id;
+    for (let n = 0; n < 240; n++) { step(s); keep(s); Object.assign(s.pnj, {...home, hp: R.hp, state: "suit"}); }
+    return far(e, home);
+  };
+  const lured = run(R.share * 50), free = run(R.share * 50 + 1);
+  assert.ok(lured < 40, "désigné resté à " + Math.round(lured) + " px du PNJ");
+  assert.ok(free > lured + 40, "non désigné à " + Math.round(free) + " px du PNJ");
+});
+
+test("PNJ allié combattant : le Marine isolé suit et tire sur l'ennemi visible le plus proche ; mort, il se tait", () => {
+  const R = LOT3_PNJ_RULES, def = LOT3_PNJ_BY_ID.pnj_marine_isole;
+  assert.equal(def.behavior, "combat"); assert.equal(def.coded, true); assert.equal(lot3PnjMaxHp(def), R.hpCombat);
+  const s = contact(withPnj(def.id, "mission_extract"));
+  assert.equal(s.pnj.hp, R.hpCombat);
+  const near = foeAt(s, s.pnj.x + 40, s.pnj.y), farther = foeAt(s, s.pnj.x - 90, s.pnj.y);
+  near.damage = 0; farther.damage = 0;
+  for (let i = 0; i < R.shotGap * 4 + 2; i++) { step(s); keep(s); }
+  const shots = 1e6 - near.hp;
+  assert.ok(shots > 0 && shots <= R.shotDamage * 5 * 3, "dégâts modestes : " + shots);
+  assert.equal(farther.hp, 1e6, "seul le plus proche est visé");
+  const quietRun = contact(withPnj(def.id, "mission_extract")), out = foeAt(quietRun, quietRun.pnj.x + R.shotRange + 60, quietRun.pnj.y);
+  out.damage = 0; quietRun.pnj.next = 0;
+  const calls = []; lot3PnjStep(quietRun, {move() {}, event() {}, heal() {}, clear: () => true, hurt: (_, e, n) => calls.push(n)});
+  assert.deepEqual(calls, [], "hors de portée : aucun tir");
+  out.x = quietRun.pnj.x + 50; lot3PnjStep(quietRun, {move() {}, event() {}, heal() {}, clear: () => false, hurt: (_, e, n) => calls.push(n)});
+  assert.deepEqual(calls, [], "ligne de tir coupée : aucun tir");
+  lot3PnjStep(quietRun, {move() {}, event() {}, heal() {}, clear: () => true, hurt: (_, e, n) => calls.push(n)});
+  assert.deepEqual(calls, [R.shotDamage]);
+  Object.assign(s.pnj, {state: "mort", hp: 0}); const hp = near.hp;
+  for (let i = 0; i < R.shotGap * 3; i++) { step(s); keep(s); }
+  assert.equal(near.hp, hp, "un allié mort ne tire plus");
+});
+
+test("PNJ vulnérable, médecin et sauvegarde : plus de soin après sa mort ; ancienne forme sans points de vie reprise", () => {
+  const R = LOT3_PNJ_RULES, m = contact(withPnj("pnj_medecin_colonie"));
+  Object.assign(m.pnj, {state: "mort", hp: 0}); m.p.hp = 50;
+  for (let i = 0; i < R.period + 5; i++) step(m);
+  assert.equal(m.p.hp, 50, "un médecin mort ne soigne plus");
+  const s = contact(withPnj("pnj_colon_survivant", "mission_extract")), doc = JSON.parse(serializeRun(s));
+  const old = structuredClone(doc); delete old.run.pnj.hp; delete old.run.pnj.hit;
+  const back = restoreRun(JSON.stringify(old));
+  assert.equal(back.pnj.state, "suit"); assert.ok(!Object.hasOwn(back.pnj, "hp"));
+  step(back);
+  assert.equal(back.pnj.hp, R.hp); assert.equal(back.pnj.hit, 0);
+  assert.equal(serializeRun(restoreRun(serializeRun(back))), serializeRun(back));
+  const bad = change => { const d = structuredClone(doc); change(d.run.pnj); assert.throws(() => restoreRun(JSON.stringify(d)), /PNJ/); };
+  bad(k => { k.hp = R.hp + 1; }); bad(k => { k.hp = 0; }); bad(k => { k.state = "mort"; }); bad(k => { k.hp = 1.5; }); bad(k => { k.hit = -1; }); bad(k => { delete k.hit; });
 });

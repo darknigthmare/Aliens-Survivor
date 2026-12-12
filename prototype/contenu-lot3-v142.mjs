@@ -120,9 +120,12 @@ export function drawLot3Arme(ctx, run) {
 // création originale sans nom propre. Aucun personnage nommé d'un film n'est repris.
 // Quatre familles (décision du propriétaire, 12 décembre) : survivants à secourir, alliés combattants,
 // personnel de service, humains neutres ou ambigus.
-// Comportements codés (`coded: true`, « tested ») : suit, se_cache, panique, soigne.
-// Comportements seulement inscrits (`coded: false`, « specified », absents du jeu) : combat, repare,
+// Comportements codés (`coded: true`, « tested ») : suit, se_cache, panique, soigne, combat.
+// Comportements seulement inscrits (`coded: false`, « specified », absents du jeu) : repare,
 // ravitaille, ambigu. Aucun mécanisme existant de core.mjs ne les porte à peu de frais.
+// PNJ VULNÉRABLES (décision 48 du propriétaire) : dès qu'il suit le joueur, le PNJ a des points de vie ;
+// une part des ennemis proches le prend pour cible et tout ennemi au contact le blesse. Mort, il ne
+// rapporte plus sa prime. Tant qu'il attend le contact, il reste à l'abri (aucune cible, aucun dégât).
 export const LOT3_PNJ_FAMILIES = Object.freeze({
   survivant: "Survivants à secourir",
   allie_combattant: "Alliés combattants",
@@ -131,15 +134,15 @@ export const LOT3_PNJ_FAMILIES = Object.freeze({
 });
 export const LOT3_PNJ_BEHAVIORS = Object.freeze({
   suit: "Suit le joueur après le contact",
-  se_cache: "Suit, mais reste immobile tant qu'un ennemi est proche",
-  panique: "Suit, mais fuit l'ennemi proche au lieu de suivre",
-  soigne: "Suit et rend quelques points de vie au joueur à intervalle, à courte distance",
-  combat: "Tirerait sur les ennemis aux côtés du joueur (non codé)",
+  se_cache: "Suit, mais reste immobile tant qu'un ennemi est proche : attire les ennemis de bien moins loin et encaisse moins",
+  panique: "Suit, mais fuit l'ennemi proche, plus vite qu'il ne marche, et attire les ennemis de moins loin",
+  soigne: "Suit et rend quelques points de vie au joueur à intervalle, à courte distance, tant qu'il vit",
+  combat: "Suit et tire sur l'ennemi visible le plus proche, avec des dégâts modestes",
   repare: "Remettrait en état une sentinelle ou une porte, à poste fixe (non codé)",
   ravitaille: "Rendrait des munitions au joueur, à poste fixe (non codé)",
   ambigu: "Resterait neutre ou deviendrait hostile selon l'approche du joueur (non codé)"
 });
-export const LOT3_PNJ_CODED = Object.freeze(["suit", "se_cache", "panique", "soigne"]);
+export const LOT3_PNJ_CODED = Object.freeze(["suit", "se_cache", "panique", "soigne", "combat"]);
 const n = (id, def) => Object.freeze({id: "pnj_" + id, canon: canonOf(def.source), individual: "ori", sourceStatus: "to_verify", verification: LOT3_VERIFY,
   hostile: false, coded: LOT3_PNJ_CODED.includes(def.behavior), rulesStatus: LOT3_PNJ_CODED.includes(def.behavior) ? "tested" : "specified",
   visualStatus: LOT3_VISUAL, ...def, contracts: Object.freeze([...def.contracts]), look: Object.freeze({...def.look, blockout: true})});
@@ -155,13 +158,13 @@ export const LOT3_PNJ = Object.freeze([
   n("survivant_sevastopol", {name: "Survivant neutre de Sévastopol", role: "Habitant de station à secourir", family: "survivant", source: "G14", work: "Alien: Isolation", era: "2137", behavior: "panique", bonusScore: 450,
     contracts: ["mission_salvage"], look: {shape: "cercle", body: "#7a6c5c", accent: "#d0c0a4"},
     note: "Rôle de jeu (habitants non hostiles de la station) ; individu original."}),
-  // ---- Alliés combattants (inscrits, non codés) ----------------------------------------------------------
-  n("marine_isole", {name: "Marine isolé", role: "Fusilier allié", family: "allie_combattant", source: "F86", work: "Aliens", era: "2179", behavior: "combat", bonusScore: 0,
-    contracts: [], look: {shape: "carre", body: "#6a7458", accent: "#d8dcc8"},
-    note: "Rôle de film (section de Marines) ; individu original. Non codé : dans aucun contrat."}),
-  n("garde_colonie", {name: "Garde armé de la colonie", role: "Colon armé allié", family: "allie_combattant", source: "ORI", work: "Création originale", era: "2179", behavior: "combat", bonusScore: 0,
-    contracts: [], look: {shape: "losange", body: "#8a7a58", accent: "#e0d4b0"},
-    note: "Rôle original. Non codé : dans aucun contrat."}),
+  // ---- Alliés combattants ------------------------------------------------------------------------------
+  n("marine_isole", {name: "Marine isolé", role: "Fusilier allié", family: "allie_combattant", source: "F86", work: "Aliens", era: "2179", behavior: "combat", bonusScore: 300,
+    contracts: ["mission_extract", "mission_salvage"], look: {shape: "carre", body: "#6a7458", accent: "#d8dcc8"},
+    note: "Rôle de film (section de Marines) ; individu original. Allié simple : suit et tire, sans ordre ni équipement."}),
+  n("garde_colonie", {name: "Garde armé de la colonie", role: "Colon armé allié", family: "allie_combattant", source: "ORI", work: "Création originale", era: "2179", behavior: "combat", bonusScore: 300,
+    contracts: ["mission_salvage"], look: {shape: "losange", body: "#8a7a58", accent: "#e0d4b0"},
+    note: "Rôle original. Même comportement d'allié simple que le Marine isolé."}),
   // ---- Personnel de service ----------------------------------------------------------------------------
   n("medecin_colonie", {name: "Médecin de colonie", role: "Personnel médical", family: "service", source: "ORI", work: "Création originale", era: "2179", behavior: "soigne", bonusScore: 600,
     contracts: ["mission_salvage"], look: {shape: "croix", body: "#e6ece8", accent: "#b03a3a"},
@@ -189,8 +192,17 @@ export const LOT3_PNJ = Object.freeze([
 export const LOT3_PNJ_IDS = Object.freeze(LOT3_PNJ.map(x => x.id));
 export const LOT3_PNJ_BY_ID = Object.freeze(Object.fromEntries(LOT3_PNJ.map(x => [x.id, x])));
 // Valeurs de prototype, non équilibrées. Distances en pixels, durées en pas (60 par seconde).
-export const LOT3_PNJ_RULES = Object.freeze({radius: 9, speed: 132, reach: 44, keep: 34, fear: 110, care: 70, period: 600, heal: 4, saveRange: 96, nearCells: 12, farCells: 40});
-export const LOT3_PNJ_STATES = Object.freeze(["attente", "suit", "sauve", "absent"]);
+// Vulnérabilité, TOUTES VALEURS PROVISOIRES : hp / hpCombat = points de vie (civil / allié combattant) ;
+// share = un ennemi sur `share` (par identifiant, sans tirage aléatoire) peut viser le PNJ ; aggro,
+// panicAggro, hideAggro = distance en deçà de laquelle cet ennemi le vise (normal, panique, caché) ;
+// touch = marge de contact ; hitGap = pas entre deux blessures ; hurtFactor = part des dégâts de
+// l'ennemi subie ; hideFactor = part subie en plus quand il est caché ; panicSpeed = allure de fuite ;
+// shotRange, shotGap, shotDamage = tir de l'allié combattant.
+export const LOT3_PNJ_RULES = Object.freeze({radius: 9, speed: 132, reach: 44, keep: 34, fear: 110, care: 70, period: 600, heal: 4, saveRange: 96, nearCells: 12, farCells: 40,
+  hp: 60, hpCombat: 90, share: 3, aggro: 150, panicAggro: 100, hideAggro: 48, touch: 4, hitGap: 60, hurtFactor: .4, hurtMin: 2, hideFactor: .5, panicSpeed: 1.3,
+  shotRange: 220, shotGap: 30, shotDamage: 4});
+export const LOT3_PNJ_STATES = Object.freeze(["attente", "suit", "sauve", "mort", "absent"]);
+export const lot3PnjMaxHp = def => def?.behavior === "combat" ? LOT3_PNJ_RULES.hpCombat : LOT3_PNJ_RULES.hp;
 const TILE = 32, COLS = 64, ROWS = 44, TICK = 60;
 
 export const lot3PnjFor = missionId => LOT3_PNJ.filter(x => x.coded && x.contracts.includes(missionId));
@@ -213,23 +225,47 @@ export function lot3PnjCreate(s, fits, type) {
   }
   if (!cells.length) return s.pnj = lot3PnjAbsent();
   const i = cells[(seed * 7 + 3) % cells.length];
-  return s.pnj = {type: def.id, x: (i % COLS + .5) * TILE, y: (Math.floor(i / COLS) + .5) * TILE, state: "attente", next: 0};
+  return s.pnj = {type: def.id, x: (i % COLS + .5) * TILE, y: (Math.floor(i / COLS) + .5) * TILE, state: "attente", next: 0, hp: lot3PnjMaxHp(def), hit: 0};
 }
 
-// Un pas. `api` = {move, event, heal} de core.mjs. Les ennemis ignorent le PNJ : il ne peut pas être blessé.
+// Cible d'un ennemi : renvoie le PNJ si CET ennemi le vise, sinon null (il poursuit alors le joueur).
+// Une part seulement des ennemis (un identifiant sur `share`), jamais la Reine ni un Facehugger, et
+// seulement de près : le joueur reste la cible principale. Se cacher ou paniquer réduit cette distance.
+export function lot3PnjLure(s, e) {
+  const k = s.pnj, def = LOT3_PNJ_BY_ID[k?.type], R = LOT3_PNJ_RULES;
+  if (!def || k.state !== "suit" || e.dead || e.id % R.share !== 0 || e.type === "queen" || e.type === "hugger" || e.type === "chestburster") return null;
+  const range = def.behavior === "se_cache" ? R.hideAggro : def.behavior === "panique" ? R.panicAggro : R.aggro;
+  return Math.hypot(e.x - k.x, e.y - k.y) < range ? k : null;
+}
+
+// Un pas. `api` = {move, event, heal, hurt, clear} de core.mjs (hurt = dégâts à un ennemi, clear = ligne dégagée).
 export function lot3PnjStep(s, api) {
   const k = s.pnj, def = LOT3_PNJ_BY_ID[k?.type];
   if (!def || (k.state !== "attente" && k.state !== "suit")) return;
   const R = LOT3_PNJ_RULES, p = s.p, d = Math.hypot(p.x - k.x, p.y - k.y);
+  if (k.hp === undefined) { k.hp = lot3PnjMaxHp(def); k.hit = 0; } // sauvegarde antérieure à la vulnérabilité
   if (k.state === "attente") {
-    if (d < R.reach) { k.state = "suit"; k.next = s.tick + R.period; api.event(s, def.name + " vous suit : menez cette personne jusqu'à l'extraction."); }
+    if (d < R.reach) { k.state = "suit"; k.next = s.tick + (def.behavior === "combat" ? R.shotGap : R.period); api.event(s, def.name + " vous suit : menez cette personne jusqu'à l'extraction."); }
     return;
   }
-  let threat = null, near = R.fear;
-  for (const e of s.enemies) { const q = Math.hypot(e.x - k.x, e.y - k.y); if (q < near) { near = q; threat = e; } }
-  let tx = null, ty = null;
-  if (threat && def.behavior === "se_cache") return;
-  if (threat && def.behavior === "panique") { tx = k.x * 2 - threat.x; ty = k.y * 2 - threat.y; }
+  let threat = null, near = R.fear, foe = null, reach = R.shotRange, striker = null;
+  for (const e of s.enemies) {
+    if (e.dead) continue;
+    const q = Math.hypot(e.x - k.x, e.y - k.y);
+    if (q < near) { near = q; threat = e; }
+    if (!striker && e.damage > 0 && q < e.r + R.radius + R.touch) striker = e;
+    if (def.behavior === "combat" && q < reach && s.tick >= k.next && api.clear?.(s.grid, k, e)) { reach = q; foe = e; }
+  }
+  const hidden = !!threat && def.behavior === "se_cache";
+  if (striker && s.tick >= k.hit) {
+    k.hp = Math.max(0, k.hp - Math.max(R.hurtMin, Math.round(striker.damage * R.hurtFactor * (hidden ? R.hideFactor : 1))));
+    k.hit = s.tick + R.hitGap;
+    if (k.hp === 0) { k.state = "mort"; api.event(s, def.name + " est mort : la prime d'extraction est perdue."); return; }
+  }
+  if (foe) { k.next = s.tick + R.shotGap; api.hurt?.(s, foe, R.shotDamage); }
+  let tx = null, ty = null, speed = R.speed;
+  if (hidden) return;
+  if (threat && def.behavior === "panique") { tx = k.x * 2 - threat.x; ty = k.y * 2 - threat.y; speed *= R.panicSpeed; }
   else if (d > R.keep) {
     tx = p.x; ty = p.y;
     const i = Math.floor(k.y / TILE) * COLS + Math.floor(k.x / TILE), here = s.nav?.[i] ?? -1;
@@ -238,7 +274,7 @@ export function lot3PnjStep(s, api) {
     }
   }
   if (tx !== null) {
-    const len = Math.hypot(tx - k.x, ty - k.y), pace = Math.min(len, R.speed / TICK);
+    const len = Math.hypot(tx - k.x, ty - k.y), pace = Math.min(len, speed / TICK);
     if (len > .5) api.move(s.grid, {get x() { return k.x; }, set x(v) { k.x = v; }, get y() { return k.y; }, set y(v) { k.y = v; }, r: R.radius}, (tx - k.x) / len * pace, (ty - k.y) / len * pace);
   }
   if (def.behavior === "soigne" && d < R.care && s.tick >= k.next) { k.next = s.tick + R.period; api.heal(s, R.heal); }
@@ -246,8 +282,10 @@ export function lot3PnjStep(s, api) {
 
 // Extraction : un PNJ qui suit et se tient près du point d'extraction est sauvé ; sa prime rejoint les
 // « données de score » des coffres (s.chestRewards.score), mécanisme existant lu par le bilan de partie.
+// Un PNJ mort ne rapporte rien : la prime est perdue.
 export function lot3PnjExtract(s, event) {
   const k = s.pnj, def = LOT3_PNJ_BY_ID[k?.type];
+  if (def && k.state === "mort") { event?.(s, def.name + " n'a pas survécu : aucune prime d'extraction."); return 0; }
   if (!def || k.state !== "suit" || !s.exit || Math.hypot(s.exit.x - k.x, s.exit.y - k.y) > LOT3_PNJ_RULES.saveRange) return 0;
   k.state = "sauve";
   if (s.chestRewards && Number.isSafeInteger(s.chestRewards.score)) s.chestRewards.score += def.bonusScore;
@@ -255,21 +293,51 @@ export function lot3PnjExtract(s, event) {
   return def.bonusScore;
 }
 
+// Ligne du bilan de fin de partie : [libellé, valeur], ou null sans PNJ dans la partie.
+export function lot3PnjBilan(s) {
+  const k = s?.pnj, def = LOT3_PNJ_BY_ID[k?.type];
+  if (!def) return null;
+  return ["Personne à secourir", def.name + " : " + (k.state === "sauve" ? "extraction réussie, prime de " + def.bonusScore + " points"
+    : k.state === "mort" ? "mort en mission, prime d'extraction perdue"
+    : k.state === "suit" ? "resté hors du point d'extraction, aucune prime" : "jamais rejoint, aucune prime")];
+}
+
 // Sauvegarde : forme stricte, type admis par le contrat, position dans la carte.
 export function lot3PnjValid(k, missionId) {
-  if (!k || typeof k !== "object" || Array.isArray(k) || Object.keys(k).sort().join() !== "next,state,type,x,y") return false;
+  // Deux formes admises : l'ancienne (sans points de vie, antérieure à la vulnérabilité) et l'actuelle.
+  const keys = k && typeof k === "object" && !Array.isArray(k) ? Object.keys(k).sort().join() : "";
+  if (keys !== "next,state,type,x,y" && keys !== "hit,hp,next,state,type,x,y") return false;
+  const old = keys === "next,state,type,x,y";
+  if (old && k.state === "mort") return false;
+  if (!old) {
+    const max = lot3PnjMaxHp(LOT3_PNJ_BY_ID[k.type]);
+    if (k.state === "absent" || !Number.isSafeInteger(k.hp) || k.hp < 0 || k.hp > max || !Number.isSafeInteger(k.hit) || k.hit < 0 || (k.hp === 0) !== (k.state === "mort")) return false;
+  }
   if (!LOT3_PNJ_STATES.includes(k.state) || !Number.isSafeInteger(k.next) || k.next < 0 || !Number.isFinite(k.x) || !Number.isFinite(k.y)) return false;
   if (k.state === "absent") return k.type === null && k.x === 0 && k.y === 0 && k.next === 0;
   return lot3PnjFor(missionId).some(x => x.id === k.type) && k.x > 0 && k.y > 0 && k.x < COLS * TILE && k.y < ROWS * TILE;
 }
 
-// Tracé BLOCKOUT : forme pleine simple et anneau de contact tant que le PNJ attend.
+// Tracé BLOCKOUT : forme pleine simple, anneau de contact tant que le PNJ attend, jauge de vie quand il
+// suit, trait de tir de l'allié combattant, croix grise à l'endroit où il est mort.
 export function drawLot3Pnj(ctx, s) {
   const k = s?.pnj, def = LOT3_PNJ_BY_ID[k?.type];
-  if (!def || (k.state !== "attente" && k.state !== "suit")) return false;
+  if (!def || (k.state !== "attente" && k.state !== "suit" && k.state !== "mort")) return false;
   const r = LOT3_PNJ_RULES.radius, L = def.look;
   ctx.save();
   ctx.translate(k.x, k.y);
+  if (k.state === "mort") {
+    ctx.beginPath(); ctx.moveTo(-r, -r); ctx.lineTo(r, r); ctx.moveTo(r, -r); ctx.lineTo(-r, r);
+    ctx.strokeStyle = "#8a9096"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = "#8a9096"; ctx.font = "9px monospace"; ctx.textAlign = "center"; ctx.fillText("PERDU", 0, -r - 6);
+    ctx.restore();
+    return true;
+  }
+  if (def.behavior === "combat" && k.state === "suit" && Number.isFinite(s.tick) && k.next - s.tick > LOT3_PNJ_RULES.shotGap - 5) {
+    let foe = null, best = LOT3_PNJ_RULES.shotRange;
+    for (const e of s.enemies ?? []) { const q = Math.hypot(e.x - k.x, e.y - k.y); if (!e.dead && q < best) { best = q; foe = e; } }
+    if (foe) { ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(foe.x - k.x, foe.y - k.y); ctx.strokeStyle = L.accent; ctx.lineWidth = 1; ctx.stroke(); }
+  }
   ctx.beginPath();
   if (L.shape === "cercle") ctx.arc(0, 0, r, 0, Math.PI * 2);
   else if (L.shape === "losange") { ctx.moveTo(0, -r * 1.2); ctx.lineTo(r, 0); ctx.lineTo(0, r * 1.2); ctx.lineTo(-r, 0); ctx.closePath(); }
@@ -279,7 +347,12 @@ export function drawLot3Pnj(ctx, s) {
   ctx.strokeStyle = L.accent; ctx.lineWidth = 2; ctx.stroke();
   if (k.state === "attente") { ctx.beginPath(); ctx.arc(0, 0, LOT3_PNJ_RULES.reach, 0, Math.PI * 2); ctx.lineWidth = 1; ctx.stroke(); }
   ctx.fillStyle = "#e8eef2"; ctx.font = "9px monospace"; ctx.textAlign = "center";
-  ctx.fillText(k.state === "attente" ? "À SECOURIR" : "PNJ", 0, -r - 6);
+  ctx.fillText(k.state === "attente" ? "À SECOURIR" : def.behavior === "combat" ? "ALLIÉ" : "PNJ", 0, -r - 6);
+  if (k.state === "suit" && Number.isFinite(k.hp)) {
+    const max = lot3PnjMaxHp(def);
+    ctx.fillStyle = "#30363c"; ctx.fillRect(-r, r + 3, r * 2, 3);
+    ctx.fillStyle = k.hp * 3 < max ? "#c0503a" : "#6ab06a"; ctx.fillRect(-r, r + 3, r * 2 * Math.max(0, Math.min(1, k.hp / max)), 3);
+  }
   ctx.restore();
   return true;
 }
@@ -314,7 +387,7 @@ export function lot3Registry() {
     },
     pnj: {
       mechanism: {new: true, module: "prototype/contenu-lot3-v142.mjs", status: "ORI_GAMEPLAY",
-        note: "Un PNJ par partie, placé par la graine sans tirage aléatoire. Contact, suite, extraction, prime de score. Les ennemis l'ignorent : il ne peut pas être blessé."},
+        note: "Un PNJ par partie, placé par la graine sans tirage aléatoire. Contact, suite, extraction, prime de score. Vulnérable dès qu'il suit : points de vie, une part des ennemis proches le vise, tout ennemi au contact le blesse ; mort, la prime est perdue et le bilan le dit. Tant qu'il attend le contact, il reste à l'abri. Valeurs provisoires."},
       families: LOT3_PNJ_FAMILIES, behaviors: LOT3_PNJ_BEHAVIORS, codedBehaviors: LOT3_PNJ_CODED, rules: LOT3_PNJ_RULES,
       entries: LOT3_PNJ.map(x => ({
         id: x.id, name: x.name, role: x.role, family: x.family, hostile: x.hostile, source: x.source, work: x.work, era: x.era,

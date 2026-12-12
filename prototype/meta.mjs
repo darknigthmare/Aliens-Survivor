@@ -6,6 +6,7 @@ import {cleanOperation} from "./operation-stats.mjs";
 import {SAS_DEFENSE} from "./success-stats.mjs";
 import {usesDoorPressure} from "./door-pressure.mjs";
 import {DEFAULT_DIFFICULTY,difficultyDefinition,difficultyOf} from "./difficulty.mjs";
+import {butinCredits} from "./survie-butin-v143.mjs";
 import {newProgression,validProgression,recordProgress,rainUnlocked,hasLegacyAccess} from "./progression.mjs";
 export {CHAPTERS,chapterForMission,chapterUnlocked,missionAccess,profileAccessReason,worldAccess,recordProgress,hasLegacyAccess,isLegacyAccess} from "./progression.mjs";
 // Méta-progression du prototype v1.23 (bible 22, BL-COH-07).
@@ -204,6 +205,7 @@ export function runScore(s) {
   const score=(s.stats?.tier ?? s.kills) + objectives(s) * 500 + (s.state === "won" ? 2000 : 0) + Math.round(seconds(s) * 10 * (1 + ALERT.score * alertOf(s)));
   return Math.round(score*difficultyOf(s).score)+(s.chestRewards?.score??0);
 }
+import {ordresCredits} from "./survie-ordres-v143.mjs";
 export function runCredits(s) {
   if(isEndless(s.missionId))return 0;
   // Le défi quotidien ne rapporte qu'un score (22 §1 : seed partagée, classement local).
@@ -212,7 +214,7 @@ export function runCredits(s) {
   // Convoi APC (v1.24) : crédits ×1,2 pour une partie de 40 min.
   const convoy = s.missionId === "mission_survival_apc" ? 1.2 : 1;
   const multiplier=(s.state==="won"?2:1)*convoy;
-  return Math.floor((s.state === "won" ? base * 2 : base) * (1 + ALERT.credits * alertOf(s)) * convoy+dynamicCreditUnits(s)*ALERT.credits*multiplier)+(isHunt(s.missionId)&&s.state==="won"?HUNT.victoryCredits:0)+(s.chestRewards?.credits??0);
+  return ordresCredits(s,Math.floor((s.state === "won" ? base * 2 : base) * (1 + ALERT.credits * alertOf(s)) * convoy+dynamicCreditUnits(s)*ALERT.credits*multiplier)+(isHunt(s.missionId)&&s.state==="won"?HUNT.victoryCredits:0)+(s.chestRewards?.credits??0)+butinCredits(s)); // v1.43 : ordres de la Compagnie, plaques d'identité
 }
 const hasWeapon = (s, id) => s.weaponId === id || s.supportWeapons?.some(w => w.weaponId === id);
 const weaponRank = (s, id) => s.weaponId === id ? s.p.rank : s.supportWeapons?.find(w => w.weaponId === id)?.rank ?? 0;

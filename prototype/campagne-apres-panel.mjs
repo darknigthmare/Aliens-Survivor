@@ -1,5 +1,5 @@
 // BL-LORE-16 — Panneau de la campagne « Après » : écran de lancement (mode de mort, difficulté)
-// et bilan de sortie par équipier. Seul module de la campagne qui touche au DOM ; les textes et
+// bilan de sortie par équipier, et bilan final de campagne après la dernière sortie. Seul module de la campagne qui touche au DOM ; les textes et
 // les choix viennent de campagne-apres-v142.mjs (fonctions pures, testées sous Node).
 // Modèle : panneau de la campagne de Hadley (expedition-career.mjs). Aucun visuel nouveau.
 import {apresChoices} from "./campagne-apres-v142.mjs";
@@ -53,6 +53,18 @@ export function apresConsole(onLaunch,onNext){
         item.append(element("strong",m.name),element("span",m.label));
         return item;
       }));
+      // Dernière sortie accomplie : compte rendu de campagne, une ligne par paragraphe, puis l'état
+      // de chaque équipier en fin de campagne.
+      const final=view.final??null;
+      $("final").hidden=!final;
+      const roll=element("ul","");
+      roll.replaceChildren(...(final?.team??[]).map(m=>{
+        const item=element("li","");
+        item.dataset.state=m.state;
+        item.append(element("strong",m.name),element("span",m.label));
+        return item;
+      }));
+      $("final").replaceChildren(...(final?[element("h3",final.title),...final.lines.map(line=>element("p",line)),roll]:[]));
       $("go").hidden=!view.next;$("go").textContent=view.next;
       show("bilan");
     }

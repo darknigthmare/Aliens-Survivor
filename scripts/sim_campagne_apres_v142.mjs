@@ -1,5 +1,5 @@
 // node scripts/sim_campagne_apres_v142.mjs
-// Pilote scripté de la campagne « Après » : il enchaîne les trois sorties par les commandes du
+// Pilote scripté de la campagne « Après » : il enchaîne les quatre sorties par les commandes du
 // jeu (déplacement, Interagir, cartes de niveau, ordre de rassemblement). Aucun objectif, aucune
 // position, aucune santé n'est injecté. La sauvegarde est écrite puis relue à chaque étape.
 import assert from "node:assert/strict";
@@ -8,6 +8,7 @@ import {chooseHorde} from "../prototype/world-horde.mjs";
 import {chooseChest} from "../prototype/world-rewards.mjs";
 import {interact,nearbyAction,nextGoal,routePortal,stepWorld,operationsLinked} from "../prototype/world-engine.mjs";
 import {commandSquad,squadSummary} from "../prototype/world-squad.mjs";
+import {APRES_WORLDS} from "../prototype/world-apres.mjs";
 import {APRES_KEY,beginApres,advanceApres,apresReport,apresFinished,readApres,writeApres} from "../prototype/campagne-apres-v142.mjs";
 
 export function memoryStorage(){
@@ -17,7 +18,7 @@ export function memoryStorage(){
 const round=n=>+n.toFixed(2);
 
 // « stopAfter » arrête le pilote après ce nombre de sorties accomplies (pour les tests).
-export function apresTour(hz=60,{death="normal",difficulty="colonial",crew=3,stopAfter=3,storage=memoryStorage()}={}){
+export function apresTour(hz=60,{death="normal",difficulty="colonial",crew=3,stopAfter=APRES_WORLDS.length,storage=memoryStorage()}={}){
   const route={hz,death,difficulty,crew,sorties:[],restores:0};
   let s=beginApres({death,difficulty}),world,baseline=storage.getItem(APRES_KEY);
   assert.ok(s,"Lancement refusé");

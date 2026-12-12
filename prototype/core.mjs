@@ -32,6 +32,7 @@ import {isOperation,newOperationStats} from "./operation-stats.mjs";
 import {emptyRules,validRules,rulesAllowKit,has as hasDirective,initialXpFactor,newDropXpFactor,spawnFactor,damageFactor,reloadFactor,eggCapFactor,INCENDIARY,TRACKERS} from "./rules.mjs";
 import {heroState,heroDefinition,triggerHero,heroDamageFactor,heroIntervalFactor,heroSpeedFactor,heroEnemySpeedFactor,heroRadar,heroDamageTakenFactor,heroAcidImmune,heroBlastFactor,heroRangeFactor,heroReloadFactor,heroXpFactor,heroRegen,heroActive} from "./heroes.mjs";
 import {SURVIVAL_APC_MISSION,isSurvival,survivalTimeline,survivalEliteTimes} from "./survival.mjs";
+import {v143Creer,v143Step} from "./survie-evenements-v143.mjs";import {ordreEnAttente,ordreFacteur} from "./survie-ordres-v143.mjs"; // v1.43 : événements annoncés, ordres de la Compagnie
 import {survivalOffers} from "./survival-offers.mjs";
 import {SURVIVAL_MISSION,SURVIVAL,SURVIVAL_ELITE_TIMES,RUN_MISSIONS,singleContinuity,survivalNeeded,survivalSpawnInterval,survivalDropXp,f86Type,survivalPackSize,survivalEliteCount,AMBUSH,NEST_FROM,ENRAGE,CRATE,SURVIVAL_ENEMY_CAP,eggCap} from "./survival.mjs";
 import {generateSector,buildSector,moduleSpawnPoints,moduleVents,nestRooms} from "./survival-sector.mjs";
@@ -41,7 +42,9 @@ import {ROSTER_STATS,isRoster,rosterRuntime,rosterConcealed,rosterHurtFactor,ste
 import {NEW_WEAPON_DEFS} from "./franchise-arsenal.mjs";
 import {ARMES_V142_DEFS} from "./armes-v142.mjs";
 import {LOT2_ARMES_DEFS,lot2ArchiveType} from "./contenu-lot2-v142.mjs";
-import {LOT3_ARMES_DEFS,lot3ArchiveType,lot3PnjCreate,lot3PnjStep,lot3PnjExtract} from "./contenu-lot3-v142.mjs";
+import {montageTient,montagesTenus,appliquerMontage} from "./montages-v143.mjs"; // montages de terrain v1.43
+import {LOT3_ARMES_DEFS,lot3ArchiveType,lot3PnjCreate,lot3PnjStep,lot3PnjExtract,lot3PnjLure} from "./contenu-lot3-v142.mjs";
+import {survieV143Creer,butinImpact,survieV143Step} from "./survie-butin-v143.mjs"; // v1.43 : casiers à butin, purge létale, mitraillage
 import {factionSquadFor,spawnFactionSquad} from "./archetypes-v142.mjs";
 import {crewAllowedIn,weaponAllowedIn,starterWeapon} from "./survival.mjs";
 export const EGG_HATCH_TICKS = 75;
@@ -489,7 +492,8 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
     if(backup!==weaponId && equipWeapon(s,backup)) s.supportWeapons.find(w=>w.weaponId===backup).rank=BACKUP_RANK;
   }
   if (s.rules?.directives.includes("escouade")) placeSentry(s,0);
-  rebuildNav(s);lot3PnjCreate(s,fits);return s; // troisième lot : PNJ à secourir, placé sans tirage aléatoire
+  s.v143=v143Creer(s,options); // v1.43 : null sans l'option evenementsV143
+  rebuildNav(s);lot3PnjCreate(s,fits);survieV143Creer(s,fits);return s; // troisième lot : PNJ à secourir, placé sans tirage aléatoire
 }
 export const BACKUP_RANK=3;
 export const BISHOP_BACKUP="weapon_sentry";
@@ -620,12 +624,12 @@ export const weaponMagazine=(s,id)=>{
 };
 export function syncWeaponMagazines(s){
   s.p.mag=weaponMagazine(s,s.weaponId);s.p.ammo=Math.min(s.p.ammo,s.p.mag);
-  for(const item of s.supportWeapons){item.mag=weaponMagazine(s,item.weaponId);item.ammo=Math.min(item.ammo,item.mag);}
+  for(const item of [...s.supportWeapons,...montagesTenus(s)]){item.mag=weaponMagazine(s,item.weaponId);item.ammo=Math.min(item.ammo,item.mag);}
 }
 export function healPlayer(s,amount,record=false){
   if(s.p.hp<=0||!Number.isFinite(amount)||amount<=0)return 0;
   const before=s.p.hp;
-  s.p.hp=Math.min(s.p.maxHp,s.p.hp+healingAmount(s,amount));
+  s.p.hp=Math.min(s.p.maxHp,s.p.hp+healingAmount(s,amount)*ordreFacteur(s,"soins"));
   const received=s.p.hp-before;
   if(record&&s.stats)s.stats.healed+=received;
   return received;
@@ -653,7 +657,7 @@ export function tryRicochet(s,b,previousX,previousY){
 export function equipWeapon(s,id){
   if (s.missionId===SEEGSON_MISSION) return false;
   if(s.state!=="run"&&s.state!=="upgrade")return false;
-  if(!Object.hasOwn(WEAPON_DEFS,id)||id===s.weaponId||s.supportWeapons.some(w=>w.weaponId===id)||1+s.supportWeapons.length>=SLOT_CAP)return false;
+  if(!Object.hasOwn(WEAPON_DEFS,id)||id===s.weaponId||s.supportWeapons.some(w=>w.weaponId===id)||montageTient(s,id)||1+s.supportWeapons.length>=SLOT_CAP)return false;
   const mag=weaponMagazine(s,id);s.supportWeapons.push({weaponId:id,rank:1,mag,ammo:mag,reload:0,cooldown:0,angle:0,evolved:false,...(id==="weapon_f44aa" ? {lockId:0} : {})});return true;
 }
 export function raisePassive(s,id){
@@ -675,7 +679,7 @@ export function upgradeOffers(s,previous=[]){
   if (s.missionId===SEEGSON_MISSION) return Object.keys(SEEGSON_UPGRADES);
   if(buildAtMaximum(s))return chestRewardOptions(s);
   const primary=WEAPON_DEFS[s.weaponId].passive,others=[];
-  for(const id of Object.keys(WEAPON_DEFS))if(id!==s.weaponId&&weaponAllowedIn(s.missionId,id)){
+  for(const id of Object.keys(WEAPON_DEFS))if(id!==s.weaponId&&!montageTient(s,id)&&weaponAllowedIn(s.missionId,id)){
     const item=s.supportWeapons.find(w=>w.weaponId===id);
     if(item){if(item.rank<8)others.push("rank:"+id);}
     else if(s.supportWeapons.length+1<SLOT_CAP)others.push("equip:"+id);
@@ -956,6 +960,7 @@ export function openSurvivalChest(s,i){
   if(!Number.isInteger(i)||dist(s.p,chest)>=48||!clearLine(s.grid,s.p,chest))return false;
   const ids=eligibleEvolutions(s),box={x:chest.x,y:chest.y,kind:chest.kind??"elite"};
   s.chests.splice(i,1);
+  if(!ids.length&&appliquerMontage(s,event)){finishChest(s,box);return true;} // montage de terrain : après les évolutions, avant les rangs
   if(ids.length===1){const evolved=applyEvolution(s,ids[0]);if(evolved)finishChest(s,box);return evolved;}
   if(ids.length>1){s.pendingChest={...box,type:"evolution",page:0};s.state="upgrade";s.offers=chestChoiceOptions(s);event(s,"Coffre : choisissez une évolution.");return true;}
   const hasRoom=s.p.rank<8||s.supportWeapons.some(w=>w.rank<8);
@@ -1743,7 +1748,7 @@ function finishChestStep(s){
   stepExtractionHold(s,canExtract(s));
 }
 export function step(s,input={}){
-  if(s.state!=="run"||s.paused)return;
+  if(s.state!=="run"||s.paused||ordreEnAttente(s))return; // v1.43 : un ordre en attente fige le moteur
   // Reopening a deferred choice is a UI action, before advancing any timers.
   if(input.interact){
     const chest=deferredChest(s);
@@ -1795,11 +1800,12 @@ export function step(s,input={}){
   }
   if (s.missionId===BETTY_MISSION && s.state==="run") stepBetty(s,input.interact);
   if (s.closed && s.state==="run") stepClosedMap(s,input.interact,CLOSED_API);
-  if (s.pnj) lot3PnjStep(s,{move,event,heal:healPlayer}); // troisième lot : PNJ à secourir
+  if (s.pnj) lot3PnjStep(s,{move,event,heal:healPlayer,hurt:hurtEnemy,clear:clearLine}); // troisième lot : PNJ à secourir, vulnérable
   if(s.state==="upgrade"){finishChestStep(s);return;}
   const station=s.missionId===SEEGSON_MISSION;
   if (station) stationStep(s,input,clearLine,restoreGrid);
   const lureNav=stepNoisemaker(s);
+  if(s.v143)v143Step(s,{addEnemy,plafond:enemyCap(s.missionId),libre:(x,y,type)=>fits(s.grid,x,y,stats[type].r)&&s.nav[cell(x,y)]>=0}); // v1.43
   const seconds=s.tick/TICK;
   const eggDrill = s.missionId === "mission_egg_drill";
   const sentryDrill = s.missionId === "mission_sentry_drill";
@@ -1890,6 +1896,7 @@ export function step(s,input={}){
   syncFlareOrbits(s,point=>floor(s.grid,point.x,point.y)&&clearLine(s.grid,p,point));
   if (!station) fireWeapon(s,s.weaponId,p,s.evolved,!!input.reload);
   for(const item of s.supportWeapons)fireWeapon(s,item.weaponId,item,item.evolved);
+  for(const item of montagesTenus(s))fireWeapon(s,item.weaponId,item,item.evolved); // armes montées : tirent sans occuper d'emplacement
   if(corrodeSentries(s,passiveRank(s,"passive_circuits"),(a,b)=>clearLine(s.grid,a,b)))event(s,"Une sentinelle a cédé sous l’acide.");
   s.sentries=s.sentries.filter(t=>t.ammo>0&&t.expires>s.tick);
   for (const turret of s.sentries) trackAndFireSentry(s, turret);
@@ -1897,6 +1904,7 @@ export function step(s,input={}){
   for(let bi=0;bi<projectileCount;bi++){const b=s.bullets[bi];if(b.life<=0)continue;const px=b.x,py=b.y;b.x+=b.vx/TICK;b.y+=b.vy/TICK;b.life--;
     if(b.kind==="grenade"){if(!floor(s.grid,b.x,b.y)){b.x=px;b.y=py;b.life=0;}if(s.enemies.some(e=>!e.dead&&dist(b,e)<e.r+3))b.life=0;if(b.life<=0)explode(s,b);continue;}
     if(!floor(s.grid,b.x,b.y)){signalField(s,"metal",px,py,Math.atan2(b.vy,b.vx));if(tryRicochet(s,b,px,py))continue;b.life=0;continue;}
+    if(s.butin)butinImpact(s,b,event); // v1.43 : un projectile entame un casier sans être arrêté
     for(const e of s.enemies)if(!e.dead&&dist(b,e)<e.r+3&&!(b.hitIds||[]).includes(e.id)){signalField(s,e.type==="security_synth"?"metal":"acid",e.x,e.y,Math.atan2(b.vy,b.vx));hurtEnemy(s,e,b.damage,{x:e.x-b.vx,y:e.y-b.vy},b.sourceWeapon);if(b.kind==="fragment"&&e.dead&&s.stats)s.stats.explosive++;if(b.pierce>0){b.pierce--;b.hitIds.push(e.id);}else b.life=0;break;}
   }
   s.bullets=s.bullets.filter(b=>b.life>0);
@@ -2279,6 +2287,7 @@ export function step(s,input={}){
       }
     }
     if(closedBulkhead&&e.type==="warrior"&&pressingDoor(s,e,bulkheadDefs,bulkheadVisible)&&!clearLine(s.grid,e,dest))dest=e;
+    if(s.pnj){const lure=lot3PnjLure(s,e);if(lure&&pathClear(s.grid,e,lure,e.r))dest=lure;} // PNJ vulnérable : une part des ennemis proches le vise
     if(!pathClear(s.grid,e,dest,e.r)){
       const i=cell(e.x,e.y);
       let nav=investigates?lureNav:e.r>16?s.navLarge:s.nav;
@@ -2377,6 +2386,7 @@ export function step(s,input={}){
   if(s.tick%20===0&&!heroAcidImmune(s)&&!acidShieldActive(s)&&s.acid.some(a=>dist(a,p)<a.r+p.r&&clearLine(s.grid,a,p))){
     recordAcidTaken(s,damage(s,Math.max(1,3-Math.floor(passiveRank(s,"passive_filter")/2)),"acid"));
   }
+  if(s.butin)survieV143Step(s,{event,heal:healPlayer,hurt:hurtEnemy,clearLine,sync:syncCounterfire}); // v1.43 : ramassages, mitraillage, onde de purge
   if(s.drops.length)collectSamples(s,SAMPLE.reach*(1+permanentBonus(s,"magnet"))*pickupFactor(s),longRun,TICK,clearLine);
   if(s.state==="dead"){finishDeadStep(s);return;}
   stepSasDefense(s,bulkheadDefs,(a,b)=>clearLine(s.grid,a,b));

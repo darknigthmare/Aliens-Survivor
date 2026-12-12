@@ -32,7 +32,7 @@ const HADLEY_WORLDS = new Set(["hadley", "hadley-horde"]);
 // Retourne null quand aucun cadre n'est décidé (par exemple le Transit de Sévastopol, G14).
 export function missionFrame({mission = null, world = null, campaign = false} = {}) {
   if (typeof world === "string" && world) {
-    if (/^apres-[1-3]$/.test(world)) return FRAMES.after;
+    if (/^apres-[1-4]$/.test(world)) return FRAMES.after;
     if (!HADLEY_WORLDS.has(world)) return FRAMES.simulation;
     return campaign && world === "hadley" ? FRAMES.before : FRAMES.film;
   }

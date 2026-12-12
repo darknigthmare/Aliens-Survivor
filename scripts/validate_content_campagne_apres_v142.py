@@ -80,7 +80,7 @@ def main():
 
     ids = []
     sectors = doc["sectors"]
-    check(isinstance(sectors, list) and len(sectors) == 3, "trois secteurs attendus")
+    check(isinstance(sectors, list) and len(sectors) == 4, "quatre secteurs attendus")
     sector_ids = set()
     for i, z in enumerate(sectors if isinstance(sectors, list) else []):
         where = f"secteur {i + 1}"
@@ -118,7 +118,7 @@ def main():
         check(seen == sector_ids, "secteurs non reliés entre eux")
 
     sorties = doc["sorties"]
-    check(isinstance(sorties, list) and len(sorties) == 3, "trois sorties attendues")
+    check(isinstance(sorties, list) and len(sorties) == 4, "quatre sorties attendues")
     paliers = []
     for i, m in enumerate(sorties if isinstance(sorties, list) else []):
         where = f"sortie {i + 1}"
@@ -191,13 +191,18 @@ def main():
     check(doc.get("save", {}).get("version") == 2 and "APRES_VERSION=2" in campaign, "version de sauvegarde : 2 attendue, dans le registre et le code")
     check(doc.get("save", {}).get("version_1") == "migrée" and "migrateV1" in campaign
           and (ROOT / "prototype" / "world-apres-v1.mjs").is_file(), "migration des sauvegardes de version 1 absente")
+    # Quatrième sortie et bilan final : même format de sauvegarde, cadre admis, bilan codé et décrit.
+    check(doc.get("save", {}).get("sorties") and "apres-[1-4]" in frame, "quatrième sortie : cadre ou note de sauvegarde absents")
+    check(doc["rules"].get("final_report") and "export function apresFinal" in campaign, "bilan final de campagne absent")
     tested = doc["status"] == "tested" or any(isinstance(x, dict) and x.get("status") == "tested" for x in sectors + sorties)
     if tested:
         proof = code.get("prototype/campagne-apres-v142.test.mjs", "")
         for needle, label in [("apresTour(", "pilote scripté"), ("Mort définitive", "test de mort"),
                               ("sauvegardes fabriquées", "refus des sauvegardes fabriquées"),
                               ("Anciennes sauvegardes (version 1)", "migration des anciennes sauvegardes"),
-                              ("Point à tenir", "point à tenir"), ("quatre difficultés", "pilote dans les quatre difficultés")]:
+                              ("Point à tenir", "point à tenir"), ("quatre difficultés", "pilote dans les quatre difficultés"),
+                              ("Bilan final de campagne", "bilan final de campagne"),
+                              ("version 2 à trois sorties", "relecture des sauvegardes à trois sorties")]:
             check(needle in proof, f"statut tested sans preuve : {label}")
         check("readApres(storage)" in code.get("scripts/sim_campagne_apres_v142.mjs", ""),
               "statut tested sans relecture de sauvegarde dans le pilote")
@@ -210,4 +215,4 @@ if __name__ == "__main__":
         for message in errors:
             print(" - " + message)
         sys.exit(1)
-    print("PASS content-campagne-apres v1.42 : 3 secteurs, 3 sorties à 4 objectifs, point à tenir, élite, escouade originale, statuts et code concordants")
+    print("PASS content-campagne-apres v1.42 : 4 secteurs, 4 sorties à 4 objectifs, point à tenir, élite, bilan final, escouade originale, statuts et code concordants")

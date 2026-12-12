@@ -1,0 +1,73 @@
+{
+  "version": "1.43",
+  "feature": "montages de terrain",
+  "module": "prototype/montages-v143.mjs",
+  "notes": "Union de deux armes déjà présentes en une, qui libère un emplacement d'arme. Chaque montage est une création originale de jeu, un bricolage de terrain sans désignation militaire ; les armes réunies sont de la même époque et de la même sphère. Valeurs provisoires, non équilibrées. Aucun visuel propre.",
+  "balance_status": "not_measured_with_players",
+  "productionReady": false,
+  "provisional": true,
+  "rule": {
+    "rank": 8,
+    "trigger": "coffre ouvert, les deux armes tenues au rang maximum",
+    "priority": "une évolution admissible passe avant un montage",
+    "effect": "l'arme montée quitte les emplacements et continue de tirer ; un emplacement d'arme est libéré",
+    "statBonus": false,
+    "random": false
+  },
+  "entries": [
+    {
+      "id": "montage_impulsion_lance_grenades",
+      "name": "Montage de terrain : fusil à impulsion et lance-grenades à pompe",
+      "parts": [
+        "weapon_m41a",
+        "weapon_u1_launcher"
+      ],
+      "sphere": "Marines coloniaux",
+      "era": "2179",
+      "source": "F86",
+      "canon": "ori",
+      "status": "ORI_GAMEPLAY",
+      "provisional": true,
+      "note": "Le lance-grenades est sanglé sous le fusil : les deux tirent, un seul emplacement est occupé.",
+      "rules_status": "tested",
+      "visual_status": "none_blockout",
+      "productionReady": false
+    },
+    {
+      "id": "montage_incinerateur_fusil_pompe",
+      "name": "Montage de terrain : incinérateur et fusil à pompe",
+      "parts": [
+        "weapon_m240",
+        "weapon_ithaca37"
+      ],
+      "sphere": "Marines coloniaux",
+      "era": "2179",
+      "source": "F86",
+      "canon": "ori",
+      "status": "ORI_GAMEPLAY",
+      "provisional": true,
+      "note": "Le fusil à pompe est fixé le long du réservoir : flamme de près, chevrotine en appoint.",
+      "rules_status": "tested",
+      "visual_status": "none_blockout",
+      "productionReady": false
+    },
+    {
+      "id": "montage_pistolet_couteau",
+      "name": "Montage de terrain : pistolet d'appoint et couteau de combat",
+      "parts": [
+        "weapon_backup_pistol",
+        "weapon_combat_knife"
+      ],
+      "sphere": "Marines coloniaux",
+      "era": "2179",
+      "source": "F86",
+      "canon": "ori",
+      "status": "ORI_GAMEPLAY",
+      "provisional": true,
+      "note": "Le couteau est ligaturé sous le canon du pistolet d'appoint, à la manière d'une baïonnette de fortune.",
+      "rules_status": "tested",
+      "visual_status": "none_blockout",
+      "productionReady": false
+    }
+  ]
+}

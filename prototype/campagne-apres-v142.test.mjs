@@ -4,12 +4,13 @@ import assert from "node:assert/strict";
 import {APRES_WORLDS} from "./world-apres.mjs";
 import {APRES_WORLDS_V1} from "./world-apres-v1.mjs";
 import {APRES_KEY,beginApres,advanceApres,apresReport,apresClosed,apresFinished,decodeApres,readApres,writeApres,
-  apresCard,apresOutcome,apresNextLabel,apresSummary,apresText,APRES_VERSION,APRES_MIGRATION_NOTE} from "./campagne-apres-v142.mjs";
+  apresCard,apresOutcome,apresNextLabel,apresSummary,apresText,apresBilan,apresFinal,APRES_VERSION,APRES_MIGRATION_NOTE} from "./campagne-apres-v142.mjs";
 import {beginWorld,encodeWorld,decodeWorld,interact,stepWorld,objectivePoint} from "./world-engine.mjs";
 import {chooseHorde,hadleyHorde,hordeState} from "./world-horde.mjs";
 import {campaignTuning,campaignProfile} from "./world-progression.mjs";
 import {startCareer,CAREER_KEY} from "./world-career.mjs";
 import {hadley} from "./world-hadley.mjs";
+import {citesFilmCharacter} from "./mission-frame.mjs";
 import {apresTour,memoryStorage} from "../scripts/sim_campagne_apres_v142.mjs";
 
 const load=s=>decodeApres(encodeWorld(s));
@@ -27,11 +28,11 @@ function idle(w,s){
   return s;
 }
 
-test("Le pilote scripté enchaîne les trois sorties par les commandes du jeu, sauvegarde relue à chaque étape",()=>{
+test("Le pilote scripté enchaîne les quatre sorties par les commandes du jeu, sauvegarde relue à chaque étape",()=>{
   for(const hz of [30,60]){
     const {route,state,storage}=apresTour(hz);
     assert.equal(route.finished,true);
-    assert.deepEqual(route.sorties.map(r=>r.sortie),[1,2,3]);
+    assert.deepEqual(route.sorties.map(r=>r.sortie),[1,2,3,4]);
     assert.ok(route.restores>=15,"relectures : "+route.restores);
     for(const r of route.sorties){
       // Sorties plus longues : un équipier peut tomber (mesuré à 60 pas par seconde). Personne n'est compté deux fois.
@@ -42,17 +43,17 @@ test("Le pilote scripté enchaîne les trois sorties par les commandes du jeu, s
       assert.equal(r.elapsedElite,true);assert.ok(r.nextElite>APRES_WORLDS[r.sortie-1].apres.eliteAt);
       assert.ok(r.time>=300&&r.time<=480,"durée : "+r.time);
     }
-    // Les trois secteurs ont été parcourus : Hadley seul, puis l'épave, puis le Sulaco.
-    assert.deepEqual(route.sorties.map(r=>r.sectors),[1,2,2]);
+    // Les quatre secteurs ont été parcourus : Hadley seul, l'épave, le pont du hangar, puis la baie par ce pont.
+    assert.deepEqual(route.sorties.map(r=>r.sectors),[1,2,2,3]);
     // La progression suit le joueur : niveau et éliminations cumulés d'une sortie à l'autre.
     assert.equal(route.final.kills,route.sorties.reduce((n,r)=>n+r.kills,0));
     assert.equal(route.final.level,1+route.sorties.reduce((n,r)=>n+r.levels,0));
     assert.ok(route.final.level>1);
-    assert.equal(Object.values(route.final.roster).filter(m=>m.lost).length,route.sorties.slice(0,2).reduce((n,r)=>n+r.lost,0));
-    assert.equal(state.apres.sorties,2);
-    assert.deepEqual(state.apres.history.map(r=>[r.sortie,r.won]),[[0,true],[1,true]]);
+    assert.equal(Object.values(route.final.roster).filter(m=>m.lost).length,route.sorties.slice(0,3).reduce((n,r)=>n+r.lost,0));
+    assert.equal(state.apres.sorties,3);
+    assert.deepEqual(state.apres.history.map(r=>[r.sortie,r.won]),[[0,true],[1,true],[2,true]]);
     const saved=readApres(storage);
-    assert.equal(saved.world,APRES_WORLDS[2]);
+    assert.equal(saved.world,APRES_WORLDS[3]);
     assert.ok(apresFinished(saved.s)&&apresClosed(saved.s));
     assert.equal(advanceApres(saved.s),null);
     assert.match(apresOutcome(saved.s),/accomplie/);
@@ -60,7 +61,7 @@ test("Le pilote scripté enchaîne les trois sorties par les commandes du jeu, s
   }
 });
 
-test("Le pilote termine les trois sorties dans les quatre difficultés",()=>{
+test("Le pilote termine les quatre sorties dans les quatre difficultés",()=>{
   for(const difficulty of ["recruit","colonial","veteran","nightmare"]){
     const {route}=apresTour(30,{difficulty});
     assert.equal(route.finished,true,difficulty);
@@ -159,6 +160,66 @@ test("Anciennes sauvegardes (version 1) : migrées à la lecture, jamais perdues
   assert.equal(storage.getItem(CAREER_KEY),null);
 });
 
+test("Bilan final de campagne : compte rendu de détachement après la quatrième sortie, jamais avant",()=>{
+  // À 60 pas par seconde, le pilote perd un équipier à la première sortie (pertes acceptées).
+  const {state,route}=apresTour(60);
+  const final=apresFinal(state),view=apresBilan(state);
+  assert.ok(final);assert.deepEqual(view.final,final);
+  assert.equal(view.next,"");assert.equal(view.finished,true);
+  const lost=Object.values(apresReport(state).next.roster).filter(r=>r.lost).length;
+  assert.equal(lost,route.sorties.reduce((n,r)=>n+r.lost,0));
+  assert.equal(final.lost,lost);assert.equal(final.home,3-lost);
+  assert.equal(final.kills,state.horde.kills);assert.equal(final.kills,route.final.kills);
+  assert.equal(final.level,state.horde.level);
+  assert.equal(final.sorties,4);assert.equal(final.failed,0);
+  assert.deepEqual(final.team.map(m=>m.name),state.squad.members.map(m=>m.name));
+  assert.equal(final.team.filter(m=>m.state==="perdu").length,lost);
+  assert.equal(final.team.filter(m=>m.state==="blesse").length,final.injured);
+  for(const m of final.team)assert.ok(["rentre","blesse","perdu"].includes(m.state)&&m.label);
+  assert.match(final.lines[1],new RegExp("Rentrés : "+(3-lost)+"\\b.*Perdus : "+lost+"\\."));
+  assert.match(final.lines[2],new RegExp("éliminés sur la campagne : "+state.horde.kills+"\\."));
+  // Ton : un sursis dit sèchement. Ni triomphe, ni évacuation heureuse, ni personnage des œuvres.
+  assert.match(final.lines.at(-1),/sursis, pas clôture/);
+  for(const line of [final.title,...final.lines]){
+    assert.equal(citesFilmCharacter(line),null,line);
+    assert.doesNotMatch(line,/victoire|triomphe|sauvé|sains et saufs|bravo|félicitations|évacuation/i,line);
+  }
+  // Tous perdus : le chef rentre seul ; une sortie interrompue en chemin est comptée.
+  const alone=structuredClone(state);
+  for(const m of alone.squad.members)if(!alone.apres.roster[m.id].lost){m.recruited=true;m.hp=0;}
+  alone.apres.sorties++;
+  const grim=apresFinal(alone);
+  assert.equal(grim.lost,3);assert.equal(grim.home,0);assert.match(grim.lines[3],/rentre seul/);
+  assert.equal(grim.failed,1);assert.match(grim.lines[0],/Sorties engagées : 5, dont 1 interrompue\./);
+  // Avant la dernière sortie, en cours de sortie, ou après une chute : aucun bilan final.
+  const {state:third}=apresTour(30,{stopAfter:3});
+  assert.equal(apresFinal(third),null);assert.equal(apresBilan(third).final,null);
+  assert.equal(apresFinal(beginApres()),null);
+  assert.equal(apresFinal(fall({death:"permanent"})),null);
+  // Le bilan final survit à la relecture de la sauvegarde.
+  assert.deepEqual(apresFinal(load(state).s),final);
+});
+
+test("Sauvegardes de version 2 à trois sorties : lisibles telles quelles, la quatrième sortie est offerte",()=>{
+  // Campagne que l'ancienne forme tenait pour achevée : troisième sortie accomplie.
+  const {state,storage}=apresTour(30,{stopAfter:3});
+  const text=storage.getItem(APRES_KEY);
+  assert.equal(JSON.parse(text).apres.version,2);assert.equal(APRES_VERSION,2);
+  const read=readApres(storage);
+  assert.ok(read&&!read.migrated);assert.equal(read.world,APRES_WORLDS[2]);
+  assert.equal(apresFinished(read.s),false);assert.equal(apresClosed(read.s),false);
+  assert.equal(apresNextLabel(read.s),"Sortie suivante");
+  const next=advanceApres(read.s);
+  assert.equal(next.worldId,"apres-4");assert.equal(next.apres.sortie,3);
+  assert.equal(next.horde.level,state.horde.level);assert.equal(next.horde.kills,state.horde.kills);
+  assert.deepEqual(next.apres.roster,apresReport(state).next.roster);
+  assert.equal(writeApres(storage,next,text),"saved");
+  assert.equal(readApres(storage).world,APRES_WORLDS[3]);
+  // Une sortie en cours de l'ancienne forme (deuxième sortie accomplie) se relit de même.
+  const {state:second}=apresTour(30,{stopAfter:2});
+  assert.equal(load(second).world,APRES_WORLDS[1]);assert.equal(advanceApres(load(second).s).worldId,"apres-3");
+});
+
 test("Le pilote passe aussi seul, et en mort définitive à la difficulté la plus haute",()=>{
   assert.equal(apresTour(60,{crew:0,difficulty:"recruit"}).route.finished,true);
   const {route}=apresTour(30,{death:"permanent",difficulty:"nightmare"});
@@ -172,11 +233,11 @@ test("Lancement : mode de mort et difficulté fixés une fois ; horde croissante
   assert.deepEqual(s.campaign,{death:"permanent",difficulty:"veteran"});
   assert.equal(s.worldId,"apres-1");assert.equal(s.horde.level,1);assert.equal(s.career,undefined);
   assert.equal(campaignTuning(s),campaignProfile("veteran",0));
-  assert.match(apresCard(s).title,/^Sortie 1 \/ 3/);
+  assert.match(apresCard(s).title,/^Sortie 1 \/ 4/);
   assert.match(apresSummary(s),/mort définitive · Vétéran/);
   assert.equal(apresReport(s),null);assert.equal(advanceApres(s),null);
   const caps=APRES_WORLDS.map(w=>campaignProfile("veteran",w.apres.palier).cap);
-  assert.ok(caps[0]<caps[1]&&caps[1]<caps[2]);
+  assert.ok(caps[0]<caps[1]&&caps[1]<caps[2]&&caps[2]<=caps[3]);
 });
 
 test("Mort en campagne normale : la sortie est à refaire, la progression est gardée",()=>{

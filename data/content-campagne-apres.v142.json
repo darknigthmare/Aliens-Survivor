@@ -7,7 +7,7 @@
   ],
   "title": "Campagne semi-ouverte « Après »",
   "status": "tested",
-  "note": "Seconde version jouable : sorties à quatre objectifs, un point à tenir et une élite par sortie. Valeurs PROVISOIRES, aucun équilibrage mesuré, aucun playtest humain. Plans non fidèles, dressés de mémoire.",
+  "note": "Troisième état jouable : quatre sorties à quatre objectifs, un point à tenir et une élite par sortie, bilan final de campagne après la quatrième. Valeurs PROVISOIRES, aucun équilibrage mesuré, aucun playtest humain. Plans non fidèles, dressés de mémoire.",
   "frame": {
     "id": "after",
     "label": "Après le film",
@@ -80,7 +80,24 @@
       "width": 280,
       "height": 100,
       "links": [
-        "apres-hadley"
+        "apres-hadley",
+        "apres-cryo"
+      ]
+    },
+    {
+      "id": "apres-cryo",
+      "name": "Sulaco · baie d’hypersommeil",
+      "source": "Aliens (1986) ; jeu sous licence de 2013",
+      "classification": "ADAPTED",
+      "verification": "à vérifier sur l'œuvre",
+      "fidelity": "plan non fidèle, dressé de mémoire",
+      "visual": "BLOCKOUT",
+      "status": "tested",
+      "exterior": false,
+      "width": 200,
+      "height": 120,
+      "links": [
+        "apres-sulaco"
       ]
     }
   ],
@@ -300,6 +317,78 @@
         ]
       },
       "elite_at": 100
+    },
+    {
+      "id": "sortie_apres_4",
+      "world": "apres-4",
+      "order": 4,
+      "title": "Dernier relevé",
+      "sector": "apres-cryo",
+      "classification": "ORI",
+      "status": "tested",
+      "palier": 9,
+      "brief": "Reprenez la navette de liaison jusqu’au Sulaco et déverrouillez la cloison au bout du pont du hangar. Dans la baie d’hypersommeil, relevez le registre des capsules, récupérez la mémoire de bord, réarmez le tableau de la baie et tenez le poste de veille pendant le transfert. Une élite rôde. Redescendez à l’aire de pose : c’est la dernière sortie.",
+      "objectives": [
+        {
+          "id": "sortie_apres_4_objectif_1",
+          "label": "Déverrouiller la cloison de la baie",
+          "zone": "apres-sulaco",
+          "x": 210,
+          "y": 50
+        },
+        {
+          "id": "sortie_apres_4_objectif_2",
+          "label": "Relever le registre des capsules",
+          "zone": "apres-cryo",
+          "x": 185,
+          "y": 20
+        },
+        {
+          "id": "sortie_apres_4_objectif_3",
+          "label": "Récupérer la mémoire de bord",
+          "zone": "apres-cryo",
+          "x": 185,
+          "y": 104
+        },
+        {
+          "id": "sortie_apres_4_objectif_4",
+          "label": "Tenir le poste de veille pendant le transfert",
+          "zone": "apres-cryo",
+          "x": 110,
+          "y": 60
+        }
+      ],
+      "extraction": {
+        "zone": "apres-hadley",
+        "x": 44,
+        "y": 100,
+        "label": "Rejoindre l’aire de pose"
+      },
+      "hold": {
+        "objective": 4,
+        "duration": 120,
+        "range": 12,
+        "status": "PROVISOIRE",
+        "power": {
+          "label": "Réarmer le tableau de la baie",
+          "zone": "apres-cryo",
+          "x": 30,
+          "y": 104
+        },
+        "breaches": [
+          {
+            "x": 110,
+            "y": 10,
+            "at": 36
+          },
+          {
+            "x": 110,
+            "y": 112,
+            "at": 78
+          }
+        ]
+      },
+      "elite_at": 90
     }
   ],
   "squad": [
@@ -337,12 +426,15 @@
       "permanent": "campagne close"
     },
     "hold": "règle « operations » du moteur : mise sous tension, puis rester à portée et en vue pendant la durée ; contacts de brèche pendant la tenue",
-    "elite": "première élite de la sortie à l'heure « elite_at » (secondes), puis toutes les 180 s (world-horde.mjs)"
+    "elite": "première élite de la sortie à l'heure « elite_at » (secondes), puis toutes les 180 s (world-horde.mjs)",
+    "final_report": "après la quatrième sortie accomplie : état de chaque équipier en fin de campagne (rentré, rentré blessé, perdu), sorties engagées et interrompues, éliminations et niveau ; ton de compte rendu de détachement, texte ORI (apresFinal, campagne-apres-v142.mjs)",
+    "cadence": "aucune règle de la campagne ne dépend du pas de temps ; les pertes d'équipiers du pilote varient avec la cadence ET avec la graine d'apparition (tenue du point au moment où l'élite arrive) : variation de trajectoire, pas défaut de cadence"
   },
   "home_link": "prototype/accueil.html, liste « campagne-apres »",
   "save": {
     "version": 2,
     "version_1": "migrée",
-    "migration": "sortie en cours reprise au départ ; rang de sortie, journal, équipe, réglages et progression conservés ; première sortie jamais terminée : progression remise à zéro ; campagne close par mort définitive : reste close"
+    "migration": "sortie en cours reprise au départ ; rang de sortie, journal, équipe, réglages et progression conservés ; première sortie jamais terminée : progression remise à zéro ; campagne close par mort définitive : reste close",
+    "sorties": "la quatrième sortie n'ajoute aucun champ : version 2 inchangée ; une campagne de version 2 achevée à la troisième sortie se relit telle quelle et propose la quatrième"
   }
 }

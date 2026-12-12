@@ -106,7 +106,7 @@ function fakeDocument(){
 
 test("Panneau : le lancement transmet les deux réglages choisis, le bilan affiche l’équipe",async()=>{
   const html=read("./expedition.html");
-  for(const id of ["panel","title","brief","launch","death-modes","difficulty-modes","bilan","figures","team","feedback","close","go"])
+  for(const id of ["panel","title","brief","launch","death-modes","difficulty-modes","bilan","figures","team","final","feedback","close","go"])
     assert.match(html,new RegExp('id="apres-'+id+'"'),id);
   assert.match(html,/campagne-apres-panel\.css/);
   assert.match(read("./world-view.mjs"),/apresConsole\(/);
@@ -142,5 +142,16 @@ test("Panneau : le lancement transmet les deux réglages choisis, le bilan affic
     ui.bilan(apresBilan(fall({death:"permanent"})));
     assert.equal(at("go").hidden,true);
     ui.error("Journal indisponible.");assert.equal(at("feedback").textContent,"Journal indisponible.");
+    // Bilan de sortie ordinaire : pas de compte rendu de campagne.
+    assert.equal(at("final").hidden,true);assert.equal(at("final").children.length,0);
+    // Dernière sortie accomplie : compte rendu de campagne (titre, lignes, état final de chaque équipier).
+    const last=apresBilan(apresTour(30).state);
+    assert.ok(last.final);
+    ui.bilan(last);
+    assert.equal(at("final").hidden,false);assert.equal(at("go").hidden,true);
+    const shown=at("final").children;
+    assert.equal(shown[0].textContent,last.final.title);
+    assert.deepEqual(shown.slice(1,-1).map(n=>n.textContent),last.final.lines);
+    assert.deepEqual(shown.at(-1).children.map(li=>li.dataset.state),last.final.team.map(m=>m.state));
   }finally{globalThis.document=before;}
 });

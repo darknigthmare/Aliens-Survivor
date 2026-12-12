@@ -18,7 +18,7 @@ const RADIUS=.34, REACH=2.8;
 const orders={follow:"Suivre",hold:"Tenir la position",cover:"Couvrir",retreat:"Repli"};
 const formations={file:"File",line:"Ligne",triangle:"Triangle"};
 const starts={hadley:"lv426","hadley-horde":"lv426",fury161:"fury-coast",planet4:"p4-valley",
-  "apres-1":"apres-hadley","apres-2":"apres-hadley","apres-3":"apres-hadley"};
+  "apres-1":"apres-hadley","apres-2":"apres-hadley","apres-3":"apres-hadley","apres-4":"apres-hadley"};
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const ready=s=>s.squad && s.result==="playing" && !hordeChoosing(s);
 const sectorMaps=new WeakMap();

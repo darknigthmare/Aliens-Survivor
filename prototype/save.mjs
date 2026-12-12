@@ -23,7 +23,10 @@ const PIERCE_MAX=5;
 import {ALL_ROSTER_IDS as ROSTER_IDS,ROSTER_STATS,ROSTER_LIMITS,isRoster,isFilmSurvival} from "./franchise-roster.mjs";
 import {FACTION_IDS} from "./archetypes-v142.mjs";
 import {LOT2_CASTE_IDS} from "./contenu-lot2-v142.mjs";
+import {montagesValides} from "./montages-v143.mjs";
 import {LOT3_CASTE_IDS,lot3PnjContract,lot3PnjAbsent,lot3PnjValid} from "./contenu-lot3-v142.mjs";
+import {v143Valide} from "./survie-evenements-v143.mjs";
+import {survieV143Valide,survieV143Reprise} from "./survie-butin-v143.mjs";
 // Types d'ennemis éliminés gardés dans les statistiques : les 40 d'avant la franchise, plus tout le registre
 // (v1.25, castes, factions et second lot v1.42). L'ancienne borne de 40 refusait toute partie longue des Archives.
 const KIND_LIMIT=40+ROSTER_IDS.length+FACTION_IDS.length+LOT2_CASTE_IDS.length+LOT3_CASTE_IDS.length;
@@ -189,8 +192,13 @@ export function restoreRun(raw){
   // Troisième lot : PNJ à secourir. Une sauvegarde antérieure reprend sans PNJ.
   if(lot3PnjContract(d.missionId)&&!d.rules?.daily&&!Object.hasOwn(d,"pnj"))d.pnj=lot3PnjAbsent();
   if(Object.hasOwn(d,"pnj"))require(lot3PnjValid(d.pnj,d.missionId),"PNJ");
+  if(!Object.hasOwn(d,"v143"))d.v143=null;require(v143Valide(d),"événements v1.43"); // sauvegarde antérieure : sans événements ni ordres
+  require(survieV143Valide(survieV143Reprise(d)),"butin ou purge de Survie"); // v1.43 : une ancienne sauvegarde reçoit un état vide
+  // Montages de terrain v1.43 : champ présent seulement après un premier montage ; écarté le temps du contrôle des champs.
+  const montages=Object.hasOwn(d,"montages")?d.montages:null;if(montages!==null){require(montagesValides(d,weaponMagazine),"montages de terrain");delete d.montages;}
   const base=create(1,d.weaponId,d.missionId,d.crewId,{meta:d.meta,rules:d.rules,difficulty:d.difficulty,sectorRevision:d.sector?.revision??1}),expected=Object.keys(plain(base));
   require(expected.every(k=>Object.hasOwn(d,k))&&Object.keys(d).length===expected.length,"champs");
+  if(montages!==null)d.montages=montages;
   require(validHeroState(d.hero,d.tick),"capacité du héros");
   if (isSurvival(d.missionId)) {
     const sc=d.sector;
@@ -261,6 +269,7 @@ export function restoreRun(raw){
   require(record(d.extraPassives)&&Object.entries(d.extraPassives).every(([id,n])=>PASSIVE_IDS.includes(id)&&id!=="passive_armor"&&id!==weaponDefinition(d.weaponId).passive&&integer(n)&&n>=1&&n<=5),"passifs");
   require(d.eliteMilestones.every(t=>milestoneTimes.includes(t))&&new Set(d.eliteMilestones).size===d.eliteMilestones.length,"élites");
   const equipped=new Set([d.weaponId]);for(const w of d.supportWeapons){require(record(w)&&Object.hasOwn(WEAPON_DEFS,w.weaponId)&&!equipped.has(w.weaponId),"arme secondaire");equipped.add(w.weaponId);require(w.mag===weaponMagazine(d,w.weaponId)&&integer(w.ammo)&&w.ammo<=w.mag&&integer(w.rank)&&w.rank>=1&&w.rank<=8&&integer(w.reload)&&integer(w.cooldown)&&finite(w.angle)&&typeof w.evolved==="boolean","stats arme secondaire");}
+  for(const w of d.montages??[])equipped.add(w.weaponId); // armes montées : tirent encore, hors emplacements
   for (const [id,slot] of [[d.weaponId,d.p],...d.supportWeapons.map(w=>[w.weaponId,w])]) {
     if (id==="weapon_f44aa") require(integer(slot.lockId) && slot.lockId<d.nextId,"contact du F44AA");
     else require(!Object.hasOwn(slot,"lockId"),"optique incompatible");
@@ -480,7 +489,7 @@ export function restoreRun(raw){
   }
   require(d.enemies.filter(e => e.type==="hugger" &&
     (e.motion.phase==="coil" || e.motion.phase==="leap" || e.motion.phase==="attached")).length <= 1, "bonds simultanés");
-  const evolvedWeapon=id=>id===d.weaponId?d.evolved:d.supportWeapons.some(w=>w.weaponId===id&&w.evolved);
+  const evolvedWeapon=id=>id===d.weaponId?d.evolved:[...d.supportWeapons,...(d.montages??[])].some(w=>w.weaponId===id&&w.evolved);
   for(const b of d.bullets){
     if(b.sourceWeapon!==undefined){
       const id=b.sourceWeapon,source=WEAPON_DEFS[id];
