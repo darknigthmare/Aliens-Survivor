@@ -25,11 +25,11 @@ Registre `data/content-castes.v142.json`, module `prototype/castes-v142.mjs`.
 
 Deux comportements nouveaux, codés et testés : **pondeuse** (dépose des œufs à intervalle, trois au plus près d'elle) et **frappe et repli** (bond, coup, recul). Les quatorze autres entrées réutilisent les comportements existants.
 
-Présence en jeu : dans la Survie de leur film pour F97, P12 et F24 ; toutes dans les Archives (cadre « Simulation ») à partir de cinq minutes.
+Présence en jeu : dans la Survie de leur film pour F97 (Reine clonée seule), P12 et F24 ; toutes dans les Archives (cadre « Simulation ») à partir de cinq minutes.
 
 Points à trancher :
 
-- Le clone raté est rendu hostile pour la simulation ; le film ne le montre pas comme un adversaire.
+- Tranché le 12 décembre : le clone raté, hostile par invention de jeu, ne sort plus que dans les Archives (§6).
 - La Reine clonée peut naître en groupe : aucun plafond n'est codé.
 - Aucune fiche de Dossier : le nombre de fiches est verrouillé par un registre antérieur.
 
@@ -54,7 +54,7 @@ Règle d'époque appliquée à ce lot : à Hadley en 2179, seules les six armes 
 
 Points à trancher :
 
-- Le chalumeau est une arme ici, alors que [25 §1](25_ARSENAL_EQUIPMENT.md) range les outils à part.
+- Tranché le 12 décembre : le chalumeau et les autres outils restent des armes, sous la mention « outil détourné » ([25 §1](25_ARSENAL_EQUIPMENT.md)).
 - Aucune charge de démolition : aucune n'a pu être nommée avec certitude.
 - Les fiches de Dossier existent mais sont hors du décompte verrouillé.
 
@@ -104,13 +104,18 @@ Registre `data/content-campagne-apres.v142.json`, modules `prototype/world-apres
 
 Limites : sorties d'une à deux minutes pour le pilote scripté ; ni base, ni alerte, ni terminal ; aucune caste propre à la période ; Cheyenne et créatures aux dessins existants.
 
-## 6. Défauts relevés pendant ce lot, non corrigés
+## 6. Défauts relevés pendant ce lot
 
 | Défaut | Constat |
 | --- | --- |
-| Sauvegarde des Archives | La sauvegarde refuse plus de 40 types d'ennemis éliminés ; une partie d'Archives dépasse ce nombre avant même ce lot, qui l'aggrave |
-| Rafale de deux ennemis humains | Le champ de rafale n'est pas transmis : ils tirent une balle au lieu de trois |
-| Fiches de Dossier | Castes, factions, armes et cartes de ce lot n'entrent pas dans le décompte verrouillé |
+| Sauvegarde des Archives | **Corrigé le 12 décembre** : le plafond de types éliminés suit la taille des registres (castes et factions). Testé en Node, non vu en jeu |
+| Rafale de deux ennemis humains | **Corrigé le 12 décembre** : la rafale se lit dans le registre. Testé en Node, non vu en jeu |
+| Fiches de Dossier | Non corrigé : castes, factions, armes et cartes de ce lot n'entrent pas dans le décompte verrouillé |
+
+### Décisions du 12 décembre sur les points ouverts
+
+- **Clone raté** : son hostilité est une invention de jeu. Il reste dans les Archives (cadre « Simulation ») et sort de la Survie d'*Alien Resurrection*, qui ne garde de ce lot que la Reine clonée.
+- **Outils** : le chalumeau portatif, la torche, la hache d'incendie et le vérin de maintenance restent jouables, sous la mention « outil détourné » ([chapitre 25 §1](25_ARSENAL_EQUIPMENT.md)).
 
 ## 7. Reste à faire
 
@@ -119,4 +124,4 @@ Limites : sorties d'une à deux minutes pour le pilote scripté ; ni base, ni al
 3. Trancher les points ouverts des §2 à §4.
 4. Compléter les familles non couvertes : stades de F79 et F92, équipage infecté de P12, reste de G13, G21 et G23, armes de C17, lieux de jeux et de comics.
 5. Donner à la campagne « Après » un écran de lancement, un lien à l'accueil et des sorties plus longues.
-6. Corriger les trois défauts du §6.
+6. Faire entrer le contenu de ce lot dans les fiches de Dossier (seul défaut du §6 encore ouvert).

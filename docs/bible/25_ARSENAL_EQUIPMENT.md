@@ -9,7 +9,7 @@
 - Une arme a **une seule source**. Le film montre l'objet ; le nom peut venir du manuel technique (EXT).
 - Une **évolution** est un « protocole de terrain » ORI. Son nom ne doit pas ressembler à une désignation militaire réelle de la franchise.
 - Une arme n'est proposée que dans les contrats de sa source (`weaponAllowedIn`). La sphère d'*Aliens* admet F86, EXT, G13, G21 et ORI. Une Survie de film n'admet que son film et ORI. Les Archives admettent tout.
-- Les outils (découpe, réparation, treuil) ne sont pas des armes.
+- Un outil montré par l'œuvre peut servir d'arme : il porte alors la mention **« outil détourné »**, garde sa source, et son efficacité contre une créature est une adaptation de jeu, jamais un fait de l'œuvre (décision du 12 décembre 2026, [chapitre 178](178_V142_CONTENU_INSERE.md)). Sont concernés le chalumeau portatif, la torche, la hache d'incendie et le vérin de maintenance. Un outil sans emploi offensif (réparation, treuil) reste hors des armes.
 - Une arme de départ doit pouvoir tuer. Les équipements à 0 dégât (détecteur, EMP, neutralisant) sont des soutiens.
 
 ## 2. Armes de la sphère d'*Aliens*
