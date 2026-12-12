@@ -102,8 +102,39 @@ Limites connues :
 - Avant l'ouverture de l'extérieur, s'enfermer dans une salle à une porte reste permis si la poche fait au moins 40 cases : à confirmer.
 - Une sauvegarde du plan en quartiers antérieure au branchement reprend sans terrain.
 
-## 9. Reste ouvert
+## 9. Constat en navigateur (12 décembre 2026)
 
-- Voir le tout en navigateur.
+Constat automatisé, partiel : Chromium piloté par script, fichiers servis par interception, fenêtre 1280×800, graine 12345, difficulté Colonial Marine. Aucune erreur de console ni requête en échec. Ce n'est ni un test de jeu par un joueur ni un équilibrage ; les captures restent hors du dépôt.
+
+Conditions : seules les dix premières secondes (noyau, marche jusqu'à la commande, ouverture de l'habitation) et l'ancien plan sont joués sans aide. Tout le reste est **assisté** : pilote invulnérable, téléporté dans chaque quartier et près de chaque élément, horloge accélérée. Le jet de vapeur a été forcé par l'état du moteur.
+
+| Point | Résultat |
+| --- | --- |
+| Noyau, portes de trois cases, sas hachurés, commande de sas, caméra sur 128 × 88 | Vu |
+| Ouverture par commande | Vu sans aide pour l'habitation, assisté pour les trois autres |
+| Ouverture à l'heure et annonce 30 s avant | **Non vu** (erreur du script de constat) |
+| Habitation, extérieur, processeur, ruche | Vu, assisté |
+| Porte scellée puis forcée par les ennemis ; bouche soudée et refus de la dernière bouche | Vu, assisté |
+| Flaque d'acide, cuve qui explose | Vu, non forcés |
+| Jet de vapeur | Dessin vu, forcé ; **aucun tir n'a percé la conduite en 40 s** |
+| Zone éteinte, générateur relancé, point d'appui et socle | Vu, assisté |
+| Sentinelle posée sur un socle, porte qui se déverrouille seule, refus « sans issue », extraction | Non vu |
+| Ancien plan par `&plan=ancien` | Vu |
+| Fluidité | Environ 16,7 ms par image partout, mais avec moins de vingt ennemis ; foule de fin de partie non mesurée |
+
+Défauts relevés (aucun bloquant), non corrigés :
+
+1. **Point d'appui encadré deux fois et nommé trois fois** : le terrain et le plan dessinent chacun la salle et le socle.
+2. **Libellé du geste T** masqué par le personnage, ou posé sur la jauge de la porte.
+3. **Libellés du monde sous le HUD** en haut à gauche.
+4. **« Itinéraire indisponible »** s'affiche dès qu'on se scelle dans une salle, sans dire pourquoi.
+5. **Dédale et ruche éteints** : hors du disque de vue de 150 px, murs et sols ne se distinguent presque plus ; la ruche n'a pas de générateur et reste ainsi.
+6. **Conduite de vapeur** : à rejouer à la main pour savoir si un tir peut vraiment la percer.
+
+Constat du rédacteur sur trois captures (noyau, porte scellée, processeur) : le nouveau plan est un damier nu aux murs noirs, sans le décor de l'ancien avant-poste ; il est nettement moins habillé que la carte qu'il remplace par défaut.
+
+## 10. Reste ouvert
+
+- Corriger les défauts du §9 et voir ce qui ne l'a pas été ; habiller le nouveau plan.
 - Les autres cartes de la décision 60 : cartes fermées, Survies de film, cartes sans fin, campagnes.
 - Tout réglage chiffré attend un test de jeu.
