@@ -4,14 +4,11 @@ import {blocked,clearSight,getZone} from "./world-engine.mjs";
 import {worldContacts,damageWorldContact} from "./world-contacts.mjs";
 import {VEHICLE_TYPES,vehicleDistance,LOADER_LOAD} from "./world-vehicles.mjs";
 import {freightBlocked} from "./world-freight.mjs";
+import {roles,squadMembers,advanceBonds,bondStatus,helped,specialistAid,supportsSpecialists} from "./world-specialists.mjs";
+import {doorSealed,defenseShields} from "./world-defense.mjs";
 import {hordeChoosing} from "./world-horde.mjs";
 
 const RADIUS=.34, REACH=2.8;
-const roles=[
-  {role:"marine",name:"Neri",label:"Marine",maxHp:100,range:15,damage:8,cooldown:.86},
-  {role:"medic",name:"Ilyas",label:"Médecin",maxHp:75,range:10,damage:4,cooldown:1.2},
-  {role:"scout",name:"Voss",label:"Éclaireur",maxHp:80,range:21,damage:6,cooldown:1}
-];
 const orders={follow:"Suivre",hold:"Tenir la position",cover:"Couvrir",retreat:"Repli"};
 const formations={file:"File",line:"Ligne",triangle:"Triangle"};
 const starts={hadley:"lv426","hadley-horde":"lv426",fury161:"fury-coast",planet4:"p4-valley"};
@@ -33,14 +30,7 @@ export function newSquad(world){
     !world.vehicles.some(v=>v.zone===origin.zone && (v.kind==="apc"||v.kind==="dropship")))return;
   const zone=getZone(world,origin.zone);
   if(!zone)return;
-  // Les véhicules de départ sont au nord à Hadley, au sud sur les deux exercices.
-  const side=origin.zone==="lv426"?1:-1;
-  const members=[[-2.2,.3],[-1.6,1.8],[.6,2.52]].map(([dx,dy],i)=>{
-    const {role,name,maxHp}=roles[i], x=origin.x+dx,y=origin.y+side*dy;
-    return {id:role,role,name,zone:origin.zone,x,y,heading:0,moving:false,stride:0,
-      hp:maxHp,maxHp,recruited:false,aboard:false,hurt:0,cooldown:0,aid:0,
-      shotAt:-100,aimX:x,aimY:y,via:null,repath:0};
-  });
+  const members=squadMembers(world);
   if(members.some(m=>blocked(zone,m.x,m.y,RADIUS)||!clearSight(zone,origin,m)))return;
   const squad={order:"follow",formation:"triangle",members};
   sectorMaps.set(squad,world);
@@ -82,10 +72,10 @@ function stop(m){
   m.repath=0;
 }
 
-function spatialTask(world,s,m,order,point){
+function spatialTask(world,s,m,order,point,restoring=false){
   const zone=getZone(world,point?.zone??s.zone);
   if(!zone||!s.visited.includes(zone.id)||
-    (m.zone!==zone.id&&!nextDoor(world,s,m,zone.id)))return null;
+    (m.zone!==zone.id&&!nextDoor(world,s,m,zone.id,restoring)))return null;
   let at=point;
   if(order==="guard"){
     const origin=point??s.player;
@@ -174,7 +164,7 @@ export function squadVehicle(world,s){
       stop(m);
       // Se répartir autour de la sortie validée sans franchir de cloison.
       const unit=1.2/(distance(m,s.player)||1),dx=(s.player.x-m.x)*unit,dy=(s.player.y-m.y)*unit;
-      const [along,side]=[[0,-1],[0,1],[1,0]][slot++];
+      const [along,side]=[[0,-1],[0,1],[1,0],[1,-1],[1,1],[2,0]][slot++];
       const exit={x:s.player.x+dx*along-dy*side,y:s.player.y+dy*along+dx*side};
       const free=passable(s,zone,s.player,exit)&&!s.vehicles.some(other=>other.zone===s.zone&&!other.airborne&&
         vehicleDistance(other,exit.x,exit.y)<RADIUS);
@@ -189,7 +179,7 @@ function validTask(world,s,m){
   if(!t||!operating(s,m)||typeof t.order!=="string"||!Object.hasOwn(independent,t.order))return false;
   if(!assigned(m))return Object.keys(t).length===1 && (!m.aboard||!["hold","rally"].includes(t.order));
   if(m.aboard||Object.keys(t).length!==4||typeof t.zone!=="string")return false;
-  const target=spatialTask(world,s,m,t.order,t);
+  const target=spatialTask(world,s,m,t.order,t,true);
   return !!target&&target.x===t.x&&target.y===t.y;
 }
 
@@ -202,7 +192,9 @@ export function restoreSquad(world,s,legacy=false){
   const q=s.squad, v=s.vehicles[s.seat];
   if(!q||Object.keys(q).length!==3||typeof q.order!=="string"||typeof q.formation!=="string"||
     !Object.hasOwn(orders,q.order)||!Object.hasOwn(formations,q.formation)||
-    !Array.isArray(q.members)||q.members.length!==roles.length)return false;
+    !Array.isArray(q.members))return false;
+  if(q.members.length===6&&supportsSpecialists(world))fresh.members=squadMembers(world,6);
+  if(q.members.length!==fresh.members.length)return false;
   const inRange=(n,cap)=>Number.isFinite(n)&&n>=0&&n<=cap;
   for(const [i,m] of q.members.entries()){
     const original=fresh.members[i], zone=getZone(world,m?.zone);
@@ -213,7 +205,7 @@ export function restoreSquad(world,s,legacy=false){
       ![m.heading,m.shotAt,m.aimX,m.aimY].every(Number.isFinite)||m.shotAt>s.time||
       !inRange(m.x,zone.w)||!inRange(m.y,zone.h)||!inRange(m.stride,40)||
       !inRange(m.cooldown,roles[i].cooldown)||!inRange(m.hurt,2)||!inRange(m.repath,.5)||
-      !inRange(m.aid,m.role==="medic"?18:0))return false;
+      !inRange(m.aid,roles[i].aid))return false;
     if((m.recruited&&(memberLost(s,m)||!s.visited.includes(m.zone)))||!validTask(world,s,m))return false;
     if(!m.recruited && Object.keys(original).some(key=>m[key]!==original[key]))return false;
     if(!m.hp&&(m.moving||m.via!==null))return false;
@@ -348,17 +340,19 @@ function formationPoint(zone,s,index,vehicle,order){
   const rear=vehicle?VEHICLE_TYPES[vehicle.kind].length/2:0;
   const point=(depth,side=0)=>({x:p.x+c*(depth-rear)-d*side,y:p.y+d*(depth-rear)+c*side});
   const direction=!vehicle&&order==="cover"?1:-1;
-  const column=point(direction*(1.15+index*1.25));
-  const lane=[0,-1.55,1.55][index];
-  const wanted=order==="retreat"?point(-.85,lane*.6):
-    formation==="file"?column:point(direction*(formation==="triangle"&&index>0?2.9:1.55),lane);
+  const expanded=s.squad.members.length===6;
+  const column=point(direction*(1.15+index*(expanded?1.05:1.25)));
+  const lane=[0,-1.55,1.55,-3.1,0,3.1][index];
+  const wanted=order==="retreat"?point(index<3?-.85:-1.9,[0,-1,1][index%3]):
+    formation==="file"?column:formation==="line"?point(direction*1.55,expanded?(index-2.5)*1.5:lane):
+    point(direction*(index===0?1.55:index<3?2.9:4.25),lane);
   if(passable(s,zone,p,wanted))return wanted;
   return passable(s,zone,p,column)?column:vehicle?null:p;
 }
 
 // Ne prendre que des passages déjà accessibles au joueur. Parmi plusieurs
 // sorties vers un même secteur, privilégier la porte la plus proche.
-export function nextDoor(world,s,m,targetZone=s.zone){
+export function nextDoor(world,s,m,targetZone=s.zone,restoring=false){
   if(m.zone===targetZone)return null;
   const queue=[{id:m.zone}],seen=new Set([m.zone]);
   for(let i=0;i<queue.length;i++){
@@ -366,7 +360,7 @@ export function nextDoor(world,s,m,targetZone=s.zone){
     let doors=getZone(world,id).portals;
     if(!first)doors=[...doors].sort((a,b)=>distance(m,a)-distance(m,b));
     for(const door of doors){
-      if(seen.has(door.to)||!s.visited.includes(door.to)||
+      if(seen.has(door.to)||!s.visited.includes(door.to)||(!restoring&&doorSealed(s,id,door))||
         (door.requires!==undefined&&!s.checked.includes(door.requires)))continue;
       const dest=getZone(world,door.to);
       if(!dest||blocked(dest,door.exitX,door.exitY,RADIUS)||freightBlocked(s,dest,door.exitX,door.exitY,RADIUS))continue;
@@ -392,7 +386,7 @@ function post(zone,s,m){
   const occupied=freightBlocked(s,zone,at.x,at.y,RADIUS);
   if(!guard&&!prior&&!occupied)return at;
   let slot=guard||occupied?prior:prior-1;
-  for(const [x,y] of [[0,-1],[-1,0],[1,0],[0,1]]){
+  for(const [x,y] of [[0,-1],[-1,0],[1,0],[0,1],[-1,-1],[1,-1],[-1,1],[1,1]]){
     const place={x:at.x+x*1.3,y:at.y+y*1.3};
     if(!freightBlocked(s,zone,place.x,place.y,RADIUS)&&passable(occupied?null:s,zone,at,place)&&slot--===0)return place;
   }
@@ -411,7 +405,8 @@ function follow(world,s,m,index,dt){
   }
   if(order==="hold"){stop(m);return;}
   const haste=order==="retreat"||order==="rally";
-  const speed=(haste?9:distance(m,s.player)>6||m.zone!==targetZone?8:7)*(injured(s,m)?.75:1);
+  const catchUp=m.zone!==targetZone||distance(m,s.player)>6;
+  const speed=(haste||catchUp&&m.role==="pilot"?9:catchUp?8:7)*(injured(s,m)?.75:1);
   if(m.zone!==targetZone){
     const portal=nextDoor(world,s,m,targetZone);
     if(!portal){stop(m);return;}
@@ -424,7 +419,11 @@ function follow(world,s,m,index,dt){
     walk(zone,m,post(zone,s,m),speed,dt,s);
     if(!m.moving&&order==="guard")m.heading=Math.atan2(m.task.y-m.y,m.task.x-m.x);
   }else if(v&&canBoard(world,s,m,v))ride(m,v);
-  else{
+  else if(v&&v.kind!=="loader"&&!v.airborne&&Math.abs(v.speed)<=.65){
+    // Les derniers rangs d’une équipe de six peuvent être au-delà du rayon
+    // d’embarquement. Approcher le transport au lieu de rester en formation.
+    walk(zone,m,v,speed,dt,s);
+  }else{
     const goal=order==="rally"&&!v?s.player:formationPoint(zone,s,index,v,order);
     if(goal)walk(zone,m,goal,speed,dt,s);
     else stop(m);
@@ -442,24 +441,27 @@ function engage(s,zone,m,role,contacts){
     const d=distance(m,e);
     if(d>reach)continue;
     // Un contact au corps à corps l’emporte toujours sur un intrus au seuil.
-    const threat=d<1.15?d-2:guard?distance(m.task,e):d;
+    const priorityTarget=m.role==="marine"&&distance(e,s.player)<3.5||m.role==="scout"&&e.kind==="hugger";
+    const threat=d<1.15?d-2:guard?distance(m.task,e):priorityTarget?d*.5:d;
     if(threat>priority||!clearSight(zone,m,e))continue;
     priority=threat;
     nearest=contact;
     range=d;
   }
   if(!nearest)return;
-  const e=nearest.enemy;
-  if(!m.hurt&&range<1.15){
+  const e=nearest.enemy, bond=bondStatus(s,m);
+  if(!m.hurt&&range<1.15&&!defenseShields(s,zone,m,e)){
     const harm=e.kind==="elite"?18:e.kind==="hugger"?6:10;
-    m.hp=Math.max(0,m.hp-(record(s,m)?.specialty==="survivor"?Math.round(harm*.75):harm));
+    const taken=record(s,m)?.specialty==="survivor"?Math.round(harm*.75):harm;
+    m.hp=Math.max(0,m.hp-taken+(bond.active?1:0));
     m.hurt=.8;
     if(!m.hp){stop(m);delete m.task;return;}
   }
   if(m.cooldown||order==="retreat"||order==="rally")return;
   m.heading=Math.atan2(e.y-m.y,e.x-m.x);
   m.aimX=e.x;m.aimY=e.y;m.shotAt=s.time;
-  m.cooldown=role.cooldown*(order==="cover"?.78:1)*(veteran(s,m)&&m.role==="marine"?.75:1);
+  m.cooldown=role.cooldown*(order==="cover"?.78:1)*(veteran(s,m)&&m.role==="marine"?.75:1)*
+    (bond.active&&bond.score>=60?.9:1);
   damageWorldContact(s,nearest,injured(s,m)?Math.round(role.damage*.75):role.damage);
 }
 
@@ -469,9 +471,11 @@ function tend(s,zone,medic){
   const near=target=>distance(medic,target)<=4&&clearSight(zone,medic,target);
   if(s.seat===-1&&s.hp>0&&s.hp<100&&near(s.player))s.hp=Math.min(100,s.hp+dose);
   else{
-    const ally=s.squad.members.find(m=>operating(s,m)&&!m.aboard&&m.hp<m.maxHp&&m.zone===s.zone&&near(m));
+    const ally=s.squad.members.filter(m=>operating(s,m)&&!m.aboard&&m.hp<m.maxHp&&m.zone===s.zone&&near(m))
+      .sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp)[0];
     if(!ally)return;
     ally.hp=Math.min(ally.maxHp,ally.hp+dose);
+    helped(s,medic,ally);
   }
   medic.aid=18;
 }
@@ -490,4 +494,6 @@ export function stepSquad(world,s,dt){
     if(!m.aboard&&m.zone===s.zone)engage(s,zone,m,roles[i],contacts);
   }
   tend(s,zone,s.squad.members[1]);
+  if(s.squad.members.length===6)specialistAid(s,zone);
+  advanceBonds(s,zone,dt);
 }

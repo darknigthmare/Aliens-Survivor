@@ -437,7 +437,9 @@ async function run(browser,width,height){
     await by('#field-pause[open]').waitFor();
     const complete=await saved('complete');
     assert.equal(complete.career.stage,0);assert.ok(dist(complete.player,world.extraction)<=2.8);
-    await checkPrimary('#career-review');await capture('debrief');await input('#career-review');
+    await checkPrimary('#career-review');
+    assert.ok(await by('#base-review').isHidden(),'No return to base after extraction');
+    await capture('debrief');await input('#career-review');
     await checkPrimary('#career-advance');await capture('promotion');await input('#career-advance');
     await by('#career-panel').waitFor({state:'hidden'});await ready();
     const next=await saved(),c=next.career;

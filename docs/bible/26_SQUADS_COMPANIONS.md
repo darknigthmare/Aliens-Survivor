@@ -1,8 +1,8 @@
 # 26 — Escouades, compagnons et civils
 
-## Périmètre du prototype v1.37
+## Périmètre du prototype v1.38
 
-Un joueur dirige jusqu’à trois équipiers contrôlés par le jeu. Le recrutement reste facultatif. Il concerne Hadley’s Hope en Exploration libre, en Expédition de survie et en campagne, ainsi que Fiorina 161 et Planète 4. Les recrues, les civils et leurs missions sont des créations originales **ORI**. Les [escouades humaines adverses](159_V126_SECTEURS_ESCOUADES_DOSSIERS.md) gardent leur fonctionnement propre.
+Un joueur peut diriger jusqu’à six équipiers à Hadley’s Hope en Exploration libre, en Expédition de survie et en campagne. Sur Fiorina 161 et Planète 4, il dispose des trois premières recrues. Le recrutement reste facultatif. Les recrues, les civils et leurs missions sont des créations originales **ORI**. Les [escouades humaines adverses](159_V126_SECTEURS_ESCOUADES_DOSSIERS.md) gardent leur fonctionnement propre.
 
 Le [chapitre 169](169_V136_ESCOUADE_VEHICULES.md) décrit le recrutement et les formations. Le [chapitre 170](170_V137_CAMPAGNE_SECOURS.md) précise les ordres individuels, les secours et les conséquences de chaque bilan de campagne.
 
@@ -12,11 +12,35 @@ Le [chapitre 169](169_V136_ESCOUADE_VEHICULES.md) décrit le recrutement et les 
 
 | Équipier ORI | PV au départ | Insigne | Rôle |
 | --- | ---: | --- | --- |
-| Neri | 100 | Deux chevrons bleus | Marine, le plus résistant du groupe |
-| Ilyas | 75 | Croix vert menthe | Médecin, soigne le joueur ou un équipier blessé |
-| Voss | 80 | Anneau mauve | Éclaireur, intervient à plus grande distance |
+| Neri | 100 | Deux chevrons bleus | Marine, protège le joueur des menaces proches |
+| Ilyas | 75 | Croix vert menthe | Médecin, privilégie le joueur puis le blessé le plus fragile |
+| Voss | 80 | Anneau mauve | Éclaireur, repère en priorité les facehuggers |
+| Paz | 85 | Écrou ambré | Ingénieure, répare la pièce la plus abîmée |
+| Orin | 115 | Losange blanc | Synthétique, relève en priorité son partenaire |
+| Vale | 80 | Ailes turquoise | Pilote, rattrape le groupe plus vite et économise le carburant |
 
 Ilyas rend jusqu’à 8 PV à une seule personne en vue à 4 m au maximum, puis attend 18 secondes de simulation. Le joueur à pied est prioritaire. Le médecin ne relève pas un équipier à terre. Les alliés à pied peuvent intervenir contre les contacts visibles du secteur du joueur. Les éliminations en horde passent par le même calcul de récompenses que celles du joueur.
+
+## Spécialistes de Hadley
+
+À pied et en vue du départ ou du point d’extraction à 8 m au maximum, choisissez **Escouade → Appeler les renforts** pour recruter les trois [spécialistes](../../prototype/world-specialists.mjs) disponibles. En campagne, vous pouvez également les appeler gratuitement depuis les [Dortoirs](171_V138_BASE_ET_DEFENSE.md). Un équipier déjà perdu reste indisponible.
+
+- **Paz** intervient à 3 m au maximum du bord d’un engin au sol dont elle voit le centre. La vitesse doit rester à 0,65 m/s au plus. Elle rend jusqu’à 10 points à la motricité ou à la direction toutes les 12 secondes.
+- **Orin** relève un équipier à terre en vue à 4 m au maximum. Celui-ci repart avec 25 PV. Le délai entre deux secours est de 36 secondes.
+- **Vale** économise 20 % du carburant consommé quand elle voyage à bord de l’APC ou du Cheyenne. Une panne sèche exige toujours un ravitaillement.
+
+Paz et Orin apportent aussi des [bonus aux fortifications](27_VEHICLES_DEPLOYABLES.md#défenses-de-proximité-à-hadley).
+
+## Liens à Hadley
+
+Toutes les secondes, les équipiers debout à pied dans le secteur du joueur forment des paires en commençant par les plus proches. À 4 m au maximum et en vue l’un de l’autre, chacun peut gagner 2 points de lien avec un seul camarade. Un soin ou un secours entre équipiers ajoute 8 points à leur relation. Le score de chaque paire est plafonné à 100.
+
+Le jeu associe les partenaires en commençant par les liens les plus forts. Chacun a au plus un partenaire. Les effets demandent de rester debout à pied dans le secteur du joueur, en vue l’un de l’autre et à 6 m au maximum.
+
+- À 20 points, **Confiance** réduit de 1 les dégâts reçus au contact.
+- À 60 points, **Binôme** réduit aussi de 10 % le délai entre les interventions au combat.
+
+La séparation suspend les effets et conserve les scores. En campagne, les liens persistent entre les sorties. Un repos aux Dortoirs renforce toutes les paires encore en vie, y compris les réservistes.
 
 ## Ordres et transitions
 
@@ -44,11 +68,11 @@ Une [escorte](../../prototype/world-civilians.mjs) commence à pied après lectu
 
 Dans la [campagne facultative](../../prototype/world-career.mjs), une recrue à terre en fin de sortie est perdue. Un retardataire debout, un survivant recruté lors d’un échec ou un équipier évacué avec moins de la moitié de ses PV revient blessé. Un blessé recruté au départ dispose de 60 % de ses PV, se déplace à 75 % de sa vitesse et inflige environ 75 % de ses dégâts habituels. **Traiter** consomme un soin du dossier. Laisser l’équipier en réserve pendant toute une sortie réussie guérit aussi la blessure.
 
-À 60 XP, le joueur peut choisir une seule spécialisation définitive par équipier. **Survivant** réduit les dégâts reçus de 25 % avant arrondi. **Vétéran** réduit de 25 % le délai entre les interventions de Neri, porte les soins d’Ilyas à 12 PV ou la portée de Voss à 28 m.
+À 60 XP, le joueur peut choisir une seule spécialisation définitive par équipier. **Survivant** réduit les dégâts reçus de 25 % avant arrondi. **Vétéran** réduit de 25 % le délai entre les interventions de Neri, porte les soins d’Ilyas à 12 PV ou la portée de Voss à 28 m. Pour les spécialistes, cette option porte la réparation de Paz à 16 points, le secours d’Orin à 40 PV ou l’économie de Vale à 30 %.
 
 ## Cibles de conception à suivre
 
-- Compléter les rôles par un ingénieur, un synthétique et un drone technique original selon le scénario. Distinguer davantage les silhouettes, les interventions et les gestes de secours.
+- Étudier un drone technique original selon le scénario. Distinguer davantage les silhouettes, les interventions et les gestes de secours.
 - Étudier les ordres de réparation et d’évacuation, l’évitement des flaques, la séparation du groupe, le regroupement à longue distance et le passage en file sans téléportation visible. Vérifier les changements de niveau et les évacuations partielles en conditions de jeu.
 - Si l’effectif influe un jour sur la menace, recalculer la pression uniquement entre les vagues. Évaluer avec des joueurs les blessures et les pertes après un échec.
 - Vérifier la lisibilité des escortes en intérieur et les embarquements simultanés. Les scénarios propres aux personnages du film, dont Newt, restent à concevoir.

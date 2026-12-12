@@ -423,8 +423,8 @@ function highlightMenu(item) {
     menuPlate.classList.remove("on-air");
     menuPlate = next;
   }
-  get("main-caption").textContent = item.id==="main-career" ? "Trois sorties / Pertes définitives" :
-    item.id==="main-solo" ? "Hadley’s Hope / Escouade et véhicules" : captions[key];
+  get("main-caption").textContent = item.id==="main-career" ? "Base de commandement / Trois sorties" :
+    item.id==="main-solo" ? "Hadley’s Hope / Six équipiers et fortifications" : captions[key];
 }
 for (const item of document.querySelectorAll("[data-cover]")) {
   item.addEventListener("focus", () => highlightMenu(item));

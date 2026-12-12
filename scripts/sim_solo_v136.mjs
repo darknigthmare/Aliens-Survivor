@@ -1,4 +1,5 @@
 // node scripts/sim_solo_v136.mjs > data/solo-simulation.v136.json
+// node scripts/sim_solo_v136.mjs --command > data/command-horde.v138.json
 // Control-only expedition comparison, using the same walking loop in every case.
 // Set only the initial random seed. No health edits, jumps or free unlocks.
 import assert from "node:assert/strict";
@@ -8,14 +9,20 @@ import {beginWorld,stepWorld,interact,encodeWorld,decodeWorld} from "../prototyp
 import {commandSquad,squadSummary,nearbySquad} from "../prototype/world-squad.mjs";
 import {hadleyHorde as world,chooseHorde,HORDE,onHordePad} from "../prototype/world-horde.mjs";
 import {chooseChest,nearbyChest} from "../prototype/world-rewards.mjs";
+import {mobilize} from "../prototype/world-specialists.mjs";
 
+const command=process.argv.includes("--command");
 const seeds=[11,7930,15849],formations=[null,"file","line","triangle"];
-function attempt(seed,formation,hz,defendPad=false){
+function attempt(seed,formation,hz,defendPad=false,crew=formation?3:0){
   let s=beginWorld(world);
   s.horde.rng=seed;
   if(formation){
     for(let i=0;i<3;i++)interact(world,s);
     assert.equal(squadSummary(s).recruited,3);
+    if(crew===6){
+      mobilize(world,s);
+      assert.equal(squadSummary(s).recruited,6);
+    }
     commandSquad(world,s,formation);
   }
   let loss=0,rescues=0,steps=0,shots=0,checkpoints=0,worstDown=0,attempts=0,longest=0;
@@ -61,12 +68,13 @@ function attempt(seed,formation,hz,defendPad=false){
       assert.ok(restored,"Invalid save at "+s.time+" "+formation+" "+seed);
       assert.deepEqual(restored.squad,s.squad);
       assert.deepEqual(restored.horde,s.horde);
+      if(command)for(const key of ["pack","defense","bonds"])assert.deepEqual(restored[key],s[key]);
       history.push([Math.round(s.time),h.level,s.hp,...s.squad.members.filter(m=>m.recruited).map(m=>m.hp)]);
       s=restored;checkpoints++;
     }
   }
   assert.ok(decodeWorld(encodeWorld(s),world));
-  return {seed,formation,hz,result:s.result,seconds:Math.round(s.time),level:s.horde.level,
+  return {seed,formation,...(command?{crew}:{}),hz,result:s.result,seconds:Math.round(s.time),level:s.horde.level,
     kills:s.kills,hp:s.hp,netLoss:Math.round(loss),shotsByCompanions:shots,rescues,worstDown,
     evacuated:squadSummary(s).evacuated,attempts,longestHold:Math.round(longest*100)/100,
     distanceToPad:Math.round(Math.hypot(s.player.x-world.extraction.x,s.player.y-world.extraction.y)*100)/100,
@@ -74,16 +82,21 @@ function attempt(seed,formation,hz,defendPad=false){
 }
 const rows=[];
 for(const hz of [30,60])for(const seed of seeds)for(const formation of formations){
-  const row=attempt(seed,formation,hz);
-  rows.push(row);
-  console.error(hz,seed,formation??"alone",row.result,row.seconds,row.hp,row.evacuated);
+  for(const size of !formation?[0]:command?[3,6]:[3]){
+    const row=attempt(seed,formation,hz,false,size);
+    rows.push(row);
+    console.error(hz,seed,formation??"alone",size,row.result,row.seconds,row.hp,row.evacuated);
+  }
 }
-const retries=rows.filter(r=>r.result==="playing").map(r=>attempt(r.seed,r.formation,r.hz,true));
-const hashes=Object.fromEntries(["world-squad","world-engine","world-horde","world-freight","world-vehicles"].map(name=>
+const retries=rows.filter(r=>r.result==="playing").map(r=>attempt(r.seed,r.formation,r.hz,true,r.crew));
+const extra=command?["world-specialists","world-base","world-defense","world-pack","world-contacts"]:[];
+const hashes=Object.fromEntries(["world-squad","world-engine","world-horde","world-freight","world-vehicles",...extra].map(name=>
   [name,createHash("sha256").update(readFileSync(new URL("../prototype/"+name+".mjs",import.meta.url))).digest("hex")]));
-console.log(JSON.stringify({version:"1.36",node:process.version,hashes,
-  method:"Expédition de survie de Hadley. Même trajet à pied sur trois graines, en solo puis avec les trois volontaires en ordre Suivre. Premier choix de niveau ou de coffre. Secours à portée. Reprise depuis une vraie sauvegarde toutes les trois minutes.",
+console.log(JSON.stringify({version:command?"1.38":"1.36",node:process.version,hashes,
+  method:"Expédition de survie de Hadley. Même trajet à pied sur trois graines, en solo puis avec "+
+    (command?"trois ou six recrues":"les trois volontaires")+" en ordre Suivre. Premier choix de niveau ou de coffre. Secours à portée. Reprise depuis une vraie sauvegarde toutes les trois minutes.",
   limits:"Simulation avec accès aux positions des contacts. Aucun soin injecté. Les fréquences indiquent les pas de simulation par seconde. Aucun rendu ni joueur humain.",
-  historyColumns:["seconds","level","hp","marineHpIfRecruited","medicHpIfRecruited","scoutHpIfRecruited"],rows,
+  historyColumns:["seconds","level","hp","marineHpIfRecruited","medicHpIfRecruited","scoutHpIfRecruited",
+    ...(command?["engineerHpIfRecruited","syntheticHpIfRecruited","pilotHpIfRecruited"]:[])],rows,
   retryMethod:"Hors série. Pour les essais encore en cours à 17 min, même partie depuis le départ. Dès 15 min, le pilote marche vers le centre au-delà de 85 % du rayon de la plateforme, même si un contact est proche.",
   retries},null,2));

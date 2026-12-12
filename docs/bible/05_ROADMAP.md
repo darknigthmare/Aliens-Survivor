@@ -1,5 +1,17 @@
 # 05 — Roadmap, backlog, audit et définition de livraison
 
+## Suivi v1.38 — 12 décembre 2026
+
+Les [dix tickets BL-COH-119 à 128](14_BACKLOG_EXECUTION.md#suivi-v138--12-décembre-2026) couvrent cinq chantiers à Hadley. La base permet de préparer une sortie. Les spécialistes et les liens modifient les choix d’équipe. Les fortifications protègent les passages. La meute réagit au bruit. La radio et les indices visuels aident à anticiper les arrivées. Le [guide de commandement](171_V138_BASE_ET_DEFENSE.md) sépare les règles de campagne des fonctions accessibles dans les trois parcours.
+
+### Cinq axes proposés pour la suite
+
+1. **Équilibre.** Comparer des parties humaines sans recrue, avec le trio et à six. Relever les délais d’évacuation, les pertes, les soins dépensés et les causes d’échec.
+2. **Accessibilité et fluidité.** Vérifier les alertes sans son et avec effets réduits. Mesurer le 95ᵉ percentile du temps par image sur mobile et ordinateur pendant une horde avec six équipiers, sous la pluie.
+3. **Secours et itinéraires.** Tester les escortes quand un verrou ferme le chemin le plus court. Prévoir un retour à pied avant d’introduire la destruction d’un engin nécessaire à la mission.
+4. **Campagne.** Prototyper une quatrième mission originale et un historique des transmissions. Vérifier la reprise après interruption, les pertes et les effets d’une évacuation partielle.
+5. **Animations et provenance.** Revoir les poses de secours, les transitions d’embarquement et les silhouettes des six rôles aux tailles de jeu. Consigner pour chaque révision les références, les droits et les écarts connus.
+
 ## Suivi v1.37 — 12 décembre 2026
 
 La [campagne facultative de Hadley](170_V137_CAMPAGNE_SECOURS.md) relie trois missions par un dossier d’équipe. Chaque bilan indique les évacuations, les pertes et les blessures. Les expéditions avec escouade accueillent les ordres individuels, le secours aux civils et l’entretien des engins. À Hadley, le Power Loader peut aussi dégager le passage sud et charger les soutes.

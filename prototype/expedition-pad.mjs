@@ -11,16 +11,22 @@ export function readExpeditionPad(){
   const live=pads.filter(pad=>pad?.connected && pad.mapping==="standard");
   const pad=live.find(pad=>pad.index===previous?.index) || live[0];
   if(!pad){previous=null;return null;}
+  previous=sampleExpeditionPad(pad,previous);
+  return previous;
+}
+
+export function sampleExpeditionPad(pad,previous){
   const sample=sampleGamepad(pad,previous);
   if(sample.edges.has("noisemaker"))sample.edges.add("squad");
   sample.brake=sample.pressed.has("medical");
   const mapHeld=!!pad.buttons[8]?.pressed;
   if(previous?.index===pad.index && mapHeld&&!previous.mapHeld)sample.edges.add("map");
   sample.mapHeld=mapHeld;
+  sample.defenseHeld=!!pad.buttons[11]?.pressed;
+  if(previous?.index===pad.index&&sample.defenseHeld&&!previous.defenseHeld)sample.edges.add("defense");
   sample.fire=!!pad.buttons[7]?.pressed;
   const rx=pad.axes[2]||0,ry=pad.axes[3]||0;
   if(Math.hypot(rx,ry)>.25)sample.aim=Math.atan2(ry,rx);
-  previous=sample;
   return sample;
 }
 

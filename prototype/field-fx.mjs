@@ -174,7 +174,7 @@ function drawCue(ctx,e,progress,reduced,unit) {
   } else particles(ctx,e,progress,reduced);
   ctx.restore();
 }
-export function drawFieldFx(ctx,run,listener,unit=1) {
+export function drawFieldFx(ctx,run,listener,unit=1,radioSent=false) {
   observeField(run);
   let scene = scenes.get(run);
   if (!scene || scene.zone !== run.zone) {
@@ -182,7 +182,8 @@ export function drawFieldFx(ctx,run,listener,unit=1) {
   }
   const reduced = refreshFieldSettings();
   for (const e of consumeField(run)) {
-    if (e.zone !== run.zone) continue;
+    // Le préavis de conduit passe par la radio déduite de l'état du terrain.
+    if (e.zone !== run.zone || e.id==="packWarning" || (radioSent&&e.id==="radio")) continue;
     const dx=(e.x-listener.x)/unit, dy=(e.y-listener.y)/unit;
     const distance=Math.hypot(dx,dy);
     if (e.id.startsWith("pat_")) playPatternSound(e.id.slice(4),dx/270,1/(1+(distance/220)**2));
@@ -207,19 +208,39 @@ export function drawFieldFx(ctx,run,listener,unit=1) {
 
 // Grounded, slanted rain confined to LV-426 exteriors. Screen-space streak lengths
 // stay short and the camera moves under the rain field instead of carrying it.
-export function drawHadleyRain(ctx, camera, time) {
+export function drawHadleyRain(ctx, camera, time, sky) {
   if (refreshFieldSettings()) return;
   const {x,y,w,h,scale} = camera, width=w*scale, height=h*scale;
-  const wrap=(v,m)=>((v%m)+m)%m, n=Math.min(72,Math.ceil(width*height/7600));
+  const rain=sky?.rain??.5,drift=sky?.drift??time*64,angle=(sky?.velocity??64)/207;
+  const wrap=(v,m)=>((v%m)+m)%m, n=Math.min(156,Math.ceil(width*height/3400));
   ctx.save(); ctx.translate(x,y);ctx.scale(1/scale,1/scale);
-  ctx.lineWidth=.8;ctx.strokeStyle="rgba(178,201,202,.25)";ctx.beginPath();
-  for (let i=0;i<n;i++) {
-    const x1=wrap(speck(i+1)*width-time*64-x*scale*.28,width+12)-6;
-    const y1=wrap(speck(i+91)*height+time*207-y*scale*.28,height+26)-13;
-    const length=4+7*speck(i+26);
-    ctx.moveTo(x1,y1);ctx.lineTo(x1-length*.32,y1+length);
+  for(let layer=0;layer<2;layer++){
+    ctx.lineWidth=layer?1:.75;
+    ctx.strokeStyle="rgba(190,218,220,"+(.16+rain*(layer?.28:.15))+")";ctx.beginPath();
+    for (let i=layer;i<n*(.22+.78*rain);i+=2) {
+      const depth=.63+layer*.48+.26*speck(i+300);
+      const x1=wrap(speck(i+1)*width-(drift+x*scale*.28)*depth,width+24)-12;
+      const y1=wrap(speck(i+91)*height+(time*207-y*scale*.28)*depth,height+48)-24;
+      const length=(4+7*speck(i+26)+4*rain)*depth;
+      ctx.moveTo(x1,y1);ctx.lineTo(x1-length*angle,y1+length);
+    }
+    ctx.stroke();
   }
-  ctx.stroke();ctx.restore();
+  // Les impacts restent ancrés au sol pendant la brève expansion de l’onde.
+  if(rain>.47&&scale>=7){
+    ctx.lineWidth=.82;ctx.strokeStyle="rgba(194,220,224,"+((rain-.47)*.76)+")";ctx.beginPath();
+    for(let i=0;i<Math.ceil(n/6);i++){
+      const phase=time*1.72+speck(i+12),age=phase%1;
+      if(age>.42)continue;
+      const id=Math.floor(phase)*47+i;
+      const px=wrap(speck(id)*width-x*scale,width+12)-6;
+      const py=wrap(speck(id+37)*height-y*scale,height+12)-6;
+      const r=1+age*8;
+      ctx.moveTo(px+r,py);ctx.ellipse(px,py,r,r*.44,0,0,tau*.87);
+    }
+    ctx.stroke();
+  }
+  ctx.restore();
 }
 export function fieldBed(active,exterior=false,interior="duct") {
   setFieldAmbience(active ? (exterior ? "wind" : interior) : null);

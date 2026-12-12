@@ -1,0 +1,92 @@
+// Création originale pour les deux expéditions de Hadley. Horloge de jeu
+// uniquement, sans champ dans la sauvegarde ni tirage dans le moteur.
+import {playFieldRadio} from "./field-audio.mjs";
+import {HORDE} from "./world-horde.mjs";
+
+const radios=new WeakMap();
+const rescue={
+  located:"Balise lue. Contrôlez la position.",
+  down:"Civil à terre. Portez-lui secours.",
+  escorted:"Escorte en route. Cap sur l’abri.",
+  evacuated:"Accueil confirmé au refuge."
+};
+const power={
+  powered:"Courant rétabli. Rejoignez la console.",
+  transferring:"Liaison établie. Restez à portée.",
+  complete:"Plan reçu. Vous pouvez décrocher."
+};
+export function radioCaption(s){
+  const r=radios.get(s);
+  if(!r||s.result!=="playing"||r.zone!==s.zone||s.time>=r.until||
+    r.warning&&!s.pack?.warning)return null;
+  return r.line;
+}
+
+// Observer les fronts et non les niveaux. Une reprise ne raconte pas à nouveau
+// les secours, les mobilisations, les objectifs ou l'embarquement déjà réalisés.
+export function updateRadio(s){
+  if(s.result!=="playing"){radios.delete(s);return;}
+  let r=radios.get(s);
+  const opening=!r;
+  if(!r){
+    r={zone:s.zone,civilians:[],team:[],until:0,last:-Infinity,priority:0};
+    radios.set(s,r);
+  }
+  const warning=s.pack?.warning?.zone===s.zone?s.pack.warning:null;
+  const v=s.vehicles[s.seat],low=v&&v.maintenance.fuel<=15;
+  const holding=s.horde?.hold>0,ready=s.horde?.elapsed>=HORDE.duration;
+  const phase=s.operations?.phase,items=s.defense?.items.length??0;
+  const supplies=s.freight?.supplies??0;
+  let priority=0,speaker,text;
+  function offer(level,name,message){
+    if(level>priority&&message){priority=level;speaker=name;text=message;}
+  }
+  if(r.zone!==s.zone){r.zone=s.zone;r.until=0;}
+  if(warning&&warning!==r.vent)offer(4,"Veille","Mouvement dans le conduit.");
+  if(!opening){
+    if(holding&&!r.holding)offer(3,"Navette","Approche engagée. Tenez la plateforme.");
+    else if(ready&&!r.ready)offer(3,"Navette","Fenêtre ouverte. Appelez depuis la piste.");
+    if(low&&!r.low)offer(2,"Garage","Réserve de carburant. Retour conseillé.");
+    if(phase!==r.phase)offer(2,"Opérations",power[phase]);
+    if(items>r.items)offer(2,"Génie","Installation en place.");
+    if(supplies>r.supplies)offer(2,"Fret","Caisse reçue. Soins prêts au quai.");
+    if(s.squad?.members.length>r.team.length)offer(2,"Réserve","Paz, Orin et Vale sur le terrain.");
+  }
+  for(const [i,p] of (s.civilians??[]).entries()){
+    if(!opening&&r.civilians[i]!==p.state)offer(p.state==="down"?3:2,"Secours",rescue[p.state]);
+    r.civilians[i]=p.state;
+  }
+  for(const [i,m] of (s.squad?.members??[]).entries()){
+    const state=m.recruited?m.hp>0?"active":"down":"idle";
+    if(!opening&&state!==r.team[i]){
+      if(state==="down")offer(3,"Escouade",m.name+" à terre. Demande de soutien.");
+      if(state==="active")offer(1,m.name,r.team[i]==="down"?"De retour sur pied.":"En liaison. Je vous reçois.");
+    }
+    r.team[i]=state;
+  }
+  if(s.time>0&&s.time<2&&!r.greeted)offer(1,"Veille","Liaison ouverte. Restez groupés.");
+  r.greeted=s.time>0;
+  r.vent=warning;r.low=low;r.phase=phase;r.ready=ready;r.holding=holding;r.items=items;
+  r.supplies=supplies;
+  if(!priority||priority<4&&s.time<r.until&&priority<=r.priority)return;
+  r.line={speaker,text};r.priority=priority;r.warning=priority===4;
+  r.until=s.time+(r.warning?warning.remaining:3.8);
+  // Un préavis en cours reste lisible lors du rechargement sans rejouer le son.
+  if((!opening||s.time<2)&&(priority>=3||s.time-r.last>=3.8)){
+    const pan=r.warning?(warning.x-(v??s.player).x)/16:0;
+    if(playFieldRadio(text,priority>=3,pan)){
+      r.last=s.time;
+      return true;
+    }
+  }
+}
+
+// Pluie et brume sont déphasées. L'intégrale du vent évite que les gouttes ne
+// sautent quand une rafale arrive ou que l’horloge de jeu est déjà élevée.
+export function hadleyWeather(time,reduced=false){
+  const t=reduced?0:time,front=t*.039,wind=t*.107;
+  const rain=.55-.36*Math.cos(front)+.09*Math.sin(wind);
+  return {t,reduced,rain,mist:.54+.37*Math.sin(front-.6),
+    velocity:65-34*Math.cos(front)+13*Math.sin(wind),
+    drift:65*t-34/.039*Math.sin(front)+13/.107*(1-Math.cos(wind))};
+}

@@ -10,6 +10,10 @@ import {newFreight,restoreFreight,heldCrate,carryFreight,freightAction,useFreigh
 import {damageVehicle,restoreMaintenance} from "./world-maintenance.mjs";
 import {civilianVehicle,newCivilians,restoreCivilians,nearbyCivilian,interactCivilian,stepCivilians} from "./world-civilians.mjs";
 import {careerReady,careerGoal,validCareer,extractionLabel} from "./world-career.mjs";
+import {newBonds,restoreSpecialists,pilotEconomy} from "./world-specialists.mjs";
+import {newDefense,restoreDefense,defenseBlocked,defenseShields,doorSealed,defenseAction,stepDefense} from "./world-defense.mjs";
+import {newPack,restorePack,stepPack,packTarget} from "./world-pack.mjs";
+import {restoreBase,stepBase} from "./world-base.mjs";
 import {newSquad,restoreSquad,squadVehicle,stepSquad,nearbySquad,commandSquad} from "./world-squad.mjs";
 import {WARRIOR, WARRIOR_DIRECTIONS, TICK, initialWarriorMotion, warriorDirection} from "./core.mjs";
 import {HORDE,hordeState,stepHorde,validHorde,migrateHorde,hordeChoosing,onHordePad} from "./world-horde.mjs";
@@ -84,7 +88,8 @@ export function clearSight(zone,a,b) {
 }
 
 function slide(zone,body,dx,dy,radius,s) {
-  const clear=(x,y)=>!blocked(zone,x,y,radius)&&(!s?.freight||!freightBlocked(s,zone,x,y,radius));
+  const clear=(x,y)=>!blocked(zone,x,y,radius)&&(!s?.freight||!freightBlocked(s,zone,x,y,radius))&&
+    (!s?.defense||body===s.player||!defenseBlocked(s,zone,x,y,radius));
   if (clear(body.x+dx,body.y)) body.x+=dx;
   if (clear(body.x,body.y+dy)) body.y+=dy;
 }
@@ -98,8 +103,10 @@ function operationsContacts(world) {
 export function beginWorld(world) {
   const {x,y,zone}=world.start;
   const squad=newSquad(world),freight=newFreight(world),civilians=newCivilians(world);
+  const bonds=newBonds(world),defense=newDefense(world),pack=newPack(world);
   return {version:1,accessVersion:WORLD_ACCESS_VERSION,worldId:world.id,zone,player:{x,y,heading:0,travelHeading:0,stride:0,moving:false},
     hp:100,seat:-1,trackerOn:false,time:0,tick:0,cooldown:0,hurt:0,shotAt:-100,vehicles:world.vehicles.map(makeVehicle),
+    commandVersion:138,...(bonds?{bonds}:{}),...(defense?{defense}:{}),...(pack?{pack}:{}),
     fieldVersion:FIELD_VERSION,soloVersion:SOLO_VERSION,...(squad?{squad}:{}),...(freight?{freight}:{}),...(civilians?{civilians}:{}),
     enemies:world.zones.flatMap(z=>(z.enemies||[]).map(e=>({...e,zone:z.id,hp:["hugger","romulus_hugger"].includes(e.kind)?15:45,heading:0,moving:false}))).concat(operationsContacts(world)),
     ...(world.id==="auriga" ? {breath:BREATH_SECONDS} : {}),
@@ -124,7 +131,8 @@ export function decodeWorld(text, world) {
       !Array.isArray(s.enemies)) return null;
   const inside=(p,z)=>point(p)&&p.x>=0&&p.y>=0&&p.x<=z.w&&p.y<=z.h;
   if (!inside(s.player,getZone(world,s.zone))) return null;
-  const legacy=!Object.hasOwn(s,"soloVersion"),pre137=!Object.hasOwn(s,"fieldVersion");
+  const legacy=!Object.hasOwn(s,"soloVersion"),pre137=!Object.hasOwn(s,"fieldVersion"),pre138=!Object.hasOwn(s,"commandVersion");
+  if(pre138?["base","bonds","defense","pack"].some(k=>Object.hasOwn(s,k)):s.commandVersion!==138)return null;
   if ((pre137?Object.hasOwn(s,"career"):s.fieldVersion!==FIELD_VERSION) ||
       (!legacy && s.soloVersion!==SOLO_VERSION) || (legacy && Object.hasOwn(s,"squad")) ||
       !restoreMaintenance(s,pre137) ||
@@ -191,7 +199,9 @@ export function decodeWorld(text, world) {
   // post-gate run merely by being saved again.
   if (!Object.hasOwn(s,"accessVersion")) s.accessVersion=LEGACY_WORLD_ACCESS_VERSION;
   else if (s.accessVersion!==LEGACY_WORLD_ACCESS_VERSION && s.accessVersion!==WORLD_ACCESS_VERSION) return null;
-  if(!restoreSquad(world,s,legacy)||!restoreCivilians(world,s,pre137)||!validCareer(world,s))return null;
+  if(!restoreSquad(world,s,legacy)||!restoreCivilians(world,s,pre137)||!restoreSpecialists(world,s,pre138)||
+     !validCareer(world,s)||!restoreDefense(world,s,pre138)||!restorePack(world,s,pre138)||!restoreBase(world,s,pre138))return null;
+  s.commandVersion=138;
   s.fieldVersion=FIELD_VERSION;
   s.soloVersion=SOLO_VERSION;
   s.shots=[]; s.impacts=[]; delete s.tracers; s.player.moving=false;
@@ -280,6 +290,10 @@ export function nearbyAction(world,s) {
       {type:"extract",...world.extraction,...(s.career?{label:extractionLabel(world,s)}:{})});
   }
   for (const portal of zone.portals) {
+    if(s.defense&&doorSealed(s,zone,portal)){
+      choices.push({...portal,type:"unseal",label:"Décondamner le passage"});
+      continue;
+    }
     const locked=portal.requires!==undefined && !s.checked.includes(portal.requires);
     choices.push(locked ? {...portal,type:"locked",label:"Passage verrouillé · "+world.objectives[portal.requires].label} : {type:"portal",...portal});
   }
@@ -297,6 +311,7 @@ export function interact(world,s) {
   if(action.type==="civilian")return interactCivilian(world,s);
   if(action.type==="recruit" || action.type==="rescue")return commandSquad(world,s,action.type);
   if (action.type==="locked") return action.label;
+  if (action.type==="unseal") return defenseAction(world,s,"open");
   if (action.type==="hordeExtract") {
     // Reserve zero for inactive. No simulation step is credited by the input itself.
     s.horde.hold=Number.EPSILON;
@@ -408,18 +423,21 @@ function advanceHadleyWarrior(zone,s,enemy,d,dt) {
     }
     const projection=(p.x-enemy.x)*Math.cos(m.heading)+(p.y-enemy.y)*Math.sin(m.heading);
     if (d<=WARRIOR.reach*WARRIOR_METRES_PER_PIXEL && projection>=d*Math.cos(WARRIOR.halfAngle)-1e-8 &&
-        !s.hurt && clearSight(zone,enemy,p)) {
+        !s.hurt && clearSight(zone,enemy,p) && !defenseShields(s,zone,enemy,p)) {
       s.hp=Math.max(0,s.hp-9);s.hurt=.9;
       if (!s.hp) s.result="lost";
     }
     m.phase="recover";m.remaining=WARRIOR.recoverTicks;
     return;
   }
-  if (d>=45 || !clearSight(zone,enemy,p)) return;
-  enemy.heading=Math.atan2(p.y-enemy.y,p.x-enemy.x);
+  const target=packTarget(zone,s,enemy,d);
+  if(!target)return;
+  const close=d<=WARRIOR.triggerDistance*WARRIOR_METRES_PER_PIXEL&&clearSight(zone,enemy,p)&&!defenseShields(s,zone,enemy,p);
+  const facing=close?p:target;
+  enemy.heading=Math.atan2(facing.y-enemy.y,facing.x-enemy.x);
   m.heading=enemy.heading;
   m.facing=warriorDirection(m.heading);
-  if (d<=WARRIOR.triggerDistance*WARRIOR_METRES_PER_PIXEL) {
+  if (close) {
     m.phase="windup";m.remaining=WARRIOR.windupTicks;
     signalField(s,"warrior",enemy.x,enemy.y);
     return;
@@ -488,12 +506,14 @@ export function stepWorld(world,s,input,dt) {
   s.time+=dt;s.tick++;s.cooldown=Math.max(0,s.cooldown-dt);s.hurt=Math.max(0,s.hurt-dt);
   if(awaitingCabin && !liftWait(s) && s.zone===world.extraction.zone)
     signalField(s,"door",world.extraction.x,world.extraction.y);
-  const nearby=s.enemies.filter(e=>e.zone===zone.id && e.hp>0 && distance(e,actor(s))<65);
+  const contacts=s.pack?.enemies.length?s.enemies.concat(s.pack.enemies):s.enemies;
+  const nearby=contacts.filter(e=>e.zone===zone.id && e.hp>0 && distance(e,actor(s))<65);
   if (v) {
     const load=v.kind==="loader" && heldCrate(s);
-    const stride=v.stride, speed=Math.abs(v.speed);
+    const stride=v.stride, speed=Math.abs(v.speed),fuelBefore=v.maintenance.fuel;
     const bullet=stepVehicle(v,{forward:input.forward||0,turn:input.turn||0,fire:!!input.fire,
       brake:!!input.brake,loaded:!!load},dt,zone,groundBlocked(zone,s,v),s.vehicles);
+    pilotEconomy(s,v,fuelBefore);
     carryFreight(v,load||stowedFreight(s,v));
     if(v.kind==="loader" && Math.floor(stride/Math.PI)!==Math.floor(v.stride/Math.PI))
       signalField(s,"loaderStep",v.x,v.y);
@@ -537,6 +557,7 @@ export function stepWorld(world,s,input,dt) {
     s.hp=Math.max(0,s.hp-4);s.hurt=1.5;
     if(!s.hp)s.result="lost";
   }
+  if(s.pack && s.result==="playing")stepPack(world,s,input,dt);
   if(s.squad && s.result==="playing")stepSquad(world,s,dt);
   if(s.civilians && s.result==="playing")stepCivilians(world,s,dt);
   advanceShots(s,zone,dt);
@@ -564,7 +585,7 @@ export function stepWorld(world,s,input,dt) {
         slide(zone,e,Math.cos(e.heading)*k,Math.sin(e.heading)*k,.32,s);
         e.moving=Math.hypot(e.x-oldX,e.y-oldY)>.0001;
       }
-      if(d<(v?2.8:1.2) && !s.hurt){
+      if(d<(v?2.8:1.2) && !s.hurt && !defenseShields(s,zone,e,pos)){
         if(v)damageVehicle(v,e,3);
         s.hp=Math.max(0,s.hp-(v?3:9));s.hurt=.9;if(!s.hp)s.result="lost";
       }
@@ -575,6 +596,8 @@ export function stepWorld(world,s,input,dt) {
     s.tracers=stepHorde(world,s,dt,{blocked:occupied,clearSight});
   }
   if (world.horde && s.result==="lost") s.horde.hold=0;
+  if(s.defense&&s.result==="playing")stepDefense(world,s,dt);
+  if(s.base&&s.result==="playing")stepBase(world,s);
   if (s.result==="playing") advanceOperations(world,s,dt);
   if (s.result==="playing") advanceTracker(s,dt);
 }

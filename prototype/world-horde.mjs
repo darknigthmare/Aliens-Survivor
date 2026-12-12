@@ -9,6 +9,8 @@ import {worldContacts,damageWorldContact} from "./world-contacts.mjs";
 import {HORDE_UPGRADES,hordeBurst,newHordeRewards,validHordeRewards} from "./world-rewards.mjs";
 import {hordePhase} from "./world-director.mjs";
 import {fieldObserved,signalField} from "./field-cues.mjs";
+import {packTarget,deferHunter,hordeArrival} from "./world-pack.mjs";
+import {defenseBlocked,defenseShields} from "./world-defense.mjs";
 export {HORDE_UPGRADES};
 
 export const HORDE = Object.freeze({
@@ -69,7 +71,13 @@ export function chooseHorde(s, index) {
 }
 function levelUp(h) { h.xp -= hordeNeeded(h.level); h.level++; h.levelUps++; h.offers = offer(h); }
 
-function spawn(h, zone, p, kind, blocked) {
+function arrive(h,zone,x,y,kind){
+  const scale=1+Math.min(h.elapsed,HORDE.duration)/600;
+  h.enemies.push({id:h.nextId++,kind,zone:zone.id,x,y,
+    hp:Math.round(KINDS[kind].hp*(kind==="elite"?1:scale)),heading:0,moving:false,elite:kind==="elite"});
+}
+function spawn(s, zone, p, kind, blocked, allowVent=false) {
+  const h=s.horde;
   // Le bar de Billy mesure 19 × 18 m. À son centre, aucun point ne se
   // trouve à 16 m. Après les dix essais classiques, balayer un anneau
   // intérieur de 8 m. Le tirage en extérieur reste inchangé.
@@ -80,18 +88,19 @@ function spawn(h, zone, p, kind, blocked) {
     const d = i<10 ? HORDE.spawnMin+random(h)*(HORDE.spawnMax-HORDE.spawnMin) : HORDE.spawnMin/2;
     const x = p.x + Math.cos(a) * d, y = p.y + Math.sin(a) * d, k = KINDS[kind];
     if (blocked(zone, x, y, k.r)) continue;
-    const scale = 1 + Math.min(h.elapsed,HORDE.duration) / 600;
-    h.enemies.push({id: h.nextId++, kind, zone: zone.id, x, y, hp: Math.round(k.hp * (kind === "elite" ? 1 : scale)), heading: 0, moving: false, elite: kind === "elite"});
+    if(allowVent&&kind==="warrior"&&deferHunter(s,zone,x,y))return true;
+    arrive(h,zone,x,y,kind);
     return true;
   }
   return false;
 }
 
 // Un pas de horde. Retourne les tirs automatiques (traceurs) pour l'affichage.
-export function stepHorde(world, s, dt, {blocked, clearSight}) {
+export function stepHorde(world, s, dt, {blocked:terrain, clearSight}) {
   const h = s.horde;
   if (hordeChoosing(s) || s.result !== "playing") return [];
   const zone = world.zones.find(z => z.id === s.zone), p = s.vehicles[s.seat] ?? s.player;
+  const blocked=s.defense?.items.length?(z,x,y,r)=>terrain(z,x,y,r)||defenseBlocked(s,z,x,y,r):terrain;
   const previous = h.elapsed;
   const priorPhase = fieldObserved(s) ? hordePhase(h) : null;
   h.elapsed += dt;
@@ -103,13 +112,18 @@ export function stepHorde(world, s, dt, {blocked, clearSight}) {
   // Les contacts perdent la piste quand le Marine change de secteur.
   if (h.enemies.some(e => e.zone !== zone.id)) h.enemies = h.enemies.filter(e => e.zone === zone.id);
   if (h.ranks.regen) s.hp = Math.min(100, s.hp + .5 * h.ranks.regen * dt);
+  const vent=hordeArrival(s,zone,dt);
+  if(vent&&h.enemies.length<HORDE.cap&&!blocked(zone,vent.x,vent.y,KINDS.warrior.r)){
+    arrive(h,zone,vent.x,vent.y,"warrior");
+    signalField(s,"vent",vent.x,vent.y);
+  }
   // Apparitions : paquets Aliens (1986) autour du Marine, élite toutes les 3 minutes.
   h.nextSpawn -= dt;
   if (h.nextSpawn <= 0) {
     const wave=hordePhase(h);
     h.nextSpawn += wave.interval;
     for (let k = 0; k < wave.packSize && h.enemies.length < HORDE.cap; k++)
-      spawn(h, zone, p, random(h) < wave.huggerChance ? "hugger" : "warrior", blocked);
+      spawn(s, zone, p, random(h) < wave.huggerChance ? "hugger" : "warrior", blocked,wave.id!=="lull");
   }
   if (h.elapsed >= h.nextElite) {
     h.nextElite += HORDE.eliteEvery;
@@ -120,24 +134,28 @@ export function stepHorde(world, s, dt, {blocked, clearSight}) {
       h.enemies.forEach((e, i) => { const d = Math.hypot(e.x - p.x, e.y - p.y); if (e.kind !== "elite" && d > best) { best = d; far = i; } });
       if (far >= 0) h.enemies.splice(far, 1);
     }
-    if (h.enemies.length < HORDE.cap && spawn(h, zone, p, "elite", blocked)) signalField(s,"alarm",p.x,p.y);
+    if (h.enemies.length < HORDE.cap && spawn(s, zone, p, "elite", blocked)) signalField(s,"alarm",p.x,p.y);
   }
   // The open-frame industrial loader slows the horde's damage. It does not
   // provide the enclosed crew compartment of the expedition vehicles.
   const loader=p.kind==="loader";
-  for (const e of h.enemies) {
-    const k = KINDS[e.kind], dx = p.x - e.x, dy = p.y - e.y, d = Math.hypot(dx, dy) || 1;
+  for (let i=0;i<h.enemies.length;i++) {
+    const e=h.enemies[i],k=KINDS[e.kind],range=Math.hypot(p.x-e.x,p.y-e.y);
+    const goal=packTarget(zone,s,e,range,i,k.r);
+    if(!goal){e.moving=false;continue;}
+    const dx=goal.x-e.x,dy=goal.y-e.y,d=Math.hypot(dx,dy)||1;
     e.heading = Math.atan2(dy, dx);
     const step = k.speed * dt, nx = e.x + dx / d * step, ny = e.y + dy / d * step;
     const ox = e.x, oy = e.y;
     if (!blocked(zone, nx, e.y, k.r)) e.x = nx;
     if (!blocked(zone, e.x, ny, k.r)) e.y = ny;
-    if (e.x === ox && e.y === oy) { // contourner un obstacle
+    if (e.x === ox && e.y === oy&&!goal.radius) { // contourner un obstacle
       const side = (e.id & 1 ? 1 : -1), sx = e.x - dy / d * step * side, sy = e.y + dx / d * step * side;
       if (!blocked(zone, sx, sy, k.r)) { e.x = sx; e.y = sy; }
     }
     e.moving = e.x !== ox || e.y !== oy;
-    if (d < k.r + (loader?1:.6) && !s.hurt && (s.seat<0 || loader) && clearSight(zone,p,e)) {
+    if (range < k.r + (loader?1:.6) && !s.hurt && (s.seat<0 || loader) && clearSight(zone,p,e)&&
+        !defenseShields(s,zone,p,e)) {
       const damage=loader?Math.ceil(k.damage*.6):k.damage;
       if(loader)damageVehicle(p,e,3);
       s.hp = Math.max(0, s.hp - Math.max(1, damage - h.ranks.armor));

@@ -5,7 +5,7 @@ import {getZone,interact,nearbyAction,stepWorld} from "../prototype/world-engine
 import {commandSquad} from "../prototype/world-squad.mjs";
 import {atRally} from "../prototype/world-career.mjs";
 
-export function runOperations(world,s,hz){
+export function runOperations(world,s,hz,fortify){
   assert.ok(hz===30||hz===60);
   assert.equal(s.career.stage,2);
   assert.equal(s.zone,world.start.zone);
@@ -54,6 +54,7 @@ export function runOperations(world,s,hz){
   go(28,81.5);
   use(world.objectives[world.operations.objective],"objective");
   assert.equal(s.operations.phase,"transferring");
+  fortify?.(world,s);
   for(let i=0;i<(world.operations.duration+1)*hz&&s.operations.phase==="transferring";i++)tick({});
   assert.equal(s.operations.phase,"complete");
   assert.ok(s.checked.includes(world.operations.objective));

@@ -7,6 +7,7 @@
   <title>Expéditions · Aliens: Survivor</title>
   <link rel="stylesheet" href="./expedition-hud.css">
   <link rel="stylesheet" href="./expedition-career.css">
+  <link rel="stylesheet" href="./expedition-base.css">
 
 </head>
 <body>
@@ -39,9 +40,11 @@
     <p id="swimmer-warning" hidden role="status"></p>
     <div id="andy-radio" hidden><img id="andy-portrait" alt=""><div><strong>Andy</strong><p id="andy-line"></p></div></div>
     <p id="thermal" hidden role="status"></p><p id="survey-weather" hidden></p>
+    <p id="pack-warning" hidden></p>
+    <p id="field-radio" hidden role="status"><strong id="radio-speaker"></strong> <span id="radio-caption"></span></p>
   </aside>
   <div class="field-status">
-    <div class="vitals"><div><span class="label">Signes vitaux</span><span id="mode"></span></div>
+    <div class="vitals"><div><div class="vital-title"><span class="label">Signes vitaux</span><span id="noise-status" hidden></span></div><span id="mode"></span></div>
       <div class="health-line"><strong id="health"></strong><progress id="health-gauge" aria-label="Santé" max="100" value="100"></progress></div>
       <div id="breath" hidden><label id="breath-label" for="breath-value">Apnée</label> <progress id="breath-value" max="16" value="16"></progress></div>
     </div>
@@ -63,10 +66,15 @@
 <dialog id="squad-panel" aria-labelledby="squad-heading" aria-describedby="squad-summary">
   <div class="dialog-head">
     <div><span class="console-label">Liaison locale · Jeu en pause</span><h2 id="squad-heading">Escouade</h2></div>
-    <div class="squad-actions"><button id="career-open" hidden>Campagne</button><button id="squad-close">Fermer</button></div>
+    <div class="squad-actions"><button id="base-open" hidden>Base</button><button id="career-open" hidden>Campagne</button><button id="squad-close">Fermer</button></div>
   </div>
   <p id="squad-summary"></p>
   <div id="squad-body">
+  <div id="squad-main">
+  <div id="field-tools" hidden>
+    <button id="mobilize">Appeler les renforts<small id="mobilize-hint"></small></button>
+    <button id="defense-open" aria-keyshortcuts="G" aria-controls="defense-panel">Fortifications <kbd>G</kbd><small id="defense-brief"></small></button>
+  </div>
   <div class="squad-grid">
     <section>
       <h3>Équipiers <span id="member-tip">· Sélectionner</span></h3>
@@ -92,6 +100,8 @@
     </section>
     <section id="member-panel" hidden aria-labelledby="member-heading">
       <h3 id="member-heading"></h3>
+      <p id="member-profile"></p>
+      <p id="member-bond"></p>
       <div class="squad-orders">
         <button data-member-order="move">Aller au point<small>Sur le plan</small></button>
         <button data-member-order="guard">Garder une porte<small>Sur le plan</small></button>
@@ -124,11 +134,25 @@
     <summary>Ordres, secours et pilotage</summary>
     <p>À pied, approchez-vous en vue d’un équipier à moins de 2,8 m. Interagir permet de le recruter ou de le relever. L’ordre Tenir le laisse sur place, même si vous montez à bord.</p>
     <p>Sélectionnez une recrue pour lui donner un ordre individuel. Sur le plan, choisissez un point libre ou une porte d’un secteur visité. Rappeler fait revenir l’équipier avant de reprendre l’ordre du groupe. Rassembler toute l’équipe annule les affectations individuelles.</p>
+    <p id="reinforcement-guide" hidden>À Hadley, demandez les renforts à pied à moins de 8 m du départ ou de la plateforme. Paz répare les engins, Orin relève les équipiers et Vale économise le carburant à bord. Les équipiers qui restent à vue à moins de 4 m renforcent leur lien. Dès 20 points, la confiance réduit les dégâts reçus. Dès 60, le binôme tire plus vite. Les deux doivent rester à vue à moins de 6 m pour garder ces bonus actifs.</p>
     <p id="civilian-controls" hidden>À pied, lisez les balises ambrées puis secourez les civils en vue à moins de 2,8 m. Escortez-les jusqu’à l’abri vert. Ils peuvent embarquer à l’arrêt dans les transports. Revenez à pied et évacuez chaque civil à moins de 5 m de l’abri. Relevez les blessés au passage.</p>
     <p id="pilot-controls"></p>
     <p>Pour l’entretien, descendez près du véhicule arrêté et ouvrez Escouade. H ou LT / L2 traite d’abord les pannes, puis l’énergie et les réparations.</p>
     <p id="loader-controls" hidden>Avec le Power Loader, placez-vous face à une charge à 3,3 m ou moins. Immobilisez-vous puis utilisez Interagir. Livrez les caisses à moins de 3 m du quai pour y obtenir des soins à pied. Déplacez les bobines sur le côté pour libérer le passage sud. Face à un transport arrêté au sol, Interagir charge ou décharge sa soute.</p>
   </details>
+  </div>
+  <section id="defense-panel" hidden aria-labelledby="defense-title">
+    <div class="defense-head"><div><h3 id="defense-title">Fortifications</h3><p id="defense-summary"></p></div><button id="defense-back">Retour aux ordres</button></div>
+    <p id="defense-hint"></p>
+    <p id="defense-feedback" role="status"></p>
+    <div id="defense-actions"></div>
+    <div id="defense-field" hidden>
+      <h3>Installations · Guider sur place</h3>
+      <div id="defense-routes"></div>
+    </div>
+    <p class="squad-hint">À pied, orientez-vous avant de construire. Approchez à moins de 3 m pour intervenir sur une installation ou à 2,8 m pour verrouiller une porte.</p>
+    <p class="squad-hint">Les outils, les tirs, la course et les moteurs font du bruit. Marchez lentement ou restez immobile pour réduire la pression.</p>
+  </section>
   </div>
 </dialog>
 <dialog id="horde-offers" aria-labelledby="horde-choice-title" hidden>
@@ -154,6 +178,7 @@
       <p id="expedition-logistics" hidden></p>
       <div class="pause-actions">
         <button id="career-review" hidden>Dossier de campagne</button>
+        <button id="base-review" hidden>Base de commandement</button>
         <button id="resume" class="primary" autofocus>Reprendre <span aria-hidden="true">▸</span></button>
         <button id="pause-map">Carte du secteur</button>
         <button id="save">Sauvegarder</button>
@@ -177,11 +202,35 @@
       <details><summary>Réglages</summary>
         <label class="setting" for="volume">Volume <output id="volume-value" for="volume"></output></label><input id="volume" type="range" min="0" max="100" step="5">
         <label class="check"><input id="reduced" type="checkbox"> Réduire les effets</label>
+        <label id="radio-option" class="check" hidden><input id="radio-voice" type="checkbox"> Voix radio locale · si disponible</label>
         <button id="fullscreen">Plein écran</button>
       </details>
       <a class="contract-link" href="./index.html">Contrats de survie</a>
     </section>
   </div>
+</dialog>
+<dialog id="base-panel" aria-labelledby="base-title">
+  <header>
+    <div><small>LV-426 &nbsp; / &nbsp; Plateforme coloniale</small><h2 id="base-title">Base de commandement</h2></div>
+    <button id="base-close">Retour</button>
+  </header>
+  <div class="base-scroll">
+    <div class="base-ledger"><span id="base-location"></span><strong id="base-stock"></strong></div>
+    <div class="base-layout">
+      <div>
+        <nav id="base-plan" aria-label="Salles de la base"></nav>
+        <p id="base-deployment"></p>
+        <p id="base-budget">Une extraction rapporte 6 unités, plus 2 par civil évacué et 1 par livraison au quai. Capacité de 30 unités.</p>
+      </div>
+      <section id="base-room" aria-labelledby="base-room-title">
+        <h3 id="base-room-title"></h3>
+        <p id="base-readout"></p>
+        <div id="base-details"></div>
+        <div id="base-options"></div>
+      </section>
+    </div>
+  </div>
+  <footer><span id="base-feedback" role="status"></span></footer>
 </dialog>
 <dialog id="career-panel" aria-labelledby="career-title">
   <header>
@@ -201,6 +250,7 @@
     <p id="career-feedback" role="status"></p>
     <div class="career-actions">
       <a id="career-back" href="./accueil.html?menu=1">Retour au menu</a>
+      <button id="career-base" hidden>Préparer à la base</button>
       <button id="career-cancel" hidden>Annuler</button>
       <button class="primary" id="career-confirm" hidden>Confirmer</button>
       <button class="primary" id="career-launch">Commencer la campagne</button>

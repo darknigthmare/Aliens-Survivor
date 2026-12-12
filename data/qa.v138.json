@@ -1,0 +1,138 @@
+{
+  "version": "1.38",
+  "date": "2026-12-12",
+  "reference": "ce79e11d217f7d10571429ce57408cd163102479",
+  "scope": "BL-COH-119 à 128. Base de Hadley, spécialistes, fortifications, meute, ambiance et alertes.",
+  "node": {
+    "command": "node --test --test-isolation=none prototype/*.test.mjs",
+    "version": "v24.22.3",
+    "summary": {
+      "tests": 861,
+      "pass": 861,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "subset138": 65
+  },
+  "validators": {
+    "python": "3.12.14",
+    "passed": 54,
+    "command": "python3 scripts/validate_command_v138.py",
+    "registry": "data/prototype-v138.json",
+    "umbrella": "scripts/validate_prototype_v121.py"
+  },
+  "simulation": {
+    "report": "data/command-simulation.v138.json",
+    "script": "scripts/sim_command_v138.mjs",
+    "hz": [
+      30,
+      60
+    ],
+    "tours": 2,
+    "shifts": 6,
+    "restores": 38,
+    "fullSquadExtractions": 6,
+    "horde": {
+      "report": "data/command-horde.v138.json",
+      "command": "node scripts/sim_solo_v136.mjs --command",
+      "runs": 42,
+      "restores": 195,
+      "completed": 38,
+      "groups": [
+        {
+          "recruits": 0,
+          "runs": 6,
+          "extracted": 2,
+          "fullExtraction": 2
+        },
+        {
+          "recruits": 3,
+          "runs": 18,
+          "extracted": 18,
+          "fullExtraction": 16
+        },
+        {
+          "recruits": 6,
+          "runs": 18,
+          "extracted": 18,
+          "fullExtraction": 16
+        }
+      ]
+    },
+    "migrations": {
+      "report": "data/command-migrations.v138.json",
+      "command": "python3 scripts/check_command_migrations_v138.py",
+      "requiresLocalHistory": true,
+      "checks": 324,
+      "revisions": 12
+    }
+  },
+  "browser": {
+    "chromium": "156.0.8078.79",
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        844,
+        390
+      ]
+    ],
+    "web": "data/command-browser.v138.json",
+    "offline": "data/command-offline.v138.json",
+    "script": "scripts/test_command_v138.cjs",
+    "routesPassed": 6,
+    "webCaptures": 90,
+    "standaloneCaptures": 90,
+    "regressions": {
+      "test_world_gate_v133.cjs": 18,
+      "test_expedition_v134.cjs": {
+        "web": 3,
+        "standalone": 3
+      },
+      "test_rescue_v137.cjs": {
+        "web": 3
+      },
+      "test_offline_bundle.cjs": {
+        "rows": 15,
+        "endlessRows": 3,
+        "huntRows": 3,
+        "chestRows": 3,
+        "protocolRows": 3,
+        "gateRows": 6
+      },
+      "test_offline_launcher.cjs": [
+        "Aliens-Survivor-Accueil.html",
+        "Aliens-Survivor.html",
+        "Aliens-Survivor-Expeditions.html",
+        "Aliens-Survivor-Marine.html",
+        "Aliens-Survivor-Creatures.html"
+      ]
+    }
+  },
+  "package": {
+    "sha256": "3ca0a8bc2cb5a3316f3e59c5d6e022ba2408a8c6508204a258a959134c7fb5ec",
+    "standaloneHtmlSha256": {
+      "Aliens-Survivor-Accueil.html": "a1089d4fef078d069bdd6a01d2f03ddcad9eb6cdefec2025cafd56438c5282e1",
+      "Aliens-Survivor-Creatures.html": "20a3759bd86383469bc389b13701e1737557637ae4f8c58692665bcef6f5fb36",
+      "Aliens-Survivor-Expeditions.html": "d8a3ff05cdee074e24c17aa0024f72912296375eaf6efd412c0d0969c9d7c4fd",
+      "Aliens-Survivor-Marine.html": "35b2e0e502c152423541486d64076e88d46ea7c28d4dc3d1d3bd8470d0616b08",
+      "Aliens-Survivor.html": "f5a3b745675cf62ace97a8470c1d668745ae7c3b112e607b66a20a6e467b252a"
+    },
+    "launcherSha256": "603a85bdc49f8af0fc6d24e8e73e72ed6a77e6f9410207fca68a75db96ec3ad4"
+  },
+  "limits": [
+    "Campagne complète pilotée par commandes dans le moteur, avec accès aux positions. Les essais du navigateur jouent la première sortie et le début de la deuxième.",
+    "Chromium automatisé avec tactile et manette simulés. Des états préparés servent aux contrôles de blessures, pannes, conduite et apparition par conduit.",
+    "HTML autonome chargé sur HTTP local avant déconnexion à chaque ouverture, hors protocole file. Le ZIP extrait a aussi été testé avec son lanceur Python.",
+    "Un essai autonome sous charge a dépassé la fenêtre de préavis. La série complète est reprise avec le même script. Les durées de simulation ne mesurent pas la fluidité.",
+    "Audio contrôlé avec doublures logicielles. Écoute sur appareil, mesure de l’équilibre en partie humaine et revue artistique restent à faire."
+  ]
+}

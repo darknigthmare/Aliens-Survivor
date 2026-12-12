@@ -7,6 +7,7 @@ export const HORDE_CONTACT_XP=Object.freeze({warrior:3,hugger:2,elite:18});
 
 export function* worldContacts(s){
   for(let i=0;i<s.enemies.length;i++)yield {enemy:s.enemies[i],key:"static:"+i,source:"static"};
+  if(s.pack)for(const [i,enemy] of s.pack.enemies.entries())yield {enemy,key:"pack:"+i,source:"static"};
   for(const enemy of s.horde?.enemies??[])yield {enemy,key:"horde:"+enemy.id,source:"horde"};
 }
 

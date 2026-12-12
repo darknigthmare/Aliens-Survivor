@@ -392,3 +392,22 @@ Le [chapitre 170](170_V137_CAMPAGNE_SECOURS.md) décrit les trois missions de Ha
 | BL-COH-118 | Vérification du parcours | Contrôler départ, commandes, bilan, reprise et isolement des sauvegardes sur le web et hors ligne. Distinguer les parcours en navigateur, les parties simulées et les états de départ préparés | Prototype testé |
 
 Les contrôles locaux ne mesurent ni la difficulté perçue ni la conformité artistique. Vérifier en partie humaine les évacuations partielles, les passages encombrés et la compréhension des pertes avant de conclure sur l’équilibre.
+
+## Suivi v1.38 — 12 décembre 2026
+
+Le [chapitre 171](171_V138_BASE_ET_DEFENSE.md) présente les commandes et un premier parcours à Hadley. La base concerne la campagne. Les quatre autres chantiers concernent aussi l’Exploration libre et l’Expédition de survie de Hadley.
+
+| ID | Livrable | Critère d’acceptation | État |
+| --- | --- | --- | --- |
+| BL-COH-119 | Base de campagne | Ouvrir à pied près de la plateforme. Améliorer les quatre salles sur trois niveaux. Déduire les coûts et conserver le stock et les niveaux à la relève | Prototype testé |
+| BL-COH-120 | Soutiens de sortie | Choisir un seul soutien avant le départ. Livrer les matériaux ou déclencher le secours ou le dépannage une seule fois, même après reprise | Prototype testé |
+| BL-COH-121 | Renforts | Conserver le trio initial. Appeler Paz, Orin et Vale à Hadley. Vérifier les ordres à six, la réparation, le secours, l’économie de carburant et l’exclusion des pertes | Prototype testé |
+| BL-COH-122 | Liens et binômes | Faire progresser les liens par proximité, entraide et repos. Appliquer les effets à 20 et 60 points en vue à 6 m au maximum. Retrouver les scores après la relève | Prototype testé |
+| BL-COH-123 | Fortifications | Contrôler le coût et la place avant la pose. Limiter la sortie à six installations. Protéger les barricades alimentées, réparer les dégâts et recycler sans créer de matériaux | Prototype testé |
+| BL-COH-124 | Verrous de porte | Partager une seule intégrité entre les deux faces. Interrompre les traversées et les itinéraires concernés. Rétablir le passage après ouverture ou destruction | Prototype testé |
+| BL-COH-125 | Perception de la meute | Distinguer la source du bruit et la position du joueur. Conserver une piste sonore temporaire et faire déborder un groupe par les côtés quand le terrain le permet | Prototype testé |
+| BL-COH-126 | Conduits | Annoncer les arrivées, vérifier le point d’apparition et distinguer l’embuscade locale du transfert d’Opérations et des vagues de horde. Respecter le plafond de la horde | Prototype testé |
+| BL-COH-127 | Ambiance et radio | Donner priorité à l’alerte de conduit. Afficher l’émetteur et la consigne même sans voix locale. Permettre de réduire les effets visuels | Prototype testé |
+| BL-COH-128 | Contrôles de commandement | Vérifier les commandes clavier, manette et tactiles, la migration des anciennes parties et la reprise sur le web et hors ligne. Distinguer parcours simulés, états préparés et essais humains | Prototype testé |
+
+Les [résultats de vérification](171_V138_BASE_ET_DEFENSE.md#vérification) précisent le périmètre contrôlé. Dans la série automatisée, le joueur seul a réussi 2 extractions sur 6. Avec une équipe, il a réussi 36 extractions sur 36, dont 3 avec des retardataires en triangle et 1 en file. Rejouer ces situations avec des joueurs avant de fixer la difficulté. La [feuille de route](05_ROADMAP.md#cinq-axes-proposés-pour-la-suite) conserve les essais humains et la revue artistique parmi les prochaines priorités.

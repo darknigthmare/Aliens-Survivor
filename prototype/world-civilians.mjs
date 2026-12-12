@@ -6,6 +6,7 @@ import {freightBlocked} from "./world-freight.mjs";
 import {vehicleDistance} from "./world-vehicles.mjs";
 import {hordeChoosing} from "./world-horde.mjs";
 import {signalField} from "./field-cues.mjs";
+import {defenseShields} from "./world-defense.mjs";
 
 export const RESCUE=Object.freeze({reach:2.8,shelter:5,hp:48});
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
@@ -175,8 +176,8 @@ function escort(world,s,c,index,dt){
 }
 function threatened(s,c,zone){
   const contact=e=>e.zone===c.zone&&e.hp>0&&Math.abs(c.x-e.x)<1.25&&Math.abs(c.y-e.y)<1.25&&
-    distance(c,e)<1.25&&clearSight(zone,c,e);
-  if(!s.enemies.some(contact)&&!s.horde?.enemies.some(contact))return;
+    distance(c,e)<1.25&&clearSight(zone,c,e)&&!defenseShields(s,zone,c,e);
+  if(!s.enemies.some(contact)&&!s.horde?.enemies.some(contact)&&!s.pack?.enemies.some(contact))return;
   c.hp=Math.max(0,c.hp-12);c.hurt=1;
   if(!c.hp){
     stop(c);c.state="down";c.hurt=0;

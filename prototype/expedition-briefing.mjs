@@ -1,10 +1,43 @@
 // Display only. The simulations own squad membership, cargo and movement.
 import {memberLost} from "./world-squad.mjs";
+import {roles,bondStatus,personality} from "./world-specialists.mjs";
+import {defenseObstacles} from "./world-defense.mjs";
+import {packReadout} from "./world-pack.mjs";
 import {heldCrate,stowedFreight,cargoName,isBlocker,blocksPassage,passageBlocked,PASSAGE} from "./world-freight.mjs";
 
 export const orderName={follow:"Suivre",hold:"Tenir",cover:"Couvrir",retreat:"Repli",move:"Point désigné",guard:"Garde",rally:"Rappel"};
-export const roleName={marine:"Marine",medic:"Médecin",scout:"Éclaireur"};
+export const roleName=Object.fromEntries(roles.map(role=>[role.role,role.label]));
 export const roster=s=>(s.squad?.members??[]).filter(m=>!memberLost(s,m));
+
+export function memberReadout(s,m){
+  const {label,effect}=personality(m);
+  const profile=label+" · "+effect;
+  if(!s.bonds)return {profile,bond:"",active:false};
+  const {score,level,partner,active}=bondStatus(s,m);
+  const bond=partner?[partner.name,score+"/100",score<20?"Confiance à 20":level,score>=20&&(active?"Bonus actif":"Rapprochez-les")].filter(Boolean).join(" · ")
+    :"Lien à former · Restez proches sur le terrain.";
+  return {profile,bond,active};
+}
+
+// Use the local side of a lock so the player is never sent through a
+// sealed door to reach its mechanism. Keep one entry per installation.
+export function defensePoints(s,zone=s.zone){
+  if(!s.defense?.items.length)return [];
+  const faces=defenseObstacles(s,zone);
+  const names={barricade:"Barricade",generator:"Générateur",seal:"Verrou"};
+  return s.defense.items.map(item=>{
+    const {x,y,zone}=faces.find(p=>p.id===item.id)??item;
+    return {x,y,zone,installation:item.id,route:"defense-"+item.id,label:names[item.kind]+" "+item.id};
+  });
+}
+
+const bearingName=angle=>["E","SE","S","SO","O","NO","N","NE"][(Math.round(angle/(Math.PI/4))+8)%8];
+export function warningReadout(s,pos){
+  const text=packReadout(s),warning=s.pack?.warning;
+  if(!text||!warning||warning.zone!==s.zone)return text;
+  const dx=warning.x-pos.x,dy=warning.y-pos.y,d=Math.round(Math.hypot(dx,dy));
+  return text+" · "+(d?bearingName(Math.atan2(dy,dx))+" "+d+" m":"Ici");
+}
 
 export function logisticsPoints(world,s){
   const points=[];
@@ -82,7 +115,7 @@ export function energyReadout({energyLabel,fuel,drive,steering}){
 }
 
 export function vehicleReadout(v,braking){
-  const heading=["E","SE","S","SO","O","NO","N","NE"][(Math.round(v.heading/(Math.PI/4))+8)%8];
+  const heading=bearingName(v.heading);
   const state=braking?"Frein":v.speed<0?"Recul":"Cap "+heading;
   return Math.round(Math.abs(v.speed)*3.6)+" km/h · "+state;
 }

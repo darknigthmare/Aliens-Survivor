@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""Contrôle local avec Git et Node 22 ou 24. Nécessite les révisions v1.26 à v1.37."""
+import argparse
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import subprocess
+import tarfile
+
+ROOT = Path(__file__).resolve().parents[1]
+REPORT = ROOT / "data/command-migrations.v138.json"
+REVISIONS = {
+    "1.26": "63aa706b67f143312f61496408d68d0d442de857",
+    "1.27": "12dfa7e5569ea317203f2df1878fcf21be80a707",
+    "1.28": "6faec6e8eb32f733bc4874d5e7eb063c04720448",
+    "1.29": "00085329ffc935516b08aaecaf73fdc7e8e6ec16",
+    "1.30": "a4b5604fd68da1695769275c690c54d2d06efa6e",
+    "1.31": "f9034ce1474bf300d9d4e30ecaadf8d3bfcb4c14",
+    "1.32": "dee651456d638f76f4450bcdd52f33e1a2cc3f4c",
+    "1.33": "a68508f79853b61d48d4388c1f9374c05062697a",
+    "1.34": "e401780686282119e59e4a32c0c1ad5a8745510e",
+    "1.35": "3a32abba32a624415cbbae9e1e6d43921d951456",
+    "1.36": "2a77b95cf86260626afec51cee58cb474da76421",
+    "1.37": "ce79e11d217f7d10571429ce57408cd163102479",
+}
+
+# Only the old engine's relative module graph is linked. No extracted files,
+# package resolution, browser storage, arbitrary revision input or checkout.
+PROBE = r"""
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {createContext,SourceTextModule} from "node:vm";
+import {createHash} from "node:crypto";
+import {encodeWorld,decodeWorld,stepWorld} from "./prototype/world-engine.mjs";
+import {hadley} from "./prototype/world-hadley.mjs";
+import {hadleyHorde} from "./prototype/world-horde.mjs";
+import {otherWorlds} from "./prototype/world-sites.mjs";
+const sources=JSON.parse(readFileSync(0,"utf8")),context=createContext({structuredClone}),modules=new Map();
+function historical(name){
+  if(!/^\.\/[\w-]+\.mjs$/.test(name)||!Object.hasOwn(sources,name))throw Error("Import hors révision "+name);
+  if(!modules.has(name))modules.set(name,new SourceTextModule(sources[name],{identifier:name,context}));
+  return modules.get(name);
+}
+const old={};
+for(const name of ["engine","hadley","horde","sites","career"]){
+  if(name==="career"&&!sources["./world-career.mjs"])continue;
+  const mod=historical("./world-"+name+".mjs");
+  if(mod.status==="unlinked")await mod.link(historical);
+  await mod.evaluate();
+  Object.assign(old,mod.namespace);
+}
+const current=[hadley,hadleyHorde,...otherWorlds],counts={},digest=createHash("sha256");
+function check(site,s,kind){
+  const tag=site.id+" / "+kind,world=current.find(w=>w.id===site.id);
+  const raw=old.encodeWorld(s),before=JSON.parse(raw);
+  assert.ok(old.decodeWorld(raw,site),tag+" · source invalide");
+  const migrated=decodeWorld(raw,world);
+  assert.ok(migrated,tag+" · migration refusée");
+  assert.equal(migrated.commandVersion,138,tag);
+  for(const key of ["worldId","zone","seat","time","hp","kills","result","tick"])
+    assert.equal(migrated[key],s[key],tag+" · "+key);
+  for(const key of ["checked","visited","squad","career","civilians","operations","accessVersion"])
+    if(Object.hasOwn(before,key))assert.deepEqual(migrated[key],before[key],tag+" · "+key);
+  // New reels and maintenance gauges can extend existing freight and vehicles.
+  for(const [key,value] of Object.entries(before.freight??{}))assert.deepEqual(migrated.freight[key],value,tag);
+  for(const [i,v] of before.vehicles.entries())
+    for(const [key,value] of Object.entries(v))assert.deepEqual(migrated.vehicles[i][key],value,tag+" · "+key);
+  for(const key of ["x","y","heading"])assert.equal(migrated.player[key],before.player[key],tag);
+  if(s.horde)for(const key of ["elapsed","level","kills","xp","rng"])
+    assert.equal(migrated.horde[key],s.horde[key],tag+" · "+key);
+  assert.equal(!!migrated.base,!!s.career,tag);
+  assert.equal(!!migrated.defense,world===hadley||world===hadleyHorde,tag);
+  stepWorld(world,migrated,{},1/60);
+  assert.equal(migrated.tick,s.tick+Number(s.result==="playing"),tag);
+  const saved=encodeWorld(migrated);
+  assert.ok(decodeWorld(saved,world),tag+" · seconde lecture refusée");
+  digest.update(tag).update(raw).update(saved);
+  counts[kind]=(counts[kind]??0)+1;
+}
+function advance(site,s,frames,input){
+  for(let i=0;i<frames;i++)old.stepWorld(site,s,input,1/60);
+}
+for(const site of [old.hadley,old.hadleyHorde,...old.otherWorlds]){
+  const s=old.beginWorld(site);
+  check(site,s,"start");
+  if(s.squad){
+    for(let i=0;i<3;i++)old.interact(site,s);
+    assert.equal(s.squad.members.filter(m=>m.recruited).length,3);
+    check(site,s,"recruit");
+  }
+  advance(site,s,80,{x:.1});
+  check(site,s,"walk");
+  if(!s.vehicles.length)continue;
+  old.boardOrLeave(site,s);
+  assert.ok(s.seat>=0,site.id);
+  check(site,s,"board");
+  const v=s.vehicles[s.seat],x=v.x,y=v.y;
+  if(v.kind==="dropship")old.flight(site,s);
+  advance(site,s,20,{forward:1});
+  assert.ok(Math.hypot(v.x-x,v.y-y)>0,site.id);
+  check(site,s,"drive");
+}
+if(old.startCareer){
+  const w=old.hadley,s=old.startCareer(w);
+  check(w,s,"campaignStart");
+  for(let i=0;i<3;i++)old.interact(w,s);
+  advance(w,s,300,{x:1});
+  check(w,s,"campaignWalk");
+  // Prepared end-of-shift fixture, including one loss and surviving late arrivals.
+  Object.assign(s.civilians[0],{x:1021,y:434,state:"evacuated",heading:0});
+  Object.assign(s.player,{x:w.extraction.x,y:w.extraction.y});
+  Object.assign(s.squad.members[0],{hp:0,moving:false,via:null});
+  old.interact(w,s);
+  assert.equal(s.result,"complete");
+  check(w,s,"campaignDebrief");
+  const next=old.advanceCareer(w,s);
+  assert.ok(next.career.roster.marine.lost&&next.career.stage===1);
+  check(w,next,"campaignNext");
+}
+console.log(JSON.stringify({counts,roundTripsSha256:digest.digest("hex"),node:process.version}));
+"""
+
+
+def check(version, commit):
+    archive = subprocess.run(
+        ["git", "--no-replace-objects", "archive", "--format=tar", commit, "--", "prototype/*.mjs"],
+        cwd=ROOT, capture_output=True, timeout=30, env={**os.environ, "GIT_NO_LAZY_FETCH": "1"})
+    if archive.returncode:
+        raise SystemExit(f"Historique Git indisponible pour v{version} ({commit}). "
+                         "Ce contrôle local nécessite les douze révisions. Vérifiez la profondeur du clone.\n"
+                         + archive.stderr.decode(errors="replace"))
+    with tarfile.open(fileobj=io.BytesIO(archive.stdout)) as files:
+        sources = {"./" + Path(f.name).name: files.extractfile(f).read().decode()
+                   for f in files if f.isfile() and Path(f.name).parent == Path("prototype")}
+    run = subprocess.run(
+        ["node", "--experimental-vm-modules", "--input-type=module", "-e", PROBE],
+        cwd=ROOT, input=json.dumps(sources), capture_output=True, text=True, timeout=30)
+    if run.returncode:
+        raise SystemExit(f"Échec de reprise depuis v{version} ({commit})\n{run.stderr}")
+    result = json.loads(run.stdout)
+    total = sum(result["counts"].values())
+    if total != {"1.36": 30, "1.37": 34}.get(version, 26):
+        raise SystemExit(f"Couverture incomplète pour v{version} ({total} cas)")
+    return {"source": version, "commit": commit, "passed": total, **result}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--write", action="store_true", help="Actualiser data/command-migrations.v138.json")
+    args = parser.parse_args()
+    runs = [check(v, sha) for v, sha in REVISIONS.items()]
+    names = "engine base career squad specialists defense pack horde civilians freight vehicles maintenance"
+    hashes = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+              for p in (ROOT / f"prototype/world-{n}.mjs" for n in names.split())}
+    node = runs[0]["node"]
+    for row in runs:
+        del row["node"]
+    report = {
+        "version": "1.38", "node": node,
+        "method": "Modules Git épinglés et chargés en mémoire. Chaque version écrit et relit son état. "
+                  "La v1.38 vérifie la migration, simule un pas de 1/60 s si la partie est active, puis sauvegarde et relit.",
+        "limits": "Neuf expéditions. Plusieurs révisions peuvent produire des sauvegardes identiques. "
+                  "Le bilan de campagne v1.37 utilise une évacuation, un retour et une perte préparés. "
+                  "Sans navigateur ni partie humaine. Contrôle local hors CI nécessitant les douze révisions.",
+        "hashes": hashes, "passed": sum(r["passed"] for r in runs), "runs": runs,
+    }
+    if args.write:
+        REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"PASS v1.38 · {report['passed']} reprises sur {len(runs)} révisions Git")
+
+
+if __name__ == "__main__":
+    main()

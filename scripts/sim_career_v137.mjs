@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {readFileSync} from "node:fs";
+import {pathToFileURL} from "node:url";
 import {hadley as world} from "../prototype/world-hadley.mjs";
 import {stepWorld,boardOrLeave,interact,encodeWorld,decodeWorld,nextGoal} from "../prototype/world-engine.mjs";
 import {commandSquad,squadSummary} from "../prototype/world-squad.mjs";
@@ -11,7 +12,7 @@ import {careerReady,careerReport,startCareer,advanceCareer,trainMember} from "..
 import {civilianSummary} from "../prototype/world-civilians.mjs";
 import {runOperations} from "./pilot_operations_v137.mjs";
 
-function tour(hz){
+export function tour(hz,{crew=3,prepare,observe,fortify}={}){
   let s=startCareer(world),restores=0;
   const rows=[];
   const tick=(input={},n=1)=>{for(let i=0;i<n;i++)stepWorld(world,s,input,1/hz);};
@@ -36,6 +37,11 @@ function tour(hz){
   function recruit(){
     for(let i=0;i<3;i++)interact(world,s);
     assert.equal(squadSummary(s).recruited,3);
+    if(prepare){
+      prepare(world,s);
+      resume();
+      assert.equal(squadSummary(s).recruited,crew);
+    }
   }
   function extract(){
     assert.ok(careerReady(s));
@@ -45,6 +51,7 @@ function tour(hz){
   function record(){
     resume();
     const report=careerReport(world,s);
+    observe?.(world,s,report);
     assert.equal(s.result,"complete");
     rows.push({stage:s.career.stage+1,seconds:+s.time.toFixed(2),hp:s.hp,
       rescued:civilianSummary(s).evacuated,aboard:stowedFreight(s,s.vehicles[0])?.id??null,
@@ -101,11 +108,12 @@ function tour(hz){
   assert.equal(s.vehicles[2].maintenance.fuel.toFixed(2),rows[1].loaderEnergy.toFixed(2));
   assert.equal(passageBlocked(s),0);
   recruit();
-  runOperations(world,s,hz);record();
+  runOperations(world,s,hz,fortify);record();
   assert.equal(s,null);
-  assert.ok(rows.every(r=>r.home===3&&r.losses===0));
+  assert.ok(rows.every(r=>r.home===crew&&r.losses===0));
   return {hz,rows,restores};
 }
+if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
 const hashes=Object.fromEntries(["world-engine","world-career","world-maintenance","world-vehicles","world-freight",
   "world-freight-passage","world-squad","world-civilians","world-hadley"].map(name=>
     [name,createHash("sha256").update(readFileSync(new URL("../prototype/"+name+".mjs",import.meta.url))).digest("hex")]));
@@ -113,3 +121,4 @@ console.log(JSON.stringify({version:"1.37",hashes,
   method:"Parcours par commandes à 30 et 60 pas par seconde. Départ avec les trois volontaires. Sauvetage de Mina, retour à pied, choix de deux vétérans et d’un survivant. Caisse A en APC, déplacement des trois bobines puis liaison de 18 s au bloc E et extraction.",
   limits:"Le pilote connaît la carte et les positions. Aucun déplacement instantané ni changement de santé ou d’objectif. Les durées correspondent au temps simulé. Le stockage navigateur et le rendu font l’objet de tests séparés.",
   runs:[tour(30),tour(60)]},null,2));
+}

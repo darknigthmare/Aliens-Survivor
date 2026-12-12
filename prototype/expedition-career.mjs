@@ -14,6 +14,7 @@ export function careerConsole(onAction){
   function showChoice(text="",callback=null){
     pending=callback;$("feedback").textContent=text;
     $("cancel").hidden=$("confirm").hidden=!callback;
+    $("base").disabled=!!callback;
     if(callback)$("cancel").focus();
   }
   function close(){
@@ -31,6 +32,8 @@ export function careerConsole(onAction){
     const c=s.career,report=careerReport(world,s),records=report?.next??c,mission=SHIFTS[c.stage];
     $("back").hidden=$("launch").hidden=!intro;
     $("close").hidden=intro;
+    $("base").hidden=!s.base||!!report;
+    $("base").textContent=intro?"Préparer à la base":"Consulter la base";
     $("advance").hidden=!report||report.finished;
     $("advance").textContent=report?.log.won?"Déployer · "+SHIFTS[c.stage+1]?.title:"Repartir avec les survivants";
     $("title").textContent=report?.finished?"Campagne accomplie":report?.log.won?"Extraction réussie":
@@ -46,7 +49,7 @@ export function careerConsole(onAction){
       else if(i===records.stage)li.setAttribute("aria-current","step");
       return li;
     }));
-    $("stores").textContent=plur(records.kits,"soin")+" en réserve";
+    $("stores").textContent=plur(records.kits,"soin")+" en réserve · Stock "+s.base.stock+(report?.income?" + "+report.income:"");
     $("roster").replaceChildren(...s.squad.members.map(m=>{
       const r=records.roster[m.id],row=element("article",""),main=element("div","");
       const result=report?.team.find(t=>t.id===m.id);

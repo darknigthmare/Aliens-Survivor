@@ -6,6 +6,9 @@ import {drawSwimmer} from "./world-swimmer.mjs";
 import {drawSurveyCrew,drawSurveyField} from "./world-prometheus.mjs";
 import {refreshFieldSettings} from "./field-audio.mjs";
 import {drawFieldFx,drawHadleyRain} from "./field-fx.mjs";
+import {hadleyWeather,updateRadio} from "./world-atmosphere.mjs";
+import {drawHadleyLight,drawMist,drawVentWarning,drawVentPin,ventPin} from "./world-atmosphere-art.mjs";
+import {drawDefense,drawDefenseMap} from "./world-defense-art.mjs";
 import {actor, activeVehicle, getZone, objectivePoint, WARRIOR_METRES_PER_PIXEL} from "./world-engine.mjs";
 import {drawWarrior,loadWarriorSprites} from "./warrior.mjs";
 import {drawHordeSignals,drawChestPin} from "./world-signals.mjs";
@@ -215,6 +218,8 @@ export function drawScene(ctx,width,height,world,s,art,destination){
   if(world.id==="auriga" && !art.tiles.auriga_bronze)loadAurigaArt(art);
   if(!world.unarmed && !world.survey && !art.marine)loadMarineWorldArt(art);
   const zone=getZone(world,s.zone),c=cameraFor(zone,s,width,height),v=activeVehicle(s);
+  const sky=(world.site??world.id)==="hadley"?hadleyWeather(s.time,refreshFieldSettings()):null;
+  const radioSent=sky&&updateRadio(s);
   if(zone.theme==="hive")art.hive??=loadHiveModules();
   ctx.fillStyle="#0c1416";ctx.fillRect(0,0,width,height);
   ctx.save();ctx.scale(c.scale,c.scale);ctx.translate(-c.x,-c.y);
@@ -288,6 +293,7 @@ export function drawScene(ctx,width,height,world,s,art,destination){
     if(piece.kind==="cocoon" && visible(piece.x,piece.y,piece.width,piece.width*1.5,c))
       drawHiveModule(ctx,art.hive,piece.kind,piece.x,piece.y,piece.width);
   }
+  if(sky)drawHadleyLight(ctx,s,zone,c,sky);
   for(const p of zone.portals)if(visible(p.x,p.y,2,2,c))marker(ctx,p.x,p.y,p.requires!==undefined && !s.checked.includes(p.requires)?"#ae8778":"#91e2d3",c.scale,5);
   for(let i=0;!world.horde && i<world.objectives.length;i++){
     const o=objectivePoint(world,s,i);if(o.zone===s.zone&&!s.checked.includes(i))marker(ctx,o.x,o.y,"#ffbc64",c.scale,8);
@@ -306,7 +312,7 @@ export function drawScene(ctx,width,height,world,s,art,destination){
     ctx.setLineDash([.45,.4]);ctx.beginPath();ctx.arc(terminal.x,terminal.y,ops.range,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
     for (const vent of ops.vents) {
       const until=vent.at-s.operations.elapsed;
-      if (until>0 && until<=2) {
+      if (until>0 && until<=2 && !(s.pack?.warning?.kind==="operations"&&s.pack.warning.x===vent.x)) {
         ctx.strokeStyle="#e9b56a";ctx.beginPath();ctx.arc(vent.x,vent.y,1.25,0,Math.PI*2);ctx.stroke();
       }
     }
@@ -319,7 +325,11 @@ export function drawScene(ctx,width,height,world,s,art,destination){
     marker(ctx,ex.x,ex.y,liftClosed?"#b99167":"#a0e67e",c.scale,8);
   }
   if(s.freight)drawFreight(ctx,world,s,c,art.props.freightCase,refreshFieldSettings());
-  s.enemies.forEach((e,i)=>{if(e.hp>0&&e.zone===s.zone&&e.hunt?.phase!=="attached"&&visible(e.x,e.y,6,6,c))enemy(ctx,e,s,art,i);});
+  if(s.defense)drawDefense(ctx,world,s,zone,c,refreshFieldSettings());
+  if(sky&&s.pack?.warning?.zone===s.zone)drawVentWarning(ctx,s.pack.warning,c,sky);
+  const drawContact=(e,i)=>{if(e.hp>0&&e.zone===s.zone&&e.hunt?.phase!=="attached"&&visible(e.x,e.y,6,6,c))enemy(ctx,e,s,art,i);};
+  s.enemies.forEach(drawContact);
+  s.pack?.enemies.forEach(drawContact);
   // v1.24 Expédition de survie : contacts de la horde et traceurs du tir automatique.
   if (s.horde) {
     s.horde.enemies.forEach((e,i)=>{
@@ -382,9 +392,12 @@ export function drawScene(ctx,width,height,world,s,art,destination){
       }
     }
   }
-  drawFieldFx(ctx,s,actor(s),.052);
+  drawFieldFx(ctx,s,actor(s),.052,radioSent);
   if(world.survey) drawSurveyField(ctx,world,s,c,refreshFieldSettings());
-  if ((world.site??world.id)==="hadley" && zone.exterior) drawHadleyRain(ctx,c,s.time);
+  if(sky&&zone.exterior){
+    drawMist(ctx,c,sky,true);
+    drawHadleyRain(ctx,c,s.time,sky);
+  }
   ctx.restore();
   if(destination){
     const px=(destination.x-c.x)*c.scale,py=(destination.y-c.y)*c.scale;
@@ -427,6 +440,7 @@ export function drawChart(ctx,w,h,world,s,z,goal,view,labels=false){
   ctx.restore();
   ctx.font="11px monospace";ctx.fillStyle="#d0e2d8";
   const placed=[];
+  if(s.defense)drawDefenseMap(ctx,world,s,z,{scale,ox,oy});
   if(s.squad)drawAssignments(ctx,s,z,{scale,ox,oy});
   if(teamPlan)drawExpeditionPins(ctx,expeditionPins(world,s,z,w,h,{scale,ox,oy}),placed);
   if(world.horde)for(const chest of s.horde.rewards.chests){
@@ -435,6 +449,10 @@ export function drawChart(ctx,w,h,world,s,z,goal,view,labels=false){
     if(x<0||x>w||y<0||y>h)continue;
     drawChestPin(ctx,x,y);
     if(labels)placed.push({x:x-7,y:y-5,len:14});
+  }
+  const vent=ventPin(s,z,{ox,oy,scale});
+  if(vent){
+    drawVentPin(ctx,vent);placed.push({x:vent.x-13,y:vent.y+4,len:26});
   }
   if(labels){
     for(const lm of z.landmarks){

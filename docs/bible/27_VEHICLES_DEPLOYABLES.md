@@ -11,7 +11,7 @@
 
 La conception initiale prévoyait d’abord les trajets scénarisés. Les [premières expéditions](147_EXPEDITIONS_V114.md) ont introduit la conduite et le vol libres des deux véhicules de transport. Le [chapitre 169](169_V136_ESCOUADE_VEHICULES.md) détaille les commandes de la v1.36 et le parcours de fret.
 
-## Gabarits du prototype v1.37
+## Gabarits du prototype v1.38
 
 | Engin | Longueur × largeur en jeu | Usage |
 | --- | --- | --- |
@@ -44,6 +44,24 @@ Les [jauges du moteur](../../prototype/world-maintenance.mjs) vont de 0 à 100 %
 
 À pied, à 2 m au maximum du bord d’un engin posé et arrêté, avec son centre en vue, **H** ou **LT / L2** restaure une jauge par pression. Le dépannage d’une panne passe en premier, suivi du plein puis de la révision. Dans **Escouade → Entretien**, **Réparer** traite la pièce la plus atteinte. **Ravitailler** ou **Recharger** rétablit l’énergie. Ces opérations sont immédiates et ne consomment aucun soin.
 
+À Hadley, les [spécialistes](26_SQUADS_COMPANIONS.md#spécialistes-de-hadley) permettent de réduire la consommation des transports ou de réparer les engins à proximité. En campagne, le [Hangar](171_V138_BASE_ET_DEFENSE.md) révise les trois engins contre du stock de base. Le niveau du Hangar détermine aussi le gain automatique à la relève.
+
+## Défenses de proximité à Hadley
+
+À pied, ouvrez **Fortifications** avec **G**, **R3** ou le panneau **Escouade**. Les trois parcours de Hadley donnent au départ 10 matériaux, avec une capacité de 30. La limite de six [installations](../../prototype/world-defense.mjs) s’applique à l’ensemble des secteurs de la sortie.
+
+| Installation | Matériaux | PV | Effet |
+| --- | ---: | ---: | --- |
+| Barricade | 3 | 120 | Ralentit les contacts hostiles qui doivent la contourner ou la détruire. Le groupe peut la traverser. |
+| Générateur | 4 | 80 | Réduit de moitié les dégâts reçus par les barricades et les verrous dans un rayon de 18 m. Il reste lui-même vulnérable. |
+| Verrou | 2 | 90 | Ferme une porte des deux côtés. Les deux faces partagent la même intégrité et peuvent être alimentées depuis l’un ou l’autre secteur. |
+
+Le jeu cherche un emplacement libre à 2,9 m pour une barricade ou un générateur. Lisez la direction proposée avant de confirmer. **Condamner** demande de rejoindre un seuil en vue à 2,8 m au maximum. La fermeture interrompt aussi le passage du joueur, des alliés et des civils. Une destruction ou l’action gratuite **Décondamner** rouvre la porte.
+
+À pied, en vue et à 8 m au maximum du joueur, Paz réduit de 1 le coût de chaque pose et Orin fournit une alimentation de secours dans un rayon de 8 m autour du joueur. Deux alimentations ne cumulent pas leurs effets.
+
+Un contact qui atteint une installation inflige par seconde 12 points de dégâts pour un facehugger, 18 pour un guerrier et 30 pour une élite, avant réduction. Les attaques simultanées s’additionnent. **Réparer** rend toute son intégrité à l’installation endommagée la plus proche pour 1 matériau. **Recycler** une barricade ou un générateur, ou **Décondamner** une porte, rend la moitié du coût réellement payé, arrondie à l’entier inférieur. Ces actions demandent une ligne de vue et une distance maximale de 3 m, réduite à 2,8 m pour les verrous.
+
 ## Sources et part originale
 
 Le [registre des deux véhicules](../../data/expedition-vehicles.v114.json) conserve les références de maquettes de tournage, les illustrations originales et leurs empreintes. Le dessin du Power Loader utilise des formes animées dans Canvas. Les gabarits en mètres, la conduite, la mission de fret et les soins de quai sont des choix de conception. Les [sources de Hadley](../art/HADLEY_WORLD.md) et les [parcours de Fiorina et de Planète 4](../art/WORLD_SITES.md) distinguent les lieux de référence des raccords de jeu.
@@ -55,4 +73,4 @@ Le M577 et le Cheyenne relèvent du cadre d’*Aliens* (F86). Leur affectation r
 - Décliner les engins selon chaque œuvre et distinguer les trajets d’insertion ou d’extraction scénarisés du pilotage libre. Pour l’APC, vérifier l’inertie, le rayon de braquage, les accès et les animations de tourelle selon la configuration retenue.
 - Étudier l’immobilisation complète, la destruction et l’évacuation de l’équipage sans bloquer une mission. Tester les sorties en espace encombré. Élargir la caméra sans changer la portée de jeu.
 - Conserver des couches distinctes pour coque, roues, tourelle, portes, ombre, effets et épave. Le chariot cargo, le rover et la plateforme de maintenance restent des pistes originales.
-- Pour chaque déployable, spécifier sol valide, coût, durée, démontage, limite par joueur et protection du chemin critique. Le catalogue cible couvre sentinelle, barricade, balise, mine fictive, relais, kit médical et projecteur. Leurs états d’avancement dépendent du contrat.
+- Vérifier les itinéraires d’escorte après la pose de chaque défense. Pour les futurs déployables, spécifier sol valide, coût, durée, démontage et limites. Le catalogue cible couvre sentinelle, barricade, balise, mine fictive, relais, kit médical et projecteur. Leurs états d’avancement dépendent du contrat.

@@ -12,6 +12,19 @@ import {cameraFor} from "./world-render.mjs";
 
 const resume=(w,s)=>decodeWorld(encodeWorld(s),w);
 const target=(w,s)=>civilianTarget(w,s);
+test("Un civil escorté subit aussi les contacts des conduits après une reprise",()=>{
+  const s=beginWorld(hadley),zone="operations";
+  s.zone=zone;s.visited.push(zone);
+  Object.assign(s.player,{x:54,y:78});
+  Object.assign(s.civilians[0],{zone,x:54.5,y:78,state:"escorted"});
+  s.pack.enemies.push({zone,x:54.5,y:78,heading:0,moving:false,kind:"warrior",hp:45});
+  const next=resume(hadley,s);
+  assert.ok(next);
+  stepCivilians(hadley,next,1/60);
+  assert.equal(next.civilians[0].hp,36);
+  stepCivilians(hadley,next,1/60);
+  assert.equal(next.civilians[0].hp,36);
+});
 function approach(w,s,to,hz){
   for(let i=0;i<hz*15;i++){
     const dx=to.x-s.player.x,dy=to.y-s.player.y;

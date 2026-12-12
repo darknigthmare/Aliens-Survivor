@@ -2,6 +2,8 @@
 // A debrief is a projection. Only replacing the entire save starts the next shift.
 import {clearSight,getZone,beginWorld,encodeWorld,decodeWorld} from "./world-engine.mjs";
 import {civilianTarget,civilianSummary} from "./world-civilians.mjs";
+import {newBase,transferBase,baseIncome} from "./world-base.mjs";
+import {inheritSpecialists} from "./world-specialists.mjs";
 import {PASSAGE,isBlocker,blocksPassage,passageBlocked,heldCrate,stowedFreight,freightCount} from "./world-freight.mjs";
 
 export const CAREER_KEY="aliens-survivor-career-1-hadley";
@@ -11,6 +13,7 @@ export const SHIFTS=Object.freeze([
   {title:"Dernière transmission",brief:"La voie est libre, le fret est rangé à l’est. Rétablissez le courant au bloc E. Défendez la console d’Opérations pendant 18 secondes, puis évacuez votre équipe sur la plateforme."}
 ]);
 export const SPECIALTIES=Object.freeze({
+  engineer:"Répare 16 points",synthetic:"Relève à 40 PV",pilot:"Économise 30 % de carburant",
   marine:"Cadence accrue",medic:"Soins de 12 PV",scout:"Portée de 28 m",survivor:"Dégâts reçus réduits de 25 %"
 });
 export const SPECIALTY_XP=60;
@@ -23,6 +26,7 @@ const cargoAboard=s=>s.vehicles.some(v=>v.kind!=="loader"&&stowedFreight(s,v));
 export function startCareer(world){
   if(world.id!=="hadley")throw new Error("Campagne réservée à Hadley");
   const s=beginWorld(world);
+  s.base=newBase();
   const roster=Object.fromEntries(s.squad.members.map(m=>[m.id,{xp:0,injured:false,lost:false,specialty:""}]));
   s.career={version:1,stage:0,sorties:0,kits:0,safe:0,roster,history:[]};
   return s;
@@ -73,17 +77,17 @@ export function extractionLabel(world,s){
 
 export function validCareer(world,s){
   if(!Object.hasOwn(s,"career"))return true;
-  const c=s.career;
+  const c=s.career,team=s.squad?.members;
   if(world.id!=="hadley"||!s.squad||!s.freight||!s.civilians||
     !own(c,["version","stage","sorties","kits","safe","roster","history"])||c.version!==1||
     !count(c.stage,2)||!count(c.sorties,1e6)||c.sorties<c.stage||!count(c.kits,6)||
-    !count(c.safe,rescued(s))||(c.stage>0&&!c.safe)||!own(c.roster,["marine","medic","scout"])||
+    !count(c.safe,rescued(s))||(c.stage>0&&!c.safe)||!own(c.roster,team.map(m=>m.id))||
     !Array.isArray(c.history)||c.history.length!==Math.min(c.sorties,6))return false;
   let stage=c.stage,safe=c.safe,lost=0;
   for(let i=c.history.length-1;i>=0;i--){
     const r=c.history[i];
     if(!own(r,["stage","won","home","lost","rescued"])||typeof r.won!=="boolean"||
-       !count(r.stage,2)||!count(r.home,3)||!count(r.lost,3-r.home)||!count(r.rescued,2)||
+       !count(r.stage,2)||!count(r.home,team.length)||!count(r.lost,team.length-r.home)||!count(r.rescued,2)||
        (!r.won&&r.home))return false;
     if(r.won)stage--;
     safe-=r.rescued;lost+=r.lost;
@@ -133,7 +137,8 @@ export function careerReport(world,s){
   c.safe=safe;c.kits=Math.min(6,c.kits+kits);c.sorties++;
   c.history=[...c.history.slice(-5),log];
   if(won)c.stage++;
-  return {next:c,team,log,finished:careerFinished(s),earned:c.kits-s.career.kits};
+  return {next:c,team,log,finished:careerFinished(s),earned:c.kits-s.career.kits,
+    income:careerFinished(s)?0:baseIncome(s,log)};
 }
 
 export function advanceCareer(world,s){
@@ -141,9 +146,11 @@ export function advanceCareer(world,s){
   if(!report||report.finished)return null;
   const next=beginWorld(world);
   next.career=report.next;
+  inheritSpecialists(world,s,next);
   // Retain evacuated civilians and vehicle wear. Each new sortie returns the
   // fleet to the pad, with a fresh work order and its own freight layout.
   for(const v of next.vehicles)v.maintenance={...s.vehicles.find(o=>o.kind===v.kind).maintenance};
+  transferBase(s,next,report.income);
   // The depot empties the transport at shift change. Keep the route clear on
   // subsequent visits, without spawning a parked vehicle on top of a reel.
   if(next.career.stage===2)next.freight.blockers.forEach((c,i)=>{c.x=PASSAGE.x+6+2.5*i;});

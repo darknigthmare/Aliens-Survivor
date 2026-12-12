@@ -1,5 +1,6 @@
 import {HORDE_SOUNDS,isFieldAlert} from "./field-cues.mjs";
 import {mechanicalBank} from "./mobility-audio.mjs";
+import {localRadio,radioBank} from "./radio-audio.mjs";
 
 // Offsets are in source samples, independent of the device's AudioContext rate.
 // This original 24 kHz mono bank is addressed in seconds after decoding.
@@ -38,9 +39,19 @@ const additionalBanks=[rainRifleBank,hive,stationBank,floodedBank,pursuitBank,lu
 const bankFor=name=>additionalBanks.find(bank=>Object.hasOwn(bank.cues,name)) || field;
 const sampleRate = 24000;
 const voices = new Set(), nextCue = new Map();
+const radio=localRadio();
 let context, master, limiter, background, ambient, ambientName, requestedBed;
-let volume = .65, reduced = false, nextSettings = -Infinity;
-let initialized = false, interfaceGeneration = 0, interfaceVoice;
+let volume = .65, reduced = false, spoken = false, nextSettings = -Infinity;
+let initialized = false, interfaceGeneration = 0, interfaceVoice, radioVoice;
+
+function cancelRadio(){
+  radio.stop();
+  if(!radioVoice)return;
+  const {source,gain}=radioVoice;
+  radioVoice=undefined;
+  gain.gain.setTargetAtTime(0,context.currentTime,.004);
+  source.stop(context.currentTime+.025);
+}
 
 function cancelInterface() {
   interfaceGeneration++;
@@ -56,10 +67,17 @@ export function refreshFieldSettings(force = false) {
   const now = performance.now();
   if (force || now >= nextSettings) {
     nextSettings = now + 250;
-    let storedVolume, fx;
-    try { storedVolume = localStorage.getItem("as-volume"); fx = localStorage.getItem("as-reduced-fx"); } catch {}
+    let storedVolume, fx, voice;
+    try {
+      storedVolume = localStorage.getItem("as-volume"); fx = localStorage.getItem("as-reduced-fx");
+      voice = localStorage.getItem("as-radio-voice");
+    } catch {}
     const n = storedVolume == null || storedVolume === "" ? .65 : Number(storedVolume);
-    volume = Number.isFinite(n) ? Math.max(0, Math.min(1, n)) : .65;
+    const nextVolume = Number.isFinite(n) ? Math.max(0, Math.min(1, n)) : .65;
+    spoken=voice==="1";
+    if(!nextVolume)cancelRadio();
+    else if(!spoken||nextVolume!==volume)radio.stop();
+    volume=nextVolume;
     reduced = fx === "1" || (fx !== "0" && !!globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
     if (master) master.gain.setTargetAtTime(volume * .85, context.currentTime, .022);
   }
@@ -86,7 +104,7 @@ function syncBed() {
 }
 export function setFieldAmbience(name) {
   const next = name === "duct" || name === "wind" || name === "hive" || name === "seegson" || name === "aurigaFlooded" || name === "renaissanceAir" ? name : null;
-  if (requestedBed && next !== requestedBed) cancelInterface();
+  if (requestedBed && next !== requestedBed) { cancelInterface(); cancelRadio(); }
   if (next && requestedBed!==next && context) loadBank(bankFor(next));
   requestedBed = next;
   syncBed();
@@ -126,7 +144,7 @@ function unlock(name=requestedBed) {
   return Promise.all([resume, ready]).then(syncBed);
 }
 function quiet() {
-  cancelInterface(); endBed();
+  cancelInterface(); cancelRadio(); endBed();
   for (const source of voices) source.stop();
   if (context?.state === "running") context.suspend().catch(() => {});
 }
@@ -147,11 +165,11 @@ export function prepareFieldAudio() {
 export function playFieldSound(name, pan = 0, strength = 1) {
   const horde = Object.hasOwn(HORDE_SOUNDS,name);
   const sample = horde ? HORDE_SOUNDS[name] : name;
-  const bank = mechanicalBank(context,sample) ?? bankFor(sample);
+  const bank = mechanicalBank(context,sample) ?? radioBank(context,sample) ?? bankFor(sample);
   if (!bank.buffer || !Object.hasOwn(bank.cues, sample) || context.state !== "running" || document.hidden || !volume || strength < .025) return;
   const now = context.currentTime;
   const minGap = horde ? .65 : name === "acid" ? .085 : (name === "step" || name === "gravel") ? .15 : .028;
-  const alert = isFieldAlert(name);
+  const alert = isFieldAlert(name) || name==="radioAlarm";
   // Aliases share a sample cooldown, including simultaneous elite/finale alarms.
   if (now < (nextCue.get(sample) ?? -Infinity) || voices.size >= (alert ? 16 : 13)) return;
   nextCue.set(sample, now + minGap);
@@ -175,10 +193,22 @@ export function playFieldSound(name, pan = 0, strength = 1) {
   voices.add(src);
   src.onended = () => {
     if (interfaceVoice?.source === src) interfaceVoice = undefined;
+    if (radioVoice?.source === src) radioVoice = undefined;
     voices.delete(src); src.disconnect(); gain.disconnect(); stereo?.disconnect();
   };
   src.start(now, offset / sampleRate, length / sampleRate);
   return {source:src, gain};
+}
+export function playFieldRadio(text,alarm=false,pan=0){
+  if(!requestedBed||!fieldSynthBus()||!document.hasFocus())return;
+  const sample=alarm?"radioAlarm":"radioLink";
+  const call=playFieldSound(sample,pan,.8);
+  if(!call)return;
+  nextCue.set(sample,context.currentTime+(alarm?1.5:3.4));
+  if(alarm)cancelRadio();
+  radioVoice=call;
+  if(spoken)radio.say(text,volume);
+  return true;
 }
 export function playInterfaceCue(name) {
   prepareFieldAudio();
