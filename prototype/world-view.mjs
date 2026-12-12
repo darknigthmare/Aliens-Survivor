@@ -43,6 +43,7 @@ import {worldDossier,zoneDossier} from "./dossier-sheets.mjs";
 import {hordeOrders,hordeClock} from "./horde-navigation.mjs";
 import {CAREER_KEY,MISSIONS,missionCount,canExtend,canContinue,startCareer,advanceCareer,careerFinished,trainMember,writeCareer} from "./world-career.mjs";
 import {careerConsole,convoyHud,frontierHud} from "./expedition-career.mjs";
+import {hordeNeed,campaignClosed,awaitingDeathMode,setDeathMode,contextCommand,CAMPAIGN_ORDERS,CAMPAIGN_COMMANDS} from "./world-progression.mjs";
 import {commandConsole} from "./expedition-base.mjs";
 import {baseAction,PACKAGES} from "./world-base.mjs";
 
@@ -109,6 +110,7 @@ function careerAction(action,id,skill){
     action==="frontier"?advanceCareer(world,s,"frontier"):
     action==="train"?structuredClone(s):awaitingLaunch?s:null;
   if(!next||action==="train"&&!trainMember(next,id,skill))return;
+  if(action==="launch"&&awaitingDeathMode(next)&&!setDeathMode(next,id))return;
   try{
     const status=writeCareer(localStorage,world,next,saveBaseline);
     if(status==="changed"){
@@ -236,7 +238,7 @@ function load(worldNext,reset=false,reload=false){
   saveProblem="";saveBaseline=null;
   saveBaseline=saved.raw;
   s=restored||(campaignMode?startCareer(world):beginWorld(world));choice="next";custom=null;paused=false;pointer=null;acc=0;
-  awaitingLaunch=campaignMode&&saved.raw===null;
+  awaitingLaunch=campaignMode&&(saved.raw===null||awaitingDeathMode(restored));
   $("career-review").hidden=!campaignMode;
   $("base-open").hidden=$("base-review").hidden=!s.base;
   $("world-select").hidden=document.querySelector('label[for="world-select"]').hidden=campaignMode;
@@ -277,6 +279,7 @@ function load(worldNext,reset=false,reload=false){
       $("field-pad-commands").textContent+=" L3 ouvre les secours et le treuil. Utilisez gauche et droite pour choisir un équipier puis A / Croix pour valider.";
     }
   }
+  if(s.campaign)$("field-commands").textContent+=CAMPAIGN_COMMANDS;
   shownOffers="";
   clearInputs();$("run").setAttribute("aria-pressed","false");$("world-select").value=world.id;$("world-name").textContent=world.name;$("description").textContent=world.description;
   if(s.career)$("description").textContent=MISSIONS[s.career.stage].brief;
@@ -684,7 +687,7 @@ function renderRecipes(h){
 function hordeHud(orders){
   const h=s.horde;
   $("horde-status").hidden=!h || s.result!=="playing";
-  $("horde-protocols").hidden=!h;
+  $("horde-protocols").hidden=!h||!!s.campaign;
   $("horde-orders").hidden=!h || s.result!=="playing";
   $("expedition-kind").textContent=s.career?"Campagne · "+(s.career.stage+1)+"/"+missionCount(s)+" · "+MISSIONS[s.career.stage].title:
     h?"Tir automatique à pied · Coffres d’élite sur le plan":"Exploration libre · mode bonus · ni XP ni crédits";
@@ -698,6 +701,7 @@ function hordeHud(orders){
   }
   renderRecipes(h);
   if(s.result!=="playing")return;
+  orders??=CAMPAIGN_ORDERS;
   const phase=hordePhase(h);
   if(wasHolding && !orders.holding)note("Appel interrompu. Revenez dans le cercle à pied pour relancer l’extraction.");
   wasHolding=orders.holding;
@@ -707,8 +711,8 @@ function hordeHud(orders){
   const contacts=h.enemies.filter(e=>e.zone===s.zone).length+s.enemies.filter(e=>e.zone===s.zone && e.hp>0).length;
   $("horde-count").textContent=contacts+(contacts>1?" contacts":" contact");
   $("horde-level").textContent="Niv. "+h.level+" · "+h.kills+" élim.";
-  $("horde-xp-label").textContent="XP "+h.xp+"/"+hordeNeeded(h.level);
-  $("horde-xp").max=hordeNeeded(h.level);$("horde-xp").value=h.xp;
+  $("horde-xp-label").textContent="XP "+h.xp+"/"+hordeNeed(s);
+  $("horde-xp").max=hordeNeed(s);$("horde-xp").value=h.xp;
   $("horde-hold").hidden=!orders.holding;
   $("horde-hold").max=HORDE.holdDuration;$("horde-hold").value=h.hold;
   if($("horde-warning").textContent!==phase.warning)$("horde-warning").textContent=phase.warning;
@@ -863,6 +867,7 @@ function hud(){
     canExtend(s)?"Campagne accomplie. Deux sorties de secours vous attendent dans le bilan.":
     canContinue(s)?"Le poste Est demande du renfort. Ouvrez le bilan pour répondre à Sacha.":
     careerFinished(s)?"Campagne accomplie. Consultez le bilan de l’équipe.":
+    campaignClosed(s)?"Campagne close. Consultez le bilan, puis lancez une nouvelle campagne.":
     s.career&&s.result==="lost"?"Sortie interrompue. Consultez les pertes avant de repartir.":
     world.horde && s.result!=="playing"?hordeOutcome():
     s.result==="complete"&&world.id==="renaissance"?"Portes fermées. Le cryocarburant est à bord de la cabine.":
@@ -1250,6 +1255,7 @@ addEventListener("keydown",e=>{
  if(k==="h"&&s.squad&&!activeVehicle(s))action("service");
  if(k==="e")action("interact");if(k==="v")action("board");if(k==="f")action("fly");
  if(k==="t")action("tracker");
+ if(k==="x"&&s.squad&&s.result==="playing"){e.preventDefault();note(contextCommand(world,s));persist();hud();}
 });
 addEventListener("keyup",e=>keys.delete(binding[normalize(e.key)]));
 screen.onpointermove=e=>{if(e.pointerType==="mouse"){const b=screen.getBoundingClientRect();pointer={x:e.clientX-b.left,y:e.clientY-b.top};}};
