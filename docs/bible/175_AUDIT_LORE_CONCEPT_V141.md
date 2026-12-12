@@ -206,6 +206,10 @@ Décision du propriétaire pour LORE-05 : **selon le contexte joué**. Quand la 
 | 54 | Moment de l'onde de purge | **30:45**, après l'annonce à 30:00 |
 | 55 | Ouverture des casiers à butin | **Au contact** du joueur |
 | 56 | Suite | **Quatre chantiers** : vérification en navigateur, défauts relevés, quatrième lot et fiches de Dossier, autres mécaniques de genre |
+| 57 | Forme des cartes ([chapitre 181](181_LEVEL_DESIGN_QUARTIERS.md)) | **Mélange par quartiers**, comme le lieu réel : bloc de vie, extérieur, dédale industriel, ruche, épave |
+| 58 | Évolution de la carte pendant la partie | **Zones qui s'ouvrent** depuis un noyau |
+| 59 | Terrain utilisable | **Les quatre familles** : portes et bouches à sceller, dangers de décor, lumière et courant, repères et points d'appui |
+| 60 | Périmètre du level design | **Toutes les cartes**, Hadley d'abord |
 | 16 | Point de vue | **Vue de dessus par défaut**, avec un réglage avant la partie pour passer en trois quarts |
 
 Questions encore ouvertes : valeurs chiffrées des conditions du terminal (playtest) ; noms des personnages du jeu de 2013 à relever sur le jeu.
