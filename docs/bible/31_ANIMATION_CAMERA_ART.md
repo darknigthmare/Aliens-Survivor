@@ -20,11 +20,13 @@ Chapitres de rattachement : [03 — Direction artistique](03_ART_AUDIO.md) et [1
 
 | Sujet | État réel v1.41 | Cible |
 | --- | --- | --- |
-| Point de vue | Vue de dessus | Trois quarts à évaluer ; décision non prise |
+| Point de vue | Vue de dessus | **Décidé (12 décembre 2026)** : vue de dessus par défaut ; un réglage choisi avant de lancer la partie passe en trois quarts. Le choix ne change ni les collisions ni les règles (BL-LORE-19) |
 | Combat | Caméra qui suit le joueur | Anticipation dans la direction de marche |
 | Expédition | Caméra par zone (`cameraFor`), carte à zoom borné (1 à 40, 160 en affectation) | Inchangé |
-| Occlusion | Aucun toit opaque | Fondu des murs proches ; aucune menace cachée sans indicateur |
+| Occlusion | Aucun toit opaque | En trois quarts : fondu des murs proches ; aucune menace cachée sans indicateur |
 | Effets réduits | Réglage « effets réduits » et respect du réglage système | Étendu à tout tremblement et à tout flash |
+
+**Conséquences de la seconde vue.** La vue trois quarts demande ses propres sprites pour chaque entité : un sprite de dessus ne se réutilise pas incliné. Tant qu'une entité n'a pas son sprite trois quarts, la vue n'est pas proposée pour les missions qui l'emploient. Les deux vues partagent la même simulation ; seule la projection à l'écran change.
 
 ## 3. Contrôle de fidélité
 

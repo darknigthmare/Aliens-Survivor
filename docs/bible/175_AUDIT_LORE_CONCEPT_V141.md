@@ -77,7 +77,7 @@ Règles :
 
 **Silence du film : décidé.** Le film ne mentionne aucun détachement envoyé avant son unité. Explication retenue par le propriétaire : l'envoi n'a jamais été déclaré au commandement qui dépêche l'unité du film, et le Cheyenne reparti ne rend compte à personne que le film montre. Cette explication est une création du jeu (ORI) ; elle ne doit être attribuée à aucune œuvre.
 
-**Terminal de fin : sous condition.** Le terminal n'est pas offert d'emblée. Il se débloque après la dixième sortie, ou plus tôt quand la situation est perdue. Seuils proposés, à régler au playtest : base tombée, équipe réduite à un seul membre valide, ou niveau d'alerte au maximum. Une fois débloqué, il reste facultatif : le joueur choisit le moment.
+**Terminal de fin : sous condition.** Le terminal n'est pas offert d'emblée. Il se débloque après la dixième sortie, ou plus tôt dès que l'une des trois conditions retenues par le propriétaire est remplie : base tombée, équipe réduite à un seul membre valide, ou niveau d'alerte au maximum. Les valeurs chiffrées (ce qui compte comme « base tombée », le palier d'alerte) restent à régler au playtest. Une fois débloqué, il reste facultatif : le joueur choisit le moment.
 
 ### Cadre « Après » : période d'*Aliens: Colonial Marines*
 
@@ -89,7 +89,18 @@ Règles :
 | Seconde campagne | Carte de campagne distincte, nouvelle équipe, plusieurs sessions | Campagne |
 | Expéditions libres | Sorties en monde ouvert dans les ruines, sans structure de campagne | Expédition |
 
-Les trois partagent le même lieu, la même source G13 et le même bandeau « Après ». Aucune n'existe dans le prototype.
+Les trois partagent la même source G13 et le même bandeau « Après ». Aucune n'existe dans le prototype.
+
+**Personnages : les deux.** La Survie de horde emploie les Marines du jeu de 2013, sous leur nom et avec la source affichée. La seconde campagne et les expéditions emploient une escouade originale (ORI), arrivée avec les renforts de cette période. Les noms et fiches des personnages du jeu de 2013 sont à relever sur le jeu avant toute écriture ; la bible n'en fixe aucun de mémoire.
+
+**Lieux : Hadley, le Derelict et le Sulaco.** C'est le périmètre complet du jeu de 2013, donc le plus gros volume à produire.
+
+| Lieu | Source | Dans le prototype v1.41 |
+| --- | --- | --- |
+| Ruines de Hadley's Hope | G13 (état en ruine), F86 (plan) | Carte de Hadley intacte ; l'état en ruine est à créer |
+| Derelict et installations autour | G13, F79 et F86-SE pour l'épave | Épave présente dans le monde de Hadley ; installations absentes |
+| USS Sulaco | G13, F86 pour le vaisseau | Absent |
+
 
 Source G13, jamais présentée comme un film. Ce jeu situe son action quelques mois après *Aliens* et montre Hadley's Hope encore debout malgré l'explosion du processeur, ce que le film ne confirme pas. La suite de campagne hérite de ce choix et le signale. Contenu déjà présent dans le prototype et réutilisable : Lurker, Crusher, Boiler, Raven, mercenaires Weyland-Yutani, M41A-E2 (aujourd'hui en Archives). Rien d'autre n'est conçu.
 
@@ -152,8 +163,12 @@ Décision du propriétaire pour LORE-05 : **selon le contexte joué**. Quand la 
 | 10 | Contenu du cadre « après » | **Trois formes en parallèle** : Survie de horde, seconde campagne, expéditions libres |
 | 11 | Disponibilité du terminal de fin | **Sous condition** : dixième sortie ou situation perdue (§3) |
 | 12 | Ébauches 24, 29, 31 à 34 | **Toutes complétées** en v1.42 |
+| 13 | Conditions du terminal avant la dixième sortie | **Base tombée, un seul membre valide, alerte maximale** (une suffit) |
+| 14 | Personnages du cadre « après » | **Les deux** : Marines du jeu de 2013 en Survie, escouade originale en campagne et en expédition |
+| 15 | Lieux du cadre « après » | **Hadley, Derelict et Sulaco** |
+| 16 | Point de vue | **Vue de dessus par défaut**, avec un réglage avant la partie pour passer en trois quarts |
 
-Questions encore ouvertes : seuils exacts du terminal de fin (à régler au playtest) ; équipe et lieux précis du cadre « après ».
+Questions encore ouvertes : valeurs chiffrées des conditions du terminal (playtest) ; noms des personnages du jeu de 2013 à relever sur le jeu.
 
 ## 8. Conditions d'acceptation
 
