@@ -125,3 +125,28 @@ Limites : sorties d'une à deux minutes pour le pilote scripté ; ni base, ni al
 4. Compléter les familles non couvertes : stades de F79 et F92, équipage infecté de P12, reste de G13, G21 et G23, armes de C17, lieux de jeux et de comics.
 5. Donner à la campagne « Après » un écran de lancement, un lien à l'accueil et des sorties plus longues.
 6. Faire entrer le contenu de ce lot dans les fiches de Dossier (seul défaut du §6 encore ouvert).
+
+## 8. Constat en navigateur (12 décembre 2026)
+
+Constat automatisé, partiel : Chromium piloté par script, fichiers servis par interception, fenêtre 1280×800, profil neuf puis profil de test où tout est débloqué. Aucune erreur de console ni requête en échec sur les pages ouvertes. Ce n'est ni un test de jeu par un joueur ni un équilibrage. Les captures restent hors du dépôt.
+
+| Point | Résultat |
+| --- | --- |
+| Accueil | Vu : listes « Cartes fermées » (3) et « Cartes sans fin » (6) présentes |
+| Cartes fermées | Vu au lancement : tuiles BLOCKOUT, première balise d'objectif, arme de départ, horde. Objectifs 2 et 3, élites, chef et extraction non vus |
+| Cartes sans fin (F79, P12) | Vu avec le profil débloqué : mention « Simulation », abandon, bilan et meilleur score enregistré. Paliers non vus |
+| Armes | Répartition par contrat conforme au §3. Tracés du lance-harpon et du couteau vus ; les dix-huit autres armes non vues en jeu |
+| Castes et escouades de faction | **Non vu** : le pilote automatique meurt avant les cinq minutes où elles apparaissent |
+| Archétypes | Huit sur onze trouvés dans les listes relevées ; voir le défaut 3 |
+| Campagne « Après » | Vu : première sortie, objectif, escouade à recruter, sauvegarde. Sorties 2 et 3 non vues |
+| Campagne de Hadley | Vu : écran de lancement (mort, difficulté), horde, générateur principal affiché. Dégâts au générateur non vus |
+
+Défauts relevés, non corrigés :
+
+1. **Accès** : sur un profil neuf, les cartes sans fin et les Archives sont verrouillées par la progression. Quatorze armes sur vingt, les seize castes, les escouades de faction et la plupart des archétypes sont donc hors d'atteinte d'un nouveau joueur. À trancher : voulu ou non.
+2. **Adresse d'un contrat verrouillé** : la page ouvre un autre contrat (Extraction) ; seul le message de verrou l'explique.
+3. **Archétypes peu trouvables** : la liste d'opérateurs dépend de l'arme choisie (`crewAllowed`) ; un archétype n'apparaît que si son arme est sélectionnée. Trois archétypes (conducteur de blindé, synthétique de bord, scientifique de la Compagnie) n'ont été vus dans aucune liste relevée ; cause probable, non confirmée en navigateur.
+4. **Cartes fermées** : pas de flèche vers la balise, pas de mention « Simulation » sur l'écran de jeu, bandeau « Avant-poste » identique pour les trois lieux.
+5. **Couteau** : tracé de quelques pixels, peu lisible.
+6. **Carte sans fin** : le titre garde « Survie : … ».
+7. **Campagne « Après »** : sol en texture miroir répétée ; une phrase sur l'expédition de survie, hors sujet, dans le menu Pause ; mort définitive et Cauchemar signalés seulement dans le menu Pause.
