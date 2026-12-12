@@ -1,6 +1,6 @@
 # 181 — Level design : quartiers, zones qui s'ouvrent, terrain utilisable
 
-Statut : **décidé le 12 décembre 2026, en cours de code**. Rien de ce chapitre n'est encore joué ni vu en navigateur. Valeurs provisoires, visuel BLOCKOUT. Il applique les décisions 57 à 60 du [chapitre 175 §7](175_AUDIT_LORE_CONCEPT_V141.md) et prolonge le [chapitre 18](18_PROCEDURAL_LEVEL_DESIGN.md).
+Statut : décidé le 12 décembre 2026 ; Hadley et le terrain sont codés (§8), les autres cartes non. Rien de ce chapitre n'est encore joué ni vu en navigateur. Valeurs provisoires, visuel BLOCKOUT. Il applique les décisions 57 à 60 du [chapitre 175 §7](175_AUDIT_LORE_CONCEPT_V141.md) et prolonge le [chapitre 18](18_PROCEDURAL_LEVEL_DESIGN.md).
 
 ## 1. Constat de départ
 
@@ -78,8 +78,30 @@ Ordre de travail : Hadley d'abord (cinq quartiers), puis les quatre cartes ferm�
 - Le chemin du noyau à l'extraction existe quel que soit l'état des portes scellées.
 - Mille graines par plan, avec repli déterministe.
 
-## 8. Reste ouvert
+## 8. État du code (12 décembre 2026)
 
-- Taille des cartes : cinq quartiers ne tiennent pas dans 64 × 44 cases ; la taille du nouveau plan est à fixer au code.
-- Coût en performance d'une grande carte avec zones éteintes : à mesurer.
+Codé et testé hors navigateur (1 568 tests, 73 validateurs). **Rien n'a été vu à l'écran ni joué.**
+
+**Plan de Hadley en quartiers** (`prototype/quartiers-v144.mjs`, registre `data/level-quartiers.v144.json`) :
+
+- Carte de 128 × 88 cases (64 × 44 avant). Noyau « opérations », habitation et infirmerie (4:00), extérieur et garage (10:00), processeur (16:00), ruche (22:00). Sept sas de trois cases ; trois quartiers ont deux sas, ce qui boucle les quartiers entre eux.
+- Ouverture anticipée en restant 3 s près d'une commande de sas ; les commandes de trois quartiers sont dans le noyau, donc l'ordre n'est pas imposé.
+- Plan original tiré de la graine par un générateur dérivé ; 1 000 graines valides sans repli ; contraintes du §7 testées chacune par un cas négatif.
+- Nouveau plan par défaut dans la vue, ancien plan par `&plan=ancien`. Défi quotidien, convoi, Infini et Survies de film gardent l'ancien plan. Parties de référence inchangées.
+
+**Terrain utilisable** (`prototype/terrain-v144.mjs`, registre `data/level-terrain.v144.json`) : les huit éléments du §5, touche T pour sceller et souder. Choix du code à confirmer : la porte se déverrouille seule après 30 s et peut être rouverte par le joueur ; les xénomorphes sont blessés par les flaques ; le socle allonge la portée de la sentinelle (420 px au lieu de 300).
+
+Limites connues :
+
+- **Le terrain est coupé sur le plan en quartiers** : son module suppose une grille de 64 × 44 et ne mure qu'une case par porte, alors que les passages du plan en font trois. Branchement en cours. D'ici là il n'agit que sur les anciennes cartes, avec un découpage d'essai en trois bandes.
+- Le pad d'extraction est dans l'extérieur : injoignable avant l'ouverture de ce quartier.
+- La ruche n'a pas de règle propre ; pas de salle de nid sur ce plan.
+- Soudure : seules les embuscades par conduit sont bloquées, pas les apparitions ordinaires ni les événements de vague.
+- Geste au clavier seulement ; une mort par vapeur ou cuve est rangée sous « contact rapproché » au bilan.
+- Performance de la grande carte et des zones éteintes non mesurée.
+
+## 9. Reste ouvert
+
+- Brancher terrain et quartiers, puis voir le tout en navigateur.
+- Les autres cartes de la décision 60 : cartes fermées, Survies de film, cartes sans fin, campagnes.
 - Tout réglage chiffré attend un test de jeu.
