@@ -41,6 +41,7 @@ import {trackerScan} from "./world-tracker.mjs";
 import {WEAPON_DEFS} from "./core.mjs";
 import {drawVehicle,loadVehicleArt,VEHICLE_TYPES} from "./world-vehicles.mjs";
 import {loadMarineSprites,drawMarine} from "./marine.mjs";
+import {drawLoaderStrike} from "./world-loader-combat.mjs";
 
 function image(url){const im=new Image();im.src=url;return im;}
 export function loadWorldArt(firstWorld){
@@ -425,6 +426,7 @@ export function drawScene(ctx,width,height,world,s,art,destination){
     ctx.save();ctx.strokeStyle="rgba(255,214,120,.85)";ctx.lineWidth=Math.max(.05,1.2/c.scale);
     for(const t of s.tracers??[]){ctx.beginPath();ctx.moveTo(t.x1,t.y1);ctx.lineTo(t.x2,t.y2);ctx.stroke();}
     ctx.restore();
+    drawLoaderStrike(ctx,s,refreshFieldSettings());
   }
   drawConvoy(ctx,s,c);
   if(s.driver)drawDriver(ctx,s,c);

@@ -12,6 +12,7 @@ import {fieldObserved,signalField} from "./field-cues.mjs";
 import {packTarget,deferHunter,hordeArrival} from "./world-pack.mjs";
 import {defenseBlocked,defenseShields} from "./world-defense.mjs";
 import {campaignTuning} from "./world-progression.mjs";
+import {stepLoaderStrike} from "./world-loader-combat.mjs";
 export {HORDE_UPGRADES};
 
 export const HORDE = Object.freeze({
@@ -37,7 +38,7 @@ export const hadleyHorde = Object.freeze({...hadley, id: "hadley-horde", site: "
 export const hordeNeeded = level => 10 + 7 * level + Math.floor(level * level * .9);
 // BL-LORE-18 : la campagne de Hadley fournit son propre profil (plafond, cadence, conduits, courbe
 // d'XP) ; l'Expédition de survie garde celui-ci, inchangé.
-const PROFILE = Object.freeze({cap: HORDE.cap, rate: 1, vents: true, loaderFire: false, needed: hordeNeeded});
+const PROFILE = Object.freeze({cap: HORDE.cap, rate: 1, vents: true, loaderStrike: false, needed: hordeNeeded});
 const tune = s => campaignTuning(s) ?? PROFILE;
 export const hordeNeed = s => tune(s).needed(s.horde.level);
 export function hordeState() {
@@ -102,7 +103,7 @@ function spawn(s, zone, p, kind, blocked, allowVent=false) {
 }
 
 // Un pas de horde. Retourne les tirs automatiques (traceurs) pour l'affichage.
-export function stepHorde(world, s, dt, {blocked:terrain, clearSight}) {
+export function stepHorde(world, s, dt, {blocked:terrain, clearSight, fire=false}) {
   const h = s.horde, profile = tune(s);
   if (hordeChoosing(s) || s.result !== "playing") return [];
   const zone = world.zones.find(z => z.id === s.zone), p = s.vehicles[s.seat] ?? s.player;
@@ -176,7 +177,9 @@ export function stepHorde(world, s, dt, {blocked:terrain, clearSight}) {
   // Tir automatique : les contacts visibles les plus proches, à portée.
   const tracers = [];
   h.cooldown -= dt;
-  if (h.cooldown <= 0 && (s.seat < 0 || profile.loaderFire && loader)) {
+  // BL-LORE-24 : aux commandes du Power Loader en campagne, l'engin frappe ; le pilote ne tire pas.
+  if (profile.loaderStrike && loader) stepLoaderStrike(s, p, zone, clearSight, fire);
+  else if (h.cooldown <= 0 && s.seat < 0) {
     const range = hordeRange(h);
     const targets = [...worldContacts(s)].filter(({enemy:e})=>e.hp>0&&e.zone===zone.id)
       .map(contact => [contact, Math.hypot(contact.enemy.x - p.x, contact.enemy.y - p.y)])

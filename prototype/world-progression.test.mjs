@@ -108,9 +108,9 @@ test("campagne : l'intensité suit la difficulté et croît de la sortie 1 à la
     if(stage)assert.ok(p.cap>campaignProfile(id,stage-1).cap&&p.rate>campaignProfile(id,stage-1).rate);
     if(i)assert.ok(p.cap>=campaignProfile(ids[i-1],stage).cap&&p.rate>=campaignProfile(ids[i-1],stage).rate);
   }
-  assert.deepEqual({...campaignProfile("recruit",0)},{cap:30,rate:.4,vents:false,loaderFire:true,needed:campaignNeeded});
+  assert.deepEqual({...campaignProfile("recruit",0)},{cap:30,rate:.4,vents:false,loaderStrike:true,needed:campaignNeeded});
   // La dixième sortie en Cauchemar atteint le profil plein de l'Expédition de survie.
-  assert.deepEqual({...campaignProfile("nightmare",9)},{cap:HORDE.cap,rate:1,vents:false,loaderFire:true,needed:campaignNeeded});
+  assert.deepEqual({...campaignProfile("nightmare",9)},{cap:HORDE.cap,rate:1,vents:false,loaderStrike:true,needed:campaignNeeded});
   assert.equal(campaignProfile("nightmare",40),campaignProfile("nightmare",9));
   assert.equal(campaignProfile("facile",0),campaignProfile("colonial",0));
   // En jeu : plus de contacts envoyés en Cauchemar qu'en Recrue, et à la sortie 10 qu'à la sortie 1.
@@ -354,19 +354,21 @@ test("escouade : l'ordre contextuel rassemble, sinon bascule suivre et tenir",()
   assert.equal(contextCommand(hadley,{...beginWorld(hadley),squad:undefined}),"");
 });
 
-test("campagne : le tir automatique continue aux commandes du Power Loader, pas dans un véhicule fermé",()=>{
-  // La sortie 2 se joue au Power Loader : sans tir, le joueur y est sans défense face à la horde.
-  const seated=(world,s,kind)=>{
+test("campagne : aux commandes du Power Loader, le pilote ne tire pas et l'engin frappe (BL-LORE-24)",()=>{
+  // La sortie 2 se joue au Power Loader : l'engin se défend avec ses pinces, à courte portée.
+  const seated=(world,s,kind,distance)=>{
     const seat=s.vehicles.findIndex(v=>v.kind===kind),v=s.vehicles[seat];
     s.seat=seat;Object.assign(s.player,{x:v.x,y:v.y});
     s.horde.nextSpawn=1e6;
-    s.horde.enemies.push({id:1,kind:"warrior",zone:s.zone,x:v.x+6,y:v.y,hp:1,heading:0,moving:false,elite:false});
+    s.horde.enemies.push({id:1,kind:"warrior",zone:s.zone,x:v.x+Math.cos(v.heading)*distance,y:v.y+Math.sin(v.heading)*distance,
+      hp:1,heading:0,moving:false,elite:false});
     s.horde.nextId=2;
-    for(let i=0;i<30;i++)stepWorld(world,s,{},1/60);
+    stepWorld(world,s,{},1/60);
     return s.horde.kills;
   };
-  assert.equal(campaignProfile("colonial",0).loaderFire,true);
-  assert.equal(seated(hadley,campaign(),"loader"),1,"châssis ouvert : le tir continue en campagne");
-  assert.equal(seated(hadley,campaign(),"apc"),0,"véhicule fermé : pas de tir automatique");
-  assert.equal(seated(hadleyHorde,beginWorld(hadleyHorde),"loader"),0,"l'Expédition de survie garde sa règle");
+  assert.equal(campaignProfile("colonial",0).loaderStrike,true);
+  assert.equal(seated(hadley,campaign(),"loader",6),0,"hors de portée des pinces : le pilote ne tire pas");
+  assert.equal(seated(hadley,campaign(),"loader",2.5),1,"à portée : l'engin frappe");
+  assert.equal(seated(hadley,campaign(),"apc",2.5),0,"véhicule fermé : ni tir ni frappe");
+  assert.equal(seated(hadleyHorde,beginWorld(hadleyHorde),"loader",2.5),0,"l'Expédition de survie garde sa règle");
 });

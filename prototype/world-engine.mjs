@@ -700,7 +700,7 @@ export function stepWorld(world,s,input,dt) {
   }
   if (s.horde && s.result==="playing") {
     const occupied=s.freight?(z,x,y,r=RADIUS)=>blocked(z,x,y,r)||freightBlocked(s,z,x,y,r):blocked;
-    s.tracers=stepHorde(world,s,dt,{blocked:occupied,clearSight});
+    s.tracers=stepHorde(world,s,dt,{blocked:occupied,clearSight,fire:!!input.fire});
   }
   if(s.defense&&s.result==="playing")stepDefense(world,s,dt);
   if(s.incident&&s.result==="playing")stepIncident(world,s,dt);
