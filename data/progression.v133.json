@@ -1,0 +1,67 @@
+{
+  "version": "v1.33",
+  "classification": "adapted_gameplay",
+  "implementation": "prototype_tested_isolated",
+  "sources": [
+    "docs/bible/22_MODES_META_ECONOMY.md#1-modes",
+    "docs/bible/22_MODES_META_ECONOMY.md#4-déblocages-succès-en-jeu",
+    "docs/bible/22_MODES_META_ECONOMY.md#9-sauvegarde",
+    "docs/bible/22_MODES_META_ECONOMY.md#11-expéditions-décision-du-5-décembre-2026"
+  ],
+  "originalDecisions": {
+    "chapterOrder": ["F86", "F79", "F92", "F97", "P12", "C17", "F24"],
+    "orderMeaning": "Prototype progression order following the existing contract menu, not film chronology.",
+    "nextChapter": "A finite Survival victory in the preceding chapter at Colonial Marine, Veteran or Nightmare. Recruit does not open the next chapter.",
+    "operations": "One global finite-Survival milestone at 54000 simulation ticks (15 minutes). Only mission_queen_operation and mission_betty_route are gated; Betty also requires the F97 chapter. Short Queen and Seegson scenarios remain open.",
+    "operationsScopeReason": "Bible 22 section 1 names the sector but does not map the two implemented Operations to per-chapter prerequisites. A global milestone is the explicit prototype policy.",
+    "archives": "Finite Survival victories in two distinct chapters, at any difficulty. Hadley and APC count as the same F86 chapter.",
+    "rain": "Opening F24 grants Rain. The F44 weapon receives no additional weapon-level gate.",
+    "hadleyHorde": "A finite Hadley or APC Survival victory, at any difficulty.",
+    "daily": "The fixed Colonial Daily remains an actual finite Survival and can prove these milestones; its credit restriction is unchanged.",
+    "excluded": "Endless, Archives, short contracts, exercises and exploration place Dossiers do not prove Survival chapters or the Operations milestone."
+  },
+  "persistence": {
+    "profileVersion": 4,
+    "storageKey": "aliens-survivor-profile-v1",
+    "progression": {
+      "version": 1,
+      "boundedArrays": ["grants", "survived15", "wins", "colonialWins"],
+      "chapterMaximum": 7,
+      "grantMaximum": 11,
+      "validation": "Exact keys, known IDs, unique bounded entries, Colonial wins must also appear in all wins."
+    },
+    "migration": "Validate each actual v1/v2/v3 shape before conversion. Preserve credits, purchases, unlocks, preferences, scores and Dossiers. All three legacy versions retain the previously open six film chapters, two Operations, Archives, Hadley Horde, Rain and Sentry starter; permissions never invent victories or a Sentry achievement.",
+    "newProfile": "No legacy grants or fabricated proofs, including when no profile can be recovered.",
+    "runSchemaVersion": 5,
+    "newRunAccessVersion": 133,
+    "legacyRunAccessVersion": 132,
+    "runMigration": "Absent accessVersion becomes 132 after strict run validation. Resaving retains 132. A validated matching historical run may waive only the newly added v1.33 mission/Rain gates for that continuation, never a new deployment and never the existing Hunt or Endless locks.",
+    "pureSimulation": "create and restoreRun remain independent of the local profile; application entry points must call the access APIs."
+  },
+  "api": {
+    "module": "prototype/progression.mjs",
+    "metaReexports": ["CHAPTERS", "chapterForMission", "chapterUnlocked", "missionAccess", "profileAccessReason", "worldAccess", "recordProgress", "hasLegacyAccess", "isLegacyAccess"],
+    "missionAccess": "missionAccess(profile, missionId, {run=null}={}) -> {allowed, reason, legacyResume}; run is an already validated restoreRun result. chapterForMission includes Queen Operation F86 and Betty F97 for access; recordProgress uses a separate finite-Survival-only proof mapping.",
+    "profileAccessReason": "profileAccessReason(profile, missionId, {run=null, crewId=null, weaponId=null}={}) -> empty string when allowed; Rain is checked independently from weapon availability. Existing kit-continuity and achievement checks remain at the caller.",
+    "worldAccess": "worldAccess(profile, worldId, {legacyResume=false}={}) -> {allowed, reason, legacyResume}; caller supplies legacyResume only for a decoded historical expedition save, not reset.",
+    "recordProgress": "recordProgress(profile, run) -> {changed, unlocked}; bounded, idempotent and RNG-free, called at the 15-minute milestone and at settlement. Finite victory requires won plus the existing earliest extraction time (25 minutes, APC 35 minutes).",
+    "hasLegacyAccess": "Permission exists in the bounded migration grants.",
+    "isLegacyAccess": "Permission is retained but its current proof has not been earned; the old Rain start unlock is not proof of opening Romulus."
+  },
+  "validation": {
+    "targetedNode": {
+      "tests": 195,
+      "passed": 195,
+      "failed": 0,
+      "newTests": 21,
+      "log": "/tmp/v133-progression-targeted.log"
+    },
+    "filmGoldenHashes": "All six historical film grids and simulation hashes retained. accessVersion is asserted in run/save metadata and stays outside the simulation snapshot. The integrated golden comparison separately asserts and normalizes neutral additive alertState, sasDefense, burnedEggs and sourceWeapon metadata; positions, HP, damage and RNG remain compared.",
+    "historicalTestChanges": "Only three migration fixture constructors were rebuilt to the actual historical shape (no v4 progression, Rain present as an old unconditional start unlock). No golden hash changed.",
+    "python": ["validate_bible.py PASS", "validate_expansion.py PASS"],
+    "fullQA": "not_run_per_parent_coordination",
+    "browser": "not_run_in_isolated_lot; UI integration belongs to parent",
+    "performanceBenchmark": "not_run",
+    "art": "No new asset or motion; artistic 1:1 not assessed."
+  }
+}

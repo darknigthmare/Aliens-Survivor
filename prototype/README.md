@@ -1,5 +1,54 @@
 # Aliens: Survivor · Guide du prototype
 
+## Jouer la v1.32 : viser, déployer et riposter
+
+La visée automatique privilégie les dangers proches et retient brièvement sa cible pour éviter les changements incessants. Le M240 cherche un cône dense et les grenades un groupe. Précision, Stabilisateur et Circuits appliquent leurs seuils ; les protocoles restent des adaptations ORI sans nouvel équipement visuel.
+
+Après évolution, la sentinelle réserve deux sites, les mines se sèment pendant la marche, l'APC frappe trois points, l'IEM utilise une chaîne et le neutralisant protège brièvement après une vraie purge. Le pistolet répond aux sources de contact à sa prochaine disponibilité normale, avec ses munitions et ses contraintes habituelles. Les tirs respectent les parois et les commandes restent inchangées.
+
+Dans l'expédition, radar, auto-tir et canon consultent les contacts statiques et ceux de la horde. Les sauvegardes de horde ne sont plus refusées au seul motif que leur horloge dépasse deux heures ; le contrôle de frontière part d'une fixture, il ne certifie pas une partie continue de cette durée. Coffres, évolutions, extraction et directeur de l'expédition gardent leurs écarts propres. [Règles, preuves et limites](../docs/bible/165_V132_CIBLAGE_PROTOCOLES.md).
+
+## Jouer la v1.31 : capteurs, contre-mesures et Chasse
+
+Les onze écarts sont implémentés et testés dans le moteur principal. Le M314 montre les mouvements dans le demi-disque devant le Marine ; sans capteur actif, aucun écho de la horde n'est révélé. Sous Panne générale, une cible non éclairée réduit de 30 % détection et ciblage. Orientez le projecteur et utilisez les sources lumineuses actives.
+
+Un facehugger agrippé immobilise brièvement le déplacement : les armes automatiques le ciblent en priorité ; un tir réellement dommageable ou une capacité disponible le détache. Les Guerriers peuvent forcer un sas normal après 4 s de contact continu, annoncées avant l'ouverture. Une extraction admissible demande **Interagir**, puis **30 s dans la plateforme**, sans maintenir la touche ; sortir annule le compteur.
+
+Après une victoire contre la Reine, **Chasse : Reine de LV-426** propose le site existant en partie courte : appel, 8 min sous la horde, Reine à neutraliser, sécurité à réarmer puis évacuation. Le délai global est de 15 min ; les bonus permanents de combat sont désactivés.
+
+Treize passifs généraux rejoignent les cartes. Les évolutions du M41A, M56, M240, des grenades et des fusées disposent de leurs effets distincts. Les coffres présentent les évolutions par pages pour atteindre les six armes ; annuler et reprendre ne doit pas consommer deux fois le coffre. [Détails, restrictions et preuves](../docs/bible/164_V131_GAMEPLAY_COMPLET.md).
+
+## Jouer la v1.30 : difficulté et Infini
+
+Dans l'équipement avant déploiement, choisissez **Recrue**, **Colonial Marine**, **Vétéran** ou **Cauchemar**. La difficulté règle les apparitions, les contacts spéciaux, les élites intermédiaires et les embuscades ; les scénarios non concernés et le défi quotidien restent en Colonial Marine. En Cauchemar, les bonus permanents sont divisés par deux, les extras entiers arrondis en bas et Second souffle relève une fois à 7,5 % des PV.
+
+Une victoire dans **Survie (30 min)** de Hadley's Hope débloque **Hadley's Hope · Infini**. La horde continue après 30 min. Dès 25 min, relais activé et premier boss neutralisé, revenez à la plateforme si vous souhaitez vous retirer. Mort ou retrait enregistrent le score local ; ce mode ne donne **ni crédits, ni Dossiers, ni déblocages**. Le plafond reste à 260 ennemis.
+
+Le choix de difficulté est mémorisé pour la prochaine partie ; les anciennes sauvegardes reprennent en Colonial Marine. Les contrôles automatiques et leurs limites : [règles, preuves et limites](../docs/bible/163_V130_DIFFICULTES_INFINI.md).
+
+## Jouer la v1.29 : inspecter les créatures
+
+Sous la mission, **Inspecter les créatures** ouvre l'atelier dans un autre onglet. Choisissez l'œuvre, figez une pose, lancez la lecture des appuis, changez le zoom ou activez le miroir et l'ancrage au sol. La planche permet de comparer toutes les poses, y compris celles écartées du cycle automatique. Clavier, toucher et navigation à la manette sont pris en charge. La page est aussi exportable en `Aliens-Survivor-Creatures.html`.
+
+Les neuf PNG sont ceux de la v1.28. Le Runner, le Protomorphe et le xénomorphe d'Isolation ont des cycles de travail incomplets ; Big Chap n'a aucune image. Les pivots et la reprise de mouvement sont stabilisés, avec une revue artistique toujours ouverte.
+
+Le banc de densité fait désormais avancer la simulation et conserve la pause utilisateur. Ses anciennes mesures de cadence décrivaient un rendu figé. Le plafond de Survie reste à 260 ; les optimisations de simulation, de terrain et de corps hors écran sont documentées avec leurs limites. [Atelier, mesures et reste à faire](../docs/bible/162_V129_MOTION_GALERIE_PERFORMANCE.md).
+
+## Jouer la v1.28 : six plans distincts et créatures par œuvre
+
+Les nouvelles Survies de film utilisent leurs propres salles, couloirs, sas, relais et sortie. Les anciennes sauvegardes gardent leur carte. Le contrat Covenant se nomme désormais **Planète 4**, avec le même identifiant de mission.
+
+Dans Fiorina, Planète 4 et Sévastopol, les adultes utilisent respectivement les dessins du Runner, du Protomorphe et du xénomorphe d'Isolation. Certains appuis manquent encore ; Big Chap reste une silhouette procédurale. Le Runner et le Protomorphe sont aussi dessinés dans les Survies/Archives correspondantes. [Neuf poses, captures et limites](../docs/bible/161_V128_CARTES_CREATURES.md).
+
+## Jouer la v1.27 : horde, passages et dépouilles
+
+- Les nouveaux secteurs laissent passer les grandes créatures ; une ancienne sauvegarde conserve sa grille.
+- Bishop se débloque après victoire dans une Opération sans dégâts d'acide. Une ancienne Opération reprise reste jouable, mais son historique inconnu ne peut accorder ce succès.
+- Dans l'Expédition de survie, suivez le temps à tenir puis le repli vers la plateforme. Cartes : **1–3**, flèches puis Entrée, clic/toucher, ou croix directionnelle puis A/Croix.
+- Le Guerrier laisse une dépouille animée pendant sept secondes. Trois nouveaux sprites, une vue avec miroir ; la certification artistique reste ouverte.
+
+[Contrôles, compatibilité et reste à faire](../docs/bible/160_V127_NAVIGATION_BISHOP_GUERRIER.md).
+
 ## Jouer la v1.26 : secteurs de film, escouades, sons, Dossiers
 
 - **Survie par film** : la carte change selon le film (salles renommées, piliers, 3 à 5 pièces du film tirées par seed). Relais, extraction et sas restent aux mêmes endroits.

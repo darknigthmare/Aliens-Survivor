@@ -62,12 +62,12 @@ test("a full particle queue still delivers the Queen windup and the locked headi
   assert.equal(cues.length,64);
   assert.deepEqual(cues.at(-1),{id:"queenWindup",x:321,y:110,angle:.34,tick:240,zone:"lift"});
 });
-test("contract tracker ping follows the actual scan; render observers cannot affect simulation",()=>{
+test("an empty contract sweep does not sound like a contact; observers cannot affect simulation",()=>{
   const a=create(426,"weapon_motion_tracker"),b=create(426,"weapon_motion_tracker");
   observeField(a);
   for(let i=0;i<60;i++){step(a,{x:1});step(b,{x:1});}
   const cues=consumeField(a);
-  assert.ok(cues.some(e=>e.id==="tracker"&&e.tick===1));
+  assert.ok(!cues.some(e=>e.id==="tracker"||e.id==="trackerContact"));
   assert.ok(cues.some(e=>e.id==="step"));
   assert.equal(snapshot(a),snapshot(b));
 });

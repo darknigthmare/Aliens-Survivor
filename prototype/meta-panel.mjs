@@ -1,3 +1,4 @@
+import {CHAPTERS,missionAccess,worldAccess,isLegacyAccess} from "./progression.mjs";
 // Panneau « Dossier du Marine » : crédits, réquisitions permanentes, déblocages (bible 22, prototype v1.23).
 import {dossierSheet} from "./dossier-sheets.mjs";
 const CANON_NAMES = {canon_film: "film", licensed_game: "jeu licencié", extended: "univers étendu", ori: "création originale"};
@@ -39,7 +40,8 @@ export function renderMetaPanel(root, profile, onChange, actions = {}) {
     row.append(actions);
     table.append(row);
   }
-  root.append(table);
+  const tableRegion=el("div",undefined,{class:"meta-table-scroll",role:"region","aria-label":"Tableau des réquisitions permanentes",tabindex:"0"});
+  tableRegion.append(table);root.append(tableRegion);
   const all = el("button", "Tout rembourser", {type: "button"});
   all.disabled = totalSpent(profile) === 0;
   all.onclick = () => { refundAll(profile); onChange(); };
@@ -104,11 +106,28 @@ export function renderMetaPanel(root, profile, onChange, actions = {}) {
     root.append(el("p", "Recettes d'évolution découvertes :"), ul);
   }
 
+  root.append(el("h3","Progression des chapitres"));
+  const career=el("ul",undefined,{class:"meta-unlocks"});
+  for(const chapter of CHAPTERS){
+    const gate=missionAccess(profile,chapter.missionId),legacy=isLegacyAccess(profile,"chapter:"+chapter.id);
+    const won=profile.progression.wins.includes(chapter.id),colonial=profile.progression.colonialWins.includes(chapter.id);
+    const state=won?"Survie réussie"+(colonial?" · Colonial Marine ou plus":""):legacy?"Accès conservé · victoire non enregistrée":gate.allowed?"Accessible":"Verrouillé";
+    career.append(el("li",chapter.label+" — "+state+(gate.reason?" · "+gate.reason:""),{"data-chapter":chapter.id,"data-accessible":String(gate.allowed),"data-legacy":String(legacy)}));
+  }
+  for(const [id,label,legacyId] of [["mission_queen_operation","Opérations","mode:operations"],["mission_salvage","Archives","mode:archives"]]){
+    const gate=missionAccess(profile,id),legacy=isLegacyAccess(profile,legacyId);
+    career.append(el("li",label+" — "+(legacy?"Accès conservé · condition non enregistrée":gate.allowed?"Accessible":gate.reason),{"data-mode":legacyId,"data-accessible":String(gate.allowed)}));
+  }
+  const horde=worldAccess(profile,"hadley-horde"),oldHorde=isLegacyAccess(profile,"world:hadley-horde");
+  career.append(el("li","Expédition de survie Hadley — "+(oldHorde?"Accès conservé · victoire non enregistrée":horde.allowed?"Accessible":horde.reason),{"data-world":"hadley-horde","data-accessible":String(horde.allowed)}));
+  root.append(career);
+  if(profile.progression.grants.length)root.append(el("p","Vos accès antérieurs sont conservés. Ils ne constituent pas une preuve de victoire dans les chapitres.",{class:"meta-note"}));
   root.append(el("h3", "Déblocages (Survie)"));
   const list = el("ul", undefined, {class: "meta-unlocks"});
   for (const u of UNLOCKS) {
     const done = isUnlocked(profile, u.id);
-    list.append(el("li", `${done ? "✔" : "🔒"} ${u.label} — ${u.condition}`, {"data-unlocked": String(done)}));
+    const legacy=isLegacyAccess(profile,u.id);
+    list.append(el("li", `${legacy?"Accès conservé":done?"✔":"🔒"} ${u.label} — ${u.condition}`, {"data-unlocked":String(done),"data-legacy":String(legacy)}));
   }
   root.append(list);
 }

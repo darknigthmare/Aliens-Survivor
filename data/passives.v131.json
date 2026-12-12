@@ -1,0 +1,180 @@
+{
+  "version": "v1.31",
+  "classification": "ori",
+  "prototype_status": "prototype_tested",
+  "productionReady": false,
+  "source": "docs/bible/07_ABILITIES.md#4-passifs",
+  "baseCommit": "a4b5604",
+  "scope": "13 general run passives plus completed tactical magazine and logistics effects. No new art or 1:1 approval.",
+  "rules": {
+    "slots": 6,
+    "maxRank": 5,
+    "recoveryQuietTicks": 180,
+    "terrainRadius": 120,
+    "terrainBossImmunity": [
+      "elite",
+      "queen"
+    ],
+    "terrainOverlap": "one slowdown only, at most 25%",
+    "adrenaline": "Below 30% current maxHP only; multiplicative speed bonus and interval divided by 1 + bonus.",
+    "mentorship": "Reduce level XP requirement by 1 + 0.05/rank, rounded once at the existing level boundary.",
+    "healing": "First aid applies to active heals and regeneration; actual medical kit/ability healing only contributes to stats.healed.",
+    "secondWind": {
+      "requiredRank": 5,
+      "maxUses": 1,
+      "healthRatio": 0.3,
+      "metaInteraction": "Permanent Second souffle is consumed first; the run passive is a separate single use. In-run passives remain full strength in Nightmare."
+    },
+    "tacticalMagazine": {
+      "extraCapacityPerTwoRanks": 1,
+      "maxExtraCapacity": 2,
+      "scope": "All positive-capacity weapons, primary or secondary, including utilities.",
+      "rankChange": "Change mag without increasing ammo; a real reload fills the new capacity."
+    },
+    "logistics": {
+      "reloadReductionPerRank": 0.08,
+      "maxReloadReduction": 0.4,
+      "crateChanceIncreasePerRank": 0.05,
+      "maxCrateChanceFactor": 1.25,
+      "scope": "All secondary weapons, plus primary sentry/mines/APC/tracker/EMP/neutralizer support equipment."
+    },
+    "ricochet": {
+      "chancePerRank": 0.05,
+      "maxChance": 0.25,
+      "maxBounces": 1,
+      "trigger": "wall collision",
+      "excluded": [
+        "grenade",
+        "fragment"
+      ],
+      "rng": "No extra random draw at rank 0 or after a bounce."
+    }
+  },
+  "passives": [
+    {
+      "id": "passive_damage",
+      "label": "Puissance",
+      "per": 0.06,
+      "effectAtRank5": "+30 % dégâts"
+    },
+    {
+      "id": "passive_mobility",
+      "label": "Mobilité",
+      "per": 0.05,
+      "effectAtRank5": "+25 % vitesse"
+    },
+    {
+      "id": "passive_pickup",
+      "label": "Ramassage",
+      "per": 0.2,
+      "effectAtRank5": "+100 % rayon de ramassage"
+    },
+    {
+      "id": "passive_mentorship",
+      "label": "Mentorat",
+      "per": 0.05,
+      "effectAtRank5": "+25 % XP"
+    },
+    {
+      "id": "passive_endurance",
+      "label": "Endurance",
+      "per": 10,
+      "effectAtRank5": "+50 PV max"
+    },
+    {
+      "id": "passive_recovery",
+      "label": "Récupération",
+      "per": 0.2,
+      "effectAtRank5": "+1 PV/s après 3 s sans blessure"
+    },
+    {
+      "id": "passive_awareness",
+      "label": "Vigilance",
+      "per": 18,
+      "effectAtRank5": "+1,5 s d’annonce des conduits"
+    },
+    {
+      "id": "passive_composure",
+      "label": "Sang-froid",
+      "per": 0.1,
+      "effectAtRank5": "−50 % durée des immobilisations"
+    },
+    {
+      "id": "passive_adrenaline",
+      "label": "Adrénaline",
+      "per": 0.04,
+      "effectAtRank5": "+20 % vitesse et cadence sous 30 % PV"
+    },
+    {
+      "id": "passive_terrain",
+      "label": "Terrain défensif",
+      "per": 0.05,
+      "effectAtRank5": "−25 % vitesse près des déployables (120 px, hors boss)"
+    },
+    {
+      "id": "passive_ricochet",
+      "label": "Déviation",
+      "per": 0.05,
+      "effectAtRank5": "25 % de rebond sur mur, une fois par projectile balistique"
+    },
+    {
+      "id": "passive_firstaid",
+      "label": "Secourisme",
+      "per": 0.1,
+      "effectAtRank5": "+50 % soins reçus"
+    },
+    {
+      "id": "passive_second_wind",
+      "label": "Second souffle de terrain",
+      "per": 0,
+      "effectAtRank5": "1 relevé à 30 % PV par partie"
+    }
+  ],
+  "runtimeFields": {
+    "passiveState": {
+      "lastDamageAt": "integer-1..tick",
+      "secondWindUsed": "boolean"
+    },
+    "bulletOptional": {
+      "ricocheted": "true after one ballistic rebound"
+    }
+  },
+  "save": {
+    "schemaVersion": 5,
+    "migrationMarker": "Missing passiveState means a pre-passive run.",
+    "health": "Endurance adds 10 HP/rank to the reconstructed base maxHP.",
+    "magazine": "Legacy base magazines are validated first, then capacity alone increases. Ammo is preserved.",
+    "unknownHistory": "Recovery waits 3 s after resume; an already present hand-edited second-wind perk is treated as spent."
+  },
+  "validation": {
+    "scope": "Isolated passive-lot results; final combined QA, simulation and browser evidence is linked separately in integrationFinal.",
+    "tests": "prototype/passives.test.mjs",
+    "passed": 14,
+    "regressionFiles": [
+      "core.test.mjs",
+      "difficulty.test.mjs",
+      "field-case.test.mjs",
+      "franchise.test.mjs",
+      "operation-stats.test.mjs",
+      "requisitions.test.mjs",
+      "unlock-stats.test.mjs"
+    ],
+    "renderer": "not_assessed",
+    "performance": "not_measured",
+    "humanBalance": "not_assessed",
+    "newPngFiles": 0
+  },
+  "limits": [
+    "Prototype tuning only; no human playtest or balance claim.",
+    "This lot does not introduce a passive Dossier category.",
+    "Global healPlayer is integrated into chest and mission healing; real medical healing alone contributes to the medical unlock statistic."
+  ],
+  "integrationFinal": {
+    "status": "prototype_integrated_tested",
+    "qa": "data/qa.v131.json",
+    "simulation": "data/gameplay-simulation.v131.json",
+    "browser": "data/gameplay-browser.v131.json",
+    "scope": "Final combined evidence covers thirteen bounded passive acquisitions, six slots, passive-revival parasite cleanup and healing shared with chest choices. Actual per-rank effects remain covered by the isolated tests above and the addendum fixtures.",
+    "limits": ["Direct acquisition and terminal-state fixtures do not establish progression balance or a human playthrough.", "No artistic 1:1 approval or CPU/FPS benchmark is claimed."]
+  }
+}

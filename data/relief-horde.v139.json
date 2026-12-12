@@ -1,0 +1,4028 @@
+{
+  "version": "1.39",
+  "node": "v24.22.3",
+  "hashes": {
+    "world-squad": "7549383ca338bc5a38770d946ed1dc5d1d8d2c0e1c2a0c1d286a84dd1914c13e",
+    "world-engine": "591fd71275b32a53efb18d1b62dc998d4f6a11febf9ea8e3af531b3237e02261",
+    "world-horde": "e033eac48d180f510c8a26e6bbae433d35c395d4a7715642d053387c9122e053",
+    "world-freight": "8ca91283ead92b15beb8fdf520b9e103a9c4176ce415d66d17cfda819a42fd1d",
+    "world-vehicles": "9ec43197c14d1e0f60d41a52fc168536806e1c574acdb1b8f0769394c254bc09",
+    "world-specialists": "7777bb68f9b4f3e9270f80011677c204908d4a9c1ff516225040634032dffc9e",
+    "world-base": "3f20c9c5bed5fbe84d7a09a2d36e3d86d5f223db580d7037c56d8994b0518841",
+    "world-defense": "97d599e4b498dcda9624aad8fd08eacdceccdf6e306cebc20698bc51f7a43fec",
+    "world-pack": "106bcfa85f7974b3fe038e87ebd1ad3914d71a53721cf3ba0892b99256cf4d11",
+    "world-contacts": "29d7e603b621d729a00e0c5d357722fe2bfef07e983a8a7bd2f313602af4f7c5",
+    "world-incident": "05e7e79093d7ba9cb46bfba7138a6457a078bc415e3d6e8a6655cd84022ffb98",
+    "world-recovery": "36ebc0d2db82ea236791a2674bd748a281369abe3cca87f1be10f88db3713516",
+    "world-morale": "5d7a1b36628c6f9bdac8d4822bff8e3b9f15db44d858c49c977122ed34d879bb",
+    "world-maintenance": "86ea194b907fa4b09762daf1401fa0840a9db3798bb7262cc9670e131cc3e0e2",
+    "world-relief": "35fa501d6cb5fd2ac3372f21bac76ceab0995585e418c64f4ab2475b95fce724"
+  },
+  "method": "Expédition de survie de Hadley. Même trajet à pied sur trois graines, en solo puis avec trois ou six recrues en ordre Suivre. Premier choix de niveau ou de coffre. Secours à portée. Reprise depuis une vraie sauvegarde toutes les trois minutes.",
+  "limits": "Simulation avec accès aux positions des contacts. Aucun soin injecté. Les fréquences indiquent les pas de simulation par seconde. Aucun rendu ni joueur humain.",
+  "historyColumns": [
+    "seconds",
+    "level",
+    "hp",
+    "marineHpIfRecruited",
+    "medicHpIfRecruited",
+    "scoutHpIfRecruited",
+    "engineerHpIfRecruited",
+    "syntheticHpIfRecruited",
+    "pilotHpIfRecruited"
+  ],
+  "rows": [
+    {
+      "seed": 11,
+      "formation": null,
+      "crew": 0,
+      "hz": 30,
+      "result": "lost",
+      "seconds": 543,
+      "level": 13,
+      "autonomousRevives": [],
+      "team": [],
+      "kills": 489,
+      "hp": 0,
+      "netLoss": 183,
+      "shotsByCompanions": 0,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 0,
+      "attempts": 0,
+      "longestHold": 0,
+      "distanceToPad": 11.8,
+      "checkpoints": 3,
+      "history": [
+        [
+          180,
+          7,
+          98.19999999999976
+        ],
+        [
+          360,
+          10,
+          100
+        ],
+        [
+          540,
+          13,
+          25.149999999999377
+        ]
+      ]
+    },
+    {
+      "seed": 11,
+      "formation": "file",
+      "crew": 3,
+      "hz": 30,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "autonomousRevives": [],
+      "team": [
+        {
+          "role": "marine",
+          "hp": 100,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "medic",
+          "hp": 75,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "scout",
+          "hp": 80,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        }
+      ],
+      "kills": 1826,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 1551,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 3,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.15,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 11,
+      "formation": "file",
+      "crew": 6,
+      "hz": 30,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "autonomousRevives": [],
+      "team": [
+        {
+          "role": "marine",
+          "hp": 100,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "medic",
+          "hp": 75,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "scout",
+          "hp": 80,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "engineer",
+          "hp": 85,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "synthetic",
+          "hp": 115,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "pilot",
+          "hp": 80,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        }
+      ],
+      "kills": 1826,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 2256,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 6,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.05,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 11,
+      "formation": "line",
+      "crew": 3,
+      "hz": 30,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "autonomousRevives": [],
+      "team": [
+        {
+          "role": "marine",
+          "hp": 100,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "medic",
+          "hp": 75,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "scout",
+          "hp": 80,
+          "stress": 0,
+          "morale": 70,
+          "metresToPlayer": 1.75
+        }
+      ],
+      "kills": 1826,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 1566,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 3,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.05,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 11,
+      "formation": "line",
+      "crew": 6,
+      "hz": 30,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "autonomousRevives": [],
+      "team": [
+        {
+          "role": "marine",
+          "hp": 100,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "medic",
+          "hp": 75,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "scout",
+          "hp": 80,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "engineer",
+          "hp": 85,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "synthetic",
+          "hp": 115,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "pilot",
+          "hp": 80,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        }
+      ],
+      "kills": 1826,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 1990,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 6,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.12,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 11,
+      "formation": "triangle",
+      "crew": 3,
+      "hz": 30,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "autonomousRevives": [],
+      "team": [
+        {
+          "role": "marine",
+          "hp": 100,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "medic",
+          "hp": 75,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "scout",
+          "hp": 80,
+          "stress": 0,
+          "morale": 70,
+          "metresToPlayer": 1.75
+        }
+      ],
+      "kills": 1826,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 1557,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 3,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.05,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 11,
+      "formation": "triangle",
+      "crew": 6,
+      "hz": 30,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "autonomousRevives": [],
+      "team": [
+        {
+          "role": "marine",
+          "hp": 100,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "medic",
+          "hp": 75,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "scout",
+          "hp": 80,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "engineer",
+          "hp": 85,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "synthetic",
+          "hp": 115,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "pilot",
+          "hp": 80,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        }
+      ],
+      "kills": 1826,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 2170,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 6,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.15,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 7930,
+      "formation": null,
+      "crew": 0,
+      "hz": 30,
+      "result": "lost",
+      "seconds": 243,
+      "level": 9,
+      "autonomousRevives": [],
+      "team": [],
+      "kills": 201,
+      "hp": 0,
+      "netLoss": 118,
+      "shotsByCompanions": 0,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 0,
+      "attempts": 0,
+      "longestHold": 0,
+      "distanceToPad": 12.17,
+      "checkpoints": 1,
+      "history": [
+        [
+          180,
+          8,
+          100
+        ]
+      ]
+    },
+    {
+      "seed": 7930,
+      "formation": "file",
+      "crew": 3,
+      "hz": 30,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "autonomousRevives": [],
+      "team": [
+        {
+          "role": "marine",
+          "hp": 100,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "medic",
+          "hp": 75,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "scout",
+          "hp": 80,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        }
+      ],
+      "kills": 1827,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 1242,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 3,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.05,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 7930,
+      "formation": "file",
+      "crew": 6,
+      "hz": 30,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "autonomousRevives": [],
+      "team": [
+        {
+          "role": "marine",
+          "hp": 100,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "medic",
+          "hp": 75,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "scout",
+          "hp": 80,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "engineer",
+          "hp": 85,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "synthetic",
+          "hp": 115,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "pilot",
+          "hp": 80,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        }
+      ],
+      "kills": 1826,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 1925,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 6,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.12,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 7930,
+      "formation": "line",
+      "crew": 3,
+      "hz": 30,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "autonomousRevives": [],
+      "team": [
+        {
+          "role": "marine",
+          "hp": 100,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "medic",
+          "hp": 75,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "scout",
+          "hp": 80,
+          "stress": 0,
+          "morale": 70,
+          "metresToPlayer": 1.75
+        }
+      ],
+      "kills": 1828,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 1054,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 3,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.14,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 7930,
+      "formation": "line",
+      "crew": 6,
+      "hz": 30,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "autonomousRevives": [],
+      "team": [
+        {
+          "role": "marine",
+          "hp": 100,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "medic",
+          "hp": 75,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "scout",
+          "hp": 80,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "engineer",
+          "hp": 85,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "synthetic",
+          "hp": 115,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "pilot",
+          "hp": 80,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        }
+      ],
+      "kills": 1828,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 2119,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 6,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.12,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 7930,
+      "formation": "triangle",
+      "crew": 3,
+      "hz": 30,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "autonomousRevives": [],
+      "team": [
+        {
+          "role": "marine",
+          "hp": 100,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "medic",
+          "hp": 75,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "scout",
+          "hp": 80,
+          "stress": 0,
+          "morale": 70,
+          "metresToPlayer": 1.75
+        }
+      ],
+      "kills": 1827,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 1248,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 3,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.05,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 7930,
+      "formation": "triangle",
+      "crew": 6,
+      "hz": 30,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "autonomousRevives": [],
+      "team": [
+        {
+          "role": "marine",
+          "hp": 100,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "medic",
+          "hp": 75,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "scout",
+          "hp": 80,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "engineer",
+          "hp": 85,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "synthetic",
+          "hp": 115,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "pilot",
+          "hp": 80,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        }
+      ],
+      "kills": 1826,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 1879,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 6,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.12,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 15849,
+      "formation": null,
+      "crew": 0,
+      "hz": 30,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "autonomousRevives": [],
+      "team": [],
+      "kills": 1826,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 0,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 0,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.15,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100
+        ],
+        [
+          360,
+          12,
+          100
+        ],
+        [
+          540,
+          15,
+          100
+        ],
+        [
+          720,
+          18,
+          100
+        ],
+        [
+          900,
+          21,
+          100
+        ]
+      ]
+    },
+    {
+      "seed": 15849,
+      "formation": "file",
+      "crew": 3,
+      "hz": 30,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "autonomousRevives": [],
+      "team": [
+        {
+          "role": "marine",
+          "hp": 100,
+          "stress": 0,
+          "morale": 100,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "medic",
+          "hp": 75,
+          "stress": 0,
+          "morale": 100,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "scout",
+          "hp": 80,
+          "stress": 0,
+          "morale": 91,
+          "metresToPlayer": 1.75
+        }
+      ],
+      "kills": 1828,
+      "hp": 100,
+      "netLoss": 16,
+      "shotsByCompanions": 1413,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 3,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.14,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          73,
+          57,
+          56
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 15849,
+      "formation": "file",
+      "crew": 6,
+      "hz": 30,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "autonomousRevives": [
+        "scout"
+      ],
+      "team": [
+        {
+          "role": "marine",
+          "hp": 85,
+          "stress": 0,
+          "morale": 100,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "medic",
+          "hp": 61,
+          "stress": 0,
+          "morale": 100,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "scout",
+          "hp": 36,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "engineer",
+          "hp": 72,
+          "stress": 0,
+          "morale": 94,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "synthetic",
+          "hp": 0,
+          "stress": 100,
+          "morale": 0,
+          "metresToPlayer": 36.21
+        },
+        {
+          "role": "pilot",
+          "hp": 64,
+          "stress": 0,
+          "morale": 91,
+          "metresToPlayer": 1.75
+        }
+      ],
+      "kills": 1824,
+      "hp": 100,
+      "netLoss": 43,
+      "shotsByCompanions": 1994,
+      "rescues": 8,
+      "worstDown": 5,
+      "evacuated": 5,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.13,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          21,
+          21,
+          0,
+          0,
+          0,
+          40
+        ],
+        [
+          720,
+          18,
+          100,
+          61,
+          45,
+          0,
+          48,
+          0,
+          48
+        ],
+        [
+          900,
+          21,
+          100,
+          85,
+          61,
+          0,
+          72,
+          0,
+          64
+        ]
+      ]
+    },
+    {
+      "seed": 15849,
+      "formation": "line",
+      "crew": 3,
+      "hz": 30,
+      "result": "lost",
+      "seconds": 532,
+      "level": 15,
+      "autonomousRevives": [],
+      "team": [
+        {
+          "role": "marine",
+          "hp": 31,
+          "stress": 100,
+          "morale": 0,
+          "metresToPlayer": 0.62
+        },
+        {
+          "role": "medic",
+          "hp": 13,
+          "stress": 100,
+          "morale": 16,
+          "metresToPlayer": 1.25
+        },
+        {
+          "role": "scout",
+          "hp": 40,
+          "stress": 97,
+          "morale": 5,
+          "metresToPlayer": 1.19
+        }
+      ],
+      "kills": 689,
+      "hp": 0,
+      "netLoss": 168,
+      "shotsByCompanions": 1088,
+      "rescues": 8,
+      "worstDown": 1,
+      "evacuated": 0,
+      "attempts": 0,
+      "longestHold": 0,
+      "distanceToPad": 14.55,
+      "checkpoints": 2,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 15849,
+      "formation": "line",
+      "crew": 6,
+      "hz": 30,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "autonomousRevives": [],
+      "team": [
+        {
+          "role": "marine",
+          "hp": 83,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "medic",
+          "hp": 66,
+          "stress": 0,
+          "morale": 100,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "scout",
+          "hp": 80,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "engineer",
+          "hp": 76,
+          "stress": 0,
+          "morale": 87,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "synthetic",
+          "hp": 98,
+          "stress": 0,
+          "morale": 96,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "pilot",
+          "hp": 63,
+          "stress": 0,
+          "morale": 96,
+          "metresToPlayer": 1.75
+        }
+      ],
+      "kills": 1827,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 2715,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 6,
+      "attempts": 2,
+      "longestHold": 30,
+      "distanceToPad": 0.07,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          62
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          69
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 15849,
+      "formation": "triangle",
+      "crew": 3,
+      "hz": 30,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "autonomousRevives": [
+        "scout"
+      ],
+      "team": [
+        {
+          "role": "marine",
+          "hp": 100,
+          "stress": 0,
+          "morale": 100,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "medic",
+          "hp": 75,
+          "stress": 0,
+          "morale": 100,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "scout",
+          "hp": 36,
+          "stress": 0,
+          "morale": 76,
+          "metresToPlayer": 1.75
+        }
+      ],
+      "kills": 1828,
+      "hp": 100,
+      "netLoss": 4,
+      "shotsByCompanions": 1062,
+      "rescues": 1,
+      "worstDown": 2,
+      "evacuated": 3,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.14,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          97,
+          72,
+          0
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          0
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 15849,
+      "formation": "triangle",
+      "crew": 6,
+      "hz": 30,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "autonomousRevives": [
+        "engineer"
+      ],
+      "team": [
+        {
+          "role": "marine",
+          "hp": 63,
+          "stress": 0,
+          "morale": 91,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "medic",
+          "hp": 50,
+          "stress": 0,
+          "morale": 100,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "scout",
+          "hp": 56,
+          "stress": 0,
+          "morale": 97,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "engineer",
+          "hp": 28,
+          "stress": 0,
+          "morale": 55,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "synthetic",
+          "hp": 80,
+          "stress": 0,
+          "morale": 100,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "pilot",
+          "hp": 48,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        }
+      ],
+      "kills": 1828,
+      "hp": 100,
+      "netLoss": 18,
+      "shotsByCompanions": 2486,
+      "rescues": 6,
+      "worstDown": 4,
+      "evacuated": 6,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.06,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          82,
+          17,
+          15,
+          25,
+          25,
+          0
+        ],
+        [
+          720,
+          18,
+          100,
+          55,
+          34,
+          40,
+          0,
+          40,
+          40
+        ],
+        [
+          900,
+          21,
+          100,
+          63,
+          50,
+          56,
+          0,
+          72,
+          48
+        ]
+      ]
+    },
+    {
+      "seed": 11,
+      "formation": null,
+      "crew": 0,
+      "hz": 60,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "autonomousRevives": [],
+      "team": [],
+      "kills": 1824,
+      "hp": 100,
+      "netLoss": 16,
+      "shotsByCompanions": 0,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 0,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.02,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100
+        ],
+        [
+          360,
+          12,
+          100
+        ],
+        [
+          540,
+          15,
+          100
+        ],
+        [
+          720,
+          18,
+          100
+        ],
+        [
+          900,
+          21,
+          100
+        ]
+      ]
+    },
+    {
+      "seed": 11,
+      "formation": "file",
+      "crew": 3,
+      "hz": 60,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "autonomousRevives": [],
+      "team": [
+        {
+          "role": "marine",
+          "hp": 100,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.68
+        },
+        {
+          "role": "medic",
+          "hp": 75,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.74
+        },
+        {
+          "role": "scout",
+          "hp": 80,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.81
+        }
+      ],
+      "kills": 1827,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 1478,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 3,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.03,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 11,
+      "formation": "file",
+      "crew": 6,
+      "hz": 60,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "autonomousRevives": [],
+      "team": [
+        {
+          "role": "marine",
+          "hp": 100,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.68
+        },
+        {
+          "role": "medic",
+          "hp": 75,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.74
+        },
+        {
+          "role": "scout",
+          "hp": 80,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "engineer",
+          "hp": 85,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.78
+        },
+        {
+          "role": "synthetic",
+          "hp": 115,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.76
+        },
+        {
+          "role": "pilot",
+          "hp": 80,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.73
+        }
+      ],
+      "kills": 1826,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 2288,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 6,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.04,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 11,
+      "formation": "line",
+      "crew": 3,
+      "hz": 60,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "autonomousRevives": [],
+      "team": [
+        {
+          "role": "marine",
+          "hp": 100,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "medic",
+          "hp": 75,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "scout",
+          "hp": 80,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.69
+        }
+      ],
+      "kills": 1827,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 1489,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 3,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.02,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 11,
+      "formation": "line",
+      "crew": 6,
+      "hz": 60,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "autonomousRevives": [],
+      "team": [
+        {
+          "role": "marine",
+          "hp": 100,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.68
+        },
+        {
+          "role": "medic",
+          "hp": 75,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.74
+        },
+        {
+          "role": "scout",
+          "hp": 80,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.81
+        },
+        {
+          "role": "engineer",
+          "hp": 85,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.82
+        },
+        {
+          "role": "synthetic",
+          "hp": 115,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "pilot",
+          "hp": 80,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.69
+        }
+      ],
+      "kills": 1826,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 2022,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 6,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.03,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 11,
+      "formation": "triangle",
+      "crew": 3,
+      "hz": 60,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "autonomousRevives": [],
+      "team": [
+        {
+          "role": "marine",
+          "hp": 100,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "medic",
+          "hp": 75,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "scout",
+          "hp": 80,
+          "stress": 0,
+          "morale": 84,
+          "metresToPlayer": 1.74
+        }
+      ],
+      "kills": 1827,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 1475,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 3,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.03,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 11,
+      "formation": "triangle",
+      "crew": 6,
+      "hz": 60,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "autonomousRevives": [],
+      "team": [
+        {
+          "role": "marine",
+          "hp": 100,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "medic",
+          "hp": 75,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "scout",
+          "hp": 80,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.81
+        },
+        {
+          "role": "engineer",
+          "hp": 85,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.74
+        },
+        {
+          "role": "synthetic",
+          "hp": 115,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.76
+        },
+        {
+          "role": "pilot",
+          "hp": 80,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.76
+        }
+      ],
+      "kills": 1826,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 2207,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 6,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.03,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 7930,
+      "formation": null,
+      "crew": 0,
+      "hz": 60,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "autonomousRevives": [],
+      "team": [],
+      "kills": 1825,
+      "hp": 100,
+      "netLoss": 9,
+      "shotsByCompanions": 0,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 0,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.02,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100
+        ],
+        [
+          360,
+          12,
+          100
+        ],
+        [
+          540,
+          15,
+          100
+        ],
+        [
+          720,
+          18,
+          100
+        ],
+        [
+          900,
+          21,
+          100
+        ]
+      ]
+    },
+    {
+      "seed": 7930,
+      "formation": "file",
+      "crew": 3,
+      "hz": 60,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "autonomousRevives": [],
+      "team": [
+        {
+          "role": "marine",
+          "hp": 100,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.68
+        },
+        {
+          "role": "medic",
+          "hp": 75,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.74
+        },
+        {
+          "role": "scout",
+          "hp": 80,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.81
+        }
+      ],
+      "kills": 1821,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 1510,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 3,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.03,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 7930,
+      "formation": "file",
+      "crew": 6,
+      "hz": 60,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "autonomousRevives": [],
+      "team": [
+        {
+          "role": "marine",
+          "hp": 100,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.82
+        },
+        {
+          "role": "medic",
+          "hp": 75,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.76
+        },
+        {
+          "role": "scout",
+          "hp": 80,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.69
+        },
+        {
+          "role": "engineer",
+          "hp": 85,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.67
+        },
+        {
+          "role": "synthetic",
+          "hp": 115,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.74
+        },
+        {
+          "role": "pilot",
+          "hp": 80,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.81
+        }
+      ],
+      "kills": 1825,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 2204,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 6,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.01,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 7930,
+      "formation": "line",
+      "crew": 3,
+      "hz": 60,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "autonomousRevives": [],
+      "team": [
+        {
+          "role": "marine",
+          "hp": 100,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "medic",
+          "hp": 75,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "scout",
+          "hp": 80,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        }
+      ],
+      "kills": 1826,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 1095,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 3,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.02,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 7930,
+      "formation": "line",
+      "crew": 6,
+      "hz": 60,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "autonomousRevives": [],
+      "team": [
+        {
+          "role": "marine",
+          "hp": 100,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.68
+        },
+        {
+          "role": "medic",
+          "hp": 75,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.74
+        },
+        {
+          "role": "scout",
+          "hp": 80,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.81
+        },
+        {
+          "role": "engineer",
+          "hp": 85,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.82
+        },
+        {
+          "role": "synthetic",
+          "hp": 115,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "pilot",
+          "hp": 80,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.69
+        }
+      ],
+      "kills": 1826,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 1911,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 6,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.03,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 7930,
+      "formation": "triangle",
+      "crew": 3,
+      "hz": 60,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "autonomousRevives": [],
+      "team": [
+        {
+          "role": "marine",
+          "hp": 100,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "medic",
+          "hp": 75,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "scout",
+          "hp": 80,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.74
+        }
+      ],
+      "kills": 1821,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 1550,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 3,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.03,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 7930,
+      "formation": "triangle",
+      "crew": 6,
+      "hz": 60,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "autonomousRevives": [],
+      "team": [
+        {
+          "role": "marine",
+          "hp": 100,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "medic",
+          "hp": 75,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.76
+        },
+        {
+          "role": "scout",
+          "hp": 80,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "engineer",
+          "hp": 85,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.68
+        },
+        {
+          "role": "synthetic",
+          "hp": 115,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.74
+        },
+        {
+          "role": "pilot",
+          "hp": 80,
+          "stress": 0,
+          "morale": 70,
+          "metresToPlayer": 1.75
+        }
+      ],
+      "kills": 1825,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 2255,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 6,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.02,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 15849,
+      "formation": null,
+      "crew": 0,
+      "hz": 60,
+      "result": "lost",
+      "seconds": 604,
+      "level": 16,
+      "autonomousRevives": [],
+      "team": [],
+      "kills": 828,
+      "hp": 0,
+      "netLoss": 161,
+      "shotsByCompanions": 0,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 0,
+      "attempts": 0,
+      "longestHold": 0,
+      "distanceToPad": 12.19,
+      "checkpoints": 3,
+      "history": [
+        [
+          180,
+          8,
+          100
+        ],
+        [
+          360,
+          12,
+          100
+        ],
+        [
+          540,
+          15,
+          100
+        ]
+      ]
+    },
+    {
+      "seed": 15849,
+      "formation": "file",
+      "crew": 3,
+      "hz": 60,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "autonomousRevives": [
+        "scout"
+      ],
+      "team": [
+        {
+          "role": "marine",
+          "hp": 100,
+          "stress": 0,
+          "morale": 100,
+          "metresToPlayer": 1.68
+        },
+        {
+          "role": "medic",
+          "hp": 75,
+          "stress": 0,
+          "morale": 100,
+          "metresToPlayer": 1.74
+        },
+        {
+          "role": "scout",
+          "hp": 36,
+          "stress": 0,
+          "morale": 70,
+          "metresToPlayer": 1.81
+        }
+      ],
+      "kills": 1824,
+      "hp": 100,
+      "netLoss": 13,
+      "shotsByCompanions": 1108,
+      "rescues": 0,
+      "worstDown": 1,
+      "evacuated": 3,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.02,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          64,
+          41,
+          0
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          0
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 15849,
+      "formation": "file",
+      "crew": 6,
+      "hz": 60,
+      "result": "complete",
+      "seconds": 940,
+      "level": 22,
+      "autonomousRevives": [],
+      "team": [
+        {
+          "role": "marine",
+          "hp": 42,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.82
+        },
+        {
+          "role": "medic",
+          "hp": 29,
+          "stress": 0,
+          "morale": 90,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "scout",
+          "hp": 22,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "engineer",
+          "hp": 16,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "synthetic",
+          "hp": 10,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.76
+        },
+        {
+          "role": "pilot",
+          "hp": 40,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.78
+        }
+      ],
+      "kills": 1846,
+      "hp": 100,
+      "netLoss": 19,
+      "shotsByCompanions": 2746,
+      "rescues": 5,
+      "worstDown": 4,
+      "evacuated": 6,
+      "attempts": 3,
+      "longestHold": 30,
+      "distanceToPad": 0.03,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          56,
+          47,
+          42,
+          52,
+          60,
+          11
+        ],
+        [
+          720,
+          18,
+          100,
+          72,
+          55,
+          58,
+          60,
+          84,
+          19
+        ],
+        [
+          900,
+          21,
+          100,
+          42,
+          38,
+          40,
+          40,
+          43,
+          26
+        ]
+      ]
+    },
+    {
+      "seed": 15849,
+      "formation": "line",
+      "crew": 3,
+      "hz": 60,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "autonomousRevives": [],
+      "team": [
+        {
+          "role": "marine",
+          "hp": 100,
+          "stress": 0,
+          "morale": 100,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "medic",
+          "hp": 66,
+          "stress": 0,
+          "morale": 100,
+          "metresToPlayer": 1.69
+        },
+        {
+          "role": "scout",
+          "hp": 70,
+          "stress": 0,
+          "morale": 100,
+          "metresToPlayer": 1.75
+        }
+      ],
+      "kills": 1824,
+      "hp": 100,
+      "netLoss": 13,
+      "shotsByCompanions": 1453,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 3,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.02,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          90,
+          64,
+          72
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 15849,
+      "formation": "line",
+      "crew": 6,
+      "hz": 60,
+      "result": "complete",
+      "seconds": 947,
+      "level": 22,
+      "autonomousRevives": [
+        "medic",
+        "pilot"
+      ],
+      "team": [
+        {
+          "role": "marine",
+          "hp": 40,
+          "stress": 0,
+          "morale": 64,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "medic",
+          "hp": 20,
+          "stress": 0,
+          "morale": 77,
+          "metresToPlayer": 1.65
+        },
+        {
+          "role": "scout",
+          "hp": 14,
+          "stress": 0,
+          "morale": 67,
+          "metresToPlayer": 1.72
+        },
+        {
+          "role": "engineer",
+          "hp": 40,
+          "stress": 0,
+          "morale": 67,
+          "metresToPlayer": 1.79
+        },
+        {
+          "role": "synthetic",
+          "hp": 40,
+          "stress": 0,
+          "morale": 70,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "pilot",
+          "hp": 20,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.79
+        }
+      ],
+      "kills": 1863,
+      "hp": 100,
+      "netLoss": 13,
+      "shotsByCompanions": 2903,
+      "rescues": 4,
+      "worstDown": 4,
+      "evacuated": 6,
+      "attempts": 2,
+      "longestHold": 30,
+      "distanceToPad": 0.02,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          70
+        ],
+        [
+          540,
+          15,
+          100,
+          37,
+          20,
+          35,
+          49,
+          74,
+          15
+        ],
+        [
+          720,
+          18,
+          100,
+          61,
+          52,
+          51,
+          57,
+          74,
+          15
+        ],
+        [
+          900,
+          21,
+          99.13333333333333,
+          50,
+          28,
+          58,
+          47,
+          72,
+          40
+        ]
+      ]
+    },
+    {
+      "seed": 15849,
+      "formation": "triangle",
+      "crew": 3,
+      "hz": 60,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "autonomousRevives": [],
+      "team": [
+        {
+          "role": "marine",
+          "hp": 34,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.82
+        },
+        {
+          "role": "medic",
+          "hp": 40,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "scout",
+          "hp": 18,
+          "stress": 0,
+          "morale": 76,
+          "metresToPlayer": 1.75
+        }
+      ],
+      "kills": 1824,
+      "hp": 100,
+      "netLoss": 20,
+      "shotsByCompanions": 1402,
+      "rescues": 2,
+      "worstDown": 2,
+      "evacuated": 3,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.01,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          34,
+          0,
+          10
+        ],
+        [
+          720,
+          18,
+          100,
+          34,
+          0,
+          10
+        ],
+        [
+          900,
+          21,
+          100,
+          34,
+          0,
+          10
+        ]
+      ]
+    },
+    {
+      "seed": 15849,
+      "formation": "triangle",
+      "crew": 6,
+      "hz": 60,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "autonomousRevives": [
+        "medic",
+        "engineer",
+        "scout",
+        "synthetic"
+      ],
+      "team": [
+        {
+          "role": "marine",
+          "hp": 22,
+          "stress": 0,
+          "morale": 87,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "medic",
+          "hp": 20,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.74
+        },
+        {
+          "role": "scout",
+          "hp": 20,
+          "stress": 2,
+          "morale": 70,
+          "metresToPlayer": 1.81
+        },
+        {
+          "role": "engineer",
+          "hp": 20,
+          "stress": 2,
+          "morale": 73,
+          "metresToPlayer": 1.82
+        },
+        {
+          "role": "synthetic",
+          "hp": 20,
+          "stress": 8,
+          "morale": 47,
+          "metresToPlayer": 1.75
+        },
+        {
+          "role": "pilot",
+          "hp": 14,
+          "stress": 0,
+          "morale": 85,
+          "metresToPlayer": 1.75
+        }
+      ],
+      "kills": 1828,
+      "hp": 100,
+      "netLoss": 40,
+      "shotsByCompanions": 2152,
+      "rescues": 12,
+      "worstDown": 5,
+      "evacuated": 6,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.05,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          22,
+          12,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          720,
+          18,
+          100,
+          26,
+          40,
+          0,
+          0,
+          0,
+          40
+        ],
+        [
+          900,
+          21,
+          100,
+          14,
+          0,
+          0,
+          0,
+          0,
+          14
+        ]
+      ]
+    }
+  ],
+  "retryMethod": "Hors série. Pour les essais encore en cours à 17 min, même partie depuis le départ. Dès 15 min, le pilote marche vers le centre au-delà de 85 % du rayon de la plateforme, même si un contact est proche.",
+  "retries": []
+}

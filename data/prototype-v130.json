@@ -1,0 +1,48 @@
+{
+  "version": "v1.30",
+  "prototype_status": "prototype_tested",
+  "canon": "original",
+  "productionReady": false,
+  "balance_status": "not_measured_with_players",
+  "scope": "Additive runtime metadata for difficulties and Endless. Historical v1.21–v1.26 registries remain unchanged. A Node metadata/reward fixture is not a full run, a human playtest or visual approval.",
+  "missionAddition": {
+    "id": "mission_survival_endless",
+    "menuGroup": "Survie",
+    "insertAfter": "mission_survival",
+    "briefingCount": 1,
+    "campaignInsertAfter": "mission_survival"
+  },
+  "runtimeSets": {
+    "ruleMissionsAdded": ["mission_survival_endless"],
+    "metaMissionsAdded": ["mission_survival_endless"],
+    "lockedMissions": ["mission_survival", "mission_survival_apc", "mission_survival_endless"]
+  },
+  "difficulty": {
+    "default": "colonial",
+    "daily": "colonial",
+    "profileVersion": 3,
+    "definitions": [
+      {"id": "recruit", "label": "Recrue", "spawn": 0.8, "specials": 0.6, "eliteCadence": "alternate", "ambush": 0.5, "permanent": 1, "score": 0.75},
+      {"id": "colonial", "label": "Colonial Marine", "spawn": 1, "specials": 1, "eliteCadence": "standard", "ambush": 1, "permanent": 1, "score": 1},
+      {"id": "veteran", "label": "Vétéran", "spawn": 1.15, "specials": 1.2, "eliteCadence": "extra_alternate", "ambush": 1.25, "permanent": 1, "score": 1.25},
+      {"id": "nightmare", "label": "Cauchemar", "spawn": 1.3, "specials": 1.45, "eliteCadence": "extra_all", "ambush": 1.5, "permanent": 0.5, "score": 1.5}
+    ]
+  },
+  "endless": {
+    "registry": "data/endless.v130.json",
+    "unlockId": "mode:endless",
+    "credits": 0,
+    "unlocks": [],
+    "dossiers": []
+  },
+  "dossiers": {
+    "reachable": 243,
+    "excludedMissions": ["mission_survival_endless"]
+  },
+  "validation": {
+    "script": "scripts/validate_prototype_v121.py",
+    "method": "Read-only Node probes of exported sets, difficulty definitions and terminal-state reward fixtures; additive menu/campaign validation preserves the historical order after removing the single new entry.",
+    "humanPlaytests": 0,
+    "newSprites": 0
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "version": "v1.34",
+  "prototype_status": "prototype_tested",
+  "classification": "original_gameplay_adaptation",
+  "productionReady": false,
+  "balance_status": "not_measured_with_players",
+  "source": [
+    "docs/bible/01_GAMEPLAY.md",
+    "docs/bible/11_SYSTEMES_EQUILIBRAGE.md",
+    "docs/bible/22_MODES_META_ECONOMY.md",
+    "docs/bible/157_V124_CONTRATS_META.md"
+  ],
+  "previousRegistrySha256": "be770fe4859e4fe3c09aa2f552b4d23412313448f7b14d89c1358c5e0d450e75",
+  "parameters": {
+    "world": "hadley-horde",
+    "horde": {
+      "duration": 900, "cap": 110, "spawnMin": 16, "spawnMax": 26,
+      "extractRadius": 5, "holdDuration": 30, "eliteEvery": 180,
+      "baseDamage": 12, "baseCooldown": 0.42, "baseRange": 15
+    },
+    "xp": {"warrior": 3, "hugger": 2, "elite": 18},
+    "chestCap": 16,
+    "recipes": {
+      "fan": {"damage": 2, "multishot": 1},
+      "pursuit": {"cadence": 2, "range": 1},
+      "renewal": {"armor": 2, "regen": 1}
+    },
+    "focus": {"proximity": 32, "defenseRadius": 96},
+    "creditsAt930s100Kills": {"complete": 408, "lost": 204},
+    "phases": {
+      "start": {"id": "rise", "remaining": 90, "pressure": 0.7, "warningCue": ""},
+      "assault": {"id": "surge", "remaining": 25, "pressure": 1.5, "warningCue": ""},
+      "lull": {"id": "lull", "remaining": 20, "pressure": 0.35, "warningCue": ""},
+      "approach": {"id": "rise", "remaining": 60, "pressure": 0.7, "warningCue": ""},
+      "lastAssault": {"id": "surge", "remaining": 30, "pressure": 1.5, "warningCue": ""},
+      "defence": {"id": "hold", "remaining": 8, "pressure": 1.1, "warningCue": "hordeRush"},
+      "finale": {"id": "finale", "remaining": 10, "pressure": 1.5, "warningCue": ""}
+    },
+    "warnings": ["hordeAssault", "hordeElite", "hordeElite"]
+  },
+  "validation": {"method": "node_fixtures", "humanPlaytests": 0, "artistic1to1": "not_assessed"},
+  "limits": [
+    "Phase samples use positioned clocks. The flow test clears contacts after counting successful placements on unobstructed ground.",
+    "The credit probe supplies terminal facts and writes no player profile. The settlement suite uses isolated storage.",
+    "The signal tests examine Canvas commands. No raster quality, measured frame rate, sound mix or player balance is certified."
+  ]
+}

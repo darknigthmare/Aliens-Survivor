@@ -1,0 +1,502 @@
+{
+  "version": "1.28",
+  "date": "2026-12-10",
+  "newRuntimePngCount": 9,
+  "species": [
+    {
+      "id": "runner",
+      "manifest": "data/runner-art.v128.json",
+      "world": "fury161",
+      "status": "INTEGRATED",
+      "poses": [
+        "alert",
+        "stalk_a"
+      ],
+      "missingPoses": [
+        "passing",
+        "stalk_b"
+      ],
+      "pivotXY": [
+        0.36,
+        0.74
+      ],
+      "spriteCount": 2,
+      "artisticallyApproved": false
+    },
+    {
+      "id": "big_chap",
+      "manifest": "data/big-chap-art.v128.json",
+      "world": "nostromo",
+      "status": "MISSING",
+      "poses": [],
+      "missingPoses": [
+        "alert",
+        "stalk_a",
+        "passing",
+        "stalk_b"
+      ],
+      "pivotXY": [
+        0.5,
+        0.68
+      ],
+      "spriteCount": 0,
+      "artisticallyApproved": false
+    },
+    {
+      "id": "protomorph",
+      "manifest": "data/protomorph-art.v128.json",
+      "world": "planet4",
+      "status": "INTEGRATED",
+      "poses": [
+        "alert",
+        "stalk_a",
+        "passing",
+        "stalk_b"
+      ],
+      "missingPoses": [],
+      "pivotXY": [
+        0.52,
+        0.81
+      ],
+      "spriteCount": 4,
+      "artisticallyApproved": false
+    },
+    {
+      "id": "stompy",
+      "manifest": "data/stompy-art.v128.json",
+      "world": "sevastopol",
+      "status": "INTEGRATED",
+      "poses": [
+        "alert",
+        "stalk_a",
+        "stalk_b"
+      ],
+      "missingPoses": [
+        "passing"
+      ],
+      "pivotXY": [
+        0.55,
+        0.75
+      ],
+      "spriteCount": 3,
+      "artisticallyApproved": false
+    }
+  ],
+  "runtime": [
+    "prototype/film-creatures.mjs",
+    "prototype/film-creature-loader.mjs",
+    "prototype/franchise-art.mjs",
+    "prototype/world-render.mjs"
+  ],
+  "status": "INTEGRATED",
+  "fidelityStatus": "pending_art_approval",
+  "certified1to1Assets": 0,
+  "notes": [
+    "East authored views plus west mirror only; other directions are not supplied.",
+    "Cosmetic motion uses actual displacement and pauses with the simulation; it never adds saved fields.",
+    "Incomplete pose sets use available poses and alert, without inventing image files.",
+    "Big Chap remains missing after explicit generation rejection; runtime uses a procedural prototype silhouette.",
+    "Stompy is not Big Chap: its fallback shares only generic procedural shape until the matching sprite loads."
+  ],
+  "sprites": [
+    {
+      "entity": "xeno_runner_1992",
+      "pose": "alert",
+      "path": "assets/enemies/xeno_runner/alien3_1992/alert.png",
+      "master": "masters/xeno_runner/v128/alert.png",
+      "facing": "east",
+      "projection": "authored_oblique",
+      "sizePx": [
+        768,
+        768
+      ],
+      "masterSizePx": [
+        1254,
+        1254
+      ],
+      "pivotXY": [
+        0.36,
+        0.74
+      ],
+      "requestedPivotXY": [
+        0.5,
+        0.68
+      ],
+      "visibleBoundingBoxPx": [
+        10,
+        175,
+        734,
+        577
+      ],
+      "masterVisibleBoundingBoxPx": [
+        17,
+        285,
+        1199,
+        943
+      ],
+      "boundingBoxThreshold": 64,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "sha256": "f4f46b211fabdce51a477a82a76161dedd1e75bc40525b43f22dc097ea6e2089",
+      "masterSha256": "df398bc27fd01ea812ba70673b82c8b99751f67ddd00f587bcf6276947434973",
+      "quality": "generated_prototype_art",
+      "status": "INTEGRATED",
+      "artisticallyApproved": false,
+      "runtimeStatus": "integrated_v128"
+    },
+    {
+      "entity": "xeno_runner_1992",
+      "pose": "stalk_a",
+      "path": "assets/enemies/xeno_runner/alien3_1992/stalk_a.png",
+      "master": "masters/xeno_runner/v128/stalk_a.png",
+      "facing": "east",
+      "projection": "authored_oblique",
+      "sizePx": [
+        768,
+        768
+      ],
+      "masterSizePx": [
+        1254,
+        1254
+      ],
+      "pivotXY": [
+        0.36,
+        0.74
+      ],
+      "requestedPivotXY": [
+        0.5,
+        0.68
+      ],
+      "visibleBoundingBoxPx": [
+        21,
+        169,
+        757,
+        569
+      ],
+      "masterVisibleBoundingBoxPx": [
+        34,
+        277,
+        1235,
+        929
+      ],
+      "boundingBoxThreshold": 64,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "sha256": "8eb07aa5ead63fa64680520cf34160139611acb1ac50585cd20b8239980dc415",
+      "masterSha256": "9954e304e54ba72929698f59fafa6e229969bf8f4dfbd361829b73e6cfe54bf9",
+      "quality": "generated_prototype_art",
+      "status": "INTEGRATED",
+      "artisticallyApproved": false,
+      "runtimeStatus": "integrated_v128"
+    },
+    {
+      "pose": "alert",
+      "master": "masters/xeno_protomorph/v128/alert.png",
+      "path": "assets/enemies/xeno_protomorph/covenant_2017/alert.png",
+      "generatedSource": "generated_images/exec-e8de5db7-4074-4436-80ad-b3465c93b9a2.png",
+      "masterSha256": "b74710514920afc881626f263b52017a64949c447e56510058a2a536ba7faeca",
+      "sha256": "081bd35edf321a259f5ca76c11aa0f62b6f2962b624ce18ce4a4fdeef8f101fd",
+      "sourceSizePx": [
+        1254,
+        1254
+      ],
+      "sizePx": [
+        768,
+        768
+      ],
+      "alphaBoundsPx": [
+        23,
+        59,
+        620,
+        648
+      ],
+      "transparentPixels": 479217,
+      "footExtremaEstimatePx": [
+        {
+          "x": 306.5882352941176,
+          "y": 648
+        },
+        {
+          "x": 521.8028169014085,
+          "y": 609
+        }
+      ],
+      "estimatedPivotXY": [
+        0.539317091273129,
+        0.818359375
+      ],
+      "artStatus": "DRAWN",
+      "onePosePerFile": true,
+      "prompt": "Create one original painted HD 2D game sprite of the adult Protomorph Xenomorph specifically from Alien: Covenant (2017), using that film creature's anatomy, not the ridged-headed Warrior from Aliens (1986). Full creature including entire long tail, hands and feet within the image, no cropped parts. Smooth elongated domed head, lean muscular organic black-grey body, long non-human limbs and high angular haunches, long sinewy arms, slender elongated torso with exposed anatomical rib structure, long segmented tail curling behind, physical proportions and animal movement characteristic of Covenant's adult Xenomorph. This is the ALERT standing pose for a top-down three-quarter 2D game. Orthographic camera looking down at roughly 35 degrees, creature faces east (screen right), visibly see its back and upper head, grounded alert stance with both feet planted, arms slightly bent beside the body. Entire body centered around canvas position x0.5 y0.5, foot contact anchor x0.5 y0.68, generous clear padding around tail. Single isolated sprite on transparent background, soft neutral top-left light, clearly legible silhouette and subtle material detail; no scenery, no floor, no shadow plane, no text, no labels, no border, no extra characters. It must remain a new game illustration, not a film frame. Square composition.",
+      "inputReference": null,
+      "direction": "east",
+      "view": "oblique_3_4_lateral_bias",
+      "pivotXY": [
+        0.52,
+        0.81
+      ],
+      "animationStatus": "draft_pose_requires_animation_review",
+      "runtimeStatus": "integrated_v128",
+      "status": "INTEGRATED",
+      "artisticallyApproved": false
+    },
+    {
+      "pose": "stalk_a",
+      "master": "masters/xeno_protomorph/v128/stalk_a.png",
+      "path": "assets/enemies/xeno_protomorph/covenant_2017/stalk_a.png",
+      "generatedSource": "generated_images/exec-4e628eb1-4446-46fa-b338-64f8838cfc29.png",
+      "masterSha256": "54e6a213d05b2f28fedd27581bb93a5eac8139ea2fede0cc344b7ceb5fdebb7c",
+      "sha256": "a338454abfe11a5e0abb82f2672c571a20be64bf6524374d172c441f201869e2",
+      "sourceSizePx": [
+        1254,
+        1254
+      ],
+      "sizePx": [
+        768,
+        768
+      ],
+      "alphaBoundsPx": [
+        25,
+        58,
+        705,
+        624
+      ],
+      "transparentPixels": 470018,
+      "footExtremaEstimatePx": [
+        {
+          "x": 193.86813186813185,
+          "y": 624
+        },
+        {
+          "x": 607.8018867924528,
+          "y": 605
+        }
+      ],
+      "estimatedPivotXY": [
+        0.5219205850654848,
+        0.8001302083333334
+      ],
+      "artStatus": "DRAWN",
+      "onePosePerFile": true,
+      "prompt": "Edit the provided Protomorph Xenomorph from Alien: Covenant (2017) into ONE following locomotion pose for the same HD 2D game sprite animation. Preserve this exact creature identity, smooth domed head, elongated limb proportions, rib anatomy, long intact tail, materials, neutral lighting, same east-facing oblique camera, same canvas framing and same creature scale. It must remain Covenant's Protomorph, not the Aliens (1986) Warrior. Whole body, hands, feet and complete tail inside the frame. Transparent background, one sprite, no floor, no shadow plane, no text. Keep pelvis and head at the same canvas location as the base, move only joints for the requested single step. First deliberate stalking step: left leg (near camera) advances towards screen right, left knee bent, right leg extends behind to screen left, right arm swings forward and left arm back. Shoulders slightly forward. Tail balances behind without changing its length.",
+      "inputReference": "masters/xeno_protomorph/v128/alert.png",
+      "direction": "east",
+      "view": "oblique_3_4_lateral_bias",
+      "pivotXY": [
+        0.52,
+        0.81
+      ],
+      "animationStatus": "draft_pose_requires_animation_review",
+      "runtimeStatus": "integrated_v128",
+      "status": "INTEGRATED",
+      "artisticallyApproved": false
+    },
+    {
+      "pose": "passing",
+      "master": "masters/xeno_protomorph/v128/passing.png",
+      "path": "assets/enemies/xeno_protomorph/covenant_2017/passing.png",
+      "generatedSource": "generated_images/exec-a9ee7f5f-e1c7-4ab1-ae00-c73060b79dbe.png",
+      "masterSha256": "d85b0216e9c69db0bbb0111272feff0eb10abfeeb1e9bf94c29213fd678d9551",
+      "sha256": "0bc6c60faaf35c5ffb91e14eda5e9e115baf3f520b19267004d7a0ca11ae4bf8",
+      "sourceSizePx": [
+        1254,
+        1254
+      ],
+      "sizePx": [
+        768,
+        768
+      ],
+      "alphaBoundsPx": [
+        25,
+        58,
+        633,
+        638
+      ],
+      "transparentPixels": 482994,
+      "footExtremaEstimatePx": [
+        {
+          "x": 302.64092664092664,
+          "y": 638
+        },
+        {
+          "x": 486.35,
+          "y": 586
+        }
+      ],
+      "estimatedPivotXY": [
+        0.5136659678651866,
+        0.796875
+      ],
+      "artStatus": "DRAWN",
+      "onePosePerFile": true,
+      "prompt": "Edit the provided Protomorph Xenomorph from Alien: Covenant (2017) into ONE following locomotion pose for the same HD 2D game sprite animation. Preserve this exact creature identity, smooth domed head, elongated limb proportions, rib anatomy, long intact tail, materials, neutral lighting, same east-facing oblique camera, same canvas framing and same creature scale. It must remain Covenant's Protomorph, not the Aliens (1986) Warrior. Whole body, hands, feet and complete tail inside the frame. Transparent background, one sprite, no floor, no shadow plane, no text. Keep pelvis and head at the same canvas location as the base, move only joints for the requested single step. Mid-step passing position between the two opposing steps: rear leg swings forward under the pelvis, knees closer beneath torso, weight on the planted leg, arms halfway through their counter-swing. Do not copy the alert stationary stance. Keep the same head, pelvis position and total size.",
+      "inputReference": "masters/xeno_protomorph/v128/alert.png",
+      "direction": "east",
+      "view": "oblique_3_4_lateral_bias",
+      "pivotXY": [
+        0.52,
+        0.81
+      ],
+      "animationStatus": "draft_pose_requires_animation_review",
+      "runtimeStatus": "integrated_v128",
+      "status": "INTEGRATED",
+      "artisticallyApproved": false
+    },
+    {
+      "pose": "stalk_b",
+      "master": "masters/xeno_protomorph/v128/stalk_b.png",
+      "path": "assets/enemies/xeno_protomorph/covenant_2017/stalk_b.png",
+      "generatedSource": "generated_images/exec-70b95d29-2eea-4b12-8568-8bed20b9eb46.png",
+      "masterSha256": "c4a25e9a84fd2713fbfdffb40d89ec64fcaf3e7d7b27d5788fc75c04b60c5f88",
+      "sha256": "b531f639d0fb94a3d950ef11895a1e6e6b2c64e5f20c79dd4490b3329b871221",
+      "sourceSizePx": [
+        1254,
+        1254
+      ],
+      "sizePx": [
+        768,
+        768
+      ],
+      "alphaBoundsPx": [
+        24,
+        58,
+        691,
+        638
+      ],
+      "transparentPixels": 474291,
+      "footExtremaEstimatePx": [
+        {
+          "x": 172.99305555555554,
+          "y": 638
+        },
+        {
+          "x": 588.3659420289855,
+          "y": 596
+        }
+      ],
+      "estimatedPivotXY": [
+        0.4956764307191022,
+        0.8033854166666666
+      ],
+      "artStatus": "DRAWN",
+      "onePosePerFile": true,
+      "prompt": "Edit the provided Protomorph Xenomorph from Alien: Covenant (2017) into ONE following locomotion pose for the same HD 2D game sprite animation. Preserve this exact creature identity, smooth domed head, elongated limb proportions, rib anatomy, long intact tail, materials, neutral lighting, same east-facing oblique camera, same canvas framing and same creature scale. It must remain Covenant's Protomorph, not the Aliens (1986) Warrior. Whole body, hands, feet and complete tail inside the frame. Transparent background, one sprite, no floor, no shadow plane, no text. Keep pelvis and head at the same canvas location as the base, move only joints for the requested single step. Opposite deliberate stalking step: right leg (far camera) advances towards screen right, right knee bent, left leg extends behind to screen left, left arm swings forward and right arm back. It is the inverse limb phase of stalk_a, NOT a horizontal mirror: the head still faces screen right. Tail balances behind without changing length.",
+      "inputReference": "masters/xeno_protomorph/v128/alert.png",
+      "direction": "east",
+      "view": "oblique_3_4_lateral_bias",
+      "pivotXY": [
+        0.52,
+        0.81
+      ],
+      "animationStatus": "opposite_stride_not_achieved",
+      "runtimeStatus": "integrated_v128",
+      "status": "INTEGRATED",
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_stompy_2014",
+      "pose": "alert",
+      "path": "assets/enemies/xeno_stompy/isolation_2014/alert.png",
+      "master": "masters/xeno_stompy/v128/alert.png",
+      "sizePx": [
+        768,
+        768
+      ],
+      "masterSizePx": [
+        1254,
+        1254
+      ],
+      "sha256": "e798b64bf268ba5bed139f3c9eaf46a5aadcf1ab0de54e2ab904bf5b62f80197",
+      "masterSha256": "e79626f3bb9072211844103db451b2519973e3b6e0f85cb8a023ec2bb50de2a4",
+      "pivotXY": [
+        0.55,
+        0.75
+      ],
+      "visibleBoundingBoxPx": [
+        163,
+        203,
+        544,
+        579
+      ],
+      "quality": "generated_prototype_art",
+      "artisticallyApproved": false,
+      "status": "INTEGRATED",
+      "runtimeStatus": "integrated_v128"
+    },
+    {
+      "entity": "xeno_stompy_2014",
+      "pose": "stalk_a",
+      "path": "assets/enemies/xeno_stompy/isolation_2014/stalk_a.png",
+      "master": "masters/xeno_stompy/v128/stalk_a.png",
+      "sizePx": [
+        768,
+        768
+      ],
+      "masterSizePx": [
+        1254,
+        1254
+      ],
+      "sha256": "316f59cf2b78de4dcdffebb50a8bbb878ae34664c90112051fb621b4cbe2ffbe",
+      "masterSha256": "a104406379b21c8eb47635ea2971bbca0e9de68a795c9111b7e5a331c71d0b3d",
+      "pivotXY": [
+        0.55,
+        0.75
+      ],
+      "visibleBoundingBoxPx": [
+        68,
+        201,
+        580,
+        560
+      ],
+      "quality": "generated_prototype_art",
+      "artisticallyApproved": false,
+      "status": "INTEGRATED",
+      "runtimeStatus": "integrated_v128"
+    },
+    {
+      "entity": "xeno_stompy_2014",
+      "pose": "stalk_b",
+      "path": "assets/enemies/xeno_stompy/isolation_2014/stalk_b.png",
+      "master": "masters/xeno_stompy/v128/stalk_b.png",
+      "sizePx": [
+        768,
+        768
+      ],
+      "masterSizePx": [
+        1254,
+        1254
+      ],
+      "sha256": "35335c335829e258253d6d3a0c00a8844279baf65bcbd5d0a81483de1721edf7",
+      "masterSha256": "9fa818f2ee50ac5c6e707de07d69fa57fdad34915922b58ce679be17244e2665",
+      "pivotXY": [
+        0.55,
+        0.75
+      ],
+      "visibleBoundingBoxPx": [
+        141,
+        201,
+        580,
+        566
+      ],
+      "quality": "generated_prototype_art",
+      "artisticallyApproved": false,
+      "status": "INTEGRATED",
+      "runtimeStatus": "integrated_v128"
+    }
+  ],
+  "browserReview": {
+    "status": "technical_render_inspected",
+    "browser": "Chromium156 headless",
+    "scope": "nine poses, four expedition renderer fixtures, save unchanged, no JS/HTTP errors",
+    "report": "data/film-creatures-render.v128.json",
+    "captures": [
+      "docs/art/film-creature-poses-v128.png",
+      "docs/art/stompy-in-game-v128.png"
+    ],
+    "human1to1Approval": false
+  }
+}

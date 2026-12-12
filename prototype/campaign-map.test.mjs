@@ -6,8 +6,8 @@ import {META_MISSIONS} from "./meta.mjs";
 
 const read = name => readFileSync(new URL("./" + name, import.meta.url), "utf8");
 
-// BL-COH-06b: a chosen sector launches the matching Survie or Operation.
-test("every campaign-map entry launches an existing Survie or Operation contract", () => {
+// BL-COH-06b: a chosen sector launches the matching Survie, Operation or Hunt.
+test("every campaign-map entry launches an existing Survie, Operation or Hunt contract", () => {
   const html = read("accueil.html");
   const campaign = html.slice(html.indexOf('id="campaign"'), html.indexOf("</ul>", html.indexOf('id="campaign"')));
   const contracts = [...campaign.matchAll(/href="\.\/index\.html\?contrat=([a-z0-9_]+)"/g)].map(m => m[1]);
@@ -17,7 +17,7 @@ test("every campaign-map entry launches an existing Survie or Operation contract
   const index = read("index.html");
   for (const id of contracts) {
     const group = index.slice(0, index.indexOf(`value="${id}"`)).lastIndexOf("<optgroup label=");
-    assert.match(index.slice(group, group + 40), /Survie|Opérations/, id + " is a ranked mode");
+    assert.match(index.slice(group, group + 40), /Survie|Opérations|Chasse/, id + " is a ranked mode");
   }
 });
 

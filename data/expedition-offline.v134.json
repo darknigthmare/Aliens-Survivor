@@ -1,0 +1,189 @@
+{
+  "version": "1.34",
+  "startedAt": "2026-12-12T09:31:18.540Z",
+  "viewports": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "controls": "keyboard and mouse",
+      "captures": [
+        "/tmp/hadley-v134-offline-1440x900-level.png",
+        "/tmp/hadley-v134-offline-1440x900-drop.png",
+        "/tmp/hadley-v134-offline-1440x900-map.png",
+        "/tmp/hadley-v134-offline-1440x900-chest.png",
+        "/tmp/hadley-v134-offline-1440x900-recipes.png",
+        "/tmp/hadley-v134-offline-1440x900-hold.png",
+        "/tmp/hadley-v134-offline-1440x900-complete.png",
+        "/tmp/hadley-v134-offline-1440x900-lost.png"
+      ],
+      "syntheticPadNavigation": "PASS",
+      "chest": {
+        "eliteKills": 1,
+        "level": 5,
+        "xp": 17,
+        "levelChoices": 3,
+        "mappedUntilClaimed": true,
+        "cancelledWithoutConsumption": true,
+        "pendingSavedAndRestored": true,
+        "evolutions": [
+          "fan"
+        ]
+      },
+      "extraction": {
+        "waitedForInteraction": true,
+        "savedActiveSeconds": 1.6166666666666663,
+        "resumed": true,
+        "interrupted": true,
+        "interruptionToast": true,
+        "warningAndFinaleObserved": false,
+        "secondHoldSeconds": 30,
+        "clockFixtureSeconds": 29,
+        "credits": 360,
+        "expeditionSerial": 1,
+        "reloadIdempotent": true,
+        "progressionUnchanged": true
+      },
+      "defeat": {
+        "oneTickBeforeEvacuation": true,
+        "health": 0,
+        "hold": 0,
+        "credits": 180,
+        "expeditionSerial": 2,
+        "reloadIdempotent": true,
+        "progressionUnchanged": true
+      },
+      "status": "PASS"
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "controls": "touch",
+      "captures": [
+        "/tmp/hadley-v134-offline-390x844-level.png",
+        "/tmp/hadley-v134-offline-390x844-drop.png",
+        "/tmp/hadley-v134-offline-390x844-map.png",
+        "/tmp/hadley-v134-offline-390x844-chest.png",
+        "/tmp/hadley-v134-offline-390x844-recipes.png",
+        "/tmp/hadley-v134-offline-390x844-hold.png",
+        "/tmp/hadley-v134-offline-390x844-complete.png",
+        "/tmp/hadley-v134-offline-390x844-lost.png"
+      ],
+      "chest": {
+        "eliteKills": 1,
+        "level": 5,
+        "xp": 17,
+        "levelChoices": 3,
+        "mappedUntilClaimed": true,
+        "cancelledWithoutConsumption": true,
+        "pendingSavedAndRestored": true,
+        "evolutions": [
+          "fan"
+        ]
+      },
+      "extraction": {
+        "waitedForInteraction": true,
+        "savedActiveSeconds": 1.1666666666666679,
+        "resumed": true,
+        "interrupted": true,
+        "interruptionToast": true,
+        "warningAndFinaleObserved": false,
+        "secondHoldSeconds": 30,
+        "clockFixtureSeconds": 29,
+        "credits": 360,
+        "expeditionSerial": 1,
+        "reloadIdempotent": true,
+        "progressionUnchanged": true
+      },
+      "defeat": {
+        "oneTickBeforeEvacuation": true,
+        "health": 0,
+        "hold": 0,
+        "credits": 180,
+        "expeditionSerial": 2,
+        "reloadIdempotent": true,
+        "progressionUnchanged": true
+      },
+      "status": "PASS"
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "controls": "touch",
+      "captures": [
+        "/tmp/hadley-v134-offline-844x390-level.png",
+        "/tmp/hadley-v134-offline-844x390-drop.png",
+        "/tmp/hadley-v134-offline-844x390-map.png",
+        "/tmp/hadley-v134-offline-844x390-chest.png",
+        "/tmp/hadley-v134-offline-844x390-recipes.png",
+        "/tmp/hadley-v134-offline-844x390-hold.png",
+        "/tmp/hadley-v134-offline-844x390-complete.png",
+        "/tmp/hadley-v134-offline-844x390-lost.png"
+      ],
+      "chest": {
+        "eliteKills": 1,
+        "level": 5,
+        "xp": 17,
+        "levelChoices": 3,
+        "mappedUntilClaimed": true,
+        "cancelledWithoutConsumption": true,
+        "pendingSavedAndRestored": true,
+        "evolutions": [
+          "fan"
+        ]
+      },
+      "extraction": {
+        "waitedForInteraction": true,
+        "savedActiveSeconds": 0.8000000000000012,
+        "resumed": true,
+        "interrupted": true,
+        "interruptionToast": true,
+        "warningAndFinaleObserved": false,
+        "secondHoldSeconds": 30,
+        "clockFixtureSeconds": 29,
+        "credits": 360,
+        "expeditionSerial": 1,
+        "reloadIdempotent": true,
+        "progressionUnchanged": true
+      },
+      "defeat": {
+        "oneTickBeforeEvacuation": true,
+        "health": 0,
+        "hold": 0,
+        "credits": 180,
+        "expeditionSerial": 2,
+        "reloadIdempotent": true,
+        "progressionUnchanged": true
+      },
+      "status": "PASS"
+    }
+  ],
+  "sourceHashes": {},
+  "errors": [],
+  "command": "node scripts/test_expedition_v134.cjs http://127.0.0.1:8765 /usr/bin/chromium --offline",
+  "scope": "Standalone Expedition HTML via HTTP, then network disconnected. Reloads use the in-game world selector. No direct file:// test.",
+  "method": [
+    "A fresh profile records a synthetic Recruit win in F86 via recordProgress. No legacy grants or bypass of menu gates.",
+    "A level 4 fixture grants damage 2, multishot 1 and XP one point below level 5. One elite with 1 HP is placed within reach. Its lethal hit, XP, level choice, chest and evolution are handled by the running game.",
+    "The saved expedition is moved to the landing pad just before 900 s. Further ordinary spawns and elites are deferred. The player starts evacuation, walks outside, then returns and restarts it.",
+    "The web desktop case waits the full 30 s of the second evacuation. Small viewports and standalone cases resume the active hold at 29 s using a clock fixture. Every case settles and reloads the completed save.",
+    "A second expedition resumes the checkpoint one tick before evacuation with 1 HP and a nearby hostile. No credits, receipt or terminal state are injected.",
+    "Playwright Chromium with touch emulation on the small viewports and a synthetic standard Gamepad API sample for desktop dialog navigation. No physical device or controller, human campaign, balancing, benchmark or artistic approval."
+  ],
+  "browser": "156.0.8078.79",
+  "bundle": {
+    "path": "/offline/Aliens-Survivor-Expeditions.html",
+    "sha256": "bc7f44bc3b5313640e21e012673a0485af9e53315eef07a55e80221a4574b450",
+    "bytes": 47841786,
+    "contexts": 12,
+    "externalRequests": []
+  },
+  "captures": 24,
+  "status": "PASS",
+  "finishedAt": "2026-12-12T09:32:33.712Z"
+}

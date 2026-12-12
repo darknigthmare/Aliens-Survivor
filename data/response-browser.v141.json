@@ -1,0 +1,3103 @@
+{
+  "version": "1.41",
+  "startedAt": "2026-12-12T13:31:48.624Z",
+  "mode": "web",
+  "entry": "http://127.0.0.1:8765/prototype/expedition.html?monde=hadley",
+  "command": "node scripts/test_response_v141.cjs http://127.0.0.1:8765 /usr/bin/chromium",
+  "method": [
+    "Hadley free exploration. Start with empty browser storage, recruit six through squad controls, board the APC and plot a convoy route on the map. Speed, formation, braking and new orders use real controls.",
+    "For isolated scenarios, the starting APC is parked near Sacha facing the medical post in a copy of the recruited save. The loader and housing scenarios use fresh states with only the on-foot starting position changed. A subsequent checkpoint moves the player from the housing station to the north airlock in the live alarm save.",
+    "No objective, treatment, delivery, evacuation or unlock is granted. Each scenario exercises a full document reload. Assertions inspect local saves with the normal decoder, HUD, modal controls and playfield geometry.",
+    "Desktop uses keyboard, mouse and emulated standard Gamepad API. Mobile uses Chromium touch emulation with CDP for held controls. Native driver selection uses Playwright selectOption. No game code is replaced.",
+    "Served modules are checked against local SHA-256 digests.",
+    "Headless Chromium. No physical device or human playtest, performance benchmark, audible output assessment or artistic approval."
+  ],
+  "screens": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "reducedMotion": false,
+      "controls": "keyboard, mouse and emulated standard gamepad",
+      "captures": [
+        "/tmp/response-v141-web-1440x900-route-map.png",
+        "/tmp/response-v141-web-1440x900-route-orders.png",
+        "/tmp/response-v141-web-1440x900-route-manual.png",
+        "/tmp/response-v141-web-1440x900-route-escort.png",
+        "/tmp/response-v141-web-1440x900-route-leg2.png",
+        "/tmp/response-v141-web-1440x900-route-arrival.png",
+        "/tmp/response-v141-web-1440x900-route-confirmed.png",
+        "/tmp/response-v141-web-1440x900-route-edit.png",
+        "/tmp/response-v141-web-1440x900-patient.png",
+        "/tmp/response-v141-web-1440x900-medical-panel.png",
+        "/tmp/response-v141-web-1440x900-ambulance.png",
+        "/tmp/response-v141-web-1440x900-emergency-stop.png",
+        "/tmp/response-v141-web-1440x900-medical-transfer.png",
+        "/tmp/response-v141-web-1440x900-medical-done.png",
+        "/tmp/response-v141-web-1440x900-loader-guide.png",
+        "/tmp/response-v141-web-1440x900-works-map.png",
+        "/tmp/response-v141-web-1440x900-loader-stop1.png",
+        "/tmp/response-v141-web-1440x900-loader-carry1.png",
+        "/tmp/response-v141-web-1440x900-loader-fit1.png",
+        "/tmp/response-v141-web-1440x900-loader-stop2.png",
+        "/tmp/response-v141-web-1440x900-loader-carry2.png",
+        "/tmp/response-v141-web-1440x900-loader-fit2.png",
+        "/tmp/response-v141-web-1440x900-loader-stop3.png",
+        "/tmp/response-v141-web-1440x900-loader-carry3.png",
+        "/tmp/response-v141-web-1440x900-loader-fit3.png",
+        "/tmp/response-v141-web-1440x900-loader-complete.png",
+        "/tmp/response-v141-web-1440x900-housing-alert.png",
+        "/tmp/response-v141-web-1440x900-airlocks.png",
+        "/tmp/response-v141-web-1440x900-airlock-entry.png",
+        "/tmp/response-v141-web-1440x900-housing-map.png",
+        "/tmp/response-v141-web-1440x900-fan.png",
+        "/tmp/response-v141-web-1440x900-evacuation.png",
+        "/tmp/response-v141-web-1440x900-shelter.png"
+      ],
+      "requests": 3603,
+      "openings": 15,
+      "checkpoints": [
+        {
+          "reason": "Starting squad save. Only the parked APC is moved beside Sacha, facing the aid post.",
+          "tick": 93,
+          "zone": "lv426",
+          "player": [
+            1002,
+            447
+          ],
+          "sha256": "59f470b0863eb88bf7e4d8006c7c0bd876dae55089fefb8383121ea9ed3fb935"
+        },
+        {
+          "reason": "On foot by the unladen Power Loader.",
+          "tick": 0,
+          "zone": "lv426",
+          "player": [
+            1006.5,
+            452.55
+          ],
+          "sha256": "02a7464124ac789c870f743231d745869b1f997048a6781963f30e7d607bb58f"
+        },
+        {
+          "reason": "On foot by the housing emergency dispatch.",
+          "tick": 0,
+          "zone": "lv426",
+          "player": [
+            1054,
+            458
+          ],
+          "sha256": "fe4eb75188584937e1b1c08eabafd38deb6b2550d4980ff3f1c40e2d3553b974"
+        },
+        {
+          "reason": "Active alarm save. Move only the player to the outside of block A.",
+          "tick": 694,
+          "zone": "lv426",
+          "player": [
+            1200,
+            523
+          ],
+          "sha256": "47ca0c7a44f2826a45d1fae27e44ca3b17a660ad354a30fc78739537d31ca951"
+        }
+      ],
+      "restarts": [
+        {
+          "name": "Route at manual stop",
+          "before": 304,
+          "after": 304,
+          "seat": 0,
+          "zone": "lv426"
+        },
+        {
+          "name": "Moving convoy",
+          "before": 590,
+          "after": 590,
+          "seat": 0,
+          "zone": "lv426"
+        },
+        {
+          "name": "Convoy arrival",
+          "before": 1201,
+          "after": 1201,
+          "seat": 0,
+          "zone": "lv426"
+        },
+        {
+          "name": "Sacha aboard APC after emergency landing",
+          "before": 984,
+          "after": 984,
+          "seat": 0,
+          "zone": "lv426"
+        },
+        {
+          "name": "Patient handed over",
+          "before": 1510,
+          "after": 1510,
+          "seat": 0,
+          "zone": "lv426"
+        },
+        {
+          "name": "Loader carrying debris",
+          "before": 823,
+          "after": 823,
+          "seat": 2,
+          "zone": "lv426"
+        },
+        {
+          "name": "Debris cleared, generator connected, strut fitted",
+          "before": 2878,
+          "after": 2878,
+          "seat": 2,
+          "zone": "lv426"
+        },
+        {
+          "name": "Three housing links sealed",
+          "before": 694,
+          "after": 694,
+          "seat": -1,
+          "zone": "lv426"
+        },
+        {
+          "name": "Block A residents evacuating",
+          "before": 1545,
+          "after": 1545,
+          "seat": -1,
+          "zone": "block-a"
+        },
+        {
+          "name": "Two residents at shelter",
+          "before": 1974,
+          "after": 1974,
+          "seat": -1,
+          "zone": "block-a"
+        }
+      ],
+      "pad": [
+        4,
+        0,
+        0,
+        0,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "layout": {
+        "#mobilize": {
+          "x": 362,
+          "y": 150.765625,
+          "width": 234.40625,
+          "height": 51.015625,
+          "overflow": 0
+        },
+        "[data-order=\"rally\"]": {
+          "x": 706.796875,
+          "y": 424.921875,
+          "width": 371.203125,
+          "height": 40,
+          "overflow": 0
+        },
+        "#convoy-open": {
+          "x": 362,
+          "y": 338.859375,
+          "width": 234.1875,
+          "height": 51.015625,
+          "overflow": 0
+        },
+        "#route-summary": {
+          "x": 362,
+          "y": 311.703125,
+          "width": 161.015625,
+          "height": 17.015625,
+          "overflow": 0
+        },
+        "#convoy-map": {
+          "x": 362,
+          "y": 386.984375,
+          "width": 143.265625,
+          "height": 40,
+          "overflow": 0
+        },
+        "#chart": {
+          "x": 314.1875,
+          "y": 249.83428955078125,
+          "width": 811.625,
+          "height": 423,
+          "overflow": 0
+        },
+        "#chart-convoy-add": {
+          "x": 1045.4375,
+          "y": 679.890625,
+          "width": 80.375,
+          "height": 40,
+          "overflow": 0
+        },
+        "#chart-convoy-undo": {
+          "x": 965.046875,
+          "y": 679.890625,
+          "width": 72.390625,
+          "height": 40,
+          "overflow": 0
+        },
+        "#chart-convoy-done": {
+          "x": 1034.390625,
+          "y": 160.03125,
+          "width": 91.421875,
+          "height": 39.1875,
+          "overflow": 0
+        },
+        "[data-convoy-formation=\"left\"]": {
+          "x": 470.953125,
+          "y": 548.234375,
+          "width": 105.765625,
+          "height": 40,
+          "overflow": 0
+        },
+        "[data-convoy-speed=\"slow\"]": {
+          "x": 696.0625,
+          "y": 568.625,
+          "width": 125.1875,
+          "height": 40,
+          "overflow": 0
+        },
+        "[data-convoy=\"start\"]": {
+          "x": 362,
+          "y": 619.8125,
+          "width": 173.953125,
+          "height": 52.015625,
+          "overflow": 0
+        },
+        "#field-pause": {
+          "x": 290,
+          "y": 158.765625,
+          "width": 860,
+          "height": 582.453125,
+          "overflow": 0
+        },
+        "[data-convoy-formation=\"file\"]": {
+          "x": 362,
+          "y": 548.234375,
+          "width": 105.765625,
+          "height": 40,
+          "overflow": 0
+        },
+        "[data-convoy-speed=\"cruise\"]": {
+          "x": 824.4375,
+          "y": 568.625,
+          "width": 125.1875,
+          "height": 40,
+          "overflow": 0
+        },
+        "#map-convoy": {
+          "x": 625.453125,
+          "y": 701.515625,
+          "width": 74.1875,
+          "height": 32.78125,
+          "overflow": 0
+        },
+        "[data-convoy=\"cancel\"]": {
+          "x": 904.03125,
+          "y": 599.421875,
+          "width": 173.96875,
+          "height": 52.015625,
+          "overflow": 0
+        },
+        "#medevac-open": {
+          "x": 602.90625,
+          "y": 281.125,
+          "width": 234.1875,
+          "height": 51.015625,
+          "overflow": 0
+        },
+        "#medevac-summary": {
+          "x": 362,
+          "y": 391.53125,
+          "width": 147.140625,
+          "height": 17.015625,
+          "overflow": 0
+        },
+        "[data-medevac=\"load\"]": {
+          "x": 362,
+          "y": 468.40625,
+          "width": 716,
+          "height": 52.015625,
+          "overflow": 0
+        },
+        "[data-medevac=\"unload\"]": {
+          "x": 362,
+          "y": 468.40625,
+          "width": 716,
+          "height": 52.015625,
+          "overflow": 0
+        },
+        "#works-guide": {
+          "x": 843.8125,
+          "y": 338.859375,
+          "width": 234.1875,
+          "height": 51.015625,
+          "overflow": 0
+        },
+        "#colony-guide": {
+          "x": 602.90625,
+          "y": 338.859375,
+          "width": 234.1875,
+          "height": 51.015625,
+          "overflow": 0
+        }
+      },
+      "hud": {
+        "route-manual": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "route-escort": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "route-leg2": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "route-arrival": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "patient": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "ambulance": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "emergency-stop": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "medical-transfer": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "medical-done": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "loader-guide": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "loader-stop1": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "loader-carry1": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "loader-fit1": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "loader-stop2": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "loader-carry2": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "loader-fit2": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "loader-stop3": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "loader-carry3": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "loader-fit3": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "loader-complete": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "housing-alert": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "airlocks": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "airlock-entry": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "fan": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "evacuation": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "shelter": {
+          "overlaps": [],
+          "clipped": []
+        }
+      },
+      "convoy": {
+        "mapUndo": true,
+        "manualBrake": true,
+        "points": [
+          {
+            "zone": "lv426",
+            "x": 1040,
+            "y": 419.95652173913044
+          },
+          {
+            "zone": "lv426",
+            "x": 1079.8976982097186,
+            "y": 409.98209718670074
+          }
+        ],
+        "firstOrder": [
+          "left",
+          "slow"
+        ],
+        "resumed": {
+          "mode": "auto",
+          "points": [
+            {
+              "zone": "lv426",
+              "x": 1040,
+              "y": 419.95652173913044
+            },
+            {
+              "zone": "lv426",
+              "x": 1079.8976982097186,
+              "y": 409.98209718670074
+            }
+          ],
+          "index": 0,
+          "path": [
+            {
+              "zone": "lv426",
+              "x": 1040,
+              "y": 419.95652173913044
+            }
+          ],
+          "memberId": "marine",
+          "speed": "cruise",
+          "formation": "file",
+          "elapsed": 0,
+          "detours": 0,
+          "escort": {
+            "x": 1013.6386200208283,
+            "y": 439.64161268882975,
+            "zone": "lv426",
+            "vx": 10.543498141396832,
+            "vy": -7.567045890312792,
+            "heading": -0.6225052253030012,
+            "state": "close"
+          }
+        },
+        "arrival": {
+          "mode": "arrived",
+          "points": [
+            {
+              "zone": "lv426",
+              "x": 1040,
+              "y": 419.95652173913044
+            },
+            {
+              "zone": "lv426",
+              "x": 1079.8976982097186,
+              "y": 409.98209718670074
+            }
+          ],
+          "index": 2,
+          "path": [],
+          "memberId": "marine",
+          "speed": "cruise",
+          "formation": "file",
+          "elapsed": 0,
+          "detours": 0,
+          "escort": {
+            "x": 1068.0901629786915,
+            "y": 412.8632748090585,
+            "zone": "lv426",
+            "vx": -0.00007609381725615094,
+            "vy": 0.000018267028991658663,
+            "heading": -0.23934025647650858,
+            "state": "close"
+          }
+        },
+        "distance": 1.1540035359410201
+      },
+      "medicalSetup": {
+        "x": 1033,
+        "y": 464,
+        "heading": -2.5702551737561663
+      },
+      "stops": [
+        {
+          "kind": "apc",
+          "before": 14.133333333333317,
+          "after": 0,
+          "pos": "Destination · 3 m"
+        },
+        {
+          "kind": "loader",
+          "before": 4.2,
+          "after": 0,
+          "pos": "Destination · 2 m"
+        },
+        {
+          "kind": "loader",
+          "before": 2.7300000000000004,
+          "after": 0,
+          "pos": "Destination · 2 m"
+        },
+        {
+          "kind": "loader",
+          "before": 4.2,
+          "after": 0,
+          "pos": "Destination · 2 m"
+        },
+        {
+          "kind": "loader",
+          "before": 2.7300000000000004,
+          "after": 0,
+          "pos": "Destination · 2 m"
+        },
+        {
+          "kind": "loader",
+          "before": 4.2,
+          "after": 0,
+          "pos": "Destination · 2 m"
+        },
+        {
+          "kind": "loader",
+          "before": 2.7300000000000004,
+          "after": 0,
+          "pos": "Destination · 2 m"
+        }
+      ],
+      "medevac": {
+        "loaded": {
+          "sacha": {
+            "x": 1033,
+            "y": 464
+          },
+          "care": 0,
+          "done": false,
+          "phase": "aboard",
+          "patient": "sacha",
+          "carriers": [],
+          "x": 1033,
+          "y": 464,
+          "heading": -2.5702551737561663,
+          "elapsed": 0,
+          "stability": 100
+        },
+        "emergencyDrop": {
+          "sacha": {
+            "x": 1035.1495114254712,
+            "y": 460.65631556037823
+          },
+          "care": 0,
+          "done": false,
+          "phase": "carry",
+          "patient": "sacha",
+          "carriers": [],
+          "x": 1035.1495114254712,
+          "y": 460.65631556037823,
+          "heading": -2.80469793720874,
+          "elapsed": 0,
+          "stability": 100
+        },
+        "secondLoad": {
+          "sacha": {
+            "x": 1033,
+            "y": 464
+          },
+          "care": 0,
+          "done": false,
+          "phase": "aboard",
+          "patient": "sacha",
+          "carriers": [],
+          "x": 1033,
+          "y": 464,
+          "heading": -2.5702551737561663,
+          "elapsed": 0,
+          "stability": 100
+        },
+        "done": {
+          "sacha": {
+            "x": 1019,
+            "y": 455
+          },
+          "care": 100,
+          "done": true,
+          "phase": "idle",
+          "patient": "",
+          "carriers": [],
+          "x": 1019,
+          "y": 455,
+          "heading": 0,
+          "elapsed": 0,
+          "stability": 100
+        },
+        "apc": {
+          "kind": "apc",
+          "zone": "lv426",
+          "x": 1021.3220126906235,
+          "y": 456.49272244397145,
+          "heading": -2.5702551737561663,
+          "speed": 0,
+          "airborne": false,
+          "cooldown": 0,
+          "flash": 0,
+          "maintenance": {
+            "fuel": 99.82086594982074,
+            "drive": 99.92834637992831,
+            "steering": 100
+          }
+        }
+      },
+      "works": {
+        "interruptedFirstFit": true,
+        "jobs": [
+          {
+            "name": "Décombres",
+            "gripX": 1037.9178333333325,
+            "fitX": 1048.963416666654,
+            "completed": {
+              "index": 1,
+              "phase": "ready",
+              "method": "",
+              "elapsed": 0,
+              "powered": false,
+              "braced": false,
+              "driven": 1
+            }
+          },
+          {
+            "name": "Générateur",
+            "gripX": 1056.6512499999826,
+            "fitX": 1068.1973333333035,
+            "completed": {
+              "index": 2,
+              "phase": "ready",
+              "method": "",
+              "elapsed": 0,
+              "powered": true,
+              "braced": false,
+              "driven": 2
+            }
+          },
+          {
+            "name": "Étai",
+            "gripX": 1076.3051666666317,
+            "fitX": 1086.8957499999538,
+            "completed": {
+              "index": 3,
+              "phase": "complete",
+              "method": "",
+              "elapsed": 0,
+              "powered": true,
+              "braced": true,
+              "driven": 3
+            }
+          }
+        ],
+        "final": {
+          "index": 3,
+          "phase": "complete",
+          "method": "",
+          "elapsed": 0,
+          "powered": true,
+          "braced": true,
+          "driven": 3
+        }
+      },
+      "colony": {
+        "alert": {
+          "phase": "alert",
+          "locks": [
+            false,
+            false,
+            false
+          ],
+          "isolated": false,
+          "elapsed": 0.3,
+          "post": {
+            "heat": 48,
+            "pressure": 88
+          },
+          "blocks": [
+            {
+              "heat": 90,
+              "pressure": 100,
+              "damage": 16,
+              "fan": false,
+              "treated": false,
+              "released": false,
+              "people": [
+                {
+                  "x": 41,
+                  "y": 11.67,
+                  "heading": 3.141592653589793,
+                  "stride": 0,
+                  "moving": false,
+                  "via": null,
+                  "repath": 0,
+                  "leg": 0
+                },
+                {
+                  "x": 41,
+                  "y": 13.67,
+                  "heading": 3.141592653589793,
+                  "stride": 0,
+                  "moving": false,
+                  "via": null,
+                  "repath": 0,
+                  "leg": 0
+                }
+              ]
+            },
+            {
+              "heat": 7,
+              "pressure": 52,
+              "damage": 0,
+              "fan": false,
+              "treated": false,
+              "released": false,
+              "people": [
+                {
+                  "x": 18,
+                  "y": 35,
+                  "heading": 3.141592653589793,
+                  "stride": 0,
+                  "moving": false,
+                  "via": null,
+                  "repath": 0,
+                  "leg": 0
+                },
+                {
+                  "x": 18,
+                  "y": 37,
+                  "heading": 3.141592653589793,
+                  "stride": 0,
+                  "moving": false,
+                  "via": null,
+                  "repath": 0,
+                  "leg": 0
+                }
+              ]
+            },
+            {
+              "heat": 0,
+              "pressure": 10,
+              "damage": 16,
+              "fan": false,
+              "treated": false,
+              "released": false,
+              "people": [
+                {
+                  "x": 31,
+                  "y": 27,
+                  "heading": 3.141592653589793,
+                  "stride": 0,
+                  "moving": false,
+                  "via": null,
+                  "repath": 0,
+                  "leg": 0
+                },
+                {
+                  "x": 31,
+                  "y": 29,
+                  "heading": 3.141592653589793,
+                  "stride": 0,
+                  "moving": false,
+                  "via": null,
+                  "repath": 0,
+                  "leg": 0
+                }
+              ]
+            }
+          ]
+        },
+        "isolated": [
+          true,
+          true,
+          true
+        ],
+        "fan": {
+          "heat": 100,
+          "pressure": 100,
+          "damage": 28,
+          "fan": true,
+          "treated": false,
+          "released": false,
+          "people": [
+            {
+              "x": 41,
+              "y": 11.67,
+              "heading": 3.141592653589793,
+              "stride": 0,
+              "moving": false,
+              "via": null,
+              "repath": 0,
+              "leg": 0
+            },
+            {
+              "x": 41,
+              "y": 13.67,
+              "heading": 3.141592653589793,
+              "stride": 0,
+              "moving": false,
+              "via": null,
+              "repath": 0,
+              "leg": 0
+            }
+          ]
+        },
+        "evacuating": {
+          "heat": 0,
+          "pressure": 100,
+          "damage": 28,
+          "fan": true,
+          "treated": false,
+          "released": true,
+          "people": [
+            {
+              "x": 38.30932645273896,
+              "y": 11.894222795605113,
+              "heading": 3.058451421701342,
+              "stride": 19.399999999997124,
+              "moving": true,
+              "via": null,
+              "repath": 0,
+              "leg": 0
+            },
+            {
+              "x": 38.51860106197032,
+              "y": 13.46321675516422,
+              "heading": -3.0584514217013625,
+              "stride": 14.779999999998337,
+              "moving": true,
+              "via": null,
+              "repath": 0,
+              "leg": 0
+            }
+          ]
+        },
+        "evacuated": {
+          "heat": 0,
+          "pressure": 100,
+          "damage": 28,
+          "fan": true,
+          "treated": false,
+          "released": true,
+          "people": [
+            {
+              "x": 29.000285731856913,
+              "y": 3.066634017564903,
+              "heading": -1.5750843783947832,
+              "stride": 35.19999999999114,
+              "moving": false,
+              "via": null,
+              "repath": 0,
+              "leg": 2
+            },
+            {
+              "x": 29.000459922997255,
+              "y": 3.049850171335178,
+              "heading": -1.5800221716796092,
+              "stride": 34.759999999992544,
+              "moving": false,
+              "via": null,
+              "repath": 0,
+              "leg": 2
+            }
+          ]
+        },
+        "safe": 2,
+        "remaining": 4
+      },
+      "status": "PASS"
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "reducedMotion": true,
+      "controls": "touch",
+      "captures": [
+        "/tmp/response-v141-web-390x844-route-map.png",
+        "/tmp/response-v141-web-390x844-route-orders.png",
+        "/tmp/response-v141-web-390x844-route-manual.png",
+        "/tmp/response-v141-web-390x844-route-escort.png",
+        "/tmp/response-v141-web-390x844-route-leg2.png",
+        "/tmp/response-v141-web-390x844-route-arrival.png",
+        "/tmp/response-v141-web-390x844-route-confirmed.png",
+        "/tmp/response-v141-web-390x844-route-edit.png",
+        "/tmp/response-v141-web-390x844-patient.png",
+        "/tmp/response-v141-web-390x844-medical-panel.png",
+        "/tmp/response-v141-web-390x844-ambulance.png",
+        "/tmp/response-v141-web-390x844-emergency-stop.png",
+        "/tmp/response-v141-web-390x844-medical-transfer.png",
+        "/tmp/response-v141-web-390x844-medical-done.png",
+        "/tmp/response-v141-web-390x844-loader-guide.png",
+        "/tmp/response-v141-web-390x844-works-map.png",
+        "/tmp/response-v141-web-390x844-loader-stop1.png",
+        "/tmp/response-v141-web-390x844-loader-carry1.png",
+        "/tmp/response-v141-web-390x844-loader-fit1.png",
+        "/tmp/response-v141-web-390x844-loader-stop2.png",
+        "/tmp/response-v141-web-390x844-loader-carry2.png",
+        "/tmp/response-v141-web-390x844-loader-fit2.png",
+        "/tmp/response-v141-web-390x844-loader-stop3.png",
+        "/tmp/response-v141-web-390x844-loader-carry3.png",
+        "/tmp/response-v141-web-390x844-loader-fit3.png",
+        "/tmp/response-v141-web-390x844-loader-complete.png",
+        "/tmp/response-v141-web-390x844-housing-alert.png",
+        "/tmp/response-v141-web-390x844-airlocks.png",
+        "/tmp/response-v141-web-390x844-airlock-entry.png",
+        "/tmp/response-v141-web-390x844-housing-map.png",
+        "/tmp/response-v141-web-390x844-fan.png",
+        "/tmp/response-v141-web-390x844-evacuation.png",
+        "/tmp/response-v141-web-390x844-shelter.png"
+      ],
+      "requests": 3603,
+      "openings": 15,
+      "checkpoints": [
+        {
+          "reason": "Starting squad save. Only the parked APC is moved beside Sacha, facing the aid post.",
+          "tick": 53,
+          "zone": "lv426",
+          "player": [
+            1002,
+            447
+          ],
+          "sha256": "d1205ef1d34c9d61ba23a6bb8a0701a75f019205172d8df49b9cae500b9aed38"
+        },
+        {
+          "reason": "On foot by the unladen Power Loader.",
+          "tick": 0,
+          "zone": "lv426",
+          "player": [
+            1006.5,
+            452.55
+          ],
+          "sha256": "02a7464124ac789c870f743231d745869b1f997048a6781963f30e7d607bb58f"
+        },
+        {
+          "reason": "On foot by the housing emergency dispatch.",
+          "tick": 0,
+          "zone": "lv426",
+          "player": [
+            1054,
+            458
+          ],
+          "sha256": "fe4eb75188584937e1b1c08eabafd38deb6b2550d4980ff3f1c40e2d3553b974"
+        },
+        {
+          "reason": "Active alarm save. Move only the player to the outside of block A.",
+          "tick": 664,
+          "zone": "lv426",
+          "player": [
+            1200,
+            523
+          ],
+          "sha256": "be040bdf4ab4c2e9a61802e78dc300dd9e845c72c6cb50b0957761a38dc6e80b"
+        }
+      ],
+      "restarts": [
+        {
+          "name": "Route at manual stop",
+          "before": 199,
+          "after": 199,
+          "seat": 0,
+          "zone": "lv426"
+        },
+        {
+          "name": "Moving convoy",
+          "before": 325,
+          "after": 325,
+          "seat": 0,
+          "zone": "lv426"
+        },
+        {
+          "name": "Convoy arrival",
+          "before": 878,
+          "after": 878,
+          "seat": 0,
+          "zone": "lv426"
+        },
+        {
+          "name": "Sacha aboard APC after emergency landing",
+          "before": 675,
+          "after": 675,
+          "seat": 0,
+          "zone": "lv426"
+        },
+        {
+          "name": "Patient handed over",
+          "before": 1012,
+          "after": 1012,
+          "seat": 0,
+          "zone": "lv426"
+        },
+        {
+          "name": "Loader carrying debris",
+          "before": 576,
+          "after": 576,
+          "seat": 2,
+          "zone": "lv426"
+        },
+        {
+          "name": "Debris cleared, generator connected, strut fitted",
+          "before": 2480,
+          "after": 2480,
+          "seat": 2,
+          "zone": "lv426"
+        },
+        {
+          "name": "Three housing links sealed",
+          "before": 664,
+          "after": 664,
+          "seat": -1,
+          "zone": "lv426"
+        },
+        {
+          "name": "Block A residents evacuating",
+          "before": 1549,
+          "after": 1549,
+          "seat": -1,
+          "zone": "block-a"
+        },
+        {
+          "name": "Two residents at shelter",
+          "before": 1941,
+          "after": 1941,
+          "seat": -1,
+          "zone": "block-a"
+        }
+      ],
+      "pad": [],
+      "layout": {
+        "#squad-panel": {
+          "x": 12,
+          "y": 12,
+          "width": 366,
+          "height": 820,
+          "overflow": 0
+        },
+        "#squad-near": {
+          "x": 30,
+          "y": 373.0625,
+          "width": 330,
+          "height": 40,
+          "overflow": 0
+        },
+        "#mobilize": {
+          "x": 30,
+          "y": 113.625,
+          "width": 330,
+          "height": 40,
+          "overflow": 0
+        },
+        "[data-order=\"rally\"]": {
+          "x": 30,
+          "y": 565.53125,
+          "width": 330,
+          "height": 40,
+          "overflow": 0
+        },
+        "#recovery-open": {
+          "x": 198.1875,
+          "y": 160.015625,
+          "width": 161.8125,
+          "height": 46.5,
+          "overflow": 0
+        },
+        "#convoy-open": {
+          "x": 198.359375,
+          "y": 233.984375,
+          "width": 161.640625,
+          "height": 46.71875,
+          "overflow": 0
+        },
+        "#route-summary": {
+          "x": 30,
+          "y": 171.390625,
+          "width": 148.1875,
+          "height": 15.671875,
+          "overflow": 0
+        },
+        "#convoy-map": {
+          "x": 30,
+          "y": 246,
+          "width": 129.296875,
+          "height": 40,
+          "overflow": 0
+        },
+        "#chart": {
+          "x": 27,
+          "y": 241.34375,
+          "width": 336,
+          "height": 396.671875,
+          "overflow": 0
+        },
+        "#chart-convoy-add": {
+          "x": 304.46875,
+          "y": 648.40625,
+          "width": 58.53125,
+          "height": 40,
+          "overflow": 0
+        },
+        "#chart-convoy-undo": {
+          "x": 248.40625,
+          "y": 648.40625,
+          "width": 52.0625,
+          "height": 40,
+          "overflow": 0
+        },
+        "#chart-convoy-done": {
+          "x": 271.578125,
+          "y": 127.09375,
+          "width": 91.421875,
+          "height": 39.1875,
+          "overflow": 0
+        },
+        "[data-convoy-formation=\"left\"]": {
+          "x": 141.0625,
+          "y": 472.15625,
+          "width": 107.875,
+          "height": 40,
+          "overflow": 0
+        },
+        "[data-convoy-speed=\"slow\"]": {
+          "x": 30,
+          "y": 562.359375,
+          "width": 107.875,
+          "height": 40.9375,
+          "overflow": 0
+        },
+        "[data-convoy=\"start\"]": {
+          "x": 30,
+          "y": 614.484375,
+          "width": 161.640625,
+          "height": 48.796875,
+          "overflow": 0
+        },
+        "[data-hold=\"brake\"]": {
+          "x": 215,
+          "y": 755,
+          "width": 80,
+          "height": 37,
+          "overflow": 0
+        },
+        "#field-pause": {
+          "x": 15.59375,
+          "y": 12,
+          "width": 358.796875,
+          "height": 820,
+          "overflow": 0
+        },
+        "[data-convoy-formation=\"file\"]": {
+          "x": 30,
+          "y": 472.15625,
+          "width": 107.875,
+          "height": 40,
+          "overflow": 0
+        },
+        "[data-convoy-speed=\"cruise\"]": {
+          "x": 141.0625,
+          "y": 562.359375,
+          "width": 107.875,
+          "height": 40.9375,
+          "overflow": 0
+        },
+        "#map-convoy": {
+          "x": 31,
+          "y": 665.734375,
+          "width": 74.1875,
+          "height": 32.78125,
+          "overflow": 0
+        },
+        "[data-convoy=\"cancel\"]": {
+          "x": 198.359375,
+          "y": 649.625,
+          "width": 161.640625,
+          "height": 48.796875,
+          "overflow": 0
+        },
+        "[data-hold=\"right\"]": {
+          "x": 92,
+          "y": 795,
+          "width": 37,
+          "height": 37,
+          "overflow": 0
+        },
+        "[data-hold=\"down\"]": {
+          "x": 52,
+          "y": 795,
+          "width": 37,
+          "height": 37,
+          "overflow": 0
+        },
+        "#medevac-open": {
+          "x": 198.359375,
+          "y": 180.546875,
+          "width": 161.640625,
+          "height": 46.71875,
+          "overflow": 0
+        },
+        "#medevac-summary": {
+          "x": 30,
+          "y": 328.421875,
+          "width": 147.140625,
+          "height": 15.671875,
+          "overflow": 0
+        },
+        "[data-medevac=\"load\"]": {
+          "x": 30,
+          "y": 413.8125,
+          "width": 330,
+          "height": 48.796875,
+          "overflow": 0
+        },
+        "[data-medevac=\"unload\"]": {
+          "x": 30,
+          "y": 423.015625,
+          "width": 330,
+          "height": 48.796875,
+          "overflow": 0
+        },
+        "[data-hold=\"up\"]": {
+          "x": 52,
+          "y": 755,
+          "width": 37,
+          "height": 37,
+          "overflow": 0
+        },
+        "#works-guide": {
+          "x": 198.359375,
+          "y": 287.421875,
+          "width": 161.640625,
+          "height": 62.046875,
+          "overflow": 0
+        },
+        "#colony-guide": {
+          "x": 30,
+          "y": 276.828125,
+          "width": 161.640625,
+          "height": 46.71875,
+          "overflow": 0
+        }
+      },
+      "hud": {
+        "route-manual": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "route-escort": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "route-leg2": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "route-arrival": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "patient": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "ambulance": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "emergency-stop": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "medical-transfer": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "medical-done": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "loader-guide": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "loader-stop1": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "loader-carry1": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "loader-fit1": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "loader-stop2": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "loader-carry2": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "loader-fit2": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "loader-stop3": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "loader-carry3": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "loader-fit3": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "loader-complete": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "housing-alert": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "airlocks": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "airlock-entry": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "fan": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "evacuation": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "shelter": {
+          "overlaps": [],
+          "clipped": []
+        }
+      },
+      "convoy": {
+        "mapUndo": true,
+        "manualBrake": true,
+        "points": [
+          {
+            "zone": "lv426",
+            "x": 1040,
+            "y": 420.3172800164474
+          },
+          {
+            "zone": "lv426",
+            "x": 1080.2631578947369,
+            "y": 410.2514905427632
+          }
+        ],
+        "firstOrder": [
+          "left",
+          "slow"
+        ],
+        "resumed": {
+          "mode": "auto",
+          "points": [
+            {
+              "zone": "lv426",
+              "x": 1040,
+              "y": 420.3172800164474
+            },
+            {
+              "zone": "lv426",
+              "x": 1080.2631578947369,
+              "y": 410.2514905427632
+            }
+          ],
+          "index": 0,
+          "path": [
+            {
+              "zone": "lv426",
+              "x": 1040,
+              "y": 420.3172800164474
+            }
+          ],
+          "memberId": "marine",
+          "speed": "cruise",
+          "formation": "file",
+          "elapsed": 0,
+          "detours": 0,
+          "escort": {
+            "x": 999.2148435387577,
+            "y": 448.02432623706517,
+            "zone": "lv426",
+            "vx": 7.947232179446974,
+            "vy": -1.2294268107176531,
+            "heading": -0.15348209542187563,
+            "state": "close"
+          }
+        },
+        "arrival": {
+          "mode": "arrived",
+          "points": [
+            {
+              "zone": "lv426",
+              "x": 1040,
+              "y": 420.3172800164474
+            },
+            {
+              "zone": "lv426",
+              "x": 1080.2631578947369,
+              "y": 410.2514905427632
+            }
+          ],
+          "index": 2,
+          "path": [],
+          "memberId": "marine",
+          "speed": "cruise",
+          "formation": "file",
+          "elapsed": 0,
+          "detours": 0,
+          "escort": {
+            "x": 1068.4759156242021,
+            "y": 413.13225182069243,
+            "zone": "lv426",
+            "vx": -0.03157966585433769,
+            "vy": 0.007603640698619074,
+            "heading": -0.23969926232531585,
+            "state": "close"
+          }
+        },
+        "distance": 1.1466125346274707
+      },
+      "medicalSetup": {
+        "x": 1033,
+        "y": 464,
+        "heading": -2.5702551737561663
+      },
+      "stops": [
+        {
+          "kind": "apc",
+          "before": 13.633333333333319,
+          "after": 0,
+          "pos": "Destination · 3 m"
+        },
+        {
+          "kind": "loader",
+          "before": 4.2,
+          "after": 0,
+          "pos": "Destination · 2 m"
+        },
+        {
+          "kind": "loader",
+          "before": 2.7300000000000004,
+          "after": 0,
+          "pos": "Destination · 2 m"
+        },
+        {
+          "kind": "loader",
+          "before": 4.2,
+          "after": 0,
+          "pos": "Destination · 2 m"
+        },
+        {
+          "kind": "loader",
+          "before": 2.7300000000000004,
+          "after": 0,
+          "pos": "Destination · 2 m"
+        },
+        {
+          "kind": "loader",
+          "before": 4.2,
+          "after": 0,
+          "pos": "Destination · 2 m"
+        },
+        {
+          "kind": "loader",
+          "before": 2.7300000000000004,
+          "after": 0,
+          "pos": "Destination · 2 m"
+        }
+      ],
+      "medevac": {
+        "loaded": {
+          "sacha": {
+            "x": 1033,
+            "y": 464
+          },
+          "care": 0,
+          "done": false,
+          "phase": "aboard",
+          "patient": "sacha",
+          "carriers": [],
+          "x": 1033,
+          "y": 464,
+          "heading": -2.5702551737561663,
+          "elapsed": 0,
+          "stability": 100
+        },
+        "emergencyDrop": {
+          "sacha": {
+            "x": 1035.1495114254712,
+            "y": 460.65631556037823
+          },
+          "care": 0,
+          "done": false,
+          "phase": "carry",
+          "patient": "sacha",
+          "carriers": [],
+          "x": 1035.1495114254712,
+          "y": 460.65631556037823,
+          "heading": -2.80469793720874,
+          "elapsed": 0,
+          "stability": 100
+        },
+        "secondLoad": {
+          "sacha": {
+            "x": 1033,
+            "y": 464
+          },
+          "care": 0,
+          "done": false,
+          "phase": "aboard",
+          "patient": "sacha",
+          "carriers": [],
+          "x": 1033,
+          "y": 464,
+          "heading": -2.5702551737561663,
+          "elapsed": 0,
+          "stability": 100
+        },
+        "done": {
+          "sacha": {
+            "x": 1019,
+            "y": 455
+          },
+          "care": 100,
+          "done": true,
+          "phase": "idle",
+          "patient": "",
+          "carriers": [],
+          "x": 1019,
+          "y": 455,
+          "heading": 0,
+          "elapsed": 0,
+          "stability": 100
+        },
+        "apc": {
+          "kind": "apc",
+          "zone": "lv426",
+          "x": 1021.8541048084369,
+          "y": 456.83478166256583,
+          "heading": -2.5702551737561663,
+          "speed": 0,
+          "airborne": false,
+          "cooldown": 0,
+          "flash": 0,
+          "maintenance": {
+            "fuel": 99.82902795698922,
+            "drive": 99.9316111827957,
+            "steering": 100
+          }
+        }
+      },
+      "works": {
+        "interruptedFirstFit": true,
+        "jobs": [
+          {
+            "name": "Décombres",
+            "gripX": 1037.9878333333324,
+            "fitX": 1049.1699166666538,
+            "completed": {
+              "index": 1,
+              "phase": "ready",
+              "method": "",
+              "elapsed": 0,
+              "powered": false,
+              "braced": false,
+              "driven": 1
+            }
+          },
+          {
+            "name": "Générateur",
+            "gripX": 1056.7877499999825,
+            "fitX": 1068.2428333333035,
+            "completed": {
+              "index": 2,
+              "phase": "ready",
+              "method": "",
+              "elapsed": 0,
+              "powered": true,
+              "braced": false,
+              "driven": 2
+            }
+          },
+          {
+            "name": "Étai",
+            "gripX": 1075.6506666666323,
+            "fitX": 1087.2877499999531,
+            "completed": {
+              "index": 3,
+              "phase": "complete",
+              "method": "",
+              "elapsed": 0,
+              "powered": true,
+              "braced": true,
+              "driven": 3
+            }
+          }
+        ],
+        "final": {
+          "index": 3,
+          "phase": "complete",
+          "method": "",
+          "elapsed": 0,
+          "powered": true,
+          "braced": true,
+          "driven": 3
+        }
+      },
+      "colony": {
+        "alert": {
+          "phase": "alert",
+          "locks": [
+            false,
+            false,
+            false
+          ],
+          "isolated": false,
+          "elapsed": 0.8333333333333343,
+          "post": {
+            "heat": 42,
+            "pressure": 94
+          },
+          "blocks": [
+            {
+              "heat": 79,
+              "pressure": 100,
+              "damage": 14,
+              "fan": false,
+              "treated": false,
+              "released": false,
+              "people": [
+                {
+                  "x": 41,
+                  "y": 11.67,
+                  "heading": 3.141592653589793,
+                  "stride": 0,
+                  "moving": false,
+                  "via": null,
+                  "repath": 0,
+                  "leg": 0
+                },
+                {
+                  "x": 41,
+                  "y": 13.67,
+                  "heading": 3.141592653589793,
+                  "stride": 0,
+                  "moving": false,
+                  "via": null,
+                  "repath": 0,
+                  "leg": 0
+                }
+              ]
+            },
+            {
+              "heat": 0,
+              "pressure": 58,
+              "damage": 0,
+              "fan": false,
+              "treated": false,
+              "released": false,
+              "people": [
+                {
+                  "x": 18,
+                  "y": 35,
+                  "heading": 3.141592653589793,
+                  "stride": 0,
+                  "moving": false,
+                  "via": null,
+                  "repath": 0,
+                  "leg": 0
+                },
+                {
+                  "x": 18,
+                  "y": 37,
+                  "heading": 3.141592653589793,
+                  "stride": 0,
+                  "moving": false,
+                  "via": null,
+                  "repath": 0,
+                  "leg": 0
+                }
+              ]
+            },
+            {
+              "heat": 0,
+              "pressure": 14,
+              "damage": 14,
+              "fan": false,
+              "treated": false,
+              "released": false,
+              "people": [
+                {
+                  "x": 31,
+                  "y": 27,
+                  "heading": 3.141592653589793,
+                  "stride": 0,
+                  "moving": false,
+                  "via": null,
+                  "repath": 0,
+                  "leg": 0
+                },
+                {
+                  "x": 31,
+                  "y": 29,
+                  "heading": 3.141592653589793,
+                  "stride": 0,
+                  "moving": false,
+                  "via": null,
+                  "repath": 0,
+                  "leg": 0
+                }
+              ]
+            }
+          ]
+        },
+        "isolated": [
+          true,
+          true,
+          true
+        ],
+        "fan": {
+          "heat": 100,
+          "pressure": 100,
+          "damage": 28,
+          "fan": true,
+          "treated": false,
+          "released": false,
+          "people": [
+            {
+              "x": 41,
+              "y": 11.67,
+              "heading": 3.141592653589793,
+              "stride": 0,
+              "moving": false,
+              "via": null,
+              "repath": 0,
+              "leg": 0
+            },
+            {
+              "x": 41,
+              "y": 13.67,
+              "heading": 3.141592653589793,
+              "stride": 0,
+              "moving": false,
+              "via": null,
+              "repath": 0,
+              "leg": 0
+            }
+          ]
+        },
+        "evacuating": {
+          "heat": 0,
+          "pressure": 100,
+          "damage": 28,
+          "fan": true,
+          "treated": false,
+          "released": true,
+          "people": [
+            {
+              "x": 38.847461162191166,
+              "y": 11.84937823648409,
+              "heading": 3.058451421701342,
+              "stride": 7.519999999997699,
+              "moving": true,
+              "via": null,
+              "repath": 0,
+              "leg": 0
+            },
+            {
+              "x": 39.01488084957626,
+              "y": 13.504573404131376,
+              "heading": -3.0584514217013625,
+              "stride": 3.823999999998665,
+              "moving": true,
+              "via": null,
+              "repath": 0,
+              "leg": 0
+            }
+          ]
+        },
+        "evacuated": {
+          "heat": 0,
+          "pressure": 100,
+          "damage": 28,
+          "fan": true,
+          "treated": false,
+          "released": true,
+          "people": [
+            {
+              "x": 29.000285731856913,
+              "y": 3.066634017564903,
+              "heading": -1.5750843783947832,
+              "stride": 35.19999999999114,
+              "moving": false,
+              "via": null,
+              "repath": 0,
+              "leg": 2
+            },
+            {
+              "x": 29.000459922997255,
+              "y": 3.049850171335178,
+              "heading": -1.5800221716796092,
+              "stride": 34.759999999992544,
+              "moving": false,
+              "via": null,
+              "repath": 0,
+              "leg": 2
+            }
+          ]
+        },
+        "safe": 2,
+        "remaining": 4
+      },
+      "status": "PASS"
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "reducedMotion": true,
+      "controls": "touch",
+      "captures": [
+        "/tmp/response-v141-web-844x390-route-map.png",
+        "/tmp/response-v141-web-844x390-route-orders.png",
+        "/tmp/response-v141-web-844x390-route-manual.png",
+        "/tmp/response-v141-web-844x390-route-escort.png",
+        "/tmp/response-v141-web-844x390-route-leg2.png",
+        "/tmp/response-v141-web-844x390-route-arrival.png",
+        "/tmp/response-v141-web-844x390-route-confirmed.png",
+        "/tmp/response-v141-web-844x390-route-edit.png",
+        "/tmp/response-v141-web-844x390-patient.png",
+        "/tmp/response-v141-web-844x390-medical-panel.png",
+        "/tmp/response-v141-web-844x390-ambulance.png",
+        "/tmp/response-v141-web-844x390-emergency-stop.png",
+        "/tmp/response-v141-web-844x390-medical-transfer.png",
+        "/tmp/response-v141-web-844x390-medical-done.png",
+        "/tmp/response-v141-web-844x390-loader-guide.png",
+        "/tmp/response-v141-web-844x390-works-map.png",
+        "/tmp/response-v141-web-844x390-loader-stop1.png",
+        "/tmp/response-v141-web-844x390-loader-carry1.png",
+        "/tmp/response-v141-web-844x390-loader-fit1.png",
+        "/tmp/response-v141-web-844x390-loader-stop2.png",
+        "/tmp/response-v141-web-844x390-loader-carry2.png",
+        "/tmp/response-v141-web-844x390-loader-fit2.png",
+        "/tmp/response-v141-web-844x390-loader-stop3.png",
+        "/tmp/response-v141-web-844x390-loader-carry3.png",
+        "/tmp/response-v141-web-844x390-loader-fit3.png",
+        "/tmp/response-v141-web-844x390-loader-complete.png",
+        "/tmp/response-v141-web-844x390-housing-alert.png",
+        "/tmp/response-v141-web-844x390-airlocks.png",
+        "/tmp/response-v141-web-844x390-airlock-entry.png",
+        "/tmp/response-v141-web-844x390-housing-map.png",
+        "/tmp/response-v141-web-844x390-fan.png",
+        "/tmp/response-v141-web-844x390-evacuation.png",
+        "/tmp/response-v141-web-844x390-shelter.png"
+      ],
+      "requests": 3603,
+      "openings": 15,
+      "checkpoints": [
+        {
+          "reason": "Starting squad save. Only the parked APC is moved beside Sacha, facing the aid post.",
+          "tick": 142,
+          "zone": "lv426",
+          "player": [
+            1002,
+            447
+          ],
+          "sha256": "5083834cc53b161cb21bb757778e43dbad3c6939305f4b7b073ed2e92e8e3c2b"
+        },
+        {
+          "reason": "On foot by the unladen Power Loader.",
+          "tick": 0,
+          "zone": "lv426",
+          "player": [
+            1006.5,
+            452.55
+          ],
+          "sha256": "02a7464124ac789c870f743231d745869b1f997048a6781963f30e7d607bb58f"
+        },
+        {
+          "reason": "On foot by the housing emergency dispatch.",
+          "tick": 0,
+          "zone": "lv426",
+          "player": [
+            1054,
+            458
+          ],
+          "sha256": "fe4eb75188584937e1b1c08eabafd38deb6b2550d4980ff3f1c40e2d3553b974"
+        },
+        {
+          "reason": "Active alarm save. Move only the player to the outside of block A.",
+          "tick": 702,
+          "zone": "lv426",
+          "player": [
+            1200,
+            523
+          ],
+          "sha256": "8b361fee4a63d4c3734f6b3f4b11413d2eefc74c55ac3a41a18cd9eb4176cfe5"
+        }
+      ],
+      "restarts": [
+        {
+          "name": "Route at manual stop",
+          "before": 392,
+          "after": 392,
+          "seat": 0,
+          "zone": "lv426"
+        },
+        {
+          "name": "Moving convoy",
+          "before": 578,
+          "after": 578,
+          "seat": 0,
+          "zone": "lv426"
+        },
+        {
+          "name": "Convoy arrival",
+          "before": 1151,
+          "after": 1151,
+          "seat": 0,
+          "zone": "lv426"
+        },
+        {
+          "name": "Sacha aboard APC after emergency landing",
+          "before": 1003,
+          "after": 1003,
+          "seat": 0,
+          "zone": "lv426"
+        },
+        {
+          "name": "Patient handed over",
+          "before": 1484,
+          "after": 1484,
+          "seat": 0,
+          "zone": "lv426"
+        },
+        {
+          "name": "Loader carrying debris",
+          "before": 765,
+          "after": 765,
+          "seat": 2,
+          "zone": "lv426"
+        },
+        {
+          "name": "Debris cleared, generator connected, strut fitted",
+          "before": 2702,
+          "after": 2702,
+          "seat": 2,
+          "zone": "lv426"
+        },
+        {
+          "name": "Three housing links sealed",
+          "before": 702,
+          "after": 702,
+          "seat": -1,
+          "zone": "lv426"
+        },
+        {
+          "name": "Block A residents evacuating",
+          "before": 1500,
+          "after": 1500,
+          "seat": -1,
+          "zone": "block-a"
+        },
+        {
+          "name": "Two residents at shelter",
+          "before": 1928,
+          "after": 1928,
+          "seat": -1,
+          "zone": "block-a"
+        }
+      ],
+      "pad": [],
+      "layout": {
+        "#squad-panel": {
+          "x": 32,
+          "y": 12,
+          "width": 780,
+          "height": 366,
+          "overflow": 0
+        },
+        "#squad-near": {
+          "x": 53,
+          "y": 250.09375,
+          "width": 335.890625,
+          "height": 32,
+          "overflow": 0
+        },
+        "#mobilize": {
+          "x": 53,
+          "y": 70.625,
+          "width": 241.734375,
+          "height": 40.453125,
+          "overflow": 0
+        },
+        "[data-order=\"rally\"]": {
+          "x": 408.078125,
+          "y": 276.390625,
+          "width": 382.921875,
+          "height": 32,
+          "overflow": 0
+        },
+        "#recovery-open": {
+          "x": 549.265625,
+          "y": 70.625,
+          "width": 241.734375,
+          "height": 40.453125,
+          "overflow": 0
+        },
+        "#convoy-open": {
+          "x": 53,
+          "y": 156.734375,
+          "width": 242.796875,
+          "height": 38.390625,
+          "overflow": 0
+        },
+        "#route-summary": {
+          "x": 53,
+          "y": 88.703125,
+          "width": 161.015625,
+          "height": 17.015625,
+          "overflow": 0
+        },
+        "#convoy-map": {
+          "x": 53,
+          "y": 142.65625,
+          "width": 126.875,
+          "height": 32,
+          "overflow": 0
+        },
+        "#chart": {
+          "x": 39.90625,
+          "y": 87.515625,
+          "width": 764.171875,
+          "height": 205,
+          "overflow": 0
+        },
+        "#chart-convoy-add": {
+          "x": 723.703125,
+          "y": 297.625,
+          "width": 80.375,
+          "height": 40,
+          "overflow": 0
+        },
+        "#chart-convoy-undo": {
+          "x": 643.3125,
+          "y": 297.625,
+          "width": 72.390625,
+          "height": 40,
+          "overflow": 0
+        },
+        "#chart-convoy-done": {
+          "x": 719.0625,
+          "y": 30.53125,
+          "width": 85.015625,
+          "height": 30.53125,
+          "overflow": 0
+        },
+        "[data-convoy-formation=\"left\"]": {
+          "x": 165.3125,
+          "y": 271.90625,
+          "width": 109.125,
+          "height": 32,
+          "overflow": 0
+        },
+        "[data-convoy-speed=\"slow\"]": {
+          "x": 397.15625,
+          "y": 304.046875,
+          "width": 129.15625,
+          "height": 32,
+          "overflow": 0
+        },
+        "[data-convoy=\"start\"]": {
+          "x": 53,
+          "y": 310.765625,
+          "width": 180.890625,
+          "height": 40.453125,
+          "overflow": 0
+        },
+        "[data-hold=\"brake\"]": {
+          "x": 669,
+          "y": 301,
+          "width": 80,
+          "height": 37,
+          "overflow": 0
+        },
+        "#field-pause": {
+          "x": 33.765625,
+          "y": 12,
+          "width": 776.46875,
+          "height": 366,
+          "overflow": 0
+        },
+        "[data-convoy-formation=\"file\"]": {
+          "x": 53,
+          "y": 271.90625,
+          "width": 109.125,
+          "height": 32,
+          "overflow": 0
+        },
+        "[data-convoy-speed=\"cruise\"]": {
+          "x": 529.5,
+          "y": 304.046875,
+          "width": 129.15625,
+          "height": 32,
+          "overflow": 0
+        },
+        "#map-convoy": {
+          "x": 351.65625,
+          "y": 287.390625,
+          "width": 74.1875,
+          "height": 36,
+          "overflow": 0
+        },
+        "[data-convoy=\"cancel\"]": {
+          "x": 610.09375,
+          "y": 310.625,
+          "width": 180.90625,
+          "height": 40.453125,
+          "overflow": 0
+        },
+        "[data-hold=\"right\"]": {
+          "x": 92,
+          "y": 341,
+          "width": 37,
+          "height": 37,
+          "overflow": 0
+        },
+        "[data-hold=\"down\"]": {
+          "x": 52,
+          "y": 341,
+          "width": 37,
+          "height": 37,
+          "overflow": 0
+        },
+        "#medevac-open": {
+          "x": 300.59375,
+          "y": 113.546875,
+          "width": 242.796875,
+          "height": 38.390625,
+          "overflow": 0
+        },
+        "#medevac-summary": {
+          "x": 53,
+          "y": 125.8125,
+          "width": 147.140625,
+          "height": 17.015625,
+          "overflow": 0
+        },
+        "[data-medevac=\"load\"]": {
+          "x": 53,
+          "y": 181.046875,
+          "width": 738,
+          "height": 40.453125,
+          "overflow": 0
+        },
+        "[data-medevac=\"unload\"]": {
+          "x": 53,
+          "y": 181.046875,
+          "width": 738,
+          "height": 40.453125,
+          "overflow": 0
+        },
+        "[data-hold=\"up\"]": {
+          "x": 52,
+          "y": 301,
+          "width": 37,
+          "height": 37,
+          "overflow": 0
+        },
+        "#works-guide": {
+          "x": 548.1875,
+          "y": 156.734375,
+          "width": 242.796875,
+          "height": 38.390625,
+          "overflow": 0
+        },
+        "#colony-guide": {
+          "x": 300.59375,
+          "y": 156.734375,
+          "width": 242.796875,
+          "height": 38.390625,
+          "overflow": 0
+        }
+      },
+      "hud": {
+        "route-manual": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "route-escort": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "route-leg2": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "route-arrival": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "patient": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "ambulance": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "emergency-stop": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "medical-transfer": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "medical-done": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "loader-guide": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "loader-stop1": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "loader-carry1": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "loader-fit1": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "loader-stop2": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "loader-carry2": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "loader-fit2": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "loader-stop3": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "loader-carry3": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "loader-fit3": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "loader-complete": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "housing-alert": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "airlocks": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "airlock-entry": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "fan": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "evacuation": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "shelter": {
+          "overlaps": [],
+          "clipped": []
+        }
+      },
+      "convoy": {
+        "mapUndo": true,
+        "manualBrake": true,
+        "points": [
+          {
+            "zone": "lv426",
+            "x": 1040.0045158959538,
+            "y": 420.27420520231215
+          },
+          {
+            "zone": "lv426",
+            "x": 1079.8889089595375,
+            "y": 409.86958092485554
+          }
+        ],
+        "firstOrder": [
+          "left",
+          "slow"
+        ],
+        "resumed": {
+          "mode": "auto",
+          "points": [
+            {
+              "zone": "lv426",
+              "x": 1040.0045158959538,
+              "y": 420.27420520231215
+            },
+            {
+              "zone": "lv426",
+              "x": 1079.8889089595375,
+              "y": 409.86958092485554
+            }
+          ],
+          "index": 0,
+          "path": [
+            {
+              "zone": "lv426",
+              "x": 1040.0045158959538,
+              "y": 420.27420520231215
+            }
+          ],
+          "memberId": "marine",
+          "speed": "cruise",
+          "formation": "file",
+          "elapsed": 0,
+          "detours": 0,
+          "escort": {
+            "x": 1004.6200726800844,
+            "y": 445.762059458542,
+            "zone": "lv426",
+            "vx": 11.086674039816392,
+            "vy": -6.805336136879978,
+            "heading": -0.5505268007149438,
+            "state": "close"
+          }
+        },
+        "arrival": {
+          "mode": "arrived",
+          "points": [
+            {
+              "zone": "lv426",
+              "x": 1040.0045158959538,
+              "y": 420.27420520231215
+            },
+            {
+              "zone": "lv426",
+              "x": 1079.8889089595375,
+              "y": 409.86958092485554
+            }
+          ],
+          "index": 2,
+          "path": [],
+          "memberId": "marine",
+          "speed": "cruise",
+          "formation": "file",
+          "elapsed": 0,
+          "detours": 0,
+          "escort": {
+            "x": 1068.0944812411062,
+            "y": 412.88177138895037,
+            "zone": "lv426",
+            "vx": -0.003221932518044923,
+            "vy": 0.0008113705335688337,
+            "heading": -0.25005091182789313,
+            "state": "close"
+          }
+        },
+        "distance": 1.174269012040317
+      },
+      "medicalSetup": {
+        "x": 1033,
+        "y": 464,
+        "heading": -2.5702551737561663
+      },
+      "stops": [
+        {
+          "kind": "apc",
+          "before": 13.466666666666653,
+          "after": 0,
+          "pos": "Destination · 3 m"
+        },
+        {
+          "kind": "loader",
+          "before": 4.2,
+          "after": 0,
+          "pos": "Destination · 2 m"
+        },
+        {
+          "kind": "loader",
+          "before": 2.7300000000000004,
+          "after": 0,
+          "pos": "Destination · 2 m"
+        },
+        {
+          "kind": "loader",
+          "before": 4.2,
+          "after": 0,
+          "pos": "Destination · 2 m"
+        },
+        {
+          "kind": "loader",
+          "before": 2.7300000000000004,
+          "after": 0,
+          "pos": "Destination · 2 m"
+        },
+        {
+          "kind": "loader",
+          "before": 4.2,
+          "after": 0,
+          "pos": "Destination · 2 m"
+        },
+        {
+          "kind": "loader",
+          "before": 2.7300000000000004,
+          "after": 0,
+          "pos": "Destination · 2 m"
+        }
+      ],
+      "medevac": {
+        "loaded": {
+          "sacha": {
+            "x": 1033,
+            "y": 464
+          },
+          "care": 0,
+          "done": false,
+          "phase": "aboard",
+          "patient": "sacha",
+          "carriers": [],
+          "x": 1033,
+          "y": 464,
+          "heading": -2.5702551737561663,
+          "elapsed": 0,
+          "stability": 100
+        },
+        "emergencyDrop": {
+          "sacha": {
+            "x": 1035.1495114254712,
+            "y": 460.65631556037823
+          },
+          "care": 0,
+          "done": false,
+          "phase": "carry",
+          "patient": "sacha",
+          "carriers": [],
+          "x": 1035.1495114254712,
+          "y": 460.65631556037823,
+          "heading": -2.80469793720874,
+          "elapsed": 0,
+          "stability": 100
+        },
+        "secondLoad": {
+          "sacha": {
+            "x": 1033,
+            "y": 464
+          },
+          "care": 0,
+          "done": false,
+          "phase": "aboard",
+          "patient": "sacha",
+          "carriers": [],
+          "x": 1033,
+          "y": 464,
+          "heading": -2.5702551737561663,
+          "elapsed": 0,
+          "stability": 100
+        },
+        "done": {
+          "sacha": {
+            "x": 1019,
+            "y": 455
+          },
+          "care": 100,
+          "done": true,
+          "phase": "idle",
+          "patient": "",
+          "carriers": [],
+          "x": 1019,
+          "y": 455,
+          "heading": 0,
+          "elapsed": 0,
+          "stability": 100
+        },
+        "apc": {
+          "kind": "apc",
+          "zone": "lv426",
+          "x": 1021.5902551599937,
+          "y": 456.6651640314237,
+          "heading": -2.5702551737561663,
+          "speed": 0,
+          "airborne": false,
+          "cooldown": 0,
+          "flash": 0,
+          "maintenance": {
+            "fuel": 99.82498064516126,
+            "drive": 99.92999225806452,
+            "steering": 100
+          }
+        }
+      },
+      "works": {
+        "interruptedFirstFit": true,
+        "jobs": [
+          {
+            "name": "Décombres",
+            "gripX": 1037.8478333333326,
+            "fitX": 1049.4849166666534,
+            "completed": {
+              "index": 1,
+              "phase": "ready",
+              "method": "",
+              "elapsed": 0,
+              "powered": false,
+              "braced": false,
+              "driven": 1
+            }
+          },
+          {
+            "name": "Générateur",
+            "gripX": 1057.3827499999818,
+            "fitX": 1068.3373333333034,
+            "completed": {
+              "index": 2,
+              "phase": "ready",
+              "method": "",
+              "elapsed": 0,
+              "powered": true,
+              "braced": false,
+              "driven": 2
+            }
+          },
+          {
+            "name": "Étai",
+            "gripX": 1075.8851666666321,
+            "fitX": 1087.0217499999535,
+            "completed": {
+              "index": 3,
+              "phase": "complete",
+              "method": "",
+              "elapsed": 0,
+              "powered": true,
+              "braced": true,
+              "driven": 3
+            }
+          }
+        ],
+        "final": {
+          "index": 3,
+          "phase": "complete",
+          "method": "",
+          "elapsed": 0,
+          "powered": true,
+          "braced": true,
+          "driven": 3
+        }
+      },
+      "colony": {
+        "alert": {
+          "phase": "alert",
+          "locks": [
+            false,
+            false,
+            false
+          ],
+          "isolated": false,
+          "elapsed": 0.08333333333333333,
+          "post": {
+            "heat": 48,
+            "pressure": 88
+          },
+          "blocks": [
+            {
+              "heat": 90,
+              "pressure": 100,
+              "damage": 16,
+              "fan": false,
+              "treated": false,
+              "released": false,
+              "people": [
+                {
+                  "x": 41,
+                  "y": 11.67,
+                  "heading": 3.141592653589793,
+                  "stride": 0,
+                  "moving": false,
+                  "via": null,
+                  "repath": 0,
+                  "leg": 0
+                },
+                {
+                  "x": 41,
+                  "y": 13.67,
+                  "heading": 3.141592653589793,
+                  "stride": 0,
+                  "moving": false,
+                  "via": null,
+                  "repath": 0,
+                  "leg": 0
+                }
+              ]
+            },
+            {
+              "heat": 7,
+              "pressure": 52,
+              "damage": 0,
+              "fan": false,
+              "treated": false,
+              "released": false,
+              "people": [
+                {
+                  "x": 18,
+                  "y": 35,
+                  "heading": 3.141592653589793,
+                  "stride": 0,
+                  "moving": false,
+                  "via": null,
+                  "repath": 0,
+                  "leg": 0
+                },
+                {
+                  "x": 18,
+                  "y": 37,
+                  "heading": 3.141592653589793,
+                  "stride": 0,
+                  "moving": false,
+                  "via": null,
+                  "repath": 0,
+                  "leg": 0
+                }
+              ]
+            },
+            {
+              "heat": 0,
+              "pressure": 10,
+              "damage": 16,
+              "fan": false,
+              "treated": false,
+              "released": false,
+              "people": [
+                {
+                  "x": 31,
+                  "y": 27,
+                  "heading": 3.141592653589793,
+                  "stride": 0,
+                  "moving": false,
+                  "via": null,
+                  "repath": 0,
+                  "leg": 0
+                },
+                {
+                  "x": 31,
+                  "y": 29,
+                  "heading": 3.141592653589793,
+                  "stride": 0,
+                  "moving": false,
+                  "via": null,
+                  "repath": 0,
+                  "leg": 0
+                }
+              ]
+            }
+          ]
+        },
+        "isolated": [
+          true,
+          true,
+          true
+        ],
+        "fan": {
+          "heat": 100,
+          "pressure": 100,
+          "damage": 26,
+          "fan": true,
+          "treated": false,
+          "released": false,
+          "people": [
+            {
+              "x": 41,
+              "y": 11.67,
+              "heading": 3.141592653589793,
+              "stride": 0,
+              "moving": false,
+              "via": null,
+              "repath": 0,
+              "leg": 0
+            },
+            {
+              "x": 41,
+              "y": 13.67,
+              "heading": 3.141592653589793,
+              "stride": 0,
+              "moving": false,
+              "via": null,
+              "repath": 0,
+              "leg": 0
+            }
+          ]
+        },
+        "evacuating": {
+          "heat": 0,
+          "pressure": 100,
+          "damage": 26,
+          "fan": true,
+          "treated": false,
+          "released": true,
+          "people": [
+            {
+              "x": 39.92373058109558,
+              "y": 11.759689118242045,
+              "heading": 3.058451421701342,
+              "stride": 23.75999999999885,
+              "moving": true,
+              "via": null,
+              "repath": 0,
+              "leg": 0
+            },
+            {
+              "x": 40.00744042478813,
+              "y": 13.587286702065688,
+              "heading": -3.0584514217013625,
+              "stride": 21.911999999999342,
+              "moving": true,
+              "via": null,
+              "repath": 0,
+              "leg": 0
+            }
+          ]
+        },
+        "evacuated": {
+          "heat": 0,
+          "pressure": 100,
+          "damage": 26,
+          "fan": true,
+          "treated": false,
+          "released": true,
+          "people": [
+            {
+              "x": 29.000285731856913,
+              "y": 3.066634017564903,
+              "heading": -1.5750843783947832,
+              "stride": 35.19999999999114,
+              "moving": false,
+              "via": null,
+              "repath": 0,
+              "leg": 2
+            },
+            {
+              "x": 29.000459922997255,
+              "y": 3.049850171335178,
+              "heading": -1.5800221716796092,
+              "stride": 34.759999999992544,
+              "moving": false,
+              "via": null,
+              "repath": 0,
+              "leg": 2
+            }
+          ]
+        },
+        "safe": 2,
+        "remaining": 4
+      },
+      "status": "PASS"
+    }
+  ],
+  "hashes": {
+    "/prototype/accueil.html": "375272d07529b94be9222008ce1f3b9af40f2dc4e908dff3f533e79e39695384",
+    "/prototype/accueil.mjs": "6a775da1d12534f87c081f8ec7e8ccc915bd6be5ad2f3307ffd638c5891c42f3",
+    "/prototype/expedition.html": "1074d7817c152f2be41684fc1cc05e22051104d148983c714554bc7deb4d6154",
+    "/prototype/expedition-hud.css": "39b784e43f11508abc372a1f3258219b15d74caba0f35fb3afa93e16ff4e79e0",
+    "/prototype/world-view.mjs": "e1b5134b2ea4ab87840c611edca29703a1c204d3b71a0c96e6cc4581246d3d50",
+    "/prototype/world-engine.mjs": "65646efea30ce7d073351068841e58e67d54d85d769b355262c2b5cc5cf88f17",
+    "/prototype/world-hadley.mjs": "5ee85a5e2c399591ca837ac6ecd793504bbb870e561a53501794083d68992f01",
+    "/prototype/expedition-pad.mjs": "cca24bdbf52da7b6d2620dda723ac0e4bf73aa4896d8d1c36384968e5511957d",
+    "/prototype/expedition-briefing.mjs": "653cfefe0006ba31624af7a8ea3b680a923e49f67d7eb9036b1d4e5f43255562",
+    "/prototype/world-loader-art.mjs": "9b3e7a8fc64b2faec68a79a326e72408c2d03d8617f709a0d188f6ac04cfc530",
+    "/prototype/world-team-art.mjs": "4301b2a7fbc15e2d3aaee7a68b6c466df34e98e4c93f7367457d75918ad65d8a",
+    "/prototype/world-freight-art.mjs": "588978564024b4a73f4510487e2d3e4056d25fb3dcaa6489f47852271614afcd",
+    "/prototype/world-horde.mjs": "e033eac48d180f510c8a26e6bbae433d35c395d4a7715642d053387c9122e053",
+    "/prototype/world-sites.mjs": "2a572b0ff742ffd3d0623cf6ceb746be94d7d90151d85fb9e633605f6b828ddf",
+    "/prototype/field-audio.mjs": "4b7b11eb2d37e5a4b848e7c8414a09b253e59d569f6bc987126a814ae390c8a9",
+    "/prototype/mobility-audio.mjs": "1f08d758ec8689cdd156008911fe80c726377ae52c3044a3b23f54b637b8248c",
+    "/prototype/world-vehicles.mjs": "9ec43197c14d1e0f60d41a52fc168536806e1c574acdb1b8f0769394c254bc09",
+    "/prototype/world-render.mjs": "57f100dac2c2003aa1f789b49e3369cd0a35f2b3bf5e08300e858c786375ed99",
+    "/prototype/world-squad.mjs": "a494007238756b3ee82407b9a29ddc0f44cecff1906a6073bf5750e11af34332",
+    "/prototype/world-freight.mjs": "41b22932530d19d3e3640509ed289f1b42b9238ffbe6a0f23d27dcc2badb1879",
+    "/prototype/world-civilians.mjs": "e95e2e578a8045151c7d374d160c5ff8a9a56fb4363a9f448f638bb764d2daa6",
+    "/prototype/world-maintenance.mjs": "86ea194b907fa4b09762daf1401fa0840a9db3798bb7262cc9670e131cc3e0e2",
+    "/prototype/world-career.mjs": "e81c2c97ec1d56c6bd8dbaa134f61293b530a178bc55a6e29f856b186d2e6923",
+    "/prototype/world-freight-passage.mjs": "1dc90f195806c52d435f5c50a898a6266d39b6e2b28a3091e55e8d0f6b9e71b6",
+    "/prototype/expedition-assignment.mjs": "072a76964b75c04063206293d6fb4a810dcb4e53b4ff8e7c5192dc8512097f8c",
+    "/prototype/world-civilian-art.mjs": "b9781f23c8d671fa7d0feb7a5d72467a7a6ab4432ff5b71dd3c2d71bdda111f1",
+    "/prototype/expedition-career.css": "9a3b745042732245d5ea6df8166b8658843d1138cafccdc031993ba41f2c284c",
+    "/prototype/expedition-career.mjs": "c48923e64ab435462062264f5d0ac9e9e18511c1ac7ced3919f9b879be045055",
+    "/prototype/world-specialists.mjs": "f5d0cd0760ef868248c72ad76f894282237aa33fae0d24f4f675b3e99048060d",
+    "/prototype/world-defense.mjs": "97d599e4b498dcda9624aad8fd08eacdceccdf6e306cebc20698bc51f7a43fec",
+    "/prototype/world-pack.mjs": "28c15960ccb05284ed31f75b270e0655ac6533e9cc18d1e504d087827e9db6e7",
+    "/prototype/expedition-support.mjs": "2a25b189a37296a660854ea5d5192fadc32c85cad55a280b0789d08174bd599f",
+    "/prototype/world-atmosphere.mjs": "5d0a1b2a1965ce23fb9e68ec501c388c4dd1684e5642c018fb9a487844810c18",
+    "/prototype/world-base.mjs": "3f20c9c5bed5fbe84d7a09a2d36e3d86d5f223db580d7037c56d8994b0518841",
+    "/prototype/radio-audio.mjs": "d9016f9150dbab9c967ed7ebade8f794df8ee1b979ab3775fd6ef0382bb33c68",
+    "/prototype/world-defense-art.mjs": "c9c6f51869647c6904be45287a19443192946c372b9f148e9eeac59b15a57837",
+    "/prototype/world-contacts.mjs": "29d7e603b621d729a00e0c5d357722fe2bfef07e983a8a7bd2f313602af4f7c5",
+    "/prototype/field-fx.mjs": "6d89006142415940b67d60502f091947639255274fda3b2d08612c3988dc0786",
+    "/prototype/expedition-base.css": "e9d8d34def63f13ab5bc77cad35a9f39f49df32af08b45c3bdc0138728decc9a",
+    "/prototype/expedition-base.mjs": "3e3de0c01105cd8879e63526e4772b80b7875cfd41e9556eaffe1e4fd42508ac",
+    "/prototype/world-atmosphere-art.mjs": "9d2356ce4f20871f8fee456d6b02d97a556bde678638e95994dd903255dee992",
+    "/prototype/world-tracker.mjs": "a75b58e3364abafec1b613b3dea006dc9bb5e6b6ca7c9e6912e8fd026bd186d8",
+    "/prototype/radar.mjs": "1b8b6037fafb8f7ea900a8096bd7c0ac4895fff8a27c71b9b6ff278fa57e9762",
+    "/prototype/gamepad.mjs": "32bb3b56c2f53e46496d54c551add20107014694538b3e3259bdd7c4f3145edf",
+    "/prototype/field-cues.mjs": "ae70b98e11a7906602ad2f061951c58c48385d008ae3c0a2ac38f79753db1405",
+    "/prototype/expedition-rescue.mjs": "32aa74609cccbd11a969e83edfbcd625ded9c08f41679679da952b6d2113b95d",
+    "/prototype/world-boarding-art.mjs": "ab6fc413124111630b88a462441f82ee4140b1a27a1a88d9fabcb7bd2b6796af",
+    "/prototype/world-crew-art.mjs": "42cc567e3c0939b46ffc2131469a276fd883d9747730466cc566517625c803da",
+    "/prototype/world-medevac.mjs": "2c869a13c09dce86d1b83fe037e27a309f96ca79ea637518779c05cca8bb3955",
+    "/prototype/world-works.mjs": "a16d247ed758f1982eff70a5272b5d68a722167c9bb28d65e4503f86ead6efe2",
+    "/prototype/world-convoy.mjs": "2145884d6ff7beba5031e49dbdb46de4941769b10981363f6177e3dce3518cc9",
+    "/prototype/world-colony.mjs": "a80246cf206f2feec35426e8f682df18c3328ae83d78f7e20f7af222e31a86bc",
+    "/prototype/expedition-hadley.mjs": "12efaadc6c9c7a0a9fe52326bc95de77296c1e3823f3ca66bb87abc65723dfa6",
+    "/prototype/expedition-performance.mjs": "1f48fb0c4ea27298cd9e99b11db1d360cd2e8fad25270f276f2004e22abfb439",
+    "/prototype/world-medevac-art.mjs": "6aac7092ae66a6ecb8ff6489338ecb676c4e13373154e08ece39d86c5b50e7c0",
+    "/prototype/world-works-art.mjs": "7811392d1e680758d952fccf4e19c3ebea8358935ebb2a24db0c01b004f99d7b",
+    "/prototype/world-colony-art.mjs": "fc780fbddff69f674006cf2961bf156ef81db1515d413c5255f75c20b0dd7b9d",
+    "/prototype/world-crowd-art.mjs": "3c4c110280d83574ecc5b77b2d35f460f69e5d0535b4e20c3b3c8862d65b392b",
+    "/prototype/world-convoy-art.mjs": "3ffb5e648ec1df69aaeed0205a6676e618f17e452435c13a55dc183fc0993497",
+    "/prototype/world-incident-art.mjs": "3a7714ff54b0cb957d0f9360d39e36f9ec1bf961cecb814f3c6156921b564f97",
+    "/prototype/world-space-audio.mjs": "48c992f505bc73f67d812a7a6eafe4e89731c9221e5b579547324dfc1ef33bff",
+    "/prototype/expedition-interventions.mjs": "c886fa62e996c0e31132aa534b99800ddae0e5ac61168fb3d475abe8d98713c7",
+    "/prototype/world-stretcher.mjs": "1b19ac75a33e74899840ef84378e5e7105fd04cd2e5af2e3ef93ad3040da22c4",
+    "/prototype/world-driver.mjs": "05dda9ab43683be99057c2dd76c5e779e73155b111162f564c09f49e6c8cba28",
+    "/prototype/world-grid.mjs": "ff849a352142102370967a8c259da9f538e90a1b236d4980bfa51bd43257b4c5",
+    "/prototype/world-frontier.mjs": "14591af5b2709adab7b87cfe50641ebd0c21402f3098f79860183db600fb39ff",
+    "/prototype/world-stretcher-art.mjs": "908c4025d30b193cf37d2cd659427c9d21faa835c617694c8f3a972863951c18",
+    "/prototype/world-driver-art.mjs": "c2adaca114fac99ef5ff9148c25d6b49aae8ed5af6290bd4279eb5578ba01698",
+    "/prototype/world-grid-art.mjs": "67677bf49616a6439a6a36db6c2cf1cb6e59b876971afb283cde8c0ee7034886",
+    "/prototype/world-storm-art.mjs": "c700706924a0bd86cfc40e0b759ba63566bfc99b834bfd52c8aa60c43f315205",
+    "/prototype/world-frontier-art.mjs": "f4314041393cec487868b167ad32946c5aefdf0b8b4e6592f0632343704e6e19",
+    "/prototype/world-relief.mjs": "35fa501d6cb5fd2ac3372f21bac76ceab0995585e418c64f4ab2475b95fce724",
+    "/prototype/world-relief-art.mjs": "9b9462c6402fd015e493fab2c13ba932591a7d9d19a9f60baabd3a370a6607df",
+    "/prototype/world-morale.mjs": "5d7a1b36628c6f9bdac8d4822bff8e3b9f15db44d858c49c977122ed34d879bb",
+    "/prototype/world-incident.mjs": "05e7e79093d7ba9cb46bfba7138a6457a078bc415e3d6e8a6655cd84022ffb98",
+    "/prototype/world-recovery.mjs": "35f3c5d94f30ae18e73dc4eeca398f76c7be44ab0c8a8fa5f9538e3e47b8e87c"
+  },
+  "errors": [],
+  "browser": "156.0.8078.79",
+  "status": "PASS",
+  "finishedAt": "2026-12-12T13:36:45.871Z",
+  "attempts": [
+    {
+      "startedAt": "2026-12-12T13:31:48.624Z",
+      "finishedAt": "2026-12-12T13:34:42.288Z",
+      "command": "node scripts/test_response_v141.cjs http://127.0.0.1:8765 /usr/bin/chromium",
+      "status": "FAIL",
+      "views": [
+        {
+          "viewport": [
+            1440,
+            900
+          ],
+          "status": "PASS"
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "status": "FAIL"
+        },
+        {
+          "viewport": [
+            844,
+            390
+          ],
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "startedAt": "2026-12-12T13:34:39.228Z",
+      "finishedAt": "2026-12-12T13:36:45.871Z",
+      "command": "node scripts/test_response_v141.cjs http://127.0.0.1:8765 /usr/bin/chromium 390",
+      "status": "PASS",
+      "views": [
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "retest": {
+    "viewport": [
+      390,
+      844
+    ],
+    "observed": "Hadley’s Hope · LV-426\nExploration libre · mode bonus · ni XP ni crédits\n\nLV-426 · colonie et toundra\n\nOBJECTIF\nSaisir l’étai\nDestination · 1 m\nEscouade\n0/3 · Recruter\nChantier 3/3 · Étai À droite · 1 m\nSIGNES VITAUX\nBruit 0 %\nPower Loader\n100 %\n0 km/h · Cap E\nBatterie 80 % · État 94 %\nStationnez face à la charge\nFrein\nDescendre",
+    "firstPilotSHA256": "62537f8e530d6645e3481059245fc1a14e853aab711145d319db20034cae3ece",
+    "revisedPilotSHA256": "2800786ed87647c73a667667dff2b859a856bbc4d21be48db2fa5dbf13dc07de",
+    "action": "The first portrait run braked beyond the strut and waited for an unavailable action. The test now brakes earlier and can reverse to align the loader via normal controls. The full portrait sequence was repeated on identical game files in a fresh browser context.",
+    "reason": "locator.tap: Timeout 12000ms exceeded."
+  },
+  "captures": 99,
+  "captureHashes": {
+    "/tmp/response-v141-web-1440x900-route-map.png": "5d1ed1c8ec75d19570a3bd927e878c62c91a8ddb2d324b8bab57c649dfb32566",
+    "/tmp/response-v141-web-1440x900-route-orders.png": "71ee27b26a889bfc02679920a0b0c291afdea77348ace54528b6ee0cb23619ff",
+    "/tmp/response-v141-web-1440x900-route-manual.png": "966564e11f7d3392f231ee50459fb8ee93ad745344ef5f3ca4b1d39b3419b6f6",
+    "/tmp/response-v141-web-1440x900-route-escort.png": "82555d1e2f505b73b988d552fa197ba7512682a5519c33c8da1b203414c64757",
+    "/tmp/response-v141-web-1440x900-route-leg2.png": "497c62eeb8eec7b26bb979f989dcbb4c94bef7b478feae6546e116dda8872472",
+    "/tmp/response-v141-web-1440x900-route-arrival.png": "836b9f859fd24405c0af4929627811642205ccac5a58c2b3a7ca5b3211847dd9",
+    "/tmp/response-v141-web-1440x900-route-confirmed.png": "71ad79ecd89496025f216a30c3c37f241e34267a5f854375f07637d8fb9a0f95",
+    "/tmp/response-v141-web-1440x900-route-edit.png": "a2b88003ab3d491432c1ddda8ff54a2874a442cd27e5aee1e3e1bc696ccbe8c0",
+    "/tmp/response-v141-web-1440x900-patient.png": "f016e9976fdf9637156e9ca2d90b1a11540f5b4d89c63f320280b442bb86adab",
+    "/tmp/response-v141-web-1440x900-medical-panel.png": "f4c8c29f3e76fc19965f24184406e53c25ddfac0947607cadddc67b6773b9417",
+    "/tmp/response-v141-web-1440x900-ambulance.png": "13c42f0a28e791abea505587d9b4e60bfcef676ad9b7c391df3a501275eaf39d",
+    "/tmp/response-v141-web-1440x900-emergency-stop.png": "725ab6feb9e566e8ccd66e864f89c28651c960b9e02ed89b5ac1a464ce826b06",
+    "/tmp/response-v141-web-1440x900-medical-transfer.png": "0d0a4a06aab988e05a4dea34abb0ea3c2531beeaf6cc2142e086238b0684dcb3",
+    "/tmp/response-v141-web-1440x900-medical-done.png": "8fdbb3412f13c92cc40e3a1f582addc156ab8fee8c27da3a398f61848d4b9d9a",
+    "/tmp/response-v141-web-1440x900-loader-guide.png": "d4f2d9caa66c724daf4cf11bfecc404efb3fe67e1d54ef71996746ae42b35ff8",
+    "/tmp/response-v141-web-1440x900-works-map.png": "be3c859e66ae65aa1b45d64158bfd15f0d1de6f66067c83de6e665f1acdcc1f4",
+    "/tmp/response-v141-web-1440x900-loader-stop1.png": "6e55bd9d6207369aafd12a676a1ae0bfa78075b1664e703baa7611c742decdaa",
+    "/tmp/response-v141-web-1440x900-loader-carry1.png": "dec9dfb85f55499a3458863affe9447a9d9120a5a0fdff1ec5c7c2e35328289f",
+    "/tmp/response-v141-web-1440x900-loader-fit1.png": "8866176997f49e54188851b273276e0c5e56391d0877864fd9cd940855f4b497",
+    "/tmp/response-v141-web-1440x900-loader-stop2.png": "55be91125dab4efb7429e385c31c1e0637e550453ac3f4b8b02ef53a6bfdeb2e",
+    "/tmp/response-v141-web-1440x900-loader-carry2.png": "1e475fa64481e421942e5ed9fc53614d57ee9249cf01984767b695b69cfc0933",
+    "/tmp/response-v141-web-1440x900-loader-fit2.png": "1758b6b0e54620a74244ac79233bae618c8aedee4b96eedde6e6dc88e429deff",
+    "/tmp/response-v141-web-1440x900-loader-stop3.png": "93699ded0dc34db674b6dcf67ca57243ca1eacb5c39278f52c6b9c1ba5cedeea",
+    "/tmp/response-v141-web-1440x900-loader-carry3.png": "bd1d5ed0ebe1746a3d0fda22bf9bd65bdce5a450a813ab469788532039cdf4c9",
+    "/tmp/response-v141-web-1440x900-loader-fit3.png": "e83c93d71abd9ce03a3e8acdc421e0db25e8d430774efb8f66b6e51b4f4c16ff",
+    "/tmp/response-v141-web-1440x900-loader-complete.png": "06b5fa5d516a2eecb564f42916b59283aed9e2f8d764d305f5af21219b06385f",
+    "/tmp/response-v141-web-1440x900-housing-alert.png": "f7352990e4d4413c73030a091d762b15cbd87100db98d422fe7ffc9651f3c26c",
+    "/tmp/response-v141-web-1440x900-airlocks.png": "7fa6f43f5d545b861344f3ffebbe30258b6857f157007563bb407794489039d7",
+    "/tmp/response-v141-web-1440x900-airlock-entry.png": "66e5d8b5b6bbf957c41b1fc63a8705c3dbc8265f67b40df16b5f744c6906e3e0",
+    "/tmp/response-v141-web-1440x900-housing-map.png": "f3207d3067ca9e0e6a1965f9720806cbb968338efb010b7f39f5fd5ac442dc9d",
+    "/tmp/response-v141-web-1440x900-fan.png": "16a1980718ff5580c4a525b9f13a44179afea80889d1528460cf32011e27aab5",
+    "/tmp/response-v141-web-1440x900-evacuation.png": "f5a7300628b79110011b7b505c3a9d306959fc6c4196a38ea76b648abc1d65d3",
+    "/tmp/response-v141-web-1440x900-shelter.png": "a89968def946daf9a3cf0ee47e848ba202531680df8f8f254b5f300eda14632c",
+    "/tmp/response-v141-web-390x844-route-map.png": "dc0691fe541fc70c80f169c59db74a72bb7a6fa4432bb5d56b8ade7199393b9a",
+    "/tmp/response-v141-web-390x844-route-orders.png": "883ee0b5b5e08589e99d1c241894cce9cb1f141d7bd73769bd28e3b89b5e6dbf",
+    "/tmp/response-v141-web-390x844-route-manual.png": "50a64c31a1e96288ed49d5be9af4eec435895765dad7504a8beacfde37260a01",
+    "/tmp/response-v141-web-390x844-route-escort.png": "27f8d2fc6edd8f2019d2ba27fad74f2ebfb70390dad450ffc26d0dbdac61fc85",
+    "/tmp/response-v141-web-390x844-route-leg2.png": "f69259fe2038cdc846cbe36147db1038c451428ee838f9253f4b51c620303202",
+    "/tmp/response-v141-web-390x844-route-arrival.png": "801144bf9e3a6050ff334d576c6dedd403bf94f9728f88ffcbe38049c323cb18",
+    "/tmp/response-v141-web-390x844-route-confirmed.png": "28fc5bea2d693e97ffb6d88e119a3b9ba97f18f1e0666166ec87e30d23c909a1",
+    "/tmp/response-v141-web-390x844-route-edit.png": "d1bbea45b4e6ab4e70e530cf9339e8e0fd7a812f4cd59a509ae9d4e15976fac0",
+    "/tmp/response-v141-web-390x844-patient.png": "20308ec04274660661c9341df0589e7264b2c4ef86ff7161d559e99baa4ac49e",
+    "/tmp/response-v141-web-390x844-medical-panel.png": "0cb5112390d57e1bb7e63a5c515c656b85bdd363eedc2ccac9814563a5ea4ba8",
+    "/tmp/response-v141-web-390x844-ambulance.png": "4ca2a22c8904a1dfa56fe921d53068265e17bae1a203b9ed930d47aba4ad78f7",
+    "/tmp/response-v141-web-390x844-emergency-stop.png": "b4bd5f7eacd60fbcd8f9a31435c23de4c342951ab6fa52e131845e3d8972f25a",
+    "/tmp/response-v141-web-390x844-medical-transfer.png": "2e41ca87463ae2fd0f28da5c32ff2d54ec5119915869411bb5888efe531c97b3",
+    "/tmp/response-v141-web-390x844-medical-done.png": "b1aa59e72be5e05808e85418fe754d6e7f44281db488ea8dda31460521cbb42a",
+    "/tmp/response-v141-web-390x844-loader-guide.png": "e34388cd5e3cd6c41a3b5bd29b178a8e480c6096fe51d8a7220daf8d1c05c758",
+    "/tmp/response-v141-web-390x844-works-map.png": "7860b018a1895f3f2eec0ad69607475a39b441a01b84a4165fcac1c893cc3e5d",
+    "/tmp/response-v141-web-390x844-loader-stop1.png": "c96326bb8959c91d82f865dab60185dc7e962b9daf2733dbfdb57ab76812cc74",
+    "/tmp/response-v141-web-390x844-loader-carry1.png": "6dbb5249ef500ee91b7bd6f13935bd8180856abdc5d2ebf1d5681bd9eed1a4d8",
+    "/tmp/response-v141-web-390x844-loader-fit1.png": "40f5f4175e7d9c6898a7256687f935257995e2669ae4f7f647f37f9669fd6c11",
+    "/tmp/response-v141-web-390x844-loader-stop2.png": "b06f3e3f87ad4608c549c013fc0228bb328095dd3a6dcea2ca2d257b76edec4c",
+    "/tmp/response-v141-web-390x844-loader-carry2.png": "442103b6c002f3c4ee2e6a2550d592cbf3ef64b27e83ae9e83b39a1676624e8b",
+    "/tmp/response-v141-web-390x844-loader-fit2.png": "3f371711556c1d84384f8f8f0dbda9fcd65f81abb5eaabcbe330ddf14f5f2522",
+    "/tmp/response-v141-web-390x844-loader-stop3.png": "00f03c8328ee19a5fd9a7341ad0386d1b8479a8983aaa1deabd1c8106ccc09fc",
+    "/tmp/response-v141-web-390x844-loader-carry3.png": "6247ee64a2a4f7517166800a3c893d31e1c8cc9fe39fd43b9e7bfbf4fa7caac5",
+    "/tmp/response-v141-web-390x844-loader-fit3.png": "a0ca55729f6d86a5ee1aacb883f97b3ded208fa574076cc82728708bd51f43be",
+    "/tmp/response-v141-web-390x844-loader-complete.png": "ec49c1343e27c15e0b45e689fe31b1a5cf90e7c5d7e5e6199702a452643e9815",
+    "/tmp/response-v141-web-390x844-housing-alert.png": "c68758e3f57053410e474cbf6cecbd09a28ba721a1572b6205a976af41fd7d79",
+    "/tmp/response-v141-web-390x844-airlocks.png": "39cef46407f3b99c2fc16baa80e20f7a11b47ee0dfcc9d03e5d8762134b32c18",
+    "/tmp/response-v141-web-390x844-airlock-entry.png": "c03bf57dc37b4e1f4b2e66d3e06a7dd666eab536d26b211931fb447cb05e5011",
+    "/tmp/response-v141-web-390x844-housing-map.png": "9135ec1ce7de19f405224a0102a5cc457298d3733d168f55d46bb31607b3a7f6",
+    "/tmp/response-v141-web-390x844-fan.png": "dbc89942c64e539b09077240a362695a175bd0bfd9b21e07b73d6de1f15397f8",
+    "/tmp/response-v141-web-390x844-evacuation.png": "e72f1863f140570d29c6474eb1268f9f37b07aff95ceb173e9d9c5fc370c2e23",
+    "/tmp/response-v141-web-390x844-shelter.png": "cd948faa937e0acc2bbd9a32b3a7d51d66b7f49ff8227a90911984d806278a63",
+    "/tmp/response-v141-web-844x390-route-map.png": "3fcf0371cd102963191a84e36708efa9e7bd8d3745ddd9db1fbbd38e31c67380",
+    "/tmp/response-v141-web-844x390-route-orders.png": "53f80563c946b2872a3fde7553dce3d38db6fc22d8403d89dac63663b4bd9ff0",
+    "/tmp/response-v141-web-844x390-route-manual.png": "3fa117c5991fe159ddf28856c2fd924f1554ec7ad786d2c18ada44ae5979b07b",
+    "/tmp/response-v141-web-844x390-route-escort.png": "9a3b555c3cc6c5af232b9c882cfdb8554bd71b4e167b3879b288d4cc33712af9",
+    "/tmp/response-v141-web-844x390-route-leg2.png": "9c89d90ecce9465f61edbf35504f0c0d4d07901875e201a9c0326cead7dc1cc3",
+    "/tmp/response-v141-web-844x390-route-arrival.png": "3a4c3b4288ba6bac1d68e2d6d541735f52035faf3b8b4c3ee42f18450921fa4d",
+    "/tmp/response-v141-web-844x390-route-confirmed.png": "d01a5697379a5eca9d0946dc29ddcbf7334f597db20a633e3a71ef73e7493adf",
+    "/tmp/response-v141-web-844x390-route-edit.png": "dd2747f028f2bc911b49906842b8104106a3733f6ca30af25ca187196cff2dad",
+    "/tmp/response-v141-web-844x390-patient.png": "224922cbbd5dcddd2a64ebd0b176b1d4643d6a20a8342c0439b296eebf22a073",
+    "/tmp/response-v141-web-844x390-medical-panel.png": "90ba503207fcb9cb84e1851f198c0f8f99b6030772c721ce2d770acc26a11a98",
+    "/tmp/response-v141-web-844x390-ambulance.png": "625b08676a6288d5f7f8c3936e4db9a35891ea788aea035039b7519dd598671f",
+    "/tmp/response-v141-web-844x390-emergency-stop.png": "d25a033924aa54d01a27fe0aadf9c966e270f28cf0e2ecd0256279ba91de9242",
+    "/tmp/response-v141-web-844x390-medical-transfer.png": "9b660dc2491bb75a2bc3e1fbb85a5cd5f8e18d0c7068343e5ee637a6c8f74036",
+    "/tmp/response-v141-web-844x390-medical-done.png": "4ee18dfcb46416e579b624ebc5aa5fa23dc809f1eab7858cff4ca72e9fc490eb",
+    "/tmp/response-v141-web-844x390-loader-guide.png": "f8e61d39780258b5699c4ff2a62620be7dbb82696d9571a4d4fa50a4a2dc1c0f",
+    "/tmp/response-v141-web-844x390-works-map.png": "cb91dadf81805fbb10e3bb7e15f4c1adfcc7c472c8c37478e7a67c48223ef6b7",
+    "/tmp/response-v141-web-844x390-loader-stop1.png": "fd1c615a8cd5715aed5893419c624555fe23ebea79e4b6d7bcd33b7e554a6881",
+    "/tmp/response-v141-web-844x390-loader-carry1.png": "850150c249c25fb4a6ae6425e70e3083a266f93686fcf06edc9fd4d98f135e51",
+    "/tmp/response-v141-web-844x390-loader-fit1.png": "5706d760eb94914054335d5c99ccde35b192a7b7457d94d15245e368cf0f0e70",
+    "/tmp/response-v141-web-844x390-loader-stop2.png": "da9f2ce03495f8ca0491c7a0648aedf0cefa957b182cd04d56be24b0f4b226c7",
+    "/tmp/response-v141-web-844x390-loader-carry2.png": "ad60e82284ba70f7530ed3e30a0a9bb075f2d5ce2cbdcdbafc03b76e555ca50b",
+    "/tmp/response-v141-web-844x390-loader-fit2.png": "2773abc5e88681c9037c8934ee8594731994bda6a09a21d93074a354315729b6",
+    "/tmp/response-v141-web-844x390-loader-stop3.png": "11942e818f1c6dcddf2bc8607239ad48af8535c63e0a8be6fc9041462a8ed9c2",
+    "/tmp/response-v141-web-844x390-loader-carry3.png": "ee14813aa683e9ccaf585697665e6ae1fc65ed5baec74bb9d4c4891f3dff5e3c",
+    "/tmp/response-v141-web-844x390-loader-fit3.png": "12dce9de0851b52830b91cdea279c691dbb416f86fff6564d7fd5fd2180c7214",
+    "/tmp/response-v141-web-844x390-loader-complete.png": "19849587ffe08890ee0a16c6ad0d757eee44766b50cd8fefed506a944d8e2392",
+    "/tmp/response-v141-web-844x390-housing-alert.png": "cda780760dc932abbd3b7d978e5a1dff429548c03290c784fa65b98bdf4a3560",
+    "/tmp/response-v141-web-844x390-airlocks.png": "4c098ca787981e340b85dfccc1b6dea0a9cc467fe728de3658de9865839c1555",
+    "/tmp/response-v141-web-844x390-airlock-entry.png": "e4d561d4119898dd20226ffc80b0315c235ab9e7a7124e7841be5025b0a63fc6",
+    "/tmp/response-v141-web-844x390-housing-map.png": "d55ba7de6029932a169cd251967578bdaf99dffb3508a9acc8b11327629417cc",
+    "/tmp/response-v141-web-844x390-fan.png": "30bfab402bb6006147ff20644842b89814b76c991aec9dd4954d12681b592efc",
+    "/tmp/response-v141-web-844x390-evacuation.png": "e08d6f0d0a789c4216de3c3584e6a5bca3fe9d89ef62887dfe99e9f07befdfac",
+    "/tmp/response-v141-web-844x390-shelter.png": "d55b4a1ebebaf8fd11c7163ffde3a36cf1d0dbc0862c346def2f9c0779392864"
+  }
+}

@@ -1,0 +1,2935 @@
+{
+  "version": "v1.35",
+  "node": "v24.22.3",
+  "seeds": [
+    2000,
+    9919,
+    17838
+  ],
+  "limitSeconds": {
+    "hadley": 1800,
+    "variants": 600
+  },
+  "method": "Commandes du moteur à 60 Hz. Décision toutes les six images. Difficulté et équipement par défaut (Colonial sur v1.34 et v1.35), relais à pied, collecte et choix selon les offres.",
+  "limits": "Sonde automatisée avec accès à la grille et aux positions. Une partie encore en cours à la limite ne compte pas comme extraction. Aucun essai humain.",
+  "units": {
+    "xp": "XP totale, caches incluses",
+    "relay": "seconde d’activation",
+    "losses": "baisses nettes de PV par tick",
+    "doses": "points de réserve médicale consommés",
+    "holdTicks": "maintien à 60 Hz, -1 si inactif"
+  },
+  "historyColumns": [
+    "seconds",
+    "level",
+    "hp",
+    "kills",
+    "dropsRemaining",
+    "acidDamage"
+  ],
+  "before": {
+    "coreSha256": "9ff8eb741c3f9d75fae7c4fdadc2573d7444e0894e4a217f234e8983ab7d1eb5",
+    "films": [
+      {
+        "mission": "mission_survival",
+        "film": "F86",
+        "runs": [
+          {
+            "seed": 2000,
+            "weapon": "weapon_m41a",
+            "state": "run",
+            "seconds": 1800,
+            "level": 64,
+            "xp": 33456.39999999995,
+            "hp": 150,
+            "maxHp": 150,
+            "kills": 16647,
+            "relay": 5,
+            "bossDefeated": true,
+            "holdTicks": -1,
+            "firstHit": null,
+            "hits": 0,
+            "losses": 0,
+            "acid": 0,
+            "healed": 0,
+            "doses": 0,
+            "decoys": 2,
+            "sentries": 44,
+            "abilities": 85,
+            "crates": 12,
+            "choices": {
+              "equip:weapon_m56": 1,
+              "equip:weapon_m240": 1,
+              "equip:weapon_pistol": 1,
+              "equip:weapon_grenades": 1,
+              "equip:weapon_flare": 1,
+              "damage": 7,
+              "cadence": 5,
+              "passive:passive_mobility": 5,
+              "passive:passive_pickup": 5,
+              "passive:passive_endurance": 5,
+              "passive:passive_recovery": 5,
+              "passive:passive_awareness": 5,
+              "rank:weapon_m56": 4,
+              "rank:weapon_m240": 2,
+              "rank:weapon_pistol": 3,
+              "rank:weapon_grenades": 1,
+              "rank:weapon_flare": 1,
+              "reward:damage": 10,
+              "reward:credits": 8
+            },
+            "history": [
+              [
+                60,
+                5,
+                100,
+                34,
+                3,
+                0
+              ],
+              [
+                300,
+                13,
+                100,
+                302,
+                17,
+                0
+              ],
+              [
+                600,
+                24,
+                120,
+                1099,
+                28,
+                0
+              ],
+              [
+                900,
+                33,
+                140,
+                2579,
+                246,
+                0
+              ],
+              [
+                1200,
+                43,
+                140,
+                5088,
+                342,
+                0
+              ],
+              [
+                1500,
+                57,
+                150,
+                10072,
+                302,
+                0
+              ],
+              [
+                1800,
+                64,
+                150,
+                16647,
+                3590,
+                0
+              ]
+            ]
+          },
+          {
+            "seed": 9919,
+            "weapon": "weapon_m41a",
+            "state": "won",
+            "seconds": 1552,
+            "level": 58,
+            "xp": 25297.89999999992,
+            "hp": 150,
+            "maxHp": 150,
+            "kills": 10757,
+            "relay": 5,
+            "bossDefeated": true,
+            "holdTicks": 1800,
+            "firstHit": 1474,
+            "hits": 1,
+            "losses": 3,
+            "acid": 3,
+            "healed": 0,
+            "doses": 0,
+            "decoys": 2,
+            "sentries": 39,
+            "abilities": 70,
+            "crates": 10,
+            "choices": {
+              "equip:weapon_m56": 1,
+              "equip:weapon_m240": 1,
+              "equip:weapon_pistol": 1,
+              "equip:weapon_grenades": 1,
+              "equip:weapon_flare": 1,
+              "damage": 7,
+              "cadence": 5,
+              "passive:passive_mobility": 5,
+              "passive:passive_pickup": 5,
+              "passive:passive_endurance": 5,
+              "passive:passive_recovery": 5,
+              "passive:passive_awareness": 5,
+              "rank:weapon_m56": 4,
+              "rank:weapon_m240": 3,
+              "rank:weapon_pistol": 2,
+              "rank:weapon_grenades": 2,
+              "rank:weapon_flare": 1,
+              "reward:damage": 10
+            },
+            "history": [
+              [
+                60,
+                4,
+                100,
+                25,
+                3,
+                0
+              ],
+              [
+                300,
+                13,
+                100,
+                285,
+                6,
+                0
+              ],
+              [
+                600,
+                24,
+                120,
+                1086,
+                42,
+                0
+              ],
+              [
+                900,
+                34,
+                140,
+                2628,
+                74,
+                0
+              ],
+              [
+                1200,
+                44,
+                140,
+                5089,
+                116,
+                0
+              ],
+              [
+                1500,
+                57,
+                150,
+                9713,
+                87,
+                3
+              ]
+            ]
+          },
+          {
+            "seed": 17838,
+            "weapon": "weapon_m41a",
+            "state": "won",
+            "seconds": 1602,
+            "level": 63,
+            "xp": 32676.400000000023,
+            "hp": 150,
+            "maxHp": 150,
+            "kills": 13384,
+            "relay": 5,
+            "bossDefeated": true,
+            "holdTicks": 1800,
+            "firstHit": null,
+            "hits": 0,
+            "losses": 0,
+            "acid": 0,
+            "healed": 0,
+            "doses": 0,
+            "decoys": 4,
+            "sentries": 40,
+            "abilities": 72,
+            "crates": 11,
+            "choices": {
+              "equip:weapon_m56": 1,
+              "equip:weapon_m240": 1,
+              "equip:weapon_pistol": 1,
+              "equip:weapon_grenades": 1,
+              "equip:weapon_flare": 1,
+              "damage": 7,
+              "cadence": 5,
+              "passive:passive_mobility": 5,
+              "passive:passive_pickup": 5,
+              "passive:passive_endurance": 5,
+              "passive:passive_recovery": 5,
+              "passive:passive_awareness": 5,
+              "rank:weapon_m56": 2,
+              "rank:weapon_m240": 3,
+              "rank:weapon_pistol": 2,
+              "rank:weapon_grenades": 1,
+              "reward:damage": 10,
+              "noise:reserve": 1,
+              "reward:credits": 8
+            },
+            "history": [
+              [
+                60,
+                4,
+                100,
+                29,
+                6,
+                0
+              ],
+              [
+                300,
+                14,
+                100,
+                312,
+                2,
+                0
+              ],
+              [
+                600,
+                24,
+                120,
+                1090,
+                37,
+                0
+              ],
+              [
+                900,
+                34,
+                140,
+                2609,
+                121,
+                0
+              ],
+              [
+                1200,
+                44,
+                140,
+                5066,
+                164,
+                0
+              ],
+              [
+                1500,
+                57,
+                150,
+                10811,
+                971,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "mission": "mission_survival_f79",
+        "film": "F79",
+        "runs": [
+          {
+            "seed": 2000,
+            "weapon": "weapon_nostromo_incinerator",
+            "state": "run",
+            "seconds": 600,
+            "level": 22,
+            "xp": 2175,
+            "hp": 120,
+            "maxHp": 120,
+            "kills": 747,
+            "relay": 8,
+            "bossDefeated": false,
+            "holdTicks": -1,
+            "firstHit": null,
+            "hits": 0,
+            "losses": 0,
+            "acid": 0,
+            "healed": 0,
+            "doses": 0,
+            "decoys": 2,
+            "sentries": 15,
+            "abilities": 28,
+            "crates": 0,
+            "choices": {
+              "equip:weapon_flare": 1,
+              "equip:weapon_motion_tracker": 1,
+              "equip:weapon_mines": 1,
+              "equip:weapon_em_pulse": 1,
+              "damage": 7,
+              "equip:weapon_cattle_prod": 1,
+              "specialization": 3,
+              "passive:passive_mobility": 2,
+              "passive:passive_pickup": 1,
+              "passive:passive_endurance": 2,
+              "passive:passive_recovery": 1
+            },
+            "history": [
+              [
+                60,
+                5,
+                100,
+                25,
+                1,
+                0
+              ],
+              [
+                300,
+                12,
+                100,
+                211,
+                10,
+                0
+              ],
+              [
+                600,
+                22,
+                120,
+                747,
+                4,
+                0
+              ]
+            ]
+          },
+          {
+            "seed": 9919,
+            "weapon": "weapon_nostromo_incinerator",
+            "state": "run",
+            "seconds": 600,
+            "level": 22,
+            "xp": 2158,
+            "hp": 100,
+            "maxHp": 100,
+            "kills": 748,
+            "relay": 9,
+            "bossDefeated": false,
+            "holdTicks": -1,
+            "firstHit": null,
+            "hits": 0,
+            "losses": 0,
+            "acid": 0,
+            "healed": 0,
+            "doses": 0,
+            "decoys": 2,
+            "sentries": 15,
+            "abilities": 28,
+            "crates": 2,
+            "choices": {
+              "equip:weapon_flare": 1,
+              "damage": 7,
+              "equip:weapon_mines": 1,
+              "equip:weapon_em_pulse": 1,
+              "equip:weapon_cattle_prod": 1,
+              "specialization": 3,
+              "passive:passive_filter": 1,
+              "passive:passive_damage": 2,
+              "passive:passive_mobility": 2,
+              "passive:passive_pickup": 1,
+              "passive:passive_mentorship": 1
+            },
+            "history": [
+              [
+                60,
+                4,
+                100,
+                20,
+                2,
+                0
+              ],
+              [
+                300,
+                12,
+                100,
+                212,
+                9,
+                0
+              ],
+              [
+                600,
+                22,
+                100,
+                748,
+                14,
+                0
+              ]
+            ]
+          },
+          {
+            "seed": 17838,
+            "weapon": "weapon_nostromo_incinerator",
+            "state": "run",
+            "seconds": 600,
+            "level": 22,
+            "xp": 2152,
+            "hp": 100,
+            "maxHp": 100,
+            "kills": 754,
+            "relay": 8,
+            "bossDefeated": false,
+            "holdTicks": -1,
+            "firstHit": 70,
+            "hits": 13,
+            "losses": 60,
+            "acid": 30,
+            "healed": 24,
+            "doses": 24,
+            "decoys": 2,
+            "sentries": 15,
+            "abilities": 28,
+            "crates": 2,
+            "choices": {
+              "equip:weapon_flare": 1,
+              "equip:weapon_motion_tracker": 1,
+              "equip:weapon_mines": 1,
+              "equip:weapon_em_pulse": 1,
+              "damage": 6,
+              "specialization": 3,
+              "medical:refill": 1,
+              "passive:passive_filter": 1,
+              "passive:passive_damage": 2,
+              "passive:passive_mobility": 2,
+              "passive:passive_pickup": 1,
+              "passive:passive_mentorship": 1
+            },
+            "history": [
+              [
+                60,
+                3,
+                100,
+                8,
+                0,
+                0
+              ],
+              [
+                300,
+                12,
+                89,
+                217,
+                6,
+                30
+              ],
+              [
+                600,
+                22,
+                100,
+                754,
+                14,
+                30
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "mission": "mission_survival_f92",
+        "film": "F92",
+        "runs": [
+          {
+            "seed": 2000,
+            "weapon": "weapon_fiorina_lead",
+            "state": "run",
+            "seconds": 600,
+            "level": 19,
+            "xp": 1557,
+            "hp": 99,
+            "maxHp": 110,
+            "kills": 768,
+            "relay": 7,
+            "bossDefeated": false,
+            "holdTicks": -1,
+            "firstHit": 33,
+            "hits": 4,
+            "losses": 27,
+            "acid": 3,
+            "healed": 16,
+            "doses": 16,
+            "decoys": 2,
+            "sentries": 15,
+            "abilities": 26,
+            "crates": 0,
+            "choices": {
+              "equip:weapon_flare": 1,
+              "equip:weapon_mines": 1,
+              "equip:weapon_em_pulse": 1,
+              "equip:weapon_acid_neutralizer": 1,
+              "damage": 6,
+              "specialization": 3,
+              "passive:passive_acquisition": 1,
+              "passive:passive_mobility": 2,
+              "passive:passive_pickup": 1,
+              "passive:passive_endurance": 1
+            },
+            "history": [
+              [
+                60,
+                4,
+                96,
+                27,
+                5,
+                0
+              ],
+              [
+                300,
+                11,
+                96,
+                230,
+                4,
+                0
+              ],
+              [
+                600,
+                19,
+                99,
+                768,
+                10,
+                3
+              ]
+            ]
+          },
+          {
+            "seed": 9919,
+            "weapon": "weapon_fiorina_lead",
+            "state": "run",
+            "seconds": 600,
+            "level": 19,
+            "xp": 1572,
+            "hp": 99,
+            "maxHp": 110,
+            "kills": 769,
+            "relay": 7,
+            "bossDefeated": false,
+            "holdTicks": -1,
+            "firstHit": 153,
+            "hits": 2,
+            "losses": 11,
+            "acid": 3,
+            "healed": 0,
+            "doses": 0,
+            "decoys": 2,
+            "sentries": 15,
+            "abilities": 26,
+            "crates": 0,
+            "choices": {
+              "equip:weapon_flare": 1,
+              "equip:weapon_mines": 1,
+              "equip:weapon_em_pulse": 1,
+              "equip:weapon_acid_neutralizer": 1,
+              "damage": 5,
+              "specialization": 3,
+              "passive:passive_filter": 1,
+              "passive:passive_acquisition": 1,
+              "passive:passive_mobility": 2,
+              "passive:passive_pickup": 1,
+              "passive:passive_endurance": 1
+            },
+            "history": [
+              [
+                60,
+                4,
+                100,
+                27,
+                3,
+                0
+              ],
+              [
+                300,
+                11,
+                92,
+                230,
+                4,
+                0
+              ],
+              [
+                600,
+                19,
+                99,
+                769,
+                2,
+                3
+              ]
+            ]
+          },
+          {
+            "seed": 17838,
+            "weapon": "weapon_fiorina_lead",
+            "state": "run",
+            "seconds": 600,
+            "level": 19,
+            "xp": 1545,
+            "hp": 102,
+            "maxHp": 110,
+            "kills": 767,
+            "relay": 7,
+            "bossDefeated": false,
+            "holdTicks": -1,
+            "firstHit": 71,
+            "hits": 3,
+            "losses": 24,
+            "acid": 0,
+            "healed": 0,
+            "doses": 0,
+            "decoys": 2,
+            "sentries": 15,
+            "abilities": 28,
+            "crates": 2,
+            "choices": {
+              "equip:weapon_flare": 1,
+              "equip:weapon_mines": 1,
+              "equip:weapon_em_pulse": 1,
+              "equip:weapon_acid_neutralizer": 1,
+              "damage": 7,
+              "specialization": 3,
+              "passive:passive_mobility": 2,
+              "passive:passive_pickup": 1,
+              "passive:passive_endurance": 1
+            },
+            "history": [
+              [
+                60,
+                4,
+                100,
+                29,
+                1,
+                0
+              ],
+              [
+                300,
+                11,
+                92,
+                228,
+                4,
+                0
+              ],
+              [
+                600,
+                19,
+                102,
+                767,
+                13,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "mission": "mission_survival_f97",
+        "film": "F97",
+        "runs": [
+          {
+            "seed": 2000,
+            "weapon": "weapon_johner_gun",
+            "state": "run",
+            "seconds": 600,
+            "level": 18,
+            "xp": 1493,
+            "hp": 100,
+            "maxHp": 100,
+            "kills": 765,
+            "relay": 10,
+            "bossDefeated": false,
+            "holdTicks": -1,
+            "firstHit": 341,
+            "hits": 1,
+            "losses": 8,
+            "acid": 0,
+            "healed": 0,
+            "doses": 0,
+            "decoys": 2,
+            "sentries": 15,
+            "abilities": 26,
+            "crates": 2,
+            "choices": {
+              "equip:weapon_flare": 1,
+              "equip:weapon_mines": 1,
+              "equip:weapon_em_pulse": 1,
+              "equip:weapon_acid_neutralizer": 1,
+              "damage": 7,
+              "specialization": 3,
+              "passive:passive_damage": 1,
+              "passive:passive_mobility": 2
+            },
+            "history": [
+              [
+                60,
+                4,
+                100,
+                26,
+                3,
+                0
+              ],
+              [
+                300,
+                10,
+                100,
+                221,
+                7,
+                0
+              ],
+              [
+                600,
+                18,
+                100,
+                765,
+                17,
+                0
+              ]
+            ]
+          },
+          {
+            "seed": 9919,
+            "weapon": "weapon_johner_gun",
+            "state": "run",
+            "seconds": 600,
+            "level": 18,
+            "xp": 1503,
+            "hp": 91,
+            "maxHp": 100,
+            "kills": 759,
+            "relay": 8,
+            "bossDefeated": false,
+            "holdTicks": -1,
+            "firstHit": 73,
+            "hits": 7,
+            "losses": 36,
+            "acid": 12,
+            "healed": 24,
+            "doses": 24,
+            "decoys": 2,
+            "sentries": 15,
+            "abilities": 27,
+            "crates": 1,
+            "choices": {
+              "equip:weapon_flare": 1,
+              "equip:weapon_mines": 1,
+              "equip:weapon_em_pulse": 1,
+              "equip:weapon_acid_neutralizer": 1,
+              "damage": 6,
+              "specialization": 3,
+              "medical:refill": 1,
+              "passive:passive_damage": 1,
+              "passive:passive_mobility": 2
+            },
+            "history": [
+              [
+                60,
+                4,
+                100,
+                22,
+                1,
+                0
+              ],
+              [
+                300,
+                10,
+                100,
+                215,
+                8,
+                3
+              ],
+              [
+                600,
+                18,
+                91,
+                759,
+                14,
+                12
+              ]
+            ]
+          },
+          {
+            "seed": 17838,
+            "weapon": "weapon_johner_gun",
+            "state": "run",
+            "seconds": 600,
+            "level": 18,
+            "xp": 1483,
+            "hp": 100,
+            "maxHp": 100,
+            "kills": 746,
+            "relay": 9,
+            "bossDefeated": false,
+            "holdTicks": -1,
+            "firstHit": 140,
+            "hits": 1,
+            "losses": 3,
+            "acid": 3,
+            "healed": 0,
+            "doses": 0,
+            "decoys": 2,
+            "sentries": 15,
+            "abilities": 26,
+            "crates": 2,
+            "choices": {
+              "equip:weapon_flare": 1,
+              "equip:weapon_mines": 1,
+              "equip:weapon_em_pulse": 1,
+              "equip:weapon_acid_neutralizer": 1,
+              "damage": 7,
+              "specialization": 3,
+              "passive:passive_damage": 1,
+              "passive:passive_mobility": 2
+            },
+            "history": [
+              [
+                60,
+                3,
+                100,
+                23,
+                6,
+                0
+              ],
+              [
+                300,
+                11,
+                97,
+                227,
+                2,
+                3
+              ],
+              [
+                600,
+                18,
+                100,
+                746,
+                10,
+                3
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "mission": "mission_survival_p12",
+        "film": "P12",
+        "runs": [
+          {
+            "seed": 2000,
+            "weapon": "weapon_prometheus_flamethrower",
+            "state": "run",
+            "seconds": 600,
+            "level": 17,
+            "xp": 1354,
+            "hp": 95,
+            "maxHp": 100,
+            "kills": 767,
+            "relay": 4,
+            "bossDefeated": false,
+            "holdTicks": -1,
+            "firstHit": 172,
+            "hits": 1,
+            "losses": 5,
+            "acid": 0,
+            "healed": 0,
+            "doses": 0,
+            "decoys": 2,
+            "sentries": 15,
+            "abilities": 27,
+            "crates": 1,
+            "choices": {
+              "equip:weapon_flare": 1,
+              "equip:weapon_mines": 1,
+              "equip:weapon_em_pulse": 1,
+              "equip:weapon_acid_neutralizer": 1,
+              "damage": 7,
+              "specialization": 3,
+              "passive:passive_mobility": 2
+            },
+            "history": [
+              [
+                60,
+                2,
+                100,
+                26,
+                5,
+                0
+              ],
+              [
+                300,
+                8,
+                95,
+                230,
+                3,
+                0
+              ],
+              [
+                600,
+                17,
+                95,
+                767,
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "seed": 9919,
+            "weapon": "weapon_prometheus_flamethrower",
+            "state": "run",
+            "seconds": 600,
+            "level": 18,
+            "xp": 1435,
+            "hp": 100,
+            "maxHp": 100,
+            "kills": 787,
+            "relay": 5,
+            "bossDefeated": false,
+            "holdTicks": -1,
+            "firstHit": null,
+            "hits": 0,
+            "losses": 0,
+            "acid": 0,
+            "healed": 0,
+            "doses": 0,
+            "decoys": 2,
+            "sentries": 15,
+            "abilities": 26,
+            "crates": 2,
+            "choices": {
+              "equip:weapon_flare": 1,
+              "equip:weapon_mines": 1,
+              "equip:weapon_em_pulse": 1,
+              "equip:weapon_acid_neutralizer": 1,
+              "damage": 6,
+              "specialization": 3,
+              "passive:passive_acquisition": 1,
+              "passive:passive_mobility": 2,
+              "passive:passive_pickup": 1
+            },
+            "history": [
+              [
+                60,
+                3,
+                100,
+                28,
+                1,
+                0
+              ],
+              [
+                300,
+                8,
+                100,
+                233,
+                3,
+                0
+              ],
+              [
+                600,
+                18,
+                100,
+                787,
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "seed": 17838,
+            "weapon": "weapon_prometheus_flamethrower",
+            "state": "run",
+            "seconds": 600,
+            "level": 18,
+            "xp": 1375,
+            "hp": 100,
+            "maxHp": 100,
+            "kills": 776,
+            "relay": 4,
+            "bossDefeated": false,
+            "holdTicks": -1,
+            "firstHit": null,
+            "hits": 0,
+            "losses": 0,
+            "acid": 0,
+            "healed": 0,
+            "doses": 0,
+            "decoys": 2,
+            "sentries": 15,
+            "abilities": 24,
+            "crates": 4,
+            "choices": {
+              "equip:weapon_flare": 1,
+              "equip:weapon_mines": 1,
+              "equip:weapon_em_pulse": 1,
+              "equip:weapon_acid_neutralizer": 1,
+              "damage": 5,
+              "specialization": 3,
+              "passive:passive_filter": 1,
+              "passive:passive_acquisition": 1,
+              "passive:passive_mobility": 2,
+              "passive:passive_pickup": 1
+            },
+            "history": [
+              [
+                60,
+                4,
+                100,
+                32,
+                2,
+                0
+              ],
+              [
+                300,
+                8,
+                100,
+                230,
+                4,
+                0
+              ],
+              [
+                600,
+                18,
+                100,
+                776,
+                2,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "mission": "mission_survival_c17",
+        "film": "C17",
+        "runs": [
+          {
+            "seed": 2000,
+            "weapon": "weapon_covenant_rifle",
+            "state": "run",
+            "seconds": 600,
+            "level": 22,
+            "xp": 2129,
+            "hp": 110,
+            "maxHp": 110,
+            "kills": 787,
+            "relay": 6,
+            "bossDefeated": false,
+            "holdTicks": -1,
+            "firstHit": 321,
+            "hits": 2,
+            "losses": 18,
+            "acid": 0,
+            "healed": 0,
+            "doses": 0,
+            "decoys": 2,
+            "sentries": 15,
+            "abilities": 25,
+            "crates": 2,
+            "choices": {
+              "equip:weapon_flare": 1,
+              "equip:weapon_mines": 1,
+              "equip:weapon_em_pulse": 1,
+              "equip:weapon_acid_neutralizer": 1,
+              "damage": 7,
+              "specialization": 3,
+              "passive:passive_mobility": 2,
+              "passive:passive_pickup": 1,
+              "passive:passive_endurance": 1,
+              "passive:passive_recovery": 2,
+              "passive:passive_awareness": 1
+            },
+            "history": [
+              [
+                60,
+                4,
+                100,
+                26,
+                2,
+                0
+              ],
+              [
+                300,
+                12,
+                100,
+                222,
+                4,
+                0
+              ],
+              [
+                600,
+                22,
+                110,
+                787,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "seed": 9919,
+            "weapon": "weapon_covenant_rifle",
+            "state": "run",
+            "seconds": 600,
+            "level": 21,
+            "xp": 2062,
+            "hp": 110,
+            "maxHp": 110,
+            "kills": 771,
+            "relay": 6,
+            "bossDefeated": false,
+            "holdTicks": -1,
+            "firstHit": 324,
+            "hits": 2,
+            "losses": 29,
+            "acid": 0,
+            "healed": 24,
+            "doses": 24,
+            "decoys": 2,
+            "sentries": 15,
+            "abilities": 24,
+            "crates": 2,
+            "choices": {
+              "equip:weapon_flare": 1,
+              "equip:weapon_mines": 1,
+              "equip:weapon_em_pulse": 1,
+              "equip:weapon_acid_neutralizer": 1,
+              "damage": 6,
+              "specialization": 3,
+              "medical:refill": 1,
+              "passive:passive_mobility": 2,
+              "passive:passive_pickup": 1,
+              "passive:passive_endurance": 1,
+              "passive:passive_recovery": 2
+            },
+            "history": [
+              [
+                60,
+                5,
+                100,
+                28,
+                1,
+                0
+              ],
+              [
+                300,
+                12,
+                100,
+                223,
+                2,
+                0
+              ],
+              [
+                600,
+                21,
+                110,
+                771,
+                5,
+                0
+              ]
+            ]
+          },
+          {
+            "seed": 17838,
+            "weapon": "weapon_covenant_rifle",
+            "state": "run",
+            "seconds": 600,
+            "level": 21,
+            "xp": 1982,
+            "hp": 110,
+            "maxHp": 110,
+            "kills": 769,
+            "relay": 6,
+            "bossDefeated": false,
+            "holdTicks": -1,
+            "firstHit": 29,
+            "hits": 2,
+            "losses": 18,
+            "acid": 0,
+            "healed": 0,
+            "doses": 0,
+            "decoys": 2,
+            "sentries": 15,
+            "abilities": 24,
+            "crates": 3,
+            "choices": {
+              "equip:weapon_flare": 1,
+              "equip:weapon_mines": 1,
+              "equip:weapon_em_pulse": 1,
+              "equip:weapon_acid_neutralizer": 1,
+              "damage": 7,
+              "specialization": 3,
+              "passive:passive_mobility": 2,
+              "passive:passive_pickup": 1,
+              "passive:passive_endurance": 1,
+              "passive:passive_recovery": 2
+            },
+            "history": [
+              [
+                60,
+                4,
+                91,
+                27,
+                2,
+                0
+              ],
+              [
+                300,
+                12,
+                91,
+                227,
+                2,
+                0
+              ],
+              [
+                600,
+                21,
+                110,
+                769,
+                3,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "mission": "mission_survival_f24",
+        "film": "F24",
+        "runs": [
+          {
+            "seed": 2000,
+            "weapon": "weapon_f44aa",
+            "state": "run",
+            "seconds": 600,
+            "level": 18,
+            "xp": 1406,
+            "hp": 96,
+            "maxHp": 100,
+            "kills": 762,
+            "relay": 5,
+            "bossDefeated": false,
+            "holdTicks": -1,
+            "firstHit": 304,
+            "hits": 4,
+            "losses": 28,
+            "acid": 0,
+            "healed": 24,
+            "doses": 24,
+            "decoys": 2,
+            "sentries": 15,
+            "abilities": 11,
+            "crates": 0,
+            "choices": {
+              "equip:weapon_flare": 1,
+              "equip:weapon_mines": 1,
+              "equip:weapon_em_pulse": 1,
+              "equip:weapon_acid_neutralizer": 1,
+              "damage": 6,
+              "specialization": 3,
+              "passive:passive_filter": 1,
+              "passive:passive_mobility": 2,
+              "medical:refill": 1
+            },
+            "history": [
+              [
+                60,
+                4,
+                100,
+                32,
+                5,
+                0
+              ],
+              [
+                300,
+                10,
+                100,
+                222,
+                5,
+                0
+              ],
+              [
+                600,
+                18,
+                96,
+                762,
+                9,
+                0
+              ]
+            ]
+          },
+          {
+            "seed": 9919,
+            "weapon": "weapon_f44aa",
+            "state": "run",
+            "seconds": 600,
+            "level": 18,
+            "xp": 1378,
+            "hp": 100,
+            "maxHp": 100,
+            "kills": 759,
+            "relay": 5,
+            "bossDefeated": false,
+            "holdTicks": -1,
+            "firstHit": 254,
+            "hits": 1,
+            "losses": 4,
+            "acid": 0,
+            "healed": 0,
+            "doses": 0,
+            "decoys": 2,
+            "sentries": 15,
+            "abilities": 12,
+            "crates": 1,
+            "choices": {
+              "equip:weapon_flare": 1,
+              "equip:weapon_mines": 1,
+              "equip:weapon_em_pulse": 1,
+              "equip:weapon_acid_neutralizer": 1,
+              "damage": 6,
+              "specialization": 3,
+              "passive:passive_filter": 1,
+              "passive:passive_mobility": 2,
+              "passive:passive_pickup": 1
+            },
+            "history": [
+              [
+                60,
+                4,
+                100,
+                29,
+                4,
+                0
+              ],
+              [
+                300,
+                10,
+                96,
+                226,
+                4,
+                0
+              ],
+              [
+                600,
+                18,
+                100,
+                759,
+                10,
+                0
+              ]
+            ]
+          },
+          {
+            "seed": 17838,
+            "weapon": "weapon_f44aa",
+            "state": "run",
+            "seconds": 600,
+            "level": 18,
+            "xp": 1398,
+            "hp": 96,
+            "maxHp": 100,
+            "kills": 758,
+            "relay": 5,
+            "bossDefeated": false,
+            "holdTicks": -1,
+            "firstHit": 504,
+            "hits": 2,
+            "losses": 16,
+            "acid": 0,
+            "healed": 12,
+            "doses": 12,
+            "decoys": 2,
+            "sentries": 15,
+            "abilities": 11,
+            "crates": 3,
+            "choices": {
+              "equip:weapon_flare": 1,
+              "equip:weapon_mines": 1,
+              "equip:weapon_em_pulse": 1,
+              "equip:weapon_acid_neutralizer": 1,
+              "damage": 7,
+              "specialization": 3,
+              "passive:passive_mobility": 2,
+              "passive:passive_pickup": 1
+            },
+            "history": [
+              [
+                60,
+                4,
+                100,
+                30,
+                3,
+                0
+              ],
+              [
+                300,
+                10,
+                100,
+                229,
+                4,
+                0
+              ],
+              [
+                600,
+                18,
+                96,
+                758,
+                6,
+                0
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "current": {
+    "coreSha256": "975310708237421c603620c8c251bf33272c2110ec9065c45a488e511aae7bdd",
+    "films": [
+      {
+        "mission": "mission_survival",
+        "film": "F86",
+        "runs": [
+          {
+            "seed": 2000,
+            "weapon": "weapon_m41a",
+            "state": "won",
+            "fatalHit": null,
+            "seconds": 1543,
+            "level": 58,
+            "xp": 26298.49999999991,
+            "hp": 100,
+            "maxHp": 100,
+            "kills": 11832,
+            "relay": 5,
+            "bossDefeated": true,
+            "holdTicks": 1800,
+            "firstHit": 788,
+            "hits": 2,
+            "losses": 6,
+            "acid": 6,
+            "healed": 0,
+            "doses": 0,
+            "decoys": 2,
+            "sentries": 36,
+            "abilities": 72,
+            "crates": 7,
+            "choices": {
+              "equip:weapon_m56": 1,
+              "equip:weapon_m240": 1,
+              "damage": 7,
+              "equip:weapon_grenades": 1,
+              "equip:weapon_sentry": 1,
+              "cadence": 5,
+              "rank:weapon_grenades": 3,
+              "rank:weapon_m56": 5,
+              "equip:weapon_u1_launcher": 1,
+              "rank:weapon_sentry": 2,
+              "rank:weapon_u1_launcher": 3,
+              "rank:weapon_m240": 3,
+              "passive:passive_magazine": 5,
+              "passive:passive_stabilizer": 5,
+              "passive:passive_fuel": 5,
+              "reward:damage": 6,
+              "passive:passive_circuits": 4,
+              "evolve:weapon_m240": 1,
+              "evolve:weapon_grenades": 1,
+              "passive:passive_recovery": 5,
+              "evolve:weapon_sentry": 1
+            },
+            "history": [
+              [
+                60,
+                5,
+                100,
+                34,
+                3,
+                0
+              ],
+              [
+                300,
+                13,
+                100,
+                307,
+                15,
+                0
+              ],
+              [
+                600,
+                24,
+                100,
+                1094,
+                20,
+                0
+              ],
+              [
+                900,
+                34,
+                100,
+                2599,
+                24,
+                3
+              ],
+              [
+                1200,
+                44,
+                100,
+                5108,
+                212,
+                3
+              ],
+              [
+                1500,
+                58,
+                100,
+                10765,
+                879,
+                6
+              ]
+            ]
+          },
+          {
+            "seed": 9919,
+            "weapon": "weapon_m41a",
+            "state": "won",
+            "fatalHit": null,
+            "seconds": 1530,
+            "level": 56,
+            "xp": 23981.999999999935,
+            "hp": 100,
+            "maxHp": 100,
+            "kills": 10735,
+            "relay": 5,
+            "bossDefeated": true,
+            "holdTicks": 1800,
+            "firstHit": 340,
+            "hits": 1,
+            "losses": 8,
+            "acid": 0,
+            "healed": 0,
+            "doses": 0,
+            "decoys": 2,
+            "sentries": 38,
+            "abilities": 70,
+            "crates": 4,
+            "choices": {
+              "equip:weapon_m56": 1,
+              "equip:weapon_m240": 1,
+              "damage": 7,
+              "equip:weapon_grenades": 1,
+              "passive:passive_recovery": 5,
+              "cadence": 5,
+              "armor": 5,
+              "rank:weapon_m240": 3,
+              "equip:weapon_ithaca37": 1,
+              "rank:weapon_grenades": 5,
+              "rank:weapon_ithaca37": 2,
+              "rank:weapon_m56": 2,
+              "equip:weapon_m41ae2": 1,
+              "rank:weapon_m41ae2": 4,
+              "passive:passive_stabilizer": 5,
+              "passive:passive_fuel": 4,
+              "passive:passive_magazine": 3,
+              "evolve:weapon_m56": 1,
+              "evolve:weapon_m240": 1,
+              "evolve:weapon_grenades": 1,
+              "reward:damage": 5
+            },
+            "history": [
+              [
+                60,
+                4,
+                100,
+                28,
+                1,
+                0
+              ],
+              [
+                300,
+                13,
+                100,
+                283,
+                12,
+                0
+              ],
+              [
+                600,
+                24,
+                100,
+                1058,
+                7,
+                0
+              ],
+              [
+                900,
+                34,
+                100,
+                2614,
+                0,
+                0
+              ],
+              [
+                1200,
+                44,
+                100,
+                5083,
+                142,
+                0
+              ],
+              [
+                1500,
+                56,
+                100,
+                10077,
+                717,
+                0
+              ]
+            ]
+          },
+          {
+            "seed": 17838,
+            "weapon": "weapon_m41a",
+            "state": "won",
+            "fatalHit": null,
+            "seconds": 1538,
+            "level": 57,
+            "xp": 24671.699999999935,
+            "hp": 100,
+            "maxHp": 100,
+            "kills": 11096,
+            "relay": 5,
+            "bossDefeated": true,
+            "holdTicks": 1800,
+            "firstHit": null,
+            "hits": 0,
+            "losses": 0,
+            "acid": 0,
+            "healed": 0,
+            "doses": 0,
+            "decoys": 2,
+            "sentries": 38,
+            "abilities": 70,
+            "crates": 1,
+            "choices": {
+              "equip:weapon_m56": 1,
+              "equip:weapon_m240": 1,
+              "damage": 6,
+              "equip:weapon_grenades": 1,
+              "passive:passive_recovery": 5,
+              "cadence": 5,
+              "rank:weapon_m240": 4,
+              "rank:weapon_grenades": 4,
+              "rank:weapon_m56": 3,
+              "equip:weapon_ithaca37": 1,
+              "rank:weapon_ithaca37": 4,
+              "equip:weapon_m41ae2": 1,
+              "rank:weapon_m41ae2": 3,
+              "passive:passive_magazine": 3,
+              "passive:passive_stabilizer": 5,
+              "evolve:weapon_m56": 1,
+              "passive:passive_fuel": 5,
+              "reward:damage": 6,
+              "passive:passive_precision": 4
+            },
+            "history": [
+              [
+                60,
+                4,
+                100,
+                26,
+                1,
+                0
+              ],
+              [
+                300,
+                14,
+                100,
+                305,
+                5,
+                0
+              ],
+              [
+                600,
+                24,
+                100,
+                1074,
+                9,
+                0
+              ],
+              [
+                900,
+                34,
+                100,
+                2610,
+                26,
+                0
+              ],
+              [
+                1200,
+                44,
+                100,
+                5091,
+                263,
+                0
+              ],
+              [
+                1500,
+                57,
+                100,
+                10326,
+                819,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "mission": "mission_survival_f79",
+        "film": "F79",
+        "runs": [
+          {
+            "seed": 2000,
+            "weapon": "weapon_nostromo_incinerator",
+            "state": "run",
+            "fatalHit": null,
+            "seconds": 600,
+            "level": 22,
+            "xp": 2205,
+            "hp": 100,
+            "maxHp": 100,
+            "kills": 747,
+            "relay": 8,
+            "bossDefeated": false,
+            "holdTicks": -1,
+            "firstHit": 164,
+            "hits": 5,
+            "losses": 43,
+            "acid": 3,
+            "healed": 24,
+            "doses": 24,
+            "decoys": 2,
+            "sentries": 15,
+            "abilities": 27,
+            "crates": 3,
+            "choices": {
+              "equip:weapon_flare": 1,
+              "equip:weapon_motion_tracker": 1,
+              "damage": 7,
+              "equip:weapon_acid_neutralizer": 1,
+              "specialization": 3,
+              "rank:weapon_motion_tracker": 3,
+              "rank:weapon_acid_neutralizer": 3,
+              "rank:weapon_flare": 2
+            },
+            "history": [
+              [
+                60,
+                5,
+                100,
+                21,
+                1,
+                0
+              ],
+              [
+                300,
+                12,
+                90,
+                218,
+                5,
+                0
+              ],
+              [
+                600,
+                22,
+                100,
+                747,
+                0,
+                3
+              ]
+            ]
+          },
+          {
+            "seed": 9919,
+            "weapon": "weapon_nostromo_incinerator",
+            "state": "run",
+            "fatalHit": null,
+            "seconds": 600,
+            "level": 22,
+            "xp": 2178,
+            "hp": 100,
+            "maxHp": 100,
+            "kills": 747,
+            "relay": 9,
+            "bossDefeated": false,
+            "holdTicks": -1,
+            "firstHit": null,
+            "hits": 0,
+            "losses": 0,
+            "acid": 0,
+            "healed": 0,
+            "doses": 0,
+            "decoys": 2,
+            "sentries": 15,
+            "abilities": 28,
+            "crates": 0,
+            "choices": {
+              "equip:weapon_flare": 1,
+              "equip:weapon_motion_tracker": 1,
+              "damage": 7,
+              "equip:weapon_acid_neutralizer": 1,
+              "specialization": 3,
+              "rank:weapon_motion_tracker": 2,
+              "rank:weapon_acid_neutralizer": 2,
+              "rank:weapon_flare": 2,
+              "equip:weapon_cattle_prod": 1,
+              "rank:weapon_cattle_prod": 1
+            },
+            "history": [
+              [
+                60,
+                4,
+                100,
+                19,
+                2,
+                0
+              ],
+              [
+                300,
+                12,
+                100,
+                213,
+                1,
+                0
+              ],
+              [
+                600,
+                22,
+                100,
+                747,
+                3,
+                0
+              ]
+            ]
+          },
+          {
+            "seed": 17838,
+            "weapon": "weapon_nostromo_incinerator",
+            "state": "run",
+            "fatalHit": null,
+            "seconds": 600,
+            "level": 22,
+            "xp": 2254,
+            "hp": 100,
+            "maxHp": 100,
+            "kills": 760,
+            "relay": 8,
+            "bossDefeated": false,
+            "holdTicks": -1,
+            "firstHit": 59,
+            "hits": 6,
+            "losses": 39,
+            "acid": 9,
+            "healed": 0,
+            "doses": 0,
+            "decoys": 2,
+            "sentries": 15,
+            "abilities": 28,
+            "crates": 3,
+            "choices": {
+              "equip:weapon_flare": 1,
+              "equip:weapon_motion_tracker": 1,
+              "heal": 1,
+              "damage": 7,
+              "equip:weapon_acid_neutralizer": 1,
+              "specialization": 3,
+              "rank:weapon_acid_neutralizer": 2,
+              "rank:weapon_flare": 2,
+              "rank:weapon_motion_tracker": 1,
+              "equip:weapon_cattle_prod": 1,
+              "rank:weapon_cattle_prod": 1
+            },
+            "history": [
+              [
+                60,
+                3,
+                80,
+                17,
+                4,
+                0
+              ],
+              [
+                300,
+                12,
+                97,
+                208,
+                0,
+                3
+              ],
+              [
+                600,
+                22,
+                100,
+                760,
+                2,
+                9
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "mission": "mission_survival_f92",
+        "film": "F92",
+        "runs": [
+          {
+            "seed": 2000,
+            "weapon": "weapon_fiorina_lead",
+            "state": "run",
+            "fatalHit": null,
+            "seconds": 600,
+            "level": 19,
+            "xp": 1552,
+            "hp": 92,
+            "maxHp": 100,
+            "kills": 764,
+            "relay": 7,
+            "bossDefeated": false,
+            "holdTicks": -1,
+            "firstHit": 160,
+            "hits": 3,
+            "losses": 24,
+            "acid": 0,
+            "healed": 16,
+            "doses": 16,
+            "decoys": 2,
+            "sentries": 15,
+            "abilities": 24,
+            "crates": 1,
+            "choices": {
+              "equip:weapon_flare": 1,
+              "equip:weapon_mines": 1,
+              "damage": 5,
+              "equip:weapon_acid_neutralizer": 1,
+              "equip:weapon_em_pulse": 1,
+              "specialization": 4,
+              "rank:weapon_mines": 1,
+              "rank:weapon_em_pulse": 1,
+              "rank:weapon_acid_neutralizer": 1,
+              "rank:weapon_flare": 1,
+              "armor": 1
+            },
+            "history": [
+              [
+                60,
+                4,
+                100,
+                26,
+                0,
+                0
+              ],
+              [
+                300,
+                10,
+                92,
+                220,
+                2,
+                0
+              ],
+              [
+                600,
+                19,
+                92,
+                764,
+                6,
+                0
+              ]
+            ]
+          },
+          {
+            "seed": 9919,
+            "weapon": "weapon_fiorina_lead",
+            "state": "run",
+            "fatalHit": null,
+            "seconds": 600,
+            "level": 18,
+            "xp": 1521,
+            "hp": 96,
+            "maxHp": 100,
+            "kills": 771,
+            "relay": 7,
+            "bossDefeated": false,
+            "holdTicks": -1,
+            "firstHit": 25,
+            "hits": 2,
+            "losses": 16,
+            "acid": 0,
+            "healed": 12,
+            "doses": 12,
+            "decoys": 2,
+            "sentries": 15,
+            "abilities": 25,
+            "crates": 0,
+            "choices": {
+              "equip:weapon_flare": 1,
+              "damage": 7,
+              "specialization": 3,
+              "armor": 4,
+              "rank:weapon_flare": 2
+            },
+            "history": [
+              [
+                60,
+                4,
+                92,
+                30,
+                5,
+                0
+              ],
+              [
+                300,
+                11,
+                96,
+                231,
+                0,
+                0
+              ],
+              [
+                600,
+                18,
+                96,
+                771,
+                29,
+                0
+              ]
+            ]
+          },
+          {
+            "seed": 17838,
+            "weapon": "weapon_fiorina_lead",
+            "state": "run",
+            "fatalHit": null,
+            "seconds": 600,
+            "level": 19,
+            "xp": 1552,
+            "hp": 100,
+            "maxHp": 100,
+            "kills": 762,
+            "relay": 7,
+            "bossDefeated": false,
+            "holdTicks": -1,
+            "firstHit": 341,
+            "hits": 6,
+            "losses": 23,
+            "acid": 15,
+            "healed": 4,
+            "doses": 4,
+            "decoys": 2,
+            "sentries": 15,
+            "abilities": 25,
+            "crates": 2,
+            "choices": {
+              "equip:weapon_flare": 1,
+              "equip:weapon_mines": 1,
+              "damage": 7,
+              "equip:weapon_acid_neutralizer": 1,
+              "equip:weapon_em_pulse": 1,
+              "specialization": 3,
+              "rank:weapon_em_pulse": 1,
+              "rank:weapon_acid_neutralizer": 1,
+              "rank:weapon_flare": 1,
+              "rank:weapon_mines": 1
+            },
+            "history": [
+              [
+                60,
+                4,
+                100,
+                25,
+                0,
+                0
+              ],
+              [
+                300,
+                10,
+                100,
+                224,
+                11,
+                0
+              ],
+              [
+                600,
+                19,
+                100,
+                762,
+                4,
+                15
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "mission": "mission_survival_f97",
+        "film": "F97",
+        "runs": [
+          {
+            "seed": 2000,
+            "weapon": "weapon_johner_gun",
+            "state": "run",
+            "fatalHit": null,
+            "seconds": 600,
+            "level": 18,
+            "xp": 1478,
+            "hp": 100,
+            "maxHp": 100,
+            "kills": 745,
+            "relay": 10,
+            "bossDefeated": false,
+            "holdTicks": -1,
+            "firstHit": null,
+            "hits": 0,
+            "losses": 0,
+            "acid": 0,
+            "healed": 0,
+            "doses": 0,
+            "decoys": 2,
+            "sentries": 15,
+            "abilities": 27,
+            "crates": 0,
+            "choices": {
+              "equip:weapon_flare": 1,
+              "equip:weapon_mines": 1,
+              "damage": 7,
+              "equip:weapon_acid_neutralizer": 1,
+              "equip:weapon_em_pulse": 1,
+              "specialization": 4,
+              "rank:weapon_em_pulse": 1,
+              "rank:weapon_flare": 1
+            },
+            "history": [
+              [
+                60,
+                3,
+                100,
+                23,
+                5,
+                0
+              ],
+              [
+                300,
+                10,
+                100,
+                220,
+                3,
+                0
+              ],
+              [
+                600,
+                18,
+                100,
+                745,
+                8,
+                0
+              ]
+            ]
+          },
+          {
+            "seed": 9919,
+            "weapon": "weapon_johner_gun",
+            "state": "run",
+            "fatalHit": null,
+            "seconds": 600,
+            "level": 18,
+            "xp": 1511,
+            "hp": 100,
+            "maxHp": 100,
+            "kills": 759,
+            "relay": 8,
+            "bossDefeated": false,
+            "holdTicks": -1,
+            "firstHit": 336,
+            "hits": 6,
+            "losses": 33,
+            "acid": 9,
+            "healed": 24,
+            "doses": 24,
+            "decoys": 2,
+            "sentries": 15,
+            "abilities": 27,
+            "crates": 1,
+            "choices": {
+              "equip:weapon_flare": 1,
+              "equip:weapon_mines": 1,
+              "damage": 5,
+              "equip:weapon_acid_neutralizer": 1,
+              "equip:weapon_em_pulse": 1,
+              "specialization": 3,
+              "rank:weapon_flare": 2,
+              "rank:weapon_mines": 1,
+              "rank:weapon_em_pulse": 1,
+              "rank:weapon_acid_neutralizer": 1
+            },
+            "history": [
+              [
+                60,
+                4,
+                100,
+                26,
+                4,
+                0
+              ],
+              [
+                300,
+                11,
+                100,
+                227,
+                3,
+                0
+              ],
+              [
+                600,
+                18,
+                100,
+                759,
+                10,
+                9
+              ]
+            ]
+          },
+          {
+            "seed": 17838,
+            "weapon": "weapon_johner_gun",
+            "state": "run",
+            "fatalHit": null,
+            "seconds": 600,
+            "level": 18,
+            "xp": 1491,
+            "hp": 100,
+            "maxHp": 100,
+            "kills": 753,
+            "relay": 9,
+            "bossDefeated": false,
+            "holdTicks": -1,
+            "firstHit": 340,
+            "hits": 2,
+            "losses": 16,
+            "acid": 0,
+            "healed": 16,
+            "doses": 16,
+            "decoys": 2,
+            "sentries": 15,
+            "abilities": 27,
+            "crates": 0,
+            "choices": {
+              "equip:weapon_flare": 1,
+              "equip:weapon_mines": 1,
+              "damage": 6,
+              "equip:weapon_acid_neutralizer": 1,
+              "equip:weapon_em_pulse": 1,
+              "specialization": 4,
+              "rank:weapon_mines": 1,
+              "rank:weapon_em_pulse": 1,
+              "rank:weapon_flare": 1
+            },
+            "history": [
+              [
+                60,
+                4,
+                100,
+                27,
+                1,
+                0
+              ],
+              [
+                300,
+                10,
+                100,
+                220,
+                3,
+                0
+              ],
+              [
+                600,
+                18,
+                100,
+                753,
+                4,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "mission": "mission_survival_p12",
+        "film": "P12",
+        "runs": [
+          {
+            "seed": 2000,
+            "weapon": "weapon_prometheus_flamethrower",
+            "state": "run",
+            "fatalHit": null,
+            "seconds": 600,
+            "level": 17,
+            "xp": 1361,
+            "hp": 95,
+            "maxHp": 100,
+            "kills": 776,
+            "relay": 4,
+            "bossDefeated": false,
+            "holdTicks": -1,
+            "firstHit": 336,
+            "hits": 1,
+            "losses": 5,
+            "acid": 0,
+            "healed": 0,
+            "doses": 0,
+            "decoys": 2,
+            "sentries": 15,
+            "abilities": 26,
+            "crates": 1,
+            "choices": {
+              "equip:weapon_flare": 1,
+              "equip:weapon_mines": 1,
+              "damage": 6,
+              "equip:weapon_acid_neutralizer": 1,
+              "equip:weapon_em_pulse": 1,
+              "specialization": 3,
+              "rank:weapon_mines": 1,
+              "armor": 2
+            },
+            "history": [
+              [
+                60,
+                3,
+                100,
+                29,
+                1,
+                0
+              ],
+              [
+                300,
+                8,
+                100,
+                230,
+                1,
+                0
+              ],
+              [
+                600,
+                17,
+                95,
+                776,
+                9,
+                0
+              ]
+            ]
+          },
+          {
+            "seed": 9919,
+            "weapon": "weapon_prometheus_flamethrower",
+            "state": "run",
+            "fatalHit": null,
+            "seconds": 600,
+            "level": 18,
+            "xp": 1393,
+            "hp": 100,
+            "maxHp": 100,
+            "kills": 777,
+            "relay": 5,
+            "bossDefeated": false,
+            "holdTicks": -1,
+            "firstHit": null,
+            "hits": 0,
+            "losses": 0,
+            "acid": 0,
+            "healed": 0,
+            "doses": 0,
+            "decoys": 2,
+            "sentries": 15,
+            "abilities": 27,
+            "crates": 0,
+            "choices": {
+              "equip:weapon_flare": 1,
+              "equip:weapon_mines": 1,
+              "damage": 6,
+              "equip:weapon_acid_neutralizer": 1,
+              "equip:weapon_em_pulse": 1,
+              "specialization": 4,
+              "rank:weapon_mines": 1,
+              "rank:weapon_em_pulse": 1,
+              "rank:weapon_flare": 1
+            },
+            "history": [
+              [
+                60,
+                3,
+                100,
+                25,
+                2,
+                0
+              ],
+              [
+                300,
+                8,
+                100,
+                238,
+                4,
+                0
+              ],
+              [
+                600,
+                18,
+                100,
+                777,
+                6,
+                0
+              ]
+            ]
+          },
+          {
+            "seed": 17838,
+            "weapon": "weapon_prometheus_flamethrower",
+            "state": "run",
+            "fatalHit": null,
+            "seconds": 600,
+            "level": 18,
+            "xp": 1418,
+            "hp": 100,
+            "maxHp": 100,
+            "kills": 765,
+            "relay": 4,
+            "bossDefeated": false,
+            "holdTicks": -1,
+            "firstHit": null,
+            "hits": 0,
+            "losses": 0,
+            "acid": 0,
+            "healed": 0,
+            "doses": 0,
+            "decoys": 2,
+            "sentries": 15,
+            "abilities": 26,
+            "crates": 1,
+            "choices": {
+              "equip:weapon_flare": 1,
+              "equip:weapon_mines": 1,
+              "damage": 5,
+              "equip:weapon_acid_neutralizer": 1,
+              "equip:weapon_em_pulse": 1,
+              "specialization": 4,
+              "rank:weapon_flare": 2,
+              "rank:weapon_mines": 1,
+              "rank:weapon_em_pulse": 1
+            },
+            "history": [
+              [
+                60,
+                3,
+                100,
+                25,
+                2,
+                0
+              ],
+              [
+                300,
+                8,
+                100,
+                222,
+                1,
+                0
+              ],
+              [
+                600,
+                18,
+                100,
+                765,
+                0,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "mission": "mission_survival_c17",
+        "film": "C17",
+        "runs": [
+          {
+            "seed": 2000,
+            "weapon": "weapon_covenant_rifle",
+            "state": "run",
+            "fatalHit": null,
+            "seconds": 600,
+            "level": 21,
+            "xp": 2041,
+            "hp": 91,
+            "maxHp": 100,
+            "kills": 773,
+            "relay": 6,
+            "bossDefeated": false,
+            "holdTicks": -1,
+            "firstHit": 326,
+            "hits": 3,
+            "losses": 21,
+            "acid": 0,
+            "healed": 12,
+            "doses": 12,
+            "decoys": 2,
+            "sentries": 15,
+            "abilities": 23,
+            "crates": 0,
+            "choices": {
+              "equip:weapon_flare": 1,
+              "equip:weapon_mines": 1,
+              "damage": 7,
+              "equip:weapon_em_pulse": 1,
+              "specialization": 3,
+              "rank:weapon_mines": 3,
+              "armor": 4
+            },
+            "history": [
+              [
+                60,
+                6,
+                100,
+                37,
+                1,
+                0
+              ],
+              [
+                300,
+                12,
+                100,
+                227,
+                1,
+                0
+              ],
+              [
+                600,
+                21,
+                91,
+                773,
+                8,
+                0
+              ]
+            ]
+          },
+          {
+            "seed": 9919,
+            "weapon": "weapon_covenant_rifle",
+            "state": "run",
+            "fatalHit": null,
+            "seconds": 600,
+            "level": 21,
+            "xp": 1994,
+            "hp": 100,
+            "maxHp": 100,
+            "kills": 772,
+            "relay": 6,
+            "bossDefeated": false,
+            "holdTicks": -1,
+            "firstHit": 329,
+            "hits": 1,
+            "losses": 9,
+            "acid": 0,
+            "healed": 0,
+            "doses": 0,
+            "decoys": 2,
+            "sentries": 15,
+            "abilities": 25,
+            "crates": 1,
+            "choices": {
+              "equip:weapon_flare": 1,
+              "equip:weapon_mines": 1,
+              "damage": 6,
+              "equip:weapon_acid_neutralizer": 1,
+              "passive:passive_recovery": 1,
+              "specialization": 3,
+              "rank:weapon_mines": 2,
+              "rank:weapon_acid_neutralizer": 2,
+              "rank:weapon_flare": 1,
+              "equip:weapon_em_pulse": 1,
+              "rank:weapon_em_pulse": 1
+            },
+            "history": [
+              [
+                60,
+                5,
+                100,
+                31,
+                0,
+                0
+              ],
+              [
+                300,
+                12,
+                100,
+                231,
+                2,
+                0
+              ],
+              [
+                600,
+                21,
+                100,
+                772,
+                12,
+                0
+              ]
+            ]
+          },
+          {
+            "seed": 17838,
+            "weapon": "weapon_covenant_rifle",
+            "state": "run",
+            "fatalHit": null,
+            "seconds": 600,
+            "level": 21,
+            "xp": 2046,
+            "hp": 100,
+            "maxHp": 100,
+            "kills": 777,
+            "relay": 6,
+            "bossDefeated": false,
+            "holdTicks": -1,
+            "firstHit": null,
+            "hits": 0,
+            "losses": 0,
+            "acid": 0,
+            "healed": 0,
+            "doses": 0,
+            "decoys": 2,
+            "sentries": 14,
+            "abilities": 23,
+            "crates": 2,
+            "choices": {
+              "equip:weapon_flare": 1,
+              "equip:weapon_mines": 1,
+              "damage": 7,
+              "equip:weapon_acid_neutralizer": 1,
+              "passive:passive_recovery": 1,
+              "specialization": 3,
+              "rank:weapon_acid_neutralizer": 2,
+              "rank:weapon_flare": 1,
+              "rank:weapon_mines": 1,
+              "equip:weapon_em_pulse": 1,
+              "rank:weapon_em_pulse": 1
+            },
+            "history": [
+              [
+                60,
+                5,
+                100,
+                28,
+                2,
+                0
+              ],
+              [
+                300,
+                12,
+                100,
+                233,
+                4,
+                0
+              ],
+              [
+                600,
+                21,
+                100,
+                777,
+                1,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "mission": "mission_survival_f24",
+        "film": "F24",
+        "runs": [
+          {
+            "seed": 2000,
+            "weapon": "weapon_f44aa",
+            "state": "run",
+            "fatalHit": null,
+            "seconds": 600,
+            "level": 18,
+            "xp": 1402,
+            "hp": 100,
+            "maxHp": 100,
+            "kills": 769,
+            "relay": 5,
+            "bossDefeated": false,
+            "holdTicks": -1,
+            "firstHit": 343,
+            "hits": 4,
+            "losses": 20,
+            "acid": 0,
+            "healed": 0,
+            "doses": 0,
+            "decoys": 2,
+            "sentries": 15,
+            "abilities": 11,
+            "crates": 0,
+            "choices": {
+              "equip:weapon_flare": 1,
+              "equip:weapon_mines": 1,
+              "damage": 6,
+              "equip:weapon_acid_neutralizer": 1,
+              "passive:passive_recovery": 1,
+              "specialization": 3,
+              "rank:weapon_mines": 2,
+              "rank:weapon_acid_neutralizer": 1,
+              "armor": 1
+            },
+            "history": [
+              [
+                60,
+                4,
+                100,
+                32,
+                1,
+                0
+              ],
+              [
+                300,
+                10,
+                100,
+                230,
+                4,
+                0
+              ],
+              [
+                600,
+                18,
+                100,
+                769,
+                8,
+                0
+              ]
+            ]
+          },
+          {
+            "seed": 9919,
+            "weapon": "weapon_f44aa",
+            "state": "run",
+            "fatalHit": null,
+            "seconds": 600,
+            "level": 18,
+            "xp": 1401,
+            "hp": 64,
+            "maxHp": 100,
+            "kills": 762,
+            "relay": 5,
+            "bossDefeated": false,
+            "holdTicks": -1,
+            "firstHit": 518,
+            "hits": 18,
+            "losses": 85,
+            "acid": 33,
+            "healed": 24,
+            "doses": 24,
+            "decoys": 2,
+            "sentries": 15,
+            "abilities": 11,
+            "crates": 0,
+            "choices": {
+              "equip:weapon_flare": 1,
+              "equip:weapon_mines": 1,
+              "damage": 7,
+              "equip:weapon_acid_neutralizer": 1,
+              "equip:weapon_em_pulse": 1,
+              "specialization": 3,
+              "rank:weapon_em_pulse": 1,
+              "heal": 1,
+              "rank:weapon_flare": 1
+            },
+            "history": [
+              [
+                60,
+                4,
+                100,
+                27,
+                0,
+                0
+              ],
+              [
+                300,
+                10,
+                100,
+                223,
+                8,
+                0
+              ],
+              [
+                600,
+                18,
+                64,
+                762,
+                10,
+                33
+              ]
+            ]
+          },
+          {
+            "seed": 17838,
+            "weapon": "weapon_f44aa",
+            "state": "run",
+            "fatalHit": null,
+            "seconds": 600,
+            "level": 18,
+            "xp": 1388,
+            "hp": 100,
+            "maxHp": 100,
+            "kills": 749,
+            "relay": 5,
+            "bossDefeated": false,
+            "holdTicks": -1,
+            "firstHit": null,
+            "hits": 0,
+            "losses": 0,
+            "acid": 0,
+            "healed": 0,
+            "doses": 0,
+            "decoys": 2,
+            "sentries": 14,
+            "abilities": 11,
+            "crates": 1,
+            "choices": {
+              "equip:weapon_flare": 1,
+              "equip:weapon_mines": 1,
+              "damage": 6,
+              "equip:weapon_acid_neutralizer": 1,
+              "passive:passive_recovery": 1,
+              "specialization": 3,
+              "rank:weapon_mines": 2,
+              "rank:weapon_acid_neutralizer": 1,
+              "rank:weapon_flare": 1
+            },
+            "history": [
+              [
+                60,
+                4,
+                100,
+                31,
+                0,
+                0
+              ],
+              [
+                300,
+                10,
+                100,
+                226,
+                1,
+                0
+              ],
+              [
+                600,
+                18,
+                100,
+                749,
+                5,
+                0
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

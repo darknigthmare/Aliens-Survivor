@@ -1,0 +1,71 @@
+{
+  "version": "v1.31",
+  "prototype_status": "prototype_tested",
+  "classification": "original_gameplay_adaptation",
+  "productionReady": false,
+  "balance_status": "not_measured_with_players",
+  "source": ["docs/bible/01_GAMEPLAY.md", "docs/bible/07_ABILITIES.md", "docs/bible/22_MODES_META_ECONOMY.md"],
+  "missionAddition": {
+    "id": "mission_hunt_lv426",
+    "menuGroup": "Chasse",
+    "briefingCount": 1,
+    "campaignInsertAfter": "mission_extract",
+    "campaignSite": "lv426-processor",
+    "menuGroups": ["Survie", "Survie par film", "Chasse", "Opérations", "Entraînement"]
+  },
+  "runtimeSets": {
+    "ruleMissionsAdded": [],
+    "metaMissionsAdded": [],
+    "lockedMissionsAdded": [],
+    "unlocksAdded": ["mode:hunt", "success:queen_hunt", "success:boss_requisition"]
+  },
+  "dossiers": {
+    "reachable": 244,
+    "addedIds": ["place:mission_hunt_lv426"],
+    "excludedMissions": ["mission_survival_endless"],
+    "categories": ["enemy", "weapon", "evolution", "place"]
+  },
+  "parameters": {
+    "hunt": {"descentTicks": 28800, "escapeTicks": 18000, "durationTicks": 54000, "enemyCap": 140, "eliteTimes": [180, 300, 420], "eliteHp": [160, 220, 280], "victoryCredits": 150},
+    "passives": {"maxRank": 5, "recoveryQuietTicks": 180, "terrainRadius": 120, "ricochetLimit": 1},
+    "passiveSlots": 6,
+    "parasite": {"ticks": 60, "recover": 30, "readyTicks": 120, "headLift": 12},
+    "bulkheads": {"ticks": 240, "warnAt": 180, "reach": 16, "tile": 32, "cols": 64},
+    "extraction": {"ticks": 1800, "radius": 40},
+    "evolutions": {"bullets": 1500, "zones": 300, "fireZones": 12, "fireRadius": 22, "fireLife": 360, "orbitZones": 3, "orbitRadius": 65, "orbitDamageRadius": 18, "orbitLife": 330, "lightRadius": 120, "fragmentCount": 3, "fragmentLife": 24, "fragmentSpeed": 260},
+    "sensing": {"range": 500, "darkFactor": 0.7, "projectorRange": 146, "projectorHalf": 0.52, "shoulderOffset": 5, "flareLight": 100, "warningTicks": 180},
+    "chests": {"heal": 25, "credits": 25, "score": 250, "damageCap": 10, "bossCredits": 50, "chestCap": 100}
+  },
+  "fixtures": {
+    "hunt": {"inMissionDefs": true, "enemyCap": 140, "defenseTicks": 28800, "escapeTicks": 18000, "combatMetaDisabled": true, "blockedByLiveQueen": true, "extractableAfterQueenKill": true, "unlockBeforeQueenKill": false, "unlockAfterQueenKill": true, "successAfterVictory": true, "victoryCredits": 250, "legacyRipleyUnlock": true},
+    "passives": {"count": 13, "rankCap": true, "slotCap": true, "magazine": 32, "ammoPreserved": true, "supportMagazine": 62, "supportAmmoPreserved": true, "ordinaryHeal": 30, "medicalHeal": 30, "medicalStat": 30, "noResurrection": true, "terrainFactor": 0.75, "eliteImmune": true, "queenImmune": true},
+    "migration": {"roundtrip": true, "lastDamageAt": 0, "secondWindUsed": false, "extractionHold": -1, "doorPressureZero": true, "excessRankRejected": true, "recursiveFragmentRejected": true},
+    "revivals": {"metaReleased": true, "passiveReleased": true, "deathReleased": true, "acidTaken": 3, "finalState": "dead", "operationAcidTaken": 1, "cleanOperationUnlockPrevented": true},
+    "fragments": {"explosiveKills": 1, "countedOnce": true, "noRicochet": true, "noExtraRng": true},
+    "navigation": {"huntBreach": false, "huntHold": true, "endlessBreach": true, "endlessHold": true, "queenHold": false, "holdStartedAtZero": true, "holdFrozenOnPause": true, "holdCompletedAt1800": true, "holdCancelledOutside": true},
+    "sensing": {"unequippedUnavailable": true, "frontDetected": true, "backExcluded": true, "stationaryExcluded": true, "unlitRange": 350, "litRange": 500, "inactiveLightRange": 350, "blockedLightRange": 350, "silenceDisables": true},
+    "chests": {"choiceToolsBlocked": true, "savedSecondPage": true, "pageCoverage": 6, "choiceFreezesSimulation": true, "cancellationReturnsChest": true, "cancellationHasNoReward": true, "choiceRewardsOnce": true, "bossRankGain": 3, "bossCredits": 50, "bossSuccess": true, "settlesOnce": true, "fullBuildRecognized": true, "fullBuildCards": true, "levelCreditReward": 25, "perkHealing": 37.5, "damageCapped": true, "noCredits": true, "endlessNoProgression": true, "scoreReward": 250, "ammoFallback": true, "forbiddenCreditsRejected": true, "forgedChoicesRejected": true, "legacyChoiceKind": "elite", "legacyRewardsNeutral": true, "damageHp": [10, 9]}
+  },
+  "registries": ["data/passives.v131.json", "data/facehugger-grab.v131.json", "data/navigation.v131.json", "data/weapon-evolutions.v131.json", "data/sensing.v131.json"],
+  "chests": {"status": "prototype_tested", "proof": "Runtime constants, six eligible evolutions across two saved pages, cancellation without reward, single settlement, three boss ranks, full-build rewards and caps, actual healing/damage, conservative migration, invalid save rejection and score-only Infini boundary are checked by isolated Node fixtures."},
+  "validation": {
+    "method": "Exported Node parameters and disclosed isolated helper/terminal-state fixtures; no browser storage or personal profile.",
+    "targetedNode": {"command": "node --test --test-isolation=none prototype/hunt.test.mjs prototype/hugger-grab.test.mjs prototype/passives.test.mjs prototype/weapon-evolutions.test.mjs prototype/door-pressure.test.mjs prototype/extraction-hold.test.mjs prototype/sensing.test.mjs", "tests": 72, "pass": 72, "fail": 0},
+    "chestIntegrationNode": {"command": "node --test --test-isolation=none prototype/chest-integration.test.mjs prototype/chest-choice.test.mjs prototype/hunt.test.mjs", "tests": 15, "pass": 15, "fail": 0},
+    "python": ["validate_prototype_v121.py PASS", "validate_bible.py PASS", "validate_expansion.py PASS"],
+    "historicalRegistriesChanged": 0,
+    "humanPlaytests": 0,
+    "newSprites": 0,
+    "performance": "not_measured",
+    "visualFidelity": "not_assessed",
+    "limits": "Fixtures exercise selected integration boundaries and do not simulate a complete Chasse or certify balance, rendering or artistic 1:1 fidelity. The victory-credit fixture has one boss objective (100 ordinary victory credits plus the 150-credit Chasse bonus)."
+  },
+  "integrationFinal": {
+    "status": "prototype_integrated_tested",
+    "qa": "data/qa.v131.json",
+    "simulation": "data/gameplay-simulation.v131.json",
+    "browser": "data/gameplay-browser.v131.json",
+    "scope": "Final combined QA, disclosed structural/replay simulations and browser acceptance are separate from this addendum's exported-parameter and transaction fixtures. The simulation report deliberately excludes chest transactions, which are covered by this addendum, chest tests and browser acceptance.",
+    "limits": ["Browser and structural interventions are declared in their raw reports; no raw result is rewritten here.", "Human balance, measured CPU/browser FPS and artistic 1:1 fidelity remain unassessed."]
+  }
+}

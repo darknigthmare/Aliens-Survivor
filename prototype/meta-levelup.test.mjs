@@ -197,7 +197,7 @@ test("unlock conditions follow bible 22 §4 and lock only the Survie menu", () =
   assert.ok(weaponLocked(p, "mission_survival", "weapon_m56"));
   assert.equal(weaponLocked(p, "mission_survival", "weapon_m41a"), false);
   const s = quiet(create(9, "weapon_motion_tracker", "mission_survival", "marine"));
-  s.tick = 600 * 60; s.p.level = 21; s.stats.elites = 15; s.stats.eggs = 30; s.kills = 100;
+  s.tick = 600 * 60; s.p.level = 21; s.stats.elites = 15; s.stats.eggs = 30; s.stats.burnedEggs = 30; s.kills = 100;
   const got = earnedUnlocks(s);
   for (const id of ["crew:william_hudson", "crew:jenette_vasquez", "weapon:weapon_m56", "weapon:weapon_m240"]) assert.ok(got.includes(id), id);
   assert.ok(!got.includes("crew:dwayne_hicks"), "no extraction");

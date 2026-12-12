@@ -29,6 +29,8 @@
     <h1>Menu principal</h1>
     <nav class="console-list" aria-label="Menu principal">
       <button id="main-missions" data-cover="colony"><span>Opérations</span></button>
+      <a id="main-solo" data-cover="approach" href="./expedition.html?monde=hadley"><span>Solo · Escouade</span></a>
+      <a id="main-career" data-cover="operations" href="./expedition.html?monde=hadley&amp;campagne=1"><span>Campagne · Hadley</span></a>
       <a id="main-contracts" data-cover="gantry" href="./index.html"><span>Contrats de survie</span></a>
       <button id="main-map" data-cover="valley"><span>Cartographie</span></button>
       <button id="main-settings" data-cover="operations"><span>Réglages</span></button>
@@ -54,6 +56,7 @@
           <a class="primary" id="deploy" href="./index.html?contrat=mission_queen_lv426"><i class="play" aria-hidden="true"></i><span>Lancer le contrat</span></a>
           <button class="secondary" id="replay"><span aria-hidden="true">▷</span> Voir l’introduction</button>
         </div>
+        <p id="launch-access-reason" class="access-reason" role="status" hidden></p>
       </section>
     </div>
   </main>
@@ -101,9 +104,11 @@
   <p class="campaign-note">Choisissez un secteur, puis une Survie ou une Opération. Chaque lien ouvre le contrat avec horde, XP et montée de niveau.</p>
   <ul class="destinations" id="campaign">
     <li><a data-campaign="hadley" href="./index.html?contrat=mission_survival"><span>Hadley’s Hope · Survie (30 min)</span><small>LV-426 · secteur modulaire, élites, extraction à 25:00</small></a></li>
+    <li><a data-campaign="hadley" href="./index.html?contrat=mission_survival_endless"><span>Hadley’s Hope · Infini</span><small>Après une extraction de Survie · vagues sans limite, retrait volontaire, score uniquement</small></a></li>
     <li><a data-campaign="hadley" href="./index.html?contrat=mission_survival_apc"><span>Hadley’s Hope · Survie : convoi APC (40 min)</span><small>LV-426 · APC en soutien, extraction à bord à 35:00, crédits ×1,2</small></a></li>
     <li><a data-campaign="hadley" href="./index.html?contrat=mission_extract"><span>Hadley’s Hope · Extraction (6 min)</span><small>LV-426 · partie courte</small></a></li>
-    <li><a data-campaign="hadley" href="./expedition.html?monde=hadley-horde"><span>Hadley’s Hope · Expédition de survie (15 min)</span><small>Monde ouvert · horde, XP et montée de niveau, tir automatique</small></a></li>
+    <li><a data-campaign="hadley" href="./expedition.html?monde=hadley-horde"><span>Hadley’s Hope · Expédition de survie (15 min)</span><small>Tir automatique, coffres d’élite et évolutions · défendez la plateforme 30 s après l’appel</small></a></li>
+    <li><a data-campaign="lv426-processor" href="./index.html?contrat=mission_hunt_lv426"><span>Processeur atmosphérique · Chasse à la Reine</span><small>Après une Reine neutralisée · horde, combat de boss et évacuation, 8–15 min</small></a></li>
     <li><a data-campaign="lv426-processor" href="./index.html?contrat=mission_queen_operation"><span>Processeur atmosphérique · Opération (15 min)</span><small>Chambre de la Reine · descente du monte-charge sous la horde</small></a></li>
     <li><a data-campaign="auriga" href="./index.html?contrat=mission_betty_route"><span>USM Auriga · Opération (12 min)</span><small>Route de la Betty · hangar, soute et rampe sous la horde</small></a></li>
     <li><a data-campaign="sevastopol" href="./index.html?contrat=mission_seegson_lockdown"><span>Sévastopol · Opération</span><small>Transit de maintenance</small></a></li>
@@ -115,14 +120,14 @@
     <li><a data-film="mission_survival_f92" href="./index.html?contrat=mission_survival_f92"><span>Survie : Fiorina 161 (Alien 3, 1992)</span><small>30 min · horde du film, élite final à 24:00</small></a></li>
     <li><a data-film="mission_survival_f97" href="./index.html?contrat=mission_survival_f97"><span>Survie : Auriga (Alien Resurrection, 1997)</span><small>30 min · horde du film, élite final à 24:00</small></a></li>
     <li><a data-film="mission_survival_p12" href="./index.html?contrat=mission_survival_p12"><span>Survie : LV-223 (Prometheus, 2012)</span><small>30 min · horde du film, élite final à 24:00</small></a></li>
-    <li><a data-film="mission_survival_c17" href="./index.html?contrat=mission_survival_c17"><span>Survie : Origae-6 (Alien: Covenant, 2017)</span><small>30 min · horde du film, élite final à 24:00</small></a></li>
+    <li><a data-film="mission_survival_c17" href="./index.html?contrat=mission_survival_c17"><span>Survie : Planète 4 (Alien: Covenant, 2017)</span><small>30 min · horde du film, élite final à 24:00</small></a></li>
     <li><a data-film="mission_survival_f24" href="./index.html?contrat=mission_survival_f24"><span>Survie : Renaissance (Alien: Romulus, 2024)</span><small>30 min · horde du film, élite final à 24:00</small></a></li>
   </ul>
   <h3 class="campaign-bonus">Exploration libre · mode bonus</h3>
   <p class="campaign-note">Conduite, vol et visite des lieux, visée manuelle. Hors des modes classés : ni XP, ni crédits de réquisition, ni montée de niveau.</p>
   <ul class="destinations">
     <li><a id="dest-renaissance" href="./expedition.html?monde=renaissance"><span>Station Renaissance</span><small>De Remus au monte-charge de Romulus</small></a></li>
-    <li><a id="dest-hadley" href="./expedition.html?monde=hadley"><span>Hadley’s Hope</span><small>LV-426</small></a></li>
+    <li><a id="dest-hadley" href="./expedition.html?monde=hadley"><span>Hadley’s Hope</span><small>LV-426 · Escouade, APC, Cheyenne et Power Loader</small></a></li>
     <li><a href="./expedition.html?monde=fury161"><span>Fiorina 161</span><small>Fonderie</small></a></li>
     <li><a id="dest-lv223" href="./expedition.html?monde=lv223"><span>LV-223</span><small>Installation des Ingénieurs</small></a></li>
     <li><a href="./expedition.html?monde=planet4"><span>Planète 4</span><small>Cité des Ingénieurs</small></a></li>

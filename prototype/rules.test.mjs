@@ -1,7 +1,7 @@
 // v1.24 (BL-COH-30) : directives, niveau d'alerte, défi quotidien, dossiers, migration du profil ; Marquage (BL-COH-29).
 import test from "node:test";
 import assert from "node:assert/strict";
-import {create, step, upgradeOffers, trackerMark, MARK, TICK} from "./core.mjs";
+import {create, step, choose, upgradeOffers, trackerMark, MARK, TICK} from "./core.mjs";
 import {serializeRun, restoreRun} from "./save.mjs";
 import {validRules, rulesAllowKit, dailySeed, dailyDate, xpFactor, spawnFactor, enemyHpFactor, damageFactor, reloadFactor, eggCapFactor, emptyRules} from "./rules.mjs";
 import {newProfile, migrateProfile, validProfile, settleRun, runCredits, runScore, runDossiers, earnedUnlocks, PROFILE_VERSION} from "./meta.mjs";
@@ -56,7 +56,11 @@ test("alerte : plus d'apparitions qu'au niveau 0 sur la même seed", () => {
     const s = create(11, "weapon_m41a", "mission_survival", "marine", {rules: rules([], alert)});
     s.terminal.activated = true;
     let spawned = 0, before = 0;
-    for (let i = 0; i < 90 * TICK; i++) { before = s.nextId; step(s, {x: 0, y: 0}); spawned += s.nextId - before; s.p.hp = s.p.maxHp; }
+    for (let i = 0; i < 90 * TICK; i++) {
+      if(s.state==="upgrade")assert.ok(choose(s,s.offers[0]));
+      before = s.nextId; step(s, {x: 0, y: 0}); spawned += s.nextId - before; s.p.hp = s.p.maxHp;
+    }
+    assert.equal(s.tick,90*TICK,"les deux niveaux d’alerte doivent simuler les mêmes 90 secondes");
     return spawned;
   };
   assert.ok(count(5) > count(0));
@@ -114,9 +118,10 @@ test("directives débloquées par succès et choix refusés tant qu'ils sont ver
   assert.ok(validProfile(p));
 });
 
-test("profil v1 migré en v2 sans perte", () => {
+test("profil v1 migré à la version courante sans perte", () => {
   const v2 = newProfile();
-  const {dossiers, daily, choices, ...rest} = v2;
+  v2.unlocks.push("crew:rain_carradine"); // Rain was an unconditional legacy start unlock.
+  const {dossiers, daily, choices, progression, ...rest} = v2;
   const v1 = {...rest, version: 1, credits: 40, earned: 40};
   const m = migrateProfile(v1);
   assert.equal(m.version, PROFILE_VERSION);
@@ -139,9 +144,9 @@ test("sauvegarde : règles restaurées, règles falsifiées refusées", () => {
   assert.throws(() => restoreRun(JSON.stringify(raw)));
 });
 
-test("Marquage : une cible dans le balayage du détecteur prend plus de dégâts", () => {
+test("Marquage : une cible mobile devant le détecteur prend plus de dégâts", () => {
   const s = create(4, "weapon_motion_tracker", "mission_survival", "william_hudson");
-  const e = {x: s.p.x + 100, y: s.p.y};
+  const e = {x: s.p.x + 100, y: s.p.y,sensorMotion:{tick:s.tick,vx:-1,vy:0}};
   assert.equal(trackerMark(s, e), 1);
   s.radarUntil = s.tick + 60; s.radarRange = 500;
   assert.equal(trackerMark(s, e), 1 + MARK.base);

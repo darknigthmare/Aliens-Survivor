@@ -1,0 +1,343 @@
+{
+  "version": "1.34",
+  "date": "2026-12-12T09:27:26.412Z",
+  "results": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "errors": [],
+      "bootAndLocks": {
+        "profileVersion": 4,
+        "newGatesLocked": true,
+        "directUrlPreflight": true,
+        "savedRunPreserved": true,
+        "f44ExtractContinuityGuard": true,
+        "capture": "/tmp/gameplay-v133-locked-1440x900.png"
+      },
+      "legacyResume": {
+        "legacyExactRainKitResumed": true,
+        "noNewGrants": true,
+        "newArchiveStillLocked": true,
+        "huntAndEndlessStillLocked": true,
+        "modernLockedSavePreserved": true,
+        "capture": "/tmp/gameplay-v133-legacy-rain-1440x900.png"
+      },
+      "migration": {
+        "v3FieldsPreserved": true,
+        "v4Persisted": true,
+        "grantsPreservedWithoutWins": true,
+        "legacyLabels": true,
+        "tableRegion": {
+          "clientWidth": 423,
+          "scrollWidth": 423,
+          "focusable": true,
+          "keyboardScrollable": false
+        },
+        "capture": "/tmp/gameplay-v133-migration-1440x900.png",
+        "tableCapture": "/tmp/gameplay-v133-migration-table-1440x900.png"
+      },
+      "operationsBoundary": {
+        "savedStartTick": 53999,
+        "observedTick": 54005,
+        "operationsOpened": true,
+        "bettyChapterStillRequired": true,
+        "noInventedWin": true,
+        "capture": "/tmp/gameplay-v133-operations-1440x900.png"
+      },
+      "chapters": {
+        "method": "synthetic terminal facts via public settleRun, UI gates checked after each profile update",
+        "hadleyPlusApcOneChapter": true,
+        "recruitCannotAdvanceChapter": true,
+        "archivesAfterTwoChapters": true,
+        "lockedRainOption": true,
+        "staleF44SelectionBlocksLaunch": true,
+        "colonialChainToC17": true,
+        "f24AccessibleButNotWon": true,
+        "rainUnlockedOnce": true,
+        "newRainDeployment": true,
+        "capture": "/tmp/gameplay-v133-chapters-rain-1440x900.png"
+      },
+      "profileStorage": {
+        "realCrossTabStorageEvent": true,
+        "pausedRunUnchanged": true,
+        "modern133ResumeDeniedWithReason": true,
+        "modernSavePreserved": true,
+        "legacy132Resumed": true,
+        "noInventedGrantsOrWins": true,
+        "newDeploymentLocked": true,
+        "capture": "/tmp/gameplay-v133-storage-1440x900.png"
+      },
+      "alertHud": {
+        "relayOnce": true,
+        "threeAuthoredCachesOnce": true,
+        "currentCappedAt5": true,
+        "initialRemains2": true,
+        "xpMeterUsesActualThreshold": 51,
+        "mentorFixtureRank": 3,
+        "saveAndResume": true,
+        "positionedCacheFixtures": true,
+        "capture": "/tmp/gameplay-v133-alert-1440x900.png"
+      },
+      "sas": {
+        "savedStart": 3598,
+        "realBoundaryCrossed": true,
+        "fixtureInvulnerability": 1000000,
+        "pauseFrozen": true,
+        "saveAndResume": true,
+        "hudComplete": true,
+        "unlockOnlyAfterSettlement": true,
+        "settled": {
+          "runs": 1,
+          "idempotent": true
+        },
+        "capture": "/tmp/gameplay-v133-sas-1440x900.png"
+      },
+      "burns": {
+        "coreConeKillsBeforeSave": 29,
+        "liveViewThirtiethKill": true,
+        "sourceAttribution": {
+          "eggs": 1,
+          "burned": 0,
+          "m240": true,
+          "flare": false
+        },
+        "unlockOnlyAfterSettlement": true,
+        "settled": {
+          "runs": 1,
+          "idempotent": true
+        },
+        "capture": "/tmp/gameplay-v133-burns-1440x900.png"
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "errors": [],
+      "bootAndLocks": {
+        "profileVersion": 4,
+        "newGatesLocked": true,
+        "directUrlPreflight": true,
+        "savedRunPreserved": true,
+        "f44ExtractContinuityGuard": true,
+        "capture": "/tmp/gameplay-v133-locked-390x844.png"
+      },
+      "legacyResume": {
+        "legacyExactRainKitResumed": true,
+        "noNewGrants": true,
+        "newArchiveStillLocked": true,
+        "huntAndEndlessStillLocked": true,
+        "modernLockedSavePreserved": true,
+        "capture": "/tmp/gameplay-v133-legacy-rain-390x844.png"
+      },
+      "migration": {
+        "v3FieldsPreserved": true,
+        "v4Persisted": true,
+        "grantsPreservedWithoutWins": true,
+        "legacyLabels": true,
+        "tableRegion": {
+          "clientWidth": 328,
+          "scrollWidth": 394,
+          "focusable": true,
+          "keyboardScrollable": true
+        },
+        "capture": "/tmp/gameplay-v133-migration-390x844.png",
+        "tableCapture": "/tmp/gameplay-v133-migration-table-390x844.png"
+      },
+      "operationsBoundary": {
+        "savedStartTick": 53999,
+        "observedTick": 54002,
+        "operationsOpened": true,
+        "bettyChapterStillRequired": true,
+        "noInventedWin": true,
+        "capture": "/tmp/gameplay-v133-operations-390x844.png"
+      },
+      "chapters": {
+        "method": "synthetic terminal facts via public settleRun, UI gates checked after each profile update",
+        "hadleyPlusApcOneChapter": true,
+        "recruitCannotAdvanceChapter": true,
+        "archivesAfterTwoChapters": true,
+        "lockedRainOption": true,
+        "staleF44SelectionBlocksLaunch": true,
+        "colonialChainToC17": true,
+        "f24AccessibleButNotWon": true,
+        "rainUnlockedOnce": true,
+        "newRainDeployment": true,
+        "capture": "/tmp/gameplay-v133-chapters-rain-390x844.png"
+      },
+      "profileStorage": {
+        "realCrossTabStorageEvent": true,
+        "pausedRunUnchanged": true,
+        "modern133ResumeDeniedWithReason": true,
+        "modernSavePreserved": true,
+        "legacy132Resumed": true,
+        "noInventedGrantsOrWins": true,
+        "newDeploymentLocked": true,
+        "capture": "/tmp/gameplay-v133-storage-390x844.png"
+      },
+      "alertHud": {
+        "relayOnce": true,
+        "threeAuthoredCachesOnce": true,
+        "currentCappedAt5": true,
+        "initialRemains2": true,
+        "xpMeterUsesActualThreshold": 51,
+        "mentorFixtureRank": 3,
+        "saveAndResume": true,
+        "positionedCacheFixtures": true,
+        "capture": "/tmp/gameplay-v133-alert-390x844.png"
+      },
+      "sas": {
+        "savedStart": 3598,
+        "realBoundaryCrossed": true,
+        "fixtureInvulnerability": 1000000,
+        "pauseFrozen": true,
+        "saveAndResume": true,
+        "hudComplete": true,
+        "unlockOnlyAfterSettlement": true,
+        "settled": {
+          "runs": 1,
+          "idempotent": true
+        },
+        "capture": "/tmp/gameplay-v133-sas-390x844.png"
+      },
+      "burns": {
+        "coreConeKillsBeforeSave": 29,
+        "liveViewThirtiethKill": true,
+        "sourceAttribution": {
+          "eggs": 1,
+          "burned": 0,
+          "m240": true,
+          "flare": false
+        },
+        "unlockOnlyAfterSettlement": true,
+        "settled": {
+          "runs": 1,
+          "idempotent": true
+        },
+        "capture": "/tmp/gameplay-v133-burns-390x844.png"
+      }
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "errors": [],
+      "bootAndLocks": {
+        "profileVersion": 4,
+        "newGatesLocked": true,
+        "directUrlPreflight": true,
+        "savedRunPreserved": true,
+        "f44ExtractContinuityGuard": true,
+        "capture": "/tmp/gameplay-v133-locked-844x390.png"
+      },
+      "legacyResume": {
+        "legacyExactRainKitResumed": true,
+        "noNewGrants": true,
+        "newArchiveStillLocked": true,
+        "huntAndEndlessStillLocked": true,
+        "modernLockedSavePreserved": true,
+        "capture": "/tmp/gameplay-v133-legacy-rain-844x390.png"
+      },
+      "migration": {
+        "v3FieldsPreserved": true,
+        "v4Persisted": true,
+        "grantsPreservedWithoutWins": true,
+        "legacyLabels": true,
+        "tableRegion": {
+          "clientWidth": 780,
+          "scrollWidth": 780,
+          "focusable": true,
+          "keyboardScrollable": false
+        },
+        "capture": "/tmp/gameplay-v133-migration-844x390.png",
+        "tableCapture": "/tmp/gameplay-v133-migration-table-844x390.png"
+      },
+      "operationsBoundary": {
+        "savedStartTick": 53999,
+        "observedTick": 54001,
+        "operationsOpened": true,
+        "bettyChapterStillRequired": true,
+        "noInventedWin": true,
+        "capture": "/tmp/gameplay-v133-operations-844x390.png"
+      },
+      "chapters": {
+        "method": "synthetic terminal facts via public settleRun, UI gates checked after each profile update",
+        "hadleyPlusApcOneChapter": true,
+        "recruitCannotAdvanceChapter": true,
+        "archivesAfterTwoChapters": true,
+        "lockedRainOption": true,
+        "staleF44SelectionBlocksLaunch": true,
+        "colonialChainToC17": true,
+        "f24AccessibleButNotWon": true,
+        "rainUnlockedOnce": true,
+        "newRainDeployment": true,
+        "capture": "/tmp/gameplay-v133-chapters-rain-844x390.png"
+      },
+      "profileStorage": {
+        "realCrossTabStorageEvent": true,
+        "pausedRunUnchanged": true,
+        "modern133ResumeDeniedWithReason": true,
+        "modernSavePreserved": true,
+        "legacy132Resumed": true,
+        "noInventedGrantsOrWins": true,
+        "newDeploymentLocked": true,
+        "capture": "/tmp/gameplay-v133-storage-844x390.png"
+      },
+      "alertHud": {
+        "relayOnce": true,
+        "threeAuthoredCachesOnce": true,
+        "currentCappedAt5": true,
+        "initialRemains2": true,
+        "xpMeterUsesActualThreshold": 51,
+        "mentorFixtureRank": 3,
+        "saveAndResume": true,
+        "positionedCacheFixtures": true,
+        "capture": "/tmp/gameplay-v133-alert-844x390.png"
+      },
+      "sas": {
+        "savedStart": 3598,
+        "realBoundaryCrossed": true,
+        "fixtureInvulnerability": 1000000,
+        "pauseFrozen": true,
+        "saveAndResume": true,
+        "hudComplete": true,
+        "unlockOnlyAfterSettlement": true,
+        "settled": {
+          "runs": 1,
+          "idempotent": true
+        },
+        "capture": "/tmp/gameplay-v133-sas-844x390.png"
+      },
+      "burns": {
+        "coreConeKillsBeforeSave": 29,
+        "liveViewThirtiethKill": true,
+        "sourceAttribution": {
+          "eggs": 1,
+          "burned": 0,
+          "m240": true,
+          "flare": false
+        },
+        "unlockOnlyAfterSettlement": true,
+        "settled": {
+          "runs": 1,
+          "idempotent": true
+        },
+        "capture": "/tmp/gameplay-v133-burns-844x390.png"
+      }
+    }
+  ],
+  "scope": "Prototype core UI, progression, compatibility and achievements in fresh local contexts",
+  "limits": [
+    "Operations crosses a saved 53999-tick boundary; sas defense crosses a saved 3598/3600-tick boundary.",
+    "Chapter wins are declared terminal facts passed to the public settlement API, not played Survival victories.",
+    "Burn fixture performs 29 real core cone kills before saving, followed by the thirtieth kill in the live view.",
+    "Navigation owns accueil/world/offline acceptance. No FPS, physical-controller, balance or artistic 1:1 claim."
+  ],
+  "browser": "156.0.8078.79",
+  "status": "PASS",
+  "regressionSince": "1.33"
+}

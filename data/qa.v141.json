@@ -1,0 +1,182 @@
+{
+  "version": "1.41",
+  "date": "2026-12-12",
+  "reference": "dee131a121a640185c9de2da4adaecd2eeb91600",
+  "scope": "BL-COH-149 à 158. Transport sanitaire, formation et carte, chantier, logements, animations et fluidité.",
+  "node": {
+    "command": "node --test --test-isolation=none prototype/*.test.mjs",
+    "version": "v24.22.3",
+    "summary": {
+      "tests": 1066,
+      "pass": 1066,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "subset141": 66
+  },
+  "validators": {
+    "python": "3.12.14",
+    "passed": 57,
+    "command": "python3 scripts/validate_response_v141.py",
+    "registry": "data/prototype-v141.json",
+    "umbrella": "scripts/validate_prototype_v121.py"
+  },
+  "simulation": {
+    "report": "data/response-simulation.v141.json",
+    "script": "scripts/sim_response_v141.mjs",
+    "hz": [
+      30,
+      60
+    ],
+    "total": 28,
+    "field": {
+      "departures": 20,
+      "intermediateChecks": 446,
+      "fullyEvacuated": 16,
+      "convoyOnly": 2,
+      "soloLoaderLossesInHorde": 2
+    },
+    "medical": {
+      "shiftSixAPC": 4,
+      "shiftSevenCare": [
+        68,
+        100
+      ],
+      "freeRoamCheyenne": 4
+    },
+    "render": {
+      "report": "data/response-render.v141.json",
+      "script": "scripts/bench_render_v141.cjs",
+      "visibleContacts": [
+        100,
+        500,
+        1500
+      ],
+      "framesPerVersionPerSizeAndCount": 48
+    },
+    "horde": {
+      "report": "data/response-horde.v141.json",
+      "command": "node scripts/sim_solo_v136.mjs --response",
+      "runs": 42,
+      "restores": 199,
+      "completed": 38,
+      "autonomousRevives": 10,
+      "groups": [
+        {
+          "recruits": 0,
+          "runs": 6,
+          "extracted": 3,
+          "fullExtraction": 3
+        },
+        {
+          "recruits": 3,
+          "runs": 18,
+          "extracted": 17,
+          "fullExtraction": 17
+        },
+        {
+          "recruits": 6,
+          "runs": 18,
+          "extracted": 18,
+          "fullExtraction": 17
+        }
+      ]
+    },
+    "migrations": {
+      "report": "data/response-migrations.v141.json",
+      "command": "python3 scripts/check_command_migrations_v138.py --response",
+      "requiresLocalHistory": true,
+      "checks": 473,
+      "revisions": 15
+    },
+    "cost": {
+      "report": "data/response-cost.v141.json",
+      "command": "node scripts/bench_relief_v139.mjs --response",
+      "contactsAtStart": 110,
+      "rendered": false,
+      "repetitions": 3
+    }
+  },
+  "browser": {
+    "chromium": "156.0.8078.79",
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        844,
+        390
+      ]
+    ],
+    "web": "data/response-browser.v141.json",
+    "offline": "data/response-offline.v141.json",
+    "script": "scripts/test_response_v141.cjs",
+    "routesPassed": 6,
+    "webCaptures": 99,
+    "standaloneCaptures": 99,
+    "regressions": {
+      "test_world_gate_v133.cjs": 18,
+      "test_expedition_v134.cjs": {
+        "web": 3,
+        "standalone": 3
+      },
+      "test_frontier_v140.cjs": {
+        "web": 1
+      },
+      "test_field_density_v141.cjs": {
+        "web": 2,
+        "standalone": 2,
+        "report": "data/response-density.v141.json"
+      },
+      "test_offline_bundle.cjs": {
+        "rows": 15,
+        "endlessRows": 3,
+        "huntRows": 3,
+        "chestRows": 3,
+        "protocolRows": 3,
+        "gateRows": 6
+      },
+      "test_offline_launcher.cjs": [
+        "Aliens-Survivor-Accueil.html",
+        "Aliens-Survivor.html",
+        "Aliens-Survivor-Expeditions.html",
+        "Aliens-Survivor-Marine.html",
+        "Aliens-Survivor-Creatures.html"
+      ]
+    }
+  },
+  "package": {
+    "sha256": "efd1c516cc8c49270bf195890c4ae37da6c613b7a438ca28bfb2fe3a24ed7ce4",
+    "standaloneHtmlSha256": {
+      "Aliens-Survivor-Accueil.html": "aaf125de23269fa043bad8d66fc6fef55682774cd929a481082ac2d4587134bc",
+      "Aliens-Survivor-Creatures.html": "8e4c8903a36f099b815b337f8a1871e3301e09efb52bb3a88b7e66a3978ae761",
+      "Aliens-Survivor-Expeditions.html": "c4bbf5d01fadabd5c52701a35dadd1317cd364698f536f552c523b16043773b8",
+      "Aliens-Survivor-Marine.html": "69d2afddc42730e2d432f8a70ac6bf6944cd5f6720cd2725230232614352299f",
+      "Aliens-Survivor.html": "86a9c9fb4ce31beebe555929ec820021e9fe9a8354589e1fd1b8d4f7a00b38bb"
+    },
+    "launcherSha256": "603a85bdc49f8af0fc6d24e8e73e72ed6a77e6f9410207fca68a75db96ec3ad4",
+    "guide": {
+      "cards": 15,
+      "screens": 3,
+      "sha256": "1b55b30d9e2c1397dae08feb00aa5320f0c9a3285e8af1c65099f02ca2bb8119"
+    },
+    "captures": 198,
+    "capturesZipSha256": "b26efba2f6ac7cfc62456575554c8198b8c95caea0c8a4f979fc8d8dbf2ae1a2"
+  },
+  "limits": [
+    "Campagnes simulées en connaissant la carte et les positions. En horde, trois graines et un trajet fixe par formation ne permettent pas de conclure sur la difficulté humaine.",
+    "Chromium automatisé avec tactile et manette émulés. Convoi depuis un profil vide. Quatre positions préparées pour le transport, le chantier et le bloc A, sans traitement ni objectif injectés. Le trajet complet à six habitants est simulé dans Node.",
+    "Le parcours web en portrait a été rejoué après un dépassement de l’étai par le pilote automatisé. Le pilote dispose d’une commande de recul.",
+    "Les essais Cheyenne partent du quai dans Node. Le cas d’un équipier blessé et la panne utilisent des états préparés. Le parcours web de la campagne part d’un bilan 5 préparé.",
+    "Charge graphique de 500 ou 1 500 contacts synthétiques hors du plafond réel de 110. Mesures CPU initiales sous charge conservées dans preliminary. Les répétitions principales ont lieu après fermeture des autres tests.",
+    "HTML autonome chargé sur HTTP local avant déconnexion à chaque ouverture, hors protocole file. Le ZIP extrait a aussi été testé avec son lanceur Python.",
+    "Mesures du moteur dans Node sans affichage. Écoute sur appareil, équilibre en partie humaine et revue artistique restent à faire."
+  ]
+}

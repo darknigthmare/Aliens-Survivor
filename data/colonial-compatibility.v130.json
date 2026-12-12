@@ -1,0 +1,48 @@
+{
+  "baseline": "0008532",
+  "normalization": "Only remove new run.difficulty field",
+  "rows": [
+    {
+      "seed": 3,
+      "weaponId": "weapon_m41a",
+      "ticks": 1800,
+      "comparisons": 30,
+      "normalizedSaveSha256": "6fec199be388ed264cd7347d0e4fdcda5625d402c160d0d39c04a37e33a2c1fd"
+    },
+    {
+      "seed": 3,
+      "weaponId": "weapon_m56",
+      "ticks": 1800,
+      "comparisons": 30,
+      "normalizedSaveSha256": "22fe1b3edf603a14080219528744af8b4776e42b3b09910590595763c192a2b5"
+    },
+    {
+      "seed": 3,
+      "weaponId": "weapon_grenades",
+      "ticks": 1800,
+      "comparisons": 30,
+      "normalizedSaveSha256": "12f120d5e1bd17cc21c44ddf83edf29a6f3348c95d29a24de2d99f4b5360885f"
+    },
+    {
+      "seed": 199,
+      "weaponId": "weapon_m41a",
+      "ticks": 1800,
+      "comparisons": 30,
+      "normalizedSaveSha256": "d627cbe0bf46c5a054aec19f61b3ef135a09e98dd951f647806b0e29899b5b4f"
+    },
+    {
+      "seed": 199,
+      "weaponId": "weapon_m56",
+      "ticks": 1800,
+      "comparisons": 30,
+      "normalizedSaveSha256": "7689a349bd7380c6d52606f36697c014e7af24b580ccc944f4835e417a09da2b"
+    },
+    {
+      "seed": 199,
+      "weaponId": "weapon_grenades",
+      "ticks": 1800,
+      "comparisons": 30,
+      "normalizedSaveSha256": "1d9e8c40503636d974d691fe1398cc54e37b14f13dadfa6a3d6032b8886ded24"
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "version": "1.35",
+  "baseline": "e401780686282119e59e4a32c0c1ad5a8745510e",
+  "node": "v24.22.3",
+  "canvas": "@napi-rs/canvas 0.1.100",
+  "scope": "Franchise enemy layer on transparent Canvas, procedural fallback, shadows, concealment, rings and windups. Both renderers use identical current game snapshots.",
+  "limits": "No decoded sprites, DOM, terrain, other enemy families, timing or browser certification.",
+  "rows": [
+    {
+      "fixture": "density_260",
+      "tick": 0,
+      "viewport": {
+        "width": 882,
+        "height": 620,
+        "x": 0,
+        "y": 378
+      },
+      "actors": 260,
+      "previousSubmissions": 260,
+      "currentSubmissions": 220,
+      "changedChannels": 0,
+      "identicalRgbaSha256": "d080ba54a5db989facbae2ce1d2cc9a19a50baac3f2f7db2f49abe2c4ab931b8"
+    },
+    {
+      "fixture": "density_260",
+      "tick": 0,
+      "viewport": {
+        "width": 324,
+        "height": 470,
+        "x": 78,
+        "y": 453
+      },
+      "actors": 260,
+      "previousSubmissions": 189,
+      "currentSubmissions": 137,
+      "changedChannels": 0,
+      "identicalRgbaSha256": "a691f3a626dbf094009dbe631935d63af82ff6ad7b8b70bb59b49678a66af2ce"
+    },
+    {
+      "fixture": "density_260",
+      "tick": 90,
+      "viewport": {
+        "width": 882,
+        "height": 620,
+        "x": 0,
+        "y": 378
+      },
+      "actors": 259,
+      "previousSubmissions": 259,
+      "currentSubmissions": 226,
+      "changedChannels": 0,
+      "identicalRgbaSha256": "f737db5904a880f2726cc3670a05810838f946403f451dc6e04ec815c844aea4"
+    },
+    {
+      "fixture": "density_260",
+      "tick": 90,
+      "viewport": {
+        "width": 324,
+        "height": 470,
+        "x": 78,
+        "y": 453
+      },
+      "actors": 259,
+      "previousSubmissions": 193,
+      "currentSubmissions": 156,
+      "changedChannels": 0,
+      "identicalRgbaSha256": "4ffc2f276a0f05c5b37a8fe99a1809b7f9d6eccfab7d790801f641494371addd"
+    },
+    {
+      "fixture": "density_260",
+      "tick": 240,
+      "viewport": {
+        "width": 882,
+        "height": 620,
+        "x": 0,
+        "y": 414.0589810469054
+      },
+      "actors": 249,
+      "previousSubmissions": 249,
+      "currentSubmissions": 236,
+      "changedChannels": 0,
+      "identicalRgbaSha256": "5c5781606761010ea8c91f6081eb879f6e6343cb8542364e2e876dce6b4870df"
+    },
+    {
+      "fixture": "density_260",
+      "tick": 240,
+      "viewport": {
+        "width": 324,
+        "height": 470,
+        "x": 188.42785886711914,
+        "y": 489.0589810469054
+      },
+      "actors": 249,
+      "previousSubmissions": 219,
+      "currentSubmissions": 177,
+      "changedChannels": 0,
+      "identicalRgbaSha256": "6ac811176d84b91389db896bef37404ea85f64ad4622ad78441d3678f8a80bc4"
+    },
+    {
+      "fixture": "density_500",
+      "tick": 0,
+      "viewport": {
+        "width": 882,
+        "height": 620,
+        "x": 0,
+        "y": 378
+      },
+      "actors": 500,
+      "previousSubmissions": 500,
+      "currentSubmissions": 423,
+      "changedChannels": 0,
+      "identicalRgbaSha256": "b50cbaf3ee1508fecf577a07f916ab1f0aed638b0d4e73b56fbcba436686b397"
+    },
+    {
+      "fixture": "density_500",
+      "tick": 0,
+      "viewport": {
+        "width": 324,
+        "height": 470,
+        "x": 78,
+        "y": 453
+      },
+      "actors": 500,
+      "previousSubmissions": 357,
+      "currentSubmissions": 254,
+      "changedChannels": 0,
+      "identicalRgbaSha256": "99e252dee4530290fe72dd7d0e0b46ad51c82ebc6a2a74c640427eda31f014bf"
+    },
+    {
+      "fixture": "density_500",
+      "tick": 90,
+      "viewport": {
+        "width": 882,
+        "height": 620,
+        "x": 0,
+        "y": 378
+      },
+      "actors": 499,
+      "previousSubmissions": 499,
+      "currentSubmissions": 434,
+      "changedChannels": 0,
+      "identicalRgbaSha256": "1ddf3037bfa3eaf4ee130f77e386a73ebf399258c78c149c979e25525d32abbd"
+    },
+    {
+      "fixture": "density_500",
+      "tick": 90,
+      "viewport": {
+        "width": 324,
+        "height": 470,
+        "x": 78,
+        "y": 453
+      },
+      "actors": 499,
+      "previousSubmissions": 370,
+      "currentSubmissions": 296,
+      "changedChannels": 0,
+      "identicalRgbaSha256": "139f78845681102ad97a174464ef3e4efcf46160a0bd1af7f1fe93156801c3f3"
+    },
+    {
+      "fixture": "density_500",
+      "tick": 240,
+      "viewport": {
+        "width": 882,
+        "height": 620,
+        "x": 0,
+        "y": 245.10896979220706
+      },
+      "actors": 493,
+      "previousSubmissions": 492,
+      "currentSubmissions": 444,
+      "changedChannels": 0,
+      "identicalRgbaSha256": "9336a2b7026f1b1ad38ea6fc4b808e1ca2cae881e0c9d0e99a0253f5dc79ab07"
+    },
+    {
+      "fixture": "density_500",
+      "tick": 240,
+      "viewport": {
+        "width": 324,
+        "height": 470,
+        "x": 73.62579898542026,
+        "y": 320.10896979220706
+      },
+      "actors": 493,
+      "previousSubmissions": 388,
+      "currentSubmissions": 322,
+      "changedChannels": 0,
+      "identicalRgbaSha256": "01d3c4cf8d5b8d67b4c035b13f6649bab43ba3c3cc74d9b512e8400fb58bc85c"
+    },
+    {
+      "fixture": "density_1500",
+      "tick": 0,
+      "viewport": {
+        "width": 882,
+        "height": 620,
+        "x": 0,
+        "y": 378
+      },
+      "actors": 1500,
+      "previousSubmissions": 1500,
+      "currentSubmissions": 1247,
+      "changedChannels": 0,
+      "identicalRgbaSha256": "d3ca780cd98ba08983b2d553a5249d416b77f23204037bee09b6baf600e68ff0"
+    },
+    {
+      "fixture": "density_1500",
+      "tick": 0,
+      "viewport": {
+        "width": 324,
+        "height": 470,
+        "x": 78,
+        "y": 453
+      },
+      "actors": 1500,
+      "previousSubmissions": 1056,
+      "currentSubmissions": 746,
+      "changedChannels": 0,
+      "identicalRgbaSha256": "f7b9caabe103089b32dcbca19d3bfd86054c86fb975099414ee9a1163f8884d2"
+    },
+    {
+      "fixture": "density_1500",
+      "tick": 90,
+      "viewport": {
+        "width": 882,
+        "height": 620,
+        "x": 0,
+        "y": 378
+      },
+      "actors": 1498,
+      "previousSubmissions": 1498,
+      "currentSubmissions": 1286,
+      "changedChannels": 0,
+      "identicalRgbaSha256": "6efecd6f22b4af819266b8786af85fb2d7ca562a394bc63a7851d1b762d05dc9"
+    },
+    {
+      "fixture": "density_1500",
+      "tick": 90,
+      "viewport": {
+        "width": 324,
+        "height": 470,
+        "x": 78,
+        "y": 453
+      },
+      "actors": 1498,
+      "previousSubmissions": 1089,
+      "currentSubmissions": 875,
+      "changedChannels": 0,
+      "identicalRgbaSha256": "f15e8796deb64a94cbc9f5fa1579ec7bbf6a0a82125181f2705f60b996bb8974"
+    },
+    {
+      "fixture": "density_1500",
+      "tick": 240,
+      "viewport": {
+        "width": 882,
+        "height": 620,
+        "x": 0,
+        "y": 377.15078522822364
+      },
+      "actors": 1478,
+      "previousSubmissions": 1478,
+      "currentSubmissions": 1364,
+      "changedChannels": 0,
+      "identicalRgbaSha256": "674eba0082ed69969d298e7a82abdd88566c2f70f8fd8af67a8c01019596842c"
+    },
+    {
+      "fixture": "density_1500",
+      "tick": 240,
+      "viewport": {
+        "width": 324,
+        "height": 470,
+        "x": 0,
+        "y": 452.15078522822364
+      },
+      "actors": 1478,
+      "previousSubmissions": 1106,
+      "currentSubmissions": 914,
+      "changedChannels": 0,
+      "identicalRgbaSha256": "31e5b9bba43820b7b9b1135abbf506ce95348ed468830f998b3431fac8dd8062"
+    },
+    {
+      "fixture": "roster_16_headings",
+      "tick": 0,
+      "viewport": {
+        "x": 0,
+        "y": 0,
+        "width": 2100,
+        "height": 4680
+      },
+      "actors": 576,
+      "previousSubmissions": 576,
+      "currentSubmissions": 576,
+      "changedChannels": 0,
+      "identicalRgbaSha256": "037b81f36db88914091ab9bc5dc47c3370ba5d9328c189386e85c0bc22707d27"
+    },
+    {
+      "fixture": "roster_16_headings",
+      "tick": 17,
+      "viewport": {
+        "x": 0,
+        "y": 0,
+        "width": 2100,
+        "height": 4680
+      },
+      "actors": 576,
+      "previousSubmissions": 576,
+      "currentSubmissions": 576,
+      "changedChannels": 0,
+      "identicalRgbaSha256": "21c533955e504fe6d28b5499c1096ec4d5f2c247127584745e01fc856e8a9b04"
+    },
+    {
+      "fixture": "roster_16_headings",
+      "tick": 99,
+      "viewport": {
+        "x": 0,
+        "y": 0,
+        "width": 2100,
+        "height": 4680
+      },
+      "actors": 576,
+      "previousSubmissions": 576,
+      "currentSubmissions": 576,
+      "changedChannels": 0,
+      "identicalRgbaSha256": "2cdc19be4ee52f7bd948135527593c5e12e9c133a7d15f3fd9b834ef4c2a4d2c"
+    }
+  ]
+}

@@ -6,12 +6,9 @@
   <meta name="theme-color" content="#10191a">
   <title>Expéditions · Aliens: Survivor</title>
   <link rel="stylesheet" href="./expedition-hud.css">
-  <style>/* v1.24 : horde en monde ouvert (offres de montée de niveau) */
-  #horde-offers{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:8px;background:rgba(8,14,14,.92);border:1px solid #6f8f7c;padding:12px;border-radius:6px;z-index:5}
-  #horde-offers button{min-width:150px;padding:10px;text-align:left;white-space:normal}
-  #horde-offers small{display:block;opacity:.8}
-  #horde-offers[hidden]{display:none}
-  #expedition-kind{display:block;font-size:.72rem;opacity:.85}</style>
+  <link rel="stylesheet" href="./expedition-career.css">
+  <link rel="stylesheet" href="./expedition-base.css">
+
 </head>
 <body>
 <div class="signal-acquire" role="status"><span>Ouverture du canal de terrain…</span></div>
@@ -25,41 +22,303 @@
     <div class="objective"><span class="label">Objectif</span><strong id="objective"></strong><span id="bearing"></span></div>
   </section>
   <nav class="field-menu" aria-label="Instruments de terrain">
+    <button id="squad" aria-haspopup="dialog" aria-controls="squad-panel" aria-keyshortcuts="R" hidden>
+      <span>Escouade <kbd>R</kbd></span><small id="squad-count"></small>
+    </button>
     <button id="map" aria-label="Carte du secteur (M)" title="Carte du secteur (M)"><i class="map-icon" aria-hidden="true"></i></button>
     <button id="pause" aria-label="Menu de pause (Échap)" title="Menu de pause (Échap)"><i class="pause-icon" aria-hidden="true"></i></button>
   </nav>
   <aside class="transmissions" aria-label="Transmissions">
+    <div id="medevac-status" class="field-task" hidden>
+      <strong id="medevac-title"></strong> <span id="medevac-instruction"></span>
+    </div>
+    <div id="route-status" class="field-task" hidden>
+      <strong id="route-title"></strong> <span id="route-instruction"></span>
+    </div>
+    <div id="colony-status" class="field-task" hidden>
+      <strong id="colony-title"></strong> <span id="colony-instruction"></span>
+    </div>
+    <div id="works-status" class="field-task" hidden>
+      <strong id="works-title"></strong> <span id="works-instruction"></span>
+      <progress id="works-progress" max="100" aria-label="Progression du chantier"></progress>
+    </div>
+    <div id="frontier-status" hidden>
+      <label for="frontier-value"><strong id="frontier-title"></strong><b id="frontier-count"></b></label>
+      <progress id="frontier-value" max="1" value="0"></progress>
+      <span id="frontier-hint"></span>
+    </div>
+    <div id="stretcher-status" class="field-task" hidden>
+      <div><strong id="stretcher-title"></strong><b id="stretcher-count"></b></div>
+      <progress id="stretcher-meter" aria-label="Stabilité du brancard" max="100" value="100"></progress>
+      <span id="stretcher-instruction"></span>
+    </div>
+    <div id="driver-status" class="field-task" hidden>
+      <strong id="driver-title"></strong> <span id="driver-instruction"></span>
+    </div>
+    <div id="grid-status" class="field-task" hidden>
+      <strong id="grid-title"></strong> <span id="grid-hint"></span>
+      <div id="grid-cells" hidden>
+        <label><span id="circuit-0"></span><progress id="circuit-meter-0" max="100"></progress></label>
+        <label><span id="circuit-1"></span><progress id="circuit-meter-1" max="100"></progress></label>
+        <label><span id="circuit-2"></span><progress id="circuit-meter-2" max="100"></progress></label>
+      </div>
+    </div>
+    <div id="convoy-status" hidden>
+      <label for="convoy-value"><strong id="convoy-title"></strong><b id="convoy-count"></b></label>
+      <progress id="convoy-value" max="100" value="0"></progress>
+      <span id="convoy-hint"></span>
+    </div>
+    <div id="incident-status" hidden role="status"><strong id="incident-title"></strong><span id="incident-hint"></span></div>
     <div id="uplink" hidden><label for="uplink-value">Liaison d’Opérations <b id="uplink-count"></b></label><progress id="uplink-value" max="100" value="0"></progress><p id="uplink-hint" aria-live="polite"></p></div>
-    <p id="horde-status" class="hint" hidden></p>
+    <div id="horde-status" hidden>
+      <div class="horde-line"><strong id="horde-phase"></strong><span id="horde-count"></span></div>
+      <progress id="horde-hold" aria-label="Défense de la plateforme" hidden></progress>
+      <div class="horde-line"><span id="horde-level"></span><span id="horde-xp-label"></span></div>
+      <progress id="horde-xp" aria-label="Expérience"></progress>
+      <span id="horde-warning" role="status"></span>
+    </div>
     <p id="swimmer-warning" hidden role="status"></p>
     <div id="andy-radio" hidden><img id="andy-portrait" alt=""><div><strong>Andy</strong><p id="andy-line"></p></div></div>
     <p id="thermal" hidden role="status"></p><p id="survey-weather" hidden></p>
+    <p id="pack-warning" hidden></p>
+    <p id="field-radio" hidden role="status"><strong id="radio-speaker"></strong> <span id="radio-caption"></span></p>
   </aside>
   <div class="field-status">
-    <div class="vitals"><div><span class="label">Signes vitaux</span><span id="mode"></span></div>
+    <div class="vitals"><div><div class="vital-title"><span class="label">Signes vitaux</span><span id="noise-status" hidden></span></div><span id="mode"></span></div>
       <div class="health-line"><strong id="health"></strong><progress id="health-gauge" aria-label="Santé" max="100" value="100"></progress></div>
       <div id="breath" hidden><label id="breath-label" for="breath-value">Apnée</label> <progress id="breath-value" max="16" value="16"></progress></div>
     </div>
     <span id="telemetry"></span>
+    <span id="vehicle-status" hidden></span>
+    <span id="vehicle-energy" hidden></span>
   </div>
   <div class="instruments">
     <div class="scope"><canvas id="radar" aria-label="Plan miniature du secteur"></canvas><p id="tracker-readout" hidden></p></div>
     <button id="tracker" data-act="tracker" aria-pressed="false">Détecteur M314 <kbd>T</kbd></button>
     <button id="quiet" aria-pressed="false" hidden>Pas feutrés <kbd>C</kbd></button>
   </div>
-  <div id="horde-offers" role="dialog" aria-label="Montée de niveau" hidden></div>
   <div class="messages"><div id="toast" role="status"></div><span id="prompt"></span></div>
   <div class="touch-controls">
     <div class="dpad" aria-label="Déplacement"><button data-hold="up" aria-label="Avancer"><i aria-hidden="true"></i></button><button data-hold="left" aria-label="Gauche"><i aria-hidden="true"></i></button><button data-hold="down" aria-label="Reculer"><i aria-hidden="true"></i></button><button data-hold="right" aria-label="Droite"><i aria-hidden="true"></i></button></div>
-    <div class="touch-actions"><button data-hold="fire">Tirer</button><button id="run" aria-pressed="false">Courir</button><button data-act="interact">Interagir</button><button data-act="board">Véhicule</button><button data-act="fly">Décoller / poser</button></div>
+    <div class="touch-actions"><button data-hold="fire">Tirer</button><button id="run" aria-pressed="false">Courir</button><button data-hold="brake" aria-label="Frein, maintenir" hidden>Frein</button><button data-act="interact" aria-keyshortcuts="E">Interagir</button><button data-act="board" aria-keyshortcuts="V">Véhicule</button><button data-act="fly" aria-keyshortcuts="F">Décoller / poser</button></div>
   </div>
 </main>
+<dialog id="squad-panel" aria-labelledby="squad-heading" aria-describedby="squad-summary">
+  <div class="dialog-head">
+    <div><span class="console-label">Liaison locale · Jeu en pause</span><h2 id="squad-heading">Escouade</h2></div>
+    <div class="squad-actions"><button id="base-open" hidden>Base</button><button id="career-open" hidden>Campagne</button><button id="squad-close">Fermer</button></div>
+  </div>
+  <p id="squad-summary"></p>
+  <div id="squad-body">
+  <div id="squad-main">
+  <div id="field-tools" hidden>
+    <button id="mobilize">Appeler les renforts<small id="mobilize-hint"></small></button>
+    <button id="defense-open" aria-keyshortcuts="G" aria-controls="defense-panel">Fortifications <kbd>G</kbd><small id="defense-brief"></small></button>
+    <button id="recovery-open" aria-keyshortcuts="L" aria-controls="recovery-panel" hidden>Secours <kbd>L</kbd><small id="recovery-brief"></small></button>
+  </div>
+  <div class="squad-grid">
+    <section>
+      <h3>Équipiers <span id="member-tip">· Sélectionner</span></h3>
+      <div id="squad-members"></div>
+      <button id="squad-near" hidden></button>
+      <p id="squad-feedback" role="status"></p>
+    </section>
+    <section id="group-panel">
+      <h3>Ordre collectif</h3>
+      <div class="squad-orders">
+        <button data-order="follow">Suivre<small>Derrière vous</small></button>
+        <button data-order="hold">Tenir<small>Défendre sur place</small></button>
+        <button data-order="cover">Couvrir<small>Passer devant</small></button>
+        <button data-order="retreat">Repli<small>Rallier sans tirer</small></button>
+      </div>
+      <h3>Formation</h3>
+      <div class="squad-formations">
+        <button data-formation="file"><i aria-hidden="true"></i>File</button>
+        <button data-formation="line"><i aria-hidden="true"></i>Ligne</button>
+        <button data-formation="triangle"><i aria-hidden="true"></i>Triangle</button>
+      </div>
+      <button data-order="rally">Rassembler toute l’équipe</button>
+      <div id="stances" hidden>
+        <h3>Posture du groupe</h3>
+        <div class="squad-formations">
+          <button data-stance="balanced">Équilibre</button>
+          <button data-stance="quiet">Discrétion</button>
+          <button data-stance="support">Entraide</button>
+        </div>
+        <p id="stance-hint" class="squad-hint" role="status"></p>
+      </div>
+    </section>
+    <section id="member-panel" hidden aria-labelledby="member-heading">
+      <h3 id="member-heading"></h3>
+      <p id="member-profile"></p>
+      <p id="member-bond"></p>
+      <div id="member-morale" hidden>
+        <div class="condition-meters">
+          <label>Moral <b id="morale-value"></b><progress id="morale-meter" max="100"></progress></label>
+          <label>Stress <b id="stress-value"></b><progress id="stress-meter" max="100"></progress></label>
+        </div>
+        <strong id="morale-state"></strong> <span id="morale-note"></span>
+      </div>
+      <div class="squad-orders">
+        <button data-member-order="move">Aller au point<small>Sur le plan</small></button>
+        <button data-member-order="guard">Garder une porte<small>Sur le plan</small></button>
+        <button data-member-order="follow">Suivre</button>
+        <button data-member-order="hold">Tenir</button>
+        <button data-member-order="cover">Couvrir</button>
+        <button data-member-order="retreat">Repli</button>
+        <button data-member-order="rally">Rappeler</button>
+        <button data-member-order="group">Ordre du groupe</button>
+      </div>
+      <div class="squad-actions"><button id="member-guide">Localiser</button><button id="collective-orders">Ordres collectifs</button></div>
+    </section>
+  </div>
+  <section id="maintenance-panel" hidden aria-labelledby="maintenance-heading">
+    <div><h3 id="maintenance-heading">Entretien</h3><p id="maintenance-status" role="status"></p></div>
+    <div class="squad-actions"><button data-service="refuel">Ravitailler</button><button data-service="repair">Réparer</button></div>
+  </section>
+  <section id="civilian-panel" hidden>
+    <div><h3>Secours civils</h3><p id="civilian-summary"></p></div>
+    <button id="civilian-guide">Guider les secours</button>
+  </section>
+  <section id="transport">
+    <h3>Véhicules et destinations</h3>
+    <p id="cargo-summary" hidden></p>
+    <p id="passage-summary" hidden></p>
+    <div id="squad-routes"></div>
+    <p class="squad-hint">Sélectionnez un repère pour le suivre sur le terrain.</p>
+  </section>
+  <details id="pilot-guide">
+    <summary>Ordres, secours et pilotage</summary>
+    <p>À pied, approchez-vous en vue d’un équipier à moins de 2,8 m. Interagir permet de le recruter ou de le relever. L’ordre Tenir le laisse sur place, même si vous montez à bord.</p>
+    <p>Sélectionnez une recrue pour lui donner un ordre individuel. Sur le plan, choisissez un point libre ou une porte d’un secteur visité. Rappeler fait revenir l’équipier avant de reprendre l’ordre du groupe. Rassembler toute l’équipe annule les affectations individuelles.</p>
+    <p id="reinforcement-guide" hidden>À Hadley, demandez les renforts à pied à moins de 8 m du départ ou de la plateforme. Paz répare les engins, Orin relève les équipiers et Vale économise le carburant à bord. Les équipiers qui restent à vue à moins de 4 m renforcent leur lien. Dès 20 points, la confiance réduit les dégâts reçus. Dès 60, le binôme tire plus vite. Les deux doivent rester à vue à moins de 6 m pour garder ces bonus actifs.</p>
+    <p id="civilian-controls" hidden>À pied, lisez les balises ambrées puis secourez les civils en vue à moins de 2,8 m. Escortez-les jusqu’à l’abri vert. Ils peuvent embarquer à l’arrêt dans les transports. Revenez à pied et évacuez chaque civil à moins de 5 m de l’abri. Relevez les blessés au passage.</p>
+    <p id="morale-controls" hidden>Sélectionnez une recrue pour consulter son moral et son stress. L’entraide favorise les soins. En campagne, le repos aux dortoirs réduit le stress et relève le moral selon le niveau de la salle. À l’extraction, restez à pied sur la plateforme. Un équipier en mode Suivre peut relever un blessé à moins de 35 m, une fois par personne et par sortie.</p>
+    <p id="incident-controls" hidden>Sur la piste est, lisez la balise à pied. Isolez la fuite et éteignez le feu. Brisez le capot et remettez l’ascenseur sous tension. Rappelez la cabine, attendez 6 s, ouvrez puis escortez les occupants jusqu’à l’abri. Confirmez leur évacuation sur place.</p>
+    <p id="field-aid-controls" hidden>Dans Secours, ouvrez Brancard pour prendre en charge un blessé ou Conduite pour confier l’APC à un équipier. Sur la piste, la commande d’action permet de stabiliser le blessé après un choc. En véhicule, le frein ou une direction vous rend le volant.</p>
+    <p id="grid-controls" hidden>Au réseau nord, lancez le diagnostic à pied. Fermez les sas et réparez les relais avant que les circuits tombent à zéro. La galerie sud relie les trois cellules même quand les sas sont fermés.</p>
+    <p id="pilot-controls"></p>
+    <p>Pour l’entretien, descendez près du véhicule arrêté et ouvrez Escouade. H ou LT / L2 traite d’abord les pannes, puis l’énergie et les réparations.</p>
+    <p id="loader-controls" hidden>Avec le Power Loader, placez-vous face à une charge à 3,3 m ou moins. Immobilisez-vous puis utilisez Interagir. Livrez les caisses à moins de 3 m du quai pour y obtenir des soins à pied. Déplacez les bobines sur le côté pour libérer le passage sud. Face à un transport arrêté au sol, Interagir charge ou décharge sa soute.</p>
+  </details>
+  </div>
+  <section id="defense-panel" hidden aria-labelledby="defense-title">
+    <div class="defense-head"><div><h3 id="defense-title">Fortifications</h3><p id="defense-summary"></p></div><button id="defense-back">Retour aux ordres</button></div>
+    <p id="defense-hint"></p>
+    <p id="defense-feedback" role="status"></p>
+    <div id="defense-actions"></div>
+    <div id="defense-field" hidden>
+      <h3>Installations · Guider sur place</h3>
+      <div id="defense-routes"></div>
+    </div>
+    <p class="squad-hint">À pied, orientez-vous avant de construire. Approchez à moins de 3 m pour intervenir sur une installation ou à 2,8 m pour verrouiller une porte.</p>
+    <p class="squad-hint">Les outils, les tirs, la course et les moteurs font du bruit. Marchez lentement ou restez immobile pour réduire la pression.</p>
+  </section>
+  <section id="recovery-panel" hidden aria-labelledby="recovery-title">
+    <div class="defense-head"><div><h3 id="recovery-title">Équipage et dépannage</h3><p id="recovery-summary"></p></div><button id="recovery-back">Retour aux ordres</button></div>
+    <div id="aid-tools" hidden>
+      <button id="stretcher-open" aria-controls="stretcher-panel">Brancard<small id="stretcher-brief"></small></button>
+      <button id="driver-open" aria-controls="driver-panel">Conduite<small id="driver-brief"></small></button>
+      <button id="medevac-open" aria-controls="medevac-panel" hidden>Évacuation<small id="medevac-brief"></small></button>
+      <button id="convoy-open" aria-controls="convoy-panel" hidden>Convoi<small id="convoy-brief"></small></button>
+      <button id="colony-guide" hidden>Logements<small id="colony-brief"></small></button>
+      <button id="works-guide" hidden>Chantier<small id="works-brief"></small></button>
+    </div>
+    <p id="recovery-hint"></p>
+    <p id="recovery-feedback" role="status"></p>
+    <div id="recovery-stations"></div>
+    <p class="squad-hint" id="station-help"></p>
+    <div id="recovery-actions"></div>
+    <button id="recovery-guide" hidden></button>
+    <p class="squad-hint" id="recovery-controls"></p>
+  </section>
+  <section id="convoy-panel" class="aid-panel" hidden aria-labelledby="convoy-heading">
+    <div class="defense-head">
+      <div><h3 id="convoy-heading">Itinéraire de l’APC</h3><p id="route-summary"></p></div>
+      <button id="convoy-back">Retour aux secours</button>
+    </div>
+    <p id="route-hint" class="aid-hint"></p>
+    <p id="route-feedback" class="aid-feedback" role="status"></p>
+    <div id="route-edit">
+      <button id="convoy-map" aria-controls="atlas">Tracer sur le plan</button>
+      <span id="route-count"></span>
+      <div id="route-edit-actions"></div>
+    </div>
+    <div class="driver-selection">
+      <label for="convoy-member">Conducteur</label>
+      <select id="convoy-member" aria-describedby="route-help"></select>
+      <small id="route-help"></small>
+    </div>
+    <div class="route-config">
+      <div role="group" aria-labelledby="route-shape"><strong id="route-shape">Escorte</strong><div id="route-formations"></div></div>
+      <div role="group" aria-labelledby="route-pace"><strong id="route-pace">Allure</strong><div id="route-speeds"></div></div>
+    </div>
+    <div id="route-actions" class="aid-actions"></div>
+    <p class="squad-hint">Tracez jusqu’à huit étapes à l’extérieur. Recrutez un équipier et montez dans l’APC avec lui. Pour reprendre le volant en route, freinez ou changez de direction.</p>
+  </section>
+  <section id="medevac-panel" class="aid-panel" hidden aria-labelledby="medevac-heading">
+    <div class="defense-head">
+      <div><h3 id="medevac-heading">Évacuation médicale</h3><p id="medevac-summary"></p></div>
+      <button id="medevac-back">Retour aux secours</button>
+    </div>
+    <p id="medevac-hint" class="aid-hint"></p>
+    <p id="medevac-feedback" class="aid-feedback" role="status"></p>
+    <div id="medevac-actions" class="aid-actions"></div>
+    <button id="medevac-guide" class="aid-guide" hidden></button>
+    <p id="medevac-controls" class="squad-hint"></p>
+  </section>
+  <section id="stretcher-panel" class="aid-panel" hidden aria-labelledby="stretcher-heading">
+    <div class="defense-head">
+      <div><h3 id="stretcher-heading">Transport médical</h3><p id="stretcher-summary"></p></div>
+      <button id="stretcher-back">Retour aux secours</button>
+    </div>
+    <p id="stretcher-hint" class="aid-hint"></p>
+    <p id="stretcher-feedback" class="aid-feedback" role="status"></p>
+    <div id="stretcher-actions" class="aid-actions"></div>
+    <button id="stretcher-guide" class="aid-guide" hidden></button>
+    <p id="stretcher-controls" class="squad-hint"></p>
+  </section>
+  <section id="driver-panel" class="aid-panel" hidden aria-labelledby="driver-heading">
+    <div class="defense-head">
+      <div><h3 id="driver-heading">Conduite et escorte</h3><p id="driver-summary"></p></div>
+      <button id="driver-back">Retour aux secours</button>
+    </div>
+    <p id="driver-hint" class="aid-hint"></p>
+    <p id="driver-feedback" class="aid-feedback" role="status"></p>
+    <div class="driver-selection">
+      <label for="driver-member">Conducteur</label>
+      <select id="driver-member" aria-describedby="driver-help"></select>
+      <small id="driver-help"></small>
+    </div>
+    <div id="driver-actions" class="aid-actions"></div>
+    <p id="driver-controls" class="squad-hint"></p>
+  </section>
+  </div>
+</dialog>
+<dialog id="horde-offers" aria-labelledby="horde-choice-title" hidden>
+  <p id="horde-choice-source" class="console-label"></p>
+  <h2 id="horde-choice-title"></h2>
+  <div id="horde-cards"></div>
+  <div class="horde-actions">
+    <button id="horde-cancel" hidden>Refermer le coffre</button>
+    <button id="horde-pause">Pause et sauvegarde</button>
+  </div>
+</dialog>
 <dialog id="field-pause" class="console" aria-labelledby="pause-title">
   <div class="console-grid">
     <div class="console-menu">
       <p class="console-label"><i class="uplink-icon" aria-hidden="true"></i> Journal de terrain</p>
-      <h2 id="pause-title">En pause</h2>
+      <h2 id="pause-title" tabindex="-1">En pause</h2>
+      <dl id="horde-report" aria-label="Bilan de l’expédition" hidden>
+        <div><dt>Durée</dt><dd id="report-time"></dd></div>
+        <div><dt>Niveau</dt><dd id="report-level"></dd></div>
+        <div><dt>Éliminations</dt><dd id="report-kills"></dd></div>
+      </dl>
+      <p id="outcome" role="status"></p>
+      <p id="expedition-logistics" hidden></p>
       <div class="pause-actions">
+        <button id="career-review" hidden>Dossier de campagne</button>
+        <button id="base-review" hidden>Base de commandement</button>
         <button id="resume" class="primary" autofocus>Reprendre <span aria-hidden="true">▸</span></button>
         <button id="pause-map">Carte du secteur</button>
         <button id="save">Sauvegarder</button>
@@ -71,25 +330,105 @@
     <section class="dossier" aria-label="Dossier d’expédition">
       <label class="label" for="world-select">Théâtre d’opérations</label>
       <select id="world-select" aria-label="Choisir une expédition"></select>
+      <p id="world-access-note" class="access-condition" role="status" hidden></p>
       <p id="description"></p><p class="readout" id="progress"></p>
-      <p id="outcome" role="status"></p>
-      <details><summary>Commandes de terrain</summary><p id="field-commands">Flèches, ZQSD ou WASD pour avancer. À pied, Maj pour courir, pointeur pour viser, clic ou Espace pour tirer. E pour interagir, V pour monter ou descendre. Au volant, haut accélère, bas freine puis enclenche la marche arrière, gauche et droite orientent le véhicule. En dropship, F décolle ou atterrit à faible vitesse. T sort le détecteur orienté vers l’avant. Le tir le range et reprend le M41A. Échap met en pause.</p><p>Manette standard · Stick gauche pour avancer, stick droit pour viser, RT / R2 pour tirer ou sonder. A / Croix interagit, X / Carré embarque, B / Rond pilote le décollage, Y / Triangle sort le détecteur. RB / R1 pour courir, LB / L1 pour les pas feutrés. Affichage / Create ouvre la carte, Menu / Options la pause. Dans le journal, haut ou bas sélectionne une commande, gauche ou droite règle une valeur, A / Croix valide.</p></details>
+      <p id="horde-orders" hidden></p>
+      <details id="horde-protocols" hidden>
+        <summary>Évolutions de terrain</summary>
+        <p>Améliorez votre équipement, puis ouvrez un coffre d’élite à pied pour activer une évolution.</p>
+        <div id="horde-recipes"></div>
+      </details>
+      <details><summary>Commandes de terrain</summary><p id="field-commands">Flèches, ZQSD ou WASD pour avancer. À pied, Maj pour courir, pointeur pour viser, clic ou Espace pour tirer. E pour interagir, V pour monter ou descendre. Au volant, haut accélère, bas freine puis enclenche la marche arrière, gauche et droite orientent le véhicule. En dropship, F décolle ou atterrit à faible vitesse. T sort le détecteur orienté vers l’avant. Le tir le range et reprend le M41A. Échap met en pause.</p><p id="field-pad-commands">Manette standard · Stick gauche pour avancer, stick droit pour viser, RT / R2 pour tirer ou sonder. A / Croix interagit, X / Carré embarque, B / Rond pilote le décollage, Y / Triangle sort le détecteur. RB / R1 pour courir, LB / L1 pour les pas feutrés. Affichage / Create ouvre la carte, Menu / Options la pause. Dans le journal, haut ou bas sélectionne une commande, gauche ou droite règle une valeur, A / Croix valide.</p></details>
       <details><summary>Réglages</summary>
         <label class="setting" for="volume">Volume <output id="volume-value" for="volume"></output></label><input id="volume" type="range" min="0" max="100" step="5">
         <label class="check"><input id="reduced" type="checkbox"> Réduire les effets</label>
+        <label id="radio-option" class="check" hidden><input id="radio-voice" type="checkbox"> Voix radio locale · si disponible</label>
         <button id="fullscreen">Plein écran</button>
       </details>
-      <a class="contract-link" href="./index.html">Contrats de survie ↗</a>
+      <details id="performance-panel">
+        <summary>Fluidité de l’appareil</summary>
+        <output id="frame-report" aria-live="polite"></output>
+        <label class="check"><input id="light-canvas" type="checkbox"> Résolution allégée</label>
+        <p>Sur les écrans haute densité, cette option réduit la résolution du terrain. Le plan et les jauges gardent leur précision.</p>
+        <p>Mesures locales sur les 30 dernières secondes actives. Changez de réglage puis rejouez le même trajet pour comparer.</p>
+        <button id="frame-clear">Effacer les mesures</button>
+      </details>
+      <a class="contract-link" href="./index.html">Contrats de survie</a>
     </section>
   </div>
 </dialog>
+<dialog id="base-panel" aria-labelledby="base-title">
+  <header>
+    <div><small>LV-426 &nbsp; / &nbsp; Plateforme coloniale</small><h2 id="base-title">Base de commandement</h2></div>
+    <button id="base-close">Retour</button>
+  </header>
+  <div class="base-scroll">
+    <div class="base-ledger"><span id="base-location"></span><strong id="base-stock"></strong></div>
+    <div class="base-layout">
+      <div>
+        <nav id="base-plan" aria-label="Salles de la base"></nav>
+        <p id="base-deployment"></p>
+        <p id="base-budget">Une extraction rapporte 6 unités, plus 2 par civil évacué et 1 par livraison au quai. Capacité de 30 unités.</p>
+      </div>
+      <section id="base-room" aria-labelledby="base-room-title">
+        <h3 id="base-room-title"></h3>
+        <p id="base-readout"></p>
+        <div id="base-details"></div>
+        <div id="base-options"></div>
+      </section>
+    </div>
+  </div>
+  <footer><span id="base-feedback" role="status"></span></footer>
+</dialog>
+<dialog id="career-panel" aria-labelledby="career-title">
+  <header>
+    <div><small>LV-426 &nbsp; / &nbsp; Campagne de Hadley</small><h2 id="career-title"></h2></div>
+    <button id="career-close">Fermer</button>
+  </header>
+  <section class="career-sheet">
+    <ol id="career-track" aria-label="Sorties"></ol>
+    <p id="career-brief"></p>
+    <p id="career-relief" hidden></p>
+    <aside id="career-story" hidden>
+      <h3 id="career-story-title"></h3>
+      <p id="career-story-line"></p>
+      <div id="career-story-ledger"></div>
+      <details id="career-calls"><summary>Journal radio</summary><ol></ol></details>
+    </aside>
+    <p id="career-risk">Une perte est définitive pour cette campagne. Relevez les équipiers à terre et rassemblez l’équipe à moins de 7 m, en vue, avant d’extraire. Un retardataire revient blessé.</p>
+    <div class="career-heading"><h3>État du personnel</h3><span id="career-stores"></span></div>
+    <div id="career-roster"></div>
+    <p id="career-benefits"></p>
+    <details id="career-history"><summary>Journal des sorties</summary><ol></ol></details>
+  </section>
+  <footer>
+    <p id="career-feedback" role="status"></p>
+    <div class="career-actions">
+      <a id="career-back" href="./accueil.html?menu=1">Retour au menu</a>
+      <button id="career-base" hidden>Préparer à la base</button>
+      <button id="career-cancel" hidden>Annuler</button>
+      <button class="primary" id="career-confirm" hidden>Confirmer</button>
+      <button class="primary" id="career-launch">Commencer la campagne</button>
+      <button class="primary" id="career-advance" hidden>Sortie suivante</button>
+      <button class="primary" id="career-extend" hidden>Accepter la relève</button>
+      <button class="primary" id="career-frontier" hidden>Répondre à Sacha</button>
+    </div>
+  </footer>
+</dialog>
 <dialog id="atlas" class="atlas" aria-labelledby="chart-title">
-  <div class="dialog-head"><div><span class="label">Cartographie</span><h2 id="chart-title">Plan du secteur</h2></div><button id="close-map">Fermer</button></div>
-  <div class="chart-options"><label>Secteur<select id="zone-select" aria-label="Secteur à examiner"></select></label><label>Destination<select id="waypoint"></select></label></div>
-  <canvas id="chart" aria-label="Plan. Glissez pour déplacer, cliquez pour placer un repère."></canvas>
-  <div class="map-toolbar"><button id="zoom-in" aria-label="Agrandir le plan">+</button><button id="zoom-out" aria-label="Réduire le plan">−</button><button id="center-map">Ma position</button><button id="fit-map">Vue entière</button></div>
-  <p class="legend"><b class="you">● Position</b> · <b class="doors">◆ Passage</b> · <b class="goal">◆ Objectif</b> · <b class="car">◆ Véhicule</b></p>
-  <p id="chart-label">Glissez pour déplacer le plan. Cliquez pour placer un repère.</p>
+  <div class="dialog-head"><div><span class="label">Cartographie</span><h2 id="chart-title">Plan du secteur</h2></div><button id="chart-convoy-done" hidden>Terminer</button><button id="close-map">Fermer</button></div>
+  <div class="chart-options"><label>Secteur<select id="zone-select" aria-label="Secteur à examiner"></select></label><label id="waypoint-label">Destination<select id="waypoint"></select></label><p id="order-hint" hidden></p></div>
+  <canvas id="chart" tabindex="-1" aria-label="Plan. Glissez pour déplacer, cliquez pour placer un repère." aria-describedby="order-hint chart-label"></canvas>
+  <div class="map-toolbar">
+    <button id="zoom-in" aria-label="Agrandir le plan">+</button><button id="zoom-out" aria-label="Réduire le plan">−</button><button id="center-map">Ma position</button><button id="fit-map">Vue entière</button>
+    <button id="door-prev" aria-label="Porte précédente" hidden>‹</button><button id="door-next" aria-label="Porte suivante" hidden>›</button>
+    <button id="chart-order-confirm" hidden>Confirmer</button>
+    <button id="map-convoy" hidden>Convoi</button>
+    <button id="chart-convoy-undo" hidden>Retirer</button>
+    <button id="chart-convoy-add" hidden>Ajouter</button>
+  </div>
+  <p class="legend"><b class="you">● Position</b> · <b class="doors">◆ Passage</b> · <b class="goal">◆ Objectif</b> · <b class="car">◆ Véhicule</b><span id="horde-legend" hidden> · <b class="goal">Caisse ambrée · coffre d’élite</b></span><span id="squad-legend" hidden> · Équipiers</span><span id="cargo-legend" hidden> · <b class="goal">Fret, bobines et quai</b></span><span id="civilian-legend" hidden> · ? Balise · Civil · Abri</span></p>
+  <p id="chart-label" role="status">Glissez pour déplacer le plan. Cliquez pour placer un repère.</p>
 </dialog>
 <dialog id="confirm" aria-labelledby="restart-heading"><span class="label">Journal de terrain</span><h2 id="restart-heading">Recommencer cette expédition ?</h2><p>La nouvelle partie remplacera la sauvegarde de cette carte.</p><div class="map-toolbar"><button id="cancel" autofocus>Annuler</button><button id="reset">Recommencer</button></div></dialog>
 <script type="module" src="./world-view.mjs"></script>

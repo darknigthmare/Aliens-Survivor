@@ -20,7 +20,7 @@ function groundLight(ctx,x,y,radius,center,edge) {
 }
 export function drawFlare(ctx,zone,tick,image,reduced) {
   ctx.save();ctx.translate(zone.x,zone.y);
-  groundLight(ctx,0,0,zone.r,"#e96a395e","#bd4c202e");
+  groundLight(ctx,0,0,zone.lightRadius??zone.r,"#e96a395e","#bd4c202e");
   ctx.strokeStyle="#e6a16d91";ctx.lineWidth=1;ctx.setLineDash([4,7]);
   ctx.beginPath();ctx.arc(0,0,zone.r,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
   // Shell orientation stays fixed throughout its burn. The sparks originate at its left tip.
@@ -66,4 +66,26 @@ export function drawGrenadeImpact(ctx,e,tick,reduced) {
     }
   }
   ctx.restore();
+}
+
+// ORI protocol effects use existing equipment sprites and separate Canvas fire/shards.
+export function drawEvolutionZone(ctx,zone,tick,flareImage,reduced=false) {
+  if(!['fire','flare_orbit','flare'].includes(zone.kind))return false;
+  if(zone.active===false)return true;
+  if(zone.kind!=='fire'){drawFlare(ctx,zone,tick,flareImage,reduced);return true;}
+  ctx.save();ctx.translate(zone.x,zone.y);
+  groundLight(ctx,0,0,zone.lightRadius??zone.r,'#f77c363b','#bf4a1b1b');
+  ctx.fillStyle='#bd4c2744';ctx.beginPath();ctx.ellipse(0,0,zone.r,zone.r*.55,0,0,Math.PI*2);ctx.fill();
+  const tongues=reduced?1:4;
+  for(let n=0;n<tongues;n++){
+    const pulse=reduced?.6:((tick+n*11)%24)/24,x=(n-(tongues-1)/2)*8;
+    ctx.fillStyle=reduced?'#f7b76fa6':`rgba(255,176,77,${.8-pulse*.4})`;
+    ctx.beginPath();ctx.moveTo(x-5,0);ctx.quadraticCurveTo(x-8,-10-pulse*12,x,-18-pulse*13);ctx.quadraticCurveTo(x+7,-7,x+5,0);ctx.fill();
+  }
+  ctx.restore();return true;
+}
+export function drawEvolutionProjectile(ctx,bullet,reduced=false) {
+  if(bullet.kind!=='fragment')return false;
+  ctx.save();ctx.translate(bullet.x,bullet.y);ctx.rotate(Math.atan2(bullet.vy,bullet.vx));
+  ctx.strokeStyle='#ffcf80';ctx.lineWidth=reduced?2:1.5;ctx.beginPath();ctx.moveTo(-4,0);ctx.lineTo(3,0);ctx.stroke();ctx.restore();return true;
 }

@@ -535,3 +535,8 @@ body {overflow:hidden}
 .command {grid-template-columns:minmax(0,1fr)}
 .landing,.mission-rail {min-width:0}
 @media(max-width:460px) {.insignia span{display:none}}
+.destinations .access-reason,.access-reason{color:#e0c98e;line-height:1.45}
+.destinations a:has(>.access-reason:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:8px 14px}
+.destinations .access-reason{grid-column:1/-1;font:400 13px/1.45 "Barlow",Arial,sans-serif;letter-spacing:normal;text-transform:none;text-align:left}
+.destinations a.access-locked,.primary.access-locked{border-color:#b69d63;background-color:#2b2921;opacity:.9}
+.destinations a.access-locked:focus-visible,.primary.access-locked:focus-visible{outline:2px solid #e0c98e;outline-offset:3px}

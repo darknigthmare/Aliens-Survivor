@@ -1,0 +1,44 @@
+{
+  "version": "1.33",
+  "id": "success_rules_egg_fire_sas_defense",
+  "source": "docs/bible/22_MODES_META_ECONOMY.md §4",
+  "classification": "ORI mechanical interpretation; no new visual asset or film fidelity claim",
+  "gameplay_status": "tested",
+  "burned_eggs": {
+    "unlock": "weapon:weapon_m240",
+    "threshold": 30,
+    "counter": "stats.burnedEggs",
+    "general_egg_counter": "stats.eggs (unchanged; Infestation still requires 50 general egg kills)",
+    "incendiary_sources": ["weapon_m240", "weapon_nostromo_incinerator", "weapon_prometheus_flamethrower", "weapon_molotov"],
+    "attribution": "Only the lethal impact's explicit sourceWeapon, separate from geometric source and the primary equipped weapon. No historical burn assist or last-weapon inference.",
+    "persistent_sources": "New projectiles and offensive zones retain their sourceWeapon. M240 fire patches identify weapon_m240. Fragments retain their parent's source. Saves require compatible equipped weapon and projectile/zone pattern.",
+    "projectile_limit": "No current incendiary weapon emits a ballistic projectile; incompatible retagging as M240/cone/tracker/flare is rejected. The impact pipeline forwards projectile provenance without inventing an incendiary firing mode.",
+    "excluded": ["ordinary bullets", "explosives", "flare and flare_orbit", "molten lead", "acid", "legacy zones without sourceWeapon"],
+    "legacy": "Missing burnedEggs migrates to zero, never from eggs. Existing recorded M240 profile unlocks are preserved."
+  },
+  "sas_defense": {
+    "unlock": "weapon:weapon_sentry",
+    "unlock_scope": "starter selection only; ordinary acquisition cards remain available",
+    "state": "sasDefense: {doorId, ticks, bestTicks}",
+    "duration_ticks": 3600,
+    "ticks_per_second": 60,
+    "player_radius_px": 72,
+    "threat_radius_px_from_door_center": 224,
+    "eligible_missions": "usesDoorPressure: Extraction, Archives and film Survies including Infini tracking; scripted Queen/Betty/Seegson/exercises excluded",
+    "conditions": "One scene door ID, living hero, live hostile with positive movement capability and damage, no active stun, threat within radius and line of sight to hero. Actual displacement on each frame is not required.",
+    "open_door": "accepted: defending the passage is independent of its closure; a forced door opens after four seconds",
+    "reset": "Leaving radius, switching door, losing all eligible visible threats, death or revival resets the current attempt. bestTicks remains acquired. A revival may begin a new attempt at one tick that frame.",
+    "pause_upgrade": "No elapsed ticks during pause or an already-open choice. Early choice returns do not advance defense and clear an attempt whose conditions were lost on that frame.",
+    "hud": "sasDefenseStatus(run) -> {available, doorId, ticks, bestTicks, seconds, remaining, progress, complete}",
+    "legacy": "Missing sasDefense migrates to zero. No inference from run time, interactions or doorPressure. Legacy starter access permissions are handled by the separate profile-progression lot, without granting this achievement."
+  },
+  "endless": "Tracking is permitted, but earnedUnlocks and settlement still give zero unlocks, credits or dossiers in Infini.",
+  "evidence": {
+    "targeted_tests": "prototype/success-stats.test.mjs: 14 PASS",
+    "regressions": "213 PASS across eleven regression files; 227 total including the 14 dedicated tests. See docs/qa/SUCCESS_RULES_V133.md for executed commands.",
+    "document_validation": "validate_bible.py, validate_expansion.py, JSON syntax and git diff --check: PASS",
+    "independent_review": "Read-only review identified projectile-source compatibility validation; corrected and covered with equipped-M240 retagging rejection.",
+    "structural_hold": "All 3600 core ticks executed with normal Spitter AI and explicitly injected hero invulnerability; pause, choice, save/resume and terminal death checked. Not a human or vulnerable balance run."
+  },
+  "not_assessed": ["human playability", "balance of 72/224/60-second defense settings", "browser rendering", "density performance", "whole-game QA after merged profile/UI changes"]
+}

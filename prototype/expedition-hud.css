@@ -95,16 +95,26 @@ dialog::backdrop { background: #040a10ae; backdrop-filter: blur(5px); }
 select { display: block; width: 100%; min-width: 0; margin: .42rem 0; color: #ecf3e8; }
 #description, #field-commands, #confirm p { color: #b9cbc3; font-size: .91rem; line-height: 1.5; }
 .readout { padding: .62rem 0 .85rem; font-size: .7rem; color: #e4d1a9; }
-#outcome:not(:empty) { padding: .6em .75em; border-left: 2px solid var(--signal); background: #cda56e13; margin-bottom: .7rem; }
+#horde-report:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr 1.25fr; margin: 0 0 .75rem; border-block: 1px solid var(--line); padding-block: .6rem; }
+#horde-report dt { font: .67rem var(--mono); color: var(--ice); }
+#horde-report dd { font: bold 1.15rem var(--mono); margin: .18rem 0 0; }
+#outcome:not(:empty) { padding: .6em .75em; border-left: 2px solid var(--signal); background: #cda56e13; margin-bottom: .7rem; line-height: 1.4; }
+.console[data-result="complete"] #outcome { border-color: #9dd5b7; background: #70ce971a; }
+.console[data-result="lost"] #outcome { border-color: #ff916a; background: #d766471a; }
 details, .contract-link { border-top: 1px solid var(--line); }
 summary { cursor: pointer; padding: .65rem 0; }
 details p { padding-bottom: .7rem; }
+#frame-report { display:block; white-space:pre-line; padding:.7rem; margin:.2rem 0 .6rem; color:#bfead5; background:#0b201f; font:.85rem/1.65 var(--mono); border-left:2px solid #79b99e; }
+#performance-panel p { color:#b6cac4; font-size:.84rem; line-height:1.45; }
+#performance-panel .check { margin-bottom:.55rem; }
+#frame-clear { margin-bottom:.8rem; }
 .setting, .check { display: flex; align-items: center; color: var(--ice); font-size: .88rem; }
 .check { gap: .4em; margin: .55rem 0; }
 input { accent-color: #c1ceb1; }
 input[type=range] { width: 100%; }
 #fullscreen { margin: .3rem 0 .75rem; }
-.contract-link { display: block; text-decoration: none; padding: .75rem 0 0; font-size: .87rem; }
+.contract-link { display: flex; align-items: center; gap: .75rem; min-height: 44px; text-decoration: none; font-size: .87rem; }
+.contract-link::after { content: ""; width: .42rem; height: .42rem; border: solid var(--signal); border-width: 1px 1px 0 0; transform: rotate(45deg); }
 .atlas { width: min(900px,94vw); }
 .atlas::before { position: absolute; inset: 0 auto auto 0; }
 .dialog-head, .map-toolbar { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
@@ -170,3 +180,430 @@ input[type=range] { width: 100%; }
 }
 
 .signal-acquire{position:fixed;inset:0;z-index:8;display:grid;place-items:center;background:#080e10;color:#b9ccbc;font:600 12px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase}.signal-acquire span{padding:12px 18px;border-left:2px solid #b9cc91}
+
+/* Expedition HUD. The center stays open for movement, even in a short viewport. */
+#expedition-kind { display: block; font-size: .72rem; color: var(--ice); margin-top: .2rem; }
+.transmissions #horde-status { font: .74rem/1.35 var(--mono); background: linear-gradient(110deg, #0b181ce8, #0b181cbe); border-color: var(--ice); }
+.horde-line { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .12em .65em; color: var(--ice); }
+#horde-phase { font-weight: 700; color: #e6f4ec; }
+#horde-hold { --gauge: var(--signal); margin: .35rem 0; height: .42rem; }
+#horde-level, #horde-xp-label { margin-top: .22rem; }
+#horde-xp { margin-top: .36rem; height: .24rem; }
+#horde-warning:not(:empty) { display: block; margin-top: .42rem; font-weight: 700; color: #ffd59b; }
+#horde-status:is([data-phase="surge"],[data-phase="finale"]) { border-color: #ff955d; }
+#horde-status:is([data-phase="surge"],[data-phase="finale"]) #horde-phase { color: #ffbb88; }
+#horde-orders, #horde-protocols p { font-size: .88rem; line-height: 1.4; color: #bed4ce; padding-bottom: .75rem; }
+#horde-recipes strong, #horde-recipes small { display: block; }
+#horde-recipes strong { color: var(--signal); }
+#horde-recipes small { font: .73rem/1.4 var(--mono); margin-top: .2rem; }
+
+/* The native dialog owns focus and isolates the choice from the touch controls. */
+#horde-offers { width: min(45rem, calc(100vw - 28px)); padding: clamp(16px,2.4vw,30px); border-top: 3px solid var(--signal); }
+#horde-choice-source { color: var(--signal); }
+#horde-choice-title { font-size: clamp(1.38rem,3.2vw,2.1rem); margin: .25em 0 .65em; letter-spacing: -.025em; }
+#horde-cards { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); gap: .6rem; }
+#horde-cards button { display: flex; flex-direction: column; gap: .45rem; align-items: start; text-align: left; min-width: 0; padding: 1rem; border-left: 2px solid #85b59e; background: #192b29; }
+#horde-cards button:is(:hover,:focus-visible) { background: #263d36; border-color: var(--signal); }
+#horde-cards button strong { line-height: 1.25; }
+#horde-cards button small { line-height: 1.35; color: #d3e2dd; font-size: .89rem; }
+#horde-cards button span { color: var(--signal); font: .75rem/1.35 var(--mono); margin-top: auto; padding-top: .25rem; }
+.horde-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; justify-content: space-between; }
+.horde-actions button { padding: .62rem .85rem; min-height: 40px; background: transparent; font-size: .86rem; }
+#horde-pause { margin-left: auto; }
+@media (max-width: 900px) {
+  .transmissions:has(#horde-status:not([hidden])) { width: min(15rem, 34vw); }
+  .transmissions #horde-status { padding: .52rem .6rem; font-size: .7rem; }
+}
+@media (max-width: 620px) and (min-height: 521px) {
+  .transmissions:has(#horde-status:not([hidden])) { top: calc(var(--top) + 10rem); left: var(--left); width: min(18rem, 84vw); }
+  #horde-cards { grid-auto-flow: row; }
+  #horde-cards button { padding: .75rem; gap: .25rem; }
+  .horde-actions button { flex: 1 1 8rem; }
+  .field:has(#horde-status:not([hidden])) #sector { display: none; }
+  .field:has(#horde-status:not([hidden])) .objective { margin-top: .45rem; }
+}
+@media (max-height: 520px) {
+  .field:has(#horde-status:not([hidden])) #expedition-kind { display: none; }
+  #horde-offers { padding: .85rem 1rem; }
+  #horde-choice-title { margin-bottom: .45em; }
+  #horde-cards button { padding: .66rem; gap: .22rem; }
+  #horde-cards button small { font-size: .8rem; }
+  .horde-actions { margin-top: .65rem; }
+}
+.access-condition{padding:.65rem;border-left:2px solid #bba56d;color:#e3d4b2;background:#20241f;line-height:1.45}
+
+/* The radio stays in the instrument cluster. Only its roster opens over play. */
+.field-menu #squad{width:120px;padding:2px 6px;gap:1px;align-content:center;justify-items:start;text-align:left;border-left:2px solid #afdbca}
+#squad>span{display:flex;align-items:center;justify-content:space-between;width:100%;font-size:.79rem;font-weight:650}
+#squad kbd{font-size:.6rem;line-height:1.1}
+#squad-count{font:.65rem/1.2 var(--mono);color:var(--ice)}
+#squad.distress,#squad-panel .distress{border-color:#f5ae81}
+#squad.distress #squad-count,#squad-panel .distress small{color:#ffb887}
+#vehicle-status{display:block;color:var(--ice);font:600 .75rem/1.4 var(--mono);margin:.26rem 0 0;padding-left:.6rem;text-shadow:0 1px 3px #041110}
+#vehicle-status[data-braking=true]{color:var(--signal)}
+.touch-controls .braking{background:#e8c885;color:#101916;border-color:#ffe8b9}
+#expedition-logistics{font:.74rem/1.55 var(--mono);margin:.65rem 0;color:var(--ice);white-space:pre-line}
+#squad-panel{
+  width:min(780px,calc(100vw - 24px));padding:clamp(16px,2.4vw,27px);border-top:3px solid #b3dbca;
+  background:linear-gradient(125deg,#14282b,#0d181aed 56%,#0b171b);
+  font-size:.91rem;overflow:hidden;
+}
+#squad-panel[open]{display:flex;flex-direction:column}
+#squad-body{overflow:auto;overscroll-behavior:contain;scroll-padding-block:1rem;scrollbar-color:#46635e #0c1719;scrollbar-width:thin;padding:0 4px}
+#squad-panel h2{margin-top:.25rem}
+#squad-panel h3{margin:.8rem 0 .45rem;font:600 .68rem/1.4 var(--mono);color:var(--ice);text-transform:uppercase;letter-spacing:.11em}
+#squad-summary,#cargo-summary{font:.75rem/1.45 var(--mono);color:#e2eee2}
+#squad-summary{padding:.5rem 0 .7rem;border-bottom:1px solid var(--line)}
+.squad-grid{display:grid;grid-template-columns:1fr 1.14fr;gap:1.2rem}
+.squad-grid section,.squad-grid button{min-width:0}
+#squad-members,.squad-orders,.squad-formations{display:grid;gap:.32rem}
+.squad-orders{grid-template-columns:repeat(2,minmax(0,1fr))}
+.squad-formations{grid-template-columns:repeat(3,minmax(0,1fr))}
+#squad-panel button{min-height:40px;padding:.45rem .65rem;font-weight:600;touch-action:manipulation}
+#squad-panel button[aria-pressed=true]{color:#e6fff0;background:#25403b;border-color:#8ec4ac;box-shadow:inset 3px 0 #b0e1c7}
+#squad-panel button:hover:not(:disabled){background:#2b4341}
+#squad-panel button small{display:block;font:400 .76rem/1.35 "Barlow","Segoe UI",sans-serif;color:#c2d5cf;margin-top:.14rem}
+.squad-orders button,#squad-members button{text-align:left}
+#squad-members button{position:relative;padding-left:2.2rem}
+#squad-members button:not(:disabled)::after{position:absolute;content:"›";right:.68rem;top:50%;transform:translateY(-50%);color:var(--ice)}
+#squad-members button::before{content:"";position:absolute;left:.68rem;top:50%;width:.84rem;height:.84rem;transform:translateY(-50%)}
+#squad-members [data-role=marine]::before{background:#97cfff;clip-path:polygon(0 42%,50% 0,100% 42%,100% 78%,50% 36%,0 78%)}
+#squad-members [data-role=medic]::before{background:#9cecc9;clip-path:polygon(33% 0,67% 0,67% 33%,100% 33%,100% 67%,67% 67%,67% 100%,33% 100%,33% 67%,0 67%,0 33%,33% 33%)}
+#squad-members [data-role=scout]::before{box-sizing:border-box;border:3px solid #d5bcf6;border-radius:50%}
+.squad-formations i{display:inline-block;width:4px;height:4px;background:currentColor;border-radius:50%;margin:0 .8rem 3px .2rem}
+[data-formation=file] i{box-shadow:0 -6px,0 6px}
+[data-formation=line] i{box-shadow:-6px 0,6px 0}
+[data-formation=triangle] i{box-shadow:-6px 6px,6px 6px;transform:translateY(-3px)}
+#squad-near{width:100%;margin-top:.42rem;border-color:var(--signal);color:var(--signal);background:#44351d66}
+#squad-feedback:not(:empty),.squad-hint,#pilot-guide p{font-size:.79rem;line-height:1.4;color:#c3d6d1;margin-top:.45rem}
+#squad-feedback:not(:empty),#cargo-summary{color:var(--signal)}
+#transport{border-top:1px solid var(--line);margin:.85rem 0;padding-bottom:.12rem}
+#squad-routes{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.45rem}
+#squad-routes button{font-size:.79rem;flex:1 1 7rem}
+#pilot-guide summary{padding-bottom:.1rem}
+@media(pointer:coarse){
+  #squad kbd{display:none}
+  .field:has(#squad:not([hidden])) .touch-actions{grid-template-columns:repeat(2,minmax(52px,80px))}
+  .touch-actions [data-act="interact"]{border-color:#d6be88cc;color:#ffdea3}
+  /* L’apparition de la commande de secours ne déplace ni le frein ni la sortie. */
+  .touch-actions:has([data-hold="brake"]:not([hidden])) [data-act="board"]{grid-row:2;grid-column:1}
+}
+@media(max-width:620px){
+  .field-menu:has(#squad:not([hidden])){display:grid;grid-template-columns:40px 40px;row-gap:5px}
+  .field-menu #squad{grid-column:1/3;grid-row:2;width:100%;height:43px;padding:3px 4px}
+  #squad-count{font-size:.61rem}
+  #squad-panel{font-size:.84rem;padding:13px}
+  .squad-grid{grid-template-columns:1fr;gap:0}
+  #squad-panel button{padding:.38rem .5rem}
+  #squad-panel h3{margin:.6rem 0 .3rem}
+  #squad-members button{padding-left:2.05rem}
+  #squad-routes button{flex:1 1 7.7rem}
+  #squad-summary,#cargo-summary{font-size:.68rem}
+  #squad-members button small{display:inline-block;margin-left:.5rem}
+  .squad-formations i{margin-right:.58rem}
+  .messages #toast,.messages #prompt{font-size:.73rem;line-height:1.3}
+}
+@media(max-height:520px) and (min-width:621px){
+  #squad-panel{padding:.62rem 1rem;font-size:.81rem}
+  #squad-panel h2{font-size:1.25rem}
+  #squad-panel h3{margin:.4rem 0 .28rem}
+  #squad-panel button{min-height:32px;padding:.23rem .55rem}
+  #squad-panel button small{margin-top:0;font-size:.7rem}
+  #squad-members button{padding-left:2rem}
+  #squad-members button small{display:inline-block;margin-left:.62rem}
+  #squad-summary{padding-bottom:.32rem;position:absolute;top:1.12rem;left:34%;border:0;font-size:.69rem}
+  #squad-routes button{font-size:.7rem;flex:1 1 auto;padding:.28rem .4rem}
+  #transport{margin:.4rem 0 .2rem}
+  #cargo-summary,#transport h3{display:inline-block;margin-right:.55rem}
+  #pilot-guide summary{padding-top:.4rem}
+  .messages #toast,.messages #prompt{font-size:.75rem;line-height:1.3;padding:.38rem .5rem}
+}
+
+/* Roster and logistics share the radio, while the close control remains in reach. */
+#vehicle-energy{display:block;color:#d4e5e0;font:.69rem/1.35 var(--mono);padding-left:.6rem;text-shadow:0 1px 3px #041110}
+#vehicle-energy.distress{color:#ffb887}
+.squad-actions{display:flex;gap:.32rem}
+#member-tip{font-weight:400;text-transform:none;letter-spacing:0}
+#member-panel h3{color:var(--signal)}
+#member-panel .squad-actions,[data-order=rally]{margin-top:.35rem;width:100%}
+#member-panel .squad-actions button{flex:auto}
+#squad-panel :is([data-member-order=move],[data-member-order=guard],#civilian-guide,#career-open){color:#ffe1a3;border-color:#96794e}
+#squad-members button strong,#squad-members button small{margin-right:.45rem}
+#squad-panel :is(#maintenance-panel,#civilian-panel){
+  display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap;
+  border-top:1px solid var(--line);margin-top:.78rem;padding-top:.78rem;
+}
+#squad-panel :is(#maintenance-panel,#civilian-panel) h3{margin:0 0 .26rem}
+#maintenance-status,#civilian-summary,#passage-summary{font:.74rem/1.45 var(--mono);color:#c3d6d1;white-space:pre-line}
+#civilian-summary{color:#a6e9d8}
+#squad-panel :is(#civilian-guide,[data-service]){font-size:.8rem}
+#atlas[data-assignment] .legend{display:none}
+#atlas[data-assignment] .chart-options{align-items:center}
+#atlas[data-assignment] .map-toolbar button{min-width:40px;min-height:40px}
+#atlas[data-assignment] #chart:focus-visible{outline:1px solid var(--signal)}
+#chart-order-confirm{margin-left:auto;background:#efd198;color:#111d1d;font-weight:bold}
+#order-hint,#atlas[data-assignment] #chart-label{font:.78rem/1.45 var(--mono);color:#c5dcd5}
+#atlas[data-assignment] #chart-label{color:var(--signal)}
+@media(max-width:620px){
+  #squad-panel .console-label{letter-spacing:.07em;font-size:.57rem}
+  #squad-panel .dialog-head button{font-size:.75rem}
+  #squad-panel .dialog-head{flex-wrap:wrap}
+  #squad-panel :is(#maintenance-panel,#civilian-panel){margin-top:.58rem;padding-top:.58rem}
+  #civilian-guide,#maintenance-panel .squad-actions{width:100%}
+  #maintenance-panel button{flex:1}
+  #squad-panel :is(#maintenance-status,#civilian-summary,#passage-summary){font-size:.68rem}
+  #squad-panel #maintenance-status{font-size:.65rem}
+  #vehicle-energy{font-size:.65rem}
+  #atlas[data-assignment]{padding:14px}
+  #atlas[data-assignment] h2{font-size:1.23rem}
+  #atlas[data-assignment] .chart-options{grid-template-columns:1fr;gap:0}
+  #atlas[data-assignment] .map-toolbar{gap:4px}
+  #atlas[data-assignment] .map-toolbar button{padding:.35rem;font-size:.81rem}
+  #atlas[data-assignment] #chart-order-confirm{flex:auto}
+  #atlas[data-assignment=guard] #fit-map{display:none}
+}
+@media(max-height:520px) and (min-width:621px){
+  #squad-panel :is(#maintenance-panel,#civilian-panel){margin-top:.45rem;padding-top:.45rem}
+  #squad-summary{left:36%;font-size:.65rem}
+  #squad-panel:has(#career-open:not([hidden])) #squad-summary{position:static}
+  #atlas[data-assignment]{padding:.58rem .85rem}
+  #atlas[data-assignment] .label{display:none}
+  #atlas[data-assignment] h2{font-size:1.3rem}
+  #atlas[data-assignment] .dialog-head button{padding:.33rem .65rem}
+  #atlas[data-assignment] .chart-options{margin:.32rem 0}
+  #atlas[data-assignment] .chart-options label{display:flex;align-items:center;gap:.55rem}
+  #atlas[data-assignment] select{margin:0;padding:.35rem}
+  #atlas[data-assignment] #chart{height:max(120px,calc(100dvh - 211px))}
+  #atlas[data-assignment] .map-toolbar{margin:.32rem 0}
+  #order-hint,#atlas[data-assignment] #chart-label{font-size:.7rem}
+}
+
+/* Hadley. The noise meter shares the title row so vehicle instruments stay put. */
+.vital-title{display:flex;align-items:baseline;justify-content:space-between;gap:.45rem}
+#noise-status{
+  color:#b8dcd1;font:600 .65rem/1.1 var(--mono);white-space:nowrap;position:relative;
+}
+#noise-status::after{
+  content:"";position:absolute;inset:auto 0 -3px;height:2px;
+  background:linear-gradient(to right,currentColor var(--noise),#415655 var(--noise));
+}
+#noise-status.loud{color:#ffb780}
+.transmissions :is(#field-radio,#pack-warning,#incident-status,.field-task){
+  font-size:.8rem;line-height:1.35;padding:.42rem .62rem;background:#081619ed;
+}
+.transmissions #pack-warning{font:600 .74rem/1.4 var(--mono);color:var(--signal)}
+.transmissions #pack-warning.imminent,.transmissions #incident-status.danger,.transmissions .field-task.danger{color:#ffbc9b;border-color:#ff9268;--gauge:#ff9268}
+.transmissions .field-task{border-color:#9dd8c9}
+.transmissions .field-task strong{font:600 .72rem/1.35 var(--mono);color:#abebd9;margin-right:.45em}
+.transmissions .field-task.danger strong{color:#ffbc9b}
+#stretcher-status>div{display:flex;align-items:baseline;justify-content:space-between}
+#stretcher-count{white-space:nowrap;font:.72rem var(--mono)}
+#stretcher-meter{margin:.28rem 0}
+#grid-cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-top:.3rem}
+#grid-cells label{font:500 .68rem var(--mono);color:#e2eee2;white-space:nowrap}
+#grid-cells progress{margin-top:.18rem;--gauge:#9ed3c3}
+#grid-cells .low{--gauge:#ff9268}
+.transmissions #incident-title{display:inline-block;margin-right:.65em;color:var(--signal);font:600 .72rem/1.35 var(--mono)}
+.transmissions .danger #incident-title{color:#ffbc9b}
+.transmissions #field-radio{border-color:#9dd8c9}
+#radio-speaker{font:600 .7rem var(--mono);color:#abebd9;letter-spacing:.04em;margin-right:.42rem;text-transform:uppercase}
+#squad-panel :is(#base-open,#defense-open){color:#ffe1a3;border-color:#96794e}
+#field-tools{display:flex;gap:.4rem;padding:.7rem 0 0}
+#field-tools button{flex:1;min-width:0;text-align:left;background:#182c30}
+#field-tools #mobilize{border-color:#81b7a4;color:#c2f0de}
+#field-tools #defense-open{background:#24271f}
+#field-tools #recovery-open{border-color:#729eaf;color:#c7ecf8;background:#132932}
+#field-tools kbd{float:right}
+#squad-members [data-role=engineer]::before{
+  background:#eebd69;clip-path:polygon(25% 7%,75% 7%,100% 50%,75% 93%,25% 93%,0 50%);
+  mask:radial-gradient(circle,transparent 23%,black 26%);
+}
+#squad-members [data-role=synthetic]::before{box-sizing:border-box;border:3px solid #d5f3ff;transform:translateY(-50%) rotate(45deg);width:.7rem;height:.7rem}
+#squad-members [data-role=pilot]::before{background:#7edbed;clip-path:polygon(0 22%,50% 40%,100% 22%,84% 61%,50% 81%,16% 61%)}
+#member-profile,#member-bond,#defense-hint,#defense-feedback,#defense-summary,#recovery-hint,#recovery-feedback,#recovery-summary{font-size:.81rem;line-height:1.4;color:#dcf0e8}
+#member-bond{color:#bbcdc9;font:500 .72rem/1.45 var(--mono);margin:.32rem 0 .58rem}
+#member-bond.active{color:#a1e8bd}
+.defense-head{display:flex;justify-content:space-between;align-items:center;gap:.58rem;margin:.75rem 0}
+#squad-panel #defense-title{margin:0 0 .28rem;color:#ffe1a3}
+#defense-summary,#recovery-summary{font-family:var(--mono);text-wrap:balance}
+#defense-hint,#recovery-hint{padding:.52rem .68rem;background:#213734;border-left:2px solid #97c5ad}
+#defense-feedback:not(:empty),#recovery-feedback:not(:empty){margin:.52rem 0;color:#ffda90}
+#defense-actions,#recovery-stations,#recovery-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.42rem;margin:.72rem 0}
+#defense-actions button,#recovery-actions button{text-align:left;min-height:4.7rem;border-top:2px solid #a1c9b7}
+#defense-actions button:disabled,#recovery-actions button:disabled{opacity:.74;border-top-color:#506065}
+#defense-routes{display:flex;gap:.32rem;flex-wrap:wrap}
+#defense-routes button{flex:1 1 11rem;font-size:.81rem}
+#defense-field{padding:.22rem 0 .7rem;border-top:1px solid var(--line)}
+#squad-panel #recovery-title{margin:0 0 .28rem;color:#c7ecf8}
+#recovery-hint{background:#152c34;border-color:#729eaf}
+#recovery-stations{margin-bottom:0}
+#recovery-stations label{display:grid;grid-template-columns:1fr auto;align-content:start;align-items:baseline;gap:.45rem;padding:.68rem;background:#0c1a1e;border:1px solid var(--line);font-size:.86rem}
+#recovery-stations span{font:.65rem var(--mono);color:#c3d6d1}
+#recovery-stations small,#recovery-stations select{grid-column:1/-1}
+#recovery-stations small{color:#c3d6d1;line-height:1.3}
+#recovery-stations select{width:100%;padding:.46rem .6rem;min-height:40px}
+#recovery-stations select:disabled{cursor:default}
+#recovery-stations .active{border-color:#80bfaa;background:#112825}
+#recovery-stations .active span{color:#b4f2dc}
+#recovery-actions{grid-template-columns:repeat(auto-fit,minmax(11rem,1fr))}
+#recovery-guide{width:100%;color:#ffe1a3;border-color:#96794e}
+#recovery-controls{padding-bottom:.5rem}
+#squad-panel [data-stance]{padding-inline:.26rem;font-size:.88rem}
+#member-morale{padding:.45rem .62rem;margin:.4rem 0 .65rem;background:#0c1a1e;font-size:.78rem;color:#b9d5cd}
+.condition-meters{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;color:#e5efeb}
+.condition-meters b{float:right;font:.72rem var(--mono)}
+.condition-meters progress{margin:.22rem 0 .4rem}
+#stress-meter{--gauge:#eebb7a}
+#member-morale[data-state=inspired] #morale-state{color:#adf0cc}
+#member-morale[data-state=strained] #morale-state,#squad-panel #squad-members .strained small{color:#ffbc9b}
+#member-morale[data-state=strained] #stress-meter{--gauge:#ff9e7a}
+#morale-note:not(:empty)::before{content:" · "}
+@media(pointer:coarse){#field-tools kbd{display:none}}
+@media(max-width:620px){
+  .vitals:has(#noise-status:not([hidden])){min-width:min(51vw,11rem)}
+  .vitals .label{letter-spacing:.07em}
+  #noise-status{font-size:.62rem}
+  #squad-panel .dialog-head:has(#base-open:not([hidden])){gap:.42rem}
+  #squad-panel .dialog-head:has(#base-open:not([hidden])) .console-label{letter-spacing:0;font-size:.54rem}
+  #squad-panel .dialog-head:has(#base-open:not([hidden])) .squad-actions{flex:auto}
+  #squad-panel .dialog-head:has(#base-open:not([hidden])) button{flex:auto;padding-inline:.35rem}
+  #field-tools{padding-top:.48rem;display:grid;grid-template-columns:1fr 1fr}
+  #field-tools #mobilize{grid-column:1/-1}
+  #squad-panel #mobilize small{display:inline-block;margin-left:.6rem}
+  #squad-panel #field-tools button small{font-size:.7rem}
+  #squad-members.expanded{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #squad-panel #squad-members .strained small{margin-right:.92rem}
+  #squad-panel #squad-members.expanded button{padding-left:1.6rem;font-size:.74rem}
+  #squad-members.expanded button::before{left:.36rem}
+  #squad-members.expanded button::after{right:.32rem}
+  #squad-panel #squad-members.expanded button small{display:block;margin-left:0;font-size:.68rem}
+  #defense-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #defense-routes button{flex:1 1 8rem}
+  #defense-summary,#recovery-summary{font-size:.69rem}
+  #squad-panel #defense-back,#squad-panel #recovery-back{flex-shrink:0;font-size:.75rem}
+  #recovery-stations{grid-template-columns:minmax(0,1fr);gap:.26rem;margin-top:.5rem}
+  #recovery-stations label{grid-template-columns:1fr 44%;padding:.35rem .5rem;gap:.14rem .5rem}
+  #recovery-stations span{grid-row:2}
+  #recovery-stations select{grid-column:2;grid-row:1/3;align-self:center;min-height:40px;font-size:1rem}
+  #recovery-actions{grid-template-columns:1fr 1fr}
+  #recovery-actions button:last-child:nth-child(odd){grid-column:1/-1;min-height:3.3rem}
+  #squad-panel [data-stance]{font-size:.79rem}
+}
+@media(max-width:620px) and (min-height:521px){
+  /* The active M314 is taller than the mini-map. Leave the 115 px detector
+     column and a 10 px gutter clear, even with a multi-line echo. */
+  .field:has(.scope.active) .messages{
+    left:var(--left);transform:none;
+    width:calc(100% - var(--left) - var(--right) - 125px);
+  }
+  .transmissions:has(:is(#field-radio,#pack-warning,#incident-status,.field-task):not([hidden])){left:var(--left);width:min(90vw,22rem)}
+  .transmissions:not(:has(#horde-status:not([hidden]))):has(:is(#field-radio,#pack-warning,#incident-status,.field-task):not([hidden])){top:calc(var(--top) + 11.6rem)}
+}
+@media(max-height:520px) and (min-width:621px){
+  #squad-panel:has(#base-open:not([hidden])) #squad-summary{position:static}
+  #field-tools{padding-top:.42rem}
+  #field-tools button small{display:inline-block;margin-left:.65rem}
+  .transmissions :is(#field-radio,#pack-warning,#incident-status,#incident-title,.field-task,.field-task strong),#radio-speaker{font-size:.68rem}
+  .transmissions :is(#field-radio,#pack-warning,#incident-status,.field-task){padding:.23rem .44rem}
+  .field:has(#tracker-readout:not([hidden])) .transmissions:has(:is(#horde-status,#uplink,#incident-status,.field-task):not([hidden])) :is(#pack-warning,#field-radio){
+    max-width:calc(100% - 120px);overflow-wrap:anywhere;
+  }
+  .defense-head{margin:.32rem 0}
+  #defense-actions,#recovery-stations,#recovery-actions{gap:.25rem;margin:.38rem 0}
+  #defense-actions button,#recovery-actions button{min-height:3.18rem}
+  #defense-hint,#recovery-hint{padding:.25rem .4rem}
+  #recovery-stations label{padding:.36rem .46rem;gap:.19rem}
+  #recovery-stations select{min-height:32px;padding:.2rem .42rem}
+  #squad-panel [data-stance]{font-size:.8rem}
+}
+
+/* Secours. Chaque commande conserve son aide, y compris si elle est indisponible. */
+#aid-tools,.aid-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.42rem;margin:.7rem 0}
+#squad-panel #aid-tools button{border-left:2px solid #93d4c3;background:#152f30;color:#c5f3e8}
+#squad-panel #aid-tools #driver-open{border-left-color:#e1c393;background:#302a21;color:#f6d29a}
+#squad-panel #aid-tools button:hover{background:#23413d}
+#aid-tools button,.aid-actions button{text-align:left}
+#squad-panel #driver-heading,#squad-panel #stretcher-heading{margin:0 0 .28rem;color:#c5f3e8}
+.aid-panel :is(p,small){font-size:.81rem;line-height:1.42;color:#c3d6d1}
+.aid-panel .defense-head p{font:.76rem/1.4 var(--mono);text-wrap:balance}
+.aid-panel .defense-head button{flex-shrink:0}
+.aid-panel .aid-hint{background:#152c34;color:#dcf0e8;border-left:2px solid #729eaf;padding:.52rem .68rem}
+.aid-panel .aid-feedback:not(:empty){border-left:2px solid #e3bd78;background:#332c1e;color:#ffe0a6;padding:.52rem .68rem;margin-top:.36rem}
+.aid-panel .squad-hint{border-top:1px solid var(--line);margin-top:.7rem;padding:.65rem 0}
+.aid-panel .aid-guide{width:100%;border-color:#96794e;color:#ffe1a3}
+.aid-actions button{border-top:2px solid #89cdbd;background:#112629}
+.aid-actions button:disabled{opacity:.74;border-top-color:#506065;background:#0d1d1f}
+.aid-actions button:is([data-stretcher="cancel"],[data-driver="stop"]):enabled{border-color:#b9866a;color:#ffcbab}
+.aid-actions button:only-child{grid-column:1/-1}
+.driver-selection{display:grid;grid-template-columns:auto minmax(9rem,28%) 1fr;align-items:center;gap:.74rem;background:#0c1a1e;border:1px solid var(--line);padding:.55rem .68rem;margin-top:.65rem}
+.driver-selection label{font-weight:600}
+#driver-member{min-width:0;width:100%;min-height:40px;padding:.42rem .5rem}
+.driver-selection small{font-size:.76rem}
+@media(max-width:620px){
+  .aid-panel .defense-head button{font-size:.72rem}
+  .aid-panel .defense-head p{font-size:.7rem}
+  .driver-selection{grid-template-columns:auto 1fr;gap:.28rem .6rem}
+  .driver-selection small{grid-column:1/-1}
+  #driver-member{font-size:1rem}
+  #squad-panel #aid-tools button small{font-size:.71rem}
+}
+@media(max-height:520px) and (min-width:621px){
+  .aid-actions{grid-template-columns:repeat(auto-fit,minmax(12rem,1fr))}
+  .driver-selection{padding:.32rem .48rem;margin-top:.42rem}
+  #driver-member{min-height:32px;padding:.2rem .42rem}
+  #aid-tools,.aid-actions{gap:.3rem;margin:.42rem 0}
+  #squad-panel #aid-tools small{display:inline-block;margin-left:.72rem}
+  .aid-panel :is(.aid-hint,.aid-feedback:not(:empty)){padding:.25rem .4rem}
+}
+
+/* La feuille de route et son plan gardent les mêmes repères que les ordres. */
+#squad-panel :is(#convoy-heading,#medevac-heading){margin:0 0 .28rem;color:#c5f3e8}
+#squad-panel #aid-tools #convoy-open{border-left-color:#e1c393;background:#302a21;color:#f6d29a}
+#squad-panel #aid-tools :is(#works-guide,#colony-guide){background:#152c34;color:#c9ecf8;border-left-color:#8ec3dc}
+#works-progress{margin-top:.3rem}
+#route-edit,#route-edit-actions{display:flex;align-items:center;gap:.45rem}
+#route-edit{margin-top:.6rem;flex-wrap:wrap}
+#route-edit-actions{margin-left:auto}
+#route-edit-actions button{font-size:.77rem}
+#route-count{font:.75rem var(--mono);color:#c3d6d1}
+#squad-panel #convoy-map,#chart-convoy-add{background:#efd198;color:#111d1d;font-weight:650}
+#chart-convoy-undo{margin-left:auto}
+#atlas[data-assignment] #map-convoy{display:none}
+#map-convoy{border-color:#ad905c;color:#ffe0a6}
+#convoy-member{padding:.32rem .48rem;min-height:40px}
+.route-config{display:grid;grid-template-columns:1fr 1.18fr;gap:.65rem;margin-top:.65rem}
+.route-config strong{display:block;color:#b5cbc7;font:.72rem var(--mono);margin:.42rem 0}
+.route-config [role=group]>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.2rem}
+#squad-panel .route-config button{padding:.28rem .4rem;font-size:.81rem}
+#squad-panel #route-actions{grid-template-columns:repeat(4,minmax(0,1fr))}
+#squad-panel #route-actions [data-convoy="cancel"]:enabled{border-color:#b9866a;color:#ffcbab}
+#atlas[data-assignment="convoy"] .chart-options{display:block}
+#atlas[data-assignment="convoy"] :is(.chart-options label,#fit-map){display:none}
+#atlas[data-assignment="convoy"] #chart-convoy-done{color:#bdeddc;border-color:#85b4a1}
+#atlas[data-assignment="convoy"] #chart-label{overflow-wrap:anywhere}
+@media(min-width:621px){
+  #aid-tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:620px){
+  #squad-panel #route-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .route-config{grid-template-columns:1fr;gap:.15rem;margin-top:.4rem}
+  #route-edit-actions{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  #squad-panel #route-edit-actions button{padding:.3rem .24rem}
+  #convoy-member{font-size:1rem}
+  #atlas[data-assignment="convoy"] #chart-title{font-size:1.12rem}
+}
+@media(max-height:520px) and (min-width:621px){
+  #squad-panel #aid-tools button small{display:block;margin-left:0;font-size:.65rem}
+  #atlas:not([data-assignment]){padding:.52rem .88rem}
+  #atlas:not([data-assignment]) .label{display:none}
+  #atlas:not([data-assignment]) h2{font-size:1.26rem}
+  #atlas:not([data-assignment]) :is(.chart-options,.map-toolbar){margin:.34rem 0}
+  #atlas:not([data-assignment]) .chart-options label{display:flex;align-items:center;gap:.45rem}
+  #atlas:not([data-assignment]) select{margin:0;padding:.4rem;font-size:.81rem}
+  #atlas:not([data-assignment]) #chart{height:max(110px,calc(100dvh - 222px))}
+  #atlas:not([data-assignment]) button{min-height:36px;padding:.29rem .7rem}
+  #atlas:not([data-assignment]) :is(.legend,#chart-label){margin-top:.18rem;font-size:.71rem}
+  #atlas[data-assignment="convoy"] #chart{height:max(115px,calc(100dvh - 185px))}
+  #route-edit,.route-config{margin-top:.34rem}
+  #convoy-member{min-height:32px;padding:.2rem .42rem}
+}

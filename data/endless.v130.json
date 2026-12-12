@@ -1,0 +1,108 @@
+{
+  "version": "v1.30",
+  "missionId": "mission_survival_endless",
+  "classification": "ori",
+  "source": "docs/bible/22_MODES_META_ECONOMY.md#1-modes",
+  "scope": "Règles de prototype pour la variante Infini ; aucune nouvelle identité, caste, carte ou fidélité cinématographique revendiquée.",
+  "implementation": "prototype_integrated_tested",
+  "unlock": {
+    "id": "mode:endless",
+    "condition": "Gagner mission_survival (Hadley 30 min), toute difficulté.",
+    "legacy": "N'accorder le déblocage en migration que si lastRun prouve explicitement une victoire mission_survival. Hicks seul n'est pas une preuve."
+  },
+  "director": {
+    "cycleSeconds": 1800,
+    "withdrawAfterSeconds": 1500,
+    "withdrawRequires": [
+      "first_leader_defeated",
+      "relay_active",
+      "at_extraction_pad",
+      "interact"
+    ],
+    "firstLeaderAtSeconds": 1440,
+    "laterLeadersAtSeconds": [
+      3240,
+      5040,
+      6840
+    ],
+    "baseLocalMilestones": [
+      180,
+      300,
+      420,
+      540,
+      660,
+      780,
+      900,
+      1020,
+      1140,
+      1260,
+      1380,
+      1440
+    ],
+    "history": "Jalons locaux réinitialisés à chaque frontière de cycle ; cadence modifiée par la difficulté, leader 1440 obligatoire, au plus 24 jalons.",
+    "victoryFlags": "bossSpawned et bossDefeated du premier leader persistent ; les suivants ne referment jamais le retrait.",
+    "breathing": "Respiration du directeur de 30 min répétée ; chronomètre global et build conservés ; pas de purge automatique.",
+    "pressure": {
+      "spawnIncrementPerCycle": 0.12,
+      "maxSpawnFactor": 1.6,
+      "eliteHpIncrementPerCycle": 0.1,
+      "maxEliteHpFactor": 1.5,
+      "maxEliteGroup": 3,
+      "leaderBaseHp": 900,
+      "maxLeaderHpBeforeDifficulty": 1350,
+      "packCap": 7,
+      "enemyCap": 260
+    }
+  },
+  "loot": {
+    "dropCap": 12000,
+    "compaction": "Seulement au seuil : regrouper les échantillons par case de 32 px, sommer toute leur XP et conserver le premier point réel de chaque case. Aucun centre fabriqué ni XP supprimée.",
+    "chestCap": 100,
+    "chestExpiry": "Évincer le plus ancien coffre uniquement quand un nouveau coffre doit être créé au plafond."
+  },
+  "rewards": {
+    "score": true,
+    "credits": false,
+    "unlocks": false,
+    "dossiers": false,
+    "permanentRequisitions": "Autorisées selon la difficulté ; branche de fin Infini avant les succès chaînés et les Dossiers."
+  },
+  "validation": {
+    "moduleTests": "prototype/endless.test.mjs",
+    "tested": [
+      "director finite data",
+      "breathing and pressure caps",
+      "mandatory leader",
+      "bounded local milestone history",
+      "persistent withdrawal flags",
+      "XP-preserving threshold compaction",
+      "oldest-first chest expiry",
+      "non-Endless loot unchanged"
+    ],
+    "fullRuns": [
+      {
+        "report": "data/gameplay-simulation.v130.json",
+        "seconds": 3600,
+        "method": "structural loop, hero HP restored before each tick; no forced enemy defeat or relay activation",
+        "balanceEvidence": false
+      }
+    ],
+    "humanPlaytests": 0,
+    "balance": "not_assessed",
+    "moduleTestsPassed": 6,
+    "integrationTests": {
+      "path": "prototype/endless-integration.test.mjs",
+      "passed": 7,
+      "method": "Tests ciblés : positionnement du chronomètre aux jalons puis vrais appels step/spawn/kill/sauvegarde. Ce ne sont pas des parties complètes simulées.",
+      "covered": [
+        "Elites 3/24/33/54 minutes et frontières 30/90",
+        "Chef obligatoire au plafond 260 sans élimination artificiellement comptée",
+        "Retrait volontaire après premier chef, relais, 25 min et interaction sur le pad ; droit permanent au fil des cycles",
+        "Sauvegarde des quatre cadences de difficulté et du chef tardif à 1350 PV avant modificateurs",
+        "Compression lors de vrais kills : XP conservée, coffre ancien remplacé et sauvegarde valide",
+        "Score uniquement, sans crédits, succès directs/chaînés, armes ou Dossiers",
+        "Déblocage sur Hadley gagné et migration conservatrice des signatures historiques"
+      ]
+    }
+  }
+}

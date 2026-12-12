@@ -11,14 +11,24 @@ export function readExpeditionPad(){
   const live=pads.filter(pad=>pad?.connected && pad.mapping==="standard");
   const pad=live.find(pad=>pad.index===previous?.index) || live[0];
   if(!pad){previous=null;return null;}
+  previous=sampleExpeditionPad(pad,previous);
+  return previous;
+}
+
+export function sampleExpeditionPad(pad,previous){
   const sample=sampleGamepad(pad,previous);
+  if(sample.edges.has("noisemaker"))sample.edges.add("squad");
+  sample.brake=sample.pressed.has("medical");
   const mapHeld=!!pad.buttons[8]?.pressed;
   if(previous?.index===pad.index && mapHeld&&!previous.mapHeld)sample.edges.add("map");
   sample.mapHeld=mapHeld;
+  sample.defenseHeld=!!pad.buttons[11]?.pressed;
+  if(previous?.index===pad.index&&sample.defenseHeld&&!previous.defenseHeld)sample.edges.add("defense");
+  sample.recoveryHeld=!!pad.buttons[10]?.pressed;
+  if(previous?.index===pad.index&&sample.recoveryHeld&&!previous.recoveryHeld)sample.edges.add("recovery");
   sample.fire=!!pad.buttons[7]?.pressed;
   const rx=pad.axes[2]||0,ry=pad.axes[3]||0;
   if(Math.hypot(rx,ry)>.25)sample.aim=Math.atan2(ry,rx);
-  previous=sample;
   return sample;
 }
 
@@ -31,7 +41,10 @@ export function steerDialog(dialog,edges){
   const horizontal=Number(edges.has("right"))-Number(edges.has("left"));
   if(vertical){controls[(Math.max(index,0)+vertical+controls.length)%controls.length].focus();return;}
   if(horizontal && item instanceof HTMLSelectElement && item.options.length){
-    item.selectedIndex=(item.selectedIndex+horizontal+item.options.length)%item.options.length;
+    for(let n=1;n<=item.options.length;n++){
+      const next=(item.selectedIndex+n*horizontal+item.options.length)%item.options.length;
+      if(!item.options[next].disabled){item.selectedIndex=next;break;}
+    }
     return;
   }
   if(horizontal && item.type==="range"){

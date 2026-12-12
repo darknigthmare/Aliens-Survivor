@@ -1,0 +1,2293 @@
+{
+  "oracle": "current direct painter vs cached painter; same frozen run/assets; integer/fractional cameras",
+  "rows": [
+    {
+      "mission": "mission_survival",
+      "desktop": [
+        {
+          "player": [
+            100,
+            100
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 2068,
+          "maxChannel": 9,
+          "rmse": 0.09474961131846592,
+          "cache": {
+            "builds": 6,
+            "hits": 42,
+            "direct": 11,
+            "bytes": 2494464,
+            "avoidedTiles": 24696
+          }
+        },
+        {
+          "player": [
+            1000,
+            800
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 18,
+          "maxChannel": 3,
+          "rmse": 0.006196971660197944,
+          "cache": {
+            "builds": 7,
+            "hits": 42,
+            "direct": 12,
+            "bytes": 2580480,
+            "avoidedTiles": 24696
+          }
+        },
+        {
+          "player": [
+            1000.25,
+            800.75
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 6362,
+          "maxChannel": 5,
+          "rmse": 0.06572185445849452,
+          "cache": {
+            "builds": 8,
+            "hits": 42,
+            "direct": 13,
+            "bytes": 2580480,
+            "avoidedTiles": 24696
+          }
+        },
+        {
+          "player": [
+            1040.1213,
+            830.3435
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 5554,
+          "maxChannel": 1,
+          "rmse": 0.05535724608945993,
+          "cache": {
+            "builds": 9,
+            "hits": 42,
+            "direct": 14,
+            "bytes": 2580480,
+            "avoidedTiles": 24696
+          }
+        },
+        {
+          "player": [
+            1980.125,
+            1370.375
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 664,
+          "maxChannel": 8,
+          "rmse": 0.019678027908966708,
+          "cache": {
+            "builds": 10,
+            "hits": 42,
+            "direct": 15,
+            "bytes": 2494464,
+            "avoidedTiles": 24696
+          }
+        }
+      ],
+      "mobile": [
+        {
+          "player": [
+            100,
+            100
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "rmse": 0,
+          "cache": {
+            "builds": 12,
+            "hits": 48,
+            "direct": 17,
+            "bytes": 1384448,
+            "avoidedTiles": 27276
+          }
+        },
+        {
+          "player": [
+            1000,
+            800
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 33,
+          "maxChannel": 2,
+          "rmse": 0.007190581646366668,
+          "cache": {
+            "builds": 13,
+            "hits": 48,
+            "direct": 18,
+            "bytes": 1437696,
+            "avoidedTiles": 27276
+          }
+        },
+        {
+          "player": [
+            1000.25,
+            800.75
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 2642,
+          "maxChannel": 1,
+          "rmse": 0.04875975704121191,
+          "cache": {
+            "builds": 14,
+            "hits": 48,
+            "direct": 19,
+            "bytes": 1437696,
+            "avoidedTiles": 27276
+          }
+        },
+        {
+          "player": [
+            1040.1213,
+            830.3435
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 2349,
+          "maxChannel": 1,
+          "rmse": 0.05299979950605675,
+          "cache": {
+            "builds": 15,
+            "hits": 48,
+            "direct": 20,
+            "bytes": 1548288,
+            "avoidedTiles": 27276
+          }
+        },
+        {
+          "player": [
+            1980.125,
+            1370.375
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "rmse": 0,
+          "cache": {
+            "builds": 16,
+            "hits": 48,
+            "direct": 21,
+            "bytes": 1384448,
+            "avoidedTiles": 27276
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "mission": "mission_survival_f79",
+      "desktop": [
+        {
+          "player": [
+            100,
+            100
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 4,
+          "maxChannel": 1,
+          "rmse": 0.0013522900815406305,
+          "cache": {
+            "builds": 2,
+            "hits": 38,
+            "direct": 5,
+            "bytes": 2494464,
+            "avoidedTiles": 22344
+          }
+        },
+        {
+          "player": [
+            1000,
+            800
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "rmse": 0,
+          "cache": {
+            "builds": 3,
+            "hits": 38,
+            "direct": 6,
+            "bytes": 2580480,
+            "avoidedTiles": 22344
+          }
+        },
+        {
+          "player": [
+            1000.25,
+            800.75
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 22600,
+          "maxChannel": 2,
+          "rmse": 0.1103981496432974,
+          "cache": {
+            "builds": 4,
+            "hits": 38,
+            "direct": 7,
+            "bytes": 2580480,
+            "avoidedTiles": 22344
+          }
+        },
+        {
+          "player": [
+            1040.1213,
+            830.3435
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 16534,
+          "maxChannel": 2,
+          "rmse": 0.09811561165250482,
+          "cache": {
+            "builds": 5,
+            "hits": 38,
+            "direct": 8,
+            "bytes": 2580480,
+            "avoidedTiles": 22344
+          }
+        },
+        {
+          "player": [
+            1980.125,
+            1370.375
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "rmse": 0,
+          "cache": {
+            "builds": 6,
+            "hits": 38,
+            "direct": 9,
+            "bytes": 2494464,
+            "avoidedTiles": 22344
+          }
+        }
+      ],
+      "mobile": [
+        {
+          "player": [
+            100,
+            100
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "rmse": 0,
+          "cache": {
+            "builds": 8,
+            "hits": 44,
+            "direct": 11,
+            "bytes": 1384448,
+            "avoidedTiles": 24924
+          }
+        },
+        {
+          "player": [
+            1000,
+            800
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 8734,
+          "maxChannel": 1,
+          "rmse": 0.11271661343868655,
+          "cache": {
+            "builds": 9,
+            "hits": 44,
+            "direct": 12,
+            "bytes": 1437696,
+            "avoidedTiles": 24924
+          }
+        },
+        {
+          "player": [
+            1000.25,
+            800.75
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 14591,
+          "maxChannel": 2,
+          "rmse": 0.12107479967931793,
+          "cache": {
+            "builds": 10,
+            "hits": 44,
+            "direct": 13,
+            "bytes": 1437696,
+            "avoidedTiles": 24924
+          }
+        },
+        {
+          "player": [
+            1040.1213,
+            830.3435
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 8521,
+          "maxChannel": 2,
+          "rmse": 0.11475837079934909,
+          "cache": {
+            "builds": 11,
+            "hits": 44,
+            "direct": 14,
+            "bytes": 1548288,
+            "avoidedTiles": 24924
+          }
+        },
+        {
+          "player": [
+            1980.125,
+            1370.375
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "rmse": 0,
+          "cache": {
+            "builds": 12,
+            "hits": 44,
+            "direct": 15,
+            "bytes": 1384448,
+            "avoidedTiles": 24924
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "mission": "mission_survival_f92",
+      "desktop": [
+        {
+          "player": [
+            100,
+            100
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 11,
+          "maxChannel": 1,
+          "rmse": 0.00224251940409469,
+          "cache": {
+            "builds": 3,
+            "hits": 34,
+            "direct": 7,
+            "bytes": 2494464,
+            "avoidedTiles": 19040
+          }
+        },
+        {
+          "player": [
+            1000,
+            800
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 12,
+          "maxChannel": 1,
+          "rmse": 0.002342235127799832,
+          "cache": {
+            "builds": 4,
+            "hits": 34,
+            "direct": 8,
+            "bytes": 2580480,
+            "avoidedTiles": 19040
+          }
+        },
+        {
+          "player": [
+            1000.25,
+            800.75
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 30618,
+          "maxChannel": 2,
+          "rmse": 0.1695803574200296,
+          "cache": {
+            "builds": 5,
+            "hits": 34,
+            "direct": 9,
+            "bytes": 2580480,
+            "avoidedTiles": 19040
+          }
+        },
+        {
+          "player": [
+            1040.1213,
+            830.3435
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 28967,
+          "maxChannel": 2,
+          "rmse": 0.16593679334040937,
+          "cache": {
+            "builds": 6,
+            "hits": 34,
+            "direct": 10,
+            "bytes": 2580480,
+            "avoidedTiles": 19040
+          }
+        },
+        {
+          "player": [
+            1980.125,
+            1370.375
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 1,
+          "maxChannel": 1,
+          "rmse": 0.0006761450407703153,
+          "cache": {
+            "builds": 7,
+            "hits": 34,
+            "direct": 11,
+            "bytes": 2494464,
+            "avoidedTiles": 19040
+          }
+        }
+      ],
+      "mobile": [
+        {
+          "player": [
+            100,
+            100
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "rmse": 0,
+          "cache": {
+            "builds": 9,
+            "hits": 40,
+            "direct": 13,
+            "bytes": 1384448,
+            "avoidedTiles": 21620
+          }
+        },
+        {
+          "player": [
+            1000,
+            800
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 4777,
+          "maxChannel": 1,
+          "rmse": 0.06733458736233576,
+          "cache": {
+            "builds": 10,
+            "hits": 40,
+            "direct": 14,
+            "bytes": 1437696,
+            "avoidedTiles": 21620
+          }
+        },
+        {
+          "player": [
+            1000.25,
+            800.75
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 16144,
+          "maxChannel": 2,
+          "rmse": 0.15677481040699306,
+          "cache": {
+            "builds": 11,
+            "hits": 40,
+            "direct": 15,
+            "bytes": 1437696,
+            "avoidedTiles": 21620
+          }
+        },
+        {
+          "player": [
+            1040.1213,
+            830.3435
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 15604,
+          "maxChannel": 2,
+          "rmse": 0.1457725742980716,
+          "cache": {
+            "builds": 12,
+            "hits": 40,
+            "direct": 16,
+            "bytes": 1548288,
+            "avoidedTiles": 21620
+          }
+        },
+        {
+          "player": [
+            1980.125,
+            1370.375
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "rmse": 0,
+          "cache": {
+            "builds": 13,
+            "hits": 40,
+            "direct": 17,
+            "bytes": 1384448,
+            "avoidedTiles": 21620
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "mission": "mission_survival_f97",
+      "desktop": [
+        {
+          "player": [
+            100,
+            100
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 2,
+          "maxChannel": 1,
+          "rmse": 0.0009562134867886891,
+          "cache": {
+            "builds": 2,
+            "hits": 35,
+            "direct": 6,
+            "bytes": 2494464,
+            "avoidedTiles": 19600
+          }
+        },
+        {
+          "player": [
+            1000,
+            800
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 14,
+          "maxChannel": 1,
+          "rmse": 0.002529903086328818,
+          "cache": {
+            "builds": 3,
+            "hits": 35,
+            "direct": 7,
+            "bytes": 2580480,
+            "avoidedTiles": 19600
+          }
+        },
+        {
+          "player": [
+            1000.25,
+            800.75
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 24405,
+          "maxChannel": 5,
+          "rmse": 0.13965791775499584,
+          "cache": {
+            "builds": 4,
+            "hits": 35,
+            "direct": 8,
+            "bytes": 2580480,
+            "avoidedTiles": 19600
+          }
+        },
+        {
+          "player": [
+            1040.1213,
+            830.3435
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 26884,
+          "maxChannel": 2,
+          "rmse": 0.128753711030074,
+          "cache": {
+            "builds": 5,
+            "hits": 35,
+            "direct": 9,
+            "bytes": 2580480,
+            "avoidedTiles": 19600
+          }
+        },
+        {
+          "player": [
+            1980.125,
+            1370.375
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "rmse": 0,
+          "cache": {
+            "builds": 6,
+            "hits": 35,
+            "direct": 10,
+            "bytes": 2494464,
+            "avoidedTiles": 19600
+          }
+        }
+      ],
+      "mobile": [
+        {
+          "player": [
+            100,
+            100
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 1,
+          "maxChannel": 1,
+          "rmse": 0.0009441696261709982,
+          "cache": {
+            "builds": 8,
+            "hits": 41,
+            "direct": 12,
+            "bytes": 1384448,
+            "avoidedTiles": 22180
+          }
+        },
+        {
+          "player": [
+            1000,
+            800
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 7895,
+          "maxChannel": 2,
+          "rmse": 0.12014720800067727,
+          "cache": {
+            "builds": 9,
+            "hits": 41,
+            "direct": 13,
+            "bytes": 1437696,
+            "avoidedTiles": 22180
+          }
+        },
+        {
+          "player": [
+            1000.25,
+            800.75
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 12949,
+          "maxChannel": 2,
+          "rmse": 0.129932286546296,
+          "cache": {
+            "builds": 10,
+            "hits": 41,
+            "direct": 14,
+            "bytes": 1437696,
+            "avoidedTiles": 22180
+          }
+        },
+        {
+          "player": [
+            1040.1213,
+            830.3435
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 14722,
+          "maxChannel": 2,
+          "rmse": 0.13929302207628422,
+          "cache": {
+            "builds": 11,
+            "hits": 41,
+            "direct": 15,
+            "bytes": 1548288,
+            "avoidedTiles": 22180
+          }
+        },
+        {
+          "player": [
+            1980.125,
+            1370.375
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "rmse": 0,
+          "cache": {
+            "builds": 12,
+            "hits": 41,
+            "direct": 16,
+            "bytes": 1384448,
+            "avoidedTiles": 22180
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "mission": "mission_survival_p12",
+      "desktop": [
+        {
+          "player": [
+            100,
+            100
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 174,
+          "maxChannel": 2,
+          "rmse": 0.012170610733865675,
+          "cache": {
+            "builds": 3,
+            "hits": 38,
+            "direct": 5,
+            "bytes": 2494464,
+            "avoidedTiles": 21280
+          }
+        },
+        {
+          "player": [
+            1000,
+            800
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 184,
+          "maxChannel": 2,
+          "rmse": 0.012900025204689254,
+          "cache": {
+            "builds": 4,
+            "hits": 38,
+            "direct": 6,
+            "bytes": 2580480,
+            "avoidedTiles": 21280
+          }
+        },
+        {
+          "player": [
+            1000.25,
+            800.75
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 14685,
+          "maxChannel": 2,
+          "rmse": 0.08689187245280297,
+          "cache": {
+            "builds": 5,
+            "hits": 38,
+            "direct": 7,
+            "bytes": 2580480,
+            "avoidedTiles": 21280
+          }
+        },
+        {
+          "player": [
+            1040.1213,
+            830.3435
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 17031,
+          "maxChannel": 3,
+          "rmse": 0.09392577029498639,
+          "cache": {
+            "builds": 6,
+            "hits": 38,
+            "direct": 8,
+            "bytes": 2580480,
+            "avoidedTiles": 21280
+          }
+        },
+        {
+          "player": [
+            1980.125,
+            1370.375
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 151,
+          "maxChannel": 2,
+          "rmse": 0.011354406050368207,
+          "cache": {
+            "builds": 7,
+            "hits": 38,
+            "direct": 9,
+            "bytes": 2494464,
+            "avoidedTiles": 21280
+          }
+        }
+      ],
+      "mobile": [
+        {
+          "player": [
+            100,
+            100
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 62,
+          "maxChannel": 2,
+          "rmse": 0.010471347707292388,
+          "cache": {
+            "builds": 9,
+            "hits": 44,
+            "direct": 11,
+            "bytes": 1384448,
+            "avoidedTiles": 23860
+          }
+        },
+        {
+          "player": [
+            1000,
+            800
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 8843,
+          "maxChannel": 2,
+          "rmse": 0.0998858284200297,
+          "cache": {
+            "builds": 10,
+            "hits": 44,
+            "direct": 12,
+            "bytes": 1437696,
+            "avoidedTiles": 23860
+          }
+        },
+        {
+          "player": [
+            1000.25,
+            800.75
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 1788,
+          "maxChannel": 2,
+          "rmse": 0.04752841488079692,
+          "cache": {
+            "builds": 11,
+            "hits": 44,
+            "direct": 13,
+            "bytes": 1437696,
+            "avoidedTiles": 23860
+          }
+        },
+        {
+          "player": [
+            1040.1213,
+            830.3435
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 17034,
+          "maxChannel": 2,
+          "rmse": 0.15161494554634908,
+          "cache": {
+            "builds": 12,
+            "hits": 44,
+            "direct": 14,
+            "bytes": 1548288,
+            "avoidedTiles": 23860
+          }
+        },
+        {
+          "player": [
+            1980.125,
+            1370.375
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 72,
+          "maxChannel": 2,
+          "rmse": 0.010723705539827212,
+          "cache": {
+            "builds": 13,
+            "hits": 44,
+            "direct": 15,
+            "bytes": 1384448,
+            "avoidedTiles": 23860
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "mission": "mission_survival_c17",
+      "desktop": [
+        {
+          "player": [
+            100,
+            100
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 146,
+          "maxChannel": 1,
+          "rmse": 0.010561723171084492,
+          "cache": {
+            "builds": 2,
+            "hits": 31,
+            "direct": 6,
+            "bytes": 2494464,
+            "avoidedTiles": 18228
+          }
+        },
+        {
+          "player": [
+            1000,
+            800
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 191,
+          "maxChannel": 2,
+          "rmse": 0.012685605420622168,
+          "cache": {
+            "builds": 3,
+            "hits": 31,
+            "direct": 7,
+            "bytes": 2580480,
+            "avoidedTiles": 18228
+          }
+        },
+        {
+          "player": [
+            1000.25,
+            800.75
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 32412,
+          "maxChannel": 2,
+          "rmse": 0.19276538182264408,
+          "cache": {
+            "builds": 4,
+            "hits": 31,
+            "direct": 8,
+            "bytes": 2580480,
+            "avoidedTiles": 18228
+          }
+        },
+        {
+          "player": [
+            1040.1213,
+            830.3435
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 29814,
+          "maxChannel": 2,
+          "rmse": 0.15895880868976325,
+          "cache": {
+            "builds": 5,
+            "hits": 31,
+            "direct": 9,
+            "bytes": 2580480,
+            "avoidedTiles": 18228
+          }
+        },
+        {
+          "player": [
+            1980.125,
+            1370.375
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 128,
+          "maxChannel": 1,
+          "rmse": 0.010096998658180506,
+          "cache": {
+            "builds": 6,
+            "hits": 31,
+            "direct": 10,
+            "bytes": 2494464,
+            "avoidedTiles": 18228
+          }
+        }
+      ],
+      "mobile": [
+        {
+          "player": [
+            100,
+            100
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 56,
+          "maxChannel": 1,
+          "rmse": 0.009346802433582326,
+          "cache": {
+            "builds": 8,
+            "hits": 37,
+            "direct": 12,
+            "bytes": 1384448,
+            "avoidedTiles": 20808
+          }
+        },
+        {
+          "player": [
+            1000,
+            800
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 9055,
+          "maxChannel": 2,
+          "rmse": 0.11981657640398695,
+          "cache": {
+            "builds": 9,
+            "hits": 37,
+            "direct": 13,
+            "bytes": 1437696,
+            "avoidedTiles": 20808
+          }
+        },
+        {
+          "player": [
+            1000.25,
+            800.75
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 17130,
+          "maxChannel": 2,
+          "rmse": 0.18494400807219624,
+          "cache": {
+            "builds": 10,
+            "hits": 37,
+            "direct": 14,
+            "bytes": 1437696,
+            "avoidedTiles": 20808
+          }
+        },
+        {
+          "player": [
+            1040.1213,
+            830.3435
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 17397,
+          "maxChannel": 2,
+          "rmse": 0.1569793809088425,
+          "cache": {
+            "builds": 11,
+            "hits": 37,
+            "direct": 15,
+            "bytes": 1548288,
+            "avoidedTiles": 20808
+          }
+        },
+        {
+          "player": [
+            1980.125,
+            1370.375
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 49,
+          "maxChannel": 1,
+          "rmse": 0.008704813843709124,
+          "cache": {
+            "builds": 12,
+            "hits": 37,
+            "direct": 16,
+            "bytes": 1384448,
+            "avoidedTiles": 20808
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "mission": "mission_survival_f24",
+      "desktop": [
+        {
+          "player": [
+            100,
+            100
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 9,
+          "maxChannel": 1,
+          "rmse": 0.0020284351223109455,
+          "cache": {
+            "builds": 3,
+            "hits": 37,
+            "direct": 6,
+            "bytes": 2494464,
+            "avoidedTiles": 21460
+          }
+        },
+        {
+          "player": [
+            1000,
+            800
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 62,
+          "maxChannel": 1,
+          "rmse": 0.005451255593924113,
+          "cache": {
+            "builds": 4,
+            "hits": 37,
+            "direct": 7,
+            "bytes": 2580480,
+            "avoidedTiles": 21460
+          }
+        },
+        {
+          "player": [
+            1000.25,
+            800.75
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 16032,
+          "maxChannel": 2,
+          "rmse": 0.08841485177384296,
+          "cache": {
+            "builds": 5,
+            "hits": 37,
+            "direct": 8,
+            "bytes": 2580480,
+            "avoidedTiles": 21460
+          }
+        },
+        {
+          "player": [
+            1040.1213,
+            830.3435
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 1664,
+          "maxChannel": 2,
+          "rmse": 0.02901914950448363,
+          "cache": {
+            "builds": 6,
+            "hits": 37,
+            "direct": 9,
+            "bytes": 2580480,
+            "avoidedTiles": 21460
+          }
+        },
+        {
+          "player": [
+            1980.125,
+            1370.375
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "rmse": 0,
+          "cache": {
+            "builds": 7,
+            "hits": 37,
+            "direct": 10,
+            "bytes": 2494464,
+            "avoidedTiles": 21460
+          }
+        }
+      ],
+      "mobile": [
+        {
+          "player": [
+            100,
+            100
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "rmse": 0,
+          "cache": {
+            "builds": 9,
+            "hits": 42,
+            "direct": 12,
+            "bytes": 1384448,
+            "avoidedTiles": 23740
+          }
+        },
+        {
+          "player": [
+            1000,
+            800
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 8634,
+          "maxChannel": 2,
+          "rmse": 0.11923856866513427,
+          "cache": {
+            "builds": 10,
+            "hits": 42,
+            "direct": 13,
+            "bytes": 1437696,
+            "avoidedTiles": 23740
+          }
+        },
+        {
+          "player": [
+            1000.25,
+            800.75
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 4641,
+          "maxChannel": 2,
+          "rmse": 0.07459537598528071,
+          "cache": {
+            "builds": 11,
+            "hits": 42,
+            "direct": 14,
+            "bytes": 1437696,
+            "avoidedTiles": 23740
+          }
+        },
+        {
+          "player": [
+            1040.1213,
+            830.3435
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 7629,
+          "maxChannel": 2,
+          "rmse": 0.10956843415392932,
+          "cache": {
+            "builds": 12,
+            "hits": 42,
+            "direct": 15,
+            "bytes": 1548288,
+            "avoidedTiles": 23740
+          }
+        },
+        {
+          "player": [
+            1980.125,
+            1370.375
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "rmse": 0,
+          "cache": {
+            "builds": 13,
+            "hits": 42,
+            "direct": 16,
+            "bytes": 1384448,
+            "avoidedTiles": 23740
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "mission": "mission_queen_lv426",
+      "desktop": [
+        {
+          "player": [
+            100,
+            100
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 7264,
+          "maxChannel": 5,
+          "rmse": 0.10149835695966183,
+          "cache": {
+            "builds": 4,
+            "hits": 42,
+            "direct": 4,
+            "bytes": 2494464,
+            "avoidedTiles": 24696
+          }
+        },
+        {
+          "player": [
+            1000,
+            800
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 1252,
+          "maxChannel": 3,
+          "rmse": 0.027289803539451443,
+          "cache": {
+            "builds": 5,
+            "hits": 42,
+            "direct": 5,
+            "bytes": 2580480,
+            "avoidedTiles": 24696
+          }
+        },
+        {
+          "player": [
+            1000.25,
+            800.75
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 7852,
+          "maxChannel": 3,
+          "rmse": 0.06644479758220818,
+          "cache": {
+            "builds": 6,
+            "hits": 42,
+            "direct": 6,
+            "bytes": 2580480,
+            "avoidedTiles": 24696
+          }
+        },
+        {
+          "player": [
+            1040.1213,
+            830.3435
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 6926,
+          "maxChannel": 1,
+          "rmse": 0.0581641956840405,
+          "cache": {
+            "builds": 7,
+            "hits": 42,
+            "direct": 7,
+            "bytes": 2580480,
+            "avoidedTiles": 24696
+          }
+        },
+        {
+          "player": [
+            1980.125,
+            1370.375
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "rmse": 0,
+          "cache": {
+            "builds": 8,
+            "hits": 42,
+            "direct": 8,
+            "bytes": 2494464,
+            "avoidedTiles": 24696
+          }
+        }
+      ],
+      "mobile": [
+        {
+          "player": [
+            100,
+            100
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 4723,
+          "maxChannel": 3,
+          "rmse": 0.0969189086494538,
+          "cache": {
+            "builds": 10,
+            "hits": 49,
+            "direct": 10,
+            "bytes": 1384448,
+            "avoidedTiles": 27576
+          }
+        },
+        {
+          "player": [
+            1000,
+            800
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 3265,
+          "maxChannel": 1,
+          "rmse": 0.05485129857232737,
+          "cache": {
+            "builds": 11,
+            "hits": 49,
+            "direct": 11,
+            "bytes": 1437696,
+            "avoidedTiles": 27576
+          }
+        },
+        {
+          "player": [
+            1000.25,
+            800.75
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 4928,
+          "maxChannel": 1,
+          "rmse": 0.06740075087182534,
+          "cache": {
+            "builds": 12,
+            "hits": 49,
+            "direct": 12,
+            "bytes": 1437696,
+            "avoidedTiles": 27576
+          }
+        },
+        {
+          "player": [
+            1040.1213,
+            830.3435
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 2511,
+          "maxChannel": 1,
+          "rmse": 0.04731222597355285,
+          "cache": {
+            "builds": 13,
+            "hits": 49,
+            "direct": 13,
+            "bytes": 1548288,
+            "avoidedTiles": 27576
+          }
+        },
+        {
+          "player": [
+            1980.125,
+            1370.375
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "rmse": 0,
+          "cache": {
+            "builds": 14,
+            "hits": 49,
+            "direct": 14,
+            "bytes": 1384448,
+            "avoidedTiles": 27576
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "mission": "mission_seegson_lockdown",
+      "desktop": [
+        {
+          "player": [
+            100,
+            100
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 9659,
+          "maxChannel": 3,
+          "rmse": 0.141979189030532,
+          "cache": {
+            "builds": 3,
+            "hits": 41,
+            "direct": 4,
+            "bytes": 2494464,
+            "avoidedTiles": 24108
+          }
+        },
+        {
+          "player": [
+            1000,
+            800
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 14355,
+          "maxChannel": 3,
+          "rmse": 0.14413629825474647,
+          "cache": {
+            "builds": 4,
+            "hits": 41,
+            "direct": 5,
+            "bytes": 2580480,
+            "avoidedTiles": 24108
+          }
+        },
+        {
+          "player": [
+            1000.25,
+            800.75
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 17626,
+          "maxChannel": 3,
+          "rmse": 0.11965857054954954,
+          "cache": {
+            "builds": 5,
+            "hits": 41,
+            "direct": 6,
+            "bytes": 2580480,
+            "avoidedTiles": 24108
+          }
+        },
+        {
+          "player": [
+            1040.1213,
+            830.3435
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 8006,
+          "maxChannel": 2,
+          "rmse": 0.06313543918263452,
+          "cache": {
+            "builds": 6,
+            "hits": 41,
+            "direct": 7,
+            "bytes": 2580480,
+            "avoidedTiles": 24108
+          }
+        },
+        {
+          "player": [
+            1980.125,
+            1370.375
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "rmse": 0,
+          "cache": {
+            "builds": 7,
+            "hits": 41,
+            "direct": 8,
+            "bytes": 2494464,
+            "avoidedTiles": 24108
+          }
+        }
+      ],
+      "mobile": [
+        {
+          "player": [
+            100,
+            100
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 1610,
+          "maxChannel": 2,
+          "rmse": 0.04343180280386592,
+          "cache": {
+            "builds": 9,
+            "hits": 47,
+            "direct": 10,
+            "bytes": 1384448,
+            "avoidedTiles": 26688
+          }
+        },
+        {
+          "player": [
+            1000,
+            800
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 6878,
+          "maxChannel": 3,
+          "rmse": 0.12822296294763955,
+          "cache": {
+            "builds": 10,
+            "hits": 47,
+            "direct": 11,
+            "bytes": 1437696,
+            "avoidedTiles": 26688
+          }
+        },
+        {
+          "player": [
+            1000.25,
+            800.75
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 8630,
+          "maxChannel": 3,
+          "rmse": 0.10935261578922471,
+          "cache": {
+            "builds": 11,
+            "hits": 47,
+            "direct": 12,
+            "bytes": 1437696,
+            "avoidedTiles": 26688
+          }
+        },
+        {
+          "player": [
+            1040.1213,
+            830.3435
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 3925,
+          "maxChannel": 1,
+          "rmse": 0.06374368782742755,
+          "cache": {
+            "builds": 12,
+            "hits": 47,
+            "direct": 13,
+            "bytes": 1548288,
+            "avoidedTiles": 26688
+          }
+        },
+        {
+          "player": [
+            1980.125,
+            1370.375
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 606,
+          "maxChannel": 1,
+          "rmse": 0.028214720638429277,
+          "cache": {
+            "builds": 13,
+            "hits": 47,
+            "direct": 14,
+            "bytes": 1384448,
+            "avoidedTiles": 26688
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "mission": "mission_betty_route",
+      "desktop": [
+        {
+          "player": [
+            100,
+            100
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "rmse": 0,
+          "cache": {
+            "builds": 3,
+            "hits": 35,
+            "direct": 3,
+            "bytes": 2494464,
+            "avoidedTiles": 20580
+          }
+        },
+        {
+          "player": [
+            1000,
+            800
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "rmse": 0,
+          "cache": {
+            "builds": 4,
+            "hits": 35,
+            "direct": 4,
+            "bytes": 2580480,
+            "avoidedTiles": 20580
+          }
+        },
+        {
+          "player": [
+            1000.25,
+            800.75
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 5888,
+          "maxChannel": 1,
+          "rmse": 0.052067558506412294,
+          "cache": {
+            "builds": 5,
+            "hits": 35,
+            "direct": 5,
+            "bytes": 2580480,
+            "avoidedTiles": 20580
+          }
+        },
+        {
+          "player": [
+            1040.1213,
+            830.3435
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 5539,
+          "maxChannel": 1,
+          "rmse": 0.055435647058693506,
+          "cache": {
+            "builds": 6,
+            "hits": 35,
+            "direct": 6,
+            "bytes": 2580480,
+            "avoidedTiles": 20580
+          }
+        },
+        {
+          "player": [
+            1980.125,
+            1370.375
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "rmse": 0,
+          "cache": {
+            "builds": 7,
+            "hits": 35,
+            "direct": 7,
+            "bytes": 2494464,
+            "avoidedTiles": 20580
+          }
+        }
+      ],
+      "mobile": [
+        {
+          "player": [
+            100,
+            100
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "rmse": 0,
+          "cache": {
+            "builds": 9,
+            "hits": 41,
+            "direct": 9,
+            "bytes": 1384448,
+            "avoidedTiles": 23160
+          }
+        },
+        {
+          "player": [
+            1000,
+            800
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "rmse": 0,
+          "cache": {
+            "builds": 10,
+            "hits": 41,
+            "direct": 10,
+            "bytes": 1437696,
+            "avoidedTiles": 23160
+          }
+        },
+        {
+          "player": [
+            1000.25,
+            800.75
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 3366,
+          "maxChannel": 1,
+          "rmse": 0.054973055211761344,
+          "cache": {
+            "builds": 11,
+            "hits": 41,
+            "direct": 11,
+            "bytes": 1437696,
+            "avoidedTiles": 23160
+          }
+        },
+        {
+          "player": [
+            1040.1213,
+            830.3435
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 2434,
+          "maxChannel": 1,
+          "rmse": 0.052653860637942536,
+          "cache": {
+            "builds": 12,
+            "hits": 41,
+            "direct": 12,
+            "bytes": 1548288,
+            "avoidedTiles": 23160
+          }
+        },
+        {
+          "player": [
+            1980.125,
+            1370.375
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "rmse": 0,
+          "cache": {
+            "builds": 13,
+            "hits": 41,
+            "direct": 13,
+            "bytes": 1384448,
+            "avoidedTiles": 23160
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "mission": "mission_containment",
+      "desktop": [
+        {
+          "player": [
+            100,
+            100
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 2068,
+          "maxChannel": 9,
+          "rmse": 0.09474961131846592,
+          "cache": {
+            "builds": 3,
+            "hits": 33,
+            "direct": 6,
+            "bytes": 2494464,
+            "avoidedTiles": 19404
+          }
+        },
+        {
+          "player": [
+            1000,
+            800
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 18,
+          "maxChannel": 3,
+          "rmse": 0.006196971660197944,
+          "cache": {
+            "builds": 4,
+            "hits": 33,
+            "direct": 7,
+            "bytes": 2580480,
+            "avoidedTiles": 19404
+          }
+        },
+        {
+          "player": [
+            1000.25,
+            800.75
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 6875,
+          "maxChannel": 5,
+          "rmse": 0.06747236421457502,
+          "cache": {
+            "builds": 5,
+            "hits": 33,
+            "direct": 8,
+            "bytes": 2580480,
+            "avoidedTiles": 19404
+          }
+        },
+        {
+          "player": [
+            1040.1213,
+            830.3435
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 6254,
+          "maxChannel": 1,
+          "rmse": 0.05802254271737543,
+          "cache": {
+            "builds": 6,
+            "hits": 33,
+            "direct": 9,
+            "bytes": 2580480,
+            "avoidedTiles": 19404
+          }
+        },
+        {
+          "player": [
+            1980.125,
+            1370.375
+          ],
+          "size": [
+            882,
+            620
+          ],
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "rmse": 0,
+          "cache": {
+            "builds": 7,
+            "hits": 33,
+            "direct": 10,
+            "bytes": 2494464,
+            "avoidedTiles": 19404
+          }
+        }
+      ],
+      "mobile": [
+        {
+          "player": [
+            100,
+            100
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "rmse": 0,
+          "cache": {
+            "builds": 9,
+            "hits": 39,
+            "direct": 12,
+            "bytes": 1384448,
+            "avoidedTiles": 21984
+          }
+        },
+        {
+          "player": [
+            1000,
+            800
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 33,
+          "maxChannel": 2,
+          "rmse": 0.007190581646366668,
+          "cache": {
+            "builds": 10,
+            "hits": 39,
+            "direct": 13,
+            "bytes": 1437696,
+            "avoidedTiles": 21984
+          }
+        },
+        {
+          "player": [
+            1000.25,
+            800.75
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 2642,
+          "maxChannel": 1,
+          "rmse": 0.04875975704121191,
+          "cache": {
+            "builds": 11,
+            "hits": 39,
+            "direct": 14,
+            "bytes": 1437696,
+            "avoidedTiles": 21984
+          }
+        },
+        {
+          "player": [
+            1040.1213,
+            830.3435
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 2274,
+          "maxChannel": 1,
+          "rmse": 0.051852021652770586,
+          "cache": {
+            "builds": 12,
+            "hits": 39,
+            "direct": 15,
+            "bytes": 1548288,
+            "avoidedTiles": 21984
+          }
+        },
+        {
+          "player": [
+            1980.125,
+            1370.375
+          ],
+          "size": [
+            360,
+            779
+          ],
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "rmse": 0,
+          "cache": {
+            "builds": 13,
+            "hits": 39,
+            "direct": 16,
+            "bytes": 1384448,
+            "avoidedTiles": 21984
+          }
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

@@ -328,7 +328,14 @@ export const hadley = {
   zones:[surface,traffic,home,command,commercial,family,ground,upper,post,bar,casino,service,processor,hive,vestibule,pilot,hold],
   start:{zone:"lv426",x:padX+10,y:padY+6},
   vehicles:[{kind:"apc",zone:"lv426",x:padX+13,y:padY+4,heading:0},
-    {kind:"dropship",zone:"lv426",x:padX-13,y:padY-4,heading:0}],
+    {kind:"dropship",zone:"lv426",x:padX-13,y:padY-4,heading:0},
+    {kind:"loader",zone:"lv426",x:padX+14.5,y:padY+10,heading:0}],
+  // Optional surface logistics exercise. Keep the existing objective and seat
+  // indices stable for the free-roam and horde saves.
+  freight:{
+    dock:{zone:"lv426",x:padX+27,y:padY+10},
+    crates:[{id:"A",zone:"lv426",x:padX+17,y:padY+10},{id:"B",zone:"lv426",x:padX+17,y:padY+15}]
+  },
   objectives:[
     operationsConsole,
     point("hive",91,61,"Relever la signature des cocons"),
