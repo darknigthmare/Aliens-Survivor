@@ -198,6 +198,10 @@ Décision du propriétaire pour LORE-05 : **selon le contexte joué**. Quand la 
 | 46 | Purge à 30:00 | **Selon la difficulté** : mort certaine en Vétéran et Cauchemar, pression seulement en dessous |
 | 47 | Nettoyage d'écran | **Une fois par partie**, rare et annoncé |
 | 48 | PNJ à secourir | **Vulnérables** : les ennemis les attaquent, la prime est perdue s'ils meurent |
+| 49 | Prochain lot de code | **Survie et campagne en parallèle** |
+| 50 | Ordres de la Compagnie et directives | **Ils s'ajoutent** aux directives choisies avant le départ |
+| 51 | Ordre nuisible | **Trois régimes selon la situation** : refusable, refusable avec sanction, imposé |
+| 52 | Plafond de puissance permanente | **Levé en mode sans fin** seulement ; intangible ailleurs |
 | 16 | Point de vue | **Vue de dessus par défaut**, avec un réglage avant la partie pour passer en trois quarts |
 
 Questions encore ouvertes : valeurs chiffrées des conditions du terminal (playtest) ; noms des personnages du jeu de 2013 à relever sur le jeu.

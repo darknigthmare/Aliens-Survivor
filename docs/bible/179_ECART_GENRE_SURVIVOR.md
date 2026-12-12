@@ -60,8 +60,9 @@ Chaque ramassage fort augmente la puissance du joueur, contre la rareté et la p
 | Mécaniques à adapter d'abord | Les quatre : objets cassables et ramassages, événements de vague annoncés, ordres de la Compagnie, montages de terrain |
 | Purge à 30:00 | Selon la difficulté : mort certaine en Vétéran et Cauchemar, pression seulement en dessous |
 | Nettoyage d'écran | Une fois par partie, rare et annoncé |
-
-Restent ouverts : les ordres de la Compagnie remplacent-ils les directives ou s'y ajoutent-ils, et peuvent-ils nuire au joueur ; le plafond de puissance permanent reste-t-il intangible.
+| Ordres de la Compagnie | Ils s'ajoutent aux directives. Trois régimes selon la situation : refusable, refusable avec sanction, imposé |
+| Plafond de puissance permanente | Levé en mode sans fin seulement ; intangible ailleurs |
+| Prochain lot | Survie et campagne en parallèle |
 
 ## 7. Écart relevé en passant
 
