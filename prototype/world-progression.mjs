@@ -36,13 +36,16 @@ export const CAMPAIGN_DIFFICULTIES=Object.freeze(DIFFICULTIES.filter(d=>Object.h
   .map(({id,label})=>Object.freeze({id,label})));
 const profiles=new Map();
 // Pas de conduit de horde en campagne : les embuscades de world-pack.mjs gardent les leurs.
+// « loaderFire » : le tir automatique continue aux commandes du Power Loader, dont le châssis est
+// ouvert. Sans cela, la sortie 2 (obligatoirement au Power Loader) laisse le joueur sans défense
+// face à la horde : un pilote scripté y tombe en 40 secondes. Les véhicules fermés ne tirent pas.
 export function campaignProfile(difficulty,stage){
   const id=Object.hasOwn(CAMPAIGN_DIFFICULTY,difficulty)?difficulty:DEFAULT_DIFFICULTY;
   const step=Math.min(CAMPAIGN_SORTIES-1,Math.max(0,Number.isInteger(stage)?stage:0)),key=id+":"+step;
   if(!profiles.has(key)){
     const {cap,rate}=CAMPAIGN_DIFFICULTY[id],k=step/(CAMPAIGN_SORTIES-1);
     profiles.set(key,Object.freeze({cap:Math.round(cap[0]+(cap[1]-cap[0])*k),rate:rate[0]+(rate[1]-rate[0])*k,
-      vents:false,needed:campaignNeeded}));
+      vents:false,loaderFire:true,needed:campaignNeeded}));
   }
   return profiles.get(key);
 }
