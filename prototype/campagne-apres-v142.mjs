@@ -6,14 +6,19 @@
 // Classement : mécanique ORIGINALE (ORI) sur des lieux du film et du jeu sous licence de 2013.
 // Toutes les valeurs sont PROVISOIRES : aucune n'a été réglée en jeu.
 import {beginWorld,encodeWorld,decodeWorld,getZone,clearSight} from "./world-engine.mjs";
-import {hordeState} from "./world-horde.mjs";
+import {hordeState,HORDE} from "./world-horde.mjs";
 import {HORDE_UPGRADES} from "./world-rewards.mjs";
 import {inheritProgression,campaignNeeded,DEATH_MODES,CAMPAIGN_DIFFICULTY,CAMPAIGN_DIFFICULTIES} from "./world-progression.mjs";
 import {DEFAULT_DIFFICULTY} from "./difficulty.mjs";
 import {APRES_WORLDS,APRES_SORTIES} from "./world-apres.mjs";
+import {APRES_WORLDS_V1} from "./world-apres-v1.mjs";
 
 export const APRES_KEY="aliens-survivor-campagne-apres-1";
 export const APRES_HISTORY=6;
+// Version du dossier « s.apres ». 1 : trois sorties à deux objectifs (première version). 2 : sorties
+// à quatre objectifs, point à tenir, élite. Une sauvegarde de version 1 est MIGRÉE à la lecture.
+export const APRES_VERSION=2;
+export const APRES_MIGRATION_NOTE="Sauvegarde d’une version précédente : les sorties ont changé. La sortie en cours repart de l’aire de pose ; niveau, équipe et réglages sont conservés.";
 // Bornes de vraisemblance d'une sauvegarde : au plus 18 XP par élimination (élite), et un débit
 // d'éliminations borné par la cadence maximale du directeur de horde (moins de 5 contacts par seconde).
 const XP_PER_KILL=18, KILLS_PER_SECOND=6, RALLY=7, REACH=2.8;
@@ -26,6 +31,11 @@ export const apresFinished=s=>!!s?.apres&&s.apres.sortie===last&&s.result==="com
 // Deux clôtures : la troisième sortie accomplie, ou la chute du joueur en mort définitive.
 export const apresClosed=s=>!!s?.apres&&(apresFinished(s)||(s.campaign?.death==="permanent"&&s.result==="lost"));
 
+// Départ d'une sortie : la première élite est attendue à l'heure fixée par la sortie.
+function prepare(world,s){
+  s.horde.nextElite=world.apres.eliteAt;
+  return s;
+}
 // Mode de mort et difficulté se choisissent au lancement, une seule fois.
 export function beginApres({death="normal",difficulty=DEFAULT_DIFFICULTY}={}){
   if(typeof death!=="string"||!Object.hasOwn(DEATH_MODES,death)||
@@ -33,7 +43,8 @@ export function beginApres({death="normal",difficulty=DEFAULT_DIFFICULTY}={}){
   const world=APRES_WORLDS[0],s=beginWorld(world);
   s.horde=hordeState();
   s.campaign={death,difficulty};
-  s.apres={version:1,sortie:0,palier:world.apres.palier,sorties:0,
+  prepare(world,s);
+  s.apres={version:APRES_VERSION,sortie:0,palier:world.apres.palier,sorties:0,
     roster:Object.fromEntries(s.squad.members.map(m=>[m.id,{lost:false,injured:false}])),history:[]};
   return s;
 }
@@ -76,7 +87,8 @@ export function advanceApres(s){
   if(!report||report.closed)return null;
   const next=beginWorld(APRES_WORLDS[report.next.sortie]);
   next.apres=report.next;
-  return inheritProgression(s,next); // niveau, XP, rangs, évolutions, éliminations, difficulté, mode de mort
+  // niveau, XP, rangs, évolutions, éliminations, difficulté, mode de mort
+  return prepare(APRES_WORLDS[report.next.sortie],inheritProgression(s,next));
 }
 
 const cumulative=level=>{let total=0;for(let l=1;l<level;l++)total+=campaignNeeded(l);return total;};
@@ -88,7 +100,7 @@ export function validApres(world,s){
   if(!world.apres)return !has("apres");
   const a=s.apres,h=s.horde,c=s.campaign,team=s.squad?.members;
   if(!has("horde")||!has("campaign")||!team||has("career")||!c||!Object.hasOwn(DEATH_MODES,c.death)||
-     !own(a,["version","sortie","palier","sorties","roster","history"])||a.version!==1||
+     !own(a,["version","sortie","palier","sorties","roster","history"])||a.version!==world.apres.version||
      a.sortie!==world.apres.sortie||a.palier!==world.apres.palier||!count(a.sorties,1e6)||a.sorties<a.sortie||
      !own(a.roster,team.map(m=>m.id))||!Array.isArray(a.history)||a.history.length!==Math.min(a.sorties,APRES_HISTORY))return false;
   // Journal : en le remontant, chaque réussite recule d'une sortie ; niveau et éliminations ne décroissent jamais.
@@ -115,6 +127,11 @@ export function validApres(world,s){
   if(h.elapsed>s.time+1e-6||h.elapsed<s.time-.051||!count(s.kills,KILLS_PER_SECOND*s.time+2)||
      h.kills<prior+s.kills||(!a.sorties&&h.kills!==s.kills)||
      cumulative(h.level)+h.xp>XP_PER_KILL*h.kills)return false;
+  // Version 2 : la première élite vient à l'heure de la sortie, les suivantes au rythme de la horde.
+  if(world.apres.version>=2){
+    const beats=(h.nextElite-world.apres.eliteAt)/HORDE.eliteEvery;
+    if(!Number.isInteger(beats)||beats<0||h.nextElite+1e-6<h.elapsed)return false;
+  }
   const ranks=Object.keys(HORDE_UPGRADES).filter(id=>id!=="heal").reduce((n,id)=>n+h.ranks[id],0);
   if(ranks+h.rewards.evolutions.length>h.levelUps+h.kills)return false;
   if(s.result==="lost")return s.hp===0;
@@ -123,13 +140,33 @@ export function validApres(world,s){
     Math.hypot(s.player.x-world.extraction.x,s.player.y-world.extraction.y)<=REACH);
 }
 
+// Migration d'une sauvegarde de version 1, déjà validée sur sa propre carte. Les sorties ont changé
+// (objectifs, secteurs agrandis) : la sortie en cours repart de l'aire de pose. Sont conservés : le
+// rang de la sortie, le journal, l'état de l'équipe, la difficulté, le mode de mort, et la
+// progression (niveau, XP, rangs, évolutions, éliminations). Deux cas particuliers :
+// – première sortie jamais terminée : la progression de cette sortie (moins de deux minutes) est
+//   remise à zéro, car une campagne sans sortie au journal ne peut pas porter d'éliminations ;
+// – campagne close par une mort définitive : elle reste close.
+// Une sortie accomplie mais pas encore suivie de la suivante est à refaire dans sa nouvelle forme.
+function migrateV1(old){
+  const a=old.apres,world=APRES_WORLDS[a.sortie],next=beginWorld(world);
+  next.apres={...structuredClone(a),version:APRES_VERSION};
+  if(a.sorties)inheritProgression(old,next);
+  else{next.horde=hordeState();next.campaign={...old.campaign};}
+  prepare(world,next);
+  if(old.campaign.death==="permanent"&&old.result==="lost"){next.hp=0;next.result="lost";}
+  return decodeWorld(encodeWorld(next),world)?{world,s:next,migrated:true}:null;
+}
 // Lecture de la sauvegarde : la sortie en cours désigne le monde, puis le moteur valide tout.
+// Une sauvegarde de version 1 est validée sur l'ancienne carte, puis migrée (« migrated: true »).
 export function decodeApres(text){
   let raw;
   try{raw=JSON.parse(text);}catch{return null;}
-  const world=APRES_WORLDS.find(w=>w.id===raw?.worldId);
+  const legacy=raw?.apres?.version===1;
+  const world=(legacy?APRES_WORLDS_V1:APRES_WORLDS).find(w=>w.id===raw?.worldId);
   const s=world?decodeWorld(text,world):null;
-  return s?{world,s}:null;
+  if(!s)return null;
+  return legacy?migrateV1(s):{world,s};
 }
 export function readApres(storage){
   const raw=storage.getItem(APRES_KEY);
@@ -198,4 +235,19 @@ export function apresBilan(s){
     closed:report.closed,finished:report.finished,level:s.horde.level,kills:s.horde.kills,sortieKills:s.kills,team,
     figures:"Niveau "+s.horde.level+" · "+plural(s.kills,"élimination")+" dans la sortie · "+plural(s.horde.kills,"élimination")+" en campagne",
     next:apresNextLabel(s)};
+}
+
+// Point à tenir : le moteur parle de la console d'Opérations de Hadley (règle « operations »).
+// Ces textes sont remplacés à l'affichage par ceux de la campagne « Après ».
+const ENGINE_TEXTS=Object.freeze({
+  "Courant rétabli. Rejoignez la console d’Opérations.":"Sous tension. Rejoignez le point à tenir.",
+  "Transfert lancé. Restez à portée de la console.":"Tenue lancée. Restez à portée et en vue du point.",
+  "Plan d’Opérations transmis. Coordonnées enregistrées.":"Position tenue. Objectif accompli.",
+  "Signal interrompu. Revenez dans le périmètre de la console.":"Tenue interrompue. Revenez à portée et en vue du point.",
+  "Bruit dans le conduit. Surveillez la grille ambre.":"Contact en approche sur le point tenu.",
+  "Liaison établie. Couvrez les conduits.":"Tenue en cours. Restez à portée."
+});
+export function apresText(world,text){
+  if(text==="Protéger la liaison d’Opérations"&&world?.operations)return world.objectives[world.operations.objective].label;
+  return Object.hasOwn(ENGINE_TEXTS,text)?ENGINE_TEXTS[text]:text;
 }

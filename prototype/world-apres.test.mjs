@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {APRES_ZONES,APRES_SORTIES,APRES_WORLDS,APRES_SQUAD,APRES_PALIERS,isApresWorld} from "./world-apres.mjs";
+import {APRES_ZONES,APRES_SORTIES,APRES_WORLDS,APRES_SQUAD,APRES_PALIERS,APRES_HOLD,APRES_ELITE_AT,isApresWorld} from "./world-apres.mjs";
 import {APRES_KEY} from "./campagne-apres-v142.mjs";
 import {blocked,clearSight,getZone,routePortal,beginWorld} from "./world-engine.mjs";
 import {FRAMES,missionFrame,frameOfLink,frameBanner,citesFilmCharacter} from "./mission-frame.mjs";
@@ -36,6 +36,14 @@ test("Départ, accès, objectifs et extraction sont sur un sol libre et à port�
     const free=p=>!blocked(getZone(w,p.zone),p.x,p.y,.43);
     assert.ok(free(w.start));assert.ok(free(w.extraction));
     for(const o of w.objectives)assert.ok(free(o),o.label);
+    // Point à tenir : mise sous tension et contacts de brèche sur sol libre ; le point est dégagé à portée.
+    const op=w.operations,centre=w.objectives[op.objective],zone=getZone(w,centre.zone);
+    assert.ok(free(op.breaker),op.breaker.label);
+    for(const v of op.vents){assert.ok(!blocked(zone,v.x,v.y,.43));assert.ok(v.at>0&&v.at<op.duration);}
+    for(let a=0;a<16;a++){
+      const p={x:centre.x+Math.cos(a*Math.PI/8)*op.range*.9,y:centre.y+Math.sin(a*Math.PI/8)*op.range*.9};
+      assert.ok(!blocked(zone,p.x,p.y,.43)&&clearSight(zone,p,centre),centre.label);
+    }
     for(const z of w.zones)for(const p of z.portals){
       assert.ok(!blocked(z,p.x,p.y,.43),p.label);
       const dest=getZone(w,p.to),back=dest.portals.find(q=>q.to===z.id);
@@ -55,9 +63,15 @@ test("Une sortie par secteur, objectifs propres, palier de horde croissant",()=>
   assert.deepEqual(APRES_SORTIES.map(m=>m.secteur),APRES_ZONES.map(z=>z.id));
   APRES_WORLDS.forEach((w,i)=>{
     assert.equal(w.id,"apres-"+(i+1));assert.equal(w.site,"apres");assert.ok(isApresWorld(w.id));
-    assert.deepEqual(w.apres,{sortie:i,palier:APRES_PALIERS[i]});
-    assert.equal(w.objectives.length,2);
-    assert.ok(w.objectives.every(o=>o.zone===APRES_SORTIES[i].secteur));
+    assert.deepEqual(w.apres,{sortie:i,palier:APRES_PALIERS[i],version:2,eliteAt:APRES_ELITE_AT[i]});
+    // Trois à quatre objectifs, dont un à tenir, dans le secteur de la sortie ; une élite prévue.
+    assert.ok(w.objectives.length>=3&&w.objectives.length<=4);
+    assert.ok(w.objectives.filter(o=>o.zone===APRES_SORTIES[i].secteur).length>=2);
+    assert.equal(w.objectives[w.operations.objective].zone,APRES_SORTIES[i].secteur);
+    assert.equal(w.operations.duration,APRES_HOLD.durations[i]);assert.equal(w.operations.range,APRES_HOLD.range);
+    assert.ok(w.apres.eliteAt>0&&w.apres.eliteAt<300);
+    // Objectifs répartis : au moins 35 m entre deux objectifs d'un même secteur.
+    for(const a of w.objectives)for(const b of w.objectives)if(a!==b&&a.zone===b.zone)assert.ok(Math.hypot(a.x-b.x,a.y-b.y)>=35,a.label);
     assert.equal(w.extraction.zone,"apres-hadley");
     assert.ok(!w.horde,"la horde vient de l’état de campagne, pas de la règle d’Expédition de survie");
   });
@@ -89,8 +103,11 @@ test("Le registre data/content-campagne-apres.v142.json décrit exactement le co
   assert.deepEqual(data.frame,{id:FRAMES.after.id,label:FRAMES.after.label,period:data.frame.period});
   assert.deepEqual(data.sectors.map(z=>[z.id,z.name,z.source,z.classification,z.verification,z.visual,z.exterior,z.width,z.height,z.links]),
     APRES_ZONES.map(z=>[z.id,z.name,z.source,z.classification,z.verification,z.visual,z.exterior,z.w,z.h,z.portals.map(p=>p.to)]));
-  assert.deepEqual(data.sorties.map(m=>[m.id,m.world,m.title,m.sector,m.palier,m.brief,m.objectives.map(o=>[o.label,o.zone,o.x,o.y]),m.extraction]),
-    APRES_SORTIES.map((m,i)=>[m.id,APRES_WORLDS[i].id,m.title,m.secteur,APRES_PALIERS[i],m.brief,m.objectives.map(o=>[o.label,o.zone,o.x,o.y]),{...APRES_WORLDS[i].extraction}]));
+  assert.deepEqual(data.sorties.map(m=>[m.id,m.world,m.title,m.sector,m.palier,m.brief,m.objectives.map(o=>[o.label,o.zone,o.x,o.y]),m.extraction,
+      m.hold.objective,m.hold.duration,m.hold.range,[m.hold.power.label,m.hold.power.zone,m.hold.power.x,m.hold.power.y],m.hold.breaches,m.elite_at]),
+    APRES_SORTIES.map((m,i)=>[m.id,APRES_WORLDS[i].id,m.title,m.secteur,APRES_PALIERS[i],m.brief,m.objectives.map(o=>[o.label,o.zone,o.x,o.y]),{...APRES_WORLDS[i].extraction},
+      m.hold+1,APRES_WORLDS[i].operations.duration,APRES_HOLD.range,[m.power.label,m.power.zone,m.power.x,m.power.y],
+      APRES_WORLDS[i].operations.vents.map(v=>({...v})),APRES_ELITE_AT[i]]));
   assert.deepEqual(data.squad.map(m=>[m.name,m.role,m.classification]),APRES_SQUAD.map((name,i)=>[name,roles[i].role,"ORI"]));
   assert.deepEqual(data.classification,{lieux:"film / jeu sous licence",scenario:"ORI",escouade:"ORI",objectifs:"ORI"});
 });

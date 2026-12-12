@@ -123,7 +123,7 @@ def main():
     for i, m in enumerate(sorties if isinstance(sorties, list) else []):
         where = f"sortie {i + 1}"
         if not keys(m, ["id", "world", "order", "title", "sector", "classification", "status", "palier", "brief",
-                        "objectives", "extraction"], where):
+                        "objectives", "extraction", "hold", "elite_at"], where):
             continue
         ids += [m["id"], m["world"]]
         check(m["order"] == i + 1, f"{where} : ordre attendu {i + 1}")
@@ -139,13 +139,27 @@ def main():
         check(m["title"] in world and m["brief"] in world, f"{where} : titre ou consigne absent du code")
         check('"apres-"+(i+1)' in world, f"{where} : identifiant de monde non construit dans le code")
         objectives = m["objectives"]
-        check(isinstance(objectives, list) and objectives, f"{where} : au moins un objectif")
+        check(isinstance(objectives, list) and 3 <= len(objectives) <= 4, f"{where} : trois à quatre objectifs attendus")
+        in_sector = [o for o in objectives if isinstance(o, dict) and o.get("zone") == m["sector"]] if isinstance(objectives, list) else []
+        check(len(in_sector) >= 2, f"{where} : au moins deux objectifs dans le secteur de la sortie")
+        number(m["elite_at"], where + ".elite_at", 1)
+        hold = m["hold"]
+        if keys(hold, ["objective", "duration", "range", "power", "breaches", "status"], where + ".hold"):
+            check(isinstance(hold["objective"], int) and isinstance(objectives, list) and 1 <= hold["objective"] <= len(objectives),
+                  f"{where} : objectif à tenir inconnu")
+            number(hold["duration"], where + ".hold.duration", 1)
+            number(hold["range"], where + ".hold.range", 1)
+            check(hold["status"] == "PROVISOIRE", f"{where} : durée de tenue à marquer PROVISOIRE")
+            if keys(hold["power"], ["label", "zone", "x", "y"], where + ".hold.power"):
+                check(hold["power"]["zone"] in sector_ids and hold["power"]["label"] in world, f"{where} : mise sous tension absente du code")
+            check(isinstance(hold["breaches"], list) and all(isinstance(b, dict) and 0 < b.get("at", 0) < hold["duration"]
+                                                              for b in hold["breaches"]), f"{where} : contacts de brèche hors de la tenue")
         for k, o in enumerate(objectives if isinstance(objectives, list) else []):
             spot = f"{where}, objectif {k + 1}"
             if not keys(o, ["id", "label", "zone", "x", "y"], spot):
                 continue
             ids.append(o["id"])
-            check(o["zone"] == m["sector"], f"{spot} : hors du secteur de la sortie")
+            check(o["zone"] in sector_ids, f"{spot} : secteur inconnu")
             number(o["x"], spot + ".x")
             number(o["y"], spot + ".y")
             check(o["label"] in world, f"{spot} : libellé absent du code")
@@ -174,11 +188,16 @@ def main():
     check(all(isinstance(i, str) and re.fullmatch(r"[a-z0-9_-]+", i) for i in ids), "identifiant mal formé")
 
     # Le statut « tested » exige les trois preuves : pilote scripté, mort, sauvegardes fabriquées.
+    check(doc.get("save", {}).get("version") == 2 and "APRES_VERSION=2" in campaign, "version de sauvegarde : 2 attendue, dans le registre et le code")
+    check(doc.get("save", {}).get("version_1") == "migrée" and "migrateV1" in campaign
+          and (ROOT / "prototype" / "world-apres-v1.mjs").is_file(), "migration des sauvegardes de version 1 absente")
     tested = doc["status"] == "tested" or any(isinstance(x, dict) and x.get("status") == "tested" for x in sectors + sorties)
     if tested:
         proof = code.get("prototype/campagne-apres-v142.test.mjs", "")
         for needle, label in [("apresTour(", "pilote scripté"), ("Mort définitive", "test de mort"),
-                              ("sauvegardes fabriquées", "refus des sauvegardes fabriquées")]:
+                              ("sauvegardes fabriquées", "refus des sauvegardes fabriquées"),
+                              ("Anciennes sauvegardes (version 1)", "migration des anciennes sauvegardes"),
+                              ("Point à tenir", "point à tenir"), ("quatre difficultés", "pilote dans les quatre difficultés")]:
             check(needle in proof, f"statut tested sans preuve : {label}")
         check("readApres(storage)" in code.get("scripts/sim_campagne_apres_v142.mjs", ""),
               "statut tested sans relecture de sauvegarde dans le pilote")
@@ -191,4 +210,4 @@ if __name__ == "__main__":
         for message in errors:
             print(" - " + message)
         sys.exit(1)
-    print("PASS content-campagne-apres v1.42 : 3 secteurs, 3 sorties, escouade originale, statuts et code concordants")
+    print("PASS content-campagne-apres v1.42 : 3 secteurs, 3 sorties à 4 objectifs, point à tenir, élite, escouade originale, statuts et code concordants")
