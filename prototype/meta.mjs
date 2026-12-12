@@ -66,12 +66,17 @@ export const UNLOCKS = Object.freeze([
   {id: "crew:robert_frost", label: "Robert Frost", condition: "Tuer 200 ennemis avec des explosifs en une partie"},
   {id: "crew:cpl_dietrich", label: "Caporale Dietrich", condition: "Soigner 300 PV avec la mallette ou la trousse en une partie"},
   {id: "crew:lieutenant_gorman", label: "Lieutenant Gorman", condition: "Ouvrir 3 caisses en une partie"},
-  {id: "crew:cpl_ferro", label: "Caporale Ferro", condition: "Terminer la Route de la Betty"},
+  {id: "crew:cpl_ferro", label: "Caporale Ferro", condition: "Gagner la Survie : convoi APC"},
   {id: "crew:bishop", label: "Bishop", condition: "Terminer une Opération sans perdre de PV à l'acide"},
   {id: "crew:annalee_call", label: "Annalee Call", condition: "Gagner la Survie de l'Auriga (F97)"},
   {id: "crew:walter", label: "Walter", condition: "Gagner la Survie de Planète 4 (C17)"},
   {id: "crew:class_scout", label: "Éclaireur (classe)", condition: "Éliminer 1 500 contacts en une partie"},
   {id: "crew:class_tech", label: "Technicien (classe)", condition: "Porter une arme de soutien au rang 8"},
+  // BL-LORE-20 : conditions ORIGINALES (ORI) des quatre héros ajoutés ; aucune n'est un fait de film.
+  {id: "crew:carter_burke", label: "Carter Burke", condition: "Atteindre le niveau 30"},
+  {id: "crew:spunkmeyer", label: "Spunkmeyer", condition: "Ouvrir 5 caisses en une partie"},
+  {id: "crew:wierzbowski", label: "Wierzbowski", condition: "Survivre 15 min en Survie"},
+  {id: "crew:crowe", label: "Crowe", condition: "Détruire 25 œufs en une partie"},
   // v1.24 : directives (22 §5), débloquées par succès.
   ...DIRECTIVES.map(d => ({id: "directive:" + d.id, label: "Directive · " + d.label, condition: d.unlock}))
 ]);
@@ -227,12 +232,19 @@ export function earnedUnlocks(s) {
   if ((s.stats?.explosive ?? 0) >= 200) got.push("crew:robert_frost");
   if ((s.stats?.healed ?? 0) >= 300) got.push("crew:cpl_dietrich");
   if ((s.stats?.crates ?? 0) >= 3) got.push("crew:lieutenant_gorman");
-  if (s.missionId === "mission_betty_route" && won) got.push("crew:cpl_ferro");
+  // BL-LORE-05 : Ferro (F86) se débloque par un contrat de la sphère d'Aliens (1986), plus par la Route de la
+  // Betty (Auriga, 2381). Un profil qui l'a déjà la conserve : l'identifiant ne change pas.
+  if (s.missionId === "mission_survival_apc" && won) got.push("crew:cpl_ferro");
   if (cleanOperation(s)) got.push("crew:bishop");
   if (s.missionId === "mission_survival_f97" && won) got.push("crew:annalee_call");
   if (s.missionId === "mission_survival_c17" && won) got.push("crew:walter");
   if (s.kills >= 1500) got.push("crew:class_scout");
   if ((s.supportWeapons ?? []).some(w => w.rank >= 8)) got.push("crew:class_tech");
+  // BL-LORE-20 (ORI).
+  if (s.p.level >= 30) got.push("crew:carter_burke");
+  if ((s.stats?.crates ?? 0) >= 5) got.push("crew:spunkmeyer");
+  if (metaRun && s.tick >= 900 * 60) got.push("crew:wierzbowski");
+  if ((s.stats?.eggs ?? 0) >= 25) got.push("crew:crowe");
   if (s.p.level >= 20) got.push("weapon:weapon_m56");
   if ((s.stats?.burnedEggs ?? 0) >= 30) got.push("weapon:weapon_m240");
   if (usesDoorPressure(s.missionId) && s.sasDefense?.bestTicks===SAS_DEFENSE.ticks) got.push("weapon:weapon_sentry");

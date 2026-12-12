@@ -20,7 +20,12 @@ export const COLONIAL_CREW = Object.freeze({
   annalee_call: "Annalee Call",
   walter: "Walter",
   class_scout: "Éclaireur",
-  class_tech: "Technicien"
+  class_tech: "Technicien",
+  // BL-LORE-20 : quatre personnages d'Aliens (1986), dessin de Marine existant.
+  carter_burke: "Carter Burke",
+  spunkmeyer: "Spunkmeyer",
+  wierzbowski: "Wierzbowski",
+  crowe: "Crowe"
 });
 
 const equipment = {
@@ -39,7 +44,13 @@ const equipment = {
   annalee_call: "weapon_auriga_pistol",
   walter: "weapon_covenant_rifle",
   class_scout: "weapon_m42a",
-  class_tech: "weapon_mines"
+  class_tech: "weapon_mines",
+  // BL-LORE-20 : armes existantes de la sphère d'Aliens (1986). Attribution de jeu (ADAPTED_GAMEPLAY) :
+  // l'arme vue de chaque personnage reste à vérifier par plan (BL-LORE-08).
+  carter_burke: "weapon_pistol",
+  spunkmeyer: "weapon_pistol",
+  wierzbowski: "weapon_m41a",
+  crowe: "weapon_m41a"
 };
 
 export const defaultCrew = weaponId => weaponId === "weapon_f44aa" ? "rain_carradine" : "marine";

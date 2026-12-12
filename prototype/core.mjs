@@ -456,13 +456,17 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
     (crewId==="william_hudson" || crewId==="bishop" || isSurvival(missionId))) {
     // v1.24 (BL-COH-29): the backup starts at rank 3. At rank 1 Hudson took 5–10× the damage of the other heroes.
     // v1.26 : dans une Survie de film, l'arme de secours est l'arme de départ du film (continuité, AGENTS.md).
-    const backup=weaponAllowedIn(missionId,"weapon_m41a")?"weapon_m41a":starterWeapon(missionId);
+    // BL-LORE-17 (bible 175, LORE-10) : le film ne montre jamais Bishop armé ; son soutien de départ est la
+    // sentinelle automatique. Hudson garde le M41A. Une partie sauvegardée avant ce changement garde son équipement.
+    const wanted=crewId==="bishop"?BISHOP_BACKUP:"weapon_m41a";
+    const backup=weaponAllowedIn(missionId,wanted)?wanted:starterWeapon(missionId);
     if(backup!==weaponId && equipWeapon(s,backup)) s.supportWeapons.find(w=>w.weaponId===backup).rank=BACKUP_RANK;
   }
   if (s.rules?.directives.includes("escouade")) placeSentry(s,0);
   rebuildNav(s);return s;
 }
 export const BACKUP_RANK=3;
+export const BISHOP_BACKUP="weapon_sentry";
 // v1.26 : bornes des projectiles en cloche (grenades, roquettes de la franchise), partagées avec la sauvegarde.
 // SADAR : portée 420 px à 260 px/s = 97 ticks ; souffle 78 + 8×3 + 24 = 126.
 export const ARC_FLIGHT_MAX=120, ARC_BLAST_MAX=130;

@@ -12,6 +12,7 @@ import {hadleyHorde} from "./world-horde.mjs";
 import {prepareOfflineNavigation} from "./offline-navigation.mjs";
 
 import {bindFullscreen, launchFromMenu} from "./display-mode.mjs";
+import {frameOfLink,frameBanner} from "./mission-frame.mjs";
 
 prepareOfflineNavigation();
 const get = id => document.getElementById(id);
@@ -52,6 +53,11 @@ function refreshAccessLinks(){
     const original=link.dataset.accessHref??link.getAttribute("href"),target=new URL(original,document.baseURI);
     if(!target.searchParams.has("contrat")&&!target.searchParams.has("monde"))continue;
     link.dataset.accessHref=original;link.href=target.href;
+    // BL-LORE-01/03/05 : chaque entrée de mission affiche son cadre.
+    const banner=frameBanner(frameOfLink(target.searchParams),target.searchParams.get("contrat"));
+    let frame=link.querySelector(".mission-frame");
+    if(banner&&!frame){frame=document.createElement("small");frame.className="mission-frame";link.append(frame);}
+    if(frame){frame.textContent=banner;frame.hidden=!banner;}
     const gate=linkAccess(link,profile);
     if(gate.legacyResume&&target.searchParams.has("contrat")){target.searchParams.set("reprendre","1");link.href=target.href;}
     link.setAttribute("aria-disabled",String(!gate.allowed));link.classList.toggle("access-locked",!gate.allowed);
@@ -183,7 +189,9 @@ function selectMission(id) {
   get("agency").textContent = op.agency;
   get("agency-name").textContent = op.agencyName;
   get("mission-title").textContent = op.title;
-  get("mission-place").textContent = op.area;
+  const destination = new URL(id === "queen" ? queenDestination : get("dest-" + id).getAttribute("href"), document.baseURI).searchParams;
+  const banner = frameBanner(frameOfLink(destination), destination.get("contrat"));
+  get("mission-place").textContent = (banner ? banner + " · " : "") + op.area;
   get("mission-description").textContent = op.description;
   get("film-label").textContent = op.agency + " / " + op.title;
   deploy.href = id === "queen" ? queenDestination : get("dest-" + id).getAttribute("href");
