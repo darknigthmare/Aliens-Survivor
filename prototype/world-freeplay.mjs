@@ -7,7 +7,7 @@
 // sortie : validCareer, careerReport, validFrontier et validEnding restent donc inchangés, et le
 // terminal de fin (cause « dixième sortie accomplie ») se retrouve à chaque retour de sortie libre.
 // Une sortie libre est une dixième sortie dont la liaison radio est déjà établie : l'extraction est
-// ouverte dès le départ, le joueur rentre quand il le décide.
+// ouverte après un temps minimal (BL-LORE-31), puis le joueur rentre quand il le décide.
 import {TENTH_STAGE} from "./world-ending.mjs";
 
 // Règle de durcissement, en données. Valeurs PROVISOIRES, à régler au playtest.
@@ -17,7 +17,13 @@ import {TENTH_STAGE} from "./world-ending.mjs";
 // test : au-delà, la sauvegarde serait refusée) ; `rateMax` vaut deux fois la cadence de
 // l'Expédition de survie. `horizon` : rang à partir duquel plus rien ne monte, toutes difficultés
 // confondues ; il borne aussi le cache des profils.
-export const FREEPLAY_RULE=Object.freeze({capStep:5,capMax:110,rateStep:.05,rateMax:2,horizon:40});
+// BL-LORE-29 : une fois plafond et cadence à leur borne, les sorties suivantes alternent : rangs
+// impairs au-delà du palier, `toughStep` de points de vie et de dégâts en plus pour tous les
+// contacts ; rangs pairs, `eliteStep` secondes de moins entre deux élites, jusqu'à `eliteMin`.
+// BL-LORE-31 : l'extraction ne s'ouvre qu'après `holdBase` secondes, `holdStep` de plus par sortie
+// libre déjà accomplie, jusqu'à `holdMax`.
+export const FREEPLAY_RULE=Object.freeze({capStep:5,capMax:110,rateStep:.05,rateMax:2,horizon:120,
+  toughStep:.08,eliteBase:180,eliteStep:10,eliteMin:60,holdBase:120,holdStep:15,holdMax:300});
 
 const own=(o,keys)=>!!o&&typeof o==="object"&&!Array.isArray(o)&&Object.keys(o).length===keys.length&&keys.every(k=>Object.hasOwn(o,k));
 const count=(n,max)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
@@ -27,14 +33,23 @@ const clock=t=>Math.floor(t/60)+" min "+String(t%60).padStart(2,"0")+" s";
 // Profil de horde de la n-ième sortie libre, à partir du profil de la dixième sortie. Hors sortie
 // libre (n absent, nul ou invalide), rend le profil reçu tel quel : les sorties 1 à 10 ne bougent pas.
 const profiles=new WeakMap();
+// Rang de sortie libre où plafond et cadence atteignent tous deux leur borne.
+export function freeplayPlateau(base){
+  const {capStep,capMax,rateStep,rateMax}=FREEPLAY_RULE;
+  return Math.max(0,Math.ceil((capMax-base.cap)/capStep),Math.ceil((rateMax-base.rate)/rateStep-1e-9));
+}
 export function freeplayProfile(base,sortie){
   if(!Number.isInteger(sortie)||sortie<1)return base;
   const n=Math.min(sortie,FREEPLAY_RULE.horizon);
   let table=profiles.get(base);
   if(!table)profiles.set(base,table=new Map());
   if(!table.has(n)){
-    const {capStep,capMax,rateStep,rateMax}=FREEPLAY_RULE;
+    const {capStep,capMax,rateStep,rateMax,toughStep,eliteBase,eliteStep,eliteMin}=FREEPLAY_RULE;
+    const over=Math.max(0,n-freeplayPlateau(base));
     table.set(n,Object.freeze({...base,
+      // Une fois les élites à leur plancher, leurs rangs reviennent à la robustesse.
+      tough:Math.round((1+toughStep*(Math.ceil(over/2)+Math.max(0,Math.floor(over/2)-(eliteBase-eliteMin)/eliteStep)))*100)/100,
+      eliteEvery:Math.max(eliteMin,eliteBase-eliteStep*Math.floor(over/2)),
       cap:Math.max(base.cap,Math.min(capMax,base.cap+capStep*n)),
       rate:Math.max(base.rate,Math.min(rateMax,Math.round((base.rate+rateStep*n)*100)/100))}));
   }
@@ -44,6 +59,18 @@ export function freeplayProfile(base,sortie){
 // Le bouton « Sortie libre » s'ouvre au bilan de la dixième sortie, puis au retour de chaque
 // sortie libre. La clôture (terminal, mort définitive) est refusée par advanceCareer.
 export const canFreeplay=s=>!!s?.frontier&&s.career?.stage===TENTH_STAGE&&s.result==="complete";
+
+// BL-LORE-31 : temps minimal à tenir avant que l'extraction ne s'ouvre. 0 hors sortie libre.
+export function freeplayHold(sortie){
+  const {holdBase,holdStep,holdMax}=FREEPLAY_RULE;
+  return Number.isInteger(sortie)&&sortie>=1?Math.min(holdMax,holdBase+holdStep*(sortie-1)):0;
+}
+export const freeplayWait=s=>s?.freeplay?Math.max(0,Math.ceil(freeplayHold(s.freeplay.sortie)-s.time)):0;
+export const freeplayReady=s=>!freeplayWait(s);
+export const freeplayCountdown=s=>{
+  const wait=s?.result==="playing"?freeplayWait(s):0;
+  return wait?"Extraction ouverte dans "+clock(wait):"";
+};
 
 // Dossier reporté sur la sortie libre suivante : équipe, expérience, blessures, pertes, soins et
 // civils à l'abri suivent ; étape, nombre de sorties et journal restent ceux de la campagne.
@@ -72,7 +99,7 @@ export function inheritFreeplay(s,next,start=false){
   if(!prior&&!start)return next;
   const record=freeplayRecord(s);
   next.freeplay={version:1,sortie:prior?record.count+1:1,start:next.horde.kills,best:record.best};
-  // Liaison déjà établie : l'extraction est ouverte dès le départ. Le journal radio est repris tel quel.
+  // Liaison déjà établie : seul le temps minimal retient l'extraction. Le journal radio est repris tel quel.
   const f=next.frontier,from=s.frontier;
   f.phase="done";f.elapsed=0;f.log=[...from.log];
   f.message={...from.message,until:next.time+5};
@@ -93,13 +120,13 @@ export function validFreeplay(s){
 // Textes de l'interface, sans accès au DOM.
 export const FREEPLAY_OFFER=Object.freeze({
   first:"Sortie libre",next:"Sortie libre suivante",
-  confirm:"Repartir en sortie libre avec cette équipe, son niveau, sa base et son matériel ? Aucun objectif : tenez, puis rentrez à la plateforme quand vous le décidez. Chaque sortie libre est plus dure que la précédente. Le terminal de fin reste accessible à chaque retour."
+  confirm:"Repartir en sortie libre avec cette équipe, son niveau, sa base et son matériel ? Aucun objectif : tenez le temps minimal annoncé, puis rentrez à la plateforme quand vous le décidez. Chaque sortie libre est plus dure que la précédente. Le terminal de fin reste accessible à chaque retour."
 });
 const title=f=>"Sortie libre n° "+f.sortie;
 // Fiche de la sortie en cours, à la place de celle de la dixième mission. null hors sortie libre.
 export function freeplayCard(s){
   const f=s?.freeplay;
-  return f?{title:title(f),brief:"Aucun objectif scénarisé. Tenez le terrain autour de Hadley tant que vous le pouvez, puis regagnez la plateforme d’extraction à pied quand vous le décidez. La horde est plus dense et plus rapide qu’à la sortie précédente."}:null;
+  return f?{title:title(f),brief:"Aucun objectif scénarisé. Tenez le terrain autour de Hadley au moins "+clock(freeplayHold(f.sortie))+" : l’extraction ne s’ouvre qu’ensuite. Regagnez alors la plateforme à pied quand vous le décidez. Chaque sortie libre est plus dure que la précédente."}:null;
 }
 // Titre et texte du dossier pour une sortie libre, en cours ou terminée. null hors sortie libre.
 export function freeplayPanel(s){

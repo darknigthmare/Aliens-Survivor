@@ -11,7 +11,8 @@ import {baseAction} from "./world-base.mjs";
 import {CAMPAIGN_DIFFICULTY,CAMPAIGN_SORTIES,campaignProfile,campaignTuning,campaignClosed,launchCampaign,progressionSummary} from "./world-progression.mjs";
 import {TENTH_STAGE,endingTerminal,endingClosed,finalReview} from "./world-ending.mjs";
 import {FREEPLAY_RULE,FREEPLAY_OFFER,freeplayProfile,canFreeplay,freeplayRecord,validFreeplay,
-  freeplayCard,freeplayPanel,freeplaySummary,freeplayOutcome} from "./world-freeplay.mjs";
+  freeplayCard,freeplayPanel,freeplaySummary,freeplayOutcome,
+  freeplayPlateau,freeplayHold,freeplayWait,freeplayReady,freeplayCountdown} from "./world-freeplay.mjs";
 import {fifthDebrief,frontierTour} from "../scripts/sim_frontier_v140.mjs";
 
 const HZ=30;
@@ -66,7 +67,7 @@ function chain(count=3){
     s=reload(s);
     assert.equal(s.freeplay.sortie,n);
     const tuning=campaignTuning(s);
-    sortie(s,6+2*n);
+    sortie(s,freeplayHold(n));
     assert.equal(s.result,"complete","le pilote scripté rentre de la sortie libre "+n);
     s=reload(s);
     const r=freeplayRecord(s);
@@ -95,7 +96,13 @@ test("la règle prolonge le profil au-delà de la dixième sortie sans toucher a
       assert.ok(p.cap<=HORDE.cap&&p.rate<=FREEPLAY_RULE.rateMax,"borné");
       if(prior.cap<FREEPLAY_RULE.capMax||prior.rate<FREEPLAY_RULE.rateMax)
         assert.ok(p.cap>prior.cap||p.rate>prior.rate,"plus dur tant qu'une borne n'est pas atteinte, rang "+n);
-      assert.deepEqual({...p,cap:0,rate:0},{...base,cap:0,rate:0},"seuls plafond et cadence changent");
+      // BL-LORE-29 : au-delà du palier, robustesse et fréquence des élites montent en alternance.
+      const {tough,eliteEvery,...rest}=p,over=Math.max(0,Math.min(n,FREEPLAY_RULE.horizon)-freeplayPlateau(base));
+      assert.deepEqual({...rest,cap:0,rate:0},{...base,cap:0,rate:0},"le reste du profil ne change pas");
+      assert.equal(tough,Math.round((1+FREEPLAY_RULE.toughStep*(Math.ceil(over/2)+Math.max(0,Math.floor(over/2)-12)))*100)/100);
+      assert.equal(eliteEvery,Math.max(FREEPLAY_RULE.eliteMin,FREEPLAY_RULE.eliteBase-FREEPLAY_RULE.eliteStep*Math.floor(over/2)));
+      if(!over){assert.equal(tough,1);assert.equal(eliteEvery,HORDE.eliteEvery);}
+      else assert.ok(tough>=prior.tough&&eliteEvery<=prior.eliteEvery&&(n>FREEPLAY_RULE.horizon||tough>prior.tough||eliteEvery<prior.eliteEvery),"plus dur après le palier, rang "+n);
       prior=p;
     }
     assert.equal(prior.cap,FREEPLAY_RULE.capMax);assert.equal(prior.rate,FREEPLAY_RULE.rateMax);
@@ -104,6 +111,15 @@ test("la règle prolonge le profil au-delà de la dixième sortie sans toucher a
   assert.deepEqual([1,2,3].map(n=>campaignProfile("colonial",TENTH_STAGE,n).cap),[85,90,95]);
   assert.deepEqual([1,2,3].map(n=>campaignProfile("colonial",TENTH_STAGE,n).rate),[.9,.95,1]);
   assert.equal(campaignProfile("nightmare",TENTH_STAGE,1).cap,HORDE.cap);
+  assert.equal(FREEPLAY_RULE.eliteBase,HORDE.eliteEvery);
+  // Palier de la difficulté par défaut, puis alternance : robustesse, élites, robustesse…
+  const base=campaignProfile("colonial",TENTH_STAGE),at=freeplayPlateau(base);
+  assert.ok(at>=1&&campaignProfile("colonial",TENTH_STAGE,at).cap===HORDE.cap&&campaignProfile("colonial",TENTH_STAGE,at).rate===FREEPLAY_RULE.rateMax);
+  assert.deepEqual([0,1,2,3,4].map(k=>campaignProfile("colonial",TENTH_STAGE,at+k).tough),[1,1.08,1.08,1.16,1.16]);
+  assert.deepEqual([0,1,2,3,4].map(k=>campaignProfile("colonial",TENTH_STAGE,at+k).eliteEvery),[180,180,170,170,160]);
+  // BL-LORE-31 : temps minimal avant extraction.
+  assert.deepEqual([1,2,3,13,14,500].map(freeplayHold),[120,135,150,300,300,300]);
+  for(const bad of [0,-1,1.5,undefined])assert.equal(freeplayHold(bad),0);
 });
 
 test("avant la dixième sortie, aucune sortie libre ; une sauvegarde ancienne vaut un compteur à zéro",()=>{
@@ -155,7 +171,14 @@ test("la sortie libre garde équipe, niveau, base et matériel, sans objectif au
   assert.deepEqual(next.squad.members.map(m=>m.id),s.squad.members.map(m=>m.id));
   // Même carte, extraction ouverte dès le départ, plus aucun objectif radio.
   assert.equal(next.worldId,"hadley");assert.equal(next.result,"playing");assert.equal(next.time,0);
-  assert.equal(next.frontier.phase,"done");assert.ok(careerReady(next));
+  assert.equal(next.frontier.phase,"done");
+  // BL-LORE-31 : l'extraction ne s'ouvre qu'après le temps minimal.
+  assert.ok(!careerReady(next));assert.equal(freeplayWait(next),120);assert.ok(!freeplayReady(next));
+  assert.equal(freeplayCountdown(next),"Extraction ouverte dans 2 min 00 s");
+  assert.match(freeplayCard(next).brief,/au moins 2 min 00 s/);
+  {const later=structuredClone(next);later.time=119.5;assert.ok(!careerReady(later));assert.equal(freeplayWait(later),1);
+   later.time=120;assert.ok(careerReady(later));assert.equal(freeplayCountdown(later),"");}
+  assert.equal(freeplayWait(s),0);assert.ok(freeplayReady(s));
   assert.deepEqual(next.frontier.log,s.frontier.log);
   assert.equal(endingTerminal(next,true).visible,false,"en cours de sortie, le terminal attend le retour");
   assert.equal(campaignTuning(next),campaignProfile(next.campaign.difficulty,TENTH_STAGE,1));
@@ -225,7 +248,7 @@ test("une sortie libre perdue se rejoue au même rang en campagne normale ; la m
   const start=tenth();
   assert.ok(launchCampaign(start,"normal","veteran"));
   const first=advanceCareer(world,start,"free");
-  sortie(first,6);
+  sortie(first,freeplayHold(1));
   assert.equal(first.result,"complete");
   const second=advanceCareer(world,first,"free");
   assert.deepEqual(second.campaign,{death:"normal",difficulty:"veteran"});
@@ -246,7 +269,7 @@ test("une sortie libre perdue se rejoue au même rang en campagne normale ; la m
   assert.deepEqual(retry.career.history,first.career.history);
   assert.equal(campaignTuning(retry),campaignTuning(second),"même rang, même horde");
   reload(retry);
-  sortie(retry,4);
+  sortie(retry,freeplayHold(2));
   assert.equal(retry.result,"complete");
   assert.equal(freeplayRecord(retry).count,2);
   // Mort définitive : la campagne est close, aucune voie ne repart.
@@ -268,4 +291,21 @@ test("le module reste pur et le bouton est branché dans le dossier de campagne"
   const view=readFileSync(new URL("./world-view.mjs",import.meta.url),"utf8");
   assert.match(view,/action==="free"\?advanceCareer\(world,s,"free"\)/);
   assert.ok(FREEPLAY_OFFER.first&&FREEPLAY_OFFER.next&&FREEPLAY_OFFER.confirm);
+});
+
+test("au-delà du palier, la horde arrive plus robuste et les élites reviennent plus vite (BL-LORE-29)",()=>{
+  const s=advanceCareer(world,tenth(),"free"),at=freeplayPlateau(campaignProfile(s.campaign.difficulty,TENTH_STAGE));
+  const elite=rank=>{
+    const t=structuredClone(s);
+    t.freeplay.sortie=rank;t.horde.nextSpawn=1e6;t.horde.nextElite=0;t.horde.enemies=[];
+    stepWorld(world,t,{},1/HZ);
+    const e=t.horde.enemies.find(x=>x.kind==="elite");
+    assert.ok(e,"élite arrivée au rang "+rank);
+    return {hp:e.hp,next:t.horde.nextElite,ok:!!decodeWorld(encodeWorld(t),world)};
+  };
+  assert.deepEqual(elite(1),{hp:320,next:HORDE.eliteEvery,ok:true});
+  assert.deepEqual(elite(at),{hp:320,next:180,ok:true});
+  assert.deepEqual(elite(at+1),{hp:346,next:180,ok:true});
+  assert.deepEqual(elite(at+2),{hp:346,next:170,ok:true});
+  assert.deepEqual(elite(at+3),{hp:371,next:170,ok:true});
 });

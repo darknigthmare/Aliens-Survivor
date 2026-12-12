@@ -16,7 +16,7 @@ import {inheritWorks} from "./world-works.mjs";
 import {inheritColony} from "./world-colony.mjs";
 import {endingClosed,inheritEnding} from "./world-ending.mjs";
 import {beginProgression,inheritProgression,campaignClosed} from "./world-progression.mjs";
-import {canFreeplay,freeplayCareer,inheritFreeplay} from "./world-freeplay.mjs";
+import {canFreeplay,freeplayCareer,inheritFreeplay,freeplayReady} from "./world-freeplay.mjs";
 import {PASSAGE,isBlocker,blocksPassage,passageBlocked,heldCrate,stowedFreight,freightCount} from "./world-freight.mjs";
 
 export const CAREER_KEY="aliens-survivor-career-1-hadley";
@@ -63,7 +63,7 @@ export function careerReady(s){
     case 5:return stretcherReady(s);
     case 6:return driverReady(s);
     case 7:return gridReady(s);
-    case 8:case 9:return frontierReady(s);
+    case 8:case 9:return frontierReady(s)&&freeplayReady(s); // BL-LORE-31 : temps minimal en sortie libre.
     default:return false;
   }
 }

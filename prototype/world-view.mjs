@@ -44,7 +44,7 @@ import {worldDossier,zoneDossier} from "./dossier-sheets.mjs";
 import {hordeOrders,hordeClock} from "./horde-navigation.mjs";
 import {CAREER_KEY,MISSIONS,missionCount,canExtend,canContinue,startCareer,advanceCareer,careerFinished,trainMember,writeCareer} from "./world-career.mjs";
 import {careerConsole,convoyHud,frontierHud} from "./expedition-career.mjs";
-import {freeplayCard,freeplayOutcome} from "./world-freeplay.mjs";
+import {freeplayCard,freeplayOutcome,freeplayCountdown} from "./world-freeplay.mjs";
 import {hordeNeed,campaignClosed,awaitingLaunch as awaitingSettings,launchCampaign,contextCommand,CAMPAIGN_ORDERS,CAMPAIGN_COMMANDS} from "./world-progression.mjs";
 import {commandConsole} from "./expedition-base.mjs";
 import {baseAction,PACKAGES} from "./world-base.mjs";
@@ -858,7 +858,7 @@ function hud(){
   }
   pauseMenu.dataset.result=report?s.result:"";
   if(s.career){
-    textAt("progress",freeplayCard(s)?.title??"Sortie "+(s.career.stage+1)+" / "+missionCount(s)+" · "+MISSIONS[s.career.stage].title);
+    textAt("progress",freeplayCard(s)?[freeplayCard(s).title,freeplayCountdown(s)].filter(Boolean).join(" · "):"Sortie "+(s.career.stage+1)+" / "+missionCount(s)+" · "+MISSIONS[s.career.stage].title);
     textAt("career-review",s.ending?.closed?"Bilan final":s.result==="playing"?"Dossier de campagne":careerFinished(s)?"Bilan de campagne":"Bilan et sortie suivante");
     $("career-review").disabled=!!saveProblem;
     $("base-review").hidden=s.result!=="playing";

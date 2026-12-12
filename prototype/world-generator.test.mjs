@@ -9,7 +9,7 @@ import {atBase,baseAction} from "./world-base.mjs";
 import {launchCampaign} from "./world-progression.mjs";
 import {ENDING_SOURCES,endingFacts,endingUnlocked,endingTerminal,endingClosed,finalReview} from "./world-ending.mjs";
 import {GENERATOR,newGenerator,generatorState,generatorDestroyed,restoreGenerator,inheritGenerator,stepGenerator,
-  nearbyGenerator,generatorAction,generatorPercent,generatorStatus,generatorReadout} from "./world-generator.mjs";
+  nearbyGenerator,generatorAction,generatorPercent,generatorStatus,generatorReadout,generatorBlocked,generatorLure} from "./world-generator.mjs";
 import {drawGenerator} from "./world-generator-art.mjs";
 import {campaignReadout} from "./expedition-briefing.mjs";
 import {fifthDebrief,frontierTour} from "../scripts/sim_frontier_v140.mjs";
@@ -258,4 +258,56 @@ test("dessin : formes simples, coupé hors champ, figé en animation réduite",(
   s.zone="operations";drawGenerator(ctx,s,camera,false);
   drawGenerator(ctx,beginWorld(world),camera,false);
   assert.equal(calls.length,0);
+});
+
+test("obstacle solide : on ne le traverse pas, mais on peut toujours s'en dégager (BL-LORE-28)",()=>{
+  const s=career(),zone=getZone(world,GENERATOR.zone),r=.32;
+  assert.equal(generatorBlocked(s,zone,GENERATOR.x,GENERATOR.y,r),true);
+  assert.equal(generatorBlocked(s,zone,GENERATOR.x+GENERATOR.radius+r+.01,GENERATOR.y,r),false);
+  assert.equal(generatorBlocked(beginWorld(world),zone,GENERATOR.x,GENERATOR.y,r),false,"hors campagne, aucun obstacle");
+  assert.equal(generatorBlocked(s,{id:"ailleurs"},GENERATOR.x,GENERATOR.y,r),false);
+  // Un corps déjà dans l'emprise peut reculer, pas avancer.
+  const inside={x:GENERATOR.x+.5,y:GENERATOR.y};
+  assert.equal(generatorBlocked(s,zone,GENERATOR.x+.8,GENERATOR.y,r,inside),false);
+  assert.equal(generatorBlocked(s,zone,GENERATOR.x+.2,GENERATOR.y,r,inside),true);
+  // En jeu : le chef de détachement marche vers le centre et s'arrête au bord, debout ou détruit.
+  for(const hp of [GENERATOR.maxHp,0]){
+    const walk=career();
+    walk.horde.nextSpawn=1e6;walk.generator={version:1,hp};
+    Object.assign(walk.player,{x:GENERATOR.x+4,y:GENERATOR.y});
+    for(let i=0;i<120;i++)stepWorld(world,walk,{x:-1,y:0},1/30);
+    const d=Math.hypot(walk.player.x-GENERATOR.x,walk.player.y-GENERATOR.y);
+    assert.ok(d>=GENERATOR.radius+r-1e-6&&d<GENERATOR.radius+r+.3,"arrêté au bord : "+d);
+    assert.ok(reload(walk));
+  }
+  // À cette distance, la réparation reste proposée.
+  const hurt=career();
+  hurt.generator={version:1,hp:100};Object.assign(hurt.player,{x:GENERATOR.x+GENERATOR.radius+r,y:GENERATOR.y});
+  assert.equal(nearbyAction(world,hurt)?.type,"generator");
+});
+
+test("cible de la horde : un contact sur quatre, à moins de 40 m, marche sur le générateur et le frappe (BL-LORE-28)",()=>{
+  const s=career(),zone=getZone(world,GENERATOR.zone);
+  const lured=contact("warrior",10,GENERATOR.lure.every),other=contact("warrior",10,GENERATOR.lure.every+1);
+  assert.deepEqual(generatorLure(s,zone,lured),{x:GENERATOR.x,y:GENERATOR.y,radius:GENERATOR.radius});
+  assert.equal(generatorLure(s,zone,other),null);
+  assert.equal(generatorLure(s,zone,contact("warrior",GENERATOR.lure.radius+1,GENERATOR.lure.every)),null,"trop loin");
+  assert.equal(generatorLure(beginWorld(world),zone,lured),null,"hors campagne");
+  const down=career();down.generator={version:1,hp:0};
+  assert.equal(generatorLure(down,zone,lured),null,"détruit, il n'attire plus");
+  // En jeu : le Marine se tient à l'opposé ; le contact détourné atteint le générateur et l'entame.
+  s.horde.nextSpawn=1e6;s.horde.nextElite=1e6;
+  Object.assign(s.player,{x:GENERATOR.x+30,y:GENERATOR.y});
+  s.horde.nextId=GENERATOR.lure.every+2;
+  s.horde.enemies.push(lured,other);
+  for(let i=0;i<30*6&&s.result==="playing";i++)stepWorld(world,s,{},1/30);
+  assert.equal(s.result,"playing");
+  const at=s.horde.enemies.find(e=>e.id===lured.id);
+  if(at){
+    const d=Math.hypot(at.x-GENERATOR.x,at.y-GENERATOR.y);
+    assert.ok(d>=GENERATOR.radius+.45-1e-6&&d<=GENERATOR.radius+GENERATOR.reach,"au contact du générateur sans le traverser : "+d);
+    assert.ok(s.generator.hp<GENERATOR.maxHp,"le générateur est entamé");
+  }
+  assert.ok(at||s.generator.hp<GENERATOR.maxHp,"le contact détourné a atteint le générateur ou a été abattu en chemin");
+  assert.ok(reload(s));
 });

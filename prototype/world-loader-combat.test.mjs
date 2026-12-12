@@ -5,9 +5,9 @@ import {hadley} from "./world-hadley.mjs";
 import {beginWorld,stepWorld,encodeWorld,decodeWorld} from "./world-engine.mjs";
 import {startCareer} from "./world-career.mjs";
 import {launchCampaign} from "./world-progression.mjs";
-import {HORDE,hadleyHorde} from "./world-horde.mjs";
+import {HORDE,hadleyHorde,hordeDamage,hordeRange} from "./world-horde.mjs";
 import {HORDE_CONTACT_XP} from "./world-contacts.mjs";
-import {LOADER_STRIKE,inLoaderStrike,loaderStrikeTargets,stepLoaderStrike,loaderStrikeEffect,drawLoaderStrike} from "./world-loader-combat.mjs";
+import {LOADER_STRIKE,loaderStrikeConfig,inLoaderStrike,loaderStrikeTargets,stepLoaderStrike,loaderStrikeEffect,drawLoaderStrike} from "./world-loader-combat.mjs";
 
 const sight=()=>true;
 function piloting(world=hadley){
@@ -151,4 +151,27 @@ test("escouade : elle continue de tirer pendant que le joueur pilote le Power Lo
   assert.equal(s.shots.length,0);
   assert.equal(v.flash,0,"l'engin n'a pas frappé");
   assert.equal(s.horde.xp,HORDE_CONTACT_XP.warrior,"l'élimination de l'escouade rapporte aussi l'XP");
+});
+
+test("frappe : les améliorations de niveau la renforcent comme le tir à pied (BL-LORE-30)",()=>{
+  const {s,v,zone}=piloting();
+  assert.deepEqual({...loaderStrikeConfig(s.horde)},{...LOADER_STRIKE},"rangs nuls : valeurs de base");
+  Object.assign(s.horde.ranks,{damage:2,cadence:1,range:3});
+  const c=loaderStrikeConfig(s.horde);
+  assert.ok(Math.abs(c.damage-LOADER_STRIKE.damage*hordeDamage(s.horde)/HORDE.baseDamage)<1e-9);
+  assert.ok(Math.abs(c.damage-90)<1e-9,"+25 % par rang de dégâts");
+  assert.ok(Math.abs(c.cooldown-LOADER_STRIKE.cooldown*.88)<1e-9,"−12 % d'intervalle par rang de cadence");
+  assert.ok(Math.abs(c.range-LOADER_STRIKE.range*hordeRange(s.horde)/HORDE.baseRange)<1e-9);
+  assert.ok(c.range>LOADER_STRIKE.range&&c.arc===LOADER_STRIKE.arc);
+  // Un contact hors de la portée de base est touché ; un contact à 70 PV tombe en une frappe.
+  const far=contact(s,v,LOADER_STRIKE.range+.5,0,70);
+  assert.equal(inLoaderStrike(v,far),false);
+  assert.equal(loaderStrikeTargets(s,v,zone,sight).length,1);
+  s.horde.cooldown=0;
+  assert.equal(stepLoaderStrike(s,v,zone,sight),1);
+  assert.ok(!s.horde.enemies.includes(far)||far.hp<=0);
+  assert.ok(Math.abs(s.horde.cooldown-c.cooldown)<1e-9);
+  const fx=loaderStrikeEffect(s);
+  assert.ok(fx&&Math.abs(fx.range-c.range)<1e-9&&fx.progress===0);
+  assert.ok(decodeWorld(encodeWorld(s),hadley),"sauvegarde valide avec la cadence améliorée");
 });

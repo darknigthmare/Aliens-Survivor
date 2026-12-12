@@ -4,6 +4,7 @@
 // Classement : mécanique ORIGINALE (frappe des pinces d'un engin de manutention).
 import {worldContacts,damageWorldContact} from "./world-contacts.mjs";
 import {signalField} from "./field-cues.mjs";
+import {HORDE,hordeCooldown,hordeRange,hordeDamage} from "./world-horde.mjs";
 
 // Valeurs PROVISOIRES, à régler au playtest. Mesure de réglage (sortie 2, pilote seul et immobile,
 // 300 s simulées, quatre difficultés) : un pilote qui fait face au contact le plus proche tient les
@@ -19,16 +20,26 @@ export const LOADER_STRIKE=Object.freeze({
 
 const turn=a=>Math.atan2(Math.sin(a),Math.cos(a));
 
+// BL-LORE-30 : les améliorations de niveau (dégâts, cadence, portée) renforcent la frappe dans la
+// même proportion que le tir à pied. Rangs nuls : valeurs de LOADER_STRIKE, inchangées.
+export function loaderStrikeConfig(h){
+  if(!h?.ranks)return LOADER_STRIKE;
+  return {...LOADER_STRIKE,
+    cooldown:LOADER_STRIKE.cooldown*hordeCooldown(h)/HORDE.baseCooldown,
+    range:LOADER_STRIKE.range*hordeRange(h)/HORDE.baseRange,
+    damage:LOADER_STRIKE.damage*hordeDamage(h)/HORDE.baseDamage};
+}
+
 // Un contact est à portée de frappe : dans le secteur, vivant, devant l'engin, en vue directe.
 export function inLoaderStrike(v,e,config=LOADER_STRIKE){
   const dx=e.x-v.x,dy=e.y-v.y,d=Math.hypot(dx,dy);
   return e.hp>0&&d<=config.range&&(d<1e-9||Math.abs(turn(Math.atan2(dy,dx)-v.heading))<=config.arc/2+1e-9);
 }
-export function loaderStrikeTargets(s,v,zone,clearSight){
+export function loaderStrikeTargets(s,v,zone,clearSight,config=loaderStrikeConfig(s.horde)){
   const out=[];
   for(const contact of worldContacts(s)){
     const e=contact.enemy;
-    if(e.zone===zone.id&&inLoaderStrike(v,e)&&clearSight(zone,v,e))out.push(contact);
+    if(e.zone===zone.id&&inLoaderStrike(v,e,config)&&clearSight(zone,v,e))out.push(contact);
   }
   return out;
 }
@@ -40,23 +51,23 @@ export function loaderStrikeTargets(s,v,zone,clearSight){
 export function stepLoaderStrike(s,v,zone,clearSight,manual=false){
   const h=s.horde;
   if(h.cooldown>0)return -1;
-  const targets=loaderStrikeTargets(s,v,zone,clearSight);
+  const config=loaderStrikeConfig(h),targets=loaderStrikeTargets(s,v,zone,clearSight,config);
   if(!targets.length&&!manual)return -1;
-  h.cooldown=LOADER_STRIKE.cooldown;
+  h.cooldown=config.cooldown;
   v.flash=LOADER_STRIKE.flash;
   signalField(s,"loaderStep",v.x,v.y,v.heading);
   // Les éliminations passent par la transition commune : XP, coffres d'élite, compteurs.
-  for(const contact of targets)damageWorldContact(s,contact,LOADER_STRIKE.damage);
+  for(const contact of targets)damageWorldContact(s,contact,config.damage);
   return targets.length;
 }
 
 // Effet visuel, dérivé de l'état sans rien sauvegarder : pendant « effect » secondes après la frappe.
-// Le tir à pied ne remonte jamais le délai aussi haut (HORDE.baseCooldown < cooldown - effect).
+// À cadence égale, le tir à pied ne remonte jamais le délai aussi haut (HORDE.baseCooldown < cooldown - effect).
 export function loaderStrikeEffect(s){
-  const v=s.vehicles?.[s.seat],left=(s.horde?.cooldown??0)-(LOADER_STRIKE.cooldown-LOADER_STRIKE.effect);
+  const v=s.vehicles?.[s.seat],config=loaderStrikeConfig(s.horde),left=(s.horde?.cooldown??0)-(config.cooldown-config.effect);
   if(!s.campaign||v?.kind!=="loader"||left<=0)return null;
-  return {x:v.x,y:v.y,heading:v.heading,range:LOADER_STRIKE.range,arc:LOADER_STRIKE.arc,
-    progress:Math.min(1,Math.max(0,1-left/LOADER_STRIKE.effect))};
+  return {x:v.x,y:v.y,heading:v.heading,range:config.range,arc:config.arc,
+    progress:Math.min(1,Math.max(0,1-left/config.effect))};
 }
 
 // Arc et éclats : formes originales simples, sans redessiner l'engin.

@@ -34,7 +34,7 @@ import {nearbyChest,openChest,validChestContext} from "./world-rewards.mjs";
 import {worldContacts,damageWorldContact} from "./world-contacts.mjs";
 import {validEnding,latchEnding} from "./world-ending.mjs";
 import {validFreeplay} from "./world-freeplay.mjs";
-import {restoreGenerator,stepGenerator,nearbyGenerator,generatorAction} from "./world-generator.mjs";
+import {restoreGenerator,stepGenerator,nearbyGenerator,generatorAction,generatorBlocked} from "./world-generator.mjs";
 import {restoreAlert,stepAlert} from "./world-alert.mjs";
 
 const RADIUS = 0.43;
@@ -122,7 +122,7 @@ export function clearSight(zone,a,b) {
 function slide(zone,body,dx,dy,radius,s) {
   const clear=(x,y)=>!blocked(zone,x,y,radius)&&(!s?.freight||!freightBlocked(s,zone,x,y,radius))&&
     (!s?.defense||body===s.player||!defenseBlocked(s,zone,x,y,radius))&&
-    (!s?.incident||!incidentBlocked(s,zone,x,y,radius))&&(!s?.grid||!gridBlocked(s,zone,x,y,radius,body));
+    (!s?.incident||!incidentBlocked(s,zone,x,y,radius))&&!generatorBlocked(s,zone,x,y,radius,body)&&(!s?.grid||!gridBlocked(s,zone,x,y,radius,body));
   if (clear(body.x+dx,body.y)) body.x+=dx;
   if (clear(body.x,body.y+dy)) body.y+=dy;
 }

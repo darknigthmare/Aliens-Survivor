@@ -13,7 +13,10 @@ export const GENERATOR=Object.freeze({
   zone:"lv426",x:991,y:455,   // ouest de la plateforme, hors des voies de départ
   radius:1.2,                 // emprise au sol, en mètres
   maxHp:600,
-  reach:.8,                   // un contact frappe à moins de radius+reach du centre
+  reach:1,                    // un contact frappe à moins de radius+reach du centre
+  // BL-LORE-28 : un contact de horde sur `every`, à moins de `radius` mètres du générateur, le prend
+  // pour cible au lieu du Marine.
+  lure:Object.freeze({every:4,radius:40}),
   // Dégâts par seconde et par contact à portée, selon son gabarit.
   harm:Object.freeze({warrior:2,hugger:1,elite:6}),
   // Réparation : une interaction à pied, payée sur le stock de la base.
@@ -52,9 +55,25 @@ export function inheritGenerator(s,next){
   next.generator={...generatorState(s)};
 }
 
+// BL-LORE-28 : le générateur est un obstacle solide, debout ou détruit. Un corps déjà engagé dans
+// son emprise (ancienne sauvegarde) peut toujours s'en éloigner : seul un pas qui rapproche est refusé.
+export function generatorBlocked(s,zone,x,y,r=.32,body=null){
+  if(!s?.career||zone.id!==GENERATOR.zone)return false;
+  const d=Math.hypot(x-GENERATOR.x,y-GENERATOR.y);
+  if(d>=GENERATOR.radius+r)return false;
+  return !body||Math.hypot(body.x-GENERATOR.x,body.y-GENERATOR.y)>d;
+}
+// BL-LORE-28 : part de la horde qui se détourne vers le générateur tant qu'il tient. Le choix
+// dépend du seul numéro du contact : aucun tirage, aucun champ sauvegardé.
+export function generatorLure(s,zone,e){
+  if(!s.career||zone.id!==GENERATOR.zone||!(generatorState(s).hp>0)||e.id%GENERATOR.lure.every)return null;
+  if(Math.hypot(e.x-GENERATOR.x,e.y-GENERATOR.y)>GENERATOR.lure.radius)return null;
+  return {x:GENERATOR.x,y:GENERATOR.y,radius:GENERATOR.radius};
+}
+
 // Un pas de simulation. Chaque contact vivant du secteur, à portée et en vue du
-// générateur, lui retire des points de vie. Les contacts ne se détournent pas
-// vers lui : il souffre quand le combat se tient à la base.
+// générateur, lui retire des points de vie. Une part de la horde le prend pour
+// cible (generatorLure) ; les autres contacts ne le frappent que s'ils passent à portée.
 export function stepGenerator(world,s,dt){
   if(!s.career||!Number.isFinite(dt)||dt<=0)return;
   const g=s.generator??=newGenerator();

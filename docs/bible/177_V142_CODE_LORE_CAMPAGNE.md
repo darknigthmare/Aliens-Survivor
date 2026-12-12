@@ -64,12 +64,12 @@ Module `world-ending.mjs`.
 | Terminal de fin | Codé | Salle des Opérations de la base. Invisible tant que rien n'est débloqué. Deux temps : armer, puis confirmer. Jamais automatique |
 | Déblocage : dixième sortie accomplie | Codé | — |
 | Déblocage : un seul membre valide | Codé | Le chef compte pour un |
-| Déblocage : générateur principal détruit | **Non codé** | Aucun générateur de base n'existe : les générateurs actuels sont des défenses posées, recréées à chaque sortie |
-| Déblocage : alerte maximale | **Non codé** | Aucun niveau d'alerte de campagne n'existe |
+| Déblocage : générateur principal détruit | Codé | Voir §5, BL-LORE-25 et 28 |
+| Déblocage : alerte maximale | Codé | Voir §5, BL-LORE-26 |
 | Effet | Codé dans la sauvegarde | Campagne close ; sort du matériel inscrit ([175 §3](175_AUDIT_LORE_CONCEPT_V141.md)). La scène derrière le panneau montre encore l'APC et l'escouade |
 | Bilans intermédiaires | Codé en partie | Les quatre dénouements changent de titre et ne ferment plus la campagne. Leurs textes parlent encore de familles évacuées : à réécrire |
 | Bilan final | Codé | Texte original, sans nom de personnage du film |
-| Après la dixième sortie | Non conçu | Ni onzième sortie ni rejeu : « continuer » se limite à choisir le moment du déclenchement |
+| Après la dixième sortie | Codé | Sorties libres sans fin : voir §5, BL-LORE-27, 29 et 31 |
 
 Une campagne se ferme donc par deux voies : le terminal, ou la mort définitive. Dans les deux cas elle ne repart plus et son bilan reste consultable, jusqu'à ce qu'une nouvelle campagne l'écrase.
 
@@ -79,19 +79,33 @@ Une campagne se ferme donc par deux voies : le terminal, ou la mort définitive.
 - Une sauvegarde de campagne ancienne en cours de sortie voit la horde démarrer dès le chargement.
 - « Nouvelle campagne » écrase une campagne close, bilan compris.
 
-## 5. Décisions du 12 décembre, à coder
+## 5. Décisions du 12 décembre, codées
 
-| Ticket | Décision | État |
-| --- | --- | --- |
-| BL-LORE-24 | Power Loader : attaques propres à l'engin, sans tir du pilote ; l'escouade tire autour | À faire |
-| BL-LORE-25 | Générateur principal : objet fixe de la base, points de vie persistants, attaqué par les ennemis, réparable ; détruit, il débloque le terminal | À faire |
-| BL-LORE-26 | Niveau d'alerte de campagne : monte avec le bruit et les pertes, baisse un peu après une sortie réussie, persiste ; au maximum, il débloque le terminal | À faire |
-| BL-LORE-27 | Sorties libres sans fin après la dixième sortie, de plus en plus dures | À faire |
+Toutes ces mécaniques sont des créations du jeu (ORI). Toutes les valeurs sont provisoires : aucune n'a été réglée en jeu.
+
+| Ticket | Décision | Module | Ce qui est codé |
+| --- | --- | --- | --- |
+| BL-LORE-24 | Power Loader : attaques propres à l'engin, sans tir du pilote ; l'escouade tire autour | `world-loader-combat.mjs` | Frappe des pinces : toutes les 0,7 s, portée 3,4 m, demi-plan avant, 60 points de dégâts à chaque contact de l'arc. Automatique dès qu'un contact est dans l'arc ; la touche de tir frappe aussi à vide |
+| BL-LORE-30 | Les améliorations de niveau s'appliquent à la frappe | `world-loader-combat.mjs` | Dégâts, cadence et portée de la frappe suivent les mêmes rangs que le tir à pied, dans la même proportion (+25 % de dégâts, −12 % d'intervalle, +13 % de portée par rang) |
+| BL-LORE-25 | Générateur principal : objet fixe, points de vie persistants, réparable ; détruit, il débloque le terminal | `world-generator.mjs` | Un seul générateur, près de la plateforme. 600 points de vie, reportés d'une sortie à l'autre. Réparation à pied : 2 unités de stock pour 150 points. Destruction définitive |
+| BL-LORE-28 | Le générateur est une cible de la horde et un obstacle | `world-generator.mjs`, `world-horde.mjs` | Un contact de horde sur quatre, à moins de 40 m du générateur, marche sur lui au lieu du Marine. Dégâts par seconde au contact : 2 (guerrier), 1 (facehugger), 6 (élite). Ni les contacts ni les personnages à pied ne le traversent |
+| BL-LORE-26 | Niveau d'alerte de campagne : bruit et pertes | `world-alert.mjs` | De 0 à 100. +1 par 20 s de bruit fort (15 au plus par sortie), +8 par équipier perdu, −5 après une sortie réussie. À 100, il débloque le terminal |
+| BL-LORE-27 | Sorties libres sans fin après la dixième sortie | `world-freeplay.mjs` | Bouton au bilan de la dixième sortie. Chaque sortie libre accomplie ajoute 5 contacts au plafond (110 au plus) et 0,05 à la cadence (×2 au plus). Une sortie perdue se rejoue au même rang |
+| BL-LORE-31 | Temps minimal en sortie libre | `world-freeplay.mjs` | L'extraction s'ouvre après 2 min à la première sortie libre, 15 s de plus à chaque sortie suivante, 5 min au plus. Le compte à rebours s'affiche à côté du titre de la sortie |
+| BL-LORE-29 | Au-delà du plafond : ennemis plus forts et élites plus fréquentes, en alternance | `world-freeplay.mjs`, `world-horde.mjs` | Une sortie sur deux : +8 % de points de vie et de dégâts pour tous les contacts. L'autre : 10 s de moins entre deux élites, jusqu'à une élite par minute ; ensuite seule la robustesse monte. Arrêt de la montée au rang 120 |
+
+Limites connues de ces lots :
+
+- Les véhicules traversent encore le générateur ; seuls les personnages à pied et la horde sont arrêtés.
+- Les contacts de la meute (hors horde) ne visent pas le générateur et ne savent pas le contourner proprement.
+- Les sorties libres n'entrent pas dans le journal des sorties. Le terminal n'est pas accessible après une sortie libre perdue.
+- L'ordre contextuel (touche X) n'a ni bouton tactile ni touche de manette.
+- Aucune de ces règles n'a été vue dans un navigateur.
 
 ## 6. Reste à faire
 
 1. Voir chaque écran dans un navigateur : cadres, écran de lancement, panneau de choix, jauge d'XP, terminal, bilan final.
-2. Créer un générateur principal de base et un niveau d'alerte de campagne, puis brancher les deux conditions.
+2. Régler en jeu les valeurs du générateur, de l'alerte, de la frappe du Power Loader et des sorties libres.
 3. Réécrire les textes des quatre bilans.
 4. Rejouer une partie complète pour Bishop et pour chacun des quatre héros.
 5. Équilibrer les dix sorties aux quatre difficultés.
