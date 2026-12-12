@@ -1,6 +1,6 @@
 import {readExpeditionPad,steerDialog} from "./expedition-pad.mjs";
 import {missionFrame,frameBanner,placeLabel} from "./mission-frame.mjs";
-import {bearingName,civilianReadout,convoyPrompt,defensePoints,driverPrompt,emergencyReadout,energyReadout,fieldPrompt,freightReadout,loaderTarget,logisticsPoints,orderName,passageReadout,pilotInstructions,roleName,roster,squadReadout,vehicleReadout} from "./expedition-briefing.mjs";
+import {bearingName,campaignReadout,civilianReadout,convoyPrompt,defensePoints,driverPrompt,emergencyReadout,energyReadout,fieldPrompt,freightReadout,loaderTarget,logisticsPoints,orderName,passageReadout,pilotInstructions,roleName,roster,squadReadout,vehicleReadout} from "./expedition-briefing.mjs";
 import {atDriverDock,interventionGoal,interventionHud,interventionMenu,interventionPoints,issueIntervention,renderIntervention,sectorPassage} from "./expedition-interventions.mjs";
 import {stretcherActive} from "./world-stretcher.mjs";
 import {fieldAlerts,renderFortifications,showSquadSection,squadTools} from "./expedition-support.mjs";
@@ -388,7 +388,7 @@ function squadHud(){
   const cargo=s.freight?freightReadout(s.freight,freightCount(s)):"";
   const passage=s.freight?passageReadout(s):"";
   const civilians=s.civilians?civilianReadout(civilianSummary(s)):"";
-  textAt("expedition-logistics",[crew,civilians&&"Civils · "+civilians,cargo,passage].filter(Boolean).join("\n"));
+  textAt("expedition-logistics",[crew,civilians&&"Civils · "+civilians,cargo,passage,campaignReadout(s)].filter(Boolean).join("\n"));
   textAt("squad-summary",crew);
   $("cargo-summary").hidden=$("passage-summary").hidden=!s.freight;
   textAt("cargo-summary",cargo);

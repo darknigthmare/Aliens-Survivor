@@ -4,6 +4,7 @@ import {bondStatus} from "./world-specialists.mjs";
 import {steerDialog} from "./expedition-pad.mjs";
 import {endingTerminal} from "./world-ending.mjs";
 import {drawEndingTerminal} from "./world-ending-art.mjs";
+import {generatorStatus} from "./world-generator.mjs";
 
 const get=id=>document.getElementById("base-"+id);
 const element=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;return el;};
@@ -59,6 +60,8 @@ export function commandConsole(onAction){
         " · Flancs G "+Math.floor(s.recovery.sides[v.kind].left)+" % / D "+Math.floor(s.recovery.sides[v.kind].right)+" %");
     }else if(room==="ops"){
       get("readout").textContent="Un seul soutien par sortie, choix définitif. Matériaux · "+s.defense.materials;
+      // BL-LORE-25 : état du générateur principal, réparable à pied sur place.
+      row("Générateur principal",generatorStatus(s));
     }else{
       const clinic=room==="clinic";
       get("readout").textContent=clinic?"Une perte est définitive. Relevez les équipiers à terre sur le terrain.":

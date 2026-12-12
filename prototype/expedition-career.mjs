@@ -5,6 +5,7 @@ import {reliefSummary,transferDuration,convoyCount} from "./world-relief.mjs";
 import {roleName} from "./expedition-briefing.mjs";
 import {steerDialog} from "./expedition-pad.mjs";
 import {interimReview,finalReview,endingTerminal} from "./world-ending.mjs";
+import {alertStatus} from "./world-alert.mjs";
 import {DEATH_MODES,CAMPAIGN_DIFFICULTIES,awaitingLaunch,campaignClosed,closureReason,progressionSummary} from "./world-progression.mjs";
 import {DEFAULT_DIFFICULTY} from "./difficulty.mjs";
 import {FREEPLAY_OFFER,canFreeplay,freeplayCard,freeplayPanel,freeplaySummary} from "./world-freeplay.mjs";
@@ -133,7 +134,7 @@ export function careerConsole(onAction){
     $("base").textContent=intro?"Préparer à la base":report?"Terminal de fin · Opérations":"Consulter la base";
     const closed=!final&&campaignClosed(s);
     $("death").hidden=!intro||!awaitingLaunch(s);
-    $("progress").textContent=[progressionSummary(s),s.frontier?freeplaySummary(s):""].filter(Boolean).join(" · ");
+    $("progress").textContent=[progressionSummary(s),alertStatus(s),s.frontier?freeplaySummary(s):""].filter(Boolean).join(" · ");
     $("free").hidden=!canFreeplay(s)||!!final||closed;
     $("free").textContent=s.freeplay?FREEPLAY_OFFER.next:FREEPLAY_OFFER.first;
     $("advance").hidden=!report||report.finished||!!final||closed;

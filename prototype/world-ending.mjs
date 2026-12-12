@@ -6,6 +6,8 @@
 // La clôture par le terminal est un motif de clôture à part entière, porté par
 // `s.ending`. Elle ne dépend d'aucun autre réglage de campagne.
 import {frontierEnding} from "./world-frontier.mjs";
+import {generatorDestroyed,inheritGenerator} from "./world-generator.mjs";
+import {alertMaxed,inheritAlert} from "./world-alert.mjs";
 
 // Dixième sortie : index de la dernière mission (MISSIONS.length-1).
 export const TENTH_STAGE=9;
@@ -17,9 +19,9 @@ export const ENDING_RULES=Object.freeze({validFloor:1,fullTeam:6});
 // débloque jamais le terminal. Aucun état de remplacement n'est simulé.
 export const ENDING_SOURCES=Object.freeze({
   tenth:"career.stage, frontier et result : dixième sortie accomplie",
-  base:null,
+  base:"generator.hp : générateur principal de la base à zéro (BL-LORE-25)",
   team:"career.roster (lost, injured) et squad.members (recruited, hp)",
-  alert:null
+  alert:"alert.level : niveau d’alerte de campagne au maximum (BL-LORE-26)"
 });
 export const ENDING_CAUSES=Object.freeze({
   tenth:"Dixième sortie accomplie",
@@ -68,9 +70,9 @@ export function endingFacts(s){
   if(!s?.career||!s.squad)return null;
   return {
     tenth:!!s.frontier&&s.career.stage===TENTH_STAGE&&s.result==="complete",
-    base:null,
+    base:generatorDestroyed(s),
     team:validCrew(s)<=ENDING_RULES.validFloor,
-    alert:null
+    alert:alertMaxed(s)
   };
 }
 
@@ -88,8 +90,12 @@ export function latchEnding(s){
   const reason=endingReason(endingFacts(s));
   if(reason&&reason!=="tenth")s.ending={version:1,unlocked:reason,closed:null};
 }
+// Les états de campagne qui portent une condition du terminal suivent la
+// sauvegarde au changement de sortie, avec le verrou déjà acquis.
 export function inheritEnding(s,next){
   if(s.ending&&!s.ending.closed)next.ending=structuredClone(s.ending);
+  inheritGenerator(s,next);
+  inheritAlert(s,next);
 }
 export function endingUnlocked(s){
   if(!s?.career)return "";

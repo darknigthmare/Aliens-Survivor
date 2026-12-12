@@ -34,6 +34,8 @@ import {nearbyChest,openChest,validChestContext} from "./world-rewards.mjs";
 import {worldContacts,damageWorldContact} from "./world-contacts.mjs";
 import {validEnding,latchEnding} from "./world-ending.mjs";
 import {validFreeplay} from "./world-freeplay.mjs";
+import {restoreGenerator,stepGenerator,nearbyGenerator,generatorAction} from "./world-generator.mjs";
+import {restoreAlert,stepAlert} from "./world-alert.mjs";
 
 const RADIUS = 0.43;
 export const WARRIOR_METRES_PER_PIXEL = .048;
@@ -249,7 +251,7 @@ export function decodeWorld(text, world) {
      !validFrontier(s,gridReserves(s)))return null;
   if(!restoreWorks(world,s,pre141)||!restoreColony(world,s,pre141)||!restoreMedevac(world,s,pre141)||
      !restoreConvoy(world,s,pre141))return null;
-  if(!validEnding(s)||!validFreeplay(s))return null;
+  if(!restoreGenerator(world,s)||!restoreAlert(world,s)||!validEnding(s)||!validFreeplay(s))return null;
   s.responseVersion=141;
   s.frontierVersion=140;
   s.reliefVersion=139;
@@ -348,6 +350,8 @@ export function nearbyAction(world,s) {
     if(bay)choices.push(bay);
     const building=s.colony&&nearbyColony(world,s);
     if(building)choices.push(building);
+    const main=s.career&&nearbyGenerator(world,s);
+    if(main)choices.push(main);
   }
   if(s.frontier&&s.seat<0){
     const radio=nearbyFrontier(s);
@@ -399,6 +403,7 @@ export function interact(world,s) {
   if(action?.type==="colony")return colonyAction(world,s,action.id);
   if(action?.type==="stretcher")return stretcherAction(world,s,action.id,action.memberId);
   if(action?.type==="grid")return gridAction(world,s,action.id);
+  if(action?.type==="generator")return generatorAction(world,s);
   if(stretcherActive(s)&&["portal","extract","hordeExtract"].includes(action?.type))return "Terminez ou interrompez le portage.";
   if(action?.type==="frontier")return frontierAction(s);
   if(action?.type==="recovery")return recoveryAction(world,s,action.id);
@@ -714,6 +719,8 @@ export function stepWorld(world,s,input,dt) {
   if(s.relief&&!s.medevac?.carrier&&s.result==="playing")stepConvoy(s,dt);
   if(world.horde&&s.result==="lost")s.horde.hold=0;
   if(s.base&&s.result==="playing")stepBase(world,s);
+  if(s.career&&s.result==="playing")stepGenerator(world,s,dt);
+  if(s.career&&s.result==="playing")stepAlert(s,dt);
   if(s.career&&s.result==="playing")latchEnding(s);
   if (s.result==="playing") advanceOperations(world,s,dt);
   if (s.result==="playing") advanceTracker(s,dt);
