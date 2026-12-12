@@ -12,6 +12,7 @@ export {CHAPTERS,chapterForMission,chapterUnlocked,missionAccess,profileAccessRe
 // Profil local : crédits de réquisition, réquisitions permanentes remboursables, déblocages par succès.
 // Aucun serveur, aucune monnaie premium. Les valeurs sont des réglages de prototype.
 
+import {ARCHETYPE_UNLOCKS,archetypeUnlocks,archetypeLockMission} from "./archetypes-v142.mjs";
 export const PROFILE_KEY = "aliens-survivor-profile-v1";
 export const PROFILE_BACKUP_KEY = PROFILE_KEY + ".backup";
 export const PROFILE_VERSION = 4;
@@ -77,6 +78,8 @@ export const UNLOCKS = Object.freeze([
   {id: "crew:spunkmeyer", label: "Spunkmeyer", condition: "Ouvrir 5 caisses en une partie"},
   {id: "crew:wierzbowski", label: "Wierzbowski", condition: "Survivre 15 min en Survie"},
   {id: "crew:crowe", label: "Crowe", condition: "Détruire 25 œufs en une partie"},
+  // BL-LORE-22 : archétypes (archetypes-v142.mjs), conditions ORIGINALES.
+  ...ARCHETYPE_UNLOCKS,
   // v1.24 : directives (22 §5), débloquées par succès.
   ...DIRECTIVES.map(d => ({id: "directive:" + d.id, label: "Directive · " + d.label, condition: d.unlock}))
 ]);
@@ -245,6 +248,7 @@ export function earnedUnlocks(s) {
   if ((s.stats?.crates ?? 0) >= 5) got.push("crew:spunkmeyer");
   if (metaRun && s.tick >= 900 * 60) got.push("crew:wierzbowski");
   if ((s.stats?.eggs ?? 0) >= 25) got.push("crew:crowe");
+  got.push(...archetypeUnlocks(s)); // BL-LORE-22
   if (s.p.level >= 20) got.push("weapon:weapon_m56");
   if ((s.stats?.burnedEggs ?? 0) >= 30) got.push("weapon:weapon_m240");
   if (usesDoorPressure(s.missionId) && s.sasDefense?.bestTicks===SAS_DEFENSE.ticks) got.push("weapon:weapon_sentry");
@@ -310,7 +314,7 @@ export function isUnlocked(profile, id) { return profile.unlocks.includes(id); }
 // et synthétiques ajoutés en v1.25 n'en ont pas encore et restent disponibles d'office (158 §5).
 export function crewLocked(profile, missionId, crewId) {
   if(crewId==="rain_carradine")return !rainUnlocked(profile);
-  return LOCKED_MISSIONS.has(missionId) && UNLOCK_IDS.has("crew:" + crewId) && !isUnlocked(profile, "crew:" + crewId);
+  return (LOCKED_MISSIONS.has(missionId) || archetypeLockMission(crewId, missionId)) && UNLOCK_IDS.has("crew:" + crewId) && !isUnlocked(profile, "crew:" + crewId);
 }
 export function weaponLocked(profile, missionId, weaponId) {
   const id = "weapon:" + weaponId;

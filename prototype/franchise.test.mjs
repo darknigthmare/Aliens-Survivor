@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import {create, step, choose, addEnemy, equipWeapon, upgradeOffers, useHeroAbility, isEnemyConcealed, WEAPON_DEFS, MISSION_DEFS, TICK} from "./core.mjs";
 import {serializeRun, restoreRun} from "./save.mjs";
+import {FACTION_IDS} from "./archetypes-v142.mjs";
 import {ROSTER, ROSTER_IDS, ROSTER_STATS, FILM_SURVIVALS, FILM_MISSIONS, ARCHIVE_ROSTER, archiveRosterType, filmTypes, rosterHurtFactor} from "./franchise-roster.mjs";
 import {NEW_WEAPON_DEFS, WEAPON_SOURCES, CREW_SOURCES, FILM_STARTERS} from "./franchise-arsenal.mjs";
 import {HERO_DEFS, USCM_CLASSES, heroActive, heroSpeedFactor, heroDamageTakenFactor, heroIntervalFactor, heroEnemySpeedFactor, heroDamageFactor, heroXpFactor, heroReloadFactor, heroBlastFactor} from "./heroes.mjs";
@@ -313,7 +314,8 @@ test("Archives : la simulation mêle les ennemis de la franchise après 45 s, bo
     for (const e of s.enemies) if (e.type.startsWith("fr_")) seen.add(e.type);
   }
   assert.ok(seen.size >= 3, [...seen].join(","));
-  assert.ok([...seen].every(t => ROSTER_IDS.includes(t)));
+  // BL-LORE-22 : les Archives admettent aussi les factions humaines par rôle (archetypes-v142.mjs).
+  assert.ok([...seen].every(t => ROSTER_IDS.includes(t) || FACTION_IDS.includes(t)), [...seen].join(","));
   // Tirage lourd (boss de film) : 4 % des tirages de la simulation seulement.
   let heavy = 0;
   for (let i = 0; i < 2000; i++) if (!ARCHIVE_ROSTER.includes(archiveRosterType((i * 7919 % 2000) / 2000, (i * 104729 % 2000) / 2000))) heavy++;

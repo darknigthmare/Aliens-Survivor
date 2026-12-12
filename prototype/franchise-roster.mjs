@@ -118,14 +118,18 @@ export const ROSTER = Object.freeze([
 // ALL_ROSTER ajoute les castes v1.42 : toute recherche par id, statistique et dessin les voit.
 export const ALL_ROSTER = Object.freeze([...ROSTER, ...CASTES]);
 export const ALL_ROSTER_IDS = Object.freeze([...ROSTER.map(r => r.id), ...CASTE_IDS]);
-export const ROSTER_BY_ID = Object.freeze(Object.fromEntries(ALL_ROSTER.map(r => [r.id, r])));
+// BL-LORE-22 : les factions humaines par rôle (archetypes-v142.mjs) partagent le comportement, les statistiques
+// et le dessin du registre, sans entrer dans ROSTER, ROSTER_IDS ni ALL_ROSTER (tirages inchangés).
+const WITH_FACTIONS = Object.freeze([...ALL_ROSTER, ...FACTION_ROSTER]);
+export const ROSTER_BY_ID = Object.freeze(Object.fromEntries(WITH_FACTIONS.map(r => [r.id, r])));
 import {stepSquad} from "./human-squad.mjs";
+import {FACTION_ROSTER} from "./archetypes-v142.mjs";
 export const ROSTER_IDS = Object.freeze(ROSTER.map(r => r.id));
 export const isRoster = type => Object.hasOwn(ROSTER_BY_ID, type);
 export const rosterFamily = type => ROSTER_BY_ID[type]?.family ?? null;
 
 // Statistiques fusionnées dans `stats` de core.mjs (mêmes clés que les ennemis existants).
-export const ROSTER_STATS = Object.freeze(Object.fromEntries(ALL_ROSTER.map(r => [r.id, Object.freeze({
+export const ROSTER_STATS = Object.freeze(Object.fromEntries(WITH_FACTIONS.map(r => [r.id, Object.freeze({
   hp: r.hp, r: r.r, speed: r.speed, damage: r.damage, xp: r.xp, family: r.family, archetype: r.archetype,
   ...(r.cloak || r.archetype === "stalker" ? {cloak: true} : {}), ...(r.guard ? {guard: true} : {})
 })])));
