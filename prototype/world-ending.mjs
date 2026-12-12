@@ -7,6 +7,7 @@
 // `s.ending`. Elle ne dépend d'aucun autre réglage de campagne.
 import {frontierEnding} from "./world-frontier.mjs";
 import {generatorDestroyed,inheritGenerator} from "./world-generator.mjs";
+import {alertMaxed,inheritAlert} from "./world-alert.mjs";
 
 // Dixième sortie : index de la dernière mission (MISSIONS.length-1).
 export const TENTH_STAGE=9;
@@ -20,7 +21,7 @@ export const ENDING_SOURCES=Object.freeze({
   tenth:"career.stage, frontier et result : dixième sortie accomplie",
   base:"generator.hp : générateur principal de la base à zéro (BL-LORE-25)",
   team:"career.roster (lost, injured) et squad.members (recruited, hp)",
-  alert:null
+  alert:"alert.level : niveau d’alerte de campagne au maximum (BL-LORE-26)"
 });
 export const ENDING_CAUSES=Object.freeze({
   tenth:"Dixième sortie accomplie",
@@ -71,7 +72,7 @@ export function endingFacts(s){
     tenth:!!s.frontier&&s.career.stage===TENTH_STAGE&&s.result==="complete",
     base:generatorDestroyed(s),
     team:validCrew(s)<=ENDING_RULES.validFloor,
-    alert:null
+    alert:alertMaxed(s)
   };
 }
 
@@ -94,6 +95,7 @@ export function latchEnding(s){
 export function inheritEnding(s,next){
   if(s.ending&&!s.ending.closed)next.ending=structuredClone(s.ending);
   inheritGenerator(s,next);
+  inheritAlert(s,next);
 }
 export function endingUnlocked(s){
   if(!s?.career)return "";

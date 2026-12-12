@@ -4,6 +4,7 @@ import {roles,bondStatus,personality} from "./world-specialists.mjs";
 import {defenseObstacles} from "./world-defense.mjs";
 import {packReadout} from "./world-pack.mjs";
 import {generatorReadout} from "./world-generator.mjs";
+import {alertReadout} from "./world-alert.mjs";
 import {heldCrate,stowedFreight,cargoName,isBlocker,blocksPassage,passageBlocked,PASSAGE} from "./world-freight.mjs";
 
 export const orderName={follow:"Suivre",hold:"Tenir",cover:"Couvrir",retreat:"Repli",move:"Point désigné",guard:"Garde",rally:"Rappel"};
@@ -11,9 +12,9 @@ export const roleName=Object.fromEntries(roles.map(role=>[role.role,role.label])
 export const roster=s=>(s.squad?.members??[]).filter(m=>!memberLost(s,m));
 
 // BL-LORE-25 et 26 — états de campagne qui portent le terminal de fin. Lignes
-// sobres : rien tant que le générateur principal est intact.
+// sobres : rien tant que le générateur principal est intact et l'alerte calme.
 export function campaignReadout(s){
-  return [generatorReadout(s)].filter(Boolean).join("\n");
+  return [generatorReadout(s),alertReadout(s)].filter(Boolean).join("\n");
 }
 
 export function emergencyReadout(s){

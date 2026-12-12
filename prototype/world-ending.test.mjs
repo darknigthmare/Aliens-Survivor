@@ -42,11 +42,11 @@ test("la décision est pure : une condition vraie suffit, une condition sans ét
   for(const id of ["tenth","base","team","alert"])assert.equal(endingReason({...none,[id]:true}),id);
   assert.equal(endingReason({tenth:false,base:null,team:false,alert:null}),"");
   assert.equal(endingReason({...none,team:true,alert:true}),"team");
-  // BL-LORE-25 : le générateur principal porte la condition « base ». Aucun
-  // état réel ne porte encore un niveau d'alerte.
-  assert.match(ENDING_SOURCES.base,/generator\.hp/);assert.equal(ENDING_SOURCES.alert,null);
+  // BL-LORE-25 et 26 : le générateur principal porte la condition « base »,
+  // le niveau d'alerte de campagne la condition « alert ».
+  assert.match(ENDING_SOURCES.base,/generator\.hp/);assert.match(ENDING_SOURCES.alert,/alert\.level/);
   const facts=endingFacts(startCareer(world));
-  assert.deepEqual(facts,{tenth:false,base:false,team:false,alert:null});
+  assert.deepEqual(facts,{tenth:false,base:false,team:false,alert:false});
 });
 
 test("une campagne neuve ne montre aucun terminal et ne porte aucun état de fin",()=>{
