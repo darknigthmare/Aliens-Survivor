@@ -38,6 +38,7 @@ import {sectorPlanFor,planOfSector} from "./film-sectors.mjs";
 import {filmLayoutFor,filmLayoutGrid} from "./film-layouts.mjs";
 import {ROSTER_STATS,isRoster,rosterRuntime,rosterConcealed,rosterHurtFactor,stepRoster,FILM_SURVIVALS,isFilmSurvival,filmType,filmBase,archiveRosterType,ROSTER_PREFIX} from "./franchise-roster.mjs";
 import {NEW_WEAPON_DEFS} from "./franchise-arsenal.mjs";
+import {factionSquadFor,spawnFactionSquad} from "./archetypes-v142.mjs";
 import {crewAllowedIn,weaponAllowedIn,starterWeapon} from "./survival.mjs";
 export const EGG_HATCH_TICKS = 75;
 export const HUGGER_MOTION = Object.freeze({
@@ -566,6 +567,18 @@ function spawn(s,type,extra={}){
   const v=safe[Math.floor(random(s)*safe.length)];
   if(type==="ori_hatchling_cluster")return addHatchlingCluster(s,v.x,v.y).length===3;
   const e=addEnemy(s,type,v.x,v.y);if(!e)return false;Object.assign(e,extra);return true;
+}
+// BL-LORE-22 : le chef naît sur un point de horde, ses équipiers à 30 px de lui, en vue directe.
+function spawnSquad(s,squadId){
+  return spawnFactionSquad(squadId,
+    type=>spawn(s,type)&&s.enemies.at(-1)?.type===type?s.enemies.at(-1):null,
+    (type,leader,k)=>{
+      for(let j=0;j<8;j++){
+        const q=(k*3+j)*Math.PI/4,x=leader.x+Math.cos(q)*30,y=leader.y+Math.sin(q)*30;
+        if(s.enemies.length<enemyCap(s.missionId)-1&&fits(s.grid,x,y,stats[type].r)&&clearLine(s.grid,leader,{x,y}))return !!addEnemy(s,type,x,y);
+      }
+      return false;
+    });
 }
 export const needed=p=>8+6*(p.level-1)+Math.max(0,p.level-3)*4;
 export const longCurve=missionId=>isHunt(missionId)||isSurvival(missionId)||missionId===QUEEN_OPERATION||missionId===BETTY_MISSION;
@@ -1812,10 +1825,15 @@ export function step(s,input={}){
     const eggsLive=Math.floor(s.enemies.filter(e=>e.type==="egg"&&!e.dead).length/eggCapFactor(s));
     // v1.25 : Survie de film = horde du film ; Archives = simulation mixte avec le registre de la franchise.
     const archiveRoll=s.missionId==="mission_salvage"&&seconds>45?difficultyRoll(s,random(s)):1;
+    let archiveRolls=null;
     const kind=isFilmSurvival(s.missionId)?filmType(s.missionId,seconds,roll,eggsLive,eggCap(seconds,longRun)):
       singleContinuity(s.missionId)?f86Type(seconds,roll,eggsLive,alarm,longRun):
-      archiveRoll<.3?archiveRosterType(random(s),random(s)):type;
+      archiveRoll<.3?archiveRosterType(...(archiveRolls=[random(s),random(s)])):type;
+    // BL-LORE-22 : dans les Archives (cadre « Simulation »), une part des tirages du registre fait naître une
+    // escouade de faction humaine (archetypes-v142.mjs). Mêmes deux tirages : la suite aléatoire est inchangée.
+    const squad=archiveRolls?factionSquadFor(s.missionId,archiveRolls[0],archiveRolls[1]):null;
     if(s.enemies.length>=enemyCap(s.missionId)-1){}
+    else if(squad)spawnSquad(s,squad);
     else if(!longRun)spawn(s,kind);
     else survivalSpawn(s,kind,seconds);
     const interval=Math.max(1,Math.round((longRun?survivalSpawnInterval(seconds,timeline):Math.max(22,100-Math.floor(seconds/4)))/(spawnFactor(s)*difficultyOf(s).spawn)));
