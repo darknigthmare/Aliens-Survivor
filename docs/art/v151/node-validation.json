@@ -1,0 +1,41 @@
+{
+  "command": "node --test prototype/*.test.mjs",
+  "files": 182,
+  "exitCode": 0,
+  "seconds": 96.07,
+  "metrics": {
+    "tests": 1757,
+    "pass": 1757,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "tail": [
+    "✔ parking, rotation and cancel leave the load on its original machine without duplicating it (2.91004ms)",
+    "✔ the gantry cancels if its operator leaves and cannot tick behind a choice (1.710565ms)",
+    "✔ installed systems survive a failed deployment, a suspended load goes back into its cradle (273.899033ms)",
+    "✔ art tracks the loaded attachment in eight headings, clips distant bays and freezes decorative motion (6.802081ms)",
+    "ℹ tests 1757",
+    "ℹ suites 0",
+    "ℹ pass 1757",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ todo 0",
+    "ℹ duration_ms 95964.025163"
+  ],
+  "priorRun": {
+    "exitCode": 1,
+    "seconds": 96.53,
+    "metrics": {
+      "tests": 1757,
+      "pass": 1756,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "failure": "data/dossier-fiches.v143.json retained a different Guardian title from the current generated code. Only this JSON title was synchronized to the existing code."
+  }
+}

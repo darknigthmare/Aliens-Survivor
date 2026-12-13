@@ -1,0 +1,542 @@
+{
+  "version": 151,
+  "date": "2026-12-13",
+  "scope": "Source-specific three-quarter views for six existing Covenant, Auriga and Fireteam Elite subjects; runtime routing and mission access corrections.",
+  "referencePolicy": "Source images inspected locally. Repository holds source URLs/hashes and exact prompts, not downloaded source photographs. Selected generated PNG bytes unchanged.",
+  "referenceCatalog": {
+    "pages": [
+      {
+        "subjectId": "fr_praetorian",
+        "url": "https://www.ign.com/articles/aliens-fireteam-meet-6-new-xenomorph-types-ign-first",
+        "type": "official_developer_in_engine_promotion",
+        "note": "Official Cold Iron in-engine render distributed through IGN First in March 2021; downloaded from the attributed AVPGalaxy relay. Original IGN page unavailable to web retrieval."
+      },
+      {
+        "subjectId": "fr_praetorian",
+        "url": "https://www.avpgalaxy.net/2021/03/09/our-first-look-at-six-types-of-xenomorphs-in-aliens-fireteam/",
+        "type": "relay_of_primary_official_promo",
+        "note": "HTML retrieved; links IGN First and explicitly labels the selected image Praetorian. The primary visual is the official render; no gameplay prose used."
+      },
+      {
+        "subjectId": "fr_praetorian",
+        "url": "https://www.gamespot.com/articles/aliens-fireteam-elite-xenomorph-enemy-guide-every-type-and-how-to-kill-them/1100-6495612/",
+        "type": "released_game_screenshot_host",
+        "note": "The central pale-crested enemy is captioned Xenomorph Praetorian. The capture crosschecks its final 2021 appearance; no balance claims used."
+      },
+      {
+        "subjectId": "fr_fte_synth_guardian",
+        "url": "https://www.avpgalaxy.net/2021/07/30/exclusive-field-intel-on-synthetic-pathogen-enemies-in-aliens-fireteam-elite/",
+        "type": "relay_of_primary_official_promo",
+        "note": "2021 promotional formation credited to Cold Iron / 20th Century. Only the second-from-left rifle combat unit is used. Historical Guardian ID preserved; exact Guardian nomenclature unverified."
+      },
+      {
+        "subjectId": "fr_fte_synth_guardian",
+        "url": "https://www.avpcentral.com/combat-androids",
+        "type": "larger_copy_of_primary_official_promo",
+        "note": "The same Cold Iron formation at 1150×750, not a second independent view. Image evidence only; no secondary timeline claims used."
+      },
+      {
+        "subjectId": "fr_bloodburster",
+        "url": "https://vfxblog.com/2017/06/09/practical-creature-effects-alien-covenant/",
+        "type": "primary_creator_interview_with_production_photographs",
+        "note": "Adam Johansen of Odd Studio. Actual juvenile Neomorph puppet, separate from the thin miniature xenomorph."
+      },
+      {
+        "subjectId": "fr_bloodburster",
+        "url": "https://store.necaonline.com/blogs/news/massive-photo-gallery-alien-covenant-products-revealed-1",
+        "type": "licensed_manufacturer_product_gallery",
+        "note": "Only small crouching juvenile at right of Creature Pack2 used; larger infant and tiny standing xenomorph are distinct stages/species."
+      },
+      {
+        "subjectId": "fr_f97_facehugger",
+        "url": "https://www.avpgalaxy.net/alien-movies/alien-life-cycle/facehugger/",
+        "type": "secondary_host_of_primary_production_image_and_film_frame"
+      },
+      {
+        "subjectId": "fr_f97_facehugger",
+        "url": "https://www.avpgalaxy.net/website/interviews/alec-gillis-tom-woodruff-2/",
+        "type": "primary_creator_interview"
+      },
+      {
+        "subjectId": "fr_f97_chestburster",
+        "url": "https://www.sciencefictionarchives.com/fr/collections/74/chestburster-alien-original",
+        "type": "screen_used_prop_collection"
+      },
+      {
+        "subjectId": "fr_f97_chestburster",
+        "url": "https://www.avpgalaxy.net/alien-movies/alien-life-cycle/chestburster/",
+        "type": "secondary_host_of_primary_film_frame"
+      }
+    ],
+    "images": [
+      {
+        "filename": "fte_praetorian_ign.jpg",
+        "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2021/03/aliens-fireteam-xeno-03.jpg",
+        "sha256": "df736825284311f9e55205487b2566bbd1871be01c06ed76213962813cea11ee",
+        "bytes": 119664,
+        "inspected": true,
+        "subjectId": "fr_praetorian"
+      },
+      {
+        "filename": "fte_praetorian_game.jpg",
+        "url": "https://www.gamespot.com/wp-content/uploads/original/1601/16018044/3872003-afexenos(3).jpg",
+        "sha256": "32320c21e1d783d31d291f28be033f2f013b2fd17e1604069ddca02033ddbc36",
+        "bytes": 106961,
+        "inspected": true,
+        "subjectId": "fr_praetorian"
+      },
+      {
+        "filename": "fte_synth_formation.jpg",
+        "url": "https://www.avpcentral.com/images/combat-androids/aliens-fireteam-elite-security-synthetics.jpg",
+        "sha256": "69a1b512379114294e6bed3c571e6912322bdf669aca1704905bac78c22391b0",
+        "bytes": 109573,
+        "inspected": true,
+        "subjectId": "fr_fte_synth_guardian"
+      },
+      {
+        "filename": "fte_synth_preview.webp",
+        "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2021/07/fireteam-preview-01-701x394.webp",
+        "sha256": "b9f3ed44cd85a43c7d17c084637108f84ecd26d50794d72cc0571e9f1df3abc8",
+        "bytes": 29362,
+        "inspected": true,
+        "subjectId": "fr_fte_synth_guardian"
+      },
+      {
+        "filename": "bloodburster_practical.jpg",
+        "url": "https://vfxblog.com/wp-content/uploads/2017/06/neo-baby-puppet-paint-kala.jpg",
+        "bytes": 363886,
+        "sha256": "8a4a4b509b2d574b28fbb66a8cf01d3e6df5027186bee10ece02b71171d38aa5",
+        "inspected": true
+      },
+      {
+        "filename": "neca_Creature-Pack2.jpg",
+        "url": "https://necaonline.com/wp-content/uploads/2017/05/51660-Creature-Pack2.jpg",
+        "bytes": 749277,
+        "sha256": "fc924138f1ad8abf8f9b50c783c3296946a5b9fd1a0bf69378483ff3ef948352",
+        "inspected": true
+      },
+      {
+        "filename": "res_face_adi.jpg",
+        "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2022/05/facehugger-rez-adi.jpg",
+        "bytes": 439403,
+        "sha256": "c36fc53c660f9310da027e791a7e5a0d973d986a498a0838479f43155f0196f0",
+        "inspected": true,
+        "note": "ADI production workshop image relayed by AVPGalaxy; torso sculpture, limbs not mounted."
+      },
+      {
+        "filename": "auriga-facehugger-02.jpg",
+        "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2022/05/auriga-facehugger-02.jpg",
+        "bytes": 671239,
+        "sha256": "deeb7fd4f737296612b1307e4767fbdceb225ed719d61e77c1d52d652ab2416e",
+        "inspected": true,
+        "note": "Released film frame: dorsal body and legs during Ripley grapple, partial occlusion and motion blur."
+      },
+      {
+        "filename": "res_chest_archive.jpg",
+        "url": "https://www.sciencefictionarchives.com/images/uploads/objectitemPicture/439/picture/544a_845x485p.jpg",
+        "bytes": 99789,
+        "sha256": "ac069e6079cc90c5eb1afbd8a4d49abc387164f08a554182656887da8ea03f92",
+        "inspected": true,
+        "note": "Collector photograph of screen-used Purvis Chestburster; rear body incomplete and mounted on rods."
+      },
+      {
+        "filename": "rez-chestburster.jpg",
+        "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2022/05/rez-chestburster.jpg",
+        "bytes": 770637,
+        "sha256": "d5a12f767f763f3afb19bcd35729d97550e43356987f9b8637e5ba00b7b49dbd",
+        "inspected": true,
+        "note": "Released film Purvis creature head; full tail not shown."
+      }
+    ]
+  },
+  "sourceCaveats": [
+    "Historical V145 chestburster source Propstore lot9347 depicts Wren bust with the creature explicitly absent; it is not used as a visual input in V151.",
+    "Primary creator photography and released-film images take priority over historical generated sprites; full measured turnarounds are unavailable."
+  ],
+  "attempts": [
+    {
+      "attemptId": "fr_praetorian__three_quarter_east:1",
+      "targetId": "fr_praetorian__three_quarter_east",
+      "subjectId": "fr_praetorian",
+      "projection": "three-quarter",
+      "kind": "initial",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: stylized-concept.\nAsset type: one individual transparent HD sprite for Aliens: Survivor, subject fr_praetorian from the ORIGINAL Aliens: Fireteam Elite (2021).\nPrimary request: reconstruct this exact FTE Praetorian as a single whole-body creature, orthographic three-quarter game view from about 35 degrees above the ground, facing screen-right/east with the front and near side visible.\nInput images: image 1 is the official Cold Iron in-engine Praetorian promotional render distributed in the March 2021 IGN First reveal, authority for anatomy and materials. Image 2 is a screenshot of the shipped 2021 game showing the same Praetorian from the front; only the central pale-crested creature is relevant, not the foreground Runner or Marine.\nSubject: match the broad elongated armored head crest with its sculpted recesses, layered pale silver bone edges, central raised ridge and paired rear prongs; black/gunmetal biomechanical neck and ribbed torso with the yellow-green illuminated gaps seen in the reference; two long clawed arms, two powerful digitigrade legs, dorsal tube pairs, and a long thin segmented tail with a small sharp terminal blade. Preserve the FTE model proportions and distinctive crest. Do not mix in a Dark Descent or AVP Praetorian.\nPose: balanced grounded advancing-ready stance on the two feet, torso leaning slightly forward, arms lowered ahead of the knees. All hands, feet and complete gently curved tail visible with natural separation. The tail sweeps back to screen-left and fits the canvas.\nStyle: highly detailed restrained 2D game illustration with clean silhouette and realistic biomechanical material, readable at a small game scale. Neutral diffuse light with subdued cool highlights; retain the reference yellow-green chest accents without a neon aura.\nComposition: a single creature centered in a landscape frame with at least 6 percent clear margin around every extremity. Both the top of the head crest and the near side of the torso must be visible. No extreme foreshortening.\nBackground: fully transparent RGBA. No floor, shadow oval, scene, text, logo, frame, watermark, UI, other characters, weapons or effects. One static pose only.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "fte_praetorian_ign.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "fte_praetorian_game.jpg",
+          "kind": "reference"
+        }
+      ],
+      "outcome": "blocked",
+      "qa": {
+        "reviewStatus": "no_image",
+        "note": "Actual moderation refusal: no output PNG, no retry."
+      },
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID efee0656-3264-40c2-b618-dfa40dfd3e3b.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "requestId": "efee0656-3264-40c2-b618-dfa40dfd3e3b"
+    },
+    {
+      "attemptId": "fr_fte_synth_guardian__three_quarter_east:1",
+      "targetId": "fr_fte_synth_guardian__three_quarter_east",
+      "subjectId": "fr_fte_synth_guardian",
+      "projection": "three-quarter",
+      "kind": "initial",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: stylized-concept.\nAsset type: one individual transparent HD enemy sprite for the fan game Aliens: Survivor; internal stable ID fr_fte_synth_guardian.\nPrimary request: create the rifle-equipped Weyland-Yutani combat Synth Guard from Aliens: Fireteam Elite (2021), as shown SECOND FROM THE LEFT in the attached official promotional formation, in an orthographic three-quarter game view approximately 35 degrees above ground, facing screen-right/east.\nInput images: image 1 is the larger copy of the Cold Iron promotional render relayed by AvP Central; image 2 is the 2021 press copy with game branding relayed by AVPGalaxy. They show the SAME image and are not different outfits. Reconstruct only the second android from the left with its rifle, not the lightly armored leftmost unit, the red-eyed center unit or the giant heavy on the right.\nSubject: bald pale gray artificial humanoid face and stern expression, smooth segmented scalp details, no helmet or hat. Off-white worn hard armor over a charcoal olive-black fabric undersuit. Exact broad white chest plate and small dark Weyland-Yutani geometric chest emblem, high collar, white upward shoulder plates, white forearm guards, angular front pelvis plate, tall white shin/knee guards and black boots. Preserve the reference human proportions and functional protective layering; this is a regular-sized combat android, not an oversized powered suit.\nEquipment: one pale gray L36-style science-fiction assault rifle matching the reference silhouette with long rectangular body and top carry-frame, dark elongated barrel and cylindrical muzzle, dark inset hardware. Right hand on the rear firing grip, left hand supporting the fore-end. Keep both hands anatomically clear and visible. Hold the weapon aimed moderately forward to the right, no muzzle flash. No shield, axe, sniper scope, extra weapon, backpack cannon, cape, cap or glowing red eyes.\nPose and perspective: complete body, standing alert with one foot slightly ahead, both boots grounded on an implied flat floor; upper front chest, near side and top of bald head/shoulder armor visible in a genuine elevated three-quarter view. The whole figure and entire rifle stay inside the frame with at least 6 percent clear margin.\nStyle: coherent realistic painted 2D game sprite, fine restrained surface detail, subtle wear and neutral diffuse lighting; silhouette legible at gameplay size. Preserve costume shape and relative limb proportions. No redesign or embellishment.\nBackground: fully transparent RGBA with no floor, cast shadow, text, logo caption, UI, border, watermark, extra character, particles or scenery. Exactly one isolated whole-body static pose.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "fte_synth_formation.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "fte_synth_preview.webp",
+          "kind": "reference"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "reviewStatus": "completed",
+        "decision": "select_review_pending",
+        "observations": [
+          "One full-body elevated three-quarter rifle synth matches the second-from-left unit of the 2021 official promotional formation.",
+          "White chest, collar, shoulder, forearm, pelvis and shin plates over a dark green-gray fabric suit; bald pale face; both hands hold one rifle; boots and muzzle stay inside frame.",
+          "RGBA alpha range0–254; inspect nativeCanvas composite before concluding from RGB halo.",
+          "Light and dark native Canvas composites inspected: clean actual alpha, no background retained."
+        ],
+        "limitations": [
+          "Single official formation render is supplied in two hosted resolutions, not independent camera views.",
+          "Internal Guardian ID retained; visual reference is rifle combat Synth Guard, not a separately authenticated Guardian caste or Containment Synth.",
+          "Exact seams, face/scalp etching, emblem and rifle details remain reconstructed; no 1:1 certification.",
+          "Camera elevation35degrees requested not measured; one static pose only.",
+          "Weapon/right-hand trigger and asymmetrical gear prohibit west mirror."
+        ]
+      },
+      "output": {
+        "originalFile": "exec-6ae53c63-394f-4120-9b3d-9a67d0eab0f8.png",
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          106,
+          32,
+          947,
+          1497
+        ],
+        "alphaCounts": {
+          "zero": 1092386,
+          "low1to31": 21515,
+          "atLeast32": 458963
+        },
+        "sha256": "f469d2d590ae81f10eb13b44221b9c08d42284a2dca195064c5d35c68b3c7a81",
+        "bytes": 1804671,
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/enemies/individual_v151/fr_fte_synth_guardian__three_quarter_east.png"
+      }
+    },
+    {
+      "attemptId": "fr_bloodburster__three_quarter_east:1",
+      "targetId": "fr_bloodburster__three_quarter_east",
+      "subjectId": "fr_bloodburster",
+      "projection": "three-quarter",
+      "kind": "initial",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one individual transparent HD game sprite for Aliens: Survivor. Create the juvenile Neomorph / Bloodburster from Alien: Covenant (2017), using the supplied production puppet and licensed figure photographs as anatomical references. Image 1 is the actual pale juvenile puppet: prioritize its swollen curved cranium, slight eyeless face, slender ribcage, four thin articulated limbs, two prominent pointed shoulder/back spines, smaller lower spinal points, and long slender tapering tail. In image 2 use ONLY the small crouching juvenile at the far right; the large juvenile and the tiny standing xenomorph are different stages/species and must not be copied. Draw a new complete three-quarter view with an orthographic camera elevated about 35 degrees above the ground. Head and chest face screen-right, ground contact clearly readable, all four limbs and entire curved tail contained with generous transparent margins. Maintain the small juvenile's proportions and ivory, subtly translucent gray-white skin with delicate ribs, tendons and claws. Calm crouched locomotion-ready pose, neutral studio lighting, realistic painted game art, fine readable detail. Isolated organism, no human, props, floor, shadow card, labels, frame, text, logo or scene. No birth sequence or wounds. Real transparent background; one creature only.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "bloodburster_practical.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "neca_Creature-Pack2.jpg",
+          "kind": "reference"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "reviewStatus": "completed",
+        "decision": "select_review_pending",
+        "report": "docs/art/v151/independent-art-review.json",
+        "note": "Retained with independent visual review and explicit anatomical/material reconstruction limits."
+      },
+      "output": {
+        "originalFile": "exec-8d851887-e2b9-4bbc-88e6-4605a80ce12b.png",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          72,
+          147,
+          1436,
+          861
+        ],
+        "alphaCounts": {
+          "zero": 1320719,
+          "low1to31": 41789,
+          "atLeast32": 210356
+        },
+        "sha256": "cbae7cdad9850ecbf67f66915951da9428d693c76d6409ed9dbc6b6595152a69",
+        "bytes": 1484033,
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/enemies/individual_v151/fr_bloodburster__three_quarter_east.png"
+      }
+    },
+    {
+      "attemptId": "fr_f97_facehugger__three_quarter_east:1",
+      "targetId": "fr_f97_facehugger__three_quarter_east",
+      "subjectId": "fr_f97_facehugger",
+      "projection": "three-quarter",
+      "kind": "initial",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: a single transparent HD enemy sprite for Aliens: Survivor. Create the Facehugger from Alien Resurrection (1997) as one complete isolated creature in a new three-quarter orthographic view, camera about 35 degrees above the ground, crawling toward screen-right. Reference image 1 shows ADI's actual Resurrection body sculpture and is authoritative for the deeply layered central dorsal ridges, joint sockets and two rounded breathing sacs. Reference image 2 is a frame from the film and supports the pale beige skin, body proportions and long finger-like limbs. Draw exactly eight articulated walking limbs in four bilateral pairs attached along the body's sides, with a natural lateral crawling stance and distinguishable ground contacts. One long segmented tail emerges behind the sacs and curves back toward screen-left, fully contained. Preserve the flattened compact body, pale bone-beige leathery surface, folded tendons and source-specific raised dorsal relief. Realistic 2D game painting with neutral studio lighting and subtle soft highlights. Whole body, all eight fingertips and complete tail inside generous margins. Single creature on genuinely transparent background. No human, scene, egg, props, floor, labels, logo or text; no attack on a person. The output must show a new grounded three-quarter pose, not a flat top-down fan of fingers.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "res_face_adi.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "auriga-facehugger-02.jpg",
+          "kind": "reference"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "reviewStatus": "rejected",
+        "decision": "correct_once",
+        "report": "docs/art/v151/independent-art-review.json",
+        "observations": [
+          "Four near legs but only three far limb paths can be distinguished; eight-limb anatomy is not verifiable.",
+          "Fleshy opening incorrectly faces forwards in an elevated dorsal view rather than sitting beneath the body."
+        ]
+      },
+      "output": {
+        "originalFile": "exec-b1cb63a4-cd4d-481b-b66c-8f6b6773f90c.png",
+        "dimensions": [
+          1774,
+          887
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          17,
+          97,
+          1762,
+          833
+        ],
+        "alphaCounts": {
+          "zero": 1053242,
+          "low1to31": 87544,
+          "atLeast32": 432752
+        },
+        "sha256": "e898d04fd337250121f880aa8d27110da550fecb530fc9eb3913a5a8e5a1e047",
+        "bytes": 1295539,
+        "disposition": "rejected_qa_not_exported"
+      }
+    },
+    {
+      "attemptId": "fr_f97_chestburster__three_quarter_east:1",
+      "targetId": "fr_f97_chestburster__three_quarter_east",
+      "subjectId": "fr_f97_chestburster",
+      "projection": "three-quarter",
+      "kind": "initial",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: a single transparent HD enemy sprite for Aliens: Survivor. Create the ordinary Chestburster of the Auriga / Purvis from Alien Resurrection (1997), as a complete isolated game creature in a new orthographic three-quarter view viewed about 35 degrees above the ground, facing screen-right. Image 1 is the actual screen-used prop in ScienceFictionArchives: prioritize its broad smooth rounded head, blunt muzzle, deep mouth opening and small irregular teeth. Image 2 is the matching Purvis creature in the released film; use its head and jaw contours only, not the surrounding scene or blood. Image 3 is the game's previous dorsal export, used only for continuity of a long tapered larval body, tiny forelimbs and curled tail; correct the head to the two film references. The portions of the prop not photographed require a restrained reconstruction: low ribbed elongated torso with exactly two small forelimbs, no hind legs, no large crest or adult dorsal tubes, a single segmented tapering tail curved toward screen-left. Low slithering-ready pose with the belly and tail grounded. Pale ivory-beige organic skin with warm muted creases and subtle wet highlights, realistic painted game-art detail. Include the whole tail, head and fingers with generous transparent margins. Single specimen, real transparent background; no humans, wounds, birth sequence, base, floor, labels, props, text or watermark.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "res_chest_archive.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "rez-chestburster.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "fr_f97_chestburster.png",
+          "kind": "historical_export",
+          "path": "assets/enemies/individual_v145/fr_f97_chestburster.png",
+          "sha256": "db256c4cee6a0b1f18b55d2cb725677ff9234fbbb25cf9864676fb0371bcbe0a"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "reviewStatus": "completed",
+        "decision": "select_review_pending",
+        "report": "docs/art/v151/independent-art-review.json",
+        "note": "Retained with independent visual review and explicit anatomical/material reconstruction limits."
+      },
+      "output": {
+        "originalFile": "exec-522fd855-3a6d-47ec-8719-08e15b0d6d71.png",
+        "dimensions": [
+          1774,
+          887
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          66,
+          221,
+          1657,
+          753
+        ],
+        "alphaCounts": {
+          "zero": 1071252,
+          "low1to31": 96340,
+          "atLeast32": 405946
+        },
+        "sha256": "7bc6ab329e34b26641a3554d2446b1861f5c58ac97b0fe6c477544fa306e6002",
+        "bytes": 1105927,
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/enemies/individual_v151/fr_f97_chestburster__three_quarter_east.png"
+      }
+    },
+    {
+      "attemptId": "fr_f97_facehugger__three_quarter_east:2",
+      "targetId": "fr_f97_facehugger__three_quarter_east",
+      "subjectId": "fr_f97_facehugger",
+      "projection": "three-quarter",
+      "kind": "correction",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: precise-object-edit. Edit target: image 1, the actual Facehugger game sprite just generated. Make ONLY an anatomy/readability correction while preserving its three-quarter elevated east-facing camera, beige body, ADI dorsal relief, two breathing sacs, exact general body scale, full segmented curved tail, realistic texture and transparent background. The target must have exactly eight walking limbs in four bilateral pairs: keep four near-side limbs, and expose four distinct far-side articulated limbs with four separate visible fingertips. Slightly fan the far legs away from each other so each complete limb trajectory from body attachment through the knuckles to its own ground contact can be counted. Do not duplicate toes or add a ninth limb. Move the exposed front-facing fleshy opening down onto the underside beneath the body so it is naturally hidden from this elevated dorsal view; no forward-facing mouth. Image 2 is the real ADI Resurrection torso sculpture and image 3 is the Resurrection film frame: these remain anatomical references for the source-specific dorsal ridges and sacs. Keep the whole creature and tail inside the image with transparent margins. No humans, scene, egg, floor, text, frame or watermark. Preserve genuine transparency; return one corrected creature.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "exec-b1cb63a4-cd4d-481b-b66c-8f6b6773f90c.png",
+          "kind": "generated_view"
+        },
+        {
+          "file": "res_face_adi.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "auriga-facehugger-02.jpg",
+          "kind": "reference"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "reviewStatus": "rejected",
+        "decision": "reject_qa_no_export",
+        "report": "docs/art/v151/independent-art-review.json",
+        "observations": [
+          "The front-facing opening is corrected, but only seven complete limb paths and tips can be identified: four near and three far.",
+          "A fourth far-side limb was not added. No complete eight-legged sprite is exported from V151."
+        ],
+        "furtherRetry": false
+      },
+      "output": {
+        "originalFile": "exec-c918a29c-e7ec-4e38-9422-180009bf1643.png",
+        "dimensions": [
+          1774,
+          887
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          19,
+          70,
+          1744,
+          845
+        ],
+        "alphaCounts": {
+          "zero": 505805,
+          "low1to31": 616408,
+          "atLeast32": 451325
+        },
+        "sha256": "cefa819da3a6e677b00d16f26e9fff6fdf313c6fc140aef0462e3a57c3ca5c9f",
+        "bytes": 2012909,
+        "disposition": "rejected_qa_not_exported"
+      }
+    }
+  ],
+  "plannedOutcomes": [
+    {
+      "id": "fr_bloodburster__three_quarter_east",
+      "subjectId": "fr_bloodburster",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v151/fr_bloodburster__three_quarter_east.png"
+    },
+    {
+      "id": "fr_f97_facehugger__three_quarter_east",
+      "subjectId": "fr_f97_facehugger",
+      "projection": "three-quarter",
+      "status": "qa_rejected",
+      "path": null
+    },
+    {
+      "id": "fr_f97_chestburster__three_quarter_east",
+      "subjectId": "fr_f97_chestburster",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v151/fr_f97_chestburster__three_quarter_east.png"
+    },
+    {
+      "id": "fr_praetorian__three_quarter_east",
+      "subjectId": "fr_praetorian",
+      "projection": "three-quarter",
+      "status": "generation_blocked",
+      "path": null
+    },
+    {
+      "id": "fr_fte_crusher__three_quarter_east",
+      "subjectId": "fr_fte_crusher",
+      "projection": "three-quarter",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "referenceGap": {
+        "reason": "The released-game screenshot confirms the FTE 2021 Crusher identity, but the body is obscured by the Marine and motion blur. No sufficiently detailed primary full-body image was obtained after checking official galleries and creator portfolios. Model-preview retrieval was unavailable. The historical dorsal itself has unverified headplate and short-tail proportions. No Praetorian, ACM, Dark Descent or sequel design was substituted; no generation request was made.",
+        "sourceUrls": [
+          "https://www.gamepressure.com/aliens-fireteam-elite/search/zdf32b",
+          "https://www.gamepressure.com/aliens-fireteam-elite/gfx/word/632463031.jpg",
+          "https://sfmlab.com/project/b51489f9-2275-4a75-a546-81a758dca245/"
+        ],
+        "missingEvidence": [
+          "A detailed primary full-body FTE 2021 Crusher view showing the headplate, limbs, dorsal mass and tail together; preferably corroborated by a second angle. The only inspected game image is small, blurred and partially hidden; the advertised model preview was unavailable."
+        ]
+      }
+    },
+    {
+      "id": "fr_fte_synth_guardian__three_quarter_east",
+      "subjectId": "fr_fte_synth_guardian",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v151/fr_fte_synth_guardian__three_quarter_east.png"
+    }
+  ],
+  "summary": {
+    "toolCalls": 6,
+    "generatedOutputs": 5,
+    "blockedOutputs": 1,
+    "selectedPngs": 3,
+    "supersededOutputs": 0,
+    "rejectedQaOutputs": 2,
+    "deferredViews": 0,
+    "referenceDeferredViews": 1
+  }
+}

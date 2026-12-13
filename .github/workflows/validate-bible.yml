@@ -655,3 +655,5 @@ jobs:
         run: python3 scripts/validate_individual_sprites_v149.py
       - name: Validate V150 film and Pathogen three-quarter views
         run: python3 scripts/validate_individual_sprites_v150.py
+      - name: Validate V151 creature views and routing
+        run: python3 scripts/validate_individual_sprites_v151.py

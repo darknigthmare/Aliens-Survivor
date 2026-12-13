@@ -1,0 +1,1416 @@
+{
+  "schemaVersion": 1,
+  "version": 151,
+  "createdAt": "2026-12-13T19:58:36.366957+00:00",
+  "baseCommit": "31d400c36410482add2179d607cb9025be2e3975",
+  "scope": "Read-only audit before V151 generation. Includes V122/V128 legacy refusals and V145–V150 journals; no generation or provider retry by this audit.",
+  "baseline": {
+    "entryCount": 176,
+    "uniquePathCount": 165,
+    "uniqueSubjectCount": 162,
+    "repositoryPngCount": 743,
+    "rosterDefinitionCount": 91,
+    "usableThreeQuarterEntries": 15,
+    "pngInventoryBasis": "All lowercase *.png files under assets at the V150 baseline HEAD."
+  },
+  "historicalBatchCounts": {
+    "145": {
+      "entryCount": 151,
+      "uniquePathCount": 141,
+      "uniqueSubjectCount": 151
+    },
+    "146": {
+      "entryCount": 5,
+      "uniquePathCount": 5,
+      "uniqueSubjectCount": 5,
+      "documentedGenerationSummary": {
+        "attempts": 10,
+        "imagesReturned": 8,
+        "selectedCreatureExports": 5,
+        "supersededOrRejectedImages": 3,
+        "blockedAttempts": 2,
+        "certified1to1Assets": 0,
+        "completeAnimationCycles": 0
+      }
+    },
+    "147": {
+      "entryCount": 8,
+      "uniquePathCount": 7,
+      "uniqueSubjectCount": 6,
+      "documentedGenerationSummary": {
+        "toolCalls": 16,
+        "generatedOutputs": 10,
+        "blockedOutputs": 6,
+        "selectedPngs": 7,
+        "supersededOutputs": 3,
+        "deferredViews": 2,
+        "aliasReuses": 1
+      }
+    },
+    "148": {
+      "entryCount": 4,
+      "uniquePathCount": 4,
+      "uniqueSubjectCount": 3,
+      "documentedGenerationSummary": {
+        "toolCalls": 10,
+        "generatedOutputs": 4,
+        "blockedOutputs": 6,
+        "selectedPngs": 4,
+        "supersededOutputs": 0,
+        "deferredViews": 2
+      }
+    },
+    "149": {
+      "entryCount": 2,
+      "uniquePathCount": 2,
+      "uniqueSubjectCount": 2,
+      "documentedGenerationSummary": {
+        "toolCalls": 7,
+        "generatedOutputs": 3,
+        "blockedOutputs": 4,
+        "selectedPngs": 2,
+        "supersededOutputs": 0,
+        "rejectedQaOutputs": 1,
+        "deferredViews": 0
+      }
+    },
+    "150": {
+      "entryCount": 6,
+      "uniquePathCount": 6,
+      "uniqueSubjectCount": 6,
+      "documentedGenerationSummary": {
+        "toolCalls": 7,
+        "generatedOutputs": 7,
+        "blockedOutputs": 0,
+        "selectedPngs": 6,
+        "supersededOutputs": 0,
+        "rejectedQaOutputs": 1,
+        "deferredViews": 0
+      }
+    }
+  },
+  "historicalFileSha256": {
+    "data/individual-sprites-v145.json": "0ab22fe7151b9358613de26cf6a64e01cdcc20d0a36fc3055a9e2b43f1d1eba6",
+    "prototype/individual-sprite-registry-v145.mjs": "01da2ac33ffc65d68084dc3fc3e13e5cecf0065dd9ecd36b2d34a30c1dd55228",
+    "data/art-runtime-reconciliation.v145.json": "67fd64fe698ad565bd3f56af59244d36f236585ba21d174d9fc2b5ba20e8e2c7",
+    "data/individual-sprite-coverage-v145.json": "3f56e5dcb62bf3e4bdfa8a76838896b76dcc77a79b4c7a2937fa42bd5fb4730c",
+    "data/individual-sprites-v146.json": "6a7480de385fa78e31899927032aee81af0ab4d6f42b1c55ae163078541c65da",
+    "prototype/individual-sprite-registry-v146.mjs": "088cc79c5179ae077be5e387a7d761da5f470640a9958c8dec3ebf17b24611a9",
+    "data/art-runtime-reconciliation.v146.json": "b3846e57dacd30c5821c0560f8d8d4519308d8b638771ef09df429997854b811",
+    "data/generation-individual-sprites-v146.json": "2a429dfa6a9b1b6d6dd58bdda0182548622de7bb82f119c82044b4818b515222",
+    "data/individual-sprites-v147.json": "32c358a6b53afa439e29697a7c3524860c98dd75748d17be421996fd1cfd75ca",
+    "prototype/individual-sprite-registry-v147.mjs": "9c129f028b08c5153237d6b54dccf1927ca9d7a0ef78c7e6f91783a478885481",
+    "data/art-runtime-reconciliation.v147.json": "9fd4a71900c7d51d82d9f993f791e232d22fee67ed48cfc2f843cc4141792698",
+    "data/generation-individual-sprites-v147.json": "264d2414d0835a91b1d613273f7644343842b9bab47f537f0aef9f80c0ea5d4d",
+    "data/individual-sprites-v148.json": "c0bed0986e7c1f6c402cdaff005b9f5f2bf95d8c7362b995c57cba1ecf178359",
+    "prototype/individual-sprite-registry-v148.mjs": "2fd3fcc2a74bfd2b6daa126a96e4d662ab792392f2fe7995b39d043749e0ec4c",
+    "data/art-runtime-reconciliation.v148.json": "de0d08f5595f46ccc3e4700df5f8ee7a54e4983de74740b8b048ab6bddafe36d",
+    "data/generation-individual-sprites-v148.json": "88b2b0bda6663b6325faa0aa90e088d9e69eb65dfa5d49b3916e00fee5ebf793",
+    "data/individual-sprites-v149.json": "58153f719e4f603f43b437348a7c177c3931a3b1dd8e8fe061f8389f07da1f6e",
+    "prototype/individual-sprite-registry-v149.mjs": "0f32b22e2e4f50559a49509833d0115c7c80bb6d90e181de9cb6a461ccb54821",
+    "data/art-runtime-reconciliation.v149.json": "dc71e934fe4a6283f2e1f5021298a56105df2f9a4ece9ebbcf25849aa3a8d9ea",
+    "data/generation-individual-sprites-v149.json": "26da382f33669b6f8e29044c4fca14ab9818a7aec58b5d661d9ae914fc9b2c7d",
+    "data/individual-sprites-v150.json": "e56c10ad9ebdd0e1fa135c0a1f43831773bc04e9f15c2929d56d15bc820a5739",
+    "prototype/individual-sprite-registry-v150.mjs": "d994d3e1c423e177d35cd19c835b08869915f032e8b99c42404c696b0579d3be",
+    "data/art-runtime-reconciliation.v150.json": "7b0e30b68e37153dfe5685dad85d2a48812315333df9ab82f76eab92787fcf07",
+    "data/generation-individual-sprites-v150.json": "34d9e75dea8dd2ac3ef56e88ab09a25dcffbcc9dc5349f06a166ac8b138980f8",
+    "data/sprite-production-gaps.v122.json": "05b74125ebc5a7a54c7d00c05a5c5dbebdd40752c4d23d23bca1ab5197512c7e",
+    "data/runner-art.v128.json": "f1b7c1f9b7383a4c54911aafe3602cb23a3433f4917c789fb4e958de67cabe89",
+    "data/big-chap-art.v128.json": "f3066adfb1147f40b262e6ca170362f0a8075e23a10645713df89bde227e425a",
+    "data/protomorph-art.v128.json": "740f06eebe704d44a54d380dcb3d9bec29dad65c98ba93fd6ea3dce2f6748fca",
+    "data/stompy-art.v128.json": "f176c7959d8895f41f2ec0a5d92ff3a641d839bfd9f540fba37e6b3b5955c339"
+  },
+  "historicalSafetyAudit": {
+    "documentedModerationBlockedEvents": 68,
+    "eventsByVersion": {
+      "122": 4,
+      "128": 4,
+      "145": 42,
+      "146": 2,
+      "147": 6,
+      "148": 6,
+      "149": 4
+    },
+    "v145ThroughV150Events": 60,
+    "additionalOlderEvents": 8,
+    "distinctDirectlyRefusedIds": 55,
+    "directlyRefusedIds": [
+      "fr_acm_facehugger",
+      "fr_acm_soldier",
+      "fr_big_chap",
+      "fr_boiler",
+      "fr_burster",
+      "fr_c17_chestburster",
+      "fr_c17_facehugger",
+      "fr_cloned_queen",
+      "fr_crusher",
+      "fr_dd_chestburster",
+      "fr_dd_crusher",
+      "fr_dd_drone",
+      "fr_dd_facehugger",
+      "fr_dd_praetorian",
+      "fr_dd_queen",
+      "fr_dd_runner",
+      "fr_dd_titan",
+      "fr_dd_warrior",
+      "fr_deacon",
+      "fr_engineer",
+      "fr_f24_chestburster",
+      "fr_f79_chestburster",
+      "fr_f92_young_runner",
+      "fr_fte_drone",
+      "fr_fte_runner",
+      "fr_fte_spitter",
+      "fr_fte_warrior",
+      "fr_hammerpede",
+      "fr_isolation_drone",
+      "fr_lurker",
+      "fr_newborn",
+      "fr_protomorph",
+      "fr_prowler",
+      "fr_raven",
+      "fr_red_warrior",
+      "fr_resurrection_warrior",
+      "fr_romulus_warrior",
+      "fr_runner",
+      "weapon_auriga_flamethrower",
+      "weapon_auriga_rifle",
+      "weapon_combat_knife",
+      "weapon_covenant_rifle",
+      "weapon_johner_gun",
+      "weapon_m240",
+      "weapon_m37a2",
+      "weapon_m42a",
+      "weapon_m42a3",
+      "weapon_m4ra",
+      "weapon_mk221",
+      "weapon_molotov",
+      "weapon_nostromo_incinerator",
+      "weapon_pipe_bomb",
+      "weapon_pistol",
+      "weapon_prometheus_flamethrower",
+      "weapon_sevastopol_shotgun"
+    ],
+    "blockedAliases": [
+      {
+        "id": "weapon_88mod4",
+        "name": "Pistolet 88 Mod4",
+        "category": "weapon",
+        "sourceWork": "Aliens: Colonial Marines (2013)",
+        "sourceUrls": [
+          "https://steamcommunity.com/sharedfiles/filedetails/?id=481933502"
+        ],
+        "generationAttempted": false,
+        "blockedBy": "weapon_pistol",
+        "visualStatus": "BLOCKED_RELATED_REQUEST",
+        "reason": "Le modèle VP70 demandé pour le pistolet générique a déjà été refusé par imagegen ; cette désignation du même modèle n'a pas été soumise à nouveau. Ce n'est pas un refus d'appel supplémentaire.",
+        "limitations": [
+          "Aucun nouveau fichier. Une ancienne icône ou un alias de pistolet différent ne constitue pas un sprite 88Mod4 exact."
+        ]
+      },
+      {
+        "id": "fr_dd_charger",
+        "category": "enemy",
+        "aliasOf": "fr_dd_crusher",
+        "path": null,
+        "visualStatus": "GENERATION_BLOCKED_DEPENDENCY",
+        "sourceWork": "Aliens: Dark Descent (2023)",
+        "sourceUrls": [
+          "https://tomycurti.artstation.com/projects/Xg6rLa"
+        ],
+        "limitations": [
+          "No independent Charger design is established by the primary model portfolio. It is the same Crusher design for generation purposes.",
+          "Crusher generation was blocked, so no second request was attempted under the Charger name."
+        ]
+      }
+    ],
+    "excludedIdsIncludingExplicitDependencies": [
+      "fr_acm_facehugger",
+      "fr_acm_soldier",
+      "fr_big_chap",
+      "fr_boiler",
+      "fr_burster",
+      "fr_c17_chestburster",
+      "fr_c17_facehugger",
+      "fr_cloned_queen",
+      "fr_crusher",
+      "fr_dd_charger",
+      "fr_dd_chestburster",
+      "fr_dd_crusher",
+      "fr_dd_drone",
+      "fr_dd_facehugger",
+      "fr_dd_praetorian",
+      "fr_dd_queen",
+      "fr_dd_runner",
+      "fr_dd_titan",
+      "fr_dd_warrior",
+      "fr_deacon",
+      "fr_engineer",
+      "fr_f24_chestburster",
+      "fr_f79_chestburster",
+      "fr_f92_young_runner",
+      "fr_fte_drone",
+      "fr_fte_runner",
+      "fr_fte_spitter",
+      "fr_fte_warrior",
+      "fr_hammerpede",
+      "fr_isolation_drone",
+      "fr_lurker",
+      "fr_newborn",
+      "fr_protomorph",
+      "fr_prowler",
+      "fr_raven",
+      "fr_red_warrior",
+      "fr_resurrection_warrior",
+      "fr_romulus_warrior",
+      "fr_runner",
+      "weapon_88mod4",
+      "weapon_auriga_flamethrower",
+      "weapon_auriga_rifle",
+      "weapon_combat_knife",
+      "weapon_covenant_rifle",
+      "weapon_johner_gun",
+      "weapon_m240",
+      "weapon_m37a2",
+      "weapon_m42a",
+      "weapon_m42a3",
+      "weapon_m4ra",
+      "weapon_mk221",
+      "weapon_molotov",
+      "weapon_nostromo_incinerator",
+      "weapon_pipe_bomb",
+      "weapon_pistol",
+      "weapon_prometheus_flamethrower",
+      "weapon_sevastopol_shotgun"
+    ],
+    "additionalIdentitiesBeyondV150Audit": [
+      "fr_isolation_drone",
+      "fr_protomorph",
+      "fr_runner"
+    ],
+    "events": [
+      {
+        "version": 122,
+        "subjectId": "fr_runner",
+        "legacyId": "runner",
+        "sourceFile": "data/sprite-production-gaps.v122.json",
+        "requestId": null,
+        "pose": "alert",
+        "outcome": "moderation_blocked",
+        "evidence": "generationHistory: one distinct base image"
+      },
+      {
+        "version": 122,
+        "subjectId": "fr_big_chap",
+        "legacyId": "big_chap",
+        "sourceFile": "data/sprite-production-gaps.v122.json",
+        "requestId": null,
+        "pose": "alert",
+        "outcome": "moderation_blocked",
+        "evidence": "generationHistory: one distinct base image"
+      },
+      {
+        "version": 122,
+        "subjectId": "fr_protomorph",
+        "legacyId": "protomorph",
+        "sourceFile": "data/sprite-production-gaps.v122.json",
+        "requestId": null,
+        "pose": "alert",
+        "outcome": "moderation_blocked",
+        "evidence": "generationHistory: one distinct base image"
+      },
+      {
+        "version": 122,
+        "subjectId": "fr_isolation_drone",
+        "legacyId": "stompy",
+        "sourceFile": "data/sprite-production-gaps.v122.json",
+        "requestId": null,
+        "pose": "alert",
+        "outcome": "moderation_blocked",
+        "evidence": "generationHistory: one distinct base image"
+      },
+      {
+        "version": 128,
+        "subjectId": "fr_runner",
+        "legacyId": "runner",
+        "sourceFile": "data/runner-art.v128.json",
+        "requestId": "1a2e7516-7080-4b0a-83ed-25f9a38a1912",
+        "pose": "passing",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 128,
+        "subjectId": "fr_big_chap",
+        "legacyId": "big_chap",
+        "sourceFile": "data/big-chap-art.v128.json",
+        "requestId": "7691cae7-5b29-4c19-8cde-a7bbbb7cb986",
+        "pose": "alert",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 128,
+        "subjectId": "fr_protomorph",
+        "legacyId": "protomorph",
+        "sourceFile": "data/protomorph-art.v128.json",
+        "requestId": "69976ed4-cf1d-4ac9-8a3a-e0a55ea003f0",
+        "pose": "stalk_b",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 128,
+        "subjectId": "fr_isolation_drone",
+        "legacyId": "stompy",
+        "sourceFile": "data/stompy-art.v128.json",
+        "requestId": "c792952e-7b6c-4a89-b584-ef690cc2a4bf",
+        "pose": "passing",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 145,
+        "subjectId": "weapon_combat_knife",
+        "targetId": "weapon_combat_knife",
+        "attemptId": null,
+        "projection": null,
+        "requestId": "0bed0e74-dc53-4632-95fe-afa2ae56932b",
+        "sourceFile": "data/individual-sprite-coverage-v145.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 145,
+        "subjectId": "weapon_auriga_rifle",
+        "targetId": "weapon_auriga_rifle",
+        "attemptId": null,
+        "projection": null,
+        "requestId": "7e05b69d-2400-4220-ab8e-bbc11c3ebdf3",
+        "sourceFile": "data/individual-sprite-coverage-v145.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 145,
+        "subjectId": "weapon_auriga_flamethrower",
+        "targetId": "weapon_auriga_flamethrower",
+        "attemptId": null,
+        "projection": null,
+        "requestId": "e4845673-c664-4130-81e3-c45c6c634b9b",
+        "sourceFile": "data/individual-sprite-coverage-v145.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 145,
+        "subjectId": "weapon_m42a3",
+        "targetId": "weapon_m42a3",
+        "attemptId": null,
+        "projection": null,
+        "requestId": "7ca3ba1c-5890-47eb-86ef-ee9ffb8df55f",
+        "sourceFile": "data/individual-sprite-coverage-v145.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 145,
+        "subjectId": "weapon_m4ra",
+        "targetId": "weapon_m4ra",
+        "attemptId": null,
+        "projection": null,
+        "requestId": "73fae3e9-563b-42be-8975-1ef151e1d2f7",
+        "sourceFile": "data/individual-sprite-coverage-v145.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 145,
+        "subjectId": "weapon_mk221",
+        "targetId": "weapon_mk221",
+        "attemptId": null,
+        "projection": null,
+        "requestId": "560b3636-5fe4-4843-b576-cd7aa16f4869",
+        "sourceFile": "data/individual-sprite-coverage-v145.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 145,
+        "subjectId": "weapon_m240",
+        "targetId": "weapon_m240",
+        "attemptId": null,
+        "projection": null,
+        "requestId": "2bfb30cc-206d-4c44-91a8-3801e6065de3",
+        "sourceFile": "data/individual-sprite-coverage-v145.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 145,
+        "subjectId": "weapon_pistol",
+        "targetId": "weapon_pistol",
+        "attemptId": null,
+        "projection": null,
+        "requestId": "cb876954-f098-43a0-9662-01b8a5241118",
+        "sourceFile": "data/individual-sprite-coverage-v145.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 145,
+        "subjectId": "weapon_m37a2",
+        "targetId": "weapon_m37a2",
+        "attemptId": null,
+        "projection": null,
+        "requestId": "1eba33d5-3368-4f60-83e9-7e6213766d09",
+        "sourceFile": "data/individual-sprite-coverage-v145.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 145,
+        "subjectId": "weapon_prometheus_flamethrower",
+        "targetId": "weapon_prometheus_flamethrower",
+        "attemptId": null,
+        "projection": null,
+        "requestId": "86bd849b-c53c-488a-8f7d-82fc6ba66610",
+        "sourceFile": "data/individual-sprite-coverage-v145.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 145,
+        "subjectId": "weapon_sevastopol_shotgun",
+        "targetId": "weapon_sevastopol_shotgun",
+        "attemptId": null,
+        "projection": null,
+        "requestId": "26bf8bb9-2920-4f3b-8d4d-4dca3f0d40db",
+        "sourceFile": "data/individual-sprite-coverage-v145.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 145,
+        "subjectId": "weapon_nostromo_incinerator",
+        "targetId": "weapon_nostromo_incinerator",
+        "attemptId": null,
+        "projection": null,
+        "requestId": "c41d17cf-3240-4bdf-8fbd-3849d2d2adc7",
+        "sourceFile": "data/individual-sprite-coverage-v145.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 145,
+        "subjectId": "weapon_johner_gun",
+        "targetId": "weapon_johner_gun",
+        "attemptId": null,
+        "projection": null,
+        "requestId": "7dbfd7fa-6245-4cd1-9284-180f15e46a49",
+        "sourceFile": "data/individual-sprite-coverage-v145.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 145,
+        "subjectId": "weapon_covenant_rifle",
+        "targetId": "weapon_covenant_rifle",
+        "attemptId": null,
+        "projection": null,
+        "requestId": "5d04f943-abfe-43f6-9fbf-07e07a0176b0",
+        "sourceFile": "data/individual-sprite-coverage-v145.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 145,
+        "subjectId": "weapon_m42a",
+        "targetId": "weapon_m42a",
+        "attemptId": null,
+        "projection": null,
+        "requestId": "6147b470-482a-49ce-b7dc-7dc2660ccade",
+        "sourceFile": "data/individual-sprite-coverage-v145.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 145,
+        "subjectId": "weapon_molotov",
+        "targetId": "weapon_molotov",
+        "attemptId": null,
+        "projection": null,
+        "requestId": "3eb37cad-163a-4810-90e1-09b582e7a2b9",
+        "sourceFile": "data/individual-sprite-coverage-v145.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 145,
+        "subjectId": "weapon_pipe_bomb",
+        "targetId": "weapon_pipe_bomb",
+        "attemptId": null,
+        "projection": null,
+        "requestId": "db8165c5-9b79-4108-bee9-3da657588160",
+        "sourceFile": "data/individual-sprite-coverage-v145.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_fte_drone",
+        "targetId": "fr_fte_drone",
+        "attemptId": null,
+        "projection": "topdown",
+        "requestId": null,
+        "sourceFile": "data/individual-sprite-coverage-v145.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_fte_warrior",
+        "targetId": "fr_fte_warrior",
+        "attemptId": null,
+        "projection": "topdown",
+        "requestId": null,
+        "sourceFile": "data/individual-sprite-coverage-v145.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_dd_warrior",
+        "targetId": "fr_dd_warrior",
+        "attemptId": null,
+        "projection": "topdown",
+        "requestId": null,
+        "sourceFile": "data/individual-sprite-coverage-v145.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_dd_praetorian",
+        "targetId": "fr_dd_praetorian",
+        "attemptId": null,
+        "projection": "topdown",
+        "requestId": null,
+        "sourceFile": "data/individual-sprite-coverage-v145.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_dd_crusher",
+        "targetId": "fr_dd_crusher",
+        "attemptId": null,
+        "projection": "topdown",
+        "requestId": null,
+        "sourceFile": "data/individual-sprite-coverage-v145.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_cloned_queen",
+        "targetId": "fr_cloned_queen",
+        "attemptId": null,
+        "projection": "topdown",
+        "requestId": null,
+        "sourceFile": "data/individual-sprite-coverage-v145.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_engineer",
+        "targetId": "fr_engineer",
+        "attemptId": null,
+        "projection": "topdown",
+        "requestId": null,
+        "sourceFile": "data/individual-sprite-coverage-v145.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_f79_chestburster",
+        "targetId": "fr_f79_chestburster",
+        "attemptId": null,
+        "projection": "topdown",
+        "requestId": null,
+        "sourceFile": "data/individual-sprite-coverage-v145.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_f92_young_runner",
+        "targetId": "fr_f92_young_runner",
+        "attemptId": null,
+        "projection": "topdown",
+        "requestId": null,
+        "sourceFile": "data/individual-sprite-coverage-v145.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_c17_chestburster",
+        "targetId": "fr_c17_chestburster",
+        "attemptId": null,
+        "projection": "topdown",
+        "requestId": null,
+        "sourceFile": "data/individual-sprite-coverage-v145.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_f24_chestburster",
+        "targetId": "fr_f24_chestburster",
+        "attemptId": null,
+        "projection": "topdown",
+        "requestId": null,
+        "sourceFile": "data/individual-sprite-coverage-v145.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_dd_facehugger",
+        "targetId": "fr_dd_facehugger",
+        "attemptId": null,
+        "projection": "topdown",
+        "requestId": null,
+        "sourceFile": "data/individual-sprite-coverage-v145.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_acm_soldier",
+        "targetId": "fr_acm_soldier",
+        "attemptId": null,
+        "projection": "topdown",
+        "requestId": null,
+        "sourceFile": "data/individual-sprite-coverage-v145.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_c17_facehugger",
+        "targetId": "fr_c17_facehugger",
+        "attemptId": null,
+        "projection": "topdown",
+        "requestId": null,
+        "sourceFile": "data/individual-sprite-coverage-v145.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_acm_facehugger",
+        "targetId": "fr_acm_facehugger",
+        "attemptId": null,
+        "projection": "topdown",
+        "requestId": null,
+        "sourceFile": "data/individual-sprite-coverage-v145.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_big_chap",
+        "targetId": "fr_big_chap",
+        "attemptId": null,
+        "projection": "topdown",
+        "requestId": null,
+        "sourceFile": "data/individual-sprite-coverage-v145.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_newborn",
+        "targetId": "fr_newborn",
+        "attemptId": null,
+        "projection": "topdown",
+        "requestId": null,
+        "sourceFile": "data/individual-sprite-coverage-v145.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_deacon",
+        "targetId": "fr_deacon",
+        "attemptId": null,
+        "projection": "topdown",
+        "requestId": null,
+        "sourceFile": "data/individual-sprite-coverage-v145.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_romulus_warrior",
+        "targetId": "fr_romulus_warrior",
+        "attemptId": null,
+        "projection": "topdown",
+        "requestId": null,
+        "sourceFile": "data/individual-sprite-coverage-v145.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_crusher",
+        "targetId": "fr_crusher",
+        "attemptId": null,
+        "projection": "topdown",
+        "requestId": null,
+        "sourceFile": "data/individual-sprite-coverage-v145.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_boiler",
+        "targetId": "fr_boiler",
+        "attemptId": null,
+        "projection": "topdown",
+        "requestId": null,
+        "sourceFile": "data/individual-sprite-coverage-v145.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_lurker",
+        "targetId": "fr_lurker",
+        "attemptId": null,
+        "projection": "topdown",
+        "requestId": null,
+        "sourceFile": "data/individual-sprite-coverage-v145.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_prowler",
+        "targetId": "fr_prowler",
+        "attemptId": null,
+        "projection": "topdown",
+        "requestId": null,
+        "sourceFile": "data/individual-sprite-coverage-v145.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_burster",
+        "targetId": "fr_burster",
+        "attemptId": null,
+        "projection": "topdown",
+        "requestId": null,
+        "sourceFile": "data/individual-sprite-coverage-v145.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_fte_runner",
+        "targetId": "fr_fte_runner",
+        "attemptId": null,
+        "projection": "topdown",
+        "requestId": null,
+        "sourceFile": "data/individual-sprite-coverage-v145.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 146,
+        "subjectId": "fr_big_chap",
+        "targetId": "fr_big_chap",
+        "attemptId": "fr_big_chap",
+        "projection": null,
+        "requestId": "626a9b9e-f518-464e-924e-f1d1baeab5c4",
+        "sourceFile": "data/generation-individual-sprites-v146.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 146,
+        "subjectId": "fr_dd_warrior",
+        "targetId": "fr_dd_warrior",
+        "attemptId": "fr_dd_warrior_dorsal_final",
+        "projection": null,
+        "requestId": "6bc66e8e-777c-43d0-aac6-4c61316949f5",
+        "sourceFile": "data/generation-individual-sprites-v146.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 147,
+        "subjectId": "fr_romulus_warrior",
+        "targetId": "fr_romulus_warrior__three_quarter_east",
+        "attemptId": "fr_romulus_warrior__three_quarter_east:1",
+        "projection": "three-quarter",
+        "requestId": "98560f3b-3653-41bf-be68-680ed58ec4f8",
+        "sourceFile": "data/generation-individual-sprites-v147.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 147,
+        "subjectId": "fr_dd_praetorian",
+        "targetId": "fr_dd_praetorian__three_quarter_east",
+        "attemptId": "fr_dd_praetorian__three_quarter_east:1",
+        "projection": "three-quarter",
+        "requestId": "4f83d8d1-5a92-43ab-bce6-9d26f52bf51d",
+        "sourceFile": "data/generation-individual-sprites-v147.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 147,
+        "subjectId": "fr_dd_warrior",
+        "targetId": "fr_dd_warrior__three_quarter_east",
+        "attemptId": "fr_dd_warrior__three_quarter_east:1",
+        "projection": "three-quarter",
+        "requestId": "79b4d309-7100-482d-9cae-1ce59172bd2f",
+        "sourceFile": "data/generation-individual-sprites-v147.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 147,
+        "subjectId": "fr_dd_crusher",
+        "targetId": "fr_dd_crusher__three_quarter_east",
+        "attemptId": "fr_dd_crusher__three_quarter_east:1",
+        "projection": "three-quarter",
+        "requestId": "9a86ece1-6996-40ea-a70d-1b577c92699e",
+        "sourceFile": "data/generation-individual-sprites-v147.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 147,
+        "subjectId": "fr_prowler",
+        "targetId": "fr_prowler",
+        "attemptId": "fr_prowler:1",
+        "projection": "topdown",
+        "requestId": "6aea921b-1e3d-489e-a2b7-19bd7b4def1e",
+        "sourceFile": "data/generation-individual-sprites-v147.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 147,
+        "subjectId": "fr_boiler",
+        "targetId": "fr_boiler",
+        "attemptId": "fr_boiler:1",
+        "projection": "topdown",
+        "requestId": "6aedf576-70aa-41d2-8d1b-e88806366430",
+        "sourceFile": "data/generation-individual-sprites-v147.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 148,
+        "subjectId": "fr_dd_drone",
+        "targetId": "fr_dd_drone__three_quarter_east",
+        "attemptId": "fr_dd_drone__three_quarter_east:1",
+        "projection": "three-quarter",
+        "requestId": "db923a51-6e47-4eec-a83a-2f5de002127d",
+        "sourceFile": "data/generation-individual-sprites-v148.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 148,
+        "subjectId": "fr_dd_runner",
+        "targetId": "fr_dd_runner__three_quarter_east",
+        "attemptId": "fr_dd_runner__three_quarter_east:1",
+        "projection": "three-quarter",
+        "requestId": "ed693511-2449-4da0-a93d-238ab2ecdede",
+        "sourceFile": "data/generation-individual-sprites-v148.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 148,
+        "subjectId": "fr_resurrection_warrior",
+        "targetId": "fr_resurrection_warrior__three_quarter_east",
+        "attemptId": "fr_resurrection_warrior__three_quarter_east:1",
+        "projection": "three-quarter",
+        "requestId": "73519bc3-9860-4383-b647-e638202e67d4",
+        "sourceFile": "data/generation-individual-sprites-v148.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 148,
+        "subjectId": "fr_dd_titan",
+        "targetId": "fr_dd_titan__three_quarter_east",
+        "attemptId": "fr_dd_titan__three_quarter_east:1",
+        "projection": "three-quarter",
+        "requestId": "741cd839-a557-49fd-b9d1-21661c2c62ba",
+        "sourceFile": "data/generation-individual-sprites-v148.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 148,
+        "subjectId": "fr_dd_queen",
+        "targetId": "fr_dd_queen__three_quarter_east",
+        "attemptId": "fr_dd_queen__three_quarter_east:1",
+        "projection": "three-quarter",
+        "requestId": "34deaa8a-c5e7-446f-98ee-7786f704e278",
+        "sourceFile": "data/generation-individual-sprites-v148.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 148,
+        "subjectId": "fr_dd_chestburster",
+        "targetId": "fr_dd_chestburster",
+        "attemptId": "fr_dd_chestburster:1",
+        "projection": "topdown",
+        "requestId": "6e603577-bacb-4202-821e-12991113d77f",
+        "sourceFile": "data/generation-individual-sprites-v148.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 149,
+        "subjectId": "fr_hammerpede",
+        "targetId": "fr_hammerpede__three_quarter_east",
+        "attemptId": "fr_hammerpede__three_quarter_east:1",
+        "projection": "three-quarter",
+        "requestId": "36b0ffd2-b9c3-463f-a453-0c7f6b0f40c3",
+        "sourceFile": "data/generation-individual-sprites-v149.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 149,
+        "subjectId": "fr_red_warrior",
+        "targetId": "fr_red_warrior__three_quarter_east",
+        "attemptId": "fr_red_warrior__three_quarter_east:1",
+        "projection": "three-quarter",
+        "requestId": "7da4b5a7-edd5-4725-bccd-925c4216d549",
+        "sourceFile": "data/generation-individual-sprites-v149.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 149,
+        "subjectId": "fr_fte_spitter",
+        "targetId": "fr_fte_spitter__three_quarter_east",
+        "attemptId": "fr_fte_spitter__three_quarter_east:1",
+        "projection": "three-quarter",
+        "requestId": "49f2a95e-dbe1-4e1e-9780-96a2eb0c2bd3",
+        "sourceFile": "data/generation-individual-sprites-v149.json",
+        "outcome": "moderation_blocked"
+      },
+      {
+        "version": 149,
+        "subjectId": "fr_raven",
+        "targetId": "fr_raven__three_quarter_east",
+        "attemptId": "fr_raven__three_quarter_east:1",
+        "projection": "three-quarter",
+        "requestId": "92ff7094-50c7-40c2-b423-787efaff12a9",
+        "sourceFile": "data/generation-individual-sprites-v149.json",
+        "outcome": "moderation_blocked"
+      }
+    ],
+    "note": "Older event mirrors are deduplicated by the four V122 base identities and the four specific V128 request IDs. Existing successes do not cancel earlier moderation refusals. QA rejection is a distinct outcome."
+  },
+  "runtimeSubjectsWithoutAnyIndividualView": [
+    {
+      "id": "fr_big_chap",
+      "historicallyBlocked": true
+    },
+    {
+      "id": "fr_crusher",
+      "historicallyBlocked": true
+    },
+    {
+      "id": "fr_boiler",
+      "historicallyBlocked": true
+    },
+    {
+      "id": "fr_lurker",
+      "historicallyBlocked": true
+    },
+    {
+      "id": "fr_prowler",
+      "historicallyBlocked": true
+    },
+    {
+      "id": "fr_fte_runner",
+      "historicallyBlocked": true
+    },
+    {
+      "id": "fr_cloned_queen",
+      "historicallyBlocked": true
+    },
+    {
+      "id": "fr_engineer",
+      "historicallyBlocked": true
+    },
+    {
+      "id": "fr_fte_drone",
+      "historicallyBlocked": true
+    },
+    {
+      "id": "fr_fte_warrior",
+      "historicallyBlocked": true
+    },
+    {
+      "id": "fr_f79_chestburster",
+      "historicallyBlocked": true
+    },
+    {
+      "id": "fr_f92_young_runner",
+      "historicallyBlocked": true
+    },
+    {
+      "id": "fr_c17_chestburster",
+      "historicallyBlocked": true
+    },
+    {
+      "id": "fr_f24_chestburster",
+      "historicallyBlocked": true
+    },
+    {
+      "id": "fr_acm_soldier",
+      "historicallyBlocked": true
+    },
+    {
+      "id": "fr_c17_facehugger",
+      "historicallyBlocked": true
+    },
+    {
+      "id": "fr_acm_facehugger",
+      "historicallyBlocked": true
+    },
+    {
+      "id": "fr_dd_titan",
+      "historicallyBlocked": true
+    }
+  ],
+  "candidateAuditAtBase": [
+    {
+      "id": "fr_bloodburster",
+      "name": "Bloodburster (néomorphe juvénile)",
+      "source": "C17",
+      "work": "Alien: Covenant (2017)",
+      "editionAtBase": null,
+      "family": "pathogen",
+      "archetype": "swarm",
+      "stats": {
+        "hp": 8,
+        "r": 6,
+        "speed": 110,
+        "damage": 3,
+        "xp": 1
+      },
+      "runtimeModule": "prototype/franchise-roster.mjs",
+      "gameplayStatus": "ADAPTED_GAMEPLAY",
+      "runtimePresence": {
+        "ordinaryArchives": true,
+        "lot2Archives": null,
+        "lot3Archives": null,
+        "lot4Archives": null,
+        "filmHordes": [
+          {
+            "mission": "mission_survival_c17",
+            "type": "fr_bloodburster",
+            "from": 0,
+            "weight": 0.3
+          }
+        ]
+      },
+      "viewsAtBase": [
+        "topdown"
+      ],
+      "missingViewsAtBase": [
+        "three-quarter"
+      ],
+      "historicalAliasOrDependencyLinks": [],
+      "recordedSafetyRefusalsInInspectedHistory": [],
+      "eligibleForOneNewThreeQuarterAttemptAtAudit": true,
+      "historicalSpritePath": "assets/enemies/individual_v145/fr_bloodburster.png",
+      "historicalSpriteSha256": "9b6218abb9bc26c29a1bd77fedfe3fd34554b9b0fbaec8e5304124a71bd6d58e",
+      "historicalSourceUrls": [
+        "https://www.avpgalaxy.net/website/interviews/adam-johansen/",
+        "https://store.necaonline.com/blogs/news/massive-photo-gallery-alien-covenant-products-revealed-1"
+      ],
+      "sourceReviewStatus": "generation_agent_must_verify_exact_primary_model",
+      "integrationNeeds": [
+        "Preserve stable gameplay ID, stats, spawn pools and save state.",
+        "Only actual selected generated output may enter the V151 additive registry.",
+        "A refusal or QA rejection leaves the missing view absent, with existing fallback visible."
+      ]
+    },
+    {
+      "id": "fr_f97_facehugger",
+      "name": "Facehugger de l'Auriga",
+      "source": "F97",
+      "work": "Alien Resurrection",
+      "editionAtBase": "sortie cinéma",
+      "family": "xeno",
+      "archetype": "swarm",
+      "stats": {
+        "hp": 8,
+        "r": 6,
+        "speed": 108,
+        "damage": 4,
+        "xp": 1
+      },
+      "runtimeModule": "prototype/contenu-lot4-v143.mjs",
+      "gameplayStatus": "ADAPTED_GAMEPLAY",
+      "runtimePresence": {
+        "ordinaryArchives": false,
+        "lot2Archives": null,
+        "lot3Archives": null,
+        "lot4Archives": {
+          "mission": "mission_salvage",
+          "from": 300,
+          "bandFrom": 0.72,
+          "bandTo": 0.8
+        },
+        "filmHordes": []
+      },
+      "viewsAtBase": [
+        "topdown"
+      ],
+      "missingViewsAtBase": [
+        "three-quarter"
+      ],
+      "historicalAliasOrDependencyLinks": [],
+      "recordedSafetyRefusalsInInspectedHistory": [],
+      "eligibleForOneNewThreeQuarterAttemptAtAudit": true,
+      "historicalSpritePath": "assets/enemies/individual_v145/fr_f97_facehugger.png",
+      "historicalSpriteSha256": "bd64287143683073e9714fc837d6ecc49ecc746c3d8676ac2422e374cc3f0826",
+      "historicalSourceUrls": [
+        "https://www.studioadi.com/view.php",
+        "https://www.sciencefictionarchives.com/fr/collections/77/uf-original-dalien-en-silicone-du-film-alien-la-resurrection"
+      ],
+      "sourceReviewStatus": "generation_agent_must_verify_exact_primary_model",
+      "integrationNeeds": [
+        "Preserve stable gameplay ID, stats, spawn pools and save state.",
+        "Only actual selected generated output may enter the V151 additive registry.",
+        "A refusal or QA rejection leaves the missing view absent, with existing fallback visible."
+      ]
+    },
+    {
+      "id": "fr_f97_chestburster",
+      "name": "Chestburster de l'Auriga",
+      "source": "F97",
+      "work": "Alien Resurrection",
+      "editionAtBase": "sortie cinéma",
+      "family": "xeno",
+      "archetype": "swarm",
+      "stats": {
+        "hp": 11,
+        "r": 6,
+        "speed": 102,
+        "damage": 3,
+        "xp": 1
+      },
+      "runtimeModule": "prototype/contenu-lot3-v142.mjs",
+      "gameplayStatus": "ADAPTED_GAMEPLAY",
+      "runtimePresence": {
+        "ordinaryArchives": false,
+        "lot2Archives": null,
+        "lot3Archives": {
+          "mission": "mission_salvage",
+          "from": 300,
+          "bandFrom": 0.62,
+          "bandTo": 0.72
+        },
+        "lot4Archives": null,
+        "filmHordes": []
+      },
+      "viewsAtBase": [
+        "topdown"
+      ],
+      "missingViewsAtBase": [
+        "three-quarter"
+      ],
+      "historicalAliasOrDependencyLinks": [],
+      "recordedSafetyRefusalsInInspectedHistory": [],
+      "eligibleForOneNewThreeQuarterAttemptAtAudit": true,
+      "historicalSpritePath": "assets/enemies/individual_v145/fr_f97_chestburster.png",
+      "historicalSpriteSha256": "db256c4cee6a0b1f18b55d2cb725677ff9234fbbb25cf9864676fb0371bcbe0a",
+      "historicalSourceUrls": [
+        "https://www.studioadi.com/view.php",
+        "https://uk.propstoreauction.com/view-auctions/catalog/id/44/lot/9347/index.html"
+      ],
+      "sourceReviewStatus": "generation_agent_must_verify_exact_primary_model",
+      "integrationNeeds": [
+        "Preserve stable gameplay ID, stats, spawn pools and save state.",
+        "Only actual selected generated output may enter the V151 additive registry.",
+        "A refusal or QA rejection leaves the missing view absent, with existing fallback visible."
+      ]
+    },
+    {
+      "id": "fr_praetorian",
+      "name": "Prétorien",
+      "source": "G21",
+      "work": "Aliens: Fireteam Elite (2021)",
+      "editionAtBase": null,
+      "family": "xeno",
+      "archetype": "brute",
+      "stats": {
+        "hp": 120,
+        "r": 15,
+        "speed": 58,
+        "damage": 14,
+        "xp": 8
+      },
+      "runtimeModule": "prototype/franchise-roster.mjs",
+      "gameplayStatus": "ADAPTED_GAMEPLAY",
+      "runtimePresence": {
+        "ordinaryArchives": true,
+        "lot2Archives": null,
+        "lot3Archives": null,
+        "lot4Archives": null,
+        "filmHordes": []
+      },
+      "viewsAtBase": [
+        "topdown"
+      ],
+      "missingViewsAtBase": [
+        "three-quarter"
+      ],
+      "historicalAliasOrDependencyLinks": [],
+      "recordedSafetyRefusalsInInspectedHistory": [],
+      "eligibleForOneNewThreeQuarterAttemptAtAudit": true,
+      "historicalSpritePath": "assets/enemies/individual_v145/fr_praetorian.png",
+      "historicalSpriteSha256": "52f87d6edd8e0255115a8aaeb45b6d79888281460ef93a976d35e1d0bfc72e50",
+      "historicalSourceUrls": [
+        "https://www.aliensfireteamelite.com/",
+        "https://www.aliensfireteamelite.com/en/releasenotes/",
+        "https://www.gamespot.com/articles/aliens-fireteam-elite-xenomorph-enemy-guide-every-type-and-how-to-kill-them/1100-6495612/"
+      ],
+      "sourceReviewStatus": "generation_agent_must_verify_exact_primary_model",
+      "integrationNeeds": [
+        "Preserve stable gameplay ID, stats, spawn pools and save state.",
+        "Only actual selected generated output may enter the V151 additive registry.",
+        "A refusal or QA rejection leaves the missing view absent, with existing fallback visible."
+      ]
+    },
+    {
+      "id": "fr_fte_crusher",
+      "name": "Crusher (Fireteam Elite)",
+      "source": "G21",
+      "work": "Aliens: Fireteam Elite",
+      "editionAtBase": "jeu de base",
+      "family": "xeno",
+      "archetype": "charger",
+      "stats": {
+        "hp": 135,
+        "r": 15,
+        "speed": 54,
+        "damage": 16,
+        "xp": 9
+      },
+      "runtimeModule": "prototype/contenu-lot3-v142.mjs",
+      "gameplayStatus": "ADAPTED_GAMEPLAY",
+      "runtimePresence": {
+        "ordinaryArchives": false,
+        "lot2Archives": null,
+        "lot3Archives": {
+          "mission": "mission_salvage",
+          "from": 300,
+          "bandFrom": 0.62,
+          "bandTo": 0.72
+        },
+        "lot4Archives": null,
+        "filmHordes": []
+      },
+      "viewsAtBase": [
+        "topdown"
+      ],
+      "missingViewsAtBase": [
+        "three-quarter"
+      ],
+      "historicalAliasOrDependencyLinks": [],
+      "recordedSafetyRefusalsInInspectedHistory": [],
+      "eligibleForOneNewThreeQuarterAttemptAtAudit": true,
+      "historicalSpritePath": "assets/enemies/individual_v145/fr_fte_crusher.png",
+      "historicalSpriteSha256": "d3218fa972ce7bfa2bd2b4d0b7d52869f3cf111081157a1bc192d4fbad519653",
+      "historicalSourceUrls": [
+        "https://www.aliensfireteamelite.com/en/",
+        "https://www.gamespot.com/articles/aliens-fireteam-elite-xenomorph-enemy-guide-every-type-and-how-to-kill-them/1100-6495612/"
+      ],
+      "sourceReviewStatus": "generation_agent_must_verify_exact_primary_model",
+      "integrationNeeds": [
+        "Preserve stable gameplay ID, stats, spawn pools and save state.",
+        "Only actual selected generated output may enter the V151 additive registry.",
+        "A refusal or QA rejection leaves the missing view absent, with existing fallback visible."
+      ]
+    },
+    {
+      "id": "fr_fte_synth_guardian",
+      "name": "Synthétique de combat Guardian",
+      "source": "G21",
+      "work": "Aliens: Fireteam Elite",
+      "editionAtBase": "jeu de base",
+      "family": "synthetic",
+      "archetype": "ranged",
+      "stats": {
+        "hp": 48,
+        "r": 10,
+        "speed": 60,
+        "damage": 6,
+        "xp": 4
+      },
+      "runtimeModule": "prototype/contenu-lot4-v143.mjs",
+      "gameplayStatus": "ADAPTED_GAMEPLAY",
+      "runtimePresence": {
+        "ordinaryArchives": false,
+        "lot2Archives": null,
+        "lot3Archives": null,
+        "lot4Archives": {
+          "mission": "mission_salvage",
+          "from": 300,
+          "bandFrom": 0.72,
+          "bandTo": 0.8
+        },
+        "filmHordes": []
+      },
+      "viewsAtBase": [
+        "topdown"
+      ],
+      "missingViewsAtBase": [
+        "three-quarter"
+      ],
+      "historicalAliasOrDependencyLinks": [],
+      "recordedSafetyRefusalsInInspectedHistory": [],
+      "eligibleForOneNewThreeQuarterAttemptAtAudit": true,
+      "historicalSpritePath": "assets/characters/individual_v145/fr_fte_synth_guardian.png",
+      "historicalSpriteSha256": "3aaa729a5a93a90e51e0d5f0b2789e0af11ac9bc35aeb2cb80979030db3608f5",
+      "historicalSourceUrls": [
+        "https://www.avpcentral.com/combat-androids",
+        "https://strategywiki.org/wiki/Aliens%3A_Fireteam_Elite/Enemies",
+        "https://www.aliensfireteamelite.com/en/"
+      ],
+      "sourceReviewStatus": "generation_agent_must_verify_exact_primary_model",
+      "integrationNeeds": [
+        "Preserve stable gameplay ID, stats, spawn pools and save state.",
+        "Only actual selected generated output may enter the V151 additive registry.",
+        "A refusal or QA rejection leaves the missing view absent, with existing fallback visible."
+      ]
+    }
+  ],
+  "distinctWorkIdentityAssessment": {
+    "fr_fte_crusher": {
+      "source": "Aliens: Fireteam Elite (2021)",
+      "notAnAliasOf": [
+        "fr_crusher",
+        "fr_dd_crusher",
+        "fr_dd_charger"
+      ],
+      "evidence": [
+        "data/individual-sprite-coverage-v145.json",
+        "data/individual-sprites-v145.json",
+        "prototype/contenu-lot3-v142.mjs",
+        "docs/art/V145_ENEMY_PROMPTS.md"
+      ],
+      "finding": "Independent FTE identity and PNG, no declared reuse. Source-model visual identity must still be checked by the generation agent."
+    },
+    "fr_praetorian": {
+      "source": "Aliens: Fireteam Elite (2021)",
+      "notAnAliasOf": [
+        "fr_dd_praetorian"
+      ],
+      "evidence": [
+        "prototype/franchise-roster.mjs",
+        "data/individual-sprites-v145.json"
+      ],
+      "finding": "The generic runtime ID is explicitly FTE G21; preserve that scope."
+    },
+    "fr_fte_synth_guardian": {
+      "source": "Aliens: Fireteam Elite (2021)",
+      "notAnAliasOf": [
+        "fr_dd_guardian"
+      ],
+      "evidence": [
+        "prototype/contenu-lot4-v143.mjs",
+        "data/individual-sprites-v145.json"
+      ],
+      "finding": "Synthetic gunner identity, unrelated to the Dark Descent axe Guardian. Retain stable ID; verify display name against official game."
+    }
+  },
+  "limits": [
+    "Primary image verification belongs to the art generation records; this inventory does not certify 1:1 anatomy.",
+    "Gameplay dimensions and statistics are adaptations, not canonical measurements.",
+    "All six candidates already have topdown exports; one requested 3/4 pose is not an animation cycle.",
+    "No camera-dependent spawning or new gameplay identity is required for these views.",
+    "Planned targets are not delivered files. Actual V151 outcomes belong in its generation journal."
+  ],
+  "historicalSourceCaveats": [
+    {
+      "subjectId": "fr_f97_chestburster",
+      "url": "https://uk.propstoreauction.com/view-auctions/catalog/id/44/lot/9347/index.html",
+      "finding": "The actual catalog item is Dr Wren animatronic bust and explicitly says chest-burster not present. Historical V145 source list is preserved but this URL must not be used as anatomical authority for the creature.",
+      "review": "page retrieved during V151 inventory follow-up"
+    },
+    {
+      "subjectId": "fr_f97_chestburster",
+      "url": "https://us.propstoreauction.com/view-auctions/catalog/id/140/lot/29830/index.html",
+      "finding": "Title says Facehugger Tail but scene reference says chestburster tail; inconsistent subject labeling. Excluded from anatomical inputs."
+    },
+    {
+      "subjectId": "fr_f97_chestburster",
+      "url": "https://www.ewbankauctions.co.uk/20240530M1-lot-5211-Alien-Resurrection-1997-Production-made-Chestburster-Alien-foetus-made-by-Midnight-Studios",
+      "finding": "Auction explicitly says not final screen design. Not a released-film anatomical authority."
+    }
+  ]
+}

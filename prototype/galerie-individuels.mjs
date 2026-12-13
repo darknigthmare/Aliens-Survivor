@@ -1,9 +1,14 @@
 import {INDIVIDUAL_SPRITES,INDIVIDUAL_SPRITE_BATCHES} from "./individual-sprite-registry-current.mjs";
 import {loadIndividualSprite,individualSpriteReady,drawIndividualResource,individualViewCoverage} from "./individual-sprites-v145.mjs";
+import {bindSpriteMissionAccess} from "./individual-sprite-missions-v151.mjs";
+import {loadProfile,PROFILE_KEY} from "./meta.mjs";
 
 const $ = id => document.getElementById(id);
 const select = $("sprite"), category = $("category"), batch = $("batch"), canvas = $("specimen"), sheet = $("contact-sheet");
 const viewFilter=$("view-filter");
+const missions=bindSpriteMissionAccess({select:$("mission-destination"),description:$("mission-presence"),status:$("mission-access-status"),missionLink:$("mission-launch"),worldLink:$("world-launch"),getProfile:()=>{
+  try{return loadProfile(globalThis.localStorage).profile;}catch{return loadProfile(null).profile;}
+}});
 for(const id of Object.keys(INDIVIDUAL_SPRITE_BATCHES).sort((a,b)=>b-a))batch.add(new Option("V1."+id.slice(1),id));
 const entries = Object.entries(INDIVIDUAL_SPRITES);
 const name = (id,e) => e.label ?? e.name ?? id.replace(/^fr_|^pnj_|^weapon_/, "").replaceAll("_", " ");
@@ -26,6 +31,7 @@ function anchor(ctx,x,y) {
 function paint() {
   cancelAnimationFrame(pending); pending=0;
   const id=select.value, e=INDIVIDUAL_SPRITES[id], main=prepare(canvas), small=prepare(sheet);
+  missions.show(e);
   if (!e) {
     $("specimen-name").textContent="Aucun sprite dans cette famille";$("inspection-status").textContent="Le catalogue ne contient pas encore d’export pour cette sélection.";
     for(const field of ["file-size","projection","runtime-use","source-work","pose-caption"])$(field).textContent="—";
@@ -80,6 +86,8 @@ viewFilter.addEventListener("change",()=>populate(select.value));
 for (const id of ["zoom","heading","show-pivot"]) $(id).addEventListener("input",paint);
 $("previous").onclick=()=>move(-1);$("next").onclick=()=>move(1);
 window.addEventListener("resize",paint);
+window.addEventListener("focus",()=>missions.refresh());
+window.addEventListener("storage",event=>{if(event.key===PROFILE_KEY||event.key===null)missions.refresh();});
 const query = new URLSearchParams(location.search);
 if (Object.hasOwn(INDIVIDUAL_SPRITE_BATCHES,query.get("lot"))) batch.value=query.get("lot");
 if(["topdown","three-quarter"].includes(query.get("vue")))viewFilter.value=query.get("vue");

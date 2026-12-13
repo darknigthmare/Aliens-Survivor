@@ -49,7 +49,7 @@ export const LOT4_CASTES = Object.freeze([
   c("acm_facehugger", {name: "Facehugger (Colonial Marines)", family: "xeno", source: "G13", work: "Aliens: Colonial Marines", era: "2179", edition: "jeu de base",
     archetype: "swarm", hp: 8, r: 6, speed: 110, damage: 4, xp: 1, look: {shape: "blk_cluster", body: "#bfae90", accent: "#54483a"},
     behaviorNote: "Nuée au contact (archétype existant) ; la prise au visage du jeu n'est PAS codée pour cette entrée."}),
-  c("fte_synth_guardian", {name: "Synthétique de combat Guardian", family: "synthetic", source: "G21", work: "Aliens: Fireteam Elite", era: "2202", edition: "jeu de base",
+  c("fte_synth_guardian", {name: "Garde synthétique de combat (Fireteam Elite)", family: "synthetic", source: "G21", work: "Aliens: Fireteam Elite", era: "2202", edition: "jeu de base",
     archetype: "ranged", shot: "kinetic", shotDamage: 7, hp: 48, r: 10, speed: 60, damage: 6, xp: 4, look: {shape: "blk_square", body: "#4c5660", accent: "#e8e2c8"},
     behaviorNote: "Réutilise le tir à distance existant."}),
   c("fte_synth_incinerator", {name: "Synthétique de combat Incinerator", family: "synthetic", source: "G21", work: "Aliens: Fireteam Elite", era: "2202", edition: "jeu de base",

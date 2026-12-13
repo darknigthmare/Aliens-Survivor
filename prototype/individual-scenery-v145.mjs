@@ -1,5 +1,6 @@
 // Static art only. Positions follow the existing collision plan; no RNG or save mutation.
-import {drawIndividualSprite,loadIndividualSprite,individualSpriteReady,individualSpriteDefinition} from "./individual-sprites-v145.mjs";
+import {drawIndividualSprite,loadIndividualSprite,individualSpriteReady,individualSpriteDefinition,individualSpriteForView} from "./individual-sprites-v145.mjs";
+import {contextProjection} from "./mission-projection.mjs";
 
 const TILE=32;
 const TERRAIN_IDS=Object.freeze(["prop_derelict_floor","prop_derelict_wall","prop_engineer_floor","prop_engineer_pillar","prop_engineer_niche"]);
@@ -24,7 +25,11 @@ export function drawIndividualWall(ctx,gram,x,y,edges){
   if(gram!==6&&gram!==7)return false;
   const rank=((edges&5)?x:y)/TILE;
   const id=gram===6?"prop_derelict_wall":rank%3===0?"prop_engineer_pillar":"prop_engineer_niche";
-  if(!individualSpriteReady(loadIndividualSprite(id)))return false;
+  // The dorsal texture may be ready while the selected camera has no authored
+  // wall view. Return before painting the backing tile so the procedural wall
+  // remains visible instead of reporting a successful, empty replacement.
+  const entry=individualSpriteForView(id,contextProjection(ctx));
+  if(!entry || entry.displayOnly || !individualSpriteReady(loadIndividualSprite(entry.id)))return false;
   ctx.save();ctx.beginPath();ctx.rect(x,y,TILE,TILE);ctx.clip();
   ctx.fillStyle=gram===6?"#0d0d10":"#08080a";ctx.fillRect(x,y,TILE,TILE);
   for(const [side,dx,dy,heading] of [[1,16,7,0],[2,25,16,Math.PI/2],[4,16,25,Math.PI],[8,7,16,-Math.PI/2]]){

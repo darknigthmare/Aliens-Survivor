@@ -1,4 +1,5 @@
 import {breathPhase,survivalTimeline} from "./survival.mjs";
+import {contextProjection,groundScale} from "./mission-projection.mjs";
 
 // Keep the physical pickup radius and upgrade coefficients. During a lull
 // samples start moving earlier, but only the crate magnet collects globally.
@@ -51,8 +52,11 @@ function sampleMarker(){
 export function drawSamples(ctx,drops,x,y,w,h){
   if(!drops.length)return;
   marker??=sampleMarker();
+  // The caller supplies the screen viewport. Its visible ground extends lower
+  // in the oblique camera; pickups there must not vanish before leaving view.
+  const worldHeight=h/groundScale(contextProjection(ctx));
   for(const d of drops){
-    if(d.x<x-10 || d.x>x+w+10 || d.y<y-10 || d.y>y+h+10)continue;
+    if(d.x<x-10 || d.x>x+w+10 || d.y<y-10 || d.y>y+worldHeight+10)continue;
     ctx.drawImage(marker,d.x-10,d.y-10);
   }
 }

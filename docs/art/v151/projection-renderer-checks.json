@@ -1,0 +1,354 @@
+{
+  "method": "Actual drawFranchiseEnemy and drawScene on existing @napi-rs/canvas",
+  "scope": "Rendering and coordinate checks for retained V151 subjects only, with labelled historical counterparts. Staged scene is not a canonical mission or browser gameplay certification.",
+  "cameraElevationAboveGroundRequested": 35,
+  "selectedIds": [
+    "fr_bloodburster__three_quarter_east",
+    "fr_f97_chestburster__three_quarter_east",
+    "fr_fte_synth_guardian__three_quarter_east"
+  ],
+  "decodedIds": [
+    "fr_bloodburster",
+    "fr_bloodburster__three_quarter_east",
+    "fr_f97_chestburster",
+    "fr_f97_chestburster__three_quarter_east",
+    "fr_fte_synth_guardian",
+    "fr_fte_synth_guardian__three_quarter_east"
+  ],
+  "boardDimensions": [
+    1600,
+    1504
+  ],
+  "rowLayouts": [
+    {
+      "subject": "fr_bloodburster",
+      "above": 16.94,
+      "below": 16.5,
+      "side": 21.12,
+      "contentHeight": 360,
+      "height": 470
+    },
+    {
+      "subject": "fr_f97_chestburster",
+      "above": 15.600000000000001,
+      "below": 15.600000000000001,
+      "side": 17.160000000000004,
+      "contentHeight": 360,
+      "height": 470
+    },
+    {
+      "subject": "fr_fte_synth_guardian",
+      "above": 55.800000000000004,
+      "below": 30,
+      "side": 30,
+      "contentHeight": 360,
+      "height": 470
+    }
+  ],
+  "comparisons": [
+    {
+      "subject": "fr_bloodburster",
+      "projection": "topdown",
+      "radius": 6,
+      "entry": "fr_bloodburster",
+      "fromV151": false,
+      "path": "assets/enemies/individual_v145/fr_bloodburster.png",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "widthFactor": 5.5,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_bloodburster",
+      "projection": "three-quarter",
+      "radius": 6,
+      "entry": "fr_bloodburster__three_quarter_east",
+      "fromV151": true,
+      "path": "assets/enemies/individual_v151/fr_bloodburster__three_quarter_east.png",
+      "anchor": [
+        0.64,
+        0.77
+      ],
+      "widthFactor": 5.5,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_f97_chestburster",
+      "projection": "topdown",
+      "radius": 6,
+      "entry": "fr_f97_chestburster",
+      "fromV151": false,
+      "path": "assets/enemies/individual_v145/fr_f97_chestburster.png",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "widthFactor": 5.2,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_f97_chestburster",
+      "projection": "three-quarter",
+      "radius": 6,
+      "entry": "fr_f97_chestburster__three_quarter_east",
+      "fromV151": true,
+      "path": "assets/enemies/individual_v151/fr_f97_chestburster__three_quarter_east.png",
+      "anchor": [
+        0.55,
+        0.72
+      ],
+      "widthFactor": 5.2,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_fte_synth_guardian",
+      "projection": "topdown",
+      "radius": 10,
+      "entry": "fr_fte_synth_guardian",
+      "fromV151": false,
+      "path": "assets/characters/individual_v145/fr_fte_synth_guardian.png",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "widthFactor": 6,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_fte_synth_guardian",
+      "projection": "three-quarter",
+      "radius": 10,
+      "entry": "fr_fte_synth_guardian__three_quarter_east",
+      "fromV151": true,
+      "path": "assets/enemies/individual_v151/fr_fte_synth_guardian__three_quarter_east.png",
+      "anchor": [
+        0.4,
+        0.93
+      ],
+      "widthFactor": 4,
+      "draws": 1,
+      "fallback": false
+    }
+  ],
+  "worldDimensions": [
+    1860,
+    1460
+  ],
+  "worldChecks": [
+    {
+      "page": 1,
+      "projection": "topdown",
+      "camera": {
+        "x": 0,
+        "y": 13.6,
+        "w": 36,
+        "h": 24.8,
+        "scale": 25,
+        "verticalScale": 1
+      },
+      "playerScreen": {
+        "x": 200,
+        "y": 310
+      },
+      "inverseError": 0,
+      "stagedSubjects": [
+        "fr_bloodburster",
+        "fr_f97_chestburster"
+      ],
+      "stagedPositions": [
+        {
+          "subject": "fr_bloodburster",
+          "x": 9.5,
+          "y": 33.5,
+          "radius": 0.312
+        },
+        {
+          "subject": "fr_f97_chestburster",
+          "x": 22,
+          "y": 27.5,
+          "radius": 0.312
+        }
+      ],
+      "renderedBounds": [
+        {
+          "left": 216.05,
+          "right": 258.95,
+          "top": 476.04999999999995,
+          "bottom": 518.9499999999999,
+          "entry": "fr_bloodburster"
+        },
+        {
+          "left": 529.72,
+          "right": 570.28,
+          "top": 327.22,
+          "bottom": 367.78,
+          "entry": "fr_f97_chestburster"
+        }
+      ],
+      "imageDraws": {
+        "fr_bloodburster": 1,
+        "fr_f97_chestburster": 1
+      },
+      "fullPngCanvasesInsideViewport": true,
+      "noSpecimenOverlap": true
+    },
+    {
+      "page": 1,
+      "projection": "three-quarter",
+      "camera": {
+        "x": 0,
+        "y": 4.381259734298386,
+        "w": 36,
+        "h": 43.23748053140323,
+        "scale": 25,
+        "verticalScale": 0.573576436351046
+      },
+      "playerScreen": {
+        "x": 200,
+        "y": 309.99999999999994
+      },
+      "inverseError": 3.552713678800501e-15,
+      "stagedSubjects": [
+        "fr_bloodburster",
+        "fr_f97_chestburster"
+      ],
+      "stagedPositions": [
+        {
+          "subject": "fr_bloodburster",
+          "x": 9.5,
+          "y": 33.5,
+          "radius": 0.312
+        },
+        {
+          "subject": "fr_f97_chestburster",
+          "x": 22,
+          "y": 27.5,
+          "radius": 0.312
+        }
+      ],
+      "renderedBounds": [
+        {
+          "left": 210.04399999999998,
+          "right": 252.944,
+          "top": 395.5235818158211,
+          "bottom": 424.12358181582107,
+          "entry": "fr_bloodburster__three_quarter_east"
+        },
+        {
+          "left": 527.692,
+          "right": 568.252,
+          "top": 316.9075163631641,
+          "bottom": 337.18751636316415,
+          "entry": "fr_f97_chestburster__three_quarter_east"
+        }
+      ],
+      "imageDraws": {
+        "fr_f97_chestburster__three_quarter_east": 1,
+        "fr_bloodburster__three_quarter_east": 1
+      },
+      "fullPngCanvasesInsideViewport": true,
+      "noSpecimenOverlap": true
+    },
+    {
+      "page": 2,
+      "projection": "topdown",
+      "camera": {
+        "x": 0,
+        "y": 13.6,
+        "w": 36,
+        "h": 24.8,
+        "scale": 25,
+        "verticalScale": 1
+      },
+      "playerScreen": {
+        "x": 200,
+        "y": 310
+      },
+      "inverseError": 0,
+      "stagedSubjects": [
+        "fr_fte_synth_guardian"
+      ],
+      "stagedPositions": [
+        {
+          "subject": "fr_fte_synth_guardian",
+          "x": 22,
+          "y": 27,
+          "radius": 0.52
+        }
+      ],
+      "renderedBounds": [
+        {
+          "left": 511,
+          "right": 589,
+          "top": 296,
+          "bottom": 374,
+          "entry": "fr_fte_synth_guardian"
+        }
+      ],
+      "imageDraws": {
+        "fr_fte_synth_guardian": 1
+      },
+      "fullPngCanvasesInsideViewport": true,
+      "noSpecimenOverlap": true
+    },
+    {
+      "page": 2,
+      "projection": "three-quarter",
+      "camera": {
+        "x": 0,
+        "y": 4.381259734298386,
+        "w": 36,
+        "h": 43.23748053140323,
+        "scale": 25,
+        "verticalScale": 0.573576436351046
+      },
+      "playerScreen": {
+        "x": 200,
+        "y": 309.99999999999994
+      },
+      "inverseError": 3.552713678800501e-15,
+      "stagedSubjects": [
+        "fr_fte_synth_guardian"
+      ],
+      "stagedPositions": [
+        {
+          "subject": "fr_fte_synth_guardian",
+          "x": 22,
+          "y": 27,
+          "radius": 0.52
+        }
+      ],
+      "renderedBounds": [
+        {
+          "left": 529.2,
+          "right": 581.2,
+          "top": 251.79941090877605,
+          "bottom": 329.79941090877605,
+          "entry": "fr_fte_synth_guardian__three_quarter_east"
+        }
+      ],
+      "imageDraws": {
+        "fr_fte_synth_guardian__three_quarter_east": 1
+      },
+      "fullPngCanvasesInsideViewport": true,
+      "noSpecimenOverlap": true
+    }
+  ],
+  "limitations": [
+    "Three-quarter images are authored billboards; camera elevation in the generated PNG is requested, not calibrated.",
+    "East pose and explicit safe horizontal mirror do not provide north/south artwork or walk animation.",
+    "Historical scenery remains a cutaway ground footprint; no reconstructed 3D walls."
+  ],
+  "files": [
+    "projection-creatures.png",
+    "projection-world.png"
+  ],
+  "passed": true
+}
