@@ -738,6 +738,6 @@ export function dessinerTerrain(ctx, s) {
 export function dessinerTerrainEcran(ctx, s, ox, oy, W, H) {
   const rayon = terrainObscurite(s);
   if (rayon !== null) dessinerVoile(ctx, s, rayon, TERRAIN.obscurVoile, ox, oy, W, H); // voile et contour des murs (prototype/quartiers-art-v144.mjs)
-  dessinerPlaqueQuartier(ctx, s, W, H); // plaque du quartier du pilote, au-dessus du voile, hors des zones du HUD
-  dessinerVaguesEcranV143(ctx, s, ox, oy, W, H); // v1.44 (D3) : libellé et flèches de la vague, au-dessus des ennemis
+  const plaque = dessinerPlaqueQuartier(ctx, s, W, H); // plaque du quartier du pilote, au-dessus du voile, hors des zones du HUD
+  dessinerVaguesEcranV143(ctx, s, ox, oy, W, H, plaque); // v1.44 (D3) : libellé et flèches de la vague, au-dessus des ennemis ; décision 72 : écartés de la plaque
 }

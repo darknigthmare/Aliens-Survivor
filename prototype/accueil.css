@@ -547,3 +547,8 @@ body {overflow:hidden}
 .destinations a{flex-wrap:wrap;row-gap:4px}
 .destinations a>span{flex:1 1 22ch;min-width:0}
 .destinations a>small{flex:1 1 26ch;min-width:0}
+/* v1.44 (décision 72) : la précision (small) passe toujours sous le titre, alignée à gauche, comme le cadre de la
+   mission (« LE FILM »…) et la raison d'accès quand elle est affichée. Styles communs à toutes les destinations. */
+.destinations a{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:4px}
+.destinations a>span,.destinations a>small{flex:none;min-width:0;text-align:left}
+.destinations a:has(>.access-reason:not([hidden])){display:flex}

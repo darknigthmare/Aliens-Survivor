@@ -48,7 +48,7 @@ test("D3 : la plaque est ramenée hors du HUD et du journal, où que soit le jou
 });
 
 test("D3 : l'appel d'écran est greffé sur dessinerTerrainEcran, dessiné après les ennemis ; view.mjs inchangé", () => {
-  assert.match(lire("./terrain-v144.mjs"), /dessinerPlaqueQuartier\(ctx, s, W, H\);[^\n]*\n  dessinerVaguesEcranV143\(ctx, s, ox, oy, W, H\);/);
+  assert.match(lire("./terrain-v144.mjs"), /const plaque = dessinerPlaqueQuartier\(ctx, s, W, H\);[^\n]*\n  dessinerVaguesEcranV143\(ctx, s, ox, oy, W, H, plaque\);/);
   const vue = lire("./view.mjs"), ennemis = vue.indexOf("for(const e of s.enemies){"), ecran = vue.indexOf("dessinerTerrainEcran(ctx,s,ox,oy,W,H)");
   assert.ok(ennemis > 0 && ecran > ennemis);
   assert.doesNotMatch(vue, /dessinerVaguesEcranV143/);

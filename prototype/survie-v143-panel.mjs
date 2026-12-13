@@ -37,49 +37,71 @@ export function dessinerVaguesV143(ctx, s) {
 export const LIBELLE_VAGUE = Object.freeze({haut: 58, marge: 7, hauteur: 20});
 // Zones réservées, en pixels d'écran (mêmes valeurs que les libellés du plan, prototype/quartiers-art-v144.mjs) :
 // HUD haut gauche, HUD haut droit, bande basse (journal et barre d'aptitudes).
-export const ZONES_VAGUE = Object.freeze({gauche: Object.freeze([470, 160]), droite: Object.freeze([150, 145]), bas: 120, bord: 6});
+// `ecart` (décision 72, provisoire) : marge laissée entre une plaque de vague et une plaque déjà dessinée (plaque de quartier).
+export const ZONES_VAGUE = Object.freeze({gauche: Object.freeze([470, 160]), droite: Object.freeze([150, 145]), bas: 120, bord: 6, ecart: 10});
+// Deux rectangles {x, y, w, h} se touchent-ils, marge comprise ?
+export const rectsProches = (a, b, m = 0) => a.x < b.x + b.w + m && b.x < a.x + a.w + m && a.y < b.y + b.h + m && b.y < a.y + a.h + m;
 export function rectSousZones(x, y, w, h, W, H) {
   const [gw, gh] = ZONES_VAGUE.gauche, [dw, dh] = ZONES_VAGUE.droite;
   return (x < gw && y < gh) || (x + w > W - dw && y < dh) || y + h > H - ZONES_VAGUE.bas || x < 0 || y < 0 || x + w > W;
 }
 // Rectangle (coin haut gauche) d'une plaque de largeur w et hauteur h centrée sur (cx, cy), ramenée hors des zones.
-export function placerPlaqueVague(cx, cy, w, h, W, H) {
-  const b = ZONES_VAGUE.bord, [gw, gh] = ZONES_VAGUE.gauche, [dw, dh] = ZONES_VAGUE.droite;
-  let x = Math.max(b, Math.min(W - b - w, cx - w / 2)), y = Math.max(b, Math.min(H - ZONES_VAGUE.bas - b - h, cy - h / 2));
-  if (x < gw && y < gh) { if (gh + b + h <= H - ZONES_VAGUE.bas) y = gh + b; else x = gw + b; }
-  if (x + w > W - dw && y < dh) { if (dh + b + h <= H - ZONES_VAGUE.bas) y = Math.max(y, dh + b); else x = W - dw - b - w; }
+// Décision 72 : `evite` liste des rectangles déjà dessinés à l'écran (la plaque de quartier) ; la plaque en est
+// écartée de ZONES_VAGUE.ecart, en dessous (ou au-dessus si la place manque), puis ramenée hors du HUD.
+export function placerPlaqueVague(cx, cy, w, h, W, H, evite = []) {
+  const b = ZONES_VAGUE.bord, [gw, gh] = ZONES_VAGUE.gauche, [dw, dh] = ZONES_VAGUE.droite, bas = H - ZONES_VAGUE.bas;
+  let x = Math.max(b, Math.min(W - b - w, cx - w / 2)), y = Math.max(b, Math.min(bas - b - h, cy - h / 2));
+  const horsHud = () => {
+    if (x < gw && y < gh) { if (gh + b + h <= bas) y = gh + b; else x = gw + b; }
+    if (x + w > W - dw && y < dh) { if (dh + b + h <= bas) y = Math.max(y, dh + b); else x = W - dw - b - w; }
+  };
+  horsHud();
+  for (const z of evite) {
+    if (!z || !rectsProches({x, y, w, h}, z, ZONES_VAGUE.ecart)) continue;
+    const dessous = z.y + z.h + ZONES_VAGUE.ecart, dessus = z.y - ZONES_VAGUE.ecart - h;
+    y = dessous + h <= bas - b || dessus < b ? dessous : dessus;
+    horsHud();
+  }
   return {x: Math.round(x), y: Math.round(y), w, h};
 }
-function plaque(ctx, texte, cx, cy, couleur, W, H) {
+// Décision 72 : centre d'une flèche de ruée (boîte de côté `cote`), ramené au bord de la zone libre au lieu d'être
+// omis ; jamais sur le HUD, le journal ni une plaque déjà dessinée. L'orientation ne change pas.
+export function placerFlecheVague(bx, by, cote, W, H, evite = []) {
+  const r = placerPlaqueVague(bx, by, cote, cote, W, H, evite);
+  return {x: r.x + cote / 2, y: r.y + cote / 2};
+}
+function plaque(ctx, texte, cx, cy, couleur, W, H, evite) {
   const w = Math.ceil(ctx.measureText?.(texte)?.width ?? texte.length * 8) + 2 * LIBELLE_VAGUE.marge, h = LIBELLE_VAGUE.hauteur;
-  const r = placerPlaqueVague(cx, cy, w, h, W, H);
+  const r = placerPlaqueVague(cx, cy, w, h, W, H, evite);
   ctx.fillStyle = "rgba(8,12,14,.9)"; ctx.fillRect(r.x, r.y, w, h);
   ctx.strokeStyle = couleur; ctx.lineWidth = 1; ctx.setLineDash([]); ctx.strokeRect(r.x + .5, r.y + .5, w - 1, h - 1);
   ctx.fillStyle = couleur; ctx.textBaseline = "middle"; ctx.fillText(texte, r.x + w / 2, r.y + h / 2 + 1);
   return r;
 }
-export function dessinerVaguesEcranV143(ctx, s, ox, oy, W, H) {
+// `plaqueQuartier` : rectangle rendu par dessinerPlaqueQuartier (ou null) ; plaques et flèches s'en écartent.
+export function dessinerVaguesEcranV143(ctx, s, ox, oy, W, H, plaqueQuartier = null) {
   const e = vagueAnnoncee(s);
   if (!e || !s.p) return null;
   const px = s.p.x - ox, py = s.p.y - oy, reste = Math.max(0, Math.ceil((e.at - s.tick) / 60)), a = capAngle(e.cap);
-  const muet = !!s.rules?.directives?.includes("silence"), dessins = [];
+  const muet = !!s.rules?.directives?.includes("silence"), dessins = [], evite = plaqueQuartier ? [plaqueQuartier] : [];
   ctx.save();
   ctx.font = "bold 13px monospace"; ctx.textAlign = "center";
   if (muet) {
     // Silence radio : ni type ni direction, comme avant v1.44 (aucun libellé).
   } else if (e.type === "encerclement") {
     const r = VAGUES_V143.encerclement.rayons[0];
-    dessins.push(plaque(ctx, "BRÈCHE " + CAPS_V143[e.cap].toUpperCase(), px + Math.cos(a) * (r + 22), py + Math.sin(a) * (r + 22), "#7ee787", W, H));
-    dessins.push(plaque(ctx, "ENCERCLEMENT " + reste + " s", px, py - LIBELLE_VAGUE.haut, "#ffcf7a", W, H));
+    dessins.push(plaque(ctx, "BRÈCHE " + CAPS_V143[e.cap].toUpperCase(), px + Math.cos(a) * (r + 22), py + Math.sin(a) * (r + 22), "#7ee787", W, H, evite));
+    dessins.push(plaque(ctx, "ENCERCLEMENT " + reste + " s", px, py - LIBELLE_VAGUE.haut, "#ffcf7a", W, H, evite));
   } else {
     const d = VAGUES_V143.ruee.distances[0], l = VAGUES_V143.ruee.largeur / 2, ux = Math.cos(a), uy = Math.sin(a);
     ctx.fillStyle = "rgba(255,120,90,.9)"; ctx.strokeStyle = "rgba(8,12,14,.9)"; ctx.lineWidth = 2;
     for (const t of [-.5, 0, .5]) {
-      const bx = px + ux * (d - 40) - uy * l * t, by = py + uy * (d - 40) + ux * l * t;
-      if (rectSousZones(bx - 24, by - 24, 48, 48, W, H)) continue; // une flèche qui toucherait le HUD ou le journal est omise
+      // Décision 72 : une flèche qui toucherait le HUD ou le journal est ramenée au bord de la zone libre (plus omise).
+      const {x: bx, y: by} = placerFlecheVague(px + ux * (d - 40) - uy * l * t, py + uy * (d - 40) + ux * l * t, 48, W, H, evite);
+      dessins.push({fleche: true, x: bx - 24, y: by - 24, w: 48, h: 48});
       ctx.beginPath(); ctx.moveTo(bx - ux * 22, by - uy * 22); ctx.lineTo(bx - uy * 9, by + ux * 9); ctx.lineTo(bx + uy * 9, by - ux * 9); ctx.closePath(); ctx.stroke(); ctx.fill();
     }
-    dessins.push(plaque(ctx, "RUÉE " + CAPS_V143[e.cap].toUpperCase() + " " + reste + " s", px, py - LIBELLE_VAGUE.haut, "#ffb09a", W, H));
+    dessins.push(plaque(ctx, "RUÉE " + CAPS_V143[e.cap].toUpperCase() + " " + reste + " s", px, py - LIBELLE_VAGUE.haut, "#ffb09a", W, H, evite));
   }
   ctx.restore();
   return dessins;

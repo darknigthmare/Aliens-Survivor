@@ -403,7 +403,17 @@ Réponses du propriétaire ([chapitre 175 §7](175_AUDIT_LORE_CONCEPT_V141.md)).
 | 69 | Survie du Derelict libre dès le départ | confirmé, déjà en place (§22) |
 | 70 | Derelict : dossier de lieu, chapitre de campagne, défi quotidien | à faire |
 | 71 | 12 cases entre œufs et puits | confirmé (reste provisoire tant que non joué) |
-| 72 | Flèches de ruée au bord du HUD, plaque BRÈCHE écartée, précision de l'accueil sous le titre, guide adapté au Derelict | à faire |
+| 72 | Flèches de ruée au bord du HUD, plaque BRÈCHE écartée, précision de l'accueil sous le titre, guide adapté au Derelict | fait, vu sur captures (ci-dessous) |
+
+**Décision 72, ce qui a été fait** (dessins et textes seulement ; règles et parties de référence inchangées ; `view.mjs` et `core.mjs` non modifiés) :
+
+- **Flèches de ruée** : une flèche qui tomberait sur le HUD ou le journal est ramenée au bord de la zone libre, orientation gardée, au lieu d'être omise (`placerFlecheVague`). Vu : une ruée nord montre ses trois flèches, aucune sur le HUD.
+- **Plaque BRÈCHE** : les plaques et flèches de vague évitent aussi la plaque de quartier, avec une marge `ZONES_VAGUE.ecart` de 10 px (marge d'affichage, provisoire). Vu : « BRÈCHE NORD » ne touche plus la plaque de quartier, mais reste proche (environ 14 px).
+- **Accueil** : chaque lien empile titre, précision, cadre (« LE FILM ») et raison d'accès. Vu sur la Carte de campagne.
+- **Guide sur le Derelict** : le guide visait déjà le relais et le pad du plan du Derelict (vérifié par simulation) ; seul le libellé était générique. Il nomme désormais le quartier réel : « Activer le relais · Plateau rocheux et point de pose ». Vu. Le guide ne désigne ni la soute ni les puits (ce serait une règle de guidage nouvelle) ; l'étape « Ouvrir le sas » ne se déclenche pas, le Derelict n'ayant pas de porte de colonie.
+- **Incohérence relevée, non corrigée** : le registre du Derelict annonce l'extraction au point de pose, mais l'ancre de sortie est environ 9 cases sous le rectangle du point de pose.
+
+Tests : `correctifs-v144o.test.mjs` (5 tests) ; suite complète 1 686 tests, 77 validateurs, aucun échec.
 
 ## 24. Reste ouvert
 

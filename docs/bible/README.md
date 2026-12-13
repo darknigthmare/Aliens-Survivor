@@ -47,7 +47,7 @@ Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) �
 | 178 | [Contenu inséré en v1.42 : castes, armes, archétypes, factions, cartes](178_V142_CONTENU_INSERE.md) | 249 |
 | 179 | [Écart avec le genre : mécaniques de survivor-like à adapter](179_ECART_GENRE_SURVIVOR.md) | 69 |
 | 180 | [v1.43 : mécaniques de genre, PNJ vulnérables, fin de la campagne « Après »](180_V143_MECANIQUES_GENRE.md) | 175 |
-| 181 | [Level design : quartiers, zones qui s'ouvrent, terrain utilisable](181_LEVEL_DESIGN_QUARTIERS.md) | 412 |
+| 181 | [Level design : quartiers, zones qui s'ouvrent, terrain utilisable](181_LEVEL_DESIGN_QUARTIERS.md) | 422 |
 
 ## B — Approfondissements de conception
 

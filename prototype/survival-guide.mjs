@@ -1,7 +1,8 @@
 // Read-only guidance for Survie. No contacts or sensor returns enter the route.
 import {TICK,TILE,canExtract,clearLine,deferredChest,doorCenter,field,pathClear,sceneOf} from "./core.mjs";
 import {extractionStatus,insideExtractionPad} from "./extraction-hold.mjs";
-import {libelleSansItineraire} from "./quartiers-art-v144.mjs";
+import {libelleSansItineraire,quartierDuPilote} from "./quartiers-art-v144.mjs";
+import {derelictFiche} from "./quartiers-derelict-v144.mjs"; // décision 72 : noms des quartiers du Derelict
 import {colonnesDe} from "./grille-v144.mjs"; // v1.44 : 64 colonnes, ou 128 avec le plan en quartiers
 import {endlessClock} from "./endless.mjs";
 import {SURVIVAL_APC_MISSION,breathPhase,isSurvival,survivalTimeline} from "./survival.mjs";
@@ -45,7 +46,18 @@ function nextCell(nav,i,goal,COLS){
   for(const n of [i+x,i+y,i-x,i-y])if(nav[n]===d)return n;
 }
 
-function guideTo(s,target,objective){
+// Décision 72 : sur le Derelict, le guide nomme le quartier réel du plan où se trouve la cible (relais, pad).
+// Sans plan du Derelict (Hadley, autres Survies) : null, libellés inchangés. Aucun chiffre de règle.
+let quartiersDerelict=null;
+export function repereDerelict(s,cible){
+  if(s?.quartiers?.lieu!=="derelict"||!cible)return null;
+  quartiersDerelict??=derelictFiche().quartiers;
+  return quartierDuPilote(quartiersDerelict,cible)?.nom??null;
+}
+const nommer=(s,cible,objective)=>{const lieu=repereDerelict(s,cible);return lieu?objective+" · "+lieu:objective;};
+
+function guideTo(s,target,label){
+  const objective=nommer(s,target,label);
   const COLS=colonnesDe(s.grid),p=s.p,at=cell(p,COLS),goal=cell(target,COLS),nav=route(s,goal,at);
   if(!(nav[at]>0))return {objective:libelleSansItineraire(s,target)}; // v1.44 : dit pourquoi (porte scellée, sas fermé)
   const next=nextCell(nav,at,goal,COLS);
