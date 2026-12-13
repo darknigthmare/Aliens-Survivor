@@ -262,9 +262,22 @@ Pour le bandeau, le plafond de lignes de crochet de `view.mjs` dans `validate_le
 
 Reste visible : dans l'épave, hors du disque de lampe, les parois sont très sombres ; le texte des plaques ressort gris clair plutôt que blanc cassé ; en jeu, le bandeau de cadre de la Survie du Derelict dit encore « Le film ».
 
-À confirmer par le propriétaire : le cadre « Création du jeu » comme cinquième libellé de cadre.
+Le cadre « Création du jeu » a été confirmé par le propriétaire (décision 62, §15).
 
-## 15. Reste ouvert
+## 15. Décisions 61 à 64 (13 décembre 2026)
+
+Réponses du propriétaire aux points laissés « à confirmer » aux §12 à §14 ([chapitre 175 §7](175_AUDIT_LORE_CONCEPT_V141.md)).
+
+| Décision | Contenu | État |
+| --- | --- | --- |
+| 61 | Le Derelict existe sous trois formes en parallèle : habillage de la Survie de LV-426, contrat distinct, carte sans fin | habillage codé (§13) ; contrat distinct et carte sans fin à faire |
+| 62 | Cadre « Création du jeu » confirmé, à afficher aussi dans le bandeau en jeu | accueil fait (§14) ; bandeau en jeu à faire |
+| 63 | L'ordre de visite par objectif est gardé en campagne | codé (§12) |
+| 64 | Suite : œufs et épave lisible, vue de LV-223 et Planète 4, terrain en campagne, défauts restants | à faire |
+
+Restent « à confirmer » : la soute ouvrable avant la salle du pilote, l'extraction au point de pose, le geste sur E en campagne, le tableau relancé par simple présence.
+
+## 16. Reste ouvert
 
 - Corriger les défauts du §9 et voir ce qui ne l'a pas été ; habiller le nouveau plan.
 - En campagne : ce que le §12 liste comme non codé. Sur le Derelict : ce que le §13 liste comme non fait.

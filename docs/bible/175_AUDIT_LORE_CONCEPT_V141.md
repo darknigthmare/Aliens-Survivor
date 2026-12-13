@@ -210,6 +210,10 @@ Décision du propriétaire pour LORE-05 : **selon le contexte joué**. Quand la 
 | 58 | Évolution de la carte pendant la partie | **Zones qui s'ouvrent** depuis un noyau |
 | 59 | Terrain utilisable | **Les quatre familles** : portes et bouches à sceller, dangers de décor, lumière et courant, repères et points d'appui |
 | 60 | Périmètre du level design | **Toutes les cartes**, Hadley d'abord |
+| 61 | Forme de la Survie du Derelict | **Trois formes en parallèle** : l'habillage de la Survie de LV-426, un contrat distinct, une carte sans fin |
+| 62 | Cadre affiché pour le Derelict | **« Création du jeu »**, cinquième libellé de cadre, affiché aussi en jeu |
+| 63 | Accès par objectif en campagne | **Ordre gardé** sur Fiorina 161, Planète 4, le Nostromo et LV-223 ; retour toujours libre |
+| 64 | Suite du level design | **Les quatre chantiers** : œufs et épave lisible, vue de LV-223 et Planète 4, terrain en campagne, défauts restants |
 | 16 | Point de vue | **Vue de dessus par défaut**, avec un réglage avant la partie pour passer en trois quarts |
 
 Questions encore ouvertes : valeurs chiffrées des conditions du terminal (playtest) ; noms des personnages du jeu de 2013 à relever sur le jeu.
