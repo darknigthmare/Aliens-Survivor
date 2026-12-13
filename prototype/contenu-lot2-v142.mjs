@@ -61,7 +61,7 @@ export const LOT2_CASTES = Object.freeze([
   c("fte_pathogen_stalker", {name: "Stalker du pathogène", family: "pathogen", source: "G21", work: "Aliens: Fireteam Elite", era: "2202", edition: "jeu de base",
     archetype: "stalker", hp: 42, r: 10, speed: 84, damage: 9, xp: 4, look: {shape: "blk_chevron", body: "#4c4456", accent: "#c7b0e0"},
     behaviorNote: "Réutilise l'embuscade existante."}),
-  c("fte_pathogen_brute", {name: "Brute du pathogène", family: "pathogen", source: "G21", work: "Aliens: Fireteam Elite", era: "2202", edition: "jeu de base",
+  c("fte_pathogen_brute", {name: "Brute du pathogène", family: "pathogen", source: "G21", work: "Aliens: Fireteam Elite", era: "2202", edition: "extension Pathogen (2022)",
     archetype: "brute", hp: 125, r: 14, speed: 56, damage: 15, xp: 8, look: {shape: "blk_pentagon", body: "#3e3848", accent: "#b9a2d6"},
     behaviorNote: "Réutilise l'archétype lourd existant."}),
   c("dd_runner", {name: "Coureur (Dark Descent)", family: "xeno", source: "G23", work: "Aliens: Dark Descent", era: "2198", edition: "jeu de base",

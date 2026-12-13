@@ -1,0 +1,370 @@
+{
+  "version": 150,
+  "date": "2026-12-13",
+  "certifies1to1": false,
+  "selectedPngs": 6,
+  "rejectedQaOutputs": 1,
+  "reviews": [
+    {
+      "sourceReport": "root/independent-review-root.json",
+      "report": {
+        "reviewer": "root_independent_of_generating_agents",
+        "date": "2026-12-13",
+        "certifies1to1": false,
+        "reviews": [
+          {
+            "subjectId": "fr_infected_fifield",
+            "originalFile": "exec-363f56b3-e3c3-4348-8765-6b5fcf645262.png",
+            "decision": "selected_review_pending",
+            "referencesInspected": [
+              "51339-Fifield1-1300x.jpg",
+              "m-rezard-5ccb21d82587158.jpg"
+            ],
+            "observations": [
+              "Maquillage final identifiable, front gonflé, barbe et crête de cheveux ; combinaison NECA bleu-vert/charbon, corps et bottes entiers.",
+              "Silhouette oblique réellement différente du dorsal."
+            ],
+            "limitations": [
+              "Coloration et détails des lésions plus saturés que la photographie finale.",
+              "Le marquage latéralisé du costume interdit de traiter le miroir comme une vue opposée fidèle."
+            ]
+          },
+          {
+            "subjectId": "fr_offspring",
+            "originalFile": "exec-182ad29f-94e1-45bb-8dc5-29c3d46e204f.png",
+            "decision": "rejected_qa_not_exported",
+            "referencesInspected": [
+              "LEG_ROM_OnSet_Offspring_0701.JPG",
+              "offspring_maquette_oblique.jpg"
+            ],
+            "observations": [
+              "Trois tubes alignés sur le côté proche au lieu des deux paires du modèle Legacy.",
+              "Visage court et tête plus globuleuse que la référence finale."
+            ],
+            "requestedCorrection": "Répartir quatre tubes en deux paires et allonger les proportions du visage depuis la référence."
+          },
+          {
+            "subjectId": "fr_offspring",
+            "originalFile": "exec-bee70779-4561-4581-8f8f-6e6d3f0d6c24.png",
+            "decision": "selected_review_pending",
+            "referencesInspected": [
+              "LEG_ROM_OnSet_Offspring_0701.JPG",
+              "offspring_maquette_oblique.jpg"
+            ],
+            "observations": [
+              "Correction inspectée : quatre tubes en deux paires à deux hauteurs, silhouette entière, longue queue et membres conservés."
+            ],
+            "limitations": [
+              "Crâne et visage encore plus arrondis que la photo finale.",
+              "Reflets plus humides et proportions de queue non calibrées depuis la géométrie finale CG."
+            ]
+          },
+          {
+            "subjectId": "fr_fte_pathogen_brute",
+            "originalFile": "exec-9a703d36-e2f8-488e-8469-ef9906014f64.png",
+            "decision": "selected_review_pending",
+            "referencesInspected": [
+              "Brute_hires.png",
+              "Brute_inGm03.png"
+            ],
+            "observations": [
+              "Tête longue, épines dorsales, deux massues d’avant-bras et deux jambes conformes aux grandes structures de la sculpture et du rendu de jeu.",
+              "Aucune queue générique ajoutée."
+            ],
+            "limitations": [
+              "Surface plus noueuse et humide que certaines surfaces du modèle de jeu.",
+              "Oblique assez frontale ; marges hautes et basses étroites."
+            ]
+          },
+          {
+            "subjectId": "fr_fte_pathogen_stalker",
+            "originalFile": "exec-21ddc1de-b418-41be-9631-105ad2427673.png",
+            "decision": "selected_review_pending",
+            "referencesInspected": [
+              "pathogen_card_01.jpg",
+              "pathogen_card_02.jpg"
+            ],
+            "observations": [
+              "Quatre appuis et deux membres relevés, contours crochus et tentacules faciaux présents ; conforme au sujet Stalker de la promotion 2021."
+            ],
+            "limitations": [
+              "Nombre et courbes exactes des tentacules/pointes restent interprétés.",
+              "Texture plus veinée, couleur plus rose selon les éclairages sources."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sourceReport": "root/independent-review-films.json",
+      "report": {
+        "version": "V150",
+        "reviewer": "/root/v148_film_views",
+        "reviewType": "independent_visual_review",
+        "referencesInspected": [
+          {
+            "filename": "/workspace/scratch/ef05ec11f48c/references_v150/root/pathogen_card_01.jpg",
+            "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2021/07/E66nBCTXMAQ9ipV.jpg",
+            "sha256": "53d9230cd05a23972e1dc9b6b8b96facc59f0161d71cbbdf9604cb756ffecda0",
+            "bytes": 2221731,
+            "inspected": true
+          },
+          {
+            "filename": "/workspace/scratch/ef05ec11f48c/references_v150/root/covenant_pods_film_still.jpg",
+            "url": "https://i.sstatic.net/qGubm.jpg",
+            "sha256": "f1cda997cc7eb09280f319a3a3451a48bb2de070629109e74bceb204b4dbd2e7",
+            "bytes": 202087,
+            "inspected": true
+          },
+          {
+            "filename": "/workspace/scratch/ef05ec11f48c/references_v150/root/covenant_drd_0175.jpg",
+            "url": "https://vfxblog.com/wp-content/uploads/2017/05/drd_074_0175.jpg",
+            "sha256": "fe9088343c3bb0cd1bd2278d93cf4d4d0ed240627e3ca6d628d1101ef4bb71fc",
+            "bytes": 207747,
+            "inspected": true
+          }
+        ],
+        "diagnosticInspected": "/workspace/scratch/ef05ec11f48c/references_v150/root/independent-review-films-composite.png",
+        "sourceIdentityNote": "Photographs and generated pixels inspected locally. Source-page identities are those documented in the coordinator journal; no new web retrieval was performed for this review.",
+        "generatedPixelsEdited": false,
+        "subjects": [
+          {
+            "subjectId": "fr_fte_pathogen_popper",
+            "output": "/workspace/scratch/ef05ec11f48c/generated_images/exec-c845f2d0-c961-444d-a8ec-3d9939af87d9.png",
+            "metadata": {
+              "subjectId": "fr_fte_pathogen_popper",
+              "targetId": "fr_fte_pathogen_popper__three_quarter_east",
+              "output": "/workspace/scratch/ef05ec11f48c/generated_images/exec-c845f2d0-c961-444d-a8ec-3d9939af87d9.png",
+              "dimensions": [
+                1536,
+                1024
+              ],
+              "mode": "RGBA",
+              "sha256": "ebab51acda1383737fb010aafa4d3dc7b6ec73f3a37d6894f3aa72910a23feda",
+              "bytes": 1741896,
+              "alphaExtrema": [
+                0,
+                255
+              ],
+              "alpha32Bounds": [
+                156,
+                102,
+                1400,
+                923
+              ],
+              "marginsAlpha32": [
+                156,
+                102,
+                136,
+                101
+              ],
+              "alphaCounts": {
+                "zero": 1169123,
+                "low1to31": 26077,
+                "atLeast32": 377664
+              },
+              "anchor": [
+                0.52,
+                0.71
+              ]
+            },
+            "verdict": "GENERATED_REVIEW_PENDING",
+            "eliminatingDefectFound": false,
+            "configurationReviewed": {
+              "anchor": [
+                0.52,
+                0.71
+              ],
+              "widthFactor": 5.0,
+              "mirrorSafe": true
+            },
+            "findings": [
+              "Compared only with the small foreground creatures in pathogen_card_01.jpg, not the large tentacled Stalker behind them.",
+              "The pale compact crawler, broad smooth rounded skull, small toothed mouth, four bent limbs and raised rear haunches match the principal silhouette of those small subjects.",
+              "Complete head and all four limb extremities remain in frame. The direction is an oblique screen-right three-quarter view with visible skull top and near flank.",
+              "Native Canvas composites on light and dark backgrounds have no opaque halo or backdrop. RGB feathering outside the silhouette in the standalone viewer does not represent visible opaque pixels.",
+              "Alpha>=32 margins are [156,102,136,101]; the footprint anchor lies below the torso between the four contact zones.",
+              "Horizontal mirroring is reasonable for this approximately bilateral creature without directional labels."
+            ],
+            "limitations": [
+              "Single official promotion image with several individuals; rear anatomy and exact unseen limb roots are interpreted.",
+              "The feet end in simplified wedges rather than the sharper hooked tips apparent in the promotional subjects.",
+              "Surface sculpt is fleshier, glossier and more pink-gray than the cool game render.",
+              "The body proportions, eye/mouth relief and concealed anatomy are not certified 1:1.",
+              "The historical V145 dorsal was not used as anatomical authority and may differ.",
+              "Camera 35 degrees and widthFactor 5.0 are presentation targets, not calibrated source-model measurements."
+            ]
+          },
+          {
+            "subjectId": "fr_spore_pod",
+            "output": "/workspace/scratch/ef05ec11f48c/generated_images/exec-87ab6eab-b2f7-44ef-8fdc-023af1b973ad.png",
+            "metadata": {
+              "subjectId": "fr_spore_pod",
+              "targetId": "fr_spore_pod__three_quarter_east",
+              "output": "/workspace/scratch/ef05ec11f48c/generated_images/exec-87ab6eab-b2f7-44ef-8fdc-023af1b973ad.png",
+              "dimensions": [
+                1254,
+                1254
+              ],
+              "mode": "RGBA",
+              "sha256": "68544f3b25793c49d79537d121e4220200c1b9940b5cee4977a639a2835bad3a",
+              "bytes": 1842459,
+              "alphaExtrema": [
+                0,
+                255
+              ],
+              "alpha32Bounds": [
+                178,
+                156,
+                1073,
+                1121
+              ],
+              "marginsAlpha32": [
+                178,
+                156,
+                181,
+                133
+              ],
+              "alphaCounts": {
+                "zero": 923326,
+                "low1to31": 33368,
+                "atLeast32": 615822
+              },
+              "anchor": [
+                0.5,
+                0.86
+              ]
+            },
+            "verdict": "GENERATED_REVIEW_PENDING",
+            "eliminatingDefectFound": false,
+            "configurationReviewed": {
+              "anchor": [
+                0.5,
+                0.86
+              ],
+              "widthFactor": 3.6,
+              "mirrorSafe": true
+            },
+            "findings": [
+              "Compared with covenant_pods_film_still.jpg and the production still covenant_drd_0175.jpg.",
+              "The gray-brown fuzzy fungal sac, rounded low body, tapering upper neck and one simple opening retain the identifiable film form.",
+              "Whole sac and basal outline are in frame. No invented limbs, root network, petals or xenomorph-egg opening are present.",
+              "Fine surface fibers composite cleanly on light and dark Canvas backgrounds; no rectangular opaque backdrop is observed.",
+              "Alpha>=32 margins are [178,156,181,133]. Anchor [.5,.86] is a plausible basal contact projection; directional mirroring has no identity conflict for this stationary form."
+            ],
+            "limitations": [
+              "The generated silhouette and round opening are somewhat more regular and the neck more pronounced than the partially compressed/irregular film sacs.",
+              "The lower sac is hidden among vegetation in the sources; the exposed basal edge is a restrained reconstruction.",
+              "Film lighting includes a bright hand lamp and cool grading; absolute color and fiber density cannot be calibrated from these stills.",
+              "Camera elevation 35 degrees and widthFactor 3.6 remain game presentation estimates, not physical measurements.",
+              "The historical V145 dorsal was not an anatomical authority. No 1:1 or exact between-view certification."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sourceReport": "independent-art-review-games.json",
+      "report": {
+        "batch": "V150",
+        "reviewer": "v148_dd_views",
+        "date": "2026-12-13",
+        "method": "Read-only inspection of downloaded source photographs and original generated PNGs, read-only Pillow alpha statistics, native Canvas composition. No source pixels modified and no generation call made during this cross-review.",
+        "scope": "Fifield initial candidate and Offspring correction2 only; independent of generation agent.",
+        "diagnostic": "references_v150/independent_films_composite.png",
+        "diagnosticContainsThirdPartyPhotography": false,
+        "entries": [
+          {
+            "subjectId": "fr_infected_fifield",
+            "output": "/workspace/scratch/ef05ec11f48c/generated_images/exec-363f56b3-e3c3-4348-8765-6b5fcf645262.png",
+            "sha256": "51aceb27178b5936e646d1f2679324b98ad8d4f542e38ebdf5fcaf568f788b7f",
+            "referencesInspected": [
+              "51339-Fifield1-1300x.jpg",
+              "51339-Fifield2-1300x.jpg",
+              "m-rezard-5ccb21d82587158.jpg",
+              "m-rezard-5ccb21d62587154.jpg"
+            ],
+            "finding": "Acceptable generated review-pending candidate. Matches the final mutated Fifield's enlarged textured skull, short dark crest, beard and blue-grey Prometheus suit with collar, plated shoulder/forearm/thigh components. Does not substitute the alternate tall creature concept.",
+            "camera": "True front/flank/top oblique facing right; numerical35-degree angle uncalibrated.",
+            "silhouette": "Whole head, hands and both boots. Tight top7px/bottom6px margins at alpha>=32, with no opaque edge truncation.",
+            "dimensions": [
+              1024,
+              1536
+            ],
+            "alphaExtrema": [
+              0,
+              254
+            ],
+            "alphaBounds32": [
+              177,
+              7,
+              868,
+              1530
+            ],
+            "alphaComposite": "Real clean transparency on dark Canvas; hidden RGB vignette in raw display does not appear.",
+            "anchor": [
+              0.5,
+              0.9
+            ],
+            "anchorVerdict": "Reasonable midpoint between the two soles, confirmed on Canvas.",
+            "widthFactor": 4,
+            "scaleVerdict": "Reasonable gameplay human-sized candidate at r13; 78px full image height. No metric canon claim.",
+            "mirrorSafe": false,
+            "mirrorRationale": "Suit patch and chest tubing/attachments are visibly asymmetric. Preserve drawn east pose and use existing tactical fallback for unsupported directions.",
+            "eliminatoryDefects": [],
+            "reserves": [
+              "Fine face details and suit emblem typography remain generated interpretation.",
+              "Current pose is an alert staggered stance, not an animation frame family."
+            ]
+          },
+          {
+            "subjectId": "fr_offspring",
+            "output": "/workspace/scratch/ef05ec11f48c/generated_images/exec-bee70779-4561-4581-8f8f-6e6d3f0d6c24.png",
+            "sha256": "6036035fc7c7dea1fe8f41cfb24e70e8ae38510e0d3e7b657a43f7754aebff5b",
+            "referencesInspected": [
+              "offspring_maquette_oblique.jpg",
+              "LEG_ROM_OnSet_Offspring_0704.JPG",
+              "LEG_ROM_OnSet_Offspring_1219.JPG",
+              "LEG_ROM_OnSet_Offspring_0701.JPG"
+            ],
+            "finding": "Acceptable generated review-pending candidate after targeted correction. Four short back tubes are now visible in two paired levels, resolving the earlier concrete arrangement issue. Long neck, prominent ribs, elongated arms/hands, elbow projections and narrow body follow Legacy references.",
+            "camera": "True oblique front/flank/top facing right;35-degree request not calibrated.",
+            "silhouette": "Both feet, all fingers, head and curved tail complete; top7px/bottom14px silhouette margin at alpha>=32.",
+            "dimensions": [
+              1024,
+              1536
+            ],
+            "alphaExtrema": [
+              0,
+              254
+            ],
+            "alphaBounds32": [
+              34,
+              7,
+              896,
+              1522
+            ],
+            "alphaComposite": "Real clean transparency on light Canvas; raw display's vignette is not an opaque backdrop.",
+            "anchor": [
+              0.545,
+              0.91
+            ],
+            "anchorVerdict": "Reasonable midpoint between both sole contacts on the corrected PNG, confirmed on Canvas.",
+            "widthFactor": 4.4,
+            "scaleVerdict": "At radius16, full image is70.4×105.6px, visibly taller than Fifield's52×78px. This is a gameplay scale, not film-measured height.",
+            "mirrorSafe": true,
+            "mirrorRationale": "No source-defined unilateral equipment or major structural asymmetry established; use remains a mirrored static pose only.",
+            "eliminatoryDefects": [],
+            "reserves": [
+              "Cranium remains fuller and face more rounded/youthful than the longer angular Legacy face. Improvement after correction is visible, but likeness is not1:1.",
+              "Surface is glossy with denser fine texture than several practical maquette photographs; lighting varies in sources.",
+              "Tail shape/length is an interpreted CG completion. The inspected practical reference images do not themselves verify exact tail dimensions; primary interview evidence is maintained by generation agent.",
+              "Four tube placement is readable, but hidden-side geometry cannot be certified from one pose."
+            ]
+          }
+        ],
+        "conclusion": "Both admissible as GENERATED_REVIEW_PENDING candidates with listed reservations. No additional generation requested by this reviewer. Runtime world/gallery proof remains separate."
+      }
+    }
+  ]
+}

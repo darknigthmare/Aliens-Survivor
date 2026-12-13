@@ -1,0 +1,929 @@
+{
+  "version": 150,
+  "date": "2026-12-13",
+  "scope": "Source-specific three-quarter views for six existing film and Pathogen subjects.",
+  "referencePolicy": "Source images inspected locally. Repository holds source URLs/hashes and exact prompts, not downloaded source photographs. Selected generated PNG bytes unchanged.",
+  "referenceCatalog": {
+    "pages": [
+      {
+        "subjectId": "fr_offspring",
+        "url": "https://www.legacyefx.com/alien-romulus",
+        "type": "primary_production_vendor",
+        "note": "Distinguish development maquettes from final on-set makeup; selected images recorded individually."
+      },
+      {
+        "subjectId": "fr_offspring",
+        "url": "https://www.stanwinstonschool.com/blog/alien-romulus-behind-the-scenes-practical-effects-with-fx-legends-creating-xenomorphs-facehuggers-chestbursters-rook-offspring-spaceships",
+        "type": "primary_creator_interview",
+        "note": "Interview with Legacy co-founder Shane Mahan. Describes final digital tail and eye augmentation. Text consulted; no additional picture used."
+      },
+      {
+        "subjectId": "fr_infected_fifield",
+        "url": "https://martinrezard.com/",
+        "type": "primary_creator_final_sculpt_and_makeup",
+        "note": "Selected captions explicitly say Fifield final sculpt and Fifield final makeup applied with Josh Weston, supervisor Neal Scanlan."
+      },
+      {
+        "subjectId": "fr_infected_fifield",
+        "url": "https://store.necaonline.com/blogs/news/shipping-this-week-christmas-story-and-elf-body-knockers-figures-from-prometheus-and-teenage-mutant-ninja-turtles-1",
+        "type": "licensed_manufacturer_final_release",
+        "note": "2017 Lost Wave final product, used for full costume and body proportions; toy measurements are not canonical film size."
+      },
+      {
+        "subjectId": "fr_infected_fifield",
+        "url": "https://necaonline.com/51339-fifield1-1300x/",
+        "type": "licensed_manufacturer_photo_attachment"
+      },
+      {
+        "subjectId": "fr_infected_fifield",
+        "url": "https://necaonline.com/51339-fifield2-1300x/",
+        "type": "licensed_manufacturer_photo_attachment"
+      },
+      {
+        "subjectId": "fr_fte_pathogen_brute",
+        "url": "https://www.aliensfireteamelite.com/en/community/pathogen-deep-dive-an-exhilarating-new-story/",
+        "type": "official_game_publisher",
+        "verified": "29 August 2022 article identifies new Pathogen Brute with two huge fist-like arm growths; Stalkers already present. Brute belongs to Pathogen expansion."
+      },
+      {
+        "subjectId": "fr_fte_pathogen_brute",
+        "url": "https://stegoneggs.com/professional-1",
+        "type": "game_artist_portfolio",
+        "verified": "Ashley Stegon's own Games/Film portfolio, Aliens Fireteam Elite / Cold Iron Studios Senior Character Artist section, includes Brute_hires and Brute_inGm03. Model features agree with official screenshot."
+      },
+      {
+        "subjectId": "fr_fte_pathogen_stalker",
+        "url": "https://www.avpgalaxy.net/2021/07/22/pathogen-enemies-featured-in-aliens-fireteam-elite/",
+        "type": "secondary_host_of_primary_game_media",
+        "verified": "July 2021 article explicitly attributes both Stalker media to Cold Iron and embeds the two original official social posts. Direct official tweets unavailable to retrieval tool; images accessible from article and inspected. Six-legged Leon-895 host is described by Cold Iron; visible mutated model is authoritative."
+      },
+      {
+        "subjectId": "fr_fte_pathogen_popper",
+        "url": "https://twitter.com/AliensFireteamE/status/1418254573765111816",
+        "type": "official_promotion_linked_from_relay",
+        "note": "Official social post linked from 22 July 2021 announcement; image fetched from AVPGalaxy relay."
+      },
+      {
+        "subjectId": "fr_fte_pathogen_popper",
+        "url": "https://www.avpgalaxy.net/2021/07/22/pathogen-enemies-featured-in-aliens-fireteam-elite/",
+        "type": "official_image_relay"
+      },
+      {
+        "subjectId": "fr_spore_pod",
+        "url": "https://vfxblog.com/2017/05/23/luma-ear-canal-alien-covenant-vfx/",
+        "type": "primary_interview_with_vfx_supervisor_and_production_still"
+      },
+      {
+        "subjectId": "fr_spore_pod",
+        "url": "https://www.artofvfx.com/alien-covenant-brendan-seals-vfx-supervisor-luma-pictures/",
+        "type": "primary_interview_with_vfx_supervisor"
+      },
+      {
+        "subjectId": "fr_spore_pod",
+        "url": "https://movies.stackexchange.com/questions/89384/what-is-the-origin-of-the-fungal-spores",
+        "type": "film_still_relay",
+        "note": "Image only used as movie frame evidence; community commentary not an anatomical authority."
+      }
+    ],
+    "images": [
+      {
+        "subjectId": "fr_offspring",
+        "url": "https://images.squarespace-cdn.com/content/v1/5bfdc74875f9ee194f3e0add/1734121137932-TFVDTPHYOTZB4M61HRWY/LEG_ROM_OnSet_Offspring_1219.JPG",
+        "filename": "LEG_ROM_OnSet_Offspring_1219.JPG",
+        "bytes": 661306,
+        "sha256": "a3bd2209a5dee9374d7332044a5387cd4b4bb3339060e1f65d4baedbd53607bd",
+        "inspected": true,
+        "selectedInput": true
+      },
+      {
+        "subjectId": "fr_offspring",
+        "url": "https://images.squarespace-cdn.com/content/v1/5bfdc74875f9ee194f3e0add/1734121048234-V3O8TSYTFOUXEXQSJ5KL/230224_ARR_Offspring_20%E2%80%9D-Maquette_SS_Legacy_V001.jpg",
+        "filename": "offspring_maquette_oblique.jpg",
+        "bytes": 194614,
+        "sha256": "f178eb2174956aa5c40ee08efbd2536f9c757469f674c960983405600b3a4d1e",
+        "inspected": true,
+        "selectedInput": true,
+        "note": "Production design maquette, before the final CG tail addition; not a calibrated final film 3D model."
+      },
+      {
+        "subjectId": "fr_offspring",
+        "url": "https://images.squarespace-cdn.com/content/v1/5bfdc74875f9ee194f3e0add/1734121097250-2C5VRXXZYJRGTPR1G9WL/LEG_ROM_OnSet_Offspring_0701.JPG",
+        "filename": "LEG_ROM_OnSet_Offspring_0701.JPG",
+        "bytes": 1292503,
+        "sha256": "a161ffa00330ca87cafd61fe956162df376104955b171b7abe19f087a4189703",
+        "inspected": true,
+        "selectedInput": true,
+        "note": "Practical makeup fitting used for the side-profile face/jaw proportion only in the targeted correction. Chair, bottle, socks and fitting seams excluded.",
+        "usedInAttempts": [
+          2
+        ]
+      },
+      {
+        "subjectId": "fr_offspring",
+        "url": "https://images.squarespace-cdn.com/content/v1/5bfdc74875f9ee194f3e0add/1734121102769-DKA0YGZNMKCJFR6XOTXD/LEG_ROM_OnSet_Offspring_0704.JPG",
+        "filename": "LEG_ROM_OnSet_Offspring_0704.JPG",
+        "bytes": 631599,
+        "sha256": "3c16e22b00f01ffb472e2198ba3bbd4b9c3a19255cb3650ca74415bb05caf919",
+        "inspected": true,
+        "selectedInput": true
+      },
+      {
+        "subjectId": "fr_infected_fifield",
+        "url": "https://cache.krop.com/m-rezard-5ccb21d62587154.jpg",
+        "caption": "Fifield final sculpt, Creature fx supervisor, Neal Scanlan",
+        "width": 850,
+        "height": 478,
+        "filename": "m-rezard-5ccb21d62587154.jpg",
+        "bytes": 180361,
+        "sha256": "f3bef6faec9436190be8b1081b5611d1cc63d7ce17ae9582626b20f23b9b2c95",
+        "inspected": true,
+        "selectedInput": true,
+        "note": "Creator explicitly identifies this as final sculpt or final makeup, not abandoned mutant concept."
+      },
+      {
+        "subjectId": "fr_infected_fifield",
+        "url": "https://cache.krop.com/m-rezard-5ccb21d82587158.jpg",
+        "caption": "Fifield final makeup applied with Josh Weston., Creature fx supervisor, Neal Scanlan",
+        "width": 850,
+        "height": 1275,
+        "filename": "m-rezard-5ccb21d82587158.jpg",
+        "bytes": 463419,
+        "sha256": "5362a57ff41d78c3f05e13e28167c9d0d6d11ae485d0fe03d7b37af6a1ce891a",
+        "inspected": true,
+        "selectedInput": true,
+        "note": "Creator explicitly identifies this as final sculpt or final makeup, not abandoned mutant concept."
+      },
+      {
+        "subjectId": "fr_infected_fifield",
+        "page": "https://necaonline.com/51339-fifield1-1300x/",
+        "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2017/06/51339-Fifield1-1300x.jpg",
+        "filename": "51339-Fifield1-1300x.jpg",
+        "bytes": 162126,
+        "sha256": "e86f2bb42db4140e92bbf47127d5f4d4d66717afdb890f244e9c379e21ba88dd",
+        "inspected": true,
+        "selectedInput": true
+      },
+      {
+        "subjectId": "fr_infected_fifield",
+        "page": "https://necaonline.com/51339-fifield2-1300x/",
+        "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2017/06/51339-Fifield2-1300x.jpg",
+        "filename": "51339-Fifield2-1300x.jpg",
+        "bytes": 748320,
+        "sha256": "996cceab046f43c6dc5ba897ff495a96b2d972825541c41e8ceac0edd466c890",
+        "inspected": true,
+        "selectedInput": true
+      },
+      {
+        "subjectId": "fr_fte_pathogen_brute",
+        "filename": "brute_official.jpg",
+        "url": "https://www.aliensfireteamelite.com/images/uploads/eab07730fe266d35868e5c9a1839f7ff.jpg",
+        "sourcePage": "https://www.aliensfireteamelite.com/en/community/pathogen-deep-dive-an-exhilarating-new-story/",
+        "sha256": "f6de96328b1d394a59750b8a78c8c92a8ccb1a6fa002ade0f96b2f57b587088d",
+        "bytes": 572344,
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "notes": "Viewed locally. Official Brute gameplay capture: elongated smooth pale cranial extension, paired curved shoulder spines, two elongated oval forearm clubs, pale body and two planted feet. Marine/environment not target.",
+        "inspected": true,
+        "selectedInput": true
+      },
+      {
+        "subjectId": "fr_fte_pathogen_brute",
+        "filename": "Brute_hires.png",
+        "url": "https://images.squarespace-cdn.com/content/v1/5a8e466d9f07f5a10c175bd6/1780632686496-WI4Y2Q2XJR6ZXYXHI2B1/Brute_hires.png",
+        "sourcePage": "https://stegoneggs.com/professional-1",
+        "sha256": "792d0955db09867d43a0494351a8ea39ba10c29ee5d7ec5062fcd3ca6c49756e",
+        "bytes": 544966,
+        "dimensions": [
+          1219,
+          754
+        ],
+        "notes": "Viewed locally. Ashley Stegon front/back sculpt screenshot, in Aliens Fireteam Elite / Cold Iron Senior Character Artist section. Confirms front/back cranial taper, curved paired spines and surface recesses; lower legs cropped. Same distinctive Brute as official 2022 screenshot.",
+        "inspected": true,
+        "selectedInput": true
+      },
+      {
+        "subjectId": "fr_fte_pathogen_brute",
+        "filename": "Brute_inGm03.png",
+        "url": "https://images.squarespace-cdn.com/content/v1/5a8e466d9f07f5a10c175bd6/1780632699372-KDR787J0PUINL95TYVVW/Brute_inGm03.png",
+        "sourcePage": "https://stegoneggs.com/professional-1",
+        "sha256": "176c8dbad4bbdc31daff78f5805973dfb29e11640c65162c1db37a83afb430d2",
+        "bytes": 5047010,
+        "dimensions": [
+          2500,
+          1515
+        ],
+        "notes": "Viewed locally. Full near-front in-game Brute posed by artist: both feet, long clubs, smooth head, curved dorsal/shoulder spines, white/pink-grey material. No unambiguous long tail visible.",
+        "inspected": true,
+        "selectedInput": true
+      },
+      {
+        "subjectId": "fr_fte_pathogen_stalker",
+        "filename": "E66nBCTXMAQ9ipV.jpg",
+        "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2021/07/E66nBCTXMAQ9ipV.jpg",
+        "sourcePage": "https://www.avpgalaxy.net/2021/07/22/pathogen-enemies-featured-in-aliens-fireteam-elite/",
+        "originalPublication": "https://twitter.com/AliensFireteamE/status/1418254573765111816",
+        "originalMediaObserved": "https://pbs.twimg.com/media/E66nBCTXMAQ9ipV?format=jpg&name=4096x4096",
+        "sha256": "53d9230cd05a23972e1dc9b6b8b96facc59f0161d71cbbdf9604cb756ffecda0",
+        "bytes": 2221731,
+        "dimensions": [
+          3840,
+          2160
+        ],
+        "notes": "Viewed locally. Cold Iron official promotional render relayed by AVPGalaxy, copyright 2021: target is large pale Stalker behind small Poppers. Broad low torso, multiple angular legs, two raised hook-ended limbs, reddish oral tentacles. Firsthand publisher image, secondary hosting; direct tweet inaccessible to retrieval tool.",
+        "inspected": true,
+        "selectedInput": true
+      },
+      {
+        "subjectId": "fr_fte_pathogen_stalker",
+        "filename": "E6_wmy7X0AUfcyx.jpg",
+        "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2021/07/E6_wmy7X0AUfcyx.jpg",
+        "sourcePage": "https://www.avpgalaxy.net/2021/07/22/pathogen-enemies-featured-in-aliens-fireteam-elite/",
+        "originalPublication": "https://twitter.com/AliensFireteamE/status/1418616961609748481",
+        "sha256": "0da5771e845ce6b7d2ff157302f59b436468e446d89eaee2f563989a474218d5",
+        "bytes": 237581,
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "notes": "Viewed locally. Cold Iron Stalker concept/close portrait relayed in same 2021 article: shield-like ridged facial plate, fleshy red-brown mouth tentacles, pale violet vein/fold shading, paired raised hook-like limb forms. It is not the 2022 Blight. Direct tweet inaccessible to retrieval tool.",
+        "inspected": true,
+        "selectedInput": true
+      },
+      {
+        "filename": "pathogen_card_01.jpg",
+        "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2021/07/E66nBCTXMAQ9ipV.jpg",
+        "sha256": "53d9230cd05a23972e1dc9b6b8b96facc59f0161d71cbbdf9604cb756ffecda0",
+        "bytes": 2221731,
+        "inspected": true,
+        "provenance": "Official Cold Iron July 2021 promotional render, relayed by AVPGalaxy"
+      },
+      {
+        "filename": "covenant_drd_0175.jpg",
+        "url": "https://vfxblog.com/wp-content/uploads/2017/05/drd_074_0175.jpg",
+        "sha256": "fe9088343c3bb0cd1bd2278d93cf4d4d0ed240627e3ca6d628d1101ef4bb71fc",
+        "bytes": 207747,
+        "inspected": true,
+        "provenance": "Alien: Covenant film still; original image relayed by source page"
+      },
+      {
+        "filename": "covenant_pods_film_still.jpg",
+        "url": "https://i.sstatic.net/qGubm.jpg",
+        "sha256": "f1cda997cc7eb09280f319a3a3451a48bb2de070629109e74bceb204b4dbd2e7",
+        "bytes": 202087,
+        "inspected": true,
+        "provenance": "Alien: Covenant film still; original image relayed by source page"
+      }
+    ]
+  },
+  "sourceCaveats": [
+    "Les anciennes vues ne sont ni remplacées ni utilisées comme preuve anatomique."
+  ],
+  "attempts": [
+    {
+      "attemptId": "fr_infected_fifield__three_quarter_east:1",
+      "targetId": "fr_infected_fifield__three_quarter_east",
+      "subjectId": "fr_infected_fifield",
+      "projection": "three-quarter",
+      "kind": "initial",
+      "tool": "image_gen.imagegen",
+      "prompt": "Create exactly one isolated, production-quality survival-game character sprite of INFECTED FIFIELD as he appears in the final released Prometheus (2012), using the supplied production and licensed references. This is the final Sean Harris prosthetic-makeup incarnation. Reference 1 is NECA's full-body licensed final infected Fifield figure for costume and human proportions. Reference 2 is Martin Rezard's explicitly captioned FINAL MAKEUP applied with Josh Weston under Neal Scanlan, for the head, remaining hair, beard and damaged helmet. Reference 3 is Rezard's FINAL SCULPT for the distended cranial volume. Reference 4 is NECA's detailed oblique face and costume photo. These exact final references are the anatomical authorities. Do not mix in the abandoned elongated-limbed mutant concept or an earlier alternate CGI design. Do not use any existing provisional game sprite as an anatomical template.\n\nVIEW: Genuine orthographic THREE-QUARTER EAST view, camera elevated exactly 35 degrees ABOVE THE GROUND PLANE, looking down obliquely. The character's body and face are directed predominantly screen RIGHT, slightly toward the viewer, so that the face, near flank, top of the shoulders and upper back all read with real depth. This must not be a flat overhead picture rotated on the canvas, a pure frontal view, or a side-profile cutout. Render the entire figure, from the highest hair/helmet edge through both boot soles, both complete hands and all equipment. Keep transparent padding on every edge.\n\nIDENTITY AND ANATOMY: Preserve recognizable human proportions and Sean Fifield's specific final infected face: enlarged irregular upper forehead/cranium with the prosthetic ridged skin texture, remaining short dark central mohawk hair, dense dark beard, human nose, human mouth and teeth, and pale human eyes. The head remains recognizably human under the makeup. Reproduce the final reference's established distortion, without adding fresh bleeding or an attack scene. No long alien dome, no tail, no claws replacing the gloves, no extra arms, no digitigrade monster legs, no transforming the character into a generic zombie or Colonial Marine.\n\nCOSTUME: Exact Prometheus exploration outfit: worn dark teal-blue flexible suit, dark charcoal chest and back armor, central circular mission emblem and small colored utility details as in the licensed photo, compact shoulder pads, black armored gauntlets and gloves, gray-tan knee/shin protection, and heavy matching boots. Preserve the thin practical costume silhouette and distinct panel layout; do not replace it with bulky futuristic military plate armor. Include the open broken/eroded helmet rim and neck collar seen in the final makeup production photograph, with the face clearly exposed; avoid an intact glass globe obscuring the face. Keep hands empty, no flashlight or weapon. Omit the manufacturer's text, toy articulation seams, figure stand and photographic backgrounds.\n\nPOSE: Grounded cautious walking/alert pose for gameplay, slightly hunched, two boots on an invisible level floor at staggered depths, knees naturally bent, human arms bent slightly away from the torso so the gloved hands remain distinct. The posture must preserve the final film's human scale rather than the rejected mutant proportions. One character only, no victim, no environment or props.\n\nRENDER AND DELIVERY: Realistic detailed game asset with coherent neutral cool light from upper left, restrained highlights, strong readable large forms, subtle local self-occlusion, natural suit texture. True transparent RGBA PNG: zero alpha outside the figure, solid readable character, clean antialiased boundary. No backdrop, no painted checkerboard, no floor plane, pedestal, text, multiple views or broad baked cast shadow. Output only the single complete east-facing three-quarter sprite.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "51339-Fifield1-1300x.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "m-rezard-5ccb21d82587158.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "m-rezard-5ccb21d62587154.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "51339-Fifield2-1300x.jpg",
+          "kind": "reference"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "reviewStatus": "completed",
+        "disposition": "selected_candidate",
+        "selectedForExport": true,
+        "identity": "Prometheus final infected Fifield makeup, not abandoned concept",
+        "alphaComposite": "Inspected on native Canvas light/dark backgrounds; no opaque backdrop.",
+        "wholeSilhouette": true,
+        "reviewers": [
+          "/root",
+          "/root/v148_dd_views",
+          "/root/v148_film_views"
+        ],
+        "limitations": [
+          "Final human-proportion infected makeup retained; discarded elongated CG mutant concepts excluded.",
+          "Blue-teal outfit and damaged forehead are somewhat more saturated than the neutral licensed references.",
+          "Exposed head and open collar resemble the NECA final figure; the broken transparent film helmet shell is not reconstructed.",
+          "Top7px and bottom6px margins at alpha>=32 are tight but all major silhouette parts remain inside the canvas.",
+          "Asymmetric patches and suit/neck details make horizontal mirroring unsafe.",
+          "Camera elevation35 degrees was requested, not geometrically calibrated from a source model.",
+          "No claim of source-certified1:1 fidelity or exact agreement with the historical V145 dorsal.",
+          "Width factors and ground anchors are game presentation estimates, not canonical metric dimensions."
+        ],
+        "independentReviewReport": "docs/art/v150/independent-art-review.json"
+      },
+      "output": {
+        "originalFile": "exec-363f56b3-e3c3-4348-8765-6b5fcf645262.png",
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          177,
+          7,
+          868,
+          1530
+        ],
+        "alphaCounts": {
+          "zero": 1051449,
+          "low1to31": 22393,
+          "atLeast32": 499022
+        },
+        "sha256": "51aceb27178b5936e646d1f2679324b98ad8d4f542e38ebdf5fcaf568f788b7f",
+        "bytes": 1914601,
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/enemies/individual_v150/fr_infected_fifield__three_quarter_east.png"
+      }
+    },
+    {
+      "attemptId": "fr_offspring__three_quarter_east:1",
+      "targetId": "fr_offspring__three_quarter_east",
+      "subjectId": "fr_offspring",
+      "projection": "three-quarter",
+      "kind": "initial",
+      "tool": "image_gen.imagegen",
+      "prompt": "Create exactly one isolated production-quality survival-game creature sprite of the fully grown OFFSPRING from Alien: Romulus (2024). Use the supplied Legacy Effects production references of this exact creature. Reference 1 is the Legacy maquette shown in four full-body angles: it defines the extremely tall thin proportions, long neck, humanlike elongated face, long hands, ribbed body and compact back tubes. Reference 2 is the final face on set, establishing the small black eyes, pale skin and facial shape. Reference 3 is the final on-set back appliance, establishing the four short open dorsal tubes and the spine. Use these production sources as the anatomical authorities. Do not imitate the humans, set, equipment, fitting seams or labels visible in the reference photographs. Do not substitute an Engineer, Neomorph, generic xenomorph or the Newborn from Alien Resurrection. No provisional game sprite is an anatomical authority.\n\nCAMERA: A genuine orthographic THREE-QUARTER EAST view, the camera elevated exactly 35 degrees ABOVE THE GROUND PLANE and looking down obliquely. The organism's face and direction of travel point screen RIGHT, slightly toward the viewer. Make the face, near side, top of the shoulders and a useful part of the back visible together through actual volume and foreshortening. This must be a newly constructed oblique volume, not a rotated overhead silhouette or a flat side-profile. Preserve the creature's striking upright tall stature instead of compressing it into a squat crawling animal. Frame the complete head, hands, feet and entire tail with generous transparent padding.\n\nIDENTITY: Very tall, narrow, pale ivory-gray humanoid hybrid with extraordinarily long lean arms and legs, a small elongated bald humanlike skull on a long narrow neck, subtle forehead and rear-head organic ridges, small dark glossy eyes, humanlike nose and unnerving narrow mouth. Keep the exposed-looking rib and sternum sculpt as sculptural organic surface anatomy, sunken abdomen, defined spine, four SHORT open fleshy dorsal tubes, small elbow projections, long splayed digits, and long thin humanlike feet from the production references. Preserve the pale mottled skin and faint vascular structure. Do not add a smooth elongated xenomorph dome, huge mandibles, large long back pipes, bulky muscles, armor, clothes or fantasy spikes. Keep the nonsexual creature anatomy consistent with the production maquette; do not invent human genital detail. No blood, injury or victim.\n\nTAIL AND POSE: Include the mature film creature's slender pale tapering spinal tail, added as a digital continuation of the lower spine, entirely visible in a restrained low S-curve toward screen left behind the legs. It must remain secondary to the extremely tall humanoid silhouette, with no oversized blade or thick warrior tail. The practical maquette photographs predate this final digital tail, so preserve the maquette's body proportions while adding that film-stage feature conservatively. Use a grounded upright walking-ready pose with a modest forward lean, slightly staggered planted feet and a gentle bend at the knees. Both long hands hang low and slightly apart from the thighs; all digits remain visible, with natural overlap and clear depth. No lunge, no other subject, no scenery.\n\nRENDER: High-quality realistic creature asset for a top-down/three-quarter survival game, neutral cool upper-left illumination, controlled wet highlights and local self-occlusion, crisp readable silhouette with fine secondary textures. True transparent RGBA PNG, with zero alpha in all surrounding space, solid readable flesh, no white or black backdrop, no painted checkerboard, no floor plane, no pedestal and no broad baked ground shadow. Only one complete east-facing three-quarter creature, no text and no contact sheet.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "offspring_maquette_oblique.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "LEG_ROM_OnSet_Offspring_1219.JPG",
+          "kind": "reference"
+        },
+        {
+          "file": "LEG_ROM_OnSet_Offspring_0704.JPG",
+          "kind": "reference"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "reviewStatus": "rejected",
+        "disposition": "rejected_qa",
+        "selectedForExport": false,
+        "rejectionReasons": [
+          "Three apparent dorsal tubes stacked on the near side instead of two bilateral pairs.",
+          "Face too short/round and skull too globular against the Legacy production photographs."
+        ],
+        "supersededBy": "/workspace/scratch/ef05ec11f48c/generated_images/exec-bee70779-4561-4581-8f8f-6e6d3f0d6c24.png",
+        "reviewers": [
+          "/root",
+          "/root/v148_film_views"
+        ],
+        "alphaComposite": "Valid alpha; rejection is anatomical, not background related.",
+        "independentReviewReport": "docs/art/v150/independent-art-review.json"
+      },
+      "output": {
+        "originalFile": "exec-182ad29f-94e1-45bb-8dc5-29c3d46e204f.png",
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          35,
+          11,
+          898,
+          1521
+        ],
+        "alphaCounts": {
+          "zero": 1199507,
+          "low1to31": 43546,
+          "atLeast32": 329811
+        },
+        "sha256": "96c196f08f0c309e410424e7c33b5a539d386e69ccd417a5be065e2a001a66a8",
+        "bytes": 1761375,
+        "disposition": "rejected_qa_not_exported"
+      }
+    },
+    {
+      "attemptId": "fr_offspring__three_quarter_east:2",
+      "targetId": "fr_offspring__three_quarter_east",
+      "subjectId": "fr_offspring",
+      "projection": "three-quarter",
+      "kind": "targeted_correction",
+      "tool": "image_gen.imagegen",
+      "prompt": "Edit the FIRST supplied PNG, the already generated full-body Offspring sprite, with a narrowly targeted anatomical correction. The other four supplied images are primary Legacy Effects production references of the exact OFFSPRING from Alien: Romulus (2024). They are the full-body four-angle maquette, the final on-set back appliance, the final face close-up and the side view of the makeup fitting. Use those photographs to correct the anatomy; do not copy any crew member, set, chair, bottle, label, appliance seam or clothing.\n\nCORRECTION 1 — BACK TUBES: The current sprite wrongly reads as three short tubes stacked along the same near side. Rebuild the dorsal arrangement as EXACTLY FOUR short fleshy open tubes, arranged in TWO BILATERAL PAIRS, one upper left/right pair and one lower left/right pair, flanking the spine as seen clearly in the maquette rear view and the on-set back photograph. There must be exactly TWO tube roots on the near side of the spine, one high and one lower; remove the extra third near-side tube. The two opposite far-side tubes belong at matching upper and lower levels, naturally partly hidden behind the torso in this three-quarter angle. Do not force all four openings into one visible row. Keep the tubes short, integrated with the ribbed back, and far smaller than warrior-xenomorph back pipes. Preserve the intervening spine.\n\nCORRECTION 2 — HEAD PROPORTIONS: Match the elongated narrow humanlike face and jaw in the final Legacy makeup references. The current sprite's face is too short and rounded beneath an overly globular cranium. Restore the longer nose-to-chin and jaw proportions, the narrow cheeks and long angular lower face, while retaining the characteristic pale bald skull, small glossy black eyes, humanlike nose and narrow mouth. Keep a plausible downward perspective at this camera elevation. Do not turn the face into a generic alien dome or add mandibles.\n\nPRESERVE: Keep the existing creature's very tall lean upright body, long neck, long limbs and digits, rib and sternum relief, pale skin, complete small elbow spurs, grounded staggered feet, hand positions and full slender tapering tail in its leftward curve. Retain the same neutral cool upper-left lighting and realistic game-sprite finish. Preserve the east/right-facing true orthographic three-quarter view with camera 35 degrees ABOVE THE GROUND PLANE, showing face, near flank and shoulder/back volume. Do not turn the image into a side profile, top-down rotation or front view. Do not add a different creature or change the pose.\n\nOUTPUT: One single complete isolated corrected creature sprite as a true transparent RGBA PNG. Preserve transparency. Keep the entire head, feet, fingers and tail inside the image with transparent breathing room. No scenery, floor, pedestal, broad cast shadow, labels, frame, contact sheet or extra subject. No new blood, injury or human sexual anatomy. Make only the two targeted anatomical corrections; retain all other useful features of the original sprite.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "exec-182ad29f-94e1-45bb-8dc5-29c3d46e204f.png",
+          "kind": "generated_view"
+        },
+        {
+          "file": "offspring_maquette_oblique.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "LEG_ROM_OnSet_Offspring_0704.JPG",
+          "kind": "reference"
+        },
+        {
+          "file": "LEG_ROM_OnSet_Offspring_1219.JPG",
+          "kind": "reference"
+        },
+        {
+          "file": "LEG_ROM_OnSet_Offspring_0701.JPG",
+          "kind": "reference"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "reviewStatus": "completed",
+        "disposition": "selected_candidate",
+        "selectedForExport": true,
+        "correctionOutcome": "Four tubes now readable as two bilateral pairs at two heights; face length improved. Residual head/face interpretation recorded.",
+        "alphaComposite": "Inspected on native Canvas light/dark backgrounds; no opaque backdrop.",
+        "wholeSilhouette": true,
+        "reviewers": [
+          "/root",
+          "/root/v148_dd_views",
+          "/root/v148_film_views"
+        ],
+        "limitations": [
+          "The correction restores four short dorsal tubes in two bilateral pairs at two heights.",
+          "The skull remains somewhat more voluminous and the face more rounded/juvenile than the long Legacy face; highlights are also stronger.",
+          "Practical Legacy references omit the final digital tail; its presence is supported by the Shane Mahan interview, but exact length and shape are reconstructed.",
+          "All four tube openings are visible in this reconstruction; exact far-side occlusion is interpreted from the available references.",
+          "Top7px and bottom14px margins at alpha>=32 are tight; head, fingers, feet and complete tail remain visible.",
+          "Camera elevation35 degrees was requested, not geometrically calibrated from a source model.",
+          "No claim of source-certified1:1 fidelity or exact agreement with the historical V145 dorsal.",
+          "Width factors and ground anchors are game presentation estimates, not canonical metric dimensions."
+        ],
+        "independentReviewReport": "docs/art/v150/independent-art-review.json"
+      },
+      "output": {
+        "originalFile": "exec-bee70779-4561-4581-8f8f-6e6d3f0d6c24.png",
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          34,
+          7,
+          896,
+          1522
+        ],
+        "alphaCounts": {
+          "zero": 1192588,
+          "low1to31": 39564,
+          "atLeast32": 340712
+        },
+        "sha256": "6036035fc7c7dea1fe8f41cfb24e70e8ae38510e0d3e7b657a43f7754aebff5b",
+        "bytes": 1779192,
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/enemies/individual_v150/fr_offspring__three_quarter_east.png"
+      }
+    },
+    {
+      "attemptId": "fr_fte_pathogen_brute__three_quarter_east:1",
+      "targetId": "fr_fte_pathogen_brute__three_quarter_east",
+      "subjectId": "fr_fte_pathogen_brute",
+      "projection": "three-quarter",
+      "kind": "initial",
+      "tool": "image_gen.imagegen",
+      "prompt": "Create one isolated production-candidate creature sprite for the game Aliens: Survivor: the exact Pathogen Brute from Aliens: Fireteam Elite — Pathogen (2022). Use the three supplied primary reference images as anatomical authority: official Cold Iron screenshot, Ashley Stegon's front/back high-resolution sculpt, and her in-game Brute screenshot. Preserve this specific model, without substituting a generic xenomorph or importing the historical generated overhead sprite.\n\nVIEW AND POSE: a true orthographic three-quarter view, camera elevated 35 degrees above the horizontal ground plane. Face EAST / screen right, with a slight turn toward the viewer so the front, near flank, top of skull and upper back are simultaneously visible. A grounded, crouched alert biped with both feet planted, knees flexed, and the two massive forearm clubs held apart beside the body. Entire silhouette fully visible: head tip, all shoulder/back spines, both clubs, both legs and all toes. Clear space between the clubs and legs. Give the subject at least 7 percent transparent margin on every side. This must be newly depicted volume in an oblique camera, not an overhead picture rotated or flattened.\n\nEXACT MODEL: pale cool ivory/grey skin with faint pink-violet variation and subtle veins; broad muscular shoulders and chest, narrow long waist, powerful bent hind legs and relatively slender lower legs. Extremely long smooth tapered cranial extension sweeps back/up from the small lowered face; preserve its rounded frontal bulb, tapered silhouette and minor surface nodules. Paired slender, curved bony spines rise around the shoulders and upper back as shown in the front/back sculpt. Long upper arms terminate in two huge elongated oval club-like forearm growths, with the characteristic longitudinal ridges and oval recesses of the references; these are natural closed clubs, not ordinary hands with fingers and not round stone fists. Match the reference feet and toes. Preserve intact creature skin and model-specific anatomy. No invented long segmented xenomorph tail, no ribbed black biomechanical armor, no queen crest, no large tumor blanket.\n\nRENDER: polished realistic game-creature cutout, crisp readable silhouette and restrained high-detail material, soft neutral illumination from upper left, enough fill to read the pale creature at small gameplay size. Fully transparent alpha background, opaque creature interior, clean antialiased edge. No environment, floor, pedestal, drop shadow, fog, vignette, frame, text, logo, label or extra subject. No marine or weapon from the reference scene. One creature only, no contact sheet.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "brute_official.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "Brute_hires.png",
+          "kind": "reference"
+        },
+        {
+          "file": "Brute_inGm03.png",
+          "kind": "reference"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "available": true,
+        "status": "GENERATED_REVIEW_PENDING",
+        "file": "/workspace/scratch/ef05ec11f48c/generated_images/exec-9a703d36-e2f8-488e-8469-ef9906014f64.png",
+        "dimensions": [
+          1374,
+          1145
+        ],
+        "mode": "RGBA",
+        "bytes": 1312719,
+        "sha256": "dfdaa2461ac1e151bc461e8475db8f3f15f08896a383061e4af4887f96fd30ca",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          66,
+          15,
+          1302,
+          1122
+        ],
+        "opaqueMargins32": [
+          66,
+          15,
+          72,
+          23
+        ],
+        "transparentPixels": 1002524,
+        "nonTransparentPixels": 570706,
+        "alphaAt8BorderPoints": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "alphaMostCommon": [
+          [
+            0,
+            1002524
+          ],
+          [
+            252,
+            213900
+          ],
+          [
+            253,
+            193158
+          ],
+          [
+            1,
+            72419
+          ],
+          [
+            251,
+            24980
+          ]
+        ],
+        "alphaThresholdForBounds": "alpha >= 32",
+        "transparency": "Real alpha confirmed by decoded statistics and native Canvas on light/dark backgrounds. Raw viewer hidden-RGB artifacts are not an opaque backdrop.",
+        "silhouetteComplete": true,
+        "modelFidelity": "Specific cranial extension, paired curved shoulder spines, two elongated club forearms and two legs agree with official screenshot and Ashley Stegon sculpt. Slightly more fine nodules, interpreted face detail.",
+        "camera": "True oblique front/flank/top visible, right-facing; requested 35 degrees not numerically certified.",
+        "anchorProposed": [
+          0.45,
+          0.925
+        ],
+        "mirrorSafeProposed": true,
+        "anchorRationale": "Midpoint of the two planted foot contacts, approximately[618,1059] in1374×1145 image.",
+        "scaleRationale": "radius14 × factor6.0 gives84×70px canvas, approximately75.6px opaque width.",
+        "diagnostic": "references_v150/games_agent/candidates_diagnostic.png",
+        "pixelEdits": false,
+        "reviewStatus": "completed",
+        "independentReviewReport": "docs/art/v150/independent-art-review.json"
+      },
+      "output": {
+        "originalFile": "exec-9a703d36-e2f8-488e-8469-ef9906014f64.png",
+        "dimensions": [
+          1374,
+          1145
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          66,
+          15,
+          1302,
+          1122
+        ],
+        "alphaCounts": {
+          "zero": 1002524,
+          "low1to31": 95530,
+          "atLeast32": 475176
+        },
+        "sha256": "dfdaa2461ac1e151bc461e8475db8f3f15f08896a383061e4af4887f96fd30ca",
+        "bytes": 1312719,
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/enemies/individual_v150/fr_fte_pathogen_brute__three_quarter_east.png"
+      }
+    },
+    {
+      "attemptId": "fr_fte_pathogen_stalker__three_quarter_east:1",
+      "targetId": "fr_fte_pathogen_stalker__three_quarter_east",
+      "subjectId": "fr_fte_pathogen_stalker",
+      "projection": "three-quarter",
+      "kind": "initial",
+      "tool": "image_gen.imagegen",
+      "prompt": "Create one isolated production-candidate creature sprite for the game Aliens: Survivor: the exact Pathogen Stalker / Leon-895 mutant from Aliens: Fireteam Elite (2021), also encountered in the Pathogen expansion. Use the two supplied Cold Iron promotional model/concept images as anatomical authority. In the first picture the target is ONLY the large six-limbed pale creature at the back/right with the reddish tentacled mouth; the small creatures in front are Poppers and must be omitted. The second image is a closer view of the same Stalker. Preserve this exact identity, without turning it into the Pathogen Blight, a Neomorph, or a conventional xenomorph.\n\nVIEW AND POSE: genuine orthographic three-quarter, camera 35 degrees above the horizontal ground plane, facing EAST / screen right with a slight turn toward the viewer. Show front, near flank and the top of its broad back in one coherent volume. Low, alert, grounded stance. Match the source's six major limbs: four angular supporting limbs spread around the low body with readable contact points, and the distinctive raised curved pair ending in bony hook/scythe forms. Do not lose or duplicate limbs. Keep the whole body, every hooked limb tip and every mouth tentacle inside the image, with at least 7 percent transparent margin on all sides. Newly render the oblique anatomy, never rotate a dorsal sprite.\n\nEXACT MODEL: a broad, low, pale ivory-grey body with lightly wrinkled skin, muscular limb roots and raised bony contours around its back, not a long humanoid torso. Follow the source's ridged shield-like facial plates and reddish-brown forward-projecting mouth tendrils, with the small pointed teeth/mandible details around them. Preserve the distinctive bent limbs and narrow bony blade/hook tips. Subtle pink-violet shading along folds and joints, as in the close reference. No ordinary xenomorph elongated dome, no long segmented tail, no black biomechanical tubing, no human hands. The crimson mouth tendrils are natural intact anatomy, with no injury, victim or gore.\n\nRENDER: polished realistic game-creature cutout, crisp readable silhouette, controlled fine texture that stays legible at tactical gameplay size. Soft neutral upper-left lighting plus sufficient fill to read the body and distinguish overlapping limbs. Fully transparent alpha background, opaque creature interior, clean antialiased edge. No background, environment, ground plane, shadow, smoke, vignette, podium, frame, logo, text, label, extra creature or contact sheet. One complete Stalker only.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "E66nBCTXMAQ9ipV.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "E6_wmy7X0AUfcyx.jpg",
+          "kind": "reference"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "available": true,
+        "status": "GENERATED_REVIEW_PENDING",
+        "file": "/workspace/scratch/ef05ec11f48c/generated_images/exec-21ddc1de-b418-41be-9631-105ad2427673.png",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGBA",
+        "bytes": 2135294,
+        "sha256": "c1d0bf84c8e279800a419ff4b6827531f82076644b5eed9c5a9ff8853ef0d082",
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          100,
+          35,
+          1436,
+          993
+        ],
+        "opaqueMargins32": [
+          100,
+          35,
+          100,
+          31
+        ],
+        "transparentPixels": 1011623,
+        "nonTransparentPixels": 561241,
+        "alphaAt8BorderPoints": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "alphaMostCommon": [
+          [
+            0,
+            1011623
+          ],
+          [
+            252,
+            287356
+          ],
+          [
+            253,
+            107296
+          ],
+          [
+            1,
+            56002
+          ],
+          [
+            251,
+            48788
+          ]
+        ],
+        "alphaThresholdForBounds": "alpha >= 32",
+        "transparency": "Real alpha confirmed by decoded statistics and native Canvas on light/dark backgrounds. Raw viewer hidden-RGB artifacts are not an opaque backdrop.",
+        "silhouetteComplete": true,
+        "modelFidelity": "Six principal limbs (four supporting, two raised hooks), low broad pale body and reddish oral tendrils agree with Cold Iron 2021 media; distinct from Blight and historical generic V145.",
+        "camera": "True oblique front/flank/top visible, right-facing; requested 35 degrees not numerically certified.",
+        "anchorProposed": [
+          0.41,
+          0.875
+        ],
+        "mirrorSafeProposed": true,
+        "anchorRationale": "Centroid of the four supporting foot contacts, approximately[630,896] in1536×1024 image.",
+        "scaleRationale": "radius10 × factor6.2 gives62×41.33px canvas, approximately53.93px opaque width.",
+        "diagnostic": "references_v150/games_agent/candidates_diagnostic.png",
+        "pixelEdits": false,
+        "reviewStatus": "completed",
+        "independentReviewReport": "docs/art/v150/independent-art-review.json"
+      },
+      "output": {
+        "originalFile": "exec-21ddc1de-b418-41be-9631-105ad2427673.png",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          100,
+          35,
+          1436,
+          993
+        ],
+        "alphaCounts": {
+          "zero": 1011623,
+          "low1to31": 73771,
+          "atLeast32": 487470
+        },
+        "sha256": "c1d0bf84c8e279800a419ff4b6827531f82076644b5eed9c5a9ff8853ef0d082",
+        "bytes": 2135294,
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/enemies/individual_v150/fr_fte_pathogen_stalker__three_quarter_east.png"
+      }
+    },
+    {
+      "attemptId": "fr_fte_pathogen_popper__three_quarter_east:1",
+      "targetId": "fr_fte_pathogen_popper__three_quarter_east",
+      "subjectId": "fr_fte_pathogen_popper",
+      "projection": "three-quarter",
+      "kind": "initial",
+      "tool": "image_gen.imagegen",
+      "prompt": "Create one individual transparent game sprite of the small PATHOGEN POPPER from Aliens: Fireteam Elite (2021), specifically ONE of the three small creatures in the foreground of the supplied official Cold Iron promotional render. The large tentacled creature behind them is the Stalker and must NOT be included or used as this subject's anatomy. Preserve the small Popper's visible game-model silhouette: low compact pale ivory body, disproportionately large rounded elongated swollen head, subtle irregular crest seams and shallow ridges toward the face, no visible human eyes, small close-set teeth in a low mouth, four thin angular crouching limbs with broad flattened pointed extremities as shown in the foreground creatures. Match the reference's skin material and restrained pale grey/ivory coloration with faint muted pink in folds. Do not copy the Stalker's red facial tendrils, raised scythes or its bulky body. Do not add a large spherical back bladder, horns, a new long tail, or extra legs. Show the complete single Popper in a quiet grounded crawling alert pose facing screen-right (east), body angled about 15 degrees toward the viewer, photographed from an elevated three-quarter game camera roughly 35 degrees above the horizontal; show both upper surfaces and the near side, with consistent foreshortening. This must be an actual oblique view, not a rotated overhead sprite. Orthographic-like perspective with negligible lens distortion. Clear readable small-creature proportions, sharp full silhouette including all visible extremities, centered with generous transparent margins, neutral studio illumination from upper left. One isolated creature only. Transparent RGBA background, no ground plane, no environment, no platform, no cast shadow, no typography, no logo, no interface, no collage. This is a static game asset reconstruction from the provided reference, no action or injury scene.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "pathogen_card_01.jpg",
+          "kind": "reference"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "reviewStatus": "completed",
+        "limitations": [
+          "Modèle reconstruit depuis une seule image promotionnelle officielle avec plusieurs individus ; parties masquées non calibrées.",
+          "Les pointes des pieds sont simplifiées et la texture est plus charnue que le modèle du jeu ; revue artistique encore ouverte.",
+          "Le dorsal V145 conserve une grosse poche et une queue interprétées ; il ne constitue pas l’autorité anatomique de cette vue."
+        ],
+        "independentReviewReport": "docs/art/v150/independent-art-review.json"
+      },
+      "output": {
+        "originalFile": "exec-c845f2d0-c961-444d-a8ec-3d9939af87d9.png",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          156,
+          102,
+          1400,
+          923
+        ],
+        "alphaCounts": {
+          "zero": 1169123,
+          "low1to31": 26077,
+          "atLeast32": 377664
+        },
+        "sha256": "ebab51acda1383737fb010aafa4d3dc7b6ec73f3a37d6894f3aa72910a23feda",
+        "bytes": 1741896,
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/enemies/individual_v150/fr_fte_pathogen_popper__three_quarter_east.png"
+      }
+    },
+    {
+      "attemptId": "fr_spore_pod__three_quarter_east:1",
+      "targetId": "fr_spore_pod__three_quarter_east",
+      "subjectId": "fr_spore_pod",
+      "projection": "three-quarter",
+      "kind": "initial",
+      "tool": "image_gen.imagegen",
+      "prompt": "Create one individual transparent game sprite of ONE mature fungal spore pod from Alien: Covenant (2017), using the small fungal sacs next to the gloved hand in these film stills as the visual authority. Reconstruct the physical pod, not the airborne mote swarm. Match the squat rounded pear/bell-like sac with a slightly narrowed short neck at its top, a small dark circular apical opening with a subtle raised irregular rim, charcoal grey-brown skin densely covered by very fine short pale grey hairlike fungal fibres, and restrained uneven mottling. Retain the organic asymmetry and proportions of the film's frontmost pod. The body is a compact grounded fungus, not a xenomorph egg: no four lips, no large flower petals, no fleshy mouth, no radial star grooves, no eyes, no legs, no long tendrils, no tree-like root branches. Show exactly one whole pod including its small unobtrusive basal attachment; remove neighbouring pods, moss, soil, green plants, sticks, hand, people and all background objects. Use an elevated three-quarter orthographic-like camera about 35 degrees above the horizontal, showing the rounded near side as well as the elliptical upper opening, with the subtle main lean directed screen-right. Natural three-dimensional volume with consistent foreshortening, neutral studio lighting that preserves the film's muted grey charcoal material without the harsh flashlight overexposure. One centered isolated object occupying roughly 75 percent of the square frame, clean full silhouette including fine fuzz with generous transparent padding on every edge. Transparent RGBA background, no ground plane, no pedestal, no cast shadow, no smoke, no floating particles, no labels, no logo, no collage. This is a static game environmental creature asset faithful to the supplied movie stills.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "covenant_pods_film_still.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "covenant_drd_0175.jpg",
+          "kind": "reference"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "reviewStatus": "completed",
+        "limitations": [
+          "Éclairage neutre reconstruit depuis des plans avec lampe ; couleur absolue non calibrée.",
+          "Partie basale cachée par le décor dans les plans, reconstruite sobrement.",
+          "Taille de jeu adaptée à la lisibilité et au rayon de collision existant, non aux centimètres du film.",
+          "Le dorsal V145 conserve ses sillons et racines interprétés ; il ne constitue pas l’autorité anatomique de cette vue."
+        ],
+        "independentReviewReport": "docs/art/v150/independent-art-review.json"
+      },
+      "output": {
+        "originalFile": "exec-87ab6eab-b2f7-44ef-8fdc-023af1b973ad.png",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          178,
+          156,
+          1073,
+          1121
+        ],
+        "alphaCounts": {
+          "zero": 923326,
+          "low1to31": 33368,
+          "atLeast32": 615822
+        },
+        "sha256": "68544f3b25793c49d79537d121e4220200c1b9940b5cee4977a639a2835bad3a",
+        "bytes": 1842459,
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/enemies/individual_v150/fr_spore_pod__three_quarter_east.png"
+      }
+    }
+  ],
+  "plannedOutcomes": [
+    {
+      "id": "fr_offspring__three_quarter_east",
+      "subjectId": "fr_offspring",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v150/fr_offspring__three_quarter_east.png"
+    },
+    {
+      "id": "fr_infected_fifield__three_quarter_east",
+      "subjectId": "fr_infected_fifield",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v150/fr_infected_fifield__three_quarter_east.png"
+    },
+    {
+      "id": "fr_fte_pathogen_brute__three_quarter_east",
+      "subjectId": "fr_fte_pathogen_brute",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v150/fr_fte_pathogen_brute__three_quarter_east.png"
+    },
+    {
+      "id": "fr_fte_pathogen_stalker__three_quarter_east",
+      "subjectId": "fr_fte_pathogen_stalker",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v150/fr_fte_pathogen_stalker__three_quarter_east.png"
+    },
+    {
+      "id": "fr_fte_pathogen_popper__three_quarter_east",
+      "subjectId": "fr_fte_pathogen_popper",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v150/fr_fte_pathogen_popper__three_quarter_east.png"
+    },
+    {
+      "id": "fr_spore_pod__three_quarter_east",
+      "subjectId": "fr_spore_pod",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v150/fr_spore_pod__three_quarter_east.png"
+    }
+  ],
+  "summary": {
+    "toolCalls": 7,
+    "generatedOutputs": 7,
+    "blockedOutputs": 0,
+    "selectedPngs": 6,
+    "supersededOutputs": 0,
+    "rejectedQaOutputs": 1,
+    "deferredViews": 0
+  }
+}

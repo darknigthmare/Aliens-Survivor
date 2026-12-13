@@ -38,8 +38,8 @@ test("V149 adds only delivered views of existing subjects and preserves all four
     assert.deepEqual([bytes.readUInt32BE(16),bytes.readUInt32BE(20)],entry.dimensions);
     assert.deepEqual(individualViewCoverage(entry.subjectId),{topdown:true,threeQuarter:true});
   }
-  assert.equal(Object.keys(CURRENT).length,historical.length+manifest.entries.length);
-  assert.equal(new Set(Object.values(CURRENT).map(e=>e.subjectId??e.id)).size,historicalSubjects.size);
+  assert.equal(Object.keys(CURRENT).length,Object.values(INDIVIDUAL_SPRITE_BATCHES).reduce((sum,batch)=>sum+Object.keys(batch).length,0));
+  assert.equal(new Set([...historical,...Object.values(V149)].map(e=>e.subjectId??e.id)).size,historicalSubjects.size);
   for(const outcome of manifest.generationResults.filter(row=>row.status!=="generated_review_pending")){
     assert.equal(V149[outcome.id],undefined,outcome.id+" has no delivered image");
     assert.equal(individualSpriteForView(outcome.subjectId,outcome.projection),null,"a refusal or QA rejection cannot appear as an available view");

@@ -1,0 +1,66 @@
+{
+  "version": 150,
+  "baseCommit": "1f3c228aaeb6bcf45ad38f04f455ee2707ccd3c9",
+  "date": "2026-12-13",
+  "passed": true,
+  "node": {
+    "files": 180,
+    "tests": 1749,
+    "passed": 1749,
+    "failed": 0,
+    "skipped": 0,
+    "report": "node-validation.json"
+  },
+  "python": {
+    "distinctAffectedGates": 10,
+    "report": "python-validation.json",
+    "scope": "Required bible/expansion, all individual-sprite history gates, complete PNG inventory and the corrected content-lot2 edition."
+  },
+  "builds": {
+    "web": true,
+    "standalonePages": 6,
+    "assetHashChecks": 24,
+    "report": "build-validation.json"
+  },
+  "canvas": {
+    "renderer": "projection-renderer-checks.json",
+    "gallery": "gallery-dom-checks.json",
+    "gallerySelections": 12,
+    "actualGameRenderer": true,
+    "browserInteractive": false,
+    "rootVisualReview": "Three boards inspected: whole silhouettes, separated staged actors, anchors and transparency visible."
+  },
+  "historicalManifestsAndPngsUnchanged": true,
+  "art": {
+    "toolCalls": 7,
+    "generatedOutputs": 7,
+    "blockedOutputs": 0,
+    "selectedPngs": 6,
+    "supersededOutputs": 0,
+    "rejectedQaOutputs": 1,
+    "deferredViews": 0,
+    "fullAnimationCyclesAdded": 0,
+    "certified1to1Assets": 0
+  },
+  "limits": [
+    "No browser or phone playtest.",
+    "Native Canvas evidence checks rendering, not performance or balancing.",
+    "Source-specific generated static poses remain review-pending; historical overhead views still have anatomical discrepancies.",
+    "Fifield has an authored east view only; the west direction retains the existing fallback."
+  ],
+  "evidenceSha256": {
+    "build-validation.json": "c58c16fd158cc6c58b3e137abacbcb058fc1a0fd3eb07ef50be19f5bdfe42f3d",
+    "code-review.json": "4a0c4d397762c7fae55cd95db56a3f9ea2be5f5e0a67e6249f9fb00e83c455ea",
+    "contract-validation.json": "39dcbc45f0a57d945e75708e34d750a2072c656f75151a069f79a0ebd5426b09",
+    "gallery-dom-checks.json": "93a98b35b2c44755810a952b740de1b9cd89956ea8cc526ca08e3b2f5e184dc1",
+    "gallery-oblique.png": "844dd85537b28747c9927578689047c88f9676ee936d8bfe67fc46d61139f1fe",
+    "independent-art-review.json": "17b228971749c5042191674d82a1da308be2deafcf152a3b2f493781b62aa012",
+    "inventory-audit.json": "7ef82f92c4d11f76f197d36ab13e74c2d259560778a2b9bf2634bdb3fc377f5d",
+    "node-validation.json": "3e6d55bd9a7311f93f29ca5f05644b14557338ae98829a308ff8d50c8b8dc4b3",
+    "projection-creatures.png": "2179f6e264ab4dad36252f61bf069f1f09fa2cf4feae9b7d4fef4af98938012e",
+    "projection-renderer-checks.json": "7cee144ab76b63669db578ed98f431e2d1f256bfaebd52483bd77c83c2c8efea",
+    "projection-world.png": "c7b013785e2ff38990129dfad05e31ce1d1cb92ec872f868a5c256a6638eea72",
+    "python-validation.json": "d762797fc7533aa1109fc3e0fe94158671b289dccb1e64f2fb9e85fc20636efd",
+    "targeted-validation.json": "85701108eb0019a03e216875bc49ef2114ee385f9e83afd4b0580383fa47a3bf"
+  }
+}
