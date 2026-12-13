@@ -65,6 +65,7 @@ export const TERRAIN = Object.freeze({
   vapeurDegatsEnnemi: 6,
   vapeurPoussee: 14,        // recul par blessure, en pixels
   conduiteDemi: 14,         // demi-côté de la zone d'impact d'une conduite
+  conduiteTravee: 3,        // la conduite traverse le passage : cases de sol couvertes dans le sens du jet
   // Cuve inflammable
   cuveRayon: 120,
   cuveDegatsJoueur: 25,
@@ -444,6 +445,12 @@ export function terrainMort(s, e, sas = []) {
 }
 // Crochet de la boucle des projectiles : un projectile qui ENTRE dans une conduite la perce, dans une
 // cuve l'allume. Il n'est pas arrêté. L'effet est résolu à la fin du même pas (terrainStep).
+// Nombre de cases de sol qu'une conduite traverse depuis sa case, dans le sens du jet (1 à conduiteTravee).
+export function traveeDe(grid, c) {
+  let n = 1;
+  while (n < TERRAIN.conduiteTravee && sol(grid, c.x + c.dx * n, c.y + c.dy * n)) n++;
+  return n;
+}
 export function terrainImpact(s, b) {
   const k = s.terrain;
   if (!k.conduites.length && !k.cuves.length) return;
@@ -452,7 +459,14 @@ export function terrainImpact(s, b) {
     const c = milieu(o), dans = (x, y) => Math.abs(x - c.x) < h && Math.abs(y - c.y) < h;
     return !dans(px, py) && (dans(b.x, b.y) || dans(mx, my));
   };
-  for (const c of k.conduites) if (c.jusqua <= s.tick && s.tick >= c.pret && actif(k, c) && entre(c, TERRAIN.conduiteDemi)) {
+  // La conduite traverse le passage, du mur vers le sens du jet : un tir qui longe la coursive la croise,
+  // quelle que soit sa rangée (avant, seule la case contre le mur comptait : 28 px sur 96 de large).
+  const croise = c => {
+    const n = traveeDe(s.grid, c), h = TERRAIN.conduiteDemi, o = milieu(c), l = (n - 1) * TILE;
+    const dans = (x, y) => { const u = (x - o.x) * c.dx + (y - o.y) * c.dy, v = (x - o.x) * c.dy + (y - o.y) * c.dx; return u > -h && u < l + h && Math.abs(v) < h; };
+    return !dans(px, py) && (dans(b.x, b.y) || dans(mx, my));
+  };
+  for (const c of k.conduites) if (c.jusqua <= s.tick && s.tick >= c.pret && actif(k, c) && croise(c)) {
     c.jusqua = s.tick + TERRAIN.vapeurTicks; c.pret = c.jusqua + TERRAIN.vapeurDelaiTicks;
   }
   for (const c of k.cuves) if (!c.at && actif(k, c) && entre(c, TERRAIN.cuveDemi + 2)) c.at = s.tick;
@@ -653,6 +667,8 @@ export function dessinerTerrain(ctx, s) {
     if (!vu(c)) continue;
     const o = milieu(c);
     ctx.fillStyle = "#6f7d85"; ctx.fillRect(o.x - (c.dx ? 4 : 14), o.y - (c.dy ? 4 : 14), c.dx ? 8 : 28, c.dy ? 8 : 28);
+    const l = (traveeDe(s.grid, c) - 1) * TILE; // tuyau qui traverse le passage : c'est lui qu'un tir perce
+    if (l) { ctx.fillStyle = "rgba(111,125,133,.55)"; ctx.fillRect(o.x + (c.dx < 0 ? -l : 0) - (c.dx ? 0 : 3), o.y + (c.dy < 0 ? -l : 0) - (c.dy ? 0 : 3), c.dx ? l : 6, c.dy ? l : 6); }
     if (c.jusqua > s.tick) {
       const q = Math.atan2(c.dy, c.dx);
       ctx.fillStyle = "rgba(230,238,242," + (.25 + .1 * (s.tick % 6 < 3)).toFixed(2) + ")";

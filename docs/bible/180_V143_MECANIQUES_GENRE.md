@@ -151,3 +151,16 @@ Registre `data/gameplay-genre2.v143.json`. Activation explicite par la vue : san
 - **Carte retournée** : non codée.
 
 Limites : en Survie courte, élites et chef gardent leurs points de vie de 30 minutes ; événements et ordres gardent leurs minutes, donc une partie n'arrive pas ; le guide et le libellé de phase lisent l'horloge réelle ; « Rejouer » suit le réglage courant. Le largage ne demande pas un relais activé et réutilise le panneau de montée de niveau, dont les boutons Renouveler, Passer et Écarter n'ont pas été vérifiés dans ce cas.
+
+## 10. Correctifs des défauts du §7 (13 décembre 2026)
+
+Codés et testés hors navigateur ; **aucun n'a été revu à l'écran**.
+
+| Défaut | Cause | État |
+| --- | --- | --- |
+| D1, effectif des vagues | deux causes : la recherche de case (cinq points par contact, sans repli) et le plafond de 260 ennemis | recherche corrigée par un repli en anneaux, jamais à moins de 170 px du joueur (valeurs provisoires, `VAGUES_REPLI_V144`). Mesure sur carte vide à 22:00 : encerclement 70 → 92 % de l'effectif sur l'ancien plan, 86 → 98 % en quartiers. **Le plafond n'est pas changé** : à 259 présents la vague reste à 0 ou 1 contact |
+| D3, libellé de la ruée | dessiné avant les ennemis, donc sous la foule | partiel : libellé sur plaque sombre, relevé au-dessus du joueur ; le recouvrement par les ennemis demeure |
+| D5, « Détecteur » | chaîne fixe sans lien avec l'équipement | l'annonce commence par « Alerte : » (mot **à confirmer**) |
+| D9, refus numéroté 3 | le refus prenait le rang suivant les ordres, et tout chiffre le cliquait | le refus s'affiche « X · Refuser » ; les chiffres ne choisissent que des ordres |
+| D4, D7, D8 | non cherchées | non corrigés |
+

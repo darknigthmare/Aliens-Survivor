@@ -56,9 +56,9 @@
     },
     {
       "id": "vapeur", "name": "Jet de vapeur", "status": "PROVISOIRE", "visual_status": "BLOCKOUT", "rules_status": "tested",
-      "rule": "Un projectile allié qui entre dans une conduite la perce : cône court qui blesse et repousse ennemis et joueur quelques secondes, puis un délai avant de la percer à nouveau. Le projectile n'est pas arrêté.",
+      "rule": "Un projectile allié qui croise une conduite la perce (la conduite traverse le passage, du mur vers le sens du jet, sur trois cases de sol au plus) : cône court qui blesse et repousse ennemis et joueur quelques secondes, puis un délai avant de la percer à nouveau. Le projectile n'est pas arrêté.",
       "limit": "Grammaire « dedale » seulement.",
-      "values": {"vapeurTicks": 240, "vapeurDelaiTicks": 600, "vapeurPortee": 112, "vapeurDemiAngle": 0.5, "vapeurIntervalle": 15, "vapeurDegatsJoueur": 4, "vapeurDegatsEnnemi": 6, "vapeurPoussee": 14, "conduiteDemi": 14}
+      "values": {"vapeurTicks": 240, "vapeurDelaiTicks": 600, "vapeurPortee": 112, "vapeurDemiAngle": 0.5, "vapeurIntervalle": 15, "vapeurDegatsJoueur": 4, "vapeurDegatsEnnemi": 6, "vapeurPoussee": 14, "conduiteDemi": 14, "conduiteTravee": 3}
     },
     {
       "id": "cuve", "name": "Cuve inflammable", "status": "PROVISOIRE", "visual_status": "BLOCKOUT", "rules_status": "tested",

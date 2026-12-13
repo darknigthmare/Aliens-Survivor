@@ -22,6 +22,13 @@ export const VAGUES_V143 = Object.freeze({
   encerclement: Object.freeze({base: 12, parPalier: 2, rayons: Object.freeze([260, 300, 220, 340, 180]), breche: 80}),
   ruee: Object.freeze({base: 10, parPalier: 1, distances: Object.freeze([320, 280, 360, 240, 400]), largeur: 320})
 });
+// v1.44 (défaut D1) : recherche de repli d'une case libre. PROVISOIRE, jamais joué. Hors du registre v1.43, verrouillé.
+export const VAGUES_REPLI_V144 = Object.freeze({
+  pas: 32,            // pixels entre deux anneaux (une case)
+  anneaux: 6,         // anneaux essayés autour de chaque point nominal
+  distanceMin: 170,   // jamais plus près du joueur que cela, en pixels
+  sens: Object.freeze([[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]].map(v => Object.freeze(v)))
+});
 export const VAGUE_TYPES = Object.freeze(["encerclement", "ruee"]);
 // Repère écran : y vers le bas, donc l'angle pi/2 pointe au sud.
 export const CAPS_V143 = Object.freeze(["est", "sud-est", "sud", "sud-ouest", "ouest", "nord-ouest", "nord", "nord-est"]);
@@ -75,22 +82,30 @@ const silence = s => !!s.rules?.directives?.includes("silence");
 export function declencherVague(s, evenement, api) {
   const type = typeEvenement(s.missionId, evenement.type), n = effectifVague(s, evenement.type), p = s.p;
   const place = () => s.enemies.length < api.plafond - VAGUES_V143.reserve;
-  const poser = points => {
+  // v1.44 (défaut D1) : si aucun point nominal n'est praticable, on cherche la case libre la plus proche autour
+  // de chacun, par anneaux, sans tirage. `admis` garde la forme de la vague (brèche ouverte, un seul côté).
+  const poser = (points, admis) => {
     for (const [x, y] of points) if (api.libre(x, y, type)) return !!api.addEnemy(s, type, x, y);
+    const R = VAGUES_REPLI_V144;
+    for (let r = 1; r <= R.anneaux; r++) for (const [x, y] of points) for (const [dx, dy] of R.sens) {
+      const qx = x + dx * r * R.pas, qy = y + dy * r * R.pas;
+      if (Math.hypot(qx - p.x, qy - p.y) >= R.distanceMin && admis(qx, qy) && api.libre(qx, qy, type)) return !!api.addEnemy(s, type, qx, qy);
+    }
     return false;
   };
   let poses = 0;
   if (evenement.type === "encerclement") {
     const breche = VAGUES_V143.encerclement.breche * Math.PI / 180, arc = Math.PI * 2 - breche, debut = capAngle(evenement.cap) + breche / 2;
+    const horsBreche = (x, y) => { const e = Math.atan2(y - p.y, x - p.x) - capAngle(evenement.cap); return Math.abs(Math.atan2(Math.sin(e), Math.cos(e))) > breche / 2; };
     for (let k = 0; k < n && place(); k++) {
       const a = debut + arc * (k + .5) / n;
-      if (poser(VAGUES_V143.encerclement.rayons.map(r => [p.x + Math.cos(a) * r, p.y + Math.sin(a) * r]))) poses++;
+      if (poser(VAGUES_V143.encerclement.rayons.map(r => [p.x + Math.cos(a) * r, p.y + Math.sin(a) * r]), horsBreche)) poses++;
     }
   } else {
     const a = capAngle(evenement.cap), ux = Math.cos(a), uy = Math.sin(a), l = VAGUES_V143.ruee.largeur;
     for (let k = 0; k < n && place(); k++) {
       const t = n > 1 ? (k / (n - 1) - .5) * l : 0;
-      if (poser(VAGUES_V143.ruee.distances.map(d => [p.x + ux * d - uy * t, p.y + uy * d + ux * t]))) poses++;
+      if (poser(VAGUES_V143.ruee.distances.map(d => [p.x + ux * d - uy * t, p.y + uy * d + ux * t]), (x, y) => (x - p.x) * ux + (y - p.y) * uy >= VAGUES_REPLI_V144.distanceMin)) poses++;
     }
   }
   return poses;
@@ -107,9 +122,10 @@ export function v143Step(s, api) {
   if (!w.annoncee && s.tick < e.at && s.tick >= e.at - preavisTicks(s)) {
     w.annoncee = true;
     const delai = Math.ceil((e.at - s.tick) / TICK);
+    // v1.44 (défaut D5) : « Alerte », et non « Détecteur » : l'annonce ne dépend pas d'un détecteur porté.
     journal(s, silence(s) ? "Vibrations dans la structure. Origine non localisée."
-      : e.type === "encerclement" ? "Détecteur : mouvement dans les conduits, tous azimuts. Encerclement dans " + delai + " s. Brèche prévue : " + cap + "."
-      : "Détecteur : essaim rapide en approche, côté " + cap + ". Contact dans " + delai + " s.");
+      : e.type === "encerclement" ? "Alerte : mouvement dans les conduits, tous azimuts. Encerclement dans " + delai + " s. Brèche prévue : " + cap + "."
+      : "Alerte : essaim rapide en approche, côté " + cap + ". Contact dans " + delai + " s.");
   }
   if (s.tick >= e.at) {
     const poses = declencherVague(s, e, api);

@@ -183,7 +183,7 @@ Module `prototype/quartiers-survies-v144.mjs`, registre `data/level-quartiers-su
 - 1 000 graines valides par plan, sans repli.
 - **Derelict** : au moment de ce lot, aucune partie ne s'y déroulait et aucun plan d'épave n'existait ; c'est fait depuis au §13 (le module et le registre de ce lot gardent l'ancienne mention).
 
-Limites : pas de modules de secteur, de barricades ni d'archives sur ces plans ; sur LV-223 et Planète 4 les installations des Ingénieurs empruntent la grammaire « dédale », donc avec conduites de vapeur, et la crypte a un générateur (**à confirmer** ; la grammaire « épave » conviendrait peut-être mieux) ; en carte sans fin la pose des élites lit encore la navigation sur 64 cases de large (défaut connu, non corrigé) ; à Fiorina 161 l'extraction est injoignable avant l'ouverture de la fonderie ; règles de terrain non rejouées sur ces plans.
+Limites : pas de modules de secteur, de barricades ni d'archives sur ces plans ; sur LV-223 et Planète 4 les installations des Ingénieurs empruntent la grammaire « dédale », donc avec conduites de vapeur, et la crypte a un générateur (**à confirmer** ; la grammaire « épave » conviendrait peut-être mieux) ; en carte sans fin la pose des élites lisait la navigation sur 64 cases de large (corrigé, §16) ; à Fiorina 161 l'extraction est injoignable avant l'ouverture de la fonderie ; règles de terrain non rejouées sur ces plans.
 
 ## 12. Mondes de campagne et d'expédition (13 décembre 2026)
 
@@ -277,7 +277,14 @@ Réponses du propriétaire aux points laissés « à confirmer » aux §12 à §
 
 Restent « à confirmer » : la soute ouvrable avant la salle du pilote, l'extraction au point de pose, le geste sur E en campagne, le tableau relancé par simple présence.
 
-## 16. Reste ouvert
+## 16. Correctifs de terrain (13 décembre 2026)
+
+Codés et testés hors navigateur, non revus à l'écran.
+
+- **Élites en carte sans fin** : la pose lisait la navigation sur 64 cases de large ; elle lit maintenant la largeur réelle de la grille (test sur LV-223, 112 colonnes). Constat annexe non modifié : tant que les quartiers sont fermés, aucun point de pose n'est assez loin du joueur et l'élite reste en attente.
+- **Conduites de vapeur** : les conduites étaient posées, mais leur zone d'impact tenait dans la seule case collée au mur, sur une coursive de trois cases. Mesure : 6 perçages sur 18 tirs le long de la coursive avant, 18 sur 18 après. La conduite traverse désormais le passage sur trois cases au plus (`conduiteTravee: 3`, `data/level-terrain.v144.json`). C'est une extension de règle, valeur provisoire, **à confirmer**.
+
+## 17. Reste ouvert
 
 - Corriger les défauts du §9 et voir ce qui ne l'a pas été ; habiller le nouveau plan.
 - En campagne : ce que le §12 liste comme non codé. Sur le Derelict : ce que le §13 liste comme non fait.

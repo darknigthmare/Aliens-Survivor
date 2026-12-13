@@ -64,7 +64,7 @@ test("annonce trente secondes avant, puis déclenchement à la minute prévue, s
   assert.equal(vagueAnnoncee(s), null);
   avancer(s, 1);
   assert.equal(vagueAnnoncee(s), e);
-  assert.match(s.events.at(-1).text, e.type === "encerclement" ? /^Détecteur : .*Encerclement dans 30 s\. Brèche prévue : / : /^Détecteur : essaim rapide.*Contact dans 30 s\./);
+  assert.match(s.events.at(-1).text, e.type === "encerclement" ? /^Alerte : .*Encerclement dans 30 s\. Brèche prévue : / : /^Alerte : essaim rapide.*Contact dans 30 s\./);
   assert.equal(s.events.at(-1).tick, e.at - 1800);
   avancer(s, 1799);
   const avant = s.enemies.length;

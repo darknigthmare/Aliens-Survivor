@@ -8,7 +8,8 @@
 // victoire possible), reprend la cadence d'apparition, le plafond de contacts, les élites et la
 // robustesse selon une règle de paliers en données, tient le score et le meilleur score par lieu.
 // Registre miroir : data/content-cartes-sans-fin.v142.json (égalité vérifiée par test).
-import {TICK, TILE, COLS, addEnemy, fits, sceneOf, center, eliteSkin} from "./core.mjs";
+import {TICK, TILE, addEnemy, fits, sceneOf, center, eliteSkin} from "./core.mjs";
+import {colonnesDe} from "./grille-v144.mjs";
 import {SURVIVAL, SURVIVAL_ENEMY_CAP, ENRAGE, breathPhase, breathIntervalFactor, survivalEliteTimes, starterWeapon} from "./survival.mjs";
 import {FILM_SURVIVALS} from "./franchise-roster.mjs";
 import {moduleSpawnPoints} from "./survival-sector.mjs";
@@ -114,7 +115,8 @@ export const scoreSansFin = (secondes, eliminations, regle = REGLE_SANS_FIN) =>
 // ---- Séance : enrobage d'une Survie de film ---------------------------------------------------
 const tirage = seance => { let x = seance.alea >>> 0; x ^= x << 13; x ^= x >>> 17; x ^= x << 5; seance.alea = x >>> 0; return seance.alea / 4294967296; };
 const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
-const caseDe = p => Math.floor(p.y / TILE) * COLS + Math.floor(p.x / TILE);
+// v1.44 : la largeur est celle du champ lu (plans en quartiers : 88 à 128 colonnes, et non 64).
+export const caseDe = (p, champ) => Math.floor(p.y / TILE) * colonnesDe(champ) + Math.floor(p.x / TILE);
 
 // Enrobe une partie neuve créée par core.create(…, variante.mission, …). Le chef final est
 // marqué « déjà apparu » et les jalons d'élites du film « déjà faits » : le moteur ne les lance
@@ -135,7 +137,7 @@ function poserElite(seance, pv, chef) {
   const points = [...scene.rooms.flatMap(([x, y, w, h]) => [center(x + 2, y + 2), center(x + w - 3, y + h - 3), center(x + w - 3, y + 2)]),
     ...(run.sector ? moduleSpawnPoints(run.sector.modules, planOfSector(run.missionId, run.sector)) : [])];
   const loin = points.filter(c => distance(c, run.p) > 330 && fits(run.grid, c.x, c.y, 18));
-  const joignables = loin.filter(c => run.navLarge?.[caseDe(c)] >= 0);
+  const joignables = loin.filter(c => run.navLarge?.[caseDe(c, run.navLarge)] >= 0);
   const choix = joignables.length ? joignables : loin;
   if (!choix.length) return false;
   const c = choix[Math.floor(tirage(seance) * choix.length)], e = addEnemy(run, "elite", c.x, c.y);
