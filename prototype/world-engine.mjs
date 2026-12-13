@@ -37,6 +37,7 @@ import {validFreeplay} from "./world-freeplay.mjs";
 import {restoreGenerator,stepGenerator,nearbyGenerator,generatorAction,generatorBlocked,generatorRam,generatorImpact} from "./world-generator.mjs";
 import {restoreAlert,stepAlert} from "./world-alert.mjs";
 import {validApres} from "./campagne-apres-v142.mjs";
+import {mondeQuartiersNouveau,mondeQuartiersValide,mondePorteBloque,mondePorteCoupe,mondeAcces,mondeProche,mondeGeste,stepMondeQuartiers} from "./monde-quartiers-v144.mjs";
 
 const RADIUS = 0.43;
 export const WARRIOR_METRES_PER_PIXEL = .048;
@@ -123,7 +124,7 @@ export function clearSight(zone,a,b) {
 function slide(zone,body,dx,dy,radius,s) {
   const clear=(x,y)=>!blocked(zone,x,y,radius)&&(!s?.freight||!freightBlocked(s,zone,x,y,radius))&&
     (!s?.defense||body===s.player||!defenseBlocked(s,zone,x,y,radius))&&
-    (!s?.incident||!incidentBlocked(s,zone,x,y,radius))&&!generatorBlocked(s,zone,x,y,radius,body)&&(!s?.grid||!gridBlocked(s,zone,x,y,radius,body));
+    (!s?.incident||!incidentBlocked(s,zone,x,y,radius))&&!generatorBlocked(s,zone,x,y,radius,body)&&(!s?.grid||!gridBlocked(s,zone,x,y,radius,body))&&(!s?.mondeQuartiers||!mondePorteBloque(s,zone,x,y,radius));
   if (clear(body.x+dx,body.y)) body.x+=dx;
   if (clear(body.x,body.y+dy)) body.y+=dy;
 }
@@ -153,7 +154,7 @@ export function beginWorld(world) {
     ...(world.id==="renaissance" ? {liftCalledAt:null,thermalSetAt:null} : {}),
     ...(world.survey ? {survey:{stormAt:null,scannedAt:-100,origin:null}} : {}),
     ...(world.operations ? {operations:{phase:"idle",elapsed:0}} : {}),
-    ...(world.horde ? {horde:hordeState()} : {}),
+    ...(world.horde ? {horde:hordeState()} : {}),...mondeQuartiersNouveau(world),
     shots:[],impacts:[],checked:[],visited:[zone],result:"playing",kills:0};
 }
 
@@ -252,7 +253,7 @@ export function decodeWorld(text, world) {
      !validFrontier(s,gridReserves(s)))return null;
   if(!restoreWorks(world,s,pre141)||!restoreColony(world,s,pre141)||!restoreMedevac(world,s,pre141)||
      !restoreConvoy(world,s,pre141))return null;
-  if(!restoreGenerator(world,s)||!restoreAlert(world,s)||!validEnding(s)||!validFreeplay(s)||!validApres(world,s))return null;
+  if(!restoreGenerator(world,s)||!restoreAlert(world,s)||!validEnding(s)||!validFreeplay(s)||!validApres(world,s)||!mondeQuartiersValide(world,s))return null;
   s.responseVersion=141;
   s.frontierVersion=140;
   s.reliefVersion=139;
@@ -353,6 +354,7 @@ export function nearbyAction(world,s) {
     if(building)choices.push(building);
     const main=s.career&&nearbyGenerator(world,s);
     if(main)choices.push(main);
+    const quartier=s.mondeQuartiers&&mondeProche(world,s);if(quartier)choices.push(quartier);
   }
   if(s.frontier&&s.seat<0){
     const radio=nearbyFrontier(s);
@@ -382,7 +384,7 @@ export function nearbyAction(world,s) {
     choices.push(wait ? {...world.extraction,type:"locked",label:"Cabine en approche · "+Math.ceil(wait)+" s"} :
       {type:"extract",...world.extraction,...(s.career?{label:extractionLabel(world,s)}:{})});
   }
-  for (const portal of zone.portals) {
+  for (const portal of mondeAcces(world,s,zone)) {
     if(s.defense&&doorSealed(s,zone,portal)){
       choices.push({...portal,type:"unseal",label:"Décondamner le passage"});
       continue;
@@ -405,6 +407,7 @@ export function interact(world,s) {
   if(action?.type==="stretcher")return stretcherAction(world,s,action.id,action.memberId);
   if(action?.type==="grid")return gridAction(world,s,action.id);
   if(action?.type==="generator")return generatorAction(world,s);
+  if(action?.type==="quartier")return mondeGeste(world,s,action);
   if(stretcherActive(s)&&["portal","extract","hordeExtract"].includes(action?.type))return "Terminez ou interrompez le portage.";
   if(action?.type==="frontier")return frontierAction(s);
   if(action?.type==="recovery")return recoveryAction(world,s,action.id);
@@ -581,7 +584,7 @@ function advanceShots(s,zone,dt) {
   for (const shot of s.shots) {
     const end={x:shot.x+shot.vx*dt,y:shot.y+shot.vy*dt};
     shot.life-=dt;
-    if (!clearSight(zone,shot,end) || blocked(zone,end.x,end.y,0.02)) {
+    if (!clearSight(zone,shot,end) || blocked(zone,end.x,end.y,0.02) || s.mondeQuartiers&&mondePorteCoupe(s,zone,shot,end)) {
       signalField(s,"metal",shot.x,shot.y,Math.atan2(shot.vy,shot.vx));shot.life=0;continue;
     }
     const dx=end.x-shot.x,dy=end.y-shot.y,length=dx*dx+dy*dy;
@@ -721,6 +724,7 @@ export function stepWorld(world,s,input,dt) {
   if(s.relief&&!s.medevac?.carrier&&s.result==="playing")stepConvoy(s,dt);
   if(world.horde&&s.result==="lost")s.horde.hold=0;
   if(s.base&&s.result==="playing")stepBase(world,s);
+  if(s.mondeQuartiers&&s.result==="playing")stepMondeQuartiers(world,s,dt);
   if(s.career&&s.result==="playing")stepGenerator(world,s,dt);
   if(s.career&&s.result==="playing")stepAlert(s,dt);
   if(s.career&&s.result==="playing")latchEnding(s);

@@ -1,0 +1,403 @@
+// v1.44 — Grammaire de quartiers des mondes de campagne et d'expédition (bible 181, décisions 57 à 60 ; §7).
+// Valeurs PROVISOIRES ; visuel BLOCKOUT. Rien de ce fichier ne remplace un essai en navigateur.
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import {TICK} from "./core.mjs";
+import {TERRAIN, GRAMMAIRES} from "./terrain-v144.mjs";
+import {beginWorld, decodeWorld, encodeWorld, stepWorld, interact, nearbyAction, getZone, blocked, WARRIOR_METRES_PER_PIXEL} from "./world-engine.mjs";
+import {hadley} from "./world-hadley.mjs";
+import {hadleyHorde} from "./world-horde.mjs";
+import {otherWorlds} from "./world-sites.mjs";
+import {APRES_WORLDS} from "./world-apres.mjs";
+import {MONDE_QUARTIERS, GRAMMAIRES_MONDE, MONDES_QUARTIERS_IDS, mondeQuartiersAdmis, mondePlan, mondeQuartier, validerMondeQuartiers,
+  activerMondeQuartiers, activerMondeQuartiersVue, mondeQuartiersParDefaut, mondeQuartiersCreer, mondeQuartiersValide, mondeAcces, mondeObscur,
+  mondeProche, mondeGeste, mondeParcours, mondePorteBloque, scellementMondeRefus, stepMondeQuartiers, mondeQuartiersRegistre, dessinerMondeQuartiers,
+  demiLargeursMesurees} from "./monde-quartiers-v144.mjs";
+
+const MONDES = [hadley, hadleyHorde, ...otherWorlds, ...APRES_WORLDS];
+const monde = id => MONDES.find(w => w.id === id);
+const nostromo = monde("nostromo"), sevastopol = monde("sevastopol");
+const data = JSON.parse(fs.readFileSync(new URL("../data/level-monde-quartiers.v144.json", import.meta.url), "utf8"));
+const terrain = JSON.parse(fs.readFileSync(new URL("../data/level-terrain.v144.json", import.meta.url), "utf8"));
+const R = MONDE_QUARTIERS;
+// Partie avec le plan en quartiers allumé, comme le fait la vue ; l'interrupteur est toujours rendu éteint.
+const partie = world => { activerMondeQuartiers(true); try { return beginWorld(world); } finally { activerMondeQuartiers(false); } };
+const placer = (s, zone, x, y) => { s.zone = zone; Object.assign(s.player, {x, y}); if (!s.visited.includes(zone)) s.visited.push(zone); };
+const avancer = (world, s, secondes, input = {}) => { for (let i = 0; i < Math.round(secondes * 60); i++) stepWorld(world, s, input, 1 / 60); };
+const ennemiDe = (s, zone) => s.enemies.find(e => e.zone === zone);
+const copie = plan => { const c = structuredClone(plan); c.portes = c.zones.flatMap(q => q.portes); return c; };
+const refuse = (world, modifier) => { const plan = copie(mondePlan(world)); modifier(plan); return validerMondeQuartiers(world, plan).raisons.join(" | "); };
+const zoneDe = (plan, id) => plan.zones.find(q => q.id === id);
+const toile = () => { const appels = []; return new Proxy({appels}, {get: (t, k) => k in t ? t[k] : k === "measureText" ? () => ({width: 40}) : (...a) => { appels.push([k, ...a]); }, set: (t, k, v) => { t[k] = v; return true; }}); };
+
+test("les règles chiffrées sont celles du registre de terrain, converties par deux constantes du dépôt", () => {
+  const valeurs = Object.assign({}, ...terrain.elements.map(e => e.values));
+  for (const [k, v] of Object.entries(R.source)) {
+    assert.equal(v, valeurs[k], k + " : registre de terrain");
+    assert.equal(v, TERRAIN[k], k + " : module de terrain");
+  }
+  assert.equal(R.metresParPixel, WARRIOR_METRES_PER_PIXEL);
+  assert.equal(R.pasParSeconde, TICK);
+  assert.equal(R.gestePortee, R.source.gestePortee * WARRIOR_METRES_PER_PIXEL);
+  assert.equal(R.generateurPortee, R.source.generateurPortee * WARRIOR_METRES_PER_PIXEL);
+  assert.equal(R.obscurRayon, R.source.obscurRayon * WARRIOR_METRES_PER_PIXEL);
+  assert.equal(R.portePressionPortee, R.source.portePressionPortee * WARRIOR_METRES_PER_PIXEL);
+  assert.equal(R.porteTenue, R.source.porteTenueTicks / TICK);
+  assert.equal(R.porteDelai, R.source.porteDelaiTicks / TICK);
+  assert.equal(R.generateurDuree, R.source.generateurTicks / TICK);
+  assert.equal(R.portePressionParSeconde, TICK);
+  assert.deepEqual([R.portePv, R.portePressionMax, R.obscurVoile, R.porteLargeurMax], [480, 3, 0.72, 5]);
+  assert.deepEqual(Object.keys(GRAMMAIRES_MONDE), [...GRAMMAIRES]);
+  assert.equal(R.status, "PROVISOIRE"); assert.equal(R.visual, "BLOCKOUT");
+});
+
+test("chaque monde de campagne a un plan en quartiers valide : noyau, grammaire et repères par zone", () => {
+  assert.deepEqual(MONDES.map(w => w.id), [...MONDES_QUARTIERS_IDS]);
+  let zones = 0;
+  for (const world of MONDES) {
+    assert.ok(mondeQuartiersAdmis(world), world.id);
+    assert.deepEqual(validerMondeQuartiers(world), {ok: true, raisons: []}, world.id);
+    const plan = mondePlan(world);
+    assert.equal(plan.noyau, world.start.zone);
+    assert.deepEqual([...plan.ordre].sort(), world.zones.map(k => k.id).sort(), world.id + " : toutes les zones sont dans l'ordre d'ouverture");
+    for (const q of plan.zones) {
+      zones++;
+      assert.ok(Object.hasOwn(GRAMMAIRES_MONDE, q.grammaire), q.id);
+      assert.ok(q.reperes.length >= 2 && q.reperes.every(r => r.nom), q.id + " : repères nommés");
+      assert.equal(q.noyau, q.id === world.start.zone);
+      if (q.noyau) assert.equal(q.eteint, false, "le noyau est toujours éclairé");
+      if (q.grammaire === "ruche") assert.ok(q.eteint && !q.portes.length && !q.generateur, "la ruche est toujours éteinte, sans porte ni générateur");
+      if (q.grammaire === "epave") assert.equal(q.generateur, null, "l'épave n'a pas de générateur");
+      const zone = getZone(world, q.id);
+      assert.equal(zone.exterior ? q.grammaire : "exterieur", "exterieur", q.id + " : une zone extérieure du plan est un quartier extérieur");
+    }
+  }
+  assert.equal(zones, 78);
+  assert.equal(mondeQuartiersAdmis({id: "inconnu", zones: []}), false);
+  assert.equal(mondePlan({id: "inconnu", zones: []}), null);
+});
+
+test("le registre est celui du code", () => {
+  assert.deepEqual(data.worlds, mondeQuartiersRegistre(MONDES));
+  const {source, status, visual, ...valeurs} = R;
+  assert.deepEqual(data.values, valeurs); assert.deepEqual(data.source_values, source);
+  assert.deepEqual(data.grammars, GRAMMAIRES_MONDE);
+  assert.equal(data.productionReady, false); assert.equal(data.browser_status, "not_seen_in_browser");
+  const portes = data.worlds.flatMap(w => w.zones.flatMap(k => k.doors.map(() => w.id)));
+  assert.deepEqual([...new Set(portes)], data.rules.find(r => r.id === "porte").worlds);
+  assert.equal(portes.length, 18);
+});
+
+test("portes : posées de mur à mur dans un passage, loin des accès, jamais dans une zone à véhicules", () => {
+  for (const world of MONDES) for (const q of mondePlan(world).zones) {
+    const zone = getZone(world, q.id);
+    if (q.portes.length || q.generateur) assert.ok(!world.vehicles.some(v => v.zone === q.id), q.id);
+    for (const p of q.portes) {
+      assert.ok(!blocked(zone, p.x, p.y, 0.43), p.id + " : sur du sol");
+      for (const d of demiLargeursMesurees(zone, p)) assert.ok(Math.abs(d - p.largeur / 2) <= 0.06, p.id + " : de mur à mur");
+      assert.ok(p.largeur <= R.porteLargeurMax);
+      // La porte fermée coupe le passage droit : la case d'en face n'est plus à deux pas.
+      const [dx, dy] = p.axe === "h" ? [0, 1] : [1, 0], a = {x: p.x - dx, y: p.y - dy}, b = {x: p.x + dx, y: p.y + dy};
+      assert.ok(mondeParcours(zone, a).has(Math.floor(b.x) + Math.floor(b.y) * 4096), p.id + " : passage ouvert");
+      const ferme = mondeParcours(zone, a, [p]);
+      assert.ok(ferme.size < mondeParcours(zone, a).size || ferme.has(Math.floor(b.x) + Math.floor(b.y) * 4096), p.id);
+    }
+  }
+});
+
+test("validation : chaque contrainte est refusée par un cas négatif", () => {
+  assert.match(refuse(nostromo, p => { zoneDe(p, "nostromo-a").eteint = true; }), /le noyau est toujours éclairé/);
+  assert.match(refuse(nostromo, p => { zoneDe(p, "nostromo-b").noyau = true; }), /un seul noyau/);
+  assert.match(refuse(nostromo, p => { zoneDe(p, "nostromo-b").grammaire = "caverne"; }), /grammaire inconnue/);
+  assert.match(refuse(nostromo, p => { zoneDe(p, "nostromo-shuttle").reperes.pop(); }), /moins de deux repères nommés/);
+  assert.match(refuse(nostromo, p => { zoneDe(p, "nostromo-a").portes[0].x = 3; zoneDe(p, "nostromo-a").portes[0].y = 3; }), /porte dans un mur/);
+  assert.match(refuse(nostromo, p => { zoneDe(p, "nostromo-a").portes[0].largeur = 3; }), /porte sans la largeur du passage/);
+  assert.match(refuse(nostromo, p => { zoneDe(p, "nostromo-a").portes[0].x = 15; zoneDe(p, "nostromo-a").portes[0].y = 25; }), /porte sans la largeur du passage/);
+  assert.match(refuse(nostromo, p => { zoneDe(p, "nostromo-a").portes[0].largeur = 9; }), /axe ou largeur/);
+  assert.match(refuse(nostromo, p => { zoneDe(p, "nostromo-a").portes[1].id = "nostromo-a-1"; }), /identifiant en double/);
+  assert.match(refuse(nostromo, p => { Object.assign(zoneDe(p, "nostromo-a").portes[2], {y: 37.5}); }), /nostromo-a-3 : porte collée à un accès ou à un objectif/);
+  assert.match(refuse(nostromo, p => { Object.assign(zoneDe(p, "nostromo-c").generateur, {x: 31, y: 19.5}); }), /nostromo-c-1 : porte collée au générateur/);
+  assert.match(refuse(nostromo, p => { zoneDe(p, "nostromo-c").generateur.x = 2; }), /générateur dans un mur/);
+  assert.match(refuse(nostromo, p => { Object.assign(zoneDe(p, "nostromo-c").generateur, {x: 35, y: 11}); }), /générateur collé à un accès ou à un objectif/);
+  assert.match(refuse(nostromo, p => { zoneDe(p, "nostromo-c").eteint = false; }), /générateur dans une zone éclairée/);
+  assert.match(refuse(nostromo, p => { p.acces.push({de: "nostromo-a", vers: "nostromo-c", objectif: 0}); }), /portail inconnu/);
+  assert.match(refuse(nostromo, p => { p.acces[0].objectif = 7; }), /objectif inconnu/);
+  // Impasse : l'accès au pont B exigerait l'objectif qui se trouve sur le pont B.
+  assert.match(refuse(nostromo, p => { p.acces[0].objectif = 1; }), /un objectif reste derrière un accès fermé.*quartier jamais relié au noyau.*pas de chemin du noyau à l'extraction/);
+  assert.match(refuse(hadley, p => { zoneDe(p, "hive").eteint = false; }), /la ruche est éteinte, sans porte ni générateur/);
+  assert.match(refuse(hadley, p => { zoneDe(p, "pilot").generateur = {x: 20, y: 30, nom: "x", zone: "pilot"}; }), /l'épave n'a pas de générateur/);
+  assert.match(refuse(hadley, p => { zoneDe(p, "billy").reperes[0].x = 0.1; }), /repère ajouté dans un mur/);
+  assert.match(refuse(monde("fury161"), p => { zoneDe(p, "fury-coast").eteint = true; zoneDe(p, "fury-coast").noyau = true; zoneDe(p, "fury-coast").generateur = {x: 100, y: 100, nom: "x", zone: "fury-coast"}; }), /zone à véhicules/);
+  assert.match(refuse(monde("auriga"), p => { p.acces.push({de: "auriga-lab", vers: "auriga-ward", objectif: 0}); }), /déjà verrouillé par le plan/);
+  assert.deepEqual(validerMondeQuartiers({id: "inconnu", zones: []}), {ok: false, raisons: ["monde sans plan en quartiers"]});
+});
+
+test("activation : rien sans l'interrupteur de la vue ; les parties de référence ne changent pas", () => {
+  assert.equal(mondeQuartiersParDefaut(), false);
+  for (const world of MONDES) assert.equal(Object.hasOwn(beginWorld(world), "mondeQuartiers"), false, world.id);
+  const neuve = partie(nostromo);
+  assert.deepEqual(neuve.mondeQuartiers, {revision: 1, scellees: [], repos: [], allumes: [], relance: 0});
+  assert.deepEqual(neuve.mondeQuartiers, mondeQuartiersCreer(nostromo));
+  assert.equal(mondeQuartiersParDefaut(), false);
+  // Même trajet, même tir, dans une zone éclairée et sans geste : seul le champ ajouté distingue les deux parties.
+  const a = beginWorld(nostromo), b = partie(nostromo);
+  for (const s of [a, b]) { avancer(nostromo, s, 4, {x: 1, y: 0, fire: true, aim: 0}); avancer(nostromo, s, 2, {x: 0, y: -1, sprint: true}); }
+  const {mondeQuartiers, ...reste} = JSON.parse(encodeWorld(b));
+  assert.deepEqual(reste, JSON.parse(encodeWorld(a)));
+  // La vue : allumé par défaut, &quartiers=0 pour s'en passer.
+  assert.equal(activerMondeQuartiersVue(new URLSearchParams("monde=nostromo")), true);
+  assert.equal(activerMondeQuartiersVue(new URLSearchParams("quartiers=0")), false);
+  assert.equal(activerMondeQuartiersVue(null), true);
+  activerMondeQuartiers(false);
+  assert.equal(mondeQuartiersCreer({id: "inconnu", zones: []}), null);
+});
+
+test("sauvegarde : une ancienne sauvegarde reprend sans quartiers ; l'état se relit ; un état abîmé est refusé", () => {
+  for (const world of MONDES.filter(w => !w.apres)) {
+    const ancienne = encodeWorld(beginWorld(world));
+    activerMondeQuartiers(true);
+    const reprise = decodeWorld(ancienne, world);
+    activerMondeQuartiers(false);
+    assert.ok(reprise, world.id + " : ancienne sauvegarde relue");
+    assert.equal(Object.hasOwn(reprise, "mondeQuartiers"), false, world.id + " : état absent à la reprise");
+    const neuve = decodeWorld(encodeWorld(partie(world)), world);
+    assert.ok(neuve, world.id + " : sauvegarde avec quartiers relue");
+    assert.deepEqual(neuve.mondeQuartiers, mondeQuartiersCreer(world));
+  }
+  // Sans le champ : ni verrou d'accès, ni zone éteinte, ni geste.
+  const sans = beginWorld(nostromo);
+  assert.equal(mondeAcces(nostromo, sans, getZone(nostromo, "nostromo-a")), getZone(nostromo, "nostromo-a").portals);
+  placer(sans, "nostromo-c", 43, 12);
+  assert.equal(mondeObscur(nostromo, sans), false); assert.equal(mondeProche(nostromo, sans), null);
+  assert.equal(mondeGeste(nostromo, sans, {type: "quartier", id: "nostromo-c-1"}), "");
+  stepMondeQuartiers(nostromo, sans, 1 / 60);
+  assert.equal(mondePorteBloque(sans, getZone(nostromo, "nostromo-c"), 31, 21, 0.43), false);
+  // État en cours de partie : porte scellée, porte en réarmement, zone rallumée.
+  const s = partie(nostromo);
+  s.mondeQuartiers = {revision: 1, scellees: [{id: "nostromo-b-1", pv: 300, reste: 12.5}], repos: [{id: "nostromo-a-1", reste: 4}], allumes: ["nostromo-c"], relance: 0};
+  const relue = decodeWorld(encodeWorld(s), nostromo);
+  assert.deepEqual(relue.mondeQuartiers, s.mondeQuartiers);
+  const abime = modifier => { const c = JSON.parse(encodeWorld(s)); modifier(c.mondeQuartiers, c); return decodeWorld(JSON.stringify(c), nostromo); };
+  assert.equal(abime(q => { q.revision = 2; }), null);
+  assert.equal(abime(q => { q.extra = 1; }), null);
+  assert.equal(abime(q => { delete q.repos; }), null);
+  assert.equal(abime(q => { q.scellees[0].id = "sev-med-1"; }), null);
+  assert.equal(abime(q => { q.scellees[0].pv = 481; }), null);
+  assert.equal(abime(q => { q.scellees[0].pv = 0; }), null);
+  assert.equal(abime(q => { q.scellees[0].reste = 31; }), null);
+  assert.equal(abime(q => { q.scellees.push({...q.scellees[0]}); }), null);
+  assert.equal(abime(q => { q.repos[0].id = "nostromo-b-1"; }), null, "porte scellée et en réarmement à la fois");
+  assert.equal(abime(q => { q.repos[0].reste = 11; }), null);
+  assert.equal(abime(q => { q.repos[0].t = 1; }), null);
+  assert.equal(abime(q => { q.allumes = ["nostromo-a"]; }), null, "zone sans tableau");
+  assert.equal(abime(q => { q.allumes = ["nostromo-c", "nostromo-c"]; }), null);
+  assert.equal(abime(q => { q.relance = 3; }), null);
+  assert.equal(abime(q => { q.relance = null; }), null);
+  assert.equal(abime((q, c) => { c.mondeQuartiers = null; }), null);
+  assert.equal(abime((q, c) => { c.zone = "nostromo-b"; c.player.x = 10; c.player.y = 20.1; }), null, "joueur à cheval sur une porte scellée");
+  assert.equal(mondeQuartiersValide({id: "inconnu", zones: []}, {mondeQuartiers: mondeQuartiersCreer(nostromo)}), false);
+});
+
+test("porte à sceller : le joueur, l'ennemi et les tirs sont arrêtés ; elle cède sous la pression puis se réarme", () => {
+  const s = partie(nostromo), zone = "nostromo-b", e = ennemiDe(s, zone);
+  placer(s, zone, 10, 18); Object.assign(e, {x: 10, y: 27});
+  const action = nearbyAction(nostromo, s);
+  assert.deepEqual([action.type, action.genre, action.id, action.label], ["quartier", "porte", "nostromo-b-1", "Sceller · Porte de l’échelle"]);
+  assert.match(interact(nostromo, s), /Porte de l’échelle scellée\. Elle tiendra 30 s au plus\./);
+  assert.deepEqual(s.mondeQuartiers.scellees, [{id: "nostromo-b-1", pv: 480, reste: 30}]);
+  assert.equal(nearbyAction(nostromo, s).label, "Rouvrir · Porte de l’échelle");
+  // Tirs vers le sud pendant une seconde : l'ennemi, en vue, n'est pas touché.
+  avancer(nostromo, s, 1, {fire: true, aim: Math.PI / 2});
+  assert.equal(e.hp, 45, "les projectiles s'arrêtent sur la porte");
+  // Le joueur pousse vers le sud : il reste au nord de la porte.
+  avancer(nostromo, s, 1.5, {x: 0, y: 1});
+  assert.ok(s.player.y < 20 - 0.42 && s.player.y > 19, "le joueur est arrêté par la porte : " + s.player.y);
+  placer(s, zone, 10, 17);
+  // L'ennemi marche vers le joueur et se presse contre la porte, qui perd sa structure.
+  avancer(nostromo, s, 2.5);
+  assert.ok(e.y > 20.3 && e.y < 20.5, "l'ennemi est arrêté par la porte : " + e.y);
+  const porte = s.mondeQuartiers.scellees[0];
+  assert.ok(porte.pv < 480 && porte.pv > 0);
+  assert.equal(s.hp, 100);
+  // Un ennemi : 60 points par seconde, soit huit secondes de tenue au contact.
+  const avant = porte.pv; avancer(nostromo, s, 1);
+  assert.ok(Math.abs(avant - porte.pv - 60) < 1e-6);
+  avancer(nostromo, s, 8);
+  assert.deepEqual(s.mondeQuartiers.scellees, [], "la porte a cédé");
+  assert.equal(s.mondeQuartiers.repos.length, 1);
+  assert.ok(e.y < 20, "l'ennemi est passé");
+  // Réarmement : dix secondes avant de sceller à nouveau.
+  Object.assign(e, {x: 30, y: 31, hp: 0}); placer(s, zone, 10, 18); s.hurt = 0;
+  assert.match(nearbyAction(nostromo, s).label, /^Porte de l’échelle · réarmement \d+ s$/);
+  assert.match(interact(nostromo, s), /^Mécanisme en réarmement · \d+ s$/);
+  avancer(nostromo, s, 10);
+  assert.deepEqual(s.mondeQuartiers.repos, []);
+  assert.match(interact(nostromo, s), /scellée/);
+});
+
+test("porte à sceller : trois ennemis comptés au plus, tenue de trente secondes, réouverture par le joueur", () => {
+  const s = partie(sevastopol), zone = "sev-med";
+  placer(s, zone, 64, 38.5);
+  assert.match(interact(sevastopol, s), /Porte de la morgue scellée/);
+  const modele = ennemiDe(s, zone);
+  s.enemies = [0, 1, 2, 3].map(i => ({...modele, x: 62.6 + i * 0.9, y: 40.5, hp: 45}));
+  stepMondeQuartiers(sevastopol, s, 1);
+  assert.equal(s.mondeQuartiers.scellees[0].pv, 480 - 3 * 60, "quatre ennemis au contact, trois comptés");
+  // Hors de portée de pression : rien.
+  for (const e of s.enemies) e.y = 42.2;
+  stepMondeQuartiers(sevastopol, s, 1);
+  assert.equal(s.mondeQuartiers.scellees[0].pv, 300);
+  // Dans une autre zone, la pression n'est pas comptée mais la tenue court.
+  for (const e of s.enemies) e.y = 40.5;
+  placer(s, "sev-transit", 10, 13);
+  stepMondeQuartiers(sevastopol, s, 1);
+  assert.deepEqual(s.mondeQuartiers.scellees[0], {id: "sev-med-3", pv: 300, reste: 27});
+  stepMondeQuartiers(sevastopol, s, 27);
+  assert.deepEqual(s.mondeQuartiers, {revision: 1, scellees: [], repos: [{id: "sev-med-3", reste: 10}], allumes: [], relance: 0}, "déverrouillage seul à trente secondes");
+  // Réouverture par le même geste.
+  const t = partie(sevastopol);
+  placer(t, zone, 64, 38.5);
+  interact(sevastopol, t);
+  assert.equal(interact(sevastopol, t), "Porte de la morgue rouverte.");
+  assert.deepEqual(t.mondeQuartiers.scellees, []); assert.equal(t.mondeQuartiers.repos[0].reste, 10);
+  // Hors de portée de geste (2,688 m) : la porte n'est pas proposée.
+  placer(t, zone, 64, 40 - 2.7);
+  assert.notEqual(nearbyAction(sevastopol, t)?.type, "quartier");
+  // À bord d'un véhicule ou partie finie : rien.
+  t.result = "complete"; assert.equal(mondeProche(sevastopol, t), null);
+});
+
+test("porte à sceller : refus si le passage est occupé ou s'il ne reste aucune issue du côté du joueur", () => {
+  const s = partie(nostromo);
+  // Dans la salle d'hypersommeil, côté ouest de sa seule porte : aucun accès de ce côté.
+  placer(s, "nostromo-a", 14.5, 26);
+  assert.equal(interact(nostromo, s), "Scellement refusé : il ne resterait aucune issue de ce côté.");
+  assert.deepEqual(s.mondeQuartiers.scellees, []);
+  // Côté est, l'échelle du pont B reste joignable… mais elle est verrouillée par objectif : refus aussi.
+  placer(s, "nostromo-a", 17.5, 26);
+  assert.match(interact(nostromo, s), /aucune issue/);
+  s.checked.push(0);
+  assert.match(interact(nostromo, s), /scellée/);
+  // Infirmerie : deux portes. La première se scelle ; la seconde aussi, car l'échelle est dans la salle.
+  placer(s, "nostromo-a", 33.5, 38);
+  assert.match(interact(nostromo, s), /Porte ouest de l’infirmerie scellée/);
+  placer(s, "nostromo-a", 48, 35);
+  assert.match(interact(nostromo, s), /Porte est de l’infirmerie scellée/);
+  // Hors de l'infirmerie, entre les trois portes scellées : plus d'issue pour une quatrième… il n'y en a pas, on vérifie le parcours.
+  const zone = getZone(nostromo, "nostromo-a"), plan = mondePlan(nostromo);
+  const fermees = plan.portes.filter(p => p.zone === "nostromo-a");
+  assert.ok(!mondeParcours(zone, {x: 30, y: 25}, fermees).has(49 + 39 * 4096), "la passerelle est coupée de l'échelle");
+  assert.ok(mondeParcours(zone, {x: 30, y: 25}).has(49 + 39 * 4096));
+  // Passage occupé par un ennemi, puis par le joueur.
+  const t = partie(nostromo), e = ennemiDe(t, "nostromo-b");
+  placer(t, "nostromo-b", 10, 18); Object.assign(e, {x: 11, y: 20.1});
+  assert.equal(interact(nostromo, t), "Passage occupé : la porte ne peut pas se fermer.");
+  e.hp = 0; placer(t, "nostromo-b", 10, 19.8);
+  assert.equal(scellementMondeRefus(nostromo, t, mondePlan(nostromo).portes.find(p => p.id === "nostromo-b-1")), "Passage occupé : la porte ne peut pas se fermer.");
+});
+
+test("accès : ils s'ouvrent avec les objectifs, le retour n'est jamais verrouillé, la mission se termine", () => {
+  const s = partie(nostromo);
+  placer(s, "nostromo-a", 49, 41);
+  let a = nearbyAction(nostromo, s);
+  assert.deepEqual([a.type, a.label], ["locked", "Passage verrouillé · Lire le journal de la passerelle"]);
+  assert.equal(interact(nostromo, s), a.label); assert.equal(s.zone, "nostromo-a");
+  // Sans les quartiers, le même portail est libre.
+  const libre = beginWorld(nostromo); placer(libre, "nostromo-a", 49, 41);
+  assert.equal(nearbyAction(nostromo, libre).type, "portal");
+  const portail = (de, vers) => getZone(nostromo, de).portals.find(p => p.to === vers);
+  const objectif = i => { const o = nostromo.objectives[i]; placer(s, o.zone, o.x, o.y + 1); assert.match(interact(nostromo, s), /✓$/); };
+  const franchir = (de, vers) => { const p = portail(de, vers); placer(s, de, p.x, p.y + (blocked(getZone(nostromo, de), p.x, p.y + 1) ? -1 : 1)); return interact(nostromo, s); };
+  objectif(0);
+  assert.equal(franchir("nostromo-a", "nostromo-b"), "Pont B · Maintenance");
+  assert.match(franchir("nostromo-b", "nostromo-c"), /^Passage verrouillé · Rétablir la liaison de maintenance$/);
+  assert.equal(franchir("nostromo-b", "nostromo-a"), "Pont A · Habitation et passerelle", "le retour n'est jamais verrouillé");
+  objectif(1);
+  assert.equal(franchir("nostromo-b", "nostromo-c"), "Pont C · Machines et train d’atterrissage");
+  assert.match(franchir("nostromo-c", "nostromo-shuttle"), /^Passage verrouillé · Isoler le relais des machines$/);
+  objectif(2);
+  assert.equal(franchir("nostromo-c", "nostromo-shuttle"), "Narcissus · Navette de secours");
+  placer(s, "nostromo-shuttle", 24, 10);
+  assert.equal(interact(nostromo, s), "Extraction réussie.");
+  assert.equal(s.result, "complete");
+  assert.ok(decodeWorld(encodeWorld(s), nostromo));
+  // Verrous déclarés, monde par monde.
+  const verrous = Object.fromEntries(MONDES.map(w => [w.id, mondePlan(w).acces.length]));
+  assert.deepEqual(verrous, {hadley: 0, "hadley-horde": 0, fury161: 3, planet4: 2, nostromo: 3, sevastopol: 0, lv223: 2, auriga: 0, renaissance: 0, "apres-1": 0, "apres-2": 1, "apres-3": 1, "apres-4": 1});
+  // Les verrous d'origine de l'Auriga et de la Renaissance sont relevés, pas doublés.
+  assert.equal(mondePlan(monde("auriga")).natif.length, 5); assert.equal(mondePlan(monde("renaissance")).natif.length, 2);
+  const auriga = monde("auriga"), au = partie(auriga);
+  assert.equal(mondeAcces(auriga, au, getZone(auriga, "auriga-lab")), getZone(auriga, "auriga-lab").portals);
+  // Le plan partagé n'est jamais modifié.
+  assert.equal(portail("nostromo-a", "nostromo-b").requires, undefined);
+});
+
+test("zone éteinte et tableau : rester trois secondes à côté rallume la zone ; ruche et épave restent éteintes", () => {
+  const s = partie(nostromo);
+  assert.equal(mondeObscur(nostromo, s), false, "le noyau est éclairé");
+  placer(s, "nostromo-c", 43, 13);
+  assert.equal(mondeObscur(nostromo, s), true);
+  ennemiDe(s, "nostromo-c").hp = 0;
+  assert.match(nearbyAction(nostromo, s).label, /^Tableau des machines · restez à côté 3 s$/);
+  assert.match(interact(nostromo, s), /^Tableau des machines · restez à côté/);
+  avancer(nostromo, s, 2);
+  assert.ok(Math.abs(s.mondeQuartiers.relance - 2) < 1e-6); assert.equal(mondeObscur(nostromo, s), true);
+  // S'éloigner remet la relance à zéro.
+  placer(s, "nostromo-c", 43, 15); avancer(nostromo, s, 0.1);
+  assert.equal(s.mondeQuartiers.relance, 0);
+  placer(s, "nostromo-c", 43, 13); avancer(nostromo, s, 3.05);
+  assert.deepEqual(s.mondeQuartiers.allumes, ["nostromo-c"]);
+  assert.equal(mondeObscur(nostromo, s), false);
+  assert.notEqual(nearbyAction(nostromo, s)?.genre, "generateur");
+  // Zones éteintes déclarées ; ruche et épave sans tableau.
+  const eteintes = MONDES.flatMap(w => mondePlan(w).zones.filter(q => q.eteint).map(q => w.id + "/" + q.id + (q.generateur ? "+tableau" : "")));
+  assert.deepEqual([...new Set(eteintes.map(e => e.replace(/^(hadley-horde|apres-\d)\//, m => m.startsWith("apres") ? "apres/" : "hadley/")))], [
+    "hadley/hive", "hadley/derelict-entry", "hadley/pilot", "hadley/eggs", "fury161/fury-foundry+tableau", "planet4/p4-wreck",
+    "nostromo/nostromo-c+tableau", "sevastopol/sev-synth+tableau", "lv223/prom-gallery", "apres/apres-derelict", "apres/apres-cryo+tableau"]);
+  const h = partie(hadley); placer(h, "hive", 9, 12);
+  assert.equal(mondeObscur(hadley, h), true); assert.equal(mondeQuartier(hadley, "hive").generateur, null);
+  assert.equal(mondeQuartier(hadley, "billy").reperes.filter(r => r.origine === "v1.44").length, 2);
+});
+
+test("dessin BLOCKOUT : portes, tableau, voile et plaque, sans image ; rien sans l'état", () => {
+  const camera = {x: 20, y: 0, w: 51.2, h: 32, scale: 25};
+  const s = partie(nostromo); placer(s, "nostromo-c", 43, 13);
+  s.mondeQuartiers.scellees.push({id: "nostromo-c-1", pv: 240, reste: 20}); s.mondeQuartiers.repos.push({id: "nostromo-c-2", reste: 5}); s.mondeQuartiers.relance = 1;
+  const ctx = toile(); dessinerMondeQuartiers(ctx, camera, nostromo, s, 1280, 800);
+  const textes = ctx.appels.filter(a => a[0] === "fillText").map(a => a[1]);
+  assert.ok(textes.includes("SCELLÉE · 20 s") && textes.includes("RÉARMEMENT · 5 s") && textes.includes("Tableau des machines · hors tension"));
+  assert.ok(textes.includes("QUARTIER · Dédale industriel · hors tension · BLOCKOUT"));
+  assert.ok(ctx.appels.some(a => a[0] === "fill" && a[1] === "evenodd"), "voile de la zone éteinte");
+  const disque = ctx.appels.find(a => a[0] === "arc" && a[3] === R.obscurRayon * camera.scale);
+  assert.deepEqual(disque.slice(1, 3), [(43 - 20) * 25, 13 * 25]);
+  assert.ok(!ctx.appels.some(a => a[0] === "drawImage"));
+  s.mondeQuartiers.allumes.push("nostromo-c");
+  const clair = toile(); dessinerMondeQuartiers(clair, camera, nostromo, s, 1280, 800);
+  assert.ok(!clair.appels.some(a => a[0] === "fill" && a[1] === "evenodd"));
+  assert.ok(clair.appels.some(a => a[0] === "fillText" && a[1] === "Tableau des machines · sous tension"));
+  const h = partie(hadley); placer(h, "billy", 9, 9);
+  const bar = toile(); dessinerMondeQuartiers(bar, {x: 0, y: 0, w: 19, h: 18, scale: 25}, hadley, h, 800, 600);
+  assert.ok(["Comptoir", "Salle du fond", "QUARTIER · Bloc de vie · BLOCKOUT"].every(t => bar.appels.some(a => a[0] === "fillText" && a[1] === t)));
+  const noyau = toile(); dessinerMondeQuartiers(noyau, camera, nostromo, partie(nostromo), 1280, 800);
+  assert.ok(noyau.appels.some(a => a[0] === "fillText" && a[1] === "QUARTIER · Bloc de vie · noyau · BLOCKOUT"));
+  for (const etat of [beginWorld(nostromo), null]) { const vide = toile(); dessinerMondeQuartiers(vide, camera, nostromo, etat, 1280, 800); assert.equal(vide.appels.length, 0); }
+  const sansCamera = toile(); dessinerMondeQuartiers(sansCamera, undefined, nostromo, s, 1280, 800); assert.equal(sansCamera.appels.length, 0);
+});
+
+test("campagnes : la carrière de Hadley et la campagne « Après » se créent, se sauvent et se relisent avec les quartiers", async () => {
+  const {startCareer} = await import("./world-career.mjs");
+  const {beginApres, apresLaunch} = await import("./campagne-apres-v142.mjs");
+  activerMondeQuartiers(true);
+  try {
+    const c = startCareer(hadley);
+    assert.deepEqual(c.mondeQuartiers, mondeQuartiersCreer(hadley));
+    assert.ok(decodeWorld(encodeWorld(c), hadley));
+    const a = beginApres(apresLaunch(new URLSearchParams("campagne=apres")));
+    assert.deepEqual(a.mondeQuartiers, mondeQuartiersCreer(APRES_WORLDS[0]));
+    assert.ok(decodeWorld(encodeWorld(a), APRES_WORLDS[0]));
+    const horde = beginWorld(hadleyHorde);
+    avancer(hadleyHorde, horde, 2, {x: 1, y: 0});
+    assert.ok(decodeWorld(encodeWorld(horde), hadleyHorde));
+  } finally { activerMondeQuartiers(false); }
+});

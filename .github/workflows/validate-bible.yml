@@ -632,3 +632,6 @@ jobs:
 
       - name: Validate v1.44 level registry (survies de film)
         run: python3 scripts/validate_level_quartiers_survies_v144.py
+
+      - name: Validate v1.44 level registry (mondes de campagne)
+        run: python3 scripts/validate_level_monde_quartiers_v144.py

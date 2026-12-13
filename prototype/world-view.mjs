@@ -52,6 +52,7 @@ import {baseAction,PACKAGES} from "./world-base.mjs";
 import {APRES_WORLDS} from "./world-apres.mjs";
 import {APRES_KEY,beginApres,advanceApres,readApres,writeApres,apresCard,apresOutcome,apresNextLabel,apresSummary,apresReglages,apresLaunch,apresBilan,apresText,decodeApres,APRES_MIGRATION_NOTE} from "./campagne-apres-v142.mjs";
 import {apresConsole} from "./campagne-apres-panel.mjs";
+import {activerMondeQuartiersVue,dessinerMondeQuartiers} from "./monde-quartiers-v144.mjs";
 const apresMode=new URL(location.href).searchParams.get("campagne")==="apres";
 function apresFirst(){try{return readApres(localStorage)?.world??APRES_WORLDS[0];}catch{return APRES_WORLDS[0];}}
 
@@ -84,6 +85,7 @@ function accessProfile(){try{return loadProfile(localStorage).profile;}catch{ret
 let profile=accessProfile(),activeAccess={allowed:true,reason:"",legacyResume:false},accessNotice="";
 const worldGate=(site,run=null)=>worldAccess(profile,site.id,{legacyResume:run?.worldId===site.id&&run.accessVersion===LEGACY_WORLD_ACCESS_VERSION});
 const query=new URL(location.href).searchParams;
+activerMondeQuartiersVue(query); // v1.44 : plan en quartiers des mondes (&quartiers=0 pour s'en passer)
 const firstWorld=apresMode?apresFirst():worlds.find(w=>w.id===query.get("monde"))||hadley;
 const campaignMode=firstWorld===hadley&&query.get("campagne")==="1";
 const careerUI=careerConsole(careerAction);
@@ -1440,7 +1442,7 @@ function frame(now){
  fieldBed(live,getZone(world,s.zone).exterior,world.id==="renaissance"?"renaissanceAir":getZone(world,s.zone).airWells?"aurigaFlooded":undefined);
  // A suspended world only needs an occasional repaint for resizing and pending textures.
  if(!document.hidden && (live || now-lastPaint>=350)){
-   const [context,w,h]=size(screen);camera=drawScene(context,w,h,world,s,art,direction());lastPaint=now;
+   const [context,w,h]=size(screen);camera=drawScene(context,w,h,world,s,art,direction());dessinerMondeQuartiers(context,camera,world,s,w,h);lastPaint=now;
    if(live)pacing.sample(now,screen.width,screen.height);
  }
  if(now-lastHud>150){hud();if($("radar").offsetWidth)chartOn($("radar"),getZone(world,s.zone));lastHud=now;}

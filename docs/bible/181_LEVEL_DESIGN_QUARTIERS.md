@@ -1,6 +1,6 @@
 # 181 — Level design : quartiers, zones qui s'ouvrent, terrain utilisable
 
-Statut : décidé le 12 décembre 2026 ; Hadley, le terrain (§8), les quatre cartes fermées (§10), les Survies de film et les cartes sans fin (§11) sont codés ; les mondes de campagne ne le sont pas. Rien de ce chapitre n'est encore joué ni vu en navigateur. Valeurs provisoires, visuel BLOCKOUT. Il applique les décisions 57 à 60 du [chapitre 175 §7](175_AUDIT_LORE_CONCEPT_V141.md) et prolonge le [chapitre 18](18_PROCEDURAL_LEVEL_DESIGN.md).
+Statut : décidé le 12 décembre 2026 ; Hadley, le terrain (§8), les quatre cartes fermées (§10), les Survies de film et les cartes sans fin (§11) sont codés ; les mondes de campagne le sont en partie (§12). Rien de ce chapitre n'est encore joué ni vu en navigateur. Valeurs provisoires, visuel BLOCKOUT. Il applique les décisions 57 à 60 du [chapitre 175 §7](175_AUDIT_LORE_CONCEPT_V141.md) et prolonge le [chapitre 18](18_PROCEDURAL_LEVEL_DESIGN.md).
 
 ## 1. Constat de départ
 
@@ -80,7 +80,7 @@ Ordre de travail : Hadley d'abord (cinq quartiers), puis les quatre cartes ferm�
 
 ## 8. État du code (12 décembre 2026)
 
-Codé et testé hors navigateur (1 617 tests, 75 validateurs avec les §10 et §11). **Rien n'a été vu à l'écran ni joué.**
+Codé et testé hors navigateur (1 631 tests, 76 validateurs avec les §10 à §12). **Rien n'a été vu à l'écran ni joué.**
 
 **Plan de Hadley en quartiers** (`prototype/quartiers-v144.mjs`, registre `data/level-quartiers.v144.json`) :
 
@@ -185,8 +185,35 @@ Module `prototype/quartiers-survies-v144.mjs`, registre `data/level-quartiers-su
 
 Limites : pas de modules de secteur, de barricades ni d'archives sur ces plans ; sur LV-223 et Planète 4 les installations des Ingénieurs empruntent la grammaire « dédale », donc avec conduites de vapeur, et la crypte a un générateur (**à confirmer** ; la grammaire « épave » conviendrait peut-être mieux) ; en carte sans fin la pose des élites lit encore la navigation sur 64 cases de large (défaut connu, non corrigé) ; à Fiorina 161 l'extraction est injoignable avant l'ouverture de la fonderie ; règles de terrain non rejouées sur ces plans.
 
-## 12. Reste ouvert
+## 12. Mondes de campagne et d'expédition (13 décembre 2026)
+
+Autre moteur (`world-engine.mjs`), mesuré en mètres. Module `prototype/monde-quartiers-v144.mjs`, registre `data/level-monde-quartiers.v144.json`. Codé et testé hors navigateur ; **rien n'a été vu à l'écran**.
+
+État de départ : 13 mondes, 78 zones (49 distinctes) déjà reliées par portails, donc des quartiers de fait. L'Auriga et la Renaissance ouvraient déjà leurs accès par objectif ; Hadley avait déjà ses verrous d'accès et son réseau électrique.
+
+Ce qui est codé :
+
+| Élément | Portée | Règle |
+| --- | --- | --- |
+| Grammaire et repères | les 78 zones | grammaire déclarée, noyau = zone de départ, ordre d'ouverture, deux repères nommés au moins |
+| Portes à sceller | 18 portes : Nostromo (9), Sévastopol (9) | geste sur E (T est pris par le détecteur) ; mêmes chiffres que le terrain des Survies, convertis à 0,048 m par pixel |
+| Zones éteintes | 11 zones distinctes | vue réduite à un disque de 7,2 m ; quatre ont un tableau à relancer en 3 s (fonderie de Fiorina, machines du Nostromo, production Seegson, baie d'hypersommeil d'« Après ») |
+| Accès par objectif | 13 verrous : Fiorina 161 (3), Planète 4 (2), Nostromo (3), LV-223 (2), « Après » 2 à 4 (1 chacun) | lus sur les objectifs faits, sans état sauvegardé ; le retour n'est jamais verrouillé |
+
+Activation par la vue (`&quartiers=0` pour s'en passer) ; une sauvegarde antérieure se relit et reprend sans quartiers.
+
+Non codé, faute de support dans ce moteur :
+
+- portes hors Nostromo et Sévastopol : l'escouade et certaines créatures ne passent pas par la collision du moteur et traverseraient la porte ;
+- bouches à souder, flaques d'acide, vapeur, cuves, points d'appui : ce moteur n'a ni bouches génériques, ni effet au sol, ni sentinelle ;
+- ouverture à minute fixe : la campagne n'a pas d'horloge de partie ; l'ouverture suit les objectifs.
+
+Limites connues : un ennemi peut frapper à travers une porte si le joueur est à moins de 1,2 m derrière ; les ennemis ne contournent pas une porte ; le guide d'itinéraire ignore portes et verrous ; avec un ou deux ennemis par zone, l'intérêt d'une porte reste à juger en jeu.
+
+À confirmer par le propriétaire : l'ordre de visite désormais imposé sur Fiorina 161, Planète 4, le Nostromo et LV-223 ; ruche et épaves de Hadley éteintes toute la partie ; le geste sur E ; le tableau relancé par simple présence.
+
+## 13. Reste ouvert
 
 - Corriger les défauts du §9 et voir ce qui ne l'a pas été ; habiller le nouveau plan.
-- Les mondes de campagne (autre moteur) et un contrat pour le Derelict.
+- En campagne : ce que le §12 liste comme non codé. Un contrat pour le Derelict.
 - Tout réglage chiffré attend un test de jeu.

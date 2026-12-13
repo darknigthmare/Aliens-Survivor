@@ -1,0 +1,2019 @@
+{
+  "version": "1.44",
+  "bible": "docs/bible/181_LEVEL_DESIGN_QUARTIERS.md",
+  "decisions": [
+    57,
+    58,
+    59,
+    60
+  ],
+  "notes": "Grammaire de quartiers appliquée au moteur des mondes de campagne et d'expédition (world-engine.mjs, world-view.mjs). Aucun plan existant n'est modifié : le module déclare une grammaire par zone, ajoute des repères, pose des portes à sceller dans des goulets des plans existants, éteint certaines zones et verrouille des accès par objectif. Positions et noms sont des créations originales du jeu, choisis d'après la fonction des lieux ; aucun plan publié n'est repris. Toutes les valeurs sont PROVISOIRES. Visuel BLOCKOUT : traits, cadres et libellés.",
+  "status": "PROVISOIRE",
+  "visual_status": "BLOCKOUT",
+  "rules_status": "tested",
+  "balance_status": "not_measured_with_players",
+  "productionReady": false,
+  "browser_status": "not_seen_in_browser",
+  "performance_status": "not_measured",
+  "modules": [
+    "prototype/monde-quartiers-v144.mjs"
+  ],
+  "tests": [
+    "prototype/monde-quartiers-v144.test.mjs"
+  ],
+  "activation": "La vue appelle activerMondeQuartiersVue(query) avant toute création de partie ; beginWorld ajoute alors s.mondeQuartiers. Paramètre d'adresse &quartiers=0 pour s'en passer. Sans cet appel (tests, simulations, validateurs historiques), le champ n'existe pas et aucun crochet n'agit.",
+  "determinism": "Aucun tirage : ni générateur de la partie, ni générateur dérivé, ni horloge réelle. Les positions sont fixes.",
+  "save": {
+    "fields": [
+      "mondeQuartiers"
+    ],
+    "shape": "{revision, scellees:[{id,pv,reste}], repos:[{id,reste}], allumes:[zone], relance}",
+    "legacy": "Une sauvegarde sans le champ est acceptée telle quelle et reprend sans quartiers : ni porte, ni zone éteinte, ni accès verrouillé par ce module. Les verrous d'accès n'ont pas d'état propre : ils se lisent sur les objectifs déjà faits."
+  },
+  "units": {
+    "rule": "Le moteur des mondes travaille en mètres et en secondes. Les règles de data/level-terrain.v144.json sont en pixels et en pas ; elles sont converties par deux constantes du dépôt.",
+    "metresParPixel": {
+      "value": 0.048,
+      "origin": "WARRIOR_METRES_PER_PIXEL, prototype/world-engine.mjs"
+    },
+    "pasParSeconde": {
+      "value": 60,
+      "origin": "TICK, prototype/core.mjs"
+    }
+  },
+  "source_register": "data/level-terrain.v144.json",
+  "source_values": {
+    "gestePortee": 56,
+    "portePv": 480,
+    "portePressionMax": 3,
+    "portePressionPortee": 14,
+    "porteTenueTicks": 1800,
+    "porteDelaiTicks": 600,
+    "porteLargeurMax": 5,
+    "obscurRayon": 150,
+    "obscurVoile": 0.72,
+    "generateurTicks": 180,
+    "generateurPortee": 56
+  },
+  "values": {
+    "revision": 1,
+    "metresParPixel": 0.048,
+    "pasParSeconde": 60,
+    "gestePortee": 2.688,
+    "portePv": 480,
+    "portePressionMax": 3,
+    "portePressionParSeconde": 60,
+    "portePressionPortee": 0.672,
+    "porteTenue": 30,
+    "porteDelai": 10,
+    "porteLargeurMax": 5,
+    "obscurRayon": 7.2,
+    "obscurVoile": 0.72,
+    "generateurDuree": 3,
+    "generateurPortee": 2.688
+  },
+  "grammars": {
+    "bloc": "Bloc de vie",
+    "exterieur": "Extérieur",
+    "dedale": "Dédale industriel",
+    "ruche": "Ruche",
+    "epave": "Épave"
+  },
+  "hooks": {
+    "prototype/world-engine.mjs": [
+      "from \"./monde-quartiers-v144.mjs\"",
+      "...mondeQuartiersNouveau(world)",
+      "!mondeQuartiersValide(world,s)",
+      "!mondePorteBloque(s,zone,x,y,radius)",
+      "mondePorteCoupe(s,zone,shot,end)",
+      "mondeProche(world,s)",
+      "mondeAcces(world,s,zone)",
+      "mondeGeste(world,s,action)",
+      "stepMondeQuartiers(world,s,dt)"
+    ],
+    "prototype/world-view.mjs": [
+      "from \"./monde-quartiers-v144.mjs\"",
+      "activerMondeQuartiersVue(query)",
+      "dessinerMondeQuartiers(context,camera,world,s,w,h)"
+    ]
+  },
+  "rules": [
+    {
+      "id": "porte",
+      "name": "Porte à sceller",
+      "rule": "Geste d'interaction (E, bouton Interagir) à portée, à pied. La porte scellée arrête le joueur, les ennemis qui passent par la collision du moteur et les projectiles. Chaque ennemi collé à elle retire un point de structure par soixantième de seconde, trois ennemis comptés au plus. Elle cède, ou se déverrouille seule après la tenue maximale, ou le joueur la rouvre ; elle se réarme ensuite avant de pouvoir être scellée à nouveau.",
+      "limit": "Scellement refusé si le passage est occupé, ou si un parcours depuis le joueur ne rejoint plus aucun accès ouvert de la zone (ni l'extraction si elle s'y trouve).",
+      "worlds": [
+        "nostromo",
+        "sevastopol"
+      ]
+    },
+    {
+      "id": "obscurite",
+      "name": "Zone éteinte",
+      "rule": "Dans une zone éteinte, la vue assombrit tout au-delà d'un disque autour du joueur. Effet de vue seulement.",
+      "limit": "Le noyau est toujours éclairé."
+    },
+    {
+      "id": "generateur",
+      "name": "Tableau électrique",
+      "rule": "Rester à portée du tableau, à pied, en vue directe, sans interruption : la zone est rallumée pour le reste de la partie.",
+      "limit": "Ni la ruche ni l'épave n'ont de tableau."
+    },
+    {
+      "id": "acces",
+      "name": "Accès qui s'ouvre",
+      "rule": "Un portail du plan reçoit un objectif requis ; il affiche « Passage verrouillé » tant que l'objectif n'est pas fait. Le retour n'est jamais verrouillé.",
+      "limit": "Aucune minute d'ouverture : la campagne n'a pas d'horloge de partie. Aucun accès ne se referme."
+    },
+    {
+      "id": "repere",
+      "name": "Repères nommés",
+      "rule": "Chaque zone a au moins deux repères nommés : ceux du plan d'origine, complétés par des ajouts v1.44 dessinés en BLOCKOUT.",
+      "limit": "Les repères n'ont aucun effet de règle."
+    }
+  ],
+  "validation": {
+    "checks": [
+      "un seul noyau, la zone de départ, toujours éclairé",
+      "au moins deux repères nommés par zone",
+      "ruche éteinte, sans porte ni générateur ; épave sans générateur",
+      "porte posée sur du sol, de mur à mur, à plus de deux mètres de tout accès, objectif, départ ou extraction",
+      "générateur sur du sol, à plus de trois mètres de tout accès ou objectif",
+      "aucune porte ni générateur dans une zone à véhicules",
+      "chaque quartier relié au noyau une fois ses accès ouverts",
+      "les objectifs s'enchaînent sans impasse ; l'extraction est joignable"
+    ],
+    "seeds": "sans objet : plans fixes, aucun tirage"
+  },
+  "worlds": [
+    {
+      "id": "hadley",
+      "name": "Hadley’s Hope · LV-426",
+      "core": "lv426",
+      "order": [
+        "lv426",
+        "traffic",
+        "block-a",
+        "block-b",
+        "block-c",
+        "block-d",
+        "block-e",
+        "post",
+        "billy",
+        "casino",
+        "processor",
+        "derelict-entry",
+        "operations",
+        "service",
+        "hive",
+        "pilot",
+        "eggs"
+      ],
+      "note": "Monde ouvert de 4 000 × 3 100 m : campagne, Survie d'expédition, convois et secours y circulent librement ; aucun accès verrouillé.",
+      "native_locks": [],
+      "locks": [],
+      "zones": [
+        {
+          "id": "lv426",
+          "name": "LV-426 · colonie et toundra",
+          "grammar": "exterieur",
+          "core": true,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Plateforme d’atterrissage",
+            "Porte du brise-vent",
+            "Sas nord · A",
+            "Centre de la colonie · B",
+            "Sas ouest · C",
+            "Sas est · D",
+            "Sas sud · E",
+            "Rampe des véhicules",
+            "Processeur atmosphérique",
+            "Piste du processeur",
+            "Chaîne d’Ilium",
+            "Col d’Ilium",
+            "Vallée des éclaireurs",
+            "Épave extraterrestre",
+            "Aire de dépose de l’épave"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "traffic",
+          "name": "Tour de contrôle et liaison",
+          "grammar": "bloc",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Trafic aérien",
+            "Liaison orbitale"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "block-a",
+          "name": "Bloc A · logements",
+          "grammar": "bloc",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Appartements nord",
+            "Habitation A1",
+            "Foyer commun",
+            "Bureaux des résidents",
+            "Coursive ouest",
+            "Logements familiaux"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "block-b",
+          "name": "Bloc B · commandement et coursive",
+          "grammar": "bloc",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Administration",
+            "Officiers de permanence",
+            "Coursive principale",
+            "Logements du commandement",
+            "Escalier de service",
+            "Archives du personnel"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "block-c",
+          "name": "Bloc C · bureaux de la compagnie",
+          "grammar": "bloc",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Magasin de pièces",
+            "Bureaux commerciaux",
+            "Registre des concessions",
+            "Comptabilité",
+            "Fret",
+            "Services de la compagnie"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "block-d",
+          "name": "Bloc D · familles et loisirs",
+          "grammar": "bloc",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Réfectoire",
+            "Salle de détente",
+            "Aire des familles",
+            "Réserve",
+            "Coursive D",
+            "Quartiers des familles"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "block-e",
+          "name": "Bloc E · géologie et services",
+          "grammar": "bloc",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Bureau Weyland-Yutani",
+            "Bureau des concessions",
+            "Bureau des prospecteurs",
+            "Bureau du directeur adjoint",
+            "Géolabo ouest",
+            "Géolabo est",
+            "Laboratoire stérile",
+            "Ascenseur de fret"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "operations",
+          "name": "Bloc E · opérations et Medlab",
+          "grammar": "bloc",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Chirurgie",
+            "Bureau médical",
+            "Stase et Medlab",
+            "Morgue",
+            "Laboratoire de Bishop",
+            "Énergie et ventilation",
+            "Opérations",
+            "Maintenance et ascenseur",
+            "Table de chirurgie",
+            "Medlab · conduit de Bishop"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "post",
+          "name": "Bureau de poste colonial",
+          "grammar": "bloc",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Guichet",
+            "Tri du fret"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "billy",
+          "name": "Bar de Billy",
+          "grammar": "bloc",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Comptoir",
+            "Salle du fond"
+          ],
+          "added_landmarks": [
+            {
+              "name": "Comptoir",
+              "x": 9.5,
+              "y": 5
+            },
+            {
+              "name": "Salle du fond",
+              "x": 9.5,
+              "y": 13
+            }
+          ]
+        },
+        {
+          "id": "casino",
+          "name": "Casino de Tannen",
+          "grammar": "bloc",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Salle de jeu",
+            "Passerelle du bloc E"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "service",
+          "name": "Tunnel de service · sous-sol",
+          "grammar": "dedale",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Canalisation · 250 m",
+            "Canalisation · 500 m",
+            "Canalisation · 750 m",
+            "Canalisation · 1000 m",
+            "Canalisation · 1250 m",
+            "Canalisation · 1500 m",
+            "Canalisation · 1750 m"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "processor",
+          "name": "Processeur · échangeur et passerelles",
+          "grammar": "dedale",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Accès de service",
+            "Échangeurs de chaleur",
+            "Passerelle inférieure",
+            "Descente sous les échangeurs"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "hive",
+          "name": "Sous les échangeurs · ruche",
+          "grammar": "ruche",
+          "core": false,
+          "dark": true,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Niveau des conduites",
+            "Chambre des cocons",
+            "Paroi résinée"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "derelict-entry",
+          "name": "Derelict · galerie costale",
+          "grammar": "epave",
+          "core": false,
+          "dark": true,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Ouverture dans la coque",
+            "Galerie du pilote"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "pilot",
+          "name": "Derelict · chambre du pilote",
+          "grammar": "epave",
+          "core": false,
+          "dark": true,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Siège du pilote fossile",
+            "Brèche vers la soute"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "eggs",
+          "name": "Derelict · soute aux œufs",
+          "grammar": "epave",
+          "core": false,
+          "dark": true,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Voile au-dessus de la couvée",
+            "Alvéoles enfouies"
+          ],
+          "added_landmarks": []
+        }
+      ]
+    },
+    {
+      "id": "hadley-horde",
+      "name": "Hadley’s Hope · Expédition de survie",
+      "core": "lv426",
+      "order": [
+        "lv426",
+        "traffic",
+        "block-a",
+        "block-b",
+        "block-c",
+        "block-d",
+        "block-e",
+        "post",
+        "billy",
+        "casino",
+        "processor",
+        "derelict-entry",
+        "operations",
+        "service",
+        "hive",
+        "pilot",
+        "eggs"
+      ],
+      "note": "Monde ouvert de 4 000 × 3 100 m : campagne, Survie d'expédition, convois et secours y circulent librement ; aucun accès verrouillé.",
+      "native_locks": [],
+      "locks": [],
+      "zones": [
+        {
+          "id": "lv426",
+          "name": "LV-426 · colonie et toundra",
+          "grammar": "exterieur",
+          "core": true,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Plateforme d’atterrissage",
+            "Porte du brise-vent",
+            "Sas nord · A",
+            "Centre de la colonie · B",
+            "Sas ouest · C",
+            "Sas est · D",
+            "Sas sud · E",
+            "Rampe des véhicules",
+            "Processeur atmosphérique",
+            "Piste du processeur",
+            "Chaîne d’Ilium",
+            "Col d’Ilium",
+            "Vallée des éclaireurs",
+            "Épave extraterrestre",
+            "Aire de dépose de l’épave"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "traffic",
+          "name": "Tour de contrôle et liaison",
+          "grammar": "bloc",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Trafic aérien",
+            "Liaison orbitale"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "block-a",
+          "name": "Bloc A · logements",
+          "grammar": "bloc",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Appartements nord",
+            "Habitation A1",
+            "Foyer commun",
+            "Bureaux des résidents",
+            "Coursive ouest",
+            "Logements familiaux"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "block-b",
+          "name": "Bloc B · commandement et coursive",
+          "grammar": "bloc",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Administration",
+            "Officiers de permanence",
+            "Coursive principale",
+            "Logements du commandement",
+            "Escalier de service",
+            "Archives du personnel"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "block-c",
+          "name": "Bloc C · bureaux de la compagnie",
+          "grammar": "bloc",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Magasin de pièces",
+            "Bureaux commerciaux",
+            "Registre des concessions",
+            "Comptabilité",
+            "Fret",
+            "Services de la compagnie"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "block-d",
+          "name": "Bloc D · familles et loisirs",
+          "grammar": "bloc",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Réfectoire",
+            "Salle de détente",
+            "Aire des familles",
+            "Réserve",
+            "Coursive D",
+            "Quartiers des familles"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "block-e",
+          "name": "Bloc E · géologie et services",
+          "grammar": "bloc",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Bureau Weyland-Yutani",
+            "Bureau des concessions",
+            "Bureau des prospecteurs",
+            "Bureau du directeur adjoint",
+            "Géolabo ouest",
+            "Géolabo est",
+            "Laboratoire stérile",
+            "Ascenseur de fret"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "operations",
+          "name": "Bloc E · opérations et Medlab",
+          "grammar": "bloc",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Chirurgie",
+            "Bureau médical",
+            "Stase et Medlab",
+            "Morgue",
+            "Laboratoire de Bishop",
+            "Énergie et ventilation",
+            "Opérations",
+            "Maintenance et ascenseur",
+            "Table de chirurgie",
+            "Medlab · conduit de Bishop"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "post",
+          "name": "Bureau de poste colonial",
+          "grammar": "bloc",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Guichet",
+            "Tri du fret"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "billy",
+          "name": "Bar de Billy",
+          "grammar": "bloc",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Comptoir",
+            "Salle du fond"
+          ],
+          "added_landmarks": [
+            {
+              "name": "Comptoir",
+              "x": 9.5,
+              "y": 5
+            },
+            {
+              "name": "Salle du fond",
+              "x": 9.5,
+              "y": 13
+            }
+          ]
+        },
+        {
+          "id": "casino",
+          "name": "Casino de Tannen",
+          "grammar": "bloc",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Salle de jeu",
+            "Passerelle du bloc E"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "service",
+          "name": "Tunnel de service · sous-sol",
+          "grammar": "dedale",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Canalisation · 250 m",
+            "Canalisation · 500 m",
+            "Canalisation · 750 m",
+            "Canalisation · 1000 m",
+            "Canalisation · 1250 m",
+            "Canalisation · 1500 m",
+            "Canalisation · 1750 m"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "processor",
+          "name": "Processeur · échangeur et passerelles",
+          "grammar": "dedale",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Accès de service",
+            "Échangeurs de chaleur",
+            "Passerelle inférieure",
+            "Descente sous les échangeurs"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "hive",
+          "name": "Sous les échangeurs · ruche",
+          "grammar": "ruche",
+          "core": false,
+          "dark": true,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Niveau des conduites",
+            "Chambre des cocons",
+            "Paroi résinée"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "derelict-entry",
+          "name": "Derelict · galerie costale",
+          "grammar": "epave",
+          "core": false,
+          "dark": true,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Ouverture dans la coque",
+            "Galerie du pilote"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "pilot",
+          "name": "Derelict · chambre du pilote",
+          "grammar": "epave",
+          "core": false,
+          "dark": true,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Siège du pilote fossile",
+            "Brèche vers la soute"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "eggs",
+          "name": "Derelict · soute aux œufs",
+          "grammar": "epave",
+          "core": false,
+          "dark": true,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Voile au-dessus de la couvée",
+            "Alvéoles enfouies"
+          ],
+          "added_landmarks": []
+        }
+      ]
+    },
+    {
+      "id": "fury161",
+      "name": "Fiorina 161",
+      "core": "fury-coast",
+      "order": [
+        "fury-coast",
+        "fury-yard",
+        "fury-ward",
+        "fury-foundry"
+      ],
+      "note": "",
+      "native_locks": [],
+      "locks": [
+        {
+          "from": "fury-coast",
+          "to": "fury-yard",
+          "objective": 0,
+          "label": "Relever la balise de l’EEV"
+        },
+        {
+          "from": "fury-yard",
+          "to": "fury-foundry",
+          "objective": 1,
+          "label": "Récupérer le registre de Clemens"
+        },
+        {
+          "from": "fury-ward",
+          "to": "fury-foundry",
+          "objective": 1,
+          "label": "Récupérer le registre de Clemens"
+        }
+      ],
+      "zones": [
+        {
+          "id": "fury-coast",
+          "name": "Plage et carrière",
+          "grammar": "exterieur",
+          "core": true,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Épave de l’EEV",
+            "Piste des derricks",
+            "Porte de la prison"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "fury-yard",
+          "name": "Cour de la raffinerie",
+          "grammar": "exterieur",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Sas météo",
+            "Quartier des détenus",
+            "Vers la fonderie"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "fury-ward",
+          "name": "Pénitencier et infirmerie",
+          "grammar": "bloc",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Décontamination",
+            "Dortoir",
+            "Infirmerie de Clemens",
+            "Réfectoire",
+            "Communications"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "fury-foundry",
+          "name": "Fonderie de plomb",
+          "grammar": "dedale",
+          "core": false,
+          "dark": true,
+          "generator": {
+            "name": "Tableau de la fonderie",
+            "x": 40,
+            "y": 25
+          },
+          "doors": [],
+          "landmarks": [
+            "Entrée des galeries",
+            "Moule à plomb",
+            "Commande du piston"
+          ],
+          "added_landmarks": []
+        }
+      ]
+    },
+    {
+      "id": "planet4",
+      "name": "Planète 4",
+      "core": "p4-valley",
+      "order": [
+        "p4-valley",
+        "p4-city",
+        "p4-wreck",
+        "p4-cathedral"
+      ],
+      "note": "",
+      "native_locks": [],
+      "locks": [
+        {
+          "from": "p4-valley",
+          "to": "p4-wreck",
+          "objective": 0,
+          "label": "Consigner la parcelle de blé"
+        },
+        {
+          "from": "p4-valley",
+          "to": "p4-city",
+          "objective": 1,
+          "label": "Relever le signal de l’épave"
+        }
+      ],
+      "zones": [
+        {
+          "id": "p4-valley",
+          "name": "Vallée du lac",
+          "grammar": "exterieur",
+          "core": true,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Rive du lac",
+            "Blés cultivés",
+            "Bois mort",
+            "Épave du Juggernaut",
+            "Route de la cité"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "p4-city",
+          "name": "Place de la cité des Ingénieurs",
+          "grammar": "exterieur",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Porte de la cité",
+            "Place des Ingénieurs",
+            "Parvis de la cathédrale"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "p4-wreck",
+          "name": "Juggernaut échoué",
+          "grammar": "epave",
+          "core": false,
+          "dark": true,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Brèche dans la coque",
+            "Passerelle"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "p4-cathedral",
+          "name": "Cathédrale et laboratoire de David",
+          "grammar": "bloc",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Nef",
+            "Études de David",
+            "Quartiers",
+            "Salle basse"
+          ],
+          "added_landmarks": []
+        }
+      ]
+    },
+    {
+      "id": "nostromo",
+      "name": "USCSS Nostromo",
+      "core": "nostromo-a",
+      "order": [
+        "nostromo-a",
+        "nostromo-b",
+        "nostromo-c",
+        "nostromo-shuttle"
+      ],
+      "note": "",
+      "native_locks": [],
+      "locks": [
+        {
+          "from": "nostromo-a",
+          "to": "nostromo-b",
+          "objective": 0,
+          "label": "Lire le journal de la passerelle"
+        },
+        {
+          "from": "nostromo-b",
+          "to": "nostromo-c",
+          "objective": 1,
+          "label": "Rétablir la liaison de maintenance"
+        },
+        {
+          "from": "nostromo-c",
+          "to": "nostromo-shuttle",
+          "objective": 2,
+          "label": "Isoler le relais des machines"
+        }
+      ],
+      "zones": [
+        {
+          "id": "nostromo-a",
+          "name": "Pont A · Habitation et passerelle",
+          "grammar": "bloc",
+          "core": true,
+          "dark": false,
+          "generator": null,
+          "doors": [
+            {
+              "id": "nostromo-a-1",
+              "name": "Porte de l’hypersommeil",
+              "x": 16,
+              "y": 26,
+              "axis": "v",
+              "width": 4
+            },
+            {
+              "id": "nostromo-a-2",
+              "name": "Porte ouest de l’infirmerie",
+              "x": 33.5,
+              "y": 36,
+              "axis": "h",
+              "width": 3
+            },
+            {
+              "id": "nostromo-a-3",
+              "name": "Porte est de l’infirmerie",
+              "x": 48,
+              "y": 33,
+              "axis": "h",
+              "width": 4
+            }
+          ],
+          "landmarks": [
+            "Hypersommeil",
+            "Carré de l’équipage",
+            "Cuisine",
+            "Infirmerie",
+            "Passerelle",
+            "Annexe informatique"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "nostromo-b",
+          "name": "Pont B · Maintenance",
+          "grammar": "dedale",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [
+            {
+              "id": "nostromo-b-1",
+              "name": "Porte de l’échelle",
+              "x": 10,
+              "y": 20,
+              "axis": "h",
+              "width": 4
+            },
+            {
+              "id": "nostromo-b-2",
+              "name": "Porte de l’atelier",
+              "x": 38.5,
+              "y": 28,
+              "axis": "h",
+              "width": 5
+            },
+            {
+              "id": "nostromo-b-3",
+              "name": "Porte de la réserve",
+              "x": 59,
+              "y": 20,
+              "axis": "h",
+              "width": 4
+            }
+          ],
+          "landmarks": [
+            "Échelle du pont A",
+            "Atelier",
+            "Réserve",
+            "Descente machines"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "nostromo-c",
+          "name": "Pont C · Machines et train d’atterrissage",
+          "grammar": "dedale",
+          "core": false,
+          "dark": true,
+          "generator": {
+            "name": "Tableau des machines",
+            "x": 43,
+            "y": 11
+          },
+          "doors": [
+            {
+              "id": "nostromo-c-1",
+              "name": "Porte des machines",
+              "x": 31,
+              "y": 21,
+              "axis": "h",
+              "width": 4
+            },
+            {
+              "id": "nostromo-c-2",
+              "name": "Porte du puits",
+              "x": 54.5,
+              "y": 35,
+              "axis": "h",
+              "width": 5
+            },
+            {
+              "id": "nostromo-c-3",
+              "name": "Porte du sas de la navette",
+              "x": 69.5,
+              "y": 36,
+              "axis": "h",
+              "width": 5
+            }
+          ],
+          "landmarks": [
+            "Échelle du pont B",
+            "Machines",
+            "Puits du train",
+            "Sas de la navette"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "nostromo-shuttle",
+          "name": "Narcissus · Navette de secours",
+          "grammar": "bloc",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Sas",
+            "Poste de pilotage"
+          ],
+          "added_landmarks": []
+        }
+      ]
+    },
+    {
+      "id": "sevastopol",
+      "name": "Sévastopol · Tour SciMed",
+      "core": "sev-transit",
+      "order": [
+        "sev-transit",
+        "sev-med",
+        "sev-synth"
+      ],
+      "note": "Les deux ailes se visitent dans l'ordre voulu (choix du plan d'origine) : aucun accès verrouillé.",
+      "native_locks": [],
+      "locks": [],
+      "zones": [
+        {
+          "id": "sev-transit",
+          "name": "SciMed · Station Towerlink",
+          "grammar": "bloc",
+          "core": true,
+          "dark": false,
+          "generator": null,
+          "doors": [
+            {
+              "id": "sev-transit-1",
+              "name": "Porte ouest des quais",
+              "x": 15,
+              "y": 24,
+              "axis": "h",
+              "width": 4
+            },
+            {
+              "id": "sev-transit-2",
+              "name": "Porte nord de la salle d’attente",
+              "x": 41.5,
+              "y": 17,
+              "axis": "h",
+              "width": 5
+            },
+            {
+              "id": "sev-transit-3",
+              "name": "Porte sud de la salle d’attente",
+              "x": 41.5,
+              "y": 30,
+              "axis": "h",
+              "width": 5
+            }
+          ],
+          "landmarks": [
+            "Towerlink",
+            "Salle d’attente",
+            "Ascenseur médical",
+            "Ascenseur Seegson"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "sev-med",
+          "name": "San Cristobal · Soins primaires",
+          "grammar": "bloc",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [
+            {
+              "id": "sev-med-1",
+              "name": "Porte nord des soins",
+              "x": 24,
+              "y": 18,
+              "axis": "h",
+              "width": 4
+            },
+            {
+              "id": "sev-med-2",
+              "name": "Porte sud des soins",
+              "x": 24,
+              "y": 33,
+              "axis": "h",
+              "width": 4
+            },
+            {
+              "id": "sev-med-3",
+              "name": "Porte de la morgue",
+              "x": 64,
+              "y": 40,
+              "axis": "h",
+              "width": 4
+            }
+          ],
+          "landmarks": [
+            "Accueil",
+            "Soins",
+            "Bloc opératoire",
+            "Morgue"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "sev-synth",
+          "name": "Seegson Synthetics · Production",
+          "grammar": "dedale",
+          "core": false,
+          "dark": true,
+          "generator": {
+            "name": "Tableau de production",
+            "x": 72,
+            "y": 21
+          },
+          "doors": [
+            {
+              "id": "sev-synth-1",
+              "name": "Porte de l’accès de service",
+              "x": 18,
+              "y": 25.5,
+              "axis": "v",
+              "width": 5
+            },
+            {
+              "id": "sev-synth-2",
+              "name": "Porte nord de l’usine",
+              "x": 61.5,
+              "y": 14,
+              "axis": "h",
+              "width": 5
+            },
+            {
+              "id": "sev-synth-3",
+              "name": "Porte de l’administration",
+              "x": 72.5,
+              "y": 36,
+              "axis": "h",
+              "width": 5
+            }
+          ],
+          "landmarks": [
+            "Accès de service",
+            "Usine de fluide synthétique",
+            "Stock de composants",
+            "Administration"
+          ],
+          "added_landmarks": []
+        }
+      ]
+    },
+    {
+      "id": "lv223",
+      "name": "LV-223 · Prometheus",
+      "core": "prom-airlock",
+      "order": [
+        "prom-airlock",
+        "prom-basin",
+        "prom-gallery",
+        "prom-chamber"
+      ],
+      "note": "",
+      "native_locks": [],
+      "locks": [
+        {
+          "from": "prom-basin",
+          "to": "prom-gallery",
+          "objective": 0,
+          "label": "Calibrer le relevé topographique"
+        },
+        {
+          "from": "prom-gallery",
+          "to": "prom-chamber",
+          "objective": 1,
+          "label": "Enregistrer le profil de la galerie"
+        }
+      ],
+      "zones": [
+        {
+          "id": "prom-airlock",
+          "name": "Prometheus · Sas de sortie",
+          "grammar": "bloc",
+          "core": true,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Baie de retour",
+            "Rampe extérieure"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "prom-basin",
+          "name": "Vallée des tertres",
+          "grammar": "exterieur",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Rampe du Prometheus",
+            "Sous le vent du premier éperon",
+            "Repli rocheux",
+            "Abri de la crête",
+            "Porche du tertre"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "prom-gallery",
+          "name": "Pyramide · Galerie annulaire",
+          "grammar": "epave",
+          "core": false,
+          "dark": true,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Porche de la pyramide",
+            "Bifurcation des galeries",
+            "Seuil de la chambre"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "prom-chamber",
+          "name": "Chambre des ampoules",
+          "grammar": "epave",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Seuil monumental",
+            "Perspective de la tête sculptée"
+          ],
+          "added_landmarks": []
+        }
+      ]
+    },
+    {
+      "id": "auriga",
+      "name": "USM Auriga",
+      "core": "auriga-lab",
+      "order": [
+        "auriga-lab",
+        "auriga-ward",
+        "auriga-galley",
+        "auriga-dock",
+        "betty-cargo",
+        "betty-cockpit"
+      ],
+      "note": "natif",
+      "native_locks": [
+        {
+          "from": "auriga-lab",
+          "to": "auriga-ward",
+          "objective": 0
+        },
+        {
+          "from": "auriga-ward",
+          "to": "auriga-galley",
+          "objective": 1
+        },
+        {
+          "from": "auriga-galley",
+          "to": "auriga-dock",
+          "objective": 2
+        },
+        {
+          "from": "auriga-dock",
+          "to": "betty-cargo",
+          "objective": 3
+        },
+        {
+          "from": "betty-cargo",
+          "to": "betty-cockpit",
+          "objective": 4
+        }
+      ],
+      "locks": [],
+      "zones": [
+        {
+          "id": "auriga-lab",
+          "name": "Laboratoire de clonage",
+          "grammar": "bloc",
+          "core": true,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Registre des cuves",
+            "Vestiaire"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "auriga-ward",
+          "name": "Couloir de détention",
+          "grammar": "bloc",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Commande de quarantaine",
+            "Cellules d’observation"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "auriga-galley",
+          "name": "Cuisines inondées",
+          "grammar": "bloc",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Poche d’air de service",
+            "Puits de l’ascenseur"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "auriga-dock",
+          "name": "Passerelle d’évacuation",
+          "grammar": "dedale",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Verrou de la passerelle",
+            "Embarquement sur la Betty"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "betty-cargo",
+          "name": "Betty · Soute de fret",
+          "grammar": "bloc",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Treuil des attaches",
+            "Rampe du quai"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "betty-cockpit",
+          "name": "Betty · Poste de pilotage",
+          "grammar": "bloc",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Console de séparation",
+            "Fauteuil du pilote"
+          ],
+          "added_landmarks": []
+        }
+      ]
+    },
+    {
+      "id": "renaissance",
+      "name": "Station Renaissance",
+      "core": "renaissance-cryo",
+      "order": [
+        "renaissance-cryo",
+        "renaissance-passage",
+        "renaissance-lift"
+      ],
+      "note": "natif",
+      "native_locks": [
+        {
+          "from": "renaissance-cryo",
+          "to": "renaissance-passage",
+          "objective": 0
+        },
+        {
+          "from": "renaissance-passage",
+          "to": "renaissance-lift",
+          "objective": 1
+        }
+      ],
+      "locks": [],
+      "zones": [
+        {
+          "id": "renaissance-cryo",
+          "name": "Remus · Dépôt de cryocarburant",
+          "grammar": "dedale",
+          "core": true,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Réserve de cryocarburant",
+            "Cadres cryogéniques"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "renaissance-passage",
+          "name": "Jonction Remus–Romulus",
+          "grammar": "bloc",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Andy · Régulation thermique",
+            "Sas de Romulus"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "renaissance-lift",
+          "name": "Romulus · Monte-charge",
+          "grammar": "dedale",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Rappel du monte-charge",
+            "Cabine de fret"
+          ],
+          "added_landmarks": []
+        }
+      ]
+    },
+    {
+      "id": "apres-1",
+      "name": "Après · Ce qui reste",
+      "core": "apres-hadley",
+      "order": [
+        "apres-hadley",
+        "apres-derelict",
+        "apres-sulaco",
+        "apres-cryo"
+      ],
+      "note": "Les quatre objectifs sont dans le noyau : aucun accès verrouillé.",
+      "native_locks": [],
+      "locks": [],
+      "zones": [
+        {
+          "id": "apres-hadley",
+          "name": "Hadley en ruine · aire de pose",
+          "grammar": "exterieur",
+          "core": true,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Aire de pose",
+            "Balise de détresse",
+            "Poste de contrôle effondré",
+            "Citerne éventrée",
+            "Relais radio",
+            "Groupe de secours",
+            "Piste de l’épave",
+            "Navette de liaison"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "apres-derelict",
+          "name": "Épave du Derelict · soute",
+          "grammar": "epave",
+          "core": false,
+          "dark": true,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Brèche de la coque",
+            "Fond de soute",
+            "Paroi déchirée",
+            "Groupe de la brèche",
+            "Point de relevé"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "apres-sulaco",
+          "name": "Sulaco · pont du hangar",
+          "grammar": "exterieur",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Sas de la navette",
+            "Tableau d’alimentation",
+            "Poste de quart",
+            "Soute à munitions",
+            "Poste de transmission",
+            "Verrou de cloison",
+            "Cloison de la baie"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "apres-cryo",
+          "name": "Sulaco · baie d’hypersommeil",
+          "grammar": "bloc",
+          "core": false,
+          "dark": true,
+          "generator": {
+            "name": "Tableau de la baie",
+            "x": 30,
+            "y": 98
+          },
+          "doors": [],
+          "landmarks": [
+            "Cloison du hangar",
+            "Registre des capsules",
+            "Mémoire de bord",
+            "Poste de veille",
+            "Tableau de la baie"
+          ],
+          "added_landmarks": []
+        }
+      ]
+    },
+    {
+      "id": "apres-2",
+      "name": "Après · La soute",
+      "core": "apres-hadley",
+      "order": [
+        "apres-hadley",
+        "apres-derelict",
+        "apres-sulaco",
+        "apres-cryo"
+      ],
+      "note": "",
+      "native_locks": [],
+      "locks": [
+        {
+          "from": "apres-hadley",
+          "to": "apres-derelict",
+          "objective": 0,
+          "label": "Relever le jalon de la piste"
+        }
+      ],
+      "zones": [
+        {
+          "id": "apres-hadley",
+          "name": "Hadley en ruine · aire de pose",
+          "grammar": "exterieur",
+          "core": true,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Aire de pose",
+            "Balise de détresse",
+            "Poste de contrôle effondré",
+            "Citerne éventrée",
+            "Relais radio",
+            "Groupe de secours",
+            "Piste de l’épave",
+            "Navette de liaison"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "apres-derelict",
+          "name": "Épave du Derelict · soute",
+          "grammar": "epave",
+          "core": false,
+          "dark": true,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Brèche de la coque",
+            "Fond de soute",
+            "Paroi déchirée",
+            "Groupe de la brèche",
+            "Point de relevé"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "apres-sulaco",
+          "name": "Sulaco · pont du hangar",
+          "grammar": "exterieur",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Sas de la navette",
+            "Tableau d’alimentation",
+            "Poste de quart",
+            "Soute à munitions",
+            "Poste de transmission",
+            "Verrou de cloison",
+            "Cloison de la baie"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "apres-cryo",
+          "name": "Sulaco · baie d’hypersommeil",
+          "grammar": "bloc",
+          "core": false,
+          "dark": true,
+          "generator": {
+            "name": "Tableau de la baie",
+            "x": 30,
+            "y": 98
+          },
+          "doors": [],
+          "landmarks": [
+            "Cloison du hangar",
+            "Registre des capsules",
+            "Mémoire de bord",
+            "Poste de veille",
+            "Tableau de la baie"
+          ],
+          "added_landmarks": []
+        }
+      ]
+    },
+    {
+      "id": "apres-3",
+      "name": "Après · Pont du hangar",
+      "core": "apres-hadley",
+      "order": [
+        "apres-hadley",
+        "apres-derelict",
+        "apres-sulaco",
+        "apres-cryo"
+      ],
+      "note": "",
+      "native_locks": [],
+      "locks": [
+        {
+          "from": "apres-hadley",
+          "to": "apres-sulaco",
+          "objective": 0,
+          "label": "Prendre une cellule d’alimentation dans les ruines"
+        }
+      ],
+      "zones": [
+        {
+          "id": "apres-hadley",
+          "name": "Hadley en ruine · aire de pose",
+          "grammar": "exterieur",
+          "core": true,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Aire de pose",
+            "Balise de détresse",
+            "Poste de contrôle effondré",
+            "Citerne éventrée",
+            "Relais radio",
+            "Groupe de secours",
+            "Piste de l’épave",
+            "Navette de liaison"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "apres-derelict",
+          "name": "Épave du Derelict · soute",
+          "grammar": "epave",
+          "core": false,
+          "dark": true,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Brèche de la coque",
+            "Fond de soute",
+            "Paroi déchirée",
+            "Groupe de la brèche",
+            "Point de relevé"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "apres-sulaco",
+          "name": "Sulaco · pont du hangar",
+          "grammar": "exterieur",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Sas de la navette",
+            "Tableau d’alimentation",
+            "Poste de quart",
+            "Soute à munitions",
+            "Poste de transmission",
+            "Verrou de cloison",
+            "Cloison de la baie"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "apres-cryo",
+          "name": "Sulaco · baie d’hypersommeil",
+          "grammar": "bloc",
+          "core": false,
+          "dark": true,
+          "generator": {
+            "name": "Tableau de la baie",
+            "x": 30,
+            "y": 98
+          },
+          "doors": [],
+          "landmarks": [
+            "Cloison du hangar",
+            "Registre des capsules",
+            "Mémoire de bord",
+            "Poste de veille",
+            "Tableau de la baie"
+          ],
+          "added_landmarks": []
+        }
+      ]
+    },
+    {
+      "id": "apres-4",
+      "name": "Après · Dernier relevé",
+      "core": "apres-hadley",
+      "order": [
+        "apres-hadley",
+        "apres-derelict",
+        "apres-sulaco",
+        "apres-cryo"
+      ],
+      "note": "",
+      "native_locks": [],
+      "locks": [
+        {
+          "from": "apres-sulaco",
+          "to": "apres-cryo",
+          "objective": 0,
+          "label": "Déverrouiller la cloison de la baie"
+        }
+      ],
+      "zones": [
+        {
+          "id": "apres-hadley",
+          "name": "Hadley en ruine · aire de pose",
+          "grammar": "exterieur",
+          "core": true,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Aire de pose",
+            "Balise de détresse",
+            "Poste de contrôle effondré",
+            "Citerne éventrée",
+            "Relais radio",
+            "Groupe de secours",
+            "Piste de l’épave",
+            "Navette de liaison"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "apres-derelict",
+          "name": "Épave du Derelict · soute",
+          "grammar": "epave",
+          "core": false,
+          "dark": true,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Brèche de la coque",
+            "Fond de soute",
+            "Paroi déchirée",
+            "Groupe de la brèche",
+            "Point de relevé"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "apres-sulaco",
+          "name": "Sulaco · pont du hangar",
+          "grammar": "exterieur",
+          "core": false,
+          "dark": false,
+          "generator": null,
+          "doors": [],
+          "landmarks": [
+            "Sas de la navette",
+            "Tableau d’alimentation",
+            "Poste de quart",
+            "Soute à munitions",
+            "Poste de transmission",
+            "Verrou de cloison",
+            "Cloison de la baie"
+          ],
+          "added_landmarks": []
+        },
+        {
+          "id": "apres-cryo",
+          "name": "Sulaco · baie d’hypersommeil",
+          "grammar": "bloc",
+          "core": false,
+          "dark": true,
+          "generator": {
+            "name": "Tableau de la baie",
+            "x": 30,
+            "y": 98
+          },
+          "doors": [],
+          "landmarks": [
+            "Cloison du hangar",
+            "Registre des capsules",
+            "Mémoire de bord",
+            "Poste de veille",
+            "Tableau de la baie"
+          ],
+          "added_landmarks": []
+        }
+      ]
+    }
+  ],
+  "not_coded": [
+    "Portes à sceller hors Nostromo et Sévastopol : Fiorina 161, Planète 4 et la campagne « Après » ont une escouade dont le déplacement ne passe pas par la collision du moteur (elle traverserait la porte) ; l'Auriga et la station Renaissance ont des créatures à déplacement propre (nageur, facehuggers thermiques) ; LV-223 n'a aucun ennemi ; Hadley a déjà ses verrous (world-defense.mjs).",
+    "Bouche à souder, flaque d'acide, jet de vapeur, cuve inflammable : le moteur des mondes n'a ni bouches de conduit génériques, ni mort d'ennemi qui laisse un effet au sol, ni zone de feu.",
+    "Point d'appui et sentinelle fixe réveillée par le générateur : ce moteur n'a pas de sentinelle.",
+    "Ouverture d'un accès à une minute fixe avec annonce : la campagne n'a pas d'horloge de partie.",
+    "Accès verrouillés sur Hadley et Sévastopol : monde ouvert pour l'un, deux ailes au choix pour l'autre."
+  ],
+  "limits": [
+    "Rien n'a été vu dans un navigateur : ni le dessin des portes, ni le voile des zones éteintes, ni la plaque de quartier, ni leur place par rapport au HUD.",
+    "Aucune valeur n'est équilibrée. Les mondes concernés ont un ou deux ennemis par zone : l'intérêt d'une porte scellée y est à juger en jeu.",
+    "Un ennemi peut frapper à travers une porte scellée si le joueur se tient à moins de 1,2 m derrière elle : seuls le déplacement et les tirs sont arrêtés.",
+    "Les ennemis ne contournent pas une porte scellée : ils marchent droit vers le joueur quand ils le voient, et la vue n'est pas coupée par la porte.",
+    "La pression sur une porte n'est comptée que dans la zone où se trouve le joueur ; les minuteries courent partout.",
+    "Zone éteinte : effet de vue seulement ; le coût du voile n'est pas mesuré. Les zones de ruche et d'épave restent éteintes toute la partie.",
+    "La chambre des ampoules de LV-223 est une épave laissée éclairée : choix à confirmer.",
+    "Une sauvegarde « Après » de première version, migrée à l'ouverture, repart d'une partie neuve et reçoit donc les quartiers.",
+    "La borne de largeur d'une porte (5) est reprise du registre de terrain où elle compte des cases ; elle est lue ici en mètres.",
+    "Le guide d'itinéraire de la carte ne tient compte ni des portes scellées ni des accès verrouillés (comme pour les verrous d'origine).",
+    "Les verrous d'accès changent l'ordre de visite libre de Fiorina 161, de Planète 4, du Nostromo et de LV-223 : à confirmer."
+  ]
+}
