@@ -25,6 +25,8 @@ LIEUX = {"mission_survival_f79": ("Nostromo", 88, 58, ["pont_mess", "coursives",
          "mission_survival_c17": ("Planète 4", 102, 64, ["atterrissage", "citadelle", "atelier"], None),
          "mission_survival_f24": ("Renaissance", 116, 64, ["quai", "controle", "maintenance", "laboratoires"], None)}
 GRAMMAIRES = {"bloc", "exterieur", "dedale"}  # aucun contrat dans le Derelict : pas de grammaire « epave » ici
+# Habillage (dessin seul) : les structures des Ingénieurs portent « ingenieur », jamais le mobilier de colonie.
+INGENIEUR = {"mission_survival_p12": ["galeries", "dome", "crypte"], "mission_survival_c17": ["citadelle", "atelier"]}
 
 if data.get("version") != "1.44": errors.append("VERSION INATTENDUE")
 if data.get("productionReady") is not False or data.get("balance_status") != "not_measured_with_players":
@@ -55,6 +57,8 @@ for c in lieux:
     for k, q in enumerate(qs):
         x, y, w, h = q.get("cases", [0, 0, 0, 0])
         if q.get("grammaire") not in GRAMMAIRES or not q.get("nom"): errors.append(f"{nom} {q.get('id')} : GRAMMAIRE OU NOM")
+        attendu = "ingenieur" if q.get("id") in INGENIEUR.get(c.get("id"), []) else None
+        if q.get("art") != attendu: errors.append(f"{nom} {q.get('id')} : HABILLAGE DES INGÉNIEURS ATTENDU SUR LEURS STRUCTURES SEULEMENT")
         if not (x >= 1 and y >= 1 and x + w <= cols - 1 and y + h <= rows - 1): errors.append(f"{nom} {q.get('id')} : HORS DE LA CARTE")
         if k and x != qs[k - 1]["cases"][0] + qs[k - 1]["cases"][2] + 3: errors.append(f"{nom} {q.get('id')} : BANDE DE MUR DE TROIS CASES")
     sas = c.get("sas", [])

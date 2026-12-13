@@ -95,6 +95,9 @@ function bandeauOrdres(s) {
     document.body.append(bandeau);
   }
   bandeau.hidden = !lignes.length;
+  // Sous le détecteur de mouvements (#motion-display, en haut à droite) : il ne le recouvre jamais.
+  const radar = document.getElementById("motion-display")?.getBoundingClientRect?.();
+  bandeau.style.top = (radar && radar.height > 0 ? Math.ceil(radar.bottom) + 8 : 76) + "px";
   const titre = document.createElement("strong"); titre.textContent = "ORDRES EN VIGUEUR (" + ordresAcceptes(s).length + ")";
   const liste = document.createElement("ul"); liste.style.cssText = "margin:4px 0 0;padding:0 0 0 14px";
   liste.append(...lignes.map(t => { const li = document.createElement("li"); li.textContent = t; return li; }));

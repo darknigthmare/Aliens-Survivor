@@ -303,7 +303,7 @@ test("bandeau : la Survie du Derelict nomme le lieu ; Hadley et les autres plans
   const {quartiersCanal} = await import("./quartiers-v144.mjs");
   const {DERELICT_CANAL} = await import("./quartiers-derelict-v144.mjs");
   assert.equal(DERELICT_CANAL, "LV-426 / Derelict · Survie");
-  assert.equal(quartiersCanal(partie()), DERELICT_CANAL);
+  assert.equal(quartiersCanal(partie()), DERELICT_CANAL + " · Création du jeu"); // lieu, puis cadre de mission
   assert.doesNotMatch(DERELICT_CANAL, /Avant-poste|Réseau tactique/);
   assert.equal(quartiersCanal({missionId: "mission_survival", quartiers: {ouverts: []}}), null, "Hadley : pas de lieu déclaré");
   assert.equal(quartiersCanal({missionId: "mission_survival"}), null); assert.equal(quartiersCanal(null), null);

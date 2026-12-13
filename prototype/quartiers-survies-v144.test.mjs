@@ -379,7 +379,7 @@ test("sauvegarde : état validé, reprise, ancienne sauvegarde lisible, état fa
 });
 
 test("vue BLOCKOUT : sols par grammaire, sas hachurés, commandes de sas, libellés ; paliers en carte sans fin ; rien sans les quartiers", () => {
-  const TEINTES = {bloc: "#27313a", exterieur: "#3a342a", dedale: "#302a23"};
+  const TEINTES = {bloc: "#27313a", exterieur: "#3a342a", dedale: "#302a23", ingenieur: "#1c1b20"}; // ingenieur : habillage des structures des Ingénieurs
   for (const m of SURVIES_QUARTIERS) {
     const s = partie(m), plan = surviePlan(m, 7), couleurs = new Set(), textes = [];
     const ctx = toile(); ctx.fillRect = function () { couleurs.add(this.fillStyle); }; ctx.fillText = t => { textes.push(t); };
@@ -396,7 +396,7 @@ test("vue BLOCKOUT : sols par grammaire, sas hachurés, commandes de sas, libell
     assert.ok(!sansFin.includes("SAS"), "pas de commande en carte sans fin");
     s.quartiers.ouverts = s.quartiers.ouverts.map(() => true); s.grid = grilleDuPlan(plan, s.quartiers.ouverts); textes.length = 0;
     for (let y = 0; y < plan.rows; y++) for (let x = 0; x < plan.cols; x++) dessinerCaseQuartier(ctx, s, x, y);
-    for (const q of plan.defs) assert.ok(couleurs.has(TEINTES[q.grammaire]), m + " sol " + q.grammaire);
+    for (const q of plan.defs) assert.ok(couleurs.has(TEINTES[q.art ?? q.grammaire]), m + " sol " + (q.art ?? q.grammaire));
     dessinerQuartiers(ctx, s);
     for (const q of plan.defs) assert.ok(textes.includes(q.nom.toUpperCase()), q.nom);
     for (const a of plan.terrain.appuis) assert.ok(textes.includes(a.nom.toUpperCase()), a.nom);

@@ -45,6 +45,7 @@ import {GRILLE_QUARTIERS} from "./grille-v144.mjs";
 import {QUARTIERS, atelierDePlan, generateur, quartiersGraine, grilleDuPlan, validerPlan, sortiesDeSalle, etatsAtteignables, etendreQuartiers, ouvertureTick} from "./quartiers-v144.mjs";
 import {FORMES} from "./quartiers-cartes-v144.mjs";
 import {terrainOuvrirQuartier} from "./terrain-v144.mjs";
+import {FRAMES} from "./mission-frame.mjs";
 
 const TILE = 32, TICK = 60, {COLS, ROWS} = GRILLE_QUARTIERS;
 const centre = ([x, y]) => ({x: (x + .5) * TILE, y: (y + .5) * TILE});
@@ -54,6 +55,9 @@ export const DERELICT_MISSION = "mission_survival"; // contrat habillé : la Sur
 export const DERELICT_LIEU = "derelict";
 export const DERELICT_CONTRAT_ID = "mission_survival_derelict"; // contrat distinct (derelict-formes-v144.mjs) : enrobe DERELICT_MISSION
 export const DERELICT_CANAL = "LV-426 / Derelict · Survie"; // bandeau du HUD : nomme le lieu
+// Bandeau du canal en partie (#field-channel) : le lieu, puis le cadre « Création du jeu » (mission-frame.mjs).
+// Seul affichage du cadre pendant la partie ; le résumé #assignment-summary n'est visible qu'au briefing.
+export const DERELICT_CANAL_CADRE = DERELICT_CANAL + " · " + FRAMES.creation.label;
 
 export const QUARTIERS_DERELICT = Object.freeze({
   status: "PROVISOIRE",
@@ -377,7 +381,7 @@ function valide(d) {
 }
 
 // L'inscription n'admet le contrat que pour un état qui porte le lieu : Hadley garde son propre contrôle.
-etendreQuartiers({admet: (m, d) => m === DERELICT_MISSION && d?.quartiers?.lieu === DERELICT_LIEU, creer, plan: s => porte(s) ? derelictPlan(s.seed) : null, pas, valide, libelle: () => undefined, canal: s => porte(s) ? DERELICT_CANAL : null});
+etendreQuartiers({admet: (m, d) => m === DERELICT_MISSION && d?.quartiers?.lieu === DERELICT_LIEU, creer, plan: s => porte(s) ? derelictPlan(s.seed) : null, pas, valide, libelle: () => undefined, canal: s => porte(s) ? DERELICT_CANAL_CADRE : null});
 
 // Activation par la vue : seulement avec &lieu=derelict dans l'adresse, et jamais avec &plan=ancien.
 export function activerQuartiersDerelictVue(loc = globalThis.location) {

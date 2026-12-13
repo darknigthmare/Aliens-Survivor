@@ -45,7 +45,7 @@ test("bandeau de cadre en jeu : « Création du jeu » sur le plan du Derelict, 
   assert.equal(frameBanner(missionFrame({mission: s.missionId, lieu: derelictLieu(s)}), s.missionId), "Création du jeu");
   assert.equal(frameBanner(missionFrame({mission: hadley.missionId, lieu: derelictLieu(hadley)}), hadley.missionId), "Le film");
   assert.equal(missionFrame({mission: DERELICT_MISSION}), FRAMES.film, "sans lieu, le cadre de Hadley est inchangé");
-  assert.equal(quartiersCanal(s), DERELICT_CANAL);
+  assert.equal(quartiersCanal(s), DERELICT_CANAL + " · Création du jeu"); // le cadre se lit en partie, dans le bandeau du canal
 });
 
 test("contrat distinct : identifiant, intitulé, briefing original, enrobage de la Survie de LV-426", () => {

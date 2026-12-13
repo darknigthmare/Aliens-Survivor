@@ -31,7 +31,7 @@ test("registre : statut PROVISOIRE, visuel BLOCKOUT, aucune image, aucun tirage 
   assert.equal(ART.status, "PROVISOIRE"); assert.equal(ART.visual, "BLOCKOUT");
   const source = fs.readFileSync(new URL("./quartiers-art-v144.mjs", import.meta.url), "utf8").replace(/^\s*\/\/.*$/gm, "");
   assert.doesNotMatch(source, /\bs\.rng\b|Math\.random|Date\.now|drawImage|from "\.\/core\.mjs"/);
-  assert.deepEqual([...GRAMMAIRES_ART], ["bloc", "exterieur", "dedale", "ruche", "hall", "roche", "coque"]);
+  assert.deepEqual([...GRAMMAIRES_ART], ["bloc", "exterieur", "dedale", "ruche", "hall", "roche", "coque", "ingenieur"]);
 });
 
 test("Hadley : chaque case se dessine, quartiers fermés puis ouverts, sans toucher la partie", () => {
@@ -216,6 +216,29 @@ test("roche et coque : habillages propres, distincts de l'extérieur de colonie 
   const [exterieur, ruche, roche, coque] = ["exterieur", "ruche", "roche", "coque"].map(teintes);
   for (const c of roche) assert.ok(!exterieur.has(c), "roche : teinte partagée avec la colonie " + c);
   for (const c of coque) assert.ok(!ruche.has(c) && !roche.has(c), "coque : teinte partagée " + c);
+});
+
+test("structures des Ingénieurs (LV-223, Planète 4) : habillage « ingenieur », sans mobilier de colonie, teintes propres", async () => {
+  const {surviePlan} = await import("./quartiers-survies-v144.mjs");
+  const attendus = {mission_survival_p12: ["rampe:exterieur", "galeries:ingenieur", "dome:ingenieur", "crypte:ingenieur"],
+    mission_survival_c17: ["atterrissage:exterieur", "citadelle:ingenieur", "atelier:ingenieur"]};
+  for (const [m, a] of Object.entries(attendus)) {
+    const plan = surviePlan(m, 7), t = decorDuPlan(plan, plan.defs, 7), ing = GRAMMAIRES_ART.indexOf("ingenieur");
+    assert.deepEqual(plan.defs.map(q => q.id + ":" + (q.art ?? q.grammaire)), a, m);
+    for (let i = 0; i < t.gram.length; i++) if (t.gram[i] === ing) assert.equal(t.meuble[i], 0, m + " : meuble dans une structure des Ingénieurs");
+    assert.ok(t.gram.includes(ing), m);
+  }
+  const teintes = (grammaire, art) => {
+    const C = 8, R = 8, base = new Uint8Array(C * R), zone = new Uint8Array(C * R), vues = new Set();
+    for (let y = 1; y < R - 1; y++) for (let x = 1; x < C - 1; x++) { base[y * C + x] = 1; zone[y * C + x] = 1; }
+    const plan = {cols: C, rows: R, base, zone, terrain: {}, salles: [{x: 1, y: 1, w: C - 2, h: R - 2}]}, defs = [{id: "q", grammaire, art, cases: [0, 0, C, R]}];
+    const ctx = {fillStyle: "", fillRect() { vues.add(this.fillStyle); }};
+    for (let y = 0; y < R; y++) for (let x = 0; x < C; x++) dessinerCaseArt(ctx, {seed: 5, grid: base}, plan, defs, x, y);
+    return vues;
+  };
+  const ing = teintes("bloc", "ingenieur"), bloc = teintes("bloc");
+  for (const c of ing) assert.ok(!bloc.has(c), "ingenieur : teinte partagée avec le bloc de vie " + c);
+  for (const c of ["#3e4c57", "#4b4a40", "#4c5a52"]) assert.ok(!ing.has(c), "ingenieur : mobilier de colonie dessiné " + c);
 });
 
 test("plaque de quartier : nom et grammaire du quartier du pilote, hors des zones du HUD à toutes les tailles", async () => {

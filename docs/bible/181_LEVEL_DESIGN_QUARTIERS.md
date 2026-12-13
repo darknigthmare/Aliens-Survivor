@@ -80,7 +80,7 @@ Ordre de travail : Hadley d'abord (cinq quartiers), puis les quatre cartes ferm�
 
 ## 8. État du code (12 décembre 2026)
 
-Codé et testé hors navigateur (1 674 tests, 77 validateurs avec les §10 à §18). **Rien n'a été vu à l'écran ni joué.**
+Codé et testé hors navigateur (1 675 tests, 77 validateurs avec les §10 à §20). **Rien n'a été vu à l'écran ni joué.**
 
 **Plan de Hadley en quartiers** (`prototype/quartiers-v144.mjs`, registre `data/level-quartiers.v144.json`) :
 
@@ -341,7 +341,23 @@ Défauts relevés :
 4. Sur le Derelict, un dessin du décor passe sous le titre en haut à gauche.
 5. Rappel (§18) : le panneau « Ordres en vigueur » recouvre le radar.
 
-## 20. Reste ouvert
+## 20. Corrections du troisième constat (13 décembre 2026)
+
+Dessins et textes seulement ; règles, terrain et parties de référence inchangés. Vu sur captures assistées.
+
+| Défaut (§19) | Correction | Revu à l'écran |
+| --- | --- | --- |
+| 1. Sites des Ingénieurs meublés comme une colonie | nouvel habillage BLOCKOUT `ingenieur` (pierre sombre, grandes dalles, piliers et niches, aucun mobilier humain) sur LV-223 (galeries, dôme, crypte) et Planète 4 (citadelle, atelier) ; rampe et site d'atterrissage restent dehors | oui, crypte de LV-223 |
+| 2. Conduite de Hadley illisible | tuyau traversant la coursive, brides, vanne, voyant ; brèche et voyant orange quand elle est percée, ambre au repos | oui, au repos et percée |
+| 3. Cadre « Création du jeu » invisible en jeu | aucune mission n'affichait son cadre en jeu (il n'est que dans le panneau de briefing) ; pour le Derelict, le bandeau dit « LV-426 / Derelict · Survie · Création du jeu » | oui |
+| 4. Dessin sous le titre (Derelict) | **non corrigé** : c'est le terminal du relais et les restes du guerrier, neuf rangées au-dessus du départ ; il faudrait déplacer le relais dans le plan ou décaler la caméra | — |
+| 5. « Ordres en vigueur » sur le radar | le panneau se place sous le radar | oui |
+
+Reste : la plaque de quartier lit la grammaire, pas l'habillage, et affiche donc « Crypte · Bloc de vie » ; D3 (libellé de ruée sous la foule) n'est pas traité.
+
+À confirmer par le propriétaire : la liste des quartiers des Ingénieurs (notamment les galeries de LV-223 et l'atelier de Planète 4) ; une plaque qui nommerait l'habillage (« Structure des Ingénieurs ») ; pour le défaut 4, déplacer le relais ou décaler la caméra.
+
+## 21. Reste ouvert
 
 - Corriger les défauts du §9 et voir ce qui ne l'a pas été ; habiller le nouveau plan.
 - En campagne : ce que le §12 liste comme non codé. Sur le Derelict : ce que le §13 liste comme non fait.

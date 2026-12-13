@@ -10,11 +10,13 @@
 //
 // Grammaires : bloc (dalles, plinthes, mobilier schématique), exterieur (poussière, traces, épaves),
 // dedale (caillebotis, tuyaux, marquages), ruche (sol irrégulier, parois organiques), hall (grandes
-// dalles et marquages : les grands espaces des cartes fermées).
+// dalles et marquages : les grands espaces des cartes fermées). Habillages par le champ `art` : roche, coque
+// (Derelict), ingenieur (structures des Ingénieurs de LV-223 et Planète 4 : pierre sombre, grandes dalles,
+// piliers et niches ; aucun mobilier humain ; formes simples originales, BLOCKOUT).
 import {grilleDe, colonnesDe} from "./grille-v144.mjs";
 
 const TILE = 32;
-export const GRAMMAIRES_ART = Object.freeze(["bloc", "exterieur", "dedale", "ruche", "hall", "roche", "coque"]);
+export const GRAMMAIRES_ART = Object.freeze(["bloc", "exterieur", "dedale", "ruche", "hall", "roche", "coque", "ingenieur"]);
 // Nom affiché d'une grammaire de quartier (plaque de quartier).
 export const GRAMMAIRES_NOMS = Object.freeze({bloc: "Bloc de vie", exterieur: "Extérieur", dedale: "Dédale industriel", ruche: "Ruche", epave: "Épave", hall: "Grand hall"});
 export const ART = Object.freeze({
@@ -81,7 +83,7 @@ export function decorDuPlan(plan, defs, graine = 0) {
 
 // ---- Une case ---------------------------------------------------------------------------------------------
 // Teintes de base : celles du plan v1.44 (le grand hall garde celle de l'extérieur, sa grammaire d'origine).
-const SOL = Object.freeze(["#27313a", "#3a342a", "#302a23", "#1b2622", "#3a342a", "#2b2e30", "#262330"]);
+const SOL = Object.freeze(["#27313a", "#3a342a", "#302a23", "#1b2622", "#3a342a", "#2b2e30", "#262330", "#1c1b20"]);
 // Tache à pans coupés, en aplats seulement (le cache de terrain et les tests n'ont que des rectangles).
 function tache(ctx, cx, cy, r) { ctx.fillRect(cx - r, cy - r + 2, 2 * r, 2 * r - 4); ctx.fillRect(cx - r + 2, cy - r, 2 * r - 4, 2 * r); }
 const MUR = Object.freeze([
@@ -91,7 +93,8 @@ const MUR = Object.freeze([
   Object.freeze({fond: "#0c1310", face: "#2c4136", arete: "#4a6654"}),
   Object.freeze({fond: "#0c1114", face: "#4a4c48", arete: "#77786c"}),
   Object.freeze({fond: "#121415", face: "#474c50", arete: "#7d858a"}), // roche à nu (extérieur sans colonie)
-  Object.freeze({fond: "#0d0b12", face: "#5b5568", arete: "#9a93ab"})  // coque de l'épave
+  Object.freeze({fond: "#0d0b12", face: "#5b5568", arete: "#9a93ab"}), // coque de l'épave
+  Object.freeze({fond: "#08080a", face: "#36343c", arete: "#67636f"})  // pierre des Ingénieurs
 ]);
 const EP = 7; // épaisseur lisible de la face d'un mur, en pixels
 function bande(ctx, px, py, cote, de, ep) { // bande le long d'un côté de la case, à `de` pixels du bord
@@ -135,6 +138,30 @@ function mur(ctx, px, py, g, b, h) {
     if (b & 32 && !(b & 6)) ctx.fillRect(px + TILE - 5, py + TILE - 5, 5, 5);
     if (b & 64 && !(b & 12)) ctx.fillRect(px, py + TILE - 5, 5, 5);
     if (b & 128 && !(b & 9)) ctx.fillRect(px, py, 5, 5);
+    return;
+  }
+  if (g === 7) { // pierre des Ingénieurs : parement épais, pilier toutes les trois cases, niche entre deux (BLOCKOUT, forme originale)
+    const x = px / TILE, y = py / TILE;
+    for (const cote of [1, 2, 4, 8]) if (b & cote) {
+      const long = cote & 5, rang = long ? x % 3 : y % 3;
+      ctx.fillStyle = m.face; bande(ctx, px, py, cote, 0, 9);
+      ctx.fillStyle = m.arete; bande(ctx, px, py, cote, 8, 1);
+      if (rang === 0) { // pilier : saillie carrée vers le sol, arête claire
+        const d = 16, l = 12, o = 10;
+        const rx = cote === 2 ? px + TILE - d : cote === 8 ? px : px + o, ry = cote === 4 ? py + TILE - d : cote === 1 ? py : py + o;
+        ctx.fillStyle = m.face; ctx.fillRect(rx, ry, long ? l : d, long ? d : l);
+        ctx.fillStyle = m.arete; ctx.fillRect(rx, ry, long ? 2 : d, long ? d : 2);
+        ctx.fillStyle = "#121116"; ctx.fillRect(long ? rx + l - 2 : rx, long ? ry : ry + l - 2, long ? 2 : d, long ? d : 2);
+      } else if (rang === 1) { // niche : creux sombre dans le parement
+        ctx.fillStyle = m.fond;
+        if (long) ctx.fillRect(px + 9, cote === 1 ? py + 2 : py + TILE - 8, 14, 6); else ctx.fillRect(cote === 8 ? px + 2 : px + TILE - 8, py + 9, 6, 14);
+      }
+    }
+    ctx.fillStyle = m.face;
+    if (b & 16 && !(b & 3)) ctx.fillRect(px + TILE - 9, py, 9, 9);
+    if (b & 32 && !(b & 6)) ctx.fillRect(px + TILE - 9, py + TILE - 9, 9, 9);
+    if (b & 64 && !(b & 12)) ctx.fillRect(px, py + TILE - 9, 9, 9);
+    if (b & 128 && !(b & 9)) ctx.fillRect(px, py, 9, 9);
     return;
   }
   for (const cote of [1, 2, 4, 8]) if (b & cote) {
@@ -207,6 +234,18 @@ function sol(ctx, px, py, x, y, g, b, h, graine) {
     ctx.fillStyle = "#15121d"; ctx.fillRect(px, py, 1, TILE);
     if (y % 6 === 0) { ctx.fillStyle = "#4d4763"; ctx.fillRect(px, py + 14, TILE, 3); }
     if (!b && h % 23 === 0) { ctx.fillStyle = "#4d4763"; tache(ctx, px + 16, py + 16, 7); ctx.fillStyle = "#15121d"; tache(ctx, px + 16, py + 16, 4); }
+  } else if (g === 7) { // pierre des Ingénieurs : grandes dalles de trois cases, joints sombres, rainure gravée rare (BLOCKOUT, forme originale)
+    ctx.fillStyle = "#26252c";
+    if (x % 3 === 0) ctx.fillRect(px, py, 1, TILE);
+    if (y % 3 === 0) ctx.fillRect(px, py, TILE, 1);
+    ctx.fillStyle = "#0e0d11";
+    if (x % 3 === 2) ctx.fillRect(px + TILE - 2, py, 2, TILE);
+    if (y % 3 === 2) ctx.fillRect(px, py + TILE - 2, TILE, 2);
+    if (x % 3 === 1 && y % 3 === 1 && !b && alea(graine, x / 3 | 0, 7919 + (y / 3 | 0)) % 5 === 0) { // rainure en équerres autour du centre de la dalle
+      ctx.fillStyle = "#121116"; ctx.fillRect(px + 4, py + 4, 10, 2); ctx.fillRect(px + 4, py + 4, 2, 10); ctx.fillRect(px + 18, py + 26, 10, 2); ctx.fillRect(px + 26, py + 18, 2, 10);
+      ctx.fillStyle = "#3a3842"; ctx.fillRect(px + 13, py + 13, 6, 6);
+    }
+    if (b) { ctx.fillStyle = "#121116"; for (const cote of [1, 2, 4, 8]) if (b & cote) bande(ctx, px, py, cote, 0, 3); } // rigole au pied du parement
   } else { // grand hall : grandes dalles, voies et repères au sol
     ctx.fillStyle = "#2c2820";
     if (x % 4 === 3) ctx.fillRect(px + TILE - 1, py, 1, TILE);

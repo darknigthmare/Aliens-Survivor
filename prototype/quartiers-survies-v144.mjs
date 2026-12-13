@@ -14,6 +14,11 @@
 //   Renaissance (F24, 116 × 64)  quai d'amarrage → contrôle et médical → coursives de maintenance (dédale) → laboratoires (éteints)
 // Aucun contrat ne se déroule dans le Derelict : la grammaire « epave » n'est donc pas utilisée ici, et aucun
 // plan d'épave n'est inventé.
+// Habillage (`art`, dessin seul) : les quartiers qui sont des structures des Ingénieurs — galeries, chambre du
+// dôme et crypte de LV-223 (intérieur du tertre), citadelle, atelier et nécropole de Planète 4 — portent
+// l'habillage « ingenieur » (pierre sombre, grandes dalles, piliers et niches, aucun mobilier humain). La
+// rampe et le campement, le site d'atterrissage sont dehors et gardent l'habillage par défaut. Les règles et le
+// terrain suivent la grammaire, inchangée.
 //
 // Ouverture (Survie de film) : aux minutes de la Survie de Hadley (4:00, 10:00, 16:00 selon le nombre de
 // quartiers ; divisées par deux en Survie de quinze minutes), annoncée 30 s avant, ou plus tôt en restant 3 s
@@ -72,10 +77,10 @@ const SITES = geler({
     lieu: "LV-223", film: "P12", reprend: null, sel: 0x9122c3, sasY: [15, 45], depart: [15, 31], relais: [9, 12], sortie: [19, 8], sortieQuartier: 0,
     quartiers: [
       {id: "rampe", nom: "Rampe d’accès et campement", grammaire: "exterieur", cases: [3, 3, 25, 57], forme: "ouvert", obstacles: [6, 4], bouches: 3, cuves: 3},
-      {id: "galeries", nom: "Galeries", grammaire: "dedale", cases: [31, 3, 27, 57], forme: "dedale", ni: 5, nj: 10, bouches: 3, conduites: 6,
+      {id: "galeries", nom: "Galeries", grammaire: "dedale", art: "ingenieur", cases: [31, 3, 27, 57], forme: "dedale", ni: 5, nj: 10, bouches: 3, conduites: 6,
         ancres: [[0, 2], [0, 7], [4, 2], [4, 7]], appui: ["poste_releve", "Poste de relevé"]},
-      {id: "dome", nom: "Chambre du dôme", grammaire: "exterieur", cases: [61, 3, 22, 57], forme: "ouvert", obstacles: [5, 3], bouches: 3, cuves: 3},
-      {id: "crypte", nom: "Crypte", grammaire: "bloc", cases: [86, 3, 23, 57], forme: "bloc", vs: [], hs: [[29, 4]], bouches: 2, eteint: true, generateur: true,
+      {id: "dome", nom: "Chambre du dôme", grammaire: "exterieur", art: "ingenieur", cases: [61, 3, 22, 57], forme: "ouvert", obstacles: [5, 3], bouches: 3, cuves: 3},
+      {id: "crypte", nom: "Crypte", grammaire: "bloc", art: "ingenieur", cases: [86, 3, 23, 57], forme: "bloc", vs: [], hs: [[29, 4]], bouches: 2, eteint: true, generateur: true,
         special: {"0,0": {fixe: true, cotes: ["O", "S"], id: "chambre_ampoules", nom: "Chambre des ampoules"}}}
     ]
   },
@@ -83,9 +88,9 @@ const SITES = geler({
     lieu: "Planète 4", film: "C17", reprend: null, sel: 0xc1704, sasY: [15, 45], depart: [15, 31], relais: [9, 12], sortie: [20, 8], sortieQuartier: 0,
     quartiers: [
       {id: "atterrissage", nom: "Site d’atterrissage", grammaire: "exterieur", cases: [3, 3, 30, 57], forme: "ouvert", obstacles: [7, 4], bouches: 3, cuves: 3},
-      {id: "citadelle", nom: "Citadelle", grammaire: "bloc", cases: [36, 3, 27, 57], forme: "bloc", vs: [[47, 3]], hs: [[20, 3], [39, 3]], bouches: 2,
+      {id: "citadelle", nom: "Citadelle", grammaire: "bloc", art: "ingenieur", cases: [36, 3, 27, 57], forme: "bloc", vs: [[47, 3]], hs: [[20, 3], [39, 3]], bouches: 2,
         special: {"0,0": {id: "grande_salle", nom: "Grande salle"}}},
-      {id: "atelier", nom: "Atelier et nécropole", grammaire: "dedale", cases: [66, 3, 33, 57], forme: "dedale", ni: 6, nj: 10, bouches: 3, conduites: 6, eteint: true,
+      {id: "atelier", nom: "Atelier et nécropole", grammaire: "dedale", art: "ingenieur", cases: [66, 3, 33, 57], forme: "dedale", ni: 6, nj: 10, bouches: 3, conduites: 6, eteint: true,
         ancres: [[0, 2], [0, 7], [4, 2]], generateur: [91, 16], appui: ["atelier", "Atelier"]}
     ]
   },
@@ -113,7 +118,7 @@ const sasDe = c => c.quartiers.slice(1).flatMap((q, k) => c.sasY.map(y => { cons
 // Fiche d'un lieu pour le registre et les tests : taille, quartiers, sas, ancres, ouvertures.
 export function survieFiche(missionId) {
   const c = SITES[missionId], {COLS, ROWS} = GRILLES_SURVIES[missionId], f = c.reprend ? carteFiche(c.reprend) : null;
-  const quartiers = f ? f.quartiers : c.quartiers.map(q => ({id: q.id, nom: q.nom, grammaire: q.grammaire, cases: [...q.cases], forme: q.forme, eteint: !!q.eteint}));
+  const quartiers = f ? f.quartiers : c.quartiers.map(q => ({id: q.id, nom: q.nom, grammaire: q.grammaire, ...(q.art ? {art: q.art} : {}), cases: [...q.cases], forme: q.forme, eteint: !!q.eteint}));
   const sas = f ? f.sas.map(a => ({ouvre: a.ouvre, cases: a.cases, commande: commandeDe(a.cases)})) : sasDe(c).map(a => ({ouvre: c.quartiers[a.quartier].id, cases: a.cases, commande: a.commande}));
   const n = quartiers.length - 1;
   return {id: missionId, lieu: c.lieu, film: c.film, reprend: c.reprend, cols: COLS, rows: ROWS,

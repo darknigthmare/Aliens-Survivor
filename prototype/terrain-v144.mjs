@@ -666,9 +666,29 @@ export function dessinerTerrain(ctx, s) {
   for (const c of k.conduites) {
     if (!vu(c)) continue;
     const o = milieu(c);
-    ctx.fillStyle = "#6f7d85"; ctx.fillRect(o.x - (c.dx ? 4 : 14), o.y - (c.dy ? 4 : 14), c.dx ? 8 : 28, c.dy ? 8 : 28);
-    const l = (traveeDe(s.grid, c) - 1) * TILE; // tuyau qui traverse le passage : c'est lui qu'un tir perce
-    if (l) { ctx.fillStyle = "rgba(111,125,133,.55)"; ctx.fillRect(o.x + (c.dx < 0 ? -l : 0) - (c.dx ? 0 : 3), o.y + (c.dy < 0 ? -l : 0) - (c.dy ? 0 : 3), c.dx ? l : 6, c.dy ? l : 6); }
+    // Tuyau BLOCKOUT qui traverse le passage, du mur d'appui (une demi-case derrière la case) au mur d'en face :
+    // corps épais avec reflet et ombre, brides aux joints de cases, vanne à volant sur la case d'appui.
+    // État lisible : au repos, voyant vert ; percé (jet en cours), brèche orange et voyant orange ; en délai
+    // avant de pouvoir être repercé, voyant ambre et bande ambre sur la vanne.
+    const l = (traveeDe(s.grid, c) - 1) * TILE, dx = c.dx, dy = c.dy;
+    const bloc = (a, b, de, ep) => { // rectangle du tuyau entre a et b le long du jet, de `de` à `de + ep` en travers
+      const m = Math.min(a, b), L = Math.abs(b - a);
+      ctx.fillRect(dx ? o.x + (dx > 0 ? m : -m - L) : o.x + de, dy ? o.y + (dy > 0 ? m : -m - L) : o.y + de, dx ? L : ep, dy ? L : ep);
+    };
+    const perce = c.jusqua > s.tick, delai = !perce && s.tick < c.pret;
+    ctx.fillStyle = "#1c2226"; bloc(-16, l + 16, -8, 16);  // ombre portée
+    ctx.fillStyle = "#5d6a72"; bloc(-16, l + 16, -6, 12);  // corps
+    ctx.fillStyle = "#9aa8b0"; bloc(-16, l + 16, -6, 2);   // reflet
+    ctx.fillStyle = "#2f383e"; bloc(-16, l + 16, 4, 2);    // ombre du corps
+    for (let n = 16; n < l + 16; n += TILE) { ctx.fillStyle = "#8a979e"; bloc(n - 2, n + 2, -10, 20); ctx.fillStyle = "#3a444a"; bloc(n + 1, n + 2, -10, 20); } // brides
+    ctx.fillStyle = "#2c363c"; bloc(-7, 7, -11, 22);       // corps de vanne
+    ctx.fillStyle = delai ? "#ffbf43" : "#c9a646"; bloc(-1, 1, -14, 28); bloc(-6, 6, -14, 3); bloc(-6, 6, 11, 3); // volant
+    ctx.fillStyle = perce ? "#ff8a5c" : delai ? "#ffbf43" : "#7fe0a0"; bloc(-3, 3, -3, 6); // voyant
+    if (perce) { // brèche : déchirure en dents au milieu de la travée, côté jet
+      const m = Math.max(16, l >> 1);
+      ctx.fillStyle = "#10161a"; bloc(m - 5, m + 5, -6, 12);
+      ctx.fillStyle = "#ff8a5c"; bloc(m - 7, m - 4, -8, 4); bloc(m + 4, m + 7, 4, 4); bloc(m - 2, m + 2, -9, 3); bloc(m - 1, m + 3, 6, 3);
+    }
     if (c.jusqua > s.tick) {
       const q = Math.atan2(c.dy, c.dx);
       ctx.fillStyle = "rgba(230,238,242," + (.25 + .1 * (s.tick % 6 < 3)).toFixed(2) + ")";

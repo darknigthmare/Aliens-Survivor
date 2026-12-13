@@ -7,7 +7,7 @@
     "59 : terrain utilisable (descripteur fourni par ce module ; règles dans terrain-v144.mjs)",
     "60 : toutes les cartes, ici les Survies de film et les cartes sans fin"
   ],
-  "notes": "Les six Survies de film (Nostromo, Fiorina 161, Auriga, LV-223, Planète 4, Renaissance) et les six cartes sans fin, qui enrobent les mêmes contrats, reçoivent un plan en trois ou quatre quartiers. Plans ORIGINAUX : ils suivent la fonction des lieux, pas un plan publié, un décor ni un site ; toute correspondance précise avec une œuvre reste à vérifier. Nostromo, Fiorina 161 et Auriga reprennent le plan de la carte fermée du même lieu. Aucun contrat ne se déroule dans le Derelict : la grammaire « epave » n'est pas utilisée et aucun plan d'épave n'est inventé. Toutes les valeurs sont PROVISOIRES : jamais jouées, jamais mesurées. Visuel = aplats, cadres et libellés BLOCKOUT.",
+  "notes": "Les six Survies de film (Nostromo, Fiorina 161, Auriga, LV-223, Planète 4, Renaissance) et les six cartes sans fin, qui enrobent les mêmes contrats, reçoivent un plan en trois ou quatre quartiers. Plans ORIGINAUX : ils suivent la fonction des lieux, pas un plan publié, un décor ni un site ; toute correspondance précise avec une œuvre reste à vérifier. Nostromo, Fiorina 161 et Auriga reprennent le plan de la carte fermée du même lieu. Aucun contrat ne se déroule dans le Derelict : la grammaire « epave » n'est pas utilisée et aucun plan d'épave n'est inventé. Toutes les valeurs sont PROVISOIRES : jamais jouées, jamais mesurées. Visuel = aplats, cadres et libellés BLOCKOUT. Habillage (dessin seul, champ art des fiches) : les structures des Ingénieurs (galeries, chambre du dôme et crypte de LV-223 ; citadelle, atelier et nécropole de Planète 4) portent l'habillage « ingenieur » : pierre sombre, grandes dalles, piliers et niches, aucun mobilier humain ; formes originales BLOCKOUT.",
   "status": "PROVISOIRE",
   "visual_status": "BLOCKOUT",
   "rules_status": "tested",
@@ -547,6 +547,7 @@
           "id": "galeries",
           "nom": "Galeries",
           "grammaire": "dedale",
+          "art": "ingenieur",
           "cases": [
             31,
             3,
@@ -560,6 +561,7 @@
           "id": "dome",
           "nom": "Chambre du dôme",
           "grammaire": "exterieur",
+          "art": "ingenieur",
           "cases": [
             61,
             3,
@@ -573,6 +575,7 @@
           "id": "crypte",
           "nom": "Crypte",
           "grammaire": "bloc",
+          "art": "ingenieur",
           "cases": [
             86,
             3,
@@ -716,6 +719,7 @@
           "id": "citadelle",
           "nom": "Citadelle",
           "grammaire": "bloc",
+          "art": "ingenieur",
           "cases": [
             36,
             3,
@@ -729,6 +733,7 @@
           "id": "atelier",
           "nom": "Atelier et nécropole",
           "grammaire": "dedale",
+          "art": "ingenieur",
           "cases": [
             66,
             3,
