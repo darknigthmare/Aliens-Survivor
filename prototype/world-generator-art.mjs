@@ -6,13 +6,20 @@ import {GENERATOR,generatorState,generatorShare,generatorPercent} from "./world-
 import {drawIndividualSprite} from "./individual-sprites-v145.mjs";
 
 const INK="#0b1517",BODY="#263a3c",EDGE="#93b8b0",AMBER="#e2af59",RED="#d9694f",MINT="#98e6c8",DEAD="#3a3d3c";
-const near=(x,y,c,r)=>x>=c.x-r&&x<=c.x+c.w+r&&y>=c.y-r&&y<=c.y+c.h+r;
+const near=(x,y,c,rx,ry)=>x>=c.x-rx&&x<=c.x+c.w+rx&&y>=c.y-ry&&y<=c.y+c.h+ry;
 
 export function drawGenerator(g,s,c,reduced=false){
   const state=generatorState(s);
-  if(!state||s.zone!==GENERATOR.zone||!near(GENERATOR.x,GENERATOR.y,c,4))return;
+  if(!state||s.zone!==GENERATOR.zone)return;
   const share=generatorShare(s),alive=state.hp>0,r=GENERATOR.radius;
   const tone=!alive?DEAD:share>=1?MINT:share>GENERATOR.low?AMBER:RED;
+  const verticalScale=c.verticalScale??1,labelY=-r*1.1-.35;
+  const name=alive?"GÉNÉRATEUR · "+generatorPercent(s)+" %":"GÉNÉRATEUR · DÉTRUIT";
+  // The label extends beyond the ground footprint at distant vehicle zooms.
+  // One font-em per glyph is a conservative bound without measuring offscreen.
+  const marginX=Math.max(4,(name.length*11/2+8)/c.scale);
+  const marginY=Math.max(4,-labelY+16/(c.scale*verticalScale));
+  if(!near(GENERATOR.x,GENERATOR.y,c,marginX,marginY))return;
   g.save();
   g.translate(GENERATOR.x,GENERATOR.y);
   const painted=drawIndividualSprite(g,alive?"prop_base_generator":"prop_base_generator_destroyed",{x:0,y:0,width:r*2.6});
@@ -49,9 +56,8 @@ export function drawGenerator(g,s,c,reduced=false){
     g.moveTo(.8,-.7);g.lineTo(.3,.1);g.lineTo(.8,.6);g.stroke();
   }
   // Étiquette et jauge, à taille d'écran constante.
-  g.translate(0,-r*1.1-.35);g.scale(1/c.scale,1/c.scale);
+  g.translate(0,labelY);g.scale(1/c.scale,1/(c.scale*verticalScale));
   g.font="bold 11px monospace";g.textAlign="center";
-  const name=alive?"GÉNÉRATEUR · "+generatorPercent(s)+" %":"GÉNÉRATEUR · DÉTRUIT";
   const width=g.measureText(name).width+16;
   g.fillStyle="#061214ee";g.fillRect(-width/2,-16,width,19);
   g.fillStyle=tone===DEAD?"#9aa09c":tone;g.fillText(name,0,-3);

@@ -1,0 +1,293 @@
+{
+  "version": 154,
+  "method": "Native Canvas, actual drawGenerator before/after, actual launched Hadley campaign states, original geometric fallback with Image unavailable.",
+  "baseCommit": "97df3e1f6609fdccbede2d775bfd807ed9ea2f6f",
+  "cases": [
+    {
+      "hp": 600,
+      "view": "topdown",
+      "phase": "avant",
+      "labels": [
+        {
+          "text": "GÉNÉRATEUR · 100 %",
+          "font": "bold 11px monospace",
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 160,
+            "f": 108.62000274658203
+          },
+          "nominalFontHeightScreen": 11
+        }
+      ],
+      "stateUnchanged": true
+    },
+    {
+      "hp": 600,
+      "view": "topdown",
+      "phase": "après",
+      "labels": [
+        {
+          "text": "GÉNÉRATEUR · 100 %",
+          "font": "bold 11px monospace",
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 160,
+            "f": 108.62000274658203
+          },
+          "nominalFontHeightScreen": 11
+        }
+      ],
+      "stateUnchanged": true
+    },
+    {
+      "hp": 600,
+      "view": "three-quarter",
+      "phase": "avant",
+      "labels": [
+        {
+          "text": "GÉNÉRATEUR · 100 %",
+          "font": "bold 11px monospace",
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 0.5735764503479004,
+            "e": 160,
+            "f": 118.58953857421875
+          },
+          "nominalFontHeightScreen": 6.309340953826904
+        }
+      ],
+      "stateUnchanged": true
+    },
+    {
+      "hp": 600,
+      "view": "three-quarter",
+      "phase": "après",
+      "labels": [
+        {
+          "text": "GÉNÉRATEUR · 100 %",
+          "font": "bold 11px monospace",
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 160,
+            "f": 118.58953857421875
+          },
+          "nominalFontHeightScreen": 11
+        }
+      ],
+      "stateUnchanged": true
+    },
+    {
+      "hp": 600,
+      "topdownPixelComparison": {
+        "width": 320,
+        "height": 210,
+        "rgbaChannelsCompared": 268800,
+        "differingChannels": 0
+      }
+    },
+    {
+      "hp": 300,
+      "view": "topdown",
+      "phase": "avant",
+      "labels": [
+        {
+          "text": "GÉNÉRATEUR · 50 %",
+          "font": "bold 11px monospace",
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 160,
+            "f": 108.62000274658203
+          },
+          "nominalFontHeightScreen": 11
+        }
+      ],
+      "stateUnchanged": true
+    },
+    {
+      "hp": 300,
+      "view": "topdown",
+      "phase": "après",
+      "labels": [
+        {
+          "text": "GÉNÉRATEUR · 50 %",
+          "font": "bold 11px monospace",
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 160,
+            "f": 108.62000274658203
+          },
+          "nominalFontHeightScreen": 11
+        }
+      ],
+      "stateUnchanged": true
+    },
+    {
+      "hp": 300,
+      "view": "three-quarter",
+      "phase": "avant",
+      "labels": [
+        {
+          "text": "GÉNÉRATEUR · 50 %",
+          "font": "bold 11px monospace",
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 0.5735764503479004,
+            "e": 160,
+            "f": 118.58953857421875
+          },
+          "nominalFontHeightScreen": 6.309340953826904
+        }
+      ],
+      "stateUnchanged": true
+    },
+    {
+      "hp": 300,
+      "view": "three-quarter",
+      "phase": "après",
+      "labels": [
+        {
+          "text": "GÉNÉRATEUR · 50 %",
+          "font": "bold 11px monospace",
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 160,
+            "f": 118.58953857421875
+          },
+          "nominalFontHeightScreen": 11
+        }
+      ],
+      "stateUnchanged": true
+    },
+    {
+      "hp": 300,
+      "topdownPixelComparison": {
+        "width": 320,
+        "height": 210,
+        "rgbaChannelsCompared": 268800,
+        "differingChannels": 0
+      }
+    },
+    {
+      "hp": 0,
+      "view": "topdown",
+      "phase": "avant",
+      "labels": [
+        {
+          "text": "GÉNÉRATEUR · DÉTRUIT",
+          "font": "bold 11px monospace",
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 160,
+            "f": 108.62000274658203
+          },
+          "nominalFontHeightScreen": 11
+        }
+      ],
+      "stateUnchanged": true
+    },
+    {
+      "hp": 0,
+      "view": "topdown",
+      "phase": "après",
+      "labels": [
+        {
+          "text": "GÉNÉRATEUR · DÉTRUIT",
+          "font": "bold 11px monospace",
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 160,
+            "f": 108.62000274658203
+          },
+          "nominalFontHeightScreen": 11
+        }
+      ],
+      "stateUnchanged": true
+    },
+    {
+      "hp": 0,
+      "view": "three-quarter",
+      "phase": "avant",
+      "labels": [
+        {
+          "text": "GÉNÉRATEUR · DÉTRUIT",
+          "font": "bold 11px monospace",
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 0.5735764503479004,
+            "e": 160,
+            "f": 118.58953857421875
+          },
+          "nominalFontHeightScreen": 6.309340953826904
+        }
+      ],
+      "stateUnchanged": true
+    },
+    {
+      "hp": 0,
+      "view": "three-quarter",
+      "phase": "après",
+      "labels": [
+        {
+          "text": "GÉNÉRATEUR · DÉTRUIT",
+          "font": "bold 11px monospace",
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 160,
+            "f": 118.58953857421875
+          },
+          "nominalFontHeightScreen": 11
+        }
+      ],
+      "stateUnchanged": true
+    },
+    {
+      "hp": 0,
+      "topdownPixelComparison": {
+        "width": 320,
+        "height": 210,
+        "rgbaChannelsCompared": 268800,
+        "differingChannels": 0
+      }
+    }
+  ],
+  "browserValidated": false,
+  "limitations": [
+    "Only the generator label/gauge is corrected by this evidence; other campaign signage still needs its own projection audit.",
+    "Topdown equality applies to these three central staged panels, not all game pixels.",
+    "The 11px measure is the nominal font size after transform, not glyph ink height."
+  ],
+  "passed": true
+}

@@ -661,3 +661,5 @@ jobs:
         run: python3 scripts/validate_individual_sprites_v152.py
       - name: Validate V153 synthetic views and extraction label
         run: python3 scripts/validate_individual_sprites_v153.py
+      - name: Validate V154 character views and generator label
+        run: python3 scripts/validate_individual_sprites_v154.py
