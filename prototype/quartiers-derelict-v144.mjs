@@ -80,7 +80,7 @@ const DEFS = geler([
   {id: "abords", nom: "Abords de l’épave", grammaire: "exterieur", art: "roche", cases: [32, 3, 30, 82], obstacles: [8, 4], bouches: 3, cuves: 0},
   {id: "galeries", nom: "Entrée et galeries", grammaire: "epave", art: "coque", cases: [65, 3, 34, 46], bouches: 3},
   {id: "pilote", nom: "Salle du pilote", grammaire: "epave", art: "coque", cases: [102, 3, 23, 46], bouches: 2},
-  {id: "soute", nom: "Soute aux œufs", grammaire: "epave", art: "coque", cases: [65, 52, 60, 33], bouches: 4, colonnes: [5, 4], oeufs: 8} // oeufs : chiffre de plan, provisoire, jamais joué
+  {id: "soute", nom: "Soute aux œufs", grammaire: "epave", art: "coque", cases: [65, 52, 60, 33], bouches: 4, colonnes: [5, 4], oeufs: 15} // oeufs : chiffre de plan, provisoire, jamais joué (décision 66)
 ]);
 // Sas : trois cases, dans la bande de mur de trois cases entre deux quartiers ; commande du côté déjà ouvert,
 // deux cases avant le sas. À l'extérieur, un « sas » est un passage entre deux crêtes ; dans la coque, une brèche.
@@ -102,7 +102,10 @@ const PILOTE = geler({salle: [114, 25, 6, 8], siege: [113, 24, 3, 3], seuil: [10
   anneau: [[103, 11], [107, 5], [119, 5], [123, 11], [123, 39], [119, 45], [107, 45], [103, 39], [103, 11]]});
 const SOUTE = geler({palierOuest: [73, 58, 5, 4], palierEst: [91, 58, 5, 4], grande: [102, 72, 15, 9], couvoir: [74, 75, 6, 6], alcove: [119, 58, 4, 4]});
 
-export const quartiersDerelictAdmis = (missionId, rules) => missionId === DERELICT_MISSION && !rules?.daily;
+// Décision 65 : le contrat propre (DERELICT_CONTRAT_ID) porte toujours ce plan ; l'habillage de mission_survival le
+// porte seulement avec l'option de création (adresse &lieu=derelict).
+export const derelictMissionAdmise = missionId => missionId === DERELICT_MISSION || missionId === DERELICT_CONTRAT_ID;
+export const quartiersDerelictAdmis = (missionId, rules) => derelictMissionAdmise(missionId) && !rules?.daily;
 
 // Fiche du lieu pour le registre et les tests.
 export function derelictFiche() {
@@ -112,7 +115,7 @@ export function derelictFiche() {
     sas: SAS.map(a => ({ouvre: DEFS[a.quartier].id, cases: [...a.cases], commande: [...a.commande]})),
     appui: {...APPUI, socle: [...APPUI.socle]},
     formes: {galeries: GALERIES, pilote: PILOTE, soute: SOUTE},
-    oeufs: {quartier: DEFS[4].id, type: "egg", nombre: DEFS[4].oeufs, salles: ["couvoir", "grande"]},
+    oeufs: {quartier: DEFS[4].id, type: "egg", nombre: DEFS[4].oeufs, salles: ["couvoir", "grande"], loinDesPuits: OEUFS_LOIN_DES_PUITS, arriveesPuits: DERELICT_ARRIVEES_PUITS.map(a => [...a])},
     ouvertures: {survieMinutes: [...QUARTIERS_DERELICT.minutes]}};
 }
 
@@ -295,7 +298,12 @@ export function derelictPlan(seed) {
 // chiffres (points de vie, éclosion à l'approche) : rien n'est créé ici, sauf leur nombre (DEFS[4].oeufs,
 // provisoire, jamais joué). Positions tirées d'un générateur dérivé de la graine, propre aux œufs : ni le
 // générateur du plan ni celui de la partie ne sont lus. Une case d'œuf est du sol de la soute entouré de sol,
-// à deux cases au moins d'une bouche, d'un casier et d'un autre œuf.
+// à deux cases au moins d'une bouche, d'un casier et d'un autre œuf, et à OEUFS_LOIN_DES_PUITS cases au moins
+// (distance euclidienne, de centre à centre) de l'arrivée de chaque puits (décision 66).
+// Arrivée d'un puits : la première case de sol de la soute sous le sas, au milieu de sa largeur.
+export const OEUFS_LOIN_DES_PUITS = 12; // chiffre de pose, provisoire, jamais joué
+export const DERELICT_ARRIVEES_PUITS = Object.freeze(SAS.filter(a => a.quartier === 4).map(a => Object.freeze([a.cases[0] + 1, a.cases[1] + a.cases[3]])));
+export const loinDesPuits = ([x, y]) => DERELICT_ARRIVEES_PUITS.every(([px, py]) => Math.hypot(x - px, y - py) >= OEUFS_LOIN_DES_PUITS);
 const oeufsDesPlans = new WeakMap();
 export function derelictOeufs(plan) {
   let pris = oeufsDesPlans.get(plan);
@@ -306,7 +314,7 @@ export function derelictOeufs(plan) {
   const candidats = [];
   for (const [cx, cy, rx, ry] of [SOUTE.couvoir, SOUTE.grande])
     for (let y = cy - ry + 1; y < cy + ry; y++) for (let x = cx - rx + 1; x < cx + rx; x++)
-      if (((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 < 1 && libre(x, y) && occupe.every(o => loin(o, [x, y], 2))) candidats.push([x, y]);
+      if (((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 < 1 && libre(x, y) && loinDesPuits([x, y]) && occupe.every(o => loin(o, [x, y], 2))) candidats.push([x, y]);
   const tirer = generateur(quartiersGraine(((plan.graine ?? 0) ^ 0x0e0f50de) >>> 0, 0));
   for (let n = candidats.length - 1; n > 0; n--) { const m = Math.floor(tirer() * (n + 1)); [candidats[n], candidats[m]] = [candidats[m], candidats[n]]; }
   const cases = [];
@@ -321,12 +329,13 @@ let parDefaut = false;
 // La vue appelle activerQuartiersDerelict(true) quand l'adresse le demande. Les tests et les preuves restent sans.
 export const activerQuartiersDerelict = v => { parDefaut = !!v; };
 export const quartiersDerelictParDefaut = () => parDefaut;
-const porte = s => s?.quartiers?.lieu === DERELICT_LIEU && s.missionId === DERELICT_MISSION;
+const porte = s => s?.quartiers?.lieu === DERELICT_LIEU && derelictMissionAdmise(s.missionId);
 const NOMBRE = DEFS.length - 1;
 
 // Création (appelée par quartiersCreer, avant le plan de Hadley) : null ou {etat, grille, site}.
 function creer(seed, missionId, options = {}) {
-  if (!(options.quartiersDerelict ?? parDefaut) || !quartiersDerelictAdmis(missionId, options.rules)) return null;
+  const voulu = missionId === DERELICT_CONTRAT_ID ? options.quartiersDerelict !== false : (options.quartiersDerelict ?? parDefaut);
+  if (!voulu || !quartiersDerelictAdmis(missionId, options.rules)) return null;
   const plan = derelictPlan(seed);
   const etat = {revision: QUARTIERS_DERELICT.revision, ouverts: Array(NOMBRE).fill(false), tenue: Array(NOMBRE).fill(0), lieu: DERELICT_LIEU};
   return {etat, grille: grilleDuPlan(plan, etat.ouverts), site: plan.site};
@@ -381,7 +390,7 @@ function valide(d) {
 }
 
 // L'inscription n'admet le contrat que pour un état qui porte le lieu : Hadley garde son propre contrôle.
-etendreQuartiers({admet: (m, d) => m === DERELICT_MISSION && d?.quartiers?.lieu === DERELICT_LIEU, creer, plan: s => porte(s) ? derelictPlan(s.seed) : null, pas, valide, libelle: () => undefined, canal: s => porte(s) ? DERELICT_CANAL_CADRE : null});
+etendreQuartiers({admet: (m, d) => derelictMissionAdmise(m) && d?.quartiers?.lieu === DERELICT_LIEU, creer, plan: s => porte(s) ? derelictPlan(s.seed) : null, pas, valide, libelle: () => undefined, canal: s => porte(s) ? DERELICT_CANAL_CADRE : null});
 
 // Activation par la vue : seulement avec &lieu=derelict dans l'adresse, et jamais avec &plan=ancien.
 export function activerQuartiersDerelictVue(loc = globalThis.location) {

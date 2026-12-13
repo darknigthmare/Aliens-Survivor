@@ -21,7 +21,11 @@ addition = v130["missionAddition"]
 new_mission = addition["id"]
 addition131 = v131["missionAddition"]
 mission131 = addition131["id"]
-later_dossiers = set(v131["dossiers"]["addedIds"])
+# v1.44 (décision 65) : ajout additif du contrat mission_survival_derelict, déclaré dans un registre non verrouillé.
+v144d = json.loads((ROOT / "data/prototype-v144-derelict.json").read_text(encoding="utf8"))
+addition144 = v144d["missionAddition"]
+mission144 = addition144["id"]
+later_dossiers = set(v131["dossiers"]["addedIds"]) | set(v144d["dossiers"]["addedIds"])
 ALLOWED = {"absent", "prototype_partial", "prototype_tested"}
 CANON = {"original", "film_character_gameplay_adaptation", "gameplay_adaptation"}
 
@@ -141,12 +145,14 @@ for group, missions in data["menus"].items():
     if not match:
         errors.append(f"MENU GROUP MISSING: {group}"); continue
     actual_missions = re.findall(r'value="([^"]+)"', match.group(1))
-    historical_missions = [m for m in actual_missions if m not in (new_mission, mission131)]
+    historical_missions = [m for m in actual_missions if m not in (new_mission, mission131, mission144)]
     if historical_missions != missions:
         errors.append(f"MENU GROUP MISMATCH: {group}")
     if group == addition["menuGroup"]:
         expected_missions = list(missions)
         expected_missions.insert(expected_missions.index(addition["insertAfter"]) + 1, new_mission)
+        if group == addition144["menuGroup"]:
+            expected_missions.insert(expected_missions.index(addition144["insertAfter"]) + 1, mission144)
         if actual_missions != expected_missions:
             errors.append("V1.30 ADDITIVE MENU MISMATCH")
     elif new_mission in actual_missions:
@@ -247,8 +253,8 @@ for src, needle, name in [
     if needle not in src:
         errors.append(f"V1.24 MISMATCH: {name}")
 if runtime:
-    expected_rules = set(v124["rules"]["missions"]) | set(v130["runtimeSets"]["ruleMissionsAdded"]) | set(v131["runtimeSets"]["ruleMissionsAdded"])
-    expected_meta = set(v124["rules"]["missions"]) | set(v125_baseline["filmSurvivals"]) | set(v130["runtimeSets"]["metaMissionsAdded"]) | set(v131["runtimeSets"]["metaMissionsAdded"])
+    expected_rules = set(v124["rules"]["missions"]) | set(v130["runtimeSets"]["ruleMissionsAdded"]) | set(v131["runtimeSets"]["ruleMissionsAdded"]) | set(v144d["runtimeSets"]["ruleMissionsAdded"])
+    expected_meta = set(v124["rules"]["missions"]) | set(v125_baseline["filmSurvivals"]) | set(v130["runtimeSets"]["metaMissionsAdded"]) | set(v131["runtimeSets"]["metaMissionsAdded"]) | set(v144d["runtimeSets"]["metaMissionsAdded"])
     if set(runtime["ruleMissions"]) != expected_rules:
         errors.append("V1.24/V1.30 RUNTIME RULE MISSIONS MISMATCH")
     if set(runtime["metaMissions"]) != expected_meta:
@@ -371,7 +377,7 @@ if runtime:
     migrated130 = runtime["profile130Migration"]
     if runtime["defaultDifficulty"] != df["default"] or runtime["dailyDifficulty"] != df["daily"] or runtime["profileChoice"] != df["default"] or migrated130 != {"fromVersion": df["profileVersion"], "toVersion": runtime["profileVersion"], "valid": True, "difficulty": df["default"], "preservesFields": True}:
         errors.append("V1.30 DEFAULT/DAILY/PROFILE DIFFICULTY MISMATCH")
-    if set(runtime["lockedMissions"]) != (set(v130["runtimeSets"]["lockedMissions"]) | set(v131["runtimeSets"]["lockedMissionsAdded"])) or new_mission not in runtime["difficultyMissions"]:
+    if set(runtime["lockedMissions"]) != (set(v130["runtimeSets"]["lockedMissions"]) | set(v131["runtimeSets"]["lockedMissionsAdded"]) | set(v144d["runtimeSets"]["lockedMissionsAdded"])) or new_mission not in runtime["difficultyMissions"]:
         errors.append("V1.30 ENDLESS SUPPORT OR LOCK MISMATCH")
     endless = runtime["endless"]
     registry = json.loads((ROOT / v130["endless"]["registry"]).read_text(encoding="utf8"))
@@ -410,7 +416,7 @@ if not re.search(rf'<a\b[^>]*data-campaign="{re.escape(addition131["campaignSite
     errors.append("V1.31 CHASSE CAMPAIGN SITE MISMATCH")
 if runtime:
     dossier_ids = runtime["dossierIds"]
-    if len(dossier_ids) != v131["dossiers"]["reachable"] or not later_dossiers.issubset(dossier_ids) or len(dossier_ids) != len(set(dossier_ids)):
+    if len(dossier_ids) != v131["dossiers"]["reachable"] + len(v144d["dossiers"]["addedIds"]) or not later_dossiers.issubset(dossier_ids) or len(dossier_ids) != len(set(dossier_ids)):
         errors.append("V1.31 REACHABLE DOSSIERS MISMATCH")
     if any(id.split(":")[0] not in v131["dossiers"]["categories"] for id in dossier_ids) or any("place:" + m in dossier_ids for m in v131["dossiers"]["excludedMissions"]):
         errors.append("V1.31 PASSIVE OR ENDLESS DOSSIER LEAK")
@@ -779,7 +785,10 @@ if probe133.returncode:
 else:
     try:
         live133 = json.loads(probe133.stdout)
-        if live133["parameters"] != v133["parameters"]:
+        expected133 = json.loads(json.dumps(v133["parameters"]))
+        for key, change in v144d["parametersV133"].items():
+            expected133[key].insert(expected133[key].index(change["insertAfter"]) + 1, change["add"])
+        if live133["parameters"] != expected133:
             errors.append("V1.33 PARAMETERS MISMATCH: " + json.dumps(live133["parameters"], ensure_ascii=False))
         for ticket, expected in v133["fixtures"].items():
             if live133["fixtures"].get(ticket) != expected:

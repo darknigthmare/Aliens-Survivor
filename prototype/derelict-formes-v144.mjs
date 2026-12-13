@@ -29,7 +29,7 @@ export const DERELICT_FORMES = Object.freeze(["habillage", "contrat", "sansfin"]
 // ---- Contrat distinct -------------------------------------------------------------------------------------
 export const DERELICT_CONTRAT = Object.freeze({
   id: DERELICT_CONTRAT_ID,
-  moteur: DERELICT_MISSION,          // contrat du moteur enrobé : la Survie de LV-426
+  moteur: DERELICT_CONTRAT_ID,       // décision 65 : contrat propre du moteur (horde et chiffres de mission_survival)
   lieu: DERELICT_LIEU,
   label: "Survie du Derelict (30 min)",
   cadre: "creation",
@@ -66,13 +66,14 @@ export function derelictForme(search) {
 }
 export const derelictSansFinDuLien = search => derelictForme(search) === "sansfin" ? DERELICT_SANS_FIN : null;
 // Contrat du moteur pour un contrat de l'adresse : l'identifiant du contrat distinct désigne la Survie de LV-426.
-export const derelictContratMoteur = id => id === DERELICT_CONTRAT.id ? DERELICT_CONTRAT.moteur : id;
+// Décision 65 : le contrat distinct est désormais un contrat du moteur ; l'identifiant passe tel quel.
+export const derelictContratMoteur = id => id;
 export const derelictLien = forme => forme === "contrat" ? "./index.html?contrat=" + DERELICT_CONTRAT.id
   : "./index.html?contrat=" + DERELICT_MISSION + "&lieu=" + DERELICT_LIEU + (forme === "sansfin" ? "&" + PARAMETRE_SANS_FIN + "=1" : "");
 
 // ---- Lecture de la partie ---------------------------------------------------------------------------------
 // Lieu d'une partie jouée sur le plan du Derelict (pour le bandeau de cadre), ou null.
-export const derelictLieu = s => s?.quartiers?.lieu === DERELICT_LIEU && s.missionId === DERELICT_MISSION ? DERELICT_LIEU : null;
+export const derelictLieu = s => s?.quartiers?.lieu === DERELICT_LIEU && (s.missionId === DERELICT_MISSION || s.missionId === DERELICT_CONTRAT.id) ? DERELICT_LIEU : null;
 // Intitulé et briefing du contrat distinct ; null pour les autres formes : la vue garde ceux du contrat du moteur.
 export const derelictTitre = (s, forme) => forme === "contrat" && derelictLieu(s) ? DERELICT_CONTRAT.label : null;
 export const derelictBriefing = forme => forme === "contrat" ? DERELICT_CONTRAT.briefing : null;

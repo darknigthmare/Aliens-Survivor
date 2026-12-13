@@ -1,0 +1,26 @@
+{
+  "version": "1.44",
+  "registre": "Ajout additif, non verrouillé, du contrat mission_survival_derelict (bible 181, décision 65). Les registres data/prototype-v121 à v141 restent inchangés ; validate_prototype_v121.py et validate_survival_v135.py unissent leurs ensembles attendus avec ce que déclare ce fichier, rien de plus.",
+  "decision": "65 : le Derelict et Hadley's Hope sont deux cartes différentes sur LV-426 ; la Survie du Derelict devient un vrai contrat du moteur",
+  "status": "provisoire, jamais joué",
+  "missionAddition": {
+    "id": "mission_survival_derelict",
+    "menuGroup": "Survie",
+    "insertAfter": "mission_survival",
+    "briefingCount": 1
+  },
+  "runtimeSets": {
+    "ruleMissionsAdded": ["mission_survival_derelict"],
+    "metaMissionsAdded": ["mission_survival_derelict"],
+    "lockedMissionsAdded": ["mission_survival_derelict"]
+  },
+  "dossiers": {
+    "addedIds": ["place:mission_survival_derelict"]
+  },
+  "parametersV133": {
+    "dynamicAlertMissions": {"add": "mission_survival_derelict", "insertAfter": "mission_survival"}
+  },
+  "parametersV135": {
+    "missions": {"add": "mission_survival_derelict", "insertAfter": "mission_survival"}
+  }
+}

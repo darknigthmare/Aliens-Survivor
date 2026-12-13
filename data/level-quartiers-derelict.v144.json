@@ -8,7 +8,9 @@
     "60 : toutes les cartes (le Derelict était le lieu sans plan)",
     "61 : le Derelict existe sous trois formes en parallèle (habillage, contrat distinct, carte sans fin)",
     "62 : cadre « Création du jeu », affiché aussi dans le bandeau en jeu",
-    "64 : œufs posés dans la soute, parois de l'épave plus lisibles"
+    "64 : œufs posés dans la soute, parois de l'épave plus lisibles",
+    "65 : le Derelict et Hadley's Hope sont deux cartes ; la Survie du Derelict devient un vrai contrat du moteur (mission_survival_derelict)",
+    "66 : quinze œufs dans la soute, tenus à l'écart de l'arrivée des puits"
   ],
   "notes": "Survie sur le Derelict, en cinq quartiers : plateau rocheux et point de pose (noyau), abords de l'épave, entrée et galeries, salle du pilote, soute aux œufs sous la galerie. Première utilisation de la grammaire « epave » (salles ovales reliées par des boyaux courbes). Plans ORIGINAUX : ils suivent la fonction des lieux, jamais un plan publié, un décor ou un site ; aucun dialogue cité. Ce n'est pas un nouveau contrat : la Survie de LV-426 (mission_survival) reçoit un autre plan, avec sa horde, sa durée, ses vagues et son extraction. Rien n'a été vu en navigateur ni joué. Depuis les décisions 61 à 64, deux formes s'ajoutent à cet habillage sans le changer : un contrat distinct et une carte sans fin (prototype/derelict-formes-v144.mjs), qui enrobent toutes deux le contrat mission_survival du moteur.",
   "status": "PROVISOIRE",
@@ -147,8 +149,9 @@
     },
     "plan": "rectangles des quartiers, sas, commandes, ancres, point de pose, salles ovales, anneau, siège, nombre de rochers, de bouches et de cuves par quartier, flèche des boyaux : fiche `lieu` ci-dessous et module ; choisis pour ce plan, jamais joués",
     "plan_v144_decision_64": {
-      "oeufs de la soute": "8 — chiffre de plan nouveau, provisoire, jamais joué",
-      "écart entre œufs, bouches et casiers": "2 cases — chiffre de pose, provisoire, jamais joué"
+      "oeufs de la soute": "15 — chiffre de plan nouveau, provisoire, jamais joué (décision 66 ; 8 auparavant)",
+      "écart entre œufs, bouches et casiers": "2 cases — chiffre de pose, provisoire, jamais joué",
+      "écart entre œufs et arrivée des puits": "12 cases — chiffre de pose, provisoire, jamais joué (décision 66)"
     }
   },
   "lieu": {
@@ -484,10 +487,21 @@
     "oeufs": {
       "quartier": "soute",
       "type": "egg",
-      "nombre": 8,
+      "nombre": 15,
       "salles": [
         "couvoir",
         "grande"
+      ],
+      "loinDesPuits": 12,
+      "arriveesPuits": [
+        [
+          73,
+          52
+        ],
+        [
+          91,
+          52
+        ]
       ]
     },
     "ouvertures": {
@@ -544,7 +558,7 @@
     "La salle du pilote n'a qu'un passage de trois cases (exception voulue par la bible) : on peut s'y faire enfermer par la horde.",
     "Pas de carte sans fin, pas de Survie de quinze minutes essayée en partie (seul le calcul des minutes est testé), pas de modules de secteur, de barricades ni d'archives sur ce plan.",
     "Les lieux nommés de la v1.43 n'ont pas de salle sur ce plan (le point de pose n'en fait pas partie).",
-    "Œufs de la soute, contour de la coque, contrat distinct et carte sans fin : codés et testés hors navigateur ; le nombre d'œufs (8) est provisoire, jamais joué."
+    "Œufs de la soute, contour de la coque, contrat distinct et carte sans fin : codés et testés hors navigateur ; le nombre d'œufs (15) est provisoire, jamais joué."
   ],
   "formes": {
     "rule": "décision 61 : trois formes en parallèle ; la forme vient de l'adresse, elle n'est pas dans l'état de la partie",
@@ -563,7 +577,7 @@
   },
   "contrat": {
     "id": "mission_survival_derelict",
-    "moteur": "mission_survival",
+    "moteur": "mission_survival_derelict",
     "lieu": "derelict",
     "label": "Survie du Derelict (30 min)",
     "cadre": "creation",
@@ -597,9 +611,35 @@
   "oeufs": {
     "quartier": "soute",
     "type": "egg (xeno_ovomorph), chiffres du moteur inchangés",
-    "nombre": 8,
+    "nombre": 15,
     "nombre_statut": "provisoire, jamais joué",
-    "pose": "à l'ouverture de la soute, dans le couvoir et la grande salle ; positions tirées d'un générateur dérivé de la graine, propre aux œufs",
-    "formes": "les trois formes"
+    "pose": "à l'ouverture de la soute, dans le couvoir et la grande salle, à 12 cases au moins de l'arrivée des deux puits (décision 66) ; positions tirées d'un générateur dérivé de la graine, propre aux œufs",
+    "formes": "les trois formes",
+    "loin_des_puits": 12,
+    "loin_des_puits_statut": "chiffre de pose, provisoire, jamais joué : distance euclidienne en cases, de centre à centre, entre un œuf et l'arrivée de chaque puits (première case de sol sous le sas)"
+  },
+  "contrat_moteur": {
+    "id": "mission_survival_derelict",
+    "decision": "65",
+    "deblocage": "aucune condition propre : contrat libre au sélecteur, comme la Survie de LV-426 ; mêmes verrous d'armes (LOCKED_MISSIONS)",
+    "horde": "celle de mission_survival (f86Type), aucun chiffre de règle nouveau",
+    "chronologie": "survivalTimeline de mission_survival",
+    "plan": "plan en quartiers du Derelict activé par l'identifiant, sans paramètre d'adresse ; &plan=ancien n'a pas d'effet sur le contrat propre au moteur",
+    "fichiers": [
+      "prototype/survival.mjs",
+      "prototype/core.mjs",
+      "prototype/meta.mjs",
+      "prototype/difficulty.mjs",
+      "prototype/dynamic-alert.mjs",
+      "prototype/field-case.mjs",
+      "prototype/noisemaker.mjs",
+      "prototype/survie-purge-v143.mjs",
+      "prototype/survie-evenements-v143.mjs",
+      "prototype/mission-frame.mjs",
+      "prototype/quartiers-derelict-v144.mjs",
+      "prototype/derelict-formes-v144.mjs",
+      "prototype/index.html",
+      "prototype/accueil.html"
+    ]
   }
 }

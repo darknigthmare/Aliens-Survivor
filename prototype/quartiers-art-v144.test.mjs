@@ -250,6 +250,14 @@ test("plaque de quartier : nom et grammaire du quartier du pilote, hors des zone
   assert.equal(quartierDuPilote([], {x: 0, y: 0}), null); assert.equal(textePlaqueQuartier(null), null);
   assert.deepEqual(textePlaqueQuartier(defs[1]), ["SALLE DU PILOTE", "QUARTIER · Épave · BLOCKOUT"]);
   assert.deepEqual(textePlaqueQuartier(defs[0]), ["PLATEAU ROCHEUX", "QUARTIER · Extérieur · BLOCKOUT"]);
+  // Décision 67 : l'habillage, quand il existe, nomme le lieu à la place de la grammaire.
+  const {survieFiche} = await import("./quartiers-survies-v144.mjs");
+  const crypte = survieFiche("mission_survival_p12").quartiers.find(q => q.id === "crypte");
+  assert.equal(crypte.art, "ingenieur");
+  assert.deepEqual(textePlaqueQuartier(crypte), ["CRYPTE", "QUARTIER · Structure des Ingénieurs · BLOCKOUT"]);
+  assert.equal(textePlaqueQuartier({...defs[1], art: "coque"})[1], "QUARTIER · Épave · BLOCKOUT");
+  assert.equal(textePlaqueQuartier({...defs[0], art: "roche"})[1], "QUARTIER · Extérieur rocheux · BLOCKOUT");
+  assert.equal(textePlaqueQuartier({...defs[0], art: "inconnu"})[1], "QUARTIER · Extérieur · BLOCKOUT", "habillage sans nom : la grammaire");
   for (const [W, H] of [[1280, 720], [960, 540], [1920, 1080], [640, 480]]) for (const l of [120, 260, 420]) {
     const o = placerPlaqueQuartier(W, H, l);
     assert.equal(sousHud(o.x, o.y, Math.min(l, W), ART.plaqueHauteur, W, H), false, W + "×" + H + " largeur " + l);

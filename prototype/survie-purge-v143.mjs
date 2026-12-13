@@ -4,7 +4,7 @@
 // apparitions accélérées seulement).
 // TOUTES LES VALEURS SONT PROVISOIRES (jamais mesurées avec des joueurs). Visuel BLOCKOUT : formes
 // géométriques originales. Textes originaux. Registre : data/gameplay-survie.v143.json.
-import {SURVIVAL_MISSION, SURVIVAL} from "./survival.mjs";
+import {SURVIVAL_MISSION, SURVIVAL, DERELICT_SURVIVAL_MISSION} from "./survival.mjs";
 import {isFilmSurvival} from "./franchise-roster.mjs";
 
 const TICK = 60; // identique à core.mjs (non importé : ce module ne dépend pas du moteur)
@@ -24,7 +24,7 @@ export const PURGE_ETATS = Object.freeze(["veille", "compte", "faite", "sans"]);
 export const purgeAncienne = () => ({etat: "sans", at: 0});
 
 // Survie de 30 minutes : le contrat de référence et les Survies de film. Ni convoi APC, ni Infini.
-export const survie30 = missionId => missionId === SURVIVAL_MISSION || isFilmSurvival(missionId);
+export const survie30 = missionId => missionId === SURVIVAL_MISSION || missionId === DERELICT_SURVIVAL_MISSION || isFilmSurvival(missionId);
 export const purgeLetale = s => survie30(s.missionId) && PURGE.difficulties.includes(s.difficulty);
 const debut = SURVIVAL.duration * TICK, fin = debut + PURGE.countdownSeconds * TICK;
 

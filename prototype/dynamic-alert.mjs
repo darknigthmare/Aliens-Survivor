@@ -2,7 +2,7 @@
 // rules.alert is the immutable starting level used by signatures and score. No RNG here.
 export const MAX_ALERT=5;
 export const ALERT=Object.freeze({spawn:.12,enemyHp:.08,credits:.15,xp:.10,score:.2});
-export const DYNAMIC_ALERT_MISSIONS=Object.freeze(['mission_survival','mission_survival_apc','mission_survival_endless','mission_extract']);
+export const DYNAMIC_ALERT_MISSIONS=Object.freeze(['mission_survival','mission_survival_derelict','mission_survival_apc','mission_survival_endless','mission_extract']);
 export const NOISY_OBJECTIVES=Object.freeze(['relay','cache:cache_infirmary','cache:cache_workshop','cache:cache_technical']);
 const integer=n=>Number.isSafeInteger(n)&&n>=0;
 export const initialAlert=run=>integer(run.rules?.alert)&&run.rules.alert<=MAX_ALERT?run.rules.alert:0;

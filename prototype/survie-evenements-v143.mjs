@@ -38,7 +38,7 @@ let parDefaut = false;
 // La vue appelle activerEvenementsV143(true). Les tests et les preuves anciennes restent à false.
 export const activerEvenementsV143 = actif => { parDefaut = !!actif; };
 
-export const survieV143Admise = (missionId, rules) => (missionId === SURVIE_V143_MISSION || isFilmSurvival(missionId)) && !rules?.daily;
+export const survieV143Admise = (missionId, rules) => (missionId === SURVIE_V143_MISSION || missionId === "mission_survival_derelict" || isFilmSurvival(missionId)) && !rules?.daily;
 
 // Règle d'époque : seuls les types admis par le contrat.
 export function typeEvenement(missionId, type) {

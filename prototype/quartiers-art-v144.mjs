@@ -19,6 +19,10 @@ const TILE = 32;
 export const GRAMMAIRES_ART = Object.freeze(["bloc", "exterieur", "dedale", "ruche", "hall", "roche", "coque", "ingenieur"]);
 // Nom affiché d'une grammaire de quartier (plaque de quartier).
 export const GRAMMAIRES_NOMS = Object.freeze({bloc: "Bloc de vie", exterieur: "Extérieur", dedale: "Dédale industriel", ruche: "Ruche", epave: "Épave", hall: "Grand hall"});
+// Nom affiché d'un habillage (champ `art` d'un quartier) : prioritaire sur la grammaire pour la plaque, car il
+// nomme le lieu (bible 181, décision 67). Un habillage sans nom ici retombe sur la grammaire.
+export const HABILLAGES_NOMS = Object.freeze({ingenieur: "Structure des Ingénieurs", coque: "Épave", roche: "Extérieur rocheux"});
+export const nomDuLieuQuartier = def => HABILLAGES_NOMS[def?.art] ?? GRAMMAIRES_NOMS[def?.grammaire] ?? def?.grammaire;
 export const ART = Object.freeze({
   status: "PROVISOIRE", visual: "BLOCKOUT",
   sel: 0x0A57D144,          // dérive la graine du décor de celle de la partie
@@ -320,8 +324,8 @@ export function quartierDuPilote(defs, p) {
   }
   return choix;
 }
-// Deux lignes : le nom du quartier, puis sa grammaire et la mention BLOCKOUT.
-export const textePlaqueQuartier = def => def ? [def.nom.toUpperCase(), "QUARTIER · " + (GRAMMAIRES_NOMS[def.grammaire] ?? def.grammaire) + " · BLOCKOUT"] : null;
+// Deux lignes : le nom du quartier, puis le lieu (habillage s'il existe, sinon grammaire) et la mention BLOCKOUT.
+export const textePlaqueQuartier = def => def ? [def.nom.toUpperCase(), "QUARTIER · " + nomDuLieuQuartier(def) + " · BLOCKOUT"] : null;
 // Coin haut gauche de la plaque, en pixels d'écran : en haut, entre les deux zones hautes du HUD ; si la
 // bande est trop étroite, centrée juste sous elles. Jamais dans une zone du HUD.
 export function placerPlaqueQuartier(W, H, largeur) {

@@ -80,7 +80,7 @@ Ordre de travail : Hadley d'abord (cinq quartiers), puis les quatre cartes ferm�
 
 ## 8. État du code (12 décembre 2026)
 
-Codé et testé hors navigateur (1 675 tests, 77 validateurs avec les §10 à §20). **Rien n'a été vu à l'écran ni joué.**
+Codé et testé hors navigateur (1 681 tests, 77 validateurs avec les §10 à §22). **Rien n'a été vu à l'écran ni joué.**
 
 **Plan de Hadley en quartiers** (`prototype/quartiers-v144.mjs`, registre `data/level-quartiers.v144.json`) :
 
@@ -363,14 +363,38 @@ Réponses du propriétaire ([chapitre 175 §7](175_AUDIT_LORE_CONCEPT_V141.md)).
 
 | Décision | Contenu | État |
 | --- | --- | --- |
-| 65 | Le Derelict et Hadley sont deux cartes différentes sur le même sujet : la Survie du Derelict devient un vrai contrat, avec sa progression propre | à faire ; remplace l'enrobage du §18 |
-| 66 | Plus d'œufs dans la soute, à l'écart des puits | à faire |
-| 67 | La plaque de quartier nomme le lieu d'après l'habillage | à faire |
-| 68 | Portes de coursive de Hadley gardées ; D3, D4, D7, D8 à finir | portes gardées ; défauts à faire |
+| 65 | Le Derelict et Hadley sont deux cartes différentes sur le même sujet : la Survie du Derelict devient un vrai contrat, avec sa progression propre | fait (§22) ; remplace l'enrobage du §18 |
+| 66 | Plus d'œufs dans la soute, à l'écart des puits | fait (§22) |
+| 67 | La plaque de quartier nomme le lieu d'après l'habillage | fait (§22) |
+| 68 | Portes de coursive de Hadley gardées ; D3, D4, D7, D8 à finir | portes gardées ; défauts traités ([chapitre 180 §11](180_V143_MECANIQUES_GENRE.md)) |
 
 Lecture du §68 : déplacer le relais du Derelict et la vapeur sur toute la coursive n'ont pas été retenus à ce tour. La vapeur étendue (§16) reste en place, puisque l'ancienne règle ne perçait presque jamais, mais elle est **non confirmée** ; le relais ne bouge pas.
 
-## 22. Reste ouvert
+## 22. Derelict, contrat propre ; plus d'œufs ; plaque nommant le lieu (décisions 65 à 67, 13 décembre 2026)
+
+Codé et testé hors navigateur ; deux captures assistées regardées (départ du contrat, soute à 22:00). Rien n'est joué.
+
+**Vrai contrat `mission_survival_derelict` (décision 65).** Le Derelict n'est plus un enrobage de la Survie de Hadley :
+
+- identifiant propre dans l'état et dans `MISSION_DEFS` (« Survie du Derelict (30 min) ») ; une sauvegarde le reprend comme Derelict (aller-retour testé, instantané identique) ;
+- crédits, verrous d'armes, déblocage en cas de victoire et meilleur score propres (`meta.mjs`), présent dans les listes de difficulté, d'alerte dynamique, de caisse de terrain, de leurre sonore, de purge et d'événements de vague ;
+- horde et chronologie **reprises de la Survie de LV-426**, sans aucun chiffre nouveau ;
+- plan en quartiers activé par l'identifiant (plus besoin de `&lieu=derelict`) ; bandeau « LV-426 / Derelict · Survie · Création du jeu » ;
+- option « Survie du Derelict (30 min) » dans le sélecteur du groupe Survie, et briefing original dans `index.html` ; le lien de l'accueil y menait déjà ;
+- aucune condition de déblocage propre : le contrat est libre, comme la Survie de LV-426 ;
+- l'habillage `?contrat=mission_survival&lieu=derelict` et la carte sans fin restent tels quels (décision 61).
+
+Registres : les registres historiques verrouillés ne sont pas modifiés. L'ajout est déclaré dans un registre v1.44 non verrouillé, `data/prototype-v144-derelict.json` (groupe de menu et position, ensembles ajoutés aux règles, à la méta, aux verrous, aux dossiers, aux listes d'alerte et de Survie). `validate_prototype_v121.py` et `validate_survival_v135.py` unissent les ensembles attendus à ce registre, sur le modèle des ajouts v1.30 et v1.31 ; l'égalité reste stricte et aucune vérification n'est retirée.
+
+**Plus d'œufs (décision 66).** 15 œufs dans la soute au lieu de 8, positions toujours dérivées de la graine, et aucun à moins de 12 cases de l'arrivée d'un puits (première case de sol sous chaque sas). Deux chiffres nouveaux, **provisoires, jamais joués**. Validateur sur 1 000 graines : 15 œufs, tous au sol de la soute, tous hors de la zone des puits. Vu sur capture : plusieurs œufs dans la soute, plaque « Soute aux œufs · Épave ».
+
+**Plaque nommant le lieu (décision 67).** La plaque des Survies en quartiers lit d'abord l'habillage : `ingenieur` → « Structure des Ingénieurs », `coque` → « Épave », `roche` → « Extérieur rocheux » ; sans habillage, elle garde la grammaire. Test : la crypte de LV-223 affiche « Crypte · Structure des Ingénieurs ». Vu sur capture pour l'épave et l'extérieur rocheux ; la crypte n'a pas été revue. La plaque des cartes de campagne (`monde-quartiers-v144.mjs`) lit toujours la grammaire.
+
+Reste : le guide de Survie est actif sur le Derelict avec des flèches pensées pour Hadley (non vérifié) ; aucun chapitre ni dossier de campagne pour le Derelict dans la progression ; le défi quotidien ne le propose pas.
+
+À confirmer par le propriétaire : aucune condition de déblocage propre ; 12 cases d'écart entre œufs et puits ; `&plan=ancien` n'a plus d'effet sur le contrat propre (il garde le sien sur l'habillage).
+
+## 23. Reste ouvert
 
 - Corriger les défauts du §9 et voir ce qui ne l'a pas été ; habiller le nouveau plan.
 - En campagne : ce que le §12 liste comme non codé. Sur le Derelict : ce que le §13 liste comme non fait.

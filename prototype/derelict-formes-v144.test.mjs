@@ -28,7 +28,7 @@ test("trois formes : liens, forme lue dans l'adresse, registre miroir", () => {
     assert.equal(derelictForme(requete(derelictLien(f))), f);
     assert.equal(derelictForme(requete(derelictLien(f)) + "&plan=ancien"), null, "plan=ancien garde l'ancien plan");
     assert.equal(frameOfLink(requete(derelictLien(f))), FRAMES.creation, "cadre « Création du jeu » au menu");
-    assert.equal(derelictContratMoteur(new URLSearchParams(requete(derelictLien(f))).get("contrat")), DERELICT_MISSION);
+    assert.equal(derelictContratMoteur(new URLSearchParams(requete(derelictLien(f))).get("contrat")), f === "contrat" ? DERELICT_CONTRAT.id : DERELICT_MISSION);
   }
   assert.equal(derelictForme("?contrat=mission_survival"), null);
   assert.equal(derelictForme("?contrat=mission_survival_f79&lieu=derelict&sansfin=1"), null);
@@ -51,8 +51,8 @@ test("bandeau de cadre en jeu : « Création du jeu » sur le plan du Derelict, 
 test("contrat distinct : identifiant, intitulé, briefing original, enrobage de la Survie de LV-426", () => {
   const c = DERELICT_CONTRAT;
   assert.equal(c.id, DERELICT_CONTRAT_ID);
-  assert.equal(c.moteur, DERELICT_MISSION);
-  assert.ok(!Object.hasOwn(MISSION_DEFS, c.id), "aucune entrée ajoutée aux contrats du moteur");
+  assert.equal(c.moteur, c.id, "décision 65 : contrat propre du moteur");
+  assert.equal(MISSION_DEFS[c.id]?.label, c.label);
   for (const k of ["id", "moteur", "lieu", "label", "cadre"]) assert.equal(data.contrat[k], c[k], k);
   assert.deepEqual(data.contrat.horde, [...c.horde]);
   assert.equal(data.contrat.records.cle, DERELICT_CLE);
@@ -130,4 +130,25 @@ test("sauvegarde : une partie du Derelict avec la soute ouverte et ses œufs se 
   const copie = restoreRun(serializeRun(s));
   assert.equal(snapshot(copie), snapshot(s));
   assert.deepEqual(Object.keys(copie.quartiers).sort(), ["lieu", "ouverts", "revision", "tenue"]);
+});
+
+// ---- Décision 65 : vrai contrat du moteur -----------------------------------------------------------------
+test("contrat propre : identifiant dans l'état, plan du Derelict sans option, horde et chronologie de LV-426, sauvegarde", async () => {
+  const {create, step, snapshot} = await import("./core.mjs");
+  const {serializeRun, restoreRun} = await import("./save.mjs");
+  const {isSurvival, survivalTimeline, RUN_MISSIONS, starterWeapon} = await import("./survival.mjs");
+  const {META_MISSIONS, LOCKED_MISSIONS} = await import("./meta.mjs");
+  const {difficultySupported} = await import("./difficulty.mjs");
+  const id = DERELICT_CONTRAT.id, s = create(9, starterWeapon(id), id);
+  assert.equal(s.missionId, id);
+  assert.equal(s.quartiers?.lieu, "derelict", "plan en quartiers activé par l'identifiant");
+  assert.equal(derelictLieu(s), "derelict");
+  assert.ok(isSurvival(id) && RUN_MISSIONS.has(id) && META_MISSIONS.has(id) && LOCKED_MISSIONS.has(id) && difficultySupported(id));
+  assert.equal(survivalTimeline(id), survivalTimeline("mission_survival"));
+  for (let n = 0; n < 600; n++) step(s, {});
+  const r = restoreRun(serializeRun(s));
+  assert.equal(r.missionId, id); assert.equal(r.quartiers.lieu, "derelict");
+  assert.equal(snapshot(r), snapshot(s));
+  const hadley = create(9, starterWeapon("mission_survival"), "mission_survival");
+  assert.notEqual(hadley.quartiers?.lieu, "derelict", "Hadley sans option reste Hadley");
 });

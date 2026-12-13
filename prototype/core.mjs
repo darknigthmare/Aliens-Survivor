@@ -118,6 +118,7 @@ export const MISSION_DEFS=Object.freeze({
   [HUNT_MISSION]:{label:"Chasse : Reine de LV-426",requiredCaches:0,starter:"weapon_m41a"},
   [BETTY_MISSION]:{label:"Opération : Route de la Betty",requiredCaches:0,starter:"weapon_m41a"},
   [SURVIVAL_MISSION]:{label:"Survie (30 min)",requiredCaches:0},
+  mission_survival_derelict:{label:"Survie du Derelict (30 min)",requiredCaches:0}, // v1.44, décision 65 : Survie de LV-426 sur le plan du Derelict
   [SURVIVAL_APC_MISSION]:{label:"Survie : convoi APC (40 min)",requiredCaches:0},
   [ENDLESS_MISSION]:{label:"Infini : Hadley’s Hope",requiredCaches:0},
   ...Object.fromEntries(Object.entries(FILM_SURVIVALS).map(([id,f])=>[id,{label:f.label,requiredCaches:0}])),

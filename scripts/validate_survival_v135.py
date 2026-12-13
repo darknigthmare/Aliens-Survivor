@@ -40,7 +40,11 @@ def validate():
     if hashlib.sha256((ROOT / "data/prototype-v134.json").read_bytes()).hexdigest() != registry["previousRegistrySha256"]:
         raise SystemExit("v1.34 historical registry changed")
     live = json.loads(node("--input-type=module", "-e", PROBE))
-    if live != registry["parameters"]:
+    # v1.44 (décision 65) : ajout additif déclaré dans data/prototype-v144-derelict.json (registre non verrouillé).
+    expected = json.loads(json.dumps(registry["parameters"]))
+    for key, change in json.loads((ROOT / "data/prototype-v144-derelict.json").read_text(encoding="utf-8"))["parametersV135"].items():
+        expected[key].insert(expected[key].index(change["insertAfter"]) + 1, change["add"])
+    if live != expected:
         raise SystemExit(f"v1.35 configuration changed: {live}")
     minimum = registry["minimumTests"]
     if set(minimum) != {"survival-samples", "survival-offers", "chest-contact", "survival-guide",

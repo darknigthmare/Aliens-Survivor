@@ -22,7 +22,7 @@ export const FRAMES = Object.freeze({
 
 // Contrats de Hadley et du processeur de LV-426 (index.html).
 const HADLEY_MISSIONS = new Set([
-  "mission_survival", "mission_survival_endless", "mission_survival_apc", "mission_extract",
+  "mission_survival", "mission_survival_derelict", "mission_survival_endless", "mission_survival_apc", "mission_extract",
   "mission_hunt_lv426", "mission_queen_operation", "mission_queen_lv426",
   "mission_hangar_patrol", "mission_egg_drill", "mission_sentry_drill", "mission_warrior_drill", "mission_containment"
 ]);

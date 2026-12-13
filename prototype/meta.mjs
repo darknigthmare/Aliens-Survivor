@@ -22,7 +22,7 @@ import {DIRECTIVES, DIRECTIVE_IDS, MAX_DIRECTIVES, MAX_ALERT, ALERT} from "./rul
 // Missions recevant les réquisitions permanentes (22 §1–2). Infini ne rapporte que du score.
 // Archives reste une simulation sans récompense ; Opérations et Entraînement n'en reçoivent pas.
 // v1.25 : les Survies de film donnent aussi crédits et score (réquisitions appliquées).
-export const META_MISSIONS = new Set(["mission_survival", "mission_survival_apc", ENDLESS_MISSION, "mission_extract", ...FILM_MISSIONS]);
+export const META_MISSIONS = new Set(["mission_survival", "mission_survival_derelict", "mission_survival_apc", ENDLESS_MISSION, "mission_extract", ...FILM_MISSIONS]);
 
 // 22 §3. Les effets « puissance » sont réduits par rapport aux valeurs indicatives de 22 pour tenir le plafond
 // de +35 % (metaPower). Coût d'un rang r = base × r ; Second souffle : coût fixe.
@@ -87,7 +87,7 @@ export const UNLOCKS = Object.freeze([
 const UNLOCK_IDS = new Set(UNLOCKS.map(u => u.id));
 const START_UNLOCKS = UNLOCKS.filter(u => u.start).map(u => u.id);
 // Les verrous ne s'appliquent qu'au mode Survie (22 §1 : rang 1, mode de progression). Les autres contrats restent libres.
-export const LOCKED_MISSIONS = new Set(["mission_survival", "mission_survival_apc", ENDLESS_MISSION]);
+export const LOCKED_MISSIONS = new Set(["mission_survival", "mission_survival_derelict", "mission_survival_apc", ENDLESS_MISSION]);
 
 export function newProfile() {
   return {version: PROFILE_VERSION, credits: 0, earned: 0, ranks: Object.fromEntries(REQUISITIONS.map(r => [r.id, 0])),
@@ -260,7 +260,7 @@ export function earnedUnlocks(s) {
   if (got.includes("weapon:weapon_m240")) got.push("directive:flamme");
   if (got.includes("crew:dwayne_hicks")) got.push("directive:escouade");
   if ((s.stats?.eggs ?? 0) >= 50) got.push("directive:infestation");
-  if ((s.missionId === "mission_survival" || s.missionId === "mission_survival_apc") && s.state === "won") got.push("directive:panne");
+  if ((s.missionId === "mission_survival" || s.missionId === "mission_survival_derelict" || s.missionId === "mission_survival_apc") && s.state === "won") got.push("directive:panne");
   return [...new Set(got)];
 }
 // Dossiers (22 §2) : premières découvertes d'ennemi, d'arme, d'évolution et de lieu.
