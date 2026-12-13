@@ -80,7 +80,7 @@ Ordre de travail : Hadley d'abord (cinq quartiers), puis les quatre cartes ferm�
 
 ## 8. État du code (12 décembre 2026)
 
-Codé et testé hors navigateur (1 651 tests, 77 validateurs avec les §10 à §14). **Rien n'a été vu à l'écran ni joué.**
+Codé et testé hors navigateur (1 674 tests, 77 validateurs avec les §10 à §18). **Rien n'a été vu à l'écran ni joué.**
 
 **Plan de Hadley en quartiers** (`prototype/quartiers-v144.mjs`, registre `data/level-quartiers.v144.json`) :
 
@@ -270,10 +270,10 @@ Réponses du propriétaire aux points laissés « à confirmer » aux §12 à §
 
 | Décision | Contenu | État |
 | --- | --- | --- |
-| 61 | Le Derelict existe sous trois formes en parallèle : habillage de la Survie de LV-426, contrat distinct, carte sans fin | habillage codé (§13) ; contrat distinct et carte sans fin à faire |
-| 62 | Cadre « Création du jeu » confirmé, à afficher aussi dans le bandeau en jeu | accueil fait (§14) ; bandeau en jeu à faire |
+| 61 | Le Derelict existe sous trois formes en parallèle : habillage de la Survie de LV-426, contrat distinct, carte sans fin | les trois formes sont codées (§13, §18) ; le contrat distinct est un enrobage |
+| 62 | Cadre « Création du jeu » confirmé, à afficher aussi dans le bandeau en jeu | fait (§14, §18) |
 | 63 | L'ordre de visite par objectif est gardé en campagne | codé (§12) |
-| 64 | Suite : œufs et épave lisible, vue de LV-223 et Planète 4, terrain en campagne, défauts restants | à faire |
+| 64 | Suite : œufs et épave lisible, vue de LV-223 et Planète 4, terrain en campagne, défauts restants | œufs et épave (§18), terrain en campagne (§17), défauts (§16 et chapitre 180 §10) faits en partie ; vue de LV-223 et Planète 4 à faire |
 
 Restent « à confirmer » : la soute ouvrable avant la salle du pilote, l'extraction au point de pose, le geste sur E en campagne, le tableau relancé par simple présence.
 
@@ -301,7 +301,27 @@ Limites connues : un équipier ou un civil dont la route traverse une porte scel
 
 À confirmer par le propriétaire : les 8 portes de coursive de Hadley, qui s'ajoutent aux verrous d'accès déjà présents ; le tirage des flaques par hachage de l'état, ce moteur n'ayant pas de graine de partie ; flaques et vapeur qui blessent malgré l'invulnérabilité après un coup.
 
-## 18. Reste ouvert
+## 18. Derelict : trois formes, œufs, épave lisible (décisions 61, 62, 64 ; 13 décembre 2026)
+
+Module `prototype/derelict-formes-v144.mjs`. Codé et testé hors navigateur ; deux captures assistées regardées (galerie, soute).
+
+| Forme | Lancement | Ce qu'elle est |
+| --- | --- | --- |
+| Habillage | `?contrat=mission_survival&lieu=derelict` | la Survie de LV-426 sur le plan du Derelict (§13) |
+| Contrat distinct | `?contrat=mission_survival_derelict` | intitulé « Survie du Derelict (30 min) », briefing original, records propres ; **enrobage** de la Survie de LV-426, pas un contrat nouveau du moteur |
+| Carte sans fin | `?contrat=mission_survival&lieu=derelict&sansfin=1` | septième carte sans fin, tenue hors de la liste contrôlée à six, avec son propre meilleur score |
+
+- **Pourquoi un enrobage** : un vrai contrat du moteur demanderait de l'ajouter à une douzaine de listes de fichiers antérieurs. Conséquences : la forme vient de l'adresse, donc une sauvegarde reprise redevient l'habillage ; crédits, déblocages et score du profil restent ceux de la Survie de LV-426 ; les records propres s'y ajoutent. La horde est celle que cette Survie fait déjà naître (œufs, parasites, guerriers, élites), vérifiée par test et non filtrée.
+- **Cadre** : les trois formes affichent « Création du jeu » dans le bandeau de cadre (lu dans le DOM pour le contrat distinct, non vu à l'écran).
+- **Œufs** : 8 œufs du moteur posés dans la soute à son ouverture, positions dérivées de la graine. Chiffre de plan nouveau, provisoire, jamais joué. Ils valent pour les trois formes. Vu sur capture assistée (horloge avancée à 22:00).
+- **Épave lisible** : dans un quartier d'habillage `coque`, le contour des murs est renforcé et doublé d'un halo ; l'obscurité est gardée. Vu sur capture (galerie, soute).
+- **Non fait** : la silhouette extérieure du vaisseau.
+
+Vu sur la capture de la soute, non corrigé : le panneau « Ordres en vigueur » recouvre le radar.
+
+À confirmer par le propriétaire : l'enrobage plutôt qu'un vrai contrat du moteur ; les œufs présents aussi dans l'habillage ; le nombre de 8 œufs, dont certains éclosent dès l'arrivée par les puits ; le classement des records du contrat (extraction, puis temps tenu, puis éliminations).
+
+## 19. Reste ouvert
 
 - Corriger les défauts du §9 et voir ce qui ne l'a pas été ; habiller le nouveau plan.
 - En campagne : ce que le §12 liste comme non codé. Sur le Derelict : ce que le §13 liste comme non fait.

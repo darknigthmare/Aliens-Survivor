@@ -2406,7 +2406,7 @@ export function step(s,input={}){
   if(s.butin)survieV143Step(s,{event,heal:healPlayer,hurt:hurtEnemy,clearLine,sync:syncCounterfire}); // v1.43 : ramassages, mitraillage, onde de purge
   if(s.genre2)genre2Step(s,{event,clearLine,passif:raisePassive,passifs:s=>[WEAPON_DEFS[s.weaponId].passive,"passive_armor"]}); // v1.43, second lot : lieux nommés, largage, purge courte
   if(s.terrain)terrainStep(s,input,{event,hurt:hurtEnemy,blesser:(n,source)=>damage(s,n,source),acide:n=>{if(!heroAcidImmune(s)&&!acidShieldActive(s))recordAcidTaken(s,damage(s,n,"acid"));},pousser:(e,x,y)=>move(s.grid,e,x,y),clearLine,sync:syncCounterfire,tirer:trackAndFireSentry}); // v1.44 : terrain utilisable
-  if(s.quartiers)quartiersStep(s,{event,clearLine,restoreGrid}); // v1.44 : ouverture des quartiers
+  if(s.quartiers)quartiersStep(s,{event,clearLine,restoreGrid,addEnemy}); // v1.44 : ouverture des quartiers
   if(s.drops.length)collectSamples(s,SAMPLE.reach*(1+permanentBonus(s,"magnet"))*pickupFactor(s),longRun,TICK,clearLine);
   if(s.state==="dead"){finishDeadStep(s);return;}
   stepSasDefense(s,bulkheadDefs,(a,b)=>clearLine(s.grid,a,b));

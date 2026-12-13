@@ -10,7 +10,7 @@ import {GRILLE_QUARTIERS, grilleDe} from "./grille-v144.mjs";
 import {QUARTIERS, grilleDuPlan, quartiersPlan, quartiersValide, quartiersLignes, quartiersTerrain, sortiesDeSalle, dessinerCaseQuartier, dessinerQuartiers, activerQuartiers, ouvertureTick} from "./quartiers-v144.mjs";
 import {grammaireArt} from "./quartiers-art-v144.mjs";
 import {QUARTIERS_DERELICT, DERELICT_MISSION, DERELICT_LIEU, quartiersDerelictAdmis, derelictFiche, genererDerelict, derelictDeRepli, derelictPlan, validerDerelict, essaiDeDerelict,
-  activerQuartiersDerelict, quartiersDerelictParDefaut, activerQuartiersDerelictVue} from "./quartiers-derelict-v144.mjs";
+  activerQuartiersDerelict, quartiersDerelictParDefaut, activerQuartiersDerelictVue, derelictOeufs, DERELICT_CONTRAT_ID} from "./quartiers-derelict-v144.mjs";
 import {terrainDescripteurRefus} from "./terrain-v144.mjs";
 
 const data = JSON.parse(fs.readFileSync(new URL("../data/level-quartiers-derelict.v144.json", import.meta.url), "utf8"));
@@ -309,4 +309,44 @@ test("bandeau : la Survie du Derelict nomme le lieu ; Hadley et les autres plans
   assert.equal(quartiersCanal({missionId: "mission_survival"}), null); assert.equal(quartiersCanal(null), null);
   const vue = fs.readFileSync(new URL("./view.mjs", import.meta.url), "utf8");
   assert.match(vue, /const lieu=quartiersCanal\(s\);if\(lieu\)return lieu;/);
+});
+
+// ---- Décision 64 : œufs de la soute ---------------------------------------------------------------------
+test("œufs de la soute : nombre du registre, sur le sol de la soute, positions dérivées de la graine", () => {
+  const n = data.oeufs.nombre;
+  assert.equal(data.oeufs.nombre_statut, "provisoire, jamais joué");
+  assert.deepEqual(derelictFiche().oeufs, data.lieu.oeufs);
+  for (let seed = 1; seed <= 120; seed++) {
+    const plan = genererDerelict(seed), o = derelictOeufs(plan);
+    assert.equal(o.length, n, "graine " + seed);
+    for (const e of o) { const i = Math.floor(e.y / TILE) * plan.cols + Math.floor(e.x / TILE); assert.ok(plan.base[i] && plan.zone[i] === 5, "œuf hors du sol de la soute, graine " + seed); }
+    for (const a of o) for (const b of o) if (a !== b) assert.ok(Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) >= 2 * TILE);
+    assert.deepEqual(derelictOeufs(genererDerelict(seed)), o, "même graine, mêmes œufs");
+  }
+  assert.notDeepEqual(derelictOeufs(genererDerelict(3)), derelictOeufs(genererDerelict(4)));
+});
+
+test("œufs de la soute : posés quand la soute s'ouvre, type et chiffres du moteur, sans toucher au générateur de la partie", () => {
+  const s = partie(7), temoin = create(7, ARME, M, undefined, {quartiersDerelict: true});
+  assert.equal(s.enemies.filter(e => e.type === "egg").length, 0, "aucun œuf tant que la soute est fermée");
+  for (const r of [s, temoin]) { r.tick = ouvertureTick(r, 3) - 1; keep(r); step(r, {}); }
+  assert.ok(s.quartiers.ouverts[3]);
+  assert.match(journal(s), /Soute : 8 œufs repérés/);
+  const oeufs = derelictOeufs(derelictPlan(7));
+  for (const o of oeufs) {
+    const e = s.enemies.find(v => v.type === "egg" && v.x === o.x && v.y === o.y);
+    assert.ok(e, "œuf absent de sa case");
+    assert.equal(e.speed, 0); assert.equal(e.hatch, 0);
+  }
+  assert.equal(snapshot(s), snapshot(temoin), "deux parties de même graine restent identiques");
+  avancer(s, 30); avancer(temoin, 30);
+  assert.equal(snapshot(s), snapshot(temoin));
+});
+
+test("contrat distinct : l'adresse ?contrat=mission_survival_derelict allume le plan du Derelict, jamais avec plan=ancien", () => {
+  assert.equal(DERELICT_CONTRAT_ID, "mission_survival_derelict");
+  assert.equal(activerQuartiersDerelictVue({search: "?contrat=" + DERELICT_CONTRAT_ID}), true);
+  assert.equal(activerQuartiersDerelictVue({search: "?contrat=" + DERELICT_CONTRAT_ID + "&plan=ancien"}), false);
+  assert.equal(activerQuartiersDerelictVue({search: "?contrat=mission_survival"}), false);
+  activerQuartiersDerelict(false);
 });

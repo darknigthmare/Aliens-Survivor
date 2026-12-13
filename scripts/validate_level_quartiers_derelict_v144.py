@@ -29,10 +29,10 @@ if data.get("browser_status") != "not_seen_in_browser": errors.append("STATUT NA
 if data.get("performance_status") != "not_measured": errors.append("PERFORMANCE : non mesurée")
 if data.get("status") != "PROVISOIRE" or data.get("visual_status") != "BLOCKOUT" or data.get("rules_status") != "tested": errors.append("STATUTS PROVISOIRE, BLOCKOUT, tested ATTENDUS")
 if not (ROOT / data.get("bible", "")).is_file(): errors.append("BIBLE ABSENTE")
-if len(data.get("decisions", [])) != 4: errors.append("QUATRE DÉCISIONS ATTENDUES (57 À 60)")
+if len(data.get("decisions", [])) != 7: errors.append("SEPT DÉCISIONS ATTENDUES (57 À 60, 61, 62, 64)")
 for path in data.get("modules", []) + data.get("tests", []) + list(data.get("hooks", {})):
     if not (ROOT / path).is_file(): errors.append(f"FICHIER ABSENT : {path}")
-if data.get("modules", [None])[0] != "prototype/quartiers-derelict-v144.mjs" or len(data.get("tests", [])) != 1: errors.append("MODULE ET TEST ATTENDUS")
+if data.get("modules", [None])[0] != "prototype/quartiers-derelict-v144.mjs" or len(data.get("tests", [])) != 2 or "prototype/derelict-formes-v144.mjs" not in data.get("modules", []): errors.append("MODULES ET DEUX TESTS ATTENDUS")
 if "ORIGINAUX" not in data.get("notes", "") or "aucun dialogue" not in data.get("notes", ""): errors.append("NOTES : PLANS ORIGINAUX, AUCUN DIALOGUE CITÉ")
 if "quartiersDerelict" not in data.get("activation", "") or "lieu=derelict" not in data.get("activation", "") or "plan=ancien" not in data.get("activation", ""):
     errors.append("ACTIVATION : OPTION quartiersDerelict, &lieu=derelict ET &plan=ancien")
@@ -80,6 +80,12 @@ if "aucun chiffre de règle nouveau" not in data.get("new_numbers", {}).get("rul
 probe = subprocess.run(["node", "--input-type=module", "-e", """
 import {QUARTIERS_DERELICT, derelictFiche, genererDerelict, derelictDeRepli, validerDerelict, quartiersDerelictParDefaut} from "./prototype/quartiers-derelict-v144.mjs";
 import {QUARTIERS, sortiesDeSalle} from "./prototype/quartiers-v144.mjs";
+import {derelictOeufs} from "./prototype/quartiers-derelict-v144.mjs";
+import {DERELICT_FORMES, DERELICT_CONTRAT, DERELICT_SANS_FIN, DERELICT_CLE, derelictLien} from "./prototype/derelict-formes-v144.mjs";
+import {CARTES_SANS_FIN, REGLE_SANS_FIN} from "./prototype/cartes-sans-fin-v142.mjs";
+import {F86_TYPES} from "./prototype/survival.mjs";
+import {MISSION_DEFS} from "./prototype/core.mjs";
+let oeufsMin = Infinity, oeufsMax = 0, oeufsHors = 0;
 import {starterWeapon} from "./prototype/survival.mjs";
 import {create, snapshot} from "./prototype/core.mjs";
 let invalides = [], replis = 0, essais = 0, formes = new Set(), interdits = 0, pilote = 0;
@@ -90,6 +96,8 @@ for (let seed = 1; seed <= 1000; seed++) {
   formes.add(Object.keys(T).join() + "|" + ["quartiers", "bouches", "cuves", "appuis"].map(k => Object.keys(T[k][0] ?? {}).join()).join("|"));
   if (T.portes.length || T.generateurs.length || T.conduites.length || T.cuves.some(c => c.quartier !== "plateau")) interdits++;
   if (sortiesDeSalle(plan.base, plan.pilote, plan.cols, plan.rows) !== 1) pilote++;
+  const o = derelictOeufs(plan); oeufsMin = Math.min(oeufsMin, o.length); oeufsMax = Math.max(oeufsMax, o.length);
+  for (const e of o) { const i = Math.floor(e.y / 32) * plan.cols + Math.floor(e.x / 32); if (!plan.base[i] || plan.zone[i] !== 5) oeufsHors++; }
 }
 const m = "mission_survival", w = starterWeapon(m), reference = create(12345, w, m), sans = create(12345, w, m, undefined, {quartiersDerelict: false}), neuve = create(12345, w, m, undefined, {quartiersDerelict: true});
 const hadley = create(12345, w, m, undefined, {quartiers: true});
@@ -99,7 +107,9 @@ const regles = ["minutes", "annonceSecondes", "commandeSecondes", "commandePorte
 console.log(JSON.stringify({values: QUARTIERS_DERELICT, fiche: derelictFiche(), invalides: invalides.slice(0, 3), replis, essais, formes: [...formes], interdits, pilote, repli: validerDerelict(derelictDeRepli()),
   defaut: quartiersDerelictParDefaut(), reference: reference.quartiers, referenceGrille: reference.grid.length, identique: snapshot(reference) === snapshot(sans), neuve: neuve.quartiers, neuveGrille: neuve.grid.length,
   hadley: hadley.quartiers, exclus, propres: Object.keys(QUARTIERS_DERELICT).filter(k => !["status", "visual"].includes(k) && !regles.includes(k)),
-  memes: regles.every(k => JSON.stringify(QUARTIERS_DERELICT[k]) === JSON.stringify(QUARTIERS[k]))}));
+  memes: regles.every(k => JSON.stringify(QUARTIERS_DERELICT[k]) === JSON.stringify(QUARTIERS[k])),
+  oeufsMin, oeufsMax, oeufsHors, formes3: DERELICT_FORMES, liens: Object.fromEntries(DERELICT_FORMES.map(f => [f, derelictLien(f)])), contrat: DERELICT_CONTRAT, sansFin: {...DERELICT_SANS_FIN, regle: DERELICT_SANS_FIN.regle === REGLE_SANS_FIN}, cle: DERELICT_CLE,
+  six: CARTES_SANS_FIN.length, dansSix: CARTES_SANS_FIN.some(v => v.id === DERELICT_SANS_FIN.id), hordeF86: DERELICT_CONTRAT.horde.every(t => F86_TYPES.has(t)), contratMoteur: Object.hasOwn(MISSION_DEFS, DERELICT_CONTRAT.id)}));
 """], cwd=ROOT, capture_output=True, text=True)
 FORME = "quartiers,portes,bouches,cuves,conduites,generateurs,appuis|id,grammaire,cases,eteint,ouvert|x,y,quartier|x,y,quartier|id,nom,x,y,w,h,socle,quartier"
 total = 0
@@ -124,9 +134,22 @@ else:
     if code["hadley"] != {"revision": 1, "ouverts": [False] * 4, "tenue": [0] * 4}: errors.append("HADLEY EN QUARTIERS : ÉTAT INCHANGÉ, SANS LE CHAMP lieu")
     if code["neuve"] != {"revision": values.get("revision"), "ouverts": [False] * 4, "tenue": [0] * 4, "lieu": "derelict"} or code["neuveGrille"] != 128 * 88: errors.append("ÉTAT INITIAL DES QUARTIERS")
     total = 1000
+    # ---- Décisions 61 à 64 : œufs de la soute, trois formes, contrat distinct, carte sans fin ----
+    oeufs = data.get("oeufs", {})
+    if oeufs.get("nombre_statut") != "provisoire, jamais joué" or oeufs.get("quartier") != "soute": errors.append("ŒUFS : NOMBRE « provisoire, jamais joué », DANS LA SOUTE")
+    if not (code["oeufsMin"] == code["oeufsMax"] == oeufs.get("nombre") == c.get("oeufs", {}).get("nombre")) or code["oeufsHors"]: errors.append(f"ŒUFS : {code['oeufsMin']} À {code['oeufsMax']} POSÉS SUR MILLE GRAINES, LE REGISTRE EN DÉCLARE {oeufs.get('nombre')} ; {code['oeufsHors']} HORS DU SOL DE LA SOUTE")
+    formes = data.get("formes", {})
+    if formes.get("ids") != code["formes3"] or formes.get("liens") != code["liens"] or formes.get("cadre") != "creation": errors.append("FORMES : HABILLAGE, CONTRAT, SANS FIN ; LIENS DU CODE ; CADRE « Création du jeu »")
+    ct, live = data.get("contrat", {}), code["contrat"]
+    if any(ct.get(k) != live.get(k) for k in ("id", "moteur", "lieu", "label", "cadre", "horde")) or ct.get("records", {}).get("cle") != code["cle"]: errors.append("CONTRAT DISTINCT : REGISTRE ET CODE DIFFÈRENT")
+    if code["hordeF86"] is not True or code["contratMoteur"] is not False or live.get("moteur") != "mission_survival": errors.append("CONTRAT DISTINCT : HORDE D'ALIENS (1986), ENROBAGE DE mission_survival, AUCUNE ENTRÉE DANS MISSION_DEFS")
+    if "aucun chiffre de règle" not in ct.get("chiffres", "") or not ct.get("limite"): errors.append("CONTRAT DISTINCT : AUCUN CHIFFRE DE RÈGLE, LIMITE DÉCLARÉE")
+    sf = data.get("sans_fin", {})
+    if sf.get("id") != code["sansFin"]["id"] or sf.get("mission") != code["sansFin"]["mission"] or code["sansFin"]["regle"] is not True: errors.append("CARTE SANS FIN : REGISTRE ET CODE DIFFÈRENT, OU RÈGLE DE PALIERS PROPRE")
+    if code["six"] != 6 or code["dansSix"]: errors.append("CARTE SANS FIN : LA LISTE DE cartes-sans-fin-v142.mjs GARDE SES SIX ENTRÉES")
 
 # ---- Crochets : présents dans les fichiers annoncés, une ligne dans le moteur, la sauvegarde et la vue ----
-ATTENDUS = {"prototype/core.mjs", "prototype/save.mjs", "prototype/view.mjs", "prototype/quartiers-v144.mjs", "prototype/quartiers-art-v144.mjs", "prototype/accueil.html"}
+ATTENDUS = {"prototype/core.mjs", "prototype/save.mjs", "prototype/view.mjs", "prototype/quartiers-v144.mjs", "prototype/quartiers-art-v144.mjs", "prototype/accueil.html", "prototype/mission-frame.mjs"}
 if set(data.get("hooks", {})) != ATTENDUS: errors.append("CROCHETS : FICHIERS INATTENDUS")
 for path, needles in data.get("hooks", {}).items():
     text = (ROOT / path).read_text(encoding="utf8") if (ROOT / path).is_file() else ""
@@ -135,6 +158,13 @@ for path, needles in data.get("hooks", {}).items():
 for path in ("prototype/core.mjs", "prototype/view.mjs", "prototype/save.mjs"):
     text = (ROOT / path).read_text(encoding="utf8")
     if len([l for l in text.splitlines() if re.search(r"quartiers-derelict-v144|[qQ]uartiersDerelict", l)]) != 1: errors.append(f"{path} : UNE SEULE LIGNE DE CROCHET ATTENDUE POUR LE DERELICT")
+
+# ---- Les nouveaux identifiants ne sont dans aucun registre antérieur ; le module des formes ne tire pas ----
+for path in list((ROOT / "data").glob("prototype-v*.json")) + [ROOT / "data/content-cartes-sans-fin.v142.json", ROOT / "prototype/franchise-roster.mjs", ROOT / "prototype/film-sectors.mjs", ROOT / "prototype/cartes-sans-fin-v142.mjs"]:
+    if re.search(r"mission_survival_derelict|sans_fin_derelict", path.read_text(encoding="utf8")): errors.append(f"{path.name} : REGISTRE OU MODULE ANTÉRIEUR MODIFIÉ")
+formes_module = (ROOT / "prototype/derelict-formes-v144.mjs").read_text(encoding="utf8")
+if re.search(r"\bs\.rng\b|\brun\.rng\b|Math\.random|Date\.now", re.sub(r"^\s*//.*$", "", formes_module, flags=re.M)): errors.append("MODULE DES FORMES : TIRAGE INTERDIT")
+if "derelictOeufs" not in (ROOT / "prototype/quartiers-derelict-v144.mjs").read_text(encoding="utf8"): errors.append("MODULE : ŒUFS DE LA SOUTE ATTENDUS")
 
 # ---- Déterminisme et contenu ----------------------------------------------------------------------------
 module = (ROOT / "prototype/quartiers-derelict-v144.mjs").read_text(encoding="utf8")
@@ -147,11 +177,11 @@ for needle in ("seed <= 1000", "derelictDeRepli()", "ancienne sauvegarde", "rest
                "poche isolée", "sans deux sorties", "pas de chemin du noyau à l'extraction", "plan=ancien", "lieu=derelict", "ouverture des sas dans 30 s",
                "quartier ouvert non relié au noyau", "descripteur de terrain refusé", "la salle du pilote garde un passage unique", "ni porte, ni générateur, ni conduite sur le Derelict",
                "l'épave est éteinte, l'extérieur éclairé", "cuve hors du point de pose", "commande de sas hors d'un quartier précédent", "commande de sas mal placée",
-               "moins de deux sas pour un quartier", "casier hors du sol de son quartier", "cinq quartiers attendus", "terrain: true", "défi quotidien", "Survie de quinze minutes"):
+               "moins de deux sas pour un quartier", "casier hors du sol de son quartier", "cinq quartiers attendus", "terrain: true", "défi quotidien", "Survie de quinze minutes", "œufs repérés", "derelictOeufs(", "ouvrirDerelictSansFin(", "cloreDerelictSansFin(", "derelictEnregistrer(", "Création du jeu"):
     if needle not in tests: errors.append(f"TESTS : « {needle} » NON COUVERT")
 
 if errors:
     print("\n".join(errors)); sys.exit(1)
 print(f"PASS level quartiers derelict v1.44 : Survie sur le Derelict en {len(qs)} quartiers ({c['cols']} × {c['rows']}), contrat {c['contrat']}, "
       f"ouverture à {', '.join(str(m) + ':00' for m in values['minutes'])} ou par commande de sas, {total} plans valides (0 repli), "
-      f"ni porte ni générateur ni conduite, épave éteinte, toutes valeurs PROVISOIRES ; visuel BLOCKOUT ; rien vu en navigateur")
+      f"ni porte ni générateur ni conduite, épave éteinte, {data['oeufs']['nombre']} œufs dans la soute, trois formes (habillage, contrat distinct, carte sans fin hors de la liste à six), toutes valeurs PROVISOIRES ; visuel BLOCKOUT ; rien vu en navigateur")

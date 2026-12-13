@@ -25,7 +25,9 @@ export const ART = Object.freeze({
   hudGauche: Object.freeze([470, 160]), hudDroite: Object.freeze([150, 145]), hudBas: 120,
   // Plaque de quartier, en pixels d'écran : bord haut, marge avec les zones du HUD, hauteur.
   plaqueHaut: 10, plaqueMarge: 12, plaqueHauteur: 34,
-  contour: "rgba(150,176,186,.26)" // contour des murs sous le voile d'un quartier éteint
+  contour: "rgba(150,176,186,.26)", // contour des murs sous le voile d'un quartier éteint
+  contourCoque: "rgba(206,196,236,.62)", // même contour dans l'épave : fond et sol y sont presque noirs, le trait porte seul la forme
+  lueurCoque: "rgba(150,140,190,.16)" // halo large sous le trait de la coque
 });
 
 // ---- Hachage dérivé de la graine -------------------------------------------------------------------------
@@ -346,6 +348,14 @@ export function dessinerLibelleGeste(ctx, s, r, texte, refus = false) {
   ctx.restore();
 }
 
+// Habillage (`art`) du quartier où se tient le pilote, d'après les quartiers notés par la vue du monde ; null sinon.
+export function habillageDuPilote(s) {
+  const defs = plaques.get(s);
+  if (!defs) return null;
+  const q = quartierDuPilote(defs, s.p), def = typeof q === "number" ? defs[q] : q;
+  return def?.art ?? null;
+}
+
 // ---- Voile d'un quartier éteint ---------------------------------------------------------------------------
 // En coordonnées de l'écran : voile percé d'un disque autour du joueur, puis contour des murs hors du disque
 // pour que couloirs et salles restent devinables.
@@ -358,12 +368,15 @@ export function dessinerVoile(ctx, s, rayon, opacite, ox, oy, W, H) {
   const g = s.grid, C = colonnesDe(g), R = g.length / C;
   const x0 = Math.max(0, Math.floor(ox / TILE)), y0 = Math.max(0, Math.floor(oy / TILE)), x1 = Math.min(C - 1, Math.ceil((ox + W) / TILE)), y1 = Math.min(R - 1, Math.ceil((oy + H) / TILE));
   const loin = (a, b) => Math.hypot(a - x, b - y) > rayon;
-  ctx.strokeStyle = ART.contour; ctx.lineWidth = 2; ctx.beginPath();
+  // Dans l'épave (habillage « coque »), le trait de Hadley ne suffit pas : fond et sol sont presque noirs sous le voile.
+  const coque = habillageDuPilote(s) === "coque";
+  ctx.strokeStyle = coque ? ART.contourCoque : ART.contour; ctx.lineWidth = 2; ctx.beginPath();
   for (let j = y0; j < y1; j++) for (let i = x0; i < x1; i++) {
     const v = g[j * C + i], px = (i + 1) * TILE - ox, py = (j + 1) * TILE - oy;
     if (v !== g[j * C + i + 1] && loin(px, py - TILE / 2)) { ctx.moveTo(px, py - TILE); ctx.lineTo(px, py); }
     if (v !== g[(j + 1) * C + i] && loin(px - TILE / 2, py)) { ctx.moveTo(px - TILE, py); ctx.lineTo(px, py); }
   }
+  if (coque) { ctx.save(); ctx.strokeStyle = ART.lueurCoque; ctx.lineWidth = 8; ctx.stroke(); ctx.restore(); }
   ctx.stroke();
   ctx.restore();
 }

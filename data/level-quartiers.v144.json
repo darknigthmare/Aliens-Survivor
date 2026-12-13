@@ -51,7 +51,7 @@
       "quartiersGrille(s)",
       "quartiersApparitions(s)",
       "quartiersInstaller(s)",
-      "quartiersStep(s,{event,clearLine,restoreGrid})",
+      "quartiersStep(s,{event,clearLine,restoreGrid,addEnemy})",
       "colonnesDe(grid)"
     ],
     "prototype/save.mjs": [

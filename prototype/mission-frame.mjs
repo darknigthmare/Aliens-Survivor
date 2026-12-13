@@ -32,7 +32,9 @@ const HADLEY_WORLDS = new Set(["hadley", "hadley-horde"]);
 
 // mission : identifiant de contrat ; world : identifiant de monde ; campaign : campagne de Hadley.
 // Retourne null quand aucun cadre n'est décidé (par exemple le Transit de Sévastopol, G14).
-export function missionFrame({mission = null, world = null, campaign = false} = {}) {
+// lieu : « derelict » pour une partie jouée sur le plan du Derelict (v1.44, décision 62) : cadre « Création du jeu ».
+export function missionFrame({mission = null, world = null, campaign = false, lieu = null} = {}) {
+  if (lieu === "derelict") return FRAMES.creation;
   if (typeof world === "string" && world) {
     if (/^apres-[1-4]$/.test(world)) return FRAMES.after;
     if (!HADLEY_WORLDS.has(world)) return FRAMES.simulation;
@@ -47,7 +49,7 @@ export function missionFrame({mission = null, world = null, campaign = false} = 
 // Cadre d'un lien du menu (« ?contrat= » ou « ?monde= », avec « campagne=1 »).
 export function frameOfLink(search) {
   const q = search instanceof URLSearchParams ? search : new URLSearchParams(search);
-  if (q.get("lieu") === "derelict" && q.get("contrat") === "mission_survival" && q.get("plan") !== "ancien") return FRAMES.creation; // Survie du Derelict (v1.44)
+  if (((q.get("lieu") === "derelict" && q.get("contrat") === "mission_survival") || q.get("contrat") === "mission_survival_derelict") && q.get("plan") !== "ancien") return FRAMES.creation; // Survie du Derelict, trois formes (v1.44)
   return missionFrame({mission: q.get("contrat"), world: q.get("monde"), campaign: q.get("campagne") === "1"});
 }
 

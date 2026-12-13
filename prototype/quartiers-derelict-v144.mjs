@@ -52,6 +52,7 @@ const geler = v => { if (v && typeof v === "object" && !Object.isFrozen(v) && !A
 
 export const DERELICT_MISSION = "mission_survival"; // contrat habillé : la Survie de LV-426
 export const DERELICT_LIEU = "derelict";
+export const DERELICT_CONTRAT_ID = "mission_survival_derelict"; // contrat distinct (derelict-formes-v144.mjs) : enrobe DERELICT_MISSION
 export const DERELICT_CANAL = "LV-426 / Derelict · Survie"; // bandeau du HUD : nomme le lieu
 
 export const QUARTIERS_DERELICT = Object.freeze({
@@ -75,7 +76,7 @@ const DEFS = geler([
   {id: "abords", nom: "Abords de l’épave", grammaire: "exterieur", art: "roche", cases: [32, 3, 30, 82], obstacles: [8, 4], bouches: 3, cuves: 0},
   {id: "galeries", nom: "Entrée et galeries", grammaire: "epave", art: "coque", cases: [65, 3, 34, 46], bouches: 3},
   {id: "pilote", nom: "Salle du pilote", grammaire: "epave", art: "coque", cases: [102, 3, 23, 46], bouches: 2},
-  {id: "soute", nom: "Soute aux œufs", grammaire: "epave", art: "coque", cases: [65, 52, 60, 33], bouches: 4, colonnes: [5, 4]}
+  {id: "soute", nom: "Soute aux œufs", grammaire: "epave", art: "coque", cases: [65, 52, 60, 33], bouches: 4, colonnes: [5, 4], oeufs: 8} // oeufs : chiffre de plan, provisoire, jamais joué
 ]);
 // Sas : trois cases, dans la bande de mur de trois cases entre deux quartiers ; commande du côté déjà ouvert,
 // deux cases avant le sas. À l'extérieur, un « sas » est un passage entre deux crêtes ; dans la coque, une brèche.
@@ -107,6 +108,7 @@ export function derelictFiche() {
     sas: SAS.map(a => ({ouvre: DEFS[a.quartier].id, cases: [...a.cases], commande: [...a.commande]})),
     appui: {...APPUI, socle: [...APPUI.socle]},
     formes: {galeries: GALERIES, pilote: PILOTE, soute: SOUTE},
+    oeufs: {quartier: DEFS[4].id, type: "egg", nombre: DEFS[4].oeufs, salles: ["couvoir", "grande"]},
     ouvertures: {survieMinutes: [...QUARTIERS_DERELICT.minutes]}};
 }
 
@@ -284,6 +286,32 @@ export function derelictPlan(seed) {
   return plan;
 }
 
+// ---- Œufs de la soute (décision 64) -----------------------------------------------------------------------
+// Posés à l'ouverture de la soute, dans le couvoir et la grande salle. Type d'ennemi « egg » du moteur, avec ses
+// chiffres (points de vie, éclosion à l'approche) : rien n'est créé ici, sauf leur nombre (DEFS[4].oeufs,
+// provisoire, jamais joué). Positions tirées d'un générateur dérivé de la graine, propre aux œufs : ni le
+// générateur du plan ni celui de la partie ne sont lus. Une case d'œuf est du sol de la soute entouré de sol,
+// à deux cases au moins d'une bouche, d'un casier et d'un autre œuf.
+const oeufsDesPlans = new WeakMap();
+export function derelictOeufs(plan) {
+  let pris = oeufsDesPlans.get(plan);
+  if (pris) return pris;
+  const {base, zone, cols: C} = plan, k = DEFS.length - 1, loin = (a, b, n) => Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1])) >= n;
+  const occupe = [...plan.terrain.bouches.map(b => [b.x, b.y]), ...plan.casiers.map(c => [c[1], c[2]])];
+  const libre = (x, y) => { for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { const n = (y + j) * C + x + i; if (!base[n] || zone[n] !== k + 1) return false; } return true; };
+  const candidats = [];
+  for (const [cx, cy, rx, ry] of [SOUTE.couvoir, SOUTE.grande])
+    for (let y = cy - ry + 1; y < cy + ry; y++) for (let x = cx - rx + 1; x < cx + rx; x++)
+      if (((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 < 1 && libre(x, y) && occupe.every(o => loin(o, [x, y], 2))) candidats.push([x, y]);
+  const tirer = generateur(quartiersGraine(((plan.graine ?? 0) ^ 0x0e0f50de) >>> 0, 0));
+  for (let n = candidats.length - 1; n > 0; n--) { const m = Math.floor(tirer() * (n + 1)); [candidats[n], candidats[m]] = [candidats[m], candidats[n]]; }
+  const cases = [];
+  for (const t of candidats) { if (cases.length >= DEFS[k].oeufs) break; if (cases.every(o => loin(o, t, 2))) cases.push(t); }
+  pris = Object.freeze(cases.map(t => Object.freeze(centre(t))));
+  oeufsDesPlans.set(plan, pris);
+  return pris;
+}
+
 // ---- État d'une partie : {revision, ouverts, tenue, lieu: "derelict"} ------------------------------------
 let parDefaut = false;
 // La vue appelle activerQuartiersDerelict(true) quand l'adresse le demande. Les tests et les preuves restent sans.
@@ -304,7 +332,7 @@ function creer(seed, missionId, options = {}) {
 function pas(s, api) {
   if (!porte(s)) return false;
   const q = s.quartiers, plan = derelictPlan(s.seed), seuil = QUARTIERS_DERELICT.commandeSecondes * TICK;
-  let change = false;
+  let change = false, soute = false;
   for (let k = 0; k < NOMBRE; k++) {
     if (q.ouverts[k]) continue;
     const at = ouvertureTick(s, k), nom = DEFS[k + 1].nom;
@@ -315,8 +343,14 @@ function pas(s, api) {
     q.ouverts[k] = true; q.tenue[k] = 0; change = true;
     terrainOuvrirQuartier(s, DEFS[k + 1].id); // sans effet si la partie n'a pas le terrain utilisable
     api.event(s, "Sas ouverts : " + nom + ". Nouvelles brèches actives.");
+    if (k + 1 === DEFS.length - 1) soute = true;
   }
   if (change) api.restoreGrid(s);
+  if (soute && api.addEnemy) { // la soute vient de s'ouvrir, sa grille est rétablie : ses œufs sont déjà là (décision 64)
+    let poses = 0;
+    for (const o of derelictOeufs(plan)) if (api.addEnemy(s, "egg", o.x, o.y)) poses++;
+    if (poses) api.event(s, "Soute : " + poses + " œufs repérés.");
+  }
   return true;
 }
 
@@ -347,7 +381,7 @@ etendreQuartiers({admet: (m, d) => m === DERELICT_MISSION && d?.quartiers?.lieu 
 
 // Activation par la vue : seulement avec &lieu=derelict dans l'adresse, et jamais avec &plan=ancien.
 export function activerQuartiersDerelictVue(loc = globalThis.location) {
-  const p = new URLSearchParams(loc?.search ?? ""), actif = p.get("lieu") === DERELICT_LIEU && p.get("plan") !== "ancien";
+  const p = new URLSearchParams(loc?.search ?? ""), actif = (p.get("lieu") === DERELICT_LIEU || p.get("contrat") === DERELICT_CONTRAT_ID) && p.get("plan") !== "ancien"; // habillage, sans fin, ou contrat distinct
   activerQuartiersDerelict(actif);
   return actif;
 }

@@ -26,6 +26,7 @@ import {f44Contact,deferredChest} from "./core.mjs";
 import {drawF44Reticle} from "./rain.mjs";
 import {fillCrewSelect, COLONIAL_CREW} from "./smartgun-crew.mjs";
 import {missionFrame,frameBanner} from "./mission-frame.mjs";
+import {derelictForme,derelictContratMoteur,derelictLieu,derelictTitre,derelictBriefing,derelictSansFinDuLien,DERELICT_SANS_FIN,ouvrirDerelictSansFin,cloreDerelictSansFin,derelictBilan,derelictGuide,derelictEnregistrer} from "./derelict-formes-v144.mjs";const derelictFormeVue=derelictForme(location.search); // v1.44 : trois formes de la Survie du Derelict
 import {carteDuLien,ouvrirSansFin,avancerSansFin,abandonnerSansFin,cloreSansFin,bilanSansFin,guideSansFin,etiquetteSansFin} from "./cartes-sans-fin-v142.mjs";
 import {crewDisplayName,filmHero} from "./era-labels.mjs";
 import {BATON,SEEGSON_MISSION,SEEGSON_UPGRADES,batonDelay,stationGoal,stationInstruction} from "./seegson-contract.mjs";
@@ -124,8 +125,8 @@ function startDaily(date){
 }
 function settle(){
   if(densityBench)return; // A debug stress scene never grants credits, unlocks or Dossiers.
-  settledRun=s;
-  if(enSansFin()){sansFinBilan=bilanSansFin(cloreSansFin(sansFin,storage??{getItem:()=>null,setItem(){throw new Error("stockage indisponible");}}),sansFin.variante);runReport.textContent=sansFinBilan.resume;return;}
+  settledRun=s;derelictEnregistrer(storage,s,enSansFin()?null:derelictFormeVue);
+  if(enSansFin()){sansFinBilan=derelictBilan(sansFin.variante,bilanSansFin((sansFin.variante===DERELICT_SANS_FIN?cloreDerelictSansFin:cloreSansFin)(sansFin,storage??{getItem:()=>null,setItem(){throw new Error("stockage indisponible");}}),sansFin.variante));runReport.textContent=sansFinBilan.resume;return;}
   const result=settleRun(profile,s);
   if (!result) {runReport.textContent="Résultat déjà enregistré sur ce profil.";return;}
   persistProfile();
@@ -160,7 +161,7 @@ const eggSprites = loadEggSprites();
 const facehuggerSprites = loadFacehuggerSprites();
 const canvas=document.querySelector("#game"),ctx=canvas.getContext("2d"),hud=document.querySelector("#hud"),status=document.querySelector("#status"),choices=document.querySelector("#choices");
 const entryParams=new URLSearchParams(location.search);
-const rawContract=entryParams.get("contrat");
+const rawContract=derelictContratMoteur(entryParams.get("contrat"));
 const modeLocked=id=>!missionAccess(profile,id).allowed;
 // Historical runs are decoded before applying the new gates; only their saved kit
 // may use the compatibility permission. New deployments always pass without run.
@@ -186,8 +187,8 @@ if (densityBench) { const {benchRun}=await import("./density-bench.mjs"); s=benc
 // vaut que pour sa propre partie : tout autre déploiement redevient un contrat ordinaire.
 let sansFin=null,sansFinBilan=null;
 const enSansFin=()=>sansFin?.run===s;
-function armerSansFin(){sansFinBilan=null;sansFin=ouvrirSansFin(s,sansFin?.variante??carteDuLien(entryParams));}
-if(!entryRun&&!densityBench&&carteDuLien(entryParams)?.mission===requestedContract)armerSansFin();
+function armerSansFin(){sansFinBilan=null;const v=sansFin?.variante??carteDuLien(entryParams)??derelictSansFinDuLien(entryParams);sansFin=v===DERELICT_SANS_FIN?ouvrirDerelictSansFin(s):ouvrirSansFin(s,v);}
+if(!entryRun&&!densityBench&&(carteDuLien(entryParams)??derelictSansFinDuLien(entryParams))?.mission===requestedContract&&(carteDuLien(entryParams)||derelictLieu(s)))armerSansFin();
 if(entryRun){
   s=entryRun;if(s.state==="run")s.paused=true;
   document.querySelector("#save-status").textContent="Partie restaurée.";
@@ -243,12 +244,12 @@ function timecode(ticks) {
 }
 function refreshAssignment() {
   const id=missionSelect.value;
-  const brief=document.querySelector('[data-briefing="'+id+'"]').textContent;
+  const brief=derelictBriefing(id===s.missionId&&derelictLieu(s)?derelictFormeVue:null)??document.querySelector('[data-briefing="'+id+'"]').textContent;
   // BL-LORE-01/05 : le cadre de la mission précède le résumé du contrat.
-  const banner=frameBanner(missionFrame({mission:id}),id);
+  const banner=frameBanner(missionFrame({mission:id,lieu:id===s.missionId?derelictLieu(s):null}),id);
   write(element("assignment-summary"),(banner?"["+banner+"] ":"")+brief.slice(brief.indexOf("·")+1).trim());
   showScene(id);
-  write(instruments["console-operation"],MISSION_DEFS[id].label);
+  write(instruments["console-operation"],(id===s.missionId?derelictTitre(s,derelictFormeVue):null)??MISSION_DEFS[id].label);
 }
 function showScene(id) {
   const scene=id===SEEGSON_MISSION ? stationScene : isQueenSite(id) ? queenScene : defaultScene;
@@ -948,7 +949,7 @@ function render(){
   const station=s.missionId===SEEGSON_MISSION;
   if (displayedMission !== s.missionId || displayedDifficulty !== s.difficulty || displayedSansFin !== enSansFin()) {
     displayedMission = s.missionId;displayedDifficulty=s.difficulty;displayedSansFin=enSansFin();
-    const contractTitle=titreContrat(MISSION_DEFS[s.missionId].label,enSansFin()?sansFin.variante:null);
+    const contractTitle=derelictTitre(s,derelictFormeVue)??titreContrat(MISSION_DEFS[s.missionId].label,enSansFin()?sansFin.variante:null);
     lureButton.hidden=lureControls.hidden=!s.noisemaker;
     medicalButton.hidden=medicalControls.hidden=!s.fieldCase;
     write(instruments["contract-name"],contractTitle+(difficultySupported(s.missionId)?" · "+difficultyOf(s).label:""));
@@ -1195,7 +1196,7 @@ function render(){
   }
   const batonReady=station && (s.station.batonAt<0 || s.tick-s.station.batonAt>=batonDelay);
   updateInstruments(batonReady,t);
-  const guide=enSansFin()?guideSansFin(sansFin):survivalGuide(s);
+  const guide=enSansFin()?derelictGuide(sansFin.variante,guideSansFin(sansFin)):survivalGuide(s);
   updateSurvivalGuide(guide);
   if(consoleScreen==="log"){
     const h=station ? [
