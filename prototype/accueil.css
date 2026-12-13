@@ -18,7 +18,7 @@ body {
   margin:0;
 }
 
-button,a,input {
+button,a,input,select {
   font:inherit;
 }
 
@@ -36,7 +36,7 @@ button {
   color:inherit;
 }
 
-button:focus-visible,a:focus-visible,input:focus-visible {
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {
   outline:3px solid var(--lime);
   outline-offset:5px;
 }
@@ -48,6 +48,35 @@ button {
 
 button:hover,a:hover {
   color:var(--lime);
+}
+
+label[for^="mission-view"] {
+  display:block;
+  margin:12px 0 6px;
+  font:600 11px/1.5 "IBM Plex Mono",Consolas,monospace;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+[data-mission-view] {
+  display:block;
+  width:min(100%,360px);
+  min-height:44px;
+  padding:10px 14px;
+  border:1px solid var(--rule);
+  border-radius:2px;
+  color:var(--paper);
+  background:#111a1bed;
+  font-size:15px;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+[data-mission-view]:hover {border-color:var(--lime)}
+[data-view-status] {
+  max-width:48ch;
+  margin:7px 0 16px;
+  color:var(--muted);
+  font:12px/1.45 "IBM Plex Mono",Consolas,monospace;
 }
 
 

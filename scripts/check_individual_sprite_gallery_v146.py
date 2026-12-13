@@ -71,7 +71,7 @@ def main():
                         page.wait_for_function("([id,size])=>document.querySelector('#inspection-status').textContent.startsWith(id+' · image chargée')&&document.querySelector('#file-size').textContent===size", arg=[entry["id"], dimensions])
                         href = page.locator("#source-link").get_attribute("href")
                         assert href.endswith("/" + entry["path"]), href
-                        assert page.locator("#projection").inner_text() == entry["projection"]
+                        assert page.locator("#projection").get_attribute("data-projection") == entry["projection"]
                         inspected.append({"id": entry["id"], "dimensions": entry["dimensions"], "path": entry["path"]})
                     page.locator("#heading").evaluate("el=>{el.value='180';el.dispatchEvent(new Event('input',{bubbles:true}));}")
                     assert page.locator("#heading-label").inner_text() == "180°"

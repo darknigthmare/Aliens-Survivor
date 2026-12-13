@@ -1,8 +1,10 @@
 import {INDIVIDUAL_SPRITES,INDIVIDUAL_SPRITE_BATCHES} from "./individual-sprite-registry-current.mjs";
-import {loadIndividualSprite,individualSpriteReady,drawIndividualResource} from "./individual-sprites-v145.mjs";
+import {loadIndividualSprite,individualSpriteReady,drawIndividualResource,individualViewCoverage} from "./individual-sprites-v145.mjs";
 
 const $ = id => document.getElementById(id);
 const select = $("sprite"), category = $("category"), batch = $("batch"), canvas = $("specimen"), sheet = $("contact-sheet");
+const viewFilter=$("view-filter");
+for(const id of Object.keys(INDIVIDUAL_SPRITE_BATCHES).sort((a,b)=>b-a))batch.add(new Option("V1."+id.slice(1),id));
 const entries = Object.entries(INDIVIDUAL_SPRITES);
 const name = (id,e) => e.label ?? e.name ?? id.replace(/^fr_|^pnj_|^weapon_/, "").replaceAll("_", " ");
 let pending = 0;
@@ -24,40 +26,61 @@ function anchor(ctx,x,y) {
 function paint() {
   cancelAnimationFrame(pending); pending=0;
   const id=select.value, e=INDIVIDUAL_SPRITES[id], main=prepare(canvas), small=prepare(sheet);
-  if (!e) { $("specimen-name").textContent="Aucun sprite dans cette famille";$("inspection-status").textContent="Le catalogue ne contient pas encore d’export pour cette sélection.";return; }
-  const resource=loadIndividualSprite(id), ready=individualSpriteReady(resource), heading=Number($("heading").value)*Math.PI/180;
-  $("specimen-name").textContent=name(id,e); $("zoom-label").textContent="×"+$("zoom").value; $("heading-label").textContent=$("heading").value+"°";
-  $("catalog-count").textContent=entries.length+" entrées";$("projection").textContent=e.projection??"à confirmer";
+  if (!e) {
+    $("specimen-name").textContent="Aucun sprite dans cette famille";$("inspection-status").textContent="Le catalogue ne contient pas encore d’export pour cette sélection.";
+    for(const field of ["file-size","projection","runtime-use","source-work","pose-caption"])$(field).textContent="—";
+    $("projection").dataset.projection="missing";$("view-coverage").textContent="Aucun fichier pour les filtres choisis. Le secours tactique reste utilisé en mission.";
+    $("source-link").removeAttribute("href");$("heading").disabled=true;return;
+  }
+  const oblique=["three-quarter","high-oblique"].includes(e.projection),direction=$("heading");
+  direction.disabled=oblique&&!e.mirrorSafe;direction.max=oblique?"180":"315";direction.step=oblique?"180":"45";
+  if(oblique)direction.value=e.mirrorSafe&&Number(direction.value)>=180?"180":"0";
+  const resource=loadIndividualSprite(id), ready=individualSpriteReady(resource), heading=Number(direction.value)*Math.PI/180;
+  $("specimen-name").textContent=name(id,e); $("zoom-label").textContent="×"+$("zoom").value; $("heading-label").textContent=oblique?(Number(direction.value)===180?"Miroir horizontal autorisé":"Pose dessinée · est"):direction.value+"°";
+  $("catalog-count").textContent=entries.length+" entrées · "+new Set(entries.map(([,e])=>String(e.src))).size+" fichiers · "+new Set(entries.map(([id,e])=>e.subjectId??id)).size+" sujets";
+  $("projection").textContent=oblique?"Trois quarts · "+(Number.isFinite(e.cameraElevation)?e.cameraElevation+"° au-dessus du sol":"angle non mesuré"):e.projection==="topdown"?"Zénithale":e.projection??"à confirmer";
+  const coverage=individualViewCoverage(e.subjectId??id);
+  $("projection").dataset.projection=e.projection??"unknown";
+  $("view-coverage").textContent="Zénithale : "+(coverage.topdown?"fichier disponible":"absente · secours tactique")+". Trois quarts : "+(coverage.threeQuarter?"fichier disponible":"absente · secours tactique")+". "+(oblique?"Une pose latérale dessinée, sans direction nord/sud ni marche complète.":"Les orientations affichées proviennent d’une seule image.");
   $("source-work").textContent=e.sourceWork??e.work??e.source??e.origin??"voir la fiche de production";
   $("pose-caption").textContent=e.displayOnly?"Modèle d’inspection":"Pose initiale";
   const uses={briefing:"Illustration du briefing du Derelict",authored_film_renderer:"Cycles de créature dédiés dans le jeu",existing_animated_weapon:"Galerie · couches d’arme animées existantes en jeu",gallery_existing_mount:"Galerie · engin monté existant en jeu",gallery_existing_effect:"Galerie · effet au sol existant en jeu"};
   $("runtime-use").textContent=uses[e.runtimeUse]??(e.displayOnly?"Galerie d’inspection":e.category==="prop"?"Décor ou objet raccordé":"Rendu raccordé · animations à compléter");
   $("source-link").href=e.src;$("file-size").textContent=ready?resource.image.naturalWidth+" × "+resource.image.naturalHeight+" px":"—";
   $("inspection-status").textContent=id+" · "+(ready?"image chargée · ancrage et ratio conservés":resource?.failed?"chargement impossible · le jeu conserve son rendu de secours":"chargement de l’image…");
-  const x=main.width*.5,y=main.height*.55;
-  drawIndividualResource(main.ctx,resource,{x,y,heading,width:Math.min(baseWidth(e)*Number($("zoom").value),main.width*.75)});
+  const aspect=ready?resource.image.naturalHeight/resource.image.naturalWidth:1,anchorY=e.anchor?.[1]??.5,sideExtent=Math.max(e.anchor?.[0]??.5,1-(e.anchor?.[0]??.5));
+  const room=(height,y)=>Math.min(y/Math.max(.01,anchorY),(height-y)/Math.max(.01,1-anchorY))/aspect;
+  const x=main.width*.5,y=main.height*(oblique?.82:.55);
+  const previewWidth=Math.min(baseWidth(e)*Number($("zoom").value),main.width*.75,main.width*.47/sideExtent,room(main.height,y)*.94);
+  $("zoom-label").textContent="×"+Number((previewWidth/baseWidth(e)).toFixed(2));
+  drawIndividualResource(main.ctx,resource,{x,y,heading,width:previewWidth});
   if ($("show-pivot").checked) anchor(main.ctx,x,y);
   small.ctx.font="11px monospace";small.ctx.textAlign="center";small.ctx.fillStyle="#cfdfca";
-  for (const [i,multiple] of [1,1.5,2].entries()) {
-    const px=small.width*(i+.5)/3,py=small.height*.56;
-    small.ctx.fillText("×"+multiple,px,17);drawIndividualResource(small.ctx,resource,{x:px,y:py,heading,width:baseWidth(e)*multiple});
+  const py=small.height*(oblique?.85:.56),maxMultiple=Math.min(2,(small.width/6-7)/sideExtent/baseWidth(e),room(small.height-20,py-20)/baseWidth(e)*.94);
+  for (const [i,multiple] of [maxMultiple*.5,maxMultiple*.75,maxMultiple].entries()) {
+    const px=small.width*(i+.5)/3;
+    small.ctx.fillText("×"+Number(multiple.toFixed(2)),px,17);drawIndividualResource(small.ctx,resource,{x:px,y:py,heading,width:baseWidth(e)*multiple});
     if ($("show-pivot").checked) anchor(small.ctx,px,py);
   }
   if (resource && !ready && !resource.failed) pending=requestAnimationFrame(paint);
 }
 function populate(preferred) {
+  const preferredSubject=INDIVIDUAL_SPRITES[preferred]?.subjectId??preferred;
   select.replaceChildren();
-  for (const [id,e] of entries.filter(([id,e])=>(category.value==="all"||e.category===category.value)&&(batch.value==="all"||Object.hasOwn(INDIVIDUAL_SPRITE_BATCHES[batch.value],id)))) select.add(new Option(name(id,e),id));
+  for (const [id,e] of entries.filter(([id,e])=>(category.value==="all"||e.category===category.value)&&(batch.value==="all"||Object.hasOwn(INDIVIDUAL_SPRITE_BATCHES[batch.value]??{},id))&&(viewFilter.value==="all"||(e.projection==="high-oblique"?"three-quarter":e.projection)===viewFilter.value))) select.add(new Option(name(id,e)+" · "+(e.projection==="topdown"?"zénithale":"3/4"),id));
   if ([...select.options].some(o=>o.value===preferred)) select.value=preferred;
+  else {const sameSubject=[...select.options].find(o=>(INDIVIDUAL_SPRITES[o.value].subjectId??o.value)===preferredSubject);if(sameSubject)select.value=sameSubject.value;}
   $("previous").disabled=$("next").disabled=!select.options.length;
   paint();
 }
 function move(delta) { if (!select.options.length)return;select.selectedIndex=(select.selectedIndex+delta+select.options.length)%select.options.length;paint(); }
 category.addEventListener("change",()=>populate(select.value));select.addEventListener("change",paint);
 batch.addEventListener("change",()=>populate(select.value));
+viewFilter.addEventListener("change",()=>populate(select.value));
 for (const id of ["zoom","heading","show-pivot"]) $(id).addEventListener("input",paint);
 $("previous").onclick=()=>move(-1);$("next").onclick=()=>move(1);
 window.addEventListener("resize",paint);
 const query = new URLSearchParams(location.search);
 if (Object.hasOwn(INDIVIDUAL_SPRITE_BATCHES,query.get("lot"))) batch.value=query.get("lot");
+if(["topdown","three-quarter"].includes(query.get("vue")))viewFilter.value=query.get("vue");
 populate(query.get("sprite"));

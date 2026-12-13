@@ -52,6 +52,7 @@
         <p class="eyebrow"><i></i><span id="mission-place">LV-426 · Processeur atmosphérique</span></p>
         <h2 id="mission-title">La chambre de la Reine</h2>
         <p class="premise" id="mission-description">Le monte-charge est votre seule issue. Rappelez la cabine avant que la Reine ne se détache de la ponte.</p>
+        <label for="mission-view-launch">Vue de la mission</label><select id="mission-view-launch" data-mission-view aria-describedby="mission-view-launch-status"><option value="topdown">Zénithale</option><option value="three-quarter">Trois quarts</option></select><p id="mission-view-launch-status" data-view-status role="status"></p>
         <div class="launch">
           <a class="primary" id="deploy" href="./index.html?contrat=mission_queen_lv426"><i class="play" aria-hidden="true"></i><span>Lancer le contrat</span></a>
           <button class="secondary" id="replay"><span aria-hidden="true">▷</span> Voir l’introduction</button>
@@ -94,6 +95,8 @@
 </dialog>
 <dialog id="settings" aria-labelledby="settings-title" class="panel">
   <div class="panel-heading"><h2 id="settings-title">Réglages</h2><button class="close" aria-label="Fermer les réglages" data-close>×</button></div>
+  <label for="mission-view-menu">Vue de la mission</label><select id="mission-view-menu" data-mission-view aria-describedby="mission-view-menu-status"><option value="topdown">Zénithale</option><option value="three-quarter">Trois quarts</option></select>
+  <p id="mission-view-menu-status" data-view-status role="status"></p>
   <label class="setting" for="volume"><span>Volume des effets</span><output id="volume-value" for="volume">65 %</output></label>
   <input id="volume" type="range" min="0" max="100" step="5" value="65">
   <label class="check"><input type="checkbox" id="reduced"> Réduire les mouvements et les effets</label>

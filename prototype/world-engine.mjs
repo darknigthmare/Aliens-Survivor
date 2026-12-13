@@ -164,6 +164,7 @@ export function beginWorld(world) {
 export function decodeWorld(text, world) {
   let s;
   try { s=JSON.parse(text); } catch { return null; }
+  if (s && Object.hasOwn(s,"viewProjection") && !["topdown","three-quarter"].includes(s.viewProjection)) return null;
   const num=Number.isFinite, point=p=>p && num(p.x) && num(p.y);
   if (!s || s.version!==1 || s.worldId!==world.id || !getZone(world,s.zone) || !point(s.player) ||
       ![s.player.heading,s.player.travelHeading,s.player.stride,s.hp,s.time,s.tick,s.cooldown,s.hurt,s.shotAt,s.kills].every(num) ||

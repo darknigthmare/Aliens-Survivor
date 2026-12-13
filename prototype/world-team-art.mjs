@@ -177,7 +177,7 @@ function assignment(ctx,m,x,y,unit){
   ctx.restore();
 }
 
-export function drawSquad(ctx,s,zone,camera,marine,reduced,transition,light){
+export function drawSquad(ctx,s,zone,camera,marine,reduced,transition,light,paintActor){
   const observer=actor(s),team=[],placed=[];
   for(const m of s.squad.members){
     if(memberLost(s,m)||s.stretcher?.patient===m.id)continue;
@@ -190,15 +190,18 @@ export function drawSquad(ctx,s,zone,camera,marine,reduced,transition,light){
     team.push(m);
     if(light)crewShadow(ctx,m,light);
   }
-  for(const m of team)drawMember(ctx,m,s,marine,camera.scale,reduced);
-  for(const m of team)memberBadge(ctx,m,camera.scale,team,observer,placed,s);
+  if(paintActor)for(const m of team)paintActor(m.y,()=>{drawMember(ctx,m,s,marine,camera.scale,reduced);memberBadge(ctx,m,camera.scale,team,observer,placed,s);});
+  else {
+    for(const m of team)drawMember(ctx,m,s,marine,camera.scale,reduced);
+    for(const m of team)memberBadge(ctx,m,camera.scale,team,observer,placed,s);
+  }
   const rescue=s.morale?.rescue;
   if(rescue){
     const target=team.find(m=>m.id===rescue.target),helper=team.find(m=>m.id===rescue.helper);
     if(!target||!helper)return;
-    ctx.save();ctx.strokeStyle="#98f1cf";ctx.lineWidth=1.8/camera.scale;
-    ctx.beginPath();ctx.arc(target.x,target.y,1.21,-Math.PI/2,TURN*(rescue.elapsed/1.5-.25));ctx.stroke();
-    ctx.restore();
+    const draw=()=>{ctx.save();ctx.strokeStyle="#98f1cf";ctx.lineWidth=1.8/camera.scale;
+      ctx.beginPath();ctx.arc(target.x,target.y,1.21,-Math.PI/2,TURN*(rescue.elapsed/1.5-.25));ctx.stroke();ctx.restore();};
+    if(paintActor)paintActor(target.y,draw);else draw();
   }
 }
 

@@ -1,3 +1,5 @@
+import {initialiseMissionView, carryMissionView, screenToWorld, screenDirectionToWorld, screenHeadingToWorld} from "./mission-projection.mjs";
+import {bindMissionViewControls, missionViewStorage} from "./mission-view-ui.mjs";
 import {readExpeditionPad,steerDialog} from "./expedition-pad.mjs";
 import {missionFrame,frameBanner,placeLabel} from "./mission-frame.mjs";
 import {bearingName,campaignReadout,civilianReadout,convoyPrompt,defensePoints,driverPrompt,emergencyReadout,energyReadout,fieldPrompt,freightReadout,loaderTarget,logisticsPoints,orderName,passageReadout,pilotInstructions,roleName,roster,squadReadout,vehicleReadout} from "./expedition-briefing.mjs";
@@ -100,6 +102,7 @@ let trackerViewer,fieldPad=null,padInUse=false,lastPaint=-Infinity;
 let saveBaseline=null, saveProblem="", storageFailed=false;
 let receipt=null,wasHolding=false,shownRecipes="",shownChests="";
 let world,s,camera,paused=false,choice="next",custom=null,points=[],lastTime=0,acc=0,lastHud=0,lastSave=0,toastUntil=0,pointer=null,mouseFire=false;
+const refreshMissionView=bindMissionViewControls({getRun:()=>s,onChange:()=>{camera=null;persist();}});
 const key=id=>"aliens-survivor-expedition-1-"+id;
 const slot=site=>campaignMode&&site===hadley?CAREER_KEY:apresMode&&site.apres?APRES_KEY:key(site.id);
 // Campagne « Après » : textes du point à tenir, à la place de ceux de la console de Hadley.
@@ -127,6 +130,7 @@ function careerAction(action,id,skill){
     action==="frontier"?advanceCareer(world,s,"frontier"):action==="free"?advanceCareer(world,s,"free"):
     action==="train"?structuredClone(s):awaitingLaunch?s:null;
   if(!next||action==="train"&&!trainMember(next,id,skill))return;
+  carryMissionView(s,next);
   if(action==="launch"&&awaitingSettings(next)&&!launchCampaign(next,id,skill))return;
   try{
     const status=writeCareer(localStorage,world,next,saveBaseline);
@@ -155,6 +159,7 @@ function apresNext(){
   if(!s.apres||saveProblem)return;
   const next=advanceApres(s);
   if(!next)return;
+  carryMissionView(s,next);
   try{
     persist();
     if(writeApres(localStorage,next,saveBaseline)!=="saved")throw Error("Invalid campaign state");
@@ -168,7 +173,7 @@ let apresShown=false;
 function apresStart(death,difficulty){
   const next=apresMode&&awaitingLaunch?beginApres({death,difficulty}):null;
   if(!next)return;
-  s=next;awaitingLaunch=false;persist();
+  s=carryMissionView(s,next);refreshMissionView();awaitingLaunch=false;persist();
   // Stockage refusé : l'écran reste ouvert, la campagne n'est pas lancée.
   if(storageFailed){awaitingLaunch=true;apresUI.error("Journal indisponible. Libérez de l’espace ou autorisez le stockage, puis réessayez.");return;}
   apresUI.panel.close();hud();
@@ -288,7 +293,11 @@ function load(worldNext,reset=false,reload=false){
   saveProblem="";saveBaseline=null;
   saveBaseline=saved.raw;
   const apresSetup=apresMode?apresLaunch(query):null;
-  s=restored||(campaignMode?startCareer(world):apresMode?beginApres(apresSetup):beginWorld(world));choice="next";custom=null;paused=false;pointer=null;acc=0;
+  const previousView=s?.viewProjection;
+  s=restored||(campaignMode?startCareer(world):apresMode?beginApres(apresSetup):beginWorld(world));
+  if(!restored&&previousView)s.viewProjection=previousView;
+  initialiseMissionView(s,{query,storage:missionViewStorage(),resumed:!!restored});refreshMissionView();
+  choice="next";custom=null;paused=false;pointer=null;acc=0;
   awaitingLaunch=campaignMode&&(saved.raw===null||awaitingSettings(restored))||
     apresMode&&!restored&&!apresSetup.direct&&(saved.raw===null||reset);
   apresShown=false;apresUI.panel.close();
@@ -1402,9 +1411,11 @@ function pollFieldPad(){
 function command(){
  const all=new Set([...keys,...touches.values()]), val=k=>Number(all.has(k));
  const x=val("right")-val("left")||fieldPad?.x||0,y=val("down")-val("up")||fieldPad?.y||0,p=actor(s);
- return {x,y,turn:x,forward:-y,brake:s.seat>=0&&(all.has("brake")||all.has("sprint")||!!fieldPad?.brake),
+ const movement=activeVehicle(s)?{x,y}:screenDirectionToWorld(x,y,s.viewProjection);
+ const target=pointer&&camera?screenToWorld(pointer,camera):null;
+ return {...movement,turn:x,forward:-y,brake:s.seat>=0&&(all.has("brake")||all.has("sprint")||!!fieldPad?.brake),
    quiet:world.id==="renaissance" && (all.has("quiet") || fieldPad?.pressed.has("noisemaker") || $("quiet").getAttribute("aria-pressed")==="true"),sprint:all.has("sprint")||fieldPad?.pressed.has("medical")||$("run").getAttribute("aria-pressed")==="true",fire:mouseFire||all.has("fire")||fieldPad?.fire,
-   aim:fieldPad?.aim??(pointer&&camera?Math.atan2(pointer.y/camera.scale+camera.y-p.y,pointer.x/camera.scale+camera.x-p.x):undefined)};
+   aim:screenHeadingToWorld(fieldPad?.aim,s.viewProjection)??(target?Math.atan2(target.y-p.y,target.x-p.x):undefined)};
 }
 // v1.26 (BL-COH-06c) : Dossiers de lieux (monde et zones parcourues), sans XP ni crédits.
 let placeKey="";

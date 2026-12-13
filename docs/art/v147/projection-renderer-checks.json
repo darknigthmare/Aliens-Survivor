@@ -1,0 +1,211 @@
+{
+  "method": "Actual drawFranchiseEnemy and drawScene on existing @napi-rs/canvas",
+  "scope": "Rendering and coordinate checks only; staged scene is not a canonical mission or browser gameplay certification",
+  "cameraElevationAboveGround": 35,
+  "decodedIds": [
+    "fr_deacon",
+    "fr_deacon__three_quarter_east",
+    "fr_newborn",
+    "fr_newborn__three_quarter_east",
+    "fr_dd_crusher",
+    "fr_dd_facehugger",
+    "fr_dd_facehugger__three_quarter_east",
+    "fr_burster",
+    "fr_burster__three_quarter_east"
+  ],
+  "comparisons": [
+    {
+      "subject": "fr_deacon",
+      "projection": "topdown",
+      "radius": 11,
+      "entry": "fr_deacon",
+      "path": "/workspace/scratch/ef05ec11f48c/Aliens-Survivor/assets/enemies/individual_v146/fr_deacon.png",
+      "anchor": [
+        0.4,
+        0.5
+      ],
+      "widthFactor": 6.4,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_deacon",
+      "projection": "three-quarter",
+      "radius": 11,
+      "entry": "fr_deacon__three_quarter_east",
+      "path": "/workspace/scratch/ef05ec11f48c/Aliens-Survivor/assets/enemies/individual_v147/fr_deacon__three_quarter_east.png",
+      "anchor": [
+        0.48,
+        0.91
+      ],
+      "widthFactor": 6.4,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_newborn",
+      "projection": "topdown",
+      "radius": 15,
+      "entry": "fr_newborn",
+      "path": "/workspace/scratch/ef05ec11f48c/Aliens-Survivor/assets/enemies/individual_v146/fr_newborn.png",
+      "anchor": [
+        0.43,
+        0.5
+      ],
+      "widthFactor": 5.6,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_newborn",
+      "projection": "three-quarter",
+      "radius": 15,
+      "entry": "fr_newborn__three_quarter_east",
+      "path": "/workspace/scratch/ef05ec11f48c/Aliens-Survivor/assets/enemies/individual_v147/fr_newborn__three_quarter_east.png",
+      "anchor": [
+        0.48,
+        0.91
+      ],
+      "widthFactor": 5.6,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_dd_crusher",
+      "projection": "topdown",
+      "radius": 15,
+      "entry": "fr_dd_crusher",
+      "path": "/workspace/scratch/ef05ec11f48c/Aliens-Survivor/assets/enemies/individual_v147/fr_dd_crusher.png",
+      "anchor": [
+        0.598,
+        0.487
+      ],
+      "widthFactor": 7.2,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_dd_crusher",
+      "projection": "three-quarter",
+      "radius": 15,
+      "entry": null,
+      "path": null,
+      "anchor": null,
+      "widthFactor": null,
+      "draws": 0,
+      "fallback": true
+    },
+    {
+      "subject": "fr_dd_facehugger",
+      "projection": "topdown",
+      "radius": 6,
+      "entry": "fr_dd_facehugger",
+      "path": "/workspace/scratch/ef05ec11f48c/Aliens-Survivor/assets/enemies/individual_v147/fr_dd_facehugger.png",
+      "anchor": [
+        0.631,
+        0.507
+      ],
+      "widthFactor": 7.4,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_dd_facehugger",
+      "projection": "three-quarter",
+      "radius": 6,
+      "entry": "fr_dd_facehugger__three_quarter_east",
+      "path": "/workspace/scratch/ef05ec11f48c/Aliens-Survivor/assets/enemies/individual_v147/fr_dd_facehugger__three_quarter_east.png",
+      "anchor": [
+        0.767,
+        0.643
+      ],
+      "widthFactor": 7.4,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_burster",
+      "projection": "topdown",
+      "radius": 10,
+      "entry": "fr_burster",
+      "path": "/workspace/scratch/ef05ec11f48c/Aliens-Survivor/assets/enemies/individual_v147/fr_burster.png",
+      "anchor": [
+        0.535,
+        0.49
+      ],
+      "widthFactor": 6.4,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_burster",
+      "projection": "three-quarter",
+      "radius": 10,
+      "entry": "fr_burster__three_quarter_east",
+      "path": "/workspace/scratch/ef05ec11f48c/Aliens-Survivor/assets/enemies/individual_v147/fr_burster__three_quarter_east.png",
+      "anchor": [
+        0.558,
+        0.754
+      ],
+      "widthFactor": 6.4,
+      "draws": 1,
+      "fallback": false
+    }
+  ],
+  "worldChecks": [
+    {
+      "projection": "topdown",
+      "camera": {
+        "x": 0,
+        "y": 15.6,
+        "w": 30.8,
+        "h": 20.8,
+        "scale": 25,
+        "verticalScale": 1
+      },
+      "playerScreen": {
+        "x": 200,
+        "y": 260
+      },
+      "inverseError": 0,
+      "stagedSubjects": [
+        "fr_deacon",
+        "fr_newborn",
+        "fr_dd_facehugger",
+        "fr_burster"
+      ]
+    },
+    {
+      "projection": "three-quarter",
+      "camera": {
+        "x": 0,
+        "y": 7.868153325540579,
+        "w": 30.8,
+        "h": 36.26369334891884,
+        "scale": 25,
+        "verticalScale": 0.573576436351046
+      },
+      "playerScreen": {
+        "x": 200,
+        "y": 260
+      },
+      "inverseError": 0,
+      "stagedSubjects": [
+        "fr_deacon",
+        "fr_newborn",
+        "fr_dd_facehugger",
+        "fr_burster"
+      ]
+    }
+  ],
+  "limitations": [
+    "Only delivered variants are oblique billboards; missing views retain a tactical ground fallback.",
+    "East pose and explicit safe horizontal mirror do not provide north/south artwork or walk animation.",
+    "Historical scenery remains a cutaway ground footprint; no reconstructed 3D walls."
+  ],
+  "files": [
+    "projection-creatures.png",
+    "projection-world.png"
+  ],
+  "passed": true
+}

@@ -106,11 +106,18 @@ else:
 # ---- Crochets : présents, peu nombreux, dans les fichiers annoncés --------------------------------------
 NAMES = re.compile(r"\bterrain(?:Creer|Murs|Approche|Mort|Impact|Step|Valide|Entree)\b|activerTerrainVue|dessinerTerrain\w*|boucheSoudee|terrain-v144")
 LIMITES = {"prototype/core.mjs": 9, "prototype/save.mjs": 2, "prototype/view.mjs": 5}
+# V147 ajoute seulement l'échelle verticale à la passe d'écran. Le registre
+# historique V144 reste intact et tous ses autres crochets gardent leur contrat.
+V147_RENDER_HOOKS = {
+    ("prototype/view.mjs", "dessinerTerrainEcran(ctx,s,ox,oy,W,H)"):
+        "dessinerTerrainEcran(ctx,s,ox,oy,W,H,sy)",
+}
 if set(data.get("hooks", {})) != set(LIMITES): errors.append("CROCHETS : FICHIERS INATTENDUS")
 for path, needles in data.get("hooks", {}).items():
     text = (ROOT / path).read_text(encoding="utf8")
     for needle in needles:
-        if needle not in text: errors.append(f"{path} : CROCHET ABSENT « {needle} »")
+        accepted = (needle, V147_RENDER_HOOKS.get((path, needle), needle))
+        if not any(hook in text for hook in accepted): errors.append(f"{path} : CROCHET ABSENT « {needle} »")
     lines = [l for l in text.splitlines() if NAMES.search(l)]
     if len(lines) > LIMITES.get(path, 0): errors.append(f"{path} : {len(lines)} LIGNES DE CROCHET ({LIMITES.get(path, 0)} AU PLUS)")
     # Hors de sa ligne d'import, chaque appel du moteur est gardé par s.terrain ou affecte s.terrain.

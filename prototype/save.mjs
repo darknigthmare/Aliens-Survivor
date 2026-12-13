@@ -1,4 +1,5 @@
 import {validAimLock,smartgunTargetCount} from "./tactical-targeting.mjs";
+import {validMissionView} from "./mission-projection.mjs";
 import {newAlertState,validAlertState,supportsDynamicAlert,initialAlert,validEnemyBirthAlert} from "./dynamic-alert.mjs";
 import {newChestRewards,validChestRewards} from "./chest-choice.mjs";
 import {DEPLOYMENTS,SENTRY_CHANNELS,sentryCapacity} from "./deployment-evolutions.mjs";
@@ -95,6 +96,9 @@ export function restoreRun(raw){
   const oldLayout=!Object.hasOwn(doc,"layoutRevision");
   require(oldLayout||doc.layoutRevision===LAYOUT_REVISION,"version du plan");
   const d=doc.run;
+  const savedView = d.viewProjection;
+  if (Object.hasOwn(d,"viewProjection")) require(validMissionView(savedView),"vue de mission");
+  delete d.viewProjection; // presentation metadata is not a simulation field
   const legacyAlert=!Object.hasOwn(d,"alertState");
   // Provenance of the deployment, retained across re-saves. Only the application uses it
   // for legacy continuation; decoding and simulation never depend on a local profile.
@@ -287,7 +291,7 @@ export function restoreRun(raw){
     if(Object.hasOwn(slot,"smartgunTarget"))require(id==="weapon_m56"&&smartgunTargetCount(slot===d.p?d.evolved:slot.evolved,passiveRank(d,"passive_stabilizer"))>1&&integer(slot.smartgunTarget)&&slot.smartgunTarget>0&&slot.smartgunTarget<d.nextId,"alternance M56");
     if(Object.hasOwn(slot,"counterfire"))require(id==="weapon_pistol"&&(slot===d.p?d.evolved:slot.evolved)&&d.state!=="dead"&&validCounterfire(slot.counterfire,d.tick,d.nextId)&&slot.counterfire.every(hit=>d.enemies.some(e=>e?.id===hit.enemyId&&!e.dead)),"riposte du pistolet");
   }
-  const s={...base,...d};require(passiveSlots(s)<=SLOT_CAP,"limite passifs");
+  const s={...base,...d,...(savedView === undefined ? {} : {viewProjection:savedView})};require(passiveSlots(s)<=SLOT_CAP,"limite passifs");
   if(d.pendingChest!==null){
     const c=d.pendingChest;
     require(record(c)&&Object.keys(c).sort().join()==="kind,page,type,x,y"&&point(c)&&["elite","boss"].includes(c.kind)&&["evolution","complete"].includes(c.type)&&integer(c.page)&&c.page<=1&&

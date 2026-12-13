@@ -8,6 +8,7 @@ import {loadFilmCreature} from "./film-creature-loader.mjs";
 import {refreshFieldSettings} from "./field-audio.mjs";
 import {drawIndividualSprite} from "./individual-sprites-v145.mjs";
 import {drawReusedFranchiseSprite} from "./franchise-reused-sprites-v145.mjs";
+import {contextProjection, drawUpright} from "./mission-projection.mjs";
 
 const TAU = Math.PI * 2;
 
@@ -132,9 +133,13 @@ export function drawFranchiseEnemy(ctx, e, target, tick, options = NO_OVERRIDES)
   const creatureId = options.creatureId ?? filmCreatureForType(e.type);
   const frames = options.frames ?? (creatureId && loadFilmCreature(creatureId));
   const spriteId = options.spriteId ?? e.type;
-  const painted = (frames && drawFilmCreature(ctx,e,tick,frames,creatureId,{width:r*7,heading:a,reduced:refreshFieldSettings()})) ||
-    drawReusedFranchiseSprite(ctx,spriteId,e,tick,a,r) ||
-    drawIndividualSprite(ctx,spriteId,{x:e.x,y:e.y,radius:r,heading:a});
+  const projection = options.projection ?? contextProjection(ctx);
+  const individual = () => drawIndividualSprite(ctx,spriteId,{x:e.x,y:e.y,radius:r,heading:a,projection});
+  const film = () => frames && drawUpright(ctx,e.x,e.y,() => drawFilmCreature(ctx,e,tick,frames,creatureId,{width:r*7,heading:a,reduced:refreshFieldSettings()}));
+  // Select a real authored view first. Old film cycles remain a useful oblique
+  // fallback. A missing oblique view never rotates a dorsal PNG into a fake view.
+  const painted = (options.frames ? film() : individual()) || film() ||
+    (projection === "topdown" && drawReusedFranchiseSprite(ctx,spriteId,e,tick,a,r));
   if (!painted) {
     ctx.translate(e.x, e.y); ctx.rotate(a); ctx.lineWidth = 1.5;
     (SHAPES[L.shape] ?? CASTE_SHAPES[L.shape] ?? SHAPES.xeno)(ctx, r, L, tick + (e.id ?? 0) * 7);

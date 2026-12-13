@@ -740,9 +740,16 @@ export function dessinerTerrain(ctx, s) {
 }
 // En coordonnées de l'écran : voile d'obscurité percé d'un disque autour du joueur. Le détecteur a son
 // propre affichage et garde sa portée.
-export function dessinerTerrainEcran(ctx, s, ox, oy, W, H) {
+export function dessinerTerrainEcran(ctx, s, ox, oy, W, H, verticalScale = 1) {
   const rayon = terrainObscurite(s);
-  if (rayon !== null) dessinerVoile(ctx, s, rayon, TERRAIN.obscurVoile, ox, oy, W, H); // voile et contour des murs (prototype/quartiers-art-v144.mjs)
+  if (rayon !== null) {
+    if(verticalScale===1)dessinerVoile(ctx, s, rayon, TERRAIN.obscurVoile, ox, oy, W, H);
+    else {
+      ctx.save();ctx.scale(1,verticalScale);
+      dessinerVoile(ctx, s, rayon, TERRAIN.obscurVoile, ox, oy, W, H/verticalScale);
+      ctx.restore();
+    }
+  }
   const plaque = dessinerPlaqueQuartier(ctx, s, W, H); // plaque du quartier du pilote, au-dessus du voile, hors des zones du HUD
-  dessinerVaguesEcranV143(ctx, s, ox, oy, W, H, plaque); // v1.44 (D3) : libellé et flèches de la vague, au-dessus des ennemis ; décision 72 : écartés de la plaque
+  dessinerVaguesEcranV143(ctx, s, ox, oy, W, H, plaque, verticalScale); // geometry follows the camera; labels retain screen pixels and HUD exclusion zones
 }

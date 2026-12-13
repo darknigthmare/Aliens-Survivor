@@ -2,6 +2,7 @@
 // pose is deliberately static: rotation of a dorsal sprite is not an eight-view
 // animation. Loading/render state stays outside the simulation and its saves.
 import {INDIVIDUAL_SPRITES} from "./individual-sprite-registry-current.mjs";
+import {contextProjection, groundScale, missionView} from "./mission-projection.mjs";
 
 const FACING = Object.freeze({east:0, south:Math.PI / 2, west:Math.PI, north:-Math.PI / 2});
 const EMPTY = Object.freeze({});
@@ -31,6 +32,26 @@ export const individualSpriteDefinition = id => INDIVIDUAL_SPRITES[id] ?? null;
 export const loadIndividualSprite = id => loader(id);
 export const individualSpriteReady = resource => !!resource && !resource.failed && resource.image?.complete && resource.image.naturalWidth > 0 && resource.image.naturalHeight > 0;
 
+export function createProjectionIndex(registry) {
+  const index = new Map();
+  for (const [id, entry] of Object.entries(registry)) {
+    const subject = entry.subjectId ?? id, projection = entry.projection === "high-oblique" ? "three-quarter" : entry.projection ?? "topdown";
+    if (!index.has(subject)) index.set(subject, new Map());
+    const views = index.get(subject);
+    // Explicit, authored variants supersede a historical inspection-only entry.
+    if (!views.has(projection) || entry.subjectId) views.set(projection, id);
+  }
+  return (subject, projection = "topdown") => index.get(subject)?.get(missionView(projection)) ?? null;
+}
+const resolveProjection = createProjectionIndex(INDIVIDUAL_SPRITES);
+export const individualSpriteForView = (subject, projection) => {
+  const id = resolveProjection(subject, projection);
+  return id ? INDIVIDUAL_SPRITES[id] : null;
+};
+export function individualViewCoverage(subject) {
+  return Object.freeze({topdown:!!individualSpriteForView(subject, "topdown"), threeQuarter:!!individualSpriteForView(subject, "three-quarter")});
+}
+
 const rasterCache = new WeakMap();
 function renderTexture(resource,ctx,width) {
   const image = resource.image, matrix = ctx.getTransform?.();
@@ -55,8 +76,10 @@ export function individualSpriteGeometry(entry, image, options = EMPTY) {
   const anchor = entry.anchor ?? [.5,.5];
   if (!Array.isArray(anchor) || anchor.length !== 2 || anchor.some(v => !Number.isFinite(v) || v < 0 || v > 1)) return null;
   const heading = finite(options.heading, 0), facing = FACING[entry.facing] ?? 0;
+  const oblique = entry.projection === "three-quarter" || entry.projection === "high-oblique";
   return {x:finite(options.x, 0), y:finite(options.y, 0), width, height,
-    left:-width * anchor[0], top:-height * anchor[1], angle:heading - facing};
+    left:-width * anchor[0], top:-height * anchor[1], angle:oblique ? 0 : heading - facing,
+    ...(oblique ? {mirror:entry.mirrorSafe === true && Math.cos(heading - facing) < 0 ? -1 : 1} : {})};
 }
 
 export function drawIndividualResource(ctx, resource, options = EMPTY) {
@@ -65,15 +88,17 @@ export function drawIndividualResource(ctx, resource, options = EMPTY) {
   if (!geometry) return false;
   ctx.save();
   ctx.translate(geometry.x, geometry.y);
-  ctx.rotate(geometry.angle);
+  if (geometry.mirror !== undefined) ctx.scale(geometry.mirror, 1 / groundScale(contextProjection(ctx)));
+  else ctx.rotate(geometry.angle);
   ctx.drawImage(renderTexture(resource,ctx,geometry.width), geometry.left, geometry.top, geometry.width, geometry.height);
   ctx.restore();
   return true;
 }
 
 export function drawIndividualSprite(ctx, id, options = EMPTY) {
-  if(INDIVIDUAL_SPRITES[id]?.displayOnly)return false;
-  return drawIndividualResource(ctx, loader(id), options);
+  const selected = resolveProjection(id, options.projection ?? contextProjection(ctx));
+  if (!selected || INDIVIDUAL_SPRITES[selected]?.displayOnly) return false;
+  return drawIndividualResource(ctx, loader(selected), options);
 }
 
 function individualHeroReady(run) {
@@ -87,6 +112,7 @@ function individualHeroReady(run) {
 }
 
 export function drawIndividualWeapon(ctx, run) {
+  if (contextProjection(ctx) === "three-quarter") return false; // no authored oblique weapon/body pair yet
   const entry = individualSpriteDefinition(run?.weaponId), p = run?.p;
   if (!p || entry?.category !== "weapon" || entry.displayOnly) return false;
   // Existing torsos already contain these weapons. Only a new full-body hero
@@ -100,6 +126,7 @@ export function drawIndividualWeapon(ctx, run) {
 }
 
 export function drawIndividualHero(ctx, run) {
+  if (contextProjection(ctx) === "three-quarter") return false;
   const entry = individualSpriteDefinition(run?.crewId), p = run?.p;
   if (!p || entry?.category !== "hero" || !individualHeroReady(run)) return false;
   return drawIndividualSprite(ctx, run.crewId, {x:p.x,y:p.y,heading:finite(p.marineHeading,0),width:entry.drawWidth ?? 56});

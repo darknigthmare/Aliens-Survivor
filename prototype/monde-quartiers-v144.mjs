@@ -694,7 +694,7 @@ function dessinerPorte(ctx, ax, ay, bx, by, scellee, repos) {
 export function dessinerMondeQuartiers(ctx, camera, world, s, largeur, hauteur) {
   const q = s?.mondeQuartiers, fiche = q && camera && mondeQuartier(world, s.zone);
   if (!fiche) return;
-  const R = MONDE_QUARTIERS, e = camera.scale, X = x => (x - camera.x) * e, Y = y => (y - camera.y) * e;
+  const R = MONDE_QUARTIERS, e = camera.scale, sy = camera.verticalScale??1, X = x => (x - camera.x) * e, Y = y => (y - camera.y) * e*sy;
   ctx.save();
   ctx.font = "11px monospace"; ctx.textBaseline = "alphabetic";
   const plaque = (texte, x, y, couleur = "#e8e2c4") => {
@@ -722,7 +722,7 @@ export function dessinerMondeQuartiers(ctx, camera, world, s, largeur, hauteur) 
   // qui cache ce qu'il recouvre.
   for (const f of q.flaques ?? []) if (f.zone === s.zone) {
     ctx.fillStyle = "rgba(150,210,60,0.5)"; ctx.strokeStyle = "#d6f08a"; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.ellipse(X(f.x), Y(f.y), R.flaqueRayon * e, R.flaqueRayon * e * 0.8, 0, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(X(f.x), Y(f.y), R.flaqueRayon * e, R.flaqueRayon * e * 0.8*sy, 0, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
     dessus.push(() => plaque("ACIDE · " + Math.ceil(f.reste) + " s", X(f.x), Y(f.y) + 4, "#d6f08a"));
   }
   for (const c of fiche.conduites) {
@@ -732,7 +732,9 @@ export function dessinerMondeQuartiers(ctx, camera, world, s, largeur, hauteur) 
     if (jet) {
       const angle = Math.atan2(c.dy, c.dx);
       ctx.fillStyle = "rgba(226,234,238,0.8)";
-      ctx.beginPath(); ctx.moveTo(x, y); ctx.arc(x, y, R.vapeurPortee * e, angle - R.vapeurDemiAngle, angle + R.vapeurDemiAngle); ctx.closePath(); ctx.fill();
+      if(sy===1){ctx.beginPath();ctx.moveTo(x,y);ctx.arc(x,y,R.vapeurPortee*e,angle-R.vapeurDemiAngle,angle+R.vapeurDemiAngle);ctx.closePath();ctx.fill();}
+      else {ctx.save();ctx.translate(x,y);ctx.scale(1,sy);
+        ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,R.vapeurPortee*e,angle-R.vapeurDemiAngle,angle+R.vapeurDemiAngle);ctx.closePath();ctx.fill();ctx.restore();}
     }
     dessus.push(() => plaque(jet ? "VAPEUR · " + Math.ceil(jet.reste) + " s" : repos ? "CONDUITE · PRESSION " + Math.ceil(repos.reste) + " s" : "CONDUITE", x, y - 14, jet ? "#f4f8fa" : "#bfe2ea"));
   }
@@ -749,7 +751,8 @@ export function dessinerMondeQuartiers(ctx, camera, world, s, largeur, hauteur) 
     // Zone éteinte : voile hors d'un disque autour du joueur. Effet de vue seulement.
     ctx.fillStyle = `rgba(2,6,8,${R.obscurVoile})`;
     ctx.beginPath(); ctx.rect(0, 0, largeur, hauteur);
-    ctx.arc(X(s.player.x), Y(s.player.y), R.obscurRayon * e, 0, 2 * Math.PI, true);
+    if(sy===1)ctx.arc(X(s.player.x), Y(s.player.y), R.obscurRayon * e, 0, 2 * Math.PI, true);
+    else ctx.ellipse(X(s.player.x), Y(s.player.y), R.obscurRayon * e, R.obscurRayon * e*sy, 0, 0, 2 * Math.PI, true);
     ctx.fill("evenodd");
   }
   for (const ecrire of dessus) ecrire();

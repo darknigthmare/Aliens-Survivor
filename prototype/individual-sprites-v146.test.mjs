@@ -10,7 +10,8 @@ import {individualSpriteDefinition} from "./individual-sprites-v145.mjs";
 const manifest=JSON.parse(readFileSync(new URL("../data/individual-sprites-v146.json",import.meta.url),"utf8"));
 
 test("the current runtime and gallery expose each additive export without changing a historical sprite",()=>{
-  assert.equal(Object.keys(CURRENT).length,Object.keys(V145).length+manifest.entries.length);
+  assert.equal(Object.keys(CURRENT).length,Object.values(INDIVIDUAL_SPRITE_BATCHES).reduce((sum,batch)=>sum+Object.keys(batch).length,0));
+  assert.equal(Object.keys(V145).length+Object.keys(V146).length,Object.keys(V145).length+manifest.entries.length);
   assert.deepEqual(Object.keys(V146).sort(),manifest.entries.map(e=>e.id).sort());
   for(const [id,entry] of Object.entries(V145)) assert.equal(CURRENT[id],entry);
   for(const [id,entry] of Object.entries(V146)){

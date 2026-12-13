@@ -123,13 +123,13 @@ export function drawPassenger(ctx,c,heading,stride){
   survivor(ctx,{...c,heading,stride,moving:true},1,false,0,true);
 }
 
-export function drawCivilians(ctx,world,s,zone,camera,reduced,transition){
+export function drawCivilians(ctx,world,s,zone,camera,reduced,transition,paintActor){
   const {x,y,w,h,scale}=camera,viewer=actor(s),pulse=reduced?.5:.5+.5*Math.sin(s.time*3);
   const near=(p,r)=>p.zone===s.zone&&p.x>x-r&&p.x<x+w+r&&p.y>y-r&&p.y<y+h+r;
   for(const p of civilianPoints(world,s)){
     const isShelter=p.route==="shelter";
     if(!near(p,isShelter?6:2+15/scale)||!clearSight(zone,viewer,p))continue;
-    ctx.save();ctx.translate(p.x,p.y);
+    const draw=()=>{ctx.save();ctx.translate(p.x,p.y);
     if(isShelter)shelter(ctx,p,scale,{escorted:s.civilians.some(c=>c.state==="escorted"),
       evacuated:s.civilians.filter(c=>c.state==="evacuated").length,total:s.civilians.length});
     else if(p.state==="missing")beacon(ctx,p,scale,pulse);
@@ -137,6 +137,7 @@ export function drawCivilians(ctx,world,s,zone,camera,reduced,transition){
       const civilian=s.civilians.find(c=>"civilian-"+c.id===p.route);
       if(!transition?.riders.has(civilian))survivor(ctx,civilian,scale,reduced,pulse);
     }
-    ctx.restore();
+    ctx.restore();};
+    if(paintActor)paintActor(p.y,draw);else draw();
   }
 }

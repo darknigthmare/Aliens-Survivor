@@ -1,6 +1,8 @@
 # Index de la bible
 
-**Version v1.45 (bible, code et exports individuels).** Cet index classe les chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception. En cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
+**Version v1.47 (bible, code, castes et perspective de mission).** Cet index classe les chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception. En cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
+
+**Livraison actuelle :** [184 — castes et vue de trois quarts en mission](184_V147_CASTES_PERSPECTIVE_MISSION.md) · [183 — complément de créatures V1.46](183_V146_COMPLEMENT_CREATURES.md) · [182 — exports individuels V1.45](182_V145_SPRITES_INDIVIDUELS.md).
 
 [Interventions de Hadley](174_V141_INTERVENTIONS_DE_HADLEY.md) · [Dernière fréquence](173_V140_DERNIERE_FREQUENCE.md) · [Dossier de campagne](30_NARRATIVE_CAMPAIGN.md) · [Transport médical](26_SQUADS_COMPANIONS.md) · [Convois et chantier](27_VEHICLES_DEPLOYABLES.md) · [Logements](23_AI_DIRECTOR_MISSIONS.md) · [Suivi BL-COH-149 à 158](14_BACKLOG_EXECUTION.md#suivi-v141--12-décembre-2026)
 

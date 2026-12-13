@@ -13,8 +13,10 @@ import {prepareOfflineNavigation} from "./offline-navigation.mjs";
 
 import {bindFullscreen, launchFromMenu} from "./display-mode.mjs";
 import {frameOfLink,frameBanner} from "./mission-frame.mjs";
+import {bindMissionViewControls} from "./mission-view-ui.mjs";
 
 prepareOfflineNavigation();
+bindMissionViewControls();
 const get = id => document.getElementById(id);
 const deploy = get("deploy");
 const intro = get("intro");
@@ -372,6 +374,9 @@ function pollMenu() {
     if (current === volume && horizontal) {
       if (horizontal > 0) volume.stepUp(); else volume.stepDown();
       volume.dispatchEvent(new Event("input"));
+    } else if (current instanceof HTMLSelectElement && horizontal) {
+      current.selectedIndex=(current.selectedIndex+horizontal+current.options.length)%current.options.length;
+      current.dispatchEvent(new Event("change"));
     } else if (vertical || horizontal) {
       const index = items.indexOf(current);
       const dest = index < 0 ? items[0] : items[(index + (vertical || horizontal) + items.length) % items.length];
@@ -400,7 +405,7 @@ let menuPlate = get("menu-cover");
 let menuScene = "colony";
 
 function focusable(root) {
-  return [...root.querySelectorAll("button,a[href],input")].filter(el => !el.disabled && el.getClientRects().length);
+  return [...root.querySelectorAll("button,a[href],input,select")].filter(el => !el.disabled && el.getClientRects().length);
 }
 function showScreen(name, target) {
   for (const timerId of studioTimers) clearTimeout(timerId);

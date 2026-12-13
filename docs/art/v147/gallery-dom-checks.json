@@ -1,0 +1,173 @@
+{
+  "method": "Actual galerie-individuels.mjs, DOM interface fixture and native Canvas with real local PNG decoding",
+  "scope": "Batch/view/category controls, same-subject switching, safe mirror, coverage text, file links, dimensions and native preview rendering. No browser layout, HTTP/network or CSS validation.",
+  "catalog": "164 entrées · 153 fichiers · 160 sujets",
+  "results": [
+    {
+      "id": "fr_deacon__three_quarter_east",
+      "width": 620,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "path": "assets/enemies/individual_v147/fr_deacon__three_quarter_east.png",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_newborn__three_quarter_east",
+      "width": 620,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "path": "assets/enemies/individual_v147/fr_newborn__three_quarter_east.png",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_dd_crusher",
+      "width": 620,
+      "dimensions": [
+        1774,
+        887
+      ],
+      "path": "assets/enemies/individual_v147/fr_dd_crusher.png",
+      "projection": "topdown"
+    },
+    {
+      "id": "fr_dd_facehugger",
+      "width": 620,
+      "dimensions": [
+        1774,
+        887
+      ],
+      "path": "assets/enemies/individual_v147/fr_dd_facehugger.png",
+      "projection": "topdown"
+    },
+    {
+      "id": "fr_dd_facehugger__three_quarter_east",
+      "width": 620,
+      "dimensions": [
+        1774,
+        887
+      ],
+      "path": "assets/enemies/individual_v147/fr_dd_facehugger__three_quarter_east.png",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_burster",
+      "width": 620,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "path": "assets/enemies/individual_v147/fr_burster.png",
+      "projection": "topdown"
+    },
+    {
+      "id": "fr_burster__three_quarter_east",
+      "width": 620,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "path": "assets/enemies/individual_v147/fr_burster__three_quarter_east.png",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_dd_charger",
+      "width": 620,
+      "dimensions": [
+        1774,
+        887
+      ],
+      "path": "assets/enemies/individual_v147/fr_dd_crusher.png",
+      "projection": "topdown"
+    },
+    {
+      "id": "fr_deacon__three_quarter_east",
+      "width": 350,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "path": "assets/enemies/individual_v147/fr_deacon__three_quarter_east.png",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_newborn__three_quarter_east",
+      "width": 350,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "path": "assets/enemies/individual_v147/fr_newborn__three_quarter_east.png",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_dd_crusher",
+      "width": 350,
+      "dimensions": [
+        1774,
+        887
+      ],
+      "path": "assets/enemies/individual_v147/fr_dd_crusher.png",
+      "projection": "topdown"
+    },
+    {
+      "id": "fr_dd_facehugger",
+      "width": 350,
+      "dimensions": [
+        1774,
+        887
+      ],
+      "path": "assets/enemies/individual_v147/fr_dd_facehugger.png",
+      "projection": "topdown"
+    },
+    {
+      "id": "fr_dd_facehugger__three_quarter_east",
+      "width": 350,
+      "dimensions": [
+        1774,
+        887
+      ],
+      "path": "assets/enemies/individual_v147/fr_dd_facehugger__three_quarter_east.png",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_burster",
+      "width": 350,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "path": "assets/enemies/individual_v147/fr_burster.png",
+      "projection": "topdown"
+    },
+    {
+      "id": "fr_burster__three_quarter_east",
+      "width": 350,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "path": "assets/enemies/individual_v147/fr_burster__three_quarter_east.png",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_dd_charger",
+      "width": 350,
+      "dimensions": [
+        1774,
+        887
+      ],
+      "path": "assets/enemies/individual_v147/fr_dd_crusher.png",
+      "projection": "topdown"
+    }
+  ],
+  "emptyFilterClearsOldLink": true,
+  "sameSubjectViewSwitch": true,
+  "missingViewClearlyMarked": true,
+  "browserStatus": "BLOCKED_ENVIRONMENT: no Chromium binary; official CDN download unavailable (HTTP 403, reported by parent)",
+  "preview": "gallery-four-oblique.png",
+  "passed": true
+}

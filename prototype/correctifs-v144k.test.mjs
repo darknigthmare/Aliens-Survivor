@@ -24,15 +24,20 @@ function partieAnnoncee() {
   return s;
 }
 
-test("D3 : la passe du monde (sous les ennemis) n'écrit plus aucun texte ; la passe d'écran écrit le libellé", () => {
+test("D3 : la passe du monde reste sans texte ; les deux projections gardent le libellé d'écran hors du HUD", () => {
   const s = partieAnnoncee(), monde = ctxFactice();
   dessinerVaguesV143(monde, s);
   assert.equal(monde.appels.filter(a => a[0] === "fillText").length, 0);
-  const W = 1280, H = 800, ox = s.p.x - W / 2, oy = s.p.y - H / 2, ecran = ctxFactice();
-  const plaques = dessinerVaguesEcranV143(ecran, s, ox, oy, W, H);
-  const textes = ecran.appels.filter(a => a[0] === "fillText").map(a => a[1]);
-  assert.ok(textes.some(t => /^(RUÉE|ENCERCLEMENT) /.test(t)), textes.join("|"));
-  for (const r of plaques) assert.equal(rectSousZones(r.x, r.y, r.w, r.h, W, H), false, JSON.stringify(r));
+  const W = 1280, H = 800, ox = s.p.x - W / 2;
+  for (const verticalScale of [1, Math.sin(35 * Math.PI / 180)]) {
+    const oy = s.p.y - H / (2 * verticalScale), ecran = ctxFactice();
+    const plaques = dessinerVaguesEcranV143(ecran, s, ox, oy, W, H, null, verticalScale);
+    const textes = ecran.appels.filter(a => a[0] === "fillText").map(a => a[1]);
+    assert.ok(textes.some(t => /^(RUÉE|ENCERCLEMENT) /.test(t)), textes.join("|"));
+    for (const r of plaques) assert.equal(rectSousZones(r.x, r.y, r.w, r.h, W, H), false, JSON.stringify(r));
+    assert.equal(ecran.appels.some(a => a[0] === "scale"), false, "le texte et les zones du HUD restent en pixels d'écran");
+    assert.equal(ecran.font, "bold 13px monospace");
+  }
 });
 
 test("D3 : la plaque est ramenée hors du HUD et du journal, où que soit le joueur", () => {
@@ -47,10 +52,11 @@ test("D3 : la plaque est ramenée hors du HUD et du journal, où que soit le jou
   assert.ok(ZONES_VAGUE.bas > 0);
 });
 
-test("D3 : l'appel d'écran est greffé sur dessinerTerrainEcran, dessiné après les ennemis ; view.mjs inchangé", () => {
-  assert.match(lire("./terrain-v144.mjs"), /const plaque = dessinerPlaqueQuartier\(ctx, s, W, H\);[^\n]*\n  dessinerVaguesEcranV143\(ctx, s, ox, oy, W, H, plaque\);/);
-  const vue = lire("./view.mjs"), ennemis = vue.indexOf("for(const e of s.enemies){"), ecran = vue.indexOf("dessinerTerrainEcran(ctx,s,ox,oy,W,H)");
+test("D3 : la passe d'écran reçoit la projection après les acteurs, sans projeter le texte ni contourner la plaque du quartier", () => {
+  assert.match(lire("./terrain-v144.mjs"), /const plaque = dessinerPlaqueQuartier\(ctx, s, W, H\);[^\n]*\n  dessinerVaguesEcranV143\(ctx, s, ox, oy, W, H, plaque, verticalScale\);/);
+  const vue = lire("./view.mjs"), ennemis = vue.indexOf("for(const actor of sy===1?actors:depthSorted(actors))actor.draw();"), ecran = vue.indexOf("dessinerTerrainEcran(ctx,s,ox,oy,W,H,sy)");
   assert.ok(ennemis > 0 && ecran > ennemis);
+  assert.match(vue, /drawDarkness\(ctx,s,ox,oy,W,worldHeight,[^\n]+\n  ctx\.restore\(\);\n  dessinerTerrainEcran\(ctx,s,ox,oy,W,H,sy\);/, "le contexte projeté du voile est restauré avant les libellés du HUD");
   assert.doesNotMatch(vue, /dessinerVaguesEcranV143/);
 });
 

@@ -242,6 +242,25 @@ for entry in addendum["entries"]:
     check_png({"path": entry["path"], "sha256": entry["sha256"], "pivotXY": entry["anchor"]}, entry["dimensions"])
 paths |= v146_paths
 assert len(paths) == addendum_record["totalPngCount"] == 719 + len(v146_paths)
+# View variants are additional exports, not new gameplay enemies. The Charger
+# alias shares its canonical Crusher PNG and must not inflate file counts.
+view_record = load_json("data/art-runtime-reconciliation.v147.json")
+assert view_record["version"] == "1.47"
+previous_view_record = view_record["previousReconciliation"]
+assert previous_view_record["path"] == "data/art-runtime-reconciliation.v146.json"
+assert sha256((ROOT / previous_view_record["path"]).read_bytes()).hexdigest() == previous_view_record["sha256"]
+assert previous_view_record["totalPngCount"] == len(paths)
+views = pinned_manifest(view_record["individualManifest"], "data/individual-sprites-v147.json")
+v147_paths = {row["path"] for row in views["entries"]}
+assert len(v147_paths) == view_record["newRuntimePngCount"] == 7
+assert len(views["entries"]) == view_record["individualManifest"]["entryCount"] == 8
+assert not (paths & v147_paths)
+for entry in views["entries"]:
+    canonical = entry.get("reuseOf", entry["id"])
+    assert entry["path"] == "assets/enemies/individual_v147/" + canonical + ".png"
+    check_png({"path": entry["path"], "sha256": entry["sha256"], "pivotXY": entry["anchor"]}, entry["dimensions"])
+paths |= v147_paths
+assert len(paths) == view_record["totalPngCount"] == 731
 on_disk = {p.relative_to(ROOT).as_posix() for p in (ROOT / "assets").rglob("*.png")}
 assert paths == on_disk, paths ^ on_disk
-print(f"{len(sprites)} historical PNGs unchanged + {len(new_paths)} v145 PNGs + {len(v146_paths)} explicit v146 PNGs verified ({len(paths)} total), including superseded full-body Marines.")
+print(f"{len(sprites)} historical PNGs unchanged + {len(new_paths)} v145 + {len(v146_paths)} v146 + {len(v147_paths)} v147 PNGs verified ({len(paths)} total), including superseded full-body Marines.")
