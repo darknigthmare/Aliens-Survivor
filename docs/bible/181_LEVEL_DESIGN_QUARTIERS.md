@@ -394,7 +394,18 @@ Reste : le guide de Survie est actif sur le Derelict avec des flèches pensées 
 
 À confirmer par le propriétaire : aucune condition de déblocage propre ; 12 cases d'écart entre œufs et puits ; `&plan=ancien` n'a plus d'effet sur le contrat propre (il garde le sien sur l'habillage).
 
-## 23. Reste ouvert
+## 23. Décisions 69 à 72 (13 décembre 2026)
+
+Réponses du propriétaire ([chapitre 175 §7](175_AUDIT_LORE_CONCEPT_V141.md)).
+
+| Décision | Contenu | État |
+| --- | --- | --- |
+| 69 | Survie du Derelict libre dès le départ | confirmé, déjà en place (§22) |
+| 70 | Derelict : dossier de lieu, chapitre de campagne, défi quotidien | à faire |
+| 71 | 12 cases entre œufs et puits | confirmé (reste provisoire tant que non joué) |
+| 72 | Flèches de ruée au bord du HUD, plaque BRÈCHE écartée, précision de l'accueil sous le titre, guide adapté au Derelict | à faire |
+
+## 24. Reste ouvert
 
 - Corriger les défauts du §9 et voir ce qui ne l'a pas été ; habiller le nouveau plan.
 - En campagne : ce que le §12 liste comme non codé. Sur le Derelict : ce que le §13 liste comme non fait.

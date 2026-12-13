@@ -218,6 +218,10 @@ Décision du propriétaire pour LORE-05 : **selon le contexte joué**. Quand la 
 | 66 | Œufs de la soute du Derelict | **Plus d'œufs** : une soute pleine, tenue à l'écart de l'arrivée des puits |
 | 67 | Plaque de quartier | **Nommer le lieu** : la plaque suit l'habillage quand il existe (structure des Ingénieurs, épave, roche) |
 | 68 | Réglages de level design | **Portes de coursive de Hadley gardées** en campagne ; **défauts D3, D4, D7, D8 à finir**. Non retenus à ce tour : déplacer le relais du Derelict, confirmer la vapeur sur toute la coursive |
+| 69 | Déblocage de la Survie du Derelict | **Libre** dès le départ, comme la Survie de LV-426 à Hadley |
+| 70 | Progression du Derelict | **Dossier de lieu, chapitre de campagne et défi quotidien** : le Derelict reçoit les trois |
+| 71 | Écart entre œufs et puits | **12 cases gardées** (chiffre provisoire, jamais joué) |
+| 72 | Restes d'affichage | **Tous à traiter** : flèches de ruée ramenées au bord du HUD au lieu d'être omises, plaque BRÈCHE écartée de la plaque de quartier, précision de l'accueil sous le titre, guide de Survie adapté au plan du Derelict |
 | 16 | Point de vue | **Vue de dessus par défaut**, avec un réglage avant la partie pour passer en trois quarts |
 
 Questions encore ouvertes : valeurs chiffrées des conditions du terminal (playtest) ; noms des personnages du jeu de 2013 à relever sur le jeu.
