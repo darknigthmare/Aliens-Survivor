@@ -284,7 +284,24 @@ Codés et testés hors navigateur, non revus à l'écran.
 - **Élites en carte sans fin** : la pose lisait la navigation sur 64 cases de large ; elle lit maintenant la largeur réelle de la grille (test sur LV-223, 112 colonnes). Constat annexe non modifié : tant que les quartiers sont fermés, aucun point de pose n'est assez loin du joueur et l'élite reste en attente.
 - **Conduites de vapeur** : les conduites étaient posées, mais leur zone d'impact tenait dans la seule case collée au mur, sur une coursive de trois cases. Mesure : 6 perçages sur 18 tirs le long de la coursive avant, 18 sur 18 après. La conduite traverse désormais le passage sur trois cases au plus (`conduiteTravee: 3`, `data/level-terrain.v144.json`). C'est une extension de règle, valeur provisoire, **à confirmer**.
 
-## 17. Reste ouvert
+## 17. Terrain utilisable en campagne (décision 64, 13 décembre 2026)
+
+Complète le §12, dont les mentions « non codé » et la limite du coup à travers la porte sont dépassées par ce qui suit. Codé et testé hors navigateur ; **rien de ce lot n'a été vu à l'écran**.
+
+| Élément | Ce qui est codé |
+| --- | --- |
+| Portes | 33 au total : 15 nouvelles sur Fiorina 161 (3), l'Auriga (1), la Renaissance (3) et Hadley (8 portes de coursive). Une porte scellée retient maintenant aussi l'escouade, les civils et les créatures à déplacement propre ; la pression compte toutes les listes d'ennemis ; un ennemi ne frappe plus à travers une porte |
+| Flaques d'acide | une mort sur quatre laisse une flaque de 12 s, hors grammaire « extérieur » ; elle blesse le joueur à pied et les ennemis ; jamais sur un accès, une porte ni près de l'extraction |
+| Vapeur | 16 conduites fixes dans 8 zones « dédale industriel » ; un tir du joueur les perce ; jet de 4 s en cône, puis 10 s de repos |
+| Points d'appui | **non fait** : ce moteur n'a ni sentinelle ni défense à portée de tir à étendre |
+
+Tous les chiffres de règle viennent de `data/level-terrain.v144.json`, convertis à 0,048 m par pixel et 60 pas par seconde. Le registre se régénère par `node scripts/build_level_monde_quartiers_v144.mjs`. `world-engine.mjs` passe de 9 à 10 lignes de crochet, plus cinq conditions de coup qui appellent la nouvelle fonction de vue.
+
+Limites connues : un équipier ou un civil dont la route traverse une porte scellée piétine devant elle ; les tirs de l'escouade ne sont pas arrêtés par une porte et ne percent pas une conduite ; flaques et vapeur n'agissent que dans la zone du joueur et ignorent l'invulnérabilité brève après un coup ; équipiers et civils ne sont pas blessés par une flaque ; la retenue des créatures est testée avec un corps déplacé à la main, pas avec le nageur ou le parasite dans leur propre logique.
+
+À confirmer par le propriétaire : les 8 portes de coursive de Hadley, qui s'ajoutent aux verrous d'accès déjà présents ; le tirage des flaques par hachage de l'état, ce moteur n'ayant pas de graine de partie ; flaques et vapeur qui blessent malgré l'invulnérabilité après un coup.
+
+## 18. Reste ouvert
 
 - Corriger les défauts du §9 et voir ce qui ne l'a pas été ; habiller le nouveau plan.
 - En campagne : ce que le §12 liste comme non codé. Sur le Derelict : ce que le §13 liste comme non fait.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Valide le registre des quartiers des mondes de campagne v1.44 (bible 181, décisions 57 à 60).
+"""Valide le registre des quartiers des mondes de campagne v1.44 (bible 181, décisions 57 à 60 et 64).
 
 Vérifie le schéma de data/level-monde-quartiers.v144.json, que le registre est celui du code (lu en
 exécutant le module sur tous les mondes du jeu), que chaque plan passe le validateur de plan (bible 181
@@ -25,14 +25,16 @@ if data.get("browser_status") != "not_seen_in_browser": errors.append("STATUT NA
 if data.get("performance_status") != "not_measured": errors.append("PERFORMANCE : non mesurée")
 if data.get("status") != "PROVISOIRE" or data.get("visual_status") != "BLOCKOUT" or data.get("rules_status") != "tested": errors.append("STATUTS PROVISOIRE, BLOCKOUT, tested ATTENDUS")
 if not (ROOT / data.get("bible", "")).is_file(): errors.append("BIBLE ABSENTE")
-if data.get("decisions") != [57, 58, 59, 60]: errors.append("DÉCISIONS 57 À 60 ATTENDUES")
+if data.get("decisions") != [57, 58, 59, 60, 64]: errors.append("DÉCISIONS 57 À 60 ET 64 ATTENDUES")
+if not (ROOT / "scripts/build_level_monde_quartiers_v144.mjs").is_file(): errors.append("SCRIPT DE RÉGÉNÉRATION DU REGISTRE ABSENT")
+if len(data.get("plan_figures", {})) < 3: errors.append("CHIFFRES DE PLAN À DÉCLARER")
 if data.get("modules") != ["prototype/monde-quartiers-v144.mjs"] or data.get("tests") != ["prototype/monde-quartiers-v144.test.mjs"]: errors.append("UN MODULE ET UN TEST ATTENDUS")
 for path in data.get("modules", []) + data.get("tests", []) + [data.get("source_register", "")]:
     if not (ROOT / path).is_file(): errors.append(f"FICHIER ABSENT : {path}")
 if data.get("save", {}).get("fields") != ["mondeQuartiers"]: errors.append("SAUVEGARDE : CHAMP mondeQuartiers")
 if len(data.get("limits", [])) < 6 or len(data.get("not_coded", [])) < 3: errors.append("LIMITES ET PARTS NON CODÉES À DÉCLARER")
 if len(data.get("validation", {}).get("checks", [])) < 6: errors.append("VALIDATION : SIX CONTRÔLES AU MOINS")
-if [r.get("id") for r in data.get("rules", [])] != ["porte", "obscurite", "generateur", "acces", "repere"]: errors.append("RÈGLES : CINQ ATTENDUES")
+if [r.get("id") for r in data.get("rules", [])] != ["porte", "obscurite", "generateur", "acces", "repere", "flaque", "vapeur"]: errors.append("RÈGLES : SEPT ATTENDUES")
 
 # ---- Règles chiffrées : celles du registre de terrain, converties ---------------------------------------
 source = {k: v for e in terrain.get("elements", []) for k, v in e.get("values", {}).items()}
@@ -45,7 +47,14 @@ proche = lambda a, b: a is not None and b is not None and abs(a - b) < 1e-9
 attendu = {"gestePortee": src.get("gestePortee", 0) * 0.048, "generateurPortee": src.get("generateurPortee", 0) * 0.048, "obscurRayon": src.get("obscurRayon", 0) * 0.048,
            "portePressionPortee": src.get("portePressionPortee", 0) * 0.048, "porteTenue": src.get("porteTenueTicks", 0) / 60, "porteDelai": src.get("porteDelaiTicks", 0) / 60,
            "generateurDuree": src.get("generateurTicks", 0) / 60, "portePv": src.get("portePv"), "portePressionMax": src.get("portePressionMax"),
-           "obscurVoile": src.get("obscurVoile"), "porteLargeurMax": src.get("porteLargeurMax"), "portePressionParSeconde": 60}
+           "obscurVoile": src.get("obscurVoile"), "porteLargeurMax": src.get("porteLargeurMax"), "portePressionParSeconde": 60,
+           # Décision 64 : flaques d'acide et vapeur.
+           "flaqueChance": src.get("flaqueChance"), "flaqueMax": src.get("flaqueMax"), "flaqueDegatsJoueur": src.get("flaqueDegatsJoueur"), "flaqueDegatsEnnemi": src.get("flaqueDegatsEnnemi"),
+           "flaqueRayon": src.get("flaqueRayon", 0) * 0.048, "flaqueExclusion": src.get("flaqueExclusion", 0) * 0.048, "flaqueDuree": src.get("flaqueTicks", 0) / 60, "flaqueIntervalle": src.get("flaqueIntervalle", 0) / 60,
+           "vapeurDuree": src.get("vapeurTicks", 0) / 60, "vapeurDelai": src.get("vapeurDelaiTicks", 0) / 60, "vapeurIntervalle": src.get("vapeurIntervalle", 0) / 60,
+           "vapeurPortee": src.get("vapeurPortee", 0) * 0.048, "vapeurPoussee": src.get("vapeurPoussee", 0) * 0.048, "conduiteDemi": src.get("conduiteDemi", 0) * 0.048,
+           "vapeurDemiAngle": src.get("vapeurDemiAngle"), "vapeurDegatsJoueur": src.get("vapeurDegatsJoueur"), "vapeurDegatsEnnemi": src.get("vapeurDegatsEnnemi")}
+if "soclePortee" in src or "soclePortee" in values: errors.append("POINT D'APPUI : NON PORTÉ, AUCUN CHIFFRE ATTENDU")
 for key, value in attendu.items():
     if not proche(values.get(key), value): errors.append(f"VALEUR {key} : {values.get(key)}, ATTENDU {value}")
 if set(values) - set(attendu) - {"revision", "metresParPixel", "pasParSeconde"}: errors.append("VALEURS : CHIFFRE SANS ORIGINE DÉCLARÉE")
@@ -95,7 +104,7 @@ else:
 
 # ---- Contenu du registre --------------------------------------------------------------------------------
 grammaires = set(data.get("grammars", {}))
-portes, zones = [], 0
+portes, conduites, zones = [], [], 0
 for w in worlds:
     noyaux = [q for q in w.get("zones", []) if q.get("core")]
     if len(noyaux) != 1 or noyaux[0]["id"] != w.get("core") or noyaux[0].get("dark"): errors.append(f"{w.get('id')} : UN NOYAU ÉCLAIRÉ, LA ZONE DE DÉPART")
@@ -107,19 +116,26 @@ for w in worlds:
         if q.get("grammar") == "ruche" and (not q.get("dark") or q.get("doors") or q.get("generator")): errors.append(f"{q.get('id')} : RUCHE ÉTEINTE, SANS PORTE NI GÉNÉRATEUR")
         if q.get("grammar") == "epave" and q.get("generator"): errors.append(f"{q.get('id')} : ÉPAVE SANS GÉNÉRATEUR")
         if q.get("generator") and not q.get("dark"): errors.append(f"{q.get('id')} : GÉNÉRATEUR EN ZONE ÉCLAIRÉE")
+        if q.get("grammar") == "epave" and q.get("doors"): errors.append(f"{q.get('id')} : ÉPAVE SANS PORTE")
+        if w.get("id", "").startswith("apres-") and q.get("doors"): errors.append(f"{q.get('id')} : PAS DE PORTE DANS « APRÈS »")
+        for c in q.get("pipes", []):
+            conduites.append((w["id"], c["id"]))
+            if q.get("grammar") != "dedale" or abs(c.get("dx", 0)) + abs(c.get("dy", 0)) != 1: errors.append(f"{c.get('id')} : CONDUITE HORS DÉDALE OU SENS DU JET")
         for d in q.get("doors", []):
             portes.append((w["id"], d["id"]))
             if d.get("axis") not in ("h", "v") or not 0 < d.get("width", 0) <= values.get("porteLargeurMax", 0) or not d.get("name"): errors.append(f"{d.get('id')} : AXE, LARGEUR OU NOM")
     for lock in w.get("locks", []):
         if lock.get("from") not in w.get("order", []) or lock.get("to") not in w.get("order", []) or not lock.get("label"): errors.append(f"{w.get('id')} : VERROU D'ACCÈS")
-if len({p for _, p in portes}) != len(portes): errors.append("PORTES : IDENTIFIANT EN DOUBLE")
+if len(set(portes)) != len(portes) or len(set(conduites)) != len(conduites): errors.append("PORTES OU CONDUITES : IDENTIFIANT EN DOUBLE DANS UN MONDE")
+if not conduites: errors.append("CONDUITES ATTENDUES")
 regle = next((r for r in data.get("rules", []) if r.get("id") == "porte"), {})
 if sorted({w for w, _ in portes}) != sorted(regle.get("worlds", [])): errors.append("PORTES : MONDES ANNONCÉS PAR LA RÈGLE")
 if not portes or not any(w.get("locks") for w in worlds) or not any(q.get("dark") for w in worlds for q in w["zones"]): errors.append("PORTES, VERROUS ET ZONES ÉTEINTES ATTENDUS")
 
 # ---- Crochets : présents, peu nombreux, dans les fichiers annoncés --------------------------------------
 NAMES = re.compile(r"monde[A-Z]\w+|MondeQuartiers|\.mondeQuartiers\b|monde-quartiers-v144")
-LIMITES = {"prototype/world-engine.mjs": 9, "prototype/world-view.mjs": 3}
+LIMITES = {"prototype/world-engine.mjs": 10, "prototype/world-view.mjs": 3}  # 10 depuis la décision 64 : fonction locale voit()
+if "prototype/world-engine.mjs" not in data.get("hook_uses", {}): errors.append("USAGES DE voit() À DÉCLARER")
 if set(data.get("hooks", {})) != set(LIMITES): errors.append("CROCHETS : FICHIERS INATTENDUS")
 for path, needles in data.get("hooks", {}).items():
     text = (ROOT / path).read_text(encoding="utf8")
@@ -136,19 +152,21 @@ for path in sorted((ROOT / "prototype").glob("*.mjs")):
 module = (ROOT / "prototype/monde-quartiers-v144.mjs").read_text(encoding="utf8")
 code_seul = re.sub(r"^\s*//.*$", "", module, flags=re.M)
 if re.search(r"\brng\b|Math\.random|Date\.now|performance\.now|from \"\./core\.mjs\"|from \"\./terrain-v144\.mjs\"", code_seul): errors.append("MODULE : TIRAGE, HORLOGE OU DÉPENDANCE INTERDITE")
-if sorted(re.findall(r"from \"(\./[\w.-]+)\"", code_seul)) != ["./field-cues.mjs", "./world-engine.mjs"]: errors.append("MODULE : DÉPENDANCES INATTENDUES")
+if sorted(re.findall(r"from \"(\./[\w.-]+)\"", code_seul)) != ["./field-cues.mjs", "./world-contacts.mjs", "./world-engine.mjs"]: errors.append("MODULE : DÉPENDANCES INATTENDUES")
 for needle in ("PROVISOIRE", "BLOCKOUT", "ORIGINAL"):
     if needle not in module: errors.append(f"MODULE : MENTION {needle} ATTENDUE")
 if "drawImage" in module: errors.append("MODULE : AUCUNE IMAGE, FORMES SIMPLES SEULEMENT")
 tests = "".join((ROOT / p).read_text(encoding="utf8") for p in data.get("tests", []) if (ROOT / p).is_file())
 for needle in ("registre de terrain", "ancienne sauvegarde", "decodeWorld(encodeWorld(", "parties de référence", "un état abîmé est refusé", "le noyau est toujours éclairé",
                "la ruche est toujours éteinte", "porte sans la largeur du passage", "porte dans un mur", "pas de chemin du noyau à l'extraction", "quartier jamais relié au noyau",
-               "aucune issue", "Passage occupé", "trois comptés", "trente secondes", "le retour n'est jamais verrouillé", "quartiers=0", "Extraction réussie", "evenodd", "drawImage"):
+               "aucune issue", "Passage occupé", "trois comptés", "trente secondes", "le retour n'est jamais verrouillé", "quartiers=0", "Extraction réussie", "evenodd", "drawImage",
+               "décision 64", "créature retenue", "ne frappe plus à travers", "flaqueChance", "n'en laisse pas", "conduite hors d'un dédale industriel", "pas de porte dans une épave", "jetsRepos", "ellipse"):
     if needle not in tests: errors.append(f"TESTS : « {needle} » NON COUVERT")
 
 if errors:
     print("\n".join(errors)); sys.exit(1)
-print(f"PASS level monde quartiers v1.44 : {len(worlds)} mondes, {zones} zones avec grammaire et repères, {len(portes)} portes à sceller "
+print(f"PASS level monde quartiers v1.44 : {len(worlds)} mondes, {zones} zones avec grammaire et repères, {len({p for _, p in portes})} portes à sceller, "
+      f"{len({c for _, c in conduites})} conduites de vapeur, flaques d'acide hors extérieur "
       f"({', '.join(regle['worlds'])}), {sum(1 for w in worlds for q in w['zones'] if q['dark'])} zones éteintes, "
       f"{sum(1 for w in worlds for q in w['zones'] if q['generator'])} tableaux, {sum(len(w['locks']) for w in worlds)} accès verrouillés par objectif ; "
       f"valeurs du registre de terrain converties, toutes PROVISOIRES ; visuel BLOCKOUT ; rien vu en navigateur")

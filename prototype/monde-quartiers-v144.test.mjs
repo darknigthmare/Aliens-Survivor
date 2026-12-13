@@ -86,7 +86,8 @@ test("le registre est celui du code", () => {
   assert.equal(data.productionReady, false); assert.equal(data.browser_status, "not_seen_in_browser");
   const portes = data.worlds.flatMap(w => w.zones.flatMap(k => k.doors.map(() => w.id)));
   assert.deepEqual([...new Set(portes)], data.rules.find(r => r.id === "porte").worlds);
-  assert.equal(portes.length, 18);
+  assert.equal(new Set(data.worlds.flatMap(w => w.zones.flatMap(k => k.doors.map(d => d.id)))).size, 33); // 18 d'origine, 15 de la décision 64
+  assert.equal(new Set(data.worlds.flatMap(w => w.zones.flatMap(k => k.pipes.map(c => c.id)))).size, 16);
 });
 
 test("portes : posées de mur à mur dans un passage, loin des accès, jamais dans une zone à véhicules", () => {
@@ -413,4 +414,161 @@ test("plaque de quartier des mondes : en haut, hors de l'objectif, des boutons, 
   const etroit = placerPlaqueMonde(800, 600, 330);
   assert.ok(etroit.y - 13 >= PLAQUE_MONDE.sousHaut && etroit.y < 600 / 2, "écran étroit : sous l'objectif, loin du bas");
   for (const [W, H] of [[1280, 720], [800, 600], [1920, 1080]]) assert.ok(placerPlaqueMonde(W, H, 330).y < H - 200, "jamais collée au bord bas");
+});
+
+// ---- Décision 64 : terrain en campagne (portes sur les autres mondes, flaques d'acide, vapeur) ------------
+import {tirageMondeFlaque, flaqueMondeAdmise} from "./monde-quartiers-v144.mjs";
+const fury = monde("fury161");
+const seuls = (s, zone, garder = []) => { for (const e of s.enemies) if (e.zone === zone && !garder.includes(e)) e.hp = 0; };
+const sceller = (s, id) => s.mondeQuartiers.scellees.push({id, pv: R.portePv, reste: R.porteTenue});
+
+test("décision 64 : chiffres des flaques et de la vapeur, ceux du registre de terrain convertis ; aucun point d'appui", () => {
+  const S = R.source, m = WARRIOR_METRES_PER_PIXEL;
+  assert.deepEqual([R.flaqueChance, R.flaqueMax, R.flaqueDegatsJoueur, R.flaqueDegatsEnnemi], [S.flaqueChance, S.flaqueMax, S.flaqueDegatsJoueur, S.flaqueDegatsEnnemi]);
+  assert.deepEqual([R.flaqueRayon, R.flaqueExclusion, R.flaqueDuree, R.flaqueIntervalle], [S.flaqueRayon * m, S.flaqueExclusion * m, S.flaqueTicks / TICK, S.flaqueIntervalle / TICK]);
+  assert.deepEqual([R.vapeurDuree, R.vapeurDelai, R.vapeurIntervalle, R.vapeurPortee, R.vapeurPoussee, R.conduiteDemi],
+    [S.vapeurTicks / TICK, S.vapeurDelaiTicks / TICK, S.vapeurIntervalle / TICK, S.vapeurPortee * m, S.vapeurPoussee * m, S.conduiteDemi * m]);
+  assert.deepEqual([R.vapeurDemiAngle, R.vapeurDegatsJoueur, R.vapeurDegatsEnnemi], [S.vapeurDemiAngle, S.vapeurDegatsJoueur, S.vapeurDegatsEnnemi]);
+  assert.equal(Object.hasOwn(S, "soclePortee"), false);
+});
+
+test("décision 64 : portes de Fiorina 161, de l'Auriga, de la Renaissance et de Hadley ; ni épave, ni ruche, ni « Après »", () => {
+  for (const id of ["fury161", "auriga", "renaissance", "hadley"]) assert.ok(mondePlan(monde(id)).portes.length > 0, id);
+  for (const w of MONDES) for (const q of mondePlan(w).zones) {
+    if (["epave", "ruche"].includes(q.grammaire) || w.id.startsWith("apres-")) assert.equal(q.portes.length, 0, q.id);
+    if (q.grammaire !== "dedale") assert.equal(q.conduites.length, 0, q.id);
+  }
+  assert.match(refuse(monde("planet4"), plan => { zoneDe(plan, "p4-wreck").portes.push({id: "x", nom: "x", x: 1, y: 1, axe: "h", largeur: 3, zone: "p4-wreck"}); }), /pas de porte dans une épave/);
+  assert.match(refuse(nostromo, plan => { zoneDe(plan, "nostromo-a").conduites.push({...zoneDe(plan, "nostromo-b").conduites[0], id: "x", zone: "nostromo-a"}); }), /conduite hors d'un dédale industriel/);
+});
+
+test("décision 64 : une porte scellée retient l'escouade et les créatures à déplacement propre ; elles comptent dans la pression", () => {
+  const s = partie(fury), porte = mondePlan(fury).portes.find(p => p.id === "fury-ward-1");
+  placer(s, "fury-ward", porte.x, porte.y - 6); seuls(s, "fury-ward");
+  const e = {...structuredClone(s.enemies[0]), zone: "fury-ward", hp: 1e6, x: porte.x, y: porte.y + 1.5};
+  s.enemies.push(e);
+  sceller(s, porte.id);
+  stepWorld(fury, s, {}, 1 / 60);
+  // Déplacement propre : le corps est posé de l'autre côté sans passer par la collision du moteur.
+  for (let i = 0; i < 30; i++) { e.y = porte.y - 1; stepWorld(fury, s, {}, 1 / 60); assert.ok(e.y > porte.y, "créature retenue"); }
+  const equipier = s.squad?.members[0];
+  if (equipier) {
+    Object.assign(equipier, {zone: "fury-ward", x: porte.x, y: porte.y + 1.5}); stepWorld(fury, s, {}, 1 / 60);
+    for (let i = 0; i < 30; i++) {
+      if ((equipier.zone ?? s.zone) !== "fury-ward") break;
+      equipier.y = porte.y - 1; stepWorld(fury, s, {}, 1 / 60);
+      assert.ok((equipier.zone ?? s.zone) !== "fury-ward" || equipier.y > porte.y, "équipier retenu");
+    }
+  }
+  // Une créature d'une autre liste que celle du plan (meute) presse aussi la porte.
+  seuls(s, "fury-ward"); e.hp = 0;
+  const avant = s.mondeQuartiers.scellees[0].pv;
+  stepWorld(fury, s, {}, 1 / 60);
+  assert.equal(s.mondeQuartiers.scellees[0].pv, avant, "personne au contact");
+  const meute = {...structuredClone(s.enemies[0]), zone: "fury-ward", hp: 40, x: porte.x, y: porte.y + 0.5};
+  s.pack = {...(s.pack ?? {}), enemies: [meute]};
+  stepWorld(fury, s, {}, 1 / 60);
+  assert.ok(s.mondeQuartiers.scellees[0].pv < avant, "pression comptée");
+  delete s.pack;
+});
+
+test("décision 64 : un ennemi ne frappe plus à travers une porte scellée", () => {
+  const s = partie(nostromo), e = ennemiDe(s, "nostromo-b");
+  placer(s, "nostromo-b", 10, 19.5); seuls(s, "nostromo-b", [e]); Object.assign(e, {x: 10, y: 20.6, hp: 1e6});
+  sceller(s, "nostromo-b-1");
+  const hp = s.hp; avancer(nostromo, s, 2);
+  assert.equal(s.hp, hp, "aucun coup à travers la porte"); assert.ok(e.y > 20.3);
+  s.mondeQuartiers.scellees = []; avancer(nostromo, s, 2);
+  assert.ok(s.hp < hp, "porte ouverte, le même ennemi frappe");
+});
+
+test("décision 64 : flaque d'acide — une part des morts (flaqueChance), blesse joueur et ennemis, s'évapore, jamais en extérieur", () => {
+  const s = partie(nostromo), zone = getZone(nostromo, "nostromo-b"), e = ennemiDe(s, "nostromo-b"), q = s.mondeQuartiers;
+  placer(s, "nostromo-b", 10, 18); seuls(s, "nostromo-b", [e]); Object.assign(e, {x: 30, y: 31});
+  const clone = (x, hp) => { const k = {...structuredClone(e), x, y: 31, hp}; s.enemies.push(k); return k; };
+  const e2 = clone(29, 10);
+  stepWorld(nostromo, s, {}, 1 / 60); // les deux créatures sont vues vivantes
+  const lieux = []; for (let x = 2800; x <= 3200; x++) if (!blocked(zone, x / 100, 31, 0.43)) lieux.push(x / 100);
+  const tirage = x => tirageMondeFlaque({tick: s.tick + 1, kills: s.kills}, {x, y: 31});
+  // Le tirage est un hachage de l'état : une position de mort qui ne laisse rien, une qui laisse une flaque.
+  const non = lieux.find(x => tirage(x) >= R.flaqueChance); assert.ok(non);
+  Object.assign(e2, {x: non, hp: 0}); stepWorld(nostromo, s, {}, 1 / 60);
+  assert.equal(q.flaques, undefined);
+  const oui = lieux.find(x => tirage(x) < R.flaqueChance); assert.ok(oui);
+  Object.assign(e, {x: oui, hp: 0}); stepWorld(nostromo, s, {}, 1 / 60);
+  assert.equal(q.flaques.length, 1);
+  assert.deepEqual({...q.flaques[0], reste: 0}, {zone: "nostromo-b", x: oui, y: 31, reste: 0});
+  assert.ok(Math.abs(q.flaques[0].reste - (R.flaqueDuree - 1 / 60)) < 1e-9);
+  // Sauvegarde : l'état se relit ; une flaque abîmée est refusée ; une sauvegarde sans le champ reste acceptée.
+  const t = partie(nostromo); t.mondeQuartiers.flaques = [{zone: "nostromo-b", x: 30, y: 31, reste: 5}];
+  assert.deepEqual(decodeWorld(encodeWorld(t), nostromo).mondeQuartiers, t.mondeQuartiers);
+  const abime = modifier => { const c = JSON.parse(encodeWorld(t)); modifier(c.mondeQuartiers); return decodeWorld(JSON.stringify(c), nostromo); };
+  assert.equal(abime(k => { k.flaques[0].reste = R.flaqueDuree + 1; }), null);
+  assert.equal(abime(k => { k.flaques[0].zone = "inconnue"; }), null);
+  assert.equal(abime(k => { k.flaques = []; }), null);
+  const sansChamp = decodeWorld(encodeWorld(t), nostromo); delete sansChamp.mondeQuartiers.flaques;
+  assert.deepEqual(Object.keys(decodeWorld(encodeWorld(sansChamp), nostromo).mondeQuartiers), ["revision", "scellees", "repos", "allumes", "relance"]);
+  // Le joueur à pied est blessé à intervalle fixe.
+  placer(s, "nostromo-b", oui, 31); const hp = s.hp; avancer(nostromo, s, 1);
+  assert.ok(hp - s.hp >= 2 * R.flaqueDegatsJoueur && hp - s.hp <= 4 * R.flaqueDegatsJoueur && (hp - s.hp) % R.flaqueDegatsJoueur === 0, "trois blessures par seconde");
+  // Un ennemi y est blessé ; une mort causée par une flaque n'en laisse pas une autre.
+  placer(s, "nostromo-b", 10, 18);
+  const e3 = clone(oui, R.flaqueDegatsEnnemi), tues = s.kills; avancer(nostromo, s, 0.5);
+  assert.equal(e3.hp, 0); assert.equal(s.kills, tues + 1); assert.equal(q.flaques.length, 1);
+  avancer(nostromo, s, R.flaqueDuree);
+  assert.equal(q.flaques, undefined, "évaporée");
+  // Exclusions : extérieur, accès de la zone, porte, abords de l'extraction, plafond.
+  const f = partie(fury);
+  assert.equal(flaqueMondeAdmise(fury, f, "fury-coast", 10, 10), false, "extérieur");
+  assert.equal(flaqueMondeAdmise(nostromo, s, "nostromo-b", 30, 31), true);
+  assert.equal(flaqueMondeAdmise(nostromo, s, "nostromo-b", 10, 20.5), false, "porte");
+  assert.equal(flaqueMondeAdmise(nostromo, s, "nostromo-b", zone.portals[0].x + 0.5, zone.portals[0].y), false, "accès");
+  assert.equal(flaqueMondeAdmise(nostromo, s, nostromo.extraction.zone, nostromo.extraction.x + 2, nostromo.extraction.y), false, "extraction");
+  q.flaques = Array.from({length: R.flaqueMax}, () => ({zone: "nostromo-b", x: 30, y: 31, reste: 1}));
+  assert.equal(flaqueMondeAdmise(nostromo, s, "nostromo-b", 30, 31), false, "plafond");
+  // Sans l'interrupteur de la vue : aucune flaque, aucun état.
+  const sans = beginWorld(nostromo), k = ennemiDe(sans, "nostromo-b");
+  placer(sans, "nostromo-b", 10, 18); stepWorld(nostromo, sans, {}, 1 / 60); k.hp = 0; avancer(nostromo, sans, 0.5);
+  assert.equal(sans.mondeQuartiers, undefined);
+});
+
+test("décision 64 : vapeur — un tir perce la conduite, le jet blesse et repousse, puis la conduite se repose (jets, jetsRepos)", () => {
+  const s = partie(nostromo), q = s.mondeQuartiers, c = mondePlan(nostromo).conduites.find(k => k.id === "nostromo-b-c2");
+  const modele = structuredClone(ennemiDe(s, "nostromo-b"));
+  placer(s, "nostromo-b", c.x + 2.5, c.y); seuls(s, "nostromo-b");
+  const tirer = () => s.shots.push({x: c.x - 0.1, y: c.y + 0.3, vx: 1, vy: 0, life: 0.5, damage: 15});
+  stepWorld(nostromo, s, {}, 1 / 60);
+  assert.equal(q.jets, undefined);
+  const hp = s.hp, x = s.player.x;
+  tirer(); stepWorld(nostromo, s, {}, 1 / 60);
+  assert.equal(q.jets.length, 1); assert.equal(q.jets[0].id, c.id);
+  assert.equal(s.shots.length, 1, "le projectile n'est pas arrêté");
+  assert.equal(s.hp, hp - R.vapeurDegatsJoueur); assert.ok(Math.abs(s.player.x - x - R.vapeurPoussee) < 1e-9, "repoussé");
+  assert.deepEqual(decodeWorld(encodeWorld(s), nostromo).mondeQuartiers, q);
+  const e = {...modele, x: c.x + 1, y: c.y, hp: R.vapeurDegatsEnnemi}, tues = s.kills; s.enemies.push(e);
+  avancer(nostromo, s, 0.3);
+  assert.equal(e.hp, 0); assert.equal(s.kills, tues + 1);
+  assert.equal((hp - s.hp) % R.vapeurDegatsJoueur, 0);
+  // Hors du cône : rien.
+  placer(s, "nostromo-b", 10, 18); const hors = s.hp; avancer(nostromo, s, 1); assert.equal(s.hp, hors);
+  avancer(nostromo, s, R.vapeurDuree - 1);
+  assert.equal(q.jets, undefined); assert.equal(q.jetsRepos[0].id, c.id);
+  tirer(); stepWorld(nostromo, s, {}, 1 / 60);
+  assert.equal(q.jets, undefined, "pas de perçage pendant le délai");
+  const abime = modifier => { const k = JSON.parse(encodeWorld(s)); modifier(k.mondeQuartiers); return decodeWorld(JSON.stringify(k), nostromo); };
+  assert.equal(abime(k => { k.jetsRepos[0].id = "inconnue"; }), null);
+  assert.equal(abime(k => { k.jets = [{id: c.id, reste: 1}]; }), null, "une conduite ne peut pas jaillir et se reposer à la fois");
+  avancer(nostromo, s, R.vapeurDelai + 0.1);
+  assert.equal(q.jetsRepos, undefined);
+  tirer(); stepWorld(nostromo, s, {}, 1 / 60);
+  assert.equal(q.jets.length, 1);
+});
+
+test("décision 64 : dessin BLOCKOUT des flaques, des conduites et du jet, sans image", () => {
+  const s = partie(nostromo); placer(s, "nostromo-b", 30, 31);
+  Object.assign(s.mondeQuartiers, {flaques: [{zone: "nostromo-b", x: 30, y: 31, reste: 5}], jets: [{id: "nostromo-b-c2", reste: 2}], jetsRepos: [{id: "nostromo-b-c1", reste: 3}]});
+  const t = toile(); dessinerMondeQuartiers(t, {x: 0, y: 0, w: 80, h: 60, scale: 10}, nostromo, s, 800, 600);
+  const noms = t.appels.map(a => a[0]), textes = t.appels.filter(a => a[0] === "fillText").map(a => a[1]);
+  assert.ok(noms.includes("ellipse")); assert.ok(noms.includes("arc")); assert.ok(!noms.includes("drawImage"));
+  assert.ok(textes.some(x => /^ACIDE · 5 s/.test(x))); assert.ok(textes.some(x => /^VAPEUR · 2 s/.test(x))); assert.ok(textes.some(x => /^CONDUITE · PRESSION 3 s/.test(x)));
 });

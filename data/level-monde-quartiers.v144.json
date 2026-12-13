@@ -5,9 +5,10 @@
     57,
     58,
     59,
-    60
+    60,
+    64
   ],
-  "notes": "Grammaire de quartiers appliquée au moteur des mondes de campagne et d'expédition (world-engine.mjs, world-view.mjs). Aucun plan existant n'est modifié : le module déclare une grammaire par zone, ajoute des repères, pose des portes à sceller dans des goulets des plans existants, éteint certaines zones et verrouille des accès par objectif. Positions et noms sont des créations originales du jeu, choisis d'après la fonction des lieux ; aucun plan publié n'est repris. Toutes les valeurs sont PROVISOIRES. Visuel BLOCKOUT : traits, cadres et libellés.",
+  "notes": "Grammaire de quartiers appliquée au moteur des mondes de campagne et d'expédition (world-engine.mjs, world-view.mjs). Aucun plan existant n'est modifié : le module déclare une grammaire par zone, ajoute des repères, pose des portes à sceller dans des goulets des plans existants, éteint certaines zones et verrouille des accès par objectif. Positions et noms sont des créations originales du jeu, choisis d'après la fonction des lieux ; aucun plan publié n'est repris. Toutes les valeurs sont PROVISOIRES. Visuel BLOCKOUT : traits, cadres et libellés. Décision 64 (terrain en campagne) : portes sur Fiorina 161, l'Auriga, la station Renaissance et Hadley ; flaques d'acide hors grammaire « extérieur » ; conduites de vapeur des dédales industriels.",
   "status": "PROVISOIRE",
   "visual_status": "BLOCKOUT",
   "rules_status": "tested",
@@ -22,13 +23,13 @@
     "prototype/monde-quartiers-v144.test.mjs"
   ],
   "activation": "La vue appelle activerMondeQuartiersVue(query) avant toute création de partie ; beginWorld ajoute alors s.mondeQuartiers. Paramètre d'adresse &quartiers=0 pour s'en passer. Sans cet appel (tests, simulations, validateurs historiques), le champ n'existe pas et aucun crochet n'agit.",
-  "determinism": "Aucun tirage : ni générateur de la partie, ni générateur dérivé, ni horloge réelle. Les positions sont fixes.",
+  "determinism": "Ni générateur de la partie, ni horloge réelle. Positions fixes. Seul tirage : une flaque d'acide pour une part des morts (flaqueChance), par hachage de l'état (pas de la partie, éliminations, position de la mort) ; ce moteur n'a pas de graine de partie.",
   "save": {
     "fields": [
       "mondeQuartiers"
     ],
-    "shape": "{revision, scellees:[{id,pv,reste}], repos:[{id,reste}], allumes:[zone], relance}",
-    "legacy": "Une sauvegarde sans le champ est acceptée telle quelle et reprend sans quartiers : ni porte, ni zone éteinte, ni accès verrouillé par ce module. Les verrous d'accès n'ont pas d'état propre : ils se lisent sur les objectifs déjà faits."
+    "shape": "{revision, scellees:[{id,pv,reste}], repos:[{id,reste}], allumes:[zone], relance, flaques?:[{zone,x,y,reste}], jets?:[{id,reste}], jetsRepos?:[{id,reste}]}",
+    "legacy": "Une sauvegarde sans le champ est acceptée telle quelle et reprend sans quartiers : ni porte, ni zone éteinte, ni accès verrouillé par ce module. Les verrous d'accès n'ont pas d'état propre : ils se lisent sur les objectifs déjà faits. Les champs flaques, jets et jetsRepos sont facultatifs et n'existent que non vides : une sauvegarde faite avant la décision 64 ne les porte pas et reprend sans flaque ni jet."
   },
   "units": {
     "rule": "Le moteur des mondes travaille en mètres et en secondes. Les règles de data/level-terrain.v144.json sont en pixels et en pas ; elles sont converties par deux constantes du dépôt.",
@@ -53,7 +54,24 @@
     "obscurRayon": 150,
     "obscurVoile": 0.72,
     "generateurTicks": 180,
-    "generateurPortee": 56
+    "generateurPortee": 56,
+    "flaqueChance": 0.25,
+    "flaqueMax": 14,
+    "flaqueRayon": 26,
+    "flaqueTicks": 720,
+    "flaqueIntervalle": 20,
+    "flaqueDegatsJoueur": 3,
+    "flaqueDegatsEnnemi": 4,
+    "flaqueExclusion": 72,
+    "vapeurTicks": 240,
+    "vapeurDelaiTicks": 600,
+    "vapeurPortee": 112,
+    "vapeurDemiAngle": 0.5,
+    "vapeurIntervalle": 15,
+    "vapeurDegatsJoueur": 4,
+    "vapeurDegatsEnnemi": 6,
+    "vapeurPoussee": 14,
+    "conduiteDemi": 14
   },
   "values": {
     "revision": 1,
@@ -70,7 +88,24 @@
     "obscurRayon": 7.2,
     "obscurVoile": 0.72,
     "generateurDuree": 3,
-    "generateurPortee": 2.688
+    "generateurPortee": 2.688,
+    "flaqueChance": 0.25,
+    "flaqueMax": 14,
+    "flaqueRayon": 1.248,
+    "flaqueDuree": 12,
+    "flaqueIntervalle": 0.3333333333333333,
+    "flaqueDegatsJoueur": 3,
+    "flaqueDegatsEnnemi": 4,
+    "flaqueExclusion": 3.456,
+    "vapeurDuree": 4,
+    "vapeurDelai": 10,
+    "vapeurPortee": 5.376,
+    "vapeurDemiAngle": 0.5,
+    "vapeurIntervalle": 0.25,
+    "vapeurDegatsJoueur": 4,
+    "vapeurDegatsEnnemi": 6,
+    "vapeurPoussee": 0.672,
+    "conduiteDemi": 0.672
   },
   "grammars": {
     "bloc": "Bloc de vie",
@@ -89,7 +124,8 @@
       "mondeProche(world,s)",
       "mondeAcces(world,s,zone)",
       "mondeGeste(world,s,action)",
-      "stepMondeQuartiers(world,s,dt)"
+      "stepMondeQuartiers(world,s,dt)",
+      "const voit=(s,zone,a,b)=>"
     ],
     "prototype/world-view.mjs": [
       "from \"./monde-quartiers-v144.mjs\"",
@@ -101,11 +137,16 @@
     {
       "id": "porte",
       "name": "Porte à sceller",
-      "rule": "Geste d'interaction (E, bouton Interagir) à portée, à pied. La porte scellée arrête le joueur, les ennemis qui passent par la collision du moteur et les projectiles. Chaque ennemi collé à elle retire un point de structure par soixantième de seconde, trois ennemis comptés au plus. Elle cède, ou se déverrouille seule après la tenue maximale, ou le joueur la rouvre ; elle se réarme ensuite avant de pouvoir être scellée à nouveau.",
-      "limit": "Scellement refusé si le passage est occupé, ou si un parcours depuis le joueur ne rejoint plus aucun accès ouvert de la zone (ni l'extraction si elle s'y trouve).",
+      "rule": "Geste d'interaction (E, bouton Interagir) à portée, à pied. La porte scellée arrête le joueur, les projectiles, les ennemis qui passent par la collision du moteur, et tout corps à déplacement propre (escouade, civils, nageur, parasites, meute) : celui-ci retrouve sa place du pas précédent s'il l'a franchie ou s'en est approché à moins de son rayon. Un ennemi ne frappe pas à travers elle. Chaque ennemi collé à elle, quelle que soit sa liste, retire un point de structure par soixantième de seconde, trois ennemis comptés au plus. Elle cède, ou se déverrouille seule après la tenue maximale, ou le joueur la rouvre ; elle se réarme ensuite avant de pouvoir être scellée à nouveau.",
+      "limit": "Scellement refusé si le passage est occupé (joueur, ennemi, équipier ou civil), ou si un parcours depuis le joueur ne rejoint plus aucun accès ouvert de la zone (ni l'extraction si elle s'y trouve). Aucune porte dans une épave, une ruche, ni dans la campagne « Après ».",
       "worlds": [
+        "hadley",
+        "hadley-horde",
+        "fury161",
         "nostromo",
-        "sevastopol"
+        "sevastopol",
+        "auriga",
+        "renaissance"
       ]
     },
     {
@@ -131,6 +172,18 @@
       "name": "Repères nommés",
       "rule": "Chaque zone a au moins deux repères nommés : ceux du plan d'origine, complétés par des ajouts v1.44 dessinés en BLOCKOUT.",
       "limit": "Les repères n'ont aucun effet de règle."
+    },
+    {
+      "id": "flaque",
+      "name": "Flaque d'acide",
+      "rule": "Une part des créatures tuées (flaqueChance) laisse une flaque : elle blesse le joueur à pied et les ennemis qui s'y tiennent, à intervalle fixe, puis s'évapore. Une mort causée par une flaque n'en laisse pas une autre.",
+      "limit": "Jamais dans une zone de grammaire « extérieur », ni sur un accès de la zone, ni sur une porte, ni près de l'extraction (flaqueExclusion) ; nombre plafonné (flaqueMax)."
+    },
+    {
+      "id": "vapeur",
+      "name": "Conduite de vapeur",
+      "rule": "Un tir du joueur qui traverse une conduite la perce : cône qui blesse et repousse joueur à pied et ennemis en vue directe, à intervalle fixe, pendant vapeurDuree ; puis vapeurDelai avant de la percer à nouveau. Le projectile n'est pas arrêté. Le cône dessiné cache ce qu'il recouvre.",
+      "limit": "Grammaire « dédale industriel » seulement ; positions fixes."
     }
   ],
   "validation": {
@@ -142,7 +195,9 @@
       "générateur sur du sol, à plus de trois mètres de tout accès ou objectif",
       "aucune porte ni générateur dans une zone à véhicules",
       "chaque quartier relié au noyau une fois ses accès ouverts",
-      "les objectifs s'enchaînent sans impasse ; l'extraction est joignable"
+      "les objectifs s'enchaînent sans impasse ; l'extraction est joignable",
+      "aucune porte dans une épave",
+      "conduite dans un dédale industriel seulement, sur du sol, jet dégagé sur toute sa portée, à plus de trois mètres de tout accès ou objectif"
     ],
     "seeds": "sans objet : plans fixes, aucun tirage"
   },
@@ -182,6 +237,7 @@
           "dark": false,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Plateforme d’atterrissage",
             "Porte du brise-vent",
@@ -209,6 +265,7 @@
           "dark": false,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Trafic aérien",
             "Liaison orbitale"
@@ -222,7 +279,25 @@
           "core": false,
           "dark": false,
           "generator": null,
-          "doors": [],
+          "doors": [
+            {
+              "id": "block-a-1",
+              "name": "Porte nord de la coursive A",
+              "x": 29.35,
+              "y": 21,
+              "axis": "h",
+              "width": 4.9
+            },
+            {
+              "id": "block-a-2",
+              "name": "Porte sud de la coursive A",
+              "x": 29.35,
+              "y": 50,
+              "axis": "h",
+              "width": 4.9
+            }
+          ],
+          "pipes": [],
           "landmarks": [
             "Appartements nord",
             "Habitation A1",
@@ -240,7 +315,25 @@
           "core": false,
           "dark": false,
           "generator": null,
-          "doors": [],
+          "doors": [
+            {
+              "id": "block-b-1",
+              "name": "Porte nord de la coursive B",
+              "x": 29.35,
+              "y": 21,
+              "axis": "h",
+              "width": 4.9
+            },
+            {
+              "id": "block-b-2",
+              "name": "Porte sud de la coursive B",
+              "x": 29.35,
+              "y": 50,
+              "axis": "h",
+              "width": 4.9
+            }
+          ],
+          "pipes": [],
           "landmarks": [
             "Administration",
             "Officiers de permanence",
@@ -259,6 +352,7 @@
           "dark": false,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Magasin de pièces",
             "Bureaux commerciaux",
@@ -277,6 +371,7 @@
           "dark": false,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Réfectoire",
             "Salle de détente",
@@ -294,7 +389,25 @@
           "core": false,
           "dark": false,
           "generator": null,
-          "doors": [],
+          "doors": [
+            {
+              "id": "block-e-1",
+              "name": "Porte nord de la coursive E",
+              "x": 35.35,
+              "y": 20,
+              "axis": "h",
+              "width": 4.9
+            },
+            {
+              "id": "block-e-2",
+              "name": "Porte sud de la coursive E",
+              "x": 35.35,
+              "y": 60,
+              "axis": "h",
+              "width": 4.9
+            }
+          ],
+          "pipes": [],
           "landmarks": [
             "Bureau Weyland-Yutani",
             "Bureau des concessions",
@@ -314,7 +427,25 @@
           "core": false,
           "dark": false,
           "generator": null,
-          "doors": [],
+          "doors": [
+            {
+              "id": "operations-1",
+              "name": "Porte nord de la coursive des opérations",
+              "x": 35.35,
+              "y": 20,
+              "axis": "h",
+              "width": 4.9
+            },
+            {
+              "id": "operations-2",
+              "name": "Porte sud de la coursive des opérations",
+              "x": 35.35,
+              "y": 60,
+              "axis": "h",
+              "width": 4.9
+            }
+          ],
+          "pipes": [],
           "landmarks": [
             "Chirurgie",
             "Bureau médical",
@@ -337,6 +468,7 @@
           "dark": false,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Guichet",
             "Tri du fret"
@@ -351,6 +483,7 @@
           "dark": false,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Comptoir",
             "Salle du fond"
@@ -376,6 +509,7 @@
           "dark": false,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Salle de jeu",
             "Passerelle du bloc E"
@@ -390,6 +524,22 @@
           "dark": false,
           "generator": null,
           "doors": [],
+          "pipes": [
+            {
+              "id": "service-c1",
+              "x": 11,
+              "y": 1.5,
+              "dx": 0,
+              "dy": 1
+            },
+            {
+              "id": "service-c2",
+              "x": 1.5,
+              "y": 8.5,
+              "dx": 1,
+              "dy": 0
+            }
+          ],
           "landmarks": [
             "Canalisation · 250 m",
             "Canalisation · 500 m",
@@ -409,6 +559,22 @@
           "dark": false,
           "generator": null,
           "doors": [],
+          "pipes": [
+            {
+              "id": "processor-c1",
+              "x": 70,
+              "y": 1.5,
+              "dx": 0,
+              "dy": 1
+            },
+            {
+              "id": "processor-c2",
+              "x": 144.5,
+              "y": 98,
+              "dx": -1,
+              "dy": 0
+            }
+          ],
           "landmarks": [
             "Accès de service",
             "Échangeurs de chaleur",
@@ -425,6 +591,7 @@
           "dark": true,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Niveau des conduites",
             "Chambre des cocons",
@@ -440,6 +607,7 @@
           "dark": true,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Ouverture dans la coque",
             "Galerie du pilote"
@@ -454,6 +622,7 @@
           "dark": true,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Siège du pilote fossile",
             "Brèche vers la soute"
@@ -468,6 +637,7 @@
           "dark": true,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Voile au-dessus de la couvée",
             "Alvéoles enfouies"
@@ -511,6 +681,7 @@
           "dark": false,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Plateforme d’atterrissage",
             "Porte du brise-vent",
@@ -538,6 +709,7 @@
           "dark": false,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Trafic aérien",
             "Liaison orbitale"
@@ -551,7 +723,25 @@
           "core": false,
           "dark": false,
           "generator": null,
-          "doors": [],
+          "doors": [
+            {
+              "id": "block-a-1",
+              "name": "Porte nord de la coursive A",
+              "x": 29.35,
+              "y": 21,
+              "axis": "h",
+              "width": 4.9
+            },
+            {
+              "id": "block-a-2",
+              "name": "Porte sud de la coursive A",
+              "x": 29.35,
+              "y": 50,
+              "axis": "h",
+              "width": 4.9
+            }
+          ],
+          "pipes": [],
           "landmarks": [
             "Appartements nord",
             "Habitation A1",
@@ -569,7 +759,25 @@
           "core": false,
           "dark": false,
           "generator": null,
-          "doors": [],
+          "doors": [
+            {
+              "id": "block-b-1",
+              "name": "Porte nord de la coursive B",
+              "x": 29.35,
+              "y": 21,
+              "axis": "h",
+              "width": 4.9
+            },
+            {
+              "id": "block-b-2",
+              "name": "Porte sud de la coursive B",
+              "x": 29.35,
+              "y": 50,
+              "axis": "h",
+              "width": 4.9
+            }
+          ],
+          "pipes": [],
           "landmarks": [
             "Administration",
             "Officiers de permanence",
@@ -588,6 +796,7 @@
           "dark": false,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Magasin de pièces",
             "Bureaux commerciaux",
@@ -606,6 +815,7 @@
           "dark": false,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Réfectoire",
             "Salle de détente",
@@ -623,7 +833,25 @@
           "core": false,
           "dark": false,
           "generator": null,
-          "doors": [],
+          "doors": [
+            {
+              "id": "block-e-1",
+              "name": "Porte nord de la coursive E",
+              "x": 35.35,
+              "y": 20,
+              "axis": "h",
+              "width": 4.9
+            },
+            {
+              "id": "block-e-2",
+              "name": "Porte sud de la coursive E",
+              "x": 35.35,
+              "y": 60,
+              "axis": "h",
+              "width": 4.9
+            }
+          ],
+          "pipes": [],
           "landmarks": [
             "Bureau Weyland-Yutani",
             "Bureau des concessions",
@@ -643,7 +871,25 @@
           "core": false,
           "dark": false,
           "generator": null,
-          "doors": [],
+          "doors": [
+            {
+              "id": "operations-1",
+              "name": "Porte nord de la coursive des opérations",
+              "x": 35.35,
+              "y": 20,
+              "axis": "h",
+              "width": 4.9
+            },
+            {
+              "id": "operations-2",
+              "name": "Porte sud de la coursive des opérations",
+              "x": 35.35,
+              "y": 60,
+              "axis": "h",
+              "width": 4.9
+            }
+          ],
+          "pipes": [],
           "landmarks": [
             "Chirurgie",
             "Bureau médical",
@@ -666,6 +912,7 @@
           "dark": false,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Guichet",
             "Tri du fret"
@@ -680,6 +927,7 @@
           "dark": false,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Comptoir",
             "Salle du fond"
@@ -705,6 +953,7 @@
           "dark": false,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Salle de jeu",
             "Passerelle du bloc E"
@@ -719,6 +968,22 @@
           "dark": false,
           "generator": null,
           "doors": [],
+          "pipes": [
+            {
+              "id": "service-c1",
+              "x": 11,
+              "y": 1.5,
+              "dx": 0,
+              "dy": 1
+            },
+            {
+              "id": "service-c2",
+              "x": 1.5,
+              "y": 8.5,
+              "dx": 1,
+              "dy": 0
+            }
+          ],
           "landmarks": [
             "Canalisation · 250 m",
             "Canalisation · 500 m",
@@ -738,6 +1003,22 @@
           "dark": false,
           "generator": null,
           "doors": [],
+          "pipes": [
+            {
+              "id": "processor-c1",
+              "x": 70,
+              "y": 1.5,
+              "dx": 0,
+              "dy": 1
+            },
+            {
+              "id": "processor-c2",
+              "x": 144.5,
+              "y": 98,
+              "dx": -1,
+              "dy": 0
+            }
+          ],
           "landmarks": [
             "Accès de service",
             "Échangeurs de chaleur",
@@ -754,6 +1035,7 @@
           "dark": true,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Niveau des conduites",
             "Chambre des cocons",
@@ -769,6 +1051,7 @@
           "dark": true,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Ouverture dans la coque",
             "Galerie du pilote"
@@ -783,6 +1066,7 @@
           "dark": true,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Siège du pilote fossile",
             "Brèche vers la soute"
@@ -797,6 +1081,7 @@
           "dark": true,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Voile au-dessus de la couvée",
             "Alvéoles enfouies"
@@ -846,6 +1131,7 @@
           "dark": false,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Épave de l’EEV",
             "Piste des derricks",
@@ -861,6 +1147,7 @@
           "dark": false,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Sas météo",
             "Quartier des détenus",
@@ -875,7 +1162,25 @@
           "core": false,
           "dark": false,
           "generator": null,
-          "doors": [],
+          "doors": [
+            {
+              "id": "fury-ward-1",
+              "name": "Porte du réfectoire",
+              "x": 18.5,
+              "y": 23,
+              "axis": "h",
+              "width": 3
+            },
+            {
+              "id": "fury-ward-2",
+              "name": "Porte des communications",
+              "x": 43.5,
+              "y": 23,
+              "axis": "h",
+              "width": 3
+            }
+          ],
+          "pipes": [],
           "landmarks": [
             "Décontamination",
             "Dortoir",
@@ -896,7 +1201,32 @@
             "x": 40,
             "y": 25
           },
-          "doors": [],
+          "doors": [
+            {
+              "id": "fury-foundry-1",
+              "name": "Porte des galeries",
+              "x": 19,
+              "y": 22.5,
+              "axis": "v",
+              "width": 5
+            }
+          ],
+          "pipes": [
+            {
+              "id": "fury-foundry-c1",
+              "x": 20.5,
+              "y": 36,
+              "dx": 1,
+              "dy": 0
+            },
+            {
+              "id": "fury-foundry-c2",
+              "x": 62.5,
+              "y": 14,
+              "dx": 1,
+              "dy": 0
+            }
+          ],
           "landmarks": [
             "Entrée des galeries",
             "Moule à plomb",
@@ -941,6 +1271,7 @@
           "dark": false,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Rive du lac",
             "Blés cultivés",
@@ -958,6 +1289,7 @@
           "dark": false,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Porte de la cité",
             "Place des Ingénieurs",
@@ -973,6 +1305,7 @@
           "dark": true,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Brèche dans la coque",
             "Passerelle"
@@ -987,6 +1320,7 @@
           "dark": false,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Nef",
             "Études de David",
@@ -1063,6 +1397,7 @@
               "width": 4
             }
           ],
+          "pipes": [],
           "landmarks": [
             "Hypersommeil",
             "Carré de l’équipage",
@@ -1104,6 +1439,22 @@
               "y": 20,
               "axis": "h",
               "width": 4
+            }
+          ],
+          "pipes": [
+            {
+              "id": "nostromo-b-c1",
+              "x": 7.5,
+              "y": 10.5,
+              "dx": 0,
+              "dy": -1
+            },
+            {
+              "id": "nostromo-b-c2",
+              "x": 27.5,
+              "y": 25,
+              "dx": 1,
+              "dy": 0
             }
           ],
           "landmarks": [
@@ -1151,6 +1502,22 @@
               "width": 5
             }
           ],
+          "pipes": [
+            {
+              "id": "nostromo-c-c1",
+              "x": 3.5,
+              "y": 10,
+              "dx": 1,
+              "dy": 0
+            },
+            {
+              "id": "nostromo-c-c2",
+              "x": 61.5,
+              "y": 42,
+              "dx": 1,
+              "dy": 0
+            }
+          ],
           "landmarks": [
             "Échelle du pont B",
             "Machines",
@@ -1167,6 +1534,7 @@
           "dark": false,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Sas",
             "Poste de pilotage"
@@ -1221,6 +1589,7 @@
               "width": 5
             }
           ],
+          "pipes": [],
           "landmarks": [
             "Towerlink",
             "Salle d’attente",
@@ -1262,6 +1631,7 @@
               "width": 4
             }
           ],
+          "pipes": [],
           "landmarks": [
             "Accueil",
             "Soins",
@@ -1305,6 +1675,22 @@
               "y": 36,
               "axis": "h",
               "width": 5
+            }
+          ],
+          "pipes": [
+            {
+              "id": "sev-synth-c1",
+              "x": 10.5,
+              "y": 20.5,
+              "dx": 0,
+              "dy": 1
+            },
+            {
+              "id": "sev-synth-c2",
+              "x": 63.5,
+              "y": 43,
+              "dx": 1,
+              "dy": 0
             }
           ],
           "landmarks": [
@@ -1352,6 +1738,7 @@
           "dark": false,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Baie de retour",
             "Rampe extérieure"
@@ -1366,6 +1753,7 @@
           "dark": false,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Rampe du Prometheus",
             "Sous le vent du premier éperon",
@@ -1383,6 +1771,7 @@
           "dark": true,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Porche de la pyramide",
             "Bifurcation des galeries",
@@ -1398,6 +1787,7 @@
           "dark": false,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Seuil monumental",
             "Perspective de la tête sculptée"
@@ -1456,6 +1846,7 @@
           "dark": false,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Registre des cuves",
             "Vestiaire"
@@ -1470,6 +1861,7 @@
           "dark": false,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Commande de quarantaine",
             "Cellules d’observation"
@@ -1483,7 +1875,17 @@
           "core": false,
           "dark": false,
           "generator": null,
-          "doors": [],
+          "doors": [
+            {
+              "id": "auriga-galley-1",
+              "name": "Porte du puits de l’ascenseur",
+              "x": 42,
+              "y": 16.5,
+              "axis": "v",
+              "width": 5
+            }
+          ],
+          "pipes": [],
           "landmarks": [
             "Poche d’air de service",
             "Puits de l’ascenseur"
@@ -1498,6 +1900,22 @@
           "dark": false,
           "generator": null,
           "doors": [],
+          "pipes": [
+            {
+              "id": "auriga-dock-c1",
+              "x": 9.5,
+              "y": 13.5,
+              "dx": 0,
+              "dy": 1
+            },
+            {
+              "id": "auriga-dock-c2",
+              "x": 32.5,
+              "y": 21,
+              "dx": 1,
+              "dy": 0
+            }
+          ],
           "landmarks": [
             "Verrou de la passerelle",
             "Embarquement sur la Betty"
@@ -1512,6 +1930,7 @@
           "dark": false,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Treuil des attaches",
             "Rampe du quai"
@@ -1526,6 +1945,7 @@
           "dark": false,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Console de séparation",
             "Fauteuil du pilote"
@@ -1565,7 +1985,32 @@
           "core": true,
           "dark": false,
           "generator": null,
-          "doors": [],
+          "doors": [
+            {
+              "id": "renaissance-cryo-1",
+              "name": "Porte des cadres cryogéniques",
+              "x": 14,
+              "y": 7.35,
+              "axis": "v",
+              "width": 4.9
+            }
+          ],
+          "pipes": [
+            {
+              "id": "renaissance-cryo-c1",
+              "x": 8,
+              "y": 9,
+              "dx": 1,
+              "dy": 0
+            },
+            {
+              "id": "renaissance-cryo-c2",
+              "x": 18,
+              "y": 5.5,
+              "dx": 1,
+              "dy": 0
+            }
+          ],
           "landmarks": [
             "Réserve de cryocarburant",
             "Cadres cryogéniques"
@@ -1579,7 +2024,17 @@
           "core": false,
           "dark": false,
           "generator": null,
-          "doors": [],
+          "doors": [
+            {
+              "id": "renaissance-passage-1",
+              "name": "Porte de la coursive de Romulus",
+              "x": 17,
+              "y": 7.23,
+              "axis": "v",
+              "width": 3.55
+            }
+          ],
+          "pipes": [],
           "landmarks": [
             "Andy · Régulation thermique",
             "Sas de Romulus"
@@ -1593,7 +2048,17 @@
           "core": false,
           "dark": false,
           "generator": null,
-          "doors": [],
+          "doors": [
+            {
+              "id": "renaissance-lift-1",
+              "name": "Porte du monte-charge",
+              "x": 16,
+              "y": 7.2,
+              "axis": "v",
+              "width": 3.3
+            }
+          ],
+          "pipes": [],
           "landmarks": [
             "Rappel du monte-charge",
             "Cabine de fret"
@@ -1624,6 +2089,7 @@
           "dark": false,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Aire de pose",
             "Balise de détresse",
@@ -1644,6 +2110,7 @@
           "dark": true,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Brèche de la coque",
             "Fond de soute",
@@ -1661,6 +2128,7 @@
           "dark": false,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Sas de la navette",
             "Tableau d’alimentation",
@@ -1684,6 +2152,7 @@
             "y": 98
           },
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Cloison du hangar",
             "Registre des capsules",
@@ -1724,6 +2193,7 @@
           "dark": false,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Aire de pose",
             "Balise de détresse",
@@ -1744,6 +2214,7 @@
           "dark": true,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Brèche de la coque",
             "Fond de soute",
@@ -1761,6 +2232,7 @@
           "dark": false,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Sas de la navette",
             "Tableau d’alimentation",
@@ -1784,6 +2256,7 @@
             "y": 98
           },
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Cloison du hangar",
             "Registre des capsules",
@@ -1824,6 +2297,7 @@
           "dark": false,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Aire de pose",
             "Balise de détresse",
@@ -1844,6 +2318,7 @@
           "dark": true,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Brèche de la coque",
             "Fond de soute",
@@ -1861,6 +2336,7 @@
           "dark": false,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Sas de la navette",
             "Tableau d’alimentation",
@@ -1884,6 +2360,7 @@
             "y": 98
           },
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Cloison du hangar",
             "Registre des capsules",
@@ -1924,6 +2401,7 @@
           "dark": false,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Aire de pose",
             "Balise de détresse",
@@ -1944,6 +2422,7 @@
           "dark": true,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Brèche de la coque",
             "Fond de soute",
@@ -1961,6 +2440,7 @@
           "dark": false,
           "generator": null,
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Sas de la navette",
             "Tableau d’alimentation",
@@ -1984,6 +2464,7 @@
             "y": 98
           },
           "doors": [],
+          "pipes": [],
           "landmarks": [
             "Cloison du hangar",
             "Registre des capsules",
@@ -1997,16 +2478,15 @@
     }
   ],
   "not_coded": [
-    "Portes à sceller hors Nostromo et Sévastopol : Fiorina 161, Planète 4 et la campagne « Après » ont une escouade dont le déplacement ne passe pas par la collision du moteur (elle traverserait la porte) ; l'Auriga et la station Renaissance ont des créatures à déplacement propre (nageur, facehuggers thermiques) ; LV-223 n'a aucun ennemi ; Hadley a déjà ses verrous (world-defense.mjs).",
-    "Bouche à souder, flaque d'acide, jet de vapeur, cuve inflammable : le moteur des mondes n'a ni bouches de conduit génériques, ni mort d'ennemi qui laisse un effet au sol, ni zone de feu.",
-    "Point d'appui et sentinelle fixe réveillée par le générateur : ce moteur n'a pas de sentinelle.",
+    "Point d'appui : ce moteur n'a pas de défense posable à portée (world-defense.mjs : barricade, générateur, verrou ; aucune sentinelle). Le chiffre du registre (soclePortee) étend la portée d'une sentinelle : rien à étendre ici.",
+    "Bouche à souder, cuve inflammable, sentinelle fixe réveillée par le générateur : ni bouches de conduit génériques, ni zone de feu, ni sentinelle dans ce moteur.",
     "Ouverture d'un accès à une minute fixe avec annonce : la campagne n'a pas d'horloge de partie.",
-    "Accès verrouillés sur Hadley et Sévastopol : monde ouvert pour l'un, deux ailes au choix pour l'autre."
+    "Accès verrouillés sur Hadley et Sévastopol : monde ouvert pour l'un, deux ailes au choix pour l'autre.",
+    "Conduites dans le puits du monte-charge de la Renaissance : aucun emplacement mesuré ne convenait."
   ],
   "limits": [
     "Rien n'a été vu dans un navigateur : ni le dessin des portes, ni le voile des zones éteintes, ni la plaque de quartier, ni leur place par rapport au HUD.",
     "Aucune valeur n'est équilibrée. Les mondes concernés ont un ou deux ennemis par zone : l'intérêt d'une porte scellée y est à juger en jeu.",
-    "Un ennemi peut frapper à travers une porte scellée si le joueur se tient à moins de 1,2 m derrière elle : seuls le déplacement et les tirs sont arrêtés.",
     "Les ennemis ne contournent pas une porte scellée : ils marchent droit vers le joueur quand ils le voient, et la vue n'est pas coupée par la porte.",
     "La pression sur une porte n'est comptée que dans la zone où se trouve le joueur ; les minuteries courent partout.",
     "Zone éteinte : effet de vue seulement ; le coût du voile n'est pas mesuré. Les zones de ruche et d'épave restent éteintes toute la partie.",
@@ -2014,6 +2494,23 @@
     "Une sauvegarde « Après » de première version, migrée à l'ouverture, repart d'une partie neuve et reçoit donc les quartiers.",
     "La borne de largeur d'une porte (5) est reprise du registre de terrain où elle compte des cases ; elle est lue ici en mètres.",
     "Le guide d'itinéraire de la carte ne tient compte ni des portes scellées ni des accès verrouillés (comme pour les verrous d'origine).",
-    "Les verrous d'accès changent l'ordre de visite libre de Fiorina 161, de Planète 4, du Nostromo et de LV-223 : à confirmer."
-  ]
+    "Les verrous d'accès changent l'ordre de visite libre de Fiorina 161, de Planète 4, du Nostromo et de LV-223 : à confirmer.",
+    "Décision 64 : rien n'a été vu dans un navigateur (flaques, conduites, cône de vapeur, nouvelles portes).",
+    "Un corps retenu par une porte scellée est remis à sa place du pas précédent : un équipier ou un civil dont l'itinéraire traverse la porte piétine devant elle jusqu'à sa réouverture ; rien ne le fait contourner.",
+    "Les tirs de l'escouade et les traceurs de la horde ne passent pas par les projectiles du moteur : une porte scellée ne les arrête pas, et ils ne percent pas une conduite.",
+    "Flaque : seuls le joueur à pied et les ennemis sont blessés ; équipiers et civils ne le sont pas. Les ennemis de la horde, retirés de leur liste à leur mort, ne laissent pas de flaque (ils n'existent qu'en extérieur).",
+    "Flaque et vapeur n'agissent que dans la zone où se trouve le joueur ; leurs minuteries courent partout. Leurs blessures ignorent la courte invulnérabilité qui suit un coup.",
+    "Le tirage d'une flaque dépend de l'état (pas, éliminations, position) : il est reproductible, mais pas dérivé d'une graine, ce moteur n'en ayant pas.",
+    "Vapeur : « gêne la vue » est un dessin opaque posé sur la scène ; ni les ennemis ni l'escouade ne sont gênés.",
+    "Hadley : les portes des coursives s'ajoutent aux verrous du module de défense ; les deux se cumulent sans se connaître."
+  ],
+  "hook_uses": {
+    "prototype/world-engine.mjs": "La fonction locale voit(s,zone,a,b) (vue directe et aucune porte scellée entre deux points) remplace clearSight dans cinq lignes de coup porté : guerrier de Hadley (déclenchement et coup), ennemi générique, parasite thermique, nageur. Ces cinq lignes ne nomment pas le module et ne sont pas comptées comme crochets."
+  },
+  "plan_figures": {
+    "rule": "Seuls chiffres nouveaux de la décision 64 : positions et tailles de plan, mesurées sur les plans existants (passage de mur à mur, sol libre, jet dégagé) et contrôlées par le validateur de plan. Aucun chiffre de règle.",
+    "doors": "x, y, axe, largeur de chaque porte : worlds[].zones[].doors",
+    "pipes": "x, y et sens du jet de chaque conduite : worlds[].zones[].pipes",
+    "radius": "0,34 m : rayon de collision de l'escouade et des civils, repris de world-squad.mjs et world-civilians.mjs"
+  }
 }

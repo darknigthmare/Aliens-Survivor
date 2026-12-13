@@ -22,8 +22,17 @@
 // avant la création de la partie (paramètre d'adresse &quartiers=0 pour s'en passer). Sans lui, aucun
 // crochet n'agit : parties de référence et simulations ne changent pas. Une sauvegarde antérieure n'a
 // pas le champ et reprend sans quartiers (ni porte, ni zone éteinte, ni accès verrouillé).
-// Déterminisme : aucun tirage. Le module n'utilise ni générateur aléatoire ni horloge réelle.
+// Déterminisme : le module n'utilise ni le générateur de la partie ni l'horloge réelle. Le seul tirage (une
+// flaque sur quatre morts) est un hachage de l'état : pas de la partie, éliminations, position de la mort.
+//
+// Décision 64 (terrain en campagne) : (d) une porte scellée retient aussi les corps qui ne passent pas par
+// la collision du moteur (escouade, civils, nageur, parasites, meute) : ils sont remis à leur place du pas
+// précédent, et un ennemi ne frappe plus à travers elle ; (e) flaques d'acide laissées par une part des
+// créatures tuées, hors grammaire « extérieur » ; (f) conduites de vapeur des dédales industriels, qu'un
+// tir perce. Point d'appui : non porté, ce moteur n'a pas de sentinelle (world-defense.mjs : barricade,
+// générateur, verrou).
 import {blocked, clearSight, getZone} from "./world-engine.mjs";
+import {worldContacts, damageWorldContact} from "./world-contacts.mjs";
 import {signalField} from "./field-cues.mjs";
 
 const fige = Object.freeze;
@@ -34,7 +43,10 @@ export const MONDE_QUARTIERS = fige({
   metresParPixel: 0.048, pasParSeconde: 60,
   // Recopie des valeurs sources, dans leurs unités d'origine (pixels, pas, points).
   source: fige({gestePortee: 56, portePv: 480, portePressionMax: 3, portePressionPortee: 14, porteTenueTicks: 1800, porteDelaiTicks: 600,
-    porteLargeurMax: 5, obscurRayon: 150, obscurVoile: 0.72, generateurTicks: 180, generateurPortee: 56}),
+    porteLargeurMax: 5, obscurRayon: 150, obscurVoile: 0.72, generateurTicks: 180, generateurPortee: 56,
+    flaqueChance: 0.25, flaqueMax: 14, flaqueRayon: 26, flaqueTicks: 720, flaqueIntervalle: 20, flaqueDegatsJoueur: 3, flaqueDegatsEnnemi: 4, flaqueExclusion: 72,
+    vapeurTicks: 240, vapeurDelaiTicks: 600, vapeurPortee: 112, vapeurDemiAngle: 0.5, vapeurIntervalle: 15, vapeurDegatsJoueur: 4, vapeurDegatsEnnemi: 6,
+    vapeurPoussee: 14, conduiteDemi: 14}),
   // Valeurs converties, utilisées par le moteur des mondes.
   gestePortee: 56 * 0.048,          // 2,688 m
   portePv: 480,
@@ -47,28 +59,52 @@ export const MONDE_QUARTIERS = fige({
   obscurRayon: 150 * 0.048,         // 7,2 m
   obscurVoile: 0.72,
   generateurDuree: 180 / 60,        // 3 s
-  generateurPortee: 56 * 0.048      // 2,688 m
+  generateurPortee: 56 * 0.048,     // 2,688 m
+  flaqueChance: 0.25,               // part des créatures tuées qui laissent une flaque
+  flaqueMax: 14,
+  flaqueRayon: 26 * 0.048,          // 1,248 m
+  flaqueDuree: 720 / 60,            // 12 s
+  flaqueIntervalle: 20 / 60,        // une blessure tous les tiers de seconde
+  flaqueDegatsJoueur: 3,
+  flaqueDegatsEnnemi: 4,
+  flaqueExclusion: 72 * 0.048,      // 3,456 m autour de l'extraction
+  vapeurDuree: 240 / 60,            // 4 s
+  vapeurDelai: 600 / 60,            // 10 s avant de percer la même conduite
+  vapeurPortee: 112 * 0.048,        // 5,376 m
+  vapeurDemiAngle: 0.5,             // radians
+  vapeurIntervalle: 15 / 60,        // une blessure tous les quarts de seconde
+  vapeurDegatsJoueur: 4,
+  vapeurDegatsEnnemi: 6,
+  vapeurPoussee: 14 * 0.048,        // 0,672 m par blessure
+  conduiteDemi: 14 * 0.048          // 0,672 m
 });
 export const GRAMMAIRES_MONDE = fige({bloc: "Bloc de vie", exterieur: "Extérieur", dedale: "Dédale industriel", ruche: "Ruche", epave: "Épave"});
-const RAYON_JOUEUR = 0.43, RAYON_ENNEMI = 0.32; // rayons de collision du moteur des mondes
+const RAYON_JOUEUR = 0.43, RAYON_ENNEMI = 0.32, RAYON_ALLIE = 0.34; // rayons de collision du moteur des mondes (escouade et civils : 0,34)
 
 // ---- Zones : grammaire, lumière, portes, repères ajoutés ------------------------------------------------
 // porte : [id, nom, x, y, axe, largeur] ; axe "h" = battant horizontal (on traverse du nord au sud),
 // axe "v" = battant vertical. La largeur est celle du passage, mesurée de mur à mur sur le plan.
+// conduite : [id, x, y, dx, dy], (dx, dy) = sens du jet, un seul des deux vaut ±1 ; dédale industriel seulement.
 // generateur : [x, y, nom]. repere : [x, y, nom] (ajout v1.44, dessiné en BLOCKOUT).
-const z = (grammaire, extra = {}) => fige({grammaire, eteint: false, generateur: null, portes: fige([]), reperes: fige([]), ...extra});
+const z = (grammaire, extra = {}) => fige({grammaire, eteint: false, generateur: null, portes: fige([]), conduites: fige([]), reperes: fige([]), ...extra});
 const ZONES = fige({
   // Hadley's Hope (expédition, Survie d'expédition et campagne) : les portes y sont déjà celles du
   // module de défense (verrous posés sur les accès), le courant celui du réseau de la colonie.
-  "lv426": z("exterieur"), "traffic": z("bloc"), "block-a": z("bloc"), "block-b": z("bloc"), "block-c": z("bloc"),
-  "block-d": z("bloc"), "block-e": z("bloc"), "operations": z("bloc"), "post": z("bloc"), "casino": z("bloc"),
+  "lv426": z("exterieur"), "traffic": z("bloc"), "block-a": z("bloc", {portes: fige([fige(["block-a-1", "Porte nord de la coursive A", 29.35, 21, "h", 4.9]), fige(["block-a-2", "Porte sud de la coursive A", 29.35, 50, "h", 4.9])])}), "block-b": z("bloc", {portes: fige([fige(["block-b-1", "Porte nord de la coursive B", 29.35, 21, "h", 4.9]), fige(["block-b-2", "Porte sud de la coursive B", 29.35, 50, "h", 4.9])])}), "block-c": z("bloc"),
+  "block-d": z("bloc"), "block-e": z("bloc", {portes: fige([fige(["block-e-1", "Porte nord de la coursive E", 35.35, 20, "h", 4.9]), fige(["block-e-2", "Porte sud de la coursive E", 35.35, 60, "h", 4.9])])}), "operations": z("bloc", {portes: fige([fige(["operations-1", "Porte nord de la coursive des opérations", 35.35, 20, "h", 4.9]), fige(["operations-2", "Porte sud de la coursive des opérations", 35.35, 60, "h", 4.9])])}), "post": z("bloc"), "casino": z("bloc"),
   "billy": z("bloc", {reperes: fige([fige([9.5, 5, "Comptoir"]), fige([9.5, 13, "Salle du fond"])])}),
-  "service": z("dedale"), "processor": z("dedale"),
+  "service": z("dedale", {conduites: fige([fige(["service-c1", 11, 1.5, 0, 1]), fige(["service-c2", 1.5, 8.5, 1, 0])])}),
+  "processor": z("dedale", {conduites: fige([fige(["processor-c1", 70, 1.5, 0, 1]), fige(["processor-c2", 144.5, 98, -1, 0])])}),
   "hive": z("ruche", {eteint: true}),
   "derelict-entry": z("epave", {eteint: true}), "pilot": z("epave", {eteint: true}), "eggs": z("epave", {eteint: true}),
   // Fiorina 161
-  "fury-coast": z("exterieur"), "fury-yard": z("exterieur"), "fury-ward": z("bloc"),
-  "fury-foundry": z("dedale", {eteint: true, generateur: fige([40, 25, "Tableau de la fonderie"])}),
+  "fury-coast": z("exterieur"), "fury-yard": z("exterieur"),
+  "fury-ward": z("bloc", {portes: fige([
+    fige(["fury-ward-1", "Porte du réfectoire", 18.5, 23, "h", 3]),
+    fige(["fury-ward-2", "Porte des communications", 43.5, 23, "h", 3])])}),
+  "fury-foundry": z("dedale", {eteint: true, generateur: fige([40, 25, "Tableau de la fonderie"]),
+    portes: fige([fige(["fury-foundry-1", "Porte des galeries", 19, 22.5, "v", 5])]),
+    conduites: fige([fige(["fury-foundry-c1", 20.5, 36, 1, 0]), fige(["fury-foundry-c2", 62.5, 14, 1, 0])])}),
   // Planète 4
   "p4-valley": z("exterieur"), "p4-city": z("exterieur"), "p4-wreck": z("epave", {eteint: true}), "p4-cathedral": z("bloc"),
   // USCSS Nostromo
@@ -79,11 +115,13 @@ const ZONES = fige({
   "nostromo-b": z("dedale", {portes: fige([
     fige(["nostromo-b-1", "Porte de l’échelle", 10, 20, "h", 4]),
     fige(["nostromo-b-2", "Porte de l’atelier", 38.5, 28, "h", 5]),
-    fige(["nostromo-b-3", "Porte de la réserve", 59, 20, "h", 4])])}),
+    fige(["nostromo-b-3", "Porte de la réserve", 59, 20, "h", 4])]),
+    conduites: fige([fige(["nostromo-b-c1", 7.5, 10.5, 0, -1]), fige(["nostromo-b-c2", 27.5, 25, 1, 0])])}),
   "nostromo-c": z("dedale", {eteint: true, generateur: fige([43, 11, "Tableau des machines"]), portes: fige([
     fige(["nostromo-c-1", "Porte des machines", 31, 21, "h", 4]),
     fige(["nostromo-c-2", "Porte du puits", 54.5, 35, "h", 5]),
-    fige(["nostromo-c-3", "Porte du sas de la navette", 69.5, 36, "h", 5])])}),
+    fige(["nostromo-c-3", "Porte du sas de la navette", 69.5, 36, "h", 5])]),
+    conduites: fige([fige(["nostromo-c-c1", 3.5, 10, 1, 0]), fige(["nostromo-c-c2", 61.5, 42, 1, 0])])}),
   "nostromo-shuttle": z("bloc"),
   // Sévastopol
   "sev-transit": z("bloc", {portes: fige([
@@ -97,14 +135,17 @@ const ZONES = fige({
   "sev-synth": z("dedale", {eteint: true, generateur: fige([72, 21, "Tableau de production"]), portes: fige([
     fige(["sev-synth-1", "Porte de l’accès de service", 18, 25.5, "v", 5]),
     fige(["sev-synth-2", "Porte nord de l’usine", 61.5, 14, "h", 5]),
-    fige(["sev-synth-3", "Porte de l’administration", 72.5, 36, "h", 5])])}),
+    fige(["sev-synth-3", "Porte de l’administration", 72.5, 36, "h", 5])]),
+    conduites: fige([fige(["sev-synth-c1", 10.5, 20.5, 0, 1]), fige(["sev-synth-c2", 63.5, 43, 1, 0])])}),
   // LV-223 : la chambre des ampoules reste éclairée (salle d'apparat du plan), à confirmer.
   "prom-airlock": z("bloc"), "prom-basin": z("exterieur"), "prom-gallery": z("epave", {eteint: true}), "prom-chamber": z("epave"),
   // USM Auriga et Betty : accès déjà verrouillés par objectif dans le plan d'origine.
-  "auriga-lab": z("bloc"), "auriga-ward": z("bloc"), "auriga-galley": z("bloc"), "auriga-dock": z("dedale"),
+  "auriga-lab": z("bloc"), "auriga-ward": z("bloc"), 
+  "auriga-galley": z("bloc", {portes: fige([fige(["auriga-galley-1", "Porte du puits de l’ascenseur", 42, 16.5, "v", 5])])}),
+  "auriga-dock": z("dedale", {conduites: fige([fige(["auriga-dock-c1", 9.5, 13.5, 0, 1]), fige(["auriga-dock-c2", 32.5, 21, 1, 0])])}),
   "betty-cargo": z("bloc"), "betty-cockpit": z("bloc"),
   // Station Renaissance : idem.
-  "renaissance-cryo": z("dedale"), "renaissance-passage": z("bloc"), "renaissance-lift": z("dedale"),
+  "renaissance-cryo": z("dedale", {portes: fige([fige(["renaissance-cryo-1", "Porte des cadres cryogéniques", 14, 7.35, "v", 4.9])]), conduites: fige([fige(["renaissance-cryo-c1", 8, 9, 1, 0]), fige(["renaissance-cryo-c2", 18, 5.5, 1, 0])])}), "renaissance-passage": z("bloc", {portes: fige([fige(["renaissance-passage-1", "Porte de la coursive de Romulus", 17, 7.23, "v", 3.55])])}), "renaissance-lift": z("dedale", {portes: fige([fige(["renaissance-lift-1", "Porte du monte-charge", 16, 7.2, "v", 3.3])])}),
   // Campagne « Après » : le pont du hangar emprunte la grammaire « extérieur », faute de grammaire de grand hall.
   "apres-hadley": z("exterieur"), "apres-derelict": z("epave", {eteint: true}), "apres-sulaco": z("exterieur"),
   "apres-cryo": z("bloc", {eteint: true, generateur: fige([30, 98, "Tableau de la baie"])})
@@ -154,10 +195,12 @@ export function mondePlan(world) {
       return {id: zone.id, nom: zone.name, grammaire: d.grammaire, noyau: zone.id === world.start.zone, eteint: d.eteint,
         generateur: d.generateur ? {x: d.generateur[0], y: d.generateur[1], nom: d.generateur[2], zone: zone.id} : null,
         portes: d.portes.map(p => porteObjet(p, zone.id)),
+        conduites: d.conduites.map(([id, x, y, dx, dy]) => ({id, x, y, dx, dy, zone: zone.id})),
         reperes: [...(zone.landmarks ?? []).map(l => ({x: l.x, y: l.y, nom: l.label, origine: "plan"})), ...d.reperes.map(([x, y, nom]) => ({x, y, nom, origine: "v1.44"}))]};
     })
   };
   plan.portes = plan.zones.flatMap(q => q.portes);
+  plan.conduites = plan.zones.flatMap(q => q.conduites);
   plans.set(world, plan);
   return plan;
 }
@@ -225,6 +268,7 @@ export function validerMondeQuartiers(world, plan = mondePlan(world)) {
   if (noyau.length !== 1 || noyau[0].id !== world.start.zone) raisons.push("un seul noyau, la zone de départ");
   if (noyau[0]?.eteint) raisons.push("le noyau est toujours éclairé");
   const ids = new Set();
+  let conduites = 0;
   for (const q of plan.zones) {
     const zone = getZone(world, q.id);
     if (!zone) { raisons.push(q.id + " : zone inconnue"); continue; }
@@ -233,6 +277,7 @@ export function validerMondeQuartiers(world, plan = mondePlan(world)) {
     for (const r of q.reperes) if (!r.nom || !(r.x >= 0 && r.y >= 0 && r.x <= zone.w && r.y <= zone.h)) raisons.push(q.id + " : repère hors de la zone");
     for (const r of q.reperes) if (r.origine === "v1.44" && blocked(zone, r.x, r.y, RAYON_JOUEUR)) raisons.push(q.id + " : repère ajouté dans un mur");
     if (q.grammaire === "ruche" && (!q.eteint || q.portes.length || q.generateur)) raisons.push(q.id + " : la ruche est éteinte, sans porte ni générateur");
+    if (q.grammaire === "epave" && q.portes.length) raisons.push(q.id + " : pas de porte dans une épave");
     if (q.grammaire === "epave" && q.generateur) raisons.push(q.id + " : l'épave n'a pas de générateur");
     if (q.generateur && !q.eteint) raisons.push(q.id + " : générateur dans une zone éclairée");
     if ((q.portes.length || q.generateur) && world.vehicles.some(v => v.zone === q.id)) raisons.push(q.id + " : porte ou générateur dans une zone à véhicules");
@@ -246,6 +291,15 @@ export function validerMondeQuartiers(world, plan = mondePlan(world)) {
       if (blocked(zone, g.x, g.y, RAYON_JOUEUR)) raisons.push(q.id + " : générateur dans un mur");
       if (points.some(p => Math.hypot(p.x - g.x, p.y - g.y) < 3)) raisons.push(q.id + " : générateur collé à un accès ou à un objectif");
     }
+    for (const c of q.conduites ?? []) {
+      if (ids.has(c.id)) raisons.push(c.id + " : identifiant en double");
+      ids.add(c.id); conduites++;
+      if (q.grammaire !== "dedale") raisons.push(c.id + " : conduite hors d'un dédale industriel");
+      if (Math.abs(c.dx) + Math.abs(c.dy) !== 1 || c.dx * c.dy !== 0) { raisons.push(c.id + " : sens du jet"); continue; }
+      if (blocked(zone, c.x, c.y, RAYON_JOUEUR)) raisons.push(c.id + " : conduite dans un mur");
+      else if (!clearSight(zone, c, {x: c.x + c.dx * R.vapeurPortee, y: c.y + c.dy * R.vapeurPortee})) raisons.push(c.id + " : jet coupé par un mur");
+      if (points.some(p => Math.hypot(p.x - c.x, p.y - c.y) < 3)) raisons.push(c.id + " : conduite collée à un accès ou à un objectif");
+    }
     for (const p of q.portes) {
       if (ids.has(p.id)) raisons.push(p.id + " : identifiant en double");
       ids.add(p.id);
@@ -257,7 +311,7 @@ export function validerMondeQuartiers(world, plan = mondePlan(world)) {
       if (q.generateur && distanceSegment(q.generateur, a, b) < 2) raisons.push(p.id + " : porte collée au générateur");
     }
   }
-  if (plan.portes.length !== ids.size) raisons.push("portes : liste incohérente");
+  if (plan.portes.length + conduites !== ids.size) raisons.push("portes : liste incohérente");
   // Accès : chaque verrou porte sur un portail existant, sans doubler un verrou d'origine.
   for (const a of plan.acces) {
     const portail = getZone(world, a.de)?.portals.find(p => p.to === a.vers);
@@ -309,7 +363,9 @@ const propre = (o, cles) => !!o && typeof o === "object" && !Array.isArray(o) &&
 export function mondeQuartiersValide(world, s) {
   if (!Object.hasOwn(s, "mondeQuartiers")) return true;
   const q = s.mondeQuartiers, plan = mondePlan(world), R = MONDE_QUARTIERS, fini = Number.isFinite;
-  if (!plan || !propre(q, ["revision", "scellees", "repos", "allumes", "relance"]) || q.revision !== R.revision ||
+  const base = ["revision", "scellees", "repos", "allumes", "relance"], facultatifs = ["flaques", "jets", "jetsRepos"];
+  if (!plan || !q || typeof q !== "object" || Array.isArray(q) || !base.every(k => Object.hasOwn(q, k)) ||
+      Object.keys(q).some(k => !base.includes(k) && !facultatifs.includes(k)) || q.revision !== R.revision ||
       !Array.isArray(q.scellees) || !Array.isArray(q.repos) || !Array.isArray(q.allumes) ||
       !fini(q.relance) || q.relance < 0 || q.relance >= R.generateurDuree) return false;
   const vues = new Set();
@@ -324,6 +380,24 @@ export function mondeQuartiersValide(world, s) {
     vues.add(e.id);
   }
   if (new Set(q.allumes).size !== q.allumes.length || !q.allumes.every(id => plan.zones.some(k => k.id === id && k.generateur))) return false;
+  // Terrain de la décision 64 : champs absents d'une sauvegarde antérieure (ni flaque, ni jet).
+  if (Object.hasOwn(q, "flaques")) {
+    if (!Array.isArray(q.flaques) || !q.flaques.length || q.flaques.length > R.flaqueMax) return false;
+    for (const f of q.flaques) {
+      const fiche = propre(f, ["zone", "x", "y", "reste"]) && plan.zones.find(k => k.id === f.zone), zone = fiche && getZone(world, f.zone);
+      if (!zone || fiche.grammaire === "exterieur" || !fini(f.x) || !fini(f.y) || f.x < 0 || f.y < 0 || f.x > zone.w || f.y > zone.h ||
+          !fini(f.reste) || f.reste <= 0 || f.reste > R.flaqueDuree) return false;
+    }
+  }
+  const percees = new Set();
+  for (const [champ, borne] of [["jets", R.vapeurDuree], ["jetsRepos", R.vapeurDelai]]) {
+    if (!Object.hasOwn(q, champ)) continue;
+    if (!Array.isArray(q[champ]) || !q[champ].length) return false;
+    for (const j of q[champ]) {
+      if (!propre(j, ["id", "reste"]) || percees.has(j.id) || !plan.conduites.some(c => c.id === j.id) || !fini(j.reste) || j.reste <= 0 || j.reste > borne) return false;
+      percees.add(j.id);
+    }
+  }
   // Le joueur ne reprend jamais à cheval sur une porte scellée.
   const ici = plan.portes.filter(p => p.zone === s.zone && q.scellees.some(e => e.id === p.id));
   mondes.set(q, world);
@@ -375,7 +449,7 @@ export function scellementMondeRefus(world, s, porte) {
   const repos = q.repos.find(e => e.id === porte.id);
   if (repos) return "Mécanisme en réarmement · " + Math.ceil(repos.reste) + " s";
   if (distanceSegment(s.player, a, b) < RAYON_JOUEUR + 0.05 ||
-      s.enemies.some(e => e.zone === s.zone && e.hp > 0 && distanceSegment(e, a, b) < RAYON_ENNEMI + 0.05)) return "Passage occupé : la porte ne peut pas se fermer.";
+      [...corps(s)].some(([c, r]) => (c.zone ?? s.zone) === s.zone && distanceSegment(c, a, b) < r + 0.05)) return "Passage occupé : la porte ne peut pas se fermer.";
   const cases = mondeParcours(zone, s.player, [...scelleesDe(world, s, s.zone), porte]);
   const issues = [...mondeAcces(world, s, zone).filter(p => p.requires === undefined || s.checked.includes(p.requires)),
     ...(world.extraction.zone === s.zone ? [world.extraction] : [])];
@@ -428,11 +502,121 @@ export function mondeGeste(world, s, action) {
   return porte.nom + " scellée. Elle tiendra " + MONDE_QUARTIERS.porteTenue + " s au plus.";
 }
 
+// ---- Décision 64 : corps retenus, flaques d'acide, vapeur -------------------------------------------------
+// Tout corps qui se déplace sans passer par la collision du moteur : ennemis (plan, meute, horde), escouade, civils.
+function* corps(s) {
+  for (const {enemy} of worldContacts(s)) if (enemy.hp > 0) yield [enemy, RAYON_ENNEMI];
+  for (const m of s.squad?.members ?? []) yield [m, RAYON_ALLIE];
+  for (const c of s.civilians ?? []) yield [c, RAYON_ALLIE];
+}
+const traces = new WeakMap(); // corps → position à la fin du pas précédent (jamais sauvegardée)
+// Une porte scellée arrête un corps : s'il l'a franchie ou s'en est approché à moins de son rayon pendant
+// le pas, il retrouve sa place du pas précédent. S'en éloigner reste permis.
+function retenir(world, s) {
+  const q = s.mondeQuartiers, plan = q.scellees.length ? mondePlan(world) : null;
+  for (const [b, r] of corps(s)) {
+    const zone = b.zone ?? s.zone, t = traces.get(b);
+    if (plan && t && t.zone === zone && (t.x !== b.x || t.y !== b.y)) {
+      for (const p of plan.portes) {
+        if (p.zone !== zone || !q.scellees.some(e => e.id === p.id)) continue;
+        const [a, c] = extremites(p), d = distanceSegment(b, a, c);
+        if (croise(t, b, a, c) || d < r && d < distanceSegment(t, a, c)) { b.x = t.x; b.y = t.y; break; }
+      }
+    }
+    if (t) { t.x = b.x; t.y = b.y; t.zone = zone; } else traces.set(b, {x: b.x, y: b.y, zone});
+  }
+}
+// Tirage d'une flaque : hachage de l'état (pas, éliminations, position), dans [0, 1). Aucun générateur.
+export function tirageMondeFlaque(s, e) {
+  let h = Math.imul((s.tick | 0) ^ Math.imul(Math.round(e.x * 100), 73856093) ^ Math.imul(Math.round(e.y * 100), 19349663) ^ Math.imul(s.kills | 0, 83492791), 2654435761);
+  h ^= h >>> 15; h = Math.imul(h, 2246822519); h ^= h >>> 13;
+  return (h >>> 0) / 4294967296;
+}
+// Une flaque ne se pose ni en extérieur, ni sur un accès de la zone, ni sur une porte, ni près de l'extraction.
+export function flaqueMondeAdmise(world, s, zoneId, x, y) {
+  const R = MONDE_QUARTIERS, fiche = mondeQuartier(world, zoneId), zone = getZone(world, zoneId), ici = {x, y};
+  if (!fiche || fiche.grammaire === "exterieur" || (s.mondeQuartiers.flaques?.length ?? 0) >= R.flaqueMax) return false;
+  if (zone.portals.some(p => Math.hypot(p.x - x, p.y - y) < R.flaqueRayon) || fiche.portes.some(p => distanceSegment(ici, ...extremites(p)) < R.flaqueRayon)) return false;
+  return !(world.extraction.zone === zoneId && Math.hypot(world.extraction.x - x, world.extraction.y - y) < R.flaqueExclusion);
+}
+const vivants = new WeakSet(), sansFlaque = new WeakSet(); // jamais sauvegardés : à la reprise, seuls les vivants comptent
+function morts(world, s) {
+  const q = s.mondeQuartiers, R = MONDE_QUARTIERS;
+  for (const {enemy: e} of worldContacts(s)) {
+    if (e.hp > 0) { vivants.add(e); continue; }
+    if (!vivants.has(e)) continue;
+    vivants.delete(e);
+    if (sansFlaque.has(e) || tirageMondeFlaque(s, e) >= R.flaqueChance || !flaqueMondeAdmise(world, s, e.zone, e.x, e.y)) continue;
+    (q.flaques ??= []).push({zone: e.zone, x: e.x, y: e.y, reste: R.flaqueDuree});
+    if (e.zone === s.zone) signalField(s, "acid", e.x, e.y);
+  }
+}
+const battement = (avant, apres, intervalle) => Math.floor(avant / intervalle + 1e-9) !== Math.floor(apres / intervalle + 1e-9);
+function blesser(s, points, x, y) {
+  s.hp = Math.max(0, s.hp - points);
+  signalField(s, "acid", x, y);
+  if (!s.hp) s.result = "lost";
+}
+function stepFlaques(world, s, dt) {
+  const q = s.mondeQuartiers, R = MONDE_QUARTIERS;
+  if (!q.flaques) return;
+  const ici = [...worldContacts(s)].filter(({enemy: e}) => e.zone === s.zone && e.hp > 0);
+  for (const f of q.flaques) {
+    const avant = f.reste;
+    f.reste -= dt;
+    if (f.zone !== s.zone || !battement(avant, f.reste, R.flaqueIntervalle)) continue;
+    if (s.seat < 0 && s.hp > 0 && Math.hypot(s.player.x - f.x, s.player.y - f.y) < R.flaqueRayon) blesser(s, R.flaqueDegatsJoueur, f.x, f.y);
+    // Une mort causée par une flaque n'en laisse pas une autre.
+    for (const c of ici) if (c.enemy.hp > 0 && Math.hypot(c.enemy.x - f.x, c.enemy.y - f.y) < R.flaqueRayon && damageWorldContact(s, c, R.flaqueDegatsEnnemi)) sansFlaque.add(c.enemy);
+  }
+  q.flaques = q.flaques.filter(f => f.reste > 0);
+  if (!q.flaques.length) delete q.flaques;
+}
+export const jetMondeTouche = (zone, c, b) => {
+  const R = MONDE_QUARTIERS, d = Math.hypot(b.x - c.x, b.y - c.y);
+  return d <= R.vapeurPortee && (d < 1e-6 || Math.acos(Math.max(-1, Math.min(1, ((b.x - c.x) * c.dx + (b.y - c.y) * c.dy) / d))) <= R.vapeurDemiAngle) && clearSight(zone, c, b);
+};
+function stepVapeur(world, s, dt) {
+  const q = s.mondeQuartiers, R = MONDE_QUARTIERS, zone = getZone(world, s.zone);
+  // Un tir du joueur qui traverse une conduite la perce ; le projectile n'est pas arrêté.
+  for (const c of mondeQuartier(world, s.zone)?.conduites ?? []) {
+    if (q.jets?.some(j => j.id === c.id) || q.jetsRepos?.some(j => j.id === c.id)) continue;
+    if (s.shots.some(b => b.life > 0 && distanceSegment(c, {x: b.x - b.vx * dt, y: b.y - b.vy * dt}, b) < R.conduiteDemi)) {
+      (q.jets ??= []).push({id: c.id, reste: R.vapeurDuree});
+      signalField(s, "metal", c.x, c.y);
+    }
+  }
+  if (q.jetsRepos) { q.jetsRepos = q.jetsRepos.filter(j => (j.reste -= dt) > 0); if (!q.jetsRepos.length) delete q.jetsRepos; }
+  if (!q.jets) return;
+  const plan = mondePlan(world);
+  for (const j of q.jets) {
+    const avant = j.reste, c = plan.conduites.find(k => k.id === j.id);
+    j.reste -= dt;
+    if (c.zone !== s.zone || !battement(avant, j.reste, R.vapeurIntervalle)) continue;
+    const pousser = (b, r) => {
+      const d = Math.hypot(b.x - c.x, b.y - c.y), ux = d > 1e-6 ? (b.x - c.x) / d : c.dx, uy = d > 1e-6 ? (b.y - c.y) / d : c.dy;
+      const vers = {x: b.x + ux * R.vapeurPoussee, y: b.y + uy * R.vapeurPoussee};
+      if (!blocked(zone, vers.x, vers.y, r) && !mondePorteBloque(s, zone, vers.x, vers.y, r) && !mondePorteCoupe(s, zone, b, vers)) Object.assign(b, vers);
+    };
+    if (s.seat < 0 && s.hp > 0 && jetMondeTouche(zone, c, s.player)) { blesser(s, R.vapeurDegatsJoueur, s.player.x, s.player.y); pousser(s.player, RAYON_JOUEUR); }
+    for (const k of [...worldContacts(s)]) {
+      const e = k.enemy;
+      if (e.zone !== s.zone || e.hp <= 0 || !jetMondeTouche(zone, c, e)) continue;
+      if (!damageWorldContact(s, k, R.vapeurDegatsEnnemi)) pousser(e, RAYON_ENNEMI);
+    }
+  }
+  for (const j of q.jets) if (j.reste <= 0) (q.jetsRepos ??= []).push({id: j.id, reste: R.vapeurDelai});
+  q.jets = q.jets.filter(j => j.reste > 0);
+  if (!q.jets.length) delete q.jets;
+}
+
 // Crochet de stepWorld : tenue et réarmement des portes, pression des ennemis, relance du courant.
 export function stepMondeQuartiers(world, s, dt) {
   const q = s.mondeQuartiers, R = MONDE_QUARTIERS;
   if (!q) return;
   lier(world, s);
+  retenir(world, s);
+  morts(world, s);
   if (q.repos.length) q.repos = q.repos.filter(e => (e.reste -= dt) > 0);
   if (q.scellees.length) {
     const plan = mondePlan(world);
@@ -442,7 +626,7 @@ export function stepMondeQuartiers(world, s, dt) {
       if (porte.zone === s.zone) {
         const [a, b] = extremites(porte);
         let n = 0;
-        for (const k of s.enemies) if (k.zone === s.zone && k.hp > 0 && distanceSegment(k, a, b) <= RAYON_ENNEMI + R.portePressionPortee && ++n >= R.portePressionMax) break;
+        for (const {enemy: k} of worldContacts(s)) if (k.zone === s.zone && k.hp > 0 && distanceSegment(k, a, b) <= RAYON_ENNEMI + R.portePressionPortee && ++n >= R.portePressionMax) break;
         if (n) { e.pv -= n * R.portePressionParSeconde * dt; signalField(s, "metal", porte.x, porte.y); }
       }
       if (e.pv <= 0 || e.reste <= 0) ouvrir(s, q, porte, true);
@@ -454,6 +638,8 @@ export function stepMondeQuartiers(world, s, dt) {
     q.relance += dt;
     if (q.relance >= R.generateurDuree) { q.allumes.push(s.zone); q.relance = 0; signalField(s, "power", g.x, g.y); }
   } else q.relance = 0;
+  stepFlaques(world, s, dt);
+  stepVapeur(world, s, dt);
 }
 
 // ---- Registre ---------------------------------------------------------------------------------------------
@@ -467,6 +653,7 @@ export function mondeQuartiersRegistre(worlds) {
       zones: plan.zones.map(k => ({id: k.id, name: k.nom, grammar: k.grammaire, core: k.noyau, dark: k.eteint,
         generator: k.generateur ? {name: k.generateur.nom, x: k.generateur.x, y: k.generateur.y} : null,
         doors: k.portes.map(p => ({id: p.id, name: p.nom, x: p.x, y: p.y, axis: p.axe, width: p.largeur})),
+        pipes: k.conduites.map(c => ({id: c.id, x: c.x, y: c.y, dx: c.dx, dy: c.dy})),
         landmarks: k.reperes.map(r => r.nom), added_landmarks: k.reperes.filter(r => r.origine === "v1.44").map(r => ({name: r.nom, x: r.x, y: r.y}))}))};
   });
 }
@@ -530,6 +717,24 @@ export function dessinerMondeQuartiers(ctx, camera, world, s, largeur, hauteur) 
       dessus.push(() => plaque("PORTE SCELLÉE · " + Math.ceil(scellee.reste) + " s", X(porte.x), Y(porte.y) - 14, "#f0c070"));
     } else if (repos) dessus.push(() => plaque("PORTE · RÉARMEMENT · " + Math.ceil(repos.reste) + " s", X(porte.x), Y(porte.y) - 14, "#c4ccc9"));
     else dessus.push(() => plaque("PORTE", X(porte.x), Y(porte.y) - 14, "#e8dc9c"));
+  }
+  // Flaques d'acide (BLOCKOUT) : disque aplati vert, bord clair. Conduites : boîtier contre le mur ; jet : cône pâle
+  // qui cache ce qu'il recouvre.
+  for (const f of q.flaques ?? []) if (f.zone === s.zone) {
+    ctx.fillStyle = "rgba(150,210,60,0.5)"; ctx.strokeStyle = "#d6f08a"; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.ellipse(X(f.x), Y(f.y), R.flaqueRayon * e, R.flaqueRayon * e * 0.8, 0, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+    dessus.push(() => plaque("ACIDE · " + Math.ceil(f.reste) + " s", X(f.x), Y(f.y) + 4, "#d6f08a"));
+  }
+  for (const c of fiche.conduites) {
+    const jet = q.jets?.find(k => k.id === c.id), repos = q.jetsRepos?.find(k => k.id === c.id), x = X(c.x), y = Y(c.y), l = c.dx ? 8 : 20, h = c.dx ? 20 : 8;
+    ctx.fillStyle = "#2a3336"; ctx.fillRect(x - l / 2, y - h / 2, l, h);
+    ctx.strokeStyle = jet ? "#f4f8fa" : repos ? "#8a9391" : "#9fd0dc"; ctx.lineWidth = 2; ctx.strokeRect(x - l / 2, y - h / 2, l, h);
+    if (jet) {
+      const angle = Math.atan2(c.dy, c.dx);
+      ctx.fillStyle = "rgba(226,234,238,0.8)";
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.arc(x, y, R.vapeurPortee * e, angle - R.vapeurDemiAngle, angle + R.vapeurDemiAngle); ctx.closePath(); ctx.fill();
+    }
+    dessus.push(() => plaque(jet ? "VAPEUR · " + Math.ceil(jet.reste) + " s" : repos ? "CONDUITE · PRESSION " + Math.ceil(repos.reste) + " s" : "CONDUITE", x, y - 14, jet ? "#f4f8fa" : "#bfe2ea"));
   }
   const g = fiche.generateur;
   if (g) {

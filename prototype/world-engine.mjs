@@ -129,6 +129,9 @@ function slide(zone,body,dx,dy,radius,s) {
   if (clear(body.x,body.y+dy)) body.y+=dy;
 }
 
+// v1.44 : vue directe pour un coup porté ; une porte scellée du plan en quartiers coupe aussi les coups.
+const voit=(s,zone,a,b)=>clearSight(zone,a,b)&&!(s.mondeQuartiers&&mondePorteCoupe(s,zone,a,b));
+
 function operationsContacts(world) {
   if (!world.operations) return [];
   const zone=world.objectives[world.operations.objective].zone;
@@ -530,7 +533,7 @@ function advanceHadleyWarrior(zone,s,enemy,d,dt) {
     }
     const projection=(p.x-enemy.x)*Math.cos(m.heading)+(p.y-enemy.y)*Math.sin(m.heading);
     if (d<=WARRIOR.reach*WARRIOR_METRES_PER_PIXEL && projection>=d*Math.cos(WARRIOR.halfAngle)-1e-8 &&
-        !s.hurt && clearSight(zone,enemy,p) && !defenseShields(s,zone,enemy,p)) {
+        !s.hurt && voit(s,zone,enemy,p) && !defenseShields(s,zone,enemy,p)) {
       s.hp=Math.max(0,s.hp-9);s.hurt=.9;
       if (!s.hp) s.result="lost";
     }
@@ -539,7 +542,7 @@ function advanceHadleyWarrior(zone,s,enemy,d,dt) {
   }
   const target=packTarget(zone,s,enemy,d);
   if(!target)return;
-  const close=d<=WARRIOR.triggerDistance*WARRIOR_METRES_PER_PIXEL&&clearSight(zone,enemy,p)&&!defenseShields(s,zone,enemy,p);
+  const close=d<=WARRIOR.triggerDistance*WARRIOR_METRES_PER_PIXEL&&voit(s,zone,enemy,p)&&!defenseShields(s,zone,enemy,p);
   const facing=close?p:target;
   enemy.heading=Math.atan2(facing.y-enemy.y,facing.x-enemy.x);
   m.heading=enemy.heading;
@@ -684,11 +687,11 @@ export function stepWorld(world,s,input,dt) {
     const pos=actor(s), d=distance(e,pos);
     e.moving=false;
     if (e.kind==="romulus_hugger") {
-      advanceRomulusHugger(zone,s,e,dt,(x,y,r)=>blocked(zone,x,y,r),(a,b)=>clearSight(zone,a,b),!!zone.quietSector && !!input.quiet);
+      advanceRomulusHugger(zone,s,e,dt,(x,y,r)=>blocked(zone,x,y,r),(a,b)=>voit(s,zone,a,b),!!zone.quietSector && !!input.quiet);
       continue;
     }
     if (e.kind==="swimmer" && zone.airWells) {
-      advanceSwimmer(zone,s,e,dt,(x,y,r)=>blocked(zone,x,y,r),(a,b)=>clearSight(zone,a,b));
+      advanceSwimmer(zone,s,e,dt,(x,y,r)=>blocked(zone,x,y,r),(a,b)=>voit(s,zone,a,b));
       continue;
     }
     if ((world.site??world.id)==="hadley" && e.kind==="warrior" && !v) {
@@ -703,7 +706,7 @@ export function stepWorld(world,s,input,dt) {
         slide(zone,e,Math.cos(e.heading)*k,Math.sin(e.heading)*k,.32,s);
         e.moving=Math.hypot(e.x-oldX,e.y-oldY)>.0001;
       }
-      if(d<(v?2.8:1.2) && !s.hurt && !defenseShields(s,zone,e,pos)){
+      if(d<(v?2.8:1.2) && !s.hurt && !defenseShields(s,zone,e,pos) && voit(s,zone,e,pos)){
         if(v)damageVehicle(v,e,3,s);
         s.hp=Math.max(0,s.hp-(v?3:9));s.hurt=.9;if(!s.hp)s.result="lost";
       }
