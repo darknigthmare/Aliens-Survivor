@@ -105,7 +105,8 @@ const SOUTE = geler({palierOuest: [73, 58, 5, 4], palierEst: [91, 58, 5, 4], gra
 // Décision 65 : le contrat propre (DERELICT_CONTRAT_ID) porte toujours ce plan ; l'habillage de mission_survival le
 // porte seulement avec l'option de création (adresse &lieu=derelict).
 export const derelictMissionAdmise = missionId => missionId === DERELICT_MISSION || missionId === DERELICT_CONTRAT_ID;
-export const quartiersDerelictAdmis = (missionId, rules) => derelictMissionAdmise(missionId) && !rules?.daily;
+// Décision 70 : le défi quotidien du contrat propre porte ce plan ; l'habillage de mission_survival, jamais.
+export const quartiersDerelictAdmis = (missionId, rules) => missionId === DERELICT_CONTRAT_ID || (derelictMissionAdmise(missionId) && !rules?.daily);
 
 // Fiche du lieu pour le registre et les tests.
 export function derelictFiche() {

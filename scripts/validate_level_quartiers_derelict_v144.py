@@ -32,7 +32,7 @@ if not (ROOT / data.get("bible", "")).is_file(): errors.append("BIBLE ABSENTE")
 if [d.split(" ")[0] for d in data.get("decisions", [])] != ["57", "58", "59", "60", "61", "62", "64", "65", "66"]: errors.append("NEUF DÉCISIONS ATTENDUES (57 À 60, 61, 62, 64, 65, 66)")
 for path in data.get("modules", []) + data.get("tests", []) + list(data.get("hooks", {})):
     if not (ROOT / path).is_file(): errors.append(f"FICHIER ABSENT : {path}")
-if data.get("modules", [None])[0] != "prototype/quartiers-derelict-v144.mjs" or len(data.get("tests", [])) != 2 or "prototype/derelict-formes-v144.mjs" not in data.get("modules", []): errors.append("MODULES ET DEUX TESTS ATTENDUS")
+if data.get("modules", [None])[0] != "prototype/quartiers-derelict-v144.mjs" or len(data.get("tests", [])) != 3 or "prototype/derelict-formes-v144.mjs" not in data.get("modules", []): errors.append("MODULES ET TROIS TESTS ATTENDUS")
 if "ORIGINAUX" not in data.get("notes", "") or "aucun dialogue" not in data.get("notes", ""): errors.append("NOTES : PLANS ORIGINAUX, AUCUN DIALOGUE CITÉ")
 if "quartiersDerelict" not in data.get("activation", "") or "lieu=derelict" not in data.get("activation", "") or "plan=ancien" not in data.get("activation", ""):
     errors.append("ACTIVATION : OPTION quartiersDerelict, &lieu=derelict ET &plan=ancien")
@@ -176,12 +176,42 @@ if re.search(r"\bs\.rng\b|Math\.random|Date\.now|from \"\./core\.mjs\"", re.sub(
 for needle in ("PROVISOIRE", "BLOCKOUT", "ORIGINAUX", "ORI", '"epave"', "atelierDePlan(", "validerPlan(", "grilleDuPlan(", "etendreQuartiers(", "terrainOuvrirQuartier(", "etatsAtteignables(", "ouvertureTick(", "sortiesDeSalle("):
     if needle not in module: errors.append(f"MODULE : « {needle} » ATTENDU")
 if "drawImage" in module: errors.append("MODULE : AUCUNE IMAGE, FORMES SIMPLES SEULEMENT")
+# ---- Décision 70 : dossier de lieu, chapitre libre, défi quotidien (registre non verrouillé v1.44) -------------
+camp = json.loads((ROOT / "data/prototype-v144-derelict.json").read_text(encoding="utf8")).get("campagne", {})
+probe70 = subprocess.run(["node", "--input-type=module", "-e", """
+import {dossierSheet, reachableDossiers} from "./prototype/dossier-sheets.mjs";
+import {CHAPTERS, FREE_CHAPTERS, chapterUnlocked, missionAccess, chapterForMission} from "./prototype/progression.mjs";
+import {newProfile, validProfile} from "./prototype/meta.mjs";
+import {validRules, DAILY_MISSIONS, dailySeed} from "./prototype/rules.mjs";
+import {create} from "./prototype/core.mjs";
+const D = "mission_survival_derelict", f = dossierSheet("place:" + D), p = newProfile(), q = {directives: [], alert: 0, daily: "2026-12-13"};
+const film = ["mission_survival_apc", "mission_survival_f79", "mission_survival_p12", "mission_extract"].filter(id => validRules(q, id));
+console.log(JSON.stringify({dossier: {id: f.id, canon: f.canon, layout: f.layout, frame: f.frame, subject: f.subject, sourceLabel: f.sourceLabel}, texte: f.text,
+  atteignable: reachableDossiers().includes(f.id), chaine: CHAPTERS.map(c => c.id), libres: FREE_CHAPTERS.map(c => ({id: c.id, label: c.label, missionId: c.missionId})),
+  libre: chapterUnlocked(p, "DER") && missionAccess(p, D).allowed && chapterForMission(D) === "DER", neufValide: validProfile(p),
+  quotidien: DAILY_MISSIONS, admis: validRules(q, D) && validRules(q, "mission_survival"), autres: film, plan: create(dailySeed("2026-12-13"), "weapon_m41a", D, "marine", {rules: q}).quartiers?.lieu ?? null,
+  habillage: create(7, "weapon_m41a", "mission_survival", "marine", {quartiersDerelict: true, rules: q}).quartiers}));
+"""], cwd=ROOT, capture_output=True, text=True, timeout=60)
+if probe70.returncode: errors.append("DÉCISION 70 : SONDE EN ÉCHEC " + probe70.stderr[-800:])
+else:
+    c70 = json.loads(probe70.stdout)
+    if camp.get("status") != "provisoire, jamais joué": errors.append("DÉCISION 70 : STATUT « provisoire, jamais joué »")
+    if c70["dossier"] != camp.get("dossier") or not c70["atteignable"]: errors.append("DOSSIER DU DERELICT : REGISTRE ET CODE DIFFÈRENT, OU FICHE NON ATTEIGNABLE")
+    if c70["dossier"].get("canon") != "ori" or c70["dossier"].get("frame") != "creation" or not c70["texte"].startswith("Création du jeu.") or re.search(r"[«»\"“”]", c70["texte"]): errors.append("DOSSIER DU DERELICT : CLASSÉ « Création du jeu », SANS CITATION")
+    ch = camp.get("chapitre", {})
+    if c70["chaine"] != ch.get("chaine") or c70["libres"] != [{k: ch.get(k) for k in ("id", "label", "missionId")}]: errors.append("CHAPITRE DU DERELICT : REGISTRE ET CODE DIFFÈRENT, OU CHAÎNE MODIFIÉE")
+    if ch.get("libre") is not True or c70["libre"] is not True or c70["neufValide"] is not True: errors.append("CHAPITRE DU DERELICT : LIBRE DÈS LE DÉPART (DÉCISION 69)")
+    if "aucun chiffre nouveau" not in ch.get("conditions", ""): errors.append("CHAPITRE DU DERELICT : AUCUN CHIFFRE NOUVEAU")
+    dq = camp.get("defiQuotidien", {})
+    if c70["quotidien"] != dq.get("missions") or c70["quotidien"][0] != "mission_survival" or not c70["admis"] or c70["autres"]: errors.append("DÉFI QUOTIDIEN : HADLEY EN TÊTE, DERELICT AJOUTÉ EN FIN, AUTRES CONTRATS REFUSÉS")
+    if c70["plan"] != "derelict" or c70["habillage"] is not None: errors.append("DÉFI QUOTIDIEN : PLAN DU DERELICT SUR LE CONTRAT PROPRE, JAMAIS SUR L'HABILLAGE")
+
 tests = "".join((ROOT / p).read_text(encoding="utf8") for p in data.get("tests", []) if (ROOT / p).is_file())
 for needle in ("seed <= 1000", "derelictDeRepli()", "ancienne sauvegarde", "restoreRun(serializeRun(", "parties de référence", "snapshot(b), snapshot(a)", "assert.throws",
                "poche isolée", "sans deux sorties", "pas de chemin du noyau à l'extraction", "plan=ancien", "lieu=derelict", "ouverture des sas dans 30 s",
                "quartier ouvert non relié au noyau", "descripteur de terrain refusé", "la salle du pilote garde un passage unique", "ni porte, ni générateur, ni conduite sur le Derelict",
                "l'épave est éteinte, l'extérieur éclairé", "cuve hors du point de pose", "commande de sas hors d'un quartier précédent", "commande de sas mal placée",
-               "moins de deux sas pour un quartier", "casier hors du sol de son quartier", "cinq quartiers attendus", "terrain: true", "défi quotidien", "Survie de quinze minutes", "œufs repérés", "derelictOeufs(", "ouvrirDerelictSansFin(", "cloreDerelictSansFin(", "derelictEnregistrer(", "Création du jeu"):
+               "moins de deux sas pour un quartier", "casier hors du sol de son quartier", "cinq quartiers attendus", "terrain: true", "défi quotidien", "Hadley en tête, Derelict ajouté en fin", "décision 69", "aucune citation", "doublon refusé", "Survie de quinze minutes", "œufs repérés", "derelictOeufs(", "ouvrirDerelictSansFin(", "cloreDerelictSansFin(", "derelictEnregistrer(", "Création du jeu"):
     if needle not in tests: errors.append(f"TESTS : « {needle} » NON COUVERT")
 
 if errors:

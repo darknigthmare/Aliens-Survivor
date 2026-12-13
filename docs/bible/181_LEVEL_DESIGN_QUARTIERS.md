@@ -80,7 +80,7 @@ Ordre de travail : Hadley d'abord (cinq quartiers), puis les quatre cartes ferm�
 
 ## 8. État du code (12 décembre 2026)
 
-Codé et testé hors navigateur (1 681 tests, 77 validateurs avec les §10 à §22). **Rien n'a été vu à l'écran ni joué.**
+Codé et testé hors navigateur (1 692 tests, 77 validateurs avec les §10 à §23). **Rien n'a été vu à l'écran ni joué.**
 
 **Plan de Hadley en quartiers** (`prototype/quartiers-v144.mjs`, registre `data/level-quartiers.v144.json`) :
 
@@ -401,7 +401,7 @@ Réponses du propriétaire ([chapitre 175 §7](175_AUDIT_LORE_CONCEPT_V141.md)).
 | Décision | Contenu | État |
 | --- | --- | --- |
 | 69 | Survie du Derelict libre dès le départ | confirmé, déjà en place (§22) |
-| 70 | Derelict : dossier de lieu, chapitre de campagne, défi quotidien | à faire |
+| 70 | Derelict : dossier de lieu, chapitre de campagne, défi quotidien | fait, testé ; lu dans la page, non vu (ci-dessous) |
 | 71 | 12 cases entre œufs et puits | confirmé (reste provisoire tant que non joué) |
 | 72 | Flèches de ruée au bord du HUD, plaque BRÈCHE écartée, précision de l'accueil sous le titre, guide adapté au Derelict | fait, vu sur captures (ci-dessous) |
 
@@ -414,6 +414,15 @@ Réponses du propriétaire ([chapitre 175 §7](175_AUDIT_LORE_CONCEPT_V141.md)).
 - **Incohérence relevée, non corrigée** : le registre du Derelict annonce l'extraction au point de pose, mais l'ancre de sortie est environ 9 cases sous le rectangle du point de pose.
 
 Tests : `correctifs-v144o.test.mjs` (5 tests) ; suite complète 1 686 tests, 77 validateurs, aucun échec.
+
+**Décision 70, ce qui a été fait** (codé et testé hors navigateur ; aucun registre verrouillé modifié) :
+
+- **Dossier de lieu** `place:mission_survival_derelict` : fiche propre, classée création originale, cadre « Création du jeu », sujet LV-426 / *Alien* (1979). Texte original : il dit que le plan est inventé sur le sujet de LV-426 et de l'épave, nomme les cinq quartiers par leur fonction (plateau du point de pose, abords rocheux, galeries, salle du pilote, soute aux œufs), précise que formes, dimensions, lumière et emplacements sont des choix de jeu, et que horde, horloge et extraction sont celles de la Survie de Hadley's Hope.
+- **Chapitre « Derelict · LV-426 »** (identifiant `DER`) : chapitre libre, **hors de la chaîne** Nostromo → Renaissance, dont l'ordre reste celui du registre v1.33. Il ne verrouille ni n'ouvre de chapitre. Ses preuves reprennent celles des Survies (15 min tenues, victoire, victoire en Colonial Marine ou plus), sans chiffre nouveau ; un profil existant sans ce chapitre reste valide. Lu dans la page : « Derelict · LV-426 — Accessible », dans un volet replié, non vu à l'écran.
+- **Défi quotidien** : il n'y avait pas de tirage (le défi était la seule Survie de Hadley). Un second bouton « Défi du jour sur le Derelict » lance le défi sur le contrat propre, avec la même graine du jour et le plan du Derelict ; l'habillage reste exclu. Aucun jour passé ne change. Lu dans la page, non vu.
+- Déclaré dans `data/prototype-v144-derelict.json` ; validateur du Derelict étendu (sonde « décision 70 »). Tests : `derelict-campagne-v144.test.mjs` (6 tests) ; suite complète 1 692 tests, 77 validateurs, aucun échec.
+
+À confirmer par le propriétaire : l'identifiant et l'intitulé du chapitre ; le Derelict qui compte comme un chapitre pour les preuves existantes (15 min ouvrent les Opérations, une victoire compte parmi les deux chapitres qui ouvrent les Archives), ce qui ouvre un nouveau chemin d'accès ; un seul meilleur score du jour partagé entre les deux défis ; la même graine du jour pour les deux.
 
 ## 24. Reste ouvert
 

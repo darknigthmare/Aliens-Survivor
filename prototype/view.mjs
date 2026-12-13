@@ -117,8 +117,8 @@ function runRules(missionId,weaponId,crewId){
   if (!rulesAllowKit(rules,weaponId,crewId)) rules.directives=rules.directives.filter(id=>id!=="silence");
   return rules;
 }
-function startDaily(date){
-  s=create(dailySeed(date),"weapon_m41a","mission_survival","marine",{difficulty:DEFAULT_DIFFICULTY,rules:{directives:[],alert:0,daily:date}});
+function startDaily(date,missionId="mission_survival"){
+  s=create(dailySeed(date),"weapon_m41a",missionId,"marine",{difficulty:DEFAULT_DIFFICULTY,rules:{directives:[],alert:0,daily:date}});
   showRunLoadout();keys.clear();previous="";acc=0;banishMode=false;preflight=false;
   reload=interact=deploy=door=noisemaker=medical=ability=false;closeConsole();
   runReport.textContent="Défi quotidien du "+date+" · Colonial Marine : seed partagée, sans réquisition.";

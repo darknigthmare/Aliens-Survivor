@@ -67,7 +67,8 @@
   ],
   "tests": [
     "prototype/quartiers-derelict-v144.test.mjs",
-    "prototype/derelict-formes-v144.test.mjs"
+    "prototype/derelict-formes-v144.test.mjs",
+    "prototype/derelict-campagne-v144.test.mjs"
   ],
   "activation": "Option de création `quartiersDerelict` (true ou false), activée par la vue (activerQuartiersDerelictVue) seulement quand l'adresse porte `&lieu=derelict` ; `&plan=ancien` garde l'ancien plan. Entrée de menu : prototype/accueil.html, liste « Derelict », lien index.html?contrat=mission_survival&lieu=derelict. Sans l'option, aucun crochet n'agit.",
   "generalisation": "etendreQuartiers passe désormais l'état à `admet` (second argument, facultatif) : une inscription peut partager un contrat avec Hadley et n'en reconnaître que les états qui portent son lieu. grammaireArt lit un champ `art` facultatif sur un quartier du plan pour emprunter un habillage.",

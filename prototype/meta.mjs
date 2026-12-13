@@ -8,7 +8,7 @@ import {usesDoorPressure} from "./door-pressure.mjs";
 import {DEFAULT_DIFFICULTY,difficultyDefinition,difficultyOf} from "./difficulty.mjs";
 import {butinCredits} from "./survie-butin-v143.mjs";
 import {newProgression,validProgression,recordProgress,rainUnlocked,hasLegacyAccess} from "./progression.mjs";
-export {CHAPTERS,chapterForMission,chapterUnlocked,missionAccess,profileAccessReason,worldAccess,recordProgress,hasLegacyAccess,isLegacyAccess} from "./progression.mjs";
+export {CHAPTERS,FREE_CHAPTERS,chapterForMission,chapterUnlocked,missionAccess,profileAccessReason,worldAccess,recordProgress,hasLegacyAccess,isLegacyAccess} from "./progression.mjs";
 // Méta-progression du prototype v1.23 (bible 22, BL-COH-07).
 // Profil local : crédits de réquisition, réquisitions permanentes remboursables, déblocages par succès.
 // Aucun serveur, aucune monnaie premium. Les valeurs sont des réglages de prototype.

@@ -8,6 +8,10 @@ import {ordreFacteur} from "./survie-ordres-v143.mjs"; // v1.43 : les ordres de 
 
 export const RULE_MISSIONS = new Set(DYNAMIC_ALERT_MISSIONS);
 export const MAX_DIRECTIVES = 3;
+// Défi quotidien : contrats admis. Hadley reste le premier et le défi par défaut ; le Derelict (v1.44,
+// décision 70) est ajouté en fin de liste. Il n'y a pas de tirage du contrat : la seed du jour ne dépend
+// que de la date, aucun jour passé ni aucune partie de référence ne change.
+export const DAILY_MISSIONS = Object.freeze(["mission_survival", "mission_survival_derelict"]);
 
 // Une directive change les règles. Chacune se débloque par un succès (22 §5 : « débloquées par succès »).
 export const DIRECTIVES = Object.freeze([
@@ -35,8 +39,8 @@ export function validRules(r, missionId) {
   if (!Number.isSafeInteger(r.alert) || r.alert < 0 || r.alert > MAX_ALERT) return false;
   if (typeof r.daily !== "string" || (r.daily && !/^\d{4}-\d{2}-\d{2}$/.test(r.daily))) return false;
   if (!RULE_MISSIONS.has(missionId) && (r.directives.length || r.alert || r.daily)) return false;
-  // Défi quotidien : Survie, sans directive ni alerte.
-  if (r.daily && (missionId !== "mission_survival" || r.directives.length || r.alert)) return false;
+  // Défi quotidien : Survie de Hadley ou du Derelict, sans directive ni alerte.
+  if (r.daily && (!DAILY_MISSIONS.includes(missionId) || r.directives.length || r.alert)) return false;
   return true;
 }
 // Combinaisons refusées : un kit de détecteur sous Silence radio.
