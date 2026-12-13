@@ -1,0 +1,127 @@
+[
+  {
+    "id": "fr_dd_guardian__three_quarter_east",
+    "projection": "three-quarter",
+    "radius": 11,
+    "widthFactor": 4.2,
+    "anchor": [
+      0.497,
+      0.93
+    ],
+    "geometry": {
+      "x": 0,
+      "y": 0,
+      "width": 46.2,
+      "height": 69.30000000000001,
+      "left": -22.9614,
+      "top": -64.44900000000001,
+      "angle": 0,
+      "mirror": 1
+    },
+    "usedIntegratedRegistry": true
+  },
+  {
+    "id": "fr_dd_guardian",
+    "projection": "topdown",
+    "radius": 11,
+    "widthFactor": 3.4,
+    "anchor": [
+      0.75,
+      0.47
+    ],
+    "geometry": {
+      "x": 0,
+      "y": 0,
+      "width": 37.4,
+      "height": 37.4,
+      "left": -28.049999999999997,
+      "top": -17.578,
+      "angle": 0
+    },
+    "usedIntegratedRegistry": true
+  },
+  {
+    "id": "fr_neomorph__three_quarter_east",
+    "projection": "three-quarter",
+    "radius": 10,
+    "widthFactor": 5.8,
+    "anchor": [
+      0.439,
+      0.897
+    ],
+    "geometry": {
+      "x": 0,
+      "y": 0,
+      "width": 58,
+      "height": 58,
+      "left": -25.462,
+      "top": -52.026,
+      "angle": 0,
+      "mirror": 1
+    },
+    "usedIntegratedRegistry": true
+  },
+  {
+    "id": "Chestburster wf5.2",
+    "projection": "three-quarter",
+    "radius": 6,
+    "widthFactor": 5.2,
+    "anchor": [
+      0.59,
+      0.82
+    ],
+    "geometry": {
+      "x": 0,
+      "y": 0,
+      "width": 31.200000000000003,
+      "height": 28.512804878048783,
+      "left": -18.408,
+      "top": -23.3805,
+      "angle": 0,
+      "mirror": 1
+    },
+    "usedIntegratedRegistry": false
+  },
+  {
+    "id": "Chestburster wf6",
+    "projection": "three-quarter",
+    "radius": 6,
+    "widthFactor": 6,
+    "anchor": [
+      0.59,
+      0.82
+    ],
+    "geometry": {
+      "x": 0,
+      "y": 0,
+      "width": 36,
+      "height": 32.89939024390244,
+      "left": -21.24,
+      "top": -26.9775,
+      "angle": 0,
+      "mirror": 1
+    },
+    "usedIntegratedRegistry": false
+  },
+  {
+    "id": "Chestburster wf6.6",
+    "projection": "three-quarter",
+    "radius": 6,
+    "widthFactor": 6.6,
+    "anchor": [
+      0.59,
+      0.82
+    ],
+    "geometry": {
+      "x": 0,
+      "y": 0,
+      "width": 39.599999999999994,
+      "height": 36.18932926829268,
+      "left": -23.363999999999994,
+      "top": -29.67525,
+      "angle": 0,
+      "mirror": 1
+    },
+    "usedIntegratedRegistry": false
+  }
+]

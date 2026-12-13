@@ -153,6 +153,18 @@ export function drawFranchiseEnemy(ctx, e, target, tick, options = NO_OVERRIDES)
   }
   if (e.archetype === "exploder" || e.archetype === "pod") ellipse(ctx, e.x, e.y, r + 3 + Math.sin(tick * .3) * 2, r + 3 + Math.sin(tick * .3) * 2, 0, null, "#d9e06a");
   if (e.guard) { ctx.save(); ctx.strokeStyle = "#c9d3da"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(e.x, e.y, r + 4, a - .55, a + .55); ctx.stroke(); ctx.restore(); }
+  // Named final leaders use their own roster HP. The meter is drawn after the
+  // body's transform has been restored, upright in either mission projection.
+  const maximum = e.finalElite === true ? ROSTER_BY_ID[e.type]?.hp : null;
+  if (maximum > 0) {
+    ctx.save(); ctx.lineWidth = 2;
+    ellipse(ctx,e.x,e.y,r*1.6,r*1.6,0,null,"#c57c78");
+    drawUpright(ctx,e.x,e.y,() => {
+      ctx.fillStyle = "#24191c"; ctx.fillRect(e.x-24,e.y-r*2.2,48,4);
+      ctx.fillStyle = "#c57c78"; ctx.fillRect(e.x-24,e.y-r*2.2,48*Math.min(1,Math.max(0,e.hp/maximum)),4);
+    });
+    ctx.restore();
+  }
   return true;
 }
 

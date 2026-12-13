@@ -45,6 +45,7 @@ import {LOT2_ARMES_DEFS,lot2ArchiveType} from "./contenu-lot2-v142.mjs";
 import {montageTient,montagesTenus,appliquerMontage} from "./montages-v143.mjs"; // montages de terrain v1.43
 import {LOT3_ARMES_DEFS,lot3ArchiveType,lot3PnjCreate,lot3PnjStep,lot3PnjExtract,lot3PnjLure} from "./contenu-lot3-v142.mjs";
 import {LOT4_ARMES_DEFS,lot4ArchiveType,lot4PosteCreate,lot4PosteStep} from "./contenu-lot4-v143.mjs";
+import {isV148Titan,v148ArchiveType,v148BossType,v148CanSpawn} from "./contenu-v148.mjs";
 import {survieV143Creer,butinImpact,survieV143Step} from "./survie-butin-v143.mjs"; // v1.43 : casiers à butin, purge létale, mitraillage
 import {genre2Creer,genre2Step,genre2Choix} from "./survie-genre2-v143.mjs";import {courteHorloge,courteTick,courteHeure} from "./survie-courte-v143.mjs"; // v1.43, second lot : Survie de 15 minutes, lieux nommés, largage payant
 import {terrainCreer,terrainMurs,terrainApproche,terrainMort,terrainImpact,terrainStep,boucheSoudee} from "./terrain-v144.mjs"; // v1.44 : terrain utilisable (bible 181 §5)
@@ -524,6 +525,7 @@ export function initialSpitterMotion(enemy,player) {
   return {heading:Math.atan2(player.y-enemy.y,player.x-enemy.x),stride:0,lastStep:-1};
 }
 export function addEnemy(s,type,x,y){
+  if (!v148CanSpawn(s,type)) return null;
   if (type==="drone" && s.missionId!=="mission_salvage") return null;
   if ((type==="working_joe") !== (s.missionId===SEEGSON_MISSION)) return null;
   if (type==="queen" && (!isQueenSite(s.missionId) || s.bossSpawned)) return null;
@@ -559,7 +561,8 @@ export function addEnemy(s,type,x,y){
     e.railIndex=proximity[0].i;
     e.railTarget=dist(e,RAIL_TRACKS[e.railIndex].from)<dist(e,RAIL_TRACKS[e.railIndex].to)?0:1;
   }
-  if (type==="queen") s.bossSpawned=true;
+  if (type==="queen" || isV148Titan(type)) s.bossSpawned=true;
+  if (isV148Titan(type)) e.finalElite=true;
   if(supportsDynamicAlert(s))e.alertAtBirth=enemyBirthAlert(s);
   s.enemies.push(e);return e;
 }
@@ -597,7 +600,7 @@ function spawnPack(s,type,count,origin=null,extra={}){
 }
 function freeSlotForBoss(s){
   let far=-1,best=-1;
-  for(let i=0;i<s.enemies.length;i++){const e=s.enemies[i];if(e.type==="elite"||e.type==="egg"||e.type==="queen")continue;const d=dist(e,s.p);if(d>best){best=d;far=i;}}
+  for(let i=0;i<s.enemies.length;i++){const e=s.enemies[i];if(e.type==="elite"||e.type==="egg"||e.type==="queen"||isV148Titan(e.type))continue;const d=dist(e,s.p);if(d>best){best=d;far=i;}}
   if(far>=0)s.enemies.splice(far,1);
 }
 function spawn(s,type,extra={}){
@@ -605,7 +608,7 @@ function spawn(s,type,extra={}){
   let safe=candidates.filter(v=>dist(v,s.p)>330&&fits(s.grid,v.x,v.y,stats[type].r)&&(type==="elite"||stats[type].r>16?s.navLarge:s.nav)[cell(v.x,v.y,s.grid)]>=0);
   // v1.26 : Marine dans une poche que les grands contacts ne peuvent pas rejoindre (passage de 2 cases) :
   // l'élite apparaît quand même à son heure, sur un point valide hors de vue, et attend à l'entrée de la poche.
-  if(!safe.length&&type==="elite")safe=candidates.filter(v=>dist(v,s.p)>330&&fits(s.grid,v.x,v.y,stats[type].r));
+  if(!safe.length&&(type==="elite"||isV148Titan(type)))safe=candidates.filter(v=>dist(v,s.p)>330&&fits(s.grid,v.x,v.y,stats[type].r));
   if(!safe.length)return false;
   const v=safe[Math.floor(random(s)*safe.length)];
   if(type==="ori_hatchling_cluster")return addHatchlingCluster(s,v.x,v.y).length===3;
@@ -994,7 +997,7 @@ function kill(s,e,sourceWeapon=null){
     if (s.warriorRemains.length>=WARRIOR_REMAINS.cap) s.warriorRemains.shift();
     s.warriorRemains.push({id:e.id,x:e.x,y:e.y,heading:e.motion.heading,at:s.tick});
   }
-  if (s.stats) {s.stats.tier+=e.xp;if(e.type==="elite")s.stats.elites++;if(e.type==="egg"){s.stats.eggs++;if(isIncendiarySource(sourceWeapon))s.stats.burnedEggs++;}if(!s.stats.kinds.includes(e.type))s.stats.kinds.push(e.type);}
+  if (s.stats) {s.stats.tier+=e.xp;if(e.type==="elite"||isV148Titan(e.type))s.stats.elites++;if(e.type==="egg"){s.stats.eggs++;if(isIncendiarySource(sourceWeapon))s.stats.burnedEggs++;}if(!s.stats.kinds.includes(e.type))s.stats.kinds.push(e.type);}
   if (e.type==="drone" && s.archiveRemains) {
     if (s.archiveRemains.length>=ARCHIVE_REMAINS.cap) s.archiveRemains.shift();
     s.archiveRemains.push({id:e.id,x:e.x,y:e.y,heading:e.motion.heading,at:s.tick});
@@ -1018,8 +1021,8 @@ function kill(s,e,sourceWeapon=null){
   if(isSurvival(s.missionId)&&e.type!=="egg"&&s.crates.length<CRATE.cap&&random(s)<CRATE.chance*logisticsCrateFactor(passiveRank(s,"passive_logistics")))
     s.crates.push({x:e.x,y:e.y,kind:random(s)<.5?"magnet":"heal"});
   // v1.25 : seuls les xénomorphes ont le sang acide ; synthétiques, humains et pathogène n'en laissent pas.
-  if(e.type!=="egg"&&e.type!=="hugger"&&e.type!=="security_synth"&&(!isRoster(e.type)||e.family==="xeno")){s.acid.push({x:e.x,y:e.y,r:e.type==="elite"?35:23,until:s.tick+240});if(s.terrain)terrainMort(s,e,sceneOf(s).doors);} // v1.44 : flaque durable
-  if(e.type==="elite"){if(e.finalElite!==false)s.bossDefeated=true;s.chests.push({x:e.x,y:e.y,kind:e.finalElite===false?"elite":"boss"});event(s,e.finalElite===false?"Élite intermédiaire neutralisée. Coffre disponible.":"Chef neutralisé. Coffre disponible.");}
+  if(e.type!=="egg"&&e.type!=="hugger"&&e.type!=="security_synth"&&(!isRoster(e.type)||e.family==="xeno")){s.acid.push({x:e.x,y:e.y,r:e.type==="elite"||isV148Titan(e.type)?35:23,until:s.tick+240});if(s.terrain)terrainMort(s,e,sceneOf(s).doors);} // v1.44 : flaque durable
+  if(e.type==="elite"||isV148Titan(e.type)){if(e.finalElite!==false)s.bossDefeated=true;s.chests.push({x:e.x,y:e.y,kind:e.finalElite===false?"elite":"boss"});event(s,isV148Titan(e.type)?"Titan neutralisé. Coffre disponible.":e.finalElite===false?"Élite intermédiaire neutralisée. Coffre disponible.":"Chef neutralisé. Coffre disponible.");}
 }
 // The acid-gland reaction is triggered by DAMAGE DURING WINDUP, never by mere proximity.
 // v1.24 (BL-COH-29) « Marquage » : une cible révélée par le balayage du détecteur prend plus de dégâts.
@@ -1318,7 +1321,7 @@ function firePattern(s,w,target,power,a,range,rank,evolved,id){
     for(const e of s.enemies){const delta=Math.atan2(Math.sin(Math.atan2(e.y-p.y,e.x-p.x)-a),Math.cos(Math.atan2(e.y-p.y,e.x-p.x)-a));
       if(e.dead||dist(p,e)>reach+e.r||Math.abs(delta)>half||!clearLine(s.grid,p,e))continue;
       hurtEnemy(s,e,power,p);
-      if(!e.dead&&e.type!=="elite"&&e.type!=="queen"){e.stunUntil=s.tick+w.stun;if(isRoster(e.type)){e.rWindup=0;e.rTicks=0;}}}
+      if(!e.dead&&e.type!=="elite"&&e.type!=="queen"&&e.finalElite!==true){e.stunUntil=s.tick+w.stun;if(isRoster(e.type)){e.rWindup=0;e.rTicks=0;}}}
   }else if(w.pattern==="zone"){
     if(s.zones.length<300)s.zones.push({x:target.x,y:target.y,r:w.zoneR+(evolved?20:0),damage:power,until:s.tick+w.zoneTicks+rank*10,nextTick:s.tick+1,sourceWeapon:id});
   }
@@ -1881,7 +1884,7 @@ export function step(s,input={}){
     let archiveRolls=null;
     const kind=isFilmSurvival(s.missionId)?filmType(s.missionId,seconds,roll,eggsLive,eggCap(seconds,longRun)):
       singleContinuity(s.missionId)?f86Type(seconds,roll,eggsLive,alarm,longRun):
-      archiveRoll<.3?lot2ArchiveType(s.missionId,...(archiveRolls=[random(s),random(s)]),seconds)??lot3ArchiveType(s.missionId,...archiveRolls,seconds)??lot4ArchiveType(s.missionId,...archiveRolls,seconds)??archiveRosterType(...archiveRolls,seconds):type; // second lot : mêmes deux tirages
+      archiveRoll<.3?v148ArchiveType(s.missionId,...(archiveRolls=[random(s),random(s)]),seconds)??lot2ArchiveType(s.missionId,...archiveRolls,seconds)??lot3ArchiveType(s.missionId,...archiveRolls,seconds)??lot4ArchiveType(s.missionId,...archiveRolls,seconds)??archiveRosterType(...archiveRolls,seconds):type; // named profiles and later lots reuse the same two draws
     // BL-LORE-22 : dans les Archives (cadre « Simulation »), une part des tirages du registre fait naître une
     // escouade de faction humaine (archetypes-v142.mjs). Mêmes deux tirages : la suite aléatoire est inchangée.
     const squad=archiveRolls?factionSquadFor(s.missionId,archiveRolls[0],archiveRolls[1]):null;
@@ -1898,7 +1901,7 @@ export function step(s,input={}){
   // v1.26 : l'élite final est un jalon fixe (24:00). Horde au plafond : le contact ordinaire le plus éloigné
   // du Marine est retiré (sans élimination comptée) pour lui libérer une place, sans dépasser le plafond sauvegardé.
   if(survival && seconds>=bossAt&&!s.bossSpawned&&s.enemies.length>=enemyCap(s.missionId))freeSlotForBoss(s);
-  if(survival && seconds>=bossAt&&!s.bossSpawned&&spawn(s,"elite",longRun?{finalElite:true,hp:timeline.bossHp,enrageAt:Math.round(timeline.bossHp*ENRAGE.ratio),enraged:false,...(eliteSkin(s.missionId,true)?{skin:eliteSkin(s.missionId,true)}:{})}:{finalElite:true})){s.bossSpawned=true;event(s,"ALERTE : chef détecté.");}
+  if(survival && seconds>=bossAt&&!s.bossSpawned&&spawn(s,v148BossType(s.missionId),longRun?{finalElite:true,hp:timeline.bossHp,enrageAt:Math.round(timeline.bossHp*ENRAGE.ratio),enraged:false,...(eliteSkin(s.missionId,true)?{skin:eliteSkin(s.missionId,true)}:{})}:{finalElite:true})){s.bossSpawned=true;event(s,isV148Titan(v148BossType(s.missionId))?"ALERTE : Titan détecté — simulation des Archives.":"ALERTE : chef détecté.");}
   else if(survival && seconds<bossAt){const due=eliteTimes.find(t=>seconds>=t&&!s.eliteMilestones.includes(t));if(due!==undefined){
     const hp=Math.round(100+due/3),count=longRun?survivalEliteCount(due):1;
     let placed=0;for(let k=0;k<count;k++)if(spawn(s,"elite",longRun?{finalElite:false,hp,enrageAt:Math.round(hp*ENRAGE.ratio),enraged:false,...(eliteSkin(s.missionId,false)?{skin:eliteSkin(s.missionId,false)}:{})}:{finalElite:false,hp:100+due/3}))placed++;

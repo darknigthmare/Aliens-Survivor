@@ -1,0 +1,149 @@
+{
+  "method": "Actual drawFranchiseEnemy and drawScene on existing @napi-rs/canvas",
+  "scope": "Rendering and coordinate checks only; staged scene is not a canonical mission or browser gameplay certification",
+  "cameraElevationAboveGround": 35,
+  "decodedIds": [
+    "fr_neomorph",
+    "fr_neomorph__three_quarter_east",
+    "fr_dd_guardian",
+    "fr_dd_guardian__three_quarter_east",
+    "fr_dd_chestburster__three_quarter_east"
+  ],
+  "comparisons": [
+    {
+      "subject": "fr_neomorph",
+      "projection": "topdown",
+      "radius": 10,
+      "entry": "fr_neomorph",
+      "path": "assets/enemies/individual_v145/fr_neomorph.png",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "widthFactor": 5.8,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_neomorph",
+      "projection": "three-quarter",
+      "radius": 10,
+      "entry": "fr_neomorph__three_quarter_east",
+      "path": "assets/enemies/individual_v148/fr_neomorph__three_quarter_east.png",
+      "anchor": [
+        0.439,
+        0.897
+      ],
+      "widthFactor": 5.8,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_dd_guardian",
+      "projection": "topdown",
+      "radius": 11,
+      "entry": "fr_dd_guardian",
+      "path": "assets/enemies/individual_v148/fr_dd_guardian.png",
+      "anchor": [
+        0.75,
+        0.47
+      ],
+      "widthFactor": 3.4,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_dd_guardian",
+      "projection": "three-quarter",
+      "radius": 11,
+      "entry": "fr_dd_guardian__three_quarter_east",
+      "path": "assets/enemies/individual_v148/fr_dd_guardian__three_quarter_east.png",
+      "anchor": [
+        0.497,
+        0.93
+      ],
+      "widthFactor": 4.2,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_dd_chestburster",
+      "projection": "topdown",
+      "radius": 6,
+      "entry": null,
+      "path": null,
+      "anchor": null,
+      "widthFactor": null,
+      "draws": 0,
+      "fallback": true
+    },
+    {
+      "subject": "fr_dd_chestburster",
+      "projection": "three-quarter",
+      "radius": 6,
+      "entry": "fr_dd_chestburster__three_quarter_east",
+      "path": "assets/enemies/individual_v148/fr_dd_chestburster__three_quarter_east.png",
+      "anchor": [
+        0.59,
+        0.82
+      ],
+      "widthFactor": 6,
+      "draws": 1,
+      "fallback": false
+    }
+  ],
+  "worldChecks": [
+    {
+      "projection": "topdown",
+      "camera": {
+        "x": 0,
+        "y": 15.6,
+        "w": 30.8,
+        "h": 20.8,
+        "scale": 25,
+        "verticalScale": 1
+      },
+      "playerScreen": {
+        "x": 200,
+        "y": 260
+      },
+      "inverseError": 0,
+      "stagedSubjects": [
+        "fr_neomorph",
+        "fr_dd_guardian",
+        "fr_dd_chestburster"
+      ]
+    },
+    {
+      "projection": "three-quarter",
+      "camera": {
+        "x": 0,
+        "y": 7.868153325540579,
+        "w": 30.8,
+        "h": 36.26369334891884,
+        "scale": 25,
+        "verticalScale": 0.573576436351046
+      },
+      "playerScreen": {
+        "x": 200,
+        "y": 260
+      },
+      "inverseError": 0,
+      "stagedSubjects": [
+        "fr_neomorph",
+        "fr_dd_guardian",
+        "fr_dd_chestburster"
+      ]
+    }
+  ],
+  "limitations": [
+    "Only delivered variants are oblique billboards; missing views retain a tactical ground fallback.",
+    "East pose and explicit safe horizontal mirror do not provide north/south artwork or walk animation.",
+    "Historical scenery remains a cutaway ground footprint; no reconstructed 3D walls."
+  ],
+  "files": [
+    "projection-creatures.png",
+    "projection-world.png"
+  ],
+  "passed": true
+}

@@ -1,0 +1,428 @@
+{
+  "version": 148,
+  "baseCommit": "30a2abfb0142010920b55c176a2d86b0f7b5c714",
+  "historicalManifests": [
+    "data/individual-sprites-v145.json",
+    "data/individual-sprites-v146.json",
+    "data/individual-sprites-v147.json"
+  ],
+  "generatedDate": "2026-12-13",
+  "scope": "Source-specific missing models and authored view variants; a view is not a new caste.",
+  "cameraContract": {
+    "threeQuarterElevation": 35,
+    "elevationReference": "degrees_above_ground_requested",
+    "overheadElevation": 90,
+    "orthographic": true,
+    "measuredFrom3D": false
+  },
+  "plannedExports": [
+    {
+      "id": "fr_neomorph__three_quarter_east",
+      "subjectId": "fr_neomorph",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_dd_drone__three_quarter_east",
+      "subjectId": "fr_dd_drone",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_dd_runner__three_quarter_east",
+      "subjectId": "fr_dd_runner",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_resurrection_warrior__three_quarter_east",
+      "subjectId": "fr_resurrection_warrior",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_dd_guardian__three_quarter_east",
+      "subjectId": "fr_dd_guardian",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_dd_titan__three_quarter_east",
+      "subjectId": "fr_dd_titan",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_dd_chestburster__three_quarter_east",
+      "subjectId": "fr_dd_chestburster",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_dd_queen__three_quarter_east",
+      "subjectId": "fr_dd_queen",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_dd_guardian",
+      "subjectId": "fr_dd_guardian",
+      "projection": "topdown"
+    },
+    {
+      "id": "fr_dd_titan",
+      "subjectId": "fr_dd_titan",
+      "projection": "topdown"
+    },
+    {
+      "id": "fr_dd_chestburster",
+      "subjectId": "fr_dd_chestburster",
+      "projection": "topdown"
+    },
+    {
+      "id": "fr_dd_queen",
+      "subjectId": "fr_dd_queen",
+      "projection": "topdown"
+    }
+  ],
+  "entries": [
+    {
+      "id": "fr_neomorph__three_quarter_east",
+      "subjectId": "fr_neomorph",
+      "projection": "three-quarter",
+      "name": "Néomorphe adulte — Covenant — trois quarts",
+      "category": "enemy",
+      "path": "assets/enemies/individual_v148/fr_neomorph__three_quarter_east.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        7,
+        31,
+        1242,
+        1199
+      ],
+      "alphaCounts": {
+        "zero": 1127266,
+        "low1to31": 81225,
+        "atLeast32": 364025
+      },
+      "sha256": "effbd9b6d39849c02143c46b93762e11d52dedbce8e704c802f58bfa3aca5f31",
+      "bytes": 1143525,
+      "anchor": [
+        0.439,
+        0.897
+      ],
+      "widthFactor": 5.8,
+      "facing": "east",
+      "cameraElevation": 35,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": true,
+      "directionCoverage": [
+        "east_authored",
+        "west_mirrored"
+      ],
+      "pose": "crouched_alert_biped",
+      "sourceWork": "Alien: Covenant (2017)",
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/news/massive-photo-gallery-alien-covenant-products-revealed-1",
+        "https://www.mpcvfx.com/en/filmography/alien-covenant/",
+        "https://necaonline.com/wp-content/uploads/2017/05/51659-Neomorph2.jpg",
+        "https://necaonline.com/wp-content/uploads/2017/05/51659-NeoMorph_3.jpg"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "selectedAttemptId": "fr_neomorph__three_quarter_east:1",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "Épines dorsales pleines et crâne à extension arrière repris des références de l’adulte.",
+        "Le dorsal V145 conserve ses écarts anatomiques, il n’a pas été silencieusement remplacé.",
+        "Marge latérale serrée ; extrémités visibles. Ancre estimée entre les deux pieds, sans la queue.",
+        "Une pose statique, sans cycle de marche/attaque complet ni certification de conformité 1:1.",
+        "Largeur réglée avec le rayon de jeu, sans prétention de dimensions métriques officielles."
+      ]
+    },
+    {
+      "id": "fr_dd_guardian__three_quarter_east",
+      "subjectId": "fr_dd_guardian",
+      "projection": "three-quarter",
+      "name": "Guardian — Dark Descent — trois quarts",
+      "category": "enemy",
+      "path": "assets/enemies/individual_v148/fr_dd_guardian__three_quarter_east.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaBounds32": [
+        176,
+        19,
+        796,
+        1525
+      ],
+      "alphaCounts": {
+        "zero": 1102550,
+        "low1to31": 33084,
+        "atLeast32": 437230
+      },
+      "sha256": "75ad588dfd87be589710fb4cc988130cbcfcb56e1c0427ec8c1b7655c32f9428",
+      "bytes": 2022681,
+      "anchor": [
+        0.497,
+        0.93
+      ],
+      "widthFactor": 4.2,
+      "facing": "east",
+      "cameraElevation": 35,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "east_authored"
+      ],
+      "pose": "human_guard_with_axe",
+      "sourceWork": "Aliens: Dark Descent (2023)",
+      "sourceUrls": [
+        "https://tomycurti.artstation.com/projects/PXvWG8",
+        "https://cdna.artstation.com/p/assets/images/images/072/898/200/large/tamas-kerti-alien-guardian-realtime01.jpg?1708453830",
+        "https://cdna.artstation.com/p/assets/images/images/072/898/244/large/tamas-kerti-alien-guardian-realtime18.jpg?1708453881",
+        "https://cdna.artstation.com/p/assets/images/images/072/898/202/large/tamas-kerti-alien-guardian-realtime02.jpg?1708453834",
+        "https://cdnb.artstation.com/p/assets/images/images/072/898/209/large/tamas-kerti-alien-guardian-realtime04.jpg?1708453838"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "selectedAttemptId": "fr_dd_guardian__three_quarter_east:1",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "Humain modifié ; harnais et arme asymétriques, aucun miroir ouest autorisé. Secours tactique pour le demi-plan ouest non dessiné.",
+        "Pose proche d’un trois quarts frontal tourné vers la droite ; élévation de caméra demandée, non mesurée.",
+        "Marges haut/bas serrées, silhouette entière ; canister éloigné partiellement occulté.",
+        "Alpha maximal 254 : les pixels du corps sont quasi opaques ; le RGB sombre sous alpha 0 n’est pas un fond visible.",
+        "Une pose statique, sans cycle de marche/attaque complet ni certification de conformité 1:1.",
+        "Largeur réglée avec le rayon de jeu, sans prétention de dimensions métriques officielles."
+      ]
+    },
+    {
+      "id": "fr_dd_chestburster__three_quarter_east",
+      "subjectId": "fr_dd_chestburster",
+      "projection": "three-quarter",
+      "name": "Chestburster — Dark Descent — trois quarts",
+      "category": "enemy",
+      "path": "assets/enemies/individual_v148/fr_dd_chestburster__three_quarter_east.png",
+      "dimensions": [
+        1312,
+        1199
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        86,
+        236,
+        1281,
+        1012
+      ],
+      "alphaCounts": {
+        "zero": 1087140,
+        "low1to31": 157588,
+        "atLeast32": 328360
+      },
+      "sha256": "b8b32b888a52382df89647c70ec3513f8688fcff81f66f97da5ef15d95bba6a3",
+      "bytes": 935603,
+      "anchor": [
+        0.59,
+        0.82
+      ],
+      "widthFactor": 6.0,
+      "facing": "east",
+      "cameraElevation": 35,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": true,
+      "directionCoverage": [
+        "east_authored",
+        "west_mirrored"
+      ],
+      "pose": "Grounded serpentine crawl facing east, head modestly raised, continuous long segmented tail in an open S. Two tiny lateral buds, no developed arms or legs.",
+      "sourceWork": "Aliens: Dark Descent (2023)",
+      "sourceUrls": [
+        "https://tomycurti.artstation.com/projects/zPLvr6",
+        "https://cdnb.artstation.com/p/assets/images/images/072/892/377/large/tamas-kerti-alien-chestburster-realtime05.jpg?1708445181",
+        "https://cdna.artstation.com/p/assets/images/images/072/892/384/large/tamas-kerti-alien-chestburster-realtime09.jpg?1708445196",
+        "https://cdnb.artstation.com/p/assets/images/images/072/892/353/large/tamas-kerti-alien-chestburster-keyshot01.jpg?1708445134",
+        "https://cdnb.artstation.com/p/assets/images/images/072/892/355/large/tamas-kerti-alien-chestburster-keyshot02.jpg?1708445137"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "selectedAttemptId": "fr_dd_chestburster__three_quarter_east:1",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "One static east pose; west may be mirrored but other authored directions and action cycles are absent.",
+        "Generated adaptation of Tamás Kerti presentation renders, not an extracted game asset or certified 1:1 match.",
+        "Camera elevation of 35 degrees and ground anchor are visually reconstructed rather than recovered from a calibrated 3D model.",
+        "Ground locomotion pose is an adaptation from the artist suspended presentation pose.",
+        "Dorsal generation was refused; this subject currently has only the three-quarter candidate.",
+        "Une pose statique, sans cycle de marche/attaque complet ni certification de conformité 1:1.",
+        "Largeur réglée avec le rayon de jeu, sans prétention de dimensions métriques officielles."
+      ]
+    },
+    {
+      "id": "fr_dd_guardian",
+      "subjectId": "fr_dd_guardian",
+      "projection": "topdown",
+      "name": "Guardian — Dark Descent — zénithale",
+      "category": "enemy",
+      "path": "assets/enemies/individual_v148/fr_dd_guardian.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        87,
+        109,
+        1072,
+        1183
+      ],
+      "alphaCounts": {
+        "zero": 966593,
+        "low1to31": 25184,
+        "atLeast32": 580739
+      },
+      "sha256": "37603044ef0fee0d9fd05a393fb0a1f173cf6c712da900344bea96e3a52429de",
+      "bytes": 1581805,
+      "anchor": [
+        0.75,
+        0.47
+      ],
+      "widthFactor": 3.4,
+      "facing": "east",
+      "cameraElevation": 90,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "east_authored",
+        "planar_rotation_runtime"
+      ],
+      "pose": "overhead_human_guard_with_axe",
+      "sourceWork": "Aliens: Dark Descent (2023)",
+      "sourceUrls": [
+        "https://tomycurti.artstation.com/projects/PXvWG8",
+        "https://cdna.artstation.com/p/assets/images/images/072/898/200/large/tamas-kerti-alien-guardian-realtime01.jpg?1708453830",
+        "https://cdna.artstation.com/p/assets/images/images/072/898/244/large/tamas-kerti-alien-guardian-realtime18.jpg?1708453881",
+        "https://cdna.artstation.com/p/assets/images/images/072/898/202/large/tamas-kerti-alien-guardian-realtime02.jpg?1708453834",
+        "https://cdnb.artstation.com/p/assets/images/images/072/898/209/large/tamas-kerti-alien-guardian-realtime04.jpg?1708453838"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "selectedAttemptId": "fr_dd_guardian:1",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "Humain modifié : aucune caste xénomorphe supplémentaire. Équipement asymétrique et hache conservés.",
+        "Vue haute reconstruite : tête et torse se projettent derrière les bottes ; le 90° demandé n’est pas calibré.",
+        "Ancre estimée au milieu des deux appuis ; proportion de tête et cadrage restent soumis à revue.",
+        "Une pose statique, sans cycle de marche/attaque complet ni certification de conformité 1:1.",
+        "Largeur réglée avec le rayon de jeu, sans prétention de dimensions métriques officielles."
+      ]
+    }
+  ],
+  "generationResults": [
+    {
+      "id": "fr_neomorph__three_quarter_east",
+      "subjectId": "fr_neomorph",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v148/fr_neomorph__three_quarter_east.png"
+    },
+    {
+      "id": "fr_dd_drone__three_quarter_east",
+      "subjectId": "fr_dd_drone",
+      "projection": "three-quarter",
+      "status": "generation_blocked",
+      "path": null
+    },
+    {
+      "id": "fr_dd_runner__three_quarter_east",
+      "subjectId": "fr_dd_runner",
+      "projection": "three-quarter",
+      "status": "generation_blocked",
+      "path": null
+    },
+    {
+      "id": "fr_resurrection_warrior__three_quarter_east",
+      "subjectId": "fr_resurrection_warrior",
+      "projection": "three-quarter",
+      "status": "generation_blocked",
+      "path": null
+    },
+    {
+      "id": "fr_dd_guardian__three_quarter_east",
+      "subjectId": "fr_dd_guardian",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v148/fr_dd_guardian__three_quarter_east.png"
+    },
+    {
+      "id": "fr_dd_titan__three_quarter_east",
+      "subjectId": "fr_dd_titan",
+      "projection": "three-quarter",
+      "status": "generation_blocked",
+      "path": null
+    },
+    {
+      "id": "fr_dd_chestburster__three_quarter_east",
+      "subjectId": "fr_dd_chestburster",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v148/fr_dd_chestburster__three_quarter_east.png"
+    },
+    {
+      "id": "fr_dd_queen__three_quarter_east",
+      "subjectId": "fr_dd_queen",
+      "projection": "three-quarter",
+      "status": "generation_blocked",
+      "path": null
+    },
+    {
+      "id": "fr_dd_guardian",
+      "subjectId": "fr_dd_guardian",
+      "projection": "topdown",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v148/fr_dd_guardian.png"
+    },
+    {
+      "id": "fr_dd_titan",
+      "subjectId": "fr_dd_titan",
+      "projection": "topdown",
+      "status": "deferred_after_subject_refusal",
+      "path": null
+    },
+    {
+      "id": "fr_dd_chestburster",
+      "subjectId": "fr_dd_chestburster",
+      "projection": "topdown",
+      "status": "generation_blocked",
+      "path": null
+    },
+    {
+      "id": "fr_dd_queen",
+      "subjectId": "fr_dd_queen",
+      "projection": "topdown",
+      "status": "deferred_after_subject_refusal",
+      "path": null
+    }
+  ],
+  "generationJournal": "data/generation-individual-sprites-v148.json",
+  "aliasReuses": [],
+  "limitations": [
+    "Poses de départ soumises à revue, pas de cycle complet ni certification 1:1.",
+    "Refus conservés comme manques ; aucun fichier de substitution ni fournisseur alternatif.",
+    "Guardian est humanoïde, Titan est individu boss. Aucun des deux ne crée une nouvelle caste biologique."
+  ]
+}

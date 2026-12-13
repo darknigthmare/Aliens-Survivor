@@ -261,6 +261,22 @@ for entry in views["entries"]:
     check_png({"path": entry["path"], "sha256": entry["sha256"], "pivotXY": entry["anchor"]}, entry["dimensions"])
 paths |= v147_paths
 assert len(paths) == view_record["totalPngCount"] == 731
+# V148 remains additive; the 731-file V147 checkpoint above is unchanged.
+next_record = load_json("data/art-runtime-reconciliation.v148.json")
+assert next_record["version"] == "1.48"
+previous_next = next_record["previousReconciliation"]
+assert previous_next["path"] == "data/art-runtime-reconciliation.v147.json"
+assert sha256((ROOT / previous_next["path"]).read_bytes()).hexdigest() == previous_next["sha256"]
+assert previous_next["totalPngCount"] == len(paths)
+next_views = pinned_manifest(next_record["individualManifest"], "data/individual-sprites-v148.json")
+v148_paths = {row["path"] for row in next_views["entries"]}
+assert len(v148_paths) == len(next_views["entries"]) == next_record["newRuntimePngCount"]
+assert not (paths & v148_paths)
+for entry in next_views["entries"]:
+    assert entry["path"] == "assets/enemies/individual_v148/" + entry["id"] + ".png"
+    check_png({"path":entry["path"],"sha256":entry["sha256"],"pivotXY":entry["anchor"]},entry["dimensions"])
+paths |= v148_paths
+assert len(paths) == next_record["totalPngCount"] == 731 + len(v148_paths)
 on_disk = {p.relative_to(ROOT).as_posix() for p in (ROOT / "assets").rglob("*.png")}
 assert paths == on_disk, paths ^ on_disk
-print(f"{len(sprites)} historical PNGs unchanged + {len(new_paths)} v145 + {len(v146_paths)} v146 + {len(v147_paths)} v147 PNGs verified ({len(paths)} total), including superseded full-body Marines.")
+print(f"{len(sprites)} historical PNGs unchanged + {len(new_paths)} v145 + {len(v146_paths)} v146 + {len(v147_paths)} v147 + {len(v148_paths)} v148 PNGs verified ({len(paths)} total), including superseded full-body Marines.")

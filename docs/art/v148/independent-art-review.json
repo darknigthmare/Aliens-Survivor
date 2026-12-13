@@ -1,0 +1,517 @@
+{
+  "version": "V148",
+  "reviewer": "v148_dd_views",
+  "reviewType": "Independent visual and read-only geometry audit",
+  "date": "2026-12-13",
+  "status": "available_outputs_reviewed",
+  "repoFilesChanged": false,
+  "originalPixelsChanged": false,
+  "diagnosticImage": "docs/art/v148/v148_alpha_review.png",
+  "rendererFacts": {
+    "file": "prototype/individual-sprites-v145.mjs",
+    "width": "options.width or radius * widthFactor",
+    "height": "width * naturalHeight / naturalWidth",
+    "obliqueRotation": "No planar rotation; optional horizontal mirror only when mirrorSafe true.",
+    "groundScaleCompensation": "Vertical inverse groundScale preserves raster proportions in oblique draw.",
+    "collisionPolicy": "No collider change recommended by this art review."
+  },
+  "entries": [
+    {
+      "id": "fr_dd_guardian__three_quarter_east",
+      "path": "assets/enemies/individual_v148/fr_dd_guardian__three_quarter_east.png",
+      "referencePaths": [
+        "guardian01.jpg",
+        "guardian02.jpg",
+        "guardian04.jpg",
+        "guardian06.jpg",
+        "guardian18.jpg"
+      ],
+      "disposition": "CANDIDATE_USABLE_WITH_RESERVES",
+      "identity": "Modified bald human Guardian from Dark Descent; not a xenomorph caste. Mask, cranial sutures, cyan chest vessel and back cylinders, green ribbed trousers, boots and two-handed red fire axe agree with inspected model references.",
+      "anatomy": {
+        "limbs": "Two arms, two legs, both hands grip one continuous axe shaft; feet intact. Three back cylinders clearly visible; fourth could be naturally occluded and is not certified by this view.",
+        "differences": [
+          "Arms/shoulders are somewhat more muscular and harness surfaces heavier than the presentation renders.",
+          "Cylinder count/layout cannot be fully audited because the near-frontal angle hides far-side hardware."
+        ]
+      },
+      "camera": {
+        "requestedElevationAboveGround": 35,
+        "observedProjection": "Genuine oblique full-body drawing, upper head and boot surfaces visible, depth separation of feet.",
+        "confidence": "medium",
+        "reservations": [
+          "Strong front-three-quarter orientation toward screen right rather than a strict east profile; facing label describes intended rightward heading, not a measured rig yaw.",
+          "Exact 35-degree orthographic camera cannot be measured from this generation."
+        ]
+      },
+      "anchor": {
+        "proposed": [
+          0.497,
+          0.93
+        ],
+        "confidence": "medium",
+        "reason": "Ground point approximately between both boot sole support patches. Excludes axe and body centroid. Confirm in renderer against contact plane."
+      },
+      "mirrorSafe": false,
+      "mirrorReason": "Asymmetric axe blade/head position, differently placed hoses, strap direction and cranial fittings; a horizontal mirror would reverse equipment handedness.",
+      "scale": {
+        "widthFactorRecommended": 4.2,
+        "range": [
+          4.1,
+          4.4
+        ],
+        "assumedCollisionRadius": 11,
+        "canvasAtRecommendedFactor": [
+          46.2,
+          69.3
+        ],
+        "usefulHeightAtRecommendedFactor": 67.95,
+        "basis": "Root selected 4.2 after initial 4.6 proposal. Independent actual drawIndividualSprite comparison at r11 confirms a coherent smaller human silhouette: canvas46.2x69.3px, core height67.95px. This remains a readability scale, not canonical metric certification.",
+        "initialRecommendedFactor": 4.6,
+        "observedIntegratedFactor": 4.2
+      },
+      "requiredCorrection": false,
+      "correctionReason": "No concrete alpha/background defect and no cropped opaque anatomy. Tight margins and angle reservations should be recorded; no automatic generation rerun justified for hidden RGB.",
+      "pixels": {
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          176,
+          19,
+          796,
+          1525
+        ],
+        "alphaBounds0": [
+          29,
+          17,
+          1010,
+          1536
+        ],
+        "sha256": "75ad588dfd87be589710fb4cc988130cbcfcb56e1c0427ec8c1b7655c32f9428",
+        "bytes": 2022681,
+        "fullyTransparentPixels": 1102550,
+        "fullyTransparentPercent": 70.098,
+        "alphaHistogramGroups": {
+          "0": 1102550,
+          "1-31": 33084,
+          "32-127": 4067,
+          "128-253": 432520,
+          "254": 643,
+          "255": 0
+        },
+        "marginsAtAlpha32": {
+          "left": 176,
+          "top": 19,
+          "right": 228,
+          "bottom": 11
+        },
+        "marginReservation": "Core silhouette intact; requested8% empty margins were not achieved."
+      },
+      "transparencyReview": {
+        "method": "Read-only RGBA statistics plus native @napi-rs/canvas drawImage composition onto light and dark backgrounds. No source pixels modified.",
+        "result": "PASS_WITH_SOFT_EDGE",
+        "notes": [
+          "The raw view_image preview displayed hidden RGB from fully transparent pixels. These colors do not appear in the Canvas composite.",
+          "An alpha maximum below255 is not itself a transparency defect; Guardian body interior is about252-254/255 opaque.",
+          "Very faint sub32-alpha fringe reaches image edges; no visible rectangular background on light/dark Canvas diagnostic."
+        ]
+      },
+      "productionReady": false,
+      "limitations": [
+        "Generated candidate only; source-specific1:1 conformity not approved.",
+        "One static right-facing pose, no new animation cycles.",
+        "Ground anchor and canonical physical scale remain approximate until in-game visual review."
+      ]
+    },
+    {
+      "id": "fr_neomorph__three_quarter_east",
+      "path": "assets/enemies/individual_v148/fr_neomorph__three_quarter_east.png",
+      "referencePaths": [
+        "51659-Neomorph2.jpg",
+        "51659-NeoMorph_3.jpg"
+      ],
+      "disposition": "CANDIDATE_USABLE_WITH_RESERVES",
+      "identity": "Adult Neomorph with ivory-pink skin, eyeless bulbous forehead and backward cranial wedge, solid dorsal spines, slim long limbs and thin unbladed fleshy tail; coherent with inspected licensed NECA adult references.",
+      "anatomy": {
+        "limbs": "Two long arms and two grounded feet, one continuous thin curved tail, whole cranial extension and dorsal spines; extremities remain inside the canvas.",
+        "differences": [
+          "Overall skin and ribs are a somewhat more uniformly wrinkled sculpt than the licensed photos.",
+          "The foremost dorsal spine is visually dominant; source comparison remains qualitative."
+        ]
+      },
+      "camera": {
+        "requestedElevationAboveGround": 35,
+        "observedProjection": "True elevated oblique drawing, upper skull/back and near flank/face visible, natural near/far limb overlap; heading clearly screen right.",
+        "confidence": "medium-high qualitatively",
+        "reservations": [
+          "Exact elevation remains requested, not geometrically calibrated from a rig."
+        ]
+      },
+      "anchor": {
+        "proposed": [
+          0.439,
+          0.897
+        ],
+        "confidence": "medium",
+        "reason": "Independent check agrees with film agent: midpoint of the two foot support patches, not canvas center or tail midpoint."
+      },
+      "mirrorSafe": true,
+      "mirrorReason": "Bilateral creature anatomy, no handed equipment or asymmetric marking; west mirror is a static adaptation, not a second authored direction.",
+      "scale": {
+        "widthFactorRecommended": 5.8,
+        "range": [
+          5.6,
+          6.0
+        ],
+        "assumedCollisionRadius": 10,
+        "canvasAtRecommendedFactor": [
+          58,
+          58
+        ],
+        "usefulHeightAtRecommendedFactor": 54.03,
+        "basis": "Keep current r10 factor5.8 as a starting point: square raster stays58px high, silhouette span around57px including hands/tail; the foot support spread is about19px, close to the20px collider diameter. Do not match entire tail/arm span to torso diameter."
+      },
+      "requiredCorrection": false,
+      "correctionReason": "Silhouette complete and native Canvas shows no colored artifact; narrow side margins are a recorded limitation, not missing anatomy.",
+      "pixels": {
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          7,
+          31,
+          1241,
+          1199
+        ],
+        "alphaBounds0": [
+          0,
+          7,
+          1254,
+          1254
+        ],
+        "sha256": "effbd9b6d39849c02143c46b93762e11d52dedbce8e704c802f58bfa3aca5f31",
+        "bytes": 1143525,
+        "fullyTransparentPixels": 1127266,
+        "fullyTransparentPercent": 71.686,
+        "alphaHistogramGroups": {
+          "0": 1127266,
+          "1-31": 81225,
+          "32-127": 6071,
+          "128-253": 355496,
+          "254": 734,
+          "255": 1724
+        },
+        "marginsAtAlpha32": {
+          "left": 7,
+          "top": 31,
+          "right": 13,
+          "bottom": 55
+        },
+        "marginReservation": "Core silhouette intact; requested8% empty margins were not achieved."
+      },
+      "transparencyReview": {
+        "method": "Read-only RGBA statistics plus native @napi-rs/canvas drawImage composition onto light and dark backgrounds. No source pixels modified.",
+        "result": "PASS_WITH_SOFT_EDGE",
+        "notes": [
+          "The raw view_image preview displayed hidden RGB from fully transparent pixels. These colors do not appear in the Canvas composite.",
+          "An alpha maximum below255 is not itself a transparency defect; Guardian body interior is about252-254/255 opaque.",
+          "Very faint sub32-alpha fringe reaches image edges; no visible rectangular background on light/dark Canvas diagnostic."
+        ]
+      },
+      "productionReady": false,
+      "limitations": [
+        "Generated candidate only; source-specific1:1 conformity not approved.",
+        "One static right-facing pose, no new animation cycles.",
+        "Ground anchor and canonical physical scale remain approximate until in-game visual review."
+      ]
+    },
+    {
+      "id": "fr_dd_guardian",
+      "path": "assets/enemies/individual_v148/fr_dd_guardian.png",
+      "referencePaths": [
+        "guardian01.jpg",
+        "guardian02.jpg",
+        "guardian04.jpg",
+        "guardian06.jpg",
+        "guardian18.jpg"
+      ],
+      "disposition": "CANDIDATE_USABLE_WITH_RESERVES",
+      "projection": "topdown",
+      "identity": "Modified bald human Guardian, respirator/cranial seams, cyan back canisters and chest vessel, asymmetric harness, green trousers and red axe agree with inspected model identity.",
+      "anatomy": {
+        "limbs": "Two shoulders/arms and hands grip one continuous shaft; both boots and axe blade intact. Paired canisters overlap: two large upper vessels and smaller lower vessels are readable, total count remains partly occluded.",
+        "differences": [
+          "Dorsal head and shoulders are broader relative to canvas than in the portrait; use a separate widthFactor to avoid a scale jump.",
+          "Head/torso sit noticeably behind the two boot support patches in the projected image. This is an adapted braced/leaning pose, not a verified orthographic rig stance."
+        ]
+      },
+      "camera": {
+        "requestedElevationAboveGround": 90,
+        "observedProjection": "Strong overhead illustration: bald crown, shoulders and equipment tops dominate, toes point right.",
+        "confidence": "medium",
+        "reservations": [
+          "The visible front chest panel and torso/foot offset suggest an adapted high view; exact90-degree projection cannot be established from the image."
+        ]
+      },
+      "anchor": {
+        "proposed": [
+          0.75,
+          0.47
+        ],
+        "confidence": "medium-low",
+        "reason": "Mean of both boot support patches, approximately x940/y590 in1254-square image. A separate diagnostic at[.60,.48] shows that a torso-centre pivot aligns the collider to the chest rather than the feet. Ground-footprint pivot is preferred for consistency with the oblique image.",
+        "alternativeTested": [
+          0.6,
+          0.48
+        ],
+        "alternativeMeaning": "Torso-centre diagnostic only, not a true ground support point."
+      },
+      "mirrorSafe": false,
+      "mirrorReason": "Same asymmetric weapon/harness identity as oblique; no horizontal mirror required by the topdown planar-rotation renderer.",
+      "scale": {
+        "widthFactorRecommended": 3.4,
+        "range": [
+          3.3,
+          3.6
+        ],
+        "assumedCollisionRadius": 11,
+        "canvasAtRecommendedFactor": [
+          37.4,
+          37.4
+        ],
+        "basis": "Root selected3.4 after initial3.6 proposal. Actual integrated renderer at r11 shows head width and ground contact appropriate alongside the oblique factor4.2. The ground anchor[.75,.47] aligns with the boot support patches.",
+        "initialRecommendedFactor": 3.6,
+        "observedIntegratedFactor": 3.4
+      },
+      "requiredCorrection": false,
+      "correctionReason": "No opaque cropping, no false background after native Canvas alpha composition, coherent complete equipment. Record pose/projection reserves rather than claim validated1:1 anatomy.",
+      "productionReady": false,
+      "limitations": [
+        "One static overhead pose only; planar rotation is not authored8-direction animation.",
+        "No metric size or exact camera calibration.",
+        "The rearward head/torso offset relative to the boots remains an artistic reservation."
+      ],
+      "pixels": {
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          87,
+          109,
+          1072,
+          1183
+        ],
+        "alphaBounds0": [
+          0,
+          51,
+          1240,
+          1254
+        ],
+        "sha256": "37603044ef0fee0d9fd05a393fb0a1f173cf6c712da900344bea96e3a52429de",
+        "bytes": 1581805,
+        "fullyTransparentPixels": 966593,
+        "fullyTransparentPercent": 61.468,
+        "marginsAtAlpha32": {
+          "left": 87,
+          "top": 109,
+          "right": 182,
+          "bottom": 71
+        },
+        "marginReservation": "Full opaque silhouette contained; lower71px margin is smaller than the8% requested target."
+      },
+      "transparencyReview": {
+        "method": "Read-only RGBA analysis and actual Canvas renderer evidence.",
+        "result": "PASS_WITH_SOFT_EDGE",
+        "notes": [
+          "Preview red/white edge flecks are hidden RGB and are absent from actual native Canvas rendering.",
+          "Very faint sub32-alpha fringe reaches image boundary; no visible rectangular plate."
+        ]
+      }
+    },
+    {
+      "id": "fr_dd_chestburster__three_quarter_east",
+      "path": "assets/enemies/individual_v148/fr_dd_chestburster__three_quarter_east.png",
+      "referencePaths": [
+        "dd_chestburster_keyshot01.jpg",
+        "dd_chestburster_keyshot02.jpg",
+        "dd_chestburster_realtime09.jpg",
+        "dd_chestburster_realtime05.jpg"
+      ],
+      "disposition": "CANDIDATE_USABLE_WITH_RESERVES",
+      "projection": "three-quarter",
+      "identity": "Dark Descent Chestburster: broad smooth beige/ivory dome, heavy-lipped toothed mouth, lateral vestigial buds, deeply folded ventral body and long tapering tail with broad rectangular segments. Main identifying proportions and palette match the four inspected creator images.",
+      "anatomy": {
+        "limbs": "Two vestigial side buds below head, no developed arms/legs. One head and one uninterrupted serpentine body/tail. Complete tail point and mouth visible.",
+        "differences": [
+          "Grounded S-shaped pose is an adaptation of the coiled/suspended creator presentation.",
+          "Head/neck appear somewhat shorter and more horizontally carried; exact body length and number of tail plates not certified.",
+          "Fine tail terminal point is less blade-shaped than the most visible end in the neutral sculpt."
+        ]
+      },
+      "camera": {
+        "requestedElevationAboveGround": 35,
+        "observedProjection": "Genuine oblique image with top of dome and plated tail, near side of face/throat, belly supporting raised head.",
+        "confidence": "medium",
+        "reservations": [
+          "Exact35-degree elevation and orthographic calibration remain requested, not measured."
+        ]
+      },
+      "anchor": {
+        "proposed": [
+          0.59,
+          0.82
+        ],
+        "confidence": "medium",
+        "reason": "At about[774,983] source pixels, sits beneath the main folded ventral mass just behind the raised neck; the long tail is excluded from centering. The native Canvas collider overlay sits under that support patch."
+      },
+      "mirrorSafe": true,
+      "mirrorReason": "Bilateral anatomy, no handed item or asymmetric marking; west mirror is a static directional adaptation only.",
+      "scale": {
+        "widthFactorRecommended": 6.0,
+        "range": [
+          5.8,
+          6.2
+        ],
+        "assumedCollisionRadius": 6,
+        "canvasAtRecommendedFactor": [
+          36,
+          32.8994
+        ],
+        "alpha32ExtentAtRecommendedFactor": [
+          32.7896,
+          21.2927
+        ],
+        "headRiseFromAnchorApprox": 15,
+        "basis": "Native renderer compares factors5.2,6.0,6.6 at proposed r6 next to the actually integrated Guardian(r11) and Neomorph(r10).6.0 keeps the larval stage low and small while head/tail still read. Do not equate full curved tail span to collision diameter. No metric canon size inferred."
+      },
+      "requiredCorrection": false,
+      "correctionReason": "Whole core silhouette contained, source identity clear, correct alpha in native Canvas and plausible ventral support. A correction call is not required for hidden preview RGB.",
+      "productionReady": false,
+      "limitations": [
+        "One static east pose; no locomotion or directional set.",
+        "Grounded pose and physical size are gameplay adaptations.",
+        "Exact camera, plate count and sculpt proportions are not approved1:1.",
+        "Right margin is31px, narrower than requested8% though mouth is not cropped."
+      ],
+      "pixels": {
+        "dimensions": [
+          1312,
+          1199
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          86,
+          236,
+          1281,
+          1012
+        ],
+        "alphaBounds0": [
+          0,
+          21,
+          1304,
+          1199
+        ],
+        "sha256": "b8b32b888a52382df89647c70ec3513f8688fcff81f66f97da5ef15d95bba6a3",
+        "bytes": 935603,
+        "fullyTransparentPixels": 1087140,
+        "fullyTransparentPercent": 69.109,
+        "marginsAtAlpha32": {
+          "left": 86,
+          "top": 236,
+          "right": 31,
+          "bottom": 187
+        },
+        "alphaHistogramGroups": {
+          "0": 1087140,
+          "1-31": 157588,
+          "32-127": 3099,
+          "128-253": 323995,
+          "254": 743,
+          "255": 523
+        }
+      },
+      "transparencyReview": {
+        "method": "Read-only RGBA analysis and native Canvas on light and dark backgrounds, then real render-function size comparison.",
+        "result": "PASS_WITH_SOFT_EDGE",
+        "notes": [
+          "The raw preview displays red/yellow RGB beyond the outline; the actual Canvas composite does not display those pixels.",
+          "No rectangular background, cast-shadow blob or opaque edge crossing.",
+          "No source pixels altered."
+        ]
+      }
+    }
+  ],
+  "outstanding": [],
+  "geometryEvidence": [
+    "docs/art/v148/v148_geometry_review.png",
+    "docs/art/v148/v148_geometry_ground_review.png",
+    "docs/art/v148/v148_chestburster_review.png"
+  ],
+  "geometryMethod": "Actual shipped drawIndividualResource function invoked with isolated candidate resources on native Canvas. No project registry or source PNG modified. Centre-of-torso anchor and ground-footprint anchor separately compared; the latter is recommended for consistent ground placement.",
+  "unavailable": [
+    {
+      "id": "fr_dd_titan",
+      "status": "GENERATION_BLOCKED",
+      "output": null,
+      "reason": "Root reported3/4 refusal, request741cd839-a557-49fd-b9d1-21661c2c62ba; topdown deferred, no rerun.",
+      "referencesInspected": [
+        "titan01.jpg",
+        "titan04.jpg",
+        "titan14.jpg",
+        "titan21.jpg",
+        "titan22.jpg",
+        "titanKeyshot03.jpg"
+      ],
+      "visualApproval": false
+    },
+    {
+      "id": "fr_dd_queen__three_quarter_east",
+      "status": "GENERATION_BLOCKED",
+      "output": null,
+      "reason": "Generating agent reported moderation_blocked at output stage, category other. No rerun or substitution. Dorsal view was deferred after subject refusal.",
+      "requestId": "34deaa8a-c5e7-446f-98ee-7786f704e278",
+      "sourceJournal": "data/generation-individual-sprites-v148.json",
+      "independentReferenceInspection": "Not completed: combined image tool output was truncated; no anatomical assessment claimed.",
+      "visualApproval": false
+    },
+    {
+      "id": "fr_dd_chestburster",
+      "projection": "topdown",
+      "status": "GENERATION_BLOCKED",
+      "output": null,
+      "reason": "Generating agent reported moderation_blocked at output stage, category other. No rerun. No cross-view anatomical or scale comparison possible.",
+      "requestId": "6e603577-bacb-4202-821e-12991113d77f",
+      "sourceJournal": "data/generation-individual-sprites-v148.json",
+      "visualApproval": false
+    }
+  ],
+  "integratedRegistryEvidence": "docs/art/v148/v148_chestburster_review.json",
+  "evidenceNotes": [
+    "Reference filenames resolve through data/generation-individual-sprites-v148.json; source photographs are not republished.",
+    "The two geometry review PNGs record intermediate scale proposals. The chestburster review PNG and final production manifest record retained factors.",
+    "This is a candidate review, not a live-browser or full in-mission certification."
+  ]
+}

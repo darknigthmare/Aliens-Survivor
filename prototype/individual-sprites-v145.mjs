@@ -98,6 +98,13 @@ export function drawIndividualResource(ctx, resource, options = EMPTY) {
 export function drawIndividualSprite(ctx, id, options = EMPTY) {
   const selected = resolveProjection(id, options.projection ?? contextProjection(ctx));
   if (!selected || INDIVIDUAL_SPRITES[selected]?.displayOnly) return false;
+  const entry = INDIVIDUAL_SPRITES[selected];
+  // An asymmetric authored east view cannot impersonate a west-facing view.
+  // Leave unsupported headings to the existing tactical renderer. The gallery
+  // still shows the original pose through drawIndividualResource directly.
+  if (entry.projection === "three-quarter" && entry.mirrorSafe === false &&
+      entry.directionCoverage?.includes("east_authored") &&
+      Math.cos(finite(options.heading, 0) - (FACING[entry.facing] ?? 0)) < -1e-8) return false;
   return drawIndividualResource(ctx, loader(selected), options);
 }
 

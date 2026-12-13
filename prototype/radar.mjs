@@ -25,8 +25,9 @@ export function drawRadar(ctx,run,viewer,scan=sensorScan(run,(a,b)=>clearLine(ru
   if(scan.active&&!reduced)halfRing(ctx,59*(run.tick%90)/90,"#a5dbec");
   // The Marine's square origin and the fixed baseline cannot be mistaken for an echo.
   ctx.fillStyle="#dcebd8";ctx.fillRect(-1.5,-1.5,3,3);
+  const finalLeaders=new Set((run.enemies??[]).filter(e=>e.finalElite===true).map(e=>e.id));
   for(const e of scan.contacts){
-    ctx.fillStyle=e.type==="elite"?"#ff997a":framed?"#c1ecfd":"#9ecf9b";
+    ctx.fillStyle=e.type==="elite"||finalLeaders.has(e.id)?"#ff997a":framed?"#c1ecfd":"#9ecf9b";
     ctx.beginPath();ctx.arc(e.side*59/scan.range,-e.forward*59/scan.range,2.4,0,Math.PI*2);ctx.fill();
   }
   ctx.restore();ctx.save();ctx.fillStyle="#b6c8c8";ctx.font="9px monospace";ctx.textAlign="center";

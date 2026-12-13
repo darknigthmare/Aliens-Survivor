@@ -49,7 +49,7 @@ export function recoveryPerTick(run) {
 }
 export function defensiveTerrainFactor(run,enemy) {
   const rank=generalRank(run,"passive_terrain");
-  if(!rank||enemy.type==="elite"||enemy.type==="queen")return 1;
+  if(!rank||enemy.type==="elite"||enemy.type==="queen"||enemy.finalElite===true)return 1;
   const close=point=>Math.hypot(point.x-enemy.x,point.y-enemy.y)<=PASSIVE_RULES.terrainRadius;
   const active=(run.sentries??[]).some(t=>t.ammo>0&&t.expires>run.tick&&close(t))
     ||(run.mines??[]).some(m=>m.armAt<=run.tick&&m.until>run.tick&&close(m));

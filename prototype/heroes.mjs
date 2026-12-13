@@ -266,7 +266,7 @@ export function triggerHero(s, effects) {
 // Damage multiplier applied once per hit inside hurtEnemy.
 export function heroDamageFactor(s, e, p) {
   let f = 1;
-  const elite = e.type === "elite" || e.type === "queen";
+  const elite = e.type === "elite" || e.type === "queen" || e.finalElite === true;
   if (s.crewId === "jenette_vasquez" && elite) f *= 1.15;
   if (heroActive(s, "cover_order")) f *= 1.25;
   if (heroActive(s, "tracker_sweep")) f *= 1.15;
