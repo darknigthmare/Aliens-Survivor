@@ -543,7 +543,9 @@ let parDefaut = false;
 // Autres cartes en quartiers (quartiers-cartes-v144.mjs s'inscrit ici) : {admet, creer, plan, pas, valide, libelle}.
 // Sans inscription, ou pour un contrat que l'extension n'admet pas, tout ce qui suit vaut pour Hadley seul.
 let extension = null;
-export const etendreQuartiers = e => { extension = e; };
+// Plusieurs inscriptions se chaînent (cartes fermées, puis Survies de film) : la première qui admet le contrat répond.
+export const etendreQuartiers = e => { const p = extension; extension = !p ? e : {admet: m => p.admet(m) || e.admet(m), creer: (...a) => p.creer(...a) ?? e.creer(...a), plan: s => p.plan(s) ?? e.plan(s),
+  pas: (s, api) => p.pas(s, api) || e.pas(s, api), valide: d => (p.admet(d.missionId) ? p : e).valide(d), libelle: (s, k) => p.libelle(s, k) ?? e.libelle(s, k)}; };
 const planDe = s => extension?.plan(s) ?? quartiersPlan(s.seed);
 // La vue appelle activerQuartiers(true). Les tests et les preuves anciennes restent sans (null).
 export const activerQuartiers = v => { parDefaut = !!v; };

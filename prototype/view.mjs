@@ -73,7 +73,7 @@ import {dessinerButin, butinLignes} from "./survie-butin-v143.mjs";
 import {avisContratVerrouille,canalCarteFermee,dessinerFlecheObjectif,titreContrat,indiceOperateurs,afficherIndiceOperateurs} from "./lisibilite-v143.mjs"; // v1.43 : lisibilité (bible 178 §8)
 import {ARCHETYPE_EQUIPMENT} from "./archetypes-v142.mjs";
 import {dessinerPurge} from "./survie-purge-v143.mjs";
-import {activerGenre2Vue,dessinerGenre2,dessinerGenre2Ecran,panneauGenre2,genre2Lignes} from "./survie-genre2-v143.mjs";import {courteDuree} from "./survie-courte-v143.mjs";import {runScore as scoreGenre2} from "./meta.mjs";activerGenre2Vue();import {grilleDe} from "./grille-v144.mjs";import {activerQuartiersVue,dessinerCaseQuartier,dessinerQuartiers} from "./quartiers-v144.mjs";activerQuartiersVue();import {activerQuartiersCartesVue} from "./quartiers-cartes-v144.mjs";activerQuartiersCartesVue(); /* v1.44 : plan en quartiers, &plan=ancien pour l’ancien */ // v1.43, second lot
+import {activerGenre2Vue,dessinerGenre2,dessinerGenre2Ecran,panneauGenre2,genre2Lignes} from "./survie-genre2-v143.mjs";import {courteDuree} from "./survie-courte-v143.mjs";import {runScore as scoreGenre2} from "./meta.mjs";activerGenre2Vue();import {grilleDe} from "./grille-v144.mjs";import {activerQuartiersVue,dessinerCaseQuartier,dessinerQuartiers} from "./quartiers-v144.mjs";activerQuartiersVue();import {activerQuartiersCartesVue} from "./quartiers-cartes-v144.mjs";activerQuartiersCartesVue();import {activerQuartiersSurviesVue} from "./quartiers-survies-v144.mjs";activerQuartiersSurviesVue(); /* v1.44 : plan en quartiers, &plan=ancien pour l’ancien */ // v1.43, second lot
 import {activerTerrainVue,terrainEntree,dessinerTerrain,dessinerTerrainEcran} from "./terrain-v144.mjs";activerTerrainVue(); // v1.44 : terrain utilisable (touche T)
 
 import {drawAcid, loadAcidSprites} from "./acid.mjs";
@@ -977,10 +977,10 @@ function render(){
   if(canvas.width!==viewWidth || canvas.height!==viewHeight) {
     canvas.width=viewWidth;canvas.height=viewHeight;
   }
-  const {COLS,ROWS}=grilleDe(s); // v1.44 : 128 × 88 cases avec le plan en quartiers
+  const {COLS,ROWS}=grilleDe(s),ancienPlan=!s.quartiers; // v1.44 : 128 × 88 cases avec le plan en quartiers ; une Survie de film en quartiers ne dessine pas l'ancien décor du film
   const p=s.p,W=canvas.width,H=canvas.height,ox=Math.max(0,Math.min(COLS*TILE-W,p.x-W/2)),oy=Math.max(0,Math.min(ROWS*TILE-H,p.y-H/2));
   // v1.26 (BL-COH-35) : une Survie de film a son propre décor procédural (prototype).
-  const filmDef=s.sector&&planOfSector(s.missionId,s.sector).id!=="hadley"?filmSectorDef(s.missionId,s.sector):null;
+  const filmDef=ancienPlan&&s.sector&&planOfSector(s.missionId,s.sector).id!=="hadley"?filmSectorDef(s.missionId,s.sector):null;
   ctx.fillStyle="#0b1013";ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(-ox,-oy);
   const paintTiles=(target,bounds)=>{
     for(let y=bounds.y0;y<bounds.y1;y++)for(let x=bounds.x0;x<bounds.x1;x++){

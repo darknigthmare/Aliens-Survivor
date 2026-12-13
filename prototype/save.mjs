@@ -206,7 +206,7 @@ export function restoreRun(raw){
   if(!Object.hasOwn(d,"terrain"))d.terrain=null;require(terrainValide(d),"terrain utilisable v1.44"); // sauvegarde antérieure : sans terrain utilisable
   // Montages de terrain v1.43 : champ présent seulement après un premier montage ; écarté le temps du contrôle des champs.
   const montages=Object.hasOwn(d,"montages")?d.montages:null;if(montages!==null){require(montagesValides(d,weaponMagazine),"montages de terrain");delete d.montages;}
-  const base=create(1,d.weaponId,d.missionId,d.crewId,{meta:d.meta,rules:d.rules,difficulty:d.difficulty,sectorRevision:d.sector?.revision??1,quartiers:d.quartiers!==null,quartiersCartes:d.quartiers!==null}),expected=Object.keys(plain(base));
+  const base=create(1,d.weaponId,d.missionId,d.crewId,{meta:d.meta,rules:d.rules,difficulty:d.difficulty,sectorRevision:d.sector?.revision??1,quartiers:d.quartiers!==null,quartiersCartes:d.quartiers!==null,quartiersSurvies:d.quartiers!==null}),expected=Object.keys(plain(base));
   require(expected.every(k=>Object.hasOwn(d,k))&&Object.keys(d).length===expected.length,"champs");
   if(montages!==null)d.montages=montages;
   require(validHeroState(d.hero,d.tick),"capacité du héros");

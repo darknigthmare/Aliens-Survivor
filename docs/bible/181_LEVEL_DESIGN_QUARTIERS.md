@@ -1,6 +1,6 @@
 # 181 — Level design : quartiers, zones qui s'ouvrent, terrain utilisable
 
-Statut : décidé le 12 décembre 2026 ; Hadley, le terrain (§8) et les quatre cartes fermées (§10) sont codés ; Survies de film, cartes sans fin et campagnes ne le sont pas. Rien de ce chapitre n'est encore joué ni vu en navigateur. Valeurs provisoires, visuel BLOCKOUT. Il applique les décisions 57 à 60 du [chapitre 175 §7](175_AUDIT_LORE_CONCEPT_V141.md) et prolonge le [chapitre 18](18_PROCEDURAL_LEVEL_DESIGN.md).
+Statut : décidé le 12 décembre 2026 ; Hadley, le terrain (§8), les quatre cartes fermées (§10), les Survies de film et les cartes sans fin (§11) sont codés ; les mondes de campagne ne le sont pas. Rien de ce chapitre n'est encore joué ni vu en navigateur. Valeurs provisoires, visuel BLOCKOUT. Il applique les décisions 57 à 60 du [chapitre 175 §7](175_AUDIT_LORE_CONCEPT_V141.md) et prolonge le [chapitre 18](18_PROCEDURAL_LEVEL_DESIGN.md).
 
 ## 1. Constat de départ
 
@@ -80,7 +80,7 @@ Ordre de travail : Hadley d'abord (cinq quartiers), puis les quatre cartes ferm�
 
 ## 8. État du code (12 décembre 2026)
 
-Codé et testé hors navigateur (1 590 tests, 74 validateurs avec le §10). **Rien n'a été vu à l'écran ni joué.**
+Codé et testé hors navigateur (1 617 tests, 75 validateurs avec les §10 et §11). **Rien n'a été vu à l'écran ni joué.**
 
 **Plan de Hadley en quartiers** (`prototype/quartiers-v144.mjs`, registre `data/level-quartiers.v144.json`) :
 
@@ -164,8 +164,29 @@ Module `prototype/quartiers-cartes-v144.mjs`, registre `data/level-quartiers-car
 
 Limites : hangar, soute et salle des machines empruntent la grammaire « extérieur », faute de grammaire de grand hall ; les palettes et tuiles v1.42 de ces cartes ne servent pas sur le nouveau plan ; les règles de terrain n'y sont pas rejouées (seules la création, l'ouverture d'un quartier et la reprise le sont) ; une bouche soudée n'arrête pas la horde ordinaire.
 
-## 11. Reste ouvert
+## 11. Survies de film et cartes sans fin en quartiers (13 décembre 2026)
+
+Module `prototype/quartiers-survies-v144.mjs`, registre `data/level-quartiers-survies.v144.json`. Codé et testé hors navigateur ; **rien vu à l'écran, rien joué**.
+
+| Lieu | Taille | Quartiers, dans l'ordre d'ouverture |
+| --- | --- | --- |
+| Nostromo (F79) | 88 × 58 | pont et mess → coursives et conduits (dédale) → salle des machines (éteinte) |
+| Fiorina 161 (F92) | 104 × 70 | réfectoire → quartiers et infirmerie → fonderie (dédale, éteinte) |
+| Auriga (F97) | 96 × 58 | pont de la Betty → soute → coursives de l'Auriga (dédale, éteintes) |
+| LV-223 (P12) | 112 × 64 | rampe d'accès et campement → galeries (dédale) → chambre du dôme → crypte (éteinte) |
+| Planète 4 (C17) | 102 × 64 | site d'atterrissage → citadelle → atelier et nécropole (dédale, éteint) |
+| Renaissance (F24) | 116 × 64 | quai d'amarrage → contrôle et médical → coursives de maintenance (dédale) → laboratoires (éteints) |
+
+- Les trois premiers reprennent le plan de la carte fermée du même lieu, sans balises ; les trois autres sont des plans originaux nouveaux. Noms de lieux de mémoire, à vérifier sur l'œuvre.
+- Survie de film : ouverture à 4:00, 10:00 et 16:00 selon le nombre de quartiers, ou par commande de sas ; ici la commande est dans le quartier précédent, donc l'ordre est imposé.
+- Cartes sans fin : elles prennent le plan de leur lieu ; ouverture aux paliers 2, 4 et 6 (4:00, 8:00, 12:00), sans commande de sas. **Choix du code, à confirmer.** Le mode Infini garde l'ancien plan.
+- 1 000 graines valides par plan, sans repli.
+- **Derelict** : aucun contrat ne s'y déroule ; la grammaire « épave » du §3 n'est donc utilisée nulle part et aucun plan d'épave n'a été inventé.
+
+Limites : pas de modules de secteur, de barricades ni d'archives sur ces plans ; sur LV-223 et Planète 4 les installations des Ingénieurs empruntent la grammaire « dédale », donc avec conduites de vapeur, et la crypte a un générateur (**à confirmer** ; la grammaire « épave » conviendrait peut-être mieux) ; en carte sans fin la pose des élites lit encore la navigation sur 64 cases de large (défaut connu, non corrigé) ; à Fiorina 161 l'extraction est injoignable avant l'ouverture de la fonderie ; règles de terrain non rejouées sur ces plans.
+
+## 12. Reste ouvert
 
 - Corriger les défauts du §9 et voir ce qui ne l'a pas été ; habiller le nouveau plan.
-- Les autres cartes de la décision 60 : Survies de film, cartes sans fin, campagnes.
+- Les mondes de campagne (autre moteur) et un contrat pour le Derelict.
 - Tout réglage chiffré attend un test de jeu.

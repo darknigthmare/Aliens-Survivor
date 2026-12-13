@@ -16,6 +16,7 @@ import {planOfSector} from "./film-sectors.mjs";
 import {difficultyOf, difficultyEliteTimes} from "./difficulty.mjs";
 import {spawnFactor} from "./rules.mjs";
 import {FRAMES} from "./mission-frame.mjs";
+import {quartiersSansFin} from "./quartiers-survies-v144.mjs"; // v1.44 : sur le plan en quartiers, ouverture par paliers
 
 export const VERSION_SANS_FIN = "v1.42";
 export const CLE_SANS_FIN = "aliens-survivor-cartes-sans-fin-v142";
@@ -121,7 +122,7 @@ const caseDe = p => Math.floor(p.y / TILE) * COLS + Math.floor(p.x / TILE);
 export function ouvrirSansFin(run, v) {
   if (!v || !PAR_ID.has(v.id) || run?.missionId !== v.mission) throw new Error("Carte sans fin : variante ou partie incompatible");
   if (run.tick !== 0) throw new Error("Carte sans fin : partie neuve requise");
-  run.bossSpawned = true; run.bossDefeated = false;
+  run.bossSpawned = true; run.bossDefeated = false; quartiersSansFin(run); // v1.44 : sans effet sans plan en quartiers
   run.eliteMilestones = [...difficultyEliteTimes(run, survivalEliteTimes(run.missionId))];
   return {variante: v, run, alea: (run.seed ^ 0x5a17f142) >>> 0 || 1, dernierId: run.nextId - 1,
     prochaineElite: v.regle.elitePremiere, elitesEnAttente: 0, chefEnAttente: 0, dernierChef: 0, fin: null};

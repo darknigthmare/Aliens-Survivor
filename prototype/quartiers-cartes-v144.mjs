@@ -140,7 +140,7 @@ function sasDe(c) {
 }
 
 // ---- Construction d'un plan -----------------------------------------------------------------------------
-const FORMES = {
+export const FORMES = {
   // Grand espace ouvert : obstacles (caisses, engins, machines) posés par la graine, loin des ancres.
   ouvert(A, k, q) {
     const [rx, ry, rw, rh] = q.cases, dedans = [rx + 3, ry + 3, rw - 6, rh - 6];
