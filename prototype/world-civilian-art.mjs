@@ -1,6 +1,8 @@
-// Tenues de travail et balisage de secours ORI, sans nouvel asset ni état de jeu.
+// Tenues de travail et balisage de secours ORI. Les exports v145 ajoutent une
+// pose debout ; la pose à terre et les repères conservent leur tracé existant.
 import {actor,clearSight} from "./world-engine.mjs";
 import {RESCUE,civilianPoints} from "./world-civilians.mjs";
+import {drawIndividualSprite} from "./individual-sprites-v145.mjs";
 
 const TURN=Math.PI*2;
 const INK="#061719",CLUE="#ffd381",SAFE="#87e7b4",HELP="#ff9073",PERSON="#8deafa";
@@ -8,6 +10,10 @@ const workwear={
   mina:["#df8835","#995029"],ivo:["#55a3ba","#35627b"],
   elio:["#b58567","#724d35"],sora:["#be8568","#744831"]
 };
+const individualSprites=Object.freeze({
+  mina:"world_civilian_mina",ivo:"world_civilian_ivo",
+  elio:"world_civilian_elio",sora:"world_civilian_sora"
+});
 function disc(ctx,x,y,r,colour){
   ctx.beginPath();ctx.arc(x,y,r,0,TURN);ctx.fillStyle=colour;ctx.fill();
 }
@@ -81,6 +87,10 @@ function survivor(ctx,c,scale,reduced,pulse,passenger=false){
   const wave=!reduced&&c.state==="located"?pulse:0;
   ctx.save();ctx.rotate(c.heading);ctx.lineCap="round";
   ctx.beginPath();ctx.ellipse(.08,.09,.57,.42,0,0,TURN);ctx.fillStyle="#06111599";ctx.fill();
+  // A standing pose must not replace the authored down-state silhouette. The
+  // same sprite may accompany boarding; no gait or extra directions are implied.
+  const painted=!down&&drawIndividualSprite(ctx,individualSprites[c.id],{width:2.6});
+  if(!painted){
   for(const side of [-1,1]){
     const toe=down?-.61:.08+side*step*.32;
     segment(ctx,-.12,side*.12,toe-.08,side*.17,.21,seam);
@@ -98,6 +108,7 @@ function survivor(ctx,c,scale,reduced,pulse,passenger=false){
   disc(ctx,head,0,.24,INK);disc(ctx,head+.02,0,.195,"#d1a67b");
   disc(ctx,head-.054,-.02,.18,"#624239");
   segment(ctx,head-.16,-.075,head+.025,-.11,.045,"#bba181");
+  }
   ctx.restore();
   if(passenger)return;
   ctx.translate(0,-.82);ctx.scale(1/scale,1/scale);ctx.translate(0,-6);

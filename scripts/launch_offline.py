@@ -1,4 +1,4 @@
-"""Démarre les cinq pages du jeu sur une origine locale et stable."""
+"""Démarre les six pages du jeu sur une origine locale et stable."""
 import argparse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -7,7 +7,7 @@ import webbrowser
 
 HOME = "Aliens-Survivor-Accueil.html"
 PAGES = {f"Aliens-Survivor{suffix}.html" for suffix in
-         ("-Accueil", "", "-Expeditions", "-Marine", "-Creatures")}
+         ("-Accueil", "", "-Expeditions", "-Marine", "-Creatures", "-Individuels")}
 ROOT = Path(__file__).resolve().parent
 HOST, PORT = "127.0.0.1", 8134
 
@@ -51,7 +51,7 @@ if __name__ == "__main__":
     parser.add_argument("--no-browser", action="store_true", help="Afficher uniquement l’adresse")
     args = parser.parse_args()
     if any(not (ROOT / name).is_file() or (ROOT / name).is_symlink() for name in PAGES):
-        raise SystemExit("Décompressez l’archive entière. Le lanceur doit être à côté des cinq pages HTML.")
+        raise SystemExit("Décompressez l’archive entière. Le lanceur doit être à côté des six pages HTML.")
     try:
         server = ThreadingHTTPServer((HOST, PORT), Game)
     except OSError as error:

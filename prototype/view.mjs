@@ -1,3 +1,5 @@
+import {drawIndividualWeapon,individualSpriteMenuLabel} from "./individual-sprites-v145.mjs";
+import {individualTerrainImages,attachIndividualBriefingArt} from "./individual-scenery-v145.mjs";
 import {supportsDynamicAlert,alertSummary} from "./dynamic-alert.mjs";
 import {sasDefenseStatus} from "./success-stats.mjs";
 import {missionAccess,profileAccessReason,recordProgress,OPERATION_UNLOCK_TICKS} from "./progression.mjs";
@@ -87,6 +89,7 @@ import {loadHangarSprites, drawDeckTile, drawBulkhead, drawRelay, drawArchive, d
 
 prepareFieldAudio();
 initM577Viewer();
+attachIndividualBriefingArt();
 const refreshButton=document.getElementById("refresh-offers");
 refreshButton.onclick=()=>refreshRequisitions(s);
 const chestNext=document.getElementById("chest-next"),chestCancel=document.getElementById("chest-cancel");
@@ -530,7 +533,7 @@ document.querySelector("#door").onclick=()=>door=true;
 const saveStatus=document.querySelector("#save-status");
 const missionSelect = document.querySelector("#mission"), loadoutSelect = document.querySelector("#loadout");
 // v1.42 : armes du lot BL-LORE-22, ajoutées au menu (visuel BLOCKOUT).
-for (const o of [...armesV142MenuOptions(), ...lot2MenuOptions(), ...lot3MenuOptions(), ...lot4MenuOptions()]) if (!loadoutSelect.querySelector('option[value="' + o.id + '"]')) loadoutSelect.add(new Option(o.label, o.id));
+for (const o of [...armesV142MenuOptions(), ...lot2MenuOptions(), ...lot3MenuOptions(), ...lot4MenuOptions()]) if (!loadoutSelect.querySelector('option[value="' + o.id + '"]')) loadoutSelect.add(new Option(individualSpriteMenuLabel(o.id,o.label), o.id));
 const crewSelect = document.querySelector("#crew");
 const difficultySelect=document.getElementById("difficulty");
 for(const definition of DIFFICULTIES)difficultySelect.add(new Option(definition.label,definition.id));
@@ -1006,6 +1009,7 @@ function render(){
   const terrainAssets=station?['deck_plate','service_grate','rubber','warning','wall_light','wall_vent','wall_power'].map(k=>stationSprites[k]):
     brood?[broodSprites.grating,broodSprites.deck,broodSprites.resin,broodSprites.nest,broodSprites.modules?.resin_floor]:
     filmDef?[]:[hangarSprites.deck_plate,hangarSprites.deck_grate,hangarSprites.modular?.deck_plate,hangarSprites.modular?.deck_grate];
+  terrainAssets.push(...individualTerrainImages(s));
   if(!station && !brood && !s.betty && !s.closed)terrainAssets.push(...Object.values(outpostFixtures),...['tunnel','scaffold','rail','hatch'].map(k=>serviceStructures[k]),
     hangarSprites.bulkhead_closed,hangarSprites.bulkhead_open,hangarSprites.modular?.door_frame,hangarSprites.modular?.door_leaf);
   ctx.save();
@@ -1150,7 +1154,7 @@ function render(){
     ctx.globalAlpha=beforeAlpha;}
   if (brood) drawBroodQueen(ctx,s,broodSprites);
   if (station) drawStationPeopleAndProps(ctx,s,stationSprites);
-  else {drawLot3Pnj(ctx,s);drawLot4Poste(ctx,s);drawMarine(ctx,s,marineSprites);drawArmeBlockout(ctx,s)||drawLot2Arme(ctx,s)||drawLot3Arme(ctx,s)||drawLot4Arme(ctx,s);}
+  else {drawLot3Pnj(ctx,s);drawLot4Poste(ctx,s);drawMarine(ctx,s,marineSprites);drawArmeBlockout(ctx,s)||drawLot2Arme(ctx,s)||drawLot3Arme(ctx,s)||drawLot4Arme(ctx,s)||drawIndividualWeapon(ctx,s);}
   drawAcidShield(ctx,s,reducedOrdnance);
   drawHuggerGrab(ctx,s,facehuggerSprites);
   if (s.weaponId==="weapon_f44aa") drawF44Reticle(ctx,f44Contact(s));

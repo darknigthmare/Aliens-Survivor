@@ -20,6 +20,8 @@
 // TOUTES LES VALEURS SONT PROVISOIRES (jamais mesurées avec des joueurs). Visuel BLOCKOUT : formes
 // géométriques et libellés originaux. Registre : data/level-terrain.v144.json.
 import {survie30} from "./survie-purge-v143.mjs";
+import {drawIndividualSprite} from "./individual-sprites-v145.mjs";
+import {drawIndividualScenery} from "./individual-scenery-v145.mjs";
 import {LIEU_DEFS} from "./survie-lieux-v143.mjs";
 import {GRILLE_BASE, grilleDe, colonnesDe} from "./grille-v144.mjs";
 import {dessinerAppuis, dessinerLibelleGeste, dessinerVoile, dessinerPlaqueQuartier} from "./quartiers-art-v144.mjs"; // dessin seul
@@ -631,6 +633,7 @@ export function dessinerTerrain(ctx, s) {
   if (!k) return;
   const T = TERRAIN, vu = o => actif(k, o);
   ctx.save();
+  drawIndividualScenery(ctx,s);
   ctx.font = "bold 10px monospace"; ctx.textAlign = "center";
   dessinerAppuis(ctx, s, k.appuis, vu); // un cadre, un nom, un socle (prototype/quartiers-art-v144.mjs)
   ctx.font = "bold 10px monospace"; ctx.textAlign = "center";
@@ -714,7 +717,9 @@ export function dessinerTerrain(ctx, s) {
   for (const g of k.generateurs) {
     if (!vu(g)) continue;
     const o = milieu(g);
-    ctx.fillStyle = "#2c363c"; ctx.fillRect(o.x - 13, o.y - 13, 26, 26);
+    if(!drawIndividualSprite(ctx,"prop_base_generator",{x:o.x,y:o.y,width:32})){
+      ctx.fillStyle = "#2c363c"; ctx.fillRect(o.x - 13, o.y - 13, 26, 26);
+    }
     ctx.fillStyle = g.relance ? "#7fe0a0" : "#ff8a5c"; ctx.fillRect(o.x - 4, o.y - 4, 8, 8);
     if (!g.relance && g.charge) { ctx.strokeStyle = "#ffbf43"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(o.x, o.y, 20, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * g.charge / T.generateurTicks); ctx.stroke(); }
     if (!g.relance) { ctx.fillStyle = "#ffd9c4"; ctx.fillText("GÉNÉRATEUR", o.x, o.y - 20); }

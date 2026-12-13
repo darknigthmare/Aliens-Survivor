@@ -3,6 +3,7 @@
 // géométriques simples, sans référence à un décor ou à un engin d'une œuvre.
 // Coordonnées en mètres, dans le repère de la carte. Aucun tirage.
 import {GENERATOR,generatorState,generatorShare,generatorPercent} from "./world-generator.mjs";
+import {drawIndividualSprite} from "./individual-sprites-v145.mjs";
 
 const INK="#0b1517",BODY="#263a3c",EDGE="#93b8b0",AMBER="#e2af59",RED="#d9694f",MINT="#98e6c8",DEAD="#3a3d3c";
 const near=(x,y,c,r)=>x>=c.x-r&&x<=c.x+c.w+r&&y>=c.y-r&&y<=c.y+c.h+r;
@@ -14,6 +15,8 @@ export function drawGenerator(g,s,c,reduced=false){
   const tone=!alive?DEAD:share>=1?MINT:share>GENERATOR.low?AMBER:RED;
   g.save();
   g.translate(GENERATOR.x,GENERATOR.y);
+  const painted=drawIndividualSprite(g,alive?"prop_base_generator":"prop_base_generator_destroyed",{x:0,y:0,width:r*2.6});
+  if(!painted){
   // Socle carré et ombre portée.
   g.fillStyle="#0206089a";g.fillRect(-r*1.1+.12,-r*1.1+.14,r*2.2,r*2.2);
   g.fillStyle=INK;g.fillRect(-r*1.1,-r*1.1,r*2.2,r*2.2);
@@ -31,12 +34,15 @@ export function drawGenerator(g,s,c,reduced=false){
     g.moveTo(side*.52,y);g.lineTo(side*.96,y);
   }
   g.stroke();
+  }
   // Noyau et voyant d'état. Le battement s'arrête en animation réduite.
   const pulse=alive&&!reduced?.75+.25*Math.sin(s.time*(share>GENERATOR.low?2:7)):1;
+  if(alive||!painted){
   g.fillStyle=INK;g.beginPath();g.arc(0,0,.42,0,Math.PI*2);g.fill();
   g.globalAlpha=pulse;g.fillStyle=tone;g.beginPath();g.arc(0,0,.26,0,Math.PI*2);g.fill();
   g.globalAlpha=1;
-  if(!alive){
+  }
+  if(!alive&&!painted){
     // Détruit : deux fractures sur le carter.
     g.strokeStyle=INK;g.lineWidth=.1;g.beginPath();
     g.moveTo(-.9,-.5);g.lineTo(-.2,-.1);g.lineTo(-.5,.7);

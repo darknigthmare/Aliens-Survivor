@@ -16,7 +16,7 @@ INSTRUCTIONS = """ALIENS SURVIVOR — PROTOTYPE
    Si nécessaire, copiez cette adresse dans un navigateur récent.
 4. Laissez le lanceur ouvert pendant la partie. Sauvegardez avant de le fermer avec Ctrl+C.
 
-Aucun accès Internet n’est nécessaire pendant le jeu. Les cinq pages partagent
+Aucun accès Internet n’est nécessaire pendant le jeu. Les six pages partagent
 le profil local si vous conservez le même navigateur, le même profil et la même
 adresse. Le mode privé peut effacer les parties quand vous le fermez.
 Les parties du site en ligne restent séparées.

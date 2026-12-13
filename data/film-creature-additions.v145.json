@@ -1,0 +1,134 @@
+{
+  "version": "1.45",
+  "date": "2026-12-13",
+  "historicalManifest": "data/film-creature-integration.v128.json",
+  "historicalStatusPreserved": true,
+  "newRuntimePngCount": 3,
+  "completeWalkCycles": 0,
+  "certified1to1Assets": 0,
+  "artisticallyApproved": false,
+  "sprites": [
+    {
+      "species": "runner",
+      "id": "fr_runner",
+      "pose": "passing",
+      "path": "assets/enemies/xeno_runner/alien3_1992/passing.png",
+      "sizePx": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "visibleBoundingBoxPx": [
+        33,
+        274,
+        1233,
+        929
+      ],
+      "boundingBoxThreshold": 64,
+      "sha256": "88b81b21dd4c1f4233102c3dec92a4cdec7479fa6552874103780f06604b642a",
+      "facing": "east",
+      "projection": "authored_oblique",
+      "pivotXY": [
+        0.36,
+        0.74
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "artisticallyApproved": false,
+      "runtimeStatus": "integrated_v145_draft",
+      "inspection": "The near forelimb is lifted/folded under the shoulder. Head, torso and hip registration approximately preserved. Passing phase and foot clearance remain draft. A first result with visible background contamination was replaced by this image_gen-cleaned version.",
+      "generationJobId": "runner_passing_alpha_cleanup_v145",
+      "referencePath": "generated first passing frame; see prompt journal"
+    },
+    {
+      "species": "runner",
+      "id": "fr_runner",
+      "pose": "stalk_b",
+      "path": "assets/enemies/xeno_runner/alien3_1992/stalk_b.png",
+      "sizePx": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "visibleBoundingBoxPx": [
+        25,
+        277,
+        1235,
+        916
+      ],
+      "boundingBoxThreshold": 64,
+      "sha256": "b9d9360b6f3a3ad78b4b48c76bad4cc4289979d135c88dcb68625ca15fc414df",
+      "facing": "east",
+      "projection": "authored_oblique",
+      "pivotXY": [
+        0.36,
+        0.74
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "artisticallyApproved": false,
+      "runtimeStatus": "integrated_v145_draft",
+      "inspection": "Near forelimb is visibly retracted, near hind limb advanced and far front limb extended, unlike stalk_a. This is a draft reverse contact, not a fully validated animation cycle.",
+      "generationJobId": "runner_stalk_b_v145",
+      "referencePath": "assets/enemies/xeno_runner/alien3_1992/stalk_a.png"
+    },
+    {
+      "species": "stompy",
+      "id": "fr_isolation_drone",
+      "pose": "passing",
+      "path": "assets/enemies/xeno_stompy/isolation_2014/passing.png",
+      "sizePx": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "visibleBoundingBoxPx": [
+        123,
+        325,
+        929,
+        908
+      ],
+      "boundingBoxThreshold": 64,
+      "sha256": "4bc4250bd12d665693c32d40dc5715267c03d2f576df643b4b9a958e8d656a27",
+      "facing": "east",
+      "projection": "authored_oblique",
+      "pivotXY": [
+        0.55,
+        0.75
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "artisticallyApproved": false,
+      "runtimeStatus": "integrated_v145_draft",
+      "inspection": "One supporting leg sits under the hips while the opposite knee is lifted in a passing stance. Previous stalk_b remains excluded because its opposite contact was not established.",
+      "generationJobId": "stompy_passing_v145",
+      "referencePath": "assets/enemies/xeno_stompy/isolation_2014/stalk_a.png"
+    }
+  ],
+  "remainingHistoricalPaths": [
+    "assets/enemies/xeno_big_chap/alien_1979/alert.png",
+    "assets/enemies/xeno_big_chap/alien_1979/stalk_a.png",
+    "assets/enemies/xeno_big_chap/alien_1979/passing.png",
+    "assets/enemies/xeno_big_chap/alien_1979/stalk_b.png"
+  ],
+  "limitations": [
+    "Existing oblique projection and normalized pivots were retained for compatibility; these three frames are not part of the top-down individual-sprite set.",
+    "One authored east direction; mirrored west does not constitute a new authored direction.",
+    "Pose/gait continuity, registration, anatomy and film/model conformity still require artistic approval.",
+    "Big Chap received a new refusal in v145; no pose retry was made."
+  ],
+  "sources": [
+    "data/runner-art.v128.json",
+    "data/stompy-art.v128.json"
+  ],
+  "promptJournal": "docs/art/V145_FILM_CREATURE_PROMPTS.md"
+}

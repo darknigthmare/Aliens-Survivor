@@ -6,6 +6,8 @@ import {CASTE_SHAPES} from "./castes-v142.mjs"; // v1.42 : silhouettes géométr
 import {drawFilmCreature,filmCreatureForType} from "./film-creatures.mjs";
 import {loadFilmCreature} from "./film-creature-loader.mjs";
 import {refreshFieldSettings} from "./field-audio.mjs";
+import {drawIndividualSprite} from "./individual-sprites-v145.mjs";
+import {drawReusedFranchiseSprite} from "./franchise-reused-sprites-v145.mjs";
 
 const TAU = Math.PI * 2;
 
@@ -129,7 +131,10 @@ export function drawFranchiseEnemy(ctx, e, target, tick, options = NO_OVERRIDES)
   ellipse(ctx, e.x, e.y + r * .35, r * 1.3, r * .5, 0, "#040b0d66");
   const creatureId = options.creatureId ?? filmCreatureForType(e.type);
   const frames = options.frames ?? (creatureId && loadFilmCreature(creatureId));
-  const painted = frames && drawFilmCreature(ctx,e,tick,frames,creatureId,{width:r*7,heading:a,reduced:refreshFieldSettings()});
+  const spriteId = options.spriteId ?? e.type;
+  const painted = (frames && drawFilmCreature(ctx,e,tick,frames,creatureId,{width:r*7,heading:a,reduced:refreshFieldSettings()})) ||
+    drawReusedFranchiseSprite(ctx,spriteId,e,tick,a,r) ||
+    drawIndividualSprite(ctx,spriteId,{x:e.x,y:e.y,radius:r,heading:a});
   if (!painted) {
     ctx.translate(e.x, e.y); ctx.rotate(a); ctx.lineWidth = 1.5;
     (SHAPES[L.shape] ?? CASTE_SHAPES[L.shape] ?? SHAPES.xeno)(ctx, r, L, tick + (e.id ?? 0) * 7);
@@ -150,7 +155,7 @@ export function drawFranchiseEnemy(ctx, e, target, tick, options = NO_OVERRIDES)
 export function drawFranchiseElite(ctx, e, target, tick) {
   const L = look(e.skin);
   if (!L) return false;
-  drawFranchiseEnemy(ctx, e, target, tick, {look: L, radius: e.r * 1.15, creatureId:filmCreatureForType(e.skin)});
+  drawFranchiseEnemy(ctx, e, target, tick, {look: L, radius: e.r * 1.15, creatureId:filmCreatureForType(e.skin),spriteId:e.skin});
   ellipse(ctx, e.x, e.y, e.r * 1.6, e.r * 1.6, 0, null, e.enraged ? "#ff5a4a" : "#c57c78");
   return true;
 }

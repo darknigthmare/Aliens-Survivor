@@ -1,3 +1,4 @@
+import {drawIndividualWeapon,drawIndividualSprite,individualSpriteDefinition} from "./individual-sprites-v145.mjs";
 // Quatrième lot de contenu, v1.43 (BL-LORE-22 et 23, suite de la bible 178 §10) : castes et armes encore
 // absentes, et trois PNJ à poste fixe. Registre : data/content-lot4.v143.json (comparé par
 // contenu-lot4-v143.test.mjs et contrôlé par scripts/validate_content_lot4_v143.py).
@@ -98,6 +99,7 @@ export function drawLot4Arme(ctx, run) {
   if (!forme || !p) return false;
   const cap = Number.isFinite(p.marineHeading) ? p.marineHeading : Number.isFinite(p.angle) ? p.angle : 0;
   const depart = (p.r ?? 8) * .6, {longueur, epaisseur, teinte} = forme;
+  if (drawIndividualWeapon(ctx,run)) return true;
   ctx.save();
   ctx.translate(p.x, p.y);
   ctx.rotate(cap);
@@ -243,15 +245,19 @@ export function drawLot4Poste(ctx, s) {
   const R = LOT4_PNJ_RULES, r = R.radius, L = def.look;
   ctx.save();
   ctx.translate(k.x, k.y);
+  const heading = Math.atan2(s.p.y-k.y,s.p.x-k.x);
+  if (!drawIndividualSprite(ctx,k.type,{x:0,y:0,heading,width:individualSpriteDefinition(k.type)?.drawWidth ?? 48})) {
   ctx.beginPath();
   if (L.shape === "cercle") ctx.arc(0, 0, r, 0, Math.PI * 2);
   else if (L.shape === "croix") { ctx.rect(-r, -r / 3, r * 2, r * 2 / 3); ctx.rect(-r / 3, -r, r * 2 / 3, r * 2); }
   else ctx.rect(-r, -r, r * 2, r * 2);
   ctx.fillStyle = L.body; ctx.fill();
   ctx.strokeStyle = k.state === "epuise" ? "#8a9096" : L.accent; ctx.lineWidth = 2; ctx.stroke();
-  if (k.state === "attente" || k.state === "service") { ctx.beginPath(); ctx.arc(0, 0, def.behavior === "ambigu" ? R.watch : R.reach, 0, Math.PI * 2); ctx.lineWidth = 1; ctx.stroke(); }
+  }
+  const uiRadius = individualSpriteDefinition(k.type) ? Math.max(r,(individualSpriteDefinition(k.type).drawWidth ?? 48) * .5) : r;
+  if (k.state === "attente" || k.state === "service") { ctx.beginPath(); ctx.arc(0, 0, def.behavior === "ambigu" ? R.watch : R.reach, 0, Math.PI * 2); ctx.strokeStyle = k.state === "epuise" ? "#8a9096" : L.accent; ctx.lineWidth = 1; ctx.stroke(); }
   ctx.fillStyle = "#e8eef2"; ctx.font = "9px monospace"; ctx.textAlign = "center";
-  ctx.fillText(def.behavior === "repare" ? "ATELIER" + (k.uses ? " ×" + k.uses : " FERMÉ") : def.behavior === "ravitaille" ? "ARMURIER" + (k.uses ? " ×" + k.uses : " FERMÉ") : k.state === "neutre" ? "NEUTRE" : "SUR SES GARDES", 0, -r - 6);
+  ctx.fillText(def.behavior === "repare" ? "ATELIER" + (k.uses ? " ×" + k.uses : " FERMÉ") : def.behavior === "ravitaille" ? "ARMURIER" + (k.uses ? " ×" + k.uses : " FERMÉ") : k.state === "neutre" ? "NEUTRE" : "SUR SES GARDES", 0, -uiRadius - 6);
   ctx.restore();
   return true;
 }

@@ -1,0 +1,49 @@
+{
+  "baseCommit": "181c5f8ded0d8acb6cb16754fd8f89518cef06df",
+  "web": true,
+  "offline": [
+    {
+      "entry": "accueil.html",
+      "exitCode": 0,
+      "bytes": 153402784,
+      "output": "/workspace/scratch/130c752ddf7f/v145-offline/Aliens-Survivor-Accueil.html \u2014 123 modules, 158 ressources de module",
+      "error": ""
+    },
+    {
+      "entry": "galerie-marine.html",
+      "exitCode": 0,
+      "bytes": 146817466,
+      "output": "/workspace/scratch/130c752ddf7f/v145-offline/Aliens-Survivor-Marine.html \u2014 74 modules, 193 ressources de module",
+      "error": ""
+    },
+    {
+      "entry": "galerie-creatures.html",
+      "exitCode": 0,
+      "bytes": 6289732,
+      "output": "/workspace/scratch/130c752ddf7f/v145-offline/Aliens-Survivor-Creatures.html \u2014 6 modules, 12 ressources de module",
+      "error": ""
+    },
+    {
+      "entry": "galerie-individuels.html",
+      "exitCode": 0,
+      "bytes": 142372320,
+      "output": "/workspace/scratch/130c752ddf7f/v145-offline/Aliens-Survivor-Individuels.html \u2014 3 modules, 141 ressources de module",
+      "error": ""
+    },
+    {
+      "entry": "index.html",
+      "exitCode": 0,
+      "bytes": 219627909,
+      "output": "/workspace/scratch/130c752ddf7f/v145-offline/Aliens-Survivor-Jeu.html \u2014 121 modules, 631 ressources de module",
+      "error": ""
+    },
+    {
+      "entry": "expedition.html",
+      "exitCode": 0,
+      "bytes": 193855553,
+      "output": "/workspace/scratch/130c752ddf7f/v145-offline/Aliens-Survivor-Expeditions.html \u2014 173 modules, 400 ressources de module",
+      "error": ""
+    }
+  ],
+  "elapsedSeconds": 15.96
+}

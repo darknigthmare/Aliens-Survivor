@@ -1,3 +1,4 @@
+import {drawIndividualWeapon} from "./individual-sprites-v145.mjs";
 // Second lot de contenu v1.42 (BL-LORE-22 et 23, bible 178 §7 point 4) : familles que le premier lot a
 // laissées de côté. Registre : data/content-lot2.v142.json (comparé par contenu-lot2-v142.test.mjs et
 // contrôlé par scripts/validate_content_lot2_v142.py).
@@ -127,6 +128,7 @@ export function drawLot2Arme(ctx, run) {
   if (!forme || !p) return false;
   const cap = Number.isFinite(p.marineHeading) ? p.marineHeading : Number.isFinite(p.angle) ? p.angle : 0;
   const depart = (p.r ?? 8) * .6, {longueur, epaisseur, teinte} = forme;
+  if (drawIndividualWeapon(ctx,run)) return true;
   ctx.save();
   ctx.translate(p.x, p.y);
   ctx.rotate(cap);

@@ -254,7 +254,7 @@ function enemy(ctx,e,state,art,i){
     if(drawFilmCreature(ctx,e,state.tick,frames,creatureId,{reduced:refreshFieldSettings()}))return;
     // Missing/pending textures use the species' procedural prototype silhouette,
     // rather than relabelling the ribbed 1986 Warrior as another film's adult.
-    const type={runner:"fr_runner",big_chap:"fr_big_chap",protomorph:"fr_protomorph",stompy:"fr_big_chap"}[creatureId];
+    const type={runner:"fr_runner",big_chap:"fr_big_chap",protomorph:"fr_protomorph",stompy:"fr_isolation_drone"}[creatureId];
     const a=e.heading??0,target={x:e.x+Math.cos(a),y:e.y+Math.sin(a)};
     drawFranchiseEnemy(ctx,{...e,type,r:.55},target,state.tick);
     return;

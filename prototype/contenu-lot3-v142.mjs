@@ -1,3 +1,4 @@
+import {drawIndividualWeapon,drawIndividualSprite,individualSpriteDefinition} from "./individual-sprites-v145.mjs";
 // Troisième lot de contenu v1.42 (BL-LORE-22 et 23, bible 178 §7 point 4) : castes et armes encore
 // absentes, et premier registre de PNJ non hostiles. Registre : data/content-lot3.v142.json (comparé par
 // contenu-lot3-v142.test.mjs et contrôlé par scripts/validate_content_lot3_v142.py).
@@ -103,6 +104,7 @@ export function drawLot3Arme(ctx, run) {
   if (!forme || !p) return false;
   const cap = Number.isFinite(p.marineHeading) ? p.marineHeading : Number.isFinite(p.angle) ? p.angle : 0;
   const depart = (p.r ?? 8) * .6, {longueur, epaisseur, teinte} = forme;
+  if (drawIndividualWeapon(ctx,run)) return true;
   ctx.save();
   ctx.translate(p.x, p.y);
   ctx.rotate(cap);
@@ -341,11 +343,14 @@ export function drawLot3Pnj(ctx, s) {
     ctx.restore();
     return true;
   }
+  let aimTarget = s.p;
   if (def.behavior === "combat" && k.state === "suit" && Number.isFinite(s.tick) && k.next - s.tick > LOT3_PNJ_RULES.shotGap - 5) {
     let foe = null, best = LOT3_PNJ_RULES.shotRange;
     for (const e of s.enemies ?? []) { const q = Math.hypot(e.x - k.x, e.y - k.y); if (!e.dead && q < best) { best = q; foe = e; } }
-    if (foe) { ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(foe.x - k.x, foe.y - k.y); ctx.strokeStyle = L.accent; ctx.lineWidth = 1; ctx.stroke(); }
+    if (foe) { aimTarget = foe; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(foe.x - k.x, foe.y - k.y); ctx.strokeStyle = L.accent; ctx.lineWidth = 1; ctx.stroke(); }
   }
+  const heading = Math.atan2(aimTarget.y-k.y,aimTarget.x-k.x);
+  if (!drawIndividualSprite(ctx,k.type,{x:0,y:0,heading,width:individualSpriteDefinition(k.type)?.drawWidth ?? 48})) {
   ctx.beginPath();
   if (L.shape === "cercle") ctx.arc(0, 0, r, 0, Math.PI * 2);
   else if (L.shape === "losange") { ctx.moveTo(0, -r * 1.2); ctx.lineTo(r, 0); ctx.lineTo(0, r * 1.2); ctx.lineTo(-r, 0); ctx.closePath(); }
@@ -353,12 +358,14 @@ export function drawLot3Pnj(ctx, s) {
   else ctx.rect(-r, -r, r * 2, r * 2);
   ctx.fillStyle = L.body; ctx.fill();
   ctx.strokeStyle = L.accent; ctx.lineWidth = 2; ctx.stroke();
-  if (k.state === "attente") { ctx.beginPath(); ctx.arc(0, 0, LOT3_PNJ_RULES.reach, 0, Math.PI * 2); ctx.lineWidth = 1; ctx.stroke(); }
+  }
+  const uiRadius = individualSpriteDefinition(k.type) ? Math.max(r,(individualSpriteDefinition(k.type).drawWidth ?? 48) * .5) : r;
+  if (k.state === "attente") { ctx.beginPath(); ctx.arc(0, 0, LOT3_PNJ_RULES.reach, 0, Math.PI * 2); ctx.strokeStyle = L.accent; ctx.lineWidth = 1; ctx.stroke(); }
   ctx.fillStyle = "#e8eef2"; ctx.font = "9px monospace"; ctx.textAlign = "center";
-  ctx.fillText(k.state === "attente" ? "À SECOURIR" : def.behavior === "combat" ? "ALLIÉ" : "PNJ", 0, -r - 6);
+  ctx.fillText(k.state === "attente" ? "À SECOURIR" : def.behavior === "combat" ? "ALLIÉ" : "PNJ", 0, -uiRadius - 6);
   if (k.state === "suit" && Number.isFinite(k.hp)) {
     // v1.44 (défaut D4) : jauge plus large et plus haute que la silhouette, sur fond noir cerclé, en trois couleurs.
-    const j = jaugePnj(k.hp, lot3PnjMaxHp(def)), x = -j.largeur / 2, y = r + 4;
+    const j = jaugePnj(k.hp, lot3PnjMaxHp(def)), x = -j.largeur / 2, y = uiRadius + 4;
     ctx.fillStyle = "#05080a"; ctx.fillRect(x - 1, y - 1, j.largeur + 2, j.hauteur + 2);
     ctx.fillStyle = "#3a2422"; ctx.fillRect(x, y, j.largeur, j.hauteur);
     ctx.fillStyle = j.couleur; ctx.fillRect(x, y, Math.round(j.largeur * j.ratio), j.hauteur);

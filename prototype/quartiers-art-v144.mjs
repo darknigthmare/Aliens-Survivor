@@ -2,7 +2,8 @@
 //
 // Dessin seul : aucune collision, aucune règle, aucun état de jeu lu en écriture. Le décor est ORIGINAL et
 // schématique (formes simples par grammaire) ; il ne reproduit aucun décor d'un film ou d'un jeu.
-// Statut PROVISOIRE, visuel BLOCKOUT : aplats et traits, aucune image.
+// V145 ajoute des textures individuelles à la coque et aux structures des Ingénieurs.
+// Le registre v144 conserve le statut de son socle BLOCKOUT ; les exports sont suivis séparément.
 //
 // Déterminisme : le décor d'une case vient d'un hachage dérivé de la graine de la partie et de la case.
 // Le générateur de la partie n'est ni lu ni modifié. Le décor d'un plan est calculé une fois (table par
@@ -14,6 +15,7 @@
 // (Derelict), ingenieur (structures des Ingénieurs de LV-223 et Planète 4 : pierre sombre, grandes dalles,
 // piliers et niches ; aucun mobilier humain ; formes simples originales, BLOCKOUT).
 import {grilleDe, colonnesDe} from "./grille-v144.mjs";
+import {drawIndividualFloor,drawIndividualWall} from "./individual-scenery-v145.mjs";
 
 const TILE = 32;
 export const GRAMMAIRES_ART = Object.freeze(["bloc", "exterieur", "dedale", "ruche", "hall", "roche", "coque", "ingenieur"]);
@@ -265,6 +267,7 @@ export function dessinerCaseArt(ctx, s, plan, defs, x, y) {
   const t = decorDuPlan(plan, defs, s.seed), i = y * plan.cols + x, px = x * TILE, py = y * TILE, g = t.gram[i], h = alea(s.seed, x, y);
   if (s.grid[i]) {
     sol(ctx, px, py, x, y, g, t.bords[i], h, s.seed);
+    drawIndividualFloor(ctx,g,px,py);
     if (t.meuble[i]) mobilier(ctx, px, py, t.meuble[i], t.bords[i]);
     if (plan.sasCases?.[i]) { ctx.fillStyle = "#7fe0a030"; ctx.fillRect(px, py, TILE, TILE); }
     return;
@@ -274,7 +277,7 @@ export function dessinerCaseArt(ctx, s, plan, defs, x, y) {
     if (plan.sasCases?.[i]) { ctx.fillStyle = "#ffbf43"; for (let b = 0; b < TILE; b += 8) ctx.fillRect(px + b, py, 4, TILE); }
     return;
   }
-  mur(ctx, px, py, g, t.bords[i], h);
+  if(!drawIndividualWall(ctx,g,px,py,t.bords[i]))mur(ctx, px, py, g, t.bords[i], h);
 }
 
 // ---- Libellés du monde et HUD ----------------------------------------------------------------------------

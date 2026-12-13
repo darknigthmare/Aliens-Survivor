@@ -1,5 +1,6 @@
 import {loadRainSprites} from "./rain.mjs";
 import {WEAPON_DEFS, marineAimsAtTarget} from "./core.mjs";
+import {drawIndividualHero} from "./individual-sprites-v145.mjs";
 
 export function loadMarineSprites() {
   const legs = {}, torso = {};
@@ -97,6 +98,11 @@ function drawLayer(ctx, image, angle, side, recoil=0) {
 
 export function drawMarine(ctx, run, sprites) {
   const {p} = run;
+  ctx.save();
+  if (p.invuln && run.tick % 6 < 3) ctx.globalAlpha *= 0.55;
+  const individual = drawIndividualHero(ctx,run);
+  ctx.restore();
+  if (individual) return;
   const pose = marineLayers(run);
   const legs = marineLegImage(sprites,pose.legs,run.crewId);
   const torso = marineTorsoImage(sprites,pose.torso,run.crewId);

@@ -1,3 +1,4 @@
+import {drawIndividualWeapon} from "./individual-sprites-v145.mjs";
 // Lot « Armes » v1.42 (BL-LORE-22, bible 176 §3) : armes manquantes des films, des jeux sous licence et de
 // l'univers étendu. Registre : data/content-armes.v142.json (même contenu, contrôlé par le test et par
 // scripts/validate_content_armes_v142.py).
@@ -88,9 +89,11 @@ export function drawArmeBlockout(ctx, run) {
   if (!forme || !p) return false;
   const cap = Number.isFinite(p.marineHeading) ? p.marineHeading : Number.isFinite(p.angle) ? p.angle : 0;
   const depart = (p.r ?? 8) * .6, {longueur, epaisseur, teinte} = forme;
+  const painted = drawIndividualWeapon(ctx,run);
   ctx.save();
   ctx.translate(p.x, p.y);
   ctx.rotate(cap);
+  if (!painted) {
   ctx.fillStyle = teinte;
   ctx.fillRect(depart, -epaisseur / 2, longueur, epaisseur);
   if (forme.forme === "lame" || forme.forme === "barre") ctx.fillRect(depart + longueur - 2, -epaisseur / 2 - 1, 2, epaisseur + 2);
@@ -98,6 +101,7 @@ export function drawArmeBlockout(ctx, run) {
   ctx.lineWidth = 1;
   ctx.strokeRect(depart, -epaisseur / 2, longueur, epaisseur);
   if (forme.forme === "tube") { ctx.beginPath(); ctx.moveTo(depart + longueur, -epaisseur / 2 - 1); ctx.lineTo(depart + longueur, epaisseur / 2 + 1); ctx.stroke(); }
+  }
   // Arme blanche à lame : arc de coup bref, tant que dure l'effet de mêlée posé par le moteur.
   if (forme.forme === "lame") for (const e of run.effects ?? []) {
     if (e.kind !== "prod" || !(e.until > run.tick)) continue;

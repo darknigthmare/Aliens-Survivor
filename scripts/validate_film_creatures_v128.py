@@ -1,4 +1,4 @@
-"""Validate the v1.28 integrated draft sprites, not artistic 1:1 conformity."""
+"""Validate historical v1.28 drafts and the separate v1.45 additions, not 1:1 art."""
 from pathlib import Path
 from hashlib import sha256
 from struct import unpack
@@ -23,4 +23,24 @@ for sprite in d['sprites']:
     assert len(sprite['pivotXY'])==2 and all(0<=v<=1 for v in sprite['pivotXY'])
     assert not sprite['artisticallyApproved'] and sprite['runtimeStatus']=='integrated_v128'
 assert len(paths)==9
-print('PASS: 9 distinct runtime PNGs, masters, pivots, missing poses and draft provenance; 1:1 approval pending')
+additions=json.loads((ROOT/'data/film-creature-additions.v145.json').read_text())
+assert additions['historicalManifest']=='data/film-creature-integration.v128.json'
+assert additions['historicalStatusPreserved'] and additions['newRuntimePngCount']==3
+assert additions['certified1to1Assets']==0 and additions['completeWalkCycles']==0
+assert not additions['artisticallyApproved']
+expected_additions={('runner','passing'),('runner','stalk_b'),('stompy','passing')}
+assert {(s['species'],s['pose']) for s in additions['sprites']}==expected_additions
+for sprite in additions['sprites']:
+    assert sprite['path'] not in paths
+    paths.add(sprite['path'])
+    png=(ROOT/sprite['path']).read_bytes()
+    assert png[:8]==b'\x89PNG\r\n\x1a\n' and unpack('>IIBB',png[16:26])==(*sprite['sizePx'],8,6)
+    assert sha256(png).hexdigest()==sprite['sha256']
+    assert sprite['alphaExtrema']==[0,255] and sprite['mode']=='RGBA'
+    assert len(sprite['pivotXY'])==2 and all(0<=v<=1 for v in sprite['pivotXY'])
+    assert sprite['visualStatus']=='GENERATED_REVIEW_PENDING' and not sprite['artisticallyApproved']
+    assert sprite['runtimeStatus']=='integrated_v145_draft'
+assert len(paths)==12
+assert len(additions['remainingHistoricalPaths'])==4
+assert all(not (ROOT/path).exists() for path in additions['remainingHistoricalPaths'])
+print('PASS: 9 unchanged v128 PNGs plus 3 v145 draft additions; 4 Big Chap poses missing; 1:1 and animation approval pending')

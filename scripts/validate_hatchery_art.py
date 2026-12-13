@@ -17,10 +17,11 @@ def check_reference(manifest):
     return json.loads(source)
 
 
-def check_png(sprite, size):
+def check_png(sprite, size, colour_types=(6,)):
     png = (ROOT / sprite["path"]).read_bytes()
     assert png[:8] == b"\x89PNG\r\n\x1a\n" and png[12:16] == b"IHDR"
-    assert unpack(">IIBB", png[16:26]) == (*size, 8, 6), sprite["path"]
+    width, height, depth, colour = unpack(">IIBB", png[16:26])
+    assert (width, height, depth) == (*size, 8) and colour in colour_types, sprite["path"]
     assert sha256(png).hexdigest() == sprite["sha256"], sprite["path"]
     assert len(sprite["pivotXY"]) == 2 and all(0 <= v <= 1 for v in sprite["pivotXY"])
 
@@ -163,7 +164,67 @@ assert {(s["pose"], s["facing"]) for s in actor_frames} == {
 assert all(s["sizePx"] == [512, 512] and s["pivotXY"] == [0.5, 0.5] for s in actor_frames)
 assert {s["id"] for s in queen["sprites"] if s.get("repeat")} == {"grating", "deck", "nest", "resin"}
 paths = {s["path"] for s in sprites}
-on_disk = {p.relative_to(ROOT).as_posix() for p in (ROOT / "assets").rglob("*.png")}
 assert len(paths) == len(sprites) == len({s["sha256"] for s in sprites})
+
+# Keep the historical manifests and every historical file check above intact.
+# v145 is an explicit, digest-pinned extension, not a directory exclusion or a
+# permissive glob. Reused paths must agree with their original inventory entry.
+reconciliation = load_json("data/art-runtime-reconciliation.v145.json")
+assert reconciliation["version"] == "1.45"
+assert reconciliation["historicalPngCount"] == len(paths) == 582
+historical_inventory = sorted(
+    ({"path": row["path"], "sha256": row["sha256"]} for row in sprites),
+    key=lambda row: row["path"])
+inventory_payload = json.dumps(historical_inventory, sort_keys=True, separators=(",", ":")).encode()
+assert sha256(inventory_payload).hexdigest() == reconciliation["historicalPngInventorySha256"]
+historical_by_path = {row["path"]: row for row in sprites}
+
+
+def pinned_manifest(record, expected_path):
+    assert record["path"] == expected_path
+    payload = (ROOT / expected_path).read_bytes()
+    assert sha256(payload).hexdigest() == record["sha256"], expected_path
+    return json.loads(payload)
+
+
+individual_record = reconciliation["individualManifest"]
+individual = pinned_manifest(individual_record, "data/individual-sprites-v145.json")
+assert len(individual["entries"]) == individual_record["entryCount"] == 151
+assert len({row["id"] for row in individual["entries"]}) == 151
+individual_by_path = {}
+for entry in individual["entries"]:
+    previous = individual_by_path.get(entry["path"])
+    if previous:
+        assert (entry["sha256"], entry["dimensions"]) == (previous["sha256"], previous["dimensions"])
+    individual_by_path[entry["path"]] = entry
+assert len(individual_by_path) == individual_record["uniquePathCount"] == 141
+new_individual_paths = set(individual_by_path) - paths
+assert len(new_individual_paths) == reconciliation["newIndividualPngCount"] == 134
+individual_roots = tuple("assets/" + folder + "/individual_v145/" for folder in ("characters", "enemies", "weapons", "props"))
+for relative, entry in individual_by_path.items():
+    assert ".." not in Path(relative).parts and relative.startswith("assets/")
+    if relative in historical_by_path:
+        assert entry["sha256"] == historical_by_path[relative]["sha256"], relative
+    else:
+        assert relative.startswith(individual_roots) and Path(relative).suffix == ".png", relative
+    check_png({"path": relative, "sha256": entry["sha256"], "pivotXY": entry["anchor"]},
+              entry["dimensions"], (2, 6) if entry.get("opaqueTexture") else (6,))
+
+film = pinned_manifest(reconciliation["filmAdditionsManifest"], "data/film-creature-additions.v145.json")
+expected_film_paths = {
+    "assets/enemies/xeno_runner/alien3_1992/passing.png",
+    "assets/enemies/xeno_runner/alien3_1992/stalk_b.png",
+    "assets/enemies/xeno_stompy/isolation_2014/passing.png",
+}
+assert {row["path"] for row in film["sprites"]} == expected_film_paths
+assert len(film["sprites"]) == reconciliation["newFilmPoseCount"] == film["newRuntimePngCount"] == 3
+assert not (expected_film_paths & (paths | new_individual_paths))
+for sprite in film["sprites"]:
+    check_png(sprite, sprite["sizePx"])
+new_paths = new_individual_paths | expected_film_paths
+assert len(new_paths) == reconciliation["newRuntimePngCount"] == 137
+paths |= new_paths
+assert len(paths) == reconciliation["totalPngCount"] == 719
+on_disk = {p.relative_to(ROOT).as_posix() for p in (ROOT / "assets").rglob("*.png")}
 assert paths == on_disk, paths ^ on_disk
-print(f"{len(sprites)} inventoried PNGs verified, including superseded full-body Marines.")
+print(f"{len(sprites)} historical PNGs unchanged + {len(new_paths)} explicit v145 PNGs verified ({len(paths)} total), including superseded full-body Marines.")

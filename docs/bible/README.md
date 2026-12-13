@@ -1,6 +1,6 @@
 # Index de la bible
 
-**Version v1.42 (bible et code).** Cet index classe les chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception. En cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
+**Version v1.45 (bible, code et exports individuels).** Cet index classe les chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception. En cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
 
 [Interventions de Hadley](174_V141_INTERVENTIONS_DE_HADLEY.md) · [Dernière fréquence](173_V140_DERNIERE_FREQUENCE.md) · [Dossier de campagne](30_NARRATIVE_CAMPAIGN.md) · [Transport médical](26_SQUADS_COMPANIONS.md) · [Convois et chantier](27_VEHICLES_DEPLOYABLES.md) · [Logements](23_AI_DIRECTOR_MISSIONS.md) · [Suivi BL-COH-149 à 158](14_BACKLOG_EXECUTION.md#suivi-v141--12-décembre-2026)
 
@@ -48,6 +48,8 @@ Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) �
 | 179 | [Écart avec le genre : mécaniques de survivor-like à adapter](179_ECART_GENRE_SURVIVOR.md) | 69 |
 | 180 | [v1.43 : mécaniques de genre, PNJ vulnérables, fin de la campagne « Après »](180_V143_MECANIQUES_GENRE.md) | 175 |
 | 181 | [Level design : quartiers, zones qui s'ouvrent, terrain utilisable](181_LEVEL_DESIGN_QUARTIERS.md) | 431 |
+
+| 182 | [Sprites individuels, raccordement et manquants explicites](182_V145_SPRITES_INDIVIDUELS.md) | 164 |
 
 ## B — Approfondissements de conception
 
