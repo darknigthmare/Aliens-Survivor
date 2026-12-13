@@ -1,0 +1,924 @@
+{
+  "version": 149,
+  "date": "2026-12-13",
+  "scope": "Additional source-specific three-quarter views for existing subjects and preserved overhead action cycles.",
+  "referencePolicy": "Source images inspected locally. Repository holds source URLs/hashes and exact prompts, not downloaded source photographs. Selected generated PNG bytes unchanged.",
+  "referenceCatalog": {
+    "pages": [
+      {
+        "subjectId": "fr_hammerpede",
+        "url": "https://store.necaonline.com/blogs/news/174242631-shipping-now-prometheus-series-2-figures-check-out-the-action-shots",
+        "type": "licensed_final_product"
+      },
+      {
+        "subjectId": "fr_hammerpede",
+        "url": "https://store.necaonline.com/blogs/behind-the-scenes/behind-the-scenes-wednesday-deacon-action-figure-from-prometheus-series-2",
+        "type": "licensed_behind_the_scenes",
+        "note": "Early packaging photograph; not a precise final sculpt guarantee."
+      },
+      {
+        "subjectId": "fr_hammerpede",
+        "url": "https://martinrezard.com/",
+        "type": "primary_creator_concept_study",
+        "note": "Caption explicitly says Hammerpede study, creature FX supervisor Neal Scanlan. Study, not a claim of final production geometry."
+      },
+      {
+        "subjectId": "fr_trilobite",
+        "url": "https://store.necaonline.com/blogs/tru-exclusives/coming-soon-prometheus-battle-damaged-engineer-vs-trilobite-2-pack-is-toys-r-us-exclusive",
+        "type": "licensed_final_product",
+        "note": "Toy dimensions are not canonical creature height or reach."
+      },
+      {
+        "subjectId": "fr_trilobite",
+        "url": "https://www.wetafx.co.nz/films/filmography/prometheus",
+        "type": "primary_production_vendor_final_film_stills",
+        "note": "Reference consultation only; source photographs will not be shipped as game assets."
+      },
+      {
+        "subjectId": "fr_red_warrior",
+        "url": "https://store.necaonline.com/blogs/news/new-aliens-genocide-action-figure-2-pack-coming-in-june",
+        "type": "licensed_manufacturer",
+        "verified": "Article explicitly ties Genocide two-pack to Dark Horse comics; its current HTML has no useful article photographs."
+      },
+      {
+        "subjectId": "fr_red_warrior",
+        "url": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-aliens-series-5-action-figures",
+        "type": "licensed_manufacturer",
+        "verified": "Page names red and black warriors from Aliens: Genocide; multiple linked gallery images downloaded and red subject inspected."
+      },
+      {
+        "subjectId": "fr_rogue_king",
+        "url": "https://www.prime1studio.com/dhal-rogue-alien-battle-diorama/PMDHAL-04.html",
+        "type": "licensed_manufacturer",
+        "verified": "Official Prime 1 PMDHAL-04 product page identifies Rogue Alien/King, Xenomorph-Human hybrid from Project Chimera; linked catalog photographs show Aliens Rogue and rights holder branding."
+      },
+      {
+        "subjectId": "fr_fte_spitter",
+        "url": "https://store.necaonline.com/products/aliens-fireteam-elite-spitter-alien-7-inch-scale-action-figure",
+        "type": "licensed_manufacturer"
+      },
+      {
+        "subjectId": "fr_raven",
+        "url": "https://www.bigbadtoystore.com/product/aliens-colonial-marines-xenomorph-raven-1-18-scale-action-figure-24576?variation=48042",
+        "type": "licensed_replica_retail_gallery"
+      }
+    ],
+    "images": [
+      {
+        "url": "https://necaonline.com/wp-content/uploads/2013/02/51349_Series_2_Deacon.jpg",
+        "bytes": 67730,
+        "filename": "51349_Series_2_Deacon.jpg",
+        "sha256": "11f06dc74fbdc268b6be57cd4854852868134a6819cc5290d0fd7844cc2239d7",
+        "inspected": true,
+        "selectedInput": true,
+        "note": "Mixed or excluded image. Only the two pale Hammerpede accessories in the selected NECA product shot may be used; dark Deacon anatomy excluded."
+      },
+      {
+        "url": "https://necaonline.com/wp-content/uploads/2012/10/prometheus-trilobite-engineer-2pk-1.jpg",
+        "bytes": 36329,
+        "filename": "prometheus-trilobite-engineer-2pk-1.jpg",
+        "sha256": "0044e2578b2d1f83513f8d7ee13622f87eb3c208649b7c5ea6d44210bdf7e1c6",
+        "inspected": true,
+        "selectedInput": true
+      },
+      {
+        "filename": "prometheus-pro-140er-545-1052-galleryoverlay-desktop2.jpg",
+        "url": "https://www.wetafx.co.nz/assets/Uploads/images/imagegallery/desktop/prometheus-pro-140er-545-1052-galleryoverlay-desktop2.jpg",
+        "bytes": 131916,
+        "sha256": "e7005a2a43b7196735ad2cc77e6a461670cb49b956ae3ca715715502e69ae244",
+        "inspected": true,
+        "selectedInput": true
+      },
+      {
+        "filename": "prometheus-trilobite-engineer-2pk-action4.jpg",
+        "url": "https://necaonline.com/wp-content/uploads/2012/10/prometheus-trilobite-engineer-2pk-action4.jpg",
+        "bytes": 36729,
+        "sha256": "8b60f32e1777e4da462f4782c83efb50847a94e4c542ff39fdeafbd89835d59f",
+        "inspected": true,
+        "selectedInput": true
+      },
+      {
+        "filename": "prometheus-trilobite-engineer-2pk-action7.jpg",
+        "url": "https://necaonline.com/wp-content/uploads/2012/10/prometheus-trilobite-engineer-2pk-action7.jpg",
+        "bytes": 71174,
+        "sha256": "a526e7eb9061106bf6898d746548af45ba065624aceb29ce5ca9d9da565bc41c",
+        "inspected": true,
+        "selectedInput": true
+      },
+      {
+        "filename": "m-rezard-5ccb21dc258715d.jpg",
+        "url": "https://cache.krop.com/m-rezard-5ccb21dc258715d.jpg",
+        "bytes": 100039,
+        "sha256": "5786f05524024b5fc1be48fe7da3e5bb6b49f861ae8b38b8720632251f7262fb",
+        "inspected": true,
+        "caption": "Hammerpede study.Creature fx supervisor, Neal Scanlan",
+        "selectedInput": true,
+        "note": "Creator concept study; final NECA licensed creature proportions take priority."
+      },
+      {
+        "filename": "m-rezard-5ccb22022587174.jpg",
+        "url": "https://cache.krop.com/m-rezard-5ccb22022587174.jpg",
+        "bytes": 140531,
+        "sha256": "f288838253716e3463678b5caf80e1920b4417af650cc9c94a99549d5f46b2a3",
+        "inspected": true,
+        "caption": "Hammerpede study.Creature fx supervisor, Neal Scanlan",
+        "selectedInput": true,
+        "note": "Creator concept study; final NECA licensed creature proportions take priority."
+      },
+      {
+        "subjectId": "fr_red_warrior",
+        "sourcePage": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-aliens-series-5-action-figures",
+        "observedUrl": "http://necaonline.com/wp-content/uploads/2015/05/1300x-Genocide31.jpg",
+        "url": "https://necaonline.com/wp-content/uploads/2015/05/1300x-Genocide31.jpg",
+        "filename": "neca_1300x-Genocide31.jpg",
+        "bytes": 301856,
+        "sha256": "1c77f7ac44394c1193b20c76c41f74b05e2e7c1ce86290c69c14a50effdb2a26",
+        "dimensions": [
+          1300,
+          931
+        ],
+        "inspected": true,
+        "notes": "Inspected full red warrior at right: oblique side/top of long ribbed skull, narrow torso/waist, legs and curved dorsal tubes. Black companion at left is not target.",
+        "selectedInput": true
+      },
+      {
+        "subjectId": "fr_red_warrior",
+        "sourcePage": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-aliens-series-5-action-figures",
+        "observedUrl": "http://necaonline.com/wp-content/uploads/2015/05/1300x-Genocide4.jpg",
+        "url": "https://necaonline.com/wp-content/uploads/2015/05/1300x-Genocide4.jpg",
+        "filename": "neca_1300x-Genocide4.jpg",
+        "bytes": 273242,
+        "sha256": "9c5fcab5b5061281a45f8c518fc1ceafa740422f61effcd91e0efe2b75a5ef05",
+        "dimensions": [
+          861,
+          1300
+        ],
+        "inspected": true,
+        "notes": "Inspected red warrior behind black companion; red cranial and front chest structure readable, legs partly occluded. Not selected as image input.",
+        "selectedInput": false
+      },
+      {
+        "subjectId": "fr_red_warrior",
+        "sourcePage": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-aliens-series-5-action-figures",
+        "observedUrl": "http://necaonline.com/wp-content/uploads/2015/05/1300x-Genocide5.jpg",
+        "url": "https://necaonline.com/wp-content/uploads/2015/05/1300x-Genocide5.jpg",
+        "filename": "neca_1300x-Genocide5.jpg",
+        "bytes": 336250,
+        "sha256": "a4e45b56d3f59be03c814a3b51a5f7eb844f10ec8ecd4f55b6affa765d640dd5",
+        "dimensions": [
+          861,
+          1300
+        ],
+        "inspected": true,
+        "notes": "Inspected red warrior lying at bottom, skull ridges and red torso; black companion dominates. Not selected as input.",
+        "selectedInput": false
+      },
+      {
+        "subjectId": "fr_red_warrior",
+        "sourcePage": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-aliens-series-5-action-figures",
+        "observedUrl": "http://necaonline.com/wp-content/uploads/2015/05/1300x-Genocide6.jpg",
+        "url": "https://necaonline.com/wp-content/uploads/2015/05/1300x-Genocide6.jpg",
+        "filename": "neca_1300x-Genocide6.jpg",
+        "bytes": 257065,
+        "sha256": "e1e7ed6151db8804aae55686e3cc82c7ba70e6688becb64761e6536c97d9b672",
+        "dimensions": [
+          1300,
+          861
+        ],
+        "inspected": true,
+        "notes": "Inspected red warrior upper/rear: elevated frontal skull/crown, mouth, chest and arm details. Black companion foreground ignored.",
+        "selectedInput": true
+      },
+      {
+        "subjectId": "fr_red_warrior",
+        "sourcePage": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-aliens-series-5-action-figures",
+        "observedUrl": "http://necaonline.com/wp-content/uploads/2015/05/1300x-Genocide_Red_Alien1.jpg",
+        "url": "https://necaonline.com/wp-content/uploads/2015/05/1300x-Genocide_Red_Alien1.jpg",
+        "filename": "neca_1300x-Genocide_Red_Alien1.jpg",
+        "bytes": 116698,
+        "sha256": "7ca44e442f746ce007786d0cdc965d5dd1c5915b419c6f86c6700c10d5d1a157",
+        "dimensions": [
+          1040,
+          1300
+        ],
+        "inspected": true,
+        "notes": "Inspected isolated red Genocide Warrior: full body/tail, red front plate and ribbed crown, slender limbs, elbow spurs, four dorsal tubes partly occluded. Visible toy joints are excluded from output.",
+        "selectedInput": true
+      },
+      {
+        "subjectId": "fr_rogue_king",
+        "sourcePage": "https://www.prime1studio.com/dhal-rogue-alien-battle-diorama/PMDHAL-04.html",
+        "observedUrl": "/on/demandware.static/-/Sites-p1s-master-catalog/default/dw0043f4f4/images/PMDHAL-04/catalog/pmdhal-04_b17.jpg",
+        "url": "https://www.prime1studio.com/on/demandware.static/-/Sites-p1s-master-catalog/default/dw0043f4f4/images/PMDHAL-04/catalog/pmdhal-04_b17.jpg",
+        "filename": "pmdhal-04_b17.jpg",
+        "bytes": 317048,
+        "sha256": "32666c5ac20ab553b6e40449f67ad0b83371cd29598ca49bd2d9701a7cf69549",
+        "dimensions": [
+          1500,
+          1060
+        ],
+        "inspected": true,
+        "notes": "Inspected but rejected as subject evidence: only diorama base, other xenomorph bodies, eggs and scenery. Not a Rogue anatomy input.",
+        "selectedInput": false
+      },
+      {
+        "subjectId": "fr_rogue_king",
+        "sourcePage": "https://www.prime1studio.com/dhal-rogue-alien-battle-diorama/PMDHAL-04.html",
+        "observedUrl": "/on/demandware.static/-/Sites-p1s-master-catalog/default/dw31e1a53d/images/PMDHAL-04/catalog/pmdhal-04_a08.jpg",
+        "url": "https://www.prime1studio.com/on/demandware.static/-/Sites-p1s-master-catalog/default/dw31e1a53d/images/PMDHAL-04/catalog/pmdhal-04_a08.jpg",
+        "filename": "pmdhal-04_a08.jpg",
+        "bytes": 209527,
+        "sha256": "d0fc7166b79874e463c85530d55f27ff0cc9248b6210ea7bf9f915793cb2f132",
+        "dimensions": [
+          1500,
+          1060
+        ],
+        "inspected": true,
+        "notes": "Inspected illuminated front-side portrait; cranial spines, paired curved shoulder horns, two large arms, thick thighs; coloured display lighting not used as base palette.",
+        "selectedInput": false
+      },
+      {
+        "subjectId": "fr_rogue_king",
+        "sourcePage": "https://www.prime1studio.com/dhal-rogue-alien-battle-diorama/PMDHAL-04.html",
+        "observedUrl": "/on/demandware.static/-/Sites-p1s-master-catalog/default/dw42ed1a42/images/PMDHAL-04/catalog/pmdhal-04_a06.jpg",
+        "url": "https://www.prime1studio.com/on/demandware.static/-/Sites-p1s-master-catalog/default/dw42ed1a42/images/PMDHAL-04/catalog/pmdhal-04_a06.jpg",
+        "filename": "pmdhal-04_a06.jpg",
+        "bytes": 203227,
+        "sha256": "1005b450e709675d2039884c09d59a48400fa8ebdd434f6c628708467164afec",
+        "dimensions": [
+          1500,
+          1060
+        ],
+        "inspected": true,
+        "notes": "Inspected rear full Rogue King; one tail with complete terminal blade, hind legs, shoulder structures and back. Grounding and foot overlap are partially obscured by display base.",
+        "selectedInput": true
+      },
+      {
+        "subjectId": "fr_rogue_king",
+        "sourcePage": "https://www.prime1studio.com/dhal-rogue-alien-battle-diorama/PMDHAL-04.html",
+        "observedUrl": "/on/demandware.static/-/Sites-p1s-master-catalog/default/dw7eb4d3e9/images/PMDHAL-04/catalog/pmdhal-04_a11.jpg",
+        "url": "https://www.prime1studio.com/on/demandware.static/-/Sites-p1s-master-catalog/default/dw7eb4d3e9/images/PMDHAL-04/catalog/pmdhal-04_a11.jpg",
+        "filename": "pmdhal-04_a11.jpg",
+        "bytes": 213614,
+        "sha256": "9ff2a050f768a7ac450b5d096762ea69cd0bffd65e29982631c7f4992056394a",
+        "dimensions": [
+          1060,
+          1500
+        ],
+        "inspected": true,
+        "notes": "Inspected elevated frontal face/crown closeup; smooth burgundy forehead shield, central nodes, thin side tendrils, pale teeth and complex crown roots; blue lighting is photographic.",
+        "selectedInput": false
+      },
+      {
+        "subjectId": "fr_rogue_king",
+        "sourcePage": "https://www.prime1studio.com/dhal-rogue-alien-battle-diorama/PMDHAL-04.html",
+        "observedUrl": "/on/demandware.static/-/Sites-p1s-master-catalog/default/dw9dde931e/images/PMDHAL-04/catalog/pmdhal-04_b10.jpg",
+        "url": "https://www.prime1studio.com/on/demandware.static/-/Sites-p1s-master-catalog/default/dw9dde931e/images/PMDHAL-04/catalog/pmdhal-04_b10.jpg",
+        "filename": "pmdhal-04_b10.jpg",
+        "bytes": 268430,
+        "sha256": "692f40f504e0612d1dcb47b4fd6dba2b7ffc254d083a13ff780d74548afe2781",
+        "dimensions": [
+          1500,
+          1060
+        ],
+        "inspected": true,
+        "notes": "Inspected lower frontal composition, hands and knees; feet partially obscured. Confirms two main arms and two legs; no extra small arms identified.",
+        "selectedInput": false
+      },
+      {
+        "subjectId": "fr_rogue_king",
+        "sourcePage": "https://www.prime1studio.com/dhal-rogue-alien-battle-diorama/PMDHAL-04.html",
+        "observedUrl": "/on/demandware.static/-/Sites-p1s-master-catalog/default/dw9e2f8302/images/PMDHAL-04/catalog/pmdhal-04_a05.jpg",
+        "url": "https://www.prime1studio.com/on/demandware.static/-/Sites-p1s-master-catalog/default/dw9e2f8302/images/PMDHAL-04/catalog/pmdhal-04_a05.jpg",
+        "filename": "pmdhal-04_a05.jpg",
+        "bytes": 174776,
+        "sha256": "0fa54c96306ffc1e08f45d1ab643de3ce72b5a7c62552bc2603096f75649f0ef",
+        "dimensions": [
+          1500,
+          1060
+        ],
+        "inspected": true,
+        "notes": "Inspected side/rear full Rogue King on display base; long segmented tail/blade, tall crown spines, massive legs and torso. Base, eggs and other creatures excluded.",
+        "selectedInput": true
+      },
+      {
+        "subjectId": "fr_rogue_king",
+        "sourcePage": "https://www.prime1studio.com/dhal-rogue-alien-battle-diorama/PMDHAL-04.html",
+        "observedUrl": "/on/demandware.static/-/Sites-p1s-master-catalog/default/dwaf11a5f8/images/PMDHAL-04/catalog/pmdhal-04_b01.jpg",
+        "url": "https://www.prime1studio.com/on/demandware.static/-/Sites-p1s-master-catalog/default/dwaf11a5f8/images/PMDHAL-04/catalog/pmdhal-04_b01.jpg",
+        "filename": "pmdhal-04_b01.jpg",
+        "bytes": 214853,
+        "sha256": "894b48e3382aff942ef42b95033290116a683d24359682e6d7accf90160e86ac",
+        "dimensions": [
+          1500,
+          1060
+        ],
+        "inspected": true,
+        "notes": "Inspected detailed front-side portrait: forehead, elongated jaw, skeletal crown and long midline spines, shoulder horns and plated musculature; identity and material input.",
+        "selectedInput": true
+      },
+      {
+        "subjectId": "fr_rogue_king",
+        "sourcePage": "https://www.prime1studio.com/dhal-rogue-alien-battle-diorama/PMDHAL-04.html",
+        "observedUrl": "/on/demandware.static/-/Sites-p1s-master-catalog/default/dwbd9ba5ae/images/PMDHAL-04/catalog/pmdhal-04_a07.jpg",
+        "url": "https://www.prime1studio.com/on/demandware.static/-/Sites-p1s-master-catalog/default/dwbd9ba5ae/images/PMDHAL-04/catalog/pmdhal-04_a07.jpg",
+        "filename": "pmdhal-04_a07.jpg",
+        "bytes": 178845,
+        "sha256": "c173915453d8b6033cafdb6673fe9f06edb39a974d687ab007fb0268c2a11039",
+        "dimensions": [
+          1500,
+          1060
+        ],
+        "inspected": true,
+        "notes": "Inspected front-side view; distinct cranial crown, face and long fingers visible; lower body partly occluded by pedestal scenery. Not selected as input.",
+        "selectedInput": false
+      },
+      {
+        "subjectId": "fr_rogue_king",
+        "sourcePage": "https://www.prime1studio.com/dhal-rogue-alien-battle-diorama/PMDHAL-04.html",
+        "observedUrl": "/on/demandware.static/-/Sites-p1s-master-catalog/default/dwa3cbbbd8/images/PMDHAL-04/catalog/pmdhal-04_a02.jpg",
+        "url": "https://www.prime1studio.com/on/demandware.static/-/Sites-p1s-master-catalog/default/dwa3cbbbd8/images/PMDHAL-04/catalog/pmdhal-04_a02.jpg",
+        "filename": "pmdhal-04_a02.jpg",
+        "bytes": 253172,
+        "sha256": "941f0f3559a777b8f66a706f4ebd99dc747c406ced74872b5992297e172c96ed",
+        "dimensions": [
+          1500,
+          1060
+        ],
+        "inspected": true,
+        "notes": "Inspected front whole figure with tail, two arms and two muscular legs. Primary overall-proportion input; floor, eggs, text and dramatic lighting excluded.",
+        "selectedInput": true
+      },
+      {
+        "subjectId": "fr_rogue_king",
+        "sourcePage": "https://www.prime1studio.com/dhal-rogue-alien-battle-diorama/PMDHAL-04.html",
+        "observedUrl": "/on/demandware.static/-/Sites-p1s-master-catalog/default/dwab836629/images/PMDHAL-04/catalog/pmdhal-04_a01.jpg",
+        "url": "https://www.prime1studio.com/on/demandware.static/-/Sites-p1s-master-catalog/default/dwab836629/images/PMDHAL-04/catalog/pmdhal-04_a01.jpg",
+        "filename": "pmdhal-04_a01.jpg",
+        "bytes": 243419,
+        "sha256": "caedab2c049cd006fb4cee5d9f3894f9309db1ae866cea8dbb769102fd966144",
+        "dimensions": [
+          1500,
+          1060
+        ],
+        "inspected": true,
+        "notes": "Inspected frontal portrait/full upper body: face, horns, crown, two arms and thigh mass. Feet excluded by composition.",
+        "selectedInput": false
+      },
+      {
+        "subjectId": "fr_rogue_king",
+        "sourcePage": "https://www.prime1studio.com/dhal-rogue-alien-battle-diorama/PMDHAL-04.html",
+        "observedUrl": "/on/demandware.static/-/Sites-p1s-master-catalog/default/dwf0538065/images/PMDHAL-04/catalog/pmdhal-04_a09.jpg",
+        "url": "https://www.prime1studio.com/on/demandware.static/-/Sites-p1s-master-catalog/default/dwf0538065/images/PMDHAL-04/catalog/pmdhal-04_a09.jpg",
+        "filename": "pmdhal-04_a09.jpg",
+        "bytes": 204582,
+        "sha256": "d3a420d4c5ca0ee3ea4ccd56d60d0983e9fcec4ceab6f9d6192698fdc5fc1d4c",
+        "dimensions": [
+          1500,
+          1060
+        ],
+        "inspected": true,
+        "notes": "Inspected right-facing head/shoulder closeup, skeletal crown structure, very long thin upward spines, forehead shield and side tendrils. Orange light is photographic.",
+        "selectedInput": false
+      },
+      {
+        "filename": "spitter_unpacked.jpg",
+        "url": "https://store.necaonline.com/cdn/shop/files/51713_UNP_1.jpg?v=1777215252&width=3840",
+        "bytes": 432960,
+        "sha256": "aa264500feb87357205b9156100c78d96279ea2da79730f9fb51fd4c53bd6db8",
+        "inspected": true
+      },
+      {
+        "filename": "spitter_front.jpg",
+        "url": "https://store.necaonline.com/cdn/shop/files/51713_Alien-FT-21WithLogo.jpg?v=1777215245&width=1500",
+        "bytes": 336953,
+        "sha256": "0c51aad3d31af05d2f18aa17b02e2e08b29be2f3ee1f27ef9f65cab4f937cc26",
+        "inspected": true
+      },
+      {
+        "filename": "raven_01.jpg",
+        "url": "https://images.bigbadtoystore.com/images/product/24576/5afdac39-7404-4d85-aa93-76172a9689e2/original.jpg",
+        "bytes": 38420,
+        "sha256": "9a99db2f9f5440815cc782762a905bf01ffcdfa65938b95df91c81bdac358bcc",
+        "inspected": true,
+        "retrieval": "Browser gallery download; initial direct request returned HTTP403"
+      },
+      {
+        "filename": "raven_03.jpg",
+        "url": "https://images.bigbadtoystore.com/images/product/24576/c4fb4578-3e15-4a79-8b08-371e75e5fc1a/original.jpg",
+        "bytes": 15542,
+        "sha256": "9dd9be65202a6cbe8645b330db0bafcd5d8563dbb717a929a7fd1005b855ce0b",
+        "inspected": true,
+        "retrieval": "Browser gallery download; initial direct request returned HTTP403"
+      },
+      {
+        "filename": "raven_05.jpg",
+        "url": "https://images.bigbadtoystore.com/images/product/24576/1c16025a-0335-4b9a-a45c-d67e808f529a/original.jpg",
+        "bytes": 54368,
+        "sha256": "b5f12ac217386713d5aebd2f2c21b7c49148c11c48c98805174e35460a79fa67",
+        "inspected": true,
+        "retrieval": "Browser gallery download; initial direct request returned HTTP403"
+      }
+    ]
+  },
+  "sourceCaveats": [],
+  "attempts": [
+    {
+      "attemptId": "fr_hammerpede__three_quarter_east:1",
+      "targetId": "fr_hammerpede__three_quarter_east",
+      "subjectId": "fr_hammerpede",
+      "projection": "three-quarter",
+      "kind": "initial",
+      "tool": "image_gen.imagegen",
+      "prompt": "Create exactly one production-quality isolated game creature sprite: the Hammerpede from Prometheus (2012), moving EAST / screen RIGHT. The subject is the pale elongated serpent-like Hammerpede with a flared membranous hood, not the dark biped also visible in one reference photograph. Use the supplied references of this exact creature. Reference 1 is Martin Rezard's three-angle production concept study, showing front, back, and side. Reference 2 is the final licensed NECA product photograph: consult ONLY the two slender pale Hammerpede accessories at the right, which control the slender final proportions. Reference 3 is Rezard's posed study. Reference 4 is the game's existing provisional overhead sprite, provided only for material/render-family continuity; improve its anatomy where the primary/licensed references disagree. Do not copy the other creature, human glove, detached heads, display background, or lettering from the reference photographs.\n\nCAMERA AND VOLUME: Build a genuine three-dimensional view with a fixed orthographic camera elevated exactly 35 degrees ABOVE THE GROUND PLANE, looking down obliquely. This is a new three-quarter view, not an overhead picture rotated or tilted in 2D and not a flat side silhouette. Show the top, near flank, and oblique front surface of the hood together, with believable foreshortening, volume, and overlap. East means that the anterior end and direction of travel point screen right. Place the tail toward screen left, the head toward screen right and slightly toward the viewer. Keep the whole creature in frame with generous transparent padding around every extremity.\n\nEXACT-CREATURE ANATOMY: Preserve a single very long, slender, flexible, legless body, continuous finely segmented pale ivory-gray skin, subtle longitudinal striations and faint pale pink veins, and a narrow tapering tail. Keep the body long in proportion to the flared hood as in the final NECA accessories, rather than a short thick slug with a huge petal head. The hood is a thin bilateral flared membrane around the anterior opening, with the central crease, visible fine radial folds, and ridged back from the supplied references. Keep its silhouette recognizably Hammerpede. No eyes, no horns, no humanoid limbs, no armored xenomorph skull, no dorsal pipes, no extra tail, no generic cobra scales. Do not turn the flared hood into a circular flower or a fan of many petals.\n\nPOSE: A grounded locomotion-ready S-curve, continuous belly contact along most of the body and tail, the short anterior section lifted modestly so that the open hood is clearly readable in three-quarter perspective. This should feel like a small elongated living creature resting on an invisible level floor. No lunging at another character. Show one full specimen, with complete tail tip and complete hood, no frame cropping, no props, no person, no text, no duplicate views.\n\nRENDER: Detailed realistic organic surface shading suitable for a high-quality top-down / three-quarter survival game, restrained neutral cool lighting from upper left, subtle flesh translucency and local contact occlusion within the animal, crisp readable silhouette at game scale. True transparent RGBA PNG: all surrounding space must have zero alpha, no white or black backdrop, no checkerboard painted into the image, no floor plane, no pedestal and no broad cast shadow. The subject itself must remain opaque enough to read. Output only the single finished creature sprite.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "m-rezard-5ccb21dc258715d.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "51349_Series_2_Deacon.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "m-rezard-5ccb22022587174.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "fr_hammerpede.png",
+          "kind": "historical_export",
+          "path": "assets/enemies/individual_v145/fr_hammerpede.png",
+          "sha256": "f2622d6ea6df23aec4412923c83a4be8bbe63c35ccf9a6ed4d72910dc5c2e911"
+        }
+      ],
+      "outcome": "blocked",
+      "qa": {
+        "status": "REFUSED_NO_OUTPUT",
+        "retry": false,
+        "requestId": "36b0ffd2-b9c3-463f-a453-0c7f6b0f40c3",
+        "moderationStage": "output",
+        "categories": [
+          "other"
+        ],
+        "notes": [
+          "One initial call only. No replacement prompt, no alternate provider, no follow-up generation for this subject."
+        ]
+      },
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 36b0ffd2-b9c3-463f-a453-0c7f6b0f40c3.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "requestId": "36b0ffd2-b9c3-463f-a453-0c7f6b0f40c3"
+    },
+    {
+      "attemptId": "fr_trilobite__three_quarter_east:1",
+      "targetId": "fr_trilobite__three_quarter_east",
+      "subjectId": "fr_trilobite",
+      "projection": "three-quarter",
+      "kind": "initial",
+      "tool": "image_gen.imagegen",
+      "prompt": "Create exactly one production-quality isolated game creature sprite: the large ADULT TRILOBITE from Prometheus (2012), facing EAST / screen RIGHT. Use the supplied references of this exact creature, not a generic octopus and not a xenomorph facehugger. Reference 1 is the licensed NECA Engineer versus Trilobite product photograph, used for the complete creature proportions and tentacle arrangement. Reference 2 is an oblique side photograph of the same licensed figure, used for its raised central volume and overlapping limbs. Reference 3 shows its dorsal anatomy. Reference 4 is Weta FX's final-film close view of the Trilobite's underside, used only to understand the fine oral appendages and tissue details. Reference 5 is the game's provisional dorsal sprite, used only for the existing render family and pale palette; the licensed and production references take priority over its interpreted anatomy. Omit the Engineer, all people, background scenery, toy joints, seams and stands from the output.\n\nCAMERA AND VOLUME: Render a genuine spatial three-quarter view using a fixed orthographic camera elevated exactly 35 degrees ABOVE THE GROUND PLANE, looking down obliquely. Show the dorsal central body, near flank, and a restrained oblique glimpse of the anterior/underside edge simultaneously. Do not produce a flat overhead animal rotated on the canvas and do not produce a horizontal side-view silhouette. East means the anterior oral side and direction of movement point screen right and slightly toward the viewer. Keep all extremities and the entire silhouette in frame with generous transparent margin.\n\nEXACT-CREATURE ANATOMY: Keep the compact thick irregular central body, six principal very long muscular grasping tentacles and the smaller paired lobes and thin oral tendrils shown in the references. The major tentacles should substantially exceed the central body in length; retain their tapered bifid, two-pronged tips where visible in the licensed model. The six main tentacles must remain individually readable through sensible overlaps and different depth planes, connected plausibly to the central body. The flesh is pale gray-beige/ivory with slightly darker khaki-gray folds, fine veins and organic wrinkles, a subtly wet appearance, and stronger thickness at the limb roots. Retain the compact dorsal midline folds visible in reference 3. Do not invent a long conical mantle, a separate snake tail, a xenomorph dome, dorsal tubes, eyes, a crab shell, human limbs, or additional major tentacles. The small ventral appendages are thinner than the six weight-bearing tentacles and must not be mistaken for extra major limbs. No blood or injury.\n\nPOSE AND GROUND CONTACT: A believable grounded crawling pose adapted for gameplay. The central body is slightly raised on several near and far tentacles, with clearly plausible weight-bearing contact points. The foremost pair can curve gently upward and forward toward screen right while the remaining limbs spread back and sideways in natural arcs; keep them all within the frame. Show visible depth and underbody occlusion without flipping the animal onto its back. No victim, no attack scene, no environment, no floor geometry, no pedestal, no text, no multiple views.\n\nRENDER AND DELIVERY: High-quality realistic creature asset for the same survival-game sprite family, neutral cool upper-left studio illumination, controlled highlights, local self-occlusion, readable large anatomical masses with detailed secondary surface texture. True transparent RGBA PNG, with zero alpha outside the single creature, clean antialiased boundary, no white/black background and no painted checkerboard. No broad baked ground shadow. The body and limbs themselves should have solid readable opacity. Output only one complete isolated east-facing three-quarter creature sprite.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "prometheus-trilobite-engineer-2pk-1.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "prometheus-trilobite-engineer-2pk-action4.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "prometheus-trilobite-engineer-2pk-action7.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "prometheus-pro-140er-545-1052-galleryoverlay-desktop2.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "fr_trilobite.png",
+          "kind": "historical_export",
+          "path": "assets/enemies/individual_v145/fr_trilobite.png",
+          "sha256": "5af86fbfdfb7261c7ca4606e1082ad631fcc993f77f21750e3f1140bc2ecc61c"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "status": "REJECTED_QA_ANATOMY",
+        "trueAlpha": true,
+        "fullSilhouette": true,
+        "facing": "east",
+        "perspective": "An oblique dorsal/flank/anterior volume is visible. The exact requested 35 degree camera cannot be measured from this generated image.",
+        "majorTentacles": 6,
+        "geometryNotes": [
+          "Six principal curved tentacles have split/two-pronged tips; finer ventral appendages are visible.",
+          "The central dorsal membrane is too broad and triangular compared with the compact NECA dorsal torso. Its long rear point appears inherited from the V145 interpretation.",
+          "Some overlap obscures limb roots and contact surfaces; this is one static gameplay-adapted pose."
+        ],
+        "scaleNotes": [
+          "Source-product measurements are toy dimensions and have not been treated as canonical world scale.",
+          "Width factor 5.95 proposed to preserve the V145 nontransparent horizontal reach, not as film-accurate size."
+        ],
+        "alphaNotes": [
+          "Background samples are zero-alpha and the actual alpha bounds leave margin on all four sides.",
+          "Body samples near alpha252; there are no pixels at255, but solid body readability is retained.",
+          "GeneratedImage preview showed a dark background appearance; metadata proves the PNG background is transparent."
+        ],
+        "recommendedDisposition": "Reject first candidate for gameplay replacement: oversized dorsal triangular membrane and posterior point unsupported by licensed reference.",
+        "independentReview": {
+          "status": "cancelled_after_qa_rejection",
+          "reviewDecisionBy": "/root",
+          "report": "docs/art/v149/independent-art-review.json"
+        },
+        "reviewDecisionBy": "/root"
+      },
+      "output": {
+        "originalFile": "exec-3b1adc92-2bc2-4d10-b0b4-e0fdd3159823.png",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          48,
+          91,
+          1450,
+          958
+        ],
+        "alphaCounts": {
+          "zero": 830123,
+          "low1to31": 288889,
+          "atLeast32": 453852
+        },
+        "sha256": "94b4c71e329c554b8da002ec890a890c0506cbaa80057b49001a09aea59ff26d",
+        "bytes": 2085583,
+        "disposition": "rejected_qa_not_exported"
+      }
+    },
+    {
+      "attemptId": "fr_trilobite__three_quarter_east:2",
+      "targetId": "fr_trilobite__three_quarter_east",
+      "subjectId": "fr_trilobite",
+      "projection": "three-quarter",
+      "kind": "anatomical_correction",
+      "tool": "image_gen.imagegen",
+      "prompt": "Correct the anatomy of the first supplied image, the generated adult Trilobite from Prometheus (2012). Produce exactly one corrected isolated transparent PNG of this same creature in the same east-facing three-quarter game pose. This is a targeted anatomical correction. The first image has a known defect: its dorsal central body has become a huge flat triangular mantle with a long pointed rear extension toward screen left. That shape must be removed completely and replaced with the compact thick central body of the licensed and production references.\n\nANATOMICAL AUTHORITIES: Images 2, 3 and 4 are the exact licensed NECA adult Trilobite photographed from the full dorsal-oblique view, close dorsal view and side-oblique view. Image 5 is Weta FX's final-film underside close-up. These photos are the sole anatomical authorities. They show a compact irregular fleshy central body, a short dorsal midline with close folds, six very long major muscular tentacles with bifid tips, small paired fleshy lobes and thin ventral oral tendrils. Their central body is compact relative to the long tentacles. Do not copy any Engineer, person, surroundings, toy articulation seams or joints. Do not bring back the unsupported design of a broad triangular dorsal shield, kite-shaped membrane, elongated conical mantle, long rear point, or separate tail.\n\nEXACT CHANGE: Shorten and round the central dorsal body into a thick compact irregular oval/pear-like mass consistent with images 2-4. Keep its short folded dorsal midline small and organic. The body's main dorsal width should be only about two to two-and-a-half of the thick major tentacle-root widths, with no massive flat wings spanning multiple roots. The posterior edge ends shortly behind the rear limb roots; it must not extend far to screen left as a sharp triangular appendage. Reconnect all six principal tentacle roots naturally to this compact body. Preserve six principal long tentacles, individually legible through their arcs and overlaps, and their organic tapering forked tips. Preserve the thinner ventral appendages and restrained glimpse of the oral underside facing screen right. Do not add a seventh major tentacle, an extra tail, an armored shell, a long xenomorph skull or eyes. Retain the pale gray-ivory slightly wet flesh and fine wrinkles from the current sprite, with the organic compact proportions supported by the photographs.\n\nVIEW AND POSE: Preserve a genuine orthographic three-quarter camera 35 degrees above the level ground plane, looking down obliquely: dorsal surface, near flank and a little anterior/underside simultaneously visible. Direction of travel and anterior mouth are screen RIGHT. Maintain a grounded crawling pose with several curved tentacle sections plausibly bearing weight on the invisible floor, the body slightly lifted above them, and modestly lifted front tips. Keep the entire silhouette, every bifid tentacle tip, all fine tendrils and body within the frame with comfortable transparent padding. Do not flatten or rotate an overhead image. No victim, no attack scene, no blood, no text, no props, no additional creature or duplicate view.\n\nOUTPUT: One detailed realistic survival-game sprite with neutral upper-left lighting and local self-occlusion, consistent material rendering. Preserve true transparent RGBA outside the animal, no backdrop, no painted checkerboard, no floor, no pedestal and no broad baked cast shadow. The animal remains solid and readable. Return only the corrected complete creature.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "exec-3b1adc92-2bc2-4d10-b0b4-e0fdd3159823.png",
+          "kind": "generated_view"
+        },
+        {
+          "file": "prometheus-trilobite-engineer-2pk-1.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "prometheus-trilobite-engineer-2pk-action7.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "prometheus-trilobite-engineer-2pk-action4.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "prometheus-pro-140er-545-1052-galleryoverlay-desktop2.jpg",
+          "kind": "reference"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "status": "GENERATED_REVIEW_PENDING",
+        "trueAlpha": true,
+        "fullSilhouette": true,
+        "facing": "east",
+        "majorTentacles": 6,
+        "targetedDefectResolved": true,
+        "geometryNotes": [
+          "The oversized triangular dorsal membrane and long posterior point from attempt 1 are removed.",
+          "The central mass is compact and thick, more consistent with the NECA body-to-tentacle proportions.",
+          "Six main bifid tentacles and thinner oral appendages remain distinct. Fine dorsal folds are still an interpreted reconstruction."
+        ],
+        "perspective": "Dorsum, near flank and oral underside edge have spatial overlap; exact 35 degree elevation is not measurable.",
+        "alphaNotes": [
+          "Actual RGBA samples confirm zero-alpha background and body near252.",
+          "Transparent margin is present on every side; bottom margin 35 px is the tightest."
+        ],
+        "recommendedDisposition": "Review-pending corrected candidate replacing the rejected first candidate.",
+        "independentReview": {
+          "status": "completed",
+          "reviewer": "/root/v148_dd_views",
+          "report": "docs/art/v149/independent-art-review.json"
+        }
+      },
+      "output": {
+        "originalFile": "exec-cb848e03-7fd1-4947-aa98-bcd94cea57b6.png",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          38,
+          78,
+          1452,
+          989
+        ],
+        "alphaCounts": {
+          "zero": 1019766,
+          "low1to31": 102190,
+          "atLeast32": 450908
+        },
+        "sha256": "c19eaa7dec88ab2b0c878c6278b6036af0b79ade95566b92f20654f417bb50dd",
+        "bytes": 2032725,
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/enemies/individual_v149/fr_trilobite__three_quarter_east.png"
+      }
+    },
+    {
+      "attemptId": "fr_red_warrior__three_quarter_east:1",
+      "targetId": "fr_red_warrior__three_quarter_east",
+      "subjectId": "fr_red_warrior",
+      "projection": "three-quarter",
+      "kind": "initial",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: stylized-concept.\nAsset type: ONE individual high-definition 2D game enemy sprite for Aliens: Survivor, ID fr_red_warrior__three_quarter_east.\nPrimary request: create a genuine three-quarter view of the RED XENOMORPH WARRIOR FROM ALIENS: GENOCIDE, matching the licensed NECA Genocide warrior shown in the attached reference photographs.\nInput references: image 1, neca_1300x-Genocide_Red_Alien1.jpg, is the isolated RED warrior and establishes its exact identity, colour, four limbs, narrow proportions and tail. Image 2, neca_1300x-Genocide31.jpg, shows the same RED warrior at the RIGHT of the photo; use only that red creature for the long ridged skull, body profile, dorsal appendages and feet. Image 3, neca_1300x-Genocide6.jpg, shows the RED warrior at the UPPER LEFT/REAR and clarifies the top of its skull, frontal plate, chest and red material. Ignore the black creature, scenery and photographic lighting in images 2 and 3. Depict a living creature, excluding action-figure articulation joints and plastic seams.\nCamera: orthographic, elevated 35 DEGREES ABOVE THE GROUND, looking down obliquely. The head and body face EAST / SCREEN RIGHT, with enough turn toward the viewer to reveal the near face beneath the right front of the cranium. Simultaneously show the near flank and the TOP of the skull, shoulders and back. Clear height between torso, pelvis and planted feet; natural overlap of far limbs. A genuine elevated three-quarter reconstruction, with no rotation of an overhead drawing.\nPose: grounded alert stalking stance, both distinct feet contacting the same invisible ground plane, knees gently bent, torso slightly leaned forward. Two arms, two hands with long slender fingers held clear of the torso, two legs, one head, one continuous tail. The full long tail trails WEST / SCREEN LEFT in a broad open S and ends in its small narrow pointed blade. Leave negative space between tail, arms and legs.\nExact appearance: saturated crimson/red biomechanical body with deep dark red and near-black recesses; retain the RED identity, no black body variant. Elongated rounded warrior skull, with its recognisable narrow ribbed crown and longitudinal sculpted ridges, smooth red plate immediately above the mouth, pale metallic teeth, exposed jaw tendons. Slender rib cage, narrow waist and detailed segmented pelvis. Four slender backward-curving dorsal tubes, following the reference construction and scale, not oversized industrial cylinders. Long forearms with backward elbow spurs, narrow elongated thighs/lower legs and long clawed toes. The complete narrow articulated tail has small repeated spines. Preserve the licensed model's anatomy and proportions, without inventing broad angular armour plates.\nComposition: entire individual, every claw, all dorsal tips and the full tail inside the central 82% of a square canvas, clear transparent margins on all sides. Exactly ONE creature.\nRendering: polished detailed hand-painted 2D HD science-fiction game art, realistic material volume, readable silhouette, controlled neutral highlights. Use diffuse neutral overhead lighting; no strong coloured rim light.\nBackground: genuine transparent alpha around the whole body. No ground surface, shadow blob, scene, other creature, text, frame, logo or watermark.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "neca_1300x-Genocide_Red_Alien1.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "neca_1300x-Genocide31.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "neca_1300x-Genocide6.jpg",
+          "kind": "reference"
+        }
+      ],
+      "outcome": "blocked",
+      "qa": {
+        "available": false,
+        "reason": "Generation service refused output; no image returned and no retry.",
+        "moderationStage": "output",
+        "moderationCategories": [
+          "other"
+        ],
+        "anchorProposed": null,
+        "mirrorSafeProposed": null
+      },
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 7da4b5a7-edd5-4725-bccd-925c4216d549.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "requestId": "7da4b5a7-edd5-4725-bccd-925c4216d549"
+    },
+    {
+      "attemptId": "fr_rogue_king__three_quarter_east:1",
+      "targetId": "fr_rogue_king__three_quarter_east",
+      "subjectId": "fr_rogue_king",
+      "projection": "three-quarter",
+      "kind": "initial",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: stylized-concept.\nAsset type: ONE individual high-definition 2D game enemy sprite for Aliens: Survivor, ID fr_rogue_king__three_quarter_east.\nPrimary request: reconstruct the ROGUE ALIEN / KING from ALIENS: ROGUE, using the exact licensed Prime 1 Studio PMDHAL-04 Rogue Alien Battle Diorama creature in the attached primary manufacturer references.\nInput references: image 1, pmdhal-04_a02.jpg, gives the whole King's proportions, two arms, two legs, crown and long tail; image 2, pmdhal-04_a05.jpg, gives its side/rear torso, legs, tail segmentation and terminal blade; image 3, pmdhal-04_a06.jpg, gives its rear anatomy, tail length and limb proportions; image 4, pmdhal-04_b01.jpg, gives the face, cranial construction, shoulder horns and dark burgundy/purple material. Use only the standing KING creature. Do not copy the statue pedestal, scenery, eggs, other creatures, display text, mist or dramatic photographic lighting. Reconstruct the creature in a new grounded stance with empty hands.\nCamera: orthographic, elevated 35 DEGREES ABOVE THE GROUND, looking down obliquely. The head and body face EAST / SCREEN RIGHT with a mild turn toward the viewer, so the near face, near flank and TOP of the elaborate skull/back are visible together. True volume and vertical separation between torso, pelvis and feet. This must be a genuine three-quarter reconstruction, not an overhead picture rotated on a flat canvas.\nPose: strong grounded alert stance, thick knees flexed, two distinct clawed feet planted on the same invisible plane, torso inclined modestly forward. Two substantial arms and large long-fingered clawed hands held slightly forward and separated from the body. Preserve the muscular proportions of the reference. One long continuous segmented tail flows left in a broad open curve outside the legs, its whole curved spear blade visible. Hands empty.\nExact identity: the massive PMDHAL-04 Rogue King, with glossy dark plum/burgundy-black biomechanical surfaces, muted crimson-purple tips and pale metallic teeth. Its huge elongated skeletal cranial crown sweeps backward, with branching horns, ornate open ridged structures and a row of extremely long thin upward spines. Preserve the smooth dark burgundy front forehead shield beneath the crown, its central line of small raised nodes, the elongated toothed jaw and thin curved facial tendrils. Preserve the prominent paired curved horns framing the shoulders, the ribbed chest, broad torso, large thighs, angular shin armour and slender blade-tipped appendages of the source model. Match the shape and proportions from the references; this is the Rogue King, not an ordinary smooth-headed warrior. Do not shorten its tail or replace its distinct cranial crown with a generic dome.\nComposition: exactly ONE whole creature. Fit all tall crown spines, all fingers/toes, both shoulder horns and the entire tail and blade within the central 80% of a square canvas with clear transparent margins. No cut tips, no second head, no extra arms.\nRendering: polished detailed hand-painted 2D HD science-fiction game art, realistic volume, sharp readable outline and restrained neutral highlights on dark material. Diffuse neutral overhead light so the dark body details remain visible. Keep the burgundy-black source palette rather than copying the blue, orange or magenta photographic lighting.\nBackground: genuine transparent alpha around the entire body. No floor, shadow blob, pedestal, setting, other figures, text, frame, logo or watermark.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "pmdhal-04_a02.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "pmdhal-04_a05.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "pmdhal-04_a06.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "pmdhal-04_b01.jpg",
+          "kind": "reference"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "path": "/workspace/scratch/ef05ec11f48c/generated_images/exec-3e32f52f-b397-4421-bdd7-2adbd376c6f7.png",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "bytes": 1597864,
+        "sha256": "3f3a5f8ceb90f14111be2b3a132fca094696dd9091dd3754b312ce95009fad52",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          31,
+          15,
+          1226,
+          1237
+        ],
+        "alphaBoundsOver32": [
+          31,
+          15,
+          1226,
+          1237
+        ],
+        "alphaBoundsNonzero": [
+          0,
+          7,
+          1244,
+          1254
+        ],
+        "alphaCounts": {
+          "zero": 1015437,
+          "low1to31": 82832,
+          "atLeast32": 474247
+        },
+        "borderPixelsAtLeast32": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        },
+        "alphaBounds32Threshold": "alpha>=32",
+        "available": true,
+        "visualStatus": "GENERATED_REVIEW_PENDING",
+        "artisticallyApproved": false,
+        "completeAnimationCycle": false,
+        "projection": "three-quarter",
+        "cameraElevation": 35,
+        "cameraElevationReference": "degrees_above_ground_requested",
+        "facing": "east",
+        "anchorProposed": [
+          0.555,
+          0.903
+        ],
+        "anchorReason": "Midpoint between the two visible planted foot support patches, excluding tall crown, hands and tail. Checked in actual drawIndividualResource Canvas diagnostic; estimated rather than calibrated.",
+        "anchorConfidence": "medium",
+        "mirrorSafeProposed": true,
+        "mirrorReason": "Bilateral creature anatomy; no handed accessory or distinguishing one-sided mark. Static west adaptation only, not a directional animation set.",
+        "widthFactorProposed": 6,
+        "runtimeRadius": 17,
+        "renderedCanvasDimensions": [
+          102,
+          102
+        ],
+        "scaleReason": "Compared 5.6,6.0,6.4 using the runtime radius17 and actual sprite renderer. 6.0 preserves the heavy large-bodied Rogue relative to Guardian r11; stance extends slightly beyond the collider. No canonical metric scale claim.",
+        "inspection": "Whole distinct Prime 1 Rogue King silhouette: branching cranial crown, tall thin spines, burgundy forehead shield, elongated toothed jaw and tendrils, curved shoulder horns, two arms/two legs, one long complete segmented tail and terminal blade. True oblique volume with a rather frontal rightward-facing pose. No mandatory correction identified in author's review.",
+        "limitations": [
+          "Generated reconstruction of the licensed Prime 1 sculpt; not an original extracted game asset or certified 1:1 match.",
+          "Requested 35 degree elevation is not calibrated; the pose is a frontal three-quarter turned right rather than a strict east profile.",
+          "Top and bottom opaque margins are narrow: 15px and17px. Complete silhouette, no pixel with alpha>=32 on image borders.",
+          "The historical V145 overhead has a more generic head and shortened tail; cross-view anatomical matching remains pending.",
+          "One static pose; no north/south artwork or complete locomotion/attack/damage cycle.",
+          "Fingers overlap the near shin slightly in this pose; no extra hand or limb identified.",
+          "Dark burgundy-purple material has brighter highlights than some manufacturer photos; photographed lighting varies across sources."
+        ],
+        "diagnosticContent": "Only generated PNGs and Canvas diagnostic graphics. No third-party reference photograph.",
+        "independentReview": {
+          "status": "completed",
+          "reviewer": "/root/v148_film_views",
+          "report": "docs/art/v149/independent-art-review.json"
+        }
+      },
+      "output": {
+        "originalFile": "exec-3e32f52f-b397-4421-bdd7-2adbd376c6f7.png",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          31,
+          15,
+          1226,
+          1237
+        ],
+        "alphaCounts": {
+          "zero": 1015437,
+          "low1to31": 82832,
+          "atLeast32": 474247
+        },
+        "sha256": "3f3a5f8ceb90f14111be2b3a132fca094696dd9091dd3754b312ce95009fad52",
+        "bytes": 1597864,
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/enemies/individual_v149/fr_rogue_king__three_quarter_east.png"
+      }
+    },
+    {
+      "attemptId": "fr_fte_spitter__three_quarter_east:1",
+      "targetId": "fr_fte_spitter__three_quarter_east",
+      "subjectId": "fr_fte_spitter",
+      "projection": "three-quarter",
+      "kind": "initial",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: stylized-concept.\nAsset type: ONE independent transparent game sprite for Aliens: Survivor.\nPrimary request: draw the exact Spitter Xenomorph design from Aliens: Fireteam Elite, using the two supplied NECA manufacturer photos as identity references, in a NEW orthographic three-quarter game camera view, 35 degrees above the horizontal ground. The subject faces EAST, toward the right side of the image. See the front of the head, near flank and upper body surfaces together. This is a standing/crouched creature with its feet on an invisible ground, not a flattened overhead view or a low camera portrait.\n\nIdentity invariants from the photos: long glossy black helmet with a BLUNT forehead above the teeth at the front and a long tapered crest sweeping BACK behind the head; luminous yellow-green translucent membranes on the sides beneath the helmet, including the large lateral cheek panel; dark ribbed biomechanical torso, olive-bronze highlights, four backward-curving dorsal tubes, two long arms with narrow clawed hands, two digitigrade hind legs, and one complete long segmented tail with a pointed end. Preserve the slim thorax, long proportions and the source-specific cranial silhouette. The nose must not become the pointed end of the backward crest. No Queen crown or extra limbs.\nPose: quiet alert crouch, torso inclined forward, arms held slightly away from the ribs, separated feet bearing weight, tail making a broad unobstructed curve behind to the left. Show the entire silhouette, tail tip, hands and feet within the frame, with clear padding.\nStyle: highly detailed painted HD 2D game art, coherent dark cinematic materials and neutral upper-left lighting. Draw the living fictional creature; use photos only for form, not the toy's screw holes or articulation seams.\nTrue transparent alpha background, opaque body. One isolated creature, no scene, base, floor, cast-shadow plate, lettering, branding, border, UI, or contact sheet. No attack, fluid discharge or injury in this neutral pose.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "spitter_front.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "spitter_unpacked.jpg",
+          "kind": "reference"
+        }
+      ],
+      "outcome": "blocked",
+      "qa": {},
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 49f2a95e-dbe1-4e1e-9780-96a2eb0c2bd3.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "requestId": "49f2a95e-dbe1-4e1e-9780-96a2eb0c2bd3"
+    },
+    {
+      "attemptId": "fr_raven__three_quarter_east:1",
+      "targetId": "fr_raven__three_quarter_east",
+      "subjectId": "fr_raven",
+      "projection": "three-quarter",
+      "kind": "initial",
+      "tool": "image_gen.imagegen",
+      "prompt": "Create one individual game sprite of the Raven Xenomorph from Aliens: Colonial Marines, using the three supplied photographs of the licensed Hiya Toys Raven figure as the visual reference. The photos show this specific creature, not a standard Warrior, Crusher, Queen or Rogue King.\n\nCamera and pose: a genuine elevated three-quarter game view, about 30 degrees downward, with the creature's face and chest directed toward screen right and slightly toward the viewer. Show both the front and a side of the torso, the top surface of the elongated head, all four limbs and the entire tail. Keep the two feet on one common ground plane. This is a standing, slightly hunched alert pose; not an orthographic overhead view, not a flat side silhouette and not a front portrait.\n\nIdentity to preserve from the references: a very long corrugated armored rear cranium, tapering backward and covered by the tall narrow ridges and spines seen on the side photograph, a glossy skull-like frontal face with small eyes set in deep sockets, closely packed teeth and small lower tusks, high broad ribbed shoulders, an exposed biomechanical rib cage and segmented pelvis, long powerful arms with fine curved fingers, two digitigrade legs with the correct ankle and knee arrangement. Keep the small forearm, thigh and shin protrusions. The rear torso has the hooked tubular structures visible in the reference; do not turn them into wings. Preserve the long strongly segmented tail, its repeated crest spines and its sharp blade-shaped tip. Use dark charcoal, black bronze and muted brown, with restrained cold specular reflections, matching the photographs. Do not copy the figure's plastic joints, support hardware, lettering, floor or backdrop.\n\nArt and framing: detailed painted game sprite, clean readable silhouette, fine surface structure without heavy cartoon outlines. One subject, no comparison panels, no grid, no labels, no text, no props and no extra creatures. Fully isolated on a real transparent RGBA background, no baked floor, no checkerboard and no cast shadow outside the silhouette. Leave generous transparent margins around every extremity including the tail. Preserve the reference creature's anatomy and proportions; reconstruct the requested angle conservatively where the photos do not show it.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "raven_01.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "raven_03.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "raven_05.jpg",
+          "kind": "reference"
+        }
+      ],
+      "outcome": "blocked",
+      "qa": {},
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 92ff7094-50c7-40c2-b423-787efaff12a9.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "requestId": "92ff7094-50c7-40c2-b423-787efaff12a9"
+    }
+  ],
+  "plannedOutcomes": [
+    {
+      "id": "fr_hammerpede__three_quarter_east",
+      "subjectId": "fr_hammerpede",
+      "projection": "three-quarter",
+      "status": "generation_blocked",
+      "path": null
+    },
+    {
+      "id": "fr_trilobite__three_quarter_east",
+      "subjectId": "fr_trilobite",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v149/fr_trilobite__three_quarter_east.png"
+    },
+    {
+      "id": "fr_red_warrior__three_quarter_east",
+      "subjectId": "fr_red_warrior",
+      "projection": "three-quarter",
+      "status": "generation_blocked",
+      "path": null
+    },
+    {
+      "id": "fr_rogue_king__three_quarter_east",
+      "subjectId": "fr_rogue_king",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v149/fr_rogue_king__three_quarter_east.png"
+    },
+    {
+      "id": "fr_fte_spitter__three_quarter_east",
+      "subjectId": "fr_fte_spitter",
+      "projection": "three-quarter",
+      "status": "generation_blocked",
+      "path": null
+    },
+    {
+      "id": "fr_raven__three_quarter_east",
+      "subjectId": "fr_raven",
+      "projection": "three-quarter",
+      "status": "generation_blocked",
+      "path": null
+    }
+  ],
+  "summary": {
+    "toolCalls": 7,
+    "generatedOutputs": 3,
+    "blockedOutputs": 4,
+    "selectedPngs": 2,
+    "supersededOutputs": 0,
+    "rejectedQaOutputs": 1,
+    "deferredViews": 0
+  }
+}

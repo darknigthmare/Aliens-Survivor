@@ -136,10 +136,10 @@ export function drawFranchiseEnemy(ctx, e, target, tick, options = NO_OVERRIDES)
   const projection = options.projection ?? contextProjection(ctx);
   const individual = () => drawIndividualSprite(ctx,spriteId,{x:e.x,y:e.y,radius:r,heading:a,projection});
   const film = () => frames && drawUpright(ctx,e.x,e.y,() => drawFilmCreature(ctx,e,tick,frames,creatureId,{width:r*7,heading:a,reduced:refreshFieldSettings()}));
-  // Select a real authored view first. Old film cycles remain a useful oblique
-  // fallback. A missing oblique view never rotates a dorsal PNG into a fake view.
-  const painted = (options.frames ? film() : individual()) || film() ||
-    (projection === "topdown" && drawReusedFranchiseSprite(ctx,spriteId,e,tick,a,r));
+  // Keep the historical topdown cycles ahead of their static registry previews.
+  // Explicit film frames still take priority. Oblique views never reuse a dorsal cycle.
+  const reused = () => projection === "topdown" && drawReusedFranchiseSprite(ctx,spriteId,e,tick,a,r);
+  const painted = options.frames ? film() || reused() : reused() || individual() || film();
   if (!painted) {
     ctx.translate(e.x, e.y); ctx.rotate(a); ctx.lineWidth = 1.5;
     (SHAPES[L.shape] ?? CASTE_SHAPES[L.shape] ?? SHAPES.xeno)(ctx, r, L, tick + (e.id ?? 0) * 7);

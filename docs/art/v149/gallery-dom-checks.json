@@ -1,0 +1,73 @@
+{
+  "method": "Actual galerie-individuels.mjs, DOM interface fixture and native Canvas with real local PNG decoding",
+  "scope": "Retained V149 entries only: batch/view/category controls, same-subject switching when a paired view exists, safe mirror, coverage text, file links, dimensions and native preview rendering. No browser layout, HTTP/network or CSS validation.",
+  "selectedIds": [
+    "fr_trilobite__three_quarter_east",
+    "fr_rogue_king__three_quarter_east"
+  ],
+  "catalog": "170 entrées · 159 fichiers · 162 sujets",
+  "boardDimensions": [
+    1280,
+    564
+  ],
+  "results": [
+    {
+      "id": "fr_trilobite__three_quarter_east",
+      "width": 620,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "path": "assets/enemies/individual_v149/fr_trilobite__three_quarter_east.png",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_rogue_king__three_quarter_east",
+      "width": 620,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "path": "assets/enemies/individual_v149/fr_rogue_king__three_quarter_east.png",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_trilobite__three_quarter_east",
+      "width": 350,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "path": "assets/enemies/individual_v149/fr_trilobite__three_quarter_east.png",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_rogue_king__three_quarter_east",
+      "width": 350,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "path": "assets/enemies/individual_v149/fr_rogue_king__three_quarter_east.png",
+      "projection": "three-quarter"
+    }
+  ],
+  "emptyFilter": {
+    "tested": true,
+    "category": "hero",
+    "clearsOldLink": true
+  },
+  "sameSubjectSwitch": {
+    "tested": true,
+    "subject": "fr_trilobite",
+    "from": "fr_trilobite",
+    "to": "fr_trilobite__three_quarter_east"
+  },
+  "missingView": {
+    "tested": false,
+    "reason": "Every retained V149 subject has both runtime views; no unrelated subject substituted."
+  },
+  "browserStatus": "NOT_RUN: this script does not use a browser. Native Canvas/DOM checks do not certify browser layout or gameplay.",
+  "preview": "gallery-oblique.png",
+  "passed": true
+}

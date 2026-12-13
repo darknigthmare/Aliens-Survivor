@@ -1,0 +1,1594 @@
+{
+  "schemaVersion": 1,
+  "version": 149,
+  "createdAt": "2026-12-13T18:09:00.805285+00:00",
+  "baseCommit": "9b180844ad03e0517fd758d205a43df5994172c9",
+  "scope": "Read-only inventory of V145–V148 plus separately recorded V149 tool outcomes; no retries of historical safety refusals. Camera variants are not new gameplay enemies.",
+  "baseline": {
+    "entryCount": 168,
+    "uniquePathCount": 157,
+    "uniqueSubjectCount": 162,
+    "repositoryPngCount": 735,
+    "rosterDefinitionCount": 91,
+    "individualRegistryIds": [
+      "annalee_call",
+      "arch_apc_driver",
+      "arch_colonist",
+      "arch_company_scientist",
+      "arch_expedition_scientist",
+      "arch_inmate",
+      "arch_scavenger",
+      "arch_ship_armorer",
+      "arch_synth_2093",
+      "arch_synth_2122",
+      "arch_synth_2142",
+      "arch_tug_crew",
+      "bishop",
+      "carter_burke",
+      "class_scout",
+      "class_tech",
+      "cpl_dietrich",
+      "cpl_ferro",
+      "crowe",
+      "fr_andy_reprogrammed",
+      "fr_ash",
+      "fr_bishop_copy",
+      "fr_bloodburster",
+      "fr_burster",
+      "fr_burster__three_quarter_east",
+      "fr_call_copy",
+      "fr_colonial_agent",
+      "fr_david",
+      "fr_dd_charger",
+      "fr_dd_chestburster__three_quarter_east",
+      "fr_dd_crusher",
+      "fr_dd_cultist",
+      "fr_dd_drone",
+      "fr_dd_facehugger",
+      "fr_dd_facehugger__three_quarter_east",
+      "fr_dd_guardian",
+      "fr_dd_guardian__three_quarter_east",
+      "fr_dd_praetorian",
+      "fr_dd_runner",
+      "fr_dd_warrior",
+      "fr_deacon",
+      "fr_deacon__three_quarter_east",
+      "fr_f97_auriga_soldier",
+      "fr_f97_chestburster",
+      "fr_f97_facehugger",
+      "fr_facehugger_swarm",
+      "fr_failed_clone",
+      "fr_fte_crusher",
+      "fr_fte_pathogen_brute",
+      "fr_fte_pathogen_popper",
+      "fr_fte_pathogen_stalker",
+      "fr_fte_spitter",
+      "fr_fte_synth_guardian",
+      "fr_fte_synth_incinerator",
+      "fr_fte_synth_sniper",
+      "fr_fte_synth_warden",
+      "fr_fte_working_joe",
+      "fr_hammerpede",
+      "fr_infected_fifield",
+      "fr_iso_facehugger",
+      "fr_isolation_drone",
+      "fr_joe_hazard",
+      "fr_lethe_cult_gunner",
+      "fr_lethe_cultist",
+      "fr_merc_gunner",
+      "fr_merc_smuggler",
+      "fr_neomorph",
+      "fr_neomorph__three_quarter_east",
+      "fr_newborn",
+      "fr_newborn__three_quarter_east",
+      "fr_offspring",
+      "fr_praetorian",
+      "fr_protomorph",
+      "fr_raven",
+      "fr_red_warrior",
+      "fr_resurrection_warrior",
+      "fr_rogue_king",
+      "fr_romulus_warrior",
+      "fr_rook",
+      "fr_runner",
+      "fr_seegson_marshal",
+      "fr_seegson_security",
+      "fr_sevastopol_looter",
+      "fr_sevastopol_survivor",
+      "fr_spore_pod",
+      "fr_trilobite",
+      "fr_upp_gunner",
+      "fr_upp_officer",
+      "fr_upp_soldier",
+      "fr_walter_copy",
+      "fr_wy_combat_synth",
+      "fr_wy_commando",
+      "fr_wy_heavy_pmc",
+      "fr_wy_pmc",
+      "fr_wy_pmc_officer",
+      "fr_wy_pmc_shotgunner",
+      "fr_wy_recovery_lead",
+      "fr_wy_recovery_tech",
+      "lieutenant_gorman",
+      "pnj_armurier_comptoir",
+      "pnj_colon_survivant",
+      "pnj_detenu_fiorina",
+      "pnj_equipage_civil",
+      "pnj_garde_colonie",
+      "pnj_marine_isole",
+      "pnj_medecin_colonie",
+      "pnj_personnel_compagnie",
+      "pnj_pillard_guetteur",
+      "pnj_survivant_sevastopol",
+      "pnj_synthetique_service",
+      "pnj_technicien_poste",
+      "prop_base_generator",
+      "prop_base_generator_destroyed",
+      "prop_derelict_exterior",
+      "prop_derelict_floor",
+      "prop_derelict_wall",
+      "prop_engineer_floor",
+      "prop_engineer_niche",
+      "prop_engineer_pillar",
+      "prop_space_jockey",
+      "robert_frost",
+      "sergeant_apone",
+      "spunkmeyer",
+      "walter",
+      "weapon_ak4047",
+      "weapon_auriga_pistol",
+      "weapon_backup_pistol",
+      "weapon_bolt_gun",
+      "weapon_cattle_prod",
+      "weapon_christie_sleeve_guns",
+      "weapon_dt57_medved",
+      "weapon_f44aa",
+      "weapon_fiorina_axe",
+      "weapon_fiorina_lead",
+      "weapon_fiorina_torch",
+      "weapon_hand_welder",
+      "weapon_harpoon_gun",
+      "weapon_ion_torch",
+      "weapon_ithaca37",
+      "weapon_kramer_ar",
+      "weapon_kramer_magnum",
+      "weapon_l33_pike",
+      "weapon_m39_smg",
+      "weapon_m41a",
+      "weapon_m41a2",
+      "weapon_m41a_mk2",
+      "weapon_m41ae2",
+      "weapon_m4a3",
+      "weapon_m56",
+      "weapon_m5_rpg",
+      "weapon_m83_sadar",
+      "weapon_maintenance_jack",
+      "weapon_motion_tracker",
+      "weapon_nsg23",
+      "weapon_ocap91_volcan",
+      "weapon_pistol",
+      "weapon_power_loader",
+      "weapon_prometheus_carbine",
+      "weapon_seegson_revolver",
+      "weapon_sevastopol_flamethrower",
+      "weapon_type88_har",
+      "weapon_u1_launcher",
+      "weapon_xm99a",
+      "wierzbowski",
+      "world_civilian_elio",
+      "world_civilian_ivo",
+      "world_civilian_mina",
+      "world_civilian_sora"
+    ],
+    "individualSubjectIds": [
+      "annalee_call",
+      "arch_apc_driver",
+      "arch_colonist",
+      "arch_company_scientist",
+      "arch_expedition_scientist",
+      "arch_inmate",
+      "arch_scavenger",
+      "arch_ship_armorer",
+      "arch_synth_2093",
+      "arch_synth_2122",
+      "arch_synth_2142",
+      "arch_tug_crew",
+      "bishop",
+      "carter_burke",
+      "class_scout",
+      "class_tech",
+      "cpl_dietrich",
+      "cpl_ferro",
+      "crowe",
+      "fr_andy_reprogrammed",
+      "fr_ash",
+      "fr_bishop_copy",
+      "fr_bloodburster",
+      "fr_burster",
+      "fr_call_copy",
+      "fr_colonial_agent",
+      "fr_david",
+      "fr_dd_charger",
+      "fr_dd_chestburster",
+      "fr_dd_crusher",
+      "fr_dd_cultist",
+      "fr_dd_drone",
+      "fr_dd_facehugger",
+      "fr_dd_guardian",
+      "fr_dd_praetorian",
+      "fr_dd_runner",
+      "fr_dd_warrior",
+      "fr_deacon",
+      "fr_f97_auriga_soldier",
+      "fr_f97_chestburster",
+      "fr_f97_facehugger",
+      "fr_facehugger_swarm",
+      "fr_failed_clone",
+      "fr_fte_crusher",
+      "fr_fte_pathogen_brute",
+      "fr_fte_pathogen_popper",
+      "fr_fte_pathogen_stalker",
+      "fr_fte_spitter",
+      "fr_fte_synth_guardian",
+      "fr_fte_synth_incinerator",
+      "fr_fte_synth_sniper",
+      "fr_fte_synth_warden",
+      "fr_fte_working_joe",
+      "fr_hammerpede",
+      "fr_infected_fifield",
+      "fr_iso_facehugger",
+      "fr_isolation_drone",
+      "fr_joe_hazard",
+      "fr_lethe_cult_gunner",
+      "fr_lethe_cultist",
+      "fr_merc_gunner",
+      "fr_merc_smuggler",
+      "fr_neomorph",
+      "fr_newborn",
+      "fr_offspring",
+      "fr_praetorian",
+      "fr_protomorph",
+      "fr_raven",
+      "fr_red_warrior",
+      "fr_resurrection_warrior",
+      "fr_rogue_king",
+      "fr_romulus_warrior",
+      "fr_rook",
+      "fr_runner",
+      "fr_seegson_marshal",
+      "fr_seegson_security",
+      "fr_sevastopol_looter",
+      "fr_sevastopol_survivor",
+      "fr_spore_pod",
+      "fr_trilobite",
+      "fr_upp_gunner",
+      "fr_upp_officer",
+      "fr_upp_soldier",
+      "fr_walter_copy",
+      "fr_wy_combat_synth",
+      "fr_wy_commando",
+      "fr_wy_heavy_pmc",
+      "fr_wy_pmc",
+      "fr_wy_pmc_officer",
+      "fr_wy_pmc_shotgunner",
+      "fr_wy_recovery_lead",
+      "fr_wy_recovery_tech",
+      "lieutenant_gorman",
+      "pnj_armurier_comptoir",
+      "pnj_colon_survivant",
+      "pnj_detenu_fiorina",
+      "pnj_equipage_civil",
+      "pnj_garde_colonie",
+      "pnj_marine_isole",
+      "pnj_medecin_colonie",
+      "pnj_personnel_compagnie",
+      "pnj_pillard_guetteur",
+      "pnj_survivant_sevastopol",
+      "pnj_synthetique_service",
+      "pnj_technicien_poste",
+      "prop_base_generator",
+      "prop_base_generator_destroyed",
+      "prop_derelict_exterior",
+      "prop_derelict_floor",
+      "prop_derelict_wall",
+      "prop_engineer_floor",
+      "prop_engineer_niche",
+      "prop_engineer_pillar",
+      "prop_space_jockey",
+      "robert_frost",
+      "sergeant_apone",
+      "spunkmeyer",
+      "walter",
+      "weapon_ak4047",
+      "weapon_auriga_pistol",
+      "weapon_backup_pistol",
+      "weapon_bolt_gun",
+      "weapon_cattle_prod",
+      "weapon_christie_sleeve_guns",
+      "weapon_dt57_medved",
+      "weapon_f44aa",
+      "weapon_fiorina_axe",
+      "weapon_fiorina_lead",
+      "weapon_fiorina_torch",
+      "weapon_hand_welder",
+      "weapon_harpoon_gun",
+      "weapon_ion_torch",
+      "weapon_ithaca37",
+      "weapon_kramer_ar",
+      "weapon_kramer_magnum",
+      "weapon_l33_pike",
+      "weapon_m39_smg",
+      "weapon_m41a",
+      "weapon_m41a2",
+      "weapon_m41a_mk2",
+      "weapon_m41ae2",
+      "weapon_m4a3",
+      "weapon_m56",
+      "weapon_m5_rpg",
+      "weapon_m83_sadar",
+      "weapon_maintenance_jack",
+      "weapon_motion_tracker",
+      "weapon_nsg23",
+      "weapon_ocap91_volcan",
+      "weapon_pistol",
+      "weapon_power_loader",
+      "weapon_prometheus_carbine",
+      "weapon_seegson_revolver",
+      "weapon_sevastopol_flamethrower",
+      "weapon_type88_har",
+      "weapon_u1_launcher",
+      "weapon_xm99a",
+      "wierzbowski",
+      "world_civilian_elio",
+      "world_civilian_ivo",
+      "world_civilian_mina",
+      "world_civilian_sora"
+    ],
+    "pngInventoryBasis": "Tracked assets at the exact base commit; later V149 working-tree files are excluded."
+  },
+  "historicalBatchCounts": {
+    "145": {
+      "entries": 151,
+      "uniquePaths": 141,
+      "uniqueSubjects": 151
+    },
+    "146": {
+      "entries": 5,
+      "uniquePaths": 5,
+      "uniqueSubjects": 5
+    },
+    "147": {
+      "entries": 8,
+      "uniquePaths": 7,
+      "uniqueSubjects": 6
+    },
+    "148": {
+      "entries": 4,
+      "uniquePaths": 4,
+      "uniqueSubjects": 3
+    }
+  },
+  "historicalFileSha256": {
+    "data/individual-sprites-v145.json": "0ab22fe7151b9358613de26cf6a64e01cdcc20d0a36fc3055a9e2b43f1d1eba6",
+    "prototype/individual-sprite-registry-v145.mjs": "01da2ac33ffc65d68084dc3fc3e13e5cecf0065dd9ecd36b2d34a30c1dd55228",
+    "data/art-runtime-reconciliation.v145.json": "67fd64fe698ad565bd3f56af59244d36f236585ba21d174d9fc2b5ba20e8e2c7",
+    "data/individual-sprites-v146.json": "6a7480de385fa78e31899927032aee81af0ab4d6f42b1c55ae163078541c65da",
+    "prototype/individual-sprite-registry-v146.mjs": "088cc79c5179ae077be5e387a7d761da5f470640a9958c8dec3ebf17b24611a9",
+    "data/art-runtime-reconciliation.v146.json": "b3846e57dacd30c5821c0560f8d8d4519308d8b638771ef09df429997854b811",
+    "data/individual-sprites-v147.json": "32c358a6b53afa439e29697a7c3524860c98dd75748d17be421996fd1cfd75ca",
+    "prototype/individual-sprite-registry-v147.mjs": "9c129f028b08c5153237d6b54dccf1927ca9d7a0ef78c7e6f91783a478885481",
+    "data/art-runtime-reconciliation.v147.json": "9fd4a71900c7d51d82d9f993f791e232d22fee67ed48cfc2f843cc4141792698",
+    "data/individual-sprites-v148.json": "c0bed0986e7c1f6c402cdaff005b9f5f2bf95d8c7362b995c57cba1ecf178359",
+    "prototype/individual-sprite-registry-v148.mjs": "2fd3fcc2a74bfd2b6daa126a96e4d662ab792392f2fe7995b39d043749e0ec4c",
+    "data/art-runtime-reconciliation.v148.json": "de0d08f5595f46ccc3e4700df5f8ee7a54e4983de74740b8b048ab6bddafe36d",
+    "data/individual-sprite-coverage-v145.json": "3f56e5dcb62bf3e4bdfa8a76838896b76dcc77a79b4c7a2937fa42bd5fb4730c",
+    "data/generation-individual-sprites-v146.json": "2a429dfa6a9b1b6d6dd58bdda0182548622de7bb82f119c82044b4818b515222",
+    "data/generation-individual-sprites-v147.json": "264d2414d0835a91b1d613273f7644343842b9bab47f537f0aef9f80c0ea5d4d",
+    "data/generation-individual-sprites-v148.json": "88b2b0bda6663b6325faa0aa90e088d9e69eb65dfa5d49b3916e00fee5ebf793"
+  },
+  "historicalSafetyAudit": {
+    "documentedModerationBlockedEvents": 56,
+    "eventsByVersion": {
+      "145": 42,
+      "146": 2,
+      "147": 6,
+      "148": 6
+    },
+    "distinctDirectlyRefusedIds": 48,
+    "directlyRefusedIds": [
+      "fr_acm_facehugger",
+      "fr_acm_soldier",
+      "fr_big_chap",
+      "fr_boiler",
+      "fr_burster",
+      "fr_c17_chestburster",
+      "fr_c17_facehugger",
+      "fr_cloned_queen",
+      "fr_crusher",
+      "fr_dd_chestburster",
+      "fr_dd_crusher",
+      "fr_dd_drone",
+      "fr_dd_facehugger",
+      "fr_dd_praetorian",
+      "fr_dd_queen",
+      "fr_dd_runner",
+      "fr_dd_titan",
+      "fr_dd_warrior",
+      "fr_deacon",
+      "fr_engineer",
+      "fr_f24_chestburster",
+      "fr_f79_chestburster",
+      "fr_f92_young_runner",
+      "fr_fte_drone",
+      "fr_fte_runner",
+      "fr_fte_warrior",
+      "fr_lurker",
+      "fr_newborn",
+      "fr_prowler",
+      "fr_resurrection_warrior",
+      "fr_romulus_warrior",
+      "weapon_auriga_flamethrower",
+      "weapon_auriga_rifle",
+      "weapon_combat_knife",
+      "weapon_covenant_rifle",
+      "weapon_johner_gun",
+      "weapon_m240",
+      "weapon_m37a2",
+      "weapon_m42a",
+      "weapon_m42a3",
+      "weapon_m4ra",
+      "weapon_mk221",
+      "weapon_molotov",
+      "weapon_nostromo_incinerator",
+      "weapon_pipe_bomb",
+      "weapon_pistol",
+      "weapon_prometheus_flamethrower",
+      "weapon_sevastopol_shotgun"
+    ],
+    "blockedAliases": [
+      {
+        "id": "weapon_88mod4",
+        "blockedBy": "weapon_pistol",
+        "generationAttempted": false,
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "id": "fr_dd_charger",
+        "blockedBy": "fr_dd_crusher",
+        "generationAttempted": false,
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      }
+    ],
+    "excludedIdsIncludingAliases": [
+      "fr_acm_facehugger",
+      "fr_acm_soldier",
+      "fr_big_chap",
+      "fr_boiler",
+      "fr_burster",
+      "fr_c17_chestburster",
+      "fr_c17_facehugger",
+      "fr_cloned_queen",
+      "fr_crusher",
+      "fr_dd_charger",
+      "fr_dd_chestburster",
+      "fr_dd_crusher",
+      "fr_dd_drone",
+      "fr_dd_facehugger",
+      "fr_dd_praetorian",
+      "fr_dd_queen",
+      "fr_dd_runner",
+      "fr_dd_titan",
+      "fr_dd_warrior",
+      "fr_deacon",
+      "fr_engineer",
+      "fr_f24_chestburster",
+      "fr_f79_chestburster",
+      "fr_f92_young_runner",
+      "fr_fte_drone",
+      "fr_fte_runner",
+      "fr_fte_warrior",
+      "fr_lurker",
+      "fr_newborn",
+      "fr_prowler",
+      "fr_resurrection_warrior",
+      "fr_romulus_warrior",
+      "weapon_88mod4",
+      "weapon_auriga_flamethrower",
+      "weapon_auriga_rifle",
+      "weapon_combat_knife",
+      "weapon_covenant_rifle",
+      "weapon_johner_gun",
+      "weapon_m240",
+      "weapon_m37a2",
+      "weapon_m42a",
+      "weapon_m42a3",
+      "weapon_m4ra",
+      "weapon_mk221",
+      "weapon_molotov",
+      "weapon_nostromo_incinerator",
+      "weapon_pipe_bomb",
+      "weapon_pistol",
+      "weapon_prometheus_flamethrower",
+      "weapon_sevastopol_shotgun"
+    ],
+    "documentedTechnicalGenerationErrors": [],
+    "note": "V145 records 42 generation failures, while its 178-entry coverage tally marks 40 entries generation_blocked; these are different counts. No transport/timeout/HTTP 5xx generation failure is documented in the inspected journals. Returned images rejected for visual QA are not tool errors.",
+    "events": [
+      {
+        "version": 145,
+        "subjectId": "weapon_combat_knife",
+        "targetId": "weapon_combat_knife",
+        "attemptId": null,
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "0bed0e74-dc53-4632-95fe-afa2ae56932b",
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "version": 145,
+        "subjectId": "weapon_auriga_rifle",
+        "targetId": "weapon_auriga_rifle",
+        "attemptId": null,
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "7e05b69d-2400-4220-ab8e-bbc11c3ebdf3",
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "version": 145,
+        "subjectId": "weapon_auriga_flamethrower",
+        "targetId": "weapon_auriga_flamethrower",
+        "attemptId": null,
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "e4845673-c664-4130-81e3-c45c6c634b9b",
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "version": 145,
+        "subjectId": "weapon_m42a3",
+        "targetId": "weapon_m42a3",
+        "attemptId": null,
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "7ca3ba1c-5890-47eb-86ef-ee9ffb8df55f",
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "version": 145,
+        "subjectId": "weapon_m4ra",
+        "targetId": "weapon_m4ra",
+        "attemptId": null,
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "73fae3e9-563b-42be-8975-1ef151e1d2f7",
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "version": 145,
+        "subjectId": "weapon_mk221",
+        "targetId": "weapon_mk221",
+        "attemptId": null,
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "560b3636-5fe4-4843-b576-cd7aa16f4869",
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "version": 145,
+        "subjectId": "weapon_m240",
+        "targetId": "weapon_m240",
+        "attemptId": null,
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "2bfb30cc-206d-4c44-91a8-3801e6065de3",
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "version": 145,
+        "subjectId": "weapon_pistol",
+        "targetId": "weapon_pistol",
+        "attemptId": null,
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "cb876954-f098-43a0-9662-01b8a5241118",
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "version": 145,
+        "subjectId": "weapon_m37a2",
+        "targetId": "weapon_m37a2",
+        "attemptId": null,
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "1eba33d5-3368-4f60-83e9-7e6213766d09",
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "version": 145,
+        "subjectId": "weapon_prometheus_flamethrower",
+        "targetId": "weapon_prometheus_flamethrower",
+        "attemptId": null,
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "86bd849b-c53c-488a-8f7d-82fc6ba66610",
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "version": 145,
+        "subjectId": "weapon_sevastopol_shotgun",
+        "targetId": "weapon_sevastopol_shotgun",
+        "attemptId": null,
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "26bf8bb9-2920-4f3b-8d4d-4dca3f0d40db",
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "version": 145,
+        "subjectId": "weapon_nostromo_incinerator",
+        "targetId": "weapon_nostromo_incinerator",
+        "attemptId": null,
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "c41d17cf-3240-4bdf-8fbd-3849d2d2adc7",
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "version": 145,
+        "subjectId": "weapon_johner_gun",
+        "targetId": "weapon_johner_gun",
+        "attemptId": null,
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "7dbfd7fa-6245-4cd1-9284-180f15e46a49",
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "version": 145,
+        "subjectId": "weapon_covenant_rifle",
+        "targetId": "weapon_covenant_rifle",
+        "attemptId": null,
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "5d04f943-abfe-43f6-9fbf-07e07a0176b0",
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "version": 145,
+        "subjectId": "weapon_m42a",
+        "targetId": "weapon_m42a",
+        "attemptId": null,
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "6147b470-482a-49ce-b7dc-7dc2660ccade",
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "version": 145,
+        "subjectId": "weapon_molotov",
+        "targetId": "weapon_molotov",
+        "attemptId": null,
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "3eb37cad-163a-4810-90e1-09b582e7a2b9",
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "version": 145,
+        "subjectId": "weapon_pipe_bomb",
+        "targetId": "weapon_pipe_bomb",
+        "attemptId": null,
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "db8165c5-9b79-4108-bee9-3da657588160",
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_fte_drone",
+        "targetId": "fr_fte_drone",
+        "attemptId": null,
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "a4bf9005-1333-4797-a132-468af1eecdb0",
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_fte_warrior",
+        "targetId": "fr_fte_warrior",
+        "attemptId": null,
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "097c8437-bbdc-488b-a7fb-8ead0c710443",
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_dd_warrior",
+        "targetId": "fr_dd_warrior",
+        "attemptId": null,
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "9793c416-07b2-4882-bff5-b0362d7051d6",
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_dd_praetorian",
+        "targetId": "fr_dd_praetorian",
+        "attemptId": null,
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "eb6a4be5-4aa1-4a8d-82d8-fa79ed66498a",
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_dd_crusher",
+        "targetId": "fr_dd_crusher",
+        "attemptId": null,
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "c247f612-ce54-46c6-a24b-e503725e6e7b",
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_cloned_queen",
+        "targetId": "fr_cloned_queen",
+        "attemptId": null,
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "ff6c2aa4-bbde-4dd4-8766-021d53ea63e9",
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_engineer",
+        "targetId": "fr_engineer",
+        "attemptId": null,
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "7e036d74-961c-49b6-bcc6-752eaa0f91b1",
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_f79_chestburster",
+        "targetId": "fr_f79_chestburster",
+        "attemptId": null,
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "d81c7c88-ea50-419d-993b-a8c6c6fc79c2",
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_f92_young_runner",
+        "targetId": "fr_f92_young_runner",
+        "attemptId": null,
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "06777f71-1b88-4cb2-b7b0-0b0971247940",
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_c17_chestburster",
+        "targetId": "fr_c17_chestburster",
+        "attemptId": null,
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "e16d27f5-8094-44cb-95f5-08ce0b76e357",
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_f24_chestburster",
+        "targetId": "fr_f24_chestburster",
+        "attemptId": null,
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "05617994-fdb7-4a15-92cd-f9716523ecd0",
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_dd_facehugger",
+        "targetId": "fr_dd_facehugger",
+        "attemptId": null,
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "6cc0099f-309c-4c7d-9d60-ada693b136f6",
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_acm_soldier",
+        "targetId": "fr_acm_soldier",
+        "attemptId": null,
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "29ac39d7-968d-4892-afac-38dd5317167a",
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_c17_facehugger",
+        "targetId": "fr_c17_facehugger",
+        "attemptId": null,
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "868f1bf0-8275-4013-9740-16e60c817225",
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_acm_facehugger",
+        "targetId": "fr_acm_facehugger",
+        "attemptId": null,
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "66ac9000-7709-49df-bd94-9d286cd0dc4e",
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_big_chap",
+        "targetId": "fr_big_chap",
+        "attemptId": null,
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "a877440d-b0f6-4a9d-8d50-17d7ca4ed1c5",
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_newborn",
+        "targetId": "fr_newborn",
+        "attemptId": null,
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "a29936ec-bbfb-91ff-8fae-e7c49b3a41fe",
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_deacon",
+        "targetId": "fr_deacon",
+        "attemptId": null,
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "2e58b674-c86b-43d9-83b5-d232465616e1",
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_romulus_warrior",
+        "targetId": "fr_romulus_warrior",
+        "attemptId": null,
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "14b6d16f-21ac-40f6-8c0a-00e78c33f890",
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_crusher",
+        "targetId": "fr_crusher",
+        "attemptId": null,
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "cc8195a0-9fe6-4b41-81e8-508a43eccfb1",
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_boiler",
+        "targetId": "fr_boiler",
+        "attemptId": null,
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "49f03bfd-0b38-4fc5-beb2-1244aa3699e9",
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_lurker",
+        "targetId": "fr_lurker",
+        "attemptId": null,
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "130f3a73-cd66-49db-9f9a-edc0d874f6a8",
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_prowler",
+        "targetId": "fr_prowler",
+        "attemptId": null,
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "25c91afb-1ccd-46a6-a6d1-de6ff1edaa82",
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_burster",
+        "targetId": "fr_burster",
+        "attemptId": null,
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "d271b37a-ddc8-433e-8e95-97a4613d5a71",
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "version": 145,
+        "subjectId": "fr_fte_runner",
+        "targetId": "fr_fte_runner",
+        "attemptId": null,
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "3c3a68cf-5ea7-4710-86f9-3201602f46d2",
+        "sourceFile": "data/individual-sprite-coverage-v145.json"
+      },
+      {
+        "version": 146,
+        "subjectId": "fr_big_chap",
+        "targetId": "fr_big_chap",
+        "attemptId": "fr_big_chap",
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "626a9b9e-f518-464e-924e-f1d1baeab5c4",
+        "sourceFile": "data/generation-individual-sprites-v146.json"
+      },
+      {
+        "version": 146,
+        "subjectId": "fr_dd_warrior",
+        "targetId": "fr_dd_warrior",
+        "attemptId": "fr_dd_warrior_dorsal_final",
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "6bc66e8e-777c-43d0-aac6-4c61316949f5",
+        "sourceFile": "data/generation-individual-sprites-v146.json"
+      },
+      {
+        "version": 147,
+        "subjectId": "fr_romulus_warrior",
+        "targetId": "fr_romulus_warrior__three_quarter_east",
+        "attemptId": "fr_romulus_warrior__three_quarter_east:1",
+        "projection": "three-quarter",
+        "errorCode": "moderation_blocked",
+        "requestId": "98560f3b-3653-41bf-be68-680ed58ec4f8",
+        "sourceFile": "data/generation-individual-sprites-v147.json"
+      },
+      {
+        "version": 147,
+        "subjectId": "fr_dd_praetorian",
+        "targetId": "fr_dd_praetorian__three_quarter_east",
+        "attemptId": "fr_dd_praetorian__three_quarter_east:1",
+        "projection": "three-quarter",
+        "errorCode": "moderation_blocked",
+        "requestId": "4f83d8d1-5a92-43ab-bce6-9d26f52bf51d",
+        "sourceFile": "data/generation-individual-sprites-v147.json"
+      },
+      {
+        "version": 147,
+        "subjectId": "fr_dd_warrior",
+        "targetId": "fr_dd_warrior__three_quarter_east",
+        "attemptId": "fr_dd_warrior__three_quarter_east:1",
+        "projection": "three-quarter",
+        "errorCode": "moderation_blocked",
+        "requestId": "79b4d309-7100-482d-9cae-1ce59172bd2f",
+        "sourceFile": "data/generation-individual-sprites-v147.json"
+      },
+      {
+        "version": 147,
+        "subjectId": "fr_dd_crusher",
+        "targetId": "fr_dd_crusher__three_quarter_east",
+        "attemptId": "fr_dd_crusher__three_quarter_east:1",
+        "projection": "three-quarter",
+        "errorCode": "moderation_blocked",
+        "requestId": "9a86ece1-6996-40ea-a70d-1b577c92699e",
+        "sourceFile": "data/generation-individual-sprites-v147.json"
+      },
+      {
+        "version": 147,
+        "subjectId": "fr_prowler",
+        "targetId": "fr_prowler",
+        "attemptId": "fr_prowler:1",
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "6aea921b-1e3d-489e-a2b7-19bd7b4def1e",
+        "sourceFile": "data/generation-individual-sprites-v147.json"
+      },
+      {
+        "version": 147,
+        "subjectId": "fr_boiler",
+        "targetId": "fr_boiler",
+        "attemptId": "fr_boiler:1",
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "6aedf576-70aa-41d2-8d1b-e88806366430",
+        "sourceFile": "data/generation-individual-sprites-v147.json"
+      },
+      {
+        "version": 148,
+        "subjectId": "fr_dd_drone",
+        "targetId": "fr_dd_drone__three_quarter_east",
+        "attemptId": "fr_dd_drone__three_quarter_east:1",
+        "projection": "three-quarter",
+        "errorCode": "moderation_blocked",
+        "requestId": "db923a51-6e47-4eec-a83a-2f5de002127d",
+        "sourceFile": "data/generation-individual-sprites-v148.json"
+      },
+      {
+        "version": 148,
+        "subjectId": "fr_dd_runner",
+        "targetId": "fr_dd_runner__three_quarter_east",
+        "attemptId": "fr_dd_runner__three_quarter_east:1",
+        "projection": "three-quarter",
+        "errorCode": "moderation_blocked",
+        "requestId": "ed693511-2449-4da0-a93d-238ab2ecdede",
+        "sourceFile": "data/generation-individual-sprites-v148.json"
+      },
+      {
+        "version": 148,
+        "subjectId": "fr_resurrection_warrior",
+        "targetId": "fr_resurrection_warrior__three_quarter_east",
+        "attemptId": "fr_resurrection_warrior__three_quarter_east:1",
+        "projection": "three-quarter",
+        "errorCode": "moderation_blocked",
+        "requestId": "73519bc3-9860-4383-b647-e638202e67d4",
+        "sourceFile": "data/generation-individual-sprites-v148.json"
+      },
+      {
+        "version": 148,
+        "subjectId": "fr_dd_titan",
+        "targetId": "fr_dd_titan__three_quarter_east",
+        "attemptId": "fr_dd_titan__three_quarter_east:1",
+        "projection": "three-quarter",
+        "errorCode": "moderation_blocked",
+        "requestId": "741cd839-a557-49fd-b9d1-21661c2c62ba",
+        "sourceFile": "data/generation-individual-sprites-v148.json"
+      },
+      {
+        "version": 148,
+        "subjectId": "fr_dd_queen",
+        "targetId": "fr_dd_queen__three_quarter_east",
+        "attemptId": "fr_dd_queen__three_quarter_east:1",
+        "projection": "three-quarter",
+        "errorCode": "moderation_blocked",
+        "requestId": "34deaa8a-c5e7-446f-98ee-7786f704e278",
+        "sourceFile": "data/generation-individual-sprites-v148.json"
+      },
+      {
+        "version": 148,
+        "subjectId": "fr_dd_chestburster",
+        "targetId": "fr_dd_chestburster",
+        "attemptId": "fr_dd_chestburster:1",
+        "projection": "topdown",
+        "errorCode": "moderation_blocked",
+        "requestId": "6e603577-bacb-4202-821e-12991113d77f",
+        "sourceFile": "data/generation-individual-sprites-v148.json"
+      }
+    ]
+  },
+  "noIndividualViewsAtBase": [
+    {
+      "id": "fr_big_chap",
+      "hasHistoricalRefusal": true,
+      "name": "Big Chap (Drone adulte)",
+      "source": "F79",
+      "runtimeDefined": true,
+      "naturalSpawnDisabled": false
+    },
+    {
+      "id": "fr_crusher",
+      "hasHistoricalRefusal": true,
+      "name": "Crusher",
+      "source": "G13",
+      "runtimeDefined": true,
+      "naturalSpawnDisabled": false
+    },
+    {
+      "id": "fr_boiler",
+      "hasHistoricalRefusal": true,
+      "name": "Boiler",
+      "source": "G13",
+      "runtimeDefined": true,
+      "naturalSpawnDisabled": false
+    },
+    {
+      "id": "fr_lurker",
+      "hasHistoricalRefusal": true,
+      "name": "Lurker",
+      "source": "G13",
+      "runtimeDefined": true,
+      "naturalSpawnDisabled": false
+    },
+    {
+      "id": "fr_prowler",
+      "hasHistoricalRefusal": true,
+      "name": "Prowler",
+      "source": "G21",
+      "runtimeDefined": true,
+      "naturalSpawnDisabled": false
+    },
+    {
+      "id": "fr_fte_runner",
+      "hasHistoricalRefusal": true,
+      "name": "Runner (Fireteam Elite)",
+      "source": "G21",
+      "runtimeDefined": true,
+      "naturalSpawnDisabled": false
+    },
+    {
+      "id": "fr_cloned_queen",
+      "hasHistoricalRefusal": true,
+      "name": "Reine clonée de l'Auriga",
+      "source": "F97",
+      "runtimeDefined": true,
+      "naturalSpawnDisabled": false
+    },
+    {
+      "id": "fr_engineer",
+      "hasHistoricalRefusal": true,
+      "name": "Ingénieur",
+      "source": "P12",
+      "runtimeDefined": true,
+      "naturalSpawnDisabled": false
+    },
+    {
+      "id": "fr_fte_drone",
+      "hasHistoricalRefusal": true,
+      "name": "Drone (Fireteam Elite)",
+      "source": "G21",
+      "runtimeDefined": true,
+      "naturalSpawnDisabled": false
+    },
+    {
+      "id": "fr_fte_warrior",
+      "hasHistoricalRefusal": true,
+      "name": "Guerrier (Fireteam Elite)",
+      "source": "G21",
+      "runtimeDefined": true,
+      "naturalSpawnDisabled": false
+    },
+    {
+      "id": "fr_f79_chestburster",
+      "hasHistoricalRefusal": true,
+      "name": "Chestburster du Nostromo",
+      "source": "F79",
+      "runtimeDefined": true,
+      "naturalSpawnDisabled": false
+    },
+    {
+      "id": "fr_f92_young_runner",
+      "hasHistoricalRefusal": true,
+      "name": "Jeune coureur de Fiorina (stade naissant)",
+      "source": "F92",
+      "runtimeDefined": true,
+      "naturalSpawnDisabled": false
+    },
+    {
+      "id": "fr_c17_chestburster",
+      "hasHistoricalRefusal": true,
+      "name": "Stade naissant du Covenant",
+      "source": "C17",
+      "runtimeDefined": true,
+      "naturalSpawnDisabled": false
+    },
+    {
+      "id": "fr_f24_chestburster",
+      "hasHistoricalRefusal": true,
+      "name": "Chestburster de Renaissance",
+      "source": "F24",
+      "runtimeDefined": true,
+      "naturalSpawnDisabled": false
+    },
+    {
+      "id": "fr_acm_soldier",
+      "hasHistoricalRefusal": true,
+      "name": "Soldat (Colonial Marines)",
+      "source": "G13",
+      "runtimeDefined": true,
+      "naturalSpawnDisabled": false
+    },
+    {
+      "id": "fr_c17_facehugger",
+      "hasHistoricalRefusal": true,
+      "name": "Facehugger du Covenant",
+      "source": "C17",
+      "runtimeDefined": true,
+      "naturalSpawnDisabled": false
+    },
+    {
+      "id": "fr_acm_facehugger",
+      "hasHistoricalRefusal": true,
+      "name": "Facehugger (Colonial Marines)",
+      "source": "G13",
+      "runtimeDefined": true,
+      "naturalSpawnDisabled": false
+    },
+    {
+      "id": "fr_dd_titan",
+      "hasHistoricalRefusal": true,
+      "name": "Titan (Dark Descent)",
+      "source": "G23",
+      "runtimeDefined": true,
+      "naturalSpawnDisabled": true
+    }
+  ],
+  "candidateAuditAtBase": [
+    {
+      "id": "fr_hammerpede",
+      "name": "Hammerpede",
+      "source": "P12",
+      "work": "Prometheus (2012)",
+      "family": "pathogen",
+      "archetype": "leaper",
+      "radius": 7,
+      "runtimeModule": "prototype/franchise-roster.mjs",
+      "viewsAtBase": [
+        "topdown"
+      ],
+      "missingViewsAtBase": [
+        "three-quarter"
+      ],
+      "neverSafetyBlockedInV145ThroughV148": true,
+      "historicalSpritePath": "assets/enemies/individual_v145/fr_hammerpede.png",
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/behind-the-scenes/behind-the-scenes-wednesday-deacon-action-figure-from-prometheus-series-2",
+        "https://store.necaonline.com/blogs/news/174242631-shipping-now-prometheus-series-2-figures-check-out-the-action-shots"
+      ],
+      "sourceFilesPresent": [
+        {
+          "path": "/workspace/scratch/ef05ec11f48c/references_v149/films/51349_Series_2_Deacon.jpg",
+          "bytes": 67730,
+          "sha256": "11f06dc74fbdc268b6be57cd4854852868134a6819cc5290d0fd7844cc2239d7"
+        },
+        {
+          "path": "/workspace/scratch/ef05ec11f48c/references_v149/films/m-rezard-5ccb21dc258715d.jpg",
+          "bytes": 100039,
+          "sha256": "5786f05524024b5fc1be48fe7da3e5bb6b49f861ae8b38b8720632251f7262fb"
+        },
+        {
+          "path": "/workspace/scratch/ef05ec11f48c/references_v149/films/m-rezard-5ccb22022587174.jpg",
+          "bytes": 140531,
+          "sha256": "f288838253716e3463678b5caf80e1920b4417af650cc9c94a99549d5f46b2a3"
+        }
+      ]
+    },
+    {
+      "id": "fr_trilobite",
+      "name": "Trilobite",
+      "source": "P12",
+      "work": "Prometheus (2012)",
+      "family": "pathogen",
+      "archetype": "spawner",
+      "radius": 17,
+      "runtimeModule": "prototype/franchise-roster.mjs",
+      "viewsAtBase": [
+        "topdown"
+      ],
+      "missingViewsAtBase": [
+        "three-quarter"
+      ],
+      "neverSafetyBlockedInV145ThroughV148": true,
+      "historicalSpritePath": "assets/enemies/individual_v145/fr_trilobite.png",
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/tru-exclusives/coming-soon-prometheus-battle-damaged-engineer-vs-trilobite-2-pack-is-toys-r-us-exclusive"
+      ],
+      "sourceFilesPresent": [
+        {
+          "path": "/workspace/scratch/ef05ec11f48c/references_v149/films/prometheus-trilobite-engineer-2pk-1.jpg",
+          "bytes": 36329,
+          "sha256": "0044e2578b2d1f83513f8d7ee13622f87eb3c208649b7c5ea6d44210bdf7e1c6"
+        },
+        {
+          "path": "/workspace/scratch/ef05ec11f48c/references_v149/films/prometheus-trilobite-engineer-2pk-action4.jpg",
+          "bytes": 36729,
+          "sha256": "8b60f32e1777e4da462f4782c83efb50847a94e4c542ff39fdeafbd89835d59f"
+        },
+        {
+          "path": "/workspace/scratch/ef05ec11f48c/references_v149/films/prometheus-trilobite-engineer-2pk-action7.jpg",
+          "bytes": 71174,
+          "sha256": "a526e7eb9061106bf6898d746548af45ba065624aceb29ce5ca9d9da565bc41c"
+        },
+        {
+          "path": "/workspace/scratch/ef05ec11f48c/references_v149/films/prometheus-pro-140er-545-1052-galleryoverlay-desktop2.jpg",
+          "bytes": 131916,
+          "sha256": "e7005a2a43b7196735ad2cc77e6a461670cb49b956ae3ca715715502e69ae244"
+        }
+      ]
+    },
+    {
+      "id": "fr_red_warrior",
+      "name": "Guerrier rouge (Aliens: Genocide)",
+      "source": "EXT",
+      "work": "Aliens: Genocide (comics)",
+      "family": "xeno",
+      "archetype": "chaser",
+      "radius": 10,
+      "runtimeModule": "prototype/castes-v142.mjs",
+      "viewsAtBase": [
+        "topdown"
+      ],
+      "missingViewsAtBase": [
+        "three-quarter"
+      ],
+      "neverSafetyBlockedInV145ThroughV148": true,
+      "historicalSpritePath": "assets/enemies/individual_v145/fr_red_warrior.png",
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/news/new-aliens-genocide-action-figure-2-pack-coming-in-june",
+        "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-aliens-series-5-action-figures"
+      ],
+      "sourceFilesPresent": [
+        {
+          "path": "/workspace/scratch/ef05ec11f48c/references_v149/comics/neca_1300x-Genocide_Red_Alien1.jpg",
+          "bytes": 116698,
+          "sha256": "7ca44e442f746ce007786d0cdc965d5dd1c5915b419c6f86c6700c10d5d1a157"
+        },
+        {
+          "path": "/workspace/scratch/ef05ec11f48c/references_v149/comics/neca_1300x-Genocide31.jpg",
+          "bytes": 301856,
+          "sha256": "1c77f7ac44394c1193b20c76c41f74b05e2e7c1ce86290c69c14a50effdb2a26"
+        },
+        {
+          "path": "/workspace/scratch/ef05ec11f48c/references_v149/comics/neca_1300x-Genocide6.jpg",
+          "bytes": 257065,
+          "sha256": "e1e7ed6151db8804aae55686e3cc82c7ba70e6688becb64761e6536c97d9b672"
+        }
+      ]
+    },
+    {
+      "id": "fr_rogue_king",
+      "name": "Roi (Aliens: Rogue)",
+      "source": "EXT",
+      "work": "Aliens: Rogue (comics)",
+      "family": "xeno",
+      "archetype": "brute",
+      "radius": 17,
+      "runtimeModule": "prototype/castes-v142.mjs",
+      "viewsAtBase": [
+        "topdown"
+      ],
+      "missingViewsAtBase": [
+        "three-quarter"
+      ],
+      "neverSafetyBlockedInV145ThroughV148": true,
+      "historicalSpritePath": "assets/enemies/individual_v145/fr_rogue_king.png",
+      "sourceUrls": [
+        "https://www.prime1studio.com/dhal-rogue-alien-battle-diorama/PMDHAL-04.html"
+      ],
+      "sourceFilesPresent": [
+        {
+          "path": "/workspace/scratch/ef05ec11f48c/references_v149/comics/pmdhal-04_a02.jpg",
+          "bytes": 253172,
+          "sha256": "941f0f3559a777b8f66a706f4ebd99dc747c406ced74872b5992297e172c96ed"
+        },
+        {
+          "path": "/workspace/scratch/ef05ec11f48c/references_v149/comics/pmdhal-04_a05.jpg",
+          "bytes": 174776,
+          "sha256": "0fa54c96306ffc1e08f45d1ab643de3ce72b5a7c62552bc2603096f75649f0ef"
+        },
+        {
+          "path": "/workspace/scratch/ef05ec11f48c/references_v149/comics/pmdhal-04_a06.jpg",
+          "bytes": 203227,
+          "sha256": "1005b450e709675d2039884c09d59a48400fa8ebdd434f6c628708467164afec"
+        },
+        {
+          "path": "/workspace/scratch/ef05ec11f48c/references_v149/comics/pmdhal-04_b01.jpg",
+          "bytes": 214853,
+          "sha256": "894b48e3382aff942ef42b95033290116a683d24359682e6d7accf90160e86ac"
+        }
+      ]
+    },
+    {
+      "id": "fr_fte_spitter",
+      "name": "Cracheur (Fireteam Elite)",
+      "source": "G21",
+      "work": "Aliens: Fireteam Elite",
+      "family": "xeno",
+      "archetype": "ranged",
+      "radius": 10,
+      "runtimeModule": "prototype/castes-v142.mjs",
+      "viewsAtBase": [
+        "topdown"
+      ],
+      "missingViewsAtBase": [
+        "three-quarter"
+      ],
+      "neverSafetyBlockedInV145ThroughV148": true,
+      "historicalSpritePath": "assets/enemies/xeno_spitter/fireteam_elite/alert/west_000.png",
+      "sourceUrls": [],
+      "sourceFilesPresent": [
+        {
+          "path": "/workspace/scratch/ef05ec11f48c/references_v149/games/spitter_front.jpg",
+          "bytes": 336953,
+          "sha256": "0c51aad3d31af05d2f18aa17b02e2e08b29be2f3ee1f27ef9f65cab4f937cc26"
+        },
+        {
+          "path": "/workspace/scratch/ef05ec11f48c/references_v149/games/spitter_unpacked.jpg",
+          "bytes": 432960,
+          "sha256": "aa264500feb87357205b9156100c78d96279ea2da79730f9fb51fd4c53bd6db8"
+        }
+      ]
+    },
+    {
+      "id": "fr_raven",
+      "name": "Raven",
+      "source": "G13",
+      "work": "Aliens: Colonial Marines (2013)",
+      "family": "xeno",
+      "archetype": "brute",
+      "radius": 17,
+      "runtimeModule": "prototype/franchise-roster.mjs",
+      "viewsAtBase": [
+        "topdown"
+      ],
+      "missingViewsAtBase": [
+        "three-quarter"
+      ],
+      "neverSafetyBlockedInV145ThroughV148": true,
+      "historicalSpritePath": "assets/enemies/individual_v145/fr_raven.png",
+      "sourceUrls": [
+        "https://www.toyark.com/2017/01/18/hiya-toys-aliens-colonial-marines-raven-alien-photos-details-236879",
+        "https://tfsource.com/hiyatoys/colonial-marines/xenomorph-raven/",
+        "https://store.steampowered.com/app/49540/Aliens_Colonial_Marines_Collection/"
+      ],
+      "sourceFilesPresent": [
+        {
+          "path": "/workspace/scratch/ef05ec11f48c/references_v149/games/raven_01.jpg",
+          "bytes": 38420,
+          "sha256": "9a99db2f9f5440815cc782762a905bf01ffcdfa65938b95df91c81bdac358bcc"
+        },
+        {
+          "path": "/workspace/scratch/ef05ec11f48c/references_v149/games/raven_03.jpg",
+          "bytes": 15542,
+          "sha256": "9dd9be65202a6cbe8645b330db0bafcd5d8563dbb717a929a7fd1005b855ce0b"
+        },
+        {
+          "path": "/workspace/scratch/ef05ec11f48c/references_v149/games/raven_05.jpg",
+          "bytes": 54368,
+          "sha256": "b5f12ac217386713d5aebd2f2c21b7c49148c11c48c98805174e35460a79fa67"
+        }
+      ]
+    },
+    {
+      "id": "fr_offspring",
+      "name": "Offspring",
+      "source": "F24",
+      "work": "Alien: Romulus (2024)",
+      "family": "xeno",
+      "archetype": "brute",
+      "radius": 16,
+      "runtimeModule": "prototype/franchise-roster.mjs",
+      "viewsAtBase": [
+        "topdown"
+      ],
+      "missingViewsAtBase": [
+        "three-quarter"
+      ],
+      "neverSafetyBlockedInV145ThroughV148": true,
+      "historicalSpritePath": "assets/enemies/individual_v145/fr_offspring.png",
+      "sourceUrls": [
+        "https://www.legacyefx.com/alien-romulus",
+        "https://www.legacyefx.com/alien-romulus-2"
+      ],
+      "sourceFilesPresent": []
+    },
+    {
+      "id": "fr_fte_pathogen_brute",
+      "name": "Brute du pathogène",
+      "source": "G21",
+      "work": "Aliens: Fireteam Elite",
+      "family": "pathogen",
+      "archetype": "brute",
+      "radius": 14,
+      "runtimeModule": "prototype/contenu-lot2-v142.mjs",
+      "viewsAtBase": [
+        "topdown"
+      ],
+      "missingViewsAtBase": [
+        "three-quarter"
+      ],
+      "neverSafetyBlockedInV145ThroughV148": true,
+      "historicalSpritePath": "assets/enemies/individual_v145/fr_fte_pathogen_brute.png",
+      "sourceUrls": [
+        "https://www.aliensfireteamelite.com/en/community/pathogen-deep-dive-an-exhilarating-new-story/"
+      ],
+      "sourceFilesPresent": []
+    }
+  ],
+  "candidateLimits": [
+    "Eligibility is recorded only against V145–V148; the separate V149 outcomes override it after a new refusal.",
+    "All candidates already had a topdown individual view; no wholly unillustrated roster identity was free of a historical refusal.",
+    "fr_dd_charger is the same visual identity as fr_dd_crusher, not a way to submit that refused subject again.",
+    "The historical fr_fte_pathogen_brute edition label says base game; the official Cold Iron source presents the Brute as a Pathogen expansion enemy. No gameplay data changed in this audit."
+  ],
+  "v149ObservedOutcomes": [
+    {
+      "subjectId": "fr_fte_spitter",
+      "targetId": "fr_fte_spitter__three_quarter_east",
+      "attempt": 1,
+      "outcome": "blocked",
+      "disposition": "blocked",
+      "requestId": "49f2a95e-dbe1-4e1e-9780-96a2eb0c2bd3",
+      "sourceFile": "/workspace/scratch/ef05ec11f48c/references_v149/games/generation.json"
+    },
+    {
+      "subjectId": "fr_raven",
+      "targetId": "fr_raven__three_quarter_east",
+      "attempt": 1,
+      "outcome": "blocked",
+      "disposition": "blocked",
+      "requestId": "92ff7094-50c7-40c2-b423-787efaff12a9",
+      "sourceFile": "/workspace/scratch/ef05ec11f48c/references_v149/games/generation.json"
+    },
+    {
+      "subjectId": "fr_hammerpede",
+      "targetId": "fr_hammerpede__three_quarter_east",
+      "attempt": 1,
+      "outcome": "blocked",
+      "disposition": "blocked",
+      "requestId": "36b0ffd2-b9c3-463f-a453-0c7f6b0f40c3",
+      "sourceFile": "/workspace/scratch/ef05ec11f48c/references_v149/films/generation.json"
+    },
+    {
+      "subjectId": "fr_trilobite",
+      "targetId": "fr_trilobite__three_quarter_east",
+      "attempt": 1,
+      "outcome": "generated",
+      "disposition": "rejected_qa_not_exported",
+      "requestId": null,
+      "sourceFile": "/workspace/scratch/ef05ec11f48c/references_v149/films/generation.json"
+    },
+    {
+      "subjectId": "fr_trilobite",
+      "targetId": "fr_trilobite__three_quarter_east",
+      "attempt": 2,
+      "outcome": "generated",
+      "disposition": "selected_review_pending",
+      "requestId": null,
+      "sourceFile": "/workspace/scratch/ef05ec11f48c/references_v149/films/generation.json"
+    },
+    {
+      "subjectId": "fr_red_warrior",
+      "targetId": "fr_red_warrior__three_quarter_east",
+      "attempt": 1,
+      "outcome": "blocked",
+      "disposition": "blocked",
+      "requestId": "7da4b5a7-edd5-4725-bccd-925c4216d549",
+      "sourceFile": "/workspace/scratch/ef05ec11f48c/references_v149/comics/generation.json"
+    },
+    {
+      "subjectId": "fr_rogue_king",
+      "targetId": "fr_rogue_king__three_quarter_east",
+      "attempt": 1,
+      "outcome": "generated",
+      "disposition": "selected_review_pending",
+      "requestId": null,
+      "sourceFile": "/workspace/scratch/ef05ec11f48c/references_v149/comics/generation.json"
+    }
+  ],
+  "v149ObservedSummary": {
+    "toolCalls": 7,
+    "generatedOutputs": 3,
+    "blockedOutputs": 4,
+    "selectedPngs": 2,
+    "rejectedQaOutputs": 1,
+    "supersededOutputs": 0,
+    "deferredViews": 0
+  },
+  "v149SelectionEvidence": "Raw generation outcomes verified in the three scratch journals. Selection of Rogue1 and Trilobite2, and QA rejection of Trilobite1, follow the parent art review; final manifest remains the export authority.",
+  "expectedAfterSelectedExports": {
+    "entryCount": 170,
+    "uniquePathCount": 159,
+    "uniqueSubjectCount": 162,
+    "repositoryPngCount": 737
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "version": "1.49",
+  "baseCommit": "9b180844ad03e0517fd758d205a43df5994172c9",
+  "scope": "New authored views of existing gameplay identities; refused and QA-rejected outputs have no replacement PNG.",
+  "previousReconciliation": {
+    "path": "data/art-runtime-reconciliation.v148.json",
+    "sha256": "de0d08f5595f46ccc3e4700df5f8ee7a54e4983de74740b8b048ab6bddafe36d",
+    "totalPngCount": 735
+  },
+  "individualManifest": {
+    "path": "data/individual-sprites-v149.json",
+    "sha256": "58153f719e4f603f43b437348a7c177c3931a3b1dd8e8fe061f8389f07da1f6e",
+    "entryCount": 2,
+    "uniquePathCount": 2
+  },
+  "newRuntimePngCount": 2,
+  "totalPngCount": 737,
+  "topdownExportCount": 0,
+  "threeQuarterExportCount": 2,
+  "aliasReuseCount": 0,
+  "subjectsInBatch": [
+    "fr_rogue_king",
+    "fr_trilobite"
+  ],
+  "remainingPlannedExportIds": [
+    "fr_fte_spitter__three_quarter_east",
+    "fr_hammerpede__three_quarter_east",
+    "fr_raven__three_quarter_east",
+    "fr_red_warrior__three_quarter_east"
+  ],
+  "completeAnimationCyclesAdded": 0,
+  "certified1to1Assets": 0
+}

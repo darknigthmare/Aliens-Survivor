@@ -1,0 +1,59 @@
+{
+  "version": 149,
+  "baseCommit": "9b180844ad03e0517fd758d205a43df5994172c9",
+  "date": "2026-12-13",
+  "passed": true,
+  "node": {
+    "files": 179,
+    "tests": 1746,
+    "passed": 1746,
+    "failed": 0,
+    "skipped": 0,
+    "report": "node-validation.json"
+  },
+  "python": {
+    "distinctAffectedGates": 8,
+    "report": "python-validation.json",
+    "scope": "Required bible/expansion and all affected sprite registry/inventory gates. Remaining historical workflow commands run remotely on the published head."
+  },
+  "builds": {
+    "web": true,
+    "standalonePages": 6,
+    "assetHashChecks": 8,
+    "report": "build-validation.json"
+  },
+  "canvas": {
+    "renderer": "projection-renderer-checks.json",
+    "gallery": "gallery-dom-checks.json",
+    "gallerySelections": 4,
+    "actualGameRenderer": true,
+    "browserInteractive": false
+  },
+  "historicalFilesUnchanged": true,
+  "art": {
+    "selectedPngs": 2,
+    "toolCalls": 7,
+    "generatedOutputs": 3,
+    "blockedOutputs": 4,
+    "rejectedQaOutputs": 1,
+    "fullAnimationCyclesAdded": 0,
+    "certified1to1Assets": 0
+  },
+  "limits": [
+    "No browser or phone playtest; local server was unavailable to browser.",
+    "Native Canvas evidence checks rendering, not performance or balancing.",
+    "Source-specific generated static poses remain review-pending."
+  ],
+  "evidenceSha256": {
+    "build-validation.json": "decac359f39fb6e814312c55adf394869de2cefd01831e6a41b81e33a581474e",
+    "gallery-dom-checks.json": "3d49a18119c8e3b62808338312f4ba1b976639cfed220489ff5fd8d57b09b2cc",
+    "gallery-oblique.png": "d19d758e384dd743797c251b67d0dda932f9cd92f8c24126daa25738314f7e87",
+    "independent-art-review.json": "1c0b89139caea7a5cdf2a23f640c9ca42ff5e2df880b395b75c6892025bec79b",
+    "inventory-audit.json": "c4f6ab6ba1c4360d56b32a76456df467fbdaed908993c6df626925325c4594cb",
+    "node-validation.json": "59e649a723d8e3b59e8e7d057f81f8d7d6b3c739f485be53c07adefb93ee6231",
+    "projection-creatures.png": "eaf901acf7a37556eeec84ea09bd016a828522f1304582da5ace5cfb8a0ee51e",
+    "projection-renderer-checks.json": "9d71d2c2547f3fe01aa545322728d9ec6fd492661082044b3952162cdc882398",
+    "projection-world.png": "54d5db9109783172eb6f741ca39e3f093448d674e20002dd3da06c258147aa6b",
+    "python-validation.json": "a0b6bce5f930be1ae77ee157ae4e7000ba979ce6b48865708bae6c87ed9b370c"
+  }
+}

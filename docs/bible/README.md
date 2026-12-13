@@ -1,8 +1,8 @@
 # Index de la bible
 
-**Version v1.48 (bible, code, créatures et vues de mission).** Cet index classe les chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception. En cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
+**Version v1.49 (bible, code, créatures et vues de mission).** Cet index classe les chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception. En cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
 
-**Livraison actuelle :** [185 — nouvelles vues et profils des Archives](185_V148_CREATURES_VUES_ET_ARCHIVES.md) · [184 — castes et vue de trois quarts en mission](184_V147_CASTES_PERSPECTIVE_MISSION.md) · [183 — complément de créatures V1.46](183_V146_COMPLEMENT_CREATURES.md) · [182 — exports individuels V1.45](182_V145_SPRITES_INDIVIDUELS.md).
+**Livraison actuelle :** [186 — vues complémentaires et cycles restaurés](186_V149_VUES_COMPLEMENTAIRES_ET_CYCLES.md) · [185 — nouvelles vues et profils des Archives](185_V148_CREATURES_VUES_ET_ARCHIVES.md) · [184 — castes et vue de trois quarts en mission](184_V147_CASTES_PERSPECTIVE_MISSION.md) · [183 — complément de créatures V1.46](183_V146_COMPLEMENT_CREATURES.md) · [182 — exports individuels V1.45](182_V145_SPRITES_INDIVIDUELS.md).
 
 [Interventions de Hadley](174_V141_INTERVENTIONS_DE_HADLEY.md) · [Dernière fréquence](173_V140_DERNIERE_FREQUENCE.md) · [Dossier de campagne](30_NARRATIVE_CAMPAIGN.md) · [Transport médical](26_SQUADS_COMPANIONS.md) · [Convois et chantier](27_VEHICLES_DEPLOYABLES.md) · [Logements](23_AI_DIRECTOR_MISSIONS.md) · [Suivi BL-COH-149 à 158](14_BACKLOG_EXECUTION.md#suivi-v141--12-décembre-2026)
 
@@ -54,6 +54,7 @@ Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) �
 | 183 | [Complément de créatures et raccordement additif V1.46](183_V146_COMPLEMENT_CREATURES.md) | 92 |
 | 184 | [Castes et perspective de mission V1.47](184_V147_CASTES_PERSPECTIVE_MISSION.md) | 90 |
 | 185 | [Nouvelles vues et profils des Archives V1.48](185_V148_CREATURES_VUES_ET_ARCHIVES.md) | 105 |
+| 186 | [Vues complémentaires et cycles restaurés V1.49](186_V149_VUES_COMPLEMENTAIRES_ET_CYCLES.md) | 100 |
 
 ## B — Approfondissements de conception
 

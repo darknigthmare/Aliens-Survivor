@@ -651,3 +651,5 @@ jobs:
         run: python3 scripts/validate_individual_sprites_v147.py
       - name: Validate V148 source-specific views and real generation outcomes
         run: python3 scripts/validate_individual_sprites_v148.py
+      - name: Validate V149 additional views and generation outcomes
+        run: python3 scripts/validate_individual_sprites_v149.py
