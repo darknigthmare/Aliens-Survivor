@@ -322,6 +322,12 @@ export function lot3PnjValid(k, missionId, etat) {
 
 // Tracé BLOCKOUT : forme pleine simple, anneau de contact tant que le PNJ attend, jauge de vie quand il
 // suit, trait de tir de l'allié combattant, croix grise à l'endroit où il est mort.
+// v1.44 (défaut D4) : jauge de vie du PNJ qui suit. BLOCKOUT ; valeurs PROVISOIRES (dessin seul, aucun effet de jeu).
+export const LOT3_PNJ_JAUGE = Object.freeze({largeur: 34, hauteur: 5, seuilBas: 1 / 3, seuilMoyen: 2 / 3, couleurs: Object.freeze({haut: "#5fe07a", moyen: "#f2c14e", bas: "#ff5a3c"})});
+export function jaugePnj(hp, max) {
+  const J = LOT3_PNJ_JAUGE, ratio = max > 0 && Number.isFinite(hp) ? Math.max(0, Math.min(1, hp / max)) : 0;
+  return {largeur: J.largeur, hauteur: J.hauteur, ratio, couleur: ratio < J.seuilBas ? J.couleurs.bas : ratio < J.seuilMoyen ? J.couleurs.moyen : J.couleurs.haut};
+}
 export function drawLot3Pnj(ctx, s) {
   const k = s?.pnj, def = LOT3_PNJ_BY_ID[k?.type];
   if (!def || (k.state !== "attente" && k.state !== "suit" && k.state !== "mort")) return false;
@@ -351,9 +357,12 @@ export function drawLot3Pnj(ctx, s) {
   ctx.fillStyle = "#e8eef2"; ctx.font = "9px monospace"; ctx.textAlign = "center";
   ctx.fillText(k.state === "attente" ? "À SECOURIR" : def.behavior === "combat" ? "ALLIÉ" : "PNJ", 0, -r - 6);
   if (k.state === "suit" && Number.isFinite(k.hp)) {
-    const max = lot3PnjMaxHp(def);
-    ctx.fillStyle = "#30363c"; ctx.fillRect(-r, r + 3, r * 2, 3);
-    ctx.fillStyle = k.hp * 3 < max ? "#c0503a" : "#6ab06a"; ctx.fillRect(-r, r + 3, r * 2 * Math.max(0, Math.min(1, k.hp / max)), 3);
+    // v1.44 (défaut D4) : jauge plus large et plus haute que la silhouette, sur fond noir cerclé, en trois couleurs.
+    const j = jaugePnj(k.hp, lot3PnjMaxHp(def)), x = -j.largeur / 2, y = r + 4;
+    ctx.fillStyle = "#05080a"; ctx.fillRect(x - 1, y - 1, j.largeur + 2, j.hauteur + 2);
+    ctx.fillStyle = "#3a2422"; ctx.fillRect(x, y, j.largeur, j.hauteur);
+    ctx.fillStyle = j.couleur; ctx.fillRect(x, y, Math.round(j.largeur * j.ratio), j.hauteur);
+    ctx.strokeStyle = "#e8eef2"; ctx.lineWidth = 1; ctx.strokeRect(x - 1.5, y - 1.5, j.largeur + 3, j.hauteur + 3);
   }
   ctx.restore();
   return true;

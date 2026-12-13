@@ -47,7 +47,12 @@ export function apresConsole(onLaunch,onNext){
     bilan(view){
       $("title").textContent=view.title;$("brief").textContent=view.outcome;
       $("figures").textContent=view.figures;
-      $("team").replaceChildren(...view.team.map(m=>{
+      // v1.44 (défaut D7) : au bilan final, l'équipe n'est listée qu'une fois, dans le compte rendu de campagne
+      // (état en fin de campagne) ; la liste de la sortie est vidée et masquée.
+      const final=view.final??null;
+      $("team").hidden=!!final;
+      $("team-titre").hidden=!!final;
+      $("team").replaceChildren(...(final?[]:view.team).map(m=>{
         const item=element("li","");
         item.dataset.state=m.state;
         item.append(element("strong",m.name),element("span",m.label));
@@ -55,7 +60,6 @@ export function apresConsole(onLaunch,onNext){
       }));
       // Dernière sortie accomplie : compte rendu de campagne, une ligne par paragraphe, puis l'état
       // de chaque équipier en fin de campagne.
-      const final=view.final??null;
       $("final").hidden=!final;
       const roll=element("ul","");
       roll.replaceChildren(...(final?.team??[]).map(m=>{

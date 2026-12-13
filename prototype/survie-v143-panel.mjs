@@ -4,14 +4,15 @@
 import {VAGUES_V143, CAPS_V143, capAngle, vagueAnnoncee} from "./survie-evenements-v143.mjs";
 import {ORDRES_V143, ordreDef, ordreChoisir, ordresAcceptes} from "./survie-ordres-v143.mjs";
 
-// Repère monde (même repère que les alertes de conduit).
+// Repère monde (même repère que les alertes de conduit). Dessiné AVANT les ennemis : seul le marquage au sol
+// (anneau, brèche, ligne d'arrivée) y figure. Libellés et flèches passent dans dessinerVaguesEcranV143.
 export function dessinerVaguesV143(ctx, s) {
   const e = vagueAnnoncee(s);
   if (!e) return;
-  const p = s.p, reste = Math.max(0, Math.ceil((e.at - s.tick) / 60)), pouls = .5 + .5 * Math.sin(s.tick * .3), a = capAngle(e.cap);
+  const p = s.p, pouls = .5 + .5 * Math.sin(s.tick * .3), a = capAngle(e.cap);
   const muet = !!s.rules?.directives?.includes("silence");
   ctx.save();
-  ctx.lineWidth = 3; ctx.font = "bold 13px monospace"; ctx.textAlign = "center";
+  ctx.lineWidth = 3;
   if (muet) {
     // Silence radio : pas de détecteur, donc ni type ni direction.
     ctx.strokeStyle = "rgba(255,176,64," + (.25 + .35 * pouls) + ")"; ctx.setLineDash([4, 14]);
@@ -22,29 +23,66 @@ export function dessinerVaguesV143(ctx, s) {
     ctx.beginPath(); ctx.arc(p.x, p.y, r, a + demi, a - demi + Math.PI * 2); ctx.stroke();
     ctx.strokeStyle = "rgba(126,231,135,.9)"; ctx.setLineDash([]);
     ctx.beginPath(); ctx.arc(p.x, p.y, r, a - demi, a + demi); ctx.stroke();
-    ctx.fillStyle = "#7ee787"; ctx.fillText("BRÈCHE " + CAPS_V143[e.cap].toUpperCase(), p.x + Math.cos(a) * (r + 22), p.y + Math.sin(a) * (r + 22));
-    plaque(ctx, "ENCERCLEMENT " + reste + " s", p.x, p.y - LIBELLE_VAGUE.haut, "#ffcf7a");
   } else {
     const d = VAGUES_V143.ruee.distances[0], l = VAGUES_V143.ruee.largeur / 2, ux = Math.cos(a), uy = Math.sin(a), cx = p.x + ux * d, cy = p.y + uy * d;
     ctx.strokeStyle = "rgba(255,120,90," + (.4 + .5 * pouls) + ")"; ctx.setLineDash([10, 8]);
     ctx.beginPath(); ctx.moveTo(cx - uy * l, cy + ux * l); ctx.lineTo(cx + uy * l, cy - ux * l); ctx.stroke();
-    ctx.setLineDash([]); ctx.fillStyle = "rgba(255,120,90,.85)";
-    for (const t of [-.5, 0, .5]) {
-      const bx = p.x + ux * (d - 40) - uy * l * t, by = p.y + uy * (d - 40) + ux * l * t;
-      ctx.beginPath(); ctx.moveTo(bx - ux * 22, by - uy * 22); ctx.lineTo(bx - uy * 9, by + ux * 9); ctx.lineTo(bx + uy * 9, by - ux * 9); ctx.closePath(); ctx.fill();
-    }
-    plaque(ctx, "RUÉE " + CAPS_V143[e.cap].toUpperCase() + " " + reste + " s", p.x, p.y - LIBELLE_VAGUE.haut, "#ffb09a");
   }
   ctx.restore();
 }
 
-// v1.44 (défaut D3) : le libellé d'une vague est écrit sur une plaque sombre, au-dessus du joueur, pour rester
-// lisible sur la foule. BLOCKOUT ; position PROVISOIRE.
+// v1.44 (défaut D3) : libellés et flèches d'une vague annoncée, en pixels d'écran, dessinés APRÈS les ennemis
+// (appel greffé sur dessinerTerrainEcran, passe d'écran). Jamais dans une zone du HUD ni sur le journal.
+// BLOCKOUT ; positions PROVISOIRES.
 export const LIBELLE_VAGUE = Object.freeze({haut: 58, marge: 7, hauteur: 20});
-function plaque(ctx, texte, x, y, couleur) {
-  const w = ctx.measureText(texte).width + 2 * LIBELLE_VAGUE.marge, h = LIBELLE_VAGUE.hauteur;
-  ctx.fillStyle = "rgba(8,12,14,.86)"; ctx.fillRect(x - w / 2, y - h + 5, w, h);
-  ctx.fillStyle = couleur; ctx.fillText(texte, x, y);
+// Zones réservées, en pixels d'écran (mêmes valeurs que les libellés du plan, prototype/quartiers-art-v144.mjs) :
+// HUD haut gauche, HUD haut droit, bande basse (journal et barre d'aptitudes).
+export const ZONES_VAGUE = Object.freeze({gauche: Object.freeze([470, 160]), droite: Object.freeze([150, 145]), bas: 120, bord: 6});
+export function rectSousZones(x, y, w, h, W, H) {
+  const [gw, gh] = ZONES_VAGUE.gauche, [dw, dh] = ZONES_VAGUE.droite;
+  return (x < gw && y < gh) || (x + w > W - dw && y < dh) || y + h > H - ZONES_VAGUE.bas || x < 0 || y < 0 || x + w > W;
+}
+// Rectangle (coin haut gauche) d'une plaque de largeur w et hauteur h centrée sur (cx, cy), ramenée hors des zones.
+export function placerPlaqueVague(cx, cy, w, h, W, H) {
+  const b = ZONES_VAGUE.bord, [gw, gh] = ZONES_VAGUE.gauche, [dw, dh] = ZONES_VAGUE.droite;
+  let x = Math.max(b, Math.min(W - b - w, cx - w / 2)), y = Math.max(b, Math.min(H - ZONES_VAGUE.bas - b - h, cy - h / 2));
+  if (x < gw && y < gh) { if (gh + b + h <= H - ZONES_VAGUE.bas) y = gh + b; else x = gw + b; }
+  if (x + w > W - dw && y < dh) { if (dh + b + h <= H - ZONES_VAGUE.bas) y = Math.max(y, dh + b); else x = W - dw - b - w; }
+  return {x: Math.round(x), y: Math.round(y), w, h};
+}
+function plaque(ctx, texte, cx, cy, couleur, W, H) {
+  const w = Math.ceil(ctx.measureText?.(texte)?.width ?? texte.length * 8) + 2 * LIBELLE_VAGUE.marge, h = LIBELLE_VAGUE.hauteur;
+  const r = placerPlaqueVague(cx, cy, w, h, W, H);
+  ctx.fillStyle = "rgba(8,12,14,.9)"; ctx.fillRect(r.x, r.y, w, h);
+  ctx.strokeStyle = couleur; ctx.lineWidth = 1; ctx.setLineDash([]); ctx.strokeRect(r.x + .5, r.y + .5, w - 1, h - 1);
+  ctx.fillStyle = couleur; ctx.textBaseline = "middle"; ctx.fillText(texte, r.x + w / 2, r.y + h / 2 + 1);
+  return r;
+}
+export function dessinerVaguesEcranV143(ctx, s, ox, oy, W, H) {
+  const e = vagueAnnoncee(s);
+  if (!e || !s.p) return null;
+  const px = s.p.x - ox, py = s.p.y - oy, reste = Math.max(0, Math.ceil((e.at - s.tick) / 60)), a = capAngle(e.cap);
+  const muet = !!s.rules?.directives?.includes("silence"), dessins = [];
+  ctx.save();
+  ctx.font = "bold 13px monospace"; ctx.textAlign = "center";
+  if (muet) {
+    // Silence radio : ni type ni direction, comme avant v1.44 (aucun libellé).
+  } else if (e.type === "encerclement") {
+    const r = VAGUES_V143.encerclement.rayons[0];
+    dessins.push(plaque(ctx, "BRÈCHE " + CAPS_V143[e.cap].toUpperCase(), px + Math.cos(a) * (r + 22), py + Math.sin(a) * (r + 22), "#7ee787", W, H));
+    dessins.push(plaque(ctx, "ENCERCLEMENT " + reste + " s", px, py - LIBELLE_VAGUE.haut, "#ffcf7a", W, H));
+  } else {
+    const d = VAGUES_V143.ruee.distances[0], l = VAGUES_V143.ruee.largeur / 2, ux = Math.cos(a), uy = Math.sin(a);
+    ctx.fillStyle = "rgba(255,120,90,.9)"; ctx.strokeStyle = "rgba(8,12,14,.9)"; ctx.lineWidth = 2;
+    for (const t of [-.5, 0, .5]) {
+      const bx = px + ux * (d - 40) - uy * l * t, by = py + uy * (d - 40) + ux * l * t;
+      if (rectSousZones(bx - 24, by - 24, 48, 48, W, H)) continue; // une flèche qui toucherait le HUD ou le journal est omise
+      ctx.beginPath(); ctx.moveTo(bx - ux * 22, by - uy * 22); ctx.lineTo(bx - uy * 9, by + ux * 9); ctx.lineTo(bx + uy * 9, by - ux * 9); ctx.closePath(); ctx.stroke(); ctx.fill();
+    }
+    dessins.push(plaque(ctx, "RUÉE " + CAPS_V143[e.cap].toUpperCase() + " " + reste + " s", px, py - LIBELLE_VAGUE.haut, "#ffb09a", W, H));
+  }
+  ctx.restore();
+  return dessins;
 }
 let dialogue = null, cle = "", partie = null;
 function creer() {

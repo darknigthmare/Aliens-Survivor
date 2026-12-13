@@ -108,7 +108,7 @@ test("Panneau : le lancement transmet les deux réglages choisis, le bilan affic
   const html=read("./expedition.html");
   for(const id of ["panel","title","brief","launch","death-modes","difficulty-modes","bilan","figures","team","final","feedback","close","go"])
     assert.match(html,new RegExp('id="apres-'+id+'"'),id);
-  assert.match(html,/campagne-apres-panel\.css/);
+  assert.match(html,/campagne-apres-panel\.css/);assert.match(html,/id="apres-team-titre"/);
   assert.match(read("./world-view.mjs"),/apresConsole\(/);
   const doc=fakeDocument(),before=globalThis.document;
   globalThis.document=doc;
@@ -153,5 +153,11 @@ test("Panneau : le lancement transmet les deux réglages choisis, le bilan affic
     assert.equal(shown[0].textContent,last.final.title);
     assert.deepEqual(shown.slice(1,-1).map(n=>n.textContent),last.final.lines);
     assert.deepEqual(shown.at(-1).children.map(li=>li.dataset.state),last.final.team.map(m=>m.state));
+    // Défaut D7 : l'équipe n'est listée qu'une fois au bilan final (liste de sortie vide et masquée).
+    assert.equal(at("team").hidden,true);assert.equal(at("team-titre").hidden,true);assert.equal(at("team").children.length,0);
+    const noms=[...at("team").children,...shown.at(-1).children].map(li=>li.children[0].textContent);
+    assert.equal(new Set(noms).size,noms.length,"un équipier n'apparaît qu'une fois");
+    ui.bilan(apresBilan(fall({death:"normal"})));
+    assert.equal(at("team").hidden,false);assert.equal(at("team").children.length,3);
   }finally{globalThis.document=before;}
 });
