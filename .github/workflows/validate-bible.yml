@@ -635,3 +635,6 @@ jobs:
 
       - name: Validate v1.44 level registry (mondes de campagne)
         run: python3 scripts/validate_level_monde_quartiers_v144.py
+
+      - name: Validate v1.44 level registry (derelict)
+        run: python3 scripts/validate_level_quartiers_derelict_v144.py

@@ -36,7 +36,7 @@ export function alea(graine, x, y) {
 // 4 S, 8 O) ; pour un mur, côtés au sol, puis coins au sol (16 NE, 32 SE, 64 SO, 128 NO) ; meuble : 0, ou
 // 1 couchette, 2 table, 3 armoire.
 const tables = new WeakMap();
-export const grammaireArt = (def, ferme) => def.grammaire === "exterieur" && ferme ? "hall" : GRAMMAIRES_ART.includes(def.grammaire) ? def.grammaire : "dedale";
+export const grammaireArt = (def, ferme) => GRAMMAIRES_ART.includes(def.art) ? def.art : def.grammaire === "exterieur" && ferme ? "hall" : GRAMMAIRES_ART.includes(def.grammaire) ? def.grammaire : "dedale";
 export function decorDuPlan(plan, defs, graine = 0) {
   let t = tables.get(plan);
   if (t && t.graine === graine >>> 0) return t;

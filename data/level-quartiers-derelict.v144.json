@@ -1,0 +1,519 @@
+{
+  "version": "1.44",
+  "bible": "docs/bible/181_LEVEL_DESIGN_QUARTIERS.md",
+  "decisions": [
+    "57 : une carte est un assemblage de quartiers",
+    "58 : les zones s'ouvrent",
+    "59 : terrain utilisable (descripteur fourni par ce module ; règles dans terrain-v144.mjs)",
+    "60 : toutes les cartes (le Derelict était le lieu sans plan)"
+  ],
+  "notes": "Survie sur le Derelict, en cinq quartiers : plateau rocheux et point de pose (noyau), abords de l'épave, entrée et galeries, salle du pilote, soute aux œufs sous la galerie. Première utilisation de la grammaire « epave » (salles ovales reliées par des boyaux courbes). Plans ORIGINAUX : ils suivent la fonction des lieux, jamais un plan publié, un décor ou un site ; aucun dialogue cité. Ce n'est pas un nouveau contrat : la Survie de LV-426 (mission_survival) reçoit un autre plan, avec sa horde, sa durée, ses vagues et son extraction. Rien n'a été vu en navigateur ni joué.",
+  "status": "PROVISOIRE",
+  "visual_status": "BLOCKOUT",
+  "rules_status": "tested",
+  "balance_status": "not_measured_with_players",
+  "performance_status": "not_measured",
+  "productionReady": false,
+  "browser_status": "not_seen_in_browser",
+  "source": {
+    "lieu": {
+      "classement": "FILM",
+      "oeuvres": [
+        "F79",
+        "F86"
+      ],
+      "detail": "Le vaisseau échoué de LV-426 et sa fonction générale (une épave non humaine, un poste de pilotage, une soute d'œufs) viennent des films. Références de mémoire, à vérifier sur l'œuvre."
+    },
+    "plan_interieur": {
+      "classement": "ORI",
+      "detail": "Le découpage en cinq quartiers, les salles ovales, les boyaux, le couloir annulaire, les deux puits, le couvoir, l'alcôve, toutes les tailles et positions sont des créations du jeu. Aucun plan publié n'est repris."
+    },
+    "survie": {
+      "classement": "ORI",
+      "detail": "Aucune œuvre ne montre une Survie de trente minutes sur l'épave ; le point de pose, ses cuves et son socle de sentinelle sont des créations du jeu."
+    },
+    "ennemis": {
+      "classement": "contrat existant",
+      "detail": "Horde du contrat mission_survival, inchangée : aucun type d'ennemi, aucune valeur de horde n'est créé ou modifié par ce module."
+    }
+  },
+  "missions": {
+    "rule": "le contrat mission_survival avec l'option de création quartiersDerelict, hors défi quotidien",
+    "contrat": "mission_survival",
+    "lieu": "derelict",
+    "unchanged": [
+      "registres data/*.v1xx.json antérieurs et data/prototype-v1xx.json",
+      "parties de référence",
+      "Survie de Hadley (plan en quartiers ou ancien plan)",
+      "défi quotidien",
+      "convoi (mission_survival_apc)",
+      "mode Infini (mission_survival_endless)",
+      "Survies de film, cartes sans fin et cartes fermées"
+    ]
+  },
+  "modules": [
+    "prototype/quartiers-derelict-v144.mjs",
+    "prototype/quartiers-v144.mjs",
+    "prototype/quartiers-cartes-v144.mjs",
+    "prototype/quartiers-art-v144.mjs",
+    "prototype/terrain-v144.mjs",
+    "prototype/grille-v144.mjs"
+  ],
+  "tests": [
+    "prototype/quartiers-derelict-v144.test.mjs"
+  ],
+  "activation": "Option de création `quartiersDerelict` (true ou false), activée par la vue (activerQuartiersDerelictVue) seulement quand l'adresse porte `&lieu=derelict` ; `&plan=ancien` garde l'ancien plan. Entrée de menu : prototype/accueil.html, liste « Derelict », lien index.html?contrat=mission_survival&lieu=derelict. Sans l'option, aucun crochet n'agit.",
+  "generalisation": "etendreQuartiers passe désormais l'état à `admet` (second argument, facultatif) : une inscription peut partager un contrat avec Hadley et n'en reconnaître que les états qui portent son lieu. grammaireArt lit un champ `art` facultatif sur un quartier du plan pour emprunter un habillage.",
+  "hooks": {
+    "prototype/core.mjs": [
+      "import \"./quartiers-derelict-v144.mjs\""
+    ],
+    "prototype/save.mjs": [
+      "quartiersDerelict:d.quartiers?.lieu===\"derelict\""
+    ],
+    "prototype/view.mjs": [
+      "activerQuartiersDerelictVue()"
+    ],
+    "prototype/quartiers-v144.mjs": [
+      "admet: (m, d) => p.admet(m, d) || e.admet(m, d)",
+      "extension?.admet(d.missionId, d)"
+    ],
+    "prototype/quartiers-art-v144.mjs": [
+      "GRAMMAIRES_ART.includes(def.art) ? def.art :"
+    ],
+    "prototype/accueil.html": [
+      "contrat=mission_survival&amp;lieu=derelict"
+    ]
+  },
+  "determinism": "Le plan vient d'un générateur dérivé de la graine, propre au module ; aucun tirage dans le générateur de la partie. Seize essais validés au plus, puis repli déterministe (plan construit sans tirage). Les ancres (départ, relais, extraction, sas, commandes, point de pose) ne dépendent pas de la graine.",
+  "save": {
+    "fields": [
+      "quartiers"
+    ],
+    "shape": {
+      "revision": 1,
+      "ouverts": "quatre booléens",
+      "tenue": "quatre comptes de ticks",
+      "lieu": "derelict"
+    },
+    "legacy": "Une sauvegarde antérieure reçoit quartiers = null et reprend sur l'ancien plan. Une sauvegarde de Hadley en quartiers n'a pas le champ `lieu` et reste contrôlée par quartiers-v144.mjs. save.mjs recrée la partie de contrôle avec l'option quartiersDerelict quand l'état porte le lieu."
+  },
+  "values": {
+    "revision": 1,
+    "cols": 128,
+    "rows": 88,
+    "tile": 32,
+    "minutes": [
+      4,
+      10,
+      16,
+      22
+    ],
+    "annonceSecondes": 30,
+    "commandeSecondes": 3,
+    "commandePortee": 56,
+    "essais": 16,
+    "casiers": [
+      2,
+      3,
+      3,
+      2,
+      2
+    ],
+    "largeurPorte": 3
+  },
+  "new_numbers": {
+    "rule": "aucun chiffre de règle nouveau ; seuls des tailles et positions de plan",
+    "reused": {
+      "minutes, annonceSecondes, commandeSecondes, commandePortee, essais, casiers, largeurPorte": "data/level-quartiers.v144.json (plan de Hadley)",
+      "cols, rows": "grille du plan en quartiers, prototype/grille-v144.mjs (128 × 88)",
+      "écarts de pose (6 cases pour bouches et casiers, 5 et dégagement 3 pour les colonnes), 5 à 8 colonnes de résine": "ceux de la ruche de Hadley, prototype/quartiers-v144.mjs"
+    },
+    "plan": "rectangles des quartiers, sas, commandes, ancres, point de pose, salles ovales, anneau, siège, nombre de rochers, de bouches et de cuves par quartier, flèche des boyaux : fiche `lieu` ci-dessous et module ; choisis pour ce plan, jamais joués"
+  },
+  "lieu": {
+    "id": "derelict",
+    "lieu": "Derelict",
+    "film": "F79",
+    "contrat": "mission_survival",
+    "cols": 128,
+    "rows": 88,
+    "depart": [
+      15,
+      43
+    ],
+    "relais": [
+      9,
+      34
+    ],
+    "sortie": [
+      20,
+      56
+    ],
+    "sortieQuartier": "plateau",
+    "quartiers": [
+      {
+        "id": "plateau",
+        "nom": "Plateau rocheux et point de pose",
+        "grammaire": "exterieur",
+        "art": "exterieur",
+        "cases": [
+          3,
+          3,
+          26,
+          82
+        ],
+        "eteint": false
+      },
+      {
+        "id": "abords",
+        "nom": "Abords de l’épave",
+        "grammaire": "exterieur",
+        "art": "exterieur",
+        "cases": [
+          32,
+          3,
+          30,
+          82
+        ],
+        "eteint": false
+      },
+      {
+        "id": "galeries",
+        "nom": "Entrée et galeries",
+        "grammaire": "epave",
+        "art": "ruche",
+        "cases": [
+          65,
+          3,
+          34,
+          46
+        ],
+        "eteint": true
+      },
+      {
+        "id": "pilote",
+        "nom": "Salle du pilote",
+        "grammaire": "epave",
+        "art": "ruche",
+        "cases": [
+          102,
+          3,
+          23,
+          46
+        ],
+        "eteint": true
+      },
+      {
+        "id": "soute",
+        "nom": "Soute aux œufs",
+        "grammaire": "epave",
+        "art": "ruche",
+        "cases": [
+          65,
+          52,
+          60,
+          33
+        ],
+        "eteint": true
+      }
+    ],
+    "sas": [
+      {
+        "ouvre": "abords",
+        "cases": [
+          29,
+          20,
+          3,
+          3
+        ],
+        "commande": [
+          27,
+          21
+        ]
+      },
+      {
+        "ouvre": "abords",
+        "cases": [
+          29,
+          62,
+          3,
+          3
+        ],
+        "commande": [
+          27,
+          63
+        ]
+      },
+      {
+        "ouvre": "galeries",
+        "cases": [
+          62,
+          12,
+          3,
+          3
+        ],
+        "commande": [
+          60,
+          13
+        ]
+      },
+      {
+        "ouvre": "galeries",
+        "cases": [
+          62,
+          36,
+          3,
+          3
+        ],
+        "commande": [
+          60,
+          37
+        ]
+      },
+      {
+        "ouvre": "pilote",
+        "cases": [
+          99,
+          10,
+          3,
+          3
+        ],
+        "commande": [
+          97,
+          11
+        ]
+      },
+      {
+        "ouvre": "pilote",
+        "cases": [
+          99,
+          38,
+          3,
+          3
+        ],
+        "commande": [
+          97,
+          39
+        ]
+      },
+      {
+        "ouvre": "soute",
+        "cases": [
+          72,
+          49,
+          3,
+          3
+        ],
+        "commande": [
+          73,
+          47
+        ]
+      },
+      {
+        "ouvre": "soute",
+        "cases": [
+          90,
+          49,
+          3,
+          3
+        ],
+        "commande": [
+          91,
+          47
+        ]
+      }
+    ],
+    "appui": {
+      "id": "point_de_pose",
+      "nom": "Point de pose",
+      "x": 12,
+      "y": 40,
+      "w": 7,
+      "h": 7,
+      "socle": [
+        13,
+        43
+      ],
+      "quartier": "plateau"
+    },
+    "formes": {
+      "galeries": {
+        "entreeNord": [
+          72,
+          13,
+          5,
+          4
+        ],
+        "entreeSud": [
+          72,
+          37,
+          5,
+          4
+        ],
+        "grande": [
+          84,
+          25,
+          7,
+          6
+        ],
+        "nord": [
+          92,
+          11,
+          4,
+          3
+        ],
+        "sud": [
+          92,
+          39,
+          4,
+          3
+        ]
+      },
+      "pilote": {
+        "salle": [
+          114,
+          25,
+          6,
+          8
+        ],
+        "siege": [
+          113,
+          24,
+          3,
+          3
+        ],
+        "seuil": [
+          105,
+          24,
+          3,
+          3
+        ],
+        "anneau": [
+          [
+            103,
+            11
+          ],
+          [
+            107,
+            5
+          ],
+          [
+            119,
+            5
+          ],
+          [
+            123,
+            11
+          ],
+          [
+            123,
+            39
+          ],
+          [
+            119,
+            45
+          ],
+          [
+            107,
+            45
+          ],
+          [
+            103,
+            39
+          ],
+          [
+            103,
+            11
+          ]
+        ]
+      },
+      "soute": {
+        "palierOuest": [
+          73,
+          58,
+          5,
+          4
+        ],
+        "palierEst": [
+          91,
+          58,
+          5,
+          4
+        ],
+        "grande": [
+          102,
+          72,
+          15,
+          9
+        ],
+        "couvoir": [
+          74,
+          75,
+          6,
+          6
+        ],
+        "alcove": [
+          119,
+          58,
+          4,
+          4
+        ]
+      }
+    },
+    "ouvertures": {
+      "survieMinutes": [
+        4,
+        10,
+        16,
+        22
+      ]
+    },
+    "status": "PROVISOIRE",
+    "visual_status": "BLOCKOUT"
+  },
+  "opening": "Chaque quartier hors noyau est muré, sas compris, tant qu'il est fermé. Il s'ouvre à sa minute (4:00, 10:00, 16:00, 22:00 ; moitié en Survie de quinze minutes), annoncée 30 s avant dans le journal, ou plus tôt en restant 3 s près d'une de ses commandes. Les commandes des abords sont sur le plateau, celles des galeries dans les abords, celles de la salle du pilote et de la soute dans les galeries : la soute peut s'ouvrir avant la salle du pilote. Extraction au point de pose (noyau).",
+  "terrain": {
+    "consumer": "prototype/terrain-v144.mjs, par quartiersTerrain",
+    "shape": "{quartiers, portes, bouches, cuves, conduites, generateurs, appuis}",
+    "choices": {
+      "portes": "aucune : ni l'extérieur ni une épave non humaine n'ont de portes de colonie",
+      "generateurs": "aucun : bible 181 §5, l'épave n'a pas de générateur ; ses trois quartiers restent éteints",
+      "conduites": "aucune : le jet de vapeur est réservé au dédale industriel",
+      "cuves": "deux, au point de pose seulement (matériel débarqué) ; aucune aux abords ni dans l'épave",
+      "appuis": "un seul, le point de pose, avec un socle de sentinelle ; aucun dans l'épave",
+      "bouches": "fissures du plateau et brèches de la coque (3, 3, 3, 2, 4) ; règle commune des bouches, soudure comprise",
+      "zones_eteintes": "galeries, salle du pilote et soute ; plateau et abords éclairés",
+      "acide": "règle commune (flaques laissées par certains ennemis tués) ; rien à poser"
+    },
+    "status": "descripteur accepté par terrainDescripteurRefus sur mille graines ; création, ouverture de deux quartiers, deux minutes de partie et reprise testées avec l'option terrain ; règles de terrain non rejouées sur ce plan"
+  },
+  "validation": {
+    "rule": "bible 181 §7",
+    "seeds": 1000,
+    "fallbacks_in_1000": 0,
+    "checks": [
+      "toutes les contraintes de validerPlan (connexité pour chaque état d'ouverture atteignable, poches, salles de plus de 6 × 6 à deux sorties, chemin du noyau à l'extraction, descripteur de terrain)",
+      "cinq quartiers : deux à l'extérieur, trois dans l'épave",
+      "deux sas par quartier fermé, commande sur le sol d'un quartier qui s'ouvre avant",
+      "ni porte, ni générateur, ni conduite",
+      "épave éteinte, extérieur éclairé",
+      "cuves et point d'appui au point de pose seulement",
+      "salle du pilote : exactement un passage (exception de la bible 181 §7)",
+      "casiers sur le sol de leur quartier",
+      "trois points d'apparition au moins par quartier"
+    ]
+  },
+  "limits": [
+    "Rien n'a été vu dans un navigateur ; aucune valeur n'est équilibrée ; aucun coût mesuré (grille de 128 × 88 cases, comme Hadley).",
+    "Ce n'est pas un contrat distinct : briefing, intitulé du contrat, records, déblocages et bilan sont ceux de la Survie de Hadley (mission_survival) ; seul le plan et les libellés des quartiers disent « Derelict ».",
+    "Horde inchangée : toute la horde de la Survie de LV-426, pas seulement œufs, parasites et guerriers ; aucun œuf n'est posé dans la soute par le plan.",
+    "Pas d'habillage propre à l'épave : elle emprunte celui de la ruche ; le siège du pilote est un bloc de mur de 3 × 3 cases sans dessin propre ; aucune silhouette de l'épave vue de l'extérieur.",
+    "Les passages entre plateau, abords et coque sont dessinés et nommés « SAS » comme partout ; à l'extérieur ce sont des passages entre crêtes.",
+    "Les bouches du plateau et de l'épave se soudent comme des bouches de conduit (règle commune) : à confirmer pour des fissures et des brèches.",
+    "L'épave n'a pas de générateur : trois quartiers sur cinq restent éteints toute la partie.",
+    "La salle du pilote n'a qu'un passage de trois cases (exception voulue par la bible) : on peut s'y faire enfermer par la horde.",
+    "Pas de carte sans fin, pas de Survie de quinze minutes essayée en partie (seul le calcul des minutes est testé), pas de modules de secteur, de barricades ni d'archives sur ce plan.",
+    "Les lieux nommés de la v1.43 n'ont pas de salle sur ce plan (le point de pose n'en fait pas partie)."
+  ]
+}

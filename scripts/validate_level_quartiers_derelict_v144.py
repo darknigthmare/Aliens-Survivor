@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Valide le registre de la Survie sur le Derelict en quartiers v1.44 (bible 181, décisions 57 à 60 : cinq
+quartiers, deux à l'extérieur et trois dans l'épave, zones qui s'ouvrent à l'heure ou par commande de sas,
+descripteur de terrain sans porte, sans générateur et sans conduite).
+
+Vérifie le schéma de data/level-quartiers-derelict.v144.json, que chaque valeur et la fiche du lieu sont celles
+du code (lues en exécutant les modules), qu'aucun chiffre de règle n'est propre au module (ils sont ceux du
+plan de Hadley), les statuts PROVISOIRE et BLOCKOUT, le classement de source (lieu : film ; plan intérieur et
+Survie : créations du jeu), que mille graines donnent un plan qui passe le validateur (bible 181 §7 et règles
+de l'épave) et que le repli déterministe le passe aussi, la forme du descripteur de terrain, que les crochets
+annoncés existent et tiennent chacun sur une ligne du moteur, de la sauvegarde et de la vue, que le module ne
+tire jamais dans le générateur de la partie, qu'une partie de référence, Hadley, le défi quotidien et les
+autres contrats ne portent pas ce plan, et que les tests du lot existent. Aucune dépendance externe.
+Ce validateur ne déclare ni équilibrage, ni performance, ni fidélité visuelle, ni essai en navigateur.
+"""
+import json, re, subprocess, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+errors = []
+data = json.loads((ROOT / "data/level-quartiers-derelict.v144.json").read_text(encoding="utf8"))
+IDS = ["plateau", "abords", "galeries", "pilote", "soute"]
+GRAMMAIRES = ["exterieur", "exterieur", "epave", "epave", "epave"]
+
+if data.get("version") != "1.44": errors.append("VERSION INATTENDUE")
+if data.get("productionReady") is not False or data.get("balance_status") != "not_measured_with_players":
+    errors.append("STATUT GLOBAL : productionReady doit être false, équilibrage non mesuré")
+if data.get("browser_status") != "not_seen_in_browser": errors.append("STATUT NAVIGATEUR : rien n'a été vu en navigateur")
+if data.get("performance_status") != "not_measured": errors.append("PERFORMANCE : non mesurée")
+if data.get("status") != "PROVISOIRE" or data.get("visual_status") != "BLOCKOUT" or data.get("rules_status") != "tested": errors.append("STATUTS PROVISOIRE, BLOCKOUT, tested ATTENDUS")
+if not (ROOT / data.get("bible", "")).is_file(): errors.append("BIBLE ABSENTE")
+if len(data.get("decisions", [])) != 4: errors.append("QUATRE DÉCISIONS ATTENDUES (57 À 60)")
+for path in data.get("modules", []) + data.get("tests", []) + list(data.get("hooks", {})):
+    if not (ROOT / path).is_file(): errors.append(f"FICHIER ABSENT : {path}")
+if data.get("modules", [None])[0] != "prototype/quartiers-derelict-v144.mjs" or len(data.get("tests", [])) != 1: errors.append("MODULE ET TEST ATTENDUS")
+if "ORIGINAUX" not in data.get("notes", "") or "aucun dialogue" not in data.get("notes", ""): errors.append("NOTES : PLANS ORIGINAUX, AUCUN DIALOGUE CITÉ")
+if "quartiersDerelict" not in data.get("activation", "") or "lieu=derelict" not in data.get("activation", "") or "plan=ancien" not in data.get("activation", ""):
+    errors.append("ACTIVATION : OPTION quartiersDerelict, &lieu=derelict ET &plan=ancien")
+
+# ---- Classement de source : le lieu vient des films ; le plan intérieur et la Survie sont des créations du jeu ----
+source = data.get("source", {})
+if source.get("lieu", {}).get("classement") != "FILM" or not source.get("lieu", {}).get("oeuvres"): errors.append("SOURCE : LE LIEU VIENT DES FILMS")
+if source.get("plan_interieur", {}).get("classement") != "ORI" or source.get("survie", {}).get("classement") != "ORI": errors.append("SOURCE : PLAN INTÉRIEUR ET SURVIE SONT DES CRÉATIONS DU JEU (ORI)")
+if "inchangée" not in source.get("ennemis", {}).get("detail", ""): errors.append("SOURCE : HORDE DU CONTRAT, INCHANGÉE")
+
+missions = data.get("missions", {})
+if missions.get("contrat") != "mission_survival" or missions.get("lieu") != "derelict" or len(missions.get("unchanged", [])) < 5: errors.append("MISSIONS : CONTRAT mission_survival, LIEU derelict, CE QUI NE CHANGE PAS")
+c = data.get("lieu", {})
+if (c.get("id"), c.get("lieu"), c.get("contrat"), c.get("cols"), c.get("rows")) != ("derelict", "Derelict", "mission_survival", 128, 88): errors.append("LIEU : DERELICT, 128 × 88, CONTRAT mission_survival")
+if c.get("status") != "PROVISOIRE" or c.get("visual_status") != "BLOCKOUT": errors.append("LIEU : STATUTS")
+qs = c.get("quartiers", [])
+if [q.get("id") for q in qs] != IDS or [q.get("grammaire") for q in qs] != GRAMMAIRES: errors.append("CINQ QUARTIERS : DEUX À L'EXTÉRIEUR, TROIS DANS L'ÉPAVE")
+if [q.get("eteint") for q in qs] != [False, False, True, True, True]: errors.append("NOYAU ET EXTÉRIEUR ÉCLAIRÉS, ÉPAVE ÉTEINTE")
+for k, q in enumerate(qs):
+    x, y, w, h = q.get("cases", [0, 0, 0, 0])
+    if not q.get("nom") or not (x >= 1 and y >= 1 and x + w <= 127 and y + h <= 87): errors.append(f"{q.get('id')} : NOM OU HORS DE LA CARTE")
+    for o in qs[:k]:
+        a, b, e, f = o["cases"]
+        if not (x >= a + e + 3 or a >= x + w + 3 or y >= b + f + 3 or b >= y + h + 3): errors.append(f"{q.get('id')} : BANDE DE MUR DE TROIS CASES AVEC {o['id']}")
+sas = c.get("sas", [])
+if [a.get("ouvre") for a in sas] != [i for i in IDS[1:] for _ in range(2)]: errors.append("DEUX SAS PAR QUARTIER FERMÉ")
+for a in sas:
+    x, y, w, h = a.get("cases", [0, 0, 0, 0])
+    if [w, h] != [3, 3]: errors.append("SAS DE TROIS CASES")
+    if a.get("commande") != ([x + 1, y - 2] if a.get("ouvre") == "soute" else [x - 2, y + 1]): errors.append("COMMANDE DE SAS DEUX CASES AVANT LE SAS")
+if c.get("ouvertures") != {"survieMinutes": [4, 10, 16, 22]} or c.get("sortieQuartier") != "plateau": errors.append("OUVERTURES 4:00, 10:00, 16:00, 22:00 ; EXTRACTION AU POINT DE POSE")
+if c.get("appui", {}).get("quartier") != "plateau": errors.append("POINT D'APPUI : LE POINT DE POSE")
+values = data.get("values", {})
+if data.get("save", {}).get("fields") != ["quartiers"] or data.get("save", {}).get("shape", {}).get("lieu") != "derelict": errors.append("SAUVEGARDE : CHAMP quartiers, ÉTAT QUI PORTE LE LIEU")
+choix = data.get("terrain", {}).get("choices", {})
+if set(choix) != {"portes", "generateurs", "conduites", "cuves", "appuis", "bouches", "zones_eteintes", "acide"} or not all(choix.values()): errors.append("TERRAIN : CHAQUE CHOIX JUSTIFIÉ")
+for nom in ("portes", "generateurs", "conduites"):
+    if not choix.get(nom, "").startswith(("aucune", "aucun")): errors.append(f"TERRAIN : {nom} ABSENTS DU DERELICT")
+validation = data.get("validation", {})
+if validation.get("seeds") != 1000 or len(validation.get("checks", [])) < 6 or validation.get("fallbacks_in_1000") != 0: errors.append("VALIDATION : MILLE GRAINES, SIX CONTRÔLES AU MOINS, AUCUN REPLI")
+if len(data.get("limits", [])) < 6 or not any("navigateur" in l for l in data.get("limits", [])): errors.append("LIMITES NON DÉCLARÉES")
+if "aucun chiffre de règle nouveau" not in data.get("new_numbers", {}).get("rule", ""): errors.append("CHIFFRES : AUCUN CHIFFRE DE RÈGLE NOUVEAU")
+
+# ---- Les valeurs du registre sont celles du code ; mille graines ----------------------------------------
+probe = subprocess.run(["node", "--input-type=module", "-e", """
+import {QUARTIERS_DERELICT, derelictFiche, genererDerelict, derelictDeRepli, validerDerelict, quartiersDerelictParDefaut} from "./prototype/quartiers-derelict-v144.mjs";
+import {QUARTIERS, sortiesDeSalle} from "./prototype/quartiers-v144.mjs";
+import {starterWeapon} from "./prototype/survival.mjs";
+import {create, snapshot} from "./prototype/core.mjs";
+let invalides = [], replis = 0, essais = 0, formes = new Set(), interdits = 0, pilote = 0;
+for (let seed = 1; seed <= 1000; seed++) {
+  const plan = genererDerelict(seed), v = validerDerelict(plan), T = plan.terrain;
+  if (!v.ok) invalides.push([seed, v.raisons]);
+  replis += plan.repli ? 1 : 0; essais = Math.max(essais, plan.essais);
+  formes.add(Object.keys(T).join() + "|" + ["quartiers", "bouches", "cuves", "appuis"].map(k => Object.keys(T[k][0] ?? {}).join()).join("|"));
+  if (T.portes.length || T.generateurs.length || T.conduites.length || T.cuves.some(c => c.quartier !== "plateau")) interdits++;
+  if (sortiesDeSalle(plan.base, plan.pilote, plan.cols, plan.rows) !== 1) pilote++;
+}
+const m = "mission_survival", w = starterWeapon(m), reference = create(12345, w, m), sans = create(12345, w, m, undefined, {quartiersDerelict: false}), neuve = create(12345, w, m, undefined, {quartiersDerelict: true});
+const hadley = create(12345, w, m, undefined, {quartiers: true});
+const exclus = ["mission_survival_apc", "mission_survival_endless", "mission_extract", "mission_survival_f79", "mission_survival_p12", "mission_carte_sulaco"].map(x => create(12345, starterWeapon(x), x, undefined, {quartiersDerelict: true}).quartiers);
+exclus.push(create(12345, "weapon_m41a", m, "marine", {quartiersDerelict: true, rules: {directives: [], alert: 0, daily: "2026-12-12"}}).quartiers);
+const regles = ["minutes", "annonceSecondes", "commandeSecondes", "commandePortee", "essais", "casiers", "largeurPorte", "revision", "tile", "cols", "rows"];
+console.log(JSON.stringify({values: QUARTIERS_DERELICT, fiche: derelictFiche(), invalides: invalides.slice(0, 3), replis, essais, formes: [...formes], interdits, pilote, repli: validerDerelict(derelictDeRepli()),
+  defaut: quartiersDerelictParDefaut(), reference: reference.quartiers, referenceGrille: reference.grid.length, identique: snapshot(reference) === snapshot(sans), neuve: neuve.quartiers, neuveGrille: neuve.grid.length,
+  hadley: hadley.quartiers, exclus, propres: Object.keys(QUARTIERS_DERELICT).filter(k => !["status", "visual"].includes(k) && !regles.includes(k)),
+  memes: regles.every(k => JSON.stringify(QUARTIERS_DERELICT[k]) === JSON.stringify(QUARTIERS[k]))}));
+"""], cwd=ROOT, capture_output=True, text=True)
+FORME = "quartiers,portes,bouches,cuves,conduites,generateurs,appuis|id,grammaire,cases,eteint,ouvert|x,y,quartier|x,y,quartier|id,nom,x,y,w,h,socle,quartier"
+total = 0
+if probe.returncode != 0:
+    errors.append("LES MODULES NE SE CHARGENT PAS : " + probe.stderr.strip()[-300:])
+else:
+    code = json.loads(probe.stdout)
+    live = {k: v for k, v in code["values"].items() if k not in ("status", "visual")}
+    if live != values: errors.append("VALEURS : REGISTRE ET CODE DIFFÈRENT")
+    if code["values"].get("status") != "PROVISOIRE" or code["values"].get("visual") != "BLOCKOUT": errors.append("STATUTS DU CODE")
+    if code["propres"] or code["memes"] is not True: errors.append("CHIFFRES : TOUTE VALEUR DE RÈGLE DOIT ÊTRE CELLE DU PLAN DE HADLEY")
+    if code["fiche"] != {a: b for a, b in c.items() if a not in ("status", "visual_status")}: errors.append("FICHE DU REGISTRE ET CODE DIFFÈRENT")
+    if code["invalides"]: errors.append(f"MILLE GRAINES, PLAN REFUSÉ PAR LE VALIDATEUR {code['invalides']}")
+    if code["essais"] > values.get("essais", 0): errors.append("ESSAIS NON BORNÉS")
+    if code["replis"] != validation.get("fallbacks_in_1000"): errors.append(f"{code['replis']} REPLIS, LE REGISTRE EN DÉCLARE {validation.get('fallbacks_in_1000')}")
+    if code["repli"] != {"ok": True, "raisons": []}: errors.append(f"REPLI DÉTERMINISTE REFUSÉ PAR LE VALIDATEUR {code['repli']}")
+    if code["formes"] != [FORME]: errors.append(f"DESCRIPTEUR DE TERRAIN, FORME INATTENDUE {code['formes']}")
+    if code["interdits"]: errors.append("PORTE, GÉNÉRATEUR, CONDUITE OU CUVE HORS DU POINT DE POSE")
+    if code["pilote"]: errors.append("LA SALLE DU PILOTE DOIT GARDER UN PASSAGE UNIQUE")
+    if code["defaut"] is not False or any(e is not None and e.get("lieu") == "derelict" for e in code["exclus"]): errors.append("ACTIVATION : RIEN PAR DÉFAUT ; JAMAIS SUR UN AUTRE CONTRAT NI AU DÉFI QUOTIDIEN")
+    if code["reference"] is not None or code["referenceGrille"] != 64 * 44 or code["identique"] is not True: errors.append("UNE PARTIE DE RÉFÉRENCE NE DOIT PAS PORTER CE PLAN")
+    if code["hadley"] != {"revision": 1, "ouverts": [False] * 4, "tenue": [0] * 4}: errors.append("HADLEY EN QUARTIERS : ÉTAT INCHANGÉ, SANS LE CHAMP lieu")
+    if code["neuve"] != {"revision": values.get("revision"), "ouverts": [False] * 4, "tenue": [0] * 4, "lieu": "derelict"} or code["neuveGrille"] != 128 * 88: errors.append("ÉTAT INITIAL DES QUARTIERS")
+    total = 1000
+
+# ---- Crochets : présents dans les fichiers annoncés, une ligne dans le moteur, la sauvegarde et la vue ----
+ATTENDUS = {"prototype/core.mjs", "prototype/save.mjs", "prototype/view.mjs", "prototype/quartiers-v144.mjs", "prototype/quartiers-art-v144.mjs", "prototype/accueil.html"}
+if set(data.get("hooks", {})) != ATTENDUS: errors.append("CROCHETS : FICHIERS INATTENDUS")
+for path, needles in data.get("hooks", {}).items():
+    text = (ROOT / path).read_text(encoding="utf8") if (ROOT / path).is_file() else ""
+    for needle in needles:
+        if needle not in text: errors.append(f"{path} : CROCHET ABSENT « {needle} »")
+for path in ("prototype/core.mjs", "prototype/view.mjs", "prototype/save.mjs"):
+    text = (ROOT / path).read_text(encoding="utf8")
+    if len([l for l in text.splitlines() if re.search(r"quartiers-derelict-v144|[qQ]uartiersDerelict", l)]) != 1: errors.append(f"{path} : UNE SEULE LIGNE DE CROCHET ATTENDUE POUR LE DERELICT")
+
+# ---- Déterminisme et contenu ----------------------------------------------------------------------------
+module = (ROOT / "prototype/quartiers-derelict-v144.mjs").read_text(encoding="utf8")
+if re.search(r"\bs\.rng\b|Math\.random|Date\.now|from \"\./core\.mjs\"", re.sub(r"^\s*//.*$", "", module, flags=re.M)): errors.append("MODULE : TIRAGE OU DÉPENDANCE INTERDITE")
+for needle in ("PROVISOIRE", "BLOCKOUT", "ORIGINAUX", "ORI", '"epave"', "atelierDePlan(", "validerPlan(", "grilleDuPlan(", "etendreQuartiers(", "terrainOuvrirQuartier(", "etatsAtteignables(", "ouvertureTick(", "sortiesDeSalle("):
+    if needle not in module: errors.append(f"MODULE : « {needle} » ATTENDU")
+if "drawImage" in module: errors.append("MODULE : AUCUNE IMAGE, FORMES SIMPLES SEULEMENT")
+tests = "".join((ROOT / p).read_text(encoding="utf8") for p in data.get("tests", []) if (ROOT / p).is_file())
+for needle in ("seed <= 1000", "derelictDeRepli()", "ancienne sauvegarde", "restoreRun(serializeRun(", "parties de référence", "snapshot(b), snapshot(a)", "assert.throws",
+               "poche isolée", "sans deux sorties", "pas de chemin du noyau à l'extraction", "plan=ancien", "lieu=derelict", "ouverture des sas dans 30 s",
+               "quartier ouvert non relié au noyau", "descripteur de terrain refusé", "la salle du pilote garde un passage unique", "ni porte, ni générateur, ni conduite sur le Derelict",
+               "l'épave est éteinte, l'extérieur éclairé", "cuve hors du point de pose", "commande de sas hors d'un quartier précédent", "commande de sas mal placée",
+               "moins de deux sas pour un quartier", "casier hors du sol de son quartier", "cinq quartiers attendus", "terrain: true", "défi quotidien", "Survie de quinze minutes"):
+    if needle not in tests: errors.append(f"TESTS : « {needle} » NON COUVERT")
+
+if errors:
+    print("\n".join(errors)); sys.exit(1)
+print(f"PASS level quartiers derelict v1.44 : Survie sur le Derelict en {len(qs)} quartiers ({c['cols']} × {c['rows']}), contrat {c['contrat']}, "
+      f"ouverture à {', '.join(str(m) + ':00' for m in values['minutes'])} ou par commande de sas, {total} plans valides (0 repli), "
+      f"ni porte ni générateur ni conduite, épave éteinte, toutes valeurs PROVISOIRES ; visuel BLOCKOUT ; rien vu en navigateur")
