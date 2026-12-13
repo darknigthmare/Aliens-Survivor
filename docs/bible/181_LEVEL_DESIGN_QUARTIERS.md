@@ -273,7 +273,7 @@ Réponses du propriétaire aux points laissés « à confirmer » aux §12 à §
 | 61 | Le Derelict existe sous trois formes en parallèle : habillage de la Survie de LV-426, contrat distinct, carte sans fin | les trois formes sont codées (§13, §18) ; le contrat distinct est un enrobage |
 | 62 | Cadre « Création du jeu » confirmé, à afficher aussi dans le bandeau en jeu | fait (§14, §18) |
 | 63 | L'ordre de visite par objectif est gardé en campagne | codé (§12) |
-| 64 | Suite : œufs et épave lisible, vue de LV-223 et Planète 4, terrain en campagne, défauts restants | œufs et épave (§18), terrain en campagne (§17), défauts (§16 et chapitre 180 §10) faits en partie ; vue de LV-223 et Planète 4 à faire |
+| 64 | Suite : œufs et épave lisible, vue de LV-223 et Planète 4, terrain en campagne, défauts restants | œufs et épave (§18), terrain en campagne (§17), défauts (§16 et chapitre 180 §10) faits en partie ; vue de LV-223 et Planète 4 faite (§19) |
 
 Restent « à confirmer » : la soute ouvrable avant la salle du pilote, l'extraction au point de pose, le geste sur E en campagne, le tableau relancé par simple présence.
 
@@ -321,7 +321,27 @@ Vu sur la capture de la soute, non corrigé : le panneau « Ordres en vigueur »
 
 À confirmer par le propriétaire : l'enrobage plutôt qu'un vrai contrat du moteur ; les œufs présents aussi dans l'habillage ; le nombre de 8 œufs, dont certains éclosent dès l'arrivée par les puits ; le classement des records du contrat (extraction, puis temps tenu, puis éliminations).
 
-## 19. Reste ouvert
+## 19. Troisième constat en navigateur (13 décembre 2026)
+
+Constat automatisé, assisté (profil fabriqué pour lever les verrous, pilote déplacé sur des ancres réelles du plan, état modifié pour sceller une porte et percer une conduite). Aucune erreur de console ni de page. Captures regardées : LV-223 (noyau, crypte), Planète 4 (noyau, citadelle), Hadley (conduite du processeur), Fiorina 161 en campagne (porte scellée, jet de vapeur), Derelict en contrat distinct (noyau).
+
+| Écran | Constat |
+| --- | --- |
+| Survie LV-223 | **affichée pour la première fois** ; quartiers présents, plaque « Rampe d'accès et campement », bandeau « LV-223 / Survie » |
+| Survie Planète 4 | **affichée pour la première fois** ; plaque « Site d'atterrissage », puis « Citadelle » |
+| Hadley, processeur | plaque « Processeur atmosphérique · Dédale industriel » ; la conduite traversant la coursive **n'est pas reconnaissable** à l'écran |
+| Campagne, Fiorina 161 | porte du réfectoire scellée lisible (« Porte scellée · 18 s ») ; jet de vapeur lisible (« Vapeur · 4 s », cône clair) |
+| Derelict, contrat distinct | intitulé « Survie du Derelict (30 min) », plateau rocheux ; le cadre « Création du jeu » **ne se voit pas** à l'écran de jeu |
+
+Défauts relevés :
+
+1. **Incohérence de lore** : la crypte de LV-223 et la citadelle de Planète 4, des sites des Ingénieurs, sont dessinées avec la grammaire « bloc de vie » et son mobilier de colonie (couchettes, casiers, caisses). Elles appellent un habillage propre, de la même façon que l'épave a reçu le sien.
+2. La conduite de vapeur de Hadley n'est qu'une rangée de petits traits ; rien ne la désigne comme conduite à percer.
+3. Le cadre « Création du jeu » du Derelict n'apparaît pas en jeu ; il se lit seulement dans la page.
+4. Sur le Derelict, un dessin du décor passe sous le titre en haut à gauche.
+5. Rappel (§18) : le panneau « Ordres en vigueur » recouvre le radar.
+
+## 20. Reste ouvert
 
 - Corriger les défauts du §9 et voir ce qui ne l'a pas été ; habiller le nouveau plan.
 - En campagne : ce que le §12 liste comme non codé. Sur le Derelict : ce que le §13 liste comme non fait.
