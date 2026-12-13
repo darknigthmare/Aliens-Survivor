@@ -1,0 +1,137 @@
+{
+  "version": 153,
+  "date": "2026-12-14",
+  "dateTimezone": "Europe/Paris",
+  "baseCommit": "6e3bda5b148c92f16dc982c5b607467e2b2706c8",
+  "status": "passed",
+  "scope": "Final local verification of V153 synthetic views, evacuation-label correction, mission destinations and builds. GitHub CI is tracked on the published PR commit separately.",
+  "generation": {
+    "toolCalls": 2,
+    "generatedOutputs": 2,
+    "blockedOutputs": 0,
+    "selectedPngs": 2,
+    "supersededOutputs": 0,
+    "rejectedQaOutputs": 0,
+    "deferredViews": 0,
+    "referenceDeferredViews": 5
+  },
+  "catalog": {
+    "entries": 184,
+    "uniquePaths": 173,
+    "subjects": 162,
+    "runtimeEligibleEntries": 177,
+    "inspectionEntries": 6,
+    "briefingEntries": 1,
+    "assetPngs": 751,
+    "usableThreeQuarterEnemies": 23,
+    "runtimeEnemySubjects": 91
+  },
+  "node": {
+    "files": 186,
+    "exitCode": 0,
+    "tests": 1768,
+    "pass": 1768,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "python": {
+    "passed": 12,
+    "failed": 0,
+    "scripts": [
+      "scripts/validate_bible.py",
+      "scripts/validate_expansion.py",
+      "scripts/validate_individual_sprites_v145.py",
+      "scripts/validate_individual_sprites_v146.py",
+      "scripts/validate_individual_sprites_v147.py",
+      "scripts/validate_individual_sprites_v148.py",
+      "scripts/validate_individual_sprites_v149.py",
+      "scripts/validate_individual_sprites_v150.py",
+      "scripts/validate_individual_sprites_v151.py",
+      "scripts/validate_individual_sprites_v152.py",
+      "scripts/validate_individual_sprites_v153.py",
+      "scripts/validate_hatchery_art.py"
+    ]
+  },
+  "builds": {
+    "passed": true,
+    "web": true,
+    "standalonePages": 6,
+    "assetHashChecks": 8
+  },
+  "bundledMissionNavigation": {
+    "passed": true,
+    "catalogEntries": 184,
+    "destinationChecks": 220,
+    "allDestinationFilesExist": true,
+    "selectedCameraRetained": true,
+    "lockedArchiveLinkRemoved": true,
+    "browserValidated": false
+  },
+  "nativeRendering": {
+    "rendererPassed": true,
+    "retainedPngs": 2,
+    "galleryPassed": true,
+    "gallerySelections": 4,
+    "nativeBoardsInspected": [
+      "projection-creatures.png",
+      "projection-world.png",
+      "gallery-oblique.png",
+      "extraction-label-comparison.png"
+    ],
+    "exactAssetUrlsTraced": true
+  },
+  "historicalContract": {
+    "passed": 27,
+    "failed": 0,
+    "historicalBatchesPreserved": [
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152
+    ]
+  },
+  "extractionLabel": {
+    "nominalFontScreenPixelsBeforeThreeQuarter": 6.309340953826904,
+    "nominalFontScreenPixelsAfter": 11,
+    "topdownChangedChannelsInComparedPanel": 0,
+    "savedStateUnchanged": true,
+    "groundRangePreserved": true,
+    "report": "extraction-label-review.json"
+  },
+  "limitations": [
+    "Generated static poses remain review-pending; no certified1:1, calibrated camera angle, new full animation cycle or canonical metric scale.",
+    "Native Canvas and DOM/VM fixtures are not an interactive browser or mobile playtest.",
+    "Pixel comparison covers the staged extraction-pad panel, not every game frame or a performance measurement.",
+    "Five reference-deferred targets had no generation call. Historical refusals and assets remain intact.",
+    "The draft PR121 continuation is not a merge or public deployment."
+  ],
+  "reports": [
+    "node-validation.json",
+    "python-validation.json",
+    "build-validation.json",
+    "projection-renderer-checks.json",
+    "gallery-dom-checks.json",
+    "extraction-label-review.json",
+    "runtime-audit-current.json",
+    "alien-base-reference-audit.json",
+    "independent-art-review.json",
+    "code-review.json",
+    "contract-validation.json"
+  ],
+  "verifiedRuntimeFilesSha256": {
+    "prototype/world-signals.mjs": "546335d8e5f79bf92c8fbe692ec6cf5e5f7bb34359645cb650999d2fff793b8f",
+    "prototype/individual-sprite-registry-current.mjs": "07e624ae5dd00288d28cedf1408179c67d78f357a8305db7b9f30e000b480615",
+    "prototype/individual-sprite-registry-v153.mjs": "81c28516aecdb43bfee732c71adaaedbad455d743b5183da2b5eaa18b1dce69e",
+    "prototype/franchise-art.mjs": "5604f95ab5d187292c941ccaf3174e2787076270e56d7ba12073d80e2fd8449f",
+    "prototype/individual-sprites-v145.mjs": "4ab64ee68bd0ecb68e38d54abca01a16ccfb847b4bb0167ee5c4baa26e8bcebd",
+    "prototype/individual-sprite-missions-v151.mjs": "bba54dea24056d64b0fc73f115993b576f149b43246b854b533f75007684b837",
+    "data/individual-sprites-v153.json": "8a6b5e1a8ffbe71c27ae8cb3bf6f95746dbd91572b90cd379fe8c84c0b7c9489",
+    "data/generation-individual-sprites-v153.json": "90345f37327ec9d40c1a146cf6e45c1dbf606012772e20895f979d0fb531dd6e"
+  }
+}

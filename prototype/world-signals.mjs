@@ -23,7 +23,7 @@ function ring(ctx, radius, width, colour, fraction = 1) {
   ctx.stroke();
 }
 
-function drawPad(ctx, s, pad, scale, pulse) {
+function drawPad(ctx, s, pad, scale, pulse, verticalScale) {
   const radius = HORDE.extractRadius * scale;
   const ready = hordeReady(s), held = s.horde.hold;
   const dx = s.player.x - pad.x, dy = s.player.y - pad.y;
@@ -73,14 +73,17 @@ function drawPad(ctx, s, pad, scale, pulse) {
     const label = s.result === "complete" ? "ÉVACUATION RÉUSSIE" :
       !ready ? "ÉVAC · FERMÉE" : s.seat >= 0 ? "ÉVAC · À PIED" :
       held > 0 ? (danger ? "RECENTREZ-VOUS" : "ÉVAC") + " · " + seconds + " s" : "ÉVAC · PRÊTE";
-    const y = dy * scale > radius * .55 ? -radius - 20 : radius + 20;
+    // Keep the ground range elliptical, but make this UI label and its gap
+    // screen-sized. Its contact point still follows the projected pad.
+    const y = dy * scale > radius * .55 ? -radius - 20 / verticalScale : radius + 20 / verticalScale;
+    ctx.save();ctx.translate(0, y);ctx.scale(1, 1 / verticalScale);
     ctx.font = "bold 11px monospace";
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
     const w = Math.ceil(ctx.measureText(label).width / 2) + 7;
-    ctx.fillStyle = "#071715e8"; ctx.fillRect(-w, y - 10, 2 * w, 20);
+    ctx.fillStyle = "#071715e8"; ctx.fillRect(-w, -10, 2 * w, 20);
     ctx.fillStyle = signal;
-    ctx.fillRect(-w, y - 10, 2, 20); ctx.fillRect(w - 2, y - 10, 2, 20);
-    ctx.fillText(label, 0, y + .5);
+    ctx.fillRect(-w, -10, 2, 20); ctx.fillRect(w - 2, -10, 2, 20);
+    ctx.fillText(label, 0, .5);ctx.restore();
   }
   ctx.restore();
 }
@@ -112,11 +115,12 @@ function drawCase(ctx, chest, scale, pulse) {
 }
 
 export function drawHordeSignals(ctx, s, pad, camera, reduced) {
-  const {x, y, w, h, scale} = camera;
+  const {x, y, w, h, scale, verticalScale = 1} = camera;
   const pulse = reduced ? .5 : .5 + .5 * Math.sin(s.horde.elapsed * 3);
-  const near = (p, margin) => p.zone === s.zone && p.x >= x - margin && p.x <= x + w + margin &&
-    p.y >= y - margin && p.y <= y + h + margin;
-  if (pad && near(pad, HORDE.extractRadius + 32 / scale)) drawPad(ctx, s, pad, scale, pulse);
+  const near = (p, margin, verticalMargin = margin) => p.zone === s.zone && p.x >= x - margin && p.x <= x + w + margin &&
+    p.y >= y - verticalMargin && p.y <= y + h + verticalMargin;
+  if (pad && near(pad, HORDE.extractRadius + 32 / scale, HORDE.extractRadius + 32 / (scale * verticalScale)))
+    drawPad(ctx, s, pad, scale, pulse, verticalScale);
   for (const chest of s.horde.rewards.chests) {
     if (near(chest, 38 / scale)) drawCase(ctx, chest, scale, pulse);
   }

@@ -1,0 +1,19 @@
+{
+  "version": 153,
+  "scope": "Three new V153 regression tests plus world signals, mission projection and V152 cache tests",
+  "command": "node --test prototype/runtime-views-v153.test.mjs prototype/world-signals.test.mjs prototype/runtime-views-v152.test.mjs prototype/mission-projection-v147.test.mjs",
+  "exitCode": 0,
+  "tests": 19,
+  "pass": 19,
+  "fail": 0,
+  "skipped": 0,
+  "cancelled": 0,
+  "changedFiles": [
+    "prototype/world-signals.mjs",
+    "prototype/runtime-views-v153.test.mjs"
+  ],
+  "sourceSha256": {
+    "prototype/world-signals.mjs": "546335d8e5f79bf92c8fbe692ec6cf5e5f7bb34359645cb650999d2fff793b8f",
+    "prototype/runtime-views-v153.test.mjs": "87392a5587c443cc59e2c36341c7b944602f7334a982374ad797d7a97c67152a"
+  }
+}

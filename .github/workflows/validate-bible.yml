@@ -659,3 +659,5 @@ jobs:
         run: python3 scripts/validate_individual_sprites_v151.py
       - name: Validate V152 creature views and projected terrain
         run: python3 scripts/validate_individual_sprites_v152.py
+      - name: Validate V153 synthetic views and extraction label
+        run: python3 scripts/validate_individual_sprites_v153.py

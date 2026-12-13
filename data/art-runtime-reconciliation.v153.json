@@ -1,0 +1,34 @@
+{
+  "version": "1.53",
+  "baseCommit": "6e3bda5b148c92f16dc982c5b607467e2b2706c8",
+  "scope": "New authored views of existing gameplay identities; refused, QA-rejected and reference-deferred targets have no replacement PNG.",
+  "previousReconciliation": {
+    "path": "data/art-runtime-reconciliation.v152.json",
+    "sha256": "d9c7e2ecea8ca3735c74d226e0ec0b7a87a5de7030728ec202008329d7ef2d40",
+    "totalPngCount": 749
+  },
+  "individualManifest": {
+    "path": "data/individual-sprites-v153.json",
+    "sha256": "8a6b5e1a8ffbe71c27ae8cb3bf6f95746dbd91572b90cd379fe8c84c0b7c9489",
+    "entryCount": 2,
+    "uniquePathCount": 2
+  },
+  "newRuntimePngCount": 2,
+  "totalPngCount": 751,
+  "topdownExportCount": 0,
+  "threeQuarterExportCount": 2,
+  "aliasReuseCount": 0,
+  "subjectsInBatch": [
+    "fr_ash",
+    "fr_fte_working_joe"
+  ],
+  "remainingPlannedExportIds": [
+    "fr_fte_crusher__three_quarter_east",
+    "fr_fte_synth_incinerator__three_quarter_east",
+    "fr_fte_synth_sniper__three_quarter_east",
+    "fr_iso_facehugger__three_quarter_east",
+    "fr_joe_hazard__three_quarter_east"
+  ],
+  "completeAnimationCyclesAdded": 0,
+  "certified1to1Assets": 0
+}

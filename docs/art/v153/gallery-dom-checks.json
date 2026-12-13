@@ -1,0 +1,81 @@
+{
+  "method": "Actual galerie-individuels.mjs, DOM interface fixture and native Canvas with real local PNG decoding",
+  "scope": "Retained V153 entries only: batch/view/category controls, same-subject switching when a paired view exists, safe mirror, coverage text, file links, dimensions and native preview rendering. No browser layout, HTTP/network or CSS validation.",
+  "selectedIds": [
+    "fr_fte_working_joe__three_quarter_east",
+    "fr_ash__three_quarter_east"
+  ],
+  "catalog": "184 entrées · 173 fichiers · 162 sujets",
+  "boardDimensions": [
+    1280,
+    564
+  ],
+  "results": [
+    {
+      "id": "fr_fte_working_joe__three_quarter_east",
+      "width": 620,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "path": "assets/enemies/individual_v153/fr_fte_working_joe__three_quarter_east.png",
+      "projection": "three-quarter",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.59"
+    },
+    {
+      "id": "fr_ash__three_quarter_east",
+      "width": 620,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "path": "assets/enemies/individual_v153/fr_ash__three_quarter_east.png",
+      "projection": "three-quarter",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.68"
+    },
+    {
+      "id": "fr_fte_working_joe__three_quarter_east",
+      "width": 350,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "path": "assets/enemies/individual_v153/fr_fte_working_joe__three_quarter_east.png",
+      "projection": "three-quarter",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.59"
+    },
+    {
+      "id": "fr_ash__three_quarter_east",
+      "width": 350,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "path": "assets/enemies/individual_v153/fr_ash__three_quarter_east.png",
+      "projection": "three-quarter",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.68"
+    }
+  ],
+  "emptyFilter": {
+    "tested": true,
+    "category": "hero",
+    "clearsOldLink": true
+  },
+  "sameSubjectSwitch": {
+    "tested": true,
+    "subject": "fr_fte_working_joe",
+    "from": "fr_fte_working_joe",
+    "to": "fr_fte_working_joe__three_quarter_east"
+  },
+  "missingView": {
+    "tested": false,
+    "reason": "Every retained V153 subject has both runtime views; no unrelated subject substituted."
+  },
+  "browserStatus": "NOT_RUN: this script does not use a browser. Native Canvas/DOM checks do not certify browser layout or gameplay.",
+  "preview": "gallery-oblique.png",
+  "passed": true
+}
