@@ -357,7 +357,20 @@ Reste : la plaque de quartier lit la grammaire, pas l'habillage, et affiche donc
 
 À confirmer par le propriétaire : la liste des quartiers des Ingénieurs (notamment les galeries de LV-223 et l'atelier de Planète 4) ; une plaque qui nommerait l'habillage (« Structure des Ingénieurs ») ; pour le défaut 4, déplacer le relais ou décaler la caméra.
 
-## 21. Reste ouvert
+## 21. Décisions 65 à 68 (13 décembre 2026)
+
+Réponses du propriétaire ([chapitre 175 §7](175_AUDIT_LORE_CONCEPT_V141.md)).
+
+| Décision | Contenu | État |
+| --- | --- | --- |
+| 65 | Le Derelict et Hadley sont deux cartes différentes sur le même sujet : la Survie du Derelict devient un vrai contrat, avec sa progression propre | à faire ; remplace l'enrobage du §18 |
+| 66 | Plus d'œufs dans la soute, à l'écart des puits | à faire |
+| 67 | La plaque de quartier nomme le lieu d'après l'habillage | à faire |
+| 68 | Portes de coursive de Hadley gardées ; D3, D4, D7, D8 à finir | portes gardées ; défauts à faire |
+
+Lecture du §68 : déplacer le relais du Derelict et la vapeur sur toute la coursive n'ont pas été retenus à ce tour. La vapeur étendue (§16) reste en place, puisque l'ancienne règle ne perçait presque jamais, mais elle est **non confirmée** ; le relais ne bouge pas.
+
+## 22. Reste ouvert
 
 - Corriger les défauts du §9 et voir ce qui ne l'a pas été ; habiller le nouveau plan.
 - En campagne : ce que le §12 liste comme non codé. Sur le Derelict : ce que le §13 liste comme non fait.

@@ -41,13 +41,13 @@ Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) �
 | 157 | [Prototype v1.24 : convoi APC, Route de la Betty, horde en monde ouvert, méta complète, chambre par seed](157_V124_CONTRATS_META.md) | 164 |
 | 158 | [Prototype v1.25 : franchise complète en ennemis, classes USCM, armes manquantes, Survie par film](158_V125_FRANCHISE.md) | 203 |
 | 159 | [Prototype v1.26 : secteurs de film, escouades humaines, sons par motif, déblocages, fiches de Dossiers](159_V126_SECTEURS_ESCOUADES_DOSSIERS.md) | 170 |
-| 175 | [Audit de la bible face au lore et au concept (v1.41)](175_AUDIT_LORE_CONCEPT_V141.md) | 233 |
+| 175 | [Audit de la bible face au lore et au concept (v1.41)](175_AUDIT_LORE_CONCEPT_V141.md) | 237 |
 | 176 | [Plan d'insertion du contenu manquant (v1.42)](176_PLAN_INSERTION_CONTENU_V142.md) | 97 |
 | 177 | [Code v1.42 : lore appliqué, campagne de rang 1, fin de campagne](177_V142_CODE_LORE_CAMPAGNE.md) | 113 |
 | 178 | [Contenu inséré en v1.42 : castes, armes, archétypes, factions, cartes](178_V142_CONTENU_INSERE.md) | 249 |
 | 179 | [Écart avec le genre : mécaniques de survivor-like à adapter](179_ECART_GENRE_SURVIVOR.md) | 69 |
 | 180 | [v1.43 : mécaniques de genre, PNJ vulnérables, fin de la campagne « Après »](180_V143_MECANIQUES_GENRE.md) | 165 |
-| 181 | [Level design : quartiers, zones qui s'ouvrent, terrain utilisable](181_LEVEL_DESIGN_QUARTIERS.md) | 364 |
+| 181 | [Level design : quartiers, zones qui s'ouvrent, terrain utilisable](181_LEVEL_DESIGN_QUARTIERS.md) | 377 |
 
 ## B — Approfondissements de conception
 

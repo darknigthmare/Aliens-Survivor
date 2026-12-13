@@ -214,6 +214,10 @@ Décision du propriétaire pour LORE-05 : **selon le contexte joué**. Quand la 
 | 62 | Cadre affiché pour le Derelict | **« Création du jeu »**, cinquième libellé de cadre, affiché aussi en jeu |
 | 63 | Accès par objectif en campagne | **Ordre gardé** sur Fiorina 161, Planète 4, le Nostromo et LV-223 ; retour toujours libre |
 | 64 | Suite du level design | **Les quatre chantiers** : œufs et épave lisible, vue de LV-223 et Planète 4, terrain en campagne, défauts restants |
+| 65 | Derelict et Hadley | **Deux cartes différentes sur le même sujet** (LV-426) : la Survie du Derelict devient un contrat à part entière, avec sa propre progression, et non plus un enrobage de la Survie de Hadley |
+| 66 | Œufs de la soute du Derelict | **Plus d'œufs** : une soute pleine, tenue à l'écart de l'arrivée des puits |
+| 67 | Plaque de quartier | **Nommer le lieu** : la plaque suit l'habillage quand il existe (structure des Ingénieurs, épave, roche) |
+| 68 | Réglages de level design | **Portes de coursive de Hadley gardées** en campagne ; **défauts D3, D4, D7, D8 à finir**. Non retenus à ce tour : déplacer le relais du Derelict, confirmer la vapeur sur toute la coursive |
 | 16 | Point de vue | **Vue de dessus par défaut**, avec un réglage avant la partie pour passer en trois quarts |
 
 Questions encore ouvertes : valeurs chiffrées des conditions du terminal (playtest) ; noms des personnages du jeu de 2013 à relever sur le jeu.
