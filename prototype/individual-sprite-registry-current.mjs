@@ -7,6 +7,7 @@ import {INDIVIDUAL_SPRITES as V148} from "./individual-sprite-registry-v148.mjs"
 import {INDIVIDUAL_SPRITES as V149} from "./individual-sprite-registry-v149.mjs";
 import {INDIVIDUAL_SPRITES as V150} from "./individual-sprite-registry-v150.mjs";
 import {INDIVIDUAL_SPRITES as V151} from "./individual-sprite-registry-v151.mjs";
+import {INDIVIDUAL_SPRITES as V152} from "./individual-sprite-registry-v152.mjs";
 
 for (const id of Object.keys(V146)) {
   if (Object.hasOwn(V145, id)) throw new Error(`Sprite addendum would replace an existing ID: ${id}`);
@@ -31,5 +32,9 @@ for (const id of Object.keys(V151)) {
   if ([V145,V146,V147,V148,V149,V150].some(batch=>Object.hasOwn(batch,id))) throw new Error(`Sprite addendum would replace an existing ID: ${id}`);
 }
 
-export const INDIVIDUAL_SPRITES = Object.freeze({...V145, ...V146, ...V147, ...V148, ...V149, ...V150, ...V151});
-export const INDIVIDUAL_SPRITE_BATCHES = Object.freeze({145: V145, 146: V146, 147: V147, 148: V148, 149: V149, 150: V150, 151: V151});
+for (const id of Object.keys(V152)) {
+  if ([V145,V146,V147,V148,V149,V150,V151].some(batch=>Object.hasOwn(batch,id))) throw new Error(`Sprite addendum would replace an existing ID: ${id}`);
+}
+
+export const INDIVIDUAL_SPRITES = Object.freeze({...V145, ...V146, ...V147, ...V148, ...V149, ...V150, ...V151, ...V152});
+export const INDIVIDUAL_SPRITE_BATCHES = Object.freeze({145: V145, 146: V146, 147: V147, 148: V148, 149: V149, 150: V150, 151: V151, 152: V152});

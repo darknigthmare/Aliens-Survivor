@@ -2,7 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {drawFranchiseEnemy} from "./franchise-art.mjs";
 import {ROSTER_BY_ID, ROSTER_TIMINGS} from "./franchise-roster.mjs";
-import {loadIndividualSprite, individualSpriteForView} from "./individual-sprites-v145.mjs";
+import {loadIndividualSprite, individualSpriteForView, createProjectionIndex} from "./individual-sprites-v145.mjs";
+import {INDIVIDUAL_SPRITE_BATCHES} from "./individual-sprite-registry-current.mjs";
 import {setContextProjection} from "./mission-projection.mjs";
 
 const readyImages = t => {
@@ -67,13 +68,21 @@ test("the same priority preserves the Romulus swarm cycle without lending its an
   assert.match(String(paint(ctx,calls,auriga,2).src),/\/individual_v145\/fr_f97_facehugger\.png$/);
 });
 
-test("missing oblique Spitter and Romulus swarm views never borrow the overhead animation", t => {
+test("V149 missing oblique views keep their historical gap; later authored variants never borrow the overhead animation", t => {
   readyImages(t);
   const {ctx,calls} = context();
   setContextProjection(ctx,"three-quarter");
+  const throughV149=createProjectionIndex(Object.assign({},...[145,146,147,148,149].map(version=>INDIVIDUAL_SPRITE_BATCHES[version])));
   for (const type of ["fr_fte_spitter","fr_facehugger_swarm"]) {
-    assert.equal(individualSpriteForView(type,"three-quarter"),null);
-    assert.equal(paint(ctx,calls,enemy(type,{rWindup:10}),500),undefined,"missing view keeps the procedural body");
+    assert.equal(throughV149(type,"three-quarter"),null,"the historical V149 snapshot remains unchanged");
+    const current=individualSpriteForView(type,"three-quarter"),drawn=paint(ctx,calls,enemy(type,{rWindup:10}),500);
+    if(current&&!current.displayOnly){
+      assert.equal(type,"fr_facehugger_swarm","V152 only supplies the Romulus gap in this pair");
+      assert.equal(current,INDIVIDUAL_SPRITE_BATCHES[152]?.fr_facehugger_swarm__three_quarter_east);
+      assert.equal(current.path,"assets/enemies/individual_v152/fr_facehugger_swarm__three_quarter_east.png");
+      assert.equal(drawn,loadIndividualSprite(current.id).image,"the authored V152 view uses its own PNG instead of the overhead animation");
+    }
+    else assert.equal(drawn,undefined,"missing view keeps the procedural body");
   }
   // A genuinely authored oblique image on another identity still uses its own file.
   const guardian = paint(ctx,calls,enemy("fr_dd_guardian"),500);

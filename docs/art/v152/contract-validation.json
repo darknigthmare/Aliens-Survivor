@@ -1,0 +1,108 @@
+{
+  "version": 152,
+  "scope": "Synthetic in-memory checks only; no generation calls or production journals/PNGs created. Historical-generated provenance cases also read the actual pinned V151 journal.",
+  "passed": 25,
+  "failed": 0,
+  "checks": [
+    {
+      "case": "historical pins, 179/168/162 baseline and 58 excluded identities",
+      "passed": true
+    },
+    {
+      "case": "all six refused; valid empty additive export batch",
+      "passed": true
+    },
+    {
+      "case": "reference-gap deferral has no call, no PNG and its own counter",
+      "passed": true
+    },
+    {
+      "case": "a real generation attempt cannot be mislabeled as an unattempted reference deferral",
+      "passed": true
+    },
+    {
+      "case": "reference-gap deferral requires reason",
+      "passed": true
+    },
+    {
+      "case": "reference-gap deferral requires sourceUrls",
+      "passed": true
+    },
+    {
+      "case": "reference-gap deferral requires missingEvidence",
+      "passed": true
+    },
+    {
+      "case": "reference-gap deferral must explicitly declare no attempt",
+      "passed": true
+    },
+    {
+      "case": "QA rejection has no export and is counted separately",
+      "passed": true
+    },
+    {
+      "case": "QA rejection followed by one blocked correction; no export",
+      "passed": true
+    },
+    {
+      "case": "a generation after a safety refusal is rejected",
+      "passed": true
+    },
+    {
+      "case": "invented outcome totals are rejected",
+      "passed": true
+    },
+    {
+      "case": "historical ID overwrite rejected by builder",
+      "passed": true
+    },
+    {
+      "case": "historical input hash checked against actual file and manifest",
+      "passed": true
+    },
+    {
+      "case": "generated reference requires an earlier returned image",
+      "passed": true
+    },
+    {
+      "case": "real V151 QA-rejected image authenticated without pretending it was exported",
+      "passed": true
+    },
+    {
+      "case": "forged historical-generated hash rejected",
+      "passed": true
+    },
+    {
+      "case": "unknown original historical-generated output rejected",
+      "passed": true
+    },
+    {
+      "case": "historical-generated source journal must be explicitly audited",
+      "passed": true
+    },
+    {
+      "case": "arbitrary or traversal journal path rejected",
+      "passed": true
+    },
+    {
+      "case": "historical-generated filename cannot be relabelled",
+      "passed": true
+    },
+    {
+      "case": "historical-generated originalFile is mandatory",
+      "passed": true
+    },
+    {
+      "case": "an unexported historical generated image cannot be called a historical_export",
+      "passed": true
+    },
+    {
+      "case": "changed source journal bytes invalidate its provenance",
+      "passed": true
+    },
+    {
+      "case": "pinned V151 journal exposes exactly five real PNGs, including its two QA rejections, and no blocked PNG",
+      "passed": true
+    }
+  ]
+}

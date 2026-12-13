@@ -183,21 +183,23 @@ const grounds=new WeakMap();
 function cachedGround(ctx,art,s,zone){
   if(typeof OffscreenCanvas==="undefined"||!ready(art.tiles.wetScree)||
      !ready(art.tiles.colonyDeck)||!ready(art.tiles.wetConcrete))return false;
-  const {a:scale,e,f}=ctx.getTransform(),w=ctx.canvas.width,h=ctx.canvas.height;
+  const {a:scale,d:scaleY,e,f}=ctx.getTransform(),w=ctx.canvas.width,h=ctx.canvas.height;
   const x=-e,y=-f,pad=104;
-  if((w+pad*2)*(h+pad*2)>2600000||!(scale>0))return false;
+  if((w+pad*2)*(h+pad*2)>2600000||!(scale>0)||!(scaleY>0))return false;
   let g=grounds.get(ctx);
-  if(!g||g.scale!==scale||g.w!==w||g.h!==h||g.art!==art||g.zone!==zone||g.ctx.isContextLost?.()){
+  if(!g||g.scale!==scale||g.scaleY!==scaleY||g.w!==w||g.h!==h||g.art!==art||g.zone!==zone||g.ctx.isContextLost?.()){
     const tile=new OffscreenCanvas(w+pad*2,h+pad*2);
     const context=tile.getContext("2d",{alpha:false});
     if(!context)return false;
-    g={ctx:context,tile,scale,w,h,zone,art,x:Infinity,y:Infinity};
+    g={ctx:context,tile,scale,scaleY,w,h,zone,art,x:Infinity,y:Infinity};
     grounds.set(ctx,g);
   }
   if(x<g.x+1||y<g.y+1||x+w>g.x+g.tile.width-1||y+h>g.y+g.tile.height-1){
     g.x=Math.floor(x)-pad;g.y=Math.floor(y)-pad;
-    const rect={x:g.x/scale,y:g.y/scale,w:g.tile.width/scale,h:g.tile.height/scale};
-    g.ctx.setTransform(scale,0,0,scale,-g.x,-g.y);
+    // Both axes belong to the projected ground. A square-pixel cache still
+    // needs the camera's vertical scale for its world bounds and road paint.
+    const rect={x:g.x/scale,y:g.y/scaleY,w:g.tile.width/scale,h:g.tile.height/scaleY};
+    g.ctx.setTransform(scale,0,0,scaleY,-g.x,-g.y);
     g.ctx.fillStyle=palette[zone.theme];g.ctx.fillRect(rect.x,rect.y,rect.w,rect.h);
     pattern(g.ctx,art,art.tiles.wetScree,17,[rect.x,rect.y,rect.w,rect.h]);
     roadLayer(g.ctx,zone,art,s,rect);

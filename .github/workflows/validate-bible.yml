@@ -657,3 +657,5 @@ jobs:
         run: python3 scripts/validate_individual_sprites_v150.py
       - name: Validate V151 creature views and routing
         run: python3 scripts/validate_individual_sprites_v151.py
+      - name: Validate V152 creature views and projected terrain
+        run: python3 scripts/validate_individual_sprites_v152.py
