@@ -101,3 +101,13 @@ test("aucune chaîne affichée de la campagne ne cite un personnage du film", ()
   for (const [literal] of hadleySource.matchAll(/"(?:[^"\\\n]|\\.)*"/g))
     assert.equal(citesFilmCharacter(placeLabel(literal.slice(1, -1), true)), null, literal);
 });
+
+test("Survie du Derelict : le lien du menu porte le cadre « Création du jeu », non « Le film »", async () => {
+  const {FRAMES, frameOfLink, frameBanner, missionFrame} = await import("./mission-frame.mjs");
+  const lien = "?contrat=mission_survival&lieu=derelict";
+  assert.equal(frameOfLink(lien), FRAMES.creation);
+  assert.equal(frameBanner(frameOfLink(lien), "mission_survival"), "Création du jeu");
+  assert.equal(frameOfLink("?contrat=mission_survival"), FRAMES.film, "Hadley garde « Le film »");
+  assert.equal(frameOfLink(lien + "&plan=ancien"), FRAMES.film, "ancien plan : c'est Hadley");
+  assert.equal(missionFrame({mission: "mission_survival"}), FRAMES.film);
+});

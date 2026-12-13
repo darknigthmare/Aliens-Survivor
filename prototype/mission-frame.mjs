@@ -14,6 +14,8 @@ export const FRAMES = Object.freeze({
     detail: "Détachement original, entre la perte de la colonie et l’arrivée de l’unité du film."}),
   after: Object.freeze({id: "after", label: "Après le film",
     detail: "Escouade originale, dans la période du jeu sous licence de 2013 : Hadley en ruine, Derelict, Sulaco."}),
+  creation: Object.freeze({id: "creation", label: "Création du jeu",
+    detail: "Lieu des films ; la Survie et son plan sont une création du jeu, pas un événement des œuvres."}),
   simulation: Object.freeze({id: "simulation", label: "Simulation",
     detail: "Exercice hors chronologie : ce n’est pas un événement des œuvres."})
 });
@@ -45,6 +47,7 @@ export function missionFrame({mission = null, world = null, campaign = false} = 
 // Cadre d'un lien du menu (« ?contrat= » ou « ?monde= », avec « campagne=1 »).
 export function frameOfLink(search) {
   const q = search instanceof URLSearchParams ? search : new URLSearchParams(search);
+  if (q.get("lieu") === "derelict" && q.get("contrat") === "mission_survival" && q.get("plan") !== "ancien") return FRAMES.creation; // Survie du Derelict (v1.44)
   return missionFrame({mission: q.get("contrat"), world: q.get("monde"), campaign: q.get("campagne") === "1"});
 }
 

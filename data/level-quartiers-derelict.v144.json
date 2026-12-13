@@ -156,7 +156,7 @@
         "id": "plateau",
         "nom": "Plateau rocheux et point de pose",
         "grammaire": "exterieur",
-        "art": "exterieur",
+        "art": "roche",
         "cases": [
           3,
           3,
@@ -169,7 +169,7 @@
         "id": "abords",
         "nom": "Abords de l’épave",
         "grammaire": "exterieur",
-        "art": "exterieur",
+        "art": "roche",
         "cases": [
           32,
           3,
@@ -182,7 +182,7 @@
         "id": "galeries",
         "nom": "Entrée et galeries",
         "grammaire": "epave",
-        "art": "ruche",
+        "art": "coque",
         "cases": [
           65,
           3,
@@ -195,7 +195,7 @@
         "id": "pilote",
         "nom": "Salle du pilote",
         "grammaire": "epave",
-        "art": "ruche",
+        "art": "coque",
         "cases": [
           102,
           3,
@@ -208,7 +208,7 @@
         "id": "soute",
         "nom": "Soute aux œufs",
         "grammaire": "epave",
-        "art": "ruche",
+        "art": "coque",
         "cases": [
           65,
           52,
@@ -508,7 +508,7 @@
     "Rien n'a été vu dans un navigateur ; aucune valeur n'est équilibrée ; aucun coût mesuré (grille de 128 × 88 cases, comme Hadley).",
     "Ce n'est pas un contrat distinct : briefing, intitulé du contrat, records, déblocages et bilan sont ceux de la Survie de Hadley (mission_survival) ; seul le plan et les libellés des quartiers disent « Derelict ».",
     "Horde inchangée : toute la horde de la Survie de LV-426, pas seulement œufs, parasites et guerriers ; aucun œuf n'est posé dans la soute par le plan.",
-    "Pas d'habillage propre à l'épave : elle emprunte celui de la ruche ; le siège du pilote est un bloc de mur de 3 × 3 cases sans dessin propre ; aucune silhouette de l'épave vue de l'extérieur.",
+    "Habillage BLOCKOUT en aplats seulement (roche à nu dehors, coque à membrures dedans), sans image ni référence aux décors du film ; le siège du pilote est un bloc de mur de 3 × 3 cases sans dessin propre ; aucune silhouette de l'épave vue de l'extérieur.",
     "Les passages entre plateau, abords et coque sont dessinés et nommés « SAS » comme partout ; à l'extérieur ce sont des passages entre crêtes.",
     "Les bouches du plateau et de l'épave se soudent comme des bouches de conduit (règle commune) : à confirmer pour des fissures et des brèches.",
     "L'épave n'a pas de générateur : trois quartiers sur cinq restent éteints toute la partie.",

@@ -31,7 +31,7 @@ test("registre : statut PROVISOIRE, visuel BLOCKOUT, aucune image, aucun tirage 
   assert.equal(ART.status, "PROVISOIRE"); assert.equal(ART.visual, "BLOCKOUT");
   const source = fs.readFileSync(new URL("./quartiers-art-v144.mjs", import.meta.url), "utf8").replace(/^\s*\/\/.*$/gm, "");
   assert.doesNotMatch(source, /\bs\.rng\b|Math\.random|Date\.now|drawImage|from "\.\/core\.mjs"/);
-  assert.deepEqual([...GRAMMAIRES_ART], ["bloc", "exterieur", "dedale", "ruche", "hall"]);
+  assert.deepEqual([...GRAMMAIRES_ART], ["bloc", "exterieur", "dedale", "ruche", "hall", "roche", "coque"]);
 });
 
 test("Hadley : chaque case se dessine, quartiers fermés puis ouverts, sans toucher la partie", () => {
@@ -198,4 +198,58 @@ test("parties de référence : le dessin ne change aucune partie", () => {
     if (n % 40 === 0) { toutDessiner(ctx, a, plan); survivalGuide(a); }
   }
   assert.equal(snapshot(a), snapshot(b)); assert.equal(a.rng, b.rng);
+});
+
+// ---- Constat en navigateur v1.44 : habillage du Derelict, plaque de quartier, flèche hors du HUD ----------
+test("roche et coque : habillages propres, distincts de l'extérieur de colonie et de la ruche, en aplats seulement", async () => {
+  const {grammaireArt} = await import("./quartiers-art-v144.mjs");
+  assert.equal(grammaireArt({grammaire: "exterieur", art: "roche"}, true), "roche");
+  assert.equal(grammaireArt({grammaire: "epave", art: "coque"}, true), "coque");
+  const teintes = art => {
+    const C = 8, R = 6, base = new Uint8Array(C * R), zone = new Uint8Array(C * R), vues = new Set();
+    for (let y = 1; y < R - 1; y++) for (let x = 1; x < C - 1; x++) { base[y * C + x] = 1; zone[y * C + x] = 1; }
+    const plan = {cols: C, rows: R, base, zone, terrain: {}}, defs = [{id: "q", grammaire: "exterieur", art, cases: [0, 0, C, R]}];
+    const ctx = {fillStyle: "", fillRect() { vues.add(this.fillStyle); }};
+    for (let y = 0; y < R; y++) for (let x = 0; x < C; x++) dessinerCaseArt(ctx, {seed: 5, grid: base}, plan, defs, x, y);
+    return vues;
+  };
+  const [exterieur, ruche, roche, coque] = ["exterieur", "ruche", "roche", "coque"].map(teintes);
+  for (const c of roche) assert.ok(!exterieur.has(c), "roche : teinte partagée avec la colonie " + c);
+  for (const c of coque) assert.ok(!ruche.has(c) && !roche.has(c), "coque : teinte partagée " + c);
+});
+
+test("plaque de quartier : nom et grammaire du quartier du pilote, hors des zones du HUD à toutes les tailles", async () => {
+  const {quartierDuPilote, textePlaqueQuartier, placerPlaqueQuartier, dessinerPlaqueQuartier, noterQuartiers} = await import("./quartiers-art-v144.mjs");
+  const defs = [{id: "a", nom: "Plateau rocheux", grammaire: "exterieur", cases: [3, 3, 26, 82]}, {id: "b", nom: "Salle du pilote", grammaire: "epave", cases: [102, 3, 23, 46]}];
+  assert.equal(quartierDuPilote(defs, {x: 15.5 * 32, y: 43.5 * 32}).id, "a");
+  assert.equal(quartierDuPilote(defs, {x: 114.5 * 32, y: 25.5 * 32}).id, "b");
+  assert.equal(quartierDuPilote(defs, {x: 30.5 * 32, y: 21.5 * 32}).id, "a", "dans un sas : le quartier le plus proche");
+  assert.equal(quartierDuPilote([], {x: 0, y: 0}), null); assert.equal(textePlaqueQuartier(null), null);
+  assert.deepEqual(textePlaqueQuartier(defs[1]), ["SALLE DU PILOTE", "QUARTIER · Épave · BLOCKOUT"]);
+  assert.deepEqual(textePlaqueQuartier(defs[0]), ["PLATEAU ROCHEUX", "QUARTIER · Extérieur · BLOCKOUT"]);
+  for (const [W, H] of [[1280, 720], [960, 540], [1920, 1080], [640, 480]]) for (const l of [120, 260, 420]) {
+    const o = placerPlaqueQuartier(W, H, l);
+    assert.equal(sousHud(o.x, o.y, Math.min(l, W), ART.plaqueHauteur, W, H), false, W + "×" + H + " largeur " + l);
+    assert.ok(o.x >= 0 && o.y >= 0);
+  }
+  const textes = [], ctx = {save() {}, restore() {}, fillRect() {}, fillText(t) { textes.push(t); }, measureText: t => ({width: t.length * 7})};
+  const s = {quartiers: {}, p: {x: 114.5 * 32, y: 25.5 * 32}};
+  assert.equal(dessinerPlaqueQuartier(ctx, s, 1280, 720), null, "rien tant que la vue n'a pas noté les quartiers");
+  noterQuartiers(s, defs);
+  const r = dessinerPlaqueQuartier(ctx, s, 1280, 720);
+  assert.deepEqual(textes, ["SALLE DU PILOTE", "QUARTIER · Épave · BLOCKOUT"]);
+  assert.equal(sousHud(r.x, r.y, r.w, r.h, 1280, 720), false);
+  assert.equal(dessinerPlaqueQuartier(ctx, {p: s.p}, 1280, 720), null, "rien sans plan en quartiers");
+});
+
+test("ramenerHorsHud : un repère du monde sort du bas et des coins hauts du HUD, et ne bouge pas ailleurs", async () => {
+  const {ramenerHorsHud} = await import("./quartiers-art-v144.mjs");
+  const e = {W: 1280, H: 720, ox: 100, oy: 50}, m = 34;
+  assert.deepEqual(ramenerHorsHud(e, 740, 410, m), {x: 740, y: 410});
+  assert.deepEqual(ramenerHorsHud(null, 5, 5, m), {x: 5, y: 5});
+  for (const [x, y] of [[720, 758], [130, 80], [1350, 70], [90, 400], [1500, 400]]) { // bas (flèche vue sur la barre d'XP), coins, bords
+    const o = ramenerHorsHud(e, x, y, m);
+    assert.equal(sousHud(o.x - e.ox - m, o.y - e.oy - m, 2 * m, 2 * m, e.W, e.H), false, x + "," + y);
+    assert.ok(o.x - e.ox >= m && o.x - e.ox <= e.W - m);
+  }
 });

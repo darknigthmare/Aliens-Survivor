@@ -22,7 +22,7 @@
 import {survie30} from "./survie-purge-v143.mjs";
 import {LIEU_DEFS} from "./survie-lieux-v143.mjs";
 import {GRILLE_BASE, grilleDe, colonnesDe} from "./grille-v144.mjs";
-import {dessinerAppuis, dessinerLibelleGeste, dessinerVoile} from "./quartiers-art-v144.mjs"; // dessin seul
+import {dessinerAppuis, dessinerLibelleGeste, dessinerVoile, dessinerPlaqueQuartier} from "./quartiers-art-v144.mjs"; // dessin seul
 
 const TICK = 60, TILE = 32; // identiques à core.mjs (vérifié par le test du module)
 // Grille historique du moteur. La taille réelle d'une partie se lit sur sa grille (tailleDe).
@@ -700,6 +700,6 @@ export function dessinerTerrain(ctx, s) {
 // propre affichage et garde sa portée.
 export function dessinerTerrainEcran(ctx, s, ox, oy, W, H) {
   const rayon = terrainObscurite(s);
-  if (rayon === null) return;
-  dessinerVoile(ctx, s, rayon, TERRAIN.obscurVoile, ox, oy, W, H); // voile et contour des murs (prototype/quartiers-art-v144.mjs)
+  if (rayon !== null) dessinerVoile(ctx, s, rayon, TERRAIN.obscurVoile, ox, oy, W, H); // voile et contour des murs (prototype/quartiers-art-v144.mjs)
+  dessinerPlaqueQuartier(ctx, s, W, H); // plaque du quartier du pilote, au-dessus du voile, hors des zones du HUD
 }

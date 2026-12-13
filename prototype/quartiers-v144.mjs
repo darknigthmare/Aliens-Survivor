@@ -25,7 +25,7 @@ import {GRILLE_QUARTIERS} from "./grille-v144.mjs";
 import {courteTick} from "./survie-courte-v143.mjs";
 import {BUTIN} from "./survie-butin-v143.mjs";
 import {LIEU_IDS} from "./survie-lieux-v143.mjs";
-import {dessinerCaseArt, dessinerAppuis, libelleMonde} from "./quartiers-art-v144.mjs"; // habillage et libellés (dessin seul)
+import {dessinerCaseArt, dessinerAppuis, libelleMonde, noterQuartiers} from "./quartiers-art-v144.mjs"; // habillage et libellés (dessin seul)
 import {terrainOuvrirQuartier, terrainDescripteurRefus} from "./terrain-v144.mjs"; // un quartier qui s'ouvre rend son terrain utilisable
 
 const TILE = 32, TICK = 60, {COLS, ROWS} = GRILLE_QUARTIERS, N = COLS * ROWS;
@@ -545,7 +545,9 @@ let parDefaut = false;
 let extension = null;
 // Plusieurs inscriptions se chaînent (cartes fermées, puis Survies de film) : la première qui admet le contrat répond.
 export const etendreQuartiers = e => { const p = extension; extension = !p ? e : {admet: (m, d) => p.admet(m, d) || e.admet(m, d), creer: (...a) => p.creer(...a) ?? e.creer(...a), plan: s => p.plan(s) ?? e.plan(s),
-  pas: (s, api) => p.pas(s, api) || e.pas(s, api), valide: d => (p.admet(d.missionId, d) ? p : e).valide(d), libelle: (s, k) => p.libelle(s, k) ?? e.libelle(s, k)}; };
+  pas: (s, api) => p.pas(s, api) || e.pas(s, api), valide: d => (p.admet(d.missionId, d) ? p : e).valide(d), libelle: (s, k) => p.libelle(s, k) ?? e.libelle(s, k), canal: s => p.canal?.(s) ?? e.canal?.(s)}; };
+// Bandeau du lieu d'un plan en quartiers qui en déclare un (le Derelict) ; null sinon : la vue garde le sien.
+export const quartiersCanal = s => s?.quartiers ? extension?.canal?.(s) ?? null : null;
 const planDe = s => extension?.plan(s) ?? quartiersPlan(s.seed);
 // La vue appelle activerQuartiers(true). Les tests et les preuves anciennes restent sans (null).
 export const activerQuartiers = v => { parDefaut = !!v; };
@@ -652,6 +654,7 @@ export function dessinerQuartiers(ctx, s) {
   const q = s.quartiers;
   if (!q) return;
   const plan = planDe(s), defs = defsDe(plan);
+  noterQuartiers(s, defs); // la plaque de quartier se dessine dans la passe d'écran, au-dessus du voile
   ctx.save();
   ctx.textAlign = "left";
   defs.forEach((def, k) => {

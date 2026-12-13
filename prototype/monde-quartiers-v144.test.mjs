@@ -366,9 +366,12 @@ test("dessin BLOCKOUT : portes, tableau, voile et plaque, sans image ; rien sans
   s.mondeQuartiers.scellees.push({id: "nostromo-c-1", pv: 240, reste: 20}); s.mondeQuartiers.repos.push({id: "nostromo-c-2", reste: 5}); s.mondeQuartiers.relance = 1;
   const ctx = toile(); dessinerMondeQuartiers(ctx, camera, nostromo, s, 1280, 800);
   const textes = ctx.appels.filter(a => a[0] === "fillText").map(a => a[1]);
-  assert.ok(textes.includes("SCELLÉE · 20 s") && textes.includes("RÉARMEMENT · 5 s") && textes.includes("Tableau des machines · hors tension"));
+  assert.ok(textes.includes("PORTE SCELLÉE · 20 s") && textes.includes("PORTE · RÉARMEMENT · 5 s") && textes.includes("PORTE") && textes.includes("Tableau des machines · hors tension"));
   assert.ok(textes.includes("QUARTIER · Dédale industriel · hors tension · BLOCKOUT"));
   assert.ok(ctx.appels.some(a => a[0] === "fill" && a[1] === "evenodd"), "voile de la zone éteinte");
+  const rang = t => ctx.appels.findIndex(a => a[0] === "fillText" && a[1] === t), voile = ctx.appels.findIndex(a => a[0] === "fill" && a[1] === "evenodd");
+  for (const t of ["Tableau des machines · hors tension", "PORTE SCELLÉE · 20 s", "QUARTIER · Dédale industriel · hors tension · BLOCKOUT"]) assert.ok(rang(t) > voile, t + " : écrit au-dessus du voile");
+  assert.ok(ctx.appels.filter(a => a[0] === "strokeRect").length >= 6 && ctx.appels.some(a => a[0] === "rotate"), "portes : montants et vantaux, plus un simple trait");
   const disque = ctx.appels.find(a => a[0] === "arc" && a[3] === R.obscurRayon * camera.scale);
   assert.deepEqual(disque.slice(1, 3), [(43 - 20) * 25, 13 * 25]);
   assert.ok(!ctx.appels.some(a => a[0] === "drawImage"));
@@ -400,4 +403,14 @@ test("campagnes : la carrière de Hadley et la campagne « Après » se créent,
     avancer(hadleyHorde, horde, 2, {x: 1, y: 0});
     assert.ok(decodeWorld(encodeWorld(horde), hadleyHorde));
   } finally { activerMondeQuartiers(false); }
+});
+
+test("plaque de quartier des mondes : en haut, hors de l'objectif, des boutons, des signes vitaux, de l'invite et du détecteur", async () => {
+  const {placerPlaqueMonde, textePlaqueMonde, PLAQUE_MONDE} = await import("./monde-quartiers-v144.mjs");
+  assert.equal(textePlaqueMonde({grammaire: "bloc", noyau: true}, false), "QUARTIER · Bloc de vie · noyau · BLOCKOUT");
+  const large = placerPlaqueMonde(1280, 720, 330);
+  assert.ok(large.x - 165 - 10 >= PLAQUE_MONDE.gauche - 10 && large.x + 165 + 10 <= 1280 - PLAQUE_MONDE.droite + 10 && large.y < 40, "entre l'objectif et les boutons");
+  const etroit = placerPlaqueMonde(800, 600, 330);
+  assert.ok(etroit.y - 13 >= PLAQUE_MONDE.sousHaut && etroit.y < 600 / 2, "écran étroit : sous l'objectif, loin du bas");
+  for (const [W, H] of [[1280, 720], [800, 600], [1920, 1080]]) assert.ok(placerPlaqueMonde(W, H, 330).y < H - 200, "jamais collée au bord bas");
 });

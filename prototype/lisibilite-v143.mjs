@@ -6,6 +6,7 @@
 import {closedMap, closedReady} from "./cartes-fermees-v142.mjs";
 import {titreSansFin} from "./cartes-sans-fin-v142.mjs";
 import {FRAMES} from "./mission-frame.mjs";
+import {ecranDe, ramenerHorsHud} from "./quartiers-art-v144.mjs"; // v1.44 : la flèche reste hors des zones du HUD
 
 export const LISIBILITE_V143 = Object.freeze({
   visual: "BLOCKOUT",
@@ -50,9 +51,9 @@ export function flecheObjectif(run, regle = LISIBILITE_V143) {
 export function dessinerFlecheObjectif(ctx, run) {
   const f = flecheObjectif(run);
   if (!f) return false;
-  const t = LISIBILITE_V143.arrowSize;
+  const t = LISIBILITE_V143.arrowSize, o = ramenerHorsHud(ecranDe(ctx, run), f.x, f.y, t + 20); // marge : la flèche et sa distance
   ctx.save();
-  ctx.translate(f.x, f.y);
+  ctx.translate(o.x, o.y);
   ctx.save();
   ctx.rotate(f.angle);
   ctx.beginPath(); ctx.moveTo(t, 0); ctx.lineTo(-t * .7, -t * .75); ctx.lineTo(-t * .3, 0); ctx.lineTo(-t * .7, t * .75); ctx.closePath();

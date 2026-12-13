@@ -14,13 +14,17 @@
 import {grilleDe, colonnesDe} from "./grille-v144.mjs";
 
 const TILE = 32;
-export const GRAMMAIRES_ART = Object.freeze(["bloc", "exterieur", "dedale", "ruche", "hall"]);
+export const GRAMMAIRES_ART = Object.freeze(["bloc", "exterieur", "dedale", "ruche", "hall", "roche", "coque"]);
+// Nom affiché d'une grammaire de quartier (plaque de quartier).
+export const GRAMMAIRES_NOMS = Object.freeze({bloc: "Bloc de vie", exterieur: "Extérieur", dedale: "Dédale industriel", ruche: "Ruche", epave: "Épave", hall: "Grand hall"});
 export const ART = Object.freeze({
   status: "PROVISOIRE", visual: "BLOCKOUT",
   sel: 0x0A57D144,          // dérive la graine du décor de celle de la partie
   mobilier: 34,             // part des cases de salle contre un mur qui portent un meuble, en centièmes
   // Zones du HUD, en pixels d'écran : un libellé du monde qui y entre n'est pas dessiné.
   hudGauche: Object.freeze([470, 160]), hudDroite: Object.freeze([150, 145]), hudBas: 120,
+  // Plaque de quartier, en pixels d'écran : bord haut, marge avec les zones du HUD, hauteur.
+  plaqueHaut: 10, plaqueMarge: 12, plaqueHauteur: 34,
   contour: "rgba(150,176,186,.26)" // contour des murs sous le voile d'un quartier éteint
 });
 
@@ -75,7 +79,7 @@ export function decorDuPlan(plan, defs, graine = 0) {
 
 // ---- Une case ---------------------------------------------------------------------------------------------
 // Teintes de base : celles du plan v1.44 (le grand hall garde celle de l'extérieur, sa grammaire d'origine).
-const SOL = Object.freeze(["#27313a", "#3a342a", "#302a23", "#1b2622", "#3a342a"]);
+const SOL = Object.freeze(["#27313a", "#3a342a", "#302a23", "#1b2622", "#3a342a", "#2b2e30", "#262330"]);
 // Tache à pans coupés, en aplats seulement (le cache de terrain et les tests n'ont que des rectangles).
 function tache(ctx, cx, cy, r) { ctx.fillRect(cx - r, cy - r + 2, 2 * r, 2 * r - 4); ctx.fillRect(cx - r + 2, cy - r, 2 * r - 4, 2 * r); }
 const MUR = Object.freeze([
@@ -83,7 +87,9 @@ const MUR = Object.freeze([
   Object.freeze({fond: "#221d17", face: "#5a4a38", arete: "#86705a"}),
   Object.freeze({fond: "#15130f", face: "#463f33", arete: "#74694f"}),
   Object.freeze({fond: "#0c1310", face: "#2c4136", arete: "#4a6654"}),
-  Object.freeze({fond: "#0c1114", face: "#4a4c48", arete: "#77786c"})
+  Object.freeze({fond: "#0c1114", face: "#4a4c48", arete: "#77786c"}),
+  Object.freeze({fond: "#121415", face: "#474c50", arete: "#7d858a"}), // roche à nu (extérieur sans colonie)
+  Object.freeze({fond: "#0d0b12", face: "#5b5568", arete: "#9a93ab"})  // coque de l'épave
 ]);
 const EP = 7; // épaisseur lisible de la face d'un mur, en pixels
 function bande(ctx, px, py, cote, de, ep) { // bande le long d'un côté de la case, à `de` pixels du bord
@@ -103,6 +109,30 @@ function mur(ctx, px, py, g, b, h) {
       ctx.fillStyle = m.face; tache(ctx, cx, cy, r);
       ctx.fillStyle = m.arete; ctx.fillRect(cx - 2, cy - 2, 3, 3);
     }
+    return;
+  }
+  if (g === 5) { // roche à nu : éboulis de profondeur inégale, sans arête droite ni rivet (BLOCKOUT)
+    for (const cote of [1, 2, 4, 8]) if (b & cote) for (let n = 0; n < 2; n++) {
+      const d = 5 + 3 * ((h >>> (n * 2 + cote)) & 3), o = n * 16, long = cote & 5;
+      const x = cote === 2 ? px + TILE - d : long ? px + o : px, y = cote === 4 ? py + TILE - d : long ? py : py + o;
+      ctx.fillStyle = m.face; ctx.fillRect(x, y, long ? 16 : d, long ? d : 16);
+      ctx.fillStyle = m.arete; ctx.fillRect(cote === 2 ? x : long ? x + 3 : x + d - 2, cote === 4 ? y : long ? y + d - 2 : y + 3, long ? 9 : 2, long ? 2 : 9);
+    }
+    return;
+  }
+  if (g === 6) { // coque de l'épave : bande lisse et membrures courtes vers le sol (BLOCKOUT, forme originale)
+    for (const cote of [1, 2, 4, 8]) if (b & cote) {
+      ctx.fillStyle = m.face; bande(ctx, px, py, cote, 0, 5);
+      for (let n = 2; n < TILE; n += 10) { // membrures
+        if (cote & 5) ctx.fillRect(px + n, cote === 1 ? py + 5 : py + TILE - 12, 4, 7); else ctx.fillRect(cote === 8 ? px + 5 : px + TILE - 12, py + n, 7, 4);
+      }
+      ctx.fillStyle = m.arete; bande(ctx, px, py, cote, 4, 1);
+    }
+    ctx.fillStyle = m.face;
+    if (b & 16 && !(b & 3)) ctx.fillRect(px + TILE - 5, py, 5, 5);
+    if (b & 32 && !(b & 6)) ctx.fillRect(px + TILE - 5, py + TILE - 5, 5, 5);
+    if (b & 64 && !(b & 12)) ctx.fillRect(px, py + TILE - 5, 5, 5);
+    if (b & 128 && !(b & 9)) ctx.fillRect(px, py, 5, 5);
     return;
   }
   for (const cote of [1, 2, 4, 8]) if (b & cote) {
@@ -164,6 +194,17 @@ function sol(ctx, px, py, x, y, g, b, h, graine) {
     ctx.fillStyle = "#25382f"; tache(ctx, px + 8 + (h & 15), py + 8 + ((h >>> 4) & 15), 4 + ((h >>> 8) & 3));
     ctx.fillStyle = "#121a16"; tache(ctx, px + 7 + ((h >>> 10) & 15), py + 7 + ((h >>> 14) & 15), 3 + ((h >>> 18) & 3));
     if ((h >>> 20) % 5 === 0) { ctx.fillStyle = "#2f463a"; ctx.fillRect(px + ((h >>> 23) & 15), py + 14 + ((h >>> 27) & 7), 12, 2); }
+  } else if (g === 5) { // roche à nu : cailloux, fissure en escalier, bloc isolé ; ni dalle ni trace de roue
+    ctx.fillStyle = "#3b4043"; ctx.fillRect(px + (h & 31) % 28, py + ((h >>> 5) & 31) % 28, 4, 3); ctx.fillRect(px + ((h >>> 3) & 31) % 29, py + ((h >>> 11) & 31) % 29, 2, 2);
+    ctx.fillStyle = "#1e2123"; ctx.fillRect(px + ((h >>> 10) & 31) % 29, py + ((h >>> 15) & 31) % 29, 3, 2);
+    if ((h >>> 20) % 4 === 0) { const fx = px + 4 + ((h >>> 22) & 15), fy = py + 5 + ((h >>> 26) & 7); ctx.fillStyle = "#191b1d"; ctx.fillRect(fx, fy, 6, 1); ctx.fillRect(fx + 5, fy + 1, 1, 5); ctx.fillRect(fx + 5, fy + 6, 7, 1); ctx.fillRect(fx + 11, fy + 7, 1, 5); }
+    if ((h >>> 24) % 29 === 0) { ctx.fillStyle = "#4b5155"; tache(ctx, px + 16, py + 16, 6); ctx.fillStyle = "#6a7277"; ctx.fillRect(px + 12, py + 11, 6, 2); }
+  } else if (g === 6) { // épave : nervures décalées d'une colonne à l'autre, épine centrale, alvéoles rares (BLOCKOUT, forme originale)
+    ctx.fillStyle = "#37324a";
+    for (let n = (x & 1) ? 5 : 1; n < TILE; n += 8) ctx.fillRect(px + 2, py + n, TILE - 4, 2);
+    ctx.fillStyle = "#15121d"; ctx.fillRect(px, py, 1, TILE);
+    if (y % 6 === 0) { ctx.fillStyle = "#4d4763"; ctx.fillRect(px, py + 14, TILE, 3); }
+    if (!b && h % 23 === 0) { ctx.fillStyle = "#4d4763"; tache(ctx, px + 16, py + 16, 7); ctx.fillStyle = "#15121d"; tache(ctx, px + 16, py + 16, 4); }
   } else { // grand hall : grandes dalles, voies et repères au sol
     ctx.fillStyle = "#2c2820";
     if (x % 4 === 3) ctx.fillRect(px + TILE - 1, py, 1, TILE);
@@ -204,6 +245,16 @@ export function sousHud(x, y, w, h, W, H) {
   const [gw, gh] = ART.hudGauche, [dw, dh] = ART.hudDroite;
   return (x < gw && y < gh) || (x + w > W - dw && y < dh) || y + h > H - ART.hudBas;
 }
+// Ramène un point du monde hors des zones du HUD, avec une marge autour du point. `e` : fenêtre de ecranDe.
+export function ramenerHorsHud(e, x, y, marge = 0) {
+  if (!e) return {x, y};
+  const [gw, gh] = ART.hudGauche, [dw, dh] = ART.hudDroite;
+  const sx = Math.max(marge, Math.min(e.W - marge, x - e.ox)); let sy = y - e.oy;
+  if (sy + marge > e.H - ART.hudBas) sy = e.H - ART.hudBas - marge;
+  else if (sx - marge < gw && sy - marge < gh) sy = gh + marge;
+  else if (sx + marge > e.W - dw && sy - marge < dh) sy = dh + marge;
+  return {x: sx + e.ox, y: sy + e.oy};
+}
 const largeurTexte = (ctx, texte, taille) => ctx.measureText?.(texte)?.width ?? texte.length * taille * .6;
 // Écrit un libellé en coordonnées du monde, sauf s'il passerait sous le HUD. Renvoie vrai s'il est écrit.
 export function libelleMonde(ctx, s, texte, x, y, taille = 11, aligne = "left") {
@@ -215,6 +266,45 @@ export function libelleMonde(ctx, s, texte, x, y, taille = 11, aligne = "left") 
   }
   ctx.fillText(texte, x, y);
   return true;
+}
+
+// ---- Plaque de quartier ----------------------------------------------------------------------------------
+// Quartier où se trouve le pilote ; entre deux quartiers (sas, bande de mur), le plus proche.
+export function quartierDuPilote(defs, p) {
+  const cx = Math.floor(p.x / TILE), cy = Math.floor(p.y / TILE);
+  let choix = null, mini = Infinity;
+  for (const def of defs ?? []) {
+    const [x, y, w, h] = def.cases, d = Math.max(x - cx, cx - (x + w - 1), y - cy, cy - (y + h - 1), 0);
+    if (d < mini) { mini = d; choix = def; }
+  }
+  return choix;
+}
+// Deux lignes : le nom du quartier, puis sa grammaire et la mention BLOCKOUT.
+export const textePlaqueQuartier = def => def ? [def.nom.toUpperCase(), "QUARTIER · " + (GRAMMAIRES_NOMS[def.grammaire] ?? def.grammaire) + " · BLOCKOUT"] : null;
+// Coin haut gauche de la plaque, en pixels d'écran : en haut, entre les deux zones hautes du HUD ; si la
+// bande est trop étroite, centrée juste sous elles. Jamais dans une zone du HUD.
+export function placerPlaqueQuartier(W, H, largeur) {
+  const g = ART.hudGauche[0] + ART.plaqueMarge, d = W - ART.hudDroite[0] - ART.plaqueMarge;
+  if (d - g >= largeur) return {x: Math.round((g + d - largeur) / 2), y: ART.plaqueHaut};
+  return {x: Math.max(0, Math.round((W - largeur) / 2)), y: Math.max(ART.hudGauche[1], ART.hudDroite[1]) + ART.plaqueMarge};
+}
+// La vue du monde note les quartiers du plan ; la passe d'écran dessine la plaque au-dessus du voile.
+const plaques = new WeakMap();
+export const noterQuartiers = (s, defs) => { plaques.set(s, defs); };
+export function dessinerPlaqueQuartier(ctx, s, W, H) {
+  const t = s?.quartiers && s.p ? textePlaqueQuartier(quartierDuPilote(plaques.get(s), s.p)) : null;
+  if (!t) return null;
+  ctx.save();
+  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  ctx.font = "bold 12px monospace"; const l1 = largeurTexte(ctx, t[0], 12);
+  ctx.font = "bold 10px monospace"; const l2 = largeurTexte(ctx, t[1], 10);
+  const w = Math.ceil(Math.max(l1, l2)) + 22, h = ART.plaqueHauteur, o = placerPlaqueQuartier(W, H, w);
+  ctx.fillStyle = "rgba(8,13,16,.92)"; ctx.fillRect(o.x, o.y, w, h);
+  ctx.fillStyle = "#ffcf7a"; ctx.fillRect(o.x, o.y, 3, h);
+  ctx.fillStyle = "#f4efd8"; ctx.font = "bold 12px monospace"; ctx.fillText(t[0], o.x + 12, o.y + 14);
+  ctx.fillStyle = "#b9cdc7"; ctx.font = "bold 10px monospace"; ctx.fillText(t[1], o.x + 12, o.y + 28);
+  ctx.restore();
+  return {x: o.x, y: o.y, w, h, texte: t};
 }
 
 // ---- Point d'appui : un cadre, un nom, un socle ----------------------------------------------------------

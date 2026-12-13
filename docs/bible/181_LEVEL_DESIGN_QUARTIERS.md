@@ -1,6 +1,6 @@
 # 181 — Level design : quartiers, zones qui s'ouvrent, terrain utilisable
 
-Statut : décidé le 12 décembre 2026 ; Hadley, le terrain (§8), les quatre cartes fermées (§10), les Survies de film et les cartes sans fin (§11) sont codés ; les mondes de campagne le sont en partie (§12), le Derelict a sa Survie (§13). Rien de ce chapitre n'est encore joué ni vu en navigateur. Valeurs provisoires, visuel BLOCKOUT. Il applique les décisions 57 à 60 du [chapitre 175 §7](175_AUDIT_LORE_CONCEPT_V141.md) et prolonge le [chapitre 18](18_PROCEDURAL_LEVEL_DESIGN.md).
+Statut : décidé le 12 décembre 2026 ; Hadley, le terrain (§8), les quatre cartes fermées (§10), les Survies de film et les cartes sans fin (§11) sont codés ; les mondes de campagne le sont en partie (§12), le Derelict a sa Survie (§13) ; second constat en navigateur au §14. Rien de ce chapitre n'est encore joué par un joueur ; une partie a été vue en navigateur par constat automatisé (§9, §14). Valeurs provisoires, visuel BLOCKOUT. Il applique les décisions 57 à 60 du [chapitre 175 §7](175_AUDIT_LORE_CONCEPT_V141.md) et prolonge le [chapitre 18](18_PROCEDURAL_LEVEL_DESIGN.md).
 
 ## 1. Constat de départ
 
@@ -80,7 +80,7 @@ Ordre de travail : Hadley d'abord (cinq quartiers), puis les quatre cartes ferm�
 
 ## 8. État du code (12 décembre 2026)
 
-Codé et testé hors navigateur (1 645 tests, 77 validateurs avec les §10 à §13). **Rien n'a été vu à l'écran ni joué.**
+Codé et testé hors navigateur (1 651 tests, 77 validateurs avec les §10 à §14). **Rien n'a été vu à l'écran ni joué.**
 
 **Plan de Hadley en quartiers** (`prototype/quartiers-v144.mjs`, registre `data/level-quartiers.v144.json`) :
 
@@ -230,11 +230,41 @@ Plan original de 128 × 88 cases, cinq quartiers, huit sas :
 
 Terrain : ni porte, ni générateur, ni conduite dans l'épave ; cuves et point d'appui au point de pose seulement ; acide selon la règle commune ; les trois quartiers de l'épave restent éteints toute la partie.
 
-Non fait : œufs posés dans la soute (il faudrait inventer un nombre et un accès aux apparitions) ; habillage propre à l'épave (elle emprunte celui de la ruche) et silhouette extérieure du vaisseau ; carte sans fin du Derelict ; règles de terrain rejouées sur ce plan.
+Non fait : œufs posés dans la soute (il faudrait inventer un nombre et un accès aux apparitions) ; habillage propre à l'épave (fait depuis, §14) et silhouette extérieure du vaisseau ; carte sans fin du Derelict ; règles de terrain rejouées sur ce plan.
 
 À confirmer par le propriétaire : habillage de la Survie de LV-426 plutôt que contrat distinct ; la soute ouvrable avant la salle du pilote (leurs commandes sont toutes deux dans la galerie) ; l'extraction au point de pose ; cuves et socle de sentinelle présentés comme matériel débarqué ; les brèches de la coque se soudent comme des bouches ; une salle du pilote où l'on peut se faire enfermer.
 
-## 14. Reste ouvert
+## 14. Second constat en navigateur et corrections (13 décembre 2026)
+
+Constat automatisé, en grande partie assisté (état lu et modifié par un accesseur injecté, quartiers ouverts de force, pilote déplacé, ennemis retirés) : ce sont des constats d'affichage, pas des parties. Aucune erreur de console ni de page sur les écrans chargés.
+
+| Carte | Vu |
+| --- | --- |
+| Survie du Derelict | plateau du point de pose ; galerie de l'épave après correction. Abords, salle du pilote et soute capturés mais non regardés |
+| Cartes fermées Fiorina 161, Betty, Nostromo | quartiers présents, salles, sas, mobilier, flèche de balise |
+| Monde de campagne du Nostromo | invite de scellement, porte ouverte et scellée (scellement obtenu par écriture d'état, pas par le geste), zone éteinte |
+| Accueil | rubrique « Derelict » et son lien (dialogue ouvert par script ; le chemin par « Commencer » n'est pas vérifié) |
+| Survies LV-223 et Planète 4 | **pas vues** : verrouillées sur profil neuf, le profil fabriqué n'a pas levé le verrou |
+
+Défauts relevés puis corrigés :
+
+| Défaut | Correction | Revu à l'écran |
+| --- | --- | --- |
+| Rien ne nommait le Derelict ; plateau dessiné comme un intérieur de colonie | bandeau « LV-426 / Derelict · Survie » ; habillages BLOCKOUT `roche` (plateau, abords) et `coque` (épave), distincts de la ruche | oui, noyau et galerie |
+| Aucun quartier nommé à l'écran en Survie | plaque de deux lignes en haut au centre (nom, grammaire), dessinée après le voile, sur tous les plans en quartiers | oui sur le Derelict et Fiorina 161 ; pas sur Hadley ni les Survies de film |
+| Flèche d'objectif dessinée sur la barre d'XP (cartes fermées) | flèche ramenée hors des zones du HUD | oui, Fiorina 161 |
+| Porte de campagne réduite à un trait pointillé | montants, vantaux, états ouvert / scellé / réarmement, étiquette | oui pour ouvert et scellé |
+| Plaque de quartier de campagne collée au bas de l'écran | remontée en haut, sur fond sombre | oui |
+| Libellé du tableau illisible en zone éteinte | écrit après le voile | oui |
+| Accueil : note périmée et badge « Le film » sur le Derelict | note corrigée ; nouveau cadre « Création du jeu » (`mission-frame.mjs`) | lu dans le DOM, capture non regardée |
+
+Pour le bandeau, le plafond de lignes de crochet de `view.mjs` dans `validate_level_quartiers_v144.py` passe de 6 à 7.
+
+Reste visible : dans l'épave, hors du disque de lampe, les parois sont très sombres ; le texte des plaques ressort gris clair plutôt que blanc cassé ; en jeu, le bandeau de cadre de la Survie du Derelict dit encore « Le film ».
+
+À confirmer par le propriétaire : le cadre « Création du jeu » comme cinquième libellé de cadre.
+
+## 15. Reste ouvert
 
 - Corriger les défauts du §9 et voir ce qui ne l'a pas été ; habiller le nouveau plan.
 - En campagne : ce que le §12 liste comme non codé. Sur le Derelict : ce que le §13 liste comme non fait.

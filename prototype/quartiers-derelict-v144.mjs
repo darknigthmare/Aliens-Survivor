@@ -52,6 +52,7 @@ const geler = v => { if (v && typeof v === "object" && !Object.isFrozen(v) && !A
 
 export const DERELICT_MISSION = "mission_survival"; // contrat habillé : la Survie de LV-426
 export const DERELICT_LIEU = "derelict";
+export const DERELICT_CANAL = "LV-426 / Derelict · Survie"; // bandeau du HUD : nomme le lieu
 
 export const QUARTIERS_DERELICT = Object.freeze({
   status: "PROVISOIRE",
@@ -68,13 +69,13 @@ export const QUARTIERS_DERELICT = Object.freeze({
 });
 
 // ---- Le plan, en données (tailles et positions : seuls chiffres nouveaux) --------------------------------
-// `art` : habillage emprunté (quartiers-art-v144.mjs n'a pas d'habillage propre à l'épave).
+// `art` : habillage propre au lieu (quartiers-art-v144.mjs) : roche à nu dehors, coque de l'épave dedans.
 const DEFS = geler([
-  {id: "plateau", nom: "Plateau rocheux et point de pose", grammaire: "exterieur", art: "exterieur", cases: [3, 3, 26, 82], obstacles: [7, 4], bouches: 3, cuves: 2},
-  {id: "abords", nom: "Abords de l’épave", grammaire: "exterieur", art: "exterieur", cases: [32, 3, 30, 82], obstacles: [8, 4], bouches: 3, cuves: 0},
-  {id: "galeries", nom: "Entrée et galeries", grammaire: "epave", art: "ruche", cases: [65, 3, 34, 46], bouches: 3},
-  {id: "pilote", nom: "Salle du pilote", grammaire: "epave", art: "ruche", cases: [102, 3, 23, 46], bouches: 2},
-  {id: "soute", nom: "Soute aux œufs", grammaire: "epave", art: "ruche", cases: [65, 52, 60, 33], bouches: 4, colonnes: [5, 4]}
+  {id: "plateau", nom: "Plateau rocheux et point de pose", grammaire: "exterieur", art: "roche", cases: [3, 3, 26, 82], obstacles: [7, 4], bouches: 3, cuves: 2},
+  {id: "abords", nom: "Abords de l’épave", grammaire: "exterieur", art: "roche", cases: [32, 3, 30, 82], obstacles: [8, 4], bouches: 3, cuves: 0},
+  {id: "galeries", nom: "Entrée et galeries", grammaire: "epave", art: "coque", cases: [65, 3, 34, 46], bouches: 3},
+  {id: "pilote", nom: "Salle du pilote", grammaire: "epave", art: "coque", cases: [102, 3, 23, 46], bouches: 2},
+  {id: "soute", nom: "Soute aux œufs", grammaire: "epave", art: "coque", cases: [65, 52, 60, 33], bouches: 4, colonnes: [5, 4]}
 ]);
 // Sas : trois cases, dans la bande de mur de trois cases entre deux quartiers ; commande du côté déjà ouvert,
 // deux cases avant le sas. À l'extérieur, un « sas » est un passage entre deux crêtes ; dans la coque, une brèche.
@@ -342,7 +343,7 @@ function valide(d) {
 }
 
 // L'inscription n'admet le contrat que pour un état qui porte le lieu : Hadley garde son propre contrôle.
-etendreQuartiers({admet: (m, d) => m === DERELICT_MISSION && d?.quartiers?.lieu === DERELICT_LIEU, creer, plan: s => porte(s) ? derelictPlan(s.seed) : null, pas, valide, libelle: () => undefined});
+etendreQuartiers({admet: (m, d) => m === DERELICT_MISSION && d?.quartiers?.lieu === DERELICT_LIEU, creer, plan: s => porte(s) ? derelictPlan(s.seed) : null, pas, valide, libelle: () => undefined, canal: s => porte(s) ? DERELICT_CANAL : null});
 
 // Activation par la vue : seulement avec &lieu=derelict dans l'adresse, et jamais avec &plan=ancien.
 export function activerQuartiersDerelictVue(loc = globalThis.location) {

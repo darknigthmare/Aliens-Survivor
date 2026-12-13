@@ -473,6 +473,37 @@ export function mondeQuartiersRegistre(worlds) {
 
 // ---- Dessin BLOCKOUT (vue seulement) ----------------------------------------------------------------------
 // `camera` est celle que renvoie drawScene : {x, y, w, h, scale}, en mètres et en pixels par mètre.
+// Plaque de quartier, en pixels d'écran : zones du HUD des mondes à éviter (objectif en haut à gauche,
+// boutons en haut à droite ; signes vitaux, invite d'action et détecteur occupent le bas).
+export const PLAQUE_MONDE = fige({haut: 12, hauteur: 18, gauche: 490, droite: 120, sousHaut: 160});
+// Centre et ligne de base de la plaque : en haut, entre l'objectif et les boutons ; si la bande est trop
+// étroite pour le texte, centrée sous l'objectif.
+export function placerPlaqueMonde(largeur, hauteur, l) {
+  const P = PLAQUE_MONDE, g = P.gauche, d = largeur - P.droite;
+  return d - g >= l + 16 ? {x: Math.round((g + d) / 2), y: P.haut + 13} : {x: Math.round(largeur / 2), y: P.sousHaut + 13};
+}
+export const textePlaqueMonde = (fiche, sombre) => "QUARTIER · " + GRAMMAIRES_MONDE[fiche.grammaire] + (fiche.noyau ? " · noyau" : "") + (sombre ? " · hors tension" : "") + " · BLOCKOUT";
+// Porte à sceller (BLOCKOUT) : deux montants ; vantaux rentrés et seuil pointillé si elle est ouverte, vantail
+// plein à traverses si elle est scellée, vantaux gris pendant le réarmement.
+function dessinerPorte(ctx, ax, ay, bx, by, scellee, repos) {
+  const L = Math.hypot(bx - ax, by - ay), couleur = scellee ? "#f0b040" : repos ? "#8a9391" : "#d8c460";
+  ctx.save(); ctx.translate(ax, ay); ctx.rotate(Math.atan2(by - ay, bx - ax));
+  ctx.fillStyle = "#101a1caa"; ctx.fillRect(0, -3, L, 6);
+  ctx.strokeStyle = couleur;
+  if (scellee) {
+    ctx.fillStyle = "#7a5520"; ctx.fillRect(0, -6, L, 12);
+    ctx.lineWidth = 2; ctx.strokeRect(0, -6, L, 12);
+    ctx.fillStyle = couleur; for (let n = 1; n < 4; n++) ctx.fillRect(L * n / 4 - 1, -6, 2, 12);
+  } else {
+    const v = Math.min(L * .2, 22);
+    ctx.fillStyle = repos ? "#4a5352" : "#7d6f34"; ctx.fillRect(0, -4, v, 8); ctx.fillRect(L - v, -4, v, 8);
+    ctx.lineWidth = 1; ctx.strokeRect(0, -4, v, 8); ctx.strokeRect(L - v, -4, v, 8);
+    ctx.setLineDash([4, 5]); ctx.beginPath(); ctx.moveTo(v, 0); ctx.lineTo(L - v, 0); ctx.stroke(); ctx.setLineDash([]);
+  }
+  ctx.fillStyle = "#1a2426"; ctx.lineWidth = 2;
+  for (const m of [0, L]) { ctx.fillRect(m - 5, -9, 10, 18); ctx.strokeRect(m - 5, -9, 10, 18); }
+  ctx.restore();
+}
 export function dessinerMondeQuartiers(ctx, camera, world, s, largeur, hauteur) {
   const q = s?.mondeQuartiers, fiche = q && camera && mondeQuartier(world, s.zone);
   if (!fiche) return;
@@ -484,21 +515,21 @@ export function dessinerMondeQuartiers(ctx, camera, world, s, largeur, hauteur) 
     ctx.fillStyle = "#101a1ce0"; ctx.fillRect(x - l / 2 - 3, y - 10, l + 6, 14);
     ctx.fillStyle = couleur; ctx.fillText(texte, x - l / 2, y);
   };
+  const dessus = []; // états des portes et du tableau : écrits après le voile d'une zone éteinte, donc lisibles
   for (const r of fiche.reperes) if (r.origine === "v1.44") {
     ctx.strokeStyle = "#c9b458"; ctx.lineWidth = 1; ctx.strokeRect(X(r.x) - 4, Y(r.y) - 4, 8, 8);
     plaque(r.nom, X(r.x), Y(r.y) - 9);
   }
   for (const porte of fiche.portes) {
     const [a, b] = extremites(porte), scellee = q.scellees.find(k => k.id === porte.id), repos = q.repos.find(k => k.id === porte.id);
-    ctx.lineWidth = scellee ? 6 : 2; ctx.strokeStyle = scellee ? "#e0a03c" : repos ? "#6d7675" : "#c9b458";
-    ctx.setLineDash(scellee ? [] : [5, 4]);
-    ctx.beginPath(); ctx.moveTo(X(a.x), Y(a.y)); ctx.lineTo(X(b.x), Y(b.y)); ctx.stroke(); ctx.setLineDash([]);
+    dessinerPorte(ctx, X(a.x), Y(a.y), X(b.x), Y(b.y), scellee, repos);
     if (scellee) {
       const l = 44, x = X(porte.x) - l / 2, y = Y(porte.y) + 9;
       ctx.fillStyle = "#101a1ce0"; ctx.fillRect(x - 1, y - 1, l + 2, 6);
       ctx.fillStyle = "#e0a03c"; ctx.fillRect(x, y, l * Math.max(0, scellee.pv) / R.portePv, 4);
-      plaque("SCELLÉE · " + Math.ceil(scellee.reste) + " s", X(porte.x), Y(porte.y) - 8, "#f0c070");
-    } else if (repos) plaque("RÉARMEMENT · " + Math.ceil(repos.reste) + " s", X(porte.x), Y(porte.y) - 8, "#aab3b0");
+      dessus.push(() => plaque("PORTE SCELLÉE · " + Math.ceil(scellee.reste) + " s", X(porte.x), Y(porte.y) - 14, "#f0c070"));
+    } else if (repos) dessus.push(() => plaque("PORTE · RÉARMEMENT · " + Math.ceil(repos.reste) + " s", X(porte.x), Y(porte.y) - 14, "#c4ccc9"));
+    else dessus.push(() => plaque("PORTE", X(porte.x), Y(porte.y) - 14, "#e8dc9c"));
   }
   const g = fiche.generateur;
   if (g) {
@@ -506,7 +537,7 @@ export function dessinerMondeQuartiers(ctx, camera, world, s, largeur, hauteur) 
     ctx.fillStyle = allume ? "#2f5d3a" : "#3a3320"; ctx.fillRect(x - 9, y - 9, 18, 18);
     ctx.strokeStyle = allume ? "#8fe0a0" : "#e0c060"; ctx.lineWidth = 2; ctx.strokeRect(x - 9, y - 9, 18, 18);
     if (!allume && q.relance > 0) { ctx.beginPath(); ctx.arc(x, y, 14, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * q.relance / R.generateurDuree); ctx.stroke(); }
-    plaque(allume ? g.nom + " · sous tension" : g.nom + " · hors tension", x, y - 15, allume ? "#a8e8b4" : "#e8d890");
+    dessus.push(() => plaque(allume ? g.nom + " · sous tension" : g.nom + " · hors tension", x, y - 15, allume ? "#a8e8b4" : "#f4e6a0"));
   }
   const sombre = mondeObscur(world, s);
   if (sombre) {
@@ -516,6 +547,11 @@ export function dessinerMondeQuartiers(ctx, camera, world, s, largeur, hauteur) 
     ctx.arc(X(s.player.x), Y(s.player.y), R.obscurRayon * e, 0, 2 * Math.PI, true);
     ctx.fill("evenodd");
   }
-  plaque("QUARTIER · " + GRAMMAIRES_MONDE[fiche.grammaire] + (fiche.noyau ? " · noyau" : "") + (sombre ? " · hors tension" : "") + " · BLOCKOUT", largeur / 2, hauteur - 8, "#cfd8c8");
+  for (const ecrire of dessus) ecrire();
+  ctx.font = "bold 12px monospace";
+  const texte = textePlaqueMonde(fiche, sombre), l = ctx.measureText(texte).width, o = placerPlaqueMonde(largeur, hauteur, l);
+  ctx.fillStyle = "#080d10eb"; ctx.fillRect(o.x - l / 2 - 10, o.y - 13, l + 20, PLAQUE_MONDE.hauteur);
+  ctx.fillStyle = "#ffcf7a"; ctx.fillRect(o.x - l / 2 - 10, o.y - 13, 3, PLAQUE_MONDE.hauteur);
+  ctx.fillStyle = "#f4efd8"; ctx.fillText(texte, o.x - l / 2, o.y);
   ctx.restore();
 }

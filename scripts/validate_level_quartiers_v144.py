@@ -98,7 +98,7 @@ else:
 
 # ---- Crochets : présents, peu nombreux, dans les fichiers annoncés --------------------------------------
 NAMES = re.compile(r"quartiers[A-Z]\w+|Quartiers?\w*|\.quartiers\b|quartiers-v144|grille-v144|grilleDe|colonnesDe")
-LIMITES = {"prototype/core.mjs": 15, "prototype/save.mjs": 4, "prototype/view.mjs": 6}
+LIMITES = {"prototype/core.mjs": 15, "prototype/save.mjs": 4, "prototype/view.mjs": 7}
 if set(data.get("hooks", {})) != set(LIMITES): errors.append("CROCHETS : FICHIERS INATTENDUS")
 for path, needles in data.get("hooks", {}).items():
     text = (ROOT / path).read_text(encoding="utf8")

@@ -266,7 +266,7 @@ test("sauvegarde : état validé, reprise, ancienne sauvegarde lisible, état fa
 
 test("vue BLOCKOUT : sols par grammaire empruntée, sas hachurés, commandes de sas, libellés ; rien sans les quartiers", () => {
   const s = partie(), plan = derelictPlan(7), couleurs = new Set(), textes = [];
-  assert.deepEqual(plan.defs.map(q => grammaireArt(q, true)), ["exterieur", "exterieur", "ruche", "ruche", "ruche"], "l'extérieur n'est pas un hall ; l'épave emprunte l'habillage de la ruche");
+  assert.deepEqual(plan.defs.map(q => grammaireArt(q, true)), ["roche", "roche", "coque", "coque", "coque"], "roche à nu dehors, coque dedans : ni colonie, ni ruche");
   assert.equal(grammaireArt({grammaire: "exterieur"}, true), "hall"); assert.equal(grammaireArt({grammaire: "epave"}, true), "dedale"); assert.equal(grammaireArt({grammaire: "bloc", art: "inconnu"}, false), "bloc");
   const ctx = toile(); ctx.fillRect = function () { couleurs.add(this.fillStyle); }; ctx.fillText = t => { textes.push(t); };
   const sas = plan.sas[0].cases;
@@ -297,4 +297,16 @@ test("partie jouée : deux minutes de Survie sur le Derelict, terrain compris, s
   avancer(s, 120 * TICK);
   assert.equal(s.state, "run"); assert.ok(s.kills >= 0 && s.enemies.every(e => Number.isFinite(e.x) && Number.isFinite(e.y)));
   assert.ok(restoreRun(serializeRun(s)), "reprise en cours de partie");
+});
+
+test("bandeau : la Survie du Derelict nomme le lieu ; Hadley et les autres plans gardent le leur", async () => {
+  const {quartiersCanal} = await import("./quartiers-v144.mjs");
+  const {DERELICT_CANAL} = await import("./quartiers-derelict-v144.mjs");
+  assert.equal(DERELICT_CANAL, "LV-426 / Derelict · Survie");
+  assert.equal(quartiersCanal(partie()), DERELICT_CANAL);
+  assert.doesNotMatch(DERELICT_CANAL, /Avant-poste|Réseau tactique/);
+  assert.equal(quartiersCanal({missionId: "mission_survival", quartiers: {ouverts: []}}), null, "Hadley : pas de lieu déclaré");
+  assert.equal(quartiersCanal({missionId: "mission_survival"}), null); assert.equal(quartiersCanal(null), null);
+  const vue = fs.readFileSync(new URL("./view.mjs", import.meta.url), "utf8");
+  assert.match(vue, /const lieu=quartiersCanal\(s\);if\(lieu\)return lieu;/);
 });
