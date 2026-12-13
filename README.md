@@ -2,6 +2,8 @@
 
 **[Jouer en ligne](https://aliens-survivor-nine.vercel.app/)**
 
+**V1.46 — Cinq créatures supplémentaires.** Le Deacon, le Newborn, le xénomorphe de Romulus, le Guerrier et le Prétorien de *Dark Descent* reçoivent chacun un sprite transparent raccordé au jeu. Retrouvez-les dans l'[atelier, lot V1.46](prototype/galerie-individuels.html?lot=146). Les corrections, références et écarts artistiques sont détaillés dans le [bilan du lot](docs/bible/183_V146_COMPLEMENT_CREATURES.md). Big Chap et les cycles d'animation restent ouverts ; ce complément sur la branche de travail n'atteste pas une mise à jour du site public.
+
 **V1.45 — Sprites individuels sur la dernière PR v1.44.** Les nouveaux exports sont raccordés aux personnages, adversaires, PNJ, armes et décors compatibles. L’[atelier des sprites individuels](prototype/galerie-individuels.html) permet d’inspecter chaque PNG, son pivot et son échelle. Les poses statiques, réutilisations, refus de génération et animations encore manquantes sont distingués dans le [bilan de livraison](docs/bible/182_V145_SPRITES_INDIVIDUELS.md). Cette branche de travail ne signifie pas que le site public est déjà mis à jour.
 
 **Prototype v1.41 — Interventions de Hadley.** Dans **Solo · Escouade — Exploration libre**, ouvrez **Secours** avec **L**. Transportez un blessé en APC ou en Cheyenne, tracez un convoi sur le plan, préparez les logements au Power Loader et évacuez six habitants. Sur téléphone, **Pause → Fluidité de l’appareil** permet de mesurer la cadence et d’alléger le rendu du terrain. [Guide des interventions et commandes](docs/bible/174_V141_INTERVENTIONS_DE_HADLEY.md)

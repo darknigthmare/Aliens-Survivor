@@ -1,0 +1,9 @@
+{
+  "method": "Chromium via Playwright against the actual dist build",
+  "passed": false,
+  "status": "BLOCKED_ENVIRONMENT",
+  "stage": "browser_launch",
+  "reason": "Chromium launcher exists but /usr/lib/chromium/chromium is missing",
+  "scope": "No gallery UI, screenshot or browser gameplay claim can be made from this attempt",
+  "results": []
+}

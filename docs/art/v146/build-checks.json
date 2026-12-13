@@ -1,0 +1,72 @@
+{
+  "method": "Byte-for-byte inspection of dist PNGs and PNG data URLs embedded in the generated standalone gallery",
+  "passed": true,
+  "webBuild": "dist",
+  "offlineArtifact": "Aliens-Survivor-Individuels-v146.html (generated locally, not committed)",
+  "offlineModuleCount": 5,
+  "offlineResourceCount": 146,
+  "newPngCount": 5,
+  "images": [
+    {
+      "id": "fr_deacon",
+      "path": "assets/enemies/individual_v146/fr_deacon.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "b2a3d0ea1db4b372035a4bc039ea1ca3c3a70d8bc2a109c9181c055d47c1d6bd",
+      "bytes": 1201391,
+      "offlineEmbedded": true,
+      "webCopyMatches": true
+    },
+    {
+      "id": "fr_newborn",
+      "path": "assets/enemies/individual_v146/fr_newborn.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "2afd7a612ea6f9df50c864dbdfbe6d702aa87559df047e05c275a02890523d87",
+      "bytes": 1226809,
+      "offlineEmbedded": true,
+      "webCopyMatches": true
+    },
+    {
+      "id": "fr_romulus_warrior",
+      "path": "assets/enemies/individual_v146/fr_romulus_warrior.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "c1bc66bd6520bc4d3d1124f924c5b0563dab6aad66efa8dc21f65ceb8869de89",
+      "bytes": 778280,
+      "offlineEmbedded": true,
+      "webCopyMatches": true
+    },
+    {
+      "id": "fr_dd_warrior",
+      "path": "assets/enemies/individual_v146/fr_dd_warrior.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "7e388c982beaf686c26a2a264267e7084d7e302511fabbf5f4f7fdd6715f2f19",
+      "bytes": 1090521,
+      "offlineEmbedded": true,
+      "webCopyMatches": true
+    },
+    {
+      "id": "fr_dd_praetorian",
+      "path": "assets/enemies/individual_v146/fr_dd_praetorian.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "37a76d98cec0b59406a0a870e99ea358210c1cad2353fc374cb72ce929615fda",
+      "bytes": 1061030,
+      "offlineEmbedded": true,
+      "webCopyMatches": true
+    }
+  ],
+  "galleryFilter": "lot=146 and current registry are present in built HTML/JavaScript; browser execution remained blocked by missing Chromium binary"
+}

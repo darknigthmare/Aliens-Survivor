@@ -1,8 +1,8 @@
-import {INDIVIDUAL_SPRITES} from "./individual-sprite-registry-v145.mjs";
+import {INDIVIDUAL_SPRITES,INDIVIDUAL_SPRITE_BATCHES} from "./individual-sprite-registry-current.mjs";
 import {loadIndividualSprite,individualSpriteReady,drawIndividualResource} from "./individual-sprites-v145.mjs";
 
 const $ = id => document.getElementById(id);
-const select = $("sprite"), category = $("category"), canvas = $("specimen"), sheet = $("contact-sheet");
+const select = $("sprite"), category = $("category"), batch = $("batch"), canvas = $("specimen"), sheet = $("contact-sheet");
 const entries = Object.entries(INDIVIDUAL_SPRITES);
 const name = (id,e) => e.label ?? e.name ?? id.replace(/^fr_|^pnj_|^weapon_/, "").replaceAll("_", " ");
 let pending = 0;
@@ -47,14 +47,17 @@ function paint() {
 }
 function populate(preferred) {
   select.replaceChildren();
-  for (const [id,e] of entries.filter(([,e])=>category.value==="all"||e.category===category.value)) select.add(new Option(name(id,e),id));
+  for (const [id,e] of entries.filter(([id,e])=>(category.value==="all"||e.category===category.value)&&(batch.value==="all"||Object.hasOwn(INDIVIDUAL_SPRITE_BATCHES[batch.value],id)))) select.add(new Option(name(id,e),id));
   if ([...select.options].some(o=>o.value===preferred)) select.value=preferred;
   $("previous").disabled=$("next").disabled=!select.options.length;
   paint();
 }
 function move(delta) { if (!select.options.length)return;select.selectedIndex=(select.selectedIndex+delta+select.options.length)%select.options.length;paint(); }
 category.addEventListener("change",()=>populate(select.value));select.addEventListener("change",paint);
+batch.addEventListener("change",()=>populate(select.value));
 for (const id of ["zoom","heading","show-pivot"]) $(id).addEventListener("input",paint);
 $("previous").onclick=()=>move(-1);$("next").onclick=()=>move(1);
 window.addEventListener("resize",paint);
-populate(new URLSearchParams(location.search).get("sprite"));
+const query = new URLSearchParams(location.search);
+if (Object.hasOwn(INDIVIDUAL_SPRITE_BATCHES,query.get("lot"))) batch.value=query.get("lot");
+populate(query.get("sprite"));

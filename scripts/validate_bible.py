@@ -69,7 +69,7 @@ for person in registries.get("characters", []):
 readme = ROOT / "README.md"
 if readme.exists():
     for relative in re.findall(r"\]\(([^)]+)\)", readme.read_text(encoding="utf8")):
-        if "://" not in relative and not (ROOT / relative.split("#")[0]).exists():
+        if "://" not in relative and not (ROOT / relative.split("#")[0].split("?")[0]).exists():
             errors.append("BROKEN README LINK: " + relative)
 
 if errors:

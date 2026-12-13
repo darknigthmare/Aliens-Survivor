@@ -1,0 +1,24 @@
+{
+  "version": "1.46",
+  "baseCommit": "240a069abbe65514be1c07a6b1f925a5caa57aa3",
+  "scope": "Explicit new individual creature PNGs; no historical manifest, film pose or performance evidence rewritten.",
+  "previousReconciliation": {
+    "path": "data/art-runtime-reconciliation.v145.json",
+    "sha256": "67fd64fe698ad565bd3f56af59244d36f236585ba21d174d9fc2b5ba20e8e2c7",
+    "totalPngCount": 719
+  },
+  "individualManifest": {
+    "path": "data/individual-sprites-v146.json",
+    "sha256": "6a7480de385fa78e31899927032aee81af0ab4d6f42b1c55ae163078541c65da",
+    "entryCount": 5,
+    "uniquePathCount": 5
+  },
+  "newRuntimePngCount": 5,
+  "totalPngCount": 724,
+  "remainingPlannedIds": [
+    "fr_big_chap"
+  ],
+  "historicalFilmPosesUnchanged": true,
+  "completeAnimationCyclesAdded": 0,
+  "certified1to1Assets": 0
+}

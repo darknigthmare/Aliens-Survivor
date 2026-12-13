@@ -1,0 +1,20 @@
+{
+  "scope": "Targeted validation of five delivered V146 creature PNGs and preservation of historical art; no complete gameplay or performance certification",
+  "checks": [
+    {"command":"node --test prototype/individual-sprites-v145.test.mjs prototype/individual-sprites-v146.test.mjs","exitCode":0,"tests":12,"passed":12,"failed":0,"skipped":0},
+    {"command":"python3 scripts/validate_individual_sprites_v146.py","exitCode":0,"deliveredCreaturePngs":5,"plannedWithoutNewExport":1,"absentHistoricalBigChapPoses":4},
+    {"command":"python3 scripts/validate_hatchery_art.py","exitCode":0,"historicalPngs":582,"v145Pngs":137,"v146Pngs":5,"totalPngs":724},
+    {"command":"python3 scripts/validate_individual_sprites_v145.py","exitCode":0,"ids":151,"uniquePngPaths":141},
+    {"command":"python3 scripts/validate_film_creatures_v128.py","exitCode":0,"historicalPngs":9,"v145Additions":3,"absentBigChapPoses":4},
+    {"command":"python3 scripts/validate_motion_performance_v129.py","exitCode":0,"historicalEvidencePreserved":true,"newPerformanceMeasurement":false},
+    {"command":"python3 scripts/build_web.py","exitCode":0,"newPngsCheckedByteForByte":5,"details":"build-checks.json"},
+    {"command":"python3 scripts/build_standalone.py /tmp/Aliens-Survivor-Individuels-v146.html --entry galerie-individuels.html","exitCode":0,"modules":5,"resources":146,"newPngsCheckedByteForByte":5,"details":"build-checks.json"},
+    {"command":"python3 scripts/validate_bible.py","exitCode":0,"details":"bible-expansion-checks.json"},
+    {"command":"python3 scripts/validate_expansion.py","exitCode":0,"details":"bible-expansion-checks.json"},
+    {"command":"node scripts/render_creature_addendum_v146.mjs","exitCode":0,"realGameCreatureIdsRendered":5,"details":"renderer-checks.json"}
+  ],
+  "nativeVisualInspection": {"status":"COMPLETED_FOR_PIVOT_AND_ROTATION_SCOPE","anchorChangesRecommended":false,"details":"visual-review.json"},
+  "browser": {"status":"BLOCKED_ENVIRONMENT","passed":false,"reason":"Chromium launcher exists but its underlying executable is missing","details":"gallery-browser-checks.json"},
+  "certified1to1Assets":0,
+  "completeAnimationCyclesAdded":0
+}

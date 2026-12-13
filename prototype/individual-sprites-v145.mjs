@@ -1,7 +1,7 @@
 // Individual exports supplement the historical art registries. A single painted
 // pose is deliberately static: rotation of a dorsal sprite is not an eight-view
 // animation. Loading/render state stays outside the simulation and its saves.
-import {INDIVIDUAL_SPRITES} from "./individual-sprite-registry-v145.mjs";
+import {INDIVIDUAL_SPRITES} from "./individual-sprite-registry-current.mjs";
 
 const FACING = Object.freeze({east:0, south:Math.PI / 2, west:Math.PI, north:-Math.PI / 2});
 const EMPTY = Object.freeze({});

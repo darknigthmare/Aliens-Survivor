@@ -225,6 +225,23 @@ new_paths = new_individual_paths | expected_film_paths
 assert len(new_paths) == reconciliation["newRuntimePngCount"] == 137
 paths |= new_paths
 assert len(paths) == reconciliation["totalPngCount"] == 719
+# The v146 batch is additive and pinned independently. The 719-file v145
+# reconciliation above remains an exact historical checkpoint.
+addendum_record = load_json("data/art-runtime-reconciliation.v146.json")
+assert addendum_record["version"] == "1.46"
+previous_record = addendum_record["previousReconciliation"]
+assert previous_record["path"] == "data/art-runtime-reconciliation.v145.json"
+assert sha256((ROOT / previous_record["path"]).read_bytes()).hexdigest() == previous_record["sha256"]
+assert previous_record["totalPngCount"] == len(paths)
+addendum = pinned_manifest(addendum_record["individualManifest"], "data/individual-sprites-v146.json")
+v146_paths = {row["path"] for row in addendum["entries"]}
+assert len(v146_paths) == len(addendum["entries"]) == addendum_record["newRuntimePngCount"]
+assert not (paths & v146_paths)
+for entry in addendum["entries"]:
+    assert entry["path"] == "assets/enemies/individual_v146/" + entry["id"] + ".png"
+    check_png({"path": entry["path"], "sha256": entry["sha256"], "pivotXY": entry["anchor"]}, entry["dimensions"])
+paths |= v146_paths
+assert len(paths) == addendum_record["totalPngCount"] == 719 + len(v146_paths)
 on_disk = {p.relative_to(ROOT).as_posix() for p in (ROOT / "assets").rglob("*.png")}
 assert paths == on_disk, paths ^ on_disk
-print(f"{len(sprites)} historical PNGs unchanged + {len(new_paths)} explicit v145 PNGs verified ({len(paths)} total), including superseded full-body Marines.")
+print(f"{len(sprites)} historical PNGs unchanged + {len(new_paths)} v145 PNGs + {len(v146_paths)} explicit v146 PNGs verified ({len(paths)} total), including superseded full-body Marines.")

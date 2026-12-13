@@ -50,6 +50,7 @@ Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) �
 | 181 | [Level design : quartiers, zones qui s'ouvrent, terrain utilisable](181_LEVEL_DESIGN_QUARTIERS.md) | 431 |
 
 | 182 | [Sprites individuels, raccordement et manquants explicites](182_V145_SPRITES_INDIVIDUELS.md) | 164 |
+| 183 | [Complément de créatures et raccordement additif V1.46](183_V146_COMPLEMENT_CREATURES.md) | 92 |
 
 ## B — Approfondissements de conception
 
