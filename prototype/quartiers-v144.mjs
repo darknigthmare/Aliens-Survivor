@@ -25,6 +25,7 @@ import {GRILLE_QUARTIERS} from "./grille-v144.mjs";
 import {courteTick} from "./survie-courte-v143.mjs";
 import {BUTIN} from "./survie-butin-v143.mjs";
 import {LIEU_IDS} from "./survie-lieux-v143.mjs";
+import {dessinerCaseArt, dessinerAppuis, libelleMonde} from "./quartiers-art-v144.mjs"; // habillage et libellés (dessin seul)
 import {terrainOuvrirQuartier, terrainDescripteurRefus} from "./terrain-v144.mjs"; // un quartier qui s'ouvre rend son terrain utilisable
 
 const TILE = 32, TICK = 60, {COLS, ROWS} = GRILLE_QUARTIERS, N = COLS * ROWS;
@@ -638,22 +639,10 @@ export const quartiersLignes = s => s.quartiers
   ? [["Quartiers ouverts", (1 + s.quartiers.ouverts.filter(Boolean).length) + "/" + (1 + s.quartiers.ouverts.length)]] : [];
 
 // ---- Vue (BLOCKOUT) -------------------------------------------------------------------------------------
-const SOLS = Object.freeze({bloc: ["#27313a", "#2b3640"], exterieur: ["#3a342a", "#3f392e"], dedale: ["#302a23", "#383026"], ruche: ["#1b2622", "#20302a"]});
-// Une case du terrain : sol distinct par grammaire, mur, sas fermé hachuré.
+// Une case du terrain : sol, murs et décor par grammaire (prototype/quartiers-art-v144.mjs), sas fermé hachuré.
 export function dessinerCaseQuartier(ctx, s, x, y) {
-  const plan = planDe(s), i = y * plan.cols + x, px = x * TILE, py = y * TILE;
-  if (s.grid[i]) {
-    const g = defsDe(plan)[plan.zone[i] - 1].grammaire, teintes = SOLS[g];
-    ctx.fillStyle = teintes[(x + y) & 1]; ctx.fillRect(px, py, TILE, TILE);
-    if (g === "dedale") { ctx.fillStyle = "#00000030"; ctx.fillRect(px, py + 15, TILE, 2); }
-    if (plan.sasCases[i]) { ctx.fillStyle = "#7fe0a030"; ctx.fillRect(px, py, TILE, TILE); }
-    return;
-  }
-  ctx.fillStyle = "#0c1114"; ctx.fillRect(px, py, TILE, TILE);
-  if (plan.sasCases[i]) {
-    ctx.fillStyle = "#ffbf43";
-    for (let b = 0; b < TILE; b += 8) ctx.fillRect(px + b, py, 4, TILE);
-  }
+  const plan = planDe(s);
+  dessinerCaseArt(ctx, s, plan, defsDe(plan), x, y);
 }
 // Par-dessus le terrain, en coordonnées du monde : voile des quartiers fermés, libellés, commandes de sas,
 // cadres des points d'appui.
@@ -666,17 +655,11 @@ export function dessinerQuartiers(ctx, s) {
   defs.forEach((def, k) => {
     const [x, y, w, h] = def.cases, ouvert = quartierOuvert(s, k);
     if (!ouvert) { ctx.fillStyle = "#0c1114"; ctx.fillRect(x * TILE, y * TILE, w * TILE, h * TILE); }
-    ctx.fillStyle = ouvert ? "#93aaa6" : "#ffbf43"; ctx.font = "bold 13px monospace";
-    ctx.fillText(def.nom.toUpperCase() + (ouvert ? "" : extension?.libelle(s, k) ?? " — FERMÉ, OUVERTURE À " + horloge(ouvertureTick(s, k - 1))), x * TILE + 10, y * TILE + 20);
+    ctx.fillStyle = ouvert ? "#93aaa6" : "#ffbf43";
+    libelleMonde(ctx, s, def.nom.toUpperCase() + (ouvert ? "" : extension?.libelle(s, k) ?? " — FERMÉ, OUVERTURE À " + horloge(ouvertureTick(s, k - 1))), x * TILE + 10, y * TILE + 20, 13);
   });
-  for (const a of plan.terrain.appuis) {
-    if (!quartierOuvert(s, defs.findIndex(d => d.id === a.quartier))) continue;
-    ctx.strokeStyle = "#d9a441"; ctx.lineWidth = 2; ctx.setLineDash([6, 6]);
-    ctx.strokeRect(a.x * TILE + 3, a.y * TILE + 3, a.w * TILE - 6, a.h * TILE - 6); ctx.setLineDash([]);
-    ctx.fillStyle = "#d9a441"; ctx.font = "bold 11px monospace";
-    ctx.fillText(a.nom.toUpperCase(), a.x * TILE + 10, a.y * TILE + a.h * TILE - 10);
-    if (a.socle) { ctx.strokeRect(a.socle[0] * TILE + 6, a.socle[1] * TILE + 6, TILE - 12, TILE - 12); }
-  }
+  // Points d'appui : le terrain utilisable les dessine (un cadre, un nom, un socle) ; sans lui, le plan s'en charge.
+  if (!s.terrain) dessinerAppuis(ctx, s, plan.terrain.appuis, a => quartierOuvert(s, defs.findIndex(d => d.id === a.quartier)));
   for (const a of q.tenue ? plan.sas : []) { // les cartes fermées n'ont pas de commande : la balise d'objectif en tient lieu
     const k = a.quartier - 1, {x, y} = a.point;
     if (q.ouverts[k]) continue;
@@ -684,7 +667,7 @@ export function dessinerQuartiers(ctx, s) {
     ctx.strokeStyle = "#ffbf43"; ctx.lineWidth = 2; ctx.strokeRect(x - 11, y - 11, 22, 22);
     ctx.fillStyle = "#ffbf43"; ctx.font = "bold 10px monospace"; ctx.textAlign = "center";
     ctx.fillText("SAS", x, y + 4);
-    ctx.fillText(q.tenue[k] ? "OUVERTURE…" : "RESTER " + QUARTIERS.commandeSecondes + " S · " + horloge(ouvertureTick(s, k)), x, y - 18);
+    libelleMonde(ctx, s, q.tenue[k] ? "OUVERTURE…" : "RESTER " + QUARTIERS.commandeSecondes + " S · " + horloge(ouvertureTick(s, k)), x, y - 18, 10, "center");
     ctx.textAlign = "left";
     if (q.tenue[k]) { ctx.beginPath(); ctx.arc(x, y, 18, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * q.tenue[k] / (QUARTIERS.commandeSecondes * TICK)); ctx.stroke(); }
   }

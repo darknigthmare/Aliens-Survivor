@@ -70,7 +70,7 @@
       "id": "obscurite", "name": "Zone éteinte", "status": "PROVISOIRE", "visual_status": "BLOCKOUT", "rules_status": "tested",
       "rule": "Quand le joueur se tient dans un quartier éteint, la vue assombrit tout au-delà d'un rayon autour de lui. Le détecteur a son propre affichage et garde sa portée. Effet de vue seulement : ni les ennemis ni les sentinelles ne sont gênés.",
       "limit": "Le noyau est toujours éclairé.",
-      "values": {"obscurRayon": 150}
+      "values": {"obscurRayon": 150, "obscurVoile": 0.72}
     },
     {
       "id": "generateur", "name": "Générateur", "status": "PROVISOIRE", "visual_status": "BLOCKOUT", "rules_status": "tested",

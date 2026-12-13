@@ -22,6 +22,7 @@
 import {survie30} from "./survie-purge-v143.mjs";
 import {LIEU_DEFS} from "./survie-lieux-v143.mjs";
 import {GRILLE_BASE, grilleDe, colonnesDe} from "./grille-v144.mjs";
+import {dessinerAppuis, dessinerLibelleGeste, dessinerVoile} from "./quartiers-art-v144.mjs"; // dessin seul
 
 const TICK = 60, TILE = 32; // identiques à core.mjs (vérifié par le test du module)
 // Grille historique du moteur. La taille réelle d'une partie se lit sur sa grille (tailleDe).
@@ -72,6 +73,7 @@ export const TERRAIN = Object.freeze({
   cuveEclatTicks: 30,       // durée de l'éclat à l'écran
   // Zone éteinte
   obscurRayon: 150,         // rayon de vue autour du joueur dans un quartier éteint
+  obscurVoile: .72,         // opacité du voile hors du disque de vue : murs et sols restent devinables
   // Générateur
   generateurTicks: 180,     // 3 s à côté, sans interruption
   generateurPortee: 56,
@@ -615,13 +617,8 @@ export function dessinerTerrain(ctx, s) {
   const T = TERRAIN, vu = o => actif(k, o);
   ctx.save();
   ctx.font = "bold 10px monospace"; ctx.textAlign = "center";
-  for (const a of k.appuis) {
-    if (!vu(a)) continue;
-    ctx.strokeStyle = "#7fb8e0"; ctx.lineWidth = 1; ctx.setLineDash([6, 6]);
-    ctx.strokeRect(a.x * TILE, a.y * TILE, a.w * TILE, a.h * TILE); ctx.setLineDash([]);
-    ctx.fillStyle = "#7fb8e0"; ctx.fillText(a.nom.toUpperCase(), (a.x + a.w / 2) * TILE, a.y * TILE + 12);
-    if (a.socle) { const c = milieu({x: a.socle[0], y: a.socle[1]}); ctx.strokeRect(c.x - 12, c.y - 12, 24, 24); ctx.fillText("SOCLE", c.x, c.y + 24); }
-  }
+  dessinerAppuis(ctx, s, k.appuis, vu); // un cadre, un nom, un socle (prototype/quartiers-art-v144.mjs)
+  ctx.font = "bold 10px monospace"; ctx.textAlign = "center";
   for (const f of k.flaques) {
     const reste = Math.min(1, (f.until - s.tick) / 120);
     ctx.fillStyle = "rgba(168,214,62," + (.15 + .3 * reste).toFixed(3) + ")";
@@ -691,9 +688,11 @@ export function dessinerTerrain(ctx, s) {
   }
   const cible = s.state === "run" ? terrainCible(s) : null;
   if (cible) {
-    const o = cible.objet, c = milieu(o), refus = cible.genre === "bouche" ? soudureRefus(s, o) : o.depuis > 0 ? null : scellementRefus(s, o, sansIssueVue);
-    ctx.fillStyle = refus ? "#ff8a5c" : "#fff0c8";
-    ctx.fillText(T.key.toUpperCase() + " · " + (refus ?? (cible.genre === "bouche" ? "souder" : o.depuis > 0 ? "rouvrir" : "sceller")), c.x, c.y - 24);
+    const o = cible.objet, refus = cible.genre === "bouche" ? soudureRefus(s, o) : o.depuis > 0 ? null : scellementRefus(s, o, sansIssueVue);
+    // Libellé entier, hors du personnage et hors de la jauge de la porte.
+    const r = cible.genre === "bouche" ? {x: o.x, y: o.y, w: 1, h: 1} : rectPorte(o);
+    dessinerLibelleGeste(ctx, s, {x: r.x * TILE, y: r.y * TILE, w: r.w * TILE, h: r.h * TILE},
+      T.key.toUpperCase() + " · " + (refus ?? (cible.genre === "bouche" ? "souder" : o.depuis > 0 ? "rouvrir" : "sceller")), !!refus);
   }
   ctx.restore();
 }
@@ -702,10 +701,5 @@ export function dessinerTerrain(ctx, s) {
 export function dessinerTerrainEcran(ctx, s, ox, oy, W, H) {
   const rayon = terrainObscurite(s);
   if (rayon === null) return;
-  const x = s.p.x - ox, y = s.p.y - oy;
-  ctx.save();
-  ctx.fillStyle = "rgba(4,6,8,.9)";
-  ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.arc(x, y, rayon, 0, Math.PI * 2, true); ctx.fill("evenodd");
-  ctx.strokeStyle = "rgba(4,6,8,.45)"; ctx.lineWidth = 18; ctx.beginPath(); ctx.arc(x, y, rayon - 9, 0, Math.PI * 2); ctx.stroke();
-  ctx.restore();
+  dessinerVoile(ctx, s, rayon, TERRAIN.obscurVoile, ox, oy, W, H); // voile et contour des murs (prototype/quartiers-art-v144.mjs)
 }

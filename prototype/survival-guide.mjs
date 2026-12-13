@@ -1,6 +1,7 @@
 // Read-only guidance for Survie. No contacts or sensor returns enter the route.
 import {TICK,TILE,canExtract,clearLine,deferredChest,doorCenter,field,pathClear,sceneOf} from "./core.mjs";
 import {extractionStatus,insideExtractionPad} from "./extraction-hold.mjs";
+import {libelleSansItineraire} from "./quartiers-art-v144.mjs";
 import {colonnesDe} from "./grille-v144.mjs"; // v1.44 : 64 colonnes, ou 128 avec le plan en quartiers
 import {endlessClock} from "./endless.mjs";
 import {SURVIVAL_APC_MISSION,breathPhase,isSurvival,survivalTimeline} from "./survival.mjs";
@@ -46,7 +47,7 @@ function nextCell(nav,i,goal,COLS){
 
 function guideTo(s,target,objective){
   const COLS=colonnesDe(s.grid),p=s.p,at=cell(p,COLS),goal=cell(target,COLS),nav=route(s,goal,at);
-  if(!(nav[at]>0))return {objective:"Itinéraire indisponible"};
+  if(!(nav[at]>0))return {objective:libelleSansItineraire(s,target)}; // v1.44 : dit pourquoi (porte scellée, sas fermé)
   const next=nextCell(nav,at,goal,COLS);
   if(!s.grid[next]){
     const door=sceneOf(s).doors.find(d=>!s.doors[d.id]&&next%COLS>=d.x&&next%COLS<d.x+d.w&&

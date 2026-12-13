@@ -100,6 +100,7 @@ else:
     if not 0 < t.get("flaqueChance", 0) < 1: errors.append("FLAQUE : PROBABILITÉ ENTRE 0 ET 1")
     if t.get("porteDelaiTicks", 0) <= 0 or t.get("porteTenueTicks", 0) <= t.get("portePv", 0) / max(1, t.get("portePressionMax", 1)): errors.append("PORTE : DÉLAI ET TENUE INCOHÉRENTS")
     if not (isinstance(t.get("porteLargeurMax"), int) and t["porteLargeurMax"] >= 3 and t["porteLargeurMax"] % 2 == 1): errors.append("PORTE : LARGEUR MAXIMALE IMPAIRE, TROIS AU MOINS")
+    if not 0.5 <= t.get("obscurVoile", 0) <= 0.8: errors.append("ZONE ÉTEINTE : LE VOILE DOIT LAISSER DEVINER MURS ET SOLS (0,5 À 0,8)")
     if t.get("soclePortee", 0) <= 300: errors.append("POINT D'APPUI : LA PORTÉE SUR SOCLE DOIT DÉPASSER 300")
 
 # ---- Crochets : présents, peu nombreux, dans les fichiers annoncés --------------------------------------

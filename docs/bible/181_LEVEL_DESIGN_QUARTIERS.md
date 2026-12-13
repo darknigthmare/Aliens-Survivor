@@ -131,7 +131,20 @@ Défauts relevés (aucun bloquant), non corrigés :
 5. **Dédale et ruche éteints** : hors du disque de vue de 150 px, murs et sols ne se distinguent presque plus ; la ruche n'a pas de générateur et reste ainsi.
 6. **Conduite de vapeur** : à rejouer à la main pour savoir si un tir peut vraiment la percer.
 
-Constat du rédacteur sur trois captures (noyau, porte scellée, processeur) : le nouveau plan est un damier nu aux murs noirs, sans le décor de l'ancien avant-poste ; il est nettement moins habillé que la carte qu'il remplace par défaut.
+Constat du rédacteur sur trois captures (noyau, porte scellée, processeur) : le plan était alors un damier nu aux murs noirs, nettement moins habillé que la carte qu'il remplace par défaut.
+
+**Correctifs et habillage du 12 décembre** (`prototype/quartiers-art-v144.mjs`), revus à l'écran sur Hadley et sur la carte du Sulaco, pilote assisté, sans erreur de console :
+
+- Défaut 1 : un seul cadre, un nom et un socle par point d'appui. Le marqueur carré du lieu nommé reste dans la salle.
+- Défaut 2 : le libellé du geste T est sur une plaque, du côté opposé au joueur, hors de la jauge. Vu pour « sceller » et « rouvrir » ; le libellé de refus et celui du réarmement ne sont pas vus.
+- Défaut 3 : les libellés du monde ne s'écrivent plus dans les zones du HUD. Ces zones sont des constantes calées sur 1280 × 800 ; le cadre « SAS » lui-même n'est pas masqué.
+- Défaut 4 : le bandeau dit « Itinéraire coupé par une porte scellée » ou « Extraction derrière un sas fermé ». Le premier est vu ; il s'affiche dès qu'une porte est scellée quelque part et qu'il n'y a plus d'itinéraire, même si c'est l'objectif qui est enfermé. Le second n'est testé que hors navigateur.
+- Défaut 5 : voile des zones éteintes à 0,72 au lieu de 0,9, et contour des murs hors du disque. Vu dans le processeur et la ruche.
+- Défaut 6 (vapeur) : non traité.
+- Habillage BLOCKOUT par grammaire, purement visuel et tiré de la graine : dalles, plinthes et mobilier schématique en bloc de vie ; poussière et traces à l'extérieur ; caillebotis, tuyaux et marquages dans le dédale ; sol irrégulier dans la ruche ; marquages dans les grands halls. Murs avec face et arête. Le mobilier se traverse. Le grand hall garde la teinte de l'extérieur et ne s'en distingue que par ses marquages.
+- La touche T figure dans l'aide des commandes.
+
+Constat du rédacteur sur deux captures après correctif (noyau, processeur) : pièces meublées et murs épais dans le noyau ; dans le processeur éteint, coursives et murs se devinent hors du disque. Non vu après correctif : Fiorina 161, Betty, Nostromo (la capture existe mais le plan en quartiers n'y était pas actif), la fluidité.
 
 ## 10. Cartes fermées en quartiers (12 décembre 2026)
 
