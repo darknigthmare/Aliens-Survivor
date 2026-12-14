@@ -1,0 +1,217 @@
+{
+  "version": 155,
+  "method": "Actual drawScene on @napi-rs/canvas; actual terrain, sprite loading and weather modules.",
+  "stateFixtures": "beginWorld(hadley), clock 0/80s; flight toggled on existing dropship; interior at existing Operations portal 53,82; no physics advanced.",
+  "dimensions": [
+    1500,
+    2074
+  ],
+  "checks": [
+    {
+      "projection": "topdown",
+      "time": 0,
+      "label": "Zénithale · accalmie",
+      "zone": "lv426",
+      "camera": {
+        "x": 976.2857142857143,
+        "y": 431.64285714285717,
+        "w": 51.42857142857143,
+        "h": 30.714285714285715,
+        "scale": 14,
+        "verticalScale": 1
+      },
+      "rainStrokes": 2,
+      "mix": {
+        "wind": 0.13428571428571429,
+        "rain": 0.06443878363585634,
+        "wash": 0,
+        "pan": 0
+      },
+      "cheyenneDraws": [],
+      "saveUnchanged": true
+    },
+    {
+      "projection": "topdown",
+      "time": 80,
+      "label": "Zénithale · front pluvieux",
+      "zone": "lv426",
+      "camera": {
+        "x": 976.2857142857143,
+        "y": 431.64285714285717,
+        "w": 51.42857142857143,
+        "h": 30.714285714285715,
+        "scale": 14,
+        "verticalScale": 1
+      },
+      "rainStrokes": 2,
+      "mix": {
+        "wind": 0.24554920008483375,
+        "rain": 0.28286347411937607,
+        "wash": 0,
+        "pan": 0
+      },
+      "cheyenneDraws": [],
+      "saveUnchanged": true
+    },
+    {
+      "projection": "three-quarter",
+      "time": 0,
+      "label": "Trois quarts · accalmie",
+      "zone": "lv426",
+      "camera": {
+        "x": 976.2857142857143,
+        "y": 420.2256384958188,
+        "w": 51.42857142857143,
+        "h": 53.5487230083623,
+        "scale": 14,
+        "verticalScale": 0.573576436351046
+      },
+      "rainStrokes": 2,
+      "mix": {
+        "wind": 0.13428571428571429,
+        "rain": 0.06443878363585634,
+        "wash": 0,
+        "pan": 0
+      },
+      "cheyenneDraws": [],
+      "saveUnchanged": true
+    },
+    {
+      "projection": "three-quarter",
+      "time": 80,
+      "label": "Trois quarts · front pluvieux",
+      "zone": "lv426",
+      "camera": {
+        "x": 976.2857142857143,
+        "y": 420.2256384958188,
+        "w": 51.42857142857143,
+        "h": 53.5487230083623,
+        "scale": 14,
+        "verticalScale": 0.573576436351046
+      },
+      "rainStrokes": 2,
+      "mix": {
+        "wind": 0.24554920008483375,
+        "rain": 0.28286347411937607,
+        "wash": 0,
+        "pan": 0
+      },
+      "cheyenneDraws": [],
+      "saveUnchanged": true
+    },
+    {
+      "projection": "topdown",
+      "time": 80,
+      "flight": true,
+      "label": "Souffle du Cheyenne · zénithale",
+      "zone": "lv426",
+      "camera": {
+        "x": 845.6666666666667,
+        "y": 357.3703703703704,
+        "w": 266.66666666666663,
+        "h": 159.25925925925924,
+        "scale": 2.7,
+        "verticalScale": 1
+      },
+      "rainStrokes": 2,
+      "mix": {
+        "wind": 0.24554920008483375,
+        "rain": 0.28286347411937607,
+        "wash": 0.36,
+        "pan": 0
+      },
+      "cheyenneDraws": [],
+      "saveUnchanged": true
+    },
+    {
+      "projection": "three-quarter",
+      "time": 80,
+      "flight": true,
+      "label": "Souffle du Cheyenne · trois quarts",
+      "zone": "lv426",
+      "camera": {
+        "x": 845.6666666666667,
+        "y": 298.1699773857274,
+        "w": 266.66666666666663,
+        "h": 277.66004522854524,
+        "scale": 2.7,
+        "verticalScale": 0.573576436351046
+      },
+      "rainStrokes": 2,
+      "mix": {
+        "wind": 0.24554920008483375,
+        "rain": 0.28286347411937607,
+        "wash": 0.36,
+        "pan": 0
+      },
+      "cheyenneDraws": [
+        {
+          "path": "assets/vehicles/individual_v155/ud4l__three_quarter_east.png",
+          "bounds": {
+            "left": 323.36707369450266,
+            "right": 396.19595302948744,
+            "top": 187.08223240401105,
+            "bottom": 235.63481862733423
+          },
+          "fullPngCanvasInsideViewport": true
+        }
+      ],
+      "saveUnchanged": true
+    },
+    {
+      "projection": "three-quarter",
+      "time": 80,
+      "interior": true,
+      "label": "Opérations · intérieur sec",
+      "zone": "operations",
+      "camera": {
+        "x": 38.6,
+        "y": 64.01271511531712,
+        "w": 28.8,
+        "h": 29.987284884682886,
+        "scale": 25,
+        "verticalScale": 0.573576436351046
+      },
+      "rainStrokes": 0,
+      "mix": {
+        "wind": 0,
+        "rain": 0,
+        "wash": 0,
+        "pan": 0
+      },
+      "cheyenneDraws": [],
+      "saveUnchanged": true
+    },
+    {
+      "projection": "three-quarter",
+      "time": 80,
+      "reduced": true,
+      "label": "Trois quarts · effets réduits",
+      "zone": "lv426",
+      "camera": {
+        "x": 976.2857142857143,
+        "y": 420.2256384958188,
+        "w": 51.42857142857143,
+        "h": 53.5487230083623,
+        "scale": 14,
+        "verticalScale": 0.573576436351046
+      },
+      "rainStrokes": 0,
+      "mix": {
+        "wind": 0.13428571428571429,
+        "rain": 0.06443878363585634,
+        "wash": 0,
+        "pan": 0
+      },
+      "cheyenneDraws": [],
+      "saveUnchanged": true
+    }
+  ],
+  "rainAirbornePixelChannelsChangedBetweenViews": 0,
+  "passed": true,
+  "limits": [
+    "Native Canvas is not browser, mobile, gamepad or human gameplay validation.",
+    "No calibration to a film soundtrack; all three WAVs are original procedural textures.",
+    "Airborne boolean controls downwash; the simulation has no continuous altitude model."
+  ]
+}

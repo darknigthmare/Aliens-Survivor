@@ -1,0 +1,164 @@
+{
+  "version": 155,
+  "date": "2026-12-14",
+  "reviewer": "/root/v155_castes",
+  "independent": true,
+  "scope": "Read-only review of the final tower-wall paint suppression and the three-quarter Space Jockey seat ground substitution. Only the two newly added targeted test files were executed.",
+  "decision": "PASS_NO_BLOCKING_DEFECT_FOUND",
+  "blockingFindings": [],
+  "coordination": {
+    "uplinkAuthor": "/root/v155_sfx_vfx",
+    "jockeyAuthor": "/root/v155_ships_props",
+    "bothAuthorsConfirmedStableBeforeTheirTests": true
+  },
+  "reviewedFiles": [
+    {
+      "path": "prototype/world-render.mjs",
+      "sha256AtReview": "21cbbc2dcedb8f91e03531992dead9f813839de945613e9aca97f835636dea67"
+    },
+    {
+      "path": "prototype/world-uplink-v155.mjs",
+      "sha256AtReview": "8b2b6f6b1dd8fa5096aa163e5d0a764f769fa82d72c440c9d19ef47ec3396840"
+    },
+    {
+      "path": "prototype/uplink-ground-v155.test.mjs",
+      "sha256AtReview": "f4217ccd9f2b5c8649ea3313c61572da09643f60ebd63a39c21f41880461bc59"
+    },
+    {
+      "path": "prototype/quartiers-art-v144.mjs",
+      "sha256AtReview": "61c1fa82a0ccb89821838649ed6f42773cc5dd38f88bdc0a27dc1b9c4ee77470"
+    },
+    {
+      "path": "prototype/space-jockey-ground-v155.test.mjs",
+      "sha256AtReview": "389a7465c7eef9dfe6b01fbe60b410713b638d69a2c158c8fd0e53e303ff4c93"
+    },
+    {
+      "path": "prototype/individual-scenery-v145.mjs",
+      "sha256AtReview": "a658792892fd863e9430573c6b2692e1a691fd3db89090bcd27ba1c9420c24f4"
+    },
+    {
+      "path": "prototype/individual-sprites-v145.mjs",
+      "sha256AtReview": "4ab64ee68bd0ecb68e38d54abca01a16ccfb847b4bb0167ee5c4baa26e8bcebd"
+    },
+    {
+      "path": "prototype/terrain-cache.mjs",
+      "sha256AtReview": "9a95da89e403beee6ebf7b934985b2bb5bfedad29cda9ebd5054b9e209509161"
+    },
+    {
+      "path": "prototype/view.mjs",
+      "sha256AtReview": "792f6e078b1e1b6ca6587afefd9a3f8e0c46f727a88f03742008d4a8040ca189"
+    },
+    {
+      "path": "prototype/quartiers-v144.mjs",
+      "sha256AtReview": "0619a33316888201741109d451dfce483c29213793be2f731364a4f74c9cecf2"
+    }
+  ],
+  "uplink": {
+    "change": "Skip the generic fill and outline for exactly the surveyed tower wall rectangle while the selected projection has a ready dedicated image.",
+    "checks": [
+      {
+        "area": "scope",
+        "result": "PASS",
+        "evidence": "The comparison uses all four components x-w/2, y-h/2, w, h of the identified Hadley uplink prop. The nearby unrelated solid in the fixture retains both fill and outline."
+      },
+      {
+        "area": "readiness and fallback",
+        "result": "PASS",
+        "evidence": "uplinkReady is evaluated for contextProjection on each frame and delegates to individualSpriteReady, including failed/complete/natural-size checks. When unready, the wall paint is retained and the original roof remains available. The new tests exercise false -> true -> false for both topdown and three-quarter."
+      },
+      {
+        "area": "cache",
+        "result": "PASS",
+        "evidence": "cachedGround contains only base terrain and road-layer paint. The wall loop and readiness decision occur after that cache blit on every frame. sceneryFor caches membership but does not cache image readiness. No terrain-cache invalidation is required for this change."
+      },
+      {
+        "area": "collision and state",
+        "result": "PASS",
+        "evidence": "No zone.walls mutation occurs. Tests confirm the tower remains blocked, the player point remains passable, walls serialize identically and encodeWorld remains unchanged."
+      },
+      {
+        "area": "chart",
+        "result": "PASS",
+        "evidence": "drawChart still consumes the original z.props and z.walls. Recorded chart calls are byte-for-byte identical across all three readiness states in both projections."
+      },
+      {
+        "area": "projection and depth",
+        "result": "PASS",
+        "evidence": "The change suppresses paint only; the existing uplink view selection, bounds and actor depth queue are unchanged from the prior independent review."
+      }
+    ]
+  },
+  "spaceJockey": {
+    "change": "Paint Derelict floor beneath the fixed nine seat cells only when the pilot room is open and the authored three-quarter sprite is drawable.",
+    "checks": [
+      {
+        "area": "scope",
+        "result": "PASS",
+        "evidence": "Guard requires Derelict location, open pilot room, three-quarter context, coordinates x in [113,116), y in [24,27), an existing non-displayOnly entry and a ready resource. The open-floor and temporarily sealed-floor branches retain precedence."
+      },
+      {
+        "area": "all nine seat cells",
+        "result": "PASS",
+        "evidence": "The final code explicitly uses floor grammar 6 on all nine cells. This correctly includes the centre cell whose inferred grammar is 0 because it has no adjacent floor. The targeted test compares all 49 cells in a 7 x 7 neighborhood: exactly nine change and forty neighbors remain identical."
+      },
+      {
+        "area": "readiness and fallback",
+        "result": "PASS",
+        "evidence": "The new test checks missing Image support, pending resource, zero natural width, zero natural height, incomplete resource, failed resource, topdown, closed pilot room and missing terrain metadata. All retain the previous wall path. If only the floor texture is pending, the procedural Derelict floor remains visible."
+      },
+      {
+        "area": "cache",
+        "result": "PASS",
+        "evidence": "In the actual view.mjs path, three-quarter applies scale(1,sin(35 degrees)) before terrain rendering. TerrainCache.draw rejects nonidentity scale, so this projection is painted directly and observes Jockey readiness each frame. Topdown does not activate the substitution and its existing cached wall rendering remains unchanged."
+      },
+      {
+        "area": "placement and dimensions",
+        "result": "PASS",
+        "evidence": "The scenery renderer still draws at (114.5*32,25.5*32) with width 112. The new test confirms the selected Jockey PNG and these placement arguments."
+      },
+      {
+        "area": "collision, map data and saved state",
+        "result": "PASS",
+        "evidence": "All nine seat cells remain zero in state.grid and plan.base. The test confirms the full grid, base, snapshot and RNG are unchanged. This corrects tile paint without changing the map layout, openings or collision data."
+      }
+    ]
+  },
+  "testsExecuted": [
+    {
+      "command": "node --test prototype/uplink-ground-v155.test.mjs",
+      "exitCode": 0,
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 263.746407
+    },
+    {
+      "command": "node --test prototype/space-jockey-ground-v155.test.mjs",
+      "exitCode": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 173.586598,
+      "countNote": "Node counts the parent test and its three awaited subtests."
+    }
+  ],
+  "testSummary": {
+    "testFiles": 2,
+    "nodeTests": 6,
+    "pass": 6,
+    "fail": 0,
+    "otherTestSuitesExecuted": false
+  },
+  "reviewActions": {
+    "runtimeModified": false,
+    "assetsModified": false,
+    "commitsCreated": false,
+    "onlyWrittenDeliverable": "docs/art/v155/scenery-polish-independent-review.json"
+  },
+  "limits": [
+    "The targeted tests record Canvas calls and state rather than a full browser rendering.",
+    "No additional browser screenshot or image-fidelity certification was performed in this review."
+  ]
+}

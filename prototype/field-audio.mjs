@@ -35,15 +35,85 @@ const lureBank={cues:{noisemaker:[0,12000]},url:()=>new URL("../assets/audio/noi
 export const RENAISSANCE_CUES=Object.freeze({huggerTap:[0,16320],huggerClasp:[16752,8160],renaissanceAir:[25344,96000]});
 const renaissanceBank={cues:RENAISSANCE_CUES,url:()=>new URL("../assets/audio/renaissance-huggers.wav",import.meta.url)};
 const rainRifleBank={cues:{f44aa:[0,6720]},url:()=>new URL("../assets/audio/f44aa.wav",import.meta.url)};
-const additionalBanks=[rainRifleBank,hive,stationBank,floodedBank,pursuitBank,lureBank,renaissanceBank];
+// Textures ORI indépendantes, six secondes chacune. La pluie et le souffle
+// restent sous les mêmes volume, limiteur et ducking que le fond existant.
+export const WEATHER_CUES=Object.freeze({hadleyWind:[0,144000],hadleyRain:[0,144000],dropshipWash:[0,144000]});
+const weatherBanks={
+  hadleyWind:{cues:{hadleyWind:WEATHER_CUES.hadleyWind},url:()=>new URL("../assets/audio/v155/hadley-wind.wav",import.meta.url)},
+  hadleyRain:{cues:{hadleyRain:WEATHER_CUES.hadleyRain},url:()=>new URL("../assets/audio/v155/hadley-rain.wav",import.meta.url)},
+  dropshipWash:{cues:{dropshipWash:WEATHER_CUES.dropshipWash},url:()=>new URL("../assets/audio/v155/dropship-wash.wav",import.meta.url)}
+};
+const additionalBanks=[rainRifleBank,hive,stationBank,floodedBank,pursuitBank,lureBank,renaissanceBank,...Object.values(weatherBanks)];
 const bankFor=name=>additionalBanks.find(bank=>Object.hasOwn(bank.cues,name)) || field;
 const sampleRate = 24000;
 const voices = new Set(), nextCue = new Map();
 const radio=localRadio();
-let context, master, limiter, background, ambient, ambientName, requestedBed;
+let context, master, limiter, background, ambient, ambientGain, ambientName, requestedBed, fadingBed;
 let volume = .65, reduced = false, spoken = false, nextSettings = -Infinity;
 let initialized = false, interfaceGeneration = 0, interfaceVoice, radioVoice;
 let detail,nextDetail=0;
+let weatherRequest;
+const weatherVoices=new Map();
+const retiringWeather=new Map();
+function stopWeather(fade=.045){
+  if(!fade){for(const {source} of retiringWeather.values())source.stop(context.currentTime);retiringWeather.clear();}
+  for(const [name,voice] of weatherVoices){
+    const {source,gain}=voice;
+    retiringWeather.get(name)?.source.stop(context.currentTime);
+    gain.gain.setTargetAtTime(0,context.currentTime,Math.max(.004,fade));
+    source.stop(context.currentTime+fade*3);
+    if(fade)retiringWeather.set(name,voice);
+  }
+  weatherVoices.clear();
+}
+
+function syncWeather(){
+  if(requestedBed!=="hadleyWind"||!weatherRequest||!fieldSynthBus()||!document.hasFocus())return;
+  const now=context.currentTime;
+  if(ambientName==="hadleyWind")ambientGain?.gain.setTargetAtTime(weatherRequest.wind,now,.4);
+  // Deux voix au maximum en plus du vent ; aucune voix de tir/radio consommée.
+  for(const [name,key] of [["hadleyRain","rain"],["dropshipWash","wash"]]){
+    const level=weatherRequest[key];let current=weatherVoices.get(name);
+    if(current?.stopping&&level>.001){
+      current.source.stop(now);weatherVoices.delete(name);current=undefined;
+    }
+    if(current){
+      if(current.stopping)continue;
+      current.gain.gain.setTargetAtTime(level,now,.18);
+      current.stereo?.pan.setTargetAtTime?.(name==="dropshipWash"?weatherRequest.pan:0,now,.14);
+      if(level<=.001){
+        current.source.stop(now+.55);current.stopping=true;
+      }
+      continue;
+    }
+    if(level<=.001)continue;
+    const bank=weatherBanks[name];
+    if(!bank.buffer){loadBank(bank);continue;}
+    retiringWeather.get(name)?.source.stop(now);retiringWeather.delete(name);
+    const source=context.createBufferSource(),gain=context.createGain(),stereo=context.createStereoPanner?.();
+    source.buffer=bank.buffer;source.loop=true;source.loopStart=0;source.loopEnd=6;
+    gain.gain.value=0;gain.gain.setTargetAtTime(level,now,.18);
+    source.connect(gain);
+    if(stereo){stereo.pan.value=name==="dropshipWash"?weatherRequest.pan:0;gain.connect(stereo);stereo.connect(background);}
+    else gain.connect(background);
+    source.onended=()=>{
+      if(weatherVoices.get(name)?.source===source)weatherVoices.delete(name);
+      if(retiringWeather.get(name)?.source===source)retiringWeather.delete(name);
+      source.disconnect();gain.disconnect();stereo?.disconnect();
+    };
+    source.start(now,weatherRequest.time%6);
+    weatherVoices.set(name,{source,gain,stereo});
+  }
+}
+
+export function setFieldWeather(mix,time=0){
+  if(requestedBed!=="hadleyWind")return;
+  const level=n=>Number.isFinite(n)?Math.max(0,Math.min(.4,n)):0;
+  weatherRequest={wind:level(mix?.wind),rain:level(mix?.rain),wash:level(mix?.wash),
+    pan:Number.isFinite(mix?.pan)?Math.max(-.84,Math.min(.84,mix.pan)):0,
+    time:Number.isFinite(time)?Math.max(0,time):0};
+  syncWeather();
+}
 function cancelDetail(){
   nextDetail=0;
   if(!detail)return;
@@ -84,7 +154,7 @@ export function refreshFieldSettings(force = false) {
     const n = storedVolume == null || storedVolume === "" ? .65 : Number(storedVolume);
     const nextVolume = Number.isFinite(n) ? Math.max(0, Math.min(1, n)) : .65;
     spoken=voice==="1";
-    if(!nextVolume){cancelRadio();cancelDetail();}
+    if(!nextVolume){cancelRadio();cancelDetail();stopWeather(0);}
     else if(!spoken||nextVolume!==volume)radio.stop();
     volume=nextVolume;
     reduced = fx === "1" || (fx !== "0" && !!globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
@@ -92,14 +162,20 @@ export function refreshFieldSettings(force = false) {
   }
   return reduced;
 }
-function endBed() {
-  if (ambient) { ambient.stop(); ambient.disconnect(); ambient = null; }
+function endBed(fade=0) {
+  if(fadingBed&&(!fade||ambient)){fadingBed.stop();fadingBed=undefined;}
+  if (ambient) {
+    const old=ambient;
+    if(fade){ambientGain.gain.setTargetAtTime(0,context.currentTime,fade/3);old.stop(context.currentTime+fade);fadingBed=old;}
+    else {old.stop();old.disconnect();}
+    ambient=null;ambientGain=undefined;
+  }
   ambientName = undefined;
 }
 function syncBed() {
   if (!context || context.state !== "running" || document.hidden || !document.hasFocus()) return;
   if (ambientName === requestedBed) return;
-  endBed();
+  endBed(requestedBed ? .12 : 0);
   if (!requestedBed) return;
   const bank = bankFor(requestedBed);
   if (!bank.buffer) return;
@@ -107,13 +183,16 @@ function syncBed() {
   const src = context.createBufferSource(), gain = context.createGain();
   src.buffer = bank.buffer; src.loop = true;
   src.loopStart = start / sampleRate; src.loopEnd = (start + length) / sampleRate;
-  gain.gain.value = .18; src.connect(gain); gain.connect(background);
-  src.onended = () => gain.disconnect();
-  src.start(0, src.loopStart); ambient = src; ambientName = requestedBed;
+  gain.gain.value = 0;
+  gain.gain.setTargetAtTime(requestedBed==="hadleyWind"?(weatherRequest?.wind??.16):.18,context.currentTime,.06);
+  src.connect(gain); gain.connect(background);
+  src.onended = () => {if(fadingBed===src)fadingBed=undefined;src.disconnect();gain.disconnect();};
+  src.start(0, src.loopStart); ambient = src;ambientGain=gain; ambientName = requestedBed;
 }
 export function setFieldAmbience(name) {
-  const next = name === "duct" || name === "wind" || name === "hive" || name === "seegson" || name === "aurigaFlooded" || name === "renaissanceAir" ? name : null;
+  const next = name === "duct" || name === "wind" || name === "hadleyWind" || name === "hive" || name === "seegson" || name === "aurigaFlooded" || name === "renaissanceAir" ? name : null;
   if (requestedBed && next !== requestedBed) { cancelInterface(); cancelRadio(); cancelDetail(); }
+  if(next!=="hadleyWind"){stopWeather(next ? .035 : 0);weatherRequest=undefined;}
   if (next && requestedBed!==next && context) loadBank(bankFor(next));
   requestedBed = next;
   syncBed();
@@ -126,7 +205,7 @@ function loadBank(bank) {
       if (!response.ok) throw new Error("audio");
       return response.arrayBuffer();
     }).then(data => context.decodeAudioData(data))
-      .then(audio => { bank.buffer = audio; syncBed(); })
+      .then(audio => { bank.buffer = audio; syncBed(); syncWeather(); })
       .catch(() => {}).finally(() => { bank.loading = null; });
   }
   return bank.loading;
@@ -153,7 +232,7 @@ function unlock(name=requestedBed) {
   return Promise.all([resume, ready]).then(syncBed);
 }
 function quiet() {
-  cancelInterface(); cancelRadio(); cancelDetail(); endBed();
+  cancelInterface(); cancelRadio(); cancelDetail(); stopWeather(0); endBed();
   for (const source of voices) source.stop();
   if (context?.state === "running") context.suspend().catch(() => {});
 }

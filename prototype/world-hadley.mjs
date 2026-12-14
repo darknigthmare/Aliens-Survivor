@@ -75,6 +75,8 @@ const colonyBuildings = [
 ];
 for (const [l,t,r,b,label] of colonyBuildings) {
   measuredFootprint(surface,"roof",l,t,r,b,label);
+  // Keep the surveyed solid rectangle and map identity; replace only its art.
+  if(label==="Tour de liaison")surface.props.at(-1).artSubject="prop_hadley_uplink";
 }
 const [padX,padY] = survey(335,453);
 const [blockBX,blockBY] = survey(776,960);

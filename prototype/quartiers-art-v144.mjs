@@ -16,6 +16,8 @@
 // piliers et niches ; aucun mobilier humain ; formes simples originales, BLOCKOUT).
 import {grilleDe, colonnesDe} from "./grille-v144.mjs";
 import {drawIndividualFloor,drawIndividualWall} from "./individual-scenery-v145.mjs";
+import {individualSpriteForView,individualSpriteReady,loadIndividualSprite} from "./individual-sprites-v145.mjs";
+import {contextProjection} from "./mission-projection.mjs";
 
 const TILE = 32;
 export const GRAMMAIRES_ART = Object.freeze(["bloc", "exterieur", "dedale", "ruche", "hall", "roche", "coque", "ingenieur"]);
@@ -262,6 +264,13 @@ function sol(ctx, px, py, x, y, g, b, h, graine) {
     if (x % 8 === 4 && y % 8 === 4) { ctx.fillStyle = "#56646c"; ctx.fillRect(px + 6, py + 6, 8, 2); ctx.fillRect(px + 6, py + 6, 2, 8); ctx.fillRect(px + 18, py + 24, 8, 2); ctx.fillRect(px + 24, py + 18, 2, 8); }
   }
 }
+function siegePiloteIllustre(ctx, s, x, y) {
+  if (x < 113 || x >= 116 || y < 24 || y >= 27 || s.quartiers?.lieu !== "derelict" ||
+      contextProjection(ctx) !== "three-quarter" || !s.terrain?.quartiers?.some(q => q.id === "pilote" && q.ouvert)) return false;
+  const entry = individualSpriteForView("prop_space_jockey", "three-quarter");
+  return !!entry && !entry.displayOnly && individualSpriteReady(loadIndividualSprite(entry.id));
+}
+
 // Une case du terrain d'un plan en quartiers. `defs` : quartiers du plan (id, grammaire, cases).
 export function dessinerCaseArt(ctx, s, plan, defs, x, y) {
   const t = decorDuPlan(plan, defs, s.seed), i = y * plan.cols + x, px = x * TILE, py = y * TILE, g = t.gram[i], h = alea(s.seed, x, y);
@@ -275,6 +284,15 @@ export function dessinerCaseArt(ctx, s, plan, defs, x, y) {
   if (plan.base[i]) { // sol du plan muré pour l'instant : quartier fermé, porte scellée
     ctx.fillStyle = "#0c1114"; ctx.fillRect(px, py, TILE, TILE);
     if (plan.sasCases?.[i]) { ctx.fillStyle = "#ffbf43"; for (let b = 0; b < TILE; b += 8) ctx.fillRect(px + b, py, 4, TILE); }
+    return;
+  }
+  if (siegePiloteIllustre(ctx, s, x, y)) {
+    // Le PNG du siège remplace visuellement le bloc [113,24,3,3] ; les neuf
+    // collisions restent pleines. Le mur de secours demeure tant que le PNG
+    // trois quarts n'est pas prêt, et dans les autres vues. La case centrale
+    // n'a pas de voisin au sol : sa grammaire déduite ne décrit pas la salle.
+    sol(ctx, px, py, x, y, 6, 0, h, s.seed);
+    drawIndividualFloor(ctx, 6, px, py);
     return;
   }
   if(!drawIndividualWall(ctx,g,px,py,t.bords[i]))mur(ctx, px, py, g, t.bords[i], h);

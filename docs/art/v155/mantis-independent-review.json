@@ -1,0 +1,245 @@
+{
+  "version": "v155",
+  "reviewer": "/root/v155_ships_props",
+  "role": "independent of Mantis asset generation and initial integration",
+  "reviewedOn": "2026-12-14",
+  "scope": "Two Mantis sprites, source photographs, pivot/scale, archive roster and save identity guards",
+  "verdict": "PASS_WITH_DOCUMENTED_ART_LIMITATIONS_AFTER_SAVE_GUARD_FIX",
+  "artisticallyApproved": false,
+  "fidelity1to1Certified": false,
+  "completeAnimationCycle": false,
+  "browserPlaytest": false,
+  "sourcesInspected": [
+    {
+      "filename": "mantis1.jpg",
+      "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2016/12/1200x-51619-Mantis1-.jpg",
+      "sha256": "d78e8ed5bee4a4b480c99f7dcf7dc8dcb4991579a17607ba8673b11e6c90a0f4",
+      "sourceKind": "NECA manufacturer photograph of Series 10 Kenner Tribute design",
+      "independentlyViewed": true
+    },
+    {
+      "filename": "mantis2.jpg",
+      "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2016/12/1200x-51619-Mantis2-.jpg",
+      "sha256": "0d4cc0964042d841f7a512ce470dd67a18bf9e618bc541228a6eabf540ad6dd1",
+      "sourceKind": "NECA manufacturer photograph of Series 10 Kenner Tribute design",
+      "independentlyViewed": true
+    },
+    {
+      "filename": "mantis3.jpg",
+      "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2016/12/1200x-51619-Mantis3-.jpg",
+      "sha256": "a6dadc19b69a0a2ab0333505ebadb7df824b127e997622e118e44c7adf98c871",
+      "sourceKind": "NECA manufacturer photograph of Series 10 Kenner Tribute design",
+      "independentlyViewed": true
+    },
+    {
+      "filename": "mantis5.jpg",
+      "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2016/12/1200x-51619-Mantis5-.jpg",
+      "sha256": "172cdcc085f2c3619dc0a878fbb70cbbe561f459db84e72a02d91abe1baeee48",
+      "sourceKind": "NECA manufacturer photograph of Series 10 Kenner Tribute design",
+      "independentlyViewed": true
+    }
+  ],
+  "assets": [
+    {
+      "id": "fr_mantis_neca_2016",
+      "path": "assets/enemies/individual_v155/fr_mantis_neca_2016.png",
+      "sha256": "d025503a55d347b6e4b9bbe45f01b1a9fe2d9c3c140c3b4ee438ef8ba52ca5bf",
+      "bytes": 1584727,
+      "dimensions": [
+        1774,
+        887
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        41,
+        52,
+        1742,
+        837
+      ],
+      "pixelsAlphaAtLeast200": 482329,
+      "checkedOnLightAndDark": true,
+      "geometryAtRadius10": {
+        "x": 0,
+        "y": 0,
+        "width": 62,
+        "height": 31,
+        "left": -22.32,
+        "top": -15.5,
+        "angle": 0
+      },
+      "visibleBoundsAtRadius10": [
+        -20.88708004509583,
+        -13.682638105975197,
+        38.56162344983089,
+        13.752536640360766
+      ]
+    },
+    {
+      "id": "fr_mantis_neca_2016__three_quarter_east",
+      "path": "assets/enemies/individual_v155/fr_mantis_neca_2016__three_quarter_east.png",
+      "sha256": "8ad404959144472f59318a032e75788c86411da8a562b8b4c613e40c47b2026d",
+      "bytes": 1705973,
+      "dimensions": [
+        1291,
+        1218
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        18,
+        11,
+        1278,
+        1203
+      ],
+      "pixelsAlphaAtLeast200": 481348,
+      "checkedOnLightAndDark": true,
+      "geometryAtRadius10": {
+        "x": 0,
+        "y": 0,
+        "width": 64,
+        "height": 60.38109992254066,
+        "left": -25.6,
+        "top": -58.26776142525174,
+        "angle": 0,
+        "mirror": 1
+      },
+      "visibleBoundsAtRadius10": [
+        -24.707668474051125,
+        -57.72244771494965,
+        37.75553834237025,
+        1.3697288923315227
+      ]
+    }
+  ],
+  "visualReview": [
+    {
+      "check": "Identity and continuity",
+      "result": "pass",
+      "observation": "Both images retain the NECA Kenner Tribute Series 10 silhouette: two exceptionally long hooked raptorial arms, two bent legs, open shoulder arches, backward-curving serrated head, green sections and grey-bone plates, short hooked tail. Treat as licensed collectible design in simulation, not a film caste."
+    },
+    {
+      "check": "Dorsal camera",
+      "result": "pass_with_limit",
+      "observation": "The new image is visibly dorsal and faces east. Bilateral forearm posing and unseen upper surfaces are reconstructed from side/front/back references; no primary overhead photograph verifies the full projection."
+    },
+    {
+      "check": "Reused three-quarter camera",
+      "result": "limited",
+      "observation": "The reused image closely tracks the right-facing NECA side/oblique photograph, with more massive and contrasted body surfaces. It is a slight oblique profile, not a measured 35-degree elevated view."
+    },
+    {
+      "check": "Full silhouette and alpha",
+      "result": "pass",
+      "observation": "Both complete heads, tails, forearms and feet are inside alpha bounds. Clear shoulder and limb gaps, no stand or backdrop. Black-preview colour fringes do not produce a visible aura in the light/dark composite. The narrowest margins of the reused image remain tight."
+    },
+    {
+      "check": "Pivots",
+      "result": "pass_with_limit",
+      "observation": "Dorsal pivot [0.36,0.5] lies on the torso/hip region. Three-quarter pivot [0.4,0.965] is between the feet; the lowest alpha-bound pixels extend about 1.37 simulation units below it at radius 10. No large offset or second camera squash was observed in the actual renderer harness."
+    },
+    {
+      "check": "Scale and contact",
+      "result": "documented_gameplay_limit",
+      "observation": "At radius 10, full image widths are 62 and 64 units. The long forearm silhouette extends far outside the 20-unit collision diameter; simple body-contact chaser gameplay does not reproduce physical blade reach. This is disclosed adaptation, not metric fidelity. No hitbox or balance calibration is certified."
+    },
+    {
+      "check": "Runtime readability",
+      "result": "review_pending",
+      "observation": "At nominal size the green-grey silhouettes remain distinguishable, but fine ribs and hooks compress to a few pixels. Static native Canvas inspection does not replace a moving horde or browser playtest."
+    },
+    {
+      "check": "Directions and animation",
+      "result": "incomplete_by_design",
+      "observation": "One dorsal and one oblique pose exist. The authored oblique has no horizontal mirroring and the current renderer uses tactical fallback for the unsupported western half-plane. No eight directions or attack cycle certification."
+    }
+  ],
+  "codeReview": {
+    "reviewedFiles": [
+      {
+        "path": "prototype/contenu-v155.mjs",
+        "sha256": "9a27adf268173f402d72bc2ab6f6023626cee066ff20e03bd832a128211734e1"
+      },
+      {
+        "path": "prototype/contenu-v155.test.mjs",
+        "sha256": "e9d0e85df60f50b8d1495ed5ef364317a28cddb622ab760cd8f016c0a0d3926e"
+      },
+      {
+        "path": "prototype/core.mjs",
+        "sha256": "512b9de489f7c671d4d966f6fd244c05567861cd7d884c2863291693b6c55338"
+      },
+      {
+        "path": "prototype/save.mjs",
+        "sha256": "46f3adca1a8d496382c671faa3bfd32e467489162f2f4da6e90fe781027b481f"
+      },
+      {
+        "path": "prototype/franchise-roster.mjs",
+        "sha256": "22805018d6d7aed77ee1174122b95966718ffb06f7ec235891c2075de129a68e"
+      },
+      {
+        "path": "prototype/individual-sprite-missions-v151.mjs",
+        "sha256": "bb0fdc30fabc273db8a78c043d13b4a8c035079e02567eb7bf75bb029dae6a70"
+      },
+      {
+        "path": "prototype/franchise-art.mjs",
+        "sha256": "5604f95ab5d187292c941ccaf3174e2787076270e56d7ba12073d80e2fd8449f"
+      },
+      {
+        "path": "prototype/individual-sprites-v145.mjs",
+        "sha256": "4ab64ee68bd0ecb68e38d54abca01a16ccfb847b4bb0167ee5c4baa26e8bcebd"
+      }
+    ],
+    "passedChecks": [
+      "Mantis added through a separate V155 register while historical ROSTER_IDS and ALL_ROSTER_IDS remain unchanged.",
+      "Film type sets exclude Mantis; normal addEnemy rejects it in every non-Archives mission before consuming IDs or RNG.",
+      "Natural Archives selection begins at 300 seconds in the secondary band [0.36,0.38), reusing the existing random draws. No extra RNG and no previous expansion band collision observed.",
+      "Roster statistics are local chaser gameplay; metric, film-appearance and official-combat claims explicitly false.",
+      "Archive routes preserve the selected view and point only to mission_salvage.",
+      "Normal Mantis contact, acid death, statistics and deterministic saved-run continuation pass.",
+      "Enemy identity consumption inspected: type and optional elite skin; finalElite is a boolean, not another identity. No consumed subtype, bossType or variant field found in the reviewed paths."
+    ],
+    "findings": [
+      {
+        "id": "V155-MANTIS-SAVE-SKIN",
+        "severity": "medium",
+        "status": "fixed_and_retested",
+        "issue": "v155StateValid initially checked enemy.type and stats.kinds only. Since save.mjs accepts any isRoster skin on a film elite and franchise-art uses skin as spriteId, a forged Mantis elite skin restored in all 6 film survivals.",
+        "reproduction": "create film run; addEnemy(s,\"elite\",p.x+70,p.y); set enemy.skin=\"fr_mantis_neca_2016\"; restoreRun(serializeRun(s)). Before fix, all 6 film cases restored.",
+        "fix": "v155StateValid now scans both e.type and e.skin. Added regression for ordinary and final elites in every film survival.",
+        "afterFix": "12 valid film appearances restore; 12 Mantis substitutions reject with the Archives-variant validation error. Legitimate Mantis in Archives still restores."
+      }
+    ],
+    "nonBlockingNotes": [
+      "The 300-second threshold belongs to natural director selection. Direct addEnemy fixtures and valid manually constructed Archive saves may contain Mantis earlier, by current API design.",
+      "art_ready means the two static exports are available; productionReady remains false. It is not an art approval flag."
+    ]
+  },
+  "validation": {
+    "command": "node --test prototype/contenu-v155.test.mjs",
+    "beforeFix": {
+      "tests": 6,
+      "passed": 6,
+      "additionalReproduction": "Save-skin issue reproduced in all6 film survivals."
+    },
+    "afterFix": {
+      "tests": 7,
+      "passed": 7,
+      "failed": 0,
+      "filmSkinCases": 24
+    }
+  },
+  "evidence": [
+    "mantis-independent-render.png",
+    "mantis-independent-geometry.json",
+    "mantis-alpha-composite.png"
+  ],
+  "mutationsAuthorizedByRoot": [
+    "prototype/contenu-v155.mjs",
+    "prototype/contenu-v155.test.mjs"
+  ],
+  "storageNote": "No source photo or generated asset was edited during independent review. Canvas composites are QA evidence only."
+}

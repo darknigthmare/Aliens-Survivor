@@ -1,0 +1,53 @@
+{
+  "version": 155,
+  "scope": "SFX/VFX/weather targeted validation; excludes root global build/packaging/publication.",
+  "commands": [
+    "node --test prototype/weather-audio-v155.test.mjs prototype/weather-v155.test.mjs prototype/field-fx.test.mjs prototype/world-atmosphere.test.mjs prototype/world-audio.test.mjs prototype/world-storm.test.mjs prototype/world-boarding.test.mjs prototype/world-response-render.test.mjs prototype/mobility-audio.test.mjs prototype/runtime-views-v154.test.mjs",
+    "python3 scripts/validate_bible.py",
+    "python3 scripts/validate_expansion.py"
+  ],
+  "tests": 52,
+  "files": 10,
+  "newTests": 7,
+  "passed": true,
+  "checks": [
+    {
+      "chunk_id": "c226f9",
+      "wall_time_seconds": 0.786197691,
+      "exit_code": 0,
+      "original_token_count": 1372,
+      "output": "✔ field-console.wav has bounded, audible PCM cues and seamless loop endpoints (102.141863ms)\n✔ hive-control.wav has bounded, audible PCM cues and seamless loop endpoints (26.507631ms)\n✔ seegson-maintenance.wav has bounded, audible PCM cues and seamless loop endpoints (10.318411ms)\n✔ auriga-water.wav has bounded, audible PCM cues and seamless loop endpoints (13.227116ms)\n✔ seegson-briefing-audio briefing and sound pack reproduce their runtime sources (6.494121ms)\n✔ auriga-transit briefing and sound pack reproduce their runtime sources (4.811509ms)\n✔ render cues are bounded, delivered once, and never replayed into another run (0.459888ms)\n✔ a full particle queue still delivers the Queen windup and the locked heading (0.274266ms)\n✔ an empty contract sweep does not sound like a contact; observers cannot affect simulation (33.976501ms)\n✔ expedition muzzle and impacts survive a projectile's lifetime but stay out of the save (7.744537ms)\n✔ Six distinct original mono signals are cached per context, deterministic and bounded (111.921353ms)\n✔ Cues match loading, actual steps and braking, never replay after loading a save (66.656949ms)\n✔ the base generator label and damaged-health gauge retain screen dimensions in both mission views (22.817243ms)\n✔ the real Expedition scene keeps the campaign generator label upright without changing the saved campaign (21.610071ms)\n✔ the generator's partly visible screen label is retained at the viewport edge while fully distant objects stay culled (0.914057ms)\n✔ les trois WAV ORI sont distincts, reproductibles, bornés et raccordables en boucle (322.526869ms)\n✔ le mix de Hadley fond trois couches au maximum sur le bus existant et suit les rafales sans recréer de voix (13.943712ms)\n✔ les chargements différés ne ressuscitent pas la pluie après une pause ou dans un autre monde (18.236544ms)\n✔ mute, onglet masqué et perte de focus arrêtent les textures sans événements tardifs (9.530467ms)\n✔ la pluie conserve longueur, angle et budget écran en trois quarts (6.455763ms)\n✔ la demande explicite d'effets réduits supprime la pluie animée (0.90284ms)\n✔ le mix extérieur suit le front et le souffle local, reste sec en intérieur et ne modifie pas la sauvegarde (3.718711ms)\n✔ les fronts et rafales changent sans sauts, les effets réduits figent la dérive (7.669865ms)\n✔ le relief de fumée et les deux couches de brume ne modifient pas la partie (13.963171ms)\n✔ la radio priorise le conduit, suit les secours et ne rejoue pas le journal à la reprise (4.314465ms)\n✔ les six insignes, les défenses et le conduit partagent la projection sans masquer le joueur (13.906526ms)\n✔ les renforts vivants sont dessinés une seule fois dans le secteur et la caméra actifs (23.385945ms)\n✔ les deux indicatifs ont des enveloppes finies, distinctes et reproductibles (7.520438ms)\n✔ la radio fonctionne sans voix, évite le réseau et respecte pause, volume, onglet et délai (7.725409ms)\n✔ Hadley warnings survive particle saturation once per transition without advancing simulation or replaying on restore (71.624991ms)\n✔ Hadley warns once before the rush, announces its start, and stays quiet during a level choice (42.831873ms)\n✔ Hadley sends a single positional chest cue from an elite defeated on foot or aboard the APC (3.889831ms)\n✔ the expedition mixer shares the alert budget and sample cooldown and honours mute and hidden tabs (4.485825ms)\n✔ APC, trois équipiers et une civile utilisent le seuil, sans mutation ni reprise de l’animation (14.302606ms)\n✔ la reprise des commandes et les effets réduits coupent les raccords (1.548579ms)\n✔ huit pas, déplacement latéral et visée autonome, pose fixe en mode réduit (1.162183ms)\n✔ filtre de surface ordonné, marge pour les phares et changement de secteur du cadre (6.342562ms)\n✔ les équipements émettent à gauche et à droite, atténués derrière un mur ou loin de la source (23.19848ms)\n✔ alertes de pression et d’incident, sans répétition des étapes passées (6.003196ms)\n✔ les points de transfert et de soins restent sélectionnables au fil du convoi (2.516047ms)\n✔ les quatre recadrages gardent l’ancrage, l’ordre et la taille de 1 500 acteurs visibles (23.929269ms)\n✔ sans image décodée les contacts visibles repassent par le dessin individuel (0.440479ms)\n✔ appuis latéraux, marche arrière, pivot et arrêt des effets conservent les positions (2.853188ms)\n✔ chaque flanc dispose de son accès et les pieds s’alignent sur la rampe dans les huit caps (2.050651ms)\n✔ deux faisceaux de l’APC et une brume statique à effets réduits (1.992212ms)\n✔ les numéros d’étape ne masquent ni les travaux ni les secours à plusieurs zooms (8.607176ms)\n✔ la radio accompagne le chargement, l’incident et la mise à l’abri sans rejouer la partie (1.378752ms)\n✔ l’appel courant attend un préavis, puis expire sans rejouer le journal (3.790059ms)\n✔ l’alarme du réseau distingue la première panne, le blocage et le rétablissement (7.618767ms)\n✔ la proximité distingue moteur du rail mobile, fuite, relais et vol (20.914616ms)\n✔ les traces s’estompent, sont bornées et se réinitialisent aux changements de trajet (0.782477ms)\n✔ ombres de proximité, flaques, projections et feux se figent en effets réduits (3.041894ms)\nℹ tests 52\nℹ suites 0\nℹ pass 52\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 813.494732\n"
+    },
+    {
+      "chunk_id": "020eed",
+      "wall_time_seconds": 0.000024297,
+      "exit_code": 0,
+      "original_token_count": 36,
+      "output": "Bible metadata validation passed: docs, links, IDs and planned statuses.\nGameplay, sprite fidelity, licensing and performance: NOT ASSESSED.\n"
+    },
+    {
+      "chunk_id": "4727b3",
+      "wall_time_seconds": 0.00001984,
+      "exit_code": 0,
+      "original_token_count": 55,
+      "output": "PASS: Aliens Survivor expanded bible schemas/IDs/cross-links, KESTREL 10/20/20/20, 19 Alien Base links, 125 art tasks.\nDocument integrity ONLY: playable engine, graphics 1:1, licences and gameplay QA are NOT verified.\n"
+    }
+  ],
+  "regressionsBefore": {
+    "rainStreaksAt660x380": {
+      "topdown": 73,
+      "threeQuarter": 127
+    },
+    "explicitReducedWeatherSuppressed": false
+  },
+  "regressionsAfter": {
+    "rainStreaksAt660x380": {
+      "topdown": 73,
+      "threeQuarter": 73
+    },
+    "explicitReducedWeatherSuppressed": true
+  },
+  "nativeProof": "weather-runtime-review.json",
+  "inventory": "weather-audio-review.json",
+  "independentReview": "weather-independent-review.json"
+}

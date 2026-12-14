@@ -1,0 +1,50 @@
+{
+  "renderer": "prototype/world-vehicles.mjs drawVehicle",
+  "backend": "@napi-rs/canvas native Canvas; not browser",
+  "scenes": [
+    {
+      "label": "Dorsal historique · cap est · en vol",
+      "view": "topdown",
+      "heading": 0,
+      "airborne": true
+    },
+    {
+      "label": "Trois quarts · cap est · nouveau PNG en vol",
+      "view": "three-quarter",
+      "heading": 0,
+      "airborne": true
+    },
+    {
+      "label": "Trois quarts · cap 30° · repli dorsal",
+      "view": "three-quarter",
+      "heading": 0.5235987755982988,
+      "airborne": true
+    },
+    {
+      "label": "Trois quarts · posé · repli dorsal",
+      "view": "three-quarter",
+      "heading": 0,
+      "airborne": false
+    }
+  ],
+  "scale": 22,
+  "gameplayEnvelopeMetres": [
+    25.2,
+    10.4
+  ],
+  "asset": {
+    "id": "vehicle_ud4l__three_quarter_east",
+    "path": "assets/vehicles/individual_v155/ud4l__three_quarter_east.png",
+    "anchor": [
+      0.503,
+      0.575
+    ],
+    "opaqueWidthFraction": 0.9342447916666666,
+    "headingWindow": 0.1308996938995747,
+    "visualStatus": "GENERATED_REVIEW_PENDING"
+  },
+  "limitations": [
+    "Static harness of actual renderer, not interactive playtest.",
+    "No new official dimensions or artistic1:1 approval."
+  ]
+}

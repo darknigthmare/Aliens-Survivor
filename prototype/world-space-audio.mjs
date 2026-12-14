@@ -4,8 +4,25 @@ import {clearSight} from "./world-engine.mjs";
 import {INCIDENT} from "./world-incident.mjs";
 import {GRID} from "./world-grid.mjs";
 import {RAIL} from "./world-driver.mjs";
-import {fieldSynthBus,spatialDetail} from "./field-audio.mjs";
+import {fieldSynthBus,spatialDetail,setFieldWeather} from "./field-audio.mjs";
 const samples=new WeakMap();
+// Valeurs de mix ORI, sans unité de vitesse canonique et sans effet sur l'IA.
+// La même horloge/front que le rendu commande les couches de vent et de pluie.
+export function weatherMix(s,zone,sky){
+  if(!zone.exterior)return {wind:0,rain:0,wash:0,pan:0};
+  const listener=s.vehicles[s.seat]??s.player;
+  const rain=Math.max(0,Math.min(1,sky.rain));
+  const wind=.09+.16*Math.max(0,Math.min(1,sky.velocity/112));
+  let wash=0,pan=0;
+  for(const ship of s.vehicles){
+    if(ship.kind!=="dropship"||!ship.airborne||ship.zone!==s.zone)continue;
+    const dx=ship.x-listener.x,dy=ship.y-listener.y,d2=dx*dx+dy*dy;
+    if(d2>46**2)continue;
+    const level=.36/(1+d2/121)*(clearSight(zone,listener,ship)?1:.32);
+    if(level>wash){wash=level;pan=Math.max(-.84,Math.min(.84,dx/18));}
+  }
+  return {wind,rain:.035+.255*rain**1.3,wash,pan};
+}
 export function localSound(s,zone,sky){
   const vehicle=s.vehicles[s.seat],p=vehicle??s.player;
   let name,pan=0,strength=0;
@@ -54,6 +71,7 @@ export function updateSpatialAudio(s,zone,sky){
   const last=samples.get(s);
   if(last?.zone===s.zone&&s.time>=last.time&&s.time-last.time<.14)return;
   samples.set(s,{zone:s.zone,time:s.time});
+  setFieldWeather(weatherMix(s,zone,sky),s.time);
   const {name,pan,strength}=localSound(s,zone,sky);
   spatialDetail(name,pan,strength);
 }

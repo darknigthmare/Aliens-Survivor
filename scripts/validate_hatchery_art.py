@@ -373,6 +373,22 @@ for entry in latest_views["entries"]:
     check_png({"path":entry["path"],"sha256":entry["sha256"],"pivotXY":entry["anchor"]},entry["dimensions"])
 paths |= v154_paths
 assert len(paths) == latest_record["totalPngCount"] == 751 + len(v154_paths)
+# V155 has independent enemy, vehicle and environment/scenery exports.
+latest_record = load_json("data/art-runtime-reconciliation.v155.json")
+assert latest_record["version"] == "1.55"
+previous_latest = latest_record["previousReconciliation"]
+assert previous_latest["path"] == "data/art-runtime-reconciliation.v154.json"
+assert sha256((ROOT / previous_latest["path"]).read_bytes()).hexdigest() == previous_latest["sha256"]
+assert previous_latest["totalPngCount"] == len(paths) == 754
+latest_views = pinned_manifest(latest_record["individualManifest"], "data/individual-sprites-v155.json")
+v155_paths = {row["path"] for row in latest_views["entries"]}
+assert len(v155_paths) == len(latest_views["entries"]) == latest_record["newRuntimePngCount"] == 6
+assert not (paths & v155_paths)
+for entry in latest_views["entries"]:
+    assert any(entry["path"].startswith(f"assets/{folder}/individual_v155/") for folder in ("enemies", "vehicles", "props", "environment"))
+    check_png({"path":entry["path"],"sha256":entry["sha256"],"pivotXY":entry["anchor"]},entry["dimensions"])
+paths |= v155_paths
+assert len(paths) == latest_record["totalPngCount"] == 760
 on_disk = {p.relative_to(ROOT).as_posix() for p in (ROOT / "assets").rglob("*.png")}
 assert paths == on_disk, paths ^ on_disk
-print(f"{len(sprites)} historical PNGs unchanged + {len(new_paths)} v145 + {len(v146_paths)} v146 + {len(v147_paths)} v147 + {len(v148_paths)} v148 + {len(v149_paths)} v149 + {len(v150_paths)} v150 + {len(v151_paths)} v151 + {len(v152_paths)} v152 + {len(v153_paths)} v153 + {len(v154_paths)} v154 PNGs verified ({len(paths)} total), including superseded full-body Marines.")
+print(f"{len(sprites)} historical PNGs unchanged + {len(new_paths)} v145 + {len(v146_paths)} v146 + {len(v147_paths)} v147 + {len(v148_paths)} v148 + {len(v149_paths)} v149 + {len(v150_paths)} v150 + {len(v151_paths)} v151 + {len(v152_paths)} v152 + {len(v153_paths)} v153 + {len(v154_paths)} v154 + {len(v155_paths)} v155 PNGs verified ({len(paths)} total), including superseded full-body Marines.")

@@ -1,0 +1,569 @@
+{
+  "version": 155,
+  "baseCommit": "3cdc34ec128b1d8c86dfe85dac1aa38aabbeaae9",
+  "generatedDate": "2026-12-14",
+  "historicalManifests": [
+    "data/individual-sprites-v145.json",
+    "data/individual-sprites-v146.json",
+    "data/individual-sprites-v147.json",
+    "data/individual-sprites-v148.json",
+    "data/individual-sprites-v149.json",
+    "data/individual-sprites-v150.json",
+    "data/individual-sprites-v151.json",
+    "data/individual-sprites-v152.json",
+    "data/individual-sprites-v153.json",
+    "data/individual-sprites-v154.json"
+  ],
+  "historicalSha256": {
+    "data/individual-sprites-v145.json": "0ab22fe7151b9358613de26cf6a64e01cdcc20d0a36fc3055a9e2b43f1d1eba6",
+    "prototype/individual-sprite-registry-v145.mjs": "01da2ac33ffc65d68084dc3fc3e13e5cecf0065dd9ecd36b2d34a30c1dd55228",
+    "data/individual-sprites-v146.json": "6a7480de385fa78e31899927032aee81af0ab4d6f42b1c55ae163078541c65da",
+    "prototype/individual-sprite-registry-v146.mjs": "088cc79c5179ae077be5e387a7d761da5f470640a9958c8dec3ebf17b24611a9",
+    "data/individual-sprites-v147.json": "32c358a6b53afa439e29697a7c3524860c98dd75748d17be421996fd1cfd75ca",
+    "prototype/individual-sprite-registry-v147.mjs": "9c129f028b08c5153237d6b54dccf1927ca9d7a0ef78c7e6f91783a478885481",
+    "data/individual-sprites-v148.json": "c0bed0986e7c1f6c402cdaff005b9f5f2bf95d8c7362b995c57cba1ecf178359",
+    "prototype/individual-sprite-registry-v148.mjs": "2fd3fcc2a74bfd2b6daa126a96e4d662ab792392f2fe7995b39d043749e0ec4c",
+    "data/individual-sprites-v149.json": "58153f719e4f603f43b437348a7c177c3931a3b1dd8e8fe061f8389f07da1f6e",
+    "prototype/individual-sprite-registry-v149.mjs": "0f32b22e2e4f50559a49509833d0115c7c80bb6d90e181de9cb6a461ccb54821",
+    "data/individual-sprites-v150.json": "e56c10ad9ebdd0e1fa135c0a1f43831773bc04e9f15c2929d56d15bc820a5739",
+    "prototype/individual-sprite-registry-v150.mjs": "d994d3e1c423e177d35cd19c835b08869915f032e8b99c42404c696b0579d3be",
+    "data/individual-sprites-v151.json": "654d2e845cdaa0a88b6b77f909f8469f75af774a4e0244e6653bd82771705753",
+    "prototype/individual-sprite-registry-v151.mjs": "af4c33e1f8698bc73a00e118c7acf48e16ea4adc5bb9ff8aa8bfdc786817be11",
+    "data/individual-sprites-v152.json": "aaefbdaeb1a435a7fc2b17afcf8547e81ab225779927647572dcafbc7027fc27",
+    "prototype/individual-sprite-registry-v152.mjs": "618e40314cb36a99bfa4b808c0a966aef4f1b723b6114b328c75e672c432af20",
+    "data/individual-sprites-v153.json": "8a6b5e1a8ffbe71c27ae8cb3bf6f95746dbd91572b90cd379fe8c84c0b7c9489",
+    "prototype/individual-sprite-registry-v153.mjs": "81c28516aecdb43bfee732c71adaaedbad455d743b5183da2b5eaa18b1dce69e",
+    "data/individual-sprites-v154.json": "f5a40490fab78559c556be43b502bb0f579a5d9d2620cc94045f5abed5519e43",
+    "prototype/individual-sprite-registry-v154.mjs": "740c2cd91bf9ea212a63012e4b8011caebf2e250f307859af17289e78a621d6a",
+    "data/generation-individual-sprites-v146.json": "2a429dfa6a9b1b6d6dd58bdda0182548622de7bb82f119c82044b4818b515222",
+    "data/generation-individual-sprites-v147.json": "264d2414d0835a91b1d613273f7644343842b9bab47f537f0aef9f80c0ea5d4d",
+    "data/generation-individual-sprites-v148.json": "88b2b0bda6663b6325faa0aa90e088d9e69eb65dfa5d49b3916e00fee5ebf793",
+    "data/generation-individual-sprites-v149.json": "26da382f33669b6f8e29044c4fca14ab9818a7aec58b5d661d9ae914fc9b2c7d",
+    "data/generation-individual-sprites-v150.json": "34d9e75dea8dd2ac3ef56e88ab09a25dcffbcc9dc5349f06a166ac8b138980f8",
+    "data/generation-individual-sprites-v151.json": "c1b37d13582cb1e754011621da816bde4161c9a0a8139a32087c16b5a35f1f0b",
+    "data/generation-individual-sprites-v152.json": "8ad9dcc5ad9316c61ce496103817f632de137c95be9bf8edfaedd62b112e0f2a",
+    "data/generation-individual-sprites-v153.json": "90345f37327ec9d40c1a146cf6e45c1dbf606012772e20895f979d0fb531dd6e",
+    "data/generation-individual-sprites-v154.json": "657bfb4f18aea09ef53ff9212fcfb18460e4345d2ba97869f99d93b6f0d78bcc"
+  },
+  "scope": "Mantis collector identity restricted to Archives; Space Jockey, Cheyenne flight and Hadley uplink views; referenced visuals connected to existing mission cameras.",
+  "subjects": {
+    "fr_mantis_neca_2016": {
+      "name": "Mantis Alien — NECA Kenner Tribute 2016",
+      "category": "enemy",
+      "sourceWork": "NECA Kenner Tribute Series 10 (2016)",
+      "centralIdentity": [
+        "castes",
+        "mantis-alien",
+        "kenner-tribute-neca-series-10-2016"
+      ],
+      "identityStatus": "licensed_collectible_EXT_archives_only"
+    },
+    "prop_space_jockey": {
+      "name": "Space Jockey et fauteuil fossilisé",
+      "category": "prop",
+      "sourceWork": "Alien (1979)",
+      "centralIdentity": [
+        "props",
+        "space-jockey",
+        "alien-1979"
+      ],
+      "identityStatus": "existing_film_prop"
+    },
+    "vehicle_ud4l": {
+      "name": "UD-4L Cheyenne",
+      "category": "vehicle",
+      "sourceWork": "Aliens (1986)",
+      "centralIdentity": [
+        "vehicles",
+        "ud4l-cheyenne",
+        "aliens-1986"
+      ],
+      "identityStatus": "existing_pilotable_vehicle"
+    },
+    "prop_hadley_uplink": {
+      "name": "Tour de liaison d’Hadley’s Hope",
+      "category": "prop",
+      "sourceWork": "Aliens (1986) production miniature",
+      "centralIdentity": [
+        "environment",
+        "hadley-uplink",
+        "aliens-1986"
+      ],
+      "identityStatus": "existing_surveyed_footprint_new_dedicated_art"
+    }
+  },
+  "cameraContract": {
+    "threeQuarterElevationRequested": 35,
+    "overheadElevationRequested": 90,
+    "measuredFrom3D": false,
+    "historicalMantisObliqueElevation": null
+  },
+  "centralRefusalSnapshot": {
+    "path": "data/alien-base-blocked-subjects.v155.json",
+    "sha256": "2bc45528b3a1007eb09a7fcc2ac515fa6c89053619a3e3c719c11e8de724771a",
+    "repository": "darknigthmare/alien_base",
+    "commit": "b7aad70211333c4d71859cd3adf5756eae706e8f",
+    "sourcePath": "data/research/aliens-survivor/2026-12-05/provenance/v10/sync_v10/blocked_subjects.json"
+  },
+  "plannedExports": [
+    {
+      "id": "fr_mantis_neca_2016",
+      "subjectId": "fr_mantis_neca_2016",
+      "projection": "topdown"
+    },
+    {
+      "id": "fr_mantis_neca_2016__three_quarter_east",
+      "subjectId": "fr_mantis_neca_2016",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "vehicle_ud4l__three_quarter_east",
+      "subjectId": "vehicle_ud4l",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "prop_space_jockey__three_quarter_east",
+      "subjectId": "prop_space_jockey",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "prop_hadley_uplink__three_quarter",
+      "subjectId": "prop_hadley_uplink",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "prop_hadley_uplink__topdown",
+      "subjectId": "prop_hadley_uplink",
+      "projection": "topdown"
+    }
+  ],
+  "entries": [
+    {
+      "id": "fr_mantis_neca_2016",
+      "subjectId": "fr_mantis_neca_2016",
+      "projection": "topdown",
+      "name": "Mantis Alien — NECA Kenner Tribute 2016 — vue de dessus",
+      "category": "enemy",
+      "path": "assets/enemies/individual_v155/fr_mantis_neca_2016.png",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        41,
+        52,
+        1742,
+        837
+      ],
+      "alphaCounts": {
+        "zero": 1013318,
+        "low1to31": 65162,
+        "atLeast32": 495058
+      },
+      "sha256": "d025503a55d347b6e4b9bbe45f01b1a9fe2d9c3c140c3b4ee438ef8ba52ca5bf",
+      "bytes": 1584727,
+      "anchor": [
+        0.36,
+        0.5
+      ],
+      "widthFactor": 6.2,
+      "facing": "east",
+      "cameraElevation": 90,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "east_authored"
+      ],
+      "pose": "strict dorsal east",
+      "sourceWork": "NECA Kenner Tribute Series 10 (2016)",
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/news/shipping-this-week-aliens-series-10-freddy-s-revenge-1-4-scale-freddy-and-foam-space-jockey",
+        "https://github.com/darknigthmare/alien_base/blob/b7aad70211333c4d71859cd3adf5756eae706e8f/data/research/aliens-survivor/2026-12-05/castes/mantis-alien/kenner-tribute-neca-series-10-2016/FIDELITE.v10.md",
+        "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2016/12/1200x-51619-Mantis2-.jpg",
+        "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2016/12/1200x-51619-Mantis3-.jpg",
+        "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2016/12/1200x-51619-Mantis5-.jpg"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "Reconstructed unseen dorsal surfaces and pose; not a calibrated source camera.",
+        "Fine ridges, bilateral limb posing and membrane/translucency details remain interpreted.",
+        "Static pose only; eight directions, attack frames and metric scale are unverified."
+      ],
+      "selectedAttemptId": "fr_mantis_neca_2016:1"
+    },
+    {
+      "id": "fr_mantis_neca_2016__three_quarter_east",
+      "subjectId": "fr_mantis_neca_2016",
+      "projection": "three-quarter",
+      "name": "Mantis Alien — NECA Kenner Tribute 2016 — trois quarts",
+      "category": "enemy",
+      "path": "assets/enemies/individual_v155/fr_mantis_neca_2016__three_quarter_east.png",
+      "dimensions": [
+        1291,
+        1218
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        18,
+        11,
+        1278,
+        1203
+      ],
+      "alphaCounts": {
+        "zero": 1021225,
+        "low1to31": 54921,
+        "atLeast32": 496292
+      },
+      "sha256": "8ad404959144472f59318a032e75788c86411da8a562b8b4c613e40c47b2026d",
+      "bytes": 1705973,
+      "anchor": [
+        0.4,
+        0.965
+      ],
+      "widthFactor": 6.4,
+      "facing": "east",
+      "cameraElevation": null,
+      "cameraElevationReference": "historical_oblique_not_calibrated",
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "east_authored"
+      ],
+      "pose": "right-facing slight three-quarter profile",
+      "sourceWork": "NECA Kenner Tribute Series 10 (2016)",
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/news/shipping-this-week-aliens-series-10-freddy-s-revenge-1-4-scale-freddy-and-foam-space-jockey",
+        "https://github.com/darknigthmare/alien_base/blob/b7aad70211333c4d71859cd3adf5756eae706e8f/data/research/aliens-survivor/2026-12-05/castes/mantis-alien/kenner-tribute-neca-series-10-2016/FIDELITE.v10.md",
+        "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2016/12/1200x-51619-Mantis2-.jpg",
+        "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2016/12/1200x-51619-Mantis3-.jpg",
+        "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2016/12/1200x-51619-Mantis5-.jpg"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "historical_image_gen_reuse",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "The previous accepted sprite remains slightly more massive and contrasted than photographs.",
+        "Perspective is a slight three-quarter profile, not a calibrated elevated 35 degree camera.",
+        "Tight but complete framing; no eight-direction or animation claim."
+      ],
+      "selectedReuseId": "fr_mantis_neca_2016__three_quarter_east:alien_base_v10"
+    },
+    {
+      "id": "vehicle_ud4l__three_quarter_east",
+      "subjectId": "vehicle_ud4l",
+      "projection": "three-quarter",
+      "name": "UD-4L Cheyenne — trois quarts est",
+      "category": "vehicle",
+      "path": "assets/vehicles/individual_v155/ud4l__three_quarter_east.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaBounds32": [
+        55,
+        274,
+        1490,
+        759
+      ],
+      "alphaCounts": {
+        "zero": 1186302,
+        "low1to31": 29714,
+        "atLeast32": 356848
+      },
+      "sha256": "bb830d2147f671ecf683631a939e047dbff379c254e4e8e93ae9ce2989f56e3e",
+      "bytes": 1567888,
+      "anchor": [
+        0.503,
+        0.575
+      ],
+      "widthFactor": 6,
+      "facing": "east",
+      "cameraElevation": 35,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "east_authored"
+      ],
+      "pose": "gear_retracted_east",
+      "sourceWork": "Aliens (1986)",
+      "sourceUrls": [
+        "https://propstore.com/product/aliens-1986/drop-ship-model-miniature/",
+        "https://images.propstore.com/e028885fc2d62a16d25c1d12d4705c39-1.jpg",
+        "https://images.propstore.com/2b11300d6ea601ce12396e8446c91d82-1.jpg",
+        "https://images.propstore.com/5af6bca8cbe936fcef0c9f3770830ee9-1.jpg",
+        "https://images.propstore.com/783c9b5e17d8890214ce340f5fb2b40c-1.jpg"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "Production geometry is based on the 50 cm long-distance filming miniature, Propstore stock73534, not the larger 1/12 miniature. Folded pod housings and retracted landing gear are the inspected configuration.",
+        "Seven photographs of the miniature were inspected. Brown Bess varies with lighting; precise colour calibration, decal microgeometry and panel lines are not certified.",
+        "One static east-facing view with requested35-degree elevation; angle is reconstructed, not measured from a3D model. No opposite side or eight-direction flight animation was generated.",
+        "The dedicated vehicle renderer uses this pose only when airborne, the mission camera is three-quarter, and heading is within plus/minus7.5degrees of east. Other states use the historical dorsal sprite. No mirroring.",
+        "Existing simulation dimensions25.2×10.4metres are unchanged gameplay envelopes, not newly verified canonical dimensions. Alpha-bounds compensation preserves the old25.2metre visible length at zero heading.",
+        "PNG returned by image_gen is unchanged. Generated review pending; no artistic approval or full flight/landing animation certification."
+      ],
+      "selectedAttemptId": "vehicle_ud4l__three_quarter_east:1",
+      "drawWidth": 420,
+      "runtimeUse": "authored_vehicle_renderer",
+      "runtimeWindowDegrees": 7.5,
+      "airborneOnly": true
+    },
+    {
+      "id": "prop_space_jockey__three_quarter_east",
+      "subjectId": "prop_space_jockey",
+      "projection": "three-quarter",
+      "name": "Space Jockey — trois quarts est",
+      "category": "prop",
+      "path": "assets/props/individual_v155/prop_space_jockey__three_quarter_east.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        49,
+        52,
+        1221,
+        1189
+      ],
+      "alphaCounts": {
+        "zero": 771664,
+        "low1to31": 14931,
+        "atLeast32": 785921
+      },
+      "sha256": "d20d9bd925aee32047551ac22aec3a70f52418265f2264b1cd470a38cad9772c",
+      "bytes": 2034449,
+      "anchor": [
+        0.475,
+        0.745
+      ],
+      "widthFactor": 6,
+      "facing": "east",
+      "cameraElevation": 35,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "east_authored"
+      ],
+      "pose": "static_seated_fossil_and_chair",
+      "sourceWork": "Alien (1979)",
+      "sourceUrls": [
+        "https://propstore.com/product/alien-1979/behind-the-scenes-photos-of-the-space-jockey/",
+        "https://www.sciencefictionarchives.com/en/collections/107/original-space-jockey-model-by-h-r-giger",
+        "https://images.propstore.com/41eedf6d1de90040ab5177e2480392d7.jpg",
+        "https://images.propstore.com/4683564637a6b6d6d66ce1cbe4d20045.jpg",
+        "https://assets.sciencefictionarchives.com/images/uploads/objectitemPicture/24/picture/208.jpg"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "The primary sources are photographed production stills of the1979 set-piece sold as Propstore stock117642. Their collage format and limited resolution constrain fine detail checks.",
+        "The Giger preproduction maquette documents the round platform and broad base only; its pale head and sculptural differences were not treated as definitive film appearance.",
+        "The historical dorsal image was inspected and remains unchanged; its top-down instrument points up despite east metadata. This new image independently reconstructs a right-facing elevated view and does not certify the old drawing.",
+        "Attempt1 was superseded after QA found a narrow cylindrical terminal cap. Attempt2 uses the flattened, softly triangular cap seen in the lower-left production photograph. Aperture count, exact spacing, final surface finish and subtle fossil proportions remain approximations.",
+        "Requested35-degree elevation is not measured. The circular platform anchor is a screen-derived ground-centre estimate; the existing3×3collision and112pixel draw width remain gameplay choices.",
+        "One static scenery prop, no mirroring, no animation or full film-set/topology certification. PNG returned by image_gen remains unchanged; generated review pending."
+      ],
+      "selectedAttemptId": "prop_space_jockey__three_quarter_east:2",
+      "drawWidth": 112
+    },
+    {
+      "id": "prop_hadley_uplink__three_quarter",
+      "subjectId": "prop_hadley_uplink",
+      "projection": "three-quarter",
+      "name": "Tour de liaison d’Hadley’s Hope — trois quarts",
+      "category": "prop",
+      "path": "assets/environment/individual_v155/prop_hadley_uplink__three_quarter.png",
+      "dimensions": [
+        1141,
+        1378
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        45,
+        21,
+        1084,
+        1347
+      ],
+      "alphaCounts": {
+        "zero": 828465,
+        "low1to31": 30372,
+        "atLeast32": 713461
+      },
+      "sha256": "36848b88f57afb3bba98841a729ffb73365b64e59b726cddc9c174d4772a1514",
+      "bytes": 1961491,
+      "anchor": [
+        0.5,
+        0.86
+      ],
+      "widthFactor": 6,
+      "facing": "south",
+      "cameraElevation": 35,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "fixed_south_authored"
+      ],
+      "pose": "static_uplink_tower",
+      "sourceWork": "Aliens (1986) production miniature",
+      "sourceUrls": [
+        "https://propstore.com/product/aliens-1986/lot-13-uplink-tower-model-miniature/",
+        "https://images.propstore.com/660940bd6ff9279bce0a991980fde734.jpg",
+        "https://images.propstore.com/db95f965f1add6f738a1f8c957f88ac9.jpg",
+        "https://images.propstore.com/355ea0b3ca4cdf4273b2faf2e9da5b66.jpg",
+        "https://images.propstore.com/f0bd2aee1422cd7b53cc4f6ce56ec003.jpg"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "Reconstruction fondée sur une maquette de tournage vieillie ; microdétails et usure interprétés.",
+        "Angle de caméra demandé, non calibré sur un modèle3D. Aucune référence zénithale directe pour le dessus.",
+        "Empreinte de collision conservée du plan de jeu ; hauteur et échelle diégétiques non certifiées.",
+        "Une pose statique par projection ; aucun pivot mécanique animé."
+      ],
+      "selectedAttemptId": "prop_hadley_uplink__three_quarter:1",
+      "drawWidth": 100
+    },
+    {
+      "id": "prop_hadley_uplink__topdown",
+      "subjectId": "prop_hadley_uplink",
+      "projection": "topdown",
+      "name": "Tour de liaison d’Hadley’s Hope — vue de dessus",
+      "category": "prop",
+      "path": "assets/environment/individual_v155/prop_hadley_uplink__topdown.png",
+      "dimensions": [
+        1380,
+        1140
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        41,
+        85,
+        1337,
+        1072
+      ],
+      "alphaCounts": {
+        "zero": 709092,
+        "low1to31": 41443,
+        "atLeast32": 822665
+      },
+      "sha256": "a3deb9d749f6f2f78c998358496e3cb2d3eeaee957bdf23b9bfdf3ad7226b2a8",
+      "bytes": 2213730,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "widthFactor": 6,
+      "facing": "south",
+      "cameraElevation": 90,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "fixed_south_authored"
+      ],
+      "pose": "static_uplink_tower",
+      "sourceWork": "Aliens (1986) production miniature",
+      "sourceUrls": [
+        "https://propstore.com/product/aliens-1986/lot-13-uplink-tower-model-miniature/",
+        "https://images.propstore.com/660940bd6ff9279bce0a991980fde734.jpg",
+        "https://images.propstore.com/db95f965f1add6f738a1f8c957f88ac9.jpg",
+        "https://images.propstore.com/355ea0b3ca4cdf4273b2faf2e9da5b66.jpg",
+        "https://images.propstore.com/f0bd2aee1422cd7b53cc4f6ce56ec003.jpg"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "Reconstruction fondée sur une maquette de tournage vieillie ; microdétails et usure interprétés.",
+        "Angle de caméra demandé, non calibré sur un modèle3D. Aucune référence zénithale directe pour le dessus.",
+        "Empreinte de collision conservée du plan de jeu ; hauteur et échelle diégétiques non certifiées.",
+        "Une pose statique par projection ; aucun pivot mécanique animé."
+      ],
+      "selectedAttemptId": "prop_hadley_uplink__topdown:2",
+      "drawWidth": 100
+    }
+  ],
+  "generationResults": [
+    {
+      "id": "fr_mantis_neca_2016",
+      "subjectId": "fr_mantis_neca_2016",
+      "projection": "topdown",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v155/fr_mantis_neca_2016.png"
+    },
+    {
+      "id": "fr_mantis_neca_2016__three_quarter_east",
+      "subjectId": "fr_mantis_neca_2016",
+      "projection": "three-quarter",
+      "status": "reused_unchanged_review_pending",
+      "path": "assets/enemies/individual_v155/fr_mantis_neca_2016__three_quarter_east.png"
+    },
+    {
+      "id": "vehicle_ud4l__three_quarter_east",
+      "subjectId": "vehicle_ud4l",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/vehicles/individual_v155/ud4l__three_quarter_east.png"
+    },
+    {
+      "id": "prop_space_jockey__three_quarter_east",
+      "subjectId": "prop_space_jockey",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/props/individual_v155/prop_space_jockey__three_quarter_east.png"
+    },
+    {
+      "id": "prop_hadley_uplink__three_quarter",
+      "subjectId": "prop_hadley_uplink",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/environment/individual_v155/prop_hadley_uplink__three_quarter.png"
+    },
+    {
+      "id": "prop_hadley_uplink__topdown",
+      "subjectId": "prop_hadley_uplink",
+      "projection": "topdown",
+      "status": "generated_review_pending",
+      "path": "assets/environment/individual_v155/prop_hadley_uplink__topdown.png"
+    }
+  ],
+  "generationJournal": "data/generation-individual-sprites-v155.json",
+  "aliasReuses": [],
+  "limitations": [
+    "Five newly selected PNGs and one historical generated PNG reused unchanged. Seven calls include two superseded outputs, not moderation refusals.",
+    "One new collector design in Archives; no film-canonical biological caste claim. All combat statistics are local adaptations.",
+    "Static authored views only. Historical Mantis oblique is not calibrated to the requested35-degree camera. No eight-direction set, animation cycle or certified1:1 conformity.",
+    "Existing public site is not deployed by this draft PR update."
+  ]
+}

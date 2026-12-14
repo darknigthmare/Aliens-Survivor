@@ -1,11 +1,22 @@
 // Distances use world metres. Speeds, handling and weapon values are expedition game rules.
 import {newMaintenance,validMaintenance,travelWear,impactVehicle,driveFactor,steeringFactor} from "./world-maintenance.mjs";
+import {contextProjection,drawUpright,groundScale} from "./mission-projection.mjs";
 export const VEHICLE_TYPES = Object.freeze({
   apc: {label:"APC M577", length:9.2, width:3.65, forward:33, reverse:8, acceleration:10, brake:18, turn:1.25, interval:.22, shotSpeed:86, damage:28},
   loader: {label:"Power Loader", length:2.4, width:1.9, forward:4.2, reverse:2, acceleration:5, brake:9, turn:2},
   dropship: {label:"UD-4L Cheyenne", length:25.2, width:10.4, forward:82, reverse:16, acceleration:22, brake:31, turn:.85, interval:.38, shotSpeed:114, damage:50}
 });
 export const LOADER_LOAD=Object.freeze({offset:1.62,radius:.7});
+// One authored, gear-retracted east view. Other headings and landed craft keep
+// the dorsal drawing; this is not an eight-direction or landing animation set.
+export const CHEYENNE_VIEW_V155=Object.freeze({
+  id:"vehicle_ud4l__three_quarter_east",
+  path:"assets/vehicles/individual_v155/ud4l__three_quarter_east.png",
+  anchor:Object.freeze([.503,.575]),
+  opaqueWidthFraction:(1490-55)/1536,
+  headingWindow:Math.PI/24,
+  visualStatus:"GENERATED_REVIEW_PENDING"
+});
 const TAU=2*Math.PI, BOARD_SPEED=.65;
 
 export function makeVehicle(def) {
@@ -236,6 +247,9 @@ export function loadVehicleArt() {
     im.src=new URL(`../assets/vehicles/expedition/${name}.png`,import.meta.url);
     art[name==="m577"?"apc":"dropship"]=im;
   }
+  const oblique=new Image();
+  oblique.src=new URL("../assets/vehicles/individual_v155/ud4l__three_quarter_east.png",import.meta.url);
+  art.dropshipThreeQuarter=oblique;
   return art;
 }
 
@@ -288,6 +302,10 @@ export function drawVehicle(ctx,v,art,operation) {
     return;
   }
   const k=VEHICLE_TYPES[v.kind], image=art[v.kind];
+  const oblique=art.dropshipThreeQuarter,projection=contextProjection(ctx);
+  const authored=v.kind==="dropship" && v.airborne && projection==="three-quarter" &&
+    Math.abs(Math.atan2(Math.sin(v.heading),Math.cos(v.heading)))<=CHEYENNE_VIEW_V155.headingWindow &&
+    oblique?.complete && oblique.naturalWidth && oblique.naturalHeight;
   ctx.save();
   ctx.translate(v.x,v.y);
   if (v.airborne) {
@@ -302,18 +320,35 @@ export function drawVehicle(ctx,v,art,operation) {
     }
     ctx.restore();
   }
-  ctx.rotate(v.heading);
-  if (v.airborne) {
+  const hoverLight=()=>{
     ctx.fillStyle="rgba(168,218,222,.46)";
     for (const side of [-1,1]) {
       ctx.beginPath(); ctx.ellipse(-k.length*.07,side*k.width*.34,1.1,.45,0,0,Math.PI*2);ctx.fill();
     }
-  }
-  if (image?.complete && image.naturalWidth) {
-    ctx.drawImage(image,-k.length/2,-k.width/2,k.length,k.width);
+  };
+  if(authored){
+    // Shadows and hover lights remain on the physical ground plane. The
+    // authored hull keeps its height instead of being squashed a second time.
+    ctx.save();ctx.rotate(v.heading);hoverLight();ctx.restore();
+    drawUpright(ctx,0,0,()=>{
+      ctx.save();
+      ctx.rotate(Math.atan2(Math.sin(v.heading)*groundScale(projection),Math.cos(v.heading)));
+      const width=k.length/CHEYENNE_VIEW_V155.opaqueWidthFraction;
+      const height=width*oblique.naturalHeight/oblique.naturalWidth;
+      ctx.drawImage(oblique,-CHEYENNE_VIEW_V155.anchor[0]*width,-CHEYENNE_VIEW_V155.anchor[1]*height,width,height);
+      ctx.restore();
+    });
+    // The existing muzzle flash still follows the physical heading.
+    ctx.rotate(v.heading);
   } else {
-    ctx.fillStyle="#7a8178";ctx.fillRect(-k.length/2,-k.width/2,k.length,k.width);
-    ctx.fillStyle="#aebabb";ctx.fillRect(k.length*.24,-k.width*.3,k.length*.13,k.width*.6);
+    ctx.rotate(v.heading);
+    if(v.airborne)hoverLight();
+    if (image?.complete && image.naturalWidth) {
+      ctx.drawImage(image,-k.length/2,-k.width/2,k.length,k.width);
+    } else {
+      ctx.fillStyle="#7a8178";ctx.fillRect(-k.length/2,-k.width/2,k.length,k.width);
+      ctx.fillStyle="#aebabb";ctx.fillRect(k.length*.24,-k.width*.3,k.length*.13,k.width*.6);
+    }
   }
   if (v.flash>0) {
     const side=v.kind==="apc"?k.width*.14:0;

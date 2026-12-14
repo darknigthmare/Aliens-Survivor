@@ -46,6 +46,7 @@ import {montageTient,montagesTenus,appliquerMontage} from "./montages-v143.mjs";
 import {LOT3_ARMES_DEFS,lot3ArchiveType,lot3PnjCreate,lot3PnjStep,lot3PnjExtract,lot3PnjLure} from "./contenu-lot3-v142.mjs";
 import {LOT4_ARMES_DEFS,lot4ArchiveType,lot4PosteCreate,lot4PosteStep} from "./contenu-lot4-v143.mjs";
 import {isV148Titan,v148ArchiveType,v148BossType,v148CanSpawn} from "./contenu-v148.mjs";
+import {v155ArchiveType,v155CanSpawn} from "./contenu-v155.mjs";
 import {survieV143Creer,butinImpact,survieV143Step} from "./survie-butin-v143.mjs"; // v1.43 : casiers à butin, purge létale, mitraillage
 import {genre2Creer,genre2Step,genre2Choix} from "./survie-genre2-v143.mjs";import {courteHorloge,courteTick,courteHeure} from "./survie-courte-v143.mjs"; // v1.43, second lot : Survie de 15 minutes, lieux nommés, largage payant
 import {terrainCreer,terrainMurs,terrainApproche,terrainMort,terrainImpact,terrainStep,boucheSoudee} from "./terrain-v144.mjs"; // v1.44 : terrain utilisable (bible 181 §5)
@@ -526,6 +527,7 @@ export function initialSpitterMotion(enemy,player) {
 }
 export function addEnemy(s,type,x,y){
   if (!v148CanSpawn(s,type)) return null;
+  if (!v155CanSpawn(s,type)) return null;
   if (type==="drone" && s.missionId!=="mission_salvage") return null;
   if ((type==="working_joe") !== (s.missionId===SEEGSON_MISSION)) return null;
   if (type==="queen" && (!isQueenSite(s.missionId) || s.bossSpawned)) return null;
@@ -1884,7 +1886,7 @@ export function step(s,input={}){
     let archiveRolls=null;
     const kind=isFilmSurvival(s.missionId)?filmType(s.missionId,seconds,roll,eggsLive,eggCap(seconds,longRun)):
       singleContinuity(s.missionId)?f86Type(seconds,roll,eggsLive,alarm,longRun):
-      archiveRoll<.3?v148ArchiveType(s.missionId,...(archiveRolls=[random(s),random(s)]),seconds)??lot2ArchiveType(s.missionId,...archiveRolls,seconds)??lot3ArchiveType(s.missionId,...archiveRolls,seconds)??lot4ArchiveType(s.missionId,...archiveRolls,seconds)??archiveRosterType(...archiveRolls,seconds):type; // named profiles and later lots reuse the same two draws
+      archiveRoll<.3?v148ArchiveType(s.missionId,...(archiveRolls=[random(s),random(s)]),seconds)??v155ArchiveType(s.missionId,...archiveRolls,seconds)??lot2ArchiveType(s.missionId,...archiveRolls,seconds)??lot3ArchiveType(s.missionId,...archiveRolls,seconds)??lot4ArchiveType(s.missionId,...archiveRolls,seconds)??archiveRosterType(...archiveRolls,seconds):type; // named profiles and later lots reuse the same two draws
     // BL-LORE-22 : dans les Archives (cadre « Simulation »), une part des tirages du registre fait naître une
     // escouade de faction humaine (archetypes-v142.mjs). Mêmes deux tirages : la suite aléatoire est inchangée.
     const squad=archiveRolls?factionSquadFor(s.missionId,archiveRolls[0],archiveRolls[1]):null;

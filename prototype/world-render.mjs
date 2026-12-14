@@ -44,6 +44,7 @@ import {WEAPON_DEFS} from "./core.mjs";
 import {drawVehicle,loadVehicleArt,VEHICLE_TYPES} from "./world-vehicles.mjs";
 import {loadMarineSprites,drawMarine} from "./marine.mjs";
 import {drawLoaderStrike} from "./world-loader-combat.mjs";
+import {isHadleyUplink,uplinkVisible,uplinkReady,drawHadleyUplink} from "./world-uplink-v155.mjs";
 
 function image(url){const im=new Image();im.src=url;return im;}
 export function loadWorldArt(firstWorld){
@@ -142,7 +143,8 @@ export function sceneryFor(zone,c){
   const region={x:c.x-52,y:c.y-52,w:c.w+104,h:c.h+104};
   const next={x:c.x-16,y:c.y-16,right:c.x+c.w+16,bottom:c.y+c.h+16,
     count:zone.props.length+zone.walls.length,
-    props:zone.props.filter(p=>visible(p.x,p.y,p.w,p.h,region)),
+    props:zone.props.filter(p=>visible(p.x,p.y,p.w,p.h,region)||
+      (isHadleyUplink(p)&&uplinkVisible(p,region,"three-quarter"))),
     walls:zone.walls.filter(([x,y,w,h])=>visible(x+w/2,y+h/2,w,h,region))};
   neighborhoods.set(zone,next);
   return next;
@@ -321,9 +323,15 @@ export function drawScene(ctx,width,height,world,s,art,destination){
     roadLayer(ctx,scenery,art,s,c);
   }
   if(sky&&zone.exterior)drawWetGround(ctx,scenery,c,sky);
+  const uplink=scenery.props.find(isHadleyUplink);
+  const illustratedUplink=uplink&&uplinkReady(uplink,contextProjection(ctx))?uplink:null;
   for(const rect of scenery.walls){
     if(zone.scenicWalls?.has(rect))continue;
     const [x,y,w,h]=rect;
+    // The dedicated transparent tower replaces only this wall's generic paint.
+    // Keep the solid rectangle in the world for collisions and the chart.
+    if(illustratedUplink&&x===illustratedUplink.x-illustratedUplink.w/2&&y===illustratedUplink.y-illustratedUplink.h/2&&
+      w===illustratedUplink.w&&h===illustratedUplink.h)continue;
     if(!visible(x+w/2,y+h/2,w,h,c))continue;
     ctx.fillStyle=zone.exterior?"#34403f":alien?"#151a18":"#1c2a2d";ctx.fillRect(x,y,w,h);
     if(zone.theme==="hive" && ready(art.hive?.resin_floor)){
@@ -353,7 +361,18 @@ export function drawScene(ctx,width,height,world,s,art,destination){
         drawHiveModule(ctx,art.hive,piece.kind,piece.x,piece.y,piece.width,piece.angle||0);
     }
   }
+  const elevatedScenery=[];
   for(const p of scenery.props){
+    if(isHadleyUplink(p)){
+      const projection=contextProjection(ctx);
+      if(!uplinkVisible(p,c,projection))continue;
+      if(projection==="three-quarter"&&uplinkReady(p,projection)){
+        elevatedScenery.push({y:p.y+p.h/2,draw:()=>drawHadleyUplink(ctx,p)});
+        continue;
+      }
+      if(drawHadleyUplink(ctx,p))continue;
+      // The existing roof remains visible while the dedicated image loads.
+    }
     if(zone.theme==="hive" && p.kind==="rib" && ready(art.hive?.resin_column)){
       if(!visible(p.x,p.y,p.w,p.h,c))continue;
       // Repeat full pieces inside the existing solid rectangle. Their artwork
@@ -428,7 +447,7 @@ export function drawScene(ctx,width,height,world,s,art,destination){
   if(sky&&s.pack?.warning?.zone===s.zone)drawVentWarning(ctx,s.pack.warning,c,sky);
   // The cutaway scenery is painted on its ground footprint. Bodies and vehicles
   // are sorted separately by support point, never by the end of a long tail.
-  const actorPaints=[],oblique=contextProjection(ctx)==="three-quarter";
+  const actorPaints=[...elevatedScenery],oblique=contextProjection(ctx)==="three-quarter";
   const paintActor=(y,draw)=>oblique?actorPaints.push({y,draw}):draw();
   const drawContact=(e,i)=>{if(e.hp>0&&e.zone===s.zone&&e.hunt?.phase!=="attached"&&visible(e.x,e.y,12,12/c.verticalScale,c))paintActor(e.y,()=>enemy(ctx,e,s,art,i));};
   s.enemies.forEach(drawContact);

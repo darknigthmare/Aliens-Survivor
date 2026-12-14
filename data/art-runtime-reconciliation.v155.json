@@ -1,0 +1,30 @@
+{
+  "version": "1.55",
+  "baseCommit": "3cdc34ec128b1d8c86dfe85dac1aa38aabbeaae9",
+  "scope": "Five new selected views plus one unchanged historical Mantis pose; new collector identity restricted to Archives; all historical assets retained.",
+  "previousReconciliation": {
+    "path": "data/art-runtime-reconciliation.v154.json",
+    "sha256": "fc453faab0c92b93c8c1996eab4c92d835324e775659f4c0e2d6a3b21bf61fa8",
+    "totalPngCount": 754
+  },
+  "individualManifest": {
+    "path": "data/individual-sprites-v155.json",
+    "sha256": "b678208e4f5e58817bb2adabc0a8dec83e1a716f1a5af30ada74c86afc7e2ef8",
+    "entryCount": 6,
+    "uniquePathCount": 6
+  },
+  "newRuntimePngCount": 6,
+  "totalPngCount": 760,
+  "topdownExportCount": 2,
+  "threeQuarterExportCount": 4,
+  "aliasReuseCount": 0,
+  "subjectsInBatch": [
+    "fr_mantis_neca_2016",
+    "prop_hadley_uplink",
+    "prop_space_jockey",
+    "vehicle_ud4l"
+  ],
+  "remainingPlannedExportIds": [],
+  "completeAnimationCyclesAdded": 0,
+  "certified1to1Assets": 0
+}

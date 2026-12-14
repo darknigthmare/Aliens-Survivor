@@ -1450,7 +1450,8 @@ function frame(now){
      destinations();note(worded("Plan d’Opérations transmis. Coordonnées enregistrées."));persist();
    }
  }else {acc=0;pacing.suspend();}
- fieldBed(live,getZone(world,s.zone).exterior,world.id==="renaissance"?"renaissanceAir":getZone(world,s.zone).airWells?"aurigaFlooded":undefined);
+ fieldBed(live,getZone(world,s.zone).exterior,world.id==="renaissance"?"renaissanceAir":getZone(world,s.zone).airWells?"aurigaFlooded":undefined,
+   (world.site??world.id)==="hadley"?"hadleyWind":"wind");
  // A suspended world only needs an occasional repaint for resizing and pending textures.
  if(!document.hidden && (live || now-lastPaint>=350)){
    const [context,w,h]=size(screen);camera=drawScene(context,w,h,world,s,art,direction());dessinerMondeQuartiers(context,camera,world,s,w,h);lastPaint=now;
