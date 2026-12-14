@@ -1,5 +1,9 @@
 # 05 — Roadmap, backlog, audit et définition de livraison
 
+## Suivi V1.59 — 14 décembre 2026
+
+Le [lot V159](196_V159_AURIGA_ET_DIRECTIONS.md) ajoute deux PNG du soldat de l’Auriga : dorsal au costume corrigé et flanc ouest trois quarts. Le rendu choisit un flanc réellement dessiné selon le cap, sans miroir ; l’image ouest indisponible conserve le secours tactique. Les deux hauteurs obliques sont harmonisées. La couverture reste **33 identités d’ennemis sur 93**, avec **60 vues trois quarts manquantes**. Sniper FTE et Working Joe de protection restent différés après recherche, sans génération. Les autres directions, les cycles, les armes séparées, la fidélité artistique et les essais sur appareils restent ouverts. Livraison suivie dans la même PR #121.
+
 ## Suivi V1.58 — 14 décembre 2026
 
 Le [lot V158](195_V158_TENUES_ET_AURIGA.md) ajoute trois PNG pour quatre entrées : Call vue du dessus partagée avec sa copie, technicien caméra vu du dessus et soldat de l’Auriga en trois quarts. Les trois dorsales actives utilisent leurs costumes récents et des dimensions d’affichage contrôlées ; le chargement du héros et le retour de projection dans l’atelier suivent la vue actuelle. Les exports historiques restent consultables. L’audit courant confirme **33 identités d’ennemis sur 93** couvertes et **60 vues trois quarts manquantes**. David demeure différé pour manque de références de sa tenue en cape. Les poses restent statiques ; prise du pistolet, dorsal Auriga, autres directions, cycles et essais sur appareils restent ouverts. La livraison se suit dans la PR #121.

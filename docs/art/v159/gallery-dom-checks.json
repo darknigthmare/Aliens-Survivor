@@ -1,0 +1,261 @@
+{
+  "version": 159,
+  "method": "Actual galerie-individuels.mjs, DOM interface fixture and native Canvas with real local PNG decoding",
+  "scope": "Both retained V159 PNGs at 620 and 350 pixels; corrected Auriga dorsal and explicitly selected authored west flank, category/batch/projection controls, east default retained, return to the current dorsal, explicit V145 access, actual mission links, dimensions, dorsal rotation and native preview rendering. No browser layout, HTTP/network or CSS validation.",
+  "selectedIds": [
+    "fr_f97_auriga_soldier__topdown_v159",
+    "fr_f97_auriga_soldier__three_quarter_west"
+  ],
+  "assetAccounting": {
+    "catalogEntriesAdded": 2,
+    "newPngs": 2,
+    "sameBatchAliases": 0,
+    "historicalReuses": 0,
+    "newPaths": [
+      "assets/enemies/individual_v159/fr_f97_auriga_soldier__three_quarter_west.png",
+      "assets/enemies/individual_v159/fr_f97_auriga_soldier__topdown.png"
+    ]
+  },
+  "catalog": "211 entrées · 198 fichiers · 168 sujets",
+  "activeReplacements": [
+    {
+      "subjectId": "fr_f97_auriga_soldier",
+      "previous": "fr_f97_auriga_soldier",
+      "active": "fr_f97_auriga_soldier__topdown_v159"
+    }
+  ],
+  "directionalInspection": {
+    "id": "fr_f97_auriga_soldier__three_quarter_west",
+    "genericDefaultId": "fr_f97_auriga_soldier__three_quarter_east",
+    "projectionDefault": false,
+    "explicitlySelected": true,
+    "filterSelections": [
+      {
+        "control": "batch",
+        "value": "all",
+        "selectedId": "fr_f97_auriga_soldier__three_quarter_west"
+      },
+      {
+        "control": "view-filter",
+        "value": "all",
+        "selectedId": "fr_f97_auriga_soldier__three_quarter_west"
+      },
+      {
+        "control": "category",
+        "value": "enemy",
+        "selectedId": "fr_f97_auriga_soldier__three_quarter_west"
+      },
+      {
+        "control": "view-filter",
+        "value": "three-quarter",
+        "selectedId": "fr_f97_auriga_soldier__three_quarter_west"
+      }
+    ]
+  },
+  "results": [
+    {
+      "id": "fr_f97_auriga_soldier__topdown_v159",
+      "width": 620,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "path": "assets/enemies/individual_v159/fr_f97_auriga_soldier__topdown.png",
+      "projection": "topdown",
+      "facing": "east",
+      "projectionDefault": true,
+      "sameBatchAlias": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×6",
+      "headingLabel": "0°",
+      "headingDisabled": false,
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "180°",
+          "disabled": false,
+          "renderChanged": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Les orientations affichées proviennent d’une seule image.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=topdown",
+          "note": "Rencontres aléatoires dès 5 min 00. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "fr_f97_auriga_soldier__three_quarter_west",
+      "width": 620,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "path": "assets/enemies/individual_v159/fr_f97_auriga_soldier__three_quarter_west.png",
+      "projection": "three-quarter",
+      "facing": "west",
+      "projectionDefault": false,
+      "sameBatchAlias": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.17",
+      "headingLabel": "Pose dessinée · ouest",
+      "headingDisabled": true,
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · ouest",
+          "disabled": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Une pose latérale dessinée, sans direction nord/sud ni marche complète.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Rencontres aléatoires dès 5 min 00. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "fr_f97_auriga_soldier__topdown_v159",
+      "width": 350,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "path": "assets/enemies/individual_v159/fr_f97_auriga_soldier__topdown.png",
+      "projection": "topdown",
+      "facing": "east",
+      "projectionDefault": true,
+      "sameBatchAlias": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×6",
+      "headingLabel": "0°",
+      "headingDisabled": false,
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "180°",
+          "disabled": false,
+          "renderChanged": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Les orientations affichées proviennent d’une seule image.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=topdown",
+          "note": "Rencontres aléatoires dès 5 min 00. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "fr_f97_auriga_soldier__three_quarter_west",
+      "width": 350,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "path": "assets/enemies/individual_v159/fr_f97_auriga_soldier__three_quarter_west.png",
+      "projection": "three-quarter",
+      "facing": "west",
+      "projectionDefault": false,
+      "sameBatchAlias": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×3.94",
+      "headingLabel": "Pose dessinée · ouest",
+      "headingDisabled": true,
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · ouest",
+          "disabled": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Une pose latérale dessinée, sans direction nord/sud ni marche complète.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Rencontres aléatoires dès 5 min 00. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    }
+  ],
+  "batchFilters": [
+    {
+      "batch": "159",
+      "projection": "topdown",
+      "selectedIds": [
+        "fr_f97_auriga_soldier__topdown_v159"
+      ]
+    },
+    {
+      "batch": "159",
+      "projection": "three-quarter",
+      "selectedIds": [
+        "fr_f97_auriga_soldier__three_quarter_west"
+      ]
+    }
+  ],
+  "emptyFilter": {
+    "tested": true,
+    "category": "hero",
+    "clearsOldLink": true
+  },
+  "sameSubjectSwitch": [
+    {
+      "tested": true,
+      "subject": "fr_f97_auriga_soldier",
+      "from": "fr_f97_auriga_soldier__topdown_v159",
+      "to": "fr_f97_auriga_soldier__three_quarter_east",
+      "backTo": "fr_f97_auriga_soldier__topdown_v159",
+      "activeOnReturn": true
+    }
+  ],
+  "historicalAccess": [
+    {
+      "id": "fr_f97_auriga_soldier",
+      "path": "assets/characters/individual_v145/fr_f97_auriga_soldier.png",
+      "sha256": "b09ab066ce2857ee0e2def1bd39d1ed1915921e9d07fb7a1bbec3328a951de64",
+      "explicitSelectionPreserved": true,
+      "runtimeNotice": "Vue historique conservée ; la mission utilise la tenue actuelle."
+    }
+  ],
+  "missingView": {
+    "tested": false,
+    "reason": "Every retained V159 subject has both runtime views; no unrelated subject substituted."
+  },
+  "profileFixture": "Valid synthetic local profile with seven chapter victories; read-only storage fixture, no real save accessed.",
+  "browserStatus": "NOT_RUN: this script does not use a browser. Native Canvas/DOM checks do not certify browser layout or gameplay.",
+  "previews": [
+    {
+      "width": 620,
+      "boardDimensions": [
+        1280,
+        564
+      ],
+      "filename": "gallery-oblique.png"
+    },
+    {
+      "width": 350,
+      "boardDimensions": [
+        740,
+        564
+      ],
+      "filename": "gallery-oblique-narrow.png"
+    }
+  ],
+  "visualInspectionStatus": "Manual inspection is separate from this automated report.",
+  "passed": true
+}

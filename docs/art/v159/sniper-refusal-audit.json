@@ -1,0 +1,309 @@
+{
+  "subjectId": "fr_fte_synth_sniper",
+  "sourceWork": "G21",
+  "baseCommit": "419c256e77d8151e978dd813167cb2fc5f29027c",
+  "localBlockedSubjectCount": 58,
+  "localBlockedSubjects": [
+    "fr_acm_facehugger",
+    "fr_acm_soldier",
+    "fr_big_chap",
+    "fr_boiler",
+    "fr_burster",
+    "fr_c17_chestburster",
+    "fr_c17_facehugger",
+    "fr_cloned_queen",
+    "fr_crusher",
+    "fr_dd_charger",
+    "fr_dd_chestburster",
+    "fr_dd_crusher",
+    "fr_dd_drone",
+    "fr_dd_facehugger",
+    "fr_dd_praetorian",
+    "fr_dd_queen",
+    "fr_dd_runner",
+    "fr_dd_titan",
+    "fr_dd_warrior",
+    "fr_deacon",
+    "fr_engineer",
+    "fr_f24_chestburster",
+    "fr_f79_chestburster",
+    "fr_f92_young_runner",
+    "fr_fte_drone",
+    "fr_fte_runner",
+    "fr_fte_spitter",
+    "fr_fte_warrior",
+    "fr_hammerpede",
+    "fr_isolation_drone",
+    "fr_lurker",
+    "fr_newborn",
+    "fr_praetorian",
+    "fr_protomorph",
+    "fr_prowler",
+    "fr_raven",
+    "fr_red_warrior",
+    "fr_resurrection_warrior",
+    "fr_romulus_warrior",
+    "fr_runner",
+    "weapon_88mod4",
+    "weapon_auriga_flamethrower",
+    "weapon_auriga_rifle",
+    "weapon_combat_knife",
+    "weapon_covenant_rifle",
+    "weapon_johner_gun",
+    "weapon_m240",
+    "weapon_m37a2",
+    "weapon_m42a",
+    "weapon_m42a3",
+    "weapon_m4ra",
+    "weapon_mk221",
+    "weapon_molotov",
+    "weapon_nostromo_incinerator",
+    "weapon_pipe_bomb",
+    "weapon_pistol",
+    "weapon_prometheus_flamethrower",
+    "weapon_sevastopol_shotgun"
+  ],
+  "centralBlockedSubjectCount": 15,
+  "centralSubjects": [
+    {
+      "category": "castes",
+      "subject": "big-chap",
+      "workOrVariant": "alien-1979"
+    },
+    {
+      "category": "castes",
+      "subject": "runner",
+      "workOrVariant": "alien-3-1992"
+    },
+    {
+      "category": "castes",
+      "subject": "warrior",
+      "workOrVariant": "aliens-1986"
+    },
+    {
+      "category": "castes",
+      "subject": "xenomorph",
+      "workOrVariant": "alien-covenant-2017"
+    },
+    {
+      "category": "castes",
+      "subject": "xenomorph",
+      "workOrVariant": "alien-isolation-2014"
+    },
+    {
+      "category": "castes",
+      "subject": "deacon",
+      "workOrVariant": "prometheus-2012"
+    },
+    {
+      "category": "castes",
+      "subject": "praetorian",
+      "workOrVariant": "aliens-dark-descent-2023"
+    },
+    {
+      "category": "castes",
+      "subject": "scorched",
+      "workOrVariant": "alien-romulus-2024"
+    },
+    {
+      "category": "castes",
+      "subject": "prowler",
+      "workOrVariant": "aliens-fireteam-elite-2021"
+    },
+    {
+      "category": "castes",
+      "subject": "razor-claws",
+      "workOrVariant": "avp-1994-neca-movie-deco"
+    },
+    {
+      "category": "castes",
+      "subject": "arachnoid",
+      "workOrVariant": "avp-1994-neca-arcade-appearance"
+    },
+    {
+      "category": "castes",
+      "subject": "scorpion-alien",
+      "workOrVariant": "kenner-tribute-neca-series-13-2019"
+    },
+    {
+      "category": "weapons-equipment",
+      "subject": "m240-incinerator",
+      "workOrVariant": "aliens-1986"
+    },
+    {
+      "category": "weapons-equipment",
+      "subject": "m56-smartgun",
+      "workOrVariant": "aliens-1986-restored-prop"
+    },
+    {
+      "category": "castes",
+      "subject": "gorilla-alien",
+      "workOrVariant": "kenner-tribute-neca-series-10-2016"
+    }
+  ],
+  "centralSourceCommit": "b7aad70211333c4d71859cd3adf5756eae706e8f",
+  "countPolicy": "Local and central overlap; never add these counts. Check identity and source-specific aliases, not just string ID.",
+  "exactIdBlocked": false,
+  "relatedLocalMatches": [],
+  "relatedCentralMatches": [],
+  "files": [
+    {
+      "path": "data/sprite-production-gaps.v122.json",
+      "sha256": "05b74125ebc5a7a54c7d00c05a5c5dbebdd40752c4d23d23bca1ab5197512c7e"
+    },
+    {
+      "path": "data/individual-sprite-coverage-v145.json",
+      "sha256": "3f56e5dcb62bf3e4bdfa8a76838896b76dcc77a79b4c7a2937fa42bd5fb4730c"
+    },
+    {
+      "path": "data/big-chap-art.v128.json",
+      "sha256": "f3066adfb1147f40b262e6ca170362f0a8075e23a10645713df89bde227e425a"
+    },
+    {
+      "path": "data/runner-art.v128.json",
+      "sha256": "f1b7c1f9b7383a4c54911aafe3602cb23a3433f4917c789fb4e958de67cabe89"
+    },
+    {
+      "path": "data/protomorph-art.v128.json",
+      "sha256": "740f06eebe704d44a54d380dcb3d9bec29dad65c98ba93fd6ea3dce2f6748fca"
+    },
+    {
+      "path": "data/stompy-art.v128.json",
+      "sha256": "f176c7959d8895f41f2ec0a5d92ff3a641d839bfd9f540fba37e6b3b5955c339"
+    },
+    {
+      "path": "data/generation-individual-sprites-v146.json",
+      "sha256": "2a429dfa6a9b1b6d6dd58bdda0182548622de7bb82f119c82044b4818b515222"
+    },
+    {
+      "path": "data/generation-individual-sprites-v147.json",
+      "sha256": "264d2414d0835a91b1d613273f7644343842b9bab47f537f0aef9f80c0ea5d4d"
+    },
+    {
+      "path": "data/generation-individual-sprites-v148.json",
+      "sha256": "88b2b0bda6663b6325faa0aa90e088d9e69eb65dfa5d49b3916e00fee5ebf793"
+    },
+    {
+      "path": "data/generation-individual-sprites-v149.json",
+      "sha256": "26da382f33669b6f8e29044c4fca14ab9818a7aec58b5d661d9ae914fc9b2c7d"
+    },
+    {
+      "path": "data/generation-individual-sprites-v150.json",
+      "sha256": "34d9e75dea8dd2ac3ef56e88ab09a25dcffbcc9dc5349f06a166ac8b138980f8"
+    },
+    {
+      "path": "data/generation-individual-sprites-v151.json",
+      "sha256": "c1b37d13582cb1e754011621da816bde4161c9a0a8139a32087c16b5a35f1f0b"
+    },
+    {
+      "path": "data/generation-individual-sprites-v152.json",
+      "sha256": "8ad9dcc5ad9316c61ce496103817f632de137c95be9bf8edfaedd62b112e0f2a"
+    },
+    {
+      "path": "data/generation-individual-sprites-v153.json",
+      "sha256": "90345f37327ec9d40c1a146cf6e45c1dbf606012772e20895f979d0fb531dd6e"
+    },
+    {
+      "path": "data/generation-individual-sprites-v154.json",
+      "sha256": "657bfb4f18aea09ef53ff9212fcfb18460e4345d2ba97869f99d93b6f0d78bcc"
+    },
+    {
+      "path": "data/generation-individual-sprites-v155.json",
+      "sha256": "bd801ea4ef7b95b07d47e4669c4733de1e2de233d80fa713b2397adc5aaa8251"
+    },
+    {
+      "path": "data/generation-individual-sprites-v156.json",
+      "sha256": "fb2ca6a20d5e083177767f8793b4a5c9075f6cfb736deb4a7bb648a4277d4127"
+    },
+    {
+      "path": "data/generation-individual-sprites-v157.json",
+      "sha256": "f256ee2eaba737e587290c463eb658dadd33f515e26e5b21a94a4900705bd5aa"
+    },
+    {
+      "path": "data/generation-individual-sprites-v158.json",
+      "sha256": "97c2ffa91832a038d4bec7c57146add2b9e7e0f71142f61d1719dd89548160bf"
+    },
+    {
+      "path": "data/alien-base-blocked-subjects.v155.json",
+      "sha256": "2bc45528b3a1007eb09a7fcc2ac515fa6c89053619a3e3c719c11e8de724771a"
+    }
+  ],
+  "widerLocalRefusalFileScan": [
+    {
+      "path": "data/individual-sprites-v147.json",
+      "sha256": "32c358a6b53afa439e29697a7c3524860c98dd75748d17be421996fd1cfd75ca",
+      "sniperStringPresent": false
+    },
+    {
+      "path": "data/runner-art.v128.json",
+      "sha256": "f1b7c1f9b7383a4c54911aafe3602cb23a3433f4917c789fb4e958de67cabe89",
+      "sniperStringPresent": false
+    },
+    {
+      "path": "data/individual-sprite-coverage-v145.json",
+      "sha256": "3f56e5dcb62bf3e4bdfa8a76838896b76dcc77a79b4c7a2937fa42bd5fb4730c",
+      "sniperStringPresent": true
+    },
+    {
+      "path": "data/big-chap-art.v128.json",
+      "sha256": "f3066adfb1147f40b262e6ca170362f0a8075e23a10645713df89bde227e425a",
+      "sniperStringPresent": false
+    },
+    {
+      "path": "data/generation-individual-sprites-v147.json",
+      "sha256": "264d2414d0835a91b1d613273f7644343842b9bab47f537f0aef9f80c0ea5d4d",
+      "sniperStringPresent": false
+    },
+    {
+      "path": "data/content-named-profiles.v148.json",
+      "sha256": "bda6f8b6bbadae74cb2883c23637ea66fc5ef9d5f7dfca5a91adbdffeba61083",
+      "sniperStringPresent": false
+    },
+    {
+      "path": "data/generation-individual-sprites-v146.json",
+      "sha256": "2a429dfa6a9b1b6d6dd58bdda0182548622de7bb82f119c82044b4818b515222",
+      "sniperStringPresent": false
+    },
+    {
+      "path": "data/individual-sprites-v146.json",
+      "sha256": "6a7480de385fa78e31899927032aee81af0ab4d6f42b1c55ae163078541c65da",
+      "sniperStringPresent": false
+    },
+    {
+      "path": "data/stompy-art.v128.json",
+      "sha256": "f176c7959d8895f41f2ec0a5d92ff3a641d839bfd9f540fba37e6b3b5955c339",
+      "sniperStringPresent": false
+    },
+    {
+      "path": "data/alien-base-blocked-subjects.v155.json",
+      "sha256": "2bc45528b3a1007eb09a7fcc2ac515fa6c89053619a3e3c719c11e8de724771a",
+      "sniperStringPresent": false
+    },
+    {
+      "path": "data/protomorph-art.v128.json",
+      "sha256": "740f06eebe704d44a54d380dcb3d9bec29dad65c98ba93fd6ea3dce2f6748fca",
+      "sniperStringPresent": false
+    },
+    {
+      "path": "data/sprite-production-gaps.v122.json",
+      "sha256": "05b74125ebc5a7a54c7d00c05a5c5dbebdd40752c4d23d23bca1ab5197512c7e",
+      "sniperStringPresent": false
+    },
+    {
+      "path": "data/generation-individual-sprites-v149.json",
+      "sha256": "26da382f33669b6f8e29044c4fca14ab9818a7aec58b5d661d9ae914fc9b2c7d",
+      "sniperStringPresent": false
+    },
+    {
+      "path": "data/generation-individual-sprites-v148.json",
+      "sha256": "88b2b0bda6663b6325faa0aa90e088d9e69eb65dfa5d49b3916e00fee5ebf793",
+      "sniperStringPresent": false
+    },
+    {
+      "path": "data/generation-individual-sprites-v151.json",
+      "sha256": "c1b37d13582cb1e754011621da816bde4161c9a0a8139a32087c16b5a35f1f0b",
+      "sniperStringPresent": false
+    }
+  ],
+  "aliasReview": "Reviewed exact source-specific identity: fr_fte_synth_sniper, Synth Sniper, Combat Synth Sniper, Synthétique de combat tireur d’élite (G21 / Aliens Fireteam Elite2021). No subject-level alias refusal found. Player rifle models such as weapon_m42a3 remain blocked and are not assumed as this enemy weapon."
+}

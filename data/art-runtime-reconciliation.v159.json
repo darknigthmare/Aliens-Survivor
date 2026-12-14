@@ -1,0 +1,39 @@
+{
+  "version": "1.59",
+  "baseCommit": "419c256e77d8151e978dd813167cb2fc5f29027c",
+  "scope": "Corrected Auriga overhead costume and separately authored west three-quarter view; explicit asymmetric-character heading selection with retained east default and tactical loading fallback. Sniper FTE and Hazard Joe reference-only reviews remain deferred.",
+  "previousReconciliation": {
+    "path": "data/art-runtime-reconciliation.v158.json",
+    "sha256": "5d14727f49c4b0c29dd5b2ebf5e6427ac0539c00e83107332f14aa1845d04a91",
+    "totalPngCount": 774
+  },
+  "individualManifest": {
+    "path": "data/individual-sprites-v159.json",
+    "sha256": "5892ae2d5e3170fdce53f30b6a45e44af40b4b1956dd684b66d51325d2799421",
+    "entryCount": 2,
+    "uniquePathCount": 2
+  },
+  "newRuntimePngCount": 2,
+  "totalPngCount": 776,
+  "topdownExportCount": 1,
+  "threeQuarterExportCount": 1,
+  "aliasReuseCount": 0,
+  "subjectsInBatch": [
+    "fr_f97_auriga_soldier"
+  ],
+  "supersededDefaultViews": [
+    {
+      "subjectId": "fr_f97_auriga_soldier",
+      "projection": "topdown",
+      "oldId": "fr_f97_auriga_soldier",
+      "newId": "fr_f97_auriga_soldier__topdown_v159",
+      "historicalPngRetained": true
+    }
+  ],
+  "remainingPlannedExportIds": [
+    "fr_fte_synth_sniper__three_quarter_east",
+    "fr_joe_hazard__three_quarter_east"
+  ],
+  "completeAnimationCyclesAdded": 0,
+  "certified1to1Assets": 0
+}

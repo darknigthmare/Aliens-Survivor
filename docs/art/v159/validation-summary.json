@@ -1,0 +1,220 @@
+{
+  "version": 159,
+  "date": "2026-12-14",
+  "dateTimezone": "Europe/Paris",
+  "baseCommit": "419c256e77d8151e978dd813167cb2fc5f29027c",
+  "status": "passed",
+  "scope": "Corrected Auriga overhead costume and separately authored west three-quarter view; explicit asymmetric-character heading selection with retained east default and tactical loading fallback. Sniper FTE and Hazard Joe reference-only reviews remain deferred.",
+  "generation": {
+    "toolCalls": 4,
+    "generatedOutputs": 4,
+    "technicalFailures": 0,
+    "blockedOutputs": 0,
+    "newSelectedPngs": 2,
+    "sameBatchAliasReuses": 0,
+    "catalogEntriesAdded": 2,
+    "notSelectedAfterQa": 2,
+    "deferredWithoutGeneration": 2
+  },
+  "catalog": {
+    "entries": 211,
+    "distinctSubjects": 168,
+    "uniquePaths": 198,
+    "runtimeEligibleEntries": 204,
+    "inspectionOnlyEntries": 6,
+    "briefingEntries": 1,
+    "routedEntries": 211,
+    "unroutedEntries": 0,
+    "assetPngs": 776,
+    "usableThreeQuarterEnemies": 33,
+    "runtimeEnemySubjects": 93,
+    "missingThreeQuarterEnemies": 60,
+    "newEnemyIdentities": 0,
+    "newBiologicalCastes": 0
+  },
+  "node": {
+    "files": 208,
+    "exitCode": null,
+    "testSummaryPassed": true,
+    "durationMs": 99775.093446,
+    "tests": 1862,
+    "pass": 1862,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "reportingRecovery": {
+      "wrapperExitCode": 1,
+      "cause": "Tests completed and printed the spec reporter summary; the recording wrapper expected TAP # summary lines and raised TypeError before persisting subprocess.returncode.",
+      "resolution": "Recovered the complete 1862/1862 summary and duration from captured stdout; stderr is empty. No tests were rerun just to change report formatting. The original Node process exit code was not retained and is not asserted here. GitHub CI independently checks the published commit."
+    }
+  },
+  "python": {
+    "passed": 18,
+    "failed": 0,
+    "scripts": [
+      "scripts/validate_bible.py",
+      "scripts/validate_expansion.py",
+      "scripts/validate_individual_sprites_v145.py",
+      "scripts/validate_individual_sprites_v146.py",
+      "scripts/validate_individual_sprites_v147.py",
+      "scripts/validate_individual_sprites_v148.py",
+      "scripts/validate_individual_sprites_v149.py",
+      "scripts/validate_individual_sprites_v150.py",
+      "scripts/validate_individual_sprites_v151.py",
+      "scripts/validate_individual_sprites_v152.py",
+      "scripts/validate_individual_sprites_v153.py",
+      "scripts/validate_individual_sprites_v154.py",
+      "scripts/validate_individual_sprites_v155.py",
+      "scripts/validate_individual_sprites_v156.py",
+      "scripts/validate_individual_sprites_v157.py",
+      "scripts/validate_individual_sprites_v158.py",
+      "scripts/validate_individual_sprites_v159.py",
+      "scripts/validate_hatchery_art.py"
+    ]
+  },
+  "builds": {
+    "passed": true,
+    "web": true,
+    "standalonePages": 6,
+    "assetHashChecks": 8,
+    "uniqueFileAndBuildHashChecks": 8
+  },
+  "bundledMissionNavigation": {
+    "passed": true,
+    "catalogEntries": 211,
+    "destinationChecks": 249,
+    "historicalDestinationChecks": 247,
+    "historicalDestinationsUnchanged": true,
+    "allDestinationFilesExist": true,
+    "selectedCameraRetained": true,
+    "lockedArchiveLinkRemoved": true,
+    "browserValidated": false
+  },
+  "nativeRendering": {
+    "characterPanels": 7,
+    "characterSavesUnchanged": true,
+    "newPngsDrawn": 2,
+    "galleryPassed": true,
+    "gallerySelections": 4,
+    "projectionRoundTrips": 1,
+    "historicalSelectionsPreserved": 1,
+    "boardsInspected": [
+      "character-runtime.png",
+      "gallery-oblique.png",
+      "gallery-oblique-narrow.png"
+    ],
+    "method": "Actual renderers with native Canvas and declared fixtures; DOM/VM gallery and bundled navigation. No browser, device or human playtest claimed."
+  },
+  "history": {
+    "unchangedPinnedFiles": 63,
+    "preservedArtBatches": [
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158
+    ],
+    "preservedDefinitions": 209,
+    "preservedHistoricalDestinations": 247,
+    "supersededDefaultViews": [
+      {
+        "subjectId": "fr_f97_auriga_soldier",
+        "projection": "topdown",
+        "oldId": "fr_f97_auriga_soldier",
+        "newId": "fr_f97_auriga_soldier__topdown_v159",
+        "historicalPngRetained": true
+      }
+    ],
+    "historicalPngsRetained": true,
+    "eastDefaultRetained": true
+  },
+  "deferred": [
+    {
+      "subjectId": "fr_fte_synth_sniper",
+      "generatorCalls": 0,
+      "report": "docs/art/v159/sniper-reference-review.json",
+      "refusalAudit": "docs/art/v159/sniper-refusal-audit.json"
+    },
+    {
+      "subjectId": "fr_joe_hazard",
+      "generatorCalls": 0,
+      "report": "docs/art/v159/joe-reference-review.json",
+      "refusalAudit": "docs/art/v159/joe-refusal-audit.json"
+    }
+  ],
+  "limitations": [
+    "All images remain generated review pending; no calibrated1:1 fidelity, full eight-direction set or complete animation cycle is certified.",
+    "The west pose is more side-on than the east. Equal occupied height and corresponding foot anchors do not establish calibrated azimuth or exact anatomy.",
+    "Overhead supporting-hand ambiguity was corrected; the palm stays partly occluded by held equipment. No separately animated hand, prop or firing cycle is introduced.",
+    "Historical entries retain their routes and conditional runtime eligibility; one former dorsal is no longer the default.",
+    "Native Canvas and DOM/VM fixtures do not certify browser layout, phone performance, physical audio, balance or human gameplay.",
+    "The complete Node summary reports1862passes/0failures. A local recording wrapper expected TAP and failed after the spec summary; counters were recovered without rerunning tests. Its original subprocess exit code was not retained. CI verifies the published commit independently.",
+    "Draft PR delivery does not attest merging or public deployment."
+  ],
+  "reports": [
+    "build-validation.json",
+    "character-runtime.json",
+    "gallery-dom-checks.json",
+    "joe-reference-review.json",
+    "joe-refusal-audit.json",
+    "navigation-bundled.json",
+    "node-validation.json",
+    "python-validation.json",
+    "runtime-audit-current.json",
+    "sniper-reference-review.json",
+    "sniper-refusal-audit.json"
+  ],
+  "verifiedFilesSha256": {
+    ".github/workflows/validate-bible.yml": "95bbf926995045718412a7eef3c189ff8c3c23f5d9bc42821ae780681c00371a",
+    "README.md": "a063b030b4d6e947a27825bd5d3ba0b1e50aa1cb72cd8793d7ac533500a9aaea",
+    "assets/enemies/individual_v159/fr_f97_auriga_soldier__three_quarter_west.png": "d6d9e7f5a8cb44128c9dae5528bbff5927b46f2987d39d65dc19577d5e5ae832",
+    "assets/enemies/individual_v159/fr_f97_auriga_soldier__topdown.png": "b67eaa96e0dbb826a3529b2f618543891133cfb0c09058e00a4a148eb45c57b5",
+    "data/art-runtime-reconciliation.v159.json": "6290661d762a524590877fdf08a3e5375b8c55827be7abff6eb2373b60d72f45",
+    "data/generation-individual-sprites-v159.json": "bd5b2a64db351e84897a2e9aa17c020e5c317e95d67f76c65ccaf3b352de7873",
+    "data/individual-sprites-v159.json": "5892ae2d5e3170fdce53f30b6a45e44af40b4b1956dd684b66d51325d2799421",
+    "docs/art/v159/auriga-visual-review.md": "5c0c6f3f44e5a20fa6c21f41786282f81c055d2b8d0571f794658d850a60f817",
+    "docs/art/v159/build-validation.json": "95c995c0a135598d90fe8ef43dd0e3478c3c8b839017a36bcf39262094d2d7f8",
+    "docs/art/v159/character-runtime-review.md": "8c8210e1b3635c8f3e244c563884c55c5fc47dd150a1933389b8c363ff5418f1",
+    "docs/art/v159/character-runtime.json": "d4f7fa800ca6c48769e703bdf22274becaee57e349b53432e8ff3ae11a292668",
+    "docs/art/v159/character-runtime.png": "ac28f8d0f547f8e6044a8b1f176c18c4b7214a8afadf1f744f4e00df47cb05b8",
+    "docs/art/v159/gallery-dom-checks.json": "f0a16b80ec69157abe837948d5f5721ba8b7aa2b1e4bc7bcee9db6485e817106",
+    "docs/art/v159/gallery-oblique-narrow.png": "b8b881ef84db84348eb724505004ec252c5457bc7e8a6f69765d7568ff8420be",
+    "docs/art/v159/gallery-oblique.png": "ddc4650a292cfc2eb141e63757071aff3306e3a9effabd8cac6e4f416b318b1e",
+    "docs/art/v159/gallery-review.md": "a27a1a07e3408b8b9532a3128e2de0026cb0dada0cf6ad9e1162371d2f2770f9",
+    "docs/art/v159/joe-reference-review.json": "89e781f53a6a18f944fc9defed9ccff9d9626649871c72c6707ebd66f795f89d",
+    "docs/art/v159/joe-reference-review.md": "5f98df6c9a8727eba48b3e6040ca57681df8abda7d50cee3d60387ef1c07457d",
+    "docs/art/v159/joe-refusal-audit.json": "ac55354596a7a51af63e1dede638aaebe40924e1bcf68d26b4fa1582dbd72240",
+    "docs/art/v159/navigation-bundled.json": "6fa22c57fe836ae95ef44a098c7581fcb464530a6222b1f274f2bed389276ae4",
+    "docs/art/v159/node-validation.json": "500194f6ad100d905f7542145a49eed64bfa20c622999e118d987c59bb0ea44b",
+    "docs/art/v159/python-validation.json": "b4ccec4433b847b83c9943bf56570d90cecbe08f0f6edc56b0452ddec728f54b",
+    "docs/art/v159/runtime-audit-current.json": "2f64fdade1f1e3a36f90b6f9d17f44ceca62f826357dbdc9999e0ffc238eb63b",
+    "docs/art/v159/sniper-reference-review.json": "4496b902635a6f0052a79e3210d99185a3b27a66122f62d8452e8fbb8c4d26a3",
+    "docs/art/v159/sniper-reference-review.md": "cbf423bef1921626f3110b76836fe70460127f42338e8da6f94174cc717d05c1",
+    "docs/art/v159/sniper-refusal-audit.json": "4fe2d23b4707b554c462756f06e9268ae901eccb843fc6589e11f1a881a8f05d",
+    "docs/bible/05_ROADMAP.md": "17ca3031a1605e6dffe4958fff0568891f9bf171380e0f64974cc26be958fc16",
+    "docs/bible/196_V159_AURIGA_ET_DIRECTIONS.md": "04dd797fb45203780cc73f69bc4932c657f1392907f980808d30d124e7c00047",
+    "docs/bible/README.md": "990d08157a5921559fb54c98ead016106732639f85c93fcb9c030a848430b4d7",
+    "prototype/individual-directions-v159.test.mjs": "2d2edcb8a1a65275585d889140cd5a411a6ed72bf54304a4c88584c51a9c15f7",
+    "prototype/individual-sprite-registry-current.mjs": "bf630b8362ab5df1f713f0b1b3de0a15386b22157229a368dfe57d1654804d5f",
+    "prototype/individual-sprite-registry-v159.mjs": "c858d39c2505761a64d72dfcff1d3e34054b59ba93811d167c3be329588a14fd",
+    "prototype/individual-sprites-v145.mjs": "465dd8d48a5eedf5393da5afc335cfb1eebe235c0d6d5d7ad98005027f523e52",
+    "prototype/individual-sprites-v159.test.mjs": "1c24260e5b864852386a1f0af37de806cac5807b57ff8692fec81b5eaff4cbad",
+    "scripts/audit_individual_runtime_v159.mjs": "adaa10396b8408ebc0e88a825807b8a68c179930b2f425be482665deb6be4b9b",
+    "scripts/build_individual_sprite_registry_v159.py": "29a0f5d07ae17aa54c8f335ec678b7e2be5d929692e3934190d6295246a92a85",
+    "scripts/check_bundled_navigation_v159.mjs": "2ed5b58acab34fa6820fddd587fe3f0a371c41c50e5ba5468ec765d0f5f7f0cb",
+    "scripts/check_projection_gallery_v159.mjs": "69bd38bdf6cb94bb87a92a2f679601b807a6e469fe1e338009fd77f0d6b8dbcc",
+    "scripts/render_art_v159.mjs": "92b8db8a4a95232c000cf1e522df86e67d810c07083633c9e283be5728ec54db",
+    "scripts/validate_hatchery_art.py": "199925979ef4cf9a8396b038b882d71605d5c7232aab50d2b77a0dd5b3e2d79f",
+    "scripts/validate_individual_sprites_v159.py": "ee1a0c27d0f126705f3c91cb07ea0a387d2b13d1ff66245ce2ea445997d85d84"
+  }
+}

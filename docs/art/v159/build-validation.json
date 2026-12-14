@@ -1,0 +1,157 @@
+{
+  "version": 159,
+  "passed": true,
+  "web": true,
+  "standalonePages": 6,
+  "assetHashChecks": 8,
+  "uniqueFileAndBuildHashChecks": 8,
+  "commands": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_web.py"
+      ],
+      "exitCode": 0,
+      "seconds": 0.39,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/workspace/scratch/ca3dacbe40a1/v159/builds/Aliens-Survivor-Accueil.html",
+        "--entry",
+        "accueil.html"
+      ],
+      "exitCode": 0,
+      "seconds": 2.04,
+      "stdout": "/workspace/scratch/ca3dacbe40a1/v159/builds/Aliens-Survivor-Accueil.html — 144 modules, 221 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/workspace/scratch/ca3dacbe40a1/v159/builds/Aliens-Survivor-Marine.html",
+        "--entry",
+        "galerie-marine.html"
+      ],
+      "exitCode": 0,
+      "seconds": 1.67,
+      "stdout": "/workspace/scratch/ca3dacbe40a1/v159/builds/Aliens-Survivor-Marine.html — 94 modules, 250 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/workspace/scratch/ca3dacbe40a1/v159/builds/Aliens-Survivor-Creatures.html",
+        "--entry",
+        "galerie-creatures.html"
+      ],
+      "exitCode": 0,
+      "seconds": 0.09,
+      "stdout": "/workspace/scratch/ca3dacbe40a1/v159/builds/Aliens-Survivor-Creatures.html — 6 modules, 12 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/workspace/scratch/ca3dacbe40a1/v159/builds/Aliens-Survivor-Individuels.html",
+        "--entry",
+        "galerie-individuels.html"
+      ],
+      "exitCode": 0,
+      "seconds": 2.23,
+      "stdout": "/workspace/scratch/ca3dacbe40a1/v159/builds/Aliens-Survivor-Individuels.html — 57 modules, 198 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/workspace/scratch/ca3dacbe40a1/v159/builds/Aliens-Survivor.html",
+        "--entry",
+        "index.html"
+      ],
+      "exitCode": 0,
+      "seconds": 2.87,
+      "stdout": "/workspace/scratch/ca3dacbe40a1/v159/builds/Aliens-Survivor.html — 143 modules, 694 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/workspace/scratch/ca3dacbe40a1/v159/builds/Aliens-Survivor-Expeditions.html",
+        "--entry",
+        "expedition.html"
+      ],
+      "exitCode": 0,
+      "seconds": 2.62,
+      "stdout": "/workspace/scratch/ca3dacbe40a1/v159/builds/Aliens-Survivor-Expeditions.html — 197 modules, 463 ressources de module\n",
+      "stderr": ""
+    }
+  ],
+  "checks": [
+    {
+      "build": "web",
+      "path": "assets/enemies/individual_v159/fr_f97_auriga_soldier__topdown.png",
+      "sha256": "b67eaa96e0dbb826a3529b2f618543891133cfb0c09058e00a4a148eb45c57b5"
+    },
+    {
+      "build": "web",
+      "path": "assets/enemies/individual_v159/fr_f97_auriga_soldier__three_quarter_west.png",
+      "sha256": "d6d9e7f5a8cb44128c9dae5528bbff5927b46f2987d39d65dc19577d5e5ae832"
+    },
+    {
+      "build": "index.html",
+      "path": "assets/enemies/individual_v159/fr_f97_auriga_soldier__topdown.png",
+      "sha256": "b67eaa96e0dbb826a3529b2f618543891133cfb0c09058e00a4a148eb45c57b5"
+    },
+    {
+      "build": "index.html",
+      "path": "assets/enemies/individual_v159/fr_f97_auriga_soldier__three_quarter_west.png",
+      "sha256": "d6d9e7f5a8cb44128c9dae5528bbff5927b46f2987d39d65dc19577d5e5ae832"
+    },
+    {
+      "build": "expedition.html",
+      "path": "assets/enemies/individual_v159/fr_f97_auriga_soldier__topdown.png",
+      "sha256": "b67eaa96e0dbb826a3529b2f618543891133cfb0c09058e00a4a148eb45c57b5"
+    },
+    {
+      "build": "expedition.html",
+      "path": "assets/enemies/individual_v159/fr_f97_auriga_soldier__three_quarter_west.png",
+      "sha256": "d6d9e7f5a8cb44128c9dae5528bbff5927b46f2987d39d65dc19577d5e5ae832"
+    },
+    {
+      "build": "galerie-individuels.html",
+      "path": "assets/enemies/individual_v159/fr_f97_auriga_soldier__topdown.png",
+      "sha256": "b67eaa96e0dbb826a3529b2f618543891133cfb0c09058e00a4a148eb45c57b5"
+    },
+    {
+      "build": "galerie-individuels.html",
+      "path": "assets/enemies/individual_v159/fr_f97_auriga_soldier__three_quarter_west.png",
+      "sha256": "d6d9e7f5a8cb44128c9dae5528bbff5927b46f2987d39d65dc19577d5e5ae832"
+    }
+  ],
+  "webRuntimeModuleChecks": [
+    {
+      "path": "prototype/individual-sprites-v145.mjs",
+      "sha256": "465dd8d48a5eedf5393da5afc335cfb1eebe235c0d6d5d7ad98005027f523e52"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-current.mjs",
+      "sha256": "bf630b8362ab5df1f713f0b1b3de0a15386b22157229a368dfe57d1654804d5f"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-v159.mjs",
+      "sha256": "c858d39c2505761a64d72dfcff1d3e34054b59ba93811d167c3be329588a14fd"
+    }
+  ],
+  "limitations": [
+    "Standalone files built and exact image bytes verified. No interactive browser or device playtest is claimed."
+  ]
+}

@@ -1,0 +1,467 @@
+{
+  "version": "v159",
+  "baseCommit": "419c256e77d8151e978dd813167cb2fc5f29027c",
+  "subjectId": "fr_joe_hazard",
+  "date": "2026-12-14",
+  "decision": "deferred_reference_gap",
+  "generatorCalls": 0,
+  "generatedFiles": 0,
+  "entries": [],
+  "attempts": [],
+  "referenceCatalog": {
+    "pages": [
+      {
+        "subjectId": "fr_joe_hazard",
+        "url": "https://alienisolation.sega.jp/special_conceptart.html",
+        "role": "Official Sega concept-art page. Four publicly linked character boards inspected, none constrains the released Hazard Joe suit.",
+        "access": "HTTP200"
+      },
+      {
+        "subjectId": "fr_joe_hazard",
+        "url": "https://vandal.elespanol.com/guias/guia-alien-isolation/mision-13-consulta",
+        "role": "Original walkthrough; four inspected linked captures show consoles, maps and a gas mask, not a readable android.",
+        "access": "HTTP200"
+      },
+      {
+        "subjectId": "fr_joe_hazard",
+        "url": "https://vandal.elespanol.com/guias/guia-alien-isolation/mision-14-el-descenso",
+        "role": "Original reactor walkthrough; four inspected linked images contain maps and distant/obstructed scenes, no detailed complete suit.",
+        "access": "HTTP200"
+      },
+      {
+        "subjectId": "fr_joe_hazard",
+        "url": "https://renote.net/en/articles/324676/page/7",
+        "role": "Secondary reposted in-game bust photographed during an electrical impact; useful visible front details only, capture origin not traced.",
+        "access": "Page and image inspected, image HTTP200"
+      },
+      {
+        "subjectId": "fr_joe_hazard",
+        "url": "https://www.trueachievements.com/game/Alien-Isolation/walkthrough/16?gameid=8424",
+        "role": "Walkthrough text naming Industrial Synthetics in orange jumpsuits; no complete costume image supplied by retrieved content.",
+        "access": "Search tool text inspected"
+      }
+    ],
+    "images": [
+      {
+        "url": "https://alienisolation.sega.jp/img/sp/conceptart/01chara02_l.jpg",
+        "filename": "01chara02_l.jpg",
+        "sha256": "a6f0340bfb383350ccad571e0c388fac9baa41c4386ff4d82a667697641529f5",
+        "bytes": 481834,
+        "dimensions": [
+          1541,
+          848
+        ],
+        "status": 200,
+        "inspected": true,
+        "sourcePage": "https://alienisolation.sega.jp/special_conceptart.html",
+        "role": "Official early character-costume concepts: bearded human survivors with work jackets and tools. No released-game hooded Hazard Joe.",
+        "usedForGeneration": false,
+        "sourceClass": "official_preproduction_concept"
+      },
+      {
+        "url": "https://alienisolation.sega.jp/img/sp/conceptart/01chara03_l.jpg",
+        "filename": "01chara03_l.jpg",
+        "sha256": "a909bc0bc0b69086d6fc02f67ca10e2e6b147c627c5baa96ce4632cefbcedc57",
+        "bytes": 203380,
+        "dimensions": [
+          1479,
+          507
+        ],
+        "status": 200,
+        "inspected": true,
+        "sourcePage": "https://alienisolation.sega.jp/special_conceptart.html",
+        "role": "Official early costume palette lineup of human men in work clothes. No Hazard Joe suit.",
+        "usedForGeneration": false,
+        "sourceClass": "official_preproduction_concept"
+      },
+      {
+        "url": "https://alienisolation.sega.jp/img/sp/conceptart/01chara04_l.jpg",
+        "filename": "01chara04_l.jpg",
+        "sha256": "313814e9ac832c4a3b8a077c854e7c5475141d6e8b5f85f6b32f9554137b8822",
+        "bytes": 169300,
+        "dimensions": [
+          1541,
+          701
+        ],
+        "status": 200,
+        "inspected": true,
+        "sourcePage": "https://alienisolation.sega.jp/special_conceptart.html",
+        "role": "Official flat character concepts with spacesuits, a white-uniform bald figure and other crew. No orange hooded Hazard Joe; not final-model evidence for the requested variant.",
+        "usedForGeneration": false,
+        "sourceClass": "official_preproduction_concept"
+      },
+      {
+        "url": "https://alienisolation.sega.jp/img/sp/conceptart/01chara05_l.jpg",
+        "filename": "01chara05_l.jpg",
+        "sha256": "2798fa22de1c6d8c988860d0bbfc46c3edf0b7ae2c88ca1fe0b150adb31ab417",
+        "bytes": 233967,
+        "dimensions": [
+          1600,
+          646
+        ],
+        "status": 200,
+        "inspected": true,
+        "sourcePage": "https://alienisolation.sega.jp/special_conceptart.html",
+        "role": "Official monochrome crew costume line-up. No Hazard Joe protective suit.",
+        "usedForGeneration": false,
+        "sourceClass": "official_preproduction_concept"
+      },
+      {
+        "url": "https://media.vandal.net/master/10-2014/20141030165439_3.jpg",
+        "filename": "20141030165439_3.jpg",
+        "sha256": "5a24e2c85b3ecac80d4152f07867eea795391feb71700769b5ba419aef9c94ae",
+        "bytes": 39856,
+        "dimensions": [
+          960,
+          272
+        ],
+        "status": 200,
+        "inspected": true,
+        "sourcePage": "https://vandal.elespanol.com/guias/guia-alien-isolation/mision-13-consulta",
+        "role": "Original walkthrough composite: access-tuner console and ventilation doorway. No readable android body.",
+        "usedForGeneration": false,
+        "sourceClass": "original_walkthrough_game_capture"
+      },
+      {
+        "url": "https://media.vandal.net/master/10-2014/20141030165439_4.jpg",
+        "filename": "20141030165439_4.jpg",
+        "sha256": "e0894379a0db367ac2e42933d7b18b1277a258dbec3c4703c82378b334acbc93",
+        "bytes": 97399,
+        "dimensions": [
+          960,
+          630
+        ],
+        "status": 200,
+        "inspected": true,
+        "sourcePage": "https://vandal.elespanol.com/guias/guia-alien-isolation/mision-13-consulta",
+        "role": "Original walkthrough map of Apollo servers and observation. Layout reference only; no character.",
+        "usedForGeneration": false,
+        "sourceClass": "original_walkthrough_game_capture"
+      },
+      {
+        "url": "https://media.vandal.net/master/10-2014/20141030165439_5.jpg",
+        "filename": "20141030165439_5.jpg",
+        "sha256": "c24a18ec770bf26c4754bf5b05c980018691f9249690d86b9275fb6dc783087a",
+        "bytes": 42365,
+        "dimensions": [
+          960,
+          272
+        ],
+        "status": 200,
+        "inspected": true,
+        "sourcePage": "https://vandal.elespanol.com/guias/guia-alien-isolation/mision-13-consulta",
+        "role": "Original walkthrough composite: control room and gas mask on a desk. No Hazard Joe body.",
+        "usedForGeneration": false,
+        "sourceClass": "original_walkthrough_game_capture"
+      },
+      {
+        "url": "https://media.vandal.net/master/10-2014/20141030165439_6.jpg",
+        "filename": "20141030165439_6.jpg",
+        "sha256": "35bb36ba2c1d130414506bafb5e1f2fd1a1b0d00fdd46e27f206768f58d77f80",
+        "bytes": 26396,
+        "dimensions": [
+          960,
+          269
+        ],
+        "status": 200,
+        "inspected": true,
+        "sourcePage": "https://vandal.elespanol.com/guias/guia-alien-isolation/mision-13-consulta",
+        "role": "Original walkthrough composite: control console and vent. No readable android costume.",
+        "usedForGeneration": false,
+        "sourceClass": "original_walkthrough_game_capture"
+      },
+      {
+        "url": "https://media.vandal.net/master/10-2014/20141030171138_3.jpg",
+        "filename": "20141030171138_3.jpg",
+        "sha256": "20643a66d35922c2a914fa3fb8cfd102f60a337c1458d85161014a7179e17d19",
+        "bytes": 72255,
+        "dimensions": [
+          960,
+          273
+        ],
+        "status": 200,
+        "inspected": true,
+        "sourcePage": "https://vandal.elespanol.com/guias/guia-alien-isolation/mision-14-el-descenso",
+        "role": "Original walkthrough composite: workshop and first-person bolt-gun pickup. No usable Hazard Joe body.",
+        "usedForGeneration": false,
+        "sourceClass": "original_walkthrough_game_capture"
+      },
+      {
+        "url": "https://media.vandal.net/master/10-2014/20141030171138_4.jpg",
+        "filename": "20141030171138_4.jpg",
+        "sha256": "c2fa5d67b4a0827245a7e00f357527f5773fd3b2d6dda8b81e33635d4f0ecb57",
+        "bytes": 65474,
+        "dimensions": [
+          960,
+          395
+        ],
+        "status": 200,
+        "inspected": true,
+        "sourcePage": "https://vandal.elespanol.com/guias/guia-alien-isolation/mision-14-el-descenso",
+        "role": "Original walkthrough map of Engineering central reactor. No character silhouette.",
+        "usedForGeneration": false,
+        "sourceClass": "original_walkthrough_game_capture"
+      },
+      {
+        "url": "https://media.vandal.net/master/10-2014/20141030171138_5.jpg",
+        "filename": "20141030171138_5.jpg",
+        "sha256": "7cf45189a980b715d04e17ebe2c0cd18ee7a0c9d5b89cf3d9a9beb8257c5675c",
+        "bytes": 31200,
+        "dimensions": [
+          960,
+          213
+        ],
+        "status": 200,
+        "inspected": true,
+        "sourcePage": "https://vandal.elespanol.com/guias/guia-alien-isolation/mision-14-el-descenso",
+        "role": "Original walkthrough composite: distant reactor and bridge. A small distant figure is visible amid electrical effects, insufficient for hands, footwear or suit construction.",
+        "usedForGeneration": false,
+        "sourceClass": "original_walkthrough_game_capture"
+      },
+      {
+        "url": "https://media.vandal.net/master/10-2014/20141030171138_8.jpg",
+        "filename": "20141030171138_8.jpg",
+        "sha256": "7aa50b701598763d58a18fbdb49751075f76182777a9e351b1d7ab56808d939d",
+        "bytes": 93710,
+        "dimensions": [
+          960,
+          668
+        ],
+        "status": 200,
+        "inspected": true,
+        "sourcePage": "https://vandal.elespanol.com/guias/guia-alien-isolation/mision-14-el-descenso",
+        "role": "Original walkthrough composite: reactor map, computer screen and electrical purge. No readable complete Hazard Joe.",
+        "usedForGeneration": false,
+        "sourceClass": "original_walkthrough_game_capture"
+      },
+      {
+        "url": "https://renote.net/files/blobs/proxy/eyJfcmFpbHMiOnsiZGF0YSI6ODU4Mjc4MCwicHVyIjoiYmxvYl9pZCJ9fQ%3D%3D--2473bab8b88674325abcbdec54a1866fc0742996/ALIEN-17-3.jpg",
+        "filename": "renote-hazard.jpg",
+        "sha256": "6b70a611f19e6959231eb8ff2df17e527526c5a00ee8955d009ac7fc18c6d0c6",
+        "bytes": 82190,
+        "dimensions": [
+          1280,
+          720
+        ],
+        "status": 200,
+        "inspected": true,
+        "sourcePage": "https://renote.net/en/articles/324676/page/7",
+        "role": "Secondary repost of a game close-up: pale synthetic face, orange hood around head, black face-opening trim, central front zip, grey shoulder sections, white SEEGSON print at wearer right chest and circular fitting at wearer left chest. Electrical effect/player tool partially obscure chest; hands, hips, legs, boots and back outside frame. Original capture author and timecode not established.",
+        "usedForGeneration": false,
+        "sourceClass": "secondary_reposted_game_capture"
+      }
+    ]
+  },
+  "sourceCaveats": [
+    "Thirteen new publicly accessible reference images were inspected: four official Sega concept boards and eight original Vandal walkthrough images do not expose the complete final Hazard Joe costume; one secondary RENOTE close-up establishes visible hood/front-suit details but omits hands, hips, legs, boots and back. The original source of that close-up is untraced. No sufficiently documented full-body three-quarter reconstruction is generated.",
+    "No new generated PNG, no sprite integration and no claim of 1:1 conformity. Historical V145 source bytes and all game data remain unchanged.",
+    "The V145 dorsal was inspected for comparison only, not treated as an appearance authority.",
+    "The current runtime entry is a local heavy/brute adaptation (r11, HP95, speed54, contact damage16); stun resistance is explicitly not implemented in prototype/castes-v142.mjs. This reference research does not change it."
+  ],
+  "retrievalLimitations": [
+    {
+      "url": "https://www.artstation.com/artwork/zlvVD",
+      "kind": "prior_access_denial",
+      "detail": "V152 records HTTP403 for this portfolio and its sinhouse alias. Current search/open exposes attribution or login shell only; no image retrieval, alternate API, alias or authenticated route attempted after the historical denial was read."
+    },
+    {
+      "url": "https://www.jeuxvideo.com/wikis-soluce-astuces/1155155/mission-13-consultation.htm",
+      "kind": "http403",
+      "detail": "Search text and image links were returned; direct page fetch returned HTTP403. No subsequent image/CDN or browser workaround attempted."
+    },
+    {
+      "url": "https://www.gamepressure.com/alien/investigate-the-central-reactor/zb6a2b",
+      "kind": "http403",
+      "detail": "Direct public page request returned HTTP403. No alternate retrieval or linked-image route attempted."
+    },
+    {
+      "url": "https://www.gamepressure.com/alien/",
+      "kind": "http403",
+      "detail": "Independent guide-index request in the same initial batch returned HTTP403. No further Gamepressure request."
+    },
+    {
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=1542830640",
+      "kind": "removed_source",
+      "detail": "Search-index image candidate was opened; source page reports removal from the community. No direct image download attempted."
+    },
+    {
+      "url": "https://www.pcgamer.com/alien-isolation-4k-gallery/",
+      "kind": "image_transfer_incomplete",
+      "detail": "Original screenshot gallery text inspected. Close-up image jSDCQQ9nH2XvPwBYKBSsxk.png transfer ended with IncompleteRead (3926408 bytes of 24891939); no image saved, inspected or used. The article does not identify this close-up as Hazard Joe."
+    },
+    {
+      "url": "https://avp.fandom.com/wiki/Working_Joe",
+      "kind": "prior_unavailable_not_retried",
+      "detail": "V153 records unavailable image access. Search summaries only; no current gallery fetch or alternate route."
+    },
+    {
+      "url": "https://www.supersoluce.com/soluce/alien-isolation/chapitre-13-consultation",
+      "kind": "prior_unavailable_not_retried",
+      "detail": "Previously unavailable source was not fetched again; search summaries do not establish a new inspected image."
+    }
+  ],
+  "deferredTargets": [
+    {
+      "id": "fr_joe_hazard__three_quarter_east",
+      "subjectId": "fr_joe_hazard",
+      "sourceWork": "G14",
+      "projection": "three-quarter",
+      "facing": "east",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "referenceGap": {
+        "reason": "Thirteen new publicly accessible reference images were inspected: four official Sega concept boards and eight original Vandal walkthrough images do not expose the complete final Hazard Joe costume; one secondary RENOTE close-up establishes visible hood/front-suit details but omits hands, hips, legs, boots and back. The original source of that close-up is untraced. No sufficiently documented full-body three-quarter reconstruction is generated.",
+        "missingEvidence": [
+          "A readable, identified primary released-game full-body Hazard/Industrial Working Joe image with complete orange hood, gloves and boots.",
+          "A side or oblique view confirming suit volume, glove cuffs, footwear and lower-body construction.",
+          "A back view or other direct evidence for rear equipment; the historical generated dorsal has unverified straps/pouches and an exposed crown, while the new partial game close-up shows the hood around the crown.",
+          "A reliable source capture attribution/timecode for the newly inspected front close-up, before promoting it from secondary supporting evidence."
+        ],
+        "sourceUrls": [
+          "https://alienisolation.sega.jp/special_conceptart.html",
+          "https://vandal.elespanol.com/guias/guia-alien-isolation/mision-13-consulta",
+          "https://vandal.elespanol.com/guias/guia-alien-isolation/mision-14-el-descenso",
+          "https://renote.net/en/articles/324676/page/7",
+          "https://www.trueachievements.com/game/Alien-Isolation/walkthrough/16?gameid=8424"
+        ]
+      }
+    }
+  ],
+  "plannedOutcomes": [
+    {
+      "id": "fr_joe_hazard__three_quarter_east",
+      "subjectId": "fr_joe_hazard",
+      "sourceWork": "G14",
+      "projection": "three-quarter",
+      "facing": "east",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "referenceGap": {
+        "reason": "Thirteen new publicly accessible reference images were inspected: four official Sega concept boards and eight original Vandal walkthrough images do not expose the complete final Hazard Joe costume; one secondary RENOTE close-up establishes visible hood/front-suit details but omits hands, hips, legs, boots and back. The original source of that close-up is untraced. No sufficiently documented full-body three-quarter reconstruction is generated.",
+        "missingEvidence": [
+          "A readable, identified primary released-game full-body Hazard/Industrial Working Joe image with complete orange hood, gloves and boots.",
+          "A side or oblique view confirming suit volume, glove cuffs, footwear and lower-body construction.",
+          "A back view or other direct evidence for rear equipment; the historical generated dorsal has unverified straps/pouches and an exposed crown, while the new partial game close-up shows the hood around the crown.",
+          "A reliable source capture attribution/timecode for the newly inspected front close-up, before promoting it from secondary supporting evidence."
+        ],
+        "sourceUrls": [
+          "https://alienisolation.sega.jp/special_conceptart.html",
+          "https://vandal.elespanol.com/guias/guia-alien-isolation/mision-13-consulta",
+          "https://vandal.elespanol.com/guias/guia-alien-isolation/mision-14-el-descenso",
+          "https://renote.net/en/articles/324676/page/7",
+          "https://www.trueachievements.com/game/Alien-Isolation/walkthrough/16?gameid=8424"
+        ]
+      }
+    }
+  ],
+  "refusalAudit": {
+    "subjectId": "fr_joe_hazard",
+    "localCount": 58,
+    "centralCount": 15,
+    "localSubjects": [
+      "fr_acm_facehugger",
+      "fr_acm_soldier",
+      "fr_big_chap",
+      "fr_boiler",
+      "fr_burster",
+      "fr_c17_chestburster",
+      "fr_c17_facehugger",
+      "fr_cloned_queen",
+      "fr_crusher",
+      "fr_dd_charger",
+      "fr_dd_chestburster",
+      "fr_dd_crusher",
+      "fr_dd_drone",
+      "fr_dd_facehugger",
+      "fr_dd_praetorian",
+      "fr_dd_queen",
+      "fr_dd_runner",
+      "fr_dd_titan",
+      "fr_dd_warrior",
+      "fr_deacon",
+      "fr_engineer",
+      "fr_f24_chestburster",
+      "fr_f79_chestburster",
+      "fr_f92_young_runner",
+      "fr_fte_drone",
+      "fr_fte_runner",
+      "fr_fte_spitter",
+      "fr_fte_warrior",
+      "fr_hammerpede",
+      "fr_isolation_drone",
+      "fr_lurker",
+      "fr_newborn",
+      "fr_praetorian",
+      "fr_protomorph",
+      "fr_prowler",
+      "fr_raven",
+      "fr_red_warrior",
+      "fr_resurrection_warrior",
+      "fr_romulus_warrior",
+      "fr_runner",
+      "weapon_88mod4",
+      "weapon_auriga_flamethrower",
+      "weapon_auriga_rifle",
+      "weapon_combat_knife",
+      "weapon_covenant_rifle",
+      "weapon_johner_gun",
+      "weapon_m240",
+      "weapon_m37a2",
+      "weapon_m42a",
+      "weapon_m42a3",
+      "weapon_m4ra",
+      "weapon_mk221",
+      "weapon_molotov",
+      "weapon_nostromo_incinerator",
+      "weapon_pipe_bomb",
+      "weapon_pistol",
+      "weapon_prometheus_flamethrower",
+      "weapon_sevastopol_shotgun"
+    ],
+    "centralSnapshotSha256": "2bc45528b3a1007eb09a7fcc2ac515fa6c89053619a3e3c719c11e8de724771a",
+    "localIdentityMatch": false,
+    "relatedLocalMatches": [],
+    "centralIdentityMatches": [],
+    "report": "docs/art/v159/joe-refusal-audit.json",
+    "sha256": "ac55354596a7a51af63e1dede638aaebe40924e1bcf68d26b4fa1582dbd72240"
+  },
+  "historicalView": {
+    "path": "assets/characters/individual_v145/fr_joe_hazard.png",
+    "sha256": "99bedc9e2e00d63a247bb059c8954e4f8ea811b52285f81e09d248525398ae5c",
+    "inspected": true,
+    "usedForGeneration": false,
+    "preserved": true,
+    "limitations": "Generated V145 strict overhead, amber suit and dark gloves/boots. Crown remains visible and rear straps/pouch are not established by the new reference; no silent replacement or claimed accuracy."
+  },
+  "reviewSummary": {
+    "newReferenceImagesInspected": 13,
+    "officialConceptBoards": 4,
+    "originalWalkthroughComposites": 8,
+    "secondaryCloseups": 1,
+    "reliableCompleteHazardBodyImages": 0,
+    "newGeneratorRefusals": 0,
+    "newGenerationErrors": 0,
+    "sourceImagesRedistributed": false
+  },
+  "sourceRefs": {
+    "sega": "turn451251530view1",
+    "vandal13": "turn712511894view2",
+    "vandal14": "turn909055824view0",
+    "renote": "turn143678983view0",
+    "trueAchievements": "turn712511894view1"
+  },
+  "summary": {
+    "generatorCalls": 0,
+    "decision": "deferred_reference_gap"
+  },
+  "referenceOnlyReview": {
+    "subjectId": "fr_joe_hazard",
+    "generatorCalls": 0,
+    "decision": "deferred_reference_gap",
+    "report": "docs/art/v159/joe-reference-review.json",
+    "narrativeReport": "docs/art/v159/joe-reference-review.md"
+  },
+  "referenceMediaPolicy": "External source images are metadata-only records. Filename fields identify the privately inspected source bytes, not packaged repository files. Existing generated historical sprites remain at their recorded repository paths."
+}

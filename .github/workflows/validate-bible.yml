@@ -674,7 +674,10 @@ jobs:
       - name: Validate V157 characters and opposite vehicle views
         run: |
           python3 scripts/validate_individual_sprites_v157.py
-      - name: Validate V158 costume continuity, shared bodies and current coverage
+      - name: Validate V158 costume continuity and shared bodies
         run: |
           python3 scripts/validate_individual_sprites_v158.py
-          node scripts/audit_individual_runtime_v158.mjs
+      - name: Validate V159 authored character directions and current coverage
+        run: |
+          python3 scripts/validate_individual_sprites_v159.py
+          node scripts/audit_individual_runtime_v159.mjs

@@ -46,9 +46,41 @@ export function createProjectionIndex(registry) {
   }
   return (subject, projection = "topdown") => index.get(subject)?.get(missionView(projection)) ?? null;
 }
+
+export function createHeadingIndex(registry, resolveProjection = createProjectionIndex(registry)) {
+  const westCharacters = new Map();
+  for (const [id, entry] of Object.entries(registry)) {
+    // Alternate enemy flanks opt in explicitly. Vehicle state/direction poses,
+    // inspection-only images and other categories retain their own renderers.
+    if (entry.category === "enemy" && entry.subjectId && !entry.displayOnly &&
+        entry.projectionDefault === false && entry.runtimeUse === "authored_character_direction" &&
+        entry.projection === "three-quarter" && entry.facing === "west" && entry.mirrorSafe === false &&
+        Array.isArray(entry.directionCoverage) && entry.directionCoverage.includes("west_authored")) {
+      westCharacters.set(entry.subjectId, id);
+    }
+  }
+  return (subject, projection = "topdown", heading = 0) => {
+    const selected = resolveProjection(subject, projection), entry = registry[selected];
+    if (!entry || entry.displayOnly) return null;
+    if (entry.projection === "three-quarter" && entry.mirrorSafe === false &&
+        entry.directionCoverage?.includes("east_authored") &&
+        Math.cos(finite(heading, 0) - (FACING[entry.facing] ?? 0)) < -1e-8) {
+      // North/south ties retain the existing east pose. An unsupported west
+      // heading must use the tactical fallback, never a mirror of that pose.
+      return entry.category === "enemy" && entry.facing === "east"
+        ? westCharacters.get(entry.subjectId ?? subject) ?? null : null;
+    }
+    return selected;
+  };
+}
 const resolveProjection = createProjectionIndex(INDIVIDUAL_SPRITES);
+const resolveHeading = createHeadingIndex(INDIVIDUAL_SPRITES, resolveProjection);
 export const individualSpriteForView = (subject, projection) => {
   const id = resolveProjection(subject, projection);
+  return id ? INDIVIDUAL_SPRITES[id] : null;
+};
+export const individualSpriteForHeading = (subject, projection, heading) => {
+  const id = resolveHeading(subject, projection, heading);
   return id ? INDIVIDUAL_SPRITES[id] : null;
 };
 export function individualViewCoverage(subject) {
@@ -98,17 +130,18 @@ export function drawIndividualResource(ctx, resource, options = EMPTY) {
   return true;
 }
 
+export function createIndividualSpriteRenderer(registry, load = createIndividualSpriteLoader(registry)) {
+  const resolve = createHeadingIndex(registry);
+  return (ctx, id, options = EMPTY) => {
+    const selected = resolve(id, options.projection ?? contextProjection(ctx), options.heading);
+    // A selected but pending/failed west resource leaves the caller's fallback
+    // visible. Do not retry the ready east image or cache a heading in gameplay.
+    return selected ? drawIndividualResource(ctx, load(selected), options) : false;
+  };
+}
+const renderIndividualSprite = createIndividualSpriteRenderer(INDIVIDUAL_SPRITES, loader);
 export function drawIndividualSprite(ctx, id, options = EMPTY) {
-  const selected = resolveProjection(id, options.projection ?? contextProjection(ctx));
-  if (!selected || INDIVIDUAL_SPRITES[selected]?.displayOnly) return false;
-  const entry = INDIVIDUAL_SPRITES[selected];
-  // An asymmetric authored east view cannot impersonate a west-facing view.
-  // Leave unsupported headings to the existing tactical renderer. The gallery
-  // still shows the original pose through drawIndividualResource directly.
-  if (entry.projection === "three-quarter" && entry.mirrorSafe === false &&
-      entry.directionCoverage?.includes("east_authored") &&
-      Math.cos(finite(options.heading, 0) - (FACING[entry.facing] ?? 0)) < -1e-8) return false;
-  return drawIndividualResource(ctx, loader(selected), options);
+  return renderIndividualSprite(ctx, id, options);
 }
 
 function individualHeroReady(run, entry = individualSpriteForView(run?.crewId, "topdown")) {

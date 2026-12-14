@@ -451,6 +451,22 @@ for entry in latest_views["entries"]:
     check_png({"path":entry["path"],"sha256":entry["sha256"],"pivotXY":entry["anchor"]},entry["dimensions"])
 paths |= v158_paths
 assert len(paths) == latest_record["totalPngCount"] == 774
+# V159 preserves the original east view and adds two complete character PNGs.
+latest_record = load_json("data/art-runtime-reconciliation.v159.json")
+assert latest_record["version"] == "1.59"
+previous_latest = latest_record["previousReconciliation"]
+assert previous_latest["path"] == "data/art-runtime-reconciliation.v158.json"
+assert sha256((ROOT / previous_latest["path"]).read_bytes()).hexdigest() == previous_latest["sha256"]
+assert previous_latest["totalPngCount"] == len(paths) == 774
+latest_views = pinned_manifest(latest_record["individualManifest"], "data/individual-sprites-v159.json")
+v159_paths = {row["path"] for row in latest_views["entries"]}
+assert len(latest_views["entries"]) == len(v159_paths) == latest_record["newRuntimePngCount"] == 2
+assert not paths & v159_paths and latest_record["aliasReuseCount"] == 0
+for entry in latest_views["entries"]:
+    assert entry["path"].startswith("assets/enemies/individual_v159/") and not entry.get("reuseOf")
+    check_png({"path":entry["path"],"sha256":entry["sha256"],"pivotXY":entry["anchor"]},entry["dimensions"])
+paths |= v159_paths
+assert len(paths) == latest_record["totalPngCount"] == 776
 on_disk = {p.relative_to(ROOT).as_posix() for p in (ROOT / "assets").rglob("*.png")}
 assert paths == on_disk, paths ^ on_disk
-print(f"{len(sprites)} historical PNGs unchanged + {len(new_paths)} v145 + {len(v146_paths)} v146 + {len(v147_paths)} v147 + {len(v148_paths)} v148 + {len(v149_paths)} v149 + {len(v150_paths)} v150 + {len(v151_paths)} v151 + {len(v152_paths)} v152 + {len(v153_paths)} v153 + {len(v154_paths)} v154 + {len(v155_paths)} v155 + {len(v156_paths)} v156 + {len(v157_new_paths)} v157 + {len(v158_paths)} v158 PNGs verified ({len(paths)} total), including retained historical images and explicit shared-file reuse.")
+print(f"{len(sprites)} historical PNGs unchanged + {len(new_paths)} v145 + {len(v146_paths)} v146 + {len(v147_paths)} v147 + {len(v148_paths)} v148 + {len(v149_paths)} v149 + {len(v150_paths)} v150 + {len(v151_paths)} v151 + {len(v152_paths)} v152 + {len(v153_paths)} v153 + {len(v154_paths)} v154 + {len(v155_paths)} v155 + {len(v156_paths)} v156 + {len(v157_new_paths)} v157 + {len(v158_paths)} v158 + {len(v159_paths)} v159 PNGs verified ({len(paths)} total), including retained historical images and explicit shared-file reuse.")

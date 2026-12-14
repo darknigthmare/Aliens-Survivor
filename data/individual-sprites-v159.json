@@ -1,0 +1,451 @@
+{
+  "version": 159,
+  "baseCommit": "419c256e77d8151e978dd813167cb2fc5f29027c",
+  "generatedDate": "2026-12-14",
+  "historicalManifests": [
+    "data/individual-sprites-v145.json",
+    "data/individual-sprites-v146.json",
+    "data/individual-sprites-v147.json",
+    "data/individual-sprites-v148.json",
+    "data/individual-sprites-v149.json",
+    "data/individual-sprites-v150.json",
+    "data/individual-sprites-v151.json",
+    "data/individual-sprites-v152.json",
+    "data/individual-sprites-v153.json",
+    "data/individual-sprites-v154.json",
+    "data/individual-sprites-v155.json",
+    "data/individual-sprites-v156.json",
+    "data/individual-sprites-v157.json",
+    "data/individual-sprites-v158.json"
+  ],
+  "historicalSha256": {
+    "data/individual-sprites-v145.json": "0ab22fe7151b9358613de26cf6a64e01cdcc20d0a36fc3055a9e2b43f1d1eba6",
+    "prototype/individual-sprite-registry-v145.mjs": "01da2ac33ffc65d68084dc3fc3e13e5cecf0065dd9ecd36b2d34a30c1dd55228",
+    "data/art-runtime-reconciliation.v145.json": "67fd64fe698ad565bd3f56af59244d36f236585ba21d174d9fc2b5ba20e8e2c7",
+    "data/individual-sprites-v146.json": "6a7480de385fa78e31899927032aee81af0ab4d6f42b1c55ae163078541c65da",
+    "prototype/individual-sprite-registry-v146.mjs": "088cc79c5179ae077be5e387a7d761da5f470640a9958c8dec3ebf17b24611a9",
+    "data/art-runtime-reconciliation.v146.json": "b3846e57dacd30c5821c0560f8d8d4519308d8b638771ef09df429997854b811",
+    "data/individual-sprites-v147.json": "32c358a6b53afa439e29697a7c3524860c98dd75748d17be421996fd1cfd75ca",
+    "prototype/individual-sprite-registry-v147.mjs": "9c129f028b08c5153237d6b54dccf1927ca9d7a0ef78c7e6f91783a478885481",
+    "data/art-runtime-reconciliation.v147.json": "9fd4a71900c7d51d82d9f993f791e232d22fee67ed48cfc2f843cc4141792698",
+    "data/individual-sprites-v148.json": "c0bed0986e7c1f6c402cdaff005b9f5f2bf95d8c7362b995c57cba1ecf178359",
+    "prototype/individual-sprite-registry-v148.mjs": "2fd3fcc2a74bfd2b6daa126a96e4d662ab792392f2fe7995b39d043749e0ec4c",
+    "data/art-runtime-reconciliation.v148.json": "de0d08f5595f46ccc3e4700df5f8ee7a54e4983de74740b8b048ab6bddafe36d",
+    "data/individual-sprites-v149.json": "58153f719e4f603f43b437348a7c177c3931a3b1dd8e8fe061f8389f07da1f6e",
+    "prototype/individual-sprite-registry-v149.mjs": "0f32b22e2e4f50559a49509833d0115c7c80bb6d90e181de9cb6a461ccb54821",
+    "data/art-runtime-reconciliation.v149.json": "dc71e934fe4a6283f2e1f5021298a56105df2f9a4ece9ebbcf25849aa3a8d9ea",
+    "data/individual-sprites-v150.json": "e56c10ad9ebdd0e1fa135c0a1f43831773bc04e9f15c2929d56d15bc820a5739",
+    "prototype/individual-sprite-registry-v150.mjs": "d994d3e1c423e177d35cd19c835b08869915f032e8b99c42404c696b0579d3be",
+    "data/art-runtime-reconciliation.v150.json": "7b0e30b68e37153dfe5685dad85d2a48812315333df9ab82f76eab92787fcf07",
+    "data/individual-sprites-v151.json": "654d2e845cdaa0a88b6b77f909f8469f75af774a4e0244e6653bd82771705753",
+    "prototype/individual-sprite-registry-v151.mjs": "af4c33e1f8698bc73a00e118c7acf48e16ea4adc5bb9ff8aa8bfdc786817be11",
+    "data/art-runtime-reconciliation.v151.json": "0cca3a1592b6cc2e26eaad12c3b15ddec6cfaf78815e6b75dafd4d61be95276f",
+    "data/individual-sprites-v152.json": "aaefbdaeb1a435a7fc2b17afcf8547e81ab225779927647572dcafbc7027fc27",
+    "prototype/individual-sprite-registry-v152.mjs": "618e40314cb36a99bfa4b808c0a966aef4f1b723b6114b328c75e672c432af20",
+    "data/art-runtime-reconciliation.v152.json": "d9c7e2ecea8ca3735c74d226e0ec0b7a87a5de7030728ec202008329d7ef2d40",
+    "data/individual-sprites-v153.json": "8a6b5e1a8ffbe71c27ae8cb3bf6f95746dbd91572b90cd379fe8c84c0b7c9489",
+    "prototype/individual-sprite-registry-v153.mjs": "81c28516aecdb43bfee732c71adaaedbad455d743b5183da2b5eaa18b1dce69e",
+    "data/art-runtime-reconciliation.v153.json": "570ffd3e6288e5b0ce0beccdb2f0f72bf900a36fa44136dbe4832e3e53cdacd6",
+    "data/individual-sprites-v154.json": "f5a40490fab78559c556be43b502bb0f579a5d9d2620cc94045f5abed5519e43",
+    "prototype/individual-sprite-registry-v154.mjs": "740c2cd91bf9ea212a63012e4b8011caebf2e250f307859af17289e78a621d6a",
+    "data/art-runtime-reconciliation.v154.json": "fc453faab0c92b93c8c1996eab4c92d835324e775659f4c0e2d6a3b21bf61fa8",
+    "data/individual-sprites-v155.json": "b678208e4f5e58817bb2adabc0a8dec83e1a716f1a5af30ada74c86afc7e2ef8",
+    "prototype/individual-sprite-registry-v155.mjs": "5bcde32876a51eaedc4c457d8a073655ea807f7342eb4ce9fd0a2dec41397b37",
+    "data/art-runtime-reconciliation.v155.json": "0a40bceb3d5cc6fc315457d6adb01a1cab880abd30ac42f2a3a6607ce10f5196",
+    "data/individual-sprites-v156.json": "aadf9ba3f978a30d4da6bd17b08a72dc9547f5174fda2f4771c3492bd9b47bc8",
+    "prototype/individual-sprite-registry-v156.mjs": "62b382e99dc156f781fe9ddb731b4c64d94a00a5425299f86a4b3acd8c90fbe0",
+    "data/art-runtime-reconciliation.v156.json": "b399d593a3ceb850878c74f2c0b42ac2f7fd19884f48357fd35be6853b6bbef1",
+    "data/individual-sprites-v157.json": "1d89a03dfeaba621cc06358ec8ba36a3d7a5df84d6725f417efaae6d271e4124",
+    "prototype/individual-sprite-registry-v157.mjs": "09c688c16b927ca6e0b163bb63e567a7afef56760bbf6df138077d5fd306bc9d",
+    "data/art-runtime-reconciliation.v157.json": "4682cd4364d322edd4d805f586d56ac6f744c5ad4f428944a3ee0cb24492eaf2",
+    "data/generation-individual-sprites-v146.json": "2a429dfa6a9b1b6d6dd58bdda0182548622de7bb82f119c82044b4818b515222",
+    "data/generation-individual-sprites-v147.json": "264d2414d0835a91b1d613273f7644343842b9bab47f537f0aef9f80c0ea5d4d",
+    "data/generation-individual-sprites-v148.json": "88b2b0bda6663b6325faa0aa90e088d9e69eb65dfa5d49b3916e00fee5ebf793",
+    "data/generation-individual-sprites-v149.json": "26da382f33669b6f8e29044c4fca14ab9818a7aec58b5d661d9ae914fc9b2c7d",
+    "data/generation-individual-sprites-v150.json": "34d9e75dea8dd2ac3ef56e88ab09a25dcffbcc9dc5349f06a166ac8b138980f8",
+    "data/generation-individual-sprites-v151.json": "c1b37d13582cb1e754011621da816bde4161c9a0a8139a32087c16b5a35f1f0b",
+    "data/generation-individual-sprites-v152.json": "8ad9dcc5ad9316c61ce496103817f632de137c95be9bf8edfaedd62b112e0f2a",
+    "data/generation-individual-sprites-v153.json": "90345f37327ec9d40c1a146cf6e45c1dbf606012772e20895f979d0fb531dd6e",
+    "data/generation-individual-sprites-v154.json": "657bfb4f18aea09ef53ff9212fcfb18460e4345d2ba97869f99d93b6f0d78bcc",
+    "data/generation-individual-sprites-v155.json": "bd801ea4ef7b95b07d47e4669c4733de1e2de233d80fa713b2397adc5aaa8251",
+    "data/generation-individual-sprites-v156.json": "fb2ca6a20d5e083177767f8793b4a5c9075f6cfb736deb4a7bb648a4277d4127",
+    "data/generation-individual-sprites-v157.json": "f256ee2eaba737e587290c463eb658dadd33f515e26e5b21a94a4900705bd5aa",
+    "assets/characters/individual_v145/annalee_call.png": "811a20b4e06309158d140f112faf1831dcbf37339ebb453dcc9bf29f5efead54",
+    "assets/enemies/individual_v157/fr_call_copy__three_quarter_east.png": "c6c670cb2c19b478603a2fc9a1502f43193c767baeb330c1edcd67446ac672e2",
+    "assets/enemies/individual_v157/fr_wy_recovery_tech__three_quarter_east.png": "fd2425050efafcc4607d8cdd4b349bc1828127fb79eb8137a596d5a643d267b8",
+    "assets/characters/individual_v145/fr_wy_recovery_tech.png": "ab74fdd67d6e0eb090e7f7631d3c2c45ee0eeb20ad9340b042cbd2ecdc838b63",
+    "assets/weapons/individual_v145/weapon_auriga_pistol.png": "d08cf1c1dfc8d487ee37c928903c8b95af498e00c4235d63f48f3d72cc549bed",
+    "assets/characters/individual_v145/fr_david.png": "b271a19b4ac84ff248ba2a51a215f51fc28c434a7be3363e3ef814685a8f4e7d",
+    "data/individual-sprites-v158.json": "749070dee6f626ff9739ecd80f2d5f4754cec7e18144367ae47ec28ea2d3081a",
+    "data/generation-individual-sprites-v158.json": "97c2ffa91832a038d4bec7c57146add2b9e7e0f71142f61d1719dd89548160bf",
+    "data/art-runtime-reconciliation.v158.json": "5d14727f49c4b0c29dd5b2ebf5e6427ac0539c00e83107332f14aa1845d04a91",
+    "prototype/individual-sprite-registry-v158.mjs": "e08f2eb578869550f5a35ce567e3313566380b253aa262ce43e1c541d26d8c33",
+    "assets/characters/individual_v145/fr_f97_auriga_soldier.png": "b09ab066ce2857ee0e2def1bd39d1ed1915921e9d07fb7a1bbec3328a951de64",
+    "assets/enemies/individual_v158/fr_f97_auriga_soldier__three_quarter_east.png": "8a9975b9c12ad984de33615e1326adba4bf0d849241838af02d8a94aafe2179e"
+  },
+  "scope": "Corrected Auriga overhead costume and separately authored west three-quarter view; explicit asymmetric-character heading selection with retained east default and tactical loading fallback. Sniper FTE and Hazard Joe reference-only reviews remain deferred.",
+  "subjects": {
+    "fr_f97_auriga_soldier": {
+      "name": "Soldat USM Auriga",
+      "category": "enemy",
+      "centralIdentity": [
+        "humans",
+        "usm-auriga-soldier",
+        "alien-resurrection-1997"
+      ],
+      "identityStatus": "existing_enemy_identity_corrected_topdown_and_opposite_flank"
+    }
+  },
+  "cameraContract": {
+    "topdownElevationRequested": 90,
+    "threeQuarterElevationRequested": 35,
+    "measuredFrom3D": false
+  },
+  "centralRefusalSnapshot": {
+    "path": "data/alien-base-blocked-subjects.v155.json",
+    "sha256": "2bc45528b3a1007eb09a7fcc2ac515fa6c89053619a3e3c719c11e8de724771a",
+    "repository": "darknigthmare/alien_base",
+    "commit": "b7aad70211333c4d71859cd3adf5756eae706e8f",
+    "sourcePath": "data/research/aliens-survivor/2026-12-05/provenance/v10/sync_v10/blocked_subjects.json"
+  },
+  "plannedExports": [
+    {
+      "id": "fr_f97_auriga_soldier__topdown_v159",
+      "subjectId": "fr_f97_auriga_soldier",
+      "projection": "topdown",
+      "facing": "east"
+    },
+    {
+      "id": "fr_f97_auriga_soldier__three_quarter_west",
+      "subjectId": "fr_f97_auriga_soldier",
+      "projection": "three-quarter",
+      "facing": "west"
+    },
+    {
+      "id": "fr_fte_synth_sniper__three_quarter_east",
+      "subjectId": "fr_fte_synth_sniper",
+      "projection": "three-quarter",
+      "facing": "east"
+    },
+    {
+      "id": "fr_joe_hazard__three_quarter_east",
+      "subjectId": "fr_joe_hazard",
+      "projection": "three-quarter",
+      "facing": "east"
+    }
+  ],
+  "entries": [
+    {
+      "subjectId": "fr_f97_auriga_soldier",
+      "category": "enemy",
+      "sourceWork": "F97",
+      "sourceTitle": "Alien Resurrection (1997)",
+      "sourceUrls": [
+        "https://www.icollector.com/Alien-Resurrection-Auriga-Crew-Costume_i18991199",
+        "https://propstore.com/product/alien-resurrection-1997/christies-gary-dourdan-vest-and-sweater-vriess-dominique-pinon-sweater-and-auriga-soldier-hat-and-vest/",
+        "https://content.propstore.com/auction/EMLA%20LA/EMLA-LA2020_Catalog_OnlineView_B2.pdf#page=20"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": false,
+      "id": "fr_f97_auriga_soldier__topdown_v159",
+      "name": "Soldat de l’Auriga — dessus, tenue corrigée",
+      "path": "assets/enemies/individual_v159/fr_f97_auriga_soldier__topdown.png",
+      "projection": "topdown",
+      "facing": "east",
+      "cameraElevation": 90,
+      "directionCoverage": [
+        "east_authored"
+      ],
+      "pose": "overhead_low_ready_static",
+      "selectedAttemptId": "v159-auriga-topdown-2",
+      "limitations": [
+        "Static generated whole-character pose; no new walk, aim, fire, reload, death or complete eight-direction animation cycle.",
+        "Costume photographs establish the plain grey-green sleeved jacket/jumpsuit, burgundy zips and anatomical-left patches. Hidden surfaces and camera projection remain reconstructed; no 3D or photogrammetric angle measurement.",
+        "Cap, gloves, boots, anonymous face and held equipment retain the V158 character continuity. Exact boot model and face are not established by full-body film photography. No new standalone weapon asset or weapon statistic is introduced.",
+        "Original generated RGBA PNG preserved byte for byte, including faint low-alpha residue. No raster cutout, crop, mirror, resizing or padding was applied.",
+        "Runtime radius10, ranged behavior, source status and Archives appearance after300seconds stay unchanged. Display sizing is a local rendering comparison, not a canonical physical measurement.",
+        "Generated review-pending interpretation, no artistic approval, verified-in-game status or1:1 certification.",
+        "V145 dorsal retained as explicit historical inspection. The new overhead default removes its marbling, extra straps and misplaced insignia. The V145 image was used only for camera/composition.",
+        "Horizontal occupied-alpha footprint matched to the historical view using widthFactor6*(693/1254)/(1170/1254). This preserves bounding width, not a calibrated body-size ratio.",
+        "First output was excluded for ambiguous supporting-hand anatomy. The corrected image reads as two hands; the left palm remains hidden by the held prop, without animated finger occlusion."
+      ],
+      "sha256": "b67eaa96e0dbb826a3529b2f618543891133cfb0c09058e00a4a148eb45c57b5",
+      "bytes": 1146474,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        43,
+        229,
+        1213,
+        1058
+      ],
+      "alphaBoundsNonzero": [
+        41,
+        144,
+        1218,
+        1178
+      ],
+      "alphaCounts": {
+        "zero": 1046382,
+        "low1to31": 15652,
+        "atLeast32": 510482
+      },
+      "frameMargins32": {
+        "left": 43,
+        "top": 229,
+        "right": 41,
+        "bottom": 196
+      },
+      "supersedesView": "fr_f97_auriga_soldier",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "widthFactor": 3.553846153846154,
+      "drawWidth": 33.16923076923077
+    },
+    {
+      "subjectId": "fr_f97_auriga_soldier",
+      "category": "enemy",
+      "sourceWork": "F97",
+      "sourceTitle": "Alien Resurrection (1997)",
+      "sourceUrls": [
+        "https://www.icollector.com/Alien-Resurrection-Auriga-Crew-Costume_i18991199",
+        "https://propstore.com/product/alien-resurrection-1997/christies-gary-dourdan-vest-and-sweater-vriess-dominique-pinon-sweater-and-auriga-soldier-hat-and-vest/",
+        "https://content.propstore.com/auction/EMLA%20LA/EMLA-LA2020_Catalog_OnlineView_B2.pdf#page=20"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": false,
+      "id": "fr_f97_auriga_soldier__three_quarter_west",
+      "name": "Soldat de l’Auriga — trois quarts ouest",
+      "path": "assets/enemies/individual_v159/fr_f97_auriga_soldier__three_quarter_west.png",
+      "projection": "three-quarter",
+      "facing": "west",
+      "cameraElevation": 35,
+      "directionCoverage": [
+        "west_authored"
+      ],
+      "pose": "standing_low_ready_west_static",
+      "selectedAttemptId": "v159-auriga-west-2",
+      "limitations": [
+        "Static generated whole-character pose; no new walk, aim, fire, reload, death or complete eight-direction animation cycle.",
+        "Costume photographs establish the plain grey-green sleeved jacket/jumpsuit, burgundy zips and anatomical-left patches. Hidden surfaces and camera projection remain reconstructed; no 3D or photogrammetric angle measurement.",
+        "Cap, gloves, boots, anonymous face and held equipment retain the V158 character continuity. Exact boot model and face are not established by full-body film photography. No new standalone weapon asset or weapon statistic is introduced.",
+        "Original generated RGBA PNG preserved byte for byte, including faint low-alpha residue. No raster cutout, crop, mirror, resizing or padding was applied.",
+        "Runtime radius10, ranged behavior, source status and Archives appearance after300seconds stay unchanged. Display sizing is a local rendering comparison, not a canonical physical measurement.",
+        "Generated review-pending interpretation, no artistic approval, verified-in-game status or1:1 certification.",
+        "Separately authored west view: head, torso, feet and held prop point left; near anatomical-right sleeve is plain, left insignia stays far/occluded. The east V158 default remains intact; no horizontal mirror.",
+        "First west attempt only turned the head and was excluded. The second redraw corrected the entire orientation.",
+        "At radius10, occupied alpha>=32 height is62.9282296651px, equal to east V158. Vertical anchor matches the cap-to-pivot height; horizontal anchor is visually estimated between the boots. Equal bounds do not certify every anatomical proportion.",
+        "Two authored hemispheres retain the static east/west pose selection; diagonal viewpoints and turning cycles are still absent. A pending/failed west image uses tactical fallback rather than a mirrored east."
+      ],
+      "sha256": "d6d9e7f5a8cb44128c9dae5528bbff5927b46f2987d39d65dc19577d5e5ae832",
+      "bytes": 805846,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        215,
+        39,
+        903,
+        1222
+      ],
+      "alphaBoundsNonzero": [
+        39,
+        20,
+        1226,
+        1238
+      ],
+      "alphaCounts": {
+        "zero": 1228669,
+        "low1to31": 15165,
+        "atLeast32": 328682
+      },
+      "frameMargins32": {
+        "left": 215,
+        "top": 39,
+        "right": 351,
+        "bottom": 32
+      },
+      "anchor": [
+        0.54,
+        0.9380103739404546
+      ],
+      "widthFactor": 6.670498732037194,
+      "projectionDefault": false,
+      "runtimeUse": "authored_character_direction"
+    }
+  ],
+  "generationResults": [
+    {
+      "id": "fr_f97_auriga_soldier__topdown_v159",
+      "subjectId": "fr_f97_auriga_soldier",
+      "projection": "topdown",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v159/fr_f97_auriga_soldier__topdown.png",
+      "attempted": true
+    },
+    {
+      "id": "fr_f97_auriga_soldier__three_quarter_west",
+      "subjectId": "fr_f97_auriga_soldier",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v159/fr_f97_auriga_soldier__three_quarter_west.png",
+      "attempted": true
+    },
+    {
+      "id": "fr_fte_synth_sniper__three_quarter_east",
+      "subjectId": "fr_fte_synth_sniper",
+      "sourceWork": "G21",
+      "projection": "three-quarter",
+      "facing": "east",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "referenceGap": {
+        "reason": "Les recherches V159 n’apportent pas de vue du modèle final du Synth Sniper identifiée et assez complète. La formation promotionnelle inspectée montre une figure sombre aux yeux rouges, mais ne la nomme pas individuellement et ne fournit pas son fusil spécifique. Le dorsal généré V145 possède de grandes plaques blanches qui ne concordent pas avec ce candidat ; il ne peut servir d’autorité pour recréer le costume. La nouvelle piste de capture Contact reste non inspectable. Aucun appel image_gen n’est engagé.",
+        "missingEvidence": [
+          "Capture du jeu publié de 2021 ou planche finale d’un artiste de production, clairement nommée Synth Sniper, montrant le corps complet et le costume final. La seule formation promotionnelle ne suffit pas à attribuer chaque figure.",
+          "Vue nette du fusil porté par ce même Sniper : longueur relative, forme du corps, crosse, lunette, chargeur, canon et prises des deux mains. Ne pas substituer L33 Pike, M42A3 ni le fusil généré V145 sans preuve ; les armes refusées restent exclues.",
+          "Une vue latérale ou trois quarts permettant de lire épaule, flanc, col, ceinture, genoux, bottes et équipement dorsal ; les surfaces masquées ne peuvent pas être déduites d’un autre synthétique.",
+          "Concordance entre la silhouette sombre décrite pour le Sniper et la capture attribuée du modèle final avant de corriger les plaques blanches du dorsal V145.",
+          "Comparaison d’échelle avec un humanoïde de la même scène pour l’identité finale ; le rayon runtime r=9 est une statistique locale et ne prouve aucune taille canonique."
+        ],
+        "sourceUrls": [
+          "https://www.aliensfireteamelite.com/en/",
+          "https://www.gamespot.com/articles/aliens-fireteam-elite-synthetic-enemy-guide-every-type-and-how-to-kill-them/1100-6495625/",
+          "https://www.avpcentral.com/combat-androids",
+          "https://www.avpgalaxy.net/forum/index.php?topic=64799.0",
+          "https://www.avpgalaxy.net/2021/07/30/exclusive-field-intel-on-synthetic-pathogen-enemies-in-aliens-fireteam-elite/",
+          "https://www.artbully.co/aliens-fireteam-elite-weapons-gallery",
+          "https://www.reddit.com/r/AliensFireteamElite/comments/1lpg2h9/is_there_any_way_to_obtain_the_synthetic_snipers/",
+          "https://www.gamepressure.com/aliens-fireteam-elite/contact/zef323",
+          "https://www.gamepro.de/artikel/aliens-fireteam-elite-test%2C3372789.html"
+        ]
+      }
+    },
+    {
+      "id": "fr_joe_hazard__three_quarter_east",
+      "subjectId": "fr_joe_hazard",
+      "sourceWork": "G14",
+      "projection": "three-quarter",
+      "facing": "east",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "referenceGap": {
+        "reason": "Thirteen new publicly accessible reference images were inspected: four official Sega concept boards and eight original Vandal walkthrough images do not expose the complete final Hazard Joe costume; one secondary RENOTE close-up establishes visible hood/front-suit details but omits hands, hips, legs, boots and back. The original source of that close-up is untraced. No sufficiently documented full-body three-quarter reconstruction is generated.",
+        "missingEvidence": [
+          "A readable, identified primary released-game full-body Hazard/Industrial Working Joe image with complete orange hood, gloves and boots.",
+          "A side or oblique view confirming suit volume, glove cuffs, footwear and lower-body construction.",
+          "A back view or other direct evidence for rear equipment; the historical generated dorsal has unverified straps/pouches and an exposed crown, while the new partial game close-up shows the hood around the crown.",
+          "A reliable source capture attribution/timecode for the newly inspected front close-up, before promoting it from secondary supporting evidence."
+        ],
+        "sourceUrls": [
+          "https://alienisolation.sega.jp/special_conceptart.html",
+          "https://vandal.elespanol.com/guias/guia-alien-isolation/mision-13-consulta",
+          "https://vandal.elespanol.com/guias/guia-alien-isolation/mision-14-el-descenso",
+          "https://renote.net/en/articles/324676/page/7",
+          "https://www.trueachievements.com/game/Alien-Isolation/walkthrough/16?gameid=8424"
+        ]
+      }
+    }
+  ],
+  "generationJournal": "data/generation-individual-sprites-v159.json",
+  "aliasReuses": [],
+  "supersededDefaultViews": [
+    {
+      "subjectId": "fr_f97_auriga_soldier",
+      "projection": "topdown",
+      "oldId": "fr_f97_auriga_soldier",
+      "newId": "fr_f97_auriga_soldier__topdown_v159",
+      "historicalPngRetained": true
+    }
+  ],
+  "deferredTargets": [
+    {
+      "id": "fr_fte_synth_sniper__three_quarter_east",
+      "subjectId": "fr_fte_synth_sniper",
+      "sourceWork": "G21",
+      "projection": "three-quarter",
+      "facing": "east",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "referenceGap": {
+        "reason": "Les recherches V159 n’apportent pas de vue du modèle final du Synth Sniper identifiée et assez complète. La formation promotionnelle inspectée montre une figure sombre aux yeux rouges, mais ne la nomme pas individuellement et ne fournit pas son fusil spécifique. Le dorsal généré V145 possède de grandes plaques blanches qui ne concordent pas avec ce candidat ; il ne peut servir d’autorité pour recréer le costume. La nouvelle piste de capture Contact reste non inspectable. Aucun appel image_gen n’est engagé.",
+        "missingEvidence": [
+          "Capture du jeu publié de 2021 ou planche finale d’un artiste de production, clairement nommée Synth Sniper, montrant le corps complet et le costume final. La seule formation promotionnelle ne suffit pas à attribuer chaque figure.",
+          "Vue nette du fusil porté par ce même Sniper : longueur relative, forme du corps, crosse, lunette, chargeur, canon et prises des deux mains. Ne pas substituer L33 Pike, M42A3 ni le fusil généré V145 sans preuve ; les armes refusées restent exclues.",
+          "Une vue latérale ou trois quarts permettant de lire épaule, flanc, col, ceinture, genoux, bottes et équipement dorsal ; les surfaces masquées ne peuvent pas être déduites d’un autre synthétique.",
+          "Concordance entre la silhouette sombre décrite pour le Sniper et la capture attribuée du modèle final avant de corriger les plaques blanches du dorsal V145.",
+          "Comparaison d’échelle avec un humanoïde de la même scène pour l’identité finale ; le rayon runtime r=9 est une statistique locale et ne prouve aucune taille canonique."
+        ],
+        "sourceUrls": [
+          "https://www.aliensfireteamelite.com/en/",
+          "https://www.gamespot.com/articles/aliens-fireteam-elite-synthetic-enemy-guide-every-type-and-how-to-kill-them/1100-6495625/",
+          "https://www.avpcentral.com/combat-androids",
+          "https://www.avpgalaxy.net/forum/index.php?topic=64799.0",
+          "https://www.avpgalaxy.net/2021/07/30/exclusive-field-intel-on-synthetic-pathogen-enemies-in-aliens-fireteam-elite/",
+          "https://www.artbully.co/aliens-fireteam-elite-weapons-gallery",
+          "https://www.reddit.com/r/AliensFireteamElite/comments/1lpg2h9/is_there_any_way_to_obtain_the_synthetic_snipers/",
+          "https://www.gamepressure.com/aliens-fireteam-elite/contact/zef323",
+          "https://www.gamepro.de/artikel/aliens-fireteam-elite-test%2C3372789.html"
+        ]
+      }
+    },
+    {
+      "id": "fr_joe_hazard__three_quarter_east",
+      "subjectId": "fr_joe_hazard",
+      "sourceWork": "G14",
+      "projection": "three-quarter",
+      "facing": "east",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "referenceGap": {
+        "reason": "Thirteen new publicly accessible reference images were inspected: four official Sega concept boards and eight original Vandal walkthrough images do not expose the complete final Hazard Joe costume; one secondary RENOTE close-up establishes visible hood/front-suit details but omits hands, hips, legs, boots and back. The original source of that close-up is untraced. No sufficiently documented full-body three-quarter reconstruction is generated.",
+        "missingEvidence": [
+          "A readable, identified primary released-game full-body Hazard/Industrial Working Joe image with complete orange hood, gloves and boots.",
+          "A side or oblique view confirming suit volume, glove cuffs, footwear and lower-body construction.",
+          "A back view or other direct evidence for rear equipment; the historical generated dorsal has unverified straps/pouches and an exposed crown, while the new partial game close-up shows the hood around the crown.",
+          "A reliable source capture attribution/timecode for the newly inspected front close-up, before promoting it from secondary supporting evidence."
+        ],
+        "sourceUrls": [
+          "https://alienisolation.sega.jp/special_conceptart.html",
+          "https://vandal.elespanol.com/guias/guia-alien-isolation/mision-13-consulta",
+          "https://vandal.elespanol.com/guias/guia-alien-isolation/mision-14-el-descenso",
+          "https://renote.net/en/articles/324676/page/7",
+          "https://www.trueachievements.com/game/Alien-Isolation/walkthrough/16?gameid=8424"
+        ]
+      }
+    }
+  ],
+  "limitations": [
+    "Static generated whole-character pose; no new walk, aim, fire, reload, death or complete eight-direction animation cycle.",
+    "Costume photographs establish the plain grey-green sleeved jacket/jumpsuit, burgundy zips and anatomical-left patches. Hidden surfaces and camera projection remain reconstructed; no 3D or photogrammetric angle measurement.",
+    "Cap, gloves, boots, anonymous face and held equipment retain the V158 character continuity. Exact boot model and face are not established by full-body film photography. No new standalone weapon asset or weapon statistic is introduced.",
+    "Original generated RGBA PNG preserved byte for byte, including faint low-alpha residue. No raster cutout, crop, mirror, resizing or padding was applied.",
+    "Runtime radius10, ranged behavior, source status and Archives appearance after300seconds stay unchanged. Display sizing is a local rendering comparison, not a canonical physical measurement.",
+    "Generated review-pending interpretation, no artistic approval, verified-in-game status or1:1 certification."
+  ]
+}
